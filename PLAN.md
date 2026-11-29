@@ -55,6 +55,11 @@ SHA `d2acc81a...1f7d66`.
   claim.
 - [next] B05 select a second capability only after defining a real-speech
   calibration/control, rather than optimizing another latent proxy.
+- [done/inconclusive] B05 CTC-span Spanish `r` pilot: alignment enabled the
+  run, but short-span target aggregation and calibration were insufficient for
+  a repair claim.
+- [next] B06 repair the flow-loss/evaluator denominator for sub-frame spans,
+  then rerun only if the corrected metric has a valid held-out control.
 - [next] Worker A: only after a usable positive control, compare an EOS/local
   preservation-conditioned timeline; do not repeat static residual or
   unregularized occupancy runs.

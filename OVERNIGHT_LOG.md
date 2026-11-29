@@ -110,3 +110,11 @@
   adding previous/next-phone embeddings reduced global test MSE to 0.6161 but
   worsened target MSE to 0.7484. This is inconclusive/negative for target
   compositional generalization and shows why global latent MSE is not enough.
+
+- B05 used the 20 valid independent CTC alignments to train a 300-step
+  Spanish-`r` target timeline residual (13 train / 6 test rows; 61/24 target
+  `r` spans), with `ɾ` retained as the intended negative contrast. The run
+  completed for atomic and factorized arms, but the existing teacher-forced
+  target aggregation returned NaN on this short-span path and free-running
+  durations changed without calibrated rhotic evidence. Preserve as
+  EXPLORATORY_INCONCLUSIVE; do not call it a repair.
