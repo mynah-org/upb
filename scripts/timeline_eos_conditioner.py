@@ -137,14 +137,19 @@ def train_arm(name, factorized, train, test, model, device, atomic_to_id, base_t
         weights = 1 + 7 * feat["target"][0]
         flow_loss = (values * weights.unsqueeze(0)[valid]).sum() / weights.unsqueeze(0)[valid].sum().clamp(min=1)
         eos_logits = model.flow_lm.out_eos(zc).squeeze(-1) + terminal_delta.squeeze(-1)
-        eos_target = torch.zeros_like(eos_logits)
-        eos_target[:, -1] = 1.0
-        eos_loss = F.binary_cross_entropy_with_logits(eos_logits, eos_target)
+        eos_mode = os.environ.get("UPB_TIMELINE_EOS_MODE", "terminal")
+        if eos_mode == "preserve":
+            eos_target = model.flow_lm.out_eos(z).detach().squeeze(-1)
+            eos_loss = F.mse_loss(eos_logits, eos_target)
+        else:
+            eos_target = torch.zeros_like(eos_logits)
+            eos_target[:, -1] = 1.0
+            eos_loss = F.binary_cross_entropy_with_logits(eos_logits, eos_target)
         delta_penalty = delta.square().sum(dim=-1).mul(feat["target"]).sum() / feat["target"].sum().clamp(min=1)
         eos_weight = float(os.environ.get("UPB_TIMELINE_EOS_WEIGHT", "0.1"))
         loss = flow_loss + eos_weight * eos_loss + penalty_weight * delta_penalty
         optimizer.zero_grad(set_to_none=True); loss.backward(); grad = float(torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)); optimizer.step()
-        if step in (1, 100, 300, 500, 800, steps): logs.append({"step": step, "loss": float(loss.detach()), "flow_loss": float(flow_loss.detach()), "eos_loss": float(eos_loss.detach()), "eos_weight": eos_weight, "delta_penalty": float(delta_penalty.detach()), "grad_norm": grad, "delta_norm": float(delta.detach().norm()), "target_frames": int(feat["target"].sum())})
+        if step in (1, 100, 300, 500, 800, steps): logs.append({"step": step, "loss": float(loss.detach()), "flow_loss": float(flow_loss.detach()), "eos_loss": float(eos_loss.detach()), "eos_mode": eos_mode, "eos_weight": eos_weight, "delta_penalty": float(delta_penalty.detach()), "grad_norm": grad, "delta_norm": float(delta.detach().norm()), "target_frames": int(feat["target"].sum())})
     ck = OUT / f"{name}_{suffix}.safetensors"; safetensors.torch.save_file(net.state_dict(), str(ck))
     return {"factorized": factorized, "parameters": sum(p.numel() for p in net.parameters()), "steps": steps, "delta_penalty_weight": penalty_weight, "elapsed_s": time.time() - start, "logs": logs, "checkpoint": str(ck), "sha256": hashlib.sha256(ck.read_bytes()).hexdigest()}
 
