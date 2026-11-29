@@ -48,3 +48,7 @@ SHA `d2acc81a...1f7d66`.
   unregularized occupancy runs.
 - [active] Coordinator: evaluator calibration, hashes, matched denominators,
   GPU ledger and consolidated blind material.
+
+Queue manifests: `queues/dgx1.json` and `queues/dgx2.json`. Entries are
+dependency-aware; a pending entry is not claimed as executed until its command,
+artifacts and evaluation record exist in `EXPERIMENTS.jsonl`.
