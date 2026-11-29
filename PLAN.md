@@ -41,10 +41,14 @@ SHA `d2acc81a...1f7d66`.
   speaker-conditioned/unconditioned mini-lab; explicit speaker factor reduced
   held-out latent error, but decoded short/long controls had identical length
   and no phonetic promotion.
-- [active] Worker A: free-running evaluation of EOS-aware timeline arms.
+- [done/negative] Worker A: free-running evaluation of EOS-aware timeline arms.
 - [next] Worker B: run decoded-audio calibration checks, then use a held-out
   base-phone quantity split or a better-calibrated contrast; do not escalate
   latent loss alone.
+- [done/negative] A01 terminal-EOS and A02 EOS-preservation controls: neither
+  achieved local quantity control; do not spend further steps on EOS loss alone.
+- [active] B04 Spanish/Italian microcorpus baseline and blind material; CTC
+  promotion is unavailable until the evaluator dependency is restored.
 - [next] Worker A: only after a usable positive control, compare an EOS/local
   preservation-conditioned timeline; do not repeat static residual or
   unregularized occupancy runs.

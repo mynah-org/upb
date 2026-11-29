@@ -72,3 +72,22 @@
   terminal-frame EOS auxiliary signal to the existing flow-conditioned
   timeline; free-running evaluation is running through a matching EOS wrapper.
   Training completion alone is not a phonetic or EOS success claim.
+
+- A01 free-running terminal-BCE evaluation is negative: atomic/factorized
+  outputs shortened to 0.72--0.88 s for both short and long carriers. The
+  terminal objective therefore controlled global termination, not the local
+  quantity contrast.
+
+- A02 EOS-preservation evaluation is also negative for promotion: atomic
+  durations were 1.12--1.44 s and factorized durations 1.60--2.08 s, with the
+  long/short ordering not preserved consistently. Matching the base EOS logits
+  did not prevent flow-conditioned global duration drift.
+
+- B02 generated CTC evaluation was attempted and failed before processing any
+  sample because the requested Wav2Vec2 IPA model is absent and the HF cache
+  lock is owned by root. The failure is recorded, not counted as a phonetic
+  result; independent decoded-wave diagnostics continue.
+
+- B04 direct-IPA microcorpus baseline is running on DGX2 using existing FLEURS
+  Spanish/Italian references. It deliberately retains the absence of phone
+  boundaries and is for cross-language atlas/blind material only.
