@@ -125,3 +125,43 @@
   but each requested `r`/`ɾ` was aligned to exactly one frame; because the
   sequence is forced to the requested IPA, this is not independent rhotic
   recognition. The result remains exploratory and unpromoted.
+
+- B07 Spanish-r CTC posterior calibration completed on 54 aligned Spanish
+  target spans (8 transcript/CTC `r`, 46 `ɾ`, four speakers). The exact aligned
+  frame log-posterior margin gave AUC 0.750; a descriptive +/-2-frame local
+  window gave AUC 0.639. Mean exact margins were -2.274 (`r`) versus -3.545
+  (`ɾ`). However, 45/54 spans (83.3%) occupy one 20-ms CTC frame, and both
+  labels and spans originate from transcript-IPA CTC forced alignment rather
+  than independent phone annotation. This is an evaluator calibration
+  diagnostic, not a generated-speech promotion metric. Spanish-r escalation is
+  paused pending stronger independent evidence.
+
+- The campaign remains active. DGX1 A04 contextual timeline preservation and
+  DGX2 B06 unseen-speaker control are complete; the next DGX2 slot is reserved
+  for an independently measurable capability.
+
+- A04 completed on DGX1 with 252 train and 326 test rows, 317,632 trainable
+  parameters and 300 steps (11.82 s measured). The contextual timeline changed
+  trajectories, but free-running active durations were short 1.28/1.36 s and
+  long 1.36/1.36 s versus baseline 1.36/1.36 and 1.04/1.28 s. This does not
+  preserve the target quantity ordering and remains exploratory negative.
+
+- B06 completed on DGX2 as a speaker-disjoint diagnostic: train only on Beja
+  speaker AA (252 rows), test only on ZH (326 rows), 1,500 steps. Target latent
+  MSE was 1.0389 atomic and 1.0344 factorized, much worse than known/mixed
+  speaker arms. This confirms that the earlier gains are not speaker-independent
+  phonetic acquisition evidence. The result is latent-only and unpromoted.
+
+- A03 matched flow-only control completed on DGX1: 252 train/326 test rows,
+  800 steps per atomic/factorized arm, 285,888/284,864 parameters and about
+  30 s per arm. Corrected free-running evaluation used 301 target-bearing test
+  rows (not 326, which included empty target masks). Atomic target loss was
+  0.3435 active vs 0.3636 base; factorized 0.3592 vs 0.3836. Free-running
+  durations were unstable: atomic short 1.36/1.12 and long 2.88/1.44 s;
+  factorized short 1.52/1.28 and long 1.20/1.44 s. No local promotion.
+
+- B08 contrast-selection audit found no usable promotion contrast in the
+  existing ES/IT CTC microcorpus: all 6 Italian `kː`/`tː` target spans were a
+  single 20-ms CTC frame, just like the rhotic spans. This is a data/evaluator
+  limitation, not evidence that the backbone lacks quantity competence. No new
+  training was launched on this invalid supervision path.

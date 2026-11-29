@@ -1,0 +1,103 @@
+{
+  "status": "COMPLETE",
+  "train_rows": 252,
+  "test_rows": 326,
+  "speakers": {
+    "beja1238_AA": 0,
+    "beja1238_ZH": 1
+  },
+  "atomic_vocab": 42,
+  "base_vocab": 28,
+  "models": {
+    "atomic": {
+      "factorized": false,
+      "parameters": 675344,
+      "elapsed_s": 6.579731464385986,
+      "train": {
+        "frames": 3808,
+        "mse": 0.5562580507835608,
+        "target_frames": 784,
+        "target_mse": 0.4570771778591585
+      },
+      "test": {
+        "frames": 4263,
+        "mse": 0.9909191312761674,
+        "target_frames": 869,
+        "target_mse": 1.0388738109855575
+      },
+      "logs": [
+        {
+          "step": 1,
+          "loss": 1.1269347667694092
+        },
+        {
+          "step": 100,
+          "loss": 0.6684554219245911
+        },
+        {
+          "step": 500,
+          "loss": 0.6079395413398743
+        },
+        {
+          "step": 1000,
+          "loss": 0.5125919580459595
+        },
+        {
+          "step": 1500,
+          "loss": 0.6193162798881531
+        }
+      ],
+      "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-b/unseen_speaker/atomic_1500.safetensors",
+      "sha256": "3f7fffcaa38adcdba0d1100dc1f86d3c20b905ae583cb5693c82dfabc0f92b17"
+    },
+    "factorized": {
+      "factorized": true,
+      "parameters": 674112,
+      "elapsed_s": 6.495179176330566,
+      "train": {
+        "frames": 3808,
+        "mse": 0.5672333285549045,
+        "target_frames": 784,
+        "target_mse": 0.47532753933373156
+      },
+      "test": {
+        "frames": 4263,
+        "mse": 0.9870879571712718,
+        "target_frames": 869,
+        "target_mse": 1.0343502057058216
+      },
+      "logs": [
+        {
+          "step": 1,
+          "loss": 1.3213292360305786
+        },
+        {
+          "step": 100,
+          "loss": 0.6785796284675598
+        },
+        {
+          "step": 500,
+          "loss": 0.60586017370224
+        },
+        {
+          "step": 1000,
+          "loss": 0.47962841391563416
+        },
+        {
+          "step": 1500,
+          "loss": 0.5358142256736755
+        }
+      ],
+      "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-b/unseen_speaker/factorized_1500.safetensors",
+      "sha256": "2958c1eea5d86bacb0c19aa7be9cae3bac9ec38c351c97f150dfbd8a39d998e9"
+    }
+  },
+  "train_speakers": [
+    "beja1238_AA"
+  ],
+  "test_speakers": [
+    "beja1238_ZH"
+  ],
+  "steps": 1500,
+  "interpretation": "Speaker-conditioned explicit phone-timeline latent laboratory. A speaker-disjoint arm tests unseen-speaker generalization; it remains a latent prediction diagnostic and not Pocket free-running phonetic control."
+}

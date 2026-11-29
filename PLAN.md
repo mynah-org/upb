@@ -45,8 +45,18 @@ SHA `d2acc81a...1f7d66`.
 - [next] Worker B: run decoded-audio calibration checks, then use a held-out
   base-phone quantity split or a better-calibrated contrast; do not escalate
   latent loss alone.
+- [done/diagnostic] Worker B: CTC posterior calibration on Spanish `r`/`ɾ`.
+  Exact aligned-frame AUC was 0.75 (8 `r`, 46 `ɾ`), but local-window AUC
+  dropped to 0.639 and 83.3% of spans were one frame; labels remain
+  transcript-derived forced-alignment labels. This is not a promotion metric.
+- [next] Worker B: choose a contrast with independently inspectable acoustic
+  evidence or prepare blind native comparisons; do not escalate Spanish `r`
+  on the current one-frame CTC proxy.
 - [done/negative] A01 terminal-EOS and A02 EOS-preservation controls: neither
   achieved local quantity control; do not spend further steps on EOS loss alone.
+- [done/inconclusive] A03 matched flow-only control: target teacher-forced
+  losses decreased, but free-running durations remained unstable and global;
+  EOS-aware terms were not the sole source of the drift.
 - [done/exploratory] B04 Spanish/Italian microcorpus baseline and blind
   material: 40/40 generations; current CTC calibration remains too weak for
   promotion.
@@ -64,6 +74,14 @@ SHA `d2acc81a...1f7d66`.
 - [next] B07 select a capability with an independent acoustic evaluator, or
   obtain blind native comparisons; do not keep escalating Spanish `r` on the
   current proxy.
+- [done/diagnostic] B07 CTC posterior separation calibration: moderate exact
+  separation but weak locality/independence; no Spanish-r promotion.
+- [next] B08 select a capability with an independent acoustic evaluator, or
+  obtain blind native comparisons; do not keep escalating Spanish `r` on the
+  current proxy.
+- [done/negative] B08 audit of the existing Italian quantity path: the six
+  `kː`/`tː` CTC target spans were all one frame, so this microcorpus cannot
+  supply independent duration supervision or promotion evidence.
 - [next] Worker A: only after a usable positive control, compare an EOS/local
   preservation-conditioned timeline; do not repeat static residual or
   unregularized occupancy runs.

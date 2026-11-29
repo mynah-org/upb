@@ -1,12 +1,14 @@
 # Next
 
-1. Collect Worker A/B manifests and verify parent/checkpoint isolation.
-2. Reject any result supported only by latent distance, global duration or
-   uncalibrated CTC output.
-3. Decode/evaluate the completed mixed-speaker/speaker-conditioned mini-lab;
-   keep the output exploratory until real-speech calibration or blind review
-   supports a phonetic claim.
-4. If acoustic evidence remains weak, pivot to the best-calibrated available
-   contrast and retain the mini-lab only as a representation/supervision
-   diagnostic; do not promote latent MSE.
-5. Consolidate exact DGX commands, manifests, GPU ledger and listening cases.
+1. Preserve A03/A04 as negative controls: flow-only and EOS/context variants
+   both alter free-running timing without stable local quantity control.
+2. Keep Spanish-r promotion closed: CTC exact-frame AUC 0.75 is exploratory
+   only; local-window AUC 0.639 and 83.3% one-frame spans show insufficient
+   localization/independence.
+3. Select the next DGX2 capability only with an independent real-speech
+   evaluator or a compact blind/native comparison; do not optimize another
+   latent proxy by default.
+4. Run a separate unseen-speaker control if it can be matched without using
+   known-speaker gains as evidence of phonetic acquisition.
+5. Consolidate exact DGX commands, manifests, GPU ledger and listening cases;
+   preserve all attempted outputs and keep the campaign active.

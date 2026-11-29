@@ -11,7 +11,10 @@ import soundfile as sf
 import torch
 from torch import nn
 
-from allosaurus.app import read_recognizer
+try:
+    from allosaurus.app import read_recognizer
+except ModuleNotFoundError:
+    read_recognizer = None
 
 sys.path.insert(0, os.environ.get("UPB_POCKET", "/root/upb-pocket-tts"))
 sys.path.insert(0, os.environ.get("UPB_RESEARCH", "/root/upb-remote/.work/upb-remote"))
@@ -116,7 +119,7 @@ def main():
     args = TrainArgs(model_config="model.yaml", start_from_pretrained=True, run_dir=Path("/tmp/upb-p8-eval"), batch_size=1, grad_accum_steps=1, max_steps=1, compile=False, flow=FlowArgs(type="lsd"), optim=OptimArgs(type="adamw"), sample_sentences=[])
     train_model, mimi, _ = build_models(args); train_model, mimi = train_model.to(device).eval(), mimi.to(device).eval()
     train = cache(train_rows, mimi, train_model, atomic_to_id, base_to_id, device); test = cache(test_rows, mimi, train_model, atomic_to_id, base_to_id, device)
-    infer = TTSModel.load_model(config="model.yaml").to(device).eval(); state = infer.get_state_for_audio_prompt(str(ROOT / "voices/alba-mackenna/casual.wav")); recognizer = read_recognizer()
+    infer = TTSModel.load_model(config="model.yaml").to(device).eval(); state = infer.get_state_for_audio_prompt(str(ROOT / "voices/alba-mackenna/casual.wav")); recognizer = read_recognizer() if read_recognizer is not None else None
     gain = float(os.environ.get("UPB_TIMELINE_GAIN", "1.0"))
     result = {"status": "COMPLETE", "gain": gain, "backbone_frozen_during_training": True, "arms": {}}
     for factorized, name in ((False, "atomic"), (True, "factorized")):
@@ -141,8 +144,11 @@ def main():
                 path = OUT / f"{name}_{cid}_s{seed}.wav"; sf.write(path, active.numpy(), infer.sample_rate, subtype="PCM_16")
                 n = min(len(base), len(active)); diff = (base[:n] - active[:n]).abs()
                 rec = {"case": cid, "ipa": text, "seed": seed, "duration_s": len(active) / infer.sample_rate, "base_duration_s": len(base) / infer.sample_rate, "wave_l1": float(diff.mean()) if n else None, "latent_frames": int(active_lat.shape[0])}
-                try: rec["allosaurus_timestamp"] = recognizer.recognize(str(path), lang_id="ipa", timestamp=True)
-                except Exception as exc: rec["allosaurus_error"] = f"{type(exc).__name__}: {exc}"
+                if recognizer is not None:
+                    try: rec["allosaurus_timestamp"] = recognizer.recognize(str(path), lang_id="ipa", timestamp=True)
+                    except Exception as exc: rec["allosaurus_error"] = f"{type(exc).__name__}: {exc}"
+                else:
+                    rec["allosaurus_error"] = "optional dependency unavailable; duration/waveform diagnostics retained"
                 arm_records.append(rec)
         result["arms"][name] = {"heldout_teacher_forced": teacher, "free_running": arm_records, "checkpoint": str(ck)}
     result["interpretation"] = "Explicit text-derived timeline diagnostic; held-out flow deltas and trajectory changes are not phonetic promotion without calibrated generated-speech evaluation."

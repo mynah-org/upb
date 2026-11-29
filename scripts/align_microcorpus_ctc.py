@@ -81,6 +81,24 @@ def align(logits, tokens, processor, ratio_s):
     return {"status": "OK" if score > -8.0 else "INVALID", "score": score, "frames": t_len, "spans": spans, "tokens": tokens}
 
 
+def phone_tokens(ipa, processor):
+    """Segment word-level espeak IPA using the CTC vocab, never G2P timing."""
+    vocab = set(processor.tokenizer.get_vocab())
+    vocab -= {"<s>", "</s>", "<pad>", "<unk>"}
+    pieces = []
+    for word in ipa.replace("\u200d", "").strip().rstrip(".").split():
+        word = word.replace("ˈ", "").replace("ˌ", "")
+        pos = 0
+        while pos < len(word):
+            matches = [token for token in vocab if word.startswith(token, pos) and token not in {".", "?"}]
+            if not matches:
+                return None, {"word": word, "offset": pos, "remaining": word[pos:]}
+            token = max(matches, key=len)
+            pieces.append(token)
+            pos += len(token)
+    return pieces, None
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows = json.loads(DATA.read_text())["rows"]
@@ -94,11 +112,11 @@ def main():
     with torch.no_grad():
         for row in selected:
             normalized = row["ipa"].replace("\u200d", "").strip().rstrip(".")
-            tokens = normalized.split()
+            tokens, token_error = phone_tokens(normalized, processor)
             audio = read_audio(row["audio"])
             inputs = processor(audio, sampling_rate=SR, return_tensors="pt").input_values.to("cuda")
             logits = model(inputs).logits[0].float().cpu()
-            result = align(logits, tokens, processor, ratio_s)
+            result = {"status": "INVALID", "reason": "unrepresentable_ipa", "token_error": token_error, "tokens": []} if token_error else align(logits, tokens, processor, ratio_s)
             target_spans = [s for s in result.get("spans", []) if s["token"] in {"r", "ɾ", "rʲ", "ɽ", "ː", "tː", "kː"}]
             records.append({"language": row["language"], "speaker": row["speaker"], "filename": row["filename"], "transcript": row["transcript_original"], "ipa": row["ipa"], "audio": str(row["audio"]).replace("/root/upb-remote", str(ROOT)), "target_counts": {"r": row.get("n_r", 0), "tap": row.get("n_tap", 0)}, "alignment": result, "target_spans": target_spans})
     result = {"status": "COMPLETE_EXPLORATORY", "model": MODEL_NAME, "items": len(records), "ok": sum(r["alignment"].get("status") == "OK" for r in records), "ratio_s": ratio_s, "records": records, "interpretation": "Independent phone-CTC alignment attempt; labels originate from transcript IPA and alignment confidence is not phonetic ground truth. INVALID cases are excluded from any future training denominator."}

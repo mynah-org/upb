@@ -132,8 +132,14 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rows = [json.loads(line) for line in (DATA / "metadata_fullphones.jsonl").read_text().splitlines()]
     eligible = sorted([r for r in rows if r["speaker"] in {"beja1238_AA", "beja1238_ZH"}], key=lambda r: r["id"])
-    train_rows = [r for i, r in enumerate(eligible) if i % 5 != 0]
-    test_rows = [r for i, r in enumerate(eligible) if i % 5 == 0]
+    train_speakers = set(filter(None, os.environ.get("UPB_TRAIN_SPEAKERS", "").split(",")))
+    test_speakers = set(filter(None, os.environ.get("UPB_TEST_SPEAKERS", "").split(",")))
+    if train_speakers or test_speakers:
+        train_rows = [r for r in eligible if not train_speakers or r["speaker"] in train_speakers]
+        test_rows = [r for r in eligible if not test_speakers or r["speaker"] in test_speakers]
+    else:
+        train_rows = [r for i, r in enumerate(eligible) if i % 5 != 0]
+        test_rows = [r for i, r in enumerate(eligible) if i % 5 == 0]
     speaker_to_id = {s: i for i, s in enumerate(sorted({r["speaker"] for r in eligible}))}
     atomic_symbols = sorted({p["xsampa"] for r in train_rows for p in r["phones"]})
     base_symbols = sorted({p["xsampa"].rstrip(":") for r in train_rows for p in r["phones"]})
@@ -154,7 +160,8 @@ def main():
         net = TimelineNet(n_ids, factorized).to(device)
         optimizer = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=1e-4)
         started = time.time(); logs = []
-        for step in range(1, 1501):
+        steps = int(os.environ.get("UPB_SPEAKER_STEPS", "1500"))
+        for step in range(1, steps + 1):
             item = train[(step * 37) % len(train)]
             feat = batch_feature(item, "feat", device)
             truth = item["lat"].to(device)[None]
@@ -163,10 +170,10 @@ def main():
             weights = 1.0 + 7.0 * item["feat"]["target"].to(device)
             loss = (err * weights).sum() / weights.sum()
             optimizer.zero_grad(set_to_none=True); loss.backward(); optimizer.step()
-            if step in (1, 100, 500, 1000, 1500): logs.append({"step": step, "loss": float(loss.detach())})
+            if step in (1, 100, 500, 1000, steps): logs.append({"step": step, "loss": float(loss.detach())})
         train_eval = evaluate(net, train, device)
         test_eval = evaluate(net, test, device)
-        ck = OUT / f"{name}_1500.safetensors"
+        ck = OUT / f"{name}_{steps}.safetensors"
         safetensors.torch.save_file(net.state_dict(), str(ck))
         results["models"][name] = {"factorized": factorized, "parameters": sum(p.numel() for p in net.parameters()), "elapsed_s": time.time() - started, "train": train_eval, "test": test_eval, "logs": logs, "checkpoint": str(ck), "sha256": hashlib.sha256(ck.read_bytes()).hexdigest()}
         # Controlled decoder samples use an explicit text-derived timeline;
@@ -184,7 +191,10 @@ def main():
             with torch.no_grad(): pred = net({k: v[None].to(device) for k, v in feat.items()})
             wave = decode(mimi, pred * std.to(device)[None, None, :] + mean.to(device)[None, None, :])
             sf.write(OUT / f"{name}_{tag}.wav", wave, SR, subtype="PCM_16")
-    results["interpretation"] = "Speaker-conditioned explicit phone-timeline latent laboratory; held-out rows contain both speakers, so this tests content/quantity fitting with explicit speaker normalization, not Pocket free-running phonetic control."
+    results["train_speakers"] = sorted(train_speakers) if train_speakers else "deterministic mixed split"
+    results["test_speakers"] = sorted(test_speakers) if test_speakers else "deterministic mixed split"
+    results["steps"] = steps
+    results["interpretation"] = "Speaker-conditioned explicit phone-timeline latent laboratory. A speaker-disjoint arm tests unseen-speaker generalization; it remains a latent prediction diagnostic and not Pocket free-running phonetic control."
     (OUT / "results.json").write_text(json.dumps(results, indent=2) + "\n")
     print(json.dumps(results, indent=2))
 

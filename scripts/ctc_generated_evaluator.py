@@ -142,7 +142,7 @@ def main():
     generated_root = Path(os.environ.get("UPB_CTC_GENERATED_DIR", str(ROOT / "artifacts/phase8_timeline_conditioner_eval")))
     paths = sorted(generated_root.glob("*.wav"))
     for path in paths:
-        match = re.search(r"_(short|long)_s(\d+)", path.name)
+        match = re.search(r"_(short|long)(?:_s(\d+))?\.wav$", path.name)
         if not match: continue
         tokens = ["b", LONG_IPA if match.group(1) == "long" else SHORT_IPA, "b"]
         logits, duration = evaluator.logits(path)
