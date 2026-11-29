@@ -47,8 +47,9 @@ SHA `d2acc81a...1f7d66`.
   latent loss alone.
 - [done/negative] A01 terminal-EOS and A02 EOS-preservation controls: neither
   achieved local quantity control; do not spend further steps on EOS loss alone.
-- [active] B04 Spanish/Italian microcorpus baseline and blind material; CTC
-  promotion is unavailable until the evaluator dependency is restored.
+- [done/exploratory] B04 Spanish/Italian microcorpus baseline and blind
+  material: 40/40 generations; CTC promotion remains unavailable until the
+  evaluator dependency is restored.
 - [next] Worker A: only after a usable positive control, compare an EOS/local
   preservation-conditioned timeline; do not repeat static residual or
   unregularized occupancy runs.

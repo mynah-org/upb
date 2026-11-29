@@ -91,3 +91,9 @@
 - B04 direct-IPA microcorpus baseline is running on DGX2 using existing FLEURS
   Spanish/Italian references. It deliberately retains the absence of phone
   boundaries and is for cross-language atlas/blind material only.
+
+- B04 completed: 20 selected Spanish/Italian FLEURS rows, 2 fixed seeds, 40/40
+  successful generations. Mean real/synthetic durations were 9.39/9.748 s for
+  Spanish and 15.168/15.328 s for Italian. These are baseline/reference and
+  blind-listening assets only; IPA/transcript labels do not provide independent
+  phone boundaries, so no rhotic/gemination correctness is claimed.
