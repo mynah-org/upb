@@ -88,6 +88,12 @@
   lock is owned by root. The failure is recorded, not counted as a phonetic
   result; independent decoded-wave diagnostics continue.
 
+- B02 was then recovered safely with an isolated user HF cache and the
+  evaluator's phonemizer site-packages. It processed 80 real, 80 Mimi and all
+  8 2x2 generated WAVs; all generated alignments returned OK, but target spans
+  were only one CTC frame and real/Mimi short-vs-long discrimination remained
+  weak. This restores an exploratory evaluator path, not a promotion metric.
+
 - B04 direct-IPA microcorpus baseline is running on DGX2 using existing FLEURS
   Spanish/Italian references. It deliberately retains the absence of phone
   boundaries and is for cross-language atlas/blind material only.
