@@ -1,0 +1,60 @@
+# UPB Dual-DGX Log
+
+## 2026-11-29
+
+- Campaign initialized from the pasted Master Steer.
+- Vast evacuation artifacts are available on both DGX machines; no public
+  release or immutable parent was modified.
+- Shared preflight: both machines idle, ARM64/aarch64, NVIDIA GB10; storage is
+  1.1T free on DGX1 and 672G free on DGX2. Mixed23 and tokenizer hashes match.
+- Worker A and Worker B launched in isolated directories. Awaiting first
+  evidence before escalating compute.
+- Coordinator real-speech quantity probe: fixed local RMS-envelope duration on
+  1,497 annotated Beja targets (399 long/1,098 short) was only exploratory and
+  weak (pooled AUC 0.538; speaker A 0.581, speaker ZH 0.508). The existing XLSR
+  CTC probe also failed to discriminate the real calibration set. Neither is a
+  promotion metric; workers may continue exploratory learning with this
+  limitation recorded.
+- Worker B audit on DGX2: Southern-English /ɪ/ vs /iː/ mini-lab used 136 train
+  items from `kent02` and 61 held-out items from `kent03`. Atomic/factorized
+  target MSE overfit was 0.00918/0.01169, but held-out MSE was 1.18592/1.18747;
+  CTC long-fraction was 0.0077 short vs 0.0682 long. This is an exploratory
+  result with a quality/quantity confound and no promotion; it rejects no
+  universal representation, but does reject claiming current factorized
+  generalization.
+
+- Worker A contextual timeline run completed on DGX1. The new conditioner uses
+  current/previous/next phone identity plus quantity, progress and duration
+  (317,632 trainable parameters; 300 steps). It changed free-running
+  trajectories and durations, but did not stabilize them: four matched cases
+  changed by 0.0496--0.0701 waveform L1 and active durations ranged from 1.20
+  to 1.44 s versus 1.12--2.00 s baseline. This is EXPLORATORY only; no
+  phonetic improvement or preservation claim is supported.
+
+- Worker B same-speaker diagnostic completed on DGX2 using Beja speaker AA
+  with deterministic 201/51 train/test rows and 1,500 steps. Atomic and
+  factorized target-frame test MSE were 0.8247 and 0.8205 respectively;
+  global test MSE was 0.7675 and 0.7594. This is better than the migrated
+  cross-speaker split's target MSE (~1.00), but remains a latent prediction
+  diagnostic, not an acoustic phonetic result. The result makes speaker
+  variation a confirmed confound and justifies a matched speaker-conditioned
+  or mixed-speaker follow-up.
+
+- Current authoritative state check: both DGX GPUs are idle; all three new
+  result files and checkpoints exist on their respective evacuation trees.
+  The campaign is therefore active, not complete, and has not yet reached a
+  promotion-level phonetic result.
+
+- Worker B speaker-conditioned positive-control pilot completed on DGX2 after
+  correcting a migrated `/root/upb-remote` audio path (the first attempt was
+  an operational failure and produced no result). Training used 462 rows from
+  both Beja speakers, with 116 deterministic held-out rows, explicit 16-D
+  speaker conditioning and 1,500 steps. Atomic/factorized target-frame test
+  MSE was 0.6863/0.7006, versus 0.8247/0.8205 in the same-speaker-only
+  diagnostic and roughly 1.00 in the original speaker-disjoint run. This
+  supports speaker variation as a major confound in the mini-lab, but remains
+  latent prediction only and is not evidence of phonetic improvement.
+  Checkpoints: `worker-b/speaker_conditioned/atomic_1500.safetensors`
+  (SHA256 `9586db2335ce0b0a3c6ffb7730368379ebfbf2d4cc203daff057a830b1b489d2`)
+  and `factorized_1500.safetensors`
+  (SHA256 `7241af8505eab4ad63b073d04c169f0ff1d84a20d8e7f1f7db62aa87e3491f46`).

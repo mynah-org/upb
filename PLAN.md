@@ -1,0 +1,44 @@
+# UPB Dual-DGX Campaign
+
+Status: active. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer
+SHA `d2acc81a...1f7d66`.
+
+## Workstreams
+
+- DGX1 / Worker A: Pocket timeline conditioning, explicit occupancy/progress,
+  local preservation/EOS controls. Results must remain under the worker-A
+  directory.
+- DGX2 / Worker B: factorized phonetic acquisition laboratory, positive control,
+  then one held-out composition test. Results must remain under worker-B.
+- Coordinator: shared evaluator contract, hashes, matched denominators, GPU
+  ledger, cross-worker comparison and consolidation.
+
+## Gates
+
+1. Preflight GPU/storage/runtime and immutable hashes: PASS on both DGX.
+2. No new run may modify `hf_v3`, tokenizer or release worktrees.
+3. A waveform/latent change is exploratory until independently calibrated;
+   promotion requires local contrast evidence plus neighboring-content, EOS and
+   held-out checks.
+4. Every run records seed, parent hash, data manifest/hash, trainable parameter
+   count, effective steps, GPU time, peak VRAM, output denominator and failures.
+
+## Queue
+
+- [done/exploratory] Worker A: contextual Pocket timeline intervention; altered
+  trajectories but failed duration/preservation stability.
+- [done/exploratory] Worker B: cross-speaker factorized mini-lab; weak
+  generalization and no calibrated promotion.
+- [done/exploratory] Worker B: same-speaker diagnostic; improved latent error,
+  confirming speaker variation as a confound rather than phonetic success.
+- [done/exploratory] Worker B: matched mixed-speaker/speaker-conditioned
+  positive-control mini-lab; explicit speaker factor reduced held-out latent
+  error, but no phonetic promotion.
+- [next] Worker B: decode matched mini-lab outputs and run the existing
+  evaluator/calibration checks; if still weak, select a better-calibrated
+  contrast rather than escalating latent loss.
+- [next] Worker A: only after a usable positive control, compare an EOS/local
+  preservation-conditioned timeline; do not repeat static residual or
+  unregularized occupancy runs.
+- [active] Coordinator: evaluator calibration, hashes, matched denominators,
+  GPU ledger and consolidated blind material.
