@@ -48,8 +48,13 @@ SHA `d2acc81a...1f7d66`.
 - [done/negative] A01 terminal-EOS and A02 EOS-preservation controls: neither
   achieved local quantity control; do not spend further steps on EOS loss alone.
 - [done/exploratory] B04 Spanish/Italian microcorpus baseline and blind
-  material: 40/40 generations; CTC promotion remains unavailable until the
-  evaluator dependency is restored.
+  material: 40/40 generations; current CTC calibration remains too weak for
+  promotion.
+- [done/inconclusive] B03 held-out `h`-context composition: contextual inputs
+  improved global MSE but worsened the held-out target metric; no transfer
+  claim.
+- [next] B05 select a second capability only after defining a real-speech
+  calibration/control, rather than optimizing another latent proxy.
 - [next] Worker A: only after a usable positive control, compare an EOS/local
   preservation-conditioned timeline; do not repeat static residual or
   unregularized occupancy runs.

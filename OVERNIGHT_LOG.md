@@ -103,3 +103,10 @@
   Spanish and 15.168/15.328 s for Italian. These are baseline/reference and
   blind-listening assets only; IPA/transcript labels do not provide independent
   phone boundaries, so no rhotic/gemination correctness is claimed.
+
+- B03 held-out context composition completed on DGX2: training excluded all
+  rows whose target `a/a:` followed `h`; 15 held-out rows contained that
+  context. A speaker-conditioned factorized model reached target MSE 0.7024;
+  adding previous/next-phone embeddings reduced global test MSE to 0.6161 but
+  worsened target MSE to 0.7484. This is inconclusive/negative for target
+  compositional generalization and shows why global latent MSE is not enough.
