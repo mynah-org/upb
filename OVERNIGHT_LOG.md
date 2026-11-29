@@ -58,3 +58,17 @@
   (SHA256 `9586db2335ce0b0a3c6ffb7730368379ebfbf2d4cc203daff057a830b1b489d2`)
   and `factorized_1500.safetensors`
   (SHA256 `7241af8505eab4ad63b073d04c169f0ff1d84a20d8e7f1f7db62aa87e3491f46`).
+
+- New matched B01 2x2 completed on DGX2: atomic/factorized ×
+  speaker-conditioned/unconditioned, 462 train and 116 held-out rows, 1,500
+  steps each. Known-speaker held-out target MSE was 0.7663/0.7567 without
+  speaker conditioning and 0.6863/0.7006 with it. All four decoded diagnostic
+  WAVs were saved, but both synthetic short and long controls decoded to 1.44
+  s. This is an important negative control: lower latent error did not produce
+  measurable quantity control. No phonetic promotion.
+
+- New A01 EOS-aware timeline training completed on DGX1: atomic/factorized,
+  800 steps, 286,913/285,889 parameters. The objective adds an explicit
+  terminal-frame EOS auxiliary signal to the existing flow-conditioned
+  timeline; free-running evaluation is running through a matching EOS wrapper.
+  Training completion alone is not a phonetic or EOS success claim.

@@ -37,12 +37,14 @@ SHA `d2acc81a...1f7d66`.
   generalization and no calibrated promotion.
 - [done/exploratory] Worker B: same-speaker diagnostic; improved latent error,
   confirming speaker variation as a confound rather than phonetic success.
-- [done/exploratory] Worker B: matched mixed-speaker/speaker-conditioned
-  positive-control mini-lab; explicit speaker factor reduced held-out latent
-  error, but no phonetic promotion.
-- [next] Worker B: decode matched mini-lab outputs and run the existing
-  evaluator/calibration checks; if still weak, select a better-calibrated
-  contrast rather than escalating latent loss.
+- [done/exploratory] Worker B: matched 2x2 atomic/factorized ×
+  speaker-conditioned/unconditioned mini-lab; explicit speaker factor reduced
+  held-out latent error, but decoded short/long controls had identical length
+  and no phonetic promotion.
+- [active] Worker A: free-running evaluation of EOS-aware timeline arms.
+- [next] Worker B: run decoded-audio calibration checks, then use a held-out
+  base-phone quantity split or a better-calibrated contrast; do not escalate
+  latent loss alone.
 - [next] Worker A: only after a usable positive control, compare an EOS/local
   preservation-conditioned timeline; do not repeat static residual or
   unregularized occupancy runs.
