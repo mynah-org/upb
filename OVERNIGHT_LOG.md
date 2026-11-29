@@ -174,3 +174,10 @@
   1.44/1.12 s; factorized short 1.36/1.12 and long 1.28/1.12 s. This rejects
   “wrong injection point only” as a sufficient explanation; no phonetic
   promotion.
+
+- B09 resolved the missing-Allosaurus dependency on DGX2 (ARM64 wheel/source
+  install plus IPA model download) and calibrated it against 60 DoReCo rows,
+  169 annotated `a`/`a:` targets. It produced 123 valid independent decoded
+  duration features, but short/long duration AUC was only 0.523 (mean 46.8 ms
+  vs 49.8 ms). The recognizer is operational but not a promotion evaluator;
+  no quantity training was launched on this weak signal.

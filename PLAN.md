@@ -85,6 +85,9 @@ SHA `d2acc81a...1f7d66`.
 - [done/negative] B08 audit of the existing Italian quantity path: the six
   `kː`/`tː` CTC target spans were all one frame, so this microcorpus cannot
   supply independent duration supervision or promotion evidence.
+- [done/negative] B09 Allosaurus IPA calibration on 169 annotated Beja targets:
+  the recognizer executed, but its decoded vowel duration gave AUC 0.523
+  (123 valid targets), so it is not a promotion evaluator.
 - [next] Worker A: only after a usable positive control, compare an EOS/local
   preservation-conditioned timeline; do not repeat static residual or
   unregularized occupancy runs.
