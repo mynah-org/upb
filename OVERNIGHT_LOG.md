@@ -118,3 +118,10 @@
   target aggregation returned NaN on this short-span path and free-running
   durations changed without calibrated rhotic evidence. Preserve as
   EXPLORATORY_INCONCLUSIVE; do not call it a repair.
+
+- After fixing empty-target aggregation, B05's valid test subset (5 examples)
+  showed lower teacher-forced target flow loss: atomic 0.3429→0.3139 and
+  factorized 0.3382→0.3249. The CTC evaluator accepted all 8 generated WAVs,
+  but each requested `r`/`ɾ` was aligned to exactly one frame; because the
+  sequence is forced to the requested IPA, this is not independent rhotic
+  recognition. The result remains exploratory and unpromoted.

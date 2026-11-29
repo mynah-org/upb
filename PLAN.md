@@ -58,8 +58,12 @@ SHA `d2acc81a...1f7d66`.
 - [done/inconclusive] B05 CTC-span Spanish `r` pilot: alignment enabled the
   run, but short-span target aggregation and calibration were insufficient for
   a repair claim.
-- [next] B06 repair the flow-loss/evaluator denominator for sub-frame spans,
-  then rerun only if the corrected metric has a valid held-out control.
+- [done/diagnostic] B06 repaired empty-target aggregation and re-evaluated B05;
+  the target flow loss is finite, while generated CTC remains forced-label
+  evidence only.
+- [next] B07 select a capability with an independent acoustic evaluator, or
+  obtain blind native comparisons; do not keep escalating Spanish `r` on the
+  current proxy.
 - [next] Worker A: only after a usable positive control, compare an EOS/local
   preservation-conditioned timeline; do not repeat static residual or
   unregularized occupancy runs.
