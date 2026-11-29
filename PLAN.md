@@ -1,5 +1,11 @@
 # UPB Dual-DGX Campaign
 
+Canonical local research repository branch:
+`upb-dual-dgx-research-20261129`, initial commit `44533d9`.
+The parent release repository is read-only in this environment and is not
+modified. `.work/upb-dual-dgx/` is an execution mirror; this directory is the
+authoritative source and registry.
+
 Status: active. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer
 SHA `d2acc81a...1f7d66`.
 
