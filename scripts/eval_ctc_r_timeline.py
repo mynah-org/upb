@@ -85,7 +85,8 @@ def score_teacher_forced(arm, train_model, examples, device, gain):
         weights = 1 + 7 * feat["target"][0]
         vals.append((float((active_values * weights[valid[0]]).sum() / weights[valid[0]].sum()), float((base_values * weights[valid[0]]).sum() / weights[valid[0]].sum())))
         mask = feat["target"][0][valid[0]] > 0
-        target_vals.append((float(active_values[mask].mean()), float(base_values[mask].mean())))
+        if mask.any():
+            target_vals.append((float(active_values[mask].mean()), float(base_values[mask].mean())))
     return {"n": len(vals), "weighted_active": sum(x[0] for x in vals) / len(vals), "weighted_base": sum(x[1] for x in vals) / len(vals), "target_examples": len(target_vals), "target_active": sum(x[0] for x in target_vals) / len(target_vals) if target_vals else None, "target_base": sum(x[1] for x in target_vals) / len(target_vals) if target_vals else None}
 
 
