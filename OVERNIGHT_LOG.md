@@ -175,6 +175,25 @@
   “wrong injection point only” as a sufficient explanation; no phonetic
   promotion.
 
+- A07 tested a causal generated-state controller: current flow state `x`, text
+  timeline features and a recurrent hidden state were used at every generation
+  step, with no oracle timestamps. Two implementation failures were preserved
+  in the remote log (flattened-frame hidden shape, then fused GRUCell forward-AD
+  unsupported); replacing GRUCell with an elementary tanh recurrence made the
+  official LSD path executable. The 200-step pilot remained unstable: atomic
+  short 1.44/1.28 and long 3.04/0.88 s; factorized short 0.96/1.12 and long
+  1.28/1.12 s. This rejects a small causal-memory controller as a sufficient
+  fix; no phonetic promotion.
+
+- A06 tested a genuinely different injection point: the per-frame timeline
+  plan was added after Pocket flow `cond_embed` in 512-D hidden space and before
+  the AdaLN residual blocks, with the backbone frozen. Both arms trained for
+  300 steps (154,304 atomic / 153,280 factorized parameters) and ran causally.
+  Free-running durations remained unstable: atomic short 1.68/1.28 and long
+  1.44/1.12 s; factorized short 1.36/1.12 and long 1.28/1.12 s. This rejects
+  “wrong injection point only” as a sufficient explanation; no phonetic
+  promotion.
+
 - B09 resolved the missing-Allosaurus dependency on DGX2 (ARM64 wheel/source
   install plus IPA model download) and calibrated it against 60 DoReCo rows,
   169 annotated `a`/`a:` targets. It produced 123 valid independent decoded

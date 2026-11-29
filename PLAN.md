@@ -60,6 +60,10 @@ SHA `d2acc81a...1f7d66`.
 - [done/inconclusive] A06 later flow-hidden injection after `cond_embed`:
   causal and lower-parameter than A03, but free-running duration ordering still
   failed. Do not promote hidden-space trajectory changes as phonetic control.
+- [done/inconclusive] A07 causal current-state controller with elementary
+  recurrent memory: JVP-compatible and timestamp-free at inference, but still
+  unstable across seeds. GRUCell was rejected operationally because fused
+  forward-mode AD is unsupported on GB10; the replacement recurrence is saved.
 - [done/exploratory] B04 Spanish/Italian microcorpus baseline and blind
   material: 40/40 generations; current CTC calibration remains too weak for
   promotion.
