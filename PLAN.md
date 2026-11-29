@@ -57,6 +57,9 @@ SHA `d2acc81a...1f7d66`.
 - [done/inconclusive] A03 matched flow-only control: target teacher-forced
   losses decreased, but free-running durations remained unstable and global;
   EOS-aware terms were not the sole source of the drift.
+- [done/inconclusive] A06 later flow-hidden injection after `cond_embed`:
+  causal and lower-parameter than A03, but free-running duration ordering still
+  failed. Do not promote hidden-space trajectory changes as phonetic control.
 - [done/exploratory] B04 Spanish/Italian microcorpus baseline and blind
   material: 40/40 generations; current CTC calibration remains too weak for
   promotion.

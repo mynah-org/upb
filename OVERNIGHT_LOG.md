@@ -165,3 +165,12 @@
   single 20-ms CTC frame, just like the rhotic spans. This is a data/evaluator
   limitation, not evidence that the backbone lacks quantity competence. No new
   training was launched on this invalid supervision path.
+
+- A06 tested a genuinely different injection point: the per-frame timeline
+  plan was added after Pocket flow `cond_embed` in 512-D hidden space and before
+  the AdaLN residual blocks, with the backbone frozen. Both arms trained for
+  300 steps (154,304 atomic / 153,280 factorized parameters) and ran causally.
+  Free-running durations remained unstable: atomic short 1.68/1.28 and long
+  1.44/1.12 s; factorized short 1.36/1.12 and long 1.28/1.12 s. This rejects
+  “wrong injection point only” as a sufficient explanation; no phonetic
+  promotion.
