@@ -277,6 +277,15 @@ release-quality phonetic claim is justified.
   /t/ duration was `-40` ms. This is an encouraging generated acoustic signal,
   but its transcript-forced one-frame localization and duration confound keep
   it exploratory rather than a verified local phonetic capability.
+- C18 added generated specificity controls before treating C17 as voicing:
+  non-stop `/a/` and `/n/` center windows had much higher median log energy
+  (`-2.338` and `-2.051`) than `/t/` (`-4.321`) or `/d/` (`-3.359`), showing
+  that the strongest feature is not stop-specific. A corrected canonical-IPA
+  `/ɡ/` versus `/k/` matched control had only `+0.117` median log-energy and
+  `+0.021` median periodicity for `/ɡ/` (positive in 17/32 and 16/32 pairs),
+  with zero median duration difference. The C17 shift therefore remains a
+  generated token/window signal with unresolved acoustic specificity; no
+  cross-place compositional voicing claim follows.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

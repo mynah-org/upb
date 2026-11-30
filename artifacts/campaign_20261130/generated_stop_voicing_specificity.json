@@ -1,0 +1,3441 @@
+{
+  "status": "DIAGNOSTIC_SPECIFICITY_CONTROL",
+  "experiment": "generated_stop_voicing_specificity_controls",
+  "ctc_model_snapshot": "ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4",
+  "ctc_frame_s": 0.02,
+  "source_manifest": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/manifest.json",
+  "positive_reference": "artifacts/campaign_20261130/stop_voicing_endpoint_audit.json",
+  "records": [
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/alba_a_a_s11.wav",
+      "duration_s": 2.24,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.68,
+            "end_s": 0.7000000000000001,
+            "frames": 1
+          },
+          {
+            "start_s": 1.18,
+            "end_s": 1.2,
+            "frames": 1
+          }
+        ],
+        "score": -0.05390569195151329
+      },
+      "target_feature": [
+        -2.2799532413482666,
+        0.6515651941299438,
+        0.696268618106842
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/alba_a_a_s29.wav",
+      "duration_s": 1.36,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.38,
+            "end_s": 0.4,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          },
+          {
+            "start_s": 0.8200000000000001,
+            "end_s": 0.84,
+            "frames": 1
+          }
+        ],
+        "score": -0.14326199889183044
+      },
+      "target_feature": [
+        -2.321453332901001,
+        0.6598500609397888,
+        0.7060160040855408
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/alba_a_a_s47.wav",
+      "duration_s": 1.68,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.92,
+            "end_s": 0.9400000000000001,
+            "frames": 1
+          },
+          {
+            "start_s": 1.2,
+            "end_s": 1.22,
+            "frames": 1
+          },
+          {
+            "start_s": 1.48,
+            "end_s": 1.5,
+            "frames": 1
+          }
+        ],
+        "score": -0.050023652613162994
+      },
+      "target_feature": [
+        -2.1509950160980225,
+        0.6640303134918213,
+        0.6124668121337891
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/alba_a_a_s71.wav",
+      "duration_s": 1.76,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          },
+          {
+            "start_s": 0.72,
+            "end_s": 0.74,
+            "frames": 1
+          },
+          {
+            "start_s": 0.92,
+            "end_s": 0.96,
+            "frames": 2
+          }
+        ],
+        "score": -0.3077448010444641
+      },
+      "target_feature": [
+        -2.0221974849700928,
+        0.663348913192749,
+        0.6466068625450134
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "n",
+      "seed": 11,
+      "file": "wav/alba_a_n_s11.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.58,
+            "end_s": 0.6,
+            "frames": 1
+          },
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          }
+        ],
+        "score": -0.23774071037769318
+      },
+      "target_feature": [
+        -2.027259588241577,
+        0.6073974967002869,
+        0.3575073480606079
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "n",
+      "seed": 29,
+      "file": "wav/alba_a_n_s29.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.36,
+            "end_s": 0.38,
+            "frames": 1
+          },
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          },
+          {
+            "start_s": 0.8200000000000001,
+            "end_s": 0.84,
+            "frames": 1
+          }
+        ],
+        "score": -0.5565547347068787
+      },
+      "target_feature": [
+        -1.9361096620559692,
+        0.6371079683303833,
+        0.38101640343666077
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "n",
+      "seed": 47,
+      "file": "wav/alba_a_n_s47.wav",
+      "duration_s": 1.6,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.76,
+            "end_s": 0.78,
+            "frames": 1
+          },
+          {
+            "start_s": 0.86,
+            "end_s": 0.88,
+            "frames": 1
+          },
+          {
+            "start_s": 0.9,
+            "end_s": 0.92,
+            "frames": 1
+          }
+        ],
+        "score": -0.3850715458393097
+      },
+      "target_feature": [
+        -2.180974006652832,
+        0.6643272042274475,
+        0.38533830642700195
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "n",
+      "seed": 71,
+      "file": "wav/alba_a_n_s71.wav",
+      "duration_s": 1.36,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.36,
+            "end_s": 0.38,
+            "frames": 1
+          },
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          }
+        ],
+        "score": -0.43790432810783386
+      },
+      "target_feature": [
+        -2.010875701904297,
+        0.6453794240951538,
+        0.30611056089401245
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "k",
+      "seed": 11,
+      "file": "wav/alba_a_k_s11.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          },
+          {
+            "start_s": 0.68,
+            "end_s": 0.7000000000000001,
+            "frames": 1
+          }
+        ],
+        "score": -0.3468986749649048
+      },
+      "target_feature": [
+        -3.5363190174102783,
+        0.16726072132587433,
+        0.31142398715019226
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "k",
+      "seed": 29,
+      "file": "wav/alba_a_k_s29.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.36,
+            "end_s": 0.38,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.56,
+            "end_s": 0.58,
+            "frames": 1
+          }
+        ],
+        "score": -0.6035207509994507
+      },
+      "target_feature": [
+        -3.872710943222046,
+        0.24746626615524292,
+        0.08565537631511688
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "k",
+      "seed": 47,
+      "file": "wav/alba_a_k_s47.wav",
+      "duration_s": 1.68,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.8200000000000001,
+            "end_s": 0.84,
+            "frames": 1
+          },
+          {
+            "start_s": 0.9400000000000001,
+            "end_s": 0.96,
+            "frames": 1
+          },
+          {
+            "start_s": 1.04,
+            "end_s": 1.06,
+            "frames": 1
+          }
+        ],
+        "score": -0.055838532745838165
+      },
+      "target_feature": [
+        -4.052366256713867,
+        0.1553685963153839,
+        0.29669201374053955
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "a",
+      "target": "k",
+      "seed": 71,
+      "file": "wav/alba_a_k_s71.wav",
+      "duration_s": 1.04,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.4,
+            "end_s": 0.42,
+            "frames": 1
+          },
+          {
+            "start_s": 0.56,
+            "end_s": 0.58,
+            "frames": 1
+          },
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          }
+        ],
+        "score": -0.2608945369720459
+      },
+      "target_feature": [
+        -3.9899539947509766,
+        0.1981276571750641,
+        0.29510676860809326
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/alba_i_a_s11.wav",
+      "duration_s": 1.36,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.54,
+            "end_s": 0.56,
+            "frames": 1
+          },
+          {
+            "start_s": 0.7000000000000001,
+            "end_s": 0.72,
+            "frames": 1
+          },
+          {
+            "start_s": 0.92,
+            "end_s": 0.9400000000000001,
+            "frames": 1
+          }
+        ],
+        "score": -0.3750459551811218
+      },
+      "target_feature": [
+        -2.2357661724090576,
+        0.6119875311851501,
+        0.6758742332458496
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/alba_i_a_s29.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.42,
+            "end_s": 0.44,
+            "frames": 1
+          },
+          {
+            "start_s": 0.54,
+            "end_s": 0.56,
+            "frames": 1
+          },
+          {
+            "start_s": 0.8,
+            "end_s": 0.8200000000000001,
+            "frames": 1
+          }
+        ],
+        "score": -0.20340079069137573
+      },
+      "target_feature": [
+        -2.299180746078491,
+        0.6227375864982605,
+        0.7693756222724915
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/alba_i_a_s47.wav",
+      "duration_s": 1.44,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          },
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          },
+          {
+            "start_s": 0.78,
+            "end_s": 0.8,
+            "frames": 1
+          }
+        ],
+        "score": -0.6483021378517151
+      },
+      "target_feature": [
+        -2.355388641357422,
+        0.5545274615287781,
+        0.7787125110626221
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/alba_i_a_s71.wav",
+      "duration_s": 1.52,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.38,
+            "end_s": 0.4,
+            "frames": 1
+          },
+          {
+            "start_s": 0.68,
+            "end_s": 0.7000000000000001,
+            "frames": 1
+          },
+          {
+            "start_s": 0.8200000000000001,
+            "end_s": 0.84,
+            "frames": 1
+          }
+        ],
+        "score": -0.21688713133335114
+      },
+      "target_feature": [
+        -2.494450807571411,
+        0.5125702619552612,
+        0.6101064682006836
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "n",
+      "seed": 11,
+      "file": "wav/alba_i_n_s11.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          },
+          {
+            "start_s": 0.64,
+            "end_s": 0.66,
+            "frames": 1
+          }
+        ],
+        "score": -0.17927764356136322
+      },
+      "target_feature": [
+        -1.9821851253509521,
+        0.6914969682693481,
+        0.3284250795841217
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "n",
+      "seed": 29,
+      "file": "wav/alba_i_n_s29.wav",
+      "duration_s": 1.04,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.36,
+            "end_s": 0.38,
+            "frames": 1
+          },
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          },
+          {
+            "start_s": 0.9400000000000001,
+            "end_s": 0.96,
+            "frames": 1
+          }
+        ],
+        "score": -0.7438251972198486
+      },
+      "target_feature": [
+        -1.9997234344482422,
+        0.673774778842926,
+        0.34216752648353577
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "n",
+      "seed": 47,
+      "file": "wav/alba_i_n_s47.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          },
+          {
+            "start_s": 0.64,
+            "end_s": 0.66,
+            "frames": 1
+          },
+          {
+            "start_s": 0.74,
+            "end_s": 0.76,
+            "frames": 1
+          }
+        ],
+        "score": -0.5887289643287659
+      },
+      "target_feature": [
+        -2.324148416519165,
+        0.6284242868423462,
+        0.2295221984386444
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "n",
+      "seed": 71,
+      "file": "wav/alba_i_n_s71.wav",
+      "duration_s": 1.04,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.34,
+            "end_s": 0.36,
+            "frames": 1
+          },
+          {
+            "start_s": 0.42,
+            "end_s": 0.44,
+            "frames": 1
+          },
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          }
+        ],
+        "score": -0.45492660999298096
+      },
+      "target_feature": [
+        -2.0915887355804443,
+        0.6540099382400513,
+        0.3327329456806183
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "k",
+      "seed": 11,
+      "file": "wav/alba_i_k_s11.wav",
+      "duration_s": 1.44,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          },
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          },
+          {
+            "start_s": 0.7000000000000001,
+            "end_s": 0.72,
+            "frames": 1
+          }
+        ],
+        "score": -0.18976177275180817
+      },
+      "target_feature": [
+        -4.179065227508545,
+        0.2074344903230667,
+        0.3065592646598816
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "k",
+      "seed": 29,
+      "file": "wav/alba_i_k_s29.wav",
+      "duration_s": 1.92,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 1.48,
+            "end_s": 1.5,
+            "frames": 1
+          },
+          {
+            "start_s": 1.76,
+            "end_s": 1.78,
+            "frames": 1
+          },
+          {
+            "start_s": 1.84,
+            "end_s": 1.86,
+            "frames": 1
+          }
+        ],
+        "score": -0.09266526997089386
+      },
+      "target_feature": [
+        -4.884359359741211,
+        0.20780625939369202,
+        0.028641391545534134
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "k",
+      "seed": 47,
+      "file": "wav/alba_i_k_s47.wav",
+      "duration_s": 1.84,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.76,
+            "end_s": 0.78,
+            "frames": 1
+          },
+          {
+            "start_s": 0.9,
+            "end_s": 0.92,
+            "frames": 1
+          },
+          {
+            "start_s": 0.96,
+            "end_s": 0.98,
+            "frames": 1
+          }
+        ],
+        "score": -0.1439005583524704
+      },
+      "target_feature": [
+        -3.9268317222595215,
+        0.14868754148483276,
+        0.2673099637031555
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "i",
+      "target": "k",
+      "seed": 71,
+      "file": "wav/alba_i_k_s71.wav",
+      "duration_s": 1.12,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.36,
+            "end_s": 0.38,
+            "frames": 1
+          },
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          },
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          }
+        ],
+        "score": -0.3740336298942566
+      },
+      "target_feature": [
+        -4.621405124664307,
+        0.14482665061950684,
+        0.08185847848653793
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/alba_n_a_s11.wav",
+      "duration_s": 1.12,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          }
+        ],
+        "score": -0.3050442039966583
+      },
+      "target_feature": [
+        -1.8677386045455933,
+        0.6560625433921814,
+        0.5344480872154236
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/alba_n_a_s29.wav",
+      "duration_s": 1.52,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.8200000000000001,
+            "end_s": 0.84,
+            "frames": 1
+          }
+        ],
+        "score": -0.1731681376695633
+      },
+      "target_feature": [
+        -1.7589421272277832,
+        0.6906214356422424,
+        0.5133098363876343
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/alba_n_a_s47.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          },
+          {
+            "start_s": 0.7000000000000001,
+            "end_s": 0.72,
+            "frames": 1
+          }
+        ],
+        "score": -0.3099726140499115
+      },
+      "target_feature": [
+        -1.7620970010757446,
+        0.7388014197349548,
+        0.5914069414138794
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/alba_n_a_s71.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          }
+        ],
+        "score": -0.40561342239379883
+      },
+      "target_feature": [
+        -1.8860212564468384,
+        0.6134700775146484,
+        0.46974819898605347
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "n",
+      "seed": 11,
+      "file": "wav/alba_n_n_s11.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.66,
+            "end_s": 0.68,
+            "frames": 1
+          },
+          {
+            "start_s": 0.8,
+            "end_s": 0.8200000000000001,
+            "frames": 1
+          }
+        ],
+        "score": -0.30217018723487854
+      },
+      "target_feature": [
+        -1.8294404745101929,
+        0.724163830280304,
+        0.2643824517726898
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "n",
+      "seed": 29,
+      "file": "wav/alba_n_n_s29.wav",
+      "duration_s": 1.12,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.66,
+            "end_s": 0.68,
+            "frames": 1
+          },
+          {
+            "start_s": 0.78,
+            "end_s": 0.8,
+            "frames": 1
+          }
+        ],
+        "score": -0.41346168518066406
+      },
+      "target_feature": [
+        -1.8465116024017334,
+        0.7386969923973083,
+        0.23947522044181824
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "n",
+      "seed": 47,
+      "file": "wav/alba_n_n_s47.wav",
+      "duration_s": 2.08,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 1.36,
+            "end_s": 1.3800000000000001,
+            "frames": 1
+          },
+          {
+            "start_s": 1.6600000000000001,
+            "end_s": 1.68,
+            "frames": 1
+          }
+        ],
+        "score": -0.1559898853302002
+      },
+      "target_feature": [
+        -1.7467418909072876,
+        0.7215070128440857,
+        0.2832834720611572
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "n",
+      "seed": 71,
+      "file": "wav/alba_n_n_s71.wav",
+      "duration_s": 1.52,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          }
+        ],
+        "score": -0.45717743039131165
+      },
+      "target_feature": [
+        -1.6131619215011597,
+        0.6621964573860168,
+        0.5405554175376892
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "k",
+      "seed": 11,
+      "file": "wav/alba_n_k_s11.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          },
+          {
+            "start_s": 0.56,
+            "end_s": 0.58,
+            "frames": 1
+          },
+          {
+            "start_s": 0.74,
+            "end_s": 0.76,
+            "frames": 1
+          }
+        ],
+        "score": -0.4754441976547241
+      },
+      "target_feature": [
+        -1.8658009767532349,
+        0.6205776333808899,
+        0.358376145362854
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "k",
+      "seed": 29,
+      "file": "wav/alba_n_k_s29.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          },
+          {
+            "start_s": 0.66,
+            "end_s": 0.68,
+            "frames": 1
+          },
+          {
+            "start_s": 0.78,
+            "end_s": 0.8,
+            "frames": 1
+          }
+        ],
+        "score": -0.2567756175994873
+      },
+      "target_feature": [
+        -3.683849573135376,
+        0.27180373668670654,
+        0.4721710681915283
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "k",
+      "seed": 47,
+      "file": "wav/alba_n_k_s47.wav",
+      "duration_s": 1.04,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          },
+          {
+            "start_s": 0.7000000000000001,
+            "end_s": 0.72,
+            "frames": 1
+          },
+          {
+            "start_s": 0.98,
+            "end_s": 1.0,
+            "frames": 1
+          }
+        ],
+        "score": -0.5932589769363403
+      },
+      "target_feature": [
+        -2.4424641132354736,
+        0.5816097855567932,
+        0.14387023448944092
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "n",
+      "target": "k",
+      "seed": 71,
+      "file": "wav/alba_n_k_s71.wav",
+      "duration_s": 1.12,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.42,
+            "end_s": 0.44,
+            "frames": 1
+          },
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.72,
+            "end_s": 0.74,
+            "frames": 1
+          }
+        ],
+        "score": -0.45183244347572327
+      },
+      "target_feature": [
+        -3.8870909214019775,
+        0.1657668948173523,
+        0.6245264410972595
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/alba_m_a_s11.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          },
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          },
+          {
+            "start_s": 0.7000000000000001,
+            "end_s": 0.72,
+            "frames": 1
+          }
+        ],
+        "score": -0.5988714694976807
+      },
+      "target_feature": [
+        -1.7755206823349,
+        0.6461816430091858,
+        0.522545337677002
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/alba_m_a_s29.wav",
+      "duration_s": 1.44,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          }
+        ],
+        "score": -0.21486228704452515
+      },
+      "target_feature": [
+        -2.0395686626434326,
+        0.712388813495636,
+        0.5443896055221558
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/alba_m_a_s47.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          },
+          {
+            "start_s": 0.7000000000000001,
+            "end_s": 0.72,
+            "frames": 1
+          }
+        ],
+        "score": -0.5341488718986511
+      },
+      "target_feature": [
+        -1.7511988878250122,
+        0.7737482190132141,
+        0.561753511428833
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/alba_m_a_s71.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.42,
+            "end_s": 0.44,
+            "frames": 1
+          },
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.54,
+            "end_s": 0.56,
+            "frames": 1
+          }
+        ],
+        "score": -0.4767993092536926
+      },
+      "target_feature": [
+        -1.8099781274795532,
+        0.6518728733062744,
+        0.7306020855903625
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "n",
+      "seed": 11,
+      "file": "wav/alba_m_n_s11.wav",
+      "duration_s": 1.12,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          }
+        ],
+        "score": -0.45619454979896545
+      },
+      "target_feature": [
+        -1.8963686227798462,
+        0.6283482313156128,
+        0.43140512704849243
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "n",
+      "seed": 29,
+      "file": "wav/alba_m_n_s29.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.42,
+            "end_s": 0.44,
+            "frames": 1
+          },
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          }
+        ],
+        "score": -0.3151884973049164
+      },
+      "target_feature": [
+        -2.0579097270965576,
+        0.6423299312591553,
+        0.47103047370910645
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "n",
+      "seed": 47,
+      "file": "wav/alba_m_n_s47.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          },
+          {
+            "start_s": 0.68,
+            "end_s": 0.7000000000000001,
+            "frames": 1
+          }
+        ],
+        "score": -0.607311487197876
+      },
+      "target_feature": [
+        -1.6011183261871338,
+        0.7901392579078674,
+        0.27134037017822266
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "n",
+      "seed": 71,
+      "file": "wav/alba_m_n_s71.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.42,
+            "end_s": 0.44,
+            "frames": 1
+          },
+          {
+            "start_s": 0.54,
+            "end_s": 0.56,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          }
+        ],
+        "score": -0.6017555594444275
+      },
+      "target_feature": [
+        -1.7877161502838135,
+        0.6564377546310425,
+        0.22302570939064026
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "k",
+      "seed": 11,
+      "file": "wav/alba_m_k_s11.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          },
+          {
+            "start_s": 0.78,
+            "end_s": 0.8,
+            "frames": 1
+          }
+        ],
+        "score": -0.546329915523529
+      },
+      "target_feature": [
+        -3.7429614067077637,
+        0.36960288882255554,
+        0.20326818525791168
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "k",
+      "seed": 29,
+      "file": "wav/alba_m_k_s29.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          },
+          {
+            "start_s": 0.68,
+            "end_s": 0.7000000000000001,
+            "frames": 1
+          }
+        ],
+        "score": -0.4226891100406647
+      },
+      "target_feature": [
+        -3.407944679260254,
+        0.6568297147750854,
+        0.08010198175907135
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "k",
+      "seed": 47,
+      "file": "wav/alba_m_k_s47.wav",
+      "duration_s": 1.76,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 1.46,
+            "end_s": 1.48,
+            "frames": 1
+          },
+          {
+            "start_s": 1.6400000000000001,
+            "end_s": 1.6600000000000001,
+            "frames": 1
+          }
+        ],
+        "score": -0.6135713458061218
+      },
+      "target_feature": [
+        -3.128075361251831,
+        0.2881191372871399,
+        0.3054443299770355
+      ]
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "k",
+      "seed": 71,
+      "file": "wav/alba_m_k_s71.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.4,
+            "end_s": 0.42,
+            "frames": 1
+          },
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          },
+          {
+            "start_s": 0.56,
+            "end_s": 0.58,
+            "frames": 1
+          }
+        ],
+        "score": -0.6820859313011169
+      },
+      "target_feature": [
+        -1.7556886672973633,
+        0.6525638103485107,
+        0.6514849662780762
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/vctk_a_a_s11.wav",
+      "duration_s": 2.8,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.4,
+            "end_s": 0.42,
+            "frames": 1
+          },
+          {
+            "start_s": 0.54,
+            "end_s": 0.56,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          }
+        ],
+        "score": -0.06373000144958496
+      },
+      "target_feature": [
+        -4.278850555419922,
+        0.2778434455394745,
+        0.8521194458007812
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/vctk_a_a_s29.wav",
+      "duration_s": 1.36,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.72,
+            "end_s": 0.74,
+            "frames": 1
+          }
+        ],
+        "score": -0.1503382921218872
+      },
+      "target_feature": [
+        -2.355323314666748,
+        0.7687506079673767,
+        0.7138916254043579
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/vctk_a_a_s47.wav",
+      "duration_s": 0.88,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.1,
+            "end_s": 0.12,
+            "frames": 1
+          },
+          {
+            "start_s": 0.3,
+            "end_s": 0.32,
+            "frames": 1
+          },
+          {
+            "start_s": 0.34,
+            "end_s": 0.36,
+            "frames": 1
+          }
+        ],
+        "score": -0.2874147593975067
+      },
+      "target_feature": [
+        -8.755772590637207,
+        0.35491421818733215,
+        0.3007572889328003
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/vctk_a_a_s71.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.84,
+            "end_s": 0.86,
+            "frames": 1
+          }
+        ],
+        "score": -0.24599741399288177
+      },
+      "target_feature": [
+        -1.9855773448944092,
+        0.7357776761054993,
+        0.7770594954490662
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "n",
+      "seed": 11,
+      "file": "wav/vctk_a_n_s11.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.36,
+            "end_s": 0.38,
+            "frames": 1
+          },
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          }
+        ],
+        "score": -0.30183714628219604
+      },
+      "target_feature": [
+        -2.605137825012207,
+        0.7710498571395874,
+        0.2796345353126526
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "n",
+      "seed": 29,
+      "file": "wav/vctk_a_n_s29.wav",
+      "duration_s": 1.12,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.42,
+            "end_s": 0.44,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          }
+        ],
+        "score": -0.2810707688331604
+      },
+      "target_feature": [
+        -2.0437731742858887,
+        0.7990934252738953,
+        0.2561250627040863
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "n",
+      "seed": 47,
+      "file": "wav/vctk_a_n_s47.wav",
+      "duration_s": 1.36,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.12,
+            "end_s": 0.14,
+            "frames": 1
+          },
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          }
+        ],
+        "score": -0.24998189508914948
+      },
+      "target_feature": [
+        -8.675069808959961,
+        0.1567416787147522,
+        0.3484498858451843
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "n",
+      "seed": 71,
+      "file": "wav/vctk_a_n_s71.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.4,
+            "end_s": 0.42,
+            "frames": 1
+          },
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          }
+        ],
+        "score": -0.490412175655365
+      },
+      "target_feature": [
+        -2.0574612617492676,
+        0.7928984761238098,
+        0.2677096724510193
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "k",
+      "seed": 11,
+      "file": "wav/vctk_a_k_s11.wav",
+      "duration_s": 1.44,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          },
+          {
+            "start_s": 0.72,
+            "end_s": 0.74,
+            "frames": 1
+          }
+        ],
+        "score": -0.058454714715480804
+      },
+      "target_feature": [
+        -4.265875339508057,
+        0.3188915252685547,
+        0.1407269537448883
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "k",
+      "seed": 29,
+      "file": "wav/vctk_a_k_s29.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          }
+        ],
+        "score": -0.39241644740104675
+      },
+      "target_feature": [
+        -3.4639601707458496,
+        0.36772212386131287,
+        0.07959914952516556
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "k",
+      "seed": 47,
+      "file": "wav/vctk_a_k_s47.wav",
+      "duration_s": 0.88,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.12,
+            "end_s": 0.14,
+            "frames": 1
+          },
+          {
+            "start_s": 0.24,
+            "end_s": 0.26,
+            "frames": 1
+          },
+          {
+            "start_s": 0.26,
+            "end_s": 0.28,
+            "frames": 1
+          }
+        ],
+        "score": -0.35787487030029297
+      },
+      "target_feature": [
+        -8.433870315551758,
+        0.4064008295536041,
+        0.4580067992210388
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "a",
+      "target": "k",
+      "seed": 71,
+      "file": "wav/vctk_a_k_s71.wav",
+      "duration_s": 1.2,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.42,
+            "end_s": 0.44,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          }
+        ],
+        "score": -0.4864515960216522
+      },
+      "target_feature": [
+        -3.9922866821289062,
+        0.27167046070098877,
+        0.43780317902565
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/vctk_i_a_s11.wav",
+      "duration_s": 1.36,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.66,
+            "end_s": 0.68,
+            "frames": 1
+          }
+        ],
+        "score": -0.24462084472179413
+      },
+      "target_feature": [
+        -3.1159636974334717,
+        0.5827751755714417,
+        0.542274534702301
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/vctk_i_a_s29.wav",
+      "duration_s": 3.36,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.78,
+            "end_s": 0.8,
+            "frames": 1
+          },
+          {
+            "start_s": 1.94,
+            "end_s": 1.96,
+            "frames": 1
+          },
+          {
+            "start_s": 3.0,
+            "end_s": 3.02,
+            "frames": 1
+          }
+        ],
+        "score": -0.02440992183983326
+      },
+      "target_feature": [
+        -2.9293205738067627,
+        0.7103206515312195,
+        0.5106795430183411
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/vctk_i_a_s47.wav",
+      "duration_s": 1.12,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.38,
+            "end_s": 0.4,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.72,
+            "end_s": 0.74,
+            "frames": 1
+          }
+        ],
+        "score": -0.11870496720075607
+      },
+      "target_feature": [
+        -2.851909875869751,
+        0.7558107376098633,
+        0.6152579188346863
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/vctk_i_a_s71.wav",
+      "duration_s": 1.36,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.34,
+            "end_s": 0.36,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          }
+        ],
+        "score": -0.35823196172714233
+      },
+      "target_feature": [
+        -2.6919450759887695,
+        0.6168270111083984,
+        0.7644954919815063
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "n",
+      "seed": 11,
+      "file": "wav/vctk_i_n_s11.wav",
+      "duration_s": 1.04,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          }
+        ],
+        "score": -0.03317822143435478
+      },
+      "target_feature": [
+        -2.1374804973602295,
+        0.794623613357544,
+        0.3040716350078583
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "n",
+      "seed": 29,
+      "file": "wav/vctk_i_n_s29.wav",
+      "duration_s": 2.08,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.78,
+            "end_s": 0.8,
+            "frames": 1
+          },
+          {
+            "start_s": 1.52,
+            "end_s": 1.54,
+            "frames": 1
+          },
+          {
+            "start_s": 1.56,
+            "end_s": 1.58,
+            "frames": 1
+          }
+        ],
+        "score": -0.0482880175113678
+      },
+      "target_feature": [
+        -2.252415180206299,
+        0.7832995653152466,
+        0.26310405135154724
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "n",
+      "seed": 47,
+      "file": "wav/vctk_i_n_s47.wav",
+      "duration_s": 0.88,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.24,
+            "end_s": 0.26,
+            "frames": 1
+          },
+          {
+            "start_s": 0.4,
+            "end_s": 0.42,
+            "frames": 1
+          },
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          }
+        ],
+        "score": -0.025189973413944244
+      },
+      "target_feature": [
+        -2.1531429290771484,
+        0.7702181935310364,
+        0.31530430912971497
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "n",
+      "seed": 71,
+      "file": "wav/vctk_i_n_s71.wav",
+      "duration_s": 1.04,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.42,
+            "end_s": 0.44,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          }
+        ],
+        "score": -0.08006873726844788
+      },
+      "target_feature": [
+        -2.132434606552124,
+        0.7873636484146118,
+        0.250215083360672
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "k",
+      "seed": 11,
+      "file": "wav/vctk_i_k_s11.wav",
+      "duration_s": 2.16,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.34,
+            "end_s": 0.36,
+            "frames": 1
+          },
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          },
+          {
+            "start_s": 0.58,
+            "end_s": 0.6,
+            "frames": 1
+          }
+        ],
+        "score": -0.07532484829425812
+      },
+      "target_feature": [
+        -4.232481002807617,
+        0.165021613240242,
+        0.04853798449039459
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "k",
+      "seed": 29,
+      "file": "wav/vctk_i_k_s29.wav",
+      "duration_s": 1.04,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.4,
+            "end_s": 0.42,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.56,
+            "end_s": 0.58,
+            "frames": 1
+          }
+        ],
+        "score": -0.13491828739643097
+      },
+      "target_feature": [
+        -4.1869940757751465,
+        0.2284659594297409,
+        0.05745841935276985
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "k",
+      "seed": 47,
+      "file": "wav/vctk_i_k_s47.wav",
+      "duration_s": 1.04,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.28,
+            "end_s": 0.3,
+            "frames": 1
+          },
+          {
+            "start_s": 0.38,
+            "end_s": 0.4,
+            "frames": 1
+          },
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          }
+        ],
+        "score": -0.27013862133026123
+      },
+      "target_feature": [
+        -5.5203657150268555,
+        0.1938825398683548,
+        0.05570537596940994
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "i",
+      "target": "k",
+      "seed": 71,
+      "file": "wav/vctk_i_k_s71.wav",
+      "duration_s": 1.68,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          },
+          {
+            "start_s": 1.1400000000000001,
+            "end_s": 1.16,
+            "frames": 1
+          }
+        ],
+        "score": -0.12641854584217072
+      },
+      "target_feature": [
+        -4.212722301483154,
+        0.16823625564575195,
+        0.066221222281456
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/vctk_n_a_s11.wav",
+      "duration_s": 2.0,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.58,
+            "end_s": 0.6,
+            "frames": 1
+          },
+          {
+            "start_s": 0.64,
+            "end_s": 0.66,
+            "frames": 1
+          },
+          {
+            "start_s": 0.9,
+            "end_s": 0.92,
+            "frames": 1
+          }
+        ],
+        "score": -0.12286834418773651
+      },
+      "target_feature": [
+        -1.9542417526245117,
+        0.7853739857673645,
+        0.6009548306465149
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/vctk_n_a_s29.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.06,
+            "end_s": 0.08,
+            "frames": 1
+          },
+          {
+            "start_s": 0.16,
+            "end_s": 0.18,
+            "frames": 1
+          },
+          {
+            "start_s": 0.74,
+            "end_s": 0.76,
+            "frames": 1
+          }
+        ],
+        "score": -0.2921804189682007
+      },
+      "target_feature": [
+        -7.863620281219482,
+        0.23156367242336273,
+        0.4581206738948822
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/vctk_n_a_s47.wav",
+      "duration_s": 0.88,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.06,
+            "end_s": 0.08,
+            "frames": 1
+          },
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          },
+          {
+            "start_s": 0.74,
+            "end_s": 0.76,
+            "frames": 1
+          }
+        ],
+        "score": -0.3765941858291626
+      },
+      "target_feature": [
+        -8.151224136352539,
+        0.23999181389808655,
+        0.474567174911499
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/vctk_n_a_s71.wav",
+      "duration_s": 0.88,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.06,
+            "end_s": 0.08,
+            "frames": 1
+          },
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          },
+          {
+            "start_s": 0.84,
+            "end_s": 0.86,
+            "frames": 1
+          }
+        ],
+        "score": -0.3701140582561493
+      },
+      "target_feature": [
+        -7.4985551834106445,
+        0.181659534573555,
+        0.39580586552619934
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "n",
+      "seed": 11,
+      "file": "wav/vctk_n_n_s11.wav",
+      "duration_s": 1.44,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          },
+          {
+            "start_s": 0.76,
+            "end_s": 0.78,
+            "frames": 1
+          },
+          {
+            "start_s": 0.88,
+            "end_s": 0.9,
+            "frames": 1
+          }
+        ],
+        "score": -0.15432330965995789
+      },
+      "target_feature": [
+        -1.7761805057525635,
+        0.8060427308082581,
+        0.28377676010131836
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "n",
+      "seed": 29,
+      "file": "wav/vctk_n_n_s29.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.0,
+            "end_s": 0.02,
+            "frames": 1
+          },
+          {
+            "start_s": 0.06,
+            "end_s": 0.08,
+            "frames": 1
+          },
+          {
+            "start_s": 0.74,
+            "end_s": 0.76,
+            "frames": 1
+          }
+        ],
+        "score": -0.3047817349433899
+      },
+      "target_feature": [
+        -8.517595291137695,
+        0.30001065135002136,
+        0.31958338618278503
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "n",
+      "seed": 47,
+      "file": "wav/vctk_n_n_s47.wav",
+      "duration_s": 1.12,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.26,
+            "end_s": 0.28,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.7000000000000001,
+            "end_s": 0.72,
+            "frames": 1
+          }
+        ],
+        "score": -0.1675458401441574
+      },
+      "target_feature": [
+        -1.86690092086792,
+        0.8009092211723328,
+        0.311130553483963
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "n",
+      "seed": 71,
+      "file": "wav/vctk_n_n_s71.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.22,
+            "end_s": 0.24,
+            "frames": 1
+          },
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          },
+          {
+            "start_s": 0.84,
+            "end_s": 0.88,
+            "frames": 2
+          }
+        ],
+        "score": -0.19537077844142914
+      },
+      "target_feature": [
+        -2.2314536571502686,
+        0.7636398077011108,
+        0.21116910874843597
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "k",
+      "seed": 11,
+      "file": "wav/vctk_n_k_s11.wav",
+      "duration_s": 1.36,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          },
+          {
+            "start_s": 0.8200000000000001,
+            "end_s": 0.84,
+            "frames": 1
+          },
+          {
+            "start_s": 1.0,
+            "end_s": 1.02,
+            "frames": 1
+          }
+        ],
+        "score": -0.06649964302778244
+      },
+      "target_feature": [
+        -3.9942288398742676,
+        0.17971035838127136,
+        0.15843342244625092
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "k",
+      "seed": 29,
+      "file": "wav/vctk_n_k_s29.wav",
+      "duration_s": 0.96,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.0,
+            "end_s": 0.02,
+            "frames": 1
+          },
+          {
+            "start_s": 0.06,
+            "end_s": 0.08,
+            "frames": 1
+          },
+          {
+            "start_s": 0.78,
+            "end_s": 0.8,
+            "frames": 1
+          }
+        ],
+        "score": -0.37456175684928894
+      },
+      "target_feature": [
+        -8.301993370056152,
+        0.30789268016815186,
+        0.3403531610965729
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "k",
+      "seed": 47,
+      "file": "wav/vctk_n_k_s47.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.34,
+            "end_s": 0.36,
+            "frames": 1
+          },
+          {
+            "start_s": 0.48,
+            "end_s": 0.5,
+            "frames": 1
+          },
+          {
+            "start_s": 0.7000000000000001,
+            "end_s": 0.72,
+            "frames": 1
+          }
+        ],
+        "score": -0.25412237644195557
+      },
+      "target_feature": [
+        -4.8238301277160645,
+        0.2877540588378906,
+        0.2734939754009247
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "n",
+      "target": "k",
+      "seed": 71,
+      "file": "wav/vctk_n_k_s71.wav",
+      "duration_s": 1.12,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.22,
+            "end_s": 0.24,
+            "frames": 1
+          },
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.64,
+            "frames": 2
+          }
+        ],
+        "score": -0.5967416763305664
+      },
+      "target_feature": [
+        -4.383039474487305,
+        0.30894094705581665,
+        0.5618020296096802
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/vctk_m_a_s11.wav",
+      "duration_s": 1.12,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.5,
+            "end_s": 0.52,
+            "frames": 1
+          },
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          }
+        ],
+        "score": -0.4564793109893799
+      },
+      "target_feature": [
+        -2.3876216411590576,
+        0.7200087308883667,
+        0.3841448724269867
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/vctk_m_a_s29.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.06,
+            "end_s": 0.08,
+            "frames": 1
+          },
+          {
+            "start_s": 1.0,
+            "end_s": 1.02,
+            "frames": 1
+          },
+          {
+            "start_s": 1.24,
+            "end_s": 1.26,
+            "frames": 1
+          }
+        ],
+        "score": -0.3064424395561218
+      },
+      "target_feature": [
+        -8.101091384887695,
+        0.14993800222873688,
+        0.3333462178707123
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/vctk_m_a_s47.wav",
+      "duration_s": 0.88,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.06,
+            "end_s": 0.08,
+            "frames": 1
+          },
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          },
+          {
+            "start_s": 0.84,
+            "end_s": 0.86,
+            "frames": 1
+          }
+        ],
+        "score": -0.39551079273223877
+      },
+      "target_feature": [
+        -8.025487899780273,
+        0.17763057351112366,
+        0.44305458664894104
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/vctk_m_a_s71.wav",
+      "duration_s": 0.72,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.06,
+            "end_s": 0.08,
+            "frames": 1
+          },
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          },
+          {
+            "start_s": 0.68,
+            "end_s": 0.7000000000000001,
+            "frames": 1
+          }
+        ],
+        "score": -0.4854419231414795
+      },
+      "target_feature": [
+        -7.141658306121826,
+        0.18295204639434814,
+        0.3665214478969574
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "n",
+      "seed": 11,
+      "file": "wav/vctk_m_n_s11.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.62,
+            "end_s": 0.64,
+            "frames": 1
+          },
+          {
+            "start_s": 0.74,
+            "end_s": 0.76,
+            "frames": 1
+          },
+          {
+            "start_s": 0.88,
+            "end_s": 0.9,
+            "frames": 1
+          }
+        ],
+        "score": -0.13372258841991425
+      },
+      "target_feature": [
+        -1.759464979171753,
+        0.8019477128982544,
+        0.28533878922462463
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "n",
+      "seed": 29,
+      "file": "wav/vctk_m_n_s29.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.06,
+            "end_s": 0.08,
+            "frames": 1
+          },
+          {
+            "start_s": 0.74,
+            "end_s": 0.76,
+            "frames": 1
+          },
+          {
+            "start_s": 1.24,
+            "end_s": 1.26,
+            "frames": 1
+          }
+        ],
+        "score": -0.3141847252845764
+      },
+      "target_feature": [
+        -7.787738800048828,
+        0.13116468489170074,
+        0.2961485683917999
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "n",
+      "seed": 47,
+      "file": "wav/vctk_m_n_s47.wav",
+      "duration_s": 0.88,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.38,
+            "end_s": 0.4,
+            "frames": 1
+          },
+          {
+            "start_s": 0.46,
+            "end_s": 0.48,
+            "frames": 1
+          },
+          {
+            "start_s": 0.58,
+            "end_s": 0.6,
+            "frames": 1
+          }
+        ],
+        "score": -0.32566970586776733
+      },
+      "target_feature": [
+        -2.8453173637390137,
+        0.7507871985435486,
+        0.24286697804927826
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "n",
+      "seed": 71,
+      "file": "wav/vctk_m_n_s71.wav",
+      "duration_s": 1.04,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.22,
+            "end_s": 0.24,
+            "frames": 1
+          },
+          {
+            "start_s": 0.24,
+            "end_s": 0.26,
+            "frames": 1
+          },
+          {
+            "start_s": 0.38,
+            "end_s": 0.4,
+            "frames": 1
+          }
+        ],
+        "score": -0.3215806484222412
+      },
+      "target_feature": [
+        -2.072808027267456,
+        0.768096387386322,
+        0.2251424491405487
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "k",
+      "seed": 11,
+      "file": "wav/vctk_m_k_s11.wav",
+      "duration_s": 1.36,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.6,
+            "end_s": 0.62,
+            "frames": 1
+          },
+          {
+            "start_s": 0.72,
+            "end_s": 0.74,
+            "frames": 1
+          },
+          {
+            "start_s": 0.92,
+            "end_s": 0.9400000000000001,
+            "frames": 1
+          }
+        ],
+        "score": -0.3528470993041992
+      },
+      "target_feature": [
+        -4.6688361167907715,
+        0.053852107375860214,
+        0.3925780653953552
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "k",
+      "seed": 29,
+      "file": "wav/vctk_m_k_s29.wav",
+      "duration_s": 1.28,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.06,
+            "end_s": 0.08,
+            "frames": 1
+          },
+          {
+            "start_s": 0.74,
+            "end_s": 0.76,
+            "frames": 1
+          },
+          {
+            "start_s": 1.24,
+            "end_s": 1.26,
+            "frames": 1
+          }
+        ],
+        "score": -0.3236342668533325
+      },
+      "target_feature": [
+        -7.841017246246338,
+        0.10650254786014557,
+        0.299726665019989
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "k",
+      "seed": 47,
+      "file": "wav/vctk_m_k_s47.wav",
+      "duration_s": 1.04,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.22,
+            "end_s": 0.24,
+            "frames": 1
+          },
+          {
+            "start_s": 0.4,
+            "end_s": 0.42,
+            "frames": 1
+          },
+          {
+            "start_s": 0.52,
+            "end_s": 0.54,
+            "frames": 1
+          }
+        ],
+        "score": -0.36534222960472107
+      },
+      "target_feature": [
+        -4.401769161224365,
+        0.2977468967437744,
+        0.48314452171325684
+      ]
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "k",
+      "seed": 71,
+      "file": "wav/vctk_m_k_s71.wav",
+      "duration_s": 1.12,
+      "alignment": {
+        "status": "OK",
+        "spans": [
+          {
+            "start_s": 0.18,
+            "end_s": 0.2,
+            "frames": 1
+          },
+          {
+            "start_s": 0.32,
+            "end_s": 0.34,
+            "frames": 1
+          },
+          {
+            "start_s": 0.44,
+            "end_s": 0.46,
+            "frames": 1
+          }
+        ],
+        "score": -0.4474533796310425
+      },
+      "target_feature": [
+        -3.8415026664733887,
+        0.2480323612689972,
+        0.5272727012634277
+      ]
+    }
+  ],
+  "failures": [
+    {
+      "file": "wav/alba_a_g_s11.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_a_g_s29.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_a_g_s47.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_a_g_s71.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_i_g_s11.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_i_g_s29.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_i_g_s47.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_i_g_s71.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_n_g_s11.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_n_g_s29.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_n_g_s47.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_n_g_s71.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_m_g_s11.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_m_g_s29.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_m_g_s47.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/alba_m_g_s71.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_a_g_s11.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_a_g_s29.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_a_g_s47.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_a_g_s71.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_i_g_s11.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_i_g_s29.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_i_g_s47.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_i_g_s71.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_n_g_s11.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_n_g_s29.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_n_g_s47.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_n_g_s71.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_m_g_s11.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_m_g_s29.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_m_g_s47.wav",
+      "error": "KeyError: 'g'"
+    },
+    {
+      "file": "wav/vctk_m_g_s71.wav",
+      "error": "KeyError: 'g'"
+    }
+  ],
+  "summary": {
+    "a": {
+      "records": 32,
+      "median_log_energy": -2.338388442993164,
+      "median_periodicity": 0.6488734483718872,
+      "median_low_frequency_ratio": 0.5765802264213562,
+      "median_target_frames": 1.0,
+      "one_frame_fraction": 1.0
+    },
+    "k": {
+      "records": 32,
+      "median_log_energy": -4.023297309875488,
+      "median_periodicity": 0.24774931371212006,
+      "median_low_frequency_ratio": 0.2958993911743164,
+      "median_target_frames": 1.0,
+      "one_frame_fraction": 1.0
+    },
+    "n": {
+      "records": 32,
+      "median_log_energy": -2.050617218017578,
+      "median_periodicity": 0.7228354215621948,
+      "median_low_frequency_ratio": 0.2907436788082123,
+      "median_target_frames": 1.0,
+      "one_frame_fraction": 1.0
+    }
+  },
+  "positive_reference_summary": {
+    "t": {
+      "records": 32,
+      "median_log_energy": -4.3206562995910645
+    },
+    "d": {
+      "records": 32,
+      "median_log_energy": -3.3587446212768555
+    }
+  },
+  "interpretation": "These are transcript-located acoustic specificity controls. Non-stop targets can be energetic or voiced and are not expected to be clean negative classes; EOS failures and one-frame spans remain explicit and no phonetic promotion follows."
+}

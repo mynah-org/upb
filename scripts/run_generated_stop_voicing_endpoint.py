@@ -59,9 +59,6 @@ def main() -> None:
     parser.add_argument("--expected-model-sha256")
     parser.add_argument("--manifest-out", type=Path)
     args = parser.parse_args()
-    if set(args.targets) != {"t", "d"}:
-        raise ValueError("the matched voicing battery requires exactly targets t and d")
-
     config = args.config.expanduser().absolute()
     model_path = config.parent / "model.safetensors"
     if not config.is_file() or not model_path.is_file():
@@ -120,7 +117,7 @@ def main() -> None:
     manifest = {
         "status": "COMPLETE",
         "experiment": "generated_stop_voicing_endpoint",
-        "hypothesis": "A requested voiced stop changes local closure voicing relative to a matched voiceless stop while preserving context.",
+        "hypothesis": "A requested stop changes local closure voicing relative to a matched stop, while non-stop targets provide specificity controls.",
         "interpretation_contract": "The endpoint battery is diagnostic; independent natural/codec calibration, local alignment and neighboring-content checks are required for phonetic claims.",
         "model": {"config_filename": config.name, "model_filename": model_path.name, "model_sha256": model_hash, "parameters": int(sum(p.numel() for p in model.parameters()))},
         "tokenizer_sha256": sha256(config.parent / "tokenizer.json") if (config.parent / "tokenizer.json").is_file() else None,

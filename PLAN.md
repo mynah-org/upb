@@ -7,7 +7,7 @@ The parent release repository is read-only in this environment and is not
 modified. Any execution mirror is configured locally; this directory is the
 authoritative source and registry.
 
-Status: active portable campaign; C01–C17 are recorded as evaluator,
+Status: active portable campaign; C01–C18 are recorded as evaluator,
 controlled-supervision and compositionality diagnostics. No promotion gate has
 passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 `d2acc81a...1f7d66`.
@@ -195,6 +195,9 @@ phonetic claims require independent acoustic or blind/native evidence.
   gives a promising /d/ versus /t/ score shift with near-preserved neighbors,
   but all generated target spans are one CTC frame and duration shifts remain;
   no local phonetic promotion follows.
+- [x] Run stop-voicing specificity controls across non-stops and a held-out
+  place contrast. C18 finds non-stop energy confounding and no reliable
+  `/ɡ/-/k/` transfer; do not promote the C17 score as reusable voicing.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.
