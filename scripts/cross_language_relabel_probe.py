@@ -35,6 +35,7 @@ def main() -> None:
     ap.add_argument("--model-dir", type=Path, required=True); ap.add_argument("--pocket-root", type=Path, required=True)
     ap.add_argument("--phoneme-root", type=Path, required=True); ap.add_argument("--voice", type=Path, action="append", nargs=2, required=True)
     ap.add_argument("--out", type=Path, required=True); ap.add_argument("--seed", type=int, action="append", default=None)
+    ap.add_argument("--experiment-id", default="A25-cross-language-relabel-probe")
     args = ap.parse_args(); args.out.parent.mkdir(parents=True, exist_ok=True); wav_root=args.out.parent/"wav"; wav_root.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0,str(args.phoneme_root)); sys.path.insert(0,str(args.pocket_root))
     from hybrid.tts.phonemes.batch import PhonemeBatchTTS
@@ -46,7 +47,7 @@ def main() -> None:
             for seed in args.seed or [11,29]:
                 started=time.time(); wave=tts.generate([(text,voice)],seed=seed)[0]; name=f"{label}_{case_id}_s{seed}.wav"; sf.write(wav_root/name,np.asarray(wave,dtype="float32"),24000)
                 records.append({"voice":label,"voice_sha256":sha256(path),"case_id":case_id,"text":text,"requested_property":requested,"seed":seed,"file":f"wav/{name}","duration_s":len(wave)/24000,"elapsed_s":time.time()-started})
-    result={"status":"COMPLETE","experiment":"A25-cross-language-relabel-probe","model_sha256":sha256(args.model_dir/"model.safetensors"),"tokenizer_sha256":sha256(args.model_dir/"tokenizer.json"),"guided":{"cfg":1.0,"temperature":0.3,"eos_threshold":-4.0,"eos_countdown":1,"lsd_steps":1},"records":records,"interpretation":"Accessibility and relabelling audio artifact only; alternate spelling success would not prove an independent motor primitive and requires class-blind acoustic/free-recognition/listening validation."}
+    result={"status":"COMPLETE","experiment":args.experiment_id,"model_sha256":sha256(args.model_dir/"model.safetensors"),"tokenizer_sha256":sha256(args.model_dir/"tokenizer.json"),"guided":{"cfg":1.0,"temperature":0.3,"eos_threshold":-4.0,"eos_countdown":1,"lsd_steps":1},"records":records,"interpretation":"Accessibility and relabelling audio artifact only; alternate spelling success would not prove an independent motor primitive and requires class-blind acoustic/free-recognition/listening validation."}
     args.out.write_text(json.dumps(result,ensure_ascii=False,indent=2,default=str)+"\n"); print(json.dumps({"status":result["status"],"records":len(records)},indent=2))
 
 
