@@ -12,6 +12,14 @@ controlled-supervision and compositionality diagnostics. No promotion gate has
 passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 `d2acc81a...1f7d66`.
 
+Execution update: P0 is complete. Corrected guided/unguided generation A16 and
+per-head attention B18 are complete at the artifact level; their queue
+classifier status is `INCONCLUSIVE` because these diagnostic entries did not
+declare pass statuses. A13–A15 and B12–B17 are preserved as pre-artifact
+implementation failures, not scientific negatives. The next decision uses
+A16/B18 plus independent acoustic and recognition audits before negative-CFG,
+Best-of-N or training.
+
 ## Current compact discriminative block
 
 This is the current execution order. It is deliberately short and diagnostic;

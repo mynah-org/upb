@@ -34,13 +34,14 @@ Immutable model and tokenizer:
 | Worker A | `dgx` / `spark-950f` | queue worker alive; GPU 0% at audit |
 | Worker B | `dgx2` / `edgexpert-944a` | queue worker alive; GPU 0% at audit |
 
-At the 2026-11-30 SSH audit, both persistent queue workers were alive in their
-documented tmux sessions, both GPUs reported 0% utilization, and no active UPB
-training/evaluation child process was present. The DGX1 collector was also
-alive. Queue manifests show all configured entries already terminal
-(`COMPLETE_HISTORY`, `INCONCLUSIVE` or `SKIPPED`). No worker was restarted and
-no duplicate job was launched. Exact runtime roots remain external execution
-state, not repository identity.
+At the initial 2026-11-30 SSH audit, both persistent queue workers were alive
+in their documented tmux sessions. They subsequently owned the queued A/B
+diagnostic retries; no direct GPU process or duplicate worker was launched.
+The latest verified state has A16 and B18 terminal with complete result files;
+their generic queue classifier reports `INCONCLUSIVE` because exploratory
+entries do not declare pass statuses. All earlier loader, tokenizer-span,
+serialization and variable-history failures remain in the runtime ledger.
+Exact runtime roots remain external execution state, not repository identity.
 
 Worker commands use `${UPB_PYTHON}`, coordinator path
 `${UPB_COORDINATOR_ROOT}`, research root `${UPB_RESEARCH_ROOT}`, and runtime
@@ -49,12 +50,22 @@ collector command lines include implementation commit `91fa20f`.
 
 ## Queue and runtime state
 
-- DGX1 queue: A05, A08, A09, A10, A11 and A12 completed as
-  `INCONCLUSIVE`; historical A01–A04/A06/A07 are preserved as
-  `COMPLETE_HISTORY`.
-- DGX2 queue: B10 and B11 completed as `INCONCLUSIVE`; B01–B04/B06–B09 are
-  `COMPLETE_HISTORY`; B05 is explicitly `SKIPPED` because no canonical
-  shared-vs-independent trainer was available.
+- DGX1 historical queue remains preserved; A13–A15 are terminal failures before
+  a valid final artifact, and A16 completed generation plus manifest writing.
+  A16 contains 80 paired WAVs (2 voices × 10 cases × 2 seeds), with the model
+  hash verified. Its original tokenizer-match boolean was false only because
+  the script constant omitted the final checksum character; the measured
+  digest is the canonical 64-character tokenizer hash.
+- DGX2 historical queue remains preserved; B12–B17 are terminal instrumentation
+  failures with causes recorded in the queue and logs. B18 completed a
+  20-record per-layer/per-head attention artifact (24 layers × 16 heads, 2
+  voices × 5 cases × 2 seeds). This is an alignment candidate, not phonetic or
+  causal evidence.
+- P0 CPU audit completed on 1,068 manifest rows: Unigram lengths p50/p90/p99/max
+  `25/130/258/303`, compact gesture lengths `23/158/301/374`, 356/341 rows
+  above 50 tokens; 58 observed single characters, 56 native tokenizer rows,
+  and byte fallback on the zero-width joiner and rare modifier path. Artifact:
+  `/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/p0_tokenizer_length_audit.json`.
 - Runtime roots:
   - Worker A: `${UPB_DGX1_RUNTIME}`
   - Worker B: `${UPB_DGX2_RUNTIME}`
@@ -91,15 +102,27 @@ DGX evacuation trees where applicable.
 
 ## Current execution block after cross-review v2
 
-The next action is a compact P0 plus concurrent A1–A4/B1–B2 block, not
-another static residual, timeline sweep or generic localizer campaign. P0 is
-CPU-only: tokenizer/byte-fallback and prefix-length audit, executable
-EOS/mask/gradient-path checks, and a fresh remote queue-ledger check. Worker A
-then runs the corrected guided-regime, relabelling, negative-CFG and validated
-best-of-N diagnostics; Worker B runs length-stratified segmentation, per-head
-attention and mid-layer representation probes. No training begins until these
-artifacts select the serving regime and input unit. The planned envelope is
-12–18 aggregate GPU-hours, measured rather than assumed.
+The compact P0 and the first corrected A/B integrity probes are now executed.
+The next information-bearing action is to analyze the complete A16/B18
+artifacts with independent transcript/acoustic/listening checks, then run the
+negative-phonetic-CFG and Best-of-N accessibility controls if the decoder
+matrix is usable. No phonetic promotion or training decision follows from
+generation, attention, or queue completion alone. The planned 12–18 aggregate
+GPU-hour envelope remains active through the persistent queues.
+
+## Corrected diagnostic artifacts — 2026-11-30
+
+- A16 uses the historical guided sampler (`cfg=2`, temperature `.3`, EOS
+  threshold `-1`, countdown `1`, 5-second voice prompt) against explicit
+  unguided `TTSModel.generate_audio`. It covers carrier-like IPA and isolated/
+  OOD strings, two voices and paired seeds. The two maximum-length warnings
+  are retained as an EOS finding, not hidden.
+- B18 captures per-layer/per-head guided attention after contextual tokenizer
+  offsets and variable generated-history lengths were handled correctly. The
+  target spans are token-level; fused pieces such as `ro` can include a
+  neighboring character, so no phone-level alignment claim is allowed.
+- Both are complete execution baselines. Acoustic realization, surrounding
+  preservation, transcript independence and held-out validation remain open.
 
 ## Historical immediate next actions
 

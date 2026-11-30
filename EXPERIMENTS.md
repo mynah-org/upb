@@ -102,6 +102,21 @@ cd "$UPB_COORDINATOR_ROOT"
 | B10 | counterfactual acoustic pair generation `INCONCLUSIVE` | `counterfactual_acoustic_pairs.py --rows-per-speaker 30` | runtime B10 run directory |
 | B11 | waveform evaluator replication `INCONCLUSIVE` | `phonetic_evaluator.py --window-s 0.24` | runtime B11 run directory |
 
+## Corrected integrity-reset execution — 2026-11-30
+
+These entries are preserved separately from C01–C30. `FAILED` means the
+runner stopped before a valid final artifact; it is not a scientific negative.
+The queue worker reports `INCONCLUSIVE` for A16/B18 because their entries did
+not declare pass-status values, although both result files are complete.
+
+| ID | status and conclusion | command/source | artifacts |
+|---|---|---|---|
+| P0-tokenizer-length-20261130 | `COMPLETE_CPU_AUDIT`: 1,068 rows; Unigram p50/p90/p99/max `25/130/258/303`, compact gesture `23/158/301/374`; >50-token counts 356/341; 58 observed single characters, 56 native rows; zero-width joiner and rare modifier byte fallback observed | `scripts/p0_tokenizer_length_audit.py` | `/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/p0_tokenizer_length_audit.json` |
+| A13/A14/A15 | `FAILED_INFRASTRUCTURE`: tokenizer row count, historical `prompt_level` incompatibility, then manifest serialization; A15 generated 80 WAVs but did not finalize a manifest | `scripts/guided_regime_relabel.py` | DGX1 runtime run directories; failures preserved in `persistent_dgx1.json` |
+| A16-guided-regime-relabel-retry3 | `COMPLETE_EXPLORATORY_ARTIFACT` / worker `INCONCLUSIVE`: 80 paired guided/unguided WAVs, 2 voices × 10 cases × 2 seeds; model hash verified; two max-length-without-EOS warnings retained; no phonetic claim | `scripts/guided_regime_relabel.py`; guided `PhonemeBatchTTS` vs generic `TTSModel.generate_audio` | `/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A16-guided-regime-relabel-retry3-20261130T122205Z/` |
+| B12–B17 | `FAILED_INFRASTRUCTURE`: wrong Pocket path, `prompt_level`, contextual token matching, variable-history aggregation, then manifest serialization; failures preserved | `scripts/guided_per_head_attention.py` | DGX2 runtime run directories; failures preserved in `persistent_dgx2.json` |
+| B18-guided-per-head-attention-retry6 | `COMPLETE_EXPLORATORY_ARTIFACT` / worker `INCONCLUSIVE`: 20 records, 24 layers × 16 heads, 2 voices × 5 cases × 2 seeds; variable history projected onto fixed text spans; token-level only | `scripts/guided_per_head_attention.py` | `/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B18-guided-per-head-attention-retry6-20261130T122507Z/results.json` |
+
 ## Autonomous campaign 2026-11-30
 
 These CPU-only calibration runs used the migrated Beja quantity audio/metadata

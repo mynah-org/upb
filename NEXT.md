@@ -2,29 +2,30 @@
 
 ## Verified operating state — 2026-11-30
 
-The remote status check through SSH aliases `dgx` and `dgx2` succeeded.
-`upb-queue-dgx1`, `upb-queue-dgx2` and the DGX1 collector are alive; both
-queue workers report completed historical/inconclusive queues, and both GPUs
-are at 0% utilization. No new job was launched and no worker was restarted.
-The queues are therefore idle infrastructure, not an unclaimed experiment
-slot. Preserve the workers and inspect their runtime ledgers before adding any
-entry.
+The remote status check through SSH aliases `dgx` and `dgx2` succeeded. The
+existing tmux workers remain alive and own the queue. P0 is complete; A16 and
+B18 have complete result files, while their generic worker status is
+`INCONCLUSIVE` because exploratory entries lack pass-status declarations. The
+failed retries are preserved with their exact causes. No direct process was
+launched and no worker was restarted.
 
-The next action is CPU-side R0 provenance/contract auditing. A GPU run is
-allowed only after the verified model YAML/package versions, a source-tree
-manifest for the non-Git runtime checkout, and the worker queue state are
-recorded in the audit harness.
+Next: consume A16/B18 with independent acoustic/free-recognition/listening
+audits, then add negative-CFG and Best-of-N controls through the same queues.
+Do not treat queue completion, attention sharpness or generated audio changes
+as a phonetic success.
 
 ## Reconciled scientific sequence
 
-0. **P0 CPU pre-check:** tokenizer/byte-fallback audit, prefix-length strata,
-   corrected EOS/mask/gradient-path tests, and remote queue-ledger check.
-1. **A1–A4, Worker A:** guided versus unguided × natural carrier versus
+0. **P0 CPU pre-check:** complete; retain its byte-fallback and >50-token
+   strata as constraints for the segmentation arm.
+1. **A1–A4, Worker A:** consume A16's guided versus unguided × natural carrier
+   versus isolated/OOD outputs, then run
    isolated/OOD input; historical positive/weak contrasts; relabelling;
    negative-phonetic-CFG and deterministic `z`-distance; best-of-N only with
    an independent selector. Use voices, seeds, transcript, acoustic,
    preservation, EOS, duration and listening readouts.
-2. **B1–B2, Worker B:** exact tokenizer/segmentation audit and
+2. **B1–B2, Worker B:** consume B18's per-head artifact, then run exact
+   tokenizer/segmentation audit and
    length-stratified inference-only arms. Bind simultaneous modifiers to a
    segment; test sequential modifiers separately. Extract per-head attention
    and mid-layer probes on Mixed23 and upstream English 24L.
