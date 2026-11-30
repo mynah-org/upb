@@ -12,6 +12,71 @@ controlled-supervision and compositionality diagnostics. No promotion gate has
 passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 `d2acc81a...1f7d66`.
 
+## Reconciled campaign control plane — 2026-11-30
+
+The three independent reviews converge on an integrity reset, not on discarding
+the campaign. The reset is now the dependency root for every new scientific
+claim:
+
+1. **R0 — executable provenance and inference contract.** Pin the actual
+   Mixed23 YAML/package revision, tokenizer, prompt hash and preprocessing,
+   then run a small matched matrix through the historical guided decoder and
+   the generic `TTSModel` path. Record CFG branches, temperature/noise,
+   minimum/EOS/countdown policy, trailing frames, cache feedback and text
+   normalization. The local source verifies that C11–C25 call generic
+   `TTSModel.generate_audio` without explicit CFG. The remote model YAML is
+   now captured: float32 24-layer model, temperature `.3`, capitalization
+   disabled, no EOS override (therefore source default `-4.0`), and no CFG
+   field. Add CPU contract tests
+   for prompt/target separation, branch identity, EOS policy and mask parity
+   before any adaptation run. Remote workers are currently alive and idle with
+   completed queues; do not start a duplicate until the queue manifest and
+   runtime ledger are rechecked.
+2. **A — recovered capabilities and evaluator baseline.** Reproduce the
+   validated guided contrast bench on natural words/carrier sentences, using
+   R2/R2h/Mixed21 where appropriate and immutable Mixed23 controls. Include
+   Czech `ř`/quantity, Italian quality/gemination/stress, Spanish tap/trill,
+   Yoruba tone, Luganda quantity where measurable, and stop voicing. Use
+   multiple voices and paired seeds. Keep historical positives (Stage U,
+   D1, native listening, real/Mimi controls) and classify each old negative as
+   valid, diagnostic-only, or requiring corrected reproduction.
+3. **B — internal alignment and causality.** Re-run C24 under R0 on natural
+   words/carriers, retaining per-layer/per-head voice-prefix, text,
+   generated-history, absolute and text-normalized attention plus EOS bounds.
+   Select heads only on development data; compare position, monotonic, duration,
+   random-subset and all-head baselines on held-out speakers/contexts/languages.
+   Only if alignment survives this test, try layer-specific logit bias,
+   masking, activation patching and phone swaps with neighbor/voice/EOS gates.
+4. **C — universal input interface.** Recover Experiment B/B-prime exactly,
+   then compare in one matched factorial: current IPA pieces; language-tagged
+   pieces; atomic segments; factorized articulatory/suprasegmental features;
+   the same with language realization; and a small regularized atomic residual.
+   Audit the feature inventory and G2P labels, use shuffled-feature and
+   residual-dropout controls, and test distillation into the existing backbone
+   before joint adaptation. Compare Mixed23 with the official English 24-layer
+   teacher, not the default 6-layer student. Measure sequence length, prefill,
+   KV memory and serving cost.
+5. **D — grounding and acquisition.** Calibrate SPARC/SSL or other
+   articulatory teachers on real speech before using them. Auxiliary heads
+   must use shuffled-target controls and be judged by free-running phonetic
+   realization, not auxiliary loss. Extend Stage U with capability exposure,
+   contrast density, contextual diversity, speaker coverage and G2P audits;
+   batch-one smoke runs cannot establish acquisition ceilings.
+6. **E — causal alternatives and promotion.** Preserve C27–C30 as bounded
+   miniature evidence. Complete matched framewise `/d/` and `/ɡ/` controls only
+   after R0, then test full neighboring preservation, held-out contexts,
+   speakers and a language. In parallel, use real/Mimi oracle splicing,
+   teacher-forced swaps and duration-forced controls to separate codec,
+   decoder and representation ceilings; use on-policy editors only when the
+   oracle mechanism is positive. Promote only through Levels 1–7, ending in
+   free-running transfer, compositional generalization and efficient acquisition.
+
+This ordering is a single dependency graph: R0 gates A–E; A supplies calibrated
+positive/negative controls; B can justify causal alignment interventions; C and
+D test reusable representation and acquisition; E decides whether the result
+is a backbone capability or only a diagnostic. C28–C30 are evidence in this
+graph, not a completed UPB route.
+
 ## Workstreams
 
 - Worker A: Pocket timeline conditioning, explicit occupancy/progress,
@@ -32,7 +97,11 @@ passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 4. Every run records seed, parent hash, data manifest/hash, trainable parameter
    count, effective steps, GPU time, peak VRAM, output denominator and failures.
 
-## Queue
+## Historical queue and completed campaign
+
+The entries below preserve the original queue and its interpretations. Their
+`[next]` labels are historical and are superseded by the R0→A→B→C→D→E control
+plane above; no new run is implied by this list.
 
 - [done/exploratory] Worker A: contextual Pocket timeline intervention; altered
   trajectories but failed duration/preservation stability.

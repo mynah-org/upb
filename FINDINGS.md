@@ -411,3 +411,72 @@ The current limiting evidence is not “the model cannot learn phonetics.” It 
 the combination of weak generated-speech measurement, speaker/timing
 confounds, whole-utterance/free-running objective mismatch and global EOS side
 effects from local conditioning.
+
+## Integrity reset and review reconciliation — 2026-11-30
+
+The three independent reviews were read in full and checked against the
+executable source, immutable hashes and remote runtime state. Their shared
+conclusion is accepted as a reset of inference and supervision provenance, not
+as a reason to erase the history.
+
+### Verified implementation findings
+
+- The historical guided serving decoder in
+  `.work/wt-phon/hybrid/tts/phonemes/batch.py` uses a conditional and an
+  unconditional prefix, `z_u + cfg * (z_c-z_u)`, temperature-derived random
+  noise, latent feedback and an EOS countdown. Its defaults include CFG `2.0`,
+  temperature `.3`, EOS `-1.0`, countdown `1` and a 5-second voice prompt.
+- The UPB endpoint scripts call generic `TTSModel.generate_audio` and do not
+  pass CFG, temperature, EOS threshold or noise settings. That path has no
+  CFG operation, uses config/default temperature and EOS behavior, automatic
+  text formatting unless overridden, and explicit `frames_after_eos=3` in the
+  current endpoint scripts. The remote `hf_v3/model.yaml` is now verified:
+  SHA `8de505b7…982c7bf`, float32 24-layer model, temperature `.3`,
+  capitalization disabled, no EOS override (source default `-4.0`) and no CFG
+  field. Endpoint manifests pin Pocket-TTS `4.0.1`, Python `3.10.0`, Torch
+  `2.7.1`, `max_tokens=40`, `frames_after_eos=3`, `truncate=True`, and the
+  two prompt-file hashes. The runtime source checkout has no Git metadata, so
+  a source commit remains the only unresolved provenance field.
+- The batch-one adaptation scripts audit as all-valid-mask paths. Since the
+  generic EOS positive target is the first invalid frame, these paths do not
+  supply mask-derived positive EOS supervision. The ordinary Phase 8
+  conditioner explicitly zeros EOS loss. The explicit terminal-target script
+  is a separate exception. This identifies a real training confound, but it
+  does not prove that every frozen EOS head was changed; parameter gradients
+  must be traced per arm.
+- A07's training state is the noisy/interpolated flow objective state, and its
+  inference controller receives a supplied phone sequence and synthetic
+  duration timeline. It is timestamp-free only in the narrow sense that it
+  does not receive annotated acoustic spans; it is not end-to-end phoneme
+  discovery or generated-latent feedback.
+- Phase 8 gives both atomic and factorized arms explicit quantity information
+  and uses short/long synthetic evaluation plans that do not match the
+  annotated Beja durations. Its signal is consequently a diagnostic of the
+  miniature/conditioning implementation, not a clean factorization trial.
+
+### Evidence classifications after the reset
+
+- C24 remains a valid diagnostic of the original all-layer aggregate, but the
+  current artifact averages 24 layers and all heads and does not preserve the
+  per-head evidence needed for a sparse-head claim. Its temporal pattern is a
+  candidate alignment signal, not proof of alignment or causal authority.
+- C27 and C28 remain bounded decoded composition positives. C29 is a valid
+  preservation failure. C30 is a valid `/d/` framewise locality ablation with
+  the recorded `+.270` median and `96.5%` positive fraction, but it still has
+  nonzero outside change, lacks `/ɡ/` validation and does not establish
+  Pocket free-running or cross-language transfer.
+- Earlier negative results are retained. Results dependent on generic
+  inference, all-valid EOS supervision, synthetic timing, or weak generated
+  localizers are marked as confounded or diagnostic where appropriate; they
+  are not silently relabeled as invalid. Historical guided positives, Stage U,
+  D1, real/Mimi controls and native listening evidence remain valid controls
+  for R0/A.
+
+### Operational consequence
+
+Remote inspection via `ssh dgx` and `ssh dgx2` found both persistent UPB queue
+workers alive, both GPUs at 0% utilization, and all configured queue entries
+terminal. No duplicate job was launched. The next scientific action is the
+CPU-side R0 provenance/contract harness, followed by the corrected-inference
+matched matrix; GPU work resumes only after the external model configuration
+and queue ledger are recorded.

@@ -145,6 +145,12 @@ The portable replay root is `${UPB_RESEARCH_ROOT}`.
 | C29 | `DIAGNOSTIC_PRESERVATION_INCOMPLETE`: factorized target/control waveform differences are larger inside than outside the expanded target window, but outside MAE remains substantial (`.0203/.0146` inside/outside for `/d/`, `.0392/.0174` for `/ɡ/`); full neighboring preservation is not established | existing C28 output audit | the two C28 artifacts |
 | C30 | `FRAMEWISE_LOCALITY_ABLATION`: replacing the recurrent head with a framewise factorized MLP on the learned-timing `/d/` holdout gives median target-control delta `+.270` in `96.5%` of 142 pairs; outside-window waveform MAE is `.0092` versus `.0132` inside. Atomic control remains at zero delta. Leakage is reduced but not eliminated; `/ɡ/` was not run before handoff | `mini_framewise_stop_composition.py` | `artifacts/campaign_20261130/mini_framewise_stop_composition_d.json`, `framewise_{atomic,factorized}.safetensors` |
 
+## Integrity reset audit
+
+| ID | status and conclusion | evidence | next dependency |
+|---|---|---|---|
+| R0-20261130 | `PARTIAL_COMPLETE_SOURCE_REVISION_PENDING`: verified the generic UPB inference path, historical guided decoder, all-valid adaptation masks, A07 inputs, Phase 8 quantity/timing duplication, remote model YAML, endpoint package versions and idle workers. The runtime source checkout has no Git metadata. | `.work/wt-phon/hybrid/tts/phonemes/batch.py`; `.work/research-src/pocket-tts/pocket_tts/models/tts_model.py`; `scripts/causal_state_timeline.py`; `scripts/train_timeline_conditioner.py`; remote `hf_v3/model.yaml` SHA `8de505b7…982c7bf`; endpoint manifests; SSH runtime audit | Record source-tree hash/file manifest and per-parameter gradient traces, then run the matched decoder matrix before new adaptation |
+
 Example commands:
 
 ```bash

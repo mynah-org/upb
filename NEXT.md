@@ -1,5 +1,50 @@
 # Next
 
+## Verified operating state — 2026-11-30
+
+The remote status check through SSH aliases `dgx` and `dgx2` succeeded.
+`upb-queue-dgx1`, `upb-queue-dgx2` and the DGX1 collector are alive; both
+queue workers report completed historical/inconclusive queues, and both GPUs
+are at 0% utilization. No new job was launched and no worker was restarted.
+The queues are therefore idle infrastructure, not an unclaimed experiment
+slot. Preserve the workers and inspect their runtime ledgers before adding any
+entry.
+
+The next action is CPU-side R0 provenance/contract auditing. A GPU run is
+allowed only after the verified model YAML/package versions, a source-tree
+manifest for the non-Git runtime checkout, and the worker queue state are
+recorded in the audit harness.
+
+## Reconciled scientific sequence
+
+1. Finish R0: record the captured Mixed23 YAML/tokenizer and prompt hashes,
+   source-tree manifest, preprocessing, generic-vs-guided decoder behavior, CFG/noise/temperature,
+   EOS/minimum/trailing-frame policy, and conditional/unconditional branch
+   identities. Add executable EOS/mask/gradient-path contract tests.
+2. Run the small matched corrected-inference matrix: immutable Mixed23, R2h
+   where relevant, historical contrast-bench controls, representative failed
+   probes, natural words/carriers, multiple voices and paired seeds. Keep
+   old results with explicit confound classifications.
+3. Reanalyze C24 per layer/head on development data first, then held-out
+   natural carriers. Do not infer sparse alignment heads from the current
+   all-head average; causal intervention is conditional on held-out alignment.
+4. Recover Experiment B/B-prime and run the matched input-interface factorial
+   with feature, language, residual-dropout and shuffled controls. Use the
+   English 24-layer teacher as the initialization comparator.
+5. Use C27–C30 as bounded mechanism evidence. If R0 and the evaluator gates
+   pass, run the matched `/ɡ/` framewise arm, full preservation audit and
+   held-out context/speaker/language controls. Do not call this end-to-end
+   until the supplied phone sequence is removed.
+6. Only after a teacher capability reaches the promotion levels, evaluate
+   6/12-layer distillation, guidance baking, KV-cache consistency, mixed-
+   language batching and actual serving overhead.
+
+## Preserved historical handoff notes
+
+The checklist below preserves the prior session's evidence and dependencies;
+it is not a second execution order. The reconciled sequence above and
+`PLAN.md` control new work.
+
 1. C01–C30 evaluator gate completed on migrated Beja data plus recovered DoReCo
    phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
@@ -83,13 +128,13 @@
    independent held-out language test before any UPB capability claim.
 
 12. Handoff-only pending work: review C30, then optionally run the matched
-    `/ɡ/` framewise ablation and preservation audit. This was intentionally not
-    launched in the stopped session.
+    `/ɡ/` framewise ablation and preservation audit only after R0 and a new
+    dependency-recorded queue entry. This was intentionally not launched.
 
-8. Persistent execution is active: tmux `upb-queue-dgx1` and
-   `upb-queue-dgx2` own the dependency-aware queues; `upb-runtime-collector`
-   aggregates runtime ledgers. Do not manually advance queue entries; inspect
-   provenance and result files when making scientific decisions.
+13. Persistent execution remains active but idle: tmux `upb-queue-dgx1` and
+    `upb-queue-dgx2` own the completed dependency-aware queues;
+    `upb-runtime-collector` aggregates runtime ledgers. Do not manually
+    advance entries or infer that idle GPUs authorize duplicate execution.
 
 Handoff checkpoint: read `AGENTS.md`, `STATE.md`, `FINDINGS.md`,
 `EXPERIMENTS.md` and `PLAN.md` before continuing. This handoff did not launch

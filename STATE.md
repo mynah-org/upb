@@ -31,13 +31,16 @@ Immutable model and tokenizer:
 
 | resource slot | current role | active process |
 |---|---|---|
-| Worker A | optional distributed accelerator | configured locally |
-| Worker B | optional distributed accelerator | configured locally |
+| Worker A | `dgx` / `spark-950f` | queue worker alive; GPU 0% at audit |
+| Worker B | `dgx2` / `edgexpert-944a` | queue worker alive; GPU 0% at audit |
 
-No training or evaluation subprocess is currently running. At handoff, the two
-queue workers were alive and idle for their configured 12-hour window and the
-collector heartbeat had `peer_error: null`. Exact hosts, process names and
-runtime roots are local configuration, not repository identity.
+At the 2026-11-30 SSH audit, both persistent queue workers were alive in their
+documented tmux sessions, both GPUs reported 0% utilization, and no active UPB
+training/evaluation child process was present. The DGX1 collector was also
+alive. Queue manifests show all configured entries already terminal
+(`COMPLETE_HISTORY`, `INCONCLUSIVE` or `SKIPPED`). No worker was restarted and
+no duplicate job was launched. Exact runtime roots remain external execution
+state, not repository identity.
 
 Worker commands use `${UPB_PYTHON}`, coordinator path
 `${UPB_COORDINATOR_ROOT}`, research root `${UPB_RESEARCH_ROOT}`, and runtime
@@ -152,6 +155,39 @@ DGX evacuation trees where applicable.
    C30's framewise `/d/` ablation reduces outside leakage but does not remove
    it; no `/ɡ/` framewise run was started before handoff.
 
+## Integrity reset audit: 2026-11-30
+
+- All three independent reviews were read in full and reconciled against the
+  executable source. Confirmed: the UPB endpoint scripts call generic
+  `TTSModel.generate_audio` without an explicit CFG; the historical guided
+  decoder has a distinct conditional/unconditional branch, CFG, noise and EOS
+  countdown path. The remote `hf_v3/model.yaml` is now verified with SHA
+  `8de505b73b664b219787c5cb71dbbf7a7385109d16951ac19b520c207982c7bf`:
+  float32 24-layer model, temperature `.3`, capitalization disabled, no EOS
+  override (source default `-4.0`) and no CFG field. The endpoint manifests
+  also pin Pocket-TTS `4.0.1`, Python `3.10.0`, Torch `2.7.1`, `max_tokens=40`,
+  `frames_after_eos=3`, and the two prompt file hashes. The source checkout is
+  not itself a Git repository, so its source revision remains a provenance
+  item.
+- Confirmed: batch-one adaptation scripts use all-valid masks; the generic EOS
+  target is the first invalid frame, so those arms have no mask-derived
+  positive EOS target. `train_timeline_conditioner.py` additionally zeros its
+  EOS loss. `timeline_eos_conditioner.py` is an explicit terminal-target
+  exception, not evidence that the ordinary arms had EOS supervision.
+- Confirmed: A07 receives the current noisy/interpolated flow state plus
+  recurrent state and a supplied phone/timeline sequence; it is not a
+  generated-latent, end-to-end text-to-phone controller. Phase 8 repeats
+  quantity features in both atomic and factorized arms and uses synthetic
+  duration plans at evaluation.
+- Reclassified C24 cautiously: its raw artifact is an all-layer/all-head
+  aggregate with a candidate temporal pattern, not evidence for sparse heads
+  or causal authority. Preserve the original negative and require per-head,
+  natural-carrier, held-out reanalysis.
+- Preserved C28–C30 as useful bounded evidence: C28 retains factorized
+  decoded composition after learned timing; C29 shows incomplete preservation;
+  C30 reduces recurrent leakage on held-out `/d/` but leaves nonzero leakage,
+  no `/ɡ/` framewise run and no Pocket free-running or cross-language result.
+
 ## Session handoff: 2026-11-30
 
 - The final short experiment, C30, finished successfully before this handoff.
@@ -160,10 +196,10 @@ DGX evacuation trees where applicable.
   A05/A08/A09/A10/A11/A12 `INCONCLUSIVE`, with A01–A04/A06/A07 preserved as
   history; DGX2 B10/B11 `INCONCLUSIVE`, with B01–B04/B06–B09 preserved as
   history and B05 `SKIPPED`.
-- Live remote worker/GPU inspection was not available in this sandbox:
-  `tmux` and `nvidia-smi` are absent and `ps` is denied. The last repository
-  state records the persistent workers as configured/idle; verify externally
-  with the local environment before resuming or restarting anything.
+- Live remote worker/GPU inspection was completed via `ssh dgx` and `ssh dgx2`:
+  tmux sessions, worker processes, queue manifests, GPU utilization and ECC
+  query results were read successfully. Both workers remain active and idle;
+  no new launch is authorized merely because the GPUs are free.
 - Uncommitted handoff files at the start of consolidation were C28/C29/C30
   documents, `mini_free_running_stop_composition.py`,
   `mini_framewise_stop_composition.py`, their result artifacts, duration
