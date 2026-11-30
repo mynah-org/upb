@@ -26,3 +26,17 @@ Requested package-side correction before any retry:
 4. Re-run the 4-row smoke with `CUDA_LAUNCH_BLOCKING=1` only after these checks pass, then provide the corrected package and command.
 
 Affected integration points: `pkgB_rekey/rekey_gap.py`, `upb_lab/vocab.py`, `upb_lab/sequences.py`, `upb_lab/batch.py`, `upb_lab/model.py`; Pocket call site `training/modules/conditioner.py:build_sequences_with_conditions`.
+
+## v2 retry
+
+The supplied v2 package passed the corrected actual-device preflight on DGX2:
+`DS0R-deepseek-device-check-normalized-retry-20261130T150941Z` (`mimi_on_device`, expanded-table device, sampler reproducibility, teacher sampler and finite training step all passed). The first retry `DS1R` was only a queue timeout defect (`timeout_s=4`); the corrected `DS1R2` then reproduced the same CUDA gather assertion:
+`DS1R2-deepseek-b1-smoke-v2-timeout-fix-20261130T151115Z`.
+
+Exact v2 command:
+
+```text
+/home/gabriele/mynah-s2s/.venv-v2/bin/python /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/deepseek-experiments-v2/pkgB_rekey/rekey_gap.py --model-dir /home/gabriele/upb-remote-evacuation-20261129/upb-remote/hf_v3 --pocket-root /home/gabriele/tyger-lab/pocket-delta/src/pocket-tts --vocab-manifest /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/agentB_repr/deepseek_doreco_mixed/train_fit.jsonl --manifest /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/agentB_repr/deepseek_doreco_mixed/test_fit.jsonl --device cuda --path-map /root/upb-remote=/home/gabriele/upb-remote-evacuation-20261129/upb-remote --rows 4 --batch-size 4 --out {run_dir}
+```
+
+Environment is unchanged from above. No B1 measurement is valid; `DS2R` full run remains blocked. The package author should add the requested pre-gather ID assertions and inspect serialized row identities before another GPU retry.
