@@ -43,7 +43,7 @@ def audio(path: Path, convert_audio, sr: int, seconds: float) -> torch.Tensor:
     return convert_audio(torch.from_numpy(x)[None], rate, sr, 1).clamp(-1, 1)[:, :int(seconds * sr)]
 
 
-def encode_row(row, tokenizer, segment_vocab, base_vocab, device, mimi, convert_audio, root):
+def encode_row(row, prompt_row, tokenizer, segment_vocab, base_vocab, device, mimi, convert_audio, root):
     segs = canonical_segments(row["ipa"])
     ids = []
     for seg in segs:
@@ -51,7 +51,6 @@ def encode_row(row, tokenizer, segment_vocab, base_vocab, device, mimi, convert_
     base = [base_vocab.get(segment_base(seg), 1) for seg in segs]
     feats = torch.tensor([segment_features(seg, row["language"]) for seg in segs], dtype=torch.float32)
     target = audio(Path(row["audio"]), convert_audio, 24000, 8.0)
-    prompt_row = row
     with torch.no_grad():
         lat = mimi.encode_to_latent(target[None].to(device)).float().cpu()[0]
         voice = mimi.encode_to_latent(audio(Path(prompt_row["audio"]), convert_audio, 24000, 1.5)[None].to(device)).float().cpu()[0]
@@ -88,8 +87,13 @@ def main() -> None:
             for seg in canonical_segments(row["ipa"]):
                 segment_vocab.setdefault(seg, max(segment_vocab.values()) + 1)
                 base_vocab.setdefault(segment_base(seg), max(base_vocab.values()) + 1)
-        train = [encode_row(r, tokenizer, segment_vocab, base_vocab, device, mimi, convert_audio, args.data_dir.parent.parent) for r in tr]
-        dev = [encode_row(r, tokenizer, segment_vocab, base_vocab, device, mimi, convert_audio, args.data_dir.parent.parent) for r in dv]
+        prompt_pool = tr + dv
+        if len(prompt_pool) > 1:
+            prompt_by_name = {r["filename"]: prompt_pool[(i + 1) % len(prompt_pool)] for i, r in enumerate(prompt_pool)}
+        else:
+            prompt_by_name = {prompt_pool[0]["filename"]: prompt_pool[0]}
+        train = [encode_row(r, prompt_by_name[r["filename"]], tokenizer, segment_vocab, base_vocab, device, mimi, convert_audio, args.data_dir.parent.parent) for r in tr]
+        dev = [encode_row(r, prompt_by_name[r["filename"]], tokenizer, segment_vocab, base_vocab, device, mimi, convert_audio, args.data_dir.parent.parent) for r in dv]
         dim = old_embed.shape[1]
         init = torch.zeros(max(segment_vocab.values()) + 1, dim)
         init_modes = {}
@@ -100,7 +104,8 @@ def main() -> None:
                   "segment_vocab": segment_vocab, "base_vocab": base_vocab, "init_modes": init_modes, "train_rows": len(train), "dev_rows": len(dev),
                   "train_segment_lengths": [x["segment_count"] for x in train], "dev_segment_lengths": [x["segment_count"] for x in dev],
                   "source_model_sha256": sha256(args.model_dir / "model.safetensors"), "arms": {},
-                  "eos_protocol": "complete rows append one mask=False dummy latent; positive EOS at first invalid position"}
+                  "eos_protocol": "complete rows append one mask=False dummy latent; positive EOS at first invalid position",
+                  "prompt_protocol": "prompt audio is deterministically drawn from a different corpus row when at least two rows exist"}
         contract = {"representation": result["representation"], "feature_names": FEATURES,
                     "segment_vocab": segment_vocab, "base_vocab": base_vocab,
                     "normalization": "NFC plus ASCII g mapped to IPA ɡ; simultaneous modifiers bundled; <wb> is boundary-only"}
