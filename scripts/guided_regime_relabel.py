@@ -68,6 +68,7 @@ def load_guided(args):
         args.model_dir,
         device="cuda",
         tokenizer=str(args.model_dir / "tokenizer.json"),
+        n_bins=args.n_bins,
         temp=0.3,
         cfg=2.0,
         eos_threshold=-1.0,
@@ -96,6 +97,7 @@ def main() -> None:
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--pocket-root", type=Path, required=True)
     parser.add_argument("--phoneme-root", type=Path, required=True)
+    parser.add_argument("--n-bins", type=int, default=4006)
     parser.add_argument("--voice", type=Path, action="append", nargs=2, metavar=("LABEL", "PATH"), required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--seed", type=int, action="append", default=None)
