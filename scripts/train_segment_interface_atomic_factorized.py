@@ -86,12 +86,12 @@ def main() -> None:
         # Build the vocabulary from train only; dev OOV is reported rather than reconstructed.
         for row in tr:
             for seg in canonical_segments(row["ipa"]):
-                segment_vocab.setdefault(seg, len(segment_vocab) + 2)
-                base_vocab.setdefault(segment_base(seg), len(base_vocab) + 2)
+                segment_vocab.setdefault(seg, max(segment_vocab.values()) + 1)
+                base_vocab.setdefault(segment_base(seg), max(base_vocab.values()) + 1)
         train = [encode_row(r, tokenizer, segment_vocab, base_vocab, device, mimi, convert_audio, args.data_dir.parent.parent) for r in tr]
         dev = [encode_row(r, tokenizer, segment_vocab, base_vocab, device, mimi, convert_audio, args.data_dir.parent.parent) for r in dv]
         dim = old_embed.shape[1]
-        init = torch.zeros(len(segment_vocab), dim)
+        init = torch.zeros(max(segment_vocab.values()) + 1, dim)
         init_modes = {}
         for seg, idx in segment_vocab.items():
             if idx < 2: continue
@@ -111,11 +111,11 @@ def main() -> None:
             torch.manual_seed(20261201); random.seed(20261201)
             atomic = arm == "atomic"
             table_vocab = segment_vocab if atomic else base_vocab
-            table = nn.Embedding(len(table_vocab), dim).to(device)
+            table = nn.Embedding(max(table_vocab.values()) + 1, dim).to(device)
             if atomic:
                 table.weight.data.copy_(init.to(device))
             else:
-                base_init = torch.zeros(len(base_vocab), dim)
+                base_init = torch.zeros(max(base_vocab.values()) + 1, dim)
                 for key, idx in base_vocab.items():
                     value, mode = tokenizer_initialization(tokenizer, old_embed, key)
                     base_init[idx] = value

@@ -32,7 +32,7 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args(); args.out.parent.mkdir(parents=True, exist_ok=True); wav_root=args.out.parent/"wav"; wav_root.mkdir(parents=True, exist_ok=True)
     if not args.training_result.exists() and args.training_result.parent.name.endswith("-LATEST"):
-        candidates = sorted(args.training_result.parent.parent.glob("B28-canonical-segment-interface-training-*/results.json"))
+        candidates = sorted(args.training_result.parent.parent.glob("*-canonical-segment-interface-training-*/results.json"))
         if candidates: args.training_result = candidates[-1]
     training = json.loads(args.training_result.read_text()); seg_vocab=training["segment_vocab"]; base_vocab=training["base_vocab"]
     rows=[json.loads(x) for x in (args.data_dir/"test.jsonl").read_text().splitlines()[:12]]
