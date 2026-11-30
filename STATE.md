@@ -1,6 +1,6 @@
 # UPB research handoff state
 
-Snapshot: 2026-11-30, after portable namespace normalization and C01–C26
+Snapshot: 2026-11-30, after portable namespace normalization and C01–C27
 portable evaluator, controlled-supervision and compositionality diagnostics.
 
 ## Canonical repositories
@@ -140,7 +140,10 @@ DGX evacuation trees where applicable.
    so native token influence also does not resolve it. C26's timestamp-free
    vowel localizer has positive quality classification but weak presence
    localization and zero median generated occupancy, so it does not supply
-   the missing acoustic locality gate.
+   the missing acoustic locality gate. C27 supplies a bounded positive decoded
+   miniature result: factorized place+voicing beats atomic controls in matched
+   held-out d/t and ɡ/k timeline counterfactuals across two seeds, but the
+   result remains oracle-timeline and is not Pocket free-running evidence.
 2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
 3. For scientific continuation, first improve/validate an independent

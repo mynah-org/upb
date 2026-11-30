@@ -346,6 +346,22 @@ release-quality phonetic claim is justified.
   (`.634-.662` real, `.640-.661` codec). Applied without CTC or oracle spans to
   all 64 C22 files, the target score produced zero median thresholded frames.
   The evaluator therefore cannot validate generated local realization.
+- C27 is the strongest new result, but is deliberately bounded to a miniature
+  decoded laboratory. A 1200-step GRU predicts Mimi latents from explicit
+  phone timelines while masking held-out `/d/` or `/ɡ/` during training. On
+  matched decoded target/control timelines, the factorized place+voicing model
+  produced positive target-minus-voiceless evaluator deltas in `91.5%/93.7%`
+  of 142 `/d/-/t/` pairs across two seeds, with median deltas `.159/.143`;
+  for 71 `/ɡ/-/k/` pairs it produced `84.5%/91.5%` positive pairs with median
+  deltas `.219/.206`. Atomic controls had zero median deltas and only
+  `40.8%-46.5%` positive pairs. The evaluator was independently calibrated on
+  speaker-disjoint real and Mimi-reconstructed speech (real AUCs `.871-.941`
+  for `/d/-/t/` and `.873-.935` for `/ɡ/-/k/`; codec AUCs `.881-.950` and
+  `.925-.951`). Factorized decoding also reduced non-target stop-feature error
+  versus codec reconstruction in all four runs. This supports reusable
+  place/voicing composition in a decoded miniature model, not yet a UPB
+  generator: the timeline is oracle-provided, preservation is sampled at
+  annotated stop centers, and no free-running Pocket transfer was tested.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

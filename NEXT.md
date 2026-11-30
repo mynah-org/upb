@@ -1,6 +1,6 @@
 # Next
 
-1. C01–C26 evaluator gate completed on migrated Beja data plus recovered DoReCo
+1. C01–C27 evaluator gate completed on migrated Beja data plus recovered DoReCo
    phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
    were not separated even with 104 non-target pairs; C05 supplies only a
@@ -43,8 +43,9 @@
    signal, C25 finds only marginally greater target-ablation concentration than
    context ablations with EOS changes, and C26's timestamp-free vowel localizer
    has weak presence calibration with zero median generated occupancy. The next
-   architecture step must address generated-state alignment rather than add
-   another static acoustic evaluator or treat token influence as a localizer.
+   architecture step must now build on C27's bounded decoded place+voicing
+   composition while removing its oracle timeline and strengthening full
+   neighboring preservation; do not treat C27 as Pocket free-running evidence.
 2. Use the recovered full-phone command and DoReCo provenance for future
    calibration; do not treat the 6,483 non-target spans as generated-speech
    evidence or as validated training supervision.
@@ -71,6 +72,12 @@
    known-speaker gains as evidence of phonetic acquisition.
 10. Consolidate exact worker commands, manifests, GPU ledger and listening cases;
    preserve all attempted outputs and keep the campaign active.
+
+11. Promote C27 only to a miniature-lab checkpoint: use its factorized
+    place+voicing mechanism as the next controlled architecture candidate, but
+    require a generated-progress/alignment mechanism, free-running inference,
+    full neighboring-content preservation and an independent held-out language
+    test before any UPB capability claim.
 
 8. Persistent execution is active: tmux `upb-queue-dgx1` and
    `upb-queue-dgx2` own the dependency-aware queues; `upb-runtime-collector`
