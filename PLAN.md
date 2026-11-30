@@ -389,3 +389,13 @@ phonetic claims require independent acoustic or blind/native evidence.
 - [ ] Before each GPU run, add a hypothesis, matched controls, budget and exact
    artifact path to the registry. Update `STATE.md`, `NEXT.md` and this plan
    after completion or failure.
+
+## Execution correction — 2026-11-30
+
+Serving-regime recovery and interface learning are concurrent tracks. A23
+supplies the exact historical generic control and A24 supplies the missing
+guided CFG/EOS cell. B19/B20 proceed independently: B20 preserves the shared
+backbone, compares zero-initialized atomic and factorized residual interfaces,
+and uses a masked terminal frame for positive EOS supervision. Teacher-forced
+loss is only a learning diagnostic; follow-up free-running, preservation,
+held-out and cross-language tests remain mandatory.

@@ -146,3 +146,13 @@ Handoff checkpoint: read `AGENTS.md`, `STATE.md`, `FINDINGS.md`,
 new experiments. Legacy Vast source is now committed under
 `scripts/vast_phase1_9/`; large Vast/DGX artifacts remain on the documented
 evacuation trees.
+
+## Active continuation after integrity correction
+
+The previous serial diagnostic gate is superseded. A23 is the behavioral-parity
+generic serving control; A24 closes the guided CFG/EOS cell. In parallel, B19
+tests the input unit and B20 trains the first matched atomic/factorized compact
+interface. Attention-head discovery, negative CFG and a universal evaluator are
+not prerequisites for this learning arm. After B20, load each residual through
+the historical guided and generic paths and evaluate free-running realization,
+neighbor preservation, held-out voices/contexts and serving overhead.

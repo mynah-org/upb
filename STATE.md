@@ -277,3 +277,21 @@ GPU-hour envelope remains active through the persistent queues.
 4. Before any new GPU run, record a new hypothesis/control in `PLAN.md`, a
    queue entry, and `EXPERIMENTS.jsonl`; do not repeat static residuals,
    uncalibrated duration proxies or identical timeline pilots.
+
+## Continued execution: historical parity plus interface learning — 2026-11-30
+
+- A23 completed on DGX1 with the original generic streaming call: immutable
+  Mixed23 `hf_v3`, Alba casual prompt, natural Italian carrier, seeds 11/29.
+  Effective runtime was temperature `.3`, EOS `-4.0`, CFG `1`, noise clamp
+  `None`, default `max_tokens=50`, and no explicit frames-after-EOS (the
+  text-derived guess was 3 frames). Durations were 6.88 s and 8.32 s.
+- A24 is running on DGX1 for the missing guided `CFG=1, EOS=-4` same-sampler
+  factorial cell. A16–A22 remain diagnostics because they forced nonhistorical
+  EOS and/or token limits.
+- B19 is running on DGX2 for Unigram/compact/codepoint segmentation. B20 is
+  queued behind it and trains matched zero-initialized atomic/factorized
+  interface residuals with a masked dummy terminal frame, so complete rows
+  receive positive EOS supervision rather than the prior all-valid defect.
+- Both persistent workers and GPU child processes were verified before launch.
+  No ad-hoc GPU process was started and immutable release assets are untouched.
+  Decoder diagnostics and interface learning are intentionally concurrent.

@@ -122,6 +122,10 @@ not declare pass-status values, although both result files are complete.
 | A20-guided-regime-eos-factor | `DIAGNOSTIC_EOS_FACTOR` / worker `INCONCLUSIVE`: guided cfg=2, EOS=-4; median guided minus unguided duration `-1.36 s` | `scripts/guided_regime_relabel.py --guided-eos-threshold -4` | DGX1 run `A20-guided-regime-eos-factor-20261130T123716Z` |
 | A21-guided-cfg1-free-recognition | `DIAGNOSTIC_FREE_RECOGNITION`: cfg=1 arm; free target presence `35%`, paired duration gap `-0.8 s` | `scripts/audit_guided_regime_audio.py` | DGX1 run `A21-guided-cfg1-free-recognition-20261130T123915Z/results.json` |
 | A22-guided-eos4-free-recognition | `DIAGNOSTIC_FREE_RECOGNITION`: EOS=-4 arm; free target presence `22.5%`, paired duration gap `-1.36 s` | `scripts/audit_guided_regime_audio.py` | DGX1 run `A22-guided-eos4-free-recognition-20261130T123930Z/results.json` |
+| A23-historical-serving-positive-control | `COMPLETE_HISTORICAL_PARITY_CONTROL`: original generic streaming call on immutable Mixed23 `hf_v3`, natural Italian carrier, seeds 11/29; effective EOS=-4, temperature=.3, CFG=1, default 50-token chunking, durations 6.88/8.32s | `scripts/historical_serving_positive_control.py` | DGX1 run `A23-historical-serving-positive-control-20261130T125440Z/results.json` |
+| A24-guided-cfg1-eos4-same-sampler | `RUNNING`: missing same-sampler guided CFG=1/EOS=-4 cell | `scripts/guided_regime_relabel.py` | DGX1 persistent queue |
+| B19-segmentation-inference-probe | `RUNNING`: Unigram versus compact simultaneous-modifier versus codepoint sequential-modifier input | `scripts/segmentation_inference_probe.py` | DGX2 persistent queue |
+| B20-interface-atomic-factorized-training | `QUEUED`: matched residual-interface training with positive EOS supervision | `scripts/train_interface_atomic_factorized.py` | DGX2 after B19 |
 
 ## Autonomous campaign 2026-11-30
 

@@ -569,3 +569,15 @@ These findings supersede the earlier “workers idle / P0 pending” wording in
 the handoff sections above. The next dependency is the separated CFG/EOS
 matrix plus independent acoustic and native-listening validation, followed by
 negative-CFG or Best-of-N only if the corrected regime is sufficiently stable.
+
+## Historical serving and concurrent interface execution — 2026-11-30
+
+- A23 is behavioral parity rather than parameter-matched harness reproduction:
+  the original generic streaming call, immutable checkpoint/tokenizer, natural
+  Italian carrier and paired seeds resolved to EOS `-4.0`, temperature `.3`,
+  CFG `1`, default 50-token chunking, and 6.88/8.32 s outputs. This is a
+  serving control, not phonetic realization evidence.
+- A24 is the pending same-sampler `CFG=1/EOS=-4` cell. B19/B20 deliberately
+  decouple interface learning from unresolved decoder/evaluator questions.
+  B20 uses matched inputs and corrected terminal supervision; it remains
+  teacher-forced until free-running acoustic and preservation tests are run.

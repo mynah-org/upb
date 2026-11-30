@@ -53,6 +53,19 @@ def load_rows(path: Path, limit: int) -> list[dict]:
     return rows[:limit]
 
 
+def remap_manifest_audio(rows: list[dict], remote_root: Path) -> None:
+    """Resolve manifests produced in the historical /root/upb-remote tree."""
+    for row in rows:
+        path = Path(row["audio"])
+        if path.exists():
+            continue
+        marker = Path("/root/upb-remote")
+        try:
+            row["audio"] = str(remote_root / path.relative_to(marker))
+        except ValueError:
+            pass
+
+
 def read_audio(path: Path, sr: int, convert_audio):
     x, source_sr = sf.read(str(path), dtype="float32")
     if x.ndim == 2:
@@ -167,6 +180,7 @@ def main() -> None:
     try:
         train_rows = load_rows(args.data_dir / "train.jsonl", args.train_limit)
         dev_rows = load_rows(args.data_dir / "dev.jsonl", args.dev_limit)
+        remap_manifest_audio(train_rows + dev_rows, args.data_dir.parent.parent)
         prompt_pool = train_rows + dev_rows
         train_args = TrainArgs(model_config="model.yaml", start_from_pretrained=True, batch_size=1,
                                compile=False, flow_batch_multiplier=1, text_dropout=0.0, voice_dropout=0.0,
