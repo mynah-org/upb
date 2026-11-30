@@ -1,15 +1,15 @@
 # UPB research handoff state
 
-Snapshot: 2026-11-30, after portable namespace normalization and the C04
-full-phone counterfactual calibration.
+Snapshot: 2026-11-30, after portable namespace normalization and C01–C09
+portable evaluator, controlled-supervision and compositionality diagnostics.
 
 ## Canonical repositories
 
 - Local authoritative path: `research/upb/`.
 - Branch: `research/upb` (historical handoff branch:
   `upb-dual-dgx-research-20261129`).
-- Current commit: campaign state after normalization and evaluator gate, based
-  on handoff `f467db6`.
+- Current commit: latest committed campaign state on `research/upb`; inspect
+  branch HEAD for the exact reproducibility point.
 - Persistent worker implementation commit: `91fa20f`; the already-running
   workers intentionally retain that code commit and are not restarted for this
   documentation-only handoff.
@@ -88,7 +88,7 @@ DGX evacuation trees where applicable.
 
 ## Immediate next actions
 
-1. Treat C01–C08 as evaluator diagnostics only: no promoted phonetic repair
+1. Treat C01–C09 as evaluator diagnostics only: no promoted phonetic repair
    followed. The fixed-window evaluator is weak under speaker-disjoint transfer;
    C03 ratios are exploratory, and C04 does not separate local from global
    waveform effects. C05 is a synthetic duration-neutral positive control,
