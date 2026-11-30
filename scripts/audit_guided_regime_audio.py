@@ -17,7 +17,7 @@ import numpy as np
 import soundfile as sf
 import torch
 from scipy.signal import resample_poly
-from transformers import Wav2Vec2Processor, Wav2Vec2ForCTC
+from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC
 
 
 TARGETS = {
@@ -36,6 +36,19 @@ def read_16k(path: Path) -> np.ndarray:
     return np.asarray(wave, dtype="float32")
 
 
+def greedy_decode(ids: list[int], id_to_token: dict[int, str], blank: int) -> str:
+    output = []
+    previous = None
+    for value in ids:
+        value = int(value)
+        if value != previous and value != blank:
+            token = id_to_token.get(value, "<unk>")
+            if token not in {"<pad>", "<s>", "</s>"}:
+                output.append(token)
+        previous = value
+    return "".join(output)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--manifest", type=Path, required=True)
@@ -44,7 +57,10 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
 
-    processor = Wav2Vec2Processor.from_pretrained(args.ctc_model_dir)
+    extractor = Wav2Vec2FeatureExtractor.from_pretrained(args.ctc_model_dir)
+    vocab = json.loads((args.ctc_model_dir / "vocab.json").read_text())
+    id_to_token = {int(value): key for key, value in vocab.items()}
+    blank = int(vocab.get("<pad>", 0))
     model = Wav2Vec2ForCTC.from_pretrained(args.ctc_model_dir).to("cuda").eval()
     manifest = json.loads(args.manifest.read_text())
     records = []
@@ -52,11 +68,11 @@ def main() -> None:
         for item in manifest["records"]:
             path = args.wav_root / item["file"]
             wave = read_16k(path)
-            inputs = processor(wave, sampling_rate=16_000, return_tensors="pt").input_values.to("cuda")
+            inputs = extractor(wave, sampling_rate=16_000, return_tensors="pt").input_values.to("cuda")
             logits = model(inputs).logits[0].float()
             probs = torch.softmax(logits, dim=-1)
             best = probs.argmax(dim=-1)
-            decoded = processor.decode(best.tolist(), group_tokens=True)
+            decoded = greedy_decode(best.tolist(), id_to_token, blank)
             token = TARGETS.get(item["case_id"])
             records.append({
                 "voice": item["voice"], "case_id": item["case_id"], "mode": item["mode"],
@@ -96,7 +112,7 @@ def main() -> None:
             "unguided_free_target_fraction": float(np.mean([r["target_present_in_free_decode"] for r in records if r["mode"] == "unguided"])),
             "guided_minus_unguided_duration_median_s": float(np.median([p["guided_minus_unguided_duration_s"] for p in pairs])),
         },
-        "interpretation": "Free CTC decoding is an independent diagnostic. Target presence does not prove acoustic realization, and absence does not prove capability absence; use calibrated acoustic checks and listening before promotion.",
+        "interpretation": "Free greedy CTC decoding uses the checkpoint vocabulary directly and avoids the unavailable phonemizer backend. Target presence does not prove acoustic realization, and absence does not prove capability absence; use calibrated acoustic checks and listening before promotion.",
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
