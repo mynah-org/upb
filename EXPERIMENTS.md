@@ -104,15 +104,20 @@ cd "$UPB_COORDINATOR_ROOT"
 
 ## Autonomous campaign 2026-11-30
 
-These CPU-only calibration runs used the migrated Beja quantity metadata and
-did not change any queue state or start model training. The portable replay
-root is `${UPB_RESEARCH_ROOT}`.
+These CPU-only calibration runs used the migrated Beja quantity audio/metadata
+and did not change any queue state or start model training. C04 additionally
+used the public DoReCo 2.0 CLDF annotation release (Zenodo DOI
+`10.5281/zenodo.19366409`, archive SHA-256
+`5c6c7622ddc2983b3f21f949f9eb8af7f61015af866a491e59ac81773d44c7c8`). The
+release was used from temporary storage and is not copied into this repository.
+The portable replay root is `${UPB_RESEARCH_ROOT}`.
 
 | ID | status and conclusion | command/source | artifacts |
 |---|---|---|---|
 | C01 | `INCONCLUSIVE`: fixed-window evaluator weak under speaker-disjoint transfer; window sweep did not resolve it | `phonetic_evaluator.py`, windows `.12/.18/.24` | `artifacts/campaign_20261130/quantity_evaluator_window*.json` |
 | C02 | `INCONCLUSIVE`: local counterfactuals execute, but non-target-phone control is unavailable without full phone spans | `counterfactual_acoustic_pairs.py --rows-per-speaker 30` | `artifacts/campaign_20261130/quantity_counterfactual_pairs.json` |
 | C03 | `EXPLORATORY_INCONCLUSIVE`: within-utterance ratios modestly improve speaker-disjoint calibration; grouped uncertainty remains wide; no generated-speech claim | `relative_acoustic_evaluator.py`, commit `d645c29` | `artifacts/campaign_20261130/relative_quantity_evaluator.json` |
+| C04 | `INCONCLUSIVE`: recovered full spans make the non-target control executable, but local and global waveform responses remain inseparable | `augment_beja_fullphones.py`; `counterfactual_acoustic_pairs.py --rows-per-speaker 30` | `artifacts/campaign_20261130/quantity_counterfactual_pairs_fullphones.json` |
 
 Example commands:
 

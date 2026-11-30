@@ -1,11 +1,14 @@
 # Next
 
-1. C01–C03 evaluator gate completed on migrated Beja data: fixed-window
+1. C01–C04 evaluator gate completed on migrated Beja data plus recovered DoReCo
+   phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
-   were not separated, and within-utterance ratios were exploratory only. Do
-   not promote the evaluator or model from these results.
-2. Recover full phone spans before repeating counterfactual controls; the
-   current metadata has no non-target-phone denominator.
+   were not separated even with 104 non-target pairs, and within-utterance
+   ratios were exploratory only. Do not promote the evaluator or model from
+   these results.
+2. Use the recovered full-phone command and DoReCo provenance for future
+   calibration; do not treat the 6,483 non-target spans as generated-speech
+   evidence or as validated training supervision.
 3. Preserve A03/A04 as negative controls: flow-only and EOS/context variants
    both alter free-running timing without stable local quantity control.
 4. A06 also fails the same local-duration test after the 512-D `cond_embed`

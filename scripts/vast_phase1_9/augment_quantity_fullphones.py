@@ -3,9 +3,10 @@
 import csv
 import glob
 import json
+import os
 from pathlib import Path
 
-ROOT = Path("/root/upb-remote")
+ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
 DATA = ROOT / "datasets/doreco_quantity"
 CLDF = Path(glob.glob(str(ROOT / "datasets/doreco/cldf-datasets-doreco-*/cldf"))[0])
 

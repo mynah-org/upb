@@ -6,7 +6,7 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import resample_poly
 
-ROOT=Path('/root/upb-remote'); D=Path(glob.glob(str(ROOT/'datasets/doreco/cldf-datasets-doreco-*/cldf'))[0]); SOURCE=ROOT/'datasets/doreco_beja'; OUT=ROOT/'datasets/doreco_beja_quantity'
+ROOT=Path(os.environ.get('UPB_ROOT','/root/upb-remote')); D=Path(glob.glob(str(ROOT/'datasets/doreco/cldf-datasets-doreco-*/cldf'))[0]); SOURCE=ROOT/'datasets/doreco_beja'; OUT=ROOT/'datasets/doreco_beja_quantity'
 FILES={
  'doreco_beja1238_BEJ_MV_NARR_05_eritrea': ('BEJ_MV_NARR_05_eritrea.wav','train','beja1238_AA'),
  'doreco_beja1238_BEJ_MV_NARR_36_HUNCHBACK': ('BEJ_MV_NARR_36_HUNCHBACK.wav','test','beja1238_ZH'),

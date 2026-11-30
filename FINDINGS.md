@@ -158,14 +158,26 @@ release-quality phonetic claim is justified.
   `[.530,.648]`. Delta features were below chance (`.458` and `.471`). The
   weak ratio signal is exploratory and does not meet the independent
   generated-speech milestone.
+- C04 recovered the public DoReCo 2.0 CLDF phone tier and reran the same
+  counterfactual battery with 104 target pairs and 104 non-target-phone pairs.
+  All 578 exported rows and 1,497 target occurrences matched the recovered
+  annotation exactly; the release added 7,980 phone spans, including 6,483
+  non-target phones. Non-target stretching was null for periodicity and
+  spectral centroid, while local target stretching changed both; however,
+  local and global stretching remained nearly identical for those features
+  (`-0.187` vs `-0.193` periodicity and `-208.5` vs `-208.5` Hz centroid).
+  The measurement is sensitive to a waveform time-warp but does not establish
+  target-span locality, so it remains a calibration control rather than a
+  promotion gate.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
 
 These runs eliminate “use the current fixed-window evaluator as a promotion
 gate” and “nearby-window deltas automatically remove speaker variation.” The
-ratio result keeps speaker-normalized acoustic contrasts viable, but a proper
-non-target-phone control and generated-speech localizer are still required.
+ratio result keeps speaker-normalized acoustic contrasts viable, but a
+generated-speech localizer and a control that separates local from global
+time-warp effects are still required.
 
 ## What is established versus open
 

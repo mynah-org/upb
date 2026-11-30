@@ -1,7 +1,7 @@
 # UPB research handoff state
 
-Snapshot: 2026-11-30, after queue infrastructure verification and portable
-namespace normalization. No new experiment was started for this handoff.
+Snapshot: 2026-11-30, after portable namespace normalization and the C04
+full-phone counterfactual calibration.
 
 ## Canonical repositories
 
@@ -88,18 +88,17 @@ DGX evacuation trees where applicable.
 
 ## Immediate next actions
 
-1. Treat C01–C03 as evaluator diagnostics only: no promoted phonetic repair
+1. Treat C01–C04 as evaluator diagnostics only: no promoted phonetic repair
    followed. The fixed-window evaluator is weak under speaker-disjoint transfer;
-   C03 ratios are exploratory.
-2. Recover full phone spans before rerunning the counterfactual gate; the
-   current migrated metadata cannot supply a non-target-phone denominator.
-3. Verify whether the persistent workers should be left running or stopped by
+   C03 ratios are exploratory, and C04 does not separate local from global
+   waveform effects.
+2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
-4. For scientific continuation, first improve/validate an independent
+3. For scientific continuation, first improve/validate an independent
    generated-speech evaluator or choose a better measurable capability. The
    strongest next candidate is explicit text-derived timeline conditioning,
    but its Phase 8 signal is exploratory and Phase 9 preservation regularizer
    was negative.
-5. Before any new GPU run, record a new hypothesis/control in `PLAN.md`, a
+4. Before any new GPU run, record a new hypothesis/control in `PLAN.md`, a
    queue entry, and `EXPERIMENTS.jsonl`; do not repeat static residuals,
    uncalibrated duration proxies or identical timeline pilots.
