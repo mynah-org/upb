@@ -7,7 +7,10 @@ No new experiment was started for this handoff.
 
 - Local authoritative path: `research/upb_dual_dgx/`.
 - Branch: `upb-dual-dgx-research-20261129`.
-- Current commit: `91fa20f` (`Add persistent dual-DGX runtime collector`).
+- Current commit: `7fa282e` (`Add complete UPB research handoff`).
+- Persistent worker implementation commit: `91fa20f`; the already-running
+  workers intentionally retain that code commit and are not restarted for this
+  documentation-only handoff.
 - Parent release repository and release branches are untouched.
 - Vast research checkout HEAD: `daf8d3e` (`finalize phase9 export reference`),
   preserved on both DGX evacuation trees under `upb-remote/.git`.

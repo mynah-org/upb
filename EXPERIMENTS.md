@@ -103,8 +103,9 @@ cd /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx
 
 ## Persistent infrastructure commands
 
-The current source is `scripts/queue_worker.py` and
-`scripts/runtime_collector.py`, commit `91fa20f`. The live worker commands and
+The current infrastructure source is `scripts/queue_worker.py` and
+`scripts/runtime_collector.py`, implementation commit `91fa20f` (included in
+current handoff commit `7fa282e`). The live worker commands and
 paths are recorded in `STATE.md`; use the exact command shown by `ps` before
 restarting. The queue worker writes `provenance.json`, `process.log`, result
 hashes, GPU snapshots, timeout/return code and `runtime_registry.jsonl` per
