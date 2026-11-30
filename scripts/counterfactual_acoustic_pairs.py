@@ -32,7 +32,7 @@ def stretch_segment(x, start_s, end_s, factor):
 
 
 def global_stretch(x, factor, span):
-    out = resample(x, max(8, int(round(len(x) * factor))).astype if False else max(8, int(round(len(x) * factor))))
+    out = resample(x, max(8, int(round(len(x) * factor))))
     return out.astype(x.dtype), {"start_s": span["start_s"] * factor, "end_s": span["end_s"] * factor}
 
 
