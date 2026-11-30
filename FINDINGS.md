@@ -185,6 +185,14 @@ release-quality phonetic claim is justified.
   centers differ and there is no natural/codec reference, this is a decoded
   diagnostic with placement/silence confounds, not evidence of learned local
   quantity realization or compositionality.
+- C07 ran a held-out natural-speech composition probe over 3,388 measured vowel
+  tokens. For each of `a/e/i/o/u`, all long tokens were withheld while short
+  tokens remained available; an atomic base×quantity ridge model was compared
+  with a shared factorized quantity model. The factorized model had lower
+  held-out MSE for active duration on 4/5 vowels, but only 3/5 wins for
+  periodicity and spectral centroid. This keeps factorized acquisition viable
+  as a representation hypothesis, while providing no decoded or free-running
+  compositional evidence.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
@@ -194,7 +202,8 @@ gate” and “nearby-window deltas automatically remove speaker variation.” T
 ratio result keeps speaker-normalized acoustic contrasts viable, and C05
 provides a duration-neutral synthetic locality control. A generated-speech
 localizer, natural/codec calibration, and a matched decoded control without
-timeline-position changes are still required.
+timeline-position changes are still required. C07 does not remove those
+requirements.
 
 ## What is established versus open
 

@@ -1,0 +1,627 @@
+{
+  "status": "COMPOSITIONAL_ACOUSTIC_PROBE",
+  "metadata": "metadata_fullphones.jsonl",
+  "records": 3388,
+  "base_vowels": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u"
+  ],
+  "target_features": [
+    "active_duration_s",
+    "periodicity",
+    "spectral_centroid_hz"
+  ],
+  "holdout": "all long tokens of one base vowel; short tokens retained",
+  "results": {
+    "a": {
+      "train_records": 2989,
+      "test_records": 1497,
+      "test_short": 1098,
+      "test_long": 399,
+      "models": {
+        "atomic_pair": {
+          "active_duration_s": {
+            "mse": 0.009256326889718508,
+            "mae": 0.08385202266625032,
+            "by_quantity": {
+              "short": {
+                "n": 1098,
+                "true_mean": 0.11010928961748633,
+                "predicted_mean": 0.11010428995790822,
+                "mae": 0.08144430782980874
+              },
+              "long": {
+                "n": 399,
+                "true_mean": 0.13196741854636593,
+                "predicted_mean": 0.10429575032928017,
+                "mae": 0.09047776424623243
+              }
+            }
+          },
+          "periodicity": {
+            "mse": 0.018631055715513687,
+            "mae": 0.10910845267599865,
+            "by_quantity": {
+              "short": {
+                "n": 1098,
+                "true_mean": 0.4624339488524916,
+                "predicted_mean": 0.4624670819095169,
+                "mae": 0.10949322242699129
+              },
+              "long": {
+                "n": 399,
+                "true_mean": 0.47695541062931496,
+                "predicted_mean": 0.5058494570763973,
+                "mae": 0.10804961260935725
+              }
+            }
+          },
+          "spectral_centroid_hz": {
+            "mse": 58302.632678643,
+            "mae": 166.8982463188127,
+            "by_quantity": {
+              "short": {
+                "n": 1098,
+                "true_mean": 575.7464683079069,
+                "predicted_mean": 575.6164863423136,
+                "mae": 140.0644216650082
+              },
+              "long": {
+                "n": 399,
+                "true_mean": 647.3790829602491,
+                "predicted_mean": 432.3058274811488,
+                "mae": 240.74170363680096
+              }
+            }
+          }
+        },
+        "factorized_quantity": {
+          "active_duration_s": {
+            "mse": 0.009076316988519002,
+            "mae": 0.08291470395070659,
+            "by_quantity": {
+              "short": {
+                "n": 1098,
+                "true_mean": 0.11010928961748633,
+                "predicted_mean": 0.11010204465716529,
+                "mae": 0.08144396197355272
+              },
+              "long": {
+                "n": 399,
+                "true_mean": 0.13196741854636593,
+                "predicted_mean": 0.12234116575153124,
+                "mae": 0.08696200894046838
+              }
+            }
+          },
+          "periodicity": {
+            "mse": 0.0184455134299619,
+            "mae": 0.1082423116615966,
+            "by_quantity": {
+              "short": {
+                "n": 1098,
+                "true_mean": 0.4624339488524916,
+                "predicted_mean": 0.46245627917069126,
+                "mae": 0.10949295459411611
+              },
+              "long": {
+                "n": 399,
+                "true_mean": 0.47695541062931496,
+                "predicted_mean": 0.4887425274826871,
+                "mae": 0.10480069276458803
+              }
+            }
+          },
+          "spectral_centroid_hz": {
+            "mse": 47207.69700289111,
+            "mae": 146.6378618552333,
+            "by_quantity": {
+              "short": {
+                "n": 1098,
+                "true_mean": 575.7464683079069,
+                "predicted_mean": 575.6332464780213,
+                "mae": 140.02007007304303
+              },
+              "long": {
+                "n": 399,
+                "true_mean": 647.3790829602491,
+                "predicted_mean": 578.8092972570779,
+                "mae": 164.84922871449373
+              }
+            }
+          }
+        }
+      }
+    },
+    "e": {
+      "train_records": 3028,
+      "test_records": 484,
+      "test_short": 124,
+      "test_long": 360,
+      "models": {
+        "atomic_pair": {
+          "active_duration_s": {
+            "mse": 0.009045698433359521,
+            "mae": 0.08391673717235013,
+            "by_quantity": {
+              "short": {
+                "n": 124,
+                "true_mean": 0.09185483870967741,
+                "predicted_mean": 0.09196833403962555,
+                "mae": 0.08403188077746672
+              },
+              "long": {
+                "n": 360,
+                "true_mean": 0.12245833333333332,
+                "predicted_mean": 0.1057727933521107,
+                "mae": 0.0838770765972544
+              }
+            }
+          },
+          "periodicity": {
+            "mse": 0.023015283885292136,
+            "mae": 0.1235207542225738,
+            "by_quantity": {
+              "short": {
+                "n": 124,
+                "true_mean": 0.43704992096614587,
+                "predicted_mean": 0.43750291679068165,
+                "mae": 0.11916414438368755
+              },
+              "long": {
+                "n": 360,
+                "true_mean": 0.49163227657722736,
+                "predicted_mean": 0.49747136448956086,
+                "mae": 0.1250213642781902
+              }
+            }
+          },
+          "spectral_centroid_hz": {
+            "mse": 23787.21191778846,
+            "mae": 97.6091972361779,
+            "by_quantity": {
+              "short": {
+                "n": 124,
+                "true_mean": 433.199614161708,
+                "predicted_mean": 433.35624925700375,
+                "mae": 96.6207603366308
+              },
+              "long": {
+                "n": 360,
+                "true_mean": 477.97033998707417,
+                "predicted_mean": 452.15621223382345,
+                "mae": 97.94965883491079
+              }
+            }
+          }
+        },
+        "factorized_quantity": {
+          "active_duration_s": {
+            "mse": 0.009031629077933314,
+            "mae": 0.08383474926912406,
+            "by_quantity": {
+              "short": {
+                "n": 124,
+                "true_mean": 0.09185483870967741,
+                "predicted_mean": 0.09191453615428057,
+                "mae": 0.0840293558061476
+              },
+              "long": {
+                "n": 360,
+                "true_mean": 0.12245833333333332,
+                "predicted_mean": 0.10634699715898766,
+                "mae": 0.08376771812859372
+              }
+            }
+          },
+          "periodicity": {
+            "mse": 0.024325938545551914,
+            "mae": 0.1267698269912707,
+            "by_quantity": {
+              "short": {
+                "n": 124,
+                "true_mean": 0.43704992096614587,
+                "predicted_mean": 0.4374233350431262,
+                "mae": 0.11916270099744793
+              },
+              "long": {
+                "n": 360,
+                "true_mean": 0.49163227657722736,
+                "predicted_mean": 0.4492506291586527,
+                "mae": 0.12939005927803188
+              }
+            }
+          },
+          "spectral_centroid_hz": {
+            "mse": 23415.12651665955,
+            "mae": 97.23045621073621,
+            "by_quantity": {
+              "short": {
+                "n": 124,
+                "true_mean": 433.199614161708,
+                "predicted_mean": 433.23186483759963,
+                "mae": 96.60642246580373
+              },
+              "long": {
+                "n": 360,
+                "true_mean": 477.97033998707417,
+                "predicted_mean": 465.090572767065,
+                "mae": 97.44540116732408
+              }
+            }
+          }
+        }
+      }
+    },
+    "i": {
+      "train_records": 3078,
+      "test_records": 997,
+      "test_short": 687,
+      "test_long": 310,
+      "models": {
+        "atomic_pair": {
+          "active_duration_s": {
+            "mse": 0.007508946963083206,
+            "mae": 0.07437260709522993,
+            "by_quantity": {
+              "short": {
+                "n": 687,
+                "true_mean": 0.10828238719068412,
+                "predicted_mean": 0.10828064619390994,
+                "mae": 0.07615464919525237
+              },
+              "long": {
+                "n": 310,
+                "true_mean": 0.10988709677419355,
+                "predicted_mean": 0.1066511434966017,
+                "mae": 0.07042337186066405
+              }
+            }
+          },
+          "periodicity": {
+            "mse": 0.02363573608648483,
+            "mae": 0.12617199977601046,
+            "by_quantity": {
+              "short": {
+                "n": 687,
+                "true_mean": 0.4883780937980054,
+                "predicted_mean": 0.48838898197325886,
+                "mae": 0.12482703251546749
+              },
+              "long": {
+                "n": 310,
+                "true_mean": 0.5099662872983914,
+                "predicted_mean": 0.5038587252582496,
+                "mae": 0.12915262076953632
+              }
+            }
+          },
+          "spectral_centroid_hz": {
+            "mse": 52657.11240192148,
+            "mae": 105.48867219236634,
+            "by_quantity": {
+              "short": {
+                "n": 687,
+                "true_mean": 421.3489986202016,
+                "predicted_mean": 421.406669843895,
+                "mae": 98.92101789737245
+              },
+              "long": {
+                "n": 310,
+                "true_mean": 400.1981321858043,
+                "predicted_mean": 459.18103757323587,
+                "mae": 120.04344154933663
+              }
+            }
+          }
+        },
+        "factorized_quantity": {
+          "active_duration_s": {
+            "mse": 0.007653018607702605,
+            "mae": 0.07574599170298778,
+            "by_quantity": {
+              "short": {
+                "n": 687,
+                "true_mean": 0.10828238719068412,
+                "predicted_mean": 0.10826672671335268,
+                "mae": 0.0761528708768689
+              },
+              "long": {
+                "n": 310,
+                "true_mean": 0.10988709677419355,
+                "predicted_mean": 0.1316566073681516,
+                "mae": 0.07484429495312868
+              }
+            }
+          },
+          "periodicity": {
+            "mse": 0.023622417430034407,
+            "mae": 0.1261885682039828,
+            "by_quantity": {
+              "short": {
+                "n": 687,
+                "true_mean": 0.4883780937980054,
+                "predicted_mean": 0.4883812722444906,
+                "mae": 0.12482580096614058
+              },
+              "long": {
+                "n": 310,
+                "true_mean": 0.5099662872983914,
+                "predicted_mean": 0.5095319615109821,
+                "mae": 0.12920863624397505
+              }
+            }
+          },
+          "spectral_centroid_hz": {
+            "mse": 53527.243990427545,
+            "mae": 110.31105222725242,
+            "by_quantity": {
+              "short": {
+                "n": 687,
+                "true_mean": 421.3489986202016,
+                "predicted_mean": 421.35828247034584,
+                "mae": 98.83790946003298
+              },
+              "long": {
+                "n": 310,
+                "true_mean": 400.1981321858043,
+                "predicted_mean": 479.69285405745904,
+                "mae": 135.73701700492904
+              }
+            }
+          }
+        }
+      }
+    },
+    "o": {
+      "train_records": 3164,
+      "test_records": 282,
+      "test_short": 58,
+      "test_long": 224,
+      "models": {
+        "atomic_pair": {
+          "active_duration_s": {
+            "mse": 0.008083826632110137,
+            "mae": 0.07765823542773394,
+            "by_quantity": {
+              "short": {
+                "n": 58,
+                "true_mean": 0.09163793103448276,
+                "predicted_mean": 0.09187634507891886,
+                "mae": 0.08318220988311843
+              },
+              "long": {
+                "n": 224,
+                "true_mean": 0.11770089285714284,
+                "predicted_mean": 0.10566792080720536,
+                "mae": 0.07622792061339333
+              }
+            }
+          },
+          "periodicity": {
+            "mse": 0.018916099925587175,
+            "mae": 0.11496361789697437,
+            "by_quantity": {
+              "short": {
+                "n": 58,
+                "true_mean": 0.5452979072487577,
+                "predicted_mean": 0.5445564066878055,
+                "mae": 0.11360595369734809
+              },
+              "long": {
+                "n": 224,
+                "true_mean": 0.5198761466297219,
+                "predicted_mean": 0.5019115576672529,
+                "mae": 0.11531515594866334
+              }
+            }
+          },
+          "spectral_centroid_hz": {
+            "mse": 60750.36071125729,
+            "mae": 105.1321195295437,
+            "by_quantity": {
+              "short": {
+                "n": 58,
+                "true_mean": 419.5382541279497,
+                "predicted_mean": 420.1453847662337,
+                "mae": 78.8926872299802
+              },
+              "long": {
+                "n": 224,
+                "true_mean": 435.4946989679799,
+                "predicted_mean": 455.25699848575863,
+                "mae": 111.9262582499664
+              }
+            }
+          }
+        },
+        "factorized_quantity": {
+          "active_duration_s": {
+            "mse": 0.00804173334112385,
+            "mae": 0.07744990772853917,
+            "by_quantity": {
+              "short": {
+                "n": 58,
+                "true_mean": 0.09163793103448276,
+                "predicted_mean": 0.09175186890385206,
+                "mae": 0.08318783150003277
+              },
+              "long": {
+                "n": 224,
+                "true_mean": 0.11770089285714284,
+                "predicted_mean": 0.1081398378227162,
+                "mae": 0.07596419532342032
+              }
+            }
+          },
+          "periodicity": {
+            "mse": 0.020063683935126652,
+            "mae": 0.11515520078668579,
+            "by_quantity": {
+              "short": {
+                "n": 58,
+                "true_mean": 0.5452979072487577,
+                "predicted_mean": 0.5445608979446452,
+                "mae": 0.11364423665062091
+              },
+              "long": {
+                "n": 224,
+                "true_mean": 0.5198761466297219,
+                "predicted_mean": 0.5618193968923363,
+                "mae": 0.11554643257191688
+              }
+            }
+          },
+          "spectral_centroid_hz": {
+            "mse": 60779.007214280944,
+            "mae": 105.30090340028376,
+            "by_quantity": {
+              "short": {
+                "n": 58,
+                "true_mean": 419.5382541279497,
+                "predicted_mean": 419.8523145562501,
+                "mae": 78.89619728150382
+              },
+              "long": {
+                "n": 224,
+                "true_mean": 435.4946989679799,
+                "predicted_mean": 456.06932963534643,
+                "mae": 112.13783623461072
+              }
+            }
+          }
+        }
+      }
+    },
+    "u": {
+      "train_records": 3289,
+      "test_records": 128,
+      "test_short": 29,
+      "test_long": 99,
+      "models": {
+        "atomic_pair": {
+          "active_duration_s": {
+            "mse": 0.007921721292282937,
+            "mae": 0.07626623597810726,
+            "by_quantity": {
+              "short": {
+                "n": 29,
+                "true_mean": 0.08706896551724137,
+                "predicted_mean": 0.0877360825608764,
+                "mae": 0.06878002876667501
+              },
+              "long": {
+                "n": 99,
+                "true_mean": 0.09989898989898989,
+                "predicted_mean": 0.108244541434277,
+                "mae": 0.0784591653632743
+              }
+            }
+          },
+          "periodicity": {
+            "mse": 0.024174542454053757,
+            "mae": 0.12895746591734097,
+            "by_quantity": {
+              "short": {
+                "n": 29,
+                "true_mean": 0.5324765560103693,
+                "predicted_mean": 0.5316403072714494,
+                "mae": 0.1037891118837777
+              },
+              "long": {
+                "n": 99,
+                "true_mean": 0.5442738034466253,
+                "predicted_mean": 0.4925980420934697,
+                "mae": 0.13633001406858677
+              }
+            }
+          },
+          "spectral_centroid_hz": {
+            "mse": 34754.441039535224,
+            "mae": 107.14606685836534,
+            "by_quantity": {
+              "short": {
+                "n": 29,
+                "true_mean": 339.9018838063163,
+                "predicted_mean": 343.87274445768116,
+                "mae": 59.895947142404665
+              },
+              "long": {
+                "n": 99,
+                "true_mean": 385.6577537544967,
+                "predicted_mean": 462.48004277920256,
+                "mae": 120.98701101758613
+              }
+            }
+          }
+        },
+        "factorized_quantity": {
+          "active_duration_s": {
+            "mse": 0.007895075640557013,
+            "mae": 0.07583050300486124,
+            "by_quantity": {
+              "short": {
+                "n": 29,
+                "true_mean": 0.08706896551724137,
+                "predicted_mean": 0.08748993387807215,
+                "mae": 0.06877761557258621
+              },
+              "long": {
+                "n": 99,
+                "true_mean": 0.09989898989898989,
+                "predicted_mean": 0.10585964935313215,
+                "mae": 0.07789650033350747
+              }
+            }
+          },
+          "periodicity": {
+            "mse": 0.02226675796326923,
+            "mae": 0.12469074768143053,
+            "by_quantity": {
+              "short": {
+                "n": 29,
+                "true_mean": 0.5324765560103693,
+                "predicted_mean": 0.5315379040564798,
+                "mae": 0.10379254468041044
+              },
+              "long": {
+                "n": 99,
+                "true_mean": 0.5442738034466253,
+                "predicted_mean": 0.5300016461802547,
+                "mae": 0.13081244351001217
+              }
+            }
+          },
+          "spectral_centroid_hz": {
+            "mse": 30203.0491253237,
+            "mae": 76.41229063325399,
+            "by_quantity": {
+              "short": {
+                "n": 29,
+                "true_mean": 339.9018838063163,
+                "predicted_mean": 343.01027591720253,
+                "mae": 59.44667802229956
+              },
+              "long": {
+                "n": 99,
+                "true_mean": 385.6577537544967,
+                "predicted_mean": 380.9775396388486,
+                "mae": 81.38201553949318
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "natural DoReCo labels provide supervision and localization",
+    "linear acoustic probe is not a generative model",
+    "speaker and context variation are only partially controlled",
+    "held-out quantity composition does not establish decoded or free-running transfer"
+  ],
+  "interpretation": "Factorized-versus-atomic error differences test whether a shared quantity channel extrapolates across a held-out base-vowel combination; no UPB promotion follows without decoded acoustic realization and independent held-out controls."
+}
