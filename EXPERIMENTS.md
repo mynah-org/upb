@@ -119,6 +119,7 @@ The portable replay root is `${UPB_RESEARCH_ROOT}`.
 | C03 | `EXPLORATORY_INCONCLUSIVE`: within-utterance ratios modestly improve speaker-disjoint calibration; grouped uncertainty remains wide; no generated-speech claim | `relative_acoustic_evaluator.py`, commit `d645c29` | `artifacts/campaign_20261130/relative_quantity_evaluator.json` |
 | C04 | `INCONCLUSIVE`: recovered full spans make the non-target control executable, but local and global waveform responses remain inseparable | `augment_beja_fullphones.py`; `counterfactual_acoustic_pairs.py --rows-per-speaker 30` | `artifacts/campaign_20261130/quantity_counterfactual_pairs_fullphones.json` |
 | C05 | `CALIBRATION_POSITIVE_CONTROL`: duration-neutral target edits separate from 99 matched non-target edits, with exact total-duration preservation; synthetic only | `balanced_counterfactual_acoustic_pairs.py --rows-per-speaker 30` | `artifacts/campaign_20261130/quantity_counterfactual_pairs_balanced.json` |
+| C06 | `DECODED_DIAGNOSTIC_INCONCLUSIVE`: mini-lab short/long WAVs differ at expected target centers, but target-center and trailing-context placement confounds remain | `audit_mini_decoded_quantity.py` on historical `phase8_mini_phonetic_lab` outputs | `artifacts/campaign_20261130/mini_decoded_quantity_acoustic_audit.json` |
 
 Example commands:
 

@@ -153,6 +153,9 @@ phonetic claims require independent acoustic or blind/native evidence.
 - [x] Add a duration-neutral synthetic locality positive control. C05 separates
    target from non-target edits with exact total-duration preservation; natural
    and generated-speech calibration remain open.
+- [x] Independently audit the historical mini-lab decoded controls. C06 records
+   target-window differences and neighboring-context changes without promoting
+   them as local quantity realization.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.

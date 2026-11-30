@@ -177,6 +177,14 @@ release-quality phonetic claim is justified.
   is the strongest locality positive control so far, but it is still a
   synthetic resampling diagnostic and cannot validate naturalness, a learned
   capability, or generated-speech localization.
+- C06 independently audited the historical mini-lab decoded WAVs. At the
+  expected target centers, short controls had zero active duration while long
+  controls had `.145` s (atomic) and `.185` s (factorized); first-phone-
+  neighborhood measurements were nearly unchanged, but the third-phone and
+  trailing-context windows also changed. Because the short and long target
+  centers differ and there is no natural/codec reference, this is a decoded
+  diagnostic with placement/silence confounds, not evidence of learned local
+  quantity realization or compositionality.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
@@ -185,7 +193,8 @@ These runs eliminate “use the current fixed-window evaluator as a promotion
 gate” and “nearby-window deltas automatically remove speaker variation.” The
 ratio result keeps speaker-normalized acoustic contrasts viable, and C05
 provides a duration-neutral synthetic locality control. A generated-speech
-localizer and natural/codec calibration are still required.
+localizer, natural/codec calibration, and a matched decoded control without
+timeline-position changes are still required.
 
 ## What is established versus open
 
