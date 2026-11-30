@@ -7,7 +7,7 @@ The parent release repository is read-only in this environment and is not
 modified. Any execution mirror is configured locally; this directory is the
 authoritative source and registry.
 
-Status: active portable campaign; C01–C27 are recorded as evaluator,
+Status: active portable campaign; C01–C30 are recorded as evaluator,
 controlled-supervision and compositionality diagnostics. No promotion gate has
 passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 `d2acc81a...1f7d66`.
@@ -228,6 +228,16 @@ phonetic claims require independent acoustic or blind/native evidence.
   produces target-local decoded counterfactual deltas while atomic controls do
   not. Keep it bounded to oracle timelines; free-running transfer and full
   neighboring preservation remain open.
+- [x] Remove oracle timing from the miniature composition test. C28 uses a
+  text-only duration predictor and retains the factorized decoded effect, but
+  the phone sequence is still front-end supplied; Pocket end-to-end generation
+  and language transfer remain open.
+- [x] Audit waveform preservation for the no-oracle miniature counterfactual.
+  C29 finds target-window effects larger than outside effects but substantial
+  outside changes; full neighboring preservation remains an explicit gate.
+- [x] Test a framewise factorized locality ablation on held-out `/d/`. C30
+  reduces outside leakage while retaining the decoded effect, but leakage is
+  nonzero and `/ɡ/` validation remains pending.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.
@@ -241,8 +251,11 @@ phonetic claims require independent acoustic or blind/native evidence.
 - [ ] If a positive free-running signal survives those controls, test a genuinely
    different preservation/objective mechanism or generated-state alignment;
    do not repeat static residual/gain sweeps or the rejected norm penalty.
-- [ ] Test compositionality on an excluded phone/context and then donor-only
+- [ ] Integrate the C27/C28 factorized mechanism with a learned phone sequence,
+   progress and EOS path, then test an excluded phone/context and donor-only
    cross-language transfer. A route change or latent MSE change is insufficient.
+- [ ] If resuming, run the matched `/ɡ/` framewise ablation and a full
+   neighboring-content audit before changing the miniature architecture.
 - [ ] Decide whether the factorized representation is worth promotion only after
    an acoustic capability is verified. Preserve disabled-path parity and
    serving/streaming measurements.

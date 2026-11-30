@@ -362,6 +362,27 @@ release-quality phonetic claim is justified.
   place/voicing composition in a decoded miniature model, not yet a UPB
   generator: the timeline is oracle-provided, preservation is sampled at
   annotated stop centers, and no free-running Pocket transfer was tested.
+- C28 removed annotated acoustic timing from that miniature result. A duration
+  GRU trained only on training phone sequences predicted test phone durations
+  with MAE `34.9` ms for the `/d/` holdout and `34.2` ms for `/ɡ/`. Using those
+  predicted spans, factorized target-versus-voiceless decoded deltas remained
+  positive in `89.4%` of 142 `/d/-/t/` pairs (median `+.213`) and `87.3%` of
+  71 `/ɡ/-/k/` pairs (median `+.291`); atomic controls had zero median deltas
+  and near-chance positive fractions. This materially strengthens the decoded
+  composition result, but the phoneme sequence is still supplied by the
+  front-end and the lab is not Pocket's end-to-end free-running generator.
+- C29 audited matched target/control waveforms from C28. Factorized changes
+  were larger inside than outside an expanded target window, but outside MAE
+  remained substantial: `/d/` `.0203` inside versus `.0146` outside and `/ɡ/`
+  `.0392` versus `.0174`. The effect is therefore more target-focused than the
+  atomic control, but full neighboring acoustic preservation is still open.
+- C30 tested a minimal locality alternative: a framewise factorized MLP with no
+  recurrent state, using C28's learned durations and the same 142 `/d/-/t/`
+  pairs. The factorized effect remained strong (`+.270` median, `96.5%`
+  positive), while outside-window waveform MAE fell to `.0092` versus `.0132`
+  inside. The atomic control had zero median delta and zero outside MAE. This
+  supports recurrent leakage as one contributor, but nonzero outside change
+  remains and `/ɡ/` framewise validation is pending.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

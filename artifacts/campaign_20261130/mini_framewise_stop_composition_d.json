@@ -1,0 +1,2364 @@
+{
+  "status": "FRAMEWISE_COMPOSITION_ABLATION",
+  "holdout": "d",
+  "seed": 20261130,
+  "steps": 1200,
+  "model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "duration_checkpoint": "artifacts/campaign_20261130/mini_free_running_duration_d_seed31.safetensors",
+  "calibration": {
+    "real": {
+      "train_beja1238_AA": {
+        "records": 626,
+        "auc": 0.8708260864202099
+      },
+      "train_beja1238_ZH": {
+        "records": 404,
+        "auc": 0.9413127413127413
+      }
+    },
+    "codec": {
+      "train_beja1238_AA": {
+        "records": 626,
+        "auc": 0.8809655972073174
+      },
+      "train_beja1238_ZH": {
+        "records": 404,
+        "auc": 0.9500732259352949
+      }
+    }
+  },
+  "models": {
+    "atomic": {
+      "checkpoint": "artifacts/campaign_20261130/framewise_atomic.safetensors",
+      "checkpoint_sha256": "9f4846eef10b3913cba396a888fb38e30533a248171bc58a4cf933e1e2ec4930",
+      "pairs": 142,
+      "target_minus_control_median": 0.0,
+      "target_minus_control_positive_fraction": 0.3380281690140845,
+      "inside_wave_mae_median": 0.0004768185899592936,
+      "outside_wave_mae_median": 0.0,
+      "train_losses": [
+        {
+          "step": 1,
+          "loss": 1.3975121974945068
+        },
+        {
+          "step": 100,
+          "loss": 0.9603347182273865
+        },
+        {
+          "step": 500,
+          "loss": 0.6731235980987549
+        },
+        {
+          "step": 1200,
+          "loss": 1.0749424695968628
+        }
+      ],
+      "pairs_detail": [
+        {
+          "id": "beja1238-4069",
+          "target_score": 0.18547348206692849,
+          "control_score": 0.17991457586261883,
+          "score_delta": 0.005558906204309655,
+          "inside_wave_mae": 0.001851896638981998,
+          "outside_wave_mae": 0.002621189458295703
+        },
+        {
+          "id": "beja1238-4071",
+          "target_score": 0.9423833961910365,
+          "control_score": 0.9423833961910365,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4072",
+          "target_score": 0.8785819953348009,
+          "control_score": 0.1276845293338242,
+          "score_delta": 0.7508974660009766,
+          "inside_wave_mae": 0.027059253305196762,
+          "outside_wave_mae": 0.005334474146366119
+        },
+        {
+          "id": "beja1238-4074",
+          "target_score": 0.9822657309820606,
+          "control_score": 0.9840170447017282,
+          "score_delta": -0.0017513137196676354,
+          "inside_wave_mae": 0.05905654653906822,
+          "outside_wave_mae": 0.00508293928578496
+        },
+        {
+          "id": "beja1238-4079",
+          "target_score": 0.928743891405846,
+          "control_score": 0.928743891405846,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4084",
+          "target_score": 0.8503570102837292,
+          "control_score": 0.8503570102837292,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4085",
+          "target_score": 0.8787819856418171,
+          "control_score": 0.8153819019602845,
+          "score_delta": 0.0634000836815326,
+          "inside_wave_mae": 0.030461648479104042,
+          "outside_wave_mae": 0.0062723951414227486
+        },
+        {
+          "id": "beja1238-4086",
+          "target_score": 0.9423834015749563,
+          "control_score": 0.9423834015749563,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4087",
+          "target_score": 0.8787819856418171,
+          "control_score": 0.8153819019602845,
+          "score_delta": 0.0634000836815326,
+          "inside_wave_mae": 0.030461648479104042,
+          "outside_wave_mae": 0.0062723951414227486
+        },
+        {
+          "id": "beja1238-4088",
+          "target_score": 0.9843483971604187,
+          "control_score": 0.9843483971604187,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4089",
+          "target_score": 0.645454707508955,
+          "control_score": 0.645454707508955,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4090",
+          "target_score": 0.9509398206500214,
+          "control_score": 0.19598270448015392,
+          "score_delta": 0.7549571161698674,
+          "inside_wave_mae": 0.040384046733379364,
+          "outside_wave_mae": 0.002924292115494609
+        },
+        {
+          "id": "beja1238-4091",
+          "target_score": 0.9470012521080513,
+          "control_score": 0.9470012521080513,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4094",
+          "target_score": 0.9470012521080513,
+          "control_score": 0.9470012521080513,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4101",
+          "target_score": 0.7767564439509476,
+          "control_score": 0.7767564439509476,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4102",
+          "target_score": 0.44407454358836096,
+          "control_score": 0.07706185340388415,
+          "score_delta": 0.3670126901844768,
+          "inside_wave_mae": 0.005513891112059355,
+          "outside_wave_mae": 0.012250671163201332
+        },
+        {
+          "id": "beja1238-4104",
+          "target_score": 0.9602642192175983,
+          "control_score": 0.02299026742346212,
+          "score_delta": 0.9372739517941362,
+          "inside_wave_mae": 0.048976048827171326,
+          "outside_wave_mae": 0.008227439597249031
+        },
+        {
+          "id": "beja1238-4107",
+          "target_score": 0.7915408457750903,
+          "control_score": 0.792507961240208,
+          "score_delta": -0.0009671154651176295,
+          "inside_wave_mae": 0.02231946960091591,
+          "outside_wave_mae": 0.003987246658653021
+        },
+        {
+          "id": "beja1238-4110",
+          "target_score": 0.645454707508955,
+          "control_score": 0.645454707508955,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4118",
+          "target_score": 0.9684127543875625,
+          "control_score": 0.8613343246763392,
+          "score_delta": 0.10707842971122328,
+          "inside_wave_mae": 0.059380486607551575,
+          "outside_wave_mae": 0.00874655693769455
+        },
+        {
+          "id": "beja1238-4119",
+          "target_score": 0.4009813283361136,
+          "control_score": 0.2419600919874116,
+          "score_delta": 0.159021236348702,
+          "inside_wave_mae": 0.005826289299875498,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4120",
+          "target_score": 0.9002724862018102,
+          "control_score": 0.1680432349739139,
+          "score_delta": 0.7322292512278963,
+          "inside_wave_mae": 0.030877849087119102,
+          "outside_wave_mae": 0.01010520663112402
+        },
+        {
+          "id": "beja1238-4121",
+          "target_score": 0.8503570102837292,
+          "control_score": 0.8503570102837292,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4123",
+          "target_score": 0.8955643989521189,
+          "control_score": 0.029488266406086497,
+          "score_delta": 0.8660761325460324,
+          "inside_wave_mae": 0.028821945190429688,
+          "outside_wave_mae": 0.0019996154587715864
+        },
+        {
+          "id": "beja1238-4124",
+          "target_score": 0.3984498890383967,
+          "control_score": 0.823541919283802,
+          "score_delta": -0.4250920302454054,
+          "inside_wave_mae": 0.006946727633476257,
+          "outside_wave_mae": 0.009020959958434105
+        },
+        {
+          "id": "beja1238-4125",
+          "target_score": 0.3984498890383967,
+          "control_score": 0.823541919283802,
+          "score_delta": -0.4250920302454054,
+          "inside_wave_mae": 0.006946727633476257,
+          "outside_wave_mae": 0.007280855439603329
+        },
+        {
+          "id": "beja1238-4129",
+          "target_score": 0.8977174439232152,
+          "control_score": 0.8977174439232152,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4132",
+          "target_score": 0.9721643177718312,
+          "control_score": 0.9721643177718312,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4134",
+          "target_score": 0.7089922743684091,
+          "control_score": 0.5711717945889989,
+          "score_delta": 0.13782047977941014,
+          "inside_wave_mae": 0.011974997818470001,
+          "outside_wave_mae": 0.00271606189198792
+        },
+        {
+          "id": "beja1238-4135",
+          "target_score": 0.9572920230428241,
+          "control_score": 0.9572920230428241,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4136",
+          "target_score": 0.5429828251709342,
+          "control_score": 0.170198802897651,
+          "score_delta": 0.3727840222732832,
+          "inside_wave_mae": 0.006298089399933815,
+          "outside_wave_mae": 0.0011921748518943787
+        },
+        {
+          "id": "beja1238-4144",
+          "target_score": 0.7943463693251892,
+          "control_score": 0.7943463693251892,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4146",
+          "target_score": 0.9767861637474213,
+          "control_score": 0.9767861637474213,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4149",
+          "target_score": 0.2004241349200119,
+          "control_score": 0.2004241349200119,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4156",
+          "target_score": 0.7156006845508027,
+          "control_score": 0.9378860075039809,
+          "score_delta": -0.22228532295317815,
+          "inside_wave_mae": 0.029692552983760834,
+          "outside_wave_mae": 0.00647114310413599
+        },
+        {
+          "id": "beja1238-4157",
+          "target_score": 0.9543998248912727,
+          "control_score": 0.9543998248912727,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4158",
+          "target_score": 0.9936568136563395,
+          "control_score": 0.9936568136563395,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4164",
+          "target_score": 0.9767861637474213,
+          "control_score": 0.9767861637474213,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4165",
+          "target_score": 0.033639650043397126,
+          "control_score": 0.033639650043397126,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4168",
+          "target_score": 0.8901610477179897,
+          "control_score": 0.8901610477179897,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4169",
+          "target_score": 0.22881764672667285,
+          "control_score": 0.22881764672667285,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4172",
+          "target_score": 0.12316481713893425,
+          "control_score": 0.059108829692510356,
+          "score_delta": 0.06405598744642389,
+          "inside_wave_mae": 0.002292904071509838,
+          "outside_wave_mae": 0.004036510828882456
+        },
+        {
+          "id": "beja1238-4174",
+          "target_score": 0.5363666848714783,
+          "control_score": 0.0844346900572789,
+          "score_delta": 0.45193199481419943,
+          "inside_wave_mae": 0.004557149484753609,
+          "outside_wave_mae": 0.003084225347265601
+        },
+        {
+          "id": "beja1238-4175",
+          "target_score": 0.9398569588027427,
+          "control_score": 0.06987688990891734,
+          "score_delta": 0.8699800688938253,
+          "inside_wave_mae": 0.03289977088570595,
+          "outside_wave_mae": 0.006423514802008867
+        },
+        {
+          "id": "beja1238-4177",
+          "target_score": 0.22881764672667285,
+          "control_score": 0.22881764672667285,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4179",
+          "target_score": 0.747045204253629,
+          "control_score": 0.7418675396301075,
+          "score_delta": 0.005177664623521427,
+          "inside_wave_mae": 0.03641494736075401,
+          "outside_wave_mae": 0.00395452044904232
+        },
+        {
+          "id": "beja1238-4183",
+          "target_score": 0.9779632119608302,
+          "control_score": 0.9779632119608302,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4185",
+          "target_score": 0.03740979050741381,
+          "control_score": 0.03740979050741381,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4189",
+          "target_score": 0.8901610477179897,
+          "control_score": 0.8901610477179897,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4190",
+          "target_score": 0.22881764672667285,
+          "control_score": 0.22881764672667285,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4194",
+          "target_score": 0.947170925465209,
+          "control_score": 0.947170925465209,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4196",
+          "target_score": 0.3862280006727023,
+          "control_score": 0.3862280006727023,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4198",
+          "target_score": 0.947663437035335,
+          "control_score": 0.7225809758640364,
+          "score_delta": 0.2250824611712986,
+          "inside_wave_mae": 0.05661962926387787,
+          "outside_wave_mae": 0.022697459906339645
+        },
+        {
+          "id": "beja1238-4200",
+          "target_score": 0.22881764672667285,
+          "control_score": 0.22881764672667285,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4207",
+          "target_score": 0.9075974339375851,
+          "control_score": 0.9075974339375851,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4213",
+          "target_score": 0.9497268765883605,
+          "control_score": 0.08746374355291354,
+          "score_delta": 0.862263133035447,
+          "inside_wave_mae": 0.03455895185470581,
+          "outside_wave_mae": 0.0006541422917507589
+        },
+        {
+          "id": "beja1238-4219",
+          "target_score": 0.7407655834528601,
+          "control_score": 0.04665923643663319,
+          "score_delta": 0.694106347016227,
+          "inside_wave_mae": 0.0075343092903494835,
+          "outside_wave_mae": 0.003928882535547018
+        },
+        {
+          "id": "beja1238-4222",
+          "target_score": 0.9642198241907555,
+          "control_score": 0.9642198241907555,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4225",
+          "target_score": 0.8082991807812775,
+          "control_score": 0.8082991807812775,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4227",
+          "target_score": 0.4009815545754443,
+          "control_score": 0.24196020303109883,
+          "score_delta": 0.1590213515443455,
+          "inside_wave_mae": 0.005826294422149658,
+          "outside_wave_mae": 0.004289277829229832
+        },
+        {
+          "id": "beja1238-4230",
+          "target_score": 0.8944833741359018,
+          "control_score": 0.5687974503209873,
+          "score_delta": 0.32568592381491457,
+          "inside_wave_mae": 0.03012833371758461,
+          "outside_wave_mae": 0.016939420253038406
+        },
+        {
+          "id": "beja1238-4233",
+          "target_score": 0.4984840361694643,
+          "control_score": 0.5018983314618588,
+          "score_delta": -0.003414295292394509,
+          "inside_wave_mae": 0.00817069597542286,
+          "outside_wave_mae": 0.002855853410437703
+        },
+        {
+          "id": "beja1238-4234",
+          "target_score": 0.27639006296378715,
+          "control_score": 0.270485252775795,
+          "score_delta": 0.00590481018799216,
+          "inside_wave_mae": 0.0044368780218064785,
+          "outside_wave_mae": 0.00591523852199316
+        },
+        {
+          "id": "beja1238-4237",
+          "target_score": 0.8944833741359018,
+          "control_score": 0.5687974503209873,
+          "score_delta": 0.32568592381491457,
+          "inside_wave_mae": 0.03012833371758461,
+          "outside_wave_mae": 0.009996037930250168
+        },
+        {
+          "id": "beja1238-4239",
+          "target_score": 0.8690485719065147,
+          "control_score": 0.8690485719065147,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4242",
+          "target_score": 0.08013633824193857,
+          "control_score": 0.06444153487634359,
+          "score_delta": 0.015694803365594978,
+          "inside_wave_mae": 0.001679516164585948,
+          "outside_wave_mae": 0.00583534175530076
+        },
+        {
+          "id": "beja1238-4243",
+          "target_score": 0.7156006845508027,
+          "control_score": 0.9378860075039809,
+          "score_delta": -0.22228532295317815,
+          "inside_wave_mae": 0.029692552983760834,
+          "outside_wave_mae": 0.007094999775290489
+        },
+        {
+          "id": "beja1238-4246",
+          "target_score": 0.9290737771466296,
+          "control_score": 0.9583192311595579,
+          "score_delta": -0.029245454012928218,
+          "inside_wave_mae": 0.04566452279686928,
+          "outside_wave_mae": 0.0020149091724306345
+        },
+        {
+          "id": "beja1238-4248",
+          "target_score": 0.8503570102837292,
+          "control_score": 0.8503570102837292,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4249",
+          "target_score": 0.9642198241907555,
+          "control_score": 0.9642198241907555,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4253",
+          "target_score": 0.8276719140571742,
+          "control_score": 0.8276719140571742,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4259",
+          "target_score": 0.9097584713005668,
+          "control_score": 0.9097584713005668,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4260",
+          "target_score": 0.4009813283361136,
+          "control_score": 0.2419600919874116,
+          "score_delta": 0.159021236348702,
+          "inside_wave_mae": 0.005826289299875498,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4261",
+          "target_score": 0.9417449027368442,
+          "control_score": 0.9417449027368442,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4265",
+          "target_score": 0.15456227935394193,
+          "control_score": 0.19244681268498662,
+          "score_delta": -0.03788453333104469,
+          "inside_wave_mae": 0.003101545386016369,
+          "outside_wave_mae": 0.0037684286944568157
+        },
+        {
+          "id": "beja1238-4266",
+          "target_score": 0.8528426103016494,
+          "control_score": 0.8528426103016494,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4268",
+          "target_score": 0.8764954673822413,
+          "control_score": 0.12287770190554478,
+          "score_delta": 0.7536177654766965,
+          "inside_wave_mae": 0.030025221407413483,
+          "outside_wave_mae": 0.01341408584266901
+        },
+        {
+          "id": "beja1238-4269",
+          "target_score": 0.9470012521080513,
+          "control_score": 0.9470012521080513,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4271",
+          "target_score": 0.9787998705827495,
+          "control_score": 0.984000067764727,
+          "score_delta": -0.005200197181977506,
+          "inside_wave_mae": 0.0638803094625473,
+          "outside_wave_mae": 0.00690692150965333
+        },
+        {
+          "id": "beja1238-4273",
+          "target_score": 0.9531367013785985,
+          "control_score": 0.9315953798842828,
+          "score_delta": 0.021541321494315757,
+          "inside_wave_mae": 0.052349429577589035,
+          "outside_wave_mae": 0.003374148393049836
+        },
+        {
+          "id": "beja1238-4276",
+          "target_score": 0.9417449027368442,
+          "control_score": 0.9417449027368442,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4277",
+          "target_score": 0.9829014313816031,
+          "control_score": 0.9859571109300074,
+          "score_delta": -0.0030556795484042443,
+          "inside_wave_mae": 0.07544586062431335,
+          "outside_wave_mae": 0.0059623089618980885
+        },
+        {
+          "id": "beja1238-4278",
+          "target_score": 0.8681314663314342,
+          "control_score": 0.927596508565998,
+          "score_delta": -0.059465042234563725,
+          "inside_wave_mae": 0.03644568473100662,
+          "outside_wave_mae": 0.0030438185203820467
+        },
+        {
+          "id": "beja1238-4280",
+          "target_score": 0.8870547948947539,
+          "control_score": 0.5668613518810748,
+          "score_delta": 0.32019344301367914,
+          "inside_wave_mae": 0.04891258105635643,
+          "outside_wave_mae": 0.009875161573290825
+        },
+        {
+          "id": "beja1238-4282",
+          "target_score": 0.4646215608004407,
+          "control_score": 0.8482428284876038,
+          "score_delta": -0.3836212676871631,
+          "inside_wave_mae": 0.014286152087152004,
+          "outside_wave_mae": 0.0012422739528119564
+        },
+        {
+          "id": "beja1238-4283",
+          "target_score": 0.9642198241907555,
+          "control_score": 0.9642198241907555,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4284",
+          "target_score": 0.8938023191195346,
+          "control_score": 0.8938023191195346,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4289",
+          "target_score": 0.11039467140666749,
+          "control_score": 0.11039467140666749,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4298",
+          "target_score": 0.9068480710013752,
+          "control_score": 0.9068480710013752,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4301",
+          "target_score": 0.9517120293679321,
+          "control_score": 0.24981461948503192,
+          "score_delta": 0.7018974098829002,
+          "inside_wave_mae": 0.03773372620344162,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4302",
+          "target_score": 0.9427482528392853,
+          "control_score": 0.9379827337487879,
+          "score_delta": 0.004765519090497383,
+          "inside_wave_mae": 0.030135439708828926,
+          "outside_wave_mae": 0.004141962621361017
+        },
+        {
+          "id": "beja1238-4304",
+          "target_score": 0.9524578159810048,
+          "control_score": 0.9524578159810048,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4306",
+          "target_score": 0.9417449027368442,
+          "control_score": 0.9417449027368442,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4307",
+          "target_score": 0.9417449027368442,
+          "control_score": 0.9417449027368442,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4311",
+          "target_score": 0.6963593958458018,
+          "control_score": 0.02997837571761817,
+          "score_delta": 0.6663810201281836,
+          "inside_wave_mae": 0.010339540429413319,
+          "outside_wave_mae": 0.004206792917102575
+        },
+        {
+          "id": "beja1238-4315",
+          "target_score": 0.9470012521080513,
+          "control_score": 0.9470012521080513,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4319",
+          "target_score": 0.5388593225915129,
+          "control_score": 0.015245708393933686,
+          "score_delta": 0.5236136141975792,
+          "inside_wave_mae": 0.004182244651019573,
+          "outside_wave_mae": 0.004400115460157394
+        },
+        {
+          "id": "beja1238-4322",
+          "target_score": 0.897116503038203,
+          "control_score": 0.060636943628451234,
+          "score_delta": 0.8364795594097518,
+          "inside_wave_mae": 0.023658812046051025,
+          "outside_wave_mae": 0.0023839182686060667
+        },
+        {
+          "id": "beja1238-4330",
+          "target_score": 0.845570295296031,
+          "control_score": 0.845570295296031,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4331",
+          "target_score": 0.8619282393019109,
+          "control_score": 0.8703591060039456,
+          "score_delta": -0.008430866702034745,
+          "inside_wave_mae": 0.039717480540275574,
+          "outside_wave_mae": 0.0033256816677749157
+        },
+        {
+          "id": "beja1238-4332",
+          "target_score": 0.8082991807812775,
+          "control_score": 0.8082991807812775,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4333",
+          "target_score": 0.4009813283361136,
+          "control_score": 0.2419600919874116,
+          "score_delta": 0.159021236348702,
+          "inside_wave_mae": 0.005826289299875498,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4337",
+          "target_score": 0.5994429644803136,
+          "control_score": 0.03853080084664859,
+          "score_delta": 0.560912163633665,
+          "inside_wave_mae": 0.005786029621958733,
+          "outside_wave_mae": 0.0018394608050584793
+        },
+        {
+          "id": "beja1238-4340",
+          "target_score": 0.8373126435850008,
+          "control_score": 0.47093673520094925,
+          "score_delta": 0.36637590838405154,
+          "inside_wave_mae": 0.03327173367142677,
+          "outside_wave_mae": 0.0053619802929461
+        },
+        {
+          "id": "beja1238-4343",
+          "target_score": 0.5883207549772506,
+          "control_score": 0.033954385121327764,
+          "score_delta": 0.5543663698559228,
+          "inside_wave_mae": 0.00848388858139515,
+          "outside_wave_mae": 0.004087627399712801
+        },
+        {
+          "id": "beja1238-4347",
+          "target_score": 0.645401072328359,
+          "control_score": 0.8575306482359432,
+          "score_delta": -0.2121295759075842,
+          "inside_wave_mae": 0.016721228137612343,
+          "outside_wave_mae": 0.0022980263456702232
+        },
+        {
+          "id": "beja1238-4350",
+          "target_score": 0.6578880716801881,
+          "control_score": 0.4572177872285061,
+          "score_delta": 0.20067028445168206,
+          "inside_wave_mae": 0.011661538854241371,
+          "outside_wave_mae": 0.0028407801873981953
+        },
+        {
+          "id": "beja1238-4351",
+          "target_score": 0.9376389142510746,
+          "control_score": 0.9376389142510746,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4354",
+          "target_score": 0.017338078865983077,
+          "control_score": 0.04745850499827488,
+          "score_delta": -0.0301204261322918,
+          "inside_wave_mae": 0.0012567071244120598,
+          "outside_wave_mae": 0.004874060396105051
+        },
+        {
+          "id": "beja1238-4357",
+          "target_score": 0.0393579619697113,
+          "control_score": 0.11788055797324444,
+          "score_delta": -0.07852259600353315,
+          "inside_wave_mae": 0.001471594674512744,
+          "outside_wave_mae": 0.003423257963731885
+        },
+        {
+          "id": "beja1238-4361",
+          "target_score": 0.7957169066606476,
+          "control_score": 0.7957169066606476,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4363",
+          "target_score": 0.7793803109471797,
+          "control_score": 0.7390351297246984,
+          "score_delta": 0.04034518122248132,
+          "inside_wave_mae": 0.019952747970819473,
+          "outside_wave_mae": 0.002589493291452527
+        },
+        {
+          "id": "beja1238-4366",
+          "target_score": 0.4823583810084581,
+          "control_score": 0.13428754901293324,
+          "score_delta": 0.3480708319955249,
+          "inside_wave_mae": 0.0048332735896110535,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4367",
+          "target_score": 0.9642198241907555,
+          "control_score": 0.9642198241907555,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4369",
+          "target_score": 0.9841367450346739,
+          "control_score": 0.9841367450346739,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4373",
+          "target_score": 0.8642618504621484,
+          "control_score": 0.08971694651765533,
+          "score_delta": 0.7745449039444932,
+          "inside_wave_mae": 0.022668655961751938,
+          "outside_wave_mae": 0.001434690086171031
+        },
+        {
+          "id": "beja1238-4375",
+          "target_score": 0.9128225231877006,
+          "control_score": 0.9028016528841504,
+          "score_delta": 0.010020870303550256,
+          "inside_wave_mae": 0.03745687007904053,
+          "outside_wave_mae": 0.002462011529132724
+        },
+        {
+          "id": "beja1238-4376",
+          "target_score": 0.9738128453967558,
+          "control_score": 0.9738128453967558,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4381",
+          "target_score": 0.9417072054180167,
+          "control_score": 0.9638572308390597,
+          "score_delta": -0.02215002542104305,
+          "inside_wave_mae": 0.07890942692756653,
+          "outside_wave_mae": 0.003043131437152624
+        },
+        {
+          "id": "beja1238-4382",
+          "target_score": 0.7215610297934925,
+          "control_score": 0.7215610297934925,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4384",
+          "target_score": 0.03695192959595271,
+          "control_score": 0.03695192959595271,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4386",
+          "target_score": 0.03695192959595271,
+          "control_score": 0.03695192959595271,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4389",
+          "target_score": 0.31578188144942554,
+          "control_score": 0.17594254992400576,
+          "score_delta": 0.13983933152541977,
+          "inside_wave_mae": 0.004985909443348646,
+          "outside_wave_mae": 0.0022275669034570456
+        },
+        {
+          "id": "beja1238-4391",
+          "target_score": 0.34538940372817784,
+          "control_score": 0.34538940372817784,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4398",
+          "target_score": 0.8934474206996174,
+          "control_score": 0.33482470879189397,
+          "score_delta": 0.5586227119077234,
+          "inside_wave_mae": 0.022511256858706474,
+          "outside_wave_mae": 0.000608737813308835
+        },
+        {
+          "id": "beja1238-4399",
+          "target_score": 0.7714045005214841,
+          "control_score": 0.02274740686216973,
+          "score_delta": 0.7486570936593144,
+          "inside_wave_mae": 0.01082835253328085,
+          "outside_wave_mae": 0.0027992038521915674
+        },
+        {
+          "id": "beja1238-4402",
+          "target_score": 0.012177326400429355,
+          "control_score": 0.0418901256875413,
+          "score_delta": -0.029712799287111947,
+          "inside_wave_mae": 0.0009536371799185872,
+          "outside_wave_mae": 0.003771343966946006
+        },
+        {
+          "id": "beja1238-4407",
+          "target_score": 0.9499138734169943,
+          "control_score": 0.9499138734169943,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4408",
+          "target_score": 0.44327886761012786,
+          "control_score": 0.01865527840723035,
+          "score_delta": 0.4246235892028975,
+          "inside_wave_mae": 0.004643233958631754,
+          "outside_wave_mae": 0.00478380499407649
+        },
+        {
+          "id": "beja1238-4414",
+          "target_score": 0.9642198241907555,
+          "control_score": 0.9642198241907555,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4415",
+          "target_score": 0.9642198241907555,
+          "control_score": 0.9642198241907555,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4416",
+          "target_score": 0.8071312256817141,
+          "control_score": 0.8499296525866112,
+          "score_delta": -0.0427984269048971,
+          "inside_wave_mae": 0.03662235289812088,
+          "outside_wave_mae": 0.002371367299929261
+        },
+        {
+          "id": "beja1238-4420",
+          "target_score": 0.9432555620362955,
+          "control_score": 0.9432555620362955,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4423",
+          "target_score": 0.9642198241907555,
+          "control_score": 0.9642198241907555,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4426",
+          "target_score": 0.9470012521080513,
+          "control_score": 0.9470012521080513,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4427",
+          "target_score": 0.9225781185432866,
+          "control_score": 0.9225781185432866,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4428",
+          "target_score": 0.7803226485986176,
+          "control_score": 0.8794240939643673,
+          "score_delta": -0.09910144536574972,
+          "inside_wave_mae": 0.026607705280184746,
+          "outside_wave_mae": 0.005742434877902269
+        },
+        {
+          "id": "beja1238-4435",
+          "target_score": 0.9484297708616359,
+          "control_score": 0.9484297708616359,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4436",
+          "target_score": 0.7728210231631565,
+          "control_score": 0.841498989066167,
+          "score_delta": -0.06867796590301056,
+          "inside_wave_mae": 0.03693007677793503,
+          "outside_wave_mae": 0.001068450277671218
+        },
+        {
+          "id": "beja1238-4437",
+          "target_score": 0.9574869513721785,
+          "control_score": 0.9574869513721785,
+          "score_delta": 0.0,
+          "inside_wave_mae": 0.0,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4438",
+          "target_score": 0.1558071108271542,
+          "control_score": 0.38930334544030104,
+          "score_delta": -0.23349623461314684,
+          "inside_wave_mae": 0.003653419902548194,
+          "outside_wave_mae": 0.0043893298134207726
+        },
+        {
+          "id": "beja1238-4447",
+          "target_score": 0.4177330574773687,
+          "control_score": 0.04705120230454395,
+          "score_delta": 0.37068185517282476,
+          "inside_wave_mae": 0.0035873849410563707,
+          "outside_wave_mae": 0.0022814988624304533
+        }
+      ]
+    },
+    "factorized": {
+      "checkpoint": "artifacts/campaign_20261130/framewise_factorized.safetensors",
+      "checkpoint_sha256": "f03de30b724564f3806e4a6f46872b8bccc0d2de87f14e6e7efa63535de995c7",
+      "pairs": 142,
+      "target_minus_control_median": 0.27042301339249186,
+      "target_minus_control_positive_fraction": 0.9647887323943662,
+      "inside_wave_mae_median": 0.013178132008761168,
+      "outside_wave_mae_median": 0.009171266108751297,
+      "train_losses": [
+        {
+          "step": 1,
+          "loss": 1.362208366394043
+        },
+        {
+          "step": 100,
+          "loss": 0.9137726426124573
+        },
+        {
+          "step": 500,
+          "loss": 0.6917492747306824
+        },
+        {
+          "step": 1200,
+          "loss": 0.9386448264122009
+        }
+      ],
+      "pairs_detail": [
+        {
+          "id": "beja1238-4069",
+          "target_score": 0.35403219167211664,
+          "control_score": 0.13314122489121646,
+          "score_delta": 0.22089096678090017,
+          "inside_wave_mae": 0.004417886957526207,
+          "outside_wave_mae": 0.006448518484830856
+        },
+        {
+          "id": "beja1238-4071",
+          "target_score": 0.781987335866703,
+          "control_score": 0.5013372043168753,
+          "score_delta": 0.28065013154982765,
+          "inside_wave_mae": 0.022185765206813812,
+          "outside_wave_mae": 0.011388750746846199
+        },
+        {
+          "id": "beja1238-4072",
+          "target_score": 0.7761985565158349,
+          "control_score": 0.5109504650737086,
+          "score_delta": 0.26524809144212635,
+          "inside_wave_mae": 0.014277098700404167,
+          "outside_wave_mae": 0.01048621442168951
+        },
+        {
+          "id": "beja1238-4074",
+          "target_score": 0.9375479280680722,
+          "control_score": 0.3663309077335858,
+          "score_delta": 0.5712170203344864,
+          "inside_wave_mae": 0.03075597621500492,
+          "outside_wave_mae": 0.019954929128289223
+        },
+        {
+          "id": "beja1238-4079",
+          "target_score": 0.9738438079093633,
+          "control_score": 0.9251715826404849,
+          "score_delta": 0.04867222526887838,
+          "inside_wave_mae": 0.056984320282936096,
+          "outside_wave_mae": 0.0033598574809730053
+        },
+        {
+          "id": "beja1238-4084",
+          "target_score": 0.5637208544177467,
+          "control_score": 0.2806496088006932,
+          "score_delta": 0.2830712456170535,
+          "inside_wave_mae": 0.0076280515640974045,
+          "outside_wave_mae": 0.0320262648165226
+        },
+        {
+          "id": "beja1238-4085",
+          "target_score": 0.5477290713129175,
+          "control_score": 0.22207830476221738,
+          "score_delta": 0.32565076655070013,
+          "inside_wave_mae": 0.006391720846295357,
+          "outside_wave_mae": 0.013883599080145359
+        },
+        {
+          "id": "beja1238-4086",
+          "target_score": 0.7819874057956729,
+          "control_score": 0.5013381568296377,
+          "score_delta": 0.28064924896603527,
+          "inside_wave_mae": 0.022185757756233215,
+          "outside_wave_mae": 0.005578903015702963
+        },
+        {
+          "id": "beja1238-4087",
+          "target_score": 0.5477290713129175,
+          "control_score": 0.22207830476221738,
+          "score_delta": 0.32565076655070013,
+          "inside_wave_mae": 0.006391720846295357,
+          "outside_wave_mae": 0.013883599080145359
+        },
+        {
+          "id": "beja1238-4088",
+          "target_score": 0.6561547835971933,
+          "control_score": 0.7822335729834997,
+          "score_delta": -0.12607878938630646,
+          "inside_wave_mae": 0.028747426345944405,
+          "outside_wave_mae": 0.0012668174458667636
+        },
+        {
+          "id": "beja1238-4089",
+          "target_score": 0.38356537524934575,
+          "control_score": 0.3202270179511805,
+          "score_delta": 0.06333835729816523,
+          "inside_wave_mae": 0.0061196452006697655,
+          "outside_wave_mae": 0.013352632522583008
+        },
+        {
+          "id": "beja1238-4090",
+          "target_score": 0.8315950104906419,
+          "control_score": 0.3885562026748895,
+          "score_delta": 0.4430388078157524,
+          "inside_wave_mae": 0.014718260616064072,
+          "outside_wave_mae": 0.0048584528267383575
+        },
+        {
+          "id": "beja1238-4091",
+          "target_score": 0.9793302808378406,
+          "control_score": 0.9038208941396811,
+          "score_delta": 0.07550938669815943,
+          "inside_wave_mae": 0.05617623031139374,
+          "outside_wave_mae": 0.02387966588139534
+        },
+        {
+          "id": "beja1238-4094",
+          "target_score": 0.9793302808378406,
+          "control_score": 0.9038208941396811,
+          "score_delta": 0.07550938669815943,
+          "inside_wave_mae": 0.05617623031139374,
+          "outside_wave_mae": 0.024960100650787354
+        },
+        {
+          "id": "beja1238-4101",
+          "target_score": 0.6412892633697344,
+          "control_score": 0.11458512544262743,
+          "score_delta": 0.5267041379271069,
+          "inside_wave_mae": 0.011376414448022842,
+          "outside_wave_mae": 0.00608387915417552
+        },
+        {
+          "id": "beja1238-4102",
+          "target_score": 0.9683016922856575,
+          "control_score": 0.8581840856330304,
+          "score_delta": 0.11011760665262715,
+          "inside_wave_mae": 0.03808656707406044,
+          "outside_wave_mae": 0.03419026359915733
+        },
+        {
+          "id": "beja1238-4104",
+          "target_score": 0.5494703653643788,
+          "control_score": 0.47304420681404835,
+          "score_delta": 0.07642615855033041,
+          "inside_wave_mae": 0.008284277282655239,
+          "outside_wave_mae": 0.009660499170422554
+        },
+        {
+          "id": "beja1238-4107",
+          "target_score": 0.5380381257171633,
+          "control_score": 0.18564396676906247,
+          "score_delta": 0.3523941589481008,
+          "inside_wave_mae": 0.009783060289919376,
+          "outside_wave_mae": 0.011335516348481178
+        },
+        {
+          "id": "beja1238-4110",
+          "target_score": 0.38356537524934575,
+          "control_score": 0.3202270179511805,
+          "score_delta": 0.06333835729816523,
+          "inside_wave_mae": 0.0061196452006697655,
+          "outside_wave_mae": 0.023137658834457397
+        },
+        {
+          "id": "beja1238-4118",
+          "target_score": 0.421623498606881,
+          "control_score": 0.12429517673638567,
+          "score_delta": 0.2973283218704953,
+          "inside_wave_mae": 0.004928089212626219,
+          "outside_wave_mae": 0.015361931174993515
+        },
+        {
+          "id": "beja1238-4119",
+          "target_score": 0.9438767081443822,
+          "control_score": 0.8942282922761023,
+          "score_delta": 0.04964841586827984,
+          "inside_wave_mae": 0.040544092655181885,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4120",
+          "target_score": 0.59082236751494,
+          "control_score": 0.0741736110396936,
+          "score_delta": 0.5166487564752464,
+          "inside_wave_mae": 0.005721287801861763,
+          "outside_wave_mae": 0.021482577547430992
+        },
+        {
+          "id": "beja1238-4121",
+          "target_score": 0.5637208544177467,
+          "control_score": 0.2806496088006932,
+          "score_delta": 0.2830712456170535,
+          "inside_wave_mae": 0.0076280515640974045,
+          "outside_wave_mae": 0.005692021455615759
+        },
+        {
+          "id": "beja1238-4123",
+          "target_score": 0.7084688516541894,
+          "control_score": 0.43292156498380613,
+          "score_delta": 0.27554728667038325,
+          "inside_wave_mae": 0.012175889685750008,
+          "outside_wave_mae": 0.003581897122785449
+        },
+        {
+          "id": "beja1238-4124",
+          "target_score": 0.8349326133334913,
+          "control_score": 0.6287062205618805,
+          "score_delta": 0.2062263927716108,
+          "inside_wave_mae": 0.011331849731504917,
+          "outside_wave_mae": 0.035140249878168106
+        },
+        {
+          "id": "beja1238-4125",
+          "target_score": 0.8349326133334913,
+          "control_score": 0.6287062205618805,
+          "score_delta": 0.2062263927716108,
+          "inside_wave_mae": 0.011331849731504917,
+          "outside_wave_mae": 0.02137737162411213
+        },
+        {
+          "id": "beja1238-4129",
+          "target_score": 0.7928629598269398,
+          "control_score": 0.5656858938380719,
+          "score_delta": 0.2271770659888679,
+          "inside_wave_mae": 0.022449105978012085,
+          "outside_wave_mae": 0.008743923157453537
+        },
+        {
+          "id": "beja1238-4132",
+          "target_score": 0.830982726613838,
+          "control_score": 0.7564263263346972,
+          "score_delta": 0.07455640027914079,
+          "inside_wave_mae": 0.02919934131205082,
+          "outside_wave_mae": 0.002058577025309205
+        },
+        {
+          "id": "beja1238-4134",
+          "target_score": 0.7028679519313049,
+          "control_score": 0.7729343938960772,
+          "score_delta": -0.0700664419647723,
+          "inside_wave_mae": 0.01055209245532751,
+          "outside_wave_mae": 0.005149750970304012
+        },
+        {
+          "id": "beja1238-4135",
+          "target_score": 0.4713200676451063,
+          "control_score": 0.12267804711433407,
+          "score_delta": 0.34864202053077226,
+          "inside_wave_mae": 0.006621338427066803,
+          "outside_wave_mae": 0.016613489016890526
+        },
+        {
+          "id": "beja1238-4136",
+          "target_score": 0.7819234360119764,
+          "control_score": 0.19807023219992256,
+          "score_delta": 0.5838532038120539,
+          "inside_wave_mae": 0.009002572856843472,
+          "outside_wave_mae": 0.003442363813519478
+        },
+        {
+          "id": "beja1238-4144",
+          "target_score": 0.5585576338516248,
+          "control_score": 0.2780763534338008,
+          "score_delta": 0.280481280417824,
+          "inside_wave_mae": 0.00879584439098835,
+          "outside_wave_mae": 0.004274302162230015
+        },
+        {
+          "id": "beja1238-4146",
+          "target_score": 0.9548751363120722,
+          "control_score": 0.9340299225370746,
+          "score_delta": 0.020845213774997595,
+          "inside_wave_mae": 0.07593217492103577,
+          "outside_wave_mae": 0.0045537217520177364
+        },
+        {
+          "id": "beja1238-4149",
+          "target_score": 0.6582942418186812,
+          "control_score": 0.3342670790025294,
+          "score_delta": 0.32402716281615185,
+          "inside_wave_mae": 0.012057998217642307,
+          "outside_wave_mae": 0.002665655454620719
+        },
+        {
+          "id": "beja1238-4156",
+          "target_score": 0.7818976854994091,
+          "control_score": 0.5806431351692294,
+          "score_delta": 0.2012545503301797,
+          "inside_wave_mae": 0.010795289650559425,
+          "outside_wave_mae": 0.010144403204321861
+        },
+        {
+          "id": "beja1238-4157",
+          "target_score": 0.9348212533120744,
+          "control_score": 0.5858597873576756,
+          "score_delta": 0.3489614659543988,
+          "inside_wave_mae": 0.03768729791045189,
+          "outside_wave_mae": 0.005912200082093477
+        },
+        {
+          "id": "beja1238-4158",
+          "target_score": 0.9802405259038326,
+          "control_score": 0.6032392272408627,
+          "score_delta": 0.37700129866296994,
+          "inside_wave_mae": 0.05962072312831879,
+          "outside_wave_mae": 0.0064805797301232815
+        },
+        {
+          "id": "beja1238-4164",
+          "target_score": 0.9548751363120722,
+          "control_score": 0.9340299225370746,
+          "score_delta": 0.020845213774997595,
+          "inside_wave_mae": 0.07593217492103577,
+          "outside_wave_mae": 0.004309921059757471
+        },
+        {
+          "id": "beja1238-4165",
+          "target_score": 0.6645244665066204,
+          "control_score": 0.24967790263895778,
+          "score_delta": 0.41484656386766267,
+          "inside_wave_mae": 0.01014422345906496,
+          "outside_wave_mae": 0.0009172778227366507
+        },
+        {
+          "id": "beja1238-4168",
+          "target_score": 0.8272688066310276,
+          "control_score": 0.5238613315499965,
+          "score_delta": 0.30340747508103116,
+          "inside_wave_mae": 0.026458702981472015,
+          "outside_wave_mae": 0.0205024853348732
+        },
+        {
+          "id": "beja1238-4169",
+          "target_score": 0.35654654069437436,
+          "control_score": 0.25469076877703234,
+          "score_delta": 0.10185577191734202,
+          "inside_wave_mae": 0.005640091840177774,
+          "outside_wave_mae": 0.01332793291658163
+        },
+        {
+          "id": "beja1238-4172",
+          "target_score": 0.8879714152019952,
+          "control_score": 0.4716243683048553,
+          "score_delta": 0.41634704689713986,
+          "inside_wave_mae": 0.021749012172222137,
+          "outside_wave_mae": 0.009797275066375732
+        },
+        {
+          "id": "beja1238-4174",
+          "target_score": 0.24712061012764194,
+          "control_score": 0.0693984670216888,
+          "score_delta": 0.17772214310595313,
+          "inside_wave_mae": 0.00273881945759058,
+          "outside_wave_mae": 0.003963189199566841
+        },
+        {
+          "id": "beja1238-4175",
+          "target_score": 0.47463513432055277,
+          "control_score": 0.43234720928078146,
+          "score_delta": 0.0422879250397713,
+          "inside_wave_mae": 0.006307956296950579,
+          "outside_wave_mae": 0.017039408907294273
+        },
+        {
+          "id": "beja1238-4177",
+          "target_score": 0.35654654069437436,
+          "control_score": 0.25469076877703234,
+          "score_delta": 0.10185577191734202,
+          "inside_wave_mae": 0.005640091840177774,
+          "outside_wave_mae": 0.012919413857161999
+        },
+        {
+          "id": "beja1238-4179",
+          "target_score": 0.2739694915120626,
+          "control_score": 0.3212999834646697,
+          "score_delta": -0.04733049195260708,
+          "inside_wave_mae": 0.004457144532352686,
+          "outside_wave_mae": 0.018360255286097527
+        },
+        {
+          "id": "beja1238-4183",
+          "target_score": 0.9690751831654413,
+          "control_score": 0.9672643457578358,
+          "score_delta": 0.001810837407605459,
+          "inside_wave_mae": 0.10151407122612,
+          "outside_wave_mae": 0.005011386703699827
+        },
+        {
+          "id": "beja1238-4185",
+          "target_score": 0.8672328750020617,
+          "control_score": 0.21094644433937135,
+          "score_delta": 0.6562864306626903,
+          "inside_wave_mae": 0.011052250862121582,
+          "outside_wave_mae": 0.0013422402553260326
+        },
+        {
+          "id": "beja1238-4189",
+          "target_score": 0.8272688066310276,
+          "control_score": 0.5238613315499965,
+          "score_delta": 0.30340747508103116,
+          "inside_wave_mae": 0.026458702981472015,
+          "outside_wave_mae": 0.020941544324159622
+        },
+        {
+          "id": "beja1238-4190",
+          "target_score": 0.35654654069437436,
+          "control_score": 0.25469076877703234,
+          "score_delta": 0.10185577191734202,
+          "inside_wave_mae": 0.005640091840177774,
+          "outside_wave_mae": 0.01372239924967289
+        },
+        {
+          "id": "beja1238-4194",
+          "target_score": 0.9166646594548566,
+          "control_score": 0.8203643205063781,
+          "score_delta": 0.09630033894847856,
+          "inside_wave_mae": 0.02509286068379879,
+          "outside_wave_mae": 0.004239898640662432
+        },
+        {
+          "id": "beja1238-4196",
+          "target_score": 0.7550148635979369,
+          "control_score": 0.42542488736194495,
+          "score_delta": 0.32958997623599195,
+          "inside_wave_mae": 0.01441530417650938,
+          "outside_wave_mae": 0.002253107028082013
+        },
+        {
+          "id": "beja1238-4198",
+          "target_score": 0.13686540720370782,
+          "control_score": 0.037458197414606965,
+          "score_delta": 0.09940720978910086,
+          "inside_wave_mae": 0.002453498775139451,
+          "outside_wave_mae": 0.02306138165295124
+        },
+        {
+          "id": "beja1238-4200",
+          "target_score": 0.35654654069437436,
+          "control_score": 0.25469076877703234,
+          "score_delta": 0.10185577191734202,
+          "inside_wave_mae": 0.005640091840177774,
+          "outside_wave_mae": 0.012763235718011856
+        },
+        {
+          "id": "beja1238-4207",
+          "target_score": 0.9352341681380687,
+          "control_score": 0.7129852218537682,
+          "score_delta": 0.22224894628430047,
+          "inside_wave_mae": 0.03727630153298378,
+          "outside_wave_mae": 0.004845814313739538
+        },
+        {
+          "id": "beja1238-4213",
+          "target_score": 0.776832756666517,
+          "control_score": 0.3373047720079466,
+          "score_delta": 0.43952798465857035,
+          "inside_wave_mae": 0.013999534770846367,
+          "outside_wave_mae": 0.0004900925559923053
+        },
+        {
+          "id": "beja1238-4219",
+          "target_score": 0.5241402857761501,
+          "control_score": 0.1538573027652542,
+          "score_delta": 0.3702829830108959,
+          "inside_wave_mae": 0.006798378191888332,
+          "outside_wave_mae": 0.019739555194973946
+        },
+        {
+          "id": "beja1238-4222",
+          "target_score": 0.6915593237845175,
+          "control_score": 0.3050429944747042,
+          "score_delta": 0.3865163293098133,
+          "inside_wave_mae": 0.016946271061897278,
+          "outside_wave_mae": 0.022595131769776344
+        },
+        {
+          "id": "beja1238-4225",
+          "target_score": 0.6425079690710372,
+          "control_score": 0.42524044241867637,
+          "score_delta": 0.21726752665236088,
+          "inside_wave_mae": 0.008039155974984169,
+          "outside_wave_mae": 0.007054012268781662
+        },
+        {
+          "id": "beja1238-4227",
+          "target_score": 0.9438443640322328,
+          "control_score": 0.8942282384010094,
+          "score_delta": 0.04961612563122342,
+          "inside_wave_mae": 0.04049092158675194,
+          "outside_wave_mae": 0.014232530258595943
+        },
+        {
+          "id": "beja1238-4230",
+          "target_score": 0.6226494357893269,
+          "control_score": 0.0821315094898719,
+          "score_delta": 0.5405179262994549,
+          "inside_wave_mae": 0.0061676111072301865,
+          "outside_wave_mae": 0.03174549713730812
+        },
+        {
+          "id": "beja1238-4233",
+          "target_score": 0.5066691184430032,
+          "control_score": 0.3812197984161712,
+          "score_delta": 0.125449320026832,
+          "inside_wave_mae": 0.00817461870610714,
+          "outside_wave_mae": 0.005559476092457771
+        },
+        {
+          "id": "beja1238-4234",
+          "target_score": 0.7755188102574994,
+          "control_score": 0.24473326978054946,
+          "score_delta": 0.5307855404769499,
+          "inside_wave_mae": 0.012920621782541275,
+          "outside_wave_mae": 0.013511206954717636
+        },
+        {
+          "id": "beja1238-4237",
+          "target_score": 0.6226494357893269,
+          "control_score": 0.0821315094898719,
+          "score_delta": 0.5405179262994549,
+          "inside_wave_mae": 0.0061676111072301865,
+          "outside_wave_mae": 0.031114432960748672
+        },
+        {
+          "id": "beja1238-4239",
+          "target_score": 0.784537566934625,
+          "control_score": 0.5937504301825376,
+          "score_delta": 0.19078713675208736,
+          "inside_wave_mae": 0.010725258849561214,
+          "outside_wave_mae": 0.007464286405593157
+        },
+        {
+          "id": "beja1238-4242",
+          "target_score": 0.9250842245284435,
+          "control_score": 0.8304629361507887,
+          "score_delta": 0.09462128837765482,
+          "inside_wave_mae": 0.021991077810525894,
+          "outside_wave_mae": 0.009234925732016563
+        },
+        {
+          "id": "beja1238-4243",
+          "target_score": 0.7818976854994091,
+          "control_score": 0.5806431351692294,
+          "score_delta": 0.2012545503301797,
+          "inside_wave_mae": 0.010795289650559425,
+          "outside_wave_mae": 0.01858701929450035
+        },
+        {
+          "id": "beja1238-4246",
+          "target_score": 0.4503624176688455,
+          "control_score": 0.2417084607636913,
+          "score_delta": 0.2086539569051542,
+          "inside_wave_mae": 0.008010853081941605,
+          "outside_wave_mae": 0.006840366404503584
+        },
+        {
+          "id": "beja1238-4248",
+          "target_score": 0.5637208544177467,
+          "control_score": 0.2806496088006932,
+          "score_delta": 0.2830712456170535,
+          "inside_wave_mae": 0.0076280515640974045,
+          "outside_wave_mae": 0.004136646166443825
+        },
+        {
+          "id": "beja1238-4249",
+          "target_score": 0.6915593237845175,
+          "control_score": 0.3050429944747042,
+          "score_delta": 0.3865163293098133,
+          "inside_wave_mae": 0.016946271061897278,
+          "outside_wave_mae": 0.022470422089099884
+        },
+        {
+          "id": "beja1238-4253",
+          "target_score": 0.756225572120715,
+          "control_score": 0.6010553092351106,
+          "score_delta": 0.15517026288560432,
+          "inside_wave_mae": 0.019330287352204323,
+          "outside_wave_mae": 0.00802835077047348
+        },
+        {
+          "id": "beja1238-4259",
+          "target_score": 0.9591668667143974,
+          "control_score": 0.548162866162907,
+          "score_delta": 0.41100400055149044,
+          "inside_wave_mae": 0.034997474402189255,
+          "outside_wave_mae": 0.010016914457082748
+        },
+        {
+          "id": "beja1238-4260",
+          "target_score": 0.9438767081443822,
+          "control_score": 0.8942282922761023,
+          "score_delta": 0.04964841586827984,
+          "inside_wave_mae": 0.040544092655181885,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4261",
+          "target_score": 0.9208902643584786,
+          "control_score": 0.4522884747012021,
+          "score_delta": 0.46860178965727656,
+          "inside_wave_mae": 0.031870268285274506,
+          "outside_wave_mae": 0.011850433424115181
+        },
+        {
+          "id": "beja1238-4265",
+          "target_score": 0.8874773834373338,
+          "control_score": 0.7886737709410702,
+          "score_delta": 0.09880361249626368,
+          "inside_wave_mae": 0.012031855061650276,
+          "outside_wave_mae": 0.006839501205831766
+        },
+        {
+          "id": "beja1238-4266",
+          "target_score": 0.8980632771711071,
+          "control_score": 0.2509496048020894,
+          "score_delta": 0.6471136723690177,
+          "inside_wave_mae": 0.028051845729351044,
+          "outside_wave_mae": 0.010799295268952847
+        },
+        {
+          "id": "beja1238-4268",
+          "target_score": 0.6098350542627573,
+          "control_score": 0.09128230284436695,
+          "score_delta": 0.5185527514183903,
+          "inside_wave_mae": 0.00586337223649025,
+          "outside_wave_mae": 0.041457369923591614
+        },
+        {
+          "id": "beja1238-4269",
+          "target_score": 0.9793302808378406,
+          "control_score": 0.9038208941396811,
+          "score_delta": 0.07550938669815943,
+          "inside_wave_mae": 0.05617623031139374,
+          "outside_wave_mae": 0.007402467541396618
+        },
+        {
+          "id": "beja1238-4271",
+          "target_score": 0.8838378252361309,
+          "control_score": 0.3352042232338935,
+          "score_delta": 0.5486336020022373,
+          "inside_wave_mae": 0.023547926917672157,
+          "outside_wave_mae": 0.009100154042243958
+        },
+        {
+          "id": "beja1238-4273",
+          "target_score": 0.8877414847633196,
+          "control_score": 0.4601019582290384,
+          "score_delta": 0.4276395265342812,
+          "inside_wave_mae": 0.023143325001001358,
+          "outside_wave_mae": 0.011955822817981243
+        },
+        {
+          "id": "beja1238-4276",
+          "target_score": 0.9208902643584786,
+          "control_score": 0.4522884747012021,
+          "score_delta": 0.46860178965727656,
+          "inside_wave_mae": 0.031870268285274506,
+          "outside_wave_mae": 0.01682627759873867
+        },
+        {
+          "id": "beja1238-4277",
+          "target_score": 0.8772314572937937,
+          "control_score": 0.3408788025506849,
+          "score_delta": 0.5363526547431088,
+          "inside_wave_mae": 0.024250468239188194,
+          "outside_wave_mae": 0.013930127955973148
+        },
+        {
+          "id": "beja1238-4278",
+          "target_score": 0.8946266339158917,
+          "control_score": 0.5182132475282095,
+          "score_delta": 0.3764133863876822,
+          "inside_wave_mae": 0.02530764788389206,
+          "outside_wave_mae": 0.018071362748742104
+        },
+        {
+          "id": "beja1238-4280",
+          "target_score": 0.6703786553680154,
+          "control_score": 0.04456387108074163,
+          "score_delta": 0.6258147842872738,
+          "inside_wave_mae": 0.007889751344919205,
+          "outside_wave_mae": 0.010953547433018684
+        },
+        {
+          "id": "beja1238-4282",
+          "target_score": 0.43347294233674794,
+          "control_score": 0.18426978164219607,
+          "score_delta": 0.24920316069455187,
+          "inside_wave_mae": 0.004359324928373098,
+          "outside_wave_mae": 0.0028534119483083487
+        },
+        {
+          "id": "beja1238-4283",
+          "target_score": 0.6915593237845175,
+          "control_score": 0.3050429944747042,
+          "score_delta": 0.3865163293098133,
+          "inside_wave_mae": 0.016946271061897278,
+          "outside_wave_mae": 0.02414586767554283
+        },
+        {
+          "id": "beja1238-4284",
+          "target_score": 0.9084559933553413,
+          "control_score": 0.796490874252167,
+          "score_delta": 0.1119651191031743,
+          "inside_wave_mae": 0.033674195408821106,
+          "outside_wave_mae": 0.005785258952528238
+        },
+        {
+          "id": "beja1238-4289",
+          "target_score": 0.47284536222702683,
+          "control_score": 0.1072620134479984,
+          "score_delta": 0.3655833487790284,
+          "inside_wave_mae": 0.0063807545229792595,
+          "outside_wave_mae": 0.012745420448482037
+        },
+        {
+          "id": "beja1238-4298",
+          "target_score": 0.5393944625539138,
+          "control_score": 0.30469732951848416,
+          "score_delta": 0.2346971330354296,
+          "inside_wave_mae": 0.012491091154515743,
+          "outside_wave_mae": 0.0036789276637136936
+        },
+        {
+          "id": "beja1238-4301",
+          "target_score": 0.8269928809843098,
+          "control_score": 0.6830869499236079,
+          "score_delta": 0.14390593106070193,
+          "inside_wave_mae": 0.019865015521645546,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4302",
+          "target_score": 0.5287431388255307,
+          "control_score": 0.3251960604586248,
+          "score_delta": 0.2035470783669059,
+          "inside_wave_mae": 0.008673719130456448,
+          "outside_wave_mae": 0.010683456435799599
+        },
+        {
+          "id": "beja1238-4304",
+          "target_score": 0.8052532244539861,
+          "control_score": 0.41846089181640905,
+          "score_delta": 0.386792332637577,
+          "inside_wave_mae": 0.015955038368701935,
+          "outside_wave_mae": 0.010003636591136456
+        },
+        {
+          "id": "beja1238-4306",
+          "target_score": 0.9208902643584786,
+          "control_score": 0.4522884747012021,
+          "score_delta": 0.46860178965727656,
+          "inside_wave_mae": 0.031870268285274506,
+          "outside_wave_mae": 0.013358409516513348
+        },
+        {
+          "id": "beja1238-4307",
+          "target_score": 0.9208902643584786,
+          "control_score": 0.4522884747012021,
+          "score_delta": 0.46860178965727656,
+          "inside_wave_mae": 0.031870268285274506,
+          "outside_wave_mae": 0.015478850342333317
+        },
+        {
+          "id": "beja1238-4311",
+          "target_score": 0.5294243164621851,
+          "control_score": 0.5078334154173746,
+          "score_delta": 0.02159090104481054,
+          "inside_wave_mae": 0.007053764536976814,
+          "outside_wave_mae": 0.009146308526396751
+        },
+        {
+          "id": "beja1238-4315",
+          "target_score": 0.9793302808378406,
+          "control_score": 0.9038208941396811,
+          "score_delta": 0.07550938669815943,
+          "inside_wave_mae": 0.05617623031139374,
+          "outside_wave_mae": 0.01028722245246172
+        },
+        {
+          "id": "beja1238-4319",
+          "target_score": 0.8116130212141389,
+          "control_score": 0.32078610642005345,
+          "score_delta": 0.49082691479408547,
+          "inside_wave_mae": 0.013089943677186966,
+          "outside_wave_mae": 0.006322795059531927
+        },
+        {
+          "id": "beja1238-4322",
+          "target_score": 0.774064237903159,
+          "control_score": 0.41421712805680105,
+          "score_delta": 0.359847109846358,
+          "inside_wave_mae": 0.011814097873866558,
+          "outside_wave_mae": 0.004232456441968679
+        },
+        {
+          "id": "beja1238-4330",
+          "target_score": 0.6187315582988516,
+          "control_score": 0.5157204284516052,
+          "score_delta": 0.10301112984724647,
+          "inside_wave_mae": 0.013266320340335369,
+          "outside_wave_mae": 0.0035248161293566227
+        },
+        {
+          "id": "beja1238-4331",
+          "target_score": 0.7173371590465517,
+          "control_score": 0.49582219407551487,
+          "score_delta": 0.22151496497103684,
+          "inside_wave_mae": 0.012549570761620998,
+          "outside_wave_mae": 0.009196223691105843
+        },
+        {
+          "id": "beja1238-4332",
+          "target_score": 0.6425079690710372,
+          "control_score": 0.42524044241867637,
+          "score_delta": 0.21726752665236088,
+          "inside_wave_mae": 0.008039155974984169,
+          "outside_wave_mae": 0.007233584299683571
+        },
+        {
+          "id": "beja1238-4333",
+          "target_score": 0.9438767081443822,
+          "control_score": 0.8942282922761023,
+          "score_delta": 0.04964841586827984,
+          "inside_wave_mae": 0.040544092655181885,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4337",
+          "target_score": 0.6254450990126263,
+          "control_score": 0.14138247168970408,
+          "score_delta": 0.48406262732292227,
+          "inside_wave_mae": 0.007432024460285902,
+          "outside_wave_mae": 0.004487713798880577
+        },
+        {
+          "id": "beja1238-4340",
+          "target_score": 0.5651524322294266,
+          "control_score": 0.4906289294024647,
+          "score_delta": 0.07452350282696185,
+          "inside_wave_mae": 0.011036146432161331,
+          "outside_wave_mae": 0.008178510703146458
+        },
+        {
+          "id": "beja1238-4343",
+          "target_score": 0.8000029375746678,
+          "control_score": 0.14544238461186515,
+          "score_delta": 0.6545605529628027,
+          "inside_wave_mae": 0.015097181312739849,
+          "outside_wave_mae": 0.011752133257687092
+        },
+        {
+          "id": "beja1238-4347",
+          "target_score": 0.4711649923765111,
+          "control_score": 0.12226294381583414,
+          "score_delta": 0.34890204856067697,
+          "inside_wave_mae": 0.00503141712397337,
+          "outside_wave_mae": 0.004602883476763964
+        },
+        {
+          "id": "beja1238-4350",
+          "target_score": 0.3416089096416109,
+          "control_score": 0.24989508615006684,
+          "score_delta": 0.09171382349154406,
+          "inside_wave_mae": 0.006401010323315859,
+          "outside_wave_mae": 0.005907529499381781
+        },
+        {
+          "id": "beja1238-4351",
+          "target_score": 0.8026669852222149,
+          "control_score": 0.4909279181759077,
+          "score_delta": 0.3117390670463072,
+          "inside_wave_mae": 0.024173153564333916,
+          "outside_wave_mae": 0.0028997946064919233
+        },
+        {
+          "id": "beja1238-4354",
+          "target_score": 0.8258652300444994,
+          "control_score": 0.7953196470986283,
+          "score_delta": 0.030545582945871064,
+          "inside_wave_mae": 0.0214890968054533,
+          "outside_wave_mae": 0.006908247247338295
+        },
+        {
+          "id": "beja1238-4357",
+          "target_score": 0.9204890811269636,
+          "control_score": 0.6363720008638647,
+          "score_delta": 0.2841170802630989,
+          "inside_wave_mae": 0.02668537013232708,
+          "outside_wave_mae": 0.007019690703600645
+        },
+        {
+          "id": "beja1238-4361",
+          "target_score": 0.4925782130039039,
+          "control_score": 0.5279636104601402,
+          "score_delta": -0.035385397456236256,
+          "inside_wave_mae": 0.008527589961886406,
+          "outside_wave_mae": 0.004213070496916771
+        },
+        {
+          "id": "beja1238-4363",
+          "target_score": 0.5895555293289829,
+          "control_score": 0.20337340912227625,
+          "score_delta": 0.38618212020670667,
+          "inside_wave_mae": 0.008654598146677017,
+          "outside_wave_mae": 0.0068911779671907425
+        },
+        {
+          "id": "beja1238-4366",
+          "target_score": 0.8337552010262412,
+          "control_score": 0.591026324160173,
+          "score_delta": 0.24272887686606825,
+          "inside_wave_mae": 0.016468090936541557,
+          "outside_wave_mae": 0.0
+        },
+        {
+          "id": "beja1238-4367",
+          "target_score": 0.6915593237845175,
+          "control_score": 0.3050429944747042,
+          "score_delta": 0.3865163293098133,
+          "inside_wave_mae": 0.016946271061897278,
+          "outside_wave_mae": 0.020971279591321945
+        },
+        {
+          "id": "beja1238-4369",
+          "target_score": 0.84705513599164,
+          "control_score": 0.6524214602588184,
+          "score_delta": 0.19463367573282153,
+          "inside_wave_mae": 0.012182948179543018,
+          "outside_wave_mae": 0.002176762791350484
+        },
+        {
+          "id": "beja1238-4373",
+          "target_score": 0.5311859435461271,
+          "control_score": 0.3186709802103599,
+          "score_delta": 0.21251496333576725,
+          "inside_wave_mae": 0.008202052675187588,
+          "outside_wave_mae": 0.0017337658209726214
+        },
+        {
+          "id": "beja1238-4375",
+          "target_score": 0.7705278449389327,
+          "control_score": 0.36247599427159943,
+          "score_delta": 0.40805185066733324,
+          "inside_wave_mae": 0.012162684462964535,
+          "outside_wave_mae": 0.0097074955701828
+        },
+        {
+          "id": "beja1238-4376",
+          "target_score": 0.8134482773306458,
+          "control_score": 0.8334601758271866,
+          "score_delta": -0.020011898496540725,
+          "inside_wave_mae": 0.04132205247879028,
+          "outside_wave_mae": 0.004075049888342619
+        },
+        {
+          "id": "beja1238-4381",
+          "target_score": 0.7148304033753597,
+          "control_score": 0.3034433439133845,
+          "score_delta": 0.41138705946197524,
+          "inside_wave_mae": 0.011911512352526188,
+          "outside_wave_mae": 0.021865662187337875
+        },
+        {
+          "id": "beja1238-4382",
+          "target_score": 0.6333914854408085,
+          "control_score": 0.3207808961200892,
+          "score_delta": 0.3126105893207193,
+          "inside_wave_mae": 0.011180861853063107,
+          "outside_wave_mae": 0.002630113624036312
+        },
+        {
+          "id": "beja1238-4384",
+          "target_score": 0.8404132946204865,
+          "control_score": 0.3283992022404797,
+          "score_delta": 0.5120140923800068,
+          "inside_wave_mae": 0.012571858242154121,
+          "outside_wave_mae": 0.006396062206476927
+        },
+        {
+          "id": "beja1238-4386",
+          "target_score": 0.8404132946204865,
+          "control_score": 0.3283992022404797,
+          "score_delta": 0.5120140923800068,
+          "inside_wave_mae": 0.012571858242154121,
+          "outside_wave_mae": 0.0097050741314888
+        },
+        {
+          "id": "beja1238-4389",
+          "target_score": 0.3396634318746417,
+          "control_score": 0.07436469176004126,
+          "score_delta": 0.2652987401146004,
+          "inside_wave_mae": 0.004665333312004805,
+          "outside_wave_mae": 0.006459854543209076
+        },
+        {
+          "id": "beja1238-4391",
+          "target_score": 0.8911980600544684,
+          "control_score": 0.5437019675406067,
+          "score_delta": 0.3474960925138617,
+          "inside_wave_mae": 0.013073071837425232,
+          "outside_wave_mae": 0.002651722403243184
+        },
+        {
+          "id": "beja1238-4398",
+          "target_score": 0.9330121381941755,
+          "control_score": 0.8465363670659408,
+          "score_delta": 0.08647577112823468,
+          "inside_wave_mae": 0.030828360468149185,
+          "outside_wave_mae": 0.000249827018706128
+        },
+        {
+          "id": "beja1238-4399",
+          "target_score": 0.881020317836003,
+          "control_score": 0.41785981408362927,
+          "score_delta": 0.4631605037523737,
+          "inside_wave_mae": 0.019704636186361313,
+          "outside_wave_mae": 0.006757642142474651
+        },
+        {
+          "id": "beja1238-4402",
+          "target_score": 0.9148804946350374,
+          "control_score": 0.8419614148039184,
+          "score_delta": 0.072919079831119,
+          "inside_wave_mae": 0.021243788301944733,
+          "outside_wave_mae": 0.01677093282341957
+        },
+        {
+          "id": "beja1238-4407",
+          "target_score": 0.9737234356667478,
+          "control_score": 0.7208852726444407,
+          "score_delta": 0.2528381630223071,
+          "inside_wave_mae": 0.06067327782511711,
+          "outside_wave_mae": 0.009784017689526081
+        },
+        {
+          "id": "beja1238-4408",
+          "target_score": 0.8540687793360785,
+          "control_score": 0.38528751435338654,
+          "score_delta": 0.46878126498269196,
+          "inside_wave_mae": 0.01747467741370201,
+          "outside_wave_mae": 0.011775240302085876
+        },
+        {
+          "id": "beja1238-4414",
+          "target_score": 0.6915593237845175,
+          "control_score": 0.3050429944747042,
+          "score_delta": 0.3865163293098133,
+          "inside_wave_mae": 0.016946271061897278,
+          "outside_wave_mae": 0.01870686560869217
+        },
+        {
+          "id": "beja1238-4415",
+          "target_score": 0.6915593237845175,
+          "control_score": 0.3050429944747042,
+          "score_delta": 0.3865163293098133,
+          "inside_wave_mae": 0.016946271061897278,
+          "outside_wave_mae": 0.03380821272730827
+        },
+        {
+          "id": "beja1238-4416",
+          "target_score": 0.6713485556409897,
+          "control_score": 0.616833757916286,
+          "score_delta": 0.05451479772470369,
+          "inside_wave_mae": 0.018252374604344368,
+          "outside_wave_mae": 0.005465343594551086
+        },
+        {
+          "id": "beja1238-4420",
+          "target_score": 0.9688613804417151,
+          "control_score": 0.8325418517329611,
+          "score_delta": 0.13631952870875397,
+          "inside_wave_mae": 0.036527831107378006,
+          "outside_wave_mae": 0.00748335151001811
+        },
+        {
+          "id": "beja1238-4423",
+          "target_score": 0.6915593237845175,
+          "control_score": 0.3050429944747042,
+          "score_delta": 0.3865163293098133,
+          "inside_wave_mae": 0.016946271061897278,
+          "outside_wave_mae": 0.03698977082967758
+        },
+        {
+          "id": "beja1238-4426",
+          "target_score": 0.9793302808378406,
+          "control_score": 0.9038208941396811,
+          "score_delta": 0.07550938669815943,
+          "inside_wave_mae": 0.05617623031139374,
+          "outside_wave_mae": 0.033818282186985016
+        },
+        {
+          "id": "beja1238-4427",
+          "target_score": 0.9513141409565817,
+          "control_score": 0.8152812767390198,
+          "score_delta": 0.1360328642175619,
+          "inside_wave_mae": 0.04721657559275627,
+          "outside_wave_mae": 0.009683800861239433
+        },
+        {
+          "id": "beja1238-4428",
+          "target_score": 0.5244742023343951,
+          "control_score": 0.41671373566383324,
+          "score_delta": 0.10776046667056188,
+          "inside_wave_mae": 0.009958109818398952,
+          "outside_wave_mae": 0.009089989587664604
+        },
+        {
+          "id": "beja1238-4435",
+          "target_score": 0.7312406555455448,
+          "control_score": 0.5839570174685838,
+          "score_delta": 0.1472836380769611,
+          "inside_wave_mae": 0.015450473874807358,
+          "outside_wave_mae": 0.021691594272851944
+        },
+        {
+          "id": "beja1238-4436",
+          "target_score": 0.6648736521265648,
+          "control_score": 0.3412293487031069,
+          "score_delta": 0.3236443034234579,
+          "inside_wave_mae": 0.010302351787686348,
+          "outside_wave_mae": 0.0032070516608655453
+        },
+        {
+          "id": "beja1238-4437",
+          "target_score": 0.9716460588220588,
+          "control_score": 0.6209691987876568,
+          "score_delta": 0.350676860034402,
+          "inside_wave_mae": 0.04519381746649742,
+          "outside_wave_mae": 0.013165915384888649
+        },
+        {
+          "id": "beja1238-4438",
+          "target_score": 0.8619181441053394,
+          "control_score": 0.7168453021081399,
+          "score_delta": 0.1450728419971995,
+          "inside_wave_mae": 0.02385164611041546,
+          "outside_wave_mae": 0.026030225679278374
+        },
+        {
+          "id": "beja1238-4447",
+          "target_score": 0.7461857682464519,
+          "control_score": 0.21053137979912998,
+          "score_delta": 0.5356543884473219,
+          "inside_wave_mae": 0.008787361904978752,
+          "outside_wave_mae": 0.007380637805908918
+        }
+      ]
+    }
+  },
+  "elapsed_s": 54.379319190979004,
+  "interpretation": "Framewise factorized/atomic decoded ablation using learned timing. It tests locality leakage in a miniature acoustic model and does not establish Pocket free-running language-to-audio generation."
+}

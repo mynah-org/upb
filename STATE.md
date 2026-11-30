@@ -1,6 +1,6 @@
 # UPB research handoff state
 
-Snapshot: 2026-11-30, after portable namespace normalization and C01–C27
+Snapshot: 2026-11-30, after portable namespace normalization and C01–C30
 portable evaluator, controlled-supervision and compositionality diagnostics.
 
 ## Canonical repositories
@@ -144,6 +144,34 @@ DGX evacuation trees where applicable.
    miniature result: factorized place+voicing beats atomic controls in matched
    held-out d/t and ɡ/k timeline counterfactuals across two seeds, but the
    result remains oracle-timeline and is not Pocket free-running evidence.
+   C28 replaces annotated timing with a learned text-only duration predictor
+   and retains the factorized decoded effect, but still assumes a supplied
+   phoneme sequence and therefore does not close the Pocket end-to-end gap.
+   C29 finds stronger inside-window than outside-window waveform effects, but
+   outside changes remain substantial; preservation is not yet promotion-grade.
+   C30's framewise `/d/` ablation reduces outside leakage but does not remove
+   it; no `/ɡ/` framewise run was started before handoff.
+
+## Session handoff: 2026-11-30
+
+- The final short experiment, C30, finished successfully before this handoff.
+  No training or evaluation command remains running from this session.
+- No new GPU queue entry was created. The documented queues remain: DGX1
+  A05/A08/A09/A10/A11/A12 `INCONCLUSIVE`, with A01–A04/A06/A07 preserved as
+  history; DGX2 B10/B11 `INCONCLUSIVE`, with B01–B04/B06–B09 preserved as
+  history and B05 `SKIPPED`.
+- Live remote worker/GPU inspection was not available in this sandbox:
+  `tmux` and `nvidia-smi` are absent and `ps` is denied. The last repository
+  state records the persistent workers as configured/idle; verify externally
+  with the local environment before resuming or restarting anything.
+- Uncommitted handoff files at the start of consolidation were C28/C29/C30
+  documents, `mini_free_running_stop_composition.py`,
+  `mini_framewise_stop_composition.py`, their result artifacts, duration
+  checkpoints, and framewise checkpoints. They must be committed together;
+  no immutable release asset is in scope.
+- Resume first with review of C30 and, only if justified, a matched `/ɡ/`
+  framewise ablation. Do not repeat C24–C29 or claim a promotion gate from
+  miniature oracle/front-end-phone experiments.
 2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
 3. For scientific continuation, first improve/validate an independent
