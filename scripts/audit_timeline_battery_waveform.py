@@ -46,6 +46,20 @@ def measure(path, case, window_s):
     return output
 
 
+def waveform_l1(path_active, path_baseline, center, window_s):
+    active, sr = read_audio(path_active)
+    baseline, baseline_sr = read_audio(path_baseline)
+    if sr != baseline_sr:
+        raise ValueError("baseline and active sample rates differ")
+    n = min(len(active), len(baseline))
+    center_i = int(round(center * sr))
+    radius = int(round(window_s * sr))
+    lo, hi = max(0, center_i - radius), min(n, center_i + radius)
+    if hi <= lo:
+        return None
+    return float(np.mean(np.abs(active[lo:hi] - baseline[lo:hi])))
+
+
 def delta(active, baseline, feature):
     a = active.get(feature)
     b = baseline.get(feature)
@@ -86,6 +100,13 @@ def main():
                     }
                     for arm in ("atomic", "factorized")
                 },
+                "waveform_l1_vs_baseline": {
+                    arm: {
+                        window: waveform_l1(paths[arm], paths["baseline"], center, args.window_s)
+                        for window, center in centers(case).items()
+                    }
+                    for arm in ("atomic", "factorized")
+                },
             })
         except Exception as exc:
             failures.append({"key": key, "error": f"{type(exc).__name__}: {exc}"})
@@ -106,6 +127,13 @@ def main():
                         "mean": float(np.mean(values)) if values else None,
                         "positive_fraction": float(np.mean(np.asarray(values) > 0)) if values else None,
                     }
+                l1_values = [r["waveform_l1_vs_baseline"][arm][window] for r in subset if r["waveform_l1_vs_baseline"][arm][window] is not None]
+                summary[arm][case][window]["waveform_l1"] = {
+                    "n": len(l1_values),
+                    "median": float(np.median(l1_values)) if l1_values else None,
+                    "mean": float(np.mean(l1_values)) if l1_values else None,
+                    "p90": float(np.percentile(l1_values, 90)) if l1_values else None,
+                }
     result = {
         "status": "ORACLE_TIMELINE_DECODED_WAVEFORM_AUDIT",
         "source_artifact": "phase9_timeline_reg_battery",

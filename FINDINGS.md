@@ -213,10 +213,11 @@ release-quality phonetic claim is justified.
   atomic/factorized matched conditions and all 96 WAVs were complete. At the
   planned target centers, target active-duration deltas had median `0` for
   both arms and both quantity cases; periodicity and spectral-centroid medians
-  were only small (within about `.01` and `12` Hz respectively). First-phone
-  context windows were exactly unchanged; third-context changes were small and
-  inconsistent. The battery therefore provides no independent local acoustic
-  realization signal despite prior latent/trajectory changes.
+  were only small (within about `.01` and `12` Hz respectively). Target-window
+  waveform L1 changed modestly (`.003`–`.024` median), but third-context L1 was
+  larger (`.038`–`.071`) while first-context L1 was about `1e-6`. The battery
+  therefore shows decoded change without target-local selectivity, despite
+  prior latent/trajectory changes.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

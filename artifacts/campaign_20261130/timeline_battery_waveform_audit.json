@@ -50,6 +50,12 @@
             "median": 0.0,
             "mean": 0.0,
             "positive_fraction": 0.0
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 1.4871150952999733e-06,
+            "mean": 1.5731839765630028e-06,
+            "p90": 1.9494065367248183e-06
           }
         },
         "target": {
@@ -82,6 +88,12 @@
             "median": -6.285976418123735e-06,
             "mean": -7.3509571474479314e-06,
             "positive_fraction": 0.0
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 0.0043222534423101745,
+            "mean": 0.005914443819345253,
+            "p90": 0.011858794353136684
           }
         },
         "phone3_context": {
@@ -114,6 +126,12 @@
             "median": -0.0003449183788766111,
             "mean": -0.0014000461321462964,
             "positive_fraction": 0.4375
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 0.05154942089203916,
+            "mean": 0.0558806781715538,
+            "p90": 0.10252265939737132
           }
         }
       },
@@ -148,6 +166,12 @@
             "median": 0.0,
             "mean": 0.0,
             "positive_fraction": 0.0
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 1.1628509898067852e-06,
+            "mean": 1.1417366003996753e-06,
+            "p90": 1.257881133112648e-06
           }
         },
         "target": {
@@ -180,6 +204,12 @@
             "median": 0.00015284998615152365,
             "mean": -0.0007133759423358028,
             "positive_fraction": 0.5
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 0.024139608218229143,
+            "mean": 0.0291251788907319,
+            "p90": 0.054769641745290046
           }
         },
         "phone3_context": {
@@ -212,6 +242,12 @@
             "median": -3.190564690424289e-05,
             "mean": -0.0035756756841347935,
             "positive_fraction": 0.4
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 0.04317873329030852,
+            "mean": 0.0594249733353806,
+            "p90": 0.12183348539488376
           }
         }
       }
@@ -248,6 +284,12 @@
             "median": 0.0,
             "mean": 0.0,
             "positive_fraction": 0.0
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 1.8637624463579972e-06,
+            "mean": 1.9016551974960269e-06,
+            "p90": 2.33440144166569e-06
           }
         },
         "target": {
@@ -280,6 +322,12 @@
             "median": -9.372055023776284e-06,
             "mean": -1.0306098687561774e-05,
             "positive_fraction": 0.0
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 0.0027591498023997857,
+            "mean": 0.006405883372538319,
+            "p90": 0.015142657744409448
           }
         },
         "phone3_context": {
@@ -312,6 +360,12 @@
             "median": -0.0002674044185014546,
             "mean": -0.0018214219457739285,
             "positive_fraction": 0.375
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 0.0705744888005238,
+            "mean": 0.06417451761275351,
+            "p90": 0.10417011308596832
           }
         }
       },
@@ -346,6 +400,12 @@
             "median": 0.0,
             "mean": 0.0,
             "positive_fraction": 0.0
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 1.0746550144921652e-06,
+            "mean": 1.06069067006085e-06,
+            "p90": 1.1910710887616525e-06
           }
         },
         "target": {
@@ -378,6 +438,12 @@
             "median": -0.00015016417347560497,
             "mean": -0.0006104471534728428,
             "positive_fraction": 0.3125
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 0.017855071971292866,
+            "mean": 0.026289957428785902,
+            "p90": 0.06071097765302949
           }
         },
         "phone3_context": {
@@ -410,6 +476,12 @@
             "median": 0.00010699027070915253,
             "mean": -0.002966130205137579,
             "positive_fraction": 0.6
+          },
+          "waveform_l1": {
+            "n": 16,
+            "median": 0.038476774492662236,
+            "mean": 0.053513722019092956,
+            "p90": 0.10851571961274709
           }
         }
       }
@@ -557,6 +629,18 @@
             "rms_center": 1.9916769348234022e-05
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 9.919457043983115e-07,
+          "target": 0.021610365459622177,
+          "phone3_context": 0.09604662470812131
+        },
+        "factorized": {
+          "phone1_context": 9.85708558973175e-07,
+          "target": 0.007322415528422329,
+          "phone3_context": 0.08133249567546029
+        }
       }
     },
     {
@@ -699,6 +783,18 @@
             "spectral_centroid_hz": -75.35521912066878,
             "rms_center": 0.0003529654435907102
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.065602927932674e-06,
+          "target": 0.015707451022293435,
+          "phone3_context": 0.0029348592514737673
+        },
+        "factorized": {
+          "phone1_context": 1.0001217380178896e-06,
+          "target": 0.007123979645020031,
+          "phone3_context": 0.0022456386231171875
         }
       }
     },
@@ -843,6 +939,18 @@
             "rms_center": -0.0021429458313510508
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.409464176405084e-06,
+          "target": 0.0004680745484069764,
+          "phone3_context": 0.07861147743125672
+        },
+        "factorized": {
+          "phone1_context": 1.7962159695905644e-06,
+          "target": 0.0005834572554271037,
+          "phone3_context": 0.11115064713070334
+        }
       }
     },
     {
@@ -985,6 +1093,18 @@
             "spectral_centroid_hz": 6.230700254061844,
             "rms_center": 0.00119432482131724
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.408339866629249e-06,
+          "target": 0.004505141719572947,
+          "phone3_context": 0.07009190858838363
+        },
+        "factorized": {
+          "phone1_context": 1.6267035625218418e-06,
+          "target": 0.007014493800885144,
+          "phone3_context": 0.08711325663107661
         }
       }
     },
@@ -1129,6 +1249,18 @@
             "rms_center": 0.005873776112212709
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 9.962944519797956e-07,
+          "target": 0.038195346325038126,
+          "phone3_context": 0.20654124626770834
+        },
+        "factorized": {
+          "phone1_context": 9.783241026545265e-07,
+          "target": 0.016058443433886616,
+          "phone3_context": 0.1943214706100207
+        }
       }
     },
     {
@@ -1271,6 +1403,18 @@
             "spectral_centroid_hz": -10.571651859753558,
             "rms_center": -0.01550674915687194
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.1470472016550381e-06,
+          "target": 0.03511359431022585,
+          "phone3_context": 0.0534313073509581
+        },
+        "factorized": {
+          "phone1_context": 9.787503897129567e-07,
+          "target": 0.0622188333533989,
+          "phone3_context": 0.050252671945595906
         }
       }
     },
@@ -1415,6 +1559,18 @@
             "rms_center": -0.015674010199058522
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.3906514496619948e-06,
+          "target": 0.0003586343959777231,
+          "phone3_context": 0.11927523622134434
+        },
+        "factorized": {
+          "phone1_context": 1.5908851531576395e-06,
+          "target": 0.00039625994115829083,
+          "phone3_context": 0.08076099598506169
+        }
       }
     },
     {
@@ -1557,6 +1713,18 @@
             "spectral_centroid_hz": -22.27528356980605,
             "rms_center": -0.00016908680648930474
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.409030544116674e-06,
+          "target": 0.01064290804866667,
+          "phone3_context": 0.08553159994240533
+        },
+        "factorized": {
+          "phone1_context": 1.547257476849917e-06,
+          "target": 0.013825343995107979,
+          "phone3_context": 0.09097811213520812
         }
       }
     },
@@ -1701,6 +1869,18 @@
             "rms_center": -0.008187640766709654
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 9.347885144811441e-07,
+          "target": 0.004454339868369558,
+          "phone3_context": 0.037077829799972054
+        },
+        "factorized": {
+          "phone1_context": 1.10881808335489e-06,
+          "target": 0.012427749637912558,
+          "phone3_context": 0.08868949812435364
+        }
       }
     },
     {
@@ -1843,6 +2023,18 @@
             "spectral_centroid_hz": 27.597707944066315,
             "rms_center": 0.00010699027070915253
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.0160672183623376e-06,
+          "target": 0.026668850976836113,
+          "phone3_context": 0.023897991833862244
+        },
+        "factorized": {
+          "phone1_context": 8.436764969810274e-07,
+          "target": 0.006159225908222922,
+          "phone3_context": 0.006731522268092584
         }
       }
     },
@@ -1987,6 +2179,18 @@
             "rms_center": -8.678909467342566e-05
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.178621963437987e-06,
+          "target": 0.0001752424000814755,
+          "phone3_context": 0.07128977511359144
+        },
+        "factorized": {
+          "phone1_context": 1.5420595476767219e-06,
+          "target": 0.00019417997259347293,
+          "phone3_context": 0.07047269628656004
+        }
       }
     },
     {
@@ -2129,6 +2333,18 @@
             "spectral_centroid_hz": 87.75553639450357,
             "rms_center": 0.0020439780475922237
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.355533922058061e-06,
+          "target": 0.002611863215516024,
+          "phone3_context": 0.11561515032950243
+        },
+        "factorized": {
+          "phone1_context": 1.577373321405562e-06,
+          "target": 0.0027454908498910917,
+          "phone3_context": 0.11149342021477018
         }
       }
     },
@@ -2273,6 +2489,18 @@
             "rms_center": 0.0014711386427292954
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.243866287969908e-06,
+          "target": 0.009314335873653625,
+          "phone3_context": 0.012737333419934929
+        },
+        "factorized": {
+          "phone1_context": 9.564416375590356e-07,
+          "target": 0.00771233619667639,
+          "phone3_context": 0.009437313707362173
+        }
       }
     },
     {
@@ -2415,6 +2643,18 @@
             "spectral_centroid_hz": -36.03937101228257,
             "rms_center": 0.00284064168102921
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.1180984123504435e-06,
+          "target": 0.04628122516179935,
+          "phone3_context": 0.03108473637258123
+        },
+        "factorized": {
+          "phone1_context": 1.1225415893822976e-06,
+          "target": 0.05920312195266008,
+          "phone3_context": 0.03494413914278209
         }
       }
     },
@@ -2559,6 +2799,18 @@
             "rms_center": -0.0003657220305136044
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.5330589803519422e-06,
+          "target": 0.008255194509490667,
+          "phone3_context": 0.05148241318707056
+        },
+        "factorized": {
+          "phone1_context": 1.8604551795253776e-06,
+          "target": 0.008336366144889048,
+          "phone3_context": 0.05638727779259693
+        }
       }
     },
     {
@@ -2701,6 +2953,18 @@
             "spectral_centroid_hz": -53.3360124093835,
             "rms_center": 0.01791655623384926
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.4276076003794103e-06,
+          "target": 0.004985602894059526,
+          "phone3_context": 0.08943016846524023
+        },
+        "factorized": {
+          "phone1_context": 1.7364198783967332e-06,
+          "target": 0.004297803901157375,
+          "phone3_context": 0.09718957904123329
         }
       }
     },
@@ -2845,6 +3109,18 @@
             "rms_center": 0.0018862992829468544
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.0689940358327155e-06,
+          "target": 0.020101650854329616,
+          "phone3_context": 0.05220126755213567
+        },
+        "factorized": {
+          "phone1_context": 1.0522620648906188e-06,
+          "target": 0.017126504782012563,
+          "phone3_context": 0.01540588084648778
+        }
       }
     },
     {
@@ -2987,6 +3263,18 @@
             "spectral_centroid_hz": -775.5969764691306,
             "rms_center": 0.004389361042452995
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.2506711933479852e-06,
+          "target": 0.08130815995521593,
+          "phone3_context": 0.057771243202380036
+        },
+        "factorized": {
+          "phone1_context": 1.1101248191869305e-06,
+          "target": 0.07713144338598213,
+          "phone3_context": 0.04600310406939843
         }
       }
     },
@@ -3131,6 +3419,18 @@
             "rms_center": 0.004223421112673275
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.4411712102480045e-06,
+          "target": 0.02469347070710831,
+          "phone3_context": 0.019352392219916227
+        },
+        "factorized": {
+          "phone1_context": 1.9757857769975294e-06,
+          "target": 0.03208004998427302,
+          "phone3_context": 0.024622077279601088
+        }
       }
     },
     {
@@ -3273,6 +3573,18 @@
             "spectral_centroid_hz": 29.97086452674182,
             "rms_center": -0.013250045243986895
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.9369233351274053e-06,
+          "target": 0.009652365120527027,
+          "phone3_context": 0.015141952544242325
+        },
+        "factorized": {
+          "phone1_context": 2.315650438441952e-06,
+          "target": 0.007277394966107943,
+          "phone3_context": 0.08318605457285512
         }
       }
     },
@@ -3417,6 +3729,18 @@
             "rms_center": -0.00712416736944517
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.2257082049701995e-06,
+          "target": 0.02779668387323927,
+          "phone3_context": 0.14462600573986478
+        },
+        "factorized": {
+          "phone1_context": 1.2164593987826212e-06,
+          "target": 0.03014414190533606,
+          "phone3_context": 0.12834194110114053
+        }
       }
     },
     {
@@ -3559,6 +3883,18 @@
             "spectral_centroid_hz": 1386.0787520885128,
             "rms_center": -0.03774891306792895
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.1786547779585321e-06,
+          "target": 0.06325805832878074,
+          "phone3_context": 0.09904096504990273
+        },
+        "factorized": {
+          "phone1_context": 1.1839388687678864e-06,
+          "target": 0.04083351929153422,
+          "phone3_context": 0.08472175297535958
         }
       }
     },
@@ -3703,6 +4039,18 @@
             "rms_center": -0.022892516502014033
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.5335020644505204e-06,
+          "target": 0.013074680657606698,
+          "phone3_context": 0.05161642859700777
+        },
+        "factorized": {
+          "phone1_context": 1.9395595675666955e-06,
+          "target": 0.016459971493710916,
+          "phone3_context": 0.07067628131448755
+        }
       }
     },
     {
@@ -3845,6 +4193,18 @@
             "spectral_centroid_hz": 15.176661880175857,
             "rms_center": -0.0041021731234129844
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.9618897383222313e-06,
+          "target": 0.003187034781278871,
+          "phone3_context": 0.027582240510043106
+        },
+        "factorized": {
+          "phone1_context": 2.3531524448894283e-06,
+          "target": 0.0027728087549084798,
+          "phone3_context": 0.026551951758934253
         }
       }
     },
@@ -3989,6 +4349,18 @@
             "rms_center": -0.0003790199817868146
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.1836175621171563e-06,
+          "target": 0.018098022038871227,
+          "phone3_context": 0.02979303439539649
+        },
+        "factorized": {
+          "phone1_context": 1.0113886050211462e-06,
+          "target": 0.02012144755937356,
+          "phone3_context": 0.04029179292532332
+        }
       }
     },
     {
@@ -4131,6 +4503,18 @@
             "spectral_centroid_hz": -29.567272955099327,
             "rms_center": 0.015671829026841652
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.3981009492097795e-06,
+          "target": 0.03586479978949292,
+          "phone3_context": 0.03580181904598479
+        },
+        "factorized": {
+          "phone1_context": 1.1982033087554189e-06,
+          "target": 0.03268502988885044,
+          "phone3_context": 0.03666175606000116
         }
       }
     },
@@ -4275,6 +4659,18 @@
             "rms_center": 0.0048208201288083286
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.6121076637176658e-06,
+          "target": 0.004785240619550467,
+          "phone3_context": 0.021968163925843005
+        },
+        "factorized": {
+          "phone1_context": 1.8670697131906167e-06,
+          "target": 0.0015305368886253964,
+          "phone3_context": 0.0220678771778048
+        }
       }
     },
     {
@@ -4417,6 +4813,18 @@
             "spectral_centroid_hz": -12.298932024703333,
             "rms_center": -0.001411754301090043
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.9788483742899656e-06,
+          "target": 0.0009888131602933412,
+          "phone3_context": 0.027480009004749364
+        },
+        "factorized": {
+          "phone1_context": 2.260378180396483e-06,
+          "target": 0.001469718003980305,
+          "phone3_context": 0.04530586860357902
         }
       }
     },
@@ -4561,6 +4969,18 @@
             "rms_center": -0.008158381006181981
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.1832370909514721e-06,
+          "target": 0.0029625050668090117,
+          "phone3_context": 0.04927963678064498
+        },
+        "factorized": {
+          "phone1_context": 1.0970479640937115e-06,
+          "target": 0.005787487230712449,
+          "phone3_context": 0.021650915435198897
+        }
       }
     },
     {
@@ -4695,6 +5115,18 @@
             "spectral_centroid_hz": null,
             "rms_center": null
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.2650910728773112e-06,
+          "target": 0.019267473347133444,
+          "phone3_context": 0.01853367259516808
+        },
+        "factorized": {
+          "phone1_context": 1.1272430948394696e-06,
+          "target": 0.018583639160573172,
+          "phone3_context": 0.01518765879579308
         }
       }
     },
@@ -4839,6 +5271,18 @@
             "rms_center": 0.002009273199548297
           }
         }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.6751193853303814e-06,
+          "target": 0.002107469166339932,
+          "phone3_context": 0.03247262943550212
+        },
+        "factorized": {
+          "phone1_context": 2.0147875904930056e-06,
+          "target": 0.0024428645460282472,
+          "phone3_context": 0.03505326853875186
+        }
       }
     },
     {
@@ -4981,6 +5425,18 @@
             "spectral_centroid_hz": -9.016689697491245,
             "rms_center": -0.0012560815435816203
           }
+        }
+      },
+      "waveform_l1_vs_baseline": {
+        "atomic": {
+          "phone1_context": 1.9190733504814705e-06,
+          "target": 0.004139365165047402,
+          "phone3_context": 0.0171493052287623
+        },
+        "factorized": {
+          "phone1_context": 2.4227293588363617e-06,
+          "target": 0.0010673934618692913,
+          "phone3_context": 0.013782917340832215
         }
       }
     }
