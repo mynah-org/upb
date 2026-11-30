@@ -1,0 +1,32 @@
+{
+  "status": "CALIBRATION",
+  "evaluator": "facebook/wav2vec2-lv-60-espeak-cv-ft",
+  "ctc_model_snapshot": "ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4",
+  "ctc_frame_s": 0.02,
+  "metadata": "metadata.jsonl",
+  "records": 1497,
+  "failures": [],
+  "speakers": [
+    "beja1238_AA",
+    "beja1238_ZH"
+  ],
+  "pooled_auc": 0.7176730533072208,
+  "speaker_disjoint_auc": {
+    "not_beja1238_AA": {
+      "n": 829,
+      "auc": 0.7254249815225424,
+      "speakers": [
+        "beja1238_ZH"
+      ]
+    },
+    "not_beja1238_ZH": {
+      "n": 668,
+      "auc": 0.7202233644266769,
+      "speakers": [
+        "beja1238_AA"
+      ]
+    }
+  },
+  "one_frame_fraction": 0.0006680026720106881,
+  "interpretation": "Natural annotated spans calibrate the CTC margin only. A generated endpoint still requires an independent localizer, decoded duration/property validation and neighboring preservation before promotion."
+}

@@ -236,6 +236,13 @@ release-quality phonetic claim is justified.
   token-level distinction, not evidence of acoustic quantity realization; EOS,
   extra-phone emissions and the absence of neighboring-content preservation
   keep it a ceiling diagnostic only.
+- C13 calibrated that same CTC margin on all 1,497 independently annotated
+  Beja target spans and matched Mimi reconstructions. Real-speech pooled AUC
+  was `.718` with speaker-disjoint AUC `.720`/`.725`; codec pooled AUC was
+  `.681` with speaker-disjoint AUC `.680`/`.710`, with no calibration failures.
+  This validates a quantity-classification positive control, not a duration
+  localizer: C11/C12 generated target spans remain one-frame or show no
+  duration effect, so decoded locality and preservation are still open.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

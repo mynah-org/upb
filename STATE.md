@@ -1,6 +1,6 @@
 # UPB research handoff state
 
-Snapshot: 2026-11-30, after portable namespace normalization and C01–C12
+Snapshot: 2026-11-30, after portable namespace normalization and C01–C13
 portable evaluator, controlled-supervision and compositionality diagnostics.
 
 ## Canonical repositories
@@ -88,7 +88,7 @@ DGX evacuation trees where applicable.
 
 ## Immediate next actions
 
-1. Treat C01–C12 as evaluator diagnostics only: no promoted phonetic repair
+1. Treat C01–C13 as evaluator diagnostics only: no promoted phonetic repair
    followed. The fixed-window evaluator is weak under speaker-disjoint transfer;
    C03 ratios are exploratory, and C04 does not separate local from global
    waveform effects. C05 is a synthetic duration-neutral positive control,
@@ -103,6 +103,8 @@ DGX evacuation trees where applicable.
    generated-speech gate still fails. C12's isolated CTC margin is a token-level
    ceiling signal only: forced occupancy and decoded duration do not show
    quantity realization.
+   C13 validates the CTC margin on real and Mimi-reconstructed speech
+   (speaker-disjoint AUCs remain positive), but not generated localization.
 2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
 3. For scientific continuation, first improve/validate an independent

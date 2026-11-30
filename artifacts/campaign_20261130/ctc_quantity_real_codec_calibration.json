@@ -1,0 +1,63 @@
+{
+  "status": "REAL_CODEC_CALIBRATION",
+  "evaluator": "facebook/wav2vec2-lv-60-espeak-cv-ft",
+  "ctc_model_snapshot": "ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4",
+  "ctc_frame_s": 0.02,
+  "pocket_model": {
+    "config_filename": "model.yaml",
+    "model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+    "tokenizer_sha256": "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66f"
+  },
+  "metadata": "metadata.jsonl",
+  "records": 2994,
+  "failures": [],
+  "speakers": [
+    "beja1238_AA",
+    "beja1238_ZH"
+  ],
+  "variants": {
+    "real": {
+      "records": 1497,
+      "pooled_auc": 0.7176730533072208,
+      "speaker_disjoint_auc": {
+        "not_beja1238_AA": {
+          "n": 829,
+          "auc": 0.7254249815225424,
+          "speakers": [
+            "beja1238_ZH"
+          ]
+        },
+        "not_beja1238_ZH": {
+          "n": 668,
+          "auc": 0.7202233644266769,
+          "speakers": [
+            "beja1238_AA"
+          ]
+        }
+      },
+      "one_frame_fraction": 0.0006680026720106881
+    },
+    "codec": {
+      "records": 1497,
+      "pooled_auc": 0.680928185673656,
+      "speaker_disjoint_auc": {
+        "not_beja1238_AA": {
+          "n": 829,
+          "auc": 0.6798728193113835,
+          "speakers": [
+            "beja1238_ZH"
+          ]
+        },
+        "not_beja1238_ZH": {
+          "n": 668,
+          "auc": 0.7102608033504664,
+          "speakers": [
+            "beja1238_AA"
+          ]
+        }
+      },
+      "one_frame_fraction": 0.0006680026720106881
+    }
+  },
+  "interpretation": "Natural annotated spans calibrate the CTC margin; codec reconstruction tests evaluator robustness. A generated endpoint still requires an independent localizer, decoded duration/property validation and neighboring preservation before promotion."
+}
