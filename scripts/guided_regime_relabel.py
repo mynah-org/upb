@@ -102,8 +102,9 @@ def main() -> None:
     args = parser.parse_args()
     args.seed = args.seed or [11, 29]
 
-    args.out.mkdir(parents=True, exist_ok=True)
-    wav_root = args.out / "wav"
+    result_path = args.out
+    result_path.parent.mkdir(parents=True, exist_ok=True)
+    wav_root = result_path.parent / "wav"
     wav_root.mkdir(parents=True, exist_ok=True)
     guided = load_guided(args)
     unguided = load_unguided(args)
@@ -178,7 +179,7 @@ def main() -> None:
     }
     manifest["model_hash_match"] = manifest["model_sha256"] == MODEL_SHA
     manifest["tokenizer_hash_match"] = manifest["tokenizer_sha256"] == TOKENIZER_SHA
-    (args.out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    result_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"status": manifest["status"], "records": len(records), "model_hash_match": manifest["model_hash_match"], "tokenizer_hash_match": manifest["tokenizer_hash_match"]}, indent=2))
 
 
