@@ -172,6 +172,9 @@ phonetic claims require independent acoustic or blind/native evidence.
    supervision remains diagnostic only.
 - [x] Independently audit the preserved Phase 9 decoded battery. C10 finds no
    stable target-local waveform change despite prior latent/trajectory effects.
+- [x] Generate a fresh immutable-endpoint quantity battery with public voice
+  controls. C11 reproduces 64 decoded pairs, but the independent CTC localizer
+  collapses every target to one frame; no generated-speech promotion follows.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.

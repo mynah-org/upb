@@ -218,6 +218,15 @@ release-quality phonetic claim is justified.
   larger (`.038`–`.071`) while first-context L1 was about `1e-6`. The battery
   therefore shows decoded change without target-local selectivity, despite
   prior latent/trajectory changes.
+- C11 generated a fresh paired quantity endpoint battery from the immutable
+  Mixed23 snapshot: 64 decoded files, two public voice prompts, four contexts
+  and four seeds, with the model and tokenizer hashes verified. The independent
+  espeak CTC audit produced 64/64 forced alignments, but every requested target
+  span occupied exactly one 20-ms frame. Its localizer gate therefore failed;
+  whole-output duration had median long-minus-short delta `0` s and the CTC
+  quantity margin was a nonlocal diagnostic only. The current endpoint does
+  not supply a promotion-level generated-speech measurement, and no phonetic
+  realization claim follows.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

@@ -124,6 +124,7 @@ The portable replay root is `${UPB_RESEARCH_ROOT}`.
 | C08 | `CONTROL_NEGATIVE`: duration-neutral resampling moves short duration toward natural long speech but drives periodicity/centroid out of natural distributions; not training supervision | `audit_synthetic_intervention_distribution.py` using C05 and full-phone metadata | `artifacts/campaign_20261130/synthetic_intervention_distribution_audit.json` |
 | C09 | `CONTROL_INCONCLUSIVE`: pitch-preserving Rubber Band edits keep non-duration shifts modest but do not produce a reliable local duration response | `rubberband_balanced_counterfactual.py` plus the distribution audit | `artifacts/campaign_20261130/quantity_counterfactual_pairs_rubberband.json`, `artifacts/campaign_20261130/rubberband_intervention_distribution_audit.json` |
 | C10 | `DECODED_NEGATIVE_DIAGNOSTIC`: independent oracle-timeline waveform audit finds no stable target-local acoustic change in the Phase 9 battery; neighboring changes are small/inconsistent | `audit_timeline_battery_waveform.py` on preserved `phase9_timeline_reg_battery` outputs | `artifacts/campaign_20261130/timeline_battery_waveform_audit.json` |
+| C11 | `DIAGNOSTIC_NEGATIVE`: immutable Mixed23 endpoint generated 64 paired quantity files, but an independent CTC audit assigned every target to one frame; whole-output duration did not separate quantity, so the localizer gate failed | `run_generated_quantity_endpoint_audit.py`, `audit_generated_quantity_endpoint.py` | `artifacts/campaign_20261130/generated_quantity_endpoint_audit*.json` |
 
 Example commands:
 

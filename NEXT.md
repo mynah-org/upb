@@ -1,6 +1,6 @@
 # Next
 
-1. C01–C10 evaluator gate completed on migrated Beja data plus recovered DoReCo
+1. C01–C11 evaluator gate completed on migrated Beja data plus recovered DoReCo
    phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
    were not separated even with 104 non-target pairs; C05 supplies only a
@@ -10,8 +10,10 @@
    C08 rejects the current resampling edit as training supervision; within-
    utterance ratios were exploratory only; C09 does not rescue synthetic
    controlled supervision, and C10 finds no stable target-local waveform
-   change in the decoded Phase 9 battery. Do not promote the evaluator or
-   model from these results.
+   change in the decoded Phase 9 battery. C11 regenerates an immutable Mixed23
+   endpoint battery, but every independent CTC target span is one frame and
+   whole-output duration does not separate quantity. Do not promote the
+   evaluator or model from these results.
 2. Use the recovered full-phone command and DoReCo provenance for future
    calibration; do not treat the 6,483 non-target spans as generated-speech
    evidence or as validated training supervision.
