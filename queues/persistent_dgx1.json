@@ -431,5 +431,39 @@
     "failure": "Mandatory gamma=0 parity failed before audio: checked=2, max_abs_latent_diff=5.957242012023926, same_length=false; see integration/fable_v3/FABLE_P3B_FAILURE_REPORT.md.",
     "package": "fable-upb-staging/fable-experiments/bin/contrastive_guidance.py",
     "scientific_gate": "Serving-sampler parity must pass before interpretation; Spanish trill/tap recognition is invalid, so use calibrated acoustic/listening and preservation controls."
+  },
+  {
+    "id": "FABLE-P1-MLS-GPU-dgx1-dry-run",
+    "status": "PENDING",
+    "command": "{python} /home/gabriele/fable-upb-staging/fable-experiments/bin/train_interface.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --contract /home/gabriele/fable-upb-staging/run/contract/interface_contract.json --train-manifest /home/gabriele/fable-upb-staging/data/mls4/train.jsonl --dev-manifest /home/gabriele/fable-upb-staging/data/mls4/dev.jsonl --out {run_dir} --arm A_dgx1_dry --embedding pretrained --p-compact 1.0 --steps 2 --dry-run --device cuda",
+    "depends": [
+      "FABLE-P3A-MLS-GPU-counterfactual"
+    ],
+    "allow_dependency_status": [
+      "COMPLETE",
+      "INCONCLUSIVE"
+    ],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/dry_run.json",
+    "hypothesis": "Fable P1 contract and gradient checks on the worker-A Pocket checkout",
+    "package": "fable-upb-staging/fable-experiments/bin/train_interface.py",
+    "scientific_gate": "Actual-device implementation gate only; no learning claim."
+  },
+  {
+    "id": "FABLE-P1-MLS-GPU-dgx1-compact",
+    "status": "PENDING",
+    "command": "{python} /home/gabriele/fable-upb-staging/fable-experiments/bin/train_interface.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --contract /home/gabriele/fable-upb-staging/run/contract/interface_contract.json --train-manifest /home/gabriele/fable-upb-staging/data/mls4/train.jsonl --dev-manifest /home/gabriele/fable-upb-staging/data/mls4/dev.jsonl --embedding pretrained --device cuda --steps 1000 --out {run_dir} --arm A_dgx1_compact --p-compact 1.0",
+    "depends": [
+      "FABLE-P1-MLS-GPU-dgx1-dry-run"
+    ],
+    "allow_dependency_status": [
+      "COMPLETE",
+      "INCONCLUSIVE"
+    ],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Fable P1 compact segment interface migration on worker A",
+    "package": "fable-upb-staging/fable-experiments/bin/train_interface.py",
+    "scientific_gate": "Teacher-forced training only until independent free-running retention and acoustic preservation evaluation."
   }
 ]
