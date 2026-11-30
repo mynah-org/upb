@@ -148,7 +148,7 @@ def main() -> None:
         "interpretation": "Inference-only ID-sequence comparison. Compact simultaneous modifiers are bundled; codepoint mode is an explicit sequential-modifier stress control. No training or phonetic promotion follows from duration or waveform change.",
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2, default=str) + "\n")
     print(json.dumps({"status": result["status"], "records": len(records)}, indent=2))
 
 
