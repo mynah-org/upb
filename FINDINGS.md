@@ -538,3 +538,34 @@ The next block is P0 CPU pre-check plus concurrent A1–A4/B1–B2, with a
 12–18 aggregate GPU-hour envelope. Training begins only after those artifacts
 select the input unit and serving regime. This preserves the universal
 objective while preventing a new residual/controller or evaluator treadmill.
+
+## Corrected-regime execution findings — 2026-11-30
+
+- P0 found substantial length pressure: compact gesture lengths were longer at
+  p90/p99 than the current Unigram audit (`158/301` vs `130/258` tokens), and
+  zero-width-joiner/modifier byte fallback exists. This supports length-stratified
+  migration and argues against blindly making every modifier sequential.
+- A16 is the first complete corrected guided-vs-unguided artifact: 80 WAVs,
+  two voices, ten cases and two seeds. Guided `cfg=2`, EOS `-1` produced
+  maximum-length-without-EOS warnings in two cases. A18's independent greedy
+  CTC readout found requested-symbol presence in `20%` guided versus `27.5%`
+  unguided records and a `-1.2 s` median guided-minus-unguided duration. This
+  is a decoder/EOS diagnostic, not a phonetic success or a reason to promote
+  unguided inference.
+- The matched configuration controls isolate a partial cause: A19 guided
+  `cfg=1`, EOS `-1` reduced the duration gap to `-0.8 s` and raised free CTC
+  target presence to `35%`; A20 guided `cfg=2`, EOS `-4` worsened the gap to
+  `-1.36 s` and yielded `22.5%` target presence. The next serving baseline is
+  therefore not selected by target presence alone; CFG/EOS, intelligibility,
+  preservation and listening must be jointly audited.
+- B18 is a complete 24-layer × 16-head guided attention artifact. Recurrent
+  top-head identities occur across cases, but the target is a token-level span
+  that can fuse a neighboring character, all-head target mass has median
+  `.059`, one case reaches the 365-frame max without a stable endpoint, and no
+  held-out language/context or causal intervention exists. It is a candidate
+  alignment baseline only; no sparse-head or phonetic-alignment claim follows.
+
+These findings supersede the earlier “workers idle / P0 pending” wording in
+the handoff sections above. The next dependency is the separated CFG/EOS
+matrix plus independent acoustic and native-listening validation, followed by
+negative-CFG or Best-of-N only if the corrected regime is sufficiently stable.
