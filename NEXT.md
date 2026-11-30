@@ -17,27 +17,29 @@ recorded in the audit harness.
 
 ## Reconciled scientific sequence
 
-1. Finish R0: record the captured Mixed23 YAML/tokenizer and prompt hashes,
-   source-tree manifest, preprocessing, generic-vs-guided decoder behavior, CFG/noise/temperature,
-   EOS/minimum/trailing-frame policy, and conditional/unconditional branch
-   identities. Add executable EOS/mask/gradient-path contract tests.
-2. Run the small matched corrected-inference matrix: immutable Mixed23, R2h
-   where relevant, historical contrast-bench controls, representative failed
-   probes, natural words/carriers, multiple voices and paired seeds. Keep
-   old results with explicit confound classifications.
-3. Reanalyze C24 per layer/head on development data first, then held-out
-   natural carriers. Do not infer sparse alignment heads from the current
-   all-head average; causal intervention is conditional on held-out alignment.
-4. Recover Experiment B/B-prime and run the matched input-interface factorial
-   with feature, language, residual-dropout and shuffled controls. Use the
-   English 24-layer teacher as the initialization comparator.
-5. Use C27–C30 as bounded mechanism evidence. If R0 and the evaluator gates
-   pass, run the matched `/ɡ/` framewise arm, full preservation audit and
-   held-out context/speaker/language controls. Do not call this end-to-end
-   until the supplied phone sequence is removed.
-6. Only after a teacher capability reaches the promotion levels, evaluate
-   6/12-layer distillation, guidance baking, KV-cache consistency, mixed-
-   language batching and actual serving overhead.
+0. **P0 CPU pre-check:** tokenizer/byte-fallback audit, prefix-length strata,
+   corrected EOS/mask/gradient-path tests, and remote queue-ledger check.
+1. **A1–A4, Worker A:** guided versus unguided × natural carrier versus
+   isolated/OOD input; historical positive/weak contrasts; relabelling;
+   negative-phonetic-CFG and deterministic `z`-distance; best-of-N only with
+   an independent selector. Use voices, seeds, transcript, acoustic,
+   preservation, EOS, duration and listening readouts.
+2. **B1–B2, Worker B:** exact tokenizer/segmentation audit and
+   length-stratified inference-only arms. Bind simultaneous modifiers to a
+   segment; test sequential modifiers separately. Extract per-head attention
+   and mid-layer probes on Mixed23 and upstream English 24L.
+3. **Gate:** no training until P0 and A/B artifacts exist. C24 remains a
+   hypothesis; attention, negative CFG and best-of-N are not capability proof.
+   Use real-speech class-blind measures, free recognition and listening; never
+   CTC occupancy as duration; require held-out voices/contexts.
+4. **Conditional training:** mixed-segmentation interface migration with
+   correct EOS; matched atomic/factorized compact segments, shuffled and
+   wrong-language controls, sequential/simultaneous holdouts, and optional
+   dropout `E_lang`. Preserve C28–C30 as bounded design evidence.
+5. **Conditional acquisition:** D1-style on-policy phonetic distillation if
+   guided rollouts expose a selectable weak contrast. Defer SPARC, large
+   auxiliary teachers, runtime dwell hooks and new controllers unless a
+   preceding result justifies them. Target budget: 12–18 aggregate GPU-hours.
 
 ## Preserved historical handoff notes
 

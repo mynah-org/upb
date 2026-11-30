@@ -12,6 +12,51 @@ controlled-supervision and compositionality diagnostics. No promotion gate has
 passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 `d2acc81a...1f7d66`.
 
+## Current compact discriminative block
+
+This is the current execution order. It is deliberately short and diagnostic;
+the old C01–C30 queue below remains historical evidence.
+
+0. **P0 CPU pre-check.** Audit tokenizer coverage, byte fallback, standalone
+   frequencies, multi-phone pieces and prefix lengths for current Unigram,
+   gesture and compact-segment-plus-modifier schemes. Add executable EOS/mask
+   and gradient-path contract tests. Do not launch a run until the remote
+   queue ledgers are rechecked.
+1. **A1–A4 on Worker A.** On the verified guided decoder (`cfg=2.0`,
+   temperature `.3`, EOS `-1.0`, countdown `1`), compare guided vs unguided
+   and natural carriers vs isolated/OOD strings using Czech length/`ř`,
+   Italian gemination, Spanish tap/trill, selected African contrasts and
+   stop voicing. Add cross-language relabelling (`pˈerːo`) and a disposable
+   negative-phonetic-CFG/deterministic-`z`-distance probe. Run best-of-N only
+   with a held-out, real-speech-calibrated selector. Read out transcript,
+   target cue, neighbor preservation, EOS, duration and intelligibility.
+2. **B1–B2 on Worker B.** Run length-stratified inference-only segmentation
+   arms: existing pieces, forced gesture/character only where native rows
+   exist, and compact segments with simultaneous modifiers bound and sequential
+   modifiers separately ablated. In parallel, extract all 24×16 attention
+   heads plus mid-layer representations on Mixed23 and the upstream English
+   24-layer teacher, with teacher-forced and guided free-running controls.
+3. **Decision gate.** Treat negative CFG, best-of-N and attention as
+   accessibility/alignment hypotheses, never proof of a motor primitive. Use
+   real-speech class-blind instruments, free recognition and listening; never
+   CTC non-blank occupancy as duration. Require held-out voices/contexts and
+   report `>50`-token failures separately.
+4. **Conditional implementation.** If A/B identify an accessible interface,
+   migrate with mixed segmentation and corrected EOS supervision. Compare
+   atomic vs factorized compact segments at identical granularity, with
+   shuffled-feature, wrong-language, seen/held-out-combination and optional
+   `E_lang`-dropout controls. Keep simultaneous and sequential composition
+   separate. Use C28–C30 as design evidence, not end-to-end evidence.
+5. **Conditional acquisition.** If guided rollouts expose a weak but selectable
+   contrast, run the small D1-style on-policy phonetic distillation with
+   multilingual replay. Defer SPARC, large auxiliary models, runtime dwell
+   hooks and new controllers unless these cheaper paths fail. Budget the block
+   at roughly 12–18 aggregate GPU-hours, subject to measured throughput.
+
+The compact block runs on both DGX workers concurrently after P0. It is not a
+new open-ended evaluator campaign and does not authorize modification of
+immutable releases.
+
 ## Reconciled campaign control plane — 2026-11-30
 
 The three independent reviews converge on an integrity reset, not on discarding
@@ -56,12 +101,14 @@ claim:
    before joint adaptation. Compare Mixed23 with the official English 24-layer
    teacher, not the default 6-layer student. Measure sequence length, prefill,
    KV memory and serving cost.
-5. **D — grounding and acquisition.** Calibrate SPARC/SSL or other
-   articulatory teachers on real speech before using them. Auxiliary heads
-   must use shuffled-target controls and be judged by free-running phonetic
-   realization, not auxiliary loss. Extend Stage U with capability exposure,
-   contrast density, contextual diversity, speaker coverage and G2P audits;
-   batch-one smoke runs cannot establish acquisition ceilings.
+5. **D — grounding and acquisition.** Only after a representation probe shows
+   need, calibrate multilingual SSL/phonetic-recognizer targets on real speech;
+   SPARC is deferred unless its coverage is demonstrated for the target
+   contrasts. Auxiliary heads must use shuffled-target controls and be judged
+   by free-running phonetic realization, not auxiliary loss. Extend Stage U
+   with capability exposure, contrast density, contextual diversity, speaker
+   coverage and G2P audits; batch-one smoke runs cannot establish acquisition
+   ceilings.
 6. **E — causal alternatives and promotion.** Preserve C27–C30 as bounded
    miniature evidence. Complete matched framewise `/d/` and `/ɡ/` controls only
    after R0, then test full neighboring preservation, held-out contexts,

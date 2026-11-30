@@ -151,6 +151,17 @@ The portable replay root is `${UPB_RESEARCH_ROOT}`.
 |---|---|---|---|
 | R0-20261130 | `PARTIAL_COMPLETE_SOURCE_REVISION_PENDING`: verified the generic UPB inference path, historical guided decoder, all-valid adaptation masks, A07 inputs, Phase 8 quantity/timing duplication, remote model YAML, endpoint package versions and idle workers. The runtime source checkout has no Git metadata. | `.work/wt-phon/hybrid/tts/phonemes/batch.py`; `.work/research-src/pocket-tts/pocket_tts/models/tts_model.py`; `scripts/causal_state_timeline.py`; `scripts/train_timeline_conditioner.py`; remote `hf_v3/model.yaml` SHA `8de505b7…982c7bf`; endpoint manifests; SSH runtime audit | Record source-tree hash/file manifest and per-parameter gradient traces, then run the matched decoder matrix before new adaptation |
 
+## Cross-review v2 integration
+
+The three follow-up reviews were read in full. Their actionable convergence is
+recorded in `PLAN.md` as P0 plus concurrent A1–A4/B1–B2. No GPU entry was
+created during integration; the existing persistent workers and terminal
+queues remain untouched.
+
+| ID | status and conclusion | controls / dependency | artifacts |
+|---|---|---|---|
+| XREV-v2-20261130 | `INTEGRATED_NO_RUN`: compact guided diagnostic block adopted. Consensus corrections: C24 is a per-head hypothesis; SPARC is deferred; simultaneous modifiers stay bundled; prefix length is stratified; `E_lang` is optional; negative CFG and best-of-N are accessibility diagnostics; C28–C30 remain bounded design evidence. | P0 tokenizer/length/EOS/gradient contract → A1–A4 guided/regime/relabelling/negative-CFG/best-of-N and B1–B2 segmentation/per-head/probe arms; 12–18 aggregate GPU-hour envelope | review files under `~/upb-independent-reviews/`; updated `PLAN.md`, `STATE.md`, `NEXT.md`, `FINDINGS.md` |
+
 Example commands:
 
 ```bash

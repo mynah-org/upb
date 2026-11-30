@@ -89,7 +89,19 @@ DGX evacuation trees where applicable.
 - XLSR and Allosaurus evaluator assets are under `hf_models/` and
   `evaluator-runtime/`; Parselmouth was not successfully installed on ARM64.
 
-## Immediate next actions
+## Current execution block after cross-review v2
+
+The next action is a compact P0 plus concurrent A1–A4/B1–B2 block, not
+another static residual, timeline sweep or generic localizer campaign. P0 is
+CPU-only: tokenizer/byte-fallback and prefix-length audit, executable
+EOS/mask/gradient-path checks, and a fresh remote queue-ledger check. Worker A
+then runs the corrected guided-regime, relabelling, negative-CFG and validated
+best-of-N diagnostics; Worker B runs length-stratified segmentation, per-head
+attention and mid-layer representation probes. No training begins until these
+artifacts select the serving regime and input unit. The planned envelope is
+12–18 aggregate GPU-hours, measured rather than assumed.
+
+## Historical immediate next actions
 
 1. Treat C01–C23 as evaluator diagnostics only: no promoted phonetic repair
    followed. The fixed-window evaluator is weak under speaker-disjoint transfer;
@@ -154,6 +166,25 @@ DGX evacuation trees where applicable.
    outside changes remain substantial; preservation is not yet promotion-grade.
    C30's framewise `/d/` ablation reduces outside leakage but does not remove
    it; no `/ɡ/` framewise run was started before handoff.
+
+## Cross-review v2 reconciliation: 2026-11-30
+
+- All three follow-up cross-reviews were read in full. Convergence: measure the
+  guided teacher first, reduce the next campaign to a compact diagnostic block,
+  make the input unit and symbol meaning explicit, and defer heavyweight
+  runtime machinery.
+- Gesture-level and language-free input remain hypotheses. Simultaneous
+  modifiers stay bundled, sequential modifiers are ablated separately, lengths
+  are stratified around Pocket's 50-token limit, and a small dropout `E_lang`
+  arm is compared rather than assumed.
+- Negative phonetic CFG and best-of-N are accessibility/selection diagnostics,
+  not proof of an independent motor primitive. C24 remains a candidate
+  alignment signal requiring per-head guided validation. SPARC is not the
+  default auxiliary teacher; multilingual SSL or contrastive directions are
+  deferred until a probe demonstrates need.
+- Review cost figures are estimates. The campaign keeps a measured 12–18
+  aggregate GPU-hour envelope and records throughput, artifacts and failures
+  before expanding.
 
 ## Integrity reset audit: 2026-11-30
 

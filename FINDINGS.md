@@ -480,3 +480,61 @@ terminal. No duplicate job was launched. The next scientific action is the
 CPU-side R0 provenance/contract harness, followed by the corrected-inference
 matched matrix; GPU work resumes only after the external model configuration
 and queue ledger are recorded.
+
+## Cross-review v2 synthesis — 2026-11-30
+
+The three follow-up reviews were read in full and reconciled with the
+canonical documents. They do not justify another broad diagnostic campaign.
+They converge on a compact decision block whose first question is whether the
+guided Mixed23 teacher already exposes the needed contrasts.
+
+### Accepted convergence
+
+- Re-run the historical guided path on natural carriers before interpreting
+  C11–C25. Keep unguided generic `TTSModel` and isolated/OOD strings only as
+  explicit controls. Record CFG, temperature, EOS, prompt hashes, token
+  limits, transcript/free-recognition output and listening artifacts.
+- Treat the input unit and symbol meaning as the main architectural bottleneck
+  hypothesis. Audit exact tokenizer coverage and prefix length first; compare
+  existing pieces with compact segments. Do not expand every diacritic into a
+  sequential token: simultaneous modifiers remain bundled, while sequential
+  modifiers are a separate ablation around the 50-token limit.
+- Test frontend relabelling, especially Spanish trill requested through an
+  Italian-geminate spelling, but interpret success as accessible existing
+  knowledge rather than proof of an independent motor primitive.
+- Test negative phonetic CFG, deterministic paired-trajectory distance,
+  validated best-of-N and on-policy D1-style distillation as conditional
+  mechanisms. They require independent real-speech calibration, preservation
+  and held-out controls.
+- Extract attention per layer/head and include the upstream English 24-layer
+  teacher. C24's all-head aggregate is a candidate signal only. Do not build
+  runtime dwell steering or alignment-gated adapters until a held-out causal
+  result justifies them.
+- Preserve C28–C30 as bounded factorized-composition evidence. Their value is
+  strongest as a design reference for matched atomic/factorized compact
+  segments; they remain non-Pocket, front-end-phone supplied and incomplete on
+  preservation.
+
+### Rejected or deferred overstatements
+
+- C24 does not establish sparse monotonic alignment heads.
+- Guided contrast-bench rates do not establish every listed contrast; use the
+  P4/STIT validated subset and class-blind instruments.
+- The EOS defect is arm- and gradient-path-specific, not proof that every
+  previous negative is invalid. E03 is an overfit diagnostic, not a clean
+  free-running ceiling.
+- The near-frozen text table is not proven orthogonal; it is a near-random,
+  near-frozen key space. Replacing it has migration cost in lower layers.
+- SPARC is deferred by default because its coverage and temporal resolution do
+  not match all target contrasts. Use multilingual SSL or contrastive feature
+  directions only after a representation probe demonstrates need.
+- `E_lang` is an experimental realization/calibration channel, not a required
+  permanent language identity. Compare no-language and dropout-conditioned
+  arms; do not assume zero-shot behavior from dropout alone.
+
+### Current decision
+
+The next block is P0 CPU pre-check plus concurrent A1–A4/B1–B2, with a
+12–18 aggregate GPU-hour envelope. Training begins only after those artifacts
+select the input unit and serving regime. This preserves the universal
+objective while preventing a new residual/controller or evaluator treadmill.
