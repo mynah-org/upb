@@ -7,8 +7,9 @@ The parent release repository is read-only in this environment and is not
 modified. Any execution mirror is configured locally; this directory is the
 authoritative source and registry.
 
-Status: handoff-ready; no new experiment was started while preparing this
-handoff. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
+Status: active portable campaign; C01–C08 are recorded as evaluator,
+controlled-supervision and compositionality diagnostics. No promotion gate has
+passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 `d2acc81a...1f7d66`.
 
 ## Workstreams
@@ -44,9 +45,12 @@ handoff. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
   held-out latent error, but decoded short/long controls had identical length
   and no phonetic promotion.
 - [done/negative] Worker A: free-running evaluation of EOS-aware timeline arms.
-- [next] Worker B: run decoded-audio calibration checks, then use a held-out
-  base-phone quantity split or a better-calibrated contrast; do not escalate
-  latent loss alone.
+- [done/inconclusive] Coordinator: decoded-audio audit, held-out base-vowel
+  quantity composition, speaker-disjoint transfer and synthetic-intervention
+  distribution checks are recorded as C06–C08; no promotion followed.
+- [next] Worker B: select a new capability only after defining a real-speech
+  evaluator and decoded control that preserve neighboring content; do not
+  escalate latent loss alone.
 - [done/diagnostic] Worker B: CTC posterior calibration on Spanish `r`/`ɾ`.
   Exact aligned-frame AUC was 0.75 (8 `r`, 46 `ɾ`), but local-window AUC
   dropped to 0.639 and 83.3% of spans were one frame; labels remain
@@ -97,8 +101,8 @@ handoff. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 - [next] Worker A: only after a usable positive control, compare an EOS/local
   preservation-conditioned timeline; do not repeat static residual or
   unregularized occupancy runs.
-- [active] Coordinator: evaluator calibration, hashes, matched denominators,
-  GPU ledger and consolidated blind material.
+- [active] Coordinator: generated-speech evaluator, hashes, matched
+  denominators, GPU ledger and consolidated blind material.
 
 Queue manifests: `queues/dgx1.json` and `queues/dgx2.json`. Entries are
 dependency-aware; a pending entry is not claimed as executed until its command,
