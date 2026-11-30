@@ -153,12 +153,14 @@ release-quality phonetic claim is justified.
   non-target-phone denominator was zero; this control is incomplete.
 - C03 tested within-utterance speaker normalization using nearby waveform
   windows. Ratio features improved speaker-disjoint AUC to `.565` and `.586`
-  with bootstrap 95% intervals `[.516,.616]` and `[.525,.642]`, while delta
-  features were below chance (`.458` and `.471`). The weak ratio signal is
-  exploratory and does not meet the independent generated-speech milestone.
+  with occurrence-level bootstrap 95% intervals `[.516,.616]` and
+  `[.525,.642]`; utterance-grouped intervals widen to `[.508,.613]` and
+  `[.530,.648]`. Delta features were below chance (`.458` and `.471`). The
+  weak ratio signal is exploratory and does not meet the independent
+  generated-speech milestone.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
-implementation `24a921c` in `scripts/relative_acoustic_evaluator.py`.
+implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
 
 These runs eliminate “use the current fixed-window evaluator as a promotion
 gate” and “nearby-window deltas automatically remove speaker variation.” The

@@ -112,7 +112,7 @@ root is `${UPB_RESEARCH_ROOT}`.
 |---|---|---|---|
 | C01 | `INCONCLUSIVE`: fixed-window evaluator weak under speaker-disjoint transfer; window sweep did not resolve it | `phonetic_evaluator.py`, windows `.12/.18/.24` | `artifacts/campaign_20261130/quantity_evaluator_window*.json` |
 | C02 | `INCONCLUSIVE`: local counterfactuals execute, but non-target-phone control is unavailable without full phone spans | `counterfactual_acoustic_pairs.py --rows-per-speaker 30` | `artifacts/campaign_20261130/quantity_counterfactual_pairs.json` |
-| C03 | `EXPLORATORY_INCONCLUSIVE`: within-utterance ratios modestly improve speaker-disjoint calibration; no generated-speech claim | `relative_acoustic_evaluator.py`, commit `24a921c` | `artifacts/campaign_20261130/relative_quantity_evaluator.json` |
+| C03 | `EXPLORATORY_INCONCLUSIVE`: within-utterance ratios modestly improve speaker-disjoint calibration; grouped uncertainty remains wide; no generated-speech claim | `relative_acoustic_evaluator.py`, commit `d645c29` | `artifacts/campaign_20261130/relative_quantity_evaluator.json` |
 
 Example commands:
 
