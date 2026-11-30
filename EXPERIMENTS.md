@@ -123,6 +123,7 @@ The portable replay root is `${UPB_RESEARCH_ROOT}`.
 | C07 | `EXPLORATORY_INCONCLUSIVE`: factorized quantity coding improves pooled held-out active-duration MSE for 4/5 base-vowel holdouts, but speaker-disjoint wins are only 4/10, 5/10 and 5/10 across the three features; no decoded claim | `compositional_acoustic_probe.py` on recovered full-phone metadata | `artifacts/campaign_20261130/compositional_acoustic_probe.json` |
 | C08 | `CONTROL_NEGATIVE`: duration-neutral resampling moves short duration toward natural long speech but drives periodicity/centroid out of natural distributions; not training supervision | `audit_synthetic_intervention_distribution.py` using C05 and full-phone metadata | `artifacts/campaign_20261130/synthetic_intervention_distribution_audit.json` |
 | C09 | `CONTROL_INCONCLUSIVE`: pitch-preserving Rubber Band edits keep non-duration shifts modest but do not produce a reliable local duration response | `rubberband_balanced_counterfactual.py` plus the distribution audit | `artifacts/campaign_20261130/quantity_counterfactual_pairs_rubberband.json`, `artifacts/campaign_20261130/rubberband_intervention_distribution_audit.json` |
+| C10 | `DECODED_NEGATIVE_DIAGNOSTIC`: independent oracle-timeline waveform audit finds no stable target-local acoustic change in the Phase 9 battery; neighboring changes are small/inconsistent | `audit_timeline_battery_waveform.py` on preserved `phase9_timeline_reg_battery` outputs | `artifacts/campaign_20261130/timeline_battery_waveform_audit.json` |
 
 Example commands:
 

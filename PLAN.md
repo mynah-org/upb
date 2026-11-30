@@ -170,6 +170,8 @@ phonetic claims require independent acoustic or blind/native evidence.
 - [x] Test a pitch-preserving duration-neutral intervention. C09 reduces
    non-duration artifacts but fails the local duration control; controlled
    supervision remains diagnostic only.
+- [x] Independently audit the preserved Phase 9 decoded battery. C10 finds no
+   stable target-local waveform change despite prior latent/trajectory effects.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.

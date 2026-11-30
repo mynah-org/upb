@@ -88,7 +88,7 @@ DGX evacuation trees where applicable.
 
 ## Immediate next actions
 
-1. Treat C01–C09 as evaluator diagnostics only: no promoted phonetic repair
+1. Treat C01–C10 as evaluator diagnostics only: no promoted phonetic repair
    followed. The fixed-window evaluator is weak under speaker-disjoint transfer;
    C03 ratios are exploratory, and C04 does not separate local from global
    waveform effects. C05 is a synthetic duration-neutral positive control,
@@ -96,7 +96,8 @@ DGX evacuation trees where applicable.
    timeline-placement confounds. C07 is a natural-speech representation probe
    with mixed speaker-disjoint transfer, not decoded compositionality. C08
    rejects the current resampling edit as training supervision, and C09 does
-   not rescue the route with pitch-preserving stretching.
+   not rescue the route with pitch-preserving stretching. C10 finds no stable
+   target-local waveform change in the preserved Phase 9 decoded battery.
 2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
 3. For scientific continuation, first improve/validate an independent

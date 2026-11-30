@@ -209,6 +209,14 @@ release-quality phonetic claim is justified.
   to `.157`), while long-target transformed active duration fell from median
   `.1475` to `.1075` s. This is a better-behaved waveform edit than C05, but
   it still fails as a validated quantity intervention or training signal.
+- C10 independently audited the preserved Phase 9 decoded battery: all 32
+  atomic/factorized matched conditions and all 96 WAVs were complete. At the
+  planned target centers, target active-duration deltas had median `0` for
+  both arms and both quantity cases; periodicity and spectral-centroid medians
+  were only small (within about `.01` and `12` Hz respectively). First-phone
+  context windows were exactly unchanged; third-context changes were small and
+  inconsistent. The battery therefore provides no independent local acoustic
+  realization signal despite prior latent/trajectory changes.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
