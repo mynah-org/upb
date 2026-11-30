@@ -76,7 +76,6 @@ def load_guided(args):
         n_steps=1,
         max_frames=375,
         voice_sec=5.0,
-        prompt_level="off",
     )
 
 

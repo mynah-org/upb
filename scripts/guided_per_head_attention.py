@@ -137,7 +137,6 @@ def main() -> None:
         n_steps=1,
         max_frames=375,
         voice_sec=5.0,
-        prompt_level="off",
     )
     tokenizer = tts.flow.conditioner.tokenizer
     layer_count = len(tts.flow.transformer.layers)
