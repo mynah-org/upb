@@ -1,6 +1,6 @@
 # Next
 
-1. C01–C19 evaluator gate completed on migrated Beja data plus recovered DoReCo
+1. C01–C20 evaluator gate completed on migrated Beja data plus recovered DoReCo
    phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
    were not separated even with 104 non-target pairs; C05 supplies only a
@@ -31,6 +31,8 @@
    C19 keeps factorized place+voicing coding viable in pooled held-out natural
    features, but speaker-disjoint transfer is mixed and decoded composition is
    untested.
+   C20 finds broad/nonlocal generated `/t/-/d/` counterfactual differences, so
+   the C17 center-window score shift is not a promotion signal.
 2. Use the recovered full-phone command and DoReCo provenance for future
    calibration; do not treat the 6,483 non-target spans as generated-speech
    evidence or as validated training supervision.

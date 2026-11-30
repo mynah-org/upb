@@ -295,6 +295,13 @@ release-quality phonetic claim is justified.
   `1.699/.051/.047`. Speaker-disjoint transfer was mixed, especially for
   log-energy, so this keeps factorization viable as a representation
   hypothesis but does not establish decoded or free-running composition.
+- C20 performed a timestamp-free matched counterfactual locality audit on the
+  32 generated `/t/-/d/` pairs using a 200-ms-banded DTW over normalized
+  log-RMS, spectral centroid and zero-crossing features. Only `.247` of total
+  pairwise distance fell in the best 120-ms window; the median difference peak
+  was `.365` s from the post-hoc CTC target center, and only `25%` of peaks
+  were within 120 ms. The generated `/d/-/t/` effect is therefore not shown to
+  be target-local, despite the C17 center-window score shift.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
