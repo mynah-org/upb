@@ -204,6 +204,7 @@ def main() -> None:
         dim = model.flow_lm.conditioner.embed.embedding_dim
         results = {"status": "COMPLETE", "train_rows": len(train), "dev_rows": len(dev),
                    "feature_names": FEATURES, "feature_dim": len(FEATURES), "atomic_vocab": len(atom_ids) + 2,
+                   "atomic_ids": atom_ids,
                    "arms": {}, "eos_protocol": "append one dummy latent with mask=False; positive EOS at first invalid position"}
         for arm in ("atomic", "factorized"):
             torch.manual_seed(20261130); random.seed(20261130)
