@@ -56,21 +56,26 @@ def load_audio(path: Path, convert_audio, sr: int, max_seconds: float, reject_lo
     return convert_audio(torch.from_numpy(x)[None], rate, sr, 1).clamp(-1, 1)[:, :int(max_seconds * sr)]
 
 
-def choose_prompt(row: dict, pool: list[dict]) -> tuple[dict, bool]:
-    same = [x for x in pool if x["speaker"] == row["speaker"] and x["filename"] != row["filename"]]
-    if same: return same[0], True
-    other = [x for x in pool if x["filename"] != row["filename"]]
-    if other: return other[0], False
-    return row, False
+def choose_prompt(row: dict, pool: list[dict], fallback_audio: Path | None) -> tuple[dict | None, str]:
+    same = [x for x in pool if x["speaker"] == row["speaker"] and x["filename"] != row["filename"]
+            and x["ipa"] != row["ipa"]]
+    if same: return same[0], "same_speaker_different_text"
+    if fallback_audio is not None:
+        return {"audio": str(fallback_audio), "filename": "external_prompt", "speaker": "external"}, "external_fallback"
+    return None, "dropped_no_nonleaking_prompt"
 
 
 def cache_rows(rows: list[dict], pool: list[dict], tokenizer, mimi, convert_audio, device, root: Path,
-               vocabulary: MixedVocabulary, seed: int, prompt_sec: float, max_seconds: float) -> tuple[list[dict], int, int]:
-    cached, dropped, same_speaker = [], 0, 0
+               vocabulary: MixedVocabulary, seed: int, prompt_sec: float, max_seconds: float,
+               fallback_audio: Path | None) -> tuple[list[dict], int, dict[str, int]]:
+    cached, dropped, prompt_modes = [], 0, {"same_speaker_different_text": 0, "external_fallback": 0, "dropped_no_nonleaking_prompt": 0}
     for index, row in enumerate(rows):
         try:
             target = load_audio(Path(row["audio"]), convert_audio, 24000, max_seconds, reject_long=True)
-            prompt_row, same = choose_prompt(row, pool)
+            prompt_row, prompt_mode = choose_prompt(row, pool, fallback_audio)
+            prompt_modes[prompt_mode] += 1
+            if prompt_row is None:
+                dropped += 1; continue
             prompt = load_audio(Path(prompt_row["audio"]), convert_audio, 24000, prompt_sec, reject_long=False)
         except (OSError, ValueError):
             dropped += 1; continue
@@ -83,9 +88,8 @@ def cache_rows(rows: list[dict], pool: list[dict], tokenizer, mimi, convert_audi
                        "lat": lat, "voice": voice, "teacher_tokens": torch.tensor(unigram_ids(row["ipa"], tokenizer), dtype=torch.long),
                        "student_tokens": torch.tensor(mixed, dtype=torch.long), "student_pieces": pieces,
                        "compact_words": compact_words, "segments": canonical_segments(row["ipa"]),
-                       "same_speaker_prompt": same})
-        same_speaker += int(same)
-    return cached, dropped, same_speaker
+                       "prompt_mode": prompt_mode})
+    return cached, dropped, prompt_modes
 
 
 def batch(items: list[dict], device: torch.device) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, list[torch.Tensor], list[torch.Tensor]]:
@@ -133,6 +137,8 @@ def main() -> None:
     ap.add_argument("--train-limit", type=int, default=212); ap.add_argument("--dev-limit", type=int, default=41)
     ap.add_argument("--steps", type=int, default=800); ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--compact-probability", type=float, default=0.5); ap.add_argument("--lower-layers", type=int, default=0)
+    ap.add_argument("--fallback-prompt", type=Path, default=None,
+                    help="explicit independent voice prompt when the manifest cannot provide a non-leaking same-speaker utterance")
     args = ap.parse_args(); args.out.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(args.pocket_root)); sys.path.insert(0, str(Path(__file__).parent))
     from pocket_tts.data.audio_utils import convert_audio
@@ -164,12 +170,13 @@ def main() -> None:
             for name, p in model.flow_lm.transformer.named_parameters():
                 if any(name.startswith(f"layers.{i}.") for i in range(args.lower_layers)): p.requires_grad_(True)
         params = [p for p in model.flow_lm.parameters() if p.requires_grad]
-        train, dropped_tr, same_tr = cache_rows(tr, pool, tokenizer, mimi, convert_audio, device, root, vocabulary, 20261201, 5.0, 30.0)
-        dev, dropped_dv, same_dv = cache_rows(dv, pool, tokenizer, mimi, convert_audio, device, root, vocabulary, 20261217, 5.0, 30.0)
+        train, dropped_tr, prompt_tr = cache_rows(tr, pool, tokenizer, mimi, convert_audio, device, root, vocabulary, 20261201, 5.0, 30.0, args.fallback_prompt)
+        dev, dropped_dv, prompt_dv = cache_rows(dv, pool, tokenizer, mimi, convert_audio, device, root, vocabulary, 20261217, 5.0, 30.0, args.fallback_prompt)
         if len(train) < args.batch_size or not dev: raise RuntimeError(f"insufficient rows train={len(train)} dev={len(dev)}")
         weights = (1.0, 0.1, 0.1); result = {"status": "COMPLETE", "representation": "mixed_unigram_canonical_segments",
                   "train_rows": len(train), "dev_rows": len(dev), "dropped_train": dropped_tr, "dropped_dev": dropped_dv,
-                  "same_speaker_prompts": {"train": same_tr, "dev": same_dv}, "batch_size": args.batch_size, "steps": args.steps,
+                  "prompt_modes": {"train": prompt_tr, "dev": prompt_dv}, "fallback_prompt": str(args.fallback_prompt) if args.fallback_prompt else None,
+                  "batch_size": args.batch_size, "steps": args.steps,
                   "compact_probability": args.compact_probability, "lower_layers": args.lower_layers,
                   "base_embedding_rows": base_size, "embedding_rows": new_embed.num_embeddings,
                   "vocabulary": vocabulary.symbols, "native_symbols": vocabulary.native,
