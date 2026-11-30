@@ -48,13 +48,26 @@ def attention_weights(query: torch.Tensor, key: torch.Tensor, mask: torch.Tensor
 
 
 def token_span(tokenizer, text: str, target: str) -> tuple[int, int, int]:
-    full = tokenizer.encode(text)
-    target_ids = tokenizer.encode(target)
-    matches = [i for i in range(len(full) - len(target_ids) + 1) if full[i : i + len(target_ids)] == target_ids]
-    if len(matches) != 1:
-        raise RuntimeError(f"target span is ambiguous: text={text!r} target={target!r} full={full} target_ids={target_ids}")
-    start = matches[0]
-    return len(full), start, start + len(target_ids)
+    # SentencePiece's standalone encoding includes a word-prefix token and can
+    # differ from the tokenization of the same substring in context.  Use the
+    # contextual character offsets instead; a token overlapping the target is
+    # the smallest defensible text-attention unit for a fused piece.
+    encoding = tokenizer.encode(text)
+    starts = [i for i in range(len(text)) if text.startswith(target, i)]
+    if len(starts) != 1:
+        raise RuntimeError(f"target character span is ambiguous: text={text!r} target={target!r}")
+    char_start = starts[0]
+    char_end = char_start + len(target)
+    token_indices = [
+        i for i, (left, right) in enumerate(encoding.offsets)
+        if right > char_start and left < char_end
+    ]
+    if not token_indices:
+        raise RuntimeError(
+            f"target has no contextual token span: text={text!r} target={target!r} "
+            f"tokens={encoding.tokens} offsets={encoding.offsets}"
+        )
+    return len(encoding.ids), min(token_indices), max(token_indices) + 1
 
 
 def summarize(events: list[dict], layers: int, text_len: int, target_start: int, target_end: int) -> tuple[dict, list[dict]]:
