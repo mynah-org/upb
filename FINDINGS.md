@@ -317,6 +317,14 @@ release-quality phonetic claim is justified.
   of difference in the best 120-ms window, only `15.6%` of peaks were near the
   post-hoc target center, and neighboring spectral scores shifted. This is
   strong property discrimination without verified local realization.
+- C23 captured the immutable Pocket flow hidden trajectory and EOS decisions
+  for the 64 C22 generations without changing the model. Across 32 matched
+  `/a/-/i/` pairs, the best normalized 10%-trajectory window contained only
+  `.134` of hidden distance, the middle half contained `.576`, and the median
+  divergence peak was at normalized frame `.645`. First-EOS medians were frame
+  13 for `/a/` and 12 for `/i/`. The internal conditioning signal is therefore
+  broad rather than a compact target-local state; this is architectural
+  diagnosis, not acoustic phonetic evidence.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

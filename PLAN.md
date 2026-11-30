@@ -7,7 +7,7 @@ The parent release repository is read-only in this environment and is not
 modified. Any execution mirror is configured locally; this directory is the
 authoritative source and registry.
 
-Status: active portable campaign; C01–C22 are recorded as evaluator,
+Status: active portable campaign; C01–C23 are recorded as evaluator,
 controlled-supervision and compositionality diagnostics. No promotion gate has
 passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 `d2acc81a...1f7d66`.
@@ -210,6 +210,9 @@ phonetic claims require independent acoustic or blind/native evidence.
 - [x] Test an independent vowel spectral-quality capability. C22 separates
   `/i/` from `/a/` strongly but fails the timestamp-free locality and neighbor
   preservation audit; treat it as property measurement only.
+- [x] Capture matched generated flow hidden trajectories and EOS decisions.
+  C23 finds broad hidden divergence rather than a compact target-local state;
+  use this to guide alignment design, not as phonetic evidence.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.
