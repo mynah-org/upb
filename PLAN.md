@@ -160,6 +160,9 @@ phonetic claims require independent acoustic or blind/native evidence.
    C07 keeps factorized quantity coding viable as a pooled hypothesis, but
    speaker-disjoint transfer is mixed and decoded/free-running compositionality
    remains unestablished.
+- [x] Compare controlled interventions with natural acoustic distributions. C08
+   rejects the current resampling edit as validated training supervision while
+   retaining it as an evaluator sensitivity control.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.

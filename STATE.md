@@ -88,13 +88,14 @@ DGX evacuation trees where applicable.
 
 ## Immediate next actions
 
-1. Treat C01–C07 as evaluator diagnostics only: no promoted phonetic repair
+1. Treat C01–C08 as evaluator diagnostics only: no promoted phonetic repair
    followed. The fixed-window evaluator is weak under speaker-disjoint transfer;
    C03 ratios are exploratory, and C04 does not separate local from global
    waveform effects. C05 is a synthetic duration-neutral positive control,
    not generated-speech evidence; C06 is a decoded mini-lab audit with
    timeline-placement confounds. C07 is a natural-speech representation probe
-   with mixed speaker-disjoint transfer, not decoded compositionality.
+   with mixed speaker-disjoint transfer, not decoded compositionality. C08
+   rejects the current resampling edit as training supervision.
 2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
 3. For scientific continuation, first improve/validate an independent

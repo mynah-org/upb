@@ -196,6 +196,12 @@ release-quality phonetic claim is justified.
   factorized acquisition viable as a representation hypothesis, while
   providing no robust speaker-independent, decoded, or free-running
   compositional evidence.
+- C08 compared C05 edits with natural short/long distributions. For short
+  targets, duration proximity to natural long vowels improved (KS `.161` to
+  `.076`), but periodicity diverged (`.165` to `.483`) and spectral centroid
+  diverged (`.174` to `.633`). Long targets were pushed farther from the
+  natural long distribution. The resampling intervention is therefore useful
+  for evaluator sensitivity, but is not validated controlled supervision.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
@@ -206,7 +212,8 @@ ratio result keeps speaker-normalized acoustic contrasts viable, and C05
 provides a duration-neutral synthetic locality control. A generated-speech
 localizer, natural/codec calibration, and a matched decoded control without
 timeline-position changes are still required. C07 does not remove those
-requirements.
+requirements, and C08 rules out treating the current waveform edit as natural
+training data.
 
 ## What is established versus open
 
