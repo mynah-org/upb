@@ -216,7 +216,7 @@ def main() -> None:
         "interpretation": "Per-head attention is an alignment candidate only; causal authority requires held-out boundaries and intervention.",
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2, default=str) + "\n")
     print(json.dumps({"status": result["status"], "records": len(records), "layers": layer_count, "heads": expected_heads}, indent=2))
 
 

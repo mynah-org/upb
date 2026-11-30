@@ -24,7 +24,7 @@ import torch
 
 
 MODEL_SHA = "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e"
-TOKENIZER_SHA = "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66"
+TOKENIZER_SHA = "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66f"
 
 CASES = [
     {"id": "es_trill", "text": "aˈra", "kind": "carrier", "contrast": "es_trill_tap"},
