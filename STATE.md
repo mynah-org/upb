@@ -295,3 +295,21 @@ GPU-hour envelope remains active through the persistent queues.
 - Both persistent workers and GPU child processes were verified before launch.
   No ad-hoc GPU process was started and immutable release assets are untouched.
   Decoder diagnostics and interface learning are intentionally concurrent.
+
+### Execution update — canonical interface and live workers
+
+- B28 is preserved as an implementation failure: the first canonical-segment
+  trainer allocated a reserved-ID gap and failed before an optimizer update.
+- B30 corrected that allocation and completed the actual simultaneous-segment
+  training on DGX2 (48 train / 16 dev, 500 steps). Atomic, factorized and
+  factorized-plus-lower-two-layer arms ran with serialized vocabularies and
+  positive EOS supervision. The factorized arm reduced dev loss from
+  `0.4491` to `0.4365`; this remains teacher-forced evidence only.
+- The prior B24/B26 residual adapter is retained as a tokenizer-span smoke
+  test, not evidence for segment-interface learning. The shared interface
+  contract now tests ASCII `g`/IPA `ɡ`, NFC normalization, simultaneous
+  modifiers, tone identity and boundary feature isolation.
+- A25 generated its relabeling audio but failed only at JSON serialization;
+  A26 is the dependency-aware retry with the serialization fix. DGX1 is
+  running A26 while DGX2 runs B31 free-running evaluation of B30. Both jobs
+  were checked through the persistent workers before continuation.

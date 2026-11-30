@@ -156,3 +156,12 @@ interface. Attention-head discovery, negative CFG and a universal evaluator are
 not prerequisites for this learning arm. After B20, load each residual through
 the historical guided and generic paths and evaluate free-running realization,
 neighbor preservation, held-out voices/contexts and serving overhead.
+
+Current execution supersedes those queue labels: B30 is the corrected true
+canonical-segment training run, and B31 is its free-running evaluation. A25's
+serialization-only failure is preserved and A26 is the active retry. The next
+implementation gate is B31 plus independent preservation/recognition checks;
+teacher-forced loss or duration changes cannot promote the interface. If B31
+is usable, the next training run must use the new contract tests and
+independent prompt-row selection, then compare mixed segmentation, selective
+lower-layer adaptation and held-out feature combinations.

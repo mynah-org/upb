@@ -399,3 +399,11 @@ backbone, compares zero-initialized atomic and factorized residual interfaces,
 and uses a masked terminal frame for positive EOS supervision. Teacher-forced
 loss is only a learning diagnostic; follow-up free-running, preservation,
 held-out and cross-language tests remain mandatory.
+
+The implementation correction is now explicit: B24/B26 used existing tokenizer
+spans and remain smoke diagnostics. B30 is the first actual simultaneous
+canonical-segment interface. Its contract fixes ASCII/IPA `g`, NFC, tone
+identity and boundary leakage, serializes the learned vocabularies, and uses a
+different prompt row whenever the corpus permits. B28's pre-update ID failure
+and A25's post-generation serialization failure remain infrastructure records,
+not scientific negatives.

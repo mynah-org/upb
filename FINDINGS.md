@@ -581,3 +581,12 @@ negative-CFG or Best-of-N only if the corrected regime is sufficiently stable.
   decouple interface learning from unresolved decoder/evaluator questions.
   B20 uses matched inputs and corrected terminal supervision; it remains
   teacher-forced until free-running acoustic and preservation tests are run.
+
+The next execution corrected the B20 interpretation. B24/B26 did not migrate
+the interface: they added residual rows over original tokenizer offsets. B30
+bundles simultaneous phonetic segments and trains matched atomic/factorized
+tables (plus a selective lower-layer arm), with exact serialized vocabularies
+and contract tests. Its factorized dev loss improvement is a valid optimization
+diagnostic, but no phonetic or deployment claim follows until B31 and held-out
+acoustic/preservation checks. B28 and A25 are preserved as implementation
+failures; B30 and A26 are their corrected continuations.
