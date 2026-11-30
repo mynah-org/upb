@@ -144,7 +144,7 @@ def main() -> None:
               "guided": {"cfg": 1.0, "temperature": 0.3, "eos_threshold": -4.0, "eos_countdown": 1},
               "rows": len(rows), "voices": [x[0] for x in voices], "records": records,
               "interpretation": "Paired free-running held-out audio artifact; independent realization, preservation and listening audits remain required."}
-    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2, default=str) + "\n")
     print(json.dumps({"status": result["status"], "records": len(records), "rows": len(rows)}, indent=2))
 
 
