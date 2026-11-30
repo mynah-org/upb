@@ -1,0 +1,1820 @@
+{
+  "status": "TOKEN_ABLATION_DIAGNOSTIC",
+  "experiment": "generated_token_ablation",
+  "hypothesis": "If generated internal state is text-target aligned, ablating the target token should produce more temporally concentrated trajectory change than ablating either repeated context token.",
+  "interpretation_contract": "This compares internal causal influence only; it is not evidence of local decoded acoustic realization or compositional phonetic learning.",
+  "model": {
+    "config_filename": "model.yaml",
+    "model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e"
+  },
+  "runtime": {
+    "python": "3.10.0",
+    "torch": "2.7.1"
+  },
+  "conditions": {
+    "contexts": [
+      "t",
+      "b"
+    ],
+    "targets": [
+      "a",
+      "i"
+    ],
+    "seeds": [
+      11,
+      29
+    ],
+    "max_tokens": 40,
+    "frames_after_eos": 3
+  },
+  "records": [
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "a",
+      "seed": 11,
+      "text": "t a t",
+      "tokens": [
+        399,
+        264,
+        399
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 16,
+        "target": 13,
+        "left_context": 19,
+        "right_context": 17
+      },
+      "eos_frames": {
+        "baseline": [
+          12,
+          13
+        ],
+        "target": [
+          9,
+          10
+        ],
+        "left_context": [
+          15,
+          16
+        ],
+        "right_context": [
+          13,
+          14
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 3552.678119485374,
+            "mean": 27.755297808479476,
+            "max_10pct_fraction": 0.14671059284350732,
+            "max_window_start_fraction": 0.3828125,
+            "peak_fraction": 0.59375,
+            "prefix_quarter_fraction": 0.1164671261157146,
+            "middle_half_fraction": 0.6777211246523311,
+            "suffix_quarter_fraction": 0.20581174923195394
+          },
+          "latent": {
+            "total": 560.2923498718006,
+            "mean": 4.3772839833734345,
+            "max_10pct_fraction": 0.2397289264539928,
+            "max_window_start_fraction": 0.3671875,
+            "peak_fraction": 0.4140625,
+            "prefix_quarter_fraction": 0.0359700782892875,
+            "middle_half_fraction": 0.8629900283731758,
+            "suffix_quarter_fraction": 0.10103989333753453
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 3686.132215329726,
+            "mean": 28.797907932263477,
+            "max_10pct_fraction": 0.15297626849218912,
+            "max_window_start_fraction": 0.65625,
+            "peak_fraction": 0.71875,
+            "prefix_quarter_fraction": 0.11308169143976002,
+            "middle_half_fraction": 0.6660051892659049,
+            "suffix_quarter_fraction": 0.2209131192943349
+          },
+          "latent": {
+            "total": 620.8817877792752,
+            "mean": 4.85063896702558,
+            "max_10pct_fraction": 0.1971072666561668,
+            "max_window_start_fraction": 0.5859375,
+            "peak_fraction": 0.6640625,
+            "prefix_quarter_fraction": 0.03965224247185117,
+            "middle_half_fraction": 0.8298048150690291,
+            "suffix_quarter_fraction": 0.13054294245911793
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 3387.519165574855,
+            "mean": 26.464993481053547,
+            "max_10pct_fraction": 0.1763416086732097,
+            "max_window_start_fraction": 0.6640625,
+            "peak_fraction": 0.7265625,
+            "prefix_quarter_fraction": 0.053448649518585446,
+            "middle_half_fraction": 0.614094313762239,
+            "suffix_quarter_fraction": 0.3324570367191754
+          },
+          "latent": {
+            "total": 609.3518676318563,
+            "mean": 4.760561465873869,
+            "max_10pct_fraction": 0.20900930082834118,
+            "max_window_start_fraction": 0.59375,
+            "peak_fraction": 0.6640625,
+            "prefix_quarter_fraction": 0.012286605057259113,
+            "middle_half_fraction": 0.7462222418807435,
+            "suffix_quarter_fraction": 0.24149115306199578
+          }
+        }
+      }
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "a",
+      "seed": 29,
+      "text": "t a t",
+      "tokens": [
+        399,
+        264,
+        399
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 14,
+        "target": 15,
+        "left_context": 28,
+        "right_context": 19
+      },
+      "eos_frames": {
+        "baseline": [
+          10,
+          11
+        ],
+        "target": [
+          11,
+          12
+        ],
+        "left_context": [
+          24,
+          25
+        ],
+        "right_context": [
+          15,
+          16,
+          17,
+          18
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 3100.2613035765403,
+            "mean": 24.220791434191714,
+            "max_10pct_fraction": 0.14684356789722272,
+            "max_window_start_fraction": 0.3359375,
+            "peak_fraction": 0.3515625,
+            "prefix_quarter_fraction": 0.093934046817862,
+            "middle_half_fraction": 0.6779228200146997,
+            "suffix_quarter_fraction": 0.22814313316743795
+          },
+          "latent": {
+            "total": 491.29066056850445,
+            "mean": 3.838208285691433,
+            "max_10pct_fraction": 0.18729431534947438,
+            "max_window_start_fraction": 0.296875,
+            "peak_fraction": 0.3515625,
+            "prefix_quarter_fraction": 0.033022322970164414,
+            "middle_half_fraction": 0.8051107384202439,
+            "suffix_quarter_fraction": 0.16186693860958956
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 5229.704515674367,
+            "mean": 40.857066528705985,
+            "max_10pct_fraction": 0.11503476267446075,
+            "max_window_start_fraction": 0.5390625,
+            "peak_fraction": 0.7734375,
+            "prefix_quarter_fraction": 0.21222417293354964,
+            "middle_half_fraction": 0.5776039079431942,
+            "suffix_quarter_fraction": 0.21017191912325586
+          },
+          "latent": {
+            "total": 945.4458406775742,
+            "mean": 7.3862956302935405,
+            "max_10pct_fraction": 0.13228478987031644,
+            "max_window_start_fraction": 0.7578125,
+            "peak_fraction": 0.7734375,
+            "prefix_quarter_fraction": 0.1663113788629052,
+            "middle_half_fraction": 0.6306316885749009,
+            "suffix_quarter_fraction": 0.2030569325621929
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 4586.152917096885,
+            "mean": 35.82931966481941,
+            "max_10pct_fraction": 0.13631759689026743,
+            "max_window_start_fraction": 0.90625,
+            "peak_fraction": 0.9921875,
+            "prefix_quarter_fraction": 0.11071107002339113,
+            "middle_half_fraction": 0.5529963577293756,
+            "suffix_quarter_fraction": 0.336292572247233
+          },
+          "latent": {
+            "total": 864.8179981798868,
+            "mean": 6.7563906107803575,
+            "max_10pct_fraction": 0.14051064167035424,
+            "max_window_start_fraction": 0.546875,
+            "peak_fraction": 0.609375,
+            "prefix_quarter_fraction": 0.036592424380443404,
+            "middle_half_fraction": 0.613822336769587,
+            "suffix_quarter_fraction": 0.3495852388499686
+          }
+        }
+      }
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "i",
+      "seed": 11,
+      "text": "t i t",
+      "tokens": [
+        399,
+        276,
+        399
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 16,
+        "target": 13,
+        "left_context": 14,
+        "right_context": 38
+      },
+      "eos_frames": {
+        "baseline": [
+          12,
+          13
+        ],
+        "target": [
+          9,
+          10
+        ],
+        "left_context": [
+          10
+        ],
+        "right_context": []
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 3806.1380237313683,
+            "mean": 29.735453310401308,
+            "max_10pct_fraction": 0.14665398736129426,
+            "max_window_start_fraction": 0.65625,
+            "peak_fraction": 0.6640625,
+            "prefix_quarter_fraction": 0.10699998982843054,
+            "middle_half_fraction": 0.6543011181472259,
+            "suffix_quarter_fraction": 0.2386988920243434
+          },
+          "latent": {
+            "total": 640.1894850097207,
+            "mean": 5.001480351638435,
+            "max_10pct_fraction": 0.2017491255217989,
+            "max_window_start_fraction": 0.578125,
+            "peak_fraction": 0.4140625,
+            "prefix_quarter_fraction": 0.034968282894861064,
+            "middle_half_fraction": 0.8160801425960061,
+            "suffix_quarter_fraction": 0.14895157450913105
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 3605.131635494182,
+            "mean": 28.16509090229829,
+            "max_10pct_fraction": 0.14658713973086224,
+            "max_window_start_fraction": 0.7109375,
+            "peak_fraction": 0.4609375,
+            "prefix_quarter_fraction": 0.09269833576746246,
+            "middle_half_fraction": 0.5723886969743085,
+            "suffix_quarter_fraction": 0.33491296725822883
+          },
+          "latent": {
+            "total": 612.7173312743661,
+            "mean": 4.786854150580977,
+            "max_10pct_fraction": 0.20230177258478402,
+            "max_window_start_fraction": 0.6796875,
+            "peak_fraction": 0.7265625,
+            "prefix_quarter_fraction": 0.030452256877074504,
+            "middle_half_fraction": 0.6232103665911164,
+            "suffix_quarter_fraction": 0.3463373765318075
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 5905.398203244823,
+            "mean": 46.13592346285017,
+            "max_10pct_fraction": 0.11026258171705344,
+            "max_window_start_fraction": 0.1875,
+            "peak_fraction": 0.265625,
+            "prefix_quarter_fraction": 0.21543731497561672,
+            "middle_half_fraction": 0.5246999225187123,
+            "suffix_quarter_fraction": 0.2598627625056709
+          },
+          "latent": {
+            "total": 1043.0916566907654,
+            "mean": 8.149153567896597,
+            "max_10pct_fraction": 0.1399697801739641,
+            "max_window_start_fraction": 0.1640625,
+            "peak_fraction": 0.2109375,
+            "prefix_quarter_fraction": 0.18984536342366662,
+            "middle_half_fraction": 0.5792500506714717,
+            "suffix_quarter_fraction": 0.23090458590486063
+          }
+        }
+      }
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "i",
+      "seed": 29,
+      "text": "t i t",
+      "tokens": [
+        399,
+        276,
+        399
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 29,
+        "target": 15,
+        "left_context": 33,
+        "right_context": 16
+      },
+      "eos_frames": {
+        "baseline": [
+          25,
+          26,
+          28
+        ],
+        "target": [
+          11,
+          12
+        ],
+        "left_context": [
+          29,
+          30,
+          31,
+          32
+        ],
+        "right_context": [
+          12,
+          13
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 5325.58246679359,
+            "mean": 41.60611302182492,
+            "max_10pct_fraction": 0.112712341441374,
+            "max_window_start_fraction": 0.84375,
+            "peak_fraction": 0.7109375,
+            "prefix_quarter_fraction": 0.18627901510019446,
+            "middle_half_fraction": 0.5235696134617328,
+            "suffix_quarter_fraction": 0.2901513714380725
+          },
+          "latent": {
+            "total": 952.1601902273354,
+            "mean": 7.43875148615105,
+            "max_10pct_fraction": 0.1357218143472748,
+            "max_window_start_fraction": 0.90625,
+            "peak_fraction": 0.7109375,
+            "prefix_quarter_fraction": 0.0918751180214828,
+            "middle_half_fraction": 0.5658739966548854,
+            "suffix_quarter_fraction": 0.3422508853236308
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 4825.852297557863,
+            "mean": 37.701971074670794,
+            "max_10pct_fraction": 0.121152150577867,
+            "max_window_start_fraction": 0.234375,
+            "peak_fraction": 0.9921875,
+            "prefix_quarter_fraction": 0.16634216505977234,
+            "middle_half_fraction": 0.5714467750552847,
+            "suffix_quarter_fraction": 0.2622110598849428
+          },
+          "latent": {
+            "total": 832.606549402029,
+            "mean": 6.504738667203344,
+            "max_10pct_fraction": 0.147188477945326,
+            "max_window_start_fraction": 0.3125,
+            "peak_fraction": 0.9921875,
+            "prefix_quarter_fraction": 0.14994355341627308,
+            "middle_half_fraction": 0.5535912773751216,
+            "suffix_quarter_fraction": 0.2964651692086042
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 5110.840225229157,
+            "mean": 39.92843925960278,
+            "max_10pct_fraction": 0.11637278952593386,
+            "max_window_start_fraction": 0.3828125,
+            "peak_fraction": 0.9921875,
+            "prefix_quarter_fraction": 0.18937904705090708,
+            "middle_half_fraction": 0.5160339080234997,
+            "suffix_quarter_fraction": 0.29458704492559307
+          },
+          "latent": {
+            "total": 858.838887112941,
+            "mean": 6.709678805569844,
+            "max_10pct_fraction": 0.14824637687274614,
+            "max_window_start_fraction": 0.7734375,
+            "peak_fraction": 0.9921875,
+            "prefix_quarter_fraction": 0.09054118001482266,
+            "middle_half_fraction": 0.5306419803417182,
+            "suffix_quarter_fraction": 0.3788168396434579
+          }
+        }
+      }
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "a",
+      "seed": 11,
+      "text": "b a b",
+      "tokens": [
+        408,
+        264,
+        408
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 17,
+        "target": 17,
+        "left_context": 19,
+        "right_context": 14
+      },
+      "eos_frames": {
+        "baseline": [
+          13,
+          14
+        ],
+        "target": [
+          13
+        ],
+        "left_context": [
+          15,
+          16
+        ],
+        "right_context": [
+          10,
+          13
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 3196.8833919867548,
+            "mean": 24.975651499896514,
+            "max_10pct_fraction": 0.1558948190757882,
+            "max_window_start_fraction": 0.6640625,
+            "peak_fraction": 0.6796875,
+            "prefix_quarter_fraction": 0.08348164924051636,
+            "middle_half_fraction": 0.6767536012805345,
+            "suffix_quarter_fraction": 0.23976474947894877
+          },
+          "latent": {
+            "total": 535.7220155857402,
+            "mean": 4.1853282467635875,
+            "max_10pct_fraction": 0.21111146973655773,
+            "max_window_start_fraction": 0.609375,
+            "peak_fraction": 0.375,
+            "prefix_quarter_fraction": 0.00742943584427276,
+            "middle_half_fraction": 0.8586753525630401,
+            "suffix_quarter_fraction": 0.13389521159268514
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 3361.742510364961,
+            "mean": 26.263613362226252,
+            "max_10pct_fraction": 0.15097793558494077,
+            "max_window_start_fraction": 0.6875,
+            "peak_fraction": 0.4375,
+            "prefix_quarter_fraction": 0.10760715389636412,
+            "middle_half_fraction": 0.6349396606717419,
+            "suffix_quarter_fraction": 0.25745318543189366
+          },
+          "latent": {
+            "total": 541.1777939856628,
+            "mean": 4.2279515155129825,
+            "max_10pct_fraction": 0.18593804083053952,
+            "max_window_start_fraction": 0.671875,
+            "peak_fraction": 0.5,
+            "prefix_quarter_fraction": 0.03764278936251928,
+            "middle_half_fraction": 0.7757698646840957,
+            "suffix_quarter_fraction": 0.18658734595338317
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 4368.763146620784,
+            "mean": 34.13096208297487,
+            "max_10pct_fraction": 0.1417724386928265,
+            "max_window_start_fraction": 0.90625,
+            "peak_fraction": 0.9921875,
+            "prefix_quarter_fraction": 0.08364281858532523,
+            "middle_half_fraction": 0.5496947120615446,
+            "suffix_quarter_fraction": 0.36666246935313007
+          },
+          "latent": {
+            "total": 823.2193549792127,
+            "mean": 6.431401210775091,
+            "max_10pct_fraction": 0.1467071682309227,
+            "max_window_start_fraction": 0.90625,
+            "peak_fraction": 0.9921875,
+            "prefix_quarter_fraction": 0.024232973837164277,
+            "middle_half_fraction": 0.5920842057143736,
+            "suffix_quarter_fraction": 0.3836828204484611
+          }
+        }
+      }
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "a",
+      "seed": 29,
+      "text": "b a b",
+      "tokens": [
+        408,
+        264,
+        408
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 16,
+        "target": 38,
+        "left_context": 27,
+        "right_context": 17
+      },
+      "eos_frames": {
+        "baseline": [
+          12,
+          13,
+          14
+        ],
+        "target": [
+          34,
+          35
+        ],
+        "left_context": [
+          23,
+          24,
+          25,
+          26
+        ],
+        "right_context": [
+          13,
+          15,
+          16
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 5260.356828146308,
+            "mean": 41.09653771989302,
+            "max_10pct_fraction": 0.11416961467985369,
+            "max_window_start_fraction": 0.6484375,
+            "peak_fraction": 0.7265625,
+            "prefix_quarter_fraction": 0.2262897523749416,
+            "middle_half_fraction": 0.5440617218707375,
+            "suffix_quarter_fraction": 0.22964852575432082
+          },
+          "latent": {
+            "total": 879.944959328449,
+            "mean": 6.8745699947535,
+            "max_10pct_fraction": 0.13902416992976002,
+            "max_window_start_fraction": 0.640625,
+            "peak_fraction": 0.8046875,
+            "prefix_quarter_fraction": 0.10673894695337222,
+            "middle_half_fraction": 0.6606951531563482,
+            "suffix_quarter_fraction": 0.23256589989027832
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 5366.4166696083785,
+            "mean": 41.92513023131545,
+            "max_10pct_fraction": 0.10907777102725719,
+            "max_window_start_fraction": 0.90625,
+            "peak_fraction": 0.953125,
+            "prefix_quarter_fraction": 0.17685089625358172,
+            "middle_half_fraction": 0.5435086421114015,
+            "suffix_quarter_fraction": 0.2796404616350166
+          },
+          "latent": {
+            "total": 1010.9261583371589,
+            "mean": 7.897860612009046,
+            "max_10pct_fraction": 0.12348573148651609,
+            "max_window_start_fraction": 0.34375,
+            "peak_fraction": 0.3828125,
+            "prefix_quarter_fraction": 0.13167573557078666,
+            "middle_half_fraction": 0.590011196579991,
+            "suffix_quarter_fraction": 0.2783130678492213
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 4149.794757536523,
+            "mean": 32.42027154325408,
+            "max_10pct_fraction": 0.13738922256578068,
+            "max_window_start_fraction": 0.7890625,
+            "peak_fraction": 0.8671875,
+            "prefix_quarter_fraction": 0.052706181437952145,
+            "middle_half_fraction": 0.6185763081209791,
+            "suffix_quarter_fraction": 0.32871751044106856
+          },
+          "latent": {
+            "total": 815.7719203527164,
+            "mean": 6.373218127755589,
+            "max_10pct_fraction": 0.15031834617626028,
+            "max_window_start_fraction": 0.3828125,
+            "peak_fraction": 0.7421875,
+            "prefix_quarter_fraction": 0.025752764348852968,
+            "middle_half_fraction": 0.69462443204014,
+            "suffix_quarter_fraction": 0.2796228036110059
+          }
+        }
+      }
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "i",
+      "seed": 11,
+      "text": "b i b",
+      "tokens": [
+        408,
+        276,
+        408
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 16,
+        "target": 17,
+        "left_context": 14,
+        "right_context": 22
+      },
+      "eos_frames": {
+        "baseline": [
+          12,
+          13,
+          15
+        ],
+        "target": [
+          13
+        ],
+        "left_context": [
+          10,
+          11,
+          13
+        ],
+        "right_context": [
+          18
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 3916.117230428061,
+            "mean": 30.594665862719218,
+            "max_10pct_fraction": 0.1569355413606362,
+            "max_window_start_fraction": 0.7890625,
+            "peak_fraction": 0.859375,
+            "prefix_quarter_fraction": 0.06457157592488644,
+            "middle_half_fraction": 0.5396024405060502,
+            "suffix_quarter_fraction": 0.3958259835690632
+          },
+          "latent": {
+            "total": 716.3774588253467,
+            "mean": 5.596698897073013,
+            "max_10pct_fraction": 0.16617954595262688,
+            "max_window_start_fraction": 0.4921875,
+            "peak_fraction": 0.859375,
+            "prefix_quarter_fraction": 0.010429176998187087,
+            "middle_half_fraction": 0.5926747073362378,
+            "suffix_quarter_fraction": 0.3968961156655736
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 3236.5172564903114,
+            "mean": 25.28529106633055,
+            "max_10pct_fraction": 0.1581524083055456,
+            "max_window_start_fraction": 0.7890625,
+            "peak_fraction": 0.859375,
+            "prefix_quarter_fraction": 0.09493323605034858,
+            "middle_half_fraction": 0.5215469641417843,
+            "suffix_quarter_fraction": 0.3835197998078668
+          },
+          "latent": {
+            "total": 559.9683197387851,
+            "mean": 4.374752497959251,
+            "max_10pct_fraction": 0.2003962798953618,
+            "max_window_start_fraction": 0.7734375,
+            "peak_fraction": 0.609375,
+            "prefix_quarter_fraction": 0.026911174127222395,
+            "middle_half_fraction": 0.5497848180272408,
+            "suffix_quarter_fraction": 0.423304007845535
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 4644.416118623303,
+            "mean": 36.28450092674455,
+            "max_10pct_fraction": 0.13141621657464073,
+            "max_window_start_fraction": 0.7890625,
+            "peak_fraction": 0.8515625,
+            "prefix_quarter_fraction": 0.11203439886550223,
+            "middle_half_fraction": 0.5559303693732209,
+            "suffix_quarter_fraction": 0.3320352317612767
+          },
+          "latent": {
+            "total": 848.3001168489004,
+            "mean": 6.6273446628820265,
+            "max_10pct_fraction": 0.1456884609129628,
+            "max_window_start_fraction": 0.328125,
+            "peak_fraction": 0.3828125,
+            "prefix_quarter_fraction": 0.04460913983153062,
+            "middle_half_fraction": 0.6230272724144647,
+            "suffix_quarter_fraction": 0.33236358775400354
+          }
+        }
+      }
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "i",
+      "seed": 29,
+      "text": "b i b",
+      "tokens": [
+        408,
+        276,
+        408
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 38,
+        "target": 38,
+        "left_context": 17,
+        "right_context": 16
+      },
+      "eos_frames": {
+        "baseline": [],
+        "target": [
+          34,
+          35
+        ],
+        "left_context": [
+          13,
+          14
+        ],
+        "right_context": [
+          12,
+          13
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 4223.600266166635,
+            "mean": 32.99687707942683,
+            "max_10pct_fraction": 0.14607021083334867,
+            "max_window_start_fraction": 0.7734375,
+            "peak_fraction": 0.8046875,
+            "prefix_quarter_fraction": 0.18353728792581933,
+            "middle_half_fraction": 0.46803899306778524,
+            "suffix_quarter_fraction": 0.34842371900639535
+          },
+          "latent": {
+            "total": 612.0797702947414,
+            "mean": 4.781873205427659,
+            "max_10pct_fraction": 0.26024464862154006,
+            "max_window_start_fraction": 0.75,
+            "peak_fraction": 0.265625,
+            "prefix_quarter_fraction": 0.13592947967645339,
+            "middle_half_fraction": 0.42515285460812147,
+            "suffix_quarter_fraction": 0.4389176657154235
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 5336.121743719433,
+            "mean": 41.68845112280806,
+            "max_10pct_fraction": 0.11724379008659695,
+            "max_window_start_fraction": 0.71875,
+            "peak_fraction": 0.75,
+            "prefix_quarter_fraction": 0.1865520991133398,
+            "middle_half_fraction": 0.562140571563867,
+            "suffix_quarter_fraction": 0.251307329322793
+          },
+          "latent": {
+            "total": 889.7441610786449,
+            "mean": 6.951126258426905,
+            "max_10pct_fraction": 0.16670126367112356,
+            "max_window_start_fraction": 0.7265625,
+            "peak_fraction": 0.78125,
+            "prefix_quarter_fraction": 0.10252178410961732,
+            "middle_half_fraction": 0.6593619358699019,
+            "suffix_quarter_fraction": 0.23811628002047955
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 5085.876589072456,
+            "mean": 39.73341085212856,
+            "max_10pct_fraction": 0.12448813635203175,
+            "max_window_start_fraction": 0.640625,
+            "peak_fraction": 0.6640625,
+            "prefix_quarter_fraction": 0.2229758960108509,
+            "middle_half_fraction": 0.5347878098529364,
+            "suffix_quarter_fraction": 0.24223629413621275
+          },
+          "latent": {
+            "total": 815.0136056154398,
+            "mean": 6.367293793870616,
+            "max_10pct_fraction": 0.18723083412191036,
+            "max_window_start_fraction": 0.640625,
+            "peak_fraction": 0.6640625,
+            "prefix_quarter_fraction": 0.1338770214063604,
+            "middle_half_fraction": 0.64282726831063,
+            "suffix_quarter_fraction": 0.2232957102830085
+          }
+        }
+      }
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "a",
+      "seed": 11,
+      "text": "t a t",
+      "tokens": [
+        399,
+        264,
+        399
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 14,
+        "target": 16,
+        "left_context": 13,
+        "right_context": 16
+      },
+      "eos_frames": {
+        "baseline": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "target": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "left_context": [
+          9
+        ],
+        "right_context": [
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 4561.644242839535,
+            "mean": 35.63784564718386,
+            "max_10pct_fraction": 0.11917992778844343,
+            "max_window_start_fraction": 0.65625,
+            "peak_fraction": 0.53125,
+            "prefix_quarter_fraction": 0.19273389578876468,
+            "middle_half_fraction": 0.5752950489252517,
+            "suffix_quarter_fraction": 0.23197105528598344
+          },
+          "latent": {
+            "total": 732.9469148454513,
+            "mean": 5.72614777223008,
+            "max_10pct_fraction": 0.1476691196629958,
+            "max_window_start_fraction": 0.53125,
+            "peak_fraction": 0.4609375,
+            "prefix_quarter_fraction": 0.12913571361060536,
+            "middle_half_fraction": 0.7009618658792449,
+            "suffix_quarter_fraction": 0.16990242051014853
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 4445.150368736529,
+            "mean": 34.72773725575413,
+            "max_10pct_fraction": 0.1273821735623285,
+            "max_window_start_fraction": 0.6796875,
+            "peak_fraction": 0.75,
+            "prefix_quarter_fraction": 0.13206644782526106,
+            "middle_half_fraction": 0.6126350125297996,
+            "suffix_quarter_fraction": 0.2552985396449391
+          },
+          "latent": {
+            "total": 758.3279573619133,
+            "mean": 5.924437166889939,
+            "max_10pct_fraction": 0.17645294176868695,
+            "max_window_start_fraction": 0.578125,
+            "peak_fraction": 0.609375,
+            "prefix_quarter_fraction": 0.07146646050216993,
+            "middle_half_fraction": 0.7684045093467947,
+            "suffix_quarter_fraction": 0.16012903015103397
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 4279.128519270055,
+            "mean": 33.4306915567973,
+            "max_10pct_fraction": 0.13245768632493368,
+            "max_window_start_fraction": 0.375,
+            "peak_fraction": 0.3828125,
+            "prefix_quarter_fraction": 0.12756715753396208,
+            "middle_half_fraction": 0.634874474520304,
+            "suffix_quarter_fraction": 0.2375583679457337
+          },
+          "latent": {
+            "total": 763.4922003921073,
+            "mean": 5.96478281556333,
+            "max_10pct_fraction": 0.17321615182942493,
+            "max_window_start_fraction": 0.5546875,
+            "peak_fraction": 0.59375,
+            "prefix_quarter_fraction": 0.07510333317272971,
+            "middle_half_fraction": 0.7173563346563588,
+            "suffix_quarter_fraction": 0.20754033217091025
+          }
+        }
+      }
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "a",
+      "seed": 29,
+      "text": "t a t",
+      "tokens": [
+        399,
+        264,
+        399
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 13,
+        "target": 13,
+        "left_context": 16,
+        "right_context": 11
+      },
+      "eos_frames": {
+        "baseline": [
+          9,
+          10
+        ],
+        "target": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "left_context": [
+          12,
+          14,
+          15
+        ],
+        "right_context": [
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 3675.9542974384135,
+            "mean": 28.7183929487376,
+            "max_10pct_fraction": 0.14835281956262533,
+            "max_window_start_fraction": 0.4140625,
+            "peak_fraction": 0.578125,
+            "prefix_quarter_fraction": 0.15900211226433655,
+            "middle_half_fraction": 0.6621889029922857,
+            "suffix_quarter_fraction": 0.17880898474337745
+          },
+          "latent": {
+            "total": 520.0073488650778,
+            "mean": 4.062557413008412,
+            "max_10pct_fraction": 0.21571201437014167,
+            "max_window_start_fraction": 0.5234375,
+            "peak_fraction": 0.578125,
+            "prefix_quarter_fraction": 0.030318319428363976,
+            "middle_half_fraction": 0.8576519328530585,
+            "suffix_quarter_fraction": 0.11202974771857568
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 4691.07878455955,
+            "mean": 36.649053004371474,
+            "max_10pct_fraction": 0.1231318186992101,
+            "max_window_start_fraction": 0.7265625,
+            "peak_fraction": 0.6640625,
+            "prefix_quarter_fraction": 0.1380668639049362,
+            "middle_half_fraction": 0.5791983029057061,
+            "suffix_quarter_fraction": 0.2827348331893576
+          },
+          "latent": {
+            "total": 797.492325988267,
+            "mean": 6.230408796783328,
+            "max_10pct_fraction": 0.1578417187976952,
+            "max_window_start_fraction": 0.5390625,
+            "peak_fraction": 0.59375,
+            "prefix_quarter_fraction": 0.060318620846713134,
+            "middle_half_fraction": 0.6452523784975197,
+            "suffix_quarter_fraction": 0.2944290006557659
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 4947.136891754296,
+            "mean": 38.64950696683043,
+            "max_10pct_fraction": 0.13329886768529214,
+            "max_window_start_fraction": 0.5703125,
+            "peak_fraction": 0.578125,
+            "prefix_quarter_fraction": 0.08908166863273782,
+            "middle_half_fraction": 0.627704124355528,
+            "suffix_quarter_fraction": 0.28321420701173405
+          },
+          "latent": {
+            "total": 920.7947174894418,
+            "mean": 7.193708730386256,
+            "max_10pct_fraction": 0.15709870671722712,
+            "max_window_start_fraction": 0.5,
+            "peak_fraction": 0.578125,
+            "prefix_quarter_fraction": 0.05074734118605335,
+            "middle_half_fraction": 0.7480645164345197,
+            "suffix_quarter_fraction": 0.2011881423794261
+          }
+        }
+      }
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "i",
+      "seed": 11,
+      "text": "t i t",
+      "tokens": [
+        399,
+        276,
+        399
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 20,
+        "target": 16,
+        "left_context": 13,
+        "right_context": 11
+      },
+      "eos_frames": {
+        "baseline": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "target": [
+          12,
+          13,
+          14,
+          15
+        ],
+        "left_context": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "right_context": [
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 5359.578339707009,
+            "mean": 41.871705778961,
+            "max_10pct_fraction": 0.11593853246580763,
+            "max_window_start_fraction": 0.71875,
+            "peak_fraction": 0.7890625,
+            "prefix_quarter_fraction": 0.16220423954324775,
+            "middle_half_fraction": 0.5660866438443178,
+            "suffix_quarter_fraction": 0.27170911661243424
+          },
+          "latent": {
+            "total": 929.2720139160948,
+            "mean": 7.259937608719483,
+            "max_10pct_fraction": 0.13713782432107077,
+            "max_window_start_fraction": 0.7265625,
+            "peak_fraction": 0.78125,
+            "prefix_quarter_fraction": 0.10897773338426234,
+            "middle_half_fraction": 0.6373099403315768,
+            "suffix_quarter_fraction": 0.2537123262841597
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 5449.764864681609,
+            "mean": 42.57628800532506,
+            "max_10pct_fraction": 0.11340217304272206,
+            "max_window_start_fraction": 0.71875,
+            "peak_fraction": 0.734375,
+            "prefix_quarter_fraction": 0.1860897868088734,
+            "middle_half_fraction": 0.5548941822958859,
+            "suffix_quarter_fraction": 0.25901603089524045
+          },
+          "latent": {
+            "total": 988.6054964224403,
+            "mean": 7.723480440800307,
+            "max_10pct_fraction": 0.1334936871222816,
+            "max_window_start_fraction": 0.7265625,
+            "peak_fraction": 0.78125,
+            "prefix_quarter_fraction": 0.14918072250662953,
+            "middle_half_fraction": 0.6118657955490071,
+            "suffix_quarter_fraction": 0.2389534819443623
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 5603.244556153009,
+            "mean": 43.77534809494538,
+            "max_10pct_fraction": 0.11089470826977578,
+            "max_window_start_fraction": 0.5625,
+            "peak_fraction": 0.78125,
+            "prefix_quarter_fraction": 0.16547524561105084,
+            "middle_half_fraction": 0.5656055856905364,
+            "suffix_quarter_fraction": 0.2689191686984125
+          },
+          "latent": {
+            "total": 973.1615840880224,
+            "mean": 7.602824875687667,
+            "max_10pct_fraction": 0.1515747373191446,
+            "max_window_start_fraction": 0.75,
+            "peak_fraction": 0.78125,
+            "prefix_quarter_fraction": 0.12604482407145853,
+            "middle_half_fraction": 0.5773268343154805,
+            "suffix_quarter_fraction": 0.2966283416130599
+          }
+        }
+      }
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "i",
+      "seed": 29,
+      "text": "t i t",
+      "tokens": [
+        399,
+        276,
+        399
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 13,
+        "target": 13,
+        "left_context": 14,
+        "right_context": 11
+      },
+      "eos_frames": {
+        "baseline": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "target": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "left_context": [
+          10,
+          11
+        ],
+        "right_context": [
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 4866.8146069451805,
+            "mean": 38.021989116759215,
+            "max_10pct_fraction": 0.13308991865678807,
+            "max_window_start_fraction": 0.578125,
+            "peak_fraction": 0.4140625,
+            "prefix_quarter_fraction": 0.11274518158877124,
+            "middle_half_fraction": 0.6089656729973214,
+            "suffix_quarter_fraction": 0.27828914541390715
+          },
+          "latent": {
+            "total": 898.1913180389671,
+            "mean": 7.0171196721794225,
+            "max_10pct_fraction": 0.16176859294713472,
+            "max_window_start_fraction": 0.5390625,
+            "peak_fraction": 0.578125,
+            "prefix_quarter_fraction": 0.026884270808226328,
+            "middle_half_fraction": 0.7464333895321582,
+            "suffix_quarter_fraction": 0.22668233965961437
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 5265.2580233095805,
+            "mean": 41.13482830710609,
+            "max_10pct_fraction": 0.11759095010025823,
+            "max_window_start_fraction": 0.53125,
+            "peak_fraction": 0.9921875,
+            "prefix_quarter_fraction": 0.13132581585257955,
+            "middle_half_fraction": 0.5656235300274374,
+            "suffix_quarter_fraction": 0.30305065411998294
+          },
+          "latent": {
+            "total": 952.4939792814871,
+            "mean": 7.44135921313661,
+            "max_10pct_fraction": 0.14159373302174533,
+            "max_window_start_fraction": 0.421875,
+            "peak_fraction": 0.4609375,
+            "prefix_quarter_fraction": 0.026124714656181453,
+            "middle_half_fraction": 0.6796983419604422,
+            "suffix_quarter_fraction": 0.2941769433833753
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 3276.6770826030183,
+            "mean": 25.599039707836074,
+            "max_10pct_fraction": 0.12667174318699473,
+            "max_window_start_fraction": 0.859375,
+            "peak_fraction": 0.90625,
+            "prefix_quarter_fraction": 0.13870724330565867,
+            "middle_half_fraction": 0.5553677326620954,
+            "suffix_quarter_fraction": 0.30592502403224564
+          },
+          "latent": {
+            "total": 448.13127119946023,
+            "mean": 3.501025556245775,
+            "max_10pct_fraction": 0.16172350320735351,
+            "max_window_start_fraction": 0.78125,
+            "peak_fraction": 0.828125,
+            "prefix_quarter_fraction": 0.12695102780021372,
+            "middle_half_fraction": 0.5697387849872532,
+            "suffix_quarter_fraction": 0.30331018721253117
+          }
+        }
+      }
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "a",
+      "seed": 11,
+      "text": "b a b",
+      "tokens": [
+        408,
+        264,
+        408
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 14,
+        "target": 10,
+        "left_context": 13,
+        "right_context": 12
+      },
+      "eos_frames": {
+        "baseline": [
+          10,
+          12,
+          13
+        ],
+        "target": [
+          6,
+          8,
+          9
+        ],
+        "left_context": [
+          9
+        ],
+        "right_context": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 5240.911103983882,
+            "mean": 40.94461799987407,
+            "max_10pct_fraction": 0.1146465459512688,
+            "max_window_start_fraction": 0.53125,
+            "peak_fraction": 0.765625,
+            "prefix_quarter_fraction": 0.1332947467010388,
+            "middle_half_fraction": 0.5692488493269536,
+            "suffix_quarter_fraction": 0.29745640397200745
+          },
+          "latent": {
+            "total": 975.7123202842687,
+            "mean": 7.622752502220841,
+            "max_10pct_fraction": 0.1334844876865193,
+            "max_window_start_fraction": 0.53125,
+            "peak_fraction": 0.5390625,
+            "prefix_quarter_fraction": 0.07978638528712002,
+            "middle_half_fraction": 0.6176223903233842,
+            "suffix_quarter_fraction": 0.3025912243894948
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 4701.963832453294,
+            "mean": 36.734092441041355,
+            "max_10pct_fraction": 0.12291683348881847,
+            "max_window_start_fraction": 0.609375,
+            "peak_fraction": 0.6640625,
+            "prefix_quarter_fraction": 0.12451040265801437,
+            "middle_half_fraction": 0.5977093670662851,
+            "suffix_quarter_fraction": 0.2777802302757002
+          },
+          "latent": {
+            "total": 878.8419556581745,
+            "mean": 6.86595277857948,
+            "max_10pct_fraction": 0.15131916221458538,
+            "max_window_start_fraction": 0.375,
+            "peak_fraction": 0.4140625,
+            "prefix_quarter_fraction": 0.07696895921418627,
+            "middle_half_fraction": 0.6805585794262203,
+            "suffix_quarter_fraction": 0.24247246135959205
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 5462.777328271112,
+            "mean": 42.67794787711806,
+            "max_10pct_fraction": 0.11443137907500603,
+            "max_window_start_fraction": 0.3046875,
+            "peak_fraction": 0.3828125,
+            "prefix_quarter_fraction": 0.13760918812702863,
+            "middle_half_fraction": 0.5804790702687999,
+            "suffix_quarter_fraction": 0.2819117416041714
+          },
+          "latent": {
+            "total": 1004.8988117615373,
+            "mean": 7.850771966887002,
+            "max_10pct_fraction": 0.1328863500127909,
+            "max_window_start_fraction": 0.75,
+            "peak_fraction": 0.765625,
+            "prefix_quarter_fraction": 0.07717397516301139,
+            "middle_half_fraction": 0.6339189188027099,
+            "suffix_quarter_fraction": 0.2889071060342777
+          }
+        }
+      }
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "a",
+      "seed": 29,
+      "text": "b a b",
+      "tokens": [
+        408,
+        264,
+        408
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 12,
+        "target": 12,
+        "left_context": 17,
+        "right_context": 11
+      },
+      "eos_frames": {
+        "baseline": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "target": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "left_context": [
+          13,
+          14
+        ],
+        "right_context": [
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 3060.2703700646794,
+            "mean": 23.9083622661303,
+            "max_10pct_fraction": 0.11906363026338039,
+            "max_window_start_fraction": 0.1328125,
+            "peak_fraction": 0.1796875,
+            "prefix_quarter_fraction": 0.30217621371948855,
+            "middle_half_fraction": 0.5354471676038774,
+            "suffix_quarter_fraction": 0.16237661867663378
+          },
+          "latent": {
+            "total": 162.56552893175257,
+            "mean": 1.2700431947793092,
+            "max_10pct_fraction": 0.17700327767724391,
+            "max_window_start_fraction": 0.34375,
+            "peak_fraction": 0.359375,
+            "prefix_quarter_fraction": 0.23933769568496277,
+            "middle_half_fraction": 0.6103744985475773,
+            "suffix_quarter_fraction": 0.15028780576745393
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 5555.062338275114,
+            "mean": 43.39892451777432,
+            "max_10pct_fraction": 0.114845485159582,
+            "max_window_start_fraction": 0.6171875,
+            "peak_fraction": 0.375,
+            "prefix_quarter_fraction": 0.14809255943817334,
+            "middle_half_fraction": 0.5827840236626971,
+            "suffix_quarter_fraction": 0.2691234168991295
+          },
+          "latent": {
+            "total": 995.8177304618132,
+            "mean": 7.779826019232908,
+            "max_10pct_fraction": 0.1437104788393004,
+            "max_window_start_fraction": 0.2421875,
+            "peak_fraction": 0.3125,
+            "prefix_quarter_fraction": 0.09015644533739577,
+            "middle_half_fraction": 0.6896230165571318,
+            "suffix_quarter_fraction": 0.22022053810547146
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 3565.0998123906656,
+            "mean": 27.85234228430207,
+            "max_10pct_fraction": 0.12435622535904865,
+            "max_window_start_fraction": 0.0625,
+            "peak_fraction": 0.09375,
+            "prefix_quarter_fraction": 0.2787038075736264,
+            "middle_half_fraction": 0.5254039010305115,
+            "suffix_quarter_fraction": 0.19589229139586184
+          },
+          "latent": {
+            "total": 297.3398617080013,
+            "mean": 2.3229676695937522,
+            "max_10pct_fraction": 0.1519608847451396,
+            "max_window_start_fraction": 0.0,
+            "peak_fraction": 0.0,
+            "prefix_quarter_fraction": 0.32101497901544884,
+            "middle_half_fraction": 0.4735588137346538,
+            "suffix_quarter_fraction": 0.20542620724989386
+          }
+        }
+      }
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "i",
+      "seed": 11,
+      "text": "b i b",
+      "tokens": [
+        408,
+        276,
+        408
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 11,
+        "target": 10,
+        "left_context": 14,
+        "right_context": 14
+      },
+      "eos_frames": {
+        "baseline": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "target": [
+          6,
+          8,
+          9
+        ],
+        "left_context": [
+          10,
+          11,
+          12,
+          13
+        ],
+        "right_context": [
+          10,
+          11,
+          12
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 4697.059630488318,
+            "mean": 36.69577836318998,
+            "max_10pct_fraction": 0.13159699177190007,
+            "max_window_start_fraction": 0.5234375,
+            "peak_fraction": 0.59375,
+            "prefix_quarter_fraction": 0.09740373334909226,
+            "middle_half_fraction": 0.5673945513262516,
+            "suffix_quarter_fraction": 0.33520171532465604
+          },
+          "latent": {
+            "total": 842.7424750917552,
+            "mean": 6.583925586654329,
+            "max_10pct_fraction": 0.18270808584197007,
+            "max_window_start_fraction": 0.4375,
+            "peak_fraction": 0.4921875,
+            "prefix_quarter_fraction": 0.02181968325844545,
+            "middle_half_fraction": 0.6473704320046816,
+            "suffix_quarter_fraction": 0.33080988473687184
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 4607.106596806404,
+            "mean": 35.993020287550024,
+            "max_10pct_fraction": 0.12638711767662894,
+            "max_window_start_fraction": 0.5390625,
+            "peak_fraction": 0.59375,
+            "prefix_quarter_fraction": 0.15755580677264963,
+            "middle_half_fraction": 0.6239680899692284,
+            "suffix_quarter_fraction": 0.21847610325812167
+          },
+          "latent": {
+            "total": 808.5038349400153,
+            "mean": 6.316436210468861,
+            "max_10pct_fraction": 0.16762671368041202,
+            "max_window_start_fraction": 0.4140625,
+            "peak_fraction": 0.4609375,
+            "prefix_quarter_fraction": 0.13878208504309827,
+            "middle_half_fraction": 0.7290381725796107,
+            "suffix_quarter_fraction": 0.13217974237729002
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 4491.949348455674,
+            "mean": 35.09335428480995,
+            "max_10pct_fraction": 0.13260412632115942,
+            "max_window_start_fraction": 0.53125,
+            "peak_fraction": 0.59375,
+            "prefix_quarter_fraction": 0.1112370792065398,
+            "middle_half_fraction": 0.6204962848639155,
+            "suffix_quarter_fraction": 0.2682666359295445
+          },
+          "latent": {
+            "total": 770.0072788542577,
+            "mean": 6.01568186604888,
+            "max_10pct_fraction": 0.19130352723692765,
+            "max_window_start_fraction": 0.546875,
+            "peak_fraction": 0.609375,
+            "prefix_quarter_fraction": 0.04823949678482374,
+            "middle_half_fraction": 0.7484257441174559,
+            "suffix_quarter_fraction": 0.20333475909771917
+          }
+        }
+      }
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "i",
+      "seed": 29,
+      "text": "b i b",
+      "tokens": [
+        408,
+        276,
+        408
+      ],
+      "target_span": [
+        1,
+        2
+      ],
+      "frames": {
+        "baseline": 14,
+        "target": 12,
+        "left_context": 12,
+        "right_context": 12
+      },
+      "eos_frames": {
+        "baseline": [
+          10,
+          11,
+          13
+        ],
+        "target": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "left_context": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "right_context": [
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      "effects_vs_baseline": {
+        "target": {
+          "hidden": {
+            "total": 3473.3167874691158,
+            "mean": 27.13528740210246,
+            "max_10pct_fraction": 0.10422661430414491,
+            "max_window_start_fraction": 0.140625,
+            "peak_fraction": 0.8359375,
+            "prefix_quarter_fraction": 0.24231186631675253,
+            "middle_half_fraction": 0.5030379052393705,
+            "suffix_quarter_fraction": 0.25465022844387664
+          },
+          "latent": {
+            "total": 327.1652925983664,
+            "mean": 2.5559788484247297,
+            "max_10pct_fraction": 0.16447556768999855,
+            "max_window_start_fraction": 0.71875,
+            "peak_fraction": 0.765625,
+            "prefix_quarter_fraction": 0.1587732203365646,
+            "middle_half_fraction": 0.5635564611755233,
+            "suffix_quarter_fraction": 0.27767031848790885
+          }
+        },
+        "left_context": {
+          "hidden": {
+            "total": 5015.128400337541,
+            "mean": 39.180690627637034,
+            "max_10pct_fraction": 0.12576442825840436,
+            "max_window_start_fraction": 0.6171875,
+            "peak_fraction": 0.90625,
+            "prefix_quarter_fraction": 0.12099157597916954,
+            "middle_half_fraction": 0.5544227490317301,
+            "suffix_quarter_fraction": 0.3245856749891003
+          },
+          "latent": {
+            "total": 950.9600447818217,
+            "mean": 7.429375349857974,
+            "max_10pct_fraction": 0.14298718042414305,
+            "max_window_start_fraction": 0.8515625,
+            "peak_fraction": 0.8984375,
+            "prefix_quarter_fraction": 0.02470482683406513,
+            "middle_half_fraction": 0.6326600533574555,
+            "suffix_quarter_fraction": 0.3426351198084782
+          }
+        },
+        "right_context": {
+          "hidden": {
+            "total": 3110.906003164112,
+            "mean": 24.303953149719618,
+            "max_10pct_fraction": 0.11867954383104228,
+            "max_window_start_fraction": 0.8046875,
+            "peak_fraction": 0.8359375,
+            "prefix_quarter_fraction": 0.21155093974884312,
+            "middle_half_fraction": 0.5030985006295258,
+            "suffix_quarter_fraction": 0.28535055962163064
+          },
+          "latent": {
+            "total": 331.51778617219156,
+            "mean": 2.5899827044702386,
+            "max_10pct_fraction": 0.17475088561833613,
+            "max_window_start_fraction": 0.71875,
+            "peak_fraction": 0.765625,
+            "prefix_quarter_fraction": 0.1586236446491925,
+            "middle_half_fraction": 0.5526512966807299,
+            "suffix_quarter_fraction": 0.2887250586700745
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "records": 16,
+    "median_target_hidden_max10pct_fraction": 0.13234345521434407,
+    "median_left_hidden_max10pct_fraction": 0.12302432609401429,
+    "median_right_hidden_max10pct_fraction": 0.12904397988081773,
+    "median_target_latent_max10pct_fraction": 0.1715914118149354,
+    "median_left_latent_max10pct_fraction": 0.15458044050614028,
+    "median_right_latent_max10pct_fraction": 0.1517678110321421,
+    "median_target_hidden_peak_fraction": 0.671875,
+    "median_left_hidden_peak_fraction": 0.7421875,
+    "median_right_hidden_peak_fraction": 0.75390625,
+    "elapsed_s": 71.49794483184814
+  }
+}

@@ -1,6 +1,6 @@
 # UPB research handoff state
 
-Snapshot: 2026-11-30, after portable namespace normalization and C01–C23
+Snapshot: 2026-11-30, after portable namespace normalization and C01–C25
 portable evaluator, controlled-supervision and compositionality diagnostics.
 
 ## Canonical repositories
@@ -133,6 +133,11 @@ DGX evacuation trees where applicable.
    and neighbor controls fail; it is property evidence only.
    C23's matched flow hidden trajectories are broad rather than target-local,
    supporting a generated-state alignment hypothesis but no phonetic claim.
+   C24's all-layer causal text-token attention is low and early-peaking, with
+   no compact target-local signal; simple text attention does not resolve the
+   generated-state alignment problem. C25's matched target-token ablation is
+   only marginally more concentrated than context ablations and changes EOS,
+   so native token influence also does not resolve it.
 2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
 3. For scientific continuation, first improve/validate an independent

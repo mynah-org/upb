@@ -7,7 +7,7 @@ The parent release repository is read-only in this environment and is not
 modified. Any execution mirror is configured locally; this directory is the
 authoritative source and registry.
 
-Status: active portable campaign; C01–C23 are recorded as evaluator,
+Status: active portable campaign; C01–C25 are recorded as evaluator,
 controlled-supervision and compositionality diagnostics. No promotion gate has
 passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 `d2acc81a...1f7d66`.
@@ -213,16 +213,23 @@ phonetic claims require independent acoustic or blind/native evidence.
 - [x] Capture matched generated flow hidden trajectories and EOS decisions.
   C23 finds broad hidden divergence rather than a compact target-local state;
   use this to guide alignment design, not as phonetic evidence.
+- [x] Audit generated-frame causal attention to the requested text token.
+  C24 finds low, early-peaking all-layer attention with no compact target-local
+  alignment; do not treat token attention as a phonetic localizer.
+- [x] Run matched native leave-one-token-out causal ablations. C25 finds only
+  marginally greater target-ablation concentration than context ablations, with
+  broad peaks and EOS/frame-count changes; do not promote token influence as
+  generated-state alignment.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.
 - [ ] Reproduce the Phase 8 atomic timeline battery only after fixing evaluator
    localization and global duration/EOS confounds; include neighboring-phone,
    speaker, context, seed and completeness controls.
-- [ ] Replace the failed transcript-forced and natural/codec-only localizers
-   with blind/native comparison or a validated generated-state alignment, then
-   repeat C17 with explicit onset/closure and EOS controls before treating the
-   voicing signal as learned local realization.
+- [ ] Replace the failed transcript-forced, natural/codec-only and simple
+   text-attention and token-ablation localizers with blind/native comparison or a validated
+   generated-state alignment, then repeat C17 with explicit onset/closure and
+   EOS controls before treating the voicing signal as learned local realization.
 - [ ] If a positive free-running signal survives those controls, test a genuinely
    different preservation/objective mechanism or generated-state alignment;
    do not repeat static residual/gain sweeps or the rejected norm penalty.

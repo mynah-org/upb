@@ -325,6 +325,21 @@ release-quality phonetic claim is justified.
   13 for `/a/` and 12 for `/i/`. The internal conditioning signal is therefore
   broad rather than a compact target-local state; this is architectural
   diagnosis, not acoustic phonetic evidence.
+- C24 audited the immutable Pocket streaming KV cache by recomputing causal
+  attention probabilities without changing the production attention output.
+  Averaged across all 24 transformer layers on the same 64 C22 generations,
+  requested-token attention was low (median mean mass `.00554` for `/a/` and
+  `.00619` for `/i/`), peaked early at normalized frames `.243/.233`, and
+  favored `/i/` in only 24/32 matched pairs. Simple text-token attention
+  therefore does not supply a compact target-local generated-state alignment;
+  this remains an internal diagnostic and not acoustic phonetic evidence.
+- C25 ran matched native causal leave-one-token-out ablations on 16 records.
+  Target-token ablation was only marginally more concentrated than left/right
+  context ablations in hidden trajectories (best-10% fraction `.132` versus
+  `.123/.129`) and sampled latents (`.172` versus `.155/.152`). Peaks remained
+  broad (`.672` target versus `.742/.754` contexts), while EOS/frame counts
+  changed, including one no-EOS baseline. This does not validate target-local
+  generated-state alignment and supplies no acoustic claim.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

@@ -1,6 +1,6 @@
 # Next
 
-1. C01–C23 evaluator gate completed on migrated Beja data plus recovered DoReCo
+1. C01–C25 evaluator gate completed on migrated Beja data plus recovered DoReCo
    phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
    were not separated even with 104 non-target pairs; C05 supplies only a
@@ -38,9 +38,12 @@
    C22 separates vowel spectral quality but also fails pair-locality and
    neighboring-preservation checks; no generated phonetic capability is
    promoted.
-   C23 finds broad matched hidden-state divergence, so the next architecture
-   step must address generated-state alignment rather than add another static
-   acoustic evaluator.
+   C23 finds broad matched hidden-state divergence, C24 finds low,
+   early-peaking all-layer text-token attention without a compact target-local
+   signal, and C25 finds only marginally greater target-ablation concentration
+   than context ablations with EOS changes. The next architecture step must
+   address generated-state alignment rather than add another static acoustic
+   evaluator or treat token influence as a localizer.
 2. Use the recovered full-phone command and DoReCo provenance for future
    calibration; do not treat the 6,483 non-target spans as generated-speech
    evidence or as validated training supervision.
@@ -56,9 +59,10 @@
    Allosaurus duration AUC 0.523 are exploratory/negative diagnostics only;
    do not treat tool execution as calibration success; local-window AUC 0.639
    and 83.3% one-frame spans show insufficient localization/independence.
-7. Replace the failed transcript-forced and natural/codec-only localizers with
-   blind/native comparison or validated generated-state alignment, then repeat
-   C17 with explicit onset/closure, neighboring-content and EOS controls.
+7. Replace the failed transcript-forced, natural/codec-only and simple
+   text-attention and token-ablation localizers with blind/native comparison or validated
+   generated-state alignment, then repeat C17 with explicit onset/closure,
+   neighboring-content and EOS controls.
 8. Select the next Worker B capability only with an independent real-speech
    evaluator or a compact blind/native comparison; do not optimize another
    latent proxy by default.
