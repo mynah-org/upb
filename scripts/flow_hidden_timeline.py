@@ -20,8 +20,8 @@ import soundfile as sf
 import torch
 from torch import nn
 
-ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
-sys.path[:0] = [str(Path(__file__).parent), os.environ.get("UPB_POCKET", "/root/upb-pocket-tts")]
+ROOT = Path(os.environ.get("UPB_ROOT", "."))
+sys.path[:0] = [str(Path(__file__).parent), os.environ.get("UPB_POCKET", ".")]
 from pocket_tts import TTSModel
 from training.args import FlowArgs, OptimArgs, TrainArgs
 from training.modules.builders import build_models

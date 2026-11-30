@@ -29,7 +29,7 @@
           "target_frames": 7
         }
       ],
-      "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-a/a07_causal/atomic_200.safetensors",
+      "checkpoint": "${UPB_WORKER_A_ROOT}/a07_causal/atomic_200.safetensors",
       "checkpoint_sha256": "49bd06582571071c8388adab0aa47ef547736a2bae4dc11e7a51d9fe8b29a9dd",
       "free_running": [
         {
@@ -81,7 +81,7 @@
           "target_frames": 7
         }
       ],
-      "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-a/a07_causal/factorized_200.safetensors",
+      "checkpoint": "${UPB_WORKER_A_ROOT}/a07_causal/factorized_200.safetensors",
       "checkpoint_sha256": "6dbdf206826b8580db2f60e36ca157c1f01887ba177746114fe1ef4a34176139",
       "free_running": [
         {

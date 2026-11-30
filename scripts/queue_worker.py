@@ -104,7 +104,9 @@ def run_entry(entry, args, queue):
     run_id = f"{entry['id']}-{dt.datetime.now().strftime('%Y%m%dT%H%M%SZ')}"
     run_dir = args.runtime / "runs" / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
-    ctx = {"root": str(args.root), "evac": str(args.root.parent), "coord": str(args.coord), "runtime": str(args.runtime), "run_dir": str(run_dir), "python": args.python, "pocket": str(args.root.parent / "upb-pocket-tts"), "training": str(args.root.parent / "runtime" / "training"), "metadata": str(args.root / "datasets/doreco_beja_quantity/metadata_fullphones.jsonl"), "host": socket.gethostname()}
+    pocket_root = os.environ.get("UPB_POCKET_ROOT", str(args.root.parent / "upb-pocket-tts"))
+    training_root = os.environ.get("UPB_TRAINING_ROOT", str(args.root.parent / "runtime" / "training"))
+    ctx = {"root": str(args.root), "evac": str(args.root.parent), "coord": str(args.coord), "runtime": str(args.runtime), "run_dir": str(run_dir), "python": args.python, "pocket": pocket_root, "training": training_root, "metadata": str(args.root / "datasets/doreco_beja_quantity/metadata_fullphones.jsonl"), "host": socket.gethostname()}
     command = interpolate(entry["command"], ctx)
     env = os.environ.copy()
     env.update({k: interpolate(v, ctx) for k, v in entry.get("env", {}).items()})

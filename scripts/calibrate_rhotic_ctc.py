@@ -18,7 +18,7 @@ from scipy.signal import resample_poly
 from sklearn.metrics import roc_auc_score
 from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
 
-ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
+ROOT = Path(os.environ.get("UPB_ROOT", "."))
 ALIGN = Path(os.environ.get("UPB_ALIGN", str(ROOT / "artifacts/microcorpus_ctc_alignment2/results.json")))
 OUT = Path(os.environ.get("UPB_OUT", str(ROOT / "artifacts/microcorpus_ctc_calibration")))
 MODEL_NAME = os.environ.get("UPB_CTC_MODEL", "facebook/wav2vec2-lv-60-espeak-cv-ft")

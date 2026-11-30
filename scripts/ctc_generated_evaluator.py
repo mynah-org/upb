@@ -19,11 +19,11 @@ import torch
 from scipy.signal import resample_poly
 from transformers import Wav2Vec2ForCTC, Wav2Vec2Processor
 
-sys.path.insert(0, os.environ.get("UPB_POCKET", "/root/upb-pocket-tts"))
+sys.path.insert(0, os.environ.get("UPB_POCKET", "."))
 from pocket_tts import TTSModel
 from pocket_tts.modules.stateful_module import init_states
 
-ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
+ROOT = Path(os.environ.get("UPB_ROOT", "."))
 DATA = Path(os.environ.get("UPB_CTC_DATA", str(ROOT / "datasets/doreco_beja_quantity")))
 MODEL_DIR = Path(os.environ.get("UPB_MODEL_DIR", str(ROOT / "hf_v3")))
 OUT = ROOT / "artifacts/phase8_ctc_evaluator"

@@ -16,7 +16,7 @@ import torch
 
 from pocket_tts import TTSModel
 
-ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
+ROOT = Path(os.environ.get("UPB_ROOT", "."))
 MODEL = Path(os.environ.get("UPB_MODEL_DIR", str(ROOT / "hf_v3")))
 DATA = ROOT / "datasets/microcorpus/selection.json"
 OUT = Path(os.environ.get("UPB_OUT", str(ROOT / "artifacts/dual_dgx_microcorpus_baseline")))

@@ -30,7 +30,7 @@
       "target_frames": 3
     }
   ],
-  "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-a/context_a04/context_300.safetensors",
+  "checkpoint": "${UPB_WORKER_A_ROOT}/context_a04/context_300.safetensors",
   "checkpoint_sha256": "3842072faaa1548651fdf0607105246b4cdf4f1cd73365c220da705f3327b7d6",
   "free_running": [
     {

@@ -1,4 +1,4 @@
-# UPB Dual-DGX Log
+# UPB Research Log
 
 ## 2026-11-29
 
@@ -193,7 +193,7 @@
   no quantity training was launched on this weak signal.
 
 - 2026-11-30: persistent dual-DGX execution infrastructure was activated on
-  branch `upb-dual-dgx-research-20261129`. DGX1 owns 12 queue entries and DGX2
+  historical branch `upb-dual-dgx-research-20261129`. Worker A owns 12 queue entries and Worker B
   owns 11, including historical provenance plus runnable evaluator and
   counterfactual controls. Each worker records command, canonical commit,
   resource snapshots, timeout/return code, result hash and continuation status.

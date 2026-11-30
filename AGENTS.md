@@ -2,8 +2,9 @@
 
 ## Canonical state
 
-This directory is the authoritative local research repository. Work only on
-branch `upb-dual-dgx-research-20261129`; never merge it into the release
+This directory is the authoritative local research repository. Work on
+branch `research/upb`; the historical handoff branch
+`upb-dual-dgx-research-20261129` remains as a compatibility reference. Never merge it into the release
 repository or mutate V2/V3 release assets. Read, in order, `STATE.md`,
 `FINDINGS.md`, `EXPERIMENTS.md` and `PLAN.md` before making a scientific
 decision. `EXPERIMENTS.jsonl` is the machine-readable registry.
@@ -36,13 +37,13 @@ recorded.
 
 The persistent workers are infrastructure, not a scientific conclusion:
 
-- DGX1 worker: tmux `upb-queue-dgx1`.
-- DGX2 worker: tmux `upb-queue-dgx2`.
-- DGX1 collector: tmux `upb-runtime-collector`.
+- Worker A and Worker B are optional distributed resources. Their current
+  hostnames, runtime roots and tmux names belong in the ignored
+  `config/local.env`, copied from `config/local.env.example`.
 
 They use the queue manifests under `queues/persistent_*.json`, runtime ledgers
-under `/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/`, and the
-coordinator checkout on each DGX. Do not manually mark a queue result complete.
+under `${UPB_RUNTIME_ROOT}`, and the coordinator checkout configured by
+`${UPB_COORDINATOR_ROOT}`. Do not manually mark a queue result complete.
 Inspect `provenance.json`, `process.log`, result hashes and the runtime JSONL.
 `PASS`, `FAIL`, `INCONCLUSIVE`, `FAILED` and `SKIPPED` are intentionally
 distinct. A worker may continue after an inconclusive diagnostic, but a failed
@@ -52,8 +53,8 @@ command needs diagnosis before retry.
 
 1. Run `git status`, `git log -5` and `python3 -m py_compile scripts/*.py
    scripts/vast_phase1_9/*.py` locally.
-2. Read `STATE.md` and compare the documented process/queue state with:
-   `ssh dgx 'tmux ls; ...'` and `ssh dgx2 'tmux ls; ...'`.
+2. Read `STATE.md` and, when distributed execution is enabled, compare the
+   documented process/queue state with the hosts configured in `config/local.env`.
 3. Do not start new work until immutable model/tokenizer hashes and the parent
    checkpoint are verified.
 4. If a worker is running, preserve it and its run directory. If it is absent,
@@ -66,9 +67,9 @@ command needs diagnosis before retry.
 
 ## Artifact locations
 
-Large checkpoints and datasets remain on verified DGX evacuation trees. The
+Large checkpoints and datasets remain on verified external evacuation trees. The
 local branch stores all relevant source code, compact registries and handoff
 metadata, not duplicate multi-gigabyte model/data copies. Vast was destroyed;
-the DGX copies are now the recovery source. `legacy_vast_audits/` contains the
+the evacuated copies are now the recovery source. `legacy_vast_audits/` contains the
 small phase audit files and `scripts/vast_phase1_9/` contains the transferred
 Vast experimental source.

@@ -16,14 +16,14 @@ try:
 except ModuleNotFoundError:
     read_recognizer = None
 
-sys.path.insert(0, os.environ.get("UPB_POCKET", "/root/upb-pocket-tts"))
-sys.path.insert(0, os.environ.get("UPB_RESEARCH", "/root/upb-remote/.work/upb-remote"))
+sys.path.insert(0, os.environ.get("UPB_POCKET", "."))
+sys.path.insert(0, os.environ.get("UPB_RESEARCH", "."))
 from pocket_tts import TTSModel
 from training.args import FlowArgs, OptimArgs, TrainArgs
 from training.modules.builders import build_models
 from train_ctc_r_timeline import TimelineConditioner, audio, cache, maps, timeline
 
-ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
+ROOT = Path(os.environ.get("UPB_ROOT", "."))
 MODEL = ROOT / "hf_v3"
 DATA = Path(os.environ.get("UPB_TIMELINE_DATA", str(ROOT / "datasets/doreco_beja_quantity")))
 COND_OUT = Path(os.environ.get("UPB_CTC_COND_OUT", os.environ.get("UPB_TIMELINE_OUT", str(ROOT / "artifacts/phase8_timeline_conditioner"))))

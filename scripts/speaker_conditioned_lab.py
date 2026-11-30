@@ -19,12 +19,12 @@ import soundfile as sf
 import torch
 from torch import nn
 
-sys.path.insert(0, os.environ.get("UPB_POCKET", "/root/upb-pocket-tts"))
+sys.path.insert(0, os.environ.get("UPB_POCKET", "."))
 from pocket_tts import TTSModel
 from pocket_tts.data.audio_utils import convert_audio
 from pocket_tts.modules.stateful_module import init_states
 
-ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
+ROOT = Path(os.environ.get("UPB_ROOT", "."))
 MODEL = ROOT / "hf_v3"
 DATA = ROOT / "datasets/doreco_beja_quantity"
 OUT = Path(os.environ.get("UPB_OUT", str(ROOT / "artifacts/phase8_speaker_conditioned_lab")))

@@ -39,7 +39,7 @@ release-quality phonetic claim is justified.
 - The continuous worker infrastructure is operational. It is not scientific
   evidence and must not be used to promote a result automatically.
 
-## Vast Phase 1–4: representation, residuals and local supervision
+## Legacy phases 1–4: representation, residuals and local supervision
 
 - FLEURS Spanish/Italian selection produced 293 extracted WAVs: 212 train, 41
   dev and 40 test, with speaker-hash separation. IPA came from eSpeak-ng and
@@ -68,7 +68,7 @@ release-quality phonetic claim is justified.
   produced unstable `+0.72 s`/`-2.00 s` free-running changes. Local gradient
   amplification is not a learned gemination result.
 
-## Vast Phase 5–7: independent data, learnability and dynamic control
+## Legacy phases 5–7: independent data, learnability and dynamic control
 
 - DoReCo Southern English provided independently annotated `i:`/`I` phone
   spans (197 clips, speaker-disjoint `kent02`/`kent03`, 199 long and 402 short
@@ -96,7 +96,7 @@ release-quality phonetic claim is justified.
   cleanly to held-out speakers. This does not prove hidden states lack phonetic
   information; it rejects the current probe as a robust controller source.
 
-## Vast Phase 8–9: best candidate and failure of preservation
+## Legacy phases 8–9: best candidate and failure of preservation
 
 - A 663K-parameter mini acoustic laboratory showed a small factorized advantage
   over atomic conditioning on held-out Beja latent prediction (`0.987` vs
@@ -117,7 +117,7 @@ release-quality phonetic claim is justified.
   factorized cases, with factorized maximum change `1.6 s`; paired margins were
   near baseline. Reject this regularizer as the solution.
 
-## Dual-DGX matched controls
+## Distributed matched controls
 
 - Worker A A01/A02 EOS-aware and EOS-preservation controls shortened or drifted
   both classes. A03 flow-only, A04 neighbor-context, A06 post-`cond_embed`

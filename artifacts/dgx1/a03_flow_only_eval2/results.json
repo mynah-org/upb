@@ -54,7 +54,7 @@
           "allosaurus_error": "optional dependency unavailable; duration/waveform diagnostics retained"
         }
       ],
-      "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-a/a03_flow_only/atomic_800.safetensors"
+      "checkpoint": "${UPB_WORKER_A_ROOT}/a03_flow_only/atomic_800.safetensors"
     },
     "factorized": {
       "heldout_teacher_forced": {
@@ -107,7 +107,7 @@
           "allosaurus_error": "optional dependency unavailable; duration/waveform diagnostics retained"
         }
       ],
-      "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-a/a03_flow_only/factorized_800.safetensors"
+      "checkpoint": "${UPB_WORKER_A_ROOT}/a03_flow_only/factorized_800.safetensors"
     }
   },
   "interpretation": "Explicit text-derived timeline diagnostic; held-out flow deltas and trajectory changes are not phonetic promotion without calibrated generated-speech evaluation."

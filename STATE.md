@@ -1,13 +1,14 @@
 # UPB research handoff state
 
-Snapshot: 2026-11-30, after the Dual-DGX queue infrastructure verification.
-No new experiment was started for this handoff.
+Snapshot: 2026-11-30, after queue infrastructure verification and portable
+namespace normalization. No new experiment was started for this handoff.
 
 ## Canonical repositories
 
-- Local authoritative path: `research/upb_dual_dgx/`.
-- Branch: `upb-dual-dgx-research-20261129`.
-- Current commit: `7fa282e` (`Add complete UPB research handoff`).
+- Local authoritative path: `research/upb/`.
+- Branch: `research/upb` (historical handoff branch:
+  `upb-dual-dgx-research-20261129`).
+- Current commit: this normalization commit, based on handoff `f467db6`.
 - Persistent worker implementation commit: `91fa20f`; the already-running
   workers intentionally retain that code commit and are not restarted for this
   documentation-only handoff.
@@ -27,21 +28,20 @@ Immutable model and tokenizer:
 
 ## Machines and persistent processes
 
-| machine | host/IP | hardware | free disk | active process |
-|---|---|---|---:|---|
-| DGX1 | `spark-950` / `192.168.1.94` | aarch64, NVIDIA GB10 | ~1.1 TB | `upb-queue-dgx1`, `upb-runtime-collector` |
-| DGX2 | `edgexpert-944a` / `192.168.1.95` | aarch64, NVIDIA GB10 | ~669 GB | `upb-queue-dgx2` |
+| resource slot | current role | active process |
+|---|---|---|
+| Worker A | optional distributed accelerator | configured locally |
+| Worker B | optional distributed accelerator | configured locally |
 
-No training or evaluation subprocess is currently running. The two queue
-workers are alive and idle for their configured 12-hour window. The collector
-is alive on DGX1 and successfully pulls DGX2 over `192.168.1.95`; its last
-heartbeat had `peer_error: null`.
+No training or evaluation subprocess is currently running. At handoff, the two
+queue workers were alive and idle for their configured 12-hour window and the
+collector heartbeat had `peer_error: null`. Exact hosts, process names and
+runtime roots are local configuration, not repository identity.
 
-Worker commands use `/home/gabriele/mynah-s2s/.venv-v2/bin/python`, coordinator
-path `/home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx`,
-research root `/home/gabriele/upb-remote-evacuation-20261129/upb-remote`, and
-runtime root `/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/`.
-The worker and collector command lines include canonical commit `91fa20f`.
+Worker commands use `${UPB_PYTHON}`, coordinator path
+`${UPB_COORDINATOR_ROOT}`, research root `${UPB_RESEARCH_ROOT}`, and runtime
+root `${UPB_RUNTIME_ROOT}` from ignored local configuration. The worker and
+collector command lines include implementation commit `91fa20f`.
 
 ## Queue and runtime state
 
@@ -52,9 +52,9 @@ The worker and collector command lines include canonical commit `91fa20f`.
   `COMPLETE_HISTORY`; B05 is explicitly `SKIPPED` because no canonical
   shared-vs-independent trainer was available.
 - Runtime roots:
-  - DGX1: `/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1`
-  - DGX2: `/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2`
-  - merged: `/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared`
+  - Worker A: `${UPB_DGX1_RUNTIME}`
+  - Worker B: `${UPB_DGX2_RUNTIME}`
+  - merged: `${UPB_SHARED_RUNTIME}`
 - The merged `shared_registry.jsonl` contained 18 run records at handoff,
   including superseded runs with older provenance. Do not delete them.
 
@@ -63,8 +63,8 @@ The worker and collector command lines include canonical commit `91fa20f`.
 Large assets are not duplicated in the local branch. They are present on both
 DGX evacuation trees where applicable.
 
-- Vast/Mixed23 checkout: `/home/gabriele/upb-remote-evacuation-20261129/upb-remote`.
-- Vast source: `upb-remote/.work/upb-remote/`; local copy is
+- Legacy Mixed23 checkout: `${UPB_RESEARCH_ROOT}`.
+- Legacy source: `${UPB_RESEARCH_ROOT}/.work/upb-remote/`; local copy is
   `scripts/vast_phase1_9/`.
 - HF model/tokenizer: `upb-remote/hf_v3/`.
 - Spanish/Italian FLEURS microcorpus: `upb-remote/datasets/microcorpus/`.
@@ -72,10 +72,10 @@ DGX evacuation trees where applicable.
 - DoReCo Beja quantity: `upb-remote/datasets/doreco_beja_quantity/`.
 - Vast phase artifacts: `upb-remote/artifacts/phase1...phase9*/`.
 - Blind set and private mapping: `upb-remote/artifacts/blind_set/`.
-- Dual-DGX Worker A checkpoints: `worker-a/a03_flow_only/`,
+- Worker A checkpoints: `worker-a/a03_flow_only/`,
   `worker-a/a06_hidden/`, `worker-a/a07_causal/`, `worker-a/context_a04/`,
   `worker-a/eos_preserve/`, `worker-a/eos_timeline/`.
-- Dual-DGX Worker B checkpoints: `worker-b/2x2/`, `worker-b/context_holdout/`,
+- Worker B checkpoints: `worker-b/2x2/`, `worker-b/context_holdout/`,
   `worker-b/ctc_r_repair/`, `worker-b/same_speaker/`,
   `worker-b/speaker_conditioned/`, `worker-b/unseen_speaker/`.
 - Important disposable full-model files on DGX2:

@@ -1,9 +1,10 @@
-# UPB Dual-DGX Campaign
+# Universal Phonetic Backbone Campaign
 
-Canonical local research repository branch:
-`upb-dual-dgx-research-20261129`, initial commit `44533d9`.
+Canonical local research repository: `research/upb`.
+Canonical branch: `research/upb`; historical handoff branch
+`upb-dual-dgx-research-20261129` remains as a compatibility reference.
 The parent release repository is read-only in this environment and is not
-modified. `.work/upb-dual-dgx/` is an execution mirror; this directory is the
+modified. Any execution mirror is configured locally; this directory is the
 authoritative source and registry.
 
 Status: handoff-ready; no new experiment was started while preparing this
@@ -12,10 +13,10 @@ handoff. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 
 ## Workstreams
 
-- DGX1 / Worker A: Pocket timeline conditioning, explicit occupancy/progress,
+- Worker A: Pocket timeline conditioning, explicit occupancy/progress,
   local preservation/EOS controls. Results must remain under the worker-A
   directory.
-- DGX2 / Worker B: factorized phonetic acquisition laboratory, positive control,
+- Worker B: factorized phonetic acquisition laboratory, positive control,
   then one held-out composition test. Results must remain under worker-B.
 - Coordinator: shared evaluator contract, hashes, matched denominators, GPU
   ledger, cross-worker comparison and consolidation.
@@ -133,7 +134,7 @@ phonetic claims require independent acoustic or blind/native evidence.
   dynamic per-frame/oracle conditioning, explicit timeline conditioning and
   XLSR/Allosaurus calibration attempts. See `FINDINGS.md` and
   `EXPERIMENTS.md`; source is committed under `scripts/vast_phase1_9/`.
-- Dual-DGX matched controls A01–A12 and B01–B11 are preserved with queue and
+- Distributed matched controls A01–A12 and B01–B11 are preserved with queue and
   runtime provenance. The queue workers and collector are live but idle; no
   claim of completed phonetic promotion follows from their status.
 - The strongest candidate is text-derived explicit timeline conditioning

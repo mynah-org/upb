@@ -14,7 +14,7 @@ import numpy as np
 from sklearn.metrics import roc_auc_score
 from allosaurus.app import read_recognizer
 
-ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
+ROOT = Path(os.environ.get("UPB_ROOT", "."))
 DATA = Path(os.environ.get("UPB_QUANTITY_DATA", str(ROOT / "datasets/doreco_beja_quantity/metadata_fullphones.jsonl")))
 OUT = Path(os.environ.get("UPB_OUT", str(ROOT / "artifacts/allosaurus_quantity_calibration")))
 MAX_ROWS = int(os.environ.get("UPB_ALLO_MAX_ROWS", "60"))

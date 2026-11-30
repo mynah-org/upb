@@ -2,8 +2,8 @@
   "parent_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
   "tokenizer_sha256": "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66f",
   "preflight": {
-    "dgx1": {"host": "spark-950f", "arch": "aarch64", "gpu": "NVIDIA GB10", "utilization": "0%", "hashes": "PASS"},
-    "dgx2": {"host": "edgexpert-944a", "arch": "aarch64", "gpu": "NVIDIA GB10", "utilization": "0%", "hashes": "PASS"}
+    "dgx1": {"host": "worker-a", "arch": "aarch64", "gpu": "NVIDIA GB10", "utilization": "0%", "hashes": "PASS"},
+    "dgx2": {"host": "worker-b", "arch": "aarch64", "gpu": "NVIDIA GB10", "utilization": "0%", "hashes": "PASS"}
   },
   "workers": {
     "dgx1": {
@@ -12,7 +12,7 @@
         "experiment": "context-timeline-300",
         "parameters": 317632,
         "steps": 300,
-        "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-a/context/context_300.safetensors",
+        "checkpoint": "${UPB_WORKER_A_ROOT}/context/context_300.safetensors",
         "checkpoint_sha256": "472aa767c8e7d09294ce891ce0a4bc1e954cec4891363c6fd42adff8e4fa5294",
         "interpretation": "trajectory and duration changed; no calibrated phonetic or retention improvement"
       }
@@ -25,9 +25,9 @@
         "test_rows": 51,
         "atomic_test_target_mse": 0.8247039894129606,
         "factorized_test_target_mse": 0.8205190979994383,
-        "atomic_checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-b/same_speaker/atomic_1500.safetensors",
+        "atomic_checkpoint": "${UPB_WORKER_B_ROOT}/same_speaker/atomic_1500.safetensors",
         "atomic_checkpoint_sha256": "c1c28a8805d5f632ecdfde3f1c7c8d4b457059149a1fb79a23d3505cdb7c50ab",
-        "factorized_checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-b/same_speaker/factorized_1500.safetensors",
+        "factorized_checkpoint": "${UPB_WORKER_B_ROOT}/same_speaker/factorized_1500.safetensors",
         "factorized_checkpoint_sha256": "cca0f2c28fee43f45cad5e7aec6b9f49495fddf7450799438d1d6aedf621e03a",
         "interpretation": "speaker variation is a confound; latent prediction only, no phonetic promotion"
       },

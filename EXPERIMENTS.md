@@ -1,27 +1,27 @@
 # UPB reproducible experiment registry
 
-This is the human-readable handoff index. The complete Dual-DGX machine
+This is the human-readable handoff index. The complete distributed-worker
 registry is `EXPERIMENTS.jsonl`; historical Vast phase audits are in
 `legacy_vast_audits/`, and their source is in `scripts/vast_phase1_9/`.
-Remote artifact paths below are relative to
-`/home/gabriele/upb-remote-evacuation-20261129/upb-remote/` unless stated.
-Large artifacts remain on DGX and are not duplicated locally.
+Remote artifact paths below are relative to `${UPB_RESEARCH_ROOT}` unless
+stated. Large artifacts remain external and are not duplicated locally.
 
 ## Vast/Ada Phases 1–4
 
-Replay from a DGX checkout with the v2 environment and the original relative
-paths, for example:
+Replay from a configured research checkout with the original relative paths,
+for example:
 
 ```bash
-cd /home/gabriele/upb-remote-evacuation-20261129/upb-remote
-python .work/upb-remote/run_u1_baseline.py
-python .work/upb-remote/run_u2_audit.py
-python .work/upb-remote/run_p1_steering.py
-python .work/upb-remote/train_residual_p3.py
-python .work/upb-remote/factorized_v0.py
-python .work/upb-remote/codec_oracle_phase4.py
-python .work/upb-remote/phase4_local_objective.py
-python .work/upb-remote/train_phase4_wordband.py
+source /path/to/research/upb/config/local.env
+cd "$UPB_RESEARCH_ROOT"
+"$UPB_PYTHON" .work/upb-remote/run_u1_baseline.py
+"$UPB_PYTHON" .work/upb-remote/run_u2_audit.py
+"$UPB_PYTHON" .work/upb-remote/run_p1_steering.py
+"$UPB_PYTHON" .work/upb-remote/train_residual_p3.py
+"$UPB_PYTHON" .work/upb-remote/factorized_v0.py
+"$UPB_PYTHON" .work/upb-remote/codec_oracle_phase4.py
+"$UPB_PYTHON" .work/upb-remote/phase4_local_objective.py
+"$UPB_PYTHON" .work/upb-remote/train_phase4_wordband.py
 ```
 
 | ID | status and conclusion | source | primary artifacts |
@@ -72,13 +72,14 @@ Phase audit files: `legacy_vast_audits/PHASE5_AUDIT.json`,
 `scripts/vast_phase1_9/`; do not assume every script is still a valid current
 entry point without checking its recorded environment and artifact paths.
 
-## Dual-DGX experiments
+## Distributed-worker experiments
 
 Replay from the coordinator checkout:
 
 ```bash
-cd /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx
-/home/gabriele/mynah-s2s/.venv-v2/bin/python scripts/<script>.py ...
+source /path/to/research/upb/config/local.env
+cd "$UPB_COORDINATOR_ROOT"
+"$UPB_PYTHON" scripts/<script>.py ...
 ```
 
 | ID | status and conclusion | command/source | artifacts |

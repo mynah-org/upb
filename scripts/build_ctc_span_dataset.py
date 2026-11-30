@@ -5,7 +5,7 @@ import os
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
+ROOT = Path(os.environ.get("UPB_ROOT", "."))
 ALIGN = Path(os.environ.get("UPB_ALIGN", str(ROOT / "artifacts/microcorpus_ctc_alignment2/results.json")))
 OUT = Path(os.environ.get("UPB_OUT", str(ROOT / "datasets/microcorpus_ctc_spans")))
 

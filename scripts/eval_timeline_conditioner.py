@@ -16,8 +16,8 @@ try:
 except ModuleNotFoundError:
     read_recognizer = None
 
-ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
-sys.path.insert(0, os.environ.get("UPB_POCKET", "/root/upb-pocket-tts"))
+ROOT = Path(os.environ.get("UPB_ROOT", "."))
+sys.path.insert(0, os.environ.get("UPB_POCKET", "."))
 sys.path.insert(0, str(Path(__file__).parent))
 from pocket_tts import TTSModel
 from training.args import FlowArgs, OptimArgs, TrainArgs

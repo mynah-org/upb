@@ -47,7 +47,7 @@
           "loss": 0.6193162798881531
         }
       ],
-      "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-b/unseen_speaker/atomic_1500.safetensors",
+      "checkpoint": "${UPB_WORKER_B_ROOT}/unseen_speaker/atomic_1500.safetensors",
       "sha256": "3f7fffcaa38adcdba0d1100dc1f86d3c20b905ae583cb5693c82dfabc0f92b17"
     },
     "factorized": {
@@ -88,7 +88,7 @@
           "loss": 0.5358142256736755
         }
       ],
-      "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-b/unseen_speaker/factorized_1500.safetensors",
+      "checkpoint": "${UPB_WORKER_B_ROOT}/unseen_speaker/factorized_1500.safetensors",
       "sha256": "2958c1eea5d86bacb0c19aa7be9cae3bac9ec38c351c97f150dfbd8a39d998e9"
     }
   },

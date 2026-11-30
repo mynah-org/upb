@@ -19,11 +19,11 @@ import soundfile as sf
 import torch
 from torch import nn
 
-ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
+ROOT = Path(os.environ.get("UPB_ROOT", "."))
 sys.path[:0] = [
     str(ROOT / ".work/upb-remote"),
     str(Path(__file__).parent),
-    os.environ.get("UPB_POCKET", "/root/upb-pocket-tts"),
+    os.environ.get("UPB_POCKET", "."),
 ]
 from pocket_tts.data.audio_utils import convert_audio
 from pocket_tts import TTSModel

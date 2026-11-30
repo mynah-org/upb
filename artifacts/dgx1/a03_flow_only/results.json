@@ -52,7 +52,7 @@
           "target_frames": 4
         }
       ],
-      "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-a/a03_flow_only/atomic_800.safetensors",
+      "checkpoint": "${UPB_WORKER_A_ROOT}/a03_flow_only/atomic_800.safetensors",
       "sha256": "e5458167bc4bd89dc60891668479ea883bbdae75a556dafb1d1ca7cb8c9be55d"
     },
     "factorized": {
@@ -103,7 +103,7 @@
           "target_frames": 4
         }
       ],
-      "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-a/a03_flow_only/factorized_800.safetensors",
+      "checkpoint": "${UPB_WORKER_A_ROOT}/a03_flow_only/factorized_800.safetensors",
       "sha256": "5b6597d743cd32f2cddd629f50b6e527c9fcfa119ba5c7a729a5dd692b0a3f51"
     }
   },

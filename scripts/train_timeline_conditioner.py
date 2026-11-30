@@ -21,12 +21,12 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-sys.path.insert(0, os.environ.get("UPB_POCKET", "/root/upb-pocket-tts"))
+sys.path.insert(0, os.environ.get("UPB_POCKET", "."))
 from pocket_tts.data.audio_utils import convert_audio
 from training.args import FlowArgs, OptimArgs, TrainArgs
 from training.modules.builders import build_models
 
-ROOT = Path(os.environ.get("UPB_ROOT", "/root/upb-remote"))
+ROOT = Path(os.environ.get("UPB_ROOT", "."))
 MODEL = ROOT / "hf_v3"
 DATA = Path(os.environ.get("UPB_TIMELINE_DATA", str(ROOT / "datasets/doreco_beja_quantity")))
 OUT = Path(os.environ.get("UPB_TIMELINE_OUT", str(ROOT / "artifacts/phase8_timeline_conditioner")))

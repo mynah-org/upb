@@ -81,7 +81,7 @@ def main():
         except OSError:
             present = False
         if not present and "/root/upb-remote/" in str(audio_path):
-            mapped = Path(os.environ.get("UPB_ROOT", "/root/upb-remote")) / str(audio_path).split("/root/upb-remote/", 1)[1]
+            mapped = Path(os.environ.get("UPB_ROOT", ".")) / str(audio_path).split("/root/upb-remote/", 1)[1]
             audio_path = mapped
         x, sr = read_audio(audio_path)
         for target in row["targets"]:
