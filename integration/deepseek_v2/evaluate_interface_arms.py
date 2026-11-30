@@ -46,7 +46,9 @@ for name, item in chosen.items():
         "--checkpoint", item["checkpoint"], "--out", str(target),
         "--rows", "16", "--seeds", "11,29", "--max-frames", "375",
         "--prompt", "independent", "--device", "cuda",
-        "--path-map", "/root/upb-remote=" + str(runtime.parent.parent / "upb-remote"),
+        # ``runtime`` is the worker ``runs`` directory: runs/dgx2/worker-runtime/
+        # evac-root/upb-remote is the actual destination of the manifest paths.
+        "--path-map", "/root/upb-remote=" + str(runtime.parent.parent.parent / "upb-remote"),
     ]
     proc = subprocess.run(cmd, text=True, capture_output=True)
     (target / "launcher_stdout.txt").parent.mkdir(parents=True, exist_ok=True)
