@@ -138,6 +138,33 @@ release-quality phonetic claim is justified.
   waveform evaluator runs are `INCONCLUSIVE`, useful as calibration diagnostics
   only.
 
+## Autonomous campaign 2026-11-30: evaluator gate
+
+- C01 reproduced the waveform evaluator on 1,497 annotated Beja quantity
+  occurrences. The best pooled feature was spectral centroid (AUC `.622`),
+  but speaker-disjoint classifiers were weak at 120/180/240 ms windows:
+  `0.529/0.518`, `0.540/0.524` and `0.555/0.535` for AA-trained/ZH-tested and
+  ZH-trained/AA-tested directions. This is evaluator evidence, not model
+  evidence.
+- C02 measured 104 local counterfactual pairs without failures. Local and
+  global stretch produced nearly identical median periodicity deltas
+  (`-0.187` and `-0.193`) and spectral-centroid deltas (`-208.5` and
+  `-208.5` Hz). The migrated metadata has no full phone spans, so the
+  non-target-phone denominator was zero; this control is incomplete.
+- C03 tested within-utterance speaker normalization using nearby waveform
+  windows. Ratio features improved speaker-disjoint AUC to `.565` and `.586`
+  with bootstrap 95% intervals `[.516,.616]` and `[.525,.642]`, while delta
+  features were below chance (`.458` and `.471`). The weak ratio signal is
+  exploratory and does not meet the independent generated-speech milestone.
+
+Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
+implementation `24a921c` in `scripts/relative_acoustic_evaluator.py`.
+
+These runs eliminate “use the current fixed-window evaluator as a promotion
+gate” and “nearby-window deltas automatically remove speaker variation.” The
+ratio result keeps speaker-normalized acoustic contrasts viable, but a proper
+non-target-phone control and generated-speech localizer are still required.
+
 ## What is established versus open
 
 Established: reproducible loader/training lifecycle; distinct IPA tokenization;

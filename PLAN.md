@@ -143,23 +143,28 @@ phonetic claims require independent acoustic or blind/native evidence.
 
 ## Prioritized open TODOs for the next session
 
-1. Establish a robust generated-speech evaluator for at least one capability,
+- [x] Run the evaluator/counterfactual gate on the migrated Beja data. The
+  fixed-window and counterfactual controls are inconclusive; C03's ratio
+  signal is exploratory only.
+- [ ] Recover or regenerate a full phone-span manifest and rerun the counterfactual
+   gate with a real non-target-phone control and explicit failure denominator.
+- [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.
-2. Reproduce the Phase 8 atomic timeline battery only after fixing evaluator
+- [ ] Reproduce the Phase 8 atomic timeline battery only after fixing evaluator
    localization and global duration/EOS confounds; include neighboring-phone,
    speaker, context, seed and completeness controls.
-3. If a positive free-running signal survives those controls, test a genuinely
+- [ ] If a positive free-running signal survives those controls, test a genuinely
    different preservation/objective mechanism or generated-state alignment;
    do not repeat static residual/gain sweeps or the rejected norm penalty.
-4. Test compositionality on an excluded phone/context and then donor-only
+- [ ] Test compositionality on an excluded phone/context and then donor-only
    cross-language transfer. A route change or latent MSE change is insufficient.
-5. Decide whether the factorized representation is worth promotion only after
+- [ ] Decide whether the factorized representation is worth promotion only after
    an acoustic capability is verified. Preserve disabled-path parity and
    serving/streaming measurements.
-6. Keep the 21-to-N onboarding procedure scoped to frontend, reusable
+- [ ] Keep the 21-to-N onboarding procedure scoped to frontend, reusable
    capability, language correction and genuinely missing-capability stages;
    do not claim inventory/tokenizer coverage as acoustic competence.
-7. Before each GPU run, add a hypothesis, matched controls, budget and exact
+- [ ] Before each GPU run, add a hypothesis, matched controls, budget and exact
    artifact path to the registry. Update `STATE.md`, `NEXT.md` and this plan
    after completion or failure.

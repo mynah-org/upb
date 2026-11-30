@@ -8,7 +8,8 @@ namespace normalization. No new experiment was started for this handoff.
 - Local authoritative path: `research/upb/`.
 - Branch: `research/upb` (historical handoff branch:
   `upb-dual-dgx-research-20261129`).
-- Current commit: this normalization commit, based on handoff `f467db6`.
+- Current commit: campaign state after normalization and evaluator gate, based
+  on handoff `f467db6`.
 - Persistent worker implementation commit: `91fa20f`; the already-running
   workers intentionally retain that code commit and are not restarted for this
   documentation-only handoff.
@@ -87,15 +88,18 @@ DGX evacuation trees where applicable.
 
 ## Immediate next actions
 
-1. Read `FINDINGS.md` and `EXPERIMENTS.md`; treat the current result as no
-   promoted phonetic repair.
-2. Verify whether the persistent workers should be left running or stopped by
+1. Treat C01–C03 as evaluator diagnostics only: no promoted phonetic repair
+   followed. The fixed-window evaluator is weak under speaker-disjoint transfer;
+   C03 ratios are exploratory.
+2. Recover full phone spans before rerunning the counterfactual gate; the
+   current migrated metadata cannot supply a non-target-phone denominator.
+3. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
-3. For scientific continuation, first improve/validate an independent
+4. For scientific continuation, first improve/validate an independent
    generated-speech evaluator or choose a better measurable capability. The
    strongest next candidate is explicit text-derived timeline conditioning,
    but its Phase 8 signal is exploratory and Phase 9 preservation regularizer
    was negative.
-4. Before any new GPU run, record a new hypothesis/control in `PLAN.md`, a
+5. Before any new GPU run, record a new hypothesis/control in `PLAN.md`, a
    queue entry, and `EXPERIMENTS.jsonl`; do not repeat static residuals,
    uncalibrated duration proxies or identical timeline pilots.

@@ -1,23 +1,29 @@
 # Next
 
-1. Preserve A03/A04 as negative controls: flow-only and EOS/context variants
+1. C01–C03 evaluator gate completed on migrated Beja data: fixed-window
+   speaker-disjoint AUC remained weak, local/global counterfactual responses
+   were not separated, and within-utterance ratios were exploratory only. Do
+   not promote the evaluator or model from these results.
+2. Recover full phone spans before repeating counterfactual controls; the
+   current metadata has no non-target-phone denominator.
+3. Preserve A03/A04 as negative controls: flow-only and EOS/context variants
    both alter free-running timing without stable local quantity control.
-2. A06 also fails the same local-duration test after the 512-D `cond_embed`
+4. A06 also fails the same local-duration test after the 512-D `cond_embed`
    injection; the next DGX1 mechanism must model generated progress/EOS or use
    a stronger sequence-level objective, not another static plan residual.
-3. A07 adds causal current-state plus memory and still fails duration
+5. A07 adds causal current-state plus memory and still fails duration
    stability; stop adding small controllers without a sequence-level
    alignment/EOS objective or independently measured local acoustic target.
-4. Keep Spanish-r/quantity promotion closed: CTC exact-frame AUC 0.75 and
+6. Keep Spanish-r/quantity promotion closed: CTC exact-frame AUC 0.75 and
    Allosaurus duration AUC 0.523 are exploratory/negative diagnostics only;
    do not treat tool execution as calibration success; local-window AUC 0.639
    and 83.3% one-frame spans show insufficient localization/independence.
-5. Select the next DGX2 capability only with an independent real-speech
+7. Select the next Worker B capability only with an independent real-speech
    evaluator or a compact blind/native comparison; do not optimize another
    latent proxy by default.
-6. Run a separate unseen-speaker control if it can be matched without using
+8. Run a separate unseen-speaker control if it can be matched without using
    known-speaker gains as evidence of phonetic acquisition.
-7. Consolidate exact DGX commands, manifests, GPU ledger and listening cases;
+9. Consolidate exact worker commands, manifests, GPU ledger and listening cases;
    preserve all attempted outputs and keep the campaign active.
 
 8. Persistent execution is active: tmux `upb-queue-dgx1` and

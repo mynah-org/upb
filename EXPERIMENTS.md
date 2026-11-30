@@ -102,6 +102,28 @@ cd "$UPB_COORDINATOR_ROOT"
 | B10 | counterfactual acoustic pair generation `INCONCLUSIVE` | `counterfactual_acoustic_pairs.py --rows-per-speaker 30` | runtime B10 run directory |
 | B11 | waveform evaluator replication `INCONCLUSIVE` | `phonetic_evaluator.py --window-s 0.24` | runtime B11 run directory |
 
+## Autonomous campaign 2026-11-30
+
+These CPU-only calibration runs used the migrated Beja quantity metadata and
+did not change any queue state or start model training. The portable replay
+root is `${UPB_RESEARCH_ROOT}`.
+
+| ID | status and conclusion | command/source | artifacts |
+|---|---|---|---|
+| C01 | `INCONCLUSIVE`: fixed-window evaluator weak under speaker-disjoint transfer; window sweep did not resolve it | `phonetic_evaluator.py`, windows `.12/.18/.24` | `artifacts/campaign_20261130/quantity_evaluator_window*.json` |
+| C02 | `INCONCLUSIVE`: local counterfactuals execute, but non-target-phone control is unavailable without full phone spans | `counterfactual_acoustic_pairs.py --rows-per-speaker 30` | `artifacts/campaign_20261130/quantity_counterfactual_pairs.json` |
+| C03 | `EXPLORATORY_INCONCLUSIVE`: within-utterance ratios modestly improve speaker-disjoint calibration; no generated-speech claim | `relative_acoustic_evaluator.py`, commit `24a921c` | `artifacts/campaign_20261130/relative_quantity_evaluator.json` |
+
+Example commands:
+
+```bash
+source /path/to/research/upb/config/local.env
+cd /path/to/research/upb
+"$UPB_PYTHON" scripts/relative_acoustic_evaluator.py \
+  --metadata "$UPB_RESEARCH_ROOT/datasets/doreco_beja_quantity/metadata.jsonl" \
+  --out artifacts/campaign_20261130/relative_quantity_evaluator.json
+```
+
 ## Persistent infrastructure commands
 
 The current infrastructure source is `scripts/queue_worker.py` and
