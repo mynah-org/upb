@@ -122,6 +122,7 @@ The portable replay root is `${UPB_RESEARCH_ROOT}`.
 | C06 | `DECODED_DIAGNOSTIC_INCONCLUSIVE`: mini-lab short/long WAVs differ at expected target centers, but target-center and trailing-context placement confounds remain | `audit_mini_decoded_quantity.py` on historical `phase8_mini_phonetic_lab` outputs | `artifacts/campaign_20261130/mini_decoded_quantity_acoustic_audit.json` |
 | C07 | `EXPLORATORY_INCONCLUSIVE`: factorized quantity coding improves pooled held-out active-duration MSE for 4/5 base-vowel holdouts, but speaker-disjoint wins are only 4/10, 5/10 and 5/10 across the three features; no decoded claim | `compositional_acoustic_probe.py` on recovered full-phone metadata | `artifacts/campaign_20261130/compositional_acoustic_probe.json` |
 | C08 | `CONTROL_NEGATIVE`: duration-neutral resampling moves short duration toward natural long speech but drives periodicity/centroid out of natural distributions; not training supervision | `audit_synthetic_intervention_distribution.py` using C05 and full-phone metadata | `artifacts/campaign_20261130/synthetic_intervention_distribution_audit.json` |
+| C09 | `CONTROL_INCONCLUSIVE`: pitch-preserving Rubber Band edits keep non-duration shifts modest but do not produce a reliable local duration response | `rubberband_balanced_counterfactual.py` plus the distribution audit | `artifacts/campaign_20261130/quantity_counterfactual_pairs_rubberband.json`, `artifacts/campaign_20261130/rubberband_intervention_distribution_audit.json` |
 
 Example commands:
 

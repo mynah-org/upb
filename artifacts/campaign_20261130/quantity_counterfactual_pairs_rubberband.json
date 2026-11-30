@@ -1,0 +1,5001 @@
+{
+  "status": "PITCH_PRESERVING_DURATION_NEUTRAL_COUNTERFACTUAL_CALIBRATION",
+  "engine": "Rubber Band R2 CLI",
+  "rows": 60,
+  "target_pairs": 104,
+  "failures": [],
+  "factor": 1.5,
+  "total_duration_max_abs_error_s": 0.0,
+  "interventions": {
+    "balanced_target_up": {
+      "active_duration_s": {
+        "n": 104,
+        "mean": -0.00716346153846154,
+        "median": 0.0,
+        "p10": -0.07500000000000005,
+        "p90": 0.04500000000000001
+      },
+      "active_fraction": {
+        "n": 104,
+        "mean": -0.010316375794566615,
+        "median": 0.0,
+        "p10": -0.11762072344975057,
+        "p90": 0.09449604743083008
+      },
+      "periodicity": {
+        "n": 104,
+        "mean": -0.03291911823120207,
+        "median": -0.018111377762664027,
+        "p10": -0.11552926947579012,
+        "p90": 0.032074227400014664
+      },
+      "spectral_centroid_hz": {
+        "n": 104,
+        "mean": -15.056921901046723,
+        "median": -27.893583219425807,
+        "p10": -108.46880588816096,
+        "p90": 78.71711092291747
+      }
+    },
+    "balanced_non_target_up": {
+      "active_duration_s": {
+        "n": 99,
+        "mean": -0.0024747474747474777,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.006000000000000019
+      },
+      "active_fraction": {
+        "n": 99,
+        "mean": -0.0066072590951362095,
+        "median": 0.0,
+        "p10": -0.08405797101449278,
+        "p90": 0.05797101449275366
+      },
+      "periodicity": {
+        "n": 99,
+        "mean": -0.011336893474100577,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      },
+      "spectral_centroid_hz": {
+        "n": 99,
+        "mean": 18.37040407556157,
+        "median": 0.0,
+        "p10": 0.0,
+        "p90": 0.0
+      }
+    }
+  },
+  "interpretation": "Rubber Band pitch-preserving duration-neutral edits test whether a more natural controlled intervention preserves non-duration acoustics; this remains a diagnostic and not training supervision without naturalness validation.",
+  "records": [
+    {
+      "id": "beja1238-1000",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.12000000000000001,
+        "active_fraction": 0.4074074074074074,
+        "rms_center": 0.1713350501576979,
+        "rms_q90_q10": 42.28356889157309,
+        "periodicity": 0.4518517710776808,
+        "f0_hz": 149.53271028037383,
+        "spectral_centroid_hz": 708.4372277736464,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.16999999999999998,
+        "active_fraction": 0.5689655172413793,
+        "rms_center": 0.12780038819030212,
+        "rms_q90_q10": 32.55196063898901,
+        "periodicity": 0.4390278637317182,
+        "f0_hz": 149.53271028037383,
+        "spectral_centroid_hz": 673.6357704452843,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.37037037037037035,
+        "rms_center": 0.012464487763980658,
+        "rms_q90_q10": 36.346876672977004,
+        "periodicity": 0.20139663266693478,
+        "f0_hz": 115.94202898550725,
+        "spectral_centroid_hz": 1206.797498863995,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.06,
+        "end_s": 0.195
+      },
+      "non_target_span": {
+        "start_s": 0.060000000000002274,
+        "end_s": 0.15000000000000568
+      },
+      "total_duration_base_s": 0.388,
+      "total_duration_target_s": 0.388
+    },
+    {
+      "id": "beja1238-1000",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.09999999999999996,
+        "active_fraction": 0.46808510638297873,
+        "rms_center": 0.2138930416626169,
+        "rms_q90_q10": 51.643788311091875,
+        "periodicity": 0.7140897618104649,
+        "f0_hz": 231.8840579710145,
+        "spectral_centroid_hz": 756.710283218326,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.12499999999999999,
+        "active_fraction": 0.54,
+        "rms_center": 0.20153854956222478,
+        "rms_q90_q10": 53.46423546032714,
+        "periodicity": 0.7243865708518888,
+        "f0_hz": 231.8840579710145,
+        "spectral_centroid_hz": 699.5233413621486,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.09999999999999996,
+        "active_fraction": 0.425531914893617,
+        "rms_center": 0.2176016305869016,
+        "rms_q90_q10": 55.40149963132113,
+        "periodicity": 0.3580735004177538,
+        "f0_hz": 216.21621621621622,
+        "spectral_centroid_hz": 775.8453028721976,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.26499999999999996,
+        "end_s": 0.33999999999999997
+      },
+      "non_target_span": {
+        "start_s": 0.29000000000000625,
+        "end_s": 0.3400000000000034
+      },
+      "total_duration_base_s": 0.388,
+      "total_duration_target_s": 0.388
+    },
+    {
+      "id": "beja1238-1001",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.22999999999999995,
+        "active_fraction": 0.6231884057971014,
+        "rms_center": 0.16695874828000423,
+        "rms_q90_q10": 27.577942661733214,
+        "periodicity": 0.33505791910829996,
+        "f0_hz": 135.59322033898306,
+        "spectral_centroid_hz": 638.0671653899329,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.24999999999999997,
+        "active_fraction": 0.6811594202898551,
+        "rms_center": 0.13439688946685896,
+        "rms_q90_q10": 24.463869495418578,
+        "periodicity": 0.33493261740800245,
+        "f0_hz": 136.75213675213675,
+        "spectral_centroid_hz": 575.8837331728477,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.22999999999999995,
+        "active_fraction": 0.6231884057971014,
+        "rms_center": 0.16695874828000423,
+        "rms_q90_q10": 22.781091138271606,
+        "periodicity": 0.33505791910829996,
+        "f0_hz": 135.59322033898306,
+        "spectral_centroid_hz": 638.0671653899329,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.2,
+        "end_s": 0.32
+      },
+      "non_target_span": {
+        "start_s": 0.20000000000000284,
+        "end_s": 0.28000000000000114
+      },
+      "total_duration_base_s": 0.9710625,
+      "total_duration_target_s": 0.9710625
+    },
+    {
+      "id": "beja1238-1002",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.21,
+        "active_fraction": 0.7391304347826086,
+        "rms_center": 0.1659842938481871,
+        "rms_q90_q10": 3.9372603470190985,
+        "periodicity": 0.7168971746597729,
+        "f0_hz": 347.82608695652175,
+        "spectral_centroid_hz": 349.75903872713917,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.6666666666666666,
+        "rms_center": 0.06310179246892458,
+        "rms_q90_q10": 3.8996544757677403,
+        "periodicity": 0.3532544469111414,
+        "f0_hz": 166.66666666666666,
+        "spectral_centroid_hz": 371.840736616957,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.24000000000000002,
+        "active_fraction": 0.7971014492753623,
+        "rms_center": 0.1659842938481871,
+        "rms_q90_q10": 6.334037553804069,
+        "periodicity": 0.7168971746597729,
+        "f0_hz": 347.82608695652175,
+        "spectral_centroid_hz": 349.75903872713917,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.27,
+        "end_s": 0.315
+      },
+      "non_target_span": {
+        "start_s": 0.27000000000001023,
+        "end_s": 0.30000000000001137
+      },
+      "total_duration_base_s": 0.9470625,
+      "total_duration_target_s": 0.9470625
+    },
+    {
+      "id": "beja1238-1002",
+      "speaker": "beja1238_AA",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.18499999999999991,
+        "active_fraction": 0.6231884057971014,
+        "rms_center": 0.2565619445857621,
+        "rms_q90_q10": 5.490277102775971,
+        "periodicity": 0.5085067474524417,
+        "f0_hz": 168.42105263157896,
+        "spectral_centroid_hz": 870.2191179317895,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.15942028985507245,
+        "rms_center": 0.14912244224348492,
+        "rms_q90_q10": 2.679970167191853,
+        "periodicity": 0.3189654849351316,
+        "f0_hz": 410.2564102564103,
+        "spectral_centroid_hz": 952.7124480858654,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.19999999999999993,
+        "active_fraction": 0.6376811594202898,
+        "rms_center": 0.2565619445857621,
+        "rms_q90_q10": 5.998211251781411,
+        "periodicity": 0.5085067474524417,
+        "f0_hz": 168.42105263157896,
+        "spectral_centroid_hz": 870.2191179317895,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.419,
+        "end_s": 0.659
+      },
+      "non_target_span": {
+        "start_s": 0.41900000000001114,
+        "end_s": 0.5790000000000077
+      },
+      "total_duration_base_s": 0.9470625,
+      "total_duration_target_s": 0.9470625
+    },
+    {
+      "id": "beja1238-1003",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.11,
+        "active_fraction": 0.5362318840579711,
+        "rms_center": 0.22760307407844585,
+        "rms_q90_q10": 3.280829296352999,
+        "periodicity": 0.5668554283657398,
+        "f0_hz": 175.82417582417582,
+        "spectral_centroid_hz": 789.4057329094957,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.05500000000000001,
+        "active_fraction": 0.2463768115942029,
+        "rms_center": 0.19821129309973798,
+        "rms_q90_q10": 2.619777000561544,
+        "periodicity": 0.5577850824493248,
+        "f0_hz": 175.82417582417582,
+        "spectral_centroid_hz": 759.7028353160136,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.235,
+        "active_fraction": 0.6521739130434783,
+        "rms_center": 0.22760307407844585,
+        "rms_q90_q10": 3.6643683923720833,
+        "periodicity": 0.5668554283657398,
+        "f0_hz": 175.82417582417582,
+        "spectral_centroid_hz": 789.4057329094957,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.15,
+        "end_s": 0.315
+      },
+      "non_target_span": {
+        "start_s": 0.15000000000000568,
+        "end_s": 0.2600000000000051
+      },
+      "total_duration_base_s": 1.9850625,
+      "total_duration_target_s": 1.9850625
+    },
+    {
+      "id": "beja1238-1003",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.07500000000000005,
+        "active_fraction": 0.2463768115942029,
+        "rms_center": 0.19933815869435653,
+        "rms_q90_q10": 2.8472944843974983,
+        "periodicity": 0.392723963112842,
+        "f0_hz": 340.4255319148936,
+        "spectral_centroid_hz": 654.4304914663765,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.17391304347826086,
+        "rms_center": 0.16704000815827172,
+        "rms_q90_q10": 2.7523200889540917,
+        "periodicity": 0.4023292859932984,
+        "f0_hz": 340.4255319148936,
+        "spectral_centroid_hz": 585.7705942204514,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.07500000000000005,
+        "active_fraction": 0.2463768115942029,
+        "rms_center": 0.19933815869435653,
+        "rms_q90_q10": 2.8472944843974983,
+        "periodicity": 0.392723963112842,
+        "f0_hz": 340.4255319148936,
+        "spectral_centroid_hz": 654.4304914663765,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.37,
+        "end_s": 0.475
+      },
+      "non_target_span": {
+        "start_s": 0.37000000000000455,
+        "end_s": 0.4399999999999977
+      },
+      "total_duration_base_s": 1.9850625,
+      "total_duration_target_s": 1.9850625
+    },
+    {
+      "id": "beja1238-1004",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.11499999999999998,
+        "active_fraction": 0.463768115942029,
+        "rms_center": 0.1022681844452659,
+        "rms_q90_q10": 29.29653557233252,
+        "periodicity": 0.41897690922978215,
+        "f0_hz": 136.75213675213675,
+        "spectral_centroid_hz": 563.829474825966,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.16,
+        "active_fraction": 0.5362318840579711,
+        "rms_center": 0.05262676166874288,
+        "rms_q90_q10": 22.689647545643016,
+        "periodicity": 0.35538383716834293,
+        "f0_hz": 136.75213675213675,
+        "spectral_centroid_hz": 645.4212982067476,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.11999999999999987,
+        "active_fraction": 0.4057971014492754,
+        "rms_center": 0.1022681844452659,
+        "rms_q90_q10": 29.421425041206554,
+        "periodicity": 0.41897690922978215,
+        "f0_hz": 136.75213675213675,
+        "spectral_centroid_hz": 563.829474825966,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.557,
+        "end_s": 0.6920000000000001
+      },
+      "non_target_span": {
+        "start_s": 0.5570000000000022,
+        "end_s": 0.6470000000000056
+      },
+      "total_duration_base_s": 2.3880625,
+      "total_duration_target_s": 2.3880625
+    },
+    {
+      "id": "beja1238-1004",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.09999999999999996,
+        "active_fraction": 0.4927536231884058,
+        "rms_center": 0.09859129593870739,
+        "rms_q90_q10": 25.087187212812786,
+        "periodicity": 0.4764231620266476,
+        "f0_hz": 153.84615384615384,
+        "spectral_centroid_hz": 430.49983135708834,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.12499999999999999,
+        "active_fraction": 0.4782608695652174,
+        "rms_center": 0.07593552716390879,
+        "rms_q90_q10": 23.27678122308508,
+        "periodicity": 0.4608536171785881,
+        "f0_hz": 153.84615384615384,
+        "spectral_centroid_hz": 389.99957413535736,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.09999999999999996,
+        "active_fraction": 0.42028985507246375,
+        "rms_center": 0.09859129593870739,
+        "rms_q90_q10": 35.40437714208176,
+        "periodicity": 0.4764231620266476,
+        "f0_hz": 153.84615384615384,
+        "spectral_centroid_hz": 430.49983135708834,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.737,
+        "end_s": 0.842
+      },
+      "non_target_span": {
+        "start_s": 0.737000000000009,
+        "end_s": 0.8070000000000022
+      },
+      "total_duration_base_s": 2.3880625,
+      "total_duration_target_s": 2.3880625
+    },
+    {
+      "id": "beja1238-1005",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.08,
+        "active_fraction": 0.5245901639344263,
+        "rms_center": 0.12381627201660463,
+        "rms_q90_q10": 3.7251937563233715,
+        "periodicity": 0.4909609793164843,
+        "f0_hz": 158.41584158415841,
+        "spectral_centroid_hz": 734.7751218837403,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.075,
+        "active_fraction": 0.40625,
+        "rms_center": 0.09733625635901412,
+        "rms_q90_q10": 3.723774621704355,
+        "periodicity": 0.451237152335689,
+        "f0_hz": 158.41584158415841,
+        "spectral_centroid_hz": 643.7769957290342,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.085,
+        "active_fraction": 0.45901639344262296,
+        "rms_center": 0.12381627201660463,
+        "rms_q90_q10": 3.7251937563233715,
+        "periodicity": 0.4909609793164843,
+        "f0_hz": 158.41584158415841,
+        "spectral_centroid_hz": 734.7751218837403,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.11,
+        "end_s": 0.2
+      },
+      "non_target_span": {
+        "start_s": 0.10999999999999943,
+        "end_s": 0.1700000000000017
+      },
+      "total_duration_base_s": 1.172,
+      "total_duration_target_s": 1.172
+    },
+    {
+      "id": "beja1238-1005",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.12058055930196224,
+        "rms_q90_q10": 2.0189583387653043,
+        "periodicity": 0.6823740668624722,
+        "f0_hz": 213.33333333333334,
+        "spectral_centroid_hz": 902.8178973292969,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.09663238362979486,
+        "rms_q90_q10": 1.860155828923153,
+        "periodicity": 0.6785540028131715,
+        "f0_hz": 213.33333333333334,
+        "spectral_centroid_hz": 673.6462414744503,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.12058055930196224,
+        "rms_q90_q10": 2.0189583387653043,
+        "periodicity": 0.6823740668624722,
+        "f0_hz": 213.33333333333334,
+        "spectral_centroid_hz": 902.8178973292969,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.22,
+        "end_s": 0.325
+      },
+      "non_target_span": {
+        "start_s": 0.21999999999999886,
+        "end_s": 0.28999999999999204
+      },
+      "total_duration_base_s": 1.172,
+      "total_duration_target_s": 1.172
+    },
+    {
+      "id": "beja1238-1006",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.22499999999999998,
+        "active_fraction": 0.6086956521739131,
+        "rms_center": 0.09730312316103573,
+        "rms_q90_q10": 35.814312649292944,
+        "periodicity": 0.4516001182011812,
+        "f0_hz": 152.38095238095238,
+        "spectral_centroid_hz": 594.3849405609267,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.24,
+        "active_fraction": 0.6521739130434783,
+        "rms_center": 0.09121304570199618,
+        "rms_q90_q10": 40.760601612831834,
+        "periodicity": 0.41271650241984376,
+        "f0_hz": 148.14814814814815,
+        "spectral_centroid_hz": 494.89492644858467,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.21739130434782608,
+        "rms_center": 0.002017344019989819,
+        "rms_q90_q10": 28.90039585708949,
+        "periodicity": 0.33943408742902936,
+        "f0_hz": 484.8484848484849,
+        "spectral_centroid_hz": 1130.955292920294,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.3,
+        "end_s": 0.375
+      },
+      "non_target_span": {
+        "start_s": 0.29999999999999716,
+        "end_s": 0.3500000000000085
+      },
+      "total_duration_base_s": 0.632,
+      "total_duration_target_s": 0.632
+    },
+    {
+      "id": "beja1238-1007",
+      "speaker": "beja1238_AA",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.185,
+        "active_fraction": 0.5483870967741935,
+        "rms_center": 0.1767728937806799,
+        "rms_q90_q10": 18.61741333970916,
+        "periodicity": 0.517212653923696,
+        "f0_hz": 164.94845360824743,
+        "spectral_centroid_hz": 801.6821850288026,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.235,
+        "active_fraction": 0.6666666666666666,
+        "rms_center": 0.16563618933569355,
+        "rms_q90_q10": 16.609167591037572,
+        "periodicity": 0.5238475741130622,
+        "f0_hz": 166.66666666666666,
+        "spectral_centroid_hz": 714.1125733962423,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.19,
+        "active_fraction": 0.5645161290322581,
+        "rms_center": 0.1767728937806799,
+        "rms_q90_q10": 21.76319330669108,
+        "periodicity": 0.517212653923696,
+        "f0_hz": 164.94845360824743,
+        "spectral_centroid_hz": 801.6821850288026,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.1,
+        "end_s": 0.23500000000000001
+      },
+      "non_target_span": {
+        "start_s": 0.09999999999999432,
+        "end_s": 0.18999999999999773
+      },
+      "total_duration_base_s": 1.324,
+      "total_duration_target_s": 1.324
+    },
+    {
+      "id": "beja1238-1007",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.21499999999999994,
+        "active_fraction": 0.5942028985507246,
+        "rms_center": 0.06981181406353891,
+        "rms_q90_q10": 8.485445108853172,
+        "periodicity": 0.42688025845032557,
+        "f0_hz": 140.35087719298247,
+        "spectral_centroid_hz": 380.9356332593767,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.22499999999999995,
+        "active_fraction": 0.6086956521739131,
+        "rms_center": 0.0740757093315994,
+        "rms_q90_q10": 8.449797608505481,
+        "periodicity": 0.37356762947061317,
+        "f0_hz": 136.75213675213675,
+        "spectral_centroid_hz": 332.77652658258114,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.21499999999999994,
+        "active_fraction": 0.5942028985507246,
+        "rms_center": 0.06981181406353891,
+        "rms_q90_q10": 8.485445108853172,
+        "periodicity": 0.42688025845032557,
+        "f0_hz": 140.35087719298247,
+        "spectral_centroid_hz": 380.9356332593767,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.414,
+        "end_s": 0.474
+      },
+      "non_target_span": {
+        "start_s": 0.4140000000000015,
+        "end_s": 0.4539999999999935
+      },
+      "total_duration_base_s": 1.324,
+      "total_duration_target_s": 1.324
+    },
+    {
+      "id": "beja1238-1008",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.2898550724637681,
+        "rms_center": 0.05811036736274633,
+        "rms_q90_q10": 3.092364664976322,
+        "periodicity": 0.378206270297169,
+        "f0_hz": 123.07692307692308,
+        "spectral_centroid_hz": 369.49036208636625,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.37681159420289856,
+        "rms_center": 0.055647013924951694,
+        "rms_q90_q10": 3.857353963224978,
+        "periodicity": 0.3386778276398642,
+        "f0_hz": 123.07692307692308,
+        "spectral_centroid_hz": 348.5351174148185,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.34782608695652173,
+        "rms_center": 0.05811036736274633,
+        "rms_q90_q10": 3.5982679248037406,
+        "periodicity": 0.378206270297169,
+        "f0_hz": 123.07692307692308,
+        "spectral_centroid_hz": 369.49036208636625,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.6,
+        "end_s": 0.7005
+      },
+      "non_target_span": {
+        "start_s": 0.6000000000000085,
+        "end_s": 0.6670000000000016
+      },
+      "total_duration_base_s": 0.9760625,
+      "total_duration_target_s": 0.9760625
+    },
+    {
+      "id": "beja1238-1009",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.044444444444444446,
+        "rms_center": 0.057150524346379,
+        "rms_q90_q10": 2.3794821832849853,
+        "periodicity": 0.36809084262775416,
+        "f0_hz": 140.35087719298247,
+        "spectral_centroid_hz": 478.6284976074071,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.041666666666666664,
+        "rms_center": 0.052529477833607036,
+        "rms_q90_q10": 2.2517194510431047,
+        "periodicity": 0.40516941972269654,
+        "f0_hz": 139.1304347826087,
+        "spectral_centroid_hz": 413.1382221380307,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.2,
+        "rms_center": 0.057150524346379,
+        "rms_q90_q10": 3.033099407130233,
+        "periodicity": 0.36809084262775416,
+        "f0_hz": 140.35087719298247,
+        "spectral_centroid_hz": 478.6284976074071,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.03,
+        "end_s": 0.12
+      },
+      "non_target_span": {
+        "start_s": 0.030000000000001137,
+        "end_s": 0.09000000000000341
+      },
+      "total_duration_base_s": 0.913,
+      "total_duration_target_s": 0.913
+    },
+    {
+      "id": "beja1238-1009",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.265,
+        "active_fraction": 0.7246376811594203,
+        "rms_center": 0.07417455413216989,
+        "rms_q90_q10": 14.638058005178477,
+        "periodicity": 0.4864897660186427,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 638.1704827394959,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.28,
+        "active_fraction": 0.7681159420289855,
+        "rms_center": 0.054153995714003915,
+        "rms_q90_q10": 14.102730305284885,
+        "periodicity": 0.48726579681893184,
+        "f0_hz": 164.94845360824743,
+        "spectral_centroid_hz": 538.7560998082972,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.25,
+        "active_fraction": 0.7101449275362319,
+        "rms_center": 0.07417455413216989,
+        "rms_q90_q10": 14.111418492354863,
+        "periodicity": 0.4864897660186427,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 638.1704827394959,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.16,
+        "end_s": 0.265
+      },
+      "non_target_span": {
+        "start_s": 0.1599999999999966,
+        "end_s": 0.23000000000000398
+      },
+      "total_duration_base_s": 0.913,
+      "total_duration_target_s": 0.913
+    },
+    {
+      "id": "beja1238-1010",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.065,
+        "active_fraction": 0.5535714285714286,
+        "rms_center": 0.07313574223355211,
+        "rms_q90_q10": 4.349022871885718,
+        "periodicity": 0.39052477966752375,
+        "f0_hz": 144.14414414414415,
+        "spectral_centroid_hz": 647.9087108079055,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.06,
+        "active_fraction": 0.5,
+        "rms_center": 0.06707105233093934,
+        "rms_q90_q10": 4.2687242138800965,
+        "periodicity": 0.24732645975142142,
+        "f0_hz": 133.33333333333334,
+        "spectral_centroid_hz": 659.0526526015492,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.07,
+        "active_fraction": 0.4642857142857143,
+        "rms_center": 0.07313574223355211,
+        "rms_q90_q10": 4.293669289903667,
+        "periodicity": 0.39052477966752375,
+        "f0_hz": 144.14414414414415,
+        "spectral_centroid_hz": 647.9087108079055,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.09,
+        "end_s": 0.16499999999999998
+      },
+      "non_target_span": {
+        "start_s": 0.09000000000000341,
+        "end_s": 0.14000000000000057
+      },
+      "total_duration_base_s": 1.394,
+      "total_duration_target_s": 1.394
+    },
+    {
+      "id": "beja1238-1010",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.11029405661850733,
+        "rms_q90_q10": 2.361122533592651,
+        "periodicity": 0.42213110762913375,
+        "f0_hz": 347.82608695652175,
+        "spectral_centroid_hz": 708.0447660588366,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.10636623741464114,
+        "rms_q90_q10": 1.8595241208184408,
+        "periodicity": 0.4525692419352856,
+        "f0_hz": 347.82608695652175,
+        "spectral_centroid_hz": 656.4422120581611,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.11029405661850733,
+        "rms_q90_q10": 2.3090971868506,
+        "periodicity": 0.42213110762913375,
+        "f0_hz": 347.82608695652175,
+        "spectral_centroid_hz": 708.0447660588366,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.19,
+        "end_s": 0.325
+      },
+      "non_target_span": {
+        "start_s": 0.19000000000001194,
+        "end_s": 0.28000000000000114
+      },
+      "total_duration_base_s": 1.394,
+      "total_duration_target_s": 1.394
+    },
+    {
+      "id": "beja1238-1011",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.05499999999999999,
+        "active_fraction": 0.576271186440678,
+        "rms_center": 0.04585127768003161,
+        "rms_q90_q10": 7.084673578648824,
+        "periodicity": 0.20269958688161918,
+        "f0_hz": 145.45454545454547,
+        "spectral_centroid_hz": 690.6701789696941,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.05499999999999999,
+        "active_fraction": 0.5573770491803278,
+        "rms_center": 0.049741413155728144,
+        "rms_q90_q10": 6.8765085069787215,
+        "periodicity": 0.35131879202665267,
+        "f0_hz": 142.85714285714286,
+        "spectral_centroid_hz": 691.1863639023305,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.065,
+        "active_fraction": 0.559322033898305,
+        "rms_center": 0.04585127768003161,
+        "rms_q90_q10": 6.982075181364396,
+        "periodicity": 0.20269958688161918,
+        "f0_hz": 145.45454545454547,
+        "spectral_centroid_hz": 690.6701789696941,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.11,
+        "end_s": 0.16999999999999998
+      },
+      "non_target_span": {
+        "start_s": 0.10999999999999943,
+        "end_s": 0.15000000000000568
+      },
+      "total_duration_base_s": 1.3330625,
+      "total_duration_target_s": 1.3330625
+    },
+    {
+      "id": "beja1238-1011",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.23499999999999996,
+        "active_fraction": 0.6521739130434783,
+        "rms_center": 0.10756964281455388,
+        "rms_q90_q10": 5.096006903962875,
+        "periodicity": 0.42509931853463906,
+        "f0_hz": 144.14414414414415,
+        "spectral_centroid_hz": 672.3012673012793,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.12999999999999998,
+        "active_fraction": 0.6666666666666666,
+        "rms_center": 0.09932030986153748,
+        "rms_q90_q10": 3.6336802498873024,
+        "periodicity": 0.46320457008972615,
+        "f0_hz": 145.45454545454547,
+        "spectral_centroid_hz": 619.9568499136228,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.23499999999999996,
+        "active_fraction": 0.6521739130434783,
+        "rms_center": 0.10756964281455388,
+        "rms_q90_q10": 5.188500127398618,
+        "periodicity": 0.42509931853463906,
+        "f0_hz": 144.14414414414415,
+        "spectral_centroid_hz": 672.3012673012793,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.18,
+        "end_s": 0.315
+      },
+      "non_target_span": {
+        "start_s": 0.18000000000000682,
+        "end_s": 0.269999999999996
+      },
+      "total_duration_base_s": 1.3330625,
+      "total_duration_target_s": 1.3330625
+    },
+    {
+      "id": "beja1238-1012",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.5208333333333334,
+        "rms_center": 0.08556553684339538,
+        "rms_q90_q10": 3.2277586340839632,
+        "periodicity": 0.402648746253591,
+        "f0_hz": 132.23140495867767,
+        "spectral_centroid_hz": 681.4395912963649,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.02,
+        "active_fraction": 0.3469387755102041,
+        "rms_center": 0.09794749382052417,
+        "rms_q90_q10": 3.1193892702889237,
+        "periodicity": 0.3524171959933413,
+        "f0_hz": 320.0,
+        "spectral_centroid_hz": 680.9175870274851,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.4583333333333333,
+        "rms_center": 0.08556553684339538,
+        "rms_q90_q10": 3.19756821971503,
+        "periodicity": 0.402648746253591,
+        "f0_hz": 132.23140495867767,
+        "spectral_centroid_hz": 681.4395912963649,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.06,
+        "end_s": 0.105
+      },
+      "non_target_span": {
+        "start_s": 0.060000000000002274,
+        "end_s": 0.09000000000000341
+      },
+      "total_duration_base_s": 0.9080625,
+      "total_duration_target_s": 0.9080625
+    },
+    {
+      "id": "beja1238-1012",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.075,
+        "active_fraction": 0.36231884057971014,
+        "rms_center": 0.13084921648805736,
+        "rms_q90_q10": 2.6715005830781027,
+        "periodicity": 0.42423301399540847,
+        "f0_hz": 146.78899082568807,
+        "spectral_centroid_hz": 707.7509804346132,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.1036302392314208,
+        "rms_q90_q10": 1.7824299596399118,
+        "periodicity": 0.40661331308995485,
+        "f0_hz": 146.78899082568807,
+        "spectral_centroid_hz": 595.7007898606736,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.075,
+        "active_fraction": 0.36231884057971014,
+        "rms_center": 0.13084921648805736,
+        "rms_q90_q10": 2.693856914348246,
+        "periodicity": 0.42423301399540847,
+        "f0_hz": 146.78899082568807,
+        "spectral_centroid_hz": 707.7509804346132,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.12,
+        "end_s": 0.3
+      },
+      "non_target_span": {
+        "start_s": 0.12000000000000455,
+        "end_s": 0.2400000000000091
+      },
+      "total_duration_base_s": 0.9080625,
+      "total_duration_target_s": 0.9080625
+    },
+    {
+      "id": "beja1238-1013",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.15499999999999997,
+        "active_fraction": 0.5283018867924528,
+        "rms_center": 0.09537684546865197,
+        "rms_q90_q10": 20.412694236424407,
+        "periodicity": 0.5097559126937656,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 547.3010953993517,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.19999999999999998,
+        "active_fraction": 0.6491228070175439,
+        "rms_center": 0.0730469033220999,
+        "rms_q90_q10": 17.479279482359598,
+        "periodicity": 0.47992609860502483,
+        "f0_hz": 161.6161616161616,
+        "spectral_centroid_hz": 460.88331029888894,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.15999999999999998,
+        "active_fraction": 0.5471698113207547,
+        "rms_center": 0.09537684546865197,
+        "rms_q90_q10": 22.181607402346167,
+        "periodicity": 0.5097559126937656,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 547.3010953993517,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.06,
+        "end_s": 0.18
+      },
+      "non_target_span": {
+        "start_s": 0.060000000000002274,
+        "end_s": 0.14000000000000057
+      },
+      "total_duration_base_s": 1.5270625,
+      "total_duration_target_s": 1.5270625
+    },
+    {
+      "id": "beja1238-1013",
+      "speaker": "beja1238_AA",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.24999999999999997,
+        "active_fraction": 0.7391304347826086,
+        "rms_center": 0.07656286722572665,
+        "rms_q90_q10": 16.86015345153363,
+        "periodicity": 0.3426713544975149,
+        "f0_hz": 134.45378151260505,
+        "spectral_centroid_hz": 565.4598861165041,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.275,
+        "active_fraction": 0.7536231884057971,
+        "rms_center": 0.07212032960055655,
+        "rms_q90_q10": 17.373008213187678,
+        "periodicity": 0.34313551031030914,
+        "f0_hz": 134.45378151260505,
+        "spectral_centroid_hz": 528.9441297939339,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.24999999999999997,
+        "active_fraction": 0.7391304347826086,
+        "rms_center": 0.07656286722572665,
+        "rms_q90_q10": 16.435694211646574,
+        "periodicity": 0.3426713544975149,
+        "f0_hz": 134.45378151260505,
+        "spectral_centroid_hz": 565.4598861165041,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.716,
+        "end_s": 0.8959999999999999
+      },
+      "non_target_span": {
+        "start_s": 0.7160000000000082,
+        "end_s": 0.8359999999999985
+      },
+      "total_duration_base_s": 1.5270625,
+      "total_duration_target_s": 1.5270625
+    },
+    {
+      "id": "beja1238-1014",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.07072221809601803,
+        "rms_q90_q10": 2.0489834931775563,
+        "periodicity": 0.26520225809736697,
+        "f0_hz": 114.28571428571429,
+        "spectral_centroid_hz": 544.0855290479072,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.3888888888888889,
+        "rms_center": 0.06132119664558244,
+        "rms_q90_q10": 3.239784381854369,
+        "periodicity": 0.2101170887869147,
+        "f0_hz": 114.28571428571429,
+        "spectral_centroid_hz": 514.1935353776564,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": null,
+      "target_span_after_edit": {
+        "start_s": 0.5630000000000001,
+        "end_s": 0.779
+      },
+      "non_target_span": null,
+      "total_duration_base_s": 0.7790625,
+      "total_duration_target_s": 0.7790625
+    },
+    {
+      "id": "beja1238-1015",
+      "speaker": "beja1238_AA",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.19117647058823528,
+        "rms_center": 0.0912953672041164,
+        "rms_q90_q10": 2.5809630450236565,
+        "periodicity": 0.4245464671878079,
+        "f0_hz": 129.03225806451613,
+        "spectral_centroid_hz": 498.19719827139687,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.08716564144411737,
+        "rms_q90_q10": 1.819114870038374,
+        "periodicity": 0.4102048885292418,
+        "f0_hz": 130.08130081300814,
+        "spectral_centroid_hz": 497.36725685498226,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.22058823529411764,
+        "rms_center": 0.0912953672041164,
+        "rms_q90_q10": 2.5816970942676964,
+        "periodicity": 0.4245464671878079,
+        "f0_hz": 129.03225806451613,
+        "spectral_centroid_hz": 498.19719827139687,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.1,
+        "end_s": 0.325
+      },
+      "non_target_span": {
+        "start_s": 0.09999999999999432,
+        "end_s": 0.25
+      },
+      "total_duration_base_s": 0.4940625,
+      "total_duration_target_s": 0.4940625
+    },
+    {
+      "id": "beja1238-1015",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.375,
+        "rms_center": 0.04792785640981951,
+        "rms_q90_q10": 2.7957492448618186,
+        "periodicity": 0.3346042818779729,
+        "f0_hz": 114.28571428571429,
+        "spectral_centroid_hz": 420.1919319387535,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.4727272727272727,
+        "rms_center": 0.05043649029076467,
+        "rms_q90_q10": 3.260720880822335,
+        "periodicity": 0.3402494066019526,
+        "f0_hz": 114.28571428571429,
+        "spectral_centroid_hz": 312.5271401093831,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.5178571428571429,
+        "rms_center": 0.03467347960107993,
+        "rms_q90_q10": 5.073196619414971,
+        "periodicity": 0.28569136687161123,
+        "f0_hz": 115.10791366906474,
+        "spectral_centroid_hz": 297.00023711520595,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.36,
+        "end_s": 0.40499999999999997
+      },
+      "non_target_span": {
+        "start_s": 0.35999999999999943,
+        "end_s": 0.39000000000000057
+      },
+      "total_duration_base_s": 0.4940625,
+      "total_duration_target_s": 0.4940625
+    },
+    {
+      "id": "beja1238-1016",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.11,
+        "active_fraction": 0.3220338983050847,
+        "rms_center": 0.255327393853481,
+        "rms_q90_q10": 52.94393612548653,
+        "periodicity": 0.530988184373783,
+        "f0_hz": 333.3333333333333,
+        "spectral_centroid_hz": 672.440836021478,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.15,
+        "active_fraction": 0.42857142857142855,
+        "rms_center": 0.24775837152143482,
+        "rms_q90_q10": 61.09834775822213,
+        "periodicity": 0.5743665304598331,
+        "f0_hz": 333.3333333333333,
+        "spectral_centroid_hz": 624.5933240242381,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.115,
+        "active_fraction": 0.3389830508474576,
+        "rms_center": 0.255327393853481,
+        "rms_q90_q10": 60.07960828744069,
+        "periodicity": 0.530988184373783,
+        "f0_hz": 333.3333333333333,
+        "spectral_centroid_hz": 672.440836021478,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.09,
+        "end_s": 0.21
+      },
+      "non_target_span": {
+        "start_s": 0.09000000000000341,
+        "end_s": 0.1700000000000017
+      },
+      "total_duration_base_s": 1.201,
+      "total_duration_target_s": 1.201
+    },
+    {
+      "id": "beja1238-1016",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.13499999999999998,
+        "active_fraction": 0.4492753623188406,
+        "rms_center": 0.12523440340000577,
+        "rms_q90_q10": 23.533316881304227,
+        "periodicity": 0.3054269052088412,
+        "f0_hz": 132.23140495867767,
+        "spectral_centroid_hz": 543.1231986413509,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.17500000000000002,
+        "active_fraction": 0.5072463768115942,
+        "rms_center": 0.08379344224104858,
+        "rms_q90_q10": 16.709084070312816,
+        "periodicity": 0.29629474604847117,
+        "f0_hz": 132.23140495867767,
+        "spectral_centroid_hz": 404.7039660212696,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.13499999999999998,
+        "active_fraction": 0.4492753623188406,
+        "rms_center": 0.12523440340000577,
+        "rms_q90_q10": 23.533316881304227,
+        "periodicity": 0.3054269052088412,
+        "f0_hz": 132.23140495867767,
+        "spectral_centroid_hz": 543.1231986413509,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.35,
+        "end_s": 0.485
+      },
+      "non_target_span": {
+        "start_s": 0.3500000000000085,
+        "end_s": 0.4399999999999977
+      },
+      "total_duration_base_s": 1.201,
+      "total_duration_target_s": 1.201
+    },
+    {
+      "id": "beja1238-1017",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.24499999999999997,
+        "active_fraction": 0.7246376811594203,
+        "rms_center": 0.10989410094586459,
+        "rms_q90_q10": 11.964681216148453,
+        "periodicity": 0.3717455105319994,
+        "f0_hz": 139.1304347826087,
+        "spectral_centroid_hz": 564.3168141760797,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.22999999999999995,
+        "active_fraction": 0.7391304347826086,
+        "rms_center": 0.07665598724095314,
+        "rms_q90_q10": 9.940102147441477,
+        "periodicity": 0.36630695340480707,
+        "f0_hz": 139.1304347826087,
+        "spectral_centroid_hz": 437.17371665934604,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.165,
+        "active_fraction": 0.6956521739130435,
+        "rms_center": 0.10989410094586459,
+        "rms_q90_q10": 11.768344722105176,
+        "periodicity": 0.3717455105319994,
+        "f0_hz": 139.1304347826087,
+        "spectral_centroid_hz": 564.3168141760797,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.38,
+        "end_s": 0.554
+      },
+      "non_target_span": {
+        "start_s": 0.38000000000000966,
+        "end_s": 0.4960000000000093
+      },
+      "total_duration_base_s": 1.792,
+      "total_duration_target_s": 1.792
+    },
+    {
+      "id": "beja1238-1017",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.21500000000000005,
+        "active_fraction": 0.7101449275362319,
+        "rms_center": 0.06961378819295723,
+        "rms_q90_q10": 21.486116773340875,
+        "periodicity": 0.41186933185883173,
+        "f0_hz": 126.98412698412699,
+        "spectral_centroid_hz": 368.27359892402126,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.22999999999999995,
+        "active_fraction": 0.7391304347826086,
+        "rms_center": 0.07406590479443355,
+        "rms_q90_q10": 23.466203869815082,
+        "periodicity": 0.37888969412050616,
+        "f0_hz": 125.98425196850394,
+        "spectral_centroid_hz": 326.4007117758207,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.21999999999999995,
+        "active_fraction": 0.6086956521739131,
+        "rms_center": 0.06961378819295723,
+        "rms_q90_q10": 31.14565801883656,
+        "periodicity": 0.41186933185883173,
+        "f0_hz": 126.98412698412699,
+        "spectral_centroid_hz": 368.27359892402126,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 1.176,
+        "end_s": 1.236
+      },
+      "non_target_span": {
+        "start_s": 1.176000000000002,
+        "end_s": 1.2160000000000082
+      },
+      "total_duration_base_s": 1.792,
+      "total_duration_target_s": 1.792
+    },
+    {
+      "id": "beja1238-1018",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.135,
+        "active_fraction": 0.5797101449275363,
+        "rms_center": 0.25950902329897213,
+        "rms_q90_q10": 5.993521950279509,
+        "periodicity": 0.6259836122224539,
+        "f0_hz": 363.6363636363636,
+        "spectral_centroid_hz": 767.2909298709416,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.18500000000000003,
+        "active_fraction": 0.6231884057971014,
+        "rms_center": 0.08942526510896404,
+        "rms_q90_q10": 4.5506746712981165,
+        "periodicity": 0.47196270836202103,
+        "f0_hz": 179.77528089887642,
+        "spectral_centroid_hz": 1155.98017927098,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.13999999999999996,
+        "active_fraction": 0.5507246376811594,
+        "rms_center": 0.25950902329897213,
+        "rms_q90_q10": 5.993521950279509,
+        "periodicity": 0.6259836122224539,
+        "f0_hz": 363.6363636363636,
+        "spectral_centroid_hz": 767.2909298709416,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.17,
+        "end_s": 0.335
+      },
+      "non_target_span": {
+        "start_s": 0.1700000000000017,
+        "end_s": 0.28000000000000114
+      },
+      "total_duration_base_s": 2.397,
+      "total_duration_target_s": 2.397
+    },
+    {
+      "id": "beja1238-1018",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.11594202898550725,
+        "rms_center": 0.1793439605256543,
+        "rms_q90_q10": 2.521920967993404,
+        "periodicity": 0.5169090286289633,
+        "f0_hz": 179.77528089887642,
+        "spectral_centroid_hz": 653.2921957570265,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.14492753623188406,
+        "rms_center": 0.16352555667601057,
+        "rms_q90_q10": 2.847164421035205,
+        "periodicity": 0.5484744585180753,
+        "f0_hz": 175.82417582417582,
+        "spectral_centroid_hz": 583.6405400325347,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.18840579710144928,
+        "rms_center": 0.1793439605256543,
+        "rms_q90_q10": 3.2825666230603985,
+        "periodicity": 0.5169090286289633,
+        "f0_hz": 179.77528089887642,
+        "spectral_centroid_hz": 653.2921957570265,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.33,
+        "end_s": 0.39
+      },
+      "non_target_span": {
+        "start_s": 0.3299999999999983,
+        "end_s": 0.37000000000000455
+      },
+      "total_duration_base_s": 2.397,
+      "total_duration_target_s": 2.397
+    },
+    {
+      "id": "beja1238-1019",
+      "speaker": "beja1238_AA",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.2898550724637681,
+        "rms_center": 0.15078574073995257,
+        "rms_q90_q10": 3.5611014280513125,
+        "periodicity": 0.5066608135361008,
+        "f0_hz": 168.42105263157896,
+        "spectral_centroid_hz": 669.7725726859923,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.36231884057971014,
+        "rms_center": 0.06776494592639391,
+        "rms_q90_q10": 4.037860613643171,
+        "periodicity": 0.4050539611034523,
+        "f0_hz": 170.2127659574468,
+        "spectral_centroid_hz": 968.0178653458786,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.2898550724637681,
+        "rms_center": 0.15078574073995257,
+        "rms_q90_q10": 3.5611014280513125,
+        "periodicity": 0.5066608135361008,
+        "f0_hz": 168.42105263157896,
+        "spectral_centroid_hz": 669.7725726859923,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.27,
+        "end_s": 0.405
+      },
+      "non_target_span": {
+        "start_s": 0.269999999999996,
+        "end_s": 0.35999999999999943
+      },
+      "total_duration_base_s": 1.714,
+      "total_duration_target_s": 1.714
+    },
+    {
+      "id": "beja1238-1019",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.1595172789394869,
+        "rms_q90_q10": 1.6275613020575805,
+        "periodicity": 0.5568435767248566,
+        "f0_hz": 333.3333333333333,
+        "spectral_centroid_hz": 556.9297168744241,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.07505151506321109,
+        "rms_q90_q10": 1.7374703174123838,
+        "periodicity": 0.35425035999289245,
+        "f0_hz": 168.42105263157896,
+        "spectral_centroid_hz": 876.3157922125282,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.1595172789394869,
+        "rms_q90_q10": 1.749406212856058,
+        "periodicity": 0.5568435767248566,
+        "f0_hz": 333.3333333333333,
+        "spectral_centroid_hz": 556.9297168744241,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.863,
+        "end_s": 0.9259999999999999
+      },
+      "non_target_span": {
+        "start_s": 0.8629999999999995,
+        "end_s": 0.9050000000000011
+      },
+      "total_duration_base_s": 1.714,
+      "total_duration_target_s": 1.714
+    },
+    {
+      "id": "beja1238-1020",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.05000000000000003,
+        "active_fraction": 0.10144927536231885,
+        "rms_center": 0.12031343321524575,
+        "rms_q90_q10": 2.4967175268272745,
+        "periodicity": 0.5037081610470184,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 734.1850147077162,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.059999999999999984,
+        "active_fraction": 0.2753623188405797,
+        "rms_center": 0.1101444811698872,
+        "rms_q90_q10": 2.6052695559235346,
+        "periodicity": 0.49654161616475534,
+        "f0_hz": 158.41584158415841,
+        "spectral_centroid_hz": 713.1205494295067,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.05000000000000003,
+        "active_fraction": 0.11594202898550725,
+        "rms_center": 0.12031343321524575,
+        "rms_q90_q10": 2.5193873104128834,
+        "periodicity": 0.5037081610470184,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 734.1850147077162,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.31,
+        "end_s": 0.45999999999999996
+      },
+      "non_target_span": {
+        "start_s": 0.3100000000000023,
+        "end_s": 0.4099999999999966
+      },
+      "total_duration_base_s": 1.0340625,
+      "total_duration_target_s": 1.0340625
+    },
+    {
+      "id": "beja1238-1020",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.10178214959043413,
+        "rms_q90_q10": 1.9509528147800352,
+        "periodicity": 0.49062960614345413,
+        "f0_hz": 156.86274509803923,
+        "spectral_centroid_hz": 570.0488787714315,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.09876634853967822,
+        "rms_q90_q10": 2.0258530972556374,
+        "periodicity": 0.47346310655037427,
+        "f0_hz": 155.3398058252427,
+        "spectral_centroid_hz": 428.981808254415,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.10178214959043413,
+        "rms_q90_q10": 1.952147891392172,
+        "periodicity": 0.49062960614345413,
+        "f0_hz": 156.86274509803923,
+        "spectral_centroid_hz": 570.0488787714315,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.46,
+        "end_s": 0.55
+      },
+      "non_target_span": {
+        "start_s": 0.46000000000000796,
+        "end_s": 0.519999999999996
+      },
+      "total_duration_base_s": 1.0340625,
+      "total_duration_target_s": 1.0340625
+    },
+    {
+      "id": "beja1238-1021",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.06000000000000001,
+        "active_fraction": 0.38095238095238093,
+        "rms_center": 0.0840485181499167,
+        "rms_q90_q10": 4.26945660396512,
+        "periodicity": 0.393329389311901,
+        "f0_hz": 146.78899082568807,
+        "spectral_centroid_hz": 535.6017817045087,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.06500000000000002,
+        "active_fraction": 0.3333333333333333,
+        "rms_center": 0.08001748229830434,
+        "rms_q90_q10": 4.222657565352173,
+        "periodicity": 0.37896302781213825,
+        "f0_hz": 145.45454545454547,
+        "spectral_centroid_hz": 384.44317661446826,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.05500000000000001,
+        "active_fraction": 0.12698412698412698,
+        "rms_center": 0.0840485181499167,
+        "rms_q90_q10": 2.5562654591777165,
+        "periodicity": 0.393329389311901,
+        "f0_hz": 146.78899082568807,
+        "spectral_centroid_hz": 535.6017817045087,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.12,
+        "end_s": 0.21
+      },
+      "non_target_span": {
+        "start_s": 0.11999999999999034,
+        "end_s": 0.1799999999999926
+      },
+      "total_duration_base_s": 1.171,
+      "total_duration_target_s": 1.171
+    },
+    {
+      "id": "beja1238-1021",
+      "speaker": "beja1238_AA",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.07398412437938702,
+        "rms_q90_q10": 1.8861465417416137,
+        "periodicity": 0.4201371056037557,
+        "f0_hz": 145.45454545454547,
+        "spectral_centroid_hz": 705.5962453689614,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.07037219043488183,
+        "rms_q90_q10": 2.01997559789511,
+        "periodicity": 0.41791655731956107,
+        "f0_hz": 145.45454545454547,
+        "spectral_centroid_hz": 679.0279174028817,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.275,
+        "active_fraction": 0.7536231884057971,
+        "rms_center": 0.04978078598241573,
+        "rms_q90_q10": 4.211941141676449,
+        "periodicity": 0.35598907487461245,
+        "f0_hz": 145.45454545454547,
+        "spectral_centroid_hz": 805.3090457570987,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.81,
+        "end_s": 1.05
+      },
+      "non_target_span": {
+        "start_s": 0.8099999999999881,
+        "end_s": 0.9699999999999989
+      },
+      "total_duration_base_s": 1.171,
+      "total_duration_target_s": 1.171
+    },
+    {
+      "id": "beja1238-1023",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.30000000000000004,
+        "active_fraction": 0.8260869565217391,
+        "rms_center": 0.1302964036518826,
+        "rms_q90_q10": 18.991498118252288,
+        "periodicity": 0.5561654613538921,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 862.8055806954753,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.215,
+        "active_fraction": 0.6086956521739131,
+        "rms_center": 0.11600411612673676,
+        "rms_q90_q10": 3.635755396510031,
+        "periodicity": 0.5539554602726681,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 791.3402799835886,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.22499999999999995,
+        "active_fraction": 0.7681159420289855,
+        "rms_center": 0.1302964036518826,
+        "rms_q90_q10": 10.383939147183325,
+        "periodicity": 0.5561654613538921,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 862.8055806954753,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.381,
+        "end_s": 0.606
+      },
+      "non_target_span": {
+        "start_s": 0.3810000000000002,
+        "end_s": 0.5310000000000059
+      },
+      "total_duration_base_s": 1.924,
+      "total_duration_target_s": 1.924
+    },
+    {
+      "id": "beja1238-1023",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.12000000000000009,
+        "active_fraction": 0.5362318840579711,
+        "rms_center": 0.09022781345983984,
+        "rms_q90_q10": 31.38200999832302,
+        "periodicity": 0.4652062345903613,
+        "f0_hz": 152.38095238095238,
+        "spectral_centroid_hz": 673.7627084631578,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.14999999999999988,
+        "active_fraction": 0.5797101449275363,
+        "rms_center": 0.084027380295233,
+        "rms_q90_q10": 32.70152908025108,
+        "periodicity": 0.48633762308382317,
+        "f0_hz": 152.38095238095238,
+        "spectral_centroid_hz": 509.97447703645565,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.12000000000000009,
+        "active_fraction": 0.5362318840579711,
+        "rms_center": 0.09022781345983984,
+        "rms_q90_q10": 42.13029564076262,
+        "periodicity": 0.4652062345903613,
+        "f0_hz": 152.38095238095238,
+        "spectral_centroid_hz": 673.7627084631578,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.944,
+        "end_s": 1.034
+      },
+      "non_target_span": {
+        "start_s": 0.9440000000000026,
+        "end_s": 1.0040000000000049
+      },
+      "total_duration_base_s": 1.924,
+      "total_duration_target_s": 1.924
+    },
+    {
+      "id": "beja1238-1024",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.22,
+        "active_fraction": 0.7884615384615384,
+        "rms_center": 0.09924654436019112,
+        "rms_q90_q10": 7.811553608083083,
+        "periodicity": 0.4943484512450582,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 746.4420287200011,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.225,
+        "active_fraction": 0.7924528301886793,
+        "rms_center": 0.10353004443329543,
+        "rms_q90_q10": 7.425995118237562,
+        "periodicity": 0.44560549742976596,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 666.3573711736481,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.22,
+        "active_fraction": 0.7884615384615384,
+        "rms_center": 0.09924654436019112,
+        "rms_q90_q10": 7.811553608083083,
+        "periodicity": 0.4943484512450582,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 746.4420287200011,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.08,
+        "end_s": 0.125
+      },
+      "non_target_span": {
+        "start_s": 0.0799999999999983,
+        "end_s": 0.10999999999999943
+      },
+      "total_duration_base_s": 0.88,
+      "total_duration_target_s": 0.88
+    },
+    {
+      "id": "beja1238-1024",
+      "speaker": "beja1238_AA",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.24999999999999997,
+        "active_fraction": 0.6811594202898551,
+        "rms_center": 0.10380015397717539,
+        "rms_q90_q10": 6.240082061596897,
+        "periodicity": 0.39524728943114473,
+        "f0_hz": 139.1304347826087,
+        "spectral_centroid_hz": 710.9163247060762,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.21499999999999997,
+        "active_fraction": 0.5797101449275363,
+        "rms_center": 0.06536882721275823,
+        "rms_q90_q10": 4.543753855225812,
+        "periodicity": 0.31700483715506184,
+        "f0_hz": 140.35087719298247,
+        "spectral_centroid_hz": 855.9517427127895,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.24999999999999997,
+        "active_fraction": 0.6811594202898551,
+        "rms_center": 0.10380015397717539,
+        "rms_q90_q10": 6.175999409769401,
+        "periodicity": 0.39524728943114473,
+        "f0_hz": 139.1304347826087,
+        "spectral_centroid_hz": 710.9163247060762,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.18,
+        "end_s": 0.46499999999999997
+      },
+      "non_target_span": {
+        "start_s": 0.1799999999999926,
+        "end_s": 0.36999999999999034
+      },
+      "total_duration_base_s": 0.88,
+      "total_duration_target_s": 0.88
+    },
+    {
+      "id": "beja1238-1025",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.14869545773219223,
+        "rms_q90_q10": 1.883755058946757,
+        "periodicity": 0.5076148896791215,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 1067.4861263655964,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.046153846153846156,
+        "rms_center": 0.10602749328485275,
+        "rms_q90_q10": 2.040724100106882,
+        "periodicity": 0.3926738274427456,
+        "f0_hz": 301.8867924528302,
+        "spectral_centroid_hz": 1350.3320936328757,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.016666666666666666,
+        "rms_center": 0.14869545773219223,
+        "rms_q90_q10": 2.36253582200305,
+        "periodicity": 0.5076148896791215,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 1067.4861263655964,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.08,
+        "end_s": 0.245
+      },
+      "non_target_span": {
+        "start_s": 0.0800000000000125,
+        "end_s": 0.19000000000001194
+      },
+      "total_duration_base_s": 0.963,
+      "total_duration_target_s": 0.963
+    },
+    {
+      "id": "beja1238-1025",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.08770501736923791,
+        "rms_q90_q10": 1.8597660405390208,
+        "periodicity": 0.4529700102153121,
+        "f0_hz": 340.4255319148936,
+        "spectral_centroid_hz": 758.3760878983815,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.07516793282408415,
+        "rms_q90_q10": 1.9708898104580836,
+        "periodicity": 0.3596332778163507,
+        "f0_hz": 333.3333333333333,
+        "spectral_centroid_hz": 737.2471979710903,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.08770501736923791,
+        "rms_q90_q10": 2.1242261111236425,
+        "periodicity": 0.4529700102153121,
+        "f0_hz": 340.4255319148936,
+        "spectral_centroid_hz": 758.3760878983815,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.28,
+        "end_s": 0.4375
+      },
+      "non_target_span": {
+        "start_s": 0.28000000000000114,
+        "end_s": 0.3850000000000051
+      },
+      "total_duration_base_s": 0.963,
+      "total_duration_target_s": 0.963
+    },
+    {
+      "id": "beja1238-1026",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.09581504473538206,
+        "rms_q90_q10": 1.2031520189297418,
+        "periodicity": 0.5571056455163622,
+        "f0_hz": 175.82417582417582,
+        "spectral_centroid_hz": 839.4092193486586,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.07788768496062741,
+        "rms_q90_q10": 1.5124471430051094,
+        "periodicity": 0.49567710540943577,
+        "f0_hz": 179.77528089887642,
+        "spectral_centroid_hz": 884.3041402723152,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.09581504473538206,
+        "rms_q90_q10": 1.3327152816154062,
+        "periodicity": 0.5571056455163622,
+        "f0_hz": 175.82417582417582,
+        "spectral_centroid_hz": 839.4092193486586,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.08,
+        "end_s": 0.21500000000000002
+      },
+      "non_target_span": {
+        "start_s": 0.0799999999999983,
+        "end_s": 0.1700000000000017
+      },
+      "total_duration_base_s": 0.651,
+      "total_duration_target_s": 0.651
+    },
+    {
+      "id": "beja1238-1026",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.07246376811594203,
+        "rms_center": 0.08615419510012813,
+        "rms_q90_q10": 2.4862631649282667,
+        "periodicity": 0.5063603333648589,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 838.2433112338537,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.056107278385909225,
+        "rms_q90_q10": 2.05474340544932,
+        "periodicity": 0.41873322148275044,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 1067.1289488916373,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.10144927536231885,
+        "rms_center": 0.08615419510012813,
+        "rms_q90_q10": 2.4930898207302192,
+        "periodicity": 0.5063603333648589,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 838.2433112338537,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.23,
+        "end_s": 0.36350000000000005
+      },
+      "non_target_span": {
+        "start_s": 0.23000000000000398,
+        "end_s": 0.3190000000000026
+      },
+      "total_duration_base_s": 0.651,
+      "total_duration_target_s": 0.651
+    },
+    {
+      "id": "beja1238-1027",
+      "speaker": "beja1238_AA",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.10649523739322977,
+        "rms_q90_q10": 1.8113174589659338,
+        "periodicity": 0.48380309864557336,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 859.8113990846191,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.08857261536707768,
+        "rms_q90_q10": 1.8617031443853076,
+        "periodicity": 0.4852419442794839,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 793.0198001924969,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.10649523739322977,
+        "rms_q90_q10": 2.1375918638645715,
+        "periodicity": 0.48380309864557336,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 859.8113990846191,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.444,
+        "end_s": 0.5640000000000001
+      },
+      "non_target_span": {
+        "start_s": 0.4440000000000026,
+        "end_s": 0.5240000000000009
+      },
+      "total_duration_base_s": 1.4870625,
+      "total_duration_target_s": 1.4870625
+    },
+    {
+      "id": "beja1238-1028",
+      "speaker": "beja1238_AA",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.215,
+        "active_fraction": 0.7272727272727273,
+        "rms_center": 0.11051711841308258,
+        "rms_q90_q10": 3.599806357959196,
+        "periodicity": 0.45866526588981144,
+        "f0_hz": 148.14814814814815,
+        "spectral_centroid_hz": 802.7949746315886,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.075,
+        "active_fraction": 0.5,
+        "rms_center": 0.11179811772853909,
+        "rms_q90_q10": 2.98121937863687,
+        "periodicity": 0.4181141717390257,
+        "f0_hz": 146.78899082568807,
+        "spectral_centroid_hz": 750.863665725473,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.215,
+        "active_fraction": 0.7272727272727273,
+        "rms_center": 0.11051711841308258,
+        "rms_q90_q10": 3.599806357959196,
+        "periodicity": 0.45866526588981144,
+        "f0_hz": 148.14814814814815,
+        "spectral_centroid_hz": 802.7949746315886,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.06,
+        "end_s": 0.21
+      },
+      "non_target_span": {
+        "start_s": 0.05999999999998806,
+        "end_s": 0.1599999999999966
+      },
+      "total_duration_base_s": 1.604,
+      "total_duration_target_s": 1.604
+    },
+    {
+      "id": "beja1238-1028",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.20000000000000004,
+        "active_fraction": 0.5362318840579711,
+        "rms_center": 0.10417561244022817,
+        "rms_q90_q10": 3.2592538874375485,
+        "periodicity": 0.3340765981735917,
+        "f0_hz": 313.72549019607845,
+        "spectral_centroid_hz": 589.326950654195,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.07246376811594203,
+        "rms_center": 0.06907933996594155,
+        "rms_q90_q10": 2.415783329722955,
+        "periodicity": 0.3781337498327762,
+        "f0_hz": 125.98425196850394,
+        "spectral_centroid_hz": 453.07011373549517,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.20500000000000004,
+        "active_fraction": 0.5507246376811594,
+        "rms_center": 0.10417561244022817,
+        "rms_q90_q10": 3.3610841075049356,
+        "periodicity": 0.3340765981735917,
+        "f0_hz": 313.72549019607845,
+        "spectral_centroid_hz": 589.326950654195,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.21,
+        "end_s": 0.405
+      },
+      "non_target_span": {
+        "start_s": 0.20999999999999375,
+        "end_s": 0.3399999999999892
+      },
+      "total_duration_base_s": 1.604,
+      "total_duration_target_s": 1.604
+    },
+    {
+      "id": "beja1238-1029",
+      "speaker": "beja1238_AA",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.26,
+        "active_fraction": 0.8305084745762712,
+        "rms_center": 0.12695902333094525,
+        "rms_q90_q10": 14.303583183487095,
+        "periodicity": 0.4684154391107067,
+        "f0_hz": 363.6363636363636,
+        "spectral_centroid_hz": 754.1754751565776,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.29,
+        "active_fraction": 0.7971014492753623,
+        "rms_center": 0.09095393376674024,
+        "rms_q90_q10": 8.18499200939836,
+        "periodicity": 0.38190275713258226,
+        "f0_hz": 145.45454545454547,
+        "spectral_centroid_hz": 834.6609927208784,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.26,
+        "active_fraction": 0.8305084745762712,
+        "rms_center": 0.12695902333094525,
+        "rms_q90_q10": 14.303583183487095,
+        "periodicity": 0.4684154391107067,
+        "f0_hz": 363.6363636363636,
+        "spectral_centroid_hz": 754.1754751565776,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.03,
+        "end_s": 0.32999999999999996
+      },
+      "non_target_span": {
+        "start_s": 0.030000000000001137,
+        "end_s": 0.23000000000000398
+      },
+      "total_duration_base_s": 0.792,
+      "total_duration_target_s": 0.792
+    },
+    {
+      "id": "beja1238-1030",
+      "speaker": "beja1238_AA",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.15942028985507245,
+        "rms_center": 0.10878120262280029,
+        "rms_q90_q10": 2.6728452426928833,
+        "periodicity": 0.4046249117596949,
+        "f0_hz": 136.75213675213675,
+        "spectral_centroid_hz": 492.36920514857724,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.11594202898550725,
+        "rms_center": 0.09820679200034335,
+        "rms_q90_q10": 2.53170952515811,
+        "periodicity": 0.44173272123563323,
+        "f0_hz": 136.75213675213675,
+        "spectral_centroid_hz": 420.9763324663717,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.17391304347826086,
+        "rms_center": 0.10878120262280029,
+        "rms_q90_q10": 2.720934128175639,
+        "periodicity": 0.4046249117596949,
+        "f0_hz": 136.75213675213675,
+        "spectral_centroid_hz": 492.36920514857724,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.662,
+        "end_s": 0.797
+      },
+      "non_target_span": {
+        "start_s": 0.6620000000000061,
+        "end_s": 0.7520000000000095
+      },
+      "total_duration_base_s": 1.581,
+      "total_duration_target_s": 1.581
+    },
+    {
+      "id": "beja1238-4068",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.145,
+        "active_fraction": 0.45614035087719296,
+        "rms_center": 0.061348908165528473,
+        "rms_q90_q10": 13.980838132470433,
+        "periodicity": 0.5170259479317062,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 687.5268406229111,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.19999999999999998,
+        "active_fraction": 0.578125,
+        "rms_center": 0.03977304524108856,
+        "rms_q90_q10": 14.181462379409275,
+        "periodicity": 0.46375951380721003,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 617.476597779234,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.145,
+        "active_fraction": 0.45614035087719296,
+        "rms_center": 0.061348908165528473,
+        "rms_q90_q10": 16.969929112968327,
+        "periodicity": 0.5170259479317062,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 687.5268406229111,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.05,
+        "end_s": 0.26
+      },
+      "non_target_span": {
+        "start_s": 0.04999999999999999,
+        "end_s": 0.19
+      },
+      "total_duration_base_s": 0.633,
+      "total_duration_target_s": 0.633
+    },
+    {
+      "id": "beja1238-4069",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.205,
+        "active_fraction": 0.7307692307692307,
+        "rms_center": 0.05453567925115781,
+        "rms_q90_q10": 21.974483577086115,
+        "periodicity": 0.5283526681282917,
+        "f0_hz": 170.2127659574468,
+        "spectral_centroid_hz": 753.2925325042431,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.22,
+        "active_fraction": 0.7735849056603774,
+        "rms_center": 0.052963079608323256,
+        "rms_q90_q10": 16.450688877498074,
+        "periodicity": 0.3888014841879846,
+        "f0_hz": 168.42105263157896,
+        "spectral_centroid_hz": 633.6959811667933,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.205,
+        "active_fraction": 0.7307692307692307,
+        "rms_center": 0.05453567925115781,
+        "rms_q90_q10": 7.598374569602897,
+        "periodicity": 0.5283526681282917,
+        "f0_hz": 170.2127659574468,
+        "spectral_centroid_hz": 753.2925325042431,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.08,
+        "end_s": 0.125
+      },
+      "non_target_span": {
+        "start_s": 0.08000000000000007,
+        "end_s": 0.10999999999999988
+      },
+      "total_duration_base_s": 1.0780625,
+      "total_duration_target_s": 1.0780625
+    },
+    {
+      "id": "beja1238-4069",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.16499999999999995,
+        "active_fraction": 0.6521739130434783,
+        "rms_center": 0.03632156640468693,
+        "rms_q90_q10": 7.043399619101946,
+        "periodicity": 0.43363672407707704,
+        "f0_hz": 146.78899082568807,
+        "spectral_centroid_hz": 553.8937915366156,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.17999999999999997,
+        "active_fraction": 0.6521739130434783,
+        "rms_center": 0.03354126690965177,
+        "rms_q90_q10": 7.63140980419881,
+        "periodicity": 0.3998617951612814,
+        "f0_hz": 145.45454545454547,
+        "spectral_centroid_hz": 479.79483854609646,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.16499999999999995,
+        "active_fraction": 0.6086956521739131,
+        "rms_center": 0.03632156640468693,
+        "rms_q90_q10": 7.043399619101946,
+        "periodicity": 0.43363672407707704,
+        "f0_hz": 146.78899082568807,
+        "spectral_centroid_hz": 553.8937915366156,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.468,
+        "end_s": 0.5655
+      },
+      "non_target_span": {
+        "start_s": 0.46799999999999997,
+        "end_s": 0.5329999999999999
+      },
+      "total_duration_base_s": 1.0780625,
+      "total_duration_target_s": 1.0780625
+    },
+    {
+      "id": "beja1238-4070",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.09000000000000001,
+        "active_fraction": 0.5362318840579711,
+        "rms_center": 0.04157757749464461,
+        "rms_q90_q10": 17.359941160428217,
+        "periodicity": 0.46477621207972386,
+        "f0_hz": 155.3398058252427,
+        "spectral_centroid_hz": 646.0308740553904,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.12000000000000001,
+        "active_fraction": 0.6086956521739131,
+        "rms_center": 0.03160538644991106,
+        "rms_q90_q10": 17.08370510538338,
+        "periodicity": 0.48713783661250487,
+        "f0_hz": 155.3398058252427,
+        "spectral_centroid_hz": 499.89368315721583,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.09000000000000001,
+        "active_fraction": 0.4782608695652174,
+        "rms_center": 0.04157757749464461,
+        "rms_q90_q10": 21.715989613739442,
+        "periodicity": 0.46477621207972386,
+        "f0_hz": 155.3398058252427,
+        "spectral_centroid_hz": 646.0308740553904,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.17,
+        "end_s": 0.275
+      },
+      "non_target_span": {
+        "start_s": 0.16999999999999993,
+        "end_s": 0.2400000000000002
+      },
+      "total_duration_base_s": 1.121,
+      "total_duration_target_s": 1.121
+    },
+    {
+      "id": "beja1238-4070",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.06499999999999999,
+        "active_fraction": 0.42028985507246375,
+        "rms_center": 0.0451504725273085,
+        "rms_q90_q10": 28.55560398280122,
+        "periodicity": 0.6460530212040095,
+        "f0_hz": 202.53164556962025,
+        "spectral_centroid_hz": 573.3327688356226,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.06999999999999999,
+        "active_fraction": 0.4057971014492754,
+        "rms_center": 0.04355649506528396,
+        "rms_q90_q10": 29.88061833381678,
+        "periodicity": 0.6140567795502178,
+        "f0_hz": 202.53164556962025,
+        "spectral_centroid_hz": 550.0113282474326,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.06499999999999999,
+        "active_fraction": 0.37681159420289856,
+        "rms_center": 0.0451504725273085,
+        "rms_q90_q10": 30.72482900943057,
+        "periodicity": 0.6460530212040095,
+        "f0_hz": 202.53164556962025,
+        "spectral_centroid_hz": 573.3327688356226,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.32,
+        "end_s": 0.38
+      },
+      "non_target_span": {
+        "start_s": 0.3200000000000003,
+        "end_s": 0.3600000000000003
+      },
+      "total_duration_base_s": 1.121,
+      "total_duration_target_s": 1.121
+    },
+    {
+      "id": "beja1238-4071",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.21999999999999997,
+        "active_fraction": 0.6956521739130435,
+        "rms_center": 0.037730643508317015,
+        "rms_q90_q10": 3.670967208742031,
+        "periodicity": 0.5531267543624291,
+        "f0_hz": 500.0,
+        "spectral_centroid_hz": 451.2458441116962,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.21,
+        "active_fraction": 0.6521739130434783,
+        "rms_center": 0.04129597339397508,
+        "rms_q90_q10": 3.6214264557250027,
+        "periodicity": 0.5918393184854358,
+        "f0_hz": 500.0,
+        "spectral_centroid_hz": 447.16448028959513,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.22499999999999998,
+        "active_fraction": 0.7536231884057971,
+        "rms_center": 0.037730643508317015,
+        "rms_q90_q10": 6.053305320140668,
+        "periodicity": 0.5531267543624291,
+        "f0_hz": 500.0,
+        "spectral_centroid_hz": 451.2458441116962,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.19,
+        "end_s": 0.265
+      },
+      "non_target_span": {
+        "start_s": 0.1900000000000004,
+        "end_s": 0.2400000000000002
+      },
+      "total_duration_base_s": 0.5040625,
+      "total_duration_target_s": 0.5040625
+    },
+    {
+      "id": "beja1238-4071",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.325,
+        "rms_center": 0.010683945835055013,
+        "rms_q90_q10": 3.2342518814133943,
+        "periodicity": 0.6314383258699491,
+        "f0_hz": 235.2941176470588,
+        "spectral_centroid_hz": 450.66731020588696,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.4772727272727273,
+        "rms_center": 0.007721716648176549,
+        "rms_q90_q10": 4.554531089473875,
+        "periodicity": 0.6756372626639249,
+        "f0_hz": 235.2941176470588,
+        "spectral_centroid_hz": 425.5430920207798,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": null,
+      "target_span_after_edit": {
+        "start_s": 0.393,
+        "end_s": 0.504
+      },
+      "non_target_span": null,
+      "total_duration_base_s": 0.5040625,
+      "total_duration_target_s": 0.5040625
+    },
+    {
+      "id": "beja1238-4072",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.10500000000000001,
+        "active_fraction": 0.36231884057971014,
+        "rms_center": 0.02865671643371902,
+        "rms_q90_q10": 22.56195853905215,
+        "periodicity": 0.4192460692646783,
+        "f0_hz": 150.9433962264151,
+        "spectral_centroid_hz": 419.3960674346575,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.14,
+        "active_fraction": 0.36231884057971014,
+        "rms_center": 0.016957405999446826,
+        "rms_q90_q10": 20.89245354987344,
+        "periodicity": 0.39143728189521076,
+        "f0_hz": 150.9433962264151,
+        "spectral_centroid_hz": 479.83656176415127,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.10500000000000001,
+        "active_fraction": 0.2753623188405797,
+        "rms_center": 0.02865671643371902,
+        "rms_q90_q10": 28.15474805887854,
+        "periodicity": 0.4192460692646783,
+        "f0_hz": 150.9433962264151,
+        "spectral_centroid_hz": 419.3960674346575,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.11,
+        "end_s": 0.335
+      },
+      "non_target_span": {
+        "start_s": 0.11000000000000032,
+        "end_s": 0.2600000000000007
+      },
+      "total_duration_base_s": 1.315,
+      "total_duration_target_s": 1.315
+    },
+    {
+      "id": "beja1238-4072",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.14492753623188406,
+        "rms_center": 0.004756466967239502,
+        "rms_q90_q10": 2.62390215727435,
+        "periodicity": 0.233273879128725,
+        "f0_hz": 500.0,
+        "spectral_centroid_hz": 440.9612518625146,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.13043478260869565,
+        "rms_center": 0.0054553356689308954,
+        "rms_q90_q10": 2.6649593002604077,
+        "periodicity": 0.23191351745736935,
+        "f0_hz": 500.0,
+        "spectral_centroid_hz": 470.67418460957737,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.07246376811594203,
+        "rms_center": 0.004756466967239502,
+        "rms_q90_q10": 2.2465181144298825,
+        "periodicity": 0.233273879128725,
+        "f0_hz": 500.0,
+        "spectral_centroid_hz": 440.9612518625146,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.45,
+        "end_s": 0.495
+      },
+      "non_target_span": {
+        "start_s": 0.4500000000000002,
+        "end_s": 0.47999999999999954
+      },
+      "total_duration_base_s": 1.315,
+      "total_duration_target_s": 1.315
+    },
+    {
+      "id": "beja1238-4073",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.085,
+        "active_fraction": 0.391304347826087,
+        "rms_center": 0.047392300256541606,
+        "rms_q90_q10": 23.149644357329944,
+        "periodicity": 0.49800707388272253,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 658.1267033722769,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.11000000000000003,
+        "active_fraction": 0.463768115942029,
+        "rms_center": 0.039838165975530006,
+        "rms_q90_q10": 26.451295258252692,
+        "periodicity": 0.5095318618083156,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 629.1345036633097,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.09000000000000001,
+        "active_fraction": 0.391304347826087,
+        "rms_center": 0.047392300256541606,
+        "rms_q90_q10": 23.07018145532647,
+        "periodicity": 0.49800707388272253,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 658.1267033722769,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.18,
+        "end_s": 0.285
+      },
+      "non_target_span": {
+        "start_s": 0.17999999999999972,
+        "end_s": 0.25
+      },
+      "total_duration_base_s": 0.8150625,
+      "total_duration_target_s": 0.8150625
+    },
+    {
+      "id": "beja1238-4073",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.059999999999999984,
+        "active_fraction": 0.4782608695652174,
+        "rms_center": 0.0393269410128679,
+        "rms_q90_q10": 20.561167999862338,
+        "periodicity": 0.6522898424030017,
+        "f0_hz": 205.12820512820514,
+        "spectral_centroid_hz": 564.8538144455978,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.06999999999999999,
+        "active_fraction": 0.4782608695652174,
+        "rms_center": 0.03225940319574514,
+        "rms_q90_q10": 22.400150953870103,
+        "periodicity": 0.5910307664177281,
+        "f0_hz": 205.12820512820514,
+        "spectral_centroid_hz": 549.9700019728908,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.059999999999999984,
+        "active_fraction": 0.42028985507246375,
+        "rms_center": 0.0393269410128679,
+        "rms_q90_q10": 28.837969172023058,
+        "periodicity": 0.6522898424030017,
+        "f0_hz": 205.12820512820514,
+        "spectral_centroid_hz": 564.8538144455978,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.32,
+        "end_s": 0.38
+      },
+      "non_target_span": {
+        "start_s": 0.3200000000000003,
+        "end_s": 0.35999999999999943
+      },
+      "total_duration_base_s": 0.8150625,
+      "total_duration_target_s": 0.8150625
+    },
+    {
+      "id": "beja1238-4074",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.135,
+        "active_fraction": 0.4067796610169492,
+        "rms_center": 0.06156388393902957,
+        "rms_q90_q10": 20.195837827041753,
+        "periodicity": 0.6162788423513247,
+        "f0_hz": 192.7710843373494,
+        "spectral_centroid_hz": 505.6264724979382,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.155,
+        "active_fraction": 0.45901639344262296,
+        "rms_center": 0.06090194953512118,
+        "rms_q90_q10": 21.60700435742596,
+        "periodicity": 0.6264752460945456,
+        "f0_hz": 192.7710843373494,
+        "spectral_centroid_hz": 462.2719795318228,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.16,
+        "active_fraction": 0.4915254237288136,
+        "rms_center": 0.06156388393902957,
+        "rms_q90_q10": 17.84935481094932,
+        "periodicity": 0.6162788423513247,
+        "f0_hz": 192.7710843373494,
+        "spectral_centroid_hz": 505.6264724979382,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.11,
+        "end_s": 0.16999999999999998
+      },
+      "non_target_span": {
+        "start_s": 0.11000000000000121,
+        "end_s": 0.15000000000000036
+      },
+      "total_duration_base_s": 1.25,
+      "total_duration_target_s": 1.25
+    },
+    {
+      "id": "beja1238-4075",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.07500000000000001,
+        "active_fraction": 0.7213114754098361,
+        "rms_center": 0.02089338492023222,
+        "rms_q90_q10": 3.498770833488697,
+        "periodicity": 0.32111704694544274,
+        "f0_hz": 131.14754098360655,
+        "spectral_centroid_hz": 612.1375974808767,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.6376811594202898,
+        "rms_center": 0.015462807535726045,
+        "rms_q90_q10": 3.363325772495825,
+        "periodicity": 0.35340933042155853,
+        "f0_hz": 132.23140495867767,
+        "spectral_centroid_hz": 577.844157391158,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.07500000000000001,
+        "active_fraction": 0.6557377049180327,
+        "rms_center": 0.02089338492023222,
+        "rms_q90_q10": 3.4911191033551625,
+        "periodicity": 0.32111704694544274,
+        "f0_hz": 131.14754098360655,
+        "spectral_centroid_hz": 612.1375974808767,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.03,
+        "end_s": 0.36
+      },
+      "non_target_span": {
+        "start_s": 0.02999999999999936,
+        "end_s": 0.25
+      },
+      "total_duration_base_s": 0.6370625,
+      "total_duration_target_s": 0.6370625
+    },
+    {
+      "id": "beja1238-4075",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.13999999999999999,
+        "active_fraction": 0.463768115942029,
+        "rms_center": 0.0454045905366186,
+        "rms_q90_q10": 3.9136228316048873,
+        "periodicity": 0.5098620244924295,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 698.3123709528287,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.13499999999999998,
+        "active_fraction": 0.5072463768115942,
+        "rms_center": 0.04299674158562151,
+        "rms_q90_q10": 4.001629374829401,
+        "periodicity": 0.5005479145320978,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 671.5174042229443,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.13999999999999999,
+        "active_fraction": 0.463768115942029,
+        "rms_center": 0.0454045905366186,
+        "rms_q90_q10": 3.9023075786504444,
+        "periodicity": 0.5098620244924295,
+        "f0_hz": 160.0,
+        "spectral_centroid_hz": 698.3123709528287,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.32,
+        "end_s": 0.425
+      },
+      "non_target_span": {
+        "start_s": 0.3200000000000003,
+        "end_s": 0.3899999999999988
+      },
+      "total_duration_base_s": 0.6370625,
+      "total_duration_target_s": 0.6370625
+    },
+    {
+      "id": "beja1238-4076",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.185,
+        "active_fraction": 0.8,
+        "rms_center": 0.06835223367219034,
+        "rms_q90_q10": 21.367558452448026,
+        "periodicity": 0.5559104068466298,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 838.6727047203163,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.26,
+        "active_fraction": 0.8208955223880597,
+        "rms_center": 0.05153343814961565,
+        "rms_q90_q10": 15.960377558754722,
+        "periodicity": 0.5121076762100547,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 822.2045525940407,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.185,
+        "active_fraction": 0.7166666666666667,
+        "rms_center": 0.06835223367219034,
+        "rms_q90_q10": 21.367558452448026,
+        "periodicity": 0.5559104068466298,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 838.6727047203163,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.06,
+        "end_s": 0.28500000000000003
+      },
+      "non_target_span": {
+        "start_s": 0.0600000000000005,
+        "end_s": 0.21000000000000085
+      },
+      "total_duration_base_s": 0.564,
+      "total_duration_target_s": 0.564
+    },
+    {
+      "id": "beja1238-4077",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.04499999999999997,
+        "active_fraction": 0.21739130434782608,
+        "rms_center": 0.039669938392027954,
+        "rms_q90_q10": 2.701247772830332,
+        "periodicity": 0.5700400585431536,
+        "f0_hz": 181.8181818181818,
+        "spectral_centroid_hz": 954.9454976502888,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.03410311816244221,
+        "rms_q90_q10": 1.7720321113813375,
+        "periodicity": 0.5649272928563329,
+        "f0_hz": 179.77528089887642,
+        "spectral_centroid_hz": 1029.5363264099783,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.04499999999999997,
+        "active_fraction": 0.21739130434782608,
+        "rms_center": 0.039669938392027954,
+        "rms_q90_q10": 2.672707693312285,
+        "periodicity": 0.5700400585431536,
+        "f0_hz": 181.8181818181818,
+        "spectral_centroid_hz": 954.9454976502888,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.13,
+        "end_s": 0.505
+      },
+      "non_target_span": {
+        "start_s": 0.13000000000000078,
+        "end_s": 0.3800000000000008
+      },
+      "total_duration_base_s": 0.6990625,
+      "total_duration_target_s": 0.6990625
+    },
+    {
+      "id": "beja1238-4077",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.21,
+        "active_fraction": 0.5652173913043478,
+        "rms_center": 0.009990373611935959,
+        "rms_q90_q10": 25.099812802255766,
+        "periodicity": 0.39855569261193885,
+        "f0_hz": 133.33333333333334,
+        "spectral_centroid_hz": 309.59280613018126,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.19499999999999998,
+        "active_fraction": 0.5362318840579711,
+        "rms_center": 0.010601408862844554,
+        "rms_q90_q10": 26.333644991034745,
+        "periodicity": 0.38175810679394606,
+        "f0_hz": 131.14754098360655,
+        "spectral_centroid_hz": 292.15728119206676,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.225,
+        "active_fraction": 0.6086956521739131,
+        "rms_center": 0.009990373611935959,
+        "rms_q90_q10": 25.97344574059904,
+        "periodicity": 0.39855569261193885,
+        "f0_hz": 133.33333333333334,
+        "spectral_centroid_hz": 309.59280613018126,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.47,
+        "end_s": 0.515
+      },
+      "non_target_span": {
+        "start_s": 0.47000000000000064,
+        "end_s": 0.5
+      },
+      "total_duration_base_s": 0.6990625,
+      "total_duration_target_s": 0.6990625
+    },
+    {
+      "id": "beja1238-4078",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.15,
+        "active_fraction": 0.5614035087719298,
+        "rms_center": 0.03910858087959154,
+        "rms_q90_q10": 16.000542449353226,
+        "periodicity": 0.5915057565551244,
+        "f0_hz": 179.77528089887642,
+        "spectral_centroid_hz": 629.2174078037901,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.21499999999999997,
+        "active_fraction": 0.6363636363636364,
+        "rms_center": 0.02792232767568057,
+        "rms_q90_q10": 14.357324194931564,
+        "periodicity": 0.5883402439766594,
+        "f0_hz": 181.8181818181818,
+        "spectral_centroid_hz": 527.5553151675923,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.15,
+        "active_fraction": 0.5964912280701754,
+        "rms_center": 0.03910858087959154,
+        "rms_q90_q10": 17.443567017876152,
+        "periodicity": 0.5915057565551244,
+        "f0_hz": 179.77528089887642,
+        "spectral_centroid_hz": 629.2174078037901,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.03,
+        "end_s": 0.30000000000000004
+      },
+      "non_target_span": {
+        "start_s": 0.030000000000001137,
+        "end_s": 0.21000000000000085
+      },
+      "total_duration_base_s": 0.64,
+      "total_duration_target_s": 0.64
+    },
+    {
+      "id": "beja1238-4078",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.16499999999999995,
+        "active_fraction": 0.5652173913043478,
+        "rms_center": 0.007335863461702471,
+        "rms_q90_q10": 14.458196721252728,
+        "periodicity": 0.453365412446084,
+        "f0_hz": 136.75213675213675,
+        "spectral_centroid_hz": 437.06057211260554,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.24000000000000002,
+        "active_fraction": 0.6521739130434783,
+        "rms_center": 0.006793010675677868,
+        "rms_q90_q10": 15.006156819236935,
+        "periodicity": 0.35807149218817635,
+        "f0_hz": 139.1304347826087,
+        "spectral_centroid_hz": 340.2665675298452,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": null,
+      "target_span_after_edit": {
+        "start_s": 0.22,
+        "end_s": 0.52
+      },
+      "non_target_span": null,
+      "total_duration_base_s": 0.64,
+      "total_duration_target_s": 0.64
+    },
+    {
+      "id": "beja1238-4079",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.10500000000000002,
+        "active_fraction": 0.49122807017543857,
+        "rms_center": 0.053443415053241294,
+        "rms_q90_q10": 43.84293363409618,
+        "periodicity": 0.6687923452817928,
+        "f0_hz": 219.17808219178082,
+        "spectral_centroid_hz": 856.9681346601786,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.16,
+        "active_fraction": 0.47692307692307695,
+        "rms_center": 0.040239817658364055,
+        "rms_q90_q10": 36.91462865764642,
+        "periodicity": 0.6033559675135375,
+        "f0_hz": 219.17808219178082,
+        "spectral_centroid_hz": 918.7369601021018,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.10500000000000002,
+        "active_fraction": 0.49122807017543857,
+        "rms_center": 0.053443415053241294,
+        "rms_q90_q10": 43.84293363409618,
+        "periodicity": 0.6687923452817928,
+        "f0_hz": 219.17808219178082,
+        "spectral_centroid_hz": 856.9681346601786,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.04,
+        "end_s": 0.27999999999999997
+      },
+      "non_target_span": {
+        "start_s": 0.03999999999999915,
+        "end_s": 0.1999999999999993
+      },
+      "total_duration_base_s": 1.5620625,
+      "total_duration_target_s": 1.5620625
+    },
+    {
+      "id": "beja1238-4079",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.24999999999999997,
+        "active_fraction": 0.7246376811594203,
+        "rms_center": 0.03756069014785752,
+        "rms_q90_q10": 18.713433899630143,
+        "periodicity": 0.5459706085156456,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 508.5020605040878,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.25999999999999995,
+        "active_fraction": 0.7246376811594203,
+        "rms_center": 0.03354214234067359,
+        "rms_q90_q10": 17.931993411551243,
+        "periodicity": 0.5538461437558995,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 498.16650518520237,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.24999999999999997,
+        "active_fraction": 0.7246376811594203,
+        "rms_center": 0.03756069014785752,
+        "rms_q90_q10": 19.08189292152553,
+        "periodicity": 0.5459706085156456,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 508.5020605040878,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.28,
+        "end_s": 0.34450000000000003
+      },
+      "non_target_span": {
+        "start_s": 0.2799999999999976,
+        "end_s": 0.3230000000000004
+      },
+      "total_duration_base_s": 1.5620625,
+      "total_duration_target_s": 1.5620625
+    },
+    {
+      "id": "beja1238-4080",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.5789473684210527,
+        "rms_center": 0.0062927919544123615,
+        "rms_q90_q10": 55.48684736819433,
+        "periodicity": 0.3752040177456591,
+        "f0_hz": 235.2941176470588,
+        "spectral_centroid_hz": 674.343285600418,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.525,
+        "rms_center": 0.0036393251891893024,
+        "rms_q90_q10": 49.8986148262932,
+        "periodicity": 0.174075143710793,
+        "f0_hz": 372.09302325581393,
+        "spectral_centroid_hz": 876.6609258154018,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": null,
+      "target_span_after_edit": {
+        "start_s": 0.2935,
+        "end_s": 0.373
+      },
+      "non_target_span": null,
+      "total_duration_base_s": 0.3730625,
+      "total_duration_target_s": 0.3730625
+    },
+    {
+      "id": "beja1238-4081",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.19499999999999998,
+        "active_fraction": 0.5652173913043478,
+        "rms_center": 0.07272662972521296,
+        "rms_q90_q10": 4.170169393895064,
+        "periodicity": 0.6942936396055438,
+        "f0_hz": 222.22222222222223,
+        "spectral_centroid_hz": 850.5468226946354,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.5072463768115942,
+        "rms_center": 0.053113947024693194,
+        "rms_q90_q10": 3.362914537942211,
+        "periodicity": 0.6647468732064,
+        "f0_hz": 222.22222222222223,
+        "spectral_centroid_hz": 839.6158888232367,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.19999999999999998,
+        "active_fraction": 0.5942028985507246,
+        "rms_center": 0.07272662972521296,
+        "rms_q90_q10": 4.404772349917698,
+        "periodicity": 0.6942936396055438,
+        "f0_hz": 222.22222222222223,
+        "spectral_centroid_hz": 850.5468226946354,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.2,
+        "end_s": 0.5
+      },
+      "non_target_span": {
+        "start_s": 0.1999999999999993,
+        "end_s": 0.40000000000000213
+      },
+      "total_duration_base_s": 0.7630625,
+      "total_duration_target_s": 0.7630625
+    },
+    {
+      "id": "beja1238-4082",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.5277777777777778,
+        "rms_center": 0.010388548944878217,
+        "rms_q90_q10": 5.309817307348686,
+        "periodicity": 0.2512813781485154,
+        "f0_hz": 500.0,
+        "spectral_centroid_hz": 454.75797318525105,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.5135135135135135,
+        "rms_center": 0.011439637657899186,
+        "rms_q90_q10": 4.957130988673803,
+        "periodicity": 0.3393952671298108,
+        "f0_hz": 470.5882352941176,
+        "spectral_centroid_hz": 447.3709833487361,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.5277777777777778,
+        "rms_center": 0.010388548944878217,
+        "rms_q90_q10": 5.513419648826682,
+        "periodicity": 0.2512813781485154,
+        "f0_hz": 500.0,
+        "spectral_centroid_hz": 454.75797318525105,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.0,
+        "end_s": 0.045
+      },
+      "non_target_span": {
+        "start_s": 0.0,
+        "end_s": 0.029999999999997584
+      },
+      "total_duration_base_s": 1.031,
+      "total_duration_target_s": 1.031
+    },
+    {
+      "id": "beja1238-4082",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.18500000000000003,
+        "active_fraction": 0.6086956521739131,
+        "rms_center": 0.022829619258538124,
+        "rms_q90_q10": 16.060949457120298,
+        "periodicity": 0.5195932937588658,
+        "f0_hz": 166.66666666666666,
+        "spectral_centroid_hz": 538.580753189412,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.19499999999999998,
+        "active_fraction": 0.5507246376811594,
+        "rms_center": 0.01818517048529387,
+        "rms_q90_q10": 15.870885464889541,
+        "periodicity": 0.4862976882811548,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 447.8562058612561,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.4057971014492754,
+        "rms_center": 0.003404814489822394,
+        "rms_q90_q10": 8.043385189910259,
+        "periodicity": 0.22893921613402282,
+        "f0_hz": 500.0,
+        "spectral_centroid_hz": 1326.66400800183,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.544,
+        "end_s": 0.6115
+      },
+      "non_target_span": {
+        "start_s": 0.5440000000000005,
+        "end_s": 0.5889999999999986
+      },
+      "total_duration_base_s": 1.031,
+      "total_duration_target_s": 1.031
+    },
+    {
+      "id": "beja1238-4083",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.09,
+        "active_fraction": 0.2608695652173913,
+        "rms_center": 0.018156269823602973,
+        "rms_q90_q10": 3.229799788140348,
+        "periodicity": 0.5263060795056868,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 582.3242833244698,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.2898550724637681,
+        "rms_center": 0.01633019601439686,
+        "rms_q90_q10": 3.6501689833857864,
+        "periodicity": 0.5077030248858123,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 587.128790485956,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.1,
+        "active_fraction": 0.391304347826087,
+        "rms_center": 0.018156269823602973,
+        "rms_q90_q10": 3.7990583712699104,
+        "periodicity": 0.5263060795056868,
+        "f0_hz": 163.26530612244898,
+        "spectral_centroid_hz": 582.3242833244698,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.11,
+        "end_s": 0.32
+      },
+      "non_target_span": {
+        "start_s": 0.10999999999999943,
+        "end_s": 0.25
+      },
+      "total_duration_base_s": 0.5470625,
+      "total_duration_target_s": 0.5470625
+    },
+    {
+      "id": "beja1238-4084",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.215,
+        "active_fraction": 0.8115942028985508,
+        "rms_center": 0.02291187767530835,
+        "rms_q90_q10": 3.8730008252113697,
+        "periodicity": 0.550526421421361,
+        "f0_hz": 170.2127659574468,
+        "spectral_centroid_hz": 484.0379442060441,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.19500000000000003,
+        "active_fraction": 0.6956521739130435,
+        "rms_center": 0.02135585201626459,
+        "rms_q90_q10": 3.681543107806926,
+        "periodicity": 0.5315480320164417,
+        "f0_hz": 168.42105263157896,
+        "spectral_centroid_hz": 428.2147968157212,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.215,
+        "active_fraction": 0.8115942028985508,
+        "rms_center": 0.02291187767530835,
+        "rms_q90_q10": 3.8730008252113697,
+        "periodicity": 0.550526421421361,
+        "f0_hz": 170.2127659574468,
+        "spectral_centroid_hz": 484.0379442060441,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.21,
+        "end_s": 0.32999999999999996
+      },
+      "non_target_span": {
+        "start_s": 0.21000000000000085,
+        "end_s": 0.28999999999999915
+      },
+      "total_duration_base_s": 0.881,
+      "total_duration_target_s": 0.881
+    },
+    {
+      "id": "beja1238-4084",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.08695652173913043,
+        "rms_center": 0.02026187920781117,
+        "rms_q90_q10": 2.4606872093248864,
+        "periodicity": 0.6063660913893513,
+        "f0_hz": 181.8181818181818,
+        "spectral_centroid_hz": 368.2465394901002,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.07246376811594203,
+        "rms_center": 0.02058864097786323,
+        "rms_q90_q10": 2.409963146659976,
+        "periodicity": 0.6067350129423685,
+        "f0_hz": 183.90804597701148,
+        "spectral_centroid_hz": 367.1550195596435,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.02026187920781117,
+        "rms_q90_q10": 1.9689200177414727,
+        "periodicity": 0.6063660913893513,
+        "f0_hz": 181.8181818181818,
+        "spectral_centroid_hz": 368.2465394901002,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.541,
+        "end_s": 0.616
+      },
+      "non_target_span": {
+        "start_s": 0.5410000000000004,
+        "end_s": 0.5910000000000011
+      },
+      "total_duration_base_s": 0.881,
+      "total_duration_target_s": 0.881
+    },
+    {
+      "id": "beja1238-4085",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.5797101449275363,
+        "rms_center": 0.011032806022578355,
+        "rms_q90_q10": 6.018780253348279,
+        "periodicity": 0.4088213356535732,
+        "f0_hz": 400.0,
+        "spectral_centroid_hz": 673.8785186663234,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.5797101449275363,
+        "rms_center": 0.010044798598828175,
+        "rms_q90_q10": 6.854454664847475,
+        "periodicity": 0.29303997736089127,
+        "f0_hz": 421.05263157894734,
+        "spectral_centroid_hz": 782.87082427344,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.5797101449275363,
+        "rms_center": 0.011032806022578355,
+        "rms_q90_q10": 6.018780253348279,
+        "periodicity": 0.4088213356535732,
+        "f0_hz": 400.0,
+        "spectral_centroid_hz": 673.8785186663234,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.279,
+        "end_s": 0.324
+      },
+      "non_target_span": {
+        "start_s": 0.2789999999999999,
+        "end_s": 0.3089999999999975
+      },
+      "total_duration_base_s": 0.804,
+      "total_duration_target_s": 0.804
+    },
+    {
+      "id": "beja1238-4085",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.23999999999999996,
+        "active_fraction": 0.7246376811594203,
+        "rms_center": 0.01403811046251783,
+        "rms_q90_q10": 22.368448243068237,
+        "periodicity": 0.35989606125210305,
+        "f0_hz": 133.33333333333334,
+        "spectral_centroid_hz": 490.2274457482512,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.2449999999999999,
+        "active_fraction": 0.6666666666666666,
+        "rms_center": 0.011118127244160638,
+        "rms_q90_q10": 22.277234663819645,
+        "periodicity": 0.3705241912530299,
+        "f0_hz": 133.33333333333334,
+        "spectral_centroid_hz": 484.8748707537135,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.23999999999999996,
+        "active_fraction": 0.7246376811594203,
+        "rms_center": 0.01403811046251783,
+        "rms_q90_q10": 22.368448243068237,
+        "periodicity": 0.35989606125210305,
+        "f0_hz": 133.33333333333334,
+        "spectral_centroid_hz": 490.2274457482512,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.359,
+        "end_s": 0.629
+      },
+      "non_target_span": {
+        "start_s": 0.44899999999999807,
+        "end_s": 0.6289999999999978
+      },
+      "total_duration_base_s": 0.804,
+      "total_duration_target_s": 0.804
+    },
+    {
+      "id": "beja1238-4086",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.145,
+        "active_fraction": 0.3880597014925373,
+        "rms_center": 0.020127995714678867,
+        "rms_q90_q10": 3.985158910607788,
+        "periodicity": 0.43044121788074213,
+        "f0_hz": 139.1304347826087,
+        "spectral_centroid_hz": 372.7845163521602,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.34782608695652173,
+        "rms_center": 0.012648606265281697,
+        "rms_q90_q10": 3.806011914075547,
+        "periodicity": 0.30116625724954166,
+        "f0_hz": 285.7142857142857,
+        "spectral_centroid_hz": 436.8674220514812,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.155,
+        "active_fraction": 0.417910447761194,
+        "rms_center": 0.020127995714678867,
+        "rms_q90_q10": 4.095990686076836,
+        "periodicity": 0.43044121788074213,
+        "f0_hz": 139.1304347826087,
+        "spectral_centroid_hz": 372.7845163521602,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.15,
+        "end_s": 0.21
+      },
+      "non_target_span": {
+        "start_s": 0.15000000000000213,
+        "end_s": 0.19000000000000128
+      },
+      "total_duration_base_s": 0.8190625,
+      "total_duration_target_s": 0.8190625
+    },
+    {
+      "id": "beja1238-4086",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.215,
+        "active_fraction": 0.7391304347826086,
+        "rms_center": 0.013006866938896113,
+        "rms_q90_q10": 14.563751904697495,
+        "periodicity": 0.3827006564827858,
+        "f0_hz": 134.45378151260505,
+        "spectral_centroid_hz": 423.0577009874988,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.22,
+        "active_fraction": 0.7246376811594203,
+        "rms_center": 0.011717335143676151,
+        "rms_q90_q10": 13.861816995105613,
+        "periodicity": 0.3478394105075737,
+        "f0_hz": 133.33333333333334,
+        "spectral_centroid_hz": 346.7443897068262,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.22,
+        "active_fraction": 0.6231884057971014,
+        "rms_center": 0.013006866938896113,
+        "rms_q90_q10": 18.244990340016997,
+        "periodicity": 0.3827006564827858,
+        "f0_hz": 134.45378151260505,
+        "spectral_centroid_hz": 423.0577009874988,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.3,
+        "end_s": 0.3615
+      },
+      "non_target_span": {
+        "start_s": 0.3000000000000007,
+        "end_s": 0.3410000000000011
+      },
+      "total_duration_base_s": 0.8190625,
+      "total_duration_target_s": 0.8190625
+    },
+    {
+      "id": "beja1238-4087",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.2753623188405797,
+        "rms_center": 0.013691710596978659,
+        "rms_q90_q10": 3.4867864862018547,
+        "periodicity": 0.5668622245109655,
+        "f0_hz": 340.4255319148936,
+        "spectral_centroid_hz": 681.7364519121954,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.36231884057971014,
+        "rms_center": 0.014813349718472474,
+        "rms_q90_q10": 4.794188041530605,
+        "periodicity": 0.36140577083129316,
+        "f0_hz": 372.09302325581393,
+        "spectral_centroid_hz": 683.0245807862952,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.2753623188405797,
+        "rms_center": 0.013691710596978659,
+        "rms_q90_q10": 3.4867864862018547,
+        "periodicity": 0.5668622245109655,
+        "f0_hz": 340.4255319148936,
+        "spectral_centroid_hz": 681.7364519121954,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.251,
+        "end_s": 0.296
+      },
+      "non_target_span": {
+        "start_s": 0.25099999999999767,
+        "end_s": 0.2809999999999988
+      },
+      "total_duration_base_s": 0.67,
+      "total_duration_target_s": 0.67
+    },
+    {
+      "id": "beja1238-4087",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.275,
+        "active_fraction": 0.7681159420289855,
+        "rms_center": 0.021937052318552835,
+        "rms_q90_q10": 8.038687212918344,
+        "periodicity": 0.4930068334928208,
+        "f0_hz": 158.41584158415841,
+        "spectral_centroid_hz": 592.8684525798901,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.305,
+        "active_fraction": 0.8405797101449275,
+        "rms_center": 0.01787963246074798,
+        "rms_q90_q10": 4.966216200414331,
+        "periodicity": 0.4634425038237604,
+        "f0_hz": 156.86274509803923,
+        "spectral_centroid_hz": 529.4947560244655,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.275,
+        "active_fraction": 0.7536231884057971,
+        "rms_center": 0.021937052318552835,
+        "rms_q90_q10": 9.014284786771539,
+        "periodicity": 0.4930068334928208,
+        "f0_hz": 158.41584158415841,
+        "spectral_centroid_hz": 592.8684525798901,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.20600000000000002,
+        "end_s": 0.521
+      },
+      "non_target_span": {
+        "start_s": 0.31099999999999994,
+        "end_s": 0.5210000000000008
+      },
+      "total_duration_base_s": 0.67,
+      "total_duration_target_s": 0.67
+    },
+    {
+      "id": "beja1238-4088",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.145,
+        "active_fraction": 0.640625,
+        "rms_center": 0.0191106612052354,
+        "rms_q90_q10": 4.417020978230437,
+        "periodicity": 0.401884807783285,
+        "f0_hz": 146.78899082568807,
+        "spectral_centroid_hz": 570.4163138582549,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.5942028985507246,
+        "rms_center": 0.016115402187506997,
+        "rms_q90_q10": 3.6453790921674836,
+        "periodicity": 0.44155477941910387,
+        "f0_hz": 146.78899082568807,
+        "spectral_centroid_hz": 461.6029305163265,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.145,
+        "active_fraction": 0.640625,
+        "rms_center": 0.0191106612052354,
+        "rms_q90_q10": 4.442796533315144,
+        "periodicity": 0.401884807783285,
+        "f0_hz": 146.78899082568807,
+        "spectral_centroid_hz": 570.4163138582549,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.09,
+        "end_s": 0.28500000000000003
+      },
+      "non_target_span": {
+        "start_s": 0.08999999999999986,
+        "end_s": 0.21999999999999886
+      },
+      "total_duration_base_s": 1.9730625,
+      "total_duration_target_s": 1.9730625
+    },
+    {
+      "id": "beja1238-4088",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.255,
+        "active_fraction": 0.6956521739130435,
+        "rms_center": 0.023798652203255964,
+        "rms_q90_q10": 13.06162746466932,
+        "periodicity": 0.5827493286542883,
+        "f0_hz": 175.82417582417582,
+        "spectral_centroid_hz": 515.7193191992642,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.27,
+        "active_fraction": 0.7391304347826086,
+        "rms_center": 0.021790487004600623,
+        "rms_q90_q10": 13.490006699242324,
+        "periodicity": 0.5769713502146993,
+        "f0_hz": 175.82417582417582,
+        "spectral_centroid_hz": 498.0788557798631,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.255,
+        "active_fraction": 0.6956521739130435,
+        "rms_center": 0.023798652203255964,
+        "rms_q90_q10": 14.795520211654548,
+        "periodicity": 0.5827493286542883,
+        "f0_hz": 175.82417582417582,
+        "spectral_centroid_hz": 515.7193191992642,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.25,
+        "end_s": 0.33999999999999997
+      },
+      "non_target_span": {
+        "start_s": 0.25,
+        "end_s": 0.3099999999999987
+      },
+      "total_duration_base_s": 1.9730625,
+      "total_duration_target_s": 1.9730625
+    },
+    {
+      "id": "beja1238-4089",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.15999999999999995,
+        "active_fraction": 0.6956521739130435,
+        "rms_center": 0.018201865963540707,
+        "rms_q90_q10": 6.867138703446977,
+        "periodicity": 0.7183013924940761,
+        "f0_hz": 235.2941176470588,
+        "spectral_centroid_hz": 705.3018304964813,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.16,
+        "active_fraction": 0.5942028985507246,
+        "rms_center": 0.01045723046126267,
+        "rms_q90_q10": 6.11016210109782,
+        "periodicity": 0.6431619491437515,
+        "f0_hz": 235.2941176470588,
+        "spectral_centroid_hz": 761.1831178798981,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.15999999999999995,
+        "active_fraction": 0.5942028985507246,
+        "rms_center": 0.018201865963540707,
+        "rms_q90_q10": 6.934241369412015,
+        "periodicity": 0.7183013924940761,
+        "f0_hz": 235.2941176470588,
+        "spectral_centroid_hz": 705.3018304964813,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.26,
+        "end_s": 0.395
+      },
+      "non_target_span": {
+        "start_s": 0.2600000000000051,
+        "end_s": 0.3500000000000014
+      },
+      "total_duration_base_s": 2.086,
+      "total_duration_target_s": 2.086
+    },
+    {
+      "id": "beja1238-4089",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.07500000000000005,
+        "active_fraction": 0.43478260869565216,
+        "rms_center": 0.015895450062894976,
+        "rms_q90_q10": 2.9631568622686175,
+        "periodicity": 0.5376189392249245,
+        "f0_hz": 166.66666666666666,
+        "spectral_centroid_hz": 399.52458978237723,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.057971014492753624,
+        "rms_center": 0.011612441425722066,
+        "rms_q90_q10": 2.4537710247455067,
+        "periodicity": 0.5021085817540466,
+        "f0_hz": 166.66666666666666,
+        "spectral_centroid_hz": 428.0643026124267,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.057971014492753624,
+        "rms_center": 0.015895450062894976,
+        "rms_q90_q10": 2.305319132803761,
+        "periodicity": 0.5376189392249245,
+        "f0_hz": 166.66666666666666,
+        "spectral_centroid_hz": 399.52458978237723,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.444,
+        "end_s": 0.504
+      },
+      "non_target_span": {
+        "start_s": 0.4440000000000026,
+        "end_s": 0.48400000000000176
+      },
+      "total_duration_base_s": 2.086,
+      "total_duration_target_s": 2.086
+    },
+    {
+      "id": "beja1238-4090",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.11000000000000001,
+        "active_fraction": 0.4375,
+        "rms_center": 0.014853451570801125,
+        "rms_q90_q10": 13.324616507413591,
+        "periodicity": 0.4131397370493101,
+        "f0_hz": 144.14414414414415,
+        "spectral_centroid_hz": 344.8639169518248,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.125,
+        "active_fraction": 0.4489795918367347,
+        "rms_center": 0.015532739547969054,
+        "rms_q90_q10": 12.698217326309997,
+        "periodicity": 0.3440438643858578,
+        "f0_hz": 141.5929203539823,
+        "spectral_centroid_hz": 294.0293574077977,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.11000000000000001,
+        "active_fraction": 0.4375,
+        "rms_center": 0.014853451570801125,
+        "rms_q90_q10": 13.324616507413591,
+        "periodicity": 0.4131397370493101,
+        "f0_hz": 144.14414414414415,
+        "spectral_centroid_hz": 344.8639169518248,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.06,
+        "end_s": 0.105
+      },
+      "non_target_span": {
+        "start_s": 0.05999999999999517,
+        "end_s": 0.0899999999999963
+      },
+      "total_duration_base_s": 0.99,
+      "total_duration_target_s": 0.99
+    },
+    {
+      "id": "beja1238-4090",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.10500000000000002,
+        "active_fraction": 0.4492753623188406,
+        "rms_center": 0.020057468297709175,
+        "rms_q90_q10": 18.270459475419713,
+        "periodicity": 0.440523353393145,
+        "f0_hz": 148.14814814814815,
+        "spectral_centroid_hz": 382.29130047298327,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.13499999999999998,
+        "active_fraction": 0.463768115942029,
+        "rms_center": 0.01805453730698618,
+        "rms_q90_q10": 17.188385564197738,
+        "periodicity": 0.4633406702140311,
+        "f0_hz": 148.14814814814815,
+        "spectral_centroid_hz": 308.8312285302301,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.10500000000000002,
+        "active_fraction": 0.4492753623188406,
+        "rms_center": 0.020057468297709175,
+        "rms_q90_q10": 18.270459475419713,
+        "periodicity": 0.440523353393145,
+        "f0_hz": 148.14814814814815,
+        "spectral_centroid_hz": 382.29130047298327,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.24,
+        "end_s": 0.39
+      },
+      "non_target_span": {
+        "start_s": 0.23999999999999488,
+        "end_s": 0.3399999999999963
+      },
+      "total_duration_base_s": 0.99,
+      "total_duration_target_s": 0.99
+    },
+    {
+      "id": "beja1238-4091",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.017499684532661236,
+        "rms_q90_q10": 1.7255703194740528,
+        "periodicity": 0.44734813048933647,
+        "f0_hz": 164.94845360824743,
+        "spectral_centroid_hz": 727.0753632751231,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.010709565433060227,
+        "rms_q90_q10": 1.723052449598653,
+        "periodicity": 0.3044318731686149,
+        "f0_hz": 173.91304347826087,
+        "spectral_centroid_hz": 723.6732407250854,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.0,
+        "rms_center": 0.017499684532661236,
+        "rms_q90_q10": 1.819909013241035,
+        "periodicity": 0.44734813048933647,
+        "f0_hz": 164.94845360824743,
+        "spectral_centroid_hz": 727.0753632751231,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.03,
+        "end_s": 0.27
+      },
+      "non_target_span": {
+        "start_s": 0.030000000000001137,
+        "end_s": 0.18999999999999773
+      },
+      "total_duration_base_s": 0.467,
+      "total_duration_target_s": 0.467
+    },
+    {
+      "id": "beja1238-4092",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.20999999999999994,
+        "active_fraction": 0.8115942028985508,
+        "rms_center": 0.014540411077817533,
+        "rms_q90_q10": 12.068039136630182,
+        "periodicity": 0.46406656629604326,
+        "f0_hz": 152.38095238095238,
+        "spectral_centroid_hz": 233.72500782230233,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.20499999999999993,
+        "active_fraction": 0.7681159420289855,
+        "rms_center": 0.015146519910459465,
+        "rms_q90_q10": 12.731716322934789,
+        "periodicity": 0.4776873994067168,
+        "f0_hz": 152.38095238095238,
+        "spectral_centroid_hz": 238.74889889930722,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.21499999999999994,
+        "active_fraction": 0.7681159420289855,
+        "rms_center": 0.014540411077817533,
+        "rms_q90_q10": 22.095251606197227,
+        "periodicity": 0.46406656629604326,
+        "f0_hz": 152.38095238095238,
+        "spectral_centroid_hz": 233.72500782230233,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.46,
+        "end_s": 0.5335
+      },
+      "non_target_span": {
+        "start_s": 0.46000000000000085,
+        "end_s": 0.5090000000000003
+      },
+      "total_duration_base_s": 1.3340625,
+      "total_duration_target_s": 1.3340625
+    },
+    {
+      "id": "beja1238-4092",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.055000000000000146,
+        "active_fraction": 0.11594202898550725,
+        "rms_center": 0.013520669821088705,
+        "rms_q90_q10": 2.712032451634179,
+        "periodicity": 0.4255844567491507,
+        "f0_hz": 141.5929203539823,
+        "spectral_centroid_hz": 545.6218706665173,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.08000000000000006,
+        "active_fraction": 0.18840579710144928,
+        "rms_center": 0.012010010515248692,
+        "rms_q90_q10": 3.1360938600669725,
+        "periodicity": 0.40106014028329917,
+        "f0_hz": 141.5929203539823,
+        "spectral_centroid_hz": 498.7370293461713,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": null,
+      "target_span_after_edit": {
+        "start_s": 0.9239999999999999,
+        "end_s": 1.269
+      },
+      "non_target_span": null,
+      "total_duration_base_s": 1.3340625,
+      "total_duration_target_s": 1.3340625
+    },
+    {
+      "id": "beja1238-4094",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.07,
+        "active_fraction": 0.1896551724137931,
+        "rms_center": 0.020407674306040402,
+        "rms_q90_q10": 2.9469498211582414,
+        "periodicity": 0.58708954890934,
+        "f0_hz": 183.90804597701148,
+        "spectral_centroid_hz": 548.055567063648,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.1044776119402985,
+        "rms_center": 0.015322150638956443,
+        "rms_q90_q10": 2.532353524093087,
+        "periodicity": 0.5700352856659693,
+        "f0_hz": 186.04651162790697,
+        "spectral_centroid_hz": 622.2889689152026,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.1724137931034483,
+        "rms_center": 0.020407674306040402,
+        "rms_q90_q10": 2.7848946779029755,
+        "periodicity": 0.58708954890934,
+        "f0_hz": 183.90804597701148,
+        "spectral_centroid_hz": 548.055567063648,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.03,
+        "end_s": 0.31499999999999995
+      },
+      "non_target_span": {
+        "start_s": 0.030000000000001137,
+        "end_s": 0.21999999999999886
+      },
+      "total_duration_base_s": 1.2140625,
+      "total_duration_target_s": 1.2140625
+    },
+    {
+      "id": "beja1238-4094",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.13499999999999998,
+        "active_fraction": 0.5072463768115942,
+        "rms_center": 0.01413834687862543,
+        "rms_q90_q10": 4.323652156708294,
+        "periodicity": 0.45021707578783454,
+        "f0_hz": 144.14414414414415,
+        "spectral_centroid_hz": 265.3746352621685,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.14000000000000004,
+        "active_fraction": 0.6376811594202898,
+        "rms_center": 0.014648565129110473,
+        "rms_q90_q10": 5.207571071103613,
+        "periodicity": 0.4199567576929034,
+        "f0_hz": 142.85714285714286,
+        "spectral_centroid_hz": 279.78531859860067,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.15499999999999994,
+        "active_fraction": 0.6231884057971014,
+        "rms_center": 0.01413834687862543,
+        "rms_q90_q10": 5.530178174565877,
+        "periodicity": 0.45021707578783454,
+        "f0_hz": 144.14414414414415,
+        "spectral_centroid_hz": 265.3746352621685,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.525,
+        "end_s": 0.585
+      },
+      "non_target_span": {
+        "start_s": 0.5249999999999986,
+        "end_s": 0.5650000000000048
+      },
+      "total_duration_base_s": 1.2140625,
+      "total_duration_target_s": 1.2140625
+    },
+    {
+      "id": "beja1238-4095",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.12,
+        "active_fraction": 0.6271186440677966,
+        "rms_center": 0.049203246929847275,
+        "rms_q90_q10": 18.55532307378116,
+        "periodicity": 0.5592692034373796,
+        "f0_hz": 177.77777777777777,
+        "spectral_centroid_hz": 763.3603792673543,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.165,
+        "active_fraction": 0.640625,
+        "rms_center": 0.03944251541251884,
+        "rms_q90_q10": 18.073271289743435,
+        "periodicity": 0.5301109823812944,
+        "f0_hz": 177.77777777777777,
+        "spectral_centroid_hz": 781.3490026787176,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.12,
+        "active_fraction": 0.6101694915254238,
+        "rms_center": 0.049203246929847275,
+        "rms_q90_q10": 18.55532307378116,
+        "periodicity": 0.5592692034373796,
+        "f0_hz": 177.77777777777777,
+        "spectral_centroid_hz": 763.3603792673543,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.08,
+        "end_s": 0.22999999999999998
+      },
+      "non_target_span": {
+        "start_s": 0.0800000000000054,
+        "end_s": 0.17999999999999972
+      },
+      "total_duration_base_s": 1.4510625,
+      "total_duration_target_s": 1.4510625
+    },
+    {
+      "id": "beja1238-4095",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.13043478260869565,
+        "rms_center": 0.006440699758387037,
+        "rms_q90_q10": 2.563474186499136,
+        "periodicity": 0.38615488965052175,
+        "f0_hz": 137.93103448275863,
+        "spectral_centroid_hz": 238.50759512434863,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.3333333333333333,
+        "rms_center": 0.007462511719328419,
+        "rms_q90_q10": 2.920102531127643,
+        "periodicity": 0.3474175226770173,
+        "f0_hz": 137.93103448275863,
+        "spectral_centroid_hz": 288.6426183344957,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.0,
+        "active_fraction": 0.21739130434782608,
+        "rms_center": 0.006440699758387037,
+        "rms_q90_q10": 2.7050982122765657,
+        "periodicity": 0.38615488965052175,
+        "f0_hz": 137.93103448275863,
+        "spectral_centroid_hz": 238.50759512434863,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.467,
+        "end_s": 0.512
+      },
+      "non_target_span": {
+        "start_s": 0.46699999999999875,
+        "end_s": 0.4969999999999999
+      },
+      "total_duration_base_s": 1.4510625,
+      "total_duration_target_s": 1.4510625
+    },
+    {
+      "id": "beja1238-4096",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.205,
+        "active_fraction": 0.8260869565217391,
+        "rms_center": 0.02961609331508544,
+        "rms_q90_q10": 25.590335067778692,
+        "periodicity": 0.435468317480203,
+        "f0_hz": 153.84615384615384,
+        "spectral_centroid_hz": 533.5946447791429,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.215,
+        "active_fraction": 0.851063829787234,
+        "rms_center": 0.038034545905410506,
+        "rms_q90_q10": 22.482087307832455,
+        "periodicity": 0.4465947078351323,
+        "f0_hz": 153.84615384615384,
+        "spectral_centroid_hz": 492.6444043206937,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.205,
+        "active_fraction": 0.8260869565217391,
+        "rms_center": 0.02961609331508544,
+        "rms_q90_q10": 24.837156213118103,
+        "periodicity": 0.435468317480203,
+        "f0_hz": 153.84615384615384,
+        "spectral_centroid_hz": 533.5946447791429,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.05,
+        "end_s": 0.095
+      },
+      "non_target_span": {
+        "start_s": 0.05000000000000426,
+        "end_s": 0.0800000000000054
+      },
+      "total_duration_base_s": 0.368,
+      "total_duration_target_s": 0.368
+    },
+    {
+      "id": "beja1238-4096",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.29000000000000004,
+        "active_fraction": 0.859375,
+        "rms_center": 0.03860205898493904,
+        "rms_q90_q10": 7.572940306184879,
+        "periodicity": 0.5436932531789137,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 607.9460965209714,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.29500000000000004,
+        "active_fraction": 0.8615384615384616,
+        "rms_center": 0.04258022035509975,
+        "rms_q90_q10": 6.9235701607072295,
+        "periodicity": 0.5461063581527754,
+        "f0_hz": 173.91304347826087,
+        "spectral_centroid_hz": 610.6034084971526,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.29000000000000004,
+        "active_fraction": 0.859375,
+        "rms_center": 0.03860205898493904,
+        "rms_q90_q10": 7.572940306184879,
+        "periodicity": 0.5436932531789137,
+        "f0_hz": 172.04301075268816,
+        "spectral_centroid_hz": 607.9460965209714,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.14,
+        "end_s": 0.185
+      },
+      "non_target_span": {
+        "start_s": 0.14000000000000057,
+        "end_s": 0.1700000000000017
+      },
+      "total_duration_base_s": 0.368,
+      "total_duration_target_s": 0.368
+    },
+    {
+      "id": "beja1238-4097",
+      "speaker": "beja1238_ZH",
+      "label": "short",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.255,
+        "active_fraction": 0.8135593220338984,
+        "rms_center": 0.044633435691761245,
+        "rms_q90_q10": 14.57057513577051,
+        "periodicity": 0.5353175732477012,
+        "f0_hz": 168.42105263157896,
+        "spectral_centroid_hz": 558.953082843508,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.265,
+        "active_fraction": 0.819672131147541,
+        "rms_center": 0.04034913748444218,
+        "rms_q90_q10": 12.917792963215785,
+        "periodicity": 0.5055941914545685,
+        "f0_hz": 166.66666666666666,
+        "spectral_centroid_hz": 604.1095923959673,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.255,
+        "active_fraction": 0.8135593220338984,
+        "rms_center": 0.044633435691761245,
+        "rms_q90_q10": 14.558635726460723,
+        "periodicity": 0.5353175732477012,
+        "f0_hz": 168.42105263157896,
+        "spectral_centroid_hz": 558.953082843508,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.11,
+        "end_s": 0.16999999999999998
+      },
+      "non_target_span": {
+        "start_s": 0.10999999999999943,
+        "end_s": 0.14999999999999858
+      },
+      "total_duration_base_s": 0.8990625,
+      "total_duration_target_s": 0.8990625
+    },
+    {
+      "id": "beja1238-4098",
+      "speaker": "beja1238_ZH",
+      "label": "long",
+      "base": {
+        "status": "OK",
+        "active_duration_s": 0.17500000000000002,
+        "active_fraction": 0.5797101449275363,
+        "rms_center": 0.02785453567007532,
+        "rms_q90_q10": 4.664794824581584,
+        "periodicity": 0.4381913679229445,
+        "f0_hz": 141.5929203539823,
+        "spectral_centroid_hz": 611.8170693792351,
+        "window_s": 0.18
+      },
+      "balanced_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.24500000000000002,
+        "active_fraction": 0.6666666666666666,
+        "rms_center": 0.025581204751911172,
+        "rms_q90_q10": 3.8473157385388324,
+        "periodicity": 0.3948934922096571,
+        "f0_hz": 142.85714285714286,
+        "spectral_centroid_hz": 603.7390136429714,
+        "window_s": 0.18
+      },
+      "balanced_non_target_up": {
+        "status": "OK",
+        "active_duration_s": 0.17500000000000002,
+        "active_fraction": 0.5797101449275363,
+        "rms_center": 0.02785453567007532,
+        "rms_q90_q10": 4.664794824581584,
+        "periodicity": 0.4381913679229445,
+        "f0_hz": 141.5929203539823,
+        "spectral_centroid_hz": 611.8170693792351,
+        "window_s": 0.18
+      },
+      "target_span_after_edit": {
+        "start_s": 0.439,
+        "end_s": 0.7090000000000001
+      },
+      "non_target_span": {
+        "start_s": 0.43900000000000006,
+        "end_s": 0.6189999999999998
+      },
+      "total_duration_base_s": 0.9280625,
+      "total_duration_target_s": 0.9280625
+    }
+  ]
+}

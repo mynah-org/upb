@@ -167,6 +167,9 @@ phonetic claims require independent acoustic or blind/native evidence.
 - [x] Compare controlled interventions with natural acoustic distributions. C08
    rejects the current resampling edit as validated training supervision while
    retaining it as an evaluator sensitivity control.
+- [x] Test a pitch-preserving duration-neutral intervention. C09 reduces
+   non-duration artifacts but fails the local duration control; controlled
+   supervision remains diagnostic only.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.

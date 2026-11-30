@@ -1,6 +1,6 @@
 # Next
 
-1. C01–C08 evaluator gate completed on migrated Beja data plus recovered DoReCo
+1. C01–C09 evaluator gate completed on migrated Beja data plus recovered DoReCo
    phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
    were not separated even with 104 non-target pairs; C05 supplies only a
@@ -8,8 +8,9 @@
    differences retain timeline-placement confounds; C07 supplies only mixed
    natural-speech representation evidence with mixed speaker-disjoint transfer;
    C08 rejects the current resampling edit as training supervision; within-
-   utterance ratios were exploratory only. Do not promote the evaluator or
-   model from these results.
+   utterance ratios were exploratory only; C09 does not rescue synthetic
+   controlled supervision. Do not promote the evaluator or model from these
+   results.
 2. Use the recovered full-phone command and DoReCo provenance for future
    calibration; do not treat the 6,483 non-target spans as generated-speech
    evidence or as validated training supervision.

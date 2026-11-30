@@ -202,6 +202,13 @@ release-quality phonetic claim is justified.
   diverged (`.174` to `.633`). Long targets were pushed farther from the
   natural long distribution. The resampling intervention is therefore useful
   for evaluator sensitivity, but is not validated controlled supervision.
+- C09 repeated the duration-neutral battery with pitch-preserving Rubber Band
+  edits. All 104 target edits and 99 non-target controls preserved total
+  duration exactly; non-duration shifts were modest. However, short-target
+  active-duration proximity to natural long speech barely changed (KS `.161`
+  to `.157`), while long-target transformed active duration fell from median
+  `.1475` to `.1075` s. This is a better-behaved waveform edit than C05, but
+  it still fails as a validated quantity intervention or training signal.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
@@ -213,7 +220,7 @@ provides a duration-neutral synthetic locality control. A generated-speech
 localizer, natural/codec calibration, and a matched decoded control without
 timeline-position changes are still required. C07 does not remove those
 requirements, and C08 rules out treating the current waveform edit as natural
-training data.
+training data. C09 does not rescue that supervision route.
 
 ## What is established versus open
 

@@ -95,7 +95,8 @@ DGX evacuation trees where applicable.
    not generated-speech evidence; C06 is a decoded mini-lab audit with
    timeline-placement confounds. C07 is a natural-speech representation probe
    with mixed speaker-disjoint transfer, not decoded compositionality. C08
-   rejects the current resampling edit as training supervision.
+   rejects the current resampling edit as training supervision, and C09 does
+   not rescue the route with pitch-preserving stretching.
 2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
 3. For scientific continuation, first improve/validate an independent
