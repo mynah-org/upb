@@ -190,8 +190,11 @@ release-quality phonetic claim is justified.
   tokens remained available; an atomic base×quantity ridge model was compared
   with a shared factorized quantity model. The factorized model had lower
   held-out MSE for active duration on 4/5 vowels, but only 3/5 wins for
-  periodicity and spectral centroid. This keeps factorized acquisition viable
-  as a representation hypothesis, while providing no decoded or free-running
+  periodicity and spectral centroid. Under the two speaker-disjoint directions
+  for each holdout, the factorized model won only 4/10 active-duration
+  comparisons and 5/10 for each periodicity and spectral centroid. This keeps
+  factorized acquisition viable as a representation hypothesis, while
+  providing no robust speaker-independent, decoded, or free-running
   compositional evidence.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed

@@ -157,8 +157,9 @@ phonetic claims require independent acoustic or blind/native evidence.
    target-window differences and neighboring-context changes without promoting
    them as local quantity realization.
 - [x] Run a held-out natural-speech composition probe across five base vowels.
-   C07 keeps factorized quantity coding viable but does not establish decoded
-   or free-running compositionality.
+   C07 keeps factorized quantity coding viable as a pooled hypothesis, but
+   speaker-disjoint transfer is mixed and decoded/free-running compositionality
+   remains unestablished.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.

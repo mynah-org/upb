@@ -102,9 +102,24 @@ def main():
     args = ap.parse_args()
     records = extract(args.metadata)
     results = {}
+    speakers = sorted({r["speaker"] for r in records})
     for heldout in BASE_VOWELS:
         train = [r for r in records if not (r["base"] == heldout and r["quantity"] == 1)]
         test = [r for r in records if r["base"] == heldout]
+        speaker_disjoint = {}
+        for train_speaker in speakers:
+            train_sd = [r for r in train if r["speaker"] == train_speaker]
+            test_sd = [r for r in test if r["speaker"] != train_speaker]
+            speaker_disjoint[f"train_{train_speaker}"] = {
+                "train_records": len(train_sd),
+                "test_records": len(test_sd),
+                "test_short": sum(r["quantity"] == 0 for r in test_sd),
+                "test_long": sum(r["quantity"] == 1 for r in test_sd),
+                "models": {
+                    "atomic_pair": {key: fit_eval(train_sd, test_sd, key, False) for key in TARGET_FEATURES},
+                    "factorized_quantity": {key: fit_eval(train_sd, test_sd, key, True) for key in TARGET_FEATURES},
+                },
+            }
         results[heldout] = {
             "train_records": len(train),
             "test_records": len(test),
@@ -114,6 +129,7 @@ def main():
                 "atomic_pair": {key: fit_eval(train, test, key, False) for key in TARGET_FEATURES},
                 "factorized_quantity": {key: fit_eval(train, test, key, True) for key in TARGET_FEATURES},
             },
+            "speaker_disjoint": speaker_disjoint,
         }
     result = {
         "status": "COMPOSITIONAL_ACOUSTIC_PROBE",

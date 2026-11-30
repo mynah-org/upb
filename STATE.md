@@ -93,8 +93,8 @@ DGX evacuation trees where applicable.
    C03 ratios are exploratory, and C04 does not separate local from global
    waveform effects. C05 is a synthetic duration-neutral positive control,
    not generated-speech evidence; C06 is a decoded mini-lab audit with
-   timeline-placement confounds. C07 is a natural-speech representation probe,
-   not decoded compositionality.
+   timeline-placement confounds. C07 is a natural-speech representation probe
+   with mixed speaker-disjoint transfer, not decoded compositionality.
 2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
 3. For scientific continuation, first improve/validate an independent

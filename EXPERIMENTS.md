@@ -120,7 +120,7 @@ The portable replay root is `${UPB_RESEARCH_ROOT}`.
 | C04 | `INCONCLUSIVE`: recovered full spans make the non-target control executable, but local and global waveform responses remain inseparable | `augment_beja_fullphones.py`; `counterfactual_acoustic_pairs.py --rows-per-speaker 30` | `artifacts/campaign_20261130/quantity_counterfactual_pairs_fullphones.json` |
 | C05 | `CALIBRATION_POSITIVE_CONTROL`: duration-neutral target edits separate from 99 matched non-target edits, with exact total-duration preservation; synthetic only | `balanced_counterfactual_acoustic_pairs.py --rows-per-speaker 30` | `artifacts/campaign_20261130/quantity_counterfactual_pairs_balanced.json` |
 | C06 | `DECODED_DIAGNOSTIC_INCONCLUSIVE`: mini-lab short/long WAVs differ at expected target centers, but target-center and trailing-context placement confounds remain | `audit_mini_decoded_quantity.py` on historical `phase8_mini_phonetic_lab` outputs | `artifacts/campaign_20261130/mini_decoded_quantity_acoustic_audit.json` |
-| C07 | `EXPLORATORY_INCONCLUSIVE`: factorized quantity coding improves held-out active-duration MSE for 4/5 base-vowel holdouts, with mixed other-feature results; no decoded claim | `compositional_acoustic_probe.py` on recovered full-phone metadata | `artifacts/campaign_20261130/compositional_acoustic_probe.json` |
+| C07 | `EXPLORATORY_INCONCLUSIVE`: factorized quantity coding improves pooled held-out active-duration MSE for 4/5 base-vowel holdouts, but speaker-disjoint wins are only 4/10, 5/10 and 5/10 across the three features; no decoded claim | `compositional_acoustic_probe.py` on recovered full-phone metadata | `artifacts/campaign_20261130/compositional_acoustic_probe.json` |
 
 Example commands:
 

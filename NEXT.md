@@ -6,8 +6,9 @@
    were not separated even with 104 non-target pairs; C05 supplies only a
    synthetic duration-neutral positive control; C06's mini-lab decoded
    differences retain timeline-placement confounds; C07 supplies only mixed
-   natural-speech representation evidence; within-utterance ratios were
-   exploratory only. Do not promote the evaluator or model from these results.
+   natural-speech representation evidence with mixed speaker-disjoint transfer;
+   within-utterance ratios were exploratory only. Do not promote the evaluator
+   or model from these results.
 2. Use the recovered full-phone command and DoReCo provenance for future
    calibration; do not treat the 6,483 non-target spans as generated-speech
    evidence or as validated training supervision.
