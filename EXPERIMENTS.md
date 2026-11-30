@@ -134,6 +134,10 @@ not declare pass-status values, although both result files are complete.
 | B31-canonical-segment-interface-free-running | `INCONCLUSIVE`: 72 records; atomic/factorized duration medians 21.44/18.88 s versus 3.52 s baseline | `scripts/eval_segment_interface_free_running.py` | DGX2 run `B31-canonical-segment-interface-free-running-20261130T132318Z/results.json` |
 | B32-canonical-segment-ctc-diagnostic | `FAILED_INFRASTRUCTURE_PRESERVED`: pre-argument script and unresolved `-LATEST`; no audit executed | `scripts/audit_interface_ctc_free_recognition.py` | DGX2 run log `B32-canonical-segment-ctc-diagnostic-20261130T133157Z` |
 | B33-canonical-segment-ctc-retry | `RUNNING`: corrected independent CTC transcript diagnostic only; not a duration gate | `scripts/audit_interface_ctc_free_recognition.py` | DGX2 persistent queue |
+| B34-canonical-segment-matched-baseline-control | `SKIPPED`: no further residual-adapter GPU extension; superseded by mixed distillation | `scripts/eval_segment_interface_free_running.py` | queue record |
+| B35-mixed-segmentation-teacher-distillation | `FAILED_INFRASTRUCTURE`: script deployed to coordinator root instead of `scripts`; no GPU result | `scripts/train_mixed_segmentation_distill.py` | DGX2 run log `B35-mixed-segmentation-teacher-distillation-20261130T134232Z` |
+| B36-mixed-segmentation-teacher-distillation-retry | `FAILED_INFRASTRUCTURE`: prompt-window preflight rejected all rows; no optimizer update | `scripts/train_mixed_segmentation_distill.py` | DGX2 run log `B36-mixed-segmentation-teacher-distillation-retry-20261130T134315Z` |
+| B37-mixed-segmentation-teacher-distillation-datafix | `RUNNING`: corrected mixed-segmentation + frozen-Unigram-teacher distillation | `scripts/train_mixed_segmentation_distill.py` | DGX2 persistent queue |
 
 ## Autonomous campaign 2026-11-30
 

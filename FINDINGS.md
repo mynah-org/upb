@@ -597,3 +597,24 @@ duration substantially (median 21.44 s and 18.88 s versus 3.52 s baseline).
 This fails the current stability/preservation gate and makes the teacher-forced
 B30 loss improvement non-promotable. B32 and A27 are being run only as
 independent transcript diagnostics; CTC occupancy is not a duration measure.
+
+### Fable B24/B25 implementation review — verified 2026-11-30
+
+The central verdict is confirmed. B24 was not an interface migration: its
+token ids, sequence length and backbone reader remained unchanged, so its
+teacher-forced objective could not test re-keying acoustic knowledge to phone
+segments. B25/B26 inherited that confound. The verified defects include
+multi-phone span features, unmatched language features, noisy unseeded dev
+comparisons, one-seed free-running evaluation and a guided CFG/EOS regime
+stored under a misleading label. B24/B25/B26/B27 are reclassified as
+implementation smoke or diagnostic artifacts, not scientific positives or
+negatives.
+
+The mixed-segmentation + frozen-teacher correction is implemented in
+`scripts/mixed_segmentation.py` and
+`scripts/train_mixed_segmentation_distill.py`. The teacher receives exact
+original Unigram ids; the student receives stochastic word-level mixed ids,
+with compact rows allocated and serialized when native rows are missing. The
+student text embedding is trainable, prompts are independent same-speaker
+utterances when possible, and target duration/EOS handling is explicit.
+B37 is the first execution of this corrected hypothesis.

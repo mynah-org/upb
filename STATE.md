@@ -316,3 +316,22 @@ GPU-hour envelope remains active through the persistent queues.
   duration expansion (medians 21.44/18.88 s versus 3.52 s baseline), so no
   phonetic promotion is assigned. A27 and B32 are independent direct-CTC
   diagnostics, not duration or phonetic ground truth.
+
+### B24/B25 implementation reclassification — Fable review verified
+
+- Fable's D1/D2/D6/D7/D8/D9/D10 findings are confirmed against the trainer,
+  evaluator and remote artifacts: B24 preserved SentencePiece ids and spans,
+  factorized features were computed over those spans, the arms were not
+  information-matched, dev loss used fresh flow noise, and B25/B26 used one
+  seed with a noncanonical guided CFG/EOS setting. These are implementation
+  smoke/diagnostic artifacts, invalid for the intended migration hypothesis.
+- D3/D4 are real in the executed code family, with one qualification: the
+  canonical trainer used the same target row as its prompt and hard-truncated
+  target audio at 8 s. The new trainer selects a different same-speaker row
+  when available, truncates only prompts to 5 s, and rejects overlong targets.
+- B31 is additionally harness-confounded because its supposed baseline
+  overwrote `tts.tokens` with canonical base ids. It is retained as generated
+  audio only, not as a valid baseline comparison.
+- B34 is skipped. B35/B36 are deployment/data-preflight failures with no
+  scientific result. B37 is the first active mixed-segmentation,
+  frozen-teacher-distillation run; no residual-adapter extension is queued.

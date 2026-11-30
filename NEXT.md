@@ -167,3 +167,11 @@ teacher-forced loss or duration changes cannot promote the interface. If B31
 is usable, the next training run must use the new contract tests and
 independent prompt-row selection, then compare mixed segmentation, selective
 lower-layer adaptation and held-out feature combinations.
+
+Fable's B24/B25 review is integrated: the residual adapter family is retired
+for the migration question. B37 is the active replacement. The teacher keeps
+original Unigram ids, the student receives stochastic mixed Unigram/canonical
+segments, the expanded text LUT is trainable, and flow/EOS anchors accompany
+backbone-z distillation. Fable and DeepSeek implementation packages are not
+yet present in their expected local directories; READY packages will be
+inspected before queue integration and will not block this active work.
