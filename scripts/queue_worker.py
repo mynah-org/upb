@@ -177,6 +177,7 @@ def main():
     (args.runtime / "heartbeat").write_text(now() + "\n")
     while time.monotonic() - started < args.max_runtime_s:
         queue = load_queue(args.queue)
+        atomic_write(args.runtime / "queue.json", queue)
         (args.runtime / "heartbeat").write_text(now() + "\n")
         entry = choose(queue)
         if entry is None:
@@ -189,6 +190,7 @@ def main():
         current = next(x for x in queue if x["id"] == entry["id"])
         current.update({"status": status, "run_id": run_id, "finished_at": provenance["finished_at"], "result_sha256": provenance["result_sha256"], "returncode": provenance["returncode"]})
         save_queue(args.queue, queue)
+        atomic_write(args.runtime / "queue.json", queue)
         append_jsonl(ledger, {"experiment": entry["id"], "status": status, "run_id": run_id, "result": result, "provenance": provenance})
         time.sleep(1)
 

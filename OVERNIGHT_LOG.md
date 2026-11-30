@@ -191,3 +191,10 @@
   duration features, but short/long duration AUC was only 0.523 (mean 46.8 ms
   vs 49.8 ms). The recognizer is operational but not a promotion evaluator;
   no quantity training was launched on this weak signal.
+
+- 2026-11-30: persistent dual-DGX execution infrastructure was activated on
+  branch `upb-dual-dgx-research-20261129`. DGX1 owns 12 queue entries and DGX2
+  owns 11, including historical provenance plus runnable evaluator and
+  counterfactual controls. Each worker records command, canonical commit,
+  resource snapshots, timeout/return code, result hash and continuation status.
+  A DGX1 collector mirrors both ledgers into `worker-runtime/shared`.

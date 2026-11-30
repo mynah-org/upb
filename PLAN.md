@@ -101,3 +101,14 @@ SHA `d2acc81a...1f7d66`.
 Queue manifests: `queues/dgx1.json` and `queues/dgx2.json`. Entries are
 dependency-aware; a pending entry is not claimed as executed until its command,
 artifacts and evaluation record exist in `EXPERIMENTS.jsonl`.
+
+## Persistent execution infrastructure (active)
+
+The canonical branch contains `scripts/queue_worker.py` and
+`scripts/runtime_collector.py`. The persistent manifests configure 12 DGX1
+entries and 11 DGX2 entries. Workers run independently in tmux, preserve
+historical entries, progress pending entries after PASS/FAIL/INCONCLUSIVE
+results, and write per-run provenance, logs, result hashes, resource snapshots,
+timeouts and checkpoints. DGX1's collector best-effort merges both ledgers into
+one shared JSONL snapshot. This infrastructure status is not an experiment
+promotion claim.

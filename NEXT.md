@@ -19,3 +19,8 @@
    known-speaker gains as evidence of phonetic acquisition.
 7. Consolidate exact DGX commands, manifests, GPU ledger and listening cases;
    preserve all attempted outputs and keep the campaign active.
+
+8. Persistent execution is active: tmux `upb-queue-dgx1` and
+   `upb-queue-dgx2` own the dependency-aware queues; `upb-runtime-collector`
+   aggregates runtime ledgers. Do not manually advance queue entries; inspect
+   provenance and result files when making scientific decisions.
