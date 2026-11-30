@@ -359,11 +359,10 @@ GPU-hour envelope remains active through the persistent queues.
   and `ː`; the normalizer finding requires a corrected audit, while the speaker
   finding requires real reader IDs or an explicit external-prompt protocol.
 - DeepSeek now has three READY packages (B1 re-key gap, A interface migration,
-  C checks/B2 feature directions) with 54 pure tests and 9 real-model CPU
-  tests. Neon Exp1/Exp2 are also READY; their worker-vetted CPU suites pass
-  when the Pocket checkout is on `PYTHONPATH`. These are implementation
-  packages, not scientific results until remote artifacts pass their contracts
-  and independent free-running gates.
+  C checks/B2 feature directions). Local revalidation passed 56 tests with 9
+  real-model skips; Fable passed 14 tests, Neon Exp1 passed 11 and Neon Exp2
+  passed 10. These are implementation packages, not scientific results until
+  remote artifacts pass their contracts and independent free-running gates.
 - The corrected Fable DoReCo manifest has 96 train rows from `kent02` and 32
   dev/24 test rows from `kent03`, zero train/eval speaker overlap and zero
   identical-IPA prompt pairs. The independent marker-normalizer audit passes:
