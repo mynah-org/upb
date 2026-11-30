@@ -1,0 +1,5 @@
+[
+  {"name": "control_a_i", "a": "a", "b": "i", "control": true},
+  {"name": "voicing_t_d", "a": "t", "b": "d"},
+  {"name": "voicing_k_g", "a": "k", "b": "ɡ"}
+]
