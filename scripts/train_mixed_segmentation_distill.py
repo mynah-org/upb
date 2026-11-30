@@ -47,13 +47,13 @@ def remap(rows: list[dict], root: Path) -> None:
             row["audio"] = str(root / p.relative_to("/root/upb-remote"))
 
 
-def load_audio(path: Path, convert_audio, sr: int, max_seconds: float) -> torch.Tensor:
+def load_audio(path: Path, convert_audio, sr: int, max_seconds: float, reject_long: bool = False) -> torch.Tensor:
     info = sf.info(str(path))
-    if info.duration > max_seconds:
+    if reject_long and info.duration > max_seconds:
         raise ValueError(f"row exceeds max_duration_sec={max_seconds}: {path} ({info.duration:.2f}s)")
     x, rate = sf.read(str(path), dtype="float32")
     if x.ndim == 2: x = x.mean(1)
-    return convert_audio(torch.from_numpy(x)[None], rate, sr, 1).clamp(-1, 1)
+    return convert_audio(torch.from_numpy(x)[None], rate, sr, 1).clamp(-1, 1)[:, :int(max_seconds * sr)]
 
 
 def choose_prompt(row: dict, pool: list[dict]) -> tuple[dict, bool]:
@@ -69,9 +69,9 @@ def cache_rows(rows: list[dict], pool: list[dict], tokenizer, mimi, convert_audi
     cached, dropped, same_speaker = [], 0, 0
     for index, row in enumerate(rows):
         try:
-            target = load_audio(Path(row["audio"]), convert_audio, 24000, max_seconds)
+            target = load_audio(Path(row["audio"]), convert_audio, 24000, max_seconds, reject_long=True)
             prompt_row, same = choose_prompt(row, pool)
-            prompt = load_audio(Path(prompt_row["audio"]), convert_audio, 24000, prompt_sec)
+            prompt = load_audio(Path(prompt_row["audio"]), convert_audio, 24000, prompt_sec, reject_long=False)
         except (OSError, ValueError):
             dropped += 1; continue
         with torch.no_grad():
