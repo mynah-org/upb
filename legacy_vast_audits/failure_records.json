@@ -1,0 +1,90 @@
+{
+  "phase2_operational_failures": [
+    {
+      "id": "P1-wrapper-v1",
+      "status": "FAILED_AND_PRESERVED",
+      "cause": "The conditioner is called with an empty text tensor during autoregressive steps after prefill; the wrapper assumed every call contained the routed text span.",
+      "error": "target position outside prepared length 0",
+      "artifact_remote": "/root/upb-remote/artifacts/p1_steering_failed_20261129_1348",
+      "correction": "Pass empty conditioner inputs through unchanged; apply the route only when the text length is nonzero."
+    },
+    {
+      "id": "P3-audio-reader-v1",
+      "status": "FAILED_AND_DOCUMENTED",
+      "cause": "FLEURS files are IEEE-float WAV format 3; Pocket-TTS fast reader enters the PCM path when sample width is 2 and rejects the format.",
+      "error": "wave.Error: unknown format: 3",
+      "correction": "Use soundfile explicitly for FLEURS preparation/training input. No GPU training step was consumed by this failure."
+    },
+    {
+      "id": "factorized-v0-script-v1-v2",
+      "status": "FAILED_AND_PRESERVED",
+      "cause": "Prototype import omitted read_rows, then zero-parity probe wrapped an existing tensor in torch.tensor().",
+      "error": "NameError followed by TypeError",
+      "correction": "Import the shared row helper and use tensor[None] without reconstruction; the corrected 300-step run passed parity."
+    },
+    {
+      "id": "phase4-codec-oracle-v1",
+      "status": "FAILED_AND_CORRECTED",
+      "cause": "Oracle assumed FLEURS WAV sample rate was 24 kHz; source files are 16 kHz.",
+      "correction": "Use the official convert_audio path before Mimi encoding; source files remain unchanged."
+    },
+    {
+      "id": "phase4-wordband-v1",
+      "status": "FAILED_AND_CORRECTED",
+      "cause": "Local frame weights were indexed as [T] with a [B,T] boolean mask.",
+      "correction": "Broadcast weights to [B,T] before selecting valid frames; no checkpoint was exported from the failed run."
+    }
+  ],
+  "phase5_operational_failures": [
+    {
+      "id": "phase5_prepare_doreco_i_v1",
+      "status": "FAILED_AND_CORRECTED",
+      "cause": "Initial selector used X-SAMPA i instead of distinguishing i: from I.",
+      "correction": "Rebuilt the manifest from exact DoReCo X-SAMPA labels i: and I; final counts are 199 long and 402 short targets."
+    },
+    {
+      "id": "phase5_eval_doreco_v1",
+      "status": "FAILED_AND_CORRECTED",
+      "cause": "Evaluator loaded model.yaml without changing into the immutable HF model directory.",
+      "correction": "Added os.chdir(MODEL_DIR); no scientific output from the failed attempt was used."
+    },
+    {
+      "id": "phase5_allosaurus_full_audio",
+      "status": "FAILED_AND_PRESERVED",
+      "cause": "Running Allosaurus over an 82 MB DoReCo source WAV was too slow for the bounded probe.",
+      "correction": "Used selected clip-level calibration; no promotion metric depends on the killed full-audio run."
+    },
+    {
+      "id": "phase5_quantity_eval_route_v1",
+      "status": "FAILED_AND_CORRECTED",
+      "cause": "Autoregressive conditioner appended a control position not represented in tokenizer offsets (5 output positions vs 4 offsets).",
+      "correction": "Pad the route mask to the actual conditioner output and leave extra positions inactive."
+    },
+    {
+      "id": "phase5_allosaurus_float32_wav",
+      "status": "FAILED_AND_CORRECTED",
+      "cause": "Synthetic outputs were saved as float32 WAV (format 3), which Allosaurus rejects.",
+      "correction": "Re-evaluated from PCM16 copies; the original decoder exclusion is retained as an integrity record."
+    }
+  ],
+  "phase6_operational_failures": [
+    {
+      "id": "phase6_oracle_wrapper_signature_v1",
+      "status": "FAILED_AND_CORRECTED",
+      "cause": "FlowNet is partially applied with transformer condition, so the wrapper receives condition plus flow arguments.",
+      "correction": "Forward condition and variadic flow arguments unchanged; only add the dynamic vector to condition."
+    },
+    {
+      "id": "phase6_oracle_waveform_length_v1",
+      "status": "FAILED_AND_CORRECTED",
+      "cause": "Causal intervention changed EOS, producing different output lengths and invalid direct tensor subtraction.",
+      "correction": "Compare common waveform/latent prefixes and report duration/EOS separately; no samples were discarded."
+    },
+    {
+      "id": "phase6_controller_bos_nan_v1",
+      "status": "FAILED_AND_CORRECTED",
+      "cause": "The first autoregressive input is the documented NaN BOS sentinel, not a generated latent.",
+      "correction": "Record and zero-fill the BOS sentinel for passive controller diagnostics; never use it as future acoustic evidence."
+    }
+  ]
+}

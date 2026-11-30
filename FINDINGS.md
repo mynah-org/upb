@@ -1,0 +1,155 @@
+# UPB cumulative findings
+
+## Executive conclusion
+
+The project has established a reproducible multilingual Pocket-TTS research
+and adaptation environment, but has not demonstrated a promotion-level local
+phonetic repair. The strongest supported architectural result is narrower:
+explicit phonetic/timeline conditioning can causally alter the Pocket flow
+trajectory, and a text-derived frame timeline produced an exploratory positive
+trend on a calibrated-but-imperfect Beja quantity battery. It also caused
+global duration/EOS side effects. The Phase 9 preservation regularizer did not
+solve those side effects. No adapter, residual, controller or donor pack
+should be described as a verified Spanish trill, Italian gemination or
+universal phonetic capability.
+
+Evidence labels used here: `PASS` means the implementation/data contract was
+verified; `EXPLORATORY` means the mechanism ran or a proxy moved; `NEGATIVE`
+means the stated hypothesis failed under its controls; `INCONCLUSIVE` means
+measurement or generalization prevents a decision; `NOT PROMOTED` means no
+release-quality phonetic claim is justified.
+
+## Immutable foundation and operational evidence
+
+- Mixed23 `v3-wip` loads with the official Pocket-TTS implementation. The
+  model has 24 transformer layers, 1024-dimensional text conditioning, a
+  4007-row lookup table and 24 kHz Mimi inference. The official LSD flow/EOS
+  objective completed a real-WAV forward/backward/AdamW smoke on Vast; this
+  proves lifecycle compatibility, not adaptation success.
+- Direct IPA generation succeeded for 60/60 Vast probes. `r` and `ɾ` have
+  distinct final tokenizer pieces, so their representation is not simply
+  conflated. Matched carriers can differ acoustically, but Spanish `perro` /
+  `pero` and word-level trill evidence were seed/voice dependent. Existing
+  ability to distinguish symbols is not verified trill realization.
+- Zero-delta post-lookup steering is bitwise equal to baseline. Nonzero local
+  steering, language-specific residuals, shared residuals and prefill/F4
+  interventions alter selected trajectories and can be isolated from negative
+  controls. Random matched-norm directions often alter outputs similarly;
+  causal influence is not intended phonetic control.
+- The continuous worker infrastructure is operational. It is not scientific
+  evidence and must not be used to promote a result automatically.
+
+## Vast Phase 1–4: representation, residuals and local supervision
+
+- FLEURS Spanish/Italian selection produced 293 extracted WAVs: 212 train, 41
+  dev and 40 test, with speaker-hash separation. IPA came from eSpeak-ng and
+  was not independent acoustic ground truth. The initial fixed 1.5 s prompt
+  overlapped targets; the integrity rerun used independent same-speaker prompts
+  where possible and logged fallback cases.
+- A frozen 1,024-parameter Spanish residual and a mixed ES+IT residual both
+  trained through the official full-utterance objective. Gradients reached the
+  residual and longer/LR sweeps grew its norm, so “no learning signal” is
+  rejected. Held-out loss changes were only a few `1e-6`; neither pack proved
+  phonetic improvement. Donor-only Spanish routing changed Italian `r` while
+  retaining an Italian `ɾ` negative control, which proves selective influence,
+  not acoustic transfer.
+- PanPhon covered observed base symbols but did not encode required modifiers;
+  importantly, it gives the same generic feature vector to tap and trill. A
+  UPB representation needs explicit manner/capability, quantity and language
+  realization channels in addition to generic articulatory features.
+- Mimi is 24 kHz, 12.5 Hz latent rate, 32-dimensional. The corrected codec
+  oracle ran after fixing 16 kHz FLEURS conversion and decoder internal-step
+  sizing. SNR was 4.1–10.9 dB on eight ES/IT examples: integration passed, but
+  no phone-level contrast was certified. Word timestamps from
+  whisper-timestamped were useful only as conservative bands, not phone spans.
+- Local flow weighting preserved valid-frame masking and EOS, normalized by
+  total frame weight, and had disabled-weight loss delta `0.0`; gradients were
+  real. A two-example Italian word-band pilot amplified gradients ~3.4x but
+  produced unstable `+0.72 s`/`-2.00 s` free-running changes. Local gradient
+  amplification is not a learned gemination result.
+
+## Vast Phase 5–7: independent data, learnability and dynamic control
+
+- DoReCo Southern English provided independently annotated `i:`/`I` phone
+  spans (197 clips, speaker-disjoint `kent02`/`kent03`, 199 long and 402 short
+  targets). Real duration separated (calibration d-prime about `0.60`), and
+  Mimi reconstructions retained signal (mean SNR 5.70 dB, correlation 0.786).
+  A 71.8% latent probe for /iː/ vs /ɪ/ is confounded by vowel identity and
+  therefore is not a duration-only result.
+- Beja same-base `a`/`a:` was a stronger calibration: 578 clips and 400
+  balanced codec targets, real means about 67 ms vs 144 ms, d-prime `1.55`,
+  Mimi correlation `.874`. This establishes a measurable real/codec quantity
+  contrast, not current Mixed23 competence.
+- Frozen 1K residual with exact spans, flow-side rank-8 LoRA and late text LoRA
+  all produced real updates, but no stable free-running quantity improvement.
+  LoRA paths had global duration effects. The disposable full-model diagnostic
+  overfit teacher-forced loss (train flow improved) while held-out loss rose
+  and free-running `a`/`a:` separation failed. Therefore the backbone/LSD
+  combination has not been proven intrinsically incapable; the objective and
+  free-running supervision remain unresolved.
+- Per-frame dynamic flow injection has causal zero parity and can change
+  generated trajectories. A causal controller using real Mimi history had
+  partial speaker-held-out state prediction, but a real-to-generated domain
+  gap. Oracle schedules changed duration/EOS and did not demonstrate intended
+  phonetic realization. Oracle timestamps must remain diagnostic only.
+- Hidden transformer-state probes fit training speakers but failed to transfer
+  cleanly to held-out speakers. This does not prove hidden states lack phonetic
+  information; it rejects the current probe as a robust controller source.
+
+## Vast Phase 8–9: best candidate and failure of preservation
+
+- A 663K-parameter mini acoustic laboratory showed a small factorized advantage
+  over atomic conditioning on held-out Beja latent prediction (`0.987` vs
+  `1.001` target MSE), but it was not Pocket free-running audio control.
+- Explicit text-derived frame timeline conditioning in Pocket was causal at
+  inference and used exact DoReCo spans only for training. On 64 matched
+  generated outputs (four contexts, two prompts, four seeds), baseline CTC
+  pairwise correctness was `0.594` short / `0.281` long; atomic timeline was
+  `0.813` / `0.438`, factorized `0.719` / `0.469`. The atomic paired margin
+  delta was `+0.0065` with a bootstrap interval containing zero; duration side
+  effects remained. This is the best exploratory signal, not a promotion.
+- The XLSR espeak CTC evaluator separates real Beja classes directionally and
+  survives Mimi reconstruction, but class overlap and duration interpretation
+  remain limitations. Allosaurus calibration on 169 annotated targets yielded
+  duration AUC `0.523`; it is operational but not a promotion evaluator.
+- Phase 9 added residual-norm preservation (`500` updates, gain `.1`). It did
+  not reduce side effects: duration changed in 17/32 atomic and 20/32
+  factorized cases, with factorized maximum change `1.6 s`; paired margins were
+  near baseline. Reject this regularizer as the solution.
+
+## Dual-DGX matched controls
+
+- Worker A A01/A02 EOS-aware and EOS-preservation controls shortened or drifted
+  both classes. A03 flow-only, A04 neighbor-context, A06 post-`cond_embed`
+  hidden injection and A07 causal recurrent controller all altered trajectories
+  but failed stable short/long ordering. The failures reject “EOS loss alone”,
+  “wrong injection point only”, and “small causal memory alone” as sufficient.
+- Worker B B01 2x2 atomic/factorized × speaker-conditioned/unconditioned showed
+  lower latent error with explicit speaker conditioning, but all decoded short
+  and long controls were `1.44 s`. B06 train-AA/test-ZH worsened target MSE to
+  about `1.039`/`1.034`, confirming speaker variation as a major confound.
+- B03 held-out previous-`h` context reduced global latent MSE (`.616`) but
+  worsened target MSE (`.748` vs `.702`); no compositional transfer claim.
+- B07 CTC Spanish `r`/`ɾ` exact-frame AUC `.75` fell to `.639` in a local window;
+  83.3% of spans were one frame and labels came from forced alignment. B08
+  found all six Italian quantity spans were one frame. Neither is a reliable
+  generated-speech promotion evaluator.
+- B09 Allosaurus executed but duration AUC `.523`; B10/B11 counterfactual and
+  waveform evaluator runs are `INCONCLUSIVE`, useful as calibration diagnostics
+  only.
+
+## What is established versus open
+
+Established: reproducible loader/training lifecycle; distinct IPA tokenization;
+causal selective conditioning; frozen-backbone preservation of shared weights;
+independent real/codec Beja quantity calibration; explicit timeline execution;
+factorized mini-lab representation signal; persistent dual-DGX execution.
+
+Not established: a verified Spanish trill, Italian gemination repair, a
+speaker-independent reusable capability, a donor-only acoustic transfer, a
+free-running controller without oracle dependence, or a release-ready UPB V3.
+
+The current limiting evidence is not “the model cannot learn phonetics.” It is
+the combination of weak generated-speech measurement, speaker/timing
+confounds, whole-utterance/free-running objective mismatch and global EOS side
+effects from local conditioning.

@@ -4,6 +4,8 @@ This is the canonical local research repository for the active Dual-DGX
 campaign. It is deliberately separate from the release repository history.
 
 - `PLAN.md` is the single campaign plan.
+- `AGENTS.md`, `STATE.md`, `FINDINGS.md` and `EXPERIMENTS.md` are the fresh
+  session handoff and cumulative evidence index.
 - `EXPERIMENTS.jsonl` is the cumulative machine-readable registry.
 - `OVERNIGHT_LOG.md` and `NEXT.md` are the current continuation state.
 - `scripts/` contains every new experiment source needed to reproduce the

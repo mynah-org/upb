@@ -1,0 +1,51 @@
+{
+  "phase": "8-explicit-timeline-and-calibrated-ctc",
+  "status": "EXPLORATORY_SIGNAL_NOT_PROMOTED",
+  "immutable_parent": {
+    "model_sha256_prefix": "08d0698a",
+    "tokenizer_sha256_prefix": "d2acc81a",
+    "public_hf_refs_modified": false
+  },
+  "mini_phonetic_lab": {
+    "train_rows": 252,
+    "test_rows": 326,
+    "atomic_parameters": 663024,
+    "factorized_parameters": 661792,
+    "atomic_test_target_mse": 1.000859775943778,
+    "factorized_test_target_mse": 0.9872259789835597,
+    "interpretation": "Factorized explicit timeline is slightly better in a frozen-Mimi latent laboratory; this is not Pocket free-running phonetic control."
+  },
+  "pocket_timeline": {
+    "atomic_parameters": 285888,
+    "factorized_parameters": 284864,
+    "atomic_checkpoint_sha256": "650dfbee72194951bbcc9c2bde979ecc6af273872a50e2e26932513b7edbc550",
+    "factorized_checkpoint_sha256": "d33c8311e06e6b6debb07a7f8fb41bf1deb535629402e9e2011c159d9082fcd8",
+    "training": "800 updates per arm, frozen Mixed23/Mimi, exact DoReCo phone spans, text-derived timeline at inference",
+    "teacher_forced": "small weighted flow-loss changes; no standalone promotion"
+  },
+  "evaluator": {
+    "model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+    "real_calibration": {"short_n": 92, "short_mean_margin_a_minus_a_long": 0.114, "long_n": 28, "long_mean_margin_a_minus_a_long": -0.019},
+    "mimi_reconstruction": {"short_n": 40, "short_mean_margin": 0.104, "long_n": 40, "long_mean_margin": 0.021},
+    "interpretation": "Pairwise CTC margins separate the independently annotated Beja quantity classes directionally and survive Mimi reconstruction, but long-class overlap remains substantial; margins are not duration ground truth."
+  },
+  "free_running_battery": {
+    "contexts": ["b", "m", "t", "s"],
+    "prompts": ["casual", "announcer"],
+    "seeds": [11, 29, 37, 53],
+    "gain": 0.1,
+    "baseline": {"short_correct": 0.59375, "long_correct": 0.28125},
+    "atomic_timeline": {"short_correct": 0.8125, "long_correct": 0.4375, "paired_margin_delta_mean_short": 0.0065, "paired_margin_delta_bootstrap95_short": [-0.002, 0.0154], "duration_delta_abs_mean_s": 0.0775},
+    "factorized_timeline": {"short_correct": 0.71875, "long_correct": 0.46875, "paired_margin_delta_mean_short": 0.0016, "paired_margin_delta_bootstrap95_short": [-0.0062, 0.0089], "duration_delta_abs_mean_s": 0.1025},
+    "interpretation": "Atomic timeline shows a directional exploratory trend over baseline on 64 matched outputs, but uncertainty includes zero and duration/EOS side effects remain; no phonetic promotion or release claim."
+  },
+  "artifacts": {
+    "mini_lab": "artifacts/phase8_mini_phonetic_lab/",
+    "timeline_training": "artifacts/phase8_timeline_conditioner/",
+    "battery": "artifacts/phase8_timeline_battery/",
+    "ctc_calibration": "artifacts/phase8_ctc_pairwise_xlsr_recon/",
+    "ctc_battery": "artifacts/phase8_ctc_pairwise_xlsr_battery/",
+    "scripts": [".work/upb-remote/ctc_phone_evaluator.py", ".work/upb-remote/ctc_pairwise_evaluator.py", ".work/upb-remote/train_timeline_conditioner.py", ".work/upb-remote/eval_timeline_battery.py", ".work/upb-remote/mini_phonetic_lab.py"]
+  },
+  "decision": "Keep explicit text-derived timeline conditioning as the best new candidate, but require a larger speaker/context test, better calibrated duration/neighbor measures and reduction of EOS side effects before promotion."
+}

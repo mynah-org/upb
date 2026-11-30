@@ -6,8 +6,9 @@ The parent release repository is read-only in this environment and is not
 modified. `.work/upb-dual-dgx/` is an execution mirror; this directory is the
 authoritative source and registry.
 
-Status: active. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer
-SHA `d2acc81a...1f7d66`.
+Status: handoff-ready; no new experiment was started while preparing this
+handoff. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
+`d2acc81a...1f7d66`.
 
 ## Workstreams
 
@@ -112,3 +113,52 @@ results, and write per-run provenance, logs, result hashes, resource snapshots,
 timeouts and checkpoints. DGX1's collector best-effort merges both ledgers into
 one shared JSONL snapshot. This infrastructure status is not an experiment
 promotion claim.
+
+## Original scientific objective
+
+Determine whether a compact shared multilingual Pocket-TTS acoustic backbone
+can acquire, expose and selectively repair reusable phonetic capabilities
+through explicit phonetic identity, language realization and context, without
+duplicating a full model per language. The desired UPB endpoint is one shared
+backbone with cheap composable capability/language packs, controllable IPA
+realization, minimal interference, incremental onboarding from 21 to N
+languages, and streaming/mixed-language serving. WER/CER are supplementary;
+phonetic claims require independent acoustic or blind/native evidence.
+
+## Completed work consolidated for handoff
+
+- Vast Phases 1–9 established the official Mixed23 loader/training lifecycle,
+  direct IPA/tokenizer audits, selective lookup/residual/factorized steering,
+  DoReCo supervision, Mimi codec oracles, local-loss tests, LoRA diagnostics,
+  dynamic per-frame/oracle conditioning, explicit timeline conditioning and
+  XLSR/Allosaurus calibration attempts. See `FINDINGS.md` and
+  `EXPERIMENTS.md`; source is committed under `scripts/vast_phase1_9/`.
+- Dual-DGX matched controls A01–A12 and B01–B11 are preserved with queue and
+  runtime provenance. The queue workers and collector are live but idle; no
+  claim of completed phonetic promotion follows from their status.
+- The strongest candidate is text-derived explicit timeline conditioning
+  (Phase 8 atomic arm), but Phase 9 residual preservation was negative and the
+  candidate remains exploratory.
+
+## Prioritized open TODOs for the next session
+
+1. Establish a robust generated-speech evaluator for at least one capability,
+   preferably using speaker-disjoint real/codec calibration plus independent
+   local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.
+2. Reproduce the Phase 8 atomic timeline battery only after fixing evaluator
+   localization and global duration/EOS confounds; include neighboring-phone,
+   speaker, context, seed and completeness controls.
+3. If a positive free-running signal survives those controls, test a genuinely
+   different preservation/objective mechanism or generated-state alignment;
+   do not repeat static residual/gain sweeps or the rejected norm penalty.
+4. Test compositionality on an excluded phone/context and then donor-only
+   cross-language transfer. A route change or latent MSE change is insufficient.
+5. Decide whether the factorized representation is worth promotion only after
+   an acoustic capability is verified. Preserve disabled-path parity and
+   serving/streaming measurements.
+6. Keep the 21-to-N onboarding procedure scoped to frontend, reusable
+   capability, language correction and genuinely missing-capability stages;
+   do not claim inventory/tokenizer coverage as acoustic competence.
+7. Before each GPU run, add a hypothesis, matched controls, budget and exact
+   artifact path to the registry. Update `STATE.md`, `NEXT.md` and this plan
+   after completion or failure.

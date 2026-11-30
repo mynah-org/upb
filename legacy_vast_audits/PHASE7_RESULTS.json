@@ -1,0 +1,15 @@
+{
+  "phase": "7",
+  "implementation_commit": "9696467b7ef7967a0760525b5976f1eac655ea98",
+  "export_manifest_commit": "27fab79115ade13073c23459ba30cf07b4d3afb8",
+  "model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "tokenizer_sha256": "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66",
+  "experiments": {
+    "E01_hidden_scan": {"status": "PARTIAL_NEGATIVE_TRANSFER", "artifact": "artifacts/phase7_hidden_probe/results.json", "test_accuracy": {"latent": 0.562103, "text": 0.476251, "time": 0.474727, "layer7": 0.291593, "layer15": 0.478029, "layer23": 0.465075, "latent_layer15": 0.564643}},
+    "E02_codec_edit": {"status": "PASS_CODEC_CEILING", "artifact": "artifacts/phase7_codec_intervention/results.json", "clips": 12, "added_duration_s": 0.08, "mean_suffix_aligned_mae": 0.00764},
+    "E03_full_ceiling_1000": {"status": "TEACHER_FORCED_OVERFIT_FREE_RUNNING_FAIL", "artifact": "artifacts/phase7_full_diag_long/summary.json", "updates": 1000, "trainable_parameters": 316022018, "elapsed_update_s": 141.7377, "peak_cuda_gib": 5.9841, "flow_train_100": 0.453586, "flow_train_500": 0.224606, "flow_train_1000": 0.133084, "flow_test_100": 0.578740, "flow_test_500": 0.685262, "flow_test_1000": 0.793676},
+    "E05_generated_oracle": {"status": "CAUSAL_DIVERGENCE_NO_PHONETIC_PROMOTION", "artifact": "artifacts/phase7_generated_oracle/results.json", "records": 40, "zero_path_bitwise": true}
+  },
+  "decision": "Do not train a controller from teacher-forced hidden states alone; require generated-state supervision or sequence-level alignment and a calibrated generated-speech evaluator.",
+  "checkpoint_policy": "Full Phase6 checkpoint remains remote and hash-verified; local partial transfers are not complete artifacts."
+}

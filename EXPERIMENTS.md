@@ -1,0 +1,111 @@
+# UPB reproducible experiment registry
+
+This is the human-readable handoff index. The complete Dual-DGX machine
+registry is `EXPERIMENTS.jsonl`; historical Vast phase audits are in
+`legacy_vast_audits/`, and their source is in `scripts/vast_phase1_9/`.
+Remote artifact paths below are relative to
+`/home/gabriele/upb-remote-evacuation-20261129/upb-remote/` unless stated.
+Large artifacts remain on DGX and are not duplicated locally.
+
+## Vast/Ada Phases 1–4
+
+Replay from a DGX checkout with the v2 environment and the original relative
+paths, for example:
+
+```bash
+cd /home/gabriele/upb-remote-evacuation-20261129/upb-remote
+python .work/upb-remote/run_u1_baseline.py
+python .work/upb-remote/run_u2_audit.py
+python .work/upb-remote/run_p1_steering.py
+python .work/upb-remote/train_residual_p3.py
+python .work/upb-remote/factorized_v0.py
+python .work/upb-remote/codec_oracle_phase4.py
+python .work/upb-remote/phase4_local_objective.py
+python .work/upb-remote/train_phase4_wordband.py
+```
+
+| ID | status and conclusion | source | primary artifacts |
+|---|---|---|---|
+| U0-load/train-smoke | PASS lifecycle; not adaptation | `training_smoke.py` | `artifacts/environment.json`, `artifacts/u1_baseline/` |
+| U1-IPA/wave | 60/60 WAVs; IPA sensitivity exploratory, no robust Spanish trill | `run_u1_baseline.py`, `analyze_u1.py` | `artifacts/u1_baseline/` |
+| U2-token | tokenizer distinguishes `r`/`ɾ`; lookup geometry not competence | `run_u2_audit.py`, `audit_panphon.py` | `artifacts/u2_audit.json`, `artifacts/p4_panphon.json` |
+| REF | only `perro` native reference recovered; other downloads rate-limited | `generate_baseline_carriers.py` | `artifacts/real_refs/` |
+| P1-steering | zero parity; nonzero local steering changes waveform, random directions comparable | `run_p1_steering.py` | `artifacts/p1_steering/` |
+| P2-microcorpus | 293 FLEURS WAVs, 212/41/40 train/dev/test; no phone truth | `prepare_microcorpus.py` | `datasets/microcorpus/` |
+| P3-residual/shared | residual learns/influences routes; no held-out phonetic gain | `train_residual_p3.py` | `artifacts/p3_residual/`, `artifacts/p3_eval_loss.json` |
+| P3-integrity/dynamics | independent prompts fixed overlap; gradients persist, promotion absent | `eval_p3_loss.py`, `eval_phase3_sweep.py` | `artifacts/phase3_sweep/` |
+| P4-factorized | zero-init 12-channel/12,288-param prototype has bitwise parity; no verified generalization | `factorized_v0.py`, `eval_factorized_v0.py` | `artifacts/factorized_v0/` |
+| P5-donor | Spanish residual changes Italian `r`, not `ɾ`; not transfer | `eval_donor_only.py` | `artifacts/donor_only/` |
+| P6-codec | corrected Mimi encode/decode integration; phone-level preservation not proven | `codec_oracle_phase4.py` | `artifacts/phase4_codec_oracle/` |
+| P6-word-align | Whisper word bands partial; not phone alignment | `phase4_word_alignment.py` | `artifacts/phase4_word_alignment/` |
+| P6-local-contract | disabled weighting delta `0.0`; EOS/masking preserved | `phase4_local_objective.py` | `artifacts/phase4_local_objective/` |
+| P7-wordband | alpha 4 amplified gradients and global duration instability; no repair | `train_phase4_wordband.py`, `eval_phase4_wordband.py` | `artifacts/phase4_wordband*/` |
+
+## Vast/Ada Phases 5–9
+
+| ID | status and conclusion | source | primary artifacts |
+|---|---|---|---|
+| P8-DoReCo | independently annotated Southern English quantity data contract passed | `prepare_doreco_phase5.py` | `datasets/doreco_quantity/` |
+| P9-codec-quantity | Mimi retained real quantity signal; latent probe confounded by vowel identity | `eval_doreco_quantity.py`, `latent_quantity_probe.py` | `artifacts/phase5_doreco_quantity/`, `phase5_latent_probe/` |
+| P10-exact-span-residual | local alpha 8 amplified gradients; no free-running repair | `train_doreco_quantity.py` | `artifacts/phase5_quantity_train/`, `phase5_quantity_eval/` |
+| P11-flow-cond-lora | rank-8 flow LoRA learned but caused global duration effects | `train_quantity_lora.py` | `artifacts/phase5_quantity_lora/` |
+| P12-Allosaurus | evaluator path works; calibration too coarse for promotion | `calibrate_allosaurus_quantity.py` | `artifacts/phase5_allosaurus_calibration.json` |
+| P13-late-text-lora | late text LoRA still global/unstable | `train_quantity_text_lora.py` | `artifacts/phase5_quantity_text_lora/` |
+| P14-Beja-calibration | same-base Beja `a`/`a:` real/codec quantity positive control | `prepare_doreco_beja_quantity.py`, `eval_beja_quantity.py` | `datasets/doreco_beja_quantity/`, `artifacts/phase6_beja_quantity/` |
+| P15-full-ceiling | 32/32 full-model teacher-forced learning, free-running fail/inconclusive | `train_beja_full_diag.py`, `eval_beja_full_diag.py` | `artifacts/phase6_full_diag/` |
+| P16-oracle-dynamic | causal per-frame flow injection and zero parity; not phonetic promotion | `train_beja_dynamic_cap.py`, `eval_dynamic_cap_oracle.py` | `artifacts/phase6_dynamic_*` |
+| P17-controller | real Mimi state probe partial; generated domain gap | `causal_progress_probe.py` | `artifacts/phase6_causal_probe/` |
+| P18-controller-gap | passive generated-state predictions inconsistent | `eval_learned_controller_gap.py` | `artifacts/phase6_controller_gap/` |
+| E01-hidden-scan | hidden states fit speakers but transfer weakly | `hidden_progress_probe.py` | `artifacts/phase7_hidden_probe/` |
+| E02-codec-edit | duplicate-frame codec intervention added 80 ms locally; codec ceiling only | `codec_quantity_intervention.py` | `artifacts/phase7_codec_intervention/` |
+| E03-full-ceiling-1000 | 316M model overfit teacher-forced; held-out/free-running degraded | `train_beja_full_diag_long.py` | `artifacts/phase7_full_diag_long/` |
+| E05-generated-oracle | causal schedule divergence, duration/EOS changes, no phonetic promotion | `generated_oracle_battery.py` | `artifacts/phase7_generated_oracle/` |
+| E06-mini-lab | factorized latent MSE slightly better than atomic; not Pocket control | `mini_phonetic_lab.py` | `artifacts/phase8_mini_phonetic_lab/` |
+| E07-explicit-timeline | causal text timeline runs; gain 1.0 unstable, gain .1 exploratory | `train_timeline_conditioner.py` | `artifacts/phase8_timeline_conditioner/` |
+| E08-CTC | XLSR pairwise margin directionally separates real/Mimi Beja classes; overlap remains | `ctc_pairwise_evaluator.py` | `artifacts/phase8_ctc_pairwise_xlsr_recon/` |
+| E09-timeline-battery | atomic exploratory trend over baseline on 64 outputs; CI includes zero | `eval_timeline_battery.py` | `artifacts/phase8_timeline_battery/` |
+| E10-preservation | residual penalty failed to reduce duration/EOS side effects | `eval_timeline_battery.py` plus phase 9 config | `artifacts/phase9_timeline_reg*` |
+
+Phase audit files: `legacy_vast_audits/PHASE5_AUDIT.json`,
+`PHASE6_AUDIT.json`, `PHASE7_RESULTS.json`, `PHASE8_RESULTS.json` and
+`PHASE9_RESULTS.json`. The full historical source was copied verbatim into
+`scripts/vast_phase1_9/`; do not assume every script is still a valid current
+entry point without checking its recorded environment and artifact paths.
+
+## Dual-DGX experiments
+
+Replay from the coordinator checkout:
+
+```bash
+cd /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx
+/home/gabriele/mynah-s2s/.venv-v2/bin/python scripts/<script>.py ...
+```
+
+| ID | status and conclusion | command/source | artifacts |
+|---|---|---|---|
+| A01/A02 | EOS-aware and EOS-preservation controls negative | `timeline_eos_conditioner.py`, `eval_timeline_eos.py` | DGX1 `worker-a/eos_*`, local `EXPERIMENTS.jsonl` |
+| A03 | flow-only teacher loss lower, free-running duration unstable | `train_timeline_conditioner.py`, `eval_timeline_conditioner.py` | `worker-a/a03_flow_only*` |
+| A04 | neighbor context did not preserve short/long ordering | `context_timeline.py` | `worker-a/context_a04/` |
+| A05 | causal plan evaluation completed `INCONCLUSIVE` | `eval_timeline_conditioner.py` | runtime A05 run directory |
+| A06 | later hidden injection causal, not local phonetic control | `flow_hidden_timeline.py` | `worker-a/a06_hidden/` |
+| A07 | causal recurrent controller unstable; GRUCell replaced for GB10 compatibility | `causal_state_timeline.py` | `worker-a/a07_causal/` |
+| B01 | 2x2 speaker/factor: latent gain, decoded duration identical | `speaker_2x2_lab.py` | `worker-b/2x2/` |
+| B02 | decoded CTC path recovered; one-frame spans/weak contrast | `ctc_generated_evaluator.py` | `worker-b` historical output |
+| B03 | held-out context global MSE improved, target MSE worsened | `context_holdout_lab.py` | `worker-b/context_holdout/` |
+| B04 | 40/40 ES/IT baseline generations and blind material | `microcorpus_baseline.py` | `upb-remote/artifacts/microcorpus` |
+| B05 | shared-vs-independent trainer unavailable; explicitly skipped | no canonical command | queue `SKIPPED` |
+| B06 | unseen-speaker latent diagnostic negative | `speaker_conditioned_lab.py` | `worker-b/unseen_speaker/` |
+| B07 | Spanish CTC exact AUC .75, local .639; not independent | `calibrate_rhotic_ctc.py` | queue/runtime and historical artifacts |
+| B08 | Italian quantity spans all one CTC frame | `align_microcorpus_ctc.py` | queue/runtime and historical artifacts |
+| B09 | Allosaurus duration AUC .523; no promotion evaluator | `calibrate_allosaurus_quantity.py` | `worker-b/allosaurus_quantity_calibration/` |
+| B10 | counterfactual acoustic pair generation `INCONCLUSIVE` | `counterfactual_acoustic_pairs.py --rows-per-speaker 30` | runtime B10 run directory |
+| B11 | waveform evaluator replication `INCONCLUSIVE` | `phonetic_evaluator.py --window-s 0.24` | runtime B11 run directory |
+
+## Persistent infrastructure commands
+
+The current source is `scripts/queue_worker.py` and
+`scripts/runtime_collector.py`, commit `91fa20f`. The live worker commands and
+paths are recorded in `STATE.md`; use the exact command shown by `ps` before
+restarting. The queue worker writes `provenance.json`, `process.log`, result
+hashes, GPU snapshots, timeout/return code and `runtime_registry.jsonl` per
+run. The collector merges the two ledgers into `worker-runtime/shared/`.

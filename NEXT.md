@@ -24,3 +24,9 @@
    `upb-queue-dgx2` own the dependency-aware queues; `upb-runtime-collector`
    aggregates runtime ledgers. Do not manually advance queue entries; inspect
    provenance and result files when making scientific decisions.
+
+Handoff checkpoint: read `AGENTS.md`, `STATE.md`, `FINDINGS.md`,
+`EXPERIMENTS.md` and `PLAN.md` before continuing. This handoff did not launch
+new experiments. Vast source is now committed under
+`scripts/vast_phase1_9/`; large Vast/DGX artifacts remain on the documented
+evacuation trees.
