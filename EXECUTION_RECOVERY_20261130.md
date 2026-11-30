@@ -7,3 +7,8 @@
 - E02 control is running on DGX2; E03 mixed and E04 all-compact are queued behind it. DGX1 is running C08. Both queue workers are alive.
 
 Next gate: inspect E02–E04 artifacts, then run independent free-running retention under the effective serving configuration before any phonetic promotion or P2/P5b continuation.
+
+- C01 recovery: `results_recovered.json` contains all 448 paired WAV/PT records with finite measurements and complete provenance checks, but the source run remains `FAILED` because final JSON serialization failed. Its CFG 2 / EOS -1 regime is confounded and does not support rollout distillation.
+- G01/G02 Neon Exp3a: G01 was an import-path integration failure; G02 is the corrected CUDA retry and is running on DGX1. Its two Alba prompts are mechanism diagnostics, not independent-speaker evidence.
+- DS0/DS0R DeepSeek: DS0's only failure was a false `cuda` versus `cuda:0` comparison in the supplied preflight. DS0R passed actual CUDA model, Mimi, sampler, control-row and finite-training checks. DS1R's 4-second queue timeout was an integration failure; DS1R2 is the corrected B1 smoke retry.
+- Long-term references preserved in full, including appendices: `~/upb-independent-reviews/neon-experiments/NEON_RESEARCH_BLUEPRINT.md` (including §§2.8, 6.2–6.4) and `~/upb-independent-reviews/deepseek-experiments/PROPOSALS.md`. These are registered research directions, not validated architecture claims or current prerequisites.
