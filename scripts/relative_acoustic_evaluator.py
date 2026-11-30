@@ -78,6 +78,24 @@ def bootstrap_ci(labels, scores, seed=0, draws=1000):
     return [float(np.percentile(values, 2.5)), float(np.percentile(values, 97.5))]
 
 
+def grouped_bootstrap_ci(labels, scores, groups, seed=0, draws=1000):
+    labels = np.asarray(labels, dtype=int)
+    scores = np.asarray(scores, dtype=float)
+    groups = np.asarray(groups)
+    unique = np.unique(groups)
+    rng = np.random.default_rng(seed)
+    values = []
+    for _ in range(draws):
+        chosen = rng.choice(unique, size=len(unique), replace=True)
+        idx = np.concatenate([np.flatnonzero(groups == group) for group in chosen])
+        value = auc(labels[idx], scores[idx])
+        if value is not None:
+            values.append(value)
+    if not values:
+        return None
+    return [float(np.percentile(values, 2.5)), float(np.percentile(values, 97.5))]
+
+
 def classifier_auc(records, speakers, feature_names):
     result = {}
     for train_speaker in speakers:
@@ -95,12 +113,14 @@ def classifier_auc(records, speakers, feature_names):
         model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, random_state=0))
         model.fit(x, y)
         scores = model.predict_proba(xt)[:, 1]
+        test_groups = np.asarray([r["id"] for r in test])
         result[train_speaker] = {
             "status": "OK",
             "train": len(train),
             "test": len(test),
             "auc": auc(yt, scores),
             "auc_bootstrap_ci95": bootstrap_ci(yt, scores),
+            "auc_group_bootstrap_ci95": grouped_bootstrap_ci(yt, scores, test_groups),
             "test_speakers": sorted({r["speaker"] for r in test}),
         }
     return result
@@ -130,6 +150,7 @@ def main():
                 features = relative_features(target_measurement, context_measurements)
                 records.append({
                     "id": row["id"],
+                    "file_id": row.get("file_id"),
                     "speaker": row["speaker"],
                     "label": int(target["type"] == "long"),
                     "label_name": target["type"],
