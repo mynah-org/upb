@@ -70,8 +70,8 @@ def load_guided(args):
         tokenizer=str(args.model_dir / "tokenizer.json"),
         n_bins=args.n_bins,
         temp=0.3,
-        cfg=2.0,
-        eos_threshold=-1.0,
+        cfg=args.guided_cfg,
+        eos_threshold=args.guided_eos_threshold,
         eos_countdown=1,
         n_steps=1,
         max_frames=375,
@@ -99,6 +99,8 @@ def main() -> None:
     parser.add_argument("--n-bins", type=int, default=4006)
     parser.add_argument("--voice", type=Path, action="append", nargs=2, metavar=("LABEL", "PATH"), required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--guided-cfg", type=float, default=2.0)
+    parser.add_argument("--guided-eos-threshold", type=float, default=-1.0)
     parser.add_argument("--seed", type=int, action="append", default=None)
     args = parser.parse_args()
     args.seed = args.seed or [11, 29]
@@ -170,7 +172,7 @@ def main() -> None:
         "tokenizer_sha256": sha256(args.model_dir / "tokenizer.json"),
         "expected_model_sha256": MODEL_SHA,
         "expected_tokenizer_sha256": TOKENIZER_SHA,
-        "guided": {"decoder": "PhonemeBatchTTS", "cfg": 2.0, "temperature": 0.3, "eos_threshold": -1.0, "eos_countdown": 1, "voice_sec": 5.0, "text_normalization": "none"},
+        "guided": {"decoder": "PhonemeBatchTTS", "cfg": args.guided_cfg, "temperature": 0.3, "eos_threshold": args.guided_eos_threshold, "eos_countdown": 1, "voice_sec": 5.0, "text_normalization": "none"},
         "unguided": {"decoder": "TTSModel.generate_audio", "cfg": 1.0, "temperature": 0.3, "eos_threshold": -1.0, "frames_after_eos": 3, "max_tokens": 40, "truncate": True},
         "voices": [{"label": label, "path": str(path), "sha256": sha256(path)} for label, path in voices],
         "seeds": args.seed,
