@@ -310,6 +310,13 @@ release-quality phonetic claim is justified.
   only `2/32` target files per class were within 120 ms of the post-hoc CTC
   center. This rejects the current simple acoustic localizer as a generated
   domain solution despite strong natural/codec calibration.
+- C22 tested a distinct vowel spectral-quality capability. Speaker-disjoint
+  real/codec AUC was `.939/.988` and `.938/.988`; generated `/i/` beat `/a/`
+  in `29/32` pairs (median score delta `+.918`) with zero median duration
+  change. However, the timestamp-free matched-pair audit captured only `.221`
+  of difference in the best 120-ms window, only `15.6%` of peaks were near the
+  post-hoc target center, and neighboring spectral scores shifted. This is
+  strong property discrimination without verified local realization.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

@@ -114,6 +114,8 @@ def main() -> None:
     parser.add_argument("--wav-root", type=Path, required=True)
     parser.add_argument("--voicing-audit", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--left-target", default="t")
+    parser.add_argument("--right-target", default="d")
     args = parser.parse_args()
 
     manifest = json.loads(args.manifest.read_text())
@@ -125,22 +127,27 @@ def main() -> None:
 
     records = []
     failures = []
+    def duration(item: dict) -> float:
+        if "duration_s" in item:
+            return float(item["duration_s"])
+        return float(item["audio"]["duration_s"])
+
     for key, pair in sorted(grouped.items()):
-        if set(pair) != {"t", "d"}:
-            failures.append({"pair": key, "error": "missing_t_or_d"})
+        if set(pair) != {args.left_target, args.right_target}:
+            failures.append({"pair": key, "error": "missing_matched_targets"})
             continue
         try:
-            left = acoustic_features(args.wav_root / pair["t"]["file"])
-            right = acoustic_features(args.wav_root / pair["d"]["file"])
+            left = acoustic_features(args.wav_root / pair[args.left_target]["file"])
+            right = acoustic_features(args.wav_root / pair[args.right_target]["file"])
             curve = dtw_curve(left, right)
             measure = locality(curve)
-            reference = ctc.get((*key, "d"), {}).get("alignment", {}).get("spans", [])
+            reference = ctc.get((*key, args.right_target), {}).get("alignment", {}).get("spans", [])
             target_center = None
             if len(reference) >= 2:
                 target_center = 0.5 * (reference[1]["start_s"] + reference[1]["end_s"])
             measure["ctc_d_target_center_s"] = target_center
             measure["peak_to_ctc_d_target_s"] = abs(measure["peak_time_s"] - target_center) if target_center is not None else None
-            records.append({"voice": key[0], "context": key[1], "seed": key[2], "measure": measure, "t_duration_s": pair["t"]["audio"]["duration_s"], "d_duration_s": pair["d"]["audio"]["duration_s"]})
+            records.append({"voice": key[0], "context": key[1], "seed": key[2], "measure": measure, "left_duration_s": duration(pair[args.left_target]), "right_duration_s": duration(pair[args.right_target])})
         except Exception as exc:
             failures.append({"pair": key, "error": f"{type(exc).__name__}: {exc}"})
 
@@ -163,7 +170,9 @@ def main() -> None:
             "median_suffix_quarter_fraction": median("suffix_quarter_fraction"),
             "median_peak_to_ctc_d_target_s": median("peak_to_ctc_d_target_s"),
             "peak_within_120ms_of_ctc_target_fraction": float(np.mean([row["measure"]["peak_to_ctc_d_target_s"] <= 0.12 for row in records if row["measure"].get("peak_to_ctc_d_target_s") is not None])) if records else None,
-            "duration_d_minus_t_median_s": float(np.median([row["d_duration_s"] - row["t_duration_s"] for row in records])) if records else None,
+            "duration_right_minus_left_median_s": float(np.median([row["right_duration_s"] - row["left_duration_s"] for row in records])) if records else None,
+            "left_target": args.left_target,
+            "right_target": args.right_target,
         },
         "interpretation": "A concentrated matched-pair difference is necessary but not sufficient for phonetic realization. CTC centers are post-hoc references; they do not turn the DTW distance into independent phone ground truth.",
     }

@@ -1,6 +1,6 @@
 # Next
 
-1. C01–C21 evaluator gate completed on migrated Beja data plus recovered DoReCo
+1. C01–C22 evaluator gate completed on migrated Beja data plus recovered DoReCo
    phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
    were not separated even with 104 non-target pairs; C05 supplies only a
@@ -35,6 +35,9 @@
    the C17 center-window score shift is not a promotion signal.
    C21's timestamp-free natural/codec localizer also fails generated-domain
    transfer and selects onset-like runs; do not tune on generated outputs.
+   C22 separates vowel spectral quality but also fails pair-locality and
+   neighboring-preservation checks; no generated phonetic capability is
+   promoted.
 2. Use the recovered full-phone command and DoReCo provenance for future
    calibration; do not treat the 6,483 non-target spans as generated-speech
    evidence or as validated training supervision.
