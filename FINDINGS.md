@@ -251,6 +251,13 @@ release-quality phonetic claim is justified.
   was 7 frames for short and 5 for long, while maximum run length was 4 for
   both. The localizer is calibrated in-domain but does not yet transfer to
   generated target identity or quantity.
+- C15 applied a known one-frame Mimi duplication at a fixed early position and
+  a matched later position to every C11 generated file. All 64 target and 64
+  control decodes added exactly `80` ms; prefix MAE was `0` for both, while
+  suffix-aligned MAE was `.00130` for target insertions versus `.00020` for
+  controls. The generated waveform path therefore has a measurable local
+  codec positive control. This validates acoustic sensitivity, not phonetic
+  learning, target localization or free-running preservation.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
