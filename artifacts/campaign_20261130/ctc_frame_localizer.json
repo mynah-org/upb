@@ -1,0 +1,1298 @@
+{
+  "status": "DIAGNOSTIC_LOCALIZER",
+  "evaluator": "ctc_logprob_temporal_localizer",
+  "ctc_model_snapshot": "ae45363bf3413b374fecd9dc8bc1df0e24c3b7f4",
+  "ctc_frame_s": 0.02,
+  "calibration": {
+    "real": {
+      "train_beja1238_AA": {
+        "status": "OK",
+        "frames": 12525,
+        "positive_frames": 3183,
+        "auc": 0.7795887392298239,
+        "average_precision": 0.5731295048407055,
+        "threshold_0_5_positive_fraction": 0.4527744510978044
+      },
+      "train_beja1238_ZH": {
+        "status": "OK",
+        "frames": 11729,
+        "positive_frames": 2949,
+        "auc": 0.8157900713032717,
+        "average_precision": 0.6224837418677666,
+        "threshold_0_5_positive_fraction": 0.32364225424162335
+      }
+    },
+    "codec": {
+      "train_beja1238_AA": {
+        "status": "OK",
+        "frames": 12525,
+        "positive_frames": 3183,
+        "auc": 0.7651895947165797,
+        "average_precision": 0.5610036236744417,
+        "threshold_0_5_positive_fraction": 0.4390419161676647
+      },
+      "train_beja1238_ZH": {
+        "status": "OK",
+        "frames": 11729,
+        "positive_frames": 2949,
+        "auc": 0.8055899416890479,
+        "average_precision": 0.6189079435117724,
+        "threshold_0_5_positive_fraction": 0.343933839201978
+      }
+    }
+  },
+  "calibration_failures": [],
+  "generated_records": [
+    {
+      "voice": "alba",
+      "context": "t",
+      "quantity": "short",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.48,
+          "end_s": 0.54,
+          "frames": 3
+        },
+        {
+          "start_s": 0.64,
+          "end_s": 0.7000000000000001,
+          "frames": 3
+        }
+      ],
+      "total_predicted_frames": 6,
+      "max_run_frames": 3,
+      "max_probability": 0.633979249966218
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "quantity": "short",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.36,
+          "end_s": 0.42,
+          "frames": 3
+        }
+      ],
+      "total_predicted_frames": 3,
+      "max_run_frames": 3,
+      "max_probability": 0.7676717932481992
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "quantity": "short",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 1.46,
+          "end_s": 1.54,
+          "frames": 4
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 4,
+      "max_probability": 0.7265350249841864
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "quantity": "short",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.46,
+          "end_s": 0.48,
+          "frames": 1
+        },
+        {
+          "start_s": 0.5,
+          "end_s": 0.52,
+          "frames": 1
+        },
+        {
+          "start_s": 0.6,
+          "end_s": 0.66,
+          "frames": 3
+        },
+        {
+          "start_s": 0.96,
+          "end_s": 0.98,
+          "frames": 1
+        }
+      ],
+      "total_predicted_frames": 6,
+      "max_run_frames": 3,
+      "max_probability": 0.5917338797423339
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "quantity": "long",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.48,
+          "end_s": 0.58,
+          "frames": 5
+        },
+        {
+          "start_s": 0.64,
+          "end_s": 0.68,
+          "frames": 2
+        },
+        {
+          "start_s": 1.02,
+          "end_s": 1.06,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 9,
+      "max_run_frames": 5,
+      "max_probability": 0.7316049645380395
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "quantity": "long",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.42,
+          "end_s": 0.5,
+          "frames": 4
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 4,
+      "max_probability": 0.7090796526373631
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "quantity": "long",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 1.3,
+          "end_s": 1.34,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 2,
+      "max_run_frames": 2,
+      "max_probability": 0.5861095596357495
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "quantity": "long",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.48,
+          "end_s": 0.5,
+          "frames": 1
+        },
+        {
+          "start_s": 0.52,
+          "end_s": 0.54,
+          "frames": 1
+        },
+        {
+          "start_s": 0.6,
+          "end_s": 0.64,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 2,
+      "max_probability": 0.5880798941288409
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "quantity": "short",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.5,
+          "end_s": 0.56,
+          "frames": 3
+        },
+        {
+          "start_s": 0.62,
+          "end_s": 0.68,
+          "frames": 3
+        },
+        {
+          "start_s": 0.74,
+          "end_s": 0.84,
+          "frames": 5
+        },
+        {
+          "start_s": 0.9400000000000001,
+          "end_s": 0.98,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 13,
+      "max_run_frames": 5,
+      "max_probability": 0.7521196251229155
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "quantity": "short",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.34,
+          "end_s": 0.44,
+          "frames": 5
+        },
+        {
+          "start_s": 0.5,
+          "end_s": 0.58,
+          "frames": 4
+        }
+      ],
+      "total_predicted_frames": 9,
+      "max_run_frames": 5,
+      "max_probability": 0.7355373170117486
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "quantity": "short",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.8,
+          "end_s": 0.9,
+          "frames": 5
+        },
+        {
+          "start_s": 1.02,
+          "end_s": 1.06,
+          "frames": 2
+        },
+        {
+          "start_s": 1.12,
+          "end_s": 1.18,
+          "frames": 3
+        },
+        {
+          "start_s": 1.24,
+          "end_s": 1.28,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 12,
+      "max_run_frames": 5,
+      "max_probability": 0.749128291466542
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "quantity": "short",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.44,
+          "end_s": 0.54,
+          "frames": 5
+        },
+        {
+          "start_s": 0.58,
+          "end_s": 0.66,
+          "frames": 4
+        },
+        {
+          "start_s": 0.8,
+          "end_s": 0.88,
+          "frames": 4
+        },
+        {
+          "start_s": 1.06,
+          "end_s": 1.16,
+          "frames": 5
+        }
+      ],
+      "total_predicted_frames": 18,
+      "max_run_frames": 5,
+      "max_probability": 0.839187723263446
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "quantity": "long",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.52,
+          "end_s": 0.54,
+          "frames": 1
+        },
+        {
+          "start_s": 0.6,
+          "end_s": 0.64,
+          "frames": 2
+        },
+        {
+          "start_s": 0.7000000000000001,
+          "end_s": 0.74,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 5,
+      "max_run_frames": 2,
+      "max_probability": 0.7024020407866257
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "quantity": "long",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.42,
+          "end_s": 0.54,
+          "frames": 6
+        },
+        {
+          "start_s": 0.92,
+          "end_s": 0.96,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 8,
+      "max_run_frames": 6,
+      "max_probability": 0.9037100940328304
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "quantity": "long",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.76,
+          "end_s": 0.88,
+          "frames": 6
+        }
+      ],
+      "total_predicted_frames": 6,
+      "max_run_frames": 6,
+      "max_probability": 0.7650473925966983
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "quantity": "long",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.44,
+          "end_s": 0.56,
+          "frames": 6
+        },
+        {
+          "start_s": 0.6,
+          "end_s": 0.68,
+          "frames": 4
+        },
+        {
+          "start_s": 0.9,
+          "end_s": 0.9400000000000001,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 12,
+      "max_run_frames": 6,
+      "max_probability": 0.8063575850156792
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "quantity": "short",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.48,
+          "end_s": 0.56,
+          "frames": 4
+        },
+        {
+          "start_s": 0.6,
+          "end_s": 0.68,
+          "frames": 4
+        },
+        {
+          "start_s": 0.72,
+          "end_s": 0.76,
+          "frames": 2
+        },
+        {
+          "start_s": 0.84,
+          "end_s": 0.9,
+          "frames": 3
+        },
+        {
+          "start_s": 0.96,
+          "end_s": 1.0,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 15,
+      "max_run_frames": 4,
+      "max_probability": 0.7345626436023445
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "quantity": "short",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.48,
+          "end_s": 0.52,
+          "frames": 2
+        },
+        {
+          "start_s": 0.64,
+          "end_s": 0.66,
+          "frames": 1
+        },
+        {
+          "start_s": 0.84,
+          "end_s": 0.86,
+          "frames": 1
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 2,
+      "max_probability": 0.7211922177275308
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "quantity": "short",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.52,
+          "end_s": 0.66,
+          "frames": 7
+        },
+        {
+          "start_s": 0.76,
+          "end_s": 0.88,
+          "frames": 6
+        },
+        {
+          "start_s": 1.08,
+          "end_s": 1.1,
+          "frames": 1
+        }
+      ],
+      "total_predicted_frames": 14,
+      "max_run_frames": 7,
+      "max_probability": 0.8915160857486603
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "quantity": "short",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.44,
+          "end_s": 0.52,
+          "frames": 4
+        },
+        {
+          "start_s": 0.64,
+          "end_s": 0.74,
+          "frames": 5
+        },
+        {
+          "start_s": 0.84,
+          "end_s": 0.9,
+          "frames": 3
+        },
+        {
+          "start_s": 0.98,
+          "end_s": 1.06,
+          "frames": 4
+        }
+      ],
+      "total_predicted_frames": 16,
+      "max_run_frames": 5,
+      "max_probability": 0.7564994996334716
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "quantity": "long",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 1.12,
+          "end_s": 1.1400000000000001,
+          "frames": 1
+        }
+      ],
+      "total_predicted_frames": 1,
+      "max_run_frames": 1,
+      "max_probability": 0.7241720800342839
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "quantity": "long",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.48,
+          "end_s": 0.56,
+          "frames": 4
+        },
+        {
+          "start_s": 0.62,
+          "end_s": 0.66,
+          "frames": 2
+        },
+        {
+          "start_s": 0.74,
+          "end_s": 0.76,
+          "frames": 1
+        },
+        {
+          "start_s": 1.02,
+          "end_s": 1.04,
+          "frames": 1
+        }
+      ],
+      "total_predicted_frames": 8,
+      "max_run_frames": 4,
+      "max_probability": 0.8547802682950636
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "quantity": "long",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.52,
+          "end_s": 0.54,
+          "frames": 1
+        },
+        {
+          "start_s": 0.8,
+          "end_s": 0.8200000000000001,
+          "frames": 1
+        }
+      ],
+      "total_predicted_frames": 2,
+      "max_run_frames": 1,
+      "max_probability": 0.5926659615453423
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "quantity": "long",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.44,
+          "end_s": 0.56,
+          "frames": 6
+        },
+        {
+          "start_s": 1.04,
+          "end_s": 1.08,
+          "frames": 2
+        },
+        {
+          "start_s": 1.18,
+          "end_s": 1.2,
+          "frames": 1
+        }
+      ],
+      "total_predicted_frames": 9,
+      "max_run_frames": 6,
+      "max_probability": 0.6344989690298076
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "quantity": "short",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.58,
+          "end_s": 0.6,
+          "frames": 1
+        },
+        {
+          "start_s": 0.62,
+          "end_s": 0.68,
+          "frames": 3
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 3,
+      "max_probability": 0.6451296625660159
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "quantity": "short",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.5,
+          "end_s": 0.62,
+          "frames": 6
+        },
+        {
+          "start_s": 0.76,
+          "end_s": 0.84,
+          "frames": 4
+        },
+        {
+          "start_s": 0.88,
+          "end_s": 0.92,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 12,
+      "max_run_frames": 6,
+      "max_probability": 0.7513814241210464
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "quantity": "short",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.92,
+          "end_s": 1.04,
+          "frames": 6
+        }
+      ],
+      "total_predicted_frames": 6,
+      "max_run_frames": 6,
+      "max_probability": 0.6899539285298718
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "quantity": "short",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.44,
+          "end_s": 0.48,
+          "frames": 2
+        },
+        {
+          "start_s": 0.58,
+          "end_s": 0.7000000000000001,
+          "frames": 6
+        },
+        {
+          "start_s": 0.92,
+          "end_s": 1.06,
+          "frames": 7
+        }
+      ],
+      "total_predicted_frames": 15,
+      "max_run_frames": 7,
+      "max_probability": 0.8198725921478719
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "quantity": "long",
+      "seed": 11,
+      "runs": [],
+      "total_predicted_frames": 0,
+      "max_run_frames": 0,
+      "max_probability": 0.2883278113382811
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "quantity": "long",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.52,
+          "end_s": 0.64,
+          "frames": 6
+        },
+        {
+          "start_s": 1.12,
+          "end_s": 1.16,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 8,
+      "max_run_frames": 6,
+      "max_probability": 0.6674313612687602
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "quantity": "long",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.92,
+          "end_s": 0.9400000000000001,
+          "frames": 1
+        },
+        {
+          "start_s": 1.0,
+          "end_s": 1.1,
+          "frames": 5
+        }
+      ],
+      "total_predicted_frames": 6,
+      "max_run_frames": 5,
+      "max_probability": 0.7857937967437617
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "quantity": "long",
+      "seed": 71,
+      "runs": [],
+      "total_predicted_frames": 0,
+      "max_run_frames": 0,
+      "max_probability": 0.33456585343586387
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "quantity": "short",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.34,
+          "end_s": 0.42,
+          "frames": 4
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 4,
+      "max_probability": 0.6165064380237875
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "quantity": "short",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.32,
+          "end_s": 0.38,
+          "frames": 3
+        },
+        {
+          "start_s": 0.54,
+          "end_s": 0.56,
+          "frames": 1
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 3,
+      "max_probability": 0.7128982603576575
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "quantity": "short",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 0.9400000000000001,
+          "frames": 47
+        }
+      ],
+      "total_predicted_frames": 47,
+      "max_run_frames": 47,
+      "max_probability": 0.6960379791702391
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "quantity": "short",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.24,
+          "end_s": 0.3,
+          "frames": 3
+        },
+        {
+          "start_s": 0.46,
+          "end_s": 0.52,
+          "frames": 3
+        }
+      ],
+      "total_predicted_frames": 6,
+      "max_run_frames": 3,
+      "max_probability": 0.7008857486013451
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "quantity": "long",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.78,
+          "end_s": 0.86,
+          "frames": 4
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 4,
+      "max_probability": 0.5910625574205235
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "quantity": "long",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.34,
+          "end_s": 0.42,
+          "frames": 4
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 4,
+      "max_probability": 0.6709507729158618
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "quantity": "long",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 0.9400000000000001,
+          "frames": 47
+        }
+      ],
+      "total_predicted_frames": 47,
+      "max_run_frames": 47,
+      "max_probability": 0.6839305749918467
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "quantity": "long",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.24,
+          "end_s": 0.28,
+          "frames": 2
+        },
+        {
+          "start_s": 0.46,
+          "end_s": 0.5,
+          "frames": 2
+        },
+        {
+          "start_s": 0.74,
+          "end_s": 0.76,
+          "frames": 1
+        }
+      ],
+      "total_predicted_frames": 5,
+      "max_run_frames": 2,
+      "max_probability": 0.678863305183188
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "quantity": "short",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.34,
+          "end_s": 0.38,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 2,
+      "max_run_frames": 2,
+      "max_probability": 0.5926615320454646
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "quantity": "short",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 1.02,
+          "frames": 51
+        }
+      ],
+      "total_predicted_frames": 51,
+      "max_run_frames": 51,
+      "max_probability": 0.6992612999667359
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "quantity": "short",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 0.86,
+          "frames": 43
+        }
+      ],
+      "total_predicted_frames": 43,
+      "max_run_frames": 43,
+      "max_probability": 0.7020738254202858
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "quantity": "short",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.34,
+          "end_s": 0.4,
+          "frames": 3
+        },
+        {
+          "start_s": 0.48,
+          "end_s": 0.5,
+          "frames": 1
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 3,
+      "max_probability": 0.632203725194479
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "quantity": "long",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.34,
+          "end_s": 0.42,
+          "frames": 4
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 4,
+      "max_probability": 0.8217673787008866
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "quantity": "long",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 1.26,
+          "frames": 63
+        }
+      ],
+      "total_predicted_frames": 63,
+      "max_run_frames": 63,
+      "max_probability": 0.7097772682752573
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "quantity": "long",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 0.9400000000000001,
+          "frames": 47
+        }
+      ],
+      "total_predicted_frames": 47,
+      "max_run_frames": 47,
+      "max_probability": 0.7566359798867941
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "quantity": "long",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.4,
+          "end_s": 0.52,
+          "frames": 6
+        }
+      ],
+      "total_predicted_frames": 6,
+      "max_run_frames": 6,
+      "max_probability": 0.7584056429214578
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "quantity": "short",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.48,
+          "end_s": 0.54,
+          "frames": 3
+        },
+        {
+          "start_s": 0.64,
+          "end_s": 0.66,
+          "frames": 1
+        },
+        {
+          "start_s": 0.7000000000000001,
+          "end_s": 0.74,
+          "frames": 2
+        },
+        {
+          "start_s": 0.8200000000000001,
+          "end_s": 0.86,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 8,
+      "max_run_frames": 3,
+      "max_probability": 0.7920111035498569
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "quantity": "short",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 1.26,
+          "frames": 63
+        }
+      ],
+      "total_predicted_frames": 63,
+      "max_run_frames": 63,
+      "max_probability": 0.7015082058146671
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "quantity": "short",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 0.86,
+          "frames": 43
+        }
+      ],
+      "total_predicted_frames": 43,
+      "max_run_frames": 43,
+      "max_probability": 0.7009489242857965
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "quantity": "short",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 0.7000000000000001,
+          "frames": 35
+        }
+      ],
+      "total_predicted_frames": 35,
+      "max_run_frames": 35,
+      "max_probability": 0.6853850417868553
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "quantity": "long",
+      "seed": 11,
+      "runs": [
+        {
+          "start_s": 0.5,
+          "end_s": 0.56,
+          "frames": 3
+        },
+        {
+          "start_s": 0.8200000000000001,
+          "end_s": 0.84,
+          "frames": 1
+        }
+      ],
+      "total_predicted_frames": 4,
+      "max_run_frames": 3,
+      "max_probability": 0.8493440807066608
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "quantity": "long",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 1.26,
+          "frames": 63
+        }
+      ],
+      "total_predicted_frames": 63,
+      "max_run_frames": 63,
+      "max_probability": 0.7007776918869926
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "quantity": "long",
+      "seed": 47,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 0.86,
+          "frames": 43
+        }
+      ],
+      "total_predicted_frames": 43,
+      "max_run_frames": 43,
+      "max_probability": 0.7234126457038671
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "quantity": "long",
+      "seed": 71,
+      "runs": [
+        {
+          "start_s": 0.0,
+          "end_s": 0.86,
+          "frames": 43
+        }
+      ],
+      "total_predicted_frames": 43,
+      "max_run_frames": 43,
+      "max_probability": 0.7205679974242486
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "quantity": "short",
+      "seed": 11,
+      "runs": [],
+      "total_predicted_frames": 0,
+      "max_run_frames": 0,
+      "max_probability": 0.3032345580283438
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "quantity": "short",
+      "seed": 29,
+      "runs": [],
+      "total_predicted_frames": 0,
+      "max_run_frames": 0,
+      "max_probability": 0.4885416433861038
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "quantity": "short",
+      "seed": 47,
+      "runs": [],
+      "total_predicted_frames": 0,
+      "max_run_frames": 0,
+      "max_probability": 0.2764036928257181
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "quantity": "short",
+      "seed": 71,
+      "runs": [],
+      "total_predicted_frames": 0,
+      "max_run_frames": 0,
+      "max_probability": 0.3972980277958594
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "quantity": "long",
+      "seed": 11,
+      "runs": [],
+      "total_predicted_frames": 0,
+      "max_run_frames": 0,
+      "max_probability": 0.29906401946804656
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "quantity": "long",
+      "seed": 29,
+      "runs": [
+        {
+          "start_s": 0.56,
+          "end_s": 0.6,
+          "frames": 2
+        }
+      ],
+      "total_predicted_frames": 2,
+      "max_run_frames": 2,
+      "max_probability": 0.6685173952416245
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "quantity": "long",
+      "seed": 47,
+      "runs": [],
+      "total_predicted_frames": 0,
+      "max_run_frames": 0,
+      "max_probability": 0.43361392839327206
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "quantity": "long",
+      "seed": 71,
+      "runs": [],
+      "total_predicted_frames": 0,
+      "max_run_frames": 0,
+      "max_probability": 0.3646817059763243
+    }
+  ],
+  "interpretation": "Speaker-disjoint natural/codec frame calibration is required but not sufficient. Generated runs remain diagnostic until a generated positive control demonstrates localizer validity and neighboring preservation."
+}

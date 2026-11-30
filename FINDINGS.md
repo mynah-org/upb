@@ -243,6 +243,14 @@ release-quality phonetic claim is justified.
   This validates a quantity-classification positive control, not a duration
   localizer: C11/C12 generated target spans remain one-frame or show no
   duration effect, so decoded locality and preservation are still open.
+- C14 trained a temporal target-vowel localizer from current and neighboring
+  CTC frames. Speaker-disjoint frame AUC was `.780/.816` on real speech and
+  `.765/.806` on Mimi reconstructions, with no calibration failures. Applied
+  without oracle centers to the 64 C11 files, it produced multiple
+  vowel-like runs rather than one identifiable target: median total occupancy
+  was 7 frames for short and 5 for long, while maximum run length was 4 for
+  both. The localizer is calibrated in-domain but does not yet transfer to
+  generated target identity or quantity.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
