@@ -1,0 +1,934 @@
+{
+  "status": "TIMESTAMP_FREE_VOWEL_LOCALIZER",
+  "experiment": "vowel_frame_localizer",
+  "frame_s": 0.01,
+  "calibration": {
+    "real": {
+      "train_beja1238_AA": {
+        "presence": {
+          "records": 24692,
+          "positive": 6115,
+          "auc": 0.6619327014022343,
+          "average_precision": 0.35324182229093826
+        },
+        "quality": {
+          "records": 6115,
+          "positive": 2722,
+          "auc": 0.7704495121455268,
+          "average_precision": 0.651337103143062
+        }
+      },
+      "train_beja1238_ZH": {
+        "presence": {
+          "records": 23955,
+          "positive": 6524,
+          "auc": 0.6343963327983461,
+          "average_precision": 0.35621324495922074
+        },
+        "quality": {
+          "records": 6524,
+          "positive": 2944,
+          "auc": 0.8171705163043479,
+          "average_precision": 0.7709172136645038
+        }
+      }
+    },
+    "codec": {
+      "train_beja1238_AA": {
+        "presence": {
+          "records": 24692,
+          "positive": 6115,
+          "auc": 0.6614393579907032,
+          "average_precision": 0.35382538861871154
+        },
+        "quality": {
+          "records": 6115,
+          "positive": 2722,
+          "auc": 0.7794199840489334,
+          "average_precision": 0.6532098008256064
+        }
+      },
+      "train_beja1238_ZH": {
+        "presence": {
+          "records": 23955,
+          "positive": 6524,
+          "auc": 0.6409824128847732,
+          "average_precision": 0.367698154431101
+        },
+        "quality": {
+          "records": 6524,
+          "positive": 2944,
+          "auc": 0.833822128521982,
+          "average_precision": 0.8014325032959726
+        }
+      }
+    }
+  },
+  "calibration_failures": [],
+  "generated_records": [
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/alba_t_a_s11.wav",
+      "runs": [
+        {
+          "start_s": 0.4699999988079071,
+          "end_s": 0.5299999713897705,
+          "frames": 3,
+          "max_score": 0.5569192965582822
+        },
+        {
+          "start_s": 0.6000000238418579,
+          "end_s": 0.6499999761581421,
+          "frames": 2,
+          "max_score": 0.6207159790319599
+        },
+        {
+          "start_s": 0.8300000429153442,
+          "end_s": 0.8700000047683716,
+          "frames": 1,
+          "max_score": 0.5733500205817255
+        }
+      ],
+      "total_predicted_frames": 6,
+      "peak_time_s": 0.6299999952316284,
+      "peak_score": 0.6207159790319599
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/alba_t_a_s29.wav",
+      "runs": [
+        {
+          "start_s": 0.6899999976158142,
+          "end_s": 0.7299999594688416,
+          "frames": 1,
+          "max_score": 0.5273206969308332
+        }
+      ],
+      "total_predicted_frames": 1,
+      "peak_time_s": 0.7099999785423279,
+      "peak_score": 0.5273206969308332
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/alba_t_a_s47.wav",
+      "runs": [
+        {
+          "start_s": 1.2699999809265137,
+          "end_s": 1.3700000047683716,
+          "frames": 7,
+          "max_score": 0.6178786268650341
+        },
+        {
+          "start_s": 1.4300000667572021,
+          "end_s": 1.4700000286102295,
+          "frames": 1,
+          "max_score": 0.5128723456671707
+        },
+        {
+          "start_s": 1.5700000524520874,
+          "end_s": 1.6100000143051147,
+          "frames": 1,
+          "max_score": 0.6179944587563947
+        },
+        {
+          "start_s": 1.6700000762939453,
+          "end_s": 1.7100000381469727,
+          "frames": 1,
+          "max_score": 0.5604703238492035
+        }
+      ],
+      "total_predicted_frames": 10,
+      "peak_time_s": 1.590000033378601,
+      "peak_score": 0.6179944587563947
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/alba_t_a_s71.wav",
+      "runs": [
+        {
+          "start_s": 0.429999977350235,
+          "end_s": 0.5,
+          "frames": 4,
+          "max_score": 0.5330500652627223
+        },
+        {
+          "start_s": 0.5600000023841858,
+          "end_s": 0.5999999642372131,
+          "frames": 1,
+          "max_score": 0.5945082729559761
+        },
+        {
+          "start_s": 0.7000000476837158,
+          "end_s": 0.75,
+          "frames": 2,
+          "max_score": 0.5641969473996097
+        },
+        {
+          "start_s": 0.7300000190734863,
+          "end_s": 0.7699999809265137,
+          "frames": 1,
+          "max_score": 0.5251371386061907
+        }
+      ],
+      "total_predicted_frames": 8,
+      "peak_time_s": 0.5799999833106995,
+      "peak_score": 0.5945082729559761
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "i",
+      "seed": 11,
+      "file": "wav/alba_t_i_s11.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.699999988079071,
+      "peak_score": 0.380739675459438
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "i",
+      "seed": 29,
+      "file": "wav/alba_t_i_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 2.3299999237060547,
+      "peak_score": 0.4468928563787462
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "i",
+      "seed": 47,
+      "file": "wav/alba_t_i_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 1.0499999523162842,
+      "peak_score": 0.36703050338804544
+    },
+    {
+      "voice": "alba",
+      "context": "t",
+      "target": "i",
+      "seed": 71,
+      "file": "wav/alba_t_i_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 1.0099999904632568,
+      "peak_score": 0.4307192212836702
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/alba_b_a_s11.wav",
+      "runs": [
+        {
+          "start_s": 0.47999998927116394,
+          "end_s": 0.5199999809265137,
+          "frames": 1,
+          "max_score": 0.5001134957656703
+        }
+      ],
+      "total_predicted_frames": 1,
+      "peak_time_s": 0.5,
+      "peak_score": 0.5001134957656703
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/alba_b_a_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.3799999952316284,
+      "peak_score": 0.4900686488729139
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/alba_b_a_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.8100000023841858,
+      "peak_score": 0.4520237615006165
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/alba_b_a_s71.wav",
+      "runs": [
+        {
+          "start_s": 0.429999977350235,
+          "end_s": 0.49000000953674316,
+          "frames": 3,
+          "max_score": 0.5122560595980339
+        }
+      ],
+      "total_predicted_frames": 3,
+      "peak_time_s": 0.46000000834465027,
+      "peak_score": 0.5122560595980339
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "i",
+      "seed": 11,
+      "file": "wav/alba_b_i_s11.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.8199999928474426,
+      "peak_score": 0.4010592909013129
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "i",
+      "seed": 29,
+      "file": "wav/alba_b_i_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 1.4900000095367432,
+      "peak_score": 0.41594509225335724
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "i",
+      "seed": 47,
+      "file": "wav/alba_b_i_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.49000000953674316,
+      "peak_score": 0.3738026660789015
+    },
+    {
+      "voice": "alba",
+      "context": "b",
+      "target": "i",
+      "seed": 71,
+      "file": "wav/alba_b_i_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.7799999713897705,
+      "peak_score": 0.4534998824262018
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/alba_m_a_s11.wav",
+      "runs": [
+        {
+          "start_s": 0.4599999785423279,
+          "end_s": 0.5,
+          "frames": 1,
+          "max_score": 0.5121980508243928
+        }
+      ],
+      "total_predicted_frames": 1,
+      "peak_time_s": 0.47999998927116394,
+      "peak_score": 0.5121980508243928
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/alba_m_a_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.5299999713897705,
+      "peak_score": 0.37097679945547246
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/alba_m_a_s47.wav",
+      "runs": [
+        {
+          "start_s": 0.5699999928474426,
+          "end_s": 0.6299999952316284,
+          "frames": 3,
+          "max_score": 0.5209819895463842
+        }
+      ],
+      "total_predicted_frames": 3,
+      "peak_time_s": 0.6000000238418579,
+      "peak_score": 0.5209819895463842
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/alba_m_a_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.7900000214576721,
+      "peak_score": 0.49160184302624915
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "i",
+      "seed": 11,
+      "file": "wav/alba_m_i_s11.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.5799999833106995,
+      "peak_score": 0.49747203367540754
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "i",
+      "seed": 29,
+      "file": "wav/alba_m_i_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.7900000214576721,
+      "peak_score": 0.40619195520654167
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "i",
+      "seed": 47,
+      "file": "wav/alba_m_i_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.7799999713897705,
+      "peak_score": 0.3845793895803471
+    },
+    {
+      "voice": "alba",
+      "context": "m",
+      "target": "i",
+      "seed": 71,
+      "file": "wav/alba_m_i_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 1.1399999856948853,
+      "peak_score": 0.42949185342045315
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/alba_s_a_s11.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.6000000238418579,
+      "peak_score": 0.41587758162669564
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/alba_s_a_s29.wav",
+      "runs": [
+        {
+          "start_s": 0.4999999701976776,
+          "end_s": 0.5699999928474426,
+          "frames": 4,
+          "max_score": 0.5318645086768384
+        }
+      ],
+      "total_predicted_frames": 4,
+      "peak_time_s": 0.5299999713897705,
+      "peak_score": 0.5318645086768384
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/alba_s_a_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 1.4199999570846558,
+      "peak_score": 0.4512384966652082
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/alba_s_a_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.6299999952316284,
+      "peak_score": 0.4077873652543511
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "target": "i",
+      "seed": 11,
+      "file": "wav/alba_s_i_s11.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.7300000190734863,
+      "peak_score": 0.38329131847437437
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "target": "i",
+      "seed": 29,
+      "file": "wav/alba_s_i_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.7799999713897705,
+      "peak_score": 0.42336515037214445
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "target": "i",
+      "seed": 47,
+      "file": "wav/alba_s_i_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 1.6699999570846558,
+      "peak_score": 0.4326935107422977
+    },
+    {
+      "voice": "alba",
+      "context": "s",
+      "target": "i",
+      "seed": 71,
+      "file": "wav/alba_s_i_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.6600000262260437,
+      "peak_score": 0.3665574942418866
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/vctk_t_a_s11.wav",
+      "runs": [
+        {
+          "start_s": 0.26999998092651367,
+          "end_s": 0.320000022649765,
+          "frames": 2,
+          "max_score": 0.505957038938665
+        },
+        {
+          "start_s": 0.3699999749660492,
+          "end_s": 0.4099999964237213,
+          "frames": 1,
+          "max_score": 0.5001112060709736
+        }
+      ],
+      "total_predicted_frames": 3,
+      "peak_time_s": 0.28999999165534973,
+      "peak_score": 0.505957038938665
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/vctk_t_a_s29.wav",
+      "runs": [
+        {
+          "start_s": 0.44999998807907104,
+          "end_s": 0.5,
+          "frames": 2,
+          "max_score": 0.5736889682363061
+        }
+      ],
+      "total_predicted_frames": 2,
+      "peak_time_s": 0.4699999988079071,
+      "peak_score": 0.5736889682363061
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/vctk_t_a_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.07999999821186066,
+      "peak_score": 0.20578089862041452
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/vctk_t_a_s71.wav",
+      "runs": [
+        {
+          "start_s": 0.41999998688697815,
+          "end_s": 0.46000000834465027,
+          "frames": 1,
+          "max_score": 0.5312474109228328
+        }
+      ],
+      "total_predicted_frames": 1,
+      "peak_time_s": 0.4399999976158142,
+      "peak_score": 0.5312474109228328
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "i",
+      "seed": 11,
+      "file": "wav/vctk_t_i_s11.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.3799999952316284,
+      "peak_score": 0.45527868583441833
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "i",
+      "seed": 29,
+      "file": "wav/vctk_t_i_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.25,
+      "peak_score": 0.1412899992726558
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "i",
+      "seed": 47,
+      "file": "wav/vctk_t_i_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.25999999046325684,
+      "peak_score": 0.43677238462596724
+    },
+    {
+      "voice": "vctk",
+      "context": "t",
+      "target": "i",
+      "seed": 71,
+      "file": "wav/vctk_t_i_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.47999998927116394,
+      "peak_score": 0.41806459931490547
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/vctk_b_a_s11.wav",
+      "runs": [
+        {
+          "start_s": 0.3400000035762787,
+          "end_s": 0.4099999964237213,
+          "frames": 4,
+          "max_score": 0.5171697145796686
+        }
+      ],
+      "total_predicted_frames": 4,
+      "peak_time_s": 0.3700000047683716,
+      "peak_score": 0.5171697145796686
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/vctk_b_a_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.4000000059604645,
+      "peak_score": 0.21834665154086577
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/vctk_b_a_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.7200000286102295,
+      "peak_score": 0.19394826267751913
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/vctk_b_a_s71.wav",
+      "runs": [
+        {
+          "start_s": 0.429999977350235,
+          "end_s": 0.4699999988079071,
+          "frames": 1,
+          "max_score": 0.5119174745770472
+        }
+      ],
+      "total_predicted_frames": 1,
+      "peak_time_s": 0.44999998807907104,
+      "peak_score": 0.5119174745770472
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "i",
+      "seed": 11,
+      "file": "wav/vctk_b_i_s11.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.33000001311302185,
+      "peak_score": 0.41994269311117627
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "i",
+      "seed": 29,
+      "file": "wav/vctk_b_i_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.25,
+      "peak_score": 0.14207770221376692
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "i",
+      "seed": 47,
+      "file": "wav/vctk_b_i_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.25999999046325684,
+      "peak_score": 0.4586742751125821
+    },
+    {
+      "voice": "vctk",
+      "context": "b",
+      "target": "i",
+      "seed": 71,
+      "file": "wav/vctk_b_i_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.46000000834465027,
+      "peak_score": 0.3542969333304235
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/vctk_m_a_s11.wav",
+      "runs": [
+        {
+          "start_s": 0.4599999785423279,
+          "end_s": 0.5,
+          "frames": 1,
+          "max_score": 0.5510063881536885
+        }
+      ],
+      "total_predicted_frames": 1,
+      "peak_time_s": 0.47999998927116394,
+      "peak_score": 0.5510063881536885
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/vctk_m_a_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.8500000238418579,
+      "peak_score": 0.20163781264143024
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/vctk_m_a_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.7200000286102295,
+      "peak_score": 0.19712190296964485
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/vctk_m_a_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.6100000143051147,
+      "peak_score": 0.19032678891300708
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "i",
+      "seed": 11,
+      "file": "wav/vctk_m_i_s11.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.6800000071525574,
+      "peak_score": 0.4878958283745108
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "i",
+      "seed": 29,
+      "file": "wav/vctk_m_i_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.25,
+      "peak_score": 0.1430776115308746
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "i",
+      "seed": 47,
+      "file": "wav/vctk_m_i_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.2800000011920929,
+      "peak_score": 0.42309956127997994
+    },
+    {
+      "voice": "vctk",
+      "context": "m",
+      "target": "i",
+      "seed": 71,
+      "file": "wav/vctk_m_i_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.4000000059604645,
+      "peak_score": 0.3447250419263004
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "target": "a",
+      "seed": 11,
+      "file": "wav/vctk_s_a_s11.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.5600000023841858,
+      "peak_score": 0.28596447990066715
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "target": "a",
+      "seed": 29,
+      "file": "wav/vctk_s_a_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.4699999988079071,
+      "peak_score": 0.3780819054125842
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "target": "a",
+      "seed": 47,
+      "file": "wav/vctk_s_a_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.6899999976158142,
+      "peak_score": 0.34480438858096735
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "target": "a",
+      "seed": 71,
+      "file": "wav/vctk_s_a_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 1.0099999904632568,
+      "peak_score": 0.3565658278057314
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "target": "i",
+      "seed": 11,
+      "file": "wav/vctk_s_i_s11.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.33000001311302185,
+      "peak_score": 0.4083771523852622
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "target": "i",
+      "seed": 29,
+      "file": "wav/vctk_s_i_s29.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.550000011920929,
+      "peak_score": 0.4718295991763301
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "target": "i",
+      "seed": 47,
+      "file": "wav/vctk_s_i_s47.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.7799999713897705,
+      "peak_score": 0.4363340013486556
+    },
+    {
+      "voice": "vctk",
+      "context": "s",
+      "target": "i",
+      "seed": 71,
+      "file": "wav/vctk_s_i_s71.wav",
+      "runs": [],
+      "total_predicted_frames": 0,
+      "peak_time_s": 0.5899999737739563,
+      "peak_score": 0.4638755459782368
+    }
+  ],
+  "interpretation": "The localizer scans generated audio without CTC or oracle boundaries. Speaker-disjoint natural/codec calibration and generated transfer are necessary but not sufficient for phonetic realization."
+}

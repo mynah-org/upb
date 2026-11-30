@@ -340,6 +340,12 @@ release-quality phonetic claim is justified.
   broad (`.672` target versus `.742/.754` contexts), while EOS/frame counts
   changed, including one no-EOS baseline. This does not validate target-local
   generated-state alignment and supplies no acoustic claim.
+- C26 trained a timestamp-free vowel localizer from speaker-disjoint natural
+  and Mimi-reconstructed DoReCo frames. Vowel-quality AUC was positive
+  (`.770-.817` real, `.779-.834` codec), but vowel-presence AUC was weak
+  (`.634-.662` real, `.640-.661` codec). Applied without CTC or oracle spans to
+  all 64 C22 files, the target score produced zero median thresholded frames.
+  The evaluator therefore cannot validate generated local realization.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

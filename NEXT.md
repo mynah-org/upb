@@ -1,6 +1,6 @@
 # Next
 
-1. C01–C25 evaluator gate completed on migrated Beja data plus recovered DoReCo
+1. C01–C26 evaluator gate completed on migrated Beja data plus recovered DoReCo
    phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
    were not separated even with 104 non-target pairs; C05 supplies only a
@@ -40,10 +40,11 @@
    promoted.
    C23 finds broad matched hidden-state divergence, C24 finds low,
    early-peaking all-layer text-token attention without a compact target-local
-   signal, and C25 finds only marginally greater target-ablation concentration
-   than context ablations with EOS changes. The next architecture step must
-   address generated-state alignment rather than add another static acoustic
-   evaluator or treat token influence as a localizer.
+   signal, C25 finds only marginally greater target-ablation concentration than
+   context ablations with EOS changes, and C26's timestamp-free vowel localizer
+   has weak presence calibration with zero median generated occupancy. The next
+   architecture step must address generated-state alignment rather than add
+   another static acoustic evaluator or treat token influence as a localizer.
 2. Use the recovered full-phone command and DoReCo provenance for future
    calibration; do not treat the 6,483 non-target spans as generated-speech
    evidence or as validated training supervision.

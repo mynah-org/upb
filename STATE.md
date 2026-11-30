@@ -1,6 +1,6 @@
 # UPB research handoff state
 
-Snapshot: 2026-11-30, after portable namespace normalization and C01–C25
+Snapshot: 2026-11-30, after portable namespace normalization and C01–C26
 portable evaluator, controlled-supervision and compositionality diagnostics.
 
 ## Canonical repositories
@@ -137,7 +137,10 @@ DGX evacuation trees where applicable.
    no compact target-local signal; simple text attention does not resolve the
    generated-state alignment problem. C25's matched target-token ablation is
    only marginally more concentrated than context ablations and changes EOS,
-   so native token influence also does not resolve it.
+   so native token influence also does not resolve it. C26's timestamp-free
+   vowel localizer has positive quality classification but weak presence
+   localization and zero median generated occupancy, so it does not supply
+   the missing acoustic locality gate.
 2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
 3. For scientific continuation, first improve/validate an independent
