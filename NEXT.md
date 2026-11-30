@@ -1,6 +1,6 @@
 # Next
 
-1. C01–C20 evaluator gate completed on migrated Beja data plus recovered DoReCo
+1. C01–C21 evaluator gate completed on migrated Beja data plus recovered DoReCo
    phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
    were not separated even with 104 non-target pairs; C05 supplies only a
@@ -33,6 +33,8 @@
    untested.
    C20 finds broad/nonlocal generated `/t/-/d/` counterfactual differences, so
    the C17 center-window score shift is not a promotion signal.
+   C21's timestamp-free natural/codec localizer also fails generated-domain
+   transfer and selects onset-like runs; do not tune on generated outputs.
 2. Use the recovered full-phone command and DoReCo provenance for future
    calibration; do not treat the 6,483 non-target spans as generated-speech
    evidence or as validated training supervision.
@@ -48,9 +50,9 @@
    Allosaurus duration AUC 0.523 are exploratory/negative diagnostics only;
    do not treat tool execution as calibration success; local-window AUC 0.639
    and 83.3% one-frame spans show insufficient localization/independence.
-7. Replace the transcript-forced one-frame stop spans with a timestamp-free
-   generated localizer or blind/native comparison, then repeat C17 with
-   explicit onset/closure, neighboring-content and EOS controls.
+7. Replace the failed transcript-forced and natural/codec-only localizers with
+   blind/native comparison or validated generated-state alignment, then repeat
+   C17 with explicit onset/closure, neighboring-content and EOS controls.
 8. Select the next Worker B capability only with an independent real-speech
    evaluator or a compact blind/native comparison; do not optimize another
    latent proxy by default.

@@ -7,7 +7,7 @@ The parent release repository is read-only in this environment and is not
 modified. Any execution mirror is configured locally; this directory is the
 authoritative source and registry.
 
-Status: active portable campaign; C01–C20 are recorded as evaluator,
+Status: active portable campaign; C01–C21 are recorded as evaluator,
 controlled-supervision and compositionality diagnostics. No promotion gate has
 passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 `d2acc81a...1f7d66`.
@@ -204,16 +204,19 @@ phonetic claims require independent acoustic or blind/native evidence.
 - [x] Audit matched generated `/t/-/d/` counterfactual locality without oracle
   timestamps. C20 finds broad/nonlocal differences, so the C17 center-window
   shift is not a promotion signal.
+- [x] Train and apply a timestamp-free natural/codec stop localizer. C21 has
+  strong in-domain AUC but selects generated onset-like regions rather than
+  targets; do not tune it on generated outputs or promote this route.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.
 - [ ] Reproduce the Phase 8 atomic timeline battery only after fixing evaluator
    localization and global duration/EOS confounds; include neighboring-phone,
    speaker, context, seed and completeness controls.
-- [ ] Replace transcript-forced one-frame stop spans with a timestamp-free
-   generated localizer or blind/native local evaluation, then repeat C17 with
-   explicit onset/closure and EOS controls before treating the voicing signal
-   as learned local realization.
+- [ ] Replace the failed transcript-forced and natural/codec-only localizers
+   with blind/native comparison or a validated generated-state alignment, then
+   repeat C17 with explicit onset/closure and EOS controls before treating the
+   voicing signal as learned local realization.
 - [ ] If a positive free-running signal survives those controls, test a genuinely
    different preservation/objective mechanism or generated-state alignment;
    do not repeat static residual/gain sweeps or the rejected norm penalty.

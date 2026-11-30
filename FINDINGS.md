@@ -302,6 +302,14 @@ release-quality phonetic claim is justified.
   was `.365` s from the post-hoc CTC target center, and only `25%` of peaks
   were within 120 ms. The generated `/d/-/t/` effect is therefore not shown to
   be target-local, despite the C17 center-window score shift.
+- C21 trained a genuinely timestamp-free stop localizer on annotated natural
+  and Mimi-reconstructed frames. Speaker-disjoint stop AUC was `.851/.878`
+  real and `.854/.884` codec; /d/-/t/ AUC on stop frames was `.858/.927` real
+  and `.852/.925` codec. On all 64 generated files it instead produced a
+  median of four runs and selected the onset near `70` ms for both targets;
+  only `2/32` target files per class were within 120 ms of the post-hoc CTC
+  center. This rejects the current simple acoustic localizer as a generated
+  domain solution despite strong natural/codec calibration.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
