@@ -1,6 +1,6 @@
 # UPB research handoff state
 
-Snapshot: 2026-11-30, after portable namespace normalization and C01–C15
+Snapshot: 2026-11-30, after portable namespace normalization and C01–C16
 portable evaluator, controlled-supervision and compositionality diagnostics.
 
 ## Canonical repositories
@@ -88,7 +88,7 @@ DGX evacuation trees where applicable.
 
 ## Immediate next actions
 
-1. Treat C01–C15 as evaluator diagnostics only: no promoted phonetic repair
+1. Treat C01–C16 as evaluator diagnostics only: no promoted phonetic repair
    followed. The fixed-window evaluator is weak under speaker-disjoint transfer;
    C03 ratios are exploratory, and C04 does not separate local from global
    waveform effects. C05 is a synthetic duration-neutral positive control,
@@ -109,6 +109,10 @@ DGX evacuation trees where applicable.
    multiple non-selective runs on generated audio.
    C15 validates a generated-domain Mimi acoustic positive control with exact
    80-ms edits and localized prefix/suffix behavior, but no phonetic claim.
+   C16 applies the calibrated temporal localizer to those known edits; target
+   and matched-control window hits remain too similar for evaluator validation
+   (43/64 vs 37/64, with 31 paired hits in both), and the arbitrary edit is not
+   a phonetic label.
 2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
 3. For scientific continuation, first improve/validate an independent

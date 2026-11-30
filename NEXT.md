@@ -1,6 +1,6 @@
 # Next
 
-1. C01–C15 evaluator gate completed on migrated Beja data plus recovered DoReCo
+1. C01–C16 evaluator gate completed on migrated Beja data plus recovered DoReCo
    phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
    were not separated even with 104 non-target pairs; C05 supplies only a
@@ -19,7 +19,11 @@
    duration. C14's frame localizer is positive on real/codec calibration but
    produces multiple non-selective runs on generated speech. Do not promote
    the evaluator or model from these results. C15 supplies a generated-domain
-   Mimi waveform positive control, not phonetic realization.
+   Mimi waveform positive control, not phonetic realization. C16 applies the
+   temporal localizer to that control but does not cleanly distinguish target
+   from matched control (43/64 vs 37/64 known-window hits); because the edit is
+   arbitrary rather than a known vowel edit, this is an inconclusive evaluator
+   control, not a phonetic result.
 2. Use the recovered full-phone command and DoReCo provenance for future
    calibration; do not treat the 6,483 non-target spans as generated-speech
    evidence or as validated training supervision.

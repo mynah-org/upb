@@ -106,7 +106,12 @@ def main() -> None:
     parser.add_argument("--metadata", type=Path, required=True)
     parser.add_argument("--dataset-root", type=Path, required=True)
     parser.add_argument("--ctc-model-dir", type=Path, required=True)
-    parser.add_argument("--generated-manifest", type=Path, required=True)
+    parser.add_argument("--generated-manifest", type=Path,
+                        help="C11-style generated manifest with a file field.")
+    parser.add_argument(
+        "--generated-intervention-results", type=Path,
+        help="C15 results.json; apply the localizer to target/control WAVs and compare with known insertion windows.",
+    )
     parser.add_argument("--generated-wav-root", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--pocket-config", type=Path, help="Optional immutable Pocket config for Mimi calibration.")
@@ -197,10 +202,10 @@ def main() -> None:
     final_y = np.concatenate([item["labels"] for item in all_train], axis=0)
     final_model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500, class_weight="balanced", random_state=0)).fit(final_x, final_y)
 
-    generated_manifest = json.loads(args.generated_manifest.read_text())
-    generated = []
-    for item in generated_manifest["records"]:
-        path = args.generated_wav_root / item["file"]
+    if bool(args.generated_manifest) == bool(args.generated_intervention_results):
+        raise SystemExit("provide exactly one of --generated-manifest or --generated-intervention-results")
+
+    def predict_generated(path: Path) -> dict:
         wave, sample_rate = sf.read(path, dtype="float32")
         if wave.ndim == 2:
             wave = wave.mean(axis=1)
@@ -211,13 +216,45 @@ def main() -> None:
         features = ctc_features(logits, short_id, long_id)
         probability = final_model.predict_proba(features)[:, 1]
         runs = contiguous_runs(probability >= 0.5)
-        generated.append({
-            "voice": item["voice"], "context": item["context"], "quantity": item["quantity"], "seed": item["seed"],
+        return {
             "runs": [{"start_s": start * frame_s, "end_s": end * frame_s, "frames": end - start} for start, end in runs],
             "total_predicted_frames": int(sum(end - start for start, end in runs)),
             "max_run_frames": int(max((end - start for start, end in runs), default=0)),
             "max_probability": float(probability.max()) if len(probability) else 0.0,
-        })
+        }
+
+    generated_manifest = json.loads(args.generated_manifest.read_text()) if args.generated_manifest else None
+    generated = []
+    if generated_manifest is not None:
+        for item in generated_manifest["records"]:
+            prediction = predict_generated(args.generated_wav_root / item["file"])
+            generated.append({
+                "voice": item["voice"], "context": item["context"], "quantity": item["quantity"], "seed": item["seed"],
+                **prediction,
+            })
+    else:
+        intervention = json.loads(args.generated_intervention_results.read_text())
+        for item in intervention["records"]:
+            window_start_s = (int(item["target_frame"]) + 1) / float(intervention["frame_rate_hz"])
+            window_end_s = window_start_s + 1 / float(intervention["frame_rate_hz"])
+            for kind, file_key, frame_key in (
+                ("target", "target_file", "target_frame"),
+                ("control", "control_file", "control_frame"),
+            ):
+                prediction = predict_generated(args.generated_wav_root / item[file_key])
+                overlap = []
+                for run in prediction["runs"]:
+                    overlap_s = max(0.0, min(run["end_s"], window_end_s) - max(run["start_s"], window_start_s))
+                    if overlap_s > 0:
+                        overlap.append({"run": run, "overlap_s": overlap_s})
+                generated.append({
+                    "voice": item["voice"], "context": item["context"], "quantity": item["quantity"], "seed": item["seed"],
+                    "intervention": kind, "file": item[file_key],
+                    "known_frame": int(item[frame_key]),
+                    "known_window_s": [window_start_s, window_end_s],
+                    "known_window_overlap": overlap,
+                    **prediction,
+                })
 
     result = {
         "status": "DIAGNOSTIC_LOCALIZER",
@@ -227,6 +264,7 @@ def main() -> None:
         "calibration": calibration,
         "calibration_failures": failures,
         "generated_records": generated,
+        "generated_input": str(args.generated_intervention_results or args.generated_manifest),
         "interpretation": "Speaker-disjoint natural/codec frame calibration is required but not sufficient. Generated runs remain diagnostic until a generated positive control demonstrates localizer validity and neighboring preservation.",
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)

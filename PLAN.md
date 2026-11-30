@@ -7,7 +7,7 @@ The parent release repository is read-only in this environment and is not
 modified. Any execution mirror is configured locally; this directory is the
 authoritative source and registry.
 
-Status: active portable campaign; C01–C15 are recorded as evaluator,
+Status: active portable campaign; C01–C16 are recorded as evaluator,
 controlled-supervision and compositionality diagnostics. No promotion gate has
 passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 `d2acc81a...1f7d66`.
@@ -187,6 +187,10 @@ phonetic claims require independent acoustic or blind/native evidence.
 - [x] Run a generated-domain Mimi intervention positive control. C15 shows
   exact 80-ms local edits with zero prefix error and measurable suffix effects;
   this validates waveform sensitivity but not phonetic realization.
+- [x] Apply the calibrated temporal localizer to the generated-domain codec
+  control. C16 does not cleanly distinguish the known target/control windows;
+  the arbitrary duplication is not a phonetic label, so generated quantity
+  localization remains unvalidated.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.

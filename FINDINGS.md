@@ -258,6 +258,14 @@ release-quality phonetic claim is justified.
   controls. The generated waveform path therefore has a measurable local
   codec positive control. This validates acoustic sensitivity, not phonetic
   learning, target localization or free-running preservation.
+- C16 applied the C14 temporal quantity localizer to both sides of the C15
+  codec control. Calibration repeated with zero failures and all 128 generated
+  files were scored, but the known-window overlap was `43/64` target versus
+  `37/64` matched control; 31 pairs overlapped in both, 12 were target-only,
+  and 6 were control-only. Median predicted occupancy was 14 versus 12 frames
+  and median maximum run was 5 versus 5. Because a latent-frame duplication
+  is not known to be a target-vowel edit, this is an inconclusive evaluator
+  control rather than a localizer validation or phonetic result.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
