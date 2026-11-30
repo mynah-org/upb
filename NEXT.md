@@ -1,6 +1,6 @@
 # Next
 
-1. C01–C16 evaluator gate completed on migrated Beja data plus recovered DoReCo
+1. C01–C17 evaluator gate completed on migrated Beja data plus recovered DoReCo
    phone spans: fixed-window
    speaker-disjoint AUC remained weak, local/global counterfactual responses
    were not separated even with 104 non-target pairs; C05 supplies only a
@@ -23,7 +23,9 @@
    temporal localizer to that control but does not cleanly distinguish target
    from matched control (43/64 vs 37/64 known-window hits); because the edit is
    arbitrary rather than a known vowel edit, this is an inconclusive evaluator
-   control, not a phonetic result.
+   control, not a phonetic result. C17 supplies a separate natural/codec
+   calibrated /t/-/d/ voicing signal, but all generated target spans are one
+   CTC frame and /d/ outputs are 40 ms shorter; keep it exploratory.
 2. Use the recovered full-phone command and DoReCo provenance for future
    calibration; do not treat the 6,483 non-target spans as generated-speech
    evidence or as validated training supervision.
@@ -39,12 +41,15 @@
    Allosaurus duration AUC 0.523 are exploratory/negative diagnostics only;
    do not treat tool execution as calibration success; local-window AUC 0.639
    and 83.3% one-frame spans show insufficient localization/independence.
-7. Select the next Worker B capability only with an independent real-speech
+7. Replace the transcript-forced one-frame stop spans with a timestamp-free
+   generated localizer or blind/native comparison, then repeat C17 with
+   explicit onset/closure, neighboring-content and EOS controls.
+8. Select the next Worker B capability only with an independent real-speech
    evaluator or a compact blind/native comparison; do not optimize another
    latent proxy by default.
-8. Run a separate unseen-speaker control if it can be matched without using
+9. Run a separate unseen-speaker control if it can be matched without using
    known-speaker gains as evidence of phonetic acquisition.
-9. Consolidate exact worker commands, manifests, GPU ledger and listening cases;
+10. Consolidate exact worker commands, manifests, GPU ledger and listening cases;
    preserve all attempted outputs and keep the campaign active.
 
 8. Persistent execution is active: tmux `upb-queue-dgx1` and

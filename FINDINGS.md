@@ -266,6 +266,17 @@ release-quality phonetic claim is justified.
   and median maximum run was 5 versus 5. Because a latent-frame duplication
   is not known to be a target-vowel edit, this is an inconclusive evaluator
   control rather than a localizer validation or phonetic result.
+- C17 established a separate stop-voicing measurement from independently
+  annotated DoReCo /t/ and /d/ spans. A fixed 24-ms center-window evaluator
+  reached speaker-disjoint combined AUC `.875/.948` on real speech and
+  `.883/.955` on Mimi reconstructions; 1,030 natural spans had no calibration
+  failures. Applied to a fresh 64-file immutable-endpoint battery, the
+  calibrated score favored requested /d/ over /t/ in 23/32 pairs (median
+  `+0.126`), while left/right neighbor score deltas were near zero. Yet every
+  generated target alignment occupied one CTC frame and whole-output /d/ minus
+  /t/ duration was `-40` ms. This is an encouraging generated acoustic signal,
+  but its transcript-forced one-frame localization and duration confound keep
+  it exploratory rather than a verified local phonetic capability.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
