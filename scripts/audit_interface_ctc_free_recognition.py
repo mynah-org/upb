@@ -32,6 +32,19 @@ def decode(ids, vocab, blank):
     return "".join(out)
 
 
+def resolve_latest(path: Path) -> Path:
+    if path.exists(): return path
+    if path.name.endswith("-LATEST"):
+        candidates = sorted(path.parent.glob(path.name[:-7] + "-*"))
+    elif path.parent.name.endswith("-LATEST"):
+        prefix = path.parent.name[:-7]
+        candidates = sorted(path.parent.parent.glob(prefix + "-*/" + path.name))
+    else:
+        candidates = []
+    if not candidates: raise FileNotFoundError(path)
+    return candidates[-1]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", type=Path, required=True)
@@ -40,6 +53,8 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--experiment-id", default="B27-interface-ctc-free-recognition")
     args = ap.parse_args()
+    args.manifest = resolve_latest(args.manifest)
+    args.wav_root = resolve_latest(args.wav_root)
     extractor = Wav2Vec2FeatureExtractor.from_pretrained(args.ctc_model_dir)
     vocab = json.loads((args.ctc_model_dir / "vocab.json").read_text())
     id_to_token = {int(v): k for k, v in vocab.items()}
