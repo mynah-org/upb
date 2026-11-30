@@ -180,7 +180,10 @@ def main() -> None:
     }
     manifest["model_hash_match"] = manifest["model_sha256"] == MODEL_SHA
     manifest["tokenizer_hash_match"] = manifest["tokenizer_sha256"] == TOKENIZER_SHA
-    result_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    # Keep the manifest writable across the historical torch/numpy wrappers;
+    # all expected numeric fields are normalized above, while an unexpected
+    # path-like provenance value should not discard already generated audio.
+    result_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2, default=str) + "\n")
     print(json.dumps({"status": manifest["status"], "records": len(records), "model_hash_match": manifest["model_hash_match"], "tokenizer_hash_match": manifest["tokenizer_hash_match"]}, indent=2))
 
 

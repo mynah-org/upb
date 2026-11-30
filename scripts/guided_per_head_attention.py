@@ -52,7 +52,8 @@ def token_span(tokenizer, text: str, target: str) -> tuple[int, int, int]:
     # differ from the tokenization of the same substring in context.  Use the
     # contextual character offsets instead; a token overlapping the target is
     # the smallest defensible text-attention unit for a fused piece.
-    encoding = tokenizer.encode(text)
+    backend = getattr(tokenizer, "tokenizer", tokenizer)
+    encoding = backend.encode(text)
     starts = [i for i in range(len(text)) if text.startswith(target, i)]
     if len(starts) != 1:
         raise RuntimeError(f"target character span is ambiguous: text={text!r} target={target!r}")
