@@ -286,6 +286,15 @@ release-quality phonetic claim is justified.
   with zero median duration difference. The C17 shift therefore remains a
   generated token/window signal with unresolved acoustic specificity; no
   cross-place compositional voicing claim follows.
+- C19 ran a matched natural-speech composition probe over 1,444 stop spans
+  (`t=702`, `d=328`, `k=265`, `ɡ=149`). Holding out `d` or `ɡ` while retaining
+  the other place/voicing combinations, factorized place+voicing coding beat
+  atomic phone coding in pooled MSE for all three features: held-out `d`
+  log-energy/periodicity/low-ratio MSE `.488/.031/.033` versus
+  `1.269/.038/.037`, and held-out `ɡ` `.433/.025/.029` versus
+  `1.699/.051/.047`. Speaker-disjoint transfer was mixed, especially for
+  log-energy, so this keeps factorization viable as a representation
+  hypothesis but does not establish decoded or free-running composition.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

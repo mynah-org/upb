@@ -1,6 +1,6 @@
 # UPB research handoff state
 
-Snapshot: 2026-11-30, after portable namespace normalization and C01–C18
+Snapshot: 2026-11-30, after portable namespace normalization and C01–C19
 portable evaluator, controlled-supervision and compositionality diagnostics.
 
 ## Canonical repositories
@@ -88,7 +88,7 @@ DGX evacuation trees where applicable.
 
 ## Immediate next actions
 
-1. Treat C01–C18 as evaluator diagnostics only: no promoted phonetic repair
+1. Treat C01–C19 as evaluator diagnostics only: no promoted phonetic repair
    followed. The fixed-window evaluator is weak under speaker-disjoint transfer;
    C03 ratios are exploratory, and C04 does not separate local from global
    waveform effects. C05 is a synthetic duration-neutral positive control,
@@ -120,6 +120,9 @@ DGX evacuation trees where applicable.
    duration shifts remain. This is exploratory only.
    C18 specificity controls show high non-stop energy and weak/inconsistent
    `/ɡ/-/k/` shifts, so C17 is not a validated reusable voicing capability.
+   C19's factorized place+voicing probe improves pooled held-out `d`/`ɡ`
+   acoustic prediction but remains mixed under speaker-disjoint transfer and
+   has no decoded/free-running evidence.
 2. Verify whether the persistent workers should be left running or stopped by
    the owner; do not duplicate them.
 3. For scientific continuation, first improve/validate an independent
