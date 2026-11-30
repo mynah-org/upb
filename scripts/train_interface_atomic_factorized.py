@@ -57,9 +57,15 @@ def remap_manifest_audio(rows: list[dict], remote_root: Path) -> None:
     """Resolve manifests produced in the historical /root/upb-remote tree."""
     for row in rows:
         path = Path(row["audio"])
-        if path.exists():
-            continue
         marker = Path("/root/upb-remote")
+        if str(path).startswith(str(marker) + "/"):
+            row["audio"] = str(remote_root / path.relative_to(marker))
+            continue
+        try:
+            if path.exists():
+                continue
+        except PermissionError:
+            pass
         try:
             row["audio"] = str(remote_root / path.relative_to(marker))
         except ValueError:
