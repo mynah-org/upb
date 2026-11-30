@@ -408,3 +408,29 @@ independent prompt-row correction is required for subsequent training; B30
 predates that correction. B28's pre-update ID failure
 and A25's post-generation serialization failure remain infrastructure records,
 not scientific negatives.
+
+## External executable packages — integrated execution policy
+
+DeepSeek, Fable and Neon packages are now READY and have been independently
+inspected. DeepSeek's shared vocabulary/data/check suite and B1 re-key ratio
+are preferred for compact diagnostic controls; Fable P1 remains the stronger
+serialized migration contract and real Pocket dry-run reference; Neon Exp1 is
+the primary capability-access oracle, while Neon Exp2 is retained as the
+contextual non-linear factorized competitor. Their CPU tests are
+implementation evidence only.
+
+Run two owned workstreams concurrently: DGX1 runs the corrected historical
+guided capability oracle and only its justified on-policy follow-up; DGX2 runs
+the cheapest valid representation diagnostic, then one selected migration or
+contextual-composition arm. Every external package must record checkpoint,
+tokenizer, Pocket checkout, decoder settings, manifest hashes, prompt
+provenance and device/gradient checks. Classify package failures as
+infrastructure or implementation before scientific interpretation.
+
+The first DeepSeek B1 data track uses verified DoReCo `eng` and `bej` speakers,
+speaker-disjoint train/test rows and <=50-token segment sequences. It is a
+bounded two-language re-key diagnostic because the current laboratory corpus
+does not provide four verified languages with independent speaker metadata.
+FLEURS' first TSV field is excluded as speaker identity after conflicting
+gender metadata was observed. No package may silently restore that metadata or
+use same-text prompts.

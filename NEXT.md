@@ -18,6 +18,24 @@ audio changes as a phonetic success.
 
 ## Reconciled scientific sequence
 
+## Active execution correction — external packages
+
+- C01 on DGX1 is the current capability-access oracle. Check gamma=0 parity,
+  cap/EOS rates, random-direction and outer-carrier controls before reading any
+  target cue. Do not launch Neon on-policy LoRA training from DSP scores alone;
+  require independent recognition/listening confirmation.
+- DGX2 is reserved for representation work. DeepSeek B1 is the cheapest
+  independent re-key diagnostic and has a ready two-language DoReCo manifest
+  with genuine speaker IDs and <=50-token segment sequences. Retry only after
+  Agent B's device-safe patch passes CPU/real-model preflight. This is not a
+  universal multilingual verdict.
+- Compare DeepSeek A/B1/B2, Fable P1 and Neon Exp2 by control quality and
+  checkpoint contracts. Prefer one verified migration trainer and one
+  contextual/compositional mechanism; do not execute all matched matrices.
+- FLEURS manifests remain excluded from speaker-generalization claims until
+  source-level reader metadata is recovered. DoReCo is valid for bounded
+  interface diagnostics but does not establish four-language transfer.
+
 0. **P0 CPU pre-check:** complete; retain its byte-fallback and >50-token
    strata as constraints for the segmentation arm.
 1. **A1–A4, Worker A:** consume A16's guided versus unguided × natural carrier
@@ -169,9 +187,16 @@ independent prompt-row selection, then compare mixed segmentation, selective
 lower-layer adaptation and held-out feature combinations.
 
 Fable's B24/B25 review is integrated: the residual adapter family is retired
-for the migration question. B37 is the active replacement. The teacher keeps
+for the migration question. B37 was stopped before optimization for verified
+same-text prompt leakage; B39 completed as the replacement diagnostic with an
+explicit external prompt. The teacher keeps
 original Unigram ids, the student receives stochastic mixed Unigram/canonical
 segments, the expanded text LUT is trainable, and flow/EOS anchors accompany
-backbone-z distillation. Fable and DeepSeek implementation packages are not
-yet present in their expected local directories; READY packages will be
-inspected before queue integration and will not block this active work.
+backbone-z distillation. Fable P1's corrected DoReCo dry-run B41 passed; B42
+and B43 completed as teacher-forced implementation diagnostics, B44 was
+skipped at the priority boundary, and B45 exposed compact duration blow-up in
+retention generation. DeepSeek, Neon and Fable packages are now READY and are
+being integrated incrementally; their CPU tests and package contracts do not
+constitute phonetic evidence. C01's first Neon run exposed a late
+serialization defect and C02's first B1 run exposed a CUDA/CPU check defect;
+both are preserved and require package-local fixes before retry.

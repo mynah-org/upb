@@ -334,4 +334,61 @@ GPU-hour envelope remains active through the persistent queues.
   audio only, not as a valid baseline comparison.
 - B34 is skipped. B35/B36 are deployment/data-preflight failures with no
   scientific result. B37 is the first active mixed-segmentation,
-  frozen-teacher-distillation run; no residual-adapter extension is queued.
+  frozen-teacher-distillation run; it was stopped before optimization after
+  verifying that the microcorpus speaker field caused 95.5% same-text prompt
+  leakage. B38 is skipped because no checkpoint exists. B39 completed on DGX2
+  with an explicit independent Alba prompt fallback; it remains an interface
+  diagnostic and cannot support speaker-generalization claims. B45 generated
+  retention audio from that checkpoint, but compact duration expanded, so no
+  phonetic promotion is assigned.
+
+### External implementation workstreams — incremental integration
+
+- Fable P1 is a real READY package with a stronger serialized interface
+  contract, native/created-row provenance, gradient-path checks, frozen-teacher
+  distillation and held-out planning. Its pure tests pass in the lab venv.
+- Its torch contract test currently fails in the test double, not the Pocket
+  API: the fake `Flow.loss` subtracts the callable `partial` instead of
+  evaluating it. Pocket's actual `FlowType.loss(v_t, x_0, x_1)` contract was
+  verified directly. Preserve this as a package implementation defect until
+  corrected; do not call it a model negative.
+- Fable P1's actual CPU preflight is blocked on (a) an overstrict audit that
+  treats expected SentencePiece word-start marker insertion as destructive IPA
+  rewriting, and (b) FLEURS-like sentence-id metadata that makes same-speaker
+  prompts leak target text. Actual tokenizer probes distinguish `ɡ`, `g`, `ʃ`
+  and `ː`; the normalizer finding requires a corrected audit, while the speaker
+  finding requires real reader IDs or an explicit external-prompt protocol.
+- DeepSeek now has three READY packages (B1 re-key gap, A interface migration,
+  C checks/B2 feature directions) with 54 pure tests and 9 real-model CPU
+  tests. Neon Exp1/Exp2 are also READY; their worker-vetted CPU suites pass
+  when the Pocket checkout is on `PYTHONPATH`. These are implementation
+  packages, not scientific results until remote artifacts pass their contracts
+  and independent free-running gates.
+- The corrected Fable DoReCo manifest has 96 train rows from `kent02` and 32
+  dev/24 test rows from `kent03`, zero train/eval speaker overlap and zero
+  identical-IPA prompt pairs. The independent marker-normalizer audit passes:
+  observed tokenizer changes are only the expected `▁` marker and `g`/`ɡ`,
+  `ʃ`/`s`, `ː`/`a` token ids remain distinct.
+- B40 failed before model import because the package was given the wrong DGX1
+  Pocket checkout; this is preserved as infrastructure. B41 retried with the
+  verified historical checkout and passed the real CUDA dry-run: original-id
+  parity max error `0.0`, nonzero embedding gradient, no frozen/teacher
+  gradients and positive EOS/flow contract. B42 and B43 completed 1,000-step
+  Fable P1 Stage-A control/mixed training with valid parity and gradient
+  checks; both are teacher-forced interface diagnostics, not phonetic or
+  free-running evidence. B44 was terminated and reclassified `SKIPPED` when
+  the campaign priority changed to Neon Exp1.
+- B39 completed with an external prompt and small teacher-forced loss changes;
+  it is not speaker-generalization evidence. B45 completed 48 retention
+  records but showed compact duration blow-up, so it remains a stability
+  diagnostic with no phonetic promotion.
+- DGX1 now runs Neon C01 Exp1A: historical guided CFG 2, temperature .3,
+  EOS -1/countdown 1, gamma=0 parity, negative/random controls and decoupled
+  EOS. The two Alba prompt files are prompt variants, not independent-speaker
+  evidence. DGX2's first DeepSeek B1 attempt failed before measurement when
+  `check_table_copy` compared CUDA and CPU tensors; Agent B is preparing the
+  device-safe retry.
+- FLEURS' first TSV column is not a trustworthy speaker identity: repeated
+  IDs occur with conflicting gender metadata. It is excluded from
+  same-speaker evidence. Verified DoReCo speakers (`kent02/kent03` and
+  `beja1238_AA/ZH`) are used for current bounded diagnostics.
