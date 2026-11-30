@@ -1,0 +1,596 @@
+{
+  "status": "COMPLETE",
+  "experiment": "generated_quantity_endpoint_audit",
+  "hypothesis": "A quantity token changes the requested local vowel while preserving the surrounding generated phones.",
+  "interpretation_contract": "Generation and paired decoded files are preserved; phonetic realization requires an independent localizer and acoustic evaluator.",
+  "model": {
+    "config_filename": "model.yaml",
+    "model_filename": "model.safetensors",
+    "model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+    "parameters": 336074114
+  },
+  "tokenizer_sha256": "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66f",
+  "voices": [
+    {
+      "label": "alba",
+      "filename": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e"
+    },
+    {
+      "label": "vctk",
+      "filename": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856"
+    }
+  ],
+  "conditions": {
+    "contexts": [
+      "isolated"
+    ],
+    "isolated": true,
+    "seeds": [
+      11,
+      29,
+      47,
+      71,
+      101,
+      131,
+      163,
+      197
+    ],
+    "max_tokens": 40,
+    "frames_after_eos": 3
+  },
+  "runtime": {
+    "python": "3.10.0",
+    "torch": "2.7.1",
+    "pocket_tts": "4.0.1"
+  },
+  "records": [
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 11,
+      "file": "wav/alba_isolated_short_s11.wav",
+      "sha256": "0e2d3e5f7097f15915aaf0173e43a18be68669029f695e38c3e506451c6c5ef1",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 28800,
+        "duration_s": 1.2,
+        "rms": 0.07550976392219491,
+        "peak": 0.376556396484375
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 29,
+      "file": "wav/alba_isolated_short_s29.wav",
+      "sha256": "50246f4b59e1f8833881a12025b57440f916b9d619e77cd8daaa2f7f4fcd293a",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 32640,
+        "duration_s": 1.36,
+        "rms": 0.06026331501283224,
+        "peak": 0.4149169921875
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 47,
+      "file": "wav/alba_isolated_short_s47.wav",
+      "sha256": "e508004163778632c1917b3570a00ed3fa577fbd99d61bb990bbd7c70ab5812f",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 38400,
+        "duration_s": 1.6,
+        "rms": 0.06506773917246685,
+        "peak": 0.4781494140625
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 71,
+      "file": "wav/alba_isolated_short_s71.wav",
+      "sha256": "7d82840523383605f068251ccecdcd4b44c72f2ccdbd686b5ba055813600066d",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 32640,
+        "duration_s": 1.36,
+        "rms": 0.10211177396814304,
+        "peak": 0.4820556640625
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 101,
+      "file": "wav/alba_isolated_short_s101.wav",
+      "sha256": "1351a3ee5d7dee613429a92470aa7efb7a42a75ae2dc271508ab633b0e4035f4",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 34560,
+        "duration_s": 1.44,
+        "rms": 0.08174616343660837,
+        "peak": 0.580535888671875
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 131,
+      "file": "wav/alba_isolated_short_s131.wav",
+      "sha256": "8838100cae1cf5cd15877673cce42e6b44f5e01178219960072b4e38c61520b5",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 36480,
+        "duration_s": 1.52,
+        "rms": 0.07369019484871225,
+        "peak": 0.603912353515625
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 163,
+      "file": "wav/alba_isolated_short_s163.wav",
+      "sha256": "9f81d9e882be9f26a46091a2b68459e988eec328ae1d602116a3569b9527433b",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 34560,
+        "duration_s": 1.44,
+        "rms": 0.05459172968376042,
+        "peak": 0.368988037109375
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 197,
+      "file": "wav/alba_isolated_short_s197.wav",
+      "sha256": "7c73319380b164b75bc40479858d98c8461de951cbbcea3b604f7876d4f4581e",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 28800,
+        "duration_s": 1.2,
+        "rms": 0.0964878202144732,
+        "peak": 0.48797607421875
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 11,
+      "file": "wav/alba_isolated_long_s11.wav",
+      "sha256": "bde69eaefa8d8fcd86c3fab54d24eac33dad6745498bab15502a60e9e30f6ddd",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 72960,
+        "duration_s": 3.04,
+        "rms": 0.04620028917469171,
+        "peak": 0.518402099609375
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 29,
+      "file": "wav/alba_isolated_long_s29.wav",
+      "sha256": "518e4e9db43f1d0c3c2d0e0406931a0826d5bc76d7c99b50cdc4db0410b497e6",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 28800,
+        "duration_s": 1.2,
+        "rms": 0.07160817365494021,
+        "peak": 0.402587890625
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 47,
+      "file": "wav/alba_isolated_long_s47.wav",
+      "sha256": "f6ec0787095326e0ac9587c6f12b99d9a47a09f0187677ef369603f0ece87039",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 38400,
+        "duration_s": 1.6,
+        "rms": 0.07227182176785321,
+        "peak": 0.56329345703125
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 71,
+      "file": "wav/alba_isolated_long_s71.wav",
+      "sha256": "d4c6d3aefc1db1922a313583a4986b13dc00566dfbd5095c884a94299eb9ab00",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 28800,
+        "duration_s": 1.2,
+        "rms": 0.09934145501081533,
+        "peak": 0.46319580078125
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 101,
+      "file": "wav/alba_isolated_long_s101.wav",
+      "sha256": "54a39248159e35e1b6ca0367a23d9fd324b258f54d0b767026b0859f38e085e8",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 32640,
+        "duration_s": 1.36,
+        "rms": 0.0651172870709964,
+        "peak": 0.499176025390625
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 131,
+      "file": "wav/alba_isolated_long_s131.wav",
+      "sha256": "9b76cf338e1ee7b79273496e0c069e7b5e81b92731e35ec8c08a7f01e5ffb414",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 32640,
+        "duration_s": 1.36,
+        "rms": 0.08617760297177966,
+        "peak": 0.533416748046875
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 163,
+      "file": "wav/alba_isolated_long_s163.wav",
+      "sha256": "d8ec2d393c8a43929d4c352b0af068ebf46d3297f5aae6d3cec76be0aeeb1a93",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 32640,
+        "duration_s": 1.36,
+        "rms": 0.055769623530874585,
+        "peak": 0.401214599609375
+      }
+    },
+    {
+      "voice": "alba",
+      "voice_sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 197,
+      "file": "wav/alba_isolated_long_s197.wav",
+      "sha256": "7aa820f588c16349cc263ef3eb9c1400f67874a9c99f07a29803ac9a703fa94a",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 30720,
+        "duration_s": 1.28,
+        "rms": 0.10160743485961501,
+        "peak": 0.421844482421875
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 11,
+      "file": "wav/vctk_isolated_short_s11.wav",
+      "sha256": "6d0a16fd79aee5920cc39b4efcf37cc6570701d8631da6ee3dfccfd8a66e3c26",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 36480,
+        "duration_s": 1.52,
+        "rms": 0.06154875912888339,
+        "peak": 0.4169921875
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 29,
+      "file": "wav/vctk_isolated_short_s29.wav",
+      "sha256": "2f791fd441a6b014b95b25b76a2a078ba70b4afee7f74d22fd76b9bea69a9b62",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 30720,
+        "duration_s": 1.28,
+        "rms": 0.029521780669376146,
+        "peak": 0.215484619140625
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 47,
+      "file": "wav/vctk_isolated_short_s47.wav",
+      "sha256": "6b94cd9f3c34c6355e1bda70ce8d0bc0b968b22f44e220cf763d70ae6b25ac7f",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 21120,
+        "duration_s": 0.88,
+        "rms": 0.00026187654693172416,
+        "peak": 0.0010986328125
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 71,
+      "file": "wav/vctk_isolated_short_s71.wav",
+      "sha256": "176b376a4827f2b95fa4a6350880dd923f23259f371e5ac16d934356847166c0",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 34560,
+        "duration_s": 1.44,
+        "rms": 0.05262265421411467,
+        "peak": 0.304901123046875
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 101,
+      "file": "wav/vctk_isolated_short_s101.wav",
+      "sha256": "7f23f940835159ae519c1417752a252ed8a658275cccd7d525ffa82daf679e46",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 30720,
+        "duration_s": 1.28,
+        "rms": 0.07348181638828363,
+        "peak": 0.38128662109375
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 131,
+      "file": "wav/vctk_isolated_short_s131.wav",
+      "sha256": "1911e06dd361011b7d1fed29eaa034da44195e7687d98a1b928ba0be2c6f886b",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 19200,
+        "duration_s": 0.8,
+        "rms": 0.00025511034464306736,
+        "peak": 0.001007080078125
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 163,
+      "file": "wav/vctk_isolated_short_s163.wav",
+      "sha256": "224195b255452ff425af9f1893841cb5882c63c614083c84e3ed0ef86ff75563",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 30720,
+        "duration_s": 1.28,
+        "rms": 0.05718137169452087,
+        "peak": 0.37310791015625
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "short",
+      "ipa": "a",
+      "seed": 197,
+      "file": "wav/vctk_isolated_short_s197.wav",
+      "sha256": "678241997d3dba02ee54e9977699dcc6263c65cade530063b9e77d3b90499d3b",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 32640,
+        "duration_s": 1.36,
+        "rms": 0.07834905469866796,
+        "peak": 0.433624267578125
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 11,
+      "file": "wav/vctk_isolated_long_s11.wav",
+      "sha256": "7247e128e0cf87acd2b00bd70f7b6b5e3030d9baf5a6b0e8470044ee0af62534",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 49920,
+        "duration_s": 2.08,
+        "rms": 0.05115427002287128,
+        "peak": 0.347503662109375
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 29,
+      "file": "wav/vctk_isolated_long_s29.wav",
+      "sha256": "f51dfbe6358a736264fbe602b64303b480e13344cd3f6be4c92f467bc131c296",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 19200,
+        "duration_s": 0.8,
+        "rms": 0.00033114982580562043,
+        "peak": 0.001220703125
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 47,
+      "file": "wav/vctk_isolated_long_s47.wav",
+      "sha256": "45cad1b02f7f2ec41657a7a0dfdee42e596f9ae1cc8ec4795a64aabcd3bfd1cc",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 21120,
+        "duration_s": 0.88,
+        "rms": 0.0002683106472717816,
+        "peak": 0.001129150390625
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 71,
+      "file": "wav/vctk_isolated_long_s71.wav",
+      "sha256": "793228dd6c103b3b10866cfdfc68145c9618133abf38031089230e56c7cb86d9",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 21120,
+        "duration_s": 0.88,
+        "rms": 0.0004028980823090554,
+        "peak": 0.001617431640625
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 101,
+      "file": "wav/vctk_isolated_long_s101.wav",
+      "sha256": "3cc35f4bda6f648b4c2909a4cb2d7bbe1d72342f2673e75d8e94170334e51fcf",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 28800,
+        "duration_s": 1.2,
+        "rms": 0.060587385229150435,
+        "peak": 0.244903564453125
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 131,
+      "file": "wav/vctk_isolated_long_s131.wav",
+      "sha256": "aa255eb086049f1d844c9127a2661b7baba8b5806141325d8e1e9bbfa08b2b49",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 19200,
+        "duration_s": 0.8,
+        "rms": 0.0002676589991672921,
+        "peak": 0.001068115234375
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 163,
+      "file": "wav/vctk_isolated_long_s163.wav",
+      "sha256": "e16a0a484c93566f3fba7f8d7a3c5476ea5469da2582c178c6130ceee6791097",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 19200,
+        "duration_s": 0.8,
+        "rms": 0.00046958218942101004,
+        "peak": 0.002410888671875
+      }
+    },
+    {
+      "voice": "vctk",
+      "voice_sha256": "0a6de25cf12bf1540beb85979f306a92be81fecc051c547c5395e7e5237a3856",
+      "context": "isolated",
+      "quantity": "long",
+      "ipa": "aː",
+      "seed": 197,
+      "file": "wav/vctk_isolated_long_s197.wav",
+      "sha256": "4eb58cbb8d7240dd59448345e49e46fed712264a0e23a5134dee988901494b2b",
+      "audio": {
+        "sample_rate": 24000,
+        "samples": 24960,
+        "duration_s": 1.04,
+        "rms": 0.05085166103855069,
+        "peak": 0.32965087890625
+      }
+    }
+  ],
+  "files": 32,
+  "elapsed_s": 40.75888633728027
+}

@@ -227,6 +227,15 @@ release-quality phonetic claim is justified.
   quantity margin was a nonlocal diagnostic only. The current endpoint does
   not supply a promotion-level generated-speech measurement, and no phonetic
   realization claim follows.
+- C12 removed contextual localization by generating the quantity token in
+  isolation: 32 files, 16 matched pairs, two public voices and eight seeds.
+  The independent CTC long-minus-short posterior margin was positive in 15/16
+  pairs (median `+0.363`), but CTC forced target occupancy changed by median
+  `0` frames in every pair and whole-output duration changed by median `-80`
+  ms (positive in only 3/16). This is evidence that the evaluator detects a
+  token-level distinction, not evidence of acoustic quantity realization; EOS,
+  extra-phone emissions and the absence of neighboring-content preservation
+  keep it a ceiling diagnostic only.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.

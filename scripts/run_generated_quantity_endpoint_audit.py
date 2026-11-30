@@ -66,6 +66,7 @@ def main() -> None:
     parser.add_argument("--frames-after-eos", type=int, default=3)
     parser.add_argument("--expected-model-sha256")
     parser.add_argument("--manifest-out", type=Path)
+    parser.add_argument("--isolated", action="store_true", help="Generate only the vowel token, without contextual phones.")
     args = parser.parse_args()
 
     # Keep the snapshot directory around the config symlink.  ``Path.resolve``
@@ -108,11 +109,12 @@ def main() -> None:
     for voice in voices:
         state = model.get_state_for_audio_prompt(str(voice["path"]), truncate=True)
         voice_hash = sha256(voice["path"])
-        for context in args.contexts:
+        contexts = ["isolated"] if args.isolated else args.contexts
+        for context in contexts:
             for quantity, middle in QUANTITIES.items():
                 for seed in args.seeds:
                     torch.manual_seed(seed)
-                    text = f"{context} {middle} {context}"
+                    text = middle if args.isolated else f"{context} {middle} {context}"
                     wave = model.generate_audio(
                         state,
                         text,
@@ -150,7 +152,7 @@ def main() -> None:
         },
         "tokenizer_sha256": sha256(config.parent / "tokenizer.json") if (config.parent / "tokenizer.json").is_file() else None,
         "voices": [{"label": v["label"], "filename": v["path"].name, "sha256": sha256(v["path"])} for v in voices],
-        "conditions": {"contexts": args.contexts, "seeds": args.seeds, "max_tokens": args.max_tokens, "frames_after_eos": args.frames_after_eos},
+        "conditions": {"contexts": contexts, "isolated": args.isolated, "seeds": args.seeds, "max_tokens": args.max_tokens, "frames_after_eos": args.frames_after_eos},
         "runtime": {"python": platform.python_version(), "torch": torch.__version__, "pocket_tts": importlib.metadata.version("pocket-tts") if importlib.util.find_spec("pocket_tts") else None},
         "records": records,
         "files": len(records),
