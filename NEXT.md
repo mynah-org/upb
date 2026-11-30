@@ -158,9 +158,11 @@ the historical guided and generic paths and evaluate free-running realization,
 neighbor preservation, held-out voices/contexts and serving overhead.
 
 Current execution supersedes those queue labels: B30 is the corrected true
-canonical-segment training run, and B31 is its free-running evaluation. A25's
-serialization-only failure is preserved and A26 is the active retry. The next
-implementation gate is B31 plus independent preservation/recognition checks;
+canonical-segment training run, and B31 completed its free-running evaluation.
+A25's serialization-only failure is preserved and A26 recovered the manifest.
+B31's large global duration expansion is a stability/preservation failure, not
+phonetic evidence. The next implementation gate is the independent B32/A27
+recognition checks plus preservation analysis;
 teacher-forced loss or duration changes cannot promote the interface. If B31
 is usable, the next training run must use the new contract tests and
 independent prompt-row selection, then compare mixed segmentation, selective

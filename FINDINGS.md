@@ -590,3 +590,10 @@ and contract tests. Its factorized dev loss improvement is a valid optimization
 diagnostic, but no phonetic or deployment claim follows until B31 and held-out
 acoustic/preservation checks. B28 and A25 are preserved as implementation
 failures; B30 and A26 are their corrected continuations.
+
+B31 is the first free-running evidence from the true segment interface: all
+72 records were generated, but atomic and factorized adapters expanded output
+duration substantially (median 21.44 s and 18.88 s versus 3.52 s baseline).
+This fails the current stability/preservation gate and makes the teacher-forced
+B30 loss improvement non-promotable. B32 and A27 are being run only as
+independent transcript diagnostics; CTC occupancy is not a duration measure.

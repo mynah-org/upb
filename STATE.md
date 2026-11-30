@@ -311,6 +311,8 @@ GPU-hour envelope remains active through the persistent queues.
   modifiers, tone identity and boundary feature isolation. B30 itself
   predates the independent-prompt correction; subsequent training must use it.
 - A25 generated its relabeling audio but failed only at JSON serialization;
-  A26 is the dependency-aware retry with the serialization fix. DGX1 is
-  running A26 while DGX2 runs B31 free-running evaluation of B30. Both jobs
-  were checked through the persistent workers before continuation.
+  A26 recovered the manifest with 24 records. B31 produced 72 guided
+  free-running records, but atomic/factorized adapters caused severe global
+  duration expansion (medians 21.44/18.88 s versus 3.52 s baseline), so no
+  phonetic promotion is assigned. A27 and B32 are independent direct-CTC
+  diagnostics, not duration or phonetic ground truth.
