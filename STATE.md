@@ -392,3 +392,22 @@ GPU-hour envelope remains active through the persistent queues.
   IDs occur with conflicting gender metadata. It is excluded from
   same-speaker evidence. Verified DoReCo speakers (`kent02/kent03` and
   `beja1238_AA/ZH`) are used for current bounded diagnostics.
+
+### Resume audit from handoff commit `50fe4c9`
+
+- The nested canonical repository is at `50fe4c9` with the handoff worktree
+  preserved. Remote persistent workers remain on execution commit `91fa20f`;
+  no worker was restarted and no queue was manually edited.
+- DGX1 replay completed as a `replay_only` control: 400 replay rows,
+  `results.json` SHA-256 `49fd2788c7d2418c8fdffadc367a414aeab4735f5e5e9c965ac6326d8487d6fc`,
+  delta SHA-256 `de20a21cac2b9ea94acfde3c9ba81dead823b5fa611eb16a55308dcb3a99dbf7`.
+  The dependent `local_contrast` run is active; its latest audited progress
+  was step 325/1500, which is not a scientific result.
+- DGX2 compact P1 training completed with original-ID parity `0.0`, embedding
+  gradient `0.0015349313616752625`, results SHA-256
+  `bbda0ec9d5ddba97ad8eeaa6f19d2f14b6f8d3ebbe8759420259f936b49d1e44` and
+  checkpoint SHA-256 `436b07a9f6bcb8336cab62162dd8d384e6c17d5ce81912f50c0eda70c2215a7c`.
+  Its queued matched serving-decoder retention evaluation is active.
+- The next state transition is terminal-artifact inspection and classification
+  for those two active evaluations. Keep the P4 evaluation queued behind its
+  contrast artifact; do not infer scientific readiness from a `PENDING` label.

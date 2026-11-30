@@ -200,3 +200,14 @@ being integrated incrementally; their CPU tests and package contracts do not
 constitute phonetic evidence. C01's first Neon run exposed a late
 serialization defect and C02's first B1 run exposed a CUDA/CPU check defect;
 both are preserved and require package-local fixes before retry.
+
+## Resume audit after handoff commit `50fe4c9`
+
+The persistent queues advanced independently: DGX1 completed the P4 replay
+control and is training local contrast; DGX2 completed P1 compact training and
+is running the queued matched free-running retention matrix. Preserve both
+processes. When each becomes terminal, inspect `provenance.json`, `process.log`,
+result/checkpoint hashes and all failure denominators, then append one concise
+ledger record and classify implementation, infrastructure, measurement and
+scientific outcomes separately. Do not add a new GPU arm until those terminal
+artifacts are classified.
