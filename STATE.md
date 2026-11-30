@@ -123,6 +123,11 @@ GPU-hour envelope remains active through the persistent queues.
   neighboring character, so no phone-level alignment claim is allowed.
 - Both are complete execution baselines. Acoustic realization, surrounding
   preservation, transcript independence and held-out validation remain open.
+- A18's free greedy CTC audit on A16 gives target-symbol presence `20%` guided
+  versus `27.5%` unguided over 40 paired cases, with guided minus unguided
+  duration median `-1.2 s`. This is a regime/EOS diagnostic only: the CTC is
+  not forced to the requested transcript and is not a universal phonetic
+  evaluator. The next matrix must separate CFG from EOS policy.
 
 ## Historical immediate next actions
 

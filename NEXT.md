@@ -9,10 +9,12 @@ B18 have complete result files, while their generic worker status is
 failed retries are preserved with their exact causes. No direct process was
 launched and no worker was restarted.
 
-Next: consume A16/B18 with independent acoustic/free-recognition/listening
-audits, then add negative-CFG and Best-of-N controls through the same queues.
-Do not treat queue completion, attention sharpness or generated audio changes
-as a phonetic success.
+Next: separate CFG from EOS policy in the corrected guided sampler, using A16's
+paired seeds/voices and the same carrier/OOD cases. A18 shows a large regime
+duration difference (`-1.2 s` guided minus unguided median) and lower free CTC
+target presence, so negative-CFG and Best-of-N must wait until this confound is
+quantified. Do not treat queue completion, attention sharpness or generated
+audio changes as a phonetic success.
 
 ## Reconciled scientific sequence
 
