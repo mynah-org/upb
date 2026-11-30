@@ -118,6 +118,7 @@ The portable replay root is `${UPB_RESEARCH_ROOT}`.
 | C02 | `INCONCLUSIVE`: local counterfactuals execute, but non-target-phone control is unavailable without full phone spans | `counterfactual_acoustic_pairs.py --rows-per-speaker 30` | `artifacts/campaign_20261130/quantity_counterfactual_pairs.json` |
 | C03 | `EXPLORATORY_INCONCLUSIVE`: within-utterance ratios modestly improve speaker-disjoint calibration; grouped uncertainty remains wide; no generated-speech claim | `relative_acoustic_evaluator.py`, commit `d645c29` | `artifacts/campaign_20261130/relative_quantity_evaluator.json` |
 | C04 | `INCONCLUSIVE`: recovered full spans make the non-target control executable, but local and global waveform responses remain inseparable | `augment_beja_fullphones.py`; `counterfactual_acoustic_pairs.py --rows-per-speaker 30` | `artifacts/campaign_20261130/quantity_counterfactual_pairs_fullphones.json` |
+| C05 | `CALIBRATION_POSITIVE_CONTROL`: duration-neutral target edits separate from 99 matched non-target edits, with exact total-duration preservation; synthetic only | `balanced_counterfactual_acoustic_pairs.py --rows-per-speaker 30` | `artifacts/campaign_20261130/quantity_counterfactual_pairs_balanced.json` |
 
 Example commands:
 

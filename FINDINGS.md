@@ -169,15 +169,23 @@ release-quality phonetic claim is justified.
   The measurement is sensitive to a waveform time-warp but does not establish
   target-span locality, so it remains a calibration control rather than a
   promotion gate.
+- C05 held total waveform duration fixed while stretching the target or a
+  later non-target phone. All 104 target edits had zero duration error; 99 had
+  a matched non-target control. Target-centered active duration changed by a
+  median `+10` ms versus `0` for the non-target control, periodicity by
+  `-0.186` versus `0`, and spectral centroid by `-205.6` versus `0` Hz. This
+  is the strongest locality positive control so far, but it is still a
+  synthetic resampling diagnostic and cannot validate naturalness, a learned
+  capability, or generated-speech localization.
 
 Artifacts are under `artifacts/campaign_20261130/`; C03 uses the committed
 implementation `d645c29` in `scripts/relative_acoustic_evaluator.py`.
 
 These runs eliminate “use the current fixed-window evaluator as a promotion
 gate” and “nearby-window deltas automatically remove speaker variation.” The
-ratio result keeps speaker-normalized acoustic contrasts viable, but a
-generated-speech localizer and a control that separates local from global
-time-warp effects are still required.
+ratio result keeps speaker-normalized acoustic contrasts viable, and C05
+provides a duration-neutral synthetic locality control. A generated-speech
+localizer and natural/codec calibration are still required.
 
 ## What is established versus open
 

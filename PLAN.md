@@ -150,6 +150,9 @@ phonetic claims require independent acoustic or blind/native evidence.
    a real non-target-phone control and explicit failure denominator. C04 recovered
    7,980 spans with 104/104 non-target pairs, but local/global responses remained
    inseparable; this does not promote the evaluator.
+- [x] Add a duration-neutral synthetic locality positive control. C05 separates
+   target from non-target edits with exact total-duration preservation; natural
+   and generated-speech calibration remain open.
 - [ ] Establish a robust generated-speech evaluator for at least one capability,
    preferably using speaker-disjoint real/codec calibration plus independent
    local acoustic measures. Keep the XLSR/Allosaurus limitations explicit.
