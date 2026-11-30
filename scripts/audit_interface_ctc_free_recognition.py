@@ -38,6 +38,7 @@ def main() -> None:
     ap.add_argument("--wav-root", type=Path, required=True)
     ap.add_argument("--ctc-model-dir", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--experiment-id", default="B27-interface-ctc-free-recognition")
     args = ap.parse_args()
     extractor = Wav2Vec2FeatureExtractor.from_pretrained(args.ctc_model_dir)
     vocab = json.loads((args.ctc_model_dir / "vocab.json").read_text())
@@ -73,7 +74,7 @@ def main() -> None:
                       "factorized_target_present": group["factorized"]["target_present"],
                       "atomic_minus_baseline_duration_s": group["atomic"]["duration_s"] - b["duration_s"],
                       "factorized_minus_baseline_duration_s": group["factorized"]["duration_s"] - b["duration_s"]})
-    result = {"status": "DIAGNOSTIC_FREE_RECOGNITION", "experiment": "B27-interface-ctc-free-recognition",
+    result = {"status": "DIAGNOSTIC_FREE_RECOGNITION", "experiment": args.experiment_id,
               "manifest": str(args.manifest), "ctc_model": args.ctc_model_dir.name, "rows": rows, "pairs": pairs,
               "interpretation": "Direct CTC vocabulary readout only. It is not a calibrated local phonetic evaluator and cannot promote the interface without acoustic preservation and listening evidence."}
     args.out.parent.mkdir(parents=True, exist_ok=True)

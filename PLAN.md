@@ -403,7 +403,8 @@ held-out and cross-language tests remain mandatory.
 The implementation correction is now explicit: B24/B26 used existing tokenizer
 spans and remain smoke diagnostics. B30 is the first actual simultaneous
 canonical-segment interface. Its contract fixes ASCII/IPA `g`, NFC, tone
-identity and boundary leakage, serializes the learned vocabularies, and uses a
-different prompt row whenever the corpus permits. B28's pre-update ID failure
+identity and boundary leakage, and serializes the learned vocabularies. The
+independent prompt-row correction is required for subsequent training; B30
+predates that correction. B28's pre-update ID failure
 and A25's post-generation serialization failure remain infrastructure records,
 not scientific negatives.

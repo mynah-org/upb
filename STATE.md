@@ -308,7 +308,8 @@ GPU-hour envelope remains active through the persistent queues.
 - The prior B24/B26 residual adapter is retained as a tokenizer-span smoke
   test, not evidence for segment-interface learning. The shared interface
   contract now tests ASCII `g`/IPA `ɡ`, NFC normalization, simultaneous
-  modifiers, tone identity and boundary feature isolation.
+  modifiers, tone identity and boundary feature isolation. B30 itself
+  predates the independent-prompt correction; subsequent training must use it.
 - A25 generated its relabeling audio but failed only at JSON serialization;
   A26 is the dependency-aware retry with the serialization fix. DGX1 is
   running A26 while DGX2 runs B31 free-running evaluation of B30. Both jobs
