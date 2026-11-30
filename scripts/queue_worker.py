@@ -167,6 +167,7 @@ def main():
     ap.add_argument("--coord", type=Path, required=True)
     ap.add_argument("--worker", required=True)
     ap.add_argument("--commit", required=True)
+    ap.add_argument("--python", default=sys.executable)
     ap.add_argument("--poll-s", type=float, default=10)
     ap.add_argument("--max-runtime-s", type=float, default=43200)
     args = ap.parse_args()
