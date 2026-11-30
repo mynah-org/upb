@@ -81,12 +81,24 @@ def summarize(events: list[dict], layers: int, text_len: int, target_start: int,
     if prefix_len < 0:
         raise RuntimeError(f"invalid prefix length: {first['key_len']=} {text_len=}")
     frames = usable // layers
-    values = np.asarray([event["weights"] for event in events], dtype="float64")
-    values = values.reshape(frames, layers, first["heads"], -1)
-    target = values[:, :, :, prefix_len + target_start : prefix_len + target_end].sum(axis=-1)
-    text = values[:, :, :, prefix_len : prefix_len + text_len].sum(axis=-1)
-    left = values[:, :, :, prefix_len : prefix_len + target_start].sum(axis=-1)
-    right = values[:, :, :, prefix_len + target_end : prefix_len + text_len].sum(axis=-1)
+    # Right-aligned prefixes and generated-history growth make key_len vary by
+    # frame.  Project each event to fixed text spans before stacking; padding
+    # the raw attention matrices would silently mix history with text.
+    target_rows, text_rows, left_rows, right_rows = [], [], [], []
+    for event in events:
+        weights = np.asarray(event["weights"], dtype="float64")
+        event_prefix = int(event["key_len"] - 1 - text_len)
+        if event_prefix < 0 or event_prefix + text_len > weights.shape[-1]:
+            raise RuntimeError(f"invalid event prefix: {event['key_len']=} {text_len=} {weights.shape=}")
+        text_slice = weights[:, event_prefix : event_prefix + text_len]
+        target_rows.append(text_slice[:, target_start:target_end].sum(axis=-1))
+        text_rows.append(text_slice.sum(axis=-1))
+        left_rows.append(text_slice[:, :target_start].sum(axis=-1))
+        right_rows.append(text_slice[:, target_end:].sum(axis=-1))
+    target = np.stack(target_rows).reshape(frames, layers, first["heads"])
+    text = np.stack(text_rows).reshape(frames, layers, first["heads"])
+    left = np.stack(left_rows).reshape(frames, layers, first["heads"])
+    right = np.stack(right_rows).reshape(frames, layers, first["heads"])
     rows: list[dict] = []
     for layer in range(layers):
         for head in range(first["heads"]):
