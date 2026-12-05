@@ -2,6 +2,18 @@
 
 ## New active experiment — 2026-12-05 evening
 
+Current execution correction: the A20H hybrid arm completed successfully
+(`A20H-v1-train-hybrid`, result SHA
+`007fdf630bd8fcea5510c1175657d848821266f446f7e80c277917f1bc66d5e5`). The
+matched permuted-placement control is now running on DGX1 GPU 0 and its
+acoustic evaluation remains chained behind it. DGX2 has started the new,
+inference-only `P3A-GPU-R1` experiment on GPU 0 after B-LAYER R2 completed.
+P3A is the preregistered Fable teacher-forced counterfactual access test; it
+does not retrain or change weights and its result is exploratory, not a
+free-running acoustic claim. Its preregistration is
+`experiments/PREREG_P3A_GPU_R1.md` (SHA-256
+`59c6943384cdf6b92fceadf537e4817b8600e8f074c34934a546cebf0fe7c4bf`).
+
 The queue-authorized A20H-v1 branch is now running on DGX1. This is a new,
 non-A10F/non-VI-B experiment selected from the Neon/Fable/Sol/DeepSeek
 roadmap: a matched hybrid segment-plus-gated-modifier lane versus a
@@ -24,10 +36,8 @@ show useful but not promotion-qualified changes, while Yoruba duration/EOS
 requires targeted follow-up. This does not alter the historical 2K verdict.
 
 DGX2 then started `W2-BLAYER-INTERF-R2-live-20261205` from the existing
-approved queue entry. DGX1 exposes only GPU 0 and is currently idle because
-its remaining queue candidates are either already complete, budget-held or
-scientifically held. No historical artifacts or source identities were
-changed.
+approved queue entry. DGX1 exposes only GPU 0; no historical artifacts or
+source identities were changed.
 
 The B-LAYER R2 interference run completed with `SELECTED` and produced
 loadable LS/NMS/Sparse candidates. It is not an acoustic result. The existing

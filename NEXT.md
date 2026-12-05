@@ -2,14 +2,17 @@
 
 ## Active new work — 2026-12-05 evening
 
-- DGX1 is no longer idle: `A20H-v1-train-hybrid` is running from the
-  preregistered hybrid segment+modifier package. Its matched permuted control
-  and acoustic readout are chained in the same queue, with exact source and
-  teacher hashes recorded in the queue entries. This tests an alternative
-  compositional implementation; it does not promote the A20G loss signal to
-  an acoustic claim.
-- DGX2 continues `W2-BLAYER-EVAL-R2-live-20261205`; the selected layers are
-  not interpreted until the dev/stress/DEVX, tie and PER contract completes.
+- DGX1 `A20H-v1-train-hybrid` completed with queue PASS and result SHA
+  `007fdf630bd8fcea5510c1175657d848821266f446f7e80c277917f1bc66d5e5`.
+  The matched permuted-placement control is running on GPU 0; the acoustic
+  readout remains chained behind it. This tests an alternative compositional
+  implementation and does not promote the A20G loss signal to an acoustic
+  claim.
+- DGX2 B-LAYER R2 is complete (`PASS`, 36/36 tie; scientific readout
+  partial/inconclusive as recorded below). The GPU is now running the new
+  preregistered `P3A-GPU-R1` teacher-forced counterfactual access experiment
+  from the existing Fable package. It changes no weights and is not a
+  free-running acoustic claim.
 - B-LAYER R2 evaluation has completed the technical contract (`PASS`, 36/36
   tie), but the XLS-R readout is only `PARTIAL` and emits no paired deltas;
   exploratory valid-cell PER is worse than base for all three candidates.
