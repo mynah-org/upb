@@ -20,6 +20,11 @@ with identical capability JSON SHA-256
 The five reviewed UPB coordinator scripts have identical hashes on both DGXs
 and match the local canonical copies; UPB source identity remains
 `daf8d3e4824ea0ce048f8ecd58d079df26aa6f53`.
+The release mirror is now also aligned to the public inference source at the
+next safe boundary: `upb_tts.py` `3359ec55…`, `encoder.py` `925ce3e1…`,
+`phonetics.py` `de73c8d7…`, `serving_bridge.py` `2dd0c588…` and legacy
+`g2p_espeak.py` `d5703cc6…` match on both DGXs. The update was doc-only and did
+not touch any active training process or checkpoint.
 
 The bounded HF model-card review is published without changing weights,
 manifests or immutable revisions: UPB README commit
