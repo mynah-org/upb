@@ -1,0 +1,27 @@
+{
+  "id": "UPB-NATIVE-C-OVERNIGHT-R1",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/upb_native/run_full.sh {run_dir} C 8000",
+  "depends": [],
+  "allow_dependency_status": ["PASS", "COMPLETE", "INCONCLUSIVE", "FAILED"],
+  "pass_statuses": ["COMPLETE"],
+  "fail_statuses": ["INCONCLUSIVE", "FAILED", "PREFLIGHT_FAILED"],
+  "timeout_s": 36000,
+  "preflight_timeout_s": 300,
+  "preflight": "set -e; test -f /home/gabriele/fable-upb-staging/regression/upb_native/train_upb_native.py; test -f /home/gabriele/fable-upb-staging/data/mls23clean/train.jsonl; test -f /home/gabriele/fable-upb-staging/data/mls23clean/dev.jsonl; test -f /home/gabriele/fable-upb-staging/data/mls23clean/test.jsonl; test \"$(sha256sum /home/gabriele/fable-upb-staging/data/mls23clean/train.jsonl | cut -d' ' -f1)\" = 3e202b72d9aa2baeafc2259fd22bc0f26960e43194c68734e97d3fd7a6cd595d; test \"$(sha256sum /home/gabriele/fable-upb-staging/regression/upb_native/english24l/model.safetensors | cut -d' ' -f1)\" = 778b53dbb241068107362d9fc73e53751f5f1176ac4b690a7f96b4ad7d8b9f9a; test \"$(sha256sum /home/gabriele/fable-upb-staging/regression/upb_native/train_upb_native.py | cut -d' ' -f1)\" = d3aa08a98c02f8db9e2f45d23031803f83d48a29169f969fbbf3c375cd262e7e",
+  "result_file": "{run_dir}/train/results.json",
+  "package": "fable-upb-staging/regression/upb_native",
+  "hypothesis": "UPB-native contextual compositional encoder from English 24L, jointly trained with the single acoustic backbone on a capability-driven canonical-IPA donor panel; primary endpoint is acquisition trajectory and held-out host composition, not language count.",
+  "prereg": "research/upb/reviews/20261205_sol_g2p_foundation/REPORT.md",
+  "prereg_sha256": "3c4aeffca029ede84f069c57c352f543df1f40006323874044278158a795020e",
+  "source": {
+    "trainer_commit": "807c41b",
+    "trainer_sha256": "d3aa08a98c02f8db9e2f45d23031803f83d48a29169f969fbbf3c375cd262e7e",
+    "parent_model_sha256": "778b53dbb241068107362d9fc73e53751f5f1176ac4b690a7f96b4ad7d8b9f9a",
+    "parent_revision": "kyutai/pocket-tts@db04f0e653473e5c7333c69686ac92b7460b0c1d",
+    "tokenizer_sha256": "f498428e1eafee50492f7be13dc9bfafcfc12e508cd0eb1b01c92ecd5d8c6687",
+    "train_manifest_sha256": "3e202b72d9aa2baeafc2259fd22bc0f26960e43194c68734e97d3fd7a6cd595d",
+    "dev_manifest_sha256": "5c1523ee478c9721af1ee6ad229bb93415efece39d25484de32db7715efab38d",
+    "test_manifest_sha256": "1f8c55637775cc3512b8c93c87c3a3d578e8d5e3f9214b78e715debabc3114d5",
+    "feature_version": 2
+  }
+}
