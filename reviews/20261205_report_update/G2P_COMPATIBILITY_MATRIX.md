@@ -164,9 +164,10 @@ rows because stress is newly emitted, so it remains a changed serving contract.
 
 The current Amharic postprocessor changes `79/13,605` train rows (`79` words),
 consisting of `26` reviewed lexical overrides and `53` retained standalone
-sixth-order outputs. On the existing 99-row matched validation panel it changes
-22 rows / 26 words. These are label audits, not acoustic validation; the prior
-model readout remains attributable only to the 3cab5b8 table revision.
+sixth-order outputs. The existing 99-row matched validation panel is unchanged
+under the corrected rewrite order. These are label audits, not acoustic
+validation; the prior model readout remains attributable only to the 3cab5b8
+table revision.
 
 The stress/onset and Amharic rewrite-order corrections pass the targeted G2P
 suite (`826 passed`). The code change is preserved in the G2P worktree as an

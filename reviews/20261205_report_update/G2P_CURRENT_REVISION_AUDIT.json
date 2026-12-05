@@ -25,7 +25,7 @@
   },
   "matched_valid_panel": {
     "sw": {"rows": 198, "default_exact_rows": 198, "default_changed_rows": 0, "stress_changed_rows": 198},
-    "am": {"rows": 99, "default_exact_rows": 77, "default_changed_rows": 22, "changed_words": 26}
+    "am": {"rows": 99, "default_exact_rows": 99, "default_changed_rows": 0, "changed_words": 0}
   },
   "matched_train_manifest_audit": {
     "sw": {
@@ -47,7 +47,7 @@
   },
   "interpretation": {
     "sw": "Stress-free training labels and measured v2 segmental labels are unchanged. Opt-in stress output is a changed serving behavior and remains NOT YET RELEASE-VALIDATED acoustically.",
-    "am": "The current postprocessor changes a small but nonzero corpus subset. The prior matched adaptation cannot validate this revision; independent acoustic/linguistic validation remains open.",
+    "am": "The current postprocessor changes a small but nonzero training-corpus subset, while the existing 99-row validation panel is unchanged. The prior matched adaptation still cannot validate the new postprocessor; independent acoustic/linguistic validation remains open.",
     "other_packs": "No current-rule changes were applied to the other packs; their existing measured evidence is retained."
   }
 }
