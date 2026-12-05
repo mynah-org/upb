@@ -1656,5 +1656,17 @@
     "hypothesis": "Recover the pre-registered atomic-vs-factorized interface training after the documented /root/upb-remote manifest-path failure; no scientific verdict is assigned to the failed B22 run.",
     "package": "scripts/train_interface_atomic_factorized.py",
     "scientific_gate": "Use the same speaker-disjoint 16/8 microcorpus, positive EOS supervision, matched arms and unchanged Mixed23 parent; compare only after artifact-complete training and the existing free-running readout."
+  },
+  {
+    "id": "B24R-interface-free-running-path-retry",
+    "status": "PENDING",
+    "command": "{python} {coord}/scripts/eval_interface_free_running.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/tyger-lab/pocket-delta/src/pocket-tts --phoneme-root {root} --data-dir {root}/datasets/microcorpus --training-result {runtime}/runs/B23-interface-atomic-factorized-training-path-retry-20261205T154850Z/results.json --voice alba {root}/voices/alba-mackenna/casual.wav --voice announcer {root}/voices/alba-mackenna/announcer.wav --out {run_dir}/results.json",
+    "depends": ["B23-interface-atomic-factorized-training-path-retry"],
+    "allow_dependency_status": ["INCONCLUSIVE", "PASS"],
+    "timeout_s": 14400,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Evaluate the recovered atomic and factorized adapters in paired free-running held-out decoding with the existing independent voices; preserve the teacher-forced artifact as implementation evidence only.",
+    "package": "scripts/eval_interface_free_running.py",
+    "scientific_gate": "Report generation completeness, duration/EOS and preservation diagnostics separately; no phonetic promotion without the existing independent recognition/acoustic checks."
   }
 ]
