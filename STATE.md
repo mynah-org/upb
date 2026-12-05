@@ -5,8 +5,8 @@
 Current execution correction: the A20H hybrid arm completed successfully
 (`A20H-v1-train-hybrid`, result SHA
 `007fdf630bd8fcea5510c1175657d848821266f446f7e80c277917f1bc66d5e5`). The
-matched permuted-placement control is now running on DGX1 GPU 0 and its
-acoustic evaluation remains chained behind it. DGX2 has started the new,
+matched permuted-placement control also completed successfully on DGX1 GPU 0;
+its corrected acoustic evaluation is queued. DGX2 has started the new,
 inference-only `P3A-GPU-R1` experiment on GPU 0 after B-LAYER R2 completed.
 P3A is the preregistered Fable teacher-forced counterfactual access test; it
 does not retrain or change weights and its result is exploratory, not a
@@ -21,6 +21,14 @@ strongest access signals. Spanish, Italian and Dutch rhotic cells were weak or
 mixed, so they remain unresolved; gemination and vowel cells are exploratory.
 The result is teacher-forced access/localization only. The chained P3B
 free-running guidance diagnostic is now running on DGX2.
+
+The first A20H evaluation attempt (`A20H-v1-eval-20261205T202157Z`) is
+preserved as a technical `BLOCKED`/queue `FAIL`: the queue passed literal
+`RUN:A20H-v1-train-hybrid` strings to `a20h_eval.sh`, whose contract expects
+concrete run directories. No GPU generation or scientific readout occurred in
+that attempt. Both 800-step training checkpoints are valid and hashed; the
+corrected no-retraining readout `A20H-v1-eval-repair` is queued with those
+absolute run directories.
 
 STIT evaluator correction: the licensed, pinned speaker evaluator used on both
 DGXs is RawNet3 VoxCeleb12,

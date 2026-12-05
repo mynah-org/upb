@@ -4,10 +4,13 @@
 
 - DGX1 `A20H-v1-train-hybrid` completed with queue PASS and result SHA
   `007fdf630bd8fcea5510c1175657d848821266f446f7e80c277917f1bc66d5e5`.
-  The matched permuted-placement control is running on GPU 0; the acoustic
-  readout remains chained behind it. This tests an alternative compositional
-  implementation and does not promote the A20G loss signal to an acoustic
-  claim.
+  The matched permuted-placement control also completed with queue PASS and
+  result SHA `51a2fa5a403bfa81b78ab6b728bf8f8b25ee700914729fd4030d71d88a56845b`.
+  The first evaluation attempt was a preserved wrapper-contract failure
+  because literal `RUN:` references were not resolved. A no-retraining repair
+  with concrete checkpoint directories is queued as `A20H-v1-eval-repair`.
+  This tests an alternative compositional implementation and does not promote
+  the A20G loss signal to an acoustic claim.
 - DGX2 B-LAYER R2 is complete (`PASS`, 36/36 tie; scientific readout
   partial/inconclusive as recorded below). The GPU is now running the new
   preregistered `P3A-GPU-R1` teacher-forced counterfactual access experiment
