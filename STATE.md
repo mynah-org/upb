@@ -16,11 +16,16 @@
 - Current Tamil real-speech calibration is cell-specific: ɖ|d, ɻ|r, and ʈ|t validate only in their reported pooled/medial
   cells; ɭ|l validates only final; ɳ|n is rejected in pooled, medial and final. Synthetic readouts must use only these
   validated cells. All five report/registry pairs are now complete; no duplicate validator was launched.
-- Local v2 G2P changes add opt-in Swahili stress and conservative Amharic sixth-order handling. The implementation is
-  committed as `mynah-s2s` worktree commit `ab7f155`; the v2 suite is 826 passed. The overnight model result remains
-  tied to the older `3cab5b8` tables. STIT phoneme compatibility on the actual NEW manifest is a WARNING (148 non-NFC
-  rows and two Hausa `j̰` byte-fallback occurrences), not a clean PASS. No public artifacts or model weights were
-  modified.
+- Local v2 G2P changes add opt-in Swahili stress and conservative Amharic sixth-order handling. The committed baseline
+  is worktree commit `ab7f155`; a bounded follow-up places stress before the syllable onset and runs the Amharic
+  sixth-order policy before `b→β`. The follow-up passes 826 targeted tests and is preserved as patch SHA256
+  `77d7707d...` because the shared worktree Git metadata is not writable. Its audit finds SW stress-free labels
+  unchanged over 49,492 train rows and AM changes in 79/13,605 train rows; the existing 99-row validation panel is
+  unchanged. The overnight model result remains tied to the older `3cab5b8` tables. STIT phoneme compatibility on
+  the actual NEW manifest is a WARNING (148 non-NFC rows and two Hausa `j̰` byte-fallback occurrences), not a clean
+  PASS. No public artifacts or model weights were modified.
+- The actual overnight G2P execution is now attributed to the composite `code-phon-060` runtime plus the explicit
+  `code-g2p-3cab5b8` v2 table snapshot; both DGX source captures are persistent under the dated consolidation review.
 - Repository consolidation found different partial STIT trees on DGX1 and DGX2 and an unverified coordinator label
   `91fa20f`; immutable source archives and the active queue implementation are preserved under the dated
   consolidation review. Reviewed STIT `986d853` is now staged and source-identity checks pass on both workers;
