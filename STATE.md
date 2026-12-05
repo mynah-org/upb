@@ -1,5 +1,90 @@
 # UPB research handoff state
 
+## Live verified state — 2026-12-05 (Codex consolidation)
+
+- Both DGX queue workers are alive and were inspected over SSH. DGX1 has completed recovered B10P generation and its
+  detached CPU scoring/readout; DGX2 is idle only because its admitted queue has no runnable work, with
+  the bounded idle acknowledgement and watchdog active. No local shared-file or queue-writing Claude process was found.
+- A20P is complete after salvage readout: 3,488 merged records, `PASS` / `SUPPORTED`, with verified ceiling artifacts and
+  3/3 identity parity. Do not restart it.
+- B10P's original relative-prompt-path failure is preserved as `INCONCLUSIVE`; the corrected recovery passed destination
+  preflight and an 8/8 CPU smoke with bitwise parity, then completed 2,040/2,040 GPU clips and full CPU readout. The
+  preregistered readout is `FAIL`: selected `b11+raw/j2/f6` has confirm early-failure delta 0.0 [0.0, 0.0] over 42
+  items and no material-loss signal. Do not treat this as a technical failure.
+- G2P factorial and Amharic enrichment artifacts on DGX2 are complete and collected. The factorial interpretation remains
+  diagnostic (new-trained sw/am harm, serving-new-label E4 approximately zero); AMX pooled E5 remains `INCONCLUSIVE`.
+- Current Tamil real-speech calibration is cell-specific: ɖ|d, ɻ|r, and ʈ|t validate only in their reported pooled/medial
+  cells; ɭ|l validates only final; ɳ|n is rejected in pooled, medial and final. Synthetic readouts must use only these
+  validated cells. All five report/registry pairs are now complete; no duplicate validator was launched.
+- Local v2 G2P changes add opt-in Swahili stress and conservative Amharic sixth-order handling. The implementation is
+  committed as `mynah-s2s` worktree commit `ab7f155`; the v2 suite is 826 passed. The overnight model result remains
+  tied to the older `3cab5b8` tables. STIT phoneme compatibility on the actual NEW manifest is a WARNING (148 non-NFC
+  rows and two Hausa `j̰` byte-fallback occurrences), not a clean PASS. No public artifacts or model weights were
+  modified.
+- Repository consolidation found different partial STIT trees on DGX1 and DGX2 and an unverified coordinator label
+  `91fa20f`; immutable source archives and the active queue implementation are preserved under the dated
+  consolidation review. Reviewed STIT `986d853` is now staged and source-identity checks pass on both workers;
+  the worker enforces the manifest before a future main command. Historical queue entries remain HELD and keep
+  their original incomplete provenance.
+
+## State at 2026-12-04 midday (dated block; supersedes the morning block where they differ)
+
+Authoritative summary: `CURRENT_STATUS.md`; review evidence `reviews/20261204/`. Changes vs the morning block:
+- "corrected replay (root cause SUPPORTED)" → one cause; corrected replay-only still FAILS completeness (Tamil 1500,
+  Kabyle 4000) and content (Kabyle 4000).
+- H1 reuse: q|k host d .10, zˤ|z .21 (vs .72 / .87 in Kabyle); binding carried by voice, not tag; located in the adapted
+  backbone. H1KV floor-controlled voice effect INCONCLUSIVE (+.184 [−.026, .385]).
+- Every PASS listed above is a gate result with 5c NOT_MEASURED.
+- Worker A idle at ≈10:45 UTC (H1KV, R4x, Rx9 done) → universal track; worker B: PX-ta-eval running → PX gates → CUM3.
+
+## State at 2026-12-04 morning (dated block; supersedes the 2026-12-03 snapshot below where they differ)
+
+Evaluator limits (apply to every line): recogniser content calibrated for cs de en es fr it only (others
+exploratory); leakage detectors uncalibrated → lower bounds ("not detected", never "absent"); hidden-state probes
+validated on their own language and cells only (Kabyle ħ|h probe does not transfer); contrasts of the 23 original
+languages NOT MEASURED; **no listening anywhere**. One training seed per arm.
+
+- Validated: corrected replay (root cause SUPPORTED, G9); Tamil and Kabyle acquisitions by adapter (probe cells);
+  Kabyle realignment preservation PRESERVED; released UPB-23 kept (clean retrain shows no conditioning effect on
+  calibrated languages, costs low-resource hours: rw +.096 exploratory).
+- Open: Tamil full gates INCONCLUSIVE (short-item empties, head frozen in the trainer, spike at frames 1–2); Kabyle K1
+  FAIL (h → ħ), K2 balanced INCONCLUSIVE (low power); cumulative chains blocked by design.
+- Running / pending (worker B): KC eval → GKC → AGKC → costs, then TAE head-refit chain; worker A: KR4r / KR9r; agents:
+  `overnight/power_and_reconnect.md` (extended sets, CUM3), `overnight/eval_recovery2.md`. No public model release.
+- STIT `integration/2026-12`: local commits 698b741, 6c2f42a, 19a0c03, 06ba2d8 (not pushed; owner review + GO needed).
+- Playbooks updated 2026-12-04: `ACQUISITION_PLAYBOOK.md` §6, `EOS_PLAYBOOK.md` §7–8; notes `overnight/stit_and_playbooks.md`.
+
+## Snapshot 2026-12-03 13:00 (host clock) — supersedes the 2026-11-30 snapshot below where they differ
+
+- Direction: two tracks (`PLAN.md` top section, `DIRECTION_20261203.md`). Live results: `NEXT.md`.
+- Published and immutable: Mixed23 (`v3-mixed23-n-14250`), UPB `v0.1.0` (UPB-7, UPB-23 two seeds, strict-holdout
+  research encoders). UPB card on `main` corrected 2026-12-03 (text only, commit e313f008; weights and tag unchanged).
+- Frozen assets on both workers: `~/fable-upb-staging/checkpoints/20261201/{bundles,holdout}` (read-only).
+- Recommended inference today: processed voice prompt (speech window + gain), guidance 2, EOS threshold −1; for short
+  utterances the opt-in `SHORT_SAFE` (guidance 3, EOS floor 6 frames, prompt ended on a pause). Candidate, not adopted:
+  guidance 2 for the first 4 frames, then 3.
+- Queue runners: tmux `upb-queue-dgx1-morning3` (worker A, 8 h limit from 06:54) and `upb-queue-dgx2-day3` (worker B,
+  from 10:52); both exit at `--max-runtime-s 28800` and must be restarted with the same arguments.
+- Running: `L3-cpe18-lolo5-*` variance seeds on both workers (ends about 14:25). CPU worker B: hidden-state probe
+  calibration on real Tamil (`regression/ta_acq/ssl_probe`).
+- Reusable diagnostics on worker B: `regression/short_utterance_20261202/` (harnesses), `regression/short_utterance_diag/`
+  (indexes, wavs, summaries), `regression/controllability/` (K2 sets), `regression/atlas/mixed23_exposure.json`
+  (labelled exposure of Mixed23: 469,352 weighted rows = 112,211 unique utterances / 285.9 h).
+- STIT: PUBLISHED on GitHub `main` (ed3e347, 2026-12-03, owner GO); local branch `integration/2026-12`, worktree
+  `~/source/personal/mynah-stit-wt-integration`. mynah-s2s carries a versioned `AGENTS.md` (local commits on
+  `lab-lexdiag` and `docs/stit-first`, not pushed). Queue helpers on worker B: `jobs/stit_preflight.sh`,
+  `jobs/stit_regress.sh`. Discovery: `stit capabilities`. On worker B: `~/fable-upb-staging/cpu.sh ~/stit-integration/stit_cli.py
+  <command>`; outputs under `regression/stit_integration/` (calibration registry, atlas, training-audio scan,
+  short-utterance regression reports). Agents must run capability discovery before writing a diagnostic
+  (`AGENTS.md`, `CLAUDE.local.md`).
+- New sound not produced: follow `ACQUISITION_PLAYBOOK.md` (evaluator → labels → table-only vs adapter vs replay-only →
+  encoder → realignment). Research backbone with the Tamil adapter merged: worker A `checkpoints/ta2_merged/` (not a
+  release).
+- EOS problems: follow `EOS_PLAYBOOK.md` (head refit on the model's own free-running states; done on the
+  21-language model and on Mixed23 / UPB-23).
+- Evidence rule: recogniser-only unless "owner listening" is written; recogniser disagreement alone is not a
+  pronunciation defect; unmeasurable phones are INCONCLUSIVE.
+
 Snapshot: 2026-11-30, after portable namespace normalization and C01–C30
 portable evaluator, controlled-supervision and compositionality diagnostics.
 
@@ -410,3 +495,116 @@ GPU-hour envelope remains active through the persistent queues.
 - The next state transition is terminal-artifact inspection and classification
   for those two active evaluations. Keep the P4 evaluation queued behind its
   contrast artifact; do not infer scientific readiness from a `PENDING` label.
+- DGX1 local-contrast training then completed with 216 acquisition rows and 400
+  replay rows. Its `results.json` SHA-256 is
+  `3b2cdc7da1d7c0829b910ac8667a792e5ef97ad1e47cd98c0adbc9149bec51b9`, final
+  delta SHA-256 is
+  `e4afa495c35fce4d75f5a88b57a6630b9c22350e5bcc0798dd9df1c90b7792d5`, and
+  provenance SHA-256 is
+  `a1b76a8690ed4161bdb6467ed5508c816b0f258a5427134506c664794cd91a17`.
+  The internal locality statistic is not scientific evidence. Its paired P4
+  free-running evaluation is now active; no acquisition promotion follows
+  before that artifact is independently classified.
+- DGX2 retention evaluation is terminal. Its generation artifacts are complete;
+  recognition remains an invalid diagnostic and must not be used for promotion.
+- The P4 paired evaluation generated teacher-forced and free-running artifacts,
+  but its recognition scorer returned `3` and marked `per.json` as
+  `INVALID_EVALUATOR` because the Dutch real-speech contrast floor failed.
+  Spanish and Portuguese floors passed, but the aggregate job is a preserved
+  measurement failure, not a model negative. The local-contrast Spanish novel
+  PER was `0.20297` versus base `0.14910`, and twin PER was `0.21140` versus
+  base `0.11401`; these numbers are not promotion evidence while the evaluator
+  is invalid.
+- DGX2 P1 free-running retention completed all three generation arms with 60
+  rows × 4 conditions × 2 seeds each. The retention audit is complete:
+  serving defaults match, condition keys are complete and unique, no prompts
+  were dropped, and all cap rates are `0.0`. Audit SHA-256:
+  `9ec9ab4a6f0da714481c9b40a5a019caf5ab11afeea08d17aa1699a12e4491bd`.
+  Recognition returned `3` for all arms because the Portuguese real-speech
+  floor failed; preserve it as an invalid evaluator diagnostic, not a model
+  negative. Compact student duration was 12.04 s versus 11.84 s base median,
+  with no frame caps.
+- Because this P1 `FAILED` status is measurement-only, the persistent DGX2 queue
+  explicitly allows that dependency state for `DS1R3-deepseek-b1-smoke-indexguard`
+  with the override reason recorded in the queue. The corrected B1 CUDA smoke is
+  now `RUNNING`; its 64-row successor remains gated on smoke success.
+
+### Incremental package corrections and current continuation — 2026-11-30
+
+- Fable's cumulative DeepSeek audit is consumed. B1 now uses one union contract
+  across `seg_seq`, `seg_comp` and `seg_base`, plus a usable-row guard that
+  rejects the fill row as well as out-of-range ids. The old guard-only failure
+  remains immutable as `DS1R3`; corrected sources are staged on DGX2.
+- The EOS/evaluation handoff is integrated and staged: `eos_loss` supervises
+  only valid frames plus the first invalid boundary, and Package-A evaluation
+  exposes and matches `student_cfg2` with `teacher_cfg2`. Targeted regression
+  tests pass 5/5; changed sources compile. Old DSA arms are not reinterpreted.
+- Neon corrections are integrated incrementally: replay sampling audits all
+  manifest languages, Exp2 reports a wrong-text reference and
+  `z_mse_over_wrong_text`, and Exp3b has the fallback for the absent
+  prompt-window module. No Neon learning arm was launched from these fixes.
+- Corrected B1 full `DS2R4` is terminal with result SHA
+  `8c854eae9223484be097e5d50763f2c353733fd649f48b3d4dbeb66d55b29e71` and
+  provenance SHA `68d516b32e6a18886b261511932f64194c2f9c50b8c49a8158f64de570efe7e3`.
+  It used 57 rows from `eng`/`bej` after 7 held-out OOV drops; all static,
+  EOS and table-copy checks passed. Ratios: `seg_seq=.2068`, `seg_comp=.2434`,
+  `seg_base=.2445`, `scramble=.9745`, `voice_pad=.3024`, `wrong=1.0`.
+  This is bounded teacher-forced re-key accessibility, not free-running or
+  universal phonetic evidence.
+- One corrected Package-A `seg_seq_all` 400-step arm is queued as
+  `DSA5-deepseek-interface-segseq-all-400-eos-fixed`, dependent on DS2R4. Its
+  training is now terminal: all static/data/model checks passed, no held-out
+  OOV rows were dropped, and the table-only teacher-forced gap closed only
+  1.34%. `DSA6-deepseek-interface-segseq-all-eos-fixed-free-running` is queued
+  for the matched CFG=2 retention test; no old DSA arm is restarted.
+- Existing P1/P4 audio remains preserved. A six-pair/18-clip blinded Italian
+  listening set was prepared from P1 compact-arm WAVs (seed 11), with a
+  separate private mapping; no audio was regenerated. Omni ASR runtime code is
+  present and a metadata-bearing v2 checkpoint was found on DGX2. The first
+  post-processing attempt used a pack without safetensors config metadata and
+  failed before reading audio; that implementation failure is preserved and
+  `FABLE-P1-OMNI-ASR-preserved-audio-R1` is queued with the corrected checkpoint.
+- DSA6 completed matched CFG=2 generation on 16 independent rows and preserved
+  all WAVs. Student CFG=2 median duration is 2.32 s versus teacher CFG=2 2.24 s
+  with cap rates 0.0 versus 0.03125; student CFG=1 is unstable (50% cap rate).
+  The result remains `INCONCLUSIVE_NOT_MEASURED` because ASR was not attached.
+
+## Retrospective campaign audit reconciliation — 2026-11-30
+
+Fable's complete independent audit under
+`~/upb-independent-reviews/fable-campaign-audit/` is now integrated. It
+supersedes the prior R0→A→B→C→D→E control plane for new scientific work with
+the focused recovery sequence R0–R4 in `PLAN.md` and `NEXT.md`.
+
+- P1 is canonical bounded positive evidence for the segment interface. At the
+  verified serving regime, zero-training compact ids cost paired PER +0.010
+  Spanish, +0.036 Italian and +0.024 Dutch, with no duration/cap change;
+  Portuguese is evaluator-invalid. Table training leaves pooled results near
+  the zero-training level but specifically repairs compact Dutch `e`/`o`
+  deletion and removes Italian `r` from the flagged list. Preserve these
+  language-specific costs and table-training effects; do not rerun interface
+  migration arms.
+- P4 Spanish local-contrast is a valid negative for preservation at the tested
+  configuration: PER deltas are +0.146 seen-word, +0.064 novel-word and
+  +0.108 twin; replay is neutral. Acquisition of tap/trill is unmeasured
+  because the recognizer cannot distinguish that contrast. Existing audio is
+  retained for calibrated acoustics and listening.
+- Withdraw D06, the old P5a GPU/CPU rankings, P5b's layer-14 interpretation,
+  and C24's target-attention interpretation. The corrected P5a 300-row probe
+  passes its noise/derangement nulls and shows feature organisation emerging
+  around layers 3–8. The next representation probe is a 1000-row, five-shuffle
+  replication with built-in nulls; its layer result is a hypothesis, not a
+  premise for acquisition.
+- The corrected recognition contract is per-language and per-contrast. A
+  failed calibration voids only its cell. Existing P1/P4 generated audio is
+  immutable and must be reused for Omni WER/CER, acoustic measures and the
+  prepared six-pair Italian blind set.
+- The explicit serving reference is
+  `artifacts/campaign_20261130/serving_reference.json`, verified from the
+  actual historical P1 `PhonemeBatchTTS` result. No future arm may silently
+  infer CFG/EOS values from `model.yaml`.
+- R0 identifies measurable deficits, including languages/phones outside base
+  coverage and calibrated Italian length/Spanish trill acoustics. R1/R2 then
+  test adequately resourced acquisition and cross-language transfer. R3
+  (Neon Exp2 factorized/atomic/shuffled) and R4 (Neon Exp3b prompt
+  interference) proceed independently and reuse integrated package code.

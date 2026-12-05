@@ -32,7 +32,7 @@ except ModuleNotFoundError:
 
 
 def read_audio(path, target_sr=16000):
-    path = str(path).replace("/root/upb-remote", os.environ.get("UPB_ROOT", "."))
+    path = str(path).replace("/root/upb-remote", os.environ.get("UPB_ROOT", "/root/upb-remote"))
     x, sr = sf.read(path, dtype="float32")
     if x.ndim == 2:
         x = x.mean(axis=1)

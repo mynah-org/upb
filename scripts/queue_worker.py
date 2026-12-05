@@ -5,6 +5,30 @@ This worker is intentionally self-contained so it can survive the coordinator
 session. Each DGX owns one queue and runtime registry; all commands are trusted
 research commands from the canonical branch. It never mutates model parents or
 release branches.
+
+Safeguards v1 (2026-12-05, overnight FAILURE_AUDIT F01 F02 F03 F09 F12 F18):
+- every queue read-modify-write holds an exclusive flock on <queue>.lock (the queue editors take the same lock);
+- singleton: one worker per runtime dir and per queue file (non-blocking flock on <runtime>/worker.lock and
+  <queue>.worker.lock); a second worker exits with rc 3 before touching the queue;
+- the heartbeat file is refreshed while a job runs (every 30 s);
+- optional entry fields (all backward compatible; legacy entries run as before):
+    "source_identity": manifest path checked by check_source_identity.py before any other preflight;
+                 a non-zero result blocks the main command (the manifest checks actual imports and hashes);
+    "preflight": command run before the main command; rc != 0 or timeout -> status BLOCKED, taxonomy BLOCKED,
+                 main command never started (preflight_timeout_s, default 1800);
+    "expect":    EXPECT spec (path, interpolated like other fields, or an inline object) checked by
+                 verify_artifacts.py on the run dir after the command; only a verified run can map to PASS; a
+                 mismatch -> status INCONCLUSIVE, taxonomy TECHNICAL_FAILURE, artifact_state INCOMPLETE;
+    "requires":  [{"id": X, "artifact_state": "READY" | [..], "queue": other_queue.json?, "run_id"?, "result_sha256"?}]
+                 admission on the producer's RECORDED artifact_state; a missing producer, or a terminal producer whose
+                 state is not allowed, makes the consumer BLOCKED (never runnable). A non-READY state (legacy UNKNOWN,
+                 UNVERIFIED) is accepted only when the requirement pins the producer's run_id.
+- every run record and queue entry carries raw_status (the child's own status), taxonomy (TECHNICAL_FAILURE /
+  BLOCKED / INCONCLUSIVE / FAIL / PASS) and artifact_state (READY / INCOMPLETE / UNVERIFIED / NONE). Non-zero rc,
+  timeout or a resource-limit kill is TECHNICAL_FAILURE and never PASS, even if the child exits 0 after TERM.
+  The legacy status strings (PASS / FAIL / INCONCLUSIVE / FAILED) and allow-lists are unchanged; BLOCKED is new.
+- a dependency (depends or requires) on an ID absent from the queue makes the entry BLOCKED instead of a silent hang.
+- entries dispatched without "expect" get dispatch_warning (their artifact_state stays UNVERIFIED).
 """
 import argparse
 import datetime as dt
@@ -12,6 +36,7 @@ import fcntl
 import hashlib
 import json
 import os
+import shlex
 import signal
 import socket
 import subprocess
@@ -20,7 +45,14 @@ import time
 from pathlib import Path
 
 
-TERMINAL = {"PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE_HISTORY"}
+SAFEGUARDS = "upb-queue-safeguards/1 (2026-12-05)"
+TERMINAL = {"PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE_HISTORY", "BLOCKED"}
+TAXONOMY = ("TECHNICAL_FAILURE", "BLOCKED", "INCONCLUSIVE", "FAIL", "PASS")
+WAITING = {"PENDING", "RUNNING", "HELD"}
+DEFAULT_ALLOW = ["PASS", "FAIL", "INCONCLUSIVE", "COMPLETE", "COMPLETE_EXPLORATORY", "COMPLETE_EXPLORATORY_NEGATIVE", "COMPLETE_NEGATIVE", "COMPLETE_HISTORY"]
+VERIFY = os.environ.get("UPB_VERIFY_ARTIFACTS", str(Path.home() / "fable-upb-staging/jobs/verify_artifacts.py"))
+HEARTBEAT_S = float(os.environ.get("UPB_HEARTBEAT_S", "30"))     # heartbeat refresh while a job runs
+TERM_GRACE_S = float(os.environ.get("UPB_TERM_GRACE_S", "15"))   # TERM -> KILL grace on timeout / resource limit
 
 
 def now():
@@ -38,8 +70,15 @@ def sha256(path):
 def atomic_write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+    with open(tmp, "w") as f:
+        f.write(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+        f.flush(); os.fsync(f.fileno())
     os.replace(tmp, path)
+
+
+def entries_of(container):
+    """A queue file is a list of entries or a dict with "entries"."""
+    return container["entries"] if isinstance(container, dict) else container
 
 
 def load_queue(path):
@@ -49,6 +88,40 @@ def load_queue(path):
 
 def save_queue(path, queue):
     atomic_write(path, queue)
+
+
+class QueueLock:
+    """Exclusive flock on <queue>.lock around a queue read-modify-write (shared convention with the queue editors)."""
+    def __init__(self, queue_path):
+        self.path = str(Path(queue_path).resolve()) + ".lock"
+
+    def __enter__(self):
+        self.f = open(self.path, "a+")
+        fcntl.flock(self.f.fileno(), fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *exc):
+        fcntl.flock(self.f.fileno(), fcntl.LOCK_UN)
+        self.f.close()
+
+
+def acquire_singleton(paths):
+    """Non-blocking flock on each path; refuse (rc 3) if another worker holds one. The handles must stay open."""
+    held = []
+    for p in paths:
+        f = open(p, "a+")
+        try:
+            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            try:
+                holder = Path(p).read_text().strip()
+            except Exception:
+                holder = "?"
+            print(f"{now()} REFUSED: another queue worker holds {p} ({holder}); this worker exits without touching the queue", file=sys.stderr, flush=True)
+            sys.exit(3)
+        f.seek(0); f.truncate(); f.write(f"pid {os.getpid()} host {socket.gethostname()} since {now()}\n"); f.flush()
+        held.append(f)
+    return held
 
 
 def append_jsonl(path, value):
@@ -71,6 +144,7 @@ def interpolate(value, ctx):
 
 
 def result_status(entry, result, returncode):
+    """Legacy status mapping (unchanged)."""
     if returncode != 0:
         return "FAILED"
     if not isinstance(result, dict):
@@ -81,6 +155,44 @@ def result_status(entry, result, returncode):
     if raw in {str(x).upper() for x in entry.get("fail_statuses", [])}:
         return "FAIL"
     return "INCONCLUSIVE"
+
+
+def raw_status_of(result):
+    if result is None:
+        return "NO_RESULT"
+    if not isinstance(result, dict):
+        return "INVALID_RESULT"
+    return str(result.get("promotion_status", result.get("status", "")) or "NO_STATUS").upper()
+
+
+def classify(entry, result, returncode, killed, stale, verified):
+    """-> (status, taxonomy). killed: None / TIMEOUT / RESOURCE_LIMIT; verified: None (no expect) / True / False."""
+    raw = raw_status_of(result)
+    child_tax = result.get("taxonomy") if isinstance(result, dict) and result.get("taxonomy") in TAXONOMY else None
+    if killed:
+        return "FAILED", "TECHNICAL_FAILURE"
+    if returncode != 0:
+        return "FAILED", "TECHNICAL_FAILURE"
+    if stale:
+        return "INCONCLUSIVE", "TECHNICAL_FAILURE"
+    if verified is False:
+        return "INCONCLUSIVE", "TECHNICAL_FAILURE"
+    status = result_status(entry, result, returncode)
+    if status == "PASS":
+        if child_tax in ("TECHNICAL_FAILURE", "BLOCKED"):
+            return "INCONCLUSIVE", child_tax
+        return "PASS", child_tax if child_tax in ("FAIL", "INCONCLUSIVE") else "PASS"
+    if status == "FAIL":
+        return "FAIL", child_tax if child_tax in ("TECHNICAL_FAILURE", "BLOCKED", "INCONCLUSIVE") else "FAIL"
+    if raw in ("NO_RESULT", "INVALID_RESULT", "NO_STATUS"):
+        return "INCONCLUSIVE", "TECHNICAL_FAILURE"
+    if child_tax and child_tax != "PASS":
+        return "INCONCLUSIVE", child_tax
+    if raw in ("PREFLIGHT_FAILED", "SKIPPED", "BLOCKED"):
+        return "INCONCLUSIVE", "BLOCKED"
+    if raw in ("FAILED", "ERROR", "TECHNICAL_FAILURE", "TIMEOUT", "INCOMPLETE"):
+        return "INCONCLUSIVE", "TECHNICAL_FAILURE"
+    return "INCONCLUSIVE", "INCONCLUSIVE"
 
 
 def read_result(path):
@@ -100,65 +212,202 @@ def gpu_snapshot():
         return [f"unavailable:{type(exc).__name__}:{exc}"]
 
 
-def run_entry(entry, args, queue):
+def terminate_group(proc, grace=TERM_GRACE_S):
+    """TERM the process group, wait up to grace s for the leader, then KILL whatever is left of the group."""
+    try:
+        os.killpg(proc.pid, signal.SIGTERM)
+    except ProcessLookupError:
+        pass
+    try:
+        proc.wait(timeout=grace)
+    except subprocess.TimeoutExpired:
+        pass
+    try:
+        os.killpg(proc.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    proc.wait()
+
+
+def run_command(command, cwd, env, output, timeout_s, beat, limit_mb=None):
+    """Run one shell command in its own session. -> (returncode, killed) with killed None / TIMEOUT / RESOURCE_LIMIT."""
+    proc = subprocess.Popen(["bash", "-lc", command], cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
+    deadline = time.monotonic() + float(timeout_s)
+    killed, last_beat = None, 0.0
+    while proc.poll() is None:
+        if time.monotonic() >= deadline:
+            killed = "TIMEOUT"
+            break
+        if limit_mb:
+            nums = []
+            for line in gpu_snapshot():
+                try: nums.append(int(line.split(",")[1].strip().split()[0]))
+                except Exception: pass
+            if nums and max(nums) > int(limit_mb):
+                output.write(f"\nRESOURCE_LIMIT gpu_memory_mb={max(nums)} limit={limit_mb}\n"); output.flush()
+                killed = "RESOURCE_LIMIT"
+                break
+        if time.monotonic() - last_beat >= HEARTBEAT_S:
+            beat("RUNNING", proc.pid); last_beat = time.monotonic()
+        time.sleep(2)
+    if killed:
+        terminate_group(proc)
+        output.write(f"\n{killed}: process group terminated (TERM, {TERM_GRACE_S} s grace, KILL); rc={proc.returncode}\n"); output.flush()
+    return proc.returncode, killed
+
+
+def run_entry(entry, args, beat):
     run_id = f"{entry['id']}-{dt.datetime.now().strftime('%Y%m%dT%H%M%SZ')}"
     run_dir = args.runtime / "runs" / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
-    pocket_root = os.environ.get("UPB_POCKET_ROOT", str(args.root.parent / "upb-pocket-tts"))
-    training_root = os.environ.get("UPB_TRAINING_ROOT", str(args.root.parent / "runtime" / "training"))
-    ctx = {"root": str(args.root), "evac": str(args.root.parent), "coord": str(args.coord), "runtime": str(args.runtime), "run_dir": str(run_dir), "python": args.python, "pocket": pocket_root, "training": training_root, "metadata": str(args.root / "datasets/doreco_beja_quantity/metadata_fullphones.jsonl"), "host": socket.gethostname()}
+    ctx = {"root": str(args.root), "evac": str(args.root.parent), "coord": str(args.coord), "runtime": str(args.runtime), "run_dir": str(run_dir), "python": args.python, "pocket": str(args.root.parent / "upb-pocket-tts"), "training": str(args.root.parent / "runtime" / "training"), "metadata": str(args.root / "datasets/doreco_beja_quantity/metadata_fullphones.jsonl"), "host": socket.gethostname()}
     command = interpolate(entry["command"], ctx)
     env = os.environ.copy()
     env.update({k: interpolate(v, ctx) for k, v in entry.get("env", {}).items()})
     env.update({"UPB_QUEUE_EXPERIMENT": entry["id"], "UPB_RUN_DIR": str(run_dir), "UPB_CANONICAL_COMMIT": args.commit})
     log = run_dir / "process.log"
-    provenance = {"id": entry["id"], "worker": args.worker, "run_id": run_id, "started_at": now(), "host": socket.gethostname(), "canonical_commit": args.commit, "command": command, "env_keys": sorted(entry.get("env", {})), "timeout_s": entry.get("timeout_s", 1800), "gpu_before": gpu_snapshot()}
+    provenance = {"id": entry["id"], "worker": args.worker, "run_id": run_id, "started_at": now(), "host": socket.gethostname(), "canonical_commit": args.commit, "command": command, "env_keys": sorted(entry.get("env", {})), "timeout_s": entry.get("timeout_s", 1800), "gpu_before": gpu_snapshot(), "safeguards": SAFEGUARDS, "worker_pid": os.getpid()}
     atomic_write(run_dir / "provenance.json", provenance)
+    t_start = time.time()
+    returncode, killed, source_identity_rc, preflight_rc, verified, verify_report = None, None, None, None, None, None
     with open(log, "w") as output:
-        output.write(json.dumps(provenance, indent=2) + "\n\n$ " + command + "\n\n")
+        output.write(json.dumps(provenance, indent=2) + "\n\n")
         output.flush()
-        proc = subprocess.Popen(["bash", "-lc", command], cwd=str(args.coord), env=env, stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
-        deadline = time.monotonic() + float(entry.get("timeout_s", 1800))
-        limit_mb = entry.get("max_gpu_memory_mb")
-        while proc.poll() is None and time.monotonic() < deadline:
-            if limit_mb:
-                snap = "\n".join(gpu_snapshot())
-                nums = []
-                for line in snap.splitlines():
-                    try: nums.append(int(line.split(",")[1].strip().split()[0]))
-                    except Exception: pass
-                if nums and max(nums) > int(limit_mb):
-                    os.killpg(proc.pid, signal.SIGTERM)
-                    proc.wait(timeout=15)
-                    output.write(f"\nRESOURCE_LIMIT gpu_memory_mb={max(nums)} limit={limit_mb}\n")
-                    break
-            time.sleep(2)
-        timed_out = proc.poll() is None
-        if timed_out:
-            os.killpg(proc.pid, signal.SIGTERM)
-            try: proc.wait(timeout=15)
-            except subprocess.TimeoutExpired:
-                os.killpg(proc.pid, signal.SIGKILL); proc.wait()
-        returncode = proc.returncode if proc.returncode is not None else -signal.SIGTERM
+        if entry.get("source_identity"):
+            manifest = interpolate(entry["source_identity"], ctx)
+            helper = args.coord / "scripts" / "check_source_identity.py"
+            source_identity_cmd = (
+                f"{shlex.quote(args.python)} {shlex.quote(str(helper))} "
+                f"--manifest {shlex.quote(str(manifest))} --json"
+            )
+            provenance.update({"source_identity_manifest": str(manifest), "source_identity_command": source_identity_cmd})
+            with open(run_dir / "preflight.log", "w") as plog:
+                plog.write(f"$ {source_identity_cmd}\n\n"); plog.flush()
+                source_identity_rc, skilled = run_command(source_identity_cmd, str(args.coord), env, plog, entry.get("source_identity_timeout_s", 120), beat)
+            output.write(f"SOURCE_IDENTITY rc={source_identity_rc} killed={skilled} (preflight.log)\n"); output.flush()
+            if source_identity_rc != 0 or skilled:
+                provenance.update({"finished_at": now(), "returncode": None, "timed_out": False, "killed": None,
+                                   "source_identity_rc": source_identity_rc, "preflight_rc": None, "status": "BLOCKED",
+                                   "taxonomy": "BLOCKED", "raw_status": "SOURCE_IDENTITY_FAILED", "artifact_state": "NONE",
+                                   "result_file": None, "result_sha256": None, "gpu_after": gpu_snapshot(),
+                                   "note": "source identity failed: main command never started"})
+                atomic_write(run_dir / "provenance.json", provenance)
+                output.write("SOURCE_IDENTITY_FAILED: main command not started\n"); output.flush()
+                return "BLOCKED", run_id, None, provenance
+        if entry.get("preflight"):
+            pre = interpolate(entry["preflight"], ctx)
+            provenance["preflight"] = pre
+            with open(run_dir / "preflight.log", "a" if source_identity_rc is not None else "w") as plog:
+                if source_identity_rc is not None:
+                    plog.write("\n")
+                plog.write(f"$ {pre}\n\n"); plog.flush()
+                preflight_rc, pkilled = run_command(pre, str(args.coord), env, plog, entry.get("preflight_timeout_s", 1800), beat)
+            output.write(f"PREFLIGHT rc={preflight_rc} killed={pkilled} (preflight.log)\n"); output.flush()
+            if preflight_rc != 0 or pkilled:
+                provenance.update({"finished_at": now(), "returncode": None, "timed_out": False, "killed": None, "preflight_rc": preflight_rc, "status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "PREFLIGHT_FAILED", "artifact_state": "NONE", "result_file": None, "result_sha256": None, "gpu_after": gpu_snapshot(), "note": "preflight failed: main command not started"})
+                atomic_write(run_dir / "provenance.json", provenance)
+                return "BLOCKED", run_id, None, provenance
+        output.write("$ " + command + "\n\n"); output.flush()
+        returncode, killed = run_command(command, str(args.coord), env, output, entry.get("timeout_s", 1800), beat, entry.get("max_gpu_memory_mb"))
     result_path = Path(interpolate(entry.get("result_file", "{run_dir}/results.json"), ctx))
     result = read_result(result_path)
-    status = "FAILED" if timed_out else result_status(entry, result, returncode)
-    if timed_out:
-        status = "FAILED"
-    provenance.update({"finished_at": now(), "returncode": returncode, "timed_out": timed_out, "status": status, "result_file": str(result_path), "result_sha256": sha256(result_path) if result_path.exists() else None, "gpu_after": gpu_snapshot()})
+    stale = result_path.exists() and result_path.stat().st_mtime < t_start - 1
+    if entry.get("expect"):
+        spec = entry["expect"]
+        if isinstance(spec, dict):
+            spec_path = run_dir / "expect.json"; atomic_write(spec_path, interpolate(spec, ctx))
+        else:
+            spec_path = Path(interpolate(spec, ctx))
+        verify_report = run_dir / "verify_artifacts.json"
+        with open(run_dir / "verify.log", "w") as vlog:
+            vcmd = " ".join(shlex.quote(str(x)) for x in (sys.executable, VERIFY, run_dir, spec_path, "--out", verify_report))
+            vlog.write(f"$ {vcmd}\n\n"); vlog.flush()
+            vrc, vkilled = run_command(vcmd, str(args.coord), env, vlog, entry.get("expect_timeout_s", 1800), beat)
+        verified = (vrc == 0 and not vkilled)
+    status, taxonomy = classify(entry, result, returncode, killed, stale, verified)
+    if verified is None:
+        artifact_state = "UNVERIFIED"
+    elif not verified:
+        artifact_state = "INCOMPLETE"
+    else:
+        artifact_state = "READY" if (returncode == 0 and not killed and not stale) else "UNVERIFIED"
+    verdict = result.get("verdict", result.get("decision")) if isinstance(result, dict) else None
+    provenance.update({"finished_at": now(), "returncode": returncode, "timed_out": killed == "TIMEOUT", "killed": killed,
+                       "source_identity_rc": source_identity_rc, "preflight_rc": preflight_rc,
+                       "status": status, "taxonomy": taxonomy, "raw_status": "STALE_RESULT" if stale else raw_status_of(result), "artifact_state": artifact_state,
+                       "verified": verified, "verify_report": str(verify_report) if verify_report else None, "verdict": verdict if isinstance(verdict, (str, int, float, type(None))) else str(verdict)[:200],
+                       "result_file": str(result_path), "result_sha256": sha256(result_path) if result_path.exists() else None, "gpu_after": gpu_snapshot()})
     atomic_write(run_dir / "provenance.json", provenance)
     return status, run_id, result, provenance
 
 
-def choose(queue):
+def _index(entries):
+    return {x.get("id"): x for x in entries if isinstance(x, dict)}
+
+
+def requirement_check(req, local, other_cache):
+    """-> ("OK" | "WAIT" | "BLOCKED", reason) for one requires item."""
+    if isinstance(req, str):
+        req = {"id": req}
+    pid = req.get("id")
+    idx = local
+    if req.get("queue"):
+        qp = str(req["queue"])
+        if qp not in other_cache:
+            try:
+                other_cache[qp] = _index(entries_of(load_queue(qp)))
+            except Exception as exc:
+                other_cache[qp] = exc
+        idx = other_cache[qp]
+        if isinstance(idx, Exception):
+            return "WAIT", f"producer queue {qp} unreadable: {type(idx).__name__}"
+    p = idx.get(pid)
+    if p is None:
+        return "BLOCKED", f"required producer {pid} does not exist" + (f" in {req.get('queue')}" if req.get("queue") else "")
+    st = p.get("status", "PENDING")
+    if st in WAITING:
+        return "WAIT", f"producer {pid} {st}"
+    allow = req.get("artifact_state", "READY")
+    allow = [allow] if isinstance(allow, str) else list(allow)
+    state = p.get("artifact_state") or "UNKNOWN"
+    if req.get("run_id") and p.get("run_id") != req["run_id"]:
+        return "BLOCKED", f"producer {pid} run_id {p.get('run_id')} != required {req['run_id']}"
+    if req.get("result_sha256") and p.get("result_sha256") != req["result_sha256"]:
+        return "BLOCKED", f"producer {pid} result_sha256 differs from the required digest"
+    if state not in allow:
+        return "BLOCKED", f"producer {pid} status {st} artifact_state {state} not in {allow}"
+    if state != "READY" and not req.get("run_id"):
+        return "BLOCKED", f"producer {pid} artifact_state {state} is accepted only with a run_id pin"
+    return "OK", f"producer {pid} {st} {state}"
+
+
+def admission(queue):
+    """-> (first admissible PENDING entry or None, [(entry, reason)] entries that can never run -> BLOCKED)."""
     statuses = {x["id"]: x.get("status", "PENDING") for x in queue}
+    local = _index(queue)
+    other_cache, blocked = {}, []
     for entry in queue:
         if entry.get("status") != "PENDING":
             continue
         deps = entry.get("depends", [])
-        if all(statuses.get(d) in set(entry.get("allow_dependency_status", ["PASS", "FAIL", "INCONCLUSIVE", "COMPLETE", "COMPLETE_EXPLORATORY", "COMPLETE_EXPLORATORY_NEGATIVE", "COMPLETE_NEGATIVE", "COMPLETE_HISTORY"])) for d in deps):
-            return entry
-    return None
+        missing = [d for d in deps if d not in statuses]
+        if missing:
+            blocked.append((entry, f"dependency {missing} does not exist in this queue")); continue
+        if not all(statuses.get(d) in set(entry.get("allow_dependency_status", DEFAULT_ALLOW)) for d in deps):
+            continue
+        verdicts = [requirement_check(r, local, other_cache) for r in entry.get("requires", [])]
+        bad = [r for v, r in verdicts if v == "BLOCKED"]
+        if bad:
+            blocked.append((entry, "; ".join(bad))); continue
+        if any(v == "WAIT" for v, _ in verdicts):
+            continue
+        return entry, blocked
+    return None, blocked
+
+
+def choose(queue):
+    """Legacy interface (pure): the first admissible PENDING entry, or None."""
+    return admission(queue)[0]
 
 
 def main():
@@ -174,26 +423,61 @@ def main():
     ap.add_argument("--max-runtime-s", type=float, default=43200)
     args = ap.parse_args()
     args.runtime.mkdir(parents=True, exist_ok=True)
+    singleton = acquire_singleton([args.runtime / "worker.lock", str(args.queue.resolve()) + ".worker.lock"])  # noqa: F841 (held for the process lifetime)
     ledger = args.runtime / "runtime_registry.jsonl"
     started = time.monotonic()
-    (args.runtime / "heartbeat").write_text(now() + "\n")
+
+    def beat(state="IDLE", pid=None, entry_id=None):
+        try:
+            (args.runtime / "heartbeat").write_text(now() + "\n")
+            atomic_write(args.runtime / "heartbeat.json", {"at": now(), "state": state, "entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "safeguards": SAFEGUARDS})
+        except Exception:
+            pass
+    beat.entry = None
+    beat()
+    print(f"{now()} queue worker {args.worker} pid {os.getpid()} {SAFEGUARDS} queue {args.queue}", flush=True)
     while time.monotonic() - started < args.max_runtime_s:
-        queue = load_queue(args.queue)
-        atomic_write(args.runtime / "queue.json", queue)
-        (args.runtime / "heartbeat").write_text(now() + "\n")
-        entry = choose(queue)
+        with QueueLock(args.queue):
+            container = load_queue(args.queue)
+            queue = entries_of(container)
+            entry, blocked = admission(queue)
+            for b, reason in blocked:
+                b.update({"status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "NOT_ADMITTED", "artifact_state": "NONE", "blocked_reason": reason, "blocked_at": now(), "worker_host": socket.gethostname()})
+            if entry is not None:
+                entry["status"] = "RUNNING"; entry["started_at"] = now(); entry["worker_host"] = socket.gethostname()
+                if not entry.get("expect"):
+                    entry["dispatch_warning"] = "no expect spec: artifact completeness not verified (artifact_state UNVERIFIED; cannot satisfy requires READY)"
+            if entry is not None or blocked:
+                save_queue(args.queue, container)
+        atomic_write(args.runtime / "queue.json", container)
+        for b, reason in blocked:
+            append_jsonl(ledger, {"experiment": b["id"], "status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "NOT_ADMITTED", "artifact_state": "NONE", "reason": reason, "at": now(), "safeguards": SAFEGUARDS})
+        beat()
         if entry is None:
             time.sleep(args.poll_s)
             continue
-        entry["status"] = "RUNNING"; entry["started_at"] = now(); entry["worker_host"] = socket.gethostname()
-        save_queue(args.queue, queue)
-        status, run_id, result, provenance = run_entry(entry, args, queue)
-        queue = load_queue(args.queue)
-        current = next(x for x in queue if x["id"] == entry["id"])
-        current.update({"status": status, "run_id": run_id, "finished_at": provenance["finished_at"], "result_sha256": provenance["result_sha256"], "returncode": provenance["returncode"]})
-        save_queue(args.queue, queue)
-        atomic_write(args.runtime / "queue.json", queue)
-        append_jsonl(ledger, {"experiment": entry["id"], "status": status, "run_id": run_id, "result": result, "provenance": provenance})
+        beat.entry = entry["id"]
+        try:
+            status, run_id, result, provenance = run_entry(entry, args, beat)
+        except Exception as exc:
+            status, run_id, result = "FAILED", None, None
+            provenance = {"finished_at": now(), "result_sha256": None, "returncode": None, "taxonomy": "TECHNICAL_FAILURE", "raw_status": "WORKER_EXCEPTION", "artifact_state": "NONE", "error": f"{type(exc).__name__}: {exc}"}
+        beat.entry = None
+        update = {"status": status, "run_id": run_id, "finished_at": provenance["finished_at"], "result_sha256": provenance.get("result_sha256"), "returncode": provenance.get("returncode"),
+                  "raw_status": provenance.get("raw_status"), "taxonomy": provenance.get("taxonomy"), "artifact_state": provenance.get("artifact_state")}
+        for k in ("killed", "verified", "verify_report", "source_identity_rc", "preflight_rc", "error", "note"):
+            if provenance.get(k) is not None:
+                update[k] = provenance[k]
+        with QueueLock(args.queue):
+            container = load_queue(args.queue)
+            queue = entries_of(container)
+            current = next((x for x in queue if x.get("id") == entry["id"]), None)
+            if current is not None:
+                current.update(update)
+                save_queue(args.queue, container)
+        atomic_write(args.runtime / "queue.json", container)
+        append_jsonl(ledger, {"experiment": entry["id"], "status": status, "run_id": run_id, "raw_status": update["raw_status"], "taxonomy": update["taxonomy"], "artifact_state": update["artifact_state"], "entry_missing_at_finish": current is None, "result": result, "provenance": provenance})
+        beat()
         time.sleep(1)
 
 
