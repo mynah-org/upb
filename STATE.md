@@ -21,6 +21,14 @@ The five reviewed UPB coordinator scripts have identical hashes on both DGXs
 and match the local canonical copies; UPB source identity remains
 `daf8d3e4824ea0ce048f8ecd58d079df26aa6f53`.
 
+The bounded HF model-card review is published without changing weights,
+manifests or immutable revisions: UPB README commit
+`821d426cee795e2548704b8d1a511f4c21d5f786`, multilang README commit
+`7066fc310bd476d5ead463f5d72c27611eebced4`. The UPB strict-holdout count is
+`2112` rows in the exact released encoder manifest. The multilang immutable
+manifest still contains its historical external-attribution field; the current
+README does not repeat it or make a current runtime attribution from it.
+
 At this boundary, DGX1 `A20G-cpe-contextual-factorized` finished with return
 code 0 but queue taxonomy `INCONCLUSIVE` because artifact completeness was not
 verified; this is not a scientific negative. Its matched
