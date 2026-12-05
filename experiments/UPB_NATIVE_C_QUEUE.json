@@ -1,5 +1,6 @@
 {
   "id": "UPB-NATIVE-C-OVERNIGHT-R1",
+  "status": "PENDING",
   "command": "bash /home/gabriele/fable-upb-staging/regression/upb_native/run_full.sh {run_dir} C 8000",
   "depends": [],
   "allow_dependency_status": ["PASS", "COMPLETE", "INCONCLUSIVE", "FAILED"],

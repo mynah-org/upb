@@ -318,11 +318,20 @@ def main() -> int:
         inf = {f"model.{k}": v.detach().cpu() for k, v in model.state_dict().items()}
         inf.update({f"upb.{k}": v.detach().cpu() for k, v in cpe.state_dict().items()})
         safetensors.torch.save_file(inf, str(a.out / f"inference_{step_now:06d}.safetensors"))
+        # Keep a compatibility export for the existing CPE/free-running evaluators.
+        # The full checkpoint remains authoritative for exact resume and forks.
+        cpe_inf = {k: v.detach().cpu() for k, v in cpe.state_dict().items()}
+        safetensors.torch.save_file(cpe_inf, str(a.out / f"cpe_checkpoint_{step_now:06d}.safetensors"))
+        (a.out / f"cpe_config_{step_now:06d}.json").write_text(
+            json.dumps(cpe.cfg.to_json(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
         (a.out / f"checkpoint_{step_now:06d}.json").write_text(json.dumps({
             "schema": "upb-native-checkpoint-index/1", "step": step_now,
             "full": str(ck), "full_sha256": sha256(ck),
             "inference": str(a.out / f"inference_{step_now:06d}.safetensors"),
             "inference_sha256": sha256(a.out / f"inference_{step_now:06d}.safetensors"),
+            "cpe_inference": str(a.out / f"cpe_checkpoint_{step_now:06d}.safetensors"),
+            "cpe_inference_sha256": sha256(a.out / f"cpe_checkpoint_{step_now:06d}.safetensors"),
             "parent": parent, "config": config,
         }, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
 
