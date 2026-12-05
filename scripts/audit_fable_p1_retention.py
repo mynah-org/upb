@@ -88,7 +88,7 @@ def summarize(run: dict, per_path: Path | None) -> dict:
         "unique_record_keys": unique == len(records),
         "condition_completeness": all(v["complete"] for v in condition_checks.values()),
         "serving_defaults_match": bool(run.get("matches_serving_defaults")),
-        "dropped_no_prompt": run.get("dropped_no_prompt", 0) == 0,
+        "dropped_no_prompt": not run.get("dropped_no_prompt", []),
         "model_hash_present": bool(run.get("base_model_sha256")),
         "contract_hash_present": bool(run.get("contract_sha256")),
     }

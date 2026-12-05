@@ -372,7 +372,7 @@
   },
   {
     "id": "B42-fable-p1-stage-a-control",
-    "status": "PENDING",
+    "status": "INCONCLUSIVE",
     "command": "{python} /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable-experiments-p1/bin/train_interface.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --contract /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p1_doreco_preflight/interface_contract.json --train-manifest /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p1_doreco_manifest/train.jsonl --dev-manifest /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p1_doreco_manifest/dev.jsonl --out {run_dir} --arm B42_P1_control --embedding pretrained --p-compact 0.0 --steps 1000 --batch-size 8 --min-train-rows 64 --device cuda",
     "depends": [
       "B41-fable-p1-interface-dry-run-pocket-path-retry"
@@ -382,11 +382,17 @@
     ],
     "timeout_s": 14400,
     "result_file": "{run_dir}/results.json",
-    "hypothesis": "Matched unchanged-interface training control for Fable P1; quantify training drift and retention before interpreting mixed or compact migration."
+    "hypothesis": "Matched unchanged-interface training control for Fable P1; quantify training drift and retention before interpreting mixed or compact migration.",
+    "started_at": "2026-11-30T13:10:37.594596+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "B42-fable-p1-stage-a-control-20261130T141037Z",
+    "finished_at": "2026-11-30T13:16:09.731334+00:00",
+    "result_sha256": "74cebe3ee56b477513cea5f205a40c01ba1c02dba3a8d511d5ea2028a51e8c0b",
+    "returncode": 0
   },
   {
     "id": "B43-fable-p1-stage-a-mixed",
-    "status": "PENDING",
+    "status": "INCONCLUSIVE",
     "command": "{python} /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable-experiments-p1/bin/train_interface.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --contract /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p1_doreco_preflight/interface_contract.json --train-manifest /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p1_doreco_manifest/train.jsonl --dev-manifest /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p1_doreco_manifest/dev.jsonl --out {run_dir} --arm B43_P1_mixed --embedding pretrained --p-compact 0.5 --steps 1000 --batch-size 8 --min-train-rows 64 --device cuda",
     "depends": [
       "B42-fable-p1-stage-a-control"
@@ -397,11 +403,17 @@
     ],
     "timeout_s": 14400,
     "result_file": "{run_dir}/results.json",
-    "hypothesis": "Matched mixed original/compact segment migration with pretrained row initialization, frozen teacher z distillation, flow/EOS anchors and trainable text LUT."
+    "hypothesis": "Matched mixed original/compact segment migration with pretrained row initialization, frozen teacher z distillation, flow/EOS anchors and trainable text LUT.",
+    "started_at": "2026-11-30T13:16:10.769525+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "B43-fable-p1-stage-a-mixed-20261130T141610Z",
+    "finished_at": "2026-11-30T13:21:38.847777+00:00",
+    "result_sha256": "8f137b4009c6d79ac6d21cc1d619694df8ba74028f95b27543b99ac34dff13c0",
+    "returncode": 0
   },
   {
     "id": "B44-fable-p1-stage-a-compact",
-    "status": "PENDING",
+    "status": "SKIPPED",
     "command": "{python} /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable-experiments-p1/bin/train_interface.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --contract /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p1_doreco_preflight/interface_contract.json --train-manifest /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p1_doreco_manifest/train.jsonl --dev-manifest /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p1_doreco_manifest/dev.jsonl --out {run_dir} --arm B44_P1_compact --embedding pretrained --p-compact 1.0 --steps 1000 --batch-size 8 --min-train-rows 64 --device cuda",
     "depends": [
       "B43-fable-p1-stage-a-mixed"
@@ -412,11 +424,149 @@
     ],
     "timeout_s": 14400,
     "result_file": "{run_dir}/results.json",
-    "hypothesis": "Matched all-compact segment migration control; compare against unchanged and mixed arms before any free-running generation or promotion."
+    "hypothesis": "Matched all-compact segment migration control; compare against unchanged and mixed arms before any free-running generation or promotion.",
+    "worker_host": "spark-950f",
+    "skip_reason": "Explicit campaign priority: stop compact arm after B43 and run Neon capability oracle. Partial process terminated before scientific completion."
+  },
+  {
+    "id": "C01-neon-exp1-contrastive-oracle",
+    "status": "FAILED",
+    "command": "{python} /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/neon-experiments/exp1_contrastive_cfg_and_onpolicy/bin/run_contrastive_cfg_oracle.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --phoneme-root {root} --voice alba /home/gabriele/upb-remote-evacuation-20261129/upb-remote/voices/alba-mackenna/casual.wav --voice announcer /home/gabriele/upb-remote-evacuation-20261129/upb-remote/voices/alba-mackenna/announcer.wav --contrasts es_rhotic,cs_r_caron,it_gemination,stop_voicing --splits train,heldout --gammas=-0.75,0.0,0.5,1.0,1.5 --random-dir-gamma 1.0 --eos-source pos_cfg --seed 11 --seed 29 --max-frames 375 --device cuda --out {run_dir}",
+    "depends": [
+      "B43-fable-p1-stage-a-mixed"
+    ],
+    "allow_dependency_status": [
+      "COMPLETE",
+      "INCONCLUSIVE"
+    ],
+    "timeout_s": 14400,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Neon Exp1A: synchronized contrastive phonetic CFG under historical guided serving; gamma=0 parity, random-direction and EOS-decoupled controls.",
+    "package": "neon-experiments/exp1_contrastive_cfg_and_onpolicy",
+    "scientific_gate": "Do not run on-policy training unless positive target cue survives gamma=0 parity, random control, outer-carrier, EOS/cap and independent recognition/listening checks. Voice labels are prompt variants, not independent-speaker evidence.",
+    "started_at": "2026-11-30T13:26:29.986097+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "C01-neon-exp1-contrastive-oracle-20261130T142629Z",
+    "finished_at": "2026-11-30T13:29:54.045730+00:00",
+    "result_sha256": null,
+    "returncode": 1
+  },
+  {
+    "id": "C08-neon-exp1-contrastive-oracle-serialization-retry",
+    "status": "INCONCLUSIVE",
+    "command": "{python} /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/neon-experiments/exp1_contrastive_cfg_and_onpolicy/bin/run_contrastive_cfg_oracle.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --phoneme-root {root} --voice alba /home/gabriele/upb-remote-evacuation-20261129/upb-remote/voices/alba-mackenna/casual.wav --voice announcer /home/gabriele/upb-remote-evacuation-20261129/upb-remote/voices/alba-mackenna/announcer.wav --contrasts es_rhotic,cs_r_caron,it_gemination,stop_voicing --splits train,heldout --gammas=-0.75,0.0,0.5,1.0,1.5 --random-dir-gamma 1.0 --eos-source pos_cfg --seed 11 --seed 29 --max-frames 375 --device cuda --out {run_dir}",
+    "depends": [
+      "B43-fable-p1-stage-a-mixed"
+    ],
+    "allow_dependency_status": [
+      "COMPLETE",
+      "INCONCLUSIVE"
+    ],
+    "timeout_s": 14400,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Neon Exp1A serialization retry; same controls as C01",
+    "package": "neon-experiments/exp1_contrastive_cfg_and_onpolicy",
+    "scientific_gate": "C01 had no scientific result; interpret only after results.json and independent checks.",
+    "started_at": "2026-11-30T13:46:05.324511+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "C08-neon-exp1-contrastive-oracle-serialization-retry-20261130T144605Z",
+    "finished_at": "2026-11-30T13:49:27.407736+00:00",
+    "result_sha256": "399a6161f26a5c8b92f5ee4379ca4c2d7de4bf98c3eb7ce66b15d77feda97510",
+    "returncode": 0
+  },
+  {
+    "id": "F01-fable-p3a-tf-counterfactual-doreco",
+    "status": "FAILED",
+    "command": "{python} /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable-experiments-v2/bin/tf_counterfactual.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --manifest /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p5_doreco_all/all_fit.jsonl --path-map /root/upb-remote=/home/gabriele/upb-remote-evacuation-20261129/upb-remote --contrasts /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p5_doreco_all/contrasts.json --out {run_dir}/results.json --max-items 8 --window 6 --draws 8 --max-seconds 20 --prompt-seconds 5 --seed 20261201 --device cuda",
+    "depends": [],
+    "allow_dependency_status": [],
+    "timeout_s": 14400,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Fable P3a teacher-forced symbol accessibility on verified DoReCo speakers",
+    "package": "fable-experiments-v2/P3a",
+    "scientific_gate": "Real-speech teacher-forced diagnostic; control contrast must be positive/local before interpreting target contrasts.",
+    "started_at": "2026-11-30T13:57:18.620505+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "F01-fable-p3a-tf-counterfactual-doreco-20261130T145718Z",
+    "finished_at": "2026-11-30T13:57:40.656691+00:00",
+    "result_sha256": "31f78a695e0e1f3c59aa72ea379b71dfd364bd861664ce21d73bbaa4142fa77f",
+    "returncode": 3
+  },
+  {
+    "id": "F02-fable-p3a-tf-counterfactual-doreco-retry",
+    "status": "FAILED",
+    "command": "{python} /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable-experiments-v2/bin/tf_counterfactual.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --manifest /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p5_doreco_all/all_fit.jsonl --path-map /root/upb-remote=/home/gabriele/upb-remote-evacuation-20261129/upb-remote --contrasts /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/fable_p5_doreco_all/contrasts.json --out {run_dir}/results.json --max-items 16 --window 6 --draws 8 --max-seconds 20 --prompt-seconds 5 --seed 20261201 --device cuda",
+    "depends": [],
+    "allow_dependency_status": [],
+    "timeout_s": 14400,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Fable P3a retry with larger control sample",
+    "package": "fable-experiments-v2/P3a",
+    "scientific_gate": "Control contrast must pass both directions before interpreting target contrasts.",
+    "started_at": "2026-11-30T13:59:06.726118+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "F02-fable-p3a-tf-counterfactual-doreco-retry-20261130T145906Z",
+    "finished_at": "2026-11-30T13:59:42.763470+00:00",
+    "result_sha256": "c16c84233c06edb552eaefdc9c3a285ca99fd220bc20eedc6e9071a5d9661347",
+    "returncode": 3
+  },
+  {
+    "id": "G01-neon-exp3a-velocity-cfg-alba-pilot",
+    "status": "FAILED",
+    "command": "{python} /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/neon-experiments-v2/bin/run_velocity_cfg_factorial.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --phoneme-root {root} --voice alba_casual /home/gabriele/upb-remote-evacuation-20261129/upb-remote/voices/alba-mackenna/casual.wav --voice alba_announcer /home/gabriele/upb-remote-evacuation-20261129/upb-remote/voices/alba-mackenna/announcer.wav --contrasts es_rhotic,cs_r_caron,it_gemination,stop_voicing --max-cases 4 --seed 11 --seed 29 --contrastive-steps 2 --out {run_dir} --device cuda",
+    "depends": [],
+    "allow_dependency_status": [],
+    "timeout_s": 14400,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Exp3a separates velocity-space guidance and EOS conditioning from stock z-space CFG",
+    "package": "neon-experiments-v2/exp3a_velocity_cfg",
+    "scientific_gate": "Two Alba prompt variants are not independent speakers; interpret as mechanism diagnostic only.",
+    "started_at": "2026-11-30T14:04:58.922365+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "G01-neon-exp3a-velocity-cfg-alba-pilot-20261130T150458Z",
+    "finished_at": "2026-11-30T14:05:00.950353+00:00",
+    "result_sha256": null,
+    "returncode": 1
+  },
+  {
+    "id": "G02-neon-exp3a-velocity-cfg-alba-pilot-retry",
+    "status": "INCONCLUSIVE",
+    "command": "PYTHONPATH=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/neon-experiments-fixed-exp1:$PYTHONPATH {python} /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/shared/neon-experiments-v2/bin/run_velocity_cfg_factorial.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --phoneme-root {root} --voice alba_casual /home/gabriele/upb-remote-evacuation-20261129/upb-remote/voices/alba-mackenna/casual.wav --voice alba_announcer /home/gabriele/upb-remote-evacuation-20261129/upb-remote/voices/alba-mackenna/announcer.wav --contrasts es_rhotic,cs_r_caron,it_gemination,stop_voicing --max-cases 4 --seed 11 --seed 29 --contrastive-steps 2 --out {run_dir} --device cuda",
+    "depends": [],
+    "allow_dependency_status": [],
+    "timeout_s": 14400,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Velocity-space versus z-space guidance after restoring the exp1 package import path",
+    "package": "neon-experiments-v2/exp3a_velocity_cfg",
+    "scientific_gate": "Two Alba prompt variants are a mechanism diagnostic, not independent-speaker evidence.",
+    "started_at": "2026-11-30T14:09:42.072443+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "G02-neon-exp3a-velocity-cfg-alba-pilot-retry-20261130T150942Z",
+    "finished_at": "2026-11-30T14:14:16.173594+00:00",
+    "result_sha256": "c9ace466ce03a295e7ac13de282c99af92fd3a93e764fcee5daaa5c7713f1a7f",
+    "returncode": 0
+  },
+  {
+    "id": "FABLE-P3A-MLS-GPU-counterfactual",
+    "status": "INCONCLUSIVE",
+    "command": "{python} /home/gabriele/fable-upb-staging/fable-experiments/bin/tf_counterfactual.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --manifest /home/gabriele/fable-upb-staging/data/mls4/eval.jsonl --contrasts /home/gabriele/fable-upb-staging/fable-experiments/examples/contrasts_mls.json --out {run_dir}/results.json --device cuda",
+    "depends": [],
+    "allow_dependency_status": [],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Fable P3a real-model GPU counterfactual phonetic access on reader-disjoint MLS",
+    "package": "fable-upb-staging/fable-experiments/bin/tf_counterfactual.py",
+    "scientific_gate": "Real MLS reader-disjoint experiment; CPU validation is implementation evidence only. P3a recognizer cannot score Spanish trill/tap; use acoustic/listening controls.",
+    "started_at": "2026-11-30T14:32:07.626254+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "FABLE-P3A-MLS-GPU-counterfactual-20261130T153207Z",
+    "finished_at": "2026-11-30T14:37:57.778800+00:00",
+    "result_sha256": "e1b5602447968582000ab877306405465513356b57a6be84adc6aaea1f424f59",
+    "returncode": 0
   },
   {
     "id": "FABLE-P3B-MLS-GPU-guided-relabel-compact",
-    "status": "FAILED_INFRASTRUCTURE_PRESERVED",
+    "status": "FAILED",
     "command": "{python} /home/gabriele/fable-upb-staging/fable-experiments/bin/contrastive_guidance.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --phoneme-root {root} --manifest /home/gabriele/fable-upb-staging/data/mls4/eval.jsonl --contrasts /home/gabriele/fable-upb-staging/fable-experiments/examples/contrasts_mls.json --out {run_dir} --device cuda --max-items 4 --parity 2 --n-bins 4006 --max-frames 375 --temp 0.3 --cfg 1.0 --eos-threshold -4.0",
     "depends": [
       "FABLE-P3A-MLS-GPU-counterfactual"
@@ -428,13 +578,18 @@
     "timeout_s": 28800,
     "result_file": "{run_dir}/results.json",
     "hypothesis": "Bounded free-running contrastive guidance and relabel accessibility on real MLS carriers",
-    "failure": "Mandatory gamma=0 parity failed before audio: checked=2, max_abs_latent_diff=5.957242012023926, same_length=false; see integration/fable_v3/FABLE_P3B_FAILURE_REPORT.md.",
     "package": "fable-upb-staging/fable-experiments/bin/contrastive_guidance.py",
-    "scientific_gate": "Serving-sampler parity must pass before interpretation; Spanish trill/tap recognition is invalid, so use calibrated acoustic/listening and preservation controls."
+    "scientific_gate": "Serving-sampler parity must pass before interpretation; Spanish trill/tap recognition is invalid, so use calibrated acoustic/listening and preservation controls.",
+    "started_at": "2026-11-30T14:46:33.974330+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "FABLE-P3B-MLS-GPU-guided-relabel-compact-20261130T154633Z",
+    "finished_at": "2026-11-30T14:46:54.008256+00:00",
+    "result_sha256": null,
+    "returncode": 1
   },
   {
     "id": "FABLE-P1-MLS-GPU-dgx1-dry-run",
-    "status": "PENDING",
+    "status": "INCONCLUSIVE",
     "command": "{python} /home/gabriele/fable-upb-staging/fable-experiments/bin/train_interface.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --contract /home/gabriele/fable-upb-staging/run/contract/interface_contract.json --train-manifest /home/gabriele/fable-upb-staging/data/mls4/train.jsonl --dev-manifest /home/gabriele/fable-upb-staging/data/mls4/dev.jsonl --out {run_dir} --arm A_dgx1_dry --embedding pretrained --p-compact 1.0 --steps 2 --dry-run --device cuda",
     "depends": [
       "FABLE-P3A-MLS-GPU-counterfactual"
@@ -447,11 +602,17 @@
     "result_file": "{run_dir}/dry_run.json",
     "hypothesis": "Fable P1 contract and gradient checks on the worker-A Pocket checkout",
     "package": "fable-upb-staging/fable-experiments/bin/train_interface.py",
-    "scientific_gate": "Actual-device implementation gate only; no learning claim."
+    "scientific_gate": "Actual-device implementation gate only; no learning claim.",
+    "started_at": "2026-11-30T14:50:50.123974+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "FABLE-P1-MLS-GPU-dgx1-dry-run-20261130T155050Z",
+    "finished_at": "2026-11-30T14:52:10.169702+00:00",
+    "result_sha256": "c8cfe598f528196ca59640c30e3d14435dd22e9f4934043c600b35a62f773029",
+    "returncode": 0
   },
   {
     "id": "FABLE-P1-MLS-GPU-dgx1-compact",
-    "status": "PENDING",
+    "status": "INCONCLUSIVE",
     "command": "{python} /home/gabriele/fable-upb-staging/fable-experiments/bin/train_interface.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --contract /home/gabriele/fable-upb-staging/run/contract/interface_contract.json --train-manifest /home/gabriele/fable-upb-staging/data/mls4/train.jsonl --dev-manifest /home/gabriele/fable-upb-staging/data/mls4/dev.jsonl --embedding pretrained --device cuda --steps 1000 --out {run_dir} --arm A_dgx1_compact --p-compact 1.0",
     "depends": [
       "FABLE-P1-MLS-GPU-dgx1-dry-run"
@@ -464,6 +625,140 @@
     "result_file": "{run_dir}/results.json",
     "hypothesis": "Fable P1 compact segment interface migration on worker A",
     "package": "fable-upb-staging/fable-experiments/bin/train_interface.py",
-    "scientific_gate": "Teacher-forced training only until independent free-running retention and acoustic preservation evaluation."
+    "scientific_gate": "Teacher-forced training only until independent free-running retention and acoustic preservation evaluation.",
+    "started_at": "2026-11-30T14:52:11.209964+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "FABLE-P1-MLS-GPU-dgx1-compact-20261130T155211Z",
+    "finished_at": "2026-11-30T15:14:55.520458+00:00",
+    "result_sha256": "3d5d3a63c8792c509fa22aee1b5eb34d96f35872224b8595739a3ec40c5654cb",
+    "returncode": 0
+  },
+  {
+    "id": "FABLE-P4-MLS-GPU-es-trill-smoke",
+    "status": "INCONCLUSIVE",
+    "command": "{python} /home/gabriele/fable-upb-staging/fable-experiments/p4_acquisition/train_acquisition.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --plan /home/gabriele/fable-upb-staging/run/p4/plan.json --train-manifest /home/gabriele/fable-upb-staging/data/mls4/train.jsonl --train-table --train-layers 0,1,2,3 --device cuda --steps 2 --out {run_dir} --arm gpu_smoke --acq-share 0.5 --alpha 8 --w-contrast 1 --contrast-against twin --dry-run",
+    "depends": [
+      "FABLE-P1-MLS-GPU-dgx1-compact"
+    ],
+    "allow_dependency_status": [
+      "COMPLETE",
+      "INCONCLUSIVE"
+    ],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/dry_run.json",
+    "hypothesis": "P4 real-audio acquisition contract and CUDA gradient paths",
+    "package": "fable-upb-staging/fable-experiments/p4_acquisition/train_acquisition.py",
+    "scientific_gate": "Implementation gate only; no phonetic claim.",
+    "started_at": "2026-11-30T15:14:56.559387+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "FABLE-P4-MLS-GPU-es-trill-smoke-20261130T161456Z",
+    "finished_at": "2026-11-30T15:15:48.602400+00:00",
+    "result_sha256": "8788aec234706b53bc67c0b692f26844ff1442f4fcffc0becc6cd27ae307a3c1",
+    "returncode": 0
+  },
+  {
+    "id": "FABLE-P4-MLS-GPU-es-trill-replay",
+    "status": "INCONCLUSIVE",
+    "command": "{python} /home/gabriele/fable-upb-staging/fable-experiments/p4_acquisition/train_acquisition.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --plan /home/gabriele/fable-upb-staging/run/p4/plan.json --train-manifest /home/gabriele/fable-upb-staging/data/mls4/train.jsonl --train-table --train-layers 0,1,2,3 --device cuda --steps 1500 --out {run_dir} --arm replay_only --acq-share 0 --alpha 0 --w-contrast 0",
+    "depends": [
+      "FABLE-P4-MLS-GPU-es-trill-smoke"
+    ],
+    "allow_dependency_status": [
+      "COMPLETE",
+      "INCONCLUSIVE"
+    ],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "P4 preservation/drift floor without target acquisition supervision",
+    "package": "fable-upb-staging/fable-experiments/p4_acquisition/train_acquisition.py",
+    "scientific_gate": "Teacher-forced pilot control; no trill claim without free-running calibrated acoustics.",
+    "started_at": "2026-11-30T15:15:49.641958+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "FABLE-P4-MLS-GPU-es-trill-replay-20261130T161549Z",
+    "finished_at": "2026-11-30T15:43:47.970226+00:00",
+    "result_sha256": "49fd2788c7d2418c8fdffadc367a414aeab4735f5e5e9c965ac6326d8487d6fc",
+    "returncode": 0
+  },
+  {
+    "id": "FABLE-P4-MLS-GPU-es-trill-local-contrast",
+    "status": "INCONCLUSIVE",
+    "command": "{python} /home/gabriele/fable-upb-staging/fable-experiments/p4_acquisition/train_acquisition.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/mynah-s2s/third_party/xproj/pocket-tts --plan /home/gabriele/fable-upb-staging/run/p4/plan.json --train-manifest /home/gabriele/fable-upb-staging/data/mls4/train.jsonl --train-table --train-layers 0,1,2,3 --device cuda --steps 1500 --out {run_dir} --arm local_contrast --acq-share 0.5 --alpha 8 --w-contrast 1 --contrast-against twin",
+    "depends": [
+      "FABLE-P4-MLS-GPU-es-trill-smoke"
+    ],
+    "allow_dependency_status": [
+      "COMPLETE",
+      "INCONCLUSIVE"
+    ],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Local shared-noise phonetic acquisition of Spanish trill with preservation",
+    "package": "fable-upb-staging/fable-experiments/p4_acquisition/train_acquisition.py",
+    "scientific_gate": "Require replay control, free-running serving evaluation, calibrated acoustics and preservation/listening.",
+    "started_at": "2026-11-30T15:43:49.011217+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "FABLE-P4-MLS-GPU-es-trill-local-contrast-20261130T164349Z",
+    "finished_at": "2026-11-30T16:20:57.459433+00:00",
+    "result_sha256": "3b2cdc7da1d7c0829b910ac8667a792e5ef97ad1e47cd98c0adbc9149bec51b9",
+    "returncode": 0
+  },
+  {
+    "id": "FABLE-P4-MLS-GPU-es-trill-eval",
+    "status": "FAILED",
+    "command": "{python} /home/gabriele/upb-remote-evacuation-20261129/coordinator/run_p4_eval.py {run_dir}",
+    "depends": [
+      "FABLE-P4-MLS-GPU-es-trill-local-contrast"
+    ],
+    "allow_dependency_status": [
+      "COMPLETE",
+      "INCONCLUSIVE"
+    ],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/summary.json",
+    "hypothesis": "P4 local shared-noise acquisition changes the Spanish trill while preserving surrounding speech",
+    "package": "fable-upb-staging/fable-experiments/p4_acquisition/eval_acquisition.py",
+    "scientific_gate": "Require paired teacher-forced evidence, serving-decoder free-running behavior, calibrated acoustic measures, preservation and listening; CTC trill/tap score is invalid alone.",
+    "started_at": "2026-11-30T16:20:58.501858+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "FABLE-P4-MLS-GPU-es-trill-eval-20261130T172058Z",
+    "finished_at": "2026-11-30T16:27:04.576560+00:00",
+    "result_sha256": "34cb8360c3fcdaef2eec77fd21ead82f53ab7a488fe3353df173b2d6d44eb8cc",
+    "returncode": 2
+  },
+  {
+    "id": "R4-neon-exp3b-voice-prefix-3voices-4langs",
+    "status": "FAILED",
+    "command": "{python} /home/gabriele/fable-upb-staging/cross-audit/audit/neon/neon-experiments-fixed/exp3b_voice_prefix_disentanglement/bin/run_voice_prefix_diagnostic.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/tyger-lab/pocket-delta/src/pocket-tts --phoneme-root {root} --voice it_8842 it /home/gabriele/frankenstein-lab/phon/mls_itv/audio/8842_7720_000136.flac --voice it_12428 it /home/gabriele/frankenstein-lab/phon/mls_itv/audio/12428_11418_000103.flac --voice it_8294 it /home/gabriele/frankenstein-lab/phon/mls_itv/audio/8294_8906_000000.flac --voice es_11228 es /home/gabriele/frankenstein-lab/phon/mls_esv/audio/11228_10604_000003.flac --voice es_12428 es /home/gabriele/frankenstein-lab/phon/mls_esv/audio/12428_12700_000014.flac --voice es_11545 es /home/gabriele/frankenstein-lab/phon/mls_esv/audio/11545_10604_000009.flac --voice nl_4174 nl /home/gabriele/frankenstein-lab/phon/recipe_eu/data/nl/audio/4174_9412_000000.flac --voice nl_8331 nl /home/gabriele/frankenstein-lab/phon/recipe_eu/data/nl/audio/8331_7242_000013.flac --voice nl_2450 nl /home/gabriele/frankenstein-lab/phon/recipe_eu/data/nl/audio/2450_10026_000795.flac --voice pt_533 pt /home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/533_5270_000005.flac --voice pt_5705 pt /home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5705_4811_000003.flac --voice pt_12249 pt /home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12249_10229_000149.flac --out {run_dir} --max-cases 6 --seed 11 --seed 29 --cfg 2.0 --temp 0.3 --eos-threshold -1.0 --eos-countdown 1 --max-frames 375 --voice-sec 5.0 --device cuda",
+    "depends": [],
+    "allow_dependency_status": [],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Voice-prompt scrambling changes phonetic realization without losing speaker identity under the verified serving regime.",
+    "package": "neon-experiments-fixed/exp3b_voice_prefix_disentanglement",
+    "scientific_gate": "At least three reader voices per language; native and cross-language cases; compare prompt scrambling, calibrated acoustic cues, speaker/prosody similarity, duration and cap rate.",
+    "started_at": "2026-11-30T17:34:12.369285+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "R4-neon-exp3b-voice-prefix-3voices-4langs-20261130T183412Z",
+    "finished_at": "2026-11-30T17:34:14.399974+00:00",
+    "result_sha256": null,
+    "returncode": 1
+  },
+  {
+    "id": "R4-neon-exp3b-voice-prefix-3voices-4langs-R1",
+    "status": "INCONCLUSIVE",
+    "command": "{python} /home/gabriele/fable-upb-staging/cross-audit/audit/neon/neon-experiments-fixed/exp3b_voice_prefix_disentanglement/bin/run_voice_prefix_diagnostic.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts --phoneme-root {root} --voice it_8842 it /home/gabriele/frankenstein-lab/phon/mls_itv/audio/8842_7720_000136.flac --voice it_12428 it /home/gabriele/frankenstein-lab/phon/mls_itv/audio/12428_11418_000103.flac --voice it_8294 it /home/gabriele/frankenstein-lab/phon/mls_itv/audio/8294_8906_000000.flac --voice es_11228 es /home/gabriele/frankenstein-lab/phon/mls_esv/audio/11228_10604_000003.flac --voice es_12428 es /home/gabriele/frankenstein-lab/phon/mls_esv/audio/12428_12700_000014.flac --voice es_11545 es /home/gabriele/frankenstein-lab/phon/mls_esv/audio/11545_10604_000009.flac --voice nl_4174 nl /home/gabriele/frankenstein-lab/phon/recipe_eu/data/nl/audio/4174_9412_000000.flac --voice nl_8331 nl /home/gabriele/frankenstein-lab/phon/recipe_eu/data/nl/audio/8331_7242_000013.flac --voice nl_2450 nl /home/gabriele/frankenstein-lab/phon/recipe_eu/data/nl/audio/2450_10026_000795.flac --voice pt_533 pt /home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/533_5270_000005.flac --voice pt_5705 pt /home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/5705_4811_000003.flac --voice pt_12249 pt /home/gabriele/frankenstein-lab/phon/recipe_eu/data/pt/audio/12249_10229_000149.flac --out {run_dir} --max-cases 6 --seed 11 --seed 29 --cfg 2.0 --temp 0.3 --eos-threshold -1.0 --eos-countdown 1 --max-frames 375 --voice-sec 5.0 --device cuda",
+    "depends": [],
+    "allow_dependency_status": [],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Voice-prompt scrambling changes phonetic realization without losing speaker identity under the verified serving regime.",
+    "package": "neon-experiments-fixed/exp3b_voice_prefix_disentanglement",
+    "scientific_gate": "At least three reader voices per language; native and cross-language cases; compare prompt scrambling, calibrated acoustic cues, speaker/prosody similarity, duration and cap rate. Retry R1 uses the verified evacuated Pocket checkout after the prior path-only implementation failure.",
+    "started_at": "2026-11-30T17:35:15.466991+00:00",
+    "worker_host": "spark-950f",
+    "run_id": "R4-neon-exp3b-voice-prefix-3voices-4langs-R1-20261130T183515Z",
+    "finished_at": "2026-11-30T17:39:39.555448+00:00",
+    "result_sha256": "b2a28721cfea6dce4837216a33c97b305212d1fbac90c954bb4624ad11c33b44",
+    "returncode": 0
   }
 ]

@@ -2,22 +2,57 @@
 
 ## Executive conclusion
 
-The project has established a reproducible multilingual Pocket-TTS research
-and adaptation environment, but has not demonstrated a promotion-level local
-phonetic repair. The strongest supported architectural result is narrower:
-explicit phonetic/timeline conditioning can causally alter the Pocket flow
-trajectory, and a text-derived frame timeline produced an exploratory positive
-trend on a calibrated-but-imperfect Beja quantity battery. It also caused
-global duration/EOS side effects. The Phase 9 preservation regularizer did not
-solve those side effects. No adapter, residual, controller or donor pack
-should be described as a verified Spanish trill, Italian gemination or
-universal phonetic capability.
+The retrospective campaign audit changes the canonical interpretation. The
+strongest deployed-model result is now a bounded positive: canonical segment
+interfaces are readable by the pretrained backbone at the verified serving
+regime, with language-specific costs and no stopping/duration failure; table
+training adds little globally but repairs specific compact-interface losses.
+P4 local-contrast is a valid negative for preservation at its tested strength,
+while acquisition of a new contrast remains untested. The old P5a probe
+numbers and C24 attention interpretation are withdrawn because their
+measurements were invalid. The campaign therefore returns to acquisition and
+composition under explicit R0–R4 recovery contracts rather than treating
+earlier starved or mis-measured negatives as architectural conclusions.
 
 Evidence labels used here: `PASS` means the implementation/data contract was
 verified; `EXPLORATORY` means the mechanism ran or a proxy moved; `NEGATIVE`
 means the stated hypothesis failed under its controls; `INCONCLUSIVE` means
 measurement or generalization prevents a decision; `NOT PROMOTED` means no
 release-quality phonetic claim is justified.
+
+## Retrospective audit reconciliation — 2026-11-30
+
+- **P1 / canonical interface:** recovered recognition is valid per language.
+  The no-training compact interface costs paired PER `+0.010` Spanish,
+  `+0.036` Italian and `+0.024` Dutch, with unchanged lengths and no caps;
+  Portuguese remains evaluator-invalid. Training is not a global improvement,
+  but phone-level analysis recovers Dutch `e`/`o` deletion and Italian `r`
+  costs: 1000-step table training reduces the Dutch `e` excess from about
+  `.434` to `.176` and removes `o` from the flagged list. Original-ID
+  retention remains intact. This is bounded interface evidence, not phonetic
+  acquisition or universal transfer.
+- **P4 / local contrast:** Spanish cells are valid and local contrast harms
+  preservation: paired PER deltas are `+0.146` seen-word, `+0.064` novel-word
+  and `+0.108` twin, while replay is neutral. The recognizer cannot measure
+  tap/trill acquisition; the result must not be generalized beyond tested
+  preservation. The 150 preserved WAVs remain available for calibrated
+  acoustic analysis and listening.
+- **Withdrawals:** D06, `FABLE-P5A-MLS-GPU-layer-probe`, the sample-size
+  reconciliation, P5b's layer-14 analogy and C24's target-attention claim are
+  invalid. The corrected P5a 300-row result passes built-in noise and
+  derangement nulls: embedding/layers 0–2 are at chance, structure rises at
+  layers 3–8 and plateaus thereafter. It is linear feature-organisation
+  evidence only. The required follow-up is a 1000-row, five-shuffle replication
+  with the built-in nulls.
+- **Measurement contract:** use corrected recognition reaggregation with
+  language and contrast validity split; recover Omni WER/CER from existing
+  audio without generation reruns; use calibrated acoustics and blinded
+  listening for Italian length and Spanish tap/trill. A single failed language
+  or contrast cell no longer voids the entire run.
+- **Reference regime:** the explicit serving contract and verification source
+  are in `artifacts/campaign_20261130/serving_reference.json`. It is the
+  effective configuration read from the completed P1 result, not a silent
+  assumption from `model.yaml`.
 
 ## Immutable foundation and operational evidence
 

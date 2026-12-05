@@ -7,130 +7,278 @@ The parent release repository is read-only in this environment and is not
 modified. Any execution mirror is configured locally; this directory is the
 authoritative source and registry.
 
-Status: active portable campaign; C01–C30 are recorded as evaluator,
-controlled-supervision and compositionality diagnostics. No promotion gate has
-passed. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
+## Plan at 2026-12-04 midday (dated block; supersedes the morning block's priorities)
+
+Two tracks (details in the linked documents; deployment gates unchanged, baselines immutable, no release):
+- **Worker A — universal backbone** (`UNIVERSAL_BACKBONE_ROADMAP.md`): U1 H1KV-x (power) → U2 prompt decomposition →
+  U3 held-out emphatic (Q5) → U4 Tamil/Hindi donor reuse (probe validation on real Hindi first) → U5 shared-symbol
+  realisation probe + clean K2 → U6 probe calibration on native Arabic speech → U7 multi-donor redundancy (Kabyle vs
+  Kabyle + Arabic vs many speakers) → U8 speaker-invariant objective only if U7 says data is not enough. U6 / U7 need an
+  owner decision on the Arabic corpus.
+- **Worker B — stabilisation / integration** (`INTEGRATION_PLAN.md`): finish PX → selectors → CUM3; then frozen shared
+  panel; C1 generation factorial (prompt × guidance × head); post-adaptation 2 × 2 (Q2) incl. replay-only head-refit
+  test; C2 acoustic candidate (additive delta merge test first, head refit, one realignment with an emphatic held out).
+- Milestone C (cumulative acquisition) stays BLOCKED until a corrected adaptation passes the full gate (unchanged).
+
+## State at 2026-12-04 morning (dated block; details `ACQUISITION_PLAYBOOK.md` §6, `EOS_PLAYBOOK.md` §7–8, `NEXT.md`)
+
+Evaluator limits (apply to every line): recogniser content calibrated for cs de en es fr it only (others
+exploratory); leakage detectors uncalibrated → lower bounds ("not detected", never "absent"); hidden-state probes
+validated on their own language and cells only (Kabyle ħ|h probe does not transfer); contrasts of the 23 original
+languages NOT MEASURED; **no listening anywhere**. One training seed per arm.
+
+- **Validated (on the evidence above):** corrected replay removes the backbone damage (G9: adapter −.021 [−.037, −.006],
+  replay-only +.007; root cause SUPPORTED); Tamil acquisition kept (ɻ .11 → .81); Kabyle acquisition by the adapter
+  (ħ|h .37 → .98, ðˤ .06 → .95, q .16 → .72; table-only barely moves → acquisition); full adaptation gate with frozen
+  rule (sha dd3d752c) fails both known-bad references; Kabyle realigned encoder PRESERVED (−.007 [−.025, +.011]);
+  clean-conditioning retrain: no measurable conditioning effect on calibrated languages → released UPB-23 NOT replaced.
+- **Blocked, and why:** cumulative acquisition (CUM / CUM2) — Tamil full gates INCONCLUSIVE only on 1–2-frame empty
+  outputs of short items (AGTA +.0081 [.000, .019] vs .01); Kabyle K1 FAIL (h judged ħ +.23), K2 balanced INCONCLUSIVE
+  (h −.02 [−.21, +.17], 22 sentences: low power). Not worked around; gates not weakened.
+- **Pending:** KC contrastive arm readout (AGKC); TAE Tamil EOS head refit + frozen full gate; Kabyle access through the
+  realigned encoder (KR4r / KR9r); extended independent evaluation sets for low-power cells
+  (`overnight/power_and_reconnect.md`); extended clean-conditioning A/B (`overnight/eval_recovery2.md`); STIT commits on
+  `integration/2026-12` (EOS calibration dimension, coverage-loss, twin confusion, recipes) awaiting owner review / GO.
+- **Next gates:** Tamil — TAE full gate (or an extended short-item set) must PASS completeness; Kabyle — AGKC or an
+  extended h cell must PASS 5a; only both PASS (frozen rule, flags carried) unlock a cumulative chain bound to them
+  (owner GO given 2026-12-04 for that case). Any cleaned manifest: `stit coverage-loss` before training.
+
+## Canonical direction since 2026-12-03 (supersedes the execution order below)
+
+Full assessment, estimates and designs: `DIRECTION_20261203.md`. Dated results: `NEXT.md`.
+
+**Objective (restored).** One compact shared acoustic backbone trained on purpose to represent the widest practical
+range of speech sounds; a compositional phonetic interface (UPB) to access and combine them; context-aware G2P; light
+optional language components (profile, embedding, FiLM, adapter) for language-specific realisation (allophones,
+stress, rhythm, tone, duration); targeted acquisition when a capability is missing, taught once and tested for reuse;
+no full backbone per language. Not "Pocket TTS fine-tuned on more languages".
+
+**Five dimensions, never merged into one PER:** acoustic competence, phonetic access, controllability, acquisition,
+generation robustness.
+
+**Two tracks.**
+- Track A, worker A: consolidation and release readiness of the current generation (Mixed23 + UPB-23). A1 EOS head
+  refit (D1) transferred to Mixed23 / UPB; A2 onset guidance schedule; A3 voice-prompt preparation; A4 regression
+  suite; A5 release candidate and model-card corrections (staged only); A6 owner listening. Then remaining research
+  by value (guidance distillation on the released encoder first).
+- Track B, worker B: next-generation acoustic backbone, starting with direct capability acquisition on Tamil
+  retroflexes from immutable Mixed23. B0 probe evaluator; B1 re-read of earlier generations; B2 data; B3 staged arms
+  (targeted / ordinary / replay-only / table-only, 2–4 GPU-hours, checkpoints, early stop); B4 readout; B5 released
+  UPB encoder on the updated backbone, then minimal adaptation; B6 reuse in other languages and rerun of earlier
+  negatives; B7 next capability from the atlas.
+- Shared CPU: STIT integration, training-data audit, coverage atlas (inventory / labelled / demonstrated), donor
+  language ranking, capability-balanced manifests, independent evaluators.
+
+**Track A, second phase (owner brief 2026-12-03 16:25): remaining generation defects, CPU first.** Defects: prompt
+leakage, wrong initial phone, premature or missing content, internal pauses, abnormal duration, voice / text
+conditioning interference. Method: existing audio, saved trajectories, model inspection, calibrated STIT diagnostics;
+then inexpensive localized corrections in the spirit of the EOS repair (conditioning separation, guidance schedules,
+targeted projections, small trainable parts, localized adapters), each tested against matched controls and the
+regression gates; nothing assumed to work. First hypothesis under test (A7): text and voice guidance can be
+separated at inference because training dropped them independently; the served rule amplifies text and voice jointly
+against the null branch, and at the first frame the voice term dominates. GPU work is queued behind running jobs with
+a budget and gates. Validated repairs become playbooks (`EOS_PLAYBOOK.md` is the first), new defects become STIT cases.
+Official documentation: `docs/upb/` on local branch `docs/upb` (publication-ready, no private detail; not pushed).
+The experiment ledger is synchronised from the queue files by `scripts/sync_ledger.py`.
+
+**Track S (shared CPU, mandatory): speech data and evaluation quality infrastructure = `mynah-stit`** (owner brief
+2026-12-03 13:40). STIT is model-independent research infrastructure, not an optional utility. Rules:
+- Before any substantial training or phonetic experiment: dataset integrity, acoustic quality, IPA labels, speaker
+  metadata and train / evaluation separation validated; actual phonetic exposure and effective sampling audited; the
+  evaluator shown to measure the intended contrast on independent real speech, with its limits recorded.
+- Every newly found dataset defect, generation failure or evaluator weakness becomes a reusable diagnostic or a
+  regression case. No new disposable scripts where a STIT module exists.
+- CPU-first, cached, resumable, modular; optional GPU backends; structured manifests; automatic tagging;
+  non-destructive repair (proposals, never edits); targeted human review instead of blanket listening.
+- Existing open-source components are evaluated before writing new ones: VERSA (runner prototype exists), TAPA,
+  quality estimators (NISQA, DNSMOS, UTMOS), VAD (Silero), forced alignment, phone recognisers, SSL probes.
+- Triage and reliable measurement before filtering; rare phones, legitimate variants and originals are preserved.
+
+**S0 DONE and PUBLISHED 2026-12-03:** GitHub `main` of mynah-stit = ed3e347 (fast-forward from 0014fdf, no force; tag
+`v0.1.0` unchanged; verified from a fresh clone: 444 tests pass, `stit capabilities` lists 87 entries, pip install
+from `@main` works). Local branch `integration/2026-12` (worktree `mynah-stit-wt-integration`); `release/v0.1.0` already contained `mvp` and both research lines, so the statement below that they were
+"never merged" was wrong: they were merged on 2026-11-28 but not used. New commands: `capabilities`, `observe-audio`,
+`observe-recognition`, `calibrate-recognition`, `regress`, `align-phones`, `contrast-validate`, `scan`, `atlas`.
+Results in `NEXT.md`. Still open: S2 remainder, S4 (queue preflight wiring), calibration of content measures (needs
+≥ 20 real references per language), speaker and prompt-leak calibration cells, VAD cross-check of energy estimates.
+
+State found 2026-12-03 (the reason for step S0): STIT work lives on four lines — `mvp`
+(integrity, EOS, supervision, gates, phonemes), `release/v0.1.0`, `research/phonetic-roundtrip` (`stit.inventory`:
+reference inventory and ORTHOGRAPHY-RULE audit of IPA labels with exposure weights; `prompt_quality`, `ctc_tail`,
+`gross`, `tolerance`, `nuclei`, `dsp_features`) and `research/versa-adapter` (`contrast`: validation of an acoustic
+cue on real speech with word bootstrap, permutation null, unseen-word and unseen-corpus tests, and paired comparison
+on minimal pairs; `calibration` registry; `observation` schema; `suite`; `selftest` fault injection; VERSA runner with
+a licence whitelist, cache and memory guard). Several scripts written during the UPB campaign duplicate these.
+
+Steps: **S0** consolidate the research lines into one branch (owner decision: it creates merge commits in the STIT
+repo). **S1** express today's cases in the existing formats instead of scripts: Tamil orthography rules for
+`stit.inventory` (finds the alveolar-geminate → ʈ label defect); the hidden-state retroflex probe as a `contrast`
+validation + `calibration` cells; the Mixed23 exposure atlas through `phonemes` / `inventory` exposure. **S2** move in
+what STIT lacks, as modules with fixtures: generated-audio timing and stop flags, utterance-initial phone check by
+position, chance-level control, prompt-echo metric, EOS-head trajectory labelling, guidance-schedule probe, voice-prompt
+preparation check. **S3** training-audio scan of the Mixed23 corpus (level, SNR, silence, clipping, speech share by
+language and source), cached and resumable. **S4** gate: `stit` reports are a required input of every queued training
+job (preflight), and of every evaluator used for a claim. Adding STIT as a dependency of the public engine still
+needs the owner's GO.
+
+**S5 (owner brief 2026-12-03 15:20): the multilingual CTC ASR already on both lab hosts (1B and 3B checkpoints,
+existing inference code) becomes an optional STIT backend** — orthographic transcription, WER / CER, missing content,
+repetition, truncation, prompt leakage from prompt and output transcripts, dataset audio / transcript consistency,
+CTC alignment where reliable; a 1B → 3B cascade for uncertain cases; batching, caching, configurable model paths,
+optional GPU. Reuse the local checkpoints and code, no new download. Calibrated per language on independent real
+speech (African languages and Pidgin included; advertised coverage is not validated accuracy). Orthographic ASR stays
+separate from acoustic phone recognition: ASR text passed through G2P is never an audio-to-IPA measurement. DONE
+and published 2026-12-03 (`main` 5f0a405); calibration cells so far: nine African languages + Tamil at n = 10; prompt
+leak has no valid detector yet.
+
+**Segmentation contract (2026-12-03 evening).** Phones are compared and counted under `stit.ipa-seg/1` (lossless:
+every modifier stays with its base; equivalences are a declared, named layer in the report header). The project's
+`upb_iface.ipa.phone_string` is lossy (52 collapsed contrast groups) and is frozen for reproducing past numbers only.
+It never touched the backbone's labels or tokenizer; the encoder keeps the marks as features (weakly for
+pharyngealised and dental; prenasalisation misattached; ç and click prefixes correct only from feature version 2).
+Past retention conclusions stand (differences move ≤ .01); absolute error rates in languages with many marked phones
+were optimistic by up to .14; marked contrasts are not measurable with the phone recogniser.
+
+**Evaluator limits in force (2026-12-03; registry on worker B `regression/stit_integration/`, rules binding for every
+readout).**
+- The phone recogniser's content measures are calibrated on real read speech only for cs, de, en, es, fr, it
+  (`content_missing`), and de, en, es, fr, ha, it (`first_phone_bad`). In every other language PER and first-phone
+  rates are an EXPLORATORY diagnostic: usable to compare matched arms, never as evidence of improvement or regression
+  on their own, and never as an absolute level.
+- Not supported by the recogniser: clicks (not in its vocabulary), ɬ (not emitted on real speech). Not calibrated:
+  ʎ, Spanish tap / trill, length, stress, tone.
+- Retroflex probes (Tamil, layer fixed in advance): ɖ / d and ɻ / r valid; ʈ / t valid word-medially only; ɭ / l valid
+  pooled and word-finally; ɳ / n NOT valid. A calibration whose configuration was chosen on its held-out data is void.
+- Prompt-echo metric: no false positives, low sensitivity → echo counts are lower bounds; the gate is UNSUPPORTED.
+- Energy "near-silent" flags mark quiet speech, not silence (VAD cross-check); speaker similarity is not calibrated.
+- A "no effect" conclusion from an evaluator without a valid calibration cell is not allowed (the Tamil acquisition of
+  2026-12-01 was misread this way for two days).
+
+**Tamil evaluation sets.** The corpus repeats sentences across speakers: of 257 speaker-disjoint evaluation rows, 174
+share their text with a training row. Readouts therefore report (a) speaker-disjoint, by seen / novel word, and (b) the
+strictly text-disjoint subset `run/ta2/ta_eval_text_disjoint.jsonl` (83 rows, 11 speakers; plan `run/ta2_disjoint/`,
+55 planned items). Future acquisition sets are split by speaker AND by sentence text at preparation time. Earlier
+experiments are kept and re-read, not discarded.
+
+**Research opportunity for track S (owner, 2026-12-03; not a validated solution): prompt-leak detection by local
+acoustic-content matching.** Frame-level SSL features (WavLM / XLS-R) of the voice prompt matched against the start of
+the generated audio with subsequence DTW; calibrated against same-speaker different-content controls (so that voice
+similarity alone does not fire it) and planted-echo positives. Motivation: both existing detectors failed
+calibration (phone 3-gram overlap: low sensitivity; ASR text overlap: rejected everywhere).
+
+**BLOCKED since 2026-12-03 20:40 (owner): no cumulative acquisition until one corrected backbone adaptation passes the automatic preservation gate (`regression/preserve_gate.py`: paired per-language content, voice, cap; plus contrast preservation, completeness, prompt leakage and speaker similarity before any promotion).**
+
+**Milestone C: cumulative phonetic acquisition (owner, 2026-12-03 19:40; starts when Tamil and Kabyle are each
+validated on their own, with a second seed and the evaluator checks).** Question: can capabilities be added one after
+another to one backbone without losing the earlier ones, and what does each addition cost on the text side?
+- Arms, all from immutable Mixed23, same data, steps and seeds: `independent` (Mixed23 → Tamil; Mixed23 → Kabyle,
+  already run), `sequential` (Mixed23 → Tamil → Kabyle: the Kabyle adapter trained on the merged Tamil backbone, with
+  Tamil rows in the replay role), `sequential-reversed` (→ Kabyle → Tamil) if the first shows an order effect,
+  `joint` (Tamil + Kabyle rows together) only if sequential loses something; `sequential without Tamil in replay` as
+  the forgetting control.
+- Readouts, each with its calibrated cells only: Tamil probes after the Kabyle step (retention of an ACQUIRED
+  contrast: ɻ) and of the ACCESS contrasts (ɖ, ʈ); Kabyle probes; the 23 original languages (voice, timing flags,
+  content where calibrated); encoder compatibility = released encoder, Tamil-realigned encoder and a twice-realigned
+  encoder on the cumulative backbone; cost of each incremental realignment in steps (curve at 200 / 400 / 800).
+- Reference for degradation (owner, 20:20): every later stage is compared with the ORIGINAL single-step acquisition
+  checkpoint of each capability (same items, seeds, probes), not only with the immediately preceding stage; reported
+  per stage: target rate, twin-phone confusion (twin judged as the marked member and the reverse), and cumulative
+  forgetting = original − current, for acquired and for access contrasts and for the 23 languages.
+- Gates: no arm is read before its evaluator cells are validated on real speech; retention of an earlier acquired
+  contrast below 80 % of its single-step value = FAIL for that arm; any FAIL / long-trail / empty regression on the 23
+  languages blocks.
+- Budget (estimate from the Tamil and Kabyle timings): about 40 min per adapter stage, 16 min per realignment, 20–30
+  min per readout; the sequential + control + readouts ≈ 3 GPU-hours on one machine.
+- Access first (owner, same brief): before any backbone stage for a new sound, run the access-only route on the
+  UNMODIFIED backbone (table-only, then the encoder realigned to that table; or the encoder alone with the flow loss)
+  and adapt the backbone only for what stays below the real-speech rate. Being tested on Tamil (`B7-*`).
+- Guidance selection: the final inference rule is chosen on a JOINT table (first phone by position, echo,
+  completeness / EOS, speaker similarity, normal sentences), never on one measure.
+
+**Three levels of phonetic coverage (owner, 2026-12-03 19:15; for STIT and the future backbone), never merged:**
+(a) symbolic label exposure (the symbol is in the training labels); (b) verified acoustic exposure (independent
+evidence that the recordings behind those labels contain the sound); (c) controllable generative capability (the model
+produces it on request, measured by a calibrated evaluator). Examples that separate them: Korean `q` (30k label
+tokens, probably not a uvular: (a) without (b)); the retroflex lateral ɭ (no label, no token, yet generated in 63–81 %
+of cases: (c) without (a)); Tamil ɻ after adaptation ((c) through the adapter's table, not through the frozen encoder
+until realigned). Permanent cases to verify before any global correction: the Korean `q` label, and the project
+segmenter dropping the pharyngealisation mark (and possibly other modifiers).
+
+**Classification of open work.**
+- Release blockers: A1–A6.
+- High value on the current backbone: guidance distillation on the released encoder; feature version 2 readout;
+  L3 variance seeds (running).
+- Direct acquisition: B0–B7.
+- Data / STIT: prompt and output audit, timing flags, evaluator validity, onset-by-position check, echo metric, probe
+  calibration, exposure atlas, training-audio scan.
+- Better on a stronger backbone: more transfer seeds, controllability beyond K2, language-realisation component
+  (Neon D4 / DeepSeek E-LANG), clicks / ejectives / tone, multi-teacher consolidation, meta-training, grafting.
+- Speculative, low priority: gradient-conflict analysis, monotonic attention prior, occupancy contract, re-keying.
+
+**Gates.** No public change, no reconstruction campaign and no long backbone run without the owner's review of: the
+release candidate + listening (track A), the Tamil readout B4 and the training-audio scan (path A evolution vs path B
+reconstruction; small comparison designed in `DIRECTION_20261203.md` section 8). Existing public artifacts stay
+reproducible; Mixed23 and released encoders are immutable.
+
+Status before 2026-12-03: active recovery campaign after the independent Fable retrospective.
+The old C01–C30 sequence is historical evidence, not the current execution
+order. Immutable Mixed23 parent: SHA `08d0698a...840d7e`; tokenizer SHA
 `d2acc81a...1f7d66`.
 
-Execution update: P0 is complete. Corrected guided/unguided generation A16 and
-per-head attention B18 are complete at the artifact level; their queue
-classifier status is `INCONCLUSIVE` because these diagnostic entries did not
-declare pass statuses. A13–A15 and B12–B17 are preserved as pre-artifact
-implementation failures, not scientific negatives. The next decision uses
-A16/B18 plus independent acoustic and recognition audits before negative-CFG,
-Best-of-N or training.
+The verified reference serving configuration is recorded in
+`artifacts/campaign_20261130/serving_reference.json` and is taken from the
+actual completed P1 retention result, not inferred from `model.yaml`:
+`PhonemeBatchTTS`, bare IPA/no terminal period, temperature `0.3`, CFG `2.0`,
+EOS threshold `-1.0`, countdown `1`, one flow step, 375-frame cap and a
+5-second voice prompt. Every new free-running result must record this config
+or an explicit override.
 
-## Current compact discriminative block
+## Recovery campaign R0–R4
 
-This is the current execution order. It is deliberately short and diagnostic;
-the old C01–C30 queue below remains historical evidence.
+The audit changes the dependency graph. P1 is a bounded positive for canonical
+segment interfaces; P4 local-contrast is a bounded preservation negative at
+the tested strength; the old P5a values and C24 interpretation are withdrawn.
+The two GPU tracks are independent and representation work is not blocked on
+R0.
 
-0. **P0 CPU pre-check.** Audit tokenizer coverage, byte fallback, standalone
-   frequencies, multi-phone pieces and prefix lengths for current Unigram,
-   gesture and compact-segment-plus-modifier schemes. Add executable EOS/mask
-   and gradient-path contract tests. Do not launch a run until the remote
-   queue ledgers are rechecked.
-1. **A1–A4 on Worker A.** On the verified guided decoder (`cfg=2.0`,
-   temperature `.3`, EOS `-1.0`, countdown `1`), compare guided vs unguided
-   and natural carriers vs isolated/OOD strings using Czech length/`ř`,
-   Italian gemination, Spanish tap/trill, selected African contrasts and
-   stop voicing. Add cross-language relabelling (`pˈerːo`) and a disposable
-   negative-phonetic-CFG/deterministic-`z`-distance probe. Run best-of-N only
-   with a held-out, real-speech-calibrated selector. Read out transcript,
-   target cue, neighbor preservation, EOS, duration and intelligibility.
-2. **B1–B2 on Worker B.** Run length-stratified inference-only segmentation
-   arms: existing pieces, forced gesture/character only where native rows
-   exist, and compact segments with simultaneous modifiers bound and sequential
-   modifiers separately ablated. In parallel, extract all 24×16 attention
-   heads plus mid-layer representations on Mixed23 and the upstream English
-   24-layer teacher, with teacher-forced and guided free-running controls.
-3. **Decision gate.** Treat negative CFG, best-of-N and attention as
-   accessibility/alignment hypotheses, never proof of a motor primitive. Use
-   real-speech class-blind instruments, free recognition and listening; never
-   CTC non-blank occupancy as duration. Require held-out voices/contexts and
-   report `>50`-token failures separately.
-4. **Conditional implementation.** If A/B identify an accessible interface,
-   migrate with mixed segmentation and corrected EOS supervision. Compare
-   atomic vs factorized compact segments at identical granularity, with
-   shuffled-feature, wrong-language, seen/held-out-combination and optional
-   `E_lang`-dropout controls. Keep simultaneous and sequential composition
-   separate. Use C28–C30 as design evidence, not end-to-end evidence.
-5. **Conditional acquisition.** If guided rollouts expose a weak but selectable
-   contrast, run the small D1-style on-policy phonetic distillation with
-   multilingual replay. Defer SPARC, large auxiliary models, runtime dwell
-   hooks and new controllers unless these cheaper paths fail. Budget the block
-   at roughly 12–18 aggregate GPU-hours, subject to measured throughput.
+1. **R0 — establish measurable deficits.** Use the recovered P1 phone-
+   competence table as the four-language baseline, then evaluate fresh base
+   generations in 6–8 languages including coverage outside the base model's
+   training set. Add calibrated acoustic measures for Spanish tap/trill and
+   Italian length, with real-speech calibration first. Stop if no phone has
+   excess error ≥0.15 on ≥30 tokens and is confirmed by listening; do not run
+   acquisition without a target.
+2. **R1 — acquisition.** For the top R0 phone, matched replay, rank-16 LoRA
+   on all layers plus table, and table-only controls; real speech, 5k steps,
+   batch 8, flow+EOS. Evaluate with the corrected scorer, acoustics and blind
+   listening. Continue only if the full arm halves excess error without
+   collateral PER >+0.02 or cap events; otherwise diagnose data/evaluator.
+3. **R2 — transfer.** Test the successful R1 arm on novel words, held-out
+   readers and one language not used for training. A gain must transfer within
+   30% of seen-word/reader gain to count as a phone capability.
+4. **R3 — representation.** Independently run Neon Exp2's matched
+   `contextual_factorized`, `contextual_atomic_only` and
+   `contextual_shuffled_features` arms. Use the corrected wrong-text-scaled
+   latent metric and free-running per-language/per-contrast measures on a
+   held-out phone. Layers 3–8 are a hypothesis from the corrected P5a, not a
+   result; no old P5a/P5b claim survives.
+5. **R4 — voice-prompt interference.** Run the fixed Neon Exp3b diagnostic
+   with at least three consented voices per target language, native and
+   cross-lingual. Test prompt scrambling against phone error and speaker
+   similarity; drop the resampler direction if the prompt has no causal effect.
 
-The compact block runs on both DGX workers concurrently after P0. It is not a
-new open-ended evaluator campaign and does not authorize modification of
-immutable releases.
+R0's wider generation and calibration can feed R1; R3 and R4 may proceed in
+parallel. Existing Neon blueprint, DeepSeek matched arms and Fable/P3
+alternatives remain conditional follow-ups, not simultaneous campaigns.
 
-## Reconciled campaign control plane — 2026-11-30
+## Standing controls
 
-The three independent reviews converge on an integrity reset, not on discarding
-the campaign. The reset is now the dependency root for every new scientific
-claim:
-
-1. **R0 — executable provenance and inference contract.** Pin the actual
-   Mixed23 YAML/package revision, tokenizer, prompt hash and preprocessing,
-   then run a small matched matrix through the historical guided decoder and
-   the generic `TTSModel` path. Record CFG branches, temperature/noise,
-   minimum/EOS/countdown policy, trailing frames, cache feedback and text
-   normalization. The local source verifies that C11–C25 call generic
-   `TTSModel.generate_audio` without explicit CFG. The remote model YAML is
-   now captured: float32 24-layer model, temperature `.3`, capitalization
-   disabled, no EOS override (therefore source default `-4.0`), and no CFG
-   field. Add CPU contract tests
-   for prompt/target separation, branch identity, EOS policy and mask parity
-   before any adaptation run. Remote workers are currently alive and idle with
-   completed queues; do not start a duplicate until the queue manifest and
-   runtime ledger are rechecked.
-2. **A — recovered capabilities and evaluator baseline.** Reproduce the
-   validated guided contrast bench on natural words/carrier sentences, using
-   R2/R2h/Mixed21 where appropriate and immutable Mixed23 controls. Include
-   Czech `ř`/quantity, Italian quality/gemination/stress, Spanish tap/trill,
-   Yoruba tone, Luganda quantity where measurable, and stop voicing. Use
-   multiple voices and paired seeds. Keep historical positives (Stage U,
-   D1, native listening, real/Mimi controls) and classify each old negative as
-   valid, diagnostic-only, or requiring corrected reproduction.
-3. **B — internal alignment and causality.** Re-run C24 under R0 on natural
-   words/carriers, retaining per-layer/per-head voice-prefix, text,
-   generated-history, absolute and text-normalized attention plus EOS bounds.
-   Select heads only on development data; compare position, monotonic, duration,
-   random-subset and all-head baselines on held-out speakers/contexts/languages.
-   Only if alignment survives this test, try layer-specific logit bias,
-   masking, activation patching and phone swaps with neighbor/voice/EOS gates.
-4. **C — universal input interface.** Recover Experiment B/B-prime exactly,
-   then compare in one matched factorial: current IPA pieces; language-tagged
-   pieces; atomic segments; factorized articulatory/suprasegmental features;
-   the same with language realization; and a small regularized atomic residual.
-   Audit the feature inventory and G2P labels, use shuffled-feature and
-   residual-dropout controls, and test distillation into the existing backbone
-   before joint adaptation. Compare Mixed23 with the official English 24-layer
-   teacher, not the default 6-layer student. Measure sequence length, prefill,
-   KV memory and serving cost.
-5. **D — grounding and acquisition.** Only after a representation probe shows
-   need, calibrate multilingual SSL/phonetic-recognizer targets on real speech;
-   SPARC is deferred unless its coverage is demonstrated for the target
-   contrasts. Auxiliary heads must use shuffled-target controls and be judged
-   by free-running phonetic realization, not auxiliary loss. Extend Stage U
-   with capability exposure, contrast density, contextual diversity, speaker
-   coverage and G2P audits; batch-one smoke runs cannot establish acquisition
-   ceilings.
-6. **E — causal alternatives and promotion.** Preserve C27–C30 as bounded
-   miniature evidence. Complete matched framewise `/d/` and `/ɡ/` controls only
-   after R0, then test full neighboring preservation, held-out contexts,
-   speakers and a language. In parallel, use real/Mimi oracle splicing,
-   teacher-forced swaps and duration-forced controls to separate codec,
-   decoder and representation ceilings; use on-policy editors only when the
-   oracle mechanism is positive. Promote only through Levels 1–7, ending in
-   free-running transfer, compositional generalization and efficient acquisition.
-
-This ordering is a single dependency graph: R0 gates A–E; A supplies calibrated
-positive/negative controls; B can justify causal alignment interventions; C and
-D test reusable representation and acquisition; E decides whether the result
-is a backbone capability or only a diagnostic. C28–C30 are evidence in this
-graph, not a completed UPB route.
+Use the corrected recognition scorer with validity split by language and
+contrast. A failed calibration invalidates only its cell. Preserve paired
+audio, recover Omni WER/CER and acoustic measures where valid, and keep the
+18-clip blinded Italian P1 set for human ratings. No endpoint battery,
+attention audit, interface migration, or diagnostic is repeated unless it
+resolves a named blocker and contains its null/control.
 
 ## Workstreams
 
@@ -434,3 +582,92 @@ does not provide four verified languages with independent speaker metadata.
 FLEURS' first TSV field is excluded as speaker identity after conflicting
 gender metadata was observed. No package may silently restore that metadata or
 use same-text prompts.
+
+## 2026-12-04 ≈16:30 UTC — owner follow-up directions (binding; executed as capacity frees)
+
+1. **C-MERGE: cumulative acoustic capabilities** (RESEARCH_ONLY_EOS_LIMITED, ids CMERGE-*, DGX2).
+   - First: an additive Tamil + Kabyle (KC) delta merge on the exact common backbone.
+   - Readout:
+     - retention of both languages' acquisitions;
+     - multilingual preservation;
+     - plain / marked confusion;
+     - EOS;
+     - cross-voice access;
+     - per-layer delta norms, alignment and interference.
+   - If naive addition fails or is partial, run the pre-registered ladder:
+     - (a) per-delta coefficients (dev-chosen, held-out confirmed);
+     - (b) selective layer-wise / conflict-aware merge;
+     - (c) a short consolidation fine-tune on clean balanced replay;
+     - (d) encoder realignment after the merge.
+   - A naive-addition failure never rejects the merging hypothesis.
+2. **P-DOSE: parametric compositional control** (DGX1 lane 2, after VI-B).
+   - Classify the dose response as monotonic, thresholded or flat, and check context dependence.
+   - Measure selectivity against the untreated neighbour and wrong-position / shuffled edits.
+   - Use paired seeds and prompts, CPU acoustic measures (F2 / centroid) and neighbour preservation.
+   - If selective, replicate on other features that have a calibrated instrument (voicing, retroflexion, aspiration,
+     labialization, length).
+   - Then: feature-consistency / contrastive training, or distilling interventions, at no extra AR serving cost.
+3. **Voice-invariant access** (VI-A, VI-B, V-NAT).
+   - If a useful intervention is found:
+     - (a) an inference-time diagnostic;
+     - (b) distillation into the backbone;
+     - (c) learning it through the UPB encoder or a compact fixed-length voice resampler.
+   - If they fail: alternative conditioning mechanisms (pooled speaker latents, resampler, text-conditioned access).
+     Voice dependence is never declared intrinsic.
+4. **Integrated UPB alpha/beta candidate**: a separate workstream, INTEGRATION_PLAN C1 then C2.
+   - Combine:
+     - clean encoder training;
+     - prompt preparation;
+     - guidance;
+     - EOS repair (F / R / RF once gated);
+     - validated acquisition improvements.
+   - Measure interactions with a factorial, not only individual gains.
+   - Deliver an integrated experimental checkpoint / config plus a blind comparative listening pack vs the public
+     release. Research-only capabilities stay excluded where unqualified.
+   - Scheduled on DGX2 once U7S2 / C-MERGE free it. The frozen panel and listening-pack sampling are prepared on CPU
+     beforehand.
+5. **Continuity rules:**
+   - every queued job records its dependencies, controls, GPU cost and decision rule;
+   - CPU preflights run while the GPUs are busy;
+   - justified follow-ups are auto-scheduled;
+   - partial positives and alternative hypotheses are preserved;
+   - an incremental Sol xhigh review runs at each decision point, mandatory before abandoning a mechanism;
+   - deployment gates stay unchanged;
+   - scientific and release conclusions stay separate.
+
+## 2026-12-04 evening — G2P / phonetic frontend direction (owner, binding)
+
+**Goal:** an open, independent, commercially usable G2P and phonetic frontend. One shared engine with modular
+language packs. Reusable outside Pocket TTS and UPB, including for phonetic ASR.
+
+**Licences and provenance**
+- MIT for our engine, rules and tables; CC0 / CC BY for suitable phonetic data.
+- Permissive third-party resources are allowed, keeping their own licence and attribution. Licences are verified per
+  file.
+- Restricted tables are never copied, and nothing third-party is relabelled as ours.
+- Provenance is kept per language. Historical checkpoint lineage stays truthful.
+
+**Engine**
+- Contextual rules, digraphs, exceptions, morphology hooks and optional lexica.
+- Preserve the UPB distinctions: secondary articulation, clicks, implosives, ejectives, aspiration, quantity,
+  stress, tone.
+- Explicit ambiguity markers instead of invented phonetics.
+- Feature-v2 compatibility, with a collision audit.
+- Never optimise for agreement with old labels or espeak-ng.
+
+**Validation**
+- STIT-first.
+- Separate structural validity, phonological correctness, acoustic validation and training effectiveness.
+- Maturity per language: experimental → structurally validated → phonologically reviewed → acoustically validated →
+  training validated.
+- Research does not wait for full coverage.
+
+**Execution**
+1. Finish the nine African tables plus the Kabyle and Arabic corrections (agent running, CPU).
+2. Matched smoke tests: generation, then a twin micro-training.
+3. Reuse the eight untrained tables.
+4. Sol follow-up (`reviews/20261204_g2p_coverage2/`): effort reduction via family inheritance and permissive
+   resources, a first batch of 16–20 strategic donor languages, and the engine design.
+
+No long infrastructure detour. The GPU research continues in parallel. Changes stay local until the owner approves a
+push.
