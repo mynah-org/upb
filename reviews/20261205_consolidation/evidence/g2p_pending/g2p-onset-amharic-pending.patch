@@ -1,0 +1,115 @@
+diff --git a/hybrid/tests/test_g2p_versions.py b/hybrid/tests/test_g2p_versions.py
+index 5a391aa..c7c519e 100644
+--- a/hybrid/tests/test_g2p_versions.py
++++ b/hybrid/tests/test_g2p_versions.py
+@@ -75,7 +75,7 @@ def test_v2_swahili_stress_choice_is_explicit_in_serving_api():
+     plain = PF.PhonemeFrontend({"sw": "rules"}, g2p_tables="v2", keep_stress=False)
+     stressed = PF.PhonemeFrontend({"sw": "rules"}, g2p_tables="v2", keep_stress=True)
+     assert plain.ipa("mji mvua ndio", "sw") == "m̩ɟi mvua ndio"
+-    assert stressed.ipa("mji mvua ndio", "sw") == "ˈm̩ɟi mvˈua ndˈio"
++    assert stressed.ipa("mji mvua ndio", "sw") == "ˈm̩ɟi ˈmvua ˈndio"
+ 
+ 
+ def test_v2_changes_no_language_whose_tables_are_unchanged():
+diff --git a/hybrid/tests/test_phoneme_tts.py b/hybrid/tests/test_phoneme_tts.py
+index 670ac76..ad33584 100644
+--- a/hybrid/tests/test_phoneme_tts.py
++++ b/hybrid/tests/test_phoneme_tts.py
+@@ -272,19 +272,19 @@ def test_rule_tables_review_fixes_2026_12():
+         assert got == [p for _, p in pairs], (lang, got)
+ 
+ 
+-def test_v2_swahili_stress_is_opt_in_and_counts_syllabic_nasals():
++def test_v2_swahili_stress_is_opt_in_and_precedes_syllable_onset():
+     import ipa_words as IW
+     be = IW.RuleG2P("sw", version="v2")
+-    words = ["mji", "mvua", "ndio", "benki", "kuoa"]
+-    assert IW.phonemize_words(be, words) == ["m̩ɟi", "mvua", "ndio", "beŋki", "kuoa"]
+-    assert IW.phonemize_words(be, words, keep_stress=True) == ["ˈm̩ɟi", "mvˈua", "ndˈio", "bˈeŋki", "kuˈoa"]
++    words = ["mji", "mgeni", "mdogo", "mvua", "ndio", "benki", "kuoa", "mtoto", "nchini"]
++    assert IW.phonemize_words(be, words) == ["m̩ɟi", "m̩ɡeni", "m̩doɡo", "mvua", "ndio", "beŋki", "kuoa", "m̩toto", "n̩t͡ʃini"]
++    assert IW.phonemize_words(be, words, keep_stress=True) == ["ˈm̩ɟi", "m̩ˈɡeni", "m̩ˈdoɡo", "ˈmvua", "ˈndio", "ˈbeŋki", "kuˈoa", "m̩ˈtoto", "n̩ˈt͡ʃini"]
+ 
+ 
+ def test_v2_amharic_sixth_order_policy_preserves_initial_and_uses_reviewed_exception():
+     import ipa_words as IW
+     be = IW.RuleG2P("am", version="v2")
+-    got = IW.phonemize_words(be, ["እ", "አስተማሪ", "ይህ", "ብሏል"])
+-    assert got == ["ʔɨ", "ʔastəmari", "jɨh", "bɨlwal"]
++    got = IW.phonemize_words(be, ["እ", "አስተማሪ", "ይህ", "ብሏል", "በቤተሰብ"])
++    assert got == ["ʔɨ", "ʔastəmari", "jɨh", "bɨlwal", "bəβetəsəb"]
+ 
+ 
+ def test_pre_step_and_leading_apostrophe_are_language_guarded():
+diff --git a/labs/phoneme_tts/g2p/v2/PROVENANCE.md b/labs/phoneme_tts/g2p/v2/PROVENANCE.md
+index 1974dac..4f089fd 100644
+--- a/labs/phoneme_tts/g2p/v2/PROVENANCE.md
++++ b/labs/phoneme_tts/g2p/v2/PROVENANCE.md
+@@ -47,7 +47,8 @@ See the reconciled matrix for exact manifests, hashes, metrics and release gates
+ ## Postprocess provenance (2026-12-05)
+ 
+ - `sw.post.json`: the postprocessor is our implementation of the documented Standard Swahili penultimate-stress
+-  convention. It is opt-in and does not alter the stress-free v2 training labels. The implementation was checked
++  convention. It is opt-in and does not alter the stress-free v2 training labels. The stress mark is placed before
++  the onset of the selected penultimate syllable, including a syllabic nasal nucleus. The implementation was checked
+   against the independent table review and the Swahili Language Handbook; no external code or table was copied.
+ - `am.post.json`: the sixth-order handler and the `አስተማሪ` exception are our conservative implementation of the
+   ambiguity documented in the independent review. The design is consistent with the published observation that the
+diff --git a/labs/phoneme_tts/ipa_words.py b/labs/phoneme_tts/ipa_words.py
+index 5a5cd22..e366249 100644
+--- a/labs/phoneme_tts/ipa_words.py
++++ b/labs/phoneme_tts/ipa_words.py
+@@ -72,21 +72,27 @@ def _ipa_atoms(ipa: str) -> list[str]:
+ 
+ 
+ def swahili_penultimate_stress(ipa: str) -> str:
+-    """Attach predictable Swahili stress to the penultimate syllabic nucleus.
++    """Attach predictable Swahili stress before the onset of the penultimate syllable.
+ 
+     Standard Swahili counts each vowel as a syllable; a preconsonantal syllabic
+     nasal can also be the nucleus. This is deliberately opt-in: ordinary v2
+-    training labels remain stress-free, while ``keep_stress`` callers get the
+-    language's predictable word stress.
++    training labels remain stress-free, while ``keep_stress`` callers get
++    predictable word stress. The stress mark is placed at the syllable onset,
++    not immediately before the nucleus: ``m̩ˈtoto``, not ``m̩tˈoto``.
+     """
+     atoms = _ipa_atoms(STRESS.sub("", ipa))
+     vowels = set("aeiouəɛɔɑɨɪʊ")
+-    nuclei = [i for i, atom in enumerate(atoms)
+-              if atom[0] in vowels or any(c in "\u0329\u030d" for c in atom)]
++    def is_nucleus(atom: str) -> bool:
++        return atom[0] in vowels or any(c in "\u0329\u030d" for c in atom)
++
++    nuclei = [i for i, atom in enumerate(atoms) if is_nucleus(atom)]
+     if not nuclei:
+         return ipa
+     target = nuclei[-2] if len(nuclei) > 1 else nuclei[-1]
+-    atoms.insert(target, "ˈ")
++    onset = target
++    while onset > 0 and not is_nucleus(atoms[onset - 1]):
++        onset -= 1
++    atoms.insert(onset, "ˈ")
+     return "".join(atoms)
+ 
+ 
+@@ -146,13 +152,16 @@ class RuleG2P:
+             key = unicodedata.normalize("NFC", w)
+             ipa = self.post.get("overrides", {}).get(key)
+             out.append(ipa if ipa is not None else apply_rules(w, self.rules, pre=self.pre))
++        handler = self.post.get("handler")
++        # Amharic's sixth-order policy must run before the b→β rewrite: deleting
++        # a final ɨ can otherwise make a preceding b appear prevocalic and
++        # silently change it to β. Swahili stress runs after segmental rewrites.
++        if handler == "amharic_sixth_order":
++            out = [amharic_sixth_order(x) for x in out]
+         for rx, b in self.rewrites:
+             out = [rx.sub(b, x) for x in out]
+-        handler = self.post.get("handler")
+         if handler == "swahili_penultimate_stress" and keep_stress:
+             out = [swahili_penultimate_stress(x) for x in out]
+-        elif handler == "amharic_sixth_order":
+-            out = [amharic_sixth_order(x) for x in out]
+         return out
+ 
+ 
