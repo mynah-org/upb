@@ -11,9 +11,15 @@ No public remote was pushed.
 
 | target | `mynah-s2s` | STIT | UPB evidence/tooling | runtime verification |
 |---|---|---|---|---|
-| Mac official checkout | `main` `5b915d5cf75f92f9a7bf3279192436f044dbec71` (commercial runtime implementation `634a816e8a7455c9967e0b1f17e4bc20b88e62eb`; PDF/docs commit on top) | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` manifest commit `53386a964f77dd2ea152717fc64ac99d87443fb5` | 1472 passed, 2 skipped; STIT 490 passed, 1 skipped |
+| Mac official checkout | `main` `c6b6f4b965721c56528d22c466cc6267656b5cf8`; runtime code `634a816e8a7455c9967e0b1f17e4bc20b88e62eb`; release-content `2dd1bb9023fd659bc2efeb119615635e12db8ce1` | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` manifest commit `53386a964f77dd2ea152717fc64ac99d87443fb5` | 1472 passed, 2 skipped; STIT 490 passed, 1 skipped |
 | DGX1 | archive `source-baselines/mynah-s2s-5b915d5` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.3; actual imports and Swahili/Amharic smoke PASS; targeted CPU artifact recorded |
 | DGX2 | archive `source-baselines/mynah-s2s-5b915d5` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.16; actual imports and Swahili/Amharic smoke PASS; final AMX compatibility R3 PASS |
+
+The DGX archive is `mynah-s2s-5b915d5` because the commits from `5b915d5` through
+the current `c6b6f4b` are documentation/approval/PDF-only on top of the already
+deployed runtime commit. Therefore the archive is code-equivalent to current
+`main`; new runtime code changes must receive a new versioned archive and
+manifest rather than silently reusing this one.
 
 Pinned source hashes are `ipa_words.py` `035f451efb8ef9592fcc051e88d958687192ab56af4f010caa274e49be5a8602`,
 `hybrid/tts/phonemes/frontend.py` `643664e68415e745e579677c3c335b63726fbb949f3898568aa397a9014cbdaf`,

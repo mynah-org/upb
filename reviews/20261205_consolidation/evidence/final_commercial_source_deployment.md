@@ -6,10 +6,11 @@ are preserved unchanged.
 
 ## Source identity
 
-- `mynah-s2s` official local `main`: `5b915d5cf75f92f9a7bf3279192436f044dbec71`
+- `mynah-s2s` official local `main`: `c6b6f4b965721c56528d22c466cc6267656b5cf8`
+- release-content commit: `2dd1bb9023fd659bc2efeb119615635e12db8ce1`
 - commercial runtime code commit: `634a816e8a7455c9967e0b1f17e4bc20b88e62eb`
 - STIT official local `main`: `986d85379f77aab498ef5d83f3a22edce0c46ca2`
-- DGX archive on both hosts: `source-baselines/mynah-s2s-5b915d5`
+- DGX archive on both hosts: `source-baselines/mynah-s2s-5b915d5` (code-equivalent to current `main`; subsequent commits are docs/approval/PDF-only)
 - source manifests commit: `53386a964f77dd2ea152717fc64ac99d87443fb5`
 - source matrix commit: `db164d6f47491f7404340dc332c32194c23bc1dc`
 
