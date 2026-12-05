@@ -13,7 +13,8 @@ are preserved unchanged.
 - DGX archive on both hosts: `source-baselines/mynah-s2s-c6b6f4b`, with `SOURCE_COMMIT=c6b6f4b965721c56528d22c466cc6267656b5cf8`
 - deployment tarball SHA-256: `915dc7292b8ccaadf92889c1cc29322114f7852b57a172c9fc81fb09f893b981`
 - previous `mynah-s2s-5b915d5` archive and manifest retained as historical provenance
-- source manifests and source matrix commit: `9fd0c4a4a97e0908d8c71171018a6732f32d5782`
+- source manifests commit: `9fd0c4a4a97e0908d8c71171018a6732f32d5782`
+- source matrix commit: `08bf0dccf017009657b79d70042a542ef1309439`
 
 The host-local manifests now include `phonemizer==3.6.0` in the checked
 dependency set. Their post-update SHA-256 values are:
