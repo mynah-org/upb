@@ -12,14 +12,15 @@ No public remote was pushed.
 | target | `mynah-s2s` | STIT | UPB evidence/tooling | runtime verification |
 |---|---|---|---|---|
 | Mac official checkout | `main` `c6b6f4b965721c56528d22c466cc6267656b5cf8`; runtime code `634a816e8a7455c9967e0b1f17e4bc20b88e62eb`; release-content `2dd1bb9023fd659bc2efeb119615635e12db8ce1` | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` manifest commit `53386a964f77dd2ea152717fc64ac99d87443fb5` | 1472 passed, 2 skipped; STIT 490 passed, 1 skipped |
-| DGX1 | archive `source-baselines/mynah-s2s-5b915d5` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.3; actual imports and Swahili/Amharic smoke PASS; targeted CPU artifact recorded |
-| DGX2 | archive `source-baselines/mynah-s2s-5b915d5` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.16; actual imports and Swahili/Amharic smoke PASS; final AMX compatibility R3 PASS |
+| DGX1 | archive `source-baselines/mynah-s2s-c6b6f4b` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.3; actual imports and SW/AM smoke PASS; targeted CPU artifact recorded |
+| DGX2 | archive `source-baselines/mynah-s2s-c6b6f4b` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.16; actual imports and SW/AM smoke PASS; final AMX compatibility R3 PASS |
 
-The DGX archive is `mynah-s2s-5b915d5` because the commits from `5b915d5` through
-the current `c6b6f4b` are documentation/approval/PDF-only on top of the already
-deployed runtime commit. Therefore the archive is code-equivalent to current
-`main`; new runtime code changes must receive a new versioned archive and
-manifest rather than silently reusing this one.
+Both DGXs now have a versioned archive from the exact current `main` commit:
+`mynah-s2s-c6b6f4b`, `SOURCE_COMMIT=c6b6f4b965721c56528d22c466cc6267656b5cf8`.
+The previous `mynah-s2s-5b915d5` archive and its manifest are retained as
+historical provenance, not used as the current runtime identity. The deployment
+tarball used for this copy has SHA-256
+`915dc7292b8ccaadf92889c1cc29322114f7852b57a172c9fc81fb09f893b981`.
 
 Pinned source hashes are `ipa_words.py` `035f451efb8ef9592fcc051e88d958687192ab56af4f010caa274e49be5a8602`,
 `hybrid/tts/phonemes/frontend.py` `643664e68415e745e579677c3c335b63726fbb949f3898568aa397a9014cbdaf`,
@@ -32,7 +33,10 @@ or release input. African serving uses eSpeak-ng or repository-authored MIT rule
 measurements remain provenance evidence and are not an allowed source for new jobs or public release.
 
 The DGX runtime smoke imported STIT, `ipa_words`, and the phoneme frontend from the paths above and produced
-`sw keep_stress=True -> ˈm̩ɟi ˈmvua ˈndio` and `am keep_stress=False -> bəβetəsəb` on both hosts.
+`sw keep_stress=True -> ˈm̩ɟi mvˈua n̩dˈio` and `am keep_stress=False -> bəβetəsəb` on both hosts.
+The worker venvs were missing the declared `phonemizer==3.6.0` dependency; it was
+installed on both hosts, and `libespeak-ng 1.51` was verified in both runtime
+environments before the smoke passed.
 The DGX1 targeted CPU evidence is in `evidence/g2p_final_targeted_eval_dgx1.md`; the DGX2 final compatibility
 evidence is in `evidence/g2p_final_compat_dgx2.md`.
 
@@ -43,7 +47,7 @@ evidence is in `evidence/g2p_final_compat_dgx2.md`.
 | STIT | official local repo `main` at `986d85379f77aab498ef5d83f3a22edce0c46ca2` | staged/imported at `/home/gabriele/fable-upb-staging/stit-baselines/986d853`; identity PASS | same staged/imported path; identity PASS | canonical future evaluator; old `/home/gabriele/stit-integration` tree preserved |
 | UPB remote research source | `upb-remote` commit `daf8d3e4824ea0ce048f8ecd58d079df26aa6f53` | same commit; only generated untracked directories | same commit; only generated untracked directories | shared immutable source anchor; artifacts remain separate |
 | Pocket TTS runtime used by U7/common jobs | `upb-pocket-tts` commit `9c26eb08dcdc4b2bcec88036f0e97f55db676610` | same clean Git checkout | same clean Git checkout | canonical runtime path from `u7_env.sh` |
-| G2P candidate | official `mynah-s2s` `main` `5b915d5cf75f92f9a7bf3279192436f044dbec71`; commercial runtime implementation `634a816e8a7455c9967e0b1f17e4bc20b88e62eb` | deployed as versioned `mynah-s2s-5b915d5` archive; historical jobs retain their recorded inputs | same archive; final compatibility cell R3 passed | future runs pin the final main commit and source manifest explicitly |
+| G2P candidate | official `mynah-s2s` `main` `c6b6f4b965721c56528d22c466cc6267656b5cf8`; commercial runtime implementation `634a816e8a7455c9967e0b1f17e4bc20b88e62eb` | deployed as versioned `mynah-s2s-c6b6f4b` archive; historical jobs retain their recorded inputs | same archive; final compatibility cell R3 passed | future runs pin the final main commit and source manifest explicitly |
 | historical overnight G2P frontend | composite execution: `code-phon-060` runtime (`ipa_words.py` `9bfbdca968c53a7ebbeaf86b4a7785cff7599c26f158b9621ca1883f68f74245`, marker `6e074bb`) plus explicit `code-g2p-3cab5b8` table snapshot | key runtime/table hashes match DGX2; source-only runtime archive is persistent | same key hashes; source tree has one additional helper/staging difference | preserved as source evidence; exact table/manifest hashes, not the operational marker, identify the measured labels |
 | coordinator worker | UPB commit `3a86c76730f5cac93a6f9ec33f9648ab0a5352a1` plus installed worker hash `2b77e86dc8a011d37a6adbd0331e7e102cba80ddd66b6fe2e193fa99fa84fd9c` | installed at the existing coordinator path; new PID after restart | installed at the existing coordinator path; new PIDs after restart | source-identity admission is active for entries using `source_identity` |
 
