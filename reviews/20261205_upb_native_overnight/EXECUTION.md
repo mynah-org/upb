@@ -31,6 +31,9 @@ probe.
 - Feature schema: version 2
 
 The active runtime `source_hashes.sha256` on both DGXs matches these values.
+The imported CPE module hashes and Pocket source commit were also captured in
+each runtime run's `import_source_hashes.txt`; both DGXs report the same CPE
+hashes and Pocket source commit `9c26eb08dcdc4b2bcec88036f0e97f55db676610`.
 
 ## Checkpoint progress
 
@@ -42,9 +45,13 @@ were:
 |---:|---|---:|---:|---:|---:|
 | 500 | C | 0.28778 | 0.28596 | 0.46289 | 10 |
 | 500 | B | 0.29097 | 0.28911 | 0.46724 | 10 |
+| 4000 | C | 0.27271 | 0.27035 | 0.46959 | 10 |
+| 4000 | B | 0.27377 | 0.27143 | 0.47176 | 10 |
 
 These are teacher-forced training diagnostics, not acoustic or phonological wins.
-Free-running and calibrated STIT readouts remain required at later milestones.
+The 4K readout is modestly better for C but both arms show a post-2K plateau and
+host/EOS regression; the queued free-running comparison is therefore the
+decision gate for extension.
 
 ## Resumability
 
