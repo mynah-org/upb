@@ -14,6 +14,27 @@ free-running acoustic claim. Its preregistration is
 `experiments/PREREG_P3A_GPU_R1.md` (SHA-256
 `59c6943384cdf6b92fceadf537e4817b8600e8f074c34934a546cebf0fe7c4bf`).
 
+P3A completed on DGX2 in 36 seconds with 220 item records and result SHA
+`9071602d89e5c9f572c03d908dffc905bf9afd6f6a2ceb1bac666a724b53b869`.
+The `a↔i` control was positive and localized; `t↔d` and `k↔ɡ` were the
+strongest access signals. Spanish, Italian and Dutch rhotic cells were weak or
+mixed, so they remain unresolved; gemination and vowel cells are exploratory.
+The result is teacher-forced access/localization only. The chained P3B
+free-running guidance diagnostic is now running on DGX2.
+
+STIT evaluator correction: the licensed, pinned speaker evaluator used on both
+DGXs is RawNet3 VoxCeleb12,
+`espnet/voxcelebs12_rawnet3@153240190990fb4120e0aceafaa3ef57773f830d`,
+checkpoint SHA `d5a0511ab1f073f1a8c9e2e2b82776433d4ec37b0a7f2b84a105dcb00a9a508a`.
+The approved STIT path excludes WavLM here because its license was not
+verified. Existing DGX2 4K WAVs were rescored without regeneration: 1,232
+observations, 1,206 measured, 26 low-level abstentions, 603 OLD/NEW pairs.
+This is diagnostic speaker preservation, not a phonetic PASS. Readout hashes:
+manifest `483f2307c705054211e348dffc3b3a4a27e2272525cd65048f17d644413d0a77`,
+provenance `36517114acdf361b3c7b42fb70553dd0428b0b22c89f27a6e0a9940b2c1654af`,
+observations `485ef687ab2dbb18bf1bc715eba1022d2d4747687089ecc7e0e8b0423e944579`,
+summary `ffa0360164d633e46c7ef8c52e88250422771d059c8a0219597e19423116bac4`.
+
 The queue-authorized A20H-v1 branch is now running on DGX1. This is a new,
 non-A10F/non-VI-B experiment selected from the Neon/Fable/Sol/DeepSeek
 roadmap: a matched hybrid segment-plus-gated-modifier lane versus a

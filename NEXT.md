@@ -13,6 +13,15 @@
   preregistered `P3A-GPU-R1` teacher-forced counterfactual access experiment
   from the existing Fable package. It changes no weights and is not a
   free-running acoustic claim.
+- P3A has completed (`PASS`, 220 records): control and voicing access are
+  strong/localized, while rhotic access is mixed and remains unresolved. The
+  next chained job, `P3B-GPU-R1`, is now running the free-running guidance and
+  relabelling diagnostic with matched seeds, serving parity, EOS and duration
+  controls. Its saved WAVs will be scored only with a calibrated evaluator.
+- STIT evaluator availability is resolved with pinned RawNet3 VoxCeleb12 on
+  both DGXs. WavLM is not used because its license was not verified. The
+  existing G2P 4K WAVs were rescored without regeneration; the result is
+  diagnostic speaker preservation only and does not alter the 4K FAIL.
 - B-LAYER R2 evaluation has completed the technical contract (`PASS`, 36/36
   tie), but the XLS-R readout is only `PARTIAL` and emits no paired deltas;
   exploratory valid-cell PER is worse than base for all three candidates.
