@@ -106,9 +106,12 @@ CUM3, then INTEGRATION_PLAN steps 1–4).
 
 - Immutable baselines: Mixed23 (`hf_v3`, sha `08d0698a…`) and the released UPB-23 bundles are never modified. Every
   checkpoint, delta, head and result is preserved (never `rm` under results; move aside). New work goes to new directories.
-- No public model release, no change to published weights / HF repos, no push of `mynah-s2s` branches without the owner's
-  explicit GO each time. Exception already granted: fast-forward pushes to `mynah-stit` `main` after review (tests, private
-  grep, clean commit messages; never force). Commits: English, imperative, no AI / session references, no `--author`.
+- No new public model/checkpoint release or change to published weights. The
+  reviewed code and model-card publication is complete; future experimental
+  pushes of `mynah-s2s` or HF artifacts still require the owner's explicit GO.
+  Exception already granted: fast-forward pushes to `mynah-stit` `main` after
+  review (tests, private grep, clean commit messages; never force). Commits:
+  English, imperative, no AI / session references, no `--author`.
 - Gates: the full adaptation gate `regression/adapt_gate.py` on worker B has a FROZEN rule (sha dd3d752c). Never change
   thresholds, never relabel INCONCLUSIVE as PASS. New rules = new file + new hash + pre-registration before data.
   Every PASS carries `leakage_evaluator_uncalibrated` and `contrast_original_languages_not_measured`.

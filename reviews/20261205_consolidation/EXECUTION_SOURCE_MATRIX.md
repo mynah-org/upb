@@ -2,12 +2,16 @@
 
 This matrix records what was actually present on the two DGXs. Paths and
 hashes are evidence of execution identity; directory names and `SOURCE_COMMIT`
-markers are not treated as proof.
+markers are not treated as proof. The public publication baseline is now
+complete: `mynah-s2s` main `8b6cc4b`, UPB model-card README `821d426`, and
+multilang model-card README `7066fc3`.
 
 ## Final integrated baseline
 
 This is the identity to use for new work after the 2026-12-05 consolidation.
-No public remote was pushed.
+No new research checkpoints or private evidence were pushed. The reviewed
+public code and model-card changes listed above were published; future
+experimental publication still requires owner approval.
 
 | target | `mynah-s2s` | STIT | UPB evidence/tooling | runtime verification |
 |---|---|---|---|---|
@@ -50,7 +54,7 @@ evidence is in `evidence/g2p_final_compat_dgx2.md`.
 | STIT | official local repo `main` at `986d85379f77aab498ef5d83f3a22edce0c46ca2` | staged/imported at `/home/gabriele/fable-upb-staging/stit-baselines/986d853`; identity PASS | same staged/imported path; identity PASS | canonical future evaluator; old `/home/gabriele/stit-integration` tree preserved |
 | UPB remote research source | `upb-remote` commit `daf8d3e4824ea0ce048f8ecd58d079df26aa6f53` | same commit; only generated untracked directories | same commit; only generated untracked directories | shared immutable source anchor; artifacts remain separate |
 | Pocket TTS runtime used by U7/common jobs | `upb-pocket-tts` commit `9c26eb08dcdc4b2bcec88036f0e97f55db676610` | same clean Git checkout | same clean Git checkout | canonical runtime path from `u7_env.sh` |
-| G2P candidate | official `mynah-s2s` `main` `c6b6f4b965721c56528d22c466cc6267656b5cf8`; commercial runtime implementation `634a816e8a7455c9967e0b1f17e4bc20b88e62eb` | deployed as versioned `mynah-s2s-c6b6f4b` archive; historical jobs retain their recorded inputs | same archive; final compatibility cell R3 passed | future runs pin the final main commit and source manifest explicitly |
+| G2P candidate | official `mynah-s2s` `main` `8b6cc4b959bde7f1379857ebf8abd8c00ae51ba2`; runtime hashes unchanged; commercial runtime implementation `634a816e8a7455c9967e0b1f17e4bc20b88e62eb` | deployed as versioned `mynah-s2s-8b6cc4b` archive; historical jobs retain their recorded inputs | same archive; final compatibility cell R3 passed | future runs pin the final main commit and source manifest explicitly |
 | historical overnight G2P frontend | composite execution: `code-phon-060` runtime (`ipa_words.py` `9bfbdca968c53a7ebbeaf86b4a7785cff7599c26f158b9621ca1883f68f74245`, marker `6e074bb`) plus explicit `code-g2p-3cab5b8` table snapshot | key runtime/table hashes match DGX2; source-only runtime archive is persistent | same key hashes; source tree has one additional helper/staging difference | preserved as source evidence; exact table/manifest hashes, not the operational marker, identify the measured labels |
 | coordinator worker | UPB commit `3a86c76730f5cac93a6f9ec33f9648ab0a5352a1` plus installed worker hash `2b77e86dc8a011d37a6adbd0331e7e102cba80ddd66b6fe2e193fa99fa84fd9c` | installed at the existing coordinator path; new PID after restart | installed at the existing coordinator path; new PIDs after restart | source-identity admission is active for entries using `source_identity` |
 
