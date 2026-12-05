@@ -1,5 +1,16 @@
 # Next
 
+## Active new work — 2026-12-05 evening
+
+- DGX1 is no longer idle: `A20H-v1-train-hybrid` is running from the
+  preregistered hybrid segment+modifier package. Its matched permuted control
+  and acoustic readout are chained in the same queue, with exact source and
+  teacher hashes recorded in the queue entries. This tests an alternative
+  compositional implementation; it does not promote the A20G loss signal to
+  an acoustic claim.
+- DGX2 continues `W2-BLAYER-EVAL-R2-live-20261205`; the selected layers are
+  not interpreted until the dev/stress/DEVX, tie and PER contract completes.
+
 ## Current verified boundary — 2026-12-05 evening
 
 - NEW-4K repair completed successfully without replaying the earlier steps:

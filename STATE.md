@@ -1,5 +1,19 @@
 # UPB research handoff state
 
+## New active experiment — 2026-12-05 evening
+
+The queue-authorized A20H-v1 branch is now running on DGX1. This is a new,
+non-A10F/non-VI-B experiment selected from the Neon/Fable/Sol/DeepSeek
+roadmap: a matched hybrid segment-plus-gated-modifier lane versus a
+within-context permuted-placement control, following the A20G/U3
+composition signal. The preregistration is
+`regression/weekend2_dgx1/a20h/PREREG_A20H.md` (SHA-256
+`256f74e348249cccce5e33040bd3dbebb1d5d8c81b2d8199e9eef2a628ff223a`).
+The first training arm is `A20H-v1-train-hybrid`; the permuted control and
+matched acoustic evaluation are chained behind it in the canonical DGX1
+queue. No result is inferred until parity, full clip coverage, calibrated
+Kabyle probes and EOS/cap checks complete.
+
 ## Latest verified execution — 2026-12-05 evening
 
 The authorized NEW G2PMT continuation reached the matched 18,250 endpoint
