@@ -2,6 +2,23 @@
 
 ## Immediate executable boundary — 2026-12-05
 
+### A20G matched readout — completed
+
+- The existing factorized, shuffled and atomic `/ɡ/` holdout checkpoints are
+  valid and all three artifact contracts are `READY`; factorized provenance
+  was repaired without retraining. The matched readout is recorded in
+  `reviews/20261205_compositional_a20g/matched_comparison.md` and on DGX1 as
+  `matched_comparison.json` (SHA-256
+  `55e970617068b84d4ed6599bf71228efe7b788bf2b10a4cef0947f52944b4e55`).
+- Factorized held-out teacher-forced total loss is `0.082482`, versus `0.092234`
+  shuffled and `0.092567` atomic. This is a representation/objective signal,
+  not acoustic acquisition evidence: no free-running calibrated STIT acoustic
+  readout or preservation readout was run. Original scientific verdicts remain
+  unchanged (`INCONCLUSIVE` for factorized/shuffled).
+- DGX1 has no non-duplicate `PENDING/READY` roadmap job. A10F is explicitly
+  `HELD` by its budget gate (~8.75 projected GPU-hours versus an 8.3 limit) and
+  is a low-value repeat of a prior failed branch; do not override it silently.
+
 - Use `mynah-s2s` `main` `8b6cc4b959bde7f1379857ebf8abd8c00ae51ba2` for new jobs
   through the staged archive `mynah-s2s-8b6cc4b`. Preserve the historical
   `mynah-s2s-c6b6f4b` identity for completed and still-running historical jobs.
