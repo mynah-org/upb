@@ -23,10 +23,12 @@ and match the local canonical copies; UPB source identity remains
 
 At this boundary, DGX1 `A20G-cpe-contextual-factorized` finished with return
 code 0 but queue taxonomy `INCONCLUSIVE` because artifact completeness was not
-verified; this is not a scientific negative. DGX2
-`G2PMT-4K-OLD-20261205T165908Z` ended without `results.json` and is a technical
-failure/incomplete artifact, so its original 2K evidence remains authoritative
-and the continuation must be repaired or replaced at a safe queue boundary.
+verified; this is not a scientific negative. Its matched
+`A20G-cpe-contextual-shuffled` arm is now running, with the atomic control
+queued. On DGX2 the first `G2PMT-4K-OLD-20261205T165908Z` attempt ended without
+`results.json`; the worker restarted the same immutable continuation safely
+from step 17250 and is now producing the 17500 milestone. The original 2K
+evidence remains authoritative until the 4K artifact and readout are complete.
 Agents may proceed with independent eligible roadmap experiments and must
 append their exact source identity and findings here/`NEXT.md`.
 

@@ -7,12 +7,13 @@
   `mynah-s2s-c6b6f4b` identity for completed and still-running historical jobs.
 - DGX1 continues the universal-backbone/compositional track. The completed
   A20G factorized holdout is `INCONCLUSIVE` only because the worker did not
-  verify the expected artifact contract; preserve the run and launch a matched
-  eligible follow-up only after the existing result is collected.
+  verify the expected artifact contract; its matched shuffled arm is running
+  and the atomic control remains queued.
 - DGX2 keeps the independent G2P evidence at the overnight 2K boundary. The
-  4K OLD continuation has no result artifact and is a technical failure, not a
-  scientific comparison; repair the queue boundary or select the next
-  approved UPB experiment rather than treating it as a 4K finding.
+  first 4K OLD continuation attempt had no result artifact and is a technical
+  failure, not a scientific comparison; the same arm was safely restarted
+  from step 17250 and is now producing checkpoints. Do not treat it as a 4K
+  finding until the final artifact and matched readout exist.
 - Every new job records imports, hashes, parent model/checkpoint, tokenizer,
   feature schema, G2P/manifest identity, evaluator calibration and raw output.
   Historical verdicts stay immutable; corrected readouts are appended.
