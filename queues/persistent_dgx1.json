@@ -760,5 +760,53 @@
     "finished_at": "2026-11-30T17:39:39.555448+00:00",
     "result_sha256": "b2a28721cfea6dce4837216a33c97b305212d1fbac90c954bb4624ad11c33b44",
     "returncode": 0
+  },
+  {
+    "id": "A10F-R-train-a",
+    "status": "PENDING",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a10f/a10f_train.sh {run_dir} a 1500",
+    "depends": ["A40F-train-d"],
+    "allow_dependency_status": ["PASS"],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "A10F preregistered repeatability arm a: frozen U7 mixture, new training seed 20261202; replication-only interpretation.",
+    "package": "regression/weekend_dgx1/a10f",
+    "scientific_gate": "Apply the unchanged A10F rule and retain the historical unmatched-k limitation."
+  },
+  {
+    "id": "A10F-R-train-b",
+    "status": "PENDING",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a10f/a10f_train.sh {run_dir} b 1500",
+    "depends": ["A10F-R-train-a"],
+    "allow_dependency_status": ["PASS", "FAIL", "INCONCLUSIVE"],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "A10F preregistered repeatability arm b: frozen U7 mixture, new training seed 20261202; matched with arm a.",
+    "package": "regression/weekend_dgx1/a10f",
+    "scientific_gate": "Apply the unchanged A10F rule and preserve technical/evaluator limitations."
+  },
+  {
+    "id": "A10F-R-train-c",
+    "status": "PENDING",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a10f/a10f_train.sh {run_dir} c 1500",
+    "depends": ["A10F-R-train-b"],
+    "allow_dependency_status": ["PASS", "FAIL", "INCONCLUSIVE"],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "A10F preregistered repeatability arm c: frozen U7 mixture, new training seed 20261202; matched with arms a and b.",
+    "package": "regression/weekend_dgx1/a10f",
+    "scientific_gate": "Apply the unchanged A10F rule and preserve technical/evaluator limitations."
+  },
+  {
+    "id": "A10F-R-eval",
+    "status": "PENDING",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a10f/a10f_eval.sh {run_dir} A10F-R-train 1500",
+    "depends": ["A10F-R-train-a", "A10F-R-train-b", "A10F-R-train-c"],
+    "allow_dependency_status": ["PASS", "FAIL", "INCONCLUSIVE"],
+    "timeout_s": 28800,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "A10F matched evaluation of the three frozen-U7 mixture replications using the existing panels and unchanged decision rule.",
+    "package": "regression/weekend_dgx1/a10f",
+    "scientific_gate": "Replication-only interpretation; no promotion if mixture confounds remain unresolved."
   }
 ]

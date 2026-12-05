@@ -1639,5 +1639,22 @@
     "hypothesis": "Matched Neon Exp2 contextual_shuffled_features representation arm on held-out /ɡ/ composition.",
     "package": "neon-experiments-fixed/exp2_contextual_factorized_encoder",
     "scientific_gate": "Compare only with the matched Exp2 arms using wrong-text-scaled z metrics and later free-running per-language/per-contrast evidence."
+  },
+  {
+    "id": "B23-interface-atomic-factorized-training-path-retry",
+    "status": "PENDING",
+    "command": "{python} {coord}/scripts/train_interface_atomic_factorized.py --model-dir {root}/hf_v3 --pocket-root /home/gabriele/tyger-lab/pocket-delta/src/pocket-tts --data-dir {root}/datasets/microcorpus --out {run_dir} --train-limit 16 --dev-limit 8 --steps 160",
+    "depends": [
+      "B21-segmentation-inference-probe-json-retry"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "INCONCLUSIVE"
+    ],
+    "timeout_s": 14400,
+    "result_file": "{run_dir}/results.json",
+    "hypothesis": "Recover the pre-registered atomic-vs-factorized interface training after the documented /root/upb-remote manifest-path failure; no scientific verdict is assigned to the failed B22 run.",
+    "package": "scripts/train_interface_atomic_factorized.py",
+    "scientific_gate": "Use the same speaker-disjoint 16/8 microcorpus, positive EOS supervision, matched arms and unchanged Mixed23 parent; compare only after artifact-complete training and the existing free-running readout."
   }
 ]
