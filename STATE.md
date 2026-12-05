@@ -2,6 +2,17 @@
 
 ## Continuous-research boundary — 2026-12-05
 
+The A20G free-running follow-up is complete without retraining. The three
+existing factorized/shuffled/atomic checkpoints each produced 288 outputs from
+matched items, independent same-speaker prompts and seeds 11/29/47. STIT audio
+integrity and timing were measured; greedy XLS-R/espeak content observations
+are exploratory because the Kabyle/contrast calibration cell is absent, and
+speaker preservation is UNSUPPORTED because the approved RawNet3 model is not
+cached on DGX1. The bounded acoustic conclusion is INCONCLUSIVE: no coherent
+factorized win over both controls, but no evidence that the hypothesis is
+false. Exact report hashes and per-condition numbers are in
+`reviews/20261205_compositional_a20g/free_running_readout.md`.
+
 The canonical public source is `mynah-s2s` `main` at
 `8b6cc4b959bde7f1379857ebf8abd8c00ae51ba2`. Both DGXs have a separate
 immutable staging copy `source-baselines/mynah-s2s-8b6cc4b`; the historical

@@ -2,7 +2,7 @@
 
 ## Immediate executable boundary — 2026-12-05
 
-### A20G matched readout — completed
+### A20G matched readout and free-running follow-up — completed
 
 - The existing factorized, shuffled and atomic `/ɡ/` holdout checkpoints are
   valid and all three artifact contracts are `READY`; factorized provenance
@@ -11,10 +11,20 @@
   `matched_comparison.json` (SHA-256
   `55e970617068b84d4ed6599bf71228efe7b788bf2b10a4cef0947f52944b4e55`).
 - Factorized held-out teacher-forced total loss is `0.082482`, versus `0.092234`
-  shuffled and `0.092567` atomic. This is a representation/objective signal,
-  not acoustic acquisition evidence: no free-running calibrated STIT acoustic
-  readout or preservation readout was run. Original scientific verdicts remain
-  unchanged (`INCONCLUSIVE` for factorized/shuffled).
+  shuffled and `0.092567` atomic. This remains a representation/objective
+  signal, not an acoustic acquisition win.
+- The existing checkpoints were then evaluated free-running with 24 matched
+  held-out items, independent same-speaker prompts and seeds `11/29/47`.
+  All three arms produced 288 readable outputs with zero generator cap-hits.
+  True-language exploratory PER was `0.609` factorized, `0.619` shuffled,
+  `0.593` atomic and `0.607` teacher; median durations were `2.16`, `2.20`,
+  `2.24` and `2.20` seconds respectively. The full STIT readout and hashes are
+  in `reviews/20261205_compositional_a20g/free_running_readout.md`.
+- Content/PER and prompt-leak measures are uncalibrated for this Kabyle panel,
+  so they remain exploratory. Speaker preservation is `UNSUPPORTED` because
+  the approved RawNet3 model is not cached on DGX1. The acoustic conclusion is
+  now a bounded, reproducible `INCONCLUSIVE`, not a missing measurement and not
+  a scientific negative.
 - DGX1 has no non-duplicate `PENDING/READY` roadmap job. A10F is explicitly
   `HELD` by its budget gate (~8.75 projected GPU-hours versus an 8.3 limit) and
   is a low-value repeat of a prior failed branch; do not override it silently.
@@ -22,16 +32,16 @@
 - Use `mynah-s2s` `main` `8b6cc4b959bde7f1379857ebf8abd8c00ae51ba2` for new jobs
   through the staged archive `mynah-s2s-8b6cc4b`. Preserve the historical
   `mynah-s2s-c6b6f4b` identity for completed and still-running historical jobs.
-- DGX1 continues the universal-backbone/compositional track. The A20G
-  factorized and shuffled holdout arms are both `INCONCLUSIVE` only because
-  the worker did not verify the expected artifact contract; the shuffled arm
-  completed 800 steps and the atomic control is now running. No scientific
-  comparison is promoted until the artifacts are read out.
-- DGX2 keeps the independent G2P evidence at the overnight 2K boundary. The
-  first 4K OLD continuation attempt had no result artifact and is a technical
-  failure, not a scientific comparison; the same arm was safely restarted
-  from step 17250 and is now producing checkpoints. Do not treat it as a 4K
-  finding until the final artifact and matched readout exist.
+- DGX1 continues the universal-backbone/compositional track. The historical
+  queue status remains immutable, while the corrected A20G artifact contracts
+  and the bounded free-running STIT readout are now available for downstream
+  decisions. Do not retrain this exact arm merely to resolve the readout.
+- DGX2 retains the overnight 2K evidence and the completed OLD 4K arm. The
+  original NEW 4K attempt and two repair attempts remain immutable technical
+  failures. The authorized repair `G2PMT-4K-NEW-repair3-18250-authorized-20261205`
+  is running only the valid `17250→18250` continuation from the recorded
+  checkpoint/optimizer hashes; do not treat it as a 4K finding until its final
+  artifact and matched readout exist.
 - Every new job records imports, hashes, parent model/checkpoint, tokenizer,
   feature schema, G2P/manifest identity, evaluator calibration and raw output.
   Historical verdicts stay immutable; corrected readouts are appended.
