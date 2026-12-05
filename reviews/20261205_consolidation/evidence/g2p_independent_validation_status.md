@@ -39,6 +39,21 @@ and acoustic panel for the affected cases, not a repeat of the overnight
 campaign. Until that panel has a calibrated evaluator, the current changes
 remain release-conditional and no adapted checkpoint is claimed.
 
+## Bounded current frontend panel
+
+As a CPU compatibility check, the current production `rules`/`v2` frontend was
+replayed on the 13 recovered SW/AM rows in the existing NEW validation manifest
+(4 SW, 9 AM), using the recorded orthographic text and the historical IPA label
+only as a compatibility reference. All 13 rows reproduced the reference
+stress-free label exactly; there were zero frontend errors or mismatches. The
+machine-readable result is [`g2p_current_bounded_panel.json`](./g2p_current_bounded_panel.json),
+SHA-256 `186884600ab75363a756050266386775e6ecbf2abab495677b613f476c94fa46`.
+
+This verifies current frontend compatibility on the recovered panel. It is not
+an independent linguistic truth set and it is not acoustic validation; the
+current opt-in Swahili stress output and Amharic sixth-order rule remain open
+for calibrated evaluation.
+
 ## Language/table boundary
 
 The release candidate currently carries 17 v2 packs: `am, ff, ha, ig, kam,
