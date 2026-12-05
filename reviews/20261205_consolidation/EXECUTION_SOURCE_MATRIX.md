@@ -11,15 +11,19 @@ No public remote was pushed.
 
 | target | `mynah-s2s` | STIT | UPB evidence/tooling | runtime verification |
 |---|---|---|---|---|
-| Mac official checkout | `main` `ab4495a018a278b436d495c71a96458c9a5398ab` (runtime implementation `8ad6138`; final docs/PDF commit on top) | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` manifest commit `9b1a84fe297b432b91c8498e6f4e3e7bc490fd7f` | 826 s2s G2P tests; STIT 490 passed, 1 skipped |
-| DGX1 | archive `source-baselines/mynah-s2s-ab4495a` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.3; actual imports and Swahili/Amharic smoke PASS; targeted CPU artifact recorded |
-| DGX2 | archive `source-baselines/mynah-s2s-ab4495a` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.16; actual imports and Swahili/Amharic smoke PASS; final AMX compatibility R3 PASS |
+| Mac official checkout | `main` `5b915d5cf75f92f9a7bf3279192436f044dbec71` (commercial runtime implementation `634a816e8a7455c9967e0b1f17e4bc20b88e62eb`; PDF/docs commit on top) | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` manifest commit `53386a964f77dd2ea152717fc64ac99d87443fb5` | 1472 passed, 2 skipped; STIT 490 passed, 1 skipped |
+| DGX1 | archive `source-baselines/mynah-s2s-5b915d5` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.3; actual imports and Swahili/Amharic smoke PASS; targeted CPU artifact recorded |
+| DGX2 | archive `source-baselines/mynah-s2s-5b915d5` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.16; actual imports and Swahili/Amharic smoke PASS; final AMX compatibility R3 PASS |
 
-Pinned source hashes are `ipa_words.py` `556089c734b58b136b00b661f244ba077b36f706c60d46f5f6e365df5b75125e`,
-`hybrid/tts/phonemes/frontend.py` `8958e80859b49701bcbd342600f3793cf349117739d897e241cf20f24fcf59fe`,
+Pinned source hashes are `ipa_words.py` `035f451efb8ef9592fcc051e88d958687192ab56af4f010caa274e49be5a8602`,
+`hybrid/tts/phonemes/frontend.py` `643664e68415e745e579677c3c335b63726fbb949f3898568aa397a9014cbdaf`,
 `g2p/v2/sw.csv` `1db853aa47dcc376621e5300f5525d57946cd6d66193a3ccd9365bf681609307`, and
 `g2p/v2/am.csv` `d458ab928add336b0964eed80138616de5f2c8db570565c63b8056ef4eb16a6a`.
 The source capability probe is `PASS`, version `0.1.0`, with 121 capabilities on the local and DGX source tree.
+
+The commercial baseline activates or distributes no AfricaG2P or AfricaTTS runtime, dependency, installer, profile,
+or release input. African serving uses eSpeak-ng or repository-authored MIT rule tables only. Historical non-commercial
+measurements remain provenance evidence and are not an allowed source for new jobs or public release.
 
 The DGX runtime smoke imported STIT, `ipa_words`, and the phoneme frontend from the paths above and produced
 `sw keep_stress=True -> ˈm̩ɟi ˈmvua ˈndio` and `am keep_stress=False -> bəβetəsəb` on both hosts.
@@ -33,7 +37,7 @@ evidence is in `evidence/g2p_final_compat_dgx2.md`.
 | STIT | official local repo `main` at `986d85379f77aab498ef5d83f3a22edce0c46ca2` | staged/imported at `/home/gabriele/fable-upb-staging/stit-baselines/986d853`; identity PASS | same staged/imported path; identity PASS | canonical future evaluator; old `/home/gabriele/stit-integration` tree preserved |
 | UPB remote research source | `upb-remote` commit `daf8d3e4824ea0ce048f8ecd58d079df26aa6f53` | same commit; only generated untracked directories | same commit; only generated untracked directories | shared immutable source anchor; artifacts remain separate |
 | Pocket TTS runtime used by U7/common jobs | `upb-pocket-tts` commit `9c26eb08dcdc4b2bcec88036f0e97f55db676610` | same clean Git checkout | same clean Git checkout | canonical runtime path from `u7_env.sh` |
-| G2P candidate | official `mynah-s2s` `main` `ab4495a018a278b436d495c71a96458c9a5398ab`; runtime implementation `8ad6138136a0fd9009a15b85072e7cf22600b9dc` | deployed as versioned `mynah-s2s-ab4495a` archive; historical jobs retain their recorded inputs | same archive; final compatibility cell R3 passed | future runs pin the final main commit and source manifest explicitly |
+| G2P candidate | official `mynah-s2s` `main` `5b915d5cf75f92f9a7bf3279192436f044dbec71`; commercial runtime implementation `634a816e8a7455c9967e0b1f17e4bc20b88e62eb` | deployed as versioned `mynah-s2s-5b915d5` archive; historical jobs retain their recorded inputs | same archive; final compatibility cell R3 passed | future runs pin the final main commit and source manifest explicitly |
 | historical overnight G2P frontend | composite execution: `code-phon-060` runtime (`ipa_words.py` `9bfbdca968c53a7ebbeaf86b4a7785cff7599c26f158b9621ca1883f68f74245`, marker `6e074bb`) plus explicit `code-g2p-3cab5b8` table snapshot | key runtime/table hashes match DGX2; source-only runtime archive is persistent | same key hashes; source tree has one additional helper/staging difference | preserved as source evidence; exact table/manifest hashes, not the operational marker, identify the measured labels |
 | coordinator worker | UPB commit `3a86c76730f5cac93a6f9ec33f9648ab0a5352a1` plus installed worker hash `2b77e86dc8a011d37a6adbd0331e7e102cba80ddd66b6fe2e193fa99fa84fd9c` | installed at the existing coordinator path; new PID after restart | installed at the existing coordinator path; new PIDs after restart | source-identity admission is active for entries using `source_identity` |
 
@@ -73,7 +77,7 @@ entry or checkpoint was changed.
 | input | actual identity |
 |---|---|
 | overnight G2P model result | actual source snapshot `code-phon-060` (`FRONTEND.json` marker `6e074bb (phon-v2)`); matched manifests were retained under the `3cab5b8` preparation namespace | do not attribute it to the later SW/AM commit or silently replace its source identity |
-| current independent G2P candidate | commit `ab7f155`; 826 tests; Swahili stress opt-in and Amharic sixth-order/ejective changes are not yet release-validated |
+| current independent G2P candidate | commercial runtime commit `634a816e8a7455c9967e0b1f17e4bc20b88e62eb`; full hybrid suite 1472 passed, 2 skipped; Swahili stress opt-in and Amharic sixth-order changes remain bounded/conditional release gates |
 | legacy DGX release G2P | `/home/gabriele/fable-upb-staging/release/pocket-tts-upb/g2p_espeak.py` hash `d5703cc67d9d2dc8a4af7fdb006679a4aef828ec0deb5ec9ed868cc71662535b`, identical on both DGXs |
 | legacy UPB phonetics encoder | `/home/gabriele/fable-upb-staging/release/pocket-tts-upb/upb_encoder/phonetics.py` hash `de73c8d735cd0e071d5bbae8a4172901b9bfd846ad5e29844db3b3f8ba0acb9f`, identical on both DGXs |
 | feature schema for interface prototype | `FEATURES` list in the versioned local `train_interface_atomic_factorized.py`; the DGX2 implementation had the same 26-feature schema |
