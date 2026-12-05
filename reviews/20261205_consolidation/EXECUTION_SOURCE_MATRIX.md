@@ -4,14 +4,36 @@ This matrix records what was actually present on the two DGXs. Paths and
 hashes are evidence of execution identity; directory names and `SOURCE_COMMIT`
 markers are not treated as proof.
 
+## Final integrated baseline
+
+This is the identity to use for new work after the 2026-12-05 consolidation.
+No public remote was pushed.
+
+| target | `mynah-s2s` | STIT | UPB evidence/tooling | runtime verification |
+|---|---|---|---|---|
+| Mac official checkout | `main` `8ad6138136a0fd9009a15b85072e7cf22600b9dc` | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` `344404cdfb9935d1c26ee0b34637d016a3f2293d` | 826 s2s G2P tests; STIT 490 passed, 1 skipped |
+| DGX1 | archive `source-baselines/mynah-s2s-8ad6138` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.3; imports and Swahili/Amharic smoke PASS; targeted CPU artifact recorded |
+| DGX2 | archive `source-baselines/mynah-s2s-8ad6138` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.16; imports and Swahili/Amharic smoke PASS; final AMX compatibility READY |
+
+Pinned source hashes are `ipa_words.py` `556089c734b58b136b00b661f244ba077b36f706c60d46f5f6e365df5b75125e`,
+`hybrid/tts/phonemes/frontend.py` `8958e80859b49701bcbd342600f3793cf349117739d897e241cf20f24fcf59fe`,
+`g2p/v2/sw.csv` `1db853aa47dcc376621e5300f5525d57946cd6d66193a3ccd9365bf681609307`, and
+`g2p/v2/am.csv` `d458ab928add336b0964eed80138616de5f2c8db570565c63b8056ef4eb16a6a`.
+The source capability probe is `PASS`, version `0.1.0`, with 121 capabilities on the local and DGX source tree.
+
+The DGX runtime smoke imported STIT, `ipa_words`, and the phoneme frontend from the paths above and produced
+`sw keep_stress=True -> ˈm̩ɟi ˈmvua ˈndio` and `am keep_stress=False -> bəβetəsəb` on both hosts.
+The DGX1 targeted CPU evidence is in `evidence/g2p_final_targeted_eval_dgx1.md`; the DGX2 final compatibility
+evidence is in `evidence/g2p_final_compat_dgx2.md`.
+
 ## Canonical components
 
 | component | canonical local source | DGX1 | DGX2 | decision |
 |---|---|---|---|---|
-| STIT | official local repo worktree `integration/2026-12` at `986d85379f77aab498ef5d83f3a22edce0c46ca2` | staged/imported at `/home/gabriele/fable-upb-staging/stit-baselines/986d853`; identity PASS | same staged/imported path; identity PASS | canonical future evaluator; old `/home/gabriele/stit-integration` trees preserved |
+| STIT | official local repo `main` at `986d85379f77aab498ef5d83f3a22edce0c46ca2` | staged/imported at `/home/gabriele/fable-upb-staging/stit-baselines/986d853`; identity PASS | same staged/imported path; identity PASS | canonical future evaluator; old `/home/gabriele/stit-integration` tree preserved |
 | UPB remote research source | `upb-remote` commit `daf8d3e4824ea0ce048f8ecd58d079df26aa6f53` | same commit; only generated untracked directories | same commit; only generated untracked directories | shared immutable source anchor; artifacts remain separate |
 | Pocket TTS runtime used by U7/common jobs | `upb-pocket-tts` commit `9c26eb08dcdc4b2bcec88036f0e97f55db676610` | same clean Git checkout | same clean Git checkout | canonical runtime path from `u7_env.sh` |
-| G2P candidate | local G2P worktree commit `ab7f155a0559f554da55158af19ddbf4f0e8a019` | not deployed; historical jobs retain their recorded inputs | not deployed; historical overnight result remains parent `3cab5b8` | future runs must pin the candidate explicitly |
+| G2P candidate | official `mynah-s2s` `main` `8ad6138136a0fd9009a15b85072e7cf22600b9dc` | deployed as versioned source archive; historical jobs retain their recorded inputs | deployed as versioned source archive; final compatibility cell passed | future runs pin the final commit and source manifest explicitly |
 | historical overnight G2P frontend | composite execution: `code-phon-060` runtime (`ipa_words.py` `9bfbdca968c53a7ebbeaf86b4a7785cff7599c26f158b9621ca1883f68f74245`, marker `6e074bb`) plus explicit `code-g2p-3cab5b8` table snapshot | key runtime/table hashes match DGX2; source-only runtime archive is persistent | same key hashes; source tree has one additional helper/staging difference | preserved as source evidence; exact table/manifest hashes, not the operational marker, identify the measured labels |
 | coordinator worker | UPB commit `3a86c76730f5cac93a6f9ec33f9648ab0a5352a1` plus installed worker hash `2b77e86dc8a011d37a6adbd0331e7e102cba80ddd66b6fe2e193fa99fa84fd9c` | installed at the existing coordinator path; new PID after restart | installed at the existing coordinator path; new PIDs after restart | source-identity admission is active for entries using `source_identity` |
 
