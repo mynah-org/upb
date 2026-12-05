@@ -1,5 +1,33 @@
 # Next
 
+## Current verified boundary — 2026-12-05 evening
+
+- NEW-4K repair completed successfully without replaying the earlier steps:
+  `G2PMT-4K-NEW-repair3-18250-authorized-20261205-20261205T183043Z`,
+  queue status `PASS`, artifact verifier `VERIFIED (0 mismatch(es))`.
+  The endpoint is 18,250 from the recorded 17,250 checkpoint and optimizer.
+- The matched 4K OLD/NEW free-running panel is complete at 1,024 WAVs per arm.
+  The 4K CER readout is `FAIL` under the existing retention gate because SW
+  still has a gross-error regression; it is not a blanket phonological FAIL.
+  AM changes from a 2K regression to a 4K favourable but inconclusive delta;
+  HA improves in CER but has worse no-onset EOS rate; YO loses its small 2K
+  advantage and needs targeted duration/EOS analysis. Full hashes and the
+  per-language matrix are in `reviews/20261205_g2p_4k/matched_4k_readout.md`.
+- The 4K speaker-sim step remains unavailable because the WavLM feature
+  extractor is not cached on DGX2. No speaker-preservation claim is made.
+  Duration and EOS control diagnostics were still read from the generated WAV
+  headers and `eos_logits.json` at threshold `-1.0`.
+- DGX2 next approved job is now actually running:
+  `W2-BLAYER-INTERF-R2-live-20261205`, run directory
+  `W2-BLAYER-INTERF-R2-live-20261205-20261205T193347Z`, using one GPU 0
+  process. It measures the preregistered per-layer donor-interference rule;
+  do not infer a merge win until `SELECTION.json` and the result are complete.
+- DGX1 has one visible CUDA device (GPU 0) and is idle. A05 already has
+  complete historical artifacts despite its stale queue entry; A06/A07 are
+  terminal; A10F is held by its experiment-specific budget gate; VI-B is held
+  by its explicit owner scientific gate. No non-duplicate DGX1 job is currently
+  eligible without overriding one of those gates.
+
 ## Immediate executable boundary — 2026-12-05
 
 ### A20G matched readout and free-running follow-up — completed

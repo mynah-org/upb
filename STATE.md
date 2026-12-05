@@ -1,5 +1,20 @@
 # UPB research handoff state
 
+## Latest verified execution — 2026-12-05 evening
+
+The authorized NEW G2PMT continuation reached the matched 18,250 endpoint
+with verified artifacts. The separate OLD/NEW 4K readout is complete and is
+recorded in `reviews/20261205_g2p_4k/matched_4k_readout.md`. The 4K retention
+gate remains `FAIL` because of the Swahili gross-error regression; AM and HA
+show useful but not promotion-qualified changes, while Yoruba duration/EOS
+requires targeted follow-up. This does not alter the historical 2K verdict.
+
+DGX2 then started `W2-BLAYER-INTERF-R2-live-20261205` from the existing
+approved queue entry. DGX1 exposes only GPU 0 and is currently idle because
+its remaining queue candidates are either already complete, budget-held or
+scientifically held. No historical artifacts or source identities were
+changed.
+
 ## Continuous-research boundary — 2026-12-05
 
 The A20G free-running follow-up is complete without retraining. The three
