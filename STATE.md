@@ -30,6 +30,13 @@ that attempt. Both 800-step training checkpoints are valid and hashed; the
 corrected no-retraining readout `A20H-v1-eval-repair` is queued with those
 absolute run directories.
 
+The legacy parity drift is now explicitly rebased: the corrected evaluator
+uses the local `A20H_REBASE_REQUIRES.sha256` manifest and records the old
+`0/3` as `legacy_parity_drift`, while generating current-source `held+fac`,
+`held+hyb` and `held+hybp` in one matched process. `A20H-v1-eval-rebase` is
+running on DGX1 GPU 0 without retraining; its patched evaluator hashes and the
+rebase preregistration are recorded in the queue.
+
 STIT evaluator correction: the licensed, pinned speaker evaluator used on both
 DGXs is RawNet3 VoxCeleb12,
 `espnet/voxcelebs12_rawnet3@153240190990fb4120e0aceafaa3ef57773f830d`,

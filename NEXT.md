@@ -9,6 +9,10 @@
   The first evaluation attempt was a preserved wrapper-contract failure
   because literal `RUN:` references were not resolved. A no-retraining repair
   with concrete checkpoint directories is queued as `A20H-v1-eval-repair`.
+  That repair then exposed the preserved historical CPE source drift (`0/3`
+  legacy factorized parity). `A20H-v1-eval-rebase` is now running with an
+  explicit rebase manifest: the old mismatch is retained as evidence and the
+  current factorized control is generated alongside both new arms.
   This tests an alternative compositional implementation and does not promote
   the A20G loss signal to an acoustic claim.
 - DGX2 B-LAYER R2 is complete (`PASS`, 36/36 tie; scientific readout
