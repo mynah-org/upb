@@ -102,6 +102,14 @@ itself invalidate a result; it makes the result **provenance-incomplete**.
   passed, 1 skipped`. This establishes a tested future baseline; it does not
   rewrite the provenance of historical runs.
 
+The broader training/inference/tooling reconciliation is recorded in
+`reviews/20261205_consolidation/EXECUTION_SOURCE_MATRIX.md`. It found and
+resolved the actionable UPB adapter drift: the local versioned copies now
+include DGX2's manifest-path and JSON-serialization fixes, and those four
+adapters were synchronized to both coordinator paths with remote compilation
+passing. The DGX2-only `pocket-delta` trainer remains an explicitly pinned
+experimental exception; it was not silently promoted to the universal runtime.
+
 ## Bounded retrospective evaluator comparison
 
 The saved A20 held contract report was replayed against the same DGX1 manifest
