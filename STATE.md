@@ -1,5 +1,35 @@
 # UPB research handoff state
 
+## Continuous-research boundary — 2026-12-05
+
+The canonical public source is `mynah-s2s` `main` at
+`8b6cc4b959bde7f1379857ebf8abd8c00ae51ba2`. Both DGXs have a separate
+immutable staging copy `source-baselines/mynah-s2s-8b6cc4b`; the historical
+`c6b6f4b` archive remains in place for old lineage. Direct imports from the new
+copy resolved to the expected `ipa_words.py` and phoneme frontend on both
+hosts, with identical hashes; independent SW/AM v2 smoke passed on both.
+
+The immutable Mixed23 checkpoint is identical on both hosts:
+`model.safetensors` SHA-256
+`08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e`;
+tokenizer SHA-256 is
+`d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66f`.
+STIT imports from the staged `986d853` source on both hosts, version `0.1.0`,
+with identical capability JSON SHA-256
+`73879a2a617497721a52eb121a7c31b9886d4be8b23c7d7e14dc6370dc3ee099`.
+The five reviewed UPB coordinator scripts have identical hashes on both DGXs
+and match the local canonical copies; UPB source identity remains
+`daf8d3e4824ea0ce048f8ecd58d079df26aa6f53`.
+
+At this boundary, DGX1 `A20G-cpe-contextual-factorized` finished with return
+code 0 but queue taxonomy `INCONCLUSIVE` because artifact completeness was not
+verified; this is not a scientific negative. DGX2
+`G2PMT-4K-OLD-20261205T165908Z` ended without `results.json` and is a technical
+failure/incomplete artifact, so its original 2K evidence remains authoritative
+and the continuation must be repaired or replaced at a safe queue boundary.
+Agents may proceed with independent eligible roadmap experiments and must
+append their exact source identity and findings here/`NEXT.md`.
+
 ## Live verified state — 2026-12-05 (Codex consolidation)
 
 - Both DGX queue workers are alive and were inspected over SSH. DGX1 has completed recovered B10P generation and its

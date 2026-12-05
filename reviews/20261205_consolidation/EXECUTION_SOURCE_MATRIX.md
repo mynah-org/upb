@@ -11,22 +11,25 @@ No public remote was pushed.
 
 | target | `mynah-s2s` | STIT | UPB evidence/tooling | runtime verification |
 |---|---|---|---|---|
-| Mac official checkout | `main` `c6b6f4b965721c56528d22c466cc6267656b5cf8`; runtime code `634a816e8a7455c9967e0b1f17e4bc20b88e62eb`; release-content `2dd1bb9023fd659bc2efeb119615635e12db8ce1` | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` source manifests `9fd0c4a4a97e0908d8c71171018a6732f32d5782`; matrix `08bf0dccf017009657b79d70042a542ef1309439` | 1472 passed, 2 skipped; STIT 490 passed, 1 skipped |
-| DGX1 | archive `source-baselines/mynah-s2s-c6b6f4b` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.3; actual imports and SW/AM smoke PASS; targeted CPU artifact recorded |
-| DGX2 | archive `source-baselines/mynah-s2s-c6b6f4b` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.16; actual imports and SW/AM smoke PASS; final AMX compatibility R3 PASS |
+| Mac official checkout | `main` `8b6cc4b959bde7f1379857ebf8abd8c00ae51ba2`; runtime hashes unchanged; release-content is published | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | current source manifests `source_identity_dgx*_main_8b6cc4b.json` | 1472 passed, 2 skipped; STIT 490 passed, 1 skipped |
+| DGX1 | archive `source-baselines/mynah-s2s-8b6cc4b` (old `c6b6f4b` retained) | `stit-baselines/986d853/src` | current manifest PASS | Python 3.12.3; actual imports, SW/AM smoke and Mixed23 hashes PASS |
+| DGX2 | archive `source-baselines/mynah-s2s-8b6cc4b` (old `c6b6f4b` retained) | `stit-baselines/986d853/src` | current manifest PASS | Python 3.12.16; actual imports, SW/AM smoke and Mixed23 hashes PASS |
 
 Both DGXs now have a versioned archive from the exact current `main` commit:
-`mynah-s2s-c6b6f4b`, `SOURCE_COMMIT=c6b6f4b965721c56528d22c466cc6267656b5cf8`.
-The previous `mynah-s2s-5b915d5` archive and its manifest are retained as
-historical provenance, not used as the current runtime identity. The deployment
-tarball used for this copy has SHA-256
-`915dc7292b8ccaadf92889c1cc29322114f7852b57a172c9fc81fb09f893b981`.
+`mynah-s2s-8b6cc4b`, `SOURCE_COMMIT=8b6cc4b959bde7f1379857ebf8abd8c00ae51ba2`.
+The previous `mynah-s2s-c6b6f4b` and `mynah-s2s-5b915d5` archives and their
+manifests are retained as historical provenance and remain the source identity
+of completed or running historical jobs. The new deployment tarball has
+SHA-256 `24d8ee752bc7d302e9d1e0554fe5221309930273b1f8d2eecd1bb4649be4ff1c`.
 
 Pinned source hashes are `ipa_words.py` `035f451efb8ef9592fcc051e88d958687192ab56af4f010caa274e49be5a8602`,
 `hybrid/tts/phonemes/frontend.py` `643664e68415e745e579677c3c335b63726fbb949f3898568aa397a9014cbdaf`,
 `g2p/v2/sw.csv` `1db853aa47dcc376621e5300f5525d57946cd6d66193a3ccd9365bf681609307`, and
 `g2p/v2/am.csv` `d458ab928add336b0964eed80138616de5f2c8db570565c63b8056ef4eb16a6a`.
-The source capability probe is `PASS`, version `0.1.0`, with 121 capabilities on the local and DGX source tree.
+The source capability probe is `PASS`, version `0.1.0`; its JSON SHA-256 is
+`73879a2a617497721a52eb121a7c31b9886d4be8b23c7d7e14dc6370dc3ee099` on both
+DGXs. The new archive imports the same G2P/frontend hashes as the historical
+runtime; it is the source for the next safe job boundary.
 
 The commercial baseline activates or distributes no AfricaG2P or AfricaTTS runtime, dependency, installer, profile,
 or release input. African serving uses eSpeak-ng or repository-authored MIT rule tables only. Historical non-commercial

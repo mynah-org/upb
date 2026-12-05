@@ -1,5 +1,22 @@
 # Next
 
+## Immediate executable boundary — 2026-12-05
+
+- Use `mynah-s2s` `main` `8b6cc4b959bde7f1379857ebf8abd8c00ae51ba2` for new jobs
+  through the staged archive `mynah-s2s-8b6cc4b`. Preserve the historical
+  `mynah-s2s-c6b6f4b` identity for completed and still-running historical jobs.
+- DGX1 continues the universal-backbone/compositional track. The completed
+  A20G factorized holdout is `INCONCLUSIVE` only because the worker did not
+  verify the expected artifact contract; preserve the run and launch a matched
+  eligible follow-up only after the existing result is collected.
+- DGX2 keeps the independent G2P evidence at the overnight 2K boundary. The
+  4K OLD continuation has no result artifact and is a technical failure, not a
+  scientific comparison; repair the queue boundary or select the next
+  approved UPB experiment rather than treating it as a 4K finding.
+- Every new job records imports, hashes, parent model/checkpoint, tokenizer,
+  feature schema, G2P/manifest identity, evaluator calibration and raw output.
+  Historical verdicts stay immutable; corrected readouts are appended.
+
 ## Live execution state — Fable is coordinator (2026-11-30, takeover)
 
 Resume from here. Queues are authoritative; append with `~/fable-upb-staging/jobs/qadd.py` on the worker.

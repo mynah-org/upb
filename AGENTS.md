@@ -181,3 +181,39 @@ measurement knowledge.
    new version, and old verdicts stand.
 7. **Inventory and integration work runs on CPU.** It must not interrupt GPU jobs, avoids rewrites and new
    infrastructure, and stays local until reviewed, with no automatic push.
+
+## Continuous reproducible research contract (2026-12-05)
+
+Every meaningful run must retain, in the existing queue provenance and
+`EXPERIMENTS.jsonl` ledger:
+
+- the hypothesis, competing explanations and the planned discriminating result;
+- the actual imported source paths and hashes, Python environment, STIT commit,
+  trainer/evaluator revisions, G2P revision, licensing provenance, tokenizer,
+  feature schema and parent checkpoint hashes;
+- dataset and manifest identity, split/overlap checks, seed, exposure,
+  optimizer, training configuration and evaluation configuration;
+- evaluator implementation, calibration revision, language/contrast cell,
+  thresholds, raw observations, generated artifacts, aggregates and uncertainty;
+- separate scientific, engineering and release-readiness conclusions, with
+  limitations and the next executable experiment.
+
+An operational label or `SOURCE_COMMIT` is never sufficient when imported
+origins and file hashes can be checked. New queue entries must fail closed on
+source identity mismatch; a running job keeps its original identity until a
+safe job boundary. Historical verdicts are immutable: corrections are appended
+with the corrected source and evidence, never silently rewritten.
+
+Before adding or changing a measurement, inspect STIT capabilities and prior
+calibration. Validate sensitivity and specificity on independent real speech
+and controlled positive/negative interventions. CER/WER, G2P agreement,
+teacher-forced loss and latent probes are exploratory unless the relevant
+calibration cell qualifies them. Missing coverage is `INCONCLUSIVE` or
+`UNSUPPORTED`, not a PASS and not evidence of failure; it must not block an
+unrelated eligible experiment. Preserve missing, malformed and failed
+observations in the attempted denominator.
+
+Commit tested reusable implementation changes to the canonical repository at
+each meaningful milestone. Keep experimental changes isolated from the stable
+serving baseline, preserve failed approaches and evidence, and do not create
+parallel orchestration or unmanaged worktrees.
