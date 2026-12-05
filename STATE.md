@@ -15,6 +15,12 @@ its remaining queue candidates are either already complete, budget-held or
 scientifically held. No historical artifacts or source identities were
 changed.
 
+The B-LAYER R2 interference run completed with `SELECTED` and produced
+loadable LS/NMS/Sparse candidates. It is not an acoustic result. The existing
+matched evaluation contract is now running as
+`W2-BLAYER-EVAL-R2-live-20261205`; its output must be read with the pinned
+dev/stress/DEVX and 36-clip tie checks before promotion.
+
 ## Continuous-research boundary — 2026-12-05
 
 The A20G free-running follow-up is complete without retraining. The three

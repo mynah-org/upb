@@ -27,6 +27,12 @@
   terminal; A10F is held by its experiment-specific budget gate; VI-B is held
   by its explicit owner scientific gate. No non-duplicate DGX1 job is currently
   eligible without overriding one of those gates.
+- B-LAYER R2 interference then completed and selected the preregistered
+  candidate layers `A_23,A_3,A_2,A_4,A_7,HK_22`; LS/NMS/Sparse artifacts were
+  loaded and hashed successfully. This is training-loss/interference evidence
+  only. The existing acoustic evaluation is now running as
+  `W2-BLAYER-EVAL-R2-live-20261205` and must pass its dev/stress/DEVX, tie and
+  PER contracts before any scientific interpretation.
 
 ## Immediate executable boundary — 2026-12-05
 
