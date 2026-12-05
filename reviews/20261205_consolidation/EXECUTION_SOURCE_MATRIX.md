@@ -12,6 +12,7 @@ markers are not treated as proof.
 | UPB remote research source | `upb-remote` commit `daf8d3e4824ea0ce048f8ecd58d079df26aa6f53` | same commit; only generated untracked directories | same commit; only generated untracked directories | shared immutable source anchor; artifacts remain separate |
 | Pocket TTS runtime used by U7/common jobs | `upb-pocket-tts` commit `9c26eb08dcdc4b2bcec88036f0e97f55db676610` | same clean Git checkout | same clean Git checkout | canonical runtime path from `u7_env.sh` |
 | G2P candidate | local G2P worktree commit `ab7f155a0559f554da55158af19ddbf4f0e8a019` | not deployed; historical jobs retain their recorded inputs | not deployed; historical overnight result remains parent `3cab5b8` | future runs must pin the candidate explicitly |
+| historical overnight G2P frontend | composite execution: `code-phon-060` runtime (`ipa_words.py` `9bfbdca968c53a7ebbeaf86b4a7785cff7599c26f158b9621ca1883f68f74245`, marker `6e074bb`) plus explicit `code-g2p-3cab5b8` table snapshot | key runtime/table hashes match DGX2; source-only runtime archive is persistent | same key hashes; source tree has one additional helper/staging difference | preserved as source evidence; exact table/manifest hashes, not the operational marker, identify the measured labels |
 | coordinator worker | UPB commit `3a86c76730f5cac93a6f9ec33f9648ab0a5352a1` plus installed worker hash `2b77e86dc8a011d37a6adbd0331e7e102cba80ddd66b6fe2e193fa99fa84fd9c` | installed at the existing coordinator path; new PID after restart | installed at the existing coordinator path; new PIDs after restart | source-identity admission is active for entries using `source_identity` |
 
 The DGX Python environments do not import `pocket_tts` from site-packages by
@@ -49,7 +50,7 @@ entry or checkpoint was changed.
 
 | input | actual identity |
 |---|---|
-| overnight G2P model result | parent table commit `3cab5b8`; do not attribute it to the later SW/AM commit |
+| overnight G2P model result | actual source snapshot `code-phon-060` (`FRONTEND.json` marker `6e074bb (phon-v2)`); matched manifests were retained under the `3cab5b8` preparation namespace | do not attribute it to the later SW/AM commit or silently replace its source identity |
 | current independent G2P candidate | commit `ab7f155`; 826 tests; Swahili stress opt-in and Amharic sixth-order/ejective changes are not yet release-validated |
 | legacy DGX release G2P | `/home/gabriele/fable-upb-staging/release/pocket-tts-upb/g2p_espeak.py` hash `d5703cc67d9d2dc8a4af7fdb006679a4aef828ec0deb5ec9ed868cc71662535b`, identical on both DGXs |
 | legacy UPB phonetics encoder | `/home/gabriele/fable-upb-staging/release/pocket-tts-upb/upb_encoder/phonetics.py` hash `de73c8d735cd0e071d5bbae8a4172901b9bfd846ad5e29844db3b3f8ba0acb9f`, identical on both DGXs |

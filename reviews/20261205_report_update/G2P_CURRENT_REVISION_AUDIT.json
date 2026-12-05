@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-05",
+  "purpose": "Bounded label audit of the current SW/AM frontend against already measured v2 manifests; no training rerun",
+  "historical_measured_tables": {
+    "commit": "3cab5b8",
+    "manifest": "mixed23_data_N_v2_3cab5b8/NEW",
+    "train_ipa_sha256": "71be1bfb066f92dfe15fcc8e020f495b133729fd8d3cde7e419e3bc5ae6c0d04",
+    "valid_ipa_sha256": "0bc6daf96bf07a301aaf27e3a274a67646dc1027a7ae1d2ef26406b3e97c67fe",
+    "am_csv_sha256": "d458ab928add336b0964eed80138616de5f2c8db570565c63b8056ef4eb16a6a",
+    "am_rewrites_sha256": "1f16c780dcbfd9742028bd742aab413f143b59536106717cf8120a9390b0a559",
+    "sw_csv_sha256": "1db853aa47dcc376621e5300f5525d57946cd6d66193a3ccd9365bf681609307",
+    "sw_rewrites_sha256": "4fac5a66fc1ead1d35bec4f6cc74a54f8fb1078a9adc9405d0201c249b1e228a"
+  },
+  "current_candidate": {
+    "parent_commit": "ab7f155a0559f554da55158af19ddbf4f0e8a019",
+    "pending_diff_sha256": "77d7707df931feeea97065932695a2db69308dacce521e56a96d43b5acc2c515",
+    "ipa_words_sha256": "556089c734b58b136b00b661f244ba077b36f706c60d46f5f6e365df5b75125e",
+    "rule_g2p_sha256": "2293117b02e8e4d577208d42cd9cc0429e0e81e4f609959acca9b4f80259ce17",
+    "changes": [
+      "Swahili opt-in stress is placed before the onset of the selected penultimate syllable.",
+      "Amharic sixth-order handling runs before the b-to-beta rewrite to avoid a rewrite-order cascade.",
+      "Regression fixtures cover syllabic nasals, onset placement and final sixth-order behavior."
+    ],
+    "commit_status": "tests passed; commit pending because the shared worktree Git metadata is not writable"
+  },
+  "matched_valid_panel": {
+    "sw": {"rows": 198, "default_exact_rows": 198, "default_changed_rows": 0, "stress_changed_rows": 198},
+    "am": {"rows": 99, "default_exact_rows": 77, "default_changed_rows": 22, "changed_words": 26}
+  },
+  "matched_train_manifest_audit": {
+    "sw": {
+      "rows": 49492,
+      "words": 516704,
+      "default_exact_rows": 49492,
+      "stress_changed_rows": 49492,
+      "training_label_syllabic_m_words": 15105,
+      "training_label_syllabic_n_words": 3739
+    },
+    "am": {
+      "rows": 13605,
+      "words": 221899,
+      "default_exact_rows": 13526,
+      "default_changed_rows": 79,
+      "changed_words": 79,
+      "changed_by_kind": {"lexical_override": 26, "retained_sixth_order": 53}
+    }
+  },
+  "interpretation": {
+    "sw": "Stress-free training labels and measured v2 segmental labels are unchanged. Opt-in stress output is a changed serving behavior and remains NOT YET RELEASE-VALIDATED acoustically.",
+    "am": "The current postprocessor changes a small but nonzero corpus subset. The prior matched adaptation cannot validate this revision; independent acoustic/linguistic validation remains open.",
+    "other_packs": "No current-rule changes were applied to the other packs; their existing measured evidence is retained."
+  }
+}

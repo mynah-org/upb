@@ -153,6 +153,26 @@ warning for 148 non-NFC utterances and two `j̰` occurrences reachable only via
 byte fallback (Hausa). This is a bounded compatibility warning, not a linguistic
 or acoustic verdict.
 
+### Bounded current-rule audit
+
+The detailed machine-readable result is `G2P_CURRENT_REVISION_AUDIT.json`. It
+replays the already existing full NEW train manifest by streaming it from DGX2;
+the dataset was not copied or retrained. The current stress-free Swahili path
+is byte-identical on all `49,492` existing SW rows and contains `15,105` words
+with `m̩` and `3,739` with `n̩`. The opt-in stress path changes all `49,492`
+rows because stress is newly emitted, so it remains a changed serving contract.
+
+The current Amharic postprocessor changes `79/13,605` train rows (`79` words),
+consisting of `26` reviewed lexical overrides and `53` retained standalone
+sixth-order outputs. On the existing 99-row matched validation panel it changes
+22 rows / 26 words. These are label audits, not acoustic validation; the prior
+model readout remains attributable only to the 3cab5b8 table revision.
+
+The stress/onset and Amharic rewrite-order corrections pass the targeted G2P
+suite (`826 passed`). The code change is preserved in the G2P worktree as an
+uncommitted diff because the shared `.git/worktrees/wt-g2p` metadata is not
+writable in this environment; its diff SHA256 is recorded in the audit.
+
 ## Explicitly not tested
 
 - Current `sw.post.json` stress labels against independent Swahili recordings,

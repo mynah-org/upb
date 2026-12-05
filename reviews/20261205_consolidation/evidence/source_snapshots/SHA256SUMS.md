@@ -10,6 +10,8 @@ source/configuration snapshots only; datasets and checkpoints were not copied.
 | `coordinator-dgx1-20261205.tar.gz` | `bcbfeae9fe7ad15cd92abbd170c7e2585f7530adb5a622732962e66058ec9cb0` | 80 |
 | `coordinator-dgx2-20261205.tar.gz` | `a5819e82c1c65e0fe527ebd2b6a86d63e9aa5508f9922d139a18ee7d7f793eb5` | 85 |
 | `stit-986d853.tar.gz` | `b4a8569c5d71ccf3135132b71f313eb4734a3806c5342df3bb7f409e8bbadc5c` | 161 |
+| `g2p-code-phon-060/code-phon-060-dgx1-labs-phoneme_tts.tar.gz` | `67652f23a2842abdf4111b3f0bbb2ad7f5da35b19a57d179ba007fafef9205e9` | 161 |
+| `g2p-code-phon-060/code-phon-060-dgx2-labs-phoneme_tts.tar.gz` | `44f02bbcc06380e48b4c00f5d1c9e3e45c62b65665c8dd096f3a9aa4c80bce09` | 162 |
 
 For every archive, `gzip -t` and `tar -tzf` completed successfully after
 capture. The first coordinator capture used an incorrect path list and is not
@@ -24,3 +26,11 @@ contains the fuller 173-member tree.
 
 `stit-986d853.tar.gz` is the reviewed canonical integration snapshot staged on
 both DGXs after those historical trees were preserved.
+
+The two `code-phon-060` archives preserve the actual G2P/phonetic tooling tree
+used by the overnight matched run (`FRONTEND.json`: `code-phon-060`, marker
+`6e074bb (phon-v2)`). They are source-only captures of
+`labs/phoneme_tts`; no datasets, checkpoints or virtualenvs were copied. The
+DGX2 tree has one additional helper and several staging-file differences. The
+archive is not treated as a Git commit: its files are evidence of execution,
+not a replacement for the versioned G2P worktree.
