@@ -34,14 +34,16 @@ manifests or immutable revisions: UPB README commit
 manifest still contains its historical external-attribution field; the current
 README does not repeat it or make a current runtime attribution from it.
 
-At this boundary, DGX1 `A20G-cpe-contextual-factorized` finished with return
-code 0 but queue taxonomy `INCONCLUSIVE` because artifact completeness was not
-verified; this is not a scientific negative. Its matched
-`A20G-cpe-contextual-shuffled` arm is now running, with the atomic control
-queued. On DGX2 the first `G2PMT-4K-OLD-20261205T165908Z` attempt ended without
-`results.json`; the worker restarted the same immutable continuation safely
-from step 17250 and is now producing the 17500 milestone. The original 2K
-evidence remains authoritative until the 4K artifact and readout are complete.
+At this boundary, DGX1 `A20G-cpe-contextual-factorized` and its matched
+`A20G-cpe-contextual-shuffled` arm both returned code 0 but queue taxonomy
+`INCONCLUSIVE` because artifact completeness was not verified; neither is a
+scientific negative. The shuffled result completed 800 steps with 1,090
+`ɡ`-containing rows removed and checkpoint SHA `53e006bc…`; the atomic control
+is now running. On DGX2 the first `G2PMT-4K-OLD-20261205T165908Z` attempt ended
+without `results.json`; the worker restarted the same immutable continuation
+safely from step 17250 and is now producing the 17,800 milestone. The
+original 2K evidence remains authoritative until the 4K artifact and readout
+are complete.
 Agents may proceed with independent eligible roadmap experiments and must
 append their exact source identity and findings here/`NEXT.md`.
 

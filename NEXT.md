@@ -5,10 +5,11 @@
 - Use `mynah-s2s` `main` `8b6cc4b959bde7f1379857ebf8abd8c00ae51ba2` for new jobs
   through the staged archive `mynah-s2s-8b6cc4b`. Preserve the historical
   `mynah-s2s-c6b6f4b` identity for completed and still-running historical jobs.
-- DGX1 continues the universal-backbone/compositional track. The completed
-  A20G factorized holdout is `INCONCLUSIVE` only because the worker did not
-  verify the expected artifact contract; its matched shuffled arm is running
-  and the atomic control remains queued.
+- DGX1 continues the universal-backbone/compositional track. The A20G
+  factorized and shuffled holdout arms are both `INCONCLUSIVE` only because
+  the worker did not verify the expected artifact contract; the shuffled arm
+  completed 800 steps and the atomic control is now running. No scientific
+  comparison is promoted until the artifacts are read out.
 - DGX2 keeps the independent G2P evidence at the overnight 2K boundary. The
   first 4K OLD continuation attempt had no result artifact and is a technical
   failure, not a scientific comparison; the same arm was safely restarted
