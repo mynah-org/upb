@@ -35,6 +35,15 @@ matched evaluation contract is now running as
 `W2-BLAYER-EVAL-R2-live-20261205`; its output must be read with the pinned
 dev/stress/DEVX and 36-clip tie checks before promotion.
 
+That evaluation has now completed its technical contract: `COMPLETE/PASS`,
+36/36 tie parity, result SHA
+`d33a7639e55620785b33b51476f3b72094e26d88bad06535dbaa4d28ae37d8bd`. The
+recognition readout is `PARTIAL` with no paired PER deltas; the valid-cell
+exploratory dev PER is worse than base for LS/NMS/Sparse. The candidates are
+therefore not an acoustic or universal-backbone win and remain research-only,
+EOS-limited artifacts. Full readout and hashes are in
+`reviews/20261205_blayer_r2/readout.md`.
+
 ## Continuous-research boundary — 2026-12-05
 
 The A20G free-running follow-up is complete without retraining. The three

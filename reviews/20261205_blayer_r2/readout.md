@@ -48,6 +48,34 @@ The rule also produced a sparse candidate with operations
 | NMS | `8e4c6d3c6ece58f500510181ab0fc59949e4a47a8fdc014b258a1de0d3b3d8d2` |
 | Sparse | `67e2509bae23c807b041a52b7cd60fd7169e7dac492a9c20d1c742ad40d15822` |
 
+## Acoustic contract result — 2026-12-05
+
+The matched evaluation completed technically:
+
+- run: `W2-BLAYER-EVAL-R2-live-20261205-20261205T194156Z`
+- queue result SHA-256:
+  `d33a7639e55620785b33b51476f3b72094e26d88bad06535dbaa4d28ae37d8bd`
+- result: `COMPLETE`, taxonomy `PASS`, label `RESEARCH_ONLY_EOS_LIMITED`
+- dev/stress/DEVX stages completed; the 36-clip control tie was `36/36`
+  bitwise-identical
+- evaluation manifest SHA-256:
+  `7bc1253cbb8a58ee36be308662805739b80a60aeea646130e8bfcba6700114c1`
+- parity JSON SHA-256:
+  `5e4009b51c8a11791989cb0bfb229b482fb3387e65521d906e95673e932770b8`
+
+The existing XLS-R recognizer produced `PARTIAL` readouts rather than a
+complete paired scientific comparison. On dev, 14 language cells were valid
+(`cs,de,en,es,et,fr,it,lg,nl,pt,rw,sn,sw,xh`); Kabyle, Tamil, Amharic,
+Hausa, Hindi, Korean, Russian, Turkish, Yoruba and Zulu cells were not
+calibrated/valid for the contrast claim. The scorer emitted no paired PER
+deltas. Weighted exploratory PER over the valid dev cells was approximately
+`base .2468`, `LS .2882`, `NMS .2863`, `Sparse .3113`; these are not causal
+paired estimates and do not qualify an acoustic or universal-backbone win.
+Stress calibration was valid only for `fr,es,nl,it`, again without paired
+deltas. The selected candidates therefore remain research artifacts with a
+technical PASS and a scientific `INCONCLUSIVE`/measurement-limited result;
+they are not promoted or used as a new backbone parent.
+
 ## Next measurement
 
 Because the rule selected a candidate, the existing preregistered evaluation

@@ -10,6 +10,11 @@
   an acoustic claim.
 - DGX2 continues `W2-BLAYER-EVAL-R2-live-20261205`; the selected layers are
   not interpreted until the dev/stress/DEVX, tie and PER contract completes.
+- B-LAYER R2 evaluation has completed the technical contract (`PASS`, 36/36
+  tie), but the XLS-R readout is only `PARTIAL` and emits no paired deltas;
+  exploratory valid-cell PER is worse than base for all three candidates.
+  Keep the artifacts for evidence, do not promote them, and select the next
+  UPB experiment only after a real calibrated endpoint is available.
 
 ## Current verified boundary — 2026-12-05 evening
 
