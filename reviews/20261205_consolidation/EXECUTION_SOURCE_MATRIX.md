@@ -11,9 +11,9 @@ No public remote was pushed.
 
 | target | `mynah-s2s` | STIT | UPB evidence/tooling | runtime verification |
 |---|---|---|---|---|
-| Mac official checkout | `main` `547ae67e0b097fddeeb09fee78b0a1da681fa91a` (runtime code remains `8ad6138`) | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` `45cea4abe49110c00cf5d30a2c1c23861d890d6f` | 826 s2s G2P tests; STIT 490 passed, 1 skipped |
-| DGX1 | archive `source-baselines/mynah-s2s-547ae67` | `stit-baselines/986d853/src` | current source manifest PASS | Python 3.12.3; imports and Swahili/Amharic smoke PASS; targeted CPU artifact recorded |
-| DGX2 | archive `source-baselines/mynah-s2s-547ae67` | `stit-baselines/986d853/src` | current source manifest PASS | Python 3.12.16; imports and Swahili/Amharic smoke PASS; final AMX code-equivalent compatibility READY |
+| Mac official checkout | `main` `ab4495a018a278b436d495c71a96458c9a5398ab` (runtime implementation `8ad6138`; final docs/PDF commit on top) | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` manifest commit `9b1a84fe297b432b91c8498e6f4e3e7bc490fd7f` | 826 s2s G2P tests; STIT 490 passed, 1 skipped |
+| DGX1 | archive `source-baselines/mynah-s2s-ab4495a` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.3; actual imports and Swahili/Amharic smoke PASS; targeted CPU artifact recorded |
+| DGX2 | archive `source-baselines/mynah-s2s-ab4495a` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.16; actual imports and Swahili/Amharic smoke PASS; final AMX compatibility R3 PASS |
 
 Pinned source hashes are `ipa_words.py` `556089c734b58b136b00b661f244ba077b36f706c60d46f5f6e365df5b75125e`,
 `hybrid/tts/phonemes/frontend.py` `8958e80859b49701bcbd342600f3793cf349117739d897e241cf20f24fcf59fe`,
@@ -33,7 +33,7 @@ evidence is in `evidence/g2p_final_compat_dgx2.md`.
 | STIT | official local repo `main` at `986d85379f77aab498ef5d83f3a22edce0c46ca2` | staged/imported at `/home/gabriele/fable-upb-staging/stit-baselines/986d853`; identity PASS | same staged/imported path; identity PASS | canonical future evaluator; old `/home/gabriele/stit-integration` tree preserved |
 | UPB remote research source | `upb-remote` commit `daf8d3e4824ea0ce048f8ecd58d079df26aa6f53` | same commit; only generated untracked directories | same commit; only generated untracked directories | shared immutable source anchor; artifacts remain separate |
 | Pocket TTS runtime used by U7/common jobs | `upb-pocket-tts` commit `9c26eb08dcdc4b2bcec88036f0e97f55db676610` | same clean Git checkout | same clean Git checkout | canonical runtime path from `u7_env.sh` |
-| G2P candidate | official `mynah-s2s` `main` `8ad6138136a0fd9009a15b85072e7cf22600b9dc` | deployed as versioned source archive; historical jobs retain their recorded inputs | deployed as versioned source archive; final compatibility cell passed | future runs pin the final commit and source manifest explicitly |
+| G2P candidate | official `mynah-s2s` `main` `ab4495a018a278b436d495c71a96458c9a5398ab`; runtime implementation `8ad6138136a0fd9009a15b85072e7cf22600b9dc` | deployed as versioned `mynah-s2s-ab4495a` archive; historical jobs retain their recorded inputs | same archive; final compatibility cell R3 passed | future runs pin the final main commit and source manifest explicitly |
 | historical overnight G2P frontend | composite execution: `code-phon-060` runtime (`ipa_words.py` `9bfbdca968c53a7ebbeaf86b4a7785cff7599c26f158b9621ca1883f68f74245`, marker `6e074bb`) plus explicit `code-g2p-3cab5b8` table snapshot | key runtime/table hashes match DGX2; source-only runtime archive is persistent | same key hashes; source tree has one additional helper/staging difference | preserved as source evidence; exact table/manifest hashes, not the operational marker, identify the measured labels |
 | coordinator worker | UPB commit `3a86c76730f5cac93a6f9ec33f9648ab0a5352a1` plus installed worker hash `2b77e86dc8a011d37a6adbd0331e7e102cba80ddd66b6fe2e193fa99fa84fd9c` | installed at the existing coordinator path; new PID after restart | installed at the existing coordinator path; new PIDs after restart | source-identity admission is active for entries using `source_identity` |
 
