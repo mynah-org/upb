@@ -11,7 +11,7 @@ No public remote was pushed.
 
 | target | `mynah-s2s` | STIT | UPB evidence/tooling | runtime verification |
 |---|---|---|---|---|
-| Mac official checkout | `main` `c6b6f4b965721c56528d22c466cc6267656b5cf8`; runtime code `634a816e8a7455c9967e0b1f17e4bc20b88e62eb`; release-content `2dd1bb9023fd659bc2efeb119615635e12db8ce1` | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` manifest commit `53386a964f77dd2ea152717fc64ac99d87443fb5` | 1472 passed, 2 skipped; STIT 490 passed, 1 skipped |
+| Mac official checkout | `main` `c6b6f4b965721c56528d22c466cc6267656b5cf8`; runtime code `634a816e8a7455c9967e0b1f17e4bc20b88e62eb`; release-content `2dd1bb9023fd659bc2efeb119615635e12db8ce1` | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` source-evidence commit `9fd0c4a4a97e0908d8c71171018a6732f32d5782` | 1472 passed, 2 skipped; STIT 490 passed, 1 skipped |
 | DGX1 | archive `source-baselines/mynah-s2s-c6b6f4b` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.3; actual imports and SW/AM smoke PASS; targeted CPU artifact recorded |
 | DGX2 | archive `source-baselines/mynah-s2s-c6b6f4b` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.16; actual imports and SW/AM smoke PASS; final AMX compatibility R3 PASS |
 
