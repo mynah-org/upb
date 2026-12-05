@@ -1,0 +1,63 @@
+# UPB-native overnight execution record
+
+Status: RUNNING (started 2026-12-05 UTC)
+
+This is the execution record for the preregistered UPB-native foundation pilot in
+`reviews/20261205_sol_g2p_foundation/REPORT.md`. It is not a replacement roadmap.
+
+## Matched arms
+
+| Arm | DGX | Run | Representation | Parent | Host holdout |
+|---|---|---|---|---|---|
+| C | DGX1 (`ssh dgx`) | `UPB-NATIVE-C-OVERNIGHT-R1-20261205T220341Z` | contextual factorized UPB | original Pocket TTS English 24L | `rw` |
+| B | DGX2 (`ssh dgx2`) | `UPB-NATIVE-B-OVERNIGHT-R1-20261205T220345Z` | conventional atomic control | original Pocket TTS English 24L | `rw` |
+
+Both runs use the same donor panel (`en,it,hi,xh,yo,sw,cs`), manifests, exposure,
+seed `20261205`, evaluation seed `424242`, batch size 8, backbone LR `1e-5`,
+encoder LR `5e-4`, warmup 200 and full joint backbone/interface scope. `rw` is
+excluded from acoustic training and is reserved for the exploratory composition
+probe.
+
+## Pinned identity
+
+- Trainer commit: `3c6e3c1`
+- Trainer SHA-256: `7a64253f99f820c6079928589197e63f54f0eb7f516fdf5406f8b05a9060b6d3`
+- Parent revision: `kyutai/pocket-tts@db04f0e653473e5c7333c69686ac92b7460b0c1d`
+- Parent model SHA-256: `778b53dbb241068107362d9fc73e53751f5f1176ac4b690a7f96b4ad7d8b9f9a`
+- Tokenizer SHA-256: `f498428e1eafee50492f7be13dc9bfafcfc12e508cd0eb1b01c92ecd5d8c6687`
+- Train/dev/test manifest SHA-256: `3e202b72d9aa2baeafc2259fd22bc0f26960e43194c68734e97d3fd7a6cd595d` /
+  `5c1523ee478c9721af1ee6ad229bb93415efece39d25484de32db7715efab38d` /
+  `1f8c55637775cc3512b8c93c87c3a3d578e8d5e3f9214b78e715debabc3114d5`
+- Feature schema: version 2
+
+The active runtime `source_hashes.sha256` on both DGXs matches these values.
+
+## Checkpoint progress
+
+At the first recorded readout both arms had complete full-state and lightweight
+inference/CPE exports at steps 0, 250 and 500. The early matched dev/host losses
+were:
+
+| Step | Arm | Dev total | Dev flow | Host total | Host rows |
+|---:|---|---:|---:|---:|---:|
+| 500 | C | 0.28778 | 0.28596 | 0.46289 | 10 |
+| 500 | B | 0.29097 | 0.28911 | 0.46724 | 10 |
+
+These are teacher-forced training diagnostics, not acoustic or phonological wins.
+Free-running and calibrated STIT readouts remain required at later milestones.
+
+## Resumability
+
+The implementation was smoke-tested for exact resume before dispatch: a full
+checkpoint at step 2 was reloaded and continued to step 4 with model, UPB state,
+optimizer, scheduler, sampler position and RNG state restored. Each overnight
+milestone writes the full training state plus separate inference and CPE exports;
+the parent checkpoint is never overwritten.
+
+## Next readout
+
+Continue both arms through 1K/2K/4K while preserving the original evidence. At
+the first meaningful checkpoints, run the bounded matched free-running probe on
+the same prompts/seeds, including duration/EOS, carrier preservation and the
+held-out `rw` exploratory composition condition. Do not promote loss or CER to
+an acoustic UPB claim without calibrated STIT evidence.
