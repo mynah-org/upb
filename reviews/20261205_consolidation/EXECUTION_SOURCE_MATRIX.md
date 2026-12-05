@@ -11,9 +11,9 @@ No public remote was pushed.
 
 | target | `mynah-s2s` | STIT | UPB evidence/tooling | runtime verification |
 |---|---|---|---|---|
-| Mac official checkout | `main` `8ad6138136a0fd9009a15b85072e7cf22600b9dc` | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` `344404cdfb9935d1c26ee0b34637d016a3f2293d` | 826 s2s G2P tests; STIT 490 passed, 1 skipped |
-| DGX1 | archive `source-baselines/mynah-s2s-8ad6138` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.3; imports and Swahili/Amharic smoke PASS; targeted CPU artifact recorded |
-| DGX2 | archive `source-baselines/mynah-s2s-8ad6138` | `stit-baselines/986d853/src` | final source manifest PASS | Python 3.12.16; imports and Swahili/Amharic smoke PASS; final AMX compatibility READY |
+| Mac official checkout | `main` `547ae67e0b097fddeeb09fee78b0a1da681fa91a` (runtime code remains `8ad6138`) | official repo `main` `986d85379f77aab498ef5d83f3a22edce0c46ca2` | local `research/upb` `45cea4abe49110c00cf5d30a2c1c23861d890d6f` | 826 s2s G2P tests; STIT 490 passed, 1 skipped |
+| DGX1 | archive `source-baselines/mynah-s2s-547ae67` | `stit-baselines/986d853/src` | current source manifest PASS | Python 3.12.3; imports and Swahili/Amharic smoke PASS; targeted CPU artifact recorded |
+| DGX2 | archive `source-baselines/mynah-s2s-547ae67` | `stit-baselines/986d853/src` | current source manifest PASS | Python 3.12.16; imports and Swahili/Amharic smoke PASS; final AMX code-equivalent compatibility READY |
 
 Pinned source hashes are `ipa_words.py` `556089c734b58b136b00b661f244ba077b36f706c60d46f5f6e365df5b75125e`,
 `hybrid/tts/phonemes/frontend.py` `8958e80859b49701bcbd342600f3793cf349117739d897e241cf20f24fcf59fe`,
