@@ -1,0 +1,14 @@
+{
+  "id": "UPB-NATIVE-B-FREERUN-2K-R1",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/upb_native/run_freerun.sh {run_dir} dgx2 UPB-NATIVE-B-OVERNIGHT-R1-20261205T220345Z 2000",
+  "depends": ["UPB-NATIVE-B-OVERNIGHT-R1"],
+  "allow_dependency_status": ["PASS"],
+  "pass_statuses": ["COMPLETE"],
+  "fail_statuses": ["INCONCLUSIVE", "FAILED"],
+  "timeout_s": 14400,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "Matched free-running readout at the common teacher-forced optimum tests the atomic control at its best curve point.",
+  "package": "existing neon exp2 CPE free-running evaluator with matched English24L tokenizer bins",
+  "scientific_gate": "Exploratory unless a calibrated STIT contrast evaluator and real-speech control validate the target feature."
+}
