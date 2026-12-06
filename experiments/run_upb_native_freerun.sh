@@ -91,6 +91,7 @@ $PYTHON "$PATCHED_EVAL" \
   --run-dir "$OUT" \
   --manifest "$MANIFEST" \
   --out "$OUT" \
+  --n-bins 4000 \
   --limit 0 \
   --seed 11 --seed 29 \
   --max-frames 240 \
