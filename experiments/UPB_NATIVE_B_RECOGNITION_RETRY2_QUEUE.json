@@ -1,0 +1,14 @@
+{
+  "id": "UPB-NATIVE-B-RECOGNITION-READOUT-R2",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/upb_native/score_existing_upb_freeruns.sh {run_dir} dgx2 B",
+  "depends": ["UPB-NATIVE-B-FREERUN-6K-R1"],
+  "allow_dependency_status": ["PASS"],
+  "pass_statuses": ["COMPLETE"],
+  "fail_statuses": ["INCONCLUSIVE", "FAILED"],
+  "timeout_s": 28800,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "The first recognition readout failed only because the pinned evaluator path differed between DGX images; retry with the verified DGX2 cache.",
+  "package": "existing score_recognition.py plus metadata-only adapter; no WAV regeneration",
+  "scientific_gate": "PER and contrast results are exploratory or invalid per language when the real-speech calibration floor fails."
+}
