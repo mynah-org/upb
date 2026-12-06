@@ -141,11 +141,9 @@ the parent checkpoint is never overwritten.
 
 The existing free-running artifact measures serving behavior, duration and EOS;
 the available CTC readout is partial and exploratory. Both controlled LR forks
-are now running from the immutable 2K full checkpoints with optimizer reset,
+completed from the immutable 2K full checkpoints with optimizer reset,
 backbone LR `2.5e-6`, encoder LR `1.25e-4`, and 4,000 additional steps. They
-are not replacements for B/C and cannot overwrite the 8K parents. Their
-telemetry and full-state milestones will determine whether the common late
-deterioration is optimization-sensitive.
+are not replacements for B/C and did not overwrite the 8K parents.
 
 Current fork identities:
 
@@ -157,7 +155,7 @@ Current fork identities:
 The new fork trainer preserves the parent identity in `config.json`, writes
 complete optimizer/scheduler/RNG/sampler checkpoints, and writes
 `train_telemetry.jsonl` with effective LR and exposure. Both DGX GPU processes
-are active; no parent or 8K artifact is being overwritten.
+were active during continuation; no parent or 8K artifact was overwritten.
 
 ## Controlled continuation result
 
@@ -173,5 +171,17 @@ The reduced-LR fork prevents most of the common 6K held-out deterioration while
 keeping both representations close to their 2K baselines. This supports an
 optimization/LR or exposure explanation as the leading common cause; it does
 not establish representation superiority or an acoustic improvement. Matched
-free-running readouts are queued for both forks at +2K and +4K before updating
-the scientific verdict.
+free-running readouts completed for both forks at +2K and +4K. The results are:
+
+| Arm/checkpoint | true-lang median s / cap | null-lang median s / cap | wrong-lang median s / cap |
+|---|---:|---:|---:|
+| C reduced-LR +2K | 6.60 / 0.0% | 6.56 / 0.0% | 6.96 / 0.0% |
+| C reduced-LR +4K | 6.96 / 0.0% | 7.00 / 0.0% | 6.20 / 0.0% |
+| B reduced-LR +2K | 4.56 / 0.0% | 5.12 / 3.6% | 4.68 / 3.6% |
+| B reduced-LR +4K | 5.92 / 0.0% | 4.60 / 0.0% | 4.16 / 0.0% |
+
+The held-out Kinyarwanda true-language medians were C `3.88/4.40 s` and B
+`2.80/3.84 s` at +2K/+4K, with zero cap hits. The reduced-LR fork therefore
+does not show a gross free-running EOS/cap failure, but these results remain
+serving/duration evidence only: no calibrated target-phone contrast was encoded
+in this panel, so no phonological or acoustic capability PASS is claimed.
