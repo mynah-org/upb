@@ -25,11 +25,11 @@ mkdir -p "$OUT"
 printf '{"schema":"upb-native-recognition-batch/1","arm":"%s","lane":"%s"}\n' "$ARM" "$LANE" > "$OUT/manifest.json"
 for spec in "1000 1" "2000 2" "4000 4" "6000 6" "8000 8"; do
   read -r step label <<< "$spec"
-  run_dir=$(find "$BASE" -maxdepth 1 -type d -name "${PREFIX}-${label}K-R1-*" | sort | tail -1)
+  run_dir=$(find "$BASE" -maxdepth 1 -type d -name "${PREFIX}-${label}K-*" | sort | tail -1)
   test -n "$run_dir"
   test -s "$run_dir/results.json"
-  input="$OUT/${step}K_input.json"
-  result="$OUT/${step}K_recognition.json"
+  input="$OUT/${label}K_input.json"
+  result="$OUT/${label}K_recognition.json"
   "$PYTHON" "$PREP" "$run_dir/results.json" "$input"
   set +e
   "$PYTHON" "$SCORER" --results "$input" --ctc-model-dir "$MODEL" --out "$result" --device cuda --max-real-per 0.40

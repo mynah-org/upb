@@ -1,0 +1,14 @@
+{
+  "id": "UPB-NATIVE-B-RECOGNITION-READOUT-R5",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/upb_native/score_existing_upb_freeruns.sh {run_dir} dgx2 B",
+  "depends": ["UPB-NATIVE-B-FREERUN-6K-R1"],
+  "allow_dependency_status": ["PASS"],
+  "pass_statuses": ["COMPLETE"],
+  "fail_statuses": ["INCONCLUSIVE", "FAILED"],
+  "timeout_s": 28800,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "The prior recognition readout stopped at 2K because the valid 4K baseline used retry R5; select any valid milestone retry and score all existing WAVs.",
+  "package": "existing score_recognition.py plus metadata-only adapter; no WAV regeneration",
+  "scientific_gate": "PER and contrast results are exploratory or invalid per language when the real-speech calibration floor fails."
+}
