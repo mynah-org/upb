@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a small Kabyle donor-access probe for a supported CPE language channel.
+"""Build a small donor-access probe for a supported CPE language channel.
 
 The target audio and IPA remain Kabyle.  ``language`` is deliberately set to
 an existing UPB channel (English) so this is a null/true/wrong conditioning
@@ -21,6 +21,8 @@ def main() -> int:
     ap.add_argument("--symbol", default="ðˤ")
     ap.add_argument("--twin", default="ð")
     ap.add_argument("--channel", default="en")
+    ap.add_argument("--source-language", default="kab")
+    ap.add_argument("--feature", default="pharyngealization")
     ap.add_argument("--pairs", type=int, default=4)
     args = ap.parse_args()
 
@@ -45,7 +47,7 @@ def main() -> int:
             item["filename"] = f"{target['filename']}__{suffix}"
             item["original_filename"] = target["filename"]
             item["language"] = args.channel
-            item["source_language"] = "kab"
+            item["source_language"] = args.source_language
             item["self_prompt"] = True
             item["prompt_audio"] = prompt["audio"]
             item["prompt_filename"] = prompt["filename"]
@@ -53,8 +55,8 @@ def main() -> int:
             item["ipa_g2p"] = ipa
             item["intervention"] = {
                 "kind": kind,
-                "source_language": "kab",
-                "feature": "pharyngealization",
+                "source_language": args.source_language,
+                "feature": args.feature,
                 "old": args.symbol,
                 "new": args.symbol if kind == "base" else args.twin,
             }
@@ -63,7 +65,9 @@ def main() -> int:
             break
 
     if len(selected) < args.pairs * 2:
-        raise SystemExit(f"only {len(selected)//2} Kabyle prompt pairs available; need {args.pairs}")
+        raise SystemExit(
+            f"only {len(selected)//2} {args.source_language} prompt pairs available; need {args.pairs}"
+        )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in selected), encoding="utf-8")
     print(json.dumps({"rows": len(selected), "pairs": len(selected) // 2, "symbol": args.symbol}, ensure_ascii=False))
