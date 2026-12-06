@@ -47,11 +47,36 @@ were:
 | 500 | B | 0.29097 | 0.28911 | 0.46724 | 10 |
 | 4000 | C | 0.27271 | 0.27035 | 0.46959 | 10 |
 | 4000 | B | 0.27377 | 0.27143 | 0.47176 | 10 |
+| 8000 | C | 0.35357 | 0.34960 | 0.61085 | 10 |
+| 8000 | B | 0.35006 | 0.34656 | 0.61652 | 10 |
 
 These are teacher-forced training diagnostics, not acoustic or phonological wins.
 The 4K readout is modestly better for C but both arms show a post-2K plateau and
 host/EOS regression; the queued free-running comparison is therefore the
 decision gate for extension.
+
+Both primary training jobs completed 8,000 steps successfully. The 8K dev/host
+regression is substantial relative to the 4K readout, so 4K is the current
+candidate milestone and 8K is retained as a negative/overtraining comparison,
+not a promoted checkpoint.
+
+## Free-running readouts
+
+The matched 4K readouts completed `PASS` after correcting three compatibility
+issues in the existing evaluator: explicit `self_prompt` rows, the imported
+CPE path, and the `cpe.*` export prefix. Each arm has 112 records (28 per
+condition across two seeds), with the same test-derived prompt subset.
+
+| Arm/checkpoint | true-lang median s / cap | null-lang median s / cap | wrong-lang median s / cap |
+|---|---:|---:|---:|
+| C / 4K | 7.24 / 0.0% | 6.04 / 0.0% | 5.44 / 7.1% |
+| B / 4K | 6.32 / 3.6% | 5.60 / 3.6% | 6.64 / 0.0% |
+| C / 8K | 6.84 / 0.0% | 6.64 / 0.0% | 7.08 / 0.0% |
+| B / 8K | 8.12 / 7.1% | 6.88 / 10.7% | 5.68 / 3.6% |
+
+These are serving/duration/EOS diagnostics only. They do not establish target
+phoneme correctness; a calibrated STIT recognizer readout remains required.
+The 8K result supports retaining 4K over 8K for the next acoustic comparison.
 
 ## Resumability
 
@@ -61,10 +86,12 @@ optimizer, scheduler, sampler position and RNG state restored. Each overnight
 milestone writes the full training state plus separate inference and CPE exports;
 the parent checkpoint is never overwritten.
 
-## Next readout
+## Interpretation and next step
 
-Continue both arms through 1K/2K/4K while preserving the original evidence. At
-the first meaningful checkpoints, run the bounded matched free-running probe on
-the same prompts/seeds, including duration/EOS, carrier preservation and the
-held-out `rw` exploratory composition condition. Do not promote loss or CER to
-an acoustic UPB claim without calibrated STIT evidence.
+The 4K readout is the current comparison point. The 8K readout is retained as
+negative evidence about extending this recipe, not discarded. No target-phone
+recognition or calibrated phonological PASS is claimed yet; the existing
+free-running artifact measures serving behavior, duration and EOS. The next
+scientifically useful step is a calibrated STIT/real-speech contrast readout on
+the retained 4K C/B audio, followed by a new recipe only if that gate supports
+it.
