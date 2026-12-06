@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Build a small donor-access probe for a supported CPE language channel.
 
-The target audio and IPA remain Kabyle.  ``language`` is deliberately set to
-an existing UPB channel (English) so this is a null/true/wrong conditioning
-probe, not a claim that Kabyle was present in the native training vocabulary.
+The target audio and IPA remain in the requested donor language.  ``language``
+is deliberately set to an existing UPB channel (English by default) so this is
+a null/true/wrong conditioning probe, not a claim that the donor was present in
+the native training vocabulary.
 The source language and intervention are retained in every row.
 """
 from __future__ import annotations
