@@ -1,0 +1,14 @@
+{
+  "id": "UPB-NATIVE-C-FREERUN-8K-R1",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/upb_native/run_freerun.sh {run_dir} dgx1 UPB-NATIVE-C-OVERNIGHT-R1-20261205T220341Z 8000",
+  "depends": ["UPB-NATIVE-C-OVERNIGHT-R1"],
+  "allow_dependency_status": ["PASS"],
+  "pass_statuses": ["COMPLETE"],
+  "fail_statuses": ["INCONCLUSIVE", "FAILED"],
+  "timeout_s": 14400,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "The 8K teacher-forced regression is or is not reflected in free-running duration/EOS and carrier behavior relative to the matched 4K checkpoint.",
+  "package": "existing neon exp2 CPE free-running evaluator, explicit self prompts, English24L bins",
+  "scientific_gate": "Exploratory; no phonetic promotion without calibrated STIT contrast evidence."
+}
