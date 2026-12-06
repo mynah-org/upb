@@ -12,6 +12,10 @@ acoustic phonetic benchmark.
 - Full-checkpoint evaluator source: `56d23e6ed29160fb989204999e179b777aeab1a0b574b7562873ffdfcee28870`.
 - STIT local `cli.py`: `1fab41389ad2dca7e214fe90f024750d55f2e8d69d1a4d18a02f592d4f68ec62`.
 - STIT local `genaudio.py`: `9dc46ddd20f457d656631c34149b3ea147a6dd4c48d70e21db3aa676515b436f`.
+- Existing calibrated Kabyle scorer: `51e2df008762e3b19a69bccc7b4a6d7eaedc24aea45ed660aa327441de35f63a`.
+- Existing calibrated Tamil scorer: `091b7283e91d4ce9eed95d3aa054377240d8aac402ea8e4e4ce8f81c410c7347`.
+- Tamil `/ɖ|d/` L12 calibration: `a612b37f139733d9ff7d7ab30f064b9035a84c37e51ff3479415ddb0594e9079`, held-out AUC `0.999`.
+- Kabyle `/ðˤ|ð/` neutral L12 calibration summary: `04c7d982342f35fb5d6ee9db3be26ca095d834e6f580576b15eee4e84923662`, pooled cell rejected; medial/final cells are validated.
 - The corrected runner loaded the complete `flow_lm` state, not only the CPE
   `transformer.*` overlay. This resolves the prior evaluator-contract defect.
 - All seven 64-output panels returned STIT `observe-audio` verdict `PASS` for
@@ -57,6 +61,47 @@ voicing, retroflexion or pharyngealization in the waveform. The generated
 Tamil B/C comparison is now matched on the same manifest and shows no clear
 operational separation; a calibrated acoustic probe is still required.
 
+## Calibrated hidden-state probe readout
+
+The saved WAVs were additionally rescored with the existing calibrated
+STIT-linked hidden-state probes. This is stronger than duration-only evidence,
+but it remains a probe of a generated waveform and not a direct articulatory
+measurement.
+
+### Tamil /ɖ–d/
+
+The real-speech L12 cell is validated (held-out AUC 0.999). On the matched
+access panel, the rate judged as retroflex for the requested `/ɖ/` was:
+
+| parent | all scored tokens | seen-word | novel-word |
+|---|---:|---:|---:|
+| B 4K | 0.411 (n=95) | 0.429 (n=84) | 0.273 (n=11) |
+| C 4K | 0.489 (n=94) | 0.549 (n=82) | 0.083 (n=12) |
+
+C is higher on the seen-word subset but lower on the small novel-word subset;
+the result is mixed, not a C win. The plain `/d/` control and the other Tamil
+probes do not provide a consistent target-specific advantage. Probe score
+files: B `46d0f3a4b4dea5ce186aa5d1232c0b687442eee0ec47764696cd7955012c751d`,
+C `5e9b0b01f41cf2a03ad543e16d9d672098ff486489fc2d0d24bd0f831e9b5c69`.
+
+### Kabyle /ðˤ–ð/
+
+The existing real-speech pooled cell is rejected, so only the validated medial
+and final position cells are usable. The generated B panel has 12 alignment
+abstentions out of 64 files / 424 candidate tokens. For the validated
+positions, marked-judgement rates for requested plain `/ð/` versus marked
+`/ðˤ/` were respectively:
+
+| language condition | final plain / marked | medial plain / marked |
+|---|---:|---:|
+| true | 0.500 / 0.200 | 0.250 / 0.250 |
+| null | 0.286 / 0.000 | 0.125 / 0.000 |
+| wrong | 0.429 / 0.100 | 0.000 / 0.000 |
+
+There is no monotonic true-versus-null/wrong pattern and no reliable
+marked-versus-plain separation. This is INCONCLUSIVE, not evidence that the
+UPB-native interface cannot realize pharyngealization.
+
 ## Interpretation
 
 1. The native full checkpoint is loadable and inference-compatible. The earlier
@@ -75,12 +120,11 @@ operational separation; a calibrated acoustic probe is still required.
 
 ## Next decisive step
 
-Use the existing calibrated real-speech Tamil /ɖ–d/ and Kabyle contrast cells to
-calibrate a generated-audio recognizer/probe, then rescore these saved WAVs
-without retraining. A scientific PASS requires target specificity against
-null/wrong-language controls and preservation of surrounding content. If that
-probe is positive, implement the smallest native schema-extension fork and
-compare encoder-only, selective acoustic and joint replay adaptation at
-250/500/1K steps. If it is negative or uncalibrated, keep the result
-INCONCLUSIVE rather than calling the backbone incapable.
+The calibrated probes have now been applied to the saved WAVs. A scientific
+PASS still requires target specificity against null/wrong-language controls,
+preservation of surrounding content and replication on held-out words. The
+next justified step is the smallest native schema-extension fork, followed by
+encoder-only, selective acoustic and joint replay adaptation at 250/500/1K
+steps. The present access results are mixed/INCONCLUSIVE and do not justify
+choosing B or C as an acoustic winner.
 
