@@ -38,7 +38,7 @@ def main() -> int:
     for record in run["records"]:
         if record["filename"] not in rows:
             raise SystemExit(f"record missing from evaluation manifest: {record['filename']}")
-        records.append({**record, "file": record["wav_file"]})
+        records.append({**record, "file": str((src.parent / record["wav_file"]).resolve())})
     out = {
         "schema": "upb-native-free-running-recognition-input/1",
         "source": str(src),
