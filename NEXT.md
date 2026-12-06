@@ -3669,3 +3669,15 @@ selective backbone, and joint balanced-replay. The first focal cells are
 Tamil retroflexes and Kabyle pharyngeal/uvular/emphatic contrasts; Arabic is
 added only after its manifest gate. Obtain the focused Sol review before
 booking more than four GPU-hours.
+
+### Updated after calibrated access probes — 2026-12-06
+
+The first saved-wave calibrated readout is complete. Do not select B or C from
+teacher-forced loss, duration, or the mixed Tamil access rates. Finish the
+minimal donor receipt/disjointness records, then implement the native schema
+extension and test exact resume/warm-start on a tiny checkpoint before booking
+the three adaptation scopes. The first scientific gate remains Tamil `/ɖ|d/`
+seen/novel retention plus an independent held-out-word probe; Kabyle remains a
+secondary access/acquisition cell because its pooled `/ðˤ|ð/` calibration is
+rejected. Existing saved WAVs are sufficient for the current readout; do not
+regenerate them.

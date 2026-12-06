@@ -653,3 +653,22 @@ with compact rows allocated and serialized when native rows are missing. The
 student text embedding is trainable, prompts are independent same-speaker
 utterances when possible, and target duration/EOS handling is explicit.
 B37 is the first execution of this corrected hypothesis.
+
+## UPB-native controllability and donor access — 2026-12-06
+
+The complete native checkpoint contract is now verified: the corrected
+evaluator loads the full acoustic `flow_lm` state and UPB encoder. C 2K/4K/8K
+and reduced-LR 4K inference panels are operationally valid, but feature
+intervention duration changes are weak and not evidence of acoustic phonetic
+control. Existing calibrated probes give a more informative mixed result:
+Tamil `/ɖ|d/` is measurable on real speech (held-out AUC .999), yet C is
+better on seen words and worse on the small novel-word subset than B. Kabyle
+`/ðˤ|ð/` has validated position cells but no consistent true/null/wrong
+generated separation. The result is INCONCLUSIVE, not a negative result for
+the architecture.
+
+The current fixed CPE schema supports `cs,en,hi,it,sw,xh,yo` only. Adding
+Tamil or Kabyle requires a stable row/schema extension that preserves
+checkpoint, optimizer and inference parity; donor source/license binding and
+speaker/lexical disjointness are also still required. This is a bounded
+implementation gate, not a global research stop.

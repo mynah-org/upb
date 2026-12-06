@@ -1,5 +1,24 @@
 # UPB research handoff state
 
+## Latest controllability and donor-access milestone — 2026-12-06
+
+The corrected full-checkpoint evaluator loaded complete `flow_lm` plus UPB
+state, fixing the previous CPE-only overlay contract. DGX1 completed matched
+C 2K/4K/8K and reduced-LR 4K readouts; DGX2 completed Kabyle and Tamil B
+access probes, and DGX1 completed the same Tamil probe with C. STIT
+`observe-audio` returned operational PASS for every 64-output panel. The
+calibrated Tamil `/ɖ|d/` probe is valid (held-out AUC .999), but B/C are mixed
+on seen versus novel words. Kabyle `/ðˤ|ð/` remains INCONCLUSIVE because the
+pooled real-speech cell is rejected and generated true/null/wrong conditions
+do not separate. No acoustic winner or donor-acquisition claim is promoted.
+
+Exact evidence and the native schema-extension blocker are in
+`reviews/20261206_upb_controllability/REPORT.md` and `DONOR_READINESS.md`.
+The next valid milestone is a schema-extension contract test and bounded
+250/500/1K encoder-only/selective/joint pilot after donor license and
+speaker/lexical-disjointness records are bound. Do not start a long donor
+training run from the current fixed seven-language schema.
+
 ## New active experiment — 2026-12-05 evening
 
 Current execution correction: the A20H hybrid arm completed successfully
