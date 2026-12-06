@@ -761,3 +761,24 @@ the focused recovery sequence R0–R4 in `PLAN.md` and `NEXT.md`.
   test adequately resourced acquisition and cross-language transfer. R3
   (Neon Exp2 factorized/atomic/shuffled) and R4 (Neon Exp3b prompt
   interference) proceed independently and reuse integrated package code.
+
+## 2026-12-06 — UPB-native morning readout
+
+- The saved B/C free-running artifacts were scored in place with STIT
+  `genaudio@1` / `acoustic@1`: 21,498 observations per primary lane, with
+  audio integrity `PASS`. Matched exploratory regressions cover original
+  2K/4K/6K/8K and reduced-LR cumulative 4K/6K.
+- The overnight evaluator's lone Italian row had no independent prompt and was
+  not silently counted. A separate two-seed 4K B/C probe using an existing
+  same-speaker prompt now covers Italian in the local listening pack; it is not
+  a full trajectory.
+- No calibrated target-contrast observation is present in the saved B/C WAV
+  records. Original XLS-R content is valid only for its recorded language
+  cells; reduced-LR content remains `NOT_SCORED`. No acoustic winner is
+  promoted. Held-out `rw` has no train/dev acoustic exposure but uses a target
+  language prompt, so its result is exploratory composition rather than pure
+  language-only zero-shot.
+- The complete readout is under `reviews/20261206_upb_morning/`; the compact
+  listening pack is on the Mac Desktop. The next A/B/C capability-acquisition
+  design is prepared but held until Tamil/Kabyle/Arabic data and evaluator
+  readiness gates pass.

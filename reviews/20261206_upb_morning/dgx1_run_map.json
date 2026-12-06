@@ -1,0 +1,9 @@
+[
+  {"system":"C_orig_1K","run_id":"UPB-NATIVE-C-FREERUN-1K-R1-20261206T035026Z","run_dir":"/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/UPB-NATIVE-C-FREERUN-1K-R1-20261206T035026Z"},
+  {"system":"C_orig_2K","run_id":"UPB-NATIVE-C-FREERUN-2K-R1-20261206T035301Z","run_dir":"/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/UPB-NATIVE-C-FREERUN-2K-R1-20261206T035301Z"},
+  {"system":"C_orig_4K","run_id":"UPB-NATIVE-C-FREERUN-4K-R5-20261206T031611Z","run_dir":"/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/UPB-NATIVE-C-FREERUN-4K-R5-20261206T031611Z"},
+  {"system":"C_orig_6K","run_id":"UPB-NATIVE-C-FREERUN-6K-R1-20261206T035518Z","run_dir":"/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/UPB-NATIVE-C-FREERUN-6K-R1-20261206T035518Z"},
+  {"system":"C_orig_8K","run_id":"UPB-NATIVE-C-FREERUN-8K-R1-20261206T032108Z","run_dir":"/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/UPB-NATIVE-C-FREERUN-8K-R1-20261206T032108Z"},
+  {"system":"C_lr_cum4K","run_id":"UPB-NATIVE-C-LR-FORK-FREERUN-2K-R1-20261206T064451Z","run_dir":"/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/UPB-NATIVE-C-LR-FORK-FREERUN-2K-R1-20261206T064451Z"},
+  {"system":"C_lr_cum6K","run_id":"UPB-NATIVE-C-LR-FORK-FREERUN-4K-R1-20261206T064703Z","run_dir":"/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/UPB-NATIVE-C-LR-FORK-FREERUN-4K-R1-20261206T064703Z"}
+]

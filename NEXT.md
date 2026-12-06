@@ -3657,3 +3657,15 @@ stand. Losses that survive v2:
   and rejected pooled/medial (.868/.841); ɳ|n is rejected pooled, medial and final (.860/.843/.732). All five
   report/registry pairs are now complete; do not duplicate them. These are evaluator calibration statuses, not
   claims about synthetic output, and only the validated cells may support later interpretation.
+
+## Next executable step — capability acquisition readiness
+
+The saved UPB-native B/C readout is complete. Before another long run, finish
+the existing Tamil STIT/power receipt, pin a clean Kabyle training source and
+audio manifest, and resolve the Arabic IPA/dialect/licensing manifest. Then
+run the bounded A/B/C pilot in
+`reviews/20261206_upb_morning/CAPABILITY_ACQUISITION_PLAN.md`: encoder-only,
+selective backbone, and joint balanced-replay. The first focal cells are
+Tamil retroflexes and Kabyle pharyngeal/uvular/emphatic contrasts; Arabic is
+added only after its manifest gate. Obtain the focused Sol review before
+booking more than four GPU-hours.
