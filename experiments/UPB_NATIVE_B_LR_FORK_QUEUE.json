@@ -1,0 +1,14 @@
+{
+  "id": "UPB-NATIVE-B-LR-FORK-2K-R1",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/upb_native/run_lr_fork.sh {run_dir} dgx2 B 2000 2.5e-6 1.25e-4 4000",
+  "depends": ["UPB-NATIVE-B-FREERUN-6K-R1"],
+  "allow_dependency_status": ["PASS"],
+  "pass_statuses": ["COMPLETE"],
+  "fail_statuses": ["INCONCLUSIVE", "FAILED"],
+  "timeout_s": 28800,
+  "result_file": "{run_dir}/train/results.json",
+  "hypothesis": "Common post-2K deterioration is optimization/exposure-sensitive rather than representation-specific; a matched 0.25x LR fork from the 2K parent should improve dev/host stability.",
+  "package": "UPB-native resumable trainer with explicit init-from fork and persisted telemetry",
+  "scientific_gate": "Compare against the unmodified B/C trajectories; acoustic conclusions require matched free-running and calibrated STIT evidence."
+}
