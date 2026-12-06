@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # Bounded free-running readout for the UPB-native run. It reuses the existing
-# CPE evaluator; the derived manifest retains only test rows with an independent
-# same-speaker mate, so the evaluator never invents a prompt or crosses speakers.
+# CPE evaluator; the derived manifest uses explicit self prompts where available
+# and independent same-speaker mates otherwise.
 OUT=$1
 LANE=$2
 TRAIN_ID=$3
@@ -21,6 +21,7 @@ test -s "$TRAIN/cpe_checkpoint_$(printf '%06d' "$STEP").safetensors"
 test -s "$TRAIN/cpe_config_$(printf '%06d' "$STEP").json"
 
 MANIFEST="$OUT/eval_manifest.jsonl"
+PATCHED_EVAL="$OUT/eval_cpe_free_running_selfprompt.py"
 python3 - "$STAGE/data/mls23clean/test.jsonl" "$MANIFEST" <<'PY'
 import json, sys
 from collections import defaultdict
@@ -35,22 +36,42 @@ for row in rows:
         groups[(row["language"], str(row["speaker"]))].append(row)
 selected = []
 for lang in sorted(panel):
+    explicit = sorted((r for r in rows if r.get("language") == lang
+                       and r.get("self_prompt") and r.get("prompt_audio")),
+                      key=lambda r: r["filename"])
+    if explicit:
+        selected.extend(explicit[:2])
+        continue
     candidates = sorted((g for (lg, _), g in groups.items() if lg == lang and len(g) >= 2),
                         key=lambda g: g[0]["filename"])
     if candidates:
         selected.append(candidates[0][0])
 if len(selected) < 3:
-    raise SystemExit(f"insufficient independent same-speaker groups: {len(selected)}")
+    raise SystemExit(f"insufficient explicit/independent prompts: {len(selected)}")
 dst.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in selected))
 print(f"selected={len(selected)}")
 PY
+
+python3 - "$EVAL" "$PATCHED_EVAL" <<'PY'
+import sys
+from pathlib import Path
+
+src, dst = map(Path, sys.argv[1:])
+text = src.read_text()
+needle = '''    for r in raw:\n        mates = sorted((m for m in by_spk[(str(r["language"]), str(r["speaker"]))] if m["filename"] != r["filename"]),\n                       key=lambda m: m["filename"])\n'''
+replacement = '''    for r in raw:\n        if r.get("self_prompt") and r.get("prompt_audio"):\n            rows.append({**r, "prompt_filename": r["filename"]})\n            continue\n        mates = sorted((m for m in by_spk[(str(r["language"]), str(r["speaker"]))] if m["filename"] != r["filename"]),\n                       key=lambda m: m["filename"])\n'''
+if needle not in text:
+    raise SystemExit("evaluator patch anchor not found")
+dst.write_text(text.replace(needle, replacement, 1))
+PY
+sha256sum "$PATCHED_EVAL" > "$OUT/evaluator_source.sha256"
 
 printf '{"status":"RUNNING","parent_train":"%s","checkpoint_step":%s}\n' "$TRAIN_ID" "$STEP" > "$OUT/results.json"
 ln -sfn "$TRAIN/cpe_checkpoint_$(printf '%06d' "$STEP").safetensors" "$OUT/cpe_checkpoint.safetensors"
 ln -sfn "$TRAIN/cpe_config_$(printf '%06d' "$STEP").json" "$OUT/cpe_config.json"
 
 export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
-$PYTHON "$EVAL" \
+$PYTHON "$PATCHED_EVAL" \
   --model-dir "$MODEL" \
   --pocket-root "$REMOTE/upb-pocket-tts" \
   --phoneme-root "$REMOTE/upb-remote" \
