@@ -254,10 +254,11 @@ def main() -> int:
     step = 0
     order: list[int] = []
     order_pos = 0
+    completed_passes = 0
     parent = None
 
     def load_parent(path: Path, restore_optimizer: bool) -> None:
-        nonlocal step, order, order_pos, parent
+        nonlocal step, order, order_pos, completed_passes, parent
         ck = torch.load(path, map_location="cpu", weights_only=False)
         model.load_state_dict(ck["model"], strict=True)
         cpe.load_state_dict(ck["cpe"], strict=True)
@@ -268,12 +269,14 @@ def main() -> int:
             step = int(ck["step"])
             order = list(ck.get("sampler_order", []))
             order_pos = int(ck.get("sampler_pos", 0))
+            completed_passes = int(ck.get("completed_passes", 0))
             torch.set_rng_state(ck["rng_cpu"])
             if device.type == "cuda" and ck.get("rng_cuda") is not None:
                 torch.cuda.set_rng_state_all(ck["rng_cuda"])
         else:
             step = 0
             order, order_pos = [], 0
+            completed_passes = 0
 
     if a.resume:
         load_parent(a.resume, True)
@@ -298,6 +301,7 @@ def main() -> int:
     (a.out / "cpe_config.json").write_text(json.dumps(cpe.cfg.to_json(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     history = []
+    telemetry = a.out / "train_telemetry.jsonl"
     t0 = time.time()
     if 0 not in save_steps:
         save_steps.add(0)
@@ -309,7 +313,8 @@ def main() -> int:
             "model": model.state_dict(), "cpe": cpe.state_dict(),
             "cpe_config": cpe.cfg.to_json(), "optimizer": opt.state_dict(),
             "scheduler": scheduler.state_dict(), "sampler_order": order,
-            "sampler_pos": order_pos, "rng_cpu": torch.get_rng_state(),
+            "sampler_pos": order_pos, "completed_passes": completed_passes,
+            "rng_cpu": torch.get_rng_state(),
             "rng_cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
             "config": config, "parent": parent,
         }
@@ -349,6 +354,7 @@ def main() -> int:
             order = list(range(len(train_items)))
             random.shuffle(order)
             order_pos = 0
+            completed_passes += 1
         idx = order[order_pos : order_pos + a.batch_size]
         order_pos += len(idx)
         if len(idx) < a.batch_size:
@@ -366,8 +372,21 @@ def main() -> int:
         grad_norm = float(torch.nn.utils.clip_grad_norm_(list(model.parameters()) + list(cpe.parameters()), 1.0))
         opt.step(); scheduler.step()
         if step % 50 == 0 or step == 1:
-            metrics = {**metrics, "step": step, "grad_norm": grad_norm, "elapsed_s": time.time() - t0}
+            metrics = {
+                **metrics,
+                "step": step,
+                "grad_norm": grad_norm,
+                "lr_backbone": float(next(g["lr"] for g in opt.param_groups if g["name"] == "backbone")),
+                "lr_encoder": float(next(g["lr"] for g in opt.param_groups if g["name"] == "upb_encoder")),
+                "scheduler_last_epoch": int(scheduler.last_epoch),
+                "completed_passes": completed_passes,
+                "sampler_pos": order_pos,
+                "exposure_rows": step * a.batch_size,
+                "elapsed_s": time.time() - t0,
+            }
             history.append({"step": step, "train": metrics})
+            with telemetry.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(metrics, ensure_ascii=False) + "\n")
         if step in save_steps:
             save(step)
         if step % a.eval_every == 0 or step == total_steps:
@@ -386,6 +405,7 @@ def main() -> int:
         "model_sha256": model_sha, "tokenizer_sha256": tok_sha, "parent": parent,
         "train_rows": len(train_items), "dev_rows": len(dev_items), "host_rows": len(host_items),
         "languages": sorted(langs), "history": history,
+        "training_telemetry": str(telemetry),
         "last_checkpoint": str(a.out / f"checkpoint_{step:06d}.pt"),
     }
     (a.out / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
