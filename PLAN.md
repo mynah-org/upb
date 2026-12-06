@@ -7,6 +7,26 @@ The parent release repository is read-only in this environment and is not
 modified. Any execution mirror is configured locally; this directory is the
 authoritative source and registry.
 
+## Repository boundary decision — 2026-12-06
+
+UPB should become its own official research repository rather than being
+absorbed wholesale into `mynah-s2s`. The current `research/upb` checkout is
+the canonical local research workspace, but its branch currently mixes
+reusable experiment code with private reviews, queue state, evidence and
+large artifacts. Create a dedicated remote before treating it as backed-up
+research history.
+
+- Keep UPB plans, ledgers, preregistrations, experiment scripts and compact
+  provenance in the dedicated UPB repository.
+- Keep large checkpoints, datasets, raw audio and private/internal reports
+  outside public Git, referenced by immutable hashes and manifests.
+- Promote only reviewed, tested and release-appropriate trainer, encoder,
+  frontend or inference changes into `mynah-s2s` (or the correct canonical
+  runtime repository); never bulk-import the research workspace.
+- Preserve the nested repository's commit lineage and untracked evidence
+  during the migration. Establish the official remote and an explicit
+  public/private file policy before any publication.
+
 ## Plan at 2026-12-04 midday (dated block; supersedes the morning block's priorities)
 
 Two tracks (details in the linked documents; deployment gates unchanged, baselines immutable, no release):

@@ -1,5 +1,19 @@
 # Next
 
+## Repository action — UPB dedicated repository (2026-12-06)
+
+- Create an official standalone UPB research repository from the current
+  `research/upb` history; the local nested repository is canonical until that
+  remote exists.
+- First prepare a curated manifest separating reusable code and compact
+  provenance from private reviews, machine/queue state, raw evidence and
+  large artifacts. Do not bulk-commit the 1.6 GB workspace or publish private
+  material.
+- Preserve the current branch and commit hashes, then promote only validated
+  trainer/encoder/frontend/inference changes to the appropriate runtime repo.
+- Define the remote, access policy, artifact storage and release boundary
+  before the first public push.
+
 ## Active new work — 2026-12-05 evening
 
 - DGX1 `A20H-v1-train-hybrid` completed with queue PASS and result SHA
