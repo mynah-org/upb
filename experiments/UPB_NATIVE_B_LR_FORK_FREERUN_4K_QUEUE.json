@@ -1,0 +1,14 @@
+{
+  "id": "UPB-NATIVE-B-LR-FORK-FREERUN-4K-R1",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/upb_native/run_freerun.sh {run_dir} dgx2 UPB-NATIVE-B-LR-FORK-2K-R1-20261206T040631Z 4000",
+  "depends": ["UPB-NATIVE-B-LR-FORK-2K-R1"],
+  "allow_dependency_status": ["PASS"],
+  "pass_statuses": ["COMPLETE"],
+  "fail_statuses": ["INCONCLUSIVE", "FAILED"],
+  "timeout_s": 14400,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "Reduced-LR stabilization from the 2K parent should retain free-running behavior after +4K exposure better than the original 6K trajectory.",
+  "package": "existing explicit-self-prompt UPB free-running evaluator",
+  "scientific_gate": "Exploratory unless calibrated STIT contrast evidence is available."
+}
