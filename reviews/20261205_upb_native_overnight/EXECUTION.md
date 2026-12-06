@@ -158,3 +158,20 @@ The new fork trainer preserves the parent identity in `config.json`, writes
 complete optimizer/scheduler/RNG/sampler checkpoints, and writes
 `train_telemetry.jsonl` with effective LR and exposure. Both DGX GPU processes
 are active; no parent or 8K artifact is being overwritten.
+
+## Controlled continuation result
+
+Both LR forks completed 4,000 additional steps. The comparison is aligned at
+the same total exposure (2K parent plus 4K fork steps):
+
+| Arm | Parent 2K dev/host | Original 6K dev/host | Reduced-LR fork +4K dev/host |
+|---|---:|---:|---:|
+| C | 0.27286 / 0.45490 | 0.29582 / 0.51227 | 0.27336 / 0.46494 |
+| B | 0.27383 / 0.45595 | 0.29403 / 0.51349 | 0.27467 / 0.47086 |
+
+The reduced-LR fork prevents most of the common 6K held-out deterioration while
+keeping both representations close to their 2K baselines. This supports an
+optimization/LR or exposure explanation as the leading common cause; it does
+not establish representation superiority or an acoustic improvement. Matched
+free-running readouts are queued for both forks at +2K and +4K before updating
+the scientific verdict.
