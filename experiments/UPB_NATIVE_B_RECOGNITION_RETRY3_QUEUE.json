@@ -1,0 +1,14 @@
+{
+  "id": "UPB-NATIVE-B-RECOGNITION-READOUT-R3",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/upb_native/score_existing_upb_freeruns.sh {run_dir} dgx2 B",
+  "depends": ["UPB-NATIVE-B-FREERUN-6K-R1"],
+  "allow_dependency_status": ["PASS"],
+  "pass_statuses": ["COMPLETE"],
+  "fail_statuses": ["INCONCLUSIVE", "FAILED"],
+  "timeout_s": 28800,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "The prior recognition readouts failed in metadata selection only; retry the existing WAV scoring with the corrected 1K/2K/4K/6K/8K path mapping and verified DGX2 cache.",
+  "package": "existing score_recognition.py plus metadata-only adapter; no WAV regeneration",
+  "scientific_gate": "PER and contrast results are exploratory or invalid per language when the real-speech calibration floor fails."
+}

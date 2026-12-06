@@ -23,8 +23,9 @@ TRAIN_PREFIX="UPB-NATIVE-${ARM}-OVERNIGHT-R1-"
 
 mkdir -p "$OUT"
 printf '{"schema":"upb-native-recognition-batch/1","arm":"%s","lane":"%s"}\n' "$ARM" "$LANE" > "$OUT/manifest.json"
-for step in 1000 2000 4000 6000 8000; do
-  run_dir=$(find "$BASE" -maxdepth 1 -type d -name "${PREFIX}-${step}K-R1-*" | sort | tail -1)
+for spec in "1000 1" "2000 2" "4000 4" "6000 6" "8000 8"; do
+  read -r step label <<< "$spec"
+  run_dir=$(find "$BASE" -maxdepth 1 -type d -name "${PREFIX}-${label}K-R1-*" | sort | tail -1)
   test -n "$run_dir"
   test -s "$run_dir/results.json"
   input="$OUT/${step}K_input.json"
