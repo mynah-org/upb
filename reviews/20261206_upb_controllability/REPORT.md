@@ -14,7 +14,7 @@ acoustic phonetic benchmark.
 - STIT local `genaudio.py`: `9dc46ddd20f457d656631c34149b3ea147a6dd4c48d70e21db3aa676515b436f`.
 - The corrected runner loaded the complete `flow_lm` state, not only the CPE
   `transformer.*` overlay. This resolves the prior evaluator-contract defect.
-- All six 64-output panels returned STIT `observe-audio` verdict `PASS` for
+- All seven 64-output panels returned STIT `observe-audio` verdict `PASS` for
   generated-audio integrity. This is an operational result; contrast
   recognition remains uncalibrated for these generated panels.
 
