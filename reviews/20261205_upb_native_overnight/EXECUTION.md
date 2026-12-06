@@ -1,6 +1,6 @@
 # UPB-native overnight execution record
 
-Status: RUNNING (started 2026-12-05 UTC)
+Status: RUNNING (started 2026-12-05 UTC; controlled continuation active)
 
 This is the execution record for the preregistered UPB-native foundation pilot in
 `reviews/20261205_sol_g2p_foundation/REPORT.md`. It is not a replacement roadmap.
@@ -51,14 +51,15 @@ were:
 | 8000 | B | 0.35006 | 0.34656 | 0.61652 | 10 |
 
 These are teacher-forced training diagnostics, not acoustic or phonological wins.
-The 4K readout is modestly better for C but both arms show a post-2K plateau and
-host/EOS regression; the queued free-running comparison is therefore the
-decision gate for extension.
+Both arms show a common post-2K dev/host deterioration while train loss keeps
+falling. This is not sufficient to call 4K the best acoustic checkpoint or 8K
+overtrained, and it is not evidence against either representation. The matched
+free-running panel and a controlled continuation are the decision gates.
 
 Both primary training jobs completed 8,000 steps successfully. The 8K dev/host
-regression is substantial relative to the 4K readout, so 4K is the current
-candidate milestone and 8K is retained as a negative/overtraining comparison,
-not a promoted checkpoint.
+regression is substantial relative to the 2K–4K region, but its common cause is
+not yet identified. All milestones, including 8K, remain retained research
+checkpoints; no checkpoint is promoted or rejected from teacher-forced loss alone.
 
 ## Free-running readouts
 
@@ -75,8 +76,58 @@ condition across two seeds), with the same test-derived prompt subset.
 | B / 8K | 8.12 / 7.1% | 6.88 / 10.7% | 5.68 / 3.6% |
 
 These are serving/duration/EOS diagnostics only. They do not establish target
-phoneme correctness; a calibrated STIT recognizer readout remains required.
-The 8K result supports retaining 4K over 8K for the next acoustic comparison.
+phoneme correctness. The common trajectory changes duration and occasional cap
+rates but does not show a uniform EOS collapse; 8K therefore remains a valid
+research checkpoint rather than being discarded or promoted.
+
+The additional matched free-running panel (same 15 prompts, two seeds, including
+two held-out `rw`/Kinyarwanda rows) is:
+
+| Arm/checkpoint | true-lang median s / cap | null-lang median s / cap | wrong-lang median s / cap |
+|---|---:|---:|---:|
+| C / 1K | 6.00 / 0.0% | 6.92 / 0.0% | 6.00 / 0.0% |
+| B / 1K | 4.56 / 3.6% | 5.56 / 0.0% | 3.44 / 0.0% |
+| C / 2K | 7.44 / 0.0% | 8.44 / 0.0% | 8.00 / 0.0% |
+| B / 2K | 5.48 / 3.6% | 5.32 / 0.0% | 4.60 / 0.0% |
+| C / 6K | 6.04 / 0.0% | 6.56 / 7.1% | 7.20 / 0.0% |
+| B / 6K | 7.00 / 0.0% | 7.20 / 3.6% | 6.12 / 0.0% |
+
+For the held-out Kinyarwanda true-language probe, median duration is C:
+3.80/4.40/4.12 s and B: 3.48/4.00/4.32 s at 1K/2K/6K; no item hit the
+frame cap. These are exploratory serving observations, not a compositional
+phonetic success claim.
+
+## Audit and evaluator gates
+
+- The saved history contains 161 sampled train records and 17 dev/host
+  evaluations per arm, including train flow/EOS/grad-norm. The original runs
+  do not persist effective LR, pass counters or a standalone telemetry stream;
+  these are now persisted by trainer commit `7f0119a` (runtime SHA
+  `dc0c90df109d93466a0b2960cdbb6d752ec2111597cdc9b887b0e897c18a788b`).
+- The original schedule is a 200-step warmup to fixed `1e-5` backbone and
+  `5e-4` encoder LR, with no later decay. At 8K, 8,000 updates over 2,528
+  rows/batch 8 means 25 complete passes plus 800 rows of the next pass. Train
+  loss continues down while both held-out curves rise; this supports testing
+  optimization/exposure causes, not attributing the effect to B versus C.
+- Train/dev/test have zero overlap in `(language,speaker)` and `(language,filename)`.
+  The explicit `self_prompt` route uses separate prompt/target files; source
+  intervals are adjacent or disjoint (`target_start >= prompt_s`, target end
+  equals source end within 1 ms). No prompt-target overlap was found.
+- B and C share the English24L parent, tokenizer, manifests, seeds, exposure,
+  conditioning positions and full-joint scope. The CPE contracts differ as
+  intended: C has 33 CPE tensors and B 26; inference exports use `model.*` and
+  `upb.*`, while the legacy evaluator compatibility export is normalized to
+  `cpe.*` by the wrapper without modifying authoritative checkpoints.
+- The pinned `facebook/wav2vec2-xlsr-53-espeak-cv-ft` snapshot
+  `2c733782da5604684829819a5eb744c193fe9398` scored existing WAVs without
+  regeneration. Its real-speech floor is valid only for a subset of languages;
+  all reported PER values are exploratory and no target-contrast PASS is
+  claimed because the generated records contain no calibrated contrast target.
+- STIT was run on derived generated-audio manifests. Audio paths were present,
+  but the installed `pocket_tts_phonemic` profile correctly returned HOLD/FAIL
+  because generated rows have no word alignments. This is an evaluator-contract
+  limitation, not evidence of bad audio; the reports record `audio_missing=0`
+  and `unaligned` rows rather than silently dropping them.
 
 ## Resumability
 
@@ -88,10 +139,10 @@ the parent checkpoint is never overwritten.
 
 ## Interpretation and next step
 
-The 4K readout is the current comparison point. The 8K readout is retained as
-negative evidence about extending this recipe, not discarded. No target-phone
-recognition or calibrated phonological PASS is claimed yet; the existing
-free-running artifact measures serving behavior, duration and EOS. The next
-scientifically useful step is a calibrated STIT/real-speech contrast readout on
-the retained 4K C/B audio, followed by a new recipe only if that gate supports
-it.
+The existing free-running artifact measures serving behavior, duration and EOS;
+the available CTC readout is partial and exploratory. Both controlled LR forks
+are now running from the immutable 2K full checkpoints with optimizer reset,
+backbone LR `2.5e-6`, encoder LR `1.25e-4`, and 4,000 additional steps. They
+are not replacements for B/C and cannot overwrite the 8K parents. Their
+telemetry and full-state milestones will determine whether the common late
+deterioration is optimization-sensitive.
