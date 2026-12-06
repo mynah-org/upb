@@ -68,7 +68,18 @@ PY
 sha256sum "$PATCHED_EVAL" > "$OUT/evaluator_source.sha256"
 
 printf '{"status":"RUNNING","parent_train":"%s","checkpoint_step":%s}\n' "$TRAIN_ID" "$STEP" > "$OUT/results.json"
-ln -sfn "$TRAIN/cpe_checkpoint_$(printf '%06d' "$STEP").safetensors" "$OUT/cpe_checkpoint.safetensors"
+$PYTHON - "$TRAIN/cpe_checkpoint_$(printf '%06d' "$STEP").safetensors" "$OUT/cpe_checkpoint.safetensors" <<'PY'
+import sys
+import safetensors.torch
+
+src, dst = sys.argv[1:]
+state = safetensors.torch.load_file(src)
+if any(k.startswith("cpe.") for k in state):
+    out = state
+else:
+    out = {f"cpe.{k}": v for k, v in state.items()}
+safetensors.torch.save_file(out, dst)
+PY
 ln -sfn "$TRAIN/cpe_config_$(printf '%06d' "$STEP").json" "$OUT/cpe_config.json"
 
 export HF_HOME=/home/gabriele/mynah-s2s/hf-v3

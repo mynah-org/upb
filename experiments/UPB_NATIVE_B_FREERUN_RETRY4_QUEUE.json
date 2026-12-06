@@ -1,0 +1,14 @@
+{
+  "id": "UPB-NATIVE-B-FREERUN-4K-R4",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/upb_native/run_freerun.sh {run_dir} dgx2 UPB-NATIVE-B-OVERNIGHT-R1-20261205T220345Z 4000",
+  "depends": ["UPB-NATIVE-B-OVERNIGHT-R1"],
+  "allow_dependency_status": ["PASS"],
+  "pass_statuses": ["COMPLETE"],
+  "fail_statuses": ["INCONCLUSIVE", "FAILED"],
+  "timeout_s": 14400,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "Explicit self-prompt serving readout provides the matched clean atomic control for the UPB-native CPE arm at 4K.",
+  "package": "existing neon exp2 CPE free-running evaluator with prompt, import and CPE-export compatibility fixes",
+  "scientific_gate": "Exploratory unless a calibrated STIT contrast evaluator and real-speech control validate the target feature."
+}
