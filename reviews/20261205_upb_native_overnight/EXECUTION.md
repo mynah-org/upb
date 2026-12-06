@@ -146,3 +146,15 @@ backbone LR `2.5e-6`, encoder LR `1.25e-4`, and 4,000 additional steps. They
 are not replacements for B/C and cannot overwrite the 8K parents. Their
 telemetry and full-state milestones will determine whether the common late
 deterioration is optimization-sensitive.
+
+Current fork identities:
+
+| Arm | Run | Parent checkpoint SHA-256 | Initial fork telemetry |
+|---|---|---|---|
+| C / DGX1 | `UPB-NATIVE-C-LR-FORK-2K-R1-20261206T040555Z` | `37e26e13e96a22ebda12da9fc9df3d757d3e0ccda7a073189535117c23f65690` | steps 1/50/100 saved; grad norms 0.868/0.898/1.780 |
+| B / DGX2 | `UPB-NATIVE-B-LR-FORK-2K-R1-20261206T040631Z` | `e0cbad89d2d97f2e161890753e56cc80d37bd79c4a3a164a425fdcb00203b8fa` | steps 1/50 saved; grad norms 0.870/0.911 |
+
+The new fork trainer preserves the parent identity in `config.json`, writes
+complete optimizer/scheduler/RNG/sampler checkpoints, and writes
+`train_telemetry.jsonl` with effective LR and exposure. Both DGX GPU processes
+are active; no parent or 8K artifact is being overwritten.
