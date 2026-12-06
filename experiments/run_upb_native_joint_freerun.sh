@@ -26,6 +26,9 @@ mkdir -p "$OUT"
 test -s "$FULL"; test -s "$CPE"; test -s "$CPE_CFG"; test -s "$MANIFEST"
 cp "$MANIFEST" "$OUT/eval_manifest.jsonl"
 sha256sum "$FULL" "$CPE" "$CPE_CFG" "$MANIFEST" > "$OUT/input_sha256sums.txt"
+# The existing evaluator reads run_meta before it emits its own results.  Keep
+# this placeholder deliberately small; the final evaluator result replaces it.
+printf '{"status":"RUNNING","parent_train":"%s","checkpoint_step":%s}\n' "$TRAIN_ID" "$STEP" > "$OUT/results.json"
 
 PATCHED="$OUT/eval_cpe_free_running_full_checkpoint.py"
 python3 - "$EVAL" "$PATCHED" <<'PY'
