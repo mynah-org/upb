@@ -14,6 +14,7 @@ TRAIN="$REMOTE/worker-runtime/$LANE/runs/$TRAIN_ID/train"
 MODEL="$STAGE/regression/upb_native/english24l"
 PYTHON=/home/gabriele/mynah-s2s/.venv-v2/bin/python
 EVAL=/home/gabriele/fable-upb-staging/cross-audit/neon-orig/exp2_contextual_factorized_encoder/bin/eval_cpe_free_running.py
+CPE_ROOT=/home/gabriele/fable-upb-staging/cross-audit/neon-orig/exp2_contextual_factorized_encoder
 
 mkdir -p "$OUT"
 test -s "$TRAIN/checkpoint_$(printf '%06d' "$STEP").pt"
@@ -71,6 +72,7 @@ ln -sfn "$TRAIN/cpe_checkpoint_$(printf '%06d' "$STEP").safetensors" "$OUT/cpe_c
 ln -sfn "$TRAIN/cpe_config_$(printf '%06d' "$STEP").json" "$OUT/cpe_config.json"
 
 export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
+export PYTHONPATH="$CPE_ROOT:${PYTHONPATH:-}"
 $PYTHON "$PATCHED_EVAL" \
   --model-dir "$MODEL" \
   --pocket-root "$REMOTE/upb-pocket-tts" \
