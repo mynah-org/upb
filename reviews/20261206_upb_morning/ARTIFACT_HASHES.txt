@@ -15,3 +15,10 @@ c1d8b3b91a54ad4852e55df9aeaed8eb6136dfa16258dd82fabea7120002dbfc  research/upb/r
 --- remote italian result hashes
 907af0de9440f014cfc54df7e060d3ce7da618436effc0840468fa373defd5ec  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/UPB-NATIVE-C-FREERUN-4K-ITALIAN-R1-20261206T074000Z/results.json
 e50bd323e1be9c34073111b0a59a73f4f8ffe0a4d81a9a3d9fd817eaf1257765  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-FREERUN-4K-ITALIAN-R1-20261206T074000Z/results.json
+--- Italian probe lineage
+dgx1 cpe_checkpoint  a4aa0c5016623cd3e132e49b8538fcbf99c2d18254e85cfc33eace5c59d20e50
+dgx1 parent_full_4K  3ce9a2b90efdd6d9a10242bf521200a9d845d2193e004eed860c06071bd62332
+dgx2 cpe_checkpoint  29c4648ac61abd637a93d035793be759ea27d44c2a89a1f3110d57d42ea92489
+dgx2 parent_full_4K  9fddb826c66623996a418f35a5e65006891ab2039c465e0f5b31b5f28294d77d
+shared evaluator_source  7fd0122c477daf5102c74fa876de3b6611a6a02d245522f79eb5cd595545b240
+shared italian_manifest   9b54aec6f97f8a228c7b01f257935ad9ef2021d3ca4b9dc01cb882167a05c115
