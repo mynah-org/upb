@@ -3916,3 +3916,12 @@ Reassessed and NOT queued now (reason, and what would reopen it):
   rules, coverage matrix v0 and order of work: `docs/research/phonetic-backends.md` in the STIT repository
   (local branch `research/phonetic-backends`, commits 4a0ecb4 +; nothing pushed). Isolated backend environments
   on worker A under `~/stit-backends/` (own venv, own HF cache; no GPU).
+- **Independent recogniser calibrated (ZIPA small CTC, CPU; 2026-12-09 ≈19:30 UTC).** 666 real recordings, all
+  measured. Real-speech PER within the .40 floor in en .28, it .25, sw .23, xh .30 (and es, rw, sn, zu, lg, nl,
+  ha); Czech fails here (.52) while it passes with the registered recogniser. Usable feature cells: rhotics in
+  14 languages, de / nl length, en / fr / nl open-mid, de / fr front rounded, fr nasal vowels, pl palatalised;
+  no affricates (no tie bar), no clicks, aspiration, ejectives. Full list: STIT
+  `docs/research/phonetic-backends.md` §7.1. Use in the SSL screen: `experiments/r9/v2/independent_per.py`
+  re-recognises each readout's files on CPU (called from `run_secondary.sh`, outputs under
+  `summaries/independent/`); valid languages for the independent PER = en, it, sw, xh; absolute values are not
+  comparable with the registered PER (label conventions), only arm differences on matched items are read.

@@ -33,4 +33,17 @@ for step in 002000 004000; do for w in ema raw; do
     --train "$STAGE/data/mls23clean/train.jsonl" --flags "$STAGE/data/r9pool7s/heldout_sentence_flags.json" "${L[@]}" > "$OUT/secondary_${step}_$w.brief.json"
   n=$((n+1))
 done; done
+# independent recogniser (ZIPA, CPU) on the same generations: the registered recogniser is the alignment teacher
+if [[ -x "$HOME/stit-backends/zipa-venv/bin/python" && -s "$HOME/stit-backends/out/zipa_small_cells.json" ]]; then
+  for step in 002000 004000; do for w in ema raw; do
+    for arm in DROP ZERO "$@"; do
+      if [[ $arm == DROP ]]; then d=$RUNS/W1-DROP/eval_${step}_$w; else d=$RUNS/W3R-$arm/eval_${step}_$w; fi
+      o=$R9/summaries/independent/$(basename "$(dirname "$d")")_eval_${step}_$w
+      [[ -d "$d/gen/wav" && ! -s "$o/results.json" ]] || continue
+      "$STAGE/cpu.sh" "$V2/independent_per.py" "$d" "$o" > "$o.brief.json" 2> "$o.log" || echo "independent backend failed for $d" >&2
+    done
+  done; done
+else
+  echo "independent backend not installed on this worker" > "$OUT/independent_backend_missing.txt"
+fi
 printf '{"status":"%s","files":%s}\n' "$([[ $n -gt 0 ]] && echo COMPLETE || echo NO_INPUT)" "$n" > "$OUT/results.json"
