@@ -13,8 +13,10 @@ read -r BATCH RECIPE < <(python3 -c "import json,sys; s=json.load(open(sys.argv[
 case " $* " in *" --holdout-segments "*) EXPOSURE=$((EXPOSURE / 2)); echo "holdout family: exposure $EXPOSURE rows";; esac
 STEPS=$((EXPOSURE / BATCH))
 # Full resumable states (measured 5.0 GB each: backbone, encoder, EMA, optimiser, RNGs incl. the flow generator,
-# sampler, configuration) at init, 250, 500, 1K, 2K, 4K, 6K, 8K, the half step and the final step.
-SAVES=$(python3 -c "import sys; n=int(sys.argv[1]); print(','.join(str(x) for x in sorted({x for x in (250,500,1000,2000,4000,6000,8000) if x < n} | {n//2, n})))" "$STEPS")
+# sampler, configuration) at init, 2K, 4K, 6K, 8K, the half step and the final step. The 250 / 500 / 1K states
+# were dropped on 2026-12-09 20:40 UTC for runs started after that time (15 GB per run): no pending job reads
+# them and the queued runs did not fit the 100 GB reserve. Saving does not draw from any training RNG.
+SAVES=$(python3 -c "import sys; n=int(sys.argv[1]); print(','.join(str(x) for x in sorted({x for x in (2000,4000,6000,8000) if x < n} | {n//2, n})))" "$STEPS")
 # Pool: sentence-disjoint from dev / test (r9pool7 itself failed that check on 2026-12-09 and is not used).
 # Free-space reserve (owner 2026-12-09): a run starts only if its checkpoints fit and 100 GB stay free.
 need_gb() { local free; free=$(df --output=avail -BG "$R9" | tail -1 | tr -dc 0-9); if (( free < $1 + 100 )); then
