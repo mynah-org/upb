@@ -197,3 +197,50 @@ the encoder's dropout convention stays as trained (changing it would only matter
    after a silence of unpredictable length) and exposure. Section 5's hypothesis is weakened, not removed;
    `W2T-FLAT` (fixed 0.4 s tail) still separates the tail part. A per-row EOS term would separate the other;
    not queued (no new arms for now).
+
+## 9. Noise intervention (`R9b-EOSNOISE-FLAT`, flat parent EMA cfg 2, 14 items x 17 conditions; 23:15 UTC)
+
+Identity: 14 of 14 items reproduce streams 11 (A) and 29 (B) frame for frame when the noise is composed with no
+operation, so the composition is valid. Stop frames of the six Yoruba items that stop in A and cap in B
+(four of them stop at 132 in A; `cap` = 240 frames):
+
+| condition | result on the four items stopping at 132 | reading |
+|---|---|---|
+| A | 132 | |
+| B | cap | |
+| A until frame 40 or 80, then B | cap | a history from A does not rescue |
+| B until frame 40, 80 or 120, then A | 132 | A's window survives 120 frames of foreign history |
+| A, only draw 131 replaced | cap | the ONE draw before the stop is necessary |
+| A, draws 126 - 130 replaced, 131 kept | 132 | the five draws before it are not |
+| B, only A's draw 131 inserted | 132 | that one draw is sufficient inside the hostile stream |
+| A delayed by 7 / by 15, advanced by 7 | 139 / 147 / 125 | the window moves with the noise, frame for frame |
+| A, the block before the stop copied to frames 24 - 29 | 132 (no early stop) | the same draws do not stop an unfinished text |
+
+EOS logit at frame 132: A +1.9 to +5.0 (one item -0.4, stopping one frame later in the rule), A without draw 131
+-3.8 to -4.5, B -4.1 to -4.8, B with A's draw 131 +3.0 to +5.5.
+
+MEASURED, causal within this model:
+1. A stop is triggered by a single noise draw: the latent sampled at frame w-1 decides the EOS logit at frame w.
+   It is a direct effect of that draw, not of accumulated latent history (foreign histories before it, or the
+   five draws before it, change nothing).
+2. Eligibility is content-dependent: the same draws at frames 24 - 29, with the text unfinished, do not stop.
+   Short "never capped" items also stop at their own frames (38 - 60) in every condition, largely unmoved by the
+   interventions: when the text ends early, the stop does not wait for a special draw in the same way.
+3. After the content, different items are in the SAME state: their latents at frames 100, 120, 131 of a stream
+   correlate 1.0 across items, and stay within 0.14 of their own running mean. The latent right before a stop is
+   an outlier of that cloud (distance 0.6 - 1.1, slightly lower norm). In the tail, the text attention centre
+   sits near 0.4 and the last text segment gets about 0.002 of the attention: the model is no longer reading the
+   end of the text.
+4. Voice-prefix attention mass in layers 6 - 11 is the same at the stop frame and ten frames earlier (0.13 - 0.19).
+   Nothing in this view supports the K/V hypothesis as a contributor; it stays untested by intervention.
+
+Reading (HYPOTHESIS, consistent with 1 - 3 and with section 8): once the content is done the model emits a
+near-deterministic silence and the EOS head stays negative on it; it fires only after a latent that deviates
+from that silence, which the sampler produces on rare draws. The wave-1 baseline has the same windows but is
+eligible earlier and takes them. So the wave-2 defect is not a mis-set threshold: the state "content finished,
+now silent" does not carry a stop by itself, and the stop is left to the sampler. What a remedy must change is
+the training signal that ties the stop to the end of content (target tails, the per-row weight of the EOS
+positive), which W2T tests on the tail side. An inference-side check that follows directly and needs no
+training (not queued: no new arms for now): the cap rate as a function of the sampling temperature in the tail
+only; if rare deviating draws are the trigger, a higher tail temperature raises the stop hazard without touching
+the content.
