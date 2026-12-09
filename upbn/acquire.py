@@ -94,6 +94,7 @@ def parse() -> argparse.Namespace:
     p.add_argument("--prompt-seconds", type=float, default=5.0)
     p.add_argument("--device", default="cuda")
     p.add_argument("--resume", type=Path, default=None)
+    p.add_argument("--stop-at", type=int, default=0, help="stop early at this step (schedule still spans --steps)")
     p.add_argument("--recipe", default="acq")
     return p.parse_args()
 
@@ -199,11 +200,12 @@ def main() -> int:
     a = parse()
     device = torch.device(a.device)
     a.out.mkdir(parents=True, exist_ok=True)
-    if (a.out / "results.json").exists():
+    if (a.out / "results.json").exists() and not a.resume:
         raise SystemExit(f"refusing to write into a finished run directory: {a.out}")
     if os.path.realpath(a.out).startswith(os.path.realpath(a.parent.parent)):
         raise SystemExit("the output directory must not be inside the parent's run directory")
-    save_steps = {int(x) for x in a.save_every.split(",") if x.strip()} | {0, a.steps}
+    last_step = min(a.steps, a.stop_at) if a.stop_at else a.steps
+    save_steps = {int(x) for x in a.save_every.split(",") if x.strip()} | {0, last_step}
     random.seed(a.seed); torch.manual_seed(a.seed)
     if device.type == "cuda":
         torch.cuda.manual_seed_all(a.seed)
@@ -408,7 +410,7 @@ def main() -> int:
     dh_layers = tuple(int(x) for x in a.dh_layers.split(",") if x.strip())
     donor_idx, replay_idx, first_step = list(range(len(donor))), list(range(len(replay))), step
 
-    while step < a.steps:
+    while step < last_step:
         step += 1
         if "backbone" in by_name:
             by_name["backbone"]["lr"] = a.lr_backbone * T.lr_factor(step, a.steps, a.warmup, a.lr_min_ratio)
@@ -443,10 +445,11 @@ def main() -> int:
                 f.write(json.dumps(rec) + "\n")
         if step in save_steps:
             save(step)
-        if step % a.eval_every == 0 or step == a.steps:
+        if step % a.eval_every == 0 or step == last_step:
             history.append(evaluate(step))
 
-    result = {"schema": "upb-native-acquisition-result/1", "status": "COMPLETE", "steps": step, "scope": a.scope,
+    result = {"schema": "upb-native-acquisition-result/1", "status": "COMPLETE" if step == a.steps else "STOPPED",
+              "steps": step, "scope": a.scope,
               "elapsed_s": time.time() - t0, "parent": parent, "history": history, "config": config,
               "last_checkpoint": str(a.out / f"checkpoint_{step:06d}.pt")}
     (a.out / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2, default=str) + "\n")
