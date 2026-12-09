@@ -18,5 +18,18 @@ fi
 python3 -c "import json,sys; a=json.load(open(sys.argv[1])); sys.exit(0 if a['status']=='ADMITTED' else 1)" "$POOL/POOL_ADMISSION.json" \
   || { echo "pool not admitted: $POOL" >&2; exit 3; }
 export TRAIN_MANIFEST=$POOL/train.jsonl
+# Joint holdout: `--holdout-segments X` is applied here as a STRICT manifest filter (every row with any variant of
+# X is removed; the trainer's own option keeps long / modified variants) and is not passed on.
+ARGS=(); HOLD=""
+while (( $# )); do
+  if [[ "$1" == "--holdout-segments" ]]; then HOLD=$2; shift 2; else ARGS+=("$1"); shift; fi
+done
+set -- "${ARGS[@]}"
+if [[ -n "$HOLD" ]]; then
+  HM=$R9/panels/holdout/r9pool7s_no_$(printf '%s' "$HOLD" | od -An -tx1 | tr -d ' \n').jsonl
+  python3 "$R9/v2/filter_holdout.py" "$TRAIN_MANIFEST" "$HOLD" "$HM"
+  export TRAIN_MANIFEST=$HM
+  mkdir -p "$R9/runs/$NAME"; cp "$HM.audit.json" "$R9/runs/$NAME/HOLDOUT.json"
+fi
 # shellcheck disable=SC2086
 exec bash "$R9/v2/run_train.sh" "$R9/runs/$NAME" "$ARM" $RECIPE --steps "$STEPS" --save-every "$SAVES" --eval-every 500 --seed 20261209 "$@"
