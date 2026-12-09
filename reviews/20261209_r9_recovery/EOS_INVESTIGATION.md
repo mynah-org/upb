@@ -288,3 +288,10 @@ states and latent dynamics (no backbone change) could expose eligibility directl
 instead of waiting for a draw. To be designed only after the English-parent comparison and W2T-FLAT are read;
 it would need the same validation as any stop rule (premature-stop rate on unfinished content, per language).
 No training arm for it tonight.
+
+## 11. Hybrid parent on eight streams (`R9b-EOSSEED-HYBRID`, EMA cfg 2; 22:56 UTC)
+
+Yoruba 70/240 capped (29 %; per stream 3 to 16), English 10/240 (4 %), duration ratio medians 1.12 and 1.16;
+the same stream-specific stop frames as the flat parent and the wave-1 baseline (83, 92, 110, 113, 151).
+Against the flat parent (58/240 and 2/240) the hybrid parent stops somewhat worse on the same streams; the
+defect is shared by both wave-2 parents and absent from the wave-1 baseline (1/240, 0/240).

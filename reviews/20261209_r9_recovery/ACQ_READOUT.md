@@ -81,3 +81,25 @@ languages) and the parent's caps unchanged (33/188). The flat encoder-only arm m
 .30/.13 to .40/.13 and from .35/.04 to .35/.09. Encoder-only access to ðˤ is larger in the hybrid arm; small
 cells, raw parents in different stopping states, one stream: a lead for the composition question (A2X), not a
 result. q|k stays at .10/.03.
+
+## Readouts of 2026-12-09 22:53 - 23:48 UTC (one stream, 1K steps, raw parents; marked / plain)
+
+| stage | q|k | ðˤ|ð final | ðˤ|ð medial | zˤ|z | ħ|h | ʕ|ħ | preserve PER | caps |
+|---|---|---|---|---|---|---|---|---|
+| real reference | .97/.00 | .90/.13 | .77/.09 | .95/.04 | 1.00/.08 | 1.00/.04 | | |
+| HYBRID-P | .14/.00 | .10/.10 | .18/.09 | .10/.26 | .74/.31 | .98/.45 | .234 | 34/188 |
+| HYBRID-A1 encoder only | .10/.03 | .57/.06 | .59/.04 | .32/.07 | .47/.15 | .88/.38 | .235 | 33/188 |
+| HYBRID-A2 selective | .17/.03 | .80/.10 | .77/.00 | .58/.11 | .81/.46 | 1.00/.09 | .247 | 21/188 |
+| FLAT-A2 selective (for comparison) | .07/.00 | .60/.10 | .41/.09 | .53/.17 | .81/.46 | 1.00/.13 | .248 | 7/188 |
+| FLAT-A3 twin + contrast invariance | .07/.00 | .23/.07 | .29/.00 | .05/.13 | .76/.69 | .92/.41 | .233 | 9/188 |
+
+1. HYBRID-A2 reaches the real-speech level on ðˤ|ð in both validated positions (recall .80 and .77 with false
+   alarms .10 and .00; real .90/.13 and .77/.09) and on ʕ|ħ, with preservation +.013 and fewer caps than its
+   parent. Target recall rose and twin false alarms did not: by the screen's own rule this is acquisition of
+   those contrasts. With the same recipe the flat arm reaches .60 and .41. Hybrid ahead of flat on the same
+   contrast in both the encoder-only and the selective arm; still one stream, small cells and parents in
+   different stopping states, so it is the strongest lead for the architecture question, not yet a result.
+2. FLAT-A3 (twin margin plus contrast-direction invariance across voices, old margin code) is BELOW the plain
+   selective arm on every emphatic and pharyngeal cell and loses ħ|h specificity (.76/.69). In this form the
+   invariance term works against acquisition; the host-voice readout decides whether it buys anything in return.
+3. q|k is unacquired in every arm so far (.06 - .18).
