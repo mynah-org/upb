@@ -40,7 +40,7 @@ for spec in sys.argv[5:]:
     table = {}
     for contrast in sorted({p["contrast"] for p in pairs}):
         for scope in ("usable", "exploratory"):
-            units, ed, ct, attempted = {}, [], [], 0
+            units, ed, ct, vc, attempted = {}, [], [], [], 0
             for p in pairs:
                 if p["contrast"] != contrast:
                     continue
@@ -52,6 +52,7 @@ for spec in sys.argv[5:]:
                 if e is None or c is None:
                     continue
                 ed.append(e); ct.append(c)
+                vc.extend(x["voice_cos"] for x in (recs.get(p["edited"]), recs.get(p["control"])) if x and x.get("voice_cos") is not None)
                 units.setdefault(p["unit"], []).append(e - c)
             if not attempted:
                 continue
@@ -61,7 +62,8 @@ for spec in sys.argv[5:]:
                 "edited_marked": round(sum(ed) / len(ed), 3) if ed else None,
                 "control_marked": round(sum(ct) / len(ct), 3) if ct else None,
                 "d": round(sum(per_unit.values()) / len(per_unit), 3) if per_unit else None,
-                "ci95": boot(per_unit), "decides": scope == "usable" and len(units) >= 15}
+                "ci95": boot(per_unit), "voice_cos_to_row_reference": round(sum(vc) / len(vc), 3) if vc else None,
+                "decides": scope == "usable" and len(units) >= 15}
     result["conditions"][cond] = table
 json.dump(result, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for cond, table in result["conditions"].items():
