@@ -3925,3 +3925,12 @@ Reassessed and NOT queued now (reason, and what would reopen it):
   re-recognises each readout's files on CPU (called from `run_secondary.sh`, outputs under
   `summaries/independent/`); valid languages for the independent PER = en, it, sw, xh; absolute values are not
   comparable with the registered PER (label conventions), only arm differences on matched items are read.
+- **First independent readout (ZIPA, W1-DROP, EMA; worker B CPU, 376 generations each, all measured).** Mean
+  PER over en, it, sw, xh: 2K cfg 1 .302 / cfg 2 .234; 4K cfg 1 .298 / cfg 2 .235 (rw, valid for ZIPA only:
+  .327 / .270 and .305 / .282). (a) cfg 2 better than cfg 1 in every valid language at both steps: the guidance
+  result of the recovery and wave-1 readouts is not an artefact of the registered recogniser. (b) 2K vs 4K at
+  cfg 2 is flat here (.234 vs .235) while the registered recogniser read 4K worse by about .02: that small
+  difference is not instrument-independent, treat it as unresolved. Generated speech is at or below ZIPA's
+  real-speech level in it, sw and xh (.19 / .16 / .27 against .25 / .23 / .30): at cfg 2 the model is no harder
+  for this recogniser than the recordings, so PER differences near the floor say little about quality.
+  Backend installed on both workers (`~/stit-backends/`).
