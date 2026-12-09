@@ -12,7 +12,10 @@ REMOTE=/home/gabriele/upb-remote-evacuation-20261129
 PY=/home/gabriele/mynah-s2s/.venv-v2/bin/python
 export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
 ID=$(basename "$RUN" | sed -E 's/-20[0-9]{6}T[0-9]{6}Z$//')
-OUT=$R9/runs/EOSFACT/$ID
+# Progressive stages: several queue entries may share one stable directory (STABLE_ID). The journal key is
+# (condition, row, seed) and does not depend on the seed list, so a later stage with more seeds reuses every
+# finished generation and only adds the new ones; the earlier stage's result file is kept under a dated name.
+OUT=$R9/runs/EOSFACT/${STABLE_ID:-$ID}
 CTC=""
 for c in "$REMOTE/upb-remote/hf_models/hub/models--facebook--wav2vec2-xlsr-53-espeak-cv-ft/snapshots/2c733782da5604684829819a5eb744c193fe9398" \
          /home/gabriele/frankenstein-lab/phon/hf/hub/models--facebook--wav2vec2-xlsr-53-espeak-cv-ft/snapshots/2c733782da5604684829819a5eb744c193fe9398; do
@@ -27,6 +30,10 @@ if (( free < 40 && cached > 20 )); then sync; sudo -n sh -c 'echo 1 > /proc/sys/
 sha256sum "$R9/r3/eval_upb_native.py" "$R9/eos/eos_factorial_gen.py" "$R9/eos/build_factorial.py" "$R9/eos/run_factorial.sh" \
   "$MANIFEST" "$STAGE/fable-experiments/bin/score_recognition.py" > "$OUT/source_hashes.sha256"
 T0=$(date +%s)
+if [[ -n "${STABLE_ID:-}" && -s "$OUT/gen/results.json" && ! -e "$OUT/gen/results.before_$ID.json" ]] \
+   && grep -q '"status": "COMPLETE"' "$OUT/gen/results.json"; then
+  mv "$OUT/gen/results.json" "$OUT/gen/results.before_$ID.json"      # the previous stage's result, kept
+fi
 if [[ -s "$OUT/gen/results.json" ]] && grep -q '"status": "COMPLETE"' "$OUT/gen/results.json"; then
   echo "generation already complete in $OUT/gen: reused"
 else

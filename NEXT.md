@@ -4008,3 +4008,20 @@ Reassessed and NOT queued now (reason, and what would reopen it):
 - Kabyle: `PE`, `A2K2`, `A4K` (aux lane), `A6E` (acquisition lane) queued; A2K preserved.
 - REPA: smoke with separate head clipping passed on both workers (`R9b-REPA-SMOKE2`); the two blocked entries
   were put back by the on-box one-shot at 21:40 UTC.
+
+## 2026-12-09 ≈21:55 UTC — execution first: progressive factorial, Mac independence, listening packs (owner directive)
+
+- No new experimental arms from here. The full factorial was stopped by exact PID after 41 generations (about
+  three a minute under GPU sharing: eight hours for 1 536) and replaced by three pre-registered stages on the same
+  journal: S1 = streams 11 and 29 on the full text x prompt design, S2 adds 5 and 23, S3 completes the eight.
+  Later stages reuse earlier generations (`run_factorial.sh` STABLE_ID). The balanced-exposure control is released
+  by an on-box one-shot once S1 runs, so the lane order is S1, control, S2, S3.
+- Independence from the Mac checked on both workers: five lane workers in tmux, retry daemon, peer sync, cache
+  guard, cron `@reboot` recovery. Gap found and closed: the smoke lanes, which now carry the noise intervention,
+  the trimmed parent and the factorial, were missing from `lanes.env` and would not have restarted after a reboot.
+  Every conditional step tonight is an on-box one-shot; local waiters only notify.
+- Listening: `listening/campaign_pack_loop.sh` runs on both workers (CPU, no generation): every 30 minutes it
+  rebuilds a compact pack from existing generations (real reference, prompt, English parent, Mixed23 when the
+  recovery pack has produced it, best historical checkpoints, every new model whose final EMA readout is
+  complete) into `listening_packs/pack_<time>`, `latest` -> newest. First builds at 21:54 UTC: five systems each.
+- Trim margin for W2T set to 0.4 s before the run (`EOS_INVESTIGATION.md` section 6).
