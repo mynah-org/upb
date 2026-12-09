@@ -7,8 +7,9 @@ ap = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(ap)
 
 
-def row(i, src=None, audio=None, lang="en", speaker=None, ipa="c d e"):
+def row(i, src=None, audio=None, lang="en", speaker=None, ipa=None):
     src = src or f"/src/{i}.wav"
+    ipa = ipa or f"c d e{i}"
     return {"filename": f"{lang}__r9__{i}", "audio": audio or f"/pool/target/{i}.wav", "prompt_audio": f"/pool/prompt/{i}.wav",
             "ipa": ipa, "language": lang, "duration": 2.0, "speaker": speaker or f"{lang}-utt-{i}",
             "split": {"source_audio": src, "source_duration": 5.0, "prompt_s": 2.5, "target_start_s": 2.6,
