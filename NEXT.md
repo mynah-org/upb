@@ -3948,3 +3948,21 @@ Reassessed and NOT queued now (reason, and what would reopen it):
   peer sync, retry daemon), registered under cron `@reboot` on both workers with a machine-local `lanes.env`.
   A further cut now recovers without any third machine.
 - `experiments/r9/acq/acq_table.py`: read-only table of the acquisition readouts.
+
+## 2026-12-09 21:10 UTC — disk cleanup, an interpreter removed by mistake, recovery lanes unblocked
+
+- Owner-authorised removal of unrelated trees (old TTS trial archives, music / other project trees, clean-clone
+  test trees, duplicate HF caches of setup tests): free space 404 -> 606 GB (first worker), 240 -> 614 GB (second).
+- MISTAKE (mine): on the second worker the campaign venvs (`.venv-v2`, the evaluator runtime venv, one more) had
+  their base CPython 3.12.16 inside one of the removed trees. My pre-check looked for symlinks into the trees with
+  a truncated listing and did not read the venvs' `pyvenv.cfg`. From 21:02 to 21:08 UTC every NEW process failed
+  with rc 127 before running anything: four recovery readouts, the recovery listening pack, the CFG sweep, the
+  rolling smoke. Running jobs kept their loaded interpreter.
+- Repair: the removed base path now links to the system CPython 3.12.3 (the interpreter the first worker's venvs
+  have always used; same site-packages; torch + CUDA import verified). The seven entries were retried.
+  PROVENANCE: on the second worker, jobs started before 21:02 UTC ran on CPython 3.12.16, later ones on 3.12.3.
+- Recovery readouts no longer give way to acquisition readouts (owner request: finish the historical
+  full-checkpoint evaluations, reduced-LR forks included, for listening). Journals kept.
+- Trainer: one rolling recovery state every 250 steps for wave-2 runs, enabled per machine only after
+  `R9b-ROLLING-SMOKE` (resume from the rolling state equals a straight run within rerun noise).
+- Allophant corrected calibration and first independent-content readout: see the STIT document section 7.2.
