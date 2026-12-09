@@ -69,6 +69,7 @@ for line in open(SOURCE, encoding="utf-8"):
 added = []
 for lang in sorted(candidates):
     for _, key, speaker, r in sorted(candidates[lang], key=lambda c: c[0]):
+        path = r["path"]
         if counts[lang] >= CAP:
             stats[lang]["not_needed_over_cap"] += 1
             continue
@@ -116,6 +117,10 @@ for lang in sorted(candidates):
         stats[lang]["added"] += 1
 
 rows = base_train + added
+# every row must point at its own recording (2026-12-09: a stale loop variable gave all rows one source)
+sources = [r["split"]["source_audio"] for r in added]
+assert len(set(sources)) == len(sources) and len({r["audio"] for r in rows}) == len(rows), "rows share audio"
+assert all(Path(r["split"]["source_audio"]).stem in r["filename"] for r in added)
 (DST / "train.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
 audit = {"rule": __doc__.split("usage:")[0].strip(), "base": str(BASE), "source": str(SOURCE), "cap": CAP,
          "rows": len(rows), "base_rows": len(base_train), "added_rows": len(added),
