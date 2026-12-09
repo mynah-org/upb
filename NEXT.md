@@ -3724,3 +3724,31 @@ new session: `reviews/20261209_r9_recovery/` (`NEON_VERIFICATION.md` first), the
 **Known limits of this campaign's numbers**: PER decides only where the recogniser's real-speech floor passes
 (smoke: cs, en, rw, sw, xh valid; hi, yo not); test targets are short mid-sentence fragments (2 - 6 s); FLEURS /
 CV rows have no speaker identity, so speaker disjointness is by recording for those languages.
+
+### R9 update 2026-12-09 ≈10:00 UTC (gates, pool, queues)
+
+- **Resume defect (trainer gate FAIL kept, then fixed).** `R9-V2-SMOKE-*` and `-SMOKE2-*` FAIL: an identical rerun
+  differs by ≤ 1e-6, a resumed run by 4 - 6e-4 with post-resume loss differences ≈ 0.01. Cause: the LSD flow loss
+  owns a private generator (`_skip_rng`) that checkpoints did not carry and that in-training evaluations advanced.
+  Fix in `upbn/train.py` (`rng_flow`; `eval_loss` restores it). `-SMOKE3-*` PASS (post-resume loss differences
+  ≤ 2e-7). Evaluation frequency (every 2 / 3 / 6 steps) leaves the trajectory inside rerun noise (hybrid_v3:
+  1.1e-6 vs 1.0e-6). Audit of the model code: `_skip_rng` is the only private generator; dropout, flow noise and
+  flow time use the global torch RNGs (saved), the sampler the Python RNG (saved).
+- **Pool.** `data/r9pool7` REJECTED for training: 167 rows share their SENTENCE with dev / test rows (other
+  recordings, other speakers). Same overlap exists in the historical base corpus: test sentences also in base train
+  = en 5 / 30, hi 11 / 30, xh 12 / 30, yo 12 / 30. `data/r9pool7s` (11,412 rows, 22.26 h, sentence-disjoint) is
+  ADMITTED by `experiments/r9/v2/audit_pool.py` (unique paths, unique content hashes, unique sources, durations,
+  split / text consistency, held-out recordings, readers and sentences). Summaries now carry an `unseen` column
+  (test rows whose sentence is absent from base train).
+- **GB10 memory.** Two jobs died at model load (CUDA out of memory, 60 GB page cache, 2 GB free). A cache guard
+  (`upb-cache-guard` tmux, `cache_guard.sh`, drops clean page cache when free < 12 GB) runs on both workers;
+  bounded retries with `qretry.py` (history kept in the entry).
+- **Lanes per worker:** `r9` recovery readouts; `r9t` wave 1 → `R9b-W1-SELECT` → wave 2 (pool arms, ɡ-holdout
+  arms `W2H-*`, base-corpus fallbacks `W2FB-*`, ɲ-holdout arms `W2N-*`); `r9x` formal integrity audit →
+  acquisition smoke → `R9b-ACQ-<P>-WAIT` (worker-side wait for the wave-2 parent) → Kabyle admission chain;
+  `r9y` the same audit + smoke run immediately to find defects early. Entries with the old ids `R9-W1-*` are
+  blocked for ever by the failed smoke gate (by design).
+- **First valid recovery numbers** (202 test rows x 2 seeds, mean PER over cs, en, it, sw, xh; real floor passes):
+  B 2K cfg 2 = .254 (cfg 1 = .385, 17 % over-long outputs); C 2K cfg 2 = .268 (cfg 1 = .372). English .17 at
+  cfg 2 = the parent reading orthographic English (.177). Null vs true language: no difference. The review's
+  hypothesis "cfg 1 beats cfg 2" is CONTRADICTED at 2K; 4K / 8K pending.
