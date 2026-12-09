@@ -12,8 +12,11 @@ STAGE=/home/gabriele/fable-upb-staging; R9=$STAGE/regression/upb_native_r9; V2=$
 PY=/home/gabriele/mynah-s2s/.venv-v2/bin/python
 export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
 C=(--steps 6 --save-every 6 --batch-size 4 --max-train-rows 96 --warmup 2)
-for e in 2 3 6; do bash "$V2/run_train.sh" "$RUN/eval_every_$e" "$ARM" "${C[@]}" --eval-every "$e"; done
-bash "$V2/run_train.sh" "$RUN/eval_every_3_rerun" "$ARM" "${C[@]}" --eval-every 3
+tr() { [[ -s "$1/train/results.json" ]] || bash "$V2/run_train.sh" "$@"; }   # idempotent on a bounded retry
+for e in 2 3 6; do tr "$RUN/eval_every_$e" "$ARM" "${C[@]}" --eval-every "$e"; done
+tr "$RUN/eval_every_3_rerun" "$ARM" "${C[@]}" --eval-every 3
+# the 96-row parent knows only the languages of those rows: replay is restricted to them (fail-closed otherwise)
+LANGS=$("$PY" -c "import json,sys; print(','.join(json.load(open(sys.argv[1]))['languages']))" "$RUN/eval_every_3/train/cpe_config.json")
 cmp() { "$PY" "$V2/compare_checkpoints.py" "$1" "$2" "$3" > /dev/null; }
 K=train/checkpoint_000006.pt
 cmp "$RUN/eval_every_3/$K" "$RUN/eval_every_3_rerun/$K" "$RUN/noise_train.json"
@@ -21,12 +24,13 @@ cmp "$RUN/eval_every_3/$K" "$RUN/eval_every_2/$K" "$RUN/evalfreq_3_vs_2.json"
 cmp "$RUN/eval_every_3/$K" "$RUN/eval_every_6/$K" "$RUN/evalfreq_3_vs_6.json"
 acq() { # OUT extra...
   local out=$1; shift
+  [[ -s "$out/results.json" && "$*" != *--resume* ]] && return 0
   "$PY" "$V2/upbn/acquire.py" --parent "$RUN/eval_every_3/$K" --model-dir "$STAGE/regression/upb_native/english24l" \
     --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts \
     --donor-manifest "$STAGE/run/kab1b/kab_train.jsonl" --donor-dev-manifest "$STAGE/run/kab1b/kab_eval.jsonl" --donor-language kab \
     --replay-manifest "$STAGE/data/mls23clean/train.jsonl" --replay-dev-manifest "$STAGE/data/mls23clean/dev.jsonl" \
     --scope selective --steps 4 --save-every 2,4 --eval-every 2 --max-donor-rows 300 --max-replay-rows 64 \
-    --twin-weight 1.0 --dh-weight 1.0 --warmup 2 --out "$out" "$@"
+    --twin-weight 1.0 --dh-weight 1.0 --warmup 2 --replay-languages "$LANGS" --out "$out" "$@"
 }
 acq "$RUN/acq_straight/train"
 acq "$RUN/acq_rerun/train"

@@ -8,7 +8,8 @@ NAME="ACQ-SMOKE-$(basename "$RUN")"
 mkdir -p "$RUN"
 python3 "$R9/acq/acq_panels.py" "$R9/panels/acq" | tee "$RUN/panels.json"
 bash "$R9/acq/run_acq_train.sh" "$NAME" "$PARENT" --scope selective --steps 4 --save-every 2,4 --eval-every 2 \
-  --max-donor-rows 400 --max-replay-rows 64 --twin-weight 1.0 --dh-weight 1.0 --warmup 2
+  --max-donor-rows 400 --max-replay-rows 64 --twin-weight 1.0 --dh-weight 1.0 --warmup 2 \
+  --replay-languages "$(python3 -c "import json,sys; print(','.join(json.load(open(sys.argv[1]))['languages']))" "$(dirname "$PARENT")/cpe_config.json")"
 python3 - "$R9/runs/$NAME/train" <<'PY'
 import json, sys
 for l in open(sys.argv[1] + "/train_telemetry.jsonl"):
