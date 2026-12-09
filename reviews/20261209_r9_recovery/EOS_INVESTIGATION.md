@@ -129,3 +129,29 @@ Test queued (second worker, after the factorial): `R9b-W2T-FLAT-TRAIN` = W2-FLAT
 `R9b-EOSSEED-W2T` on the same eight streams. Prediction if the hypothesis holds: Yoruba caps fall towards the
 English rate AND stop frames spread out instead of clustering on stream-specific frames. If caps stay, the
 cause is not the target tails and the factorial's upstream readings (attention progress, latent drift) lead.
+
+## 6. Does the trim cut speech? (CPU check on 480 real pool targets, before W2T started; ≈22:20 UTC)
+
+Trainer rule (last 20 ms frame above 5 % of the peak frame RMS, plus a trail margin) against two end estimates:
+the last phone of an independent recogniser (ZIPA; CTC times are approximate) and `stit.speech_bounds/0`.
+
+| language | n | median tail removed s | cut before last-phone end | cut before speech-bounds end |
+|---|---|---|---|---|
+| yo | 120 | 0.90 | 0 | 12 |
+| en | 60 | 0.41 | 0 | 5 |
+| hi | 60 | 0.40 | 0 | 3 |
+| cs | 60 | 0.51 | 0 | 12 |
+| it | 60 | 0.33 | 2 | 7 |
+| sw | 60 | 0.43 | 2 | 2 |
+| xh | 60 | 0.28 | 2 | 1 |
+
+With a 0.2 s trail: by the recogniser, 6 of 480 rows are cut before their last phone ends, all of them quiet
+final vowels (worst: 0.2 s of a final vowel lost); final fricatives 0 of 30, stops 0 of 21, nasals 0 of 34.
+The energy estimate ends later than the cut in 42 rows (9 %): low-level decay that the 5 % rule does not count.
+Limits: few consonant-final rows (the pool languages mostly end in vowels), and a recogniser that misses a weak
+final consonant would not report its loss; the energy column is the conservative one.
+
+Decision before the run started: trail margin 0.4 s instead of 0.2 s (queue entry edited with the reason kept).
+It covers the observed vowel losses except about 0.05 s in the two worst rows and still removes most of the
+Yoruba excess (median tail 1.16 s -> 0.4 s, and above all a FIXED tail instead of an unpredictable one). W2T
+readouts must include final-segment checks on generated audio (tail_missing, last-phone recall), not only caps.
