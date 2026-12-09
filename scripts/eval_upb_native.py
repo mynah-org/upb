@@ -83,6 +83,14 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--expect-arm", default="")
     ap.add_argument("--expect-step", type=int, default=-1)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--resume", action="store_true",
+                    help="reuse the generations journalled by an interrupted run of the same evaluation (same "
+                         "evaluator, checkpoint, manifest and decoding options); every generation is seeded on its "
+                         "own, so a reused one equals a regenerated one")
+    ap.add_argument("--yield-heartbeat", type=Path, action="append", default=[],
+                    help="queue-worker heartbeat file(s) of lanes this evaluation gives way to")
+    ap.add_argument("--yield-pattern", default="", help="regex on the heartbeat entry id that pauses this run")
+    ap.add_argument("--yield-max-s", type=float, default=10800.0, help="total pause budget; then run regardless")
     return ap.parse_args()
 
 
@@ -213,6 +221,57 @@ def state_digest(state: dict) -> str:
     return h.hexdigest()
 
 
+def journal_fingerprint(args, evaluator_sha: str, manifest_sha: str) -> dict:
+    """What must be equal for a journalled generation to be reusable (the per-record key adds condition, row, seed)."""
+    st = Path(args.checkpoint).stat()
+    return {"schema": SCHEMA, "evaluator_sha256": evaluator_sha, "manifest_sha256": manifest_sha,
+            "checkpoint": str(Path(args.checkpoint).resolve()), "checkpoint_bytes": st.st_size,
+            "checkpoint_mtime_ns": st.st_mtime_ns, "weights": args.weights, "temp": args.temp,
+            "eos_threshold": args.eos_threshold, "eos_countdown": args.eos_countdown,
+            "max_frames": args.max_frames, "voice_sec": args.voice_sec, "unknown_language": args.unknown_language}
+
+
+def load_journal(path: Path, fingerprint: dict, out: Path):
+    """-> ({(condition, filename, seed): entry}, sessions). Fail closed: a journal written under another
+    fingerprint is refused; an entry whose audio is missing or altered, or a torn last line, is dropped."""
+    if not path.exists():
+        return {}, 0
+    done, sessions, head = {}, 0, None
+    for i, line in enumerate(path.read_text(encoding="utf-8").splitlines()):
+        try:
+            e = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if i == 0:
+            head = e.get("fingerprint")
+            if head != fingerprint:
+                diff = sorted(k for k in set(head or {}) | set(fingerprint) if (head or {}).get(k) != fingerprint.get(k))
+                raise SystemExit(f"the partial run in {path} was made under different settings ({diff}): not resumable")
+        elif "session" in e:
+            sessions += 1
+        elif "record" in e:
+            wav = out / e["record"]["wav_file"]
+            if wav.exists() and sha256_file(wav) == e.get("wav_sha256"):
+                done[(e["record"]["condition"], e["record"]["filename"], int(e["record"]["seed"]))] = e
+    if head is None:
+        raise SystemExit(f"{path} has no fingerprint line: not resumable")
+    return done, sessions
+
+
+def lane_busy(heartbeats, pattern: str) -> bool:
+    """True while a listed queue-worker heartbeat is fresh, RUNNING and on an entry matching `pattern`."""
+    import re
+    for hb in heartbeats:
+        try:
+            j = json.loads(Path(hb).read_text())
+            fresh = time.time() - Path(hb).stat().st_mtime < 600
+        except (OSError, json.JSONDecodeError):
+            continue
+        if fresh and j.get("state") == "RUNNING" and re.search(pattern, str(j.get("entry", ""))):
+            return True
+    return False
+
+
 def generate(flow_lm, cpe, ipa, voice_latents, *, language, mimi, cfg, temp, eos_threshold, eos_countdown,
              max_frames, seed, n_steps=1):
     """Same prefix layout, guidance, noise draw and EOS rule as the serving bridge, plus the EOS logit trace."""
@@ -297,6 +356,9 @@ def main() -> int:
         raise SystemExit(f"refusing to overwrite an existing result: {args.out / 'results.json'}")
     (args.out / "wav").mkdir(exist_ok=True)
     contract: dict = {"schema": SCHEMA, "checks": {}}
+    journal_path = args.out / "records.partial.jsonl"
+    if journal_path.exists() and not args.resume:
+        raise SystemExit(f"a partial run exists ({journal_path}); pass --resume to continue it or use a new --out")
 
     def fail(msg: str) -> None:
         contract["violation"] = msg
@@ -452,9 +514,39 @@ def main() -> int:
     records, traces = [], []
     started = time.time()
 
+    # journal of finished generations: lets a killed run continue without regenerating (see --resume)
+    fingerprint = journal_fingerprint(args, sha256_file(Path(__file__)), sha256_file(args.manifest))
+    done, sessions = load_journal(journal_path, fingerprint, args.out) if args.resume else ({}, 0)
+    if not journal_path.exists():
+        journal_path.write_text(json.dumps({"fingerprint": fingerprint}) + "\n")
+    with journal_path.open("a") as jf:
+        jf.write(json.dumps({"session": sessions + 1, "at": time.time(), "reusable": len(done)}) + "\n")
+    reused = 0
+    paused = {"s": 0.0}
+
+    def give_way():
+        """Pause between rows while a lane with priority runs a matching entry (bounded; never changes outputs)."""
+        while args.yield_pattern and paused["s"] < args.yield_max_s and lane_busy(args.yield_heartbeat,
+                                                                                    args.yield_pattern):
+            time.sleep(30)
+            paused["s"] += 30
+
+    def reuse(cond, row, seed):
+        nonlocal reused
+        hit = done.get((cond, row["filename"], int(seed)))
+        if hit is None:
+            return False
+        records.append(hit["record"])
+        if hit.get("trace") is not None:
+            traces.append(hit["trace"])
+        reused += 1
+        return True
+
     def emit(cond, row, seed, out, extra):
         rel = f"wav/{cond}__{row['filename']}__s{seed}.wav"
-        sf.write(args.out / rel, np.asarray(out["waveform"], dtype="float32"), tts.sr)
+        tmp = args.out / (rel + ".tmp.wav")
+        sf.write(tmp, np.asarray(out["waveform"], dtype="float32"), tts.sr)
+        os.replace(tmp, args.out / rel)
         dur = float(len(out["waveform"]) / tts.sr)
         ref = row.get("duration")
         records.append({"condition": cond, "filename": row["filename"], "language": row["language"],
@@ -462,19 +554,28 @@ def main() -> int:
                         "frames": out["frames"], "duration_s": dur,
                         "duration_ratio": (dur / float(ref)) if ref else None,
                         "hit_max_frames": bool(out["hit_max_frames"]), "prompt_policy": row["prompt_policy"], **extra})
+        trace = None
         if "eos_trace" in out:
-            traces.append({"condition": cond, "filename": row["filename"], "seed": int(seed),
-                           "eos": out["eos_trace"]})
+            trace = {"condition": cond, "filename": row["filename"], "seed": int(seed), "eos": out["eos_trace"]}
+            traces.append(trace)
+        with journal_path.open("a") as jf:
+            jf.write(json.dumps({"record": records[-1], "trace": trace,
+                                 "wav_sha256": sha256_file(args.out / rel)}, ensure_ascii=False) + "\n")
+            jf.flush()
+            os.fsync(jf.fileno())
 
     # optional control: the unmodified parent reading orthographic text (must run before the overlay)
     if args.base_text_control:
         for row in rows:
             if not row.get("text"):
                 continue
+            give_way()
             v_lat = tts.voice_latents(row["prompt_audio"])
             for c in cfgs:
                 tts.cfg = c
                 for seed in seeds:
+                    if reuse(f"parent_text_cfg{c:g}", row, seed):
+                        continue
                     w = tts.generate([(row["text"], v_lat)], seed=int(seed))[0]
                     frames = int(round(len(w) / tts.samples_per_frame))
                     emit(f"parent_text_cfg{c:g}", row, seed,
@@ -512,6 +613,7 @@ def main() -> int:
 
     null_fallback = 0
     for row in rows:
+        give_way()
         v_lat = tts.voice_latents(row["prompt_audio"])
         pack = cpe.featurize_texts([row["ipa"]], languages=[None])
         n_seg = int(pack["lengths"][0])
@@ -527,6 +629,8 @@ def main() -> int:
                     null_fallback += 1
             for c in cfgs:
                 for seed in seeds:
+                    if reuse(f"upb_{mode}_cfg{c:g}", row, seed):
+                        continue
                     out = generate(tts.flow, cpe, row["ipa"], v_lat, language=lang, mimi=tts.mimi, cfg=c,
                                    temp=args.temp, eos_threshold=args.eos_threshold,
                                    eos_countdown=args.eos_countdown, max_frames=args.max_frames, seed=seed)
@@ -543,6 +647,8 @@ def main() -> int:
         "effective_config": {"cfg": cfgs, "seeds": seeds, "lang_modes": lang_modes, "temp": args.temp,
                              "eos_threshold": args.eos_threshold, "eos_countdown": args.eos_countdown,
                              "max_frames": args.max_frames, "voice_sec": args.voice_sec, "n_steps": 1},
+        "resume": {"sessions": sessions + 1, "reused": reused, "generated": len(records) - reused,
+                   "paused_s": paused["s"]},
         "summary": summarise(records), "elapsed_s": time.time() - started, "records": records,
     }
     (args.out / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

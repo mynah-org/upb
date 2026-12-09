@@ -62,3 +62,52 @@ def test_mates_come_from_the_whole_pool():
     pool = [row("a", "/d/a.wav", "x"), row("b", "/d/b.wav", "y")]
     kept, skipped = ev.assign_prompts(pool[:1], pool=pool)
     assert kept[0]["prompt_audio"] == "/d/b.wav" and skipped == {}
+
+
+# --- journalled resume and lane yield (2026-12-09: a readout was killed by its time limit while generating) ---
+
+def _journal(tmp_path, fp, entries):
+    import hashlib
+    import json
+    (tmp_path / "wav").mkdir(exist_ok=True)
+    lines = [json.dumps({"fingerprint": fp}), json.dumps({"session": 1})]
+    for cond, name, seed, payload in entries:
+        rel = f"wav/{cond}__{name}__s{seed}.wav"
+        (tmp_path / rel).write_bytes(payload)
+        lines.append(json.dumps({"record": {"condition": cond, "filename": name, "seed": seed, "wav_file": rel},
+                                 "trace": None, "wav_sha256": hashlib.sha256(payload).hexdigest()}))
+    j = tmp_path / "records.partial.jsonl"
+    j.write_text("\n".join(lines) + "\n")
+    return j
+
+
+def test_journal_reuses_only_verified_audio(tmp_path):
+    fp = {"a": 1}
+    j = _journal(tmp_path, fp, [("upb_true_cfg2", "x.wav", 11, b"one"), ("upb_true_cfg2", "y.wav", 11, b"two")])
+    (tmp_path / "wav/upb_true_cfg2__y.wav__s11.wav").write_bytes(b"altered")
+    with j.open("a") as f:
+        f.write('{"record": {"condition": "upb_true_cfg2", "filena')          # torn last line of a killed run
+    done, sessions = ev.load_journal(j, fp, tmp_path)
+    assert sorted(done) == [("upb_true_cfg2", "x.wav", 11)] and sessions == 1
+
+
+def test_journal_of_other_settings_is_refused(tmp_path):
+    import pytest
+    j = _journal(tmp_path, {"temp": 0.3}, [("upb_true_cfg2", "x.wav", 11, b"one")])
+    with pytest.raises(SystemExit, match="different settings"):
+        ev.load_journal(j, {"temp": 0.7}, tmp_path)
+
+
+def test_lane_busy_needs_fresh_running_matching_entry(tmp_path):
+    import json
+    import os
+    hb = tmp_path / "heartbeat.json"
+    hb.write_text(json.dumps({"state": "RUNNING", "entry": "R9b-W2-FLAT-EVAL-FINAL-RAW"}))
+    assert ev.lane_busy([hb], r"-EVAL-|SELECT")
+    assert not ev.lane_busy([hb], r"SELECT")
+    hb.write_text(json.dumps({"state": "IDLE", "entry": "R9b-W2-FLAT-EVAL-FINAL-RAW"}))
+    assert not ev.lane_busy([hb], r"-EVAL-")
+    hb.write_text(json.dumps({"state": "RUNNING", "entry": "R9b-W2-FLAT-EVAL-FINAL-RAW"}))
+    os.utime(hb, (0, 0))                                                         # a dead worker must not block
+    assert not ev.lane_busy([hb], r"-EVAL-")
+    assert not ev.lane_busy([tmp_path / "missing.json"], r".")
