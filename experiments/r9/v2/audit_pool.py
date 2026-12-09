@@ -10,6 +10,9 @@ Hard checks
                                               last `words_target` words of the source label
   heldout_separation                          no source / target / prompt recording or content of dev / test
                                               appears in train; no reader speaker of dev / test appears in train
+  heldout_sentence_separation                 no training row is cut from a sentence that dev / test also contain
+                                              (same language, same full label), even with another recording:
+                                              read-speech corpora repeat sentences across speakers
   text_nonempty, language_known
 Reported (not gating): rows, hours, speakers, duration quantiles and distinct texts per language, duplicate texts.
 
@@ -36,7 +39,11 @@ def audit(train_rows: list[dict], heldout_rows: list[dict], sha_of=None, info_of
     held_paths = {p for r in heldout_rows for p in (r["audio"], r.get("prompt_audio"), src(r)) if p}
     held_sha = {sha_of(r["audio"]) for r in heldout_rows} - {None} if sha_of else set()
     held_spk = {(r["language"], str(r["speaker"])) for r in heldout_rows if "-utt-" not in str(r["speaker"])}
+    full = lambda r: str((r.get("split") or {}).get("ipa_full") or r["ipa"]).strip()  # noqa: E731
+    held_sent = {(r["language"], full(r)) for r in heldout_rows}
     for r in train_rows:
+        if (r["language"], full(r)) in held_sent:
+            note("heldout_sentence_separation", r)
         if not str(r.get("ipa", "")).strip():
             note("text_nonempty", r)
         if not r.get("language"):

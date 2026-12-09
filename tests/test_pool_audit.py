@@ -52,3 +52,11 @@ def test_text_must_be_the_tail_of_the_source_label_and_durations_must_match():
 def test_prompt_equal_to_target_is_rejected():
     r = row(1); r["prompt_audio"] = r["audio"]
     assert "prompt_target_distinct" in ap.audit([r], [], CONTENT, lambda p: 2.0)["failures"]
+
+
+def test_same_sentence_read_by_another_speaker_in_test_is_rejected():
+    # 2026-12-09: 20 / 30 English test sentences of the panel were also training sentences of the first pool
+    # (other recordings, other speakers): path, content and speaker checks all passed.
+    held = [row(77, audio="/base/t/77.wav", ipa="x y z")]
+    rep = ap.audit([row(1, ipa="x y z"), row(2)], held, CONTENT, lambda p: 2.0)
+    assert rep["status"] == "REJECTED" and rep["failures"]["heldout_sentence_separation"]["rows"] == 1
