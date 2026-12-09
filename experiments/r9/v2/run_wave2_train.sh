@@ -7,6 +7,10 @@ R9=/home/gabriele/fable-upb-staging/regression/upb_native_r9
 SEL=$R9/runs/W1_SELECTION.json
 test -s "$SEL"
 read -r BATCH RECIPE < <(python3 -c "import json,sys; s=json.load(open(sys.argv[1])); print(s['batch_size'], s['recipe_args'])" "$SEL")
+# Time budget (measured 2026-12-09 with three lanes sharing a GPU: about 1 h per 32K row exposures): the held-out
+# families (any `--holdout-segments` arm) run at HALF the requested exposure so that parents, both holdout
+# families and donor admission fit the authorised window. All arms of one family keep the same exposure.
+case " $* " in *" --holdout-segments "*) EXPOSURE=$((EXPOSURE / 2)); echo "holdout family: exposure $EXPOSURE rows";; esac
 STEPS=$((EXPOSURE / BATCH))
 # Full resumable states (measured 5.0 GB each: backbone, encoder, EMA, optimiser, RNGs incl. the flow generator,
 # sampler, configuration) at init, 250, 500, 1K, 2K, 4K, 6K, 8K, the half step and the final step.
