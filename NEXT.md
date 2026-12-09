@@ -3795,3 +3795,46 @@ CV rows have no speaker identity, so speaker disjointness is by recording for th
   (.278 raw, .269 EMA) and overfits by 2K (.345): the higher backbone rate is not supported on 2,528 rows.
 - **Time.** With three lanes per GPU a 32K-exposure run takes about 1 h. Holdout families (`W2H-*`, `W2N-*`) run
   at half exposure (32K); parents stay at 64K.
+
+### R9 update 2026-12-09 ≈15:00 UTC (recovered proposals folded into the queues; owner request)
+
+Reassessed against the UPB-native parents, trainer revision 2, the admitted pool and the fail-closed evaluator.
+Nothing here interrupts wave 2 or the Kabyle chain: everything is appended behind them or runs on CPU.
+
+Queued (each with its control and a continuation rule):
+
+| topic | what runs | control | continue if |
+|---|---|---|---|
+| Voice-prompt independence | `ACQ-*-A5`: A2K with voice dropout 0.5 (earlier VI-B "VD" +.071 was under contaminated prompts, LoRA, no trained unconditional-voice branch) | A2K (dropout 0.2); A3 is the competing mechanism | host-voice d improves over A2K with donor own-voice rate, twin false alarms, preservation and speaker similarity inside the harm margins. If A3 and A5 both fail: activation patching on the adapted parent to re-localise the voice gate (old result: layers 6 - 11, previous backbone) |
+| Gradient conflict / selective optimisation | `ACQ-*-GC` (`upbn/grad_conflict.py`): donor vs replay gradients per layer on each machine's own parent, same-task cosine as noise reference | same-task cosines; a-priori scope 0-3, 8-15 | SCOPE_DIFFERS (>= 3 layers) → `ACQ-*-A6` runs automatically (A2K recipe, data scope). CONFLICT (>= 3 layers, beyond 2x noise) → projection arm justified (not built; the 2026-12-05 smoke found cosines <= .03, i.e. projection idle) |
+| Phonetic analogies | `R9b-ANALOGY-ALL` (`upbn/analogy.py`, CPU, tail of the train lanes): offset parallelism and analogy retrieval in the encoder output, every wave-2 run, held-out arms flagged | untrained initial state, shuffled arm, random-quadruple null | hybrid PRESENT on quadruples with the held-out phone while shuffled is not, AND free-running recall of that phone fails → causal graft test (replace the encoder vector by the analogy prediction) to separate interface from backbone |
+| Complementary donors | `experiments/r9/donor_cover_native.py` (pure Python on the 2026-12-04 atlas, baseline = the 7 pool languages) | conventional-popularity order of the atlas | after Kabyle: Arabic 9.5 (second language for every pharyngeal / emphatic contrast: the multi-donor same-feature test), Tamil 6.0 (second language for the Hindi retroflexes + ɻ), Russian 3.5, Amharic 2.5 |
+
+First readings (operational, not conclusions):
+- Analogy on the wave-1 winner (flat_v2, 4K): offset cosine .86, top-1 .87 against a null of .00 / .03. The
+  UNTRAINED encoder already has .76 / .89: the geometry is inherited from the feature input, training only
+  tightens it. Analogy scores alone are therefore no evidence of learned composition; only the shuffled arm, the
+  held-out phones and the free-running readouts can carry that claim.
+
+Reassessed and NOT queued now (reason, and what would reopen it):
+- **Training-only SSL supervision / sub-frame grounding (REPA).** Never tested; the earlier SPARC negative
+  rejects that teacher (25 Hz), not the idea. Strongest untested training hypothesis, but it needs frame-exact
+  alignment between cached latents and 50 Hz teacher features. Staged: (1) feature extraction + lag-sweep
+  alignment gate (linear map latent -> teacher feature must peak at lag 0); (2) only then the matched screen
+  LSD vs LSD+REPA vs time-shuffled REPA at equal exposure on the wave-2 recipe. Step 1 is next in line.
+- **Multi-donor same-feature acquisition (Kabyle + Arabic).** The decisive test of "variety with redundancy";
+  the earlier negatives (U7G, A10) were LoRA mixtures on the previous backbone with host probes near floor.
+  Blocked by: `acquire.py` admits one donor language; Arabic rows need the v2 relabel and an admitted manifest.
+  Reopen after the single-donor Kabyle screen shows acquisition on the new parent.
+- **Tamil donor.** Data and probes exist (`run/ta2`, `regression/ta_acq`); blocked by a donor-generic
+  evaluation runner (the readout is Kabyle-specific). Second in the complementary order.
+- **Offline / selected-rollout distillation, multi-teacher acquisition, acoustic grafting.** Earlier negative
+  (G2) was under prompt leak and recipe drift. Now meaningful only as voice-diversified distillation: keep
+  generated donor phones in HOST voices that the probes accept, train on them. Reopen if the acquisition
+  readouts show a host-voice realisation rate between .10 and .60 (enough positives to select, not yet solved);
+  below .10 there is nothing to select, above .60 it is not needed.
+- **Episodic leave-one-combination-out meta-training.** Reopen only if `W2H` / `W2N` / `W3A` show hybrid not
+  better than shuffled on the held-out phone: with a working compositional signal the cheaper lever is exposure
+  balance, without one the meta-objective is the test of whether pressure creates it.
+- **Latent splice / codec ceiling.** Reopen if a sub-frame contrast fails free-running while its probe passes
+  on codec-reconstructed real speech.
