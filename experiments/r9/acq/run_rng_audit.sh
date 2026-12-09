@@ -29,14 +29,13 @@ acq() { # OUT extra...
     --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts \
     --donor-manifest "$STAGE/run/kab1b/kab_train.jsonl" --donor-dev-manifest "$STAGE/run/kab1b/kab_eval.jsonl" --donor-language kab \
     --replay-manifest "$STAGE/data/mls23clean/train.jsonl" --replay-dev-manifest "$STAGE/data/mls23clean/dev.jsonl" \
-    --scope selective --steps 4 --save-every 2,4 --eval-every 2 --max-donor-rows 300 --max-replay-rows 64 \
+    --scope selective --steps 4 --save-every 4 --no-initial-save --eval-every 2 --max-donor-rows 300 --max-replay-rows 64 \
     --twin-weight 1.0 --dh-weight 1.0 --warmup 2 --replay-languages "$LANGS" --out "$out" "$@"
 }
 acq "$RUN/acq_straight/train"
 acq "$RUN/acq_rerun/train"
 acq "$RUN/acq_first/train" --stop-at 2
-mkdir -p "$RUN/acq_resumed"; cp "$RUN/acq_first/train/checkpoint_000002.pt" "$RUN/acq_resumed/parent_000002.pt"
-acq "$RUN/acq_resumed/train" --resume "$RUN/acq_resumed/parent_000002.pt"
+acq "$RUN/acq_resumed/train" --resume "$RUN/acq_first/train/checkpoint_000002.pt"   # read in place: no 5 GB copy
 A=train/checkpoint_000004.pt
 cmp "$RUN/acq_straight/$A" "$RUN/acq_rerun/$A" "$RUN/noise_acq.json"
 cmp "$RUN/acq_straight/$A" "$RUN/acq_resumed/$A" "$RUN/resume_acq.json"

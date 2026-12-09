@@ -95,6 +95,7 @@ def parse() -> argparse.Namespace:
     p.add_argument("--device", default="cuda")
     p.add_argument("--resume", type=Path, default=None)
     p.add_argument("--stop-at", type=int, default=0, help="stop early at this step (schedule still spans --steps)")
+    p.add_argument("--no-initial-save", action="store_true", help="skip the step-0 state (operational audits; saves 5 GB)")
     p.add_argument("--recipe", default="acq")
     return p.parse_args()
 
@@ -205,7 +206,7 @@ def main() -> int:
     if os.path.realpath(a.out).startswith(os.path.realpath(a.parent.parent)):
         raise SystemExit("the output directory must not be inside the parent's run directory")
     last_step = min(a.steps, a.stop_at) if a.stop_at else a.steps
-    save_steps = {int(x) for x in a.save_every.split(",") if x.strip()} | {0, last_step}
+    save_steps = {int(x) for x in a.save_every.split(",") if x.strip()} | {last_step}
     random.seed(a.seed); torch.manual_seed(a.seed)
     if device.type == "cuda":
         torch.cuda.manual_seed_all(a.seed)
@@ -400,7 +401,8 @@ def main() -> int:
 
     history = []
     if step == 0:
-        save(0)
+        if not a.no_initial_save:
+            save(0)
         history.append(evaluate(0))
         torch.manual_seed(a.seed + 1)
         if device.type == "cuda":
