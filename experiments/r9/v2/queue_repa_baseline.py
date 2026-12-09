@@ -56,9 +56,9 @@ else:
         "id": f"R9b-W3R-{arm}-SECONDARY", "status": "PENDING",
         "command": f"bash {V2}/run_secondary.sh {RUNS}/W3R-SECONDARY-{arm} {arm}",
         "depends": deps, "allow_dependency_status": ["PASS"],
-        "pass_statuses": ["COMPLETE"], "fail_statuses": ["NO_INPUT"], "timeout_s": 3600,
+        "pass_statuses": ["COMPLETE"], "fail_statuses": ["NO_INPUT"], "timeout_s": 10800,
         "result_file": f"{RUNS}/W3R-SECONDARY-{arm}/results.json",
-        "preflight": f"set -e; test ! -e {RUNS}/W3R-SECONDARY-{arm}/results.json; test -s {R9}/summaries/real_rows_panel_dev.jsonl",
+        "preflight": f"set -e; test ! -e {RUNS}/W3R-SECONDARY-{arm}/results.json; test -s {R9}/summaries/raw_real_panel_dev.jsonl",
         "hypothesis": doc, "package": "secondary_outcomes.py + stit.phonetics (pinned copy, commit recorded)",
         "scientific_gate": "Exploratory. Cells the recogniser did not keep on real speech are NOT_MEASURED."})
 print(json.dumps(out))

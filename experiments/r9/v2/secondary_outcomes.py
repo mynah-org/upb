@@ -20,6 +20,8 @@ follow-up hypothesis, not a result.
 usage: secondary_outcomes.py OUT.json --stit STIT_SRC --real real_rows.jsonl --train train.jsonl
            [--flags heldout_sentence_flags.json] [--condition upb_true_cfg2 ...] LABEL=EVAL_DIR [LABEL=EVAL_DIR ...]
        pairs: every later label against every earlier one (list the baseline first).
+       LABEL=EVAL_DIR@RAW.jsonl uses the recogniser's own tokens (raw_recognise.py --eval-dir) instead of the
+       scorer's re-segmented lists; required for the feature contrasts (affricate, length) to be measurable.
 """
 import json
 import random
@@ -60,6 +62,8 @@ def main():
     from stit.recurrence import mcnemar_exact
 
     real_rows = [json.loads(x) for x in Path(real).read_text(encoding="utf-8").splitlines()]
+    for r in real_rows:                      # raw_recognise.py rows carry the IPA string; STIT segments it itself
+        r["ref"] = r.get("ipa", r.get("ref"))
     calibration = P.calibrate(real_rows)
     usable = sorted(k for k, v in calibration["cells"].items() if v["status"] == "USABLE")
     flags = {}
@@ -73,7 +77,13 @@ def main():
 
     data, valid = {}, None
     for label, d in runs:
+        d, _, raw_path = d.partition("@")
         d = Path(d)
+        raw = {}
+        if raw_path:
+            for line in Path(raw_path).read_text(encoding="utf-8").splitlines():
+                r = json.loads(line)
+                raw[r["key"]] = r
         rec = json.loads((d / "recognition.json").read_text())
         gen = json.loads((d / "gen" / "results.json").read_text())
         ratio = {(r["condition"], r["filename"], r["seed"]): r.get("duration_ratio")
@@ -89,11 +99,15 @@ def main():
         items = {}
         for it in rec["items"]:
             key = (it["condition"], it["filename"], it["seed"])
-            ref = P.segment(it["ref"])
-            pairs = P.align(ref, P.segment(it["hyp"]))
-            items[key] = {"lang": it["language"], "ref": ref, "hyp": it["hyp"], "pairs": pairs, "ratio": ratio.get(key),
+            if raw_path:                     # recogniser vocabulary tokens + IPA string: STIT's own segmentation
+                r = raw["|".join(map(str, key))]
+                ref, hyp = P.segment(r["ipa"]), r["hyp"]
+            else:                            # the scorer's lists (affricates and length marks already split)
+                ref, hyp = P.segment(it["ref"]), it["hyp"]
+            pairs = P.align(ref, P.segment(hyp))
+            items[key] = {"lang": it["language"], "ref": ref, "hyp": hyp, "pairs": pairs, "ratio": ratio.get(key),
                           "eos": eos.get(key), "cap": bool(it.get("hit_max_frames")), "frames": it.get("frames")}
-        data[label] = {"items": items, "summary": gen.get("summary", {}), "dir": str(d),
+        data[label] = {"items": items, "summary": gen.get("summary", {}), "dir": str(d), "raw_tokens": raw_path or None,
                        "checkpoint_step": gen.get("checkpoint_step")}
 
     def describe(items):
@@ -134,7 +148,7 @@ def main():
         return (er["sub"] + er["del"] + er["ins"]) / max(er["n"], 1)
 
     out = {"schema": "upb-secondary-outcomes/1", "status": "COMPLETE", "valid_languages": valid, "conditions": conditions,
-           "runs": {k: {"dir": v["dir"], "checkpoint_step": v["checkpoint_step"]} for k, v in data.items()},
+           "runs": {k: {"dir": v["dir"], "raw_tokens": v["raw_tokens"], "checkpoint_step": v["checkpoint_step"]} for k, v in data.items()},
            "calibration": {"real_rows": len(real_rows), "usable_cells": usable,
                            "cells": {k: v for k, v in calibration["cells"].items() if v["lang"] in (valid or [])}},
            "note": "secondary / exploratory; the primary criterion of each comparison is fixed elsewhere",

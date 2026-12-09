@@ -3884,3 +3884,11 @@ Reassessed and NOT queued now (reason, and what would reopen it):
     per-phone recall. A calibrated contrast readout needs the acoustic cues of `STIT_CAPABILITY_MATRIX.md`
     (Czech ř, stop voicing, vowel quantity) validated on this panel's real recordings first
     (`stit contrast-validate`); open, CPU, to be done before the screen is read.
+  - Correction to the line above (same hour): the zero usable cells were partly an adapter defect, not only a
+    recogniser limit. The scorer re-segments the decoded string (affricates become two phones, the length mark
+    its own token), so STIT's feature predicates could not fire on its lists; the capability matrix records cs
+    length and cs / en / it affricates as passing on real speech. `raw_recognise.py` keeps the recogniser's own
+    vocabulary tokens and the IPA string, `secondary_outcomes.py` takes them as `LABEL=DIR@RAW.jsonl`, and the
+    calibration set becomes `summaries/raw_real_panel_dev.jsonl`. The first calibration file
+    (`real_rows_panel_dev.jsonl`) and the first self-test stay on disk, superseded. Cells are re-read after the
+    rerun; thresholds unchanged.
