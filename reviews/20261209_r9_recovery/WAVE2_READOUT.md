@@ -48,3 +48,27 @@ own real-speech floor (en, it, sw, xh); absolute values are not comparable with 
 6. Against the wave-1 baseline on the same instrument (W1-DROP 4K, EMA, cfg 2: .235 on 188 generations, a
    subset of these rows): the admitted-pool parents are not better (.246 - .250). Different row counts, so this
    is a plausibility check only; Xhosa is the language that moves (.27 -> .34 - .35).
+
+## Independent content readout, W2-FLAT final EMA (OmniASR CTC 1B on CPU; UNCALIBRATED; 2026-12-09 ≈23:00 UTC)
+
+`summaries/independent/content_W2-FLAT_eval_final_ema` (second worker). Character error rate of the generated
+audio against the orthographic text (English) or against the same recogniser's transcript of the real recording
+(other languages: agreement with real speech through one recogniser, not correctness). Real English recordings
+score CER .022 against their text.
+
+| language | reference | cfg 1 CER | cfg 2 CER |
+|---|---|---|---|
+| en | text | .087 | .040 |
+| cs | ASR of real | .088 | .055 |
+| sw | ASR of real | .136 | .086 |
+| rw | ASR of real | .317 | .172 |
+| yo | ASR of real | .263 | .238 |
+| hi | ASR of real | .232 | .272 |
+| xh | ASR of real | .500 | .299 |
+| it | none | not scored | not scored |
+
+Readings: a third instrument, unrelated to the phone recognisers, agrees that cfg 2 is better than cfg 1 for
+this parent in six of seven scored languages (Hindi is the exception); English at cfg 2 is close to real speech.
+Italian was not scored: the real-recording transcripts are missing for the 28 Italian rows (a gap of this
+readout, to fix before it is used for Italian). No threshold is attached to these numbers; they are for paired
+differences between systems on identical items.
