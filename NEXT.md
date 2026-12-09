@@ -3849,3 +3849,28 @@ Reassessed and NOT queued now (reason, and what would reopen it):
 - **SSL alignment trainer** (`upbn/train_repa.py`, wraps the locked trainer without editing it): operational
   smoke `R9-REPA-SMOKE` queued (alignment gate, aligned vs time-shuffled loss, evaluator compatibility). The
   matched screen is queued only if it passes.
+- **SSL alignment screen, state 2026-12-09 ≈16:45 UTC.** Smoke `R9-REPA-SMOKE` SMOKE_OK: alignment R² by lag
+  -2 .21, -1 .30, 0 .33, +1 .21, +2 .13 (peak at lag 0); aligned loss .992 → .955, time-shuffled .995 → .993;
+  evaluator checks PASS. Screen queued at the tail of the recovery lanes: `R9b-W3R-REPA-*` (worker A),
+  `R9b-W3R-SHUF-*` (worker B). Primary rule unchanged (`queue_repa.py`): REPA minus SHUF, EMA, cfg 2, ≥ .02 at
+  2K or 4K.
+  Owner refinement (same day), recorded before any result:
+  - Three arms, not two. REPA better than SHUF does not show a benefit over ordinary training, because shuffled
+    supervision may itself hurt. No-SSL arm = `W1-DROP` (same recipe, data, seed, steps, panel rows and seeds,
+    readouts at 2K / 4K raw / EMA already on disk) if the wrapped trainer at weight 0 reproduces it:
+    `R9b-W3R-ZEROCHECK` (250 steps, tensor comparison with W1-DROP's 250-step checkpoint). EQUIVALENT → W1-DROP
+    is the baseline and `R9b-W3R-ZERO-*` write SKIPPED; DIFFERENT → the wrapped weight-0 arm runs in full and
+    is the baseline, W1-DROP stays a matched-recipe reference. Reported next to the primary number: REPA minus
+    no-SSL and SHUF minus no-SSL on the same score. Known limit either way: one seed, so run-to-run noise at
+    this size is not measured; the continuation already asks for a second seed.
+  - Secondary outcomes (`experiments/r9/v2/secondary_outcomes.py`, jobs `R9b-W3R-{REPA,SHUF}-SECONDARY`, CPU;
+    exploratory, they generate follow-up hypotheses and never replace the primary rule): substitution /
+    deletion / insertion rates and deletion position (tail excess = early stopping), duration ratio, cap rate
+    and early EOS-logit pressure, unseen sentences, phone tokens in diphone contexts absent from the training
+    manifest, per-phone recall, and feature contrasts through `stit.phonetics.calibrate / compare` (pinned
+    copy): a (language, feature) cell is scored only if the recogniser kept it on real speech
+    (`summaries/real_rows_panel_dev.jsonl`, panel + dev recordings); every other cell is NOT_MEASURED. A
+    localized gain without a .02 aggregate gain is recorded as a hypothesis with its matched-token test and
+    the number of cells tested; it reopens the idea only through a pre-registered follow-up on that contrast.
+  - The same script answers the open deletion-vs-guidance question of the recovery series (reading 13 of
+    `RECOVERY_READOUT.md`) once pointed at those readouts.
