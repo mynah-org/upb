@@ -155,3 +155,18 @@ Decision before the run started: trail margin 0.4 s instead of 0.2 s (queue entr
 It covers the observed vowel losses except about 0.05 s in the two worst rows and still removes most of the
 Yoruba excess (median tail 1.16 s -> 0.4 s, and above all a FIXED tail instead of an unpredictable one). W2T
 readouts must include final-segment checks on generated audio (tail_missing, last-phone recall), not only caps.
+
+## 7. Interaction-residual diagnostic on the raw hybrid parent (`R9b-E2TEST-HYBRID-INTER07`, 22:08 UTC)
+
+Review hypothesis: the hybrid encoder's interaction residual is dropped in training without rescaling, so it is
+1 / 0.7 times its training mean in evaluation, and that shift causes the raw-weight caps. Test: derived
+checkpoint with the residual x 0.7, same rows, seeds 11 and 29, cfg 2, raw weights.
+
+| | en capped | yo capped |
+|---|---|---|
+| raw parent | 20/60 | 25/60 |
+| raw parent, residual x 0.7 | 19/60 | 26/60 |
+| EMA parent | 1/60 | 19/60 |
+
+REFUTED as the cause: no change. The raw-vs-EMA difference in English (20 -> 1) is real and still unexplained;
+the encoder's dropout convention stays as trained (changing it would only matter for a retrain).
