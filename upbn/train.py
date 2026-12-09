@@ -445,6 +445,7 @@ def main() -> int:
         if device.type == "cuda":
             torch.cuda.manual_seed_all(a.seed + 1)
 
+    first_step = step
     while step < last_step:
         step += 1
         groups["backbone"]["lr"] = a.lr_backbone * lr_factor(step, a.steps, a.warmup, a.lr_min_ratio, a.encoder_warmstart)
@@ -474,7 +475,7 @@ def main() -> int:
         opt.step()
         if ema is not None:
             ema.update(step)
-        if step % 50 == 0 or step == 1:
+        if step % 50 == 0 or step - first_step < 10:    # the first steps after a (re)start feed the resume check
             rec = {**agg, "step": step, "grad_norm_backbone": gn_b, "grad_norm_encoder": gn_e,
                    "lr_backbone": groups["backbone"]["lr"], "lr_encoder": groups["upb_encoder"]["lr"],
                    "completed_passes": passes, "exposure_rows": step * a.batch_size * a.accum,
