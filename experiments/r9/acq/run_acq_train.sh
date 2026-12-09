@@ -7,6 +7,10 @@ R9=$STAGE/regression/upb_native_r9
 RUN=$R9/runs/$NAME
 export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
 test -s "$PARENT"; test ! -e "$RUN/train/results.json"
+# Free-space reserve (owner 2026-12-09): a run starts only if its checkpoints fit and 100 GB stay free.
+need_gb() { local free; free=$(df --output=avail -BG "$R9" | tail -1 | tr -dc 0-9); if (( free < $1 + 100 )); then
+  echo "free-space reserve: ${free} GB free, run needs about $1 GB + 100 GB reserve" >&2; exit 5; fi; }
+need_gb 25   # four full states (init, 250, 500, 1K): up to 5 GB each in the joint scope
 # replay rows: the admitted sentence-disjoint pool, else the base corpus (never an unadmitted pool)
 REPLAY=$STAGE/data/mls23clean/train.jsonl
 if python3 -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))['status']=='ADMITTED' else 1)" "$STAGE/data/r9pool7s/POOL_ADMISSION.json" 2>/dev/null; then
@@ -27,4 +31,4 @@ exec /home/gabriele/mynah-s2s/.venv-v2/bin/python "$R9/v2/upbn/acquire.py" --par
   --model-dir "$STAGE/regression/upb_native/english24l" --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts \
   --donor-manifest "$STAGE/run/kab1b/kab_train.jsonl" --donor-dev-manifest "$STAGE/run/kab1b/kab_eval.jsonl" --donor-language kab \
   --replay-manifest "$REPLAY" --replay-dev-manifest "$STAGE/data/mls23clean/dev.jsonl" \
-  --out "$RUN/train" "$@" --save-every 1000   # disk budget: full state at the final step only (plus step 0)
+  --out "$RUN/train" "$@"

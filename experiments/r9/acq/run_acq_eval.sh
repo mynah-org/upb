@@ -17,28 +17,29 @@ gen() { # NAME MANIFEST options...
     --pocket-root "$REMOTE/upb-pocket-tts" --phoneme-root "$REMOTE/upb-remote" --manifest "$man" --out "$OUT/$name" \
     --seed 11 --cfg "$CFG" --lang-mode true --unknown-language null --min-seconds 0 --max-seconds 30 "$@"
 }
-gen kab "$PAN/kab_eval.jsonl" --languages kab --per-language "$NKAB" "$@"
-gen host "$PAN/host_hostvoice.jsonl" "$@"
-gen kabvoice "$PAN/host_kabvoice.jsonl" "$@"
+# Stage timing (profile 2026-12-09: on the smoke the wall time was generation at the frame cap under a shared
+# GPU, not scoring). The CPU scorers are unchanged programs with unchanged inputs; each starts as soon as its
+# generation exists and runs beside the next GPU stage instead of after all of them.
+T0=$(date +%s); stamp() { echo "$1 $(( $(date +%s) - T0 ))" >> "$OUT/stage_seconds.txt"; }
+gen kab "$PAN/kab_eval.jsonl" --languages kab --per-language "$NKAB" "$@"; stamp gen_kab
 python3 "$ACQ/acq_convert.py" kab "$OUT/kab/results.json" "$OUT/kab/probe_input.json" "$LABEL" "$COND"
+( timeout 5400 "$STAGE/cpu.sh" "$STAGE/regression/kab_acq/kab_probe_score.py" "$OUT/kab/probe_input.json" "$OUT/kab_probe.json" \
+  --manifest "$STAGE/run/kab1b/kab_train.jsonl" --manifest "$STAGE/run/kab1b/kab_eval.jsonl" --tokens-out "$OUT/kab_tokens.jsonl" > "$OUT/kab_probe.log" 2>&1; echo $? > "$OUT/rc1" ) &
+gen host "$PAN/host_hostvoice.jsonl" "$@"; stamp gen_host
 python3 "$ACQ/acq_convert.py" h1 "$OUT/host/results.json" "$OUT/host/h1_input.json" "$LABEL" "$COND" host
+( timeout 5400 "$STAGE/cpu.sh" "$STAGE/regression/reuse_h1/h1_score.py" "$STAGE/regression/reuse_h1kv/items_x.json" "$OUT/host/h1_input.json" "$OUT/h1_host_scores.json" > "$OUT/h1_host.log" 2>&1; echo $? > "$OUT/rc2" ) &
+gen kabvoice "$PAN/host_kabvoice.jsonl" "$@"; stamp gen_kabvoice
 python3 "$ACQ/acq_convert.py" h1 "$OUT/kabvoice/results.json" "$OUT/kabvoice/h1_input.json" "$LABEL" "$COND" hosttag_kabvoice
-set +e
-timeout 5400 "$STAGE/cpu.sh" "$STAGE/regression/kab_acq/kab_probe_score.py" "$OUT/kab/probe_input.json" "$OUT/kab_probe.json" \
-  --manifest "$STAGE/run/kab1b/kab_train.jsonl" --manifest "$STAGE/run/kab1b/kab_eval.jsonl" --tokens-out "$OUT/kab_tokens.jsonl" > "$OUT/kab_probe.log" 2>&1
-rc1=$?
-timeout 5400 "$STAGE/cpu.sh" "$STAGE/regression/reuse_h1/h1_score.py" "$STAGE/regression/reuse_h1kv/items_x.json" "$OUT/host/h1_input.json" "$OUT/h1_host_scores.json" > "$OUT/h1_host.log" 2>&1
-rc2=$?
-timeout 5400 "$STAGE/cpu.sh" "$STAGE/regression/reuse_h1/h1_score.py" "$STAGE/regression/reuse_h1kv/items_x.json" "$OUT/kabvoice/h1_input.json" "$OUT/h1_kabvoice_scores.json" > "$OUT/h1_kabvoice.log" 2>&1
-rc3=$?
-set -e
+( timeout 5400 "$STAGE/cpu.sh" "$STAGE/regression/reuse_h1/h1_score.py" "$STAGE/regression/reuse_h1kv/items_x.json" "$OUT/kabvoice/h1_input.json" "$OUT/h1_kabvoice_scores.json" > "$OUT/h1_kabvoice.log" 2>&1; echo $? > "$OUT/rc3" ) &
+# preservation of the parent languages (recognition, calibrated languages only), beside the CPU scorers
+bash "$V2/run_eval.sh" "$OUT/preserve" "$CKPT" "$R9/panels/panel_test8.jsonl" --per-language 12 --seed 11 --seed 29 \
+  --cfg "$CFG" --unknown-language null "$@"; stamp preserve
+wait; stamp scorers_done
+rc1=$(cat "$OUT/rc1"); rc2=$(cat "$OUT/rc2"); rc3=$(cat "$OUT/rc3")
 if [[ $rc2 -eq 0 && $rc3 -eq 0 ]]; then
   python3 "$ACQ/acq_readout.py" "$PAN/pairs.json" "$STAGE/regression/reuse_h1/realcal.json" "$OUT/host_readout.json" "$LABEL" \
     host="$OUT/h1_host_scores.json" hosttag_kabvoice="$OUT/h1_kabvoice_scores.json" > "$OUT/host_readout.txt"
 fi
-# preservation of the parent languages (recognition, calibrated languages only)
-bash "$V2/run_eval.sh" "$OUT/preserve" "$CKPT" "$R9/panels/panel_test8.jsonl" --per-language 12 --seed 11 --seed 29 \
-  --cfg "$CFG" --unknown-language null "$@"
 python3 - "$OUT" "$LABEL" "$rc1" "$rc2" "$rc3" <<'PY'
 import json, os, sys
 out, label, rc1, rc2, rc3 = sys.argv[1:6]
