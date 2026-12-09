@@ -34,20 +34,35 @@ from functools import partial
 from pathlib import Path
 
 CAPTURE = {"on": None, "prompt": None}
-PLAN = {"conditions": {}, "baseline": {}, "tables": {}}
+PLAN = {"conditions": {}, "baseline": {}, "content": {}, "tables": {}}
 
 
-def resolve(value, w):
-    """A frame bound of a plan: an integer, or "w", "w-3", "w+2" relative to the item's baseline stop frame (pure).
-    Returns None when the bound needs a stop frame the item does not have."""
+def resolve(value, w, c=None):
+    """A frame bound of a plan: an integer, or an anchor with an offset ("w", "w-3", "c+2") (pure). `w` is the
+    item's baseline stop frame, `c` its verified content-completion frame. Returns None when the bound needs an
+    anchor the item does not have."""
     if isinstance(value, int):
         return value
     v = str(value).replace(" ", "")
-    if not v.startswith("w"):
+    if v[:1] not in ("w", "c"):
         return int(v)
-    if w is None:
+    anchor = w if v[0] == "w" else c
+    if anchor is None:
         return None
-    return int(w) + (int(v[1:]) if len(v) > 1 else 0)
+    return int(anchor) + (int(v[1:]) if len(v) > 1 else 0)
+
+
+def noise_scales(spec, w, c, n):
+    """Per frame, the factor applied to the composed noise draw (1.0 = unchanged), or None when an anchored bound
+    cannot be resolved. `spec["scale_ops"]` = [{"from": a, "to": b, "scale": s}, ...]; later ops override (pure)."""
+    out = [1.0] * n
+    for op in spec.get("scale_ops", ()):
+        a, b = resolve(op["from"], w, c), resolve(op["to"], w, c)
+        if a is None or b is None:
+            return None
+        for t in range(max(a, 0), min(b, n)):
+            out[t] = float(op["scale"])
+    return out
 
 
 def noise_sources(spec, w, n):
@@ -126,12 +141,15 @@ def make_generate(diag_dir: Path, index: dict):
             torch.cuda.manual_seed_all(int(seed))
         zs, attn = [], []
         name = index.get((CAPTURE["prompt"], ipa))
-        spec, sources = PLAN["conditions"].get(str(int(seed))), None
+        spec, sources, scales = PLAN["conditions"].get(str(int(seed))), None, None
         if spec is not None:
             w = (PLAN["baseline"].get(name) or {}).get(str(spec.get("anchor_stream", spec["base"])))
+            c = (PLAN.get("content", {}).get(name) or {}).get(str(spec["base"]))
             sources = noise_sources(spec, w, max_frames)
-            if sources is None:                      # an anchored condition on an item with no stop to anchor on
+            scales = noise_scales(spec, w, c, max_frames)
+            if sources is None or scales is None:    # an anchored condition on an item without that anchor
                 sources = [(int(spec["base"]), t) for t in range(max_frames)]
+                scales = [1.0] * max_frames
                 spec = {**spec, "unanchored": True}
 
             def table(stream):
@@ -184,7 +202,7 @@ def make_generate(diag_dir: Path, index: dict):
                     noise = (temp ** 0.5) * torch.randn(1, flow_lm.ldim, device=dev, dtype=z.dtype)
                 else:
                     st_, ix_ = sources[len(trace)]
-                    noise = (temp ** 0.5) * PLAN["tables"][st_][ix_].to(z.dtype)
+                    noise = (temp ** 0.5) * scales[len(trace)] * PLAN["tables"][st_][ix_].to(z.dtype)
                 latent = decode(partial(flow_lm.flow_net, z), noise, n_steps)
                 eos_val = float(flow_lm.out_eos(z).squeeze().item())
                 trace.append(eos_val)
@@ -237,6 +255,7 @@ def main() -> int:
         i = argv.index("--noise-plan")
         plan = json.loads(Path(argv[i + 1]).read_text())
         PLAN["conditions"], PLAN["baseline"] = plan["conditions"], plan.get("baseline", {})
+        PLAN["content"] = plan.get("content", {})
         del argv[i:i + 2]
     manifest = Path(opt("--manifest"))
     index = {}

@@ -244,3 +244,47 @@ positive), which W2T tests on the tail side. An inference-side check that follow
 training (not queued: no new arms for now): the cap rate as a function of the sampling temperature in the tail
 only; if rare deviating draws are the trigger, a higher tail temperature raises the stop hazard without touching
 the content.
+
+## 10. Corrections and additions to section 9; tail-temperature diagnostic queued (2026-12-10 ≈00:10 UTC)
+
+**Correction of section 9, point 3.** "The SAME state" and "correlate 1.0" overstated it. Measured on the four
+items that stop at frame 132 (float16 recordings, normalised latent space, pairwise between items):
+
+| frame | mean norm | pairwise L2 (mean / max) | relative to norm | lowest correlation | numerically equal pairs |
+|---|---|---|---|---|---|
+| 30 (inside the content) | 5.45 | 6.28 / 7.94 | 1.15 | .01 | 0 of 6 |
+| 60 | 7.04 | 0.26 / 0.39 | .037 | .9996 | 0 of 6 |
+| 100 | 7.06 | 0.18 / 0.25 | .025 | .9994 | 0 of 6 |
+| 131 (the draw before the stop) | 6.90 | 0.14 / 0.22 | .021 | .9996 | 0 of 6 |
+
+The post-content latents of different items are close (2 - 4 % of their norm apart), never identical; within one
+item the tail moves about 0.13 - 0.16 per frame with a per-dimension spread of 0.02. A common region that the
+trajectories enter after the content, with residual item-specific differences: compatible with an attractor,
+not yet shown to be one (no perturbation-and-return test).
+
+**Content ends long before the stop.** Verified content-completion frames (two independent estimates within
+0.4 s: ZIPA alignment end and `stit.speech_bounds` end; 34 of 48 baseline generations verified, 14 not: nine
+transcripts too far from the reference, five disagreements). English controls, clean transcripts (error .04 -
+.19): content ends at frames 24 - 63, the stop comes at 46 - 148; e.g. content complete at frame 60 (4.6 s), stop
+at 124 (9.9 s). Yoruba items that cap in most streams: content end at frames 28 - 63, stop at 105 - 132 or never.
+So the overshoot is silence after the content, also in English. Caveat for Yoruba: recogniser error against the
+reference is .4 - .6 even on verified pairs, and the speech of several capped items is much shorter than their
+reference recording; whether their content is complete is NOT established by this estimate.
+
+**Queued, bounded, inference only (owner-authorised exception): `R9b-EOSTEMP-FLAT`** (first worker, after the
+trimmed parent's chain). Oracle diagnostic, not a stopping mechanism: from the verified content frame on, the
+baseline stream's own draws are scaled by 0, 0.5, 1.0 (identity), 1.5, 2.0, on streams 11 and 29, 24 items (six
+capped-in-most, six capped-in-one-or-two, six never capped, six English). Predictions are written in the plan
+before the run (`eos/build_temp_plan.py`). The same run repeats the single-draw intervention on the 24 items and
+with streams 23 and 5 as the stopping stream. Measures to read: EOS logit, cap frequency, post-content duration,
+latent norms, L2 to the tail region, temporal variance, tail audio level. Eligibility (content-dependent) and
+triggering (noise-dependent) stay separate questions: this run changes only the second.
+
+**Future hypothesis, recorded and NOT launched: a lightweight causal completion detector.** If stopping is
+"eligible after the content, then triggered by a draw", the information "content is complete" is probably
+already in the model before the trigger: the text attention leaves the last segments, the latents enter the
+tail region (norm about 7.1, step size about 0.15, small spread). A small causal read-out on existing hidden
+states and latent dynamics (no backbone change) could expose eligibility directly, and a stop rule could use it
+instead of waiting for a draw. To be designed only after the English-parent comparison and W2T-FLAT are read;
+it would need the same validation as any stop rule (premature-stop rate on unfinished content, per language).
+No training arm for it tonight.

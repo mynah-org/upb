@@ -13,7 +13,11 @@ ID=$(basename "$RUN" | sed -E 's/-20[0-9]{6}T[0-9]{6}Z$//')
 OUT=$R9/runs/EOSNOISE/$ID
 test -s "$CKPT"; test -s "$SEEDRUN/recognition_input.json"; test -s "$PANEL"
 mkdir -p "$RUN" "$OUT"
-[[ -s "$OUT/design/plan.json" ]] || python3 "$R9/eos/build_noise_plan.py" "$SEEDRUN" "$PANEL" "$OUT/design" > "$OUT/design.log"
+# PLAN_DIR: a design prepared beforehand (manifest.jsonl, plan.json, design.log) is copied in instead of built
+if [[ ! -s "$OUT/design/plan.json" ]]; then
+  if [[ -n "${PLAN_DIR:-}" ]]; then mkdir -p "$OUT/design"; cp "$PLAN_DIR/manifest.jsonl" "$PLAN_DIR/plan.json" "$OUT/design/"; cp "$PLAN_DIR/design.log" "$OUT/design.log"
+  else python3 "$R9/eos/build_noise_plan.py" "$SEEDRUN" "$PANEL" "$OUT/design" > "$OUT/design.log"; fi
+fi
 SEEDS=$(python3 -c "import json,sys; print(json.loads(open(sys.argv[1]).read().strip().splitlines()[-1])['seed_args'])" "$OUT/design.log")
 sha256sum "$R9/r3/eval_upb_native.py" "$R9/eos/eos_factorial_gen.py" "$R9/eos/build_noise_plan.py" "$R9/eos/run_noise.sh" \
   "$OUT/design/manifest.jsonl" "$OUT/design/plan.json" "$CKPT" > "$OUT/source_hashes.sha256"
@@ -38,7 +42,8 @@ A, B = plan["streams"]["A"], plan["streams"]["B"]
 by = {}
 for r in recs:
     by.setdefault(r["filename"], {})[r["seed"]] = "cap" if r["hit_max_frames"] else r["frames"]
-ident = sum(by[f].get(9001) == by[f].get(A) and by[f].get(9002) == by[f].get(B) for f in by)
+ids = [c for c in (9001, 9110) if str(c) in plan["conditions"]], [c for c in (9002, 9210) if str(c) in plan["conditions"]]
+ident = sum(all(by[f].get(c) == by[f].get(A) for c in ids[0]) and all(by[f].get(c) == by[f].get(B) for c in ids[1]) for f in by)
 print(f"identity: {ident}/{len(by)} items reproduce streams {A} and {B} exactly")
 group = {f: g for g, fs in plan["items"].items() for f in fs}
 cols = [A, B] + sorted(int(k) for k in plan["conditions"])
