@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Wave 1: isolate the training-contract variables on one representation (flat_v2), same 2,528 rows as the
-historical runs. One variable changes per arm. usage: queue_wave1.py MACHINE(1|2)"""
+historical runs. One variable changes per arm. usage: queue_wave1.py MACHINE(1|2) [SMOKE_ID]"""
 import json
 import sys
 
 machine = sys.argv[1]
+smoke = sys.argv[2:3]
 R9 = "/home/gabriele/fable-upb-staging/regression/upb_native_r9"
 V2, RUNS, PANEL = f"{R9}/v2", f"{R9}/runs", f"{R9}/panels/panel_test8.jsonl"
 OLD = ("--batch-size 8 --flow-batch-multiplier 1 --lr-backbone 1e-5 --lr-encoder 5e-4 --lr-min-ratio 1 "
@@ -29,7 +30,8 @@ for name in mine:
     out.append({
         "id": f"R9-{name}-TRAIN", "status": "PENDING",
         "command": f"bash {V2}/run_train.sh {RUNS}/{name} flat_v2 {recipe}",
-        "depends": [], "pass_statuses": ["COMPLETE"], "fail_statuses": ["FAILED"], "timeout_s": 14400,
+        "depends": smoke, "allow_dependency_status": ["PASS"],
+        "pass_statuses": ["COMPLETE"], "fail_statuses": ["FAILED"], "timeout_s": 14400,
         "result_file": f"{RUNS}/{name}/train/results.json",
         "preflight": f"set -e; test ! -e {RUNS}/{name}/train/results.json; bash -c 'cd {V2} && sha256sum -c {V2}/SOURCES.sha256 --quiet'",
         "hypothesis": hyp, "package": "upbn/train.py (contract revision 2)",
