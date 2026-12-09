@@ -3989,3 +3989,22 @@ Reassessed and NOT queued now (reason, and what would reopen it):
   (`eval_final_raw_timeout_20261209T2141Z`), limits of the pending wave-2 readouts raised to 18000 s on both
   workers with the reason kept in each entry (`qtimeout.py`), entry retried. No readout was lost; about two
   GPU-hours of shared time were.
+
+## 2026-12-09 ≈22:00 UTC — causal stopping experiments, controls and repeats queued (owner directive)
+
+- `R9b-EOSNOISE-FLAT` (first worker smoke lane, after the interaction-residual diagnostic): inference-only noise
+  interventions on the flat parent (stream switches at fixed frames, replacement of the last draw / the five
+  before / both before an observed stop, insertion of a stable block into the hostile stream, delay and advance of
+  the sequence, a stop block copied to an early frame). Identity conditions gate the reading.
+  `experiments/r9/eos/build_noise_plan.py`, `run_noise.sh`. The flat parent checkpoint was copied to the first
+  worker (`runs/PEER-W2-FLAT`, sha checked in the preflight).
+- `R9b-EOSPARENT-EN`: the unmodified English parent on the 30 English rows, same eight streams, next to ours.
+- `W2T-FLAT` chain moved to the first worker (held on the second): there it would have waited for the factorial,
+  which runs at about three generations a minute under GPU sharing.
+- Trim safety check running on CPU (first worker): the trainer's trim point against ZIPA last-phone times and
+  `stit.speech_bounds` on 480 real pool targets, by class of the last phone. W2T is read only with that table.
+- `R9b-W2B-FLAT` (second worker): balanced-exposure control for Xhosa (derived manifest
+  `data/r9pool7s_xhbal`, each Xhosa row five times; `DERIVATION.json`).
+- Kabyle: `PE`, `A2K2`, `A4K` (aux lane), `A6E` (acquisition lane) queued; A2K preserved.
+- REPA: smoke with separate head clipping passed on both workers (`R9b-REPA-SMOKE2`); the two blocked entries
+  were put back by the on-box one-shot at 21:40 UTC.

@@ -62,8 +62,15 @@ Readings (one noise stream, small cells: descriptive):
    requires. It costs preservation (+.03 PER on the valid languages, xh .32 -> .39, en .21 -> .27) and Yoruba
    stopping (13/24 capped). It was trained with the margin defect of finding E6 (noisier margin, same direction).
 2. q|k stays unacquired in every arm (.06 - .18) although q is frequent in the donor rows (926 tokens in 3 000
-   rows). Dose (A2L) and scope (A4) are the queued tests; data density is ruled out.
+   rows). Dose (A2L) and scope (A4) are the queued tests. The label count rules out raw scarcity only: effective
+   exposure, the contexts q occurs in and label quality remain open (owner, 2026-12-09).
 3. Replay alone (A0) moves several cells by .1 - .3 (ħ|h plain .61 -> .31, zˤ marked .47 -> .21): differences of
    that size between arms are within what a 1K-step fork does without any donor signal.
 4. The hybrid screen starts from raw parent weights that cap 34/188; hybrid-vs-flat at this stage compares
    parents in different stopping states as much as encoders.
+
+Follow-up queued 2026-12-09 ≈22:00 UTC (second worker): A2K is kept as the promising candidate as it is. Repeats
+with the review's defects removed (twin loss restores the flow-time generator; fork from the parent EMA): `A2K2`
+a-priori selective scope, `A4K` joint scope with the twin margin only, `A6E` scope from this parent's gradient
+anatomy; `PE` = the parent EMA readout as their floor. Three sentinel readouts of arms without q acquisition are
+HELD (not removed) to make room. The hybrid repeats wait for the interaction-residual diagnostic.

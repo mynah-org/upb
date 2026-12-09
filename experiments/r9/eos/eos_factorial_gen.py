@@ -12,6 +12,12 @@ The evaluator file is loaded as it is (its contract, journal, prompt rules and p
            mass on the last text segment          -> [frames, layers, 6]
   layout   lengths of bos / voice / text in the prefix
 
+Noise interventions (`--noise-plan PLAN.json`, inference only). A seed listed in the plan is a CONDITION, not a
+stream: its per-frame noise is composed from real streams (switch at a frame, replace a block, shift the sequence,
+copy a block elsewhere), each stream being drawn exactly as the unmodified loop draws it. The model, the stop rule
+and every other input are untouched. A condition with no operations must reproduce the real stream frame for
+frame: that identity is the validity check of the composition and is read before anything else.
+
 The evaluator's parity check compares this loop with the serving bridge on a probe row before anything is
 generated, so a recording loop that changed the output cannot produce a result. Nothing here changes the stop
 rule, the threshold or the noise draw.
@@ -28,6 +34,44 @@ from functools import partial
 from pathlib import Path
 
 CAPTURE = {"on": None, "prompt": None}
+PLAN = {"conditions": {}, "baseline": {}, "tables": {}}
+
+
+def resolve(value, w):
+    """A frame bound of a plan: an integer, or "w", "w-3", "w+2" relative to the item's baseline stop frame (pure).
+    Returns None when the bound needs a stop frame the item does not have."""
+    if isinstance(value, int):
+        return value
+    v = str(value).replace(" ", "")
+    if not v.startswith("w"):
+        return int(v)
+    if w is None:
+        return None
+    return int(w) + (int(v[1:]) if len(v) > 1 else 0)
+
+
+def noise_sources(spec, w, n):
+    """Per frame, (stream, index in that stream) under a plan, or None when an anchored bound cannot be resolved.
+
+    `spec` = {"base": seed, "ops": [{"from": a, "to": b, "source": seed, "offset": k}, ...]}: frame t in [a, b)
+    takes the noise the stream `source` has at frame t + k; later ops override earlier ones; every other frame takes
+    the base stream's own frame (pure)."""
+    out = [(int(spec["base"]), t) for t in range(n)]
+    for op in spec.get("ops", ()):
+        a, b = resolve(op["from"], w), resolve(op["to"], w)
+        if a is None or b is None:
+            return None
+        k = int(op.get("offset", 0))
+        if op.get("offset_to") is not None:          # copy a block that starts at an anchored frame
+            start = resolve(op["offset_to"], w)
+            if start is None:
+                return None
+            k = start - a
+        for t in range(max(a, 0), min(b, n)):
+            if t + k < 0:
+                return None
+            out[t] = (int(op["source"]), t + k)
+    return out
 
 
 def region_masses(w, n_b, n_v, n_t):
@@ -81,6 +125,26 @@ def make_generate(diag_dir: Path, index: dict):
         if dev.type == "cuda":
             torch.cuda.manual_seed_all(int(seed))
         zs, attn = [], []
+        name = index.get((CAPTURE["prompt"], ipa))
+        spec, sources = PLAN["conditions"].get(str(int(seed))), None
+        if spec is not None:
+            w = (PLAN["baseline"].get(name) or {}).get(str(spec.get("anchor_stream", spec["base"])))
+            sources = noise_sources(spec, w, max_frames)
+            if sources is None:                      # an anchored condition on an item with no stop to anchor on
+                sources = [(int(spec["base"]), t) for t in range(max_frames)]
+                spec = {**spec, "unanchored": True}
+
+            def table(stream):
+                # the stream exactly as the unmodified loop draws it: one draw of one frame per step after seeding
+                if stream not in PLAN["tables"]:
+                    torch.manual_seed(int(stream))
+                    if dev.type == "cuda":
+                        torch.cuda.manual_seed_all(int(stream))
+                    PLAN["tables"][stream] = [torch.randn(1, flow_lm.ldim, device=dev, dtype=torch.float32)
+                                              for _ in range(max_frames + 64)]
+                return PLAN["tables"][stream]
+            for stream in {s for s, _ in sources}:
+                table(stream)
         with torch.no_grad():
             emb, lens = cpe.encode_texts([ipa], languages=[language])
             n_seg = int(lens[0])
@@ -116,7 +180,11 @@ def make_generate(diag_dir: Path, index: dict):
                 increment_steps(flow_lm, state, increment=inp.shape[1])
                 z_all = out[:, -1].float()
                 z = (z_all[1:2] + cfg * (z_all[0:1] - z_all[1:2])) if use_cfg else z_all[0:1]
-                noise = (temp ** 0.5) * torch.randn(1, flow_lm.ldim, device=dev, dtype=z.dtype)
+                if sources is None:
+                    noise = (temp ** 0.5) * torch.randn(1, flow_lm.ldim, device=dev, dtype=z.dtype)
+                else:
+                    st_, ix_ = sources[len(trace)]
+                    noise = (temp ** 0.5) * PLAN["tables"][st_][ix_].to(z.dtype)
                 latent = decode(partial(flow_lm.flow_net, z), noise, n_steps)
                 eos_val = float(flow_lm.out_eos(z).squeeze().item())
                 trace.append(eos_val)
@@ -142,7 +210,6 @@ def make_generate(diag_dir: Path, index: dict):
                 lat_norm = torch.zeros(0, flow_lm.ldim)
                 lat_raw = torch.zeros(0, flow_lm.ldim)
                 wav = np.zeros(0, dtype=np.float32)
-        name = index.get((CAPTURE["prompt"], ipa))
         if name is not None and max_frames > 60:      # the parity probe (60 frames) is not a design cell
             key = f"{name}__s{int(seed)}__cfg{cfg:g}__{'true' if language else 'null'}"
             widths = {len(a) for a in attn}
@@ -151,7 +218,8 @@ def make_generate(diag_dir: Path, index: dict):
                 lat=lat_norm.float().numpy().astype("float16"),
                 z=torch.stack(zs).float().numpy().astype("float16"),
                 attn=(np.asarray(attn, dtype="float16") if len(widths) == 1 and 0 not in widths else np.zeros(0)),
-                layout=np.asarray([n_b, n_v, n_seg], dtype="int32"), ended=np.asarray(ended))
+                layout=np.asarray([n_b, n_v, n_seg], dtype="int32"), ended=np.asarray(ended),
+                unanchored=np.asarray(bool(spec and spec.get("unanchored"))))
         return {"latents_raw": lat_raw, "waveform": wav, "frames": int(lat_raw.shape[0]), "hit_max_frames": not ended,
                 "segment_length": n_seg, "eos_trace": [round(x, 3) for x in trace]}
     return generate
@@ -165,6 +233,11 @@ def main() -> int:
     def opt(name, default=None):
         return argv[argv.index(name) + 1] if name in argv else default
 
+    if "--noise-plan" in argv:                       # consumed here, not passed to the evaluator
+        i = argv.index("--noise-plan")
+        plan = json.loads(Path(argv[i + 1]).read_text())
+        PLAN["conditions"], PLAN["baseline"] = plan["conditions"], plan.get("baseline", {})
+        del argv[i:i + 2]
     manifest = Path(opt("--manifest"))
     index = {}
     for line in manifest.read_text(encoding="utf-8").splitlines():
