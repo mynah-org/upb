@@ -170,3 +170,30 @@ checkpoint with the residual x 0.7, same rows, seeds 11 and 29, cfg 2, raw weigh
 
 REFUTED as the cause: no change. The raw-vs-EMA difference in English (20 -> 1) is real and still unexplained;
 the encoder's dropout convention stays as trained (changing it would only matter for a retrain).
+
+## 8. Wave-1 baseline on the same eight streams (`R9b-EOSSEED-DROP`, 22:13 UTC): the stop windows are there, the caps are not
+
+| parent (EMA, cfg 2) | yo capped | en capped | yo duration ratio median (share > 1.3) | en duration ratio median (share > 1.3) | en PER |
+|---|---|---|---|---|---|
+| W1-DROP (base corpus, 32 K exposures) | 1/240 | 0/240 | 1.05 (.25) | 1.02 (.08) | .178 |
+| W2-FLAT (pool, 64 K exposures) | 58/240 | 2/240 | 1.18 (.36) | 1.15 (.24) | .175 |
+
+1. The stream-specific stop frames exist in BOTH models, on the same frame indices: stream 11 frame 83 (15 of 30
+   Yoruba items in W1-DROP, 5 in W2-FLAT, which more often goes on to 105), stream 5 frame 92 (10 and 11), stream
+   17 frame 110 (11 and 13), stream 23 frame 113 (7 and 9), stream 29 frame 119. So the windows are a property
+   of the stream that survives our wave-2 training; whether they come from the original parent is what
+   `R9b-EOSPARENT-EN` reads. They are not, by themselves, the defect.
+2. What wave 2 changed is how often a window is TAKEN: W1-DROP stops at the early ones and lands near the
+   reference duration; W2-FLAT lets them pass, overshoots in both languages (English too: ratio 1.15, a quarter of
+   the items over 1.3) and caps where no window is left. The defect is "eligibility too late", introduced between
+   wave 1 and wave 2, visible in English as lateness and in Yoruba as caps.
+3. About 15 - 18 % of the Yoruba items of BOTH models end under 0.8 of the reference duration: early windows may
+   also cut content. Not yet read with a content measure; the continuation classes will say.
+4. Trailing silence alone does not explain it. The base corpus Yoruba targets (wave 1) also end in long silence
+   (median 1.04 s, 54 % over 1 s; `stit.speech_bounds/0` on 250 rows), and W1-DROP stops. What only the pool
+   has is long Yoruba rows (median 10.1 s against 6.0 s) with those tails (p90 2.8 s against 2.0 s), at twice the
+   exposure. Italian is as long but ends short (median tail 0.39 - 0.53 s) and does not cap. The remaining
+   candidates are the combination long row x long tail (the EOS positive is one frame in a frame-averaged loss,
+   after a silence of unpredictable length) and exposure. Section 5's hypothesis is weakened, not removed;
+   `W2T-FLAT` (fixed 0.4 s tail) still separates the tail part. A per-row EOS term would separate the other;
+   not queued (no new arms for now).

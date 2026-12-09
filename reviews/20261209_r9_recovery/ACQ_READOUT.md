@@ -74,3 +74,10 @@ with the review's defects removed (twin loss restores the flow-time generator; f
 a-priori selective scope, `A4K` joint scope with the twin margin only, `A6E` scope from this parent's gradient
 anatomy; `PE` = the parent EMA readout as their floor. Three sentinel readouts of arms without q acquisition are
 HELD (not removed) to make room. The hybrid repeats wait for the interaction-residual diagnostic.
+
+Hybrid encoder-only arm (`ACQ-HYBRID-A1`, 22:22 UTC; marked / plain, one stream): ðˤ|ð final .57/.06 and medial
+.59/.04 from the hybrid parent's .10/.10 and .18/.09, with preservation unchanged (.235 against .234 on the valid
+languages) and the parent's caps unchanged (33/188). The flat encoder-only arm moved the same cells from
+.30/.13 to .40/.13 and from .35/.04 to .35/.09. Encoder-only access to ðˤ is larger in the hybrid arm; small
+cells, raw parents in different stopping states, one stream: a lead for the composition question (A2X), not a
+result. q|k stays at .10/.03.
