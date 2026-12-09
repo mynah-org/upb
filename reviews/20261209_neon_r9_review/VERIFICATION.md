@@ -14,7 +14,7 @@ and declined, with the reason. Prompt: `PROMPT.md` (the reviewer read a scrubbed
 | E3d | "400 generated items" | CONFIRMED | 200 generated + 200 real references, one noise stream | corrected in the readout |
 | E4 | Allophant reference inventory is per utterance | CONFIRMED | the runner builds the inventory from the utterance's own expected phones: a plain twin absent from the utterance cannot be emitted | reference-conditioned cells are INVALID as contrast evidence; doc corrected; language-level inventory with both members of each contrast is the replacement |
 | E5 | Alignment head inflates the backbone's clipping norm | CONFIRMED in code, size UNKNOWN | the head's gain cancels in the cosine and multiplies its gradient; it was clipped together with the backbone. Baseline backbone norm: median .89, p90 1.7 at clip 1.0. With Adam the effect of a slowly varying rescale is probably small, but the arms would not have been matched | head clipped separately before any REPA arm started; `R9b-REPA-SMOKE2` queued on both machines |
-| E6 | Twin margin does not restore the flow-time generator | CONFIRMED | `acquire.py` restored the torch generators only | fixed and deployed 22:00 UTC; FLAT-A2K and FLAT-A3 (already trained or running) used the old margin and are flagged |
+| E6 | Twin margin does not restore the flow-time generator | CONFIRMED | `acquire.py` restored the torch generators only | fixed and deployed ≈21:20 UTC; FLAT-A2K and FLAT-A3 (already trained or running) used the old margin and are flagged |
 | E7 | `stit.independence` says INDEPENDENT for Allophant vs the XLSR-53 recogniser | CONFIRMED | different declared ancestors (XLS-R 300M vs XLSR-53) | doc corrected: not the same weights, same model family and overlapping data; family-level relation is a STIT follow-up |
 | E9a | Recovery restarts acquisition / alignment trainers from step 0 | CONFIRMED, fix NOT ADOPTED | their `--resume` has never been compared with an uninterrupted run | kept "move aside and restart" (slower, never silently different); comment added in `qrecover.py` |
 | E9b | Cache guard not restarted after a reboot | CONFIRMED | not running on the first worker since 20:32 UTC | restarted; added to `power_recover.sh` |
@@ -25,6 +25,6 @@ and declined, with the reason. Prompt: `PROMPT.md` (the reviewer read a scrubbed
 
 Own finding while verifying: the rolling-checkpoint change to `upbn/train.py` (deployed 21:06 UTC) no longer
 matched the pinned source list (`v2/SOURCES.sha256`), so two alignment entries on the second worker stopped at
-preflight and later trainings on both machines would have. The pin was renewed at 22:00 UTC with the previous
+preflight and later trainings on both machines would have. The pin was renewed at ≈21:25 UTC with the previous
 file kept beside it (`SOURCES.sha256.before_rolling_20261209`); the diff is the optional rolling save only
 (default off, exact-resume smoke `ROLLING_OK` on both machines).

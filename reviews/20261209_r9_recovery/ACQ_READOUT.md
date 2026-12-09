@@ -38,7 +38,7 @@ Readings:
 Follow-up queued (`acq/queue_acq_dose.py`): A2L = A2 unchanged for 4,000 steps, read at 2,000 and 4,000, both
 parents. The pre-registered arms A2K ... A6 stay queued unchanged; their comparisons are with A2 at equal dose.
 
-## Correction after the independent review (2026-12-09 22:10 UTC; the text above is kept as first written)
+## Correction after the independent review (2026-12-09 ≈21:20 UTC; the text above is kept as first written)
 
 Three statements above are wrong and one number is mislabelled (`reviews/20261209_neon_r9_review/VERIFICATION.md`):
 "400 generated items" is 200 generated + 200 real references on one noise stream; ðˤ|ð and ʕ|ʁ are NOT rejected

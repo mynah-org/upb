@@ -62,7 +62,7 @@ prompts swapped between the two groups (text fixed, prompt changed, and the reve
 prompt, the text, or neither. Also the same table for `R9b-EOSSEED-DROP` (does the wave-1 baseline cap on the
 same items) and `-HYBRID` when they land. Evaluator consequence stands: a cap rate needs the per-stream table.
 
-## 4. Stop frames are set by the noise stream, not by the text (flat parent, existing traces; appended 22:10 UTC)
+## 4. Stop frames are set by the noise stream, not by the text (flat parent, existing traces; appended ≈21:25 UTC)
 
 Read from `R9b-EOSSEED-FLAT/gen/eos_traces.jsonl` and the per-item frame counts (no new generation).
 
@@ -104,7 +104,7 @@ recordings complete; the entry is marked FAILED because the wav2vec2 scorer reje
 floor), which the run script treated as fatal. The script now records the scorer status instead; the failed
 smoke entry is kept.
 
-## 5. Training targets: Yoruba ends in much longer silence, and nothing trims it (appended 22:30 UTC)
+## 5. Training targets: Yoruba ends in much longer silence, and nothing trims it (appended ≈21:40 UTC)
 
 `stit.speech_bounds/0` (energy ESTIMATE, level-independent) on 250 random targets per language of `r9pool7s`:
 
