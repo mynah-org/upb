@@ -3838,3 +3838,14 @@ Reassessed and NOT queued now (reason, and what would reopen it):
   balance, without one the meta-objective is the test of whether pressure creates it.
 - **Latent splice / codec ceiling.** Reopen if a sub-frame contrast fails free-running while its probe passes
   on codec-reconstructed real speech.
+- **Gradient anatomy, first run** (`R9-GC-W1-DROP-4K`, wave-1 winner as parent, 24 draws x 4 batches, 4 min;
+  operational, the deciding runs are on each machine's wave-2 parent): NO_CONFLICT in every layer. Donor and
+  replay mean gradients point the same way (cosine .17 - .55 per layer, .77 in the flow head) and the same-task
+  references are positive too (donor-donor .06 - .30, replay-replay .03 - .19): admission at step 0 looks like
+  more of the same task, not an opposing one, so a projection arm would be idle here as well. Donor gradient
+  energy is not where the a-priori scope sits: top-12 layers = 0 and 13 - 23 (8 of 12 differ from 0-3, 8-15)
+  → SCOPE_DIFFERS. Caveats: one parent (base corpus, 4K), gradients at step 0 only, and the share is taken on
+  the whole donor gradient, not on its donor-specific part; A6 tests whether the data scope acquires better.
+- **SSL alignment trainer** (`upbn/train_repa.py`, wraps the locked trainer without editing it): operational
+  smoke `R9-REPA-SMOKE` queued (alignment gate, aligned vs time-shuffled loss, evaluator compatibility). The
+  matched screen is queued only if it passes.
