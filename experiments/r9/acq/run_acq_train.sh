@@ -27,4 +27,4 @@ exec /home/gabriele/mynah-s2s/.venv-v2/bin/python "$R9/v2/upbn/acquire.py" --par
   --model-dir "$STAGE/regression/upb_native/english24l" --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts \
   --donor-manifest "$STAGE/run/kab1b/kab_train.jsonl" --donor-dev-manifest "$STAGE/run/kab1b/kab_eval.jsonl" --donor-language kab \
   --replay-manifest "$REPLAY" --replay-dev-manifest "$STAGE/data/mls23clean/dev.jsonl" \
-  --out "$RUN/train" "$@"
+  --out "$RUN/train" "$@" --save-every 1000   # disk budget: full state at the final step only (plus step 0)

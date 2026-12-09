@@ -8,7 +8,8 @@ SEL=$R9/runs/W1_SELECTION.json
 test -s "$SEL"
 read -r BATCH RECIPE < <(python3 -c "import json,sys; s=json.load(open(sys.argv[1])); print(s['batch_size'], s['recipe_args'])" "$SEL")
 STEPS=$((EXPOSURE / BATCH))
-SAVES=$(python3 -c "import sys; n=int(sys.argv[1]); print(','.join(str(x) for x in sorted({250,500,1000,n//4,n//2,3*n//4,n})))" "$STEPS")
+# Disk budget (2026-12-09: worker B reached 99 %): full states only at the half and final step (5 GB each).
+SAVES=$(python3 -c "import sys; n=int(sys.argv[1]); print(','.join(str(x) for x in sorted({n//2,n})))" "$STEPS")
 # Pool: sentence-disjoint from dev / test (r9pool7 itself failed that check on 2026-12-09 and is not used).
 POOL=${POOL_OVERRIDE:-/home/gabriele/fable-upb-staging/data/r9pool7s}
 if [[ -n "${POOL_OVERRIDE:-}" ]]; then   # fallback on the base corpus: admitted by its own historical audit
