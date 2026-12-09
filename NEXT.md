@@ -3901,3 +3901,18 @@ Reassessed and NOT queued now (reason, and what would reopen it):
     only a large change is detectable); every other contrast is NOT_MEASURED with its reason. Self-test
     W1-DROP 4K vs 2K, EMA, cfg 2: utterance PER +.024 [.008, .039], substitutions .173 → .182, deletions
     .056 → .066, tail share of deletions .18 → .20 (no tail excess), affricates unchanged.
+- **Circular measurement in the SSL alignment screen (found 2026-12-09 ≈18:30 UTC, before any screen result).**
+  The alignment teacher of `W3R-REPA` / `W3R-SHUF` is layer 12 of `wav2vec2-xlsr-53-espeak-cv-ft`, the same
+  snapshot (2c733782) whose CTC head produces the phone error rate of every readout. A REPA gain on that PER
+  cannot separate "more intelligible" from "closer to the recogniser's features". The pre-registered primary
+  number is still computed and reported as registered; its interpretation now requires an independent backend:
+  (1) orthographic CER from the cached omnilingual ASR (unrelated weights), (2) phone error rate from ZIPA
+  (Zipformer on filterbanks, CC BY 4.0 non-"ns" checkpoint; runner in STIT, being calibrated on the 666 real
+  recordings on CPU). A continuation needs the direction to hold on at least one independent calibrated backend;
+  a gain only on the circular recogniser is recorded as "not separable from instrument fitting". W1-DROP and the
+  weight-0 arm are not affected (no model supervision). Rule implemented generically in STIT
+  (`stit.independence`, local branch `research/phonetic-backends`).
+- **STIT phonetic-backend track (parallel, CPU only).** Project list with code / weights / data licences,
+  rules, coverage matrix v0 and order of work: `docs/research/phonetic-backends.md` in the STIT repository
+  (local branch `research/phonetic-backends`, commits 4a0ecb4 +; nothing pushed). Isolated backend environments
+  on worker A under `~/stit-backends/` (own venv, own HF cache; no GPU).
