@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Instrumented generation for the stopping factorial: the pinned evaluator, unmodified, with a recording loop.
+
+The evaluator file is loaded as it is (its contract, journal, prompt rules and parity check all run); only its
+`generate` function is replaced by a copy of the same loop that also records, per generation:
+
+  eos      per-frame EOS logit (the evaluator's own trace, unrounded)
+  lat      generated latents, normalised space [frames, ldim]
+  z        guided conditioning state before the flow head [frames, dim] (the vector the EOS head reads)
+  attn     per frame and layer, attention of the newest position of the conditional row, mean over heads:
+           mass on [bos, voice prefix, text, generated frames], centre of the text mass in [0, 1], and the
+           mass on the last text segment          -> [frames, layers, 6]
+  layout   lengths of bos / voice / text in the prefix
+
+The evaluator's parity check compares this loop with the serving bridge on a probe row before anything is
+generated, so a recording loop that changed the output cannot produce a result. Nothing here changes the stop
+rule, the threshold or the noise draw.
+
+usage: eos_factorial_gen.py EVALUATOR.py DIAG_DIR [evaluator options...]
+"""
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import sys
+from functools import partial
+from pathlib import Path
+
+CAPTURE = {"on": None, "prompt": None}
+
+
+def region_masses(w, n_b, n_v, n_t):
+    """Attention weights over key positions -> [bos, voice, text, generated, text centre, last text segment].
+    `w` is a 1-D sequence of non-negative weights summing to about 1 (pure, list or tensor)."""
+    w = [float(x) for x in w]
+    a, b, c = n_b, n_b + n_v, n_b + n_v + n_t
+    text = w[b:c]
+    tm = sum(text)
+    centre = (sum(i * x for i, x in enumerate(text)) / tm / max(n_t - 1, 1)) if tm > 0 else 0.0
+    return [sum(w[:a]), sum(w[a:b]), tm, sum(w[c:]), centre, text[-1] if text else 0.0]
+
+
+def install_attention_capture(att_mod):
+    """Wrap the functional namespace the attention module uses: same result, plus the weights of the newest query
+    of row 0 when a capture list is active."""
+    import torch
+    real = att_mod.F
+
+    class Proxy:
+        def __getattr__(self, name):
+            return getattr(real, name)
+
+        @staticmethod
+        def scaled_dot_product_attention(q, k, v, attn_mask=None, **kw):
+            cap = CAPTURE["on"]
+            if cap is not None:
+                with torch.no_grad():
+                    s = (q[0, :, -1:].float() @ k[0].float().transpose(-1, -2)) / (q.shape[-1] ** 0.5)
+                    if attn_mask is not None:
+                        s = s.masked_fill(~attn_mask[0, :, -1:], float("-inf"))
+                    cap.append(s.softmax(-1).mean(0)[0].cpu())
+            return real.scaled_dot_product_attention(q, k, v, attn_mask, **kw)
+
+    att_mod.F = Proxy()
+
+
+def make_generate(diag_dir: Path, index: dict):
+    def generate(flow_lm, cpe, ipa, voice_latents, *, language, mimi, cfg, temp, eos_threshold, eos_countdown,
+                 max_frames, seed, n_steps=1):
+        import numpy as np
+        import torch
+        import torch.nn.functional as Fn
+        from pocket_tts.models import flow_lm as F
+        from pocket_tts.modules.stateful_module import increment_steps, init_states
+
+        decode = {"lsd": F.lsd_decode, "flow_matching": F.ot_decode, "drifting": F.drifting_decode,
+                  "pointwise": F.pointwise_decode}[flow_lm.flow_type]
+        dev, dtype = flow_lm.bos_emb.device, flow_lm.bos_emb.dtype
+        torch.manual_seed(int(seed))
+        if dev.type == "cuda":
+            torch.cuda.manual_seed_all(int(seed))
+        zs, attn = [], []
+        with torch.no_grad():
+            emb, lens = cpe.encode_texts([ipa], languages=[language])
+            n_seg = int(lens[0])
+            t_emb = emb[0, :n_seg].to(dev, dtype)
+            v_emb = Fn.linear(voice_latents[None].to(dev, flow_lm.speaker_proj_weight.dtype), flow_lm.speaker_proj_weight)[0]
+            n_b, n_v = int(flow_lm.bos_before_voice[0].shape[0]), int(v_emb.shape[0])
+            row_cond = torch.cat([flow_lm.bos_before_voice[0], v_emb, t_emb], dim=0)
+            use_cfg = cfg != 1.0
+            rows = [row_cond, flow_lm.bos_before_voice[0]] if use_cfg else [row_cond]
+            width = max(r.shape[0] for r in rows)
+            pads = [width - r.shape[0] for r in rows]
+            R = len(rows)
+            prefix = torch.zeros(R, width, row_cond.shape[-1], device=dev, dtype=dtype)
+            for b, r in enumerate(rows):
+                prefix[b, width - r.shape[0]:] = r
+            state = init_states(flow_lm, R, width + max_frames + 2)
+            pad_t = torch.tensor(pads, device=dev, dtype=torch.long)
+            for s in state.values():
+                if isinstance(s, dict) and "pad" in s:
+                    s["pad"].copy_(pad_t)
+            x_lat = flow_lm.bos_emb.view(1, 1, -1).expand(R, 1, -1)
+            first, countdown, kept, ended, trace = True, -1, [], False, []
+            for _ in range(max_frames):
+                inp = flow_lm.input_linear(x_lat)
+                if first:
+                    inp = torch.cat([prefix, inp], dim=1)
+                    first = False
+                CAPTURE["on"] = []
+                out = flow_lm.out_norm(flow_lm.transformer(inp, state))
+                layers, CAPTURE["on"] = CAPTURE["on"], None
+                if flow_lm.z_proj is not None:
+                    out = flow_lm.z_proj(out)
+                increment_steps(flow_lm, state, increment=inp.shape[1])
+                z_all = out[:, -1].float()
+                z = (z_all[1:2] + cfg * (z_all[0:1] - z_all[1:2])) if use_cfg else z_all[0:1]
+                noise = (temp ** 0.5) * torch.randn(1, flow_lm.ldim, device=dev, dtype=z.dtype)
+                latent = decode(partial(flow_lm.flow_net, z), noise, n_steps)
+                eos_val = float(flow_lm.out_eos(z).squeeze().item())
+                trace.append(eos_val)
+                zs.append(z[0].detach().cpu())
+                attn.append([region_masses(w.tolist(), n_b, n_v, n_seg) for w in layers])
+                if eos_val > eos_threshold and countdown < 0:
+                    countdown = int(eos_countdown)
+                if countdown > 0:
+                    countdown -= 1
+                if countdown == 0:
+                    ended = True
+                    break
+                kept.append(latent[0].detach().cpu())
+                x_lat = latent[:, None, :].to(dtype).expand(R, 1, -1).contiguous()
+            if kept:
+                lat_norm = torch.stack(kept, dim=0)
+                lat_raw = lat_norm * flow_lm.emb_std.detach().cpu() + flow_lm.emb_mean.detach().cpu()
+                ratio = int(round(mimi.encoder_frame_rate / mimi.frame_rate))
+                mstate = init_states(mimi, 1, (lat_raw.shape[0] + 2) * ratio)
+                audio = mimi.decode_from_latent(lat_raw[None].to(dev, dtype), mstate)
+                wav = audio[0, 0].detach().float().cpu().numpy().copy()
+            else:
+                lat_norm = torch.zeros(0, flow_lm.ldim)
+                lat_raw = torch.zeros(0, flow_lm.ldim)
+                wav = np.zeros(0, dtype=np.float32)
+        name = index.get((CAPTURE["prompt"], ipa))
+        if name is not None and max_frames > 60:      # the parity probe (60 frames) is not a design cell
+            key = f"{name}__s{int(seed)}__cfg{cfg:g}__{'true' if language else 'null'}"
+            widths = {len(a) for a in attn}
+            np.savez_compressed(
+                diag_dir / (key + ".npz"), eos=np.asarray(trace, dtype="float32"),
+                lat=lat_norm.float().numpy().astype("float16"),
+                z=torch.stack(zs).float().numpy().astype("float16"),
+                attn=(np.asarray(attn, dtype="float16") if len(widths) == 1 and 0 not in widths else np.zeros(0)),
+                layout=np.asarray([n_b, n_v, n_seg], dtype="int32"), ended=np.asarray(ended))
+        return {"latents_raw": lat_raw, "waveform": wav, "frames": int(lat_raw.shape[0]), "hit_max_frames": not ended,
+                "segment_length": n_seg, "eos_trace": [round(x, 3) for x in trace]}
+    return generate
+
+
+def main() -> int:
+    evaluator, diag_dir = Path(sys.argv[1]).resolve(), Path(sys.argv[2])
+    argv = sys.argv[3:]
+    diag_dir.mkdir(parents=True, exist_ok=True)
+
+    def opt(name, default=None):
+        return argv[argv.index(name) + 1] if name in argv else default
+
+    manifest = Path(opt("--manifest"))
+    index = {}
+    for line in manifest.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            r = json.loads(line)
+            index[(str(Path(r["prompt_audio"]).resolve()), r["ipa"])] = r["filename"]
+    # the evaluator's own import roots, set the same way it sets them, so the modules it imports are the ones patched
+    spec = importlib.util.spec_from_file_location("eval_upb_native", evaluator)
+    ev = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ev)
+    sys.path.insert(0, str(evaluator.parent))
+    sys.path.insert(0, str(opt("--cpe-root", ev.DEFAULT_CPE_ROOT)))
+    sys.path.insert(0, str(opt("--phoneme-root")))
+    sys.path.insert(0, str(opt("--pocket-root")))
+    from hybrid.tts.phonemes import batch as serving
+    import pocket_tts.modules.attention as att_mod
+
+    install_attention_capture(att_mod)
+    original = serving.PhonemeBatchTTS.voice_latents
+
+    def voice_latents(self, path, *a, **k):
+        CAPTURE["prompt"] = str(Path(path).resolve())
+        return original(self, path, *a, **k)
+
+    serving.PhonemeBatchTTS.voice_latents = voice_latents
+    ev.generate = make_generate(diag_dir, index)
+    (diag_dir / "instrument.json").write_text(json.dumps({
+        "evaluator": str(evaluator), "evaluator_sha256": hashlib.sha256(evaluator.read_bytes()).hexdigest(),
+        "wrapper_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "attn_columns": ["bos", "voice", "text", "generated", "text_centre", "last_text_segment"]}, indent=1) + "\n")
+    sys.argv = [str(evaluator)] + argv
+    return int(ev.main() or 0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

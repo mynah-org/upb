@@ -3966,3 +3966,18 @@ Reassessed and NOT queued now (reason, and what would reopen it):
 - Trainer: one rolling recovery state every 250 steps for wave-2 runs, enabled per machine only after
   `R9b-ROLLING-SMOKE` (resume from the rolling state equals a straight run within rerun noise).
 - Allophant corrected calibration and first independent-content readout: see the STIT document section 7.2.
+
+## 2026-12-09 22:10 UTC — independent review verified; pin incident; stopping mechanism found in existing traces
+
+- Independent review saved with its prompt under `reviews/20261209_neon_r9_review/`; every consequential finding
+  checked against code and data (`VERIFICATION.md`). Fixed and deployed: acquisition table (valid languages,
+  per-position cells), twin-margin generator, separate clipping of the alignment head (before any alignment arm
+  ran), cache guard in reboot recovery. Declined: automatic resume of acquisition / alignment trainers (untested).
+- My own error: the rolling-checkpoint trainer no longer matched `v2/SOURCES.sha256`; two alignment entries on
+  the second worker stopped at preflight at 21:07 UTC and later trainings would have on both. Pin renewed at
+  22:00 UTC, previous file kept; the blocked entries wait for `R9b-REPA-SMOKE2`.
+- Stopping: stop frames are set by the noise stream (`EOS_INVESTIGATION.md` section 4). Factorial
+  `R9b-EOSFACT-FLAT` queued (text x prompt x 8 streams, per-frame EOS, latents, states, attention); the hybrid
+  one follows `R9b-EOSSEED-HYBRID`. `R9b-E2TEST-HYBRID-INTER07` queued for the interaction-dropout finding.
+- Corrected Kabyle table in `ACQ_READOUT.md`: the twin-margin arm acquires ðˤ|ð and ħ|h with falling false
+  alarms at a preservation cost; q|k unacquired in every arm.

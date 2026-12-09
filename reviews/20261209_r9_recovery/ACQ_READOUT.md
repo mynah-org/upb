@@ -37,3 +37,33 @@ Readings:
 
 Follow-up queued (`acq/queue_acq_dose.py`): A2L = A2 unchanged for 4,000 steps, read at 2,000 and 4,000, both
 parents. The pre-registered arms A2K ... A6 stay queued unchanged; their comparisons are with A2 at equal dose.
+
+## Correction after the independent review (2026-12-09 22:10 UTC; the text above is kept as first written)
+
+Three statements above are wrong and one number is mislabelled (`reviews/20261209_neon_r9_review/VERIFICATION.md`):
+"400 generated items" is 200 generated + 200 real references on one noise stream; ðˤ|ð and ʕ|ʁ are NOT rejected
+(validated in medial / final and initial / medial cells; only tˤ|t is rejected); preservation PER was averaged
+over all eight languages including three whose real-speech floor fails. Re-read with the fixed table
+(valid languages cs, en, it, sw, xh; marked / plain rates; real reference in brackets):
+
+| stage | q|k (.97/.00) | ðˤ|ð final (.90/.13) | ðˤ|ð medial (.77/.09) | ħ|h (1.00/.08) | ʕ|ħ (1.00/.04) | zˤ|z (.95/.04) | preserve PER | caps |
+|---|---|---|---|---|---|---|---|---|
+| FLAT-P | .15/.03 | .30/.13 | .35/.04 | .83/.61 | .97/.51 | .47/.24 | .242 | 8/188 |
+| FLAT-A0 replay only | .06/.00 | .47/.14 | .41/.09 | .87/.31 | .97/.38 | .21/.26 | .249 | 16/188 |
+| FLAT-A1 encoder only | .11/.00 | .40/.13 | .35/.09 | .57/.31 | .97/.26 | .16/.11 | .236 | 7/188 |
+| FLAT-A2 selective | .07/.00 | .60/.10 | .41/.09 | .81/.46 | 1.00/.13 | .53/.17 | .248 | 7/188 |
+| FLAT-A2K + twin margin | .18/.03 | .77/.00 | .53/.00 | .85/.00 | .95/.11 | .37/.02 | .273 | 16/188 (yo 13/24) |
+| HYBRID-P | .14/.00 | .10/.10 | .18/.09 | .74/.31 | .98/.45 | .10/.26 | .234 | 34/188 |
+| HYBRID-A0 | .06/.00 | .23/.14 | .18/.04 | .81/.31 | .98/.34 | .10/.17 | .262 | 25/188 |
+
+Readings (one noise stream, small cells: descriptive):
+1. The twin-margin arm (A2K) is the first to move both sides: ðˤ|ð final .77 with no false alarm (real .90/.13),
+   ħ|h .85/.00 (real 1.00/.08). Target recall and twin false alarms both improve, which is what acquisition
+   requires. It costs preservation (+.03 PER on the valid languages, xh .32 -> .39, en .21 -> .27) and Yoruba
+   stopping (13/24 capped). It was trained with the margin defect of finding E6 (noisier margin, same direction).
+2. q|k stays unacquired in every arm (.06 - .18) although q is frequent in the donor rows (926 tokens in 3 000
+   rows). Dose (A2L) and scope (A4) are the queued tests; data density is ruled out.
+3. Replay alone (A0) moves several cells by .1 - .3 (ħ|h plain .61 -> .31, zˤ marked .47 -> .21): differences of
+   that size between arms are within what a 1K-step fork does without any donor signal.
+4. The hybrid screen starts from raw parent weights that cap 34/188; hybrid-vs-flat at this stage compares
+   parents in different stopping states as much as encoders.

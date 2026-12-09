@@ -171,10 +171,12 @@ def contrast_terms(model, enc, batch: dict, twin_pack: dict, host_voice: torch.T
     z_true, h_true = run(true_emb, batch["voice"], batch["voice_frames"], layers if use_dh else ())
     z_twin, h_twin = run(twin_emb, batch["voice"], batch["voice_frames"], layers if use_dh else ())
     cpu, cuda = torch.random.get_rng_state(), (torch.cuda.get_rng_state_all() if z_true.is_cuda else None)
+    flow_rng = T.flow_rng_state(model)             # LSD draws its skips from a private generator
     l_true = row_flow_loss(model, z_true, normalized, batch["mask"])
     torch.random.set_rng_state(cpu)
     if cuda is not None:
         torch.cuda.set_rng_state_all(cuda)          # same noise and flow time for the twin text
+    T.set_flow_rng_state(model, flow_rng)
     l_twin = row_flow_loss(model, z_twin, normalized, batch["mask"])
     twin = F.relu(margin - (l_twin - l_true)).mean()
     stats = {"twin_gap": float((l_twin - l_true).mean().detach()), "twin": float(twin.detach())}

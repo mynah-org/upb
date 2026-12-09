@@ -94,6 +94,9 @@ with open(path + ".worker.lock", "a+") as wl:
                     for root, _, files in os.walk(out):
                         cut += sum(trim_journal(os.path.join(root, f)) for f in files if f.endswith(".partial.jsonl"))
                 action = f"journalled evaluator resumes (journal lines cut: {cut})"
+            # Only the plain trainer is resumed: its exact resume is smoke-tested. The acquisition and alignment
+            # trainers have a --resume option that no smoke has compared with an uninterrupted run, so their
+            # partial output is moved aside below and the entry starts again (slower, never silently different).
             elif re.search(r"v2/run_(wave2_)?train\.sh", cmd) and out and os.path.isdir(out):
                 ck = newest_checkpoint(out)
                 if ck is None:

@@ -16,13 +16,16 @@ for stage in sys.argv[2:]:
         print(f"== {stage}: no readout"); continue
     print(f"== {stage} {json.load(open(f'{ev}/results.json'))['status']}")
     kp = json.load(open(f"{ev}/kab_probe.json"))
-    cells, rejected = {}, set()
+    # A pair is read pooled over positions when its pooled cell is validated; otherwise in each position whose
+    # cell is validated (shown as pair@position). A pair with no validated cell at all is rejected by name.
+    pooled_ok = {c["pair"] for c in kp["cells"].values() if c["position"] == "*" and c.get("calibration") == "validated"}
+    any_ok = {c["pair"] for c in kp["cells"].values() if c.get("calibration") == "validated"}
+    cells, rejected = {}, {c["pair"] for c in kp["cells"].values()} - any_ok
     for c in kp["cells"].values():
-        if c["position"] != "*":
+        if c.get("calibration") != "validated" or (c["position"] == "*") != (c["pair"] in pooled_ok):
             continue
-        if c.get("calibration") != "validated":
-            rejected.add(c["pair"]); continue
-        cells.setdefault((c["model"], c["novelty"], c["pair"]), {})[c["member"]] = c
+        name = c["pair"] if c["position"] == "*" else f"{c['pair']}@{c['position']}"
+        cells.setdefault((c["model"], c["novelty"], name), {})[c["member"]] = c
     models = sorted({k[0] for k in cells})
     for model in models:
         ref = model not in stage and not stage.endswith(model)
@@ -52,7 +55,7 @@ for stage in sys.argv[2:]:
     by = {}
     for key, v in r["by_condition_language"].items():
         cond, lang = key.rsplit("|", 1)
-        if lang in valid and isinstance(v, dict) and v.get("per") is not None:
+        if valid.get(lang) and isinstance(v, dict) and v.get("per") is not None:
             by.setdefault(cond, {})[lang] = v["per"]
     for cond, vals in sorted(by.items()):
         print(f"  preserve {cond} mean={sum(vals.values()) / len(vals):.3f} " + " ".join(f"{l}={v:.3f}" for l, v in sorted(vals.items())))

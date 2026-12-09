@@ -61,3 +61,45 @@ Next (bounded): on the flat parent, the 8 high-cap and 8 never-cap Yoruba items 
 prompts swapped between the two groups (text fixed, prompt changed, and the reverse). Reading: caps follow the
 prompt, the text, or neither. Also the same table for `R9b-EOSSEED-DROP` (does the wave-1 baseline cap on the
 same items) and `-HYBRID` when they land. Evaluator consequence stands: a cap rate needs the per-stream table.
+
+## 4. Stop frames are set by the noise stream, not by the text (flat parent, existing traces; appended 22:10 UTC)
+
+Read from `R9b-EOSSEED-FLAT/gen/eos_traces.jsonl` and the per-item frame counts (no new generation).
+
+- Within one noise stream, different items stop at the SAME frame indices. Stream 11, Yoruba: 9 of 30 items stop
+  at frame 105, 5 at 83, 5 at 132. Stream 23: 9 at 113, 6 at 163, 4 at 104. Stream 3: 9 at 97. Stream 5: 11 at 92.
+- The same indices appear in English with other texts and prompts (stream 11: 83, 105, 124; stream 23: 104;
+  stream 5: 92; stream 3: 74 and 96).
+- Across the items still running, the median EOS logit sits near -3 (Yoruba) or -5 (English) and jumps at those
+  frames only (stream 11, frame 105: median -0.9, max 7.2; frame 132: median 3.1). Stream 29 has such frames at
+  91 and 119 and then almost none until the cap: the "hostile" stream of section 3 is a stream with few late
+  stop opportunities.
+
+Reading (MEASURED pattern, mechanism still a HYPOTHESIS): the stop is not decided by the text being finished.
+Each stream offers a few frames at which the EOS logit can cross; an item stops at the first one after it has
+finished, and caps when none is left before 240 frames. Longer references (Yoruba: median 9.9 s, about 124
+frames) pass the early opportunities, which is why the failure concentrates there and why items cap in the same
+streams. The EOS head reads the state after the previous sampled latent was fed back, so the likely path is
+"a particular noise draw yields an end-like latent, the next state sees it, EOS fires". That is an upstream
+autoregressive property (the decision to end is delegated to the sampler), not a threshold calibration: a
+threshold or head refit on the same states would move how often an opportunity crosses, not create a
+content-driven stop.
+
+What the factorial (`R9b-EOSFACT-FLAT`, queued; `experiments/r9/eos/`) adds: text x prompt x the same eight
+streams on 12 items (every item both text and prompt donor, 2 independent same-language prompts, 2
+cross-language prompts), with per-frame EOS logit, latents, the state the EOS head reads and per-layer attention
+masses (bos / voice prefix / text / generated, text centre, last text segment). Readings planned, in order:
+(1) are the opportunity frames the same for every text and prompt of a stream (noise-set) or do they move with
+the prompt; (2) what the fed-back latent looks like at an opportunity (norm, distance to the end-of-utterance
+latents of stopped items) against ordinary frames; (3) where the text attention centre is when an item passes
+an opportunity without stopping (text not finished = correct refusal; text finished = missed stop);
+(4) continuation class after the content ends (silence, repeated vowel, repeated speech, extra content,
+incomplete content) with an independent recogniser, validated first on real recordings with constructed tails;
+(5) voice-prefix attention mass in layers 6 - 11 at missed stops against correct stops (new hypothesis, not an
+established cause; the smoke shows the voice mass rising from about .05 to .2 - .3 exactly in that band).
+No threshold change and no head refit until (1) - (4) are read.
+
+Smoke (`R9b-EOSFACT-FLAT-SMOKE`): generation parity with the serving bridge exact (max latent difference 0.0),
+recordings complete; the entry is marked FAILED because the wav2vec2 scorer rejects itself on Yoruba (real-speech
+floor), which the run script treated as fatal. The script now records the scorer status instead; the failed
+smoke entry is kept.

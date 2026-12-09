@@ -132,6 +132,7 @@ def main() -> int:
         model, mimi = original_make(model_dir, pocket_root, batch_size, device)
         model.repa_proj = ScaledLinear(model.flow_lm.dim, SUB * RANK, gain=base.lr_encoder / base.lr_backbone).to(device)
         STATE["captured"] = None
+        STATE["proj_ids"] = {id(p) for p in model.repa_proj.parameters()}
         model.flow_lm.transformer.layers[mine.repa_backbone_layer - 1].register_forward_hook(
             lambda mod, inp, out: STATE.__setitem__("captured", out[0] if isinstance(out, tuple) else out))
         return model, mimi
@@ -235,9 +236,25 @@ def main() -> int:
             if STATE["calls"] % 50 == 0 or STATE["calls"] <= 5:
                 with (out_dir / "repa_telemetry.jsonl").open("a") as f:
                     f.write(json.dumps({"call": STATE["calls"], "repa": float(repa.detach()), "flow": m["flow"],
-                                        "positions": int(ok.sum())}) + "\n")
+                                        "positions": int(ok.sum()),
+                                        "head_grad_norm_previous_step": STATE.get("proj_gn")}) + "\n")
         return total, m
 
+    real_clip = torch.nn.utils.clip_grad_norm_
+
+    def clip(params, max_norm, *args, **kw):
+        """The alignment head sits in the backbone optimiser group, but its gradient (scaled by the head's gain)
+        must not enter the backbone's clipping norm: with it, an aligned arm would clip the backbone harder than
+        the matched baseline does. The head is clipped separately; the value returned (and logged by the
+        trainer) is the backbone's own norm, comparable with a run without the head."""
+        params = list(params)
+        head = [p for p in params if id(p) in STATE.get("proj_ids", ())]
+        if not head:
+            return real_clip(params, max_norm, *args, **kw)
+        STATE["proj_gn"] = float(real_clip(head, max_norm, *args, **kw))
+        return real_clip([p for p in params if id(p) not in STATE["proj_ids"]], max_norm, *args, **kw)
+
+    torch.nn.utils.clip_grad_norm_ = clip
     legacy.cache_audio_rows, T.make_model, T.collate, T.native_loss = cache_audio_rows, make_model, collate, native_loss
     rc = T.main()
     return rc
