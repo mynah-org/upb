@@ -20,7 +20,7 @@ sha256sum "$V2/eval_upb_native.py" "$V2"/upbn/*.py "$MANIFEST" > "$OUT/source_ha
 "$PY" "$STAGE/regression/upb_native/prepare_recognition_input.py" "$OUT/gen/results.json" "$OUT/recognition_input.json"
 set +e
 "$PY" "$STAGE/fable-experiments/bin/score_recognition.py" --results "$OUT/recognition_input.json" --ctc-model-dir "$CTC" \
-  --out "$OUT/recognition.json" --device cuda --max-real-per 0.40 --reference-condition "${REFERENCE_CONDITION:-upb_true_cfg2}" \
+  --out "$OUT/recognition.json" --device cuda --max-real-per 0.40 --reference-condition "${REFERENCE_CONDITION:-upb_true_cfg2}" ${FOCUS:+--focus "$FOCUS"} \
   > "$OUT/recognition.log" 2>&1
 rc=$?
 set -e
