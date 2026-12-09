@@ -78,6 +78,8 @@ def parse_args() -> argparse.Namespace:
     ap.add_argument("--eos-countdown", type=int, default=1)
     ap.add_argument("--max-frames", type=int, default=240)
     ap.add_argument("--voice-sec", type=float, default=5.0)
+    ap.add_argument("--weights", choices=("raw", "ema"), default="raw",
+                    help="which weights of a revision-2 checkpoint to evaluate")
     ap.add_argument("--expect-arm", default="")
     ap.add_argument("--expect-step", type=int, default=-1)
     ap.add_argument("--device", default="cuda")
@@ -307,6 +309,7 @@ def main() -> int:
     import soundfile as sf
     import torch
 
+    sys.path.insert(0, str(Path(__file__).resolve().parent))   # the `upbn` package is deployed next to this file
     sys.path.insert(0, str(args.cpe_root))
     sys.path.insert(0, str(args.phoneme_root))
     sys.path.insert(0, str(args.pocket_root))
@@ -358,24 +361,54 @@ def main() -> int:
     else:
         contract["checks"]["training_source_identity"] = "NOT_RECORDED"
 
+    # which weights: revision-2 checkpoints carry an EMA of the trainable tensors next to the raw ones
+    model_state, cpe_state = dict(ck["model"]), dict(ck["cpe"])
+    if args.weights == "ema":
+        if not ck.get("ema"):
+            fail("--weights ema requested but the checkpoint has no EMA state")
+        for k, v in ck["ema"].items():
+            group, name = k.split(".", 1)
+            target = model_state if group == "model" else cpe_state
+            if name not in target:
+                fail(f"EMA tensor {k} has no counterpart in the checkpoint")
+            target[name] = v.detach().cpu().to(target[name].dtype)
+    contract["checkpoint"]["weights"] = args.weights
+
     # encoder + feature schema, from the checkpoint only
-    cpe_cfg = CPEConfig.from_json(ck["cpe_config"])
-    if int(cpe_cfg.segmenter.feature_version) != int(tcfg.get("feature_version", cpe_cfg.segmenter.feature_version)):
-        fail("feature_version of the encoder config disagrees with the training config")
-    feat_w = ck["cpe"].get("feat_mlp.0.weight")
-    if feat_w is not None and int(feat_w.shape[1]) != int(phon_mod.FEATURE_DIM):
-        fail(f"feature dimension {int(feat_w.shape[1])} in the checkpoint != featurizer {phon_mod.FEATURE_DIM}")
-    cpe = ContextualPhoneticEncoder(cpe_cfg)
-    cpe.load_state_dict(ck["cpe"], strict=True)
-    cpe = cpe.to(args.device).eval()
-    contract["encoder"] = {"arm": cpe_cfg.arm, "languages": list(cpe_cfg.languages),
-                           "feature_version": int(cpe_cfg.segmenter.feature_version),
-                           "feature_dim": int(phon_mod.FEATURE_DIM), "atomic_vocab": len(cpe_cfg.atomic_vocab),
-                           "parameters": cpe.count_parameters(), "state_digest": state_digest(ck["cpe"])}
+    native = ck["cpe_config"].get("encoder_schema") == "upbn/1"
+    if native:
+        import upbn.encoder as upbn_enc
+        import upbn.phonetics_v2 as upbn_v2
+        import upbn.schema_v3 as upbn_v3
+        for name, mod in (("upbn/encoder.py", upbn_enc), ("upbn/schema_v3.py", upbn_v3), ("upbn/phonetics_v2.py", upbn_v2)):
+            sources[name] = sha256_file(Path(mod.__file__))
+            want = (tcfg.get("sources") or {}).get(name)
+            if want and want != sources[name]:
+                fail(f"{name} ({sources[name][:12]}) differs from the training-time source ({want[:12]})")
+        contract["checks"]["training_source_identity"] = "PASS" if tcfg.get("sources") else "NOT_RECORDED"
+        cpe = upbn_enc.build_encoder(ck["cpe_config"], cpe_state).to(args.device).eval()
+        cpe_cfg = cpe.cfg
+        feature_version = int(tcfg.get("feature_version", 0))
+        feature_dim = int(upbn_v3.FEATURE_DIM if cpe_cfg.arm.startswith("hybrid_v3") else upbn_v2.FEATURE_DIM)
+    else:
+        cpe_cfg = CPEConfig.from_json(ck["cpe_config"])
+        if int(cpe_cfg.segmenter.feature_version) != int(tcfg.get("feature_version", cpe_cfg.segmenter.feature_version)):
+            fail("feature_version of the encoder config disagrees with the training config")
+        feat_w = cpe_state.get("feat_mlp.0.weight")
+        if feat_w is not None and int(feat_w.shape[1]) != int(phon_mod.FEATURE_DIM):
+            fail(f"feature dimension {int(feat_w.shape[1])} in the checkpoint != featurizer {phon_mod.FEATURE_DIM}")
+        cpe = ContextualPhoneticEncoder(cpe_cfg)
+        cpe.load_state_dict(cpe_state, strict=True)
+        cpe = cpe.to(args.device).eval()
+        feature_version, feature_dim = int(cpe_cfg.segmenter.feature_version), int(phon_mod.FEATURE_DIM)
+    contract["encoder"] = {"arm": cpe_cfg.arm, "schema": ck["cpe_config"].get("encoder_schema", "neon_cpe"),
+                           "languages": list(cpe_cfg.languages), "feature_version": feature_version,
+                           "feature_dim": feature_dim, "atomic_vocab": len(cpe_cfg.atomic_vocab),
+                           "parameters": cpe.count_parameters(), "state_digest": state_digest(cpe_state)}
     contract["checks"]["encoder_identity"] = "PASS"
 
-    flow_state = {k.removeprefix("flow_lm."): v for k, v in ck["model"].items() if k.startswith("flow_lm.")}
-    other = sorted({k.split(".")[0] for k in ck["model"] if not k.startswith("flow_lm.")})
+    flow_state = {k.removeprefix("flow_lm."): v for k, v in model_state.items() if k.startswith("flow_lm.")}
+    other = sorted({k.split(".")[0] for k in model_state if not k.startswith("flow_lm.")})
     if not flow_state:
         fail("the checkpoint holds no backbone tensors")
     n_bins = int(flow_state["conditioner.embed.weight"].shape[0]) - 1
@@ -482,7 +515,8 @@ def main() -> int:
         v_lat = tts.voice_latents(row["prompt_audio"])
         pack = cpe.featurize_texts([row["ipa"]], languages=[None])
         n_seg = int(pack["lengths"][0])
-        unk_atomic = int((pack["seg_ids"][0, :n_seg] == 0).sum())
+        unk_atomic = (int(pack["stats"]["atomic_unknown"]) if native
+                      else int((pack["seg_ids"][0, :n_seg] == 0).sum()))
         zero_feat = int((pack["features"][0, :n_seg].abs().sum(-1) == 0).sum())
         for mode in lang_modes:
             lang = None
@@ -498,6 +532,7 @@ def main() -> int:
                                    eos_countdown=args.eos_countdown, max_frames=args.max_frames, seed=seed)
                     emit(f"upb_{mode}_cfg{c:g}", row, seed, out,
                          {"requested_lang": lang, "segments": n_seg, "unknown_atomic_segments": unk_atomic,
+                          "atomic_fallback_base": int(pack["stats"]["atomic_fallback_base"]) if native else None,
                           "zero_feature_segments": zero_feat})
     contract["language_mapping"]["true_mode_null_fallback_rows"] = null_fallback
 

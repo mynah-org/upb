@@ -1,0 +1,1 @@
+{"host":"dgx","reason":"IDLEGPU","probe":{"admission": "queue_worker.requirement_check", "lanes": ["dgx1", "dgx1b"], "blocked": [], "running": [], "pending_runnable": [], "waiting": [], "stall": [], "missing_lanes": [], "gpu": [0, 0, 0, 0, 0, 0], "gpu_errors": 0, "gpu_max": 0, "gpu_mean": 0.0, "utc": "09:44"}}
