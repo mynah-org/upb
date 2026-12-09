@@ -3874,3 +3874,13 @@ Reassessed and NOT queued now (reason, and what would reopen it):
     the number of cells tested; it reopens the idea only through a pre-registered follow-up on that contrast.
   - The same script answers the open deletion-vs-guidance question of the recovery series (reading 13 of
     `RECOVERY_READOUT.md`) once pointed at those readouts.
+  - Self-test of the secondary analysis (W1-DROP 2K vs 4K, EMA; 666 real recordings calibrated, file sha
+    758c1821 on both workers): runs end to end. Limit found before any screen result: with STIT's thresholds
+    (real-speech recall ≥ .70, J ≥ .50) NO feature cell is USABLE in the five panel languages. cs length recall
+    .51, en length .61, en open-mid .53, it length .20, it open-mid .12, xh length .36, xh clicks .00 (the
+    recogniser never emits a click), sw length 17 tokens. The thresholds are not lowered: the recogniser-based
+    contrast outcome of the screen will read NOT_MEASURED, "exists but insufficiently calibrated". What remains
+    measurable: error-type split, deletion position, duration / EOS, unseen sentences, unseen diphone contexts,
+    per-phone recall. A calibrated contrast readout needs the acoustic cues of `STIT_CAPABILITY_MATRIX.md`
+    (Czech ř, stop voicing, vowel quantity) validated on this panel's real recordings first
+    (`stit contrast-validate`); open, CPU, to be done before the screen is read.
