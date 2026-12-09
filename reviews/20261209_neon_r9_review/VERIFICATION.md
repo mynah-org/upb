@@ -21,7 +21,7 @@ and declined, with the reason. Prompt: `PROMPT.md` (the reviewer read a scrubbed
 | E9c | Smoke gate uses OR | KNOWN | recorded revision of 2026-12-09 (resume difference judged against rerun noise); original verdicts kept as FAILED entries | none |
 | R1 | Shared noise stream per seed | CONFIRMED and extended | see `EOS_INVESTIGATION.md` sections 3 - 4: stop frames are set by the stream | per-item seeding goes into the next evaluator version; the pinned one is not edited |
 | R2 | Kabyle q: scope before dose | PLAUSIBLE | q is frequent in the donor rows (926 q, 513 k in the 3 000-row subset): not a data-density problem | A4 (joint scope) is already queued on both parents and is read before more dose arms |
-| R3 | Trailing silence in pool targets | NOT YET CHECKED | | CPU audit with STIT speech bounds, tonight |
+| R3 | Trailing silence in pool targets | CONFIRMED | Yoruba targets: median 1.16 s of trailing silence (p90 2.8 s, 60 % over 1 s) against 0.5 - 0.8 s elsewhere; no run set the trainer's trim option (`EOS_INVESTIGATION.md` section 5) | `R9b-W2T-FLAT` queued: matched flat parent with trimmed target edges, read on eight streams |
 
 Own finding while verifying: the rolling-checkpoint change to `upbn/train.py` (deployed 21:06 UTC) no longer
 matched the pinned source list (`v2/SOURCES.sha256`), so two alignment entries on the second worker stopped at

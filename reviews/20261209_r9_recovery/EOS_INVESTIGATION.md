@@ -103,3 +103,29 @@ Smoke (`R9b-EOSFACT-FLAT-SMOKE`): generation parity with the serving bridge exac
 recordings complete; the entry is marked FAILED because the wav2vec2 scorer rejects itself on Yoruba (real-speech
 floor), which the run script treated as fatal. The script now records the scorer status instead; the failed
 smoke entry is kept.
+
+## 5. Training targets: Yoruba ends in much longer silence, and nothing trims it (appended 22:30 UTC)
+
+`stit.speech_bounds/0` (energy ESTIMATE, level-independent) on 250 random targets per language of `r9pool7s`:
+
+| language | median duration s | trailing silence median s | p90 | share > 1 s |
+|---|---|---|---|---|
+| yo | 10.1 | 1.16 | 2.80 | .60 |
+| en | 5.7 | 0.77 | 1.81 | .31 |
+| hi | 6.7 | 0.76 | 1.24 | .20 |
+| xh | 5.8 | 0.60 | 1.12 | .13 |
+| cs | 4.1 | 0.59 | 1.30 | .19 |
+| it | 10.2 | 0.53 | 1.55 | .20 |
+| sw | 3.4 | 0.53 | 1.34 | .22 |
+
+The trainer can trim target edges (`UPB_TRIM_SILENCE`), but no run of this campaign set it. So the EOS positive
+of a Yoruba row follows 1 - 3 s of silence whose length the text does not predict (about 15 to 35 frames), and
+Italian, equally long, does not. This fits section 4: when the end cannot be predicted from the content, the
+model can only stop "at some point during the silence", and the sampler decides when. HYPOTHESIS until tested;
+length alone is excluded by Italian (same duration, no excess caps).
+
+Test queued (second worker, after the factorial): `R9b-W2T-FLAT-TRAIN` = W2-FLAT with target edges trimmed
+(lead 0.1 s, trail 0.2 s; everything else matched, plus the rolling recovery state), its final EMA readout, and
+`R9b-EOSSEED-W2T` on the same eight streams. Prediction if the hypothesis holds: Yoruba caps fall towards the
+English rate AND stop frames spread out instead of clustering on stream-specific frames. If caps stay, the
+cause is not the target tails and the factorial's upstream readings (attention progress, latent drift) lead.
