@@ -3695,3 +3695,32 @@ seen/novel retention plus an independent held-out-word probe; Kabyle remains a
 secondary access/acquisition cell because its pooled `/ðˤ|ð/` calibration is
 rejected. Existing saved WAVs are sufficient for the current readout; do not
 regenerate them.
+
+## 2026-12-09 — campaign R9: recovery of UPB-native inference and training contract (in progress)
+
+Authorised window: about 24 h from 2026-12-09 09:50 CET, at most about 24 GPU-h per worker. Entry point for a
+new session: `reviews/20261209_r9_recovery/` (`NEON_VERIFICATION.md` first), then this section.
+
+**Remote layout (both workers, same paths)**
+- Code: `~/fable-upb-staging/regression/upb_native_r9/` (evaluator used by the recovery readout) and its `v2/`
+  (revision-2 trainer `upbn/`, evaluator, runners, `SOURCES.sha256`). Fixed run directories: `…/upb_native_r9/runs/<ARM>/`.
+- Queues (new files; the historical `persistent_*` queues are untouched):
+  `coordinator/upb_dual_dgx/queues/campaign_20261209_{dgx1r9,dgx1r9t,dgx2r9,dgx2r9t}.json`; workers in tmux
+  `upb-<lane>` (4 x 8 h keeper loop, `start_worker.sh LANE COMMIT`). `r9` = evaluation lane, `r9t` = training lane.
+  Status: `python3 …/upb_native_r9/qstat.py QUEUE`; append: `qadd.py QUEUE < entries.json` (worker lock convention).
+- Data: `data/mls23clean` (2,528 training rows of the 7 languages) and `data/r9pool7` (larger pool, same split
+  rule and label lineage, dev / test recordings and reader speakers excluded). `data/r9pool7_invalid_stalepath_20261209`
+  is a failed first build (all rows pointed at one recording): never use it.
+
+**Done so far**
+- Neon findings verified against the executed sources: see `NEON_VERIFICATION.md` (inference overlay, prompt leak
+  8 / 8 + 8 / 8 rows, missing conditional dropout, atomic-arm asymmetry, schema collisions: all CONFIRMED).
+- `scripts/eval_upb_native.py`: fail-closed full-checkpoint evaluator (tensor identity vs checkpoint and parent,
+  prompt contract, language mapping, bridge parity, EOS trace). Smoke on C 2K / B 2K: contract PASS.
+- `upbn/`: schema v3, four encoder arms with one back end, expandable low-rank language FiLM, trainer revision 2.
+- Queued and running without the Mac: `R9-RECOVER-{B,C}-*` (7 historical checkpoints per arm, cfg 1 vs 2, true vs
+  null language, 202 test rows, 2 seeds), trainer smokes, wave 1 (`R9-W1-*`: recipe isolation on `flat_v2`).
+
+**Known limits of this campaign's numbers**: PER decides only where the recogniser's real-speech floor passes
+(smoke: cs, en, rw, sw, xh valid; hi, yo not); test targets are short mid-sentence fragments (2 - 6 s); FLEURS /
+CV rows have no speaker identity, so speaker disjointness is by recording for those languages.
