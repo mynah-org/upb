@@ -3934,3 +3934,17 @@ Reassessed and NOT queued now (reason, and what would reopen it):
   real-speech level in it, sw and xh (.19 / .16 / .27 against .25 / .23 / .30): at cfg 2 the model is no harder
   for this recogniser than the recordings, so PER differences near the floor say little about quality.
   Backend installed on both workers (`~/stit-backends/`).
+
+## 2026-12-09 20:35 UTC — power cut on the first worker, recovery made machine-local
+
+- VERIFIED: the first worker lost power abruptly at 19:32:31 UTC (its own one-second heartbeat log: 62 GB of
+  121 GB used, GPU 65 W, 83 C, load 10; no shutdown record in wtmp, no kernel OOM line). Not an out-of-memory
+  freeze. Cause of the cut: NOT RECOVERABLE from software (known behaviour of this machine).
+- Lost work: about 1,050 steps of `R9b-W2-ATOMIC-TRAIN` (resumed exactly from the verified 6,000-step full
+  checkpoint; interrupted telemetry kept as `*.interrupted_<stamp>`), the partial `ACQ-HYBRID-A1` readout (moved
+  aside, rerun), 55 minutes of wall clock on four lanes. Journalled evaluators resume from their journals.
+- New tools: `experiments/r9/qrecover.py` (stale RUNNING -> PENDING with an `interruptions` record, never counted
+  as a failed attempt; refuses a queue whose worker is alive) and `experiments/r9/power_recover.sh` (queues, lanes,
+  peer sync, retry daemon), registered under cron `@reboot` on both workers with a machine-local `lanes.env`.
+  A further cut now recovers without any third machine.
+- `experiments/r9/acq/acq_table.py`: read-only table of the acquisition readouts.
