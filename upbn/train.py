@@ -210,6 +210,7 @@ def eval_loss(model, enc, items, batch_size, device, seed, force_null=False) -> 
         return {"rows": 0}
     cpu = torch.random.get_rng_state()
     cuda = torch.cuda.get_rng_state_all() if device.type == "cuda" else None
+    flow_rng = flow_rng_state(model)        # an evaluation must not advance any generator the training uses
     torch.manual_seed(seed)
     model.eval(); enc.eval()
     sums, n = {"total": 0.0, "flow": 0.0, "eos": 0.0}, 0
@@ -223,7 +224,20 @@ def eval_loss(model, enc, items, batch_size, device, seed, force_null=False) -> 
     torch.random.set_rng_state(cpu)
     if cuda is not None:
         torch.cuda.set_rng_state_all(cuda)
+    set_flow_rng_state(model, flow_rng)
     return {k: v / n for k, v in sums.items()} | {"rows": n}
+
+
+def flow_rng_state(model):
+    """State of the flow loss's private generator (LSD draws its distillation skips from it); None if absent."""
+    g = getattr(model.flow, "_skip_rng", None)
+    return g.get_state() if g is not None else None
+
+
+def set_flow_rng_state(model, state) -> None:
+    g = getattr(model.flow, "_skip_rng", None)
+    if g is not None and state is not None:
+        g.set_state(state)
 
 
 class EMA:
@@ -374,6 +388,7 @@ def main() -> int:
         torch.set_rng_state(ck["rng_cpu"])
         if device.type == "cuda" and ck.get("rng_cuda") is not None:
             torch.cuda.set_rng_state_all(ck["rng_cuda"])
+        set_flow_rng_state(model, ck.get("rng_flow"))
         if ema is not None and ck.get("ema") is not None:
             ema.shadow = {k: v.to(device).float() for k, v in ck["ema"].items()}
     elif ema is not None and ck is not None and ck.get("ema") is not None:
@@ -411,7 +426,7 @@ def main() -> int:
             "optimizer": opt.state_dict(), "sampler_order": order, "sampler_pos": order_pos,
             "completed_passes": passes, "rng_python": random.getstate(), "rng_cpu": torch.get_rng_state(),
             "rng_cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
-            "config": config, "parent": parent, "exposure_rows": step_now * a.batch_size * a.accum,
+            "rng_flow": flow_rng_state(model), "config": config, "parent": parent, "exposure_rows": step_now * a.batch_size * a.accum,
         }
         tmp = path.with_name(path.name + ".tmp")
         torch.save(payload, tmp)

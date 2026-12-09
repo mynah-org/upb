@@ -2,7 +2,10 @@
 """Wave 1: isolate the training-contract variables on one representation (flat_v2), same 2,528 rows as the
 historical runs. One variable changes per arm. usage: queue_wave1.py MACHINE(1|2) [SMOKE_ID]"""
 import json
+import os
 import sys
+
+TAG = os.environ.get("IDTAG", "")   # suffix for a re-queue after a failed gate; run directories are unchanged
 
 machine = sys.argv[1]
 smoke = sys.argv[2:3]
@@ -28,7 +31,7 @@ out = []
 for name in mine:
     recipe, steps, hyp = ARMS[name]
     out.append({
-        "id": f"R9-{name}-TRAIN", "status": "PENDING",
+        "id": f"R9{TAG}-{name}-TRAIN", "status": "PENDING",
         "command": f"bash {V2}/run_train.sh {RUNS}/{name} flat_v2 {recipe}",
         "depends": smoke, "allow_dependency_status": ["PASS"],
         "pass_statuses": ["COMPLETE"], "fail_statuses": ["FAILED"], "timeout_s": 14400,
@@ -40,11 +43,11 @@ for name in mine:
     for step in steps:
         for w in ("raw", "ema"):
             out.append({
-                "id": f"R9-{name}-EVAL-{step}-{w.upper()}", "status": "PENDING",
+                "id": f"R9{TAG}-{name}-EVAL-{step}-{w.upper()}", "status": "PENDING",
                 "command": (f"bash {V2}/run_eval.sh {RUNS}/{name}/eval_{step:06d}_{w} {RUNS}/{name}/train/checkpoint_{step:06d}.pt "
                             f"{PANEL} --per-language 12 --seed 11 --seed 29 --cfg 1.0 --cfg 2.0 --unknown-language null "
                             f"--weights {w} --expect-step {step}"),
-                "depends": [f"R9-{name}-TRAIN"], "allow_dependency_status": ["PASS"],
+                "depends": [f"R9{TAG}-{name}-TRAIN"], "allow_dependency_status": ["PASS"],
                 "pass_statuses": ["COMPLETE"], "fail_statuses": ["SCORING_FAILED", "CONTRACT_VIOLATION"],
                 "timeout_s": 7200, "result_file": f"{RUNS}/{name}/eval_{step:06d}_{w}/results.json",
                 "hypothesis": hyp, "package": "eval_upb_native.py (v2) + score_recognition.py",

@@ -331,6 +331,7 @@ def main() -> int:
         random.setstate(ck["rng_python"]); torch.set_rng_state(ck["rng_cpu"])
         if device.type == "cuda" and ck.get("rng_cuda") is not None:
             torch.cuda.set_rng_state_all(ck["rng_cuda"])
+        T.set_flow_rng_state(model, ck.get("rng_flow"))
         if ema is not None and ck.get("ema"):
             ema.shadow = {k: t.to(device).float() for k, t in ck["ema"].items()}
     parent = {"path": str(a.parent), "sha256": parent_sha, "step": int(ck["step"]) if not a.resume else None,
@@ -378,7 +379,8 @@ def main() -> int:
                    "cpe_config": enc.cfg.to_json(), "ema": ema.shadow if ema is not None else None,
                    "optimizer": opt.state_dict(), "acq_sampler": sampler, "sampler_order": [], "sampler_pos": 0,
                    "completed_passes": sampler["donor"][2], "rng_python": random.getstate(), "rng_cpu": torch.get_rng_state(),
-                   "rng_cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None, "config": config,
+                   "rng_cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
+                   "rng_flow": T.flow_rng_state(model), "config": config,
                    "parent": parent, "exposure_rows": step_now * a.batch_size}
         tmp = path.with_name(path.name + ".tmp")
         torch.save(payload, tmp)
