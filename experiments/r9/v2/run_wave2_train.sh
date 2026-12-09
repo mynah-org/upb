@@ -22,10 +22,13 @@ SAVES=$(python3 -c "import sys; n=int(sys.argv[1]); print(','.join(str(x) for x 
 need_gb() { local free; free=$(df --output=avail -BG "$R9" | tail -1 | tr -dc 0-9); if (( free < $1 + 100 )); then
   echo "free-space reserve: ${free} GB free, run needs about $1 GB + 100 GB reserve" >&2; exit 5; fi; }
 need_gb $(( 5 * ($(tr ',' '\n' <<< "$SAVES" | wc -l) + 1) ))
+# Rolling recovery state every 250 steps (one file, replaced; after the power cut of 2026-12-09), used only once
+# its exact-resume smoke has passed on this machine; permanent milestones are unchanged by it.
+ROLL=(); grep -q '"status": "ROLLING_OK"' "$R9/runs/ROLLING-SMOKE/results.json" 2>/dev/null && ROLL=(--rolling-every 250)
 POOL=${POOL_OVERRIDE:-/home/gabriele/fable-upb-staging/data/r9pool7s}
 if [[ -n "${POOL_OVERRIDE:-}" ]]; then   # fallback on the base corpus: admitted by its own historical audit
   export TRAIN_MANIFEST=$POOL/train.jsonl
-  exec bash "$R9/v2/run_train.sh" "$R9/runs/$NAME" "$ARM" $RECIPE --steps "$STEPS" --save-every "$SAVES" --eval-every 500 --seed 20261209 "$@"
+  exec bash "$R9/v2/run_train.sh" "$R9/runs/$NAME" "$ARM" $RECIPE --steps "$STEPS" --save-every "$SAVES" --eval-every 500 --seed 20261209 "${ROLL[@]}" "$@"
 fi
 python3 -c "import json,sys; a=json.load(open(sys.argv[1])); sys.exit(0 if a['status']=='ADMITTED' else 1)" "$POOL/POOL_ADMISSION.json" \
   || { echo "pool not admitted: $POOL" >&2; exit 3; }
@@ -44,4 +47,4 @@ if [[ -n "$HOLD" ]]; then
   mkdir -p "$R9/runs/$NAME"; cp "$HM.audit.json" "$R9/runs/$NAME/HOLDOUT.json"
 fi
 # shellcheck disable=SC2086
-exec bash "$R9/v2/run_train.sh" "$R9/runs/$NAME" "$ARM" $RECIPE --steps "$STEPS" --save-every "$SAVES" --eval-every 500 --seed 20261209 "$@"
+exec bash "$R9/v2/run_train.sh" "$R9/runs/$NAME" "$ARM" $RECIPE --steps "$STEPS" --save-every "$SAVES" --eval-every 500 --seed 20261209 "${ROLL[@]}" "$@"

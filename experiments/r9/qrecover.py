@@ -57,15 +57,17 @@ def trim_journal(p):
 
 
 def newest_checkpoint(train_dir):
-    best = None
+    best, best_step = None, -1
     for name in sorted(os.listdir(train_dir)):
-        m = re.fullmatch(r"checkpoint_(\d+)\.json", name)
-        if not m:
+        if not re.fullmatch(r"(checkpoint_\d+|rolling_checkpoint)\.json", name):
             continue
-        idx = json.load(open(f"{train_dir}/{name}"))
-        full = idx.get("full")
-        if full and os.path.exists(full) and sha256(full) == idx.get("full_sha256"):
-            best = full
+        try:
+            idx = json.load(open(f"{train_dir}/{name}"))
+        except Exception:
+            continue                            # an index cut by the power loss describes nothing
+        full, step = idx.get("full"), int(idx.get("step", -1))
+        if step > best_step and full and os.path.exists(full) and sha256(full) == idx.get("full_sha256"):
+            best, best_step = full, step
     return best
 
 

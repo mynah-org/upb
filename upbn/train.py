@@ -96,6 +96,9 @@ def parse() -> argparse.Namespace:
     p.add_argument("--device", default="cuda")
     p.add_argument("--resume", type=Path, default=None)
     p.add_argument("--init-from", type=Path, default=None)
+    p.add_argument("--rolling-every", type=int, default=0,
+                   help="also keep ONE rolling full state (rolling_checkpoint.pt, replaced atomically) every N steps: "
+                        "a recovery point after a power cut, not a milestone")
     p.add_argument("--stop-at", type=int, default=0, help="stop early at this step (schedule still spans --steps)")
     p.add_argument("--recipe", default="r9", help="free label recorded in the checkpoint")
     return p.parse_args()
@@ -416,9 +419,10 @@ def main() -> int:
     telemetry, progress = a.out / "train_telemetry.jsonl", a.out / "progress.jsonl"
     t0 = time.time()
 
-    def save(step_now: int) -> None:
-        path = a.out / f"checkpoint_{step_now:06d}.pt"
-        if path.exists():
+    def save(step_now: int, rolling: bool = False) -> None:
+        stem = "rolling_checkpoint" if rolling else f"checkpoint_{step_now:06d}"
+        path = a.out / f"{stem}.pt"
+        if path.exists() and not rolling:
             return
         payload = {
             "schema": CHECKPOINT_SCHEMA, "step": step_now, "model": model.state_dict(), "cpe": enc.state_dict(),
@@ -430,8 +434,11 @@ def main() -> int:
         }
         tmp = path.with_name(path.name + ".tmp")
         torch.save(payload, tmp)
+        index = a.out / f"{stem}.json"
+        if rolling and index.exists():
+            index.unlink()                      # never leave an index that describes the previous rolling state
         os.replace(tmp, path)
-        (a.out / f"checkpoint_{step_now:06d}.json").write_text(json.dumps({
+        index.write_text(json.dumps({
             "schema": "upb-native-checkpoint-index/2", "step": step_now, "full": str(path), "full_sha256": sha256(path),
             "arm": a.arm, "parent": parent, "exposure_rows": payload["exposure_rows"]}, indent=2) + "\n")
 
@@ -499,6 +506,8 @@ def main() -> int:
                 f.write(json.dumps(rec) + "\n")
         if step in save_steps:
             save(step)
+        elif a.rolling_every and step % a.rolling_every == 0:
+            save(step, rolling=True)
         if step % a.eval_every == 0 or step == last_step:
             history.append(evaluate(step))
 
