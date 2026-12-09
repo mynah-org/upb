@@ -3765,3 +3765,33 @@ CV rows have no speaker identity, so speaker disjointness is by recording for th
   inherited English sound → the ɡ arms test ACCESS through unseen feature composition under joint training, not
   acquisition; ɲ is absent from the parent's language. An encoder-only holdout (backbone has heard the phone,
   the encoder never) is a separate, not yet queued, design.
+
+### R9 update 2026-12-09 ≈10:50 UTC (storage, checkpoints, profile, first curves)
+
+- **Storage.** Trainer smokes / audits write full 5.0 GB states; worker B reached 99 % (43 GB). Smoke directories
+  were moved to worker A and are being moved back (`regression/upb_native_r9/smokes_20261209_returned/` on B);
+  nothing of the campaign was deleted. Deleted on the owner's explicit instruction only: `~/keyra-models` (A, 111 GB),
+  `~/frankenstein-lab/trash-f2c0??`, `trash-tmp`, `trash-jobs` and the AfriqueQwen 9B HF snapshot (B). Kept by
+  instruction: the three AfriqueQwen 4B models, `moved_aside`. No further clean-up is authorised.
+  Free now: A ≈ 420 GB (+176 GB once the smokes are back on B), B ≈ 590 GB. Wrappers refuse to start a run unless
+  its checkpoints fit with a 100 GB reserve (`need_gb`).
+- **Checkpoints (owner 2026-12-09).** Wave 2: init, 250, 500, 1K, 2K, 4K, 6K, half and final step, each a complete
+  state (backbone, encoder + its config / language list / profiles, EMA, optimiser, Python / torch / CUDA / flow-loss
+  generators, sampler, configuration, source hashes). Donor admission: init, 250, 500, 1K. Measured sizes: 5.0 GB
+  joint scope, 1.9 - 3.1 GB selective scope.
+- **Integrity audit** (`R9-RNG-AUDIT-Y-HYBRID-V3`, worker A) INTEGRITY_OK: evaluation every 2 / 3 / 6 steps →
+  ≤ 1.1e-6 (rerun noise 8e-7); donor-admission resume (selective scope, twin + invariance terms, EMA) 2.8e-6
+  against rerun noise 2.8e-6, post-resume losses within 1e-6. The formal lane copies run after the parent wait.
+- **Donor-admission chain smoke** PASS on worker A (operational only). Profile of its 27 min: training 50 s;
+  three generations 31 s + 132 s + 168 s for 4 + 12 + 12 clips; CPU scorers 15 s each; preservation 18.5 min.
+  The time was generation at the 240-frame cap (a 6-step parent never ends an utterance) on a GPU shared by three
+  lanes, not scoring. Expected at full size with a trained parent: ≈ 650 clips ≈ 16 min of generation, four model
+  loads, ≈ 8 min of CPU scoring. Change made: the CPU scorers now start as soon as their generation exists and run
+  beside the next GPU stage (same programs, same inputs); `stage_seconds.txt` records each stage. Not done (would
+  need equivalence proof): batched generation, one model load for the four panels.
+- **Wave 1, teacher-forced dev loss** (descriptive): `W1-REPRO` (historical recipe, no dropout) 2K .2713, 2.5K
+  .2677, 3K .2697 → reproduces the historical C curve (2K .2729) with the revision-2 trainer; its unconditional
+  dev loss does NOT drift (0.373 → 0.342). `W1-R9` (lr 5e-5, batch 16, cosine, weight decay) is best at 500 - 1K
+  (.278 raw, .269 EMA) and overfits by 2K (.345): the higher backbone rate is not supported on 2,528 rows.
+- **Time.** With three lanes per GPU a 32K-exposure run takes about 1 h. Holdout families (`W2H-*`, `W2N-*`) run
+  at half exposure (32K); parents stay at 64K.
