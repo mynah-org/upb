@@ -3892,3 +3892,12 @@ Reassessed and NOT queued now (reason, and what would reopen it):
     calibration set becomes `summaries/raw_real_panel_dev.jsonl`. The first calibration file
     (`real_rows_panel_dev.jsonl`) and the first self-test stay on disk, superseded. Cells are re-read after the
     rerun; thresholds unchanged.
+  - Re-read with raw tokens (calibration file sha 54572da1, on both workers; W1-DROP raw tokens relayed):
+    USABLE cells in the panel languages = cs affricate (recall .87, J .86, 37 tokens) and it affricate (.90 /
+    .90, 131). Not usable, thresholds kept: en affricate .66, cs length .52 (the matrix's .73 was on 920 tokens
+    of another set), en length .60, en open-mid .53, it length .20, it open-mid .12, xh length .36, xh
+    aspiration and clicks .00 (never emitted), cs ř 18 tokens, sw / xh affricate 10 - 11 tokens. So the
+    calibrated-contrast outcome of the screen is two affricate cells (34 and 60 matched tokens per condition:
+    only a large change is detectable); every other contrast is NOT_MEASURED with its reason. Self-test
+    W1-DROP 4K vs 2K, EMA, cfg 2: utterance PER +.024 [.008, .039], substitutions .173 → .182, deletions
+    .056 → .066, tail share of deletions .18 → .20 (no tail excess), affricates unchanged.
