@@ -103,3 +103,29 @@ GPU contention behind this change (measured on the queue history of 2026-12-09):
 alone, 48 - 51 with one other GPU job and 18.5 with two; two evaluations side by side total about the solo rate,
 so concurrency buys no generation throughput. Training loses about 15 % (13 -> 15 min per 1,000 steps) from a
 second neighbour. Scoring is about 2 min of a readout and stays on the GPU.
+
+## Original series 2K / 4K / 8K, both arms (appended 2026-12-09 14:00 UTC)
+
+True language, mean PER over cs, en, it, sw, xh; 404 generations per cell.
+
+| arm | step | cfg 1 | cfg 2 | cfg 2 - cfg 1 | long rate cfg 1 | dur ratio cfg 1 / cfg 2 |
+|---|---:|---:|---:|---:|---:|---|
+| B | 2K | .385 | .254 | -.131 | .171 | 1.22 / 0.91 |
+| B | 4K | .341 | .281 | -.060 | .193 | 1.14 / 0.91 |
+| B | 8K | .361 | .345 | -.016 | .040 | 1.00 / 0.87 |
+| C | 2K | .372 | .268 | -.104 | .200 | 1.28 / 0.93 |
+| C | 4K | .328 | .280 | -.048 | .121 | 1.12 / 0.93 |
+| C | 8K | .354 | .335 | -.019 | .025 | 0.98 / 0.86 |
+
+11. Best historical checkpoint is 2K at cfg 2 in both arms (B .254, C .268); cfg 2 degrades monotonically over
+    the three milestones (B .254 / .281 / .345, C .268 / .280 / .335), cfg 1 is best at 4K. 8K is worse than 2K
+    in both arms at cfg 2: the runs overfit (finding 2.2).
+12. The guidance gain shrinks at every milestone in both arms (-.13 / -.06 / -.02 and -.10 / -.05 / -.02) but
+    does not change sign on the mean up to 8K. H1b as stated ("cfg 1 beats cfg 2") is CONTRADICTED at 2K, 4K
+    and 8K on the mean; it holds for single languages at 8K (Italian in both arms). Three milestones per arm,
+    one training run per arm: the shrinking gain is a consistent observation, not yet a fitted trend; 1K, 6K
+    and the guidance sweep are pending.
+13. At cfg 2 durations get shorter with training (ratio .91 -> .87, .93 -> .86): part of the cfg 2 degradation
+    at 8K may be early stopping / deletions rather than phone quality. To be checked on the insertion /
+    deletion split of the recogniser before it is called a guidance effect.
+14. B vs C: within .015 of each other at every milestone and setting. Descriptive only (asymmetric training).
