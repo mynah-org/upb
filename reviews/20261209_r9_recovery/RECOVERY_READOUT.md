@@ -50,3 +50,22 @@ Readings (2K only; later checkpoints are appended below as their jobs finish):
 
 Limits: one recogniser; two seeds; hi / rw / yo not decidable; durations at cfg 1 are 22 - 28 % long, which
 inflates PER through insertions, so part of the cfg 1 deficit is a stopping problem rather than a phone problem.
+
+## 4K, arm C (appended 2026-12-09 11:50 UTC; arm B 4K is being re-run)
+
+| run | condition | mean PER (cs,en,it,sw,xh) | unseen | cs | en | it | sw | xh | cap | long | dur ratio |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| C-4K | upb_true_cfg1 | .328 | .327 | .286 | .232 | .222 | .300 | .602 | .027 | .121 | 1.12 |
+| C-4K | upb_true_cfg2 | .280 | .279 | .258 | .187 | .224 | .243 | .491 | .002 | .037 | 0.93 |
+| C-4K | upb_null_cfg1 | .329 | .328 | .279 | .227 | .242 | .298 | .601 | .032 | .126 | 1.13 |
+| C-4K | upb_null_cfg2 | .276 | .271 | .248 | .186 | .216 | .245 | .483 | .000 | .040 | 0.94 |
+
+7. From 2K to 4K in arm C, cfg 1 improves (.372 -> .328) while cfg 2 gets slightly worse (.268 -> .280): the gap
+   shrinks from .10 to .05. cfg 2 is still ahead at 4K. The direction agrees with the weaker form of H1b (the
+   conditional branch keeps learning while the untrained unconditional branch drifts); the 6K / 8K rows say
+   whether the curves cross.
+8. Language id: still no effect at 4K (at most .004).
+
+Operational note: `R9-RECOVER-B-ORIG-4K` was killed by its 7,200 s limit while generating (three lanes on one
+GPU). The failed entry is kept in the queue history; the limit of the remaining recovery jobs is 14,400 s and the
+job was re-queued. No partial numbers from the killed run are used.
