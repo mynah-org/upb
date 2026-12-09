@@ -30,3 +30,21 @@ Readings:
    .008); unseen sentences equal to all sentences.
 4. Limits: one seed per parent, one recogniser (an independent readout with ZIPA is available on CPU and not
    yet run on these directories), hi / rw / yo exploratory.
+
+## Independent recogniser on the parents (appended 2026-12-09 ≈18:10 UTC)
+
+ZIPA small CTC on CPU (`experiments/r9/v2/independent_per.py`; no shared lineage with the registered
+recogniser), same 404 generations per condition, EMA, all measured. Mean PER over the languages that pass ZIPA's
+own real-speech floor (en, it, sw, xh); absolute values are not comparable with the table above.
+
+| parent | cfg 1 | cfg 2 | en | it | sw | xh (cfg 2) | rw (cfg 2) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| W2-HYBRID | .337 | .250 | .274 | .210 | .161 | .354 | .235 |
+| W2-FLAT | .334 | .246 | .275 | .202 | .169 | .341 | .218 |
+
+5. The independent recogniser gives the same two readings: HYBRID equals FLAT at cfg 2 (.250 vs .246, per
+   language within .014) and cfg 2 is better than cfg 1 by about .09 in both. Reading 1 does not depend on the
+   registered recogniser.
+6. Against the wave-1 baseline on the same instrument (W1-DROP 4K, EMA, cfg 2: .235 on 188 generations, a
+   subset of these rows): the admitted-pool parents are not better (.246 - .250). Different row counts, so this
+   is a plausibility check only; Xhosa is the language that moves (.27 -> .34 - .35).
