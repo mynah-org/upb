@@ -1,0 +1,8 @@
+FIT cfg items 2 neg-only items 0 frames 124 pos 78 cos to original 0.9541 bias 9.485 shift 4.950000000000001
+
+fit ALL|all|adapted                    orig: n 2 early 0.00 late 0.00 med 0.19 refit: n 2 early 0.00 late 0.00 med -0.01
+fit ALL|all|all                        orig: n 2 early 0.00 late 0.00 med 0.19 refit: n 2 early 0.00 late 0.00 med -0.01
+fit ALL|cfg2|all                       orig: n 2 early 0.00 late 0.00 med 0.19 refit: n 2 early 0.00 late 0.00 med -0.01
+fit ta_short|all|all                   orig: n 2 early 0.00 late 0.00 med 0.19 refit: n 2 early 0.00 late 0.00 med -0.01
+cos(orig, refit) 0.9541  bias -0.337 -> 9.485
+DONE

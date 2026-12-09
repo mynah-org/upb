@@ -1,0 +1,41 @@
+{
+ "schema": "upb-preserve-gate/1",
+ "status": "PASS",
+ "decides": "b",
+ "source": "/home/gabriele/fable-upb-staging/regression/u7_redundancy/smoke/runs/U7SMK-F-eval-inlang-20261204T000000Z/gen_pres",
+ "models": {
+  "b": {
+   "status": "PASS",
+   "pooled_paired_delta": -0.010204081632653045,
+   "ci95": [
+    -0.030612244897959134,
+    0.0
+   ],
+   "n": 4,
+   "voice_cos_delta": 0.0001,
+   "cap_delta": 0.0,
+   "valid_languages_over_0.10": {},
+   "by_language": {
+    "am": {
+     "delta": 0.0,
+     "base": 0.625,
+     "n": 2,
+     "valid": false
+    },
+    "ha": {
+     "delta": -0.0204,
+     "base": 0.5204,
+     "n": 2,
+     "valid": false
+    }
+   },
+   "target_deltas": {}
+  }
+ },
+ "not_covered": [
+  "contrast preservation of earlier acquisitions",
+  "prompt leakage",
+  "onset"
+ ],
+ "rule": "Deterministic preservation gate for a backbone adaptation (rule fixed 2026-12-03 before the corrected-replay result).\nusage: preserve_gate.py EVAL_GEN_DIR OUT.json MODEL [MODEL ...]   (first MODEL decides the status; others are reported)\nReads per.json / preservation.json written by the evaluation job; reference = \"base\" (immutable Mixed23), role eval_replay.\nPASS: pooled paired phone-error delta upper 95% bound <= +0.03 AND no recogniser-valid language with delta > +0.10\n      AND voice-similarity drop <= 0.02 AND cap-rate increase <= 0.02.\nFAIL: pooled delta lower bound > 0 and mean > +0.03, or voice / cap limit broken.\nINCONCLUSIVE otherwise. Languages outside the recogniser's valid set are listed as exploratory and never decide."
+}

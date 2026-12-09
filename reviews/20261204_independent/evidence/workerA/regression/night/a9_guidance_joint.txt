@@ -1,0 +1,421 @@
+# Track A9 guidance joint table  rows 2422  sets {'onset': 868, 'echo': 616, 'short': 616, 'sent23': 322}
+run: {"units_done": 173, "units_planned": 173, "stopped": null, "minutes": 61.6, "head_note": "refit2 = /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt"}
+head: refit2 = /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt
+measures (separate columns, never merged): onset_first_bad = utterance-initial carrier: first target phone wrong/missing (onset set); onset_first_bad_words = isolated held-out words: first phone wrong/missing; echo_leak = mean share of prompt-only phone 3-grams (lower bound); echo_any = share of outputs with any prompt-only 3-gram; echo_per = phone error on the echo set (short sentences, exploratory outside cs/de/en/es/fr/it); empty = no speech; incomplete = last reference phone not reached; trail>0.6 = trailing silence > 0.6 s; cap = frame cap hit (never ended); dur_s = duration, s; dur_short_s = duration on the short sets, s; voice_cos = log-mel speaker-similarity proxy vs prompt (non-empty outputs); sent_per_cal = normal sentences, calibrated languages; sent_per_other = normal sentences, other languages (EXPLORATORY); sent_empty_or_incomplete = normal sentences: empty or incomplete
+rows whose text was in an EOS-head fit set (excluded from empty/incomplete/trail/cap/dur/voice_cos): 574
+serving cost: branches per frame (joint 2, tv 2, vt 3 = +50 %); e (tv first 4 frames then joint) needs the null branch's cache kept in step, i.e. 3 branches during the first 4 frames unless caught up
+
+## mixed23: mean (n)
+rule                      br   onset_first_b  onset_first_b      echo_leak       echo_any       echo_per          empty     incomplete      trail>0.6            cap          dur_s    dur_short_s      voice_cos   sent_per_cal  sent_per_othe  sent_empty_or
+a_joint2                  2        0.210(62)      0.375(16)      0.014(44)      0.159(44)      0.276(44)     0.000(132)     0.091(132)     0.000(132)     0.000(132)     1.984(132)      1.412(66)     0.976(132)       0.198(6)      0.419(17)      0.304(23)
+b_joint3                  2        0.516(62)      0.625(16)      0.015(44)      0.136(44)      0.283(44)     0.000(132)     0.023(132)     0.000(132)     0.000(132)     1.893(132)      1.358(66)     0.970(132)       0.265(6)      0.436(17)      0.130(23)
+c_joint2x4then3           2        0.258(62)      0.375(16)      0.011(44)      0.114(44)      0.293(44)     0.000(132)     0.015(132)     0.000(132)     0.000(132)     1.972(132)      1.404(66)     0.973(132)       0.145(6)      0.427(17)      0.087(23)
+d_tv3                     2        0.210(62)      0.375(16)      0.018(44)      0.159(44)      0.237(44)     0.000(132)     0.053(132)     0.000(132)     0.000(132)     1.841(132)      1.337(66)     0.963(132)       0.258(6)      0.445(17)      0.261(23)
+e_tv3x4then_joint2        2        0.113(62)      0.438(16)      0.033(44)      0.182(44)      0.290(44)     0.000(132)     0.061(132)     0.000(132)     0.000(132)     1.967(132)      1.354(66)     0.970(132)       0.162(6)      0.401(17)      0.174(23)
+f_vt_t3_v1                3        0.226(62)      0.500(16)      0.014(44)      0.136(44)      0.225(44)     0.000(132)     0.045(132)     0.000(132)     0.000(132)     1.867(132)      1.307(66)     0.960(132)       0.102(6)      0.429(17)      0.174(23)
+g_served_orig_short_safe  2        0.516(62)      0.625(16)      0.012(44)      0.114(44)      0.291(44)     0.000(132)     0.015(132)     0.098(132)     0.000(132)     2.021(132)      1.455(66)     0.973(132)       0.135(6)      0.434(17)      0.087(23)
+
+## upb23_s1: mean (n)
+rule                      br   onset_first_b  onset_first_b      echo_leak       echo_any       echo_per          empty     incomplete      trail>0.6            cap          dur_s    dur_short_s      voice_cos   sent_per_cal  sent_per_othe  sent_empty_or
+a_joint2                  2        0.242(62)      0.500(16)      0.025(44)      0.159(44)      0.361(44)     0.008(132)     0.098(132)     0.000(132)     0.000(132)     1.944(132)      1.485(66)     0.979(131)       0.303(6)      0.378(17)      0.348(23)
+b_joint3                  2        0.419(62)      0.500(16)      0.008(44)      0.114(44)      0.257(44)     0.015(132)     0.083(132)     0.000(132)     0.000(132)     1.970(132)      1.389(66)     0.971(130)       0.122(6)      0.432(17)      0.261(23)
+c_joint2x4then3           2        0.226(62)      0.438(16)      0.025(44)      0.227(44)      0.337(44)     0.008(132)     0.038(132)     0.000(132)     0.000(132)     2.010(132)      1.468(66)     0.976(131)       0.163(6)      0.404(17)      0.174(23)
+d_tv3                     2        0.161(62)      0.250(16)      0.013(44)      0.136(44)      0.257(44)     0.045(132)     0.083(132)     0.000(132)     0.000(132)     1.833(132)      1.337(66)     0.967(126)       0.105(6)      0.441(17)      0.217(23)
+e_tv3x4then_joint2        2        0.177(62)      0.312(16)      0.046(44)      0.250(44)      0.322(44)     0.023(132)     0.053(132)     0.000(132)     0.000(132)     1.950(132)      1.394(66)     0.973(129)       0.125(6)      0.390(17)      0.174(23)
+f_vt_t3_v1                3        0.274(62)      0.438(16)      0.011(44)      0.136(44)      0.230(44)     0.000(132)     0.038(132)     0.000(132)     0.000(132)     1.847(132)      1.375(66)     0.963(132)       0.233(6)      0.408(17)      0.174(23)
+g_served_orig_short_safe  2        0.435(62)      0.562(16)      0.007(44)      0.091(44)      0.266(44)     0.015(132)     0.121(132)     0.038(132)     0.000(132)     1.979(132)      1.390(66)     0.970(130)       0.140(6)      0.428(17)      0.261(23)
+
+## paired vs a_joint2, mixed23: diff [95 % CI] (items); negative = fewer failures / lower error; for voice_cos positive = closer to the prompt
+b_joint3 (branches 2):
+    onset_first_bad +0.306 [+0.129,+0.484] (31) *
+    onset_first_bad_words +0.250 [+0.000,+0.500] (16)
+    echo_leak +0.001 [-0.017,+0.019] (22)
+    echo_any -0.023 [-0.136,+0.045] (22)
+    echo_per +0.007 [-0.047,+0.058] (22)
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete -0.071 [-0.122,-0.031] (98) *
+    trail>0.6 +0.000 [+0.000,+0.000] (98)
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.091 [-0.196,+0.025] (98)
+    dur_short_s -0.056 [-0.120,-0.007] (54) *
+    voice_cos -0.006 [-0.009,-0.004] (98) *
+    sent_per_cal +0.067 [-0.017,+0.195] (6)
+    sent_per_other +0.017 [-0.038,+0.076] (17)
+    sent_empty_or_incomplete -0.174 [-0.348,-0.043] (23) *
+c_joint2x4then3 (branches 2):
+    onset_first_bad +0.048 [-0.032,+0.145] (31)
+    onset_first_bad_words +0.000 [+0.000,+0.000] (16)
+    echo_leak -0.003 [-0.019,+0.014] (22)
+    echo_any -0.045 [-0.159,+0.045] (22)
+    echo_per +0.016 [-0.015,+0.048] (22)
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete -0.082 [-0.138,-0.036] (98) *
+    trail>0.6 +0.000 [+0.000,+0.000] (98)
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.004 [-0.110,+0.127] (98)
+    dur_short_s -0.010 [-0.039,+0.012] (54)
+    voice_cos -0.003 [-0.004,-0.002] (98) *
+    sent_per_cal -0.053 [-0.152,+0.038] (6)
+    sent_per_other +0.008 [-0.062,+0.067] (17)
+    sent_empty_or_incomplete -0.217 [-0.391,-0.043] (23) *
+d_tv3 (branches 2):
+    onset_first_bad +0.000 [-0.129,+0.129] (31)
+    onset_first_bad_words +0.000 [-0.250,+0.250] (16)
+    echo_leak +0.005 [-0.004,+0.020] (22)
+    echo_any +0.000 [-0.068,+0.068] (22)
+    echo_per -0.039 [-0.075,-0.007] (22) *
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete -0.036 [-0.097,+0.031] (98)
+    trail>0.6 +0.000 [+0.000,+0.000] (98)
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.173 [-0.344,-0.033] (98) *
+    dur_short_s -0.086 [-0.162,-0.028] (54) *
+    voice_cos -0.014 [-0.019,-0.010] (98) *
+    sent_per_cal +0.060 [-0.090,+0.292] (6)
+    sent_per_other +0.025 [-0.045,+0.101] (17)
+    sent_empty_or_incomplete -0.043 [-0.261,+0.174] (23)
+e_tv3x4then_joint2 (branches 2):
+    onset_first_bad -0.097 [-0.210,+0.016] (31)
+    onset_first_bad_words +0.062 [-0.125,+0.250] (16)
+    echo_leak +0.020 [-0.001,+0.053] (22)
+    echo_any +0.023 [-0.045,+0.091] (22)
+    echo_per +0.014 [-0.015,+0.044] (22)
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete -0.036 [-0.087,+0.010] (98)
+    trail>0.6 +0.000 [+0.000,+0.000] (98)
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.004 [-0.103,+0.136] (98)
+    dur_short_s -0.068 [-0.140,-0.015] (54) *
+    voice_cos -0.007 [-0.011,-0.004] (98) *
+    sent_per_cal -0.037 [-0.097,+0.000] (6)
+    sent_per_other -0.019 [-0.074,+0.032] (17)
+    sent_empty_or_incomplete -0.130 [-0.261,+0.000] (23)
+f_vt_t3_v1 (branches 3):
+    onset_first_bad +0.016 [-0.113,+0.145] (31)
+    onset_first_bad_words +0.125 [-0.125,+0.375] (16)
+    echo_leak -0.000 [-0.018,+0.017] (22)
+    echo_any -0.023 [-0.159,+0.091] (22)
+    echo_per -0.052 [-0.100,-0.011] (22) *
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete -0.041 [-0.102,+0.015] (98)
+    trail>0.6 +0.000 [+0.000,+0.000] (98)
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.109 [-0.216,+0.016] (98)
+    dur_short_s -0.115 [-0.189,-0.057] (54) *
+    voice_cos -0.018 [-0.023,-0.014] (98) *
+    sent_per_cal -0.097 [-0.180,-0.022] (6) *
+    sent_per_other +0.010 [-0.059,+0.072] (17)
+    sent_empty_or_incomplete -0.130 [-0.304,+0.043] (23)
+g_served_orig_short_safe (branches 2):
+    onset_first_bad +0.306 [+0.129,+0.484] (31) *
+    onset_first_bad_words +0.250 [+0.000,+0.562] (16)
+    echo_leak -0.001 [-0.017,+0.011] (22)
+    echo_any -0.045 [-0.136,+0.000] (22)
+    echo_per +0.015 [-0.035,+0.064] (22)
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete -0.082 [-0.133,-0.036] (98) *
+    trail>0.6 +0.102 [+0.046,+0.163] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s +0.056 [-0.056,+0.186] (98)
+    dur_short_s +0.050 [-0.050,+0.155] (54)
+    voice_cos -0.003 [-0.007,+0.000] (98)
+    sent_per_cal -0.063 [-0.158,+0.027] (6)
+    sent_per_other +0.014 [-0.043,+0.072] (17)
+    sent_empty_or_incomplete -0.217 [-0.391,-0.043] (23) *
+
+## paired vs a_joint2, upb23_s1: diff [95 % CI] (items); negative = fewer failures / lower error; for voice_cos positive = closer to the prompt
+b_joint3 (branches 2):
+    onset_first_bad +0.177 [+0.032,+0.323] (31) *
+    onset_first_bad_words +0.000 [-0.312,+0.312] (16)
+    echo_leak -0.017 [-0.043,+0.006] (22)
+    echo_any -0.045 [-0.182,+0.068] (22)
+    echo_per -0.104 [-0.176,-0.036] (22) *
+    empty +0.015 [-0.010,+0.051] (98)
+    incomplete -0.005 [-0.066,+0.056] (98)
+    trail>0.6 +0.000 [+0.000,+0.000] (98)
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s +0.049 [-0.082,+0.222] (98)
+    dur_short_s -0.099 [-0.182,-0.030] (54) *
+    voice_cos -0.008 [-0.013,-0.005] (96) *
+    sent_per_cal -0.182 [-0.385,+0.015] (6)
+    sent_per_other +0.054 [-0.012,+0.115] (17)
+    sent_empty_or_incomplete -0.087 [-0.304,+0.130] (23)
+c_joint2x4then3 (branches 2):
+    onset_first_bad -0.016 [-0.065,+0.032] (31)
+    onset_first_bad_words -0.062 [-0.188,+0.000] (16)
+    echo_leak +0.000 [-0.025,+0.025] (22)
+    echo_any +0.068 [-0.068,+0.205] (22)
+    echo_per -0.024 [-0.076,+0.041] (22)
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete -0.066 [-0.122,-0.020] (98) *
+    trail>0.6 +0.000 [+0.000,+0.000] (98)
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s +0.088 [-0.030,+0.247] (98)
+    dur_short_s -0.016 [-0.062,+0.019] (54)
+    voice_cos -0.003 [-0.004,-0.002] (98) *
+    sent_per_cal -0.140 [-0.338,+0.047] (6)
+    sent_per_other +0.026 [-0.025,+0.074] (17)
+    sent_empty_or_incomplete -0.174 [-0.348,-0.043] (23) *
+d_tv3 (branches 2):
+    onset_first_bad -0.081 [-0.226,+0.048] (31)
+    onset_first_bad_words -0.250 [-0.500,+0.000] (16)
+    echo_leak -0.012 [-0.040,+0.013] (22)
+    echo_any -0.023 [-0.136,+0.114] (22)
+    echo_per -0.104 [-0.239,+0.022] (22)
+    empty +0.036 [+0.000,+0.077] (98)
+    incomplete -0.020 [-0.082,+0.041] (98)
+    trail>0.6 +0.000 [+0.000,+0.000] (98)
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.113 [-0.264,+0.070] (98)
+    dur_short_s -0.155 [-0.243,-0.082] (54) *
+    voice_cos -0.012 [-0.018,-0.008] (95) *
+    sent_per_cal -0.198 [-0.393,-0.007] (6) *
+    sent_per_other +0.063 [+0.012,+0.126] (17) *
+    sent_empty_or_incomplete -0.130 [-0.261,+0.000] (23)
+e_tv3x4then_joint2 (branches 2):
+    onset_first_bad -0.065 [-0.194,+0.065] (31)
+    onset_first_bad_words -0.188 [-0.500,+0.125] (16)
+    echo_leak +0.021 [-0.006,+0.057] (22)
+    echo_any +0.091 [-0.023,+0.227] (22)
+    echo_per -0.039 [-0.166,+0.080] (22)
+    empty +0.015 [-0.005,+0.046] (98)
+    incomplete -0.051 [-0.107,+0.005] (98)
+    trail>0.6 +0.000 [+0.000,+0.000] (98)
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s +0.028 [-0.102,+0.198] (98)
+    dur_short_s -0.091 [-0.170,-0.030] (54) *
+    voice_cos -0.007 [-0.013,-0.003] (97) *
+    sent_per_cal -0.178 [-0.360,-0.005] (6) *
+    sent_per_other +0.012 [-0.025,+0.043] (17)
+    sent_empty_or_incomplete -0.174 [-0.348,-0.043] (23) *
+f_vt_t3_v1 (branches 3):
+    onset_first_bad +0.032 [-0.129,+0.194] (31)
+    onset_first_bad_words -0.062 [-0.312,+0.188] (16)
+    echo_leak -0.014 [-0.043,+0.009] (22)
+    echo_any -0.023 [-0.182,+0.114] (22)
+    echo_per -0.131 [-0.248,-0.029] (22) *
+    empty -0.005 [-0.015,+0.000] (98)
+    incomplete -0.066 [-0.117,-0.020] (98) *
+    trail>0.6 +0.000 [+0.000,+0.000] (98)
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.105 [-0.221,+0.030] (98)
+    dur_short_s -0.118 [-0.194,-0.053] (54) *
+    voice_cos -0.017 [-0.023,-0.012] (98) *
+    sent_per_cal -0.070 [-0.263,+0.090] (6)
+    sent_per_other +0.030 [-0.023,+0.079] (17)
+    sent_empty_or_incomplete -0.174 [-0.348,-0.043] (23) *
+g_served_orig_short_safe (branches 2):
+    onset_first_bad +0.194 [+0.048,+0.339] (31) *
+    onset_first_bad_words +0.062 [-0.188,+0.312] (16)
+    echo_leak -0.018 [-0.045,+0.003] (22)
+    echo_any -0.068 [-0.182,+0.045] (22)
+    echo_per -0.095 [-0.175,-0.023] (22) *
+    empty +0.015 [-0.010,+0.051] (98)
+    incomplete +0.031 [-0.041,+0.097] (98)
+    trail>0.6 +0.036 [+0.005,+0.077] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s +0.062 [-0.088,+0.237] (98)
+    dur_short_s -0.094 [-0.188,-0.021] (54) *
+    voice_cos -0.009 [-0.014,-0.006] (96) *
+    sent_per_cal -0.163 [-0.375,+0.042] (6)
+    sent_per_other +0.051 [-0.013,+0.116] (17)
+    sent_empty_or_incomplete -0.087 [-0.304,+0.087] (23)
+
+## paired vs g_served_orig_short_safe, mixed23: diff [95 % CI] (items); negative = fewer failures / lower error; for voice_cos positive = closer to the prompt
+a_joint2 (branches 2):
+    onset_first_bad -0.306 [-0.484,-0.129] (31) *
+    onset_first_bad_words -0.250 [-0.500,+0.000] (16)
+    echo_leak +0.001 [-0.010,+0.018] (22)
+    echo_any +0.045 [+0.000,+0.136] (22)
+    echo_per -0.015 [-0.063,+0.035] (22)
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete +0.082 [+0.036,+0.138] (98) *
+    trail>0.6 -0.102 [-0.163,-0.051] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.056 [-0.189,+0.060] (98)
+    dur_short_s -0.050 [-0.153,+0.050] (54)
+    voice_cos +0.003 [-0.000,+0.007] (98)
+    sent_per_cal +0.063 [-0.028,+0.163] (6)
+    sent_per_other -0.014 [-0.071,+0.043] (17)
+    sent_empty_or_incomplete +0.217 [+0.043,+0.391] (23) *
+b_joint3 (branches 2):
+    onset_first_bad +0.000 [+0.000,+0.000] (31)
+    onset_first_bad_words +0.000 [+0.000,+0.000] (16)
+    echo_leak +0.003 [+0.000,+0.008] (22)
+    echo_any +0.023 [+0.000,+0.068] (22)
+    echo_per -0.008 [-0.026,+0.005] (22)
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete +0.010 [+0.000,+0.031] (98)
+    trail>0.6 -0.102 [-0.158,-0.051] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.147 [-0.259,-0.055] (98) *
+    dur_short_s -0.107 [-0.213,-0.028] (54) *
+    voice_cos -0.003 [-0.007,-0.000] (98)
+    sent_per_cal +0.130 [+0.000,+0.340] (6)
+    sent_per_other +0.003 [-0.002,+0.008] (17)
+    sent_empty_or_incomplete +0.043 [+0.000,+0.130] (23)
+c_joint2x4then3 (branches 2):
+    onset_first_bad -0.258 [-0.419,-0.097] (31) *
+    onset_first_bad_words -0.250 [-0.500,+0.000] (16)
+    echo_leak -0.001 [-0.007,+0.005] (22)
+    echo_any +0.000 [-0.068,+0.068] (22)
+    echo_per +0.002 [-0.032,+0.037] (22)
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete +0.000 [+0.000,+0.000] (98)
+    trail>0.6 -0.102 [-0.163,-0.051] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.060 [-0.132,+0.013] (98)
+    dur_short_s -0.061 [-0.167,+0.044] (54)
+    voice_cos -0.000 [-0.004,+0.004] (98)
+    sent_per_cal +0.010 [-0.025,+0.040] (6)
+    sent_per_other -0.006 [-0.041,+0.024] (17)
+    sent_empty_or_incomplete +0.000 [+0.000,+0.000] (23)
+d_tv3 (branches 2):
+    onset_first_bad -0.306 [-0.452,-0.145] (31) *
+    onset_first_bad_words -0.250 [-0.500,+0.000] (16)
+    echo_leak +0.006 [-0.005,+0.021] (22)
+    echo_any +0.045 [-0.045,+0.159] (22)
+    echo_per -0.054 [-0.123,+0.005] (22)
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete +0.046 [+0.000,+0.097] (98)
+    trail>0.6 -0.102 [-0.163,-0.051] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.230 [-0.436,-0.084] (98) *
+    dur_short_s -0.136 [-0.244,-0.044] (54) *
+    voice_cos -0.011 [-0.015,-0.007] (98) *
+    sent_per_cal +0.123 [-0.043,+0.420] (6)
+    sent_per_other +0.011 [-0.061,+0.107] (17)
+    sent_empty_or_incomplete +0.174 [+0.000,+0.391] (23)
+e_tv3x4then_joint2 (branches 2):
+    onset_first_bad -0.403 [-0.565,-0.242] (31) *
+    onset_first_bad_words -0.188 [-0.438,+0.062] (16)
+    echo_leak +0.021 [-0.003,+0.064] (22)
+    echo_any +0.068 [-0.023,+0.182] (22)
+    echo_per -0.001 [-0.053,+0.061] (22)
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete +0.046 [+0.000,+0.097] (98)
+    trail>0.6 -0.102 [-0.163,-0.051] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.060 [-0.145,+0.031] (98)
+    dur_short_s -0.119 [-0.224,-0.033] (54) *
+    voice_cos -0.004 [-0.008,-0.000] (98)
+    sent_per_cal +0.027 [-0.050,+0.128] (6)
+    sent_per_other -0.033 [-0.079,+0.005] (17)
+    sent_empty_or_incomplete +0.087 [-0.087,+0.261] (23)
+f_vt_t3_v1 (branches 3):
+    onset_first_bad -0.290 [-0.452,-0.129] (31) *
+    onset_first_bad_words -0.125 [-0.375,+0.125] (16)
+    echo_leak +0.001 [-0.004,+0.008] (22)
+    echo_any +0.023 [-0.045,+0.091] (22)
+    echo_per -0.066 [-0.129,-0.016] (22) *
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete +0.041 [+0.010,+0.082] (98) *
+    trail>0.6 -0.102 [-0.163,-0.051] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.165 [-0.237,-0.095] (98) *
+    dur_short_s -0.165 [-0.273,-0.086] (54) *
+    voice_cos -0.014 [-0.019,-0.010] (98) *
+    sent_per_cal -0.033 [-0.072,+0.002] (6)
+    sent_per_other -0.004 [-0.030,+0.023] (17)
+    sent_empty_or_incomplete +0.087 [+0.000,+0.217] (23)
+
+## paired vs g_served_orig_short_safe, upb23_s1: diff [95 % CI] (items); negative = fewer failures / lower error; for voice_cos positive = closer to the prompt
+a_joint2 (branches 2):
+    onset_first_bad -0.194 [-0.323,-0.065] (31) *
+    onset_first_bad_words -0.062 [-0.312,+0.188] (16)
+    echo_leak +0.018 [-0.003,+0.044] (22)
+    echo_any +0.068 [-0.023,+0.205] (22)
+    echo_per +0.095 [+0.025,+0.173] (22) *
+    empty -0.015 [-0.051,+0.010] (98)
+    incomplete -0.031 [-0.102,+0.041] (98)
+    trail>0.6 -0.036 [-0.077,-0.005] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.062 [-0.238,+0.083] (98)
+    dur_short_s +0.094 [+0.021,+0.184] (54) *
+    voice_cos +0.009 [+0.006,+0.014] (96) *
+    sent_per_cal +0.163 [-0.048,+0.390] (6)
+    sent_per_other -0.051 [-0.115,+0.011] (17)
+    sent_empty_or_incomplete +0.087 [-0.087,+0.304] (23)
+b_joint3 (branches 2):
+    onset_first_bad -0.016 [-0.048,+0.000] (31)
+    onset_first_bad_words -0.062 [-0.188,+0.000] (16)
+    echo_leak +0.001 [+0.000,+0.003] (22)
+    echo_any +0.023 [+0.000,+0.068] (22)
+    echo_per -0.009 [-0.033,+0.008] (22)
+    empty +0.000 [+0.000,+0.000] (98)
+    incomplete -0.036 [-0.082,+0.005] (98)
+    trail>0.6 -0.036 [-0.077,-0.005] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.013 [-0.080,+0.045] (98)
+    dur_short_s -0.005 [-0.035,+0.021] (54)
+    voice_cos +0.001 [+0.000,+0.003] (96)
+    sent_per_cal -0.018 [-0.055,+0.000] (6)
+    sent_per_other +0.004 [-0.004,+0.014] (17)
+    sent_empty_or_incomplete +0.000 [-0.130,+0.130] (23)
+c_joint2x4then3 (branches 2):
+    onset_first_bad -0.210 [-0.371,-0.048] (31) *
+    onset_first_bad_words -0.125 [-0.438,+0.188] (16)
+    echo_leak +0.018 [+0.001,+0.041] (22) *
+    echo_any +0.136 [+0.023,+0.273] (22) *
+    echo_per +0.071 [+0.008,+0.145] (22) *
+    empty -0.015 [-0.046,+0.010] (98)
+    incomplete -0.097 [-0.168,-0.036] (98) *
+    trail>0.6 -0.036 [-0.071,-0.005] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s +0.026 [-0.042,+0.091] (98)
+    dur_short_s +0.078 [+0.019,+0.151] (54) *
+    voice_cos +0.006 [+0.003,+0.011] (96) *
+    sent_per_cal +0.023 [-0.015,+0.063] (6)
+    sent_per_other -0.024 [-0.067,+0.022] (17)
+    sent_empty_or_incomplete -0.087 [-0.261,+0.087] (23)
+d_tv3 (branches 2):
+    onset_first_bad -0.274 [-0.419,-0.145] (31) *
+    onset_first_bad_words -0.312 [-0.688,+0.062] (16)
+    echo_leak +0.005 [-0.002,+0.015] (22)
+    echo_any +0.045 [-0.023,+0.136] (22)
+    echo_per -0.009 [-0.116,+0.092] (22)
+    empty +0.020 [-0.026,+0.071] (98)
+    incomplete -0.051 [-0.117,+0.020] (98)
+    trail>0.6 -0.036 [-0.077,-0.005] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.175 [-0.363,-0.038] (98) *
+    dur_short_s -0.061 [-0.107,-0.016] (54) *
+    voice_cos -0.002 [-0.005,+0.002] (93)
+    sent_per_cal -0.035 [-0.060,-0.015] (6) *
+    sent_per_other +0.012 [-0.062,+0.105] (17)
+    sent_empty_or_incomplete -0.043 [-0.217,+0.087] (23)
+e_tv3x4then_joint2 (branches 2):
+    onset_first_bad -0.258 [-0.403,-0.145] (31) *
+    onset_first_bad_words -0.250 [-0.625,+0.188] (16)
+    echo_leak +0.039 [+0.006,+0.078] (22) *
+    echo_any +0.159 [+0.045,+0.295] (22) *
+    echo_per +0.056 [-0.058,+0.169] (22)
+    empty +0.000 [-0.041,+0.036] (98)
+    incomplete -0.082 [-0.158,-0.010] (98) *
+    trail>0.6 -0.036 [-0.071,-0.005] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.034 [-0.122,+0.042] (98)
+    dur_short_s +0.003 [-0.053,+0.064] (54)
+    voice_cos +0.004 [+0.001,+0.007] (95) *
+    sent_per_cal -0.015 [-0.063,+0.038] (6)
+    sent_per_other -0.038 [-0.095,+0.020] (17)
+    sent_empty_or_incomplete -0.087 [-0.304,+0.130] (23)
+f_vt_t3_v1 (branches 3):
+    onset_first_bad -0.161 [-0.323,-0.016] (31) *
+    onset_first_bad_words -0.125 [-0.438,+0.188] (16)
+    echo_leak +0.004 [-0.000,+0.010] (22)
+    echo_any +0.045 [+0.000,+0.114] (22)
+    echo_per -0.037 [-0.100,+0.018] (22)
+    empty -0.020 [-0.051,+0.000] (98)
+    incomplete -0.097 [-0.163,-0.036] (98) *
+    trail>0.6 -0.036 [-0.077,-0.005] (98) *
+    cap +0.000 [+0.000,+0.000] (98)
+    dur_s -0.167 [-0.316,-0.053] (98) *
+    dur_short_s -0.024 [-0.070,+0.021] (54)
+    voice_cos -0.005 [-0.009,-0.000] (96)
+    sent_per_cal +0.093 [-0.038,+0.300] (6)
+    sent_per_other -0.021 [-0.068,+0.026] (17)
+    sent_empty_or_incomplete -0.087 [-0.261,+0.087] (23)
+
+* = 95 % interval excludes 0. A rule with 3 branches/frame that wins is a candidate for offline distillation, not for serving.
+NOT VERIFIED by listening; recogniser-based measures only.

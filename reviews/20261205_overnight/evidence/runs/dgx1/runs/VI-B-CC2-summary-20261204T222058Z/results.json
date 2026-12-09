@@ -1,0 +1,56 @@
+{
+ "status": "COMPLETE",
+ "mode": "cc2",
+ "missing_labels": [
+  "CC2",
+  "N15"
+ ],
+ "readings": [
+  "VD: PARTIAL: host reuse improved vs K1 / gate reduced, success criterion not met",
+  "RS: FAIL (cost): in-language access not retained "
+ ],
+ "arms": {
+  "VD": {
+   "ratio_ok": false,
+   "floor_ok": true,
+   "inlang_ret_mean": 0.994,
+   "inlang_ret": {
+    "ħ|h": 1.0,
+    "ħ|χ": 1.01,
+    "ʕ|ħ": 1.0,
+    "ʕ|ʁ": 1.0,
+    "q|k": 0.962,
+    "ðˤ|ð": 0.974,
+    "zˤ|z": 1.0
+   },
+   "inlang_ok": true,
+   "preserve": "PRESERVED",
+   "host_gain_vs_K1_holds": true,
+   "gate_reduced_vs_K1": true,
+   "verdict": "PARTIAL: host reuse improved vs K1 / gate reduced, success criterion not met"
+  },
+  "RS": {
+   "ratio_ok": false,
+   "floor_ok": false,
+   "inlang_ret_mean": 0.86,
+   "inlang_ret": {
+    "ħ|h": 0.907,
+    "ħ|χ": 0.979,
+    "ʕ|ħ": 0.962,
+    "ʕ|ʁ": 0.982,
+    "q|k": 0.654,
+    "ðˤ|ð": 0.779,
+    "zˤ|z": 0.696
+   },
+   "inlang_ok": false,
+   "preserve": "PRESERVED",
+   "host_gain_vs_K1_holds": false,
+   "gate_reduced_vs_K1": true,
+   "verdict": "FAIL (cost): in-language access not retained "
+  }
+ },
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/night/VI_B_CC2.txt",
+  "/home/gabriele/fable-upb-staging/regression/night/VI_B_CC2.json"
+ ]
+}

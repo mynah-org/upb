@@ -1,0 +1,5 @@
+pass1 done 2 texts; fold sizes {0: 0, 1: 86} cross-fit False 7
+phase done R_host 2 / 2 skipped 0 10
+phase done D_mark1 2 / 2 skipped 0 24
+phase done D_all 2 / 2 skipped 0 39
+DONE 6 stopped None s 39

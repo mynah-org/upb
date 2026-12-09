@@ -1,0 +1,9 @@
+3cab5b8 Integrate the clean-room zu yo ha lg rw packs into the v2 tables
+a8f8809 Resolve v2 word boundaries, validate label structure, compare with pre-rules
+01bed57 Clean v2 rule-table output of in-word punctuation, digits and symbols
+7caab7f Version the G2P rule tables and select them by the model's manifest
+d71078e Record the maturity, provenance and unresolved features of the G2P tables
+4942555 Document the reviewed G2P tables, their relabel agreement and open debt
+bbbec40 Apply the independent review's fixes to the G2P rule tables
+c3c7bd7 Label all nine African languages from the G2P rule tables
+ec71eb0 Fix Hausa, Luganda and Kinyarwanda G2P tables for direct relabelling

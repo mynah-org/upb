@@ -1,0 +1,76 @@
+{
+ "by_lang": {
+  "am": {
+   "items": 24
+  },
+  "cs": {
+   "items": 20
+  },
+  "de": {
+   "items": 20
+  },
+  "en": {
+   "items": 20
+  },
+  "es": {
+   "items": 20
+  },
+  "et": {
+   "items": 20
+  },
+  "fr": {
+   "items": 20
+  },
+  "ha": {
+   "items": 24
+  },
+  "hi": {
+   "items": 20
+  },
+  "it": {
+   "items": 20
+  },
+  "ko": {
+   "items": 20
+  },
+  "lg": {
+   "items": 24
+  },
+  "nl": {
+   "items": 20
+  },
+  "pl": {
+   "items": 20
+  },
+  "pt": {
+   "items": 20
+  },
+  "ru": {
+   "items": 20
+  },
+  "rw": {
+   "items": 24
+  },
+  "sn": {
+   "items": 32
+  },
+  "sw": {
+   "items": 24
+  },
+  "tr": {
+   "items": 20
+  },
+  "xh": {
+   "items": 32
+  },
+  "yo": {
+   "items": 24
+  },
+  "zu": {
+   "items": 24
+  }
+ },
+ "examples": [],
+ "speaker_disjoint": "NOT VERIFIED (FLEURS has no speaker ids)",
+ "verdict": "PASS"
+}

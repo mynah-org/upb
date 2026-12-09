@@ -1,0 +1,625 @@
+{
+ "rule": "Dev-cell power / precision (CPU; coordinator item 3; hold split untouched). For each dev cell of the frozen readouts\n(candidate vs single specialist, paired item-cluster bootstrap 95 % CI of delta d), the bootstrap standard error is\nestimated as SE = (upper - lower) / 3.92; minimum detectable effect (two-sided alpha .05, power .80) MDE = 2.80 * SE;\nnon-inferiority interval width = upper - lower; power to show lower 95 >= -.10 when the true difference is 0:\nPhi(.10 / SE - 1.96); the n at which that power reaches .80 is n_obs * (2.80 * SE / .10)^2 (units scale as 1 / SE^2).",
+ "cells": [
+  {
+   "readout": "B25_dev",
+   "arm": "sum11",
+   "cell": "ta|ɻ|r",
+   "units_marked": 11,
+   "units_plain": 38,
+   "verdict": "FAIL",
+   "delta_d": -0.205,
+   "ci95": [
+    -0.411,
+    -0.002
+   ],
+   "ni_interval_width": 0.409,
+   "se": 0.1043,
+   "mde80": 0.292,
+   "power_ni_at_true0": 0.158,
+   "units_for_power80": 94
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "sum11",
+   "cell": "ta|ɖ|d",
+   "units_marked": 38,
+   "units_plain": 41,
+   "verdict": "PASS",
+   "delta_d": -0.012,
+   "ci95": [
+    -0.098,
+    0.067
+   ],
+   "ni_interval_width": 0.165,
+   "se": 0.0421,
+   "mde80": 0.118,
+   "power_ni_at_true0": 0.661,
+   "units_for_power80": 53
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "sum11",
+   "cell": "ta|ʈ|t",
+   "units_marked": 21,
+   "units_plain": 38,
+   "verdict": "PASS",
+   "delta_d": 0.061,
+   "ci95": [
+    -0.009,
+    0.144
+   ],
+   "ni_interval_width": 0.153,
+   "se": 0.039,
+   "mde80": 0.109,
+   "power_ni_at_true0": 0.726,
+   "units_for_power80": 26
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "sum11",
+   "cell": "ta|ɭ|l",
+   "units_marked": 38,
+   "units_plain": 38,
+   "verdict": "FAIL",
+   "delta_d": -0.101,
+   "ci95": [
+    -0.224,
+    0.014
+   ],
+   "ni_interval_width": 0.238,
+   "se": 0.0607,
+   "mde80": 0.17,
+   "power_ni_at_true0": 0.377,
+   "units_for_power80": 110
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "sum11",
+   "cell": "kab|q|k",
+   "units_marked": 18,
+   "units_plain": 12,
+   "verdict": "PASS",
+   "delta_d": 0.174,
+   "ci95": [
+    0.048,
+    0.304
+   ],
+   "ni_interval_width": 0.256,
+   "se": 0.0653,
+   "mde80": 0.183,
+   "power_ni_at_true0": 0.334,
+   "units_for_power80": 41
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "sum11",
+   "cell": "kab|ħ|h",
+   "units_marked": 13,
+   "units_plain": 8,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "sum11",
+   "cell": "kab|zˤ|z",
+   "units_marked": 5,
+   "units_plain": 9,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "sum11",
+   "cell": "kab|ðˤ|ð",
+   "units_marked": 47,
+   "units_plain": 39,
+   "verdict": "FAIL",
+   "delta_d": -0.075,
+   "ci95": [
+    -0.172,
+    0.017
+   ],
+   "ni_interval_width": 0.189,
+   "se": 0.0482,
+   "mde80": 0.135,
+   "power_ni_at_true0": 0.545,
+   "units_for_power80": 72
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "c1_75",
+   "cell": "ta|ɻ|r",
+   "units_marked": 11,
+   "units_plain": 38,
+   "verdict": "FAIL",
+   "delta_d": -0.182,
+   "ci95": [
+    -0.458,
+    0.012
+   ],
+   "ni_interval_width": 0.47,
+   "se": 0.1199,
+   "mde80": 0.336,
+   "power_ni_at_true0": 0.13,
+   "units_for_power80": 124
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "c1_75",
+   "cell": "ta|ɖ|d",
+   "units_marked": 38,
+   "units_plain": 41,
+   "verdict": "FAIL",
+   "delta_d": -0.026,
+   "ci95": [
+    -0.119,
+    0.053
+   ],
+   "ni_interval_width": 0.172,
+   "se": 0.0439,
+   "mde80": 0.123,
+   "power_ni_at_true0": 0.625,
+   "units_for_power80": 58
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "c1_75",
+   "cell": "ta|ʈ|t",
+   "units_marked": 21,
+   "units_plain": 38,
+   "verdict": "PASS",
+   "delta_d": 0.071,
+   "ci95": [
+    -0.02,
+    0.174
+   ],
+   "ni_interval_width": 0.194,
+   "se": 0.0495,
+   "mde80": 0.139,
+   "power_ni_at_true0": 0.524,
+   "units_for_power80": 41
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "c1_75",
+   "cell": "ta|ɭ|l",
+   "units_marked": 38,
+   "units_plain": 38,
+   "verdict": "FAIL",
+   "delta_d": -0.018,
+   "ci95": [
+    -0.137,
+    0.095
+   ],
+   "ni_interval_width": 0.232,
+   "se": 0.0592,
+   "mde80": 0.166,
+   "power_ni_at_true0": 0.393,
+   "units_for_power80": 105
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "c1_75",
+   "cell": "kab|q|k",
+   "units_marked": 18,
+   "units_plain": 12,
+   "verdict": "FAIL",
+   "delta_d": -0.202,
+   "ci95": [
+    -0.462,
+    0.0
+   ],
+   "ni_interval_width": 0.462,
+   "se": 0.1179,
+   "mde80": 0.33,
+   "power_ni_at_true0": 0.133,
+   "units_for_power80": 131
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "c1_75",
+   "cell": "kab|ħ|h",
+   "units_marked": 13,
+   "units_plain": 8,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "c1_75",
+   "cell": "kab|zˤ|z",
+   "units_marked": 5,
+   "units_plain": 9,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "readout": "B25_dev",
+   "arm": "c1_75",
+   "cell": "kab|ðˤ|ð",
+   "units_marked": 47,
+   "units_plain": 39,
+   "verdict": "FAIL",
+   "delta_d": -0.054,
+   "ci95": [
+    -0.167,
+    0.063
+   ],
+   "ni_interval_width": 0.23,
+   "se": 0.0587,
+   "mde80": 0.164,
+   "power_ni_at_true0": 0.399,
+   "units_for_power80": 106
+  },
+  {
+   "readout": "B30_dev",
+   "arm": "targeted",
+   "cell": "ta|ɻ|r",
+   "units_marked": 11,
+   "units_plain": 38,
+   "verdict": "PASS",
+   "delta_d": 0.011,
+   "ci95": [
+    0.0,
+    0.038
+   ],
+   "ni_interval_width": 0.038,
+   "se": 0.0097,
+   "mde80": 0.027,
+   "power_ni_at_true0": 1.0,
+   "units_for_power80": 1
+  },
+  {
+   "readout": "B30_dev",
+   "arm": "targeted",
+   "cell": "ta|ɖ|d",
+   "units_marked": 38,
+   "units_plain": 41,
+   "verdict": "PASS",
+   "delta_d": -0.001,
+   "ci95": [
+    -0.075,
+    0.07
+   ],
+   "ni_interval_width": 0.145,
+   "se": 0.037,
+   "mde80": 0.104,
+   "power_ni_at_true0": 0.771,
+   "units_for_power80": 41
+  },
+  {
+   "readout": "B30_dev",
+   "arm": "targeted",
+   "cell": "ta|ʈ|t",
+   "units_marked": 21,
+   "units_plain": 38,
+   "verdict": "FAIL",
+   "delta_d": -0.13,
+   "ci95": [
+    -0.347,
+    0.081
+   ],
+   "ni_interval_width": 0.428,
+   "se": 0.1092,
+   "mde80": 0.306,
+   "power_ni_at_true0": 0.148,
+   "units_for_power80": 197
+  },
+  {
+   "readout": "B30_dev",
+   "arm": "targeted",
+   "cell": "ta|ɭ|l",
+   "units_marked": 38,
+   "units_plain": 38,
+   "verdict": "FAIL",
+   "delta_d": -0.234,
+   "ci95": [
+    -0.405,
+    -0.061
+   ],
+   "ni_interval_width": 0.344,
+   "se": 0.0878,
+   "mde80": 0.246,
+   "power_ni_at_true0": 0.206,
+   "units_for_power80": 230
+  },
+  {
+   "readout": "B30_dev",
+   "arm": "targeted",
+   "cell": "kab|q|k",
+   "units_marked": 18,
+   "units_plain": 12,
+   "verdict": "FAIL",
+   "delta_d": -0.565,
+   "ci95": [
+    -0.783,
+    -0.357
+   ],
+   "ni_interval_width": 0.426,
+   "se": 0.1087,
+   "mde80": 0.304,
+   "power_ni_at_true0": 0.149,
+   "units_for_power80": 112
+  },
+  {
+   "readout": "B30_dev",
+   "arm": "targeted",
+   "cell": "kab|ħ|h",
+   "units_marked": 13,
+   "units_plain": 8,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "readout": "B30_dev",
+   "arm": "targeted",
+   "cell": "kab|zˤ|z",
+   "units_marked": 5,
+   "units_plain": 9,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "readout": "B30_dev",
+   "arm": "targeted",
+   "cell": "kab|ðˤ|ð",
+   "units_marked": 47,
+   "units_plain": 39,
+   "verdict": "FAIL",
+   "delta_d": -0.717,
+   "ci95": [
+    -0.871,
+    -0.559
+   ],
+   "ni_interval_width": 0.312,
+   "se": 0.0796,
+   "mde80": 0.223,
+   "power_ni_at_true0": 0.241,
+   "units_for_power80": 194
+  },
+  {
+   "readout": "B30M_dev",
+   "arm": "b30m",
+   "cell": "ta|ɻ|r",
+   "units_marked": 11,
+   "units_plain": 38,
+   "verdict": "FAIL",
+   "delta_d": -0.262,
+   "ci95": [
+    -0.513,
+    -0.011
+   ],
+   "ni_interval_width": 0.502,
+   "se": 0.1281,
+   "mde80": 0.359,
+   "power_ni_at_true0": 0.119,
+   "units_for_power80": 142
+  },
+  {
+   "readout": "B30M_dev",
+   "arm": "b30m",
+   "cell": "ta|ɖ|d",
+   "units_marked": 38,
+   "units_plain": 41,
+   "verdict": "PASS",
+   "delta_d": 0.001,
+   "ci95": [
+    -0.087,
+    0.085
+   ],
+   "ni_interval_width": 0.172,
+   "se": 0.0439,
+   "mde80": 0.123,
+   "power_ni_at_true0": 0.625,
+   "units_for_power80": 58
+  },
+  {
+   "readout": "B30M_dev",
+   "arm": "b30m",
+   "cell": "ta|ʈ|t",
+   "units_marked": 21,
+   "units_plain": 38,
+   "verdict": "FAIL",
+   "delta_d": -0.037,
+   "ci95": [
+    -0.13,
+    0.054
+   ],
+   "ni_interval_width": 0.184,
+   "se": 0.0469,
+   "mde80": 0.131,
+   "power_ni_at_true0": 0.568,
+   "units_for_power80": 37
+  },
+  {
+   "readout": "B30M_dev",
+   "arm": "b30m",
+   "cell": "ta|ɭ|l",
+   "units_marked": 38,
+   "units_plain": 38,
+   "verdict": "FAIL",
+   "delta_d": -0.088,
+   "ci95": [
+    -0.222,
+    0.042
+   ],
+   "ni_interval_width": 0.264,
+   "se": 0.0673,
+   "mde80": 0.189,
+   "power_ni_at_true0": 0.317,
+   "units_for_power80": 136
+  },
+  {
+   "readout": "B30M_dev",
+   "arm": "b30m",
+   "cell": "kab|q|k",
+   "units_marked": 18,
+   "units_plain": 12,
+   "verdict": "FAIL",
+   "delta_d": -0.158,
+   "ci95": [
+    -0.36,
+    0.0
+   ],
+   "ni_interval_width": 0.36,
+   "se": 0.0918,
+   "mde80": 0.257,
+   "power_ni_at_true0": 0.192,
+   "units_for_power80": 80
+  },
+  {
+   "readout": "B30M_dev",
+   "arm": "b30m",
+   "cell": "kab|ħ|h",
+   "units_marked": 13,
+   "units_plain": 8,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "readout": "B30M_dev",
+   "arm": "b30m",
+   "cell": "kab|zˤ|z",
+   "units_marked": 5,
+   "units_plain": 9,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "readout": "B30M_dev",
+   "arm": "b30m",
+   "cell": "kab|ðˤ|ð",
+   "units_marked": 47,
+   "units_plain": 39,
+   "verdict": "FAIL",
+   "delta_d": -0.113,
+   "ci95": [
+    -0.237,
+    0.016
+   ],
+   "ni_interval_width": 0.253,
+   "se": 0.0645,
+   "mde80": 0.181,
+   "power_ni_at_true0": 0.341,
+   "units_for_power80": 128
+  },
+  {
+   "readout": "B25_dev_pooled_SUPPLEMENTARY",
+   "arm": "sum11",
+   "cell": "ta|ɻ|r",
+   "units_marked": 11,
+   "units_plain": 38,
+   "verdict": "FAIL",
+   "delta_d": -0.193,
+   "ci95": [
+    -0.352,
+    -0.014
+   ],
+   "ni_interval_width": 0.338,
+   "se": 0.0862,
+   "mde80": 0.241,
+   "power_ni_at_true0": 0.212,
+   "units_for_power80": 65
+  },
+  {
+   "readout": "B25_dev_pooled_SUPPLEMENTARY",
+   "arm": "sum11",
+   "cell": "ta|ɖ|d",
+   "units_marked": 38,
+   "units_plain": 41,
+   "verdict": "PASS",
+   "delta_d": -0.011,
+   "ci95": [
+    -0.059,
+    0.034
+   ],
+   "ni_interval_width": 0.093,
+   "se": 0.0237,
+   "mde80": 0.066,
+   "power_ni_at_true0": 0.988,
+   "units_for_power80": 17
+  },
+  {
+   "readout": "B25_dev_pooled_SUPPLEMENTARY",
+   "arm": "sum11",
+   "cell": "ta|ʈ|t",
+   "units_marked": 21,
+   "units_plain": 38,
+   "verdict": "PASS",
+   "delta_d": 0.08,
+   "ci95": [
+    0.028,
+    0.145
+   ],
+   "ni_interval_width": 0.117,
+   "se": 0.0298,
+   "mde80": 0.084,
+   "power_ni_at_true0": 0.918,
+   "units_for_power80": 15
+  },
+  {
+   "readout": "B25_dev_pooled_SUPPLEMENTARY",
+   "arm": "sum11",
+   "cell": "ta|ɭ|l",
+   "units_marked": 38,
+   "units_plain": 38,
+   "verdict": "FAIL",
+   "delta_d": -0.086,
+   "ci95": [
+    -0.206,
+    0.027
+   ],
+   "ni_interval_width": 0.233,
+   "se": 0.0594,
+   "mde80": 0.166,
+   "power_ni_at_true0": 0.391,
+   "units_for_power80": 106
+  },
+  {
+   "readout": "B25_dev_pooled_SUPPLEMENTARY",
+   "arm": "sum11",
+   "cell": "kab|q|k",
+   "units_marked": 18,
+   "units_plain": 12,
+   "verdict": "PASS",
+   "delta_d": 0.109,
+   "ci95": [
+    0.024,
+    0.2
+   ],
+   "ni_interval_width": 0.176,
+   "se": 0.0449,
+   "mde80": 0.126,
+   "power_ni_at_true0": 0.605,
+   "units_for_power80": 19
+  },
+  {
+   "readout": "B25_dev_pooled_SUPPLEMENTARY",
+   "arm": "sum11",
+   "cell": "kab|ħ|h",
+   "units_marked": 13,
+   "units_plain": 8,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "readout": "B25_dev_pooled_SUPPLEMENTARY",
+   "arm": "sum11",
+   "cell": "kab|zˤ|z",
+   "units_marked": 5,
+   "units_plain": 9,
+   "verdict": "INCONCLUSIVE"
+  },
+  {
+   "readout": "B25_dev_pooled_SUPPLEMENTARY",
+   "arm": "sum11",
+   "cell": "kab|ðˤ|ð",
+   "units_marked": 47,
+   "units_plain": 39,
+   "verdict": "FAIL",
+   "delta_d": -0.074,
+   "ci95": [
+    -0.157,
+    -0.003
+   ],
+   "ni_interval_width": 0.154,
+   "se": 0.0393,
+   "mde80": 0.11,
+   "power_ni_at_true0": 0.721,
+   "units_for_power80": 48
+  }
+ ]
+}

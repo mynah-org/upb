@@ -1,0 +1,19 @@
+{
+  "id": "ER-F-rkab-fullgate",
+  "worker": "dgx2b",
+  "run_id": "ER-F-rkab-fullgate-20261204T174047Z",
+  "started_at": "2026-12-04T16:40:47.427078+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fullgate /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rkab-fullgate-20261204T174047Z ER-F-rkab-eval kab replay4000f",
+  "env_keys": [],
+  "timeout_s": 12600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 64"
+  ]
+}
+
+$ WAIT_S=9000 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fullgate /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rkab-fullgate-20261204T174047Z ER-F-rkab-eval kab replay4000f
+
+== replay4000f: FAIL flags=[] blocking=['1_content', '2_completeness', '4_onset', '5a_twin']
+GATE FAIL flags=[]

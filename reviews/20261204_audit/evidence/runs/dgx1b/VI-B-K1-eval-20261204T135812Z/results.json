@@ -1,0 +1,14 @@
+{
+ "status": "COMPLETE",
+ "scoring": "OK",
+ "label": "K1",
+ "delta": "/home/gabriele/fable-upb-staging/checkpoints/kab1b_deltas/lora/delta_004000.safetensors",
+ "parts": "h1kv,access,preserve",
+ "out": "/home/gabriele/fable-upb-staging/regression/voice_inv/out/K1",
+ "gen_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/VI-B-K1-eval-20261204T135812Z/gen",
+ "job_start": 1796389092,
+ "gen_start": 1796389126,
+ "gen_end": 1796390715,
+ "job_end": 1796391080,
+ "gpu_wall_s": 1623
+}

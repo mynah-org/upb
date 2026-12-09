@@ -1,0 +1,5 @@
+300 1900 {'items': 87, 'tokens': 100, 'abstained_unmapped': 2, 'unmapped:dz': 2}
+900 1900 {'items': 307, 'tokens': 392, 'abstained_unmapped': 18, 'unmapped:dz': 8, 'unmapped:tʼ': 4, 'unmapped:ɡb': 4, 'unmapped:kʼ': 2}
+1200 1900 {'items': 389, 'tokens': 469, 'abstained_unmapped': 28, 'unmapped:dz': 10, 'unmapped:tʼ': 8, 'unmapped:ɡb': 6, 'unmapped:kʼ': 4, 'too_short': 6, 'unlocated': 2, 'abstained_alignment': 2}
+{"items": 648, "tokens": 777, "abstained_unmapped": 52, "unmapped:dz": 16, "unmapped:tʼ": 16, "unmapped:ɡb": 12, "unmapped:kʼ": 8, "too_short": 24, "unlocated": 3, "abstained_alignment": 7}
+H_TOKENS_DONE

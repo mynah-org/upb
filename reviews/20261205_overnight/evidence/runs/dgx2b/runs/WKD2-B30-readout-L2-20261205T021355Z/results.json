@@ -1,0 +1,10 @@
+{
+ "status": "COMPLETE",
+ "decision": "FAIL",
+ "selected": null,
+ "arms": {
+  "uniform": "FAIL",
+  "targeted": "FAIL"
+ },
+ "out": "/home/gabriele/fable-upb-staging/regression/weekend_dgx2/out/B30_dev"
+}

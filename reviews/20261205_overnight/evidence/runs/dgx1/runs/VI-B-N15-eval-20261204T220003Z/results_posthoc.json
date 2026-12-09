@@ -1,0 +1,9 @@
+{
+ "status": "COMPLETE",
+ "scoring": "OK",
+ "label": "N15",
+ "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-N15-train-20261204T214419Z/train/delta_001500.safetensors",
+ "out": "/home/gabriele/fable-upb-staging/regression/voice_inv/out/N15",
+ "gen_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-N15-eval-20261204T220003Z/gen",
+ "note": "post-hoc completion 2026-12-04 ~21:30 UTC: generation and CPU scoring had finished (gen.log DONE, H1_SCORE_DONE, KAB_PROBE_SCORE_DONE); the final heredoc of vib_eval.sh aborted on an unbound VI_ENCODER (line 62, fixed). No regeneration. Queue status kept as recorded (INCONCLUSIVE)."
+}

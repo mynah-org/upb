@@ -1,0 +1,656 @@
+{
+ "schema": "cmerge-readout/1",
+ "label": "RESEARCH_ONLY_EOS_LIMITED",
+ "prereg": "regression/cumulative3/PREREG_CMERGE.md",
+ "parity": "FAIL",
+ "cells": {
+  "ta|ɻ|r": {
+   "calibration": "USABLE",
+   "units": 3,
+   "units_marked": 0,
+   "units_plain": 3,
+   "verdict": "INCONCLUSIVE"
+  },
+  "ta|ɖ|d": {
+   "calibration": "USABLE",
+   "units": 4,
+   "units_marked": 4,
+   "units_plain": 2,
+   "verdict": "INCONCLUSIVE"
+  },
+  "ta|ʈ|t": {
+   "calibration": "USABLE",
+   "units": 3,
+   "units_marked": 1,
+   "units_plain": 3,
+   "verdict": "INCONCLUSIVE"
+  },
+  "ta|ɭ|l": {
+   "calibration": "USABLE",
+   "units": 4,
+   "units_marked": 2,
+   "units_plain": 4,
+   "verdict": "INCONCLUSIVE"
+  },
+  "kab|q|k": {
+   "calibration": "validated positions ['*', 'final', 'medial']",
+   "units": 1,
+   "units_marked": 0,
+   "units_plain": 1,
+   "verdict": "INCONCLUSIVE"
+  },
+  "kab|ħ|h": {
+   "calibration": "validated positions ['*', 'medial']",
+   "units": 2,
+   "units_marked": 2,
+   "units_plain": 0,
+   "verdict": "INCONCLUSIVE"
+  },
+  "kab|zˤ|z": {
+   "calibration": "validated positions ['*', 'initial', 'medial']",
+   "units": 0,
+   "units_marked": 0,
+   "units_plain": 0,
+   "verdict": "INCONCLUSIVE"
+  },
+  "kab|ðˤ|ð": {
+   "calibration": "validated positions ['final', 'medial']",
+   "units": 4,
+   "units_marked": 2,
+   "units_plain": 3,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ "rule": "C-MERGE decision readout (CPU). Rule frozen in regression/cumulative3/PREREG_CMERGE.md before any generation.\nDeciding cells (prior-contrast retention of the merged model vs the ORIGINAL single acquisition on that language's items):\n  Tamil  ɻ|r ɖ|d ʈ|t ɭ|l   ta_acq/ssl_probe_v2 (judged retroflex = p > .5), probe usable only if held-out AUC >= .90;\n         cmerge vs ta_orig on ta3_x Tamil items (seen / novel / twin)\n  Kabyle q|k ħ|h zˤ|z ðˤ|ð  kab_acq/probe_L12_neutral (judged marked = score > 0), only (pair, position) cells VALIDATED in\n         kab_calibration_summary.json; cmerge vs kab_orig on kab1c_x Kabyle items (seen / novel / twin)\n  d = hit (marked member judged marked) - FA (plain member judged marked). Unit = item (filename; both seeds in one unit);\n  paired cluster bootstrap (2000, seed 0, the SAME resample for both systems). Pass: delta d (cmerge - single) lower 95 %\n  >= -.10 AND FA rise (cmerge - single) upper 95 % <= .10. Evaluable: >= 10 units with marked and >= 10 with plain tokens.\n  Status: NO_GO if any evaluable deciding cell fails; COMPLETE if all 8 cells are evaluable and pass; INCONCLUSIVE otherwise\n  or if the generation parity check failed (comparators not reproduced). Joint non-inferiority over all cells\n  (intersection-union) needs no multiplicity adjustment.",
+ "outcome": "NAIVE_ADDITION_INCONCLUSIVE",
+ "status": "INCONCLUSIVE",
+ "reason": "generation parity not PASS: comparators not reproduced",
+ "preserve_gate": {
+  "schema": "upb-preserve-gate/1",
+  "status": "FAIL",
+  "decides": "cmerge",
+  "source": "/home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_scratch/out/combined/gen",
+  "models": {
+   "cmerge": {
+    "status": "FAIL",
+    "pooled_paired_delta": 0.11454081632653063,
+    "ci95": [
+     0.025000000000000022,
+     0.20408163265306123
+    ],
+    "n": 4,
+    "voice_cos_delta": -0.0126,
+    "cap_delta": 0.5,
+    "valid_languages_over_0.10": {},
+    "by_language": {
+     "am": {
+      "delta": 0.025,
+      "base": 0.6,
+      "n": 2,
+      "valid": false
+     },
+     "ha": {
+      "delta": 0.2041,
+      "base": 0.5,
+      "n": 2,
+      "valid": false
+     }
+    },
+    "target_deltas": {
+     "per: cmerge@eval_seen_word - base@eval_seen_word": {
+      "mean_delta": -0.18186674436674433,
+      "ci95": [
+       -0.4742132867132867,
+       0.08648989898989902
+      ],
+      "n": 8
+     },
+     "per: cmerge@eval_twin - base@eval_twin": {
+      "mean_delta": -0.1629660087719298,
+      "ci95": [
+       -0.34895833333333337,
+       -0.010978618421052598
+      ],
+      "n": 8
+     }
+    }
+   },
+   "kab_orig": {
+    "status": "INCONCLUSIVE",
+    "pooled_paired_delta": 0.004591836734693905,
+    "ci95": [
+     -0.040816326530612235,
+     0.050000000000000044
+    ],
+    "n": 4,
+    "voice_cos_delta": -0.005,
+    "cap_delta": 0.0,
+    "valid_languages_over_0.10": {},
+    "by_language": {
+     "am": {
+      "delta": 0.05,
+      "base": 0.6,
+      "n": 2,
+      "valid": false
+     },
+     "ha": {
+      "delta": -0.0408,
+      "base": 0.5,
+      "n": 2,
+      "valid": false
+     }
+    },
+    "target_deltas": {
+     "per: kab_orig@eval_seen_word - base@eval_seen_word": {
+      "mean_delta": -0.5008741258741258,
+      "ci95": [
+       -0.6791958041958043,
+       -0.38636363636363635
+      ],
+      "n": 4
+     },
+     "per: kab_orig@eval_twin - base@eval_twin": {
+      "mean_delta": -0.10625000000000001,
+      "ci95": [
+       -0.1708333333333334,
+       -0.05625000000000001
+      ],
+      "n": 4
+     }
+    }
+   }
+  },
+  "not_covered": [
+   "contrast preservation of earlier acquisitions",
+   "prompt leakage",
+   "onset"
+  ],
+  "rule": "Deterministic preservation gate for a backbone adaptation (rule fixed 2026-12-03 before the corrected-replay result).\nusage: preserve_gate.py EVAL_GEN_DIR OUT.json MODEL [MODEL ...]   (first MODEL decides the status; others are reported)\nReads per.json / preservation.json written by the evaluation job; reference = \"base\" (immutable Mixed23), role eval_replay.\nPASS: pooled paired phone-error delta upper 95% bound <= +0.03 AND no recogniser-valid language with delta > +0.10\n      AND voice-similarity drop <= 0.02 AND cap-rate increase <= 0.02.\nFAIL: pooled delta lower bound > 0 and mean > +0.03, or voice / cap limit broken.\nINCONCLUSIVE otherwise. Languages outside the recogniser's valid set are listed as exploratory and never decide."
+ },
+ "adapt_gate_information_only": {
+  "status": "FAIL",
+  "flags": [],
+  "file": "out/adapt_gate_info.json"
+ },
+ "confusion": {
+  "ɻ|r|base": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 1,
+   "plain->plain": 15
+  },
+  "ɻ|r|ta_orig": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 12
+  },
+  "ɻ|r|cmerge": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 3
+  },
+  "ɖ|d|base": {
+   "marked->marked": 5,
+   "marked->plain": 11,
+   "plain->marked": 1,
+   "plain->plain": 9
+  },
+  "ɖ|d|ta_orig": {
+   "marked->marked": 9,
+   "marked->plain": 1,
+   "plain->marked": 0,
+   "plain->plain": 10
+  },
+  "ɖ|d|cmerge": {
+   "marked->marked": 5,
+   "marked->plain": 1,
+   "plain->marked": 2,
+   "plain->plain": 5
+  },
+  "ʈ|t|base": {
+   "marked->marked": 3,
+   "marked->plain": 0,
+   "plain->marked": 3,
+   "plain->plain": 19
+  },
+  "ʈ|t|ta_orig": {
+   "marked->marked": 3,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 22
+  },
+  "ʈ|t|cmerge": {
+   "marked->marked": 2,
+   "marked->plain": 0,
+   "plain->marked": 2,
+   "plain->plain": 9
+  },
+  "ɭ|l|base": {
+   "marked->marked": 3,
+   "marked->plain": 3,
+   "plain->marked": 3,
+   "plain->plain": 12
+  },
+  "ɭ|l|ta_orig": {
+   "marked->marked": 5,
+   "marked->plain": 1,
+   "plain->marked": 0,
+   "plain->plain": 16
+  },
+  "ɭ|l|cmerge": {
+   "marked->marked": 2,
+   "marked->plain": 0,
+   "plain->marked": 1,
+   "plain->plain": 9
+  },
+  "ɳ|n|base": {
+   "marked->marked": 3,
+   "marked->plain": 1,
+   "plain->marked": 1,
+   "plain->plain": 12
+  },
+  "ɳ|n|ta_orig": {
+   "marked->marked": 4,
+   "marked->plain": 0,
+   "plain->marked": 4,
+   "plain->plain": 9
+  },
+  "ɳ|n|cmerge": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 4,
+   "plain->plain": 6
+  },
+  "q|k|base": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 2
+  },
+  "q|k|kab_orig": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 2
+  },
+  "q|k|cmerge": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 2
+  },
+  "ħ|h|base": {
+   "marked->marked": 3,
+   "marked->plain": 3,
+   "plain->marked": 0,
+   "plain->plain": 0
+  },
+  "ħ|h|kab_orig": {
+   "marked->marked": 6,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 0
+  },
+  "ħ|h|cmerge": {
+   "marked->marked": 6,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 0
+  },
+  "ðˤ|ð|base": {
+   "marked->marked": 0,
+   "marked->plain": 4,
+   "plain->marked": 1,
+   "plain->plain": 11
+  },
+  "ðˤ|ð|kab_orig": {
+   "marked->marked": 4,
+   "marked->plain": 0,
+   "plain->marked": 1,
+   "plain->plain": 11
+  },
+  "ðˤ|ð|cmerge": {
+   "marked->marked": 4,
+   "marked->plain": 0,
+   "plain->marked": 3,
+   "plain->plain": 9
+  },
+  "ħ|χ|base": {
+   "marked->marked": 6,
+   "marked->plain": 0,
+   "plain->marked": 2,
+   "plain->plain": 0
+  },
+  "ħ|χ|kab_orig": {
+   "marked->marked": 6,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 2
+  },
+  "ħ|χ|cmerge": {
+   "marked->marked": 6,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 2
+  },
+  "ʕ|ħ|base": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 4,
+   "plain->plain": 2
+  },
+  "ʕ|ħ|kab_orig": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 6
+  },
+  "ʕ|ħ|cmerge": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 6
+  },
+  "ʕ|ʁ|base": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 1,
+   "plain->plain": 3
+  },
+  "ʕ|ʁ|kab_orig": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 4
+  },
+  "ʕ|ʁ|cmerge": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 4
+  },
+  "tˤ|t|base": {
+   "marked->marked": 1,
+   "marked->plain": 1,
+   "plain->marked": 0,
+   "plain->plain": 0
+  },
+  "tˤ|t|kab_orig": {
+   "marked->marked": 2,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 0
+  },
+  "tˤ|t|cmerge": {
+   "marked->marked": 2,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 0
+  },
+  "sˤ|s|base": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 6
+  },
+  "sˤ|s|kab_orig": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 1,
+   "plain->plain": 5
+  },
+  "sˤ|s|cmerge": {
+   "marked->marked": 0,
+   "marked->plain": 0,
+   "plain->marked": 0,
+   "plain->plain": 6
+  }
+ },
+ "eos": {
+  "ta": {
+   "base": {
+    "n": 8,
+    "empty": 0.0,
+    "cap": 0.0,
+    "mean_frames": 72.875,
+    "last_phone_ok": 0.375
+   },
+   "ta_orig": {
+    "n": 8,
+    "empty": 0.0,
+    "cap": 0.0,
+    "mean_frames": 44.875,
+    "last_phone_ok": 0.375
+   },
+   "cmerge": {
+    "n": 8,
+    "empty": 0.0,
+    "cap": 1.0,
+    "mean_frames": 25.0,
+    "last_phone_ok": 0.0
+   },
+   "cmerge-ta_orig|empty": {
+    "delta": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "cmerge-ta_orig|cap": {
+    "delta": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "cmerge-ta_orig|last_phone_ok": {
+    "delta": -0.375,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   },
+   "cmerge-ta_orig|mean_frames": {
+    "delta": -19.875,
+    "ci95": [
+     -29.25,
+     -9.375
+    ]
+   },
+   "cmerge-base|empty": {
+    "delta": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "cmerge-base|cap": {
+    "delta": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "cmerge-base|last_phone_ok": {
+    "delta": -0.375,
+    "ci95": [
+     -0.75,
+     0.0
+    ]
+   },
+   "cmerge-base|mean_frames": {
+    "delta": -47.875,
+    "ci95": [
+     -69.75,
+     -26.0
+    ]
+   }
+  },
+  "kab": {
+   "base": {
+    "n": 8,
+    "empty": 0.0,
+    "cap": 0.0,
+    "mean_frames": 38.375,
+    "last_phone_ok": 0.25
+   },
+   "kab_orig": {
+    "n": 8,
+    "empty": 0.0,
+    "cap": 0.0,
+    "mean_frames": 22.625,
+    "last_phone_ok": 0.125
+   },
+   "cmerge": {
+    "n": 8,
+    "empty": 0.0,
+    "cap": 0.375,
+    "mean_frames": 20.625,
+    "last_phone_ok": 0.375
+   },
+   "cmerge-kab_orig|empty": {
+    "delta": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "cmerge-kab_orig|cap": {
+    "delta": 0.375,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "cmerge-kab_orig|last_phone_ok": {
+    "delta": 0.25,
+    "ci95": [
+     -0.25,
+     0.75
+    ]
+   },
+   "cmerge-kab_orig|mean_frames": {
+    "delta": -2.0,
+    "ci95": [
+     -3.375,
+     -0.375
+    ]
+   },
+   "cmerge-base|empty": {
+    "delta": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "cmerge-base|cap": {
+    "delta": 0.375,
+    "ci95": [
+     0.0,
+     0.75
+    ]
+   },
+   "cmerge-base|last_phone_ok": {
+    "delta": 0.125,
+    "ci95": [
+     -0.375,
+     0.5
+    ]
+   },
+   "cmerge-base|mean_frames": {
+    "delta": -17.75,
+    "ci95": [
+     -26.125,
+     -11.75
+    ]
+   }
+  },
+  "replay": {
+   "base": {
+    "n": 4,
+    "empty": 0.0,
+    "cap": 0.0,
+    "mean_frames": 44.25,
+    "last_phone_ok": 0.5
+   },
+   "kab_orig": {
+    "n": 4,
+    "empty": 0.0,
+    "cap": 0.0,
+    "mean_frames": 32.5,
+    "last_phone_ok": 0.5
+   },
+   "cmerge": {
+    "n": 4,
+    "empty": 0.0,
+    "cap": 0.5,
+    "mean_frames": 20.5,
+    "last_phone_ok": 0.0
+   },
+   "cmerge-kab_orig|empty": {
+    "delta": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "cmerge-kab_orig|cap": {
+    "delta": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "cmerge-kab_orig|last_phone_ok": {
+    "delta": -0.5,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "cmerge-kab_orig|mean_frames": {
+    "delta": -12.0,
+    "ci95": [
+     -20.0,
+     -4.0
+    ]
+   },
+   "cmerge-base|empty": {
+    "delta": 0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "cmerge-base|cap": {
+    "delta": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "cmerge-base|last_phone_ok": {
+    "delta": -0.5,
+    "ci95": [
+     -1.0,
+     0.0
+    ]
+   },
+   "cmerge-base|mean_frames": {
+    "delta": -23.75,
+    "ci95": [
+     -42.0,
+     -5.5
+    ]
+   }
+  }
+ },
+ "host_voice_qk_panel": {
+  "n_pairs": 1,
+  "n_units": 1,
+  "status": "INCONCLUSIVE: < 15 complete pairs",
+  "systems": {}
+ }
+}

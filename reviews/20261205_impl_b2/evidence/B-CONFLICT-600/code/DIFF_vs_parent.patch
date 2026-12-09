@@ -1,0 +1,224 @@
+--- /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/review_bundles/B-CONFLICT-600/code/train_r1_twin.py	2026-12-05 09:02:18.749020279 +0100
++++ /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/review_bundles/B-CONFLICT-600/code/train_r1_twin_pcgrad.py	2026-12-05 09:02:18.747688534 +0100
+@@ -1,5 +1,27 @@
+ #!/usr/bin/env python3
+-"""TWIN-AWARE COPY of r1_acquisition/train_r1.py (new file, 2026-12-04; the original is untouched).
++"""GRADIENT-MODE COPY of regression/kab_contrast/train_r1_twin.py (weekend2_dgx2 B-CONFLICT-600, new file 2026-12-05;
++the original 6f7043cd is untouched). PREREG_BCONFLICT.md is the authority.
++
++The ONLY change is how the step gradient is formed (``--grad-mode``); data, minibatch draws (same python RNG), losses,
++trainables, optimizer, schedule, clipping, checkpoints and exports are the parent's. Every mode runs the SAME computation
++per step: the parent's minibatch is split by row group (donor languages of the target rows, e.g. ta / kab, and replay);
++each group is one forward pass (plain_losses operations on that sub-batch) normalised by the FULL minibatch's frame /
++EOS denominators, so the group losses sum to the parent's batch loss form; the twin hinge belongs to its target
++language; one autograd.grad per present group (equal gradient evaluations in every mode). Separate forwards are needed
++because pocket's LSD flow loss (RunOnlyInputGrad) frees its inner graph at the first backward, so one shared forward
++cannot be differentiated per group. Consequence: noise / time / CFG-dropout draws differ from the parent trainer's
++single-forward draws (identical across the three modes of this file, which is the matched comparison); the parent run
++B30U-S seed 1 is a historical reference, not the ordinary arm. Then:
++  ordinary   g = sum of the group gradients (= the parent's gradient up to float summation order)
++  pcgrad     PCGrad between DONOR groups only (fixed sorted order, original vectors): when g_i . g_j < 0,
++             g_i <- g_i - (g_i . g_j / |g_j|^2) g_j; the replay gradient is never projected; g = sum
++  normmatch  g = ordinary; after the optimizer step the parameter update u_t is rescaled to the norm recorded at the
++             same step by a reference pcgrad run (--norm-ref grad_log.jsonl); optimizer state follows the ordinary g
++Per step grad_log.jsonl: group losses (flow + w_eos * eos, and the per-row flow mean of each group), group gradient
++norms, donor-donor cosine, projected flag, combined norm before clipping, update norm, normmatch scale.
++
++----- parent docstring (train_r1_twin.py) -----
++TWIN-AWARE COPY of r1_acquisition/train_r1.py (new file, 2026-12-04; the original is untouched).
+ 
+ The ONLY addition is an optional twin-contrastive term (``--twin-pair h:ħ --w-twin W --twin-margin M``); with
+ ``--w-twin 0`` this file trains exactly like train_r1.py (same RNG streams: the term runs inside torch.random.fork_rng
+@@ -99,6 +121,58 @@
+     return {"flow": vec.mean(), "eos": eos, "flow_rows": (rows.sum(1) / mask.sum(1).clamp_min(1)).detach()}
+ 
+ 
++def plain_losses_rows(model, batch: tc.Batch, tokens: list[torch.Tensor], cfg_dropout: bool) -> dict[str, torch.Tensor]:
++    """plain_losses with the SAME operations and RNG calls in the same order, returning per-row sums so the batch loss
++    splits exactly by row group: flow = sum_r flow_sum[r] / flow_den, eos = sum_r eos_sum[r] / eos_den."""
++    fl = model.flow_lm
++    normalized = (batch.latents - fl.emb_mean) / fl.emb_std
++    z = model.backbone_z(fl, normalized, [t.cpu() for t in tokens], batch.voice, batch.voice_frames,
++                         cfg_dropout=cfg_dropout)
++    mask = batch.mask
++    shifted = torch.cat([mask[:, :1], mask[:, :-1]], dim=1)
++    is_eos = ~mask
++    is_eos[:, 0] = False
++    logits = fl.out_eos(z).squeeze(-1)
++    eos_sum = ((is_eos * F.softplus(-logits) + ~is_eos * F.softplus(logits)) * shifted).sum(1)
++    eos_den = shifted.sum().clamp_min(1)
++    sel_z, target = z[mask], normalized[mask]
++    noise = torch.randn_like(target)
++    if getattr(model.flow, "fp32_loss", False):
++        sel_z, target, noise = sel_z.float(), target.float(), noise.float()
++    vec, _, _ = model.flow.loss(partial(fl.flow_net, sel_z), noise, target)
++    rows = torch.zeros(mask.shape, device=vec.device, dtype=vec.dtype)
++    rows[mask] = vec
++    flow_den = mask.sum().clamp_min(1)
++    return {"flow_sum": rows.sum(1), "flow_den": flow_den, "eos_sum": eos_sum, "eos_den": eos_den,
++            "flow": vec.mean(), "eos": eos_sum.sum() / eos_den,
++            "flow_rows": (rows.sum(1) / mask.sum(1).clamp_min(1)).detach()}
++
++
++def gdot(a: list[torch.Tensor], b: list[torch.Tensor]) -> torch.Tensor:
++    return sum((x.double() * y.double()).sum() for x, y in zip(a, b))
++
++
++def pcgrad_combine(donor: dict[str, list[torch.Tensor]]) -> tuple[dict[str, list[torch.Tensor]], dict]:
++    """PCGrad over donor groups (fixed sorted order, original vectors as the projection targets)."""
++    names = sorted(donor)
++    out, info = {}, {"projected": [], "dots": {}}
++    for i in names:
++        gi = [t.clone() for t in donor[i]]
++        for j in names:
++            if j == i:
++                continue
++            d = gdot(gi, donor[j])
++            info["dots"][f"{i}.{j}"] = float(d)
++            if d < 0:
++                nj = gdot(donor[j], donor[j])
++                if nj > 0:
++                    c = (d / nj).to(gi[0].dtype)
++                    gi = [x - c * y for x, y in zip(gi, donor[j])]
++                    info["projected"].append(f"{i}<-{j}")
++        out[i] = gi
++    return out, info
++
++
+ @torch.no_grad()
+ def z_of(model, module, batch: tc.Batch, tokens: list[torch.Tensor]) -> torch.Tensor:
+     normalized = (batch.latents - module.emb_mean) / module.emb_std
+@@ -201,6 +275,8 @@
+     ap.add_argument("--twin-languages", default="kab", help="target-row languages that get the term")
+     ap.add_argument("--w-twin", type=float, default=0.0, help="weight of the twin-contrastive hinge (0 = train_r1.py)")
+     ap.add_argument("--twin-margin", type=float, default=0.0, help="hinge margin on Delta (flow-error units per swapped symbol)")
++    ap.add_argument("--grad-mode", choices=("ordinary", "pcgrad", "normmatch"), required=True)
++    ap.add_argument("--norm-ref", type=Path, help="normmatch: grad_log.jsonl of the reference pcgrad run (upd_norm per step)")
+     args = ap.parse_args()
+     twin_a, twin_b = args.twin_pair.split(":")
+     if len(twin_a) != 1 or len(twin_b) != 1:
+@@ -292,7 +368,8 @@
+                   "target_speakers": len({r["speaker"] for r in target_rows}),
+                   "replay_languages": sorted({r["language"] for r in replay}),
+                   "trainable_tensors": len(trainable), "trainable_parameters": sum(p.numel() for p in params),
+-                  "twin": {"trainer": "train_r1_twin.py", "pair": [twin_a, twin_b], "languages": sorted(twin_langs),
++                  "grad_mode": args.grad_mode, "norm_ref": str(args.norm_ref) if args.norm_ref else None,
++                  "twin": {"trainer": "train_r1_twin_pcgrad.py (gradient-mode copy of train_r1_twin.py 6f7043cd)", "pair": [twin_a, twin_b], "languages": sorted(twin_langs),
+                            "w_twin": args.w_twin, "margin": args.twin_margin,
+                            "target_rows_with_pair": sum(1 for r in target_rows if r.get("n_swap")),
+                            "rows_by_kind": {k: sum(1 for r in target_rows if r.get("twin_kind") == k) for k in (twin_a, twin_b, "both")}}}
+@@ -318,6 +395,16 @@
+         start_step = meta["step"]
+ 
+     progress = (args.out / "progress.jsonl").open("a", encoding="utf-8")
++    glog = (args.out / "grad_log.jsonl").open("a", encoding="utf-8")
++    norm_ref = {}
++    if args.grad_mode == "normmatch":
++        if not args.norm_ref or not args.norm_ref.exists():
++            raise ContractError("--grad-mode normmatch needs --norm-ref grad_log.jsonl of the pcgrad run")
++        for line in args.norm_ref.read_text().splitlines():
++            r = json.loads(line)
++            norm_ref[int(r["step"])] = float(r["upd_norm"])
++        if not args.dry_run and any(st not in norm_ref for st in range(start_step + 1, args.steps + 1)):
++            raise ContractError("--norm-ref lacks a step of this run")
+ 
+     def log(rec: dict) -> None:
+         progress.write(json.dumps(rec, ensure_ascii=False) + "\n")
+@@ -357,8 +444,20 @@
+         tokens = [it["tokens"] for it in items]
+         for g, lr in zip(opt.param_groups, base_lrs):
+             g["lr"] = lr * min(1.0, step / max(1, args.warmup))
+-        losses = plain_losses(model, batch, tokens, cfg_dropout=args.cfg_dropout > 0)
+-        total = losses["flow"] + args.w_eos * losses["eos"]
++        gname = [("rep" if i >= n_target else it["language"]) for i, it in enumerate(items)]
++        fmask = batch.mask
++        flow_den = fmask.sum().clamp_min(1)
++        eos_den = torch.cat([fmask[:, :1], fmask[:, :-1]], dim=1).sum().clamp_min(1)
++        group_loss, flow_rows_all, flow_tot, eos_tot = {}, torch.zeros(len(items), device=device), 0.0, 0.0
++        for g in sorted(set(gname)):
++            idx = [i for i, x in enumerate(gname) if x == g]
++            sub = [items[i] for i in idx]
++            lr_ = plain_losses_rows(model, tc.make_batch(sub, device), [it["tokens"] for it in sub], cfg_dropout=args.cfg_dropout > 0)
++            group_loss[g] = lr_["flow_sum"].sum() / flow_den + args.w_eos * lr_["eos_sum"].sum() / eos_den
++            flow_rows_all[idx] = lr_["flow_rows"].to(flow_rows_all.dtype)
++            flow_tot = flow_tot + float(lr_["flow_sum"].sum().detach()); eos_tot = eos_tot + float(lr_["eos_sum"].sum().detach())
++        losses = {"flow": torch.tensor(flow_tot / float(flow_den)), "eos": torch.tensor(eos_tot / float(eos_den)), "flow_rows": flow_rows_all}
++        total = sum(group_loss.values())
+         logging = step % args.log_every == 0 or step == steps or step == start_step + 1
+         rec = {"flow": float(losses["flow"].detach()), "eos": float(losses["eos"].detach()),
+                "flow_target_rows": float(losses["flow_rows"][~is_replay].mean().detach()) if n_target else float("nan"),
+@@ -368,6 +467,9 @@
+             delta_rows, _ = twin_delta(model, twin_items, device, args.seed * 100003 + step)
+             hinge = torch.relu(args.twin_margin - delta_rows)
+             total = total + args.w_twin * hinge.mean()
++            for k, it in enumerate(twin_items):   # exact split of w_twin * mean(hinge) by the twin row's language
++                term = args.w_twin * hinge[k] / len(twin_items)
++                group_loss[it["language"]] = group_loss[it["language"]] + term if it["language"] in group_loss else term
+             rec["twin_hinge"] = float(hinge.mean().detach()); rec["twin_rows"] = float(len(twin_items))
+             rec["twin_active_frac"] = float((hinge > 0).float().mean())
+             for kind in (twin_a, twin_b):
+@@ -378,11 +480,34 @@
+             d = drift(model, teacher, batch, tokens)
+             rec["drift_replay_rows"] = float(d[is_replay].mean().detach())
+             if args.w_preserve > 0:
+-                total = total + args.w_preserve * d[is_replay].mean()
++                raise ContractError("train_r1_twin_pcgrad.py: --w-preserve > 0 is not supported (no group split)")
+         if not torch.isfinite(total):
+             raise ContractError(f"non-finite loss at step {step}")
+         opt.zero_grad(set_to_none=True)
+-        total.backward()
++        gsum = sum(group_loss.values())
++        if not torch.allclose(gsum.detach().float(), total.detach().float(), rtol=1e-4, atol=1e-6):
++            raise ContractError(f"group split does not sum to the loss at step {step}: {float(gsum)} vs {float(total)}")
++        G = {}
++        names = sorted(group_loss)
++        for k, g in enumerate(names):
++            gr = torch.autograd.grad(group_loss[g], params, allow_unused=True)   # separate graph per group
++            G[g] = [torch.zeros_like(p) if x is None else x for p, x in zip(params, gr)]
++        donor = {g: v for g, v in G.items() if g != "rep"}
++        gl = {"step": step, "mode": args.grad_mode, "groups": {g: {"loss": float(group_loss[g].detach()),
++              "rows": gname.count(g), "flow_row_mean": float(losses["flow_rows"][[i for i, x in enumerate(gname) if x == g]].mean()),
++              "grad_norm": float(gdot(G[g], G[g]).sqrt())} for g in names}}
++        if len(donor) == 2:
++            a_, b_ = sorted(donor)
++            gl["cos_donors"] = float(gdot(donor[a_], donor[b_]) / (gdot(donor[a_], donor[a_]).sqrt() * gdot(donor[b_], donor[b_]).sqrt()).clamp_min(1e-30))
++        if args.grad_mode == "pcgrad" and len(donor) >= 2:
++            proj, info = pcgrad_combine(donor)
++            gl["projected"] = info["projected"]
++            donor = proj
++        comb = [sum(t) for t in zip(*(list(donor.values()) + ([G["rep"]] if "rep" in G else [])))]
++        for p, x in zip(params, comb):
++            p.grad = x
++        gl["combined_norm"] = float(gdot(comb, comb).sqrt())
++        theta_old = [p.detach().clone() for p in params]
+         if step == start_step + 1:
+             no_grad = [n for n, p in fl.named_parameters() if p.requires_grad and p.grad is None]
+             leaked = [n for n, p in fl.named_parameters() if not p.requires_grad and p.grad is not None]
+@@ -391,6 +516,18 @@
+                 raise ContractError(f"gradient-path check failed: no_grad={no_grad[:3]} leaked={leaked[:3]} teacher={touched[:3]}")
+         rec["grad"] = float(torch.nn.utils.clip_grad_norm_(params, 1.0))
+         opt.step()
++        with torch.no_grad():
++            upd = [p.detach() - o for p, o in zip(params, theta_old)]
++            un = float(gdot(upd, upd).sqrt())
++            gl["upd_norm_raw"] = un
++            if args.grad_mode == "normmatch" and step in norm_ref and un > 0:
++                sc = norm_ref[step] / un
++                for p, o, u in zip(params, theta_old, upd):
++                    p.copy_(o + sc * u)
++                gl["normmatch_scale"] = sc
++                un = norm_ref[step]
++            gl["upd_norm"] = un
++        glog.write(json.dumps(gl) + "\n"); glog.flush()
+         rec["loss"] = float(total.detach())
+         window.append(rec)
+         if logging:
+@@ -426,7 +563,7 @@
+                     "status": "PASS" if merged_err <= 1e-3 and factor_err <= 1e-5 and moved > 0 else "FAIL"}
+         if selftest["status"] != "PASS":
+             raise ContractError(f"restoration self-test failed: {selftest}")
+-    progress.close()
++    progress.close(); glog.close()
+     status = "DRY_RUN_OK" if args.dry_run else "COMPLETE"
+     (args.out / ("dry_run.json" if args.dry_run else "results.json")).write_text(
+         json.dumps({"status": status, "final_step": steps, "step0_parity_max_abs": parity0, "restoration": selftest,

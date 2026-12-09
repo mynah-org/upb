@@ -1,0 +1,23 @@
+{
+  "id": "AGK2-kab1b-lora4000-fullgate",
+  "worker": "dgx2",
+  "run_id": "AGK2-kab1b-lora4000-fullgate-20261204T045115Z",
+  "started_at": "2026-12-04T03:51:15.833635+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/jobs/adapt_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AGK2-kab1b-lora4000-fullgate-20261204T045115Z K1-kab1b-eval-2 kab lora4000 replay4000 table4000",
+  "env_keys": [],
+  "timeout_s": 12600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T03:51:23.865657+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "FAIL",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AGK2-kab1b-lora4000-fullgate-20261204T045115Z/results.json",
+  "result_sha256": "d7584b5e23e28b656a77a56aca482ff357ce1f0faba0d4d0e773a3483975cfcc",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

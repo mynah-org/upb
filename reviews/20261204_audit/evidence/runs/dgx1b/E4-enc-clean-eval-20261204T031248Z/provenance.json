@@ -1,0 +1,23 @@
+{
+  "id": "E4-enc-clean-eval",
+  "worker": "dgx1b",
+  "run_id": "E4-enc-clean-eval-20261204T031248Z",
+  "started_at": "2026-12-04T02:12:48.768140+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/enc_cond/jobs/e4.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/E4-enc-clean-eval-20261204T031248Z E3-enc-clean-retrain E3b-enc-ovlctl-retrain",
+  "env_keys": [],
+  "timeout_s": 7200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T03:03:03.370535+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/E4-enc-clean-eval-20261204T031248Z/results.json",
+  "result_sha256": "4e21aee8fab53181fd5fccf8067a402622e302d8895974385367558b1f6c4989",
+  "gpu_after": [
+    "0, [N/A], [N/A], 96"
+  ]
+}

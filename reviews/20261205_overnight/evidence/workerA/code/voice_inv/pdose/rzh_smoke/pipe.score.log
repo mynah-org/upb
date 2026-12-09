@@ -1,0 +1,148 @@
+0 30 {'items': 1, 'tokens': 7}
+{"items": 30, "tokens": 162, "abstained_unmapped": 10, "unlocated": 8}
+model             pair   phone pos     novelty        n  calib      rate judged marked [95% CI]
+pd:d0.00:s11      sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      sˤ|s   s     initial all            1  not_tested INCONCLUSIVE
+pd:d0.00:s11      sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      tˤ|t   t     *       all            1  rejected   INCONCLUSIVE
+pd:d0.00:s11      tˤ|t   t     medial  all            1  not_tested INCONCLUSIVE
+pd:d0.00:s11      zˤ|z   z     *       all            4  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      zˤ|z   z     medial  all            4  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+pd:d0.00:s11      ðˤ|ð   ð     initial all            5  not_tested INCONCLUSIVE
+pd:d0.00:s11      ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+pd:d0.00:s11      ðˤ|ð   ðˤ    medial  all            2  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      ʕ|ʁ    ʁ     *       all            2  rejected   INCONCLUSIVE
+pd:d0.00:s11      ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:d0.00:s11      ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      sˤ|s   s     initial all            1  not_tested INCONCLUSIVE
+pd:d0.00:s12      sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      tˤ|t   t     *       all            1  rejected   INCONCLUSIVE
+pd:d0.00:s12      tˤ|t   t     medial  all            1  not_tested INCONCLUSIVE
+pd:d0.00:s12      zˤ|z   z     *       all            4  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      zˤ|z   z     medial  all            4  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+pd:d0.00:s12      ðˤ|ð   ð     initial all            5  not_tested INCONCLUSIVE
+pd:d0.00:s12      ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+pd:d0.00:s12      ðˤ|ð   ðˤ    medial  all            2  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      ʕ|ʁ    ʁ     *       all            2  rejected   INCONCLUSIVE
+pd:d0.00:s12      ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:d0.00:s12      ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.50:s11      sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+pd:d0.50:s11      sˤ|s   s     initial all            1  not_tested INCONCLUSIVE
+pd:d0.50:s11      sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.50:s11      tˤ|t   t     *       all            1  rejected   INCONCLUSIVE
+pd:d0.50:s11      tˤ|t   t     medial  all            1  not_tested INCONCLUSIVE
+pd:d0.50:s11      zˤ|z   z     *       all            4  validated  0.000 [0.0, 0.0]
+pd:d0.50:s11      zˤ|z   z     medial  all            4  validated  0.000 [0.0, 0.0]
+pd:d0.50:s11      ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+pd:d0.50:s11      ðˤ|ð   ð     initial all            5  not_tested INCONCLUSIVE
+pd:d0.50:s11      ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+pd:d0.50:s11      ðˤ|ð   ðˤ    medial  all            2  validated  0.000 [0.0, 0.0]
+pd:d0.50:s11      ʕ|ʁ    ʁ     *       all            2  rejected   INCONCLUSIVE
+pd:d0.50:s11      ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:d0.50:s11      ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s11      sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+pd:d1.00:s11      sˤ|s   s     initial all            1  not_tested INCONCLUSIVE
+pd:d1.00:s11      sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s11      tˤ|t   t     *       all            1  rejected   INCONCLUSIVE
+pd:d1.00:s11      tˤ|t   t     medial  all            1  not_tested INCONCLUSIVE
+pd:d1.00:s11      zˤ|z   z     *       all            4  validated  0.250 [0.0, 0.5]
+pd:d1.00:s11      zˤ|z   z     medial  all            4  validated  0.250 [0.0, 0.5]
+pd:d1.00:s11      ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+pd:d1.00:s11      ðˤ|ð   ð     initial all            5  not_tested INCONCLUSIVE
+pd:d1.00:s11      ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+pd:d1.00:s11      ðˤ|ð   ðˤ    medial  all            2  validated  0.000 [0.0, 0.0]
+pd:d1.00:s11      ʕ|ʁ    ʁ     *       all            2  rejected   INCONCLUSIVE
+pd:d1.00:s11      ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:d1.00:s11      ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s12      sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+pd:d1.00:s12      sˤ|s   s     initial all            1  not_tested INCONCLUSIVE
+pd:d1.00:s12      sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s12      tˤ|t   t     *       all            1  rejected   INCONCLUSIVE
+pd:d1.00:s12      tˤ|t   t     medial  all            1  not_tested INCONCLUSIVE
+pd:d1.00:s12      zˤ|z   z     *       all            4  validated  0.500 [0.5, 0.5]
+pd:d1.00:s12      zˤ|z   z     medial  all            4  validated  0.500 [0.5, 0.5]
+pd:d1.00:s12      ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+pd:d1.00:s12      ðˤ|ð   ð     initial all            5  not_tested INCONCLUSIVE
+pd:d1.00:s12      ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+pd:d1.00:s12      ðˤ|ð   ðˤ    medial  all            2  validated  0.000 [0.0, 0.0]
+pd:d1.00:s12      ʕ|ʁ    ʁ     *       all            2  rejected   INCONCLUSIVE
+pd:d1.00:s12      ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:d1.00:s12      ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:irr:s11        sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+pd:irr:s11        sˤ|s   s     initial all            1  not_tested INCONCLUSIVE
+pd:irr:s11        sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:irr:s11        tˤ|t   t     *       all            2  rejected   INCONCLUSIVE
+pd:irr:s11        tˤ|t   t     final   all            1  not_tested INCONCLUSIVE
+pd:irr:s11        tˤ|t   t     medial  all            1  not_tested INCONCLUSIVE
+pd:irr:s11        zˤ|z   z     *       all            4  validated  0.000 [0.0, 0.0]
+pd:irr:s11        zˤ|z   z     medial  all            4  validated  0.000 [0.0, 0.0]
+pd:irr:s11        ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+pd:irr:s11        ðˤ|ð   ð     initial all            5  not_tested INCONCLUSIVE
+pd:irr:s11        ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+pd:irr:s11        ðˤ|ð   ðˤ    medial  all            2  validated  0.000 [0.0, 0.0]
+pd:irr:s11        ʕ|ʁ    ʁ     *       all            2  rejected   INCONCLUSIVE
+pd:irr:s11        ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:irr:s11        ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:literal:s11    sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+pd:literal:s11    sˤ|s   s     initial all            1  not_tested INCONCLUSIVE
+pd:literal:s11    sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:literal:s11    tˤ|t   t     *       all            1  rejected   INCONCLUSIVE
+pd:literal:s11    tˤ|t   t     medial  all            1  not_tested INCONCLUSIVE
+pd:literal:s11    zˤ|z   z     *       all            2  validated  0.000 [0.0, 0.0]
+pd:literal:s11    zˤ|z   z     medial  all            2  validated  0.000 [0.0, 0.0]
+pd:literal:s11    zˤ|z   zˤ    *       all            2  validated  0.500 [0.0, 1.0]
+pd:literal:s11    zˤ|z   zˤ    medial  all            2  validated  0.500 [0.0, 1.0]
+pd:literal:s11    ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+pd:literal:s11    ðˤ|ð   ð     initial all            5  not_tested INCONCLUSIVE
+pd:literal:s11    ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+pd:literal:s11    ðˤ|ð   ðˤ    medial  all            2  validated  0.000 [0.0, 0.0]
+pd:literal:s11    ʕ|ʁ    ʁ     *       all            2  rejected   INCONCLUSIVE
+pd:literal:s11    ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:literal:s11    ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:other:s11      sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+pd:other:s11      sˤ|s   s     initial all            1  not_tested INCONCLUSIVE
+pd:other:s11      sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:other:s11      tˤ|t   t     *       all            1  rejected   INCONCLUSIVE
+pd:other:s11      tˤ|t   t     medial  all            1  not_tested INCONCLUSIVE
+pd:other:s11      zˤ|z   z     *       all            4  validated  0.250 [0.0, 0.5]
+pd:other:s11      zˤ|z   z     medial  all            4  validated  0.250 [0.0, 0.5]
+pd:other:s11      ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+pd:other:s11      ðˤ|ð   ð     initial all            5  not_tested INCONCLUSIVE
+pd:other:s11      ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+pd:other:s11      ðˤ|ð   ðˤ    medial  all            2  validated  0.000 [0.0, 0.0]
+pd:other:s11      ʕ|ʁ    ʁ     *       all            2  rejected   INCONCLUSIVE
+pd:other:s11      ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:other:s11      ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:sham:s11       sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+pd:sham:s11       sˤ|s   s     initial all            1  not_tested INCONCLUSIVE
+pd:sham:s11       sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:sham:s11       tˤ|t   t     *       all            1  rejected   INCONCLUSIVE
+pd:sham:s11       tˤ|t   t     medial  all            1  not_tested INCONCLUSIVE
+pd:sham:s11       zˤ|z   z     *       all            4  validated  0.000 [0.0, 0.0]
+pd:sham:s11       zˤ|z   z     medial  all            4  validated  0.000 [0.0, 0.0]
+pd:sham:s11       ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+pd:sham:s11       ðˤ|ð   ð     initial all            5  not_tested INCONCLUSIVE
+pd:sham:s11       ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+pd:sham:s11       ðˤ|ð   ðˤ    medial  all            2  validated  0.000 [0.0, 0.0]
+pd:sham:s11       ʕ|ʁ    ʁ     *       all            2  rejected   INCONCLUSIVE
+pd:sham:s11       ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:sham:s11       ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+real_reference    sˤ|s   s     initial all            1  not_tested INCONCLUSIVE
+real_reference    sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    tˤ|t   t     *       all            2  rejected   INCONCLUSIVE
+real_reference    tˤ|t   t     final   all            1  not_tested INCONCLUSIVE
+real_reference    tˤ|t   t     medial  all            1  not_tested INCONCLUSIVE
+real_reference    zˤ|z   z     *       all            4  validated  0.000 [0.0, 0.0]
+real_reference    zˤ|z   z     medial  all            4  validated  0.000 [0.0, 0.0]
+real_reference    ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ð     initial all            5  not_tested INCONCLUSIVE
+real_reference    ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ðˤ    medial  all            2  validated  0.500 [0.0, 1.0]
+real_reference    ʕ|ʁ    ʁ     *       all            2  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+KAB_PROBE_SCORE_DONE

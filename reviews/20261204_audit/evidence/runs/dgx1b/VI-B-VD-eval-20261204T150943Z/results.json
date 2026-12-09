@@ -1,0 +1,14 @@
+{
+ "status": "COMPLETE",
+ "scoring": "OK",
+ "label": "VD",
+ "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/VI-B-VD-train-20261204T143121Z/train/delta_004000.safetensors",
+ "parts": "h1kv,access,preserve",
+ "out": "/home/gabriele/fable-upb-staging/regression/voice_inv/out/VD",
+ "gen_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/VI-B-VD-eval-20261204T150943Z/gen",
+ "job_start": 1796393383,
+ "gen_start": 1796393407,
+ "gen_end": 1796395283,
+ "job_end": 1796395995,
+ "gpu_wall_s": 1900
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "cmerge-items/1",
+ "source": "/home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_items.json",
+ "items": [
+  {
+   "id": "kab__eval_seen_word__common_voice_kab_18801022",
+   "filename": "common_voice_kab_18801022",
+   "role": "eval_seen_word",
+   "language": "kab",
+   "speaker": "kab-28c3120ddc6f",
+   "ipa": "θəmliðˤ aʁ ð ð aʃu ara nəχðəm",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18801022.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18800953.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/kab1c_x"
+  },
+  {
+   "id": "kab__eval_novel_word__common_voice_kab_20186661",
+   "filename": "common_voice_kab_20186661",
+   "role": "eval_novel_word",
+   "language": "kab",
+   "speaker": "kab-e0e84d645b2b",
+   "ipa": "ur zˤriʁ ara wið akː juðˤnən atˤːan a aməç i θ t͡sqaβalən",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20186661.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20186795.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/kab1c_x"
+  },
+  {
+   "id": "kab__eval_twin__common_voice_kab_18575937",
+   "filename": "common_voice_kab_18575937",
+   "role": "eval_twin",
+   "language": "kab",
+   "speaker": "kab-7bc54769fee3",
+   "ipa": "jəʁra atˤas n jiðlisən ilindi",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18575937.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18575986.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/kab1c_x"
+  },
+  {
+   "id": "kab__eval_replay__am__9320523552732371384",
+   "filename": "am__9320523552732371384",
+   "role": "eval_replay",
+   "language": "am",
+   "speaker": "am-utt-9320523552732371384",
+   "ipa": "wədə tʼor hajɨlu jɨɡəβal",
+   "audio": "/home/gabriele/fable-upb-staging/data/mls23split/wav/target/am__9320523552732371384.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/mls23split/wav/prompt/am__9320523552732371384.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/kab1c_x"
+  }
+ ]
+}

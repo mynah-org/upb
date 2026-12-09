@@ -1,0 +1,245 @@
+{
+ "rows": [
+  {
+   "filename": "taf_02330_01651382673",
+   "language": "ta",
+   "speaker": "ta-taf02330",
+   "role": "ta",
+   "text": "vˈittijˌaːsʌmˌaːnʌ pˈʌɖʌŋɡʌɭ tˈʌmiɻil vˈʌɹʌ vˈeːɳɖʉm",
+   "prompt": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_02330_01549442658.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_02330_01651382673.wav",
+   "frames": 36
+  },
+  {
+   "filename": "taf_06478_00239583841",
+   "language": "ta",
+   "speaker": "ta-taf06478",
+   "role": "ta",
+   "text": "sˈoːmaːlˌijaːvil ˈiɖʌmpˌetrʌ vˈʌnmʉrˌaɪɡʌɭil ˈiɹʉbˌʌtti ˈonrʉ pˈeːr ˈujiɹˌiɻʌppʉ",
+   "prompt": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06478_00143266733.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06478_00239583841.wav",
+   "frames": 77
+  },
+  {
+   "filename": "taf_08213_00615974115",
+   "language": "ta",
+   "speaker": "ta-taf08213",
+   "role": "ta",
+   "text": "ɡɹˈʌɡʌŋɡˌʌɭaɪjʉm pˈaːrkkʌ vˈeːɳɖʉm",
+   "prompt": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_08213_02032056698.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_08213_00615974115.wav",
+   "frames": 22
+  },
+  {
+   "filename": "tag_08228_01643012823",
+   "language": "ta",
+   "speaker": "ta-tag08228",
+   "role": "ta",
+   "text": "ɡˈaːzaːvil ˈisʉɹeːl nˈʌɖʌttˌijʌ vˈaːn tˈaːkkˌʉdʌlil pˈʌnniɹˌʌɳɖʉ pˈaːlʌttˌiːnijˌʌrɡʌɭ ˈujiɹˌiɻʌppʉ",
+   "prompt": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08228_02107922170.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08228_01643012823.wav",
+   "frames": 55
+  },
+  {
+   "filename": "tag_07925_02054973048",
+   "language": "ta",
+   "speaker": "ta-tag07925",
+   "role": "ta",
+   "text": "ˈameɹˌikkʌb pˈʌɖaɪjin kˈʌɖaɪsi ɹˈaːɳʉvʌɡ kˈuɻʉvʉm ˈiːɹaːkkilˌiɹʉndʉ sˈenrʌdʉ",
+   "prompt": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07925_00861341153.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07925_02054973048.wav",
+   "frames": 48
+  },
+  {
+   "filename": "tag_01469_00671931492",
+   "language": "ta",
+   "speaker": "ta-tag01469",
+   "role": "ta",
+   "text": "ˈaːrʉ mˈillijʌn mˈʌkkʌɭˌʉkkʉ ˈavʌsˌʌɹʌ ˈuɳʌvʉ ˈudʌvi kˈoːɹʉɡˌirʌdʉ ʲˈettijˌoːppijaː",
+   "prompt": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_01469_01375206270.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_01469_00671931492.wav",
+   "frames": 47
+  },
+  {
+   "filename": "taf_07352_01325641901",
+   "language": "ta",
+   "speaker": "ta-taf07352",
+   "role": "ta",
+   "text": "ˈalaɪkkˌʌtraɪ ˈuːɻʌl vˈʌɻʌkkil ˈaɪndʉ pˈeːɹʉkkʉ fˈejil vˈʌɻʌŋɡˌʌppʌʈʈˌʌdʉ",
+   "prompt": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07352_00704377905.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07352_01325641901.wav",
+   "frames": 48
+  },
+  {
+   "filename": "tag_03777_00568471472",
+   "language": "ta",
+   "speaker": "ta-tag03777",
+   "role": "ta",
+   "text": "vˈisaːɹˌittʌdil mˈʌɡʌɭɡˌʌɭʉkkʉ vˈʌɹʉm vˈʌɹʌn ʲˈellaːm vˈaːsʌl vˈʌɹaɪ vˈʌndʉvˌiʈʈʉ sˈenrʉ vˈiɖʉɡˌinrʌnʌr ʲˈenraːr",
+   "prompt": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03777_01937186668.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03777_00568471472.wav",
+   "frames": 66
+  },
+  {
+   "filename": "common_voice_kab_18546666",
+   "language": "kab",
+   "speaker": "kab-a2562796b217",
+   "role": "kab",
+   "text": "ansuf jis ç θikːəlt nːiðˤən ʁər θmurθ iç θamaziʁθ a jənːajər",
+   "prompt": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18755994.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18546666.wav",
+   "frames": 75
+  },
+  {
+   "filename": "common_voice_kab_22356108",
+   "language": "kab",
+   "speaker": "kab-40ce14572450",
+   "role": "kab",
+   "text": "aql içənt ðəʝ unafaʝ",
+   "prompt": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22737786.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22356108.wav",
+   "frames": 38
+  },
+  {
+   "filename": "common_voice_kab_18257889",
+   "language": "kab",
+   "speaker": "kab-91e830bd7478",
+   "role": "kab",
+   "text": "çraðˤ n θuntˤiqin i jəsʕa wawal θawaʃult",
+   "prompt": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18236327.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18257889.wav",
+   "frames": 41
+  },
+  {
+   "filename": "common_voice_kab_22336440",
+   "language": "kab",
+   "speaker": "kab-a1b87a81aac2",
+   "role": "kab",
+   "text": "iʁrˤəm aʁjul s θəðˤsˤa",
+   "prompt": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22344239.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22336440.wav",
+   "frames": 27
+  },
+  {
+   "filename": "common_voice_kab_24270290",
+   "language": "kab",
+   "speaker": "kab-7f7e6c768a14",
+   "role": "kab",
+   "text": "çət͡ʃː aj ilːu θqəbːləðˤ iji ð ðəʝ wajən i aç sːuθurəʁ",
+   "prompt": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24331731.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24270290.wav",
+   "frames": 46
+  },
+  {
+   "filename": "common_voice_kab_18861378",
+   "language": "kab",
+   "speaker": "kab-a229f502ec65",
+   "role": "kab",
+   "text": "aməç θəβʁiðˤ að χəlːsˤəʁ aja",
+   "prompt": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18594312.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18861378.wav",
+   "frames": 21
+  },
+  {
+   "filename": "common_voice_kab_22733163",
+   "language": "kab",
+   "speaker": "kab-c24c735d1479",
+   "role": "kab",
+   "text": "aməç aj as jəʕrəq uβrið",
+   "prompt": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21894800.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22733163.wav",
+   "frames": 26
+  },
+  {
+   "filename": "common_voice_kab_19358305",
+   "language": "kab",
+   "speaker": "kab-8d922631a7ab",
+   "role": "kab",
+   "text": "aħβiβ βu uʕəbːuðˤ θif iθ lʝəlβa n uβəlːuð",
+   "prompt": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19377855.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19358305.wav",
+   "frames": 69
+  },
+  {
+   "filename": "am__12214320609162253637",
+   "language": "am",
+   "speaker": "am-utt-12214320609162253637",
+   "role": "rep",
+   "text": "jəʔɨnɨsəsa təβajot͡ʃ lijaɡatʼɨmwat͡ʃəw jɨt͡ʃɨlalu",
+   "prompt": "/home/gabriele/fable-upb-staging/data/mls23split/wav/prompt/am__12214320609162253637.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/mls23split/wav/target/am__12214320609162253637.wav",
+   "frames": 32
+  },
+  {
+   "filename": "cs__common_voice_cs_25946395",
+   "language": "cs",
+   "speaker": "cs-utt-common_voice_cs_25946395",
+   "role": "rep",
+   "text": "s vˈiːrazem pro ˈuːder",
+   "prompt": "/home/gabriele/fable-upb-staging/data/mls23split/wav/prompt/cs__common_voice_cs_25946395.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/mls23split/wav/target/cs__common_voice_cs_25946395.wav",
+   "frames": 21
+  },
+  {
+   "filename": "de__3797_2124_000257",
+   "language": "de",
+   "speaker": "de-3797",
+   "role": "rep",
+   "text": "ziː vɑːrən nˈuːn ɪm bəzˈɪt͡s ˌaɪnəs lˈʊft͡ʃˌɪfs vˈɛlçəs ziː nɑːx bəlˈiːbən ɪn dɛɾ ɛɾdˌatmɔsfˈɛːrə lˈɛŋkən kˈɔntən ʊnt mɪt vˈɛlçəm ziː zˈɛlpst ˌaɪnəm ʃtˈʊɾm t͡suː vˈiːdɜʃtˌeːən fɛɾmˈɔxtən",
+   "prompt": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/3797_2124_000010.flac",
+   "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/3797_2124_000257.flac",
+   "frames": 128
+  },
+  {
+   "filename": "en__6139309963404988486",
+   "language": "en",
+   "speaker": "en-utt-6139309963404988486",
+   "role": "rep",
+   "text": "ðˈɛn juː ʃˌʊd kənsˈɪdɚ bˈaɪɪŋ jʊɹ wˈɔːɾɚ ɪn ɐ sˈiːld bˈɑːɾəl fɹʌm ɐ ɹˈɛpjuːɾəbəl kˈʌmpəni",
+   "prompt": "/home/gabriele/fable-upb-staging/data/mls23split/wav/prompt/en__6139309963404988486.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/mls23split/wav/target/en__6139309963404988486.wav",
+   "frames": 53
+  },
+  {
+   "filename": "es__6768_5079_000222",
+   "language": "es",
+   "speaker": "es-6768",
+   "role": "rep",
+   "text": "se dˈixo ɡaɾθˈes rˌestɾeɣˈandose los ˈoxos kon mˈut͡ʃa kˈalma i en la fˈiɾme pˌeɾswasjˈon ðe ke kwˌando aβˈia kɾeˈiðo oˈiɾ nˈo ˈeɾa mˈas ke ˈesa bˈaɣa wˈeʎa ðel enswˈeɲo ke kˈeða",
+   "prompt": "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/6768_5079_000141.flac",
+   "audio": "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/6768_5079_000222.flac",
+   "frames": 136
+  },
+  {
+   "filename": "et__common_voice_et_18901090",
+   "language": "et",
+   "speaker": "et-utt-common_voice_et_18901090",
+   "role": "rep",
+   "text": "dˌiasporˈaːtːˈøː kˈorraldˌamine mis jˈæiː pˈiːskop tˈiːt sˌalʊmˈæeː hˈaldusalˌasse",
+   "prompt": "/home/gabriele/fable-upb-staging/data/mls23split/wav/prompt/et__common_voice_et_18901090.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/mls23split/wav/target/et__common_voice_et_18901090.wav",
+   "frames": 62
+  },
+  {
+   "filename": "fr__1649_1028_000115",
+   "language": "fr",
+   "speaker": "fr-1649",
+   "role": "rep",
+   "text": "e twˌa ʁəpʁˈi lə ljˈɔ̃ ty nə kʁˈɛ̃ pa də kɔ̃tʁəvnˈiʁ o tʁɛtˈe kə nu avˈɔ̃ fˈɛ e kɔ̃fiʁmˈe paʁ œ̃ sɛʁmˈɑ̃ solɛnˈɛl də nə nu nyˈiʁ ni fˈɛʁ okˈœ̃ tˈɔʁ lˈœ̃ a lotʁ",
+   "prompt": "/home/gabriele/frankenstein-lab/phon/mls_frv/audio/1649_1028_000144.flac",
+   "audio": "/home/gabriele/frankenstein-lab/phon/mls_frv/audio/1649_1028_000115.flac",
+   "frames": 137
+  },
+  {
+   "filename": "ha__3738510225455128289",
+   "language": "ha",
+   "speaker": "ha-utt-3738510225455128289",
+   "role": "rep",
+   "text": "a haɗe zai ji kunnendoki da jawan abokan t͡ʃinikin aol",
+   "prompt": "/home/gabriele/fable-upb-staging/data/mls23split/wav/prompt/ha__3738510225455128289.wav",
+   "audio": "/home/gabriele/fable-upb-staging/data/mls23split/wav/target/ha__3738510225455128289.wav",
+   "frames": 47
+  }
+ ],
+ "skipped": {}
+}

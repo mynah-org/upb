@@ -1,0 +1,9178 @@
+{
+ "absent_classes": [],
+ "classes": {
+  "affricate": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 21,
+     "status": "present",
+     "tokens": 113644
+    }
+   },
+   "exposure": 113644.0,
+   "langs": {
+    "am": 6683,
+    "cs": 8983,
+    "de": 10474,
+    "en": 3259,
+    "es": 1997,
+    "et": 1984,
+    "fr": 173,
+    "ha": 6667,
+    "hi": 22,
+    "it": 16816,
+    "ko": 2023,
+    "lg": 4122,
+    "nl": 1623,
+    "pl": 8236,
+    "pt": 19,
+    "ru": 10118,
+    "rw": 3294,
+    "sn": 7044,
+    "sw": 6180,
+    "tr": 7344,
+    "xh": 1968,
+    "yo": 3631,
+    "zu": 984
+   },
+   "n_langs": 23,
+   "n_langs_min": 21,
+   "phones": [
+    "d͡z",
+    "d͡zʷ",
+    "d͡zː",
+    "d͡ʒ",
+    "d͡ʒʲ",
+    "d͡ʒː",
+    "p͡f",
+    "t͡s",
+    "t͡sʷ",
+    "t͡sʼ",
+    "t͡sː",
+    "t͡ʃ",
+    "t͡ʃʲ",
+    "t͡ʃʼ",
+    "t͡ʃː"
+   ],
+   "tokens": 113644
+  },
+  "approximant": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 356926
+    }
+   },
+   "exposure": 356926.0,
+   "langs": {
+    "am": 19221,
+    "cs": 9650,
+    "de": 1932,
+    "en": 13342,
+    "es": 15851,
+    "et": 8072,
+    "fr": 16508,
+    "ha": 15109,
+    "hi": 7262,
+    "it": 13198,
+    "ko": 9871,
+    "lg": 36085,
+    "nl": 11460,
+    "pl": 14925,
+    "pt": 5556,
+    "ru": 25367,
+    "rw": 23386,
+    "sn": 13013,
+    "sw": 52847,
+    "tr": 13227,
+    "xh": 14947,
+    "yo": 7462,
+    "zu": 8635
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "phones": [
+    "j",
+    "w",
+    "ɹ",
+    "ʋ"
+   ],
+   "tokens": 356926
+  },
+  "aspiration": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 4,
+     "status": "present",
+     "tokens": 23353
+    }
+   },
+   "exposure": 23353.0,
+   "langs": {
+    "hi": 4893,
+    "sn": 1320,
+    "xh": 9294,
+    "zu": 7846
+   },
+   "n_langs": 4,
+   "n_langs_min": 4,
+   "phones": [
+    "aːʰ",
+    "bʰ",
+    "bʱ",
+    "cʰ",
+    "dʰ",
+    "dʰː",
+    "eːʰ",
+    "iːʰ",
+    "kʰ",
+    "mʱ",
+    "nʱ",
+    "oːʰ",
+    "pʰ",
+    "tʰ",
+    "tʰː",
+    "ǀʰ",
+    "ǁʰ",
+    "ǂʰ",
+    "ǃʰ",
+    "ɖʰ",
+    "əʰ",
+    "ɟʰ",
+    "ɡʰ",
+    "ʈʰ",
+    "ᵑǀʱ",
+    "ᵑǁʱ",
+    "ᵑǂʱ",
+    "ᵑǃʱ",
+    "ᶢǀʱ",
+    "ᶢǁʱ",
+    "ᶢǂʱ",
+    "ᶢǃʱ"
+   ],
+   "tokens": 23353
+  },
+  "click": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 8395
+    }
+   },
+   "exposure": 8395.0,
+   "langs": {
+    "xh": 5898,
+    "zu": 2497
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "phones": [
+    "ǀ",
+    "ǀʰ",
+    "ǁ",
+    "ǁʰ",
+    "ǂ",
+    "ǂʰ",
+    "ǃ",
+    "ǃʰ",
+    "ᵑǀ",
+    "ᵑǀʱ",
+    "ᵑǁ",
+    "ᵑǁʱ",
+    "ᵑǂ",
+    "ᵑǂʱ",
+    "ᵑǃ",
+    "ᵑǃʱ",
+    "ᶢǀʱ",
+    "ᶢǁʱ",
+    "ᶢǂʱ",
+    "ᶢǃʱ"
+   ],
+   "tokens": 8395
+  },
+  "ejective": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 4,
+     "status": "present",
+     "tokens": 9314
+    }
+   },
+   "exposure": 9314.0,
+   "langs": {
+    "am": 7007,
+    "ha": 1133,
+    "rw": 1,
+    "xh": 929,
+    "zu": 244
+   },
+   "n_langs": 5,
+   "n_langs_min": 4,
+   "phones": [
+    "iʼ",
+    "kʼ",
+    "pʼ",
+    "tʼ",
+    "t͡sʼ",
+    "t͡ʃʼ"
+   ],
+   "tokens": 9314
+  },
+  "fricative": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 1106319
+    }
+   },
+   "exposure": 1106319.0,
+   "langs": {
+    "am": 19940,
+    "cs": 57951,
+    "de": 96079,
+    "en": 27979,
+    "es": 104117,
+    "et": 57590,
+    "fr": 121393,
+    "ha": 19546,
+    "hi": 15796,
+    "it": 69903,
+    "ko": 23933,
+    "lg": 29267,
+    "nl": 73128,
+    "pl": 54259,
+    "pt": 18923,
+    "ru": 82988,
+    "rw": 70511,
+    "sn": 14106,
+    "sw": 69900,
+    "tr": 31815,
+    "xh": 21839,
+    "yo": 9113,
+    "zu": 16243
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "phones": [
+    "f",
+    "fʲ",
+    "h",
+    "hʲ",
+    "s",
+    "sʲ",
+    "sʷ",
+    "v",
+    "vʲ",
+    "x",
+    "z",
+    "zʷ",
+    "ð",
+    "ɕ",
+    "ɣ",
+    "ɦ",
+    "ʁ",
+    "ʂ",
+    "ʂʲ",
+    "ʃ",
+    "ʃː",
+    "ʐ",
+    "ʑ",
+    "ʒ",
+    "ʝ",
+    "β",
+    "θ",
+    "χ"
+   ],
+   "tokens": 1106319
+  },
+  "front_rounded": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 5,
+     "status": "present",
+     "tokens": 54605
+    }
+   },
+   "exposure": 54605.0,
+   "langs": {
+    "de": 9557,
+    "et": 3694,
+    "fr": 25610,
+    "it": 2,
+    "nl": 6846,
+    "tr": 8896
+   },
+   "n_langs": 6,
+   "n_langs_min": 5,
+   "phones": [
+    "y",
+    "yː",
+    "ø",
+    "øː",
+    "œ",
+    "œː",
+    "œ̃"
+   ],
+   "tokens": 54605
+  },
+  "implosive": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 6241
+    }
+   },
+   "exposure": 6241.0,
+   "langs": {
+    "ha": 844,
+    "sn": 5397
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "phones": [
+    "ɓ",
+    "ɗ"
+   ],
+   "tokens": 6241
+  },
+  "lateral": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 381289
+    }
+   },
+   "exposure": 381289.0,
+   "langs": {
+    "am": 11019,
+    "cs": 15266,
+    "de": 26290,
+    "en": 7219,
+    "es": 33759,
+    "et": 27009,
+    "fr": 39449,
+    "ha": 3717,
+    "hi": 4253,
+    "it": 52143,
+    "ko": 5113,
+    "lg": 21464,
+    "nl": 18861,
+    "pl": 6882,
+    "pt": 3683,
+    "ru": 21792,
+    "rw": 1400,
+    "sn": 827,
+    "sw": 27989,
+    "tr": 22795,
+    "xh": 14037,
+    "yo": 6962,
+    "zu": 9360
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "phones": [
+    "l",
+    "lʲ",
+    "l̩",
+    "ɫ",
+    "ɫʲ",
+    "ʎ"
+   ],
+   "tokens": 381289
+  },
+  "lateral_fricative": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 4427
+    }
+   },
+   "exposure": 4427.0,
+   "langs": {
+    "xh": 2272,
+    "zu": 2155
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "phones": [
+    "ɬ",
+    "ɮ"
+   ],
+   "tokens": 4427
+  },
+  "length": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 13,
+     "status": "present",
+     "tokens": 237983
+    }
+   },
+   "exposure": 237983.0,
+   "langs": {
+    "am": 129,
+    "cs": 30977,
+    "de": 65125,
+    "en": 10663,
+    "es": 82,
+    "et": 25677,
+    "fr": 1102,
+    "hi": 34904,
+    "it": 15414,
+    "ko": 213,
+    "lg": 15126,
+    "nl": 35750,
+    "pt": 24,
+    "ru": 125,
+    "sw": 5,
+    "tr": 2667
+   },
+   "n_langs": 16,
+   "n_langs_min": 13,
+   "phones": [
+    "aː",
+    "aːʰ",
+    "bː",
+    "cː",
+    "dʰː",
+    "dː",
+    "d͡zː",
+    "d͡ʒː",
+    "eː",
+    "eːʰ",
+    "iː",
+    "iːʰ",
+    "kː",
+    "mː",
+    "oː",
+    "oːʰ",
+    "pː",
+    "tʰː",
+    "tː",
+    "t͡sː",
+    "t͡ʃː",
+    "uː",
+    "yː",
+    "æː",
+    "øː",
+    "œː",
+    "ɑː",
+    "ɔː",
+    "ɛː",
+    "ɜː",
+    "ɡː",
+    "ɪː",
+    "ɵː",
+    "ʃː",
+    "ʊː",
+    "ẽː"
+   ],
+   "tokens": 237983
+  },
+  "nasal": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 1000248
+    }
+   },
+   "exposure": 1000248.0,
+   "langs": {
+    "am": 24744,
+    "cs": 37515,
+    "de": 98887,
+    "en": 19071,
+    "es": 63383,
+    "et": 38794,
+    "fr": 35771,
+    "ha": 32646,
+    "hi": 12721,
+    "it": 79621,
+    "ko": 26192,
+    "lg": 67379,
+    "nl": 66436,
+    "pl": 31450,
+    "pt": 13573,
+    "ru": 54829,
+    "rw": 64733,
+    "sn": 25309,
+    "sw": 99966,
+    "tr": 39250,
+    "xh": 31627,
+    "yo": 13034,
+    "zu": 23317
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "phones": [
+    "m",
+    "mʱ",
+    "mʲ",
+    "mː",
+    "m̩",
+    "n",
+    "nʱ",
+    "nʲ",
+    "n̩",
+    "ŋ",
+    "ŋ̩",
+    "ɲ",
+    "ɲʲ",
+    "ɳ"
+   ],
+   "tokens": 1000248
+  },
+  "nasal_vowel": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 5,
+     "status": "present",
+     "tokens": 49369
+    }
+   },
+   "exposure": 49369.0,
+   "langs": {
+    "de": 5,
+    "fr": 39832,
+    "hi": 911,
+    "nl": 8,
+    "pl": 2605,
+    "pt": 4226,
+    "yo": 1782
+   },
+   "n_langs": 7,
+   "n_langs_min": 5,
+   "phones": [
+    "œ̃",
+    "ɐ̃",
+    "ɑ̃",
+    "ɔ̃",
+    "ɛ̃",
+    "ʊ̃"
+   ],
+   "tokens": 49369
+  },
+  "open_mid": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 14,
+     "status": "present",
+     "tokens": 283540
+    }
+   },
+   "exposure": 283540.0,
+   "langs": {
+    "am": 81,
+    "de": 39319,
+    "en": 7321,
+    "es": 3333,
+    "et": 5073,
+    "fr": 56280,
+    "hi": 4706,
+    "it": 28237,
+    "ko": 3452,
+    "nl": 37829,
+    "pl": 57546,
+    "pt": 2956,
+    "ru": 4521,
+    "sw": 1,
+    "tr": 19959,
+    "yo": 12926
+   },
+   "n_langs": 16,
+   "n_langs_min": 14,
+   "phones": [
+    "ɔ",
+    "ɔː",
+    "ɔ̃",
+    "ɛ",
+    "ɛː",
+    "ɛ̃"
+   ],
+   "tokens": 283540
+  },
+  "other": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 2136
+    }
+   },
+   "exposure": 2136.0,
+   "langs": {
+    "en": 2134,
+    "rw": 2
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "phones": [
+    "¨",
+    "ʻ",
+    "ᵻ"
+   ],
+   "tokens": 2136
+  },
+  "plosive": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 1641576
+    }
+   },
+   "exposure": 1641576.0,
+   "langs": {
+    "am": 44491,
+    "cs": 66434,
+    "de": 144136,
+    "en": 29604,
+    "es": 85909,
+    "et": 90747,
+    "fr": 108915,
+    "ha": 41912,
+    "hi": 38147,
+    "it": 138472,
+    "ko": 35443,
+    "lg": 126487,
+    "nl": 92115,
+    "pl": 56099,
+    "pt": 24536,
+    "ru": 97205,
+    "rw": 90135,
+    "sn": 27962,
+    "sw": 138451,
+    "tr": 60156,
+    "xh": 46862,
+    "yo": 25161,
+    "zu": 32197
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "phones": [
+    "b",
+    "bʰ",
+    "bʱ",
+    "bʲ",
+    "bː",
+    "c",
+    "cʰ",
+    "cː",
+    "d",
+    "dʰ",
+    "dʰː",
+    "dʲ",
+    "dː",
+    "d̪",
+    "k",
+    "kʰ",
+    "kʲ",
+    "kʼ",
+    "kː",
+    "k͡p",
+    "p",
+    "pʰ",
+    "pʲ",
+    "pʼ",
+    "pː",
+    "q",
+    "t",
+    "tʰ",
+    "tʰː",
+    "tʲ",
+    "tʼ",
+    "tː",
+    "t̪",
+    "ç",
+    "ɖ",
+    "ɖʰ",
+    "ɟ",
+    "ɟʰ",
+    "ɡ",
+    "ɡʰ",
+    "ɡʲ",
+    "ɡː",
+    "ɡ͡b",
+    "ʈ",
+    "ʈʰ",
+    "ʔ",
+    "ʔʲ"
+   ],
+   "tokens": 1641576
+  },
+  "raised_r": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 4269
+    }
+   },
+   "exposure": 4269.0,
+   "langs": {
+    "cs": 4269
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "phones": [
+    "r̝",
+    "r̝̊"
+   ],
+   "tokens": 4269
+  },
+  "retroflex": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 3560
+    }
+   },
+   "exposure": 3560.0,
+   "langs": {
+    "hi": 3552,
+    "pl": 2,
+    "ru": 6
+   },
+   "n_langs": 3,
+   "n_langs_min": 1,
+   "phones": [
+    "ɖ",
+    "ɖʰ",
+    "ɳ",
+    "ʂ",
+    "ʂʲ",
+    "ʈ",
+    "ʈʰ",
+    "ʐ"
+   ],
+   "tokens": 3560
+  },
+  "trill_tap": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 22,
+     "status": "present",
+     "tokens": 386422
+    }
+   },
+   "exposure": 386422.0,
+   "langs": {
+    "am": 8712,
+    "cs": 17484,
+    "de": 43463,
+    "en": 1303,
+    "es": 40708,
+    "et": 14222,
+    "ha": 11299,
+    "hi": 10703,
+    "it": 51956,
+    "ko": 5851,
+    "lg": 12130,
+    "nl": 32163,
+    "pl": 11166,
+    "pt": 4212,
+    "ru": 26621,
+    "rw": 32485,
+    "sn": 10566,
+    "sw": 16011,
+    "tr": 25816,
+    "xh": 2094,
+    "yo": 6365,
+    "zu": 1092
+   },
+   "n_langs": 22,
+   "n_langs_min": 22,
+   "phones": [
+    "r",
+    "rʲ",
+    "r̝",
+    "r̝̊",
+    "r̩",
+    "ɾ"
+   ],
+   "tokens": 386422
+  },
+  "vowel": {
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 4099900
+    }
+   },
+   "exposure": 4099900.0,
+   "langs": {
+    "am": 111976,
+    "cs": 156980,
+    "de": 285685,
+    "en": 72677,
+    "es": 281191,
+    "et": 196515,
+    "fr": 259914,
+    "ha": 111180,
+    "hi": 69339,
+    "it": 363221,
+    "ko": 73112,
+    "lg": 268713,
+    "nl": 195251,
+    "pl": 121794,
+    "pt": 68777,
+    "ru": 233616,
+    "rw": 258313,
+    "sn": 97943,
+    "sw": 412235,
+    "tr": 152675,
+    "xh": 133274,
+    "yo": 84065,
+    "zu": 91454
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "phones": [
+    "a",
+    "aː",
+    "aːʰ",
+    "e",
+    "eː",
+    "eːʰ",
+    "i",
+    "iʼ",
+    "iː",
+    "iːʰ",
+    "o",
+    "oː",
+    "oːʰ",
+    "u",
+    "uː",
+    "y",
+    "yː",
+    "ã",
+    "ä",
+    "æ",
+    "æː",
+    "õ",
+    "ø",
+    "øː",
+    "ĩ",
+    "œ",
+    "œː",
+    "œ̃",
+    "ũ",
+    "ɐ",
+    "ɐ̃",
+    "ɑ",
+    "ɑː",
+    "ɑ̃",
+    "ɒ",
+    "ɔ",
+    "ɔː",
+    "ɔ̃",
+    "ə",
+    "əʰ",
+    "ɚ",
+    "ɛ",
+    "ɛː",
+    "ɛ̃",
+    "ɜ",
+    "ɜː",
+    "ɨ",
+    "ɪ",
+    "ɪː",
+    "ɯ",
+    "ɵ",
+    "ɵː",
+    "ʊ",
+    "ʊː",
+    "ʊ̃",
+    "ʌ",
+    "ẽː"
+   ],
+   "tokens": 4099900
+  }
+ },
+ "comparison": {
+  "identical_phones": 0,
+  "largest_differences": [
+   {
+    "a": 982342,
+    "b": 5767394,
+    "delta": -4785052,
+    "phone": "a"
+   },
+   {
+    "a": 599206,
+    "b": 3480903,
+    "delta": -2881697,
+    "phone": "i"
+   },
+   {
+    "a": 511607,
+    "b": 2843223,
+    "delta": -2331616,
+    "phone": "e"
+   },
+   {
+    "a": 573812,
+    "b": 2746648,
+    "delta": -2172836,
+    "phone": "n"
+   },
+   {
+    "a": 330452,
+    "b": 2176738,
+    "delta": -1846286,
+    "phone": "u"
+   },
+   {
+    "a": 376949,
+    "b": 2168224,
+    "delta": -1791275,
+    "phone": "k"
+   },
+   {
+    "a": 380706,
+    "b": 2039634,
+    "delta": -1658928,
+    "phone": "o"
+   },
+   {
+    "a": 397743,
+    "b": 1937231,
+    "delta": -1539488,
+    "phone": "t"
+   },
+   {
+    "a": 369158,
+    "b": 1522181,
+    "delta": -1153023,
+    "phone": "s"
+   },
+   {
+    "a": 311445,
+    "b": 1453284,
+    "delta": -1141839,
+    "phone": "m"
+   },
+   {
+    "a": 333058,
+    "b": 1291680,
+    "delta": -958622,
+    "phone": "l"
+   },
+   {
+    "a": 269060,
+    "b": 1098757,
+    "delta": -829697,
+    "phone": "d"
+   },
+   {
+    "a": 137735,
+    "b": 935455,
+    "delta": -797720,
+    "phone": "w"
+   },
+   {
+    "a": 128998,
+    "b": 880102,
+    "delta": -751104,
+    "phone": "z"
+   },
+   {
+    "a": 163115,
+    "b": 891045,
+    "delta": -727930,
+    "phone": "ɾ"
+   },
+   {
+    "a": 190371,
+    "b": 890947,
+    "delta": -700576,
+    "phone": "j"
+   },
+   {
+    "a": 167052,
+    "b": 824872,
+    "delta": -657820,
+    "phone": "b"
+   },
+   {
+    "a": 137324,
+    "b": 769350,
+    "delta": -632026,
+    "phone": "ɡ"
+   },
+   {
+    "a": 0,
+    "b": 555481,
+    "delta": -555481,
+    "phone": "ː"
+   },
+   {
+    "a": 152798,
+    "b": 608726,
+    "delta": -455928,
+    "phone": "p"
+   },
+   {
+    "a": 56239,
+    "b": 501085,
+    "delta": -444846,
+    "phone": "ʃ"
+   },
+   {
+    "a": 209457,
+    "b": 611951,
+    "delta": -402494,
+    "phone": "r"
+   },
+   {
+    "a": 198470,
+    "b": 520833,
+    "delta": -322363,
+    "phone": "ə"
+   },
+   {
+    "a": 84576,
+    "b": 326276,
+    "delta": -241700,
+    "phone": "f"
+   },
+   {
+    "a": 90939,
+    "b": 328964,
+    "delta": -238025,
+    "phone": "h"
+   },
+   {
+    "a": 136873,
+    "b": 359040,
+    "delta": -222167,
+    "phone": "v"
+   },
+   {
+    "a": 170249,
+    "b": 386380,
+    "delta": -216131,
+    "phone": "ɛ"
+   },
+   {
+    "a": 65895,
+    "b": 273510,
+    "delta": -207615,
+    "phone": "ɨ"
+   },
+   {
+    "a": 158368,
+    "b": 353269,
+    "delta": -194901,
+    "phone": "ɪ"
+   },
+   {
+    "a": 39160,
+    "b": 233922,
+    "delta": -194762,
+    "phone": "ɲ"
+   }
+  ],
+  "only_a": [
+   "aː",
+   "aːʰ",
+   "bʰ",
+   "bʱ",
+   "bʲ",
+   "bː",
+   "cʰ",
+   "cː",
+   "dʰ",
+   "dʰː",
+   "dʲ",
+   "dː",
+   "d̪",
+   "d͡z",
+   "d͡zʷ",
+   "d͡zː",
+   "d͡ʒ",
+   "d͡ʒʲ",
+   "d͡ʒː",
+   "eː",
+   "eːʰ",
+   "fʲ",
+   "hʲ",
+   "iʼ",
+   "iː",
+   "iːʰ",
+   "kʰ",
+   "kʲ",
+   "kʼ",
+   "kː",
+   "k͡p",
+   "lʲ",
+   "l̩",
+   "mʱ",
+   "mʲ",
+   "mː",
+   "m̩",
+   "nʱ",
+   "nʲ",
+   "n̩",
+   "oː",
+   "oːʰ",
+   "pʰ",
+   "pʲ",
+   "pʼ",
+   "pː",
+   "p͡f",
+   "rʲ",
+   "r̝",
+   "r̝̊",
+   "r̩",
+   "sʲ",
+   "sʷ",
+   "tʰ",
+   "tʰː",
+   "tʲ",
+   "tʼ",
+   "tː",
+   "t̪",
+   "t͡s",
+   "t͡sʷ",
+   "t͡sʼ",
+   "t͡sː",
+   "t͡ʃ",
+   "t͡ʃʲ",
+   "t͡ʃʼ",
+   "t͡ʃː",
+   "uː",
+   "vʲ",
+   "yː",
+   "zʷ",
+   "¨",
+   "ã",
+   "ä",
+   "æː",
+   "ç",
+   "õ",
+   "øː",
+   "ĩ",
+   "ŋ̩",
+   "œː",
+   "œ̃",
+   "ũ",
+   "ǀʰ",
+   "ǁʰ",
+   "ǂʰ",
+   "ǃʰ",
+   "ɐ̃",
+   "ɑː",
+   "ɑ̃",
+   "ɔː",
+   "ɔ̃",
+   "ɖʰ",
+   "əʰ",
+   "ɛː",
+   "ɛ̃",
+   "ɜː",
+   "ɟʰ",
+   "ɡʰ",
+   "ɡʲ",
+   "ɡː",
+   "ɡ͡b",
+   "ɪː",
+   "ɫʲ",
+   "ɲʲ",
+   "ɵː",
+   "ʂʲ",
+   "ʃː",
+   "ʈʰ",
+   "ʊː",
+   "ʊ̃",
+   "ʔʲ",
+   "ʻ",
+   "ᵑǀ",
+   "ᵑǀʱ",
+   "ᵑǁ",
+   "ᵑǁʱ",
+   "ᵑǂ",
+   "ᵑǂʱ",
+   "ᵑǃ",
+   "ᵑǃʱ",
+   "ᵻ",
+   "ᶢǀʱ",
+   "ᶢǁʱ",
+   "ᶢǂʱ",
+   "ᶢǃʱ",
+   "ẽː"
+  ],
+  "only_b": [
+   "ː"
+  ],
+  "phones_a": 204,
+  "phones_b": 78,
+  "tokens_a": 9107523,
+  "tokens_b": 41814904
+ },
+ "coverage_levels": {
+  "acoustic": "verified acoustic exposure in the training audio (evidence + calibration cell)",
+  "generative": "controllable generative capability on generated audio (evidence + calibration cell)",
+  "known": [
+   "label"
+  ],
+  "label": "symbolic label exposure (counted here)"
+ },
+ "findings": [],
+ "header": {
+  "command": "atlas",
+  "inputs": [
+   {
+    "bytes": 562530492,
+    "path": "/home/gabriele/frankenstein-lab/phon/pilot_xhsn/data_N/train_ipa.jsonl",
+    "sha256": "cf7192b17b8df2b5a76222a70c2759fa9a1d4c23217c406ed528f958de50abf2"
+   },
+   {
+    "bytes": 42805,
+    "path": "/home/gabriele/fable-upb-staging/regression/atlas/mixed23_exposure.json",
+    "sha256": "6e93ceba0a1ca59677368ac79703ab7dc5145327b955132cb2c09ba1ef2be320"
+   }
+  ],
+  "params": {
+   "corpus_field": "corpus,source",
+   "corpus_regex": null,
+   "evidence": null,
+   "field_map": null,
+   "inventory_reference": null,
+   "lang_field": "lang,language",
+   "lang_map": null,
+   "lang_min": 100,
+   "lang_regex": [
+    "/data/([a-z]{2,3})(?:\\.[a-z0-9_]+)?/",
+    "/mls_([a-z]{2})"
+   ],
+   "manifest": "/home/gabriele/frankenstein-lab/phon/pilot_xhsn/data_N/train_ipa.jsonl",
+   "reference": "/home/gabriele/fable-upb-staging/regression/atlas/mixed23_exposure.json",
+   "registry": null,
+   "thin": 200,
+   "unique": true,
+   "weights": null
+  },
+  "schema": "stit.report/1",
+  "tool": "stit",
+  "tool_version": "0.1.0"
+ },
+ "kind": "atlas",
+ "languages": {
+  "am": {
+   "hours": 6.96,
+   "seconds": 25053.659999999978,
+   "tokens": 246786,
+   "utts": 2057
+  },
+  "cs": {
+   "hours": 11.14,
+   "seconds": 40112.19599999997,
+   "tokens": 370263,
+   "utts": 5971
+  },
+  "de": {
+   "hours": 20.0,
+   "seconds": 72012.93200000015,
+   "tokens": 706946,
+   "utts": 4856
+  },
+  "en": {
+   "hours": 5.35,
+   "seconds": 19248.479999999978,
+   "tokens": 176588,
+   "utts": 1939
+  },
+  "es": {
+   "hours": 17.54,
+   "seconds": 63160.183999999834,
+   "tokens": 626915,
+   "utts": 4211
+  },
+  "et": {
+   "hours": 10.89,
+   "seconds": 39192.77900000008,
+   "tokens": 434933,
+   "utts": 4897
+  },
+  "fr": {
+   "hours": 20.0,
+   "seconds": 71996.71800000004,
+   "tokens": 582123,
+   "utts": 4832
+  },
+  "ha": {
+   "hours": 8.89,
+   "seconds": 32018.34000000007,
+   "tokens": 242920,
+   "utts": 2368
+  },
+  "hi": {
+   "hours": 4.97,
+   "seconds": 17874.17999999999,
+   "tokens": 158243,
+   "utts": 1641
+  },
+  "it": {
+   "hours": 21.08,
+   "seconds": 75901.52000000021,
+   "tokens": 785330,
+   "utts": 5833
+  },
+  "ko": {
+   "hours": 5.63,
+   "seconds": 20252.16,
+   "tokens": 181538,
+   "utts": 1679
+  },
+  "lg": {
+   "hours": 20.0,
+   "seconds": 72001.32300000047,
+   "tokens": 565647,
+   "utts": 11587
+  },
+  "nl": {
+   "hours": 13.32,
+   "seconds": 47948.930000000066,
+   "tokens": 491037,
+   "utts": 4073
+  },
+  "pl": {
+   "hours": 9.07,
+   "seconds": 32654.08400000005,
+   "tokens": 304811,
+   "utts": 2743
+  },
+  "pt": {
+   "hours": 3.88,
+   "seconds": 13970.79699999998,
+   "tokens": 139279,
+   "utts": 933
+  },
+  "ru": {
+   "hours": 15.0,
+   "seconds": 53984.71799999985,
+   "tokens": 552536,
+   "utts": 8158
+  },
+  "rw": {
+   "hours": 19.88,
+   "seconds": 71558.88699999929,
+   "tokens": 544259,
+   "utts": 13495
+  },
+  "sn": {
+   "hours": 7.15,
+   "seconds": 25731.359999999935,
+   "tokens": 202167,
+   "utts": 1880
+  },
+  "sw": {
+   "hours": 28.18,
+   "seconds": 101438.2919999998,
+   "tokens": 823579,
+   "utts": 14954
+  },
+  "tr": {
+   "hours": 11.91,
+   "seconds": 42886.85999999913,
+   "tokens": 353078,
+   "utts": 7844
+  },
+  "xh": {
+   "hours": 9.33,
+   "seconds": 33571.56,
+   "tokens": 274818,
+   "utts": 2598
+  },
+  "yo": {
+   "hours": 7.51,
+   "seconds": 27035.940000000013,
+   "tokens": 155793,
+   "utts": 1886
+  },
+  "zu": {
+   "hours": 8.18,
+   "seconds": 29443.25999999998,
+   "tokens": 187934,
+   "utts": 1776
+  }
+ },
+ "manifest": "/home/gabriele/frankenstein-lab/phon/pilot_xhsn/data_N/train_ipa.jsonl",
+ "note": "label counts (what the manifest says), not acoustic realisation",
+ "params": {
+  "lang_min": 100,
+  "rows": "unique (path, start)",
+  "segmentation": "stit.ipa-seg/1",
+  "single_share": 0.95,
+  "thin": 200,
+  "weighted": false
+ },
+ "phones": {
+  "a": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 20,
+     "status": "present",
+     "tokens": 982342
+    }
+   },
+   "exposure": 982342.0,
+   "initial_share": 0.104,
+   "langs": {
+    "am": 24791,
+    "cs": 24114,
+    "de": 45907,
+    "en": 3079,
+    "es": 82738,
+    "et": 41691,
+    "fr": 45512,
+    "ha": 64912,
+    "hi": 65,
+    "it": 95065,
+    "ko": 107,
+    "lg": 91180,
+    "nl": 63,
+    "pl": 28246,
+    "pt": 4129,
+    "ru": 18987,
+    "rw": 87551,
+    "sn": 36189,
+    "sw": 182130,
+    "tr": 41304,
+    "xh": 38470,
+    "zu": 26112
+   },
+   "n_langs": 22,
+   "n_langs_min": 20,
+   "tokens": 982342,
+   "top_lang": "sw",
+   "top_share": 0.185,
+   "utts": 99268
+  },
+  "aː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 8,
+     "status": "present",
+     "tokens": 46195
+    }
+   },
+   "exposure": 46195.0,
+   "initial_share": 0.061,
+   "langs": {
+    "cs": 8202,
+    "et": 3528,
+    "fr": 378,
+    "hi": 13392,
+    "it": 162,
+    "lg": 5710,
+    "nl": 13984,
+    "tr": 839
+   },
+   "n_langs": 8,
+   "n_langs_min": 8,
+   "tokens": 46195,
+   "top_lang": "nl",
+   "top_share": 0.303,
+   "utts": 17659
+  },
+  "aːʰ": {
+   "classes": [
+    "aspiration",
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 4
+    }
+   },
+   "exposure": 4.0,
+   "initial_share": 0.5,
+   "langs": {
+    "hi": 4
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 4,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 4
+  },
+  "b": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 167052
+    }
+   },
+   "exposure": 167052.0,
+   "initial_share": 0.413,
+   "langs": {
+    "am": 4910,
+    "cs": 6294,
+    "de": 12937,
+    "en": 2869,
+    "es": 7252,
+    "et": 3645,
+    "fr": 7292,
+    "ha": 5969,
+    "hi": 2234,
+    "it": 5536,
+    "ko": 1310,
+    "lg": 37722,
+    "nl": 7345,
+    "pl": 4148,
+    "pt": 1536,
+    "ru": 6503,
+    "rw": 6203,
+    "sn": 598,
+    "sw": 15968,
+    "tr": 9636,
+    "xh": 8994,
+    "yo": 2936,
+    "zu": 5215
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "tokens": 167052,
+   "top_lang": "lg",
+   "top_share": 0.226,
+   "utts": 72880
+  },
+  "bʰ": {
+   "classes": [
+    "aspiration",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 975
+    }
+   },
+   "exposure": 975.0,
+   "initial_share": 0.544,
+   "langs": {
+    "hi": 975
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 975,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 668
+  },
+  "bʱ": {
+   "classes": [
+    "aspiration",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 936
+    }
+   },
+   "exposure": 936.0,
+   "initial_share": 0.021,
+   "langs": {
+    "xh": 524,
+    "zu": 412
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 936,
+   "top_lang": "xh",
+   "top_share": 0.56,
+   "utts": 750
+  },
+  "bʲ": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 1773
+    }
+   },
+   "exposure": 1773.0,
+   "initial_share": 0.332,
+   "langs": {
+    "pl": 190,
+    "ru": 1583
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 1773,
+   "top_lang": "ru",
+   "top_share": 0.893,
+   "utts": 1568
+  },
+  "bː": {
+   "classes": [
+    "length",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 975
+    }
+   },
+   "exposure": 975.0,
+   "initial_share": 0.0,
+   "langs": {
+    "it": 961,
+    "tr": 14
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 975,
+   "top_lang": "it",
+   "top_share": 0.986,
+   "utts": 859
+  },
+  "c": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 6,
+     "status": "present",
+     "tokens": 7853
+    }
+   },
+   "exposure": 7853.0,
+   "initial_share": 0.346,
+   "langs": {
+    "cs": 2755,
+    "hi": 1010,
+    "rw": 2915,
+    "sn": 495,
+    "tr": 187,
+    "xh": 491
+   },
+   "n_langs": 6,
+   "n_langs_min": 6,
+   "tokens": 7853,
+   "top_lang": "rw",
+   "top_share": 0.371,
+   "utts": 6030
+  },
+  "cʰ": {
+   "classes": [
+    "aspiration",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 506
+    }
+   },
+   "exposure": 506.0,
+   "initial_share": 0.245,
+   "langs": {
+    "hi": 452,
+    "xh": 54
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 506,
+   "top_lang": "hi",
+   "top_share": 0.893,
+   "utts": 373
+  },
+  "cː": {
+   "classes": [
+    "length",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 52
+    }
+   },
+   "exposure": 52.0,
+   "initial_share": 0.0,
+   "langs": {
+    "hi": 52
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 52,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 46
+  },
+  "d": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 269060
+    }
+   },
+   "exposure": 269060.0,
+   "initial_share": 0.418,
+   "langs": {
+    "am": 5316,
+    "cs": 9817,
+    "de": 31871,
+    "en": 6454,
+    "es": 11295,
+    "et": 18926,
+    "fr": 27739,
+    "ha": 10411,
+    "hi": 2291,
+    "it": 29044,
+    "ko": 9051,
+    "lg": 12602,
+    "nl": 24383,
+    "pl": 9312,
+    "pt": 7044,
+    "ru": 10491,
+    "rw": 6599,
+    "sn": 219,
+    "sw": 12284,
+    "tr": 15481,
+    "xh": 3235,
+    "yo": 2970,
+    "zu": 2225
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "tokens": 269060,
+   "top_lang": "de",
+   "top_share": 0.118,
+   "utts": 78964
+  },
+  "dʰ": {
+   "classes": [
+    "aspiration",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 708
+    }
+   },
+   "exposure": 708.0,
+   "initial_share": 0.137,
+   "langs": {
+    "hi": 708
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 708,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 562
+  },
+  "dʰː": {
+   "classes": [
+    "aspiration",
+    "length",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 78
+    }
+   },
+   "exposure": 78.0,
+   "initial_share": 0.0,
+   "langs": {
+    "hi": 78
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 78,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 65
+  },
+  "dʲ": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 5636
+    }
+   },
+   "exposure": 5636.0,
+   "initial_share": 0.182,
+   "langs": {
+    "pl": 32,
+    "ru": 5496,
+    "sn": 108
+   },
+   "n_langs": 3,
+   "n_langs_min": 2,
+   "tokens": 5636,
+   "top_lang": "ru",
+   "top_share": 0.975,
+   "utts": 3856
+  },
+  "dː": {
+   "classes": [
+    "length",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 368
+    }
+   },
+   "exposure": 368.0,
+   "initial_share": 0.0,
+   "langs": {
+    "hi": 13,
+    "it": 225,
+    "tr": 130
+   },
+   "n_langs": 3,
+   "n_langs_min": 2,
+   "tokens": 368,
+   "top_lang": "it",
+   "top_share": 0.611,
+   "utts": 353
+  },
+  "d̪": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 23
+    }
+   },
+   "exposure": 23.0,
+   "initial_share": 0.696,
+   "langs": {
+    "it": 23
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 23,
+   "top_lang": "it",
+   "top_share": 1.0,
+   "utts": 19
+  },
+  "d͡z": {
+   "classes": [
+    "affricate"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 3651
+    }
+   },
+   "exposure": 3651.0,
+   "initial_share": 0.331,
+   "langs": {
+    "am": 1,
+    "cs": 1,
+    "de": 32,
+    "en": 293,
+    "fr": 7,
+    "ha": 3,
+    "hi": 1,
+    "it": 337,
+    "ko": 1,
+    "nl": 38,
+    "ru": 11,
+    "sn": 2891,
+    "sw": 25,
+    "tr": 1,
+    "xh": 3,
+    "yo": 3,
+    "zu": 3
+   },
+   "n_langs": 17,
+   "n_langs_min": 3,
+   "tokens": 3651,
+   "top_lang": "sn",
+   "top_share": 0.792,
+   "utts": 1940
+  },
+  "d͡zʷ": {
+   "classes": [
+    "affricate"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 11
+    }
+   },
+   "exposure": 11.0,
+   "initial_share": 0.273,
+   "langs": {
+    "sn": 11
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 11,
+   "top_lang": "sn",
+   "top_share": 1.0,
+   "utts": 11
+  },
+  "d͡zː": {
+   "classes": [
+    "affricate",
+    "length"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 306
+    }
+   },
+   "exposure": 306.0,
+   "initial_share": 0.0,
+   "langs": {
+    "it": 306
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 306,
+   "top_lang": "it",
+   "top_share": 1.0,
+   "utts": 290
+  },
+  "d͡ʒ": {
+   "classes": [
+    "affricate"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 12,
+     "status": "present",
+     "tokens": 20048
+    }
+   },
+   "exposure": 20048.0,
+   "initial_share": 0.25,
+   "langs": {
+    "am": 872,
+    "cs": 19,
+    "de": 21,
+    "en": 1174,
+    "et": 8,
+    "fr": 53,
+    "ha": 1864,
+    "hi": 2,
+    "it": 3482,
+    "ko": 20,
+    "lg": 3886,
+    "nl": 7,
+    "pl": 147,
+    "ru": 109,
+    "rw": 7,
+    "sn": 451,
+    "tr": 3105,
+    "xh": 1036,
+    "yo": 3048,
+    "zu": 737
+   },
+   "n_langs": 20,
+   "n_langs_min": 12,
+   "tokens": 20048,
+   "top_lang": "lg",
+   "top_share": 0.194,
+   "utts": 12931
+  },
+  "d͡ʒʲ": {
+   "classes": [
+    "affricate"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 7
+    }
+   },
+   "exposure": 7.0,
+   "initial_share": 0.143,
+   "langs": {
+    "ru": 7
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 7,
+   "top_lang": "ru",
+   "top_share": 1.0,
+   "utts": 6
+  },
+  "d͡ʒː": {
+   "classes": [
+    "affricate",
+    "length"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1249
+    }
+   },
+   "exposure": 1249.0,
+   "initial_share": 0.0,
+   "langs": {
+    "it": 1243,
+    "tr": 6
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 1249,
+   "top_lang": "it",
+   "top_share": 0.995,
+   "utts": 1085
+  },
+  "e": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 20,
+     "status": "present",
+     "tokens": 511607
+    }
+   },
+   "exposure": 511607.0,
+   "initial_share": 0.116,
+   "langs": {
+    "am": 2781,
+    "cs": 35107,
+    "de": 4,
+    "en": 3094,
+    "es": 84840,
+    "et": 39073,
+    "fr": 30559,
+    "ha": 7546,
+    "hi": 18,
+    "it": 78774,
+    "ko": 4667,
+    "lg": 40303,
+    "nl": 121,
+    "pt": 6990,
+    "ru": 15798,
+    "rw": 37231,
+    "sn": 15348,
+    "sw": 36662,
+    "tr": 14105,
+    "xh": 29705,
+    "yo": 9248,
+    "zu": 19633
+   },
+   "n_langs": 22,
+   "n_langs_min": 20,
+   "tokens": 511607,
+   "top_lang": "es",
+   "top_share": 0.166,
+   "utts": 88315
+  },
+  "eː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 6,
+     "status": "present",
+     "tokens": 43423
+    }
+   },
+   "exposure": 43423.0,
+   "initial_share": 0.068,
+   "langs": {
+    "cs": 4922,
+    "de": 11975,
+    "et": 3848,
+    "hi": 10066,
+    "it": 30,
+    "lg": 3639,
+    "nl": 8943
+   },
+   "n_langs": 7,
+   "n_langs_min": 6,
+   "tokens": 43423,
+   "top_lang": "de",
+   "top_share": 0.276,
+   "utts": 17956
+  },
+  "eːʰ": {
+   "classes": [
+    "aspiration",
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 3
+    }
+   },
+   "exposure": 3.0,
+   "initial_share": 0.0,
+   "langs": {
+    "hi": 3
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 3,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 3
+  },
+  "f": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 22,
+     "status": "present",
+     "tokens": 84576
+    }
+   },
+   "exposure": 84576.0,
+   "initial_share": 0.415,
+   "langs": {
+    "am": 2291,
+    "cs": 2064,
+    "de": 17324,
+    "en": 3067,
+    "es": 3634,
+    "et": 845,
+    "fr": 8500,
+    "ha": 2723,
+    "hi": 371,
+    "it": 8949,
+    "ko": 37,
+    "lg": 2615,
+    "nl": 3914,
+    "pl": 3850,
+    "pt": 1376,
+    "ru": 4039,
+    "rw": 2248,
+    "sn": 1184,
+    "sw": 8433,
+    "tr": 1842,
+    "xh": 1918,
+    "yo": 2158,
+    "zu": 1194
+   },
+   "n_langs": 23,
+   "n_langs_min": 22,
+   "tokens": 84576,
+   "top_lang": "de",
+   "top_share": 0.205,
+   "utts": 46084
+  },
+  "fʲ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 1118
+    }
+   },
+   "exposure": 1118.0,
+   "initial_share": 0.189,
+   "langs": {
+    "pl": 411,
+    "ru": 707
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 1118,
+   "top_lang": "ru",
+   "top_share": 0.632,
+   "utts": 1015
+  },
+  "h": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 16,
+     "status": "present",
+     "tokens": 90939
+    }
+   },
+   "exposure": 90939.0,
+   "initial_share": 0.458,
+   "langs": {
+    "am": 3107,
+    "cs": 4794,
+    "de": 8593,
+    "en": 1538,
+    "et": 7231,
+    "fr": 63,
+    "ha": 4602,
+    "hi": 6046,
+    "it": 32,
+    "ko": 10388,
+    "lg": 144,
+    "nl": 10311,
+    "pl": 6,
+    "ru": 18,
+    "rw": 14011,
+    "sw": 13736,
+    "tr": 4238,
+    "xh": 762,
+    "yo": 817,
+    "zu": 502
+   },
+   "n_langs": 20,
+   "n_langs_min": 16,
+   "tokens": 90939,
+   "top_lang": "rw",
+   "top_share": 0.154,
+   "utts": 43235
+  },
+  "hʲ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 19
+    }
+   },
+   "exposure": 19.0,
+   "initial_share": 0.0,
+   "langs": {
+    "ko": 19
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 19,
+   "top_lang": "ko",
+   "top_share": 1.0,
+   "utts": 19
+  },
+  "i": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 22,
+     "status": "present",
+     "tokens": 599206
+    }
+   },
+   "exposure": 599206.0,
+   "initial_share": 0.106,
+   "langs": {
+    "am": 6817,
+    "cs": 23497,
+    "de": 13,
+    "en": 2667,
+    "es": 32261,
+    "et": 34795,
+    "fr": 30222,
+    "ha": 20674,
+    "hi": 4462,
+    "it": 48788,
+    "ko": 12214,
+    "lg": 39492,
+    "nl": 9614,
+    "pl": 12060,
+    "pt": 7727,
+    "ru": 50192,
+    "rw": 57501,
+    "sn": 20711,
+    "sw": 106009,
+    "tr": 11116,
+    "xh": 27324,
+    "yo": 21068,
+    "zu": 19982
+   },
+   "n_langs": 23,
+   "n_langs_min": 22,
+   "tokens": 599206,
+   "top_lang": "sw",
+   "top_share": 0.177,
+   "utts": 99912
+  },
+  "iʼ": {
+   "classes": [
+    "ejective",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 1
+    }
+   },
+   "exposure": 1.0,
+   "initial_share": 0.0,
+   "langs": {
+    "rw": 1
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 1,
+   "top_lang": "rw",
+   "top_share": 1.0,
+   "utts": 1
+  },
+  "iː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 8,
+     "status": "present",
+     "tokens": 46224
+    }
+   },
+   "exposure": 46224.0,
+   "initial_share": 0.057,
+   "langs": {
+    "am": 59,
+    "cs": 15186,
+    "de": 19736,
+    "en": 2509,
+    "et": 4775,
+    "fr": 54,
+    "hi": 1279,
+    "it": 321,
+    "ko": 129,
+    "lg": 2041,
+    "nl": 49,
+    "pt": 4,
+    "ru": 82
+   },
+   "n_langs": 13,
+   "n_langs_min": 8,
+   "tokens": 46224,
+   "top_lang": "de",
+   "top_share": 0.427,
+   "utts": 16994
+  },
+  "iːʰ": {
+   "classes": [
+    "aspiration",
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 3
+    }
+   },
+   "exposure": 3.0,
+   "initial_share": 0.0,
+   "langs": {
+    "hi": 3
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 3,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 3
+  },
+  "j": {
+   "classes": [
+    "approximant"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 190371
+    }
+   },
+   "exposure": 190371.0,
+   "initial_share": 0.297,
+   "langs": {
+    "am": 10408,
+    "cs": 9649,
+    "de": 1913,
+    "en": 1280,
+    "es": 10742,
+    "et": 7806,
+    "fr": 10113,
+    "ha": 8576,
+    "hi": 4129,
+    "it": 7168,
+    "ko": 6661,
+    "lg": 15848,
+    "nl": 3038,
+    "pl": 9404,
+    "pt": 306,
+    "ru": 25299,
+    "rw": 12555,
+    "sn": 3118,
+    "sw": 16968,
+    "tr": 13115,
+    "xh": 6476,
+    "yo": 2585,
+    "zu": 3214
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "tokens": 190371,
+   "top_lang": "ru",
+   "top_share": 0.133,
+   "utts": 78289
+  },
+  "k": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 376949
+    }
+   },
+   "exposure": 376949.0,
+   "initial_share": 0.443,
+   "langs": {
+    "am": 4733,
+    "cs": 13235,
+    "de": 13165,
+    "en": 5813,
+    "es": 25062,
+    "et": 18682,
+    "fr": 21721,
+    "ha": 12508,
+    "hi": 11661,
+    "it": 27626,
+    "ko": 1801,
+    "lg": 37307,
+    "nl": 14433,
+    "pl": 9683,
+    "pt": 4910,
+    "ru": 13221,
+    "rw": 26996,
+    "sn": 13185,
+    "sw": 53940,
+    "tr": 15877,
+    "xh": 16118,
+    "yo": 4826,
+    "zu": 10446
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "tokens": 376949,
+   "top_lang": "sw",
+   "top_share": 0.143,
+   "utts": 99490
+  },
+  "kʰ": {
+   "classes": [
+    "aspiration",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 4644
+    }
+   },
+   "exposure": 4644.0,
+   "initial_share": 0.109,
+   "langs": {
+    "hi": 743,
+    "xh": 2011,
+    "zu": 1890
+   },
+   "n_langs": 3,
+   "n_langs_min": 3,
+   "tokens": 4644,
+   "top_lang": "xh",
+   "top_share": 0.433,
+   "utts": 2997
+  },
+  "kʲ": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 2909
+    }
+   },
+   "exposure": 2909.0,
+   "initial_share": 0.068,
+   "langs": {
+    "pl": 682,
+    "ru": 2227
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 2909,
+   "top_lang": "ru",
+   "top_share": 0.766,
+   "utts": 2398
+  },
+  "kʼ": {
+   "classes": [
+    "ejective",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 4287
+    }
+   },
+   "exposure": 4287.0,
+   "initial_share": 0.289,
+   "langs": {
+    "am": 3154,
+    "ha": 1133
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 4287,
+   "top_lang": "am",
+   "top_share": 0.736,
+   "utts": 2184
+  },
+  "kː": {
+   "classes": [
+    "length",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 5037
+    }
+   },
+   "exposure": 5037.0,
+   "initial_share": 0.014,
+   "langs": {
+    "et": 2296,
+    "hi": 86,
+    "it": 2529,
+    "tr": 126
+   },
+   "n_langs": 4,
+   "n_langs_min": 3,
+   "tokens": 5037,
+   "top_lang": "it",
+   "top_share": 0.502,
+   "utts": 3847
+  },
+  "k͡p": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 3322
+    }
+   },
+   "exposure": 3322.0,
+   "initial_share": 0.433,
+   "langs": {
+    "yo": 3322
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 3322,
+   "top_lang": "yo",
+   "top_share": 1.0,
+   "utts": 1440
+  },
+  "l": {
+   "classes": [
+    "lateral"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 22,
+     "status": "present",
+     "tokens": 333058
+    }
+   },
+   "exposure": 333058.0,
+   "initial_share": 0.214,
+   "langs": {
+    "am": 11019,
+    "cs": 14927,
+    "de": 26290,
+    "en": 7219,
+    "es": 30579,
+    "et": 24046,
+    "fr": 39449,
+    "ha": 3717,
+    "hi": 4253,
+    "it": 49087,
+    "ko": 701,
+    "lg": 21464,
+    "nl": 18861,
+    "pl": 6882,
+    "pt": 3121,
+    "ru": 55,
+    "rw": 1400,
+    "sn": 827,
+    "sw": 27989,
+    "tr": 10813,
+    "xh": 14037,
+    "yo": 6962,
+    "zu": 9360
+   },
+   "n_langs": 23,
+   "n_langs_min": 22,
+   "tokens": 333058,
+   "top_lang": "it",
+   "top_share": 0.147,
+   "utts": 78005
+  },
+  "lʲ": {
+   "classes": [
+    "lateral"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 3
+    }
+   },
+   "exposure": 3.0,
+   "initial_share": 0.0,
+   "langs": {
+    "pt": 3
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 3,
+   "top_lang": "pt",
+   "top_share": 1.0,
+   "utts": 3
+  },
+  "l̩": {
+   "classes": [
+    "lateral"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 339
+    }
+   },
+   "exposure": 339.0,
+   "initial_share": 0.183,
+   "langs": {
+    "cs": 339
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 339,
+   "top_lang": "cs",
+   "top_share": 1.0,
+   "utts": 322
+  },
+  "m": {
+   "classes": [
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 311445
+    }
+   },
+   "exposure": 311445.0,
+   "initial_share": 0.339,
+   "langs": {
+    "am": 10589,
+    "cs": 12102,
+    "de": 20039,
+    "en": 4660,
+    "es": 19084,
+    "et": 16670,
+    "fr": 19881,
+    "ha": 8363,
+    "hi": 4763,
+    "it": 21357,
+    "ko": 4927,
+    "lg": 26488,
+    "nl": 12558,
+    "pl": 8643,
+    "pt": 5059,
+    "ru": 12273,
+    "rw": 25355,
+    "sn": 7922,
+    "sw": 39988,
+    "tr": 12791,
+    "xh": 8283,
+    "yo": 3019,
+    "zu": 6631
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "tokens": 311445,
+   "top_lang": "sw",
+   "top_share": 0.128,
+   "utts": 97838
+  },
+  "mʱ": {
+   "classes": [
+    "aspiration",
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 327
+    }
+   },
+   "exposure": 327.0,
+   "initial_share": 0.398,
+   "langs": {
+    "sn": 327
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 327,
+   "top_lang": "sn",
+   "top_share": 1.0,
+   "utts": 281
+  },
+  "mʲ": {
+   "classes": [
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 6033
+    }
+   },
+   "exposure": 6033.0,
+   "initial_share": 0.327,
+   "langs": {
+    "pl": 787,
+    "ru": 5246
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 6033,
+   "top_lang": "ru",
+   "top_share": 0.87,
+   "utts": 4067
+  },
+  "mː": {
+   "classes": [
+    "length",
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 1
+    }
+   },
+   "exposure": 1.0,
+   "initial_share": 1.0,
+   "langs": {
+    "it": 1
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 1,
+   "top_lang": "it",
+   "top_share": 1.0,
+   "utts": 1
+  },
+  "m̩": {
+   "classes": [
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1520
+    }
+   },
+   "exposure": 1520.0,
+   "initial_share": 0.997,
+   "langs": {
+    "sw": 1520
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 1520,
+   "top_lang": "sw",
+   "top_share": 1.0,
+   "utts": 1332
+  },
+  "n": {
+   "classes": [
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 22,
+     "status": "present",
+     "tokens": 573812
+    }
+   },
+   "exposure": 573812.0,
+   "initial_share": 0.159,
+   "langs": {
+    "am": 12971,
+    "cs": 16597,
+    "de": 74068,
+    "en": 12434,
+    "es": 41897,
+    "et": 18651,
+    "fr": 15588,
+    "ha": 24283,
+    "hi": 7131,
+    "it": 55010,
+    "ko": 16062,
+    "lg": 35688,
+    "nl": 50362,
+    "pl": 13741,
+    "pt": 2603,
+    "ru": 25117,
+    "rw": 32982,
+    "sn": 14830,
+    "sw": 43214,
+    "tr": 26459,
+    "xh": 19773,
+    "zu": 14351
+   },
+   "n_langs": 22,
+   "n_langs_min": 22,
+   "tokens": 573812,
+   "top_lang": "de",
+   "top_share": 0.129,
+   "utts": 102663
+  },
+  "nʱ": {
+   "classes": [
+    "aspiration",
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 993
+    }
+   },
+   "exposure": 993.0,
+   "initial_share": 0.092,
+   "langs": {
+    "sn": 993
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 993,
+   "top_lang": "sn",
+   "top_share": 1.0,
+   "utts": 715
+  },
+  "nʲ": {
+   "classes": [
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 12172
+    }
+   },
+   "exposure": 12172.0,
+   "initial_share": 0.253,
+   "langs": {
+    "pl": 1,
+    "ru": 12171
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 12172,
+   "top_lang": "ru",
+   "top_share": 1.0,
+   "utts": 5731
+  },
+  "n̩": {
+   "classes": [
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1501
+    }
+   },
+   "exposure": 1501.0,
+   "initial_share": 0.903,
+   "langs": {
+    "en": 35,
+    "sw": 1466
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 1501,
+   "top_lang": "sw",
+   "top_share": 0.977,
+   "utts": 1428
+  },
+  "o": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 19,
+     "status": "present",
+     "tokens": 380706
+    }
+   },
+   "exposure": 380706.0,
+   "initial_share": 0.102,
+   "langs": {
+    "am": 7500,
+    "cs": 30593,
+    "en": 2310,
+    "es": 62171,
+    "et": 11631,
+    "fr": 10230,
+    "ha": 5883,
+    "it": 66331,
+    "ko": 7429,
+    "lg": 37437,
+    "pt": 3200,
+    "ru": 18132,
+    "rw": 28706,
+    "sn": 10947,
+    "sw": 32646,
+    "tr": 4061,
+    "xh": 18003,
+    "yo": 11933,
+    "zu": 11563
+   },
+   "n_langs": 19,
+   "n_langs_min": 19,
+   "tokens": 380706,
+   "top_lang": "it",
+   "top_share": 0.174,
+   "utts": 84165
+  },
+  "oː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 10,
+     "status": "present",
+     "tokens": 26503
+    }
+   },
+   "exposure": 26503.0,
+   "initial_share": 0.093,
+   "langs": {
+    "cs": 128,
+    "de": 7892,
+    "en": 661,
+    "et": 3282,
+    "fr": 352,
+    "hi": 3549,
+    "it": 112,
+    "lg": 1813,
+    "nl": 8280,
+    "tr": 434
+   },
+   "n_langs": 10,
+   "n_langs_min": 10,
+   "tokens": 26503,
+   "top_lang": "nl",
+   "top_share": 0.312,
+   "utts": 13761
+  },
+  "oːʰ": {
+   "classes": [
+    "aspiration",
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 2
+    }
+   },
+   "exposure": 2.0,
+   "initial_share": 0.0,
+   "langs": {
+    "hi": 2
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 2,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 2
+  },
+  "p": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 22,
+     "status": "present",
+     "tokens": 152798
+    }
+   },
+   "exposure": 152798.0,
+   "initial_share": 0.555,
+   "langs": {
+    "am": 737,
+    "cs": 12364,
+    "de": 6544,
+    "en": 3786,
+    "es": 15220,
+    "et": 7600,
+    "fr": 20403,
+    "ha": 460,
+    "hi": 3823,
+    "it": 21078,
+    "ko": 5220,
+    "lg": 1772,
+    "nl": 7868,
+    "pl": 9142,
+    "pt": 3594,
+    "ru": 14372,
+    "rw": 1459,
+    "sn": 3474,
+    "sw": 9122,
+    "tr": 2908,
+    "xh": 1144,
+    "zu": 708
+   },
+   "n_langs": 22,
+   "n_langs_min": 22,
+   "tokens": 152798,
+   "top_lang": "it",
+   "top_share": 0.138,
+   "utts": 58647
+  },
+  "pʰ": {
+   "classes": [
+    "aspiration",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 4104
+    }
+   },
+   "exposure": 4104.0,
+   "initial_share": 0.125,
+   "langs": {
+    "hi": 385,
+    "xh": 2096,
+    "zu": 1623
+   },
+   "n_langs": 3,
+   "n_langs_min": 3,
+   "tokens": 4104,
+   "top_lang": "xh",
+   "top_share": 0.511,
+   "utts": 2728
+  },
+  "pʲ": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 2504
+    }
+   },
+   "exposure": 2504.0,
+   "initial_share": 0.437,
+   "langs": {
+    "pl": 548,
+    "ru": 1956
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 2504,
+   "top_lang": "ru",
+   "top_share": 0.781,
+   "utts": 2143
+  },
+  "pʼ": {
+   "classes": [
+    "ejective",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 11
+    }
+   },
+   "exposure": 11.0,
+   "initial_share": 0.0,
+   "langs": {
+    "am": 11
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 11,
+   "top_lang": "am",
+   "top_share": 1.0,
+   "utts": 11
+  },
+  "pː": {
+   "classes": [
+    "length",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 1870
+    }
+   },
+   "exposure": 1870.0,
+   "initial_share": 0.005,
+   "langs": {
+    "es": 82,
+    "et": 617,
+    "hi": 26,
+    "it": 1135,
+    "tr": 10
+   },
+   "n_langs": 5,
+   "n_langs_min": 2,
+   "tokens": 1870,
+   "top_lang": "it",
+   "top_share": 0.607,
+   "utts": 1651
+  },
+  "p͡f": {
+   "classes": [
+    "affricate"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 250
+    }
+   },
+   "exposure": 250.0,
+   "initial_share": 0.0,
+   "langs": {
+    "rw": 250
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 250,
+   "top_lang": "rw",
+   "top_share": 1.0,
+   "utts": 234
+  },
+  "q": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 7560
+    }
+   },
+   "exposure": 7560.0,
+   "initial_share": 0.018,
+   "langs": {
+    "ha": 24,
+    "hi": 12,
+    "ko": 7450,
+    "lg": 1,
+    "rw": 36,
+    "sn": 20,
+    "yo": 17
+   },
+   "n_langs": 7,
+   "n_langs_min": 1,
+   "tokens": 7560,
+   "top_lang": "ko",
+   "top_share": 0.985,
+   "utts": 1734
+  },
+  "r": {
+   "classes": [
+    "trill_tap"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 15,
+     "status": "present",
+     "tokens": 209457
+    }
+   },
+   "exposure": 209457.0,
+   "initial_share": 0.095,
+   "langs": {
+    "am": 8712,
+    "cs": 12343,
+    "de": 10158,
+    "en": 1,
+    "es": 4626,
+    "et": 14222,
+    "hi": 1107,
+    "it": 49622,
+    "lg": 12130,
+    "nl": 32015,
+    "pl": 11166,
+    "pt": 58,
+    "ru": 17912,
+    "sw": 16011,
+    "tr": 16188,
+    "xh": 2094,
+    "zu": 1092
+   },
+   "n_langs": 17,
+   "n_langs_min": 15,
+   "tokens": 209457,
+   "top_lang": "it",
+   "top_share": 0.237,
+   "utts": 61078
+  },
+  "rʲ": {
+   "classes": [
+    "trill_tap"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 8709
+    }
+   },
+   "exposure": 8709.0,
+   "initial_share": 0.121,
+   "langs": {
+    "ru": 8709
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 8709,
+   "top_lang": "ru",
+   "top_share": 1.0,
+   "utts": 4925
+  },
+  "r̝": {
+   "classes": [
+    "raised_r",
+    "trill_tap"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1805
+    }
+   },
+   "exposure": 1805.0,
+   "initial_share": 0.19,
+   "langs": {
+    "cs": 1805
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 1805,
+   "top_lang": "cs",
+   "top_share": 1.0,
+   "utts": 1488
+  },
+  "r̝̊": {
+   "classes": [
+    "raised_r",
+    "trill_tap"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 2464
+    }
+   },
+   "exposure": 2464.0,
+   "initial_share": 0.0,
+   "langs": {
+    "cs": 2464
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 2464,
+   "top_lang": "cs",
+   "top_share": 1.0,
+   "utts": 1903
+  },
+  "r̩": {
+   "classes": [
+    "trill_tap"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 872
+    }
+   },
+   "exposure": 872.0,
+   "initial_share": 0.016,
+   "langs": {
+    "cs": 872
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 872,
+   "top_lang": "cs",
+   "top_share": 1.0,
+   "utts": 778
+  },
+  "s": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 369158
+    }
+   },
+   "exposure": 369158.0,
+   "initial_share": 0.29,
+   "langs": {
+    "am": 7169,
+    "cs": 18003,
+    "de": 23427,
+    "en": 7842,
+    "es": 49011,
+    "et": 37831,
+    "fr": 33179,
+    "ha": 10106,
+    "hi": 6839,
+    "it": 36179,
+    "ko": 7270,
+    "lg": 14064,
+    "nl": 18914,
+    "pl": 9784,
+    "pt": 5115,
+    "ru": 21284,
+    "rw": 12588,
+    "sn": 4742,
+    "sw": 16532,
+    "tr": 10598,
+    "xh": 8089,
+    "yo": 4642,
+    "zu": 5950
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "tokens": 369158,
+   "top_lang": "es",
+   "top_share": 0.133,
+   "utts": 89796
+  },
+  "sʲ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 7284
+    }
+   },
+   "exposure": 7284.0,
+   "initial_share": 0.188,
+   "langs": {
+    "pl": 9,
+    "pt": 12,
+    "ru": 7263
+   },
+   "n_langs": 3,
+   "n_langs_min": 1,
+   "tokens": 7284,
+   "top_lang": "ru",
+   "top_share": 0.997,
+   "utts": 4496
+  },
+  "sʷ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 185
+    }
+   },
+   "exposure": 185.0,
+   "initial_share": 0.005,
+   "langs": {
+    "sn": 185
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 185,
+   "top_lang": "sn",
+   "top_share": 1.0,
+   "utts": 154
+  },
+  "t": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 23,
+     "status": "present",
+     "tokens": 397743
+    }
+   },
+   "exposure": 397743.0,
+   "initial_share": 0.166,
+   "langs": {
+    "am": 10428,
+    "cs": 19178,
+    "de": 50149,
+    "en": 9332,
+    "es": 25131,
+    "et": 27345,
+    "fr": 27910,
+    "ha": 6615,
+    "hi": 5066,
+    "it": 39267,
+    "ko": 7177,
+    "lg": 17647,
+    "nl": 37613,
+    "pl": 17343,
+    "pt": 5992,
+    "ru": 23507,
+    "rw": 14385,
+    "sn": 5799,
+    "sw": 25333,
+    "tr": 10546,
+    "xh": 3171,
+    "yo": 7273,
+    "zu": 1536
+   },
+   "n_langs": 23,
+   "n_langs_min": 23,
+   "tokens": 397743,
+   "top_lang": "de",
+   "top_share": 0.126,
+   "utts": 93172
+  },
+  "tʰ": {
+   "classes": [
+    "aspiration",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 7201
+    }
+   },
+   "exposure": 7201.0,
+   "initial_share": 0.073,
+   "langs": {
+    "hi": 1062,
+    "xh": 2914,
+    "zu": 3225
+   },
+   "n_langs": 3,
+   "n_langs_min": 3,
+   "tokens": 7201,
+   "top_lang": "zu",
+   "top_share": 0.448,
+   "utts": 3599
+  },
+  "tʰː": {
+   "classes": [
+    "aspiration",
+    "length",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 9
+    }
+   },
+   "exposure": 9.0,
+   "initial_share": 0.0,
+   "langs": {
+    "hi": 9
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 9,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 9
+  },
+  "tʲ": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 12017
+    }
+   },
+   "exposure": 12017.0,
+   "initial_share": 0.062,
+   "langs": {
+    "nl": 439,
+    "pl": 53,
+    "ru": 11450,
+    "sn": 75
+   },
+   "n_langs": 4,
+   "n_langs_min": 2,
+   "tokens": 12017,
+   "top_lang": "ru",
+   "top_share": 0.953,
+   "utts": 6122
+  },
+  "tʼ": {
+   "classes": [
+    "ejective",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 3205
+    }
+   },
+   "exposure": 3205.0,
+   "initial_share": 0.163,
+   "langs": {
+    "am": 3205
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 3205,
+   "top_lang": "am",
+   "top_share": 1.0,
+   "utts": 1550
+  },
+  "tː": {
+   "classes": [
+    "length",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 4,
+     "status": "present",
+     "tokens": 10322
+    }
+   },
+   "exposure": 10322.0,
+   "initial_share": 0.001,
+   "langs": {
+    "et": 3591,
+    "hi": 143,
+    "it": 6065,
+    "pt": 3,
+    "tr": 520
+   },
+   "n_langs": 5,
+   "n_langs_min": 4,
+   "tokens": 10322,
+   "top_lang": "it",
+   "top_share": 0.588,
+   "utts": 6608
+  },
+  "t̪": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 8
+    }
+   },
+   "exposure": 8.0,
+   "initial_share": 0.0,
+   "langs": {
+    "it": 8
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 8,
+   "top_lang": "it",
+   "top_share": 1.0,
+   "utts": 8
+  },
+  "t͡s": {
+   "classes": [
+    "affricate"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 13,
+     "status": "present",
+     "tokens": 36430
+    }
+   },
+   "exposure": 36430.0,
+   "initial_share": 0.2,
+   "langs": {
+    "am": 529,
+    "cs": 5627,
+    "de": 9990,
+    "en": 837,
+    "es": 4,
+    "et": 1913,
+    "fr": 66,
+    "ha": 1086,
+    "hi": 17,
+    "it": 3611,
+    "ko": 540,
+    "lg": 3,
+    "nl": 1561,
+    "pl": 4229,
+    "pt": 4,
+    "ru": 4456,
+    "rw": 1275,
+    "sn": 536,
+    "sw": 46,
+    "tr": 79,
+    "yo": 21
+   },
+   "n_langs": 21,
+   "n_langs_min": 13,
+   "tokens": 36430,
+   "top_lang": "de",
+   "top_share": 0.274,
+   "utts": 21997
+  },
+  "t͡sʷ": {
+   "classes": [
+    "affricate"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 119
+    }
+   },
+   "exposure": 119.0,
+   "initial_share": 0.143,
+   "langs": {
+    "sn": 119
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 119,
+   "top_lang": "sn",
+   "top_share": 1.0,
+   "utts": 117
+  },
+  "t͡sʼ": {
+   "classes": [
+    "affricate",
+    "ejective"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 391
+    }
+   },
+   "exposure": 391.0,
+   "initial_share": 0.003,
+   "langs": {
+    "xh": 375,
+    "zu": 16
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 391,
+   "top_lang": "xh",
+   "top_share": 0.959,
+   "utts": 347
+  },
+  "t͡sː": {
+   "classes": [
+    "affricate",
+    "length"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 823
+    }
+   },
+   "exposure": 823.0,
+   "initial_share": 0.0,
+   "langs": {
+    "it": 823
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 823,
+   "top_lang": "it",
+   "top_share": 1.0,
+   "utts": 723
+  },
+  "t͡ʃ": {
+   "classes": [
+    "affricate"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 15,
+     "status": "present",
+     "tokens": 42378
+    }
+   },
+   "exposure": 42378.0,
+   "initial_share": 0.279,
+   "langs": {
+    "am": 4644,
+    "cs": 3336,
+    "de": 431,
+    "en": 955,
+    "es": 1993,
+    "et": 63,
+    "fr": 47,
+    "ha": 3714,
+    "hi": 2,
+    "it": 5906,
+    "ko": 1462,
+    "lg": 233,
+    "nl": 17,
+    "pl": 3860,
+    "pt": 15,
+    "ru": 81,
+    "rw": 1762,
+    "sn": 3036,
+    "sw": 6109,
+    "tr": 4153,
+    "yo": 559
+   },
+   "n_langs": 21,
+   "n_langs_min": 15,
+   "tokens": 42378,
+   "top_lang": "sw",
+   "top_share": 0.144,
+   "utts": 25710
+  },
+  "t͡ʃʲ": {
+   "classes": [
+    "affricate"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 5454
+    }
+   },
+   "exposure": 5454.0,
+   "initial_share": 0.192,
+   "langs": {
+    "ru": 5454
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 5454,
+   "top_lang": "ru",
+   "top_share": 1.0,
+   "utts": 3731
+  },
+  "t͡ʃʼ": {
+   "classes": [
+    "affricate",
+    "ejective"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 1419
+    }
+   },
+   "exposure": 1419.0,
+   "initial_share": 0.085,
+   "langs": {
+    "am": 637,
+    "xh": 554,
+    "zu": 228
+   },
+   "n_langs": 3,
+   "n_langs_min": 3,
+   "tokens": 1419,
+   "top_lang": "am",
+   "top_share": 0.449,
+   "utts": 1080
+  },
+  "t͡ʃː": {
+   "classes": [
+    "affricate",
+    "length"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1108
+    }
+   },
+   "exposure": 1108.0,
+   "initial_share": 0.0,
+   "langs": {
+    "it": 1108
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 1108,
+   "top_lang": "it",
+   "top_share": 1.0,
+   "utts": 938
+  },
+  "u": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 20,
+     "status": "present",
+     "tokens": 330452
+    }
+   },
+   "exposure": 330452.0,
+   "initial_share": 0.109,
+   "langs": {
+    "am": 6120,
+    "cs": 8751,
+    "es": 14356,
+    "et": 19566,
+    "fr": 11710,
+    "ha": 12165,
+    "hi": 32,
+    "it": 10282,
+    "ko": 5402,
+    "lg": 45175,
+    "nl": 3841,
+    "pl": 10732,
+    "pt": 4590,
+    "ru": 17378,
+    "rw": 47323,
+    "sn": 14748,
+    "sw": 54743,
+    "tr": 3753,
+    "xh": 19772,
+    "yo": 5849,
+    "zu": 14164
+   },
+   "n_langs": 21,
+   "n_langs_min": 20,
+   "tokens": 330452,
+   "top_lang": "sw",
+   "top_share": 0.166,
+   "utts": 87759
+  },
+  "uː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 8,
+     "status": "present",
+     "tokens": 17358
+    }
+   },
+   "exposure": 17358.0,
+   "initial_share": 0.05,
+   "langs": {
+    "am": 38,
+    "cs": 2539,
+    "de": 7262,
+    "en": 2012,
+    "et": 2018,
+    "fr": 44,
+    "hi": 1135,
+    "it": 100,
+    "ko": 33,
+    "lg": 1923,
+    "nl": 15,
+    "pt": 13,
+    "ru": 17,
+    "sw": 5,
+    "tr": 204
+   },
+   "n_langs": 15,
+   "n_langs_min": 8,
+   "tokens": 17358,
+   "top_lang": "de",
+   "top_share": 0.418,
+   "utts": 11103
+  },
+  "v": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 20,
+     "status": "present",
+     "tokens": 136873
+    }
+   },
+   "exposure": 136873.0,
+   "initial_share": 0.439,
+   "langs": {
+    "am": 270,
+    "cs": 15676,
+    "de": 15370,
+    "en": 3559,
+    "et": 11472,
+    "fr": 14120,
+    "ha": 180,
+    "it": 16629,
+    "ko": 35,
+    "lg": 2129,
+    "nl": 12183,
+    "pl": 9656,
+    "pt": 2423,
+    "ru": 18452,
+    "rw": 2415,
+    "sn": 505,
+    "sw": 5542,
+    "tr": 4123,
+    "xh": 1084,
+    "yo": 152,
+    "zu": 898
+   },
+   "n_langs": 21,
+   "n_langs_min": 20,
+   "tokens": 136873,
+   "top_lang": "ru",
+   "top_share": 0.135,
+   "utts": 51293
+  },
+  "vʲ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 6607
+    }
+   },
+   "exposure": 6607.0,
+   "initial_share": 0.222,
+   "langs": {
+    "pl": 1623,
+    "ru": 4984
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 6607,
+   "top_lang": "ru",
+   "top_share": 0.754,
+   "utts": 4670
+  },
+  "w": {
+   "classes": [
+    "approximant"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 20,
+     "status": "present",
+     "tokens": 137735
+    }
+   },
+   "exposure": 137735.0,
+   "initial_share": 0.23,
+   "langs": {
+    "am": 8762,
+    "de": 6,
+    "en": 2696,
+    "es": 5109,
+    "et": 266,
+    "fr": 6270,
+    "ha": 6533,
+    "hi": 126,
+    "it": 6017,
+    "ko": 3146,
+    "lg": 20237,
+    "nl": 271,
+    "pl": 5518,
+    "pt": 1366,
+    "ru": 7,
+    "rw": 10831,
+    "sn": 5815,
+    "sw": 35878,
+    "tr": 112,
+    "xh": 8471,
+    "yo": 4877,
+    "zu": 5421
+   },
+   "n_langs": 22,
+   "n_langs_min": 20,
+   "tokens": 137735,
+   "top_lang": "sw",
+   "top_share": 0.26,
+   "utts": 56645
+  },
+  "x": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 8,
+     "status": "present",
+     "tokens": 30226
+    }
+   },
+   "exposure": 30226.0,
+   "initial_share": 0.092,
+   "langs": {
+    "am": 145,
+    "cs": 3730,
+    "de": 4927,
+    "es": 4730,
+    "ha": 45,
+    "hi": 55,
+    "it": 2,
+    "lg": 3,
+    "nl": 7212,
+    "pl": 3617,
+    "ru": 5298,
+    "rw": 43,
+    "sn": 39,
+    "sw": 25,
+    "xh": 307,
+    "yo": 32,
+    "zu": 16
+   },
+   "n_langs": 17,
+   "n_langs_min": 8,
+   "tokens": 30226,
+   "top_lang": "nl",
+   "top_share": 0.239,
+   "utts": 16868
+  },
+  "y": {
+   "classes": [
+    "front_rounded",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 5,
+     "status": "present",
+     "tokens": 27877
+    }
+   },
+   "exposure": 27877.0,
+   "initial_share": 0.137,
+   "langs": {
+    "de": 2389,
+    "et": 2542,
+    "fr": 16191,
+    "it": 1,
+    "nl": 4033,
+    "tr": 2721
+   },
+   "n_langs": 6,
+   "n_langs_min": 5,
+   "tokens": 27877,
+   "top_lang": "fr",
+   "top_share": 0.581,
+   "utts": 12454
+  },
+  "yː": {
+   "classes": [
+    "front_rounded",
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 3293
+    }
+   },
+   "exposure": 3293.0,
+   "initial_share": 0.214,
+   "langs": {
+    "de": 2738,
+    "et": 350,
+    "fr": 168,
+    "tr": 37
+   },
+   "n_langs": 4,
+   "n_langs_min": 3,
+   "tokens": 3293,
+   "top_lang": "de",
+   "top_share": 0.831,
+   "utts": 2547
+  },
+  "z": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 19,
+     "status": "present",
+     "tokens": 128998
+    }
+   },
+   "exposure": 128998.0,
+   "initial_share": 0.317,
+   "langs": {
+    "am": 2356,
+    "cs": 7259,
+    "de": 15914,
+    "en": 5119,
+    "et": 67,
+    "fr": 5037,
+    "ha": 1890,
+    "hi": 471,
+    "it": 6769,
+    "ko": 44,
+    "lg": 10312,
+    "nl": 9558,
+    "pl": 5938,
+    "pt": 1265,
+    "ru": 6849,
+    "rw": 11926,
+    "sn": 1544,
+    "sw": 15900,
+    "tr": 5301,
+    "xh": 8750,
+    "yo": 60,
+    "zu": 6669
+   },
+   "n_langs": 22,
+   "n_langs_min": 19,
+   "tokens": 128998,
+   "top_lang": "de",
+   "top_share": 0.123,
+   "utts": 61609
+  },
+  "zʷ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 3523
+    }
+   },
+   "exposure": 3523.0,
+   "initial_share": 0.634,
+   "langs": {
+    "sn": 3523
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 3523,
+   "top_lang": "sn",
+   "top_share": 1.0,
+   "utts": 1290
+  },
+  "¨": {
+   "classes": [
+    "other"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 1
+    }
+   },
+   "exposure": 1.0,
+   "initial_share": 0.0,
+   "langs": {
+    "rw": 1
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 1,
+   "top_lang": "rw",
+   "top_share": 1.0,
+   "utts": 1
+  },
+  "ã": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 2000
+    }
+   },
+   "exposure": 2000.0,
+   "initial_share": 0.026,
+   "langs": {
+    "hi": 480,
+    "yo": 1520
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 2000,
+   "top_lang": "yo",
+   "top_share": 0.76,
+   "utts": 1327
+  },
+  "ä": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 19449
+    }
+   },
+   "exposure": 19449.0,
+   "initial_share": 0.282,
+   "langs": {
+    "yo": 19449
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 19449,
+   "top_lang": "yo",
+   "top_share": 1.0,
+   "utts": 1884
+  },
+  "æ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 14139
+    }
+   },
+   "exposure": 14139.0,
+   "initial_share": 0.177,
+   "langs": {
+    "en": 5097,
+    "et": 4515,
+    "tr": 4527
+   },
+   "n_langs": 3,
+   "n_langs_min": 3,
+   "tokens": 14139,
+   "top_lang": "en",
+   "top_share": 0.36,
+   "utts": 7383
+  },
+  "æː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 664
+    }
+   },
+   "exposure": 664.0,
+   "initial_share": 0.059,
+   "langs": {
+    "et": 664
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 664,
+   "top_lang": "et",
+   "top_share": 1.0,
+   "utts": 605
+  },
+  "ç": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 14453
+    }
+   },
+   "exposure": 14453.0,
+   "initial_share": 0.009,
+   "langs": {
+    "am": 194,
+    "de": 14125,
+    "pl": 134
+   },
+   "n_langs": 3,
+   "n_langs_min": 3,
+   "tokens": 14453,
+   "top_lang": "de",
+   "top_share": 0.977,
+   "utts": 4698
+  },
+  "ð": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 27172
+    }
+   },
+   "exposure": 27172.0,
+   "initial_share": 0.496,
+   "langs": {
+    "am": 1,
+    "de": 3,
+    "en": 4609,
+    "es": 20750,
+    "fr": 10,
+    "ko": 1,
+    "nl": 12,
+    "pt": 3,
+    "ru": 3,
+    "sw": 1780
+   },
+   "n_langs": 10,
+   "n_langs_min": 3,
+   "tokens": 27172,
+   "top_lang": "es",
+   "top_share": 0.764,
+   "utts": 7479
+  },
+  "õ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1451
+    }
+   },
+   "exposure": 1451.0,
+   "initial_share": 0.001,
+   "langs": {
+    "hi": 1355,
+    "pt": 96
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 1451,
+   "top_lang": "hi",
+   "top_share": 0.934,
+   "utts": 947
+  },
+  "ø": {
+   "classes": [
+    "front_rounded",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 4,
+     "status": "present",
+     "tokens": 9332
+    }
+   },
+   "exposure": 9332.0,
+   "initial_share": 0.056,
+   "langs": {
+    "de": 2125,
+    "et": 177,
+    "fr": 3627,
+    "tr": 3403
+   },
+   "n_langs": 4,
+   "n_langs_min": 4,
+   "tokens": 9332,
+   "top_lang": "fr",
+   "top_share": 0.389,
+   "utts": 6337
+  },
+  "øː": {
+   "classes": [
+    "front_rounded",
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 2467
+    }
+   },
+   "exposure": 2467.0,
+   "initial_share": 0.044,
+   "langs": {
+    "de": 1174,
+    "et": 625,
+    "fr": 2,
+    "nl": 611,
+    "tr": 55
+   },
+   "n_langs": 5,
+   "n_langs_min": 3,
+   "tokens": 2467,
+   "top_lang": "de",
+   "top_share": 0.476,
+   "utts": 2117
+  },
+  "ĩ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 1619
+    }
+   },
+   "exposure": 1619.0,
+   "initial_share": 0.122,
+   "langs": {
+    "hi": 544,
+    "yo": 1075
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 1619,
+   "top_lang": "yo",
+   "top_share": 0.664,
+   "utts": 1155
+  },
+  "ŋ": {
+   "classes": [
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 17,
+     "status": "present",
+     "tokens": 47845
+    }
+   },
+   "exposure": 47845.0,
+   "initial_share": 0.109,
+   "langs": {
+    "am": 12,
+    "cs": 482,
+    "de": 4780,
+    "en": 1942,
+    "es": 734,
+    "et": 1555,
+    "fr": 27,
+    "hi": 191,
+    "it": 853,
+    "ko": 5203,
+    "lg": 699,
+    "nl": 3465,
+    "pl": 906,
+    "pt": 5391,
+    "ru": 22,
+    "rw": 2060,
+    "sn": 11,
+    "sw": 8100,
+    "xh": 787,
+    "yo": 10015,
+    "zu": 610
+   },
+   "n_langs": 21,
+   "n_langs_min": 17,
+   "tokens": 47845,
+   "top_lang": "yo",
+   "top_share": 0.209,
+   "utts": 24241
+  },
+  "ŋ̩": {
+   "classes": [
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 32
+    }
+   },
+   "exposure": 32.0,
+   "initial_share": 1.0,
+   "langs": {
+    "sw": 32
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 32,
+   "top_lang": "sw",
+   "top_share": 1.0,
+   "utts": 30
+  },
+  "œ": {
+   "classes": [
+    "front_rounded",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 4,
+     "status": "present",
+     "tokens": 8760
+    }
+   },
+   "exposure": 8760.0,
+   "initial_share": 0.206,
+   "langs": {
+    "de": 1131,
+    "fr": 2843,
+    "it": 1,
+    "nl": 2202,
+    "tr": 2583
+   },
+   "n_langs": 5,
+   "n_langs_min": 4,
+   "tokens": 8760,
+   "top_lang": "fr",
+   "top_share": 0.325,
+   "utts": 6674
+  },
+  "œː": {
+   "classes": [
+    "front_rounded",
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 97
+    }
+   },
+   "exposure": 97.0,
+   "initial_share": 0.918,
+   "langs": {
+    "tr": 97
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 97,
+   "top_lang": "tr",
+   "top_share": 1.0,
+   "utts": 84
+  },
+  "œ̃": {
+   "classes": [
+    "front_rounded",
+    "nasal_vowel",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 2779
+    }
+   },
+   "exposure": 2779.0,
+   "initial_share": 0.697,
+   "langs": {
+    "fr": 2779
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 2779,
+   "top_lang": "fr",
+   "top_share": 1.0,
+   "utts": 1993
+  },
+  "ũ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 1670
+    }
+   },
+   "exposure": 1670.0,
+   "initial_share": 0.221,
+   "langs": {
+    "hi": 75,
+    "pt": 598,
+    "yo": 997
+   },
+   "n_langs": 3,
+   "n_langs_min": 2,
+   "tokens": 1670,
+   "top_lang": "yo",
+   "top_share": 0.597,
+   "utts": 1123
+  },
+  "ǀ": {
+   "classes": [
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 2009
+    }
+   },
+   "exposure": 2009.0,
+   "initial_share": 0.115,
+   "langs": {
+    "xh": 1337,
+    "zu": 672
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 2009,
+   "top_lang": "xh",
+   "top_share": 0.666,
+   "utts": 1361
+  },
+  "ǀʰ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 485
+    }
+   },
+   "exposure": 485.0,
+   "initial_share": 0.06,
+   "langs": {
+    "xh": 347,
+    "zu": 138
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 485,
+   "top_lang": "xh",
+   "top_share": 0.715,
+   "utts": 427
+  },
+  "ǁ": {
+   "classes": [
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 836
+    }
+   },
+   "exposure": 836.0,
+   "initial_share": 0.26,
+   "langs": {
+    "xh": 836
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 836,
+   "top_lang": "xh",
+   "top_share": 1.0,
+   "utts": 675
+  },
+  "ǁʰ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 205
+    }
+   },
+   "exposure": 205.0,
+   "initial_share": 0.015,
+   "langs": {
+    "xh": 205
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 205,
+   "top_lang": "xh",
+   "top_share": 1.0,
+   "utts": 176
+  },
+  "ǂ": {
+   "classes": [
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 105
+    }
+   },
+   "exposure": 105.0,
+   "initial_share": 0.038,
+   "langs": {
+    "zu": 105
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 105,
+   "top_lang": "zu",
+   "top_share": 1.0,
+   "utts": 85
+  },
+  "ǂʰ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 37
+    }
+   },
+   "exposure": 37.0,
+   "initial_share": 0.0,
+   "langs": {
+    "zu": 37
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 37,
+   "top_lang": "zu",
+   "top_share": 1.0,
+   "utts": 37
+  },
+  "ǃ": {
+   "classes": [
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 1606
+    }
+   },
+   "exposure": 1606.0,
+   "initial_share": 0.024,
+   "langs": {
+    "xh": 980,
+    "zu": 626
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 1606,
+   "top_lang": "xh",
+   "top_share": 0.61,
+   "utts": 1199
+  },
+  "ǃʰ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 513
+    }
+   },
+   "exposure": 513.0,
+   "initial_share": 0.027,
+   "langs": {
+    "xh": 349,
+    "zu": 164
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 513,
+   "top_lang": "xh",
+   "top_share": 0.68,
+   "utts": 452
+  },
+  "ɐ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 31660
+    }
+   },
+   "exposure": 31660.0,
+   "initial_share": 0.168,
+   "langs": {
+    "am": 5,
+    "en": 2215,
+    "fr": 16,
+    "ko": 16979,
+    "pt": 12440,
+    "ru": 3,
+    "sw": 2
+   },
+   "n_langs": 7,
+   "n_langs_min": 3,
+   "tokens": 31660,
+   "top_lang": "ko",
+   "top_share": 0.536,
+   "utts": 3894
+  },
+  "ɐ̃": {
+   "classes": [
+    "nasal_vowel",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 2912
+    }
+   },
+   "exposure": 2912.0,
+   "initial_share": 0.053,
+   "langs": {
+    "pt": 2912
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 2912,
+   "top_lang": "pt",
+   "top_share": 1.0,
+   "utts": 877
+  },
+  "ɑ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 5,
+     "status": "present",
+     "tokens": 48120
+    }
+   },
+   "exposure": 48120.0,
+   "initial_share": 0.082,
+   "langs": {
+    "de": 1247,
+    "et": 6587,
+    "nl": 18540,
+    "pt": 521,
+    "ru": 21225
+   },
+   "n_langs": 5,
+   "n_langs_min": 5,
+   "tokens": 48120,
+   "top_lang": "ru",
+   "top_share": 0.441,
+   "utts": 16058
+  },
+  "ɑː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 15321
+    }
+   },
+   "exposure": 15321.0,
+   "initial_share": 0.105,
+   "langs": {
+    "am": 10,
+    "de": 12647,
+    "en": 2565,
+    "fr": 41,
+    "hi": 12,
+    "ko": 33,
+    "nl": 2,
+    "pt": 2,
+    "ru": 9
+   },
+   "n_langs": 9,
+   "n_langs_min": 2,
+   "tokens": 15321,
+   "top_lang": "de",
+   "top_share": 0.825,
+   "utts": 5766
+  },
+  "ɑ̃": {
+   "classes": [
+    "nasal_vowel",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 20059
+    }
+   },
+   "exposure": 20059.0,
+   "initial_share": 0.187,
+   "langs": {
+    "de": 4,
+    "fr": 20052,
+    "nl": 3
+   },
+   "n_langs": 3,
+   "n_langs_min": 1,
+   "tokens": 20059,
+   "top_lang": "fr",
+   "top_share": 1.0,
+   "utts": 4666
+  },
+  "ɒ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 194
+    }
+   },
+   "exposure": 194.0,
+   "initial_share": 0.139,
+   "langs": {
+    "am": 31,
+    "de": 7,
+    "fr": 68,
+    "hi": 9,
+    "it": 5,
+    "ko": 40,
+    "nl": 19,
+    "ru": 15
+   },
+   "n_langs": 8,
+   "n_langs_min": 0,
+   "tokens": 194,
+   "top_lang": "fr",
+   "top_share": 0.351,
+   "utts": 180
+  },
+  "ɓ": {
+   "classes": [
+    "implosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 2474
+    }
+   },
+   "exposure": 2474.0,
+   "initial_share": 0.079,
+   "langs": {
+    "ha": 181,
+    "sn": 2293
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 2474,
+   "top_lang": "sn",
+   "top_share": 0.927,
+   "utts": 1391
+  },
+  "ɔ": {
+   "classes": [
+    "open_mid",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 11,
+     "status": "present",
+     "tokens": 82058
+    }
+   },
+   "exposure": 82058.0,
+   "initial_share": 0.154,
+   "langs": {
+    "de": 11532,
+    "en": 783,
+    "et": 207,
+    "fr": 8392,
+    "hi": 375,
+    "it": 11304,
+    "ko": 6,
+    "nl": 11415,
+    "pl": 25777,
+    "pt": 1207,
+    "tr": 5045,
+    "yo": 6015
+   },
+   "n_langs": 12,
+   "n_langs_min": 11,
+   "tokens": 82058,
+   "top_lang": "pl",
+   "top_share": 0.314,
+   "utts": 25898
+  },
+  "ɔː": {
+   "classes": [
+    "length",
+    "open_mid",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 5046
+    }
+   },
+   "exposure": 5046.0,
+   "initial_share": 0.331,
+   "langs": {
+    "am": 16,
+    "de": 12,
+    "en": 1809,
+    "fr": 35,
+    "hi": 1197,
+    "it": 27,
+    "ko": 6,
+    "nl": 1934,
+    "pt": 1,
+    "ru": 9
+   },
+   "n_langs": 10,
+   "n_langs_min": 3,
+   "tokens": 5046,
+   "top_lang": "nl",
+   "top_share": 0.383,
+   "utts": 3617
+  },
+  "ɔ̃": {
+   "classes": [
+    "nasal_vowel",
+    "open_mid",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 14743
+    }
+   },
+   "exposure": 14743.0,
+   "initial_share": 0.048,
+   "langs": {
+    "de": 1,
+    "fr": 10819,
+    "hi": 3,
+    "pl": 2242,
+    "yo": 1678
+   },
+   "n_langs": 5,
+   "n_langs_min": 3,
+   "tokens": 14743,
+   "top_lang": "fr",
+   "top_share": 0.734,
+   "utts": 6407
+  },
+  "ɕ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 13502
+    }
+   },
+   "exposure": 13502.0,
+   "initial_share": 0.147,
+   "langs": {
+    "ko": 2959,
+    "pl": 8224,
+    "ru": 2319
+   },
+   "n_langs": 3,
+   "n_langs_min": 3,
+   "tokens": 13502,
+   "top_lang": "pl",
+   "top_share": 0.609,
+   "utts": 5648
+  },
+  "ɖ": {
+   "classes": [
+    "plosive",
+    "retroflex"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 697
+    }
+   },
+   "exposure": 697.0,
+   "initial_share": 0.261,
+   "langs": {
+    "hi": 697
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 697,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 489
+  },
+  "ɖʰ": {
+   "classes": [
+    "aspiration",
+    "plosive",
+    "retroflex"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 43
+    }
+   },
+   "exposure": 43.0,
+   "initial_share": 0.744,
+   "langs": {
+    "hi": 43
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 43,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 31
+  },
+  "ɗ": {
+   "classes": [
+    "implosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 3767
+    }
+   },
+   "exposure": 3767.0,
+   "initial_share": 0.098,
+   "langs": {
+    "ha": 663,
+    "sn": 3104
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 3767,
+   "top_lang": "sn",
+   "top_share": 0.824,
+   "utts": 1964
+  },
+  "ə": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 9,
+     "status": "present",
+     "tokens": 198470
+    }
+   },
+   "exposure": 198470.0,
+   "initial_share": 0.025,
+   "langs": {
+    "am": 35101,
+    "de": 54836,
+    "en": 10864,
+    "es": 4,
+    "fr": 28319,
+    "hi": 8325,
+    "it": 21,
+    "ko": 179,
+    "nl": 57835,
+    "pt": 1526,
+    "ru": 1442,
+    "sw": 18
+   },
+   "n_langs": 12,
+   "n_langs_min": 9,
+   "tokens": 198470,
+   "top_lang": "nl",
+   "top_share": 0.291,
+   "utts": 21336
+  },
+  "əʰ": {
+   "classes": [
+    "aspiration",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 9
+    }
+   },
+   "exposure": 9.0,
+   "initial_share": 0.0,
+   "langs": {
+    "hi": 9
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 9,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 5
+  },
+  "ɚ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 3059
+    }
+   },
+   "exposure": 3059.0,
+   "initial_share": 0.025,
+   "langs": {
+    "en": 3059
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 3059,
+   "top_lang": "en",
+   "top_share": 1.0,
+   "utts": 1491
+  },
+  "ɛ": {
+   "classes": [
+    "open_mid",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 14,
+     "status": "present",
+     "tokens": 170249
+    }
+   },
+   "exposure": 170249.0,
+   "initial_share": 0.134,
+   "langs": {
+    "am": 65,
+    "de": 26085,
+    "en": 4729,
+    "es": 3333,
+    "et": 4866,
+    "fr": 30852,
+    "hi": 207,
+    "it": 16774,
+    "ko": 3440,
+    "nl": 24430,
+    "pl": 29164,
+    "pt": 1748,
+    "ru": 4512,
+    "sw": 1,
+    "tr": 14914,
+    "yo": 5129
+   },
+   "n_langs": 16,
+   "n_langs_min": 14,
+   "tokens": 170249,
+   "top_lang": "fr",
+   "top_share": 0.181,
+   "utts": 40897
+  },
+  "ɛː": {
+   "classes": [
+    "length",
+    "open_mid",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 3882
+    }
+   },
+   "exposure": 3882.0,
+   "initial_share": 0.033,
+   "langs": {
+    "de": 1689,
+    "hi": 2016,
+    "it": 132,
+    "nl": 45
+   },
+   "n_langs": 4,
+   "n_langs_min": 3,
+   "tokens": 3882,
+   "top_lang": "hi",
+   "top_share": 0.519,
+   "utts": 2633
+  },
+  "ɛ̃": {
+   "classes": [
+    "nasal_vowel",
+    "open_mid",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 4,
+     "status": "present",
+     "tokens": 7562
+    }
+   },
+   "exposure": 7562.0,
+   "initial_share": 0.161,
+   "langs": {
+    "fr": 6182,
+    "hi": 908,
+    "nl": 5,
+    "pl": 363,
+    "yo": 104
+   },
+   "n_langs": 5,
+   "n_langs_min": 4,
+   "tokens": 7562,
+   "top_lang": "fr",
+   "top_share": 0.818,
+   "utts": 4464
+  },
+  "ɜ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 11397
+    }
+   },
+   "exposure": 11397.0,
+   "initial_share": 0.0,
+   "langs": {
+    "de": 11395,
+    "it": 2
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 11397,
+   "top_lang": "de",
+   "top_share": 1.0,
+   "utts": 4268
+  },
+  "ɜː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1165
+    }
+   },
+   "exposure": 1165.0,
+   "initial_share": 0.048,
+   "langs": {
+    "am": 6,
+    "en": 1107,
+    "fr": 28,
+    "hi": 2,
+    "ko": 12,
+    "nl": 1,
+    "pt": 1,
+    "ru": 8
+   },
+   "n_langs": 8,
+   "n_langs_min": 1,
+   "tokens": 1165,
+   "top_lang": "en",
+   "top_share": 0.95,
+   "utts": 870
+  },
+  "ɟ": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 5,
+     "status": "present",
+     "tokens": 22986
+    }
+   },
+   "exposure": 22986.0,
+   "initial_share": 0.319,
+   "langs": {
+    "cs": 1581,
+    "hi": 2235,
+    "rw": 5468,
+    "sw": 9856,
+    "tr": 3827,
+    "xh": 19
+   },
+   "n_langs": 6,
+   "n_langs_min": 5,
+   "tokens": 22986,
+   "top_lang": "sw",
+   "top_share": 0.429,
+   "utts": 16246
+  },
+  "ɟʰ": {
+   "classes": [
+    "aspiration",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 93
+    }
+   },
+   "exposure": 93.0,
+   "initial_share": 0.366,
+   "langs": {
+    "hi": 93
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 93,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 79
+  },
+  "ɡ": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 22,
+     "status": "present",
+     "tokens": 137324
+    }
+   },
+   "exposure": 137324.0,
+   "initial_share": 0.228,
+   "langs": {
+    "am": 5115,
+    "cs": 1210,
+    "de": 15345,
+    "en": 1317,
+    "es": 1867,
+    "et": 8045,
+    "fr": 3850,
+    "ha": 4077,
+    "hi": 2168,
+    "it": 4908,
+    "ko": 3434,
+    "lg": 19436,
+    "nl": 34,
+    "pl": 4484,
+    "pt": 1457,
+    "ru": 5317,
+    "rw": 26074,
+    "sn": 3989,
+    "sw": 11948,
+    "tr": 894,
+    "xh": 6059,
+    "yo": 1379,
+    "zu": 4917
+   },
+   "n_langs": 23,
+   "n_langs_min": 22,
+   "tokens": 137324,
+   "top_lang": "rw",
+   "top_share": 0.19,
+   "utts": 64944
+  },
+  "ɡʰ": {
+   "classes": [
+    "aspiration",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 183
+    }
+   },
+   "exposure": 183.0,
+   "initial_share": 0.76,
+   "langs": {
+    "hi": 183
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 183,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 160
+  },
+  "ɡʲ": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 1430
+    }
+   },
+   "exposure": 1430.0,
+   "initial_share": 0.146,
+   "langs": {
+    "pl": 348,
+    "ru": 1082
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 1430,
+   "top_lang": "ru",
+   "top_share": 0.757,
+   "utts": 1253
+  },
+  "ɡː": {
+   "classes": [
+    "length",
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 67
+    }
+   },
+   "exposure": 67.0,
+   "initial_share": 0.0,
+   "langs": {
+    "it": 67
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 67,
+   "top_lang": "it",
+   "top_share": 1.0,
+   "utts": 63
+  },
+  "ɡ͡b": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 2438
+    }
+   },
+   "exposure": 2438.0,
+   "initial_share": 0.291,
+   "langs": {
+    "yo": 2438
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 2438,
+   "top_lang": "yo",
+   "top_share": 1.0,
+   "utts": 1200
+  },
+  "ɣ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 4,
+     "status": "present",
+     "tokens": 15191
+    }
+   },
+   "exposure": 15191.0,
+   "initial_share": 0.373,
+   "langs": {
+    "cs": 3,
+    "es": 3861,
+    "hi": 6,
+    "nl": 10528,
+    "pl": 2,
+    "sw": 691,
+    "xh": 100
+   },
+   "n_langs": 7,
+   "n_langs_min": 4,
+   "tokens": 15191,
+   "top_lang": "nl",
+   "top_share": 0.693,
+   "utts": 6811
+  },
+  "ɦ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1258
+    }
+   },
+   "exposure": 1258.0,
+   "initial_share": 0.565,
+   "langs": {
+    "sn": 1205,
+    "xh": 2,
+    "zu": 51
+   },
+   "n_langs": 3,
+   "n_langs_min": 1,
+   "tokens": 1258,
+   "top_lang": "sn",
+   "top_share": 0.958,
+   "utts": 834
+  },
+  "ɨ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 4,
+     "status": "present",
+     "tokens": 65895
+    }
+   },
+   "exposure": 65895.0,
+   "initial_share": 0.001,
+   "langs": {
+    "am": 28428,
+    "pl": 13210,
+    "pt": 7508,
+    "ru": 16749
+   },
+   "n_langs": 4,
+   "n_langs_min": 4,
+   "tokens": 65895,
+   "top_lang": "am",
+   "top_share": 0.431,
+   "utts": 11968
+  },
+  "ɪ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 14,
+     "status": "present",
+     "tokens": 158368
+    }
+   },
+   "exposure": 158368.0,
+   "initial_share": 0.123,
+   "langs": {
+    "am": 130,
+    "cs": 980,
+    "de": 42897,
+    "en": 16298,
+    "es": 992,
+    "et": 3743,
+    "fr": 384,
+    "hi": 7437,
+    "it": 24500,
+    "ko": 195,
+    "nl": 20861,
+    "pt": 3977,
+    "ru": 16417,
+    "sw": 8,
+    "tr": 19549
+   },
+   "n_langs": 15,
+   "n_langs_min": 14,
+   "tokens": 158368,
+   "top_lang": "de",
+   "top_share": 0.271,
+   "utts": 35376
+  },
+  "ɪː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1937
+    }
+   },
+   "exposure": 1937.0,
+   "initial_share": 0.118,
+   "langs": {
+    "it": 51,
+    "nl": 1886
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 1937,
+   "top_lang": "nl",
+   "top_share": 0.974,
+   "utts": 1466
+  },
+  "ɫ": {
+   "classes": [
+    "lateral"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 28600
+    }
+   },
+   "exposure": 28600.0,
+   "initial_share": 0.014,
+   "langs": {
+    "ko": 4412,
+    "ru": 12206,
+    "tr": 11982
+   },
+   "n_langs": 3,
+   "n_langs_min": 3,
+   "tokens": 28600,
+   "top_lang": "ru",
+   "top_share": 0.427,
+   "utts": 11820
+  },
+  "ɫʲ": {
+   "classes": [
+    "lateral"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 9531
+    }
+   },
+   "exposure": 9531.0,
+   "initial_share": 0.101,
+   "langs": {
+    "ru": 9531
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 9531,
+   "top_lang": "ru",
+   "top_share": 1.0,
+   "utts": 5078
+  },
+  "ɬ": {
+   "classes": [
+    "lateral_fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 2626
+    }
+   },
+   "exposure": 2626.0,
+   "initial_share": 0.012,
+   "langs": {
+    "xh": 1244,
+    "zu": 1382
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 2626,
+   "top_lang": "zu",
+   "top_share": 0.526,
+   "utts": 1838
+  },
+  "ɮ": {
+   "classes": [
+    "lateral_fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 1801
+    }
+   },
+   "exposure": 1801.0,
+   "initial_share": 0.0,
+   "langs": {
+    "xh": 1028,
+    "zu": 773
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 1801,
+   "top_lang": "xh",
+   "top_share": 0.571,
+   "utts": 1359
+  },
+  "ɯ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 29034
+    }
+   },
+   "exposure": 29034.0,
+   "initial_share": 0.01,
+   "langs": {
+    "ko": 12041,
+    "tr": 16993
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 29034,
+   "top_lang": "tr",
+   "top_share": 0.585,
+   "utts": 6610
+  },
+  "ɲ": {
+   "classes": [
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 14,
+     "status": "present",
+     "tokens": 39160
+    }
+   },
+   "exposure": 39160.0,
+   "initial_share": 0.108,
+   "langs": {
+    "am": 1172,
+    "cs": 8334,
+    "es": 1668,
+    "et": 1918,
+    "fr": 275,
+    "hi": 77,
+    "it": 2400,
+    "lg": 4504,
+    "nl": 51,
+    "pl": 2524,
+    "pt": 520,
+    "rw": 4336,
+    "sn": 1226,
+    "sw": 5646,
+    "xh": 2784,
+    "zu": 1725
+   },
+   "n_langs": 16,
+   "n_langs_min": 14,
+   "tokens": 39160,
+   "top_lang": "cs",
+   "top_share": 0.213,
+   "utts": 26408
+  },
+  "ɲʲ": {
+   "classes": [
+    "nasal"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 4848
+    }
+   },
+   "exposure": 4848.0,
+   "initial_share": 0.258,
+   "langs": {
+    "pl": 4848
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 4848,
+   "top_lang": "pl",
+   "top_share": 1.0,
+   "utts": 2133
+  },
+  "ɳ": {
+   "classes": [
+    "nasal",
+    "retroflex"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 559
+    }
+   },
+   "exposure": 559.0,
+   "initial_share": 0.0,
+   "langs": {
+    "hi": 559
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 559,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 441
+  },
+  "ɵ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 8322
+    }
+   },
+   "exposure": 8322.0,
+   "initial_share": 0.054,
+   "langs": {
+    "et": 5202,
+    "nl": 2675,
+    "ru": 445
+   },
+   "n_langs": 3,
+   "n_langs_min": 3,
+   "tokens": 8322,
+   "top_lang": "et",
+   "top_share": 0.625,
+   "utts": 5239
+  },
+  "ɵː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 83
+    }
+   },
+   "exposure": 83.0,
+   "initial_share": 0.0,
+   "langs": {
+    "et": 83
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 83,
+   "top_lang": "et",
+   "top_share": 1.0,
+   "utts": 80
+  },
+  "ɹ": {
+   "classes": [
+    "approximant"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 13604
+    }
+   },
+   "exposure": 13604.0,
+   "initial_share": 0.095,
+   "langs": {
+    "am": 51,
+    "cs": 1,
+    "de": 13,
+    "en": 9366,
+    "fr": 125,
+    "hi": 15,
+    "it": 13,
+    "ko": 64,
+    "nl": 7,
+    "pl": 3,
+    "pt": 3884,
+    "ru": 61,
+    "sw": 1
+   },
+   "n_langs": 13,
+   "n_langs_min": 3,
+   "tokens": 13604,
+   "top_lang": "en",
+   "top_share": 0.688,
+   "utts": 3121
+  },
+  "ɾ": {
+   "classes": [
+    "trill_tap"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 13,
+     "status": "present",
+     "tokens": 163115
+    }
+   },
+   "exposure": 163115.0,
+   "initial_share": 0.042,
+   "langs": {
+    "de": 33305,
+    "en": 1302,
+    "es": 36082,
+    "ha": 11299,
+    "hi": 9596,
+    "it": 2334,
+    "ko": 5851,
+    "nl": 148,
+    "pt": 4154,
+    "rw": 32485,
+    "sn": 10566,
+    "tr": 9628,
+    "yo": 6365
+   },
+   "n_langs": 13,
+   "n_langs_min": 13,
+   "tokens": 163115,
+   "top_lang": "es",
+   "top_share": 0.221,
+   "utts": 38157
+  },
+  "ʁ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 49544
+    }
+   },
+   "exposure": 49544.0,
+   "initial_share": 0.119,
+   "langs": {
+    "fr": 48584,
+    "it": 2,
+    "pt": 958
+   },
+   "n_langs": 3,
+   "n_langs_min": 2,
+   "tokens": 49544,
+   "top_lang": "fr",
+   "top_share": 0.981,
+   "utts": 5395
+  },
+  "ʂ": {
+   "classes": [
+    "fricative",
+    "retroflex"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 354
+    }
+   },
+   "exposure": 354.0,
+   "initial_share": 0.0,
+   "langs": {
+    "hi": 354
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 354,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 312
+  },
+  "ʂʲ": {
+   "classes": [
+    "fricative",
+    "retroflex"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 2
+    }
+   },
+   "exposure": 2.0,
+   "initial_share": 0.0,
+   "langs": {
+    "pl": 2
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 2,
+   "top_lang": "pl",
+   "top_share": 1.0,
+   "utts": 2
+  },
+  "ʃ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 19,
+     "status": "present",
+     "tokens": 56239
+    }
+   },
+   "exposure": 56239.0,
+   "initial_share": 0.26,
+   "langs": {
+    "am": 846,
+    "cs": 3471,
+    "de": 10516,
+    "en": 1503,
+    "es": 7,
+    "et": 109,
+    "fr": 3668,
+    "hi": 1633,
+    "it": 1325,
+    "ko": 27,
+    "nl": 434,
+    "pl": 4933,
+    "pt": 6716,
+    "ru": 4942,
+    "rw": 138,
+    "sn": 1013,
+    "sw": 6444,
+    "tr": 5472,
+    "xh": 827,
+    "yo": 1252,
+    "zu": 963
+   },
+   "n_langs": 21,
+   "n_langs_min": 19,
+   "tokens": 56239,
+   "top_lang": "de",
+   "top_share": 0.187,
+   "utts": 31069
+  },
+  "ʃː": {
+   "classes": [
+    "fricative",
+    "length"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 16
+    }
+   },
+   "exposure": 16.0,
+   "initial_share": 0.0,
+   "langs": {
+    "it": 16
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 16,
+   "top_lang": "it",
+   "top_share": 1.0,
+   "utts": 16
+  },
+  "ʈ": {
+   "classes": [
+    "plosive",
+    "retroflex"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1758
+    }
+   },
+   "exposure": 1758.0,
+   "initial_share": 0.125,
+   "langs": {
+    "hi": 1758
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 1758,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 920
+  },
+  "ʈʰ": {
+   "classes": [
+    "aspiration",
+    "plosive",
+    "retroflex"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 141
+    }
+   },
+   "exposure": 141.0,
+   "initial_share": 0.333,
+   "langs": {
+    "hi": 141
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 141,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 121
+  },
+  "ʊ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 10,
+     "status": "present",
+     "tokens": 61220
+    }
+   },
+   "exposure": 61220.0,
+   "initial_share": 0.199,
+   "langs": {
+    "am": 60,
+    "cs": 2961,
+    "de": 20984,
+    "en": 3907,
+    "es": 496,
+    "et": 2747,
+    "fr": 36,
+    "hi": 2414,
+    "it": 10435,
+    "ko": 55,
+    "nl": 2036,
+    "pt": 8273,
+    "ru": 65,
+    "sw": 11,
+    "tr": 6740
+   },
+   "n_langs": 15,
+   "n_langs_min": 10,
+   "tokens": 61220,
+   "top_lang": "de",
+   "top_share": 0.343,
+   "utts": 23244
+  },
+  "ʊː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 195
+    }
+   },
+   "exposure": 195.0,
+   "initial_share": 0.005,
+   "langs": {
+    "tr": 195
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 195,
+   "top_lang": "tr",
+   "top_share": 1.0,
+   "utts": 191
+  },
+  "ʊ̃": {
+   "classes": [
+    "nasal_vowel",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1314
+    }
+   },
+   "exposure": 1314.0,
+   "initial_share": 0.0,
+   "langs": {
+    "pt": 1314
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 1314,
+   "top_lang": "pt",
+   "top_share": 1.0,
+   "utts": 658
+  },
+  "ʋ": {
+   "classes": [
+    "approximant"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 15216
+    }
+   },
+   "exposure": 15216.0,
+   "initial_share": 0.584,
+   "langs": {
+    "hi": 2992,
+    "nl": 8144,
+    "sn": 4080
+   },
+   "n_langs": 3,
+   "n_langs_min": 3,
+   "tokens": 15216,
+   "top_lang": "nl",
+   "top_share": 0.535,
+   "utts": 5981
+  },
+  "ʌ": {
+   "classes": [
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 5,
+     "status": "present",
+     "tokens": 76163
+    }
+   },
+   "exposure": 76163.0,
+   "initial_share": 0.106,
+   "langs": {
+    "am": 18,
+    "de": 3,
+    "en": 3912,
+    "fr": 19,
+    "hi": 8124,
+    "it": 3,
+    "ko": 10145,
+    "nl": 1808,
+    "ru": 52131
+   },
+   "n_langs": 9,
+   "n_langs_min": 5,
+   "tokens": 76163,
+   "top_lang": "ru",
+   "top_share": 0.684,
+   "utts": 14062
+  },
+  "ʎ": {
+   "classes": [
+    "lateral"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 4,
+     "status": "present",
+     "tokens": 9758
+    }
+   },
+   "exposure": 9758.0,
+   "initial_share": 0.2,
+   "langs": {
+    "es": 3180,
+    "et": 2963,
+    "it": 3056,
+    "pt": 559
+   },
+   "n_langs": 4,
+   "n_langs_min": 4,
+   "tokens": 9758,
+   "top_lang": "es",
+   "top_share": 0.326,
+   "utts": 6560
+  },
+  "ʐ": {
+   "classes": [
+    "fricative",
+    "retroflex"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 6
+    }
+   },
+   "exposure": 6.0,
+   "initial_share": 1.0,
+   "langs": {
+    "ru": 6
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 6,
+   "top_lang": "ru",
+   "top_share": 1.0,
+   "utts": 6
+  },
+  "ʑ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 6807
+    }
+   },
+   "exposure": 6807.0,
+   "initial_share": 0.06,
+   "langs": {
+    "cs": 23,
+    "ko": 3153,
+    "pl": 2411,
+    "ru": 1220
+   },
+   "n_langs": 4,
+   "n_langs_min": 3,
+   "tokens": 6807,
+   "top_lang": "ko",
+   "top_share": 0.463,
+   "utts": 4021
+  },
+  "ʒ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 10,
+     "status": "present",
+     "tokens": 24809
+    }
+   },
+   "exposure": 24809.0,
+   "initial_share": 0.32,
+   "langs": {
+    "am": 111,
+    "cs": 2928,
+    "de": 5,
+    "en": 125,
+    "et": 35,
+    "fr": 8144,
+    "nl": 62,
+    "pl": 3793,
+    "pt": 1039,
+    "ru": 5604,
+    "rw": 2556,
+    "sn": 166,
+    "tr": 241
+   },
+   "n_langs": 13,
+   "n_langs_min": 10,
+   "tokens": 24809,
+   "top_lang": "fr",
+   "top_share": 0.328,
+   "utts": 15107
+  },
+  "ʔ": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 7346
+    }
+   },
+   "exposure": 7346.0,
+   "initial_share": 0.698,
+   "langs": {
+    "am": 6688,
+    "en": 33,
+    "ha": 593,
+    "xh": 32
+   },
+   "n_langs": 4,
+   "n_langs_min": 2,
+   "tokens": 7346,
+   "top_lang": "am",
+   "top_share": 0.91,
+   "utts": 2468
+  },
+  "ʔʲ": {
+   "classes": [
+    "plosive"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 122
+    }
+   },
+   "exposure": 122.0,
+   "initial_share": 0.934,
+   "langs": {
+    "ha": 122
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 122,
+   "top_lang": "ha",
+   "top_share": 1.0,
+   "utts": 110
+  },
+  "ʝ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1703
+    }
+   },
+   "exposure": 1703.0,
+   "initial_share": 0.58,
+   "langs": {
+    "es": 1703
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 1703,
+   "top_lang": "es",
+   "top_share": 1.0,
+   "utts": 1325
+  },
+  "ʻ": {
+   "classes": [
+    "other"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 1
+    }
+   },
+   "exposure": 1.0,
+   "initial_share": 1.0,
+   "langs": {
+    "rw": 1
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 1,
+   "top_lang": "rw",
+   "top_share": 1.0,
+   "utts": 1
+  },
+  "β": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 38951
+    }
+   },
+   "exposure": 38951.0,
+   "initial_share": 0.201,
+   "langs": {
+    "am": 3642,
+    "es": 10723,
+    "rw": 24586
+   },
+   "n_langs": 3,
+   "n_langs_min": 3,
+   "tokens": 38951,
+   "top_lang": "rw",
+   "top_share": 0.631,
+   "utts": 15682
+  },
+  "θ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 3,
+     "status": "present",
+     "tokens": 11238
+    }
+   },
+   "exposure": 11238.0,
+   "initial_share": 0.127,
+   "langs": {
+    "am": 2,
+    "en": 617,
+    "es": 9698,
+    "fr": 88,
+    "pt": 16,
+    "sw": 817
+   },
+   "n_langs": 6,
+   "n_langs_min": 3,
+   "tokens": 11238,
+   "top_lang": "es",
+   "top_share": 0.863,
+   "utts": 4999
+  },
+  "χ": {
+   "classes": [
+    "fricative"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 21
+    }
+   },
+   "exposure": 21.0,
+   "initial_share": 0.0,
+   "langs": {
+    "hi": 21
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 21,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 17
+  },
+  "ᵑǀ": {
+   "classes": [
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 677
+    }
+   },
+   "exposure": 677.0,
+   "initial_share": 0.015,
+   "langs": {
+    "xh": 484,
+    "zu": 193
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 677,
+   "top_lang": "xh",
+   "top_share": 0.715,
+   "utts": 517
+  },
+  "ᵑǀʱ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 222
+    }
+   },
+   "exposure": 222.0,
+   "initial_share": 0.063,
+   "langs": {
+    "xh": 166,
+    "zu": 56
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 222,
+   "top_lang": "xh",
+   "top_share": 0.748,
+   "utts": 206
+  },
+  "ᵑǁ": {
+   "classes": [
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 248
+    }
+   },
+   "exposure": 248.0,
+   "initial_share": 0.032,
+   "langs": {
+    "xh": 248
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 248,
+   "top_lang": "xh",
+   "top_share": 1.0,
+   "utts": 235
+  },
+  "ᵑǁʱ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 151
+    }
+   },
+   "exposure": 151.0,
+   "initial_share": 0.013,
+   "langs": {
+    "xh": 151
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 151,
+   "top_lang": "xh",
+   "top_share": 1.0,
+   "utts": 124
+  },
+  "ᵑǂ": {
+   "classes": [
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 93
+    }
+   },
+   "exposure": 93.0,
+   "initial_share": 0.0,
+   "langs": {
+    "zu": 93
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 93,
+   "top_lang": "zu",
+   "top_share": 1.0,
+   "utts": 86
+  },
+  "ᵑǂʱ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 85
+    }
+   },
+   "exposure": 85.0,
+   "initial_share": 0.0,
+   "langs": {
+    "zu": 85
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 85,
+   "top_lang": "zu",
+   "top_share": 1.0,
+   "utts": 73
+  },
+  "ᵑǃ": {
+   "classes": [
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 2,
+     "status": "present",
+     "tokens": 430
+    }
+   },
+   "exposure": 430.0,
+   "initial_share": 0.026,
+   "langs": {
+    "xh": 318,
+    "zu": 112
+   },
+   "n_langs": 2,
+   "n_langs_min": 2,
+   "tokens": 430,
+   "top_lang": "xh",
+   "top_share": 0.74,
+   "utts": 366
+  },
+  "ᵑǃʱ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 222
+    }
+   },
+   "exposure": 222.0,
+   "initial_share": 0.072,
+   "langs": {
+    "xh": 160,
+    "zu": 62
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 222,
+   "top_lang": "xh",
+   "top_share": 0.721,
+   "utts": 193
+  },
+  "ᵻ": {
+   "classes": [
+    "other"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 2134
+    }
+   },
+   "exposure": 2134.0,
+   "initial_share": 0.036,
+   "langs": {
+    "en": 2134
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 2134,
+   "top_lang": "en",
+   "top_share": 1.0,
+   "utts": 1186
+  },
+  "ᶢǀʱ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 201
+    }
+   },
+   "exposure": 201.0,
+   "initial_share": 0.03,
+   "langs": {
+    "xh": 86,
+    "zu": 115
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 201,
+   "top_lang": "zu",
+   "top_share": 0.572,
+   "utts": 194
+  },
+  "ᶢǁʱ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 33
+    }
+   },
+   "exposure": 33.0,
+   "initial_share": 0.0,
+   "langs": {
+    "xh": 33
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 33,
+   "top_lang": "xh",
+   "top_share": 1.0,
+   "utts": 30
+  },
+  "ᶢǂʱ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 0,
+     "status": "present",
+     "tokens": 19
+    }
+   },
+   "exposure": 19.0,
+   "initial_share": 0.0,
+   "langs": {
+    "zu": 19
+   },
+   "n_langs": 1,
+   "n_langs_min": 0,
+   "tokens": 19,
+   "top_lang": "zu",
+   "top_share": 1.0,
+   "utts": 18
+  },
+  "ᶢǃʱ": {
+   "classes": [
+    "aspiration",
+    "click"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 218
+    }
+   },
+   "exposure": 218.0,
+   "initial_share": 0.023,
+   "langs": {
+    "xh": 198,
+    "zu": 20
+   },
+   "n_langs": 2,
+   "n_langs_min": 1,
+   "tokens": 218,
+   "top_lang": "xh",
+   "top_share": 0.908,
+   "utts": 205
+  },
+  "ẽː": {
+   "classes": [
+    "length",
+    "vowel"
+   ],
+   "coverage": {
+    "acoustic": {
+     "by_lang": {},
+     "status": "not_verified"
+    },
+    "generative": {
+     "by_lang": {},
+     "status": "not_measured"
+    },
+    "label": {
+     "n_langs_min": 1,
+     "status": "present",
+     "tokens": 1837
+    }
+   },
+   "exposure": 1837.0,
+   "initial_share": 0.004,
+   "langs": {
+    "hi": 1837
+   },
+   "n_langs": 1,
+   "n_langs_min": 1,
+   "tokens": 1837,
+   "top_lang": "hi",
+   "top_share": 1.0,
+   "utts": 1126
+  }
+ },
+ "schema": "stit.atlas/0",
+ "single_language": [
+  "aːʰ",
+  "bʰ",
+  "bː",
+  "cː",
+  "dʰ",
+  "dʰː",
+  "dʲ",
+  "d̪",
+  "d͡zʷ",
+  "d͡zː",
+  "d͡ʒʲ",
+  "d͡ʒː",
+  "eːʰ",
+  "hʲ",
+  "iʼ",
+  "iːʰ",
+  "k͡p",
+  "lʲ",
+  "l̩",
+  "mʱ",
+  "mː",
+  "m̩",
+  "nʱ",
+  "nʲ",
+  "n̩",
+  "oːʰ",
+  "pʼ",
+  "p͡f",
+  "q",
+  "rʲ",
+  "r̝",
+  "r̝̊",
+  "r̩",
+  "sʲ",
+  "sʷ",
+  "tʰː",
+  "tʲ",
+  "tʼ",
+  "t̪",
+  "t͡sʷ",
+  "t͡sʼ",
+  "t͡sː",
+  "t͡ʃʲ",
+  "t͡ʃː",
+  "zʷ",
+  "¨",
+  "ä",
+  "æː",
+  "ç",
+  "ŋ̩",
+  "œː",
+  "œ̃",
+  "ǁ",
+  "ǁʰ",
+  "ǂ",
+  "ǂʰ",
+  "ɐ̃",
+  "ɑ̃",
+  "ɖ",
+  "ɖʰ",
+  "əʰ",
+  "ɚ",
+  "ɜ",
+  "ɜː",
+  "ɟʰ",
+  "ɡʰ",
+  "ɡː",
+  "ɡ͡b",
+  "ɦ",
+  "ɪː",
+  "ɫʲ",
+  "ɲʲ",
+  "ɳ",
+  "ɵː",
+  "ʁ",
+  "ʂ",
+  "ʂʲ",
+  "ʃː",
+  "ʈ",
+  "ʈʰ",
+  "ʊː",
+  "ʊ̃",
+  "ʐ",
+  "ʔʲ",
+  "ʝ",
+  "ʻ",
+  "χ",
+  "ᵑǁ",
+  "ᵑǁʱ",
+  "ᵑǂ",
+  "ᵑǂʱ",
+  "ᵻ",
+  "ᶢǁʱ",
+  "ᶢǂʱ",
+  "ẽː"
+ ],
+ "thin_support": [
+  "aːʰ",
+  "bʰ",
+  "bː",
+  "cʰ",
+  "cː",
+  "dʰ",
+  "dʰː",
+  "d̪",
+  "d͡zʷ",
+  "d͡zː",
+  "d͡ʒʲ",
+  "d͡ʒː",
+  "eːʰ",
+  "hʲ",
+  "iʼ",
+  "iːʰ",
+  "k͡p",
+  "lʲ",
+  "l̩",
+  "mʱ",
+  "mː",
+  "m̩",
+  "nʱ",
+  "nʲ",
+  "n̩",
+  "oːʰ",
+  "pʼ",
+  "p͡f",
+  "q",
+  "rʲ",
+  "r̝",
+  "r̝̊",
+  "r̩",
+  "sʲ",
+  "sʷ",
+  "tʰː",
+  "tʼ",
+  "t̪",
+  "t͡sʷ",
+  "t͡sʼ",
+  "t͡sː",
+  "t͡ʃʲ",
+  "t͡ʃː",
+  "zʷ",
+  "¨",
+  "ä",
+  "æː",
+  "õ",
+  "ŋ̩",
+  "œː",
+  "œ̃",
+  "ǁ",
+  "ǁʰ",
+  "ǂ",
+  "ǂʰ",
+  "ɐ̃",
+  "ɑ̃",
+  "ɒ",
+  "ɖ",
+  "ɖʰ",
+  "əʰ",
+  "ɚ",
+  "ɜ",
+  "ɜː",
+  "ɟʰ",
+  "ɡʰ",
+  "ɡː",
+  "ɡ͡b",
+  "ɦ",
+  "ɪː",
+  "ɫʲ",
+  "ɲʲ",
+  "ɳ",
+  "ɵː",
+  "ʂ",
+  "ʂʲ",
+  "ʃː",
+  "ʈ",
+  "ʈʰ",
+  "ʊː",
+  "ʊ̃",
+  "ʐ",
+  "ʔʲ",
+  "ʝ",
+  "ʻ",
+  "χ",
+  "ᵑǀʱ",
+  "ᵑǁ",
+  "ᵑǁʱ",
+  "ᵑǂ",
+  "ᵑǂʱ",
+  "ᵑǃʱ",
+  "ᵻ",
+  "ᶢǀʱ",
+  "ᶢǁʱ",
+  "ᶢǂʱ",
+  "ᶢǃʱ",
+  "ẽː"
+ ],
+ "tool": "stit",
+ "verdict": "INFO",
+ "version": "0.1.0"
+}

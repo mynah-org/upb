@@ -1,0 +1,270 @@
+{
+ "schema": "vi-listen/1",
+ "selection": "seeded random 20261204, 3 per contrast, fixed before listening",
+ "clips": [
+  {
+   "n": 1,
+   "contrast": "q|k",
+   "language": "fr",
+   "word": "ɛɡzeqytˈe",
+   "ipa": "ʃˈɑ̃bʁ puʁ ɛɡzeqytˈe sə kɛl avˈɛ ʁezolˈy mɛ",
+   "cell": "candidate, host voice",
+   "file": "wav/01_q-k_cand_hostvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.967669016910926
+  },
+  {
+   "n": 1,
+   "contrast": "q|k",
+   "language": "fr",
+   "word": "ɛɡzeqytˈe",
+   "ipa": "ʃˈɑ̃bʁ puʁ ɛɡzeqytˈe sə kɛl avˈɛ ʁezolˈy mɛ",
+   "cell": "candidate, Kabyle voice",
+   "file": "wav/01_q-k_cand_kabvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.8701100643724107
+  },
+  {
+   "n": 1,
+   "contrast": "q|k",
+   "language": "fr",
+   "word": "ɛɡzeqytˈe",
+   "ipa": "ʃˈɑ̃bʁ puʁ ɛɡzeqytˈe sə kɛl avˈɛ ʁezolˈy mɛ",
+   "cell": "floor, host voice",
+   "file": "wav/01_q-k_floor_hostvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.989461082738802
+  },
+  {
+   "n": 1,
+   "contrast": "q|k",
+   "language": "fr",
+   "word": "ɛɡzeqytˈe",
+   "ipa": "ʃˈɑ̃bʁ puʁ ɛɡzeqytˈe sə kɛl avˈɛ ʁezolˈy mɛ",
+   "cell": "floor, Kabyle voice",
+   "file": "wav/01_q-k_floor_kabvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.8692765518425494
+  },
+  {
+   "n": 2,
+   "contrast": "q|k",
+   "language": "es",
+   "word": "sˈuɾqos",
+   "ipa": "ˈɛntɾe los sˈuɾqos al moɾˈiɾ la tˈaɾðe dwˈeɾme",
+   "cell": "candidate, host voice",
+   "file": "wav/02_q-k_cand_hostvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.978869480374531
+  },
+  {
+   "n": 2,
+   "contrast": "q|k",
+   "language": "es",
+   "word": "sˈuɾqos",
+   "ipa": "ˈɛntɾe los sˈuɾqos al moɾˈiɾ la tˈaɾðe dwˈeɾme",
+   "cell": "candidate, Kabyle voice",
+   "file": "wav/02_q-k_cand_kabvoice.wav",
+   "probe_judged_marked": true,
+   "voice_cos": 0.8420672458283419
+  },
+  {
+   "n": 2,
+   "contrast": "q|k",
+   "language": "es",
+   "word": "sˈuɾqos",
+   "ipa": "ˈɛntɾe los sˈuɾqos al moɾˈiɾ la tˈaɾðe dwˈeɾme",
+   "cell": "floor, host voice",
+   "file": "wav/02_q-k_floor_hostvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.9771991744160433
+  },
+  {
+   "n": 2,
+   "contrast": "q|k",
+   "language": "es",
+   "word": "sˈuɾqos",
+   "ipa": "ˈɛntɾe los sˈuɾqos al moɾˈiɾ la tˈaɾðe dwˈeɾme",
+   "cell": "floor, Kabyle voice",
+   "file": "wav/02_q-k_floor_kabvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.9371679083924693
+  },
+  {
+   "n": 3,
+   "contrast": "q|k",
+   "language": "cs",
+   "word": "pˈoqrat͡ʃˌujiː",
+   "ipa": "ktˈereː pˈoqrat͡ʃˌujiː v t͡ʃˈase vˈolɲe prˈobiːhˌajiːt͡sˌiːho t͡sˈiklu ɪ",
+   "cell": "candidate, host voice",
+   "file": "wav/03_q-k_cand_hostvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.9841989792344
+  },
+  {
+   "n": 3,
+   "contrast": "q|k",
+   "language": "cs",
+   "word": "pˈoqrat͡ʃˌujiː",
+   "ipa": "ktˈereː pˈoqrat͡ʃˌujiː v t͡ʃˈase vˈolɲe prˈobiːhˌajiːt͡sˌiːho t͡sˈiklu ɪ",
+   "cell": "candidate, Kabyle voice",
+   "file": "wav/03_q-k_cand_kabvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.9369179987967855
+  },
+  {
+   "n": 3,
+   "contrast": "q|k",
+   "language": "cs",
+   "word": "pˈoqrat͡ʃˌujiː",
+   "ipa": "ktˈereː pˈoqrat͡ʃˌujiː v t͡ʃˈase vˈolɲe prˈobiːhˌajiːt͡sˌiːho t͡sˈiklu ɪ",
+   "cell": "floor, host voice",
+   "file": "wav/03_q-k_floor_hostvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.9758850669153826
+  },
+  {
+   "n": 3,
+   "contrast": "q|k",
+   "language": "cs",
+   "word": "pˈoqrat͡ʃˌujiː",
+   "ipa": "ktˈereː pˈoqrat͡ʃˌujiː v t͡ʃˈase vˈolɲe prˈobiːhˌajiːt͡sˌiːho t͡sˈiklu ɪ",
+   "cell": "floor, Kabyle voice",
+   "file": "wav/03_q-k_floor_kabvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.9242992315578563
+  },
+  {
+   "n": 4,
+   "contrast": "zˤ|z",
+   "language": "it",
+   "word": "zdeɲozˤamˈente",
+   "ipa": "konfˈessa avˌeva rispˈosto il konvˈɛrso alt͡sˈando zdeɲozˤamˈente le",
+   "cell": "candidate, host voice",
+   "file": "wav/04_zˤ-z_cand_hostvoice.wav",
+   "probe_judged_marked": true,
+   "voice_cos": 0.9903269857727809
+  },
+  {
+   "n": 4,
+   "contrast": "zˤ|z",
+   "language": "it",
+   "word": "zdeɲozˤamˈente",
+   "ipa": "konfˈessa avˌeva rispˈosto il konvˈɛrso alt͡sˈando zdeɲozˤamˈente le",
+   "cell": "candidate, Kabyle voice",
+   "file": "wav/04_zˤ-z_cand_kabvoice.wav",
+   "probe_judged_marked": true,
+   "voice_cos": 0.9196348486512005
+  },
+  {
+   "n": 4,
+   "contrast": "zˤ|z",
+   "language": "it",
+   "word": "zdeɲozˤamˈente",
+   "ipa": "konfˈessa avˌeva rispˈosto il konvˈɛrso alt͡sˈando zdeɲozˤamˈente le",
+   "cell": "floor, host voice",
+   "file": "wav/04_zˤ-z_floor_hostvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.989888782034387
+  },
+  {
+   "n": 4,
+   "contrast": "zˤ|z",
+   "language": "it",
+   "word": "zdeɲozˤamˈente",
+   "ipa": "konfˈessa avˌeva rispˈosto il konvˈɛrso alt͡sˈando zdeɲozˤamˈente le",
+   "cell": "floor, Kabyle voice",
+   "file": "wav/04_zˤ-z_floor_kabvoice.wav",
+   "probe_judged_marked": true,
+   "voice_cos": 0.9335134207865339
+  },
+  {
+   "n": 5,
+   "contrast": "zˤ|z",
+   "language": "de",
+   "word": "zˈaʊzˤən",
+   "ipa": "dˈʊmpfəs zˈaʊzˤən vˌɪɾt ɪn dɛɾ hˈøː dˈʊɾks tˈaʊvɛɾk",
+   "cell": "candidate, host voice",
+   "file": "wav/05_zˤ-z_cand_hostvoice.wav",
+   "probe_judged_marked": true,
+   "voice_cos": 0.9614100136699875
+  },
+  {
+   "n": 5,
+   "contrast": "zˤ|z",
+   "language": "de",
+   "word": "zˈaʊzˤən",
+   "ipa": "dˈʊmpfəs zˈaʊzˤən vˌɪɾt ɪn dɛɾ hˈøː dˈʊɾks tˈaʊvɛɾk",
+   "cell": "candidate, Kabyle voice",
+   "file": "wav/05_zˤ-z_cand_kabvoice.wav",
+   "probe_judged_marked": true,
+   "voice_cos": 0.8838916166190119
+  },
+  {
+   "n": 5,
+   "contrast": "zˤ|z",
+   "language": "de",
+   "word": "zˈaʊzˤən",
+   "ipa": "dˈʊmpfəs zˈaʊzˤən vˌɪɾt ɪn dɛɾ hˈøː dˈʊɾks tˈaʊvɛɾk",
+   "cell": "floor, host voice",
+   "file": "wav/05_zˤ-z_floor_hostvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.9814026543469205
+  },
+  {
+   "n": 5,
+   "contrast": "zˤ|z",
+   "language": "de",
+   "word": "zˈaʊzˤən",
+   "ipa": "dˈʊmpfəs zˈaʊzˤən vˌɪɾt ɪn dɛɾ hˈøː dˈʊɾks tˈaʊvɛɾk",
+   "cell": "floor, Kabyle voice",
+   "file": "wav/05_zˤ-z_floor_kabvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.9224282620149155
+  },
+  {
+   "n": 6,
+   "contrast": "zˤ|z",
+   "language": "de",
+   "word": "ɡəzˤˈɪçt",
+   "ipa": "man bəkˌɑːm dɑː mˈɑlərˌɪʃə ruːˈiːnən t͡suː ɡəzˤˈɪçt vˈɛlçə",
+   "cell": "candidate, host voice",
+   "file": "wav/06_zˤ-z_cand_hostvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.975752742939295
+  },
+  {
+   "n": 6,
+   "contrast": "zˤ|z",
+   "language": "de",
+   "word": "ɡəzˤˈɪçt",
+   "ipa": "man bəkˌɑːm dɑː mˈɑlərˌɪʃə ruːˈiːnən t͡suː ɡəzˤˈɪçt vˈɛlçə",
+   "cell": "candidate, Kabyle voice",
+   "file": "wav/06_zˤ-z_cand_kabvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.9442466422384036
+  },
+  {
+   "n": 6,
+   "contrast": "zˤ|z",
+   "language": "de",
+   "word": "ɡəzˤˈɪçt",
+   "ipa": "man bəkˌɑːm dɑː mˈɑlərˌɪʃə ruːˈiːnən t͡suː ɡəzˤˈɪçt vˈɛlçə",
+   "cell": "floor, host voice",
+   "file": "wav/06_zˤ-z_floor_hostvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.9781994420619553
+  },
+  {
+   "n": 6,
+   "contrast": "zˤ|z",
+   "language": "de",
+   "word": "ɡəzˤˈɪçt",
+   "ipa": "man bəkˌɑːm dɑː mˈɑlərˌɪʃə ruːˈiːnən t͡suː ɡəzˤˈɪçt vˈɛlçə",
+   "cell": "floor, Kabyle voice",
+   "file": "wav/06_zˤ-z_floor_kabvoice.wav",
+   "probe_judged_marked": false,
+   "voice_cos": 0.943923804358844
+  }
+ ]
+}

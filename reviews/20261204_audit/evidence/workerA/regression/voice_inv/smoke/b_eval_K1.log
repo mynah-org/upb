@@ -1,0 +1,5 @@
+label K1 delta /home/gabriele/fable-upb-staging/checkpoints/kab1b_deltas/lora/delta_004000.safetensors
+access 3 48
+preserve 6 123
+DONE K1 123
+JOB_DONE

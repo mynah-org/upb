@@ -1,0 +1,39 @@
+--- a/README.md (branch v3)
++++ b/README.md (branch v3)
+@@ -47,8 +47,16 @@
+ ## Input
+ 
+ IPA words separated by spaces, with the stress marks `ˈ ˌ`, affricates with tie bars. The G2P is part of the
+-model: espeak-ng 1.51 with stress for most languages, our rule tables for zu, yo, ha, lg, rw, xh, sn
+-(`manifest.json`, field `g2p`). Numbers must be written as words first.
++model: espeak-ng 1.51 with stress for most languages (sw and am included), and for zu, yo, ha, lg, rw, xh, sn the
++rule tables of this revision (`manifest.json`, field `g2p`). Numbers must be written as words first.
++
++Label provenance of this revision: the training IPA of zu, yo, ha, lg and rw was produced by africa-g2p 0.3.5 in the
++first African stages; our MIT rule tables reproduce it word for word (agreement 0.998 or more) and are what serving
++uses, together with the word tables in `lexicon/`. xh and sn were labelled directly with our rule tables
++(`g2p/xh.csv`, `g2p/sn.csv`, as shipped here). The rule tables in mynah-s2s were later corrected after an
++independent review (2026-12: e.g. Nguni implosive b, velar ng, the Zulu lateral click, Yoruba onset n and tone-bearing
++nasal vowels, Hausa ts and 'y, Swahili syllabic m, Amharic ejective ts). Those corrected tables are for the next
++model: **do not use them with this revision**; use the tables and word tables of this revision.
+ 
+ ## Use
+ 
+@@ -67,6 +75,10 @@
+ 
+ - Quality differs by language; the large European languages are the strongest.
+ - Xhosa and Shona rule tables are experimental; phonetic correctness beyond ASR is not confirmed.
++- Known label errors inherited by this revision (fixed in the next labels, not in these weights): Zulu `x` clicks
++  labelled with the palatal ǂ instead of the lateral ǁ; Nguni plain b labelled b (not ɓ); ng labelled nɡ in zu, xh, sn,
++  rw; Yoruba prevocalic n labelled ŋ or merged into a nasal vowel; Hausa ts labelled without ejection; Amharic ጸ / ፀ
++  labelled without ejection; Hausa and Kinyarwanda sh labelled as s + h; Luganda nny as nɲ.
+ - The voice reference matters: a quiet or silent reference gives quiet or unstable output. Use clean speech in
+   the first 5 seconds.
+ - No punctuation in the input, so no question intonation. Stress follows the G2P.
+@@ -79,5 +91,6 @@
+ Kyutai). `tokenizer.json`: from the [AfriSpeech/africa-tts](https://github.com/AfriSpeech/africa-tts) training
+ recipe (MIT, Copyright (c) 2026 AfriSpeech / Ghana NLP). `lexicon/`, `rules/`: CC-BY-SA-4.0 (word lists include
+ [wordfreq](https://github.com/rspeer/wordfreq) data; pronunciations from espeak-ng 1.51 or our rule tables).
++`g2p/xh.csv`, `g2p/sn.csv`: MIT (mynah-s2s rule tables at the commit used to label this revision).
+ espeak-ng and phonemizer (GPL-3.0) are not included. No voice is distributed; bring your own reference audio, with
+ the speaker's consent.

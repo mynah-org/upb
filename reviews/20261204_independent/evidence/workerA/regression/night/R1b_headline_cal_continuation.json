@@ -1,0 +1,610 @@
+{
+ "name": "R1b_headline_cal_continuation",
+ "metric": "per",
+ "pairs": [
+  "upb23_s1-teacher",
+  "upb23_s2-teacher"
+ ],
+ "runs": [
+  "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R1b-headline-cal-continuation-20261203T223900Z"
+ ],
+ "notes": {
+  "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R1b-headline-cal-continuation-20261203T223900Z/records.json": {
+   "stit_observe_audio": "rc=0",
+   "spk_sim": "NOT MEASURED: RuntimeError: Calculated padded input size per channel: (3). Kernel size: (7). Kernel size can't be greater than actual input size"
+  }
+ },
+ "languages": {
+  "calibrated": [
+   "cs",
+   "en"
+  ],
+  "exploratory": []
+ },
+ "items_by_kind": {
+  "cs|continuation": 22,
+  "en|continuation": 30
+ },
+ "primary": {
+  "upb23_s1-teacher": {
+   "calibrated": {
+    "items": 52,
+    "level": {
+     "overlap": {
+      "upb23_s1": 0.20717205499814195,
+      "teacher": 0.1932367149758454
+     },
+     "clean": {
+      "upb23_s1": 0.17818654775176515,
+      "teacher": 0.18970642883686362
+     }
+    },
+    "gap_overlap": 0.013935340022296544,
+    "gap_overlap_ci95": [
+     -0.008244959909638784,
+     0.03867419028403699
+    ],
+    "gap_clean": -0.011519881085098466,
+    "gap_clean_ci95": [
+     -0.023857505398649906,
+     0.0
+    ],
+    "did": -0.02545522110739501,
+    "did_ci95": [
+     -0.05018416865263894,
+     -0.003768786830296831
+    ]
+   },
+   "exploratory": null
+  },
+  "upb23_s2-teacher": {
+   "calibrated": {
+    "items": 52,
+    "level": {
+     "overlap": {
+      "upb23_s2": 0.19082125603864733,
+      "teacher": 0.1932367149758454
+     },
+     "clean": {
+      "upb23_s2": 0.1867335562987737,
+      "teacher": 0.18970642883686362
+     }
+    },
+    "gap_overlap": -0.0024154589371980784,
+    "gap_overlap_ci95": [
+     -0.014000432770604988,
+     0.010606274758663119
+    ],
+    "gap_clean": -0.0029728725380899212,
+    "gap_clean_ci95": [
+     -0.01288446078181727,
+     0.00784550976999063
+    ],
+    "did": -0.0005574136008918429,
+    "did_ci95": [
+     -0.014681536786518271,
+     0.01227913053205768
+    ]
+   },
+   "exploratory": null
+  }
+ },
+ "per_language": {
+  "upb23_s1-teacher": {
+   "cs": {
+    "items": 22,
+    "level": {
+     "overlap": {
+      "upb23_s1": 0.24906890130353818,
+      "teacher": 0.22858472998137802
+     },
+     "clean": {
+      "upb23_s1": 0.20297951582867785,
+      "teacher": 0.22346368715083798
+     }
+    },
+    "gap_overlap": 0.020484171322160155,
+    "gap_overlap_ci95": [
+     -0.021356997900290477,
+     0.0716981744545188
+    ],
+    "gap_clean": -0.020484171322160127,
+    "gap_clean_ci95": [
+     -0.03929319436314306,
+     0.0017822729260369879
+    ],
+    "did": -0.04096834264432028,
+    "did_ci95": [
+     -0.09297950770341838,
+     0.0017035414493845429
+    ]
+   },
+   "en": {
+    "items": 30,
+    "level": {
+     "overlap": {
+      "upb23_s1": 0.17934446505875076,
+      "teacher": 0.16975881261595546
+     },
+     "clean": {
+      "upb23_s1": 0.16171923314780456,
+      "teacher": 0.16728509585652443
+     }
+    },
+    "gap_overlap": 0.0095856524427953,
+    "gap_overlap_ci95": [
+     -0.014013194041222594,
+     0.03545836733099085
+    ],
+    "gap_clean": -0.005565862708719865,
+    "gap_clean_ci95": [
+     -0.018877838369390314,
+     0.0075272970365502815
+    ],
+    "did": -0.015151515151515166,
+    "did_ci95": [
+     -0.03958965160968528,
+     0.006705968243458944
+    ]
+   }
+  },
+  "upb23_s2-teacher": {
+   "cs": {
+    "items": 22,
+    "level": {
+     "overlap": {
+      "upb23_s2": 0.22299813780260708,
+      "teacher": 0.22858472998137802
+     },
+     "clean": {
+      "upb23_s2": 0.2085661080074488,
+      "teacher": 0.22346368715083798
+     }
+    },
+    "gap_overlap": -0.005586592178770944,
+    "gap_overlap_ci95": [
+     -0.03153081771245003,
+     0.021758232468950974
+    ],
+    "gap_clean": -0.014897579143389184,
+    "gap_clean_ci95": [
+     -0.030583998593466586,
+     0.0006862527716186087
+    ],
+    "did": -0.00931098696461824,
+    "did_ci95": [
+     -0.039044940416485464,
+     0.01510986374976012
+    ]
+   },
+   "en": {
+    "items": 30,
+    "level": {
+     "overlap": {
+      "upb23_s2": 0.1694495980210266,
+      "teacher": 0.16975881261595546
+     },
+     "clean": {
+      "upb23_s2": 0.17223252937538652,
+      "teacher": 0.16728509585652443
+     }
+    },
+    "gap_overlap": -0.0003092145949288583,
+    "gap_overlap_ci95": [
+     -0.011503177390237587,
+     0.013304302871232002
+    ],
+    "gap_clean": 0.004947433518862093,
+    "gap_clean_ci95": [
+     -0.009061798594961628,
+     0.01758239813972298
+    ],
+    "did": 0.0052566481137909515,
+    "did_ci95": [
+     -0.00809893538253087,
+     0.018023028167290695
+    ]
+   }
+  }
+ },
+ "secondary": {
+  "upb23_s1-teacher": {
+   "first_phone_err": {
+    "calibrated": {
+     "items": 52,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.2692307692307692,
+       "teacher": 0.3076923076923077
+      },
+      "clean": {
+       "upb23_s1": 0.20192307692307693,
+       "teacher": 0.25961538461538464
+      }
+     },
+     "gap_overlap": -0.03846153846153849,
+     "gap_overlap_ci95": [
+      -0.13461538461538464,
+      0.06730769230769229
+     ],
+     "gap_clean": -0.05769230769230771,
+     "gap_clean_ci95": [
+      -0.16346153846153846,
+      0.04807692307692307
+     ],
+     "did": -0.019230769230769218,
+     "did_ci95": [
+      -0.15384615384615385,
+      0.11538461538461542
+     ]
+    },
+    "exploratory": null
+   },
+   "empty": {
+    "calibrated": {
+     "items": 52,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.028846153846153848,
+       "teacher": 0.0
+      },
+      "clean": {
+       "upb23_s1": 0.0,
+       "teacher": 0.0
+      }
+     },
+     "gap_overlap": 0.028846153846153848,
+     "gap_overlap_ci95": [
+      0.0,
+      0.0673076923076923
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": -0.028846153846153848,
+     "did_ci95": [
+      -0.0673076923076923,
+      0.0
+     ]
+    },
+    "exploratory": null
+   },
+   "cap": {
+    "calibrated": {
+     "items": 52,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.0,
+       "teacher": 0.009615384615384616
+      },
+      "clean": {
+       "upb23_s1": 0.0,
+       "teacher": 0.019230769230769232
+      }
+     },
+     "gap_overlap": -0.009615384615384616,
+     "gap_overlap_ci95": [
+      -0.028846153846153848,
+      0.0
+     ],
+     "gap_clean": -0.019230769230769232,
+     "gap_clean_ci95": [
+      -0.057692307692307696,
+      0.0
+     ],
+     "did": -0.009615384615384616,
+     "did_ci95": [
+      -0.057692307692307696,
+      0.028846153846153848
+     ]
+    },
+    "exploratory": null
+   },
+   "trail_s": {
+    "calibrated": {
+     "items": 52,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.2130769230769231,
+       "teacher": 0.7328846153846152
+      },
+      "clean": {
+       "upb23_s1": 0.35269230769230775,
+       "teacher": 1.1986538461538463
+      }
+     },
+     "gap_overlap": -0.5198076923076922,
+     "gap_overlap_ci95": [
+      -1.172038461538461,
+      -0.12571153846153849
+     ],
+     "gap_clean": -0.8459615384615385,
+     "gap_clean_ci95": [
+      -2.071259615384615,
+      -0.034076923076922894
+     ],
+     "did": -0.32615384615384635,
+     "did_ci95": [
+      -1.3410384615384616,
+      0.3124278846153846
+     ]
+    },
+    "exploratory": null
+   },
+   "near_silent": {
+    "calibrated": {
+     "items": 52,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.028846153846153848,
+       "teacher": 0.0
+      },
+      "clean": {
+       "upb23_s1": 0.0,
+       "teacher": 0.0
+      }
+     },
+     "gap_overlap": 0.028846153846153848,
+     "gap_overlap_ci95": [
+      0.0,
+      0.0673076923076923
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": -0.028846153846153848,
+     "did_ci95": [
+      -0.0673076923076923,
+      0.0
+     ]
+    },
+    "exploratory": null
+   },
+   "spk_sim": {
+    "calibrated": null,
+    "exploratory": null
+   },
+   "realised": {
+    "calibrated": {
+     "items": 44,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.9545454545454546,
+       "teacher": 0.9431818181818182
+      },
+      "clean": {
+       "upb23_s1": 0.9659090909090909,
+       "teacher": 0.9659090909090909
+      }
+     },
+     "gap_overlap": 0.011363636363636354,
+     "gap_overlap_ci95": [
+      -0.022727272727272818,
+      0.06818181818181823
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      -0.03409090909090917,
+      0.03409090909090906
+     ],
+     "did": -0.011363636363636354,
+     "did_ci95": [
+      -0.05681818181818177,
+      0.022727272727272707
+     ]
+    },
+    "exploratory": null
+   }
+  },
+  "upb23_s2-teacher": {
+   "first_phone_err": {
+    "calibrated": {
+     "items": 52,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.2403846153846154,
+       "teacher": 0.3076923076923077
+      },
+      "clean": {
+       "upb23_s2": 0.20192307692307693,
+       "teacher": 0.25961538461538464
+      }
+     },
+     "gap_overlap": -0.06730769230769232,
+     "gap_overlap_ci95": [
+      -0.16346153846153846,
+      0.028846153846153855
+     ],
+     "gap_clean": -0.05769230769230771,
+     "gap_clean_ci95": [
+      -0.15384615384615385,
+      0.028846153846153855
+     ],
+     "did": 0.009615384615384609,
+     "did_ci95": [
+      -0.11538461538461539,
+      0.14423076923076925
+     ]
+    },
+    "exploratory": null
+   },
+   "empty": {
+    "calibrated": {
+     "items": 52,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.009615384615384616,
+       "teacher": 0.0
+      },
+      "clean": {
+       "upb23_s2": 0.0,
+       "teacher": 0.0
+      }
+     },
+     "gap_overlap": 0.009615384615384616,
+     "gap_overlap_ci95": [
+      0.0,
+      0.028846153846153848
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": -0.009615384615384616,
+     "did_ci95": [
+      -0.028846153846153848,
+      0.0
+     ]
+    },
+    "exploratory": null
+   },
+   "cap": {
+    "calibrated": {
+     "items": 52,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.009615384615384616,
+       "teacher": 0.009615384615384616
+      },
+      "clean": {
+       "upb23_s2": 0.009615384615384616,
+       "teacher": 0.019230769230769232
+      }
+     },
+     "gap_overlap": 0.0,
+     "gap_overlap_ci95": [
+      -0.028846153846153848,
+      0.028846153846153848
+     ],
+     "gap_clean": -0.009615384615384616,
+     "gap_clean_ci95": [
+      -0.057692307692307696,
+      0.028846153846153848
+     ],
+     "did": -0.009615384615384616,
+     "did_ci95": [
+      -0.06730769230769232,
+      0.038461538461538464
+     ]
+    },
+    "exploratory": null
+   },
+   "trail_s": {
+    "calibrated": {
+     "items": 52,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.7340384615384614,
+       "teacher": 0.7328846153846152
+      },
+      "clean": {
+       "upb23_s2": 1.1124999999999998,
+       "teacher": 1.1986538461538463
+      }
+     },
+     "gap_overlap": 0.001153846153846172,
+     "gap_overlap_ci95": [
+      -0.8285,
+      0.8443028846153844
+     ],
+     "gap_clean": -0.08615384615384647,
+     "gap_clean_ci95": [
+      -1.216365384615385,
+      0.8973605769230769
+     ],
+     "did": -0.08730769230769264,
+     "did_ci95": [
+      -1.325475961538462,
+      0.9240480769230773
+     ]
+    },
+    "exploratory": null
+   },
+   "near_silent": {
+    "calibrated": {
+     "items": 52,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.009615384615384616,
+       "teacher": 0.0
+      },
+      "clean": {
+       "upb23_s2": 0.0,
+       "teacher": 0.0
+      }
+     },
+     "gap_overlap": 0.009615384615384616,
+     "gap_overlap_ci95": [
+      0.0,
+      0.028846153846153848
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": -0.009615384615384616,
+     "did_ci95": [
+      -0.028846153846153848,
+      0.0
+     ]
+    },
+    "exploratory": null
+   },
+   "spk_sim": {
+    "calibrated": null,
+    "exploratory": null
+   },
+   "realised": {
+    "calibrated": {
+     "items": 44,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.9659090909090909,
+       "teacher": 0.9431818181818182
+      },
+      "clean": {
+       "upb23_s2": 0.9772727272727273,
+       "teacher": 0.9659090909090909
+      }
+     },
+     "gap_overlap": 0.022727272727272707,
+     "gap_overlap_ci95": [
+      -0.03409090909090906,
+      0.09090909090909094
+     ],
+     "gap_clean": 0.011363636363636354,
+     "gap_clean_ci95": [
+      0.0,
+      0.03409090909090917
+     ],
+     "did": -0.011363636363636354,
+     "did_ci95": [
+      -0.06818181818181812,
+      0.03409090909090906
+     ]
+    },
+    "exploratory": null
+   }
+  }
+ },
+ "verdicts": {
+  "upb23_s1-teacher": {
+   "calibrated": "CHANGED",
+   "exploratory_only": "NOT_MEASURED"
+  },
+  "upb23_s2-teacher": {
+   "calibrated": "STANDS",
+   "exploratory_only": "NOT_MEASURED"
+  }
+ },
+ "verdict": "CHANGED",
+ "rule": "verdict on the calibrated pool: STANDS if DiD 95% CI within +-0.02; CHANGED if CI excludes 0 and |DiD|>0.02; else INCONCLUSIVE. DiD = (X-Y | clean) - (X-Y | overlap).",
+ "evidence": "phone recogniser (wav2vec2-xlsr-53-espeak) + STIT energy estimates + WavLM-SV; no listening",
+ "status": "COMPLETE"
+}

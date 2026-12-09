@@ -1,0 +1,13 @@
+# U3 (= Q5) held-out emphatic composition: ðˤ|ð (cell medial), calibrated L12 probes, Kabyle held-out speakers
+  arm                    d = hit - fa [95 %]           hit   fa   (n hit / n fa)   | zˤ|z d (seen emphatic) | novel-word d
+  kab+realign            +0.861 [0.775, 0.947]  0.96 0.10 (80/59)         |   +0.901 | +0.774 (36)
+  kab+upb                -0.034 [-0.077, 0.009]  0.00 0.03 (80/59)        |   -0.038 | -0.095 (36)
+  kab+realign_replay     -0.038 [-0.099, 0.023]  0.01 0.05 (80/59)        |   +0.064 | -0.020 (36)
+  kab+ho                 +0.249 [0.131, 0.367]  0.30 0.05 (80/59)         |   +0.898 | +0.238 (36)
+  kab+sh                 +0.091 [0.01, 0.172]  0.12 0.03 (80/59)          |   +0.564 | +0.008 (36)
+  kab+ne                 -0.009 [-0.063, 0.045]  0.03 0.03 (80/59)        |   +0.004 | +0.008 (36)
+
+VERDICT PARTIAL
+  d_HO - d_F {'d': 0.283, 'ci95': [0.157, 0.409]}, half ceiling 0.43
+  secondary: no-emphatic arm stays below half ceiling: access is specific to the column trained by other emphatics
+limits: probes validated on Kabyle speech only (used here on Kabyle); one seed per encoder; ceiling and floor from the KR4r run (same items, seed, scorer; cross-run); no listening; shuffled control is weak by construction (the held-out phone gets another phone's vector).

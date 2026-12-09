@@ -1,0 +1,23 @@
+{
+  "id": "AG11-ta3-lora4000-fullgate",
+  "worker": "dgx2",
+  "run_id": "AG11-ta3-lora4000-fullgate-20261204T042849Z",
+  "started_at": "2026-12-04T03:28:49.431073+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/jobs/adapt_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AG11-ta3-lora4000-fullgate-20261204T042849Z B11-ta3-eval ta lora4000 lora2500 lora1500",
+  "env_keys": [],
+  "timeout_s": 12600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ WAIT_S=9000 bash /home/gabriele/fable-upb-staging/jobs/adapt_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AG11-ta3-lora4000-fullgate-20261204T042849Z B11-ta3-eval ta lora4000 lora2500 lora1500
+
+PREFLIGHT_OK eval=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B11-ta3-eval-20261204T034926Z manifest=/home/gabriele/fable-upb-staging/run/ta3/eval.jsonl probes=/home/gabriele/fable-upb-staging/regression/night/probes_B11-ta3-eval-20261204T034926Z.json
+GATE INCONCLUSIVE selected lora4000 flags []
+== lora4000: INCONCLUSIVE flags=[] blocking=['2_completeness', '4_onset']
+== lora2500: INCONCLUSIVE flags=[] blocking=['2_completeness']
+== lora1500: INCONCLUSIVE flags=[] blocking=['2_completeness']
+GATE INCONCLUSIVE flags=[]

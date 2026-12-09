@@ -1,0 +1,25 @@
+{
+ "status": "COMPLETE",
+ "gen_run": "/home/gabriele/fable-upb-staging/regression/reuse_h1/smoke/gen_run",
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/reuse_h1/smoke/gen_run/night/H1_reuse.txt",
+  "/home/gabriele/fable-upb-staging/regression/reuse_h1/smoke/gen_run/night/H1_reuse.json"
+ ],
+ "verdicts": {
+  "cal|q|k": "INCONCLUSIVE",
+  "cal|zˤ|z": "INCONCLUSIVE",
+  "cal|ðˤ|ð": "INCONCLUSIVE",
+  "cal|ħ|h": "INCONCLUSIVE",
+  "cal|ʕ|ʁ": "INCONCLUSIVE",
+  "exp|q|k": "INCONCLUSIVE",
+  "exp|zˤ|z": "INCONCLUSIVE",
+  "exp|ħ|h": "INCONCLUSIVE",
+  "exp|ʕ|ʁ": "INCONCLUSIVE",
+  "nonce|q|k": "INCONCLUSIVE",
+  "nonce|zˤ|z": "INCONCLUSIVE",
+  "nonce|ðˤ|ð": "INCONCLUSIVE",
+  "nonce|ħ|h": "INCONCLUSIVE",
+  "nonce|ʕ|ʁ": "INCONCLUSIVE"
+ },
+ "x2x2": "INCONCLUSIVE: 0 complete pairs < 15"
+}

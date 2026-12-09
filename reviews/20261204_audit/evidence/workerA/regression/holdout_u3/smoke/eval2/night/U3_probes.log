@@ -1,0 +1,55 @@
+0 6 {'items': 1, 'tokens': 6}
+{"items": 6, "tokens": 37}
+model             pair   phone pos     novelty        n  calib      rate judged marked [95% CI]
+kab+ho            q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+kab+ho            q|k    k     final   all            1  validated  0.000 [0.0, 0.0]
+kab+ho            q|k    q     *       all            1  validated  0.000 [0.0, 0.0]
+kab+ho            q|k    q     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+ho            tˤ|t   tˤ    *       all            1  rejected   INCONCLUSIVE
+kab+ho            tˤ|t   tˤ    medial  all            1  not_tested INCONCLUSIVE
+kab+ho            zˤ|z   zˤ    *       all            1  validated  0.000 [0.0, 0.0]
+kab+ho            zˤ|z   zˤ    initial all            1  validated  0.000 [0.0, 0.0]
+kab+ho            ðˤ|ð   ð     *       all            4  rejected   INCONCLUSIVE
+kab+ho            ðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+kab+ho            ðˤ|ð   ð     initial all            2  not_tested INCONCLUSIVE
+kab+ho            ðˤ|ð   ð     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+ho            ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+kab+ho            ðˤ|ð   ðˤ    final   all            1  validated  0.000 [0.0, 0.0]
+kab+ho            ðˤ|ð   ðˤ    medial  all            1  validated  0.000 [0.0, 0.0]
+kab+ho            ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+kab+ho            ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+ho            ʕ|ʁ    ʁ     *       all            2  rejected   INCONCLUSIVE
+kab+ho            ʕ|ʁ    ʁ     final   all            2  not_tested INCONCLUSIVE
+kab+sh            ðˤ|ð   ð     *       all            3  rejected   INCONCLUSIVE
+kab+sh            ðˤ|ð   ð     initial all            2  not_tested INCONCLUSIVE
+kab+sh            ðˤ|ð   ð     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+sh            ðˤ|ð   ðˤ    *       all            1  rejected   INCONCLUSIVE
+kab+sh            ðˤ|ð   ðˤ    final   all            1  validated  1.000 [1.0, 1.0]
+kab+sh            ħ|χ    χ     *       all            1  validated  1.000 [1.0, 1.0]
+kab+sh            ħ|χ    χ     medial  all            1  validated  1.000 [1.0, 1.0]
+kab+sh            ʕ|ʁ    ʁ     *       all            1  rejected   INCONCLUSIVE
+kab+sh            ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+real_reference    q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+real_reference    q|k    k     final   all            1  validated  0.000 [0.0, 0.0]
+real_reference    q|k    q     *       all            1  validated  1.000 [1.0, 1.0]
+real_reference    q|k    q     medial  all            1  validated  1.000 [1.0, 1.0]
+real_reference    sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+real_reference    sˤ|s   s     final   all            1  not_tested INCONCLUSIVE
+real_reference    sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    tˤ|t   tˤ    *       all            2  rejected   INCONCLUSIVE
+real_reference    tˤ|t   tˤ    medial  all            2  not_tested INCONCLUSIVE
+real_reference    zˤ|z   zˤ    *       all            1  validated  1.000 [1.0, 1.0]
+real_reference    zˤ|z   zˤ    initial all            1  validated  1.000 [1.0, 1.0]
+real_reference    ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+real_reference    ðˤ|ð   ð     initial all            2  not_tested INCONCLUSIVE
+real_reference    ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+real_reference    ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ðˤ    final   all            1  validated  1.000 [1.0, 1.0]
+real_reference    ðˤ|ð   ðˤ    medial  all            1  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+real_reference    ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ʁ    ʁ     *       all            3  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     final   all            2  not_tested INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+KAB_PROBE_SCORE_DONE

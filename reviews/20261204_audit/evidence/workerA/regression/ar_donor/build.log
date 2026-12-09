@@ -1,0 +1,25 @@
+train cv_ar_train_0.parquet {'seen': 3547, 'flags_mismatch': 0, 'kept': 3546, 'g2p_rejected': 1}
+train cv_ar_train_1.parquet {'seen': 3546, 'flags_mismatch': 0, 'kept': 3545, 'g2p_rejected': 1}
+train cv_ar_train_2.parquet {'seen': 3546, 'flags_mismatch': 0, 'kept': 3544, 'duration_out': 1, 'g2p_rejected': 1}
+train cv_ar_train_3.parquet {'seen': 3546, 'flags_mismatch': 0, 'kept': 3546}
+train cv_ar_train_4.parquet {'seen': 3546, 'flags_mismatch': 0, 'kept': 3546}
+train cv_ar_train_5.parquet {'seen': 3546, 'flags_mismatch': 0, 'kept': 3546}
+train cv_ar_train_6.parquet {'seen': 3546, 'flags_mismatch': 0, 'kept': 3546}
+train cv_ar_train_7.parquet {'seen': 3546, 'flags_mismatch': 0, 'kept': 3546}
+test cv_ar_test_0.parquet {'seen': 1310, 'flags_mismatch': 0, 'kept': 1309, 'g2p_rejected': 1}
+test test-00001-of-00008.parquet {'seen': 1310, 'flags_mismatch': 0, 'kept': 1309, 'g2p_rejected': 1}
+test test-00002-of-00008.parquet {'seen': 1310, 'flags_mismatch': 0, 'kept': 1308, 'g2p_rejected': 2}
+test test-00003-of-00008.parquet {'seen': 1310, 'flags_mismatch': 0, 'kept': 1309, 'g2p_rejected': 1}
+test test-00004-of-00008.parquet {'seen': 1310, 'flags_mismatch': 0, 'kept': 1307, 'g2p_rejected': 3}
+test test-00005-of-00008.parquet {'seen': 1310, 'flags_mismatch': 0, 'kept': 1309, 'g2p_rejected': 1}
+test test-00006-of-00008.parquet {'seen': 1310, 'flags_mismatch': 0, 'kept': 1308, 'g2p_rejected': 2}
+test test-00007-of-00008.parquet {'seen': 1310, 'flags_mismatch': 0, 'kept': 1305, 'g2p_rejected': 5}
+validation validation-00000-of-00008.parquet {'seen': 1309, 'flags_mismatch': 0, 'kept': 1309}
+validation validation-00001-of-00008.parquet {'seen': 1309, 'flags_mismatch': 0, 'kept': 1309}
+validation validation-00002-of-00008.parquet {'seen': 1309, 'flags_mismatch': 0, 'kept': 1309}
+validation validation-00003-of-00008.parquet {'seen': 1309, 'flags_mismatch': 0, 'kept': 1309}
+validation validation-00004-of-00008.parquet {'seen': 1309, 'flags_mismatch': 0, 'kept': 1308, 'g2p_rejected': 1}
+validation validation-00005-of-00008.parquet {'seen': 1309, 'flags_mismatch': 0, 'kept': 1309}
+validation validation-00006-of-00008.parquet {'seen': 1308, 'flags_mismatch': 0, 'kept': 1308}
+validation validation-00007-of-00008.parquet {'seen': 1308, 'flags_mismatch': 0, 'kept': 1307, 'g2p_rejected': 1}
+AR_BUILD_DONE 49547

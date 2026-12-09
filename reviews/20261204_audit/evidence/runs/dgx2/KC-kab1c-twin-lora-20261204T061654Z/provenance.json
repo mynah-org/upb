@@ -1,0 +1,23 @@
+{
+  "id": "KC-kab1c-twin-lora",
+  "worker": "dgx2",
+  "run_id": "KC-kab1c-twin-lora-20261204T061654Z",
+  "started_at": "2026-12-04T05:16:54.964096+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "NL=/home/gabriele/fable-upb-staging/run/kab1c bash /home/gabriele/fable-upb-staging/regression/kab_contrast/kc_train.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-lora-20261204T061654Z",
+  "env_keys": [],
+  "timeout_s": 5400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T05:57:57.700675+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-lora-20261204T061654Z/results.json",
+  "result_sha256": "b4ca0284ab304298f9f051bbee6497241fab85e63405b9cd2dc4bd89b64f0fd3",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

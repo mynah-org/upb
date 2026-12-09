@@ -1,0 +1,23 @@
+{
+  "id": "ER-F-ta-fullgate",
+  "worker": "dgx2b",
+  "run_id": "ER-F-ta-fullgate-20261204T174016Z",
+  "started_at": "2026-12-04T16:40:16.217947+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fullgate /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-ta-fullgate-20261204T174016Z ER-F-ta-eval ta lora4000f",
+  "env_keys": [],
+  "timeout_s": 12600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 71"
+  ],
+  "finished_at": "2026-12-04T16:40:24.247423+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-ta-fullgate-20261204T174016Z/results.json",
+  "result_sha256": "027535af2dae60204098516c5b7543fa5256c9879b3967f04bf08eb5a493f7d4",
+  "gpu_after": [
+    "0, [N/A], [N/A], 69"
+  ]
+}

@@ -1,0 +1,108 @@
+# ARM R COPY (regression/eos_repair) of regression/ta_eos/refit/eos_dump_ta.py (untouched): only the item block is
+# replaced (regime-matched rows, see the comment there). Model, delta merge, cfg 2, recording and labelling code unchanged.
+"""COPY of worker A regression/short_utterance_20261202/eos_dump.py (2026-12-04, regression/ta_eos/refit) for the
+Tamil-ADAPTED backbone: the Tamil delta (argv[6]) is merged into the weights, one system ("adapted", plain serving
+decoder, no feature encoder), one regime (cfg 2 = the serving / gate regime), the playbook items (MLS rows that are in
+the ta3 plan are excluded) + Tamil TRAINING rows of run/ta3 (60 with <= 3 words, 40 with >= 6 words; never an
+evaluation row; prompt = the trainer's own prompt assignment, voice latents as the evaluation computes them).
+Labelling code unchanged. usage: eos_dump_ta.py OUT DEVICE SHARD NSHARDS MAX_ITEMS DELTA.safetensors
+
+Original docstring follows.
+Track A1: EOS head refit (the D1 procedure of the 21-language model) transferred to Mixed23 / UPB-23. Step 1: trajectories.
+Every item is generated with the EOS head SILENCED for a fixed number of frames past the expected length, and the state the
+head reads at every step (the guidance-combined z) is saved together with the original logit. Labels come from the audio:
+content end = recogniser time of the phone aligned to the LAST reference phone (the whole text was spoken), accepted only
+if that phone is aligned, the phone error of the hypothesis up to that time is < 0.5 and the energy end is not earlier by
+more than 0.5 s. Frames up to content end - 0.1 s are "keep going", frames from content end + 0.3 s are "should have
+stopped" (whatever the model does afterwards: silence, babble or prompt echo). Output is in the dump / label format of
+eos_head_refit.py (fit is reused unchanged, branch cfg with zc = zu = the combined state).
+usage: eos_dump.py OUT DEVICE SHARD NSHARDS [MAX_ITEMS]"""
+import json, sys, hashlib, unicodedata, glob
+from pathlib import Path
+S = Path.home() / "fable-upb-staging"; E = Path.home() / "upb-remote-evacuation-20261129"; D = S / "regression/short_utterance_20261202"; TE = S / "regression/ta_eos"
+sys.path[:0] = [str(S / "fable-experiments/release_upb/local_short_safe"), str(D), str(S / "release/pocket-tts-upb"), str(E / "upb-remote"), str(E / "upb-pocket-tts"), str(S / "cross-audit/audit/neon/neon-experiments-fixed/exp2_contextual_factorized_encoder"), str(S / "fable-experiments"), str(S / "fable-experiments/bin")]
+import numpy as np, torch, soundfile as sf, safetensors.torch
+torch.set_grad_enabled(False); torch.set_num_threads(6)
+from hybrid.tts.phonemes import batch as serving
+from neon_cpe.encoder import CPEConfig, ContextualPhoneticEncoder
+from neon_cpe.serving_bridge import generate_with_cpe
+import prompt_guard as G, g2p_espeak as ES, short_diag as SD, leak as LK
+from listening_pack import load_timed, locate, read_mono
+from upb_iface.ipa import phone_string
+OUT, DEV, SH, NS = Path(sys.argv[1]), sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); MAXI = int(sys.argv[5]); DELTA = Path(sys.argv[6])
+CTC = Path(sorted(glob.glob(str(E / "upb-remote/hf_models/hub/models--facebook--wav2vec2-xlsr-53-espeak-cv-ft/snapshots/*")))[0])
+R = S / "run"; items = []
+# ARM R item set (eos_repair, PREREG_20261204.md section 3): REGIME-MATCHED to the gate's generator. Every item uses
+# the serving prompt path (tts.voice_latents: first voice_sec = 5 s of the prompt assigned by assign_prompts over the
+# ta3 training manifest, seed 20261201, exactly as generate_acquisition.py does over the eval manifest). No playbook
+# items (they use a 10 s prepared voice prefix, a different regime). Rows: up to 8 TRAIN_REPLAY rows per non-Tamil
+# language (no length cap) + the same 100 Tamil training rows as TAE (identical selection code and seed). Every
+# evaluation row of run/ta3 and run/ta3_x is excluded. Split fit / eval by item hash (1 in 4 = eval).
+import random as _rnd, collections as _co
+from upb_iface.data import assign_prompts as _ap, read_manifest as _rm
+PLAN = json.load(open(R / "ta3/plan.json")); PX = json.load(open(R / "ta3_x/plan.json"))
+EVALF = {x["filename"] for P_ in (PLAN, PX) for k, v in P_["roles"].items() if k.startswith("eval") for x in v}
+REPL = {x["filename"] for x in PLAN["roles"]["train_replay"]}
+_tr = _rm(R / "ta3/train.jsonl", 0, []); _tr, _ = _ap(_tr, _tr, 20261201)
+_by = _co.defaultdict(list)
+for r in _tr:
+    if r["filename"] in REPL and r["filename"] not in EVALF and r["language"] != "ta": _by[r["language"]].append(r)
+_g2 = _rnd.Random(20261205)
+for lg in sorted(_by):
+    for r in _g2.sample(_by[lg], min(8, len(_by[lg]))):
+        items.append({"id": "rp_" + r["filename"], "kind": "replay_sentence", "language": lg, "ipa": r["ipa"], "voice": str(r["prompt_audio"]), "tts_voice": True})
+_ta = [r for r in _tr if r["language"] == "ta" and r["filename"] not in {x["filename"] for k, v in PLAN["roles"].items() if k.startswith("eval") for x in v}]
+_g = _rnd.Random(20261204); _sh = [r for r in _ta if len(r["ipa"].split()) <= 3]; _lo = [r for r in _ta if len(r["ipa"].split()) >= 6]
+for r in _g.sample(_sh, 60) + _g.sample(_lo, 40):
+    items.append({"id": "ta_" + r["filename"], "kind": "ta_short" if len(r["ipa"].split()) <= 3 else "ta_sentence", "language": "ta", "ipa": r["ipa"], "voice": str(r["prompt_audio"]), "tts_voice": True})
+assert not any(it["id"].split("_", 1)[1] in EVALF for it in items), "an evaluation row leaked into the dump"
+h = lambda s: int(hashlib.sha256(s.encode()).hexdigest()[:8], 16)
+for it in items: it["split"] = "eval" if h(it["id"]) % 4 == 0 else "fit"
+import os as _os
+if _os.environ.get("TA_FIRST"): items = [it for it in items if it["language"] == "ta"] + [it for it in items if it["language"] != "ta"]
+items = [it for n, it in enumerate(items) if n % NS == SH][:MAXI]
+class Sched:
+    def __init__(self, a, b, n): self.a, self.b, self.n, self.k = a, b, n, 0
+    def __ne__(self, o): return True
+    def __mul__(self, t): self.k += 1; return (self.a if self.k <= self.n else self.b) * t
+    __rmul__ = __mul__
+class Rec(torch.nn.Module):
+    """records the state the EOS head reads and its original logit; never lets it fire"""
+    def __init__(self, inner): super().__init__(); self.inner, self.z, self.lg = inner, [], []
+    def forward(self, z):
+        y = self.inner(z); self.z.append(z.detach().float().cpu().reshape(-1).numpy()); self.lg.append(float(y.reshape(-1)[0])); return y - 1e4
+tts = serving.PhonemeBatchTTS.load(E / "upb-remote/hf_v3", device=DEV, tokenizer=str(E / "upb-remote/hf_v3/tokenizer.json"), n_bins=4006)
+from upb_iface import acq as _acq
+_d = safetensors.torch.load_file(str(DELTA)); assert not any("out_eos" in k for k in _d), "delta touches the head"
+_acq.apply_delta(tts.flow, _d, +1.0)
+rec = Rec(tts.flow.out_eos); tts.flow.out_eos = rec; MAXF = tts.max_frames
+cpe = None  # feature-encoder system not run in this copy
+timed = load_timed(CTC); REG = {"cfg2": 2.0}
+lat = {}; idx = open(OUT / f"index_{SH}.jsonl", "a") if OUT.mkdir(parents=True, exist_ok=True) is None else None
+done = {(r["id"], r["regime"], r["system"]) for f in OUT.glob("index_*.jsonl") for r in map(json.loads, open(f))}
+for n, it in enumerate(items):
+    lg, ipa = it["language"], it["ipa"]; ph = phone_string(ipa); nph = SD.nphones(ipa); exp = nph * 0.085 * 12.5; N = int(min(MAXF, 1.6 * exp + 20))
+    if it["voice"] not in lat: lat[it["voice"]] = tts.voice_latents(it["voice"]) if it.get("tts_voice") else G.voice_latents(tts, it["voice"], 10.0)[0]
+    L = lat[it["voice"]]
+    for rg, c in REG.items():
+        for system in ("adapted",):
+            if (it["id"], rg, system) in done: continue
+            tts.cfg = Sched(*c) if isinstance(c, tuple) else c; tts.max_frames = N; rec.z, rec.lg = [], []
+            if system == "adapted": wave = tts.generate([(ipa, L)], seed=11)[0]
+            else: wave = generate_with_cpe(tts.flow, cpe, ipa, L, language=lg, mimi=tts.mimi, cfg=tts.cfg, temp=tts.temp, eos_threshold=tts.eos_threshold, eos_countdown=tts.eos_countdown, n_steps=tts.n_steps, max_frames=N, seed=11)["waveform"]
+            tts.max_frames = MAXF; x = np.asarray(wave.detach().cpu() if hasattr(wave, "detach") else wave, dtype="float32").reshape(-1)
+            tag = f"{rg}_{system}"; d = OUT / "dump" / tag / lg; d.mkdir(parents=True, exist_ok=True); w = OUT / "wav" / tag; w.mkdir(parents=True, exist_ok=True)
+            Z = np.stack(rec.z); np.savez_compressed(d / f"{it['id']}.v.npz", zc=Z, zu=Z, cfg=np.float32(1.0), logit=np.asarray(rec.lg, dtype="float32"))
+            f = w / f"{it['id']}.wav"; sf.write(f, x, tts.sr); t = SD.timing(f); wv, sr = read_mono(f)
+            hyp = timed(wv, sr); heard, tend, how = locate(timed, wv, sr, ipa, len(ph) - 1)
+            energy_end = t.get("total_s", len(x) / tts.sr) - t.get("trail_s", 0.0)
+            lab = {"ok": False, "text": ipa, "kind": it["kind"], "split": it["split"], "n_steps": len(rec.lg), "energy_end": round(float(energy_end), 3), "orig_first_fire": next((k for k, v in enumerate(rec.lg) if v > tts.eos_threshold), None)}
+            if tend is None or how != "aligned": lab["why"] = "last_phone_not_aligned"
+            else:
+                pre = "".join(p_ for p_, tt in hyp if tt <= tend + 0.03); per = LK.score(pre, ipa, "")["per"]; lab.update(ctc_end=round(float(tend), 3), cer=per)
+                if per >= 0.5: lab["why"] = "asr_mismatch"
+                elif energy_end < tend - 0.5: lab["why"] = "ends_disagree"
+                else: lab.update(ok=True, end_min=round(float(tend), 3), end_max=round(float(max(tend, min(energy_end, tend + 0.3))), 3))
+            row = {"id": it["id"], "regime": rg, "system": system, "language": lg, **lab}; idx.write(json.dumps(row, ensure_ascii=False) + "\n"); idx.flush()
+    if n % 10 == 0: print(n, len(items), flush=True)
+print("DONE", SH)

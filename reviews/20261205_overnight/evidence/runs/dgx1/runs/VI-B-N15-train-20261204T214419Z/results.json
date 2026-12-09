@@ -1,0 +1,38 @@
+{
+ "status": "COMPLETE",
+ "arm": "N15",
+ "options": "",
+ "seed": "20261201",
+ "rc": 0,
+ "first": {
+  "kind": "train",
+  "step": 1,
+  "elapsed_s": 1.1118412017822266,
+  "drift_replay_rows": 0.0,
+  "eos": 0.04875565320253372,
+  "flow": 0.3876853585243225,
+  "flow_replay_rows": 0.3136618137359619,
+  "flow_target_rows": 0.5308554172515869,
+  "grad": 0.03336827829480171,
+  "loss": 0.3925609290599823,
+  "target_rows_prompt_b": 0.0,
+  "target_rows_voice_dropped": 0.0
+ },
+ "last": {
+  "kind": "train",
+  "step": 1500,
+  "elapsed_s": 670.1697912216187,
+  "drift_replay_rows": 0.0037608242128044367,
+  "eos": 0.006488441433757544,
+  "flow": 0.381145738363266,
+  "flow_replay_rows": 0.3320146319270134,
+  "flow_target_rows": 0.4904074913263321,
+  "grad": 0.09356047198176384,
+  "loss": 0.38179458141326905,
+  "target_rows_prompt_b": 0.0,
+  "target_rows_voice_dropped": 0.0
+ },
+ "steps": 1500,
+ "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-N15-train-20261204T214419Z/train/delta_001500.safetensors",
+ "gpu_wall_s": 942
+}

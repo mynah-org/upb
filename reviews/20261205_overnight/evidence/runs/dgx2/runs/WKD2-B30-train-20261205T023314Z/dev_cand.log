@@ -1,0 +1,12 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+uniform host 100 168 records 100 s 78
+phase done uniform host 168 / 168 155
+targeted host 32 168 records 200 s 188
+targeted host 132 168 records 300 s 260
+phase done targeted host 168 / 168 308
+DONE 336 stopped None s 308

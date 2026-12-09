@@ -1,0 +1,4 @@
+[{"id": "WKD2-B30-rep", "status": "PENDING", "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2b.json WKD2-B30M-readout-L2 14400 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b30_rep.sh {run_dir}",
+  "depends": ["WKD2-B40-cand"], "allow_dependency_status": ["PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE", "PREFLIGHT_FAILED", "BLOCKED"], "pass_statuses": ["COMPLETE"], "fail_statuses": [], "timeout_s": 18000,
+  "result_file": "{run_dir}/results.json", "package": "fable-upb-staging/regression/weekend_dgx2",
+  "hypothesis": "Weekend DGX2 replication (owner order (c); PREREG_B30_REP.md): second trainer seed of the B30/B30M arm that passed dev or is closest; dev + stress renders. GPU booked 40 min."}]

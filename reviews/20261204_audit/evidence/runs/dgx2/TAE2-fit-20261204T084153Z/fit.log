@@ -1,0 +1,20 @@
+FIT cfg items 171 neg-only items 0 frames 12242 pos 7286 cos to original 0.9163 bias 4.899 shift 1.5500000000000007
+
+fit ALL|all|adapted                    orig: n 171 early 0.01 late 0.06 med 0.24 refit: n 171 early 0.02 late 0.00 med 0.16
+fit ALL|all|all                        orig: n 171 early 0.01 late 0.06 med 0.24 refit: n 171 early 0.02 late 0.00 med 0.16
+fit ALL|cfg2|all                       orig: n 171 early 0.01 late 0.06 med 0.24 refit: n 171 early 0.02 late 0.00 med 0.16
+fit carrier|all|all                    orig: n 36 early 0.00 late 0.00 med 0.24 refit: n 36 early 0.00 late 0.00 med 0.12
+fit sentence|all|all                   orig: n 45 early 0.00 late 0.22 med 0.24 refit: n 45 early 0.04 late 0.00 med 0.16
+fit short_sentence|all|all             orig: n 5 early 0.00 late 0.00 med 0.23 refit: n 5 early 0.00 late 0.00 med 0.15
+fit ta_sentence|all|all                orig: n 29 early 0.00 late 0.00 med 0.2 refit: n 29 early 0.00 late 0.00 med 0.12
+fit ta_short|all|all                   orig: n 34 early 0.00 late 0.00 med 0.24 refit: n 34 early 0.00 late 0.00 med 0.16
+fit word|all|all                       orig: n 22 early 0.09 late 0.00 med 0.24 refit: n 22 early 0.04 late 0.00 med 0.17
+eval ALL|all|adapted                    orig: n 51 early 0.02 late 0.04 med 0.24 refit: n 51 early 0.04 late 0.00 med 0.17
+eval ALL|all|all                        orig: n 51 early 0.02 late 0.04 med 0.24 refit: n 51 early 0.04 late 0.00 med 0.17
+eval ALL|cfg2|all                       orig: n 51 early 0.02 late 0.04 med 0.24 refit: n 51 early 0.04 late 0.00 med 0.17
+eval carrier|all|all                    orig: n 22 early 0.00 late 0.00 med 0.23 refit: n 22 early 0.00 late 0.00 med 0.16
+eval sentence|all|all                   orig: n 14 early 0.00 late 0.14 med 0.25 refit: n 14 early 0.00 late 0.00 med 0.18
+eval short_sentence|all|all             orig: n 3 early 0.00 late 0.00 med 0.28 refit: n 3 early 0.33 late 0.00 med 0.12
+eval word|all|all                       orig: n 12 early 0.08 late 0.00 med 0.25 refit: n 12 early 0.08 late 0.00 med 0.22
+cos(orig, refit) 0.9163  bias -0.337 -> 4.899
+DONE

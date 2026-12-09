@@ -1,0 +1,88 @@
+{
+ "schema": "a30-register/1",
+ "files": {
+  "en24l_voice_cloning": {
+   "path": "/home/gabriele/mynah-s2s/hf-v3/hub/models--kyutai--pocket-tts/snapshots/db04f0e653473e5c7333c69686ac92b7460b0c1d/languages/english_2026-09_24l/model.safetensors",
+   "resolved": "/home/gabriele/mynah-s2s/hf-v3/hub/models--kyutai--pocket-tts/blobs/778b53dbb241068107362d9fc73e53751f5f1176ac4b690a7f96b4ad7d8b9f9a",
+   "exists": true,
+   "bytes": 1304206614,
+   "sha256": "778b53dbb241068107362d9fc73e53751f5f1176ac4b690a7f96b4ad7d8b9f9a"
+  },
+  "en24l_no_voice_cloning": {
+   "path": "/home/gabriele/mynah-s2s/hf-v3/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/english_2026-09_24l/model.safetensors",
+   "resolved": "/home/gabriele/mynah-s2s/hf-v3/hub/models--kyutai--pocket-tts-without-voice-cloning/blobs/fc47778f1b4784638ce10a9417710607491dd765cd726e292ed24471fbbaff7a",
+   "exists": true,
+   "bytes": 1304206614,
+   "sha256": "fc47778f1b4784638ce10a9417710607491dd765cd726e292ed24471fbbaff7a"
+  },
+  "en24l_tokenizer_json": {
+   "path": "/home/gabriele/mynah-s2s/hf-v3/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/english_2026-09_24l/tokenizer.json",
+   "resolved": "/home/gabriele/mynah-s2s/hf-v3/hub/models--kyutai--pocket-tts-without-voice-cloning/blobs/fe3e7fe6185e4a3bc218fa8f5ed993ecb098201c",
+   "exists": true,
+   "bytes": 245020,
+   "sha256": "f498428e1eafee50492f7be13dc9bfafcfc12e508cd0eb1b01c92ecd5d8c6687"
+  },
+  "en24l_tokenizer_model": {
+   "path": "/home/gabriele/mynah-s2s/hf-v3/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/english_2026-09_24l/tokenizer.model",
+   "resolved": "/home/gabriele/mynah-s2s/hf-v3/hub/models--kyutai--pocket-tts-without-voice-cloning/blobs/d461765ae179566678c93091c5fa6f2984c31bbe990bf1aa62d92c64d91bc3f6",
+   "exists": true,
+   "bytes": 59339,
+   "sha256": "d461765ae179566678c93091c5fa6f2984c31bbe990bf1aa62d92c64d91bc3f6"
+  },
+  "mixed23": {
+   "path": "/home/gabriele/upb-remote-evacuation-20261129/upb-remote/hf_v3/model.safetensors",
+   "resolved": "/home/gabriele/upb-remote-evacuation-20261129/upb-remote/hf_v3/model.safetensors",
+   "exists": true,
+   "bytes": 1344339776,
+   "sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e"
+  },
+  "config_yaml": {
+   "path": "/home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts/pocket_tts/config/english_2026-09_24l.yaml",
+   "resolved": "/home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts/pocket_tts/config/english_2026-09_24l.yaml",
+   "exists": true,
+   "bytes": 1563,
+   "sha256": "9f2390afd25dee5cddf35cd434423c083ea0f65beda449e9f5f7feb4d6077bf8"
+  }
+ },
+ "upstream_revisions": {
+  "pocket-tts snapshot": "db04f0e653473e5c7333c69686ac92b7460b0c1d",
+  "pocket-tts-without-voice-cloning snapshot": "a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
+  "config weights_path rev": "983151f13aaeab1b13c1e5e3c2c383d49a9edf3f",
+  "config weights_path_without_voice_cloning rev": "e7205b6ee50e654a5ea19f0e9df2b0813b05e921",
+  "config tokenizer rev": "00eac05ed3d16bdc3f6b5d598874019c34a89214"
+ },
+ "inventory": {
+  "en_tensors": 358,
+  "m23_tensors": 358,
+  "only_en": [],
+  "only_m23": [],
+  "shape_mismatch": {
+   "flow_lm.conditioner.embed.weight": [
+    [
+     [
+      4001,
+      1024
+     ],
+     "F32"
+    ],
+    [
+     [
+      4007,
+      1024
+     ],
+     "F32"
+    ]
+   ]
+  }
+ },
+ "codec": {
+  "mimi_tensors_common": 87,
+  "mimi_bit_identical": 87,
+  "differing_examples": []
+ },
+ "tokenizer": {
+  "model_type": "Unigram",
+  "vocab_size": 4000,
+  "pre_tokenizer": "Metaspace"
+ }
+}

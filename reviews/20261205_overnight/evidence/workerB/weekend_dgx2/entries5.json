@@ -1,0 +1,6 @@
+[{"id": "WKD2-B25-gen-s12", "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b25_s12.sh {run_dir}",
+  "depends": ["WKD2-B40-controls"], "allow_dependency_status": ["PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE", "PREFLIGHT_FAILED"],
+  "pass_statuses": ["COMPLETE"], "fail_statuses": [], "timeout_s": 3600, "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/weekend_dgx2",
+  "hypothesis": "Weekend DGX2 B25 supplementary dev seed 12 (seven arms, same decoder); reported, not deciding; fills the GPU gap while the B25 readout runs on lane 2. GPU booked 25 min."}]

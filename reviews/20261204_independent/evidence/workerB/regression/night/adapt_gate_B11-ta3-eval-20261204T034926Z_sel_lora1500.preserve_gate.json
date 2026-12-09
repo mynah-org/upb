@@ -1,0 +1,638 @@
+{
+ "schema": "upb-preserve-gate/1",
+ "status": "PASS",
+ "decides": "lora1500",
+ "source": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B11-ta3-eval-20261204T034926Z/gen",
+ "models": {
+  "lora1500": {
+   "status": "PASS",
+   "pooled_paired_delta": -0.021485008834440274,
+   "ci95": [
+    -0.03717147695897607,
+    -0.006026091380875224
+   ],
+   "n": 240,
+   "voice_cos_delta": -0.0025,
+   "cap_delta": -0.0382,
+   "valid_languages_over_0.10": {},
+   "by_language": {
+    "am": {
+     "delta": -0.0074,
+     "base": 0.6365,
+     "n": 10,
+     "valid": false
+    },
+    "cs": {
+     "delta": -0.0222,
+     "base": 0.3296,
+     "n": 6,
+     "valid": true
+    },
+    "de": {
+     "delta": 0.0347,
+     "base": 0.0891,
+     "n": 12,
+     "valid": true
+    },
+    "en": {
+     "delta": 0.0152,
+     "base": 0.1585,
+     "n": 6,
+     "valid": true
+    },
+    "es": {
+     "delta": 0.0094,
+     "base": 0.1344,
+     "n": 4,
+     "valid": true
+    },
+    "et": {
+     "delta": -0.0242,
+     "base": 0.4976,
+     "n": 10,
+     "valid": true
+    },
+    "fr": {
+     "delta": 0.0014,
+     "base": 0.1108,
+     "n": 14,
+     "valid": true
+    },
+    "ha": {
+     "delta": -0.0336,
+     "base": 0.5112,
+     "n": 8,
+     "valid": false
+    },
+    "hi": {
+     "delta": -0.005,
+     "base": 0.5201,
+     "n": 14,
+     "valid": false
+    },
+    "it": {
+     "delta": -0.0066,
+     "base": 0.2259,
+     "n": 6,
+     "valid": true
+    },
+    "ko": {
+     "delta": 0.0062,
+     "base": 0.721,
+     "n": 12,
+     "valid": false
+    },
+    "lg": {
+     "delta": 0.0074,
+     "base": 0.3456,
+     "n": 8,
+     "valid": true
+    },
+    "nl": {
+     "delta": 0.0139,
+     "base": 0.3576,
+     "n": 4,
+     "valid": true
+    },
+    "pl": {
+     "delta": 0.0274,
+     "base": 0.411,
+     "n": 12,
+     "valid": false
+    },
+    "pt": {
+     "delta": 0.0011,
+     "base": 0.2387,
+     "n": 12,
+     "valid": true
+    },
+    "ru": {
+     "delta": -0.0362,
+     "base": 0.5066,
+     "n": 8,
+     "valid": false
+    },
+    "rw": {
+     "delta": 0.0167,
+     "base": 0.4417,
+     "n": 4,
+     "valid": true
+    },
+    "sn": {
+     "delta": 0.0112,
+     "base": 0.3052,
+     "n": 10,
+     "valid": true
+    },
+    "sw": {
+     "delta": -0.0872,
+     "base": 0.4186,
+     "n": 6,
+     "valid": false
+    },
+    "ta": {
+     "delta": -0.1174,
+     "base": 0.6183,
+     "n": 32,
+     "valid": false
+    },
+    "tr": {
+     "delta": 0.0081,
+     "base": 0.5163,
+     "n": 10,
+     "valid": false
+    },
+    "xh": {
+     "delta": -0.0467,
+     "base": 0.4603,
+     "n": 10,
+     "valid": true
+    },
+    "yo": {
+     "delta": 0.0033,
+     "base": 0.5441,
+     "n": 16,
+     "valid": false
+    },
+    "zu": {
+     "delta": -0.0096,
+     "base": 0.4663,
+     "n": 6,
+     "valid": false
+    }
+   },
+   "target_deltas": {
+    "per: lora1500@eval_novel_word - base@eval_novel_word": {
+     "mean_delta": -0.15801466724878865,
+     "ci95": [
+      -0.18999494944608628,
+      -0.1250164360299722
+     ],
+     "n": 54
+    },
+    "target_realised: lora1500@eval_novel_word - base@eval_novel_word": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 54
+    },
+    "per: lora1500@eval_seen_word - base@eval_seen_word": {
+     "mean_delta": -0.16745175731974105,
+     "ci95": [
+      -0.18922045436588647,
+      -0.1470928818777289
+     ],
+     "n": 144
+    },
+    "target_realised: lora1500@eval_seen_word - base@eval_seen_word": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 144
+    },
+    "per: lora1500@eval_twin - base@eval_twin": {
+     "mean_delta": -0.18202490455319992,
+     "ci95": [
+      -0.21178320751320878,
+      -0.1562430715406985
+     ],
+     "n": 182
+    },
+    "target_realised: lora1500@eval_twin - base@eval_twin": {
+     "mean_delta": 0.10989010989010989,
+     "ci95": [
+      0.04395604395604396,
+      0.1813186813186813
+     ],
+     "n": 182
+    }
+   }
+  },
+  "lora4000": {
+   "status": "PASS",
+   "pooled_paired_delta": -0.011330095401833284,
+   "ci95": [
+    -0.028782401239312323,
+    0.006177107369943557
+   ],
+   "n": 240,
+   "voice_cos_delta": -0.0029,
+   "cap_delta": -0.0382,
+   "valid_languages_over_0.10": {},
+   "by_language": {
+    "am": {
+     "delta": -0.0037,
+     "base": 0.6365,
+     "n": 10,
+     "valid": false
+    },
+    "cs": {
+     "delta": 0.0222,
+     "base": 0.3296,
+     "n": 6,
+     "valid": true
+    },
+    "de": {
+     "delta": 0.0198,
+     "base": 0.0891,
+     "n": 12,
+     "valid": true
+    },
+    "en": {
+     "delta": 0.0396,
+     "base": 0.1585,
+     "n": 6,
+     "valid": true
+    },
+    "es": {
+     "delta": 0.0094,
+     "base": 0.1344,
+     "n": 4,
+     "valid": true
+    },
+    "et": {
+     "delta": -0.0242,
+     "base": 0.4976,
+     "n": 10,
+     "valid": true
+    },
+    "fr": {
+     "delta": 0.0369,
+     "base": 0.1108,
+     "n": 14,
+     "valid": true
+    },
+    "ha": {
+     "delta": -0.0471,
+     "base": 0.5112,
+     "n": 8,
+     "valid": false
+    },
+    "hi": {
+     "delta": 0.004,
+     "base": 0.5201,
+     "n": 14,
+     "valid": false
+    },
+    "it": {
+     "delta": -0.0022,
+     "base": 0.2259,
+     "n": 6,
+     "valid": true
+    },
+    "ko": {
+     "delta": -0.0136,
+     "base": 0.721,
+     "n": 12,
+     "valid": false
+    },
+    "lg": {
+     "delta": 0.0184,
+     "base": 0.3456,
+     "n": 8,
+     "valid": true
+    },
+    "nl": {
+     "delta": 0.0243,
+     "base": 0.3576,
+     "n": 4,
+     "valid": true
+    },
+    "pl": {
+     "delta": 0.0658,
+     "base": 0.411,
+     "n": 12,
+     "valid": false
+    },
+    "pt": {
+     "delta": 0.0333,
+     "base": 0.2387,
+     "n": 12,
+     "valid": true
+    },
+    "ru": {
+     "delta": 0.0066,
+     "base": 0.5066,
+     "n": 8,
+     "valid": false
+    },
+    "rw": {
+     "delta": 0.0,
+     "base": 0.4417,
+     "n": 4,
+     "valid": true
+    },
+    "sn": {
+     "delta": 0.0524,
+     "base": 0.3052,
+     "n": 10,
+     "valid": true
+    },
+    "sw": {
+     "delta": -0.064,
+     "base": 0.4186,
+     "n": 6,
+     "valid": false
+    },
+    "ta": {
+     "delta": -0.1174,
+     "base": 0.6183,
+     "n": 32,
+     "valid": false
+    },
+    "tr": {
+     "delta": -0.019,
+     "base": 0.5163,
+     "n": 10,
+     "valid": false
+    },
+    "xh": {
+     "delta": -0.0304,
+     "base": 0.4603,
+     "n": 10,
+     "valid": true
+    },
+    "yo": {
+     "delta": 0.0212,
+     "base": 0.5441,
+     "n": 16,
+     "valid": false
+    },
+    "zu": {
+     "delta": -0.0192,
+     "base": 0.4663,
+     "n": 6,
+     "valid": false
+    }
+   },
+   "target_deltas": {
+    "per: lora4000@eval_novel_word - base@eval_novel_word": {
+     "mean_delta": -0.15917159827749283,
+     "ci95": [
+      -0.1935108050959567,
+      -0.1260276512247411
+     ],
+     "n": 54
+    },
+    "target_realised: lora4000@eval_novel_word - base@eval_novel_word": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 54
+    },
+    "per: lora4000@eval_seen_word - base@eval_seen_word": {
+     "mean_delta": -0.15831603424858492,
+     "ci95": [
+      -0.1800290473850925,
+      -0.13777034150246295
+     ],
+     "n": 144
+    },
+    "target_realised: lora4000@eval_seen_word - base@eval_seen_word": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 144
+    },
+    "per: lora4000@eval_twin - base@eval_twin": {
+     "mean_delta": -0.17239447407610353,
+     "ci95": [
+      -0.2046338889223911,
+      -0.14267174591792153
+     ],
+     "n": 182
+    },
+    "target_realised: lora4000@eval_twin - base@eval_twin": {
+     "mean_delta": 0.01098901098901099,
+     "ci95": [
+      -0.06593406593406594,
+      0.08791208791208792
+     ],
+     "n": 182
+    }
+   }
+  },
+  "lora2500": {
+   "status": "PASS",
+   "pooled_paired_delta": -0.022666867865938675,
+   "ci95": [
+    -0.03974798111578481,
+    -0.00640170410367064
+   ],
+   "n": 240,
+   "voice_cos_delta": -0.0048,
+   "cap_delta": -0.033,
+   "valid_languages_over_0.10": {},
+   "by_language": {
+    "am": {
+     "delta": 0.0203,
+     "base": 0.6365,
+     "n": 10,
+     "valid": false
+    },
+    "cs": {
+     "delta": 0.0148,
+     "base": 0.3296,
+     "n": 6,
+     "valid": true
+    },
+    "de": {
+     "delta": -0.0025,
+     "base": 0.0891,
+     "n": 12,
+     "valid": true
+    },
+    "en": {
+     "delta": 0.0244,
+     "base": 0.1585,
+     "n": 6,
+     "valid": true
+    },
+    "es": {
+     "delta": -0.0094,
+     "base": 0.1344,
+     "n": 4,
+     "valid": true
+    },
+    "et": {
+     "delta": -0.0193,
+     "base": 0.4976,
+     "n": 10,
+     "valid": true
+    },
+    "fr": {
+     "delta": 0.0057,
+     "base": 0.1108,
+     "n": 14,
+     "valid": true
+    },
+    "ha": {
+     "delta": -0.0202,
+     "base": 0.5112,
+     "n": 8,
+     "valid": false
+    },
+    "hi": {
+     "delta": 0.005,
+     "base": 0.5201,
+     "n": 14,
+     "valid": false
+    },
+    "it": {
+     "delta": 0.0504,
+     "base": 0.2259,
+     "n": 6,
+     "valid": true
+    },
+    "ko": {
+     "delta": -0.0099,
+     "base": 0.721,
+     "n": 12,
+     "valid": false
+    },
+    "lg": {
+     "delta": -0.0037,
+     "base": 0.3456,
+     "n": 8,
+     "valid": true
+    },
+    "nl": {
+     "delta": 0.0035,
+     "base": 0.3576,
+     "n": 4,
+     "valid": true
+    },
+    "pl": {
+     "delta": 0.037,
+     "base": 0.411,
+     "n": 12,
+     "valid": false
+    },
+    "pt": {
+     "delta": -0.0129,
+     "base": 0.2387,
+     "n": 12,
+     "valid": true
+    },
+    "ru": {
+     "delta": -0.0461,
+     "base": 0.5066,
+     "n": 8,
+     "valid": false
+    },
+    "rw": {
+     "delta": 0.0333,
+     "base": 0.4417,
+     "n": 4,
+     "valid": true
+    },
+    "sn": {
+     "delta": -0.015,
+     "base": 0.3052,
+     "n": 10,
+     "valid": true
+    },
+    "sw": {
+     "delta": -0.1395,
+     "base": 0.4186,
+     "n": 6,
+     "valid": false
+    },
+    "ta": {
+     "delta": -0.1211,
+     "base": 0.6183,
+     "n": 32,
+     "valid": false
+    },
+    "tr": {
+     "delta": -0.0041,
+     "base": 0.5163,
+     "n": 10,
+     "valid": false
+    },
+    "xh": {
+     "delta": -0.0584,
+     "base": 0.4603,
+     "n": 10,
+     "valid": true
+    },
+    "yo": {
+     "delta": 0.0261,
+     "base": 0.5441,
+     "n": 16,
+     "valid": false
+    },
+    "zu": {
+     "delta": 0.0048,
+     "base": 0.4663,
+     "n": 6,
+     "valid": false
+    }
+   },
+   "target_deltas": {
+    "per: lora2500@eval_novel_word - base@eval_novel_word": {
+     "mean_delta": -0.15062595921918262,
+     "ci95": [
+      -0.18802204727720703,
+      -0.11373948671694432
+     ],
+     "n": 54
+    },
+    "target_realised: lora2500@eval_novel_word - base@eval_novel_word": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 54
+    },
+    "per: lora2500@eval_seen_word - base@eval_seen_word": {
+     "mean_delta": -0.15213293254475818,
+     "ci95": [
+      -0.17451603589509015,
+      -0.13127894113474906
+     ],
+     "n": 144
+    },
+    "target_realised: lora2500@eval_seen_word - base@eval_seen_word": {
+     "mean_delta": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 144
+    },
+    "per: lora2500@eval_twin - base@eval_twin": {
+     "mean_delta": -0.17510481248785467,
+     "ci95": [
+      -0.2027407514920719,
+      -0.14990521489555758
+     ],
+     "n": 182
+    },
+    "target_realised: lora2500@eval_twin - base@eval_twin": {
+     "mean_delta": 0.10989010989010989,
+     "ci95": [
+      0.04395604395604396,
+      0.1813186813186813
+     ],
+     "n": 182
+    }
+   }
+  }
+ },
+ "not_covered": [
+  "contrast preservation of earlier acquisitions",
+  "prompt leakage",
+  "onset"
+ ],
+ "rule": "Deterministic preservation gate for a backbone adaptation (rule fixed 2026-12-03 before the corrected-replay result).\nusage: preserve_gate.py EVAL_GEN_DIR OUT.json MODEL [MODEL ...]   (first MODEL decides the status; others are reported)\nReads per.json / preservation.json written by the evaluation job; reference = \"base\" (immutable Mixed23), role eval_replay.\nPASS: pooled paired phone-error delta upper 95% bound <= +0.03 AND no recogniser-valid language with delta > +0.10\n      AND voice-similarity drop <= 0.02 AND cap-rate increase <= 0.02.\nFAIL: pooled delta lower bound > 0 and mean > +0.03, or voice / cap limit broken.\nINCONCLUSIVE otherwise. Languages outside the recogniser's valid set are listed as exploratory and never decide."
+}

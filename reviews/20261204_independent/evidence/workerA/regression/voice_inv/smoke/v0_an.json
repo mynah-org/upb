@@ -1,0 +1,82 @@
+{
+ "schema": "vi-v0/1",
+ "position": "medial",
+ "models": {
+  "kab+HO": {
+   "marked_hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "plain_judged_marked": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "kab+HOtogon": {
+   "marked_hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "plain_judged_marked": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "kab+HOtogoff": {
+   "marked_hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "plain_judged_marked": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "kab+HOshuf": {
+   "marked_hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "plain_judged_marked": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  }
+ },
+ "readings": [
+  "COLUMN-SUFFICIENT INCONCLUSIVE: < 20 plain ð tokens in a cell",
+  "COLUMN-NECESSARY INCONCLUSIVE: < 20 ðˤ tokens in a cell"
+ ]
+}

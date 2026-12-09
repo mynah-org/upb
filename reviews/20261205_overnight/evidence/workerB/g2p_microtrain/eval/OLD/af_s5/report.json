@@ -1,0 +1,1804 @@
+{
+ "summary": {
+  "OLD": {
+   "am": {
+    "clone": {
+     "wer": 0.383,
+     "cer": 0.098,
+     "n": 24,
+     "n_failed": 0,
+     "fail_rate": 0.0,
+     "n_ok": 24,
+     "wer_ok": 0.383,
+     "cer_ok": 0.098,
+     "n_gross": 0,
+     "gross_rate": 0.0,
+     "cer_nongross": 0.098
+    }
+   },
+   "ha": {
+    "clone": {
+     "wer": 0.245,
+     "cer": 0.048,
+     "n": 24,
+     "n_failed": 0,
+     "fail_rate": 0.0,
+     "n_ok": 24,
+     "wer_ok": 0.245,
+     "cer_ok": 0.048,
+     "n_gross": 0,
+     "gross_rate": 0.0,
+     "cer_nongross": 0.048
+    }
+   },
+   "lg": {
+    "clone": {
+     "wer": 0.413,
+     "cer": 0.064,
+     "n": 24,
+     "n_failed": 0,
+     "fail_rate": 0.0,
+     "n_ok": 24,
+     "wer_ok": 0.413,
+     "cer_ok": 0.064,
+     "n_gross": 0,
+     "gross_rate": 0.0,
+     "cer_nongross": 0.064
+    }
+   },
+   "rw": {
+    "clone": {
+     "wer": 0.323,
+     "cer": 0.103,
+     "n": 24,
+     "n_failed": 0,
+     "fail_rate": 0.0,
+     "n_ok": 24,
+     "wer_ok": 0.323,
+     "cer_ok": 0.103,
+     "n_gross": 1,
+     "gross_rate": 0.042,
+     "cer_nongross": 0.073
+    }
+   },
+   "sw": {
+    "clone": {
+     "wer": 0.454,
+     "cer": 0.252,
+     "n": 24,
+     "n_failed": 0,
+     "fail_rate": 0.0,
+     "n_ok": 24,
+     "wer_ok": 0.454,
+     "cer_ok": 0.252,
+     "n_gross": 7,
+     "gross_rate": 0.292,
+     "cer_nongross": 0.067
+    }
+   },
+   "yo": {
+    "clone": {
+     "wer": 0.48,
+     "cer": 0.174,
+     "n": 24,
+     "n_failed": 0,
+     "fail_rate": 0.0,
+     "n_ok": 24,
+     "wer_ok": 0.48,
+     "cer_ok": 0.174,
+     "n_gross": 1,
+     "gross_rate": 0.042,
+     "cer_nongross": 0.159
+    }
+   },
+   "zu": {
+    "clone": {
+     "wer": 0.277,
+     "cer": 0.072,
+     "n": 24,
+     "n_failed": 0,
+     "fail_rate": 0.0,
+     "n_ok": 24,
+     "wer_ok": 0.277,
+     "cer_ok": 0.072,
+     "n_gross": 1,
+     "gross_rate": 0.042,
+     "cer_nongross": 0.053
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 0,
+   "voice": "clone",
+   "ref": "በሌላ በኩል በብዙ ሃገራት በረዷማና በረዷማ ሁኔታዎች የተለመዱ ናቸው፣ እና ትራፊክ ባብዛኛው አመቱን ሙሉ ሳይቋረጥ ይቀጥላል።",
+   "hyp": "በሌላ በኩል በብዙ ሀገራት በረዷማ እና በረዷማ ሁኔታዎች የተለመዱ ናቸው ና ትራፊክ በአብዛኛው አመቱን ሙሉ ሳይቋረጥ ይቀጥላል",
+   "wer": 0.3125,
+   "cer": 0.08064516129032258
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 1,
+   "voice": "clone",
+   "ref": "የሆንግ ኮንግ ደሴት የሆንግ ኮንግ ግዛት ስያሜ የሰጠው ሲሆን ብዙ ቱሪስቶች እንደ ዋና ትኩረት የሚመለከቱት ቦታ ነው።",
+   "hyp": "የሆንግ ኮንግ ደሴት የሆንግ ኮንግ ዛት ሲያመ የሰጠው ሲሆን ብዙ ቱሪስቶች እንደ ዋና ትኩረት የሚመለከቱት ቦታ ነው",
+   "wer": 0.11764705882352941,
+   "cer": 0.05263157894736842
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 2,
+   "voice": "clone",
+   "ref": "ጥርሶች እና ጥፍሮች ያሉት እግሮች አሏቸው ፣ እንቁላል ይጥላሉ እና እንደ ቲ-ሬክስ በሁለት የኋላ እግሮቻቸው ላይ ይራመዳሉ።",
+   "hyp": "እርሶች እና ጥፍሮች ያሉት እግሮች አሏአቸውምላይ ይጠላሉ እና እንደ ቴሬክስ በሁለት የኋላ እግሮቻቸው ላይ ይራመዳሉ",
+   "wer": 0.35294117647058826,
+   "cer": 0.13559322033898305
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 3,
+   "voice": "clone",
+   "ref": "ሁሉም የሚገኙ ግብዓቶች በድርጅቱ የስራ ክፍሎች ውስጥ በአግባቡ ጥቅም ላይ ከዋሉ፣ ፈጠራ እና ብልሕነት ጎልተው ይታያሉ።",
+   "hyp": "ሁሉም የሚገኙ ግብአቶች በ ድርጅቱ የስራ ክፍሎች ውስጥ በ አግባቡ ጥቅም ላይ ከ ዋሉ ፈጠራ እና ብንዘነት ቦይቶ ይታያሉ",
+   "wer": 0.5625,
+   "cer": 0.1206896551724138
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 4,
+   "voice": "clone",
+   "ref": "አንዳንድ አቶሞች ያልተረጋጉ ኒውክሊየኖች አሏቸው ይህም ማለት በጥቂቱ ወይም ያለ ምንም ንክኪ በመለያየት የመበተን አዝማሚያ አላቸው።",
+   "hyp": "በአንዳንድ አቶሞች ያልተረጋጉ ኒውክሊየኖች አሉላቸው ይህም ማለት በጥቂቱ ወይም ያለምንም ኪቲ በመለያየት የመበተን አዝማሚያ አላቸው",
+   "wer": 0.3125,
+   "cer": 0.08955223880597014
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 5,
+   "voice": "clone",
+   "ref": "የፓሪስ ሰዎች ራስ ወዳድ፣ ትዕቢተኛ እና እብሪተኛ ነበሩ።",
+   "hyp": "የ ፓሪ ሰዎች ራስ ወዳተብተኛ ነብድተኛ ነበሩ",
+   "wer": 0.75,
+   "cer": 0.3333333333333333
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 6,
+   "voice": "clone",
+   "ref": "ጣልያንኛ እንዲሁ በስቴቱ ውስጥ የሚሰሩ አብዛኛዎቹ የሚጠቀሙበት የዕለት ተዕለት ቋንቋ ሲሆን ላቲን ብዙውን ጊዜ በሃይማኖታዊ ሥነ ሥርዓቶች ላይ ይውላል።",
+   "hyp": "ጣሊያኛ እንዲሁም በስቴት ውስጥ የሚሰሩ አብዛኛዎች የሚጠቀሙበት የዕለት ተዕለት ቋንቋ ሲሆን ላትኝ ብዙውን ጊዜ በሃይማኖታዊ ስነ ስርዓቶች ላይ ይውላል",
+   "wer": 0.3684210526315789,
+   "cer": 0.11842105263157894
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 7,
+   "voice": "clone",
+   "ref": "በተመሳሳይ መልኩ፣ ሸንገን ቪዛ ካልዎት፣ ለሸንገን አባል ሃገራት በተናጠል ለቪዛ ማመልከት አይጠብቅብዎትም፣ ሰለዚህ ጊዜ፣ ገንዘብ እና ወረቀት ይቆጥባሉ።",
+   "hyp": "እ በተመሳሳይ መልኩ ሸንድገን ቪዛ ካልወት ለሸንደገን አባል ሀገራት በተናጠል ለቪዛ መመልከት አይጠብቅብትም ስለዚህ ጊዜ ገንዘብ እና ወረቀት ይቆጥባሉ",
+   "wer": 0.4444444444444444,
+   "cer": 0.10810810810810811
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 8,
+   "voice": "clone",
+   "ref": "ትኋን የሚለው ቃል በኢንቶሞሎጂስት የነፍሳት ቡድን በመደበኛ መልክ ጥቅም ላይ የሚውለው ስም ነው።",
+   "hyp": "ዋን የሚለው ቃል በ ኢንቶሞሎጂስት የ ነፍሳት ቡድን በ መደበኛ መልክ ጥቅም ላይ የሚውለው ስ ም ነው",
+   "wer": 0.6923076923076923,
+   "cer": 0.041666666666666664
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 9,
+   "voice": "clone",
+   "ref": "በተመሳሳይ መንገድ ወንዶችም ጉልበቶቻቸውን የሚሸፍኑ ሱሪዎችን እንዲለብሱ ይጠበቅባቸዋል።",
+   "hyp": "በተመሳሳይ መንገድ ወንዶችም ጉርበቶቻቸውን የሚሸፍኑ ሱሪዎችን ሊደብሱ ይጠበቅባቸዋል",
+   "wer": 0.25,
+   "cer": 0.10638297872340426
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 10,
+   "voice": "clone",
+   "ref": "ለ ስፕሪንግቦክስ የአምስት ግጥሚያዎችን የመሸነፍ ጎዙ አጠናቋል።",
+   "hyp": "ለስፕሪንግቦክስ የአምስት ብጥሚያዎችን የመሸነፍ ውዙ አጠናቋል",
+   "wer": 0.5714285714285714,
+   "cer": 0.06060606060606061
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 11,
+   "voice": "clone",
+   "ref": "ሰዎች ከጥንት ጀምሮ እንደ ወርቅ ፣ ብር እና ናስ ያሉ መሠረታዊ ኬሚካላዊ ንጥረ ነገሮችን ያውቃሉ ፣ እነዚህ ሁሉ በተፈጥሮ ውስጥ ሊገኙ ስለሚችሉ በጥንታዊ መሣሪያዎች ለማዕድን ቁፋሮ ቀላል ናቸው።",
+   "hyp": "ሰዎች ከጥንት ጀምሮ እንደ ወርቅ ብርና ናስ ያሉ መሰረታዊ ኬሚካላዊ ንጥረ ነገሮች ን ያውቃሉ እነዚህ ሁሉ በተፈጥሮ ውስጥ ሊገኙ ስለሚችሉ በጥንታዊ መሳሪያዎች ለማድንቁ ፋሮ ቀላል ናቸው",
+   "wer": 0.3076923076923077,
+   "cer": 0.043010752688172046
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 12,
+   "voice": "clone",
+   "ref": "ከጨዋታዎቹ የተከለከሉ በመሆናቸው ህመሙን ለመቋቋም የሚያስፈልጉትን መድኃኒቶች መውሰድ አልቻለም።",
+   "hyp": "ከጨዋታዎቹ የተከለከሉ በመሆናቸው ህመምን ለመቋቋም የሚያስፈልጉትን መድኃኒቶች መውሰድ አልቻለም",
+   "wer": 0.1111111111111111,
+   "cer": 0.0196078431372549
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 13,
+   "voice": "clone",
+   "ref": "ግን ከምድር ወገብ ትንሽ ዲግሪዎች በስተሰሜን “በከፍተኛ ሃሩሮች” ውስጥ ከተመደቡ ሙቀትን (ሁልጊዜ) እና ጠንካራ ፀሃይን (ሰማዩ ሲጠራ በጣም አልፎ አልፎ) ሊቋቋሙ ያስፈልግዎታል።",
+   "hyp": "ግን ከምምድር ወገብ ትንሽ ዲግሪዎች በስተሰመን በከፍተኛ ሀሩሮች ውስጥ ከተመደቡ ሙቀትም ሁድጊዜእና ጠንካራ ፀሐይን ሰማዩ ሲጠራ በጣም አልፎ አልፎ ሊቋቋሚ አስፈልግታል",
+   "wer": 0.4090909090909091,
+   "cer": 0.10588235294117647
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 14,
+   "voice": "clone",
+   "ref": "የካሊፎርኒያ ገዥው አርኖልድ ሽዋርዚኔገር የአመጽ ቪዲዮ ጨዋታዎችን መሸጥ ወይም ማከራየትን ለታዳጊዎች የሚከለክል ህግን ተፈራርሟል።",
+   "hyp": "የካሊፎርኒያ ገዢ አርኖልድ ሹዋርዝኔጋ የአመት ቪዲዮ ቸዋታዎችን መሸጥ ወይም ማከራያትን ለታዳጊዎች የሚከለክል ህግን ተፈረሟል",
+   "wer": 0.42857142857142855,
+   "cer": 0.16176470588235295
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 15,
+   "voice": "clone",
+   "ref": "ብሎግ መጻፍ ትብብርን የሚያነቃቃ እና ተማሪዎች ከተለመደው የትምህርት ቀን ባሻገር ትምህርታቸውን በደንብ እንዲያሳድጉ የሚያበረታታ መሳሪያ ነው።",
+   "hyp": "ብሎግ መጽሀፍ ትብርን የሚያነቃቃ እና ተማሪዎች ከተለመደው የ ትምህርት ቀን በሸገር ትምህርታቸውን በ ደንብ እንዲያሳድቡ የሚያበረታታ መሳሪያ ነው",
+   "wer": 0.5,
+   "cer": 0.08108108108108109
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 16,
+   "voice": "clone",
+   "ref": "ዩናይትድ ስቴትስ ውስጥ የፕሪንስተን ዩኒቨርሲቲ እና የስዊድን ውስጥ አፕሳላ ዩኒቨርሲቲ ጥናት አድራጊዎች በብርቅዬ ዳርዊን ፊንች፣ ጂኦስፒዛ ፎርቴስ፣ እና በውጩ ካክተስ ፊንች፣ ጂኦስፒዛ ኮኒሮስትሪስ መካከል መራባት ምክንያት፣ ይህ ሂደት የበለጠ ረጅም ጊዜ እንደሚወስድ ይገመት የነበረ ቢሆንም፣ አዲሱ ዝርያ በሁለት ትውልዶች ብቻ መፈጠሩን ዘግበዋል።",
+   "hyp": "ዩናይትድ ስቴትስ ውስጥ የፕሪንስቶን ዩኒቨርሲቲ እና የስዊድን ውስጥ አፕሳላ ዩኒቨርሲቲ ጠና ዳጊዎች በብርቄ ዳርዊን ፊንች ጆስ ፒዛ ፎርቴስ እና በውቹ ካብተስ ፊንች ጆስ ፒዛ ኮንዮስትሪዝ መካከል መራባት ምክንያት የሂደት በለትረጀም ጊዜ እንሚወስ ግበዋል የነበረ ቢሆንም አዲሱ ዝሪያ በ2ት2ትው2ትሩዘ ግባዋል",
+   "wer": 0.5476190476190477,
+   "cer": 0.2441860465116279
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 17,
+   "voice": "clone",
+   "ref": "አብዛኛዎቹ ዘመናዊ የምርምር ቴሌስኮፖች ጥሩ የአየር ንብረት ሁኔታ ባላቸው ሩቅ አካባቢዎች ውስጥ የሚገኙ ግዙፍ ተቋማት ናቸው፡፡",
+   "hyp": "በአብዛኛዎቹ ዘመናዊ የምርምር ቴሌስኮፖች ጥሩ የአየር ንብረት ሁኔታ ባላቸው ሮቅ አካባቢዎች ውስጥ የሚገኙ ብዙ ተቋማት ናቸው",
+   "wer": 0.1875,
+   "cer": 0.06349206349206349
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 18,
+   "voice": "clone",
+   "ref": "የባሕር ኃይሎች የተለምዶ ሥራ የእርስዎ ሀገር ሰዎች እና ዕቃዎችን የማዘዋወር አቅሟን እንደምትጠብቅ ማረጋገጥ እና በዛው የእርስዎን ጠላት ሰዎችን እና ዕቃዎችን የማዘዋወር አቅምን ማስተጓጎል ነው።",
+   "hyp": "የባህር ኃይሎች የተለምዶ ስራ የእርስ ሀገር ሰዎች እና እቃዎችን የማዘዋወር አቅማን እንደምጠበቅ ማረጋገጥ እና በዛው የእርስን ጠላት ሰዎችን እና እቃዎችን የማዘዋወር አቅም ማስተባበር ነው",
+   "wer": 0.4166666666666667,
+   "cer": 0.13131313131313133
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 19,
+   "voice": "clone",
+   "ref": "ሞዛሳሩስ የዘመኑ የአዳኞች ቁንጮ ነበር፣ ስለሆነም ከሌሎቹ ሞዛሳሩስ በስተቀር ምንም አይፈራም ነበር።",
+   "hyp": "ሞዛሳሉስ የዘመኑ የ አዳኞች ቁንጮ ነበር ስለሆነ ም ከሌሎቹ ሞዛሳሉስ በስተከር ም ንም አይፈራም ነበር",
+   "wer": 0.75,
+   "cer": 0.06
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 20,
+   "voice": "clone",
+   "ref": "“አደገኛ አካባቢ ትምህርት” ብሎ በይነመረብ ላይ መፈለግ ምናልባት የአካባቢ ኩባንያ አድራሻ ሊያቀርብ ይችላል።",
+   "hyp": "አደገኛ አካባቢ ትምህርት ብሎ በይነመረብ ላይ መፈለግ ምናልባት የአካባቢ ኩባንያ አራሻ ሊያቀርብ ይችላል",
+   "wer": 0.07692307692307693,
+   "cer": 0.018518518518518517
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 21,
+   "voice": "clone",
+   "ref": "እንደ ካልሲየም እና ፖታሲየም ያሉ ንጥረ ነገሮች እንደ ብረቶች ይቆጠራሉ። በእርግጥ እንደ ብር እና ወርቅ ያሉ ብረቶችም አሉ።",
+   "hyp": "ደ ካልሲየም እና ፖታሲየም ያሉ ንጥረ ነገሮች እንደ ብረቶች ይቆጠራሉ በእርግጥ እንደ ብር እና ወርቅ ያሉ ብረቶችም አሉ",
+   "wer": 0.05555555555555555,
+   "cer": 0.03333333333333333
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 22,
+   "voice": "clone",
+   "ref": "በአፍሪካ ውስጥ በጣም ርካሽ ከሆኑት የተራራ ጎሪላ ፍለጋዎች መሆኗን አክሎ ከተማዋ የኒራጎንጎ እሳተ-ገሞራ ለመውጣት መሠረትም ናት።",
+   "hyp": "በአፍሪካ ውስጥ በጣም ብርካሽ ከሆኑት የተራራ ቦሪላ ፍላጋዎች መሆኗን አክሎ ከተማዋ የኔራ ጎንጎሳ ተገሞራ ለመውጣት መሠረትም ናት",
+   "wer": 0.35294117647058826,
+   "cer": 0.07692307692307693
+  },
+  {
+   "tag": "OLD",
+   "lang": "am",
+   "i": 23,
+   "voice": "clone",
+   "ref": "ሦስቱ መንግስታት በጥንታዊ ቻይና ታሪክ ውስጥ በደም የተሞላ ጊዜ ነበር፣ በሺዎች የሚቆጠሩ ሰዎች በዢያን ቤተ መንግሥት በከፍተኛው ወንበር ላይ ለመቀመጥ ሲታገሉ ተዋግተው ሞቱ።",
+   "hyp": "ሶስቱ መንግስታት በጥንታዊ ቻይና ታሪክ ውስጥ በደም የተሞላ ጊዜ ነበር በሺዎች የሚቆጠሩ ሰዎች በዢያን ቤተመንግስት በከፍተኛ ወንበር ላይ ለመቀመት ስታገሉ ተዋቅተው ሞቱ",
+   "wer": 0.30434782608695654,
+   "cer": 0.06976744186046512
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 0,
+   "voice": "clone",
+   "ref": "Suna da ƙafafu masu gurji-gurji da fartuna, suna yin ƙwai, kuma suna tafiya kan ƙafafunsu biyu na baya kamar wani T-Rex.",
+   "hyp": "suna da ƙafafun masu gurji-gurji da fartuna suna yin ƙwayi kuma suna tafiya kan ƙafafunsu biyu na baya kamar wani trey",
+   "wer": 0.17391304347826086,
+   "cer": 0.031578947368421054
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 1,
+   "voice": "clone",
+   "ref": "Don haka, da alama an ƙara tsarin rubutun ne kawai a matsayin laƙabi.",
+   "hyp": "don haka da alama an kara tsarin rubutun ne kawai a matsayin laƙabi",
+   "wer": 0.07692307692307693,
+   "cer": 0.01818181818181818
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 2,
+   "voice": "clone",
+   "ref": "mutanen da suka halarta sun yi yawa yadda ba zai yiwu kowa ya iya samun shiga wajen jana’izar ba da ke dandalin Peter.",
+   "hyp": "amutanen da suka halarta sun yi yawa yadda ba zai yi kowa ya iya samun shiga wajen jana'izar ba da ke dandalin peter",
+   "wer": 0.08333333333333333,
+   "cer": 0.031914893617021274
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 3,
+   "voice": "clone",
+   "ref": "Za a iya samun ƙarin maria a gefen kusa saboda bangon siriri ne. Abu ne mai sauƙi narkakken dutse ya tashi zuwa saman.",
+   "hyp": "za a iya samun ƙarin maria a gefen kusa saboda bangon siriri ne abu ne mai sauƙi narkaken dute ya tashi zuwa saman",
+   "wer": 0.08695652173913043,
+   "cer": 0.02127659574468085
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 4,
+   "voice": "clone",
+   "ref": "Da farko, yawancin mahaya suna sanye da takalman hawa masu diddige da kuma ƙasan takalmi mai santsi, matsattse.",
+   "hyp": "da farko yawancin mahaya suna sanye da takalman hawa masu digdige da kuma kasan takalmi mai sansi matsatti",
+   "wer": 0.2222222222222222,
+   "cer": 0.054945054945054944
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 5,
+   "voice": "clone",
+   "ref": "Sinadiran Hydrogen sune proton wadanda suka cire wa Electrons (tunda sunadaran Hydrogen sun kunshi proton daya da electron daya).",
+   "hyp": "sinadiran hydrogen su ne proton wadanda suka cirewa electrons tun da sinadiran hydrogen sun kunshi proton daya da electron daya",
+   "wer": 0.3684210526315789,
+   "cer": 0.018518518518518517
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 6,
+   "voice": "clone",
+   "ref": "Kwamitin ya kasance martanin Martelly ne game da yaɗuwar zanga-zangar adawa da tsarin mulki da aka fara a watan Oktoba.",
+   "hyp": "kwamitin ya kasance martanin marteli ne game da yaduwar zanga-zangar adawa da tsarin mulki da aka fara a watan oktoba",
+   "wer": 0.09523809523809523,
+   "cer": 0.030612244897959183
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 7,
+   "voice": "clone",
+   "ref": "Yawanci kodayaushe ka kan ji sautin ‘yan yawon shakatawa da masu talla. Labarin sauti da hasken to kawai kamar littafin labari ne.",
+   "hyp": "anyawanci koda yaushe ka kanji sautin ƴan yawan shakatawa da masu talla labarin sauti da haskento kawae kamar bin labari ne",
+   "wer": 0.5,
+   "cer": 0.10377358490566038
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 8,
+   "voice": "clone",
+   "ref": "Lakkha Singh ya kuma gabatar da Chhappan Bhog Bhajan. Singer da Raju Khandelwal yana rakiyarsa.",
+   "hyp": "lakar sings ya kuma gabata tha chap pan bog bijan sengedaraju canderal yana rakiyaza",
+   "wer": 0.8,
+   "cer": 0.22784810126582278
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 9,
+   "voice": "clone",
+   "ref": "Waɗannan ma'aurata na iya zaɓar yin shirin tallafi ga jaririn.",
+   "hyp": "waɗannan ma'urata na iya zaɓaryin shirin tallafi ga jaririn",
+   "wer": 0.2727272727272727,
+   "cer": 0.0196078431372549
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 10,
+   "voice": "clone",
+   "ref": "Ana matuƙar shawartar matafiya da su kasance masu lura da duk wani haɗarin mummunan yanayi wanda zai shafi yankin su domin za su iya shafar duk wani shirin tafiya.",
+   "hyp": "ana matukar shawartarma tafiya da su kasance masu lura da duk wani haɗarin mummunan yanayi wanda zai shafi yankinsu domin zasu iya shafar duk wani shirin tafiya",
+   "wer": 0.2413793103448276,
+   "cer": 0.007462686567164179
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 11,
+   "voice": "clone",
+   "ref": "Sarkin na Morocco ya sake gina garin kamar Daru l-Badya kuma 'yan kasuwar Sifen ne suka ba shi suna Casablanca wanda ya kafa cibiyoyin kasuwanci a can.",
+   "hyp": "sarkin na moroco ya sake gina garin kamar da ruvadia kuma yan kasuwar sifen ne suka bashi suna casa blance wanda ya kafa cibiyoyin kasuwance a can",
+   "wer": 0.32142857142857145,
+   "cer": 0.04918032786885246
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 12,
+   "voice": "clone",
+   "ref": "Rabuwa da sake haduwa iri dabam-dabam baya da gaba tsakanin gidan ruwan guda biyu a kowace karni.",
+   "hyp": "rabuwa da sake haɗuwa iri daban-daban baya da gaba tsakanin gidan ruwan guda biyu a kowace kani",
+   "wer": 0.2222222222222222,
+   "cer": 0.05063291139240506
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 13,
+   "voice": "clone",
+   "ref": "Wayewa al’ada ce guda wadda mutane da dama da ke zama da aiki tare na daukan nasu ce, al’umma.",
+   "hyp": "wayewa al'ada ce gudawa da mutane da dama da ke zama da aiki tare na ɗaukan nasu ce al'umma",
+   "wer": 0.14285714285714285,
+   "cer": 0.027777777777777776
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 14,
+   "voice": "clone",
+   "ref": "Wannan danshi ya zama dole don ƙirƙirar linta da rairayin bakin teku, waɗanda suka yi aiki a matsayin mazaunin namun daji.",
+   "hyp": "wannan danshi ya zama dole don kikirar liinta da rayi rayin bakin tekuwa ɗanda suka yi aiki a matsayin mazaunin namu daji",
+   "wer": 0.3333333333333333,
+   "cer": 0.06
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 15,
+   "voice": "clone",
+   "ref": "Lokacin da aka yi amfani da duk albarkatun da ke akwai ta yadda yakamata a tsakanin sassan ayyukan ƙungiya, kerawa da ƙwarewa na iya wucewa.",
+   "hyp": "lokacin da aka yi amfani da duk albarkatun da ke akwai ta yadda ya kamata a tsakanin sassan ayyukan ƙungiya kerawa da ƙwarewa na iya wucewa",
+   "wer": 0.08,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 16,
+   "voice": "clone",
+   "ref": "A yayin gwagwarmayar neman 'yanci da kungiyar Mau ta shirya, taron lumana da aka yi a garin ya haifar da kisan babban sarki Tupua Tamasese Lealofi III.",
+   "hyp": "a yayan gwagmaya neman yanci da ƙungiyar mau ta shirya taron lumana da aka yi agarin ya haifar da kisan babban sarki tukuwa ta ma sasaleya lofi iyelu",
+   "wer": 0.4074074074074074,
+   "cer": 0.12295081967213115
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 17,
+   "voice": "clone",
+   "ref": "Turai nahiya ce karama amma cike da kasashe masu yancin kansu. A tsari ana iya cewa yin tafiye-tafiye tsakanin kasashen na nufin sai ka nemi takardun izinin shiga da ratsa wuraren binciken takardun tafiya.",
+   "hyp": "turay na hiya ce karama amma ciki da kasashe masu yancin kansu a tsari ana iya cewa yan tafiye tafiye tsakanin kasashen na nufin sai kanemi takardon izinin shiga da ratsa wuraren binciken takardon tafiya",
+   "wer": 0.2571428571428571,
+   "cer": 0.029585798816568046
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 18,
+   "voice": "clone",
+   "ref": "Sauran zaɓin sun hada da Hoto Mafi Kyau, Darakta, Majigi, Tsara Tufafi, Gyaran fina-finai, Makin Asali, Tsara Shiri, Gyara Sauti, Haɗa Sauti da kuma Asalin Labari.",
+   "hyp": "sauran zaɓen sun haɗa da hoto mafi kyau da rabta majigi tsara tufafi gyaran fina-finai makin asali tsara shiri gyara sauti haɗa sauti da kuma asalin labari",
+   "wer": 0.14814814814814814,
+   "cer": 0.0234375
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 19,
+   "voice": "clone",
+   "ref": "Yayin da yake aiki a asibiti Liggins ya fara binciken aikin da bai dace ba a lokacin rashi.",
+   "hyp": "yayin da yake aiki a asibiti liggins ya fara binciken aikin da bai dace ba a lokacin rashi",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 20,
+   "voice": "clone",
+   "ref": "Jiya da safe a ƙasar Turkiyya, wani bom na cikin mota da aka tayar a hedikwatar ‘yansanda da ke Gaziantep, ya yi sanadiyyar mutuwar jami’an ‘yan sanda biyu tare da raunata wasu mutane sama da ashirin.",
+   "hyp": "ajiya da safe a kasata turkiya wani gan na cikin moata da aka taya a hedikwata yan sanda da ke gaziyan tef yayi sanadiya mutuwar jami'an yan sanda biyu tare da rauna ta wasu mutane sama da ashirin",
+   "wer": 0.40540540540540543,
+   "cer": 0.09433962264150944
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 21,
+   "voice": "clone",
+   "ref": "Cakuda busassun garin filawar guda biyu sannan yin amfani da wankakken hannu mara laima, sai ka dunkule su waje guda.",
+   "hyp": "cagu da busassun garin filawar guda biyu sannanya amfani da wankarken hannu maralaima sai ka dunkule su waje guda",
+   "wer": 0.35,
+   "cer": 0.041666666666666664
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 22,
+   "voice": "clone",
+   "ref": "Rahotannin talabijin sun nuna farin hayaki na fitowa daga shukar.",
+   "hyp": "rahotonnin talabijin sun nuna farin hayaki na fitowa daga shukar",
+   "wer": 0.1,
+   "cer": 0.01818181818181818
+  },
+  {
+   "tag": "OLD",
+   "lang": "ha",
+   "i": 23,
+   "voice": "clone",
+   "ref": "Tsirrai sun fi kyau idan suna muhallinsu na halitta, saboda haka guji zumuɗin tsige ko da samfur “daya ne kawai”.",
+   "hyp": "sirai sun fi cau idan suna muhallinsu na halitta saboda haka buji zumudin tsige ko da samfur daya ne kawai",
+   "wer": 0.2,
+   "cer": 0.06666666666666667
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 0,
+   "voice": "clone",
+   "ref": "Ebikola bwebiba nga bikozzesedwa bulungi mu kitongole, akuyiya n’amagezi ibera bijja kukola bulungi",
+   "hyp": "ebikola bwebiba nga bikozeseddwa bulungi mu kitongole akuyiya n'amagezi beera bijja kukola bulungi",
+   "wer": 0.14285714285714285,
+   "cer": 0.047058823529411764
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 1,
+   "voice": "clone",
+   "ref": "Kituletedde eggaali y’omukka, emotoka, nebirala bingi ebikozesebwae mubyentambula.",
+   "hyp": "kituleetedde eggaali yomukka emmotoka n'ebirala bingi ebikozesebwa mu byentambula",
+   "wer": 0.8888888888888888,
+   "cer": 0.04225352112676056
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 2,
+   "voice": "clone",
+   "ref": "Ebifo ebinene nga odda mu manbuka bibeerwamu kitono ate nga ebimu kyenkana nsiko omutebeerwa muntu.",
+   "hyp": "ebifo ebinene nga odda mu mambuka bibeerwamu kitono ate ng' ebimu kyenkana nsi ko omutebeerwa muntu",
+   "wer": 0.26666666666666666,
+   "cer": 0.023809523809523808
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 3,
+   "voice": "clone",
+   "ref": "Emmere nyingi eya Abagirimani ebeekinga erimu almonds, hazelnuts, ne ensigo z’emiti endala. Keeki ezimanyidwa zitera okukwatagana n’ekikopo kya kaawa okusingira ddala.",
+   "hyp": "emmere nnyingi eya abagirimaani ebekinda eri mu allmons hasems ne ensigo z'emiti endala keeki ezimanyidwa zitera okukwatagana n'ekikopo kya kaawo osingira ddala",
+   "wer": 0.391304347826087,
+   "cer": 0.09929078014184398
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 4,
+   "voice": "clone",
+   "ref": "Kyokuleeti ayokya ali kumutindo gw’eBelgium. Ebyookunywa byebibala bya beeyi naye bisukulumu.",
+   "hyp": "kyokuleeti ayocha ali ku mutindo gwe belgium eby'okunywa by'ebibala byabeerinaye bisukulumu",
+   "wer": 0.8333333333333334,
+   "cer": 0.05
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 5,
+   "voice": "clone",
+   "ref": "Beera mwesimbu nga ogoba abasajja abakwaana, era tewelarikirira kukyosazeewo (oba ebyobuwangwa byawukana oba nedda, tekikukirizisa!).",
+   "hyp": "beera mu esimbu nga ogwo oba abasajja abakwana era tewelalikirira ku kyosazeewo oba ebyobuwangwa byawukana oba nedda tekikukirizisa",
+   "wer": 0.5333333333333333,
+   "cer": 0.04424778761061947
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 6,
+   "voice": "clone",
+   "ref": "Mu kaseera kano ekebyafaayo bya bulaaya, Eklezia yabakatoliki eyala egagawadde nga yamanyi yafuuka yakwekebejebwa.",
+   "hyp": "mu kaseera kano ekebyafaayo bya bulaaya eklezia yabakatoliki eyala egagawadde nga yamanyi yafuuka yakwekebejebwa",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 7,
+   "voice": "clone",
+   "ref": "Ekyeggulo ekyangu ekimanyikidwa, naddala mu budde bwomusana, lwelu Pa amb Oli: Omugaati omuli omuzigo gw'omuzabbibu, ennyanya, n'ebyongerwako ebirala okugeza omuzigo, ekyenyanja kya tuna n'ebirala.",
+   "hyp": "ekyeggulo ekyangu ekimanyikidwa naddala mu budde w'omusana lwe lupa ambuoli omugaati omuli omuzigo gw'omuzabbibu ennyanya nebyongerwako ebirala obweza omuzigo ekinyanja kyatuna n'ebirala",
+   "wer": 0.4074074074074074,
+   "cer": 0.042682926829268296
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 8,
+   "voice": "clone",
+   "ref": "Nga omwezi bwe gusika ensi, nereeterawo emiyaga, ne Milky way bweeteeka amaanyi ku Sagittatius galaxy.",
+   "hyp": "nga omwezi we gusika ensi n'ereeterawo emiyaga ne milkiwa egweteeka amaanyi ku sagitatus galaxy",
+   "wer": 0.4666666666666667,
+   "cer": 0.08235294117647059
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 9,
+   "voice": "clone",
+   "ref": "Engambo yaziyise “lugambo lwa byabufuzi nakwesiruwaza”.",
+   "hyp": "engambo yaziyise lugambo lwabyabufuzi nakwe esiruwaza",
+   "wer": 0.5,
+   "cer": 0.02127659574468085
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 10,
+   "voice": "clone",
+   "ref": "Abakyaala. Kikubirizibwa eri abakyaala bonna abatambula okwogera nti bafumbo, ngatebafudeyo ku ngeri gyebayimiridde mu bufumbo bwabwe.",
+   "hyp": "abakyala kikubirizibwa eri abakyala bonna abatambula okwogera nti bafumbo nga tebafuddeyo ku ngeri gye bayimiridde mu bufumbo bwabwe",
+   "wer": 0.375,
+   "cer": 0.02586206896551724
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 11,
+   "voice": "clone",
+   "ref": "Entambula ya ebidduka gwe musomo ogukwata ku buli nvuga eya derreva sekinoomu n’ebidduka byaabwe wakati w’ebiffo bibiri n’engeri jebakolaganamu awamu.",
+   "hyp": "entambula ya ebidduka gwe musomo ogukwata ku buli nvuga eya dereva sekinomu n'ebidduka byabwe wakati w'ebifo bibiri n'engeri gyebakolaganamu awamu",
+   "wer": 0.21739130434782608,
+   "cer": 0.047244094488188976
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 12,
+   "voice": "clone",
+   "ref": "Swirl pawuda enkalu ebbiri wamu era n'engalo enyonjo nga mbisi, zikamulire mu mupiira.",
+   "hyp": "swir powuda enkalu ebbiri wamu era nengalo enyonjo nga mbisi zikamulire mu mupiira",
+   "wer": 0.2857142857142857,
+   "cer": 0.028169014084507043
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 13,
+   "voice": "clone",
+   "ref": "Atomu ezimu zirina obutundutundu ekitegeeza nti zisobola okumenyekamenyeka nga tezasiddwayasiddwa.",
+   "hyp": "atomu ezimu zirina obutundutundu ekitegeeza nti zisobola okumenyekamenyeka nga tezasiddwa yasiddwa",
+   "wer": 0.2,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 14,
+   "voice": "clone",
+   "ref": "Zino embalama zenyanja olumu ziba zijudde abamaka n’oluseregende lwamaduuka amalungi nga okuwuga kuliko obukkumi obwa gulugulu",
+   "hyp": "zino embalaama zenyanja olumu ziba zijjudde abamakka n'oluseregende lwamadduuka amalungi nga okuwuga kuliko obukumi obwagulugulu",
+   "wer": 0.4117647058823529,
+   "cer": 0.045454545454545456
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 15,
+   "voice": "clone",
+   "ref": "Okukyuusa mundagabutonde y'obutafaali bw’obuwuka kyoka kyekisobola okusigibwa abaana, ng’ate enkyuukakyuuka mubutafaali awalala kisobola okuleeta okuffa kw’obutafaali obwa kansa.",
+   "hyp": "okukyusa mundaga butonde obutafaali bw'obuwuka kyokakyoka kyokakyuka mu butafaali awalala kisobola okuleeta okufa kw'obutafaali obwa kansa",
+   "wer": 0.5454545454545454,
+   "cer": 0.22580645161290322
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 16,
+   "voice": "clone",
+   "ref": "Oluyitale nalwo lulimi lwabulijo olukozesebwa abasing abakolera mu America wade nga Olulatini lusinga kukozesebwa nyo mumikolo jediini.",
+   "hyp": "oluyitale nallulimi lwa bulijjo olukozesebwa abakolera mu america wade nga olulatini lusinga kukozesebwanyo mu mikolo gyeddiini",
+   "wer": 0.47058823529411764,
+   "cer": 0.11016949152542373
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 17,
+   "voice": "clone",
+   "ref": "Embalama zonna ezisinga za musenyu naye nga nnungi okuwugira mu atte nga ezisinga zirina ebisiikirize ebivva ku miti jja pohutukawa.",
+   "hyp": "embalaama zonna ezisinga za musenyu naye nga nungi okuwugiramu ate ng'ezisinga zirina ebisiikirize ebiva ku miti ja powutukawa",
+   "wer": 0.45,
+   "cer": 0.0625
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 18,
+   "voice": "clone",
+   "ref": "Endabikka y’ebizimbe ebiwanvvu mu Hong Kong bifanana nga chatti emasamasa elabikilwa ku mazzi g’omwalo gu Victoria.",
+   "hyp": "endabika y'ebizimbe ebiwanvu mu hong kong bifaanana nga choti emasamasa erabikirwa ku mazzi g'omwalo gu victoria",
+   "wer": 0.2777777777777778,
+   "cer": 0.07216494845360824
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 19,
+   "voice": "clone",
+   "ref": "Omukulebeze era omukyala asooka mu Argentine Lady Christina Fernandez de Kirchner yalangirira nga bwagenda okwesimbawo ku bwa puleidenti jjo akawungezi mu La Plate, ekibuga ekiri kilomita attaano mailo asatu okuv amu Buenos Aires",
+   "hyp": "omukulebeze era omukyala asooka mu argentine lardi kristina fernandez de kachner yalangirira nga bwagendo okwesimbawo kulwa pleydentijjo akawungeezi mu la plati ekibuga ekiri kilomita aa meiru asatu okuvamu bwenos aires",
+   "wer": 0.45454545454545453,
+   "cer": 0.10714285714285714
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 20,
+   "voice": "clone",
+   "ref": "Tekiri kyokka yadde, okugezesa, era okugezesa kiba kigezo ekikozesebwa okujjamu ekimu oba okusingawo ebiteberezebwa okusoboka, okubuuza ebibuuzo, n'okwetegereza nakyo kirungamya okunoonyereza kwa ssaayansi.",
+   "hyp": "ekiri kyokka yadde okugezesa era okugezesa kiba kigezo ekikozesebwa okugjamu ekimu oba okusingawo ebiteberezebwa okusoboka okuguuza ebiguuzo n'okwetegereza nakyo kirungamya okunoonyereza kwa ssayansi",
+   "wer": 0.20833333333333334,
+   "cer": 0.028089887640449437
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 21,
+   "voice": "clone",
+   "ref": "Engeri emu emanyikidwa ekyasinze okwolesa omugaso gwokutabagana kwekukolawo engeri eyamba abaana bakateyamba era ngatebalina mwasirizi, abasulibwawo,abateesobola, abakabasanyizibwa abatakula nabantu bakulu ngabakuzibwa.",
+   "hyp": "engeri emanyikidwa ekyasinza okolesa omugaso gokutabagana kwekukolawo engeri yeyamba abaana bakateyamba era nga tebalina mwasirizi abasuribwawo abatesa abasanyizibwa abatakula nbantu bakulu nga bakuzibwa",
+   "wer": 0.5909090909090909,
+   "cer": 0.09230769230769231
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 22,
+   "voice": "clone",
+   "ref": "Abanoonyereza okuva mu setendekero wa Princeton mu United States ne sentendekero wa Uppsalamu Buswiidi gayogedde ku bikka ebipya ebilabiseewo mu Mirembe ebiri, wadde nga enkola eno ekirizibwaamu okutwaala akabanga akanene, olw’okuzaala wakati w’ekika kya Darwin Finch, Geospiza fortes, ne cactus finch atambula, Geospiza conirostris.",
+   "hyp": "abanoonyereza okuva mu setendekero wa prince teton mu united states ne setendekero wa upi salamu buswidi gayogedde ku bikka ebipya ebirabisewo mu mirembe ebiri wadde nga enkola eno ekirizibwamu okutwala akabanga akanene olostric jinci atambula geospeza ponyloustrec nchi atambula geospeza",
+   "wer": 0.5217391304347826,
+   "cer": 0.2375886524822695
+  },
+  {
+   "tag": "OLD",
+   "lang": "lg",
+   "i": 23,
+   "voice": "clone",
+   "ref": "Mu mambuka ekitundu kyasalwako aba Sahel, naye ate mu maserengeta ne mubukiika ddyo bwa semayanja wa Atlanta.",
+   "hyp": "mumambuka ekitundu kyasalwako abasahel naye ate mu maserengeta ne mu bukiikaddyo bwassemayanja wa atlanta",
+   "wer": 0.47058823529411764,
+   "cer": 0.01098901098901099
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 0,
+   "voice": "clone",
+   "ref": "njye: nanjye",
+   "hyp": "injye nanjye",
+   "wer": 0.5,
+   "cer": 0.1
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 1,
+   "voice": "clone",
+   "ref": "mu bitaramo haba ibya live na Playback",
+   "hyp": "utaramo haba ibyaride na brebaji",
+   "wer": 0.7142857142857143,
+   "cer": 0.34375
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 2,
+   "voice": "clone",
+   "ref": "Uru rurabo rufite impumuro nziza.",
+   "hyp": "urururabo dufte impumuro nziza",
+   "wer": 0.6,
+   "cer": 0.07142857142857142
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 3,
+   "voice": "clone",
+   "ref": "Akandi kana bita “Bebe” kahawe amazina ya Cyomoro Mugisha Victory",
+   "hyp": "şakandikanani daririkawekanazınayaçomorumuzişabişdorci",
+   "wer": 1.0,
+   "cer": 0.42592592592592593
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 4,
+   "voice": "clone",
+   "ref": "Abandi babyina we yari yiryamiye mu kibuga rwagati :.",
+   "hyp": "abandi babyinawe yari iryamiye mu kibuga rwa gati",
+   "wer": 0.625,
+   "cer": 0.023255813953488372
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 5,
+   "voice": "clone",
+   "ref": "Ibishyimbo byuzuyemo intingamubiri nyinshi.",
+   "hyp": "ibishimgo byuzuyemo intingamubiri nyinshi",
+   "wer": 0.25,
+   "cer": 0.05128205128205128
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 6,
+   "voice": "clone",
+   "ref": "yo kwibuka ku nshuro ya makumyabiri",
+   "hyp": "yo kwibuka ku musuro wa kina makumyabiri",
+   "wer": 0.5,
+   "cer": 0.26666666666666666
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 7,
+   "voice": "clone",
+   "ref": "umugore mukuru ni umukire cyane muri Afurika y’Epfo",
+   "hyp": "umugore mukuru ni umukire cyane muri afurika y'epfo",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 8,
+   "voice": "clone",
+   "ref": "Inzobere mu miterere n’imibereho ishingiye ku gitsina (Sexologue)",
+   "hyp": "inzobere mu miterere n'imibereho ishingiye ku gitsina sehologo",
+   "wer": 0.1111111111111111,
+   "cer": 0.05454545454545454
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 9,
+   "voice": "clone",
+   "ref": "Ibi ntibizongera kubaho ukundi cyane",
+   "hyp": "ibi ntibizongera kubaho ukundi cyane",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 10,
+   "voice": "clone",
+   "ref": "Muhire Kevin akurikiwe na Mutijima Janvier.",
+   "hyp": "muhire kevin akurikiwe na mutijima janvier",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 11,
+   "voice": "clone",
+   "ref": "cyangwa se niba badahari hakaba hari amakuru azwi ku bijyanye n’aho baba",
+   "hyp": "cyangwa se niba badahari hakaba hari amakuru azwi ku bijyanye naho baba",
+   "wer": 0.15384615384615385,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 12,
+   "voice": "clone",
+   "ref": "Ariko aza gusuzuma uko bikorwa",
+   "hyp": "ariko aza gusuzuma uko bikorwa",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 13,
+   "voice": "clone",
+   "ref": "Abwira umugabo we ko batazabana kereka abanje kwica uwo mwana.",
+   "hyp": "abwira umugabo we ko batazabana kereka abanje kwica uwo mwana",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 14,
+   "voice": "clone",
+   "ref": "Turi mu gihe cy'isarurwa.",
+   "hyp": "turi mu gihe cyisarurwa",
+   "wer": 0.4,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 15,
+   "voice": "clone",
+   "ref": "Ndashaka guhindura imikorere",
+   "hyp": "ndashaka guhindura imikorere",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 16,
+   "voice": "clone",
+   "ref": "Umunsi bazaba basoje amasomo bazaba bafite ubushobozi buhagije",
+   "hyp": "umunsi bazaba basoje amasomo bazaba bafite ubushobozi buhagije",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 17,
+   "voice": "clone",
+   "ref": "bavuze ko bamwifurije kuruhukira mu mahoro kandi ko nabo bazamusanga yo",
+   "hyp": "bavuze ko bamwifurije ku ruhukiro mu mahoro kandi ko nabo bazamusangayo",
+   "wer": 0.36363636363636365,
+   "cer": 0.01639344262295082
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 18,
+   "voice": "clone",
+   "ref": "Inshuti zanjye zose",
+   "hyp": "ninshuti zanjye zose",
+   "wer": 0.3333333333333333,
+   "cer": 0.058823529411764705
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 19,
+   "voice": "clone",
+   "ref": "Iyi ndirimbo nshaka kuzashyira hanze yararangiye igisigaye ni ukuyishyira hanze gusa.",
+   "hyp": "iyi ndirimbo nshaka kuzashyira hanze yarangiye igisigaye ni kuyishyira hanze gusa",
+   "wer": 0.18181818181818182,
+   "cer": 0.04054054054054054
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 20,
+   "voice": "clone",
+   "ref": "aya masaha si meaza ku myigire.",
+   "hyp": "mu rwanda na leta zonwiza",
+   "wer": 1.0,
+   "cer": 0.8
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 21,
+   "voice": "clone",
+   "ref": "mu Rwanda na Leta Zunze Ubumwe z’Amerika",
+   "hyp": "abana na leta zunze uumwe za merika",
+   "wer": 0.625,
+   "cer": 0.18181818181818182
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 22,
+   "voice": "clone",
+   "ref": "ryasubije umubano w’u Rwanda n’u Bufaransa mu buryo?",
+   "hyp": "byasubije umubano w'u rwanda n'ubufaransa mu buryo",
+   "wer": 0.3,
+   "cer": 0.023809523809523808
+  },
+  {
+   "tag": "OLD",
+   "lang": "rw",
+   "i": 23,
+   "voice": "clone",
+   "ref": "Leta yaduhaye amahirwe yo kwiga, twiteguye kwigira no guteza imbere igihugu cyacu.",
+   "hyp": "leta yaduhaye amahinrwe yo kwiga twiteguye kwigira no guteza imbere igihugu cyacu",
+   "wer": 0.08333333333333333,
+   "cer": 0.014492753623188406
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 0,
+   "voice": "clone",
+   "ref": "Kutumia meli kusafirisha bidhaa kwa kiasi kikubwa ilikuwa njia bora zaidi ya kusafirisha halaiki ya watu na bidhaa nyingi baharini.",
+   "hyp": "hutumia meli kusafirisha bidhaa kwa kiasi kikubwa ilikuwa njia bora zaidi ya kusafirisha halaiki ya watu na bidhaa nyingi baharini",
+   "wer": 0.05,
+   "cer": 0.009009009009009009
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 1,
+   "voice": "clone",
+   "ref": "Ugonjwa huo hubebwa na nguruwe, kisha huhamia kwa binadamu kupitia mbu.",
+   "hyp": "ugonjwa huo hubebwa na ngurue kisha huhamia kwa binadamu kupitia mbu",
+   "wer": 0.09090909090909091,
+   "cer": 0.01694915254237288
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 2,
+   "voice": "clone",
+   "ref": "Iwapo umetazama sinema ya Hazina ya Kitaifa, huenda ukafikiri ramani ya hazina iliandikwa nyuma ya Tangazo la Uhuru.",
+   "hyp": "dokumete samasti hesine tei povedea pirvanii hesinet neditedineen dasdoku",
+   "wer": 1.0,
+   "cer": 0.7010309278350515
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 3,
+   "voice": "clone",
+   "ref": "Upande wa kaskazini na mahali rahisi kufika kuna mji wa mahaba na wa kuvutia, uliofanywa maarufu na wageni baada ya kusimulia mapambo yake ya kung'aa kama yalivyorekodiwa na Lord Byron.",
+   "hyp": "upande wa kaskazini na mahali rahisi kufika kuna mji wa mahaba na wa kuvutia uliofanywa maarufu na wageni baada ya kusimulia mapambo yake ya kung'aa kama yalivyorekodiwa na lord bron",
+   "wer": 0.03225806451612903,
+   "cer": 0.006535947712418301
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 4,
+   "voice": "clone",
+   "ref": "Wanandoa hawa wanaweza kuchagua kutengeneza mpango wa ulezi wa mtoto wao.",
+   "hyp": "wanandwa hawa wanaweza kuchagua kutengeleza mpango wa ulezi wa mtoto wao",
+   "wer": 0.18181818181818182,
+   "cer": 0.03225806451612903
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 5,
+   "voice": "clone",
+   "ref": "Vilevile, kwa kuwa na visa ya Schengen, huhitaji kutoa maombi ya visa kwa kila nchi iliyo memba wa Schengen kivyake, hivyo kuokoa muda, pesa na nyaraka.",
+   "hyp": "ossteneikeitomodie isiranički ilone nosčeniije ižidepokoniapesannra",
+   "wer": 1.0,
+   "cer": 0.680327868852459
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 6,
+   "voice": "clone",
+   "ref": "Mwishowe, kuna paka wengi wadogo (wakiwemo paka huru vipenzi) ambao hula mawindo madogomadogo ambayo ni mengi, kama wadudu, panya, mijusi, na ndege.",
+   "hyp": "mwishowe kuna paka wengi wadogo wakiwemo paka huru vipenzi ambao hula mawindo madogo madogo ambayo ni mengi kama wadudu panya mijusi na ndege",
+   "wer": 0.09090909090909091,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 7,
+   "voice": "clone",
+   "ref": "Tunakubaliana na taarifa ya USOC kwamba masilahi ya wanariadha na vilabu vyetu, na spoti yao, huenda yakashughulikiwa vyema kwa kusonga mbele na mabadiliko ya maana ndani ya shirika letu, badala ya kughairi vyeti.",
+   "hyp": "tunakubaliana na taarifa ya uso kwamba masilahi ya wanariadha na vilabu vyetu na spoti yao huenda yakashughulikiwa vyema kwa kusonga mbele na mabadiliko ya maana ndani ya shirika letu badala ya kughairi vyeti",
+   "wer": 0.030303030303030304,
+   "cer": 0.005649717514124294
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 8,
+   "voice": "clone",
+   "ref": "Katika siku zake za mwanzo mwanzo, onyesho hilo liliwasilishwa tu kwenye wavuti ya muda mrefu ya redio ya intaneti ya TogiNet, wavuti iliyozingatia mazungumzo ya redioni.",
+   "hyp": "katika siku zake za mwanzo mwanzo onyesho hilo liliwasilishwa tu kwenye wavuti ya muda mrefu ya redio ya intaneti ya tognet wavuti iliyozingatia mazungumzo ya redioni",
+   "wer": 0.038461538461538464,
+   "cer": 0.007042253521126761
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 9,
+   "voice": "clone",
+   "ref": "Fikiria kuhusu njia ya utelezaji kwa theluji kama njia mfanano ya kukwea.",
+   "hyp": "fikiria kuhusu njia ya utelezaji kwa theruji kama njia mfanano ya kukwea",
+   "wer": 0.08333333333333333,
+   "cer": 0.01639344262295082
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 10,
+   "voice": "clone",
+   "ref": "Mabadiliko ya uchangaji ya utengaji na uchanganyaji tena huku na huko kati ya vidimbwi hivyo viwili kwa kila kizazi.",
+   "hyp": "akingaki yakingaji amaniakitima akokunakopaka alibiniilalilli kwakilakuzazi",
+   "wer": 1.0,
+   "cer": 0.5257731958762887
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 11,
+   "voice": "clone",
+   "ref": "Mikondo ya mawimbi ya maji ni yale yanayorudi kutokwa kwa mawimbi yanayoachana ufukoni, aghalabu mwambani au mahali sawa.",
+   "hyp": "mkombo ya mawingi amajii hale nayo kutoka kwa mawini nayowachana aukukoja kalabu mambala au mahali sawa",
+   "wer": 0.7222222222222222,
+   "cer": 0.28431372549019607
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 12,
+   "voice": "clone",
+   "ref": "Duvall, ambaye ameolewa na ana watoto waliokomaa, hakuacha hisia kubwa kwa Miller, ambayehadithi ilimhusu.",
+   "hyp": "duval ambaye ameolewa na ana watoto waliokomaa akuacha hisia kubwa kwa mile ambaye hadithi ilimhusu",
+   "wer": 0.35714285714285715,
+   "cer": 0.0449438202247191
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 13,
+   "voice": "clone",
+   "ref": "“Hii haitakuwa kwaheri. Huku ni kufungwa kwa sura moja na kufunguliwa kwa nyingine.”",
+   "hyp": "",
+   "wer": 1.0,
+   "cer": 1.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 14,
+   "voice": "clone",
+   "ref": "Oliver Sacks, katika gazeti lake Hotuba ya Rais, alionyesha namna watu ambao hawawezi kuelewa hotuba kutokana na uharibifu wa ubongo hata hivyo wana uwezo kwa kutathmini ukweli kwa usahihi.",
+   "hyp": "dosaks katika gaziti la kihotubwa ya rais halionyesha namna watu ambao hawaezikuede wa hotuba kutokana na uharibifu wa ubombo hata hivyo wanaowezo kwa kutasiri kweli kwa usahiki",
+   "wer": 0.4827586206896552,
+   "cer": 0.13924050632911392
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 15,
+   "voice": "clone",
+   "ref": "Hakuna kingine kinachoweza kuonekana ila anga safi na nzuri huko juu na milima mingi inayolizunguka. Ni machache sana ya dunia hii yanayoweza kuonwa au kusikiwa ndani ya pango hili.",
+   "hyp": "hakuna kingine kinachoweza kuonekana ila anga safi na nzuri huko juu na milima mingi inayolizunguka ni machache sana ya dunia hii yanayoweza kuonwa au kusikiwa ndani ya pango hili",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 16,
+   "voice": "clone",
+   "ref": "Danielle Lantagne, mtaalamu wa UN kuhusu ugonjwa huo, alisema kuna uwezekano mkurupuko huo ulisababishwa na walinda amani.",
+   "hyp": "taitanaho tkeseaostano ptkogoisubabisunoinawae",
+   "wer": 1.0,
+   "cer": 0.7087378640776699
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 17,
+   "voice": "clone",
+   "ref": "Mimea inaonekana bora ikiwa katika mazingira ya asili, kwa hivyo epuka kishawishi cha kutoa hata kiolezo \"kimoja tu\".",
+   "hyp": "mimea inaonekana bora ikiwa katika mazingira ya asili kwa hivyo epuka kishawishi cha kutoa hata kiolezo kimoja tu",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 18,
+   "voice": "clone",
+   "ref": "Mkakati ulikuwa na ufanisi, kukatisha vifaa muhimu vya kijeshi na kiraia, ingawa kizuizi hiki kilikiuka sheria ya kimataifa ambayo inakubaliwa kwa jumla iliyoratibiwa na mikataba kadhaa ya kimataifa katika karne mbili zilizopita.",
+   "hyp": "mkakati ulikuwa na ufanisi kukatisha vifaa muhimu vya kijeshi na kiraia ingawo kizuizi hiki ilikiuka sheria ya kimataifa ambayo inakubaliwa kwa jumla iliyoratibiwa na mikataba kadhaa ya kimataifa katika karni mbili zilizopita",
+   "wer": 0.09375,
+   "cer": 0.015384615384615385
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 19,
+   "voice": "clone",
+   "ref": "Wapiga picha baadaye walichukua nafasi ya mwanamke mzee kwani alihitaji kwenda haja. Mendoza alivamiwa kwa risasi.",
+   "hyp": "oeloaseekuiieenaaleneotalaeokaesasa",
+   "wer": 1.0,
+   "cer": 0.7525773195876289
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 20,
+   "voice": "clone",
+   "ref": "Huku chanjo moja ya majaribio ikionekana kupunguza vifo kutokana na Ebola, hadi kufikia sasa, hakuna dawa zimeonyeshwa dhahiri kufaa kutibu maambukizo yaliyoko.",
+   "hyp": "huku chanjo moja ya majaribio ikionekana kupunguza vifo kutokana na ebola hadi kufikia sasa hakuna dawa zimeonyeshwa dhahiri kufaa kutibu maambukizo yaliyopo",
+   "wer": 0.045454545454545456,
+   "cer": 0.007352941176470588
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 21,
+   "voice": "clone",
+   "ref": "Mashapo yalikuwa muhimu kwa kuunda mafungu ya mchanga na pwani, ambazo zilitumika kama makao ya wanyamapori.",
+   "hyp": "asapoyalikuamulimukakoudamakunguyamucangana payanbazotitiitatamamakayaornamakal",
+   "wer": 1.0,
+   "cer": 0.31868131868131866
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 22,
+   "voice": "clone",
+   "ref": "Matangazo ya mara kwa mara katika Metro hufanywa tu kwa Kitalani, lakini usumbufu usiopangwa hutangazwa kwa mifumo otomatiki kwa kutumia lugha mbalimbali zikiwemo Kihispania, Kiingereza, Kifaransa, Kiarabu na Kijapanisi.",
+   "hyp": "nazo na mara mara katika misowa kufanya kupwa kufalani lapini tundufu usio kwamba utangaza kwa mkubwa utomatiki kwa kufumia duka mbalimbali zikiwemo kihispania kiingereza kifaransa kiarabu na kijafanisi",
+   "wer": 0.5862068965517241,
+   "cer": 0.22994652406417113
+  },
+  {
+   "tag": "OLD",
+   "lang": "sw",
+   "i": 23,
+   "voice": "clone",
+   "ref": "Makundi ya simba hutenda kama makundi ya mbwa mwitu au mbwa, wanyama ambao kwa kushangaza ni sawa na simba (lakini si paka wengine wakubwa) kitabia, na pia ni hatari kwa mawindo yao.",
+   "hyp": "deesivaucindekonoakugeondamut aungajamanvalkakasangrázanisáwanesibanekinisipatajiniakulottevjenekie nhátterikamavidojalo",
+   "wer": 1.0,
+   "cer": 0.5342465753424658
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 0,
+   "voice": "clone",
+   "ref": "Ìtàkùn Ìròyìn ìdárayá tí a mọ̀ sí TMZ jẹ́ kó yé pé àayàwòrán náà dá ọkọ̀ òun dúró lẹ́gbẹ̀ẹ́ kejì Sepulveda Boulevard, ó sì gbìyànjú láti ya àwòránibi ìdánidúró àwọn ọlọ́pàá kí ó tó sọdá sí òdì kejì tí ó sì tẹ̀síwájú, ní èyí tí ó mú kí àwọn ọlọ́pàá òpópónà California tí wọn n ṣe ètò sún kẹrẹ̀ fà kẹrẹ ọkọ dáa dúró kí o padà ní ẹ̀ẹ̀méj.",
+   "hyp": "tkrdrytí amọsí tjẹ kyrd ọkọlti yránb ìdánidr àwọn ọlọp kí o tsọd tí dkj tí ó sìtẹsíwjú n t ó mú kí àwọn ọlọp ọpọkn tlfna tí wọn ṣe tsùn kẹrẹfkẹrẹ ọkọddr kí padà ní ẹmẹjẹ",
+   "wer": 0.7971014492753623,
+   "cer": 0.5303030303030303
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 1,
+   "voice": "clone",
+   "ref": "Ọfíìsì Gómínà sọ pé mọ́kàndínlógún nínú àwọn tí ó fi ara pa jẹ́ ọlọ́pàá.",
+   "hyp": "ọ̀fíìsì gómìnà sọ pé mọ́kàndínlógún nínú àwọn tí ó fi ara pa jẹ́ ọlọpà",
+   "wer": 0.21428571428571427,
+   "cer": 0.06896551724137931
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 2,
+   "voice": "clone",
+   "ref": "Lóòótọ́, Al ni ìtumọ̀ ìtàn sáyẹnsì, Al ṣe ìdásílẹ̀ ẹ̀ka Kọǹpúta Sayẹǹsì kan tí ó ṣe pàtàkì púpọ̀, tí ó ń ní ṣe pẹ̀lú ìwà, ẹkọ́ àti ìlò ọgbọn inú ẹni pẹ̀lú ẹ̀rọ.",
+   "hyp": "lóòótọ a ní ìtumọ̀ ìtàn sáyẹnsì aṣe ìdásílẹ ẹ̀ka kọmpútà sáyẹnsì kan tí ó ṣe pàtàkì pupọ̀ tí ó níṣe pẹ̀lú ìwà àraka àti ìlò ọbọ nínú ẹni pẹ̀lú ẹ̀rọ",
+   "wer": 0.45454545454545453,
+   "cer": 0.14634146341463414
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 3,
+   "voice": "clone",
+   "ref": "Lọ́sẹ̀ tó kọjá, METI kéde pé iléeṣẹ́ Apple ti fi ìṣẹ̀lẹ̀ ìgbónájù mẹ́rìnlélọ́gbọ̀n tó òhun léti, èyí tí iléeṣẹ́ pè ní “àìkójú-òsùwọ̀n.”",
+   "hyp": "lọ́sẹ̀ tó kọjá méti kéde pé iléiṣẹ́ apro ti fi ìṣẹ̀lẹ̀ ìgbónájú mẹ́rìnlélọ́gbọ̀n tóun létì èyí tí iléiṣẹ́ pé ní àikójú òsùnràn",
+   "wer": 0.4782608695652174,
+   "cer": 0.1388888888888889
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 4,
+   "voice": "clone",
+   "ref": "Cochamó Valley - Gbajúgbajà òkè ni Chile, tí a tún mọ̀ sí Yosemite ti Gúsù Amẹ́ríkà, pẹ̀lú onírúurú ògiri akọ òkúta àti òkúta sóńsó.",
+   "hyp": "cọchamovalleì gbájúgbajà ọkè ni chilé tí a tún mọ̀ sí o semi teti gúúsù amerika pẹ̀lú onírú giri àkọ òkúta àti okúta sanso",
+   "wer": 0.6521739130434783,
+   "cer": 0.2
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 5,
+   "voice": "clone",
+   "ref": "Ilẹ́-ẹ̀kọ́ fún òdodo àti ìjọba tiwantiwan ti Haiti ti tọ́ka sí àwọn ìwádìí olómìnira tí ó dá àbá pẹ́ ikọ́ ọmọ ogun ti Nepal fún àlàáfíà ní UN pẹ̀lú àìmọ̀ kó àrùn náà wọ Haiti.",
+   "hyp": "ilé ẹ̀kọ́ fún odò àti ìjọba twtw tí haiti ti tọ́ka sí àwọn ìwádìí olómìnira tí ó dá àbá pé ikọ ọmọ ogun ti napal fún àlàáfíà níohun pẹ̀lú àìmọ̀ kó àrùn náà wọ haiti",
+   "wer": 0.25,
+   "cer": 0.12949640287769784
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 6,
+   "voice": "clone",
+   "ref": "Ti o ba fe sunmo ibi ti idije ti n sele o gbodo tete de ibi ipago lati ri aaye si ibi ti o sunmo orin kiko.",
+   "hyp": "tí o bá fẹ́ sùnmọ̀ ìbi ti idíìje ti ń ṣelẹ̀ o gbódó tétè de ibi ìpago láti rí àyè sí ibi tí o súnmọ orin kiko",
+   "wer": 0.6296296296296297,
+   "cer": 0.35
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 7,
+   "voice": "clone",
+   "ref": "Oúnjẹ alẹ́ tí ó gbajúgbajà pàápàá jùlọ ní àkókò yìí ni Pa amb Oil: búrẹ́dì pẹ̀lú olive oil, tòmátì, ati èyíkéyì ohun tí ẹnu ń jẹ́ bí i wàrà, ẹja tuna abbl.",
+   "hyp": "oúnjẹ alẹ́ tí ó gbájúgbàjà páápá jùlọ̀ ní àkókò yìí nípa am oi bredì pẹ̀lú olive ori tomatì àti èyíkéyì oun tí ẹnu jẹ bí ìwára ẹjatunà abọ̀",
+   "wer": 0.59375,
+   "cer": 0.21008403361344538
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 8,
+   "voice": "clone",
+   "ref": "Ẹ̀kún àwọn kristali wọ̀nyí bá ti ìtọ̀ àwọn ẹran ọ̀sìn to kóo nígbàtí a fi wọn wéra pẹ̀lú infrared spectroscopy (FTIR.",
+   "hyp": "ẹkùn àwọn crystali wọ nígbá ti ìtọ àwọn ẹran òsìn toko nígbà tí a fi wọn wéra pẹlú infrarat petroscop teros",
+   "wer": 0.6190476190476191,
+   "cer": 0.22105263157894736
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 9,
+   "voice": "clone",
+   "ref": "Kò tí ì le lo àwọn òògùn tó nílò láti borí ìnira rẹ̀ níbí wọ́n se ti fòfin dèwọ́n nínú ìdíje.",
+   "hyp": "kò tí ìrìlò àwọn ogùn tó nílò láti borí ìnira rẹ̀ níbí wọ́n ṣe ti fòfin ndẹ wọn nínú ìdíje",
+   "wer": 0.3333333333333333,
+   "cer": 0.125
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 10,
+   "voice": "clone",
+   "ref": "Àwọn obìnrin: wọ́n se àlàkalẹ̀ pé obìnrin kóbìnrin tó bá rìnrìnàjò sọ pé àwọ́n ti sègbáyàwó láìfi irú ipò ẹni bẹ́ẹ̀ se.",
+   "hyp": "àwọn obìnrin wọn ṣe àlàkàlẹ́ pé obìnrin kóbìnrin tó bá rìrìn àjò sọ pé àwọn ti ṣègbáyàwó láìfì irú ipò yìn bẹẹ̀ ṣe",
+   "wer": 0.5,
+   "cer": 0.13541666666666666
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 11,
+   "voice": "clone",
+   "ref": "Àwọn ẹgbẹ́ àfojúrí ní a gbé papọ̀ bí ẹgbẹ́ tí a kan ní ìgbàgba nínú rẹ̀, ṣùgbọ́n ìyàtọ̀ díẹ̀ wà nínú rẹ̀.",
+   "hyp": "àwọn igbé àfojú ríyí lagbé pápọ dè ẹgbẹ́ tíakọ ní ìgbàgbà nínú rẹ ṣùgbọ́n ìyá tó díẹ̀wà nínú rẹ",
+   "wer": 0.7272727272727273,
+   "cer": 0.2073170731707317
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 12,
+   "voice": "clone",
+   "ref": "Ní ìdàkejì ẹ̀wẹ̀, ojú ọjọ́ tó ń rọ yìnyín jẹ́ ohun tí ó máa ń ṣẹlẹ̀ lóòrèkóòrè ní àwọn orílẹ̀èdè púpọ̀, bẹ́ẹ̀ sì ni súnkẹrẹ-fàkẹrẹ a máa wà yípo ọdun.",
+   "hyp": "ní ìdákejì èwé ojú ọjọ́ tó ń rọyìnyín jẹ́ ohun tí ó máa ń ṣẹlẹ̀ lórèko rẹ ní àwọn orílẹ̀-èdè púpọ̀ bẹ́ẹ̀ sì ní sún kẹrẹfàkẹrẹ a má wà yípò ọdún",
+   "wer": 0.45161290322580644,
+   "cer": 0.1111111111111111
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 13,
+   "voice": "clone",
+   "ref": "Má gbọ̀n tó ba n kọ ọkùnrin mádẹ̀ bẹ̀rù láti gbe ara rẹ (Bí iyato àṣà bá wà àbi kò sí gaan kò túmọ̀ sípe ó dára).",
+   "hyp": "mọ gbọ̀n tó bá ń kọ́ ọkùnrin mádè bẹ̀rù láti gbé ara rẹ̀ bí yàtò aṣàbá wà àbí kò sí gàn kò túmọ̀ sí pé ó dára",
+   "wer": 0.5185185185185185,
+   "cer": 0.19047619047619047
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 14,
+   "voice": "clone",
+   "ref": "Ṣokoléètì gbígbóná náà dára tó ní òṣùwọ̀n ti Belgium. Àwọn omi éso gbówó lórí, ṣùgbọ́n wọn dára.",
+   "hyp": "ṣokọlẹètì gbígbóná náà dára tó ní oṣùwọn ti belgium àwọn mi èso gbowó lórí ṣùgbọ́n wọn dára",
+   "wer": 0.29411764705882354,
+   "cer": 0.09090909090909091
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 15,
+   "voice": "clone",
+   "ref": "Ọ̀pọ̀lọpọ̀ àwọn ìtunmọ̀ ìpinu ìmọ̀ ẹ̀rọ pín àbá méjì, pé ìdágbàsóké ìms ẹ̀rọ fún rarẹ̀ fàyègba ọ̀nà tó jù àṣà àti òṣèlù lọ, ìms ẹ̀rọ nà ní “ipa” lóri àwùjọ tí a jogúnbá, jú àwùjọ ìlóniníyè lọ.",
+   "hyp": "ọ̀pọ̀lọpọ̀ àwọn ìkumọ ìpinu ìmọ̀-ẹ̀rọ pin àbáméjì pé ìdágbàsókè mserọ fún rárẹ fàyègba ọ̀nà tó ju àṣà àti òṣèlù lọ inserọnà ní ìpa lórí àwùjọ tí ajógun bá ju àwùjọ ìlónièlọ",
+   "wer": 0.5135135135135135,
+   "cer": 0.15333333333333332
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 16,
+   "voice": "clone",
+   "ref": "Kìnìún ni ẹranko ológbò tó lajú jù, tí o máa n wà ní agbo ńlá tí a sì máa ń pè ní olólà ijù.",
+   "hyp": "kìnìú ní ẹ̀ràn kọ ológbò tó là jújù tí ó máa ń wà ní àgbòńnlá tí a sì má ń pè ní olólà ìjù",
+   "wer": 0.5,
+   "cer": 0.19402985074626866
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 17,
+   "voice": "clone",
+   "ref": "Iye àwọn ènìyàn tí ó péjọ pọ̀ tóbẹ́ẹ̀ gẹ́ tí ó fi jẹ́ pé kò ṣe é ṣe fún gbogbo ènìyàn láti rí àyè wọlé fún ìsìnkú ní ilé ìjọsìn St. Peter.",
+   "hyp": "ye àwọn ènìyàn tí o péjọpọ̀ tó bẹ́ẹ̀ gẹ tí o fi jẹ́ pé kò ṣeé ṣe fún gbogbo ènìyàn láti rí àyèwọ́lé fún ìsìnkú nín ilé ìjọsìn spate",
+   "wer": 0.4375,
+   "cer": 0.08571428571428572
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 18,
+   "voice": "clone",
+   "ref": "Ìrìnàjò ìwádìí jẹ́ pàtàkì nínú iṣẹ́ yàrá ìkàwé. Lọ́pọ̀ ìgbà olùkọ́ ma ń nífẹ̀ẹ́ láti kó àwọn akẹ́ẹ̀kọ́ rẹ̀ lọ sáwọn ibùdó tí wíwọ ọkọ̀ kò ní jẹ́ àláálẹ̀.",
+   "hyp": "ìrìlàjò ìwádìí jẹ́ pàtàkì nínú iṣẹ́ yàrá ìkàwé lọ́pọ̀ ìgbà olúkọ́ máa ń nífẹ̀ẹ́ láti kó àwọn akẹ́kọ̀ọ́ rẹ̀ lọ́ sáwọn ibùdó tí wíwọ̀ ọ̀kọ̀ kò ní jẹ́ aláalẹ̀",
+   "wer": 0.27586206896551724,
+   "cer": 0.08943089430894309
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 19,
+   "voice": "clone",
+   "ref": "Láì fi nkankan sílẹ̀, kò yẹ kó jẹ́ ìyàlénu tí àwọn babanla wa wá èsì fún “ìṣòro ounje ìdàgbàsókè” lọ́nà tó fẹ́ jọ bíi ti àwọn ọ̀bọ sàfánà ṣe n ṣe tiwọn.",
+   "hyp": "láìfihúnkankan sílẹ̀ kò yẹ kó jẹ́ ìyàrínu tí àwọn babaláwáwà wá èsì fún ìṣòro oúnjẹ́ ìdàgbàsókè lọ́nà tó fẹ́ jọbí tí àwọn ọbọ̀ sáfánà ṣe ń ṣe tiwọn",
+   "wer": 0.40625,
+   "cer": 0.15384615384615385
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 20,
+   "voice": "clone",
+   "ref": "Ní ti àwọ̀n ẹranko, Madagáskà ló tóbi jù lo tó sì jẹ́ kọ́ntínẹ́ntì tí ó dá wà fún ara rẹ̀.",
+   "hyp": "yu tí àwọn ìranko madagascar ló tóbi jù ló tósi jẹ́ kontinẹntì tí ó dáwa fún ara rẹ",
+   "wer": 0.6,
+   "cer": 0.2463768115942029
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 21,
+   "voice": "clone",
+   "ref": "Wọ́n tètè sàfihàn àwọn ìgbọ̀nwọ́ ojú ọ̀nà irin láti sàrídájú pé àwọn ipa wà déédé. Ó sàfihàn wípé àwọn ipa yìí yóó múná dóko bíwọ́n bá ní ọ̀pá irin lókè.",
+   "hyp": "wọ́n tètè ṣàfihan àwọn ìgbọ̀nwọ́ ojú ọ̀nà ìrìn láti sàrídájú pé àwọn ìpa wà déde o sàfihàn wé pé àwọn ìpa yìí o muná dókò bí wọ́n bá ní ọpá ìrìn lókè",
+   "wer": 0.5,
+   "cer": 0.14754098360655737
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 22,
+   "voice": "clone",
+   "ref": "Maria lè pọ̀ sí ẹ̀gbẹ́ tó súmọ́ bí to rí erunrun ibẹ̀ tirin, o ṣeéṣe kí iná ru sókè.",
+   "hyp": "máa rí àlepọ̀ sí ẹ̀gbẹ́ tó súnmọ́ bí torí ẹrùn ibẹ̀ tírín ó ṣeé ṣe kí ínóru sókè",
+   "wer": 0.6842105263157895,
+   "cer": 0.234375
+  },
+  {
+   "tag": "OLD",
+   "lang": "yo",
+   "i": 23,
+   "voice": "clone",
+   "ref": "Àwọn agbègbè tó tóbí nínu àríwá ní àwọn ènìyàn tó pọ̀ tí àwọn kan sí wà ní inú igbó tí kò ṣe gbé inú rẹ́.",
+   "hyp": "àwọn agbègbè tó tóbí nínú àríwá ní àwọn ènìyàn tó pọ̀ tí àwọn kan sí wà ní inú igbó tí kò ṣe gbé inú rẹ",
+   "wer": 0.08,
+   "cer": 0.025
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 0,
+   "voice": "clone",
+   "ref": "Uhambo lwesikole seluyingxenye enkulu yekilasi. Kaningi uthisha angathanda ukuyisa abafundi bakhe ezindaweni lapho kungafikeki khona ngohambo lwebhasi.",
+   "hyp": "uhambo lwesikole seluyingxenye enkulu yekilasi kaningi uthisha angathanda ukuyisa abafundi bakhe ezindaweni lapho kungafikeki khona ngohambo lwebhasini",
+   "wer": 0.058823529411764705,
+   "cer": 0.015037593984962405
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 1,
+   "voice": "clone",
+   "ref": "Njengoba inyanga idonsa umhlaba, ubangele ukuphakama kwamanzi olwandle, kanjalo neMilky Way idonsa umthala weSagittarius.",
+   "hyp": "njengoba inyanga idonsa umhlaba ubangele ukuphakama kwamanzi olwandle kanjalo nemilky waye idonsa umthala wesagitarius",
+   "wer": 0.14285714285714285,
+   "cer": 0.01904761904761905
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 2,
+   "voice": "clone",
+   "ref": "Ikakhulu, kuthiwa umuntu angabona ukuthi umuntu uqamba amanga ngokuchachisa izibonakaliso zobuso ezincane ngokunembile.",
+   "hyp": "ikakhulu kuthiwa umuntu angabona ukuthi umuntu uqamba amanga ukuchachisa izibonakaliso zobuso ezingcane ngokunembili",
+   "wer": 0.23076923076923078,
+   "cer": 0.047619047619047616
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 3,
+   "voice": "clone",
+   "ref": "Ngesikhathi lusaqala, lolu hlelo lwalufaka lodwa isikhathi eside emsakazweni we-inthanethi i-TogiNet, lengosi yayigxile emisakazweni ekhulumayo.",
+   "hyp": "ngesikhathi lusaqala lolufaka lodwa isikhathi eside emsakazweni we-intanethi itoginet lengosi yayigxile emisakazweni ekhulumayo",
+   "wer": 0.35294117647058826,
+   "cer": 0.088
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 4,
+   "voice": "clone",
+   "ref": "IMadagascar yiyo enkulu kakhulu, futhi iyizwekazi ngokwayo uma kuziwa ezilwaneni zasendle.",
+   "hyp": "imadagascar yiyo enkulu kakhulu futhi iizwekazi ngokwayo uma kuziwa ezilwaneni zasendle",
+   "wer": 0.09090909090909091,
+   "cer": 0.01282051282051282
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 5,
+   "voice": "clone",
+   "ref": "Imihlambi yakhiwa iduna elilodwa noma amathathu ahlobene, ngokufanayo nezinsikazi ezintathu kanye namawundlu.",
+   "hyp": "imhlawumbi yakhiwa iduna elilodwa noma amathathu ahlobene ngokufanayo nezintsikazi ezintathu kanye namawundlu",
+   "wer": 0.16666666666666666,
+   "cer": 0.041666666666666664
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 6,
+   "voice": "clone",
+   "ref": "Abathathi bezithombe kamuva bathatha indawo yesalukazi njengoba besidinga indlu yangasese. Umendoza wadutshulwa.",
+   "hyp": "abathathi bezithombe ngamuva bathatha indawo yesalukazi njengoba besidinga indlu yangasese umendoza watutshulwa",
+   "wer": 0.16666666666666666,
+   "cer": 0.030303030303030304
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 7,
+   "voice": "clone",
+   "ref": "Le mibono ihlola ukuthi yini eyenza abanye abantu bafune izinto abazifunayo nokuthi yiziphi izinto endaweni yabo ezizobenza benze noma bangenzi ezinye izinto.",
+   "hyp": "ile mibono ihlola ukuthi yini eyenza abanye abantu bafune izinto abazifunayo nokuthi yiziphi izinto endaweni yabo ezizobenza benze noma bangenzi ezinye izinto",
+   "wer": 0.045454545454545456,
+   "cer": 0.007352941176470588
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 8,
+   "voice": "clone",
+   "ref": "I-mosasaurus bekuyisilwane esizingelayo esiyinhloko ngesikhathi sayo, ngakho-ke yayingesabi lutho, ngaphandle kwama-mosasaurus amanye.",
+   "hyp": "imosasaurus bekuyisilwane esizingelayo esiyinhlobo ngesikhathi sayo ngakho ke yayingesabi lutho ngaphandle kwamamosasawurus amanye",
+   "wer": 0.3333333333333333,
+   "cer": 0.017094017094017096
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 9,
+   "voice": "clone",
+   "ref": "Phakathi nalenkathi yomlando waseYurophu, iSonto lamaKatolika, elalicebile futhi linamandla, lahlolisiswa.",
+   "hyp": "phakathi nalenkathi yomlando waseyuropu isonto lamakatolika elalitsebile futhi linamanja lahloyisiswa",
+   "wer": 0.4,
+   "cer": 0.06451612903225806
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 10,
+   "voice": "clone",
+   "ref": "Asazi ngokuqinisekile, kodwa kungenzeka ukuthi yayinolimi olusamfoloko. Ukudla eyayikudla kuhlanganisa izimfudu, izinhlanzi ezinkulu, ama-mosasaurus amanye, futhi kungenzeka nokuthi yayiyizimu.",
+   "hyp": "asazi ngokuqinisekile kodwa kungenzeka ukuthi yayinolimi ulusamfoloko ukudla yayikudla kuhlanganisa izimfuphi izinhlanzi ezinkulu amamosasaulus amanye futhi kungenzeka nokuthi yayiyizim",
+   "wer": 0.3,
+   "cer": 0.041666666666666664
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 11,
+   "voice": "clone",
+   "ref": "Nakuba umjovo wokulinga ubonakala ukwazi ukunciphisa ukufa okubangelwa yi-Ebola, kuze kube manje, ayikho imithi eboniswe ngokucacile ukuthi ifanelekela ukulapha isifo esikhona.",
+   "hyp": "nakuba umjovo wokulinga ubonakala ukwazi ukunkciphisa ukufa okubangelwa yi-ebhola kuze kube manje ayikho imithi eboniswe ngokucacele ukuthi fanelekela ukulapha isifo esikhona",
+   "wer": 0.18181818181818182,
+   "cer": 0.02631578947368421
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 12,
+   "voice": "clone",
+   "ref": "Izakhiwo eziningi onqenqemeni lwendawo yokuhlala zakhiwe kabusha ukuzi zinikeze izivakashi umqondo ongcono wendlela ezazibukeka ngayo ekuqaleni.",
+   "hyp": "izakhiwo eziningi onqinini lwendawo yokuhlala zakhiwo kabusha ukuze zinikeze izivakashi umqondo ongcono wendlela ezazibukeka ngayo ekuqaneni",
+   "wer": 0.25,
+   "cer": 0.0625
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 13,
+   "voice": "clone",
+   "ref": "Ukwakheka kwalamakristalu kufana nalokho okutholakale emchamweni wezilwane ezifuywayo ezithintekile uma uqhathaniswa nge-infrared spectroscopy (FTIR).",
+   "hyp": "ukwakheka kwalamakhristal ufana nalokho okutholakale emqhamweni wezilwane ezifuyiwayo ezithintekile uma uqhathaniswa nge-infrared spythoscopic teri",
+   "wer": 0.4,
+   "cer": 0.09022556390977443
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 14,
+   "voice": "clone",
+   "ref": "Lapho zonke izinto sezicatshangelwe, akumelwe simangale uma okhokho bethu bazixazululela bona “inkinga yamaphrotheni“ ngendlela ecishe ifane neyezimfene ethafeni namuhla.",
+   "hyp": "lapho zonke izinto sizicatjshangelwe akumelwe simangale uma okhokho bethu bazixazululelela bona inkinga yamaprotheni ngendlela ecishe ifane neyezimfeni ethafeni namuhla",
+   "wer": 0.21052631578947367,
+   "cer": 0.04054054054054054
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 15,
+   "voice": "clone",
+   "ref": "Iwebhusayithi yezindaba zokuzijabulisa i-TMZ iqonda ukuthi umthathi wezithombe wamisa imoto yakhe kolunye uhlangothi lweSepulveda Boulevard futhi wazama ukuthatha izithombe zamaphoyisa ayevimbezele ngaphambi kokuwela umgwaqo futhi aqhubeke, okwashukumisa iphoyisa leCalifornia Highway Patrol elalivimebezele izimoto ukuba limyalele ukuthi a welele emuva, kabili.",
+   "hyp": "iwebhusayithi yezindaba zokuzijabulisa ithi wezithombe wamisa imoto yakhe kolunye uhlangothi lwesepolveta bolevad futhi wazama ukuthatha izithombe zamaphoyisa ayevimbezele ngaphambi kokuwela umgwaqo futhi aqhubeke okwashukumisa ifoyisa lecalifornia heilele emuva rilele emuva urile",
+   "wer": 0.43902439024390244,
+   "cer": 0.2445141065830721
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 16,
+   "voice": "clone",
+   "ref": "Abantu babazi ngezakhi zamakhemikhali eziyisisekelo njengegolide, isiliva, kanye nethusi kusukela endulo, njengoba lezi zingatholakala endalweni ngohlobo lwendabuko futhi kulula kakhulu uguzigubha ngamathuluzi wasendulo.",
+   "hyp": "abantu babazi nezakhi zamakhemikhali eziyisisekelo njengegolide isiliva kanye nethusukela endulo njengoba lezi zingatholakala endalweni ngohlobo lwendabuko futhi kulula kakhulu ukuzigubha ngamathuluzi wasendulo",
+   "wer": 0.17391304347826086,
+   "cer": 0.030927835051546393
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 17,
+   "voice": "clone",
+   "ref": "Izingane ezinobulwane kungenzeka ukuthi zihlangabezane nokuhlukunyezwa kwezingane okubi noma ukucindezeleka ngaphambi kokulahlwa noma ukubaleka.",
+   "hyp": "izingane ezinobulwane kungenzeka ukuthi zihlangabezane nokuhlukunyezwa kwezingane ukubi noma ukucindezeleka ngaphambi kokulashwa noma ukubaleka",
+   "wer": 0.14285714285714285,
+   "cer": 0.023076923076923078
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 18,
+   "voice": "clone",
+   "ref": "Ekugcineni, kunamakati amaningi amancane (kuhlanganise namakati afuywayo azizulelayo) adla izilwanyane ezizingelwayo eziningi kakhulu njengezinambuzane, izilwane eziququdayo, izibankwa, kanye nezinyoni.",
+   "hyp": "ekugcineni kunamakadi amaningi amancane kuhlanganise namakadi afuiywayo azizulelayo adla izilwanyane ezizingelwayo eziningi kakhulu njengezinambusane izilwane eziququdayo izibangwa kanye nezinyoni",
+   "wer": 0.2631578947368421,
+   "cer": 0.02824858757062147
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 19,
+   "voice": "clone",
+   "ref": "Uma ufuna ukubona okwenzekayo useduze kuzomelwe ufike masinya ukuze uthole indawo yokukamisa eduze nomculo.",
+   "hyp": "uma ufuna ukubona okwenzekayo useduze kuzomele ufike masinya ukuze uthole indawo yokukhamisa eduze nomculo",
+   "wer": 0.14285714285714285,
+   "cer": 0.021505376344086023
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 20,
+   "voice": "clone",
+   "ref": "Ubacwaningi abavela eNyuvesi yasePrinceton eMelika kanye naseNyuvesi yase-Uppsala eSweden babike ukuthi izidalwa ezintsha ziziphendukele ngezizukulwane ezimbili kuphela, nakuba lenqubo bekukholelwa ukuthi ithatha isikhathi eside, ngenxa yokuzalela phakathi kwezintaka zika-Darwin ezitholakala kuleyo ndawo kuphela, ama-Geospiza fortes, kanye nezintaka ze-cactus ezithuthele lapho, ama-Geospiza conirostris.",
+   "hyp": "ubakwaningi abavela inyuvesi yaseprincetan emerika kanye nasenyuvesi yase-upt yase-up ndukel esizukulwane ezimbili kuphela nakuba le nqubu bekuphela nakuba le nqubu bekukholelwa aphakathi kwezintaka zikadaweni ezitholakaleo kanye nezintaka zetractos ezithuthele lapha amageospiza conirostris scinilastris conirostris sintiona pinion nz aiwa sainion",
+   "wer": 0.8297872340425532,
+   "cer": 0.5084745762711864
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 21,
+   "voice": "clone",
+   "ref": "Izinga le-pH likhonjwa inani lama-ion weHydrogen (i-H kuyi-pH) kuyikhemikhali elihlolwayo.",
+   "hyp": "izingalephi likhonjwa inani lama-ion wehydrogen ihipi kwiphimikhali elihlolwayo",
+   "wer": 0.5714285714285714,
+   "cer": 0.12162162162162163
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 22,
+   "voice": "clone",
+   "ref": "Ingxubaniso ngokuyisisekelo ingxube yezinsimbi ezimbili noma ngaphezulu. Ungakhohlwa ukuthi kunezakhi eziningi eshadini lezakhi zamakhemikhali.",
+   "hyp": "ungqobaniso ngokuyisisekelo inqubo yezinsimbi ezindiki noma ngaphezulu ungakhoshwa ukuthi kunezakhi eziningi eshadini lezakhe zamakhemikhayo",
+   "wer": 0.42857142857142855,
+   "cer": 0.109375
+  },
+  {
+   "tag": "OLD",
+   "lang": "zu",
+   "i": 23,
+   "voice": "clone",
+   "ref": "Amapulangi kajantshi cishe enzelwa ukuhlanganisa ujantshi. Ngokuhamba kwesikhathi, nokho, kwabonakala ukuthi ujantshi ungasebenza kangcono uma ungaba nommombo wensimbi ngaphezulu.",
+   "hyp": "amapulandi kajantshi kishe enzelwa ukuhlanganisa ujantshi ngokuhamba kwesikhathi noko kwabonakala ukuthi ujantshi ungasebenza kancono uma ungaba nomhomvo wetsimbi ngaphezulu",
+   "wer": 0.3157894736842105,
+   "cer": 0.044585987261146494
+  }
+ ],
+ "scoring": "failed-as-empty",
+ "recogniser": {
+  "name": "omni-ctc",
+  "weights": "omni3b_v2.safetensors",
+  "weights_sha256": "5f58a04195fcfea3c9e192110cef149f89bbc554bbdfcb5f6e4c51869ed06912",
+  "tokens": "omni_v2_tokens.txt",
+  "tokens_sha256": "7d99997ef207ff14c2cfe825f2aa037528ea250113cc3c6392bfe49326884ba6",
+  "precision": "bf16",
+  "decoding": "greedy CTC",
+  "resample": "scipy resample_poly to 16 kHz"
+ }
+}

@@ -1,0 +1,497 @@
+{
+ "schema": "upb-recognition-reaggregate/1",
+ "source": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R2x-strict-holdout-nj-20261204T100551Z/clean/per.json",
+ "max_real_per": 0.4,
+ "real_speech_floor": {
+  "cs": 0.2292557741659538,
+  "it": 0.2198952879581152,
+  "es": 0.13664596273291926
+ },
+ "valid_languages": {
+  "cs": true,
+  "it": true,
+  "es": true
+ },
+ "status": "COMPLETE",
+ "cells": {
+  "strict3@heldout|cs": {
+   "items": 336,
+   "per": 0.22549550525289722,
+   "mean_frames": 48.79761904761905,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": true,
+   "target_items": 336,
+   "target_realised_rate": 0.5238095238095238,
+   "target_avoid_rate": 0.28869047619047616,
+   "neighbour_error_rate": 0.2365872316215684,
+   "contrast_real_speech_realised_rate": 0.7797619047619048,
+   "contrast_usable": true
+  },
+  "strict3@heldout|es": {
+   "items": 6,
+   "per": 0.10869565217391304,
+   "mean_frames": 117.5,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": true,
+   "target_items": 6,
+   "target_realised_rate": 1.0,
+   "target_avoid_rate": 0.0,
+   "neighbour_error_rate": 0.10903126932937379,
+   "contrast_real_speech_realised_rate": 1.0,
+   "contrast_usable": true
+  },
+  "strict3@heldout|it": {
+   "items": 18,
+   "per": 0.2130890052356021,
+   "mean_frames": 106.83333333333333,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": true,
+   "target_items": 18,
+   "target_realised_rate": 0.5,
+   "target_avoid_rate": 0.0,
+   "neighbour_error_rate": 0.21158868383578303,
+   "contrast_real_speech_realised_rate": 0.3333333333333333,
+   "contrast_usable": false
+  },
+  "strict3@seen|cs": {
+   "items": 6,
+   "per": 0.16806722689075632,
+   "mean_frames": 37.166666666666664,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": true,
+   "target_items": 6,
+   "target_realised_rate": 0.6666666666666666,
+   "target_avoid_rate": 0.0,
+   "neighbour_error_rate": 0.18921744324970133,
+   "contrast_real_speech_realised_rate": 1.0,
+   "contrast_usable": true
+  },
+  "strict3shuf@heldout|cs": {
+   "items": 336,
+   "per": 0.27759124878154445,
+   "mean_frames": 49.57440476190476,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": true,
+   "target_items": 336,
+   "target_realised_rate": 0.020833333333333332,
+   "target_avoid_rate": 0.08035714285714286,
+   "neighbour_error_rate": 0.2799985712880746,
+   "contrast_real_speech_realised_rate": 0.7797619047619048,
+   "contrast_usable": true
+  },
+  "strict3shuf@heldout|es": {
+   "items": 6,
+   "per": 0.11645962732919254,
+   "mean_frames": 119.5,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": true,
+   "target_items": 6,
+   "target_realised_rate": 0.3333333333333333,
+   "target_avoid_rate": 0.0,
+   "neighbour_error_rate": 0.11085773385595356,
+   "contrast_real_speech_realised_rate": 1.0,
+   "contrast_usable": true
+  },
+  "strict3shuf@heldout|it": {
+   "items": 18,
+   "per": 0.26596858638743454,
+   "mean_frames": 103.77777777777777,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": true,
+   "target_items": 18,
+   "target_realised_rate": 0.1111111111111111,
+   "target_avoid_rate": 0.1111111111111111,
+   "neighbour_error_rate": 0.2605815878098843,
+   "contrast_real_speech_realised_rate": 0.3333333333333333,
+   "contrast_usable": false
+  },
+  "strict3shuf@seen|cs": {
+   "items": 6,
+   "per": 0.13025210084033614,
+   "mean_frames": 35.666666666666664,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": true,
+   "target_items": 6,
+   "target_realised_rate": 1.0,
+   "target_avoid_rate": 0.0,
+   "neighbour_error_rate": 0.14755077658303464,
+   "contrast_real_speech_realised_rate": 1.0,
+   "contrast_usable": true
+  },
+  "teacher@heldout|cs": {
+   "items": 336,
+   "per": 0.22814903065092604,
+   "mean_frames": 72.94345238095238,
+   "hit_max_frames_rate": 0.03571428571428571,
+   "language_valid": true,
+   "target_items": 336,
+   "target_realised_rate": 0.5803571428571429,
+   "target_avoid_rate": 0.23511904761904762,
+   "neighbour_error_rate": 0.2420638595021503,
+   "contrast_real_speech_realised_rate": 0.7797619047619048,
+   "contrast_usable": true
+  },
+  "teacher@heldout|es": {
+   "items": 6,
+   "per": 0.12267080745341614,
+   "mean_frames": 122.66666666666667,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": true,
+   "target_items": 6,
+   "target_realised_rate": 1.0,
+   "target_avoid_rate": 0.0,
+   "neighbour_error_rate": 0.12325196896307648,
+   "contrast_real_speech_realised_rate": 1.0,
+   "contrast_usable": true
+  },
+  "teacher@heldout|it": {
+   "items": 18,
+   "per": 0.19947643979057592,
+   "mean_frames": 110.11111111111111,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": true,
+   "target_items": 18,
+   "target_realised_rate": 0.4444444444444444,
+   "target_avoid_rate": 0.0,
+   "neighbour_error_rate": 0.19802678075883018,
+   "contrast_real_speech_realised_rate": 0.3333333333333333,
+   "contrast_usable": false
+  },
+  "teacher@seen|cs": {
+   "items": 6,
+   "per": 0.14285714285714285,
+   "mean_frames": 42.833333333333336,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": true,
+   "target_items": 6,
+   "target_realised_rate": 1.0,
+   "target_avoid_rate": 0.0,
+   "neighbour_error_rate": 0.141726403823178,
+   "contrast_real_speech_realised_rate": 1.0,
+   "contrast_usable": true
+  }
+ },
+ "paired_deltas": {
+  "per: strict3 - teacher @heldout|cs": {
+   "mean_delta": -0.004264601341331338,
+   "ci95": [
+    -0.013893327605605663,
+    0.005217049532282956
+   ],
+   "n": 336,
+   "pairs": 336,
+   "language_valid": true
+  },
+  "frames: strict3 - teacher @heldout|cs": {
+   "mean_delta": -24.145833333333332,
+   "ci95": [
+    -31.94047619047619,
+    -17.511904761904763
+   ],
+   "n": 336,
+   "pairs": 336,
+   "language_valid": true
+  },
+  "target_realised: strict3 - teacher @heldout|cs": {
+   "mean_delta": -0.05654761904761905,
+   "ci95": [
+    -0.1130952380952381,
+    0.002976190476190476
+   ],
+   "n": 336,
+   "pairs": 336,
+   "language_valid": true
+  },
+  "neighbour_error: strict3 - teacher @heldout|cs": {
+   "mean_delta": -0.0054766278805819454,
+   "ci95": [
+    -0.015297917849304848,
+    0.004013412122884551
+   ],
+   "n": 336,
+   "pairs": 336,
+   "language_valid": true
+  },
+  "per: strict3 - teacher @heldout|es": {
+   "mean_delta": -0.014086623485119723,
+   "ci95": [
+    -0.043695819635669264,
+    0.012121212121212121
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "frames: strict3 - teacher @heldout|es": {
+   "mean_delta": -5.166666666666667,
+   "ci95": [
+    -9.166666666666666,
+    -1.3333333333333333
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "target_realised: strict3 - teacher @heldout|es": {
+   "mean_delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "neighbour_error: strict3 - teacher @heldout|es": {
+   "mean_delta": -0.014220699633702698,
+   "ci95": [
+    -0.044110241286384556,
+    0.012232415902140673
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "per: strict3 - teacher @heldout|it": {
+   "mean_delta": 0.013287940559517394,
+   "ci95": [
+    -0.002017109113142292,
+    0.02754519025529782
+   ],
+   "n": 18,
+   "pairs": 18,
+   "language_valid": true
+  },
+  "frames: strict3 - teacher @heldout|it": {
+   "mean_delta": -3.2777777777777777,
+   "ci95": [
+    -7.5,
+    0.2777777777777778
+   ],
+   "n": 18,
+   "pairs": 18,
+   "language_valid": true
+  },
+  "target_realised: strict3 - teacher @heldout|it": {
+   "mean_delta": 0.05555555555555555,
+   "ci95": [
+    -0.1111111111111111,
+    0.2222222222222222
+   ],
+   "n": 18,
+   "pairs": 18,
+   "language_valid": true
+  },
+  "neighbour_error: strict3 - teacher @heldout|it": {
+   "mean_delta": 0.013561903076952826,
+   "ci95": [
+    -0.001597505507662954,
+    0.026925691504046004
+   ],
+   "n": 18,
+   "pairs": 18,
+   "language_valid": true
+  },
+  "per: strict3 - teacher @seen|cs": {
+   "mean_delta": 0.06247600984443089,
+   "ci95": [
+    -0.009509509509509509,
+    0.14935988620199145
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "frames: strict3 - teacher @seen|cs": {
+   "mean_delta": -5.666666666666667,
+   "ci95": [
+    -9.333333333333334,
+    -2.0
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "target_realised: strict3 - teacher @seen|cs": {
+   "mean_delta": -0.3333333333333333,
+   "ci95": [
+    -0.6666666666666666,
+    0.0
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "neighbour_error: strict3 - teacher @seen|cs": {
+   "mean_delta": 0.04749103942652331,
+   "ci95": [
+    -0.009557945041816007,
+    0.12425328554360814
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "per: strict3shuf - teacher @heldout|cs": {
+   "mean_delta": 0.049558784854693894,
+   "ci95": [
+    0.0375758083576502,
+    0.06176896201165638
+   ],
+   "n": 336,
+   "pairs": 336,
+   "language_valid": true
+  },
+  "frames: strict3shuf - teacher @heldout|cs": {
+   "mean_delta": -23.36904761904762,
+   "ci95": [
+    -31.13095238095238,
+    -16.794642857142858
+   ],
+   "n": 336,
+   "pairs": 336,
+   "language_valid": true
+  },
+  "target_realised: strict3shuf - teacher @heldout|cs": {
+   "mean_delta": -0.5595238095238095,
+   "ci95": [
+    -0.6130952380952381,
+    -0.5029761904761905
+   ],
+   "n": 336,
+   "pairs": 336,
+   "language_valid": true
+  },
+  "neighbour_error: strict3shuf - teacher @heldout|cs": {
+   "mean_delta": 0.037934711785924266,
+   "ci95": [
+    0.025633717574568025,
+    0.05037670698514907
+   ],
+   "n": 336,
+   "pairs": 336,
+   "language_valid": true
+  },
+  "per: strict3shuf - teacher @heldout|es": {
+   "mean_delta": -0.005954279638490166,
+   "ci95": [
+    -0.023332139873493262,
+    0.01445388362681596
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "frames: strict3shuf - teacher @heldout|es": {
+   "mean_delta": -3.1666666666666665,
+   "ci95": [
+    -8.833333333333334,
+    2.1666666666666665
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "target_realised: strict3shuf - teacher @heldout|es": {
+   "mean_delta": -0.6666666666666666,
+   "ci95": [
+    -1.0,
+    -0.3333333333333333
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "neighbour_error: strict3shuf - teacher @heldout|es": {
+   "mean_delta": -0.01239423510712292,
+   "ci95": [
+    -0.03167290089103792,
+    0.007251174374980296
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "per: strict3shuf - teacher @heldout|it": {
+   "mean_delta": 0.06605214772308739,
+   "ci95": [
+    0.031711846721931884,
+    0.10657938626338448
+   ],
+   "n": 18,
+   "pairs": 18,
+   "language_valid": true
+  },
+  "frames: strict3shuf - teacher @heldout|it": {
+   "mean_delta": -6.333333333333333,
+   "ci95": [
+    -14.277777777777779,
+    0.5
+   ],
+   "n": 18,
+   "pairs": 18,
+   "language_valid": true
+  },
+  "target_realised: strict3shuf - teacher @heldout|it": {
+   "mean_delta": -0.3333333333333333,
+   "ci95": [
+    -0.6111111111111112,
+    -0.05555555555555555
+   ],
+   "n": 18,
+   "pairs": 18,
+   "language_valid": true
+  },
+  "neighbour_error: strict3shuf - teacher @heldout|it": {
+   "mean_delta": 0.06255480705105404,
+   "ci95": [
+    0.025780131512637677,
+    0.10425181930689888
+   ],
+   "n": 18,
+   "pairs": 18,
+   "language_valid": true
+  },
+  "per: strict3shuf - teacher @seen|cs": {
+   "mean_delta": 0.004865768023662759,
+   "ci95": [
+    -0.036822536822536826,
+    0.06915185862554284
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "frames: strict3shuf - teacher @seen|cs": {
+   "mean_delta": -7.166666666666667,
+   "ci95": [
+    -10.666666666666666,
+    -3.3333333333333335
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "target_realised: strict3shuf - teacher @seen|cs": {
+   "mean_delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  },
+  "neighbour_error: strict3shuf - teacher @seen|cs": {
+   "mean_delta": 0.00582437275985663,
+   "ci95": [
+    -0.03778375149342892,
+    0.07332735961768219
+   ],
+   "n": 6,
+   "pairs": 6,
+   "language_valid": true
+  }
+ },
+ "interpretation": "Free phone recognition. PER deltas are paired on identical items; absolute PER is bounded below by the real-speech floor of the language. A target rate is meaningful only where contrast_usable is true."
+}

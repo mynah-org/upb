@@ -1,0 +1,35 @@
+{
+  "id": "CMERGE-gen",
+  "worker": "dgx2",
+  "run_id": "CMERGE-gen-20261204T164756Z",
+  "started_at": "2026-12-04T15:47:56.865707+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_jobs.sh gen /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/CMERGE-gen-20261204T164756Z",
+  "env_keys": [],
+  "timeout_s": 10800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 67"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_jobs.sh gen /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/CMERGE-gen-20261204T164756Z
+
+PREFLIGHT_OK
+PARITY FAIL
+{
+ "status": "COMPLETE",
+ "label": "RESEARCH_ONLY_EOS_LIMITED",
+ "parity": "FAIL",
+ "generation_status": "COMPLETE",
+ "merged": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/CMERGE-gen-20261204T164756Z/merge/delta_cmerge.safetensors",
+ "merged_sha256": "76faf5a60e29ade0a9294acd25a87725bede796d533a9d9011ab80cc53cbea4c",
+ "order_parity_bitwise": true,
+ "table_rows": {
+  "touched_ta": 1321,
+  "touched_kab": 1362,
+  "overlap": 1313,
+  "overlap_cos_mean": 0.6057
+ },
+ "job_s": 4000
+}JOB_DONE

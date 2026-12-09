@@ -1,0 +1,14 @@
+{
+ "status": "COMPLETE",
+ "scoring": "OK",
+ "label": "FZ2",
+ "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-FZ2-train-20261204T181601Z/train/delta_004000.safetensors",
+ "parts": "h1kv,access,preserve",
+ "out": "/home/gabriele/fable-upb-staging/regression/voice_inv/out/FZ2",
+ "gen_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-FZ2-eval-20261204T185127Z/gen",
+ "job_start": 1796406687,
+ "gen_start": 1796406719,
+ "gen_end": 1796408406,
+ "job_end": 1796408825,
+ "gpu_wall_s": 1719
+}

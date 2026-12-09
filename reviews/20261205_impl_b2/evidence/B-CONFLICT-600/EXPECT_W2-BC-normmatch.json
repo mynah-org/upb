@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "stages": [
+  {
+   "name": "train",
+   "nonempty": [
+    "train/delta_000300.safetensors",
+    "train/delta_000600.safetensors",
+    "train/results.json"
+   ]
+  },
+  {
+   "name": "grad_log",
+   "jsonl": "train/grad_log.jsonl",
+   "rows": 600
+  },
+  {
+   "name": "export",
+   "nonempty": [
+    "export/bcnmo600/delta_bcnmo600.safetensors",
+    "export/bcnmo300/delta_bcnmo300.safetensors"
+   ]
+  },
+  {
+   "name": "dev",
+   "results": "dev_cand/results.json",
+   "status": "COMPLETE",
+   "records": 168
+  },
+  {
+   "name": "stress",
+   "results": "stress_cand/results.json",
+   "status": "COMPLETE",
+   "records": 20
+  },
+  {
+   "name": "devx",
+   "results": "devx_cand/results.json",
+   "status": "COMPLETE",
+   "records": 613
+  },
+  {
+   "name": "tie",
+   "results": "tie/results.json",
+   "records": 36
+  },
+  {
+   "name": "files",
+   "nonempty": [
+    "parity.json",
+    "dev/per.json",
+    "stress/per.json"
+   ]
+  }
+ ],
+ "parent": {
+  "status": [
+   "COMPLETE"
+  ]
+ }
+}

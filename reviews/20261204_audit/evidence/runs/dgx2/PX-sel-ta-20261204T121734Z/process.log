@@ -1,0 +1,18 @@
+{
+  "id": "PX-sel-ta",
+  "worker": "dgx2",
+  "run_id": "PX-sel-ta-20261204T121734Z",
+  "started_at": "2026-12-04T11:17:34.122047+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/power_x/px_jobs.sh select /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-sel-ta-20261204T121734Z ta",
+  "env_keys": [],
+  "timeout_s": 600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/power_x/px_jobs.sh select /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-sel-ta-20261204T121734Z ta
+
+{"language": "ta", "preference_order": ["tae (B11 lora4000 + EOS head refit, TAE2-fit)", "b11 (B11 lora4000)"], "selected": null, "limitations": ["leakage_evaluator_uncalibrated", "contrast_original_languages_not_measured", "probes validated on Kabyle / Tamil speech only", "no listening"], "gate_run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-fullgate-20261204T121709Z", "evaluation_run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-eval-20261204T105611Z", "status": "NO_CANDIDATE_PASSED", "gate_status": "FAIL", "first_choice_status": "FAIL"}

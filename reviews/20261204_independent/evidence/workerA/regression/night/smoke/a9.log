@@ -1,0 +1,3 @@
+WARNING: refit-2 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt MISSING - rules a-f use the REFIT-1 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_l2_1e-3/head_refit.pt instead
+{"plan": {"onset": {"items": 1, "units": 1, "generations": 14}, "echo": {"items": 1, "units": 1, "generations": 14}, "short": {"items": 1, "units": 1, "generations": 14}, "sent23": {"items": 1, "units": 1, "generations": 14}}, "head": "WARNING: refit-2 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt MISSING - rules a-f use the REFIT-1 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_l2_1e-3/head_refit.pt instead"}
+DONE 4 4

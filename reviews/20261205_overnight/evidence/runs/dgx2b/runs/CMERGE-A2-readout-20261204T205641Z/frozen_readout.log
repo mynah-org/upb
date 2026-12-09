@@ -1,0 +1,25 @@
+{
+ "status": "NO_GO",
+ "reason": "naive addition partial: some prior contrasts retained, others not (-.10 / +.10 bounds); fallback ladder (a)-(d) of PREREG_CMERGE.md applies (not queued automatically)",
+ "label": "RESEARCH_ONLY_EOS_LIMITED",
+ "parity": "PASS",
+ "cells": {
+  "ta|ɻ|r": "FAIL",
+  "ta|ɖ|d": "PASS",
+  "ta|ʈ|t": "PASS",
+  "ta|ɭ|l": "PASS",
+  "kab|q|k": "PASS",
+  "kab|ħ|h": "PASS",
+  "kab|zˤ|z": "PASS",
+  "kab|ðˤ|ð": "PASS"
+ },
+ "preserve_gate": "INCONCLUSIVE",
+ "adapt_gate_information_only": "FAIL",
+ "outcome": "NAIVE_ADDITION_PARTIAL",
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_A2/CMERGE.txt",
+  "/home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_A2/CMERGE.json",
+  "/home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_A2/adapt_gate_info.txt"
+ ],
+ "note": "research lineage; never a CUM3 / production selector input"
+}JOB_DONE

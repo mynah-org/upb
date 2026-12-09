@@ -1,0 +1,1628 @@
+{
+ "schema": "vnat-map/1",
+ "texts": {
+  "ed__q|k__cs__12521091286679173627": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858374.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858421.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858478.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20444736.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20444750.wav"
+  },
+  "ctl__cs__12521091286679173627": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858374.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858421.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858478.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20444736.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20444750.wav"
+  },
+  "ed__q|k__cs__2971131678446662467": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932550.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932559.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25756229.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25756196.wav"
+  },
+  "ctl__cs__2971131678446662467": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932550.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932559.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25756229.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25756196.wav"
+  },
+  "ctl__en__15262792537020111525": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568549.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568587.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32831057.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32690329.wav"
+  },
+  "ed__q|k__en__15262792537020111525": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568549.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568587.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32831057.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32690329.wav"
+  },
+  "ed__q|k__cs__5010955154078024127": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625461.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22711447.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22711365.wav"
+  },
+  "ctl__cs__5010955154078024127": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625461.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22711447.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22711365.wav"
+  },
+  "ed__q|k__en__14695089505774308": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771099.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771050.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771084.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24037843.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24037828.wav"
+  },
+  "ctl__en__14695089505774308": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771099.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771050.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771084.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24037843.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24037828.wav"
+  },
+  "ed__q|k__en__16971641335479052495": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348208.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348349.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348210.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25226389.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25226391.wav"
+  },
+  "ctl__en__16971641335479052495": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348208.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348349.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348210.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25226389.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25226391.wav"
+  },
+  "ed__q|k__cs__common_voice_cs_22473821": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977795.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977737.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977739.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27391006.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27391004.wav"
+  },
+  "ctl__cs__common_voice_cs_22473821": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977795.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977737.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977739.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27391006.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27391004.wav"
+  },
+  "ed__q|k__en__14449439516409895989": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27612208.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27632576.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27632586.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204641.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204639.wav"
+  },
+  "ctl__en__14449439516409895989": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27612208.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27632576.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27632586.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204641.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204639.wav"
+  },
+  "ed__q|k__cs__common_voice_cs_23896726": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992109.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992142.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992095.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19225118.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19225116.wav"
+  },
+  "ctl__cs__common_voice_cs_23896726": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992109.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992142.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992095.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19225118.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19225116.wav"
+  },
+  "ctl__it__12428_11418_000089": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089609.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089499.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089580.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25256494.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25256500.wav"
+  },
+  "ed__zˤ|z__it__12428_11418_000089": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089609.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089499.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089580.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25256494.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25256500.wav"
+  },
+  "ctl__cs__4709588118930403770": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649602.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649642.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649664.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28809759.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28809762.wav"
+  },
+  "ed__q|k__cs__4709588118930403770": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649602.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649642.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649664.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28809759.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28809762.wav"
+  },
+  "ed__q|k__en__15028487129475985282": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732724.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732732.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732723.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24082617.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24082618.wav"
+  },
+  "ctl__en__15028487129475985282": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732724.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732732.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732723.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24082617.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24082618.wav"
+  },
+  "ed__q|k__en__3132328793593778961": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24489639.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24489328.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24490434.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28592746.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28592708.wav"
+  },
+  "ctl__en__3132328793593778961": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24489639.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24489328.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24490434.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28592746.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28592708.wav"
+  },
+  "ctl__cs__common_voice_cs_22465815": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18305341.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18305321.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18295731.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24597412.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24597108.wav"
+  },
+  "ed__q|k__cs__common_voice_cs_22465815": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18305341.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18305321.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18295731.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24597412.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24597108.wav"
+  },
+  "ed__q|k__cs__common_voice_cs_22473996": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072939.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072911.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23073034.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21849006.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21849083.wav"
+  },
+  "ctl__cs__common_voice_cs_22473996": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072939.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072911.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23073034.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21849006.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21849083.wav"
+  },
+  "ctl__de__12461_12836_000007": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641487.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641489.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641516.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20933201.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20933205.wav"
+  },
+  "ed__zˤ|z__de__12461_12836_000007": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641487.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641489.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641516.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20933201.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20933205.wav"
+  },
+  "ctl__de__2158_2130_000013": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832365.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832314.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832306.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22770466.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22770446.wav"
+  },
+  "ed__q|k__de__2158_2130_000013": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832365.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832314.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832306.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22770466.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22770446.wav"
+  },
+  "ctl__de__10191_8674_000003": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817544.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817553.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817568.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20791332.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20791331.wav"
+  },
+  "ed__zˤ|z__de__10191_8674_000003": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817544.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817553.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817568.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20791332.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20791331.wav"
+  },
+  "ctl__cs__common_voice_cs_25695239": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20359380.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20375480.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20359437.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24033847.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24033832.wav"
+  },
+  "ed__q|k__cs__common_voice_cs_25695239": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20359380.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20375480.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20359437.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24033847.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24033832.wav"
+  },
+  "ctl__cs__3833858851878640736": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349555.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349303.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349147.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19664605.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19664549.wav"
+  },
+  "ed__q|k__cs__3833858851878640736": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349555.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349303.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349147.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19664605.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19664549.wav"
+  },
+  "ed__zˤ|z__de__3885_1614_000008": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998198.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998313.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998255.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24031947.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24032080.wav"
+  },
+  "ed__zˤ|z__de__3885_1614_000008__w1": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998198.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998313.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998255.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24031947.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24032080.wav"
+  },
+  "ctl__de__3885_1614_000008": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998198.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998313.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998255.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24031947.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24032080.wav"
+  },
+  "ed__q|k__en__14818076134524121045": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22950981.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22950984.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22951035.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24052988.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24036728.wav"
+  },
+  "ctl__en__14818076134524121045": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22950981.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22950984.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22951035.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24052988.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24036728.wav"
+  },
+  "ctl__it__10446_10415_000657": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072648.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072120.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23071827.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25205061.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25205030.wav"
+  },
+  "ed__zˤ|z__it__10446_10415_000657": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072648.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072120.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23071827.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25205061.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25205030.wav"
+  },
+  "ed__q|k__en__12400972938522008425": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22738231.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22746334.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22738224.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25216878.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25216881.wav"
+  },
+  "ctl__en__12400972938522008425": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22738231.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22746334.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22738224.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25216878.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25216881.wav"
+  },
+  "ed__q|k__en__16911876596611958392": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607775.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607762.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607760.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28165099.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28165098.wav"
+  },
+  "ctl__en__16911876596611958392": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607775.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607762.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607760.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28165099.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28165098.wav"
+  },
+  "ctl__fr__11954_7727_000042": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999238.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999216.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999209.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23792430.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23792702.wav"
+  },
+  "ed__zˤ|z__fr__11954_7727_000042": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999238.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999216.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999209.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23792430.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23792702.wav"
+  },
+  "ctl__es__12428_12700_000001": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157529.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157637.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157545.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28026308.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28026311.wav"
+  },
+  "ed__q|k__es__12428_12700_000001": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157529.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157637.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157545.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28026308.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28026311.wav"
+  },
+  "ed__zˤ|z__it__12428_11418_000034": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374995.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374707.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374906.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19488100.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19488099.wav"
+  },
+  "ctl__it__12428_11418_000034": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374995.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374707.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374906.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19488100.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19488099.wav"
+  },
+  "ctl__fr__10065_10039_000443": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18703076.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18703231.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18747641.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19962448.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19962451.wav"
+  },
+  "ed__zˤ|z__fr__10065_10039_000443": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18703076.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18703231.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18747641.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19962448.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19962451.wav"
+  },
+  "ctl__it__4261_2532_000002": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651457.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651495.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651441.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21635964.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21667445.wav"
+  },
+  "ed__zˤ|z__it__4261_2532_000002": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651457.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651495.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651441.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21635964.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21667445.wav"
+  },
+  "ed__q|k__it__4261_2532_000002": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651457.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651495.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651441.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21635964.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21667445.wav"
+  },
+  "ed__zˤ|z__it__12428_11418_000044": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998098.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22997822.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22997796.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20933537.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20933534.wav"
+  },
+  "ed__q|k__it__12428_11418_000044": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998098.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22997822.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22997796.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20933537.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20933534.wav"
+  },
+  "ctl__it__12428_11418_000044": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998098.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22997822.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22997796.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20933537.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_20933534.wav"
+  },
+  "ed__q|k__es__13697_11991_000128": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820562.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820600.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820478.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23974782.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23974617.wav"
+  },
+  "ctl__es__13697_11991_000128": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820562.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820600.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820478.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23974782.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23974617.wav"
+  },
+  "ctl__it__6379_5411_000051": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20420189.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20420199.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20446154.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19205012.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19205026.wav"
+  },
+  "ed__zˤ|z__it__6379_5411_000051": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20420189.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20420199.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20446154.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19205012.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19205026.wav"
+  },
+  "ctl__en__13275427664378416850": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915823.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915813.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915915.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24030150.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24030036.wav"
+  },
+  "ed__q|k__en__13275427664378416850": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915823.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915813.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915915.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24030150.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24030036.wav"
+  },
+  "ed__q|k__es__5047_4006_000022": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20360981.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20361331.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20361247.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27700329.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27700328.wav"
+  },
+  "ctl__es__5047_4006_000022": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20360981.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20361331.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20361247.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27700329.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27700328.wav"
+  },
+  "ctl__fr__11954_7727_000014": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19385200.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19373027.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19373078.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19065135.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19065121.wav"
+  },
+  "ed__zˤ|z__fr__11954_7727_000014": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19385200.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19373027.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19373078.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19065135.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19065121.wav"
+  },
+  "ed__q|k__de__2506_2130_000029": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17408683.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403649.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403659.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24040497.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24040578.wav"
+  },
+  "ed__zˤ|z__de__2506_2130_000029": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17408683.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403649.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403659.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24040497.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24040578.wav"
+  },
+  "ctl__de__2506_2130_000029": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17408683.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403649.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403659.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24040497.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24040578.wav"
+  },
+  "ed__zˤ|z__de__3731_1614_000068": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19435725.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19436145.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19435776.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25368257.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25368259.wav"
+  },
+  "ed__q|k__de__3731_1614_000068": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19435725.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19436145.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19435776.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25368257.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25368259.wav"
+  },
+  "ctl__de__3731_1614_000068": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19435725.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19436145.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19435776.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25368257.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25368259.wav"
+  },
+  "ctl__it__4261_2532_000014": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930255.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930242.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930249.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25268608.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25268607.wav"
+  },
+  "ed__zˤ|z__it__4261_2532_000014": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930255.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930242.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930249.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25268608.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25268607.wav"
+  },
+  "ed__zˤ|z__fr__7377_5508_000166": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392067.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392076.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392078.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25190114.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25190117.wav"
+  },
+  "ctl__fr__7377_5508_000166": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392067.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392076.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392078.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25190114.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25190117.wav"
+  },
+  "ctl__de__3885_1614_000101": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858374.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858421.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858478.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24035477.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24035342.wav"
+  },
+  "ed__q|k__de__3885_1614_000101": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858374.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858421.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858478.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24035477.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24035342.wav"
+  },
+  "ed__q|k__es__13697_11991_000110": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932550.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932559.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24041472.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24041444.wav"
+  },
+  "ctl__es__13697_11991_000110": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932550.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932559.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24041472.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24041444.wav"
+  },
+  "ed__q|k__de__3885_1614_000111": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568549.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568587.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204832.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204829.wav"
+  },
+  "ctl__de__3885_1614_000111": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568549.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568587.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204832.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204829.wav"
+  },
+  "ctl__de__1920_931_000008": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625461.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25190575.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25190534.wav"
+  },
+  "ed__q|k__de__1920_931_000008": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625461.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25190575.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25190534.wav"
+  },
+  "ed__zˤ|z__fr__7377_5508_000004": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771099.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771050.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771084.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21835562.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21835482.wav"
+  },
+  "ctl__fr__7377_5508_000004": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771099.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771050.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771084.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21835562.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_21835482.wav"
+  },
+  "ctl__it__6380_5411_000045": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348208.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348349.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348210.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25175901.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25175902.wav"
+  },
+  "ed__zˤ|z__it__6380_5411_000045": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348208.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348349.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22348210.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25175901.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25175902.wav"
+  },
+  "ctl__fr__10065_10039_000100": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977795.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977737.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977739.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19228522.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19228548.wav"
+  },
+  "ed__q|k__fr__10065_10039_000100": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977795.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977737.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18977739.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19228522.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19228548.wav"
+  },
+  "ed__q|k__it__5077_5411_000017": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27612208.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27632576.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27632586.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24033911.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24033864.wav"
+  },
+  "ctl__it__5077_5411_000017": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27612208.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27632576.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_27632586.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24033911.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24033864.wav"
+  },
+  "ctl__it__8461_7877_000132": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992109.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992142.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992095.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32928352.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32926990.wav"
+  },
+  "ed__q|k__it__8461_7877_000132": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992109.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992142.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17992095.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32928352.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32926990.wav"
+  },
+  "ed__zˤ|z__it__10446_10415_000393": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089609.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089499.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089580.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32382534.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32382594.wav"
+  },
+  "ctl__it__10446_10415_000393": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089609.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089499.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089580.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32382534.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32382594.wav"
+  },
+  "ed__q|k__it__10446_10415_000393": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089609.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089499.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18089580.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32382534.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_32382594.wav"
+  },
+  "ed__zˤ|z__de__10364_11184_000001": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649602.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649642.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649664.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19540127.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19540125.wav"
+  },
+  "ctl__de__10364_11184_000001": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649602.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649642.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649664.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19540127.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19540125.wav"
+  },
+  "ed__q|k__de__10364_11184_000001": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649602.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649642.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17649664.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19540127.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19540125.wav"
+  },
+  "ed__q|k__es__13697_11991_000153": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732724.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732732.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732723.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19367230.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19367226.wav"
+  },
+  "ctl__es__13697_11991_000153": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732724.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732732.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22732723.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19367230.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19367226.wav"
+  },
+  "ctl__de__2506_2130_000033": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24489639.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24489328.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24490434.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24570731.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24570723.wav"
+  },
+  "ed__q|k__de__2506_2130_000033": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24489639.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24489328.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24490434.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24570731.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24570723.wav"
+  },
+  "ctl__de__10364_11184_000004": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18305341.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18305321.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18295731.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23905187.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23905178.wav"
+  },
+  "ed__q|k__de__10364_11184_000004": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18305341.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18305321.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18295731.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23905187.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_23905178.wav"
+  },
+  "ctl__de__3731_1614_000093": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072939.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072911.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23073034.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25074717.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25074687.wav"
+  },
+  "ed__zˤ|z__de__3731_1614_000093__w6": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072939.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072911.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23073034.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25074717.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25074687.wav"
+  },
+  "ed__zˤ|z__de__3731_1614_000093": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072939.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072911.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23073034.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25074717.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25074687.wav"
+  },
+  "ed__q|k__fr__11954_7727_000009": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641487.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641489.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641516.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22768752.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22768732.wav"
+  },
+  "ctl__fr__11954_7727_000009": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641487.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641489.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18641516.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22768752.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_22768732.wav"
+  },
+  "ctl__fr__8778_2928_000117": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832365.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832314.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832306.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19633218.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19633223.wav"
+  },
+  "ed__q|k__fr__8778_2928_000117": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832365.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832314.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21832306.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19633218.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19633223.wav"
+  },
+  "ctl__fr__6128_5982_000240": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817544.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817553.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817568.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24032554.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24032639.wav"
+  },
+  "ed__zˤ|z__fr__6128_5982_000240__w6": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817544.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817553.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817568.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24032554.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24032639.wav"
+  },
+  "ed__zˤ|z__fr__6128_5982_000240": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817544.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817553.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817568.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24032554.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24032639.wav"
+  },
+  "ed__q|k__fr__6128_5982_000240": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817544.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817553.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18817568.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24032554.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24032639.wav"
+  },
+  "ed__q|k__fr__10065_10039_000173": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20359380.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20375480.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20359437.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19233864.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19233867.wav"
+  },
+  "ctl__fr__10065_10039_000173": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20359380.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20375480.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20359437.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19233864.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19233867.wav"
+  },
+  "ed__q|k__fr__2596_1417_000006": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349555.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349303.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349147.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204505.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204504.wav"
+  },
+  "ctl__fr__2596_1417_000006": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349555.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349303.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_24349147.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204505.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204504.wav"
+  },
+  "ctl__it__4261_2532_000006": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998198.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998313.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998255.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19534643.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19534662.wav"
+  },
+  "ed__q|k__it__4261_2532_000006": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998198.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998313.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998255.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19534643.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19534662.wav"
+  },
+  "ed__q|k__fr__1243_974_000381": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22950981.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22950984.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22951035.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24422746.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24422744.wav"
+  },
+  "ctl__fr__1243_974_000381": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22950981.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22950984.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22951035.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24422746.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24422744.wav"
+  },
+  "ed__q|k__fr__6128_5982_000262": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072648.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072120.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23071827.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25219576.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25219573.wav"
+  },
+  "ctl__fr__6128_5982_000262": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072648.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23072120.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_23071827.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25219576.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25219573.wav"
+  },
+  "ed__zˤ|z__it__6807_5862_000364": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22738231.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22746334.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22738224.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25192982.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25192981.wav"
+  },
+  "ctl__it__6807_5862_000364": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22738231.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22746334.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22738224.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25192982.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25192981.wav"
+  },
+  "ed__zˤ|z__de__1613_1614_000015": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607775.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607762.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607760.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24168908.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24168772.wav"
+  },
+  "ctl__de__1613_1614_000015": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607775.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607762.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_25607760.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24168908.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24168772.wav"
+  },
+  "ctl__de__2158_2130_000045": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999238.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999216.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999209.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24515368.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24515367.wav"
+  },
+  "ed__zˤ|z__de__2158_2130_000045": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999238.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999216.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18999209.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24515368.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24515367.wav"
+  },
+  "ed__q|k__it__8461_7877_000103": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157529.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157637.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157545.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19968539.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19968493.wav"
+  },
+  "ctl__it__8461_7877_000103": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157529.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157637.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20157545.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19968539.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19968493.wav"
+  },
+  "ctl__es__11410_10604_000021": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374995.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374707.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374906.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25201601.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25201628.wav"
+  },
+  "ed__q|k__es__11410_10604_000021": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374995.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374707.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22374906.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25201601.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25201628.wav"
+  },
+  "ed__zˤ|z__de__1613_1614_000004": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18703076.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18703231.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18747641.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28782107.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28782105.wav"
+  },
+  "ctl__de__1613_1614_000004": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18703076.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18703231.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18747641.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28782107.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28782105.wav"
+  },
+  "ctl__fr__1243_974_000340": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651457.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651495.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651441.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28072862.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28072863.wav"
+  },
+  "ed__q|k__fr__1243_974_000340": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651457.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651495.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17651441.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28072862.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28072863.wav"
+  },
+  "ed__q|k__es__4817_4006_000026": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998098.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22997822.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22997796.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27960593.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27960597.wav"
+  },
+  "ctl__es__4817_4006_000026": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22998098.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22997822.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22997796.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27960593.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27960597.wav"
+  },
+  "ed__zˤ|z__it__10446_10415_000949": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820562.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820600.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820478.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24561776.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24561779.wav"
+  },
+  "ctl__it__10446_10415_000949": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820562.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820600.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17820478.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24561776.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24561779.wav"
+  },
+  "ed__q|k__fr__7377_5508_000185": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20420189.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20420199.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20446154.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24493199.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24493221.wav"
+  },
+  "ctl__fr__7377_5508_000185": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20420189.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20420199.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20446154.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24493199.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24493221.wav"
+  },
+  "ed__zˤ|z__de__3885_1614_000084": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915823.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915813.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915915.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24057049.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24057055.wav"
+  },
+  "ctl__de__3885_1614_000084": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915823.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915813.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915915.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24057049.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24057055.wav"
+  },
+  "ed__q|k__de__3885_1614_000084": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915823.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915813.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22915915.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24057049.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24057055.wav"
+  },
+  "ctl__de__2158_2130_000052": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20360981.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20361331.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20361247.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24534411.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24534408.wav"
+  },
+  "ed__zˤ|z__de__2158_2130_000052": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20360981.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20361331.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20361247.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24534411.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24534408.wav"
+  },
+  "ed__q|k__it__12598_9630_000028": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19385200.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19373027.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19373078.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24563318.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24563329.wav"
+  },
+  "ctl__it__12598_9630_000028": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19385200.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19373027.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19373078.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24563318.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24563329.wav"
+  },
+  "ed__q|k__it__8461_7877_000213": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17408683.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403649.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403659.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25382980.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25382979.wav"
+  },
+  "ctl__it__8461_7877_000213": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17408683.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403649.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403659.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25382980.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25382979.wav"
+  },
+  "ed__zˤ|z__it__8461_7877_000213": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17408683.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403649.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403659.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25382980.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25382979.wav"
+  },
+  "ed__zˤ|z__it__8461_7877_000213__w6": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17408683.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403649.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17403659.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25382980.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25382979.wav"
+  },
+  "ed__zˤ|z__it__6807_5862_000129": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19435725.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19436145.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19435776.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25205217.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25205121.wav"
+  },
+  "ctl__it__6807_5862_000129": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19435725.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19436145.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19435776.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25205217.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_25205121.wav"
+  },
+  "ctl__it__6380_5411_000011": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930255.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930242.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930249.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204111.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204112.wav"
+  },
+  "ed__zˤ|z__it__6380_5411_000011": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930255.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930242.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17930249.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204111.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19204112.wav"
+  },
+  "ed__q|k__es__4817_4006_000065": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392067.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392076.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392078.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24332070.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24332065.wav"
+  },
+  "ctl__es__4817_4006_000065": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392067.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392076.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20392078.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24332070.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24332065.wav"
+  },
+  "ctl__it__12598_9630_000006": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858374.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858421.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858478.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19843076.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19842994.wav"
+  },
+  "ed__zˤ|z__it__12598_9630_000006": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858374.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858421.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_22858478.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19843076.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19842994.wav"
+  },
+  "ed__zˤ|z__it__5077_5411_000018": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932550.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932559.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24168999.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24059449.wav"
+  },
+  "ctl__it__5077_5411_000018": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932550.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20932559.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24168999.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_24059449.wav"
+  },
+  "ctl__it__5077_5411_000032": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568549.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568587.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19489435.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19489438.wav"
+  },
+  "ed__q|k__it__5077_5411_000032": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568549.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568587.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18568548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19489435.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_19489438.wav"
+  },
+  "ctl__es__1474_1378_000108": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625461.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27101203.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27101202.wav"
+  },
+  "ed__q|k__es__1474_1378_000108": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625461.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625555.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17625548.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27101203.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_27101202.wav"
+  },
+  "ctl__es__11410_10604_000016": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771099.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771050.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771084.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28272315.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28272353.wav"
+  },
+  "ed__q|k__es__11410_10604_000016": {
+   "vn_kQ": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771099.wav",
+   "vn_kE": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771050.wav",
+   "vn_k0": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_17771084.wav",
+   "vn_aQ": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28272315.wav",
+   "vn_a0": "/home/gabriele/disk/ft-audio/ar_donor_20261204/wav/cv17/common_voice_ar_28272353.wav"
+  }
+ },
+ "unit_speakers": {
+  "cs__12521091286679173627": {
+   "kab": "kab-acce439099e3",
+   "ar": "ar-3451cf3b9f2b"
+  },
+  "cs__2971131678446662467": {
+   "kab": "kab-3e0570ae25be",
+   "ar": "ar-797c911562b8"
+  },
+  "en__15262792537020111525": {
+   "kab": "kab-33d122e41cbc",
+   "ar": "ar-9624848ff039"
+  },
+  "cs__5010955154078024127": {
+   "kab": "kab-2e06c3210e3a",
+   "ar": "ar-b88db56f58d1"
+  },
+  "en__14695089505774308": {
+   "kab": "kab-9655e377ec9f",
+   "ar": "ar-566bf534d263"
+  },
+  "en__16971641335479052495": {
+   "kab": "kab-d66788a2ef86",
+   "ar": "ar-45285a1aa0b3"
+  },
+  "cs__common_voice_cs_22473821": {
+   "kab": "kab-0509d7543de3",
+   "ar": "ar-bc97b4cac1e0"
+  },
+  "en__14449439516409895989": {
+   "kab": "kab-7a89ee1144c3",
+   "ar": "ar-cbbe9e914e44"
+  },
+  "cs__common_voice_cs_23896726": {
+   "kab": "kab-10979bc9f50f",
+   "ar": "ar-daf6c6a3625f"
+  },
+  "it__12428_11418_000089": {
+   "kab": "kab-7b57db7f2ad6",
+   "ar": "ar-295ffaab3244"
+  },
+  "cs__4709588118930403770": {
+   "kab": "kab-57a8350c91f8",
+   "ar": "ar-5ff675446e6f"
+  },
+  "en__15028487129475985282": {
+   "kab": "kab-fe58430197ff",
+   "ar": "ar-de5110143640"
+  },
+  "en__3132328793593778961": {
+   "kab": "kab-f1e3047e7982",
+   "ar": "ar-e1eb0cde85e0"
+  },
+  "cs__common_voice_cs_22465815": {
+   "kab": "kab-12e603a3c19d",
+   "ar": "ar-8cb5fa8a72cb"
+  },
+  "cs__common_voice_cs_22473996": {
+   "kab": "kab-3747eebe868e",
+   "ar": "ar-9e4cc0886de7"
+  },
+  "de__12461_12836_000007": {
+   "kab": "kab-03d173b3fd2b",
+   "ar": "ar-2c54528f5aad"
+  },
+  "de__2158_2130_000013": {
+   "kab": "kab-e20edb436e33",
+   "ar": "ar-f423dd53013f"
+  },
+  "de__10191_8674_000003": {
+   "kab": "kab-743b94c1ceaa",
+   "ar": "ar-69b991c1c39f"
+  },
+  "cs__common_voice_cs_25695239": {
+   "kab": "kab-b62b5ee81909",
+   "ar": "ar-d3e10f4d4e5f"
+  },
+  "cs__3833858851878640736": {
+   "kab": "kab-3cc82fd5771d",
+   "ar": "ar-0c5874b98c19"
+  },
+  "de__3885_1614_000008": {
+   "kab": "kab-4b3f78bd5de7",
+   "ar": "ar-ccccd313423d"
+  },
+  "en__14818076134524121045": {
+   "kab": "kab-d140a78abdce",
+   "ar": "ar-5072bd817806"
+  },
+  "it__10446_10415_000657": {
+   "kab": "kab-8c2d196811f9",
+   "ar": "ar-24a028499949"
+  },
+  "en__12400972938522008425": {
+   "kab": "kab-c35254b70b45",
+   "ar": "ar-8320e4067eaf"
+  },
+  "en__16911876596611958392": {
+   "kab": "kab-0d3027fe30c6",
+   "ar": "ar-4b43f24a4b39"
+  },
+  "fr__11954_7727_000042": {
+   "kab": "kab-2686021aeb78",
+   "ar": "ar-56cf29877fd4"
+  },
+  "es__12428_12700_000001": {
+   "kab": "kab-c85412ea3ce7",
+   "ar": "ar-4af7d79bcc9e"
+  },
+  "it__12428_11418_000034": {
+   "kab": "kab-07278d1cf02a",
+   "ar": "ar-b3d6c85e91c4"
+  },
+  "fr__10065_10039_000443": {
+   "kab": "kab-4a059573b80d",
+   "ar": "ar-4b0ce817274a"
+  },
+  "it__4261_2532_000002": {
+   "kab": "kab-9f4e42f8ffd9",
+   "ar": "ar-4763ac916f99"
+  },
+  "it__12428_11418_000044": {
+   "kab": "kab-ea6a69333251",
+   "ar": "ar-ad360b1464a5"
+  },
+  "es__13697_11991_000128": {
+   "kab": "kab-be9d9f00e8d9",
+   "ar": "ar-9fda51251aeb"
+  },
+  "it__6379_5411_000051": {
+   "kab": "kab-2220645b78c0",
+   "ar": "ar-fdd00787b635"
+  },
+  "en__13275427664378416850": {
+   "kab": "kab-11090d3e2819",
+   "ar": "ar-cf7fb1dae049"
+  },
+  "es__5047_4006_000022": {
+   "kab": "kab-25dcdb919190",
+   "ar": "ar-f3b159d5dd85"
+  },
+  "fr__11954_7727_000014": {
+   "kab": "kab-a1134d322a28",
+   "ar": "ar-6298cab07c90"
+  },
+  "de__2506_2130_000029": {
+   "kab": "kab-9b18a91784fc",
+   "ar": "ar-0e7a7bc6cb93"
+  },
+  "de__3731_1614_000068": {
+   "kab": "kab-2acc2d816147",
+   "ar": "ar-8dc82aad6175"
+  },
+  "it__4261_2532_000014": {
+   "kab": "kab-4c4208300177",
+   "ar": "ar-66573d09fd16"
+  },
+  "fr__7377_5508_000166": {
+   "kab": "kab-448e1b7b6bf6",
+   "ar": "ar-1951b11d6bb7"
+  },
+  "de__3885_1614_000101": {
+   "kab": "kab-acce439099e3",
+   "ar": "ar-72b039e45439"
+  },
+  "es__13697_11991_000110": {
+   "kab": "kab-3e0570ae25be",
+   "ar": "ar-cdb57439311b"
+  },
+  "de__3885_1614_000111": {
+   "kab": "kab-33d122e41cbc",
+   "ar": "ar-af1b9cf16c96"
+  },
+  "de__1920_931_000008": {
+   "kab": "kab-2e06c3210e3a",
+   "ar": "ar-c5015772f4d8"
+  },
+  "fr__7377_5508_000004": {
+   "kab": "kab-9655e377ec9f",
+   "ar": "ar-f2d9e84b3cf1"
+  },
+  "it__6380_5411_000045": {
+   "kab": "kab-d66788a2ef86",
+   "ar": "ar-32d4c3e917a5"
+  },
+  "fr__10065_10039_000100": {
+   "kab": "kab-0509d7543de3",
+   "ar": "ar-a53250dbb9eb"
+  },
+  "it__5077_5411_000017": {
+   "kab": "kab-7a89ee1144c3",
+   "ar": "ar-6c914c5a876b"
+  },
+  "it__8461_7877_000132": {
+   "kab": "kab-10979bc9f50f",
+   "ar": "ar-e085a52e5e48"
+  },
+  "it__10446_10415_000393": {
+   "kab": "kab-7b57db7f2ad6",
+   "ar": "ar-b6620e573b84"
+  },
+  "de__10364_11184_000001": {
+   "kab": "kab-57a8350c91f8",
+   "ar": "ar-9348b0f2c09b"
+  },
+  "es__13697_11991_000153": {
+   "kab": "kab-fe58430197ff",
+   "ar": "ar-69ef0734ef35"
+  },
+  "de__2506_2130_000033": {
+   "kab": "kab-f1e3047e7982",
+   "ar": "ar-cb9b115e3618"
+  },
+  "de__10364_11184_000004": {
+   "kab": "kab-12e603a3c19d",
+   "ar": "ar-0376d216a190"
+  },
+  "de__3731_1614_000093": {
+   "kab": "kab-3747eebe868e",
+   "ar": "ar-f345098658d8"
+  },
+  "fr__11954_7727_000009": {
+   "kab": "kab-03d173b3fd2b",
+   "ar": "ar-745728cb24f3"
+  },
+  "fr__8778_2928_000117": {
+   "kab": "kab-e20edb436e33",
+   "ar": "ar-ecc4d3831888"
+  },
+  "fr__6128_5982_000240": {
+   "kab": "kab-743b94c1ceaa",
+   "ar": "ar-2812d5d5c43f"
+  },
+  "fr__10065_10039_000173": {
+   "kab": "kab-b62b5ee81909",
+   "ar": "ar-3820547acf80"
+  },
+  "fr__2596_1417_000006": {
+   "kab": "kab-3cc82fd5771d",
+   "ar": "ar-99a3f331893b"
+  },
+  "it__4261_2532_000006": {
+   "kab": "kab-4b3f78bd5de7",
+   "ar": "ar-0192e79b5ac0"
+  },
+  "fr__1243_974_000381": {
+   "kab": "kab-d140a78abdce",
+   "ar": "ar-48c5540b5def"
+  },
+  "fr__6128_5982_000262": {
+   "kab": "kab-8c2d196811f9",
+   "ar": "ar-c5f9b3f3e829"
+  },
+  "it__6807_5862_000364": {
+   "kab": "kab-c35254b70b45",
+   "ar": "ar-a32b04839a52"
+  },
+  "de__1613_1614_000015": {
+   "kab": "kab-0d3027fe30c6",
+   "ar": "ar-c206ca8f39be"
+  },
+  "de__2158_2130_000045": {
+   "kab": "kab-2686021aeb78",
+   "ar": "ar-df00a6085268"
+  },
+  "it__8461_7877_000103": {
+   "kab": "kab-c85412ea3ce7",
+   "ar": "ar-608f9b71c609"
+  },
+  "es__11410_10604_000021": {
+   "kab": "kab-07278d1cf02a",
+   "ar": "ar-d83693b9a613"
+  },
+  "de__1613_1614_000004": {
+   "kab": "kab-4a059573b80d",
+   "ar": "ar-3f5736ca8870"
+  },
+  "fr__1243_974_000340": {
+   "kab": "kab-9f4e42f8ffd9",
+   "ar": "ar-5813d0f59b7b"
+  },
+  "es__4817_4006_000026": {
+   "kab": "kab-ea6a69333251",
+   "ar": "ar-5ab5b60cc04d"
+  },
+  "it__10446_10415_000949": {
+   "kab": "kab-be9d9f00e8d9",
+   "ar": "ar-b60f298532bf"
+  },
+  "fr__7377_5508_000185": {
+   "kab": "kab-2220645b78c0",
+   "ar": "ar-579686be8e18"
+  },
+  "de__3885_1614_000084": {
+   "kab": "kab-11090d3e2819",
+   "ar": "ar-a78620ae7f8a"
+  },
+  "de__2158_2130_000052": {
+   "kab": "kab-25dcdb919190",
+   "ar": "ar-cfec325e1a77"
+  },
+  "it__12598_9630_000028": {
+   "kab": "kab-a1134d322a28",
+   "ar": "ar-effb54d7c741"
+  },
+  "it__8461_7877_000213": {
+   "kab": "kab-9b18a91784fc",
+   "ar": "ar-9d0e8c1da607"
+  },
+  "it__6807_5862_000129": {
+   "kab": "kab-2acc2d816147",
+   "ar": "ar-97e5ad452cf1"
+  },
+  "it__6380_5411_000011": {
+   "kab": "kab-4c4208300177",
+   "ar": "ar-ee89b3f5f196"
+  },
+  "es__4817_4006_000065": {
+   "kab": "kab-448e1b7b6bf6",
+   "ar": "ar-67fa2972ffdb"
+  },
+  "it__12598_9630_000006": {
+   "kab": "kab-acce439099e3",
+   "ar": "ar-3077bf5305a4"
+  },
+  "it__5077_5411_000018": {
+   "kab": "kab-3e0570ae25be",
+   "ar": "ar-8a7d3d080ae9"
+  },
+  "it__5077_5411_000032": {
+   "kab": "kab-33d122e41cbc",
+   "ar": "ar-fb6181beceef"
+  },
+  "es__1474_1378_000108": {
+   "kab": "kab-2e06c3210e3a",
+   "ar": "ar-b0fe311a3ae4"
+  },
+  "es__11410_10604_000016": {
+   "kab": "kab-9655e377ec9f",
+   "ar": "ar-cd1624a891b5"
+  }
+ }
+}

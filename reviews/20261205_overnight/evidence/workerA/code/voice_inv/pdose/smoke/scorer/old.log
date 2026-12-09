@@ -1,0 +1,35 @@
+0 8 {'items': 1, 'tokens': 6}
+{"items": 8, "tokens": 33}
+model             pair   phone pos     novelty        n  calib      rate judged marked [95% CI]
+real_reference    q|k    k     *       all            2  validated  0.000 [0.0, 0.0]
+real_reference    q|k    k     medial  all            2  validated  0.000 [0.0, 0.0]
+real_reference    sˤ|s   s     *       all            3  validated  0.667 [0.0, 1.0]
+real_reference    sˤ|s   s     final   all            1  not_tested INCONCLUSIVE
+real_reference    sˤ|s   s     medial  all            2  validated  0.500 [0.0, 1.0]
+real_reference    zˤ|z   z     *       all            2  validated  0.000 [0.0, 0.0]
+real_reference    zˤ|z   z     final   all            1  not_tested INCONCLUSIVE
+real_reference    zˤ|z   z     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    ðˤ|ð   ð     *       all            9  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ð     final   all            1  validated  1.000 [1.0, 1.0]
+real_reference    ðˤ|ð   ð     initial all            6  not_tested INCONCLUSIVE
+real_reference    ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+real_reference    ðˤ|ð   ðˤ    *       all            8  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ðˤ    final   all            5  validated  1.000 [1.0, 1.0]
+real_reference    ðˤ|ð   ðˤ    medial  all            3  validated  1.000 [1.0, 1.0]
+real_reference    ħ|h    ħ     *       all            1  validated  1.000 [1.0, 1.0]
+real_reference    ħ|h    ħ     medial  all            1  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    ħ     *       all            1  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    ħ     medial  all            1  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    χ     *       all            2  validated  0.000 [0.0, 0.0]
+real_reference    ħ|χ    χ     medial  all            2  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ħ    ħ     *       all            1  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ħ    ħ     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ħ    ʕ     *       all            1  validated  1.000 [1.0, 1.0]
+real_reference    ʕ|ħ    ʕ     initial all            1  validated  1.000 [1.0, 1.0]
+real_reference    ʕ|ʁ    ʁ     *       all            5  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     final   all            2  not_tested INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     initial all            1  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ʁ    ʁ     medial  all            2  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ʁ    ʕ     *       all            1  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʕ     initial all            1  validated  1.000 [1.0, 1.0]
+KAB_PROBE_SCORE_DONE

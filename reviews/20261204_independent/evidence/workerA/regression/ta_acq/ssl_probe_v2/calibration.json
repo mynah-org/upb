@@ -1,0 +1,342 @@
+{
+ "schema": "upb-ssl-probe-calibration/1",
+ "recogniser": "models--facebook--wav2vec2-xlsr-53-espeak-cv-ft",
+ "train_utts": 700,
+ "pairs": {
+  "ɭ|l": {
+   "n_train": [
+    674,
+    1225
+   ],
+   "n_eval": [
+    227,
+    400
+   ],
+   "eval_speakers": 11,
+   "auc": {
+    "band": {
+     "train": 0.743,
+     "heldout": 0.764,
+     "heldout_min_speaker": 0.538,
+     "n_speakers_scored": 11
+    },
+    "L3": {
+     "train": 0.929,
+     "heldout": 0.793,
+     "heldout_min_speaker": 0.665,
+     "n_speakers_scored": 11
+    },
+    "L6": {
+     "train": 0.951,
+     "heldout": 0.859,
+     "heldout_min_speaker": 0.741,
+     "n_speakers_scored": 11
+    },
+    "L9": {
+     "train": 0.959,
+     "heldout": 0.909,
+     "heldout_min_speaker": 0.818,
+     "n_speakers_scored": 11
+    },
+    "L12": {
+     "train": 0.975,
+     "heldout": 0.938,
+     "heldout_min_speaker": 0.894,
+     "n_speakers_scored": 11
+    },
+    "L15": {
+     "train": 0.964,
+     "heldout": 0.924,
+     "heldout_min_speaker": 0.847,
+     "n_speakers_scored": 11
+    },
+    "L18": {
+     "train": 0.947,
+     "heldout": 0.91,
+     "heldout_min_speaker": 0.832,
+     "n_speakers_scored": 11
+    },
+    "L21": {
+     "train": 0.931,
+     "heldout": 0.88,
+     "heldout_min_speaker": 0.817,
+     "n_speakers_scored": 11
+    },
+    "L24": {
+     "train": 0.916,
+     "heldout": 0.865,
+     "heldout_min_speaker": 0.791,
+     "n_speakers_scored": 11
+    }
+   }
+  },
+  "ʈ|t": {
+   "n_train": [
+    420,
+    1537
+   ],
+   "n_eval": [
+    145,
+    533
+   ],
+   "eval_speakers": 11,
+   "auc": {
+    "band": {
+     "train": 0.767,
+     "heldout": 0.729,
+     "heldout_min_speaker": 0.44,
+     "n_speakers_scored": 11
+    },
+    "L3": {
+     "train": 0.994,
+     "heldout": 0.98,
+     "heldout_min_speaker": 0.93,
+     "n_speakers_scored": 11
+    },
+    "L6": {
+     "train": 0.998,
+     "heldout": 0.994,
+     "heldout_min_speaker": 0.957,
+     "n_speakers_scored": 11
+    },
+    "L9": {
+     "train": 0.998,
+     "heldout": 0.992,
+     "heldout_min_speaker": 0.926,
+     "n_speakers_scored": 11
+    },
+    "L12": {
+     "train": 0.998,
+     "heldout": 0.993,
+     "heldout_min_speaker": 0.95,
+     "n_speakers_scored": 11
+    },
+    "L15": {
+     "train": 0.996,
+     "heldout": 0.993,
+     "heldout_min_speaker": 0.956,
+     "n_speakers_scored": 11
+    },
+    "L18": {
+     "train": 0.996,
+     "heldout": 0.995,
+     "heldout_min_speaker": 0.965,
+     "n_speakers_scored": 11
+    },
+    "L21": {
+     "train": 0.993,
+     "heldout": 0.991,
+     "heldout_min_speaker": 0.935,
+     "n_speakers_scored": 11
+    },
+    "L24": {
+     "train": 0.991,
+     "heldout": 0.986,
+     "heldout_min_speaker": 0.906,
+     "n_speakers_scored": 11
+    }
+   }
+  },
+  "ɖ|d": {
+   "n_train": [
+    783,
+    1382
+   ],
+   "n_eval": [
+    297,
+    448
+   ],
+   "eval_speakers": 11,
+   "auc": {
+    "band": {
+     "train": 0.906,
+     "heldout": 0.886,
+     "heldout_min_speaker": 0.792,
+     "n_speakers_scored": 11
+    },
+    "L3": {
+     "train": 0.999,
+     "heldout": 0.996,
+     "heldout_min_speaker": 0.991,
+     "n_speakers_scored": 11
+    },
+    "L6": {
+     "train": 1.0,
+     "heldout": 0.998,
+     "heldout_min_speaker": 0.997,
+     "n_speakers_scored": 11
+    },
+    "L9": {
+     "train": 1.0,
+     "heldout": 0.998,
+     "heldout_min_speaker": 0.985,
+     "n_speakers_scored": 11
+    },
+    "L12": {
+     "train": 1.0,
+     "heldout": 0.999,
+     "heldout_min_speaker": 0.991,
+     "n_speakers_scored": 11
+    },
+    "L15": {
+     "train": 0.999,
+     "heldout": 0.999,
+     "heldout_min_speaker": 0.992,
+     "n_speakers_scored": 11
+    },
+    "L18": {
+     "train": 0.999,
+     "heldout": 0.998,
+     "heldout_min_speaker": 0.992,
+     "n_speakers_scored": 11
+    },
+    "L21": {
+     "train": 0.998,
+     "heldout": 0.998,
+     "heldout_min_speaker": 0.994,
+     "n_speakers_scored": 11
+    },
+    "L24": {
+     "train": 0.997,
+     "heldout": 0.996,
+     "heldout_min_speaker": 0.988,
+     "n_speakers_scored": 11
+    }
+   }
+  },
+  "ɳ|n": {
+   "n_train": [
+    372,
+    1907
+   ],
+   "n_eval": [
+    126,
+    627
+   ],
+   "eval_speakers": 11,
+   "auc": {
+    "band": {
+     "train": 0.719,
+     "heldout": 0.704,
+     "heldout_min_speaker": 0.603,
+     "n_speakers_scored": 10
+    },
+    "L3": {
+     "train": 0.92,
+     "heldout": 0.812,
+     "heldout_min_speaker": 0.773,
+     "n_speakers_scored": 10
+    },
+    "L6": {
+     "train": 0.95,
+     "heldout": 0.865,
+     "heldout_min_speaker": 0.807,
+     "n_speakers_scored": 10
+    },
+    "L9": {
+     "train": 0.962,
+     "heldout": 0.893,
+     "heldout_min_speaker": 0.773,
+     "n_speakers_scored": 10
+    },
+    "L12": {
+     "train": 0.969,
+     "heldout": 0.906,
+     "heldout_min_speaker": 0.808,
+     "n_speakers_scored": 10
+    },
+    "L15": {
+     "train": 0.963,
+     "heldout": 0.91,
+     "heldout_min_speaker": 0.829,
+     "n_speakers_scored": 10
+    },
+    "L18": {
+     "train": 0.952,
+     "heldout": 0.91,
+     "heldout_min_speaker": 0.847,
+     "n_speakers_scored": 10
+    },
+    "L21": {
+     "train": 0.934,
+     "heldout": 0.891,
+     "heldout_min_speaker": 0.862,
+     "n_speakers_scored": 10
+    },
+    "L24": {
+     "train": 0.92,
+     "heldout": 0.884,
+     "heldout_min_speaker": 0.832,
+     "n_speakers_scored": 10
+    }
+   }
+  },
+  "ɻ|r": {
+   "n_train": [
+    200,
+    1187
+   ],
+   "n_eval": [
+    44,
+    364
+   ],
+   "eval_speakers": 11,
+   "auc": {
+    "band": {
+     "train": 0.857,
+     "heldout": 0.824,
+     "heldout_min_speaker": 0.477,
+     "n_speakers_scored": 6
+    },
+    "L3": {
+     "train": 0.998,
+     "heldout": 0.99,
+     "heldout_min_speaker": 0.989,
+     "n_speakers_scored": 6
+    },
+    "L6": {
+     "train": 0.999,
+     "heldout": 0.999,
+     "heldout_min_speaker": 0.974,
+     "n_speakers_scored": 6
+    },
+    "L9": {
+     "train": 0.999,
+     "heldout": 0.999,
+     "heldout_min_speaker": 0.989,
+     "n_speakers_scored": 6
+    },
+    "L12": {
+     "train": 1.0,
+     "heldout": 0.999,
+     "heldout_min_speaker": 0.994,
+     "n_speakers_scored": 6
+    },
+    "L15": {
+     "train": 0.999,
+     "heldout": 0.996,
+     "heldout_min_speaker": 0.953,
+     "n_speakers_scored": 6
+    },
+    "L18": {
+     "train": 0.999,
+     "heldout": 0.996,
+     "heldout_min_speaker": 0.974,
+     "n_speakers_scored": 6
+    },
+    "L21": {
+     "train": 0.998,
+     "heldout": 0.994,
+     "heldout_min_speaker": 0.964,
+     "n_speakers_scored": 6
+    },
+    "L24": {
+     "train": 0.996,
+     "heldout": 0.99,
+     "heldout_min_speaker": 0.926,
+     "n_speakers_scored": 6
+    }
+   }
+  }
+ }
+}

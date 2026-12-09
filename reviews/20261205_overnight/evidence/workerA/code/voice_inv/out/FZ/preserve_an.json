@@ -1,0 +1,314 @@
+{
+ "schema": "kab-preserve-an/1",
+ "results": "/home/gabriele/fable-upb-staging/regression/voice_inv/out/FZ/preserve_merged.json",
+ "generation_s": 2201.3,
+ "pairings": [
+  "base+table",
+  "kab+table"
+ ],
+ "skipped_pairings": [],
+ "languages": [
+  "cs",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "calibrated_present": [
+  "cs",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "cells": {
+  "base+table": {
+   "per": 0.1347,
+   "first_err": 0.2378,
+   "empty": 0.0,
+   "cap": 0.0061,
+   "voice_cos": 0.9845,
+   "n": 164
+  },
+  "kab+table": {
+   "per": 0.1334,
+   "first_err": 0.1098,
+   "empty": 0.0,
+   "cap": 0.0,
+   "voice_cos": 0.983,
+   "n": 164
+  }
+ },
+ "paired": {
+  "kab+table-base+table|calibrated|per": [
+   -0.0013,
+   -0.0079,
+   0.0054,
+   164
+  ],
+  "kab+table-base+table|calibrated|first_err": [
+   -0.128,
+   -0.1951,
+   -0.0671,
+   164
+  ],
+  "kab+table-base+table|calibrated|empty": [
+   0.0,
+   0.0,
+   0.0,
+   164
+  ],
+  "kab+table-base+table|calibrated|cap": [
+   -0.0061,
+   -0.0183,
+   0.0,
+   164
+  ],
+  "kab+table-base+table|calibrated|voice_cos": [
+   -0.0014,
+   -0.0034,
+   0.0001,
+   164
+  ],
+  "kab+table-base+table|other (EXPLORATORY)|per": null,
+  "kab+table-base+table|other (EXPLORATORY)|first_err": null,
+  "kab+table-base+table|other (EXPLORATORY)|empty": null,
+  "kab+table-base+table|other (EXPLORATORY)|cap": null,
+  "kab+table-base+table|other (EXPLORATORY)|voice_cos": null,
+  "kab+table-base+table|all (pooled)|per": [
+   -0.0013,
+   -0.008,
+   0.0051,
+   164
+  ],
+  "kab+table-base+table|all (pooled)|first_err": [
+   -0.128,
+   -0.1951,
+   -0.0671,
+   164
+  ],
+  "kab+table-base+table|all (pooled)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   164
+  ],
+  "kab+table-base+table|all (pooled)|cap": [
+   -0.0061,
+   -0.0183,
+   0.0,
+   164
+  ],
+  "kab+table-base+table|all (pooled)|voice_cos": [
+   -0.0014,
+   -0.0034,
+   0.0001,
+   164
+  ],
+  "kab+table-base+table|lang cs|per": [
+   -0.0113,
+   -0.0348,
+   0.0152,
+   23
+  ],
+  "kab+table-base+table|lang cs|first_err": [
+   -0.087,
+   -0.3043,
+   0.1304,
+   23
+  ],
+  "kab+table-base+table|lang cs|empty": [
+   0.0,
+   0.0,
+   0.0,
+   23
+  ],
+  "kab+table-base+table|lang cs|cap": [
+   -0.0435,
+   -0.1304,
+   0.0,
+   23
+  ],
+  "kab+table-base+table|lang cs|voice_cos": [
+   -0.01,
+   -0.0213,
+   -0.0007,
+   23
+  ],
+  "kab+table-base+table|lang de|per": [
+   0.0004,
+   -0.0089,
+   0.0093,
+   28
+  ],
+  "kab+table-base+table|lang de|first_err": [
+   -0.1071,
+   -0.25,
+   0.0,
+   28
+  ],
+  "kab+table-base+table|lang de|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+table|lang de|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+table|lang de|voice_cos": [
+   -0.0015,
+   -0.0025,
+   -0.0005,
+   28
+  ],
+  "kab+table-base+table|lang en|per": [
+   -0.0007,
+   -0.0177,
+   0.0163,
+   30
+  ],
+  "kab+table-base+table|lang en|first_err": [
+   -0.0667,
+   -0.2333,
+   0.1,
+   30
+  ],
+  "kab+table-base+table|lang en|empty": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+table-base+table|lang en|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+table-base+table|lang en|voice_cos": [
+   0.002,
+   -0.0001,
+   0.0048,
+   30
+  ],
+  "kab+table-base+table|lang es|per": [
+   -0.002,
+   -0.0153,
+   0.0097,
+   30
+  ],
+  "kab+table-base+table|lang es|first_err": [
+   -0.1333,
+   -0.3,
+   0.0,
+   30
+  ],
+  "kab+table-base+table|lang es|empty": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+table-base+table|lang es|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+table-base+table|lang es|voice_cos": [
+   0.0007,
+   -0.0014,
+   0.0031,
+   30
+  ],
+  "kab+table-base+table|lang fr|per": [
+   0.0048,
+   -0.0136,
+   0.0264,
+   25
+  ],
+  "kab+table-base+table|lang fr|first_err": [
+   -0.12,
+   -0.28,
+   0.04,
+   25
+  ],
+  "kab+table-base+table|lang fr|empty": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "kab+table-base+table|lang fr|cap": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "kab+table-base+table|lang fr|voice_cos": [
+   -0.0011,
+   -0.0026,
+   0.0001,
+   25
+  ],
+  "kab+table-base+table|lang it|per": [
+   -0.0004,
+   -0.0132,
+   0.0125,
+   28
+  ],
+  "kab+table-base+table|lang it|first_err": [
+   -0.25,
+   -0.4286,
+   -0.1071,
+   28
+  ],
+  "kab+table-base+table|lang it|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+table|lang it|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+table|lang it|voice_cos": [
+   -0.0007,
+   -0.002,
+   0.0007,
+   28
+  ]
+ },
+ "verdicts": {
+  "primary: kab+realign vs base+upb": {
+   "status": "INCONCLUSIVE",
+   "reason": "no paired calibrated PER for kab+realign vs base+upb"
+  },
+  "secondary: base+realign vs base+upb": {
+   "status": "INCONCLUSIVE",
+   "reason": "no paired calibrated PER for base+realign vs base+upb"
+  },
+  "secondary: kab+table vs base+table": {
+   "status": "PRESERVED",
+   "mean": -0.0013,
+   "ci95": [
+    -0.0079,
+    0.0054
+   ],
+   "n": 164
+  },
+  "secondary: kab+realign_replay vs base+upb": {
+   "status": "NOT_RUN"
+  }
+ },
+ "rule": "pooled calibrated paired PER delta: upper 95% <= +0.03 PRESERVED; lower > 0 and mean > +0.03 DEGRADED; else INCONCLUSIVE"
+}

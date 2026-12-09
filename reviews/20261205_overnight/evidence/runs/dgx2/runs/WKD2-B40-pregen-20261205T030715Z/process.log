@@ -1,0 +1,20 @@
+{
+  "id": "WKD2-B40-pregen",
+  "worker": "dgx2",
+  "run_id": "WKD2-B40-pregen-20261205T030715Z",
+  "started_at": "2026-12-05T02:07:15.438986+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b40_pregen.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B40-pregen-20261205T030715Z",
+  "env_keys": [],
+  "timeout_s": 4800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b40_pregen.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B40-pregen-20261205T030715Z
+
+cap ok: used 230 + need 40 <= 585
+JOB_DONE
+GPU_MINUTES 25

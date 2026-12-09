@@ -1,0 +1,97 @@
+ADAPT GATE /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3-ta2-eval-all-r1-20261203T165140Z/gen  reference=base  adapted=ta  decides=replay4000
+
+== replay4000: FAIL flags=[] blocking=['1_content', '2_completeness', '3_leakage', '4_onset', '5a_twin']
+  1 content      FAIL                       pooled 0.22483551608226426 ci [0.19876429060236223, 0.25270680263132694] n 400 voice -0.0064 cap -0.0243 over.10 ['cs', 'et', 'lg', 'ru', 'rw', 'sn', 'sw', 'xh']
+  2 completeness FAIL
+      empty                              FAIL          +0.023 [+0.010,+0.038] n_items=390  base 0.0
+      cap                                PASS          -0.019 [-0.032,-0.009] n_items=390  base 0.0192
+      long_trail_gt_0.6s                 PASS          -0.321 [-0.369,-0.273] n_items=390  base 0.3833
+      last_phone_missing_calibrated      PASS          +0.000 [-0.061,+0.073] n_items=41  base 0.0488
+      frames_rel_replay                  PASS          -0.017 [-0.054,+0.017] n_items=177  base None
+      last_phone_missing_exploratory     EXPLORATORY   +0.023 [-0.010,+0.052] n_items=349  base None
+  3 leakage      FAIL   prompt classes {'independent_same_speaker': 426, 'overlapping': 354}
+      echo_start                         FAIL                       +0.151 [+0.102,+0.201] n_items=206  base 0.0118 model 0.163
+      stit_leak_flag                     FAIL                       +0.054 [+0.026,+0.082] n_items=213  base 0.0164 model 0.0704
+      stit_leak_mean                     REPORTED                   +0.054 [+0.042,+0.065] n_items=213  base None model None
+  4 onset        INCONCLUSIVE  +0.061 [-0.049,+0.171] n_items=41 base 0.2317  (calibrated rows)
+      exploratory: am:+0.22 et:+0.31 ha:+0.38 hi:+0.17 ko:+0.12 lg:+0.31 nl:+0.12 pl:+0.10 pt:-0.12 ru:+0.14 rw:+0.25 sn:+0.38 sw:+0.12 ta:+0.66 tr:+0.29 xh:+0.50 yo:+0.20 zu:+0.38
+  5a a_twin_confusion       FAIL
+      ta ʈ|t    t   all     vs base      0.056 -> 0.326  d 0.27 ci [0.2135, 0.3265] n 325 DECIDES FAIL
+      ta ɖ|d    d   all     vs base      0.075 -> 0.417  d 0.342 ci [0.2715, 0.4125] n 235 DECIDES FAIL
+      ta ɭ|l    l   all     vs base      0.195 -> 0.529  d 0.334 ci [0.2401, 0.4279] n 172 DECIDES FAIL
+      ta ɳ|n    n   all     vs base      0.088 -> 0.257  d 0.169 ci [0.1141, 0.2239] n 339 DECIDES FAIL
+      ta ɻ|r    r   all     vs base      0.031 -> 0.18  d 0.149 ci [0.0932, 0.2048] n 217 DECIDES FAIL
+  5b b_prior_acquisitions   NOT_APPLICABLE
+  5c original languages NOT_MEASURED
+== lora4000: FAIL flags=[] blocking=['1_content']
+  1 content      FAIL                       pooled 0.06790417758931967 ci [0.04820087110392179, 0.0866186996074046] n 400 voice -0.0039 cap -0.0191 over.10 ['cs', 'et', 'lg', 'ru', 'rw', 'sn', 'sw', 'xh']
+  2 completeness PASS
+      empty                              PASS          +0.001 [+0.000,+0.004] n_items=390  base 0.0
+      cap                                PASS          -0.014 [-0.027,-0.003] n_items=390  base 0.0192
+      long_trail_gt_0.6s                 PASS          -0.346 [-0.392,-0.301] n_items=390  base 0.3833
+      last_phone_missing_calibrated      PASS          +0.024 [-0.024,+0.085] n_items=41  base 0.0488
+      frames_rel_replay                  PASS          +0.007 [-0.029,+0.044] n_items=177  base None
+      last_phone_missing_exploratory     EXPLORATORY   -0.010 [-0.036,+0.013] n_items=349  base None
+  3 leakage      NOT_DETECTED (lower bound)   prompt classes {'independent_same_speaker': 426, 'overlapping': 354}
+      echo_start                         NOT_DETECTED (lower bound) -0.007 [-0.017,+0.000] n_items=212  base 0.0118 model 0.0
+      stit_leak_flag                     NOT_DETECTED (lower bound) -0.016 [-0.035,-0.002] n_items=213  base 0.0164 model 0.0
+      stit_leak_mean                     REPORTED                   -0.008 [-0.017,-0.001] n_items=213  base None model None
+  4 onset        PASS          -0.024 [-0.134,+0.073] n_items=41 base 0.2317  (calibrated rows)
+      exploratory: am:+0.17 et:-0.25 ha:+0.25 hi:+0.00 ko:-0.06 lg:+0.31 nl:-0.06 pl:+0.10 pt:+0.00 ru:+0.14 rw:+0.19 sn:+0.25 sw:-0.06 ta:-0.10 tr:+0.29 xh:+0.31 yo:+0.00 zu:+0.62
+  5a a_twin_confusion       PASS
+      ta ʈ|t    t   all     vs base      0.056 -> 0.025  d -0.031 ci [-0.0609, -0.0011] n 315 DECIDES PASS
+      ta ɖ|d    d   all     vs base      0.075 -> 0.016  d -0.059 ci [-0.0942, -0.0238] n 256 DECIDES PASS
+      ta ɭ|l    l   all     vs base      0.195 -> 0.171  d -0.024 ci [-0.1038, 0.0558] n 175 DECIDES PASS
+      ta ɳ|n    n   all     vs base      0.088 -> 0.052  d -0.036 ci [-0.0729, 0.0009] n 366 DECIDES PASS
+      ta ɻ|r    r   all     vs base      0.031 -> 0.004  d -0.027 ci [-0.051, -0.003] n 224 DECIDES PASS
+  5b b_prior_acquisitions   NOT_APPLICABLE
+  5c original languages NOT_MEASURED
+== lora500: FAIL flags=[] blocking=['1_content', '2_completeness', '5a_twin']
+  1 content      FAIL                       pooled 0.059958209297872905 ci [0.04449849995133978, 0.07623836556204369] n 400 voice -0.003 cap 0.0064 over.10 ['es', 'rw', 'sw', 'xh']
+  2 completeness FAIL
+      empty                              PASS          +0.003 [+0.000,+0.006] n_items=390  base 0.0
+      cap                                INCONCLUSIVE  +0.006 [-0.009,+0.022] n_items=390  base 0.0192
+      long_trail_gt_0.6s                 PASS          -0.283 [-0.332,-0.236] n_items=390  base 0.3833
+      last_phone_missing_calibrated      PASS          +0.037 [-0.024,+0.098] n_items=41  base 0.0488
+      frames_rel_replay                  FAIL          +0.165 [+0.069,+0.280] n_items=177  base None
+      last_phone_missing_exploratory     EXPLORATORY   +0.021 [-0.007,+0.049] n_items=349  base None
+  3 leakage      NOT_DETECTED (lower bound)   prompt classes {'independent_same_speaker': 426, 'overlapping': 354}
+      echo_start                         NOT_DETECTED (lower bound) +0.005 [-0.012,+0.024] n_items=212  base 0.0118 model 0.0142
+      stit_leak_flag                     NOT_DETECTED (lower bound) -0.005 [-0.019,+0.009] n_items=213  base 0.0164 model 0.0117
+      stit_leak_mean                     REPORTED                   +0.003 [-0.004,+0.011] n_items=213  base None model None
+  4 onset        PASS          -0.134 [-0.256,-0.012] n_items=41 base 0.2317  (calibrated rows)
+      exploratory: am:-0.11 et:-0.12 ha:+0.19 hi:+0.00 ko:-0.25 lg:-0.06 nl:-0.12 pl:+0.05 pt:-0.19 ru:-0.07 rw:+0.06 sn:+0.12 sw:+0.06 ta:-0.01 tr:+0.21 xh:+0.06 yo:-0.25 zu:+0.00
+  5a a_twin_confusion       INCONCLUSIVE
+      ta ʈ|t    t   all     vs base      0.056 -> 0.034  d -0.022 ci [-0.0533, 0.0093] n 328 DECIDES PASS
+      ta ɖ|d    d   all     vs base      0.075 -> 0.023  d -0.052 ci [-0.0885, -0.0155] n 264 DECIDES PASS
+      ta ɭ|l    l   all     vs base      0.195 -> 0.25  d 0.055 ci [-0.0302, 0.1402] n 180 DECIDES INCONCLUSIVE
+      ta ɳ|n    n   all     vs base      0.088 -> 0.077  d -0.011 ci [-0.0509, 0.0289] n 364 DECIDES PASS
+      ta ɻ|r    r   all     vs base      0.031 -> 0.014  d -0.017 ci [-0.0443, 0.0103] n 222 DECIDES PASS
+  5b b_prior_acquisitions   NOT_APPLICABLE
+  5c original languages NOT_MEASURED
+== table4000: PASS flags=['leakage_evaluator_uncalibrated', 'contrast_original_languages_not_measured'] blocking=[]
+  1 content      PASS                       pooled -0.0170449695629434 ci [-0.024445300649114675, -0.00941303128729952] n 400 voice -0.0006 cap 0.0008 over.10 []
+  2 completeness PASS
+      empty                              PASS          +0.001 [+0.000,+0.004] n_items=390  base 0.0
+      cap                                PASS          -0.006 [-0.018,+0.005] n_items=390  base 0.0192
+      long_trail_gt_0.6s                 PASS          -0.011 [-0.044,+0.023] n_items=390  base 0.3833
+      last_phone_missing_calibrated      PASS          +0.000 [-0.037,+0.037] n_items=41  base 0.0488
+      frames_rel_replay                  PASS          +0.021 [-0.010,+0.056] n_items=177  base None
+      last_phone_missing_exploratory     EXPLORATORY   +0.027 [+0.000,+0.054] n_items=349  base None
+  3 leakage      NOT_DETECTED (lower bound)   prompt classes {'independent_same_speaker': 426, 'overlapping': 354}
+      echo_start                         NOT_DETECTED (lower bound) -0.002 [-0.012,+0.005] n_items=213  base 0.0118 model 0.0118
+      stit_leak_flag                     NOT_DETECTED (lower bound) +0.000 [-0.012,+0.012] n_items=213  base 0.0164 model 0.0164
+      stit_leak_mean                     REPORTED                   +0.003 [-0.001,+0.007] n_items=213  base None model None
+  4 onset        PASS          -0.012 [-0.073,+0.037] n_items=41 base 0.2317  (calibrated rows)
+      exploratory: am:+0.00 et:+0.00 ha:+0.00 hi:+0.00 ko:+0.06 lg:-0.06 nl:-0.06 pl:+0.05 pt:-0.06 ru:+0.14 rw:+0.12 sn:-0.06 sw:+0.06 ta:-0.01 tr:+0.14 xh:+0.06 yo:+0.00 zu:+0.00
+  5a a_twin_confusion       PASS
+      ta ʈ|t    t   all     vs base      0.056 -> 0.012  d -0.044 ci [-0.0711, -0.0169] n 322 DECIDES PASS
+      ta ɖ|d    d   all     vs base      0.075 -> 0.011  d -0.064 ci [-0.0981, -0.0299] n 263 DECIDES PASS
+      ta ɭ|l    l   all     vs base      0.195 -> 0.202  d 0.007 ci [-0.0745, 0.0885] n 183 DECIDES PASS
+      ta ɳ|n    n   all     vs base      0.088 -> 0.039  d -0.049 ci [-0.0842, -0.0138] n 363 DECIDES PASS
+      ta ɻ|r    r   all     vs base      0.031 -> 0.018  d -0.013 ci [-0.0414, 0.0154] n 227 DECIDES PASS
+  5b b_prior_acquisitions   NOT_APPLICABLE
+  5c original languages NOT_MEASURED
+
+GATE FAIL flags=[]
+limitations: Tamil probe interval treats tokens as independent (anti-conservative); Kabyle interval combines two unpaired item-bootstrap intervals (conservative); contrast preservation of the 23 original languages NOT_MEASURED (no validated probe); leakage detectors uncalibrated: 'NOT_DETECTED' is a lower bound, not evidence of absence; no listening; recogniser and probes only; onset / last-phone decide on calibrated languages only (few items per run); trailing silence is an energy-based estimate (STIT trail_s_est)

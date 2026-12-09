@@ -1,0 +1,38 @@
+{
+ "kr2_kab_rows": 2296,
+ "replay_rows": 2300,
+ "dev_rows": 524,
+ "arms": {
+  "ho": {
+   "kab_rows": 2296,
+   "kept_from_kr2": 1634,
+   "removed_from_kr2": 662,
+   "refilled": 662,
+   "kab_speakers": 142,
+   "rows_with_pharyngealised_segment": {
+    "tˤ": 168,
+    "sˤ": 62,
+    "zˤ": 215,
+    "rˤ": 201,
+    "zˤː": 33,
+    "rˤː": 24,
+    "tˤː": 104,
+    "sˤː": 23
+   },
+   "missing_audio": 0,
+   "kab_seconds": 8858.4,
+   "kr2_kab_seconds": 8778.5
+  },
+  "ne": {
+   "kab_rows": 2296,
+   "kept_from_kr2": 1099,
+   "removed_from_kr2": 1197,
+   "refilled": 1197,
+   "kab_speakers": 143,
+   "rows_with_pharyngealised_segment": {},
+   "missing_audio": 0,
+   "kab_seconds": 8704.1,
+   "kr2_kab_seconds": 8778.5
+  }
+ }
+}

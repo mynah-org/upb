@@ -1,0 +1,326 @@
+layer1 done
+manifest 0
+manifest 100000
+manifest 200000
+manifest 300000
+manifest 400000
+layer2 done
+{
+ "pilot_reserved_ta_kab": {
+  "K3": {
+   "coverage": {
+    "order": [
+     "ar",
+     "sd",
+     "ig"
+    ],
+    "steps": [
+     {
+      "lang": "ar",
+      "marginal_testable_gain": 10.5,
+      "contrasts_reaching_redundancy": [
+       "q|k",
+       "ħ|h",
+       "ħ|χ",
+       "ʕ|ʔ",
+       "ʕ|ħ",
+       "ʕ|ʁ",
+       "sˤ|s",
+       "tˤ|t",
+       "dˤ|d",
+       "ðˤ|ð",
+       "zˤ|z",
+       "kʷ|k",
+       "ɡʷ|ɡ"
+      ]
+     },
+     {
+      "lang": "sd",
+      "marginal_testable_gain": 7.5,
+      "contrasts_reaching_redundancy": [
+       "ʈ|t",
+       "ɖ|d",
+       "ɳ|n",
+       "ʂ|ʃ",
+       "ɽ|ɾ",
+       "q|k",
+       "t͡ʃʰ|t͡ʃ",
+       "bʱ|b",
+       "dʱ|d",
+       "ɡʱ|ɡ",
+       "ʄ|ɟ",
+       "ɠ|ɡ"
+      ]
+     },
+     {
+      "lang": "ig",
+      "marginal_testable_gain": 4.0,
+      "contrasts_reaching_redundancy": [
+       "ã|a",
+       "t͡ʃʰ|t͡ʃ",
+       "dʱ|d",
+       "ɡʱ|ɡ",
+       "kʷ|k",
+       "ɡʷ|ɡ",
+       "k͡p|k",
+       "ɡ͡b|ɡ"
+      ]
+     }
+    ],
+    "summary": {
+     "validated_now": {
+      "contrasts": 12,
+      "with_2plus_independent_languages_documented": 3,
+      "baseline_mixed23_labels": 0
+     },
+     "probe_recipe_portable": {
+      "contrasts": 57,
+      "with_2plus_independent_languages_documented": 31,
+      "baseline_mixed23_labels": 20
+     },
+     "development_cue": {
+      "contrasts": 2,
+      "with_2plus_independent_languages_documented": 0,
+      "baseline_mixed23_labels": 0
+     },
+     "no_instrument": {
+      "contrasts": 26,
+      "with_2plus_independent_languages_documented": 8,
+      "baseline_mixed23_labels": 7
+     }
+    },
+    "classes_gaining_redundancy": [
+     "implosive",
+     "laryngeal",
+     "pharyngeal_emphatic",
+     "retroflex",
+     "secondary",
+     "uvular",
+     "vowel_quality"
+    ],
+    "weighted_score": 22.0
+   },
+   "conventional": {
+    "order": [
+     "cmn",
+     "ar",
+     "bn"
+    ],
+    "steps": [
+     {
+      "lang": "cmn",
+      "marginal_testable_gain": 0.5,
+      "contrasts_reaching_redundancy": [
+       "ʂ|ʃ"
+      ]
+     },
+     {
+      "lang": "ar",
+      "marginal_testable_gain": 10.5,
+      "contrasts_reaching_redundancy": [
+       "q|k",
+       "ħ|h",
+       "ħ|χ",
+       "ʕ|ʔ",
+       "ʕ|ħ",
+       "ʕ|ʁ",
+       "sˤ|s",
+       "tˤ|t",
+       "dˤ|d",
+       "ðˤ|ð",
+       "zˤ|z",
+       "kʷ|k",
+       "ɡʷ|ɡ"
+      ]
+     },
+     {
+      "lang": "bn",
+      "marginal_testable_gain": 5.0,
+      "contrasts_reaching_redundancy": [
+       "ã|a",
+       "ʈ|t",
+       "ɖ|d",
+       "ɽ|ɾ",
+       "t͡ʃʰ|t͡ʃ",
+       "bʱ|b",
+       "dʱ|d",
+       "ɡʱ|ɡ"
+      ]
+     }
+    ],
+    "summary": {
+     "validated_now": {
+      "contrasts": 12,
+      "with_2plus_independent_languages_documented": 2,
+      "baseline_mixed23_labels": 0
+     },
+     "probe_recipe_portable": {
+      "contrasts": 57,
+      "with_2plus_independent_languages_documented": 23,
+      "baseline_mixed23_labels": 20
+     },
+     "development_cue": {
+      "contrasts": 2,
+      "with_2plus_independent_languages_documented": 0,
+      "baseline_mixed23_labels": 0
+     },
+     "no_instrument": {
+      "contrasts": 26,
+      "with_2plus_independent_languages_documented": 11,
+      "baseline_mixed23_labels": 7
+     }
+    },
+    "classes_gaining_redundancy": [
+     "laryngeal",
+     "pharyngeal_emphatic",
+     "retroflex",
+     "secondary",
+     "uvular",
+     "vowel_quality"
+    ],
+    "weighted_score": 16.0
+   }
+  },
+  "K4": {
+   "coverage": {
+    "order": [
+     "ar",
+     "sd",
+     "ig",
+     "ka"
+    ],
+    "steps": [
+     {
+      "lang": "ar",
+      "marginal_testable_gain": 10.5,
+      "contrasts_reaching_redundancy": [
+       "q|k",
+       "ħ|h",
+       "ħ|χ",
+       "ʕ|ʔ",
+       "ʕ|ħ",
+       "ʕ|ʁ",
+       "sˤ|s",
+       "tˤ|t",
+       "dˤ|d",
+       "ðˤ|ð",
+       "zˤ|z",
+       "kʷ|k",
+       "ɡʷ|ɡ"
+      ]
+     },
+     {
+      "lang": "sd",
+      "marginal_testable_gain": 7.5,
+      "contrasts_reaching_redundancy": [
+       "ʈ|t",
+       "ɖ|d",
+       "ɳ|n",
+       "ʂ|ʃ",
+       "ɽ|ɾ",
+       "q|k",
+       "t͡ʃʰ|t͡ʃ",
+       "bʱ|b",
+       "dʱ|d",
+       "ɡʱ|ɡ",
+       "ʄ|ɟ",
+       "ɠ|ɡ"
+      ]
+     },
+     {
+      "lang": "ig",
+      "marginal_testable_gain": 4.0,
+      "contrasts_reaching_redundancy": [
+       "ã|a",
+       "t͡ʃʰ|t͡ʃ",
+       "dʱ|d",
+       "ɡʱ|ɡ",
+       "kʷ|k",
+       "ɡʷ|ɡ",
+       "k͡p|k",
+       "ɡ͡b|ɡ"
+      ]
+     },
+     {
+      "lang": "ka",
+      "marginal_testable_gain": 2.0,
+      "contrasts_reaching_redundancy": [
+       "pʼ|p",
+       "tʼ|t",
+       "t͡sʼ|t͡s",
+       "t͡ʃʼ|t͡ʃ"
+      ]
+     }
+    ],
+    "summary": {
+     "validated_now": {
+      "contrasts": 12,
+      "with_2plus_independent_languages_documented": 3,
+      "baseline_mixed23_labels": 0
+     },
+     "probe_recipe_portable": {
+      "contrasts": 57,
+      "with_2plus_independent_languages_documented": 33,
+      "baseline_mixed23_labels": 20
+     },
+     "development_cue": {
+      "contrasts": 2,
+      "with_2plus_independent_languages_documented": 0,
+      "baseline_mixed23_labels": 0
+     },
+     "no_instrument": {
+      "contrasts": 26,
+      "with_2plus_independent_languages_documented": 8,
+      "baseline_mixed23_labels": 7
+     }
+    },
+    "classes_gaining_redundancy": [
+     "ejective",
+     "implosive",
+     "laryngeal",
+     "pharyngeal_emphatic",
+     "retroflex",
+     "secondary",
+     "uvular",
+     "vowel_quality"
+    ],
+    "weighted_score": 24.0
+   },
+   "conventional": {
+    "order": [
+     "cmn",
+     "ar",
+     "bn",
+     "ur"
+    ],
+    "steps": [
+     {
+      "lang": "cmn",
+      "marginal_testable_gain": 0.5,
+      "contrasts_reaching_redundancy": [
+       "ʂ|ʃ"
+      ]
+     },
+     {
+      "lang": "ar",
+      "marginal_testable_gain": 10.5,
+      "contrasts_reaching_redundancy": [
+       "q|k",
+       "ħ|h",
+       "ħ|χ",
+       "ʕ|ʔ",
+       "ʕ|ħ",
+       "ʕ|ʁ",
+       "sˤ|s",
+       "tˤ|t",
+       "dˤ|d",
+       "ðˤ|ð",
+       "zˤ|z",
+       "kʷ|k",
+       "ɡʷ|ɡ"
+      ]
+     },
+     {
+      "lang": "bn",
+      "marginal
+DONOR_ATLAS_DONE

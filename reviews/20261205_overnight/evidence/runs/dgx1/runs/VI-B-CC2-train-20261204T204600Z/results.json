@@ -1,0 +1,40 @@
+{
+ "status": "COMPLETE",
+ "arm": "CC",
+ "options": "--two-prompt consistency --w-consistency 1.0 --seed 20261202",
+ "seed": "20261202",
+ "rc": 0,
+ "first": {
+  "kind": "train",
+  "step": 1,
+  "elapsed_s": 1.300469160079956,
+  "consistency": 0.10054074972867966,
+  "drift_replay_rows": 0.0,
+  "eos": 0.07283242791891098,
+  "flow": 0.3801426589488983,
+  "flow_replay_rows": 0.3239094614982605,
+  "flow_target_rows": 0.5702613592147827,
+  "grad": 0.049705371260643005,
+  "loss": 0.4879666566848755,
+  "target_rows_prompt_b": 2.0,
+  "target_rows_voice_dropped": 0.0
+ },
+ "last": {
+  "kind": "train",
+  "step": 1500,
+  "elapsed_s": 1190.6628906726837,
+  "consistency": 0.00059078159625642,
+  "drift_replay_rows": 0.004676623269915581,
+  "eos": 0.005923489549895748,
+  "flow": 0.38339333653450014,
+  "flow_replay_rows": 0.33797321349382403,
+  "flow_target_rows": 0.4945171105861664,
+  "grad": 0.09531448125839233,
+  "loss": 0.38457646310329435,
+  "target_rows_prompt_b": 2.08,
+  "target_rows_voice_dropped": 0.0
+ },
+ "steps": 1500,
+ "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-CC2-train-20261204T204600Z/train/delta_001500.safetensors",
+ "gpu_wall_s": 1632
+}

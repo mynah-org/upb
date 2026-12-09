@@ -1,0 +1,115 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+{
+  "status": "INVALID_EVALUATOR",
+  "real_speech_floor": {
+    "kab": {
+      "per": 0.4974035608308605,
+      "mean_utterance_per": 0.5029781256491147,
+      "ci95_utterance_per": [
+        0.4906496649425487,
+        0.5158185424555717
+      ],
+      "utterances": 613
+    }
+  },
+  "real_speech_contrast": {},
+  "valid_languages": {
+    "kab": false
+  },
+  "by_condition_language": {
+    "b30m@eval_seen_word|kab": {
+      "per": 0.5364119683481702,
+      "mean_utterance_per": 0.5441059746111347,
+      "ci95_utterance_per": [
+        0.5336071114370008,
+        0.5544906682442192
+      ],
+      "utterances": 613,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "b30u2@eval_seen_word|kab": {
+      "per": 0.5351137487636004,
+      "mean_utterance_per": 0.5444214892144619,
+      "ci95_utterance_per": [
+        0.533888744358894,
+        0.5553509654014827
+      ],
+      "utterances": 613,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "b30u@eval_seen_word|kab": {
+      "per": 0.5318372898120672,
+      "mean_utterance_per": 0.5402007552145872,
+      "ci95_utterance_per": [
+        0.5297682404663361,
+        0.5505532387510433
+      ],
+      "utterances": 613,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "base@eval_seen_word|kab": {
+      "per": 0.6575791295746786,
+      "mean_utterance_per": 0.7033155403679784,
+      "ci95_utterance_per": [
+        0.6856369136889028,
+        0.720941485852743
+      ],
+      "utterances": 613,
+      "hit_max_frames_rate": 0.02773246329526917,
+      "valid": false
+    },
+    "c1_75@eval_seen_word|kab": {
+      "per": 0.5322700296735905,
+      "mean_utterance_per": 0.5354302601044424,
+      "ci95_utterance_per": [
+        0.5245009909142826,
+        0.5454778502217699
+      ],
+      "utterances": 613,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "kab_orig@eval_seen_word|kab": {
+      "per": 0.5305390702274976,
+      "mean_utterance_per": 0.5398647038526849,
+      "ci95_utterance_per": [
+        0.5293140668544308,
+        0.550404671186113
+      ],
+      "utterances": 613,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "sum11@eval_seen_word|kab": {
+      "per": 0.5492087042532147,
+      "mean_utterance_per": 0.5517466651533777,
+      "ci95_utterance_per": [
+        0.5417877580098774,
+        0.5618096295331958
+      ],
+      "utterances": 613,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "ta_orig@eval_seen_word|kab": {
+      "per": 0.6300692383778437,
+      "mean_utterance_per": 0.6583290959583609,
+      "ci95_utterance_per": [
+        0.6430724114136782,
+        0.6737649942476417
+      ],
+      "utterances": 613,
+      "hit_max_frames_rate": 0.0016313213703099511,
+      "valid": false
+    }
+  },
+  "paired_per_delta": {}
+}

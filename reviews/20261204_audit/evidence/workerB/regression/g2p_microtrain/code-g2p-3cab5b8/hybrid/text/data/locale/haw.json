@@ -1,0 +1,70 @@
+{
+ "lang": "haw",
+ "months": [
+  "Ianuali",
+  "Pepeluali",
+  "Malaki",
+  "ʻApelila",
+  "Mei",
+  "Iune",
+  "Iulai",
+  "ʻAukake",
+  "Kepakemapa",
+  "ʻOkakopa",
+  "Nowemapa",
+  "Kekemapa"
+ ],
+ "months_abbr": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "days": [
+  "Poʻakahi",
+  "Poʻalua",
+  "Poʻakolu",
+  "Poʻahā",
+  "Poʻalima",
+  "Poʻaono",
+  "Lāpule"
+ ],
+ "days_abbr": [
+  "P1",
+  "P2",
+  "P3",
+  "P4",
+  "P5",
+  "P6",
+  "LP"
+ ],
+ "symbols": {
+  "decimal": ".",
+  "group": ",",
+  "minusSign": "-",
+  "percentSign": "%"
+ },
+ "currencies": {
+  "USD": {
+   "name": ""
+  }
+ },
+ "units": {
+  "h": {
+   "one": "{0} hola",
+   "other": "{0} hola"
+  },
+  "min": {
+   "one": "{0} minuke",
+   "other": "{0} minuke"
+  }
+ }
+}

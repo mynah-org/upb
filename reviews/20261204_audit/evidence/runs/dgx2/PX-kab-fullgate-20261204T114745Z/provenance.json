@@ -1,0 +1,23 @@
+{
+  "id": "PX-kab-fullgate",
+  "worker": "dgx2",
+  "run_id": "PX-kab-fullgate-20261204T114745Z",
+  "started_at": "2026-12-04T10:47:45.611867+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "WAIT_S=14000 SELECT_FALLBACK=k2c4000 bash /home/gabriele/fable-upb-staging/jobs/adapt_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-fullgate-20261204T114745Z PX-kab-eval kab t4000 k2c4000",
+  "env_keys": [],
+  "timeout_s": 18000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T11:16:27.780670+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "INCONCLUSIVE",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-fullgate-20261204T114745Z/results.json",
+  "result_sha256": "298df6998baa7aee963df90ad5178b4d9a4ac51a7889b3cb66110bd3ea15b431",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

@@ -1,0 +1,32 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+models [('held', PosixPath('/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-train-held-20261204T234316Z/train/delta_001500.safetensors'), ('table', 'upb', 'fac', 'shuf')), ('ceil', PosixPath('/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-train-ceiling-20261204T235809Z/train/delta_001500.safetensors'), ('table', 'facc'))] skipped {'held': [], 'ceil': []} items 297
+held 0 297 13
+held 25 297 53
+held 50 297 96
+held 75 297 141
+held 100 297 186
+held 125 297 234
+held 150 297 275
+held 175 297 324
+held 200 297 375
+held 225 297 420
+held 250 297 468
+held 275 297 510
+ceil 0 297 561
+ceil 25 297 583
+ceil 50 297 611
+ceil 75 297 636
+ceil 100 297 662
+ceil 125 297 686
+ceil 150 297 708
+ceil 175 297 731
+ceil 200 297 771
+ceil 225 297 794
+ceil 250 297 817
+ceil 275 297 840
+DONE 1782 items 297 s 860

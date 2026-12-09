@@ -1,0 +1,29 @@
+{
+ "status": "COMPLETE",
+ "arm": "table_only",
+ "first": {
+  "kind": "train",
+  "step": 1,
+  "elapsed_s": 0.972212553024292,
+  "drift_replay_rows": 0.0,
+  "eos": 0.05041025951504707,
+  "flow": 0.44524288177490234,
+  "flow_replay_rows": 0.3724081814289093,
+  "flow_target_rows": 0.5480676889419556,
+  "grad": 0.0033764028921723366,
+  "loss": 0.4502839148044586
+ },
+ "last": {
+  "kind": "train",
+  "step": 1500,
+  "elapsed_s": 571.7787861824036,
+  "drift_replay_rows": 8.445026651315857e-06,
+  "eos": 0.043373880200088026,
+  "flow": 0.3877280032634735,
+  "flow_replay_rows": 0.34896414399147035,
+  "flow_target_rows": 0.4701584202051163,
+  "grad": 0.0016226193471811712,
+  "loss": 0.3920653933286667
+ },
+ "steps": 1500
+}

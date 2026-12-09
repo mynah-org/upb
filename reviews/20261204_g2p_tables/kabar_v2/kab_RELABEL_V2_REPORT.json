@@ -1,0 +1,140 @@
+{
+ "kab_train.jsonl": {
+  "source": "/home/gabriele/fable-upb-staging/run/kab1/kab_train.jsonl",
+  "rows": 9793,
+  "flags_mismatch_old": 0,
+  "flags_mismatch_new": 0,
+  "same_utt": 9793,
+  "words": 55251,
+  "same_words": 55251,
+  "kept": 9793,
+  "word_agreement": 1.0,
+  "utt_agreement": 1.0,
+  "rejected_by_reason": {},
+  "usable_targets_old": {
+   "ðˤ": 3143,
+   "ʕ": 2575,
+   "tˤ": 1137,
+   "ħ": 2857,
+   "χ": 1538,
+   "q": 2921,
+   "zˤ": 924,
+   "sˤ": 346
+  },
+  "usable_targets_new": {
+   "ðˤ": 3194,
+   "ʕ": 2575,
+   "tˤ": 1137,
+   "ħ": 2857,
+   "χ": 1538,
+   "q": 2921,
+   "zˤ": 924,
+   "sˤ": 346
+  },
+  "top_diffs": []
+ },
+ "kab_eval.jsonl": {
+  "source": "/home/gabriele/fable-upb-staging/run/kab1/kab_eval.jsonl",
+  "rows": 1352,
+  "flags_mismatch_old": 0,
+  "flags_mismatch_new": 0,
+  "same_utt": 1352,
+  "words": 7873,
+  "same_words": 7873,
+  "kept": 1352,
+  "word_agreement": 1.0,
+  "utt_agreement": 1.0,
+  "rejected_by_reason": {},
+  "usable_targets_old": {
+   "χ": 203,
+   "ðˤ": 445,
+   "q": 443,
+   "ʕ": 370,
+   "ħ": 422,
+   "zˤ": 151,
+   "tˤ": 155,
+   "sˤ": 60
+  },
+  "usable_targets_new": {
+   "χ": 203,
+   "ðˤ": 449,
+   "q": 443,
+   "ʕ": 370,
+   "ħ": 422,
+   "zˤ": 151,
+   "tˤ": 155,
+   "sˤ": 60
+  },
+  "top_diffs": []
+ },
+ "train.jsonl": {
+  "source": "/home/gabriele/fable-upb-staging/run/kab1b/train.jsonl",
+  "rows": 9793,
+  "flags_mismatch_old": 0,
+  "flags_mismatch_new": 0,
+  "same_utt": 9793,
+  "words": 55251,
+  "same_words": 55251,
+  "kept": 9793,
+  "other_rows": 1407,
+  "word_agreement": 1.0,
+  "utt_agreement": 1.0,
+  "rejected_by_reason": {},
+  "usable_targets_old": {
+   "ðˤ": 3143,
+   "ʕ": 2575,
+   "tˤ": 1137,
+   "ħ": 2857,
+   "χ": 1538,
+   "q": 2921,
+   "zˤ": 924,
+   "sˤ": 346
+  },
+  "usable_targets_new": {
+   "ðˤ": 3194,
+   "ʕ": 2575,
+   "tˤ": 1137,
+   "ħ": 2857,
+   "χ": 1538,
+   "q": 2921,
+   "zˤ": 924,
+   "sˤ": 346
+  },
+  "top_diffs": []
+ },
+ "eval.jsonl": {
+  "source": "/home/gabriele/fable-upb-staging/run/kab1b/eval.jsonl",
+  "rows": 1352,
+  "flags_mismatch_old": 0,
+  "flags_mismatch_new": 0,
+  "same_utt": 1352,
+  "words": 7873,
+  "same_words": 7873,
+  "kept": 1352,
+  "other_rows": 202,
+  "word_agreement": 1.0,
+  "utt_agreement": 1.0,
+  "rejected_by_reason": {},
+  "usable_targets_old": {
+   "χ": 203,
+   "ðˤ": 445,
+   "q": 443,
+   "ʕ": 370,
+   "ħ": 422,
+   "zˤ": 151,
+   "tˤ": 155,
+   "sˤ": 60
+  },
+  "usable_targets_new": {
+   "χ": 203,
+   "ðˤ": 449,
+   "q": 443,
+   "ʕ": 370,
+   "ħ": 422,
+   "zˤ": 151,
+   "tˤ": 155,
+   "sˤ": 60
+  },
+  "top_diffs": []
+ }
+}

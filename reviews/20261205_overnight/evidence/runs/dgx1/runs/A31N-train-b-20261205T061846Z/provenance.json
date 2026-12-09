@@ -1,0 +1,25 @@
+{
+  "id": "A31N-train-b",
+  "worker": "dgx1",
+  "run_id": "A31N-train-b-20261205T061846Z",
+  "started_at": "2026-12-05T05:18:46.392772+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a31/a31n_train.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31N-train-b-20261205T061846Z b 1500",
+  "env_keys": [
+    "NSEED"
+  ],
+  "timeout_s": 3600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-05T05:32:30.590472+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31N-train-b-20261205T061846Z/results.json",
+  "result_sha256": "34c23b846a252bdc906de025992175a61e4ed5cd5304ecd52d4708f4f5838fcd",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

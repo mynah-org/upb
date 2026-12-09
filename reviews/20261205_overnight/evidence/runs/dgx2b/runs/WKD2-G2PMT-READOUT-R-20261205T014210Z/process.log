@@ -1,0 +1,49 @@
+{
+  "id": "WKD2-G2PMT-READOUT-R",
+  "worker": "dgx2b",
+  "run_id": "WKD2-G2PMT-READOUT-R-20261205T014210Z",
+  "started_at": "2026-12-05T00:42:10.928923+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/g2pmt_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-G2PMT-READOUT-R-20261205T014210Z",
+  "env_keys": [],
+  "timeout_s": 30000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/g2pmt_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-G2PMT-READOUT-R-20261205T014210Z
+
+2026-12-05T00:42:10Z WAIT PASS PASS INCONCLUSIVE INCONCLUSIVE RUNNING
+2026-12-05T00:47:11Z DONE PASS PASS INCONCLUSIVE INCONCLUSIVE PASS
+LANG am 48 {'BASE': 0.0917, 'OLD': 0.1184, 'NEW': 0.1527} d 0.0343 [0.0035, 0.0831] INCONCLUSIVE empty/gross ok 0.9907 
+LANG cs 40 {'BASE': 0.0393, 'OLD': 0.0245, 'NEW': 0.0775} d 0.053 [0.003, 0.1234] INCONCLUSIVE empty/gross ok 1.0 
+LANG de 40 {'BASE': 0.026, 'OLD': 0.0265, 'NEW': 0.0309} d 0.0044 [-0.0027, 0.0116] NON_INFERIOR empty/gross ok 0.9762 
+LANG en 40 {'BASE': 0.1234, 'OLD': 0.1114, 'NEW': 0.1146} d 0.0032 [-0.0278, 0.0312] INCONCLUSIVE empty/gross ok 0.9801 
+LANG es 40 {'BASE': 0.0238, 'OLD': 0.0313, 'NEW': 0.029} d -0.0023 [-0.0101, 0.006] NON_INFERIOR empty/gross ok 0.9685 
+LANG et 40 {'BASE': 0.0662, 'OLD': 0.0331, 'NEW': 0.0336} d 0.0005 [-0.008, 0.0096] NON_INFERIOR empty/gross ok 0.9791 
+LANG fr 40 {'BASE': 0.0651, 'OLD': 0.0626, 'NEW': 0.0602} d -0.0025 [-0.0248, 0.0181] NON_INFERIOR empty/gross ok 0.9707 
+LANG ha 48 {'BASE': 0.0657, 'OLD': 0.052, 'NEW': 0.0623} d 0.0103 [-0.0071, 0.0279] INCONCLUSIVE empty/gross ok 0.974 worse
+LANG hi 40 {'BASE': 0.1133, 'OLD': 0.1112, 'NEW': 0.0651} d -0.0461 [-0.1251, 0.0169] NON_INFERIOR empty/gross ok 0.9654 
+LANG it 40 {'BASE': 0.0111, 'OLD': 0.0097, 'NEW': 0.0093} d -0.0004 [-0.0041, 0.0037] NON_INFERIOR empty/gross ok 0.962 
+LANG ko 40 {'BASE': 0.1634, 'OLD': 0.1793, 'NEW': 0.1733} d -0.006 [-0.0278, 0.0139] NON_INFERIOR empty/gross ok 1.0 
+LANG lg 48 {'BASE': 0.0578, 'OLD': 0.065, 'NEW': 0.0614} d -0.0036 [-0.0166, 0.0085] NON_INFERIOR empty/gross ok 0.9465 
+LANG nl 40 {'BASE': 0.0657, 'OLD': 0.067, 'NEW': 0.0793} d 0.0122 [-0.0031, 0.0277] INCONCLUSIVE empty/gross ok 1.0 
+LANG pl 40 {'BASE': 0.0285, 'OLD': 0.0252, 'NEW': 0.0297} d 0.0045 [-0.0089, 0.0222] INCONCLUSIVE empty/gross ok 0.98 
+LANG pt 40 {'BASE': 0.044, 'OLD': 0.0321, 'NEW': 0.0351} d 0.003 [-0.005, 0.0098] NON_INFERIOR empty/gross ok 0.9749 
+LANG ru 40 {'BASE': 0.036, 'OLD': 0.05, 'NEW': 0.0444} d -0.0056 [-0.0281, 0.0133] NON_INFERIOR empty/gross ok 0.9712 
+LANG rw 48 {'BASE': 0.1057, 'OLD': 0.1002, 'NEW': 0.1042} d 0.004 [-0.0354, 0.0427] INCONCLUSIVE empty/gross ok 1.0 unresolved
+LANG sn 64 {'BASE': 0.0363, 'OLD': 0.0355, 'NEW': 0.0444} d 0.0089 [-0.0016, 0.0211] INCONCLUSIVE empty/gross ok 0.9873 worse
+LANG sw 48 {'BASE': 0.3276, 'OLD': 0.2496, 'NEW': 0.3115} d 0.0619 [0.019, 0.1079] INCONCLUSIVE empty/gross ok 1.0 
+LANG tr 40 {'BASE': 0.0362, 'OLD': 0.0311, 'NEW': 0.0296} d -0.0015 [-0.0087, 0.0044] NON_INFERIOR empty/gross ok 0.9801 
+LANG xh 64 {'BASE': 0.055, 'OLD': 0.0529, 'NEW': 0.0536} d 0.0007 [-0.0056, 0.0071] NON_INFERIOR empty/gross ok 0.9049 unresolved
+LANG yo 48 {'BASE': 0.1889, 'OLD': 0.1855, 'NEW': 0.182} d -0.0035 [-0.0358, 0.0243] INCONCLUSIVE empty/gross ok 0.8649 unresolved
+LANG zu 48 {'BASE': 0.0653, 'OLD': 0.0703, 'NEW': 0.0679} d -0.0024 [-0.0173, 0.0123] NON_INFERIOR empty/gross ok 0.9668 unresolved
+DECISION FAIL unpaired 0
+{
+ "status": "COMPLETE",
+ "readout": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/eval/READOUT.json",
+ "verdict": null,
+ "g2pmt": "DONE PASS PASS INCONCLUSIVE INCONCLUSIVE PASS"
+}JOB_DONE

@@ -1,0 +1,279 @@
+{
+ "note": "CPU rescoring (in-job WavLM load failed offline: HF cache split config/weights across two snapshots); spk_sim.py with a local dir joining feb593a6 config/preprocessor + 1bfd64ec weights. Speaker similarity is VALIDATED only for MLS de/es/fr/it (Stage U); elsewhere descriptive. Last directory per language wins in spk_sim tags (seed 6 cell where present).",
+ "by_arm": {
+  "OLD": {
+   "am": {
+    "target_cos": 0.9423,
+    "margin": 0.0152,
+    "dir": "af_s6"
+   },
+   "ha": {
+    "target_cos": 0.9052,
+    "margin": 0.039,
+    "dir": "af_s6"
+   },
+   "lg": {
+    "target_cos": 0.9528,
+    "margin": 0.1044,
+    "dir": "af_s6"
+   },
+   "rw": {
+    "target_cos": 0.8683,
+    "margin": 0.185,
+    "dir": "af_s6"
+   },
+   "sw": {
+    "target_cos": 0.8293,
+    "margin": 0.1763,
+    "dir": "af_s6"
+   },
+   "yo": {
+    "target_cos": 0.9273,
+    "margin": 0.031,
+    "dir": "af_s6"
+   },
+   "zu": {
+    "target_cos": 0.9402,
+    "margin": 0.1922,
+    "dir": "af_s6"
+   },
+   "cs": {
+    "target_cos": 0.9325,
+    "margin": 0.0534,
+    "dir": "eu_s5"
+   },
+   "de": {
+    "target_cos": 0.8957,
+    "margin": 0.0405,
+    "dir": "eu_s5"
+   },
+   "en": {
+    "target_cos": 0.8644,
+    "margin": 0.1418,
+    "dir": "eu_s5"
+   },
+   "es": {
+    "target_cos": 0.9481,
+    "margin": 0.0906,
+    "dir": "eu_s5"
+   },
+   "et": {
+    "target_cos": 0.9271,
+    "margin": 0.0282,
+    "dir": "eu_s5"
+   },
+   "fr": {
+    "target_cos": 0.9112,
+    "margin": 0.1464,
+    "dir": "eu_s5"
+   },
+   "hi": {
+    "target_cos": 0.9305,
+    "margin": 0.1567,
+    "dir": "eu_s5"
+   },
+   "it": {
+    "target_cos": 0.9348,
+    "margin": 0.0564,
+    "dir": "eu_s5"
+   },
+   "ko": {
+    "target_cos": 0.9366,
+    "margin": 0.1912,
+    "dir": "eu_s5"
+   },
+   "nl": {
+    "target_cos": 0.8935,
+    "margin": 0.0204,
+    "dir": "eu_s5"
+   },
+   "pl": {
+    "target_cos": 0.9362,
+    "margin": 0.2308,
+    "dir": "eu_s5"
+   },
+   "pt": {
+    "target_cos": 0.9495,
+    "margin": 0.0672,
+    "dir": "eu_s5"
+   },
+   "ru": {
+    "target_cos": 0.9477,
+    "margin": 0.1725,
+    "dir": "eu_s5"
+   },
+   "tr": {
+    "target_cos": 0.9097,
+    "margin": 0.0781,
+    "dir": "eu_s5"
+   }
+  },
+  "NEW": {
+   "am": {
+    "target_cos": 0.9396,
+    "margin": 0.0175,
+    "dir": "af_s6"
+   },
+   "ha": {
+    "target_cos": 0.9202,
+    "margin": 0.0467,
+    "dir": "af_s6"
+   },
+   "lg": {
+    "target_cos": 0.9444,
+    "margin": 0.1007,
+    "dir": "af_s6"
+   },
+   "rw": {
+    "target_cos": 0.8752,
+    "margin": 0.1794,
+    "dir": "af_s6"
+   },
+   "sw": {
+    "target_cos": 0.8045,
+    "margin": 0.1754,
+    "dir": "af_s6"
+   },
+   "yo": {
+    "target_cos": 0.9328,
+    "margin": 0.0237,
+    "dir": "af_s6"
+   },
+   "zu": {
+    "target_cos": 0.9404,
+    "margin": 0.1934,
+    "dir": "af_s6"
+   },
+   "cs": {
+    "target_cos": 0.9353,
+    "margin": 0.0537,
+    "dir": "eu_s5"
+   },
+   "de": {
+    "target_cos": 0.8866,
+    "margin": 0.0323,
+    "dir": "eu_s5"
+   },
+   "en": {
+    "target_cos": 0.8274,
+    "margin": 0.1244,
+    "dir": "eu_s5"
+   },
+   "es": {
+    "target_cos": 0.9457,
+    "margin": 0.0925,
+    "dir": "eu_s5"
+   },
+   "et": {
+    "target_cos": 0.9343,
+    "margin": 0.0305,
+    "dir": "eu_s5"
+   },
+   "fr": {
+    "target_cos": 0.9244,
+    "margin": 0.1699,
+    "dir": "eu_s5"
+   },
+   "hi": {
+    "target_cos": 0.9205,
+    "margin": 0.1434,
+    "dir": "eu_s5"
+   },
+   "it": {
+    "target_cos": 0.9401,
+    "margin": 0.0619,
+    "dir": "eu_s5"
+   },
+   "ko": {
+    "target_cos": 0.9162,
+    "margin": 0.1808,
+    "dir": "eu_s5"
+   },
+   "nl": {
+    "target_cos": 0.8996,
+    "margin": 0.0267,
+    "dir": "eu_s5"
+   },
+   "pl": {
+    "target_cos": 0.9381,
+    "margin": 0.2346,
+    "dir": "eu_s5"
+   },
+   "pt": {
+    "target_cos": 0.9484,
+    "margin": 0.0639,
+    "dir": "eu_s5"
+   },
+   "ru": {
+    "target_cos": 0.9481,
+    "margin": 0.1655,
+    "dir": "eu_s5"
+   },
+   "tr": {
+    "target_cos": 0.9029,
+    "margin": 0.0829,
+    "dir": "eu_s5"
+   }
+  },
+  "BASE6": {
+   "am": {
+    "target_cos": 0.9384,
+    "margin": 0.0151,
+    "dir": "af_s6"
+   },
+   "ha": {
+    "target_cos": 0.9138,
+    "margin": 0.0418,
+    "dir": "af_s6"
+   },
+   "lg": {
+    "target_cos": 0.946,
+    "margin": 0.1026,
+    "dir": "af_s6"
+   },
+   "rw": {
+    "target_cos": 0.869,
+    "margin": 0.1896,
+    "dir": "af_s6"
+   },
+   "sw": {
+    "target_cos": 0.8157,
+    "margin": 0.1817,
+    "dir": "af_s6"
+   },
+   "yo": {
+    "target_cos": 0.9345,
+    "margin": 0.0307,
+    "dir": "af_s6"
+   },
+   "zu": {
+    "target_cos": 0.9383,
+    "margin": 0.1966,
+    "dir": "af_s6"
+   }
+  }
+ },
+ "validation_auc_lower_bound_OLD": {
+  "am": 0.7893,
+  "ha": 0.8466,
+  "lg": 0.7592,
+  "rw": 0.9484,
+  "sw": 0.9191,
+  "yo": 0.8936,
+  "zu": 0.8856,
+  "cs": 0.8233,
+  "de": 0.7245,
+  "en": 0.9109,
+  "es": 0.8966,
+  "et": 0.8832,
+  "fr": 0.837,
+  "hi": 0.9139,
+  "it": 0.8964,
+  "ko": 0.8583,
+  "nl": 0.6491,
+  "pl": 0.8984,
+  "pt": 0.8312,
+  "ru": 0.8909,
+  "tr": 0.877
+ }
+}

@@ -1,0 +1,355 @@
+{
+ "schema": "cmerge-readout/1",
+ "label": "RESEARCH_ONLY_EOS_LIMITED",
+ "prereg": "regression/cumulative3/PREREG_CMERGE.md",
+ "parity": "FAIL",
+ "cells": {
+  "ta|ɻ|r": {
+   "calibration": "USABLE",
+   "units": 3,
+   "units_marked": 0,
+   "units_plain": 3,
+   "verdict": "INCONCLUSIVE"
+  },
+  "ta|ɖ|d": {
+   "calibration": "USABLE",
+   "units": 4,
+   "units_marked": 4,
+   "units_plain": 2,
+   "verdict": "INCONCLUSIVE"
+  },
+  "ta|ʈ|t": {
+   "calibration": "USABLE",
+   "units": 3,
+   "units_marked": 1,
+   "units_plain": 3,
+   "verdict": "INCONCLUSIVE"
+  },
+  "ta|ɭ|l": {
+   "calibration": "USABLE",
+   "units": 4,
+   "units_marked": 2,
+   "units_plain": 4,
+   "verdict": "INCONCLUSIVE"
+  },
+  "kab|q|k": {
+   "calibration": "validated positions ['*', 'final', 'medial']",
+   "units": 1,
+   "units_marked": 0,
+   "units_plain": 1,
+   "verdict": "INCONCLUSIVE"
+  },
+  "kab|ħ|h": {
+   "calibration": "validated positions ['*', 'medial']",
+   "units": 2,
+   "units_marked": 2,
+   "units_plain": 0,
+   "verdict": "INCONCLUSIVE"
+  },
+  "kab|zˤ|z": {
+   "calibration": "validated positions ['*', 'initial', 'medial']",
+   "units": 0,
+   "units_marked": 0,
+   "units_plain": 0,
+   "verdict": "INCONCLUSIVE"
+  },
+  "kab|ðˤ|ð": {
+   "calibration": "validated positions ['final', 'medial']",
+   "units": 4,
+   "units_marked": 2,
+   "units_plain": 3,
+   "verdict": "INCONCLUSIVE"
+  }
+ },
+ "rule": "C-MERGE decision readout (CPU). Rule frozen in regression/cumulative3/PREREG_CMERGE.md before any generation.\nDeciding cells (prior-contrast retention of the merged model vs the ORIGINAL single acquisition on that language's items):\n  Tamil  ɻ|r ɖ|d ʈ|t ɭ|l   ta_acq/ssl_probe_v2 (judged retroflex = p > .5), probe usable only if held-out AUC >= .90;\n         cmerge vs ta_orig on ta3_x Tamil items (seen / novel / twin)\n  Kabyle q|k ħ|h zˤ|z ðˤ|ð  kab_acq/probe_L12_neutral (judged marked = score > 0), only (pair, position) cells VALIDATED in\n         kab_calibration_summary.json; cmerge vs kab_orig on kab1c_x Kabyle items (seen / novel / twin)\n  d = hit (marked member judged marked) - FA (plain member judged marked). Unit = item (filename; both seeds in one unit);\n  paired cluster bootstrap (2000, seed 0, the SAME resample for both systems). Pass: delta d (cmerge - single) lower 95 %\n  >= -.10 AND FA rise (cmerge - single) upper 95 % <= .10. Evaluable: >= 10 units with marked and >= 10 with plain tokens.\n  Status: NO_GO if any evaluable deciding cell fails; COMPLETE if all 8 cells are evaluable and pass; INCONCLUSIVE otherwise\n  or if the generation parity check failed (comparators not reproduced). Joint non-inferiority over all cells\n  (intersection-union) needs no multiplicity adjustment.",
+ "status": "INCONCLUSIVE",
+ "reason": "generation parity not PASS: comparators not reproduced",
+ "preserve_gate": {
+  "schema": "upb-preserve-gate/1",
+  "status": "FAIL",
+  "decides": "cmerge",
+  "source": "/home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_scratch/out/combined/gen",
+  "models": {
+   "cmerge": {
+    "status": "FAIL",
+    "pooled_paired_delta": 0.11454081632653063,
+    "ci95": [
+     0.025000000000000022,
+     0.20408163265306123
+    ],
+    "n": 4,
+    "voice_cos_delta": -0.0126,
+    "cap_delta": 0.5,
+    "valid_languages_over_0.10": {},
+    "by_language": {
+     "am": {
+      "delta": 0.025,
+      "base": 0.6,
+      "n": 2,
+      "valid": false
+     },
+     "ha": {
+      "delta": 0.2041,
+      "base": 0.5,
+      "n": 2,
+      "valid": false
+     }
+    },
+    "target_deltas": {
+     "per: cmerge@eval_seen_word - base@eval_seen_word": {
+      "mean_delta": -0.18186674436674433,
+      "ci95": [
+       -0.4742132867132867,
+       0.08648989898989902
+      ],
+      "n": 8
+     },
+     "per: cmerge@eval_twin - base@eval_twin": {
+      "mean_delta": -0.1629660087719298,
+      "ci95": [
+       -0.34895833333333337,
+       -0.010978618421052598
+      ],
+      "n": 8
+     }
+    }
+   },
+   "kab_orig": {
+    "status": "INCONCLUSIVE",
+    "pooled_paired_delta": 0.004591836734693905,
+    "ci95": [
+     -0.040816326530612235,
+     0.050000000000000044
+    ],
+    "n": 4,
+    "voice_cos_delta": -0.005,
+    "cap_delta": 0.0,
+    "valid_languages_over_0.10": {},
+    "by_language": {
+     "am": {
+      "delta": 0.05,
+      "base": 0.6,
+      "n": 2,
+      "valid": false
+     },
+     "ha": {
+      "delta": -0.0408,
+      "base": 0.5,
+      "n": 2,
+      "valid": false
+     }
+    },
+    "target_deltas": {
+     "per: kab_orig@eval_seen_word - base@eval_seen_word": {
+      "mean_delta": -0.5008741258741258,
+      "ci95": [
+       -0.6791958041958043,
+       -0.38636363636363635
+      ],
+      "n": 4
+     },
+     "per: kab_orig@eval_twin - base@eval_twin": {
+      "mean_delta": -0.10625000000000001,
+      "ci95": [
+       -0.1708333333333334,
+       -0.05625000000000001
+      ],
+      "n": 4
+     }
+    }
+   }
+  },
+  "not_covered": [
+   "contrast preservation of earlier acquisitions",
+   "prompt leakage",
+   "onset"
+  ],
+  "rule": "Deterministic preservation gate for a backbone adaptation (rule fixed 2026-12-03 before the corrected-replay result).\nusage: preserve_gate.py EVAL_GEN_DIR OUT.json MODEL [MODEL ...]   (first MODEL decides the status; others are reported)\nReads per.json / preservation.json written by the evaluation job; reference = \"base\" (immutable Mixed23), role eval_replay.\nPASS: pooled paired phone-error delta upper 95% bound <= +0.03 AND no recogniser-valid language with delta > +0.10\n      AND voice-similarity drop <= 0.02 AND cap-rate increase <= 0.02.\nFAIL: pooled delta lower bound > 0 and mean > +0.03, or voice / cap limit broken.\nINCONCLUSIVE otherwise. Languages outside the recogniser's valid set are listed as exploratory and never decide."
+ },
+ "adapt_gate_information_only": {
+  "status": "FAIL",
+  "flags": [],
+  "file": "/home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_scratch/out/adapt_gate_info.json"
+ },
+ "merge_audit": {
+  "schema": "cmerge-audit/1",
+  "label": "RESEARCH_ONLY_EOS_LIMITED",
+  "parent_ta": {
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/train/delta_b11_004000.safetensors",
+   "sha256": "a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9",
+   "rebound_from": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B11-ta3-lora4000-20261204T031320Z/train/delta_004000.safetensors",
+   "rebound_from_sha256_meta": "a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9",
+   "rebound_from_sha256_now": "a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9",
+   "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+   "step": 4000,
+   "spec": "ta_retroflex_lateral",
+   "target": "ɭ",
+   "twin": "l",
+   "twin_trainer": null
+  },
+  "parent_kab": {
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-kab-20261204T084204Z/train/delta_kc_004000.safetensors",
+   "sha256": "1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4",
+   "rebound_from": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-lora-20261204T061654Z/train/delta_004000.safetensors",
+   "rebound_from_sha256_meta": "1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4",
+   "rebound_from_sha256_now": "1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4",
+   "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+   "step": 4000,
+   "spec": "kab_emphatic_d",
+   "target": "ðˤ",
+   "twin": "ð",
+   "twin_trainer": "train_r1_twin.py"
+  },
+  "layout": {
+   "keys": 97,
+   "dtypes": [
+    "torch.float32"
+   ],
+   "params": 306093056,
+   "contiguous": true
+  },
+  "tied_candidates": [
+   "flow_lm.conditioner.embed.weight"
+  ],
+  "table_rows": {
+   "rows": 4007,
+   "touched_ta": 1321,
+   "touched_kab": 1362,
+   "overlap": 1313,
+   "only_ta": 8,
+   "only_kab": 49,
+   "rule": "overlapping rows summed (additive)",
+   "overlap_cos_mean": 0.6057,
+   "overlap_cos_min": -0.2781,
+   "target_twin_rows": {},
+   "overlap_rows_top_kab_norm": [
+    {
+     "row": 1378,
+     "sym": null,
+     "ta_norm": 0.27945,
+     "kab_norm": 1.12471
+    },
+    {
+     "row": 296,
+     "sym": null,
+     "ta_norm": 0.54803,
+     "kab_norm": 0.95816
+    },
+    {
+     "row": 292,
+     "sym": null,
+     "ta_norm": 0.67306,
+     "kab_norm": 0.95431
+    },
+    {
+     "row": 1051,
+     "sym": null,
+     "ta_norm": 0.59859,
+     "kab_norm": 0.91889
+    },
+    {
+     "row": 320,
+     "sym": null,
+     "ta_norm": 0.7378,
+     "kab_norm": 0.90152
+    },
+    {
+     "row": 810,
+     "sym": null,
+     "ta_norm": 0.55926,
+     "kab_norm": 0.87439
+    },
+    {
+     "row": 996,
+     "sym": null,
+     "ta_norm": 0.67245,
+     "kab_norm": 0.87415
+    },
+    {
+     "row": 803,
+     "sym": null,
+     "ta_norm": 0.48561,
+     "kab_norm": 0.87095
+    },
+    {
+     "row": 2027,
+     "sym": null,
+     "ta_norm": 0.69544,
+     "kab_norm": 0.85756
+    },
+    {
+     "row": 319,
+     "sym": null,
+     "ta_norm": 0.57733,
+     "kab_norm": 0.84717
+    },
+    {
+     "row": 1664,
+     "sym": null,
+     "ta_norm": 0.63941,
+     "kab_norm": 0.84563
+    },
+    {
+     "row": 3889,
+     "sym": null,
+     "ta_norm": 0.49531,
+     "kab_norm": 0.83955
+    },
+    {
+     "row": 1186,
+     "sym": null,
+     "ta_norm": 0.7304,
+     "kab_norm": 0.8395
+    },
+    {
+     "row": 261,
+     "sym": null,
+     "ta_norm": 0.66569,
+     "kab_norm": 0.83222
+    },
+    {
+     "row": 402,
+     "sym": null,
+     "ta_norm": 0.51863,
+     "kab_norm": 0.82611
+    },
+    {
+     "row": 2101,
+     "sym": null,
+     "ta_norm": 0.61062,
+     "kab_norm": 0.82243
+    },
+    {
+     "row": 4002,
+     "sym": null,
+     "ta_norm": 0.70301,
+     "kab_norm": 0.81933
+    },
+    {
+     "row": 583,
+     "sym": null,
+     "ta_norm": 0.99809,
+     "kab_norm": 0.81676
+    },
+    {
+     "row": 2233,
+     "sym": null,
+     "ta_norm": 0.17739,
+     "kab_norm": 0.80977
+    },
+    {
+     "row": 336,
+     "sym": null,
+     "ta_norm": 0.70234,
+     "kab_norm": 0.80529
+    }
+   ]
+  },
+  "order_parity_bitwise": true,
+  "merged_minus_kab_vs_ta_max_abs": 7.450580596923828e-09,
+  "sequential_vs_merged_application_max_abs": 5.960464477539063e-08,
+  "status": "COMPLETE",
+  "merged": "/home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_scratch/runs/CMERGE-gen-20990101T000000Z/merge/delta_cmerge.safetensors",
+  "merged_sha256": "76faf5a60e29ade0a9294acd25a87725bede796d533a9d9011ab80cc53cbea4c"
+ }
+}

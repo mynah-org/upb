@@ -1,0 +1,45 @@
+{
+  "id": "ER-R-dump",
+  "worker": "dgx2b",
+  "run_id": "ER-R-dump-20261204T140250Z",
+  "started_at": "2026-12-04T13:02:50.684493+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh dump /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-R-dump-20261204T140250Z",
+  "env_keys": [],
+  "timeout_s": 5400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 89"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh dump /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-R-dump-20261204T140250Z
+
+PREFLIGHT_OK
+270 284
+280 284
+DONE 0
+{
+ "status": "COMPLETE",
+ "rows": 284,
+ "labelled": 175,
+ "why": {
+  "asr_mismatch": 76,
+  "last_phone_not_aligned": 33,
+  "ok": 175
+ },
+ "cells": {
+  "replay_sentence|eval|False": 27,
+  "replay_sentence|eval|True": 35,
+  "replay_sentence|fit|False": 45,
+  "replay_sentence|fit|True": 77,
+  "ta_sentence|eval|False": 4,
+  "ta_sentence|eval|True": 6,
+  "ta_sentence|fit|False": 7,
+  "ta_sentence|fit|True": 23,
+  "ta_short|eval|False": 8,
+  "ta_short|eval|True": 7,
+  "ta_short|fit|False": 18,
+  "ta_short|fit|True": 27
+ }
+}

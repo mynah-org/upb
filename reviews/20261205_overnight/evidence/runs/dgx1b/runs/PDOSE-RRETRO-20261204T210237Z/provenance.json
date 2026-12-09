@@ -1,0 +1,23 @@
+{
+  "id": "PDOSE-RRETRO",
+  "worker": "dgx1b",
+  "run_id": "PDOSE-RRETRO-20261204T210237Z",
+  "started_at": "2026-12-04T20:02:37.722505+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "PDOSE_TAG=PDOSE_RRETRO PDOSE_PREREG=/home/gabriele/fable-upb-staging/regression/voice_inv/PREREG_PDOSE_RRETRO.md PDOSE_SYSTEM=ta PDOSE_BASE=d PDOSE_MARKED=ɖ PDOSE_LANG=ta PDOSE_EDIT='move:place_alveolar|place_dental>place_retroflex' PDOSE_TARGET_POS=medial,final PDOSE_POOL=eval_all PDOSE_TITLE='R-RETRO single-position retroflex move dose, ta2 + released UPB-23 encoder' GEN_BUDGET_S=3000 bash /home/gabriele/fable-upb-staging/regression/voice_inv/pdose_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/PDOSE-RRETRO-20261204T210237Z",
+  "env_keys": [],
+  "timeout_s": 14400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 88"
+  ],
+  "finished_at": "2026-12-04T21:09:44.582827+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/PDOSE-RRETRO-20261204T210237Z/results.json",
+  "result_sha256": "fa4410b7d02d1edddd27a3b917b38eb5564585f3a4f618cf508d450cec1ce990",
+  "gpu_after": [
+    "0, [N/A], [N/A], 71"
+  ]
+}

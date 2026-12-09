@@ -1,0 +1,23 @@
+{
+  "id": "U7G-F-eval-inlang",
+  "worker": "dgx2",
+  "run_id": "U7G-F-eval-inlang-20261204T201453Z",
+  "started_at": "2026-12-04T19:14:53.703616+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/u7_redundancy/u7_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7G-F-eval-inlang-20261204T201453Z inlang U7G-F-train 4000",
+  "env_keys": [],
+  "timeout_s": 18000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T20:02:14.175893+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7G-F-eval-inlang-20261204T201453Z/results.json",
+  "result_sha256": "026df4fe66e0d3e549b538f756c89abe0ceca76540c1289bbda06fa1b36963cc",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

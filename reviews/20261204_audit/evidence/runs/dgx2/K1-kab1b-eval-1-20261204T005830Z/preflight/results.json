@@ -1,0 +1,184 @@
+{
+  "status": "COMPLETE",
+  "schema": "upb-acquisition-free-running/1",
+  "effective_config": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 60,
+    "voice_sec": 5.0
+  },
+  "serving_defaults": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  },
+  "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "plan_sha256": "9b7a3b2ea8a451151ae444e6126edcd9612bfee26bf7a20a76c8d3cdc942db6e",
+  "models": {
+    "base": {},
+    "lora500": {
+      "path": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-lora-20261204T002450Z/train/delta_000500.safetensors",
+      "arm": "lora",
+      "step": 500,
+      "rank": null
+    }
+  },
+  "seeds": [
+    11
+  ],
+  "references": [
+    {
+      "filename": "common_voice_kab_18801022",
+      "language": "kab",
+      "ipa": "θəmliðˤ aʁ ð ð aʃu ara nəχðəm",
+      "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18801022.wav"
+    },
+    {
+      "filename": "common_voice_kab_20186661",
+      "language": "kab",
+      "ipa": "ur zˤriʁ ara wið akː juðˤnən atˤːan a aməç i θ t͡sqaβalən",
+      "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_20186661.wav"
+    },
+    {
+      "filename": "common_voice_kab_18575937",
+      "language": "kab",
+      "ipa": "jəʁra atˤas n jiðlisən ilindi",
+      "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_18575937.wav"
+    },
+    {
+      "filename": "am__9320523552732371384",
+      "language": "am",
+      "ipa": "wədə tʼor hajɨlu jɨɡəβal",
+      "audio": "/home/gabriele/fable-upb-staging/data/mls23split/wav/target/am__9320523552732371384.wav"
+    }
+  ],
+  "records": [
+    {
+      "condition": "base@eval_seen_word",
+      "model": "base",
+      "role": "eval_seen_word",
+      "filename": "common_voice_kab_18801022",
+      "language": "kab",
+      "speaker": "kab-28c3120ddc6f",
+      "ipa": "θəmliðˤ aʁ ð ð aʃu ara nəχðəm",
+      "seed": 11,
+      "file": "wav/base__eval_seen_word__common_voice_kab_18801022__s11.wav",
+      "frames": 37,
+      "hit_max_frames": false,
+      "duration_s": 2.96,
+      "elapsed_s": 0.6579630374908447
+    },
+    {
+      "condition": "base@eval_novel_word",
+      "model": "base",
+      "role": "eval_novel_word",
+      "filename": "common_voice_kab_20186661",
+      "language": "kab",
+      "speaker": "kab-e0e84d645b2b",
+      "ipa": "ur zˤriʁ ara wið akː juðˤnən atˤːan a aməç i θ t͡sqaβalən",
+      "seed": 11,
+      "file": "wav/base__eval_novel_word__common_voice_kab_20186661__s11.wav",
+      "frames": 50,
+      "hit_max_frames": false,
+      "duration_s": 4.0,
+      "elapsed_s": 0.7843983173370361
+    },
+    {
+      "condition": "base@eval_twin",
+      "model": "base",
+      "role": "eval_twin",
+      "filename": "common_voice_kab_18575937",
+      "language": "kab",
+      "speaker": "kab-7bc54769fee3",
+      "ipa": "jəʁra atˤas n jiðlisən ilindi",
+      "seed": 11,
+      "file": "wav/base__eval_twin__common_voice_kab_18575937__s11.wav",
+      "frames": 35,
+      "hit_max_frames": false,
+      "duration_s": 2.8,
+      "elapsed_s": 0.574883222579956
+    },
+    {
+      "condition": "base@eval_replay",
+      "model": "base",
+      "role": "eval_replay",
+      "filename": "am__9320523552732371384",
+      "language": "am",
+      "speaker": "am-utt-9320523552732371384",
+      "ipa": "wədə tʼor hajɨlu jɨɡəβal",
+      "seed": 11,
+      "file": "wav/base__eval_replay__am__9320523552732371384__s11.wav",
+      "frames": 21,
+      "hit_max_frames": false,
+      "duration_s": 1.68,
+      "elapsed_s": 0.33660364151000977
+    },
+    {
+      "condition": "lora500@eval_seen_word",
+      "model": "lora500",
+      "role": "eval_seen_word",
+      "filename": "common_voice_kab_18801022",
+      "language": "kab",
+      "speaker": "kab-28c3120ddc6f",
+      "ipa": "θəmliðˤ aʁ ð ð aʃu ara nəχðəm",
+      "seed": 11,
+      "file": "wav/lora500__eval_seen_word__common_voice_kab_18801022__s11.wav",
+      "frames": 25,
+      "hit_max_frames": false,
+      "duration_s": 2.0,
+      "elapsed_s": 0.3726158142089844
+    },
+    {
+      "condition": "lora500@eval_novel_word",
+      "model": "lora500",
+      "role": "eval_novel_word",
+      "filename": "common_voice_kab_20186661",
+      "language": "kab",
+      "speaker": "kab-e0e84d645b2b",
+      "ipa": "ur zˤriʁ ara wið akː juðˤnən atˤːan a aməç i θ t͡sqaβalən",
+      "seed": 11,
+      "file": "wav/lora500__eval_novel_word__common_voice_kab_20186661__s11.wav",
+      "frames": 37,
+      "hit_max_frames": false,
+      "duration_s": 2.96,
+      "elapsed_s": 0.5385739803314209
+    },
+    {
+      "condition": "lora500@eval_twin",
+      "model": "lora500",
+      "role": "eval_twin",
+      "filename": "common_voice_kab_18575937",
+      "language": "kab",
+      "speaker": "kab-7bc54769fee3",
+      "ipa": "jəʁra atˤas n jiðlisən ilindi",
+      "seed": 11,
+      "file": "wav/lora500__eval_twin__common_voice_kab_18575937__s11.wav",
+      "frames": 26,
+      "hit_max_frames": false,
+      "duration_s": 2.08,
+      "elapsed_s": 0.3954133987426758
+    },
+    {
+      "condition": "lora500@eval_replay",
+      "model": "lora500",
+      "role": "eval_replay",
+      "filename": "am__9320523552732371384",
+      "language": "am",
+      "speaker": "am-utt-9320523552732371384",
+      "ipa": "wədə tʼor hajɨlu jɨɡəβal",
+      "seed": 11,
+      "file": "wav/lora500__eval_replay__am__9320523552732371384__s11.wav",
+      "frames": 22,
+      "hit_max_frames": false,
+      "duration_s": 1.76,
+      "elapsed_s": 0.3378787040710449
+    }
+  ]
+}

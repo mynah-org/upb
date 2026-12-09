@@ -1,0 +1,56 @@
+# VI-B voice-invariance training arms (table path), labels ['base', 'K1', 'VD', 'RS', 'CC', 'N15'] -> models ['base+table', 'K1+table', 'VD+table', 'RS+table', 'CC2+table', 'N15+table']
+H1KV-x host-reuse cells: 98 complete pairs, 85 units, {'q|k': 60, 'zˤ|z': 38}
+  base  host d +0.041 [-0.011, 0.1] (hit 0.07 fa 0.03)  kabvoice d -0.041 (hit 0.09 fa 0.13)  VE -0.082 [-0.162, 0.0]
+  K1    host d +0.133 [0.059, 0.212] (hit 0.17 fa 0.04)  kabvoice d +0.510 (hit 0.55 fa 0.04)  VE +0.378 [0.27, 0.484]  host-floor +0.092 [0.01, 0.175]
+  VD    host d +0.204 [0.129, 0.281] (hit 0.23 fa 0.03)  kabvoice d +0.480 (hit 0.49 fa 0.01)  VE +0.276 [0.17, 0.385]  host-floor +0.163 [0.075, 0.253]  host-K1 +0.071 [0.02, 0.134]  VE-K1 -0.102 [-0.196, -0.01]
+  RS    host d +0.092 [0.032, 0.154] (hit 0.13 fa 0.04)  kabvoice d +0.306 (hit 0.35 fa 0.04)  VE +0.214 [0.117, 0.319]  host-floor +0.051 [-0.02, 0.12]  host-K1 -0.041 [-0.134, 0.059]  VE-K1 -0.163 [-0.31, -0.021]
+  CC    host d +0.143 [0.065, 0.218] (hit 0.19 fa 0.05)  kabvoice d +0.265 (hit 0.30 fa 0.03)  VE +0.122 [0.03, 0.225]  host-floor +0.102 [-0.01, 0.202]  host-RS +0.051 [-0.042, 0.144]  VE-RS -0.092 [-0.22, 0.042]
+  N15   host d +0.082 [0.02, 0.15] (hit 0.11 fa 0.03)  kabvoice d +0.265 (hit 0.31 fa 0.04)  VE +0.184 [0.09, 0.283]  host-floor +0.041 [-0.039, 0.117]  host-K1 -0.051 [-0.127, 0.021]  VE-K1 -0.194 [-0.32, -0.074]
+
+## in-language Kabyle access (KR4 items, table path): hit (n) / fa per validated contrast
+  K1    ħ|h 0.99(98)/0.57  ħ|χ 0.98(98)/0.03  ʕ|ħ 1.00(79)/0.01  ʕ|ʁ 0.95(62)/0.0  q|k 0.71(73)/0.0  ðˤ|ð 0.96(80)/0.07  zˤ|z 0.96(24)/0.02
+  VD    ħ|h 0.99(98)/0.57  ħ|χ 0.99(98)/0.03  ʕ|ħ 1.00(79)/0.01  ʕ|ʁ 0.95(62)/0.04  q|k 0.69(73)/0.04  ðˤ|ð 0.94(80)/0.03  zˤ|z 0.96(24)/0.02
+  RS    ħ|h 0.90(98)/0.48  ħ|χ 0.96(98)/0.06  ʕ|ħ 0.96(79)/0.05  ʕ|ʁ 0.94(62)/0.04  q|k 0.47(73)/0.02  ðˤ|ð 0.75(80)/0.1  zˤ|z 0.67(24)/0.02
+  CC    ħ|h 0.98(98)/0.43  ħ|χ 0.97(98)/0.4  ʕ|ħ 0.90(79)/0.01  ʕ|ʁ 0.98(62)/0.09  q|k 0.57(73)/0.04  ðˤ|ð 0.86(80)/0.1  zˤ|z 0.88(24)/0.04
+  N15   ħ|h 0.92(98)/0.43  ħ|χ 0.96(98)/0.06  ʕ|ħ 0.97(79)/0.03  ʕ|ʁ 0.87(62)/0.04  q|k 0.44(73)/0.04  ðˤ|ð 0.78(80)/0.05  zˤ|z 0.58(24)/0.04
+
+## preserve (calibrated languages, paired PER vs base+table; rule of KR5): {"K1": "PRESERVED", "VD": "PRESERVED", "RS": "PRESERVED", "CC": "PRESERVED", "N15": "PRESERVED"}
+
+VD: ratio host/kab +0.204/+0.480 ok=False; host-floor ok=True; in-language retention 0.994 (q|k 0.962, zˤ|z 1.0) ok=True; preserve PRESERVED; host gain vs K1 True; gate reduced vs K1 True
+   -> PARTIAL: host reuse improved vs K1 / gate reduced, success criterion not met
+
+RS: ratio host/kab +0.092/+0.306 ok=False; host-floor ok=False; in-language retention 0.86 (q|k 0.654, zˤ|z 0.696) ok=False; preserve PRESERVED; host gain vs K1 False; gate reduced vs K1 True
+   -> FAIL (cost): in-language access not retained 
+
+CC: ratio host/kab +0.143/+0.265 ok=True; host-floor ok=False; in-language retention 1.09 (q|k 1.234, zˤ|z 1.312) ok=True; preserve PRESERVED; host gain vs K1 False; gate reduced vs K1 False
+   -> NOT SUPPORTED: no host-reuse gain vs RS
+
+N15: ratio host/kab +0.082/+0.265 ok=False; host-floor ok=False; in-language retention 0.842 (q|k 0.615, zˤ|z 0.609) ok=False; preserve PRESERVED; host gain vs K1 False; gate reduced vs K1 True
+   -> FAIL (cost): in-language access not retained 
+
+## absolute endpoints vs references (paired same pairs, unit bootstrap; reported, not deciding)
+  VD - K1: host d +0.071 [0.02, 0.134]  Kabyle-voice d -0.031 [-0.112, 0.051]  VE -0.102 [-0.196, -0.01]  in-language d diff {'q|k': -0.07, 'zˤ|z': 0.0}
+  VD - RS: host d +0.112 [0.01, 0.208]  Kabyle-voice d +0.173 [0.099, 0.25]  VE +0.061 [-0.072, 0.19]  in-language d diff {'q|k': 0.197, 'zˤ|z': 0.291}
+  VD - N15: host d +0.122 [0.038, 0.207]  Kabyle-voice d +0.214 [0.126, 0.306]  VE +0.092 [-0.031, 0.228]  in-language d diff {'q|k': 0.247, 'zˤ|z': 0.394}
+  VD: donor-competence floor (>= .8 x K1 on Kabyle-voice d and in-language q|k / zˤ|z d) MET {'kabvoice_d_ratio_vs_K1': 0.941, 'inlang_d_ratio_vs_K1': {'q|k': 0.902, 'zˤ|z': 1.0}, 'met': True}; decomposition vs K1: host gain with donor-voice competence kept (smaller gap from the host side)
+  RS - K1: host d -0.041 [-0.134, 0.059]  Kabyle-voice d -0.204 [-0.3, -0.115]  VE -0.163 [-0.31, -0.021]  in-language d diff {'q|k': -0.267, 'zˤ|z': -0.291}
+  RS - VD: host d -0.112 [-0.208, -0.01]  Kabyle-voice d -0.173 [-0.25, -0.099]  VE -0.061 [-0.19, 0.072]  in-language d diff {'q|k': -0.197, 'zˤ|z': -0.291}
+  RS - N15: host d +0.010 [-0.058, 0.085]  Kabyle-voice d +0.041 [-0.032, 0.119]  VE +0.031 [-0.073, 0.149]  in-language d diff {'q|k': 0.05, 'zˤ|z': 0.103}
+  RS: donor-competence floor (>= .8 x K1 on Kabyle-voice d and in-language q|k / zˤ|z d) NOT MET {'kabvoice_d_ratio_vs_K1': 0.6, 'inlang_d_ratio_vs_K1': {'q|k': 0.625, 'zˤ|z': 0.69}, 'met': False}; decomposition vs K1: gap closed by LOSING donor-voice competence (no host gain vs K1)
+  CC - K1: host d +0.010 [-0.087, 0.103]  Kabyle-voice d -0.245 [-0.34, -0.16]  VE -0.255 [-0.381, -0.135]  in-language d diff {'q|k': -0.18, 'zˤ|z': -0.102}
+  CC - VD: host d -0.061 [-0.158, 0.032]  Kabyle-voice d -0.214 [-0.306, -0.131]  VE -0.153 [-0.287, -0.022]  in-language d diff {'q|k': -0.11, 'zˤ|z': -0.102}
+  CC - RS: host d +0.051 [-0.042, 0.144]  Kabyle-voice d -0.041 [-0.126, 0.04]  VE -0.092 [-0.22, 0.042]  in-language d diff {'q|k': 0.087, 'zˤ|z': 0.189}
+  CC - N15: host d +0.061 [-0.041, 0.17]  Kabyle-voice d +0.000 [-0.093, 0.088]  VE -0.061 [-0.196, 0.07]  in-language d diff {'q|k': 0.137, 'zˤ|z': 0.292}
+  CC: donor-competence floor (>= .8 x K1 on Kabyle-voice d and in-language q|k / zˤ|z d) NOT MET {'kabvoice_d_ratio_vs_K1': 0.52, 'inlang_d_ratio_vs_K1': {'q|k': 0.747, 'zˤ|z': 0.891}, 'met': False}; decomposition vs K1: gap closed by LOSING donor-voice competence (no host gain vs K1)
+  N15 - K1: host d -0.051 [-0.127, 0.021]  Kabyle-voice d -0.245 [-0.35, -0.146]  VE -0.194 [-0.32, -0.074]  in-language d diff {'q|k': -0.317, 'zˤ|z': -0.394}
+  N15 - VD: host d -0.122 [-0.207, -0.038]  Kabyle-voice d -0.214 [-0.306, -0.126]  VE -0.092 [-0.228, 0.031]  in-language d diff {'q|k': -0.247, 'zˤ|z': -0.394}
+  N15 - RS: host d -0.010 [-0.085, 0.058]  Kabyle-voice d -0.041 [-0.119, 0.032]  VE -0.031 [-0.149, 0.073]  in-language d diff {'q|k': -0.05, 'zˤ|z': -0.103}
+  N15: donor-competence floor (>= .8 x K1 on Kabyle-voice d and in-language q|k / zˤ|z d) NOT MET {'kabvoice_d_ratio_vs_K1': 0.52, 'inlang_d_ratio_vs_K1': {'q|k': 0.555, 'zˤ|z': 0.58}, 'met': False}; decomposition vs K1: gap closed by LOSING donor-voice competence (no host gain vs K1)
+
+readings:
+  VD: PARTIAL: host reuse improved vs K1 / gate reduced, success criterion not met
+  RS: FAIL (cost): in-language access not retained 
+  CC: NOT SUPPORTED: no host-reuse gain vs RS
+  N15: FAIL (cost): in-language access not retained 
+limits: Kabyle probes validated on Kabyle speech only (host-language readings exploratory); one seed per arm; table path only (the realigned-encoder path needs a realignment per arm); no listening
+VIB_SUMMARY_DONE

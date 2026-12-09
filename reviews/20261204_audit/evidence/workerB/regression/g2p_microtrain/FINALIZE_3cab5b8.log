@@ -1,0 +1,50 @@
+RELABEL_V2 am unique 2156 kept 2156 excluded 0 {} agree_old 0.9624
+RELABEL_V2 ha unique 2468 kept 2468 excluded 0 {} agree_old 0.6876
+RELABEL_V2 lg unique 11687 kept 11682 excluded 5 {'rows_flag_lg_initial_ng_apostrophe': 634, 'excl_upb_v2_unknown': 5} agree_old 0.441
+RELABEL_V2 rw unique 13594 kept 13593 excluded 1 {'excl_word_invalid': 1, 'excl_old_structure:baseless+ejective_vowel': 1, 'excl_upb_v2_unknown': 1} agree_old 0.6834
+RELABEL_V2 sn unique 1880 kept 1880 excluded 0 {} agree_old 0.807
+RELABEL_V2 sw unique 15152 kept 15150 excluded 2 {'excl_upb_v2_unknown': 2} agree_old 0.9682
+RELABEL_V2 xh unique 2598 kept 2598 excluded 0 {} agree_old 0.6915
+RELABEL_V2 yo unique 1986 kept 1983 excluded 3 {'rows_flag_yo_duplicate_tone_mark': 44, 'rows_flag_yo_conflicting_tone_marks': 12, 'excl_word_empty': 3, 'excl_unaligned': 3} agree_old 0.4681
+RELABEL_V2 zu unique 1876 kept 1876 excluded 0 {'rows_flag_zu_unresolved_syllabic_m': 201} agree_old 0.0885
+RELABEL_V2_DONE /home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/mixed23_data_N_v2_3cab5b8
+TWIN lines 469301 verdict PASS hard [] words_stale {} words_text_inconsistent {}
+TWIN lines 469301 verdict PASS hard [] words_stale {} words_text_inconsistent {}
+TWIN lines 2866 verdict PASS hard [] words_stale {} words_text_inconsistent {}
+PARITY NEW {'am': (1.0, 1.0), 'ha': (1.0, 1.0), 'lg': (1.0, 1.0), 'rw': (1.0, 1.0), 'sn': (1.0, 1.0), 'sw': (1.0, 1.0), 'xh': (1.0, 1.0), 'yo': (1.0, 1.0), 'zu': (1.0, 1.0)}
+PARITY OLD {'am': (0.06417, 0.80975), 'ha': (0.00929, 0.79048), 'lg': (0.52875, 0.91336), 'rw': (0.78198, 0.95753), 'sn': (0.98564, 0.99894), 'sw': (0.77983, 0.97532), 'xh': (0.97152, 0.99791), 'yo': (0.95698, 0.99803), 'zu': (0.97804, 0.99821)}
+SEGMENTER_V2_UNKNOWN {'am': 0, 'ha': 0, 'lg': 0, 'rw': 0, 'sn': 0, 'sw': 0, 'xh': 0, 'yo': 0, 'zu': 0} distinct 195 collisions []
+TOKENS_NEW_ONLY 118 ['693:ɽ', '3985:ɸ', '553:ɽa', '837:ɽi', '1264:kʷ', '815:ɲɛ', '1932:ɽe', '1127:ɡ͡ba', '2945:tʷa', '1112:▁mia', '1496:ɡʷ', '919:▁kʷa'] UNK 0
+LABEL_CHECKS WARNING ['118 token rows used only by NEW labels']
+HELDOUT PASS {'am': {'items': 24}, 'cs': {'items': 20}, 'de': {'items': 20}, 'en': {'items': 20}, 'es': {'items': 20}, 'et': {'items': 20}, 'fr': {'items': 20}, 'ha': {'items': 24}, 'hi': {'items': 20}, 'it': {'items': 20}, 'ko': {'items': 20}, 'lg': {'items': 24}, 'nl': {'items': 20}, 'pl': {'items': 20}, 'pt': {'items': 20}, 'ru': {'items': 20}, 'rw': {'items': 24}, 'sn': {'items': 32}, 'sw': {'items': 24}, 'tr': {'items': 20}, 'xh': {'items': 32}, 'yo': {'items': 24}, 'zu': {'items': 24}}
+EVAL_IPA_MAP items 232 mapped 232 excluded 0 serving_parity_mismatch 0
+ARM OLD valid rows 192 of 192 train /home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/mixed23_data_N_v2_3cab5b8/OLD/train_ipa.jsonl
+ARM NEW valid rows 192 of 192 train /home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/mixed23_data_N_v2_3cab5b8/NEW/train_ipa.jsonl
+GATE OLD rc=0 sec=326
+DATA_GATE rows {'en': 5078, 'sw': 49492, 'rw': 44705, 'lg': 38363, 'sn': 70403, 'yo': 15595, 'xh': 70403, 'ha': 23495, 'tr': 19915, 'it': 14281, 'zu': 11731, 'cs': 10428, 'fr': 6245, 'ru': 18374, 'hi': 6405, 'de': 7937, 'am': 13605, 'es': 7290, 'et': 14394, 'pt': 2728, 'pl': 5354, 'ko': 6557, 'nl': 6523} unique {'en': 1939, 'sw': 14952, 'rw': 13494, 'lg': 11582, 'sn': 1880, 'yo': 1883, 'xh': 2598,
+DATA_GATE exposure {'am': 717, 'cs': 531, 'de': 413, 'en': 269, 'es': 349, 'et': 737, 'fr': 288, 'ha': 1131, 'hi': 332, 'it': 756, 'ko': 327, 'lg': 2004, 'nl': 333, 'pl': 256, 'pt': 149, 'ru': 947, 'rw': 2293, 'sn': 3547, 'sw': 2533, 'tr': 1001, 'xh': 3638, 'yo': 807, 'zu': 642}
+DATA_GATE PASS
+VERIFY OLD rc=0
+PARENT OLD rc=0
+RESUME_CHECK PASS parent: no EOS-head refit recorded
+PRE OLD rc=0
+RESUME_CHECK pre segment to 15000: resume checkpoint_00014250.pt step 14250 sha256 55a375b3eaf05d510fd332f7febbd777f108f9bfccf3605bd6978703e34689f6 | optimizer sidecar | EMA True (ema_decay 0.999) | lr 0.0002 constant | seed 42
+RESUME_CHECK pre PASS
+E4CHK OLD rc=0
+E4CHK PASS
+GATE NEW rc=0 sec=266
+DATA_GATE rows {'en': 5078, 'sw': 49492, 'rw': 44705, 'lg': 38363, 'sn': 70403, 'yo': 15595, 'xh': 70403, 'ha': 23495, 'tr': 19915, 'it': 14281, 'zu': 11731, 'cs': 10428, 'fr': 6245, 'ru': 18374, 'hi': 6405, 'de': 7937, 'am': 13605, 'es': 7290, 'et': 14394, 'pt': 2728, 'pl': 5354, 'ko': 6557, 'nl': 6523} unique {'en': 1939, 'sw': 14952, 'rw': 13494, 'lg': 11582, 'sn': 1880, 'yo': 1883, 'xh': 2598,
+DATA_GATE exposure {'am': 717, 'cs': 531, 'de': 413, 'en': 269, 'es': 349, 'et': 737, 'fr': 288, 'ha': 1131, 'hi': 332, 'it': 758, 'ko': 327, 'lg': 2003, 'nl': 333, 'pl': 256, 'pt': 149, 'ru': 946, 'rw': 2293, 'sn': 3547, 'sw': 2533, 'tr': 1001, 'xh': 3638, 'yo': 807, 'zu': 642}
+DATA_GATE PASS
+VERIFY NEW rc=0
+PARENT NEW rc=0
+RESUME_CHECK PASS parent: no EOS-head refit recorded
+PRE NEW rc=0
+RESUME_CHECK pre segment to 15000: resume checkpoint_00014250.pt step 14250 sha256 55a375b3eaf05d510fd332f7febbd777f108f9bfccf3605bd6978703e34689f6 | optimizer sidecar | EMA True (ema_decay 0.999) | lr 0.0002 constant | seed 42
+RESUME_CHECK pre PASS
+E4CHK NEW rc=0
+E4CHK PASS
+REPLAY OLD_vs_NEW: paths 19214 same count 19206 identical False
+REPLAY_MATCHED PASS same-count share 0.9996 exposure NEW/OLD-1 {'sn': 0.0, 'ha': 0.0, 'et': 0.0, 'yo': 0.0, 'xh': 0.0, 'zu': 0.0, 'it': 0.006, 'nl': 0.0, 'tr': 0.0, '?': 0.0, 'sw': 0.0, 'hi': 0.0, 'rw': 0.0, 'lg': -0.0005, 'ru': -0.0011, 'ko': 0.0, 'en': 0.0, 'cs': 0.0, 'am': 0.0, 'pl': 0.0, 'pt': 0.0}
+STIT_PREFLIGHT OLD rc=0
+VERDICT: WARNING

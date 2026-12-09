@@ -1,0 +1,229 @@
+{
+ "schema": "u2/1",
+ "prereg": "regression/reuse_u2/PREREG_U2_20261204.md",
+ "readings": [
+  "SPEAKER: the gate survives destroying the prompt's phonetic sequence (speaker / voice quality / segment-level cues); content contribution not detected, not excluded: CNT {'value': -0.042, 'ci95': [-0.152, 0.071]}"
+ ],
+ "manip": {
+  "M1M2_coarse": true,
+  "M3": {
+   "kab+realign": {
+    "scrambled_rate": 0.978,
+    "n": 179,
+    "intact_rate_reference": 0.978
+   },
+   "base+upb": {
+    "scrambled_rate": 0.961,
+    "n": 179,
+    "intact_rate_reference": 0.944
+   }
+  },
+  "M3_pass": true
+ },
+ "cells": {
+  "kab+realign|host": {
+   "value": 0.146,
+   "ci95": [
+    0.079,
+    0.215
+   ],
+   "hit": 0.198,
+   "fa": 0.052
+  },
+  "kab+realign|KV": {
+   "value": 0.417,
+   "ci95": [
+    0.323,
+    0.511
+   ],
+   "hit": 0.448,
+   "fa": 0.031
+  },
+  "kab+realign|sH": {
+   "value": 0.219,
+   "ci95": [
+    0.136,
+    0.309
+   ],
+   "hit": 0.292,
+   "fa": 0.073
+  },
+  "kab+realign|sK": {
+   "value": 0.458,
+   "ci95": [
+    0.36,
+    0.56
+   ],
+   "hit": 0.542,
+   "fa": 0.083
+  },
+  "base+upb|host": {
+   "value": 0.031,
+   "ci95": [
+    0.0,
+    0.073
+   ],
+   "hit": 0.052,
+   "fa": 0.021
+  },
+  "base+upb|KV": {
+   "value": -0.01,
+   "ci95": [
+    -0.055,
+    0.033
+   ],
+   "hit": 0.146,
+   "fa": 0.156
+  },
+  "base+upb|sH": {
+   "value": 0.052,
+   "ci95": [
+    -0.01,
+    0.116
+   ],
+   "hit": 0.146,
+   "fa": 0.094
+  },
+  "base+upb|sK": {
+   "value": 0.094,
+   "ci95": [
+    0.022,
+    0.17
+   ],
+   "hit": 0.198,
+   "fa": 0.104
+  }
+ },
+ "terms": {
+  "VE_int_c": {
+   "value": 0.271,
+   "ci95": [
+    0.16,
+    0.382
+   ]
+  },
+  "VE_int_f": {
+   "value": -0.042,
+   "ci95": [
+    -0.11,
+    0.021
+   ]
+  },
+  "DID_int": {
+   "value": 0.313,
+   "ci95": [
+    0.182,
+    0.442
+   ]
+  },
+  "VE_scr_c": {
+   "value": 0.24,
+   "ci95": [
+    0.098,
+    0.378
+   ]
+  },
+  "VE_scr_f": {
+   "value": 0.042,
+   "ci95": [
+    -0.04,
+    0.122
+   ]
+  },
+  "SPK": {
+   "value": 0.198,
+   "ci95": [
+    0.044,
+    0.35
+   ]
+  },
+  "CNT": {
+   "value": -0.042,
+   "ci95": [
+    -0.152,
+    0.071
+   ]
+  },
+  "HPR": {
+   "value": 0.073,
+   "ci95": [
+    -0.022,
+    0.175
+   ]
+  },
+  "CNT_did_descriptive": {
+   "value": 0.063,
+   "ci95": [
+    -0.071,
+    0.2
+   ]
+  },
+  "HPR_did_descriptive": {
+   "value": 0.052,
+   "ci95": [
+    -0.07,
+    0.175
+   ]
+  },
+  "floor_drift_KV": {
+   "value": -0.042,
+   "ci95": [
+    -0.11,
+    0.021
+   ]
+  },
+  "floor_drift_sH": {
+   "value": 0.021,
+   "ci95": [
+    -0.052,
+    0.091
+   ]
+  },
+  "floor_drift_sK": {
+   "value": 0.062,
+   "ci95": [
+    -0.01,
+    0.14
+   ]
+  }
+ },
+ "n_pairs": 96,
+ "n_units": 83,
+ "by_contrast": {
+  "q|k": 59,
+  "zˤ|z": 37
+ },
+ "floor_drift": [],
+ "secondary_descriptive": {
+  "kab+table|VE_int": {
+   "value": 0.378,
+   "ci95": [
+    0.27,
+    0.484
+   ],
+   "n_pairs": 98
+  },
+  "kab+table|VE_scr": {
+   "value": 0.204,
+   "ci95": [
+    0.084,
+    0.323
+   ]
+  },
+  "kab+realign_replay|VE_int": {
+   "value": 0.02,
+   "ci95": [
+    -0.04,
+    0.083
+   ],
+   "n_pairs": 98
+  },
+  "kab+realign_replay|VE_scr": {
+   "value": 0.061,
+   "ci95": [
+    -0.01,
+    0.14
+   ]
+  }
+ }
+}

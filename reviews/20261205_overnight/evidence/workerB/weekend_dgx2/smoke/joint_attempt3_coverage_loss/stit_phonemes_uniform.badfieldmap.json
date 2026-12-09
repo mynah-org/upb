@@ -1,0 +1,66 @@
+{
+ "findings": [
+  {
+   "action": "every row needs path, duration and transcript",
+   "check": "schema.required",
+   "evidence": "MEASURED",
+   "examples": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kind": "integrity",
+   "level": "FAIL",
+   "message": "1080 rows: line 1: missing path (first example)",
+   "value": 1080
+  }
+ ],
+ "header": {
+  "command": "phonemes",
+  "inputs": [
+   {
+    "bytes": 719211,
+    "path": "/home/gabriele/fable-upb-staging/weekend/shared/joint/stit_in_uniform/train.jsonl",
+    "sha256": "689acd34c999c20b11504fedec235d3260ec6996d1ccd818a514469c42748a02"
+   },
+   {
+    "bytes": 127106,
+    "path": "/home/gabriele/upb-remote-evacuation-20261129/upb-remote/hf_v3/tokenizer.json",
+    "sha256": "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66f"
+   }
+  ],
+  "params": {
+   "consumed": null,
+   "corpus_field": "corpus,source",
+   "corpus_regex": null,
+   "field_map": "transcript=ipa",
+   "lang_field": "language",
+   "lang_map": null,
+   "lang_regex": null,
+   "manifest": "/home/gabriele/fable-upb-staging/weekend/shared/joint/stit_in_uniform/train.jsonl",
+   "min_utts": 20,
+   "pairs": null,
+   "reference": null,
+   "tokenizer": "/home/gabriele/upb-remote-evacuation-20261129/upb-remote/hf_v3/tokenizer.json"
+  },
+  "schema": "stit.report/1",
+  "tool": "stit",
+  "tool_version": "0.1.0"
+ },
+ "kind": "phonemes",
+ "languages": {},
+ "manifest": "/home/gabriele/fable-upb-staging/weekend/shared/joint/stit_in_uniform/train.jsonl",
+ "min_utts": 20,
+ "tokenizer": {
+  "byte_fallback": true,
+  "byte_level": false,
+  "languages": {},
+  "pieces": 4006,
+  "type": "Unigram"
+ },
+ "tool": "stit",
+ "verdict": "FAIL",
+ "version": "0.1.0"
+}

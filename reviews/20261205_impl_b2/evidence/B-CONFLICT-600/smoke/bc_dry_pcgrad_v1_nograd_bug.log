@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/gabriele/fable-upb-staging/regression/weekend2_dgx2/bconflict/code/train_r1_twin_pcgrad.py", line 567, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/gabriele/fable-upb-staging/regression/weekend2_dgx2/bconflict/code/train_r1_twin_pcgrad.py", line 482, in main
+    gr = torch.autograd.grad(group_loss[g], params, retain_graph=k < len(names) - 1, allow_unused=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/autograd/__init__.py", line 515, in grad
+    result = _engine_run_backward(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/autograd/graph.py", line 865, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: element 0 of tensors does not require grad and does not have a grad_fn

@@ -1,0 +1,64 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+base host 100 613 records 100 s 72
+base host 200 613 records 200 s 155
+base host 300 613 records 300 s 254
+base host 400 613 records 400 s 333
+base host 500 613 records 500 s 415
+base host 600 613 records 600 s 503
+phase done base host 613 / 613 515
+ta_orig host 87 613 records 700 s 577
+ta_orig host 187 613 records 800 s 635
+ta_orig host 287 613 records 900 s 691
+ta_orig host 387 613 records 1000 s 754
+ta_orig host 487 613 records 1100 s 813
+ta_orig host 587 613 records 1200 s 874
+phase done ta_orig host 613 / 613 888
+kab_orig host 74 613 records 1300 s 929
+kab_orig host 174 613 records 1400 s 979
+kab_orig host 274 613 records 1500 s 1029
+kab_orig host 374 613 records 1600 s 1084
+kab_orig host 474 613 records 1700 s 1132
+kab_orig host 574 613 records 1800 s 1181
+phase done kab_orig host 613 / 613 1196
+c1_75 host 61 613 records 1900 s 1230
+c1_75 host 161 613 records 2000 s 1272
+c1_75 host 261 613 records 2100 s 1316
+c1_75 host 361 613 records 2200 s 1362
+c1_75 host 461 613 records 2300 s 1406
+c1_75 host 561 613 records 2400 s 1447
+phase done c1_75 host 613 / 613 1467
+sum11 host 48 613 records 2500 s 1494
+sum11 host 148 613 records 2600 s 1537
+sum11 host 248 613 records 2700 s 1579
+sum11 host 348 613 records 2800 s 1623
+sum11 host 448 613 records 2900 s 1668
+sum11 host 548 613 records 3000 s 1708
+phase done sum11 host 613 / 613 1733
+b30m host 35 613 records 3100 s 1759
+b30m host 135 613 records 3200 s 1810
+b30m host 235 613 records 3300 s 1865
+b30m host 335 613 records 3400 s 1919
+b30m host 435 613 records 3500 s 1978
+b30m host 535 613 records 3600 s 2031
+phase done b30m host 613 / 613 2069
+b30u host 22 613 records 3700 s 2087
+b30u host 122 613 records 3800 s 2138
+b30u host 222 613 records 3900 s 2190
+b30u host 322 613 records 4000 s 2242
+b30u host 422 613 records 4100 s 2298
+b30u host 522 613 records 4200 s 2354
+phase done b30u host 613 / 613 2398
+b30u2 host 9 613 records 4300 s 2410
+b30u2 host 109 613 records 4400 s 2459
+b30u2 host 209 613 records 4500 s 2510
+b30u2 host 309 613 records 4600 s 2560
+b30u2 host 409 613 records 4700 s 2617
+b30u2 host 509 613 records 4800 s 2672
+b30u2 host 609 613 records 4900 s 2716
+phase done b30u2 host 613 / 613 2718
+DONE 4904 stopped None s 2718

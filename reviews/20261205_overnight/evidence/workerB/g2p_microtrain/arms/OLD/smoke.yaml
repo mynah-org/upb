@@ -1,0 +1,72 @@
+model_config: /home/gabriele/frankenstein-lab/phon/v3_060/v3R2_def/model.yaml
+model_overrides:
+  flow_lm.lookup_table.tokenizer: tokenizers
+  flow_lm.lookup_table.tokenizer_path: /home/gabriele/frankenstein-lab/phon/v3_060/ipa_sp4000_v3.json
+  flow_lm.lookup_table.n_bins: 4006
+start_from_pretrained: true
+reset_text_embedding: false
+data:
+  train_jsonl: /home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/mixed23_data_N_v2_3cab5b8/OLD/train_ipa.jsonl
+  valid_jsonl: /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/valid_ipa.jsonl
+  max_duration_sec: 30.0
+  max_voice_prompt_sec: 5.0
+  precompute: true
+  loader_procs: 2
+  num_bucket_batches: 2
+flow:
+  type: lsd
+  kwargs: {}
+flow_batch_multiplier: 4
+eos_loss_weight: 0.1
+text_dropout: 0.2
+voice_dropout: 0.2
+optim:
+  lr: 5.0e-05
+  schedule: constant
+  warmup_steps: 100
+run_dir: /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run
+batch_size: 32
+grad_accum_steps: 1
+max_steps: 16250
+stats_ema_steps: 1000
+ema_decay: 0.999
+log_freq: 50
+valid_freq: 500
+num_valid_batches: 6
+keep_best_metric: loss
+early_stop_patience: 0
+ckpt_freq: 500
+num_ckpt_keep: 10
+sample_cfg_coef: 2.0
+sample_freq: 500
+sample_sentences:
+- bʊond͡ʒˈɔrno vorɾˈɛi prenotˈare un tˈavolo per kwˈatːro persˈone
+- il trˈɛno per milˈano pˈarte ˌalle ˈɔtːo e mˈɛd͡zːa
+- ɡrˈat͡sje mˈille arɾivedˈɛrt͡ʃɪ e bʊˈɔna d͡ʒornˈata
+- bwˈenos dˈias kisjˈeɾa rˌeseɾβˈaɾ ˈuna mˈesa pˌaɾa kwˈatɾo peɾsˈonas
+- el tɾˈen pˌaɾa maðɾˈid sˈale a las ˈot͡ʃo i mˈeðja
+- mˈut͡ʃas ɡɾˈaθjas aðjˈos i bwˈen ðˈia
+- bɔ̃ʒˈuʁ ʒə vudʁˈɛ ʁezɛʁvˈe yn tˈabl puʁ kˈatʁ pɛʁsˈɔn
+- lə tʁˈɛ̃ puʁ paʁˈi pˈaʁ a yˈit ˈœʁ e dəmˈi
+- mɛʁsˈi bokˈu o ʁəvwˈaʁ e bˈɔn ʒuʁnˈe
+- ɡˈuːtən tˈɑːk ɪç mˈœçtə ˌaɪnən tˈɪʃ fyːɾ fˈiːɾ pɛɾzˈoːnən rˌeːzɛɾvˈiːrən
+- dɛɾ t͡sˈuːk nɑːx bɛɾlˈiːn fˈɛːɾt ʊm hˈalp nˈɔøn
+- fˈiːlən dˈaŋk aʊf viːdɜzˈeːən ʊnt ˌaɪnən ʃˈøːnən tˈɑːk
+- ɡˈʊd mˈɔːɹnɪŋ ˈaɪ wʊd lˈaɪk tə bˈʊk ɐ tˈeɪbəl fɔːɹ fˈoːɹ pˈiːpəl
+- ðə tɹˈeɪn tə lˈʌndən lˈiːvz æt hˈæf pˈæst ˈeɪt
+- θˈæŋk juː vˈɛɹi mˈʌt͡ʃ ɡʊdbˈaɪ ænd hæv ɐ nˈaɪs dˈeɪ
+- ɣˈudəmˌɔrɣən ɪk ʋɪl ɣrˈaːx ən tˈaːfəl vɔːr vˈir pɛrsˈɔnən rˌeːzərvˈɪːrən
+- də trˈɛɪn naːr ˈɑmstərdˌɑm vərtrˈɛkt ɔm hˈɑlf nˈeːɣən
+- hˈɑrtələk dˈɑŋk tɔt zˈins ɛn ən fˈɛɪnə dˈɑx
+- bˈoŋ dˈiɐ ɡˌuʃtɐɾˈiɐ dɨ ʁˌezɨɾəvˈaɹ ˌumɐ mˈezɐ pˌɐɾɐ kwˈatɹʊ pˌɨsˈoɐʃ
+- ʊ kˌumbˈoɪʊ pˌɐɾɐ lˌiʒbˈoɐ pˈaɾətɨ ɐɐʃ ˈoɪtʊ i mˈeɪɐ
+- mwˈiŋtʊ ˌɔbɹiɡˈadʊ ɐdˈeʊʃ i bˈoŋ dˈiɐ
+- dʑˈɛɲ dˈɔbrɨ xtɕˈawbɨm zˌarɛzɛrvˈɔvatɕ stˈɔlik dla t͡ʃtˈɛrɛx ˈɔsup
+- pˈɔtɕɔŋk dɔ varʃˈavɨ ɔdjˈɛʒd͡ʒa ɔ fpˈuw dɔ dʑɛvʲˈɔntɛj
+- dʑɛŋkˈujɛ bˈardʑɔ dɔ vidʑˈɛɲʲa i miwˈɛɡɔ dɲʲˈa
+- habˈari za ˌasubˈuhi nˌiŋɡepˈenda kuwˈeka mˈeza kwa wˈatu wˈanne
+- trˈeni ja kwˈenda nˌairˈobi ˌinaondˈoka sˈaa mbˈili na nˈusu
+- asˈante sˈana kwahˈeri na sˈiku ɲɟˈema
+compile: false
+text_embedding_init_file: /home/gabriele/frankenstein-lab/phon/v3_060/v3R2_def/text_init.json
+seed: 42

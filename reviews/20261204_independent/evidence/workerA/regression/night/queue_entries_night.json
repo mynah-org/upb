@@ -1,0 +1,87 @@
+[
+ {
+  "id": "A8-analysis",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/night_a8_an.sh {run_dir}",
+  "depends": [
+   "A8-twobranch-guidance-refit-confirm"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "timeout_s": 1800,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "CPU readout of A8 (about 1 min): eos_confirm_an.py tables on confirm_short / confirm_sent23 plus paired differences of the A8 conditions vs SHORT_SAFE and vs refit2 joint 2x4-then-3 -> regression/night/a8_confirm_{short,sent23}.txt, a8_confirm_summary.json.",
+  "package": "fable-upb-staging/jobs"
+ },
+ {
+  "id": "B7-access-score",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/night_b7_score.sh {run_dir}",
+  "depends": [
+   "B7-access-eval"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "timeout_s": 900,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "Tamil calibrated-probe scores of the B7 encoders (same call as B5b); the CPU scoring (~20-30 min) is launched detached -> regression/night/B7_L12.{json,log}.",
+  "package": "fable-upb-staging/jobs"
+ },
+ {
+  "id": "B7-preserve-analysis",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/night_b7_preserve.sh {run_dir}",
+  "depends": [
+   "B7-access-preserve23"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "timeout_s": 900,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "CPU readout (seconds): paired phone error of every B7 pairing vs the released pairing (Mixed23 + UPB-23) and vs Mixed23's table, calibrated languages / others (exploratory) / per language, bootstrap over items -> regression/night/B7_preserve.{json,txt}.",
+  "package": "fable-upb-staging/jobs"
+ },
+ {
+  "id": "A9-guidance-joint-table",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/a9.sh {run_dir}",
+  "depends": [
+   "B7-access-preserve23",
+   "B7-preserve-analysis"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "timeout_s": 7200,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "One matched guidance-selection table (same items, seeds, prompts, refit-2 EOS head without floor): joint 2, joint 3, joint 2x4-then-3, tv 3, tv 3 x4 then joint 2, vt t3 v1 (3 branches), served SHORT_SAFE as reference; Mixed23 and UPB-23; onset / echo / completeness / EOS / speaker / 23-language sentences as separate columns, branches per frame shown. ~2422 generations, ~80 GPU-min (deadline-guarded) + preflight -> regression/night/a9_guidance_joint.{txt,json}.",
+  "package": "fable-upb-staging/jobs"
+ }
+]

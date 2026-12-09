@@ -1,0 +1,8 @@
+[
+ {"id": "WKD2-G2PMT-READOUT", "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/g2pmt_readout.sh {run_dir}",
+  "depends": ["CMERGE-A2-readout"], "allow_dependency_status": ["PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE", "PREFLIGHT_FAILED"],
+  "pass_statuses": ["COMPLETE"], "fail_statuses": [], "timeout_s": 30000, "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/g2p_microtrain",
+  "hypothesis": "G2PMT-READOUT (CPU, lane 2; DGX2_QUEUE.tsv order 10): waits until the five main-lane G2PMT entries are terminal, then score_microtrain.py with BASE = archived E/N seed 5 + BASE6 seed 6; nine preregistered African cells, EU retention, matched-endpoint check."}
+]

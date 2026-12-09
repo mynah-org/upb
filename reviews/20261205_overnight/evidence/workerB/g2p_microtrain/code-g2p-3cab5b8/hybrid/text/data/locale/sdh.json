@@ -1,0 +1,15 @@
+{
+ "lang": "sdh",
+ "months": [],
+ "months_abbr": [],
+ "days": [],
+ "days_abbr": [],
+ "symbols": {
+  "decimal": ".",
+  "group": ",",
+  "minusSign": "-",
+  "percentSign": "%"
+ },
+ "currencies": {},
+ "units": {}
+}

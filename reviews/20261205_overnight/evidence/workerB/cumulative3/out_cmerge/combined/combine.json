@@ -1,0 +1,44 @@
+{
+ "sources": [
+  {
+   "model": "base",
+   "source": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-eval-20261204T105611Z/gen",
+   "source_model": "base",
+   "records": 680,
+   "records_without_transcript": 0,
+   "items_expected": 340
+  },
+  {
+   "model": "base",
+   "source": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-eval-20261204T084213Z/gen",
+   "source_model": "base",
+   "records": 2692,
+   "records_without_transcript": 0,
+   "items_expected": 1346
+  },
+  {
+   "model": "ta_orig",
+   "source": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-eval-20261204T105611Z/gen",
+   "source_model": "lora4000",
+   "records": 680,
+   "records_without_transcript": 0,
+   "items_expected": 340
+  },
+  {
+   "model": "kab_orig",
+   "source": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-eval-20261204T084213Z/gen",
+   "source_model": "t4000",
+   "records": 2692,
+   "records_without_transcript": 0,
+   "items_expected": 1346
+  },
+  {
+   "model": "cmerge",
+   "source": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/CMERGE-gen-20261204T164756Z/gen",
+   "source_model": "cmerge",
+   "records": 3372,
+   "records_without_transcript": 0,
+   "items_expected": 1686
+  }
+ ]
+}

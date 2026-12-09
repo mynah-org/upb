@@ -1,0 +1,4 @@
+[{"id": "WKD2-B30M-train", "status": "PENDING", "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b30m_train.sh {run_dir}",
+  "depends": ["WKD2-B30-train"], "allow_dependency_status": ["PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE", "PREFLIGHT_FAILED", "BLOCKED"], "pass_statuses": ["COMPLETE"], "fail_statuses": [], "timeout_s": 6000,
+  "result_file": "{run_dir}/results.json", "package": "fable-upb-staging/regression/weekend_dgx2",
+  "hypothesis": "Weekend DGX2 B30M (PREREG_B30M.md): targeted joint consolidation from the strongest merged checkpoint (c1_75 by STRONGEST_MERGED_RULE.md), same plan / recipe / 600 steps as B30 targeted; exports vs Mixed23; dev + stress renders; combined dev set with B30 arms and the merged start. GPU booked 45 min."}]

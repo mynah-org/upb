@@ -1,0 +1,4 @@
+SOURCE /home/gabriele/fable-upb-staging/regression/g2p_mit_relabel/mixed23_data_N_mit
+10c45b342fa502fe9dca9edafd0a8ccaeb845a528f068276f6acd532b0d0bdb7  /home/gabriele/fable-upb-staging/regression/g2p_mit_relabel/mixed23_data_N_mit/train_ipa.jsonl
+8cf61d03628a5081db2679eeecc04477772be079fddc9aca54c62117c1899cc7  /home/gabriele/fable-upb-staging/regression/g2p_mit_relabel/mixed23_data_N_mit/train_ipa_latents.jsonl
+d921a56b791d9bf30b90f50c22c9966298f9f4297bfddac45b21de3a92d067c3  /home/gabriele/fable-upb-staging/regression/g2p_mit_relabel/mixed23_data_N_mit/valid_ipa.jsonl

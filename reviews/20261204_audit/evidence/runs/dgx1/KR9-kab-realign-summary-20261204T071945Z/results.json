@@ -1,0 +1,12 @@
+{
+ "status": "COMPLETE",
+ "rc": 0,
+ "waited_min": 4,
+ "job_start": 1796365185,
+ "job_end": 1796365425,
+ "gpu_wall_s": 0,
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/night/KR_summary.txt",
+  "/home/gabriele/fable-upb-staging/regression/night/KR_summary.json"
+ ]
+}

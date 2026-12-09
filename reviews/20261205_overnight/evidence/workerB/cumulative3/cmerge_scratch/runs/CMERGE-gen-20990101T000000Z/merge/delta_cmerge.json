@@ -1,0 +1,42 @@
+{
+ "schema": "upb-r1-acquisition/1",
+ "arm": "cmerge",
+ "step": 4000,
+ "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+ "plan_sha256": "none (research merge; evaluated with u7_gen.py, no plan guard)",
+ "label": "RESEARCH_ONLY_EOS_LIMITED",
+ "rule": "additive: merged = delta_ta + delta_kab (fp32, every tensor; overlapping table rows summed)",
+ "parents": {
+  "ta": {
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/train/delta_b11_004000.safetensors",
+   "sha256": "a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9",
+   "rebound_from": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B11-ta3-lora4000-20261204T031320Z/train/delta_004000.safetensors",
+   "rebound_from_sha256_meta": "a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9",
+   "rebound_from_sha256_now": "a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9",
+   "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+   "step": 4000,
+   "spec": "ta_retroflex_lateral",
+   "target": "ɭ",
+   "twin": "l",
+   "twin_trainer": null
+  },
+  "kab": {
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-kab-20261204T084204Z/train/delta_kc_004000.safetensors",
+   "sha256": "1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4",
+   "rebound_from": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-lora-20261204T061654Z/train/delta_004000.safetensors",
+   "rebound_from_sha256_meta": "1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4",
+   "rebound_from_sha256_now": "1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4",
+   "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+   "step": 4000,
+   "spec": "kab_emphatic_d",
+   "target": "ðˤ",
+   "twin": "ð",
+   "twin_trainer": "train_r1_twin.py"
+  }
+ },
+ "never_a_training_parent": true,
+ "never_production": true,
+ "never_cum3_input": true,
+ "merged_sha256": "76faf5a60e29ade0a9294acd25a87725bede796d533a9d9011ab80cc53cbea4c",
+ "tool": "regression/cumulative3/cmerge_delta.py"
+}

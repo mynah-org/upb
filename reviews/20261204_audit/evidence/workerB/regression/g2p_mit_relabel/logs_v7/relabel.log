@@ -1,0 +1,10 @@
+zu {'utterances': 1776, 'words': 24558, 'same': 16849, 'agreement_with_previous_labels_stress_ignored': 0.6861}
+xh {'utterances': 2598, 'words': 37321, 'same': 25848, 'agreement_with_previous_labels_stress_ignored': 0.6926}
+sn {'utterances': 1880, 'words': 29249, 'same': 23629, 'agreement_with_previous_labels_stress_ignored': 0.8079}
+yo {'utterances': 1886, 'words': 44332, 'same': 36180, 'agreement_with_previous_labels_stress_ignored': 0.8161}
+ha {'utterances': 2368, 'words': 54311, 'same': 51422, 'agreement_with_previous_labels_stress_ignored': 0.9468}
+lg {'utterances': 11587, 'words': 88150, 'same': 86372, 'agreement_with_previous_labels_stress_ignored': 0.9798}
+rw {'utterances': 13495, 'words': 89832, 'same': 76027, 'agreement_with_previous_labels_stress_ignored': 0.8463}
+sw {'utterances': 14954, 'words': 156135, 'same': 151185, 'agreement_with_previous_labels_stress_ignored': 0.9683}
+am {'utterances': 2057, 'words': 33451, 'same': 32218, 'agreement_with_previous_labels_stress_ignored': 0.9631}
+RELABEL_DONE

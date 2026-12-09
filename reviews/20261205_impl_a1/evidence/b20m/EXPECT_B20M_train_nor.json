@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "stages": [
+  {
+   "name": "ckpt",
+   "nonempty": [
+    "cpe_checkpoint.safetensors",
+    "cpe_config.json"
+   ]
+  },
+  {
+   "name": "train",
+   "results": "results.json",
+   "status": "COMPLETE",
+   "fields": {
+    "steps": 800,
+    "train_rows": 5659,
+    "cpe_parameters": 895233
+   }
+  }
+ ],
+ "parent": {
+  "status": [
+   "COMPLETE"
+  ]
+ }
+}

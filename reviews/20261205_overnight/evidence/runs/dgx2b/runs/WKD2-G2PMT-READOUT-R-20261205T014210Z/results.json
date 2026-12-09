@@ -1,0 +1,6 @@
+{
+ "status": "COMPLETE",
+ "readout": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/eval/READOUT.json",
+ "verdict": null,
+ "g2pmt": "DONE PASS PASS INCONCLUSIVE INCONCLUSIVE PASS"
+}

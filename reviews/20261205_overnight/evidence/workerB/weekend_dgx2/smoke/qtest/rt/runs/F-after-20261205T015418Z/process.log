@@ -1,0 +1,19 @@
+{
+  "id": "F-after",
+  "worker": "qtest",
+  "run_id": "F-after-20261205T015418Z",
+  "started_at": "2026-12-05T00:54:18.001425+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "x",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/qtest/fake_ok.sh /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/qtest/rt/runs/F-after-20261205T015418Z ok",
+  "env_keys": [],
+  "timeout_s": 120,
+  "gpu_before": [
+    "0, [N/A], [N/A], 67"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/qtest/fake_ok.sh /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/qtest/rt/runs/F-after-20261205T015418Z ok
+
+JOB_DONE
+booked

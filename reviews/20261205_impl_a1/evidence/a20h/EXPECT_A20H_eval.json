@@ -1,0 +1,31 @@
+{
+ "version": 1,
+ "stages": [
+  {
+   "name": "gen",
+   "results": "gen/results.json",
+   "status": "COMPLETE",
+   "records": 2376,
+   "fields": {
+    "n_expected": 2376,
+    "n_records": 2376
+   },
+   "key_fields": [
+    "model",
+    "filename",
+    "seed"
+   ],
+   "key_count": 2376
+  },
+  {
+   "name": "wavs",
+   "glob": "gen/wav/*.wav",
+   "count": 2376
+  }
+ ],
+ "parent": {
+  "status": [
+   "COMPLETE"
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ER-F-rta-fullgate",
+  "worker": "dgx2b",
+  "run_id": "ER-F-rta-fullgate-20261204T174040Z",
+  "started_at": "2026-12-04T16:40:40.359811+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fullgate /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rta-fullgate-20261204T174040Z ER-F-rta-eval ta replay1500f",
+  "env_keys": [],
+  "timeout_s": 12600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 72"
+  ]
+}
+
+$ WAIT_S=9000 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fullgate /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rta-fullgate-20261204T174040Z ER-F-rta-eval ta replay1500f
+
+== replay1500f: INCONCLUSIVE flags=[] blocking=['2_completeness']
+GATE INCONCLUSIVE flags=[]

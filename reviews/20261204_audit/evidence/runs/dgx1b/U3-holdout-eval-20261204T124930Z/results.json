@@ -1,0 +1,21 @@
+{
+ "status": "COMPLETE",
+ "verdict": "PARTIAL",
+ "secondary": "no-emphatic arm stays below half ceiling: access is specific to the column trained by other emphatics",
+ "encoders": [
+  "ho=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/U3-ho-realign800-20261204T120112Z",
+  "sh=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/U3-sh-realign800-20261204T121757Z",
+  "ne=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/U3-ne-realign800-20261204T123336Z"
+ ],
+ "skipped": [],
+ "job_start": 1796384970,
+ "gen_start": 1796384994,
+ "gen_end": 1796385623,
+ "score_end": 1796385971,
+ "gpu_wall_s": 653,
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/night/U3_holdout.txt",
+  "/home/gabriele/fable-upb-staging/regression/night/U3_holdout.json",
+  "/home/gabriele/fable-upb-staging/regression/night/U3_probes.json"
+ ]
+}

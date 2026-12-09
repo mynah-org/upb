@@ -1,0 +1,97 @@
+[
+ {
+  "id": "K1-kab1b-lora",
+  "command": "UPB_TRIM_SILENCE=0.10,0.15 NL=/home/gabriele/fable-upb-staging/run/kab1b bash /home/gabriele/fable-upb-staging/jobs/r1_nl_train.sh {run_dir} lora 4000",
+  "depends": [
+   "B9-ta3-eval"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE"
+  ],
+  "timeout_s": 14400,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "Kabyle acquisition on immutable Mixed23: LoRA r16 all layers + text table, spec ðˤ|ð (plan kab1b), Common Voice 17 Kabyle (CC0), 6194 fed rows / 6.59 h / 144 training speakers, 23-language replay rebuilt with the corrected prompt/target split (1407 rows, from run/ta3), checkpoints every 500 steps. Runs only if B9-ta3-eval shows the corrected replay no longer damages the other languages.",
+  "package": "fable-upb-staging/jobs"
+ },
+ {
+  "id": "K1-kab1b-eval-1",
+  "command": "NL=/home/gabriele/fable-upb-staging/run/kab1b ITEMS=120 DELTAS='lora500=K1-kab1b-lora:000500 lora1500=K1-kab1b-lora:001500 lora4000=K1-kab1b-lora:004000' bash /home/gabriele/fable-upb-staging/jobs/ta2_eval.sh {run_dir}",
+  "depends": [
+   "K1-kab1b-lora"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE"
+  ],
+  "timeout_s": 10800,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "Staged readout of the adapter arm on held-out speakers and sentences (probe scoring with regression/kab_acq/kab_probe_score.py follows on CPU).",
+  "package": "fable-upb-staging/jobs"
+ },
+ {
+  "id": "K1-kab1b-replay_only",
+  "command": "UPB_TRIM_SILENCE=0.10,0.15 NL=/home/gabriele/fable-upb-staging/run/kab1b bash /home/gabriele/fable-upb-staging/jobs/r1_nl_train.sh {run_dir} replay_only 4000",
+  "depends": [
+   "K1-kab1b-eval-1"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE"
+  ],
+  "timeout_s": 14400,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "Control: the same training without Kabyle rows.",
+  "package": "fable-upb-staging/jobs"
+ },
+ {
+  "id": "K1-kab1b-table_only",
+  "command": "UPB_TRIM_SILENCE=0.10,0.15 NL=/home/gabriele/fable-upb-staging/run/kab1b bash /home/gabriele/fable-upb-staging/jobs/r1_nl_train.sh {run_dir} table_only 4000",
+  "depends": [
+   "K1-kab1b-replay_only"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE"
+  ],
+  "timeout_s": 14400,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "Control: text table only, backbone frozen (access test).",
+  "package": "fable-upb-staging/jobs"
+ },
+ {
+  "id": "K1-kab1b-eval-2",
+  "command": "NL=/home/gabriele/fable-upb-staging/run/kab1b ITEMS=120 DELTAS='lora4000=K1-kab1b-lora:004000 replay4000=K1-kab1b-replay_only:004000 table4000=K1-kab1b-table_only:004000' bash /home/gabriele/fable-upb-staging/jobs/ta2_eval.sh {run_dir}",
+  "depends": [
+   "K1-kab1b-table_only"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE"
+  ],
+  "timeout_s": 10800,
+  "result_file": "{run_dir}/results.json",
+  "hypothesis": "Readout of the three arms (held-out speakers and sentences).",
+  "package": "fable-upb-staging/jobs"
+ }
+]

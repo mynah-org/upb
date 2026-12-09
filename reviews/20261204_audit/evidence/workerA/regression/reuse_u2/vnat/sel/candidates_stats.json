@@ -1,0 +1,10 @@
+{
+ "kab_speakers_disjoint": 258,
+ "kab_fed_speakers": 144,
+ "kab_realign_speakers": 2657,
+ "ar_speakers": 200,
+ "kab_speakers_all_classes": 99,
+ "kab_candidate_files": 433,
+ "ar_speakers_all_classes": 180,
+ "ar_candidate_files": 913
+}

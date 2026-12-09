@@ -1,0 +1,42 @@
+--- a/labs/phoneme_tts/README.md
++++ b/labs/phoneme_tts/README.md
+@@ -29,9 +29,11 @@
+ `pron_eval.py` (phone error rate with a phone recogniser) and `stress_eval.py` (stressed vowel by energy) were tried
+ as automatic measures and do not separate the models yet (the real recordings score no better).
+ 
+-**African G2P.** espeak-ng reads only Swahili and Amharic of these languages; for the others our own spelling -> IPA
+-tables (`g2p/`, MIT, `rule_g2p.py`) give the IPA the model was trained on word for word (agreement .998-.9999), so
+-the model needs no other G2P. Yoruba tones are tone letters.
++**African G2P.** Our own spelling -> IPA tables (`g2p/`, MIT, `rule_g2p.py`) label every African language of the
++next model, Swahili and Amharic included. The released models were trained on earlier labels (espeak-ng for sw / am,
++africa-g2p for zu / yo / ha / lg / rw, which the first versions of our tables reproduced word for word); the tables
++were corrected after an independent review (2026-12, see `g2p/README.md`), so a released model must be served with the
++tables and word tables of its own revision, not with the current `g2p/`. Yoruba tones are tone letters.
+ 
+ Lessons from the runs:
+ 
+@@ -56,8 +58,8 @@
+ 
+ - **G2P = part of the model.** The IPA a model was trained on comes from espeak-ng 1.51 through phonemizer 3.6.0
+   (affricates with tie bars, `ipa_words.py`; stress marks kept for the 14-language model, `--keep-stress`, dropped for
+-  the African one), and for zu, yo, ha, lg, rw from africa-g2p 0.3.5 at training time, which our tables in `g2p/`
+-  reproduce at serving time (the `africa` extra is only needed to retrain on the old IPA). Serving must give the same IPA: another espeak-ng version can change it. If the old `espeak` is installed too,
++  the African one), and for zu, yo, ha, lg, rw from africa-g2p 0.3.5 at training time for the released models (the
++  `africa` extra is only needed to rebuild that old IPA). The next model's labels come from our reviewed tables. Serving must give the same IPA: another espeak-ng version can change it. If the old `espeak` is installed too,
+   set `PHONEMIZER_ESPEAK_LIBRARY` or phonemizer may load the wrong library.
+ - **Trainer**: Kyutai's Pocket TTS training code as vendored in `AfriSpeech/africa-tts` (MIT), commit `b4508ae`; its
+   IPA SentencePiece tokenizer `recipes/africa/tokenizer/ipa_sp4000.json`. Base model: `kyutai/pocket-tts`
+@@ -74,10 +76,9 @@
+ 
+ - `profiles/eu.json`: Italian, Spanish, French, German (MLS), then English (FLEURS), Dutch, Portuguese, Polish (MLS);
+   espeak-ng phonemes.
+-- `profiles/africa.json`: Swahili (and Amharic) from FLEURS with espeak-ng; stage `a1` resumes from the European
+-  model, `a1base` starts from the English base, to see whether a European phoneme model transfers. Other African
+-  languages need `--g2p africa-g2p` (Apache-2.0 code; its rule tables are for "research and language-technology
+-  use": check each language file's source before a release).
++- `profiles/africa.json`: the African stages as they were run (Swahili and Amharic with espeak-ng, the others with
++  africa-g2p); stage `a1` resumes from the European model, `a1base` starts from the English base. New runs use
++  `--g2p rules` (our MIT tables) for every African language.
+ 
+ ```bash
+ git clone https://github.com/AfriSpeech/africa-tts ../africa-tts          # the trainer (MIT)

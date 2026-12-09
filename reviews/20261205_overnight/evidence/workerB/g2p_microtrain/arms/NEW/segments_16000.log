@@ -1,0 +1,19 @@
+E4 (EOS_PAD1) on
+DATA_GATE_VERIFY PASS | exposure share {'am': 0.0299, 'cs': 0.0221, 'de': 0.0172, 'en': 0.0112, 'es': 0.0145, 'et': 0.0307, 'fr': 0.012, 'ha': 0.0471, 'hi': 0.0138, 'it': 0.0316, 'ko': 0.0136, 'lg': 0.0835, 'nl': 0.0139, 'pl': 0.0107, 'pt': 0.0062, 'ru': 0.0394, 'rw': 0.0955, 'sn': 0.1478, 'sw': 0.1055, 'tr': 0.0417, 'xh': 0.1516, 'yo': 0.0336, 'zu': 0.0267}
+SEGMENT to 16000 lr 5e-05 constant warmup 100
+RESUME_CHECK PASS parent: no EOS-head refit recorded
+RESUME_CHECK pre segment to 16000: resume checkpoint_00015500.pt step 15500 sha256 70925e2072387461951f07cfce2c3406f57300777926203ad4dd7dfa0ba54d57 | optimizer sidecar | EMA True (ema_decay 0.999) | lr 5e-05 constant | seed 42
+RESUME_CHECK pre PASS
+== TRAIN to 16000 2026-12-04T23:41:28+01:00 (wall cap 1318s)
+TRAIN rc=0 minutes=12
+CONSUMED batches 500 samples 16000 untagged 0 | share {'am': 0.027, 'cs': 0.0231, 'de': 0.0161, 'en': 0.0121, 'es': 0.0144, 'et': 0.029, 'fr': 0.0141, 'ha': 0.0514, 'hi': 0.0135, 'it': 0.0297, 'ko': 0.0169, 'lg': 0.0794, 'nl': 0.0126, 'pl': 0.0126, 'pt': 0.0054, 'ru': 0.0394, 'rw': 0.0926, 'sn': 0.1561, 'sw': 0.1046, 'tr': 0.0421, 'xh': 0.1494, 'yo': 0.031, 'zu': 0.0276}
+CONSUMED PASS
+EOS_PAD1 files 1 batches 500 padded 500 rows gaining 523
+EOS_PAD1 PASS
+[04-12 23:41:00 INFO train] peak GPU memory 30.1 GiB
+[04-12 23:41:32 INFO training.checkpointing] resumed from /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/NEW/run/checkpoint_00015500.pt (step 15500)
+[04-12 23:53:27 INFO train] peak GPU memory 30.0 GiB
+RESUME_CHECK post segment 15500->16000: resumed [('/home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/NEW/run/checkpoint_00015500.pt', 15500)] | optimizer fresh False | seed [42] | lr [5e-05] | first step [(15501, 5e-05)]
+RESUME_CHECK post PASS
+MILESTONE 16000 archived
+SEGMENTS_DONE 16000

@@ -1,0 +1,23 @@
+{
+  "id": "A20-eval",
+  "worker": "dgx1",
+  "run_id": "A20-eval-20261205T004634Z",
+  "started_at": "2026-12-04T23:46:34.859541+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a20/a20_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-eval-20261205T004634Z",
+  "env_keys": [],
+  "timeout_s": 7200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-05T00:13:51.331219+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-eval-20261205T004634Z/results.json",
+  "result_sha256": "50d73d34c937177d92dcca8dad71cd208b53e4b8fb8d9d4190d48c652562bb48",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

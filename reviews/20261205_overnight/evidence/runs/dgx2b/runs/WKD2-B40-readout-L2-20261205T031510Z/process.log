@@ -1,0 +1,18 @@
+{
+  "id": "WKD2-B40-readout-L2",
+  "worker": "dgx2b",
+  "run_id": "WKD2-B40-readout-L2-20261205T031510Z",
+  "started_at": "2026-12-05T02:15:10.202843+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B40-readout-L2-20261205T031510Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B40-cand 14400 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_b40_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B40-readout-L2-20261205T031510Z",
+  "env_keys": [],
+  "timeout_s": 20000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 71"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B40-readout-L2-20261205T031510Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B40-cand 14400 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_b40_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B40-readout-L2-20261205T031510Z
+
+2026-12-05T02:32:10Z prerequisite WKD2-B40-cand = INCONCLUSIVE after 1020 s

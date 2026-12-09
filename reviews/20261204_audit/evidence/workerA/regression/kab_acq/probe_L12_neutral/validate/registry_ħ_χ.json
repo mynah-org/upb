@@ -1,0 +1,294 @@
+{
+ "cells": [
+  {
+   "date": "",
+   "evaluator": {
+    "alignment": null,
+    "config_sha256": null,
+    "name": "contrast_cue:kab_hidden_state_L12_W0",
+    "role": null,
+    "upstream": null,
+    "version": "1",
+    "weights_sha256": null
+   },
+   "measure": "lda_score",
+   "not_run": {},
+   "scope": {
+    "condition": null,
+    "feature": "kab:ħ|χ",
+    "lang": "kab"
+   },
+   "source": "CV17 kab test split (held-out speakers and sentences)",
+   "status": "validated",
+   "tests": {
+    "config_fixed_before_heldout": {
+     "pass": true,
+     "reason": "",
+     "selected_on": "prespecified",
+     "what": "configuration"
+    },
+    "real_speech": {
+     "auc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "min_auc_low": 0.75,
+     "n_marked": 411,
+     "n_plain": 197,
+     "pass": true,
+     "words": 385
+    },
+    "unseen_corpus": {
+     "a_to_b": {
+      "auc": 1.0,
+      "bacc": 0.991,
+      "n_fit": 275,
+      "n_test": 333
+     },
+     "b_to_a": {
+      "auc": 1.0,
+      "bacc": 0.992,
+      "n_fit": 333,
+      "n_test": 275
+     },
+     "corpora": [
+      "A",
+      "B"
+     ],
+     "min_bacc": 0.7,
+     "pass": true,
+     "worse": 0.991
+    },
+    "unseen_word": {
+     "a_to_b": {
+      "auc": 1.0,
+      "bacc": 0.998,
+      "n_fit": 306,
+      "n_test": 302
+     },
+     "b_to_a": {
+      "auc": 1.0,
+      "bacc": 0.989,
+      "n_fit": 302,
+      "n_test": 306
+     },
+     "min_bacc": 0.7,
+     "pass": true,
+     "worse": 0.989
+    },
+    "wrong_label": {
+     "max_null_mean": 0.55,
+     "mean": 0.523,
+     "observed": 1.0,
+     "p95": 0.566,
+     "p99": 0.582,
+     "pass": true,
+     "reading": "observed AUC above the permutation null's 99th percentile, and the null centred near .5 (no context confound)"
+    }
+   },
+   "threshold": 6.56096
+  },
+  {
+   "date": "",
+   "evaluator": {
+    "alignment": null,
+    "config_sha256": null,
+    "name": "contrast_cue:kab_hidden_state_L12_W0",
+    "role": null,
+    "upstream": null,
+    "version": "1",
+    "weights_sha256": null
+   },
+   "measure": "lda_score",
+   "reason": "91 marked / 9 plain tokens (< 20)",
+   "scope": {
+    "condition": "final",
+    "feature": "kab:ħ|χ",
+    "lang": "kab"
+   },
+   "source": "CV17 kab test split (held-out speakers and sentences)",
+   "status": "not_tested",
+   "tests": {}
+  },
+  {
+   "date": "",
+   "evaluator": {
+    "alignment": null,
+    "config_sha256": null,
+    "name": "contrast_cue:kab_hidden_state_L12_W0",
+    "role": null,
+    "upstream": null,
+    "version": "1",
+    "weights_sha256": null
+   },
+   "measure": "lda_score",
+   "not_run": {},
+   "scope": {
+    "condition": "initial",
+    "feature": "kab:ħ|χ",
+    "lang": "kab"
+   },
+   "source": "CV17 kab test split (held-out speakers and sentences)",
+   "status": "validated",
+   "tests": {
+    "config_fixed_before_heldout": {
+     "pass": true,
+     "reason": "",
+     "selected_on": "prespecified",
+     "what": "configuration"
+    },
+    "real_speech": {
+     "auc": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "min_auc_low": 0.75,
+     "n_marked": 71,
+     "n_plain": 34,
+     "pass": true,
+     "words": 59
+    },
+    "unseen_corpus": {
+     "a_to_b": {
+      "auc": 1.0,
+      "bacc": 0.962,
+      "n_fit": 51,
+      "n_test": 54
+     },
+     "b_to_a": {
+      "auc": 1.0,
+      "bacc": 1.0,
+      "n_fit": 54,
+      "n_test": 51
+     },
+     "corpora": [
+      "A",
+      "B"
+     ],
+     "min_bacc": 0.7,
+     "pass": true,
+     "worse": 0.962
+    },
+    "unseen_word": {
+     "a_to_b": {
+      "auc": 1.0,
+      "bacc": 0.985,
+      "n_fit": 52,
+      "n_test": 53
+     },
+     "b_to_a": {
+      "auc": 1.0,
+      "bacc": 1.0,
+      "n_fit": 53,
+      "n_test": 52
+     },
+     "min_bacc": 0.7,
+     "pass": true,
+     "worse": 0.985
+    },
+    "wrong_label": {
+     "max_null_mean": 0.55,
+     "mean": 0.509,
+     "observed": 1.0,
+     "p95": 0.597,
+     "p99": 0.633,
+     "pass": true,
+     "reading": "observed AUC above the permutation null's 99th percentile, and the null centred near .5 (no context confound)"
+    }
+   },
+   "threshold": 11.22772
+  },
+  {
+   "date": "",
+   "evaluator": {
+    "alignment": null,
+    "config_sha256": null,
+    "name": "contrast_cue:kab_hidden_state_L12_W0",
+    "role": null,
+    "upstream": null,
+    "version": "1",
+    "weights_sha256": null
+   },
+   "measure": "lda_score",
+   "not_run": {},
+   "scope": {
+    "condition": "medial",
+    "feature": "kab:ħ|χ",
+    "lang": "kab"
+   },
+   "source": "CV17 kab test split (held-out speakers and sentences)",
+   "status": "validated",
+   "tests": {
+    "config_fixed_before_heldout": {
+     "pass": true,
+     "reason": "",
+     "selected_on": "prespecified",
+     "what": "configuration"
+    },
+    "real_speech": {
+     "auc": 1.0,
+     "ci95": [
+      0.999,
+      1.0
+     ],
+     "min_auc_low": 0.75,
+     "n_marked": 249,
+     "n_plain": 154,
+     "pass": true,
+     "words": 260
+    },
+    "unseen_corpus": {
+     "a_to_b": {
+      "auc": 1.0,
+      "bacc": 0.989,
+      "n_fit": 175,
+      "n_test": 228
+     },
+     "b_to_a": {
+      "auc": 1.0,
+      "bacc": 0.988,
+      "n_fit": 228,
+      "n_test": 175
+     },
+     "corpora": [
+      "A",
+      "B"
+     ],
+     "min_bacc": 0.7,
+     "pass": true,
+     "worse": 0.988
+    },
+    "unseen_word": {
+     "a_to_b": {
+      "auc": 1.0,
+      "bacc": 0.997,
+      "n_fit": 205,
+      "n_test": 198
+     },
+     "b_to_a": {
+      "auc": 1.0,
+      "bacc": 0.985,
+      "n_fit": 198,
+      "n_test": 205
+     },
+     "min_bacc": 0.7,
+     "pass": true,
+     "worse": 0.985
+    },
+    "wrong_label": {
+     "max_null_mean": 0.55,
+     "mean": 0.499,
+     "observed": 1.0,
+     "p95": 0.552,
+     "p99": 0.57,
+     "pass": true,
+     "reading": "observed AUC above the permutation null's 99th percentile, and the null centred near .5 (no context confound)"
+    }
+   },
+   "threshold": 5.63186
+  }
+ ],
+ "schema": "stit.calibration/0"
+}

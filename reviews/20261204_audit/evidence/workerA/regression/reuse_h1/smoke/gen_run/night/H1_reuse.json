@@ -1,0 +1,1279 @@
+{
+ "schema": "h1-reuse/1",
+ "limits": "EVALUATOR LIMIT: the Kabyle probes are validated on Kabyle speech only; every cross-language / nonce reading is EXPLORATORY. Host content = wav2vec2 espeak recogniser, calibrated for cs de en es fr it only (nl pl pt ru exploratory). No listening. One seed (11).",
+ "prereg": "regression/reuse_h1/PREREG_H1_20261204.md",
+ "contrasts": {
+  "cal|q|k": {
+   "pool": "cal",
+   "contrast": "q|k",
+   "n_pairs_built": 60,
+   "n_pairs_usable_language": 60,
+   "excluded": {},
+   "languages_usable": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it"
+   ],
+   "kabyle_ceiling": {
+    "hit": 0.782,
+    "fa": 0.067,
+    "d": 0.715,
+    "n_marked": 55,
+    "n_plain": 30
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 60
+     }
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 60
+     }
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 60
+     }
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 60
+     }
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 60
+     }
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_kab_context_trigram_seen": {
+    "True": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "False": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "LOW_POWER: 0 scored pairs < 15",
+   "exploratory": true
+  },
+  "cal|zˤ|z": {
+   "pool": "cal",
+   "contrast": "zˤ|z",
+   "n_pairs_built": 52,
+   "n_pairs_usable_language": 38,
+   "excluded": {
+    "host_cell_not_usable": 14
+   },
+   "languages_usable": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "kabyle_ceiling": {
+    "hit": 0.944,
+    "fa": 0.075,
+    "d": 0.869,
+    "n_marked": 18,
+    "n_plain": 40
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 38
+     }
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 38
+     }
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 38
+     }
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 38
+     }
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 38
+     }
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_kab_context_trigram_seen": {
+    "True": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "False": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "LOW_POWER: 0 scored pairs < 15",
+   "exploratory": true
+  },
+  "cal|ðˤ|ð": {
+   "pool": "cal",
+   "contrast": "ðˤ|ð",
+   "n_pairs_built": 41,
+   "n_pairs_usable_language": 0,
+   "excluded": {
+    "host_cell_not_usable": 41
+   },
+   "languages_usable": [],
+   "kabyle_ceiling": {
+    "hit": 0.963,
+    "fa": 0.102,
+    "d": 0.861,
+    "n_marked": 80,
+    "n_plain": 59
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_kab_context_trigram_seen": {
+    "True": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "False": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)",
+   "exploratory": true
+  },
+  "cal|ħ|h": {
+   "pool": "cal",
+   "contrast": "ħ|h",
+   "n_pairs_built": 15,
+   "n_pairs_usable_language": 0,
+   "excluded": {
+    "contrast_not_usable_cross_language": 15
+   },
+   "languages_usable": [],
+   "kabyle_ceiling": {
+    "hit": 0.986,
+    "fa": 0.588,
+    "d": 0.398,
+    "n_marked": 70,
+    "n_plain": 17
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_kab_context_trigram_seen": {
+    "True": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "False": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)",
+   "exploratory": true
+  },
+  "cal|ʕ|ʁ": {
+   "pool": "cal",
+   "contrast": "ʕ|ʁ",
+   "n_pairs_built": 32,
+   "n_pairs_usable_language": 32,
+   "excluded": {},
+   "languages_usable": [
+    "fr"
+   ],
+   "kabyle_ceiling": {
+    "hit": 0.919,
+    "fa": 0.0,
+    "d": 0.919,
+    "n_marked": 62,
+    "n_plain": 57
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 32
+     }
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 32
+     }
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 32
+     }
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 32
+     }
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 32
+     }
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_kab_context_trigram_seen": {
+    "True": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "False": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "LOW_POWER: 0 scored pairs < 15",
+   "exploratory": true
+  },
+  "exp|q|k": {
+   "pool": "exp",
+   "contrast": "q|k",
+   "n_pairs_built": 24,
+   "n_pairs_usable_language": 24,
+   "excluded": {},
+   "languages_usable": [
+    "nl",
+    "pl",
+    "pt",
+    "ru"
+   ],
+   "kabyle_ceiling": {
+    "hit": 0.782,
+    "fa": 0.067,
+    "d": 0.715,
+    "n_marked": 55,
+    "n_plain": 30
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 24
+     }
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 24
+     }
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 24
+     }
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 24
+     }
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 24
+     }
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_kab_context_trigram_seen": {
+    "True": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "False": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "LOW_POWER: 0 scored pairs < 15",
+   "exploratory": true
+  },
+  "exp|zˤ|z": {
+   "pool": "exp",
+   "contrast": "zˤ|z",
+   "n_pairs_built": 24,
+   "n_pairs_usable_language": 6,
+   "excluded": {
+    "host_cell_not_usable": 18
+   },
+   "languages_usable": [
+    "nl"
+   ],
+   "kabyle_ceiling": {
+    "hit": 0.944,
+    "fa": 0.075,
+    "d": 0.869,
+    "n_marked": 18,
+    "n_plain": 40
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 6
+     }
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 6
+     }
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 6
+     }
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 6
+     }
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 6
+     }
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_kab_context_trigram_seen": {
+    "True": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "False": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "LOW_POWER: 0 scored pairs < 15",
+   "exploratory": true
+  },
+  "exp|ħ|h": {
+   "pool": "exp",
+   "contrast": "ħ|h",
+   "n_pairs_built": 4,
+   "n_pairs_usable_language": 0,
+   "excluded": {
+    "contrast_not_usable_cross_language": 4
+   },
+   "languages_usable": [],
+   "kabyle_ceiling": {
+    "hit": 0.986,
+    "fa": 0.588,
+    "d": 0.398,
+    "n_marked": 70,
+    "n_plain": 17
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_kab_context_trigram_seen": {
+    "True": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "False": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)",
+   "exploratory": true
+  },
+  "exp|ʕ|ʁ": {
+   "pool": "exp",
+   "contrast": "ʕ|ʁ",
+   "n_pairs_built": 2,
+   "n_pairs_usable_language": 0,
+   "excluded": {
+    "host_cell_not_usable": 2
+   },
+   "languages_usable": [],
+   "kabyle_ceiling": {
+    "hit": 0.919,
+    "fa": 0.0,
+    "d": 0.919,
+    "n_marked": 62,
+    "n_plain": 57
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_kab_context_trigram_seen": {
+    "True": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "False": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)",
+   "exploratory": true
+  },
+  "nonce|q|k": {
+   "pool": "nonce",
+   "contrast": "q|k",
+   "n_pairs_built": 12,
+   "n_pairs_usable_language": 12,
+   "excluded": {},
+   "languages_usable": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "kabyle_ceiling": {
+    "hit": 0.782,
+    "fa": 0.067,
+    "d": 0.715,
+    "n_marked": 55,
+    "n_plain": 30
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 12
+     }
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 12
+     }
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 12
+     }
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 12
+     }
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 12
+     }
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_by_position": {
+    "medial": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "initial": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "final": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "candidate_by_host_flag": {
+    "host_cell_usable": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "no_host_cell": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "LOW_POWER: 0 scored pairs < 15",
+   "exploratory": true
+  },
+  "nonce|zˤ|z": {
+   "pool": "nonce",
+   "contrast": "zˤ|z",
+   "n_pairs_built": 12,
+   "n_pairs_usable_language": 12,
+   "excluded": {},
+   "languages_usable": [
+    "de",
+    "fr",
+    "it"
+   ],
+   "kabyle_ceiling": {
+    "hit": 0.944,
+    "fa": 0.075,
+    "d": 0.869,
+    "n_marked": 18,
+    "n_plain": 40
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 12
+     }
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 12
+     }
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 12
+     }
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 12
+     }
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 12
+     }
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_by_position": {
+    "medial": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "initial": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "final": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "candidate_by_host_flag": {
+    "host_cell_usable": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "no_host_cell": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "LOW_POWER: 0 scored pairs < 15",
+   "exploratory": true
+  },
+  "nonce|ðˤ|ð": {
+   "pool": "nonce",
+   "contrast": "ðˤ|ð",
+   "n_pairs_built": 12,
+   "n_pairs_usable_language": 0,
+   "excluded": {
+    "no_usable_calibrated_host_cell": 12
+   },
+   "languages_usable": [],
+   "kabyle_ceiling": {
+    "hit": 0.963,
+    "fa": 0.102,
+    "d": 0.861,
+    "n_marked": 80,
+    "n_plain": 59
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_by_position": {
+    "medial": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "initial": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "final": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "candidate_by_host_flag": {
+    "host_cell_usable": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "no_host_cell": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)",
+   "exploratory": true
+  },
+  "nonce|ħ|h": {
+   "pool": "nonce",
+   "contrast": "ħ|h",
+   "n_pairs_built": 8,
+   "n_pairs_usable_language": 0,
+   "excluded": {
+    "contrast_not_usable_cross_language": 8
+   },
+   "languages_usable": [],
+   "kabyle_ceiling": {
+    "hit": 0.986,
+    "fa": 0.588,
+    "d": 0.398,
+    "n_marked": 70,
+    "n_plain": 17
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {}
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_by_position": {
+    "medial": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "initial": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "final": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "candidate_by_host_flag": {
+    "host_cell_usable": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "no_host_cell": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)",
+   "exploratory": true
+  },
+  "nonce|ʕ|ʁ": {
+   "pool": "nonce",
+   "contrast": "ʕ|ʁ",
+   "n_pairs_built": 8,
+   "n_pairs_usable_language": 8,
+   "excluded": {},
+   "languages_usable": [
+    "de",
+    "fr"
+   ],
+   "kabyle_ceiling": {
+    "hit": 0.919,
+    "fa": 0.0,
+    "d": 0.919,
+    "n_marked": 62,
+    "n_plain": 57
+   },
+   "systems": {
+    "kab+realign": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 8
+     }
+    },
+    "kab+table": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 8
+     }
+    },
+    "kab+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 8
+     }
+    },
+    "kab+realign_replay": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 8
+     }
+    },
+    "base+upb": {
+     "n_pairs": 0,
+     "n_units": 0,
+     "missing": {
+      "not_generated": 8
+     }
+    }
+   },
+   "candidate_by_language": {},
+   "candidate_by_position": {
+    "medial": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "initial": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "final": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "candidate_by_host_flag": {
+    "host_cell_usable": {
+     "n_pairs": 0,
+     "n_units": 0
+    },
+    "no_host_cell": {
+     "n_pairs": 0,
+     "n_units": 0
+    }
+   },
+   "verdict": "INCONCLUSIVE",
+   "why": "LOW_POWER: 0 scored pairs < 15",
+   "exploratory": true
+  }
+ },
+ "content": {},
+ "x2x2": {
+  "n_pairs": 0,
+  "n_units": 0,
+  "contrasts": [
+   "q|k",
+   "zˤ|z"
+  ],
+  "reading": "INCONCLUSIVE: 0 complete pairs < 15"
+ },
+ "usability": {
+  "cs|q|k|medial": {
+   "n_tokens": 39,
+   "n_items": 24,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "cs|zˤ|z|medial": {
+   "n_tokens": 14,
+   "n_items": 11,
+   "fa": 0.286,
+   "ci95": [
+    0.067,
+    0.545
+   ],
+   "usable": false
+  },
+  "cs|ħ|h|medial": {
+   "n_tokens": 16,
+   "n_items": 13,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": false
+  },
+  "de|q|k|medial": {
+   "n_tokens": 52,
+   "n_items": 30,
+   "fa": 0.038,
+   "ci95": [
+    0.0,
+    0.098
+   ],
+   "usable": true
+  },
+  "de|zˤ|z|medial": {
+   "n_tokens": 41,
+   "n_items": 28,
+   "fa": 0.049,
+   "ci95": [
+    0.0,
+    0.116
+   ],
+   "usable": true
+  },
+  "de|ħ|h|medial": {
+   "n_tokens": 10,
+   "n_items": 9,
+   "fa": 0.3,
+   "ci95": [
+    0.0,
+    0.667
+   ],
+   "usable": false
+  },
+  "en|q|k|medial": {
+   "n_tokens": 39,
+   "n_items": 29,
+   "fa": 0.026,
+   "ci95": [
+    0.0,
+    0.086
+   ],
+   "usable": true
+  },
+  "en|zˤ|z|medial": {
+   "n_tokens": 11,
+   "n_items": 9,
+   "fa": 0.091,
+   "ci95": [
+    0.0,
+    0.25
+   ],
+   "usable": false
+  },
+  "en|ðˤ|ð|medial": {
+   "n_tokens": 13,
+   "n_items": 12,
+   "fa": 0.154,
+   "ci95": [
+    0.0,
+    0.333
+   ],
+   "usable": false
+  },
+  "en|ħ|h|medial": {
+   "n_tokens": 1,
+   "n_items": 1,
+   "fa": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "usable": false
+  },
+  "es|q|k|medial": {
+   "n_tokens": 46,
+   "n_items": 31,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "es|ðˤ|ð|medial": {
+   "n_tokens": 85,
+   "n_items": 37,
+   "fa": 0.259,
+   "ci95": [
+    0.159,
+    0.366
+   ],
+   "usable": false
+  },
+  "fr|q|k|medial": {
+   "n_tokens": 40,
+   "n_items": 26,
+   "fa": 0.025,
+   "ci95": [
+    0.0,
+    0.077
+   ],
+   "usable": true
+  },
+  "fr|zˤ|z|medial": {
+   "n_tokens": 21,
+   "n_items": 18,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "fr|ʕ|ʁ|medial": {
+   "n_tokens": 174,
+   "n_items": 48,
+   "fa": 0.011,
+   "ci95": [
+    0.0,
+    0.031
+   ],
+   "usable": true
+  },
+  "it|q|k|medial": {
+   "n_tokens": 55,
+   "n_items": 38,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "it|zˤ|z|medial": {
+   "n_tokens": 47,
+   "n_items": 34,
+   "fa": 0.043,
+   "ci95": [
+    0.0,
+    0.111
+   ],
+   "usable": true
+  },
+  "nl|q|k|medial": {
+   "n_tokens": 61,
+   "n_items": 38,
+   "fa": 0.016,
+   "ci95": [
+    0.0,
+    0.054
+   ],
+   "usable": true
+  },
+  "nl|zˤ|z|medial": {
+   "n_tokens": 24,
+   "n_items": 17,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "nl|ħ|h|medial": {
+   "n_tokens": 8,
+   "n_items": 8,
+   "fa": 0.125,
+   "ci95": [
+    0.0,
+    0.375
+   ],
+   "usable": false
+  },
+  "pl|q|k|medial": {
+   "n_tokens": 65,
+   "n_items": 37,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "pl|zˤ|z|medial": {
+   "n_tokens": 25,
+   "n_items": 20,
+   "fa": 0.24,
+   "ci95": [
+    0.083,
+    0.417
+   ],
+   "usable": false
+  },
+  "pt|q|k|medial": {
+   "n_tokens": 56,
+   "n_items": 29,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "pt|zˤ|z|medial": {
+   "n_tokens": 36,
+   "n_items": 25,
+   "fa": 0.167,
+   "ci95": [
+    0.061,
+    0.3
+   ],
+   "usable": false
+  },
+  "pt|ʕ|ʁ|medial": {
+   "n_tokens": 13,
+   "n_items": 11,
+   "fa": 0.308,
+   "ci95": [
+    0.077,
+    0.562
+   ],
+   "usable": false
+  },
+  "ru|q|k|medial": {
+   "n_tokens": 24,
+   "n_items": 16,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "ru|zˤ|z|medial": {
+   "n_tokens": 15,
+   "n_items": 13,
+   "fa": 0.333,
+   "ci95": [
+    0.133,
+    0.571
+   ],
+   "usable": false
+  }
+ },
+ "gpu": {
+  "gpu_wall_s": 321,
+  "gen_s": 159,
+  "job_start": 1796369613,
+  "job_end": 1796369934,
+  "stopped": null,
+  "not_generated": [],
+  "n_records": 18
+ }
+}

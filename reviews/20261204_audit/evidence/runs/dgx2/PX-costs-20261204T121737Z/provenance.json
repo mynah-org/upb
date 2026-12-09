@@ -1,0 +1,23 @@
+{
+  "id": "PX-costs",
+  "worker": "dgx2",
+  "run_id": "PX-costs-20261204T121737Z",
+  "started_at": "2026-12-04T11:17:37.198166+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/power_x/px_jobs.sh costs /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-costs-20261204T121737Z",
+  "env_keys": [],
+  "timeout_s": 600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T11:17:39.226518+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-costs-20261204T121737Z/results.json",
+  "result_sha256": "38aecc4b14df18a7a5b46c04917aff3fd625e2167bc1a29042fbf67222360411",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

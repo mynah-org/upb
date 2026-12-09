@@ -1,0 +1,48 @@
+{
+ "status": "COMPLETE",
+ "arm": "b",
+ "steps": 1500,
+ "seed": 20261202,
+ "rows": {
+  "target": 2351,
+  "replay": 1320
+ },
+ "counters": {
+  "no_prompt_or_missing": 87,
+  "too_long": 0
+ },
+ "target_speakers": 40,
+ "plan_sha256": "2e911d10458dddf260de68d6e23c5ec0e4b88e2363337eedc2fc4786e00c7dcd",
+ "first": {
+  "kind": "train",
+  "step": 1,
+  "elapsed_s": 0.901090145111084,
+  "drift_replay_rows": 0.0,
+  "eos": 0.04329446330666542,
+  "flow": 0.49054303765296936,
+  "flow_replay_rows": 0.4202417731285095,
+  "flow_target_rows": 0.5726113319396973,
+  "grad": 0.05649460107088089,
+  "loss": 0.49487248063087463,
+  "target_rows_prompt_b": 0.0,
+  "target_rows_voice_dropped": 0.0
+ },
+ "last": {
+  "kind": "train",
+  "step": 1500,
+  "elapsed_s": 527.6483891010284,
+  "drift_replay_rows": 0.0045434278436005116,
+  "eos": 0.006262962177279405,
+  "flow": 0.3971808820962906,
+  "flow_replay_rows": 0.3580137312412262,
+  "flow_target_rows": 0.49101753056049346,
+  "grad": 0.10543551027774811,
+  "loss": 0.3978071790933609,
+  "target_rows_prompt_b": 0.0,
+  "target_rows_voice_dropped": 0.0
+ },
+ "trainable": null,
+ "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31-train-i-20261205T030617Z/train/delta_001500.safetensors",
+ "delta_sha256": "b5eef8723c3d49b465fe5fc74bfec6ae43eb03f10170c0c2c16c05e3f15c8371",
+ "job_wall_s": 680
+}

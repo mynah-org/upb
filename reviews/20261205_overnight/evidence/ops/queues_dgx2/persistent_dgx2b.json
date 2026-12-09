@@ -1,0 +1,876 @@
+[
+  {
+    "id": "ER-F-ta-eval",
+    "status": "PASS",
+    "command": "ER_FLOOR=base:6,lora4000f:6 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh eval {run_dir} /home/gabriele/fable-upb-staging/run/ta3_x 2000 /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-eval-20261204T105611Z 'lora4000f=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/train/delta_b11_004000.safetensors' 'base=base,lora4000f=lora4000'",
+    "depends": [],
+    "allow_dependency_status": [
+      "PASS"
+    ],
+    "timeout_s": 7200,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "COMPLETE",
+      "PARTIAL",
+      "PASS"
+    ],
+    "fail_statuses": [
+      "PREFLIGHT_FAILED"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "Arm F (no-stop prior, k=6 = SHORT_SAFE min_frames_before_eos) on B11 lora4000, PX extended Tamil items (570 x 11/12); base also floored; harness vs PX-ta-eval. ~42 GPU-min. Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T11:37:37.672506+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-F-ta-eval-20261204T123737Z",
+    "finished_at": "2026-12-04T13:02:46.533040+00:00",
+    "result_sha256": "d20d4f715dcb3fad3ff56d873eb90117f46630a8e3d5c6d7136d38a20a0adf69",
+    "returncode": 0
+  },
+  {
+    "id": "ER-F-ta-probes",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh probes {run_dir} ER-F-ta-eval ta lora4000f",
+    "depends": [
+      "ER-F-ta-eval"
+    ],
+    "allow_dependency_status": [
+      "PASS"
+    ],
+    "timeout_s": 1800,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "PASS"
+    ],
+    "fail_statuses": [
+      "FAIL"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "Frozen preserve gate + detached Tamil probes for lora4000f (CPU). Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T13:02:47.589797+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-F-ta-probes-20261204T140247Z",
+    "finished_at": "2026-12-04T13:02:49.631404+00:00",
+    "result_sha256": "8d6f08d7ab566b50a52a0e8175949861ead239c88c8aed0e34e606888b9b510f",
+    "returncode": 0
+  },
+  {
+    "id": "ER-R-dump",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh dump {run_dir}",
+    "depends": [],
+    "allow_dependency_status": [
+      "PASS"
+    ],
+    "timeout_s": 5400,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [
+      "PREFLIGHT_FAILED",
+      "INCOMPLETE"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "Arm R step 1: regime-matched trajectories (gate prompt path, cfg 2, head silenced) of the B11 lora4000 backbone: 8 train_replay rows per non-Tamil language + TAE's 100 Tamil rows. ~30 GPU-min. Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T13:02:50.684178+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-R-dump-20261204T140250Z",
+    "finished_at": "2026-12-04T13:48:43.223364+00:00",
+    "result_sha256": "aa36d0e6ede0b3c1563f3c1ab1be1ca40ac270cb3f3bca34f415d81bc17d7a3e",
+    "returncode": 0
+  },
+  {
+    "id": "ER-R-fit",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fit {run_dir}",
+    "depends": [
+      "ER-R-dump"
+    ],
+    "allow_dependency_status": [
+      "PASS"
+    ],
+    "timeout_s": 1800,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [
+      "SCREEN_FAILED",
+      "PREFLIGHT_FAILED"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "Arm R step 2 (CPU): eos_fit_copy.py unchanged (L2 1e-3) + offline replay of orig / TAE2 / R heads: mechanism reading (H2) and screen; COMPLETE only if the screen passes. Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T13:48:44.260763+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-R-fit-20261204T144844Z",
+    "finished_at": "2026-12-04T13:48:54.290691+00:00",
+    "result_sha256": "f7613ef69afe1b17b97e4b025654610a2bf1a35155bda8d980651ebb655ec05d",
+    "returncode": 0
+  },
+  {
+    "id": "ER-R-eval",
+    "status": "PASS",
+    "command": "H=$(ls -d /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-R-fit-2* | tail -1)/fit/head_refit.pt; ER_HEAD=lora4000r:$H,lora4000rf:$H ER_FLOOR=lora4000rf:6 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh eval {run_dir} /home/gabriele/fable-upb-staging/run/ta3_x 2000 /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-eval-20261204T105611Z 'lora4000r=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/train/delta_b11_004000.safetensors lora4000rf=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/train/delta_b11_004000.safetensors' 'base=base'",
+    "depends": [
+      "ER-R-fit"
+    ],
+    "allow_dependency_status": [
+      "PASS"
+    ],
+    "timeout_s": 9000,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "COMPLETE",
+      "PARTIAL",
+      "PASS"
+    ],
+    "fail_statuses": [
+      "PREFLIGHT_FAILED"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "Arm R free-running: base, lora4000r (R head in memory), lora4000rf (R head + F) on the PX extended Tamil items. ~55 GPU-min. Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T13:48:55.332931+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-R-eval-20261204T144855Z",
+    "finished_at": "2026-12-04T15:04:06.468044+00:00",
+    "result_sha256": "fc6f4e27acf6cc81f230abf0ad517be5d3af47c5ace94875cdc9cfc2a00a45fe",
+    "returncode": 0
+  },
+  {
+    "id": "ER-R-probes",
+    "status": "FAIL",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh probes {run_dir} ER-R-eval ta lora4000r lora4000rf",
+    "depends": [
+      "ER-R-eval"
+    ],
+    "allow_dependency_status": [
+      "PASS"
+    ],
+    "timeout_s": 1800,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "PASS"
+    ],
+    "fail_statuses": [
+      "FAIL"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "Frozen preserve gate + detached Tamil probes for lora4000r / lora4000rf (CPU). Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T15:04:07.514489+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-R-probes-20261204T160407Z",
+    "finished_at": "2026-12-04T15:04:09.548207+00:00",
+    "result_sha256": "d89ef8d14887dda6135a925097cb9db163660c5ea1267dff205accd923150d9d",
+    "returncode": 0
+  },
+  {
+    "id": "ER-F-rta-eval",
+    "status": "PASS",
+    "command": "ER_FLOOR=base:6,replay1500f:6 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh eval {run_dir} /home/gabriele/fable-upb-staging/run/ta3 120 /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B9-ta3-eval-20261203T221345Z 'replay1500f=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B9-ta3-replay_only-20261203T220001Z/train/delta_001500.safetensors' 'base=base,replay1500f=replay1500'",
+    "depends": [],
+    "allow_dependency_status": [
+      "PASS"
+    ],
+    "timeout_s": 5400,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "COMPLETE",
+      "PARTIAL",
+      "PASS"
+    ],
+    "fail_statuses": [
+      "PREFLIGHT_FAILED"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "Arm F on the Tamil REPLAY-ONLY arm (B9 replay1500) on the B9 evaluation items (ta3, 120 per role x 11/12): is its completeness failure a stop failure (H3)? ~22 GPU-min. Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T15:04:10.589896+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-F-rta-eval-20261204T160410Z",
+    "finished_at": "2026-12-04T15:44:11.112356+00:00",
+    "result_sha256": "2ba9d273613252395f0c12f25f4967c13103bffc88de5aac04e6288eef505b93",
+    "returncode": 0
+  },
+  {
+    "id": "ER-F-rta-probes",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh probes {run_dir} ER-F-rta-eval ta replay1500f",
+    "depends": [
+      "ER-F-rta-eval"
+    ],
+    "allow_dependency_status": [
+      "PASS"
+    ],
+    "timeout_s": 1800,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "PASS"
+    ],
+    "fail_statuses": [
+      "FAIL"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "Frozen preserve gate + detached Tamil probes for replay1500f (CPU). Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T15:44:12.154872+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-F-rta-probes-20261204T164412Z",
+    "finished_at": "2026-12-04T15:44:14.186052+00:00",
+    "result_sha256": "d2a48dc5ab12d2cdb9c0a38eccdfad90389aaa51d322270aae3cea89e752ae6e",
+    "returncode": 0
+  },
+  {
+    "id": "ER-F-rkab-eval",
+    "status": "PASS",
+    "command": "ER_FLOOR=base:6,replay4000f:6 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh eval {run_dir} /home/gabriele/fable-upb-staging/run/kab1b 120 /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-eval-2-20261204T022144Z 'replay4000f=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-replay_only-20261204T014634Z/train/delta_004000.safetensors' 'base=base,replay4000f=replay4000'",
+    "depends": [],
+    "allow_dependency_status": [
+      "PASS"
+    ],
+    "timeout_s": 6000,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "COMPLETE",
+      "PARTIAL",
+      "PASS"
+    ],
+    "fail_statuses": [
+      "PREFLIGHT_FAILED"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "Arm F on the Kabyle REPLAY-ONLY arm (K1 replay4000) on the K1-kab1b-eval-2 items (kab1b, 120 per role x 11/12) (H3). ~28 GPU-min. Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T15:44:15.229880+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-F-rkab-eval-20261204T164415Z",
+    "finished_at": "2026-12-04T16:40:12.097738+00:00",
+    "result_sha256": "c2c2ba00a8f2c79a80d6a633dc15074e2e4c48b82710042347e9f4b8b9bd93b5",
+    "returncode": 0
+  },
+  {
+    "id": "ER-F-rkab-probes",
+    "status": "FAIL",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh probes {run_dir} ER-F-rkab-eval kab replay4000f",
+    "depends": [
+      "ER-F-rkab-eval"
+    ],
+    "allow_dependency_status": [
+      "PASS"
+    ],
+    "timeout_s": 1800,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "PASS"
+    ],
+    "fail_statuses": [
+      "FAIL"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "Frozen preserve gate + detached Kabyle probes for replay4000f (CPU). Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T16:40:13.141508+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-F-rkab-probes-20261204T174013Z",
+    "finished_at": "2026-12-04T16:40:15.173700+00:00",
+    "result_sha256": "e40957441d3172722137cb24af7e299f245a078996796391dd4e2abee52a073b",
+    "returncode": 0
+  },
+  {
+    "id": "ER-F-ta-fullgate",
+    "status": "PASS",
+    "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fullgate {run_dir} ER-F-ta-eval ta lora4000f",
+    "depends": [
+      "ER-F-ta-probes"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE"
+    ],
+    "timeout_s": 12600,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "PASS"
+    ],
+    "fail_statuses": [
+      "FAIL"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "FULL adaptation gate (adapt_gate.py, frozen) on lora4000f. Not adopted by itself. Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T16:40:16.217665+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-F-ta-fullgate-20261204T174016Z",
+    "finished_at": "2026-12-04T16:40:24.247423+00:00",
+    "result_sha256": "027535af2dae60204098516c5b7543fa5256c9879b3967f04bf08eb5a493f7d4",
+    "returncode": 0
+  },
+  {
+    "id": "ER-R-fullgate",
+    "status": "FAIL",
+    "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fullgate {run_dir} ER-R-eval ta lora4000r lora4000rf",
+    "depends": [
+      "ER-R-probes"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE"
+    ],
+    "timeout_s": 12600,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "PASS"
+    ],
+    "fail_statuses": [
+      "FAIL"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "FULL adaptation gate on lora4000r (decides the job status) and lora4000rf (own block reported). Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T16:40:25.286865+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-R-fullgate-20261204T174025Z",
+    "finished_at": "2026-12-04T16:40:39.322372+00:00",
+    "result_sha256": "62ecd824074ac81827ea66f8f2aadb6478fb300b55839545ee85c6e3e0868c68",
+    "returncode": 0
+  },
+  {
+    "id": "ER-F-rta-fullgate",
+    "status": "INCONCLUSIVE",
+    "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fullgate {run_dir} ER-F-rta-eval ta replay1500f",
+    "depends": [
+      "ER-F-rta-probes"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE"
+    ],
+    "timeout_s": 12600,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "PASS"
+    ],
+    "fail_statuses": [
+      "FAIL"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "FULL adaptation gate on replay1500f (H3). Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T16:40:40.359253+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-F-rta-fullgate-20261204T174040Z",
+    "finished_at": "2026-12-04T16:40:46.392878+00:00",
+    "result_sha256": "b6537955ec846603895d90a7a764cd09f5e270d17320f7a130c5570279ade4c3",
+    "returncode": 0
+  },
+  {
+    "id": "ER-F-rkab-fullgate",
+    "status": "FAIL",
+    "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fullgate {run_dir} ER-F-rkab-eval kab replay4000f",
+    "depends": [
+      "ER-F-rkab-probes"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE"
+    ],
+    "timeout_s": 12600,
+    "result_file": "{run_dir}/results.json",
+    "pass_statuses": [
+      "PASS"
+    ],
+    "fail_statuses": [
+      "FAIL"
+    ],
+    "package": "fable-upb-staging/regression/eos_repair",
+    "hypothesis": "FULL adaptation gate on replay4000f (H3). Pre-registration regression/eos_repair/PREREG_20261204.md; frozen gate rule sha dd3d752c and thresholds unchanged. Limitations: recogniser and probes only, no listening, Tamil content EXPLORATORY, 2-speaker short stratum.",
+    "started_at": "2026-12-04T16:40:47.426755+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "ER-F-rkab-fullgate-20261204T174047Z",
+    "finished_at": "2026-12-04T17:11:53.605033+00:00",
+    "result_sha256": "fbece3388447bf58ce419336602735bdfe2544ba77be3635ec914e26bb27fdb1",
+    "returncode": 0
+  },
+  {
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/cumulative3",
+    "status": "PASS",
+    "id": "CMERGE-A2-localise",
+    "depends": [],
+    "timeout_s": 1800,
+    "command": "bash /home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_amend.sh localise {run_dir}",
+    "hypothesis": "C-MERGE Amendment 2 step 1 (PREREG_CMERGE_AMEND2.md; RESEARCH_ONLY_EOS_LIMITED): re-generate the single differing parity key (lora4000 / eval_twin / taf_07894_01855865634 / seed 11) twice with the exact CMERGE-gen u7_gen call; repeat-run nondeterminism and u7-vs-PX path difference. ~2 GPU-min.",
+    "started_at": "2026-12-04T19:56:16.658063+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "CMERGE-A2-localise-20261204T205616Z",
+    "finished_at": "2026-12-04T19:56:40.695759+00:00",
+    "result_sha256": "762113d42fa18593c9cc67569ecd2ef78ad1283a37964401fa5ba5f2876fa8f0",
+    "returncode": 0
+  },
+  {
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/cumulative3",
+    "status": "INCONCLUSIVE",
+    "id": "CMERGE-A2-readout",
+    "depends": [
+      "CMERGE-A2-localise"
+    ],
+    "timeout_s": 25200,
+    "command": "bash /home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_amend.sh readout {run_dir}",
+    "hypothesis": "C-MERGE Amendment 2 step 3 (CPU ~1 h): tolerance parity (equal length, max |diff| <= 2e-3) on the original 24 parity rows, then the FROZEN cmerge_jobs.sh readout unchanged on the original CMERGE-gen + PX comparators -> out_cmerge_A2/CMERGE.{txt,json}; historical out_cmerge/CMERGE.* INCONCLUSIVE kept.",
+    "started_at": "2026-12-04T19:56:41.734423+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "CMERGE-A2-readout-20261204T205641Z",
+    "finished_at": "2026-12-04T22:12:34.762941+00:00",
+    "result_sha256": "48e09c3787d9d2962f70a5ceb3ac23fb6fc450ac4f74a1227acf193dadfaac61",
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-G2PMT-READOUT",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/g2pmt_readout.sh {run_dir}",
+    "depends": [
+      "CMERGE-A2-readout"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 30000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/g2p_microtrain",
+    "hypothesis": "G2PMT-READOUT (CPU, lane 2; DGX2_QUEUE.tsv order 10): waits until the five main-lane G2PMT entries are terminal, then score_microtrain.py with BASE = archived E/N seed 5 + BASE6 seed 6; nine preregistered African cells, EU retention, matched-endpoint check.",
+    "started_at": "2026-12-04T22:12:35.838578+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-G2PMT-READOUT-20261204T231235Z",
+    "finished_at": "2026-12-05T00:37:39.851072+00:00",
+    "result_sha256": "8ad9baf4e7a8277a8387a37a0fa9663bb0aafbf0bb0c16ce2d7800b44b981f87",
+    "returncode": 0,
+    "superseded_by": "WKD2-G2PMT-READOUT-R (scored before G2PMT-E-BASE6-R finished; NEW-vs-OLD decision unaffected by BASE, kept as v1)"
+  },
+  {
+    "id": "WKD2-G2PMT-READOUT-R",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/g2pmt_readout.sh {run_dir}",
+    "depends": [
+      "WKD2-G2PMT-READOUT"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 30000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/g2p_microtrain",
+    "hypothesis": "G2PMT-READOUT rerun: the first WKD2-G2PMT-READOUT scored while G2PMT-E-BASE6-R was still generating (E-BASE6 HELD by the coordinator after the wrapper rc-suffix bug), so its BASE seed-6 cells were partial; outputs moved aside (eval/READOUT_v1_BASE6partial.json, eval/BASE_v1_partial). Waits for G2PMT-E-BASE6-R; E-OLD/E-NEW judged from their outputs (GEN_DONE, 1024 wavs), not from the wrapper status.",
+    "started_at": "2026-12-05T00:42:10.928589+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-G2PMT-READOUT-R-20261205T014210Z",
+    "finished_at": "2026-12-05T00:47:14.987333+00:00",
+    "result_sha256": "87a2ef6bbbe7cdb7f9e2ba4a1d0536d6f3aae1e78e18572aefa11f271ea8cc9d",
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-B25-readout-L2",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B25-gen 7200 -- bash -c 'bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_readout.sh {run_dir} $(ls -d /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2*/runs/WKD2-B25-gen-2* | sort | tail -1) /home/gabriele/fable-upb-staging/weekend/shared/dev.json sum11,c75_75,c1_75,conflict B25_dev'",
+    "depends": [
+      "WKD2-G2PMT-READOUT-R"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 16000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/weekend_dgx2",
+    "hypothesis": "Weekend DGX2 B25 readout moved to lane 2 (CPU; was WKD2-B25-readout on the main lane): waits for WKD2-B25-gen, then probes + frozen cmerge_readout per arm + triage + wk_decide -> out/B25_dev/DECISION. Keeps the GPU lane free (owner: no idle GPU).",
+    "started_at": "2026-12-05T00:57:06.137315+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-B25-readout-L2-20261205T015706Z",
+    "finished_at": "2026-12-05T01:13:54.296128+00:00",
+    "result_sha256": "c7280eb3556299a02f4966329bfde5bea728ff2ee281b905f6e8f4ef641e037f",
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-B30-readout-L2",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30-train 10800 -- env WK_SELECT=b30 WK_PAIR=targeted:uniform bash -c 'bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_readout.sh {run_dir} $(ls -d /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2*/runs/WKD2-B30-train-2* | sort | tail -1) /home/gabriele/fable-upb-staging/weekend/shared/dev.json uniform,targeted B30_dev'",
+    "depends": [
+      "WKD2-B25-readout-L2"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED",
+      "BLOCKED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 20000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/weekend_dgx2",
+    "hypothesis": "Weekend DGX2 B30 dev readout moved to lane 2 (CPU; was WKD2-B30-readout on main): waits for WKD2-B30-train, then frozen cmerge_readout per arm, triage, paired targeted-vs-uniform tails, wk_decide (WK_SELECT=b30).",
+    "started_at": "2026-12-05T01:13:55.339063+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-B30-readout-L2-20261205T021355Z",
+    "finished_at": "2026-12-05T02:02:33.962942+00:00",
+    "result_sha256": "3a948286b584c0486e17bbcda6663e9b7757dfbd1dae98372e7237d598e8ed0e",
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-B30M-readout-L2",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30M-train 10800 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b30m_readout.sh {run_dir}",
+    "depends": [
+      "WKD2-B30-readout-L2"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED",
+      "BLOCKED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 20000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/weekend_dgx2",
+    "hypothesis": "Weekend DGX2 B30M dev readout (CPU, lane 2): frozen readout vs specialists + paired b30m - merged start / - B30 targeted / - B30 uniform per cell, clip tails; decision with the B30 rule.",
+    "started_at": "2026-12-05T02:02:35.007535+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-B30M-readout-L2-20261205T030235Z",
+    "finished_at": "2026-12-05T02:15:09.158490+00:00",
+    "result_sha256": "f31e0e66ba7d8ce29dc605dd6f9dddbdb6f72fa7d3b866e3c11e2e17d587b2d9",
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-B40-readout-L2",
+    "status": "INCONCLUSIVE",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B40-cand 14400 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_b40_readout.sh {run_dir}",
+    "depends": [
+      "WKD2-B30M-readout-L2"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED",
+      "BLOCKED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 20000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/weekend_dgx2",
+    "hypothesis": "Weekend DGX2 B40 readout moved to lane 2 (CPU; was WKD2-B40-readout on main) so the main lane can take the replication slot.",
+    "started_at": "2026-12-05T02:15:10.202056+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-B40-readout-L2-20261205T031510Z",
+    "finished_at": "2026-12-05T02:32:12.512308+00:00",
+    "result_sha256": "02a6bad1103284a97d2e175b8e7bba34e4f596209b4033f1e74b61f4469f5744",
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-B30-rep-readout-L2",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30-rep 18000 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/rep_readout.sh {run_dir}",
+    "depends": [
+      "WKD2-B40-readout-L2"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED",
+      "BLOCKED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 24000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/weekend_dgx2",
+    "hypothesis": "Weekend DGX2 replication readout (CPU, lane 2): rep vs specialists (dev rule) + paired rep - original arm per cell.",
+    "started_at": "2026-12-05T02:32:13.550189+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-B30-rep-readout-L2-20261205T033213Z",
+    "finished_at": "2026-12-05T02:50:03.817888+00:00",
+    "result_sha256": "e420ca8ffdfea903208254fcfbce6b8d242d1b8606a6bfe3f9b28838afb6b10b",
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-B30U-readout-L2",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30U-train 14400 -- env WK_RUN=WKD2-B30U-train WK_NM=b30u WK_VS=\"c1_75 b30m targeted\" WK_TAG=B30U_dev bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/arm_readout.sh {run_dir}",
+    "depends": [
+      "WKD2-B30-rep-readout-L2"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED",
+      "BLOCKED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 20000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/weekend_dgx2",
+    "hypothesis": "Weekend DGX2 B30U dev readout (CPU): frozen readout vs specialists + paired b30u - c1_75 / - b30m / - targeted, clip tails.",
+    "started_at": "2026-12-05T03:08:55.123867+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-B30U-readout-L2-20261205T040855Z",
+    "finished_at": "2026-12-05T03:29:11.354366+00:00",
+    "result_sha256": "961e9ae898ed26050dfec5298681b4e6a10855834a83c69ef54417c1a8149d63",
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-B30D-readout-L2",
+    "status": "INCONCLUSIVE",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30D-train 18000 -- env WK_RUN=WKD2-B30D-train WK_NM=b30d WK_VS=\"c1_75 b30m b30u\" WK_TAG=B30D_dev bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/arm_readout.sh {run_dir}",
+    "depends": [
+      "WKD2-B30U-readout-L2"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED",
+      "BLOCKED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 24000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/weekend_dgx2",
+    "hypothesis": "Weekend DGX2 B30D dev readout (CPU): frozen readout vs specialists + paired b30d - c1_75 / - b30m / - b30u, clip tails.",
+    "started_at": "2026-12-05T03:29:32.429686+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-B30D-readout-L2-20261205T042932Z",
+    "finished_at": "2026-12-05T03:29:34.455990+00:00",
+    "result_sha256": null,
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-B30U-s2-readout-L2",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30U-s2 22000 -- env WK_RUN=WKD2-B30U-s2 WK_NM=b30u2 WK_VS=\"b30u c1_75 b30m\" WK_TAG=B30U2_dev bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/arm_readout.sh {run_dir}",
+    "depends": [
+      "WKD2-B30D-readout-L2"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED",
+      "BLOCKED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 26000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/weekend_dgx2",
+    "hypothesis": "Weekend DGX2 B30U seed-2 readout (CPU): b30u2 vs specialists + paired b30u2 - b30u (seed variability) / - c1_75 / - b30m; BLOCKED report if seed 2 was not run.",
+    "started_at": "2026-12-05T03:29:35.491710+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-B30U-s2-readout-L2-20261205T042935Z",
+    "finished_at": "2026-12-05T03:49:43.785933+00:00",
+    "result_sha256": "1d88459d6fe6c0b227f008c8c569d315234c5283b347e6a1e4935c740bcb0e8a",
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-B30D-A1-readout-L2",
+    "status": "INCONCLUSIVE",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30D-A1-train 18000 -- env WK_RUN=WKD2-B30D-A1-train WK_NM=b30d WK_VS=\"c1_75 b30m b30u\" WK_TAG=B30D_A1_dev bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/arm_readout.sh {run_dir}",
+    "depends": [
+      "WKD2-B30U-s2-readout-L2"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED",
+      "BLOCKED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 24000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/weekend_dgx2",
+    "hypothesis": "Weekend DGX2 B30D A1 dev readout (CPU): b30d vs specialists + paired b30d - c1_75 / - b30m / - b30u.",
+    "started_at": "2026-12-05T03:49:44.828806+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-B30D-A1-readout-L2-20261205T044944Z",
+    "finished_at": "2026-12-05T03:49:46.860524+00:00",
+    "result_sha256": null,
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-DEVX-readout-L2",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-DEVX-gen 9000 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/devx_readout.sh {run_dir}",
+    "depends": [
+      "WKD2-B30D-A1-readout-L2"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED",
+      "BLOCKED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 20000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/weekend_dgx2",
+    "hypothesis": "EXPLORATORY DEVX readout (CPU): Kabyle probe, frozen cmerge_readout vs KC and vs c1_75, triage, interval widths.",
+    "started_at": "2026-12-05T04:04:28.081787+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-DEVX-readout-L2-20261205T050428Z",
+    "finished_at": "2026-12-05T05:21:52.925687+00:00",
+    "result_sha256": "6d5017fbda08825f9d4ae5fe1e28478b2cebde2c4b21ef8817e0bf9e1eca11d0",
+    "returncode": 0
+  },
+  {
+    "id": "WKD2-B30US-readout-L2",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30US-s2 12000 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b30us_readout.sh {run_dir}",
+    "depends": [
+      "WKD2-DEVX-readout-L2"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED",
+      "BLOCKED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 24000,
+    "result_file": "{run_dir}/results.json",
+    "package": "fable-upb-staging/regression/weekend_dgx2",
+    "hypothesis": "EXPLORATORY B30U-S readout (CPU): dev (paired vs sum11 / B30U) and DEVX Kabyle (vs sum11 / KC / B30U / seed 1).",
+    "started_at": "2026-12-05T05:27:24.044237+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "WKD2-B30US-readout-L2-20261205T062724Z",
+    "finished_at": "2026-12-05T06:32:44.822809+00:00",
+    "result_sha256": "fa0d9417ff4b55ef3bc878b95d15d55f52eecb941c281f909da6e5d50f2b91ae",
+    "returncode": 0
+  }
+]

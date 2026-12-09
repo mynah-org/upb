@@ -1,0 +1,23 @@
+{
+  "id": "F-after",
+  "worker": "qtest",
+  "run_id": "F-after-20261205T015418Z",
+  "started_at": "2026-12-05T00:54:18.001425+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "x",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/qtest/fake_ok.sh /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/qtest/rt/runs/F-after-20261205T015418Z ok",
+  "env_keys": [],
+  "timeout_s": 120,
+  "gpu_before": [
+    "0, [N/A], [N/A], 67"
+  ],
+  "finished_at": "2026-12-05T00:54:20.033166+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/qtest/rt/runs/F-after-20261205T015418Z/results.json",
+  "result_sha256": "019c75ab3f89fd47d6f9b690432f6c37dbd61c882e100136e77d889ab26961ef",
+  "gpu_after": [
+    "0, [N/A], [N/A], 68"
+  ]
+}

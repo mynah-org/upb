@@ -1,0 +1,35 @@
+{
+  "id": "PX-rebind-ta",
+  "worker": "dgx2",
+  "run_id": "PX-rebind-ta-20261204T105602Z",
+  "started_at": "2026-12-04T09:56:02.151499+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/power_x/px_jobs.sh rebind-ta /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z",
+  "env_keys": [],
+  "timeout_s": 1200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/power_x/px_jobs.sh rebind-ta /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z
+
+{
+ "status": "COMPLETE",
+ "tae2_fit_status": "COMPLETE",
+ "tae_candidate_present": true,
+ "rebound": {
+  "b11_004000": {
+   "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/train/delta_b11_004000.safetensors",
+   "from": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B11-ta3-lora4000-20261204T031320Z/train/delta_004000.safetensors",
+   "plan_sha256": "9ae7ac90ee43639b8a6d2bc939445961831d708e3977d35a5b7a9861b21d312e"
+  },
+  "tae_004000": {
+   "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/train/delta_tae_004000.safetensors",
+   "from": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/TAE2-fit-20261204T084153Z/train/delta_004000.safetensors",
+   "plan_sha256": "9ae7ac90ee43639b8a6d2bc939445961831d708e3977d35a5b7a9861b21d312e"
+  }
+ },
+ "refused": {}
+}

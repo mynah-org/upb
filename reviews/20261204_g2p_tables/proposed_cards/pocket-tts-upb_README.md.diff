@@ -1,0 +1,11 @@
+--- a/README.md (main)
++++ b/README.md (main)
+@@ -33,7 +33,7 @@
+ | `research/strict-holdout-factorized` | trained without any row containing ɡ, ɲ or ʒ, or any variant of them | evidence only |
+ | `research/strict-holdout-shuffled` | the same data with shuffled phonetic features (control) | evidence only |
+ | `upb_encoder/` | encoder, feature definitions (`phonetics.py`), generation bridge | code |
+-| `upb_tts.py`, `g2p_espeak.py` | minimal inference script, text → IPA through libespeak-ng | code |
++| `upb_tts.py`, `g2p_espeak.py` | minimal inference script, text → IPA through libespeak-ng (espeak languages only; for zu, yo, ha, lg, rw, xh, sn pass `--ipa` made with the backbone revision's rule / word tables) | code |
+ | `manifest.json`, `SHA256SUMS` | exact checkpoint hashes and the backbone dependency | reproducibility |
+ 
+ Every encoder directory holds `cpe_checkpoint.safetensors`, `cpe_config.json` and `info.json` (languages, steps,

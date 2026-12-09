@@ -1,0 +1,22 @@
+{
+  "id": "PX-kab-fullgate",
+  "worker": "dgx2",
+  "run_id": "PX-kab-fullgate-20261204T114745Z",
+  "started_at": "2026-12-04T10:47:45.611867+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "WAIT_S=14000 SELECT_FALLBACK=k2c4000 bash /home/gabriele/fable-upb-staging/jobs/adapt_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-fullgate-20261204T114745Z PX-kab-eval kab t4000 k2c4000",
+  "env_keys": [],
+  "timeout_s": 18000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ WAIT_S=14000 SELECT_FALLBACK=k2c4000 bash /home/gabriele/fable-upb-staging/jobs/adapt_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-fullgate-20261204T114745Z PX-kab-eval kab t4000 k2c4000
+
+PREFLIGHT_OK eval=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-eval-20261204T084213Z manifest=/home/gabriele/fable-upb-staging/run/kab1c_x/eval.jsonl probes=/home/gabriele/fable-upb-staging/regression/night/probes_PX-kab-eval-20261204T084213Z.json
+GATE INCONCLUSIVE selected k2c4000 flags []
+== t4000: INCONCLUSIVE flags=[] blocking=['2_completeness']
+== k2c4000: INCONCLUSIVE flags=[] blocking=['2_completeness']
+GATE INCONCLUSIVE flags=[]

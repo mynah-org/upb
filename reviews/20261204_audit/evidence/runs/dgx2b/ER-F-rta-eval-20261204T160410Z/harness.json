@@ -1,0 +1,21 @@
+{
+ "harness": "INVALID",
+ "pairs": {
+  "base=base": {
+   "pairs": 620,
+   "identical_all": 1.0,
+   "identical_ref_gt8": 1.0,
+   "n_ref_gt8": 620,
+   "le3_new": 0,
+   "le3_ref": 0
+  },
+  "replay1500f=replay1500": {
+   "pairs": 620,
+   "identical_all": 0.7452,
+   "identical_ref_gt8": 0.8339,
+   "n_ref_gt8": 554,
+   "le3_new": 0,
+   "le3_ref": 66
+  }
+ }
+}

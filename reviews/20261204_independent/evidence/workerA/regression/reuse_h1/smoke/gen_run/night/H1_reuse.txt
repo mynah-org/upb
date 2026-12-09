@@ -1,0 +1,178 @@
+# H1 cross-lingual / novel-context reuse of Kabyle-acquired phones (generation only; probes + recogniser; NO listening)
+EVALUATOR LIMIT: the Kabyle probes are validated on Kabyle speech only; every cross-language / nonce reading is EXPLORATORY. Host content = wav2vec2 espeak recogniser, calibrated for cs de en es fr it only (nl pl pt ru exploratory). No listening. One seed (11).
+
+## Probe readout: d = hit(marked, edited) - false alarm(plain, control, same position); verdict per contrast x pool (candidate = kab+realign, floor = base+upb)
+
+### cal | q|k: INCONCLUSIVE (LOW_POWER: 0 scored pairs < 15); pairs built 60, usable-language 60 ['cs', 'de', 'en', 'es', 'fr', 'it'], excluded {}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.782, 'fa': 0.067, 'd': 0.715, 'n_marked': 55, 'n_plain': 30}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {'not_generated': 60}
+  kab+table               0  missing {'not_generated': 60}
+  kab+upb                 0  missing {'not_generated': 60}
+  kab+realign_replay      0  missing {'not_generated': 60}
+  base+upb                0  missing {'not_generated': 60}
+  candidate_by_language: 
+  candidate_kab_context_trigram_seen: 
+
+### cal | zˤ|z: INCONCLUSIVE (LOW_POWER: 0 scored pairs < 15); pairs built 52, usable-language 38 ['de', 'fr', 'it'], excluded {'host_cell_not_usable': 14}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.944, 'fa': 0.075, 'd': 0.869, 'n_marked': 18, 'n_plain': 40}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {'not_generated': 38}
+  kab+table               0  missing {'not_generated': 38}
+  kab+upb                 0  missing {'not_generated': 38}
+  kab+realign_replay      0  missing {'not_generated': 38}
+  base+upb                0  missing {'not_generated': 38}
+  candidate_by_language: 
+  candidate_kab_context_trigram_seen: 
+
+### cal | ðˤ|ð: INCONCLUSIVE (no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)); pairs built 41, usable-language 0 [], excluded {'host_cell_not_usable': 41}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.963, 'fa': 0.102, 'd': 0.861, 'n_marked': 80, 'n_plain': 59}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {}
+  kab+table               0  missing {}
+  kab+upb                 0  missing {}
+  kab+realign_replay      0  missing {}
+  base+upb                0  missing {}
+  candidate_by_language: 
+  candidate_kab_context_trigram_seen: 
+
+### cal | ħ|h: INCONCLUSIVE (no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)); pairs built 15, usable-language 0 [], excluded {'contrast_not_usable_cross_language': 15}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.986, 'fa': 0.588, 'd': 0.398, 'n_marked': 70, 'n_plain': 17}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {}
+  kab+table               0  missing {}
+  kab+upb                 0  missing {}
+  kab+realign_replay      0  missing {}
+  base+upb                0  missing {}
+  candidate_by_language: 
+  candidate_kab_context_trigram_seen: 
+
+### cal | ʕ|ʁ: INCONCLUSIVE (LOW_POWER: 0 scored pairs < 15); pairs built 32, usable-language 32 ['fr'], excluded {}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.919, 'fa': 0.0, 'd': 0.919, 'n_marked': 62, 'n_plain': 57}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {'not_generated': 32}
+  kab+table               0  missing {'not_generated': 32}
+  kab+upb                 0  missing {'not_generated': 32}
+  kab+realign_replay      0  missing {'not_generated': 32}
+  base+upb                0  missing {'not_generated': 32}
+  candidate_by_language: 
+  candidate_kab_context_trigram_seen: 
+
+### exp | q|k: INCONCLUSIVE (LOW_POWER: 0 scored pairs < 15); pairs built 24, usable-language 24 ['nl', 'pl', 'pt', 'ru'], excluded {}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.782, 'fa': 0.067, 'd': 0.715, 'n_marked': 55, 'n_plain': 30}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {'not_generated': 24}
+  kab+table               0  missing {'not_generated': 24}
+  kab+upb                 0  missing {'not_generated': 24}
+  kab+realign_replay      0  missing {'not_generated': 24}
+  base+upb                0  missing {'not_generated': 24}
+  candidate_by_language: 
+  candidate_kab_context_trigram_seen: 
+
+### exp | zˤ|z: INCONCLUSIVE (LOW_POWER: 0 scored pairs < 15); pairs built 24, usable-language 6 ['nl'], excluded {'host_cell_not_usable': 18}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.944, 'fa': 0.075, 'd': 0.869, 'n_marked': 18, 'n_plain': 40}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {'not_generated': 6}
+  kab+table               0  missing {'not_generated': 6}
+  kab+upb                 0  missing {'not_generated': 6}
+  kab+realign_replay      0  missing {'not_generated': 6}
+  base+upb                0  missing {'not_generated': 6}
+  candidate_by_language: 
+  candidate_kab_context_trigram_seen: 
+
+### exp | ħ|h: INCONCLUSIVE (no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)); pairs built 4, usable-language 0 [], excluded {'contrast_not_usable_cross_language': 4}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.986, 'fa': 0.588, 'd': 0.398, 'n_marked': 70, 'n_plain': 17}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {}
+  kab+table               0  missing {}
+  kab+upb                 0  missing {}
+  kab+realign_replay      0  missing {}
+  base+upb                0  missing {}
+  candidate_by_language: 
+  candidate_kab_context_trigram_seen: 
+
+### exp | ʕ|ʁ: INCONCLUSIVE (no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)); pairs built 2, usable-language 0 [], excluded {'host_cell_not_usable': 2}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.919, 'fa': 0.0, 'd': 0.919, 'n_marked': 62, 'n_plain': 57}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {}
+  kab+table               0  missing {}
+  kab+upb                 0  missing {}
+  kab+realign_replay      0  missing {}
+  base+upb                0  missing {}
+  candidate_by_language: 
+  candidate_kab_context_trigram_seen: 
+
+### nonce | q|k: INCONCLUSIVE (LOW_POWER: 0 scored pairs < 15); pairs built 12, usable-language 12 ['de', 'fr', 'it'], excluded {}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.782, 'fa': 0.067, 'd': 0.715, 'n_marked': 55, 'n_plain': 30}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {'not_generated': 12}
+  kab+table               0  missing {'not_generated': 12}
+  kab+upb                 0  missing {'not_generated': 12}
+  kab+realign_replay      0  missing {'not_generated': 12}
+  base+upb                0  missing {'not_generated': 12}
+  candidate_by_language: 
+  candidate_by_position: 
+  candidate_by_host_flag: 
+
+### nonce | zˤ|z: INCONCLUSIVE (LOW_POWER: 0 scored pairs < 15); pairs built 12, usable-language 12 ['de', 'fr', 'it'], excluded {}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.944, 'fa': 0.075, 'd': 0.869, 'n_marked': 18, 'n_plain': 40}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {'not_generated': 12}
+  kab+table               0  missing {'not_generated': 12}
+  kab+upb                 0  missing {'not_generated': 12}
+  kab+realign_replay      0  missing {'not_generated': 12}
+  base+upb                0  missing {'not_generated': 12}
+  candidate_by_language: 
+  candidate_by_position: 
+  candidate_by_host_flag: 
+
+### nonce | ðˤ|ð: INCONCLUSIVE (no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)); pairs built 12, usable-language 0 [], excluded {'no_usable_calibrated_host_cell': 12}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.963, 'fa': 0.102, 'd': 0.861, 'n_marked': 80, 'n_plain': 59}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {}
+  kab+table               0  missing {}
+  kab+upb                 0  missing {}
+  kab+realign_replay      0  missing {}
+  base+upb                0  missing {}
+  candidate_by_language: 
+  candidate_by_position: 
+  candidate_by_host_flag: 
+
+### nonce | ħ|h: INCONCLUSIVE (no usable host-language probe cell (real-speech false alarm > .15 or too few tokens)); pairs built 8, usable-language 0 [], excluded {'contrast_not_usable_cross_language': 8}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.986, 'fa': 0.588, 'd': 0.398, 'n_marked': 70, 'n_plain': 17}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {}
+  kab+table               0  missing {}
+  kab+upb                 0  missing {}
+  kab+realign_replay      0  missing {}
+  base+upb                0  missing {}
+  candidate_by_language: 
+  candidate_by_position: 
+  candidate_by_host_flag: 
+
+### nonce | ʕ|ʁ: INCONCLUSIVE (LOW_POWER: 0 scored pairs < 15); pairs built 8, usable-language 8 ['de', 'fr'], excluded {}
+  Kabyle ceiling (KR4 kab+realign medial): {'hit': 0.919, 'fa': 0.0, 'd': 0.919, 'n_marked': 62, 'n_plain': 57}
+  system                  n units     hit     fa       d  d 95% CI
+  kab+realign             0  missing {'not_generated': 8}
+  kab+table               0  missing {'not_generated': 8}
+  kab+upb                 0  missing {'not_generated': 8}
+  kab+realign_replay      0  missing {'not_generated': 8}
+  base+upb                0  missing {'not_generated': 8}
+  candidate_by_language: 
+  candidate_by_position: 
+  candidate_by_host_flag: 
+
+## Host content: paired rest-of-sentence PER (edited word excluded), edited - control, unit = sentence
+
+## Host content on CONTROL texts, system vs floor (full PER, paired by text), plus first-phone error / empty / cap / voice_cos by system (calibrated pool)
+
+## 2x2 binding test on the sub-sample (candidate kab+realign): d per (tag, voice); null tag = what the Kabyle rows had in realignment
+  n_pairs: 0
+  n_units: 0
+  contrasts: ['q|k', 'zˤ|z']
+  reading: INCONCLUSIVE: 0 complete pairs < 15
+
+## GPU: job wall 321 s on the shared GPU (generation 159 s); stopped: None; not generated: []
+scored records: {'ok': 8}
+
+## Reading rule (pre-registered, unchanged): REUSED if d(candidate) >= half of the Kabyle in-language d (KR4 kab+realign, medial cell) and >= .15, and the floor d < .15; BOUND if d(candidate) < .15; PARTIAL otherwise; INCONCLUSIVE without a usable host-language cell (real-speech FA <= .15, >= 20 tokens) or with < 15 scored pairs. Host content PRESERVED if the paired rest-of-sentence PER delta upper 95 % bound <= +.03 (calibrated pool decides).

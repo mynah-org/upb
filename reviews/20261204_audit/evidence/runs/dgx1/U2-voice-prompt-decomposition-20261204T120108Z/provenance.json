@@ -1,0 +1,23 @@
+{
+  "id": "U2-voice-prompt-decomposition",
+  "worker": "dgx1",
+  "run_id": "U2-voice-prompt-decomposition-20261204T120108Z",
+  "started_at": "2026-12-04T11:01:08.536422+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/reuse_u2/u2_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/U2-voice-prompt-decomposition-20261204T120108Z",
+  "env_keys": [],
+  "timeout_s": 16200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T12:07:35.113058+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/U2-voice-prompt-decomposition-20261204T120108Z/results.json",
+  "result_sha256": "f287b3f1076edcf85574a69ef831e398a0986c8af1f41b61ce84332608d5a52d",
+  "gpu_after": [
+    "0, [N/A], [N/A], 62"
+  ]
+}

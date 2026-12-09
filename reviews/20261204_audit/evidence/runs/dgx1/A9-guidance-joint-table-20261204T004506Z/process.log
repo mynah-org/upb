@@ -1,0 +1,24 @@
+{
+  "id": "A9-guidance-joint-table",
+  "worker": "dgx1",
+  "run_id": "A9-guidance-joint-table-20261204T004506Z",
+  "started_at": "2026-12-03T23:45:06.983037+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/a9.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A9-guidance-joint-table-20261204T004506Z",
+  "env_keys": [],
+  "timeout_s": 7200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 68"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/jobs/a9.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A9-guidance-joint-table-20261204T004506Z
+
+PREFLIGHT_OK
+{"plan": {"onset": {"items": 1, "units": 1, "generations": 14}, "short": {"items": 1, "units": 1, "generations": 14}}, "head": "refit2 = /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt"}
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+generation rc 0
+165 173 58.7 min
+170 173 60.7 min
+DONE 173 173

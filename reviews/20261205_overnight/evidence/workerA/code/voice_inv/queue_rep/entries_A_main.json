@@ -1,0 +1,200 @@
+[
+ {
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/voice_inv",
+  "timeout_s": 5400,
+  "id": "VI-B-CC2-train",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_train.sh {run_dir} CC 20261202",
+  "depends": [],
+  "hypothesis": "VI-B CC seed replication (a): CC recipe exactly (two same-speaker prompts + w=1 consistency, 1500 steps) with training seed 20261202 instead of 20261201. ~22 GPU-min. Pre-registered regression/voice_inv/PREREG_VI_B_CC_REP_20261204.md",
+  "status": "PENDING"
+ },
+ {
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/voice_inv",
+  "timeout_s": 7200,
+  "id": "VI-B-CC2-eval",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_eval.sh {run_dir} CC2 TRAIN:VI-B-CC2-train",
+  "depends": [
+   "VI-B-CC2-train"
+  ],
+  "hypothesis": "VI-B CC2 evaluation, table path, same as the other VI-B arms (H1KV-x host vs Kabyle voice, KR4 access, preserve); output voice_inv/out/CC2. Pre-registered regression/voice_inv/PREREG_VI_B_CC_REP_20261204.md",
+  "status": "PENDING"
+ },
+ {
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/voice_inv",
+  "timeout_s": 3600,
+  "id": "VI-B-CC2-summary",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_rep_summary.sh {run_dir} cc2",
+  "depends": [
+   "VI-B-CC2-eval"
+  ],
+  "hypothesis": "CPU only: vib_summary on base/K1/RS + CC2 (as CC) -> regression/night/VI_B_CC2.{txt,json}; replication holds iff CC2 meets the same SUCCESS rule as CC (REF RS). Pre-registered regression/voice_inv/PREREG_VI_B_CC_REP_20261204.md",
+  "status": "PENDING"
+ },
+ {
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/jobs",
+  "timeout_s": 5400,
+  "id": "VI-B-CC-realign",
+  "command": "KR_MODEL=/home/gabriele/fable-upb-staging/checkpoints/vib_cc_merged/hf_v3_cc1500 bash /home/gabriele/fable-upb-staging/jobs/kr_realign.sh {run_dir} /home/gabriele/fable-upb-staging/data/kab_realign",
+  "depends": [
+   "VI-B-CC2-summary"
+  ],
+  "hypothesis": "VI-B CC encoder path (b): KR2 realignment recipe unchanged (released UPB-23 seed1, 800 steps, data/kab_realign) with the teacher = merged CC seed-1 backbone (checkpoints/vib_cc_merged/hf_v3_cc1500, CPU forward-equivalence PASS). ~20 GPU-min. Pre-registered regression/voice_inv/PREREG_VI_B_CC_REP_20261204.md",
+  "status": "PENDING"
+ },
+ {
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/voice_inv",
+  "timeout_s": 7200,
+  "id": "VI-B-enc-base-eval",
+  "command": "VI_ENCODER=/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed1 bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_eval.sh {run_dir} base_enc none",
+  "depends": [
+   "VI-B-CC-realign"
+  ],
+  "hypothesis": "VI-B encoder-path floor: Mixed23 + released UPB-23 seed1 encoder, same H1KV-x / KR4 / preserve items as the table path; output voice_inv/out/base_enc. Pre-registered regression/voice_inv/PREREG_VI_B_CC_REP_20261204.md",
+  "status": "PENDING"
+ },
+ {
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/voice_inv",
+  "timeout_s": 7200,
+  "id": "VI-B-enc-K1-eval",
+  "command": "VI_ENCODER=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR2-kab-realign800-20261204T035235Z bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_eval.sh {run_dir} K1_enc /home/gabriele/fable-upb-staging/checkpoints/kab1b_deltas/lora/delta_004000.safetensors",
+  "depends": [
+   "VI-B-enc-base-eval"
+  ],
+  "hypothesis": "VI-B encoder-path reference: Mixed23 + K1 delta + KR2 realigned encoder (H1KV-x candidate kab+realign), regenerated with the same script; output voice_inv/out/K1_enc. Pre-registered regression/voice_inv/PREREG_VI_B_CC_REP_20261204.md",
+  "status": "PENDING"
+ },
+ {
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/voice_inv",
+  "timeout_s": 7200,
+  "id": "VI-B-enc-CC-eval",
+  "command": "VI_ENCODER=RUN:VI-B-CC-realign bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_eval.sh {run_dir} CC_enc TRAIN:VI-B-CC-train",
+  "depends": [
+   "VI-B-enc-K1-eval"
+  ],
+  "hypothesis": "VI-B encoder-path arm: Mixed23 + CC seed-1 delta + the CC-realigned encoder (VI-B-CC-realign); output voice_inv/out/CC_enc. Pre-registered regression/voice_inv/PREREG_VI_B_CC_REP_20261204.md",
+  "status": "PENDING"
+ },
+ {
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/voice_inv",
+  "timeout_s": 3600,
+  "id": "VI-B-CC-enc-summary",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_rep_summary.sh {run_dir} enc",
+  "depends": [
+   "VI-B-enc-CC-eval"
+  ],
+  "hypothesis": "CPU only: vib_summary on the encoder path (base_enc floor, K1_enc reference, CC_enc arm; VIB_REF=CC=K1) -> regression/night/VI_B_CC_enc.{txt,json}, same metrics and verdict rule as the table path. Pre-registered regression/voice_inv/PREREG_VI_B_CC_REP_20261204.md",
+  "status": "PENDING"
+ }
+]

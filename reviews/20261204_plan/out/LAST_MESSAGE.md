@@ -1,0 +1,6 @@
+Wrote the [execution plan](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261204_plan/out/EXECUTION_PLAN.md) and [24-row queue](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261204_plan/out/QUEUE.tsv). Each worker is capped at **9.75 GPU-hours** before Saturday midday, including fallback work.
+
+- **DGX1** starts with a matched Kabyle–Arabic donor pilot, then tests held-out phonetic composition. The English-init comparison requires registration of the original 24-layer checkpoint and verification of its input bridge. A voice-conditioning experiment fills that slot if either dependency is blocked.
+- **DGX2** prioritizes a Tamil internal alpha with exact legacy routing. The automated gate explicitly checks the Polish replay failure and all seven EOS-floor divergences before any new listening comparison. Kabyle joins the candidate only if its own route passes.
+
+I checked the TSV structure, branch budgets, and local evidence links offline. No experiments ran or live queues changed.

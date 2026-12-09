@@ -1,0 +1,15 @@
+# H1KV — Kabyle-voice controls (38 complete pairs, 37 units, {'q|k': 19, 'zˤ|z': 19})
+  kab+realign          host d +0.211 (hit 0.24 fa 0.03)  kabvoice d +0.368 (hit 0.42 fa 0.05)  VE +0.158 [0.0, 0.324]
+  base+upb             host d +0.000 (hit 0.00 fa 0.00)  kabvoice d -0.026 (hit 0.16 fa 0.18)  VE -0.026 [-0.122, 0.054]
+  kab+realign_replay   host d +0.000 (hit 0.03 fa 0.03)  kabvoice d +0.026 (hit 0.10 fa 0.08)  VE +0.026 [-0.054, 0.108]
+  kab+upb              host d +0.000 (hit 0.05 fa 0.05)  kabvoice d +0.079 (hit 0.10 fa 0.03)  VE +0.079 [0.0, 0.184]
+  kab+table            host d +0.211 (hit 0.24 fa 0.03)  kabvoice d +0.447 (hit 0.50 fa 0.05)  VE +0.237 [0.077, 0.405]
+  DID(kab+realign − base+upb) +0.184 [-0.026, 0.385]
+  DID(kab+realign − kab+realign_replay) +0.132 [-0.054, 0.324]
+  DID(kab+realign − kab+upb) +0.079 [-0.132, 0.263]
+  DID(kab+realign − kab+table) -0.079 [-0.256, 0.081]
+
+readings:
+  INCONCLUSIVE between V1 and V2/V3 (see intervals)
+limits: Kabyle probes validated on Kabyle speech only; cross-language readings exploratory; one seed; no listening
+H1KV_SUMMARY_DONE

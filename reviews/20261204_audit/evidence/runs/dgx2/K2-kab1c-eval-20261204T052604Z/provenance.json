@@ -1,0 +1,23 @@
+{
+  "id": "K2-kab1c-eval",
+  "worker": "dgx2",
+  "run_id": "K2-kab1c-eval-20261204T052604Z",
+  "started_at": "2026-12-04T04:26:04.308234+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "NL=/home/gabriele/fable-upb-staging/run/kab1c ITEMS=120 DELTAS=c4000=K2-kab1c-lora:004000 c1500=K2-kab1c-lora:001500 bash /home/gabriele/fable-upb-staging/jobs/ta2_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-eval-20261204T052604Z",
+  "env_keys": [],
+  "timeout_s": 10800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T04:51:40.553838+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-eval-20261204T052604Z/results.json",
+  "result_sha256": "8e376ac8fe6695749d7d3a5964e45167a0cda3d2e80ee0a9cb92f07019ecd263",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

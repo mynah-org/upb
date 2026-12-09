@@ -1,0 +1,26 @@
+{
+  "id": "A8-twobranch-guidance-refit-confirm",
+  "worker": "dgx1",
+  "run_id": "A8-twobranch-guidance-refit-confirm-20261203T195813Z",
+  "started_at": "2026-12-03T18:58:13.215303+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/a8.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A8-twobranch-guidance-refit-confirm-20261203T195813Z",
+  "env_keys": [],
+  "timeout_s": 18000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/jobs/a8.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A8-twobranch-guidance-refit-confirm-20261203T195813Z
+
+200 207
+DONE 0
+eval word|all|all                       orig: n 110 early 0.18 late 0.22 med 0.17 refit: n 110 early 0.00 late 0.00 med 0.17
+cos(orig, refit) 0.8212  bias -0.337 -> 2.401
+DONE
+60 65
+DONE 0
+85 89
+DONE 0

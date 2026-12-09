@@ -1,0 +1,42 @@
+{
+  "id": "A31-train-p",
+  "worker": "dgx1",
+  "run_id": "A31-train-p-20261205T031738Z",
+  "started_at": "2026-12-05T02:17:38.732546+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a31/a31_train.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31-train-p-20261205T031738Z pool 1500",
+  "env_keys": [],
+  "timeout_s": 3600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a31/a31_train.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31-train-p-20261205T031738Z pool 1500
+
+plan ok, order order14 contract WARNING
+2e911d10458dddf2
+0b2db896cf5d6d7d
+c5f036d10b4ac5a3
+08d0698a0efceece
+PREFLIGHT_OK
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+{
+  "status": "COMPLETE",
+  "arm": "lora",
+  "final_step": 1500,
+  "rows": {
+    "target": 2351,
+    "replay": 1320
+  },
+  "trainable_parameters": 10411136,
+  "step0_parity_max_abs": 0.0,
+  "restoration": null
+}
+JOB_DONE True

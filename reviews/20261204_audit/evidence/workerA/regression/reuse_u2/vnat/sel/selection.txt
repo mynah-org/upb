@@ -1,0 +1,11 @@
+# V-NAT prompt selection: 85 units, 98 pairs {'q|k': 60, 'zˤ|z': 38}; Kabyle speakers used 40 (of 40 matched), Arabic 85 (of 160)
+presence check (class|ok: files): {'kab': {'Q|True': 120, 'E|True': 115, '0|True': 136, 'E|False': 54, 'Q|False': 8}, 'ar': {'Q|True': 390, '0|True': 484, 'Q|False': 39}}
+dropped speakers: {'kab': {'over_matching_caps': 44, 'class_missing_after_presence_check': 15}, 'ar': {'over_matching_caps': 11, 'class_missing_after_presence_check': 9}}; speakers over each cap: {'kab': {'window_s': 20, 'active_rel_s_est': 18, 'rms_dbfs': 23, 'voiced_prop_est': 14}, 'ar': {'window_s': 3, 'active_rel_s_est': 2, 'rms_dbfs': 4, 'voiced_prop_est': 4}}
+balance (means over chosen prompts):
+  kab Q: {'window_s': 3.729, 'active_rel_s_est': 1.835, 'rms_dbfs': -22.056, 'voiced_prop_est': 0.334, 'mean_q_judged_in_window': 1.02, 'mean_emph_judged_in_window': 0.0, 'share_with_zh_judged': 0.0}
+  kab E: {'window_s': 3.614, 'active_rel_s_est': 1.882, 'rms_dbfs': -21.467, 'voiced_prop_est': 0.365, 'mean_q_judged_in_window': 0.0, 'mean_emph_judged_in_window': 1.15, 'share_with_zh_judged': 0.275}
+  kab 0: {'window_s': 3.636, 'active_rel_s_est': 1.941, 'rms_dbfs': -21.761, 'voiced_prop_est': 0.354, 'mean_q_judged_in_window': 0.0, 'mean_emph_judged_in_window': 0.0, 'share_with_zh_judged': 0.0}
+  kab n_speakers: 40
+  ar Q: {'window_s': 4.209, 'active_rel_s_est': 2.542, 'rms_dbfs': -22.301, 'voiced_prop_est': 0.431, 'mean_q_judged_in_window': 1.26, 'mean_emph_judged_in_window': 0.17, 'share_with_zh_judged': 0.0}
+  ar 0: {'window_s': 4.149, 'active_rel_s_est': 2.462, 'rms_dbfs': -22.27, 'voiced_prop_est': 0.428, 'mean_q_judged_in_window': 0.0, 'mean_emph_judged_in_window': 0.22, 'share_with_zh_judged': 0.0}
+  ar n_speakers: 160

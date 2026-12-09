@@ -1,0 +1,283 @@
+{
+ "schema": "cmerge-audit/1",
+ "label": "RESEARCH_ONLY_EOS_LIMITED",
+ "parent_ta": {
+  "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/train/delta_b11_004000.safetensors",
+  "sha256": "a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9",
+  "rebound_from": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B11-ta3-lora4000-20261204T031320Z/train/delta_004000.safetensors",
+  "rebound_from_sha256_meta": "a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9",
+  "rebound_from_sha256_now": "a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9",
+  "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "step": 4000,
+  "spec": "ta_retroflex_lateral",
+  "target": "ɭ",
+  "twin": "l",
+  "twin_trainer": null
+ },
+ "parent_kab": {
+  "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-kab-20261204T084204Z/train/delta_kc_004000.safetensors",
+  "sha256": "1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4",
+  "rebound_from": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-lora-20261204T061654Z/train/delta_004000.safetensors",
+  "rebound_from_sha256_meta": "1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4",
+  "rebound_from_sha256_now": "1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4",
+  "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "step": 4000,
+  "spec": "kab_emphatic_d",
+  "target": "ðˤ",
+  "twin": "ð",
+  "twin_trainer": "train_r1_twin.py"
+ },
+ "layout": {
+  "keys": 97,
+  "dtypes": [
+   "torch.float32"
+  ],
+  "params": 306093056,
+  "contiguous": true
+ },
+ "tied_candidates": [
+  "flow_lm.conditioner.embed.weight"
+ ],
+ "table_rows": {
+  "rows": 4007,
+  "touched_ta": 1321,
+  "touched_kab": 1362,
+  "overlap": 1313,
+  "only_ta": 8,
+  "only_kab": 49,
+  "rule": "overlapping rows summed (additive)",
+  "only_ta_pieces": [
+   "<0x89>",
+   "<0xAD>",
+   "<0xBB>",
+   "<0xC9>",
+   "<0xCA>",
+   "eme",
+   "ilija",
+   "▁spi"
+  ],
+  "only_kab_pieces": [
+   "▁ndi",
+   "▁t͡si",
+   "▁ði",
+   "▁jini",
+   "▁nt",
+   "▁amu",
+   "▁ahu",
+   "ħ",
+   "▁nini",
+   "▁mba",
+   "thu",
+   "▁nili",
+   "▁ɛm",
+   "nisa",
+   "▁mli",
+   "lila",
+   "tɛm",
+   "▁lja",
+   "▁bato",
+   "▁asu",
+   "əð",
+   "ɪsɪ",
+   "nju",
+   "lwi",
+   "▁tɛl",
+   "▁loo",
+   "▁nsa",
+   "▁uja",
+   "d͡ʒən",
+   "▁ħa",
+   "▁ða",
+   "▁soŋ",
+   "▁afi",
+   "▁ʔɨnɨ",
+   "▁hwi",
+   "ðə",
+   "t͡sara",
+   "ʃəl",
+   "funda",
+   "▁mbə",
+   "▁abin",
+   "sijana",
+   "▁domin",
+   "▁t͡sh",
+   "d͡zu",
+   "ənsᵻz",
+   "▁ifja",
+   "ˤ",
+   "ʕ"
+  ],
+  "overlap_cos_mean": 0.6057,
+  "overlap_cos_min": -0.2781,
+  "target_twin_rows": {
+   "ta:ɭ:177": {
+    "ta_norm": 1.0884,
+    "kab_norm": 0.0,
+    "cos": null
+   },
+   "ta:ɭ:205": {
+    "ta_norm": 0.70016,
+    "kab_norm": 0.0,
+    "cos": null
+   },
+   "ta:l:290": {
+    "ta_norm": 0.76245,
+    "kab_norm": 0.60036,
+    "cos": 0.2075
+   },
+   "kab:ðˤ:168": {
+    "ta_norm": 0.0,
+    "kab_norm": 0.0,
+    "cos": null
+   },
+   "kab:ðˤ:180": {
+    "ta_norm": 0.0,
+    "kab_norm": 0.0,
+    "cos": null
+   },
+   "kab:ðˤ:199": {
+    "ta_norm": 0.0,
+    "kab_norm": 0.0,
+    "cos": null
+   },
+   "kab:ðˤ:207": {
+    "ta_norm": 0.0,
+    "kab_norm": 0.0,
+    "cos": null
+   },
+   "kab:ð:810": {
+    "ta_norm": 0.55926,
+    "kab_norm": 0.87439,
+    "cos": 0.1452
+   }
+  },
+  "overlap_rows_top_kab_norm": [
+   {
+    "row": 1378,
+    "sym": "χ",
+    "ta_norm": 0.27945,
+    "kab_norm": 1.12471
+   },
+   {
+    "row": 296,
+    "sym": "▁ðə",
+    "ta_norm": 0.54803,
+    "kab_norm": 0.95816
+   },
+   {
+    "row": 292,
+    "sym": "β",
+    "ta_norm": 0.67306,
+    "kab_norm": 0.95431
+   },
+   {
+    "row": 1051,
+    "sym": "q",
+    "ta_norm": 0.59859,
+    "kab_norm": 0.91889
+   },
+   {
+    "row": 320,
+    "sym": "wa",
+    "ta_norm": 0.7378,
+    "kab_norm": 0.90152
+   },
+   {
+    "row": 810,
+    "sym": "ð",
+    "ta_norm": 0.55926,
+    "kab_norm": 0.87439
+   },
+   {
+    "row": 996,
+    "sym": "mə",
+    "ta_norm": 0.67245,
+    "kab_norm": 0.87415
+   },
+   {
+    "row": 803,
+    "sym": "ənt",
+    "ta_norm": 0.48561,
+    "kab_norm": 0.87095
+   },
+   {
+    "row": 2027,
+    "sym": "ʁ",
+    "ta_norm": 0.69544,
+    "kab_norm": 0.85756
+   },
+   {
+    "row": 319,
+    "sym": "▁β",
+    "ta_norm": 0.57733,
+    "kab_norm": 0.84717
+   },
+   {
+    "row": 1664,
+    "sym": "▁tə",
+    "ta_norm": 0.63941,
+    "kab_norm": 0.84563
+   },
+   {
+    "row": 3889,
+    "sym": "ç",
+    "ta_norm": 0.49531,
+    "kab_norm": 0.83955
+   },
+   {
+    "row": 1186,
+    "sym": "t͡sa",
+    "ta_norm": 0.7304,
+    "kab_norm": 0.8395
+   },
+   {
+    "row": 261,
+    "sym": "ː",
+    "ta_norm": 0.66569,
+    "kab_norm": 0.83222
+   },
+   {
+    "row": 402,
+    "sym": "▁ju",
+    "ta_norm": 0.51863,
+    "kab_norm": 0.82611
+   },
+   {
+    "row": 2101,
+    "sym": "ər",
+    "ta_norm": 0.61062,
+    "kab_norm": 0.82243
+   },
+   {
+    "row": 4002,
+    "sym": "ø",
+    "ta_norm": 0.70301,
+    "kab_norm": 0.81933
+   },
+   {
+    "row": 583,
+    "sym": "nd",
+    "ta_norm": 0.99809,
+    "kab_norm": 0.81676
+   },
+   {
+    "row": 2233,
+    "sym": "▁q",
+    "ta_norm": 0.17739,
+    "kab_norm": 0.80977
+   },
+   {
+    "row": 336,
+    "sym": "▁di",
+    "ta_norm": 0.70234,
+    "kab_norm": 0.80529
+   }
+  ]
+ },
+ "order_parity_bitwise": true,
+ "merged_minus_kab_vs_ta_max_abs": 7.450580596923828e-09,
+ "sequential_vs_merged_application_max_abs": 5.960464477539063e-08,
+ "status": "COMPLETE",
+ "merged": "cmerge_scratch/merge_test/delta_cmerge.safetensors",
+ "merged_sha256": "76faf5a60e29ade0a9294acd25a87725bede796d533a9d9011ab80cc53cbea4c"
+}

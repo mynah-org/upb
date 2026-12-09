@@ -1,0 +1,23 @@
+{
+  "id": "PX-rebind-ta",
+  "worker": "dgx2",
+  "run_id": "PX-rebind-ta-20261204T105602Z",
+  "started_at": "2026-12-04T09:56:02.151499+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/power_x/px_jobs.sh rebind-ta /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z",
+  "env_keys": [],
+  "timeout_s": 1200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T09:56:10.180941+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/results.json",
+  "result_sha256": "873e318372771e9d0bbb719a5c4f1586f04024a5639362717ade263d1bf0f091",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

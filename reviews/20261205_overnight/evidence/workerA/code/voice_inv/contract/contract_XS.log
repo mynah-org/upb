@@ -1,0 +1,83 @@
+stit training_contract 0.1.0: contract/rows_XS.jsonl
+policy backbone (overlapping=FAIL, continuation=PASS, independent_same_speaker=PASS, different_speaker=FAIL, reversed_segments=WARNING, no_prompt=INFO, unknown=NOT_MEASURED); mode audio; 7513 rows
+relations: independent_same_speaker 1320 (17.6%), different_speaker 6193 (82.4%)
+Per role and language:
+  role          lang  n     overlap  contin  indep_spk  diff_spk  reversed  no_prompt  unknown  overlap_share
+  train_replay  am    67    0        0       67         0         0         0          0        0.0          
+  train_replay  cs    43    0        0       43         0         0         0          0        0.0          
+  train_replay  de    49    0        0       49         0         0         0          0        0.0          
+  train_replay  en    68    0        0       68         0         0         0          0        0.0          
+  train_replay  es    55    0        0       55         0         0         0          0        0.0          
+  train_replay  et    63    0        0       63         0         0         0          0        0.0          
+  train_replay  fr    48    0        0       48         0         0         0          0        0.0          
+  train_replay  ha    70    0        0       70         0         0         0          0        0.0          
+  train_replay  hi    68    0        0       68         0         0         0          0        0.0          
+  train_replay  it    53    0        0       53         0         0         0          0        0.0          
+  train_replay  ko    69    0        0       69         0         0         0          0        0.0          
+  train_replay  lg    46    0        0       46         0         0         0          0        0.0          
+  train_replay  nl    60    0        0       60         0         0         0          0        0.0          
+  train_replay  pl    66    0        0       66         0         0         0          0        0.0          
+  train_replay  pt    66    0        0       66         0         0         0          0        0.0          
+  train_replay  ru    49    0        0       49         0         0         0          0        0.0          
+  train_replay  rw    32    0        0       32         0         0         0          0        0.0          
+  train_replay  sn    66    0        0       66         0         0         0          0        0.0          
+  train_replay  sw    50    0        0       50         0         0         0          0        0.0          
+  train_replay  tr    38    0        0       38         0         0         0          0        0.0          
+  train_replay  xh    64    0        0       64         0         0         0          0        0.0          
+  train_replay  yo    70    0        0       70         0         0         0          0        0.0          
+  train_replay  zu    60    0        0       60         0         0         0          0        0.0          
+  train_target  kab   1843  0        0       0          1843      0         0          0        0.0          
+  train_twin    kab   4350  0        0       0          4350      0         0          0        0.0          
+Checks:
+  check        outcome      findings  note                 what                                                                  
+  relation     FAIL         6193                           prompt-target relation of every row                                   
+  boundary     UNSUPPORTED  0         no continuation row  continuation boundaries (gap, prompt / target duration, cut: estimate)
+  transcript   WARN         573                            target transcript consistency (heuristics)                            
+  speaker      PASS         0                              prompt speaker == target speaker                                      
+  composition  PASS         0                              relation classes per role and language                                
+  integrity    PASS         0                              paths and audio                                                       
+Transcript checks are heuristics (WARNING at most); cut-in-speech is an energy estimate.
+Integrity (hard failures; MEASURED):
+  [FAIL] 6193 rows: another recording, speaker kab-7a3f7f16fdad vs prompt speaker kab-85b425b3e3e0 (prompt_speaker field) (first example)
+      -> use a prompt of the target's speaker
+Statistical findings (STATISTICAL: deviations, not causes):
+  [WARNING] HEURISTIC (transcript consistency; flags rows to read, never fails them): 6.184 transcript units per target second vs the language median 10.938 (x0.57); a transcript of the whole recording on a shorter target gives a high rate
+      -> check that the transcript matches the target segment
+  [WARNING] HEURISTIC (transcript consistency; flags rows to read, never fails them): 4.08 transcript units per target second vs the language median 11.024 (x0.37); a transcript of the whole recording on a shorter target gives a high rate
+      -> check that the transcript matches the target segment
+  [WARNING] 2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 6.108 transcript units per target second vs the language median 11.165 (x0.55); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] 6 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 22.528 transcript units per target second vs the language median 13.436 (x1.68); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] 2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 5.572 transcript units per target second vs the language median 9.719 (x0.57); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] 2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 3.113 transcript units per target second vs the language median 8.842 (x0.35); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] 2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 18.155 transcript units per target second vs the language median 10.776 (x1.68); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] HEURISTIC (transcript consistency; flags rows to read, never fails them): 6.778 transcript units per target second vs the language median 11.626 (x0.58); a transcript of the whole recording on a shorter target gives a high rate
+      -> check that the transcript matches the target segment
+  [WARNING] 532 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 3.205 transcript units per target second vs the language median 6.143 (x0.52); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] HEURISTIC (transcript consistency; flags rows to read, never fails them): 14.225 transcript units per target second vs the language median 8.561 (x1.66); a transcript of the whole recording on a shorter target gives a high rate
+      -> check that the transcript matches the target segment
+  [WARNING] 2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 7.107 transcript units per target second vs the language median 12.369 (x0.57); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] 5 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 6.767 transcript units per target second vs the language median 11.312 (x0.60); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] 2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 6.673 transcript units per target second vs the language median 11.734 (x0.57); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] HEURISTIC (transcript consistency; flags rows to read, never fails them): 5.17 transcript units per target second vs the language median 8.508 (x0.61); a transcript of the whole recording on a shorter target gives a high rate
+      -> check that the transcript matches the target segment
+  [WARNING] 2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 4.698 transcript units per target second vs the language median 8.388 (x0.56); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] 3 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 7.238 transcript units per target second vs the language median 12.342 (x0.59); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] HEURISTIC (transcript consistency; flags rows to read, never fails them): 4.938 transcript units per target second vs the language median 9.048 (x0.55); a transcript of the whole recording on a shorter target gives a high rate
+      -> check that the transcript matches the target segment
+  [WARNING] 6 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 13.736 transcript units per target second vs the language median 8.199 (x1.68); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+  [WARNING] HEURISTIC (transcript consistency; flags rows to read, never fails them): 4.07 transcript units per target second vs the language median 6.833 (x0.60); a transcript of the whole recording on a shorter target gives a high rate
+      -> check that the transcript matches the target segment
+VERDICT: FAIL
+Next step: fix every FAIL line (hard integrity or a failed gate) and re-run; FAIL is never downgraded.

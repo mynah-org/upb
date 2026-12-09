@@ -1,0 +1,229 @@
+{
+  "status": "COMPLETE",
+  "schema": "upb-acquisition-free-running/1",
+  "effective_config": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 60,
+    "voice_sec": 5.0
+  },
+  "serving_defaults": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  },
+  "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "plan_sha256": "5fac76b33a2ac5dc260b1b8b824d012454bf3fc8b3197f91f30bcc16b7843b4e",
+  "models": {
+    "base": {},
+    "lora1500s2": {
+      "path": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3s2-ta2-lora-20261203T180554Z/train/delta_001500.safetensors",
+      "arm": "lora",
+      "step": 1500,
+      "rank": null
+    }
+  },
+  "seeds": [
+    11
+  ],
+  "references": [
+    {
+      "filename": "tag_07879_01780930511",
+      "language": "ta",
+      "ipa": "kˈaːlirˌʉdib pˈoːʈʈiɡˌʌɭil ˈard͡ʒenɖˌinaː pˈʌɹaːɡˌʉveː ˈaɳiɡʌɭ tˈoːlvi",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01780930511.wav",
+      "target": {
+        "ref_index": 47,
+        "want": "ɭ",
+        "avoid": "l"
+      }
+    },
+    {
+      "filename": "taf_06958_01311859164",
+      "language": "ta",
+      "ipa": "ˈaɪeːes ˈamaɪppˌʉkkʉ ʲˈediɹˌaːɡʌ pˈoɹʉɭˌaːdaːɹʌd tˈʌɖaɪ vˈidikkʌ ˈaɪnaː tˈiːrmaːnʌm",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06958_01311859164.wav",
+      "target": {
+        "ref_index": 28,
+        "want": "ɭ",
+        "avoid": "l"
+      }
+    },
+    {
+      "filename": "taf_07064_01517441626",
+      "language": "ta",
+      "ipa": "vˈenizˌʉveːlˌaːvil ˈanaɪvˌʌɹʉkkʉm vˈiːɖʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01517441626.wav",
+      "target": {
+        "ref_index": 14,
+        "want": "l",
+        "avoid": "ɭ"
+      }
+    },
+    {
+      "filename": "tag_03191_01326945414",
+      "language": "ta",
+      "ipa": "ʲˈennʌ nˈʌɖt͡ʃʌttˌiɹʌm ʲˈenrʉdaːn kˈeːɖkʌppˌʌɖʉɡˌirʌdʉ",
+      "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01326945414.wav"
+    }
+  ],
+  "records": [
+    {
+      "condition": "base@eval_seen_word",
+      "model": "base",
+      "role": "eval_seen_word",
+      "filename": "tag_07879_01780930511",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "kˈaːlirˌʉdib pˈoːʈʈiɡˌʌɭil ˈard͡ʒenɖˌinaː pˈʌɹaːɡˌʉveː ˈaɳiɡʌɭ tˈoːlvi",
+      "seed": 11,
+      "file": "wav/base__eval_seen_word__tag_07879_01780930511__s11.wav",
+      "frames": 57,
+      "hit_max_frames": false,
+      "duration_s": 4.56,
+      "elapsed_s": 0.9417259693145752,
+      "target": {
+        "ref_index": 47,
+        "want": "ɭ",
+        "avoid": "l"
+      }
+    },
+    {
+      "condition": "base@eval_novel_word",
+      "model": "base",
+      "role": "eval_novel_word",
+      "filename": "taf_06958_01311859164",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "ˈaɪeːes ˈamaɪppˌʉkkʉ ʲˈediɹˌaːɡʌ pˈoɹʉɭˌaːdaːɹʌd tˈʌɖaɪ vˈidikkʌ ˈaɪnaː tˈiːrmaːnʌm",
+      "seed": 11,
+      "file": "wav/base__eval_novel_word__taf_06958_01311859164__s11.wav",
+      "frames": 60,
+      "hit_max_frames": true,
+      "duration_s": 4.8,
+      "elapsed_s": 0.8729958534240723,
+      "target": {
+        "ref_index": 28,
+        "want": "ɭ",
+        "avoid": "l"
+      }
+    },
+    {
+      "condition": "base@eval_twin",
+      "model": "base",
+      "role": "eval_twin",
+      "filename": "taf_07064_01517441626",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "vˈenizˌʉveːlˌaːvil ˈanaɪvˌʌɹʉkkʉm vˈiːɖʉ",
+      "seed": 11,
+      "file": "wav/base__eval_twin__taf_07064_01517441626__s11.wav",
+      "frames": 53,
+      "hit_max_frames": false,
+      "duration_s": 4.24,
+      "elapsed_s": 0.7823715209960938,
+      "target": {
+        "ref_index": 14,
+        "want": "l",
+        "avoid": "ɭ"
+      }
+    },
+    {
+      "condition": "base@eval_replay",
+      "model": "base",
+      "role": "eval_replay",
+      "filename": "tag_03191_01326945414",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "ʲˈennʌ nˈʌɖt͡ʃʌttˌiɹʌm ʲˈenrʉdaːn kˈeːɖkʌppˌʌɖʉɡˌirʌdʉ",
+      "seed": 11,
+      "file": "wav/base__eval_replay__tag_03191_01326945414__s11.wav",
+      "frames": 44,
+      "hit_max_frames": false,
+      "duration_s": 3.52,
+      "elapsed_s": 0.664252758026123
+    },
+    {
+      "condition": "lora1500s2@eval_seen_word",
+      "model": "lora1500s2",
+      "role": "eval_seen_word",
+      "filename": "tag_07879_01780930511",
+      "language": "ta",
+      "speaker": "ta-tag07879",
+      "ipa": "kˈaːlirˌʉdib pˈoːʈʈiɡˌʌɭil ˈard͡ʒenɖˌinaː pˈʌɹaːɡˌʉveː ˈaɳiɡʌɭ tˈoːlvi",
+      "seed": 11,
+      "file": "wav/lora1500s2__eval_seen_word__tag_07879_01780930511__s11.wav",
+      "frames": 44,
+      "hit_max_frames": false,
+      "duration_s": 3.52,
+      "elapsed_s": 0.6800394058227539,
+      "target": {
+        "ref_index": 47,
+        "want": "ɭ",
+        "avoid": "l"
+      }
+    },
+    {
+      "condition": "lora1500s2@eval_novel_word",
+      "model": "lora1500s2",
+      "role": "eval_novel_word",
+      "filename": "taf_06958_01311859164",
+      "language": "ta",
+      "speaker": "ta-taf06958",
+      "ipa": "ˈaɪeːes ˈamaɪppˌʉkkʉ ʲˈediɹˌaːɡʌ pˈoɹʉɭˌaːdaːɹʌd tˈʌɖaɪ vˈidikkʌ ˈaɪnaː tˈiːrmaːnʌm",
+      "seed": 11,
+      "file": "wav/lora1500s2__eval_novel_word__taf_06958_01311859164__s11.wav",
+      "frames": 49,
+      "hit_max_frames": false,
+      "duration_s": 3.92,
+      "elapsed_s": 0.7427234649658203,
+      "target": {
+        "ref_index": 28,
+        "want": "ɭ",
+        "avoid": "l"
+      }
+    },
+    {
+      "condition": "lora1500s2@eval_twin",
+      "model": "lora1500s2",
+      "role": "eval_twin",
+      "filename": "taf_07064_01517441626",
+      "language": "ta",
+      "speaker": "ta-taf07064",
+      "ipa": "vˈenizˌʉveːlˌaːvil ˈanaɪvˌʌɹʉkkʉm vˈiːɖʉ",
+      "seed": 11,
+      "file": "wav/lora1500s2__eval_twin__taf_07064_01517441626__s11.wav",
+      "frames": 27,
+      "hit_max_frames": false,
+      "duration_s": 2.16,
+      "elapsed_s": 0.4238283634185791,
+      "target": {
+        "ref_index": 14,
+        "want": "l",
+        "avoid": "ɭ"
+      }
+    },
+    {
+      "condition": "lora1500s2@eval_replay",
+      "model": "lora1500s2",
+      "role": "eval_replay",
+      "filename": "tag_03191_01326945414",
+      "language": "ta",
+      "speaker": "ta-tag03191",
+      "ipa": "ʲˈennʌ nˈʌɖt͡ʃʌttˌiɹʌm ʲˈenrʉdaːn kˈeːɖkʌppˌʌɖʉɡˌirʌdʉ",
+      "seed": 11,
+      "file": "wav/lora1500s2__eval_replay__tag_03191_01326945414__s11.wav",
+      "frames": 27,
+      "hit_max_frames": false,
+      "duration_s": 2.16,
+      "elapsed_s": 0.4172248840332031
+    }
+  ]
+}

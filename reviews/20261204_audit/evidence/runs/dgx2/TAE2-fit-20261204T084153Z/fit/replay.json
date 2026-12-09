@@ -1,0 +1,448 @@
+{
+ "labelled": {
+  "fit|word|ok": 22,
+  "fit|carrier|ok": 36,
+  "fit|word|asr_mismatch": 11,
+  "eval|word|ok": 12,
+  "eval|carrier|ok": 22,
+  "eval|word|asr_mismatch": 4,
+  "eval|carrier|asr_mismatch": 2,
+  "fit|carrier|asr_mismatch": 2,
+  "eval|short_sentence|ok": 3,
+  "fit|short_sentence|ok": 5,
+  "fit|short_sentence|asr_mismatch": 1,
+  "eval|short_sentence|asr_mismatch": 1,
+  "eval|sentence|last_phone_not_aligned": 4,
+  "fit|sentence|asr_mismatch": 10,
+  "fit|sentence|ok": 45,
+  "fit|sentence|last_phone_not_aligned": 6,
+  "eval|sentence|ok": 14,
+  "eval|sentence|asr_mismatch": 4,
+  "fit|ta_short|ok": 34,
+  "fit|ta_short|asr_mismatch": 17,
+  "fit|ta_short|last_phone_not_aligned": 9,
+  "fit|ta_sentence|ok": 29,
+  "fit|ta_sentence|asr_mismatch": 8,
+  "fit|ta_sentence|last_phone_not_aligned": 3
+ },
+ "replay": {
+  "fit|ALL|all|adapted": {
+   "orig": {
+    "n": 171,
+    "early": 0.012,
+    "late_gt_0.6s": 0.058,
+    "never": 2,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 171,
+    "early": 0.018,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.16
+   }
+  },
+  "fit|ALL|all|all": {
+   "orig": {
+    "n": 171,
+    "early": 0.012,
+    "late_gt_0.6s": 0.058,
+    "never": 2,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 171,
+    "early": 0.018,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.16
+   }
+  },
+  "fit|ALL|cfg2|all": {
+   "orig": {
+    "n": 171,
+    "early": 0.012,
+    "late_gt_0.6s": 0.058,
+    "never": 2,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 171,
+    "early": 0.018,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.16
+   }
+  },
+  "fit|carrier|all|all": {
+   "orig": {
+    "n": 36,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 36,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.12
+   }
+  },
+  "fit|carrier|cfg2|adapted": {
+   "orig": {
+    "n": 36,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 36,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.12
+   }
+  },
+  "fit|sentence|all|all": {
+   "orig": {
+    "n": 45,
+    "early": 0.0,
+    "late_gt_0.6s": 0.222,
+    "never": 2,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 45,
+    "early": 0.044,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.16
+   }
+  },
+  "fit|sentence|cfg2|adapted": {
+   "orig": {
+    "n": 45,
+    "early": 0.0,
+    "late_gt_0.6s": 0.222,
+    "never": 2,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 45,
+    "early": 0.044,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.16
+   }
+  },
+  "fit|short_sentence|all|all": {
+   "orig": {
+    "n": 5,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.23
+   },
+   "refit": {
+    "n": 5,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.15
+   }
+  },
+  "fit|short_sentence|cfg2|adapted": {
+   "orig": {
+    "n": 5,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.23
+   },
+   "refit": {
+    "n": 5,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.15
+   }
+  },
+  "fit|ta_sentence|all|all": {
+   "orig": {
+    "n": 29,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.2
+   },
+   "refit": {
+    "n": 29,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.12
+   }
+  },
+  "fit|ta_sentence|cfg2|adapted": {
+   "orig": {
+    "n": 29,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.2
+   },
+   "refit": {
+    "n": 29,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.12
+   }
+  },
+  "fit|ta_short|all|all": {
+   "orig": {
+    "n": 34,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 34,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.16
+   }
+  },
+  "fit|ta_short|cfg2|adapted": {
+   "orig": {
+    "n": 34,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 34,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.16
+   }
+  },
+  "fit|word|all|all": {
+   "orig": {
+    "n": 22,
+    "early": 0.091,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 22,
+    "early": 0.045,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.17
+   }
+  },
+  "fit|word|cfg2|adapted": {
+   "orig": {
+    "n": 22,
+    "early": 0.091,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 22,
+    "early": 0.045,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.17
+   }
+  },
+  "eval|ALL|all|adapted": {
+   "orig": {
+    "n": 51,
+    "early": 0.02,
+    "late_gt_0.6s": 0.039,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 51,
+    "early": 0.039,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.17
+   }
+  },
+  "eval|ALL|all|all": {
+   "orig": {
+    "n": 51,
+    "early": 0.02,
+    "late_gt_0.6s": 0.039,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 51,
+    "early": 0.039,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.17
+   }
+  },
+  "eval|ALL|cfg2|all": {
+   "orig": {
+    "n": 51,
+    "early": 0.02,
+    "late_gt_0.6s": 0.039,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 51,
+    "early": 0.039,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.17
+   }
+  },
+  "eval|carrier|all|all": {
+   "orig": {
+    "n": 22,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.23
+   },
+   "refit": {
+    "n": 22,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.16
+   }
+  },
+  "eval|carrier|cfg2|adapted": {
+   "orig": {
+    "n": 22,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.23
+   },
+   "refit": {
+    "n": 22,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.16
+   }
+  },
+  "eval|sentence|all|all": {
+   "orig": {
+    "n": 14,
+    "early": 0.0,
+    "late_gt_0.6s": 0.143,
+    "never": 0,
+    "median_delay_s": 0.25
+   },
+   "refit": {
+    "n": 14,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.18
+   }
+  },
+  "eval|sentence|cfg2|adapted": {
+   "orig": {
+    "n": 14,
+    "early": 0.0,
+    "late_gt_0.6s": 0.143,
+    "never": 0,
+    "median_delay_s": 0.25
+   },
+   "refit": {
+    "n": 14,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.18
+   }
+  },
+  "eval|short_sentence|all|all": {
+   "orig": {
+    "n": 3,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.28
+   },
+   "refit": {
+    "n": 3,
+    "early": 0.333,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.12
+   }
+  },
+  "eval|short_sentence|cfg2|adapted": {
+   "orig": {
+    "n": 3,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.28
+   },
+   "refit": {
+    "n": 3,
+    "early": 0.333,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.12
+   }
+  },
+  "eval|word|all|all": {
+   "orig": {
+    "n": 12,
+    "early": 0.083,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.25
+   },
+   "refit": {
+    "n": 12,
+    "early": 0.083,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.22
+   }
+  },
+  "eval|word|cfg2|adapted": {
+   "orig": {
+    "n": 12,
+    "early": 0.083,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.25
+   },
+   "refit": {
+    "n": 12,
+    "early": 0.083,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.22
+   }
+  }
+ },
+ "l2": "1e-3",
+ "tool": "/home/gabriele/frankenstein-lab/code-px-langemb/labs/phoneme_tts/eos_head_refit.py"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "GKC-kab1c-twin-gate",
+  "worker": "dgx2",
+  "run_id": "GKC-kab1c-twin-gate-20261204T074404Z",
+  "started_at": "2026-12-04T06:44:04.621534+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/preserve_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/GKC-kab1c-twin-gate-20261204T074404Z KC-kab1c-twin-eval kab t4000 t1500 k2c4000",
+  "env_keys": [],
+  "timeout_s": 1800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/jobs/preserve_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/GKC-kab1c-twin-gate-20261204T074404Z KC-kab1c-twin-eval kab t4000 t1500 k2c4000
+
+t4000 PASS 0.010063112537603804 [-0.0017072083764795441, 0.022161490212183683] voice -0.0032 over.10 []
+t1500 PASS 0.0014352828945263017 [-0.008437062993020201, 0.011356022838725426] voice -0.0025 over.10 []
+k2c4000 PASS 0.003182746296056422 [-0.006780422567614952, 0.014277497799305365] voice -0.0024 over.10 []
+GATE PASS

@@ -1,0 +1,588 @@
+{
+ "schema": "a10-readout/1",
+ "prereg": "regression/weekend_dgx1/a10/PREREG_A10.md",
+ "donor_s2": {
+  "systems": {
+   "base": {
+    "hit": 0.201,
+    "fa": 0.069,
+    "d": 0.133
+   },
+   "a": {
+    "hit": 0.569,
+    "fa": 0.049,
+    "d": 0.52
+   },
+   "b": {
+    "hit": 0.611,
+    "fa": 0.088,
+    "d": 0.523
+   },
+   "c": {
+    "hit": 0.625,
+    "fa": 0.078,
+    "d": 0.547
+   }
+  },
+  "vs_base": {
+   "a": {
+    "delta_d": 0.388,
+    "ci95": [
+     0.233,
+     0.536
+    ],
+    "delta_fa": -0.02,
+    "delta_fa_ci95": [
+     -0.098,
+     0.059
+    ],
+    "delta_fa_upper95_one_sided": 0.045
+   },
+   "b": {
+    "delta_d": 0.39,
+    "ci95": [
+     0.246,
+     0.535
+    ],
+    "delta_fa": 0.02,
+    "delta_fa_ci95": [
+     -0.058,
+     0.094
+    ],
+    "delta_fa_upper95_one_sided": 0.083
+   },
+   "c": {
+    "delta_d": 0.414,
+    "ci95": [
+     0.25,
+     0.574
+    ],
+    "delta_fa": 0.01,
+    "delta_fa_ci95": [
+     -0.071,
+     0.094
+    ],
+    "delta_fa_upper95_one_sided": 0.077
+   }
+  },
+  "pairwise": {
+   "b-a": {
+    "delta_d": 0.002,
+    "ci95": [
+     -0.107,
+     0.118
+    ],
+    "delta_fa": 0.039,
+    "delta_fa_ci95": [
+     -0.039,
+     0.11
+    ]
+   },
+   "c-a": {
+    "delta_d": 0.026,
+    "ci95": [
+     -0.068,
+     0.124
+    ],
+    "delta_fa": 0.029,
+    "delta_fa_ci95": [
+     -0.02,
+     0.082
+    ]
+   },
+   "b-c": {
+    "delta_d": -0.024,
+    "ci95": [
+     -0.137,
+     0.094
+    ],
+    "delta_fa": 0.01,
+    "delta_fa_ci95": [
+     -0.07,
+     0.08
+    ]
+   }
+  }
+ },
+ "host_s11": {
+  "n_pairs": 104,
+  "n_units": 104,
+  "n_pairs_available": 104,
+  "systems": {
+   "base": {
+    "host": {
+     "d": 0.058,
+     "ci95": [
+      0.01,
+      0.106
+     ],
+     "hit": 0.077,
+     "fa": 0.019
+    }
+   },
+   "a": {
+    "host": {
+     "d": 0.038,
+     "ci95": [
+      0.0,
+      0.087
+     ],
+     "hit": 0.048,
+     "fa": 0.01
+    }
+   },
+   "b": {
+    "host": {
+     "d": 0.0,
+     "ci95": [
+      -0.048,
+      0.048
+     ],
+     "hit": 0.048,
+     "fa": 0.048
+    }
+   },
+   "c": {
+    "host": {
+     "d": 0.038,
+     "ci95": [
+      0.01,
+      0.077
+     ],
+     "hit": 0.048,
+     "fa": 0.01
+    }
+   }
+  },
+  "contrasts": {
+   "host|b-a": {
+    "delta_d": -0.038,
+    "ci95": [
+     -0.096,
+     0.01
+    ],
+    "rel": "~",
+    "delta_fa": 0.038,
+    "delta_fa_ci95": [
+     0.01,
+     0.077
+    ],
+    "ci95_voice_cluster": [
+     -0.094,
+     0.01
+    ]
+   },
+   "host|b-c": {
+    "delta_d": -0.038,
+    "ci95": [
+     -0.087,
+     0.0
+    ],
+    "rel": "~",
+    "delta_fa": 0.038,
+    "delta_fa_ci95": [
+     0.01,
+     0.077
+    ],
+    "ci95_voice_cluster": [
+     -0.083,
+     0.0
+    ]
+   },
+   "host|c-a": {
+    "delta_d": 0.0,
+    "ci95": [
+     -0.048,
+     0.048
+    ],
+    "rel": "~",
+    "delta_fa": 0.0,
+    "delta_fa_ci95": [
+     -0.029,
+     0.029
+    ],
+    "ci95_voice_cluster": [
+     -0.048,
+     0.045
+    ]
+   },
+   "host|a-base": {
+    "delta_d": -0.019,
+    "ci95": [
+     -0.077,
+     0.048
+    ],
+    "rel": "~",
+    "delta_fa": -0.01,
+    "delta_fa_ci95": [
+     -0.048,
+     0.019
+    ],
+    "ci95_voice_cluster": [
+     -0.079,
+     0.04
+    ]
+   },
+   "host|b-base": {
+    "delta_d": -0.058,
+    "ci95": [
+     -0.125,
+     0.0
+    ],
+    "rel": "?",
+    "delta_fa": 0.029,
+    "delta_fa_ci95": [
+     -0.01,
+     0.077
+    ],
+    "ci95_voice_cluster": [
+     -0.125,
+     0.0
+    ]
+   },
+   "host|c-base": {
+    "delta_d": -0.019,
+    "ci95": [
+     -0.067,
+     0.029
+    ],
+    "rel": "~",
+    "delta_fa": -0.01,
+    "delta_fa_ci95": [
+     -0.029,
+     0.0
+    ],
+    "ci95_voice_cluster": [
+     -0.066,
+     0.02
+    ]
+   }
+  }
+ },
+ "host_s12": {
+  "n_pairs": 104,
+  "n_units": 104,
+  "n_pairs_available": 104,
+  "systems": {
+   "base": {
+    "host": {
+     "d": 0.01,
+     "ci95": [
+      -0.019,
+      0.048
+     ],
+     "hit": 0.029,
+     "fa": 0.019
+    }
+   },
+   "a": {
+    "host": {
+     "d": 0.038,
+     "ci95": [
+      0.01,
+      0.077
+     ],
+     "hit": 0.038,
+     "fa": 0.0
+    }
+   },
+   "b": {
+    "host": {
+     "d": 0.019,
+     "ci95": [
+      -0.029,
+      0.067
+     ],
+     "hit": 0.048,
+     "fa": 0.029
+    }
+   },
+   "c": {
+    "host": {
+     "d": 0.038,
+     "ci95": [
+      0.01,
+      0.077
+     ],
+     "hit": 0.048,
+     "fa": 0.01
+    }
+   }
+  },
+  "contrasts": {
+   "host|b-a": {
+    "delta_d": -0.019,
+    "ci95": [
+     -0.087,
+     0.038
+    ],
+    "rel": "~",
+    "delta_fa": 0.029,
+    "delta_fa_ci95": [
+     0.0,
+     0.067
+    ],
+    "ci95_voice_cluster": [
+     -0.078,
+     0.039
+    ]
+   },
+   "host|b-c": {
+    "delta_d": -0.019,
+    "ci95": [
+     -0.067,
+     0.029
+    ],
+    "rel": "~",
+    "delta_fa": 0.019,
+    "delta_fa_ci95": [
+     0.0,
+     0.048
+    ],
+    "ci95_voice_cluster": [
+     -0.065,
+     0.028
+    ]
+   },
+   "host|c-a": {
+    "delta_d": 0.0,
+    "ci95": [
+     -0.038,
+     0.038
+    ],
+    "rel": "~",
+    "delta_fa": 0.01,
+    "delta_fa_ci95": [
+     0.0,
+     0.029
+    ],
+    "ci95_voice_cluster": [
+     -0.038,
+     0.04
+    ]
+   },
+   "host|a-base": {
+    "delta_d": 0.029,
+    "ci95": [
+     -0.019,
+     0.087
+    ],
+    "rel": "~",
+    "delta_fa": -0.019,
+    "delta_fa_ci95": [
+     -0.048,
+     0.0
+    ],
+    "ci95_voice_cluster": [
+     -0.019,
+     0.078
+    ]
+   },
+   "host|b-base": {
+    "delta_d": 0.01,
+    "ci95": [
+     -0.029,
+     0.048
+    ],
+    "rel": "~",
+    "delta_fa": 0.01,
+    "delta_fa_ci95": [
+     -0.019,
+     0.048
+    ],
+    "ci95_voice_cluster": [
+     -0.03,
+     0.051
+    ]
+   },
+   "host|c-base": {
+    "delta_d": 0.029,
+    "ci95": [
+     -0.01,
+     0.077
+    ],
+    "rel": "~",
+    "delta_fa": -0.01,
+    "delta_fa_ci95": [
+     -0.029,
+     0.0
+    ],
+    "ci95_voice_cluster": [
+     -0.01,
+     0.071
+    ]
+   }
+  }
+ },
+ "host_pooled": {
+  "n_pairs": 208,
+  "n_units": 104,
+  "n_pairs_available": 208,
+  "systems": {
+   "base": {
+    "host": {
+     "d": 0.034,
+     "ci95": [
+      0.0,
+      0.072
+     ],
+     "hit": 0.053,
+     "fa": 0.019
+    }
+   },
+   "a": {
+    "host": {
+     "d": 0.038,
+     "ci95": [
+      0.01,
+      0.072
+     ],
+     "hit": 0.043,
+     "fa": 0.005
+    }
+   },
+   "b": {
+    "host": {
+     "d": 0.01,
+     "ci95": [
+      -0.029,
+      0.048
+     ],
+     "hit": 0.048,
+     "fa": 0.038
+    }
+   },
+   "c": {
+    "host": {
+     "d": 0.038,
+     "ci95": [
+      0.01,
+      0.072
+     ],
+     "hit": 0.048,
+     "fa": 0.01
+    }
+   }
+  },
+  "contrasts": {
+   "host|b-a": {
+    "delta_d": -0.029,
+    "ci95": [
+     -0.077,
+     0.01
+    ],
+    "rel": "~",
+    "delta_fa": 0.034,
+    "delta_fa_ci95": [
+     0.01,
+     0.067
+    ],
+    "ci95_voice_cluster": [
+     -0.073,
+     0.01
+    ]
+   },
+   "host|b-c": {
+    "delta_d": -0.029,
+    "ci95": [
+     -0.072,
+     0.01
+    ],
+    "rel": "~",
+    "delta_fa": 0.029,
+    "delta_fa_ci95": [
+     0.005,
+     0.058
+    ],
+    "ci95_voice_cluster": [
+     -0.064,
+     0.005
+    ]
+   },
+   "host|c-a": {
+    "delta_d": 0.0,
+    "ci95": [
+     -0.024,
+     0.024
+    ],
+    "rel": "~",
+    "delta_fa": 0.005,
+    "delta_fa_ci95": [
+     -0.01,
+     0.024
+    ],
+    "ci95_voice_cluster": [
+     -0.023,
+     0.024
+    ]
+   },
+   "host|a-base": {
+    "delta_d": 0.005,
+    "ci95": [
+     -0.029,
+     0.043
+    ],
+    "rel": "~",
+    "delta_fa": -0.014,
+    "delta_fa_ci95": [
+     -0.043,
+     0.005
+    ],
+    "ci95_voice_cluster": [
+     -0.03,
+     0.043
+    ]
+   },
+   "host|b-base": {
+    "delta_d": -0.024,
+    "ci95": [
+     -0.072,
+     0.024
+    ],
+    "rel": "~",
+    "delta_fa": 0.019,
+    "delta_fa_ci95": [
+     -0.01,
+     0.053
+    ],
+    "ci95_voice_cluster": [
+     -0.072,
+     0.019
+    ]
+   },
+   "host|c-base": {
+    "delta_d": 0.005,
+    "ci95": [
+     -0.029,
+     0.043
+    ],
+    "rel": "~",
+    "delta_fa": -0.01,
+    "delta_fa_ci95": [
+     -0.024,
+     0.0
+    ],
+    "ci95_voice_cluster": [
+     -0.029,
+     0.041
+    ]
+   }
+  }
+ },
+ "preserve_gates": {
+  "a": "PASS",
+  "b": "PASS",
+  "c": "PASS"
+ },
+ "verdict": "FAIL",
+ "why": [
+  "competent comparison: b ~ a and c ~ a (CI inside +-.10)"
+ ],
+ "donor_d": {
+  "a": 0.52,
+  "b": 0.523,
+  "c": 0.547
+ },
+ "speaker_diversity_reading": false,
+ "limits": "European host cells are calibrated for false alarm only: the host endpoint is a probe endpoint; an acoustic reuse claim stays INCONCLUSIVE without positive-class validation. The Arabic half uses the same 20 speakers as U7 b."
+}

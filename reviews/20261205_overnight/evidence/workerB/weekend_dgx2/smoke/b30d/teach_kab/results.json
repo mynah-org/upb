@@ -1,0 +1,98 @@
+{
+ "status": "COMPLETE",
+ "schema": "upb-acquisition-free-running/1+u7",
+ "effective_config": {
+  "temp": 0.3,
+  "cfg": 2.0,
+  "eos_threshold": -1.0,
+  "eos_countdown": 1,
+  "n_steps": 1,
+  "max_frames": 25,
+  "voice_sec": 5.0
+ },
+ "serving_defaults": {
+  "temp": 0.3,
+  "cfg": 2.0,
+  "eos_threshold": -1.0,
+  "eos_countdown": 1,
+  "n_steps": 1,
+  "max_frames": 375,
+  "voice_sec": 5.0
+ },
+ "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+ "items": "/home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/b30d/items_kab.json",
+ "models": {
+  "base": null
+ },
+ "seeds": [
+  11
+ ],
+ "conds": [
+  "host"
+ ],
+ "eos_floor": {},
+ "generator": "regression/weekend_dgx2/wk_gen.py (u7_gen.py + WK_FLOOR)",
+ "stopped": null,
+ "not_generated": [],
+ "generation_s": 12.3,
+ "references": [
+  {
+   "filename": "common_voice_kab_19047712",
+   "language": "kab",
+   "ipa": "aql i rːzˤəʁ ðəʝ uβərðˤi",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19047712.wav"
+  },
+  {
+   "filename": "common_voice_kab_21714415",
+   "language": "kab",
+   "ipa": "ð awəzʁi að θ θrəβħəðˤ",
+   "audio": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21714415.wav"
+  }
+ ],
+ "records": [
+  {
+   "condition": "base@distill_target",
+   "model": "base",
+   "role": "distill_target",
+   "filename": "common_voice_kab_19047712",
+   "language": "kab",
+   "speaker": "kab-673aaba7d1f5",
+   "ipa": "aql i rːzˤəʁ ðəʝ uβərðˤi",
+   "seed": 11,
+   "file": "wav/base__host__dst__common_voice_kab_19047712__s11.wav",
+   "frames": 25,
+   "hit_max_frames": true,
+   "duration_s": 2.0,
+   "elapsed_s": 6.004,
+   "system": "base+table",
+   "condition_h1": "host",
+   "text_id": "dst__common_voice_kab_19047712",
+   "voice": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_19047658.wav",
+   "tag": null,
+   "voice_cond": "host",
+   "eos_floor": 0
+  },
+  {
+   "condition": "base@distill_target",
+   "model": "base",
+   "role": "distill_target",
+   "filename": "common_voice_kab_21714415",
+   "language": "kab",
+   "speaker": "kab-f21bab297eb6",
+   "ipa": "ð awəzʁi að θ θrəβħəðˤ",
+   "seed": 11,
+   "file": "wav/base__host__dst__common_voice_kab_21714415__s11.wav",
+   "frames": 25,
+   "hit_max_frames": true,
+   "duration_s": 2.0,
+   "elapsed_s": 5.722,
+   "system": "base+table",
+   "condition_h1": "host",
+   "text_id": "dst__common_voice_kab_21714415",
+   "voice": "/home/gabriele/fable-upb-staging/data/kab_raw/wav/common_voice_kab_21714138.wav",
+   "tag": null,
+   "voice_cond": "host",
+   "eos_floor": 0
+  }
+ ]
+}

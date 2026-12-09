@@ -1,0 +1,621 @@
+{
+ "rule": "ER2 step 1 (CPU, existing outputs only): where do the ~7 % shorter replay outputs of KC t4000 / K2 k2c4000 come from?\nusage: er2_decompose.py GEN_DIR STIT_DIR OUT.json MODEL [MODEL ...]   (reference = base; role eval_replay)\nPer (item, seed) pair, model vs base: duration split into lead + active span + trail (STIT energy estimates; active\nspan = duration - lead - trail, includes internal pauses), recognised phones (hyp length) vs reference length, phones\nper second of active span (recogniser rate), last-word / last-phone reached (hyp covers the reference tail: the last\nreference phone appears among the last 3 hypothesis phones), EOS-relevant: trail share. Bootstrap over items (2000).\nReading (fixed before looking): TRUNCATION if the hyp/ref length ratio falls by >= .05 or tail-reached falls by >= .05\n(lower CI bound > 0 for the drop) ; RATE if the active span shortens by >= 4 % with hyp/ref within +-.03 and the\nphones-per-second rise; TRAIL if >= 50 % of the duration loss is trail + lead; else MIXED.",
+ "models": {
+  "t4000": {
+   "n_pairs": 404,
+   "n_items": 202,
+   "dur_rel": [
+    -0.0687,
+    -0.1025,
+    -0.034
+   ],
+   "d_lead_s": [
+    -0.0386,
+    -0.0726,
+    -0.0125
+   ],
+   "d_trail_s": [
+    -0.723,
+    -1.1601,
+    -0.3445
+   ],
+   "d_span_s": [
+    -0.2558,
+    -0.6502,
+    0.0307
+   ],
+   "span_rel": [
+    4.9266,
+    0.0055,
+    14.5966
+   ],
+   "d_dur_s": [
+    -1.0313,
+    -1.5733,
+    -0.5648
+   ],
+   "d_hyp_ref": [
+    0.0115,
+    0.0019,
+    0.0221
+   ],
+   "pps_rel": [
+    0.2702,
+    0.0323,
+    0.6917
+   ],
+   "d_tail_reached": [
+    0.0272,
+    -0.0124,
+    0.0693
+   ],
+   "d_per": [
+    0.0062,
+    -0.003,
+    0.0162
+   ],
+   "d_maxpause_s": [
+    -0.1805,
+    -0.4689,
+    0.0108
+   ],
+   "base_level": {
+    "dur": 5.692,
+    "lead": 0.231,
+    "trail": 1.287,
+    "span": 4.275,
+    "hyp_ref": 0.95,
+    "pps": 979.825,
+    "tail": 0.547
+   },
+   "share_of_loss_in_lead_trail": 0.738,
+   "verdict": "TRAIL",
+   "by_language": {
+    "am": {
+     "n": 20,
+     "dur_rel": 0.105,
+     "span_rel": 94.875,
+     "d_trail": 0.553,
+     "d_hyp_ref": 0.025,
+     "pps_rel": 3.921,
+     "d_tail": 0.05
+    },
+    "cs": {
+     "n": 14,
+     "dur_rel": -0.316,
+     "span_rel": 0.006,
+     "d_trail": -4.541,
+     "d_hyp_ref": 0.008,
+     "pps_rel": 0.005,
+     "d_tail": 0.071
+    },
+    "de": {
+     "n": 20,
+     "dur_rel": 0.146,
+     "span_rel": 0.099,
+     "d_trail": 0.208,
+     "d_hyp_ref": 0.044,
+     "pps_rel": -0.025,
+     "d_tail": 0.0
+    },
+    "en": {
+     "n": 20,
+     "dur_rel": 0.077,
+     "span_rel": 0.063,
+     "d_trail": 0.031,
+     "d_hyp_ref": 0.004,
+     "pps_rel": -0.042,
+     "d_tail": 0.15
+    },
+    "es": {
+     "n": 20,
+     "dur_rel": -0.015,
+     "span_rel": -0.017,
+     "d_trail": 0.023,
+     "d_hyp_ref": 0.025,
+     "pps_rel": 0.045,
+     "d_tail": -0.05
+    },
+    "et": {
+     "n": 18,
+     "dur_rel": -0.056,
+     "span_rel": 2.767,
+     "d_trail": -0.32,
+     "d_hyp_ref": 0.007,
+     "pps_rel": -0.086,
+     "d_tail": -0.056
+    },
+    "fr": {
+     "n": 20,
+     "dur_rel": -0.001,
+     "span_rel": 0.014,
+     "d_trail": 0.051,
+     "d_hyp_ref": 0.033,
+     "pps_rel": 0.035,
+     "d_tail": -0.1
+    },
+    "ha": {
+     "n": 20,
+     "dur_rel": -0.109,
+     "span_rel": 0.031,
+     "d_trail": -0.56,
+     "d_hyp_ref": 0.007,
+     "pps_rel": -0.013,
+     "d_tail": 0.2
+    },
+    "hi": {
+     "n": 20,
+     "dur_rel": -0.028,
+     "span_rel": -0.011,
+     "d_trail": -0.034,
+     "d_hyp_ref": 0.008,
+     "pps_rel": 0.134,
+     "d_tail": 0.15
+    },
+    "it": {
+     "n": 20,
+     "dur_rel": 0.035,
+     "span_rel": 0.018,
+     "d_trail": 0.22,
+     "d_hyp_ref": 0.033,
+     "pps_rel": 0.029,
+     "d_tail": 0.0
+    },
+    "ko": {
+     "n": 16,
+     "dur_rel": -0.229,
+     "span_rel": -0.008,
+     "d_trail": -3.604,
+     "d_hyp_ref": -0.013,
+     "pps_rel": -0.003,
+     "d_tail": 0.0
+    },
+    "lg": {
+     "n": 10,
+     "dur_rel": -0.294,
+     "span_rel": -0.016,
+     "d_trail": -5.784,
+     "d_hyp_ref": 0.017,
+     "pps_rel": 0.041,
+     "d_tail": -0.2
+    },
+    "nl": {
+     "n": 18,
+     "dur_rel": -0.002,
+     "span_rel": -0.027,
+     "d_trail": 0.152,
+     "d_hyp_ref": -0.009,
+     "pps_rel": 0.028,
+     "d_tail": 0.0
+    },
+    "pl": {
+     "n": 20,
+     "dur_rel": 0.103,
+     "span_rel": 0.1,
+     "d_trail": 0.096,
+     "d_hyp_ref": 0.077,
+     "pps_rel": 0.029,
+     "d_tail": 0.0
+    },
+    "pt": {
+     "n": 20,
+     "dur_rel": -0.035,
+     "span_rel": -0.037,
+     "d_trail": 0.048,
+     "d_hyp_ref": -0.004,
+     "pps_rel": 0.043,
+     "d_tail": 0.05
+    },
+    "ru": {
+     "n": 14,
+     "dur_rel": -0.192,
+     "span_rel": -0.066,
+     "d_trail": -0.597,
+     "d_hyp_ref": -0.006,
+     "pps_rel": 0.071,
+     "d_tail": -0.071
+    },
+    "rw": {
+     "n": 6,
+     "dur_rel": 0.035,
+     "span_rel": 0.114,
+     "d_trail": -0.24,
+     "d_hyp_ref": -0.052,
+     "pps_rel": -0.093,
+     "d_tail": 0.167
+    },
+    "sn": {
+     "n": 20,
+     "dur_rel": -0.241,
+     "span_rel": -0.06,
+     "d_trail": -0.848,
+     "d_hyp_ref": -0.028,
+     "pps_rel": 0.334,
+     "d_tail": 0.25
+    },
+    "sw": {
+     "n": 16,
+     "dur_rel": -0.05,
+     "span_rel": -0.033,
+     "d_trail": -0.158,
+     "d_hyp_ref": -0.039,
+     "pps_rel": 0.005,
+     "d_tail": 0.062
+    },
+    "tr": {
+     "n": 14,
+     "dur_rel": 0.004,
+     "span_rel": 0.032,
+     "d_trail": -0.03,
+     "d_hyp_ref": 0.004,
+     "pps_rel": 0.262,
+     "d_tail": -0.071
+    },
+    "xh": {
+     "n": 20,
+     "dur_rel": -0.114,
+     "span_rel": 1.999,
+     "d_trail": 0.007,
+     "d_hyp_ref": -0.016,
+     "pps_rel": 0.689,
+     "d_tail": 0.0
+    },
+    "yo": {
+     "n": 20,
+     "dur_rel": -0.356,
+     "span_rel": 0.025,
+     "d_trail": -3.591,
+     "d_hyp_ref": 0.057,
+     "pps_rel": 0.052,
+     "d_tail": 0.05
+    },
+    "zu": {
+     "n": 18,
+     "dur_rel": -0.208,
+     "span_rel": -0.025,
+     "d_trail": -1.186,
+     "d_hyp_ref": 0.016,
+     "pps_rel": 0.054,
+     "d_tail": -0.111
+    }
+   },
+   "by_length": {
+    "short": {
+     "n": 138,
+     "dur_rel": -0.113,
+     "span_rel": 0.663,
+     "d_trail": -1.037,
+     "d_hyp_ref": 0.016,
+     "pps_rel": 0.161,
+     "d_tail": 0.043
+    },
+    "mid": {
+     "n": 136,
+     "dur_rel": -0.081,
+     "span_rel": 13.958,
+     "d_trail": -0.601,
+     "d_hyp_ref": 0.017,
+     "pps_rel": 0.09,
+     "d_tail": 0.022
+    },
+    "long": {
+     "n": 130,
+     "dur_rel": -0.009,
+     "span_rel": 0.004,
+     "d_trail": -0.517,
+     "d_hyp_ref": 0.002,
+     "pps_rel": 0.575,
+     "d_tail": 0.015
+    }
+   }
+  },
+  "k2c4000": {
+   "n_pairs": 404,
+   "n_items": 202,
+   "dur_rel": [
+    -0.078,
+    -0.1115,
+    -0.0435
+   ],
+   "d_lead_s": [
+    -0.0531,
+    -0.087,
+    -0.0267
+   ],
+   "d_trail_s": [
+    -0.8072,
+    -1.2617,
+    -0.4188
+   ],
+   "d_span_s": [
+    -0.2197,
+    -0.6047,
+    0.0651
+   ],
+   "span_rel": [
+    6.908,
+    0.1467,
+    19.9826
+   ],
+   "d_dur_s": [
+    -1.0588,
+    -1.6113,
+    -0.5776
+   ],
+   "d_hyp_ref": [
+    0.0108,
+    0.0021,
+    0.0194
+   ],
+   "pps_rel": [
+    0.0698,
+    0.0021,
+    0.1644
+   ],
+   "d_tail_reached": [
+    0.0347,
+    -0.005,
+    0.0743
+   ],
+   "d_per": [
+    0.0004,
+    -0.0077,
+    0.0089
+   ],
+   "d_maxpause_s": [
+    -0.1731,
+    -0.4576,
+    0.018
+   ],
+   "base_level": {
+    "dur": 5.692,
+    "lead": 0.231,
+    "trail": 1.287,
+    "span": 4.275,
+    "hyp_ref": 0.95,
+    "pps": 979.825,
+    "tail": 0.547
+   },
+   "share_of_loss_in_lead_trail": 0.813,
+   "verdict": "TRAIL",
+   "by_language": {
+    "am": {
+     "n": 20,
+     "dur_rel": 0.105,
+     "span_rel": 134.557,
+     "d_trail": -0.33,
+     "d_hyp_ref": 0.028,
+     "pps_rel": -0.184,
+     "d_tail": 0.2
+    },
+    "cs": {
+     "n": 14,
+     "dur_rel": -0.31,
+     "span_rel": 0.01,
+     "d_trail": -4.527,
+     "d_hyp_ref": 0.013,
+     "pps_rel": 0.006,
+     "d_tail": 0.0
+    },
+    "de": {
+     "n": 20,
+     "dur_rel": 0.108,
+     "span_rel": 0.094,
+     "d_trail": 0.084,
+     "d_hyp_ref": 0.04,
+     "pps_rel": -0.026,
+     "d_tail": -0.05
+    },
+    "en": {
+     "n": 20,
+     "dur_rel": 0.067,
+     "span_rel": 0.062,
+     "d_trail": 0.009,
+     "d_hyp_ref": 0.007,
+     "pps_rel": -0.04,
+     "d_tail": 0.05
+    },
+    "es": {
+     "n": 20,
+     "dur_rel": -0.025,
+     "span_rel": -0.027,
+     "d_trail": 0.011,
+     "d_hyp_ref": 0.008,
+     "pps_rel": 0.042,
+     "d_tail": -0.05
+    },
+    "et": {
+     "n": 18,
+     "dur_rel": -0.056,
+     "span_rel": 3.226,
+     "d_trail": -0.338,
+     "d_hyp_ref": 0.001,
+     "pps_rel": -0.093,
+     "d_tail": 0.0
+    },
+    "fr": {
+     "n": 20,
+     "dur_rel": -0.024,
+     "span_rel": -0.019,
+     "d_trail": 0.048,
+     "d_hyp_ref": 0.004,
+     "pps_rel": 0.041,
+     "d_tail": 0.05
+    },
+    "ha": {
+     "n": 20,
+     "dur_rel": -0.094,
+     "span_rel": 0.049,
+     "d_trail": -0.552,
+     "d_hyp_ref": 0.043,
+     "pps_rel": 0.003,
+     "d_tail": 0.2
+    },
+    "hi": {
+     "n": 20,
+     "dur_rel": -0.064,
+     "span_rel": -0.041,
+     "d_trail": -0.062,
+     "d_hyp_ref": -0.007,
+     "pps_rel": 0.145,
+     "d_tail": 0.05
+    },
+    "it": {
+     "n": 20,
+     "dur_rel": 0.01,
+     "span_rel": 0.021,
+     "d_trail": 0.057,
+     "d_hyp_ref": 0.011,
+     "pps_rel": 0.006,
+     "d_tail": -0.05
+    },
+    "ko": {
+     "n": 16,
+     "dur_rel": -0.226,
+     "span_rel": -0.004,
+     "d_trail": -3.798,
+     "d_hyp_ref": -0.01,
+     "pps_rel": -0.004,
+     "d_tail": 0.0
+    },
+    "lg": {
+     "n": 10,
+     "dur_rel": -0.346,
+     "span_rel": -0.006,
+     "d_trail": -6.07,
+     "d_hyp_ref": 0.033,
+     "pps_rel": 0.05,
+     "d_tail": -0.1
+    },
+    "nl": {
+     "n": 18,
+     "dur_rel": 0.037,
+     "span_rel": 0.017,
+     "d_trail": 0.124,
+     "d_hyp_ref": 0.016,
+     "pps_rel": 0.016,
+     "d_tail": 0.0
+    },
+    "pl": {
+     "n": 20,
+     "dur_rel": 0.06,
+     "span_rel": 0.049,
+     "d_trail": 0.093,
+     "d_hyp_ref": 0.046,
+     "pps_rel": 0.039,
+     "d_tail": -0.1
+    },
+    "pt": {
+     "n": 20,
+     "dur_rel": -0.016,
+     "span_rel": -0.021,
+     "d_trail": 0.066,
+     "d_hyp_ref": 0.002,
+     "pps_rel": 0.029,
+     "d_tail": 0.1
+    },
+    "ru": {
+     "n": 14,
+     "dur_rel": -0.169,
+     "span_rel": -0.049,
+     "d_trail": -0.573,
+     "d_hyp_ref": 0.018,
+     "pps_rel": 0.078,
+     "d_tail": 0.0
+    },
+    "rw": {
+     "n": 6,
+     "dur_rel": -0.049,
+     "span_rel": -0.001,
+     "d_trail": -0.147,
+     "d_hyp_ref": -0.024,
+     "pps_rel": -0.007,
+     "d_tail": 0.167
+    },
+    "sn": {
+     "n": 20,
+     "dur_rel": -0.26,
+     "span_rel": -0.06,
+     "d_trail": -0.932,
+     "d_hyp_ref": -0.025,
+     "pps_rel": 0.386,
+     "d_tail": 0.2
+    },
+    "sw": {
+     "n": 16,
+     "dur_rel": -0.066,
+     "span_rel": -0.032,
+     "d_trail": -0.193,
+     "d_hyp_ref": -0.03,
+     "pps_rel": 0.011,
+     "d_tail": 0.0
+    },
+    "tr": {
+     "n": 14,
+     "dur_rel": 0.012,
+     "span_rel": 0.033,
+     "d_trail": 0.031,
+     "d_hyp_ref": -0.02,
+     "pps_rel": 0.229,
+     "d_tail": -0.143
+    },
+    "xh": {
+     "n": 20,
+     "dur_rel": -0.108,
+     "span_rel": 2.019,
+     "d_trail": -0.037,
+     "d_hyp_ref": -0.011,
+     "pps_rel": 0.666,
+     "d_tail": -0.05
+    },
+    "yo": {
+     "n": 20,
+     "dur_rel": -0.361,
+     "span_rel": 0.006,
+     "d_trail": -3.59,
+     "d_hyp_ref": 0.041,
+     "pps_rel": 0.052,
+     "d_tail": 0.15
+    },
+    "zu": {
+     "n": 18,
+     "dur_rel": -0.232,
+     "span_rel": -0.031,
+     "d_trail": -1.289,
+     "d_hyp_ref": 0.033,
+     "pps_rel": 0.08,
+     "d_tail": 0.111
+    }
+   },
+   "by_length": {
+    "short": {
+     "n": 138,
+     "dur_rel": -0.135,
+     "span_rel": 0.699,
+     "d_trail": -1.05,
+     "d_hyp_ref": 0.019,
+     "pps_rel": 0.185,
+     "d_tail": 0.043
+    },
+    "mid": {
+     "n": 136,
+     "dur_rel": -0.091,
+     "span_rel": 15.449,
+     "d_trail": -0.688,
+     "d_hyp_ref": 0.008,
+     "pps_rel": 0.026,
+     "d_tail": 0.044
+    },
+    "long": {
+     "n": 130,
+     "dur_rel": -0.003,
+     "span_rel": 4.564,
+     "d_trail": -0.675,
+     "d_hyp_ref": 0.005,
+     "pps_rel": -0.007,
+     "d_tail": 0.015
+    }
+   }
+  }
+ }
+}

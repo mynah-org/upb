@@ -1,0 +1,19 @@
+# U7 sentinel readout
+in-language kab_q q|k: base d +0.00 (hit 0.00 fa 0.00)  a d +0.00 (hit 0.00 fa 0.00)  b d +0.00 (hit 0.00 fa 0.00)  c d +0.00 (hit 0.00 fa 0.00)  d d +0.00 (hit 0.00 fa 0.00)
+   a - base: d +0.000 [0.0, 0.0]  fa +0.000 [0.0, 0.0]
+   b - base: d +0.000 [0.0, 0.0]  fa +0.000 [0.0, 0.0]
+   c - base: d +0.000 [0.0, 0.0]  fa +0.000 [0.0, 0.0]
+   d - base: d +0.000 [0.0, 0.0]  fa +0.000 [0.0, 0.0]
+in-language ar_q q|k: base d +0.00 (hit 0.00 fa 0.00)  a d +0.00 (hit 0.00 fa 0.00)  b d +0.00 (hit 0.00 fa 0.00)  c d +0.00 (hit 0.00 fa 0.00)  d d +0.00 (hit 0.00 fa 0.00)
+   a - base: d +0.000 [0.0, 0.0]  fa +0.000 [0.0, 0.0]
+   b - base: d +0.000 [0.0, 0.0]  fa +0.000 [0.0, 0.0]
+   c - base: d +0.000 [0.0, 0.0]  fa +0.000 [0.0, 0.0]
+   d - base: d +0.000 [0.0, 0.0]  fa +0.000 [0.0, 0.0]
+sentinel host-voice q|k panel (held-out units): {}
+NO_GO
+a: kab q|k delta d {'value': 0, 'ci95': [0.0, 0.0]} fa {'value': 0, 'ci95': [0.0, 0.0]} -> NOT REACHED
+b: kab q|k delta d {'value': 0, 'ci95': [0.0, 0.0]} fa {'value': 0, 'ci95': [0.0, 0.0]} -> NOT REACHED
+c: kab q|k delta d {'value': 0, 'ci95': [0.0, 0.0]} fa {'value': 0, 'ci95': [0.0, 0.0]} -> NOT REACHED
+
+readings:
+limits: probes validated on Kabyle (all pairs) and native Arabic (q|k ħ|χ ʕ|ħ ʕ|ʁ ðˤ|ð, U6); European host cells calibrated for false alarm on real host speech only; one training seed; one core draw; no listening

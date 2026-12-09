@@ -1,0 +1,12 @@
+{
+ "status": "COMPLETE",
+ "stage": "gpu",
+ "generation_status": "COMPLETE,COMPLETE,COMPLETE,COMPLETE",
+ "gates": {
+  "a": "PASS",
+  "c": "PASS",
+  "b": "PASS"
+ },
+ "gpu_stage_s": 2531,
+ "note": "CPU scoring + readout detached (a10_score.sh); verdict in regression/weekend_dgx1/a10/A10.{txt,json}"
+}

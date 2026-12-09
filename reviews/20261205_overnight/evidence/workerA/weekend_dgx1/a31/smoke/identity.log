@@ -1,0 +1,13 @@
+{
+  "status": "COMPLETE",
+  "arm": "lora",
+  "final_step": 3,
+  "rows": {
+    "target": 24,
+    "replay": 16
+  },
+  "trainable_parameters": 10411136,
+  "step0_parity_max_abs": 0.0,
+  "restoration": null
+}
+EXIT 0

@@ -1,0 +1,23 @@
+{
+  "id": "WKD2-G2PMT-READOUT",
+  "worker": "dgx2b",
+  "run_id": "WKD2-G2PMT-READOUT-20261204T231235Z",
+  "started_at": "2026-12-04T22:12:35.839708+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/g2pmt_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-G2PMT-READOUT-20261204T231235Z",
+  "env_keys": [],
+  "timeout_s": 30000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 39"
+  ],
+  "finished_at": "2026-12-05T00:37:39.851072+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-G2PMT-READOUT-20261204T231235Z/results.json",
+  "result_sha256": "8ad9baf4e7a8277a8387a37a0fa9663bb0aafbf0bb0c16ce2d7800b44b981f87",
+  "gpu_after": [
+    "0, [N/A], [N/A], 81"
+  ]
+}

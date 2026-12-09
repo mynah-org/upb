@@ -1,0 +1,244 @@
+{
+ "_meta": {
+  "what": "Kabyle (Taqbaylit) Latin orthography -> IPA as used by regression/kab_acq/kab_g2p_v2.py, with citations and the explicit list of ambiguities. The 'kab.rules' list is the STIT format (stit inventory / preflight --orthography): documented expectations checked against the IPA labels word by word, never applied to a label. 'letter_table' and 'ambiguities' are documentation for reviewers (STIT ignores them).",
+  "sources": {
+   "S1": "Wikipedia (en), 'Kabyle language', sections Phonology (consonant table, spirantisation contexts, vowels; the vowel section cites the Kabyle-French dictionary of 1982, introduction p. xxviii) and Writing system. https://en.wikipedia.org/wiki/Kabyle_language (read 2026-12-03). The consonant table and the spirantisation section carry no citation of their own.",
+   "S2": "Wikipedia (fr), 'Kabyle', sections Phonologie / Notation usuelle; cites the 1996 Inalco proposal for the Latin notation of Berber ('Proposition pour la notation usuelle a base latine du berbere', Centre de Recherche Berbere, Inalco, 1996) and the 1976 Kabyle grammar 'Tajerrumt n tmazight', pp. 15-16. https://fr.wikipedia.org/wiki/Kabyle (read 2026-12-03).",
+   "S3": "Wikipedia (en), 'Berber Latin alphabet', letter table and notes; cites 'Tira n Tmazight' (1996), pp. 6-8. https://en.wikipedia.org/wiki/Berber_Latin_alphabet (read 2026-12-03).",
+   "NOT_READ": "The primary sources (the 1996 Inalco notation, the 1982 dictionary, grammars) were NOT read directly: the table rests on three secondary encyclopaedic summaries that agree on every TARGET letter. A Kabyle-specific phonetic description (e.g. a Journal of the IPA illustration) was not found / not checked: NOT VERIFIED."
+  },
+  "category_basis": "HYPOTHESIS for every STIT rule (no reviewer has checked the cited sources); the target letters are cited by S1, S2 and S3 with the same value except where 'ambiguities' says otherwise",
+  "version": 2,
+  "v2_changes": [
+   "ḍ context flag: prev in {n, l} only (v1 also flagged a word-initial ḍ).",
+   "Written ʷ kept on its base (qʷ kʷ ...), phone flagged 'labialised', never a target (v1 deleted it).",
+   "Letter k: flags 'spirant_k_fric' (ç) and 'spirant_k_stop' (k by context or gemination) replace 'spirant_rule' for k; b d g t keep 'spirant_rule'. Consumers that accepted spirant_rule stop twins must accept spirant_k_stop for k.",
+   "UPB feature version 2 pinned (ç is c + unknown cedilla under v1)."
+  ]
+ },
+ "kab": {
+  "rules": [
+   {
+    "g": "ḥ",
+    "count": [
+     "ħ"
+    ],
+    "cite": "S1, S2, S3: ḥ = voiceless pharyngeal fricative",
+    "note": "TARGET"
+   },
+   {
+    "g": "ɛ",
+    "count": [
+     "ʕ"
+    ],
+    "cite": "S1, S2, S3: ɛ = voiced pharyngeal fricative",
+    "note": "TARGET"
+   },
+   {
+    "g": "ṭ",
+    "count": [
+     "tˤ"
+    ],
+    "cite": "S1, S2, S3: ṭ = pharyngealised (emphatic) t, a stop",
+    "note": "TARGET"
+   },
+   {
+    "g": "ṣ",
+    "count": [
+     "sˤ"
+    ],
+    "cite": "S1, S2, S3",
+    "note": "TARGET"
+   },
+   {
+    "g": "ẓ",
+    "count": [
+     "zˤ"
+    ],
+    "cite": "S1, S2, S3",
+    "note": "TARGET"
+   },
+   {
+    "g": "ḍ",
+    "count": [
+     "ðˤ"
+    ],
+    "cite": "S1, S2, S3 give the FRICATIVE ðˤ (not dˤ)",
+    "note": "TARGET (singleton, not after n / l)"
+   },
+   {
+    "g": "q",
+    "count": [
+     "q"
+    ],
+    "cite": "S1 (q, qʷ, ɢ), S2 (q, qʷ), S3 (q, qʷ or ɢ)",
+    "note": "TARGET for uvular place; voicing under-specified"
+   },
+   {
+    "g": "x",
+    "count": [
+     "χ"
+    ],
+    "cite": "S1 (χ), S2 (χ), S3 (x~χ)",
+    "note": "TARGET (thin in the backbone)"
+   },
+   {
+    "g": "ɣ",
+    "count": [
+     "ʁ"
+    ],
+    "cite": "S1 (ʁ), S2 (ʁ), S3 (ɣ~ʁ)",
+    "note": "CONTROL (ʁ present in the backbone); geminate ɣɣ = qq (S1, S2) gives no ʁ"
+   },
+   {
+    "g": "ṛ",
+    "count": [
+     "rˤ"
+    ],
+    "cite": "S1, S2, S3",
+    "note": "pharyngealised r, written only when contrastive (S3); counted, not a primary target"
+   },
+   {
+    "g": "c",
+    "count": [
+     "ʃ"
+    ],
+    "cite": "S1, S2, S3"
+   },
+   {
+    "g": "j",
+    "count": [
+     "ʒ"
+    ],
+    "cite": "S1, S2, S3"
+   },
+   {
+    "g": "č",
+    "count": [
+     "t͡ʃ"
+    ],
+    "cite": "S1, S2, S3"
+   },
+   {
+    "g": "ǧ",
+    "count": [
+     "d͡ʒ"
+    ],
+    "cite": "S1, S2, S3"
+   },
+   {
+    "g": "e",
+    "count": [
+     "ə"
+    ],
+    "cite": "S1, S2, S3: e = schwa"
+   }
+  ],
+  "letter_table": {
+   "a": "a",
+   "i": "i",
+   "u": "u",
+   "e": "ə",
+   "f": "f",
+   "m": "m",
+   "n": "n",
+   "l": "l",
+   "r": "r",
+   "s": "s",
+   "z": "z",
+   "h": "h",
+   "w": "w",
+   "y": "j",
+   "c": "ʃ",
+   "j": "ʒ",
+   "č": "t͡ʃ",
+   "ǧ": "d͡ʒ",
+   "ḥ": "ħ",
+   "ɛ": "ʕ",
+   "q": "q",
+   "x": "χ",
+   "ɣ": "ʁ",
+   "ṭ": "tˤ",
+   "ṣ": "sˤ",
+   "ẓ": "zˤ",
+   "ḍ": "ðˤ",
+   "ṛ": "rˤ",
+   "ţ": "t͡s",
+   "b": "β (stop b after m)",
+   "d": "ð (stop d after l, n)",
+   "g": "ʝ (stop ɡ after b j r z ɛ)",
+   "k": "ç (stop k after f b s l r n ḥ c ɛ); flags spirant_k_fric / spirant_k_stop (v2)",
+   "t": "θ (stop t after l, n; after m disputed)",
+   "doubled letter": "geminate (ː); doubled b d g k -> stop (S1, S2: gemination turns the fricative into a stop)",
+   "tt": "t͡s (S1 table; S2, S3: 1996 notation writes the dental affricate tt)",
+   "zz": "d͡z (same)",
+   "ɣɣ": "qː (S1, S2)",
+   "letter variants normalised": "ε ԑ Ԑ -> ɛ; γ Γ -> ɣ; ğ -> ǧ (Common Voice sentences use them for the same letters)",
+   "rejected rows": "any word with a letter outside this table (o p v é ...: loanwords, names) -> the row is not used",
+   "ʷ": "kept on the preceding base, flagged labialised (v2)"
+  },
+  "ambiguities": [
+   {
+    "what": "spirantisation of b d g k t",
+    "flag": "spirant_rule (b d g t); spirant_k_fric / spirant_k_stop (k)",
+    "status": "NOT targets, NOT VERIFIED",
+    "detail": "S1 and S2 say the plain letters are mostly fricatives and list contexts where they stay stops, but S1 itself prints counter-examples: 'ngeb' as g-stop after n (n is not in the g list) and amud = [æmud] with a final stop d. Lexical and dialect variation (the eastern variety differs) is not written. Labels follow the default rule; every such token is flagged."
+   },
+   {
+    "what": "t after m",
+    "flag": "spirant_rule_disputed",
+    "detail": "S1 lists m among the t-stop contexts, S2 does not. Labelled stop t, flagged."
+   },
+   {
+    "what": "tt / zz",
+    "flag": "tt_zz",
+    "detail": "The 1996 notation writes the affricates [t͡s] / [d͡z] as tt / zz, but a plain geminate tː / zː is spelled the same. Labelled t͡s / d͡z, flagged."
+   },
+   {
+    "what": "ḍ realisation (the brief proposed dˤ)",
+    "flag": "emph_d_context",
+    "detail": "All three sources give ðˤ for singleton ḍ. After n / l and when doubled, no source states whether ḍ is a stop; labelled ðˤ(ː), flagged, excluded from targets. v2: the context is the previous letter n or l only; a word-initial ḍ is not flagged."
+   },
+   {
+    "what": "q voicing",
+    "flag": "q_voicing",
+    "detail": "S1 and S3 list ɢ beside q for the letter, S2 does not. The uvular PLACE (the contrast with k) is not in doubt, so q stays a target for the q|k probe; a voicing claim would be NOT VERIFIED."
+   },
+   {
+    "what": "geminate w / y",
+    "flag": "geminate_wy",
+    "detail": "S1 / S2: geminate w is realised bb (or ɡʷː), geminate y as gg; the spelling ww / yy does not say which. Labelled wː / jː, flagged."
+   },
+   {
+    "what": "geminate ɣ written ɣɣ",
+    "flag": "geminate_gh",
+    "detail": "S1 / S2: geminate ɣ is qq; labelled qː, flagged (not counted as q target)."
+   },
+   {
+    "what": "labialisation",
+    "flag": "labialised",
+    "detail": "kʷ gʷ qʷ χʷ ʁʷ bʷ exist (S1, S2) but are written only in ambiguous cases (S2). Unwritten: not labelled. Written ʷ (v2): kept on its base and flagged labialised, never a target."
+   },
+   {
+    "what": "emphasis spread / vowel colour",
+    "flag": null,
+    "detail": "Emphatics open and back the neighbouring vowels (S1: aẓru = [azˤru] vs amud = [æmud]); vowels are labelled a i u ə without colour. Consequence for evaluation: the cue of pharyngealisation lives partly on the vowels."
+   },
+   {
+    "what": "assimilation across words (n + w -> bb, d/t + t -> ts, n + y)",
+    "flag": null,
+    "detail": "S1, S2: not written; labels follow the spelling word by word."
+   },
+   {
+    "what": "schwa",
+    "flag": null,
+    "detail": "Written e (S2: 'ilem'); epenthetic schwas not written by the writer are not added."
+   },
+   {
+    "what": "r quality",
+    "flag": null,
+    "detail": "S1 table: trill r; S2: tap ɾ̪. Labelled r (non-target)."
+   }
+  ]
+ }
+}

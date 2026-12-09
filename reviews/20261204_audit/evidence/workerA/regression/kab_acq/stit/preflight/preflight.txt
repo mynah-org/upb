@@ -1,0 +1,16 @@
+stit preflight 0.1.0: /home/gabriele/fable-upb-staging/run/kab1/train.jsonl
+train 11403 rows, eval 1582 rows; integrity {'rows': 11403, 'audio_missing': 0, 'unreadable': 0, 'audio_missing_with_latents': 0}
+plan: PASS
+labels kab: 1 INVESTIGATE findings
+no hard failure
+Statistical findings (STATISTICAL: deviations, not causes):
+  [WARNING] 14 validation rows share their transcript with a training row (other audio)
+      -> acceptable for read-speech corpora with prompts read by many speakers; avoid for intelligibility evaluation
+Information (MEASURED):
+  [INFO] sample rates in use: [16000, 32000, 44100, 48000]
+  [INFO] kab: 136 of 1045 words (13.0%) carry more ʕ than the spelling writes 'ɛ'; 127 utterances, exposure 136.0
+  [INFO] kab: 4 of 1163 words carry more q than 'q'
+  [INFO] kab: 6 of 1927 words carry more ʁ than 'ɣ'
+  [INFO] kab: 2 of 131 words carry more d͡ʒ than 'ǧ'
+VERDICT: WARNING
+Next step: training may proceed; read the WARNING lines and their '->' actions, and record why they are acceptable.

@@ -1,0 +1,17 @@
+0 1500 {'ok': 1} 0
+100 1500 {'ok': 101} 53
+200 1500 {'ok': 201, 'abstained_alignment': 4, 'unlocated': 1} 122
+300 1500 {'ok': 301, 'abstained_alignment': 4, 'unlocated': 2} 191
+400 1500 {'ok': 401, 'abstained_alignment': 4, 'unlocated': 2} 233
+500 1500 {'ok': 501, 'abstained_alignment': 4, 'unlocated': 2} 277
+600 1500 {'ok': 601, 'abstained_alignment': 4, 'unlocated': 2} 330
+700 1500 {'ok': 701, 'abstained_alignment': 4, 'unlocated': 2} 367
+800 1500 {'ok': 801, 'abstained_alignment': 4, 'unlocated': 2} 395
+900 1500 {'ok': 901, 'abstained_alignment': 4, 'unlocated': 2} 436
+1000 1500 {'ok': 1001, 'abstained_alignment': 4, 'unlocated': 2} 468
+1100 1500 {'ok': 1101, 'abstained_alignment': 4, 'unlocated': 2} 516
+1200 1500 {'ok': 1201, 'abstained_alignment': 4, 'unlocated': 2} 571
+1300 1500 {'ok': 1301, 'abstained_alignment': 4, 'unlocated': 2} 627
+1400 1500 {'ok': 1401, 'abstained_alignment': 4, 'unlocated': 2} 673
+{"ok": 1500, "abstained_alignment": 4, "unlocated": 2}
+U7_INLANG_SCORE_DONE

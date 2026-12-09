@@ -1,0 +1,52 @@
+[
+ {
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/voice_inv",
+  "status": "PENDING",
+  "id": "VI-B-N15-train",
+  "depends": [
+   "VI-B-CC2-eval"
+  ],
+  "timeout_s": 5400,
+  "command": "bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_train.sh {run_dir} N15",
+  "hypothesis": "VI-B steps-matched neutral control N15: K1 recipe at 1,500 steps, no prompt resampling, no consistency loss (control for RS / CC). ~15 GPU-min. Pre-registered regression/voice_inv/PREREG_VI_B_CC_REP_20261204.md (Amendment A1)"
+ },
+ {
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/voice_inv",
+  "status": "PENDING",
+  "id": "VI-B-N15-eval",
+  "depends": [
+   "VI-B-N15-train"
+  ],
+  "timeout_s": 7200,
+  "command": "bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_eval.sh {run_dir} N15 TRAIN:VI-B-N15-train",
+  "hypothesis": "VI-B N15 evaluation, table path, same items as every VI-B arm; output voice_inv/out/N15. Pre-registered regression/voice_inv/PREREG_VI_B_CC_REP_20261204.md (Amendment A1)"
+ }
+]

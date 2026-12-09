@@ -1,0 +1,148 @@
+{
+ "fleurs-ar_eg-test": {
+  "rows": 354,
+  "hours": 1.02,
+  "speakers": 1,
+  "top_speaker_rows": 354,
+  "speakers_ge_10_rows": 1,
+  "vowels_written_rows": 0,
+  "flags_none": 0,
+  "tokens_unflagged": {
+   "q": 655,
+   "ħ": 522,
+   "ʕ": 1004,
+   "sˤ": 292,
+   "dˤ": 233,
+   "tˤ": 339,
+   "ðˤ": 97,
+   "k": 707,
+   "h": 619,
+   "s": 626,
+   "d": 863,
+   "t": 1482,
+   "ð": 184,
+   "z": 182,
+   "χ": 255,
+   "ʁ": 167
+  },
+  "sample_rates": [
+   [
+    16000,
+    354
+   ]
+  ],
+  "accents": [
+   [
+    "Egypt (FLEURS ar_eg locale)",
+    354
+   ]
+  ],
+  "genders": [
+   [
+    "",
+    354
+   ]
+  ]
+ },
+ "fleurs-ar_eg-train": {
+  "rows": 1693,
+  "hours": 4.62,
+  "speakers": 1,
+  "top_speaker_rows": 1693,
+  "speakers_ge_10_rows": 1,
+  "vowels_written_rows": 0,
+  "flags_none": 0,
+  "tokens_unflagged": {
+   "q": 3121,
+   "ħ": 2614,
+   "ʕ": 4526,
+   "sˤ": 1305,
+   "dˤ": 947,
+   "tˤ": 1479,
+   "ðˤ": 352,
+   "k": 3331,
+   "h": 2844,
+   "s": 3204,
+   "d": 4211,
+   "t": 7044,
+   "ð": 887,
+   "z": 836,
+   "χ": 1311,
+   "ʁ": 815
+  },
+  "sample_rates": [
+   [
+    16000,
+    1693
+   ]
+  ],
+  "accents": [
+   [
+    "Egypt (FLEURS ar_eg locale)",
+    1693
+   ]
+  ],
+  "genders": [
+   [
+    "FEMALE",
+    1351
+   ],
+   [
+    "MALE",
+    342
+   ]
+  ]
+ },
+ "masc-test-clean": {
+  "rows": 300,
+  "hours": 0.35,
+  "speakers": 74,
+  "top_speaker_rows": 19,
+  "speakers_ge_10_rows": 8,
+  "vowels_written_rows": 0,
+  "flags_none": 0,
+  "tokens_unflagged": {
+   "q": 202,
+   "ħ": 168,
+   "ʕ": 391,
+   "sˤ": 98,
+   "dˤ": 65,
+   "tˤ": 89,
+   "ðˤ": 24,
+   "k": 277,
+   "h": 572,
+   "s": 238,
+   "d": 270,
+   "t": 426,
+   "ð": 106,
+   "z": 60,
+   "χ": 109,
+   "ʁ": 40
+  },
+  "sample_rates": [
+   [
+    16000,
+    300
+   ]
+  ],
+  "accents": [
+   [
+    "multi-dialect, unlabelled (YouTube)",
+    300
+   ]
+  ],
+  "genders": [
+   [
+    "",
+    300
+   ]
+  ]
+ },
+ "_speaker_overlap": {
+  "fleurs-ar_eg-test&fleurs-ar_eg-train": 1,
+  "fleurs-ar_eg-test&masc-test-clean": 0,
+  "fleurs-ar_eg-train&masc-test-clean": 0
+ },
+ "_dup_audio_sha1_groups": 0,
+ "_dup_filenames": 0
+}

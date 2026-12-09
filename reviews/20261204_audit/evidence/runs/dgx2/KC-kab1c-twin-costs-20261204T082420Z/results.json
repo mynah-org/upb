@@ -1,0 +1,50 @@
+{
+ "status": "COMPLETE",
+ "gpu_wall_s_total": 5227.5,
+ "runs": {
+  "KC-kab1c-twin-lora": {
+   "run_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-lora-20261204T061654Z",
+   "wall_s": 2462.7,
+   "status": "PASS",
+   "loop_s": 2154.813778400421,
+   "steps": 4000
+  },
+  "KC-kab1c-twin-eval": {
+   "run_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-eval-20261204T065758Z",
+   "wall_s": 2764.8,
+   "status": "PASS",
+   "generation_s": 2552.5,
+   "records": 3800
+  },
+  "GKC-kab1c-twin-gate": {
+   "run_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/GKC-kab1c-twin-gate-20261204T074404Z",
+   "wall_s": 2.0,
+   "status": "PASS"
+  },
+  "AGKC-kab1c-twin-t4000-fullgate": {
+   "run_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AGKC-kab1c-twin-t4000-fullgate-20261204T074407Z",
+   "wall_s": 2412.2,
+   "status": "INCONCLUSIVE"
+  },
+  "K2-kab1c-lora": {
+   "run_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-lora-20261204T045124Z",
+   "wall_s": 2078.3,
+   "status": "PASS",
+   "loop_s": 1747.4287087917328,
+   "steps": 4000
+  },
+  "K2-kab1c-eval": {
+   "run_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-eval-20261204T052604Z",
+   "wall_s": 1536.2,
+   "status": "PASS",
+   "generation_s": 1402.8,
+   "records": 1900
+  }
+ },
+ "limitations": [
+  "leakage_evaluator_uncalibrated",
+  "contrast_original_languages_not_measured",
+  "probes validated on Kabyle / Tamil speech only",
+  "no listening"
+ ]
+}

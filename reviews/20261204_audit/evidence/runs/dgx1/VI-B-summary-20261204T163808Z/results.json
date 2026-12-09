@@ -1,0 +1,14 @@
+{
+ "status": "COMPLETE",
+ "missing_labels": [],
+ "readings": [
+  "VD: PARTIAL: host reuse improved vs K1 / gate reduced, success criterion not met",
+  "FZ: NOT SUPPORTED: no host-reuse gain vs K1",
+  "RS: FAIL (cost): in-language access not retained ",
+  "CC: SUCCESS: voice-invariant reuse (host d >= .5 x Kabyle-voice d, > floor, in-language retained, preserve not FAIL)"
+ ],
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/night/VI_B.txt",
+  "/home/gabriele/fable-upb-staging/regression/night/VI_B.json"
+ ]
+}

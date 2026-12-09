@@ -1,0 +1,23 @@
+{
+  "id": "PX-kab-eval",
+  "worker": "dgx2",
+  "run_id": "PX-kab-eval-20261204T084213Z",
+  "started_at": "2026-12-04T07:42:13.509644+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "NL=/home/gabriele/fable-upb-staging/run/kab1c_x ITEMS=2000 DELTAS='t4000=PX-rebind-kab:kc_004000 k2c4000=PX-rebind-kab:k2_004000' bash /home/gabriele/fable-upb-staging/jobs/ta2_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-eval-20261204T084213Z",
+  "env_keys": [],
+  "timeout_s": 18000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T09:16:06.531973+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-eval-20261204T084213Z/results.json",
+  "result_sha256": "00cb22afd39c25660ca3fe999cb4106b73009fbe6a8e2ddd2786bea03ae3d5cc",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

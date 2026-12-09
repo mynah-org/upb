@@ -1,0 +1,23 @@
+{
+  "id": "R1x-headline-continuation",
+  "worker": "dgx1b",
+  "run_id": "R1x-headline-continuation-20261204T082952Z",
+  "started_at": "2026-12-04T07:29:52.478848+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/eval_recovery2/ab_job2.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R1x-headline-continuation-20261204T082952Z R1x_cont Rx1b_headline_cal_continuation_ext per upb23_s1:teacher,upb23_s2:teacher /home/gabriele/fable-upb-staging/regression/eval_recovery/records_R1b_headline_cal_continuation.json upb23_s1=/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed1 upb23_s2=/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed2",
+  "env_keys": [],
+  "timeout_s": 12000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T07:58:24.781732+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R1x-headline-continuation-20261204T082952Z/results.json",
+  "result_sha256": "36099ec3b9f1de38d6a62ace68b2dd36af053abfc823392344e3c366e75813ad",
+  "gpu_after": [
+    "0, [N/A], [N/A], 71"
+  ]
+}

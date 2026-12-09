@@ -1,0 +1,32 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+models [('base', None, ('realign', 'realign_replay')), ('kab', PosixPath('/home/gabriele/fable-upb-staging/checkpoints/kab1b_deltas/lora/delta_004000.safetensors'), ('realign', 'realign_replay'))] skipped {'base': [], 'kab': []} items 300
+base 0 300 4
+base 25 300 29
+base 50 300 60
+base 75 300 118
+base 100 300 162
+base 125 300 201
+base 150 300 253
+base 175 300 281
+base 200 300 311
+base 225 300 355
+base 250 300 408
+base 275 300 449
+kab 0 300 496
+kab 25 300 516
+kab 50 300 538
+kab 75 300 558
+kab 100 300 582
+kab 125 300 607
+kab 150 300 626
+kab 175 300 649
+kab 200 300 671
+kab 225 300 695
+kab 250 300 718
+kab 275 300 743
+DONE 1200 items 300 s 770

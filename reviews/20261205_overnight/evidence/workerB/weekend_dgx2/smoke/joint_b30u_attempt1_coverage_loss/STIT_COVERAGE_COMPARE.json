@@ -1,0 +1,23 @@
+{
+ "verdicts": {
+  "arm": "HOLD",
+  "reference": "HOLD"
+ },
+ "hold_or_fail": [
+  "ta: 3 characters only reachable through byte fallback: ʉɭɻ (the most frequent in 96.7% of utterances)"
+ ],
+ "coverage_loss_vs_reference": {
+  "kab": [
+   "b",
+   "ħː",
+   "ʕː"
+  ]
+ },
+ "coverage_gain": {
+  "kab": [
+   "sˤː"
+  ]
+ },
+ "status": "FAIL",
+ "reference": "/home/gabriele/fable-upb-staging/weekend/shared/joint/stit_phonemes_targeted.json"
+}

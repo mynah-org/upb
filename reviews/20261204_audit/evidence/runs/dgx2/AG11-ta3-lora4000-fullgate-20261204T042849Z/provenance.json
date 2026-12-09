@@ -1,0 +1,23 @@
+{
+  "id": "AG11-ta3-lora4000-fullgate",
+  "worker": "dgx2",
+  "run_id": "AG11-ta3-lora4000-fullgate-20261204T042849Z",
+  "started_at": "2026-12-04T03:28:49.431073+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/jobs/adapt_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AG11-ta3-lora4000-fullgate-20261204T042849Z B11-ta3-eval ta lora4000 lora2500 lora1500",
+  "env_keys": [],
+  "timeout_s": 12600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T03:50:59.705850+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "INCONCLUSIVE",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AG11-ta3-lora4000-fullgate-20261204T042849Z/results.json",
+  "result_sha256": "4210b7531f7e0ffde067f76915f3c207a5945149db895e15fbbfa03869a513df",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

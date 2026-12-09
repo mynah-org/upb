@@ -1,0 +1,32 @@
+{
+ "status": "COMPLETE",
+ "runs": {
+  "TAE-dump": {
+   "run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/TAE-dump-20261204T082424Z",
+   "job_wall_s": 1048.2
+  },
+  "TAE2-fit": {
+   "run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/TAE2-fit-20261204T084153Z",
+   "job_wall_s": 10.0
+  },
+  "PX-kab-eval": {
+   "run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-eval-20261204T084213Z",
+   "generation_s": 5246.5,
+   "utterances": 8076,
+   "job_wall_s": 5633.0
+  },
+  "PX-k1-eval": {
+   "run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-k1-eval-20261204T101617Z",
+   "generation_s": 2201.1,
+   "utterances": 3004,
+   "job_wall_s": 2380.2
+  },
+  "PX-ta-eval": {
+   "run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-eval-20261204T105611Z",
+   "generation_s": 2870.1,
+   "utterances": 3420,
+   "job_wall_s": 3090.2
+  }
+ },
+ "gpu_wall_s_total": 12151.6
+}

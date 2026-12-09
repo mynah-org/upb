@@ -1,0 +1,11 @@
+# V0 pharyngealized-column toggle on the held-out (U3-ho) encoder, adapted backbone, ðˤ|ð cell position medial
+  kab+HO         ðˤ judged ðˤ {'rate': 0.3, 'ci95': [0.2, 0.41], 'n': 80}   ð judged ðˤ {'rate': 0.051, 'ci95': [0.0, 0.109], 'n': 59}
+  kab+HOtogon    ðˤ judged ðˤ {'rate': 0.263, 'ci95': [0.167, 0.365], 'n': 80}   ð judged ðˤ {'rate': 0.237, 'ci95': [0.136, 0.344], 'n': 59}
+  kab+HOtogoff   ðˤ judged ðˤ {'rate': 0.05, 'ci95': [0.012, 0.1], 'n': 80}   ð judged ðˤ {'rate': 0.034, 'ci95': [0.0, 0.088], 'n': 59}
+  kab+HOshuf     ðˤ judged ðˤ {'rate': 0.037, 'ci95': [0.0, 0.087], 'n': 80}   ð judged ðˤ {'rate': 0.051, 'ci95': [0.0, 0.107], 'n': 59}
+
+readings:
+  COLUMN-SUFFICIENT: setting only `pharyngealized` on plain ð makes it judged ðˤ (0.05 -> 0.24; shuffle 0.05)
+  COLUMN-NECESSARY: clearing `pharyngealized` on ðˤ removes it (0.30 -> 0.05)
+limits: calibrated Kabyle probes (validated on Kabyle speech), cell CIs are per-cell (not paired); one seed; no listening
+V0_AN_DONE

@@ -1,0 +1,6083 @@
+{
+ "schema": "kab-probe-score/1",
+ "results": "pdose/rzh_smoke/pipe/gen/results.json",
+ "probe_dir": "/home/gabriele/fable-upb-staging/regression/kab_acq/probe_L12_neutral",
+ "alignment": "neutral (pair members share one token: {\"ħ\": \"h\", \"χ\": \"h\", \"ʕ\": \"h\", \"ʁ\": \"h\", \"q\": \"k\"}; emphatics as plain)",
+ "layer": 12,
+ "novel_definition": "IPA word absent from kab1b fed rows",
+ "stats": {
+  "items": 30,
+  "tokens": 162,
+  "abstained_unmapped": 10,
+  "unlocated": 8
+ },
+ "probes": {
+  "ħ|h": {
+   "sha256": "8e01983392bf40f721ea4612611a8fbb544b2fe55c5efe4d831094889f3a6522"
+  },
+  "ħ|χ": {
+   "sha256": "b6913b470a58bf73d1818fc4388a1afdc92562304ced18af3dea6122e7846d72"
+  },
+  "ʕ|ħ": {
+   "sha256": "2821aae6012fdbd633cede3b9cd9d0ca37beed0b12c1384e29ccabf5af043cb8"
+  },
+  "ʕ|ʁ": {
+   "sha256": "f1d724e74a67f3efad87978fea8add3612281355cf07fb07bc46b44c2c72d796"
+  },
+  "tˤ|t": {
+   "sha256": "696901690ce99156c869c726e22fc6d703459c7d55dadd619d136cf992ec45e3"
+  },
+  "ðˤ|ð": {
+   "sha256": "ebbfa80c91b6258557e253f532fa532224c173bce6b6e9220c5adee90d366810"
+  },
+  "sˤ|s": {
+   "sha256": "5b2a3cbe96d200be71ebcaf6ba649b3721e99efc5a7a7990974efc978a007f7f"
+  },
+  "zˤ|z": {
+   "sha256": "69c97dbe2ebe790af8381c3583f7a63d584f9b0227a93feadba4b1f6cce412a4"
+  },
+  "q|k": {
+   "sha256": "0b0b8bffe32b74d165453aed4c5dd1d286ddcbd3c6a2033036ae650c8c79e9a5"
+  }
+ },
+ "cells": {
+  "pd:d0.00:s11|sˤ|s|s|*|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|sˤ|s|s|*|novel_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|sˤ|s|s|*|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|sˤ|s|s|initial|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|sˤ|s|s|initial|novel_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|sˤ|s|s|medial|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|sˤ|s|s|medial|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|tˤ|t|t|*|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|tˤ|t|t|*|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|tˤ|t|t|medial|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|tˤ|t|t|medial|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|zˤ|z|z|*|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|zˤ|z|z|*|novel_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|zˤ|z|z|*|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|zˤ|z|z|medial|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|zˤ|z|z|medial|novel_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|zˤ|z|z|medial|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|ðˤ|ð|ð|*|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|ðˤ|ð|ð|*|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|ðˤ|ð|ð|initial|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|ðˤ|ð|ð|initial|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|ðˤ|ð|ðˤ|*|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|ðˤ|ð|ðˤ|*|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|ðˤ|ð|ðˤ|medial|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|ðˤ|ð|ðˤ|medial|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|ʕ|ʁ|ʁ|*|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|ʕ|ʁ|ʁ|*|novel_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|ʕ|ʁ|ʁ|*|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|ʕ|ʁ|ʁ|final|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|ʕ|ʁ|ʁ|final|seen_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s11|ʕ|ʁ|ʁ|medial|all": {
+   "model": "pd:d0.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s11|ʕ|ʁ|ʁ|medial|novel_word": {
+   "model": "pd:d0.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|sˤ|s|s|*|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|sˤ|s|s|*|novel_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|sˤ|s|s|*|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|sˤ|s|s|initial|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|sˤ|s|s|initial|novel_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|sˤ|s|s|medial|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|sˤ|s|s|medial|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|tˤ|t|t|*|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|tˤ|t|t|*|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|tˤ|t|t|medial|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|tˤ|t|t|medial|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|zˤ|z|z|*|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|zˤ|z|z|*|novel_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|zˤ|z|z|*|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|zˤ|z|z|medial|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|zˤ|z|z|medial|novel_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|zˤ|z|z|medial|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|ðˤ|ð|ð|*|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|ðˤ|ð|ð|*|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|ðˤ|ð|ð|initial|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|ðˤ|ð|ð|initial|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|ðˤ|ð|ðˤ|*|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|ðˤ|ð|ðˤ|*|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|ðˤ|ð|ðˤ|medial|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|ðˤ|ð|ðˤ|medial|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|ʕ|ʁ|ʁ|*|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|ʕ|ʁ|ʁ|*|novel_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|ʕ|ʁ|ʁ|*|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|ʕ|ʁ|ʁ|final|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|ʕ|ʁ|ʁ|final|seen_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.00:s12|ʕ|ʁ|ʁ|medial|all": {
+   "model": "pd:d0.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.00:s12|ʕ|ʁ|ʁ|medial|novel_word": {
+   "model": "pd:d0.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|sˤ|s|s|*|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|sˤ|s|s|*|novel_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|sˤ|s|s|*|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|sˤ|s|s|initial|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|sˤ|s|s|initial|novel_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|sˤ|s|s|medial|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|sˤ|s|s|medial|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|tˤ|t|t|*|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|tˤ|t|t|*|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|tˤ|t|t|medial|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|tˤ|t|t|medial|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|zˤ|z|z|*|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|zˤ|z|z|*|novel_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|zˤ|z|z|*|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|zˤ|z|z|medial|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|zˤ|z|z|medial|novel_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|zˤ|z|z|medial|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|ðˤ|ð|ð|*|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|ðˤ|ð|ð|*|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|ðˤ|ð|ð|initial|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|ðˤ|ð|ð|initial|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|ðˤ|ð|ðˤ|*|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|ðˤ|ð|ðˤ|*|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|ðˤ|ð|ðˤ|medial|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|ðˤ|ð|ðˤ|medial|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|ʕ|ʁ|ʁ|*|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|ʕ|ʁ|ʁ|*|novel_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|ʕ|ʁ|ʁ|*|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|ʕ|ʁ|ʁ|final|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|ʕ|ʁ|ʁ|final|seen_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d0.50:s11|ʕ|ʁ|ʁ|medial|all": {
+   "model": "pd:d0.50:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d0.50:s11|ʕ|ʁ|ʁ|medial|novel_word": {
+   "model": "pd:d0.50:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s11|sˤ|s|s|*|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s11|sˤ|s|s|*|novel_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s11|sˤ|s|s|*|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s11|sˤ|s|s|initial|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|sˤ|s|s|initial|novel_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|sˤ|s|s|medial|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s11|sˤ|s|s|medial|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s11|tˤ|t|t|*|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|tˤ|t|t|*|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|tˤ|t|t|medial|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|tˤ|t|t|medial|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|zˤ|z|z|*|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.25,
+   "ci95": [
+    0.0,
+    0.5
+   ]
+  },
+  "pd:d1.00:s11|zˤ|z|z|*|novel_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.333,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pd:d1.00:s11|zˤ|z|z|*|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s11|zˤ|z|z|medial|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.25,
+   "ci95": [
+    0.0,
+    0.5
+   ]
+  },
+  "pd:d1.00:s11|zˤ|z|z|medial|novel_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.333,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pd:d1.00:s11|zˤ|z|z|medial|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s11|ðˤ|ð|ð|*|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|ðˤ|ð|ð|*|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|ðˤ|ð|ð|initial|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|ðˤ|ð|ð|initial|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|ðˤ|ð|ðˤ|*|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|ðˤ|ð|ðˤ|*|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|ðˤ|ð|ðˤ|medial|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s11|ðˤ|ð|ðˤ|medial|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s11|ʕ|ʁ|ʁ|*|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|ʕ|ʁ|ʁ|*|novel_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|ʕ|ʁ|ʁ|*|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|ʕ|ʁ|ʁ|final|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|ʕ|ʁ|ʁ|final|seen_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s11|ʕ|ʁ|ʁ|medial|all": {
+   "model": "pd:d1.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s11|ʕ|ʁ|ʁ|medial|novel_word": {
+   "model": "pd:d1.00:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s12|sˤ|s|s|*|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s12|sˤ|s|s|*|novel_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s12|sˤ|s|s|*|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s12|sˤ|s|s|initial|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|sˤ|s|s|initial|novel_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|sˤ|s|s|medial|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s12|sˤ|s|s|medial|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s12|tˤ|t|t|*|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|tˤ|t|t|*|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|tˤ|t|t|medial|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|tˤ|t|t|medial|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|zˤ|z|z|*|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.5,
+   "ci95": [
+    0.5,
+    0.5
+   ]
+  },
+  "pd:d1.00:s12|zˤ|z|z|*|novel_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.667,
+   "ci95": [
+    0.5,
+    1.0
+   ]
+  },
+  "pd:d1.00:s12|zˤ|z|z|*|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s12|zˤ|z|z|medial|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.5,
+   "ci95": [
+    0.5,
+    0.5
+   ]
+  },
+  "pd:d1.00:s12|zˤ|z|z|medial|novel_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.667,
+   "ci95": [
+    0.5,
+    1.0
+   ]
+  },
+  "pd:d1.00:s12|zˤ|z|z|medial|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s12|ðˤ|ð|ð|*|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|ðˤ|ð|ð|*|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|ðˤ|ð|ð|initial|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|ðˤ|ð|ð|initial|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|ðˤ|ð|ðˤ|*|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|ðˤ|ð|ðˤ|*|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|ðˤ|ð|ðˤ|medial|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s12|ðˤ|ð|ðˤ|medial|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s12|ʕ|ʁ|ʁ|*|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|ʕ|ʁ|ʁ|*|novel_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|ʕ|ʁ|ʁ|*|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|ʕ|ʁ|ʁ|final|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|ʕ|ʁ|ʁ|final|seen_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:d1.00:s12|ʕ|ʁ|ʁ|medial|all": {
+   "model": "pd:d1.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:d1.00:s12|ʕ|ʁ|ʁ|medial|novel_word": {
+   "model": "pd:d1.00:s12",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|sˤ|s|s|*|all": {
+   "model": "pd:irr:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|sˤ|s|s|*|novel_word": {
+   "model": "pd:irr:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|sˤ|s|s|*|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|sˤ|s|s|initial|all": {
+   "model": "pd:irr:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|sˤ|s|s|initial|novel_word": {
+   "model": "pd:irr:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|sˤ|s|s|medial|all": {
+   "model": "pd:irr:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|sˤ|s|s|medial|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|tˤ|t|t|*|all": {
+   "model": "pd:irr:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|tˤ|t|t|*|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|tˤ|t|t|final|all": {
+   "model": "pd:irr:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|tˤ|t|t|final|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|tˤ|t|t|medial|all": {
+   "model": "pd:irr:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|tˤ|t|t|medial|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|zˤ|z|z|*|all": {
+   "model": "pd:irr:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|zˤ|z|z|*|novel_word": {
+   "model": "pd:irr:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|zˤ|z|z|*|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|zˤ|z|z|medial|all": {
+   "model": "pd:irr:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|zˤ|z|z|medial|novel_word": {
+   "model": "pd:irr:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|zˤ|z|z|medial|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|ðˤ|ð|ð|*|all": {
+   "model": "pd:irr:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|ðˤ|ð|ð|*|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|ðˤ|ð|ð|initial|all": {
+   "model": "pd:irr:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|ðˤ|ð|ð|initial|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|ðˤ|ð|ðˤ|*|all": {
+   "model": "pd:irr:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|ðˤ|ð|ðˤ|*|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|ðˤ|ð|ðˤ|medial|all": {
+   "model": "pd:irr:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|ðˤ|ð|ðˤ|medial|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|ʕ|ʁ|ʁ|*|all": {
+   "model": "pd:irr:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|ʕ|ʁ|ʁ|*|novel_word": {
+   "model": "pd:irr:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|ʕ|ʁ|ʁ|*|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|ʕ|ʁ|ʁ|final|all": {
+   "model": "pd:irr:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|ʕ|ʁ|ʁ|final|seen_word": {
+   "model": "pd:irr:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:irr:s11|ʕ|ʁ|ʁ|medial|all": {
+   "model": "pd:irr:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:irr:s11|ʕ|ʁ|ʁ|medial|novel_word": {
+   "model": "pd:irr:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|sˤ|s|s|*|all": {
+   "model": "pd:literal:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|sˤ|s|s|*|novel_word": {
+   "model": "pd:literal:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|sˤ|s|s|*|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|sˤ|s|s|initial|all": {
+   "model": "pd:literal:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|sˤ|s|s|initial|novel_word": {
+   "model": "pd:literal:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|sˤ|s|s|medial|all": {
+   "model": "pd:literal:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|sˤ|s|s|medial|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|tˤ|t|t|*|all": {
+   "model": "pd:literal:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|tˤ|t|t|*|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|tˤ|t|t|medial|all": {
+   "model": "pd:literal:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|tˤ|t|t|medial|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|zˤ|z|z|*|all": {
+   "model": "pd:literal:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|zˤ|z|z|*|novel_word": {
+   "model": "pd:literal:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|zˤ|z|z|*|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|zˤ|z|z|medial|all": {
+   "model": "pd:literal:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|zˤ|z|z|medial|novel_word": {
+   "model": "pd:literal:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|zˤ|z|z|medial|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|zˤ|z|zˤ|*|all": {
+   "model": "pd:literal:s11",
+   "pair": "zˤ|z",
+   "phone": "zˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pd:literal:s11|zˤ|z|zˤ|*|novel_word": {
+   "model": "pd:literal:s11",
+   "pair": "zˤ|z",
+   "phone": "zˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pd:literal:s11|zˤ|z|zˤ|medial|all": {
+   "model": "pd:literal:s11",
+   "pair": "zˤ|z",
+   "phone": "zˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pd:literal:s11|zˤ|z|zˤ|medial|novel_word": {
+   "model": "pd:literal:s11",
+   "pair": "zˤ|z",
+   "phone": "zˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "pd:literal:s11|ðˤ|ð|ð|*|all": {
+   "model": "pd:literal:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|ðˤ|ð|ð|*|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|ðˤ|ð|ð|initial|all": {
+   "model": "pd:literal:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|ðˤ|ð|ð|initial|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|ðˤ|ð|ðˤ|*|all": {
+   "model": "pd:literal:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|ðˤ|ð|ðˤ|*|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|ðˤ|ð|ðˤ|medial|all": {
+   "model": "pd:literal:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|ðˤ|ð|ðˤ|medial|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|ʕ|ʁ|ʁ|*|all": {
+   "model": "pd:literal:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|ʕ|ʁ|ʁ|*|novel_word": {
+   "model": "pd:literal:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|ʕ|ʁ|ʁ|*|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|ʕ|ʁ|ʁ|final|all": {
+   "model": "pd:literal:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|ʕ|ʁ|ʁ|final|seen_word": {
+   "model": "pd:literal:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "absent"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:literal:s11|ʕ|ʁ|ʁ|medial|all": {
+   "model": "pd:literal:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:literal:s11|ʕ|ʁ|ʁ|medial|novel_word": {
+   "model": "pd:literal:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "absent"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:other:s11|sˤ|s|s|*|all": {
+   "model": "pd:other:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:other:s11|sˤ|s|s|*|novel_word": {
+   "model": "pd:other:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:other:s11|sˤ|s|s|*|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:other:s11|sˤ|s|s|initial|all": {
+   "model": "pd:other:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|sˤ|s|s|initial|novel_word": {
+   "model": "pd:other:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|sˤ|s|s|medial|all": {
+   "model": "pd:other:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:other:s11|sˤ|s|s|medial|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:other:s11|tˤ|t|t|*|all": {
+   "model": "pd:other:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|tˤ|t|t|*|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|tˤ|t|t|medial|all": {
+   "model": "pd:other:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|tˤ|t|t|medial|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|zˤ|z|z|*|all": {
+   "model": "pd:other:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.25,
+   "ci95": [
+    0.0,
+    0.5
+   ]
+  },
+  "pd:other:s11|zˤ|z|z|*|novel_word": {
+   "model": "pd:other:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.333,
+   "ci95": [
+    0.0,
+    0.5
+   ]
+  },
+  "pd:other:s11|zˤ|z|z|*|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:other:s11|zˤ|z|z|medial|all": {
+   "model": "pd:other:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.25,
+   "ci95": [
+    0.0,
+    0.5
+   ]
+  },
+  "pd:other:s11|zˤ|z|z|medial|novel_word": {
+   "model": "pd:other:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.333,
+   "ci95": [
+    0.0,
+    0.5
+   ]
+  },
+  "pd:other:s11|zˤ|z|z|medial|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:other:s11|ðˤ|ð|ð|*|all": {
+   "model": "pd:other:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "pd:other:s11|ðˤ|ð|ð|*|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "pd:other:s11|ðˤ|ð|ð|initial|all": {
+   "model": "pd:other:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "pd:other:s11|ðˤ|ð|ð|initial|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "pd:other:s11|ðˤ|ð|ðˤ|*|all": {
+   "model": "pd:other:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|ðˤ|ð|ðˤ|*|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|ðˤ|ð|ðˤ|medial|all": {
+   "model": "pd:other:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:other:s11|ðˤ|ð|ðˤ|medial|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:other:s11|ʕ|ʁ|ʁ|*|all": {
+   "model": "pd:other:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|ʕ|ʁ|ʁ|*|novel_word": {
+   "model": "pd:other:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|ʕ|ʁ|ʁ|*|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|ʕ|ʁ|ʁ|final|all": {
+   "model": "pd:other:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|ʕ|ʁ|ʁ|final|seen_word": {
+   "model": "pd:other:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:other:s11|ʕ|ʁ|ʁ|medial|all": {
+   "model": "pd:other:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:other:s11|ʕ|ʁ|ʁ|medial|novel_word": {
+   "model": "pd:other:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|sˤ|s|s|*|all": {
+   "model": "pd:sham:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|sˤ|s|s|*|novel_word": {
+   "model": "pd:sham:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|sˤ|s|s|*|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|sˤ|s|s|initial|all": {
+   "model": "pd:sham:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|sˤ|s|s|initial|novel_word": {
+   "model": "pd:sham:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|sˤ|s|s|medial|all": {
+   "model": "pd:sham:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|sˤ|s|s|medial|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|tˤ|t|t|*|all": {
+   "model": "pd:sham:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|tˤ|t|t|*|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|tˤ|t|t|medial|all": {
+   "model": "pd:sham:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|tˤ|t|t|medial|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|zˤ|z|z|*|all": {
+   "model": "pd:sham:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|zˤ|z|z|*|novel_word": {
+   "model": "pd:sham:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|zˤ|z|z|*|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|zˤ|z|z|medial|all": {
+   "model": "pd:sham:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|zˤ|z|z|medial|novel_word": {
+   "model": "pd:sham:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|zˤ|z|z|medial|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|ðˤ|ð|ð|*|all": {
+   "model": "pd:sham:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "pd:sham:s11|ðˤ|ð|ð|*|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "pd:sham:s11|ðˤ|ð|ð|initial|all": {
+   "model": "pd:sham:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "pd:sham:s11|ðˤ|ð|ð|initial|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "pd:sham:s11|ðˤ|ð|ðˤ|*|all": {
+   "model": "pd:sham:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|ðˤ|ð|ðˤ|*|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|ðˤ|ð|ðˤ|medial|all": {
+   "model": "pd:sham:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|ðˤ|ð|ðˤ|medial|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|ʕ|ʁ|ʁ|*|all": {
+   "model": "pd:sham:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|ʕ|ʁ|ʁ|*|novel_word": {
+   "model": "pd:sham:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|ʕ|ʁ|ʁ|*|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|ʕ|ʁ|ʁ|final|all": {
+   "model": "pd:sham:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|ʕ|ʁ|ʁ|final|seen_word": {
+   "model": "pd:sham:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "pd:sham:s11|ʕ|ʁ|ʁ|medial|all": {
+   "model": "pd:sham:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "pd:sham:s11|ʕ|ʁ|ʁ|medial|novel_word": {
+   "model": "pd:sham:s11",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|sˤ|s|s|*|all": {
+   "model": "real_reference",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|sˤ|s|s|*|novel_word": {
+   "model": "real_reference",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|sˤ|s|s|*|seen_word": {
+   "model": "real_reference",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.928,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|sˤ|s|s|initial|all": {
+   "model": "real_reference",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|sˤ|s|s|initial|novel_word": {
+   "model": "real_reference",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|sˤ|s|s|medial|all": {
+   "model": "real_reference",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|sˤ|s|s|medial|seen_word": {
+   "model": "real_reference",
+   "pair": "sˤ|s",
+   "phone": "s",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.931,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|tˤ|t|t|*|all": {
+   "model": "real_reference",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|tˤ|t|t|*|seen_word": {
+   "model": "real_reference",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.998,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|tˤ|t|t|final|all": {
+   "model": "real_reference",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|tˤ|t|t|final|seen_word": {
+   "model": "real_reference",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|tˤ|t|t|medial|all": {
+   "model": "real_reference",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|tˤ|t|t|medial|seen_word": {
+   "model": "real_reference",
+   "pair": "tˤ|t",
+   "phone": "t",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|zˤ|z|z|*|all": {
+   "model": "real_reference",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|zˤ|z|z|*|novel_word": {
+   "model": "real_reference",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|zˤ|z|z|*|seen_word": {
+   "model": "real_reference",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.976,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|zˤ|z|z|medial|all": {
+   "model": "real_reference",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 4,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|zˤ|z|z|medial|novel_word": {
+   "model": "real_reference",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 3,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|zˤ|z|z|medial|seen_word": {
+   "model": "real_reference",
+   "pair": "zˤ|z",
+   "phone": "z",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.975,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|ðˤ|ð|ð|*|all": {
+   "model": "real_reference",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "real_reference|ðˤ|ð|ð|*|seen_word": {
+   "model": "real_reference",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "real_reference|ðˤ|ð|ð|initial|all": {
+   "model": "real_reference",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "all",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "real_reference|ðˤ|ð|ð|initial|seen_word": {
+   "model": "real_reference",
+   "pair": "ðˤ|ð",
+   "phone": "ð",
+   "member": "plain",
+   "position": "initial",
+   "novelty": "seen_word",
+   "n_tokens": 5,
+   "n_items": 2,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.2
+  },
+  "real_reference|ðˤ|ð|ðˤ|*|all": {
+   "model": "real_reference",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.5
+  },
+  "real_reference|ðˤ|ð|ðˤ|*|seen_word": {
+   "model": "real_reference",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.959,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.5
+  },
+  "real_reference|ðˤ|ð|ðˤ|medial|all": {
+   "model": "real_reference",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real_reference|ðˤ|ð|ðˤ|medial|seen_word": {
+   "model": "real_reference",
+   "pair": "ðˤ|ð",
+   "phone": "ðˤ",
+   "member": "marked",
+   "position": "medial",
+   "novelty": "seen_word",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "validated",
+   "calibration_auc": 0.952,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ]
+  },
+  "real_reference|ʕ|ʁ|ʁ|*|all": {
+   "model": "real_reference",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "all",
+   "n_tokens": 2,
+   "n_items": 2,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|ʕ|ʁ|ʁ|*|novel_word": {
+   "model": "real_reference",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|ʕ|ʁ|ʁ|*|seen_word": {
+   "model": "real_reference",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "*",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "rejected",
+   "calibration_auc": 0.991,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|ʕ|ʁ|ʁ|final|all": {
+   "model": "real_reference",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|ʕ|ʁ|ʁ|final|seen_word": {
+   "model": "real_reference",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "final",
+   "novelty": "seen_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "not_tested",
+   "calibration_auc": null,
+   "flags": [
+    "present"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "rate_not_for_conclusions": 0.0
+  },
+  "real_reference|ʕ|ʁ|ʁ|medial|all": {
+   "model": "real_reference",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "all",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "real_reference|ʕ|ʁ|ʁ|medial|novel_word": {
+   "model": "real_reference",
+   "pair": "ʕ|ʁ",
+   "phone": "ʁ",
+   "member": "plain",
+   "position": "medial",
+   "novelty": "novel_word",
+   "n_tokens": 1,
+   "n_items": 1,
+   "calibration": "validated",
+   "calibration_auc": 0.995,
+   "flags": [
+    "present"
+   ],
+   "rate_judged_marked": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

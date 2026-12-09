@@ -1,0 +1,11 @@
+{
+ "status": "COMPLETE",
+ "readings": [
+  "INCONCLUSIVE for transfer: donor learning insufficient (Kabyle in-donor q|k d < .30) in ['a', 'b', 'c']"
+ ],
+ "gen_s": 1171,
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/u7_redundancy/smoke/out/U7F.txt",
+  "/home/gabriele/fable-upb-staging/regression/u7_redundancy/smoke/out/U7F.json"
+ ]
+}

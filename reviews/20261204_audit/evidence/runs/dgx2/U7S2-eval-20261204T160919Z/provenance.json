@@ -1,0 +1,23 @@
+{
+  "id": "U7S2-eval",
+  "worker": "dgx2",
+  "run_id": "U7S2-eval-20261204T160919Z",
+  "started_at": "2026-12-04T15:09:19.308351+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/u7_redundancy/u7s2_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7S2-eval-20261204T160919Z",
+  "env_keys": [],
+  "timeout_s": 14400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 68"
+  ],
+  "finished_at": "2026-12-04T15:47:55.800179+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7S2-eval-20261204T160919Z/results.json",
+  "result_sha256": "fbdc0c3a90075689d0fadfc361b79b0fd1ef961cfe1c77afbdffddc0e3dd14c6",
+  "gpu_after": [
+    "0, [N/A], [N/A], 69"
+  ]
+}

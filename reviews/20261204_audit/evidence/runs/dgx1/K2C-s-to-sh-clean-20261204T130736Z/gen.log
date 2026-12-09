@@ -1,0 +1,45 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+{
+  "status": "COMPLETE",
+  "records": 376,
+  "items": {
+    "per_role": {
+      "heldout": 47,
+      "seen": 47
+    },
+    "per_role_language": {
+      "heldout|de": 7,
+      "heldout|es": 10,
+      "heldout|fr": 10,
+      "heldout|it": 8,
+      "heldout|nl": 10,
+      "heldout|pl": 1,
+      "heldout|pt": 1,
+      "seen|de": 7,
+      "seen|es": 10,
+      "seen|fr": 10,
+      "seen|it": 8,
+      "seen|nl": 10,
+      "seen|pl": 1,
+      "seen|pt": 1
+    }
+  },
+  "models": [
+    "teacher",
+    "upb23_s1"
+  ],
+  "effective_config": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  }
+}

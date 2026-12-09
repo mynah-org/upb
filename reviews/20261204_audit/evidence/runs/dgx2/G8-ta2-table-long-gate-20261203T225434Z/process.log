@@ -1,0 +1,24 @@
+{
+  "id": "G8-ta2-table-long-gate",
+  "worker": "dgx2",
+  "run_id": "G8-ta2-table-long-gate-20261203T225434Z",
+  "started_at": "2026-12-03T21:54:34.593373+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/preserve_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G8-ta2-table-long-gate-20261203T225434Z B8-ta2-table_only-long-eval ta table16000 table12000 table8000 table6000 table4000 lora4000",
+  "env_keys": [],
+  "timeout_s": 1800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/jobs/preserve_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G8-ta2-table-long-gate-20261203T225434Z B8-ta2-table_only-long-eval ta table16000 table12000 table8000 table6000 table4000 lora4000
+
+table16000 PASS -0.006074598470338481 [-0.020187035866329927, 0.009351913908085324] voice -0.0017 over.10 []
+table12000 PASS -0.013393319090675789 [-0.02898788152044077, 0.0019026842762965405] voice -0.0021 over.10 []
+table8000 PASS -0.013896593087641702 [-0.029996236032316787, 0.001724660696206277] voice -0.0024 over.10 []
+table6000 PASS -0.013884806479687687 [-0.028927417842591296, 0.0002980653307370998] voice -0.0017 over.10 []
+table4000 PASS -0.017294139386164215 [-0.030533152910503288, -0.004346657757653019] voice -0.0009 over.10 []
+lora4000 FAIL 0.08039031858278638 [0.03904342734432234, 0.11913132771705197] voice -0.0038 over.10 ['cs', 'et', 'sw', 'xh']
+GATE PASS

@@ -1,0 +1,216 @@
+{
+  "status": "COMPLETE",
+  "schema": "upb-cpe-heldout-free-running/1",
+  "effective_config": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  },
+  "serving_defaults": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  },
+  "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "holdout": "k",
+  "probe": true,
+  "arm_holdouts": {
+    "upb23_s1": [],
+    "upb23_s2": []
+  },
+  "neighbour": "t",
+  "models": {
+    "teacher": {},
+    "upb23_s1": {
+      "run_dir": "/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed1",
+      "arm": "contextual_factorized",
+      "checkpoint_sha256": "3ee5890fc07f1907e285996a656e148bbd7d663414242f44aebff4bc00a0f0b7",
+      "steps": 6000,
+      "held": [],
+      "cpe_parameters": 895233
+    },
+    "upb23_s2": {
+      "run_dir": "/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed2",
+      "arm": "contextual_factorized",
+      "checkpoint_sha256": "3881ae9585bd72462f54457b059b2c4a6753452ceae4f3e78b931de64abf4ed0",
+      "steps": 6000,
+      "held": [],
+      "cpe_parameters": 895233
+    }
+  },
+  "items": {
+    "per_role": {
+      "heldout": 1,
+      "seen": 1
+    },
+    "per_role_language": {
+      "heldout|de": 1,
+      "seen|de": 1
+    }
+  },
+  "seeds": [
+    11
+  ],
+  "references": [
+    {
+      "filename": "de__10349_8674_000018",
+      "language": "de",
+      "ipa": "ɛɾ vˈaɪntə ˈyːbɜ zɪç zˈɛlpst ˈʊnt zaɪn fɛɾpfˈʊʃtəs lˈeːbən vˈaɪntə ˈyːbɜ zˈaɪnə ˈaɪnzˌɑːmkaɪt ˈʊnt zˈaɪnə tɾˈaʊrɪɡə ɡəfˈaŋənʃˌaft",
+      "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/10349_8674_000018.flac",
+      "target": {
+        "ref_index": 66,
+        "want": "k",
+        "avoid": "t"
+      }
+    },
+    {
+      "filename": "de__10191_8674_000005",
+      "language": "de",
+      "ipa": "das ˈiːs rˈaɪn ʃˈɑːdə vˈɛn man ˈʊfvaxt ˈʊnt dan bɪn ɪç ˈɪmɜ bəɡˈiːrɪç ˈɔp ziː ˈɑː nˈɛçstən mˈɪtvɔx nɔx dˈɑː zaɪn vˌɪɾt",
+      "audio": "/home/gabriele/frankenstein-lab/phon/mls_dev/audio/10191_8674_000005.flac",
+      "target": {
+        "ref_index": 26,
+        "want": "t",
+        "avoid": "k"
+      }
+    }
+  ],
+  "records": [
+    {
+      "condition": "teacher@heldout",
+      "model": "teacher",
+      "role": "heldout",
+      "filename": "de__10349_8674_000018",
+      "language": "de",
+      "speaker": "de-10349",
+      "ipa": "ɛɾ vˈaɪntə ˈyːbɜ zɪç zˈɛlpst ˈʊnt zaɪn fɛɾpfˈʊʃtəs lˈeːbən vˈaɪntə ˈyːbɜ zˈaɪnə ˈaɪnzˌɑːmkaɪt ˈʊnt zˈaɪnə tɾˈaʊrɪɡə ɡəfˈaŋənʃˌaft",
+      "seed": 11,
+      "file": "wav/teacher__heldout__de__10349_8674_000018__s11.wav",
+      "frames": 92,
+      "hit_max_frames": false,
+      "duration_s": 7.36,
+      "target": {
+        "ref_index": 66,
+        "want": "k",
+        "avoid": "t"
+      },
+      "elapsed_s": 1.492844820022583
+    },
+    {
+      "condition": "upb23_s1@heldout",
+      "model": "upb23_s1",
+      "role": "heldout",
+      "filename": "de__10349_8674_000018",
+      "language": "de",
+      "speaker": "de-10349",
+      "ipa": "ɛɾ vˈaɪntə ˈyːbɜ zɪç zˈɛlpst ˈʊnt zaɪn fɛɾpfˈʊʃtəs lˈeːbən vˈaɪntə ˈyːbɜ zˈaɪnə ˈaɪnzˌɑːmkaɪt ˈʊnt zˈaɪnə tɾˈaʊrɪɡə ɡəfˈaŋənʃˌaft",
+      "seed": 11,
+      "file": "wav/upb23_s1__heldout__de__10349_8674_000018__s11.wav",
+      "frames": 85,
+      "hit_max_frames": false,
+      "duration_s": 6.8,
+      "target": {
+        "ref_index": 66,
+        "want": "k",
+        "avoid": "t"
+      },
+      "elapsed_s": 1.3012499809265137,
+      "segment_length": 93,
+      "cpe_prefill_ms": 78.5515169845894
+    },
+    {
+      "condition": "upb23_s2@heldout",
+      "model": "upb23_s2",
+      "role": "heldout",
+      "filename": "de__10349_8674_000018",
+      "language": "de",
+      "speaker": "de-10349",
+      "ipa": "ɛɾ vˈaɪntə ˈyːbɜ zɪç zˈɛlpst ˈʊnt zaɪn fɛɾpfˈʊʃtəs lˈeːbən vˈaɪntə ˈyːbɜ zˈaɪnə ˈaɪnzˌɑːmkaɪt ˈʊnt zˈaɪnə tɾˈaʊrɪɡə ɡəfˈaŋənʃˌaft",
+      "seed": 11,
+      "file": "wav/upb23_s2__heldout__de__10349_8674_000018__s11.wav",
+      "frames": 88,
+      "hit_max_frames": false,
+      "duration_s": 7.04,
+      "target": {
+        "ref_index": 66,
+        "want": "k",
+        "avoid": "t"
+      },
+      "elapsed_s": 1.2569055557250977,
+      "segment_length": 93,
+      "cpe_prefill_ms": 2.0348349353298545
+    },
+    {
+      "condition": "teacher@seen",
+      "model": "teacher",
+      "role": "seen",
+      "filename": "de__10191_8674_000005",
+      "language": "de",
+      "speaker": "de-10191",
+      "ipa": "das ˈiːs rˈaɪn ʃˈɑːdə vˈɛn man ˈʊfvaxt ˈʊnt dan bɪn ɪç ˈɪmɜ bəɡˈiːrɪç ˈɔp ziː ˈɑː nˈɛçstən mˈɪtvɔx nɔx dˈɑː zaɪn vˌɪɾt",
+      "seed": 11,
+      "file": "wav/teacher__seen__de__10191_8674_000005__s11.wav",
+      "frames": 124,
+      "hit_max_frames": false,
+      "duration_s": 9.92,
+      "target": {
+        "ref_index": 26,
+        "want": "t",
+        "avoid": "k"
+      },
+      "elapsed_s": 1.8633465766906738
+    },
+    {
+      "condition": "upb23_s1@seen",
+      "model": "upb23_s1",
+      "role": "seen",
+      "filename": "de__10191_8674_000005",
+      "language": "de",
+      "speaker": "de-10191",
+      "ipa": "das ˈiːs rˈaɪn ʃˈɑːdə vˈɛn man ˈʊfvaxt ˈʊnt dan bɪn ɪç ˈɪmɜ bəɡˈiːrɪç ˈɔp ziː ˈɑː nˈɛçstən mˈɪtvɔx nɔx dˈɑː zaɪn vˌɪɾt",
+      "seed": 11,
+      "file": "wav/upb23_s1__seen__de__10191_8674_000005__s11.wav",
+      "frames": 112,
+      "hit_max_frames": false,
+      "duration_s": 8.96,
+      "target": {
+        "ref_index": 26,
+        "want": "t",
+        "avoid": "k"
+      },
+      "elapsed_s": 1.5777931213378906,
+      "segment_length": 77,
+      "cpe_prefill_ms": 1.9111069850623608
+    },
+    {
+      "condition": "upb23_s2@seen",
+      "model": "upb23_s2",
+      "role": "seen",
+      "filename": "de__10191_8674_000005",
+      "language": "de",
+      "speaker": "de-10191",
+      "ipa": "das ˈiːs rˈaɪn ʃˈɑːdə vˈɛn man ˈʊfvaxt ˈʊnt dan bɪn ɪç ˈɪmɜ bəɡˈiːrɪç ˈɔp ziː ˈɑː nˈɛçstən mˈɪtvɔx nɔx dˈɑː zaɪn vˌɪɾt",
+      "seed": 11,
+      "file": "wav/upb23_s2__seen__de__10191_8674_000005__s11.wav",
+      "frames": 121,
+      "hit_max_frames": false,
+      "duration_s": 9.68,
+      "target": {
+        "ref_index": 26,
+        "want": "t",
+        "avoid": "k"
+      },
+      "elapsed_s": 1.6803486347198486,
+      "segment_length": 77,
+      "cpe_prefill_ms": 1.9026589579880238
+    }
+  ]
+}

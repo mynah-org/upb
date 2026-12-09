@@ -1,0 +1,20 @@
+{
+  "id": "ER-R-fullgate",
+  "worker": "dgx2b",
+  "run_id": "ER-R-fullgate-20261204T174025Z",
+  "started_at": "2026-12-04T16:40:25.289073+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fullgate /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-R-fullgate-20261204T174025Z ER-R-eval ta lora4000r lora4000rf",
+  "env_keys": [],
+  "timeout_s": 12600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 68"
+  ]
+}
+
+$ WAIT_S=9000 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fullgate /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-R-fullgate-20261204T174025Z ER-R-eval ta lora4000r lora4000rf
+
+== lora4000r: FAIL flags=[] blocking=['1_content', '2_completeness']
+== lora4000rf: FAIL flags=[] blocking=['1_content', '2_completeness']
+GATE FAIL flags=[]

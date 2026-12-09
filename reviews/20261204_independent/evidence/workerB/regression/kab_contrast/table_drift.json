@@ -1,0 +1,733 @@
+{
+ "single": {
+  "h": [
+   [
+    530,
+    "▁h"
+   ]
+  ],
+  "ħ": [
+   [
+    260,
+    "▁"
+   ],
+   [
+    1221,
+    "ħ"
+   ]
+  ],
+  "ah": [
+   [
+    264,
+    "▁a"
+   ],
+   [
+    466,
+    "h"
+   ]
+  ],
+  "aħ": [
+   [
+    264,
+    "▁a"
+   ],
+   [
+    1221,
+    "ħ"
+   ]
+  ],
+  "ha": [
+   [
+    425,
+    "▁ha"
+   ]
+  ],
+  "ħa": [
+   [
+    2042,
+    "▁ħa"
+   ]
+  ],
+  "ahat": [
+   [
+    264,
+    "▁a"
+   ],
+   [
+    366,
+    "ha"
+   ],
+   [
+    270,
+    "t"
+   ]
+  ],
+  "yelhan": [
+   [
+    3337,
+    "▁ye"
+   ],
+   [
+    290,
+    "l"
+   ],
+   [
+    366,
+    "ha"
+   ],
+   [
+    263,
+    "n"
+   ]
+  ],
+  "θħuna": [
+   [
+    581,
+    "▁θ"
+   ],
+   [
+    1221,
+    "ħ"
+   ],
+   [
+    271,
+    "u"
+   ],
+   [
+    273,
+    "na"
+   ]
+  ]
+ },
+ "kab_pieces_with_h_or_ħ": [
+  [
+   1221,
+   "ħ",
+   2069
+  ],
+  [
+   466,
+   "h",
+   972
+  ],
+  [
+   366,
+   "ha",
+   384
+  ],
+  [
+   398,
+   "hi",
+   270
+  ],
+  [
+   476,
+   "hu",
+   114
+  ],
+  [
+   530,
+   "▁h",
+   81
+  ],
+  [
+   2042,
+   "▁ħa",
+   38
+  ],
+  [
+   425,
+   "▁ha",
+   33
+  ],
+  [
+   1848,
+   "sh",
+   21
+  ],
+  [
+   544,
+   "▁hu",
+   9
+  ],
+  [
+   3405,
+   "▁t͡sh",
+   6
+  ],
+  [
+   915,
+   "shi",
+   3
+  ],
+  [
+   1202,
+   "▁ahu",
+   3
+  ]
+ ],
+ "replay_pieces_with_h": [
+  [
+   530,
+   "▁h",
+   223
+  ],
+  [
+   466,
+   "h",
+   203
+  ],
+  [
+   955,
+   "▁hɛ",
+   80
+  ],
+  [
+   679,
+   "hɛ",
+   57
+  ],
+  [
+   425,
+   "▁ha",
+   43
+  ],
+  [
+   461,
+   "ho",
+   41
+  ],
+  [
+   398,
+   "hi",
+   26
+  ],
+  [
+   366,
+   "ha",
+   24
+  ],
+  [
+   483,
+   "he",
+   24
+  ],
+  [
+   476,
+   "hu",
+   15
+  ],
+  [
+   1925,
+   "hɪ",
+   13
+  ],
+  [
+   506,
+   "▁ho",
+   12
+  ],
+  [
+   942,
+   "hɑ",
+   11
+  ],
+  [
+   1068,
+   "sha",
+   10
+  ],
+  [
+   544,
+   "▁hu",
+   8
+  ],
+  [
+   915,
+   "shi",
+   7
+  ],
+  [
+   2060,
+   "she",
+   7
+  ],
+  [
+   2478,
+   "hwe",
+   6
+  ],
+  [
+   1800,
+   "▁ohũ",
+   6
+  ],
+  [
+   1737,
+   "▁shi",
+   6
+  ],
+  [
+   2198,
+   "t͡ʃhe",
+   5
+  ],
+  [
+   569,
+   "▁he",
+   4
+  ],
+  [
+   2506,
+   "hʊ",
+   3
+  ],
+  [
+   333,
+   "▁hi",
+   3
+  ],
+  [
+   3853,
+   "ihonɨ",
+   3
+  ]
+ ],
+ "table_delta_4000": {
+  "K1-kab1b-lora": {
+   "rows_changed": 1364,
+   "median_rel_change_changed_rows": 0.0124,
+   "h_pieces": {
+    "466": {
+     "base_norm": 31.856,
+     "delta_norm": 0.6702,
+     "rel": 0.021
+    },
+    "398": {
+     "base_norm": 32.5394,
+     "delta_norm": 0.6179,
+     "rel": 0.019
+    },
+    "476": {
+     "base_norm": 32.163,
+     "delta_norm": 0.4812,
+     "rel": 0.015
+    },
+    "366": {
+     "base_norm": 31.7518,
+     "delta_norm": 0.5867,
+     "rel": 0.0185
+    },
+    "530": {
+     "base_norm": 31.2809,
+     "delta_norm": 0.6738,
+     "rel": 0.0215
+    },
+    "425": {
+     "base_norm": 30.6575,
+     "delta_norm": 0.5506,
+     "rel": 0.018
+    },
+    "1848": {
+     "base_norm": 32.122,
+     "delta_norm": 0.2815,
+     "rel": 0.0088
+    },
+    "915": {
+     "base_norm": 31.4941,
+     "delta_norm": 0.4051,
+     "rel": 0.0129
+    },
+    "544": {
+     "base_norm": 31.1683,
+     "delta_norm": 0.4908,
+     "rel": 0.0157
+    },
+    "1202": {
+     "base_norm": 31.5726,
+     "delta_norm": 0.0585,
+     "rel": 0.0019
+    },
+    "3405": {
+     "base_norm": 32.021,
+     "delta_norm": 0.0591,
+     "rel": 0.0018
+    }
+   },
+   "ħ_pieces": {
+    "1221": {
+     "base_norm": 32.7759,
+     "delta_norm": 0.7123,
+     "rel": 0.0217
+    },
+    "2042": {
+     "base_norm": 33.4747,
+     "delta_norm": 0.5034,
+     "rel": 0.015
+    }
+   },
+   "cos_mean_h_vs_mean_ħ": [
+    0.0471,
+    0.0501
+   ],
+   "h_delta_towards_ħ": {
+    "466:h": {
+     "delta_dot_dir_to_ħ": -0.0083,
+     "delta_norm": 0.6702,
+     "cos_before": 0.0496,
+     "cos_after": 0.0506
+    },
+    "398:hi": {
+     "delta_dot_dir_to_ħ": -0.0345,
+     "delta_norm": 0.6179,
+     "cos_before": -0.0202,
+     "cos_after": -0.0193
+    },
+    "476:hu": {
+     "delta_dot_dir_to_ħ": -0.009,
+     "delta_norm": 0.4812,
+     "cos_before": -0.0023,
+     "cos_after": -0.0013
+    },
+    "366:ha": {
+     "delta_dot_dir_to_ħ": -0.0231,
+     "delta_norm": 0.5867,
+     "cos_before": 0.0674,
+     "cos_after": 0.0673
+    },
+    "530:▁h": {
+     "delta_dot_dir_to_ħ": -0.0096,
+     "delta_norm": 0.6738,
+     "cos_before": 0.0349,
+     "cos_after": 0.0351
+    },
+    "425:▁ha": {
+     "delta_dot_dir_to_ħ": 0.0234,
+     "delta_norm": 0.5506,
+     "cos_before": -0.0205,
+     "cos_after": -0.0197
+    },
+    "1848:sh": {
+     "delta_dot_dir_to_ħ": 0.0078,
+     "delta_norm": 0.2815,
+     "cos_before": 0.0036,
+     "cos_after": 0.0058
+    },
+    "915:shi": {
+     "delta_dot_dir_to_ħ": -0.0011,
+     "delta_norm": 0.4051,
+     "cos_before": 0.0127,
+     "cos_after": 0.0121
+    },
+    "544:▁hu": {
+     "delta_dot_dir_to_ħ": -0.0381,
+     "delta_norm": 0.4908,
+     "cos_before": -0.0033,
+     "cos_after": -0.0044
+    },
+    "1202:▁ahu": {
+     "delta_dot_dir_to_ħ": 0.0007,
+     "delta_norm": 0.0585,
+     "cos_before": 0.0162,
+     "cos_after": 0.0166
+    },
+    "3405:▁t͡sh": {
+     "delta_dot_dir_to_ħ": 0.0003,
+     "delta_norm": 0.0591,
+     "cos_before": 0.0041,
+     "cos_after": 0.0048
+    }
+   }
+  },
+  "K1-kab1b-table_only": {
+   "rows_changed": 1364,
+   "median_rel_change_changed_rows": 0.0137,
+   "h_pieces": {
+    "466": {
+     "base_norm": 31.856,
+     "delta_norm": 1.1134,
+     "rel": 0.035
+    },
+    "398": {
+     "base_norm": 32.5394,
+     "delta_norm": 0.6274,
+     "rel": 0.0193
+    },
+    "476": {
+     "base_norm": 32.163,
+     "delta_norm": 0.5263,
+     "rel": 0.0164
+    },
+    "366": {
+     "base_norm": 31.7518,
+     "delta_norm": 0.6861,
+     "rel": 0.0216
+    },
+    "530": {
+     "base_norm": 31.2809,
+     "delta_norm": 0.8199,
+     "rel": 0.0262
+    },
+    "425": {
+     "base_norm": 30.6575,
+     "delta_norm": 0.7885,
+     "rel": 0.0257
+    },
+    "1848": {
+     "base_norm": 32.122,
+     "delta_norm": 0.2629,
+     "rel": 0.0082
+    },
+    "915": {
+     "base_norm": 31.4941,
+     "delta_norm": 0.4376,
+     "rel": 0.0139
+    },
+    "544": {
+     "base_norm": 31.1683,
+     "delta_norm": 0.6231,
+     "rel": 0.02
+    },
+    "1202": {
+     "base_norm": 31.5726,
+     "delta_norm": 0.0536,
+     "rel": 0.0017
+    },
+    "3405": {
+     "base_norm": 32.021,
+     "delta_norm": 0.0599,
+     "rel": 0.0019
+    }
+   },
+   "ħ_pieces": {
+    "1221": {
+     "base_norm": 32.7759,
+     "delta_norm": 3.4531,
+     "rel": 0.1054
+    },
+    "2042": {
+     "base_norm": 33.4747,
+     "delta_norm": 0.4079,
+     "rel": 0.0122
+    }
+   },
+   "cos_mean_h_vs_mean_ħ": [
+    0.0471,
+    0.0651
+   ],
+   "h_delta_towards_ħ": {
+    "466:h": {
+     "delta_dot_dir_to_ħ": -0.0008,
+     "delta_norm": 1.1134,
+     "cos_before": 0.0496,
+     "cos_after": 0.0623
+    },
+    "398:hi": {
+     "delta_dot_dir_to_ħ": -0.0582,
+     "delta_norm": 0.6274,
+     "cos_before": -0.0202,
+     "cos_after": -0.0059
+    },
+    "476:hu": {
+     "delta_dot_dir_to_ħ": -0.0197,
+     "delta_norm": 0.5263,
+     "cos_before": -0.0023,
+     "cos_after": 0.0088
+    },
+    "366:ha": {
+     "delta_dot_dir_to_ħ": -0.0372,
+     "delta_norm": 0.6861,
+     "cos_before": 0.0674,
+     "cos_after": 0.0815
+    },
+    "530:▁h": {
+     "delta_dot_dir_to_ħ": -0.0308,
+     "delta_norm": 0.8199,
+     "cos_before": 0.0349,
+     "cos_after": 0.0438
+    },
+    "425:▁ha": {
+     "delta_dot_dir_to_ħ": -0.0159,
+     "delta_norm": 0.7885,
+     "cos_before": -0.0205,
+     "cos_after": -0.011
+    },
+    "1848:sh": {
+     "delta_dot_dir_to_ħ": 0.0002,
+     "delta_norm": 0.2629,
+     "cos_before": 0.0036,
+     "cos_after": 0.0155
+    },
+    "915:shi": {
+     "delta_dot_dir_to_ħ": -0.0022,
+     "delta_norm": 0.4376,
+     "cos_before": 0.0127,
+     "cos_after": 0.0086
+    },
+    "544:▁hu": {
+     "delta_dot_dir_to_ħ": -0.0398,
+     "delta_norm": 0.6231,
+     "cos_before": -0.0033,
+     "cos_after": 0.0004
+    },
+    "1202:▁ahu": {
+     "delta_dot_dir_to_ħ": 0.0007,
+     "delta_norm": 0.0536,
+     "cos_before": 0.0162,
+     "cos_after": 0.0151
+    },
+    "3405:▁t͡sh": {
+     "delta_dot_dir_to_ħ": 0.0006,
+     "delta_norm": 0.0599,
+     "cos_before": 0.0041,
+     "cos_after": 0.0035
+    }
+   }
+  },
+  "K1-kab1b-replay_only": {
+   "rows_changed": 1327,
+   "median_rel_change_changed_rows": 0.0186,
+   "h_pieces": {
+    "466": {
+     "base_norm": 31.856,
+     "delta_norm": 0.7402,
+     "rel": 0.0232
+    },
+    "398": {
+     "base_norm": 32.5394,
+     "delta_norm": 0.6084,
+     "rel": 0.0187
+    },
+    "476": {
+     "base_norm": 32.163,
+     "delta_norm": 0.7147,
+     "rel": 0.0222
+    },
+    "366": {
+     "base_norm": 31.7518,
+     "delta_norm": 0.7658,
+     "rel": 0.0241
+    },
+    "530": {
+     "base_norm": 31.2809,
+     "delta_norm": 0.8233,
+     "rel": 0.0263
+    },
+    "425": {
+     "base_norm": 30.6575,
+     "delta_norm": 0.7689,
+     "rel": 0.0251
+    },
+    "1848": {
+     "base_norm": 32.122,
+     "delta_norm": 0.4466,
+     "rel": 0.0139
+    },
+    "915": {
+     "base_norm": 31.4941,
+     "delta_norm": 0.6138,
+     "rel": 0.0195
+    },
+    "544": {
+     "base_norm": 31.1683,
+     "delta_norm": 0.6392,
+     "rel": 0.0205
+    },
+    "1202": {
+     "base_norm": 31.5726,
+     "delta_norm": 0.0,
+     "rel": 0.0
+    },
+    "3405": {
+     "base_norm": 32.021,
+     "delta_norm": 0.0,
+     "rel": 0.0
+    }
+   },
+   "ħ_pieces": {
+    "1221": {
+     "base_norm": 32.7759,
+     "delta_norm": 0.0,
+     "rel": 0.0
+    },
+    "2042": {
+     "base_norm": 33.4747,
+     "delta_norm": 0.0,
+     "rel": 0.0
+    }
+   },
+   "cos_mean_h_vs_mean_ħ": [
+    0.0471,
+    0.0463
+   ],
+   "h_delta_towards_ħ": {
+    "466:h": {
+     "delta_dot_dir_to_ħ": 0.0524,
+     "delta_norm": 0.7402,
+     "cos_before": 0.0496,
+     "cos_after": 0.05
+    },
+    "398:hi": {
+     "delta_dot_dir_to_ħ": -0.043,
+     "delta_norm": 0.6084,
+     "cos_before": -0.0202,
+     "cos_after": -0.0193
+    },
+    "476:hu": {
+     "delta_dot_dir_to_ħ": -0.0044,
+     "delta_norm": 0.7147,
+     "cos_before": -0.0023,
+     "cos_after": -0.0025
+    },
+    "366:ha": {
+     "delta_dot_dir_to_ħ": -0.0074,
+     "delta_norm": 0.7658,
+     "cos_before": 0.0674,
+     "cos_after": 0.0674
+    },
+    "530:▁h": {
+     "delta_dot_dir_to_ħ": -0.0077,
+     "delta_norm": 0.8233,
+     "cos_before": 0.0349,
+     "cos_after": 0.034
+    },
+    "425:▁ha": {
+     "delta_dot_dir_to_ħ": 0.0584,
+     "delta_norm": 0.7689,
+     "cos_before": -0.0205,
+     "cos_after": -0.0211
+    },
+    "1848:sh": {
+     "delta_dot_dir_to_ħ": 0.0089,
+     "delta_norm": 0.4466,
+     "cos_before": 0.0036,
+     "cos_after": 0.0037
+    },
+    "915:shi": {
+     "delta_dot_dir_to_ħ": 0.0071,
+     "delta_norm": 0.6138,
+     "cos_before": 0.0127,
+     "cos_after": 0.0124
+    },
+    "544:▁hu": {
+     "delta_dot_dir_to_ħ": -0.0409,
+     "delta_norm": 0.6392,
+     "cos_before": -0.0033,
+     "cos_after": -0.0047
+    },
+    "1202:▁ahu": {
+     "delta_dot_dir_to_ħ": 0.0,
+     "delta_norm": 0.0,
+     "cos_before": 0.0162,
+     "cos_after": 0.0162
+    },
+    "3405:▁t͡sh": {
+     "delta_dot_dir_to_ħ": 0.0,
+     "delta_norm": 0.0,
+     "cos_before": 0.0041,
+     "cos_after": 0.0041
+    }
+   }
+  }
+ }
+}

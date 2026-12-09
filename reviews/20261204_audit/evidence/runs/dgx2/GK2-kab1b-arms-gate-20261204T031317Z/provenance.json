@@ -1,0 +1,23 @@
+{
+  "id": "GK2-kab1b-arms-gate",
+  "worker": "dgx2",
+  "run_id": "GK2-kab1b-arms-gate-20261204T031317Z",
+  "started_at": "2026-12-04T02:13:17.904605+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/preserve_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/GK2-kab1b-arms-gate-20261204T031317Z K1-kab1b-eval-2 kab lora4000 replay4000 table4000",
+  "env_keys": [],
+  "timeout_s": 1800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T02:13:19.932025+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/GK2-kab1b-arms-gate-20261204T031317Z/results.json",
+  "result_sha256": "c0f1d622462cfc066c6d86d650ee4b5eb61e95fd58c8ea5a88fe682e3ec11591",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

@@ -1,0 +1,146 @@
+CTC=/home/gabriele/upb-remote-evacuation-20261129/upb-remote/hf_models/hub/models--facebook--wav2vec2-xlsr-53-espeak-cv-ft/snapshots/2c733782da5604684829819a5eb744c193fe9398
+{
+  "status": "COMPLETE",
+  "records": 4,
+  "models": [
+    "base"
+  ],
+  "effective_config": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 60,
+    "voice_sec": 5.0
+  }
+}
+GEN rc=0
+{
+  "status": "INVALID_EVALUATOR",
+  "real_speech_floor": {
+    "kab": {
+      "per": 0.5227272727272727,
+      "mean_utterance_per": 0.5438311688311689,
+      "ci95_utterance_per": [
+        0.2916666666666667,
+        0.8636363636363636
+      ],
+      "utterances": 3
+    },
+    "am": {
+      "per": 0.5384615384615384,
+      "mean_utterance_per": 0.5384615384615384,
+      "ci95_utterance_per": [
+        0.5384615384615384,
+        0.5384615384615384
+      ],
+      "utterances": 1
+    }
+  },
+  "real_speech_contrast": {},
+  "valid_languages": {
+    "kab": false,
+    "am": false
+  },
+  "by_condition_language": {
+    "base@eval_novel_word|kab": {
+      "per": 0.5476190476190477,
+      "mean_utterance_per": 0.5476190476190477,
+      "ci95_utterance_per": [
+        0.5476190476190477,
+        0.5476190476190477
+      ],
+      "utterances": 1,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "base@eval_replay|am": {
+      "per": 0.5512820512820513,
+      "mean_utterance_per": 0.5512820512820513,
+      "ci95_utterance_per": [
+        0.5512820512820513,
+        0.5512820512820513
+      ],
+      "utterances": 1,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "base@eval_seen_word|kab": {
+      "per": 0.6363636363636364,
+      "mean_utterance_per": 0.6363636363636364,
+      "ci95_utterance_per": [
+        0.6363636363636364,
+        0.6363636363636364
+      ],
+      "utterances": 1,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "base@eval_twin|kab": {
+      "per": 0.7083333333333334,
+      "mean_utterance_per": 0.7083333333333334,
+      "ci95_utterance_per": [
+        0.7083333333333334,
+        0.7083333333333334
+      ],
+      "utterances": 1,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    }
+  },
+  "paired_per_delta": {}
+}
+SCORE rc=3
+{
+ "schema": "upb-recognition-reaggregate/1",
+ "source": "/home/gabriele/fable-upb-staging/regression/kab_acq/gen_cpu_test/gen/per.json",
+ "max_real_per": 0.4,
+ "real_speech_floor": {
+  "kab": 0.5227272727272727,
+  "am": 0.5384615384615384
+ },
+ "valid_languages": {
+  "kab": false,
+  "am": false
+ },
+ "status": "INVALID_EVALUATOR",
+ "cells": {
+  "base@eval_novel_word|kab": {
+   "items": 1,
+   "per": 0.5476190476190477,
+   "mean_frames": 52.0,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": false
+  },
+  "base@eval_replay|am": {
+   "items": 1,
+   "per": 0.5512820512820513,
+   "mean_frames": 57.0,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": false
+  },
+  "base@eval_seen_word|kab": {
+   "items": 1,
+   "per": 0.6363636363636364,
+   "mean_frames": 44.0,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": false
+  },
+  "base@eval_twin|kab": {
+   "items": 1,
+   "per": 0.7083333333333334,
+   "mean_frames": 34.0,
+   "hit_max_frames_rate": 0.0,
+   "language_valid": false
+  }
+ },
+ "paired_deltas": {},
+ "interpretation": "Free phone recognition. PER deltas are paired on identical items; absolute PER is bounded below by the real-speech floor of the language. A target rate is meaningful only where contrast_usable is true."
+}
+REAGG rc=0
+{
+ "cells": 4,
+ "deltas": 0
+}
+PRES rc=0

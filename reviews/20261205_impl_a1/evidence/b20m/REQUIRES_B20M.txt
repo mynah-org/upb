@@ -1,0 +1,32 @@
+# B20M destination preflight (arms neut, nor; rep BLOCKED by the PREREG matching rule)
+sha256 6f3a11a88f69bc08050cd11d73131067fd5202f26383443e7419666b0595b73e  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/b20m_build.py
+sha256 c307fe85dc4625b94d9790954f3061c39d868822dd597225054e987f7990a315  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/b20m_train.sh
+sha256 7848671aaa4af28de5d01191d9b44d4c33d8520daab06a02e5dfc04a80fc7c33  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/b20m_access.py
+sha256 7370dbf8db0a6b75fb32f583f7985c3a00178ff79c146d5373007e9d887a1379  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/b20m_an.py
+sha256 08ad2fe734615b7ef0733546e9e3f3160923712c9edf6a457f49085f698bd1ec  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/b20m_eval.sh
+sha256 98eb096a05866679b0bcb3e16aef588e8fe4d846ca3b61915d1c5b92a5514e2d  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/b20m_score.sh
+sha256 d981a912b50faf9e1cf3186c0f8c18981399dd6ce5560c36cfc0d408ff43c374  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/PREREG_B20M.md
+sha256 daf704d8b7eede772ea04caa25b99bbbe9e88c9535831d7356897ac3a8764506  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/ta_contract.json
+sha256 9b4324a816dc9908da3b55f72a3f56d4bbf3505d5da61f820473bf1b0f62ca00  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/items_107.json
+sha256 22fa43677d486e25deb763499bd8af372ac47ee30b82abf2ec81b1376166f283  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/common/ta_contract.py
+sha256 c412465042c507242bd215fadb319f0fb19d12faa322b75345a4ec15a0b533db  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/data/EXPOSURE.json
+sha256 490973dfda2fff3dd996d708d230ee90270cd67495a06dc702378cb5cf866e06  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/data/neut/train.jsonl
+sha256 c8f9e52ec462101f3a45940ea5172e89d116f18459cc8b4a6c3ac360b7fa59bb  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/data/neut/dev.jsonl
+sha256 63f459944574441908a9d42bea6bded4f64c88bce57be6b56925706fa75d5431  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/data/nor/train.jsonl
+sha256 c8f9e52ec462101f3a45940ea5172e89d116f18459cc8b4a6c3ac360b7fa59bb  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/data/nor/dev.jsonl
+sha256 997e19d2120e112c114c097de4f8b429212573336e55d4671140816bf2513c11  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/data/neut_preflight/train.jsonl
+sha256 5527bd35b20ff74d9540ddc5196a70583cb5bdaf0f44b94830447e13f80851c2  /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/data/nor_preflight/train.jsonl
+sha256 73d39dc8e9944b9ecf2cba690b2e0aa184e7beac85e6affca9d0121c3b925b69  /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a20/a20_realign.sh
+sha256 0766ec88ba9b4714326cc44ce2d1b3799f9579ed26ac951152a51170b7dd3def  /home/gabriele/fable-upb-staging/cross-audit/audit/neon/neon-experiments-fixed/exp2_contextual_factorized_encoder/bin/train_cpe_distill.py
+sha256 925ce3e1ea8fa3f12a9bc6173af83446db359ef3d29fffaa9e451467cfe02131  /home/gabriele/fable-upb-staging/cross-audit/audit/neon/neon-experiments-fixed/exp2_contextual_factorized_encoder/neon_cpe/encoder.py
+sha256 52b614970c15560913ccb53c24f8ae4f22686f41127dd8d747f503e4eca6fb40  /home/gabriele/fable-upb-staging/cross-audit/audit/neon/neon-experiments-fixed/exp2_contextual_factorized_encoder/neon_cpe/distill.py
+sha256 5fcce1d950e3be878f483227c89bad6084404bd2f0a3f16961822e41042eb4ea  /home/gabriele/fable-upb-staging/checkpoints/weekend_b20/hf_v3_b11_lora4000/model.safetensors
+sha256 a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9  /home/gabriele/fable-upb-staging/checkpoints/weekend_b20/B11_lora4000/delta_004000.safetensors
+sha256 3ee5890fc07f1907e285996a656e148bbd7d663414242f44aebff4bc00a0f0b7  /home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed1/cpe_checkpoint.safetensors
+sha256 1e383d9562c65e2f936f09fb4a4634aad1fd80d0a884970ee838f983d5bdd70a  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/B20A-enc-ta-20261205T055446Z/cpe_checkpoint.safetensors
+sha256 091b7283e91d4ce9eed95d3aa054377240d8aac402ea8e4e4ce8f81c410c7347  /home/gabriele/fable-upb-staging/regression/ssl_probe_score.py
+sha256 ea4217759d1dfc868a5488a4a5a32a76140f2b7c0a48add58a02769fc0f61ad2  /home/gabriele/fable-upb-staging/regression/voice_inv/pdose_an.py
+path ~/fable-upb-staging/checkpoints/weekend_b20/hf_v3_b11_lora4000/MERGED_FROM.json
+path /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/B20A-eval-r-20261205T070342Z/gen/wav
+smoke python3 ~/fable-upb-staging/data/eval_open/ta/tools/check_denylist.py /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/data/neut/train.jsonl
+smoke python3 ~/fable-upb-staging/data/eval_open/ta/tools/check_denylist.py /home/gabriele/fable-upb-staging/regression/weekend2_dgx1/b20m/data/nor/train.jsonl

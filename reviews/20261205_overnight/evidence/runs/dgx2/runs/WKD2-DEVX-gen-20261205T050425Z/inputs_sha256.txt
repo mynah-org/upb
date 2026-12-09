@@ -1,0 +1,11 @@
+28a941b9b66edd7ab065a9f051b6eff8017ec9a50a67fc860d6d0fa84bc94ec8  /home/gabriele/fable-upb-staging/weekend/shared/devx/devx.json
+b1a4fc17822e909cac4de69db257b101018e36578311f1a37dd79270341973a0  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_gen.py
+3090f09c4b040df6989305fdab77841cdaeaeb32a6880c3e23649aee2dff82cd  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/PREREG_DEVX.md
+8af9af21635a51730bda96f59835acbf0f3d097d57464b6d78306be6e33a93eb  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/devx_gen.sh
+a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/train/delta_b11_004000.safetensors
+1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-kab-20261204T084204Z/train/delta_kc_004000.safetensors
+20e2e9f8bf0bd252cb125bef2b72ef408f383c27a5bb81e9dc9186f05893057e  /home/gabriele/fable-upb-staging/weekend/shared/preserved_b25_merges/delta_c1_75.safetensors
+76faf5a60e29ade0a9294acd25a87725bede796d533a9d9011ab80cc53cbea4c  /home/gabriele/fable-upb-staging/weekend/shared/preserved_b25_merges/delta_sum11.safetensors
+ca408cf51787dae73ee10a9dbc88f93c4fc10d294efd389767ce1c140973fc98  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/export/b30m600/delta_b30m600.safetensors
+a168c16b66e0ca2d2703f3d0121e3afffbbe6e4534628306df53c87b1ee79615  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30U-train-20261205T040854Z/export/b30u600/delta_b30u600.safetensors
+de6124a6c4c1543817600a34461baba8f6b3f33d3bbe50d2b8f2d010a538f8eb  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30U-s2-20261205T042834Z/export/b30u2600/delta_b30u2600.safetensors

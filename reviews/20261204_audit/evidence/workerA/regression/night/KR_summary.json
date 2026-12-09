@@ -1,0 +1,192 @@
+{
+ "schema": "kr-summary/1",
+ "access": "INCONCLUSIVE",
+ "access_why": "KR4_kab_realign.json missing",
+ "preservation": "PRESERVED",
+ "preservation_detail": {
+  "status": "PRESERVED",
+  "mean": -0.0071,
+  "ci95": [
+   -0.0251,
+   0.0113
+  ],
+  "n": 164
+ },
+ "secondary_preservation": {
+  "secondary: base+realign vs base+upb": {
+   "status": "PRESERVED",
+   "mean": -0.0152,
+   "ci95": [
+    -0.0306,
+    -0.0021
+   ],
+   "n": 164
+  },
+  "secondary: kab+table vs base+table": {
+   "status": "PRESERVED",
+   "mean": 0.0069,
+   "ci95": [
+    -0.0023,
+    0.0163
+   ],
+   "n": 164
+  },
+  "secondary: kab+realign_replay vs base+upb": {
+   "status": "NOT_RUN"
+  }
+ },
+ "gains": null,
+ "jobs": {
+  "KR1-kab-upb23-on-adapted": {
+   "run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR1-kab-upb23-on-adapted-20261204T032519Z",
+   "status": "COMPLETE",
+   "gpu_wall_s": 1633,
+   "trainer_elapsed_s": null,
+   "generation_s": 1596.2,
+   "job_start": 1796351119,
+   "job_end": 1796352752
+  },
+  "KR2-kab-realign800": {
+   "run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR2-kab-realign800-20261204T035235Z",
+   "status": "COMPLETE",
+   "gpu_wall_s": 1206,
+   "trainer_elapsed_s": 982.1064846515656,
+   "generation_s": null,
+   "job_start": 1796352755,
+   "job_end": 1796353961
+  },
+  "KR3-kab-realign-replayonly800": {
+   "run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR3-kab-realign-replayonly800-20261204T041244Z",
+   "status": "COMPLETE",
+   "gpu_wall_s": 1636,
+   "trainer_elapsed_s": 1337.5417940616608,
+   "generation_s": null,
+   "job_start": 1796353964,
+   "job_end": 1796355600
+  },
+  "KR4-kab-realign-eval": {
+   "run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR4-kab-realign-eval-20261204T044003Z",
+   "status": "NO_RESULTS",
+   "gpu_wall_s": null,
+   "trainer_elapsed_s": null,
+   "generation_s": null,
+   "job_start": null,
+   "job_end": null
+  },
+  "KR5-kab-realign-preserve23": {
+   "run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR5-kab-realign-preserve23-20261204T054005Z",
+   "status": "COMPLETE",
+   "gpu_wall_s": 5979,
+   "trainer_elapsed_s": null,
+   "generation_s": null,
+   "job_start": 1796359205,
+   "job_end": 1796365184
+  }
+ },
+ "gpu_wall_s_total": 10454,
+ "merged_backbone": {
+  "base_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "delta_sha256": "04f0a68dd5222d7ccd47250dbe073d6dbc12fe1b31cb398f20672ba40518ca42",
+  "merged_sha256": "b724452340db022280cccd5e279bcfcd8b2c1f40699c0cb631871429f5af9da7",
+  "tensors_changed": 97,
+  "table_rows_changed": 1364,
+  "forward_equivalence": "PASS"
+ },
+ "feature_inventory": {
+  "ðˤ|ð": {
+   "differ": [
+    "pharyngealized"
+   ],
+   "untrained": [
+    "pharyngealized"
+   ]
+  },
+  "sˤ|s": {
+   "differ": [
+    "pharyngealized"
+   ],
+   "untrained": [
+    "pharyngealized"
+   ]
+  },
+  "zˤ|z": {
+   "differ": [
+    "pharyngealized"
+   ],
+   "untrained": [
+    "pharyngealized"
+   ]
+  },
+  "tˤ|t": {
+   "differ": [
+    "pharyngealized"
+   ],
+   "untrained": [
+    "pharyngealized"
+   ]
+  },
+  "rˤ|r": {
+   "differ": [
+    "pharyngealized"
+   ],
+   "untrained": [
+    "pharyngealized"
+   ]
+  },
+  "ħ|h": {
+   "differ": [
+    "place_glottal",
+    "place_pharyngeal"
+   ],
+   "untrained": [
+    "place_pharyngeal"
+   ]
+  },
+  "ħ|χ": {
+   "differ": [
+    "place_pharyngeal",
+    "place_uvular"
+   ],
+   "untrained": [
+    "place_pharyngeal"
+   ]
+  },
+  "ʕ|ħ": {
+   "differ": [
+    "voiced"
+   ],
+   "untrained": []
+  },
+  "ʕ|h": {
+   "differ": [
+    "place_glottal",
+    "place_pharyngeal",
+    "voiced"
+   ],
+   "untrained": [
+    "place_pharyngeal"
+   ]
+  },
+  "q|k": {
+   "differ": [
+    "place_uvular",
+    "place_velar"
+   ],
+   "untrained": []
+  },
+  "χ|x": {
+   "differ": [
+    "place_uvular",
+    "place_velar"
+   ],
+   "untrained": []
+  },
+  "ʁ|ɣ": {
+   "differ": [
+    "place_uvular",
+    "place_velar"
+   ],
+   "untrained": []
+  }
+ }
+}

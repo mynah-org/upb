@@ -1,0 +1,23 @@
+{
+  "id": "K2-kab1c-costs",
+  "worker": "dgx2",
+  "run_id": "K2-kab1c-costs-20261204T061651Z",
+  "started_at": "2026-12-04T05:16:51.885549+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "/home/gabriele/fable-upb-staging/cpu.sh /home/gabriele/fable-upb-staging/regression/kab_twin/k2_costs.py /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-costs-20261204T061651Z",
+  "env_keys": [],
+  "timeout_s": 600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T05:16:53.914067+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-costs-20261204T061651Z/results.json",
+  "result_sha256": "382ce9cfa6cda5652346e6d6a320b16cae565b89dba9a31654ad2c15b99afd1d",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

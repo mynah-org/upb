@@ -1,0 +1,134 @@
+{
+ "name": "africa",
+ "_note": "African pilot, our own pipeline: FLEURS data (CC-BY-4.0), word timestamps with our Omni CTC forced aligner (omni_align.py, Apache-2.0 weights, any language), espeak-ng IPA for the languages it covers (sw, am); the others need africa-g2p (Apache-2.0 code; its rule tables are for research and language-technology use: check each language file's source before a release). a1 resumes from the European model, a1base starts from the English base: does a European phoneme model transfer? Since 2026-11-21 zu yo ha lg rw use our own rule tables (g2p/, MIT), which give the same IPA as the africa-g2p tables the first stages were trained with (word agreement 0.998-0.9999; FLEURS WER unchanged).",
+ "trainer": {
+  "batch": 32,
+  "every": 500,
+  "n_bins": 4000,
+  "tokenizer": "recipes/africa/tokenizer/ipa_sp4000.json"
+ },
+ "languages": {
+  "sw": {
+   "source": "fleurs",
+   "hours": 10,
+   "aligner": "omni",
+   "g2p": "espeak"
+  },
+  "am": {
+   "source": "fleurs",
+   "hours": 10,
+   "aligner": "omni",
+   "g2p": "espeak"
+  },
+  "zu": {
+   "source": "fleurs",
+   "hours": 10,
+   "aligner": "omni",
+   "g2p": "rules"
+  },
+  "yo": {
+   "source": "fleurs",
+   "hours": 10,
+   "aligner": "omni",
+   "g2p": "rules"
+  },
+  "ha": {
+   "source": "fleurs",
+   "hours": 10,
+   "aligner": "omni",
+   "g2p": "rules"
+  },
+  "lg": {
+   "source": "cv",
+   "hours": 20,
+   "aligner": "omni",
+   "g2p": "rules"
+  },
+  "rw": {
+   "source": "cv",
+   "hours": 20,
+   "aligner": "omni",
+   "g2p": "rules"
+  }
+ },
+ "stages": [
+  {
+   "name": "a1",
+   "add": [
+    "sw"
+   ],
+   "to_step": 7000,
+   "from": "eu:s3@5000"
+  },
+  {
+   "name": "a1base",
+   "add": [
+    "sw"
+   ],
+   "to_step": 2000,
+   "from": "base"
+  },
+  {
+   "name": "a2",
+   "add": [
+    "am"
+   ],
+   "to_step": 6500,
+   "from": "a1@5500"
+  },
+  {
+   "name": "a3",
+   "add": [
+    "zu",
+    "yo",
+    "ha"
+   ],
+   "to_step": 8000,
+   "from": "a2@6500",
+   "_note": "africa-g2p IPA (research use: zu / yo rule tables are Omniglot-derived, ha is Hartell 1993; our own tables before a release)"
+  },
+  {
+   "name": "a4",
+   "add": [],
+   "to_step": 9500,
+   "from": "a3@8000",
+   "lr": 5e-05,
+   "weights": {
+    "sw": 1.5,
+    "am": 1.5
+   },
+   "_note": "polish, as eu s5: lower learning rate, the first two languages weighted up after the three new ones pulled them down"
+  },
+  {
+   "name": "a5",
+   "add": [
+    "lg",
+    "rw"
+   ],
+   "to_step": 10500,
+   "from": "a4@8500",
+   "extra": {
+    "sw": {
+     "source": "cv",
+     "hours": 20
+    }
+   },
+   "_note": "more and different data: Common Voice 17 (CC0, many speakers, own microphones): 20 h more Swahili, Luganda and Kinyarwanda new (africa-g2p lug / kin rule tables: research use, ours before a release). rw is not in FLEURS: scored on Common Voice test"
+  },
+  {
+   "name": "a6",
+   "add": [],
+   "to_step": 11500,
+   "from": "a5@10000",
+   "lr": 5e-05,
+   "weights": {
+    "am": 2.0,
+    "ha": 2.0,
+    "yo": 2.0,
+    "zu": 2.0,
+    "sw": 1.0
+   },
+   "_note": "polish of a5 (FLEURS clone gap @10000: sw +.052, lg +.084 learned, but am / ha / yo / zu pulled back by the 60 h of Common Voice): lower learning rate, the four FLEURS-only languages weighted 2"
+  }
+ ]
+}

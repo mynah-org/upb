@@ -1,0 +1,19 @@
+{
+  "id": "A8-analysis",
+  "worker": "dgx1",
+  "run_id": "A8-analysis-20261204T004455Z",
+  "started_at": "2026-12-03T23:44:55.730012+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/night_a8_an.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A8-analysis-20261204T004455Z",
+  "env_keys": [],
+  "timeout_s": 1800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 71"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/jobs/night_a8_an.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A8-analysis-20261204T004455Z
+
+A8 run: /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A8-twobranch-guidance-refit-confirm-20261203T195813Z
+DONE {'a8_run': '/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A8-twobranch-guidance-refit-confirm-20261203T195813Z', 'short': 1560, 'sent23': 1068}

@@ -1,0 +1,19 @@
+{
+  "id": "VI-B-summary",
+  "worker": "dgx1",
+  "run_id": "VI-B-summary-20261204T163808Z",
+  "started_at": "2026-12-04T15:38:08.045602+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/voice_inv/vi_final.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-summary-20261204T163808Z",
+  "env_keys": [],
+  "timeout_s": 21600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/voice_inv/vi_final.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-summary-20261204T163808Z
+
+missing after wait:
+JOB_DONE

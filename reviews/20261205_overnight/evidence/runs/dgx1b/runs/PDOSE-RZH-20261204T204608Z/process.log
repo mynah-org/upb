@@ -1,0 +1,28 @@
+{
+  "id": "PDOSE-RZH",
+  "worker": "dgx1b",
+  "run_id": "PDOSE-RZH-20261204T204608Z",
+  "started_at": "2026-12-04T19:46:08.439194+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "PDOSE_TAG=PDOSE_RZH PDOSE_PREREG=/home/gabriele/fable-upb-staging/regression/voice_inv/PREREG_PDOSE_RZH.md PDOSE_BASE=z PDOSE_TARGET_POS=medial,initial PDOSE_POOL=kab_eval_all GEN_BUDGET_S=1800 bash /home/gabriele/fable-upb-staging/regression/voice_inv/pdose_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/PDOSE-RZH-20261204T204608Z",
+  "env_keys": [],
+  "timeout_s": 9000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 66"
+  ]
+}
+
+$ PDOSE_TAG=PDOSE_RZH PDOSE_PREREG=/home/gabriele/fable-upb-staging/regression/voice_inv/PREREG_PDOSE_RZH.md PDOSE_BASE=z PDOSE_TARGET_POS=medial,initial PDOSE_POOL=kab_eval_all GEN_BUDGET_S=1800 bash /home/gabriele/fable-upb-staging/regression/voice_inv/pdose_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/PDOSE-RZH-20261204T204608Z
+
+tag PDOSE_RZH prereg /home/gabriele/fable-upb-staging/regression/voice_inv/PREREG_PDOSE_RZH.md base z target_pos medial,initial
+6f92569191de0bbf
+ea69c3461dd026fd
+fd5cddca4a41cb70
+1f343edc2bd0d043
+f4c3e939d153dad2
+f4bcd68f0e4eb02f
+c9eca6c9de04938e
+091b7283e91d4ce9
+PREFLIGHT_OK
+JOB_DONE

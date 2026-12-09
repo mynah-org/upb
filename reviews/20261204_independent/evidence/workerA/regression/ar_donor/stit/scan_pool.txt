@@ -1,0 +1,31 @@
+scan: 51894 rows, 0 already done, 51894 to measure, 5 workers
+scan progress {"audio_hours": 2.265, "audio_hours_per_wall_hour": 11897.4, "elapsed_s": 0.7, "errors": 0, "eta_s": 17.0, "files_per_s": 2918.06, "measured": 2000, "of": 51894}
+scan progress {"audio_hours": 4.547, "audio_hours_per_wall_hour": 12835.6, "elapsed_s": 1.3, "errors": 0, "eta_s": 15.0, "files_per_s": 3136.28, "measured": 4000, "of": 51894}
+scan progress {"audio_hours": 6.832, "audio_hours_per_wall_hour": 13280.7, "elapsed_s": 1.9, "errors": 0, "eta_s": 14.0, "files_per_s": 3239.98, "measured": 6000, "of": 51894}
+scan progress {"audio_hours": 9.111, "audio_hours_per_wall_hour": 13327.1, "elapsed_s": 2.5, "errors": 0, "eta_s": 14.0, "files_per_s": 3250.39, "measured": 8000, "of": 51894}
+scan progress {"audio_hours": 11.395, "audio_hours_per_wall_hour": 13530.9, "elapsed_s": 3.0, "errors": 0, "eta_s": 13.0, "files_per_s": 3298.32, "measured": 10000, "of": 51894}
+scan progress {"audio_hours": 13.678, "audio_hours_per_wall_hour": 13475.4, "elapsed_s": 3.7, "errors": 0, "eta_s": 12.0, "files_per_s": 3283.95, "measured": 12000, "of": 51894}
+scan progress {"audio_hours": 15.937, "audio_hours_per_wall_hour": 13718.0, "elapsed_s": 4.2, "errors": 0, "eta_s": 11.0, "files_per_s": 3347.32, "measured": 14000, "of": 51894}
+scan progress {"audio_hours": 18.205, "audio_hours_per_wall_hour": 13851.5, "elapsed_s": 4.7, "errors": 0, "eta_s": 11.0, "files_per_s": 3381.59, "measured": 16000, "of": 51894}
+scan progress {"audio_hours": 20.484, "audio_hours_per_wall_hour": 14148.6, "elapsed_s": 5.2, "errors": 0, "eta_s": 10.0, "files_per_s": 3453.58, "measured": 18000, "of": 51894}
+scan progress {"audio_hours": 22.793, "audio_hours_per_wall_hour": 14440.6, "elapsed_s": 5.7, "errors": 0, "eta_s": 9.0, "files_per_s": 3519.8, "measured": 20000, "of": 51894}
+scan progress {"audio_hours": 25.083, "audio_hours_per_wall_hour": 14727.0, "elapsed_s": 6.1, "errors": 0, "eta_s": 8.0, "files_per_s": 3587.97, "measured": 22000, "of": 51894}
+scan progress {"audio_hours": 27.365, "audio_hours_per_wall_hour": 15007.5, "elapsed_s": 6.6, "errors": 0, "eta_s": 8.0, "files_per_s": 3656.17, "measured": 24000, "of": 51894}
+scan progress {"audio_hours": 29.646, "audio_hours_per_wall_hour": 15238.1, "elapsed_s": 7.0, "errors": 0, "eta_s": 7.0, "files_per_s": 3712.23, "measured": 26000, "of": 51894}
+scan progress {"audio_hours": 31.927, "audio_hours_per_wall_hour": 15474.6, "elapsed_s": 7.4, "errors": 0, "eta_s": 6.0, "files_per_s": 3769.73, "measured": 28000, "of": 51894}
+scan progress {"audio_hours": 34.338, "audio_hours_per_wall_hour": 15477.3, "elapsed_s": 8.0, "errors": 0, "eta_s": 6.0, "files_per_s": 3756.09, "measured": 30000, "of": 51894}
+scan progress {"audio_hours": 36.756, "audio_hours_per_wall_hour": 15539.7, "elapsed_s": 8.5, "errors": 0, "eta_s": 5.0, "files_per_s": 3758.07, "measured": 32000, "of": 51894}
+scan progress {"audio_hours": 39.146, "audio_hours_per_wall_hour": 15602.7, "elapsed_s": 9.0, "errors": 0, "eta_s": 5.0, "files_per_s": 3764.36, "measured": 34000, "of": 51894}
+scan progress {"audio_hours": 41.551, "audio_hours_per_wall_hour": 15651.0, "elapsed_s": 9.6, "errors": 0, "eta_s": 4.0, "files_per_s": 3766.68, "measured": 36000, "of": 51894}
+scan progress {"audio_hours": 43.984, "audio_hours_per_wall_hour": 15625.2, "elapsed_s": 10.1, "errors": 0, "eta_s": 4.0, "files_per_s": 3749.85, "measured": 38000, "of": 51894}
+scan progress {"audio_hours": 46.398, "audio_hours_per_wall_hour": 15637.6, "elapsed_s": 10.7, "errors": 0, "eta_s": 3.0, "files_per_s": 3744.79, "measured": 40000, "of": 51894}
+scan progress {"audio_hours": 48.816, "audio_hours_per_wall_hour": 15690.7, "elapsed_s": 11.2, "errors": 0, "eta_s": 3.0, "files_per_s": 3749.95, "measured": 42000, "of": 51894}
+scan progress {"audio_hours": 51.266, "audio_hours_per_wall_hour": 15785.7, "elapsed_s": 11.7, "errors": 0, "eta_s": 2.0, "files_per_s": 3763.47, "measured": 44000, "of": 51894}
+scan progress {"audio_hours": 53.739, "audio_hours_per_wall_hour": 15898.2, "elapsed_s": 12.2, "errors": 0, "eta_s": 2.0, "files_per_s": 3780.17, "measured": 46000, "of": 51894}
+scan progress {"audio_hours": 56.152, "audio_hours_per_wall_hour": 15983.5, "elapsed_s": 12.6, "errors": 0, "eta_s": 1.0, "files_per_s": 3795.27, "measured": 48000, "of": 51894}
+scan progress {"audio_hours": 59.689, "audio_hours_per_wall_hour": 16160.8, "elapsed_s": 13.3, "errors": 0, "eta_s": 1.0, "files_per_s": 3760.43, "measured": 50000, "of": 51894}
+scan progress {"audio_hours": 64.435, "audio_hours_per_wall_hour": 16362.9, "elapsed_s": 14.2, "errors": 0, "eta_s": 0.0, "files_per_s": 3660.57, "measured": 51894, "of": 51894}
+stit scan : /home/gabriele/disk/ft-audio/ar_donor_20261204/pool_scan.jsonl
+  lang  rows   errors  hours  active_p50  snr_p50  near_silent  clipped  low_snr
+  ar    51894  0       64.44  -18.05      61.78    243          34       127    
+VERDICT: INFO

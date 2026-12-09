@@ -1,0 +1,12 @@
+--- a/upb_tts.py (main)
++++ b/upb_tts.py (main)
+@@ -11,7 +11,8 @@
+ --backbone     a local download of gabrione/pocket-tts-phonemes-multilang at the revision named in manifest.json
+ --engine-root  a clone of https://github.com/mynah-org/mynah-s2s (provides the phoneme serving code)
+ --pocket-root  a clone of https://github.com/kyutai-labs/pocket-tts, only if `pocket_tts` is not installed
+-Text is converted to IPA word by word with libespeak-ng (the convention of the training data); --ipa bypasses it.
++Text is converted to IPA word by word with libespeak-ng, the training G2P of the espeak languages only; zu, yo, ha,
++lg, rw, xh and sn were trained on rule-table IPA, so pass --ipa for them (made with the backbone revision's tables).
+ The voice reference should be clean, normally loud, with speech in its first 5 seconds.
+ """
+ from __future__ import annotations

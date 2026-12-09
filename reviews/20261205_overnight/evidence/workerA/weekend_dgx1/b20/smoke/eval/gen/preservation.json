@@ -1,0 +1,349 @@
+{
+ "schema": "upb-preservation/1",
+ "source": "/home/gabriele/fable-upb-staging/regression/weekend_dgx1/b20/smoke/eval/gen/results.json",
+ "effective_config": null,
+ "cells": {
+  "b11+realign_replay@eval_novel_word|ta": {
+   "items": 2,
+   "frames": 54.5,
+   "cap": 0.0,
+   "voice_cos": 0.9923003870998686,
+   "voice_cos_other": 0.9464635303767145,
+   "rms_db": -25.932286262512207
+  },
+  "b11+realign_replay@eval_seen_word|ta": {
+   "items": 2,
+   "frames": 43.5,
+   "cap": 0.0,
+   "voice_cos": 0.978566098752145,
+   "voice_cos_other": 0.9329931983490986,
+   "rms_db": -22.203622817993164
+  },
+  "b11+realign_replay@eval_twin|ta": {
+   "items": 2,
+   "frames": 27.0,
+   "cap": 0.0,
+   "voice_cos": 0.9638680102332311,
+   "voice_cos_other": 0.9570351323566454,
+   "rms_db": -23.26396942138672
+  },
+  "b11+realign_ta@eval_novel_word|ta": {
+   "items": 2,
+   "frames": 54.5,
+   "cap": 0.0,
+   "voice_cos": 0.992227664237611,
+   "voice_cos_other": 0.9459204197225342,
+   "rms_db": -25.7544584274292
+  },
+  "b11+realign_ta@eval_seen_word|ta": {
+   "items": 2,
+   "frames": 46.5,
+   "cap": 0.0,
+   "voice_cos": 0.9771021902797659,
+   "voice_cos_other": 0.9312508964714481,
+   "rms_db": -21.975717544555664
+  },
+  "b11+realign_ta@eval_twin|ta": {
+   "items": 2,
+   "frames": 26.5,
+   "cap": 0.0,
+   "voice_cos": 0.9661486183274459,
+   "voice_cos_other": 0.9567613705391049,
+   "rms_db": -23.98310661315918
+  },
+  "b11+table@eval_novel_word|ta": {
+   "items": 2,
+   "frames": 51.0,
+   "cap": 0.0,
+   "voice_cos": 0.9925887848081456,
+   "voice_cos_other": 0.9495746138779544,
+   "rms_db": -27.017184257507324
+  },
+  "b11+table@eval_seen_word|ta": {
+   "items": 2,
+   "frames": 42.0,
+   "cap": 0.0,
+   "voice_cos": 0.9754608758654346,
+   "voice_cos_other": 0.9292209477355451,
+   "rms_db": -22.195714950561523
+  },
+  "b11+table@eval_twin|ta": {
+   "items": 2,
+   "frames": 27.0,
+   "cap": 0.0,
+   "voice_cos": 0.970115825946086,
+   "voice_cos_other": 0.9614598927525347,
+   "rms_db": -24.070720672607422
+  },
+  "b11+upb@eval_novel_word|ta": {
+   "items": 2,
+   "frames": 54.0,
+   "cap": 0.0,
+   "voice_cos": 0.9916887108831028,
+   "voice_cos_other": 0.9456794633394205,
+   "rms_db": -25.92050552368164
+  },
+  "b11+upb@eval_seen_word|ta": {
+   "items": 2,
+   "frames": 42.5,
+   "cap": 0.0,
+   "voice_cos": 0.9762951310577359,
+   "voice_cos_other": 0.9341513613711995,
+   "rms_db": -21.667987823486328
+  },
+  "b11+upb@eval_twin|ta": {
+   "items": 2,
+   "frames": 26.5,
+   "cap": 0.0,
+   "voice_cos": 0.9680121184653335,
+   "voice_cos_other": 0.9580268883697575,
+   "rms_db": -23.73041343688965
+  }
+ },
+ "paired_deltas": {
+  "frames: b11+realign_replay - b11+table @eval_novel_word|ta": {
+   "mean_delta": 3.5,
+   "ci95": [
+    2.0,
+    5.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: b11+realign_replay - b11+table @eval_novel_word|ta": {
+   "mean_delta": -0.0002883977082769884,
+   "ci95": [
+    -0.0005145287226654416,
+    -6.226669388853523e-05
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: b11+realign_replay - b11+table @eval_novel_word|ta": {
+   "mean_delta": 1.0848979949951172,
+   "ci95": [
+    0.9747905731201172,
+    1.1950054168701172
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: b11+realign_replay - b11+table @eval_seen_word|ta": {
+   "mean_delta": 1.5,
+   "ci95": [
+    0.0,
+    3.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: b11+realign_replay - b11+table @eval_seen_word|ta": {
+   "mean_delta": 0.0031052228867103904,
+   "ci95": [
+    0.003044257530778527,
+    0.003166188242642254
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: b11+realign_replay - b11+table @eval_seen_word|ta": {
+   "mean_delta": -0.007907867431640625,
+   "ci95": [
+    -0.137451171875,
+    0.12163543701171875
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: b11+realign_replay - b11+table @eval_twin|ta": {
+   "mean_delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: b11+realign_replay - b11+table @eval_twin|ta": {
+   "mean_delta": -0.006247815712854876,
+   "ci95": [
+    -0.006337434987443213,
+    -0.006158196438266539
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: b11+realign_replay - b11+table @eval_twin|ta": {
+   "mean_delta": 0.8067512512207031,
+   "ci95": [
+    0.2771129608154297,
+    1.3363895416259766
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: b11+realign_ta - b11+table @eval_novel_word|ta": {
+   "mean_delta": 3.5,
+   "ci95": [
+    1.0,
+    6.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: b11+realign_ta - b11+table @eval_novel_word|ta": {
+   "mean_delta": -0.0003611205705345566,
+   "ci95": [
+    -0.0010522093926220721,
+    0.00032996825155295895
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: b11+realign_ta - b11+table @eval_novel_word|ta": {
+   "mean_delta": 1.262725830078125,
+   "ci95": [
+    0.7791957855224609,
+    1.746255874633789
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: b11+realign_ta - b11+table @eval_seen_word|ta": {
+   "mean_delta": 4.5,
+   "ci95": [
+    0.0,
+    9.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: b11+realign_ta - b11+table @eval_seen_word|ta": {
+   "mean_delta": 0.0016413144143312408,
+   "ci95": [
+    -0.0008900255128060364,
+    0.004172654341468518
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: b11+realign_ta - b11+table @eval_seen_word|ta": {
+   "mean_delta": 0.21999740600585938,
+   "ci95": [
+    0.013477325439453125,
+    0.4265174865722656
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: b11+realign_ta - b11+table @eval_twin|ta": {
+   "mean_delta": -0.5,
+   "ci95": [
+    -1.0,
+    0.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: b11+realign_ta - b11+table @eval_twin|ta": {
+   "mean_delta": -0.003967207618640167,
+   "ci95": [
+    -0.005201618058877089,
+    -0.0027327971784032457
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: b11+realign_ta - b11+table @eval_twin|ta": {
+   "mean_delta": 0.08761405944824219,
+   "ci95": [
+    -0.6738204956054688,
+    0.8490486145019531
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: b11+upb - b11+table @eval_novel_word|ta": {
+   "mean_delta": 3.0,
+   "ci95": [
+    0.0,
+    6.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: b11+upb - b11+table @eval_novel_word|ta": {
+   "mean_delta": -0.0009000739250427103,
+   "ci95": [
+    -0.0011859212426458265,
+    -0.0006142266074395941
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: b11+upb - b11+table @eval_novel_word|ta": {
+   "mean_delta": 1.0966787338256836,
+   "ci95": [
+    0.17049598693847656,
+    2.0228614807128906
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: b11+upb - b11+table @eval_seen_word|ta": {
+   "mean_delta": 0.5,
+   "ci95": [
+    -2.0,
+    3.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: b11+upb - b11+table @eval_seen_word|ta": {
+   "mean_delta": 0.0008342551923013475,
+   "ci95": [
+    -0.0022661107674664116,
+    0.0039346211520691066
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: b11+upb - b11+table @eval_seen_word|ta": {
+   "mean_delta": 0.5277271270751953,
+   "ci95": [
+    0.16301345825195312,
+    0.8924407958984375
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: b11+upb - b11+table @eval_twin|ta": {
+   "mean_delta": -0.5,
+   "ci95": [
+    -1.0,
+    0.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: b11+upb - b11+table @eval_twin|ta": {
+   "mean_delta": -0.0021037074807525036,
+   "ci95": [
+    -0.002144844931948553,
+    -0.002062570029556454
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: b11+upb - b11+table @eval_twin|ta": {
+   "mean_delta": 0.34030723571777344,
+   "ci95": [
+    -0.06812858581542969,
+    0.7487430572509766
+   ],
+   "n": 2,
+   "pairs": 2
+  }
+ },
+ "interpretation": "Length, level and a coarse long-term spectral proxy. voice_cos is usable as a preservation signal only where the base model's value clearly exceeds voice_cos_other."
+}

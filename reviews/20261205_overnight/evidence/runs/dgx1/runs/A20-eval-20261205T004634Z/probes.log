@@ -1,0 +1,520 @@
+0 2079 {'items': 1, 'tokens': 6}
+50 2079 {'items': 51, 'tokens': 229, 'abstained_unmapped': 2, 'flagged_not_scored': 1}
+100 2079 {'items': 101, 'tokens': 469, 'abstained_unmapped': 3, 'flagged_not_scored': 5}
+150 2079 {'items': 151, 'tokens': 716, 'abstained_unmapped': 3, 'flagged_not_scored': 8}
+200 2079 {'items': 201, 'tokens': 989, 'abstained_unmapped': 4, 'flagged_not_scored': 10}
+250 2079 {'items': 251, 'tokens': 1232, 'abstained_unmapped': 6, 'flagged_not_scored': 10}
+300 2079 {'items': 301, 'tokens': 1494, 'abstained_unmapped': 6, 'flagged_not_scored': 13}
+350 2079 {'items': 351, 'tokens': 1687, 'abstained_unmapped': 6, 'flagged_not_scored': 13, 'unlocated': 1}
+400 2079 {'items': 401, 'tokens': 1905, 'abstained_unmapped': 10, 'flagged_not_scored': 17, 'unlocated': 1}
+450 2079 {'items': 451, 'tokens': 2145, 'abstained_unmapped': 14, 'flagged_not_scored': 17, 'unlocated': 1}
+500 2079 {'items': 501, 'tokens': 2385, 'abstained_unmapped': 14, 'flagged_not_scored': 17, 'unlocated': 1}
+550 2079 {'items': 551, 'tokens': 2617, 'abstained_unmapped': 18, 'flagged_not_scored': 21, 'unlocated': 1}
+600 2079 {'items': 601, 'tokens': 2889, 'abstained_unmapped': 18, 'flagged_not_scored': 21, 'unlocated': 1}
+650 2079 {'items': 651, 'tokens': 3153, 'abstained_unmapped': 18, 'flagged_not_scored': 29, 'unlocated': 1}
+700 2079 {'items': 701, 'tokens': 3345, 'abstained_unmapped': 18, 'flagged_not_scored': 33, 'unlocated': 1}
+750 2079 {'items': 751, 'tokens': 3599, 'abstained_unmapped': 18, 'flagged_not_scored': 41, 'unlocated': 1}
+800 2079 {'items': 801, 'tokens': 3829, 'abstained_unmapped': 18, 'flagged_not_scored': 45, 'unlocated': 1}
+850 2079 {'items': 851, 'tokens': 4121, 'abstained_unmapped': 18, 'flagged_not_scored': 45, 'unlocated': 1}
+900 2079 {'items': 901, 'tokens': 4333, 'abstained_unmapped': 18, 'flagged_not_scored': 45, 'unlocated': 1}
+950 2079 {'items': 951, 'tokens': 4639, 'abstained_unmapped': 18, 'flagged_not_scored': 51, 'unlocated': 1}
+1000 2079 {'items': 1001, 'tokens': 4897, 'abstained_unmapped': 22, 'flagged_not_scored': 53, 'unlocated': 1}
+1050 2079 {'items': 1051, 'tokens': 5129, 'abstained_unmapped': 22, 'flagged_not_scored': 53, 'unlocated': 1}
+1100 2079 {'items': 1101, 'tokens': 5425, 'abstained_unmapped': 22, 'flagged_not_scored': 53, 'unlocated': 1}
+1200 2079 {'items': 1201, 'tokens': 5925, 'abstained_unmapped': 26, 'flagged_not_scored': 53, 'unlocated': 1}
+1250 2079 {'items': 1251, 'tokens': 6165, 'abstained_unmapped': 30, 'flagged_not_scored': 53, 'unlocated': 1}
+1300 2079 {'items': 1301, 'tokens': 6397, 'abstained_unmapped': 30, 'flagged_not_scored': 53, 'unlocated': 1}
+1350 2079 {'items': 1351, 'tokens': 6697, 'abstained_unmapped': 30, 'flagged_not_scored': 57, 'unlocated': 1}
+1400 2079 {'items': 1401, 'tokens': 6921, 'abstained_unmapped': 30, 'flagged_not_scored': 65, 'unlocated': 1}
+1450 2079 {'items': 1451, 'tokens': 7191, 'abstained_unmapped': 30, 'flagged_not_scored': 65, 'unlocated': 1}
+1500 2079 {'items': 1501, 'tokens': 7415, 'abstained_unmapped': 30, 'flagged_not_scored': 65, 'unlocated': 1}
+1550 2079 {'items': 1551, 'tokens': 7637, 'abstained_unmapped': 34, 'flagged_not_scored': 67, 'unlocated': 1}
+1600 2079 {'items': 1601, 'tokens': 7869, 'abstained_unmapped': 34, 'flagged_not_scored': 67, 'unlocated': 1}
+1650 2079 {'items': 1651, 'tokens': 8127, 'abstained_unmapped': 36, 'flagged_not_scored': 71, 'unlocated': 1}
+1700 2079 {'items': 1701, 'tokens': 8349, 'abstained_unmapped': 36, 'flagged_not_scored': 77, 'unlocated': 1}
+1750 2079 {'items': 1751, 'tokens': 8615, 'abstained_unmapped': 36, 'flagged_not_scored': 81, 'unlocated': 1}
+1800 2079 {'items': 1801, 'tokens': 8859, 'abstained_unmapped': 36, 'flagged_not_scored': 83, 'unlocated': 1}
+1850 2079 {'items': 1851, 'tokens': 9123, 'abstained_unmapped': 38, 'flagged_not_scored': 85, 'unlocated': 1}
+1900 2079 {'items': 1901, 'tokens': 9393, 'abstained_unmapped': 38, 'flagged_not_scored': 85, 'unlocated': 1}
+1950 2079 {'items': 1951, 'tokens': 9659, 'abstained_unmapped': 40, 'flagged_not_scored': 85, 'unlocated': 1}
+2000 2079 {'items': 2001, 'tokens': 9905, 'abstained_unmapped': 42, 'flagged_not_scored': 85, 'unlocated': 1}
+2050 2079 {'items': 2051, 'tokens': 10135, 'abstained_unmapped': 42, 'flagged_not_scored': 91, 'unlocated': 1}
+{"items": 2079, "tokens": 10289, "abstained_unmapped": 42, "flagged_not_scored": 91, "unlocated": 1}
+model             pair   phone pos     novelty        n  calib      rate judged marked [95% CI]
+ceil+facc         q|k    k     *       all           45  validated  0.000 [0.0, 0.0]
+ceil+facc         q|k    k     final   all           15  validated  0.000 [0.0, 0.0]
+ceil+facc         q|k    k     initial all            1  not_tested INCONCLUSIVE
+ceil+facc         q|k    k     medial  all           29  validated  0.000 [0.0, 0.0]
+ceil+facc         q|k    q     *       all           73  validated  0.507 [0.395, 0.616]
+ceil+facc         q|k    q     final   all           14  validated  0.429 [0.143, 0.714]
+ceil+facc         q|k    q     initial all            4  not_tested INCONCLUSIVE
+ceil+facc         q|k    q     medial  all           55  validated  0.545 [0.421, 0.679]
+ceil+facc         sˤ|s   s     *       all          237  validated  0.021 [0.004, 0.041]
+ceil+facc         sˤ|s   s     final   all           50  not_tested INCONCLUSIVE
+ceil+facc         sˤ|s   s     initial all           55  not_tested INCONCLUSIVE
+ceil+facc         sˤ|s   s     medial  all          132  validated  0.023 [0.0, 0.054]
+ceil+facc         sˤ|s   sˤ    *       all            9  validated  0.222 [0.0, 0.5]
+ceil+facc         sˤ|s   sˤ    initial all            3  not_tested INCONCLUSIVE
+ceil+facc         sˤ|s   sˤ    medial  all            6  validated  0.167 [0.0, 0.5]
+ceil+facc         tˤ|t   t     *       all           32  rejected   INCONCLUSIVE
+ceil+facc         tˤ|t   t     final   all           28  not_tested INCONCLUSIVE
+ceil+facc         tˤ|t   t     medial  all            4  not_tested INCONCLUSIVE
+ceil+facc         tˤ|t   tˤ    *       all           33  rejected   INCONCLUSIVE
+ceil+facc         tˤ|t   tˤ    final   all            2  not_tested INCONCLUSIVE
+ceil+facc         tˤ|t   tˤ    initial all            3  not_tested INCONCLUSIVE
+ceil+facc         tˤ|t   tˤ    medial  all           28  not_tested INCONCLUSIVE
+ceil+facc         zˤ|z   z     *       all           53  validated  0.075 [0.018, 0.151]
+ceil+facc         zˤ|z   z     final   all            6  not_tested INCONCLUSIVE
+ceil+facc         zˤ|z   z     initial all            7  validated  0.000 [0.0, 0.0]
+ceil+facc         zˤ|z   z     medial  all           40  validated  0.100 [0.024, 0.205]
+ceil+facc         zˤ|z   zˤ    *       all           24  validated  0.917 [0.792, 1.0]
+ceil+facc         zˤ|z   zˤ    initial all            6  validated  0.833 [0.5, 1.0]
+ceil+facc         zˤ|z   zˤ    medial  all           18  validated  0.944 [0.833, 1.0]
+ceil+facc         ðˤ|ð   ð     *       all          364  rejected   INCONCLUSIVE
+ceil+facc         ðˤ|ð   ð     final   all          125  validated  0.032 [0.008, 0.07]
+ceil+facc         ðˤ|ð   ð     initial all          180  not_tested INCONCLUSIVE
+ceil+facc         ðˤ|ð   ð     medial  all           59  validated  0.102 [0.034, 0.19]
+ceil+facc         ðˤ|ð   ðˤ    *       all          204  rejected   INCONCLUSIVE
+ceil+facc         ðˤ|ð   ðˤ    final   all          125  validated  0.824 [0.754, 0.887]
+ceil+facc         ðˤ|ð   ðˤ    medial  all           79  validated  0.899 [0.823, 0.962]
+ceil+facc         ħ|h    h     *       all           21  validated  0.524 [0.316, 0.727]
+ceil+facc         ħ|h    h     final   all            2  not_tested INCONCLUSIVE
+ceil+facc         ħ|h    h     initial all            2  not_tested INCONCLUSIVE
+ceil+facc         ħ|h    h     medial  all           17  validated  0.529 [0.312, 0.765]
+ceil+facc         ħ|h    ħ     *       all           97  validated  0.979 [0.948, 1.0]
+ceil+facc         ħ|h    ħ     final   all           18  not_tested INCONCLUSIVE
+ceil+facc         ħ|h    ħ     initial all            9  not_tested INCONCLUSIVE
+ceil+facc         ħ|h    ħ     medial  all           70  validated  0.971 [0.926, 1.0]
+ceil+facc         ħ|χ    ħ     *       all           97  validated  1.000 [1.0, 1.0]
+ceil+facc         ħ|χ    ħ     final   all           18  not_tested INCONCLUSIVE
+ceil+facc         ħ|χ    ħ     initial all            9  validated  1.000 [1.0, 1.0]
+ceil+facc         ħ|χ    ħ     medial  all           70  validated  1.000 [1.0, 1.0]
+ceil+facc         ħ|χ    χ     *       all           35  validated  0.143 [0.029, 0.25]
+ceil+facc         ħ|χ    χ     final   all            3  not_tested INCONCLUSIVE
+ceil+facc         ħ|χ    χ     initial all            3  validated  0.333 [0.0, 1.0]
+ceil+facc         ħ|χ    χ     medial  all           29  validated  0.103 [0.0, 0.207]
+ceil+facc         ʕ|ħ    ħ     *       all           97  validated  0.010 [0.0, 0.031]
+ceil+facc         ʕ|ħ    ħ     final   all           18  not_tested INCONCLUSIVE
+ceil+facc         ʕ|ħ    ħ     initial all            9  validated  0.000 [0.0, 0.0]
+ceil+facc         ʕ|ħ    ħ     medial  all           70  validated  0.014 [0.0, 0.043]
+ceil+facc         ʕ|ħ    ʕ     *       all           77  validated  0.922 [0.855, 0.975]
+ceil+facc         ʕ|ħ    ʕ     final   all            4  not_tested INCONCLUSIVE
+ceil+facc         ʕ|ħ    ʕ     initial all           13  validated  1.000 [1.0, 1.0]
+ceil+facc         ʕ|ħ    ʕ     medial  all           60  validated  0.900 [0.817, 0.967]
+ceil+facc         ʕ|ʁ    ʁ     *       all          166  rejected   INCONCLUSIVE
+ceil+facc         ʕ|ʁ    ʁ     final   all           83  not_tested INCONCLUSIVE
+ceil+facc         ʕ|ʁ    ʁ     initial all           26  validated  0.115 [0.0, 0.269]
+ceil+facc         ʕ|ʁ    ʁ     medial  all           57  validated  0.018 [0.0, 0.056]
+ceil+facc         ʕ|ʁ    ʕ     *       all           77  rejected   INCONCLUSIVE
+ceil+facc         ʕ|ʁ    ʕ     final   all            4  not_tested INCONCLUSIVE
+ceil+facc         ʕ|ʁ    ʕ     initial all           13  validated  0.846 [0.615, 1.0]
+ceil+facc         ʕ|ʁ    ʕ     medial  all           60  validated  0.967 [0.915, 1.0]
+ceil+table        q|k    k     *       all           45  validated  0.067 [0.0, 0.146]
+ceil+table        q|k    k     final   all           15  validated  0.000 [0.0, 0.0]
+ceil+table        q|k    k     initial all            1  not_tested INCONCLUSIVE
+ceil+table        q|k    k     medial  all           29  validated  0.103 [0.0, 0.214]
+ceil+table        q|k    q     *       all           73  validated  0.534 [0.423, 0.648]
+ceil+table        q|k    q     final   all           14  validated  0.429 [0.214, 0.714]
+ceil+table        q|k    q     initial all            4  not_tested INCONCLUSIVE
+ceil+table        q|k    q     medial  all           55  validated  0.582 [0.446, 0.722]
+ceil+table        sˤ|s   s     *       all          237  validated  0.038 [0.016, 0.062]
+ceil+table        sˤ|s   s     final   all           50  not_tested INCONCLUSIVE
+ceil+table        sˤ|s   s     initial all           55  not_tested INCONCLUSIVE
+ceil+table        sˤ|s   s     medial  all          132  validated  0.038 [0.008, 0.072]
+ceil+table        sˤ|s   sˤ    *       all            9  validated  0.222 [0.0, 0.5]
+ceil+table        sˤ|s   sˤ    initial all            3  not_tested INCONCLUSIVE
+ceil+table        sˤ|s   sˤ    medial  all            6  validated  0.333 [0.0, 0.667]
+ceil+table        tˤ|t   t     *       all           32  rejected   INCONCLUSIVE
+ceil+table        tˤ|t   t     final   all           28  not_tested INCONCLUSIVE
+ceil+table        tˤ|t   t     medial  all            4  not_tested INCONCLUSIVE
+ceil+table        tˤ|t   tˤ    *       all           33  rejected   INCONCLUSIVE
+ceil+table        tˤ|t   tˤ    final   all            2  not_tested INCONCLUSIVE
+ceil+table        tˤ|t   tˤ    initial all            3  not_tested INCONCLUSIVE
+ceil+table        tˤ|t   tˤ    medial  all           28  not_tested INCONCLUSIVE
+ceil+table        zˤ|z   z     *       all           53  validated  0.113 [0.037, 0.208]
+ceil+table        zˤ|z   z     final   all            6  not_tested INCONCLUSIVE
+ceil+table        zˤ|z   z     initial all            7  validated  0.000 [0.0, 0.0]
+ceil+table        zˤ|z   z     medial  all           40  validated  0.125 [0.025, 0.243]
+ceil+table        zˤ|z   zˤ    *       all           24  validated  0.833 [0.667, 0.958]
+ceil+table        zˤ|z   zˤ    initial all            6  validated  1.000 [1.0, 1.0]
+ceil+table        zˤ|z   zˤ    medial  all           18  validated  0.778 [0.556, 0.944]
+ceil+table        ðˤ|ð   ð     *       all          364  rejected   INCONCLUSIVE
+ceil+table        ðˤ|ð   ð     final   all          125  validated  0.000 [0.0, 0.0]
+ceil+table        ðˤ|ð   ð     initial all          180  not_tested INCONCLUSIVE
+ceil+table        ðˤ|ð   ð     medial  all           59  validated  0.136 [0.051, 0.228]
+ceil+table        ðˤ|ð   ðˤ    *       all          204  rejected   INCONCLUSIVE
+ceil+table        ðˤ|ð   ðˤ    final   all          125  validated  0.744 [0.661, 0.823]
+ceil+table        ðˤ|ð   ðˤ    medial  all           79  validated  0.785 [0.692, 0.87]
+ceil+table        ħ|h    h     *       all           21  validated  0.524 [0.318, 0.714]
+ceil+table        ħ|h    h     final   all            2  not_tested INCONCLUSIVE
+ceil+table        ħ|h    h     initial all            2  not_tested INCONCLUSIVE
+ceil+table        ħ|h    h     medial  all           17  validated  0.588 [0.368, 0.812]
+ceil+table        ħ|h    ħ     *       all           97  validated  0.959 [0.916, 0.99]
+ceil+table        ħ|h    ħ     final   all           18  not_tested INCONCLUSIVE
+ceil+table        ħ|h    ħ     initial all            9  not_tested INCONCLUSIVE
+ceil+table        ħ|h    ħ     medial  all           70  validated  0.957 [0.912, 1.0]
+ceil+table        ħ|χ    ħ     *       all           97  validated  0.938 [0.884, 0.98]
+ceil+table        ħ|χ    ħ     final   all           18  not_tested INCONCLUSIVE
+ceil+table        ħ|χ    ħ     initial all            9  validated  1.000 [1.0, 1.0]
+ceil+table        ħ|χ    ħ     medial  all           70  validated  0.943 [0.884, 0.986]
+ceil+table        ħ|χ    χ     *       all           35  validated  0.086 [0.0, 0.2]
+ceil+table        ħ|χ    χ     final   all            3  not_tested INCONCLUSIVE
+ceil+table        ħ|χ    χ     initial all            3  validated  0.000 [0.0, 0.0]
+ceil+table        ħ|χ    χ     medial  all           29  validated  0.069 [0.0, 0.179]
+ceil+table        ʕ|ħ    ħ     *       all           97  validated  0.010 [0.0, 0.032]
+ceil+table        ʕ|ħ    ħ     final   all           18  not_tested INCONCLUSIVE
+ceil+table        ʕ|ħ    ħ     initial all            9  validated  0.111 [0.0, 0.333]
+ceil+table        ʕ|ħ    ħ     medial  all           70  validated  0.000 [0.0, 0.0]
+ceil+table        ʕ|ħ    ʕ     *       all           77  validated  0.870 [0.792, 0.947]
+ceil+table        ʕ|ħ    ʕ     final   all            4  not_tested INCONCLUSIVE
+ceil+table        ʕ|ħ    ʕ     initial all           13  validated  0.846 [0.615, 1.0]
+ceil+table        ʕ|ħ    ʕ     medial  all           60  validated  0.867 [0.78, 0.949]
+ceil+table        ʕ|ʁ    ʁ     *       all          166  rejected   INCONCLUSIVE
+ceil+table        ʕ|ʁ    ʁ     final   all           83  not_tested INCONCLUSIVE
+ceil+table        ʕ|ʁ    ʁ     initial all           26  validated  0.115 [0.0, 0.269]
+ceil+table        ʕ|ʁ    ʁ     medial  all           57  validated  0.088 [0.017, 0.167]
+ceil+table        ʕ|ʁ    ʕ     *       all           77  rejected   INCONCLUSIVE
+ceil+table        ʕ|ʁ    ʕ     final   all            4  not_tested INCONCLUSIVE
+ceil+table        ʕ|ʁ    ʕ     initial all           13  validated  0.923 [0.769, 1.0]
+ceil+table        ʕ|ʁ    ʕ     medial  all           60  validated  0.900 [0.817, 0.967]
+held+fac          q|k    k     *       all           45  validated  0.044 [0.0, 0.111]
+held+fac          q|k    k     final   all           15  validated  0.000 [0.0, 0.0]
+held+fac          q|k    k     initial all            1  not_tested INCONCLUSIVE
+held+fac          q|k    k     medial  all           29  validated  0.069 [0.0, 0.172]
+held+fac          q|k    q     *       all           73  validated  0.589 [0.473, 0.707]
+held+fac          q|k    q     final   all           14  validated  0.429 [0.143, 0.714]
+held+fac          q|k    q     initial all            4  not_tested INCONCLUSIVE
+held+fac          q|k    q     medial  all           55  validated  0.636 [0.5, 0.764]
+held+fac          sˤ|s   s     *       all          237  validated  0.025 [0.008, 0.047]
+held+fac          sˤ|s   s     final   all           50  not_tested INCONCLUSIVE
+held+fac          sˤ|s   s     initial all           55  not_tested INCONCLUSIVE
+held+fac          sˤ|s   s     medial  all          132  validated  0.038 [0.008, 0.071]
+held+fac          sˤ|s   sˤ    *       all            9  validated  0.111 [0.0, 0.375]
+held+fac          sˤ|s   sˤ    initial all            3  not_tested INCONCLUSIVE
+held+fac          sˤ|s   sˤ    medial  all            6  validated  0.000 [0.0, 0.0]
+held+fac          tˤ|t   t     *       all           32  rejected   INCONCLUSIVE
+held+fac          tˤ|t   t     final   all           28  not_tested INCONCLUSIVE
+held+fac          tˤ|t   t     medial  all            4  not_tested INCONCLUSIVE
+held+fac          tˤ|t   tˤ    *       all           33  rejected   INCONCLUSIVE
+held+fac          tˤ|t   tˤ    final   all            2  not_tested INCONCLUSIVE
+held+fac          tˤ|t   tˤ    initial all            3  not_tested INCONCLUSIVE
+held+fac          tˤ|t   tˤ    medial  all           28  not_tested INCONCLUSIVE
+held+fac          zˤ|z   z     *       all           53  validated  0.057 [0.0, 0.13]
+held+fac          zˤ|z   z     final   all            6  not_tested INCONCLUSIVE
+held+fac          zˤ|z   z     initial all            7  validated  0.000 [0.0, 0.0]
+held+fac          zˤ|z   z     medial  all           40  validated  0.075 [0.0, 0.171]
+held+fac          zˤ|z   zˤ    *       all           24  validated  0.500 [0.292, 0.708]
+held+fac          zˤ|z   zˤ    initial all            6  validated  0.500 [0.167, 0.833]
+held+fac          zˤ|z   zˤ    medial  all           18  validated  0.500 [0.278, 0.722]
+held+fac          ðˤ|ð   ð     *       all          364  rejected   INCONCLUSIVE
+held+fac          ðˤ|ð   ð     final   all          125  validated  0.024 [0.0, 0.053]
+held+fac          ðˤ|ð   ð     initial all          180  not_tested INCONCLUSIVE
+held+fac          ðˤ|ð   ð     medial  all           59  validated  0.017 [0.0, 0.053]
+held+fac          ðˤ|ð   ðˤ    *       all          204  rejected   INCONCLUSIVE
+held+fac          ðˤ|ð   ðˤ    final   all          125  validated  0.080 [0.033, 0.132]
+held+fac          ðˤ|ð   ðˤ    medial  all           79  validated  0.063 [0.013, 0.125]
+held+fac          ħ|h    h     *       all           21  validated  0.667 [0.474, 0.857]
+held+fac          ħ|h    h     final   all            2  not_tested INCONCLUSIVE
+held+fac          ħ|h    h     initial all            2  not_tested INCONCLUSIVE
+held+fac          ħ|h    h     medial  all           17  validated  0.706 [0.471, 0.889]
+held+fac          ħ|h    ħ     *       all           97  validated  0.948 [0.9, 0.989]
+held+fac          ħ|h    ħ     final   all           18  not_tested INCONCLUSIVE
+held+fac          ħ|h    ħ     initial all            9  not_tested INCONCLUSIVE
+held+fac          ħ|h    ħ     medial  all           70  validated  0.943 [0.887, 0.986]
+held+fac          ħ|χ    ħ     *       all           97  validated  0.959 [0.913, 0.99]
+held+fac          ħ|χ    ħ     final   all           18  not_tested INCONCLUSIVE
+held+fac          ħ|χ    ħ     initial all            9  validated  1.000 [1.0, 1.0]
+held+fac          ħ|χ    ħ     medial  all           70  validated  0.971 [0.931, 1.0]
+held+fac          ħ|χ    χ     *       all           35  validated  0.086 [0.0, 0.2]
+held+fac          ħ|χ    χ     final   all            3  not_tested INCONCLUSIVE
+held+fac          ħ|χ    χ     initial all            3  validated  0.000 [0.0, 0.0]
+held+fac          ħ|χ    χ     medial  all           29  validated  0.069 [0.0, 0.172]
+held+fac          ʕ|ħ    ħ     *       all           97  validated  0.021 [0.0, 0.053]
+held+fac          ʕ|ħ    ħ     final   all           18  not_tested INCONCLUSIVE
+held+fac          ʕ|ħ    ħ     initial all            9  validated  0.111 [0.0, 0.333]
+held+fac          ʕ|ħ    ħ     medial  all           70  validated  0.014 [0.0, 0.045]
+held+fac          ʕ|ħ    ʕ     *       all           77  validated  0.961 [0.911, 1.0]
+held+fac          ʕ|ħ    ʕ     final   all            4  not_tested INCONCLUSIVE
+held+fac          ʕ|ħ    ʕ     initial all           13  validated  1.000 [1.0, 1.0]
+held+fac          ʕ|ħ    ʕ     medial  all           60  validated  0.950 [0.881, 1.0]
+held+fac          ʕ|ʁ    ʁ     *       all          166  rejected   INCONCLUSIVE
+held+fac          ʕ|ʁ    ʁ     final   all           83  not_tested INCONCLUSIVE
+held+fac          ʕ|ʁ    ʁ     initial all           26  validated  0.077 [0.0, 0.192]
+held+fac          ʕ|ʁ    ʁ     medial  all           57  validated  0.035 [0.0, 0.089]
+held+fac          ʕ|ʁ    ʕ     *       all           77  rejected   INCONCLUSIVE
+held+fac          ʕ|ʁ    ʕ     final   all            4  not_tested INCONCLUSIVE
+held+fac          ʕ|ʁ    ʕ     initial all           13  validated  0.923 [0.769, 1.0]
+held+fac          ʕ|ʁ    ʕ     medial  all           60  validated  0.950 [0.897, 1.0]
+held+shuf         q|k    k     *       all           45  validated  0.044 [0.0, 0.114]
+held+shuf         q|k    k     final   all           15  validated  0.000 [0.0, 0.0]
+held+shuf         q|k    k     initial all            1  not_tested INCONCLUSIVE
+held+shuf         q|k    k     medial  all           29  validated  0.069 [0.0, 0.179]
+held+shuf         q|k    q     *       all           73  validated  0.466 [0.342, 0.58]
+held+shuf         q|k    q     final   all           14  validated  0.429 [0.214, 0.714]
+held+shuf         q|k    q     initial all            4  not_tested INCONCLUSIVE
+held+shuf         q|k    q     medial  all           55  validated  0.491 [0.357, 0.636]
+held+shuf         sˤ|s   s     *       all          237  validated  0.030 [0.009, 0.055]
+held+shuf         sˤ|s   s     final   all           50  not_tested INCONCLUSIVE
+held+shuf         sˤ|s   s     initial all           55  not_tested INCONCLUSIVE
+held+shuf         sˤ|s   s     medial  all          132  validated  0.045 [0.015, 0.086]
+held+shuf         sˤ|s   sˤ    *       all            9  validated  0.000 [0.0, 0.0]
+held+shuf         sˤ|s   sˤ    initial all            3  not_tested INCONCLUSIVE
+held+shuf         sˤ|s   sˤ    medial  all            6  validated  0.000 [0.0, 0.0]
+held+shuf         tˤ|t   t     *       all           32  rejected   INCONCLUSIVE
+held+shuf         tˤ|t   t     final   all           28  not_tested INCONCLUSIVE
+held+shuf         tˤ|t   t     medial  all            4  not_tested INCONCLUSIVE
+held+shuf         tˤ|t   tˤ    *       all           33  rejected   INCONCLUSIVE
+held+shuf         tˤ|t   tˤ    final   all            2  not_tested INCONCLUSIVE
+held+shuf         tˤ|t   tˤ    initial all            3  not_tested INCONCLUSIVE
+held+shuf         tˤ|t   tˤ    medial  all           28  not_tested INCONCLUSIVE
+held+shuf         zˤ|z   z     *       all           53  validated  0.075 [0.018, 0.157]
+held+shuf         zˤ|z   z     final   all            6  not_tested INCONCLUSIVE
+held+shuf         zˤ|z   z     initial all            7  validated  0.000 [0.0, 0.0]
+held+shuf         zˤ|z   z     medial  all           40  validated  0.100 [0.024, 0.2]
+held+shuf         zˤ|z   zˤ    *       all           24  validated  0.542 [0.375, 0.75]
+held+shuf         zˤ|z   zˤ    initial all            6  validated  0.500 [0.167, 0.833]
+held+shuf         zˤ|z   zˤ    medial  all           18  validated  0.556 [0.333, 0.778]
+held+shuf         ðˤ|ð   ð     *       all          364  rejected   INCONCLUSIVE
+held+shuf         ðˤ|ð   ð     final   all          125  validated  0.016 [0.0, 0.041]
+held+shuf         ðˤ|ð   ð     initial all          180  not_tested INCONCLUSIVE
+held+shuf         ðˤ|ð   ð     medial  all           59  validated  0.034 [0.0, 0.085]
+held+shuf         ðˤ|ð   ðˤ    *       all          204  rejected   INCONCLUSIVE
+held+shuf         ðˤ|ð   ðˤ    final   all          125  validated  0.128 [0.073, 0.187]
+held+shuf         ðˤ|ð   ðˤ    medial  all           79  validated  0.203 [0.115, 0.291]
+held+shuf         ħ|h    h     *       all           21  validated  0.619 [0.417, 0.81]
+held+shuf         ħ|h    h     final   all            2  not_tested INCONCLUSIVE
+held+shuf         ħ|h    h     initial all            2  not_tested INCONCLUSIVE
+held+shuf         ħ|h    h     medial  all           17  validated  0.647 [0.375, 0.875]
+held+shuf         ħ|h    ħ     *       all           97  validated  0.938 [0.888, 0.98]
+held+shuf         ħ|h    ħ     final   all           18  not_tested INCONCLUSIVE
+held+shuf         ħ|h    ħ     initial all            9  not_tested INCONCLUSIVE
+held+shuf         ħ|h    ħ     medial  all           70  validated  0.943 [0.884, 0.986]
+held+shuf         ħ|χ    ħ     *       all           97  validated  0.979 [0.947, 1.0]
+held+shuf         ħ|χ    ħ     final   all           18  not_tested INCONCLUSIVE
+held+shuf         ħ|χ    ħ     initial all            9  validated  1.000 [1.0, 1.0]
+held+shuf         ħ|χ    ħ     medial  all           70  validated  0.986 [0.956, 1.0]
+held+shuf         ħ|χ    χ     *       all           35  validated  0.057 [0.0, 0.147]
+held+shuf         ħ|χ    χ     final   all            3  not_tested INCONCLUSIVE
+held+shuf         ħ|χ    χ     initial all            3  validated  0.000 [0.0, 0.0]
+held+shuf         ħ|χ    χ     medial  all           29  validated  0.069 [0.0, 0.179]
+held+shuf         ʕ|ħ    ħ     *       all           97  validated  0.031 [0.0, 0.069]
+held+shuf         ʕ|ħ    ħ     final   all           18  not_tested INCONCLUSIVE
+held+shuf         ʕ|ħ    ħ     initial all            9  validated  0.000 [0.0, 0.0]
+held+shuf         ʕ|ħ    ħ     medial  all           70  validated  0.029 [0.0, 0.071]
+held+shuf         ʕ|ħ    ʕ     *       all           77  validated  0.805 [0.712, 0.897]
+held+shuf         ʕ|ħ    ʕ     final   all            4  not_tested INCONCLUSIVE
+held+shuf         ʕ|ħ    ʕ     initial all           13  validated  0.769 [0.538, 1.0]
+held+shuf         ʕ|ħ    ʕ     medial  all           60  validated  0.800 [0.695, 0.898]
+held+shuf         ʕ|ʁ    ʁ     *       all          166  rejected   INCONCLUSIVE
+held+shuf         ʕ|ʁ    ʁ     final   all           83  not_tested INCONCLUSIVE
+held+shuf         ʕ|ʁ    ʁ     initial all           26  validated  0.038 [0.0, 0.115]
+held+shuf         ʕ|ʁ    ʁ     medial  all           57  validated  0.088 [0.018, 0.172]
+held+shuf         ʕ|ʁ    ʕ     *       all           77  rejected   INCONCLUSIVE
+held+shuf         ʕ|ʁ    ʕ     final   all            4  not_tested INCONCLUSIVE
+held+shuf         ʕ|ʁ    ʕ     initial all           13  validated  0.923 [0.769, 1.0]
+held+shuf         ʕ|ʁ    ʕ     medial  all           60  validated  0.933 [0.864, 0.984]
+held+table        q|k    k     *       all           45  validated  0.133 [0.043, 0.244]
+held+table        q|k    k     final   all           15  validated  0.133 [0.0, 0.333]
+held+table        q|k    k     initial all            1  not_tested INCONCLUSIVE
+held+table        q|k    k     medial  all           29  validated  0.138 [0.032, 0.276]
+held+table        q|k    q     *       all           73  validated  0.521 [0.408, 0.643]
+held+table        q|k    q     final   all           14  validated  0.357 [0.143, 0.571]
+held+table        q|k    q     initial all            4  not_tested INCONCLUSIVE
+held+table        q|k    q     medial  all           55  validated  0.582 [0.456, 0.702]
+held+table        sˤ|s   s     *       all          237  validated  0.017 [0.004, 0.034]
+held+table        sˤ|s   s     final   all           50  not_tested INCONCLUSIVE
+held+table        sˤ|s   s     initial all           55  not_tested INCONCLUSIVE
+held+table        sˤ|s   s     medial  all          132  validated  0.030 [0.007, 0.062]
+held+table        sˤ|s   sˤ    *       all            9  validated  0.222 [0.0, 0.556]
+held+table        sˤ|s   sˤ    initial all            3  not_tested INCONCLUSIVE
+held+table        sˤ|s   sˤ    medial  all            6  validated  0.333 [0.0, 0.667]
+held+table        tˤ|t   t     *       all           32  rejected   INCONCLUSIVE
+held+table        tˤ|t   t     final   all           28  not_tested INCONCLUSIVE
+held+table        tˤ|t   t     medial  all            4  not_tested INCONCLUSIVE
+held+table        tˤ|t   tˤ    *       all           33  rejected   INCONCLUSIVE
+held+table        tˤ|t   tˤ    final   all            2  not_tested INCONCLUSIVE
+held+table        tˤ|t   tˤ    initial all            3  not_tested INCONCLUSIVE
+held+table        tˤ|t   tˤ    medial  all           28  not_tested INCONCLUSIVE
+held+table        zˤ|z   z     *       all           53  validated  0.057 [0.0, 0.123]
+held+table        zˤ|z   z     final   all            6  not_tested INCONCLUSIVE
+held+table        zˤ|z   z     initial all            7  validated  0.000 [0.0, 0.0]
+held+table        zˤ|z   z     medial  all           40  validated  0.075 [0.0, 0.158]
+held+table        zˤ|z   zˤ    *       all           24  validated  0.625 [0.417, 0.833]
+held+table        zˤ|z   zˤ    initial all            6  validated  0.667 [0.333, 1.0]
+held+table        zˤ|z   zˤ    medial  all           18  validated  0.611 [0.389, 0.833]
+held+table        ðˤ|ð   ð     *       all          364  rejected   INCONCLUSIVE
+held+table        ðˤ|ð   ð     final   all          125  validated  0.008 [0.0, 0.025]
+held+table        ðˤ|ð   ð     initial all          180  not_tested INCONCLUSIVE
+held+table        ðˤ|ð   ð     medial  all           59  validated  0.034 [0.0, 0.088]
+held+table        ðˤ|ð   ðˤ    *       all          204  rejected   INCONCLUSIVE
+held+table        ðˤ|ð   ðˤ    final   all          125  validated  0.120 [0.066, 0.181]
+held+table        ðˤ|ð   ðˤ    medial  all           79  validated  0.165 [0.087, 0.25]
+held+table        ħ|h    h     *       all           21  validated  0.571 [0.35, 0.773]
+held+table        ħ|h    h     final   all            2  not_tested INCONCLUSIVE
+held+table        ħ|h    h     initial all            2  not_tested INCONCLUSIVE
+held+table        ħ|h    h     medial  all           17  validated  0.647 [0.412, 0.882]
+held+table        ħ|h    ħ     *       all           97  validated  0.948 [0.897, 0.989]
+held+table        ħ|h    ħ     final   all           18  not_tested INCONCLUSIVE
+held+table        ħ|h    ħ     initial all            9  not_tested INCONCLUSIVE
+held+table        ħ|h    ħ     medial  all           70  validated  0.929 [0.868, 0.986]
+held+table        ħ|χ    ħ     *       all           97  validated  0.938 [0.887, 0.979]
+held+table        ħ|χ    ħ     final   all           18  not_tested INCONCLUSIVE
+held+table        ħ|χ    ħ     initial all            9  validated  0.889 [0.667, 1.0]
+held+table        ħ|χ    ħ     medial  all           70  validated  0.957 [0.908, 1.0]
+held+table        ħ|χ    χ     *       all           35  validated  0.057 [0.0, 0.147]
+held+table        ħ|χ    χ     final   all            3  not_tested INCONCLUSIVE
+held+table        ħ|χ    χ     initial all            3  validated  0.333 [0.0, 1.0]
+held+table        ħ|χ    χ     medial  all           29  validated  0.000 [0.0, 0.0]
+held+table        ʕ|ħ    ħ     *       all           97  validated  0.062 [0.02, 0.115]
+held+table        ʕ|ħ    ħ     final   all           18  not_tested INCONCLUSIVE
+held+table        ʕ|ħ    ħ     initial all            9  validated  0.222 [0.0, 0.556]
+held+table        ʕ|ħ    ħ     medial  all           70  validated  0.043 [0.0, 0.096]
+held+table        ʕ|ħ    ʕ     *       all           77  validated  0.948 [0.893, 0.988]
+held+table        ʕ|ħ    ʕ     final   all            4  not_tested INCONCLUSIVE
+held+table        ʕ|ħ    ʕ     initial all           13  validated  0.923 [0.769, 1.0]
+held+table        ʕ|ħ    ʕ     medial  all           60  validated  0.950 [0.883, 1.0]
+held+table        ʕ|ʁ    ʁ     *       all          166  rejected   INCONCLUSIVE
+held+table        ʕ|ʁ    ʁ     final   all           83  not_tested INCONCLUSIVE
+held+table        ʕ|ʁ    ʁ     initial all           26  validated  0.077 [0.0, 0.192]
+held+table        ʕ|ʁ    ʁ     medial  all           57  validated  0.018 [0.0, 0.057]
+held+table        ʕ|ʁ    ʕ     *       all           77  rejected   INCONCLUSIVE
+held+table        ʕ|ʁ    ʕ     final   all            4  not_tested INCONCLUSIVE
+held+table        ʕ|ʁ    ʕ     initial all           13  validated  0.923 [0.769, 1.0]
+held+table        ʕ|ʁ    ʕ     medial  all           60  validated  0.950 [0.887, 1.0]
+held+upb          q|k    k     *       all           45  validated  0.178 [0.071, 0.295]
+held+upb          q|k    k     final   all           15  validated  0.267 [0.067, 0.533]
+held+upb          q|k    k     initial all            1  not_tested INCONCLUSIVE
+held+upb          q|k    k     medial  all           29  validated  0.138 [0.034, 0.267]
+held+upb          q|k    q     *       all           73  validated  0.329 [0.232, 0.431]
+held+upb          q|k    q     final   all           14  validated  0.286 [0.071, 0.5]
+held+upb          q|k    q     initial all            4  not_tested INCONCLUSIVE
+held+upb          q|k    q     medial  all           55  validated  0.364 [0.246, 0.482]
+held+upb          sˤ|s   s     *       all          237  validated  0.025 [0.008, 0.047]
+held+upb          sˤ|s   s     final   all           50  not_tested INCONCLUSIVE
+held+upb          sˤ|s   s     initial all           55  not_tested INCONCLUSIVE
+held+upb          sˤ|s   s     medial  all          132  validated  0.030 [0.007, 0.066]
+held+upb          sˤ|s   sˤ    *       all            9  validated  0.000 [0.0, 0.0]
+held+upb          sˤ|s   sˤ    initial all            3  not_tested INCONCLUSIVE
+held+upb          sˤ|s   sˤ    medial  all            6  validated  0.000 [0.0, 0.0]
+held+upb          tˤ|t   t     *       all           31  rejected   INCONCLUSIVE
+held+upb          tˤ|t   t     final   all           27  not_tested INCONCLUSIVE
+held+upb          tˤ|t   t     medial  all            4  not_tested INCONCLUSIVE
+held+upb          tˤ|t   tˤ    *       all           33  rejected   INCONCLUSIVE
+held+upb          tˤ|t   tˤ    final   all            2  not_tested INCONCLUSIVE
+held+upb          tˤ|t   tˤ    initial all            3  not_tested INCONCLUSIVE
+held+upb          tˤ|t   tˤ    medial  all           28  not_tested INCONCLUSIVE
+held+upb          zˤ|z   z     *       all           53  validated  0.057 [0.0, 0.118]
+held+upb          zˤ|z   z     final   all            6  not_tested INCONCLUSIVE
+held+upb          zˤ|z   z     initial all            7  validated  0.000 [0.0, 0.0]
+held+upb          zˤ|z   z     medial  all           40  validated  0.075 [0.0, 0.175]
+held+upb          zˤ|z   zˤ    *       all           24  validated  0.125 [0.0, 0.292]
+held+upb          zˤ|z   zˤ    initial all            6  validated  0.167 [0.0, 0.5]
+held+upb          zˤ|z   zˤ    medial  all           18  validated  0.111 [0.0, 0.278]
+held+upb          ðˤ|ð   ð     *       all          364  rejected   INCONCLUSIVE
+held+upb          ðˤ|ð   ð     final   all          125  validated  0.016 [0.0, 0.041]
+held+upb          ðˤ|ð   ð     initial all          180  not_tested INCONCLUSIVE
+held+upb          ðˤ|ð   ð     medial  all           59  validated  0.051 [0.0, 0.109]
+held+upb          ðˤ|ð   ðˤ    *       all          204  rejected   INCONCLUSIVE
+held+upb          ðˤ|ð   ðˤ    final   all          125  validated  0.104 [0.056, 0.16]
+held+upb          ðˤ|ð   ðˤ    medial  all           79  validated  0.051 [0.012, 0.103]
+held+upb          ħ|h    h     *       all           21  validated  0.429 [0.238, 0.636]
+held+upb          ħ|h    h     final   all            2  not_tested INCONCLUSIVE
+held+upb          ħ|h    h     initial all            2  not_tested INCONCLUSIVE
+held+upb          ħ|h    h     medial  all           17  validated  0.471 [0.235, 0.75]
+held+upb          ħ|h    ħ     *       all           97  validated  0.588 [0.489, 0.687]
+held+upb          ħ|h    ħ     final   all           18  not_tested INCONCLUSIVE
+held+upb          ħ|h    ħ     initial all            9  not_tested INCONCLUSIVE
+held+upb          ħ|h    ħ     medial  all           70  validated  0.571 [0.464, 0.681]
+held+upb          ħ|χ    ħ     *       all           97  validated  0.845 [0.773, 0.914]
+held+upb          ħ|χ    ħ     final   all           18  not_tested INCONCLUSIVE
+held+upb          ħ|χ    ħ     initial all            9  validated  1.000 [1.0, 1.0]
+held+upb          ħ|χ    ħ     medial  all           70  validated  0.814 [0.723, 0.901]
+held+upb          ħ|χ    χ     *       all           35  validated  0.114 [0.028, 0.229]
+held+upb          ħ|χ    χ     final   all            3  not_tested INCONCLUSIVE
+held+upb          ħ|χ    χ     initial all            3  validated  0.333 [0.0, 1.0]
+held+upb          ħ|χ    χ     medial  all           29  validated  0.069 [0.0, 0.179]
+held+upb          ʕ|ħ    ħ     *       all           97  validated  0.619 [0.516, 0.716]
+held+upb          ʕ|ħ    ħ     final   all           18  not_tested INCONCLUSIVE
+held+upb          ʕ|ħ    ħ     initial all            9  validated  0.556 [0.222, 0.889]
+held+upb          ʕ|ħ    ħ     medial  all           70  validated  0.629 [0.514, 0.739]
+held+upb          ʕ|ħ    ʕ     *       all           77  validated  0.974 [0.933, 1.0]
+held+upb          ʕ|ħ    ʕ     final   all            4  not_tested INCONCLUSIVE
+held+upb          ʕ|ħ    ʕ     initial all           13  validated  1.000 [1.0, 1.0]
+held+upb          ʕ|ħ    ʕ     medial  all           60  validated  0.967 [0.915, 1.0]
+held+upb          ʕ|ʁ    ʁ     *       all          166  rejected   INCONCLUSIVE
+held+upb          ʕ|ʁ    ʁ     final   all           83  not_tested INCONCLUSIVE
+held+upb          ʕ|ʁ    ʁ     initial all           26  validated  0.038 [0.0, 0.115]
+held+upb          ʕ|ʁ    ʁ     medial  all           57  validated  0.000 [0.0, 0.0]
+held+upb          ʕ|ʁ    ʕ     *       all           77  rejected   INCONCLUSIVE
+held+upb          ʕ|ʁ    ʕ     final   all            4  not_tested INCONCLUSIVE
+held+upb          ʕ|ʁ    ʕ     initial all           13  validated  0.000 [0.0, 0.0]
+held+upb          ʕ|ʁ    ʕ     medial  all           60  validated  0.383 [0.271, 0.517]
+real_reference    q|k    k     *       all           45  validated  0.022 [0.0, 0.07]
+real_reference    q|k    k     final   all           15  validated  0.067 [0.0, 0.2]
+real_reference    q|k    k     initial all            1  not_tested INCONCLUSIVE
+real_reference    q|k    k     medial  all           29  validated  0.000 [0.0, 0.0]
+real_reference    q|k    q     *       all           73  validated  0.986 [0.958, 1.0]
+real_reference    q|k    q     final   all           14  validated  1.000 [1.0, 1.0]
+real_reference    q|k    q     initial all            4  not_tested INCONCLUSIVE
+real_reference    q|k    q     medial  all           55  validated  0.982 [0.946, 1.0]
+real_reference    sˤ|s   s     *       all          237  validated  0.110 [0.071, 0.15]
+real_reference    sˤ|s   s     final   all           50  not_tested INCONCLUSIVE
+real_reference    sˤ|s   s     initial all           55  not_tested INCONCLUSIVE
+real_reference    sˤ|s   s     medial  all          132  validated  0.136 [0.078, 0.198]
+real_reference    sˤ|s   sˤ    *       all            9  validated  0.889 [0.625, 1.0]
+real_reference    sˤ|s   sˤ    initial all            3  not_tested INCONCLUSIVE
+real_reference    sˤ|s   sˤ    medial  all            6  validated  0.833 [0.5, 1.0]
+real_reference    tˤ|t   t     *       all           32  rejected   INCONCLUSIVE
+real_reference    tˤ|t   t     final   all           28  not_tested INCONCLUSIVE
+real_reference    tˤ|t   t     medial  all            4  not_tested INCONCLUSIVE
+real_reference    tˤ|t   tˤ    *       all           33  rejected   INCONCLUSIVE
+real_reference    tˤ|t   tˤ    final   all            2  not_tested INCONCLUSIVE
+real_reference    tˤ|t   tˤ    initial all            3  not_tested INCONCLUSIVE
+real_reference    tˤ|t   tˤ    medial  all           28  not_tested INCONCLUSIVE
+real_reference    zˤ|z   z     *       all           53  validated  0.038 [0.0, 0.094]
+real_reference    zˤ|z   z     final   all            6  not_tested INCONCLUSIVE
+real_reference    zˤ|z   z     initial all            7  validated  0.143 [0.0, 0.429]
+real_reference    zˤ|z   z     medial  all           40  validated  0.025 [0.0, 0.079]
+real_reference    zˤ|z   zˤ    *       all           24  validated  0.917 [0.792, 1.0]
+real_reference    zˤ|z   zˤ    initial all            6  validated  0.833 [0.5, 1.0]
+real_reference    zˤ|z   zˤ    medial  all           18  validated  0.944 [0.833, 1.0]
+real_reference    ðˤ|ð   ð     *       all          364  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ð     final   all          125  validated  0.128 [0.073, 0.187]
+real_reference    ðˤ|ð   ð     initial all          180  not_tested INCONCLUSIVE
+real_reference    ðˤ|ð   ð     medial  all           59  validated  0.068 [0.0, 0.153]
+real_reference    ðˤ|ð   ðˤ    *       all          204  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ðˤ    final   all          125  validated  0.856 [0.79, 0.914]
+real_reference    ðˤ|ð   ðˤ    medial  all           79  validated  0.873 [0.79, 0.95]
+real_reference    ħ|h    h     *       all           21  validated  0.095 [0.0, 0.25]
+real_reference    ħ|h    h     final   all            2  not_tested INCONCLUSIVE
+real_reference    ħ|h    h     initial all            2  not_tested INCONCLUSIVE
+real_reference    ħ|h    h     medial  all           17  validated  0.118 [0.0, 0.312]
+real_reference    ħ|h    ħ     *       all           97  validated  1.000 [1.0, 1.0]
+real_reference    ħ|h    ħ     final   all           18  not_tested INCONCLUSIVE
+real_reference    ħ|h    ħ     initial all            9  not_tested INCONCLUSIVE
+real_reference    ħ|h    ħ     medial  all           70  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    ħ     *       all           97  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    ħ     final   all           18  not_tested INCONCLUSIVE
+real_reference    ħ|χ    ħ     initial all            9  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    ħ     medial  all           70  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    χ     *       all           35  validated  0.000 [0.0, 0.0]
+real_reference    ħ|χ    χ     final   all            3  not_tested INCONCLUSIVE
+real_reference    ħ|χ    χ     initial all            3  validated  0.000 [0.0, 0.0]
+real_reference    ħ|χ    χ     medial  all           29  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ħ    ħ     *       all           97  validated  0.031 [0.0, 0.069]
+real_reference    ʕ|ħ    ħ     final   all           18  not_tested INCONCLUSIVE
+real_reference    ʕ|ħ    ħ     initial all            9  validated  0.111 [0.0, 0.333]
+real_reference    ʕ|ħ    ħ     medial  all           70  validated  0.014 [0.0, 0.044]
+real_reference    ʕ|ħ    ʕ     *       all           77  validated  0.987 [0.959, 1.0]
+real_reference    ʕ|ħ    ʕ     final   all            4  not_tested INCONCLUSIVE
+real_reference    ʕ|ħ    ʕ     initial all           13  validated  1.000 [1.0, 1.0]
+real_reference    ʕ|ħ    ʕ     medial  all           60  validated  0.983 [0.948, 1.0]
+real_reference    ʕ|ʁ    ʁ     *       all          166  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     final   all           83  not_tested INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     initial all           26  validated  0.077 [0.0, 0.192]
+real_reference    ʕ|ʁ    ʁ     medial  all           57  validated  0.035 [0.0, 0.093]
+real_reference    ʕ|ʁ    ʕ     *       all           77  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʕ     final   all            4  not_tested INCONCLUSIVE
+real_reference    ʕ|ʁ    ʕ     initial all           13  validated  1.000 [1.0, 1.0]
+real_reference    ʕ|ʁ    ʕ     medial  all           60  validated  0.950 [0.887, 1.0]
+KAB_PROBE_SCORE_DONE

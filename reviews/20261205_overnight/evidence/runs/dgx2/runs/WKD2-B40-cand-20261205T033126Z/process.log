@@ -1,0 +1,20 @@
+{
+  "id": "WKD2-B40-cand",
+  "worker": "dgx2",
+  "run_id": "WKD2-B40-cand-20261205T033126Z",
+  "started_at": "2026-12-05T02:31:26.849768+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B40-cand-20261205T033126Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2b.json WKD2-B30-readout-L2 10800 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B40-cand-20261205T033126Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2b.json WKD2-B30M-readout-L2 10800 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_b40_cand.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B40-cand-20261205T033126Z",
+  "env_keys": [],
+  "timeout_s": 4800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B40-cand-20261205T033126Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2b.json WKD2-B30-readout-L2 10800 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B40-cand-20261205T033126Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2b.json WKD2-B30M-readout-L2 10800 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_b40_cand.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B40-cand-20261205T033126Z
+
+2026-12-05T02:31:26Z prerequisite WKD2-B30-readout-L2 = PASS after 0 s
+2026-12-05T02:31:26Z prerequisite WKD2-B30M-readout-L2 = PASS after 0 s
+B40F

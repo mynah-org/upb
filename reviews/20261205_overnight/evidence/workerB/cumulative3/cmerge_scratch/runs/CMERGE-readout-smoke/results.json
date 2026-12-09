@@ -1,0 +1,24 @@
+{
+ "status": "INCONCLUSIVE",
+ "reason": "generation parity not PASS: comparators not reproduced",
+ "label": "RESEARCH_ONLY_EOS_LIMITED",
+ "parity": "FAIL",
+ "cells": {
+  "ta|ɻ|r": "INCONCLUSIVE",
+  "ta|ɖ|d": "INCONCLUSIVE",
+  "ta|ʈ|t": "INCONCLUSIVE",
+  "ta|ɭ|l": "INCONCLUSIVE",
+  "kab|q|k": "INCONCLUSIVE",
+  "kab|ħ|h": "INCONCLUSIVE",
+  "kab|zˤ|z": "INCONCLUSIVE",
+  "kab|ðˤ|ð": "INCONCLUSIVE"
+ },
+ "preserve_gate": "FAIL",
+ "adapt_gate_information_only": "FAIL",
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_scratch/out/CMERGE.txt",
+  "/home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_scratch/out/CMERGE.json",
+  "/home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_scratch/out/adapt_gate_info.txt"
+ ],
+ "note": "research lineage; never a CUM3 / production selector input"
+}

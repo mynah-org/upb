@@ -1,0 +1,23 @@
+{
+  "id": "R4x-g7-guidance-nj",
+  "worker": "dgx1b",
+  "run_id": "R4x-g7-guidance-nj-20261204T103949Z",
+  "started_at": "2026-12-04T09:39:49.246173+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/eval_recovery2/ab_job2.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R4x-g7-guidance-nj-20261204T103949Z R4x_nj Rx4_g7_guidance_nj_ext realised s4g2:base3s4,s4g2:s4g0 /home/gabriele/fable-upb-staging/regression/eval_recovery/records_R4_g7_guidance_nj.json base3s4=/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/N5-cpe23-strict3s4-factorized-20261203T020010Z s4g2=/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/G7-nj-gd-strict3s4-g2-20261203T055814Z s4g0=/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/G7b-nj-gd-strict3s4-g0-20261203T065535Z",
+  "env_keys": [],
+  "timeout_s": 18000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T10:20:57.974447+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R4x-g7-guidance-nj-20261204T103949Z/results.json",
+  "result_sha256": "70723e1f63feded105888ed5a1cd564662694f6e03fba9bc73c9e465f4bef44a",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+ "status": "COMPLETE",
+ "readings": [
+  "R1 DOSE-RESPONSE holds: target judged-marked change at dose 1 0.625 [0.4167, 0.7917]; slope over 0..1 0.6333 [0.4333, 0.8333]",
+  "R2 LOCAL holds: selectivity (validated-position neighbours) 0.5909 [0.4091, 0.7727]; d1 - sham 0.625 [0.4167, 0.7917]; d1 - irrelevant 0.625 [0.4167, 0.7917]",
+  "R3 CONFINED holds (INCONCLUSIVE cells: q_hit (n=7 items), k_fa (n=5 items), dh_hit (n=5 items), dh_fa (n=13 items), other_dh_family (n=3 items))",
+  "R5 LITERAL: feature packs equal; seg_ids differ (unused by the contextual_factorized arm); identical waveforms literal vs dose 1: 26/26",
+  "R6 DURATION/EOS (dose 1 - dose 0): duration 0.0308 s [-0.0892, 0.2277]; hit_max_frames 0 vs None; tail p_complete -0.0126 [-0.1203, 0.0994]",
+  "SHAPE (judged): MONOTONIC, NOT GRADED (g(.5) outside [.25 G, .75 G]; no plateau tested); SHAPE (score): MONOTONIC, NOT GRADED (g(.5) outside [.25 G, .75 G]; no plateau tested)",
+  "CONTEXT: medial - initial gain at dose 1 -0.0476 [-0.55, 0.6818]; by adjacent vowel: central_open 0.6471 [0.4118, 0.8824] (n=17); back 1.0 [1.0, 1.0] (n=2); no_adjacent_vowel 1.0 [1.0, 1.0] (n=2); front 0.0 [0.0, 0.0] (n=3)",
+  "R7 ACOUSTIC (ESTIMATES, d1 - no-edit twin, Hz): target centroid 56.6431 [-84.1685, 193.5969], target F2 291.7663 [-268.2898, 804.553], adjacent vowel F2 -384.337 [-762.3004, -17.4611], neighbour centroid 92.5351 [-56.9875, 238.9795], neighbour vowel F2 -90.9265 [-160.027, -37.3928]; sham: adjacent vowel F2 184.4636 [-36.8821, 480.8034], target F2 97.058 [-139.8797, 357.9985], target centroid -49.1731 [-177.8479, 58.4097]. UNCALIBRATED ESTIMATES (no calibrated cell for generated speech; acoustic identity not established); lowering = upper 95 % < 0; descriptive only, read only against the sham",
+  "scope: probe response only (no listening, no native judgement); one backbone, one encoder"
+ ],
+ "n_items": 26,
+ "not_generated": [],
+ "gpu_wall_s": 842,
+ "acoustic": true,
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/night/PDOSE_RZH.txt",
+  "/home/gabriele/fable-upb-staging/regression/night/PDOSE_RZH.json",
+  "/home/gabriele/fable-upb-staging/regression/night/PDOSE_RZH_acoustic.json",
+  "/home/gabriele/fable-upb-staging/regression/night/PDOSE_RZH_probes.json",
+  "/home/gabriele/fable-upb-staging/regression/night/PDOSE_RZH_tokens.jsonl"
+ ]
+}

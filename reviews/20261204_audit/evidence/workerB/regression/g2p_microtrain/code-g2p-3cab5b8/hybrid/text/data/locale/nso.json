@@ -1,0 +1,61 @@
+{
+ "lang": "nso",
+ "months": [
+  "Janeware",
+  "Febereware",
+  "Matšhe",
+  "Aporele",
+  "Mei",
+  "June",
+  "Julae",
+  "Agosetose",
+  "Setemere",
+  "Oktobore",
+  "Nofemere",
+  "Disemere"
+ ],
+ "months_abbr": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "days": [
+  "Mošupologo",
+  "Labobedi",
+  "Laboraro",
+  "Labone",
+  "Labohlano",
+  "Mokibelo",
+  "Lamorena"
+ ],
+ "days_abbr": [
+  "Mos",
+  "Bed",
+  "Rar",
+  "Ne",
+  "Hla",
+  "Mok",
+  "Lam"
+ ],
+ "symbols": {
+  "group": " ",
+  "decimal": ".",
+  "minusSign": "-",
+  "percentSign": "%"
+ },
+ "currencies": {
+  "ZAR": {
+   "name": ""
+  }
+ },
+ "units": {}
+}

@@ -1,0 +1,167 @@
+{
+ "schema": "upb-preserve-gate/1",
+ "status": "PASS",
+ "decides": "a",
+ "source": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31R-eval-20261205T052853Z/gen_pres",
+ "models": {
+  "a": {
+   "status": "PASS",
+   "pooled_paired_delta": -0.027821611730684207,
+   "ci95": [
+    -0.04154277113382508,
+    -0.014227465512685623
+   ],
+   "n": 240,
+   "voice_cos_delta": -0.0175,
+   "cap_delta": -0.0227,
+   "valid_languages_over_0.10": {},
+   "by_language": {
+    "am": {
+     "delta": 0.0114,
+     "base": 0.6354,
+     "n": 14,
+     "valid": false
+    },
+    "cs": {
+     "delta": -0.0596,
+     "base": 0.2798,
+     "n": 10,
+     "valid": true
+    },
+    "de": {
+     "delta": -0.0248,
+     "base": 0.0891,
+     "n": 12,
+     "valid": true
+    },
+    "en": {
+     "delta": -0.003,
+     "base": 0.1585,
+     "n": 6,
+     "valid": true
+    },
+    "es": {
+     "delta": -0.0176,
+     "base": 0.1176,
+     "n": 8,
+     "valid": true
+    },
+    "et": {
+     "delta": -0.0258,
+     "base": 0.4425,
+     "n": 12,
+     "valid": true
+    },
+    "fr": {
+     "delta": -0.0014,
+     "base": 0.1108,
+     "n": 14,
+     "valid": true
+    },
+    "ha": {
+     "delta": -0.0742,
+     "base": 0.5098,
+     "n": 10,
+     "valid": false
+    },
+    "hi": {
+     "delta": -0.0201,
+     "base": 0.5201,
+     "n": 14,
+     "valid": false
+    },
+    "it": {
+     "delta": -0.0811,
+     "base": 0.2259,
+     "n": 6,
+     "valid": true
+    },
+    "ko": {
+     "delta": -0.0346,
+     "base": 0.721,
+     "n": 12,
+     "valid": false
+    },
+    "lg": {
+     "delta": 0.0074,
+     "base": 0.3456,
+     "n": 8,
+     "valid": true
+    },
+    "nl": {
+     "delta": 0.0694,
+     "base": 0.3102,
+     "n": 6,
+     "valid": true
+    },
+    "pl": {
+     "delta": 0.0186,
+     "base": 0.4196,
+     "n": 18,
+     "valid": false
+    },
+    "pt": {
+     "delta": -0.0272,
+     "base": 0.2301,
+     "n": 14,
+     "valid": true
+    },
+    "ru": {
+     "delta": -0.0197,
+     "base": 0.5066,
+     "n": 8,
+     "valid": false
+    },
+    "rw": {
+     "delta": -0.075,
+     "base": 0.4417,
+     "n": 4,
+     "valid": true
+    },
+    "sn": {
+     "delta": 0.0575,
+     "base": 0.3003,
+     "n": 12,
+     "valid": true
+    },
+    "sw": {
+     "delta": -0.1395,
+     "base": 0.4186,
+     "n": 6,
+     "valid": false
+    },
+    "tr": {
+     "delta": -0.0379,
+     "base": 0.5163,
+     "n": 10,
+     "valid": false
+    },
+    "xh": {
+     "delta": -0.1429,
+     "base": 0.5061,
+     "n": 12,
+     "valid": true
+    },
+    "yo": {
+     "delta": -0.0168,
+     "base": 0.5279,
+     "n": 18,
+     "valid": false
+    },
+    "zu": {
+     "delta": -0.1106,
+     "base": 0.4663,
+     "n": 6,
+     "valid": false
+    }
+   },
+   "target_deltas": {}
+  }
+ },
+ "not_covered": [
+  "contrast preservation of earlier acquisitions",
+  "prompt leakage",
+  "onset"
+ ],
+ "rule": "Deterministic preservation gate for a backbone adaptation (rule fixed 2026-12-03 before the corrected-replay result).\nusage: preserve_gate.py EVAL_GEN_DIR OUT.json MODEL [MODEL ...]   (first MODEL decides the status; others are reported)\nReads per.json / preservation.json written by the evaluation job; reference = \"base\" (immutable Mixed23), role eval_replay.\nPASS: pooled paired phone-error delta upper 95% bound <= +0.03 AND no recogniser-valid language with delta > +0.10\n      AND voice-similarity drop <= 0.02 AND cap-rate increase <= 0.02.\nFAIL: pooled delta lower bound > 0 and mean > +0.03, or voice / cap limit broken.\nINCONCLUSIVE otherwise. Languages outside the recogniser's valid set are listed as exploratory and never decide."
+}

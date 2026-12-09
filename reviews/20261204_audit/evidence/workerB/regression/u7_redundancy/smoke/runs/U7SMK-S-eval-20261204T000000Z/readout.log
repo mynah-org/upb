@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/gabriele/fable-upb-staging/regression/u7_redundancy/u7_readout.py", line 234, in <module>
+    main()
+  File "/home/gabriele/fable-upb-staging/regression/u7_redundancy/u7_readout.py", line 148, in main
+    res["inlang"] = inlang(tok_p, systems)
+                    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/gabriele/fable-upb-staging/regression/u7_redundancy/u7_readout.py", line 70, in inlang
+    cell[s]["delta_d_vs_base"] = {"value": round(cell[s]["d"] - cell["base"]["d"], 3), "ci95": boot(units, f)}
+                                                                                               ^^^^^^^^^^^^^^
+  File "/home/gabriele/fable-upb-staging/regression/u7_redundancy/u7_readout.py", line 26, in boot
+    return [round(vals[int(.025 * len(vals))], 3), round(vals[int(.975 * len(vals)) - 1], 3)]
+                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: list index out of range

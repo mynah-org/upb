@@ -1,0 +1,23 @@
+{
+  "id": "R2x-strict-holdout-nj",
+  "worker": "dgx1b",
+  "run_id": "R2x-strict-holdout-nj-20261204T100551Z",
+  "started_at": "2026-12-04T09:05:51.671521+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/eval_recovery2/ab_job2.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R2x-strict-holdout-nj-20261204T100551Z R2x_nj Rx2nj_strict_holdout_nj_ext realised strict3:strict3shuf,strict3:teacher /home/gabriele/fable-upb-staging/regression/eval_recovery/records_R2nj_strict_holdout_nj.json strict3=/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/N3-cpe23-strict3-factorized-20261202T054949Z strict3shuf=/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/N3-cpe23-strict3-shuffled-20261202T071829Z",
+  "env_keys": [],
+  "timeout_s": 18000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T09:39:48.210180+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R2x-strict-holdout-nj-20261204T100551Z/results.json",
+  "result_sha256": "934dc199d951748b43f60c27423b68ffe2d2ad733c6c63020873f1b5a51f37dd",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

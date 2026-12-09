@@ -1,0 +1,441 @@
+{
+ "config": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/smoke.yaml",
+ "config_train_jsonl": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/mixed23_data_N_v2_3cab5b8/OLD/train_ipa.jsonl",
+ "config_train_jsonl_sha256": "100941d559c33fe8d46e02ec28c0e87c9546a8d91a1520c089f9f05ea636497a",
+ "loader_manifest": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/mixed23_data_N_v2_3cab5b8/OLD/train_ipa_latents.jsonl",
+ "loader_manifest_sha256": "4e9c4d26e287cdd1ece837c200486e39e19f610e322d257c38770f93701cdb87",
+ "latent_mode": true,
+ "latents_fresh": true,
+ "seed": 42,
+ "start_step": 14250,
+ "loader_procs": 2,
+ "batch_size": 32,
+ "num_bucket_batches": 2,
+ "manifest_lines": 469301,
+ "lines_by_lang": {
+  "en": 5078,
+  "sw": 49492,
+  "rw": 44705,
+  "lg": 38363,
+  "sn": 70403,
+  "yo": 15595,
+  "xh": 70403,
+  "ha": 23495,
+  "tr": 19915,
+  "it": 14281,
+  "zu": 11731,
+  "cs": 10428,
+  "fr": 6245,
+  "ru": 18374,
+  "hi": 6405,
+  "de": 7937,
+  "am": 13605,
+  "es": 7290,
+  "et": 14394,
+  "pt": 2728,
+  "pl": 5354,
+  "ko": 6557,
+  "nl": 6523
+ },
+ "unique_rows_by_lang": {
+  "en": 1939,
+  "sw": 14952,
+  "rw": 13494,
+  "lg": 11582,
+  "sn": 1880,
+  "yo": 1883,
+  "xh": 2598,
+  "ha": 2368,
+  "tr": 7844,
+  "it": 5833,
+  "zu": 1776,
+  "cs": 5971,
+  "fr": 4832,
+  "ru": 8158,
+  "hi": 1641,
+  "de": 4856,
+  "am": 2057,
+  "es": 4211,
+  "et": 4897,
+  "pt": 933,
+  "pl": 2743,
+  "ko": 1679,
+  "nl": 4073
+ },
+ "failing_rows_by_lang": {},
+ "first_failures": [],
+ "forward": {
+  "am": {
+   "rows": 4,
+   "loss": 0.18611784279346466,
+   "finite": true,
+   "voice_prompt_frames": [
+    41,
+    59,
+    28,
+    36
+   ],
+   "voice_latents_std": 0.8175293207168579
+  },
+  "cs": {
+   "rows": 4,
+   "loss": 0.3159944415092468,
+   "finite": true,
+   "voice_prompt_frames": [
+    18,
+    17,
+    58,
+    19
+   ],
+   "voice_latents_std": 0.754105806350708
+  },
+  "de": {
+   "rows": 4,
+   "loss": 0.2808742821216583,
+   "finite": true,
+   "voice_prompt_frames": [
+    28,
+    47,
+    57,
+    12
+   ],
+   "voice_latents_std": 0.7662972211837769
+  },
+  "en": {
+   "rows": 4,
+   "loss": 0.25937405228614807,
+   "finite": true,
+   "voice_prompt_frames": [
+    44,
+    33,
+    39,
+    18
+   ],
+   "voice_latents_std": 0.9444020986557007
+  },
+  "es": {
+   "rows": 4,
+   "loss": 0.22131623327732086,
+   "finite": true,
+   "voice_prompt_frames": [
+    41,
+    32,
+    47,
+    55
+   ],
+   "voice_latents_std": 0.877939760684967
+  },
+  "et": {
+   "rows": 4,
+   "loss": 0.28313881158828735,
+   "finite": true,
+   "voice_prompt_frames": [
+    12,
+    31,
+    24,
+    37
+   ],
+   "voice_latents_std": 0.8064677119255066
+  },
+  "fr": {
+   "rows": 4,
+   "loss": 0.30073559284210205,
+   "finite": true,
+   "voice_prompt_frames": [
+    61,
+    31,
+    61,
+    48
+   ],
+   "voice_latents_std": 0.8257695436477661
+  },
+  "ha": {
+   "rows": 4,
+   "loss": 0.36085259914398193,
+   "finite": true,
+   "voice_prompt_frames": [
+    19,
+    19,
+    14,
+    38
+   ],
+   "voice_latents_std": 0.7655192613601685
+  },
+  "hi": {
+   "rows": 4,
+   "loss": 0.285669207572937,
+   "finite": true,
+   "voice_prompt_frames": [
+    19,
+    54,
+    51,
+    22
+   ],
+   "voice_latents_std": 0.7502762079238892
+  },
+  "it": {
+   "rows": 4,
+   "loss": 0.16025230288505554,
+   "finite": true,
+   "voice_prompt_frames": [
+    54,
+    16,
+    34,
+    26
+   ],
+   "voice_latents_std": 0.7681922912597656
+  },
+  "ko": {
+   "rows": 4,
+   "loss": 0.26489755511283875,
+   "finite": true,
+   "voice_prompt_frames": [
+    41,
+    26,
+    27,
+    48
+   ],
+   "voice_latents_std": 0.9049757122993469
+  },
+  "lg": {
+   "rows": 4,
+   "loss": 0.3554607927799225,
+   "finite": true,
+   "voice_prompt_frames": [
+    23,
+    19,
+    24,
+    44
+   ],
+   "voice_latents_std": 0.8126088976860046
+  },
+  "nl": {
+   "rows": 4,
+   "loss": 0.26398828625679016,
+   "finite": true,
+   "voice_prompt_frames": [
+    35,
+    23,
+    12,
+    53
+   ],
+   "voice_latents_std": 0.7610569000244141
+  },
+  "pl": {
+   "rows": 4,
+   "loss": 0.19066399335861206,
+   "finite": true,
+   "voice_prompt_frames": [
+    45,
+    40,
+    58,
+    12
+   ],
+   "voice_latents_std": 0.7873590588569641
+  },
+  "pt": {
+   "rows": 4,
+   "loss": 0.2866811156272888,
+   "finite": true,
+   "voice_prompt_frames": [
+    53,
+    26,
+    33,
+    14
+   ],
+   "voice_latents_std": 0.7398911714553833
+  },
+  "ru": {
+   "rows": 4,
+   "loss": 0.21969068050384521,
+   "finite": true,
+   "voice_prompt_frames": [
+    58,
+    40,
+    28,
+    12
+   ],
+   "voice_latents_std": 0.7571372985839844
+  },
+  "rw": {
+   "rows": 4,
+   "loss": 0.4224987328052521,
+   "finite": true,
+   "voice_prompt_frames": [
+    29,
+    27,
+    16,
+    21
+   ],
+   "voice_latents_std": 0.9029520153999329
+  },
+  "sn": {
+   "rows": 4,
+   "loss": 0.35202109813690186,
+   "finite": true,
+   "voice_prompt_frames": [
+    14,
+    32,
+    61,
+    52
+   ],
+   "voice_latents_std": 0.7726380228996277
+  },
+  "sw": {
+   "rows": 4,
+   "loss": 0.5268283486366272,
+   "finite": true,
+   "voice_prompt_frames": [
+    12,
+    13,
+    23,
+    35
+   ],
+   "voice_latents_std": 0.7958387732505798
+  },
+  "tr": {
+   "rows": 4,
+   "loss": 0.22191497683525085,
+   "finite": true,
+   "voice_prompt_frames": [
+    15,
+    60,
+    54,
+    14
+   ],
+   "voice_latents_std": 0.8202700018882751
+  },
+  "xh": {
+   "rows": 4,
+   "loss": 0.2822578549385071,
+   "finite": true,
+   "voice_prompt_frames": [
+    19,
+    56,
+    12,
+    19
+   ],
+   "voice_latents_std": 0.6954545974731445
+  },
+  "yo": {
+   "rows": 4,
+   "loss": 0.3372690677642822,
+   "finite": true,
+   "voice_prompt_frames": [
+    36,
+    28,
+    49,
+    12
+   ],
+   "voice_latents_std": 0.7944726943969727
+  },
+  "zu": {
+   "rows": 4,
+   "loss": 0.3270729184150696,
+   "finite": true,
+   "voice_prompt_frames": [
+    27,
+    55,
+    49,
+    32
+   ],
+   "voice_latents_std": 0.8808273673057556
+  }
+ },
+ "seen_out": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/seen_replay_14250_15000.json",
+ "exposure": {
+  "steps": 750,
+  "batches_per_proc": 375,
+  "samples": 24000,
+  "by_lang": {
+   "am": 717,
+   "cs": 531,
+   "de": 413,
+   "en": 269,
+   "es": 349,
+   "et": 737,
+   "fr": 288,
+   "ha": 1131,
+   "hi": 332,
+   "it": 756,
+   "ko": 327,
+   "lg": 2004,
+   "nl": 333,
+   "pl": 256,
+   "pt": 149,
+   "ru": 947,
+   "rw": 2293,
+   "sn": 3547,
+   "sw": 2533,
+   "tr": 1001,
+   "xh": 3638,
+   "yo": 807,
+   "zu": 642
+  },
+  "share_by_lang": {
+   "am": 0.0299,
+   "cs": 0.0221,
+   "de": 0.0172,
+   "en": 0.0112,
+   "es": 0.0145,
+   "et": 0.0307,
+   "fr": 0.012,
+   "ha": 0.0471,
+   "hi": 0.0138,
+   "it": 0.0315,
+   "ko": 0.0136,
+   "lg": 0.0835,
+   "nl": 0.0139,
+   "pl": 0.0107,
+   "pt": 0.0062,
+   "ru": 0.0395,
+   "rw": 0.0955,
+   "sn": 0.1478,
+   "sw": 0.1055,
+   "tr": 0.0417,
+   "xh": 0.1516,
+   "yo": 0.0336,
+   "zu": 0.0267
+  }
+ },
+ "config_valid_jsonl": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/valid_ipa.jsonl",
+ "config_valid_jsonl_sha256": "b9a6678b75946b3ef7f7ae8ab3e7b98259814407ee3762502895633db0734fd5",
+ "valid_rows_by_lang": {
+  "it": 10,
+  "es": 10,
+  "fr": 10,
+  "de": 9,
+  "en": 9,
+  "nl": 9,
+  "pt": 9,
+  "pl": 9,
+  "cs": 9,
+  "ru": 9,
+  "tr": 9,
+  "et": 9,
+  "hi": 9,
+  "ko": 9,
+  "sw": 9,
+  "am": 9,
+  "zu": 9,
+  "yo": 9,
+  "ha": 9,
+  "lg": 9,
+  "rw": 9
+ },
+ "valid_failing_rows_by_lang": {},
+ "valid_first_failures": [],
+ "config_paths": {
+  "model_config": "/home/gabriele/frankenstein-lab/phon/v3_060/v3R2_def/model.yaml",
+  "model_overrides.flow_lm.lookup_table.tokenizer_path": "/home/gabriele/frankenstein-lab/phon/v3_060/ipa_sp4000_v3.json",
+  "data.train_jsonl": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/mixed23_data_N_v2_3cab5b8/OLD/train_ipa.jsonl",
+  "data.valid_jsonl": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/valid_ipa.jsonl",
+  "run_dir": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run",
+  "text_embedding_init_file": "/home/gabriele/frankenstein-lab/phon/v3_060/v3R2_def/text_init.json",
+  "model_config.weights_path": "/home/gabriele/frankenstein-lab/phon/frozen/euB-054-1000/model.safetensors"
+ },
+ "config_hf_refs": [],
+ "reasons": [],
+ "seconds": 321,
+ "pass": true
+}

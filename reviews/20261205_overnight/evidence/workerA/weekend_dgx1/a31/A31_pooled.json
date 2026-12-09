@@ -1,0 +1,183 @@
+{
+ "schema": "a31-pooled/1",
+ "runs": [
+  "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31-eval-20261205T032937Z",
+  "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31R-eval-20261205T052853Z"
+ ],
+ "donor_s2_pooled": {
+  "systems": {
+   "base": {
+    "hit": 0.201,
+    "fa": 0.069,
+    "d": 0.133
+   },
+   "a": {
+    "hit": 0.618,
+    "fa": 0.059,
+    "d": 0.559
+   },
+   "b": {
+    "hit": 0.58,
+    "fa": 0.093,
+    "d": 0.487
+   }
+  },
+  "vs_base": {
+   "a": {
+    "delta_d": 0.426,
+    "ci95": [
+     0.296,
+     0.552
+    ],
+    "delta_fa": -0.01,
+    "delta_fa_ci95": [
+     -0.082,
+     0.052
+    ],
+    "delta_fa_upper95_one_sided": 0.043
+   },
+   "b": {
+    "delta_d": 0.354,
+    "ci95": [
+     0.221,
+     0.49
+    ],
+    "delta_fa": 0.025,
+    "delta_fa_ci95": [
+     -0.049,
+     0.089
+    ],
+    "delta_fa_upper95_one_sided": 0.082
+   }
+  },
+  "pairwise": {
+   "b-a": {
+    "delta_d": -0.073,
+    "ci95": [
+     -0.13,
+     -0.011
+    ],
+    "delta_fa": 0.034,
+    "delta_fa_ci95": [
+     0.005,
+     0.069
+    ]
+   }
+  }
+ },
+ "host_pooled_both_training_seeds": {
+  "n_pairs": 416,
+  "n_units": 104,
+  "n_pairs_available": 416,
+  "systems": {
+   "base": {
+    "host": {
+     "d": 0.034,
+     "ci95": [
+      0.0,
+      0.072
+     ],
+     "hit": 0.053,
+     "fa": 0.019
+    }
+   },
+   "a": {
+    "host": {
+     "d": 0.096,
+     "ci95": [
+      0.055,
+      0.142
+     ],
+     "hit": 0.111,
+     "fa": 0.014
+    }
+   },
+   "b": {
+    "host": {
+     "d": 0.07,
+     "ci95": [
+      0.038,
+      0.106
+     ],
+     "hit": 0.082,
+     "fa": 0.012
+    }
+   }
+  },
+  "contrasts": {
+   "host|b-a": {
+    "delta_d": -0.026,
+    "ci95": [
+     -0.065,
+     0.007
+    ],
+    "rel": "~",
+    "delta_fa": -0.002,
+    "delta_fa_ci95": [
+     -0.014,
+     0.007
+    ],
+    "ci95_voice_cluster": [
+     -0.062,
+     0.01
+    ]
+   },
+   "host|a-base": {
+    "delta_d": 0.062,
+    "ci95": [
+     0.014,
+     0.118
+    ],
+    "rel": "?",
+    "delta_fa": -0.005,
+    "delta_fa_ci95": [
+     -0.034,
+     0.019
+    ],
+    "ci95_voice_cluster": [
+     0.003,
+     0.119
+    ]
+   },
+   "host|b-base": {
+    "delta_d": 0.036,
+    "ci95": [
+     -0.005,
+     0.079
+    ],
+    "rel": "~",
+    "delta_fa": -0.007,
+    "delta_fa_ci95": [
+     -0.034,
+     0.012
+    ],
+    "ci95_voice_cluster": [
+     -0.005,
+     0.079
+    ]
+   }
+  }
+ },
+ "host_pool_minus_identity": {
+  "delta_d": -0.026,
+  "ci95": [
+   -0.065,
+   0.007
+  ],
+  "rel": "~",
+  "delta_fa": -0.002,
+  "delta_fa_ci95": [
+   -0.014,
+   0.007
+  ],
+  "ci95_voice_cluster": [
+   -0.062,
+   0.01
+  ]
+ },
+ "donor_d": {
+  "identity": 0.559,
+  "pool": 0.487
+ },
+ "note": "descriptive pooled reading; the per-seed verdicts (A31, A31R) are the decision records"
+}

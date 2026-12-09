@@ -1,0 +1,7 @@
+stit atlas 0.1.0: /home/gabriele/fable-upb-staging/run/u7_d/target_only.jsonl
+ONLY LEVEL (a) IS KNOWN: these are symbolic label counts; acoustic exposure in the training audio is not_verified and generative capability is not_measured
+0 phones, 1 languages; single-language: 
+thin support: 
+  (no rows)
+  (no rows)
+VERDICT: INFO

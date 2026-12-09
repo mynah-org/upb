@@ -1,0 +1,48 @@
+{
+  "parent_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "tokenizer_sha256": "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66f",
+  "preflight": {
+    "dgx1": {"host": "worker-a", "arch": "aarch64", "gpu": "NVIDIA GB10", "utilization": "0%", "hashes": "PASS"},
+    "dgx2": {"host": "worker-b", "arch": "aarch64", "gpu": "NVIDIA GB10", "utilization": "0%", "hashes": "PASS"}
+  },
+  "workers": {
+    "dgx1": {
+      "status": "complete_exploratory",
+      "result": {
+        "experiment": "context-timeline-300",
+        "parameters": 317632,
+        "steps": 300,
+        "checkpoint": "${UPB_WORKER_A_ROOT}/context/context_300.safetensors",
+        "checkpoint_sha256": "472aa767c8e7d09294ce891ce0a4bc1e954cec4891363c6fd42adff8e4fa5294",
+        "interpretation": "trajectory and duration changed; no calibrated phonetic or retention improvement"
+      }
+    },
+    "dgx2": {
+      "status": "complete_exploratory",
+      "result": {
+        "experiment": "mini-lab-same-speaker-AA-1500",
+        "train_rows": 201,
+        "test_rows": 51,
+        "atomic_test_target_mse": 0.8247039894129606,
+        "factorized_test_target_mse": 0.8205190979994383,
+        "atomic_checkpoint": "${UPB_WORKER_B_ROOT}/same_speaker/atomic_1500.safetensors",
+        "atomic_checkpoint_sha256": "c1c28a8805d5f632ecdfde3f1c7c8d4b457059149a1fb79a23d3505cdb7c50ab",
+        "factorized_checkpoint": "${UPB_WORKER_B_ROOT}/same_speaker/factorized_1500.safetensors",
+        "factorized_checkpoint_sha256": "cca0f2c28fee43f45cad5e7aec6b9f49495fddf7450799438d1d6aedf621e03a",
+        "interpretation": "speaker variation is a confound; latent prediction only, no phonetic promotion"
+      },
+      "speaker_conditioned": {
+        "status": "complete_exploratory",
+        "train_rows": 462,
+        "test_rows": 116,
+        "parameters_atomic": 675704,
+        "parameters_factorized": 674304,
+        "atomic_test_target_mse": 0.686294,
+        "factorized_test_target_mse": 0.700635,
+        "atomic_checkpoint_sha256": "9586db2335ce0b0a3c6ffb7730368379ebfbf2d4cc203daff057a830b1b489d2",
+        "factorized_checkpoint_sha256": "7241af8505eab4ad63b073d04c169f0ff1d84a20d8e7f1f7db62aa87e3491f46",
+        "interpretation": "mixed-speaker latent prediction improved with explicit speaker factor; phonetic promotion not established"
+      }
+    }
+  }
+}

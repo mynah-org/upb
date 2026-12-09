@@ -1,0 +1,16 @@
+# B-LAYER-MERGE readout (CPU) preflight
+9a77cd1676c8a0590b1fdfc6b69e5f50cf4e0cf0e5889e2a3724702ab00d1c8a  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/blayer/code/blayer_readout.sh
+5bc0470a7acca5bafd5fa4ba5e549f9202e34b3d8309ab28a5705a461d672d9f  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/blayer/code/blayer_decide.py
+091b7283e91d4ce9eed95d3aa054377240d8aac402ea8e4e4ce8f81c410c7347  /home/gabriele/fable-upb-staging/regression/ssl_probe_score.py
+51e2df008762e3b19a69bccc7b4a6d7eaedc24aea45ed660aa327441de35f63a  /home/gabriele/fable-upb-staging/regression/kab_acq/kab_probe_score.py
+5ddb30ab0d613c1c7470eadd2abb4871bc2d37e45eb7cbb1ae606341d10ade36  /home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_readout.py
+8adfcc3fbfb72994b7e7c144caf0e1d377149acb4684ca5650b4623cb7f3075e  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_triage.py
+363e533abf142d7819a00764df19951fcd2df9e754e23cce636d5b0b2930e48b  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/out/DEVX/probes_kab_tokens.jsonl
+241ec6699eeaba9ff1388eee0a72df73124c831c03774ccbe0945123ebc491dd  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/out/DEVX_B30US/probes_kab_new_tokens.jsonl
+264f51daa8b1269d41a917fa20b95104c89f4c62d0421e00fac9ed5e2b1921e8  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/out/B25_dev/probes_ta.json
+c83f34ceb6afdf868649d1c9e51e9ad3249ca306aba9efd78210bbae06fd7aff  /home/gabriele/fable-upb-staging/weekend/shared/dev.json
+28a941b9b66edd7ab065a9f051b6eff8017ec9a50a67fc860d6d0fa84bc94ec8  /home/gabriele/fable-upb-staging/weekend/shared/devx/devx.json
+adc8ed77c4923b2b4d21eeef8ed2092d0dc31bf240946e60cab2f225ea4dabdb  /home/gabriele/fable-upb-staging/weekend/shared/devx/devx_manifest.jsonl
+5405b2c156f491e5669d56ddac8c15eb3cdb36d1359383062717daa967fee1c5  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/PREREG_BLAYER.md
+path /home/gabriele/fable-upb-staging/regression/ta_acq/ssl_probe_v2
+smoke test ! -e /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/out/BLAYER

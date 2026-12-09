@@ -1,0 +1,16 @@
+{
+ "source": "/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed1",
+ "weights_sha256": "3ee5890fc07f1907e285996a656e148bbd7d663414242f44aebff4bc00a0f0b7",
+ "n_keys": 324,
+ "seed": 20261201,
+ "examples": {
+  "ðˤ": "mʲ",
+  "ð": "ɕ",
+  "zˤ": "ɔː",
+  "z": "sː",
+  "q": "ɫ",
+  "k": "d͡z",
+  "ħ": "ˈɨ",
+  "h": "ˈɑ"
+ }
+}

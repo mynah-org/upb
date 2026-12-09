@@ -1,0 +1,4 @@
+# A31 pooled over training seeds 20261202 + 20261203 (descriptive; per-seed verdicts stand)
+donor (U7S2) d pooled: identity 0.559  pool 0.487
+host pool - identity (pooled): {'delta_d': -0.026, 'ci95': [-0.065, 0.007], 'rel': '~', 'delta_fa': -0.002, 'delta_fa_ci95': [-0.014, 0.007], 'ci95_voice_cluster': [-0.062, 0.01]}
+host systems: {"base": {"d": 0.034, "ci95": [0.0, 0.072], "hit": 0.053, "fa": 0.019}, "a": {"d": 0.096, "ci95": [0.055, 0.142], "hit": 0.111, "fa": 0.014}, "b": {"d": 0.07, "ci95": [0.038, 0.106], "hit": 0.082, "fa": 0.012}}

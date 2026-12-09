@@ -1,0 +1,111 @@
+['active_s', 'cond', 'content_end', 'flags', 'frames', 'hit_cap', 'hyp', 'hyp_phones', 'id', 'internal_pause_s', 'ipa', 'kind', 'language', 'last_phone_aligned', 'lead_s', 'level_dbfs', 'n_phones', 'per', 'sec_per_phone', 'seed', 'snr_db', 'system', 'total_s', 'trail_s']
+
+## all eval items
+cond               system    n        empty incomplete  trail>0.6        cap       hard     per>.5    PER   dur_s  trail_s
+orig_short_safe    mixed23   89       0.000      0.079      0.258      0.000      0.000      0.247   0.372  3.88   0.43
+orig_short_safe    upb23_s1  89       0.000      0.169      0.000      0.000      0.000      0.202   0.366  3.54   0.12
+refit2_joint_2x4then3 mixed23   89       0.000      0.124      0.000      0.000      0.000      0.157   0.355  3.62   0.14
+refit2_joint_2x4then3 upb23_s1  89       0.000      0.112      0.000      0.000      0.000      0.169   0.357  3.62   0.13
+refit2_tv2         mixed23   89       0.034      0.191      0.000      0.000      0.000      0.146   0.347  3.67   0.13
+refit2_tv2         upb23_s1  89       0.011      0.180      0.000      0.000      0.000      0.101   0.317  3.72   0.12
+refit2_tv3         mixed23   89       0.000      0.135      0.000      0.000      0.000      0.135   0.332  3.51   0.14
+refit2_tv3         upb23_s1  89       0.034      0.180      0.000      0.000      0.000      0.112   0.333  3.49   0.13
+refit2_tv3_first4_then_joint2 mixed23   89       0.011      0.146      0.000      0.000      0.000      0.169   0.340  3.63   0.13
+refit2_tv3_first4_then_joint2 upb23_s1  89       0.000      0.124      0.000      0.000      0.000      0.112   0.329  3.67   0.12
+refit_joint_2x4then3 mixed23   89       0.000      0.124      0.000      0.000      0.000      0.157   0.355  3.64   0.16
+refit_joint_2x4then3 upb23_s1  89       0.000      0.101      0.000      0.000      0.000      0.169   0.356  3.64   0.15
+
+## word
+cond               system    n        empty incomplete  trail>0.6        cap       hard     per>.5    PER   dur_s  trail_s
+
+## carrier
+cond               system    n        empty incomplete  trail>0.6        cap       hard     per>.5    PER   dur_s  trail_s
+
+## short_sentence
+cond               system    n        empty incomplete  trail>0.6        cap       hard     per>.5    PER   dur_s  trail_s
+
+## sentence
+cond               system    n        empty incomplete  trail>0.6        cap       hard     per>.5    PER   dur_s  trail_s
+orig_short_safe    mixed23   89       0.000      0.079      0.258      0.000      0.000      0.247   0.372  3.88   0.43
+orig_short_safe    upb23_s1  89       0.000      0.169      0.000      0.000      0.000      0.202   0.366  3.54   0.12
+refit2_joint_2x4then3 mixed23   89       0.000      0.124      0.000      0.000      0.000      0.157   0.355  3.62   0.14
+refit2_joint_2x4then3 upb23_s1  89       0.000      0.112      0.000      0.000      0.000      0.169   0.357  3.62   0.13
+refit2_tv2         mixed23   89       0.034      0.191      0.000      0.000      0.000      0.146   0.347  3.67   0.13
+refit2_tv2         upb23_s1  89       0.011      0.180      0.000      0.000      0.000      0.101   0.317  3.72   0.12
+refit2_tv3         mixed23   89       0.000      0.135      0.000      0.000      0.000      0.135   0.332  3.51   0.14
+refit2_tv3         upb23_s1  89       0.034      0.180      0.000      0.000      0.000      0.112   0.333  3.49   0.13
+refit2_tv3_first4_then_joint2 mixed23   89       0.011      0.146      0.000      0.000      0.000      0.169   0.340  3.63   0.13
+refit2_tv3_first4_then_joint2 upb23_s1  89       0.000      0.124      0.000      0.000      0.000      0.112   0.329  3.67   0.12
+refit_joint_2x4then3 mixed23   89       0.000      0.124      0.000      0.000      0.000      0.157   0.355  3.64   0.16
+refit_joint_2x4then3 upb23_s1  89       0.000      0.101      0.000      0.000      0.000      0.169   0.356  3.64   0.15
+
+## languages with a calibrated recogniser (cs de en es fr it)
+cond               system    n        empty incomplete  trail>0.6        cap       hard     per>.5    PER   dur_s  trail_s
+orig_short_safe    mixed23   18       0.000      0.056      0.333      0.000      0.000      0.000   0.183  4.53   0.53
+orig_short_safe    upb23_s1  18       0.000      0.167      0.000      0.000      0.000      0.000   0.182  4.06   0.11
+refit2_joint_2x4then3 mixed23   18       0.000      0.111      0.000      0.000      0.000      0.000   0.183  4.09   0.15
+refit2_joint_2x4then3 upb23_s1  18       0.000      0.167      0.000      0.000      0.000      0.056   0.196  4.11   0.13
+refit2_tv2         mixed23   18       0.056      0.111      0.000      0.000      0.000      0.056   0.206  4.15   0.14
+refit2_tv2         upb23_s1  18       0.056      0.222      0.000      0.000      0.000      0.056   0.181  4.17   0.14
+refit2_tv3         mixed23   18       0.000      0.167      0.000      0.000      0.000      0.000   0.169  4.00   0.15
+refit2_tv3         upb23_s1  18       0.056      0.278      0.000      0.000      0.000      0.056   0.185  3.91   0.09
+refit2_tv3_first4_then_joint2 mixed23   18       0.000      0.056      0.000      0.000      0.000      0.000   0.165  4.11   0.14
+refit2_tv3_first4_then_joint2 upb23_s1  18       0.000      0.278      0.000      0.000      0.000      0.000   0.166  4.18   0.10
+refit_joint_2x4then3 mixed23   18       0.000      0.111      0.000      0.000      0.000      0.000   0.182  4.11   0.18
+refit_joint_2x4then3 upb23_s1  18       0.000      0.167      0.000      0.000      0.000      0.056   0.194  4.13   0.13
+
+## paired vs orig_short_safe (candidate - baseline; bootstrap over items, 95 %)
+
+[eos_confirm_an.py rc=1; stderr tail: " % (m, sum(x) / len(x), bs[50], bs[1949])); out["paired|%s|%s|%s" % (cond, sysn, m)] = [round(sum(x) / len(x), 3), round(bs[50], 3), round(bs[1949], 3), len(ids)]
+                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+ZeroDivisionError: division by zero]
+
+## A8 paired vs orig_short_safe [all] (candidate - baseline; mean over seeds per item; bootstrap over items, 95 %; * = CI excludes 0)
+refit2_joint_2x4then3          mixed23   items 89  empty +0.000 [+0.000,+0.000] | incomplete +0.045 [-0.022,+0.112] | trail>0.6 -0.258 [-0.348,-0.169]* | cap +0.000 [+0.000,+0.000] | per>.5 -0.090 [-0.180,+0.000] | per -0.017 [-0.038,+0.004] | dur_s -0.256 [-0.337,-0.171]*
+refit2_joint_2x4then3          upb23_s1  items 89  empty +0.000 [+0.000,+0.000] | incomplete -0.056 [-0.135,+0.022] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.034 [-0.112,+0.045] | per -0.009 [-0.029,+0.009] | dur_s +0.074 [+0.031,+0.113]*
+refit2_tv2                     mixed23   items 89  empty +0.034 [+0.000,+0.079] | incomplete +0.112 [+0.034,+0.191]* | trail>0.6 -0.258 [-0.348,-0.169]* | cap +0.000 [+0.000,+0.000] | per>.5 -0.101 [-0.180,-0.022]* | per -0.026 [-0.056,+0.004] | dur_s -0.209 [-0.324,-0.103]*
+refit2_tv2                     upb23_s1  items 89  empty +0.011 [+0.000,+0.034] | incomplete +0.011 [-0.079,+0.090] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.101 [-0.191,-0.022]* | per -0.049 [-0.074,-0.022]* | dur_s +0.177 [+0.104,+0.245]*
+refit2_tv3                     mixed23   items 89  empty +0.000 [+0.000,+0.000] | incomplete +0.056 [-0.022,+0.124] | trail>0.6 -0.258 [-0.348,-0.169]* | cap +0.000 [+0.000,+0.000] | per>.5 -0.112 [-0.202,-0.022]* | per -0.040 [-0.058,-0.022]* | dur_s -0.366 [-0.454,-0.289]*
+refit2_tv3                     upb23_s1  items 89  empty +0.034 [+0.000,+0.079] | incomplete +0.011 [-0.079,+0.090] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.090 [-0.169,-0.011]* | per -0.033 [-0.060,-0.005]* | dur_s -0.053 [-0.123,+0.012]
+refit2_tv3_first4_then_joint2  mixed23   items 89  empty +0.011 [+0.000,+0.034] | incomplete +0.067 [-0.011,+0.146] | trail>0.6 -0.258 [-0.348,-0.169]* | cap +0.000 [+0.000,+0.000] | per>.5 -0.079 [-0.180,+0.011] | per -0.032 [-0.056,-0.008]* | dur_s -0.250 [-0.351,-0.152]*
+refit2_tv3_first4_then_joint2  upb23_s1  items 89  empty +0.000 [+0.000,+0.000] | incomplete -0.045 [-0.135,+0.045] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.090 [-0.169,-0.022]* | per -0.037 [-0.057,-0.017]* | dur_s +0.125 [+0.067,+0.185]*
+refit_joint_2x4then3           mixed23   items 89  empty +0.000 [+0.000,+0.000] | incomplete +0.045 [-0.022,+0.112] | trail>0.6 -0.258 [-0.348,-0.169]* | cap +0.000 [+0.000,+0.000] | per>.5 -0.090 [-0.180,+0.000] | per -0.017 [-0.035,+0.005] | dur_s -0.236 [-0.324,-0.155]*
+refit_joint_2x4then3           upb23_s1  items 89  empty +0.000 [+0.000,+0.000] | incomplete -0.067 [-0.146,+0.000] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.034 [-0.124,+0.045] | per -0.010 [-0.030,+0.008] | dur_s +0.098 [+0.059,+0.138]*
+
+## A8 paired vs refit2_joint_2x4then3 [all] (candidate - baseline; mean over seeds per item; bootstrap over items, 95 %; * = CI excludes 0)
+orig_short_safe                mixed23   items 89  empty +0.000 [+0.000,+0.000] | incomplete -0.045 [-0.112,+0.022] | trail>0.6 +0.258 [+0.169,+0.348]* | cap +0.000 [+0.000,+0.000] | per>.5 +0.090 [+0.000,+0.180] | per +0.017 [-0.003,+0.038] | dur_s +0.256 [+0.170,+0.342]*
+orig_short_safe                upb23_s1  items 89  empty +0.000 [+0.000,+0.000] | incomplete +0.056 [-0.022,+0.135] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.034 [-0.045,+0.112] | per +0.009 [-0.009,+0.029] | dur_s -0.074 [-0.115,-0.031]*
+refit2_tv2                     mixed23   items 89  empty +0.034 [+0.000,+0.079] | incomplete +0.067 [-0.011,+0.146] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.011 [-0.067,+0.045] | per -0.008 [-0.032,+0.018] | dur_s +0.048 [-0.030,+0.117]
+refit2_tv2                     upb23_s1  items 89  empty +0.011 [+0.000,+0.034] | incomplete +0.067 [-0.011,+0.146] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.067 [-0.135,+0.000] | per -0.040 [-0.061,-0.018]* | dur_s +0.103 [+0.032,+0.166]*
+refit2_tv3                     mixed23   items 89  empty +0.000 [+0.000,+0.000] | incomplete +0.011 [-0.067,+0.090] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.022 [-0.079,+0.045] | per -0.023 [-0.040,-0.006]* | dur_s -0.110 [-0.157,-0.065]*
+refit2_tv3                     upb23_s1  items 89  empty +0.034 [+0.000,+0.079] | incomplete +0.067 [-0.011,+0.135] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.056 [-0.124,+0.000] | per -0.024 [-0.046,-0.001]* | dur_s -0.127 [-0.207,-0.056]*
+refit2_tv3_first4_then_joint2  mixed23   items 89  empty +0.011 [+0.000,+0.034] | incomplete +0.022 [-0.034,+0.079] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.011 [-0.045,+0.067] | per -0.015 [-0.033,+0.003] | dur_s +0.006 [-0.049,+0.058]
+refit2_tv3_first4_then_joint2  upb23_s1  items 89  empty +0.000 [+0.000,+0.000] | incomplete +0.011 [-0.079,+0.101] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.056 [-0.124,+0.000] | per -0.027 [-0.046,-0.010]* | dur_s +0.051 [-0.000,+0.104]
+refit_joint_2x4then3           mixed23   items 89  empty +0.000 [+0.000,+0.000] | incomplete +0.000 [+0.000,+0.000] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per +0.000 [-0.001,+0.002] | dur_s +0.020 [+0.012,+0.029]*
+refit_joint_2x4then3           upb23_s1  items 89  empty +0.000 [+0.000,+0.000] | incomplete -0.011 [-0.034,+0.000] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.001 [-0.004,+0.002] | dur_s +0.024 [+0.015,+0.035]*
+
+## A8 paired vs orig_short_safe [calibrated_langs] (candidate - baseline; mean over seeds per item; bootstrap over items, 95 %; * = CI excludes 0)
+refit2_joint_2x4then3          mixed23   items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.056 [-0.111,+0.222] | trail>0.6 -0.333 [-0.556,-0.111]* | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.000 [-0.034,+0.032] | dur_s -0.440 [-0.662,-0.227]*
+refit2_joint_2x4then3          upb23_s1  items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.000 [-0.167,+0.167] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.056 [+0.000,+0.167] | per +0.013 [-0.015,+0.043] | dur_s +0.053 [-0.022,+0.120]
+refit2_tv2                     mixed23   items 18  empty +0.056 [+0.000,+0.167] | incomplete +0.056 [-0.111,+0.278] | trail>0.6 -0.333 [-0.556,-0.111]* | cap +0.000 [+0.000,+0.000] | per>.5 +0.056 [+0.000,+0.167] | per +0.022 [-0.036,+0.106] | dur_s -0.378 [-0.738,-0.067]*
+refit2_tv2                     upb23_s1  items 18  empty +0.056 [+0.000,+0.167] | incomplete +0.056 [-0.111,+0.222] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.056 [+0.000,+0.167] | per -0.001 [-0.054,+0.076] | dur_s +0.111 [-0.080,+0.258]
+refit2_tv3                     mixed23   items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.111 [-0.111,+0.333] | trail>0.6 -0.333 [-0.556,-0.111]* | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.014 [-0.057,+0.023] | dur_s -0.524 [-0.747,-0.320]*
+refit2_tv3                     upb23_s1  items 18  empty +0.056 [+0.000,+0.167] | incomplete +0.111 [-0.111,+0.333] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.056 [+0.000,+0.167] | per +0.003 [-0.055,+0.084] | dur_s -0.147 [-0.316,-0.004]*
+refit2_tv3_first4_then_joint2  mixed23   items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.000 [-0.167,+0.167] | trail>0.6 -0.333 [-0.556,-0.167]* | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.018 [-0.058,+0.017] | dur_s -0.422 [-0.698,-0.169]*
+refit2_tv3_first4_then_joint2  upb23_s1  items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.111 [-0.167,+0.389] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.017 [-0.055,+0.014] | dur_s +0.124 [+0.013,+0.236]*
+refit_joint_2x4then3           mixed23   items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.056 [-0.111,+0.222] | trail>0.6 -0.333 [-0.556,-0.111]* | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.002 [-0.033,+0.028] | dur_s -0.418 [-0.662,-0.204]*
+refit_joint_2x4then3           upb23_s1  items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.000 [-0.167,+0.167] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.056 [+0.000,+0.167] | per +0.012 [-0.017,+0.040] | dur_s +0.076 [+0.018,+0.133]*
+
+## A8 paired vs refit2_joint_2x4then3 [calibrated_langs] (candidate - baseline; mean over seeds per item; bootstrap over items, 95 %; * = CI excludes 0)
+orig_short_safe                mixed23   items 18  empty +0.000 [+0.000,+0.000] | incomplete -0.056 [-0.278,+0.111] | trail>0.6 +0.333 [+0.111,+0.556]* | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per +0.000 [-0.031,+0.034] | dur_s +0.440 [+0.218,+0.662]*
+orig_short_safe                upb23_s1  items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.000 [-0.167,+0.167] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.056 [-0.167,+0.000] | per -0.013 [-0.044,+0.016] | dur_s -0.053 [-0.124,+0.018]
+refit2_tv2                     mixed23   items 18  empty +0.056 [+0.000,+0.167] | incomplete +0.000 [-0.167,+0.167] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.056 [+0.000,+0.167] | per +0.022 [-0.032,+0.093] | dur_s +0.062 [-0.160,+0.262]
+refit2_tv2                     upb23_s1  items 18  empty +0.056 [+0.000,+0.167] | incomplete +0.056 [+0.000,+0.167] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.014 [-0.059,+0.047] | dur_s +0.058 [-0.142,+0.196]
+refit2_tv3                     mixed23   items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.056 [-0.111,+0.278] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.014 [-0.054,+0.014] | dur_s -0.084 [-0.209,+0.031]
+refit2_tv3                     upb23_s1  items 18  empty +0.056 [+0.000,+0.167] | incomplete +0.111 [+0.000,+0.278] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.011 [-0.066,+0.055] | dur_s -0.200 [-0.373,-0.058]*
+refit2_tv3_first4_then_joint2  mixed23   items 18  empty +0.000 [+0.000,+0.000] | incomplete -0.056 [-0.167,+0.000] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.018 [-0.061,+0.020] | dur_s +0.018 [-0.084,+0.120]
+refit2_tv3_first4_then_joint2  upb23_s1  items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.111 [-0.111,+0.333] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 -0.056 [-0.167,+0.000] | per -0.030 [-0.087,+0.009] | dur_s +0.071 [-0.018,+0.156]
+refit_joint_2x4then3           mixed23   items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.000 [+0.000,+0.000] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.002 [-0.004,+0.000] | dur_s +0.022 [+0.009,+0.040]*
+refit_joint_2x4then3           upb23_s1  items 18  empty +0.000 [+0.000,+0.000] | incomplete +0.000 [+0.000,+0.000] | trail>0.6 +0.000 [+0.000,+0.000] | cap +0.000 [+0.000,+0.000] | per>.5 +0.000 [+0.000,+0.000] | per -0.002 [-0.004,+0.000] | dur_s +0.022 [+0.004,+0.044]*
+
+Phone error outside cs de en es fr it is exploratory. NOT VERIFIED by listening.

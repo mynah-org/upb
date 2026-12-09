@@ -1,0 +1,749 @@
+{
+ "allowed": [],
+ "checks": [
+  {
+   "check": "relation",
+   "findings": 6193,
+   "note": "",
+   "outcome": "FAIL",
+   "what": "prompt-target relation of every row"
+  },
+  {
+   "check": "boundary",
+   "findings": 0,
+   "note": "no continuation row",
+   "outcome": "UNSUPPORTED",
+   "what": "continuation boundaries (gap, prompt / target duration, cut: estimate)"
+  },
+  {
+   "check": "transcript",
+   "findings": 573,
+   "note": "",
+   "outcome": "WARN",
+   "what": "target transcript consistency (heuristics)"
+  },
+  {
+   "check": "speaker",
+   "findings": 0,
+   "note": "",
+   "outcome": "PASS",
+   "what": "prompt speaker == target speaker"
+  },
+  {
+   "check": "composition",
+   "findings": 0,
+   "note": "",
+   "outcome": "PASS",
+   "what": "relation classes per role and language"
+  },
+  {
+   "check": "integrity",
+   "findings": 0,
+   "note": "",
+   "outcome": "PASS",
+   "what": "paths and audio"
+  }
+ ],
+ "composition": [
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 67,
+   "lang": "am",
+   "n": 67,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 43,
+   "lang": "cs",
+   "n": 43,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 49,
+   "lang": "de",
+   "n": 49,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 68,
+   "lang": "en",
+   "n": 68,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 55,
+   "lang": "es",
+   "n": 55,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 63,
+   "lang": "et",
+   "n": 63,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 48,
+   "lang": "fr",
+   "n": 48,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 70,
+   "lang": "ha",
+   "n": 70,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 68,
+   "lang": "hi",
+   "n": 68,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 53,
+   "lang": "it",
+   "n": 53,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 69,
+   "lang": "ko",
+   "n": 69,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 46,
+   "lang": "lg",
+   "n": 46,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 60,
+   "lang": "nl",
+   "n": 60,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 66,
+   "lang": "pl",
+   "n": 66,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 66,
+   "lang": "pt",
+   "n": 66,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 49,
+   "lang": "ru",
+   "n": 49,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 32,
+   "lang": "rw",
+   "n": 32,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 66,
+   "lang": "sn",
+   "n": 66,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 50,
+   "lang": "sw",
+   "n": 50,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 38,
+   "lang": "tr",
+   "n": 38,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 64,
+   "lang": "xh",
+   "n": 64,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 70,
+   "lang": "yo",
+   "n": 70,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 60,
+   "lang": "zu",
+   "n": 60,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_replay",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 1843,
+   "independent_same_speaker": 0,
+   "lang": "kab",
+   "n": 1843,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_target",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 4350,
+   "independent_same_speaker": 0,
+   "lang": "kab",
+   "n": 4350,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "train_twin",
+   "unknown": 0
+  }
+ ],
+ "config": {
+  "cut_window_s": 0.04,
+  "duration_slack_s": 0.05,
+  "max_gap_s": 1.0,
+  "min_target_s": 0.5,
+  "prompt_s": [
+   2.0,
+   10.0
+  ],
+  "rate_factor": 1.6,
+  "rate_min_rows": 8,
+  "tol_s": 0.02
+ },
+ "evaluator": {
+  "name": "training_contract",
+  "version": "1"
+ },
+ "findings": [
+  {
+   "action": "use a prompt of the target's speaker",
+   "check": "relation.different_speaker",
+   "evidence": "MEASURED",
+   "examples": [
+    "line 1",
+    "line 2",
+    "line 3",
+    "line 4",
+    "line 5"
+   ],
+   "group": "kab",
+   "kind": "integrity",
+   "level": "FAIL",
+   "message": "6193 rows: another recording, speaker kab-7a3f7f16fdad vs prompt speaker kab-85b425b3e3e0 (prompt_speaker field) (first example)",
+   "value": 6193
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6",
+    "line 10",
+    "line 12",
+    "line 73",
+    "line 75"
+   ],
+   "group": "kab",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "532 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 3.205 transcript units per target second vs the language median 6.143 (x0.52); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 532
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6859"
+   ],
+   "group": "zu",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "HEURISTIC (transcript consistency; flags rows to read, never fails them): 4.07 transcript units per target second vs the language median 6.833 (x0.60); a transcript of the whole recording on a shorter target gives a high rate",
+   "value": 1
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 7471"
+   ],
+   "group": "xh",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "HEURISTIC (transcript consistency; flags rows to read, never fails them): 4.938 transcript units per target second vs the language median 9.048 (x0.55); a transcript of the whole recording on a shorter target gives a high rate",
+   "value": 1
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6367",
+    "line 6925"
+   ],
+   "group": "hi",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 18.155 transcript units per target second vs the language median 10.776 (x1.68); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 2
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6451",
+    "line 6713",
+    "line 6779",
+    "line 6938",
+    "line 7106"
+   ],
+   "group": "yo",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "6 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 13.736 transcript units per target second vs the language median 8.199 (x1.68); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 6
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6981",
+    "line 7301"
+   ],
+   "group": "nl",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 7.107 transcript units per target second vs the language median 12.369 (x0.57); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 2
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6204",
+    "line 6228"
+   ],
+   "group": "ha",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 3.113 transcript units per target second vs the language median 8.842 (x0.35); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 2
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6295"
+   ],
+   "group": "lg",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "HEURISTIC (transcript consistency; flags rows to read, never fails them): 14.225 transcript units per target second vs the language median 8.561 (x1.66); a transcript of the whole recording on a shorter target gives a high rate",
+   "value": 1
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6304"
+   ],
+   "group": "rw",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "HEURISTIC (transcript consistency; flags rows to read, never fails them): 5.17 transcript units per target second vs the language median 8.508 (x0.61); a transcript of the whole recording on a shorter target gives a high rate",
+   "value": 1
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6214",
+    "line 7365"
+   ],
+   "group": "pt",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 6.673 transcript units per target second vs the language median 11.734 (x0.57); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 2
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6224",
+    "line 6314",
+    "line 6526",
+    "line 6549",
+    "line 7115"
+   ],
+   "group": "et",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "6 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 22.528 transcript units per target second vs the language median 13.436 (x1.68); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 6
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 7137"
+   ],
+   "group": "de",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "HEURISTIC (transcript consistency; flags rows to read, never fails them): 4.08 transcript units per target second vs the language median 11.024 (x0.37); a transcript of the whole recording on a shorter target gives a high rate",
+   "value": 1
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6978",
+    "line 6988",
+    "line 7246"
+   ],
+   "group": "tr",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "3 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 7.238 transcript units per target second vs the language median 12.342 (x0.59); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 3
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 7278"
+   ],
+   "group": "it",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "HEURISTIC (transcript consistency; flags rows to read, never fails them): 6.778 transcript units per target second vs the language median 11.626 (x0.58); a transcript of the whole recording on a shorter target gives a high rate",
+   "value": 1
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6383",
+    "line 6721"
+   ],
+   "group": "es",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 6.108 transcript units per target second vs the language median 11.165 (x0.55); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 2
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6720",
+    "line 7059",
+    "line 7261",
+    "line 7329",
+    "line 7444"
+   ],
+   "group": "pl",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "5 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 6.767 transcript units per target second vs the language median 11.312 (x0.60); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 5
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6593"
+   ],
+   "group": "am",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "HEURISTIC (transcript consistency; flags rows to read, never fails them): 6.184 transcript units per target second vs the language median 10.938 (x0.57); a transcript of the whole recording on a shorter target gives a high rate",
+   "value": 1
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6447",
+    "line 7237"
+   ],
+   "group": "sn",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 4.698 transcript units per target second vs the language median 8.388 (x0.56); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 2
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 6604",
+    "line 7122"
+   ],
+   "group": "fr",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "2 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 5.572 transcript units per target second vs the language median 9.719 (x0.57); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 2
+  }
+ ],
+ "header": {
+  "command": "training-contract",
+  "inputs": [
+   {
+    "bytes": 2826570,
+    "path": "contract/rows_XS.jsonl",
+    "sha256": "62e0908fd248c009c254a6433bc9a9159c89b7701eaf98d0bd551e991c7f0577"
+   }
+  ],
+  "params": {
+   "allow": null,
+   "config": null,
+   "fields": "target=filename,prompt=prompt_audio,speaker=speaker,language=language,transcript=ipa,role=role",
+   "manifest": "contract/rows_XS.jsonl",
+   "manifest_only": false,
+   "policy": "backbone",
+   "rows_out": "contract/contract_rows_XS.jsonl"
+  },
+  "schema": "stit.report/1",
+  "tool": "stit",
+  "tool_version": "0.1.0"
+ },
+ "kind": "training_contract",
+ "manifest": "contract/rows_XS.jsonl",
+ "mode": "audio",
+ "not_measured": [],
+ "policy": "backbone",
+ "policy_levels": {
+  "continuation": "PASS",
+  "different_speaker": "FAIL",
+  "independent_same_speaker": "PASS",
+  "no_prompt": "INFO",
+  "overlapping": "FAIL",
+  "reversed_segments": "WARNING",
+  "unknown": "NOT_MEASURED"
+ },
+ "relation_shares": {
+  "continuation": 0.0,
+  "different_speaker": 0.8243,
+  "independent_same_speaker": 0.1757,
+  "no_prompt": 0.0,
+  "overlapping": 0.0,
+  "reversed_segments": 0.0,
+  "unknown": 0.0
+ },
+ "relations": {
+  "continuation": 0,
+  "different_speaker": 6193,
+  "independent_same_speaker": 1320,
+  "no_prompt": 0,
+  "overlapping": 0,
+  "reversed_segments": 0,
+  "unknown": 0
+ },
+ "rows": 7513,
+ "rows_out": "contract/contract_rows_XS.jsonl",
+ "speaker_check": {
+  "different": 6193,
+  "same": 1320
+ },
+ "tool": "stit",
+ "transcript_heuristics": {
+  "rate_rows": 7513,
+  "rate_unit": "stit.ipa-seg/1 segments per target second"
+ },
+ "verdict": "FAIL",
+ "version": "0.1.0"
+}

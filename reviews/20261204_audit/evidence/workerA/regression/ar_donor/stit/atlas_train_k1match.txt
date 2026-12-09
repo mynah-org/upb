@@ -1,0 +1,56 @@
+stit atlas 0.1.0: /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_train_k1match.jsonl
+ONLY LEVEL (a) IS KNOWN: these are symbolic label counts; acoustic exposure in the training audio is not_verified and generative capability is not_measured
+60 phones, 1 languages; single-language: a aː b bː d dː dˤ dˤː d͡ʒ d͡ʒː f fː h hː i iː j jː k kː l lː m mː n nː q qː r rː s sː sˤ sˤː t tː tˤ tˤː u uː
+thin support: a aː b bː d dː dˤ dˤː d͡ʒ d͡ʒː f fː h hː i iː j jː k kː l lː m mː n nː q qː r rː s sː sˤ sˤː t tː tˤ tˤː u uː w wː z zː ð ðː ðˤ ðˤː ħ ħː ʁ ʃ ʃː ʔ ʕ ʕː θ θː χ χː
+  phone  tokens  n_langs_min  top  top_share  acoustic      generative    classes         
+  a      71327   1            ar   1.0        not_verified  not_measured  vowel           
+  aː     16945   1            ar   1.0        not_verified  not_measured  length,vowel    
+  l      16687   1            ar   1.0        not_verified  not_measured  lateral         
+  m      11529   1            ar   1.0        not_verified  not_measured  nasal           
+  n      10789   1            ar   1.0        not_verified  not_measured  nasal           
+  ʔ      10323   1            ar   1.0        not_verified  not_measured  plosive         
+  iː     9444    1            ar   1.0        not_verified  not_measured  length,vowel    
+  t      7497    1            ar   1.0        not_verified  not_measured  plosive         
+  r      7172    1            ar   1.0        not_verified  not_measured  trill_tap       
+  b      6840    1            ar   1.0        not_verified  not_measured  plosive         
+  h      6333    1            ar   1.0        not_verified  not_measured  fricative       
+  ʕ      5809    1            ar   1.0        not_verified  not_measured  fricative       
+  i      5615    1            ar   1.0        not_verified  not_measured  vowel           
+  k      5577    1            ar   1.0        not_verified  not_measured  plosive         
+  d      4827    1            ar   1.0        not_verified  not_measured  plosive         
+  f      4568    1            ar   1.0        not_verified  not_measured  fricative       
+  uː     4004    1            ar   1.0        not_verified  not_measured  length,vowel    
+  q      3994    1            ar   1.0        not_verified  not_measured  plosive         
+  s      3955    1            ar   1.0        not_verified  not_measured  fricative       
+  w      3833    1            ar   1.0        not_verified  not_measured  approximant     
+  j      3671    1            ar   1.0        not_verified  not_measured  approximant     
+  ħ      3349    1            ar   1.0        not_verified  not_measured  fricative       
+  u      2805    1            ar   1.0        not_verified  not_measured  vowel           
+  d͡ʒ    2317    1            ar   1.0        not_verified  not_measured  affricate       
+  ð      1821    1            ar   1.0        not_verified  not_measured  fricative       
+  χ      1398    1            ar   1.0        not_verified  not_measured  fricative       
+  tˤ     1337    1            ar   1.0        not_verified  not_measured  plosive         
+  sˤ     1329    1            ar   1.0        not_verified  not_measured  fricative       
+  ʃ      1278    1            ar   1.0        not_verified  not_measured  fricative       
+  dˤ     1107    1            ar   1.0        not_verified  not_measured  plosive         
+  z      950     1            ar   1.0        not_verified  not_measured  fricative       
+  ʁ      888     1            ar   1.0        not_verified  not_measured  fricative       
+  θ      761     1            ar   1.0        not_verified  not_measured  fricative       
+  lː     691     1            ar   1.0        not_verified  not_measured  lateral,length  
+  nː     644     1            ar   1.0        not_verified  not_measured  length,nasal    
+  ðˤ     429     1            ar   1.0        not_verified  not_measured  fricative       
+  sː     395     1            ar   1.0        not_verified  not_measured  fricative,length
+  rː     357     1            ar   1.0        not_verified  not_measured  length,trill_tap
+  tː     351     1            ar   1.0        not_verified  not_measured  length,plosive  
+  ðː     300     1            ar   1.0        not_verified  not_measured  fricative,length
+  class        tokens  n_langs_min  phones
+  affricate    2334    1            2     
+  approximant  7748    1            4     
+  fricative    34215   1            25    
+  lateral      17378   1            2     
+  length       34905   1            29    
+  nasal        23095   1            4     
+  plosive      42581   1            15    
+  trill_tap    7529    1            2     
+  vowel        110140  1            6     
+VERDICT: INFO

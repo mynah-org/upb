@@ -1,0 +1,376 @@
+{
+ "schema": "a31-readout/1",
+ "prereg": "regression/weekend_dgx1/a31/PREREG_A31.md",
+ "a10_eval_run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A10-eval-20261204T230103Z",
+ "donor_s2": {
+  "systems": {
+   "base": {
+    "hit": 0.201,
+    "fa": 0.069,
+    "d": 0.133
+   },
+   "a": {
+    "hit": 0.611,
+    "fa": 0.049,
+    "d": 0.562
+   },
+   "b": {
+    "hit": 0.625,
+    "fa": 0.098,
+    "d": 0.527
+   }
+  },
+  "vs_base": {
+   "a": {
+    "delta_d": 0.429,
+    "ci95": [
+     0.293,
+     0.557
+    ],
+    "delta_fa": -0.02,
+    "delta_fa_ci95": [
+     -0.091,
+     0.047
+    ],
+    "delta_fa_upper95_one_sided": 0.031
+   },
+   "b": {
+    "delta_d": 0.394,
+    "ci95": [
+     0.253,
+     0.533
+    ],
+    "delta_fa": 0.029,
+    "delta_fa_ci95": [
+     -0.051,
+     0.098
+    ],
+    "delta_fa_upper95_one_sided": 0.09
+   }
+  },
+  "pairwise": {
+   "b-a": {
+    "delta_d": -0.035,
+    "ci95": [
+     -0.13,
+     0.06
+    ],
+    "delta_fa": 0.049,
+    "delta_fa_ci95": [
+     0.0,
+     0.1
+    ]
+   }
+  }
+ },
+ "host_s11": {
+  "n_pairs": 104,
+  "n_units": 104,
+  "n_pairs_available": 104,
+  "systems": {
+   "base": {
+    "host": {
+     "d": 0.058,
+     "ci95": [
+      0.01,
+      0.106
+     ],
+     "hit": 0.077,
+     "fa": 0.019
+    }
+   },
+   "a": {
+    "host": {
+     "d": 0.125,
+     "ci95": [
+      0.067,
+      0.192
+     ],
+     "hit": 0.135,
+     "fa": 0.01
+    }
+   },
+   "b": {
+    "host": {
+     "d": 0.077,
+     "ci95": [
+      0.029,
+      0.135
+     ],
+     "hit": 0.077,
+     "fa": 0.0
+    }
+   }
+  },
+  "contrasts": {
+   "host|b-a": {
+    "delta_d": -0.048,
+    "ci95": [
+     -0.106,
+     0.0
+    ],
+    "rel": "?",
+    "delta_fa": -0.01,
+    "delta_fa_ci95": [
+     -0.029,
+     0.0
+    ],
+    "ci95_voice_cluster": [
+     -0.102,
+     0.009
+    ]
+   },
+   "host|a-base": {
+    "delta_d": 0.067,
+    "ci95": [
+     -0.01,
+     0.154
+    ],
+    "rel": "?",
+    "delta_fa": -0.01,
+    "delta_fa_ci95": [
+     -0.038,
+     0.019
+    ],
+    "ci95_voice_cluster": [
+     -0.02,
+     0.155
+    ]
+   },
+   "host|b-base": {
+    "delta_d": 0.019,
+    "ci95": [
+     -0.038,
+     0.087
+    ],
+    "rel": "~",
+    "delta_fa": -0.019,
+    "delta_fa_ci95": [
+     -0.048,
+     0.0
+    ],
+    "ci95_voice_cluster": [
+     -0.049,
+     0.089
+    ]
+   }
+  }
+ },
+ "host_s12": {
+  "n_pairs": 104,
+  "n_units": 104,
+  "n_pairs_available": 104,
+  "systems": {
+   "base": {
+    "host": {
+     "d": 0.01,
+     "ci95": [
+      -0.019,
+      0.048
+     ],
+     "hit": 0.029,
+     "fa": 0.019
+    }
+   },
+   "a": {
+    "host": {
+     "d": 0.077,
+     "ci95": [
+      0.019,
+      0.144
+     ],
+     "hit": 0.087,
+     "fa": 0.01
+    }
+   },
+   "b": {
+    "host": {
+     "d": 0.058,
+     "ci95": [
+      0.019,
+      0.106
+     ],
+     "hit": 0.096,
+     "fa": 0.038
+    }
+   }
+  },
+  "contrasts": {
+   "host|b-a": {
+    "delta_d": -0.019,
+    "ci95": [
+     -0.087,
+     0.048
+    ],
+    "rel": "~",
+    "delta_fa": 0.029,
+    "delta_fa_ci95": [
+     0.0,
+     0.067
+    ],
+    "ci95_voice_cluster": [
+     -0.09,
+     0.054
+    ]
+   },
+   "host|a-base": {
+    "delta_d": 0.067,
+    "ci95": [
+     0.0,
+     0.144
+    ],
+    "rel": "?",
+    "delta_fa": -0.01,
+    "delta_fa_ci95": [
+     -0.048,
+     0.019
+    ],
+    "ci95_voice_cluster": [
+     -0.01,
+     0.144
+    ]
+   },
+   "host|b-base": {
+    "delta_d": 0.048,
+    "ci95": [
+     -0.01,
+     0.106
+    ],
+    "rel": "?",
+    "delta_fa": 0.019,
+    "delta_fa_ci95": [
+     -0.019,
+     0.058
+    ],
+    "ci95_voice_cluster": [
+     0.0,
+     0.105
+    ]
+   }
+  }
+ },
+ "host_pooled": {
+  "n_pairs": 208,
+  "n_units": 104,
+  "n_pairs_available": 208,
+  "systems": {
+   "base": {
+    "host": {
+     "d": 0.034,
+     "ci95": [
+      0.0,
+      0.072
+     ],
+     "hit": 0.053,
+     "fa": 0.019
+    }
+   },
+   "a": {
+    "host": {
+     "d": 0.101,
+     "ci95": [
+      0.053,
+      0.154
+     ],
+     "hit": 0.111,
+     "fa": 0.01
+    }
+   },
+   "b": {
+    "host": {
+     "d": 0.067,
+     "ci95": [
+      0.034,
+      0.111
+     ],
+     "hit": 0.087,
+     "fa": 0.019
+    }
+   }
+  },
+  "contrasts": {
+   "host|b-a": {
+    "delta_d": -0.034,
+    "ci95": [
+     -0.082,
+     0.014
+    ],
+    "rel": "~",
+    "delta_fa": 0.01,
+    "delta_fa_ci95": [
+     -0.01,
+     0.029
+    ],
+    "ci95_voice_cluster": [
+     -0.088,
+     0.02
+    ]
+   },
+   "host|a-base": {
+    "delta_d": 0.067,
+    "ci95": [
+     0.005,
+     0.135
+    ],
+    "rel": "?",
+    "delta_fa": -0.01,
+    "delta_fa_ci95": [
+     -0.038,
+     0.019
+    ],
+    "ci95_voice_cluster": [
+     -0.005,
+     0.14
+    ]
+   },
+   "host|b-base": {
+    "delta_d": 0.034,
+    "ci95": [
+     -0.019,
+     0.091
+    ],
+    "rel": "~",
+    "delta_fa": 0.0,
+    "delta_fa_ci95": [
+     -0.029,
+     0.024
+    ],
+    "ci95_voice_cluster": [
+     -0.02,
+     0.09
+    ]
+   }
+  }
+ },
+ "verdict": "FAIL",
+ "why": [
+  "powered competent host result excludes +.10: pool-identity {'delta_d': -0.034, 'ci95': [-0.082, 0.014], 'rel': '~', 'delta_fa': 0.01, 'delta_fa_ci95': [-0.01, 0.029], 'ci95_voice_cluster': [-0.088, 0.02]}"
+ ],
+ "host_pool_minus_identity": {
+  "delta_d": -0.034,
+  "ci95": [
+   -0.082,
+   0.014
+  ],
+  "rel": "~",
+  "delta_fa": 0.01,
+  "delta_fa_ci95": [
+   -0.01,
+   0.029
+  ],
+  "ci95_voice_cluster": [
+   -0.088,
+   0.02
+  ]
+ },
+ "donor_d": {
+  "identity": 0.562,
+  "pool": 0.527,
+  "base": 0.133
+ },
+ "preserve_gates": {
+  "a": "PASS",
+  "b": "PASS"
+ },
+ "limits": "third A31 arm (pool + shared-noise twin margin) not implemented (BLOCKED); host cells calibrated for false alarm only; one seed; serving uses ONE prompt (pool of a single prompt at inference), training pools two; VD control compared descriptively only (A10 b / A31F d on the same panels)."
+}

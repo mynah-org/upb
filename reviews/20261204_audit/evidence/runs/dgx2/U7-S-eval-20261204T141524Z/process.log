@@ -1,0 +1,27 @@
+{
+  "id": "U7-S-eval",
+  "worker": "dgx2",
+  "run_id": "U7-S-eval-20261204T141524Z",
+  "started_at": "2026-12-04T13:15:24.874811+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/u7_redundancy/u7_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-eval-20261204T141524Z sentinel U7-S-train 1500",
+  "env_keys": [],
+  "timeout_s": 14400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/u7_redundancy/u7_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-eval-20261204T141524Z sentinel U7-S-train 1500
+
+system a = /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-train-a-20261204T130151Z/train/delta_001500.safetensors
+system b = /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-train-b-20261204T132015Z/train/delta_001500.safetensors
+system c = /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-train-c-20261204T133928Z/train/delta_001500.safetensors
+system d = /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-train-d-20261204T135749Z/train/delta_001500.safetensors
+e43b760cd5f63bae
+95ff5a3c75979c5d
+29c048e02010d9b7
+998a6a82a94b468e
+PREFLIGHT_OK
+JOB_DONE

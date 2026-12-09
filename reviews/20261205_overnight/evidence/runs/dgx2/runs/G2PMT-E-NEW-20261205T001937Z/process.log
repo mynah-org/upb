@@ -1,0 +1,18 @@
+{
+  "id": "G2PMT-E-NEW",
+  "worker": "dgx2",
+  "run_id": "G2PMT-E-NEW-20261205T001937Z",
+  "started_at": "2026-12-04T23:19:37.383255+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/g2p_microtrain/run_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G2PMT-E-NEW-20261205T001937Z g2pmt-E-NEW",
+  "env_keys": [],
+  "timeout_s": 12600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/g2p_microtrain/run_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G2PMT-E-NEW-20261205T001937Z g2pmt-E-NEW
+
+GPU free after 0 s; starting g2pmt-E-NEW 2026-12-05T00:19:37+01:00

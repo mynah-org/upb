@@ -1,0 +1,614 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+{
+  "status": "PARTIAL",
+  "real_speech_floor": {
+    "ta": {
+      "per": 0.467491075981642,
+      "mean_utterance_per": 0.4472665312850877,
+      "ci95_utterance_per": [
+        0.43604157393760173,
+        0.4585849439093002
+      ],
+      "utterances": 340
+    },
+    "kab": {
+      "per": 0.5106883637689325,
+      "mean_utterance_per": 0.5214858539753432,
+      "ci95_utterance_per": [
+        0.512259883348606,
+        0.531248088642053
+      ],
+      "utterances": 1144
+    },
+    "am": {
+      "per": 0.5224913494809689,
+      "mean_utterance_per": 0.5030404576301316,
+      "ci95_utterance_per": [
+        0.43601836167053565,
+        0.5732121212121213
+      ],
+      "utterances": 10
+    },
+    "ha": {
+      "per": 0.42995169082125606,
+      "mean_utterance_per": 0.44096974987569704,
+      "ci95_utterance_per": [
+        0.39472708478000124,
+        0.48836538103870997
+      ],
+      "utterances": 10
+    },
+    "nl": {
+      "per": 0.33700787401574805,
+      "mean_utterance_per": 0.3489023842402831,
+      "ci95_utterance_per": [
+        0.29799921223982373,
+        0.4025116336224307
+      ],
+      "utterances": 9
+    },
+    "ru": {
+      "per": 0.49242424242424243,
+      "mean_utterance_per": 0.4762814810662315,
+      "ci95_utterance_per": [
+        0.4018176440536689,
+        0.5627459896425414
+      ],
+      "utterances": 7
+    },
+    "et": {
+      "per": 0.33029612756264237,
+      "mean_utterance_per": 0.34183541938539697,
+      "ci95_utterance_per": [
+        0.27449487342221723,
+        0.40503168043273247
+      ],
+      "utterances": 9
+    },
+    "sw": {
+      "per": 0.35344827586206895,
+      "mean_utterance_per": 0.34494551014287855,
+      "ci95_utterance_per": [
+        0.2599074074074074,
+        0.4502899342373027
+      ],
+      "utterances": 8
+    },
+    "xh": {
+      "per": 0.34366925064599485,
+      "mean_utterance_per": 0.3698676996349173,
+      "ci95_utterance_per": [
+        0.27784040595710424,
+        0.513152236910238
+      ],
+      "utterances": 10
+    },
+    "zu": {
+      "per": 0.33810888252148996,
+      "mean_utterance_per": 0.3400127543471669,
+      "ci95_utterance_per": [
+        0.2780034432695382,
+        0.404401822457378
+      ],
+      "utterances": 9
+    },
+    "tr": {
+      "per": 0.47974413646055436,
+      "mean_utterance_per": 0.4703640456366491,
+      "ci95_utterance_per": [
+        0.4148134768149361,
+        0.5169767063333014
+      ],
+      "utterances": 7
+    },
+    "yo": {
+      "per": 0.47341772151898737,
+      "mean_utterance_per": 0.479842825327499,
+      "ci95_utterance_per": [
+        0.4364194019040755,
+        0.5286207461054198
+      ],
+      "utterances": 10
+    },
+    "fr": {
+      "per": 0.12897196261682242,
+      "mean_utterance_per": 0.13069222625576252,
+      "ci95_utterance_per": [
+        0.09391651338868917,
+        0.1739084073820916
+      ],
+      "utterances": 10
+    },
+    "pl": {
+      "per": 0.5045871559633027,
+      "mean_utterance_per": 0.6804364367433564,
+      "ci95_utterance_per": [
+        0.42380625260250876,
+        1.1116698692218525
+      ],
+      "utterances": 10
+    },
+    "es": {
+      "per": 0.12903225806451613,
+      "mean_utterance_per": 0.13456060358540262,
+      "ci95_utterance_per": [
+        0.09836650027423392,
+        0.1705585066681912
+      ],
+      "utterances": 10
+    },
+    "en": {
+      "per": 0.25609756097560976,
+      "mean_utterance_per": 0.2587235108763209,
+      "ci95_utterance_per": [
+        0.1618878957418511,
+        0.38873391299872917
+      ],
+      "utterances": 10
+    },
+    "ko": {
+      "per": 0.692167577413479,
+      "mean_utterance_per": 0.6880878243017658,
+      "ci95_utterance_per": [
+        0.6432809843934569,
+        0.7299174459654855
+      ],
+      "utterances": 8
+    },
+    "lg": {
+      "per": 0.2781065088757396,
+      "mean_utterance_per": 0.27840416679576324,
+      "ci95_utterance_per": [
+        0.21924564796905224,
+        0.3364035087719298
+      ],
+      "utterances": 5
+    },
+    "cs": {
+      "per": 0.23384615384615384,
+      "mean_utterance_per": 0.2534439456126203,
+      "ci95_utterance_per": [
+        0.18209862426729898,
+        0.32216592930878646
+      ],
+      "utterances": 7
+    },
+    "de": {
+      "per": 0.14583333333333334,
+      "mean_utterance_per": 0.15101143580134238,
+      "ci95_utterance_per": [
+        0.08833533121145899,
+        0.22529269362986842
+      ],
+      "utterances": 10
+    },
+    "sn": {
+      "per": 0.3364140480591497,
+      "mean_utterance_per": 0.3290521314279157,
+      "ci95_utterance_per": [
+        0.28162154406667633,
+        0.3787536420530028
+      ],
+      "utterances": 10
+    },
+    "pt": {
+      "per": 0.2857142857142857,
+      "mean_utterance_per": 0.264775281076523,
+      "ci95_utterance_per": [
+        0.2033735005296023,
+        0.33006979710640655
+      ],
+      "utterances": 10
+    },
+    "hi": {
+      "per": 0.5265700483091788,
+      "mean_utterance_per": 0.521234098185167,
+      "ci95_utterance_per": [
+        0.48942095209212955,
+        0.5559754216371864
+      ],
+      "utterances": 10
+    },
+    "it": {
+      "per": 0.18271954674220964,
+      "mean_utterance_per": 0.1795144127428015,
+      "ci95_utterance_per": [
+        0.15294720235186154,
+        0.2071931966249117
+      ],
+      "utterances": 10
+    },
+    "rw": {
+      "per": 0.35555555555555557,
+      "mean_utterance_per": 0.3512896825396825,
+      "ci95_utterance_per": [
+        0.21428571428571427,
+        0.43333333333333335
+      ],
+      "utterances": 3
+    }
+  },
+  "real_speech_contrast": {
+    "ta|want=ɭ": {
+      "items": 99,
+      "realised_rate": 0.0,
+      "avoid_rate": 0.8888888888888888,
+      "usable": false
+    },
+    "ta|want=l": {
+      "items": 91,
+      "realised_rate": 0.989010989010989,
+      "avoid_rate": 0.0,
+      "usable": true
+    }
+  },
+  "valid_languages": {
+    "ta": false,
+    "kab": false,
+    "am": false,
+    "ha": false,
+    "nl": true,
+    "ru": false,
+    "et": true,
+    "sw": true,
+    "xh": true,
+    "zu": true,
+    "tr": false,
+    "yo": false,
+    "fr": true,
+    "pl": false,
+    "es": true,
+    "en": true,
+    "ko": false,
+    "lg": true,
+    "cs": true,
+    "de": true,
+    "sn": true,
+    "pt": true,
+    "hi": false,
+    "it": true,
+    "rw": true
+  },
+  "by_condition_language": {
+    "cmerge@eval_novel_word|kab": {
+      "per": 0.5564253098499674,
+      "mean_utterance_per": 0.5659577601229634,
+      "ci95_utterance_per": [
+        0.549878259167008,
+        0.5821603022037586
+      ],
+      "utterances": 230,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "cmerge@eval_novel_word|ta": {
+      "per": 0.49257884972170685,
+      "mean_utterance_per": 0.5029200464658776,
+      "ci95_utterance_per": [
+        0.48102629326782453,
+        0.5260414830172803
+      ],
+      "utterances": 54,
+      "hit_max_frames_rate": 0.0,
+      "valid": false,
+      "target_realised_rate": 0.0,
+      "target_avoid_rate": 0.6296296296296297,
+      "target_items": 54,
+      "neighbour_error_rate": 0.4934666599536328,
+      "contrast_usable": false
+    },
+    "cmerge@eval_replay|am": {
+      "per": 0.666955017301038,
+      "mean_utterance_per": 0.6551749528148985,
+      "ci95_utterance_per": [
+        0.5967461533032186,
+        0.7194903832580464
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "cmerge@eval_replay|cs": {
+      "per": 0.31384615384615383,
+      "mean_utterance_per": 0.3269351836999981,
+      "ci95_utterance_per": [
+        0.26975528364758755,
+        0.3841912318891665
+      ],
+      "utterances": 14,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|de": {
+      "per": 0.17336309523809523,
+      "mean_utterance_per": 0.17089307634291928,
+      "ci95_utterance_per": [
+        0.12250861933560539,
+        0.23150096773422302
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|en": {
+      "per": 0.20905923344947736,
+      "mean_utterance_per": 0.2102229399957686,
+      "ci95_utterance_per": [
+        0.16564706277416782,
+        0.2595982461046889
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|es": {
+      "per": 0.17990074441687345,
+      "mean_utterance_per": 0.18916780577208725,
+      "ci95_utterance_per": [
+        0.13728540873750159,
+        0.25163920579619714
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|et": {
+      "per": 0.3553530751708428,
+      "mean_utterance_per": 0.3780174254738991,
+      "ci95_utterance_per": [
+        0.3010032740814365,
+        0.46415530754424406
+      ],
+      "utterances": 18,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|fr": {
+      "per": 0.17476635514018693,
+      "mean_utterance_per": 0.1830915214062204,
+      "ci95_utterance_per": [
+        0.13248961682921118,
+        0.2433292085273217
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|ha": {
+      "per": 0.5314009661835749,
+      "mean_utterance_per": 0.5252341890905023,
+      "ci95_utterance_per": [
+        0.46774804177887763,
+        0.5916991661671046
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "cmerge@eval_replay|hi": {
+      "per": 0.5104669887278583,
+      "mean_utterance_per": 0.5044937907603744,
+      "ci95_utterance_per": [
+        0.47559171111816567,
+        0.5341017215124493
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "cmerge@eval_replay|it": {
+      "per": 0.2818696883852691,
+      "mean_utterance_per": 0.2766428431386332,
+      "ci95_utterance_per": [
+        0.2208722771691926,
+        0.34030086293017325
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|ko": {
+      "per": 0.7431693989071039,
+      "mean_utterance_per": 0.7345043854248074,
+      "ci95_utterance_per": [
+        0.6913849815508208,
+        0.7731521141017338
+      ],
+      "utterances": 16,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "cmerge@eval_replay|lg": {
+      "per": 0.39644970414201186,
+      "mean_utterance_per": 0.4346684688552599,
+      "ci95_utterance_per": [
+        0.3475380171056689,
+        0.5439639222941721
+      ],
+      "utterances": 10,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|nl": {
+      "per": 0.4204724409448819,
+      "mean_utterance_per": 0.4212310897150784,
+      "ci95_utterance_per": [
+        0.38035405543173334,
+        0.46447755794793594
+      ],
+      "utterances": 18,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|pl": {
+      "per": 0.4785932721712538,
+      "mean_utterance_per": 0.49849022009958305,
+      "ci95_utterance_per": [
+        0.45710826014990646,
+        0.5453646793338043
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "cmerge@eval_replay|pt": {
+      "per": 0.342456608811749,
+      "mean_utterance_per": 0.35477142802062994,
+      "ci95_utterance_per": [
+        0.28193263855199036,
+        0.4261521149027553
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|ru": {
+      "per": 0.5037878787878788,
+      "mean_utterance_per": 0.49211784360424327,
+      "ci95_utterance_per": [
+        0.4531287759859189,
+        0.5334125423373657
+      ],
+      "utterances": 14,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "cmerge@eval_replay|rw": {
+      "per": 0.46111111111111114,
+      "mean_utterance_per": 0.46458333333333335,
+      "ci95_utterance_per": [
+        0.3854166666666667,
+        0.5337301587301587
+      ],
+      "utterances": 6,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|sn": {
+      "per": 0.38909426987060997,
+      "mean_utterance_per": 0.3873286622762572,
+      "ci95_utterance_per": [
+        0.3543569133416411,
+        0.42012434168467827
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|sw": {
+      "per": 0.28879310344827586,
+      "mean_utterance_per": 0.295564545712572,
+      "ci95_utterance_per": [
+        0.22996771442495126,
+        0.37471344627594627
+      ],
+      "utterances": 16,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|tr": {
+      "per": 0.5309168443496801,
+      "mean_utterance_per": 0.5278865887607769,
+      "ci95_utterance_per": [
+        0.48551564819709464,
+        0.5697670277873548
+      ],
+      "utterances": 14,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "cmerge@eval_replay|xh": {
+      "per": 0.479328165374677,
+      "mean_utterance_per": 0.5058668583295493,
+      "ci95_utterance_per": [
+        0.422300199432884,
+        0.5931107357587073
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_replay|yo": {
+      "per": 0.5518987341772152,
+      "mean_utterance_per": 0.5659219009402926,
+      "ci95_utterance_per": [
+        0.5242780101184357,
+        0.6095850184065114
+      ],
+      "utterances": 20,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "cmerge@eval_replay|zu": {
+      "per": 0.41260744985673353,
+      "mean_utterance_per": 0.4142537003321902,
+      "ci95_utterance_per": [
+        0.3468683740623512,
+        0.48049955018258483
+      ],
+      "utterances": 18,
+      "hit_max_frames_rate": 0.0,
+      "valid": true
+    },
+    "cmerge@eval_seen_word|kab": {
+      "per": 0.5655940594059405,
+      "mean_utterance_per": 0.5705768672928294,
+      "ci95_utterance_per": [
+        0.5566009405406173,
+        0.5842476070203843
+      ],
+      "utterances": 346,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "cmerge@eval_seen_word|ta": {
+      "per": 0.488012104283054,
+      "mean_utterance_per": 0.4825090025543441,
+      "ci95_utterance_per": [
+        0.4701698290068068,
+        0.4948912840329537
+      ],
+      "utterances": 144,
+      "hit_max_frames_rate": 0.0,
+      "valid": false,
+      "target_realised_rate": 0.0,
+      "target_avoid_rate": 0.6527777777777778,
+      "target_items": 144,
+      "neighbour_error_rate": 0.47190130261953694,
+      "contrast_usable": false
+    },
+    "cmerge@eval_twin|kab": {
+      "per": 0.5397564311873979,
+      "mean_utterance_per": 0.5450484571646439,
+      "ci95_utterance_per": [
+        0.538666883465285,
+        0.5511142991107252
+      ],
+      "utterances": 1712,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "cmerge@eval_twin|ta": {
+      "per": 0.4610230179028133,
+      "mean_utterance_per": 0.4402926599553385,
+      "ci95_utterance_per": [
+        0.4304232950398013,
+        0.4497819921853192
+      ],
+      "utterances": 482,
+      "hit_max_frames_rate": 0.0,
+      "valid": false,
+      "target_realised_rate": 0.8791208791208791,
+      "target_avoid_rate": 0.0,
+      "target_items": 182,
+      "neighbour_error_rate": 0.44563698596570456,
+      "contrast_usable": true
+    }
+  },
+  "paired_per_delta": {}
+}

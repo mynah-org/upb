@@ -1,0 +1,22 @@
+phase done kab+realign host 1 / 1 10
+phase done base+upb host 1 / 1 20
+phase done kab+realign host 1 / 1 27
+phase done base+upb host 1 / 1 33
+phase done kab+realign nulltag_hostvoice 1 / 1 45
+phase done kab+realign hosttag_kabvoice 1 / 1 56
+phase done kab+realign nulltag_kabvoice 1 / 1 67
+phase done kab+table host 1 / 1 77
+phase done kab+upb host 1 / 1 88
+phase done kab+realign_replay host 1 / 1 97
+phase done kab+table host 1 / 1 103
+phase done kab+realign host 1 / 1 111
+phase done base+upb host 1 / 1 118
+phase done kab+upb host 1 / 1 124
+phase done kab+realign_replay host 1 / 1 130
+phase done kab+table host 1 / 1 137
+phase done kab+upb host 1 / 1 145
+phase done kab+realign_replay host 1 / 1 153
+DONE 18 stopped None s 153
+0 4 {'ok': 1} 0
+{"ok": 4}
+H1_SCORE_DONE

@@ -1,0 +1,15 @@
+phase done kab+realign vn_kQ 2 / 2 23
+phase done base+upb vn_kQ 2 / 2 46
+phase done kab+realign vn_k0 2 / 2 70
+phase done base+upb vn_k0 2 / 2 93
+phase done kab+realign vn_kE 2 / 2 117
+phase done base+upb vn_kE 2 / 2 141
+phase done kab+realign vn_aQ 2 / 2 165
+phase done base+upb vn_aQ 2 / 2 190
+phase done kab+realign vn_a0 2 / 2 214
+phase done base+upb vn_a0 2 / 2 239
+DONE 20 stopped None s 239
+
+real	4m2,106s
+user	6m17,054s
+sys	0m13,997s

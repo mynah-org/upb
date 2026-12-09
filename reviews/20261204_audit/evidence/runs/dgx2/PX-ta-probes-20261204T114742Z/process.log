@@ -1,0 +1,20 @@
+{
+  "id": "PX-ta-probes",
+  "worker": "dgx2",
+  "run_id": "PX-ta-probes-20261204T114742Z",
+  "started_at": "2026-12-04T10:47:42.524548+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/power_x/px_jobs.sh probes /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-probes-20261204T114742Z PX-ta-eval ta lora4000eh lora4000",
+  "env_keys": [],
+  "timeout_s": 3600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/power_x/px_jobs.sh probes /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-probes-20261204T114742Z PX-ta-eval ta lora4000eh lora4000
+
+lora4000eh FAIL 0.03754711989312824 [0.019003925273133944, 0.05610650633272259] voice -0.0038 over.10 ['de', 'es', 'fr', 'it', 'nl', 'pt']
+lora4000 PASS -0.015772851485533004 [-0.02866960527871011, -0.0031832537086974575] voice -0.0028 over.10 []
+GATE FAIL

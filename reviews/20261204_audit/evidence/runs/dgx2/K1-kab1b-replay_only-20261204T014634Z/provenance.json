@@ -1,0 +1,23 @@
+{
+  "id": "K1-kab1b-replay_only",
+  "worker": "dgx2",
+  "run_id": "K1-kab1b-replay_only-20261204T014634Z",
+  "started_at": "2026-12-04T00:46:34.790381+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "UPB_TRIM_SILENCE=0.10,0.15 NL=/home/gabriele/fable-upb-staging/run/kab1b bash /home/gabriele/fable-upb-staging/jobs/r1_nl_train.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-replay_only-20261204T014634Z replay_only 4000",
+  "env_keys": [],
+  "timeout_s": 14400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T01:21:43.048837+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "INCONCLUSIVE",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-replay_only-20261204T014634Z/results.json",
+  "result_sha256": "ce5c77d9c46857727d6e1c843b2b47f04fe42d638eddc0ad99eb995a7c97b9ba",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

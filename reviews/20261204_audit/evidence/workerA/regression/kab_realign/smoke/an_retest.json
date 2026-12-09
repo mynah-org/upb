@@ -1,0 +1,1047 @@
+{
+ "schema": "kab-access-an/1",
+ "inputs": {
+  "/home/gabriele/fable-upb-staging/regression/kab_realign/smoke/KR1/night/KR1_probes.json": {
+   "items": 15,
+   "tokens": 90
+  },
+  "/home/gabriele/fable-upb-staging/regression/kab_realign/smoke/KR1/night/KR4_probes.json": {
+   "items": 15,
+   "tokens": 90
+  }
+ },
+ "cell_position": {
+  "ħ|h": "*",
+  "ħ|χ": "*",
+  "ʕ|ħ": "*",
+  "ʕ|ʁ": "medial",
+  "q|k": "*",
+  "ðˤ|ð": "medial",
+  "sˤ|s": "*",
+  "zˤ|z": "*",
+  "tˤ|t": null
+ },
+ "table": {
+  "real_reference|ħ|h": {
+   "hit": null,
+   "fa": null
+  },
+  "real_reference|ħ|χ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "real_reference|ʕ|ħ": {
+   "hit": null,
+   "fa": null
+  },
+  "real_reference|ʕ|ʁ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "real_reference|q|k": {
+   "hit": {
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "real_reference|ðˤ|ð": {
+   "hit": {
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "real_reference|sˤ|s": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "real_reference|zˤ|z": {
+   "hit": {
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "fa": null
+  },
+  "real_reference|tˤ|t": {
+   "hit": null,
+   "fa": null
+  },
+  "base+table|ħ|h": {
+   "hit": null,
+   "fa": null
+  },
+  "base+table|ħ|χ": {
+   "hit": null,
+   "fa": {
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   }
+  },
+  "base+table|ʕ|ħ": {
+   "hit": null,
+   "fa": null
+  },
+  "base+table|ʕ|ʁ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "base+table|q|k": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "base+table|ðˤ|ð": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "base+table|sˤ|s": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "base+table|zˤ|z": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": null
+  },
+  "base+table|tˤ|t": {
+   "hit": null,
+   "fa": null
+  },
+  "base+upb|ħ|h": {
+   "hit": null,
+   "fa": null
+  },
+  "base+upb|ħ|χ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "base+upb|ʕ|ħ": {
+   "hit": null,
+   "fa": null
+  },
+  "base+upb|ʕ|ʁ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "base+upb|q|k": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "base+upb|ðˤ|ð": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "base+upb|sˤ|s": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "base+upb|zˤ|z": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": null
+  },
+  "base+upb|tˤ|t": {
+   "hit": null,
+   "fa": null
+  },
+  "base+realign|ħ|h": {
+   "hit": null,
+   "fa": null
+  },
+  "base+realign|ħ|χ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "base+realign|ʕ|ħ": {
+   "hit": null,
+   "fa": null
+  },
+  "base+realign|ʕ|ʁ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "base+realign|q|k": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "base+realign|ðˤ|ð": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "base+realign|sˤ|s": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "base+realign|zˤ|z": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": null
+  },
+  "base+realign|tˤ|t": {
+   "hit": null,
+   "fa": null
+  },
+  "base+realign_replay|ħ|h": {
+   "hit": null,
+   "fa": null
+  },
+  "base+realign_replay|ħ|χ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "base+realign_replay|ʕ|ħ": {
+   "hit": null,
+   "fa": null
+  },
+  "base+realign_replay|ʕ|ʁ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "base+realign_replay|q|k": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "base+realign_replay|ðˤ|ð": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "base+realign_replay|sˤ|s": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "base+realign_replay|zˤ|z": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": null
+  },
+  "base+realign_replay|tˤ|t": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+table|ħ|h": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+table|ħ|χ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+table|ʕ|ħ": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+table|ʕ|ʁ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+table|q|k": {
+   "hit": {
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+table|ðˤ|ð": {
+   "hit": {
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "kab+table|sˤ|s": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "kab+table|zˤ|z": {
+   "hit": {
+    "rate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 1
+   },
+   "fa": null
+  },
+  "kab+table|tˤ|t": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+upb|ħ|h": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+upb|ħ|χ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+upb|ʕ|ħ": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+upb|ʕ|ʁ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+upb|q|k": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+upb|ðˤ|ð": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "kab+upb|sˤ|s": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "kab+upb|zˤ|z": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": null
+  },
+  "kab+upb|tˤ|t": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+realign|ħ|h": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+realign|ħ|χ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+realign|ʕ|ħ": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+realign|ʕ|ʁ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+realign|q|k": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+realign|ðˤ|ð": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "kab+realign|sˤ|s": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "kab+realign|zˤ|z": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": null
+  },
+  "kab+realign|tˤ|t": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+realign_replay|ħ|h": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+realign_replay|ħ|χ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+realign_replay|ʕ|ħ": {
+   "hit": null,
+   "fa": null
+  },
+  "kab+realign_replay|ʕ|ʁ": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+realign_replay|q|k": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   }
+  },
+  "kab+realign_replay|ðˤ|ð": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "kab+realign_replay|sˤ|s": {
+   "hit": null,
+   "fa": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 2
+   }
+  },
+  "kab+realign_replay|zˤ|z": {
+   "hit": {
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 1
+   },
+   "fa": null
+  },
+  "kab+realign_replay|tˤ|t": {
+   "hit": null,
+   "fa": null
+  },
+  "real_reference|ħ|h|novel_word": null,
+  "real_reference|ħ|χ|novel_word": null,
+  "real_reference|ʕ|ħ|novel_word": null,
+  "real_reference|ʕ|ʁ|novel_word": null,
+  "real_reference|q|k|novel_word": null,
+  "real_reference|ðˤ|ð|novel_word": {
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "n": 1
+  },
+  "real_reference|sˤ|s|novel_word": null,
+  "real_reference|zˤ|z|novel_word": null,
+  "real_reference|tˤ|t|novel_word": null,
+  "base+table|ħ|h|novel_word": null,
+  "base+table|ħ|χ|novel_word": null,
+  "base+table|ʕ|ħ|novel_word": null,
+  "base+table|ʕ|ʁ|novel_word": null,
+  "base+table|q|k|novel_word": null,
+  "base+table|ðˤ|ð|novel_word": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 1
+  },
+  "base+table|sˤ|s|novel_word": null,
+  "base+table|zˤ|z|novel_word": null,
+  "base+table|tˤ|t|novel_word": null,
+  "base+upb|ħ|h|novel_word": null,
+  "base+upb|ħ|χ|novel_word": null,
+  "base+upb|ʕ|ħ|novel_word": null,
+  "base+upb|ʕ|ʁ|novel_word": null,
+  "base+upb|q|k|novel_word": null,
+  "base+upb|ðˤ|ð|novel_word": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 1
+  },
+  "base+upb|sˤ|s|novel_word": null,
+  "base+upb|zˤ|z|novel_word": null,
+  "base+upb|tˤ|t|novel_word": null,
+  "base+realign|ħ|h|novel_word": null,
+  "base+realign|ħ|χ|novel_word": null,
+  "base+realign|ʕ|ħ|novel_word": null,
+  "base+realign|ʕ|ʁ|novel_word": null,
+  "base+realign|q|k|novel_word": null,
+  "base+realign|ðˤ|ð|novel_word": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 1
+  },
+  "base+realign|sˤ|s|novel_word": null,
+  "base+realign|zˤ|z|novel_word": null,
+  "base+realign|tˤ|t|novel_word": null,
+  "base+realign_replay|ħ|h|novel_word": null,
+  "base+realign_replay|ħ|χ|novel_word": null,
+  "base+realign_replay|ʕ|ħ|novel_word": null,
+  "base+realign_replay|ʕ|ʁ|novel_word": null,
+  "base+realign_replay|q|k|novel_word": null,
+  "base+realign_replay|ðˤ|ð|novel_word": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 1
+  },
+  "base+realign_replay|sˤ|s|novel_word": null,
+  "base+realign_replay|zˤ|z|novel_word": null,
+  "base+realign_replay|tˤ|t|novel_word": null,
+  "kab+table|ħ|h|novel_word": null,
+  "kab+table|ħ|χ|novel_word": null,
+  "kab+table|ʕ|ħ|novel_word": null,
+  "kab+table|ʕ|ʁ|novel_word": null,
+  "kab+table|q|k|novel_word": null,
+  "kab+table|ðˤ|ð|novel_word": {
+   "rate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "n": 1
+  },
+  "kab+table|sˤ|s|novel_word": null,
+  "kab+table|zˤ|z|novel_word": null,
+  "kab+table|tˤ|t|novel_word": null,
+  "kab+upb|ħ|h|novel_word": null,
+  "kab+upb|ħ|χ|novel_word": null,
+  "kab+upb|ʕ|ħ|novel_word": null,
+  "kab+upb|ʕ|ʁ|novel_word": null,
+  "kab+upb|q|k|novel_word": null,
+  "kab+upb|ðˤ|ð|novel_word": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 1
+  },
+  "kab+upb|sˤ|s|novel_word": null,
+  "kab+upb|zˤ|z|novel_word": null,
+  "kab+upb|tˤ|t|novel_word": null,
+  "kab+realign|ħ|h|novel_word": null,
+  "kab+realign|ħ|χ|novel_word": null,
+  "kab+realign|ʕ|ħ|novel_word": null,
+  "kab+realign|ʕ|ʁ|novel_word": null,
+  "kab+realign|q|k|novel_word": null,
+  "kab+realign|ðˤ|ð|novel_word": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 1
+  },
+  "kab+realign|sˤ|s|novel_word": null,
+  "kab+realign|zˤ|z|novel_word": null,
+  "kab+realign|tˤ|t|novel_word": null,
+  "kab+realign_replay|ħ|h|novel_word": null,
+  "kab+realign_replay|ħ|χ|novel_word": null,
+  "kab+realign_replay|ʕ|ħ|novel_word": null,
+  "kab+realign_replay|ʕ|ʁ|novel_word": null,
+  "kab+realign_replay|q|k|novel_word": null,
+  "kab+realign_replay|ðˤ|ð|novel_word": {
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 1
+  },
+  "kab+realign_replay|sˤ|s|novel_word": null,
+  "kab+realign_replay|zˤ|z|novel_word": null,
+  "kab+realign_replay|tˤ|t|novel_word": null
+ },
+ "gains": {
+  "realign_minus_upb_on_adapted": {
+   "ħ|h": null,
+   "ħ|χ": null,
+   "ʕ|ħ": null,
+   "ʕ|ʁ": null,
+   "q|k": null,
+   "ðˤ|ð": null,
+   "sˤ|s": null,
+   "zˤ|z": null,
+   "tˤ|t": null
+  },
+  "replayonly_minus_upb_on_adapted": {
+   "ħ|h": null,
+   "ħ|χ": null,
+   "ʕ|ħ": null,
+   "ʕ|ʁ": null,
+   "q|k": null,
+   "ðˤ|ð": null,
+   "sˤ|s": null,
+   "zˤ|z": null,
+   "tˤ|t": null
+  },
+  "upb_on_adapted_minus_table_on_adapted": {
+   "ħ|h": null,
+   "ħ|χ": null,
+   "ʕ|ħ": null,
+   "ʕ|ʁ": null,
+   "q|k": null,
+   "ðˤ|ð": null,
+   "sˤ|s": null,
+   "zˤ|z": null,
+   "tˤ|t": null
+  },
+  "realign_on_mixed23_minus_upb_on_mixed23": {
+   "ħ|h": null,
+   "ħ|χ": null,
+   "ʕ|ħ": null,
+   "ʕ|ʁ": null,
+   "q|k": null,
+   "ðˤ|ð": null,
+   "sˤ|s": null,
+   "zˤ|z": null,
+   "tˤ|t": null
+  }
+ },
+ "min_tokens": 20,
+ "verdict": "INCONCLUSIVE",
+ "why": "ħ|h not measurable (no validated cell with >= 20 tokens in kab+realign and kab+upb)"
+}

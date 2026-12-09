@@ -1,0 +1,17 @@
+{
+  "status": "DRY_RUN_OK",
+  "arm": "lora",
+  "final_step": 4,
+  "rows": {
+    "target": 8,
+    "replay": 8
+  },
+  "trainable_parameters": 10394624,
+  "step0_parity_max_abs": 0.0003685951232910156,
+  "restoration": {
+    "merged_delta_max_abs_dz": 4.246830940246582e-06,
+    "reloaded_factors_max_abs_dz": 0.0,
+    "adapted_vs_frozen_max_abs_dz": 0.0012219250202178955,
+    "status": "PASS"
+  }
+}

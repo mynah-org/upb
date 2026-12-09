@@ -1,0 +1,119 @@
+{
+  "status": "INVALID_EVALUATOR",
+  "real_speech_floor": {
+    "kab": {
+      "per": 0.5227272727272727,
+      "mean_utterance_per": 0.5438311688311689,
+      "ci95_utterance_per": [
+        0.2916666666666667,
+        0.8636363636363636
+      ],
+      "utterances": 3
+    },
+    "am": {
+      "per": 0.6,
+      "mean_utterance_per": 0.6,
+      "ci95_utterance_per": [
+        0.6,
+        0.6
+      ],
+      "utterances": 1
+    }
+  },
+  "real_speech_contrast": {},
+  "valid_languages": {
+    "kab": false,
+    "am": false
+  },
+  "by_condition_language": {
+    "base@eval_novel_word|kab": {
+      "per": 0.75,
+      "mean_utterance_per": 0.75,
+      "ci95_utterance_per": [
+        0.7380952380952381,
+        0.7619047619047619
+      ],
+      "utterances": 2,
+      "hit_max_frames_rate": 1.0,
+      "valid": false
+    },
+    "base@eval_replay|am": {
+      "per": 0.625,
+      "mean_utterance_per": 0.625,
+      "ci95_utterance_per": [
+        0.6,
+        0.65
+      ],
+      "utterances": 2,
+      "hit_max_frames_rate": 1.0,
+      "valid": false
+    },
+    "base@eval_seen_word|kab": {
+      "per": 0.8636363636363636,
+      "mean_utterance_per": 0.8636363636363636,
+      "ci95_utterance_per": [
+        0.8181818181818182,
+        0.9090909090909091
+      ],
+      "utterances": 2,
+      "hit_max_frames_rate": 1.0,
+      "valid": false
+    },
+    "base@eval_twin|kab": {
+      "per": 0.6666666666666666,
+      "mean_utterance_per": 0.6666666666666667,
+      "ci95_utterance_per": [
+        0.625,
+        0.7083333333333334
+      ],
+      "utterances": 2,
+      "hit_max_frames_rate": 1.0,
+      "valid": false
+    },
+    "t4000@eval_novel_word|kab": {
+      "per": 0.6190476190476191,
+      "mean_utterance_per": 0.6190476190476191,
+      "ci95_utterance_per": [
+        0.6190476190476191,
+        0.6190476190476191
+      ],
+      "utterances": 2,
+      "hit_max_frames_rate": 1.0,
+      "valid": false
+    },
+    "t4000@eval_replay|am": {
+      "per": 0.625,
+      "mean_utterance_per": 0.625,
+      "ci95_utterance_per": [
+        0.55,
+        0.7
+      ],
+      "utterances": 2,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "t4000@eval_seen_word|kab": {
+      "per": 0.7045454545454546,
+      "mean_utterance_per": 0.7045454545454546,
+      "ci95_utterance_per": [
+        0.6818181818181818,
+        0.7272727272727273
+      ],
+      "utterances": 2,
+      "hit_max_frames_rate": 1.0,
+      "valid": false
+    },
+    "t4000@eval_twin|kab": {
+      "per": 0.6458333333333334,
+      "mean_utterance_per": 0.6458333333333333,
+      "ci95_utterance_per": [
+        0.625,
+        0.6666666666666666
+      ],
+      "utterances": 2,
+      "hit_max_frames_rate": 1.0,
+      "valid": false
+    }
+  },
+  "paired_per_delta": {}
+}

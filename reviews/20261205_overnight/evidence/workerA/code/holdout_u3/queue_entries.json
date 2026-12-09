@@ -1,0 +1,85 @@
+[
+ {
+  "status": "PENDING",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "id": "U3-ho-realign800",
+  "command": "ARMDATA=ho HOLDOUT='ðˤ,ðˤː' bash /home/gabriele/fable-upb-staging/regression/holdout_u3/u3_realign.sh {run_dir}",
+  "depends": [],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "timeout_s": 5400,
+  "hypothesis": "Roadmap U3 = Q5, training (encoder only): KR2 recipe realignment with every ðˤ row removed (row- and step-matched, other emphatics kept). Pre-registered regression/holdout_u3/PREREG_U3_20261204.md.",
+  "package": "fable-upb-staging/regression/holdout_u3"
+ },
+ {
+  "status": "PENDING",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "id": "U3-sh-realign800",
+  "command": "ARMDATA=ho HOLDOUT='ðˤ,ðˤː' INIT=/home/gabriele/fable-upb-staging/regression/holdout_u3/init_shuffled CPE_ARM=contextual_shuffled_features bash /home/gabriele/fable-upb-staging/regression/holdout_u3/u3_realign.sh {run_dir}",
+  "depends": [
+   "U3-ho-realign800"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED"
+  ],
+  "timeout_s": 5400,
+  "hypothesis": "Roadmap U3 control: same data / steps as U3-ho with deranged phone-to-feature mapping (released weights, shuffled-features arm). Pre-registered regression/holdout_u3/PREREG_U3_20261204.md.",
+  "package": "fable-upb-staging/regression/holdout_u3"
+ },
+ {
+  "status": "PENDING",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "id": "U3-ne-realign800",
+  "command": "ARMDATA=ne HOLDOUT='ðˤ,ðˤː,zˤ,zˤː,sˤ,sˤː,tˤ,tˤː,rˤ,rˤː' bash /home/gabriele/fable-upb-staging/regression/holdout_u3/u3_realign.sh {run_dir}",
+  "depends": [
+   "U3-sh-realign800"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED"
+  ],
+  "timeout_s": 5400,
+  "hypothesis": "Roadmap U3 secondary control: realignment with NO pharyngealised segment in any row (pharyngealized column untrained), row- and step-matched. Pre-registered regression/holdout_u3/PREREG_U3_20261204.md.",
+  "package": "fable-upb-staging/regression/holdout_u3"
+ },
+ {
+  "status": "PENDING",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "id": "U3-holdout-eval",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/holdout_u3/u3_eval.sh {run_dir}",
+  "depends": [
+   "U3-ne-realign800"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED"
+  ],
+  "timeout_s": 14400,
+  "hypothesis": "Roadmap U3 readout: KR4 access generation (unchanged kab_access.py, 300 Kabyle items) with the U3 encoders, calibrated probe scoring, pre-registered readout (ceiling KR2, floor released encoder). Outputs regression/night/U3_holdout*. Pre-registered regression/holdout_u3/PREREG_U3_20261204.md.",
+  "package": "fable-upb-staging/regression/holdout_u3"
+ }
+]

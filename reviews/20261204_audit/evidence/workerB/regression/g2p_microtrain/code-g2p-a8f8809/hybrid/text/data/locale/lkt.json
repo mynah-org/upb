@@ -1,0 +1,40 @@
+{
+ "lang": "lkt",
+ "months": [
+  "Wiótheȟika Wí",
+  "Thiyóȟeyuŋka Wí",
+  "Ištáwičhayazaŋ Wí",
+  "Pȟežítȟo Wí",
+  "Čhaŋwápetȟo Wí",
+  "Wípazukȟa-wašté Wí",
+  "Čhaŋpȟásapa Wí",
+  "Wasútȟuŋ Wí",
+  "Čhaŋwápeǧi Wí",
+  "Čhaŋwápe-kasná Wí",
+  "Waníyetu Wí",
+  "Tȟahékapšuŋ Wí"
+ ],
+ "months_abbr": [],
+ "days": [
+  "Aŋpétuwaŋži",
+  "Aŋpétunuŋpa",
+  "Aŋpétuyamni",
+  "Aŋpétutopa",
+  "Aŋpétuzaptaŋ",
+  "Owáŋgyužažapi",
+  "Aŋpétuwakȟaŋ"
+ ],
+ "days_abbr": [],
+ "symbols": {
+  "decimal": ".",
+  "group": ",",
+  "minusSign": "-",
+  "percentSign": "%"
+ },
+ "currencies": {
+  "USD": {
+   "name": ""
+  }
+ },
+ "units": {}
+}

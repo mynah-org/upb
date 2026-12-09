@@ -1,0 +1,24 @@
+[
+ {
+  "status": "PENDING",
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "id": "U2-voice-prompt-decomposition",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/reuse_u2/u2_job.sh {run_dir}",
+  "depends": [
+   "H1KVX-kabvoice-power"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED"
+  ],
+  "timeout_s": 16200,
+  "hypothesis": "Roadmap U2, generation only, NO training: decompose the H1 voice gate with scrambled voice prompts (40-80 ms segment re-ordering; 15-25 ms descriptive) for Kabyle and host voices on the H1KV-x pairs; candidate kab+realign vs floor base+upb (+ table, replay); intact cells re-used from H1 / H1KV / H1KVX. Pre-registered regression/reuse_u2/PREREG_U2_20261204.md (amended before generation). Outputs regression/night/U2*. Budget 3300 s generation.",
+  "package": "fable-upb-staging/regression/reuse_u2"
+ }
+]

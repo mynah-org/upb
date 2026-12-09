@@ -1,0 +1,17 @@
+{
+  "status": "COMPLETE",
+  "records": 8,
+  "models": [
+    "base",
+    "m"
+  ],
+  "effective_config": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 60,
+    "voice_sec": 5.0
+  }
+}

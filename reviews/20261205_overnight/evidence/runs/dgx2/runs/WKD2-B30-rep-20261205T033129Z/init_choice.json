@@ -1,0 +1,21 @@
+{
+ "replicate": "b30m",
+ "why": "closest (best worst lower bound, then net harm)",
+ "plan": "targeted",
+ "init": "c1_75",
+ "seed": 20261202,
+ "arms_seen": {
+  "uniform": [
+   "FAIL",
+   null
+  ],
+  "targeted": [
+   "FAIL",
+   null
+  ],
+  "b30m": [
+   "FAIL",
+   -0.087
+  ]
+ }
+}

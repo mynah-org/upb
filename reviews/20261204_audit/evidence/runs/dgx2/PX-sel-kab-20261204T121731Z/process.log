@@ -1,0 +1,18 @@
+{
+  "id": "PX-sel-kab",
+  "worker": "dgx2",
+  "run_id": "PX-sel-kab-20261204T121731Z",
+  "started_at": "2026-12-04T11:17:31.046553+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/power_x/px_jobs.sh select /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-sel-kab-20261204T121731Z kab",
+  "env_keys": [],
+  "timeout_s": 600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/power_x/px_jobs.sh select /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-sel-kab-20261204T121731Z kab
+
+{"language": "kab", "preference_order": ["t4000 (KC contrastive, KC-kab1c-twin-lora 4000)", "k2c4000 (K2 balanced, K2-kab1c-lora 4000)"], "selected": null, "limitations": ["leakage_evaluator_uncalibrated", "contrast_original_languages_not_measured", "probes validated on Kabyle / Tamil speech only", "no listening"], "gate_run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-fullgate-20261204T114745Z", "reference_k1_run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-k1-fullgate-20261204T121658Z", "evaluation_run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-eval-20261204T084213Z", "status": "NO_CANDIDATE_PASSED", "gate_status": "INCONCLUSIVE", "first_choice_status": "INCONCLUSIVE"}

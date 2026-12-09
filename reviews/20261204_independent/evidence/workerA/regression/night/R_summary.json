@@ -1,0 +1,316 @@
+{
+ "status": "COMPLETE",
+ "pool_note": "pooled from 3 of 3 record files",
+ "conclusions": {
+  "R1_headline_pooled": {
+   "conclusion": "Released UPB-23 s1/s2 match the teacher's phone error over 23 languages (model card retention claim)",
+   "verdict": "INCONCLUSIVE",
+   "pairs": {
+    "upb23_s1-teacher": {
+     "calibrated": {
+      "items": 162,
+      "gap_overlap": 0.007255756915111072,
+      "gap_clean": 0.01730480991960756,
+      "did": 0.010049053004496489,
+      "did_ci95": [
+       -0.0037396341662668245,
+       0.024637244163870798
+      ]
+     },
+     "exploratory": {
+      "items": 129,
+      "gap_overlap": -0.003983516483516469,
+      "gap_clean": -0.021153846153846134,
+      "did": -0.017170329670329665,
+      "did_ci95": [
+       -0.03643397466387438,
+       0.00015070767030075946
+      ]
+     }
+    },
+    "upb23_s2-teacher": {
+     "calibrated": {
+      "items": 162,
+      "gap_overlap": -0.0031339419539446745,
+      "gap_clean": -0.0012263251124131347,
+      "did": 0.0019076168415315398,
+      "did_ci95": [
+       -0.005611062610475938,
+       0.009059313999272154
+      ]
+     },
+     "exploratory": {
+      "items": 129,
+      "gap_overlap": -0.003434065934065922,
+      "gap_clean": -0.026373626373626335,
+      "did": -0.022939560439560414,
+      "did_ci95": [
+       -0.041092553634649615,
+       -0.0061911637157233525
+      ]
+     }
+    }
+   }
+  },
+  "R1a_headline_cal_readers": {
+   "conclusion": "same, calibrated reader languages de/es/fr/it (independent same-speaker prompt)",
+   "verdict": "INCONCLUSIVE",
+   "pairs": {
+    "upb23_s1-teacher": {
+     "calibrated": {
+      "items": 110,
+      "gap_overlap": 0.005756235922249109,
+      "gap_clean": 0.02377575707015933,
+      "did": 0.018019521147910222,
+      "did_ci95": [
+       0.002718000661366582,
+       0.03478665926178427
+      ]
+     }
+    },
+    "upb23_s2-teacher": {
+     "calibrated": {
+      "items": 110,
+      "gap_overlap": -0.003295236506215049,
+      "gap_clean": -0.000834237090181017,
+      "did": 0.002460999416034032,
+      "did_ci95": [
+       -0.005828168691438019,
+       0.010921790820474175
+      ]
+     }
+    }
+   }
+  },
+  "R1b_headline_cal_continuation": {
+   "conclusion": "same, calibrated cs/en (continuation prompt)",
+   "verdict": "CHANGED",
+   "pairs": {
+    "upb23_s1-teacher": {
+     "calibrated": {
+      "items": 52,
+      "gap_overlap": 0.013935340022296544,
+      "gap_clean": -0.011519881085098466,
+      "did": -0.02545522110739501,
+      "did_ci95": [
+       -0.05018416865263894,
+       -0.003768786830296831
+      ]
+     }
+    },
+    "upb23_s2-teacher": {
+     "calibrated": {
+      "items": 52,
+      "gap_overlap": -0.0024154589371980784,
+      "gap_clean": -0.0029728725380899212,
+      "did": -0.0005574136008918429,
+      "did_ci95": [
+       -0.014681536786518271,
+       0.01227913053205768
+      ]
+     }
+    }
+   }
+  },
+  "R1c_headline_exploratory": {
+   "conclusion": "same, 17 exploratory languages (not conclusion-bearing)",
+   "verdict": "NO_CALIBRATED_LANGUAGE",
+   "pairs": {
+    "upb23_s1-teacher": {
+     "exploratory": {
+      "items": 129,
+      "gap_overlap": -0.003983516483516469,
+      "gap_clean": -0.021153846153846134,
+      "did": -0.017170329670329665,
+      "did_ci95": [
+       -0.03643397466387438,
+       0.00015070767030075946
+      ]
+     }
+    },
+    "upb23_s2-teacher": {
+     "exploratory": {
+      "items": 129,
+      "gap_overlap": -0.003434065934065922,
+      "gap_clean": -0.026373626373626335,
+      "did": -0.022939560439560414,
+      "did_ci95": [
+       -0.041092553634649615,
+       -0.0061911637157233525
+      ]
+     }
+    }
+   }
+  },
+  "R2g_strict_holdout_g": {
+   "conclusion": "strict holdout: factorized reaches held-out ɡ, shuffled control does not (research encoders)",
+   "verdict": "INCONCLUSIVE",
+   "pairs": {
+    "strict3-strict3shuf": {
+     "calibrated": {
+      "items": 59,
+      "gap_overlap": 0.8135593220338984,
+      "gap_clean": 0.8389830508474577,
+      "did": 0.025423728813559365,
+      "did_ci95": [
+       -0.0423728813559322,
+       0.09322033898305082
+      ]
+     }
+    },
+    "strict3-teacher": {
+     "calibrated": {
+      "items": 59,
+      "gap_overlap": -0.03389830508474578,
+      "gap_clean": -0.016949152542372836,
+      "did": 0.016949152542372947,
+      "did_ci95": [
+       -0.06779661016949146,
+       0.09322033898305082
+      ]
+     }
+    }
+   }
+  },
+  "R2nj_strict_holdout_nj": {
+   "conclusion": "strict holdout: held-out ɲ (factorized partial, shuffled near 0)",
+   "verdict": "INCONCLUSIVE",
+   "pairs": {
+    "strict3-strict3shuf": {
+     "calibrated": {
+      "items": 29,
+      "gap_overlap": 0.6379310344827587,
+      "gap_clean": 0.6724137931034483,
+      "did": 0.03448275862068961,
+      "did_ci95": [
+       -0.10344827586206906,
+       0.1724137931034484
+      ]
+     }
+    },
+    "strict3-teacher": {
+     "calibrated": {
+      "items": 29,
+      "gap_overlap": 0.017241379310344862,
+      "gap_clean": -0.051724137931034475,
+      "did": -0.06896551724137934,
+      "did_ci95": [
+       -0.25862068965517243,
+       0.10344827586206895
+      ]
+     }
+    }
+   }
+  },
+  "R2zh_strict_holdout_zh": {
+   "conclusion": "strict holdout: held-out ʒ",
+   "verdict": "INCONCLUSIVE",
+   "pairs": {
+    "strict3-strict3shuf": {
+     "calibrated": {
+      "items": 44,
+      "gap_overlap": 0.8863636363636364,
+      "gap_clean": 0.875,
+      "did": -0.011363636363636354,
+      "did_ci95": [
+       -0.07954545454545459,
+       0.04573863636363488
+      ]
+     }
+    },
+    "strict3-teacher": {
+     "calibrated": {
+      "items": 44,
+      "gap_overlap": -0.05681818181818188,
+      "gap_clean": -0.011363636363636354,
+      "did": 0.045454545454545525,
+      "did_ci95": [
+       -0.045454545454545414,
+       0.13636363636363635
+      ]
+     }
+    }
+   }
+  },
+  "R4_g7_guidance_nj": {
+   "conclusion": "guidance distillation G7: guided encoder (g2) realises held-out ɲ more than its base and the g0 control",
+   "verdict": "INCONCLUSIVE",
+   "pairs": {
+    "s4g2-base3s4": {
+     "calibrated": {
+      "items": 29,
+      "gap_overlap": 0.3275862068965517,
+      "gap_clean": 0.3793103448275862,
+      "did": 0.051724137931034475,
+      "did_ci95": [
+       -0.08620689655172409,
+       0.1896551724137931
+      ]
+     }
+    },
+    "s4g2-s4g0": {
+     "calibrated": {
+      "items": 29,
+      "gap_overlap": 0.3275862068965517,
+      "gap_clean": 0.3620689655172413,
+      "did": 0.03448275862068961,
+      "did_ci95": [
+       -0.06896551724137934,
+       0.15517241379310343
+      ]
+     }
+    }
+   }
+  },
+  "R3_lolo5_heldout_languages": {
+   "conclusion": "leave-5-languages-out encoder vs UPB-23 and vs shuffled control on the held-out languages (only es calibrated)",
+   "verdict": "INCONCLUSIVE",
+   "pairs": {
+    "lolo5s2-upb23_s1": {
+     "calibrated": {
+      "items": 30,
+      "gap_overlap": 0.06301800514432696,
+      "gap_clean": 0.03915404401257502,
+      "did": -0.023863961131751932,
+      "did_ci95": [
+       -0.0744597625438806,
+       0.026260070905476638
+      ]
+     },
+     "exploratory": {
+      "items": 30,
+      "gap_overlap": -0.012972363226170347,
+      "gap_clean": -0.011280315848843758,
+      "did": 0.0016920473773265887,
+      "did_ci95": [
+       -0.029845006705570304,
+       0.030113819852914565
+      ]
+     }
+    },
+    "lolo5s2-lolo5shuf": {
+     "calibrated": {
+      "items": 30,
+      "gap_overlap": 0.06487567876536154,
+      "gap_clean": 0.0451557587882252,
+      "did": -0.019719919977136346,
+      "did_ci95": [
+       -0.07155443863369862,
+       0.028714536146759468
+      ]
+     },
+     "exploratory": {
+      "items": 30,
+      "gap_overlap": -0.03778905809362665,
+      "gap_clean": -0.05470953186689226,
+      "did": -0.01692047377326561,
+      "did_ci95": [
+       -0.049901251192764576,
+       0.013320743369117895
+      ]
+     }
+    }
+   }
+  }
+ }
+}

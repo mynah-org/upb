@@ -1,0 +1,20 @@
+{
+  "id": "WKD2-B30U-readout-L2",
+  "worker": "dgx2b",
+  "run_id": "WKD2-B30U-readout-L2-20261205T040855Z",
+  "started_at": "2026-12-05T03:08:55.124659+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30U-readout-L2-20261205T040855Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30U-train 14400 -- env WK_RUN=WKD2-B30U-train WK_NM=b30u WK_VS=\"c1_75 b30m targeted\" WK_TAG=B30U_dev bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/arm_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30U-readout-L2-20261205T040855Z",
+  "env_keys": [],
+  "timeout_s": 20000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30U-readout-L2-20261205T040855Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30U-train 14400 -- env WK_RUN=WKD2-B30U-train WK_NM=b30u WK_VS="c1_75 b30m targeted" WK_TAG=B30U_dev bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/arm_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30U-readout-L2-20261205T040855Z
+
+2026-12-05T03:20:55Z prerequisite WKD2-B30U-train = PASS after 720 s
+{"c1_75": {"ta|ɻ|r": null, "ta|ɖ|d": null, "ta|ʈ|t": null, "ta|ɭ|l": null, "kab|q|k": {"cand_minus_x_d": 0.202, "ci95": [0.0, 0.466], "fa": -0.071, "fa_ci95": [-0.231, 0.0]}, "kab|ħ|h": null, "kab|zˤ|z": null, "kab|ðˤ|ð": {"cand_minus_x_d": 0.054, "ci95": [-0.063, 0.168], "fa": 0.059, "fa_ci95": [-0.022, 0.154]}, "clip_net_harm": {"all": {"n": 168, "units": 168, "net_harm": 0.0298, "ci95": [-0.0476, 0.1012], "cand_only": 30, "ref_only": 25}, "kab": {"n": 72, "units": 72, "net_harm": 0.0139, "ci95": [-0.1111, 0.1389], "cand_only": 13, "ref_only": 12}, "replay": {"n": 48, "units": 48, "net_harm": 0.0417, "ci95": [-0.1042, 0.1875], "cand_only": 13, "ref_only": 11}, "ta": {"n": 48, "units": 48, "net_harm": 0.0417, "ci95": [-0.0625, 0.1458], "cand_only": 4, "ref_only": 2}}}, "b30m": {"ta|ɻ|r": null, "ta|ɖ|d": null, "ta|ʈ|t": null, "ta|ɭ|l": null, "kab|q|k": {"cand_minus_x_d": 0.158, "ci95": [0.0, 0.361], "fa": -0.071, "fa_ci95": [-0.25, 0.0]}, "kab|ħ|h": null, "kab|zˤ|z": null, "kab|ðˤ|ð": {"cand_minus_x_d": 0.113, "ci95": [-0.015, 0.237], "fa": 0.0, "fa_ci95": [-0.106, 0.095]}, "clip_net_harm": {"all": {"n": 168, "units": 168, "net_harm": 0.0179, "ci95": [-0.0417, 0.0774], "cand_only": 17, "ref_only": 14}, "kab": {"n": 72, "units": 72, "net_harm": 0.0, "ci95": [-0.1111, 0.1111], "cand_only": 9, "ref_only": 9}, "replay": {"n": 48, "units": 48, "net_harm": 0.0, "ci95": [-0.125, 0.1042], "cand_only": 5, "ref_only": 5}, "ta": {"n": 48, "units": 48, "net_harm": 0.0625, "ci95": [0.0, 0.1458], "cand_only": 3, "ref_only": 0}}}, "targeted": {"ta|ɻ|r": null, "ta|ɖ|d": null, "ta|ʈ|t": null, "ta|ɭ|l": null, "kab|q|k": {"cand_minus_x_d": 0.565, "ci95": [0.357, 0.789], "fa": 0.0, "fa_ci95": [0.0, 0.0]}, "kab|ħ|h": null, "kab|zˤ|z": null, "kab|ðˤ|ð": {"cand_minus_x_d": 0.717, "ci95": [0.559, 0.872], "fa": 0.0, "fa_ci95": [-0.102, 0.114]}, "clip_net_harm": {"all": {"n": 168, "units": 168, "net_harm": -0.0179, "ci95": [-0.0893, 0.0536], "cand_only": 24, "ref_only": 27}, "kab": {"n": 72, "units": 72, "net_harm": 0.0, "ci95": [-0.1111, 0.125], "cand_only": 12, "ref_only": 12}, "replay": {"n": 48, "units": 48, "net_harm": -0.0625, "ci95": [-0.2083, 0.0833], "cand_only": 8, "ref_only": 11}, "ta": {"n": 48, "units": 48, "net_harm": 0.0, "ci95": [-0.1042, 0.125], "cand_only": 4, "ref_only": 4}}}}
+JOB_DONE

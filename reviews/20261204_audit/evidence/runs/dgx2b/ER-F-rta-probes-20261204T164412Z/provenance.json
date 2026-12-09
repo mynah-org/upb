@@ -1,0 +1,23 @@
+{
+  "id": "ER-F-rta-probes",
+  "worker": "dgx2b",
+  "run_id": "ER-F-rta-probes-20261204T164412Z",
+  "started_at": "2026-12-04T15:44:12.155458+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh probes /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rta-probes-20261204T164412Z ER-F-rta-eval ta replay1500f",
+  "env_keys": [],
+  "timeout_s": 1800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T15:44:14.186052+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rta-probes-20261204T164412Z/results.json",
+  "result_sha256": "d2a48dc5ab12d2cdb9c0a38eccdfad90389aaa51d322270aae3cea89e752ae6e",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

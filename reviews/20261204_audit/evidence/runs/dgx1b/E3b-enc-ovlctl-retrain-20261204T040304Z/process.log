@@ -1,0 +1,31 @@
+{
+  "id": "E3b-enc-ovlctl-retrain",
+  "worker": "dgx1b",
+  "run_id": "E3b-enc-ovlctl-retrain-20261204T040304Z",
+  "started_at": "2026-12-04T03:03:04.413850+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "TAG=ovlctl bash /home/gabriele/fable-upb-staging/regression/enc_cond/jobs/e3.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/E3b-enc-ovlctl-retrain-20261204T040304Z",
+  "env_keys": [],
+  "timeout_s": 18000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 93"
+  ]
+}
+
+$ TAG=ovlctl bash /home/gabriele/fable-upb-staging/regression/enc_cond/jobs/e3.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/E3b-enc-ovlctl-retrain-20261204T040304Z
+
+contract check ok ovlctl {'self': 5602, 'split': 5933}
+PREFLIGHT_OK
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+        "samples": 192
+      }
+    }
+  }
+}
+{"status": "COMPLETE", "tag": "ovlctl", "checkpoint_dir": "/home/gabriele/fable-upb-staging/checkpoints/enc_cond/UPB-23-ovlctl-seed1-E3b-enc-ovlctl-retrain-20261204T040304Z", "train_rows": 7612, "steps": 6000, "elapsed_s": 5676.45610499382}

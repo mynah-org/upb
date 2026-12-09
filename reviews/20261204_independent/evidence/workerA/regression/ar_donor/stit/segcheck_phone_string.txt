@@ -1,0 +1,18 @@
+stit segmenter_check 0.1.0:
+upb_iface.ipa:phone_string: 62 labelled phones, 8 collapsed segments
+  segment  phones  tokens_merged  into
+  t        t tˤ    6867           t   
+  d        d dˤ    6241           d   
+  s        s sˤ    7607           s   
+  ð        ð ðˤ    2502           ð   
+  s ː      sː sˤː  1294           sː  
+  t ː      tː tˤː  906            tː  
+  ð ː      ðː ðˤː  296            ðː  
+  d ː      dː dˤː  312            dː  
+  mark                                           tokens  contrasts                          
+  ˤ MODIFIER LETTER SMALL REVERSED GLOTTAL STOP  26025   dˤ/d dˤː/dː sˤ/s sˤː/sː tˤ/t tˤː/tː
+Integrity (hard failures; MEASURED):
+  [FAIL] upb_iface.ipa:phone_string maps 16 distinct labelled phones onto 8 segments; 26025 label tokens are scored as another phone
+      -> do not score or calibrate any collapsed contrast through this segmenter; keep the marks, or declare the merge explicitly
+VERDICT: FAIL
+Next step: fix every FAIL line (hard integrity or a failed gate) and re-run; FAIL is never downgraded.

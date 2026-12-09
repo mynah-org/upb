@@ -1,0 +1,23 @@
+{
+ "schema": "cmerge-items/1",
+ "items": [
+  {
+   "id": "ta__eval_twin__taf_07894_01855865634",
+   "filename": "taf_07894_01855865634",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "ʲˈenʌveː ˈaɖʉttˌʌɖʉttˌʌdaːɡˌʌvʉm vˈetri pˈʌɖʌm kˈoɖʉkkʌ vˈeːɳɖʉm ʲˈenbʌdil ˈurʉdˌijaːɡʌ ˈiɹʉkkireːn",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01855865634.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01652720169.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 55,
+    "want": "l",
+    "avoid": "ɭ"
+   }
+  }
+ ]
+}

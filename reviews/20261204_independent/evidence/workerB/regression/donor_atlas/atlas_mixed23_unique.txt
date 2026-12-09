@@ -1,0 +1,68 @@
+stit atlas 0.1.0: /home/gabriele/frankenstein-lab/phon/pilot_xhsn/data_N/train_ipa.jsonl
+ONLY LEVEL (a) IS KNOWN: these are symbolic label counts; acoustic exposure in the training audio is not_verified and generative capability is not_measured
+204 phones, 23 languages; single-language: aːʰ bʰ bː cː dʰ dʰː dʲ d̪ d͡zʷ d͡zː d͡ʒʲ d͡ʒː eːʰ hʲ iʼ iːʰ k͡p lʲ l̩ mʱ mː m̩ nʱ nʲ n̩ oːʰ pʼ p͡f q rʲ r̝ r̝̊ r̩ sʲ sʷ tʰː tʲ tʼ t̪ t͡sʷ
+thin support: aːʰ bʰ bː cʰ cː dʰ dʰː d̪ d͡zʷ d͡zː d͡ʒʲ d͡ʒː eːʰ hʲ iʼ iːʰ k͡p lʲ l̩ mʱ mː m̩ nʱ nʲ n̩ oːʰ pʼ p͡f q rʲ r̝ r̝̊ r̩ sʲ sʷ tʰː tʼ t̪ t͡sʷ t͡sʼ t͡sː t͡ʃʲ t͡ʃː zʷ ¨ ä æː õ ŋ̩ œː œ̃ ǁ ǁʰ ǂ ǂʰ ɐ̃ ɑ̃ ɒ ɖ ɖʰ
+  phone  tokens  n_langs_min  top  top_share  acoustic      generative    classes       
+  a      982342  20           sw   0.185      not_verified  not_measured  vowel         
+  i      599206  22           sw   0.177      not_verified  not_measured  vowel         
+  n      573812  22           de   0.129      not_verified  not_measured  nasal         
+  e      511607  20           es   0.166      not_verified  not_measured  vowel         
+  t      397743  23           de   0.126      not_verified  not_measured  plosive       
+  o      380706  19           it   0.174      not_verified  not_measured  vowel         
+  k      376949  23           sw   0.143      not_verified  not_measured  plosive       
+  s      369158  23           es   0.133      not_verified  not_measured  fricative     
+  l      333058  22           it   0.147      not_verified  not_measured  lateral       
+  u      330452  20           sw   0.166      not_verified  not_measured  vowel         
+  m      311445  23           sw   0.128      not_verified  not_measured  nasal         
+  d      269060  23           de   0.118      not_verified  not_measured  plosive       
+  r      209457  15           it   0.237      not_verified  not_measured  trill_tap     
+  ə      198470  9            nl   0.291      not_verified  not_measured  vowel         
+  j      190371  23           ru   0.133      not_verified  not_measured  approximant   
+  ɛ      170249  14           fr   0.181      not_verified  not_measured  open_mid,vowel
+  b      167052  23           lg   0.226      not_verified  not_measured  plosive       
+  ɾ      163115  13           es   0.221      not_verified  not_measured  trill_tap     
+  ɪ      158368  14           de   0.271      not_verified  not_measured  vowel         
+  p      152798  22           it   0.138      not_verified  not_measured  plosive       
+  w      137735  20           sw   0.26       not_verified  not_measured  approximant   
+  ɡ      137324  22           rw   0.19       not_verified  not_measured  plosive       
+  v      136873  20           ru   0.135      not_verified  not_measured  fricative     
+  z      128998  19           de   0.123      not_verified  not_measured  fricative     
+  h      90939   16           rw   0.154      not_verified  not_measured  fricative     
+  f      84576   22           de   0.205      not_verified  not_measured  fricative     
+  ɔ      82058   11           pl   0.314      not_verified  not_measured  open_mid,vowel
+  ʌ      76163   5            ru   0.684      not_verified  not_measured  vowel         
+  ɨ      65895   4            am   0.431      not_verified  not_measured  vowel         
+  ʊ      61220   10           de   0.343      not_verified  not_measured  vowel         
+  ʃ      56239   19           de   0.187      not_verified  not_measured  fricative     
+  ʁ      49544   2            fr   0.981      not_verified  not_measured  fricative     
+  ɑ      48120   5            ru   0.441      not_verified  not_measured  vowel         
+  ŋ      47845   17           yo   0.209      not_verified  not_measured  nasal         
+  iː     46224   8            de   0.427      not_verified  not_measured  length,vowel  
+  aː     46195   8            nl   0.303      not_verified  not_measured  length,vowel  
+  eː     43423   6            de   0.276      not_verified  not_measured  length,vowel  
+  t͡ʃ    42378   15           sw   0.144      not_verified  not_measured  affricate     
+  ɲ      39160   14           cs   0.213      not_verified  not_measured  nasal         
+  β      38951   3            rw   0.631      not_verified  not_measured  fricative     
+  class              tokens   n_langs_min  phones
+  affricate          113644   21           15    
+  approximant        356926   23           4     
+  aspiration         23353    4            32    
+  click              8395     2            20    
+  ejective           9314     4            6     
+  fricative          1106319  23           28    
+  front_rounded      54605    5            7     
+  implosive          6241     2            2     
+  lateral            381289   23           6     
+  lateral_fricative  4427     2            2     
+  length             237983   13           36    
+  nasal              1000248  23           14    
+  nasal_vowel        49369    5            6     
+  open_mid           283540   14           6     
+  other              2136     1            3     
+  plosive            1641576  23           47    
+  raised_r           4269     1            2     
+  retroflex          3560     1            8     
+  trill_tap          386422   22           6     
+  vowel              4099900  23           57    
+vs reference: 0 identical phone counts; phones 204 vs 78; tokens 9107523 vs 41814904
+VERDICT: INFO

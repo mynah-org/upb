@@ -1,0 +1,23 @@
+{
+  "id": "VI-B-VD-eval",
+  "worker": "dgx1b",
+  "run_id": "VI-B-VD-eval-20261204T150943Z",
+  "started_at": "2026-12-04T14:09:43.027832+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/VI-B-VD-eval-20261204T150943Z VD TRAIN:VI-B-VD-train",
+  "env_keys": [],
+  "timeout_s": 7200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/VI-B-VD-eval-20261204T150943Z VD TRAIN:VI-B-VD-train
+
+label VD delta /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/VI-B-VD-train-20261204T143121Z/train/delta_004000.safetensors
+PREFLIGHT_OK
+access 300 392
+preserve 164 1873
+DONE VD 1873
+JOB_DONE

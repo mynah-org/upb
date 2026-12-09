@@ -1,0 +1,6 @@
+/home/gabriele/fable-upb-staging/regression/kab_contrast/grad_scale.py:58: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  res.append({"g_main": round(gm, 5), "g_twin_w1": round(gt, 5), "hinge": round(float(h), 3), "delta": [round(float(x), 2) for x in d],
+{'g_main': 0.02384, 'g_twin_w1': 56.17059, 'hinge': 8.767, 'delta': [-12.55, 0.82, -2.71, 3.37], 'w_half': 0.00021} 40s
+{'g_main': 0.02522, 'g_twin_w1': 15.04764, 'hinge': 4.544, 'delta': [-3.59, 3.76, 11.03, -0.34], 'w_half': 0.00084} 81s
+{'g_main': 0.02533, 'g_twin_w1': 9.12284, 'hinge': 1.706, 'delta': [2.24, 7.36, 2.94, 6.57], 'w_half': 0.00139} 123s

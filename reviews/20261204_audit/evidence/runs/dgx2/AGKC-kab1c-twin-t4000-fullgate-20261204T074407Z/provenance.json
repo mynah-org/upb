@@ -1,0 +1,23 @@
+{
+  "id": "AGKC-kab1c-twin-t4000-fullgate",
+  "worker": "dgx2",
+  "run_id": "AGKC-kab1c-twin-t4000-fullgate-20261204T074407Z",
+  "started_at": "2026-12-04T06:44:07.703146+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/jobs/adapt_gate.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AGKC-kab1c-twin-t4000-fullgate-20261204T074407Z KC-kab1c-twin-eval kab t4000 t1500 k2c4000",
+  "env_keys": [],
+  "timeout_s": 12600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T07:24:19.918203+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "INCONCLUSIVE",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AGKC-kab1c-twin-t4000-fullgate-20261204T074407Z/results.json",
+  "result_sha256": "72b12ad4fa7bd30ee6262265abdeba22b025eaa3960ee689c6769143401d2488",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "KR5R-preserve-replayonly",
+  "worker": "dgx1",
+  "run_id": "KR5R-preserve-replayonly-20261205T035417Z",
+  "started_at": "2026-12-05T02:54:17.296508+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/enc/kr5r_preserve.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR5R-preserve-replayonly-20261205T035417Z realign=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR2-kab-realign800-20261204T035235Z realign_replay=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR3-kab-realign-replayonly800-20261204T041244Z",
+  "env_keys": [
+    "PAIRINGS"
+  ],
+  "timeout_s": 7200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-05T04:05:32.134003+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR5R-preserve-replayonly-20261205T035417Z/results.json",
+  "result_sha256": "4fbe8ce51f6ddc4577709fe2308d1e4544cb49dae9e53476245ea39a65f7feb0",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

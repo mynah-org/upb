@@ -1,0 +1,648 @@
+{
+ "selection_seed": 20261204,
+ "seeds": [
+  11,
+  12
+ ],
+ "items": [
+  {
+   "role": "eval_replay",
+   "filename": "taf_06796_00019711287",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "failing",
+   "ref_phones": 6,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "tag_05632_01741948007",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "failing",
+   "ref_phones": 6,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_00078730005",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "failing",
+   "ref_phones": 12,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_02020380744",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "failing",
+   "ref_phones": 10,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_replay",
+   "filename": "taf_06796_01211090225",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 12,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_replay",
+   "filename": "taf_06796_01227296171",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 16,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_replay",
+   "filename": "taf_06796_01633104277",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 15,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "tag_05632_02093589900",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_seen_word",
+   "filename": "taf_06796_00480473834",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 16,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_00418445295",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_01054612481",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 10,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_01737054861",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 15,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_01908218385",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_02043662216",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_00294231354",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 16,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_00527415060",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 10,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_00612145708",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 16,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_00622817383",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 14,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_01182512811",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_01249921077",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 10,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_01500001397",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 15,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_01651535483",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_01901493595",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 10,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_novel_word",
+   "filename": "tag_07879_01400142579",
+   "language": "ta",
+   "speaker": "ta-tag07879",
+   "group": "long_ctl",
+   "ref_phones": 72,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_novel_word",
+   "filename": "taf_09705_00798797468",
+   "language": "ta",
+   "speaker": "ta-taf09705",
+   "group": "long_ctl",
+   "ref_phones": 81,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_novel_word",
+   "filename": "taf_06796_00286310711",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "long_ctl",
+   "ref_phones": 29,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_novel_word",
+   "filename": "taf_07894_01872920788",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "group": "long_ctl",
+   "ref_phones": 64,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "taf_06958_01260677182",
+   "language": "ta",
+   "speaker": "ta-taf06958",
+   "group": "long_ctl",
+   "ref_phones": 26,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_seen_word",
+   "filename": "taf_07894_01747959468",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "group": "long_ctl",
+   "ref_phones": 73,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_seen_word",
+   "filename": "taf_07894_00662198144",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "group": "long_ctl",
+   "ref_phones": 66,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_seen_word",
+   "filename": "taf_06958_01878757355",
+   "language": "ta",
+   "speaker": "ta-taf06958",
+   "group": "long_ctl",
+   "ref_phones": 39,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_seen_word",
+   "filename": "tag_09162_00868987309",
+   "language": "ta",
+   "speaker": "ta-tag09162",
+   "group": "long_ctl",
+   "ref_phones": 88,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_seen_word",
+   "filename": "tag_09162_02016717574",
+   "language": "ta",
+   "speaker": "ta-tag09162",
+   "group": "long_ctl",
+   "ref_phones": 68,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_seen_word",
+   "filename": "tag_03191_01557683803",
+   "language": "ta",
+   "speaker": "ta-tag03191",
+   "group": "long_ctl",
+   "ref_phones": 32,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_seen_word",
+   "filename": "tag_09162_01550314369",
+   "language": "ta",
+   "speaker": "ta-tag09162",
+   "group": "long_ctl",
+   "ref_phones": 91,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_seen_word",
+   "filename": "tag_03191_00938139924",
+   "language": "ta",
+   "speaker": "ta-tag03191",
+   "group": "long_ctl",
+   "ref_phones": 29,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_seen_word",
+   "filename": "tag_08288_00288836011",
+   "language": "ta",
+   "speaker": "ta-tag08288",
+   "group": "long_ctl",
+   "ref_phones": 35,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_00625974064",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "long_ctl",
+   "ref_phones": 32,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_00728684509",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "long_ctl",
+   "ref_phones": 22,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06958_01405818442",
+   "language": "ta",
+   "speaker": "ta-taf06958",
+   "group": "long_ctl",
+   "ref_phones": 78,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_09162_01759425783",
+   "language": "ta",
+   "speaker": "ta-tag09162",
+   "group": "long_ctl",
+   "ref_phones": 55,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_07894_01846563648",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "group": "long_ctl",
+   "ref_phones": 60,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_01979770596",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "long_ctl",
+   "ref_phones": 17,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_00545012629",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "long_ctl",
+   "ref_phones": 42,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_08288_01154187906",
+   "language": "ta",
+   "speaker": "ta-tag08288",
+   "group": "long_ctl",
+   "ref_phones": 25,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_09162_00059740683",
+   "language": "ta",
+   "speaker": "ta-tag09162",
+   "group": "long_ctl",
+   "ref_phones": 53,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_07879_01242971471",
+   "language": "ta",
+   "speaker": "ta-tag07879",
+   "group": "long_ctl",
+   "ref_phones": 31,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "fr__10065_10039_000339",
+   "language": "fr",
+   "speaker": "fr-10065",
+   "group": "replay_ctl",
+   "ref_phones": 28,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "am__14305418695085628219",
+   "language": "am",
+   "speaker": "am-utt-14305418695085628219",
+   "group": "replay_ctl",
+   "ref_phones": 23,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "ru__common_voice_ru_31029467",
+   "language": "ru",
+   "speaker": "ru-utt-common_voice_ru_31029467",
+   "group": "replay_ctl",
+   "ref_phones": 25,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "hi__4677670573856724171",
+   "language": "hi",
+   "speaker": "hi-utt-4677670573856724171",
+   "group": "replay_ctl",
+   "ref_phones": 54,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "ha__8581083578727616452",
+   "language": "ha",
+   "speaker": "ha-utt-8581083578727616452",
+   "group": "replay_ctl",
+   "ref_phones": 49,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "et__common_voice_et_18318037",
+   "language": "et",
+   "speaker": "et-utt-common_voice_et_18318037",
+   "group": "replay_ctl",
+   "ref_phones": 62,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "pt__10250_6390_000007",
+   "language": "pt",
+   "speaker": "pt-10250",
+   "group": "replay_ctl",
+   "ref_phones": 57,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "cs__2073502111743124627",
+   "language": "cs",
+   "speaker": "cs-utt-2073502111743124627",
+   "group": "replay_ctl",
+   "ref_phones": 21,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "rw__common_voice_rw_26273352",
+   "language": "rw",
+   "speaker": "rw-utt-common_voice_rw_26273352",
+   "group": "replay_ctl",
+   "ref_phones": 32,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "xh__17770115481932376558",
+   "language": "xh",
+   "speaker": "xh-utt-17770115481932376558",
+   "group": "replay_ctl",
+   "ref_phones": 39,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "zu__7870098371261685212",
+   "language": "zu",
+   "speaker": "zu-utt-7870098371261685212",
+   "group": "replay_ctl",
+   "ref_phones": 31,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "de__2158_2130_000013",
+   "language": "de",
+   "speaker": "de-2158",
+   "group": "replay_ctl",
+   "ref_phones": 39,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "am__7041518801100498339",
+   "language": "am",
+   "speaker": "am-utt-7041518801100498339",
+   "group": "replay_ctl",
+   "ref_phones": 132,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "ha__16746726556399130175",
+   "language": "ha",
+   "speaker": "ha-utt-16746726556399130175",
+   "group": "replay_ctl",
+   "ref_phones": 53,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "yo__2150408803603130300",
+   "language": "yo",
+   "speaker": "yo-utt-2150408803603130300",
+   "group": "replay_ctl",
+   "ref_phones": 25,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "sn__11401089051863058729",
+   "language": "sn",
+   "speaker": "sn-utt-11401089051863058729",
+   "group": "replay_ctl",
+   "ref_phones": 60,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "fr__10065_10039_000100",
+   "language": "fr",
+   "speaker": "fr-10065",
+   "group": "replay_ctl",
+   "ref_phones": 40,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "ko__6433789694781236951",
+   "language": "ko",
+   "speaker": "ko-utt-6433789694781236951",
+   "group": "replay_ctl",
+   "ref_phones": 73,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "yo__14277085242229018677",
+   "language": "yo",
+   "speaker": "yo-utt-14277085242229018677",
+   "group": "replay_ctl",
+   "ref_phones": 35,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "sn__12118563119827332107",
+   "language": "sn",
+   "speaker": "sn-utt-12118563119827332107",
+   "group": "replay_ctl",
+   "ref_phones": 50,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "ru__2036284828248582265",
+   "language": "ru",
+   "speaker": "ru-utt-2036284828248582265",
+   "group": "replay_ctl",
+   "ref_phones": 46,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "fr__7377_5508_000166",
+   "language": "fr",
+   "speaker": "fr-7377",
+   "group": "replay_ctl",
+   "ref_phones": 57,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "en__5195154847000689073",
+   "language": "en",
+   "speaker": "en-utt-5195154847000689073",
+   "group": "replay_ctl",
+   "ref_phones": 35,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "am__3164702392060659431",
+   "language": "am",
+   "speaker": "am-utt-3164702392060659431",
+   "group": "replay_ctl",
+   "ref_phones": 54,
+   "also_failing_other": false
+  }
+ ]
+}

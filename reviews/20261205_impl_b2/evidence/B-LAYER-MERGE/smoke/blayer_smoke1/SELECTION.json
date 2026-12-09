@@ -1,0 +1,16 @@
+{
+ "rule": "PREREG_BLAYER.md frozen rule (see docstring)",
+ "k_max": 6,
+ "rep_frac": 0.25,
+ "eligible_ops": {},
+ "ranked": [],
+ "greedy_trail": [],
+ "selected_ops": [],
+ "status": "NO_SELECTION",
+ "smoke": true,
+ "interference_gap_training_loss": {
+  "ta_M_minus_B11": 0.015082,
+  "kab_M_minus_KC": 0.012831,
+  "rep_M_minus_base": -0.028978
+ }
+}

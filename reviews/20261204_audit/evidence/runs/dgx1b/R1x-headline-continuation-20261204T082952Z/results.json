@@ -1,0 +1,615 @@
+{
+ "name": "Rx1b_headline_cal_continuation_ext",
+ "metric": "per",
+ "pairs": [
+  "upb23_s1-teacher",
+  "upb23_s2-teacher"
+ ],
+ "runs": [
+  "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R1b-headline-cal-continuation-20261203T223900Z",
+  "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R1x-headline-continuation-20261204T082952Z"
+ ],
+ "notes": {
+  "/home/gabriele/fable-upb-staging/regression/eval_recovery/records_R1b_headline_cal_continuation.json": {
+   "stit_observe_audio": "rc=0",
+   "spk_sim": "NOT MEASURED: RuntimeError: Calculated padded input size per channel: (3). Kernel size: (7). Kernel size can't be greater than actual input size"
+  },
+  "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R1x-headline-continuation-20261204T082952Z/records.json": {
+   "stit_observe_audio": "rc=0",
+   "spk_sim": "NOT MEASURED: RuntimeError: Calculated padded input size per channel: (3). Kernel size: (5). Kernel size can't be greater than actual input size"
+  }
+ },
+ "languages": {
+  "calibrated": [
+   "cs",
+   "en"
+  ],
+  "exploratory": []
+ },
+ "items_by_kind": {
+  "cs|continuation": 82,
+  "en|continuation": 90
+ },
+ "primary": {
+  "upb23_s1-teacher": {
+   "calibrated": {
+    "items": 172,
+    "level": {
+     "overlap": {
+      "upb23_s1": 0.2256259374639437,
+      "teacher": 0.20681896850121148
+     },
+     "clean": {
+      "upb23_s1": 0.18899273104880582,
+      "teacher": 0.20358832352601822
+     }
+    },
+    "gap_overlap": 0.018806968962732207,
+    "gap_overlap_ci95": [
+     0.006254011049927007,
+     0.03350242687639107
+    ],
+    "gap_clean": -0.014595592477212399,
+    "gap_clean_ci95": [
+     -0.021511969098615663,
+     -0.007724582903585049
+    ],
+    "did": -0.033402561439944606,
+    "did_ci95": [
+     -0.04901391698942717,
+     -0.019305103568536715
+    ]
+   },
+   "exploratory": null
+  },
+  "upb23_s2-teacher": {
+   "calibrated": {
+    "items": 172,
+    "level": {
+     "overlap": {
+      "upb23_s2": 0.2122995269412715,
+      "teacher": 0.20681896850121148
+     },
+     "clean": {
+      "upb23_s2": 0.19187723549094265,
+      "teacher": 0.20358832352601822
+     }
+    },
+    "gap_overlap": 0.005480558440060013,
+    "gap_overlap_ci95": [
+     -0.00223971761620118,
+     0.014005782323015718
+    ],
+    "gap_clean": -0.011711088035075562,
+    "gap_clean_ci95": [
+     -0.018398512104848958,
+     -0.004784827155001161
+    ],
+    "did": -0.017191646475135575,
+    "did_ci95": [
+     -0.027744051077597098,
+     -0.0072152383999664225
+    ]
+   },
+   "exploratory": null
+  }
+ },
+ "per_language": {
+  "upb23_s1-teacher": {
+   "cs": {
+    "items": 82,
+    "level": {
+     "overlap": {
+      "upb23_s1": 0.27705851890212324,
+      "teacher": 0.2428793371310202
+     },
+     "clean": {
+      "upb23_s1": 0.2101242879337131,
+      "teacher": 0.2331693423096841
+     }
+    },
+    "gap_overlap": 0.034179181771103045,
+    "gap_overlap_ci95": [
+     0.008536462693419025,
+     0.06951651912531445
+    ],
+    "gap_clean": -0.023045054375971014,
+    "gap_clean_ci95": [
+     -0.033082102719693716,
+     -0.013216463845545003
+    ],
+    "did": -0.05722423614707406,
+    "did_ci95": [
+     -0.09201861240317921,
+     -0.03076097540274876
+    ]
+   },
+   "en": {
+    "items": 90,
+    "level": {
+     "overlap": {
+      "upb23_s1": 0.1842872008324662,
+      "teacher": 0.17783558792924037
+     },
+     "clean": {
+      "upb23_s1": 0.17200832466181062,
+      "teacher": 0.17981269510926118
+     }
+    },
+    "gap_overlap": 0.006451612903225823,
+    "gap_overlap_ci95": [
+     -0.004032449236701869,
+     0.01719040438526611
+    ],
+    "gap_clean": -0.007804370447450554,
+    "gap_clean_ci95": [
+     -0.015940303857781515,
+     0.00031433249239086935
+    ],
+    "did": -0.014255983350676377,
+    "did_ci95": [
+     -0.026952873806723607,
+     -0.00021219445448826746
+    ]
+   }
+  },
+  "upb23_s2-teacher": {
+   "cs": {
+    "items": 82,
+    "level": {
+     "overlap": {
+      "upb23_s2": 0.2527187985499741,
+      "teacher": 0.2428793371310202
+     },
+     "clean": {
+      "upb23_s2": 0.21595028482651477,
+      "teacher": 0.2331693423096841
+     }
+    },
+    "gap_overlap": 0.009839461418953893,
+    "gap_overlap_ci95": [
+     -0.004902854091075247,
+     0.024436782995136446
+    ],
+    "gap_clean": -0.017219057483169348,
+    "gap_clean_ci95": [
+     -0.029067582547200956,
+     -0.00704163706101396
+    ],
+    "did": -0.02705851890212324,
+    "did_ci95": [
+     -0.04703813797026936,
+     -0.009973563668035253
+    ]
+   },
+   "en": {
+    "items": 90,
+    "level": {
+     "overlap": {
+      "upb23_s2": 0.17981269510926118,
+      "teacher": 0.17783558792924037
+     },
+     "clean": {
+      "upb23_s2": 0.172528616024974,
+      "teacher": 0.17981269510926118
+     }
+    },
+    "gap_overlap": 0.0019771071800208095,
+    "gap_overlap_ci95": [
+     -0.006477617501576561,
+     0.011417445126501169
+    ],
+    "gap_clean": -0.007284079084287187,
+    "gap_clean_ci95": [
+     -0.01596504211401357,
+     0.001922832458818717
+    ],
+    "did": -0.009261186264307997,
+    "did_ci95": [
+     -0.018753138166032954,
+     0.0008087751460910869
+    ]
+   }
+  }
+ },
+ "secondary": {
+  "upb23_s1-teacher": {
+   "first_phone_err": {
+    "calibrated": {
+     "items": 172,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.30523255813953487,
+       "teacher": 0.2877906976744186
+      },
+      "clean": {
+       "upb23_s1": 0.25,
+       "teacher": 0.29941860465116277
+      }
+     },
+     "gap_overlap": 0.017441860465116255,
+     "gap_overlap_ci95": [
+      -0.04069767441860467,
+      0.07848837209302323
+     ],
+     "gap_clean": -0.04941860465116277,
+     "gap_clean_ci95": [
+      -0.10174418604651164,
+      0.0029069767441860517
+     ],
+     "did": -0.06686046511627902,
+     "did_ci95": [
+      -0.13372093023255816,
+      0.005813953488372076
+     ]
+    },
+    "exploratory": null
+   },
+   "empty": {
+    "calibrated": {
+     "items": 172,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.0436046511627907,
+       "teacher": 0.0
+      },
+      "clean": {
+       "upb23_s1": 0.0,
+       "teacher": 0.0
+      }
+     },
+     "gap_overlap": 0.0436046511627907,
+     "gap_overlap_ci95": [
+      0.02027616279069768,
+      0.06976744186046512
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": -0.0436046511627907,
+     "did_ci95": [
+      -0.06976744186046512,
+      -0.02027616279069774
+     ]
+    },
+    "exploratory": null
+   },
+   "cap": {
+    "calibrated": {
+     "items": 172,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.0,
+       "teacher": 0.014534883720930232
+      },
+      "clean": {
+       "upb23_s1": 0.0,
+       "teacher": 0.00872093023255814
+      }
+     },
+     "gap_overlap": -0.014534883720930232,
+     "gap_overlap_ci95": [
+      -0.029069767441860465,
+      -0.0029069767441860465
+     ],
+     "gap_clean": -0.00872093023255814,
+     "gap_clean_ci95": [
+      -0.023255813953488372,
+      0.0
+     ],
+     "did": 0.005813953488372093,
+     "did_ci95": [
+      -0.014534883720930232,
+      0.023255813953488372
+     ]
+    },
+    "exploratory": null
+   },
+   "trail_s": {
+    "calibrated": {
+     "items": 172,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.30180232558139525,
+       "teacher": 0.7733720930232562
+      },
+      "clean": {
+       "upb23_s1": 0.281627906976744,
+       "teacher": 0.8796511627906982
+      }
+     },
+     "gap_overlap": -0.4715697674418609,
+     "gap_overlap_ci95": [
+      -0.8665813953488377,
+      -0.1377877906976747
+     ],
+     "gap_clean": -0.5980232558139542,
+     "gap_clean_ci95": [
+      -1.0404011627906977,
+      -0.24891279069767439
+     ],
+     "did": -0.1264534883720933,
+     "did_ci95": [
+      -0.6084186046511638,
+      0.3114781976744187
+     ]
+    },
+    "exploratory": null
+   },
+   "near_silent": {
+    "calibrated": {
+     "items": 172,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.04941860465116279,
+       "teacher": 0.005813953488372093
+      },
+      "clean": {
+       "upb23_s1": 0.0,
+       "teacher": 0.0
+      }
+     },
+     "gap_overlap": 0.04360465116279069,
+     "gap_overlap_ci95": [
+      0.020276162790697678,
+      0.06976744186046513
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": -0.04360465116279069,
+     "did_ci95": [
+      -0.06976744186046513,
+      -0.020276162790697737
+     ]
+    },
+    "exploratory": null
+   },
+   "spk_sim": {
+    "calibrated": null,
+    "exploratory": null
+   },
+   "realised": {
+    "calibrated": {
+     "items": 137,
+     "level": {
+      "overlap": {
+       "upb23_s1": 0.916058394160584,
+       "teacher": 0.9416058394160584
+      },
+      "clean": {
+       "upb23_s1": 0.9525547445255474,
+       "teacher": 0.9671532846715328
+      }
+     },
+     "gap_overlap": -0.025547445255474366,
+     "gap_overlap_ci95": [
+      -0.062135036496350445,
+      0.010948905109488982
+     ],
+     "gap_clean": -0.014598540145985384,
+     "gap_clean_ci95": [
+      -0.04014598540145986,
+      0.007299270072992692
+     ],
+     "did": 0.010948905109488982,
+     "did_ci95": [
+      -0.025547445255474588,
+      0.051094890510948954
+     ]
+    },
+    "exploratory": null
+   }
+  },
+  "upb23_s2-teacher": {
+   "first_phone_err": {
+    "calibrated": {
+     "items": 172,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.29941860465116277,
+       "teacher": 0.2877906976744186
+      },
+      "clean": {
+       "upb23_s2": 0.2441860465116279,
+       "teacher": 0.29941860465116277
+      }
+     },
+     "gap_overlap": 0.011627906976744151,
+     "gap_overlap_ci95": [
+      -0.04658430232558142,
+      0.07267441860465118
+     ],
+     "gap_clean": -0.05523255813953487,
+     "gap_clean_ci95": [
+      -0.10755813953488372,
+      -0.0028343023255814124
+     ],
+     "did": -0.06686046511627902,
+     "did_ci95": [
+      -0.1396075581395349,
+      0.0058139534883720765
+     ]
+    },
+    "exploratory": null
+   },
+   "empty": {
+    "calibrated": {
+     "items": 172,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.00872093023255814,
+       "teacher": 0.0
+      },
+      "clean": {
+       "upb23_s2": 0.0,
+       "teacher": 0.0
+      }
+     },
+     "gap_overlap": 0.00872093023255814,
+     "gap_overlap_ci95": [
+      0.0,
+      0.023255813953488372
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": -0.00872093023255814,
+     "did_ci95": [
+      -0.023255813953488372,
+      0.0
+     ]
+    },
+    "exploratory": null
+   },
+   "cap": {
+    "calibrated": {
+     "items": 172,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.005813953488372093,
+       "teacher": 0.014534883720930232
+      },
+      "clean": {
+       "upb23_s2": 0.005813953488372093,
+       "teacher": 0.00872093023255814
+      }
+     },
+     "gap_overlap": -0.00872093023255814,
+     "gap_overlap_ci95": [
+      -0.026162790697674417,
+      0.005813953488372093
+     ],
+     "gap_clean": -0.0029069767441860465,
+     "gap_clean_ci95": [
+      -0.020348837209302327,
+      0.011627906976744186
+     ],
+     "did": 0.005813953488372093,
+     "did_ci95": [
+      -0.01744186046511628,
+      0.02616279069767442
+     ]
+    },
+    "exploratory": null
+   },
+   "trail_s": {
+    "calibrated": {
+     "items": 172,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.7117441860465117,
+       "teacher": 0.7733720930232562
+      },
+      "clean": {
+       "upb23_s2": 0.741279069767442,
+       "teacher": 0.8796511627906982
+      }
+     },
+     "gap_overlap": -0.06162790697674447,
+     "gap_overlap_ci95": [
+      -0.5551511627906982,
+      0.42322238372092985
+     ],
+     "gap_clean": -0.13837209302325626,
+     "gap_clean_ci95": [
+      -0.6201991279069762,
+      0.2894651162790701
+     ],
+     "did": -0.07674418604651179,
+     "did_ci95": [
+      -0.6559244186046511,
+      0.4742020348837213
+     ]
+    },
+    "exploratory": null
+   },
+   "near_silent": {
+    "calibrated": {
+     "items": 172,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.014534883720930232,
+       "teacher": 0.005813953488372093
+      },
+      "clean": {
+       "upb23_s2": 0.0,
+       "teacher": 0.0
+      }
+     },
+     "gap_overlap": 0.00872093023255814,
+     "gap_overlap_ci95": [
+      0.0,
+      0.023255813953488372
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": -0.00872093023255814,
+     "did_ci95": [
+      -0.023255813953488372,
+      0.0
+     ]
+    },
+    "exploratory": null
+   },
+   "spk_sim": {
+    "calibrated": null,
+    "exploratory": null
+   },
+   "realised": {
+    "calibrated": {
+     "items": 137,
+     "level": {
+      "overlap": {
+       "upb23_s2": 0.9379562043795621,
+       "teacher": 0.9416058394160584
+      },
+      "clean": {
+       "upb23_s2": 0.948905109489051,
+       "teacher": 0.9671532846715328
+      }
+     },
+     "gap_overlap": -0.0036496350364962904,
+     "gap_overlap_ci95": [
+      -0.03649635036496346,
+      0.0256386861313868
+     ],
+     "gap_clean": -0.018248175182481785,
+     "gap_clean_ci95": [
+      -0.04744525547445255,
+      0.007299270072992692
+     ],
+     "did": -0.014598540145985495,
+     "did_ci95": [
+      -0.04744525547445255,
+      0.018248175182481785
+     ]
+    },
+    "exploratory": null
+   }
+  }
+ },
+ "verdicts": {
+  "upb23_s1-teacher": {
+   "calibrated": "CHANGED",
+   "exploratory_only": "NOT_MEASURED"
+  },
+  "upb23_s2-teacher": {
+   "calibrated": "INCONCLUSIVE",
+   "exploratory_only": "NOT_MEASURED"
+  }
+ },
+ "verdict": "CHANGED",
+ "rule": "verdict on the calibrated pool: STANDS if DiD 95% CI within +-0.02; CHANGED if CI excludes 0 and |DiD|>0.02; else INCONCLUSIVE. DiD = (X-Y | clean) - (X-Y | overlap).",
+ "evidence": "phone recogniser (wav2vec2-xlsr-53-espeak) + STIT energy estimates + WavLM-SV; no listening",
+ "status": "COMPLETE"
+}

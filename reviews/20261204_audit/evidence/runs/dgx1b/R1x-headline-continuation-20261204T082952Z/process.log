@@ -1,0 +1,143 @@
+{
+  "id": "R1x-headline-continuation",
+  "worker": "dgx1b",
+  "run_id": "R1x-headline-continuation-20261204T082952Z",
+  "started_at": "2026-12-04T07:29:52.478848+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/eval_recovery2/ab_job2.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R1x-headline-continuation-20261204T082952Z R1x_cont Rx1b_headline_cal_continuation_ext per upb23_s1:teacher,upb23_s2:teacher /home/gabriele/fable-upb-staging/regression/eval_recovery/records_R1b_headline_cal_continuation.json upb23_s1=/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed1 upb23_s2=/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed2",
+  "env_keys": [],
+  "timeout_s": 12000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/eval_recovery2/ab_job2.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R1x-headline-continuation-20261204T082952Z R1x_cont Rx1b_headline_cal_continuation_ext per upb23_s1:teacher,upb23_s2:teacher /home/gabriele/fable-upb-staging/regression/eval_recovery/records_R1b_headline_cal_continuation.json upb23_s1=/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed1 upb23_s2=/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed2
+
+missing 0 []
+PREFLIGHT_OK
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+    "max_frames": 375,
+    "voice_sec": 5.0
+  }
+}
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+    }
+  }
+}
+ },
+ "interpretation": "Free phone recognition. PER deltas are paired on identical items; absolute PER is bounded below by the real-speech floor of the language. A target rate is meaningful only where contrast_usable is true."
+}
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+    "max_frames": 375,
+    "voice_sec": 5.0
+  }
+}
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+    }
+  }
+}
+ },
+ "interpretation": "Free phone recognition. PER deltas are paired on identical items; absolute PER is bounded below by the real-speech floor of the language. A target rate is meaningful only where contrast_usable is true."
+}
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/nn/functional.py:6371: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+{"rows": 1440, "notes": {"stit_observe_audio": "rc=0", "spk_sim": "NOT MEASURED: RuntimeError: Calculated padded input size per channel: (3). Kernel size: (5). Kernel size can't be greater than actual input size"}}
+Rx1b_headline_cal_continuation_ext_new  metric=per  verdict=CHANGED
+verdict on the calibrated pool: STANDS if DiD 95% CI within +-0.02; CHANGED if CI excludes 0 and |DiD|>0.02; else INCONCLUSIVE. DiD = (X-Y | clean) - (X-Y | overlap).
+evidence: phone recogniser (wav2vec2-xlsr-53-espeak) + STIT energy estimates + WavLM-SV; no listening
+
+== upb23_s1-teacher: verdict calibrated=CHANGED exploratory-only=NOT_MEASURED
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated       120   0.234   0.213   0.194   0.210   +0.021   -0.016  -0.037 [-0.058, -0.020]
+exploratory      (n<3 or no items)
+cs                60   0.288   0.248   0.213   0.237   +0.039   -0.024  -0.063 [-0.108, -0.027]
+en                60   0.187   0.182   0.177   0.186   +0.005   -0.009  -0.014 [-0.028, +0.001]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  first_phone_err  cal n=120 ovl x/y 0.321/0.279 cln x/y 0.271/0.317 DiD -0.088 [-0.171, -0.008] | exp n/a
+  empty            cal n=120 ovl x/y 0.050/0.000 cln x/y 0.000/0.000 DiD -0.050 [-0.092, -0.017] | exp n/a
+  cap              cal n=120 ovl x/y 0.000/0.017 cln x/y 0.000/0.004 DiD +0.013 [-0.004, +0.029] | exp n/a
+  trail_s          cal n=120 ovl x/y 0.340/0.791 cln x/y 0.251/0.741 DiD -0.040 [-0.551, +0.499] | exp n/a
+  near_silent      cal n=120 ovl x/y 0.058/0.008 cln x/y 0.000/0.000 DiD -0.050 [-0.092, -0.017] | exp n/a
+  spk_sim          cal n/a | exp n/a
+  realised         cal n=93 ovl x/y 0.898/0.941 cln x/y 0.946/0.968 DiD +0.022 [-0.027, +0.075] | exp n/a
+
+== upb23_s2-teacher: verdict calibrated=CHANGED exploratory-only=NOT_MEASURED
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated       120   0.222   0.213   0.194   0.210   +0.009   -0.016  -0.025 [-0.038, -0.012]
+exploratory      (n<3 or no items)
+cs                60   0.264   0.248   0.219   0.237   +0.016   -0.018  -0.034 [-0.058, -0.009]
+en                60   0.185   0.182   0.173   0.186   +0.003   -0.013  -0.017 [-0.030, -0.003]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  first_phone_err  cal n=120 ovl x/y 0.325/0.279 cln x/y 0.263/0.317 DiD -0.100 [-0.183, -0.013] | exp n/a
+  empty            cal n=120 ovl x/y 0.008/0.000 cln x/y 0.000/0.000 DiD -0.008 [-0.025, +0.000] | exp n/a
+  cap              cal n=120 ovl x/y 0.004/0.017 cln x/y 0.004/0.004 DiD +0.013 [-0.008, +0.033] | exp n/a
+  trail_s          cal n=120 ovl x/y 0.702/0.791 cln x/y 0.580/0.741 DiD -0.072 [-0.821, +0.595] | exp n/a
+  near_silent      cal n=120 ovl x/y 0.017/0.008 cln x/y 0.000/0.000 DiD -0.008 [-0.025, +0.000] | exp n/a
+  spk_sim          cal n/a | exp n/a
+  realised         cal n=93 ovl x/y 0.925/0.941 cln x/y 0.935/0.968 DiD -0.016 [-0.059, +0.027] | exp n/a
+
+notes: {"/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R1x-headline-continuation-20261204T082952Z/records.json": {"stit_observe_audio": "rc=0", "spk_sim": "NOT MEASURED: RuntimeError: Calculated padded input size per channel: (3). Kernel size: (5). Kernel size can't be greater than actual input size"}}
+Rx1b_headline_cal_continuation_ext  metric=per  verdict=CHANGED
+verdict on the calibrated pool: STANDS if DiD 95% CI within +-0.02; CHANGED if CI excludes 0 and |DiD|>0.02; else INCONCLUSIVE. DiD = (X-Y | clean) - (X-Y | overlap).
+evidence: phone recogniser (wav2vec2-xlsr-53-espeak) + STIT energy estimates + WavLM-SV; no listening
+
+== upb23_s1-teacher: verdict calibrated=CHANGED exploratory-only=NOT_MEASURED
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated       172   0.226   0.207   0.189   0.204   +0.019   -0.015  -0.033 [-0.049, -0.019]
+exploratory      (n<3 or no items)
+cs                82   0.277   0.243   0.210   0.233   +0.034   -0.023  -0.057 [-0.092, -0.031]
+en                90   0.184   0.178   0.172   0.180   +0.006   -0.008  -0.014 [-0.027, -0.000]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  first_phone_err  cal n=172 ovl x/y 0.305/0.288 cln x/y 0.250/0.299 DiD -0.067 [-0.134, +0.006] | exp n/a
+  empty            cal n=172 ovl x/y 0.044/0.000 cln x/y 0.000/0.000 DiD -0.044 [-0.070, -0.020] | exp n/a
+  cap              cal n=172 ovl x/y 0.000/0.015 cln x/y 0.000/0.009 DiD +0.006 [-0.015, +0.023] | exp n/a
+  trail_s          cal n=172 ovl x/y 0.302/0.773 cln x/y 0.282/0.880 DiD -0.126 [-0.608, +0.311] | exp n/a
+  near_silent      cal n=172 ovl x/y 0.049/0.006 cln x/y 0.000/0.000 DiD -0.044 [-0.070, -0.020] | exp n/a
+  spk_sim          cal n/a | exp n/a
+  realised         cal n=137 ovl x/y 0.916/0.942 cln x/y 0.953/0.967 DiD +0.011 [-0.026, +0.051] | exp n/a
+
+== upb23_s2-teacher: verdict calibrated=INCONCLUSIVE exploratory-only=NOT_MEASURED
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated       172   0.212   0.207   0.192   0.204   +0.005   -0.012  -0.017 [-0.028, -0.007]
+exploratory      (n<3 or no items)
+cs                82   0.253   0.243   0.216   0.233   +0.010   -0.017  -0.027 [-0.047, -0.010]
+en                90   0.180   0.178   0.173   0.180   +0.002   -0.007  -0.009 [-0.019, +0.001]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  first_phone_err  cal n=172 ovl x/y 0.299/0.288 cln x/y 0.244/0.299 DiD -0.067 [-0.140, +0.006] | exp n/a
+  empty            cal n=172 ovl x/y 0.009/0.000 cln x/y 0.000/0.000 DiD -0.009 [-0.023, +0.000] | exp n/a
+  cap              cal n=172 ovl x/y 0.006/0.015 cln x/y 0.006/0.009 DiD +0.006 [-0.017, +0.026] | exp n/a
+  trail_s          cal n=172 ovl x/y 0.712/0.773 cln x/y 0.741/0.880 DiD -0.077 [-0.656, +0.474] | exp n/a
+  near_silent      cal n=172 ovl x/y 0.015/0.006 cln x/y 0.000/0.000 DiD -0.009 [-0.023, +0.000] | exp n/a
+  spk_sim          cal n/a | exp n/a
+  realised         cal n=137 ovl x/y 0.938/0.942 cln x/y 0.949/0.967 DiD -0.015 [-0.047, +0.018] | exp n/a
+
+notes: {"/home/gabriele/fable-upb-staging/regression/eval_recovery/records_R1b_headline_cal_continuation.json": {"stit_observe_audio": "rc=0", "spk_sim": "NOT MEASURED: RuntimeError: Calculated padded input size per channel: (3). Kernel size: (7). Kernel size can't be greater than actual input size"}, "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R1x-headline-continuation-20261204T082952Z/records.json": {"stit_observe_audio": "rc=0", "spk_sim": "NOT MEASURED: RuntimeError: Calculated padded input size per channel: (3). Kernel size: (5). Kernel size can't be greater than actual input size"}}
+ALL_DONE

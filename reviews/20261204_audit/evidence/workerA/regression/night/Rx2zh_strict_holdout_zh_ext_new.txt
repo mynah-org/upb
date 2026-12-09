@@ -1,0 +1,39 @@
+Rx2zh_strict_holdout_zh_ext_new  metric=realised  verdict=CHANGED
+verdict on the calibrated pool: STANDS if DiD 95% CI within +-0.02; CHANGED if CI excludes 0 and |DiD|>0.02; else INCONCLUSIVE. DiD = (X-Y | clean) - (X-Y | overlap).
+evidence: phone recogniser (wav2vec2-xlsr-53-espeak) + STIT energy estimates + WavLM-SV; no listening
+
+== strict3-strict3shuf: verdict calibrated=CHANGED exploratory-only=NOT_MEASURED
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated       200   0.848   0.058   0.855   0.013   +0.790   +0.843  +0.052 [+0.003, +0.105]
+exploratory      (n<3 or no items)
+cs                83   0.705   0.048   0.747   0.012   +0.657   +0.735  +0.078 [-0.015, +0.175]
+en                83   0.964   0.090   0.946   0.018   +0.873   +0.928  +0.054 [+0.000, +0.108]
+fr                14   0.857   0.000   0.929   0.000   +0.857   +0.929  +0.071 [+0.000, +0.179]
+it                20   0.950   0.000   0.875   0.000   +0.950   +0.875  -0.075 [-0.225, +0.025]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  per              cal n=203 ovl x/y 0.205/0.261 cln x/y 0.196/0.260 DiD -0.008 [-0.034, +0.016] | exp n/a
+  first_phone_err  cal n=203 ovl x/y 0.197/0.264 cln x/y 0.219/0.249 DiD +0.037 [-0.010, +0.081] | exp n/a
+  empty            cal n=203 ovl x/y 0.005/0.017 cln x/y 0.000/0.000 DiD +0.012 [-0.005, +0.032] | exp n/a
+  cap              cal n=203 ovl x/y 0.000/0.000 cln x/y 0.000/0.005 DiD -0.005 [-0.012, +0.000] | exp n/a
+  trail_s          cal n=203 ovl x/y 0.167/0.393 cln x/y 0.267/0.468 DiD +0.025 [-0.155, +0.221] | exp n/a
+  near_silent      cal n=203 ovl x/y 0.005/0.017 cln x/y 0.000/0.000 DiD +0.012 [-0.005, +0.032] | exp n/a
+  spk_sim          cal n=200 ovl x/y 0.949/0.947 cln x/y 0.943/0.943 DiD -0.003 [-0.007, +0.001] | exp n/a
+
+== strict3-teacher: verdict calibrated=INCONCLUSIVE exploratory-only=NOT_MEASURED
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated       200   0.848   0.917   0.855   0.938   -0.070   -0.083  -0.013 [-0.057, +0.035]
+exploratory      (n<3 or no items)
+cs                83   0.705   0.825   0.747   0.880   -0.120   -0.133  -0.012 [-0.108, +0.084]
+en                83   0.964   0.976   0.946   0.970   -0.012   -0.024  -0.012 [-0.054, +0.036]
+fr                14   0.857   1.000   0.929   1.000   -0.143   -0.071  +0.071 [+0.000, +0.179]
+it                20   0.950   1.000   0.875   1.000   -0.050   -0.125  -0.075 [-0.225, +0.025]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  per              cal n=203 ovl x/y 0.205/0.190 cln x/y 0.196/0.186 DiD -0.005 [-0.020, +0.012] | exp n/a
+  first_phone_err  cal n=203 ovl x/y 0.197/0.209 cln x/y 0.219/0.217 DiD +0.015 [-0.034, +0.067] | exp n/a
+  empty            cal n=203 ovl x/y 0.005/0.000 cln x/y 0.000/0.000 DiD -0.005 [-0.012, +0.000] | exp n/a
+  cap              cal n=203 ovl x/y 0.000/0.015 cln x/y 0.000/0.012 DiD +0.002 [-0.012, +0.020] | exp n/a
+  trail_s          cal n=203 ovl x/y 0.167/0.766 cln x/y 0.267/0.773 DiD +0.093 [-0.325, +0.532] | exp n/a
+  near_silent      cal n=203 ovl x/y 0.005/0.000 cln x/y 0.000/0.000 DiD -0.005 [-0.012, +0.000] | exp n/a
+  spk_sim          cal n=203 ovl x/y 0.949/0.940 cln x/y 0.941/0.941 DiD -0.008 [-0.013, -0.002] | exp n/a
+
+notes: {"/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R2x-strict-holdout-zh-20261204T085825Z/records.json": {"stit_observe_audio": "rc=0", "spk_sim": "WavLM-base-plus-sv cosine, generated vs real target recording, device cuda"}}

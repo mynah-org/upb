@@ -1,0 +1,14 @@
+0 1150 {'ok': 1} 1
+100 1150 {'ok': 101, 'flagged_or_no_flags': 2} 58
+200 1150 {'ok': 201, 'flagged_or_no_flags': 2} 102
+300 1150 {'ok': 301, 'flagged_or_no_flags': 4} 136
+400 1150 {'ok': 401, 'flagged_or_no_flags': 4} 172
+500 1150 {'ok': 501, 'flagged_or_no_flags': 4} 201
+600 1150 {'ok': 601, 'flagged_or_no_flags': 6} 225
+700 1150 {'ok': 701, 'flagged_or_no_flags': 6} 256
+800 1150 {'ok': 801, 'flagged_or_no_flags': 8} 292
+900 1150 {'ok': 901, 'flagged_or_no_flags': 8} 347
+1000 1150 {'ok': 1001, 'flagged_or_no_flags': 10} 412
+1100 1150 {'ok': 1101, 'flagged_or_no_flags': 10} 490
+{"ok": 1150, "flagged_or_no_flags": 10}
+U7_INLANG_SCORE_DONE

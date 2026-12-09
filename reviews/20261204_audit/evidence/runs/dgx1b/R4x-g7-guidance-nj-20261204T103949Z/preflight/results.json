@@ -1,0 +1,289 @@
+{
+  "status": "COMPLETE",
+  "schema": "upb-cpe-heldout-free-running/1",
+  "effective_config": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  },
+  "serving_defaults": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  },
+  "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "holdout": "ɲ",
+  "probe": true,
+  "arm_holdouts": {
+    "base3s4": [
+      "ɡ",
+      "ɲ",
+      "ʒ"
+    ],
+    "s4g2": [
+      "ɡ",
+      "ʒ"
+    ],
+    "s4g0": [
+      "ɡ",
+      "ʒ"
+    ]
+  },
+  "neighbour": "n",
+  "models": {
+    "teacher": {},
+    "base3s4": {
+      "run_dir": "/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/N5-cpe23-strict3s4-factorized-20261203T020010Z",
+      "arm": "contextual_factorized",
+      "checkpoint_sha256": "6183ecd3c9a4a5990f4a991ba8a629acaf271d27958ee4ef4061ae0b2a2a8e16",
+      "steps": 6000,
+      "held": [
+        "ɡ",
+        "ɲ",
+        "ʒ"
+      ],
+      "cpe_parameters": 895233
+    },
+    "s4g2": {
+      "run_dir": "/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/G7-nj-gd-strict3s4-g2-20261203T055814Z",
+      "arm": "contextual_factorized",
+      "checkpoint_sha256": "adcb4ff661e18ae4a8dcf7d930874b9243a5e9e0a71cfe8ffe77200a4cb07e27",
+      "steps": 800,
+      "held": [
+        "ɡ",
+        "ʒ"
+      ],
+      "cpe_parameters": 895233
+    },
+    "s4g0": {
+      "run_dir": "/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/G7b-nj-gd-strict3s4-g0-20261203T065535Z",
+      "arm": "contextual_factorized",
+      "checkpoint_sha256": "7a3f5836780102c86b199252c03fb435046910a402cd649b2ad4535b5ff7997c",
+      "steps": 800,
+      "held": [
+        "ɡ",
+        "ʒ"
+      ],
+      "cpe_parameters": 895233
+    }
+  },
+  "items": {
+    "per_role": {
+      "heldout": 1,
+      "seen": 1
+    },
+    "per_role_language": {
+      "heldout|es": 1,
+      "seen|cs": 1
+    }
+  },
+  "seeds": [
+    11
+  ],
+  "references": [
+    {
+      "filename": "cs__common_voice_cs_22956793",
+      "language": "cs",
+      "ipa": "po dvˈa dnˈi ˈaː dvjˈe nˈot͡si",
+      "audio": "/home/gabriele/fable-upb-staging/data/eval_clean2/build_v2/target/cs__common_voice_cs_22956793.wav",
+      "target": {
+        "ref_index": 6,
+        "want": "n",
+        "avoid": "ɲ"
+      }
+    },
+    {
+      "filename": "es__11670_10604_000082",
+      "language": "es",
+      "ipa": "ˈeɾan tˈaβlas maðˈeɾas kˈe siɾβjˈeɾon ˈa lˈos ˈombɾes ˈen ˈeʎas ˈal kemˈaɾse seɲˈales sˈe beˈian dˈe alɣˈun klˈaβo i ˈel klˈaβo mˈismo ˈa bˈeθes kˈe sˈe ˌenθendˈia",
+      "audio": "/home/gabriele/frankenstein-lab/phon/mls_esv/audio/11670_10604_000082.flac",
+      "target": {
+        "ref_index": 55,
+        "want": "ɲ",
+        "avoid": "n"
+      }
+    }
+  ],
+  "records": [
+    {
+      "condition": "teacher@seen",
+      "model": "teacher",
+      "role": "seen",
+      "filename": "cs__common_voice_cs_22956793",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_22956793",
+      "ipa": "po dvˈa dnˈi ˈaː dvjˈe nˈot͡si",
+      "seed": 11,
+      "file": "wav/teacher__seen__cs__common_voice_cs_22956793__s11.wav",
+      "frames": 36,
+      "hit_max_frames": false,
+      "duration_s": 2.88,
+      "target": {
+        "ref_index": 6,
+        "want": "n",
+        "avoid": "ɲ"
+      },
+      "elapsed_s": 0.6252243518829346
+    },
+    {
+      "condition": "base3s4@seen",
+      "model": "base3s4",
+      "role": "seen",
+      "filename": "cs__common_voice_cs_22956793",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_22956793",
+      "ipa": "po dvˈa dnˈi ˈaː dvjˈe nˈot͡si",
+      "seed": 11,
+      "file": "wav/base3s4__seen__cs__common_voice_cs_22956793__s11.wav",
+      "frames": 26,
+      "hit_max_frames": false,
+      "duration_s": 2.08,
+      "target": {
+        "ref_index": 6,
+        "want": "n",
+        "avoid": "ɲ"
+      },
+      "elapsed_s": 0.45149803161621094,
+      "segment_length": 17,
+      "cpe_prefill_ms": 78.8027320522815
+    },
+    {
+      "condition": "s4g2@seen",
+      "model": "s4g2",
+      "role": "seen",
+      "filename": "cs__common_voice_cs_22956793",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_22956793",
+      "ipa": "po dvˈa dnˈi ˈaː dvjˈe nˈot͡si",
+      "seed": 11,
+      "file": "wav/s4g2__seen__cs__common_voice_cs_22956793__s11.wav",
+      "frames": 25,
+      "hit_max_frames": false,
+      "duration_s": 2.0,
+      "target": {
+        "ref_index": 6,
+        "want": "n",
+        "avoid": "ɲ"
+      },
+      "elapsed_s": 0.35727429389953613,
+      "segment_length": 17,
+      "cpe_prefill_ms": 1.2085310881957412
+    },
+    {
+      "condition": "s4g0@seen",
+      "model": "s4g0",
+      "role": "seen",
+      "filename": "cs__common_voice_cs_22956793",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_22956793",
+      "ipa": "po dvˈa dnˈi ˈaː dvjˈe nˈot͡si",
+      "seed": 11,
+      "file": "wav/s4g0__seen__cs__common_voice_cs_22956793__s11.wav",
+      "frames": 26,
+      "hit_max_frames": false,
+      "duration_s": 2.08,
+      "target": {
+        "ref_index": 6,
+        "want": "n",
+        "avoid": "ɲ"
+      },
+      "elapsed_s": 0.37154078483581543,
+      "segment_length": 17,
+      "cpe_prefill_ms": 1.1597470147535205
+    },
+    {
+      "condition": "teacher@heldout",
+      "model": "teacher",
+      "role": "heldout",
+      "filename": "es__11670_10604_000082",
+      "language": "es",
+      "speaker": "es-11670",
+      "ipa": "ˈeɾan tˈaβlas maðˈeɾas kˈe siɾβjˈeɾon ˈa lˈos ˈombɾes ˈen ˈeʎas ˈal kemˈaɾse seɲˈales sˈe beˈian dˈe alɣˈun klˈaβo i ˈel klˈaβo mˈismo ˈa bˈeθes kˈe sˈe ˌenθendˈia",
+      "seed": 11,
+      "file": "wav/teacher__heldout__es__11670_10604_000082__s11.wav",
+      "frames": 130,
+      "hit_max_frames": false,
+      "duration_s": 10.4,
+      "target": {
+        "ref_index": 55,
+        "want": "ɲ",
+        "avoid": "n"
+      },
+      "elapsed_s": 1.8453752994537354
+    },
+    {
+      "condition": "base3s4@heldout",
+      "model": "base3s4",
+      "role": "heldout",
+      "filename": "es__11670_10604_000082",
+      "language": "es",
+      "speaker": "es-11670",
+      "ipa": "ˈeɾan tˈaβlas maðˈeɾas kˈe siɾβjˈeɾon ˈa lˈos ˈombɾes ˈen ˈeʎas ˈal kemˈaɾse seɲˈales sˈe beˈian dˈe alɣˈun klˈaβo i ˈel klˈaβo mˈismo ˈa bˈeθes kˈe sˈe ˌenθendˈia",
+      "seed": 11,
+      "file": "wav/base3s4__heldout__es__11670_10604_000082__s11.wav",
+      "frames": 154,
+      "hit_max_frames": false,
+      "duration_s": 12.32,
+      "target": {
+        "ref_index": 55,
+        "want": "ɲ",
+        "avoid": "n"
+      },
+      "elapsed_s": 2.0725584030151367,
+      "segment_length": 110,
+      "cpe_prefill_ms": 2.2661329712718725
+    },
+    {
+      "condition": "s4g2@heldout",
+      "model": "s4g2",
+      "role": "heldout",
+      "filename": "es__11670_10604_000082",
+      "language": "es",
+      "speaker": "es-11670",
+      "ipa": "ˈeɾan tˈaβlas maðˈeɾas kˈe siɾβjˈeɾon ˈa lˈos ˈombɾes ˈen ˈeʎas ˈal kemˈaɾse seɲˈales sˈe beˈian dˈe alɣˈun klˈaβo i ˈel klˈaβo mˈismo ˈa bˈeθes kˈe sˈe ˌenθendˈia",
+      "seed": 11,
+      "file": "wav/s4g2__heldout__es__11670_10604_000082__s11.wav",
+      "frames": 126,
+      "hit_max_frames": false,
+      "duration_s": 10.08,
+      "target": {
+        "ref_index": 55,
+        "want": "ɲ",
+        "avoid": "n"
+      },
+      "elapsed_s": 1.6917150020599365,
+      "segment_length": 110,
+      "cpe_prefill_ms": 2.3027569986879826
+    },
+    {
+      "condition": "s4g0@heldout",
+      "model": "s4g0",
+      "role": "heldout",
+      "filename": "es__11670_10604_000082",
+      "language": "es",
+      "speaker": "es-11670",
+      "ipa": "ˈeɾan tˈaβlas maðˈeɾas kˈe siɾβjˈeɾon ˈa lˈos ˈombɾes ˈen ˈeʎas ˈal kemˈaɾse seɲˈales sˈe beˈian dˈe alɣˈun klˈaβo i ˈel klˈaβo mˈismo ˈa bˈeθes kˈe sˈe ˌenθendˈia",
+      "seed": 11,
+      "file": "wav/s4g0__heldout__es__11670_10604_000082__s11.wav",
+      "frames": 133,
+      "hit_max_frames": false,
+      "duration_s": 10.64,
+      "target": {
+        "ref_index": 55,
+        "want": "ɲ",
+        "avoid": "n"
+      },
+      "elapsed_s": 1.8081939220428467,
+      "segment_length": 110,
+      "cpe_prefill_ms": 2.2013969719409943
+    }
+  ]
+}

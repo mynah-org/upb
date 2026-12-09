@@ -1,0 +1,13 @@
+{
+ "harness": "VALID",
+ "pairs": {
+  "base=base": {
+   "pairs": 1140,
+   "identical_all": 1.0,
+   "identical_ref_gt8": 1.0,
+   "n_ref_gt8": 1140,
+   "le3_new": 0,
+   "le3_ref": 0
+  }
+ }
+}

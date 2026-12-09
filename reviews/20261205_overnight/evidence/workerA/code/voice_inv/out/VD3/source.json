@@ -1,0 +1,6 @@
+{
+ "label": "VD3",
+ "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A40F-train-d-20261205T020846Z/train/delta_001500.safetensors",
+ "gen_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A40F-eval-d-20261205T024323Z/gen",
+ "scoring": "OK"
+}

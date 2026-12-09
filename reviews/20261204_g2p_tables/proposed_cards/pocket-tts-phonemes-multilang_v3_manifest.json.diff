@@ -1,0 +1,12 @@
+--- a/manifest.json (branch v3)
++++ b/manifest.json (branch v3)
+@@ -62,7 +62,8 @@
+   "licences": {
+     "weights": "CC-BY-4.0 derivative of kyutai/pocket-tts",
+     "tokenizer": "MIT AfriSpeech/africa-tts",
+-    "xh_sn_g2p": "see source project provenance"
++    "xh_sn_g2p": "MIT rule tables of mynah-s2s (labs/phoneme_tts/g2p), the versions shipped in g2p/",
++    "label_provenance": "zu yo ha lg rw training IPA from africa-g2p 0.3.5, reproduced by the MIT rule tables; sw am from espeak-ng 1.51; xh sn from the MIT rule tables"
+   },
+   "code": "https://github.com/mynah-org/mynah-s2s",
+   "revision": "v3-mixed23-n-14250",

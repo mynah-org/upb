@@ -1,0 +1,7 @@
+{
+  "stitch_frames": 36,
+  "noise_floor": 0.0,
+  "frame_rate": 12.5,
+  "weights_path": "/home/gabriele/frankenstein-lab/f2-setup-15/hf/hub/models--kyutai--pocket-tts/snapshots/db04f0e653473e5c7333c69686ac92b7460b0c1d/languages/english_2026-09_24l/model.safetensors",
+  "mimi_hash": "29335a056899c615a95664894c691222d4eb3b2c060009bacbaf0f676cb8ce2b"
+}

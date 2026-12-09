@@ -1,0 +1,23 @@
+{
+  "id": "PX-sel-kab",
+  "worker": "dgx2",
+  "run_id": "PX-sel-kab-20261204T121731Z",
+  "started_at": "2026-12-04T11:17:31.046553+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/power_x/px_jobs.sh select /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-sel-kab-20261204T121731Z kab",
+  "env_keys": [],
+  "timeout_s": 600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T11:17:33.073646+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "FAIL",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-sel-kab-20261204T121731Z/results.json",
+  "result_sha256": "a059dcc422a2029520d34c71634a9d26919e2d69307d8f6af5dbe468dd04cc5b",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

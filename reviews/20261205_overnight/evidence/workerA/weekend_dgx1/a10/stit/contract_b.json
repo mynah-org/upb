@@ -1,0 +1,193 @@
+{
+ "allowed": [],
+ "checks": [
+  {
+   "check": "relation",
+   "findings": 0,
+   "note": "",
+   "outcome": "PASS",
+   "what": "prompt-target relation of every row"
+  },
+  {
+   "check": "boundary",
+   "findings": 0,
+   "note": "no continuation row",
+   "outcome": "UNSUPPORTED",
+   "what": "continuation boundaries (gap, prompt / target duration, cut: estimate)"
+  },
+  {
+   "check": "transcript",
+   "findings": 237,
+   "note": "",
+   "outcome": "WARN",
+   "what": "target transcript consistency (heuristics)"
+  },
+  {
+   "check": "speaker",
+   "findings": 0,
+   "note": "",
+   "outcome": "PASS",
+   "what": "prompt speaker == target speaker"
+  },
+  {
+   "check": "composition",
+   "findings": 0,
+   "note": "",
+   "outcome": "PASS",
+   "what": "relation classes per role and language"
+  },
+  {
+   "check": "integrity",
+   "findings": 0,
+   "note": "",
+   "outcome": "PASS",
+   "what": "paths and audio"
+  }
+ ],
+ "composition": [
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 1168,
+   "lang": "ar",
+   "n": 1168,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "all",
+   "unknown": 0
+  },
+  {
+   "continuation": 0,
+   "different_speaker": 0,
+   "independent_same_speaker": 1183,
+   "lang": "kab",
+   "n": 1183,
+   "no_prompt": 0,
+   "overlapping": 0,
+   "overlapping_share": 0.0,
+   "reversed_segments": 0,
+   "role": "all",
+   "unknown": 0
+  }
+ ],
+ "config": {
+  "cut_window_s": 0.04,
+  "duration_slack_s": 0.05,
+  "max_gap_s": 1.0,
+  "min_target_s": 0.5,
+  "prompt_s": [
+   2.0,
+   10.0
+  ],
+  "rate_factor": 1.6,
+  "rate_min_rows": 8,
+  "tol_s": 0.02
+ },
+ "evaluator": {
+  "name": "training_contract",
+  "version": "1"
+ },
+ "findings": [
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 10",
+    "line 13",
+    "line 18",
+    "line 20",
+    "line 22"
+   ],
+   "group": "kab",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "129 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 2.556 transcript units per target second vs the language median 5.587 (x0.46); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 129
+  },
+  {
+   "action": "check that the transcript matches the target segment",
+   "check": "transcript.rate_outlier_heuristic",
+   "evidence": "STATISTICAL",
+   "examples": [
+    "line 1186",
+    "line 1190",
+    "line 1209",
+    "line 1220",
+    "line 1226"
+   ],
+   "group": "ar",
+   "kind": "statistical",
+   "level": "WARNING",
+   "message": "108 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 3.276 transcript units per target second vs the language median 7.062 (x0.46); a transcript of the whole recording on a shorter target gives a high rate (first example)",
+   "value": 108
+  }
+ ],
+ "header": {
+  "command": "training-contract",
+  "inputs": [
+   {
+    "bytes": 2211556,
+    "path": "/home/gabriele/fable-upb-staging/weekend/donor/u7_b/target_only.jsonl",
+    "sha256": "d610c9cd84e4f267ce8a48383ef73af057be59f8c0e6d21869c9eafa65e48086"
+   }
+  ],
+  "params": {
+   "allow": null,
+   "config": null,
+   "fields": null,
+   "manifest": "/home/gabriele/fable-upb-staging/weekend/donor/u7_b/target_only.jsonl",
+   "manifest_only": false,
+   "policy": "backbone",
+   "rows_out": null
+  },
+  "schema": "stit.report/1",
+  "tool": "stit",
+  "tool_version": "0.1.0"
+ },
+ "kind": "training_contract",
+ "manifest": "/home/gabriele/fable-upb-staging/weekend/donor/u7_b/target_only.jsonl",
+ "mode": "audio",
+ "not_measured": [],
+ "policy": "backbone",
+ "policy_levels": {
+  "continuation": "PASS",
+  "different_speaker": "FAIL",
+  "independent_same_speaker": "PASS",
+  "no_prompt": "INFO",
+  "overlapping": "FAIL",
+  "reversed_segments": "WARNING",
+  "unknown": "NOT_MEASURED"
+ },
+ "relation_shares": {
+  "continuation": 0.0,
+  "different_speaker": 0.0,
+  "independent_same_speaker": 1.0,
+  "no_prompt": 0.0,
+  "overlapping": 0.0,
+  "reversed_segments": 0.0,
+  "unknown": 0.0
+ },
+ "relations": {
+  "continuation": 0,
+  "different_speaker": 0,
+  "independent_same_speaker": 2351,
+  "no_prompt": 0,
+  "overlapping": 0,
+  "reversed_segments": 0,
+  "unknown": 0
+ },
+ "rows": 2351,
+ "speaker_check": {
+  "same": 2351
+ },
+ "tool": "stit",
+ "transcript_heuristics": {
+  "rate_rows": 2351,
+  "rate_unit": "stit.ipa-seg/1 segments per target second"
+ },
+ "verdict": "WARNING",
+ "version": "0.1.0"
+}

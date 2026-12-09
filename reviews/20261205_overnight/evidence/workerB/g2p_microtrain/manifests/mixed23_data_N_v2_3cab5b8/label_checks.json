@@ -1,0 +1,1158 @@
+{
+ "code": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/code-g2p-3cab5b8",
+ "frontend_file": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/code-g2p-3cab5b8/hybrid/tts/phonemes/frontend.py",
+ "langs": [
+  "am",
+  "ha",
+  "lg",
+  "rw",
+  "sn",
+  "sw",
+  "xh",
+  "yo",
+  "zu"
+ ],
+ "parity": {
+  "NEW": {
+   "am": {
+    "utts": 2057,
+    "utts_same": 2057,
+    "words": 33537,
+    "words_same": 33537,
+    "utt_agreement": 1.0,
+    "word_agreement": 1.0,
+    "examples": []
+   },
+   "ha": {
+    "utts": 2368,
+    "utts_same": 2368,
+    "words": 54348,
+    "words_same": 54348,
+    "utt_agreement": 1.0,
+    "word_agreement": 1.0,
+    "examples": []
+   },
+   "lg": {
+    "utts": 11582,
+    "utts_same": 11582,
+    "words": 88140,
+    "words_same": 88140,
+    "utt_agreement": 1.0,
+    "word_agreement": 1.0,
+    "examples": []
+   },
+   "rw": {
+    "utts": 13494,
+    "utts_same": 13494,
+    "words": 89921,
+    "words_same": 89921,
+    "utt_agreement": 1.0,
+    "word_agreement": 1.0,
+    "examples": []
+   },
+   "sn": {
+    "utts": 1880,
+    "utts_same": 1880,
+    "words": 29280,
+    "words_same": 29280,
+    "utt_agreement": 1.0,
+    "word_agreement": 1.0,
+    "examples": []
+   },
+   "sw": {
+    "utts": 14952,
+    "utts_same": 14952,
+    "words": 156165,
+    "words_same": 156165,
+    "utt_agreement": 1.0,
+    "word_agreement": 1.0,
+    "examples": []
+   },
+   "xh": {
+    "utts": 2598,
+    "utts_same": 2598,
+    "words": 37398,
+    "words_same": 37398,
+    "utt_agreement": 1.0,
+    "word_agreement": 1.0,
+    "examples": []
+   },
+   "yo": {
+    "utts": 1883,
+    "utts_same": 1883,
+    "words": 44283,
+    "words_same": 44283,
+    "utt_agreement": 1.0,
+    "word_agreement": 1.0,
+    "examples": []
+   },
+   "zu": {
+    "utts": 1776,
+    "utts_same": 1776,
+    "words": 24585,
+    "words_same": 24585,
+    "utt_agreement": 1.0,
+    "word_agreement": 1.0,
+    "examples": []
+   }
+  },
+  "OLD": {
+   "am": {
+    "utts": 2057,
+    "utts_same": 132,
+    "words": 33451,
+    "words_same": 27087,
+    "utt_agreement": 0.06417,
+    "word_agreement": 0.80975,
+    "examples": [
+     {
+      "orth": "ጀርመን ጥቃቱን “ኦፕሬሽን ሲላየን” ብላ ሰየመችው። የእንግሊዝ የጦር ኃይሉ ከባድ መሳሪያዎች እና አቅርቦቶች ከደንከርክ ሲለቅ ጠፍተው ስለነበር፣ ጦር ኃይሉ ደ",
+      "label": "d͡ʒərɨmən tʼɨkʼatun ʔopɨreʃɨn silajən bɨla səjəmət͡ʃɨw jəʔɨnɨɡɨliz jətʼor hajɨlu kəβad məsarijawot͡ʃ",
+      "frontend": "d͡ʒərɨmən t`ɨk`atun ʔopɨreʃɨn silajən bɨla səjəmət͡ʃɨw jəʔɨnɨɡɨliz jət`or hajɨlu kəβad məsarijawot͡ʃ"
+     },
+     {
+      "orth": "ምንም እንኳን ዊንፍሬይ በስንብቷ እያነባች ብትሆንም፤ ተመልሳ እንደምትመጣ ለአድናቂዎቿ ግልፅ አድርጋለች፡፡",
+      "label": "mɨnɨm ʔɨnɨkwan winɨfɨrej bəsɨnɨβɨtwa ʔɨjanəβat͡ʃ bɨtɨhonɨm təməlɨsa ʔɨnɨdəmɨtɨmətʼa ləʔadɨnakʼiwot͡ʃ",
+      "frontend": "mɨnɨm ʔɨnɨkwan winɨfɨrej bəsɨnɨβɨtwa ʔɨjanəβat͡ʃ bɨtɨhonɨm təməlɨsa ʔɨnɨdəmɨtɨmət`a ləʔadɨnak`iwot͡ʃ"
+     },
+     {
+      "orth": "በሮጋላንድ እና አግደር እነዚህ አብዛኛውን ጊዜ “ሄይ” ይባላሉ ማለትም በቁጥቋጦ የተሸፈነ ዛፍ የለሽ ደጋ መሬት ማለት ነው።",
+      "label": "bəroɡalanɨd ʔɨna ʔaɡɨdər ʔɨnəziç ʔaβɨzaɲawɨn ɡize hej jɨβalalu malətɨm bəkʼutʼɨkʼwatʼo jətəʃəfənə za",
+      "frontend": "bəroɡalanɨd ʔɨna ʔaɡɨdər ʔɨnəzih ʔaβɨzaɲawɨn ɡize hej jɨβalalu malətɨm bək`ut`ɨk`wat`o jətəʃəfənə za"
+     },
+     {
+      "orth": "በሐሙሱ የቶኪዮ ጨዋታ ትርኢት መክፈቻ አቅርቦት ላይ የኒንቴንዶ ፕሬዝደንት ሳቶሩ ኢዋታ የኩባንያውን አዲሱን የኒንቴንዶ ሬቮሉሽን መሳሪያ ተቆጣጣሪውን ዲዛይን አ",
+      "label": "bəhamusu jətokijo t͡ʃʼəwata tɨrɨʔit məkɨfət͡ʃa ʔakʼɨrɨβot laj jəninɨtenɨdo pɨrezɨdənɨt satoru ʔiwata",
+      "frontend": "bəhamusu jətokijo t͡ʃ`əwata tɨrɨʔit məkɨfət͡ʃa ʔak`ɨrɨβot laj jəninɨtenɨdo pɨrezɨdənɨt satoru ʔiwata"
+     },
+     {
+      "orth": "ሊጊንስ የአባቱን ፈለግ በመከተል የሕክምና ስራ ውስጥ ተቀላቀለ።",
+      "label": "liɡinɨs jəʔaβatun fələɡ bəməkətəl jəhɨkɨmɨna sɨra wɨsɨtʼ təkʼəlakʼələ",
+      "frontend": "liɡinɨs jəʔaβatun fələɡ bəməkətəl jəhɨkɨmɨna sɨra wɨsɨt` tək`əlak`ələ"
+     }
+    ]
+   },
+   "ha": {
+    "utts": 2368,
+    "utts_same": 22,
+    "words": 54311,
+    "words_same": 42932,
+    "utt_agreement": 0.00929,
+    "word_agreement": 0.79048,
+    "examples": [
+     {
+      "orth": "Ɓangarorin da suka fi samar da aiki su ne ayyukan ƙwararru, gwamnati, fannin kudi, ciniki, da yawon ",
+      "label": "ɓanɡaɾoɾin da suka fi samaɾ da aiki su ne ajjukan kʼwaɾaɾɾu ɡwamnati fannin kudi t͡ʃiniki da jawon b",
+      "frontend": "ɓangaɾoɾin da suka fi samaɾ da aiki su ne ayyukan kʼwaɾaɾɾu gwamnati fannin kudi t͡ʃiniki da yawon b"
+     },
+     {
+      "orth": "Wurare da yawa a Rotorua na samar da hangi na murhun rami, yayin da wasu hangi ana samu a Christchur",
+      "label": "wuɾaɾe da jawa a ɾotoɾua na samaɾ da hanɡi na muɾhun ɾami jajin da wasu hanɡi ana samu a t͡ʃhɾistt͡ʃ",
+      "frontend": "wuɾaɾe da yawa a ɾotoɾua na samaɾ da hangi na muɾhun ɾami yayin da wasu hangi ana samu a t͡ʃhɾistt͡ʃ"
+     },
+     {
+      "orth": "A baya Najeriya ta sanar da shirinta na shiga cikin AfCFTA a cikin makon da ya gabata gabanin taron.",
+      "label": "a baja nad͡ʒeɾija ta sanaɾ da shiɾinta na shiɡa t͡ʃikin aft͡ʃfta a t͡ʃikin makon da ja ɡabata ɡabani",
+      "frontend": "a baya nad͡ʒeɾiya ta sanaɾ da shiɾinta na shiga t͡ʃikin aft͡ʃfta a t͡ʃikin makon da ya gabata gabani"
+     },
+     {
+      "orth": "Sunyi gwaje-gwaje guda biyu wanda ke nuna alamar ko DNA a cikin fage tare da phosphorus na rediyoakt",
+      "label": "sunji ɡwad͡ʒeɡwad͡ʒe ɡuda biju wanda ke nuna alamaɾ ko dna a t͡ʃikin faɡe taɾe da phosphoɾus na ɾedi",
+      "frontend": "sunyi gwad͡ʒegwad͡ʒe guda biyu wanda ke nuna alamaɾ ko dna a t͡ʃikin fage taɾe da phosphoɾus na ɾedi"
+     },
+     {
+      "orth": "Nesa sosai daga kusurwar kudu akwai marmaron ruwa na Niagara kuma arewa ya zama wani yankin da ba a ",
+      "label": "nesa sosai daɡa kusuɾwaɾ kudu akwai maɾmaɾon ɾuwa na niaɡaɾa kuma aɾewa ja zama wani jankin da ba a ",
+      "frontend": "nesa sosai daga kusuɾwaɾ kudu akwai maɾmaɾon ɾuwa na niagaɾa kuma aɾewa ya zama wani yankin da ba a "
+     }
+    ]
+   },
+   "lg": {
+    "utts": 11582,
+    "utts_same": 6124,
+    "words": 88113,
+    "words_same": 80479,
+    "utt_agreement": 0.52875,
+    "word_agreement": 0.91336,
+    "examples": [
+     {
+      "orth": "Abantu balina okuwebwa amagezi n'ebyokukozesa ku kulwanyisa okusaasaana kwa Ebola.",
+      "label": "abantu balina okuwebwa amaɡezi nebjokukozesa ku kulwaɲisa okusaːsaːna kwa ebola",
+      "frontend": "abantu balina okuwebwa amaɡezi nʔebjokukozesa ku kulwaɲisa okusaːsaːna kwa ebola"
+     },
+     {
+      "orth": "Engeri gy’oyinza okuzimbamu obuvumu ng’oyogera okulabika nga totya bantu.",
+      "label": "enɡeri ɡjojinza okuzimbamu obuvumu ŋojoɡera okulabika nɡa totja bantu",
+      "frontend": "enɡeri ɡjʔojinza okuzimbamu obuvumu nɡʔojoɡera okulabika nɡa totja bantu"
+     },
+     {
+      "orth": "Abamenyi b'amateeka basibiddwa.",
+      "label": "abameɲi bamateːka basibiddwa",
+      "frontend": "abameɲi bʔamateːka basibiddwa"
+     },
+     {
+      "orth": "Tutuuza olukiiko lw'abalondebwa emirundi ebiri mu mwaka.",
+      "label": "tutuːza olukiːko lwabalondebwa emirundi ebiri mu mwaka",
+      "frontend": "tutuːza olukiːko lwʔabalondebwa emirundi ebiri mu mwaka"
+     },
+     {
+      "orth": "Erinnya ery’ennono ery’owessaza ly’e Ssingo ye Mukwenda.",
+      "label": "erinɲa erjennono erjowessaza lje ssinɡo je mukwenda",
+      "frontend": "erinɲa erjʔennono erjʔowessaza ljʔe ssinɡo je mukwenda"
+     }
+    ]
+   },
+   "rw": {
+    "utts": 13494,
+    "utts_same": 10552,
+    "words": 89824,
+    "words_same": 86009,
+    "utt_agreement": 0.78198,
+    "word_agreement": 0.95753,
+    "examples": [
+     {
+      "orth": "N'i Bubunga bari mu cyunamo",
+      "label": "ni βuβunɡa βaɾi mu cunamo",
+      "frontend": "nʔi βuβunɡa βaɾi mu cunamo"
+     },
+     {
+      "orth": "ngo abayobozi ba kiliziya babe bakurikiza umurongo wayo utari uw'amacakubiri",
+      "label": "nɡo aβajoβozi βa kilizija βaβe βakuɾikiza umuɾonɡo wajo utaɾi uwamat͡ʃakuβiɾi",
+      "frontend": "nɡo aβajoβozi βa kilizija βaβe βakuɾikiza umuɾonɡo wajo utaɾi uwʔamat͡ʃakuβiɾi"
+     },
+     {
+      "orth": "kubera ko batari bashikamye, mu gukomeza amategeko y’Imana",
+      "label": "kuβeɾa ko βataɾi βashikamɲe mu ɡukomeza amateɡeko jimana",
+      "frontend": "kuβeɾa ko βataɾi βashikamɲe mu ɡukomeza amateɡeko jʔimana"
+     },
+     {
+      "orth": "buri wese afite uburenganzira bwo kwitwa izina bwite ry’uwo bashyingiranywe ariko rikongerwa ku mazi",
+      "label": "βuɾi wese afite uβuɾenɡanziɾa bɡo kwitkwa izina bɡite ɾɟuwo βashjinɡiɾaɲwe aɾiko ɾikonɡeɾɡwa ku mazi",
+      "frontend": "βuɾi wese afite uβuɾenɡanziɾa bɡo kwitkwa izina bɡite ɾɟʔuwo βashjinɡiɾaɲwe aɾiko ɾikonɡeɾɡwa ku maz"
+     },
+     {
+      "orth": "Bukeye atera mu Burundi bw’umusoni bubangikanye n’u Bugesera",
+      "label": "βukeje ateɾa mu βuɾundi bɡumusoni βuβanɡikaɲe nu βuɡeseɾa",
+      "frontend": "βukeje ateɾa mu βuɾundi bɡʔumusoni βuβanɡikaɲe nʔu βuɡeseɾa"
+     }
+    ]
+   },
+   "sn": {
+    "utts": 1880,
+    "utts_same": 1853,
+    "words": 29249,
+    "words_same": 29218,
+    "utt_agreement": 0.98564,
+    "word_agreement": 0.99894,
+    "examples": [
+     {
+      "orth": "Yaishandiswa neU.S Navy's Seventh Fleet uye iri yekuSasebo, Nagasaki muJapan.",
+      "label": "jaiʃanɗiswa neus naʋjs seʋentɦ fleet uje iɾi jekusaseɓo naɡasaki mud͡ʒapan",
+      "frontend": "jaiʃanɗiswa neu.s naʋjs seʋentɦ fleet uje iɾi jekusaseɓo naɡasaki mud͡ʒapan"
+     },
+     {
+      "orth": "U.S. inoti yakawana mashoko kubva kumunhu asina kududzwa zita rake achitaura kuti pakashandiswa vanh",
+      "label": "us inoti jakawana maʃoko kubva kumunʱu asina kuɗud͡zwa zita ɾake at͡ʃitauɾa kuti pakaʃanɗiswa ʋanʱu ",
+      "frontend": "u.s inoti jakawana maʃoko kubva kumunʱu asina kuɗud͡zwa zita ɾake at͡ʃitauɾa kuti pakaʃanɗiswa ʋanʱu"
+     },
+     {
+      "orth": "Zvakare ipa gwaro remutemo/kana makopi kune vaunofamba navo nehama kana shamwari dziri kumusha dzino",
+      "label": "zʷakaɾe ipa ɡwaɾo ɾemutemokana makopi kune ʋaunofamɓa naʋo neɦama kana ʃamwaɾi d͡ziɾi kumuʃa d͡zinoɗ",
+      "frontend": "zʷakaɾe ipa ɡwaɾo ɾemutemo/kana makopi kune ʋaunofamɓa naʋo neɦama kana ʃamwaɾi d͡ziɾi kumuʃa d͡zino"
+     },
+     {
+      "orth": "Nechepamusoro pekupedzisira, B&Bs zviri pachena kuti vanokwikwidzana pazvinhu zviviri zvinokosha: pe",
+      "label": "net͡ʃepamusoɾo pekuped͡zisiɾa ɓɓs zʷiɾi pat͡ʃena kuti ʋanokwikwid͡zana pazʷinʱu zʷiʋiɾi zʷinokoʃa pe",
+      "frontend": "net͡ʃepamusoɾo pekuped͡zisiɾa ɓ&ɓs zʷiɾi pat͡ʃena kuti ʋanokwikwid͡zana pazʷinʱu zʷiʋiɾi zʷinokoʃa p"
+     },
+     {
+      "orth": "Pasinei nezvese zvaari kupomerwa,Ma akakunda uku aachitotsigira kuva neushamwari neChina.",
+      "label": "pasinei nezʷese zʷaaɾi kupomeɾwama akakunɗa uku aat͡ʃitot͡siɡiɾa kuʋa neuʃamwaɾi net͡ʃina",
+      "frontend": "pasinei nezʷese zʷaaɾi kupomeɾwa,ma akakunɗa uku aat͡ʃitot͡siɡiɾa kuʋa neuʃamwaɾi net͡ʃina"
+     }
+    ]
+   },
+   "sw": {
+    "utts": 14952,
+    "utts_same": 11660,
+    "words": 156123,
+    "words_same": 152270,
+    "utt_agreement": 0.77983,
+    "word_agreement": 0.97532,
+    "examples": [
+     {
+      "orth": "nchi ya mali iliandaa michuano iliyofuata ya mataifa ya afrika",
+      "label": "n̩t͡ʃi ja mali iliandaa mit͡ʃuano ilijofuata ja mataifa ja afrika",
+      "frontend": "nt͡ʃi ja mali iliandaa mit͡ʃuano ilijofuata ja mataifa ja afrika"
+     },
+     {
+      "orth": "Waziri alitembelea wagonjwa",
+      "label": "waziri alitembelea waɡoɲɟua",
+      "frontend": "waziri alitembelea waɡoɲɟwa"
+     },
+     {
+      "orth": "Ziara huwa bei nafuu kwa vikundi vikubwa, kwa hivyo kama uko peke yako au na rafiki mmoja tu, jaribu",
+      "label": "ziara huwa bei nafuu kwa vikundi vikubwa kwa hivjo kama uko peke jako au na rafiki mmoɟa tu ɟaribu k",
+      "frontend": "ziara huwa bei nafuu kwa vikundi vikubwa kwa hivjo kama uko peke jako au na rafiki mmoɟa tu ɟaribu k"
+     },
+     {
+      "orth": "Awamu za mwezi zilikuwa vipindi vya kuhesabu wakati tangu mwanzo wa kalenda.",
+      "label": "awamu za mwezi zilikuwa vipindi vja kuhesabu wakati ʃu mwanzo wa kalenda",
+      "frontend": "awamu za mwezi zilikuwa vipindi vja kuhesabu wakati taŋɡu mwanzo wa kalenda"
+     },
+     {
+      "orth": "wa chuo cha ardhi nchini tanzania",
+      "label": "wa t͡ʃuo t͡ʃa arði n̩t͡ʃini tanzania",
+      "frontend": "wa t͡ʃuo t͡ʃa arði nt͡ʃini tanzania"
+     }
+    ]
+   },
+   "xh": {
+    "utts": 2598,
+    "utts_same": 2524,
+    "words": 37321,
+    "words_same": 37243,
+    "utt_agreement": 0.97152,
+    "word_agreement": 0.99791,
+    "examples": [
+     {
+      "orth": "Kakade, ingeniso ebaxekileyo efumaneke ngokuxhaphaza abantu base Filipino yenza ingeniso ye imperial",
+      "label": "kakade inɡeniso ebaǁekilejo efumaneke nɡokuǁʰapʰaza abantu base filipino jenza inɡeniso je imperiali",
+      "frontend": "kakade inɡeniso ebaǁekilejo efumaneke nɡokuǁʰapʰaza abantu base filipino jenza inɡeniso je imperiali"
+     },
+     {
+      "orth": "Kumakhulukhulu eminyaka emininzi,ubungangamsha bama Roma bakhokhela kwingeniso ezinkulu kwicandelo l",
+      "label": "kumakʰulukʰulu emiɲaka emininziubunɡanɡamʃa bama roma bakʰokʰela kwinɡeniso eziŋkulu kwiǀandelo lama",
+      "frontend": "kumakʰulukʰulu emiɲaka emininzi,ubunɡanɡamʃa bama roma bakʰokʰela kwinɡeniso eziŋkulu kwiǀandelo lam"
+     },
+     {
+      "orth": "Mhlambi ngenye imini,isizukulwana sakho siyakube sime phezu kwamantla eentlanga ekhwankqisiwe ziziny",
+      "label": "mɬambi nɡeɲe iminiisizukulwana sakʰo sijakube sime pʰezu kwamantla eentlanɡa ekʰwaŋkǃisiwe ziziɲaɲa ",
+      "frontend": "mɬambi nɡeɲe imini,isizukulwana sakʰo sijakube sime pʰezu kwamantla eentlanɡa ekʰwaŋkǃisiwe ziziɲaɲa"
+     },
+     {
+      "orth": "I-U.S ithe ifumene ulwazi kwisthunywa esingavelanga oluchaza ngobuvetshe intsebenziso abaqhushumbhis",
+      "label": "ius itʰe ifumene ulwazi kwistʰuɲwa esinɡavelanɡa oluǀʰaza nɡobuvet͡ʃʼe int͡sʼebenziso abaǃʰuʃumbhisi",
+      "frontend": "iu.s itʰe ifumene ulwazi kwistʰuɲwa esinɡavelanɡa oluǀʰaza nɡobuvet͡ʃʼe int͡sʼebenziso abaǃʰuʃumbhis"
+     },
+     {
+      "orth": "Umphathi we-NASA oyintloko kwinkqubo ye-shuttle uN.Wayne Hale Jr. uthe amagwebu awile \"emva kwexesha",
+      "label": "umpʰatʰi wenasa ojintloko kwiŋkǃubo jeʃuttle unwajne hale d͡ʒr utʰe amaɡwebu awile emva kweǁeʃa esin",
+      "frontend": "umpʰatʰi wenasa ojintloko kwiŋkǃubo jeʃuttle un.wajne hale d͡ʒr utʰe amaɡwebu awile emva kweǁeʃa esi"
+     }
+    ]
+   },
+   "yo": {
+    "utts": 1883,
+    "utts_same": 1802,
+    "words": 44224,
+    "words_same": 44137,
+    "utt_agreement": 0.95698,
+    "word_agreement": 0.99803,
+    "examples": [
+     {
+      "orth": "Wọ́n nílò láti sàfihàn í-miìlì olùgbésíta àti ẹ̀rọ ìbánisọ̀rọ̀ ilẹ̀ òkèrè fún ìyànjú/àṣẹ àti ìsàfimú",
+      "label": "wɔ˥ŋ ŋi˥lo˩ lä˥ti sä˩fihä˩ŋ i˥mii˩li˩ olu˩ɡ͡be˥si˥tä ä˩ti ɛ˩ɾɔ i˩bä˥ŋisɔ˩ɾɔ˩ ilɛ˩ o˩ke˩ɾe˩ fu˥ŋ i˩jä",
+      "frontend": "wɔ˥ŋ ŋi˥lo˩ lä˥ti sä˩fihä˩ŋ i˥mii˩li˩ olu˩ɡ͡be˥si˥tä ä˩ti ɛ˩ɾɔ i˩bä˥ŋisɔ˩ɾɔ˩ ilɛ˩ o˩ke˩ɾe˩ fu˥ŋ i˩jä"
+     },
+     {
+      "orth": "Pèlú fi àwọn ẹ̀dà èto ìmúlò/ìkànsín fún àwọn ẹlẹ́gbẹ́ arìnrìn àjò àti àwọn ẹbí tàbí ọ̀rẹ́ ní ilé tó",
+      "label": "k͡pe˩lu˥ fi ä˩wɔ̃ ɛ˩dä˩ e˩to i˩mu˥lo˩i˩kä˩ŋsi˥ŋ fu˥ŋ ä˩wɔ̃ ɛlɛ˥ɡ͡bɛ˥ äɾi˩ŋɾi˩ŋ ä˩d͡ʒo˩ ä˩ti ä˩wɔ̃ ɛb",
+      "frontend": "k͡pe˩lu˥ fi ä˩wɔ̃ ɛ˩dä˩ e˩to i˩mu˥lo˩/i˩kä˩ŋsi˥ŋ fu˥ŋ ä˩wɔ̃ ɛlɛ˥ɡ͡bɛ˥ äɾi˩ŋɾi˩ŋ ä˩d͡ʒo˩ ä˩ti ä˩wɔ̃ ɛ"
+     },
+     {
+      "orth": "Ní ìdàkejì, nítorí bí omi náà se pọ̀tọ́ ní yóò mun nira fún ọ láti rí bí omi se ń dà—pẹ̀lú gbogbo o",
+      "label": "ŋi˥ i˩dä˩ked͡ʒi˩ ŋi˥toɾi˥ bi˥ omi ŋä˥ä˩ se k͡pɔ˩tɔ˥ ŋi˥ jo˥o˩ mũ ŋiɾä fu˥ŋ ɔ lä˥ti ɾi˥ bi˥ omi se ŋ˥",
+      "frontend": "ŋi˥ i˩dä˩ked͡ʒi˩ ŋi˥toɾi˥ bi˥ omi ŋä˥ä˩ se k͡pɔ˩tɔ˥ ŋi˥ jo˥o˩ mũ ŋiɾä fu˥ŋ ɔ lä˥ti ɾi˥ bi˥ omi se ŋ˥"
+     },
+     {
+      "orth": "Karno jẹ́ gbajúgbajà olùkọ́ èdè òyìnbó, ṣùgbọ́n ó tún jẹ́ aláríyànjiyàn olùkọ́ tó ṣiṣẹ́ lábẹ́ Modern",
+      "label": "käɾŋo d͡ʒɛ˥ ɡ͡bäd͡ʒu˥ɡ͡bäd͡ʒä˩ olu˩kɔ˥ e˩de˩ o˩ji˩ŋbo˥ ʃu˩ɡ͡bɔ˥ŋ o˥ tu˥ŋ d͡ʒɛ˥ älä˥ɾi˥jä˩ŋd͡ʒijä˩ŋ o",
+      "frontend": "käɾŋo d͡ʒɛ˥ ɡ͡bäd͡ʒu˥ɡ͡bäd͡ʒä˩ olu˩kɔ˥ e˩de˩ o˩ji˩ŋbo˥ ʃu˩ɡ͡bɔ˥ŋ o˥ tu˥ŋ d͡ʒɛ˥ älä˥ɾi˥jä˩ŋd͡ʒijä˩ŋ o"
+     },
+     {
+      "orth": "Wọ́n nílò láti sàfihàn í-miìlì olùgbésíta àti ẹ̀rọ ìbánisọ̀rọ̀ ilẹ̀ òkèrè fún ìyànjú/àṣẹ àti ìsàfimú",
+      "label": "wɔ˥ŋ ŋi˥lo˩ lä˥ti sä˩fihä˩ŋ i˥mii˩li˩ olu˩ɡ͡be˥si˥tä ä˩ti ɛ˩ɾɔ i˩bä˥ŋisɔ˩ɾɔ˩ ilɛ˩ o˩ke˩ɾe˩ fu˥ŋ i˩jä",
+      "frontend": "wɔ˥ŋ ŋi˥lo˩ lä˥ti sä˩fihä˩ŋ i˥mii˩li˩ olu˩ɡ͡be˥si˥tä ä˩ti ɛ˩ɾɔ i˩bä˥ŋisɔ˩ɾɔ˩ ilɛ˩ o˩ke˩ɾe˩ fu˥ŋ i˩jä"
+     }
+    ]
+   },
+   "zu": {
+    "utts": 1776,
+    "utts_same": 1737,
+    "words": 24558,
+    "words_same": 24514,
+    "utt_agreement": 0.97804,
+    "word_agreement": 0.99821,
+    "examples": [
+     {
+      "orth": "NgokukaMick O’Flynn, Umqondisi Obambele wePaki Lokonga Nefa kanye neNPWS, abadubuli abane abakhethwe",
+      "label": "nɡokukamiǀk ofljnn umǃondisi obambele wepaki lokonɡa nefa kaɲe nenpws abadubuli abane abakʰetʰwe oɬe",
+      "frontend": "nɡokukamiǀk oʔfljnn umǃondisi obambele wepaki lokonɡa nefa kaɲe nenpws abadubuli abane abakʰetʰwe oɬ"
+     },
+     {
+      "orth": "Iziteleka zenzeke ePherisi, e-Sofia e-Bulgaria,e-Vilnius e-Lithuania, e-Valetta eMalta, eTallinn ese",
+      "label": "iziteleka zenzeke epʰerisi esofia ebulɡariaevilnius elitʰuania evaletta emalta etallinn eseestonia n",
+      "frontend": "iziteleka zenzeke epʰerisi esofia ebulɡaria,evilnius elitʰuania evaletta emalta etallinn eseestonia "
+     },
+     {
+      "orth": "I-Xinhua yabika ukuthi abaphenyi bakahulumeni bathola ama-“black box” amabilii okurekhoda izindiza n",
+      "label": "iǂinhua jabika ukutʰi abapʰeɲi bakahulumeni batʰola amablaǀk boǂ amabilii okurekʰoda izindiza nɡolwe",
+      "frontend": "iǂinhua jabika ukutʰi abapʰeɲi bakahulumeni batʰola ama“blaǀk boǂ amabilii okurekʰoda izindiza nɡolw"
+     },
+     {
+      "orth": "Iziteleka zenzeke ePherisi, e-Sofia e-Bulgaria,e-Vilnius e-Lithuania, e-Valetta eMalta, eTallinn ese",
+      "label": "iziteleka zenzeke epʰerisi esofia ebulɡariaevilnius elitʰuania evaletta emalta etallinn eseestonia n",
+      "frontend": "iziteleka zenzeke epʰerisi esofia ebulɡaria,evilnius elitʰuania evaletta emalta etallinn eseestonia "
+     },
+     {
+      "orth": "Nakuba izwe ngalinye beliyi-‘Scandinavian’, bekunokungefani okuningi phakathi kwabantu, amakhosi, am",
+      "label": "nakuba izwe nɡaliɲe belijisǀandinavian bekunokunɡefani okuninɡi pʰakatʰi kwabantu amakʰosi amasiko k",
+      "frontend": "nakuba izwe nɡaliɲe belijiʔsǀandinavian bekunokunɡefani okuninɡi pʰakatʰi kwabantu amakʰosi amasiko "
+     }
+    ]
+   }
+  }
+ },
+ "segmenter_v2_unknown": {
+  "am": {},
+  "ha": {},
+  "lg": {},
+  "rw": {},
+  "sn": {},
+  "sw": {},
+  "xh": {},
+  "yo": {},
+  "zu": {}
+ },
+ "feature_v2_collisions": [],
+ "distinct_segments": 195,
+ "tokenizer": {
+  "file": "/home/gabriele/frankenstein-lab/phon/v3_060/ipa_sp4000_v3.json",
+  "unk_tokens_in_new": 0,
+  "token_ids_new_only": {
+   "693:ɽ": {
+    "count": 6322,
+    "langs": {
+     "ha": 6322
+    }
+   },
+   "3985:ɸ": {
+    "count": 2677,
+    "langs": {
+     "ha": 2677
+    }
+   },
+   "553:ɽa": {
+    "count": 2225,
+    "langs": {
+     "ha": 2225
+    }
+   },
+   "837:ɽi": {
+    "count": 1556,
+    "langs": {
+     "ha": 1556
+    }
+   },
+   "1264:kʷ": {
+    "count": 910,
+    "langs": {
+     "rw": 910
+    }
+   },
+   "815:ɲɛ": {
+    "count": 812,
+    "langs": {
+     "zu": 812
+    }
+   },
+   "1932:ɽe": {
+    "count": 800,
+    "langs": {
+     "ha": 800
+    }
+   },
+   "1127:ɡ͡ba": {
+    "count": 662,
+    "langs": {
+     "yo": 662
+    }
+   },
+   "2945:tʷa": {
+    "count": 583,
+    "langs": {
+     "rw": 583
+    }
+   },
+   "1112:▁mia": {
+    "count": 574,
+    "langs": {
+     "sw": 574
+    }
+   },
+   "1496:ɡʷ": {
+    "count": 554,
+    "langs": {
+     "ha": 27,
+     "rw": 527
+    }
+   },
+   "919:▁kʷa": {
+    "count": 543,
+    "langs": {
+     "ha": 332,
+     "rw": 211
+    }
+   },
+   "918:k͡pa": {
+    "count": 517,
+    "langs": {
+     "yo": 517
+    }
+   },
+   "779:ɓɔ": {
+    "count": 494,
+    "langs": {
+     "zu": 494
+    }
+   },
+   "2865:▁ŋɡɛ": {
+    "count": 431,
+    "langs": {
+     "zu": 431
+    }
+   },
+   "793:kʰɔ": {
+    "count": 413,
+    "langs": {
+     "zu": 413
+    }
+   },
+   "866:tʰɛ": {
+    "count": 406,
+    "langs": {
+     "zu": 406
+    }
+   },
+   "1698:aɓant": {
+    "count": 403,
+    "langs": {
+     "xh": 245,
+     "zu": 158
+    }
+   },
+   "818:ɓɛ": {
+    "count": 393,
+    "langs": {
+     "zu": 393
+    }
+   },
+   "897:▁k͡pa": {
+    "count": 352,
+    "langs": {
+     "yo": 352
+    }
+   },
+   "782:kʷa": {
+    "count": 275,
+    "langs": {
+     "ha": 190,
+     "rw": 85
+    }
+   },
+   "1979:▁ɡ͡ba": {
+    "count": 255,
+    "langs": {
+     "yo": 255
+    }
+   },
+   "1688:kʷe": {
+    "count": 221,
+    "langs": {
+     "rw": 221
+    }
+   },
+   "2241:sɛɓɛn": {
+    "count": 205,
+    "langs": {
+     "zu": 205
+    }
+   },
+   "1048:kʰɛ": {
+    "count": 194,
+    "langs": {
+     "zu": 194
+    }
+   },
+   "817:▁ɓɛ": {
+    "count": 174,
+    "langs": {
+     "zu": 174
+    }
+   },
+   "1754:▁mʷa": {
+    "count": 157,
+    "langs": {
+     "rw": 157
+    }
+   },
+   "1066:▁bia": {
+    "count": 143,
+    "langs": {
+     "sw": 143
+    }
+   },
+   "3063:kuhusu": {
+    "count": 135,
+    "langs": {
+     "sw": 135
+    }
+   },
+   "3073:upʰɛ": {
+    "count": 127,
+    "langs": {
+     "zu": 127
+    }
+   },
+   "1924:ɓɛk": {
+    "count": 126,
+    "langs": {
+     "zu": 126
+    }
+   },
+   "208:<0xCC>": {
+    "count": 122,
+    "langs": {
+     "ha": 122
+    }
+   },
+   "180:<0xB0>": {
+    "count": 122,
+    "langs": {
+     "ha": 122
+    }
+   },
+   "2175:aŋɡɛ": {
+    "count": 121,
+    "langs": {
+     "zu": 121
+    }
+   },
+   "1265:ɲʷ": {
+    "count": 120,
+    "langs": {
+     "rw": 120
+    }
+   },
+   "1897:▁wuɽi": {
+    "count": 112,
+    "langs": {
+     "ha": 112
+    }
+   },
+   "2190:kiɽa": {
+    "count": 109,
+    "langs": {
+     "ha": 109
+    }
+   },
+   "2285:kʰɔna": {
+    "count": 98,
+    "langs": {
+     "zu": 98
+    }
+   },
+   "2605:idadi": {
+    "count": 97,
+    "langs": {
+     "sw": 97
+    }
+   },
+   "3219:lulɛk": {
+    "count": 67,
+    "langs": {
+     "zu": 67
+    }
+   },
+   "1821:▁ajɛ": {
+    "count": 63,
+    "langs": {
+     "yo": 20,
+     "zu": 43
+    }
+   },
+   "2288:luŋɡu": {
+    "count": 62,
+    "langs": {
+     "xh": 39,
+     "zu": 18,
+     "sw": 5
+    }
+   },
+   "1667:mɛlɛ": {
+    "count": 60,
+    "langs": {
+     "zu": 60
+    }
+   },
+   "1752:▁ɓɔ": {
+    "count": 54,
+    "langs": {
+     "zu": 54
+    }
+   },
+   "2197:ɛlɛla": {
+    "count": 53,
+    "langs": {
+     "zu": 53
+    }
+   },
+   "3662:apʰɔ": {
+    "count": 45,
+    "langs": {
+     "zu": 45
+    }
+   },
+   "2087:fanɛlɛ": {
+    "count": 44,
+    "langs": {
+     "zu": 44
+    }
+   },
+   "2022:lɛlɛ": {
+    "count": 40,
+    "langs": {
+     "zu": 40
+    }
+   },
+   "3299:fikiri": {
+    "count": 37,
+    "langs": {
+     "sw": 37
+    }
+   },
+   "3081:uɽu": {
+    "count": 35,
+    "langs": {
+     "ha": 35
+    }
+   },
+   "1709:▁maan": {
+    "count": 35,
+    "langs": {
+     "sw": 35
+    }
+   },
+   "1749:▁ndipo": {
+    "count": 33,
+    "langs": {
+     "sn": 6,
+     "sw": 27
+    }
+   },
+   "3494:aɡʷa": {
+    "count": 32,
+    "langs": {
+     "rw": 26,
+     "ha": 6
+    }
+   },
+   "938:▁jɛn": {
+    "count": 26,
+    "langs": {
+     "zu": 26
+    }
+   },
+   "3020:majɛla": {
+    "count": 26,
+    "langs": {
+     "zu": 26
+    }
+   },
+   "1529:▁via": {
+    "count": 26,
+    "langs": {
+     "sw": 26
+    }
+   },
+   "3980:g": {
+    "count": 24,
+    "langs": {
+     "am": 24
+    }
+   },
+   "1114:biblia": {
+    "count": 21,
+    "langs": {
+     "sw": 21
+    }
+   },
+   "1999:▁ɛja": {
+    "count": 18,
+    "langs": {
+     "zu": 15,
+     "yo": 3
+    }
+   },
+   "2070:▁oɲe": {
+    "count": 18,
+    "langs": {
+     "sw": 18
+    }
+   },
+   "2991:▁ɛɲɛ": {
+    "count": 17,
+    "langs": {
+     "zu": 17
+    }
+   },
+   "3437:▁ɓaɓɛ": {
+    "count": 17,
+    "langs": {
+     "zu": 17
+    }
+   },
+   "1280:ɦɔ": {
+    "count": 15,
+    "langs": {
+     "zu": 15
+    }
+   },
+   "3819:funɛk": {
+    "count": 13,
+    "langs": {
+     "zu": 13
+    }
+   },
+   "1652:tumiki": {
+    "count": 13,
+    "langs": {
+     "sw": 13
+    }
+   },
+   "1434:▁jɛmi": {
+    "count": 11,
+    "langs": {
+     "zu": 11
+    }
+   },
+   "1793:▁ɸe": {
+    "count": 10,
+    "langs": {
+     "ha": 10
+    }
+   },
+   "1689:▁ɛka": {
+    "count": 9,
+    "langs": {
+     "yo": 9
+    }
+   },
+   "1837:▁anaa": {
+    "count": 9,
+    "langs": {
+     "sw": 9
+    }
+   },
+   "2132:▁ɛsɔ": {
+    "count": 9,
+    "langs": {
+     "zu": 9
+    }
+   },
+   "2728:▁azɔ": {
+    "count": 9,
+    "langs": {
+     "zu": 9
+    }
+   },
+   "1720:siɔ̃": {
+    "count": 8,
+    "langs": {
+     "yo": 8
+    }
+   },
+   "1874:▁umɔ": {
+    "count": 8,
+    "langs": {
+     "zu": 8
+    }
+   },
+   "2383:lisima": {
+    "count": 8,
+    "langs": {
+     "sw": 8
+    }
+   },
+   "3037:kristi": {
+    "count": 8,
+    "langs": {
+     "sw": 8
+    }
+   },
+   "1486:▁tani": {
+    "count": 8,
+    "langs": {
+     "sw": 8
+    }
+   },
+   "1717:▁ɲen": {
+    "count": 7,
+    "langs": {
+     "sw": 7
+    }
+   },
+   "3320:pɛlɛ": {
+    "count": 7,
+    "langs": {
+     "zu": 7
+    }
+   },
+   "2875:▁eziɓo": {
+    "count": 6,
+    "langs": {
+     "xh": 6
+    }
+   },
+   "1458:▁bie": {
+    "count": 5,
+    "langs": {
+     "sw": 5
+    }
+   },
+   "2542:ɔmbisa": {
+    "count": 4,
+    "langs": {
+     "zu": 4
+    }
+   },
+   "2587:▁wɛnt": {
+    "count": 4,
+    "langs": {
+     "zu": 4
+    }
+   },
+   "1588:▁lɔŋ": {
+    "count": 4,
+    "langs": {
+     "zu": 4
+    }
+   },
+   "1668:▁sʷa": {
+    "count": 4,
+    "langs": {
+     "rw": 4
+    }
+   },
+   "3168:k͡pale": {
+    "count": 4,
+    "langs": {
+     "yo": 4
+    }
+   },
+   "3272:kutani": {
+    "count": 4,
+    "langs": {
+     "sw": 4
+    }
+   },
+   "2781:▁ŋɡati": {
+    "count": 3,
+    "langs": {
+     "sn": 3
+    }
+   },
+   "2941:▁ɓil": {
+    "count": 3,
+    "langs": {
+     "xh": 3
+    }
+   },
+   "3070:msɛɓɛn": {
+    "count": 3,
+    "langs": {
+     "zu": 3
+    }
+   },
+   "1504:▁asɛm": {
+    "count": 3,
+    "langs": {
+     "zu": 3
+    }
+   },
+   "2010:▁kʰɔ": {
+    "count": 3,
+    "langs": {
+     "zu": 3
+    }
+   },
+   "1651:▁nɛɛ": {
+    "count": 3,
+    "langs": {
+     "zu": 3
+    }
+   },
+   "1955:▁wɛɛ": {
+    "count": 3,
+    "langs": {
+     "zu": 3
+    }
+   },
+   "3443:paradi": {
+    "count": 3,
+    "langs": {
+     "sw": 3
+    }
+   },
+   "1305:kʷu": {
+    "count": 3,
+    "langs": {
+     "rw": 3
+    }
+   },
+   "1952:▁jɛɔ": {
+    "count": 3,
+    "langs": {
+     "zu": 3
+    }
+   },
+   "3232:▁ɛfula": {
+    "count": 2,
+    "langs": {
+     "zu": 2
+    }
+   },
+   "2509:▁nɔvi": {
+    "count": 2,
+    "langs": {
+     "zu": 2
+    }
+   },
+   "3838:ʷini": {
+    "count": 2,
+    "langs": {
+     "rw": 2
+    }
+   },
+   "2371:▁paɽa": {
+    "count": 2,
+    "langs": {
+     "ha": 2
+    }
+   },
+   "612:▁sʷi": {
+    "count": 2,
+    "langs": {
+     "rw": 2
+    }
+   },
+   "2545:▁vɛɛ": {
+    "count": 2,
+    "langs": {
+     "zu": 2
+    }
+   },
+   "1875:▁jɛs": {
+    "count": 2,
+    "langs": {
+     "zu": 2
+    }
+   },
+   "3522:aɓɔna": {
+    "count": 2,
+    "langs": {
+     "zu": 2
+    }
+   },
+   "2331:alimwi": {
+    "count": 2,
+    "langs": {
+     "sw": 2
+    }
+   },
+   "2064:▁jɛɛ": {
+    "count": 1,
+    "langs": {
+     "zu": 1
+    }
+   },
+   "2017:▁chi": {
+    "count": 1,
+    "langs": {
+     "lg": 1
+    }
+   },
+   "3438:pitili": {
+    "count": 1,
+    "langs": {
+     "sw": 1
+    }
+   },
+   "3368:▁taaba": {
+    "count": 1,
+    "langs": {
+     "sw": 1
+    }
+   },
+   "1659:ɛhɔwa": {
+    "count": 1,
+    "langs": {
+     "zu": 1
+    }
+   },
+   "2384:kwaʃa": {
+    "count": 1,
+    "langs": {
+     "sw": 1
+    }
+   },
+   "3445:namani": {
+    "count": 1,
+    "langs": {
+     "sw": 1
+    }
+   },
+   "1448:▁kee": {
+    "count": 1,
+    "langs": {
+     "sw": 1
+    }
+   },
+   "1997:▁wɔna": {
+    "count": 1,
+    "langs": {
+     "zu": 1
+    }
+   },
+   "3481:bʱɛli": {
+    "count": 1,
+    "langs": {
+     "zu": 1
+    }
+   },
+   "1534:▁toe": {
+    "count": 1,
+    "langs": {
+     "sw": 1
+    }
+   },
+   "2316:▁jɛh": {
+    "count": 1,
+    "langs": {
+     "zu": 1
+    }
+   },
+   "1477:▁nado": {
+    "count": 1,
+    "langs": {
+     "sw": 1
+    }
+   }
+  }
+ },
+ "verdict": "WARNING",
+ "reasons": [
+  "118 token rows used only by NEW labels"
+ ]
+}

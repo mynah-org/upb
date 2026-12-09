@@ -1,0 +1,23 @@
+{
+  "id": "U3-ho-realign800",
+  "worker": "dgx1b",
+  "run_id": "U3-ho-realign800-20261204T120112Z",
+  "started_at": "2026-12-04T11:01:12.482069+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "ARMDATA=ho HOLDOUT='ðˤ,ðˤː' bash /home/gabriele/fable-upb-staging/regression/holdout_u3/u3_realign.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/U3-ho-realign800-20261204T120112Z",
+  "env_keys": [],
+  "timeout_s": 5400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 3"
+  ],
+  "finished_at": "2026-12-04T11:17:56.593676+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/U3-ho-realign800-20261204T120112Z/results.json",
+  "result_sha256": "33a8d1be86b8e080f9f79496091ab14516077ca709c299e32782b10814840829",
+  "gpu_after": [
+    "0, [N/A], [N/A], 68"
+  ]
+}

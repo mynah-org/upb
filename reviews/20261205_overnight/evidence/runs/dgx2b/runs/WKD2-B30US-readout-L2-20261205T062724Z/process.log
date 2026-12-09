@@ -1,0 +1,52 @@
+{
+  "id": "WKD2-B30US-readout-L2",
+  "worker": "dgx2b",
+  "run_id": "WKD2-B30US-readout-L2-20261205T062724Z",
+  "started_at": "2026-12-05T05:27:24.045081+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30US-readout-L2-20261205T062724Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30US-s2 12000 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b30us_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30US-readout-L2-20261205T062724Z",
+  "env_keys": [],
+  "timeout_s": 24000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30US-readout-L2-20261205T062724Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30US-s2 12000 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b30us_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30US-readout-L2-20261205T062724Z
+
+2026-12-05T06:03:25Z prerequisite WKD2-B30US-s2 = PASS after 2160 s
+records 1226
+# B30U-S on the DEVX Kabyle panel (EXPLORATORY; no verdict)
+
+comparison | cell | units m/p | delta d [95 %] | all-item [95 %]
+---|---|---|---|---
+vsB30U2_b30us2 | kab|q|k | 255/111 | +0.084 [0.033, 0.137] | [0.033, 0.137]
+vsB30U2_b30us2 | kab|ħ|h | 85/115 | +0.017 [-0.023, 0.059] | [-0.023, 0.059]
+vsB30U2_b30us2 | kab|zˤ|z | 57/82 | +0.057 [-0.016, 0.134] | [-0.016, 0.134]
+vsB30U2_b30us2 | kab|ðˤ|ð | 207/277 | +0.085 [0.034, 0.138] | [0.034, 0.138]
+vsB30U_b30us | kab|q|k | 255/111 | +0.100 [0.04, 0.163] | [0.04, 0.163]
+vsB30U_b30us | kab|ħ|h | 85/115 | -0.009 [-0.052, 0.035] | [-0.052, 0.035]
+vsB30U_b30us | kab|zˤ|z | 57/82 | +0.000 [-0.068, 0.066] | [-0.068, 0.066]
+vsB30U_b30us | kab|ðˤ|ð | 207/277 | +0.025 [-0.028, 0.083] | [-0.028, 0.083]
+vsKC_b30us | kab|q|k | 255/111 | -0.051 [-0.121, 0.015] | [-0.121, 0.015]
+vsKC_b30us | kab|ħ|h | 85/115 | -0.017 [-0.063, 0.032] | [-0.063, 0.032]
+vsKC_b30us | kab|zˤ|z | 57/82 | -0.158 [-0.265, -0.054] | [-0.265, -0.054]
+vsKC_b30us | kab|ðˤ|ð | 207/277 | -0.006 [-0.057, 0.047] | [-0.057, 0.047]
+vsKC_b30us2 | kab|q|k | 255/111 | -0.081 [-0.151, -0.013] | [-0.151, -0.013]
+vsKC_b30us2 | kab|ħ|h | 85/115 | -0.009 [-0.053, 0.036] | [-0.053, 0.036]
+vsKC_b30us2 | kab|zˤ|z | 57/82 | -0.056 [-0.135, 0.023] | [-0.135, 0.023]
+vsKC_b30us2 | kab|ðˤ|ð | 207/277 | -0.020 [-0.072, 0.031] | [-0.072, 0.031]
+vsSeed1_b30us2 | kab|q|k | 255/111 | -0.029 [-0.092, 0.03] | [-0.092, 0.03]
+vsSeed1_b30us2 | kab|ħ|h | 85/115 | +0.009 [-0.019, 0.04] | [-0.019, 0.04]
+vsSeed1_b30us2 | kab|zˤ|z | 57/82 | +0.102 [0.017, 0.192] | [0.017, 0.192]
+vsSeed1_b30us2 | kab|ðˤ|ð | 207/277 | -0.015 [-0.057, 0.027] | [-0.057, 0.027]
+vsSum11_b30us | kab|q|k | 255/111 | -0.019 [-0.084, 0.041] | [-0.084, 0.041]
+vsSum11_b30us | kab|ħ|h | 85/115 | -0.026 [-0.065, 0.009] | [-0.065, 0.009]
+vsSum11_b30us | kab|zˤ|z | 57/82 | -0.011 [-0.119, 0.101] | [-0.119, 0.101]
+vsSum11_b30us | kab|ðˤ|ð | 207/277 | +0.016 [-0.031, 0.063] | [-0.031, 0.063]
+vsSum11_b30us2 | kab|q|k | 255/111 | -0.049 [-0.115, 0.011] | [-0.115, 0.011]
+vsSum11_b30us2 | kab|ħ|h | 85/115 | -0.017 [-0.052, 0.017] | [-0.052, 0.017]
+vsSum11_b30us2 | kab|zˤ|z | 57/82 | +0.091 [-0.003, 0.192] | [-0.003, 0.192]
+vsSum11_b30us2 | kab|ðˤ|ð | 207/277 | +0.001 [-0.046, 0.048] | [-0.046, 0.048]
+JOB_DONE

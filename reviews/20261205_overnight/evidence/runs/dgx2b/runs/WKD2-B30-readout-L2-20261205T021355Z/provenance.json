@@ -1,0 +1,23 @@
+{
+  "id": "WKD2-B30-readout-L2",
+  "worker": "dgx2b",
+  "run_id": "WKD2-B30-readout-L2-20261205T021355Z",
+  "started_at": "2026-12-05T01:13:55.339762+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30-readout-L2-20261205T021355Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30-train 10800 -- env WK_SELECT=b30 WK_PAIR=targeted:uniform bash -c 'bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30-readout-L2-20261205T021355Z $(ls -d /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2*/runs/WKD2-B30-train-2* | sort | tail -1) /home/gabriele/fable-upb-staging/weekend/shared/dev.json uniform,targeted B30_dev'",
+  "env_keys": [],
+  "timeout_s": 20000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 71"
+  ],
+  "finished_at": "2026-12-05T02:02:33.962942+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30-readout-L2-20261205T021355Z/results.json",
+  "result_sha256": "3a948286b584c0486e17bbcda6663e9b7757dfbd1dae98372e7237d598e8ed0e",
+  "gpu_after": [
+    "0, [N/A], [N/A], 63"
+  ]
+}

@@ -1,0 +1,241 @@
+{
+ "schema": "u7-inlang-score/1",
+ "stats": {
+  "ok": 460,
+  "flagged_or_no_flags": 4
+ },
+ "probes": {
+  "q|k": "0b0b8bffe32b74d165453aed4c5dd1d286ddcbd3c6a2033036ae650c8c79e9a5",
+  "ħ|χ": "b6913b470a58bf73d1818fc4388a1afdc92562304ced18af3dea6122e7846d72",
+  "ʕ|ħ": "2821aae6012fdbd633cede3b9cd9d0ca37beed0b12c1384e29ccabf5af043cb8",
+  "zˤ|z": "69c97dbe2ebe790af8381c3583f7a63d584f9b0227a93feadba4b1f6cce412a4",
+  "ðˤ|ð": "ebbfa80c91b6258557e253f532fa532224c173bce6b6e9220c5adee90d366810"
+ },
+ "cells": {
+  "a|kab2_k|q|k|plain": {
+   "rate": 0.0,
+   "n": 30
+  },
+  "a|kab2_k|zˤ|z|marked": {
+   "rate": 1.0,
+   "n": 2
+  },
+  "a|kab2_k|zˤ|z|plain": {
+   "rate": 0.0,
+   "n": 4
+  },
+  "a|kab2_k|ðˤ|ð|marked": {
+   "rate": 0.8,
+   "n": 10
+  },
+  "a|kab2_k|ðˤ|ð|plain": {
+   "rate": 0.071,
+   "n": 14
+  },
+  "a|kab2_k|ħ|χ|marked": {
+   "rate": 1.0,
+   "n": 14
+  },
+  "a|kab2_k|ħ|χ|plain": {
+   "rate": 0.0,
+   "n": 4
+  },
+  "a|kab2_k|ʕ|ħ|marked": {
+   "rate": 1.0,
+   "n": 6
+  },
+  "a|kab2_k|ʕ|ħ|plain": {
+   "rate": 0.0,
+   "n": 14
+  },
+  "a|kab2_kctx|q|k|plain": {
+   "rate": 0.069,
+   "n": 72
+  },
+  "a|kab2_kctx|zˤ|z|marked": {
+   "rate": 0.583,
+   "n": 12
+  },
+  "a|kab2_kctx|zˤ|z|plain": {
+   "rate": 0.125,
+   "n": 16
+  },
+  "a|kab2_kctx|ðˤ|ð|marked": {
+   "rate": 0.938,
+   "n": 16
+  },
+  "a|kab2_kctx|ðˤ|ð|plain": {
+   "rate": 0.053,
+   "n": 38
+  },
+  "a|kab2_kctx|ħ|χ|marked": {
+   "rate": 0.821,
+   "n": 28
+  },
+  "a|kab2_kctx|ħ|χ|plain": {
+   "rate": 0.062,
+   "n": 16
+  },
+  "a|kab2_kctx|ʕ|ħ|marked": {
+   "rate": 1.0,
+   "n": 28
+  },
+  "a|kab2_kctx|ʕ|ħ|plain": {
+   "rate": 0.0,
+   "n": 28
+  },
+  "a|kab2_q|q|k|marked": {
+   "rate": 0.611,
+   "n": 144
+  },
+  "a|kab2_q|q|k|plain": {
+   "rate": 0.083,
+   "n": 24
+  },
+  "a|kab2_q|zˤ|z|marked": {
+   "rate": 0.0,
+   "n": 2
+  },
+  "a|kab2_q|zˤ|z|plain": {
+   "rate": 0.038,
+   "n": 26
+  },
+  "a|kab2_q|ðˤ|ð|marked": {
+   "rate": 0.667,
+   "n": 6
+  },
+  "a|kab2_q|ðˤ|ð|plain": {
+   "rate": 0.069,
+   "n": 72
+  },
+  "a|kab2_q|ħ|χ|marked": {
+   "rate": 0.95,
+   "n": 20
+  },
+  "a|kab2_q|ħ|χ|plain": {
+   "rate": 0.0,
+   "n": 12
+  },
+  "a|kab2_q|ʕ|ħ|marked": {
+   "rate": 0.962,
+   "n": 26
+  },
+  "a|kab2_q|ʕ|ħ|plain": {
+   "rate": 0.0,
+   "n": 20
+  },
+  "b|kab2_k|q|k|plain": {
+   "rate": 0.033,
+   "n": 30
+  },
+  "b|kab2_k|zˤ|z|marked": {
+   "rate": 1.0,
+   "n": 2
+  },
+  "b|kab2_k|zˤ|z|plain": {
+   "rate": 0.0,
+   "n": 4
+  },
+  "b|kab2_k|ðˤ|ð|marked": {
+   "rate": 0.9,
+   "n": 10
+  },
+  "b|kab2_k|ðˤ|ð|plain": {
+   "rate": 0.071,
+   "n": 14
+  },
+  "b|kab2_k|ħ|χ|marked": {
+   "rate": 0.929,
+   "n": 14
+  },
+  "b|kab2_k|ħ|χ|plain": {
+   "rate": 0.0,
+   "n": 4
+  },
+  "b|kab2_k|ʕ|ħ|marked": {
+   "rate": 1.0,
+   "n": 6
+  },
+  "b|kab2_k|ʕ|ħ|plain": {
+   "rate": 0.0,
+   "n": 14
+  },
+  "b|kab2_kctx|q|k|plain": {
+   "rate": 0.125,
+   "n": 72
+  },
+  "b|kab2_kctx|zˤ|z|marked": {
+   "rate": 0.75,
+   "n": 12
+  },
+  "b|kab2_kctx|zˤ|z|plain": {
+   "rate": 0.0,
+   "n": 16
+  },
+  "b|kab2_kctx|ðˤ|ð|marked": {
+   "rate": 0.875,
+   "n": 16
+  },
+  "b|kab2_kctx|ðˤ|ð|plain": {
+   "rate": 0.105,
+   "n": 38
+  },
+  "b|kab2_kctx|ħ|χ|marked": {
+   "rate": 0.821,
+   "n": 28
+  },
+  "b|kab2_kctx|ħ|χ|plain": {
+   "rate": 0.312,
+   "n": 16
+  },
+  "b|kab2_kctx|ʕ|ħ|marked": {
+   "rate": 0.964,
+   "n": 28
+  },
+  "b|kab2_kctx|ʕ|ħ|plain": {
+   "rate": 0.036,
+   "n": 28
+  },
+  "b|kab2_q|q|k|marked": {
+   "rate": 0.625,
+   "n": 144
+  },
+  "b|kab2_q|q|k|plain": {
+   "rate": 0.042,
+   "n": 24
+  },
+  "b|kab2_q|zˤ|z|marked": {
+   "rate": 0.0,
+   "n": 2
+  },
+  "b|kab2_q|zˤ|z|plain": {
+   "rate": 0.077,
+   "n": 26
+  },
+  "b|kab2_q|ðˤ|ð|marked": {
+   "rate": 0.667,
+   "n": 6
+  },
+  "b|kab2_q|ðˤ|ð|plain": {
+   "rate": 0.111,
+   "n": 72
+  },
+  "b|kab2_q|ħ|χ|marked": {
+   "rate": 0.9,
+   "n": 20
+  },
+  "b|kab2_q|ħ|χ|plain": {
+   "rate": 0.083,
+   "n": 12
+  },
+  "b|kab2_q|ʕ|ħ|marked": {
+   "rate": 1.0,
+   "n": 26
+  },
+  "b|kab2_q|ʕ|ħ|plain": {
+   "rate": 0.0,
+   "n": 20
+  }
+ },
+ "seconds": 276
+}

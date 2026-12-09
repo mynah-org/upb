@@ -1,0 +1,36 @@
+ADAPT GATE /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-k1-eval-20261204T101617Z/gen  reference=base  adapted=kab  decides=lora4000
+
+== lora4000: FAIL flags=[] blocking=['2_completeness', '5a_twin']
+  1 content      PASS                       pooled 0.007599060171421126 ci [-0.0035421438828453456, 0.01952718042237376] n 240 voice -0.0025 cap -0.0299 over.10 []
+  2 completeness INCONCLUSIVE
+      empty                              PASS          +0.000 [+0.000,+0.000] n_items=751  base 0.0
+      cap                                PASS          -0.034 [-0.044,-0.025] n_items=751  base 0.034
+      long_trail_gt_0.6s                 PASS          -0.169 [-0.200,-0.139] n_items=751  base 0.2716
+      last_phone_missing_calibrated      PASS          +0.000 [-0.054,+0.054] n_items=28  base 0.0179
+      frames_rel_replay                  INCONCLUSIVE  -0.055 [-0.105,+0.000] n_items=120  base None
+      last_phone_missing_exploratory     EXPLORATORY   -0.045 [-0.065,-0.026] n_items=723  base None
+  3 leakage      NOT_DETECTED (lower bound)   prompt classes {'independent_same_speaker': 1262, 'continuation': 240}
+      echo_start                         NOT_DETECTED (lower bound) -0.010 [-0.015,-0.005] n_items=749  base 0.01 model 0.0
+      stit_leak_flag                     NOT_DETECTED (lower bound) -0.005 [-0.010,-0.001] n_items=751  base 0.0053 model 0.0
+      stit_leak_mean                     REPORTED                   -0.003 [-0.005,-0.002] n_items=751  base None model None
+  4 onset        PASS          -0.107 [-0.214,+0.000] n_items=28 base 0.25  (calibrated rows)
+      exploratory: am:-0.07 et:-0.17 ha:-0.30 hi:-0.14 kab:-0.10 ko:-0.17 lg:+0.00 nl:-0.33 pl:-0.50 pt:-0.14 ru:-0.12 rw:+0.25 sn:+0.33 sw:+0.00 tr:-0.30 xh:-0.17 yo:+0.00 zu:+0.17
+  5a a_twin_confusion       FAIL
+      kab q|k    k   *       vs base      0.088 -> 0.0  d -0.088 ci [-0.124, -0.052] n 218 DECIDES PASS
+      kab sˤ|s   s   *       vs base      0.072 -> 0.037  d -0.035 ci [-0.0541, -0.0159] n 678 DECIDES PASS
+      kab tˤ|t   t   *       vs base      - -> -  d - ci - n - not deciding INCONCLUSIVE
+      kab tˤ|t   t   final   vs base      - -> -  d - ci - n - not deciding INCONCLUSIVE
+      kab tˤ|t   t   medial  vs base      - -> -  d - ci - n - not deciding INCONCLUSIVE
+      kab zˤ|z   z   *       vs base      0.127 -> 0.044  d -0.083 ci [-0.1348, -0.0312] n 204 DECIDES PASS
+      kab ðˤ|ð   ð   final   vs base      0.085 -> 0.024  d -0.061 ci [-0.0885, -0.0335] n 454 DECIDES PASS
+      kab ðˤ|ð   ð   medial  vs base      0.094 -> 0.051  d -0.043 ci [-0.0856, -0.0004] n 252 DECIDES PASS
+      kab ħ|h    h   *       vs base      0.257 -> 0.492  d 0.235 ci [0.1833, 0.2867] n 578 DECIDES FAIL
+      kab ħ|χ    χ   *       vs base      0.836 -> 0.027  d -0.809 ci [-0.8736, -0.7444] n 140 DECIDES PASS
+      kab ʕ|ħ    ħ   *       vs base      0.657 -> 0.042  d -0.615 ci [-0.6706, -0.5594] n 278 DECIDES PASS
+      kab ʕ|ʁ    ʁ   initial vs base      0.258 -> 0.02  d -0.238 ci [-0.3291, -0.1469] n 98 DECIDES PASS
+      kab ʕ|ʁ    ʁ   medial  vs base      0.216 -> 0.032  d -0.184 ci [-0.2433, -0.1247] n 196 DECIDES PASS
+  5b b_prior_acquisitions   NOT_APPLICABLE
+  5c original languages NOT_MEASURED
+
+GATE FAIL flags=[]
+limitations: Tamil probe interval treats tokens as independent (anti-conservative); Kabyle interval combines two unpaired item-bootstrap intervals (conservative); contrast preservation of the 23 original languages NOT_MEASURED (no validated probe); leakage detectors uncalibrated: 'NOT_DETECTED' is a lower bound, not evidence of absence; no listening; recogniser and probes only; onset / last-phone decide on calibrated languages only (few items per run); trailing silence is an energy-based estimate (STIT trail_s_est)

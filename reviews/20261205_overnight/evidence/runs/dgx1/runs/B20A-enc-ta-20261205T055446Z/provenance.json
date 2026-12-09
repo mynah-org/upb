@@ -1,0 +1,29 @@
+{
+  "id": "B20A-enc-ta",
+  "worker": "dgx1",
+  "run_id": "B20A-enc-ta-20261205T055446Z",
+  "started_at": "2026-12-05T04:54:46.966395+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a20/a20_realign.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/B20A-enc-ta-20261205T055446Z",
+  "env_keys": [
+    "CPE_ARM",
+    "DATA_DIR",
+    "HOLDOUT",
+    "PF_DIR",
+    "TEACHER"
+  ],
+  "timeout_s": 4800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-05T05:10:53.139147+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/B20A-enc-ta-20261205T055446Z/results.json",
+  "result_sha256": "da254c30c25681e006daccfbae6807362f65bba2925d7f323a069ed9b85ccf50",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

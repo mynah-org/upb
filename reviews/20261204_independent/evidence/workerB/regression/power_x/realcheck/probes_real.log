@@ -1,0 +1,76 @@
+0 276 {'items': 1, 'tokens': 4}
+50 276 {'items': 51, 'tokens': 248, 'flagged_not_scored': 3, 'abstained_unmapped': 3}
+100 276 {'items': 101, 'tokens': 515, 'flagged_not_scored': 4, 'abstained_unmapped': 4}
+150 276 {'items': 151, 'tokens': 800, 'flagged_not_scored': 5, 'abstained_unmapped': 4}
+200 276 {'items': 201, 'tokens': 1049, 'flagged_not_scored': 6, 'abstained_unmapped': 4}
+250 276 {'items': 251, 'tokens': 1302, 'flagged_not_scored': 9, 'abstained_unmapped': 7}
+{"items": 276, "tokens": 1444, "flagged_not_scored": 10, "abstained_unmapped": 9}
+model             pair   phone pos     novelty        n  calib      rate judged marked [95% CI]
+real_reference    q|k    k     *       all           59  validated  0.000 [0.0, 0.0]
+real_reference    q|k    k     final   all           11  validated  0.000 [0.0, 0.0]
+real_reference    q|k    k     initial all            1  not_tested INCONCLUSIVE
+real_reference    q|k    k     medial  all           47  validated  0.000 [0.0, 0.0]
+real_reference    q|k    q     *       all           71  validated  0.958 [0.907, 1.0]
+real_reference    q|k    q     final   all            8  validated  1.000 [1.0, 1.0]
+real_reference    q|k    q     initial all            6  not_tested INCONCLUSIVE
+real_reference    q|k    q     medial  all           57  validated  0.947 [0.885, 1.0]
+real_reference    sˤ|s   s     *       all          239  validated  0.054 [0.028, 0.085]
+real_reference    sˤ|s   s     final   all           62  not_tested INCONCLUSIVE
+real_reference    sˤ|s   s     initial all           76  not_tested INCONCLUSIVE
+real_reference    sˤ|s   s     medial  all          101  validated  0.069 [0.02, 0.125]
+real_reference    sˤ|s   sˤ    *       all           13  validated  0.615 [0.333, 0.857]
+real_reference    sˤ|s   sˤ    initial all            4  not_tested INCONCLUSIVE
+real_reference    sˤ|s   sˤ    medial  all            9  validated  0.667 [0.333, 0.917]
+real_reference    tˤ|t   t     *       all           24  rejected   INCONCLUSIVE
+real_reference    tˤ|t   t     final   all           20  not_tested INCONCLUSIVE
+real_reference    tˤ|t   t     medial  all            4  not_tested INCONCLUSIVE
+real_reference    tˤ|t   tˤ    *       all           12  rejected   INCONCLUSIVE
+real_reference    tˤ|t   tˤ    final   all            4  not_tested INCONCLUSIVE
+real_reference    tˤ|t   tˤ    medial  all            8  not_tested INCONCLUSIVE
+real_reference    zˤ|z   z     *       all           56  validated  0.071 [0.017, 0.145]
+real_reference    zˤ|z   z     final   all           10  not_tested INCONCLUSIVE
+real_reference    zˤ|z   z     initial all            7  validated  0.000 [0.0, 0.0]
+real_reference    zˤ|z   z     medial  all           39  validated  0.077 [0.0, 0.158]
+real_reference    zˤ|z   zˤ    *       all           23  validated  0.696 [0.5, 0.87]
+real_reference    zˤ|z   zˤ    initial all            4  validated  0.750 [0.25, 1.0]
+real_reference    zˤ|z   zˤ    medial  all           19  validated  0.684 [0.476, 0.889]
+real_reference    ðˤ|ð   ð     *       all          354  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ð     final   all          119  validated  0.101 [0.05, 0.162]
+real_reference    ðˤ|ð   ð     initial all          170  not_tested INCONCLUSIVE
+real_reference    ðˤ|ð   ð     medial  all           65  validated  0.138 [0.062, 0.226]
+real_reference    ðˤ|ð   ðˤ    *       all           39  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ðˤ    final   all           30  validated  0.833 [0.679, 0.943]
+real_reference    ðˤ|ð   ðˤ    medial  all            9  validated  0.889 [0.667, 1.0]
+real_reference    ħ|h    h     *       all          280  validated  0.104 [0.068, 0.143]
+real_reference    ħ|h    h     final   all           21  not_tested INCONCLUSIVE
+real_reference    ħ|h    h     initial all           23  not_tested INCONCLUSIVE
+real_reference    ħ|h    h     medial  all          236  validated  0.097 [0.059, 0.143]
+real_reference    ħ|h    ħ     *       all           48  validated  0.979 [0.933, 1.0]
+real_reference    ħ|h    ħ     final   all            8  not_tested INCONCLUSIVE
+real_reference    ħ|h    ħ     initial all            8  not_tested INCONCLUSIVE
+real_reference    ħ|h    ħ     medial  all           32  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    ħ     *       all           48  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    ħ     final   all            8  not_tested INCONCLUSIVE
+real_reference    ħ|χ    ħ     initial all            8  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    ħ     medial  all           32  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    χ     *       all           31  validated  0.000 [0.0, 0.0]
+real_reference    ħ|χ    χ     final   all            1  not_tested INCONCLUSIVE
+real_reference    ħ|χ    χ     initial all            4  validated  0.000 [0.0, 0.0]
+real_reference    ħ|χ    χ     medial  all           26  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ħ    ħ     *       all           48  validated  0.042 [0.0, 0.106]
+real_reference    ʕ|ħ    ħ     final   all            8  not_tested INCONCLUSIVE
+real_reference    ʕ|ħ    ħ     initial all            8  validated  0.125 [0.0, 0.375]
+real_reference    ʕ|ħ    ħ     medial  all           32  validated  0.031 [0.0, 0.1]
+real_reference    ʕ|ħ    ʕ     *       all           38  validated  0.974 [0.917, 1.0]
+real_reference    ʕ|ħ    ʕ     final   all            1  not_tested INCONCLUSIVE
+real_reference    ʕ|ħ    ʕ     initial all            4  validated  1.000 [1.0, 1.0]
+real_reference    ʕ|ħ    ʕ     medial  all           33  validated  0.970 [0.903, 1.0]
+real_reference    ʕ|ʁ    ʁ     *       all          157  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     final   all           94  not_tested INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     initial all           16  validated  0.125 [0.0, 0.312]
+real_reference    ʕ|ʁ    ʁ     medial  all           47  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ʁ    ʕ     *       all           38  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʕ     final   all            1  not_tested INCONCLUSIVE
+real_reference    ʕ|ʁ    ʕ     initial all            4  validated  0.750 [0.25, 1.0]
+real_reference    ʕ|ʁ    ʕ     medial  all           33  validated  1.000 [1.0, 1.0]
+KAB_PROBE_SCORE_DONE

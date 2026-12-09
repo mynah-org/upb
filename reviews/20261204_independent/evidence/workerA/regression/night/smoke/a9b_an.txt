@@ -1,0 +1,277 @@
+# Track A9 guidance joint table  rows 28  sets {'onset': 14, 'short': 14}
+run: {"units_done": 2, "units_planned": 2, "stopped": null, "minutes": 2.1, "head_note": "refit2 = /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt"}
+head: refit2 = /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt
+measures (separate columns, never merged): onset_first_bad = utterance-initial carrier: first target phone wrong/missing (onset set); onset_first_bad_words = isolated held-out words: first phone wrong/missing; echo_leak = mean share of prompt-only phone 3-grams (lower bound); echo_any = share of outputs with any prompt-only 3-gram; echo_per = phone error on the echo set (short sentences, exploratory outside cs/de/en/es/fr/it); empty = no speech; incomplete = last reference phone not reached; trail>0.6 = trailing silence > 0.6 s; cap = frame cap hit (never ended); dur_s = duration, s; dur_short_s = duration on the short sets, s; voice_cos = log-mel speaker-similarity proxy vs prompt (non-empty outputs); sent_per_cal = normal sentences, calibrated languages; sent_per_other = normal sentences, other languages (EXPLORATORY); sent_empty_or_incomplete = normal sentences: empty or incomplete
+rows whose text was in an EOS-head fit set (excluded from empty/incomplete/trail/cap/dur/voice_cos): 14
+serving cost: branches per frame (joint 2, tv 2, vt 3 = +50 %); e (tv first 4 frames then joint) needs the null branch's cache kept in step, i.e. 3 branches during the first 4 frames unless caught up
+
+## mixed23: mean (n)
+rule                      br   onset_first_b  onset_first_b      echo_leak       echo_any       echo_per          empty     incomplete      trail>0.6            cap          dur_s    dur_short_s      voice_cos   sent_per_cal  sent_per_othe  sent_empty_or
+a_joint2                  2         1.000(1)       0.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.560(1)       0.560(1)       0.933(1)              -              -              -
+b_joint3                  2         1.000(1)       1.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.480(1)       0.480(1)       0.940(1)              -              -              -
+c_joint2x4then3           2         0.000(1)       0.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.560(1)       0.560(1)       0.934(1)              -              -              -
+d_tv3                     2         0.000(1)       1.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.560(1)       0.560(1)       0.918(1)              -              -              -
+e_tv3x4then_joint2        2         0.000(1)       1.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.560(1)       0.560(1)       0.922(1)              -              -              -
+f_vt_t3_v1                3         0.000(1)       0.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.480(1)       0.480(1)       0.931(1)              -              -              -
+g_served_orig_short_safe  2         1.000(1)       1.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.480(1)       0.480(1)       0.940(1)              -              -              -
+
+## upb23_s1: mean (n)
+rule                      br   onset_first_b  onset_first_b      echo_leak       echo_any       echo_per          empty     incomplete      trail>0.6            cap          dur_s    dur_short_s      voice_cos   sent_per_cal  sent_per_othe  sent_empty_or
+a_joint2                  2         1.000(1)       0.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.720(1)       0.720(1)       0.968(1)              -              -              -
+b_joint3                  2         1.000(1)       0.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.880(1)       0.880(1)       0.961(1)              -              -              -
+c_joint2x4then3           2         1.000(1)       1.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.720(1)       0.720(1)       0.962(1)              -              -              -
+d_tv3                     2         0.000(1)       0.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.640(1)       0.640(1)       0.952(1)              -              -              -
+e_tv3x4then_joint2        2         0.000(1)       0.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.800(1)       0.800(1)       0.968(1)              -              -              -
+f_vt_t3_v1                3         1.000(1)       1.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.720(1)       0.720(1)       0.941(1)              -              -              -
+g_served_orig_short_safe  2         1.000(1)       0.000(1)              -              -              -       0.000(1)       0.000(1)       0.000(1)       0.000(1)       0.960(1)       0.960(1)       0.962(1)              -              -              -
+
+## paired vs a_joint2, mixed23: diff [95 % CI] (items); negative = fewer failures / lower error; for voice_cos positive = closer to the prompt
+b_joint3 (branches 2):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words +1.000 [+1.000,+1.000] (1) *
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s -0.080 [-0.080,-0.080] (1) *
+    dur_short_s -0.080 [-0.080,-0.080] (1) *
+    voice_cos +0.006 [+0.006,+0.006] (1) *
+c_joint2x4then3 (branches 2):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.000 [+0.000,+0.000] (1)
+    dur_short_s +0.000 [+0.000,+0.000] (1)
+    voice_cos +0.001 [+0.001,+0.001] (1) *
+d_tv3 (branches 2):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words +1.000 [+1.000,+1.000] (1) *
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.000 [+0.000,+0.000] (1)
+    dur_short_s +0.000 [+0.000,+0.000] (1)
+    voice_cos -0.016 [-0.016,-0.016] (1) *
+e_tv3x4then_joint2 (branches 2):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words +1.000 [+1.000,+1.000] (1) *
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.000 [+0.000,+0.000] (1)
+    dur_short_s +0.000 [+0.000,+0.000] (1)
+    voice_cos -0.011 [-0.011,-0.011] (1) *
+f_vt_t3_v1 (branches 3):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s -0.080 [-0.080,-0.080] (1) *
+    dur_short_s -0.080 [-0.080,-0.080] (1) *
+    voice_cos -0.002 [-0.002,-0.002] (1) *
+g_served_orig_short_safe (branches 2):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words +1.000 [+1.000,+1.000] (1) *
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s -0.080 [-0.080,-0.080] (1) *
+    dur_short_s -0.080 [-0.080,-0.080] (1) *
+    voice_cos +0.006 [+0.006,+0.006] (1) *
+
+## paired vs a_joint2, upb23_s1: diff [95 % CI] (items); negative = fewer failures / lower error; for voice_cos positive = closer to the prompt
+b_joint3 (branches 2):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.160 [+0.160,+0.160] (1) *
+    dur_short_s +0.160 [+0.160,+0.160] (1) *
+    voice_cos -0.007 [-0.007,-0.007] (1) *
+c_joint2x4then3 (branches 2):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words +1.000 [+1.000,+1.000] (1) *
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.000 [+0.000,+0.000] (1)
+    dur_short_s +0.000 [+0.000,+0.000] (1)
+    voice_cos -0.006 [-0.006,-0.006] (1) *
+d_tv3 (branches 2):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s -0.080 [-0.080,-0.080] (1) *
+    dur_short_s -0.080 [-0.080,-0.080] (1) *
+    voice_cos -0.016 [-0.016,-0.016] (1) *
+e_tv3x4then_joint2 (branches 2):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.080 [+0.080,+0.080] (1) *
+    dur_short_s +0.080 [+0.080,+0.080] (1) *
+    voice_cos +0.000 [+0.000,+0.000] (1)
+f_vt_t3_v1 (branches 3):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words +1.000 [+1.000,+1.000] (1) *
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.000 [+0.000,+0.000] (1)
+    dur_short_s +0.000 [+0.000,+0.000] (1)
+    voice_cos -0.027 [-0.027,-0.027] (1) *
+g_served_orig_short_safe (branches 2):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.240 [+0.240,+0.240] (1) *
+    dur_short_s +0.240 [+0.240,+0.240] (1) *
+    voice_cos -0.006 [-0.006,-0.006] (1) *
+
+## paired vs g_served_orig_short_safe, mixed23: diff [95 % CI] (items); negative = fewer failures / lower error; for voice_cos positive = closer to the prompt
+a_joint2 (branches 2):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words -1.000 [-1.000,-1.000] (1) *
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.080 [+0.080,+0.080] (1) *
+    dur_short_s +0.080 [+0.080,+0.080] (1) *
+    voice_cos -0.006 [-0.006,-0.006] (1) *
+b_joint3 (branches 2):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.000 [+0.000,+0.000] (1)
+    dur_short_s +0.000 [+0.000,+0.000] (1)
+    voice_cos +0.000 [+0.000,+0.000] (1)
+c_joint2x4then3 (branches 2):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words -1.000 [-1.000,-1.000] (1) *
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.080 [+0.080,+0.080] (1) *
+    dur_short_s +0.080 [+0.080,+0.080] (1) *
+    voice_cos -0.005 [-0.005,-0.005] (1) *
+d_tv3 (branches 2):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.080 [+0.080,+0.080] (1) *
+    dur_short_s +0.080 [+0.080,+0.080] (1) *
+    voice_cos -0.022 [-0.022,-0.022] (1) *
+e_tv3x4then_joint2 (branches 2):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.080 [+0.080,+0.080] (1) *
+    dur_short_s +0.080 [+0.080,+0.080] (1) *
+    voice_cos -0.018 [-0.018,-0.018] (1) *
+f_vt_t3_v1 (branches 3):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words -1.000 [-1.000,-1.000] (1) *
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s +0.000 [+0.000,+0.000] (1)
+    dur_short_s +0.000 [+0.000,+0.000] (1)
+    voice_cos -0.008 [-0.008,-0.008] (1) *
+
+## paired vs g_served_orig_short_safe, upb23_s1: diff [95 % CI] (items); negative = fewer failures / lower error; for voice_cos positive = closer to the prompt
+a_joint2 (branches 2):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s -0.240 [-0.240,-0.240] (1) *
+    dur_short_s -0.240 [-0.240,-0.240] (1) *
+    voice_cos +0.006 [+0.006,+0.006] (1) *
+b_joint3 (branches 2):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s -0.080 [-0.080,-0.080] (1) *
+    dur_short_s -0.080 [-0.080,-0.080] (1) *
+    voice_cos -0.001 [-0.001,-0.001] (1) *
+c_joint2x4then3 (branches 2):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words +1.000 [+1.000,+1.000] (1) *
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s -0.240 [-0.240,-0.240] (1) *
+    dur_short_s -0.240 [-0.240,-0.240] (1) *
+    voice_cos +0.000 [+0.000,+0.000] (1)
+d_tv3 (branches 2):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s -0.320 [-0.320,-0.320] (1) *
+    dur_short_s -0.320 [-0.320,-0.320] (1) *
+    voice_cos -0.010 [-0.010,-0.010] (1) *
+e_tv3x4then_joint2 (branches 2):
+    onset_first_bad -1.000 [-1.000,-1.000] (1) *
+    onset_first_bad_words +0.000 [+0.000,+0.000] (1)
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s -0.160 [-0.160,-0.160] (1) *
+    dur_short_s -0.160 [-0.160,-0.160] (1) *
+    voice_cos +0.006 [+0.006,+0.006] (1) *
+f_vt_t3_v1 (branches 3):
+    onset_first_bad +0.000 [+0.000,+0.000] (1)
+    onset_first_bad_words +1.000 [+1.000,+1.000] (1) *
+    empty +0.000 [+0.000,+0.000] (1)
+    incomplete +0.000 [+0.000,+0.000] (1)
+    trail>0.6 +0.000 [+0.000,+0.000] (1)
+    cap +0.000 [+0.000,+0.000] (1)
+    dur_s -0.240 [-0.240,-0.240] (1) *
+    dur_short_s -0.240 [-0.240,-0.240] (1) *
+    voice_cos -0.021 [-0.021,-0.021] (1) *
+
+* = 95 % interval excludes 0. A rule with 3 branches/frame that wins is a candidate for offline distillation, not for serving.
+NOT VERIFIED by listening; recogniser-based measures only.

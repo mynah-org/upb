@@ -1,0 +1,23 @@
+{
+  "id": "A8-analysis",
+  "worker": "dgx1",
+  "run_id": "A8-analysis-20261204T004455Z",
+  "started_at": "2026-12-03T23:44:55.730012+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/night_a8_an.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A8-analysis-20261204T004455Z",
+  "env_keys": [],
+  "timeout_s": 1800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 71"
+  ],
+  "finished_at": "2026-12-03T23:44:59.760160+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "INCONCLUSIVE",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A8-analysis-20261204T004455Z/results.json",
+  "result_sha256": "45cff996b70829b6137d9f11c2fde61ca3a1f6a58f67b350ed834bf7c2cf5a2a",
+  "gpu_after": [
+    "0, [N/A], [N/A], 72"
+  ]
+}

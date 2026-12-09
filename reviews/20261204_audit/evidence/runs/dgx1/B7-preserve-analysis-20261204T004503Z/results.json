@@ -1,0 +1,9 @@
+{
+ "status": "COMPLETE",
+ "rc": 0,
+ "results": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/B7-access-preserve23-20261203T234928Z/gen/results.json",
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/night/B7_preserve.txt",
+  "/home/gabriele/fable-upb-staging/regression/night/B7_preserve.json"
+ ]
+}

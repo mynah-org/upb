@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/gabriele/fable-upb-staging/regression/holdout_u3/u3_an.py", line 139, in <module>
+    main()
+  File "/home/gabriele/fable-upb-staging/regression/holdout_u3/u3_an.py", line 34, in main
+    cells.update(json.load(open(p, encoding="utf-8"))["cells"])
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/gabriele/fable-upb-staging/regression/holdout_u3/smoke/eval/night/U3_holdout'

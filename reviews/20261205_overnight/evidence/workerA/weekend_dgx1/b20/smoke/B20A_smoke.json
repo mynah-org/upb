@@ -1,0 +1,361 @@
+{
+ "schema": "b20a/1",
+ "prereg": "regression/weekend_dgx1/b20/PREREG_B20A.md",
+ "eligible": [],
+ "primary": [],
+ "cells": {
+  "ɻ|r": {
+   "probe_status": "USABLE",
+   "eligible": false,
+   "T": null,
+   "S1": null,
+   "R": null,
+   "C": null,
+   "R-S1": null,
+   "R-T": null,
+   "R-C": null,
+   "faR-faT": null
+  },
+  "ʈ|t": {
+   "probe_status": "USABLE",
+   "eligible": false,
+   "T": {
+    "d": 1.0,
+    "se": 1.414213562373095e-06,
+    "hit": 1.0,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     3,
+     6
+    ]
+   },
+   "S1": {
+    "d": 1.0,
+    "se": 1.414213562373095e-06,
+    "hit": 1.0,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     2,
+     6
+    ]
+   },
+   "R": {
+    "d": 1.0,
+    "se": 1.414213562373095e-06,
+    "hit": 1.0,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     2,
+     6
+    ]
+   },
+   "C": {
+    "d": 1.0,
+    "se": 1.414213562373095e-06,
+    "hit": 1.0,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     3,
+     6
+    ]
+   },
+   "R-S1": {
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.0
+    ]
+   },
+   "R-T": {
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.0
+    ]
+   },
+   "R-C": {
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.0
+    ]
+   },
+   "faR-faT": {
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.0
+    ]
+   }
+  },
+  "ɖ|d": {
+   "probe_status": "USABLE",
+   "eligible": false,
+   "T": {
+    "d": 0.833,
+    "se": 0.1522667615327346,
+    "hit": 0.833,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     6,
+     12
+    ]
+   },
+   "S1": {
+    "d": 0.667,
+    "se": 0.1924019230699111,
+    "hit": 0.667,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     6,
+     12
+    ]
+   },
+   "R": {
+    "d": 0.833,
+    "se": 0.1522667615327346,
+    "hit": 0.833,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     6,
+     12
+    ]
+   },
+   "C": {
+    "d": 0.833,
+    "se": 0.1522667615327346,
+    "hit": 0.833,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     6,
+     12
+    ]
+   },
+   "R-S1": {
+    "value": 0.166,
+    "ci95": [
+     -0.315,
+     0.647
+    ]
+   },
+   "R-T": {
+    "value": 0.0,
+    "ci95": [
+     -0.422,
+     0.422
+    ]
+   },
+   "R-C": {
+    "value": 0.0,
+    "ci95": [
+     -0.422,
+     0.422
+    ]
+   },
+   "faR-faT": {
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.0
+    ]
+   }
+  },
+  "ɳ|n": {
+   "probe_status": "USABLE",
+   "eligible": false,
+   "T": {
+    "d": 0.667,
+    "se": 0.13604870451790416,
+    "hit": 1.0,
+    "fa": 0.333,
+    "fa_se": 0.136048704514229,
+    "n": [
+     2,
+     12
+    ]
+   },
+   "S1": {
+    "d": 0.75,
+    "se": 0.125000000004,
+    "hit": 1.0,
+    "fa": 0.25,
+    "fa_se": 0.125,
+    "n": [
+     2,
+     12
+    ]
+   },
+   "R": {
+    "d": 0.667,
+    "se": 0.13604870451790416,
+    "hit": 1.0,
+    "fa": 0.333,
+    "fa_se": 0.136048704514229,
+    "n": [
+     2,
+     12
+    ]
+   },
+   "C": {
+    "d": 0.75,
+    "se": 0.125000000004,
+    "hit": 1.0,
+    "fa": 0.25,
+    "fa_se": 0.125,
+    "n": [
+     2,
+     12
+    ]
+   },
+   "R-S1": {
+    "value": -0.083,
+    "ci95": [
+     -0.445,
+     0.279
+    ]
+   },
+   "R-T": {
+    "value": 0.0,
+    "ci95": [
+     -0.377,
+     0.377
+    ]
+   },
+   "R-C": {
+    "value": -0.083,
+    "ci95": [
+     -0.445,
+     0.279
+    ]
+   },
+   "faR-faT": {
+    "value": 0.0,
+    "ci95": [
+     -0.377,
+     0.377
+    ]
+   }
+  },
+  "ɭ|l": {
+   "probe_status": "USABLE",
+   "eligible": false,
+   "T": {
+    "d": 1.0,
+    "se": 1.414213562373095e-06,
+    "hit": 1.0,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     6,
+     10
+    ]
+   },
+   "S1": {
+    "d": 1.0,
+    "se": 1.414213562373095e-06,
+    "hit": 1.0,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     6,
+     10
+    ]
+   },
+   "R": {
+    "d": 1.0,
+    "se": 1.414213562373095e-06,
+    "hit": 1.0,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     6,
+     10
+    ]
+   },
+   "C": {
+    "d": 1.0,
+    "se": 1.414213562373095e-06,
+    "hit": 1.0,
+    "fa": 0.0,
+    "fa_se": 1e-06,
+    "n": [
+     6,
+     10
+    ]
+   },
+   "R-S1": {
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.0
+    ]
+   },
+   "R-T": {
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.0
+    ]
+   },
+   "R-C": {
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.0
+    ]
+   },
+   "faR-faT": {
+    "value": 0.0,
+    "ci95": [
+     -0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "eos": {
+  "T": {
+   "n": 6,
+   "max_frame_rate": 0.0,
+   "le3_frames_rate": 0.0,
+   "mean_s": 3.2
+  },
+  "S1": {
+   "n": 6,
+   "max_frame_rate": 0.0,
+   "le3_frames_rate": 0.0,
+   "mean_s": 3.28
+  },
+  "R": {
+   "n": 6,
+   "max_frame_rate": 0.0,
+   "le3_frames_rate": 0.0,
+   "mean_s": 3.4
+  },
+  "C": {
+   "n": 6,
+   "max_frame_rate": 0.0,
+   "le3_frames_rate": 0.0,
+   "mean_s": 3.333
+  }
+ },
+ "voice_cos": {
+  "T": 0.9794,
+  "S1": 0.9787,
+  "R": 0.9785,
+  "C": 0.9782
+ },
+ "verdict": "INCONCLUSIVE",
+ "why": [
+  "no eligible Tamil cell"
+ ],
+ "limits": "Tamil SSL L12 probes (calibrated on Tamil real speech; ɻ|r status as recorded by the scorer); binomial se, unpaired; one training seed per arm; replay-only control frames +11 % over the Tamil arm (equal rows; +-5 % not attainable from the replay pools on worker A); no listening; no Polish / F-divergent stress cases (they run on worker B)."
+}

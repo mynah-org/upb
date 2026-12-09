@@ -1,0 +1,555 @@
+{
+ "schema": "h1-realcal/1",
+ "languages": [
+  "cs",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it",
+  "nl",
+  "pl",
+  "pt",
+  "ru"
+ ],
+ "rows": 470,
+ "stats": {
+  "ok": 2668,
+  "no_target_or_missing": 12,
+  "unmapped_near_target": 7,
+  "unlocated": 1
+ },
+ "rule": "usable: medial FA <= .15, >= 20 tokens, >= 5 recordings",
+ "probes": {
+  "q|k": "0b0b8bffe32b74d165453aed4c5dd1d286ddcbd3c6a2033036ae650c8c79e9a5",
+  "zˤ|z": "69c97dbe2ebe790af8381c3583f7a63d584f9b0227a93feadba4b1f6cce412a4",
+  "ðˤ|ð": "ebbfa80c91b6258557e253f532fa532224c173bce6b6e9220c5adee90d366810",
+  "ħ|h": "8e01983392bf40f721ea4612611a8fbb544b2fe55c5efe4d831094889f3a6522",
+  "ʕ|ʁ": "f1d724e74a67f3efad87978fea8add3612281355cf07fb07bc46b44c2c72d796"
+ },
+ "cells": {
+  "cs|q|k|medial": {
+   "n_tokens": 39,
+   "n_items": 24,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "cs|q|k|*": {
+   "n_tokens": 51,
+   "n_items": 27,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "cs|zˤ|z|medial": {
+   "n_tokens": 14,
+   "n_items": 11,
+   "fa": 0.286,
+   "ci95": [
+    0.067,
+    0.545
+   ],
+   "usable": false
+  },
+  "cs|zˤ|z|*": {
+   "n_tokens": 24,
+   "n_items": 18,
+   "fa": 0.208,
+   "ci95": [
+    0.074,
+    0.385
+   ]
+  },
+  "cs|ħ|h|medial": {
+   "n_tokens": 16,
+   "n_items": 13,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": false
+  },
+  "cs|ħ|h|*": {
+   "n_tokens": 23,
+   "n_items": 17,
+   "fa": 0.087,
+   "ci95": [
+    0.0,
+    0.2
+   ]
+  },
+  "de|q|k|medial": {
+   "n_tokens": 52,
+   "n_items": 30,
+   "fa": 0.038,
+   "ci95": [
+    0.0,
+    0.098
+   ],
+   "usable": true
+  },
+  "de|q|k|*": {
+   "n_tokens": 112,
+   "n_items": 45,
+   "fa": 0.018,
+   "ci95": [
+    0.0,
+    0.045
+   ]
+  },
+  "de|zˤ|z|medial": {
+   "n_tokens": 41,
+   "n_items": 28,
+   "fa": 0.049,
+   "ci95": [
+    0.0,
+    0.116
+   ],
+   "usable": true
+  },
+  "de|zˤ|z|*": {
+   "n_tokens": 126,
+   "n_items": 49,
+   "fa": 0.119,
+   "ci95": [
+    0.062,
+    0.18
+   ]
+  },
+  "de|ħ|h|medial": {
+   "n_tokens": 10,
+   "n_items": 9,
+   "fa": 0.3,
+   "ci95": [
+    0.0,
+    0.667
+   ],
+   "usable": false
+  },
+  "de|ħ|h|*": {
+   "n_tokens": 75,
+   "n_items": 43,
+   "fa": 0.347,
+   "ci95": [
+    0.213,
+    0.474
+   ]
+  },
+  "en|q|k|medial": {
+   "n_tokens": 39,
+   "n_items": 29,
+   "fa": 0.026,
+   "ci95": [
+    0.0,
+    0.086
+   ],
+   "usable": true
+  },
+  "en|q|k|*": {
+   "n_tokens": 85,
+   "n_items": 43,
+   "fa": 0.024,
+   "ci95": [
+    0.0,
+    0.061
+   ]
+  },
+  "en|zˤ|z|medial": {
+   "n_tokens": 11,
+   "n_items": 9,
+   "fa": 0.091,
+   "ci95": [
+    0.0,
+    0.25
+   ],
+   "usable": false
+  },
+  "en|zˤ|z|*": {
+   "n_tokens": 82,
+   "n_items": 43,
+   "fa": 0.171,
+   "ci95": [
+    0.087,
+    0.256
+   ]
+  },
+  "en|ðˤ|ð|medial": {
+   "n_tokens": 13,
+   "n_items": 12,
+   "fa": 0.154,
+   "ci95": [
+    0.0,
+    0.333
+   ],
+   "usable": false
+  },
+  "en|ðˤ|ð|*": {
+   "n_tokens": 68,
+   "n_items": 40,
+   "fa": 0.044,
+   "ci95": [
+    0.0,
+    0.092
+   ]
+  },
+  "en|ħ|h|medial": {
+   "n_tokens": 1,
+   "n_items": 1,
+   "fa": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "usable": false
+  },
+  "en|ħ|h|*": {
+   "n_tokens": 24,
+   "n_items": 20,
+   "fa": 0.417,
+   "ci95": [
+    0.25,
+    0.591
+   ]
+  },
+  "es|q|k|medial": {
+   "n_tokens": 46,
+   "n_items": 31,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "es|q|k|*": {
+   "n_tokens": 194,
+   "n_items": 46,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "es|ðˤ|ð|medial": {
+   "n_tokens": 85,
+   "n_items": 37,
+   "fa": 0.259,
+   "ci95": [
+    0.159,
+    0.366
+   ],
+   "usable": false
+  },
+  "es|ðˤ|ð|*": {
+   "n_tokens": 159,
+   "n_items": 44,
+   "fa": 0.176,
+   "ci95": [
+    0.111,
+    0.249
+   ]
+  },
+  "fr|q|k|medial": {
+   "n_tokens": 40,
+   "n_items": 26,
+   "fa": 0.025,
+   "ci95": [
+    0.0,
+    0.077
+   ],
+   "usable": true
+  },
+  "fr|q|k|*": {
+   "n_tokens": 164,
+   "n_items": 46,
+   "fa": 0.018,
+   "ci95": [
+    0.0,
+    0.038
+   ]
+  },
+  "fr|zˤ|z|medial": {
+   "n_tokens": 21,
+   "n_items": 18,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "fr|zˤ|z|*": {
+   "n_tokens": 32,
+   "n_items": 26,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "fr|ħ|h|*": {
+   "n_tokens": 1,
+   "n_items": 1,
+   "fa": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "fr|ʕ|ʁ|medial": {
+   "n_tokens": 174,
+   "n_items": 48,
+   "fa": 0.011,
+   "ci95": [
+    0.0,
+    0.031
+   ],
+   "usable": true
+  },
+  "fr|ʕ|ʁ|*": {
+   "n_tokens": 316,
+   "n_items": 49,
+   "fa": 0.019,
+   "ci95": [
+    0.003,
+    0.04
+   ]
+  },
+  "it|q|k|medial": {
+   "n_tokens": 55,
+   "n_items": 38,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "it|q|k|*": {
+   "n_tokens": 193,
+   "n_items": 49,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "it|zˤ|z|medial": {
+   "n_tokens": 47,
+   "n_items": 34,
+   "fa": 0.043,
+   "ci95": [
+    0.0,
+    0.111
+   ],
+   "usable": true
+  },
+  "it|zˤ|z|*": {
+   "n_tokens": 51,
+   "n_items": 35,
+   "fa": 0.039,
+   "ci95": [
+    0.0,
+    0.102
+   ]
+  },
+  "nl|q|k|medial": {
+   "n_tokens": 61,
+   "n_items": 38,
+   "fa": 0.016,
+   "ci95": [
+    0.0,
+    0.054
+   ],
+   "usable": true
+  },
+  "nl|q|k|*": {
+   "n_tokens": 175,
+   "n_items": 50,
+   "fa": 0.011,
+   "ci95": [
+    0.0,
+    0.027
+   ]
+  },
+  "nl|zˤ|z|medial": {
+   "n_tokens": 24,
+   "n_items": 17,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "nl|zˤ|z|*": {
+   "n_tokens": 101,
+   "n_items": 42,
+   "fa": 0.089,
+   "ci95": [
+    0.04,
+    0.141
+   ]
+  },
+  "nl|ħ|h|medial": {
+   "n_tokens": 8,
+   "n_items": 8,
+   "fa": 0.125,
+   "ci95": [
+    0.0,
+    0.375
+   ],
+   "usable": false
+  },
+  "nl|ħ|h|*": {
+   "n_tokens": 96,
+   "n_items": 40,
+   "fa": 0.229,
+   "ci95": [
+    0.161,
+    0.298
+   ]
+  },
+  "pl|q|k|medial": {
+   "n_tokens": 65,
+   "n_items": 37,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "pl|q|k|*": {
+   "n_tokens": 124,
+   "n_items": 47,
+   "fa": 0.008,
+   "ci95": [
+    0.0,
+    0.029
+   ]
+  },
+  "pl|zˤ|z|medial": {
+   "n_tokens": 25,
+   "n_items": 20,
+   "fa": 0.24,
+   "ci95": [
+    0.083,
+    0.417
+   ],
+   "usable": false
+  },
+  "pl|zˤ|z|*": {
+   "n_tokens": 82,
+   "n_items": 37,
+   "fa": 0.122,
+   "ci95": [
+    0.064,
+    0.183
+   ]
+  },
+  "pt|q|k|medial": {
+   "n_tokens": 56,
+   "n_items": 29,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "pt|q|k|*": {
+   "n_tokens": 166,
+   "n_items": 37,
+   "fa": 0.018,
+   "ci95": [
+    0.0,
+    0.039
+   ]
+  },
+  "pt|zˤ|z|medial": {
+   "n_tokens": 36,
+   "n_items": 25,
+   "fa": 0.167,
+   "ci95": [
+    0.061,
+    0.3
+   ],
+   "usable": false
+  },
+  "pt|zˤ|z|*": {
+   "n_tokens": 38,
+   "n_items": 26,
+   "fa": 0.184,
+   "ci95": [
+    0.075,
+    0.31
+   ]
+  },
+  "pt|ʕ|ʁ|medial": {
+   "n_tokens": 13,
+   "n_items": 11,
+   "fa": 0.308,
+   "ci95": [
+    0.077,
+    0.562
+   ],
+   "usable": false
+  },
+  "pt|ʕ|ʁ|*": {
+   "n_tokens": 32,
+   "n_items": 23,
+   "fa": 0.281,
+   "ci95": [
+    0.143,
+    0.4
+   ]
+  },
+  "ru|q|k|medial": {
+   "n_tokens": 24,
+   "n_items": 16,
+   "fa": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "usable": true
+  },
+  "ru|q|k|*": {
+   "n_tokens": 47,
+   "n_items": 25,
+   "fa": 0.021,
+   "ci95": [
+    0.0,
+    0.07
+   ]
+  },
+  "ru|zˤ|z|medial": {
+   "n_tokens": 15,
+   "n_items": 13,
+   "fa": 0.333,
+   "ci95": [
+    0.133,
+    0.571
+   ],
+   "usable": false
+  },
+  "ru|zˤ|z|*": {
+   "n_tokens": 27,
+   "n_items": 19,
+   "fa": 0.296,
+   "ci95": [
+    0.138,
+    0.5
+   ]
+  }
+ },
+ "seconds": 366
+}

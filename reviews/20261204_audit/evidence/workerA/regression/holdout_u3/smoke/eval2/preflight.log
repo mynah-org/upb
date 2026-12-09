@@ -1,0 +1,3 @@
+models [('kab', PosixPath('/home/gabriele/fable-upb-staging/checkpoints/kab1b_deltas/lora/delta_004000.safetensors'), ('ho', 'sh'))] skipped {'kab': []} items 3
+kab 0 3 18
+DONE 6 items 3 s 49

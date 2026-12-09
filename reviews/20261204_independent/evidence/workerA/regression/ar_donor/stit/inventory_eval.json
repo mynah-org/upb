@@ -1,0 +1,857 @@
+{
+ "findings": [
+  {
+   "category": "annotation_defect_candidate",
+   "category_basis": "HYPOTHESIS",
+   "check": "inventory.count_excess",
+   "cite": "S1, S2 (MSA voiceless uvular stop); S3: ʔ urban Egyptian / Levantine, ɡ Gulf / Iraqi / Sudanese / Bedouin",
+   "evidence": "MEASURED",
+   "examples": [
+    "بِالْحَقِّ -> bilħaqːi (ق x1, q x2)",
+    "المحقّقون -> almaħaqːaquːn (ق x2, q x3)",
+    "بِالْحَقِّ -> bilħaqːi (ق x1, q x2)",
+    "تَحَقَّقَ -> taħaqːaqa (ق x2, q x3)",
+    "الحقّ -> alħaqː (ق x1, q x2)"
+   ],
+   "group": "ar",
+   "kind": "info",
+   "level": "INFO",
+   "message": "ar: 7 of 570 words (1.2%) carry more q than the spelling writes 'ق'; 7 utterances, exposure 7.0",
+   "triage": "INVESTIGATE",
+   "value": 0.0123
+  },
+  {
+   "category": "annotation_defect_candidate",
+   "category_basis": "HYPOTHESIS",
+   "check": "inventory.count_excess",
+   "cite": "S1, S2",
+   "evidence": "MEASURED",
+   "examples": [
+    "الصحيح -> asˤːaħiːħ (ص x1, sˤ x2)",
+    "الصّوتي -> asˤːwatiː (ص x1, sˤ x2)",
+    "بالصدفة -> bisˤːadafa (ص x1, sˤ x2)",
+    "الصلاة -> asˤːalaː (ص x1, sˤ x2)",
+    "الصين -> asˤːiːn (ص x1, sˤ x2)"
+   ],
+   "group": "ar",
+   "kind": "info",
+   "level": "INFO",
+   "message": "ar: 28 of 211 words (13.3%) carry more sˤ than the spelling writes 'ص'; 26 utterances, exposure 28.0",
+   "triage": "INVESTIGATE",
+   "value": 0.1327
+  },
+  {
+   "category": "annotation_defect_candidate",
+   "category_basis": "HYPOTHESIS",
+   "check": "inventory.count_excess",
+   "cite": "S1, S2 (MSA stop dˤ); S1: ðˤ in many Gulf / Iraqi / Bedouin varieties",
+   "evidence": "MEASURED",
+   "examples": [
+    "الضوء -> adˤːuːʔ (ض x1, dˤ x2)",
+    "الضحوك -> adˤːaħuːk (ض x1, dˤ x2)",
+    "الضوء -> adˤːuːʔ (ض x1, dˤ x2)",
+    "ابْيَضَّتْ -> ʔabjadˤːat (ض x1, dˤ x2)",
+    "الضفة -> adˤːafa (ض x1, dˤ x2)"
+   ],
+   "group": "ar",
+   "kind": "info",
+   "level": "INFO",
+   "message": "ar: 10 of 157 words (6.4%) carry more dˤ than the spelling writes 'ض'; 10 utterances, exposure 10.0",
+   "triage": "INVESTIGATE",
+   "value": 0.0637
+  },
+  {
+   "category": "annotation_defect_candidate",
+   "category_basis": "HYPOTHESIS",
+   "check": "inventory.count_excess",
+   "cite": "S1, S2",
+   "evidence": "MEASURED",
+   "examples": [
+    "الطالب -> atˤːaːlab (ط x1, tˤ x2)",
+    "الطبيب -> atˤːabiːb (ط x1, tˤ x2)",
+    "الطبيعية -> atˤːabiːʕiːa (ط x1, tˤ x2)",
+    "الطريقة -> atˤːariːqa (ط x1, tˤ x2)",
+    "الطفل -> atˤːafal (ط x1, tˤ x2)"
+   ],
+   "group": "ar",
+   "kind": "info",
+   "level": "INFO",
+   "message": "ar: 22 of 213 words (10.3%) carry more tˤ than the spelling writes 'ط'; 22 utterances, exposure 22.0",
+   "triage": "INVESTIGATE",
+   "value": 0.1033
+  },
+  {
+   "category": "annotation_defect_candidate",
+   "category_basis": "HYPOTHESIS",
+   "check": "inventory.count_excess",
+   "cite": "S1, S2; S1: zˤ / dˤ in Egyptian and Levantine",
+   "evidence": "MEASURED",
+   "examples": [
+    "فظّ -> faðˤː (ظ x1, ðˤ x2)",
+    "الظَّرِبِ -> aðˤːaribi (ظ x1, ðˤ x2)",
+    "للظلم -> liðˤːalam (ظ x1, ðˤ x2)",
+    "للظبي -> liðˤːabiː (ظ x1, ðˤ x2)",
+    "الظلمة -> aðˤːalama (ظ x1, ðˤ x2)"
+   ],
+   "group": "ar",
+   "kind": "info",
+   "level": "INFO",
+   "message": "ar: 11 of 67 words (16.4%) carry more ðˤ than the spelling writes 'ظ'; 11 utterances, exposure 11.0",
+   "triage": "INVESTIGATE",
+   "value": 0.1642
+  },
+  {
+   "category": "unknown",
+   "category_basis": "HYPOTHESIS",
+   "check": "inventory.count_excess_minor",
+   "cite": "S1, S2 give x (velar) or χ (uvular); χ = campaign convention (Kabyle labels)",
+   "evidence": "MEASURED",
+   "examples": [
+    "وَأَخَّرَتْ -> waʔaχːarat (خ x1, χ x2)"
+   ],
+   "group": "ar",
+   "kind": "info",
+   "level": "INFO",
+   "message": "ar: 1 of 240 words carry more χ than 'خ'",
+   "triage": "INFO",
+   "value": 0.0042
+  },
+  {
+   "category": "unknown",
+   "category_basis": "HYPOTHESIS",
+   "check": "inventory.count_excess_minor",
+   "cite": "S1, S2",
+   "evidence": "MEASURED",
+   "examples": [
+    "يَنْفَكُّ -> janfakːu (ك x1, k x2)",
+    "يتمكّن -> jatamakːan (ك x1, k x2)",
+    "يمكّنه -> jamakːanah (ك x1, k x2)",
+    "الْمُبَكِّتِينَ -> almubakːitiːna (ك x1, k x2)",
+    "تَذَكَّرُونَ -> taðakːaruːna (ك x1, k x2)"
+   ],
+   "group": "ar",
+   "kind": "info",
+   "level": "INFO",
+   "message": "ar: 6 of 789 words carry more k than 'ك'",
+   "triage": "INFO",
+   "value": 0.0076
+  },
+  {
+   "category": "annotation_defect_candidate",
+   "category_basis": "HYPOTHESIS",
+   "check": "inventory.count_excess",
+   "cite": "S1, S2",
+   "evidence": "MEASURED",
+   "examples": [
+    "السماوات -> asːamaːwaːt (س x1, s x2)",
+    "السلمُ -> asːalamu (س x1, s x2)",
+    "السماء -> asːamaːʔ (س x1, s x2)",
+    "السَّمَاوَاتِ -> asːamaːwaːti (س x1, s x2)",
+    "السَّماءُ -> asːamaːʔu (س x1, s x2)"
+   ],
+   "group": "ar",
+   "kind": "info",
+   "level": "INFO",
+   "message": "ar: 56 of 614 words (9.1%) carry more s than the spelling writes 'س'; 54 utterances, exposure 56.0",
+   "triage": "INVESTIGATE",
+   "value": 0.0912
+  },
+  {
+   "category": "annotation_defect_candidate",
+   "category_basis": "HYPOTHESIS",
+   "check": "inventory.count_excess",
+   "cite": "S1, S2",
+   "evidence": "MEASURED",
+   "examples": [
+    "الذين -> aðːiːn (ذ x1, ð x2)",
+    "الذين -> aðːiːn (ذ x1, ð x2)",
+    "الذين -> aðːiːn (ذ x1, ð x2)",
+    "الذكاء -> aðːakaːʔ (ذ x1, ð x2)",
+    "الَّذِي -> aðːiː (ذ x1, ð x2)"
+   ],
+   "group": "ar",
+   "kind": "info",
+   "level": "INFO",
+   "message": "ar: 39 of 297 words (13.1%) carry more ð than the spelling writes 'ذ'; 36 utterances, exposure 39.0",
+   "triage": "INVESTIGATE",
+   "value": 0.1313
+  },
+  {
+   "category": "unknown",
+   "category_basis": "HYPOTHESIS",
+   "check": "inventory.count_excess_minor",
+   "cite": "S1: d͡ʒ MSA, ɡ Egyptian, ʒ Levantine / Maghrebi, j some Gulf",
+   "evidence": "MEASURED",
+   "examples": [
+    "مشجّعة -> maʃad͡ʒːaʕa (ج x1, d͡ʒ x2)",
+    "يشجّعها -> jaʃad͡ʒːaʕahaː (ج x1, d͡ʒ x2)"
+   ],
+   "group": "ar",
+   "kind": "info",
+   "level": "INFO",
+   "message": "ar: 2 of 342 words carry more d͡ʒ than 'ج'",
+   "triage": "INFO",
+   "value": 0.0058
+  }
+ ],
+ "header": {
+  "command": "inventory",
+  "inputs": [
+   {
+    "bytes": 1480076,
+    "path": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_eval.jsonl",
+    "sha256": "8d88ae91debc32dea68b999625fe71109dde2731b2b966371e9845d810486698"
+   },
+   {
+    "bytes": 2292,
+    "path": "ar_orthography_rules.json",
+    "sha256": "982dff3a2463491068b10341f0c5da36f25a55564c6de6d4b91998752e138364"
+   }
+  ],
+  "params": {
+   "corpus_field": "corpus,source",
+   "corpus_regex": null,
+   "exposure": null,
+   "field_map": "path=audio,transcript=ipa",
+   "iso": null,
+   "lang_field": "language",
+   "lang_map": null,
+   "lang_regex": null,
+   "manifest": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_eval.jsonl",
+   "min_utts": 20,
+   "orthography": "ar_orthography_rules.json",
+   "phoible": null,
+   "reference": null,
+   "spelling_field": "spelling",
+   "tokmap": null
+  },
+  "schema": "stit.report/1",
+  "tool": "stit",
+  "tool_version": "0.1.0"
+ },
+ "kind": "inventory",
+ "languages": {
+  "ar": {
+   "marks": {
+    "ː": 4739,
+    "ˤ": 656
+   },
+   "orthography": {
+    "count_rules": {
+     "ج": {
+      "cite": "S1: d͡ʒ MSA, ɡ Egyptian, ʒ Levantine / Maghrebi, j some Gulf",
+      "count": [
+       "d͡ʒ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [
+       "مشجّعة -> maʃad͡ʒːaʕa (ج x1, d͡ʒ x2)",
+       "يشجّعها -> jaʃad͡ʒːaʕahaː (ج x1, d͡ʒ x2)"
+      ],
+      "excess_exposure": 2.0,
+      "excess_share": 0.0058,
+      "excess_utts": 2,
+      "excess_words": 2,
+      "words": 342
+     },
+     "ح": {
+      "cite": "S1, S2",
+      "count": [
+       "ħ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 473
+     },
+     "خ": {
+      "cite": "S1, S2 give x (velar) or χ (uvular); χ = campaign convention (Kabyle labels)",
+      "count": [
+       "χ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [
+       "وَأَخَّرَتْ -> waʔaχːarat (خ x1, χ x2)"
+      ],
+      "excess_exposure": 1.0,
+      "excess_share": 0.0042,
+      "excess_utts": 1,
+      "excess_words": 1,
+      "words": 240
+     },
+     "ذ": {
+      "cite": "S1, S2",
+      "count": [
+       "ð"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [
+       "الذين -> aðːiːn (ذ x1, ð x2)",
+       "الذين -> aðːiːn (ذ x1, ð x2)",
+       "الذين -> aðːiːn (ذ x1, ð x2)",
+       "الذكاء -> aðːakaːʔ (ذ x1, ð x2)",
+       "الَّذِي -> aðːiː (ذ x1, ð x2)"
+      ],
+      "excess_exposure": 39.0,
+      "excess_share": 0.1313,
+      "excess_utts": 36,
+      "excess_words": 39,
+      "words": 297
+     },
+     "س": {
+      "cite": "S1, S2",
+      "count": [
+       "s"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [
+       "السماوات -> asːamaːwaːt (س x1, s x2)",
+       "السلمُ -> asːalamu (س x1, s x2)",
+       "السماء -> asːamaːʔ (س x1, s x2)",
+       "السَّمَاوَاتِ -> asːamaːwaːti (س x1, s x2)",
+       "السَّماءُ -> asːamaːʔu (س x1, s x2)"
+      ],
+      "excess_exposure": 56.0,
+      "excess_share": 0.0912,
+      "excess_utts": 54,
+      "excess_words": 56,
+      "words": 614
+     },
+     "ص": {
+      "cite": "S1, S2",
+      "count": [
+       "sˤ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [
+       "الصحيح -> asˤːaħiːħ (ص x1, sˤ x2)",
+       "الصّوتي -> asˤːwatiː (ص x1, sˤ x2)",
+       "بالصدفة -> bisˤːadafa (ص x1, sˤ x2)",
+       "الصلاة -> asˤːalaː (ص x1, sˤ x2)",
+       "الصين -> asˤːiːn (ص x1, sˤ x2)"
+      ],
+      "excess_exposure": 28.0,
+      "excess_share": 0.1327,
+      "excess_utts": 26,
+      "excess_words": 28,
+      "words": 211
+     },
+     "ض": {
+      "cite": "S1, S2 (MSA stop dˤ); S1: ðˤ in many Gulf / Iraqi / Bedouin varieties",
+      "count": [
+       "dˤ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [
+       "الضوء -> adˤːuːʔ (ض x1, dˤ x2)",
+       "الضحوك -> adˤːaħuːk (ض x1, dˤ x2)",
+       "الضوء -> adˤːuːʔ (ض x1, dˤ x2)",
+       "ابْيَضَّتْ -> ʔabjadˤːat (ض x1, dˤ x2)",
+       "الضفة -> adˤːafa (ض x1, dˤ x2)"
+      ],
+      "excess_exposure": 10.0,
+      "excess_share": 0.0637,
+      "excess_utts": 10,
+      "excess_words": 10,
+      "words": 157
+     },
+     "ط": {
+      "cite": "S1, S2",
+      "count": [
+       "tˤ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [
+       "الطالب -> atˤːaːlab (ط x1, tˤ x2)",
+       "الطبيب -> atˤːabiːb (ط x1, tˤ x2)",
+       "الطبيعية -> atˤːabiːʕiːa (ط x1, tˤ x2)",
+       "الطريقة -> atˤːariːqa (ط x1, tˤ x2)",
+       "الطفل -> atˤːafal (ط x1, tˤ x2)"
+      ],
+      "excess_exposure": 22.0,
+      "excess_share": 0.1033,
+      "excess_utts": 22,
+      "excess_words": 22,
+      "words": 213
+     },
+     "ظ": {
+      "cite": "S1, S2; S1: zˤ / dˤ in Egyptian and Levantine",
+      "count": [
+       "ðˤ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [
+       "فظّ -> faðˤː (ظ x1, ðˤ x2)",
+       "الظَّرِبِ -> aðˤːaribi (ظ x1, ðˤ x2)",
+       "للظلم -> liðˤːalam (ظ x1, ðˤ x2)",
+       "للظبي -> liðˤːabiː (ظ x1, ðˤ x2)",
+       "الظلمة -> aðˤːalama (ظ x1, ðˤ x2)"
+      ],
+      "excess_exposure": 11.0,
+      "excess_share": 0.1642,
+      "excess_utts": 11,
+      "excess_words": 11,
+      "words": 67
+     },
+     "ع": {
+      "cite": "S1, S2 (voiced pharyngeal fricative / approximant)",
+      "count": [
+       "ʕ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 798
+     },
+     "غ": {
+      "cite": "S1, S2 give ɣ or ʁ; ʁ = campaign convention",
+      "count": [
+       "ʁ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 140
+     },
+     "ق": {
+      "cite": "S1, S2 (MSA voiceless uvular stop); S3: ʔ urban Egyptian / Levantine, ɡ Gulf / Iraqi / Sudanese / Bedouin",
+      "count": [
+       "q"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [
+       "بِالْحَقِّ -> bilħaqːi (ق x1, q x2)",
+       "المحقّقون -> almaħaqːaquːn (ق x2, q x3)",
+       "بِالْحَقِّ -> bilħaqːi (ق x1, q x2)",
+       "تَحَقَّقَ -> taħaqːaqa (ق x2, q x3)",
+       "الحقّ -> alħaqː (ق x1, q x2)"
+      ],
+      "excess_exposure": 7.0,
+      "excess_share": 0.0123,
+      "excess_utts": 7,
+      "excess_words": 7,
+      "words": 570
+     },
+     "ك": {
+      "cite": "S1, S2",
+      "count": [
+       "k"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [
+       "يَنْفَكُّ -> janfakːu (ك x1, k x2)",
+       "يتمكّن -> jatamakːan (ك x1, k x2)",
+       "يمكّنه -> jamakːanah (ك x1, k x2)",
+       "الْمُبَكِّتِينَ -> almubakːitiːna (ك x1, k x2)",
+       "تَذَكَّرُونَ -> taðakːaruːna (ك x1, k x2)"
+      ],
+      "excess_exposure": 6.0,
+      "excess_share": 0.0076,
+      "excess_utts": 6,
+      "excess_words": 6,
+      "words": 789
+     },
+     "ه": {
+      "cite": "S1, S2",
+      "count": [
+       "h"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 832
+     }
+    },
+    "paired_utts": 1227,
+    "rules": {},
+    "unpaired_utts": 0
+   },
+   "phone_table": {
+    "a": {
+     "exposure": 10272.0,
+     "occ": 10272,
+     "utts": 1227,
+     "words": 3328
+    },
+    "aː": {
+     "exposure": 2328.0,
+     "occ": 2328,
+     "utts": 1039,
+     "words": 1332
+    },
+    "b": {
+     "exposure": 1007.0,
+     "occ": 1007,
+     "utts": 678,
+     "words": 726
+    },
+    "bː": {
+     "exposure": 11.0,
+     "occ": 11,
+     "utts": 11,
+     "words": 9
+    },
+    "d": {
+     "exposure": 684.0,
+     "occ": 684,
+     "utts": 519,
+     "words": 487
+    },
+    "dː": {
+     "exposure": 45.0,
+     "occ": 45,
+     "utts": 42,
+     "words": 34
+    },
+    "dˤ": {
+     "exposure": 148.0,
+     "occ": 148,
+     "utts": 137,
+     "words": 106
+    },
+    "dˤː": {
+     "exposure": 10.0,
+     "occ": 10,
+     "utts": 10,
+     "words": 9
+    },
+    "d͡ʒ": {
+     "exposure": 342.0,
+     "occ": 342,
+     "utts": 306,
+     "words": 275
+    },
+    "d͡ʒː": {
+     "exposure": 2.0,
+     "occ": 2,
+     "utts": 2,
+     "words": 2
+    },
+    "f": {
+     "exposure": 591.0,
+     "occ": 591,
+     "utts": 451,
+     "words": 373
+    },
+    "fː": {
+     "exposure": 1.0,
+     "occ": 1,
+     "utts": 1,
+     "words": 1
+    },
+    "h": {
+     "exposure": 876.0,
+     "occ": 876,
+     "utts": 598,
+     "words": 512
+    },
+    "i": {
+     "exposure": 622.0,
+     "occ": 622,
+     "utts": 360,
+     "words": 363
+    },
+    "iː": {
+     "exposure": 1302.0,
+     "occ": 1302,
+     "utts": 790,
+     "words": 776
+    },
+    "j": {
+     "exposure": 468.0,
+     "occ": 468,
+     "utts": 378,
+     "words": 328
+    },
+    "jː": {
+     "exposure": 27.0,
+     "occ": 27,
+     "utts": 26,
+     "words": 22
+    },
+    "k": {
+     "exposure": 813.0,
+     "occ": 813,
+     "utts": 577,
+     "words": 485
+    },
+    "kː": {
+     "exposure": 6.0,
+     "occ": 6,
+     "utts": 6,
+     "words": 6
+    },
+    "l": {
+     "exposure": 2291.0,
+     "occ": 2291,
+     "utts": 1032,
+     "words": 1279
+    },
+    "lː": {
+     "exposure": 81.0,
+     "occ": 81,
+     "utts": 70,
+     "words": 39
+    },
+    "m": {
+     "exposure": 1548.0,
+     "occ": 1548,
+     "utts": 862,
+     "words": 899
+    },
+    "mː": {
+     "exposure": 14.0,
+     "occ": 14,
+     "utts": 14,
+     "words": 10
+    },
+    "n": {
+     "exposure": 1515.0,
+     "occ": 1515,
+     "utts": 824,
+     "words": 777
+    },
+    "nː": {
+     "exposure": 96.0,
+     "occ": 96,
+     "utts": 89,
+     "words": 64
+    },
+    "q": {
+     "exposure": 573.0,
+     "occ": 573,
+     "utts": 447,
+     "words": 427
+    },
+    "qː": {
+     "exposure": 7.0,
+     "occ": 7,
+     "utts": 7,
+     "words": 6
+    },
+    "r": {
+     "exposure": 1024.0,
+     "occ": 1024,
+     "utts": 708,
+     "words": 820
+    },
+    "rː": {
+     "exposure": 44.0,
+     "occ": 44,
+     "utts": 41,
+     "words": 37
+    },
+    "s": {
+     "exposure": 570.0,
+     "occ": 570,
+     "utts": 461,
+     "words": 437
+    },
+    "sː": {
+     "exposure": 56.0,
+     "occ": 56,
+     "utts": 54,
+     "words": 38
+    },
+    "sˤ": {
+     "exposure": 186.0,
+     "occ": 186,
+     "utts": 169,
+     "words": 159
+    },
+    "sˤː": {
+     "exposure": 28.0,
+     "occ": 28,
+     "utts": 26,
+     "words": 26
+    },
+    "t": {
+     "exposure": 1014.0,
+     "occ": 1014,
+     "utts": 689,
+     "words": 765
+    },
+    "tː": {
+     "exposure": 41.0,
+     "occ": 41,
+     "utts": 38,
+     "words": 35
+    },
+    "tˤ": {
+     "exposure": 195.0,
+     "occ": 195,
+     "utts": 180,
+     "words": 159
+    },
+    "tˤː": {
+     "exposure": 22.0,
+     "occ": 22,
+     "utts": 22,
+     "words": 15
+    },
+    "u": {
+     "exposure": 260.0,
+     "occ": 260,
+     "utts": 118,
+     "words": 208
+    },
+    "uː": {
+     "exposure": 509.0,
+     "occ": 509,
+     "utts": 392,
+     "words": 382
+    },
+    "w": {
+     "exposure": 529.0,
+     "occ": 529,
+     "utts": 367,
+     "words": 407
+    },
+    "wː": {
+     "exposure": 5.0,
+     "occ": 5,
+     "utts": 5,
+     "words": 5
+    },
+    "z": {
+     "exposure": 103.0,
+     "occ": 103,
+     "utts": 98,
+     "words": 88
+    },
+    "zː": {
+     "exposure": 13.0,
+     "occ": 13,
+     "utts": 12,
+     "words": 11
+    },
+    "ð": {
+     "exposure": 260.0,
+     "occ": 260,
+     "utts": 232,
+     "words": 123
+    },
+    "ðː": {
+     "exposure": 39.0,
+     "occ": 39,
+     "utts": 36,
+     "words": 16
+    },
+    "ðˤ": {
+     "exposure": 56.0,
+     "occ": 56,
+     "utts": 49,
+     "words": 52
+    },
+    "ðˤː": {
+     "exposure": 11.0,
+     "occ": 11,
+     "utts": 11,
+     "words": 10
+    },
+    "ħ": {
+     "exposure": 481.0,
+     "occ": 481,
+     "utts": 395,
+     "words": 378
+    },
+    "ʁ": {
+     "exposure": 141.0,
+     "occ": 141,
+     "utts": 126,
+     "words": 119
+    },
+    "ʃ": {
+     "exposure": 199.0,
+     "occ": 199,
+     "utts": 183,
+     "words": 173
+    },
+    "ʃː": {
+     "exposure": 33.0,
+     "occ": 33,
+     "utts": 32,
+     "words": 29
+    },
+    "ʔ": {
+     "exposure": 1477.0,
+     "occ": 1477,
+     "utts": 862,
+     "words": 885
+    },
+    "ʕ": {
+     "exposure": 798.0,
+     "occ": 798,
+     "utts": 581,
+     "words": 549
+    },
+    "θ": {
+     "exposure": 124.0,
+     "occ": 124,
+     "utts": 106,
+     "words": 78
+    },
+    "θː": {
+     "exposure": 7.0,
+     "occ": 7,
+     "utts": 7,
+     "words": 7
+    },
+    "χ": {
+     "exposure": 239.0,
+     "occ": 239,
+     "utts": 219,
+     "words": 207
+    },
+    "χː": {
+     "exposure": 1.0,
+     "occ": 1,
+     "utts": 1,
+     "words": 1
+    }
+   },
+   "phones": 57,
+   "suprasegmentals": {},
+   "utts": 1227
+  }
+ },
+ "manifest": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_eval.jsonl",
+ "min_utts": 20,
+ "note": "every finding is INFO (never a verdict); categories are HYPOTHESIS unless category_basis is 'cited'; labels are never rewritten",
+ "schema": "stit.inventory/0",
+ "summary": {
+  "ar": {
+   "info": 3,
+   "investigate": 7
+  }
+ },
+ "tool": "stit",
+ "verdict": "INFO",
+ "version": "0.1.0"
+}

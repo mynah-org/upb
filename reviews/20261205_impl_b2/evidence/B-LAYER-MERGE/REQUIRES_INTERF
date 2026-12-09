@@ -1,0 +1,19 @@
+# B-LAYER-MERGE interference (GPU) preflight
+aaf3050a4f8737ad90934c5a9ab16395eb5e05b29e8915bfc47b0d9bf62a389a  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/blayer/code/wk2_interference.py
+9968a2f03cd8c86c476130302870881086ca6574ff592ed6b033ed3ee2f1e06e  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/blayer/code/wk2_build_ls.py
+692a99c53600162e823365d28eef6a911bc7137c8e3670dd661f7b73a2a80803  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/blayer/code/blayer_interf.sh
+f9fda8c6afcfa19d443f4b948e505f60cbdbb98ca8f633f4526e604e4037477a  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/w2_head.sh
+5405b2c156f491e5669d56ddac8c15eb3cdb36d1359383062717daa967fee1c5  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/PREREG_BLAYER.md
+79b5fd1a9c20197871e0fd1f68865833bb56d34c7b752f7730cad22a5a061e51  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/PREREG_BLAYER_A1.md
+a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/preserved_candidates/delta_B11_ta3_lora4000.safetensors
+1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/preserved_candidates/delta_KC_kab1c_twin_lora4000.safetensors
+76faf5a60e29ade0a9294acd25a87725bede796d533a9d9011ab80cc53cbea4c  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/preserved_candidates/delta_sum11.safetensors
+08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e  /home/gabriele/upb-remote-evacuation-20261129/upb-remote/hf_v3/model.safetensors
+789d27073d60a65396089f85c63da24fe4b53fbd4d1534e21b84aebbf711b8c3  /home/gabriele/fable-upb-staging/weekend/shared/joint_b30u/plan.json
+97cecd565e0277056b9c01b0038b6f1f5aa4aed2b4836de29b04f084de1c3920  /home/gabriele/fable-upb-staging/weekend/shared/joint_b30u/train.jsonl
+6f7043cd61af0726c38fe509288cc162e9ad1e936881d292f468bd82bd86cbfa  /home/gabriele/fable-upb-staging/regression/kab_contrast/train_r1_twin.py
+cf1b29df57a7498d3aee723feab1726c0f2f6a12db21f30373b2e830d5b9ac28  /home/gabriele/fable-upb-staging/fable-experiments/upb_iface/torch_core.py
+bf10ed745322584350eac7ae8b81935b3d955252a1f00b298b3be5f9879bcc25  /home/gabriele/fable-upb-staging/fable-experiments/upb_iface/acq.py
+87159c9c85d03981c59aa8ae1b7f96a8cb1e2fc916eecec2a4c2dbe3ef6074a6  /home/gabriele/fable-upb-staging/fable-experiments/upb_iface/data.py
+path /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts
+smoke test ! -e /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/blayer/interference_gpu && test ! -e /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/blayer/merges

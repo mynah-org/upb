@@ -1,0 +1,162 @@
+0 15 {'items': 1, 'tokens': 6}
+{"items": 15, "tokens": 90}
+model             pair   phone pos     novelty        n  calib      rate judged marked [95% CI]
+base+realign      q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+base+realign      q|k    k     final   all            1  validated  0.000 [0.0, 0.0]
+base+realign      q|k    q     *       all            1  validated  0.000 [0.0, 0.0]
+base+realign      q|k    q     medial  all            1  validated  0.000 [0.0, 0.0]
+base+realign      sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+base+realign      sˤ|s   s     final   all            1  not_tested INCONCLUSIVE
+base+realign      sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+base+realign      tˤ|t   tˤ    *       all            2  rejected   INCONCLUSIVE
+base+realign      tˤ|t   tˤ    medial  all            2  not_tested INCONCLUSIVE
+base+realign      zˤ|z   zˤ    *       all            1  validated  0.000 [0.0, 0.0]
+base+realign      zˤ|z   zˤ    initial all            1  validated  0.000 [0.0, 0.0]
+base+realign      ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+base+realign      ðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+base+realign      ðˤ|ð   ð     initial all            2  not_tested INCONCLUSIVE
+base+realign      ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+base+realign      ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+base+realign      ðˤ|ð   ðˤ    final   all            1  validated  0.000 [0.0, 0.0]
+base+realign      ðˤ|ð   ðˤ    medial  all            1  validated  0.000 [0.0, 0.0]
+base+realign      ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+base+realign      ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+base+realign      ʕ|ʁ    ʁ     *       all            3  rejected   INCONCLUSIVE
+base+realign      ʕ|ʁ    ʁ     final   all            2  not_tested INCONCLUSIVE
+base+realign      ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+base+realign_replayq|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+base+realign_replayq|k    k     final   all            1  validated  0.000 [0.0, 0.0]
+base+realign_replayq|k    q     *       all            1  validated  0.000 [0.0, 0.0]
+base+realign_replayq|k    q     medial  all            1  validated  0.000 [0.0, 0.0]
+base+realign_replaysˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+base+realign_replaysˤ|s   s     final   all            1  not_tested INCONCLUSIVE
+base+realign_replaysˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+base+realign_replaytˤ|t   tˤ    *       all            2  rejected   INCONCLUSIVE
+base+realign_replaytˤ|t   tˤ    medial  all            2  not_tested INCONCLUSIVE
+base+realign_replayzˤ|z   zˤ    *       all            1  validated  0.000 [0.0, 0.0]
+base+realign_replayzˤ|z   zˤ    initial all            1  validated  0.000 [0.0, 0.0]
+base+realign_replayðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+base+realign_replayðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+base+realign_replayðˤ|ð   ð     initial all            2  not_tested INCONCLUSIVE
+base+realign_replayðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+base+realign_replayðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+base+realign_replayðˤ|ð   ðˤ    final   all            1  validated  0.000 [0.0, 0.0]
+base+realign_replayðˤ|ð   ðˤ    medial  all            1  validated  0.000 [0.0, 0.0]
+base+realign_replayħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+base+realign_replayħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+base+realign_replayʕ|ʁ    ʁ     *       all            3  rejected   INCONCLUSIVE
+base+realign_replayʕ|ʁ    ʁ     final   all            2  not_tested INCONCLUSIVE
+base+realign_replayʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+realign       q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+kab+realign       q|k    k     final   all            1  validated  0.000 [0.0, 0.0]
+kab+realign       q|k    q     *       all            1  validated  0.000 [0.0, 0.0]
+kab+realign       q|k    q     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+realign       sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+kab+realign       sˤ|s   s     final   all            1  not_tested INCONCLUSIVE
+kab+realign       sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+realign       tˤ|t   tˤ    *       all            2  rejected   INCONCLUSIVE
+kab+realign       tˤ|t   tˤ    medial  all            2  not_tested INCONCLUSIVE
+kab+realign       zˤ|z   zˤ    *       all            1  validated  0.000 [0.0, 0.0]
+kab+realign       zˤ|z   zˤ    initial all            1  validated  0.000 [0.0, 0.0]
+kab+realign       ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+kab+realign       ðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+kab+realign       ðˤ|ð   ð     initial all            2  not_tested INCONCLUSIVE
+kab+realign       ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+kab+realign       ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+kab+realign       ðˤ|ð   ðˤ    final   all            1  validated  0.000 [0.0, 0.0]
+kab+realign       ðˤ|ð   ðˤ    medial  all            1  validated  0.000 [0.0, 0.0]
+kab+realign       ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+kab+realign       ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+realign       ʕ|ʁ    ʁ     *       all            3  rejected   INCONCLUSIVE
+kab+realign       ʕ|ʁ    ʁ     final   all            2  not_tested INCONCLUSIVE
+kab+realign       ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replayq|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replayq|k    k     final   all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replayq|k    q     *       all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replayq|k    q     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replaysˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+kab+realign_replaysˤ|s   s     final   all            1  not_tested INCONCLUSIVE
+kab+realign_replaysˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replaytˤ|t   tˤ    *       all            2  rejected   INCONCLUSIVE
+kab+realign_replaytˤ|t   tˤ    medial  all            2  not_tested INCONCLUSIVE
+kab+realign_replayzˤ|z   zˤ    *       all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replayzˤ|z   zˤ    initial all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replayðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+kab+realign_replayðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replayðˤ|ð   ð     initial all            2  not_tested INCONCLUSIVE
+kab+realign_replayðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+kab+realign_replayðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+kab+realign_replayðˤ|ð   ðˤ    final   all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replayðˤ|ð   ðˤ    medial  all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replayħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replayħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+kab+realign_replayʕ|ʁ    ʁ     *       all            3  rejected   INCONCLUSIVE
+kab+realign_replayʕ|ʁ    ʁ     final   all            2  not_tested INCONCLUSIVE
+kab+realign_replayʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+real_reference    q|k    k     final   all            1  validated  0.000 [0.0, 0.0]
+real_reference    q|k    q     *       all            1  validated  1.000 [1.0, 1.0]
+real_reference    q|k    q     medial  all            1  validated  1.000 [1.0, 1.0]
+real_reference    sˤ|s   s     *       all            2  validated  0.000 [0.0, 0.0]
+real_reference    sˤ|s   s     final   all            1  not_tested INCONCLUSIVE
+real_reference    sˤ|s   s     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    tˤ|t   tˤ    *       all            2  rejected   INCONCLUSIVE
+real_reference    tˤ|t   tˤ    medial  all            2  not_tested INCONCLUSIVE
+real_reference    zˤ|z   zˤ    *       all            1  validated  1.000 [1.0, 1.0]
+real_reference    zˤ|z   zˤ    initial all            1  validated  1.000 [1.0, 1.0]
+real_reference    ðˤ|ð   ð     *       all            5  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+real_reference    ðˤ|ð   ð     initial all            2  not_tested INCONCLUSIVE
+real_reference    ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+real_reference    ðˤ|ð   ðˤ    *       all            2  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ðˤ    final   all            1  validated  1.000 [1.0, 1.0]
+real_reference    ðˤ|ð   ðˤ    medial  all            1  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+real_reference    ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ʁ    ʁ     *       all            3  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     final   all            2  not_tested INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     medial  all            1  validated  0.000 [0.0, 0.0]
+KAB_PROBE_SCORE_DONE
+# KR4 Kabyle access through the text side (calibrated L12 probes; hit = marked member judged marked, fa = plain member judged marked)
+inputs: ['/home/gabriele/fable-upb-staging/regression/kab_realign/smoke/KR1/night/KR1_probes.json', '/home/gabriele/fable-upb-staging/regression/kab_realign/smoke/KR1/night/KR4_probes.json']
+cell position per pair (first validated of *, medial, final, initial): {"ħ|h": "*", "ħ|χ": "*", "ʕ|ħ": "*", "ʕ|ʁ": "medial", "q|k": "*", "ðˤ|ð": "medial", "sˤ|s": "*", "zˤ|z": "*", "tˤ|t": null}
+
+## hit rate (n tokens) / false alarm; '-' = no validated cell or n < 20
+  model                                 ħ|h                ħ|χ                ʕ|ħ                ʕ|ʁ                q|k               ðˤ|ð               sˤ|s               zˤ|z               tˤ|t
+  real_reference                        -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-
+  base+table                            -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-
+  base+upb                              -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-
+  base+realign                          -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-
+  base+realign_replay                   -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-
+  kab+table                             -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-
+  kab+upb                               -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-
+  kab+realign                           -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-
+  kab+realign_replay                    -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-                -/-
+
+## novel-word items only (hit rate, n)
+  model                                 ħ|h                ħ|χ                ʕ|ħ                ʕ|ʁ                q|k               ðˤ|ð               sˤ|s               zˤ|z               tˤ|t
+  real_reference                          -                  -                  -                  -                  -                  -                  -                  -                  -
+  base+table                              -                  -                  -                  -                  -                  -                  -                  -                  -
+  base+upb                                -                  -                  -                  -                  -                  -                  -                  -                  -
+  base+realign                            -                  -                  -                  -                  -                  -                  -                  -                  -
+  base+realign_replay                     -                  -                  -                  -                  -                  -                  -                  -                  -
+  kab+table                               -                  -                  -                  -                  -                  -                  -                  -                  -
+  kab+upb                                 -                  -                  -                  -                  -                  -                  -                  -                  -
+  kab+realign                             -                  -                  -                  -                  -                  -                  -                  -                  -
+  kab+realign_replay                      -                  -                  -                  -                  -                  -                  -                  -                  -
+
+## gains on the adapted backbone (hit rate)
+  realign_minus_upb_on_adapted                 {"ħ|h": null, "ħ|χ": null, "ʕ|ħ": null, "ʕ|ʁ": null, "q|k": null, "ðˤ|ð": null, "sˤ|s": null, "zˤ|z": null, "tˤ|t": null}
+  replayonly_minus_upb_on_adapted              {"ħ|h": null, "ħ|χ": null, "ʕ|ħ": null, "ʕ|ʁ": null, "q|k": null, "ðˤ|ð": null, "sˤ|s": null, "zˤ|z": null, "tˤ|t": null}
+  upb_on_adapted_minus_table_on_adapted        {"ħ|h": null, "ħ|χ": null, "ʕ|ħ": null, "ʕ|ʁ": null, "q|k": null, "ðˤ|ð": null, "sˤ|s": null, "zˤ|z": null, "tˤ|t": null}
+  realign_on_mixed23_minus_upb_on_mixed23      {"ħ|h": null, "ħ|χ": null, "ʕ|ħ": null, "ʕ|ʁ": null, "q|k": null, "ðˤ|ð": null, "sˤ|s": null, "zˤ|z": null, "tˤ|t": null}
+
+VERDICT NOT_RESTORED: no validated contrast gains > +0.30
+Rule: gain = (kab+realign) - (kab+upb) on the hit rate.
+  ACCESS_RESTORED: gain > +0.30 for ħ|h AND for at least one more validated contrast with another marked phone
+                   (ʕ|ħ, ʕ|ʁ, q|k, ðˤ|ð, sˤ|s, zˤ|z), AND the replay-only control (kab+realign_replay - kab+upb) does not
+                   meet that same criterion.
+  PARTIAL: at least one validated contrast with gain > +0.30, the full criterion not met.
+  NOT_RESTORED: no validated contrast with gain > +0.30.
+Evidence: calibrated hidden-state probes only (recogniser phone error is INVALID for Kabyle); no listening. tˤ|t has no validated cell (INCONCLUSIVE).
+KR4_CHAIN_DONE

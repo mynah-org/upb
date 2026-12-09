@@ -1,0 +1,73 @@
+{
+ "schema": "a31-vs-neutral/1",
+ "exploratory": true,
+ "a10_eval_run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A10-eval-20261204T230103Z",
+ "run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31-eval-20261205T032937Z",
+ "identity_minus_neutral": {
+  "delta_d": 0.091,
+  "ci95": [
+   0.024,
+   0.154
+  ],
+  "delta_fa": -0.029,
+  "delta_fa_ci95": [
+   -0.067,
+   0.01
+  ]
+ },
+ "systems": {
+  "base": {
+   "d": 0.034,
+   "ci95": [
+    0.0,
+    0.072
+   ],
+   "hit": 0.053,
+   "fa": 0.019
+  },
+  "a": {
+   "d": 0.101,
+   "ci95": [
+    0.053,
+    0.154
+   ],
+   "hit": 0.111,
+   "fa": 0.01
+  },
+  "b": {
+   "d": 0.067,
+   "ci95": [
+    0.034,
+    0.111
+   ],
+   "hit": 0.087,
+   "fa": 0.019
+  },
+  "c": {
+   "d": 0.01,
+   "ci95": [
+    -0.029,
+    0.048
+   ],
+   "hit": 0.048,
+   "fa": 0.038
+  }
+ },
+ "pool_minus_neutral": {
+  "delta_d": 0.058,
+  "ci95": [
+   0.0,
+   0.12
+  ],
+  "rel": "?",
+  "delta_fa": -0.019,
+  "delta_fa_ci95": [
+   -0.053,
+   0.01
+  ],
+  "ci95_voice_cluster": [
+   0.009,
+   0.116
+  ]
+ }
+}

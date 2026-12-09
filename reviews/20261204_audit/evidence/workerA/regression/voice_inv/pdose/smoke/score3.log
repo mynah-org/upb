@@ -1,0 +1,137 @@
+0 27 {'items': 1, 'tokens': 6}
+{"items": 27, "tokens": 126}
+model             pair   phone pos     novelty        n  calib      rate judged marked [95% CI]
+pd:d0.00:s11      q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      q|k    k     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      zˤ|z   z     *       all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      zˤ|z   z     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      ðˤ|ð   ð     *       all            7  rejected   INCONCLUSIVE
+pd:d0.00:s11      ðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      ðˤ|ð   ð     initial all            4  not_tested INCONCLUSIVE
+pd:d0.00:s11      ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      ðˤ|ð   ðˤ    *       all            3  rejected   INCONCLUSIVE
+pd:d0.00:s11      ðˤ|ð   ðˤ    final   all            2  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      ðˤ|ð   ðˤ    medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s11      ʕ|ʁ    ʁ     *       all            1  rejected   INCONCLUSIVE
+pd:d0.00:s11      ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:d0.00:s12      q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      q|k    k     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      zˤ|z   z     *       all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      zˤ|z   z     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      ðˤ|ð   ð     *       all            7  rejected   INCONCLUSIVE
+pd:d0.00:s12      ðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      ðˤ|ð   ð     initial all            4  not_tested INCONCLUSIVE
+pd:d0.00:s12      ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      ðˤ|ð   ðˤ    *       all            3  rejected   INCONCLUSIVE
+pd:d0.00:s12      ðˤ|ð   ðˤ    final   all            2  validated  0.500 [0.0, 1.0]
+pd:d0.00:s12      ðˤ|ð   ðˤ    medial  all            1  validated  1.000 [1.0, 1.0]
+pd:d0.00:s12      ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d0.00:s12      ʕ|ʁ    ʁ     *       all            1  rejected   INCONCLUSIVE
+pd:d0.00:s12      ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:d1.00:s11      q|k    k     *       all            1  validated  1.000 [1.0, 1.0]
+pd:d1.00:s11      q|k    k     medial  all            1  validated  1.000 [1.0, 1.0]
+pd:d1.00:s11      zˤ|z   z     *       all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s11      zˤ|z   z     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s11      ðˤ|ð   ð     *       all            7  rejected   INCONCLUSIVE
+pd:d1.00:s11      ðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s11      ðˤ|ð   ð     initial all            4  not_tested INCONCLUSIVE
+pd:d1.00:s11      ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+pd:d1.00:s11      ðˤ|ð   ðˤ    *       all            3  rejected   INCONCLUSIVE
+pd:d1.00:s11      ðˤ|ð   ðˤ    final   all            2  validated  0.000 [0.0, 0.0]
+pd:d1.00:s11      ðˤ|ð   ðˤ    medial  all            1  validated  1.000 [1.0, 1.0]
+pd:d1.00:s11      ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s11      ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s11      ʕ|ʁ    ʁ     *       all            1  rejected   INCONCLUSIVE
+pd:d1.00:s11      ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:d1.00:s12      q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s12      q|k    k     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s12      zˤ|z   z     *       all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s12      zˤ|z   z     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s12      ðˤ|ð   ð     *       all            7  rejected   INCONCLUSIVE
+pd:d1.00:s12      ðˤ|ð   ð     final   all            1  validated  1.000 [1.0, 1.0]
+pd:d1.00:s12      ðˤ|ð   ð     initial all            4  not_tested INCONCLUSIVE
+pd:d1.00:s12      ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+pd:d1.00:s12      ðˤ|ð   ðˤ    *       all            3  rejected   INCONCLUSIVE
+pd:d1.00:s12      ðˤ|ð   ðˤ    final   all            2  validated  0.500 [0.0, 1.0]
+pd:d1.00:s12      ðˤ|ð   ðˤ    medial  all            1  validated  1.000 [1.0, 1.0]
+pd:d1.00:s12      ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s12      ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:d1.00:s12      ʕ|ʁ    ʁ     *       all            1  rejected   INCONCLUSIVE
+pd:d1.00:s12      ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:irr:s11        q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+pd:irr:s11        q|k    k     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:irr:s11        zˤ|z   z     *       all            1  validated  0.000 [0.0, 0.0]
+pd:irr:s11        zˤ|z   z     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:irr:s11        ðˤ|ð   ð     *       all            7  rejected   INCONCLUSIVE
+pd:irr:s11        ðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+pd:irr:s11        ðˤ|ð   ð     initial all            4  not_tested INCONCLUSIVE
+pd:irr:s11        ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+pd:irr:s11        ðˤ|ð   ðˤ    *       all            3  rejected   INCONCLUSIVE
+pd:irr:s11        ðˤ|ð   ðˤ    final   all            2  validated  0.000 [0.0, 0.0]
+pd:irr:s11        ðˤ|ð   ðˤ    medial  all            1  validated  1.000 [1.0, 1.0]
+pd:irr:s11        ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+pd:irr:s11        ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:irr:s11        ʕ|ʁ    ʁ     *       all            1  rejected   INCONCLUSIVE
+pd:irr:s11        ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:literal:s11    q|k    k     *       all            1  validated  1.000 [1.0, 1.0]
+pd:literal:s11    q|k    k     medial  all            1  validated  1.000 [1.0, 1.0]
+pd:literal:s11    zˤ|z   z     *       all            1  validated  0.000 [0.0, 0.0]
+pd:literal:s11    zˤ|z   z     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:literal:s11    ðˤ|ð   ð     *       all            4  rejected   INCONCLUSIVE
+pd:literal:s11    ðˤ|ð   ð     initial all            4  not_tested INCONCLUSIVE
+pd:literal:s11    ðˤ|ð   ðˤ    *       all            6  rejected   INCONCLUSIVE
+pd:literal:s11    ðˤ|ð   ðˤ    final   all            3  validated  0.000 [0.0, 0.0]
+pd:literal:s11    ðˤ|ð   ðˤ    medial  all            3  validated  0.333 [0.0, 0.5]
+pd:literal:s11    ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+pd:literal:s11    ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:literal:s11    ʕ|ʁ    ʁ     *       all            1  rejected   INCONCLUSIVE
+pd:literal:s11    ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:other:s11      q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+pd:other:s11      q|k    k     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:other:s11      zˤ|z   z     *       all            1  validated  0.000 [0.0, 0.0]
+pd:other:s11      zˤ|z   z     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:other:s11      ðˤ|ð   ð     *       all            7  rejected   INCONCLUSIVE
+pd:other:s11      ðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+pd:other:s11      ðˤ|ð   ð     initial all            4  not_tested INCONCLUSIVE
+pd:other:s11      ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+pd:other:s11      ðˤ|ð   ðˤ    *       all            3  rejected   INCONCLUSIVE
+pd:other:s11      ðˤ|ð   ðˤ    final   all            2  validated  0.500 [0.0, 1.0]
+pd:other:s11      ðˤ|ð   ðˤ    medial  all            1  validated  1.000 [1.0, 1.0]
+pd:other:s11      ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+pd:other:s11      ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:other:s11      ʕ|ʁ    ʁ     *       all            1  rejected   INCONCLUSIVE
+pd:other:s11      ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+pd:sham:s11       q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+pd:sham:s11       q|k    k     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:sham:s11       zˤ|z   z     *       all            1  validated  0.000 [0.0, 0.0]
+pd:sham:s11       zˤ|z   z     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:sham:s11       ðˤ|ð   ð     *       all            7  rejected   INCONCLUSIVE
+pd:sham:s11       ðˤ|ð   ð     final   all            1  validated  0.000 [0.0, 0.0]
+pd:sham:s11       ðˤ|ð   ð     initial all            4  not_tested INCONCLUSIVE
+pd:sham:s11       ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+pd:sham:s11       ðˤ|ð   ðˤ    *       all            3  rejected   INCONCLUSIVE
+pd:sham:s11       ðˤ|ð   ðˤ    final   all            2  validated  0.000 [0.0, 0.0]
+pd:sham:s11       ðˤ|ð   ðˤ    medial  all            1  validated  1.000 [1.0, 1.0]
+pd:sham:s11       ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+pd:sham:s11       ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+pd:sham:s11       ʕ|ʁ    ʁ     *       all            1  rejected   INCONCLUSIVE
+pd:sham:s11       ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+real_reference    q|k    k     *       all            1  validated  0.000 [0.0, 0.0]
+real_reference    q|k    k     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    zˤ|z   z     *       all            1  validated  0.000 [0.0, 0.0]
+real_reference    zˤ|z   z     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    ðˤ|ð   ð     *       all            7  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ð     final   all            1  validated  1.000 [1.0, 1.0]
+real_reference    ðˤ|ð   ð     initial all            4  not_tested INCONCLUSIVE
+real_reference    ðˤ|ð   ð     medial  all            2  validated  0.000 [0.0, 0.0]
+real_reference    ðˤ|ð   ðˤ    *       all            3  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ðˤ    final   all            2  validated  1.000 [1.0, 1.0]
+real_reference    ðˤ|ð   ðˤ    medial  all            1  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    χ     *       all            1  validated  0.000 [0.0, 0.0]
+real_reference    ħ|χ    χ     medial  all            1  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ʁ    ʁ     *       all            1  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     final   all            1  not_tested INCONCLUSIVE
+KAB_PROBE_SCORE_DONE

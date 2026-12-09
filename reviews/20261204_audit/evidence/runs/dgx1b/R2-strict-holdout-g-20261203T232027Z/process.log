@@ -1,0 +1,113 @@
+{
+  "id": "R2-strict-holdout-g",
+  "worker": "dgx1b",
+  "run_id": "R2-strict-holdout-g-20261203T232027Z",
+  "started_at": "2026-12-03T22:20:27.780065+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/eval_recovery/ab_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R2-strict-holdout-g-20261203T232027Z R2g R2g_strict_holdout_g realised strict3:strict3shuf,strict3:teacher strict3=/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/N3-cpe23-strict3-factorized-20261202T054949Z strict3shuf=/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/N3-cpe23-strict3-shuffled-20261202T071829Z",
+  "env_keys": [],
+  "timeout_s": 3600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 67"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/eval_recovery/ab_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R2-strict-holdout-g-20261203T232027Z R2g R2g_strict_holdout_g realised strict3:strict3shuf,strict3:teacher strict3=/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/N3-cpe23-strict3-factorized-20261202T054949Z strict3shuf=/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/N3-cpe23-strict3-shuffled-20261202T071829Z
+
+missing 0 []
+PREFLIGHT_OK
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+    "max_frames": 375,
+    "voice_sec": 5.0
+  }
+}
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+    }
+  }
+}
+ },
+ "interpretation": "Free phone recognition. PER deltas are paired on identical items; absolute PER is bounded below by the real-speech floor of the language. A target rate is meaningful only where contrast_usable is true."
+}
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+    "max_frames": 375,
+    "voice_sec": 5.0
+  }
+}
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+    }
+  }
+}
+ },
+ "interpretation": "Free phone recognition. PER deltas are paired on identical items; absolute PER is bounded below by the real-speech floor of the language. A target rate is meaningful only where contrast_usable is true."
+}
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/nn/functional.py:6371: UserWarning: Support for mismatched key_padding_mask and attn_mask is deprecated. Use same type for both instead.
+  key_padding_mask = _canonical_mask(
+{"rows": 924, "notes": {"stit_observe_audio": "rc=0", "spk_sim": "WavLM-base-plus-sv cosine, generated vs real target recording, device cuda"}}
+R2g_strict_holdout_g  metric=realised  verdict=INCONCLUSIVE
+verdict on the calibrated pool: STANDS if DiD 95% CI within +-0.02; CHANGED if CI excludes 0 and |DiD|>0.02; else INCONCLUSIVE. DiD = (X-Y | clean) - (X-Y | overlap).
+evidence: phone recogniser (wav2vec2-xlsr-53-espeak) + STIT energy estimates + WavLM-SV; no listening
+
+== strict3-strict3shuf: verdict calibrated=INCONCLUSIVE exploratory-only=NOT_MEASURED
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated        59   0.873   0.059   0.856   0.017   +0.814   +0.839  +0.025 [-0.042, +0.093]
+exploratory      (n<3 or no items)
+cs               (n<3 or no items)
+de                23   0.957   0.065   0.957   0.043   +0.891   +0.913  +0.022 [-0.065, +0.130]
+en                 6   0.917   0.083   0.917   0.000   +0.833   +0.917  +0.083 [-0.167, +0.333]
+es                 6   0.333   0.000   0.417   0.000   +0.333   +0.417  +0.083 [+0.000, +0.250]
+fr                 8   1.000   0.062   0.938   0.000   +0.938   +0.938  +0.000 [-0.125, +0.188]
+it                14   0.893   0.000   0.893   0.000   +0.893   +0.893  +0.000 [-0.143, +0.143]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  per              cal n=77 ovl x/y 0.156/0.182 cln x/y 0.171/0.196 DiD +0.001 [-0.031, +0.035] | exp n/a
+  first_phone_err  cal n=77 ovl x/y 0.136/0.208 cln x/y 0.162/0.201 DiD +0.032 [-0.052, +0.123] | exp n/a
+  empty            cal n=77 ovl x/y 0.000/0.000 cln x/y 0.000/0.000 DiD +0.000 [+0.000, +0.000] | exp n/a
+  cap              cal n=77 ovl x/y 0.000/0.000 cln x/y 0.000/0.000 DiD +0.000 [+0.000, +0.000] | exp n/a
+  trail_s          cal n=77 ovl x/y 0.165/0.224 cln x/y 0.152/0.198 DiD +0.014 [-0.028, +0.064] | exp n/a
+  near_silent      cal n=77 ovl x/y 0.000/0.000 cln x/y 0.000/0.000 DiD +0.000 [+0.000, +0.000] | exp n/a
+  spk_sim          cal n=77 ovl x/y 0.963/0.965 cln x/y 0.959/0.960 DiD +0.001 [-0.002, +0.005] | exp n/a
+
+== strict3-teacher: verdict calibrated=INCONCLUSIVE exploratory-only=NOT_MEASURED
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated        59   0.873   0.907   0.856   0.873   -0.034   -0.017  +0.017 [-0.068, +0.093]
+exploratory      (n<3 or no items)
+cs               (n<3 or no items)
+de                23   0.957   0.978   0.957   0.957   -0.022   +0.000  +0.022 [-0.065, +0.109]
+en                 6   0.917   1.000   0.917   1.000   -0.083   -0.083  +0.000 [-0.250, +0.250]
+es                 6   0.333   0.333   0.417   0.333   +0.000   +0.083  +0.083 [+0.000, +0.250]
+fr                 8   1.000   1.000   0.938   1.000   +0.000   -0.062  -0.062 [-0.188, +0.000]
+it                14   0.893   1.000   0.893   0.893   -0.107   +0.000  +0.107 [-0.054, +0.286]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  per              cal n=77 ovl x/y 0.156/0.140 cln x/y 0.171/0.137 DiD +0.019 [-0.006, +0.048] | exp n/a
+  first_phone_err  cal n=77 ovl x/y 0.136/0.292 cln x/y 0.162/0.266 DiD +0.052 [-0.039, +0.143] | exp n/a
+  empty            cal n=77 ovl x/y 0.000/0.000 cln x/y 0.000/0.000 DiD +0.000 [+0.000, +0.000] | exp n/a
+  cap              cal n=77 ovl x/y 0.000/0.000 cln x/y 0.000/0.000 DiD +0.000 [+0.000, +0.000] | exp n/a
+  trail_s          cal n=77 ovl x/y 0.165/0.160 cln x/y 0.152/0.158 DiD -0.010 [-0.080, +0.064] | exp n/a
+  near_silent      cal n=77 ovl x/y 0.000/0.000 cln x/y 0.000/0.000 DiD +0.000 [+0.000, +0.000] | exp n/a
+ALL_DONE

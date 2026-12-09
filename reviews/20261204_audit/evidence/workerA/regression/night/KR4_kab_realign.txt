@@ -1,0 +1,42 @@
+# KR4 Kabyle access through the text side (calibrated L12 probes; hit = marked member judged marked, fa = plain member judged marked)
+inputs: ['/home/gabriele/fable-upb-staging/regression/night/KR1_probes.json', '/home/gabriele/fable-upb-staging/regression/night/KR4_probes.json']
+cell position per pair (first validated of *, medial, final, initial): {"ħ|h": "*", "ħ|χ": "*", "ʕ|ħ": "*", "ʕ|ʁ": "medial", "q|k": "*", "ðˤ|ð": "medial", "sˤ|s": "*", "zˤ|z": "*", "tˤ|t": null}
+
+## hit rate (n tokens) / false alarm; '-' = no validated cell or n < 20
+  model                                 ħ|h                ħ|χ                ʕ|ħ                ʕ|ʁ                q|k               ðˤ|ð               sˤ|s               zˤ|z               tˤ|t
+  real_reference              0.99(98)/0.10      1.00(98)/0.00      0.99(79)/0.04      0.95(62)/0.04      0.99(73)/0.02      0.86(80)/0.07             -/0.11      0.92(24)/0.04                -/-
+  base+table                  0.34(97)/0.33      0.66(97)/0.86      0.87(79)/0.64      0.39(62)/0.23      0.15(73)/0.13      0.05(80)/0.07             -/0.07      0.12(24)/0.09                -/-
+  base+upb                    0.40(92)/0.43      0.85(92)/0.41      0.95(78)/0.74      0.51(61)/0.21      0.12(73)/0.18      0.17(79)/0.18             -/0.08      0.13(23)/0.07                -/-
+  base+realign                0.55(98)/0.33      0.92(98)/0.23      0.92(79)/0.23      0.90(62)/0.17      0.11(73)/0.13      0.39(80)/0.15             -/0.08      0.29(24)/0.13                -/-
+  base+realign_replay         0.49(98)/0.29      0.81(98)/0.71      0.92(79)/0.63      0.58(62)/0.16      0.16(73)/0.19      0.07(80)/0.17             -/0.10      0.17(24)/0.13                -/-
+  kab+table                   0.99(98)/0.57      0.98(98)/0.03      1.00(79)/0.01      0.95(62)/0.00      0.71(73)/0.00      0.96(80)/0.07             -/0.05      0.96(24)/0.02                -/-
+  kab+upb                     0.62(98)/0.43      0.91(98)/0.11      0.95(79)/0.49      0.52(62)/0.02      0.23(73)/0.02      0.00(80)/0.03             -/0.01      0.00(24)/0.04                -/-
+  kab+realign                 0.99(98)/0.52      1.00(98)/0.00      1.00(79)/0.02      0.92(62)/0.00      0.78(73)/0.04      0.96(80)/0.10             -/0.04      0.96(24)/0.06                -/-
+  kab+realign_replay          0.61(98)/0.48      0.95(98)/0.17      0.99(79)/0.55      0.56(62)/0.05      0.25(73)/0.02      0.01(80)/0.05             -/0.01      0.08(24)/0.02                -/-
+
+## novel-word items only (hit rate, n)
+  model                                 ħ|h                ħ|χ                ʕ|ħ                ʕ|ʁ                q|k               ðˤ|ð               sˤ|s               zˤ|z               tˤ|t
+  real_reference                   0.97(33)           1.00(33)           1.00(30)           0.92(25)           1.00(31)           0.81(36)                  -                  -                  -
+  base+table                       0.28(32)           0.56(32)           0.83(30)           0.40(25)           0.13(31)           0.03(36)                  -                  -                  -
+  base+upb                         0.37(30)           0.87(30)           0.97(29)           0.46(24)           0.10(31)           0.23(35)                  -                  -                  -
+  base+realign                     0.52(33)           0.88(33)           0.90(30)           0.92(25)           0.13(31)           0.42(36)                  -                  -                  -
+  base+realign_replay              0.58(33)           0.76(33)           0.93(30)           0.56(25)           0.13(31)           0.06(36)                  -                  -                  -
+  kab+table                        1.00(33)           1.00(33)           1.00(30)           0.92(25)           0.68(31)           0.94(36)                  -                  -                  -
+  kab+upb                          0.58(33)           0.85(33)           0.93(30)           0.64(25)           0.19(31)           0.00(36)                  -                  -                  -
+  kab+realign                      1.00(33)           1.00(33)           1.00(30)           0.88(25)           0.81(31)           0.92(36)                  -                  -                  -
+  kab+realign_replay               0.58(33)           0.91(33)           0.97(30)           0.64(25)           0.16(31)           0.03(36)                  -                  -                  -
+
+## gains on the adapted backbone (hit rate)
+  realign_minus_upb_on_adapted                 {"ħ|h": 0.368, "ħ|χ": 0.092, "ʕ|ħ": 0.051, "ʕ|ʁ": 0.403, "q|k": 0.548, "ðˤ|ð": 0.963, "sˤ|s": null, "zˤ|z": 0.958, "tˤ|t": null}
+  replayonly_minus_upb_on_adapted              {"ħ|h": -0.01, "ħ|χ": 0.041, "ʕ|ħ": 0.038, "ʕ|ʁ": 0.049, "q|k": 0.014, "ðˤ|ð": 0.013, "sˤ|s": null, "zˤ|z": 0.083, "tˤ|t": null}
+  upb_on_adapted_minus_table_on_adapted        {"ħ|h": -0.368, "ħ|χ": -0.072, "ʕ|ħ": -0.051, "ʕ|ʁ": -0.436, "q|k": -0.479, "ðˤ|ð": -0.963, "sˤ|s": null, "zˤ|z": -0.958, "tˤ|t": null}
+  realign_on_mixed23_minus_upb_on_mixed23      {"ħ|h": 0.149, "ħ|χ": 0.07, "ʕ|ħ": -0.025, "ʕ|ʁ": 0.395, "q|k": -0.013, "ðˤ|ð": 0.223, "sˤ|s": null, "zˤ|z": 0.162, "tˤ|t": null}
+
+VERDICT ACCESS_RESTORED: criterion met by the realigned encoder, not by the replay-only control
+Rule: gain = (kab+realign) - (kab+upb) on the hit rate.
+  ACCESS_RESTORED: gain > +0.30 for ħ|h AND for at least one more validated contrast with another marked phone
+                   (ʕ|ħ, ʕ|ʁ, q|k, ðˤ|ð, sˤ|s, zˤ|z), AND the replay-only control (kab+realign_replay - kab+upb) does not
+                   meet that same criterion.
+  PARTIAL: at least one validated contrast with gain > +0.30, the full criterion not met.
+  NOT_RESTORED: no validated contrast with gain > +0.30 (INCONCLUSIVE if ħ|h itself is not measurable).
+Evidence: calibrated hidden-state probes only (recogniser phone error is INVALID for Kabyle); no listening. tˤ|t has no validated cell (INCONCLUSIVE).

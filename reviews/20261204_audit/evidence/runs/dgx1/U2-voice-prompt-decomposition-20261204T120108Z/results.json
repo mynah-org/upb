@@ -1,0 +1,40 @@
+{
+ "status": "COMPLETE",
+ "readings": [
+  "SPEAKER: the gate survives destroying the prompt's phonetic sequence (speaker / voice quality / segment-level cues); content contribution not detected, not excluded: CNT {'value': -0.042, 'ci95': [-0.152, 0.071]}"
+ ],
+ "n_pairs": 96,
+ "gen_wall_s": 3301,
+ "job_wall_s": 3986,
+ "not_generated": [
+  {
+   "system": "kab+realign",
+   "condition": "fine_kabvoice",
+   "n_texts": 85,
+   "reason": "generation budget 3300 s reached"
+  },
+  {
+   "system": "base+upb",
+   "condition": "fine_kabvoice",
+   "n_texts": 183,
+   "reason": "generation budget 3300 s reached"
+  },
+  {
+   "system": "kab+realign",
+   "condition": "fine_hostvoice",
+   "n_texts": 183,
+   "reason": "generation budget 3300 s reached"
+  },
+  {
+   "system": "base+upb",
+   "condition": "fine_hostvoice",
+   "n_texts": 183,
+   "reason": "generation budget 3300 s reached"
+  }
+ ],
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/night/U2.txt",
+  "/home/gabriele/fable-upb-staging/regression/night/U2.json",
+  "/home/gabriele/fable-upb-staging/regression/night/U2_scores.json"
+ ]
+}

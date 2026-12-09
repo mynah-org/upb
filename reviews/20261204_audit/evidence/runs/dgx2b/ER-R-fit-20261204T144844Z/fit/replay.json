@@ -1,0 +1,314 @@
+{
+ "labelled": {
+  "fit|replay_sentence|asr_mismatch": 31,
+  "eval|replay_sentence|asr_mismatch": 20,
+  "eval|replay_sentence|last_phone_not_aligned": 7,
+  "eval|replay_sentence|ok": 35,
+  "fit|replay_sentence|ok": 77,
+  "fit|replay_sentence|last_phone_not_aligned": 14,
+  "eval|ta_short|ok": 7,
+  "fit|ta_short|ok": 27,
+  "fit|ta_short|asr_mismatch": 10,
+  "fit|ta_short|last_phone_not_aligned": 8,
+  "eval|ta_short|last_phone_not_aligned": 1,
+  "eval|ta_short|asr_mismatch": 7,
+  "fit|ta_sentence|ok": 23,
+  "eval|ta_sentence|asr_mismatch": 3,
+  "eval|ta_sentence|ok": 6,
+  "fit|ta_sentence|asr_mismatch": 5,
+  "eval|ta_sentence|last_phone_not_aligned": 1,
+  "fit|ta_sentence|last_phone_not_aligned": 2
+ },
+ "replay": {
+  "fit|ALL|all|adapted": {
+   "orig": {
+    "n": 127,
+    "early": 0.094,
+    "late_gt_0.6s": 0.118,
+    "never": 3,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 127,
+    "early": 0.016,
+    "late_gt_0.6s": 0.22,
+    "never": 3,
+    "median_delay_s": 0.35
+   }
+  },
+  "fit|ALL|all|all": {
+   "orig": {
+    "n": 127,
+    "early": 0.094,
+    "late_gt_0.6s": 0.118,
+    "never": 3,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 127,
+    "early": 0.016,
+    "late_gt_0.6s": 0.22,
+    "never": 3,
+    "median_delay_s": 0.35
+   }
+  },
+  "fit|ALL|cfg2|all": {
+   "orig": {
+    "n": 127,
+    "early": 0.094,
+    "late_gt_0.6s": 0.118,
+    "never": 3,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 127,
+    "early": 0.016,
+    "late_gt_0.6s": 0.22,
+    "never": 3,
+    "median_delay_s": 0.35
+   }
+  },
+  "fit|replay_sentence|all|all": {
+   "orig": {
+    "n": 77,
+    "early": 0.156,
+    "late_gt_0.6s": 0.195,
+    "never": 3,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 77,
+    "early": 0.026,
+    "late_gt_0.6s": 0.364,
+    "never": 3,
+    "median_delay_s": 0.5
+   }
+  },
+  "fit|replay_sentence|cfg2|adapted": {
+   "orig": {
+    "n": 77,
+    "early": 0.156,
+    "late_gt_0.6s": 0.195,
+    "never": 3,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 77,
+    "early": 0.026,
+    "late_gt_0.6s": 0.364,
+    "never": 3,
+    "median_delay_s": 0.5
+   }
+  },
+  "fit|ta_sentence|all|all": {
+   "orig": {
+    "n": 23,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.2
+   },
+   "refit": {
+    "n": 23,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.3
+   }
+  },
+  "fit|ta_sentence|cfg2|adapted": {
+   "orig": {
+    "n": 23,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.2
+   },
+   "refit": {
+    "n": 23,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.3
+   }
+  },
+  "fit|ta_short|all|all": {
+   "orig": {
+    "n": 27,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 27,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.3
+   }
+  },
+  "fit|ta_short|cfg2|adapted": {
+   "orig": {
+    "n": 27,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 27,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.3
+   }
+  },
+  "eval|ALL|all|adapted": {
+   "orig": {
+    "n": 48,
+    "early": 0.188,
+    "late_gt_0.6s": 0.188,
+    "never": 2,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 48,
+    "early": 0.167,
+    "late_gt_0.6s": 0.188,
+    "never": 1,
+    "median_delay_s": 0.28
+   }
+  },
+  "eval|ALL|all|all": {
+   "orig": {
+    "n": 48,
+    "early": 0.188,
+    "late_gt_0.6s": 0.188,
+    "never": 2,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 48,
+    "early": 0.167,
+    "late_gt_0.6s": 0.188,
+    "never": 1,
+    "median_delay_s": 0.28
+   }
+  },
+  "eval|ALL|cfg2|all": {
+   "orig": {
+    "n": 48,
+    "early": 0.188,
+    "late_gt_0.6s": 0.188,
+    "never": 2,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 48,
+    "early": 0.167,
+    "late_gt_0.6s": 0.188,
+    "never": 1,
+    "median_delay_s": 0.28
+   }
+  },
+  "eval|replay_sentence|all|all": {
+   "orig": {
+    "n": 35,
+    "early": 0.257,
+    "late_gt_0.6s": 0.257,
+    "never": 2,
+    "median_delay_s": 0.26
+   },
+   "refit": {
+    "n": 35,
+    "early": 0.229,
+    "late_gt_0.6s": 0.257,
+    "never": 1,
+    "median_delay_s": 0.31
+   }
+  },
+  "eval|replay_sentence|cfg2|adapted": {
+   "orig": {
+    "n": 35,
+    "early": 0.257,
+    "late_gt_0.6s": 0.257,
+    "never": 2,
+    "median_delay_s": 0.26
+   },
+   "refit": {
+    "n": 35,
+    "early": 0.229,
+    "late_gt_0.6s": 0.257,
+    "never": 1,
+    "median_delay_s": 0.31
+   }
+  },
+  "eval|ta_sentence|all|all": {
+   "orig": {
+    "n": 6,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.21
+   },
+   "refit": {
+    "n": 6,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.26
+   }
+  },
+  "eval|ta_sentence|cfg2|adapted": {
+   "orig": {
+    "n": 6,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.21
+   },
+   "refit": {
+    "n": 6,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.26
+   }
+  },
+  "eval|ta_short|all|all": {
+   "orig": {
+    "n": 7,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 7,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.26
+   }
+  },
+  "eval|ta_short|cfg2|adapted": {
+   "orig": {
+    "n": 7,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.24
+   },
+   "refit": {
+    "n": 7,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.26
+   }
+  }
+ },
+ "l2": "1e-3",
+ "tool": "/home/gabriele/frankenstein-lab/code-px-langemb/labs/phoneme_tts/eos_head_refit.py"
+}

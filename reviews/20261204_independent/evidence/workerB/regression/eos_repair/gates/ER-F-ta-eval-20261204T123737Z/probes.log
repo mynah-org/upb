@@ -1,0 +1,40 @@
+0 2280
+100 2280
+200 2280
+300 2280
+400 2280
+500 2280
+600 2280
+1200 2280
+1300 2280
+1400 2280
+1500 2280
+1600 2280
+1700 2280
+1800 2280
+
+ɭ|l  layer 12  held-out AUC 0.938  USABLE
+  base          ɭ seen_ 0.64 (n 314)  ɭ novel 0.73 (n 136)  l seen_ 0.18 (n 931)  l novel 0.17 (n 130)
+  lora4000f     ɭ seen_ 0.79 (n 305)  ɭ novel 0.88 (n 129)  l seen_ 0.09 (n 913)  l novel 0.08 (n 127)
+  real_speech   ɭ seen_ 0.77 (n 151)  ɭ novel 0.85 (n 61)  l seen_ 0.08 (n 493)  l novel 0.08 (n 64)
+
+ʈ|t  layer 12  held-out AUC 0.993  USABLE
+  base          ʈ seen_ 0.66 (n 392)  ʈ novel 0.59 (n 127)  t seen_ 0.07 (n 1123)  t novel 0.06 (n 245)
+  lora4000f     ʈ seen_ 0.91 (n 310)  ʈ novel 0.89 (n 113)  t seen_ 0.03 (n 1072)  t novel 0.02 (n 235)
+  real_speech   ʈ seen_ 0.95 (n 140)  ʈ novel 0.90 (n 52)  t seen_ 0.01 (n 537)  t novel 0.03 (n 121)
+
+ɖ|d  layer 12  held-out AUC 0.999  USABLE
+  base          ɖ seen_ 0.62 (n 570)  ɖ novel 0.63 (n 188)  d seen_ 0.10 (n 967)  d novel 0.10 (n 209)
+  lora4000f     ɖ seen_ 0.96 (n 521)  ɖ novel 0.96 (n 157)  d seen_ 0.01 (n 956)  d novel 0.02 (n 207)
+  real_speech   ɖ seen_ 0.96 (n 261)  ɖ novel 0.96 (n 81)  d seen_ 0.01 (n 477)  d novel 0.01 (n 101)
+
+ɳ|n  layer 12  held-out AUC 0.906  USABLE
+  base          ɳ seen_ 0.56 (n 206)  ɳ novel 0.50 (n 72)  n seen_ 0.10 (n 1218)  n novel 0.12 (n 277)
+  lora4000f     ɳ seen_ 0.74 (n 195)  ɳ novel 0.61 (n 66)  n seen_ 0.05 (n 1223)  n novel 0.05 (n 274)
+  real_speech   ɳ seen_ 0.73 (n 100)  ɳ novel 0.54 (n 35)  n seen_ 0.07 (n 618)  n novel 0.06 (n 139)
+
+ɻ|r  layer 12  held-out AUC 0.999  USABLE
+  base          ɻ seen_ 0.14 (n 115)  ɻ novel 0.00 (n 11)  r seen_ 0.03 (n 785)  r novel 0.02 (n 194)
+  lora4000f     ɻ seen_ 0.86 (n 86)  ɻ novel 0.69 (n 13)  r seen_ 0.01 (n 750)  r novel 0.01 (n 191)
+  real_speech   ɻ seen_ 0.96 (n 47)  ɻ novel 1.00 (n 4)  r seen_ 0.01 (n 390)  r novel 0.00 (n 98)
+DONE

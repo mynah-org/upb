@@ -1,0 +1,554 @@
+{
+ "all eval items|orig_cfg2|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.157,
+  "trail>0.6": 0.393,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.18,
+  "n": 89,
+  "per": 0.349,
+  "dur": 4.24,
+  "trail": 0.53
+ },
+ "all eval items|orig_cfg2|upb23_s1": {
+  "empty": 0.011,
+  "incomplete": 0.18,
+  "trail>0.6": 0.056,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.135,
+  "n": 89,
+  "per": 0.336,
+  "dur": 3.83,
+  "trail": 0.21
+ },
+ "all eval items|orig_short_safe|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.112,
+  "trail>0.6": 0.258,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.247,
+  "n": 89,
+  "per": 0.373,
+  "dur": 3.88,
+  "trail": 0.43
+ },
+ "all eval items|orig_short_safe|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.157,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.191,
+  "n": 89,
+  "per": 0.367,
+  "dur": 3.55,
+  "trail": 0.12
+ },
+ "all eval items|refit_cfg2|mixed23": {
+  "empty": 0.011,
+  "incomplete": 0.18,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.157,
+  "n": 89,
+  "per": 0.35,
+  "dur": 3.79,
+  "trail": 0.15
+ },
+ "all eval items|refit_cfg2|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.169,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.135,
+  "n": 89,
+  "per": 0.331,
+  "dur": 3.77,
+  "trail": 0.13
+ },
+ "all eval items|refit_cfg3|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.135,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.27,
+  "n": 89,
+  "per": 0.374,
+  "dur": 3.61,
+  "trail": 0.17
+ },
+ "all eval items|refit_cfg3|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.146,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.18,
+  "n": 89,
+  "per": 0.364,
+  "dur": 3.57,
+  "trail": 0.14
+ },
+ "all eval items|refit_s2x4then3|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.124,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.146,
+  "n": 89,
+  "per": 0.354,
+  "dur": 3.64,
+  "trail": 0.16
+ },
+ "all eval items|refit_s2x4then3|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.112,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.18,
+  "n": 89,
+  "per": 0.357,
+  "dur": 3.64,
+  "trail": 0.15
+ },
+ "sentence|orig_cfg2|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.157,
+  "trail>0.6": 0.393,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.18,
+  "n": 89,
+  "per": 0.349,
+  "dur": 4.24,
+  "trail": 0.53
+ },
+ "sentence|orig_cfg2|upb23_s1": {
+  "empty": 0.011,
+  "incomplete": 0.18,
+  "trail>0.6": 0.056,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.135,
+  "n": 89,
+  "per": 0.336,
+  "dur": 3.83,
+  "trail": 0.21
+ },
+ "sentence|orig_short_safe|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.112,
+  "trail>0.6": 0.258,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.247,
+  "n": 89,
+  "per": 0.373,
+  "dur": 3.88,
+  "trail": 0.43
+ },
+ "sentence|orig_short_safe|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.157,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.191,
+  "n": 89,
+  "per": 0.367,
+  "dur": 3.55,
+  "trail": 0.12
+ },
+ "sentence|refit_cfg2|mixed23": {
+  "empty": 0.011,
+  "incomplete": 0.18,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.157,
+  "n": 89,
+  "per": 0.35,
+  "dur": 3.79,
+  "trail": 0.15
+ },
+ "sentence|refit_cfg2|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.169,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.135,
+  "n": 89,
+  "per": 0.331,
+  "dur": 3.77,
+  "trail": 0.13
+ },
+ "sentence|refit_cfg3|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.135,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.27,
+  "n": 89,
+  "per": 0.374,
+  "dur": 3.61,
+  "trail": 0.17
+ },
+ "sentence|refit_cfg3|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.146,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.18,
+  "n": 89,
+  "per": 0.364,
+  "dur": 3.57,
+  "trail": 0.14
+ },
+ "sentence|refit_s2x4then3|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.124,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.146,
+  "n": 89,
+  "per": 0.354,
+  "dur": 3.64,
+  "trail": 0.16
+ },
+ "sentence|refit_s2x4then3|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.112,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.18,
+  "n": 89,
+  "per": 0.357,
+  "dur": 3.64,
+  "trail": 0.15
+ },
+ "languages with a calibrated recogniser (cs de en es fr it)|orig_cfg2|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.056,
+  "trail>0.6": 0.5,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.0,
+  "n": 18,
+  "per": 0.159,
+  "dur": 4.77,
+  "trail": 0.63
+ },
+ "languages with a calibrated recogniser (cs de en es fr it)|orig_cfg2|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.167,
+  "trail>0.6": 0.111,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.0,
+  "n": 18,
+  "per": 0.161,
+  "dur": 4.48,
+  "trail": 0.33
+ },
+ "languages with a calibrated recogniser (cs de en es fr it)|orig_short_safe|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.056,
+  "trail>0.6": 0.333,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.0,
+  "n": 18,
+  "per": 0.186,
+  "dur": 4.53,
+  "trail": 0.53
+ },
+ "languages with a calibrated recogniser (cs de en es fr it)|orig_short_safe|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.167,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.0,
+  "n": 18,
+  "per": 0.186,
+  "dur": 4.08,
+  "trail": 0.1
+ },
+ "languages with a calibrated recogniser (cs de en es fr it)|refit_cfg2|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.111,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.0,
+  "n": 18,
+  "per": 0.151,
+  "dur": 4.3,
+  "trail": 0.16
+ },
+ "languages with a calibrated recogniser (cs de en es fr it)|refit_cfg2|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.222,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.0,
+  "n": 18,
+  "per": 0.165,
+  "dur": 4.28,
+  "trail": 0.12
+ },
+ "languages with a calibrated recogniser (cs de en es fr it)|refit_cfg3|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.167,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.0,
+  "n": 18,
+  "per": 0.187,
+  "dur": 4.13,
+  "trail": 0.17
+ },
+ "languages with a calibrated recogniser (cs de en es fr it)|refit_cfg3|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.167,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.0,
+  "n": 18,
+  "per": 0.183,
+  "dur": 4.12,
+  "trail": 0.13
+ },
+ "languages with a calibrated recogniser (cs de en es fr it)|refit_s2x4then3|mixed23": {
+  "empty": 0.0,
+  "incomplete": 0.111,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.0,
+  "n": 18,
+  "per": 0.178,
+  "dur": 4.11,
+  "trail": 0.18
+ },
+ "languages with a calibrated recogniser (cs de en es fr it)|refit_s2x4then3|upb23_s1": {
+  "empty": 0.0,
+  "incomplete": 0.167,
+  "trail>0.6": 0.0,
+  "cap": 0.0,
+  "hard": 0.0,
+  "per>.5": 0.056,
+  "n": 18,
+  "per": 0.195,
+  "dur": 4.13,
+  "trail": 0.13
+ },
+ "paired|refit_cfg2|mixed23|empty": [
+  0.011,
+  0.0,
+  0.034,
+  89
+ ],
+ "paired|refit_cfg2|mixed23|incomplete": [
+  0.067,
+  -0.022,
+  0.157,
+  89
+ ],
+ "paired|refit_cfg2|mixed23|trail>0.6": [
+  -0.258,
+  -0.348,
+  -0.169,
+  89
+ ],
+ "paired|refit_cfg2|mixed23|per>.5": [
+  -0.09,
+  -0.18,
+  0.0,
+  89
+ ],
+ "paired|refit_cfg2|upb23_s1|empty": [
+  0.0,
+  0.0,
+  0.0,
+  89
+ ],
+ "paired|refit_cfg2|upb23_s1|incomplete": [
+  0.011,
+  -0.067,
+  0.09,
+  89
+ ],
+ "paired|refit_cfg2|upb23_s1|trail>0.6": [
+  0.0,
+  0.0,
+  0.0,
+  89
+ ],
+ "paired|refit_cfg2|upb23_s1|per>.5": [
+  -0.056,
+  -0.135,
+  0.022,
+  89
+ ],
+ "paired|refit_cfg3|mixed23|empty": [
+  0.0,
+  0.0,
+  0.0,
+  89
+ ],
+ "paired|refit_cfg3|mixed23|incomplete": [
+  0.022,
+  0.0,
+  0.056,
+  89
+ ],
+ "paired|refit_cfg3|mixed23|trail>0.6": [
+  -0.258,
+  -0.348,
+  -0.169,
+  89
+ ],
+ "paired|refit_cfg3|mixed23|per>.5": [
+  0.022,
+  -0.022,
+  0.067,
+  89
+ ],
+ "paired|refit_cfg3|upb23_s1|empty": [
+  0.0,
+  0.0,
+  0.0,
+  89
+ ],
+ "paired|refit_cfg3|upb23_s1|incomplete": [
+  -0.011,
+  -0.056,
+  0.022,
+  89
+ ],
+ "paired|refit_cfg3|upb23_s1|trail>0.6": [
+  0.0,
+  0.0,
+  0.0,
+  89
+ ],
+ "paired|refit_cfg3|upb23_s1|per>.5": [
+  -0.011,
+  -0.034,
+  0.0,
+  89
+ ],
+ "paired|refit_s2x4then3|mixed23|empty": [
+  0.0,
+  0.0,
+  0.0,
+  89
+ ],
+ "paired|refit_s2x4then3|mixed23|incomplete": [
+  0.011,
+  -0.056,
+  0.079,
+  89
+ ],
+ "paired|refit_s2x4then3|mixed23|trail>0.6": [
+  -0.258,
+  -0.348,
+  -0.169,
+  89
+ ],
+ "paired|refit_s2x4then3|mixed23|per>.5": [
+  -0.101,
+  -0.202,
+  -0.011,
+  89
+ ],
+ "paired|refit_s2x4then3|upb23_s1|empty": [
+  0.0,
+  0.0,
+  0.0,
+  89
+ ],
+ "paired|refit_s2x4then3|upb23_s1|incomplete": [
+  -0.045,
+  -0.124,
+  0.034,
+  89
+ ],
+ "paired|refit_s2x4then3|upb23_s1|trail>0.6": [
+  0.0,
+  0.0,
+  0.0,
+  89
+ ],
+ "paired|refit_s2x4then3|upb23_s1|per>.5": [
+  -0.011,
+  -0.101,
+  0.067,
+  89
+ ],
+ "paired|orig_cfg2|mixed23|empty": [
+  0.0,
+  0.0,
+  0.0,
+  89
+ ],
+ "paired|orig_cfg2|mixed23|incomplete": [
+  0.045,
+  -0.045,
+  0.124,
+  89
+ ],
+ "paired|orig_cfg2|mixed23|trail>0.6": [
+  0.135,
+  0.034,
+  0.225,
+  89
+ ],
+ "paired|orig_cfg2|mixed23|per>.5": [
+  -0.067,
+  -0.157,
+  0.022,
+  89
+ ],
+ "paired|orig_cfg2|upb23_s1|empty": [
+  0.011,
+  0.0,
+  0.034,
+  89
+ ],
+ "paired|orig_cfg2|upb23_s1|incomplete": [
+  0.022,
+  -0.067,
+  0.101,
+  89
+ ],
+ "paired|orig_cfg2|upb23_s1|trail>0.6": [
+  0.056,
+  0.011,
+  0.112,
+  89
+ ],
+ "paired|orig_cfg2|upb23_s1|per>.5": [
+  -0.056,
+  -0.146,
+  0.022,
+  89
+ ]
+}

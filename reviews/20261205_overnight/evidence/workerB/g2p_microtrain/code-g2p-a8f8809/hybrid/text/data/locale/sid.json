@@ -1,0 +1,35 @@
+{
+ "lang": "sid",
+ "months": [],
+ "months_abbr": [],
+ "days": [
+  "Sanyo",
+  "Maakisanyo",
+  "Roowe",
+  "Hamuse",
+  "Arbe",
+  "Qidaame",
+  "Sambata"
+ ],
+ "days_abbr": [
+  "San",
+  "Mak",
+  "Row",
+  "Ham",
+  "Arb",
+  "Qid",
+  "Sam"
+ ],
+ "symbols": {
+  "decimal": ".",
+  "group": ",",
+  "minusSign": "-",
+  "percentSign": "%"
+ },
+ "currencies": {
+  "ETB": {
+   "name": ""
+  }
+ },
+ "units": {}
+}

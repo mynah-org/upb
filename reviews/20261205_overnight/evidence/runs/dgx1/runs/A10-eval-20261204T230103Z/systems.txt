@@ -1,0 +1,8 @@
+--system
+base=base
+--system
+a=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A10-train-a-20261204T222103Z/train/delta_001500.safetensors
+--system
+b=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A10-train-b-20261204T223430Z/train/delta_001500.safetensors
+--system
+c=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A10-train-c-20261204T224749Z/train/delta_001500.safetensors

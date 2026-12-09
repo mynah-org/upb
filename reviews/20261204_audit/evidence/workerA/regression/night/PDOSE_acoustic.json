@@ -1,0 +1,1327 @@
+{
+ "schema": "pdose-acoustic/1",
+ "estimates": "LPC F2 / centroid: uncalibrated ESTIMATES",
+ "n_measured": 3446,
+ "conditions": {
+  "pd:d0.25:s11": {
+   "target|centroid": {
+    "value": 27.1112,
+    "ci95": [
+     -42.3107,
+     101.9033
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "target|F2": {
+    "value": -14.531,
+    "ci95": [
+     -61.2772,
+     32.7835
+    ],
+    "n_items": 231,
+    "n_speakers": 162
+   },
+   "target_vowel|centroid": {
+    "value": -19.9306,
+    "ci95": [
+     -61.3759,
+     14.6885
+    ],
+    "n_items": 261,
+    "n_speakers": 178
+   },
+   "target_vowel|F2": {
+    "value": -20.9223,
+    "ci95": [
+     -51.9551,
+     12.1096
+    ],
+    "n_items": 254,
+    "n_speakers": 177
+   },
+   "before|centroid": {
+    "value": -24.2251,
+    "ci95": [
+     -67.3561,
+     18.3137
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "before|F2": {
+    "value": -19.1218,
+    "ci95": [
+     -51.5871,
+     15.0632
+    ],
+    "n_items": 250,
+    "n_speakers": 174
+   },
+   "after|centroid": {
+    "value": -7.8121,
+    "ci95": [
+     -66.4121,
+     44.7102
+    ],
+    "n_items": 259,
+    "n_speakers": 177
+   },
+   "after|F2": {
+    "value": -28.1922,
+    "ci95": [
+     -70.3996,
+     8.2601
+    ],
+    "n_items": 217,
+    "n_speakers": 159
+   },
+   "neighbour|centroid": {
+    "value": -8.5414,
+    "ci95": [
+     -85.1965,
+     62.0052
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "neighbour|F2": {
+    "value": -5.2423,
+    "ci95": [
+     -67.8914,
+     52.688
+    ],
+    "n_items": 209,
+    "n_speakers": 150
+   },
+   "neighbour_vowel|centroid": {
+    "value": 7.8721,
+    "ci95": [
+     -39.4973,
+     59.2248
+    ],
+    "n_items": 218,
+    "n_speakers": 155
+   },
+   "neighbour_vowel|F2": {
+    "value": -11.2028,
+    "ci95": [
+     -47.3142,
+     20.025
+    ],
+    "n_items": 211,
+    "n_speakers": 149
+   }
+  },
+  "pd:d0.50:s11": {
+   "target|centroid": {
+    "value": 119.7443,
+    "ci95": [
+     28.1692,
+     217.5037
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "target|F2": {
+    "value": -39.6338,
+    "ci95": [
+     -103.8905,
+     22.4954
+    ],
+    "n_items": 223,
+    "n_speakers": 157
+   },
+   "target_vowel|centroid": {
+    "value": -32.4581,
+    "ci95": [
+     -90.2201,
+     26.2976
+    ],
+    "n_items": 261,
+    "n_speakers": 178
+   },
+   "target_vowel|F2": {
+    "value": -38.0055,
+    "ci95": [
+     -72.5295,
+     -3.8022
+    ],
+    "n_items": 254,
+    "n_speakers": 177
+   },
+   "before|centroid": {
+    "value": -18.4564,
+    "ci95": [
+     -77.4655,
+     44.1413
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "before|F2": {
+    "value": -29.2539,
+    "ci95": [
+     -68.4012,
+     11.1814
+    ],
+    "n_items": 250,
+    "n_speakers": 175
+   },
+   "after|centroid": {
+    "value": -40.06,
+    "ci95": [
+     -103.3642,
+     18.3849
+    ],
+    "n_items": 259,
+    "n_speakers": 177
+   },
+   "after|F2": {
+    "value": -39.33,
+    "ci95": [
+     -83.0538,
+     1.7737
+    ],
+    "n_items": 212,
+    "n_speakers": 157
+   },
+   "neighbour|centroid": {
+    "value": -12.9582,
+    "ci95": [
+     -110.141,
+     79.3733
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "neighbour|F2": {
+    "value": 8.7073,
+    "ci95": [
+     -60.9491,
+     75.5938
+    ],
+    "n_items": 208,
+    "n_speakers": 149
+   },
+   "neighbour_vowel|centroid": {
+    "value": -9.0422,
+    "ci95": [
+     -61.1421,
+     48.8166
+    ],
+    "n_items": 218,
+    "n_speakers": 155
+   },
+   "neighbour_vowel|F2": {
+    "value": 14.1357,
+    "ci95": [
+     -21.5694,
+     48.5613
+    ],
+    "n_items": 210,
+    "n_speakers": 148
+   }
+  },
+  "pd:d0.75:s11": {
+   "target|centroid": {
+    "value": 15.1771,
+    "ci95": [
+     -91.7665,
+     127.9144
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "target|F2": {
+    "value": -88.4928,
+    "ci95": [
+     -166.9489,
+     -16.1603
+    ],
+    "n_items": 224,
+    "n_speakers": 155
+   },
+   "target_vowel|centroid": {
+    "value": -91.3245,
+    "ci95": [
+     -160.0559,
+     -21.9187
+    ],
+    "n_items": 261,
+    "n_speakers": 178
+   },
+   "target_vowel|F2": {
+    "value": -74.6835,
+    "ci95": [
+     -117.6505,
+     -30.385
+    ],
+    "n_items": 254,
+    "n_speakers": 177
+   },
+   "before|centroid": {
+    "value": -64.8805,
+    "ci95": [
+     -131.4552,
+     4.8491
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "before|F2": {
+    "value": -51.1666,
+    "ci95": [
+     -95.2754,
+     -8.1731
+    ],
+    "n_items": 247,
+    "n_speakers": 173
+   },
+   "after|centroid": {
+    "value": -46.8969,
+    "ci95": [
+     -125.8123,
+     27.669
+    ],
+    "n_items": 259,
+    "n_speakers": 177
+   },
+   "after|F2": {
+    "value": -51.1918,
+    "ci95": [
+     -104.9486,
+     3.989
+    ],
+    "n_items": 214,
+    "n_speakers": 159
+   },
+   "neighbour|centroid": {
+    "value": -16.7161,
+    "ci95": [
+     -109.6401,
+     71.511
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "neighbour|F2": {
+    "value": -39.799,
+    "ci95": [
+     -113.4565,
+     22.7121
+    ],
+    "n_items": 210,
+    "n_speakers": 152
+   },
+   "neighbour_vowel|centroid": {
+    "value": -30.332,
+    "ci95": [
+     -90.092,
+     29.8216
+    ],
+    "n_items": 218,
+    "n_speakers": 155
+   },
+   "neighbour_vowel|F2": {
+    "value": 16.5578,
+    "ci95": [
+     -22.6163,
+     53.8582
+    ],
+    "n_items": 208,
+    "n_speakers": 147
+   }
+  },
+  "pd:d1.00:s11": {
+   "target|centroid": {
+    "value": -147.2245,
+    "ci95": [
+     -260.0789,
+     -29.4943
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "target|F2": {
+    "value": -180.0807,
+    "ci95": [
+     -263.7885,
+     -99.8645
+    ],
+    "n_items": 226,
+    "n_speakers": 159
+   },
+   "target_vowel|centroid": {
+    "value": -196.3876,
+    "ci95": [
+     -275.8192,
+     -120.7508
+    ],
+    "n_items": 261,
+    "n_speakers": 178
+   },
+   "target_vowel|F2": {
+    "value": -134.1916,
+    "ci95": [
+     -189.5376,
+     -82.4615
+    ],
+    "n_items": 253,
+    "n_speakers": 176
+   },
+   "before|centroid": {
+    "value": -150.374,
+    "ci95": [
+     -223.9231,
+     -78.5823
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "before|F2": {
+    "value": -118.9373,
+    "ci95": [
+     -179.9714,
+     -58.6483
+    ],
+    "n_items": 246,
+    "n_speakers": 171
+   },
+   "after|centroid": {
+    "value": -112.3826,
+    "ci95": [
+     -202.6956,
+     -23.6426
+    ],
+    "n_items": 259,
+    "n_speakers": 177
+   },
+   "after|F2": {
+    "value": -84.3859,
+    "ci95": [
+     -155.3282,
+     -9.3798
+    ],
+    "n_items": 216,
+    "n_speakers": 159
+   },
+   "neighbour|centroid": {
+    "value": -20.7424,
+    "ci95": [
+     -117.9759,
+     75.7756
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "neighbour|F2": {
+    "value": -52.4149,
+    "ci95": [
+     -119.9316,
+     11.4763
+    ],
+    "n_items": 205,
+    "n_speakers": 147
+   },
+   "neighbour_vowel|centroid": {
+    "value": -41.1821,
+    "ci95": [
+     -97.2101,
+     17.577
+    ],
+    "n_items": 218,
+    "n_speakers": 155
+   },
+   "neighbour_vowel|F2": {
+    "value": -9.2519,
+    "ci95": [
+     -47.683,
+     23.4636
+    ],
+    "n_items": 209,
+    "n_speakers": 149
+   }
+  },
+  "pd:d1.00:s12": {
+   "target|centroid": {
+    "value": -177.1361,
+    "ci95": [
+     -298.6244,
+     -43.2113
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "target|F2": {
+    "value": -148.3196,
+    "ci95": [
+     -209.0858,
+     -83.6179
+    ],
+    "n_items": 212,
+    "n_speakers": 155
+   },
+   "target_vowel|centroid": {
+    "value": -188.1476,
+    "ci95": [
+     -267.3849,
+     -97.9459
+    ],
+    "n_items": 261,
+    "n_speakers": 178
+   },
+   "target_vowel|F2": {
+    "value": -136.7697,
+    "ci95": [
+     -170.4587,
+     -103.2328
+    ],
+    "n_items": 249,
+    "n_speakers": 170
+   },
+   "before|centroid": {
+    "value": -218.0211,
+    "ci95": [
+     -291.0543,
+     -148.8411
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "before|F2": {
+    "value": -109.4484,
+    "ci95": [
+     -157.0974,
+     -57.1543
+    ],
+    "n_items": 246,
+    "n_speakers": 170
+   },
+   "after|centroid": {
+    "value": -151.4414,
+    "ci95": [
+     -244.3566,
+     -54.0579
+    ],
+    "n_items": 259,
+    "n_speakers": 177
+   },
+   "after|F2": {
+    "value": -112.3484,
+    "ci95": [
+     -162.8307,
+     -61.0734
+    ],
+    "n_items": 212,
+    "n_speakers": 152
+   },
+   "neighbour|centroid": {
+    "value": -42.5742,
+    "ci95": [
+     -137.9138,
+     61.9897
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "neighbour|F2": {
+    "value": -21.9519,
+    "ci95": [
+     -80.2206,
+     31.5359
+    ],
+    "n_items": 207,
+    "n_speakers": 148
+   },
+   "neighbour_vowel|centroid": {
+    "value": 9.1452,
+    "ci95": [
+     -58.7551,
+     79.3083
+    ],
+    "n_items": 218,
+    "n_speakers": 155
+   },
+   "neighbour_vowel|F2": {
+    "value": -14.5683,
+    "ci95": [
+     -52.7973,
+     27.7663
+    ],
+    "n_items": 207,
+    "n_speakers": 149
+   }
+  },
+  "pd:d1.25:s11": {
+   "target|centroid": {
+    "value": -269.5313,
+    "ci95": [
+     -422.1595,
+     -115.3959
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "target|F2": {
+    "value": -262.6916,
+    "ci95": [
+     -351.2406,
+     -174.4036
+    ],
+    "n_items": 220,
+    "n_speakers": 156
+   },
+   "target_vowel|centroid": {
+    "value": -389.3492,
+    "ci95": [
+     -489.2391,
+     -296.2365
+    ],
+    "n_items": 261,
+    "n_speakers": 178
+   },
+   "target_vowel|F2": {
+    "value": -228.2546,
+    "ci95": [
+     -283.0532,
+     -174.6489
+    ],
+    "n_items": 247,
+    "n_speakers": 173
+   },
+   "before|centroid": {
+    "value": -292.0016,
+    "ci95": [
+     -382.8813,
+     -199.9212
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "before|F2": {
+    "value": -188.0025,
+    "ci95": [
+     -244.3926,
+     -128.6542
+    ],
+    "n_items": 245,
+    "n_speakers": 172
+   },
+   "after|centroid": {
+    "value": -259.0305,
+    "ci95": [
+     -372.4745,
+     -143.9138
+    ],
+    "n_items": 259,
+    "n_speakers": 177
+   },
+   "after|F2": {
+    "value": -212.1001,
+    "ci95": [
+     -272.6744,
+     -155.3311
+    ],
+    "n_items": 211,
+    "n_speakers": 156
+   },
+   "neighbour|centroid": {
+    "value": -60.7356,
+    "ci95": [
+     -174.0464,
+     44.9714
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "neighbour|F2": {
+    "value": -91.2456,
+    "ci95": [
+     -181.7081,
+     -7.8133
+    ],
+    "n_items": 199,
+    "n_speakers": 144
+   },
+   "neighbour_vowel|centroid": {
+    "value": -55.886,
+    "ci95": [
+     -122.44,
+     9.8617
+    ],
+    "n_items": 218,
+    "n_speakers": 155
+   },
+   "neighbour_vowel|F2": {
+    "value": -15.2264,
+    "ci95": [
+     -64.4949,
+     32.1039
+    ],
+    "n_items": 210,
+    "n_speakers": 150
+   }
+  },
+  "pd:far:s11": {
+   "target|centroid": {
+    "value": -1.8964,
+    "ci95": [
+     -115.5191,
+     103.0369
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "target|F2": {
+    "value": 4.4449,
+    "ci95": [
+     -48.1015,
+     59.7161
+    ],
+    "n_items": 229,
+    "n_speakers": 159
+   },
+   "target_vowel|centroid": {
+    "value": -33.8382,
+    "ci95": [
+     -92.2357,
+     21.7405
+    ],
+    "n_items": 261,
+    "n_speakers": 178
+   },
+   "target_vowel|F2": {
+    "value": -16.475,
+    "ci95": [
+     -60.3829,
+     24.3793
+    ],
+    "n_items": 253,
+    "n_speakers": 177
+   },
+   "before|centroid": {
+    "value": -10.7025,
+    "ci95": [
+     -67.4664,
+     47.1189
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "before|F2": {
+    "value": 12.4345,
+    "ci95": [
+     -26.2455,
+     53.6907
+    ],
+    "n_items": 248,
+    "n_speakers": 174
+   },
+   "after|centroid": {
+    "value": -33.3297,
+    "ci95": [
+     -110.2761,
+     47.2837
+    ],
+    "n_items": 259,
+    "n_speakers": 177
+   },
+   "after|F2": {
+    "value": -10.6399,
+    "ci95": [
+     -57.9186,
+     37.3224
+    ],
+    "n_items": 217,
+    "n_speakers": 158
+   },
+   "neighbour|centroid": {
+    "value": -14.4803,
+    "ci95": [
+     -130.4753,
+     95.8534
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "neighbour|F2": {
+    "value": -74.7634,
+    "ci95": [
+     -149.2607,
+     -5.7328
+    ],
+    "n_items": 198,
+    "n_speakers": 145
+   },
+   "neighbour_vowel|centroid": {
+    "value": -83.2419,
+    "ci95": [
+     -152.586,
+     -19.1509
+    ],
+    "n_items": 218,
+    "n_speakers": 155
+   },
+   "neighbour_vowel|F2": {
+    "value": -26.3268,
+    "ci95": [
+     -64.8525,
+     8.2008
+    ],
+    "n_items": 213,
+    "n_speakers": 151
+   }
+  },
+  "pd:irr:s11": {
+   "target|centroid": {
+    "value": 68.8003,
+    "ci95": [
+     -24.545,
+     165.742
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "target|F2": {
+    "value": -10.9894,
+    "ci95": [
+     -68.8371,
+     44.7706
+    ],
+    "n_items": 230,
+    "n_speakers": 162
+   },
+   "target_vowel|centroid": {
+    "value": 50.4995,
+    "ci95": [
+     4.2114,
+     100.3768
+    ],
+    "n_items": 261,
+    "n_speakers": 178
+   },
+   "target_vowel|F2": {
+    "value": 14.8995,
+    "ci95": [
+     -11.4215,
+     45.1681
+    ],
+    "n_items": 254,
+    "n_speakers": 177
+   },
+   "before|centroid": {
+    "value": 19.4895,
+    "ci95": [
+     -34.3274,
+     71.6832
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "before|F2": {
+    "value": 17.3239,
+    "ci95": [
+     -9.5388,
+     46.1018
+    ],
+    "n_items": 249,
+    "n_speakers": 173
+   },
+   "after|centroid": {
+    "value": 10.9101,
+    "ci95": [
+     -49.1274,
+     66.5022
+    ],
+    "n_items": 259,
+    "n_speakers": 177
+   },
+   "after|F2": {
+    "value": 12.7139,
+    "ci95": [
+     -43.035,
+     70.7231
+    ],
+    "n_items": 213,
+    "n_speakers": 157
+   },
+   "neighbour|centroid": {
+    "value": -10.3248,
+    "ci95": [
+     -101.0126,
+     71.8913
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "neighbour|F2": {
+    "value": -35.0009,
+    "ci95": [
+     -103.4452,
+     30.829
+    ],
+    "n_items": 207,
+    "n_speakers": 150
+   },
+   "neighbour_vowel|centroid": {
+    "value": 0.5618,
+    "ci95": [
+     -36.9345,
+     37.1293
+    ],
+    "n_items": 218,
+    "n_speakers": 155
+   },
+   "neighbour_vowel|F2": {
+    "value": 12.7034,
+    "ci95": [
+     -11.8941,
+     41.2267
+    ],
+    "n_items": 211,
+    "n_speakers": 150
+   }
+  },
+  "pd:literal:s11": {
+   "target|centroid": {
+    "value": -91.1904,
+    "ci95": [
+     -423.2384,
+     281.7248
+    ],
+    "n_items": 40,
+    "n_speakers": 37
+   },
+   "target|F2": {
+    "value": -82.9441,
+    "ci95": [
+     -289.9207,
+     162.4964
+    ],
+    "n_items": 32,
+    "n_speakers": 31
+   },
+   "target_vowel|centroid": {
+    "value": -291.8145,
+    "ci95": [
+     -466.4201,
+     -110.0805
+    ],
+    "n_items": 40,
+    "n_speakers": 37
+   },
+   "target_vowel|F2": {
+    "value": -127.8137,
+    "ci95": [
+     -240.1746,
+     -24.638
+    ],
+    "n_items": 40,
+    "n_speakers": 37
+   },
+   "before|centroid": {
+    "value": -278.1113,
+    "ci95": [
+     -445.9237,
+     -125.34
+    ],
+    "n_items": 40,
+    "n_speakers": 37
+   },
+   "before|F2": {
+    "value": -124.5632,
+    "ci95": [
+     -222.6387,
+     -22.6425
+    ],
+    "n_items": 39,
+    "n_speakers": 37
+   },
+   "after|centroid": {
+    "value": -94.8464,
+    "ci95": [
+     -314.9211,
+     123.4472
+    ],
+    "n_items": 39,
+    "n_speakers": 36
+   },
+   "after|F2": {
+    "value": -111.0177,
+    "ci95": [
+     -325.3462,
+     130.1628
+    ],
+    "n_items": 29,
+    "n_speakers": 28
+   },
+   "neighbour|centroid": {
+    "value": -124.0496,
+    "ci95": [
+     -332.4178,
+     123.6609
+    ],
+    "n_items": 40,
+    "n_speakers": 37
+   },
+   "neighbour|F2": {
+    "value": -0.0461,
+    "ci95": [
+     -119.9424,
+     121.2942
+    ],
+    "n_items": 33,
+    "n_speakers": 31
+   },
+   "neighbour_vowel|centroid": {
+    "value": -32.2336,
+    "ci95": [
+     -174.8966,
+     120.7484
+    ],
+    "n_items": 34,
+    "n_speakers": 32
+   },
+   "neighbour_vowel|F2": {
+    "value": 23.1666,
+    "ci95": [
+     -32.8886,
+     119.3434
+    ],
+    "n_items": 34,
+    "n_speakers": 32
+   }
+  },
+  "pd:other:s11": {
+   "target|centroid": {
+    "value": 1.0948,
+    "ci95": [
+     -99.5843,
+     96.1447
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "target|F2": {
+    "value": -2.7698,
+    "ci95": [
+     -56.9505,
+     48.5491
+    ],
+    "n_items": 229,
+    "n_speakers": 159
+   },
+   "target_vowel|centroid": {
+    "value": -25.322,
+    "ci95": [
+     -92.2017,
+     39.8538
+    ],
+    "n_items": 261,
+    "n_speakers": 178
+   },
+   "target_vowel|F2": {
+    "value": -44.4712,
+    "ci95": [
+     -88.1055,
+     -7.1762
+    ],
+    "n_items": 255,
+    "n_speakers": 178
+   },
+   "before|centroid": {
+    "value": 5.8209,
+    "ci95": [
+     -50.9334,
+     67.7663
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "before|F2": {
+    "value": -14.5654,
+    "ci95": [
+     -50.9086,
+     19.9161
+    ],
+    "n_items": 247,
+    "n_speakers": 172
+   },
+   "after|centroid": {
+    "value": -26.6279,
+    "ci95": [
+     -101.4849,
+     42.9754
+    ],
+    "n_items": 259,
+    "n_speakers": 177
+   },
+   "after|F2": {
+    "value": -55.8333,
+    "ci95": [
+     -108.8509,
+     -11.1039
+    ],
+    "n_items": 213,
+    "n_speakers": 158
+   },
+   "neighbour|centroid": {
+    "value": -165.3631,
+    "ci95": [
+     -292.9813,
+     -45.32
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "neighbour|F2": {
+    "value": -154.805,
+    "ci95": [
+     -240.1528,
+     -72.5575
+    ],
+    "n_items": 201,
+    "n_speakers": 146
+   },
+   "neighbour_vowel|centroid": {
+    "value": -128.5012,
+    "ci95": [
+     -198.5845,
+     -55.1153
+    ],
+    "n_items": 218,
+    "n_speakers": 155
+   },
+   "neighbour_vowel|F2": {
+    "value": -116.5142,
+    "ci95": [
+     -168.7193,
+     -68.398
+    ],
+    "n_items": 211,
+    "n_speakers": 149
+   }
+  },
+  "pd:sham:s11": {
+   "target|centroid": {
+    "value": 44.5857,
+    "ci95": [
+     -71.3783,
+     162.3534
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "target|F2": {
+    "value": -48.2182,
+    "ci95": [
+     -107.5378,
+     9.9916
+    ],
+    "n_items": 229,
+    "n_speakers": 161
+   },
+   "target_vowel|centroid": {
+    "value": -38.9393,
+    "ci95": [
+     -96.6234,
+     20.4537
+    ],
+    "n_items": 261,
+    "n_speakers": 178
+   },
+   "target_vowel|F2": {
+    "value": -48.7339,
+    "ci95": [
+     -90.6096,
+     -12.9505
+    ],
+    "n_items": 253,
+    "n_speakers": 177
+   },
+   "before|centroid": {
+    "value": -14.8988,
+    "ci95": [
+     -69.9148,
+     45.1838
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "before|F2": {
+    "value": -56.6442,
+    "ci95": [
+     -107.0953,
+     -8.5102
+    ],
+    "n_items": 244,
+    "n_speakers": 170
+   },
+   "after|centroid": {
+    "value": -15.6523,
+    "ci95": [
+     -73.5145,
+     40.2549
+    ],
+    "n_items": 259,
+    "n_speakers": 177
+   },
+   "after|F2": {
+    "value": -39.0907,
+    "ci95": [
+     -87.6351,
+     7.0314
+    ],
+    "n_items": 215,
+    "n_speakers": 158
+   },
+   "neighbour|centroid": {
+    "value": -10.4801,
+    "ci95": [
+     -104.6926,
+     83.0353
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "neighbour|F2": {
+    "value": -51.0901,
+    "ci95": [
+     -123.2086,
+     12.3824
+    ],
+    "n_items": 201,
+    "n_speakers": 144
+   },
+   "neighbour_vowel|centroid": {
+    "value": -45.0906,
+    "ci95": [
+     -108.6364,
+     17.1329
+    ],
+    "n_items": 218,
+    "n_speakers": 155
+   },
+   "neighbour_vowel|F2": {
+    "value": -48.3714,
+    "ci95": [
+     -88.9748,
+     -16.6936
+    ],
+    "n_items": 213,
+    "n_speakers": 151
+   }
+  },
+  "pd:vowel:s11": {
+   "target|centroid": {
+    "value": 47.4068,
+    "ci95": [
+     -59.581,
+     154.9602
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "target|F2": {
+    "value": -33.6038,
+    "ci95": [
+     -97.9457,
+     30.9878
+    ],
+    "n_items": 229,
+    "n_speakers": 161
+   },
+   "target_vowel|centroid": {
+    "value": -67.7394,
+    "ci95": [
+     -129.0738,
+     -13.9346
+    ],
+    "n_items": 261,
+    "n_speakers": 178
+   },
+   "target_vowel|F2": {
+    "value": -52.3212,
+    "ci95": [
+     -92.8606,
+     -16.0938
+    ],
+    "n_items": 256,
+    "n_speakers": 178
+   },
+   "before|centroid": {
+    "value": -35.6345,
+    "ci95": [
+     -96.3362,
+     21.9406
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "before|F2": {
+    "value": -36.7719,
+    "ci95": [
+     -77.1661,
+     3.3439
+    ],
+    "n_items": 247,
+    "n_speakers": 171
+   },
+   "after|centroid": {
+    "value": -32.0844,
+    "ci95": [
+     -100.7428,
+     40.3816
+    ],
+    "n_items": 259,
+    "n_speakers": 177
+   },
+   "after|F2": {
+    "value": -45.3598,
+    "ci95": [
+     -98.3095,
+     5.9779
+    ],
+    "n_items": 216,
+    "n_speakers": 160
+   },
+   "neighbour|centroid": {
+    "value": 35.2906,
+    "ci95": [
+     -54.1313,
+     131.3528
+    ],
+    "n_items": 262,
+    "n_speakers": 179
+   },
+   "neighbour|F2": {
+    "value": -4.9212,
+    "ci95": [
+     -75.68,
+     66.0135
+    ],
+    "n_items": 207,
+    "n_speakers": 149
+   },
+   "neighbour_vowel|centroid": {
+    "value": -19.9694,
+    "ci95": [
+     -71.1218,
+     33.2958
+    ],
+    "n_items": 218,
+    "n_speakers": 155
+   },
+   "neighbour_vowel|F2": {
+    "value": 12.6086,
+    "ci95": [
+     -29.5158,
+     52.2048
+    ],
+    "n_items": 209,
+    "n_speakers": 147
+   }
+  }
+ }
+}

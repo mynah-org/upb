@@ -1,0 +1,23 @@
+{
+  "id": "H1KV-kabvoice-controls",
+  "worker": "dgx1",
+  "run_id": "H1KV-kabvoice-controls-20261204T111017Z",
+  "started_at": "2026-12-04T10:10:17.412126+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/reuse_h1kv/h1kv_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/H1KV-kabvoice-controls-20261204T111017Z",
+  "env_keys": [],
+  "timeout_s": 12600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 73"
+  ],
+  "finished_at": "2026-12-04T10:19:27.551799+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/H1KV-kabvoice-controls-20261204T111017Z/results.json",
+  "result_sha256": "c68ef0a14e069946de10c4a497eda5209fc7c5bad84d3a662d1f40abb789c7c9",
+  "gpu_after": [
+    "0, [N/A], [N/A], 1"
+  ]
+}

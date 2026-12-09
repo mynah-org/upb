@@ -1,0 +1,40 @@
+{
+ "status": "COMPLETE",
+ "tag": "KR4",
+ "encoders": [
+  "realign=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR2-kab-realign800-20261204T035235Z",
+  "realign_replay=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR3-kab-realign-replayonly800-20261204T041244Z"
+ ],
+ "ifaces": "base=realign,realign_replay kab=realign,realign_replay",
+ "items": 300,
+ "items_by_role": {
+  "eval_seen_word": 100,
+  "eval_novel_word": 100,
+  "eval_twin": 100
+ },
+ "models": [
+  "base+realign",
+  "base+realign_replay",
+  "kab+realign",
+  "kab+realign_replay"
+ ],
+ "skipped_text_sides": {
+  "base": [],
+  "kab": []
+ },
+ "records": 1200,
+ "generation_s": 769.8,
+ "job_start": 1796365558,
+ "gen_start": 1796365582,
+ "gen_end": 1796366353,
+ "job_end": 1796366353,
+ "gpu_wall_s": 795,
+ "detached_scoring_pid": 3693181,
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/night/KR4_probes.json",
+  "/home/gabriele/fable-upb-staging/regression/night/KR4_probes.log",
+  "/home/gabriele/fable-upb-staging/regression/night/KR4_kab_realign.txt",
+  "/home/gabriele/fable-upb-staging/regression/night/KR4_kab_realign.json"
+ ],
+ "note": "probe scoring continues detached on CPU; KAB_PROBE_SCORE_DONE in the log"
+}

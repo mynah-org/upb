@@ -1,0 +1,19 @@
+stit preflight 0.1.0: /home/gabriele/fable-upb-staging/weekend/shared/joint/stit_in_uniform/train.jsonl
+train 1080 rows, eval 0 rows; integrity {'rows': 1080, 'audio_missing': 0, 'unreadable': 0, 'audio_missing_with_latents': 0}
+no hard failure
+Statistical findings (STATISTICAL: deviations, not causes):
+  [WARNING] group de/unknown: median duration 11.12 is an outlier among groups (robust z 4.6)
+      -> check whether this group is processed differently
+  [WARNING] group es/unknown: median duration 11.335 is an outlier among groups (robust z 4.78)
+      -> check whether this group is processed differently
+  [WARNING] group fr/unknown: median duration 11.24 is an outlier among groups (robust z 4.7)
+      -> check whether this group is processed differently
+  [WARNING] group it/unknown: median duration 10.73 is an outlier among groups (robust z 4.29)
+      -> check whether this group is processed differently
+  [WARNING] group pt/unknown: median duration 11.48 is an outlier among groups (robust z 4.9)
+      -> check whether this group is processed differently
+Information (MEASURED):
+  [INFO] sample rates in use: [16000, 32000, 44100, 48000]
+VERDICT: WARNING
+Next step: training may proceed; read the WARNING lines and their '->' actions, and record why they are acceptable.
+stit_preflight: rc=0 report=/home/gabriele/fable-upb-staging/weekend/shared/joint/stit_preflight_uniform/preflight.json

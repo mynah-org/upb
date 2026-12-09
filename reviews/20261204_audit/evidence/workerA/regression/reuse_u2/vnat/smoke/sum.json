@@ -1,0 +1,361 @@
+{
+ "schema": "vnat/1",
+ "prereg": "regression/reuse_u2/PREREG_VNAT.md",
+ "contrasts": {
+  "q|k": {
+   "kab": {
+    "n_complete": 1,
+    "n_incomplete": 59,
+    "cells": {
+     "kab+realign|vn_kQ": {
+      "hit": 1.0,
+      "fa": 0.0,
+      "d": 1.0,
+      "n": 1
+     },
+     "kab+realign|vn_kE": {
+      "hit": 1.0,
+      "fa": 0.0,
+      "d": 1.0,
+      "n": 1
+     },
+     "kab+realign|vn_k0": {
+      "hit": 1.0,
+      "fa": 1.0,
+      "d": 0.0,
+      "n": 1
+     },
+     "base+upb|vn_kQ": {
+      "hit": 0.0,
+      "fa": 0.0,
+      "d": 0.0,
+      "n": 1
+     },
+     "base+upb|vn_kE": {
+      "hit": 0.0,
+      "fa": 0.0,
+      "d": 0.0,
+      "n": 1
+     },
+     "base+upb|vn_k0": {
+      "hit": 0.0,
+      "fa": 1.0,
+      "d": -1.0,
+      "n": 1
+     }
+    },
+    "W_cand": {
+     "value": 1.0,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 1,
+     "n_units": 1,
+     "n_speakers": 1
+    },
+    "W_floor": {
+     "value": 1.0,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 1,
+     "n_units": 1,
+     "n_speakers": 1
+    },
+    "DID": {
+     "value": 0.0,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 1,
+     "n_units": 1,
+     "n_speakers": 1
+    },
+    "DID_mismatched": {
+     "value": 0.0,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 1,
+     "n_units": 1,
+     "n_speakers": 1
+    },
+    "specificity": {
+     "value": 0.0,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 1,
+     "n_units": 1,
+     "n_speakers": 1
+    },
+    "k0_minus_host_cand": {
+     "value": 0.0,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 1,
+     "n_units": 1,
+     "n_speakers": 1
+    },
+    "k0_minus_host_DID": {
+     "value": 1.0,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 1,
+     "n_units": 1,
+     "n_speakers": 1
+    }
+   },
+   "ar": {
+    "n_complete": 1,
+    "n_incomplete": 59,
+    "cells": {
+     "kab+realign|vn_aQ": {
+      "hit": 0.0,
+      "fa": 0.0,
+      "d": 0.0,
+      "n": 1
+     },
+     "kab+realign|vn_a0": {
+      "hit": 0.0,
+      "fa": 0.0,
+      "d": 0.0,
+      "n": 1
+     },
+     "base+upb|vn_aQ": {
+      "hit": 0.0,
+      "fa": 0.0,
+      "d": 0.0,
+      "n": 1
+     },
+     "base+upb|vn_a0": {
+      "hit": 0.0,
+      "fa": 0.0,
+      "d": 0.0,
+      "n": 1
+     }
+    },
+    "W_cand": {
+     "value": 0.0,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 1,
+     "n_units": 1,
+     "n_speakers": 1
+    },
+    "DID": {
+     "value": 0.0,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 1,
+     "n_units": 1,
+     "n_speakers": 1
+    }
+   }
+  },
+  "zˤ|z": {
+   "kab": {
+    "n_complete": 0,
+    "n_incomplete": 38,
+    "cells": {
+     "kab+realign|vn_kE": null,
+     "kab+realign|vn_kQ": null,
+     "kab+realign|vn_k0": null,
+     "base+upb|vn_kE": null,
+     "base+upb|vn_kQ": null,
+     "base+upb|vn_k0": null
+    },
+    "W_cand": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 0
+    },
+    "W_floor": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 0
+    },
+    "DID": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 0
+    },
+    "DID_mismatched": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 0
+    },
+    "specificity": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 0
+    },
+    "k0_minus_host_cand": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 0
+    },
+    "k0_minus_host_DID": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 0
+    }
+   },
+   "ar": {
+    "n_complete": 0,
+    "n_incomplete": 38,
+    "cells": {
+     "kab+realign|vn_aQ": null,
+     "kab+realign|vn_a0": null,
+     "base+upb|vn_aQ": null,
+     "base+upb|vn_a0": null
+    },
+    "W_cand": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 0
+    },
+    "DID": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_pairs": 0
+    }
+   }
+  }
+ },
+ "readings": [
+  "q|k Kabyle: INCONCLUSIVE (1 complete pairs < 15)",
+  "q|k Arabic: INCONCLUSIVE (1 complete pairs < 15)",
+  "zˤ|z Kabyle: INCONCLUSIVE (0 complete pairs < 15)",
+  "zˤ|z Arabic: INCONCLUSIVE (0 complete pairs < 15)",
+  "not available: bilingual same-speaker prompts (Common Voice client ids are not linkable across locales)",
+  "scope: Kabyle probes (validated on Kabyle speech; host cells usable by realcal); prompt absence rests on labels + spelling; one seed; no listening"
+ ],
+ "selection": {
+  "n_units": 85,
+  "n_pairs": 98,
+  "pairs_by_contrast": {
+   "q|k": 60,
+   "zˤ|z": 38
+  },
+  "kab_speakers_used": 40,
+  "ar_speakers_used": 85,
+  "dropped": {
+   "kab": {
+    "over_matching_caps": 44,
+    "class_missing_after_presence_check": 15
+   },
+   "ar": {
+    "over_matching_caps": 11,
+    "class_missing_after_presence_check": 9
+   }
+  },
+  "presence_check": {
+   "kab": {
+    "Q|True": 120,
+    "E|True": 115,
+    "0|True": 136,
+    "E|False": 54,
+    "Q|False": 8
+   },
+   "ar": {
+    "Q|True": 390,
+    "0|True": 484,
+    "Q|False": 39
+   }
+  },
+  "balance": {
+   "kab": {
+    "Q": {
+     "window_s": 3.729,
+     "active_rel_s_est": 1.835,
+     "rms_dbfs": -22.056,
+     "voiced_prop_est": 0.334,
+     "mean_q_judged_in_window": 1.02,
+     "mean_emph_judged_in_window": 0.0,
+     "share_with_zh_judged": 0.0
+    },
+    "E": {
+     "window_s": 3.614,
+     "active_rel_s_est": 1.882,
+     "rms_dbfs": -21.467,
+     "voiced_prop_est": 0.365,
+     "mean_q_judged_in_window": 0.0,
+     "mean_emph_judged_in_window": 1.15,
+     "share_with_zh_judged": 0.275
+    },
+    "0": {
+     "window_s": 3.636,
+     "active_rel_s_est": 1.941,
+     "rms_dbfs": -21.761,
+     "voiced_prop_est": 0.354,
+     "mean_q_judged_in_window": 0.0,
+     "mean_emph_judged_in_window": 0.0,
+     "share_with_zh_judged": 0.0
+    },
+    "n_speakers": 40
+   },
+   "ar": {
+    "Q": {
+     "window_s": 4.209,
+     "active_rel_s_est": 2.542,
+     "rms_dbfs": -22.301,
+     "voiced_prop_est": 0.431,
+     "mean_q_judged_in_window": 1.26,
+     "mean_emph_judged_in_window": 0.17,
+     "share_with_zh_judged": 0.0
+    },
+    "0": {
+     "window_s": 4.149,
+     "active_rel_s_est": 2.462,
+     "rms_dbfs": -22.27,
+     "voiced_prop_est": 0.428,
+     "mean_q_judged_in_window": 0.0,
+     "mean_emph_judged_in_window": 0.22,
+     "share_with_zh_judged": 0.0
+    },
+    "n_speakers": 160
+   }
+  }
+ }
+}

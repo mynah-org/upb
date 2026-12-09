@@ -1,0 +1,70 @@
+{
+  "status": "COMPLETE",
+  "final_step": 4000,
+  "step0_parity_max_abs": 0.0,
+  "restoration": null,
+  "schema": "upb-r1-acquisition/1",
+  "arm": "table_only",
+  "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "plan_sha256": "9b7a3b2ea8a451151ae444e6126edcd9612bfee26bf7a20a76c8d3cdc942db6e",
+  "spec": {
+    "name": "kab_emphatic_d",
+    "target": "ðˤ",
+    "twin": "ð",
+    "languages": [
+      "kab"
+    ],
+    "donors": [],
+    "transfer_languages": [],
+    "locator_substitute": "",
+    "control_from": "a",
+    "control_to": "i"
+  },
+  "lora": null,
+  "train_table": true,
+  "target_share": 0.5,
+  "use_donor": false,
+  "cfg_dropout": 0.2,
+  "w_eos": 0.1,
+  "w_preserve": 0.0,
+  "batch_size": 8,
+  "lr_lora": 0.0001,
+  "lr_table": 0.0002,
+  "seed": 20261201,
+  "rows": {
+    "target": 6193,
+    "replay": 1320
+  },
+  "counters": {
+    "no_prompt_or_missing": 88,
+    "too_long": 0
+  },
+  "target_speakers": 143,
+  "replay_languages": [
+    "am",
+    "cs",
+    "de",
+    "en",
+    "es",
+    "et",
+    "fr",
+    "ha",
+    "hi",
+    "it",
+    "ko",
+    "lg",
+    "nl",
+    "pl",
+    "pt",
+    "ru",
+    "rw",
+    "sn",
+    "sw",
+    "tr",
+    "xh",
+    "yo",
+    "zu"
+  ],
+  "trainable_tensors": 1,
+  "trainable_parameters": 4103168
+}

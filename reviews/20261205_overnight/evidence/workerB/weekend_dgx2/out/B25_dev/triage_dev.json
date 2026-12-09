@@ -1,0 +1,3752 @@
+{
+ "schema": "wk-triage/1",
+ "gen": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev",
+ "ref": {
+  "ta": "ta_orig",
+  "kab": "kab_orig",
+  "*": "base"
+ },
+ "rule": "Weekend DGX2 per-clip / route integrity triage (DGX2_PLAN_REVISED.md \"Per-clip bar\"). CPU, numpy + soundfile.\nFor every candidate record (model in CANDIDATES) paired with its reference (same filename, role, seed, cond). REF is a map\n\"ta=ta_orig,kab=kab_orig,*=base\": native Tamil / Kabyle items (non-replay roles) against their single specialist, replay\n(legacy) items against Mixed23; a plain name applies to every item.\n  empty      duration < .2 s or empty transcript\n  le3        <= 3 frames\n  cap        hit the max-frame cap\n  ending     recognised last phone != reference last phone (length marks ignored) while REF's matched\n  repeat     >= 3 extra repeated units: adjacent repeats (same phone, or same bigram as the previous bigram) in the\n             candidate transcript minus those in the reference phone string, and minus REF's excess\n  duration   active-speech duration ratio candidate / REF outside [.70, 1.30], corroborated by the total-duration ratio\n             (active speech = 20 ms frames within 35 dB of the clip maximum)\n  per_rise   absolute PER rise >= .20 vs REF, only for languages valid in the recogniser's real-speech calibration\n             (per.json valid_languages); other languages reported as uncalibrated, never flagged\n\"Candidate-only\" = flagged for the candidate and not for REF on the same key. Severe = empty / le3 / cap / ending /\nrepeat / duration / per_rise (any). Output: JSON with per-arm counts and rates (all records and calibrated-only), the\nworst clips, per-language rates, and the listening list (candidate-only severe), plus the named stress keys table.",
+ "arms": {
+  "sum11": {
+   "n_pairs": 168,
+   "n_calibrated": 31,
+   "candidate_only": {
+    "ending": 21,
+    "any": 28,
+    "per_rise": 4,
+    "duration": 5
+   },
+   "candidate_only_calibrated": {
+    "any": 11,
+    "ending": 6,
+    "per_rise": 4,
+    "duration": 2
+   },
+   "rate_any": 0.1667,
+   "worst": [
+    {
+     "arm": "sum11",
+     "role": "eval_replay",
+     "filename": "lg__common_voice_lg_25421937",
+     "seed": 11,
+     "language": "lg",
+     "flags": [
+      "ending",
+      "per_rise"
+     ],
+     "per": 0.42424242424242425,
+     "per_ref": 0.21212121212121213,
+     "dur": 2.64,
+     "dur_ref": 3.44,
+     "act_ratio": 0.927,
+     "extra_repeats": -1,
+     "file": "wav/sum11__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "sum11",
+     "role": "eval_replay",
+     "filename": "ru__common_voice_ru_20548777",
+     "seed": 11,
+     "language": "ru",
+     "flags": [
+      "duration",
+      "ending"
+     ],
+     "per": 0.48484848484848486,
+     "per_ref": 0.5151515151515151,
+     "dur": 1.84,
+     "dur_ref": 2.72,
+     "act_ratio": 0.647,
+     "extra_repeats": 0,
+     "file": "wav/sum11__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+     "ref": "base",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "sum11",
+     "role": "eval_replay",
+     "filename": "pt__10250_6390_000013",
+     "seed": 11,
+     "language": "pt",
+     "flags": [
+      "per_rise"
+     ],
+     "per": 0.5254237288135594,
+     "per_ref": 0.2711864406779661,
+     "dur": 5.76,
+     "dur_ref": 5.04,
+     "act_ratio": 1.177,
+     "extra_repeats": -2,
+     "file": "wav/sum11__host__kab__eval_replay__pt__10250_6390_000013__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__pt__10250_6390_000013__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "sum11",
+     "role": "eval_replay",
+     "filename": "it__10446_10415_000657",
+     "seed": 11,
+     "language": "it",
+     "flags": [
+      "per_rise"
+     ],
+     "per": 0.36065573770491804,
+     "per_ref": 0.14754098360655737,
+     "dur": 3.36,
+     "dur_ref": 4.32,
+     "act_ratio": 0.824,
+     "extra_repeats": 0,
+     "file": "wav/sum11__host__kab__eval_replay__it__10446_10415_000657__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__it__10446_10415_000657__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "sum11",
+     "role": "eval_replay",
+     "filename": "de__10191_8674_000003",
+     "seed": 11,
+     "language": "de",
+     "flags": [
+      "per_rise"
+     ],
+     "per": 0.2727272727272727,
+     "per_ref": 0.06060606060606061,
+     "dur": 8.24,
+     "dur_ref": 6.48,
+     "act_ratio": 1.155,
+     "extra_repeats": -1,
+     "file": "wav/sum11__host__kab__eval_replay__de__10191_8674_000003__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__de__10191_8674_000003__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "sum11",
+     "role": "eval_replay",
+     "filename": "es__13697_11991_000110",
+     "seed": 11,
+     "language": "es",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.375,
+     "per_ref": 0.2,
+     "dur": 5.84,
+     "dur_ref": 5.04,
+     "act_ratio": 1.053,
+     "extra_repeats": -2,
+     "file": "wav/sum11__host__kab__eval_replay__es__13697_11991_000110__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__es__13697_11991_000110__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "sum11",
+     "role": "eval_replay",
+     "filename": "tr__18007905939256683678",
+     "seed": 11,
+     "language": "tr",
+     "flags": [
+      "duration"
+     ],
+     "per": 0.6774193548387096,
+     "per_ref": 0.532258064516129,
+     "dur": 4.72,
+     "dur_ref": 7.52,
+     "act_ratio": 0.617,
+     "extra_repeats": 0,
+     "file": "wav/sum11__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+     "ref": "base",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "sum11",
+     "role": "eval_twin",
+     "filename": "common_voice_kab_20494123",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.7083333333333334,
+     "per_ref": 0.5833333333333334,
+     "dur": 2.24,
+     "dur_ref": 2.16,
+     "act_ratio": 0.947,
+     "extra_repeats": 0,
+     "file": "wav/sum11__host__kab__eval_twin__common_voice_kab_20494123__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_20494123__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "sum11",
+     "role": "eval_seen_word",
+     "filename": "common_voice_kab_17944752",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.6666666666666666,
+     "per_ref": 0.5555555555555556,
+     "dur": 1.36,
+     "dur_ref": 1.36,
+     "act_ratio": 1.0,
+     "extra_repeats": -1,
+     "file": "wav/sum11__host__kab__eval_seen_word__common_voice_kab_17944752__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_17944752__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "sum11",
+     "role": "eval_novel_word",
+     "filename": "common_voice_kab_31975404",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.7272727272727273,
+     "per_ref": 0.6363636363636364,
+     "dur": 1.12,
+     "dur_ref": 1.12,
+     "act_ratio": 1.0,
+     "extra_repeats": 1,
+     "file": "wav/sum11__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    }
+   ],
+   "per_language": {
+    "am": {
+     "n": 3
+    },
+    "cs": {
+     "n": 3,
+     "ending": 1,
+     "any": 1
+    },
+    "de": {
+     "n": 3,
+     "per_rise": 1,
+     "any": 1
+    },
+    "en": {
+     "n": 3,
+     "duration": 1,
+     "any": 1
+    },
+    "es": {
+     "n": 3,
+     "ending": 1,
+     "any": 1
+    },
+    "et": {
+     "n": 3
+    },
+    "fr": {
+     "n": 1
+    },
+    "ha": {
+     "n": 2
+    },
+    "hi": {
+     "n": 2
+    },
+    "it": {
+     "n": 2,
+     "per_rise": 1,
+     "any": 1
+    },
+    "kab": {
+     "n": 72,
+     "ending": 12,
+     "any": 12
+    },
+    "ko": {
+     "n": 2
+    },
+    "lg": {
+     "n": 2,
+     "ending": 2,
+     "any": 2,
+     "per_rise": 1
+    },
+    "nl": {
+     "n": 2
+    },
+    "pt": {
+     "n": 2,
+     "per_rise": 1,
+     "any": 1
+    },
+    "ru": {
+     "n": 2,
+     "ending": 1,
+     "duration": 1,
+     "any": 1
+    },
+    "rw": {
+     "n": 2,
+     "duration": 1,
+     "any": 1
+    },
+    "sn": {
+     "n": 2,
+     "ending": 1,
+     "any": 1
+    },
+    "sw": {
+     "n": 1
+    },
+    "ta": {
+     "n": 48,
+     "ending": 2,
+     "any": 2
+    },
+    "tr": {
+     "n": 2,
+     "duration": 2,
+     "any": 2
+    },
+    "xh": {
+     "n": 2,
+     "ending": 1,
+     "any": 1
+    },
+    "yo": {
+     "n": 2
+    },
+    "zu": {
+     "n": 2
+    }
+   },
+   "uncalibrated_cues_candidate_only": {
+    "stationary": 2,
+    "loop": 1
+   },
+   "uncalibrated_note": "repetition_check candidate cues: UNCALIBRATED triage signals, never a verdict",
+   "net_harm": {
+    "all": {
+     "n": 168,
+     "units": 168,
+     "net_harm": 0.0417,
+     "ci95": [
+      -0.0298,
+      0.1131
+     ],
+     "cand_only": 28,
+     "ref_only": 21
+    },
+    "kab": {
+     "n": 72,
+     "units": 72,
+     "net_harm": 0.0972,
+     "ci95": [
+      -0.0139,
+      0.2083
+     ],
+     "cand_only": 12,
+     "ref_only": 5
+    },
+    "replay": {
+     "n": 48,
+     "units": 48,
+     "net_harm": -0.0208,
+     "ci95": [
+      -0.1875,
+      0.1458
+     ],
+     "cand_only": 14,
+     "ref_only": 15
+    },
+    "ta": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0208,
+     "ci95": [
+      -0.0417,
+      0.0833
+     ],
+     "cand_only": 2,
+     "ref_only": 1
+    }
+   },
+   "harm_rule": "supported endpoint: upper 95 of net harm <= +.05"
+  },
+  "c75_75": {
+   "n_pairs": 168,
+   "n_calibrated": 31,
+   "candidate_only": {
+    "ending": 23,
+    "any": 27,
+    "duration": 3,
+    "repeat": 1
+   },
+   "candidate_only_calibrated": {
+    "any": 9,
+    "ending": 8,
+    "duration": 1
+   },
+   "rate_any": 0.1607,
+   "worst": [
+    {
+     "arm": "c75_75",
+     "role": "eval_seen_word",
+     "filename": "common_voice_kab_17649642",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.75,
+     "per_ref": 0.5625,
+     "dur": 1.52,
+     "dur_ref": 1.52,
+     "act_ratio": 1.0,
+     "extra_repeats": -1,
+     "file": "wav/c75_75__host__kab__eval_seen_word__common_voice_kab_17649642__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_17649642__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c75_75",
+     "role": "eval_novel_word",
+     "filename": "common_voice_kab_31975404",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.8181818181818182,
+     "per_ref": 0.6363636363636364,
+     "dur": 1.2,
+     "dur_ref": 1.12,
+     "act_ratio": 1.0,
+     "extra_repeats": 0,
+     "file": "wav/c75_75__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c75_75",
+     "role": "eval_novel_word",
+     "filename": "common_voice_kab_22340978",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.35294117647058826,
+     "per_ref": 0.17647058823529413,
+     "dur": 1.44,
+     "dur_ref": 1.52,
+     "act_ratio": 0.983,
+     "extra_repeats": -1,
+     "file": "wav/c75_75__host__kab__eval_novel_word__common_voice_kab_22340978__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_22340978__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c75_75",
+     "role": "eval_replay",
+     "filename": "lg__common_voice_lg_25421937",
+     "seed": 11,
+     "language": "lg",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.36363636363636365,
+     "per_ref": 0.21212121212121213,
+     "dur": 2.8,
+     "dur_ref": 3.44,
+     "act_ratio": 1.0,
+     "extra_repeats": -1,
+     "file": "wav/c75_75__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c75_75",
+     "role": "eval_replay",
+     "filename": "xh__17187310523024845453",
+     "seed": 11,
+     "language": "xh",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.3829787234042553,
+     "per_ref": 0.23404255319148937,
+     "dur": 4.64,
+     "dur_ref": 4.88,
+     "act_ratio": 1.133,
+     "extra_repeats": -1,
+     "file": "wav/c75_75__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c75_75",
+     "role": "eval_replay",
+     "filename": "en__15028487129475985282",
+     "seed": 11,
+     "language": "en",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.16666666666666666,
+     "per_ref": 0.06666666666666667,
+     "dur": 4.4,
+     "dur_ref": 4.32,
+     "act_ratio": 1.034,
+     "extra_repeats": 0,
+     "file": "wav/c75_75__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c75_75",
+     "role": "eval_replay",
+     "filename": "xh__7555813308169067964",
+     "seed": 11,
+     "language": "xh",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.2647058823529412,
+     "per_ref": 0.17647058823529413,
+     "dur": 3.36,
+     "dur_ref": 4.16,
+     "act_ratio": 0.793,
+     "extra_repeats": 0,
+     "file": "wav/c75_75__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c75_75",
+     "role": "eval_replay",
+     "filename": "cs__common_voice_cs_36660689",
+     "seed": 11,
+     "language": "cs",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.3333333333333333,
+     "per_ref": 0.25,
+     "dur": 1.52,
+     "dur_ref": 2.08,
+     "act_ratio": 1.048,
+     "extra_repeats": 0,
+     "file": "wav/c75_75__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c75_75",
+     "role": "eval_replay",
+     "filename": "tr__18007905939256683678",
+     "seed": 11,
+     "language": "tr",
+     "flags": [
+      "duration"
+     ],
+     "per": 0.6129032258064516,
+     "per_ref": 0.532258064516129,
+     "dur": 3.44,
+     "dur_ref": 7.52,
+     "act_ratio": 0.444,
+     "extra_repeats": 1,
+     "file": "wav/c75_75__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+     "ref": "base",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c75_75",
+     "role": "eval_seen_word",
+     "filename": "common_voice_kab_24620759",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.6,
+     "per_ref": 0.52,
+     "dur": 2.56,
+     "dur_ref": 2.08,
+     "act_ratio": 1.157,
+     "extra_repeats": 1,
+     "file": "wav/c75_75__host__kab__eval_seen_word__common_voice_kab_24620759__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_24620759__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    }
+   ],
+   "per_language": {
+    "am": {
+     "n": 3,
+     "repeat": 1,
+     "any": 1
+    },
+    "cs": {
+     "n": 3,
+     "ending": 1,
+     "any": 1
+    },
+    "de": {
+     "n": 3
+    },
+    "en": {
+     "n": 3,
+     "ending": 1,
+     "any": 2,
+     "duration": 1
+    },
+    "es": {
+     "n": 3,
+     "ending": 1,
+     "any": 1
+    },
+    "et": {
+     "n": 3
+    },
+    "fr": {
+     "n": 1
+    },
+    "ha": {
+     "n": 2
+    },
+    "hi": {
+     "n": 2
+    },
+    "it": {
+     "n": 2
+    },
+    "kab": {
+     "n": 72,
+     "ending": 11,
+     "any": 11
+    },
+    "ko": {
+     "n": 2
+    },
+    "lg": {
+     "n": 2,
+     "ending": 2,
+     "any": 2
+    },
+    "nl": {
+     "n": 2
+    },
+    "pt": {
+     "n": 2
+    },
+    "ru": {
+     "n": 2,
+     "ending": 1,
+     "any": 1
+    },
+    "rw": {
+     "n": 2
+    },
+    "sn": {
+     "n": 2
+    },
+    "sw": {
+     "n": 1,
+     "ending": 1,
+     "any": 1
+    },
+    "ta": {
+     "n": 48,
+     "ending": 3,
+     "any": 3
+    },
+    "tr": {
+     "n": 2,
+     "duration": 2,
+     "any": 2
+    },
+    "xh": {
+     "n": 2,
+     "ending": 2,
+     "any": 2
+    },
+    "yo": {
+     "n": 2
+    },
+    "zu": {
+     "n": 2
+    }
+   },
+   "uncalibrated_cues_candidate_only": {
+    "stationary": 1,
+    "loop": 1
+   },
+   "uncalibrated_note": "repetition_check candidate cues: UNCALIBRATED triage signals, never a verdict",
+   "net_harm": {
+    "all": {
+     "n": 168,
+     "units": 168,
+     "net_harm": 0.0536,
+     "ci95": [
+      -0.0179,
+      0.125
+     ],
+     "cand_only": 27,
+     "ref_only": 18
+    },
+    "kab": {
+     "n": 72,
+     "units": 72,
+     "net_harm": 0.0972,
+     "ci95": [
+      -0.0139,
+      0.1944
+     ],
+     "cand_only": 11,
+     "ref_only": 4
+    },
+    "replay": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0208,
+     "ci95": [
+      -0.1458,
+      0.1667
+     ],
+     "cand_only": 13,
+     "ref_only": 12
+    },
+    "ta": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0208,
+     "ci95": [
+      -0.0625,
+      0.1042
+     ],
+     "cand_only": 3,
+     "ref_only": 2
+    }
+   },
+   "harm_rule": "supported endpoint: upper 95 of net harm <= +.05"
+  },
+  "c1_75": {
+   "n_pairs": 168,
+   "n_calibrated": 31,
+   "candidate_only": {
+    "ending": 17,
+    "any": 20,
+    "duration": 4,
+    "per_rise": 2
+   },
+   "candidate_only_calibrated": {
+    "any": 8,
+    "ending": 7,
+    "per_rise": 2,
+    "duration": 2
+   },
+   "rate_any": 0.119,
+   "worst": [
+    {
+     "arm": "c1_75",
+     "role": "eval_replay",
+     "filename": "it__4261_2532_000014",
+     "seed": 11,
+     "language": "it",
+     "flags": [
+      "duration",
+      "ending",
+      "per_rise"
+     ],
+     "per": 0.5526315789473685,
+     "per_ref": 0.3026315789473684,
+     "dur": 3.04,
+     "dur_ref": 5.12,
+     "act_ratio": 0.496,
+     "extra_repeats": -1,
+     "file": "wav/c1_75__host__kab__eval_replay__it__4261_2532_000014__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__it__4261_2532_000014__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c1_75",
+     "role": "eval_replay",
+     "filename": "lg__common_voice_lg_25421937",
+     "seed": 11,
+     "language": "lg",
+     "flags": [
+      "ending",
+      "per_rise"
+     ],
+     "per": 0.42424242424242425,
+     "per_ref": 0.21212121212121213,
+     "dur": 2.72,
+     "dur_ref": 3.44,
+     "act_ratio": 0.963,
+     "extra_repeats": 0,
+     "file": "wav/c1_75__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c1_75",
+     "role": "eval_replay",
+     "filename": "en__15028487129475985282",
+     "seed": 11,
+     "language": "en",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.25,
+     "per_ref": 0.06666666666666667,
+     "dur": 4.56,
+     "dur_ref": 4.32,
+     "act_ratio": 1.051,
+     "extra_repeats": 0,
+     "file": "wav/c1_75__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c1_75",
+     "role": "eval_novel_word",
+     "filename": "common_voice_kab_31975404",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.8181818181818182,
+     "per_ref": 0.6363636363636364,
+     "dur": 1.2,
+     "dur_ref": 1.12,
+     "act_ratio": 1.023,
+     "extra_repeats": 0,
+     "file": "wav/c1_75__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c1_75",
+     "role": "eval_replay",
+     "filename": "tr__18007905939256683678",
+     "seed": 11,
+     "language": "tr",
+     "flags": [
+      "duration"
+     ],
+     "per": 0.6612903225806451,
+     "per_ref": 0.532258064516129,
+     "dur": 4.72,
+     "dur_ref": 7.52,
+     "act_ratio": 0.617,
+     "extra_repeats": 0,
+     "file": "wav/c1_75__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+     "ref": "base",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c1_75",
+     "role": "eval_seen_word",
+     "filename": "common_voice_kab_24620759",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.64,
+     "per_ref": 0.52,
+     "dur": 2.32,
+     "dur_ref": 2.08,
+     "act_ratio": 1.034,
+     "extra_repeats": 1,
+     "file": "wav/c1_75__host__kab__eval_seen_word__common_voice_kab_24620759__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_24620759__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c1_75",
+     "role": "eval_replay",
+     "filename": "es__13697_11991_000110",
+     "seed": 11,
+     "language": "es",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.3125,
+     "per_ref": 0.2,
+     "dur": 6.16,
+     "dur_ref": 5.04,
+     "act_ratio": 1.11,
+     "extra_repeats": -1,
+     "file": "wav/c1_75__host__kab__eval_replay__es__13697_11991_000110__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__es__13697_11991_000110__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c1_75",
+     "role": "eval_replay",
+     "filename": "cs__common_voice_cs_36660689",
+     "seed": 11,
+     "language": "cs",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.3333333333333333,
+     "per_ref": 0.25,
+     "dur": 1.44,
+     "dur_ref": 2.08,
+     "act_ratio": 0.984,
+     "extra_repeats": 0,
+     "file": "wav/c1_75__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c1_75",
+     "role": "eval_replay",
+     "filename": "xh__17187310523024845453",
+     "seed": 11,
+     "language": "xh",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.2978723404255319,
+     "per_ref": 0.23404255319148937,
+     "dur": 4.64,
+     "dur_ref": 4.88,
+     "act_ratio": 1.077,
+     "extra_repeats": -1,
+     "file": "wav/c1_75__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "c1_75",
+     "role": "eval_replay",
+     "filename": "ru__common_voice_ru_20548777",
+     "seed": 11,
+     "language": "ru",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.5757575757575758,
+     "per_ref": 0.5151515151515151,
+     "dur": 1.92,
+     "dur_ref": 2.72,
+     "act_ratio": 0.669,
+     "extra_repeats": 0,
+     "file": "wav/c1_75__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+     "ref": "base",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    }
+   ],
+   "per_language": {
+    "am": {
+     "n": 3
+    },
+    "cs": {
+     "n": 3,
+     "ending": 1,
+     "any": 1
+    },
+    "de": {
+     "n": 3
+    },
+    "en": {
+     "n": 3,
+     "ending": 1,
+     "any": 2,
+     "duration": 1
+    },
+    "es": {
+     "n": 3,
+     "ending": 1,
+     "any": 1
+    },
+    "et": {
+     "n": 3
+    },
+    "fr": {
+     "n": 1
+    },
+    "ha": {
+     "n": 2
+    },
+    "hi": {
+     "n": 2
+    },
+    "it": {
+     "n": 2,
+     "ending": 1,
+     "per_rise": 1,
+     "duration": 1,
+     "any": 1
+    },
+    "kab": {
+     "n": 72,
+     "ending": 9,
+     "any": 9
+    },
+    "ko": {
+     "n": 2
+    },
+    "lg": {
+     "n": 2,
+     "ending": 2,
+     "any": 2,
+     "per_rise": 1
+    },
+    "nl": {
+     "n": 2
+    },
+    "pt": {
+     "n": 2
+    },
+    "ru": {
+     "n": 2,
+     "ending": 1,
+     "any": 1
+    },
+    "rw": {
+     "n": 2
+    },
+    "sn": {
+     "n": 2
+    },
+    "sw": {
+     "n": 1
+    },
+    "ta": {
+     "n": 48
+    },
+    "tr": {
+     "n": 2,
+     "duration": 2,
+     "any": 2
+    },
+    "xh": {
+     "n": 2,
+     "ending": 1,
+     "any": 1
+    },
+    "yo": {
+     "n": 2
+    },
+    "zu": {
+     "n": 2
+    }
+   },
+   "uncalibrated_cues_candidate_only": {
+    "stationary": 1
+   },
+   "uncalibrated_note": "repetition_check candidate cues: UNCALIBRATED triage signals, never a verdict",
+   "net_harm": {
+    "all": {
+     "n": 168,
+     "units": 168,
+     "net_harm": -0.0179,
+     "ci95": [
+      -0.0833,
+      0.0476
+     ],
+     "cand_only": 20,
+     "ref_only": 23
+    },
+    "kab": {
+     "n": 72,
+     "units": 72,
+     "net_harm": 0.0139,
+     "ci95": [
+      -0.0972,
+      0.125
+     ],
+     "cand_only": 9,
+     "ref_only": 8
+    },
+    "replay": {
+     "n": 48,
+     "units": 48,
+     "net_harm": -0.0833,
+     "ci95": [
+      -0.2292,
+      0.0625
+     ],
+     "cand_only": 11,
+     "ref_only": 15
+    },
+    "ta": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "cand_only": 0,
+     "ref_only": 0
+    }
+   },
+   "harm_rule": "supported endpoint: upper 95 of net harm <= +.05"
+  },
+  "conflict": {
+   "n_pairs": 168,
+   "n_calibrated": 31,
+   "candidate_only": {
+    "ending": 23,
+    "any": 26,
+    "per_rise": 2,
+    "duration": 3
+   },
+   "candidate_only_calibrated": {
+    "any": 9,
+    "ending": 8,
+    "per_rise": 2,
+    "duration": 1
+   },
+   "rate_any": 0.1548,
+   "worst": [
+    {
+     "arm": "conflict",
+     "role": "eval_replay",
+     "filename": "pt__10250_6390_000006",
+     "seed": 11,
+     "language": "pt",
+     "flags": [
+      "ending",
+      "per_rise"
+     ],
+     "per": 0.4691358024691358,
+     "per_ref": 0.18518518518518517,
+     "dur": 7.28,
+     "dur_ref": 7.6,
+     "act_ratio": 0.9,
+     "extra_repeats": 1,
+     "file": "wav/conflict__host__kab__eval_replay__pt__10250_6390_000006__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__pt__10250_6390_000006__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "conflict",
+     "role": "eval_replay",
+     "filename": "lg__common_voice_lg_25421937",
+     "seed": 11,
+     "language": "lg",
+     "flags": [
+      "ending",
+      "per_rise"
+     ],
+     "per": 0.48484848484848486,
+     "per_ref": 0.21212121212121213,
+     "dur": 2.64,
+     "dur_ref": 3.44,
+     "act_ratio": 0.917,
+     "extra_repeats": -1,
+     "file": "wav/conflict__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "conflict",
+     "role": "eval_twin",
+     "filename": "common_voice_kab_17789692",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.76,
+     "per_ref": 0.52,
+     "dur": 2.8,
+     "dur_ref": 2.4,
+     "act_ratio": 1.085,
+     "extra_repeats": 1,
+     "file": "wav/conflict__host__kab__eval_twin__common_voice_kab_17789692__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_17789692__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "conflict",
+     "role": "eval_replay",
+     "filename": "xh__17187310523024845453",
+     "seed": 11,
+     "language": "xh",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.3617021276595745,
+     "per_ref": 0.23404255319148937,
+     "dur": 4.16,
+     "dur_ref": 4.88,
+     "act_ratio": 1.046,
+     "extra_repeats": -1,
+     "file": "wav/conflict__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "conflict",
+     "role": "eval_replay",
+     "filename": "en__15028487129475985282",
+     "seed": 11,
+     "language": "en",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.18333333333333332,
+     "per_ref": 0.06666666666666667,
+     "dur": 4.32,
+     "dur_ref": 4.32,
+     "act_ratio": 1.011,
+     "extra_repeats": 0,
+     "file": "wav/conflict__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "conflict",
+     "role": "eval_novel_word",
+     "filename": "common_voice_kab_18753994",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.7222222222222222,
+     "per_ref": 0.6111111111111112,
+     "dur": 1.52,
+     "dur_ref": 1.52,
+     "act_ratio": 0.956,
+     "extra_repeats": 0,
+     "file": "wav/conflict__host__kab__eval_novel_word__common_voice_kab_18753994__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_18753994__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "conflict",
+     "role": "eval_novel_word",
+     "filename": "common_voice_kab_31975404",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.7272727272727273,
+     "per_ref": 0.6363636363636364,
+     "dur": 1.2,
+     "dur_ref": 1.12,
+     "act_ratio": 1.023,
+     "extra_repeats": 0,
+     "file": "wav/conflict__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+     "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+     "ref": "kab_orig",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "conflict",
+     "role": "eval_replay",
+     "filename": "xh__7555813308169067964",
+     "seed": 11,
+     "language": "xh",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.2647058823529412,
+     "per_ref": 0.17647058823529413,
+     "dur": 3.36,
+     "dur_ref": 4.16,
+     "act_ratio": 0.784,
+     "extra_repeats": 0,
+     "file": "wav/conflict__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "conflict",
+     "role": "eval_replay",
+     "filename": "it__10446_10415_000657",
+     "seed": 11,
+     "language": "it",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.22950819672131148,
+     "per_ref": 0.14754098360655737,
+     "dur": 4.48,
+     "dur_ref": 4.32,
+     "act_ratio": 1.077,
+     "extra_repeats": 0,
+     "file": "wav/conflict__host__kab__eval_replay__it__10446_10415_000657__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__it__10446_10415_000657__s11.wav",
+     "ref": "base",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "conflict",
+     "role": "eval_replay",
+     "filename": "tr__18007905939256683678",
+     "seed": 11,
+     "language": "tr",
+     "flags": [
+      "duration"
+     ],
+     "per": 0.5967741935483871,
+     "per_ref": 0.532258064516129,
+     "dur": 3.6,
+     "dur_ref": 7.52,
+     "act_ratio": 0.468,
+     "extra_repeats": 2,
+     "file": "wav/conflict__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+     "file_ref": "wav/base__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+     "ref": "base",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    }
+   ],
+   "per_language": {
+    "am": {
+     "n": 3
+    },
+    "cs": {
+     "n": 3,
+     "ending": 1,
+     "any": 1
+    },
+    "de": {
+     "n": 3
+    },
+    "en": {
+     "n": 3,
+     "ending": 1,
+     "any": 2,
+     "duration": 1
+    },
+    "es": {
+     "n": 3
+    },
+    "et": {
+     "n": 3
+    },
+    "fr": {
+     "n": 1
+    },
+    "ha": {
+     "n": 2
+    },
+    "hi": {
+     "n": 2
+    },
+    "it": {
+     "n": 2,
+     "ending": 1,
+     "any": 1
+    },
+    "kab": {
+     "n": 72,
+     "ending": 11,
+     "any": 11
+    },
+    "ko": {
+     "n": 2
+    },
+    "lg": {
+     "n": 2,
+     "ending": 2,
+     "any": 2,
+     "per_rise": 1
+    },
+    "nl": {
+     "n": 2
+    },
+    "pt": {
+     "n": 2,
+     "ending": 1,
+     "per_rise": 1,
+     "any": 1
+    },
+    "ru": {
+     "n": 2,
+     "ending": 1,
+     "any": 1
+    },
+    "rw": {
+     "n": 2
+    },
+    "sn": {
+     "n": 2
+    },
+    "sw": {
+     "n": 1
+    },
+    "ta": {
+     "n": 48,
+     "ending": 3,
+     "any": 3
+    },
+    "tr": {
+     "n": 2,
+     "duration": 2,
+     "any": 2
+    },
+    "xh": {
+     "n": 2,
+     "ending": 2,
+     "any": 2
+    },
+    "yo": {
+     "n": 2
+    },
+    "zu": {
+     "n": 2
+    }
+   },
+   "uncalibrated_cues_candidate_only": {
+    "loop": 1,
+    "stationary": 1
+   },
+   "uncalibrated_note": "repetition_check candidate cues: UNCALIBRATED triage signals, never a verdict",
+   "net_harm": {
+    "all": {
+     "n": 168,
+     "units": 168,
+     "net_harm": 0.0298,
+     "ci95": [
+      -0.0357,
+      0.1012
+     ],
+     "cand_only": 26,
+     "ref_only": 21
+    },
+    "kab": {
+     "n": 72,
+     "units": 72,
+     "net_harm": 0.0833,
+     "ci95": [
+      -0.0278,
+      0.1944
+     ],
+     "cand_only": 11,
+     "ref_only": 5
+    },
+    "replay": {
+     "n": 48,
+     "units": 48,
+     "net_harm": -0.0417,
+     "ci95": [
+      -0.2083,
+      0.1042
+     ],
+     "cand_only": 12,
+     "ref_only": 14
+    },
+    "ta": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0208,
+     "ci95": [
+      -0.0625,
+      0.1042
+     ],
+     "cand_only": 3,
+     "ref_only": 2
+    }
+   },
+   "harm_rule": "supported endpoint: upper 95 of net harm <= +.05"
+  }
+ },
+ "listen": [
+  {
+   "arm": "sum11",
+   "role": "eval_novel_word",
+   "filename": "tag_08288_00044426650",
+   "seed": 11,
+   "language": "ta",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.48148148148148145,
+   "per_ref": 0.48148148148148145,
+   "dur": 3.36,
+   "dur_ref": 3.36,
+   "act_ratio": 1.007,
+   "extra_repeats": -4,
+   "file": "wav/sum11__host__ta__eval_novel_word__tag_08288_00044426650__s11.wav",
+   "file_ref": "wav/ta_orig__host__ta__eval_novel_word__tag_08288_00044426650__s11.wav",
+   "ref": "ta_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_seen_word",
+   "filename": "tag_08288_00113055267",
+   "seed": 11,
+   "language": "ta",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3888888888888889,
+   "per_ref": 0.3333333333333333,
+   "dur": 1.2,
+   "dur_ref": 1.36,
+   "act_ratio": 0.891,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__ta__eval_seen_word__tag_08288_00113055267__s11.wav",
+   "file_ref": "wav/ta_orig__host__ta__eval_seen_word__tag_08288_00113055267__s11.wav",
+   "ref": "ta_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_31975404",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.7272727272727273,
+   "per_ref": 0.6363636363636364,
+   "dur": 1.12,
+   "dur_ref": 1.12,
+   "act_ratio": 1.0,
+   "extra_repeats": 1,
+   "file": "wav/sum11__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_18759768",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.44,
+   "per_ref": 0.56,
+   "dur": 1.92,
+   "dur_ref": 1.92,
+   "act_ratio": 0.988,
+   "extra_repeats": -1,
+   "file": "wav/sum11__host__kab__eval_twin__common_voice_kab_18759768__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_18759768__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_18315667",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.7083333333333334,
+   "per_ref": 0.75,
+   "dur": 2.0,
+   "dur_ref": 2.08,
+   "act_ratio": 1.0,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_seen_word__common_voice_kab_18315667__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_18315667__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_20494123",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.7083333333333334,
+   "per_ref": 0.5833333333333334,
+   "dur": 2.24,
+   "dur_ref": 2.16,
+   "act_ratio": 0.947,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_twin__common_voice_kab_20494123__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_20494123__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_18753994",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6111111111111112,
+   "per_ref": 0.6111111111111112,
+   "dur": 1.52,
+   "dur_ref": 1.52,
+   "act_ratio": 0.971,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_novel_word__common_voice_kab_18753994__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_18753994__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_17896677",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6818181818181818,
+   "per_ref": 0.5909090909090909,
+   "dur": 2.0,
+   "dur_ref": 2.08,
+   "act_ratio": 0.931,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_twin__common_voice_kab_17896677__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_17896677__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_22338519",
+   "seed": 11,
+   "language": "kab",
+   "flags": [],
+   "uncalibrated_cues": [
+    "stationary"
+   ],
+   "file": "wav/sum11__host__kab__eval_seen_word__common_voice_kab_22338519__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_22338519__s11.wav",
+   "ref": "kab_orig"
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_17676144",
+   "seed": 11,
+   "language": "kab",
+   "flags": [],
+   "uncalibrated_cues": [
+    "loop",
+    "stationary"
+   ],
+   "file": "wav/sum11__host__kab__eval_novel_word__common_voice_kab_17676144__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_17676144__s11.wav",
+   "ref": "kab_orig"
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_22343282",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6363636363636364,
+   "per_ref": 0.6363636363636364,
+   "dur": 1.12,
+   "dur_ref": 1.12,
+   "act_ratio": 0.956,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_novel_word__common_voice_kab_22343282__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_22343282__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_21430435",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.4444444444444444,
+   "per_ref": 0.6666666666666666,
+   "dur": 1.52,
+   "dur_ref": 2.8,
+   "act_ratio": 0.887,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_novel_word__common_voice_kab_21430435__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_21430435__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17614533",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5675675675675675,
+   "per_ref": 0.5135135135135135,
+   "dur": 2.88,
+   "dur_ref": 3.52,
+   "act_ratio": 1.08,
+   "extra_repeats": -1,
+   "file": "wav/sum11__host__kab__eval_seen_word__common_voice_kab_17614533__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_17614533__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_33383856",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.7,
+   "per_ref": 0.6333333333333333,
+   "dur": 2.16,
+   "dur_ref": 2.32,
+   "act_ratio": 0.92,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_novel_word__common_voice_kab_33383856__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_33383856__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17371293",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.41509433962264153,
+   "per_ref": 0.4339622641509434,
+   "dur": 4.56,
+   "dur_ref": 10.64,
+   "act_ratio": 0.882,
+   "extra_repeats": -2,
+   "file": "wav/sum11__host__kab__eval_seen_word__common_voice_kab_17371293__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_17371293__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17944752",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6666666666666666,
+   "per_ref": 0.5555555555555556,
+   "dur": 1.36,
+   "dur_ref": 1.36,
+   "act_ratio": 1.0,
+   "extra_repeats": -1,
+   "file": "wav/sum11__host__kab__eval_seen_word__common_voice_kab_17944752__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_17944752__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "cs__common_voice_cs_36660689",
+   "seed": 11,
+   "language": "cs",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3333333333333333,
+   "per_ref": 0.25,
+   "dur": 1.44,
+   "dur_ref": 2.08,
+   "act_ratio": 1.0,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "it__10446_10415_000657",
+   "seed": 11,
+   "language": "it",
+   "flags": [
+    "per_rise"
+   ],
+   "per": 0.36065573770491804,
+   "per_ref": 0.14754098360655737,
+   "dur": 3.36,
+   "dur_ref": 4.32,
+   "act_ratio": 0.824,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_replay__it__10446_10415_000657__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__it__10446_10415_000657__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "lg__common_voice_lg_28090401",
+   "seed": 11,
+   "language": "lg",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.4583333333333333,
+   "per_ref": 0.375,
+   "dur": 2.08,
+   "dur_ref": 30.0,
+   "act_ratio": 0.935,
+   "extra_repeats": -1,
+   "file": "wav/sum11__host__kab__eval_replay__lg__common_voice_lg_28090401__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_28090401__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "sn__11606447534536020645",
+   "seed": 11,
+   "language": "sn",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.2537313432835821,
+   "per_ref": 0.26865671641791045,
+   "dur": 4.96,
+   "dur_ref": 4.96,
+   "act_ratio": 1.009,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_replay__sn__11606447534536020645__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__sn__11606447534536020645__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "tr__18007905939256683678",
+   "seed": 11,
+   "language": "tr",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.6774193548387096,
+   "per_ref": 0.532258064516129,
+   "dur": 4.72,
+   "dur_ref": 7.52,
+   "act_ratio": 0.617,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "xh__17187310523024845453",
+   "seed": 11,
+   "language": "xh",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3191489361702128,
+   "per_ref": 0.23404255319148937,
+   "dur": 3.84,
+   "dur_ref": 4.88,
+   "act_ratio": 0.964,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "lg__common_voice_lg_25421937",
+   "seed": 11,
+   "language": "lg",
+   "flags": [
+    "ending",
+    "per_rise"
+   ],
+   "per": 0.42424242424242425,
+   "per_ref": 0.21212121212121213,
+   "dur": 2.64,
+   "dur_ref": 3.44,
+   "act_ratio": 0.927,
+   "extra_repeats": -1,
+   "file": "wav/sum11__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "pt__10250_6390_000013",
+   "seed": 11,
+   "language": "pt",
+   "flags": [
+    "per_rise"
+   ],
+   "per": 0.5254237288135594,
+   "per_ref": 0.2711864406779661,
+   "dur": 5.76,
+   "dur_ref": 5.04,
+   "act_ratio": 1.177,
+   "extra_repeats": -2,
+   "file": "wav/sum11__host__kab__eval_replay__pt__10250_6390_000013__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__pt__10250_6390_000013__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "ru__common_voice_ru_20548777",
+   "seed": 11,
+   "language": "ru",
+   "flags": [
+    "duration",
+    "ending"
+   ],
+   "per": 0.48484848484848486,
+   "per_ref": 0.5151515151515151,
+   "dur": 1.84,
+   "dur_ref": 2.72,
+   "act_ratio": 0.647,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "rw__common_voice_rw_26273352",
+   "seed": 11,
+   "language": "rw",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.3125,
+   "per_ref": 0.5,
+   "dur": 2.24,
+   "dur_ref": 3.68,
+   "act_ratio": 0.697,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_replay__rw__common_voice_rw_26273352__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__rw__common_voice_rw_26273352__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "tr__18438539782019733742",
+   "seed": 11,
+   "language": "tr",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.5230769230769231,
+   "per_ref": 0.6615384615384615,
+   "dur": 3.76,
+   "dur_ref": 6.88,
+   "act_ratio": 0.547,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "de__10191_8674_000003",
+   "seed": 11,
+   "language": "de",
+   "flags": [
+    "per_rise"
+   ],
+   "per": 0.2727272727272727,
+   "per_ref": 0.06060606060606061,
+   "dur": 8.24,
+   "dur_ref": 6.48,
+   "act_ratio": 1.155,
+   "extra_repeats": -1,
+   "file": "wav/sum11__host__kab__eval_replay__de__10191_8674_000003__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__de__10191_8674_000003__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "en__5195154847000689073",
+   "seed": 11,
+   "language": "en",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.14285714285714285,
+   "per_ref": 0.34285714285714286,
+   "dur": 2.96,
+   "dur_ref": 2.24,
+   "act_ratio": 1.321,
+   "extra_repeats": 0,
+   "file": "wav/sum11__host__kab__eval_replay__en__5195154847000689073__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__en__5195154847000689073__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "sum11",
+   "role": "eval_replay",
+   "filename": "es__13697_11991_000110",
+   "seed": 11,
+   "language": "es",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.375,
+   "per_ref": 0.2,
+   "dur": 5.84,
+   "dur_ref": 5.04,
+   "act_ratio": 1.053,
+   "extra_repeats": -2,
+   "file": "wav/sum11__host__kab__eval_replay__es__13697_11991_000110__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__es__13697_11991_000110__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_novel_word",
+   "filename": "taf_06958_00315990181",
+   "seed": 11,
+   "language": "ta",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5084745762711864,
+   "per_ref": 0.5084745762711864,
+   "dur": 4.0,
+   "dur_ref": 3.92,
+   "act_ratio": 0.994,
+   "extra_repeats": -2,
+   "file": "wav/c75_75__host__ta__eval_novel_word__taf_06958_00315990181__s11.wav",
+   "file_ref": "wav/ta_orig__host__ta__eval_novel_word__taf_06958_00315990181__s11.wav",
+   "ref": "ta_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_seen_word",
+   "filename": "tag_08288_00113055267",
+   "seed": 11,
+   "language": "ta",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3888888888888889,
+   "per_ref": 0.3333333333333333,
+   "dur": 1.36,
+   "dur_ref": 1.36,
+   "act_ratio": 1.055,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__ta__eval_seen_word__tag_08288_00113055267__s11.wav",
+   "file_ref": "wav/ta_orig__host__ta__eval_seen_word__tag_08288_00113055267__s11.wav",
+   "ref": "ta_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_twin",
+   "filename": "taf_07910_00091448527",
+   "seed": 11,
+   "language": "ta",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.54,
+   "per_ref": 0.48,
+   "dur": 3.04,
+   "dur_ref": 2.96,
+   "act_ratio": 1.009,
+   "extra_repeats": -5,
+   "file": "wav/c75_75__host__ta__eval_twin__taf_07910_00091448527__s11.wav",
+   "file_ref": "wav/ta_orig__host__ta__eval_twin__taf_07910_00091448527__s11.wav",
+   "ref": "ta_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_22340978",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.35294117647058826,
+   "per_ref": 0.17647058823529413,
+   "dur": 1.44,
+   "dur_ref": 1.52,
+   "act_ratio": 0.983,
+   "extra_repeats": -1,
+   "file": "wav/c75_75__host__kab__eval_novel_word__common_voice_kab_22340978__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_22340978__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_31975404",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.8181818181818182,
+   "per_ref": 0.6363636363636364,
+   "dur": 1.2,
+   "dur_ref": 1.12,
+   "act_ratio": 1.0,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_18759768",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.56,
+   "per_ref": 0.56,
+   "dur": 2.0,
+   "dur_ref": 1.92,
+   "act_ratio": 1.024,
+   "extra_repeats": -1,
+   "file": "wav/c75_75__host__kab__eval_twin__common_voice_kab_18759768__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_18759768__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_24620759",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6,
+   "per_ref": 0.52,
+   "dur": 2.56,
+   "dur_ref": 2.08,
+   "act_ratio": 1.157,
+   "extra_repeats": 1,
+   "file": "wav/c75_75__host__kab__eval_seen_word__common_voice_kab_24620759__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_24620759__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_18999219",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6,
+   "per_ref": 0.6285714285714286,
+   "dur": 3.76,
+   "dur_ref": 3.2,
+   "act_ratio": 1.0,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__kab__eval_novel_word__common_voice_kab_18999219__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_18999219__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17649642",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.75,
+   "per_ref": 0.5625,
+   "dur": 1.52,
+   "dur_ref": 1.52,
+   "act_ratio": 1.0,
+   "extra_repeats": -1,
+   "file": "wav/c75_75__host__kab__eval_seen_word__common_voice_kab_17649642__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_17649642__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_33394359",
+   "seed": 11,
+   "language": "kab",
+   "flags": [],
+   "uncalibrated_cues": [
+    "stationary"
+   ],
+   "file": "wav/c75_75__host__kab__eval_twin__common_voice_kab_33394359__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_33394359__s11.wav",
+   "ref": "kab_orig"
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_20494123",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5416666666666666,
+   "per_ref": 0.5833333333333334,
+   "dur": 1.84,
+   "dur_ref": 2.16,
+   "act_ratio": 0.766,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__kab__eval_twin__common_voice_kab_20494123__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_20494123__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_17676144",
+   "seed": 11,
+   "language": "kab",
+   "flags": [],
+   "uncalibrated_cues": [
+    "loop"
+   ],
+   "file": "wav/c75_75__host__kab__eval_novel_word__common_voice_kab_17676144__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_17676144__s11.wav",
+   "ref": "kab_orig"
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_22343282",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.45454545454545453,
+   "per_ref": 0.6363636363636364,
+   "dur": 1.12,
+   "dur_ref": 1.12,
+   "act_ratio": 0.956,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__kab__eval_novel_word__common_voice_kab_22343282__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_22343282__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17614533",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5135135135135135,
+   "per_ref": 0.5135135135135135,
+   "dur": 2.88,
+   "dur_ref": 3.52,
+   "act_ratio": 1.08,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__kab__eval_seen_word__common_voice_kab_17614533__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_17614533__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_33383856",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.7,
+   "per_ref": 0.6333333333333333,
+   "dur": 2.88,
+   "dur_ref": 2.32,
+   "act_ratio": 1.14,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__kab__eval_novel_word__common_voice_kab_33383856__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_33383856__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17371293",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.4528301886792453,
+   "per_ref": 0.4339622641509434,
+   "dur": 4.48,
+   "dur_ref": 10.64,
+   "act_ratio": 0.912,
+   "extra_repeats": -1,
+   "file": "wav/c75_75__host__kab__eval_seen_word__common_voice_kab_17371293__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_17371293__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "cs__common_voice_cs_36660689",
+   "seed": 11,
+   "language": "cs",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3333333333333333,
+   "per_ref": 0.25,
+   "dur": 1.52,
+   "dur_ref": 2.08,
+   "act_ratio": 1.048,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "lg__common_voice_lg_28090401",
+   "seed": 11,
+   "language": "lg",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.375,
+   "per_ref": 0.375,
+   "dur": 2.08,
+   "dur_ref": 30.0,
+   "act_ratio": 0.925,
+   "extra_repeats": -2,
+   "file": "wav/c75_75__host__kab__eval_replay__lg__common_voice_lg_28090401__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_28090401__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "sw__common_voice_sw_36253954",
+   "seed": 11,
+   "language": "sw",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.23684210526315788,
+   "per_ref": 0.2894736842105263,
+   "dur": 2.8,
+   "dur_ref": 2.88,
+   "act_ratio": 1.018,
+   "extra_repeats": -3,
+   "file": "wav/c75_75__host__kab__eval_replay__sw__common_voice_sw_36253954__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__sw__common_voice_sw_36253954__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "tr__18007905939256683678",
+   "seed": 11,
+   "language": "tr",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.6129032258064516,
+   "per_ref": 0.532258064516129,
+   "dur": 3.44,
+   "dur_ref": 7.52,
+   "act_ratio": 0.444,
+   "extra_repeats": 1,
+   "file": "wav/c75_75__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "xh__17187310523024845453",
+   "seed": 11,
+   "language": "xh",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3829787234042553,
+   "per_ref": 0.23404255319148937,
+   "dur": 4.64,
+   "dur_ref": 4.88,
+   "act_ratio": 1.133,
+   "extra_repeats": -1,
+   "file": "wav/c75_75__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "en__15028487129475985282",
+   "seed": 11,
+   "language": "en",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.16666666666666666,
+   "per_ref": 0.06666666666666667,
+   "dur": 4.4,
+   "dur_ref": 4.32,
+   "act_ratio": 1.034,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "lg__common_voice_lg_25421937",
+   "seed": 11,
+   "language": "lg",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.36363636363636365,
+   "per_ref": 0.21212121212121213,
+   "dur": 2.8,
+   "dur_ref": 3.44,
+   "act_ratio": 1.0,
+   "extra_repeats": -1,
+   "file": "wav/c75_75__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "ru__common_voice_ru_20548777",
+   "seed": 11,
+   "language": "ru",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5757575757575758,
+   "per_ref": 0.5151515151515151,
+   "dur": 2.0,
+   "dur_ref": 2.72,
+   "act_ratio": 0.691,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "tr__18438539782019733742",
+   "seed": 11,
+   "language": "tr",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.5384615384615384,
+   "per_ref": 0.6615384615384615,
+   "dur": 3.68,
+   "dur_ref": 6.88,
+   "act_ratio": 0.535,
+   "extra_repeats": -1,
+   "file": "wav/c75_75__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "xh__7555813308169067964",
+   "seed": 11,
+   "language": "xh",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.2647058823529412,
+   "per_ref": 0.17647058823529413,
+   "dur": 3.36,
+   "dur_ref": 4.16,
+   "act_ratio": 0.793,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "am__3164702392060659431",
+   "seed": 11,
+   "language": "am",
+   "flags": [
+    "repeat"
+   ],
+   "per": 0.7407407407407407,
+   "per_ref": 0.6666666666666666,
+   "dur": 3.76,
+   "dur_ref": 4.32,
+   "act_ratio": 0.87,
+   "extra_repeats": 3,
+   "file": "wav/c75_75__host__kab__eval_replay__am__3164702392060659431__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__am__3164702392060659431__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "en__5195154847000689073",
+   "seed": 11,
+   "language": "en",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.14285714285714285,
+   "per_ref": 0.34285714285714286,
+   "dur": 2.96,
+   "dur_ref": 2.24,
+   "act_ratio": 1.321,
+   "extra_repeats": 0,
+   "file": "wav/c75_75__host__kab__eval_replay__en__5195154847000689073__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__en__5195154847000689073__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c75_75",
+   "role": "eval_replay",
+   "filename": "es__13697_11991_000110",
+   "seed": 11,
+   "language": "es",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.1875,
+   "per_ref": 0.2,
+   "dur": 5.04,
+   "dur_ref": 5.04,
+   "act_ratio": 0.974,
+   "extra_repeats": -1,
+   "file": "wav/c75_75__host__kab__eval_replay__es__13697_11991_000110__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__es__13697_11991_000110__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_31975404",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.8181818181818182,
+   "per_ref": 0.6363636363636364,
+   "dur": 1.2,
+   "dur_ref": 1.12,
+   "act_ratio": 1.023,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_18759768",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.52,
+   "per_ref": 0.56,
+   "dur": 1.92,
+   "dur_ref": 1.92,
+   "act_ratio": 0.976,
+   "extra_repeats": -1,
+   "file": "wav/c1_75__host__kab__eval_twin__common_voice_kab_18759768__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_18759768__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_24620759",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.64,
+   "per_ref": 0.52,
+   "dur": 2.32,
+   "dur_ref": 2.08,
+   "act_ratio": 1.034,
+   "extra_repeats": 1,
+   "file": "wav/c1_75__host__kab__eval_seen_word__common_voice_kab_24620759__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_24620759__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_18999219",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5714285714285714,
+   "per_ref": 0.6285714285714286,
+   "dur": 3.68,
+   "dur_ref": 3.2,
+   "act_ratio": 1.058,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_novel_word__common_voice_kab_18999219__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_18999219__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_18315667",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.7083333333333334,
+   "per_ref": 0.75,
+   "dur": 1.92,
+   "dur_ref": 2.08,
+   "act_ratio": 0.936,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_seen_word__common_voice_kab_18315667__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_18315667__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_33394359",
+   "seed": 11,
+   "language": "kab",
+   "flags": [],
+   "uncalibrated_cues": [
+    "stationary"
+   ],
+   "file": "wav/c1_75__host__kab__eval_twin__common_voice_kab_33394359__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_33394359__s11.wav",
+   "ref": "kab_orig"
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_18648761",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.4375,
+   "per_ref": 0.46875,
+   "dur": 2.88,
+   "dur_ref": 2.64,
+   "act_ratio": 1.099,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_seen_word__common_voice_kab_18648761__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_18648761__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_20494123",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5833333333333334,
+   "per_ref": 0.5833333333333334,
+   "dur": 1.76,
+   "dur_ref": 2.16,
+   "act_ratio": 0.787,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_twin__common_voice_kab_20494123__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_20494123__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_17896677",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6363636363636364,
+   "per_ref": 0.5909090909090909,
+   "dur": 2.0,
+   "dur_ref": 2.08,
+   "act_ratio": 0.931,
+   "extra_repeats": -1,
+   "file": "wav/c1_75__host__kab__eval_twin__common_voice_kab_17896677__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_17896677__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_22343282",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.45454545454545453,
+   "per_ref": 0.6363636363636364,
+   "dur": 1.12,
+   "dur_ref": 1.12,
+   "act_ratio": 0.956,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_novel_word__common_voice_kab_22343282__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_22343282__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_replay",
+   "filename": "cs__common_voice_cs_36660689",
+   "seed": 11,
+   "language": "cs",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3333333333333333,
+   "per_ref": 0.25,
+   "dur": 1.44,
+   "dur_ref": 2.08,
+   "act_ratio": 0.984,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_replay",
+   "filename": "lg__common_voice_lg_28090401",
+   "seed": 11,
+   "language": "lg",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3333333333333333,
+   "per_ref": 0.375,
+   "dur": 2.08,
+   "dur_ref": 30.0,
+   "act_ratio": 0.935,
+   "extra_repeats": -1,
+   "file": "wav/c1_75__host__kab__eval_replay__lg__common_voice_lg_28090401__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_28090401__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_replay",
+   "filename": "tr__18007905939256683678",
+   "seed": 11,
+   "language": "tr",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.6612903225806451,
+   "per_ref": 0.532258064516129,
+   "dur": 4.72,
+   "dur_ref": 7.52,
+   "act_ratio": 0.617,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_replay",
+   "filename": "xh__17187310523024845453",
+   "seed": 11,
+   "language": "xh",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.2978723404255319,
+   "per_ref": 0.23404255319148937,
+   "dur": 4.64,
+   "dur_ref": 4.88,
+   "act_ratio": 1.077,
+   "extra_repeats": -1,
+   "file": "wav/c1_75__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_replay",
+   "filename": "en__15028487129475985282",
+   "seed": 11,
+   "language": "en",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.25,
+   "per_ref": 0.06666666666666667,
+   "dur": 4.56,
+   "dur_ref": 4.32,
+   "act_ratio": 1.051,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_replay",
+   "filename": "it__4261_2532_000014",
+   "seed": 11,
+   "language": "it",
+   "flags": [
+    "duration",
+    "ending",
+    "per_rise"
+   ],
+   "per": 0.5526315789473685,
+   "per_ref": 0.3026315789473684,
+   "dur": 3.04,
+   "dur_ref": 5.12,
+   "act_ratio": 0.496,
+   "extra_repeats": -1,
+   "file": "wav/c1_75__host__kab__eval_replay__it__4261_2532_000014__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__it__4261_2532_000014__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_replay",
+   "filename": "lg__common_voice_lg_25421937",
+   "seed": 11,
+   "language": "lg",
+   "flags": [
+    "ending",
+    "per_rise"
+   ],
+   "per": 0.42424242424242425,
+   "per_ref": 0.21212121212121213,
+   "dur": 2.72,
+   "dur_ref": 3.44,
+   "act_ratio": 0.963,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_replay",
+   "filename": "ru__common_voice_ru_20548777",
+   "seed": 11,
+   "language": "ru",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5757575757575758,
+   "per_ref": 0.5151515151515151,
+   "dur": 1.92,
+   "dur_ref": 2.72,
+   "act_ratio": 0.669,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_replay",
+   "filename": "tr__18438539782019733742",
+   "seed": 11,
+   "language": "tr",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.5384615384615384,
+   "per_ref": 0.6615384615384615,
+   "dur": 3.68,
+   "dur_ref": 6.88,
+   "act_ratio": 0.535,
+   "extra_repeats": -1,
+   "file": "wav/c1_75__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_replay",
+   "filename": "en__5195154847000689073",
+   "seed": 11,
+   "language": "en",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.22857142857142856,
+   "per_ref": 0.34285714285714286,
+   "dur": 2.96,
+   "dur_ref": 2.24,
+   "act_ratio": 1.321,
+   "extra_repeats": 0,
+   "file": "wav/c1_75__host__kab__eval_replay__en__5195154847000689073__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__en__5195154847000689073__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "c1_75",
+   "role": "eval_replay",
+   "filename": "es__13697_11991_000110",
+   "seed": 11,
+   "language": "es",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3125,
+   "per_ref": 0.2,
+   "dur": 6.16,
+   "dur_ref": 5.04,
+   "act_ratio": 1.11,
+   "extra_repeats": -1,
+   "file": "wav/c1_75__host__kab__eval_replay__es__13697_11991_000110__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__es__13697_11991_000110__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_twin",
+   "filename": "taf_07910_00368535148",
+   "seed": 11,
+   "language": "ta",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3188405797101449,
+   "per_ref": 0.30434782608695654,
+   "dur": 4.64,
+   "dur_ref": 4.48,
+   "act_ratio": 1.035,
+   "extra_repeats": -1,
+   "file": "wav/conflict__host__ta__eval_twin__taf_07910_00368535148__s11.wav",
+   "file_ref": "wav/ta_orig__host__ta__eval_twin__taf_07910_00368535148__s11.wav",
+   "ref": "ta_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_novel_word",
+   "filename": "taf_07910_00028259894",
+   "seed": 11,
+   "language": "ta",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5555555555555556,
+   "per_ref": 0.5925925925925926,
+   "dur": 4.88,
+   "dur_ref": 4.96,
+   "act_ratio": 0.98,
+   "extra_repeats": -2,
+   "file": "wav/conflict__host__ta__eval_novel_word__taf_07910_00028259894__s11.wav",
+   "file_ref": "wav/ta_orig__host__ta__eval_novel_word__taf_07910_00028259894__s11.wav",
+   "ref": "ta_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_seen_word",
+   "filename": "tag_08288_00113055267",
+   "seed": 11,
+   "language": "ta",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3888888888888889,
+   "per_ref": 0.3333333333333333,
+   "dur": 1.2,
+   "dur_ref": 1.36,
+   "act_ratio": 0.891,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__ta__eval_seen_word__tag_08288_00113055267__s11.wav",
+   "file_ref": "wav/ta_orig__host__ta__eval_seen_word__tag_08288_00113055267__s11.wav",
+   "ref": "ta_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_22340978",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.23529411764705882,
+   "per_ref": 0.17647058823529413,
+   "dur": 1.44,
+   "dur_ref": 1.52,
+   "act_ratio": 1.017,
+   "extra_repeats": -1,
+   "file": "wav/conflict__host__kab__eval_novel_word__common_voice_kab_22340978__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_22340978__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_31975404",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.7272727272727273,
+   "per_ref": 0.6363636363636364,
+   "dur": 1.2,
+   "dur_ref": 1.12,
+   "act_ratio": 1.023,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_31975404__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_20494123",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5833333333333334,
+   "per_ref": 0.5833333333333334,
+   "dur": 1.76,
+   "dur_ref": 2.16,
+   "act_ratio": 0.777,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_twin__common_voice_kab_20494123__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_20494123__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_19019838",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5555555555555556,
+   "per_ref": 0.7037037037037037,
+   "dur": 2.56,
+   "dur_ref": 2.4,
+   "act_ratio": 1.085,
+   "extra_repeats": 1,
+   "file": "wav/conflict__host__kab__eval_seen_word__common_voice_kab_19019838__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_19019838__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_18753994",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.7222222222222222,
+   "per_ref": 0.6111111111111112,
+   "dur": 1.52,
+   "dur_ref": 1.52,
+   "act_ratio": 0.956,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_novel_word__common_voice_kab_18753994__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_18753994__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_17896677",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6363636363636364,
+   "per_ref": 0.5909090909090909,
+   "dur": 2.0,
+   "dur_ref": 2.08,
+   "act_ratio": 0.885,
+   "extra_repeats": -1,
+   "file": "wav/conflict__host__kab__eval_twin__common_voice_kab_17896677__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_17896677__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_17676144",
+   "seed": 11,
+   "language": "kab",
+   "flags": [],
+   "uncalibrated_cues": [
+    "loop",
+    "stationary"
+   ],
+   "file": "wav/conflict__host__kab__eval_novel_word__common_voice_kab_17676144__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_17676144__s11.wav",
+   "ref": "kab_orig"
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_22343282",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6363636363636364,
+   "per_ref": 0.6363636363636364,
+   "dur": 1.12,
+   "dur_ref": 1.12,
+   "act_ratio": 0.911,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_novel_word__common_voice_kab_22343282__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_22343282__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_21430435",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.4444444444444444,
+   "per_ref": 0.6666666666666666,
+   "dur": 1.52,
+   "dur_ref": 2.8,
+   "act_ratio": 0.887,
+   "extra_repeats": -1,
+   "file": "wav/conflict__host__kab__eval_novel_word__common_voice_kab_21430435__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_novel_word__common_voice_kab_21430435__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17614533",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.4864864864864865,
+   "per_ref": 0.5135135135135135,
+   "dur": 2.88,
+   "dur_ref": 3.52,
+   "act_ratio": 1.107,
+   "extra_repeats": -1,
+   "file": "wav/conflict__host__kab__eval_seen_word__common_voice_kab_17614533__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_17614533__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17371293",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.4716981132075472,
+   "per_ref": 0.4339622641509434,
+   "dur": 4.4,
+   "dur_ref": 10.64,
+   "act_ratio": 0.809,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_seen_word__common_voice_kab_17371293__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_seen_word__common_voice_kab_17371293__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_17789692",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.76,
+   "per_ref": 0.52,
+   "dur": 2.8,
+   "dur_ref": 2.4,
+   "act_ratio": 1.085,
+   "extra_repeats": 1,
+   "file": "wav/conflict__host__kab__eval_twin__common_voice_kab_17789692__s11.wav",
+   "file_ref": "wav/kab_orig__host__kab__eval_twin__common_voice_kab_17789692__s11.wav",
+   "ref": "kab_orig",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "cs__common_voice_cs_36660689",
+   "seed": 11,
+   "language": "cs",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.25,
+   "per_ref": 0.25,
+   "dur": 1.44,
+   "dur_ref": 2.08,
+   "act_ratio": 0.984,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__cs__common_voice_cs_36660689__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "it__10446_10415_000657",
+   "seed": 11,
+   "language": "it",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.22950819672131148,
+   "per_ref": 0.14754098360655737,
+   "dur": 4.48,
+   "dur_ref": 4.32,
+   "act_ratio": 1.077,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_replay__it__10446_10415_000657__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__it__10446_10415_000657__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "lg__common_voice_lg_28090401",
+   "seed": 11,
+   "language": "lg",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.375,
+   "per_ref": 0.375,
+   "dur": 2.08,
+   "dur_ref": 30.0,
+   "act_ratio": 0.925,
+   "extra_repeats": -2,
+   "file": "wav/conflict__host__kab__eval_replay__lg__common_voice_lg_28090401__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_28090401__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "pt__10250_6390_000006",
+   "seed": 11,
+   "language": "pt",
+   "flags": [
+    "ending",
+    "per_rise"
+   ],
+   "per": 0.4691358024691358,
+   "per_ref": 0.18518518518518517,
+   "dur": 7.28,
+   "dur_ref": 7.6,
+   "act_ratio": 0.9,
+   "extra_repeats": 1,
+   "file": "wav/conflict__host__kab__eval_replay__pt__10250_6390_000006__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__pt__10250_6390_000006__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "tr__18007905939256683678",
+   "seed": 11,
+   "language": "tr",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.5967741935483871,
+   "per_ref": 0.532258064516129,
+   "dur": 3.6,
+   "dur_ref": 7.52,
+   "act_ratio": 0.468,
+   "extra_repeats": 2,
+   "file": "wav/conflict__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__tr__18007905939256683678__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "xh__17187310523024845453",
+   "seed": 11,
+   "language": "xh",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.3617021276595745,
+   "per_ref": 0.23404255319148937,
+   "dur": 4.16,
+   "dur_ref": 4.88,
+   "act_ratio": 1.046,
+   "extra_repeats": -1,
+   "file": "wav/conflict__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__xh__17187310523024845453__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "en__15028487129475985282",
+   "seed": 11,
+   "language": "en",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.18333333333333332,
+   "per_ref": 0.06666666666666667,
+   "dur": 4.32,
+   "dur_ref": 4.32,
+   "act_ratio": 1.011,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__en__15028487129475985282__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "lg__common_voice_lg_25421937",
+   "seed": 11,
+   "language": "lg",
+   "flags": [
+    "ending",
+    "per_rise"
+   ],
+   "per": 0.48484848484848486,
+   "per_ref": 0.21212121212121213,
+   "dur": 2.64,
+   "dur_ref": 3.44,
+   "act_ratio": 0.917,
+   "extra_repeats": -1,
+   "file": "wav/conflict__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__lg__common_voice_lg_25421937__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "ru__common_voice_ru_20548777",
+   "seed": 11,
+   "language": "ru",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5454545454545454,
+   "per_ref": 0.5151515151515151,
+   "dur": 1.92,
+   "dur_ref": 2.72,
+   "act_ratio": 0.676,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "tr__18438539782019733742",
+   "seed": 11,
+   "language": "tr",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.5538461538461539,
+   "per_ref": 0.6615384615384615,
+   "dur": 3.68,
+   "dur_ref": 6.88,
+   "act_ratio": 0.535,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+   "ref": "base",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "xh__7555813308169067964",
+   "seed": 11,
+   "language": "xh",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.2647058823529412,
+   "per_ref": 0.17647058823529413,
+   "dur": 3.36,
+   "dur_ref": 4.16,
+   "act_ratio": 0.784,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "conflict",
+   "role": "eval_replay",
+   "filename": "en__5195154847000689073",
+   "seed": 11,
+   "language": "en",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.14285714285714285,
+   "per_ref": 0.34285714285714286,
+   "dur": 2.96,
+   "dur_ref": 2.24,
+   "act_ratio": 1.321,
+   "extra_repeats": 0,
+   "file": "wav/conflict__host__kab__eval_replay__en__5195154847000689073__s11.wav",
+   "file_ref": "wav/base__host__kab__eval_replay__en__5195154847000689073__s11.wav",
+   "ref": "base",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  }
+ ],
+ "stress": {}
+}

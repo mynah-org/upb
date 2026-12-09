@@ -1,0 +1,61 @@
+# C-MERGE readout (RESEARCH_ONLY_EOS_LIMITED; additive B11 lora4000 + KC t4000 deltas on Mixed23)
+generation parity (u7_gen vs PX wavs): PASS {'pairs': 24, 'identical': 24}
+ta|ɻ|r    FAIL         units 42 (marked 11 plain 38) USABLE
+   cmerge - ta_orig: d -0.176 [-0.397, 0.005]  fa +0.006 [-0.013, 0.029]   (cmerge hit 0.783 fa 0.018; ta_orig hit 0.952 fa 0.012)
+   all-item (missing = failure): d -0.111 [-0.351, 0.098]  fa +0.027 [-0.018, 0.08]
+   cmerge - base: d +0.716 [0.418, 0.996]
+ta|ɖ|d    PASS         units 46 (marked 38 plain 41) USABLE
+   cmerge - ta_orig: d -0.010 [-0.066, 0.047]  fa +0.009 [-0.01, 0.027]   (cmerge hit 0.965 fa 0.018; ta_orig hit 0.966 fa 0.009)
+   all-item (missing = failure): d -0.010 [-0.085, 0.073]  fa -0.004 [-0.038, 0.023]
+   cmerge - base: d +0.447 [0.345, 0.56]
+ta|ʈ|t    PASS         units 44 (marked 21 plain 38) USABLE
+   cmerge - ta_orig: d +0.066 [-0.01, 0.143]  fa -0.016 [-0.033, -0.004]   (cmerge hit 0.907 fa 0.004; ta_orig hit 0.857 fa 0.02)
+   all-item (missing = failure): d +0.047 [-0.076, 0.167]  fa -0.026 [-0.067, 0.009]
+   cmerge - base: d +0.365 [0.213, 0.504]
+ta|ɭ|l    FAIL         units 47 (marked 38 plain 38) USABLE
+   cmerge - ta_orig: d -0.051 [-0.174, 0.069]  fa +0.034 [-0.027, 0.102]   (cmerge hit 0.875 fa 0.161; ta_orig hit 0.891 fa 0.127)
+   all-item (missing = failure): d -0.088 [-0.227, 0.056]  fa +0.039 [-0.035, 0.116]
+   cmerge - base: d +0.229 [0.081, 0.369]
+kab|q|k   FAIL         units 25 (marked 18 plain 12) validated positions ['*', 'final', 'medial']
+   cmerge - kab_orig: d -0.166 [-0.344, -0.019]  fa +0.036 [0.0, 0.115]   (cmerge hit 0.63 fa 0.036; kab_orig hit 0.761 fa 0.0)
+   all-item (missing = failure): d -0.166 [-0.344, -0.019]  fa +0.036 [0.0, 0.115]
+   cmerge - base: d +0.506 [0.315, 0.754]
+kab|ħ|h   INCONCLUSIVE units 18 (marked 13 plain 8) validated positions ['*', 'medial']
+kab|zˤ|z  INCONCLUSIVE units 13 (marked 5 plain 9) validated positions ['*', 'initial', 'medial']
+kab|ðˤ|ð  FAIL         units 65 (marked 47 plain 39) validated positions ['final', 'medial']
+   cmerge - kab_orig: d -0.083 [-0.176, 0.016]  fa -0.039 [-0.128, 0.038]   (cmerge hit 0.858 fa 0.039; kab_orig hit 0.981 fa 0.078)
+   all-item (missing = failure): d -0.083 [-0.176, 0.016]  fa -0.039 [-0.128, 0.038]
+   cmerge - base: d +0.764 [0.651, 0.87]
+confusion (marked->marked / marked->plain / plain->marked / plain->plain):
+   ɻ|r|base             2    22     6   167
+   ɻ|r|ta_orig         20     1     2   168
+   ɻ|r|cmerge          18     5     3   163
+   ɖ|d|base            78    53    21   198
+   ɖ|d|ta_orig        112     4     2   216
+   ɖ|d|cmerge         110     4     4   217
+   ʈ|t|base            49    36    10   250
+   ʈ|t|ta_orig         66    11     5   244
+   ʈ|t|cmerge          68     7     1   251
+   ɭ|l|base            62    32    26   123
+   ɭ|l|ta_orig         82    10    19   131
+   ɭ|l|cmerge          77    11    24   125
+   q|k|base             9    45     3    25
+   q|k|kab_orig        37    17     0    28
+   q|k|cmerge          30    24     1    27
+   ħ|h|base            11    23     2    18
+   ħ|h|kab_orig        34     0     1    19
+   ħ|h|cmerge          34     0     2    18
+   zˤ|z|base            0    12     4    20
+   zˤ|z|kab_orig       12     0     0    24
+   zˤ|z|cmerge         11     1     0    24
+   ðˤ|ð|base           10    96     9   181
+   ðˤ|ð|kab_orig      104     2    12   178
+   ðˤ|ð|cmerge         91    15     7   183
+   ħ|χ|base            29     5    17     1
+   ħ|χ|kab_orig        33     1     2    16
+   ħ|χ|cmerge          31     3     5    13
+preservation gate (kab1c_x eval_replay, frozen rule; reported): None {}
+adapt_gate (information only, never a selector input): None
+STATUS NO_GO (NAIVE_ADDITION_PARTIAL): naive addition partial: some prior contrasts retained, others not (-.10 / +.10 bounds); fallback ladder (a)-(d) of PREREG_CMERGE.md applies (not queued automatically)
+limits: RESEARCH_ONLY_EOS_LIMITED lineage (stock EOS head, known early-stop / duration issues of both parents); probes validated on Tamil / Kabyle speech only; one merge rule (additive); no listening; never a CUM3 / production input
+CMERGE_READOUT_DONE

@@ -1,0 +1,10 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+models [('held', PosixPath('/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-train-held-20261204T234316Z/train/delta_001500.safetensors'), ('table', 'upb', 'fac', 'shuf')), ('ceil', PosixPath('/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-train-ceiling-20261204T235809Z/train/delta_001500.safetensors'), ('table', 'facc'))] skipped {'held': [], 'ceil': []} items 3
+held 0 3 13
+ceil 0 3 27
+DONE 18 items 3 s 29

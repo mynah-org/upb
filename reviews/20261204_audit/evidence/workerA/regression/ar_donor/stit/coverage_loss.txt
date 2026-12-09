@@ -1,0 +1,9 @@
+stit coverage_loss 0.1.0:
+/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/pool_cv_before.jsonl -> /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/after_train_full_plus_heldout.jsonl (manifest-only (durations from the rows)); label counts, not acoustics
+total rows 49297 -> 48595; unique hours 57.747 -> 57.001 (lost 0.0129)
+  lang  rows          uniq_h          h_lost  spk        phones  lost  verdict
+  ar    49297->48595  57.747->57.001  0.0129  1054->857  62->62        PASS   
+Information (MEASURED):
+  [PASS] no language, hour share, speaker share, phone or contrast beyond the thresholds was lost
+VERDICT: PASS
+Next step: nothing blocks; INFO lines are for reading only.

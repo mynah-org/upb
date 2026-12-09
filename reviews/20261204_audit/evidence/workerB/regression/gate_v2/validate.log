@@ -1,0 +1,58 @@
+{
+ "D1": {
+  "n_clips": 137,
+  "n_accepted": 112,
+  "not_found": 1,
+  "early_cut_rate": 0.026785714285714284,
+  "median_err_s": 0.1565951356285864,
+  "p90_err_s": 0.7814229134888943,
+  "final_consonant_n": 15,
+  "final_consonant_early_rate": 0.13333333333333333,
+  "pass": true
+ },
+ "D2": {
+  "a_found": 1.0,
+  "a_within_0.04": 1.0,
+  "b_found": 0.9669117647058824,
+  "b_within_0.10": 0.6029411764705882,
+  "pass": false
+ },
+ "D3": {
+  "append_ok": 0.9730392156862745,
+  "n_append": 408,
+  "cut_ok": 1.0,
+  "n_cut": 112,
+  "pass": true
+ },
+ "D4": {
+  "n": 64,
+  "found_rate": 1.0,
+  "pass": true
+ },
+ "D5": {
+  "n_accepted": 409,
+  "early_cut_rate": 0.0488997555012225,
+  "median_err_s": 0.052210526315789485,
+  "p90_err_s": 0.1505575905575906,
+  "pass": false
+ },
+ "D6": {
+  "i": {
+   "n": 60,
+   "detected_rate": 0.7
+  },
+  "ii": {
+   "n": 191,
+   "detected_rate": 1.0
+  },
+  "pass": false
+ },
+ "status": "NOT_VALID",
+ "detector": {
+  "name": "speech_bounds",
+  "version": "0",
+  "config_sha256": "4ae605d52255c06caee5e4d033291fd4195aaa4698f26c98d36643a9264a17c5",
+  "weights_sha256": null
+ },
+ "rule": "regression/adapt_gate_v2_RULE.md \u00a73"
+}

@@ -1,0 +1,1649 @@
+{
+ "eval1": {
+  "base|kab|h": {
+   "n_tokens": 48,
+   "n_items": 44,
+   "rate_judged_hbar": 0.396,
+   "ci95_item_boot": [
+    0.265,
+    0.533
+   ],
+   "mean_score": -2.814
+  },
+  "base|kab|ħ": {
+   "n_tokens": 213,
+   "n_items": 187,
+   "rate_judged_hbar": 0.366,
+   "ci95_item_boot": [
+    0.3,
+    0.433
+   ],
+   "mean_score": -1.669
+  },
+  "base|lang:cs|h": {
+   "n_tokens": 8,
+   "n_items": 6,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -8.398
+  },
+  "base|lang:de|h": {
+   "n_tokens": 14,
+   "n_items": 10,
+   "rate_judged_hbar": 0.786,
+   "ci95_item_boot": [
+    0.5,
+    1.0
+   ],
+   "mean_score": 2.653
+  },
+  "base|lang:en|h": {
+   "n_tokens": 2,
+   "n_items": 2,
+   "rate_judged_hbar": 1.0,
+   "ci95_item_boot": [
+    1.0,
+    1.0
+   ],
+   "mean_score": 7.283
+  },
+  "base|lang:et|h": {
+   "n_tokens": 10,
+   "n_items": 8,
+   "rate_judged_hbar": 0.7,
+   "ci95_item_boot": [
+    0.4,
+    0.917
+   ],
+   "mean_score": 1.673
+  },
+  "base|lang:ha|h": {
+   "n_tokens": 14,
+   "n_items": 6,
+   "rate_judged_hbar": 0.214,
+   "ci95_item_boot": [
+    0.067,
+    0.4
+   ],
+   "mean_score": -2.855
+  },
+  "base|lang:hi|h": {
+   "n_tokens": 20,
+   "n_items": 10,
+   "rate_judged_hbar": 0.05,
+   "ci95_item_boot": [
+    0.0,
+    0.158
+   ],
+   "mean_score": -6.98
+  },
+  "base|lang:ko|h": {
+   "n_tokens": 46,
+   "n_items": 12,
+   "rate_judged_hbar": 0.304,
+   "ci95_item_boot": [
+    0.061,
+    0.516
+   ],
+   "mean_score": -1.115
+  },
+  "base|lang:nl|h": {
+   "n_tokens": 8,
+   "n_items": 4,
+   "rate_judged_hbar": 0.75,
+   "ci95_item_boot": [
+    0.667,
+    1.0
+   ],
+   "mean_score": 2.103
+  },
+  "base|lang:rw|h": {
+   "n_tokens": 4,
+   "n_items": 2,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -10.895
+  },
+  "base|lang:sw|h": {
+   "n_tokens": 4,
+   "n_items": 4,
+   "rate_judged_hbar": 0.25,
+   "ci95_item_boot": [
+    0.0,
+    0.75
+   ],
+   "mean_score": -0.962
+  },
+  "base|lang:tr|h": {
+   "n_tokens": 12,
+   "n_items": 8,
+   "rate_judged_hbar": 0.167,
+   "ci95_item_boot": [
+    0.0,
+    0.455
+   ],
+   "mean_score": -4.584
+  },
+  "base|lang:yo|h": {
+   "n_tokens": 2,
+   "n_items": 2,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -1.667
+  },
+  "base|replay|h": {
+   "n_tokens": 144,
+   "n_items": 74,
+   "rate_judged_hbar": 0.326,
+   "ci95_item_boot": [
+    0.222,
+    0.429
+   ],
+   "mean_score": -2.212
+  },
+  "lora1500|kab|h": {
+   "n_tokens": 48,
+   "n_items": 44,
+   "rate_judged_hbar": 0.562,
+   "ci95_item_boot": [
+    0.422,
+    0.694
+   ],
+   "mean_score": 0.524
+  },
+  "lora1500|kab|ħ": {
+   "n_tokens": 216,
+   "n_items": 190,
+   "rate_judged_hbar": 0.894,
+   "ci95_item_boot": [
+    0.851,
+    0.932
+   ],
+   "mean_score": 7.256
+  },
+  "lora1500|lang:cs|h": {
+   "n_tokens": 8,
+   "n_items": 6,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -7.263
+  },
+  "lora1500|lang:de|h": {
+   "n_tokens": 14,
+   "n_items": 10,
+   "rate_judged_hbar": 0.643,
+   "ci95_item_boot": [
+    0.25,
+    0.889
+   ],
+   "mean_score": 0.229
+  },
+  "lora1500|lang:en|h": {
+   "n_tokens": 2,
+   "n_items": 2,
+   "rate_judged_hbar": 1.0,
+   "ci95_item_boot": [
+    1.0,
+    1.0
+   ],
+   "mean_score": 8.123
+  },
+  "lora1500|lang:et|h": {
+   "n_tokens": 10,
+   "n_items": 8,
+   "rate_judged_hbar": 0.6,
+   "ci95_item_boot": [
+    0.25,
+    0.889
+   ],
+   "mean_score": 2.579
+  },
+  "lora1500|lang:ha|h": {
+   "n_tokens": 14,
+   "n_items": 6,
+   "rate_judged_hbar": 0.286,
+   "ci95_item_boot": [
+    0.143,
+    0.429
+   ],
+   "mean_score": -2.419
+  },
+  "lora1500|lang:hi|h": {
+   "n_tokens": 20,
+   "n_items": 10,
+   "rate_judged_hbar": 0.15,
+   "ci95_item_boot": [
+    0.0,
+    0.381
+   ],
+   "mean_score": -6.967
+  },
+  "lora1500|lang:ko|h": {
+   "n_tokens": 46,
+   "n_items": 12,
+   "rate_judged_hbar": 0.348,
+   "ci95_item_boot": [
+    0.171,
+    0.49
+   ],
+   "mean_score": -1.613
+  },
+  "lora1500|lang:nl|h": {
+   "n_tokens": 8,
+   "n_items": 4,
+   "rate_judged_hbar": 0.5,
+   "ci95_item_boot": [
+    0.0,
+    0.667
+   ],
+   "mean_score": 1.593
+  },
+  "lora1500|lang:rw|h": {
+   "n_tokens": 4,
+   "n_items": 2,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -10.048
+  },
+  "lora1500|lang:sw|h": {
+   "n_tokens": 4,
+   "n_items": 4,
+   "rate_judged_hbar": 0.5,
+   "ci95_item_boot": [
+    0.0,
+    1.0
+   ],
+   "mean_score": -0.64
+  },
+  "lora1500|lang:tr|h": {
+   "n_tokens": 12,
+   "n_items": 8,
+   "rate_judged_hbar": 0.167,
+   "ci95_item_boot": [
+    0.0,
+    0.385
+   ],
+   "mean_score": -4.619
+  },
+  "lora1500|lang:yo|h": {
+   "n_tokens": 2,
+   "n_items": 2,
+   "rate_judged_hbar": 0.5,
+   "ci95_item_boot": [
+    0.0,
+    1.0
+   ],
+   "mean_score": -0.277
+  },
+  "lora1500|replay|h": {
+   "n_tokens": 144,
+   "n_items": 74,
+   "rate_judged_hbar": 0.34,
+   "ci95_item_boot": [
+    0.252,
+    0.429
+   ],
+   "mean_score": -2.404
+  },
+  "lora4000|kab|h": {
+   "n_tokens": 48,
+   "n_items": 44,
+   "rate_judged_hbar": 0.625,
+   "ci95_item_boot": [
+    0.49,
+    0.755
+   ],
+   "mean_score": 1.547
+  },
+  "lora4000|kab|ħ": {
+   "n_tokens": 216,
+   "n_items": 190,
+   "rate_judged_hbar": 0.977,
+   "ci95_item_boot": [
+    0.953,
+    0.995
+   ],
+   "mean_score": 11.06
+  },
+  "lora4000|lang:cs|h": {
+   "n_tokens": 8,
+   "n_items": 6,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -8.104
+  },
+  "lora4000|lang:de|h": {
+   "n_tokens": 14,
+   "n_items": 10,
+   "rate_judged_hbar": 0.5,
+   "ci95_item_boot": [
+    0.1,
+    0.75
+   ],
+   "mean_score": -0.74
+  },
+  "lora4000|lang:en|h": {
+   "n_tokens": 2,
+   "n_items": 2,
+   "rate_judged_hbar": 1.0,
+   "ci95_item_boot": [
+    1.0,
+    1.0
+   ],
+   "mean_score": 8.428
+  },
+  "lora4000|lang:et|h": {
+   "n_tokens": 10,
+   "n_items": 8,
+   "rate_judged_hbar": 0.6,
+   "ci95_item_boot": [
+    0.3,
+    0.9
+   ],
+   "mean_score": 1.48
+  },
+  "lora4000|lang:ha|h": {
+   "n_tokens": 14,
+   "n_items": 6,
+   "rate_judged_hbar": 0.5,
+   "ci95_item_boot": [
+    0.167,
+    0.75
+   ],
+   "mean_score": -1.07
+  },
+  "lora4000|lang:hi|h": {
+   "n_tokens": 20,
+   "n_items": 10,
+   "rate_judged_hbar": 0.15,
+   "ci95_item_boot": [
+    0.0,
+    0.333
+   ],
+   "mean_score": -8.182
+  },
+  "lora4000|lang:ko|h": {
+   "n_tokens": 46,
+   "n_items": 12,
+   "rate_judged_hbar": 0.304,
+   "ci95_item_boot": [
+    0.082,
+    0.481
+   ],
+   "mean_score": -1.435
+  },
+  "lora4000|lang:nl|h": {
+   "n_tokens": 8,
+   "n_items": 4,
+   "rate_judged_hbar": 0.625,
+   "ci95_item_boot": [
+    0.333,
+    0.833
+   ],
+   "mean_score": 1.139
+  },
+  "lora4000|lang:rw|h": {
+   "n_tokens": 4,
+   "n_items": 2,
+   "rate_judged_hbar": 0.25,
+   "ci95_item_boot": [
+    0.0,
+    0.5
+   ],
+   "mean_score": -8.351
+  },
+  "lora4000|lang:sw|h": {
+   "n_tokens": 4,
+   "n_items": 4,
+   "rate_judged_hbar": 1.0,
+   "ci95_item_boot": [
+    1.0,
+    1.0
+   ],
+   "mean_score": 3.564
+  },
+  "lora4000|lang:tr|h": {
+   "n_tokens": 12,
+   "n_items": 8,
+   "rate_judged_hbar": 0.083,
+   "ci95_item_boot": [
+    0.0,
+    0.3
+   ],
+   "mean_score": -4.941
+  },
+  "lora4000|lang:yo|h": {
+   "n_tokens": 2,
+   "n_items": 2,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -4.474
+  },
+  "lora4000|replay|h": {
+   "n_tokens": 144,
+   "n_items": 74,
+   "rate_judged_hbar": 0.347,
+   "ci95_item_boot": [
+    0.252,
+    0.439
+   ],
+   "mean_score": -2.545
+  },
+  "real_reference|kab|h": {
+   "n_tokens": 24,
+   "n_items": 22,
+   "rate_judged_hbar": 0.083,
+   "ci95_item_boot": [
+    0.0,
+    0.217
+   ],
+   "mean_score": -9.546
+  },
+  "real_reference|kab|ħ": {
+   "n_tokens": 108,
+   "n_items": 95,
+   "rate_judged_hbar": 0.991,
+   "ci95_item_boot": [
+    0.971,
+    1.0
+   ],
+   "mean_score": 12.687
+  },
+  "real_reference|lang:cs|h": {
+   "n_tokens": 4,
+   "n_items": 3,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -11.464
+  },
+  "real_reference|lang:de|h": {
+   "n_tokens": 7,
+   "n_items": 5,
+   "rate_judged_hbar": 0.714,
+   "ci95_item_boot": [
+    0.2,
+    1.0
+   ],
+   "mean_score": 2.524
+  },
+  "real_reference|lang:en|h": {
+   "n_tokens": 1,
+   "n_items": 1,
+   "rate_judged_hbar": 1.0,
+   "ci95_item_boot": [
+    1.0,
+    1.0
+   ],
+   "mean_score": 11.297
+  },
+  "real_reference|lang:et|h": {
+   "n_tokens": 5,
+   "n_items": 4,
+   "rate_judged_hbar": 0.2,
+   "ci95_item_boot": [
+    0.0,
+    0.75
+   ],
+   "mean_score": -1.851
+  },
+  "real_reference|lang:ha|h": {
+   "n_tokens": 7,
+   "n_items": 3,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -3.417
+  },
+  "real_reference|lang:hi|h": {
+   "n_tokens": 10,
+   "n_items": 5,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -9.162
+  },
+  "real_reference|lang:ko|h": {
+   "n_tokens": 23,
+   "n_items": 6,
+   "rate_judged_hbar": 0.174,
+   "ci95_item_boot": [
+    0.0,
+    0.357
+   ],
+   "mean_score": -3.121
+  },
+  "real_reference|lang:nl|h": {
+   "n_tokens": 4,
+   "n_items": 2,
+   "rate_judged_hbar": 0.5,
+   "ci95_item_boot": [
+    0.333,
+    1.0
+   ],
+   "mean_score": 0.748
+  },
+  "real_reference|lang:rw|h": {
+   "n_tokens": 2,
+   "n_items": 1,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -11.451
+  },
+  "real_reference|lang:sw|h": {
+   "n_tokens": 2,
+   "n_items": 2,
+   "rate_judged_hbar": 0.5,
+   "ci95_item_boot": [
+    0.0,
+    1.0
+   ],
+   "mean_score": -1.368
+  },
+  "real_reference|lang:tr|h": {
+   "n_tokens": 6,
+   "n_items": 4,
+   "rate_judged_hbar": 0.333,
+   "ci95_item_boot": [
+    0.0,
+    0.75
+   ],
+   "mean_score": -2.576
+  },
+  "real_reference|lang:yo|h": {
+   "n_tokens": 1,
+   "n_items": 1,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -0.498
+  },
+  "real_reference|replay|h": {
+   "n_tokens": 72,
+   "n_items": 37,
+   "rate_judged_hbar": 0.222,
+   "ci95_item_boot": [
+    0.113,
+    0.342
+   ],
+   "mean_score": -3.501
+  }
+ },
+ "eval2": {
+  "lora4000|kab|h": {
+   "n_tokens": 48,
+   "n_items": 44,
+   "rate_judged_hbar": 0.625,
+   "ci95_item_boot": [
+    0.49,
+    0.755
+   ],
+   "mean_score": 1.62
+  },
+  "lora4000|kab|ħ": {
+   "n_tokens": 216,
+   "n_items": 190,
+   "rate_judged_hbar": 0.977,
+   "ci95_item_boot": [
+    0.953,
+    0.995
+   ],
+   "mean_score": 11.053
+  },
+  "lora4000|lang:cs|h": {
+   "n_tokens": 8,
+   "n_items": 6,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -8.052
+  },
+  "lora4000|lang:de|h": {
+   "n_tokens": 14,
+   "n_items": 10,
+   "rate_judged_hbar": 0.5,
+   "ci95_item_boot": [
+    0.1,
+    0.75
+   ],
+   "mean_score": -0.711
+  },
+  "lora4000|lang:en|h": {
+   "n_tokens": 2,
+   "n_items": 2,
+   "rate_judged_hbar": 1.0,
+   "ci95_item_boot": [
+    1.0,
+    1.0
+   ],
+   "mean_score": 8.376
+  },
+  "lora4000|lang:et|h": {
+   "n_tokens": 10,
+   "n_items": 8,
+   "rate_judged_hbar": 0.6,
+   "ci95_item_boot": [
+    0.3,
+    0.9
+   ],
+   "mean_score": 1.446
+  },
+  "lora4000|lang:ha|h": {
+   "n_tokens": 14,
+   "n_items": 6,
+   "rate_judged_hbar": 0.5,
+   "ci95_item_boot": [
+    0.167,
+    0.75
+   ],
+   "mean_score": -1.06
+  },
+  "lora4000|lang:hi|h": {
+   "n_tokens": 20,
+   "n_items": 10,
+   "rate_judged_hbar": 0.15,
+   "ci95_item_boot": [
+    0.0,
+    0.333
+   ],
+   "mean_score": -8.192
+  },
+  "lora4000|lang:ko|h": {
+   "n_tokens": 46,
+   "n_items": 12,
+   "rate_judged_hbar": 0.304,
+   "ci95_item_boot": [
+    0.082,
+    0.481
+   ],
+   "mean_score": -1.23
+  },
+  "lora4000|lang:nl|h": {
+   "n_tokens": 8,
+   "n_items": 4,
+   "rate_judged_hbar": 0.625,
+   "ci95_item_boot": [
+    0.333,
+    0.833
+   ],
+   "mean_score": 1.168
+  },
+  "lora4000|lang:rw|h": {
+   "n_tokens": 4,
+   "n_items": 2,
+   "rate_judged_hbar": 0.25,
+   "ci95_item_boot": [
+    0.0,
+    0.5
+   ],
+   "mean_score": -8.344
+  },
+  "lora4000|lang:sw|h": {
+   "n_tokens": 4,
+   "n_items": 4,
+   "rate_judged_hbar": 1.0,
+   "ci95_item_boot": [
+    1.0,
+    1.0
+   ],
+   "mean_score": 3.549
+  },
+  "lora4000|lang:tr|h": {
+   "n_tokens": 12,
+   "n_items": 8,
+   "rate_judged_hbar": 0.083,
+   "ci95_item_boot": [
+    0.0,
+    0.3
+   ],
+   "mean_score": -4.835
+  },
+  "lora4000|lang:yo|h": {
+   "n_tokens": 2,
+   "n_items": 2,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -4.466
+  },
+  "lora4000|replay|h": {
+   "n_tokens": 144,
+   "n_items": 74,
+   "rate_judged_hbar": 0.347,
+   "ci95_item_boot": [
+    0.252,
+    0.439
+   ],
+   "mean_score": -2.467
+  },
+  "replay4000|kab|h": {
+   "n_tokens": 45,
+   "n_items": 41,
+   "rate_judged_hbar": 0.4,
+   "ci95_item_boot": [
+    0.261,
+    0.535
+   ],
+   "mean_score": -1.434
+  },
+  "replay4000|kab|ħ": {
+   "n_tokens": 180,
+   "n_items": 160,
+   "rate_judged_hbar": 0.289,
+   "ci95_item_boot": [
+    0.223,
+    0.359
+   ],
+   "mean_score": -2.524
+  },
+  "replay4000|lang:cs|h": {
+   "n_tokens": 8,
+   "n_items": 6,
+   "rate_judged_hbar": 0.0,
+   "ci95_item_boot": [
+    0.0,
+    0.0
+   ],
+   "mean_score": -8.311
+  },
+  "replay4000|lang:de|h": {
+   "n_tokens": 14,
+   "n_items": 10,
+   "rate_judged_hbar": 0.286,
+   "ci95_item_boot": [
+    0.0,
+    0.5
+   ],
+   "mean_score": -0.673
+  },
+  "replay4000|lang:en|h": {
+   "n_tokens": 2,
+   "n_items": 2,
+   "rate_judged_hbar": 1.0,
+   "ci95_item_boot": [
+    1.0,
+    1.0
+   ],
+   "mean_score": 9.871
+  },
+  "replay4000|lang:et|h": {
+   "n_tokens": 10,
+   "n_items": 8,
+   "rate_judged_hbar": 0.7,
+   "ci95_item_boot": [
+    0.333,
+    0.923
+   ],
+   "mean_score": 0.552
+  },
+  "replay4000|lang:ha|h": {
+   "n_tokens": 14,
+   "n_items": 6,
+   "rate_judged_hbar": 0.143,
+   "ci95_item_boot": [
+    0.0,
+    0.333
+   ],
+   "mean_score": -3.689
+  },
+  "replay4000|lang:hi|h": {
+   "n_tokens": 20,
+   "n_items": 10,
+   "rate_judged_hbar": 0.05,
+   "ci95_item_boot": [
+    0.0,
+    0.158
+   ],
+   "mean_score": -7.431
+  },
+  "replay4000|lang:ko|h": {
+   "n_tokens": 46,
+   "n_items": 12,
+   "rate_judged_hbar": 0.283,
+   "ci95_item_boot": [
+    0.062,
+    0.471
+   ],
+   "mean_score": -2.426
+  },
+  "replay4000|lang:nl|h": {
+   "n_tokens": 8,
+   "n_items": 4,
+   "rate_judged_hbar": 0.75,
+   "ci95_item_boot": [
+    0.667,
+    1.0
+   ],
+   "mean_score": 0.542
+  },
+  "replay4000|lang:rw|h": {
+   "n_tokens": 4,
+   "n_items": 2,
+   "rate_judged_hbar": 0.25,
+   "ci95_item_boot": [
+    0.0,
+    0.5
+   ],
+   "mean_score": -8.037
+  },
+  "replay4000|lang:sw|h": {
+   "n_tokens": 4,
+   "n_items": 4,
+   "rate_judged_hbar": 0.25,
+   "ci95_item_boot": [
+    0.0,
+    0.75
+   ],
+   "mean_score": -2.631
+  },
+  "replay4000|lang:tr|h": {
+   "n_tokens": 12,
+   "n_items": 8,
+   "rate_judged_hbar": 0.083,
+   "ci95_item_boot": [
+    0.0,
+    0.3
+   ],
+   "mean_score": -5.293
+  },
+  "replay4000|lang:yo|h": {
+   "n_tokens": 2,
+   "n_items": 2,
+   "rate_judged_hbar": 0.5,
+   "ci95_item_boot": [
+    0.0,
+    1.0
+   ],
+   "mean_score": 1.639
+  },
+  "replay4000|replay|h": {
+   "n_tokens": 144,
+   "n_items": 74,
+   "rate_judged_hbar": 0.271,
+   "ci95_item_boot": [
+    0.181,
+    0.363
+   ],
+   "mean_score": -3.202
+  }
+ },
+ "kab_h_real_words": [
+  [
+   "jəlhan",
+   2
+  ],
+  [
+   "ahaθ",
+   2
+  ],
+  [
+   "θçərˤhəðˤ",
+   1
+  ],
+  [
+   "anəmhal",
+   1
+  ],
+  [
+   "rˤəhnəʁ",
+   1
+  ],
+  [
+   "lwəlha",
+   1
+  ],
+  [
+   "ihi",
+   1
+  ],
+  [
+   "uhu",
+   1
+  ],
+  [
+   "θəhðˤərˤ",
+   1
+  ],
+  [
+   "ləhwa",
+   1
+  ],
+  [
+   "dːhəβ",
+   1
+  ],
+  [
+   "θləhːuðˤ",
+   1
+  ],
+  [
+   "hənːiʁ",
+   1
+  ],
+  [
+   "hawai",
+   1
+  ],
+  [
+   "θəhðər",
+   1
+  ],
+  [
+   "ʃhafaː",
+   1
+  ],
+  [
+   "θəndəh",
+   1
+  ],
+  [
+   "ləd͡ʒwajah",
+   1
+  ],
+  [
+   "θənməhliwin",
+   1
+  ],
+  [
+   "çərhən",
+   1
+  ],
+  [
+   "zˤuhrˤa",
+   1
+  ],
+  [
+   "ħəmdːulːah",
+   1
+  ]
+ ],
+ "kab_h_real_speakers": 21,
+ "kab_h_real_top_speakers": [
+  [
+   "kab-2f3e780b0aac",
+   2
+  ],
+  [
+   "kab-32ef3c892761",
+   2
+  ],
+  [
+   "kab-d7553c5e3e5b",
+   2
+  ],
+  [
+   "kab-1cbe59d1d988",
+   1
+  ],
+  [
+   "kab-4c519d46825b",
+   1
+  ]
+ ],
+ "kab_h_tokens_paired": [
+  {
+   "filename": "common_voice_kab_17414741",
+   "seed": 11,
+   "word": "ahaθ",
+   "speaker": "kab-486a4f0ed635",
+   "text": "limer ass-a mačči d amerḍil amzun d laɛwacer ahat yiwen ur t-id-tettadder",
+   "real": -19.21,
+   "base": 0.79,
+   "lora1500": 9.07,
+   "lora4000": 16.38
+  },
+  {
+   "filename": "common_voice_kab_17414741",
+   "seed": 12,
+   "word": "ahaθ",
+   "speaker": "kab-486a4f0ed635",
+   "text": "limer ass-a mačči d amerḍil amzun d laɛwacer ahat yiwen ur t-id-tettadder",
+   "real": -19.21,
+   "base": 6.27,
+   "lora1500": 9.39,
+   "lora4000": 15.29
+  },
+  {
+   "filename": "common_voice_kab_17566336",
+   "seed": 11,
+   "word": "ihi",
+   "speaker": "kab-b8db4b5b16cf",
+   "text": "Ar tayeḍ ihi, sɣuṛ Muḥend Akli Salḥi",
+   "real": -13.91,
+   "base": -5.96,
+   "lora1500": -10.41,
+   "lora4000": -1.8
+  },
+  {
+   "filename": "common_voice_kab_17566336",
+   "seed": 12,
+   "word": "ihi",
+   "speaker": "kab-b8db4b5b16cf",
+   "text": "Ar tayeḍ ihi, sɣuṛ Muḥend Akli Salḥi",
+   "real": -13.91,
+   "base": -11.92,
+   "lora1500": -10.46,
+   "lora4000": -5.97
+  },
+  {
+   "filename": "common_voice_kab_17625233",
+   "seed": 11,
+   "word": "ʃhafaː",
+   "speaker": "kab-e9ef526bb515",
+   "text": "Tebɛed taddart Iɣil Mḥend ɣef tɣiwant n Ait chafaa s wazal n tnac n ikilumitren",
+   "real": -6.3,
+   "base": 5.34,
+   "lora1500": 3.59,
+   "lora4000": 2.78
+  },
+  {
+   "filename": "common_voice_kab_17625233",
+   "seed": 12,
+   "word": "ʃhafaː",
+   "speaker": "kab-e9ef526bb515",
+   "text": "Tebɛed taddart Iɣil Mḥend ɣef tɣiwant n Ait chafaa s wazal n tnac n ikilumitren",
+   "real": -6.3,
+   "base": 0.5,
+   "lora1500": 1.56,
+   "lora4000": 7.68
+  },
+  {
+   "filename": "common_voice_kab_17729835",
+   "seed": 11,
+   "word": "ləhwa",
+   "speaker": "kab-32ef3c892761",
+   "text": "Acuɣer a lehwa, mi tekkateḍ yekkat leḥzen?",
+   "real": -17.93,
+   "base": -7.79,
+   "lora1500": -7.07,
+   "lora4000": -15.24
+  },
+  {
+   "filename": "common_voice_kab_17729835",
+   "seed": 12,
+   "word": "ləhwa",
+   "speaker": "kab-32ef3c892761",
+   "text": "Acuɣer a lehwa, mi tekkateḍ yekkat leḥzen?",
+   "real": -17.93,
+   "base": -1.81,
+   "lora1500": -0.54,
+   "lora4000": -6.79
+  },
+  {
+   "filename": "common_voice_kab_17738889",
+   "seed": 11,
+   "word": "uhu",
+   "speaker": "kab-32ef3c892761",
+   "text": "Ad tedduḍ neɣ ala? Uhu, ur ttedduɣ ara!",
+   "real": -20.66,
+   "base": -22.73,
+   "lora1500": -10.03,
+   "lora4000": -13.38
+  },
+  {
+   "filename": "common_voice_kab_17738889",
+   "seed": 12,
+   "word": "uhu",
+   "speaker": "kab-32ef3c892761",
+   "text": "Ad tedduḍ neɣ ala? Uhu, ur ttedduɣ ara!",
+   "real": -20.66,
+   "base": -17.17,
+   "lora1500": -10.24,
+   "lora4000": -13.23
+  },
+  {
+   "filename": "common_voice_kab_17992142",
+   "seed": 11,
+   "word": "ahaθ",
+   "speaker": "kab-10979bc9f50f",
+   "text": "Neɣ ahat mazal kan ur d-yewwiḍ ara.",
+   "real": -7.67,
+   "base": 3.88,
+   "lora1500": 8.4,
+   "lora4000": 7.15
+  },
+  {
+   "filename": "common_voice_kab_17992142",
+   "seed": 12,
+   "word": "ahaθ",
+   "speaker": "kab-10979bc9f50f",
+   "text": "Neɣ ahat mazal kan ur d-yewwiḍ ara.",
+   "real": -7.67,
+   "base": 4.96,
+   "lora1500": 2.15,
+   "lora4000": 18.11
+  },
+  {
+   "filename": "common_voice_kab_18753994",
+   "seed": 11,
+   "word": "θəhðˤərˤ",
+   "speaker": "kab-986b7b22f864",
+   "text": "Ad tehḍeṛ s teqbaylit.",
+   "real": -18.98,
+   "base": -12.48,
+   "lora1500": 2.07,
+   "lora4000": -4.73
+  },
+  {
+   "filename": "common_voice_kab_18753994",
+   "seed": 12,
+   "word": "θəhðˤərˤ",
+   "speaker": "kab-986b7b22f864",
+   "text": "Ad tehḍeṛ s teqbaylit.",
+   "real": -18.98,
+   "base": -9.31,
+   "lora1500": -13.52,
+   "lora4000": -13.2
+  },
+  {
+   "filename": "common_voice_kab_18862068",
+   "seed": 11,
+   "word": "çərhən",
+   "speaker": "kab-25f9bb81fdf0",
+   "text": "Nnan-d tiqcicin kerhen tusnakt, wissen ma d tidet?",
+   "real": -14.16,
+   "base": -4.12,
+   "lora1500": -1.48,
+   "lora4000": -1.78
+  },
+  {
+   "filename": "common_voice_kab_18862068",
+   "seed": 12,
+   "word": "çərhən",
+   "speaker": "kab-25f9bb81fdf0",
+   "text": "Nnan-d tiqcicin kerhen tusnakt, wissen ma d tidet?",
+   "real": -14.16,
+   "base": -5.44,
+   "lora1500": -3.49,
+   "lora4000": -3.6
+  },
+  {
+   "filename": "common_voice_kab_18988133",
+   "seed": 11,
+   "word": "θəhðər",
+   "speaker": "kab-54602bcafa52",
+   "text": "Tuɣal tebɣa ad tehder iḥulfan-is.",
+   "real": -12.3,
+   "base": -6.99,
+   "lora1500": -12.51,
+   "lora4000": 4.4
+  },
+  {
+   "filename": "common_voice_kab_18988133",
+   "seed": 12,
+   "word": "θəhðər",
+   "speaker": "kab-54602bcafa52",
+   "text": "Tuɣal tebɣa ad tehder iḥulfan-is.",
+   "real": -12.3,
+   "base": 1.85,
+   "lora1500": -2.45,
+   "lora4000": 0.15
+  },
+  {
+   "filename": "common_voice_kab_18996811",
+   "seed": 11,
+   "word": "jəlhan",
+   "speaker": "kab-4fe3aa9ee675",
+   "text": "Di tmura yelhan tecbuḍ, tarwa-m dayen i tettmenni.",
+   "real": -1.36,
+   "base": -2.4,
+   "lora1500": 1.52,
+   "lora4000": 5.87
+  },
+  {
+   "filename": "common_voice_kab_18996811",
+   "seed": 12,
+   "word": "jəlhan",
+   "speaker": "kab-4fe3aa9ee675",
+   "text": "Di tmura yelhan tecbuḍ, tarwa-m dayen i tettmenni.",
+   "real": -1.36,
+   "base": -4.83,
+   "lora1500": 11.67,
+   "lora4000": 11.2
+  },
+  {
+   "filename": "common_voice_kab_19363854",
+   "seed": 11,
+   "word": "dːhəβ",
+   "speaker": "kab-0d9323d481c8",
+   "text": "Tluleḍ-d s twenza n ddheb.",
+   "real": -7.13,
+   "base": -6.2,
+   "lora1500": 4.75,
+   "lora4000": 0.76
+  },
+  {
+   "filename": "common_voice_kab_19363854",
+   "seed": 12,
+   "word": "dːhəβ",
+   "speaker": "kab-0d9323d481c8",
+   "text": "Tluleḍ-d s twenza n ddheb.",
+   "real": -7.13,
+   "base": -3.69,
+   "lora1500": 7.61,
+   "lora4000": 4.41
+  },
+  {
+   "filename": "common_voice_kab_19837506",
+   "seed": 11,
+   "word": "θənməhliwin",
+   "speaker": "kab-b0d1752efa10",
+   "text": "Aqeddic n wawway n tfertin n tririt ɣer wanda ilaq deg tenmehliwin n usedwel.",
+   "real": -14.49,
+   "base": -12.07,
+   "lora1500": 0.79,
+   "lora4000": 4.92
+  },
+  {
+   "filename": "common_voice_kab_19837506",
+   "seed": 12,
+   "word": "θənməhliwin",
+   "speaker": "kab-b0d1752efa10",
+   "text": "Aqeddic n wawway n tfertin n tririt ɣer wanda ilaq deg tenmehliwin n usedwel.",
+   "real": -14.49,
+   "base": -11.15,
+   "lora1500": 5.47,
+   "lora4000": 6.1
+  },
+  {
+   "filename": "common_voice_kab_20186795",
+   "seed": 11,
+   "word": "lwəlha",
+   "speaker": "kab-e0e84d645b2b",
+   "text": "Mmel lwelha i win ur nessin ara tamnaḍt-nni.",
+   "real": -15.86,
+   "base": -3.81,
+   "lora1500": -8.52,
+   "lora4000": 4.93
+  },
+  {
+   "filename": "common_voice_kab_20186795",
+   "seed": 12,
+   "word": "lwəlha",
+   "speaker": "kab-e0e84d645b2b",
+   "text": "Mmel lwelha i win ur nessin ara tamnaḍt-nni.",
+   "real": -15.86,
+   "base": -9.64,
+   "lora1500": -5.49,
+   "lora4000": 2.12
+  },
+  {
+   "filename": "common_voice_kab_21419823",
+   "seed": 11,
+   "word": "θçərˤhəðˤ",
+   "speaker": "kab-2f3e780b0aac",
+   "text": "Tkeṛheḍ anemhal-nnek.",
+   "real": -3.88,
+   "base": -0.86,
+   "lora1500": -2.76,
+   "lora4000": -0.94
+  },
+  {
+   "filename": "common_voice_kab_21419823",
+   "seed": 11,
+   "word": "anəmhal",
+   "speaker": "kab-2f3e780b0aac",
+   "text": "Tkeṛheḍ anemhal-nnek.",
+   "real": -9.44,
+   "base": -5.34,
+   "lora1500": 2.77,
+   "lora4000": -3.37
+  },
+  {
+   "filename": "common_voice_kab_21419823",
+   "seed": 12,
+   "word": "θçərˤhəðˤ",
+   "speaker": "kab-2f3e780b0aac",
+   "text": "Tkeṛheḍ anemhal-nnek.",
+   "real": -3.88,
+   "base": -3.94,
+   "lora1500": -7.32,
+   "lora4000": -10.78
+  },
+  {
+   "filename": "common_voice_kab_21419823",
+   "seed": 12,
+   "word": "anəmhal",
+   "speaker": "kab-2f3e780b0aac",
+   "text": "Tkeṛheḍ anemhal-nnek.",
+   "real": -9.44,
+   "base": -9.74,
+   "lora1500": 9.77,
+   "lora4000": 0.24
+  },
+  {
+   "filename": "common_voice_kab_22338566",
+   "seed": 11,
+   "word": "rˤəhnəʁ",
+   "speaker": "kab-4c519d46825b",
+   "text": "Ṛehneɣ tudert i tudert-niḍen.",
+   "real": 5.14,
+   "base": 2.7,
+   "lora1500": 6.89,
+   "lora4000": 5.15
+  },
+  {
+   "filename": "common_voice_kab_22338566",
+   "seed": 12,
+   "word": "rˤəhnəʁ",
+   "speaker": "kab-4c519d46825b",
+   "text": "Ṛehneɣ tudert i tudert-niḍen.",
+   "real": 5.14,
+   "base": 4.19,
+   "lora1500": 1.65,
+   "lora4000": 4.86
+  },
+  {
+   "filename": "common_voice_kab_22992986",
+   "seed": 11,
+   "word": "hənːiʁ",
+   "speaker": "kab-1c9fb35a9f7a",
+   "text": "Ur ssawḍeɣ ad henniɣ seg-s.",
+   "real": -11.28,
+   "base": 1.88,
+   "lora1500": -0.37,
+   "lora4000": -6.94
+  },
+  {
+   "filename": "common_voice_kab_22992986",
+   "seed": 12,
+   "word": "hənːiʁ",
+   "speaker": "kab-1c9fb35a9f7a",
+   "text": "Ur ssawḍeɣ ad henniɣ seg-s.",
+   "real": -11.28,
+   "base": 3.82,
+   "lora1500": -6.82,
+   "lora4000": -10.8
+  },
+  {
+   "filename": "common_voice_kab_23403610",
+   "seed": 11,
+   "word": "jəlhan",
+   "speaker": "kab-1cbe59d1d988",
+   "text": "Tessneḍ kra n yemsujji yelhan?",
+   "real": -14.84,
+   "base": -0.38,
+   "lora1500": -1.14,
+   "lora4000": 4.72
+  },
+  {
+   "filename": "common_voice_kab_23403610",
+   "seed": 12,
+   "word": "jəlhan",
+   "speaker": "kab-1cbe59d1d988",
+   "text": "Tessneḍ kra n yemsujji yelhan?",
+   "real": -14.84,
+   "base": -5.85,
+   "lora1500": 2.67,
+   "lora4000": 4.86
+  },
+  {
+   "filename": "common_voice_kab_24230902",
+   "seed": 11,
+   "word": "θəndəh",
+   "speaker": "kab-d7553c5e3e5b",
+   "text": "Tendeh tmes d tameqqrant, leǧwayah n rrebεa n tmeddit, deg yiwen n yiger n Tala Isellan deg taddart n Tqerbust.",
+   "real": -2.78,
+   "base": 9.45,
+   "lora1500": 14.15,
+   "lora4000": 10.48
+  },
+  {
+   "filename": "common_voice_kab_24230902",
+   "seed": 11,
+   "word": "ləd͡ʒwajah",
+   "speaker": "kab-d7553c5e3e5b",
+   "text": "Tendeh tmes d tameqqrant, leǧwayah n rrebεa n tmeddit, deg yiwen n yiger n Tala Isellan deg taddart n Tqerbust.",
+   "real": -5.52,
+   "base": -5.64,
+   "lora1500": 0.01,
+   "lora4000": 5.18
+  },
+  {
+   "filename": "common_voice_kab_24230902",
+   "seed": 12,
+   "word": "θəndəh",
+   "speaker": "kab-d7553c5e3e5b",
+   "text": "Tendeh tmes d tameqqrant, leǧwayah n rrebεa n tmeddit, deg yiwen n yiger n Tala Isellan deg taddart n Tqerbust.",
+   "real": -2.78,
+   "base": 13.14,
+   "lora1500": 11.85,
+   "lora4000": 10.91
+  },
+  {
+   "filename": "common_voice_kab_24230902",
+   "seed": 12,
+   "word": "ləd͡ʒwajah",
+   "speaker": "kab-d7553c5e3e5b",
+   "text": "Tendeh tmes d tameqqrant, leǧwayah n rrebεa n tmeddit, deg yiwen n yiger n Tala Isellan deg taddart n Tqerbust.",
+   "real": -5.52,
+   "base": -4.51,
+   "lora1500": -2.05,
+   "lora4000": -3.16
+  },
+  {
+   "filename": "common_voice_kab_24331539",
+   "seed": 11,
+   "word": "ħəmdːulːah",
+   "speaker": "kab-5f0cfe126d53",
+   "text": "Tefka-asen-d twenza-nsen ayen sarmen, ḥemddullah!",
+   "real": -1.86,
+   "base": 0.23,
+   "lora1500": 4.66,
+   "lora4000": 6.54
+  },
+  {
+   "filename": "common_voice_kab_24331539",
+   "seed": 12,
+   "word": "ħəmdːulːah",
+   "speaker": "kab-5f0cfe126d53",
+   "text": "Tefka-asen-d twenza-nsen ayen sarmen, ḥemddullah!",
+   "real": -1.86,
+   "base": 0.09,
+   "lora1500": 4.12,
+   "lora4000": 7.29
+  },
+  {
+   "filename": "common_voice_kab_26460907",
+   "seed": 11,
+   "word": "hawai",
+   "speaker": "kab-17e5c8fdf346",
+   "text": "Yella wasmi ay teddiḍ ɣer Hawai?",
+   "real": -3.36,
+   "base": 2.37,
+   "lora1500": -3.53,
+   "lora4000": 5.44
+  },
+  {
+   "filename": "common_voice_kab_26460907",
+   "seed": 12,
+   "word": "hawai",
+   "speaker": "kab-17e5c8fdf346",
+   "text": "Yella wasmi ay teddiḍ ɣer Hawai?",
+   "real": -3.36,
+   "base": 0.8,
+   "lora1500": 1.47,
+   "lora4000": -0.92
+  },
+  {
+   "filename": "common_voice_kab_33489507",
+   "seed": 11,
+   "word": "θləhːuðˤ",
+   "speaker": "kab-bffc8179935c",
+   "text": "D wacu n wermud i d-tlehhuḍ s waṭas?",
+   "real": 4.56,
+   "base": -11.21,
+   "lora1500": 5.12,
+   "lora4000": 2.36
+  },
+  {
+   "filename": "common_voice_kab_33489507",
+   "seed": 12,
+   "word": "θləhːuðˤ",
+   "speaker": "kab-bffc8179935c",
+   "text": "D wacu n wermud i d-tlehhuḍ s waṭas?",
+   "real": 4.56,
+   "base": -10.68,
+   "lora1500": 7.67,
+   "lora4000": 8.52
+  },
+  {
+   "filename": "common_voice_kab_36457855",
+   "seed": 11,
+   "word": "zˤuhrˤa",
+   "speaker": "kab-11adb2c131b0",
+   "text": "Ẓuhṛa n At Yiraten tra ad temmuqqel seg tzewwut.",
+   "real": -15.88,
+   "base": 7.97,
+   "lora1500": -0.87,
+   "lora4000": -0.83
+  },
+  {
+   "filename": "common_voice_kab_36457855",
+   "seed": 12,
+   "word": "zˤuhrˤa",
+   "speaker": "kab-11adb2c131b0",
+   "text": "Ẓuhṛa n At Yiraten tra ad temmuqqel seg tzewwut.",
+   "real": -15.88,
+   "base": 12.41,
+   "lora1500": 5.37,
+   "lora4000": 2.94
+  }
+ ],
+ "kab_h_rise_all": [
+  0.229,
+  48
+ ],
+ "kab_h_rise_leave_one_word_out": {
+  "θçərˤhəðˤ": [
+   0.239,
+   46
+  ],
+  "anəmhal": [
+   0.217,
+   46
+  ],
+  "jəlhan": [
+   0.159,
+   44
+  ],
+  "rˤəhnəʁ": [
+   0.239,
+   46
+  ],
+  "lwəlha": [
+   0.196,
+   46
+  ],
+  "ihi": [
+   0.239,
+   46
+  ],
+  "ahaθ": [
+   0.25,
+   44
+  ],
+  "uhu": [
+   0.239,
+   46
+  ],
+  "θəhðˤərˤ": [
+   0.239,
+   46
+  ],
+  "ləhwa": [
+   0.239,
+   46
+  ],
+  "dːhəβ": [
+   0.196,
+   46
+  ],
+  "θləhːuðˤ": [
+   0.196,
+   46
+  ],
+  "hənːiʁ": [
+   0.282,
+   46
+  ],
+  "hawai": [
+   0.26,
+   46
+  ],
+  "θəhðər": [
+   0.218,
+   46
+  ],
+  "ʃhafaː": [
+   0.239,
+   46
+  ],
+  "θəndəh": [
+   0.239,
+   46
+  ],
+  "ləd͡ʒwajah": [
+   0.217,
+   46
+  ],
+  "θənməhliwin": [
+   0.196,
+   46
+  ],
+  "çərhən": [
+   0.239,
+   46
+  ],
+  "zˤuhrˤa": [
+   0.26,
+   46
+  ],
+  "ħəmdːulːah": [
+   0.239,
+   46
+  ]
+ },
+ "kab_h_transitions_base_to_lora4000": {
+  "False->False": 14,
+  "False->True": 15,
+  "True->True": 15,
+  "True->False": 4
+ }
+}

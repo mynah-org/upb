@@ -1,0 +1,20 @@
+{
+  "id": "B5b-realign-eval",
+  "worker": "dgx1",
+  "run_id": "B5b-realign-eval-20261203T182835Z",
+  "started_at": "2026-12-03T17:28:35.871872+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/ta_upb2.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/B5b-realign-eval-20261203T182835Z realign_ta=B5b-realign-ta800 realign_replay=B5b-realign-replayonly800",
+  "env_keys": [],
+  "timeout_s": 10800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/jobs/ta_upb2.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/B5b-realign-eval-20261203T182835Z realign_ta=B5b-realign-ta800 realign_replay=B5b-realign-replayonly800
+
+base 120 147
+base 140 147
+DONE 882 language_fallback_error None

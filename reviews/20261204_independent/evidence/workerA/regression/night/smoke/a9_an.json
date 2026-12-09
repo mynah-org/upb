@@ -1,0 +1,3046 @@
+{
+ "rows": 56,
+ "plan": {
+  "plan": {
+   "onset": {
+    "items": 1,
+    "units": 1,
+    "generations": 14
+   },
+   "echo": {
+    "items": 1,
+    "units": 1,
+    "generations": 14
+   },
+   "short": {
+    "items": 1,
+    "units": 1,
+    "generations": 14
+   },
+   "sent23": {
+    "items": 1,
+    "units": 1,
+    "generations": 14
+   }
+  },
+  "head_note": "WARNING: refit-2 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt MISSING - rules a-f use the REFIT-1 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_l2_1e-3/head_refit.pt instead",
+  "head1": "/home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_l2_1e-3/head_refit.pt",
+  "head2": "/home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_l2_1e-3/head_refit.pt",
+  "rules": {
+   "a_joint2": [
+    "joint",
+    2
+   ],
+   "b_joint3": [
+    "joint",
+    2
+   ],
+   "c_joint2x4then3": [
+    "joint",
+    2
+   ],
+   "d_tv3": [
+    "tv",
+    2
+   ],
+   "e_tv3x4then_joint2": [
+    "tv",
+    2
+   ],
+   "f_vt_t3_v1": [
+    "vt",
+    3
+   ],
+   "g_served_orig_short_safe": [
+    "joint",
+    2
+   ]
+  },
+  "seeds": {
+   "onset": [
+    11,
+    12
+   ],
+   "echo": [
+    11,
+    12
+   ],
+   "short": [
+    11
+   ],
+   "sent23": [
+    11
+   ]
+  }
+ },
+ "run_state": {
+  "units_done": 4,
+  "units_planned": 4,
+  "stopped": null,
+  "minutes": 9.6,
+  "head_note": "WARNING: refit-2 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt MISSING - rules a-f use the REFIT-1 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_l2_1e-3/head_refit.pt instead"
+ },
+ "metrics": {
+  "onset_first_bad": "utterance-initial carrier: first target phone wrong/missing (onset set)",
+  "onset_first_bad_words": "isolated held-out words: first phone wrong/missing",
+  "echo_leak": "mean share of prompt-only phone 3-grams (lower bound)",
+  "echo_any": "share of outputs with any prompt-only 3-gram",
+  "echo_per": "phone error on the echo set (short sentences, exploratory outside cs/de/en/es/fr/it)",
+  "empty": "no speech",
+  "incomplete": "last reference phone not reached",
+  "trail>0.6": "trailing silence > 0.6 s",
+  "cap": "frame cap hit (never ended)",
+  "dur_s": "duration, s",
+  "dur_short_s": "duration on the short sets, s",
+  "voice_cos": "log-mel speaker-similarity proxy vs prompt (non-empty outputs)",
+  "sent_per_cal": "normal sentences, calibrated languages",
+  "sent_per_other": "normal sentences, other languages (EXPLORATORY)",
+  "sent_empty_or_incomplete": "normal sentences: empty or incomplete"
+ },
+ "table": {
+  "a_joint2|mixed23": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 9.55,
+   "onset_first_bad": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 0.2,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.2,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.08,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.971,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.07,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  },
+  "b_joint3|mixed23": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 8.8,
+   "onset_first_bad": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.04,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 0.96,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.972,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.1,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  },
+  "c_joint2x4then3|mixed23": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 9.41,
+   "onset_first_bad": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 0.7,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.25,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.18,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.04,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.971,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.08,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  },
+  "d_tv3|mixed23": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 9.36,
+   "onset_first_bad": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 0.1,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.2,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.0,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.955,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.07,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  },
+  "e_tv3x4then_joint2|mixed23": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 9.11,
+   "onset_first_bad": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 0.5,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.5,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.16,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.04,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.962,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.1,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 1.0,
+    "n": 1
+   }
+  },
+  "f_vt_t3_v1|mixed23": {
+   "branches_per_frame": 3,
+   "gen_s_mean_harness": 9.45,
+   "onset_first_bad": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 0.1,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.25,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.28,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 0.96,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.945,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.06,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  },
+  "g_served_orig_short_safe|mixed23": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 8.69,
+   "onset_first_bad": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.06,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.0,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.973,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.1,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  },
+  "a_joint2|upb23_s1": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 9.53,
+   "onset_first_bad": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.25,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.34,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.28,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.978,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.1,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 1.0,
+    "n": 1
+   }
+  },
+  "b_joint3|upb23_s1": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 9.38,
+   "onset_first_bad": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 0.9,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.3,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.24,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.973,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.06,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  },
+  "c_joint2x4then3|upb23_s1": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 9.38,
+   "onset_first_bad": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 0.9,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.24,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.28,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.976,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.09,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  },
+  "d_tv3|upb23_s1": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 9.34,
+   "onset_first_bad": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 0.1,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.22,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.0,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.961,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.1,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  },
+  "e_tv3x4then_joint2|upb23_s1": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 9.94,
+   "onset_first_bad": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 0.1,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.44,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.12,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.972,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.11,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  },
+  "f_vt_t3_v1|upb23_s1": {
+   "branches_per_frame": 3,
+   "gen_s_mean_harness": 9.44,
+   "onset_first_bad": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 0.2,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.34,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.12,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.948,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.08,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  },
+  "g_served_orig_short_safe|upb23_s1": {
+   "branches_per_frame": 2,
+   "gen_s_mean_harness": 9.36,
+   "onset_first_bad": {
+    "mean": 1.0,
+    "n": 1
+   },
+   "onset_first_bad_words": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_leak": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_any": {
+    "mean": 0.0,
+    "n": 1
+   },
+   "echo_per": {
+    "mean": 0.9,
+    "n": 1
+   },
+   "empty": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "incomplete": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "trail>0.6": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "cap": {
+    "mean": 0.0,
+    "n": 4
+   },
+   "dur_s": {
+    "mean": 3.28,
+    "n": 4
+   },
+   "dur_short_s": {
+    "mean": 1.2,
+    "n": 2
+   },
+   "voice_cos": {
+    "mean": 0.971,
+    "n": 4
+   },
+   "sent_per_cal": {
+    "mean": 0.06,
+    "n": 1
+   },
+   "sent_per_other": {
+    "mean": null,
+    "n": 0
+   },
+   "sent_empty_or_incomplete": {
+    "mean": 0.0,
+    "n": 1
+   }
+  }
+ },
+ "paired": {
+  "b_joint3-a_joint2|mixed23|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-a_joint2|mixed23|onset_first_bad_words": [
+   1.0,
+   1.0,
+   1.0,
+   1
+  ],
+  "b_joint3-a_joint2|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-a_joint2|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-a_joint2|mixed23|echo_per": [
+   0.8,
+   0.8,
+   0.8,
+   1
+  ],
+  "b_joint3-a_joint2|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-a_joint2|mixed23|incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-a_joint2|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-a_joint2|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-a_joint2|mixed23|dur_s": [
+   -0.16,
+   -0.22,
+   -0.1,
+   4
+  ],
+  "b_joint3-a_joint2|mixed23|dur_short_s": [
+   -0.12,
+   -0.16,
+   -0.08,
+   2
+  ],
+  "b_joint3-a_joint2|mixed23|voice_cos": [
+   0.001,
+   -0.004,
+   0.006,
+   4
+  ],
+  "b_joint3-a_joint2|mixed23|sent_per_cal": [
+   0.03,
+   0.03,
+   0.03,
+   1
+  ],
+  "b_joint3-a_joint2|mixed23|sent_per_other": null,
+  "b_joint3-a_joint2|mixed23|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|echo_per": [
+   0.5,
+   0.5,
+   0.5,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|incomplete": [
+   0.25,
+   0.0,
+   0.75,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|dur_s": [
+   -0.02,
+   -0.06,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|dur_short_s": [
+   -0.04,
+   -0.08,
+   0.0,
+   2
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|voice_cos": [
+   -0.0,
+   -0.006,
+   0.004,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|sent_per_cal": [
+   0.01,
+   0.01,
+   0.01,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|mixed23|sent_per_other": null,
+  "c_joint2x4then3-a_joint2|mixed23|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-a_joint2|mixed23|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "d_tv3-a_joint2|mixed23|onset_first_bad_words": [
+   1.0,
+   1.0,
+   1.0,
+   1
+  ],
+  "d_tv3-a_joint2|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-a_joint2|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-a_joint2|mixed23|echo_per": [
+   -0.1,
+   -0.1,
+   -0.1,
+   1
+  ],
+  "d_tv3-a_joint2|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-a_joint2|mixed23|incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-a_joint2|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-a_joint2|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-a_joint2|mixed23|dur_s": [
+   0.0,
+   -0.12,
+   0.12,
+   4
+  ],
+  "d_tv3-a_joint2|mixed23|dur_short_s": [
+   -0.08,
+   -0.16,
+   0.0,
+   2
+  ],
+  "d_tv3-a_joint2|mixed23|voice_cos": [
+   -0.016,
+   -0.024,
+   -0.007,
+   4
+  ],
+  "d_tv3-a_joint2|mixed23|sent_per_cal": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-a_joint2|mixed23|sent_per_other": null,
+  "d_tv3-a_joint2|mixed23|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|onset_first_bad_words": [
+   1.0,
+   1.0,
+   1.0,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|echo_per": [
+   0.3,
+   0.3,
+   0.3,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|incomplete": [
+   0.5,
+   0.0,
+   1.0,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|dur_s": [
+   -0.04,
+   -0.08,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|dur_short_s": [
+   -0.04,
+   -0.08,
+   0.0,
+   2
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|voice_cos": [
+   -0.009,
+   -0.011,
+   -0.005,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|sent_per_cal": [
+   0.03,
+   0.03,
+   0.03,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|mixed23|sent_per_other": null,
+  "e_tv3x4then_joint2-a_joint2|mixed23|sent_empty_or_incomplete": [
+   1.0,
+   1.0,
+   1.0,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|echo_per": [
+   -0.1,
+   -0.1,
+   -0.1,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|incomplete": [
+   0.25,
+   0.0,
+   0.75,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|dur_s": [
+   0.08,
+   -0.16,
+   0.5,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|dur_short_s": [
+   -0.12,
+   -0.16,
+   -0.08,
+   2
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|voice_cos": [
+   -0.026,
+   -0.054,
+   -0.003,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|sent_per_cal": [
+   -0.01,
+   -0.01,
+   -0.01,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|mixed23|sent_per_other": null,
+  "f_vt_t3_v1-a_joint2|mixed23|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|onset_first_bad_words": [
+   1.0,
+   1.0,
+   1.0,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|echo_per": [
+   0.8,
+   0.8,
+   0.8,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|dur_s": [
+   -0.14,
+   -0.22,
+   -0.08,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|dur_short_s": [
+   -0.08,
+   -0.08,
+   -0.08,
+   2
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|voice_cos": [
+   0.002,
+   -0.003,
+   0.006,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|sent_per_cal": [
+   0.03,
+   0.03,
+   0.03,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|mixed23|sent_per_other": null,
+  "g_served_orig_short_safe-a_joint2|mixed23|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-a_joint2|upb23_s1|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-a_joint2|upb23_s1|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-a_joint2|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-a_joint2|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-a_joint2|upb23_s1|echo_per": [
+   -0.1,
+   -0.1,
+   -0.1,
+   1
+  ],
+  "b_joint3-a_joint2|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-a_joint2|upb23_s1|incomplete": [
+   -0.25,
+   -0.75,
+   0.0,
+   4
+  ],
+  "b_joint3-a_joint2|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-a_joint2|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-a_joint2|upb23_s1|dur_s": [
+   -0.04,
+   -0.18,
+   0.08,
+   4
+  ],
+  "b_joint3-a_joint2|upb23_s1|dur_short_s": [
+   -0.04,
+   -0.24,
+   0.16,
+   2
+  ],
+  "b_joint3-a_joint2|upb23_s1|voice_cos": [
+   -0.005,
+   -0.014,
+   0.006,
+   4
+  ],
+  "b_joint3-a_joint2|upb23_s1|sent_per_cal": [
+   -0.04,
+   -0.04,
+   -0.04,
+   1
+  ],
+  "b_joint3-a_joint2|upb23_s1|sent_per_other": null,
+  "b_joint3-a_joint2|upb23_s1|sent_empty_or_incomplete": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|onset_first_bad_words": [
+   1.0,
+   1.0,
+   1.0,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|echo_per": [
+   -0.1,
+   -0.1,
+   -0.1,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|incomplete": [
+   -0.25,
+   -0.75,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|dur_s": [
+   -0.1,
+   -0.3,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|dur_short_s": [
+   0.0,
+   0.0,
+   0.0,
+   2
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|voice_cos": [
+   -0.002,
+   -0.007,
+   0.005,
+   4
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|sent_per_cal": [
+   -0.01,
+   -0.01,
+   -0.01,
+   1
+  ],
+  "c_joint2x4then3-a_joint2|upb23_s1|sent_per_other": null,
+  "c_joint2x4then3-a_joint2|upb23_s1|sent_empty_or_incomplete": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "d_tv3-a_joint2|upb23_s1|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "d_tv3-a_joint2|upb23_s1|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-a_joint2|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-a_joint2|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-a_joint2|upb23_s1|echo_per": [
+   -0.9,
+   -0.9,
+   -0.9,
+   1
+  ],
+  "d_tv3-a_joint2|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-a_joint2|upb23_s1|incomplete": [
+   -0.25,
+   -0.75,
+   0.0,
+   4
+  ],
+  "d_tv3-a_joint2|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-a_joint2|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-a_joint2|upb23_s1|dur_s": [
+   -0.12,
+   -0.36,
+   0.04,
+   4
+  ],
+  "d_tv3-a_joint2|upb23_s1|dur_short_s": [
+   -0.28,
+   -0.48,
+   -0.08,
+   2
+  ],
+  "d_tv3-a_joint2|upb23_s1|voice_cos": [
+   -0.017,
+   -0.031,
+   -0.0,
+   4
+  ],
+  "d_tv3-a_joint2|upb23_s1|sent_per_cal": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-a_joint2|upb23_s1|sent_per_other": null,
+  "d_tv3-a_joint2|upb23_s1|sent_empty_or_incomplete": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|echo_per": [
+   -0.9,
+   -0.9,
+   -0.9,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|incomplete": [
+   -0.25,
+   -0.75,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|dur_s": [
+   0.1,
+   -0.24,
+   0.38,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|dur_short_s": [
+   -0.16,
+   -0.4,
+   0.08,
+   2
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|voice_cos": [
+   -0.006,
+   -0.015,
+   0.002,
+   4
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|sent_per_cal": [
+   0.01,
+   0.01,
+   0.01,
+   1
+  ],
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|sent_per_other": null,
+  "e_tv3x4then_joint2-a_joint2|upb23_s1|sent_empty_or_incomplete": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|onset_first_bad_words": [
+   1.0,
+   1.0,
+   1.0,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|echo_per": [
+   -0.8,
+   -0.8,
+   -0.8,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|incomplete": [
+   -0.25,
+   -0.75,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|dur_s": [
+   0.0,
+   -0.28,
+   0.36,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|dur_short_s": [
+   -0.16,
+   -0.32,
+   0.0,
+   2
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|voice_cos": [
+   -0.03,
+   -0.066,
+   -0.004,
+   4
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|sent_per_cal": [
+   -0.02,
+   -0.02,
+   -0.02,
+   1
+  ],
+  "f_vt_t3_v1-a_joint2|upb23_s1|sent_per_other": null,
+  "f_vt_t3_v1-a_joint2|upb23_s1|sent_empty_or_incomplete": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|echo_per": [
+   -0.1,
+   -0.1,
+   -0.1,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|incomplete": [
+   -0.25,
+   -0.75,
+   0.0,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|dur_s": [
+   -0.06,
+   -0.32,
+   0.16,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|dur_short_s": [
+   -0.08,
+   -0.4,
+   0.24,
+   2
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|voice_cos": [
+   -0.007,
+   -0.02,
+   0.006,
+   4
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|sent_per_cal": [
+   -0.04,
+   -0.04,
+   -0.04,
+   1
+  ],
+  "g_served_orig_short_safe-a_joint2|upb23_s1|sent_per_other": null,
+  "g_served_orig_short_safe-a_joint2|upb23_s1|sent_empty_or_incomplete": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|onset_first_bad_words": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|echo_per": [
+   -0.8,
+   -0.8,
+   -0.8,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|dur_s": [
+   0.14,
+   0.08,
+   0.2,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|dur_short_s": [
+   0.08,
+   0.08,
+   0.08,
+   2
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|voice_cos": [
+   -0.002,
+   -0.006,
+   0.003,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|sent_per_cal": [
+   -0.03,
+   -0.03,
+   -0.03,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|mixed23|sent_per_other": null,
+  "a_joint2-g_served_orig_short_safe|mixed23|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|echo_per": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|dur_s": [
+   -0.02,
+   -0.06,
+   0.0,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|dur_short_s": [
+   -0.04,
+   -0.08,
+   0.0,
+   2
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|voice_cos": [
+   -0.0,
+   -0.001,
+   0.0,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|sent_per_cal": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|mixed23|sent_per_other": null,
+  "b_joint3-g_served_orig_short_safe|mixed23|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|onset_first_bad_words": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|echo_per": [
+   -0.3,
+   -0.3,
+   -0.3,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|incomplete": [
+   0.25,
+   0.0,
+   0.75,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|dur_s": [
+   0.12,
+   0.04,
+   0.2,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|dur_short_s": [
+   0.04,
+   0.0,
+   0.08,
+   2
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|voice_cos": [
+   -0.002,
+   -0.007,
+   0.003,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|sent_per_cal": [
+   -0.02,
+   -0.02,
+   -0.02,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|sent_per_other": null,
+  "c_joint2x4then3-g_served_orig_short_safe|mixed23|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|echo_per": [
+   -0.9,
+   -0.9,
+   -0.9,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|dur_s": [
+   0.14,
+   -0.02,
+   0.32,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|dur_short_s": [
+   0.0,
+   -0.08,
+   0.08,
+   2
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|voice_cos": [
+   -0.018,
+   -0.028,
+   -0.009,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|sent_per_cal": [
+   -0.03,
+   -0.03,
+   -0.03,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|mixed23|sent_per_other": null,
+  "d_tv3-g_served_orig_short_safe|mixed23|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|echo_per": [
+   -0.5,
+   -0.5,
+   -0.5,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|incomplete": [
+   0.5,
+   0.0,
+   1.0,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|dur_s": [
+   0.1,
+   0.02,
+   0.2,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|dur_short_s": [
+   0.04,
+   0.0,
+   0.08,
+   2
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|voice_cos": [
+   -0.011,
+   -0.017,
+   -0.004,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|sent_per_cal": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|sent_per_other": null,
+  "e_tv3x4then_joint2-g_served_orig_short_safe|mixed23|sent_empty_or_incomplete": [
+   1.0,
+   1.0,
+   1.0,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|onset_first_bad_words": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|echo_per": [
+   -0.9,
+   -0.9,
+   -0.9,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|incomplete": [
+   0.25,
+   0.0,
+   0.75,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|dur_s": [
+   0.22,
+   -0.06,
+   0.72,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|dur_short_s": [
+   -0.04,
+   -0.08,
+   0.0,
+   2
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|voice_cos": [
+   -0.028,
+   -0.058,
+   -0.007,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|sent_per_cal": [
+   -0.04,
+   -0.04,
+   -0.04,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|sent_per_other": null,
+  "f_vt_t3_v1-g_served_orig_short_safe|mixed23|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|echo_per": [
+   0.1,
+   0.1,
+   0.1,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|incomplete": [
+   0.25,
+   0.0,
+   0.75,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|dur_s": [
+   0.06,
+   -0.18,
+   0.3,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|dur_short_s": [
+   0.08,
+   -0.24,
+   0.4,
+   2
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|voice_cos": [
+   0.007,
+   -0.006,
+   0.02,
+   4
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|sent_per_cal": [
+   0.04,
+   0.04,
+   0.04,
+   1
+  ],
+  "a_joint2-g_served_orig_short_safe|upb23_s1|sent_per_other": null,
+  "a_joint2-g_served_orig_short_safe|upb23_s1|sent_empty_or_incomplete": [
+   1.0,
+   1.0,
+   1.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|echo_per": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|dur_s": [
+   0.02,
+   -0.06,
+   0.12,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|dur_short_s": [
+   0.04,
+   -0.08,
+   0.16,
+   2
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|voice_cos": [
+   0.002,
+   -0.001,
+   0.006,
+   4
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|sent_per_cal": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "b_joint3-g_served_orig_short_safe|upb23_s1|sent_per_other": null,
+  "b_joint3-g_served_orig_short_safe|upb23_s1|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|onset_first_bad_words": [
+   1.0,
+   1.0,
+   1.0,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|echo_per": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|dur_s": [
+   -0.04,
+   -0.28,
+   0.24,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|dur_short_s": [
+   0.08,
+   -0.24,
+   0.4,
+   2
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|voice_cos": [
+   0.005,
+   -0.001,
+   0.016,
+   4
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|sent_per_cal": [
+   0.03,
+   0.03,
+   0.03,
+   1
+  ],
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|sent_per_other": null,
+  "c_joint2x4then3-g_served_orig_short_safe|upb23_s1|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|echo_per": [
+   -0.8,
+   -0.8,
+   -0.8,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|dur_s": [
+   -0.06,
+   -0.24,
+   0.1,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|dur_short_s": [
+   -0.2,
+   -0.32,
+   -0.08,
+   2
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|voice_cos": [
+   -0.01,
+   -0.024,
+   0.001,
+   4
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|sent_per_cal": [
+   0.04,
+   0.04,
+   0.04,
+   1
+  ],
+  "d_tv3-g_served_orig_short_safe|upb23_s1|sent_per_other": null,
+  "d_tv3-g_served_orig_short_safe|upb23_s1|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|onset_first_bad": [
+   -1.0,
+   -1.0,
+   -1.0,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|onset_first_bad_words": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|echo_per": [
+   -0.8,
+   -0.8,
+   -0.8,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|dur_s": [
+   0.16,
+   -0.12,
+   0.42,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|dur_short_s": [
+   -0.08,
+   -0.16,
+   0.0,
+   2
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|voice_cos": [
+   0.0,
+   -0.01,
+   0.011,
+   4
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|sent_per_cal": [
+   0.05,
+   0.05,
+   0.05,
+   1
+  ],
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|sent_per_other": null,
+  "e_tv3x4then_joint2-g_served_orig_short_safe|upb23_s1|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|onset_first_bad": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|onset_first_bad_words": [
+   1.0,
+   1.0,
+   1.0,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|echo_leak": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|echo_any": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|echo_per": [
+   -0.7,
+   -0.7,
+   -0.7,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|empty": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|trail>0.6": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|cap": [
+   0.0,
+   0.0,
+   0.0,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|dur_s": [
+   0.06,
+   -0.24,
+   0.42,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|dur_short_s": [
+   -0.08,
+   -0.24,
+   0.08,
+   2
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|voice_cos": [
+   -0.023,
+   -0.06,
+   0.004,
+   4
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|sent_per_cal": [
+   0.02,
+   0.02,
+   0.02,
+   1
+  ],
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|sent_per_other": null,
+  "f_vt_t3_v1-g_served_orig_short_safe|upb23_s1|sent_empty_or_incomplete": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ]
+ },
+ "sets": {
+  "echo": 14,
+  "onset": 14,
+  "sent23": 14,
+  "short": 14
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "schema": "wk-decide/1",
+ "rule": "Weekend DGX2 B25 / B30 dev decision (PREREG_B25.md, PREREG_B30.md). CPU, stdlib.\nInputs: per-candidate frozen cmerge_readout outputs (CAND_DIR/<arm>/CMERGE.json, arm renamed \"cmerge\"), the dev and\nstress triage JSON (wk_triage.py), the parity JSON. Rule per arm:\n  cells     every evaluable deciding cell (8 C-MERGE cells; Tamil usable probes, Kabyle validated positions) PASS\n            (delta d vs single lower 95 >= -.10 and FA rise upper 95 <= .10); a cell whose complete-case and all-item\n            (missing = miss / FA) conclusions differ -> INCONCLUSIVE; no evaluable cell -> INCONCLUSIVE\n  gains     point delta d vs Mixed23 > 0 on kab q|k and ta ɻ|r (ɻ|r not evaluable -> gain unmeasured -> INCONCLUSIVE)\n  clips     dev triage net harm (candidate-only minus reference-only severe flags) upper 95 <= +.05 in every group\n            (ta vs B11, kab vs KC, replay vs Mixed23) and no candidate-only cap / empty / <=3-frame / repeat flag on\n            the named stress keys where Mixed23 is clean; anything else unresolved -> INCONCLUSIVE (needs listening)\n  parity    PASS required, else every arm INCONCLUSIVE\nArm status PASS / PASS_PENDING_LISTEN (only an unconfirmed stress severe signature open) / FAIL (a failing evaluable\ncell or net-harm lower 95 > +.05) / INCONCLUSIVE. Dev mode (default): net-harm upper 95 > +.05 is reported, not blocking\n(\"no known severe harm\"); confirm mode (WK_MODE=confirm, B40): upper 95 must be <= +.05 (supported endpoint). Selection among PASS arms:\nbest worst-cell lower 95 delta d vs single; ties -> larger coefficient sum. Frozen before held-out.",
+ "parity": "PASS",
+ "arms": {
+  "rep": {
+   "status": "FAIL",
+   "why": [
+    "ta|ɻ|r FAIL",
+    "ta|ʈ|t: complete-case PASS vs all-item FAIL",
+    "ta|ɭ|l FAIL",
+    "kab|q|k FAIL",
+    "kab|ðˤ|ð FAIL",
+    "some cells not evaluable / inconclusive: ta|ʈ|t,kab|ħ|h,kab|zˤ|z",
+    "(dev) clip net harm kab upper 95 0.2083 > .05: not excluded, reported",
+    "(dev) clip net harm replay upper 95 0.0833 > .05: not excluded, reported",
+    "(dev) clip net harm ta upper 95 0.0833 > .05: not excluded, reported",
+    "stress candidate-only severe signature (unconfirmed, needs blind listening): ['pl__3492_2857_000019|s12 continuation', 'pl__3492_2857_000012|s11 continuation', 'pl__3492_2857_000038|s12 continuation', 'fr__11954_7727_000042|s12 continuation']"
+   ],
+   "worst_lower_delta_d": -0.05,
+   "gains_vs_base": {
+    "kab|q|k": 0.419,
+    "ta|ɻ|r": 0.564
+   },
+   "clip": "PENDING_LISTEN",
+   "net_harm": {
+    "all": {
+     "n": 168,
+     "units": 168,
+     "net_harm": 0.0238,
+     "ci95": [
+      -0.0417,
+      0.0893
+     ],
+     "cand_only": 22,
+     "ref_only": 18
+    },
+    "kab": {
+     "n": 72,
+     "units": 72,
+     "net_harm": 0.0833,
+     "ci95": [
+      -0.0417,
+      0.2083
+     ],
+     "cand_only": 13,
+     "ref_only": 7
+    },
+    "replay": {
+     "n": 48,
+     "units": 48,
+     "net_harm": -0.0417,
+     "ci95": [
+      -0.1667,
+      0.0833
+     ],
+     "cand_only": 7,
+     "ref_only": 9
+    },
+    "ta": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0,
+     "ci95": [
+      -0.0833,
+      0.0833
+     ],
+     "cand_only": 2,
+     "ref_only": 2
+    }
+   },
+   "stress_severe": [
+    "pl__3492_2857_000019|s12 continuation",
+    "pl__3492_2857_000012|s11 continuation",
+    "pl__3492_2857_000038|s12 continuation",
+    "fr__11954_7727_000042|s12 continuation"
+   ],
+   "cells": {
+    "ta|ɻ|r": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.364,
+      "delta_d_ci95": [
+       -0.636,
+       -0.09
+      ],
+      "delta_fa": 0.0,
+      "delta_fa_ci95": [
+       -0.033,
+       0.034
+      ]
+     },
+     "vs_base_d": 0.564,
+     "units": [
+      11,
+      38
+     ]
+    },
+    "ta|ɖ|d": {
+     "verdict": "PASS",
+     "vs_single": {
+      "delta_d": 0.008,
+      "delta_d_ci95": [
+       -0.05,
+       0.074
+      ],
+      "delta_fa": 0.009,
+      "delta_fa_ci95": [
+       -0.001,
+       0.032
+      ]
+     },
+     "vs_base_d": 0.464,
+     "units": [
+      38,
+      41
+     ]
+    },
+    "ta|ʈ|t": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": {
+      "delta_d": 0.063,
+      "delta_d_ci95": [
+       -0.072,
+       0.218
+      ],
+      "delta_fa": -0.016,
+      "delta_fa_ci95": [
+       -0.04,
+       0.0
+      ]
+     },
+     "vs_base_d": 0.308,
+     "units": [
+      21,
+      38
+     ]
+    },
+    "ta|ɭ|l": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.01,
+      "delta_d_ci95": [
+       -0.16,
+       0.118
+      ],
+      "delta_fa": 0.012,
+      "delta_fa_ci95": [
+       -0.056,
+       0.081
+      ]
+     },
+     "vs_base_d": 0.333,
+     "units": [
+      38,
+      38
+     ]
+    },
+    "kab|q|k": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.261,
+      "delta_d_ci95": [
+       -0.476,
+       -0.083
+      ],
+      "delta_fa": 0.0,
+      "delta_fa_ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "vs_base_d": 0.419,
+     "units": [
+      18,
+      12
+     ]
+    },
+    "kab|ħ|h": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": null,
+     "vs_base_d": null,
+     "units": [
+      13,
+      8
+     ]
+    },
+    "kab|zˤ|z": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": null,
+     "vs_base_d": null,
+     "units": [
+      5,
+      9
+     ]
+    },
+    "kab|ðˤ|ð": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.074,
+      "delta_d_ci95": [
+       -0.192,
+       0.043
+      ],
+      "delta_fa": -0.039,
+      "delta_fa_ci95": [
+       -0.14,
+       0.051
+      ]
+     },
+     "vs_base_d": 0.774,
+     "units": [
+      47,
+      39
+     ]
+    }
+   },
+   "coef_sum": null
+  }
+ },
+ "selected": null,
+ "selected_status": null,
+ "status": "FAIL"
+}

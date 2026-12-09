@@ -1,0 +1,9 @@
+# A31 readout - verdict FAIL
+donor (U7S2) d: {'identity': 0.556, 'pool': 0.446, 'base': 0.133}
+host pooled pool - identity: {'delta_d': -0.019, 'ci95': [-0.067, 0.024], 'rel': '~', 'delta_fa': -0.014, 'delta_fa_ci95': [-0.034, 0.0], 'ci95_voice_cluster': [-0.064, 0.028]}
+preservation gates: {'a': 'PASS', 'b': 'PASS'}
+host_s11: n_pairs 104 {"base": {"d": 0.058, "ci95": [0.01, 0.106], "hit": 0.077, "fa": 0.019}, "a": {"d": 0.106, "ci95": [0.038, 0.173], "hit": 0.125, "fa": 0.019}, "b": {"d": 0.058, "ci95": [0.019, 0.106], "hit": 0.058, "fa": 0.0}}
+host_s12: n_pairs 104 {"base": {"d": 0.01, "ci95": [-0.019, 0.048], "hit": 0.029, "fa": 0.019}, "a": {"d": 0.077, "ci95": [0.019, 0.144], "hit": 0.096, "fa": 0.019}, "b": {"d": 0.087, "ci95": [0.038, 0.144], "hit": 0.096, "fa": 0.01}}
+host_pooled: n_pairs 208 {"base": {"d": 0.034, "ci95": [0.0, 0.072], "hit": 0.053, "fa": 0.019}, "a": {"d": 0.091, "ci95": [0.038, 0.154], "hit": 0.111, "fa": 0.019}, "b": {"d": 0.072, "ci95": [0.034, 0.115], "hit": 0.077, "fa": 0.005}}
+donor or preservation degrades: pool donor d 0.446 vs identity 0.556, gate PASS
+third A31 arm (pool + shared-noise twin margin) not implemented (BLOCKED); host cells calibrated for false alarm only; one seed; serving uses ONE prompt (pool of a single prompt at inference), training pools two; VD control compared descriptively only (A10 b / A31F d on the same panels).

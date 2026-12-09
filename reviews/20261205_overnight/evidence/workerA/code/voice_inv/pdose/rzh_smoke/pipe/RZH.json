@@ -1,0 +1,2422 @@
+{
+ "schema": "pdose/1",
+ "prereg": "regression/voice_inv/PREREG_PDOSE.md",
+ "n_items": 3,
+ "n_speakers": 3,
+ "irrelevant_feature": [
+  "devoiced",
+  1.01415
+ ],
+ "not_generated": [],
+ "skipped_items": 30,
+ "conditions": {
+  "pd:d0.00:s11": {
+   "target_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_rate_missing_as_not_marked": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "target_located": 2,
+   "generated": 3
+  },
+  "pd:d0.00:s12": {
+   "target_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_rate_missing_as_not_marked": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "target_located": 2,
+   "generated": 3
+  },
+  "pd:d0.50:s11": {
+   "target_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_rate_missing_as_not_marked": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "target_located": 2,
+   "generated": 3,
+   "vs": "pd:d0.00:s11",
+   "target_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_score_delta": {
+    "value": 0.7508,
+    "ci95": [
+     0.6561,
+     0.8454
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_score_delta": {
+    "value": 1.0217,
+    "ci95": [
+     0.3565,
+     1.6868
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity_validated_neighbour": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta_validated": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_transitions": {
+    "0->0": 2
+   },
+   "sign_test_speaker_units": {
+    "units": 2,
+    "units_worse": 0,
+    "units_better": 0,
+    "mean_change": 0.0,
+    "p_sign": 1.0
+   },
+   "off_target": {
+    "q_hit": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "k_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "dh_hit": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_items": 2,
+     "n_speakers": 2,
+     "n_tokens_items": 2
+    },
+    "dh_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "other_dh_family": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    }
+   },
+   "duration_delta_s": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "frames_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "tail_p_complete_delta": {
+    "value": 0.0477,
+    "ci95": [
+     0.0,
+     0.0953
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "last_phone_reached_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "hit_max_frames": 2
+  },
+  "pd:d1.00:s11": {
+   "target_rate": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_rate_missing_as_not_marked": {
+    "value": 0.3333,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "target_located": 2,
+   "generated": 3,
+   "vs": "pd:d0.00:s11",
+   "target_delta": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_score_delta": {
+    "value": 4.9252,
+    "ci95": [
+     4.5839,
+     5.2664
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_score_delta": {
+    "value": -0.5739,
+    "ci95": [
+     -0.7467,
+     -0.401
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity_validated_neighbour": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta_validated": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_transitions": {
+    "0->0": 1,
+    "0->1": 1
+   },
+   "sign_test_speaker_units": {
+    "units": 2,
+    "units_worse": 0,
+    "units_better": 1,
+    "mean_change": -0.5,
+    "p_sign": 1.0
+   },
+   "off_target": {
+    "q_hit": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "k_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "dh_hit": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_items": 2,
+     "n_speakers": 2,
+     "n_tokens_items": 2
+    },
+    "dh_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "other_dh_family": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    }
+   },
+   "duration_delta_s": {
+    "value": -0.0267,
+    "ci95": [
+     -0.08,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "frames_delta": {
+    "value": -0.3333,
+    "ci95": [
+     -1.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "tail_p_complete_delta": {
+    "value": 0.0888,
+    "ci95": [
+     0.0,
+     0.1776
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "last_phone_reached_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "hit_max_frames": 2
+  },
+  "pd:d1.00:s12": {
+   "target_rate": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_rate_missing_as_not_marked": {
+    "value": 0.6667,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "target_located": 2,
+   "generated": 3,
+   "vs": "pd:d0.00:s12",
+   "target_delta": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_score_delta": {
+    "value": 6.176,
+    "ci95": [
+     4.1106,
+     8.2414
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_score_delta": {
+    "value": -0.1649,
+    "ci95": [
+     -1.2836,
+     0.9538
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity_validated_neighbour": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta_validated": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_transitions": {
+    "0->1": 2
+   },
+   "sign_test_speaker_units": {
+    "units": 2,
+    "units_worse": 0,
+    "units_better": 2,
+    "mean_change": -1.0,
+    "p_sign": 0.5
+   },
+   "off_target": {
+    "q_hit": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "k_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "dh_hit": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_items": 2,
+     "n_speakers": 2,
+     "n_tokens_items": 2
+    },
+    "dh_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "other_dh_family": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    }
+   },
+   "duration_delta_s": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "frames_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "tail_p_complete_delta": {
+    "value": -0.0053,
+    "ci95": [
+     -0.0105,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "last_phone_reached_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "hit_max_frames": 2
+  },
+  "pd:irr:s11": {
+   "target_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_rate_missing_as_not_marked": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "target_located": 2,
+   "generated": 3,
+   "vs": "pd:d0.00:s11",
+   "target_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_score_delta": {
+    "value": -0.1766,
+    "ci95": [
+     -0.3911,
+     0.0379
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_score_delta": {
+    "value": 1.1613,
+    "ci95": [
+     0.4171,
+     1.9055
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity_validated_neighbour": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta_validated": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_transitions": {
+    "0->0": 2
+   },
+   "sign_test_speaker_units": {
+    "units": 2,
+    "units_worse": 0,
+    "units_better": 0,
+    "mean_change": 0.0,
+    "p_sign": 1.0
+   },
+   "off_target": {
+    "q_hit": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "k_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "dh_hit": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_items": 2,
+     "n_speakers": 2,
+     "n_tokens_items": 2
+    },
+    "dh_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "other_dh_family": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    }
+   },
+   "duration_delta_s": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "frames_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "tail_p_complete_delta": {
+    "value": 0.0055,
+    "ci95": [
+     0.0,
+     0.0109
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "last_phone_reached_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "hit_max_frames": 2
+  },
+  "pd:literal:s11": {
+   "target_rate": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_rate_missing_as_not_marked": {
+    "value": 0.3333,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "target_located": 2,
+   "generated": 3,
+   "vs": "pd:d0.00:s11",
+   "target_delta": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_score_delta": {
+    "value": 4.9252,
+    "ci95": [
+     4.5839,
+     5.2664
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_score_delta": {
+    "value": -0.5739,
+    "ci95": [
+     -0.7467,
+     -0.401
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity_validated_neighbour": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta_validated": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_transitions": {
+    "0->0": 1,
+    "0->1": 1
+   },
+   "sign_test_speaker_units": {
+    "units": 2,
+    "units_worse": 0,
+    "units_better": 1,
+    "mean_change": -0.5,
+    "p_sign": 1.0
+   },
+   "off_target": {
+    "q_hit": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "k_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "dh_hit": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_items": 2,
+     "n_speakers": 2,
+     "n_tokens_items": 2
+    },
+    "dh_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "other_dh_family": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    }
+   },
+   "duration_delta_s": {
+    "value": -0.0267,
+    "ci95": [
+     -0.08,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "frames_delta": {
+    "value": -0.3333,
+    "ci95": [
+     -1.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "tail_p_complete_delta": {
+    "value": 0.0888,
+    "ci95": [
+     0.0,
+     0.1776
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "last_phone_reached_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "hit_max_frames": 2
+  },
+  "pd:other:s11": {
+   "target_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_rate": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_rate_missing_as_not_marked": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "target_located": 2,
+   "generated": 3,
+   "vs": "pd:d0.00:s11",
+   "target_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_score_delta": {
+    "value": 1.6933,
+    "ci95": [
+     -1.067,
+     4.4536
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_score_delta": {
+    "value": 7.2723,
+    "ci95": [
+     5.0328,
+     9.5118
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity": {
+    "value": -0.5,
+    "ci95": [
+     -1.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity_validated_neighbour": {
+    "value": -0.5,
+    "ci95": [
+     -1.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta_validated": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_transitions": {
+    "0->0": 2
+   },
+   "sign_test_speaker_units": {
+    "units": 2,
+    "units_worse": 0,
+    "units_better": 0,
+    "mean_change": 0.0,
+    "p_sign": 1.0
+   },
+   "off_target": {
+    "q_hit": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "k_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "dh_hit": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_items": 2,
+     "n_speakers": 2,
+     "n_tokens_items": 2
+    },
+    "dh_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "other_dh_family": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    }
+   },
+   "duration_delta_s": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "frames_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "tail_p_complete_delta": {
+    "value": 0.0602,
+    "ci95": [
+     0.0,
+     0.1204
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "last_phone_reached_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "hit_max_frames": 2
+  },
+  "pd:sham:s11": {
+   "target_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_rate": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_rate_missing_as_not_marked": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "target_located": 2,
+   "generated": 3,
+   "vs": "pd:d0.00:s11",
+   "target_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_score_delta": {
+    "value": 0.667,
+    "ci95": [
+     0.1764,
+     1.1575
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_score_delta": {
+    "value": -0.9723,
+    "ci95": [
+     -1.789,
+     -0.1556
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity_validated_neighbour": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "neighbour_delta_validated": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "target_transitions": {
+    "0->0": 2
+   },
+   "sign_test_speaker_units": {
+    "units": 2,
+    "units_worse": 0,
+    "units_better": 0,
+    "mean_change": 0.0,
+    "p_sign": 1.0
+   },
+   "off_target": {
+    "q_hit": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "k_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "dh_hit": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_items": 2,
+     "n_speakers": 2,
+     "n_tokens_items": 2
+    },
+    "dh_fa": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    },
+    "other_dh_family": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0,
+     "n_tokens_items": 0
+    }
+   },
+   "duration_delta_s": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "frames_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 3,
+    "n_speakers": 3
+   },
+   "tail_p_complete_delta": {
+    "value": 0.0863,
+    "ci95": [
+     0.0,
+     0.1726
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "last_phone_reached_delta": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "hit_max_frames": 2
+  }
+ },
+ "contrasts": {
+  "slope_0_1_judged": {
+   "value": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ],
+   "n_items": 2,
+   "n_speakers": 2,
+   "doses": [
+    0.0,
+    0.5,
+    1.0
+   ]
+  },
+  "slope_0_1_score": {
+   "value": 4.9252,
+   "ci95": [
+    4.5839,
+    5.2664
+   ],
+   "n_items": 2,
+   "n_speakers": 2,
+   "doses": [
+    0.0,
+    0.5,
+    1.0
+   ]
+  },
+  "context_vowel_class": {
+   "central_open": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   }
+  },
+  "context_initial_minus_medial": {
+   "value": null,
+   "ci95": [
+    null,
+    null
+   ],
+   "n_initial": 0,
+   "n_medial": 2
+  },
+  "d1_minus_sham": {
+   "value": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ],
+   "n_items": 2,
+   "n_speakers": 2
+  },
+  "d1_minus_irr": {
+   "value": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ],
+   "n_items": 2,
+   "n_speakers": 2
+  },
+  "d1_minus_other": {
+   "value": 0.5,
+   "ci95": [
+    0.0,
+    1.0
+   ],
+   "n_items": 2,
+   "n_speakers": 2
+  },
+  "stratum_target_initial": {
+   "target_delta": {
+    "value": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "n_items": 0,
+    "n_speakers": 0
+   },
+   "selectivity": {
+    "value": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "n_items": 0,
+    "n_speakers": 0
+   }
+  },
+  "stratum_target_medial": {
+   "target_delta": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   },
+   "selectivity": {
+    "value": 0.5,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "n_items": 2,
+    "n_speakers": 2
+   }
+  },
+  "stratum_neighbour_within_3": {
+   "target_delta": {
+    "value": 0.0,
+    "ci95": [
+     null,
+     null
+    ],
+    "n_items": 1,
+    "n_speakers": 1
+   },
+   "selectivity": {
+    "value": 0.0,
+    "ci95": [
+     null,
+     null
+    ],
+    "n_items": 1,
+    "n_speakers": 1
+   }
+  },
+  "stratum_neighbour_beyond_3": {
+   "target_delta": {
+    "value": 1.0,
+    "ci95": [
+     null,
+     null
+    ],
+    "n_items": 1,
+    "n_speakers": 1
+   },
+   "selectivity": {
+    "value": 1.0,
+    "ci95": [
+     null,
+     null
+    ],
+    "n_items": 1,
+    "n_speakers": 1
+   }
+  }
+ },
+ "readings": [
+  "INCONCLUSIVE: < 20 items with the target located at dose 0 and dose 1",
+  "R7 ACOUSTIC (ESTIMATES, d1 - no-edit twin, Hz): target centroid 589.3738 [-74.2603, 1253.0078], target F2 None [None, None], adjacent vowel F2 153.8772 [76.6982, 231.0562], neighbour centroid 69.0984 [-156.1357, 294.3325], neighbour vowel F2 -447.0068 [-862.282, -31.7317]; sham: adjacent vowel F2 -36.6161 [-85.2905, 12.0583]. Lowering = upper 95 % < 0; descriptive only (uncalibrated estimators)",
+  "scope: probe response only (no listening, no native judgement); one backbone, one encoder"
+ ],
+ "mapping": {
+  "file_abstained_unmapped": 9
+ },
+ "shape": {
+  "judged": {
+   "gains": {
+    "0.0": 0.0,
+    "0.5": 0.0,
+    "1.0": 0.5
+   },
+   "ci_d1": [
+    0.0,
+    1.0
+   ],
+   "shape": "FLAT (no gain shown at dose 1)"
+  },
+  "score": {
+   "gains": {
+    "0.0": 0.0,
+    "0.5": 0.7508,
+    "1.0": 4.9252
+   },
+   "ci_d1": [
+    4.5839,
+    5.2664
+   ],
+   "shape": "GAIN SHOWN, SHAPE UNRESOLVED (only doses [0.0, 0.5, 1.0] measured)"
+  }
+ },
+ "literal": {
+  "items": 3,
+  "features_equal": 3,
+  "seg_ids_equal": 0,
+  "same_length": 3,
+  "encoder_out_max_abs_diff_max": 0.0,
+  "wav_identical": 3,
+  "pairs": 3,
+  "literal_minus_d1": {
+   "value": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n_items": 2,
+   "n_speakers": 2
+  }
+ },
+ "acoustic": {
+  "schema": "pdose-acoustic/1",
+  "estimates": "LPC F2 / centroid: uncalibrated ESTIMATES",
+  "n_measured": 18,
+  "conditions": {
+   "pd:d0.50:s11": {
+    "target|centroid": {
+     "value": 361.7659,
+     "ci95": [
+      -7.9966,
+      731.5283
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target|F2": {
+     "value": -13.5359,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 1,
+     "n_speakers": 1
+    },
+    "target_vowel|centroid": {
+     "value": -14.9619,
+     "ci95": [
+      -87.3687,
+      57.4448
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target_vowel|F2": {
+     "value": -744.5276,
+     "ci95": [
+      -1497.4276,
+      8.3723
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|centroid": {
+     "value": 15.7719,
+     "ci95": [
+      -25.9011,
+      57.4448
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|F2": {
+     "value": -747.4761,
+     "ci95": [
+      -1497.4276,
+      2.4753
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|centroid": {
+     "value": 11.8518,
+     "ci95": [
+      -87.3687,
+      111.0723
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|F2": {
+     "value": 1148.5316,
+     "ci95": [
+      8.3723,
+      2288.6908
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|centroid": {
+     "value": 19.7373,
+     "ci95": [
+      -101.4297,
+      140.9043
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|F2": {
+     "value": 474.1123,
+     "ci95": [
+      -278.6462,
+      1226.8708
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|centroid": {
+     "value": -693.1082,
+     "ci95": [
+      -880.5864,
+      -505.6299
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|F2": {
+     "value": -396.0641,
+     "ci95": [
+      -860.5249,
+      68.3967
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    }
+   },
+   "pd:d1.00:s11": {
+    "target|centroid": {
+     "value": 589.3738,
+     "ci95": [
+      -74.2603,
+      1253.0078
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target|F2": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0
+    },
+    "target_vowel|centroid": {
+     "value": -99.1868,
+     "ci95": [
+      -619.9502,
+      421.5767
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target_vowel|F2": {
+     "value": 153.8772,
+     "ci95": [
+      76.6982,
+      231.0562
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|centroid": {
+     "value": 210.639,
+     "ci95": [
+      -0.2986,
+      421.5767
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|F2": {
+     "value": 608.3552,
+     "ci95": [
+      231.0562,
+      985.6543
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|centroid": {
+     "value": -1079.292,
+     "ci95": [
+      -1538.6338,
+      -619.9502
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|F2": {
+     "value": 32.7216,
+     "ci95": [
+      -11.2551,
+      76.6982
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|centroid": {
+     "value": 69.0984,
+     "ci95": [
+      -156.1357,
+      294.3325
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|F2": {
+     "value": 273.9462,
+     "ci95": [
+      -158.7285,
+      706.6208
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|centroid": {
+     "value": -899.5872,
+     "ci95": [
+      -931.7363,
+      -867.438
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|F2": {
+     "value": -447.0068,
+     "ci95": [
+      -862.282,
+      -31.7317
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    }
+   },
+   "pd:d1.00:s12": {
+    "target|centroid": {
+     "value": 765.8457,
+     "ci95": [
+      27.1094,
+      1504.582
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target|F2": {
+     "value": 212.6316,
+     "ci95": [
+      -236.0476,
+      661.3108
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target_vowel|centroid": {
+     "value": -145.7778,
+     "ci95": [
+      -277.9453,
+      -13.6104
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target_vowel|F2": {
+     "value": 324.615,
+     "ci95": [
+      -255.713,
+      904.9431
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|centroid": {
+     "value": 150.1357,
+     "ci95": [
+      -13.6104,
+      313.8818
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|F2": {
+     "value": 510.2336,
+     "ci95": [
+      -255.713,
+      1276.1803
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|centroid": {
+     "value": -169.4871,
+     "ci95": [
+      -277.9453,
+      -61.0288
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|F2": {
+     "value": 395.9451,
+     "ci95": [
+      -113.0529,
+      904.9431
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|centroid": {
+     "value": 433.0076,
+     "ci95": [
+      426.6777,
+      439.3374
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|F2": {
+     "value": 95.3212,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 1,
+     "n_speakers": 1
+    },
+    "neighbour_vowel|centroid": {
+     "value": 965.1067,
+     "ci95": [
+      346.002,
+      1584.2114
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|F2": {
+     "value": 35.2133,
+     "ci95": [
+      9.334,
+      61.0925
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    }
+   },
+   "pd:irr:s11": {
+    "target|centroid": {
+     "value": 246.8826,
+     "ci95": [
+      85.2153,
+      408.5498
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target|F2": {
+     "value": -5.3916,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 1,
+     "n_speakers": 1
+    },
+    "target_vowel|centroid": {
+     "value": 634.9685,
+     "ci95": [
+      68.3354,
+      1201.6016
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target_vowel|F2": {
+     "value": 46.9349,
+     "ci95": [
+      11.0913,
+      82.7784
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|centroid": {
+     "value": 592.776,
+     "ci95": [
+      -16.0496,
+      1201.6016
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|F2": {
+     "value": 522.4619,
+     "ci95": [
+      11.0913,
+      1033.8325
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|centroid": {
+     "value": 57.7583,
+     "ci95": [
+      47.1812,
+      68.3354
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|F2": {
+     "value": 1124.0013,
+     "ci95": [
+      82.7784,
+      2165.2242
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|centroid": {
+     "value": -99.311,
+     "ci95": [
+      -193.7729,
+      -4.8491
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|F2": {
+     "value": 31.864,
+     "ci95": [
+      -1157.3579,
+      1221.0859
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|centroid": {
+     "value": 151.655,
+     "ci95": [
+      -20.3286,
+      323.6387
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|F2": {
+     "value": -13.9695,
+     "ci95": [
+      -14.7651,
+      -13.1738
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    }
+   },
+   "pd:literal:s11": {
+    "target|centroid": {
+     "value": 589.3738,
+     "ci95": [
+      -74.2603,
+      1253.0078
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target|F2": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0
+    },
+    "target_vowel|centroid": {
+     "value": -99.1868,
+     "ci95": [
+      -619.9502,
+      421.5767
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target_vowel|F2": {
+     "value": 153.8772,
+     "ci95": [
+      76.6982,
+      231.0562
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|centroid": {
+     "value": 210.639,
+     "ci95": [
+      -0.2986,
+      421.5767
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|F2": {
+     "value": 608.3552,
+     "ci95": [
+      231.0562,
+      985.6543
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|centroid": {
+     "value": -1079.292,
+     "ci95": [
+      -1538.6338,
+      -619.9502
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|F2": {
+     "value": 32.7216,
+     "ci95": [
+      -11.2551,
+      76.6982
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|centroid": {
+     "value": 69.0984,
+     "ci95": [
+      -156.1357,
+      294.3325
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|F2": {
+     "value": 273.9462,
+     "ci95": [
+      -158.7285,
+      706.6208
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|centroid": {
+     "value": -899.5872,
+     "ci95": [
+      -931.7363,
+      -867.438
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|F2": {
+     "value": -447.0068,
+     "ci95": [
+      -862.282,
+      -31.7317
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    }
+   },
+   "pd:other:s11": {
+    "target|centroid": {
+     "value": -98.2649,
+     "ci95": [
+      -522.5337,
+      326.0039
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target|F2": {
+     "value": null,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 0,
+     "n_speakers": 0
+    },
+    "target_vowel|centroid": {
+     "value": -283.3269,
+     "ci95": [
+      -1324.04,
+      757.3862
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target_vowel|F2": {
+     "value": 124.8521,
+     "ci95": [
+      -17.3022,
+      267.0063
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|centroid": {
+     "value": 357.6149,
+     "ci95": [
+      -42.1565,
+      757.3862
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|F2": {
+     "value": 461.5253,
+     "ci95": [
+      -17.3022,
+      940.3528
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|centroid": {
+     "value": -646.3735,
+     "ci95": [
+      -1324.04,
+      31.293
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|F2": {
+     "value": 109.5228,
+     "ci95": [
+      -47.9608,
+      267.0063
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|centroid": {
+     "value": 478.1694,
+     "ci95": [
+      460.6221,
+      495.7168
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|F2": {
+     "value": -831.8336,
+     "ci95": [
+      -2316.9954,
+      653.3281
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|centroid": {
+     "value": -1647.1526,
+     "ci95": [
+      -2242.2222,
+      -1052.083
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|F2": {
+     "value": -300.3187,
+     "ci95": [
+      -502.9192,
+      -97.7183
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    }
+   },
+   "pd:sham:s11": {
+    "target|centroid": {
+     "value": 121.27,
+     "ci95": [
+      15.6714,
+      226.8687
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target|F2": {
+     "value": -10.4705,
+     "ci95": [
+      null,
+      null
+     ],
+     "n_items": 1,
+     "n_speakers": 1
+    },
+    "target_vowel|centroid": {
+     "value": -30.1489,
+     "ci95": [
+      -65.4707,
+      5.1729
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "target_vowel|F2": {
+     "value": -36.6161,
+     "ci95": [
+      -85.2905,
+      12.0583
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|centroid": {
+     "value": 71.1488,
+     "ci95": [
+      -65.4707,
+      207.7683
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "before|F2": {
+     "value": 427.5818,
+     "ci95": [
+      -85.2905,
+      940.4541
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|centroid": {
+     "value": -131.2676,
+     "ci95": [
+      -267.708,
+      5.1729
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "after|F2": {
+     "value": 1291.3763,
+     "ci95": [
+      12.0583,
+      2570.6942
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|centroid": {
+     "value": 164.0864,
+     "ci95": [
+      -39.3271,
+      367.5
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour|F2": {
+     "value": 383.3368,
+     "ci95": [
+      -8.5845,
+      775.2581
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|centroid": {
+     "value": -156.9187,
+     "ci95": [
+      -956.562,
+      642.7246
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    },
+    "neighbour_vowel|F2": {
+     "value": -455.2974,
+     "ci95": [
+      -818.6724,
+      -91.9224
+     ],
+     "n_items": 2,
+     "n_speakers": 2
+    }
+   }
+  }
+ }
+}

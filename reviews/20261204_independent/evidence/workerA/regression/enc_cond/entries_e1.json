@@ -1,0 +1,23 @@
+[
+ {
+  "id": "E1-enc-overlap-diag",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/enc_cond/jobs/e1.sh {run_dir}",
+  "depends": [],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE"
+  ],
+  "timeout_s": 3000,
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "OVERLAP_DEPENDENT"
+  ],
+  "fail_statuses": [
+   "NO_EVIDENCE"
+  ],
+  "hypothesis": "Forward-only: do the released UPB-23 seed1/seed2 encoders (distilled on 76.9% rows with prompt = first 5 s of the target) match the frozen teacher better, or lean less on text in the prompt-covered first 5 s, under overlapping conditioning than under clean continuation, beyond the reader-language control? Pre-registered rule in e1_overlap_diag.py docstring. PASS=OVERLAP_DEPENDENT, FAIL=NO_EVIDENCE.",
+  "package": "fable-upb-staging/jobs"
+ }
+]

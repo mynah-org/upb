@@ -1,0 +1,7 @@
+phase done base host 3 / 3 28
+phase done kab_orig host 3 / 3 54
+phase done cmerge host 3 / 3 81
+DONE 9 stopped None s 81
+0 9 {'ok': 1} 1
+{"ok": 9}
+H1_SCORE_DONE

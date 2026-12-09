@@ -1,0 +1,20 @@
+{
+  "id": "B7-access-preserve23",
+  "worker": "dgx1",
+  "run_id": "B7-access-preserve23-20261203T234928Z",
+  "started_at": "2026-12-03T22:49:28.017215+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "ITEMS=10 bash /home/gabriele/fable-upb-staging/jobs/enc_preserve.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/B7-access-preserve23-20261203T234928Z access_table=B7a-access-realign-tableteacher800 access_flow=B7b-access-encoder-flowonly800",
+  "env_keys": [],
+  "timeout_s": 10800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 73"
+  ]
+}
+
+$ ITEMS=10 bash /home/gabriele/fable-upb-staging/jobs/enc_preserve.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/B7-access-preserve23-20261203T234928Z access_table=B7a-access-realign-tableteacher800 access_flow=B7b-access-encoder-flowonly800
+
+lora4000 100 128
+lora4000 120 128
+DONE 1024 language_fallback_error None

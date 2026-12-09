@@ -1,0 +1,437 @@
+0 8008 {'items': 1, 'tokens': 6}
+50 8008 {'items': 51, 'tokens': 229, 'abstained_unmapped': 2, 'flagged_not_scored': 1}
+100 8008 {'items': 101, 'tokens': 464, 'abstained_unmapped': 3, 'flagged_not_scored': 5}
+150 8008 {'items': 151, 'tokens': 714, 'abstained_unmapped': 5, 'flagged_not_scored': 9, 'unlocated': 1}
+200 8008 {'items': 201, 'tokens': 954, 'abstained_unmapped': 5, 'flagged_not_scored': 13, 'unlocated': 1}
+250 8008 {'items': 251, 'tokens': 1219, 'abstained_unmapped': 6, 'flagged_not_scored': 15, 'unlocated': 1}
+300 8008 {'items': 301, 'tokens': 1483, 'abstained_unmapped': 7, 'flagged_not_scored': 15, 'unlocated': 1}
+350 8008 {'items': 351, 'tokens': 1743, 'abstained_unmapped': 9, 'flagged_not_scored': 15, 'unlocated': 1}
+400 8008 {'items': 401, 'tokens': 2002, 'abstained_unmapped': 9, 'flagged_not_scored': 19, 'unlocated': 1}
+450 8008 {'items': 451, 'tokens': 2249, 'abstained_unmapped': 12, 'flagged_not_scored': 23, 'unlocated': 1}
+500 8008 {'items': 501, 'tokens': 2468, 'abstained_unmapped': 14, 'flagged_not_scored': 27, 'unlocated': 1}
+550 8008 {'items': 551, 'tokens': 2726, 'abstained_unmapped': 15, 'flagged_not_scored': 30, 'unlocated': 1}
+600 8008 {'items': 601, 'tokens': 2987, 'abstained_unmapped': 17, 'flagged_not_scored': 34, 'unlocated': 1}
+650 8008 {'items': 651, 'tokens': 3234, 'abstained_unmapped': 18, 'flagged_not_scored': 38, 'unlocated': 1}
+700 8008 {'items': 701, 'tokens': 3471, 'abstained_unmapped': 20, 'flagged_not_scored': 41, 'unlocated': 1}
+750 8008 {'items': 751, 'tokens': 3709, 'abstained_unmapped': 20, 'flagged_not_scored': 43, 'unlocated': 1}
+800 8008 {'items': 801, 'tokens': 3991, 'abstained_unmapped': 22, 'flagged_not_scored': 45, 'unlocated': 1}
+900 8008 {'items': 901, 'tokens': 4513, 'abstained_unmapped': 26, 'flagged_not_scored': 51, 'unlocated': 1}
+950 8008 {'items': 951, 'tokens': 4758, 'abstained_unmapped': 29, 'flagged_not_scored': 54, 'unlocated': 1}
+1000 8008 {'items': 1001, 'tokens': 5022, 'abstained_unmapped': 30, 'flagged_not_scored': 55, 'unlocated': 1}
+1050 8008 {'items': 1051, 'tokens': 5289, 'abstained_unmapped': 30, 'flagged_not_scored': 56, 'unlocated': 1}
+1100 8008 {'items': 1101, 'tokens': 5563, 'abstained_unmapped': 30, 'flagged_not_scored': 57, 'unlocated': 1}
+1150 8008 {'items': 1151, 'tokens': 5789, 'abstained_unmapped': 32, 'flagged_not_scored': 60, 'unlocated': 1}
+1200 8008 {'items': 1201, 'tokens': 5994, 'abstained_unmapped': 36, 'flagged_not_scored': 62, 'unlocated': 1}
+1250 8008 {'items': 1251, 'tokens': 6249, 'abstained_unmapped': 36, 'flagged_not_scored': 62, 'unlocated': 2}
+1300 8008 {'items': 1301, 'tokens': 6493, 'abstained_unmapped': 38, 'flagged_not_scored': 64, 'unlocated': 2}
+1400 8008 {'items': 1401, 'tokens': 6952, 'abstained_unmapped': 40, 'flagged_not_scored': 74, 'unlocated': 4}
+1450 8008 {'items': 1451, 'tokens': 7212, 'abstained_unmapped': 42, 'flagged_not_scored': 78, 'unlocated': 4}
+1500 8008 {'items': 1501, 'tokens': 7432, 'abstained_unmapped': 42, 'flagged_not_scored': 82, 'unlocated': 4}
+1550 8008 {'items': 1551, 'tokens': 7697, 'abstained_unmapped': 42, 'flagged_not_scored': 86, 'unlocated': 4}
+1600 8008 {'items': 1601, 'tokens': 7942, 'abstained_unmapped': 42, 'flagged_not_scored': 87, 'unlocated': 7}
+1650 8008 {'items': 1651, 'tokens': 8216, 'abstained_unmapped': 44, 'flagged_not_scored': 90, 'unlocated': 9}
+1700 8008 {'items': 1701, 'tokens': 8488, 'abstained_unmapped': 44, 'flagged_not_scored': 90, 'unlocated': 9}
+1850 8008 {'items': 1851, 'tokens': 9268, 'abstained_unmapped': 50, 'flagged_not_scored': 91, 'unlocated': 11}
+1900 8008 {'items': 1901, 'tokens': 9517, 'abstained_unmapped': 50, 'flagged_not_scored': 96, 'unlocated': 11}
+1950 8008 {'items': 1951, 'tokens': 9778, 'abstained_unmapped': 50, 'flagged_not_scored': 98, 'unlocated': 11}
+2000 8008 {'items': 2001, 'tokens': 9999, 'abstained_unmapped': 56, 'flagged_not_scored': 102, 'unlocated': 12}
+2050 8008 {'items': 2051, 'tokens': 10274, 'abstained_unmapped': 56, 'flagged_not_scored': 106, 'unlocated': 12}
+2100 8008 {'items': 2101, 'tokens': 10487, 'abstained_unmapped': 58, 'flagged_not_scored': 110, 'unlocated': 14}
+2150 8008 {'items': 2151, 'tokens': 10715, 'abstained_unmapped': 60, 'flagged_not_scored': 114, 'unlocated': 15}
+2200 8008 {'items': 2201, 'tokens': 10974, 'abstained_unmapped': 60, 'flagged_not_scored': 116, 'unlocated': 17}
+2250 8008 {'items': 2251, 'tokens': 11228, 'abstained_unmapped': 62, 'flagged_not_scored': 120, 'unlocated': 18}
+2350 8008 {'items': 2351, 'tokens': 11745, 'abstained_unmapped': 66, 'flagged_not_scored': 128, 'unlocated': 18}
+2400 8008 {'items': 2401, 'tokens': 12011, 'abstained_unmapped': 66, 'flagged_not_scored': 130, 'unlocated': 18}
+2450 8008 {'items': 2451, 'tokens': 12237, 'abstained_unmapped': 68, 'flagged_not_scored': 136, 'unlocated': 18}
+2500 8008 {'items': 2501, 'tokens': 12474, 'abstained_unmapped': 70, 'flagged_not_scored': 138, 'unlocated': 19}
+2550 8008 {'items': 2551, 'tokens': 12707, 'abstained_unmapped': 72, 'flagged_not_scored': 142, 'unlocated': 19}
+2600 8008 {'items': 2601, 'tokens': 12956, 'abstained_unmapped': 72, 'flagged_not_scored': 144, 'unlocated': 20}
+2650 8008 {'items': 2651, 'tokens': 13200, 'abstained_unmapped': 72, 'flagged_not_scored': 146, 'unlocated': 21}
+2700 8008 {'items': 2701, 'tokens': 13475, 'abstained_unmapped': 76, 'flagged_not_scored': 146, 'unlocated': 22}
+2750 8008 {'items': 2751, 'tokens': 13765, 'abstained_unmapped': 76, 'flagged_not_scored': 150, 'unlocated': 22}
+2800 8008 {'items': 2801, 'tokens': 14032, 'abstained_unmapped': 78, 'flagged_not_scored': 155, 'unlocated': 22}
+2850 8008 {'items': 2851, 'tokens': 14299, 'abstained_unmapped': 80, 'flagged_not_scored': 159, 'unlocated': 25}
+2900 8008 {'items': 2901, 'tokens': 14537, 'abstained_unmapped': 84, 'flagged_not_scored': 162, 'unlocated': 25}
+2950 8008 {'items': 2951, 'tokens': 14783, 'abstained_unmapped': 84, 'flagged_not_scored': 162, 'unlocated': 27}
+3000 8008 {'items': 3001, 'tokens': 15085, 'abstained_unmapped': 84, 'flagged_not_scored': 168, 'unlocated': 27}
+3050 8008 {'items': 3051, 'tokens': 15271, 'abstained_unmapped': 90, 'flagged_not_scored': 168, 'unlocated': 27}
+3100 8008 {'items': 3101, 'tokens': 15550, 'abstained_unmapped': 92, 'flagged_not_scored': 168, 'unlocated': 27}
+3150 8008 {'items': 3151, 'tokens': 15799, 'abstained_unmapped': 92, 'flagged_not_scored': 170, 'unlocated': 29}
+3200 8008 {'items': 3201, 'tokens': 16051, 'abstained_unmapped': 92, 'flagged_not_scored': 172, 'unlocated': 29}
+3250 8008 {'items': 3251, 'tokens': 16336, 'abstained_unmapped': 92, 'flagged_not_scored': 172, 'unlocated': 30}
+3300 8008 {'items': 3301, 'tokens': 16632, 'abstained_unmapped': 92, 'flagged_not_scored': 172, 'unlocated': 30}
+3350 8008 {'items': 3351, 'tokens': 16873, 'abstained_unmapped': 92, 'flagged_not_scored': 174, 'unlocated': 31}
+3400 8008 {'items': 3401, 'tokens': 17099, 'abstained_unmapped': 96, 'flagged_not_scored': 180, 'unlocated': 32}
+3450 8008 {'items': 3451, 'tokens': 17341, 'abstained_unmapped': 96, 'flagged_not_scored': 180, 'unlocated': 33}
+3500 8008 {'items': 3501, 'tokens': 17558, 'abstained_unmapped': 100, 'flagged_not_scored': 182, 'unlocated': 33}
+3550 8008 {'items': 3551, 'tokens': 17790, 'abstained_unmapped': 100, 'flagged_not_scored': 184, 'unlocated': 33}
+3600 8008 {'items': 3601, 'tokens': 18054, 'abstained_unmapped': 102, 'flagged_not_scored': 186, 'unlocated': 33}
+3650 8008 {'items': 3651, 'tokens': 18260, 'abstained_unmapped': 104, 'flagged_not_scored': 191, 'unlocated': 33}
+3750 8008 {'items': 3751, 'tokens': 18758, 'abstained_unmapped': 106, 'flagged_not_scored': 198, 'unlocated': 33}
+3800 8008 {'items': 3801, 'tokens': 19012, 'abstained_unmapped': 106, 'flagged_not_scored': 202, 'unlocated': 33}
+3850 8008 {'items': 3851, 'tokens': 19267, 'abstained_unmapped': 106, 'flagged_not_scored': 206, 'unlocated': 33}
+3900 8008 {'items': 3901, 'tokens': 19522, 'abstained_unmapped': 106, 'flagged_not_scored': 208, 'unlocated': 33}
+3950 8008 {'items': 3951, 'tokens': 19773, 'abstained_unmapped': 108, 'flagged_not_scored': 210, 'unlocated': 33}
+4000 8008 {'items': 4001, 'tokens': 20072, 'abstained_unmapped': 108, 'flagged_not_scored': 210, 'unlocated': 33}
+4050 8008 {'items': 4051, 'tokens': 20299, 'abstained_unmapped': 112, 'flagged_not_scored': 210, 'unlocated': 33}
+4100 8008 {'items': 4101, 'tokens': 20563, 'abstained_unmapped': 114, 'flagged_not_scored': 210, 'unlocated': 33}
+4150 8008 {'items': 4151, 'tokens': 20836, 'abstained_unmapped': 114, 'flagged_not_scored': 214, 'unlocated': 33}
+4200 8008 {'items': 4201, 'tokens': 21082, 'abstained_unmapped': 114, 'flagged_not_scored': 216, 'unlocated': 33}
+4250 8008 {'items': 4251, 'tokens': 21341, 'abstained_unmapped': 116, 'flagged_not_scored': 218, 'unlocated': 34}
+4300 8008 {'items': 4301, 'tokens': 21585, 'abstained_unmapped': 120, 'flagged_not_scored': 224, 'unlocated': 34}
+4350 8008 {'items': 4351, 'tokens': 21812, 'abstained_unmapped': 122, 'flagged_not_scored': 226, 'unlocated': 34}
+4400 8008 {'items': 4401, 'tokens': 22037, 'abstained_unmapped': 124, 'flagged_not_scored': 232, 'unlocated': 34}
+4450 8008 {'items': 4451, 'tokens': 22297, 'abstained_unmapped': 124, 'flagged_not_scored': 234, 'unlocated': 34}
+4500 8008 {'items': 4501, 'tokens': 22545, 'abstained_unmapped': 126, 'flagged_not_scored': 238, 'unlocated': 34}
+4550 8008 {'items': 4551, 'tokens': 22808, 'abstained_unmapped': 126, 'flagged_not_scored': 240, 'unlocated': 34}
+4650 8008 {'items': 4651, 'tokens': 23317, 'abstained_unmapped': 130, 'flagged_not_scored': 248, 'unlocated': 34}
+4700 8008 {'items': 4701, 'tokens': 23586, 'abstained_unmapped': 130, 'flagged_not_scored': 252, 'unlocated': 34}
+4750 8008 {'items': 4751, 'tokens': 23825, 'abstained_unmapped': 132, 'flagged_not_scored': 256, 'unlocated': 34}
+4800 8008 {'items': 4801, 'tokens': 24047, 'abstained_unmapped': 134, 'flagged_not_scored': 258, 'unlocated': 36}
+4850 8008 {'items': 4851, 'tokens': 24269, 'abstained_unmapped': 136, 'flagged_not_scored': 262, 'unlocated': 36}
+4900 8008 {'items': 4901, 'tokens': 24527, 'abstained_unmapped': 136, 'flagged_not_scored': 264, 'unlocated': 36}
+4950 8008 {'items': 4951, 'tokens': 24763, 'abstained_unmapped': 138, 'flagged_not_scored': 266, 'unlocated': 36}
+5000 8008 {'items': 5001, 'tokens': 25057, 'abstained_unmapped': 140, 'flagged_not_scored': 266, 'unlocated': 36}
+5050 8008 {'items': 5051, 'tokens': 25345, 'abstained_unmapped': 140, 'flagged_not_scored': 270, 'unlocated': 36}
+5100 8008 {'items': 5101, 'tokens': 25616, 'abstained_unmapped': 142, 'flagged_not_scored': 276, 'unlocated': 36}
+5150 8008 {'items': 5151, 'tokens': 25887, 'abstained_unmapped': 144, 'flagged_not_scored': 281, 'unlocated': 36}
+5200 8008 {'items': 5201, 'tokens': 26121, 'abstained_unmapped': 148, 'flagged_not_scored': 282, 'unlocated': 36}
+5250 8008 {'items': 5251, 'tokens': 26419, 'abstained_unmapped': 148, 'flagged_not_scored': 282, 'unlocated': 36}
+5300 8008 {'items': 5301, 'tokens': 26643, 'abstained_unmapped': 152, 'flagged_not_scored': 288, 'unlocated': 36}
+5350 8008 {'items': 5351, 'tokens': 26875, 'abstained_unmapped': 154, 'flagged_not_scored': 288, 'unlocated': 37}
+5400 8008 {'items': 5401, 'tokens': 27157, 'abstained_unmapped': 156, 'flagged_not_scored': 288, 'unlocated': 37}
+5450 8008 {'items': 5451, 'tokens': 27375, 'abstained_unmapped': 156, 'flagged_not_scored': 290, 'unlocated': 37}
+5500 8008 {'items': 5501, 'tokens': 27639, 'abstained_unmapped': 156, 'flagged_not_scored': 292, 'unlocated': 37}
+5550 8008 {'items': 5551, 'tokens': 27952, 'abstained_unmapped': 156, 'flagged_not_scored': 292, 'unlocated': 37}
+5600 8008 {'items': 5601, 'tokens': 28227, 'abstained_unmapped': 156, 'flagged_not_scored': 292, 'unlocated': 37}
+5650 8008 {'items': 5651, 'tokens': 28434, 'abstained_unmapped': 156, 'flagged_not_scored': 300, 'unlocated': 37}
+5700 8008 {'items': 5701, 'tokens': 28684, 'abstained_unmapped': 160, 'flagged_not_scored': 300, 'unlocated': 37}
+5750 8008 {'items': 5751, 'tokens': 28914, 'abstained_unmapped': 160, 'flagged_not_scored': 300, 'unlocated': 37}
+5800 8008 {'items': 5801, 'tokens': 29139, 'abstained_unmapped': 164, 'flagged_not_scored': 302, 'unlocated': 37}
+5850 8008 {'items': 5851, 'tokens': 29376, 'abstained_unmapped': 166, 'flagged_not_scored': 304, 'unlocated': 37}
+5900 8008 {'items': 5901, 'tokens': 29644, 'abstained_unmapped': 166, 'flagged_not_scored': 308, 'unlocated': 37}
+5950 8008 {'items': 5951, 'tokens': 29852, 'abstained_unmapped': 168, 'flagged_not_scored': 312, 'unlocated': 37}
+6000 8008 {'items': 6001, 'tokens': 30117, 'abstained_unmapped': 170, 'flagged_not_scored': 314, 'unlocated': 37}
+6050 8008 {'items': 6051, 'tokens': 30340, 'abstained_unmapped': 170, 'flagged_not_scored': 318, 'unlocated': 37}
+6100 8008 {'items': 6101, 'tokens': 30592, 'abstained_unmapped': 170, 'flagged_not_scored': 324, 'unlocated': 37}
+6150 8008 {'items': 6151, 'tokens': 30849, 'abstained_unmapped': 170, 'flagged_not_scored': 326, 'unlocated': 37}
+6200 8008 {'items': 6201, 'tokens': 31121, 'abstained_unmapped': 170, 'flagged_not_scored': 330, 'unlocated': 37}
+6250 8008 {'items': 6251, 'tokens': 31357, 'abstained_unmapped': 172, 'flagged_not_scored': 330, 'unlocated': 37}
+6300 8008 {'items': 6301, 'tokens': 31651, 'abstained_unmapped': 174, 'flagged_not_scored': 330, 'unlocated': 37}
+6350 8008 {'items': 6351, 'tokens': 31897, 'abstained_unmapped': 176, 'flagged_not_scored': 330, 'unlocated': 37}
+6400 8008 {'items': 6401, 'tokens': 32148, 'abstained_unmapped': 178, 'flagged_not_scored': 330, 'unlocated': 37}
+6450 8008 {'items': 6451, 'tokens': 32416, 'abstained_unmapped': 178, 'flagged_not_scored': 336, 'unlocated': 37}
+6500 8008 {'items': 6501, 'tokens': 32656, 'abstained_unmapped': 178, 'flagged_not_scored': 336, 'unlocated': 37}
+6550 8008 {'items': 6551, 'tokens': 32891, 'abstained_unmapped': 184, 'flagged_not_scored': 338, 'unlocated': 37}
+6600 8008 {'items': 6601, 'tokens': 33170, 'abstained_unmapped': 184, 'flagged_not_scored': 346, 'unlocated': 37}
+6650 8008 {'items': 6651, 'tokens': 33392, 'abstained_unmapped': 186, 'flagged_not_scored': 348, 'unlocated': 37}
+6700 8008 {'items': 6701, 'tokens': 33616, 'abstained_unmapped': 188, 'flagged_not_scored': 354, 'unlocated': 37}
+6750 8008 {'items': 6751, 'tokens': 33896, 'abstained_unmapped': 188, 'flagged_not_scored': 356, 'unlocated': 37}
+6800 8008 {'items': 6801, 'tokens': 34116, 'abstained_unmapped': 190, 'flagged_not_scored': 360, 'unlocated': 37}
+6850 8008 {'items': 6851, 'tokens': 34402, 'abstained_unmapped': 190, 'flagged_not_scored': 360, 'unlocated': 37}
+6900 8008 {'items': 6901, 'tokens': 34636, 'abstained_unmapped': 194, 'flagged_not_scored': 368, 'unlocated': 37}
+6950 8008 {'items': 6951, 'tokens': 34903, 'abstained_unmapped': 194, 'flagged_not_scored': 368, 'unlocated': 37}
+7000 8008 {'items': 7001, 'tokens': 35174, 'abstained_unmapped': 194, 'flagged_not_scored': 372, 'unlocated': 37}
+7050 8008 {'items': 7051, 'tokens': 35395, 'abstained_unmapped': 196, 'flagged_not_scored': 376, 'unlocated': 38}
+7100 8008 {'items': 7101, 'tokens': 35634, 'abstained_unmapped': 198, 'flagged_not_scored': 378, 'unlocated': 38}
+7150 8008 {'items': 7151, 'tokens': 35866, 'abstained_unmapped': 200, 'flagged_not_scored': 382, 'unlocated': 38}
+7200 8008 {'items': 7201, 'tokens': 36106, 'abstained_unmapped': 200, 'flagged_not_scored': 386, 'unlocated': 38}
+7250 8008 {'items': 7251, 'tokens': 36346, 'abstained_unmapped': 202, 'flagged_not_scored': 386, 'unlocated': 38}
+7300 8008 {'items': 7301, 'tokens': 36660, 'abstained_unmapped': 204, 'flagged_not_scored': 386, 'unlocated': 38}
+7350 8008 {'items': 7351, 'tokens': 36931, 'abstained_unmapped': 204, 'flagged_not_scored': 390, 'unlocated': 38}
+7400 8008 {'items': 7401, 'tokens': 37211, 'abstained_unmapped': 206, 'flagged_not_scored': 398, 'unlocated': 38}
+7450 8008 {'items': 7451, 'tokens': 37449, 'abstained_unmapped': 210, 'flagged_not_scored': 402, 'unlocated': 38}
+7500 8008 {'items': 7501, 'tokens': 37702, 'abstained_unmapped': 212, 'flagged_not_scored': 402, 'unlocated': 38}
+7550 8008 {'items': 7551, 'tokens': 38027, 'abstained_unmapped': 212, 'flagged_not_scored': 408, 'unlocated': 39}
+7600 8008 {'items': 7601, 'tokens': 38215, 'abstained_unmapped': 216, 'flagged_not_scored': 408, 'unlocated': 39}
+7650 8008 {'items': 7651, 'tokens': 38470, 'abstained_unmapped': 218, 'flagged_not_scored': 408, 'unlocated': 41}
+7700 8008 {'items': 7701, 'tokens': 38748, 'abstained_unmapped': 220, 'flagged_not_scored': 408, 'unlocated': 41}
+7750 8008 {'items': 7751, 'tokens': 38966, 'abstained_unmapped': 220, 'flagged_not_scored': 412, 'unlocated': 41}
+7800 8008 {'items': 7801, 'tokens': 39240, 'abstained_unmapped': 220, 'flagged_not_scored': 412, 'unlocated': 41}
+7850 8008 {'items': 7851, 'tokens': 39523, 'abstained_unmapped': 220, 'flagged_not_scored': 412, 'unlocated': 41}
+7900 8008 {'items': 7901, 'tokens': 39806, 'abstained_unmapped': 220, 'flagged_not_scored': 412, 'unlocated': 41}
+7950 8008 {'items': 7951, 'tokens': 40009, 'abstained_unmapped': 220, 'flagged_not_scored': 420, 'unlocated': 41}
+8000 8008 {'items': 8001, 'tokens': 40258, 'abstained_unmapped': 224, 'flagged_not_scored': 420, 'unlocated': 41}
+{"items": 8008, "tokens": 40307, "abstained_unmapped": 224, "flagged_not_scored": 420, "unlocated": 41}
+model             pair   phone pos     novelty        n  calib      rate judged marked [95% CI]
+base              q|k    k     *       all          472  validated  0.074 [0.051, 0.098]
+base              q|k    k     final   all           90  validated  0.144 [0.078, 0.222]
+base              q|k    k     initial all           10  not_tested INCONCLUSIVE
+base              q|k    k     medial  all          372  validated  0.059 [0.037, 0.084]
+base              q|k    q     *       all          674  validated  0.168 [0.139, 0.197]
+base              q|k    q     final   all          100  validated  0.090 [0.04, 0.14]
+base              q|k    q     initial all           74  not_tested INCONCLUSIVE
+base              q|k    q     medial  all          500  validated  0.180 [0.147, 0.214]
+base              sˤ|s   s     *       all         1988  validated  0.066 [0.056, 0.078]
+base              sˤ|s   s     final   all          479  not_tested INCONCLUSIVE
+base              sˤ|s   s     initial all          513  not_tested INCONCLUSIVE
+base              sˤ|s   s     medial  all          996  validated  0.081 [0.065, 0.099]
+base              sˤ|s   sˤ    *       all          100  validated  0.080 [0.03, 0.139]
+base              sˤ|s   sˤ    final   all            4  not_tested INCONCLUSIVE
+base              sˤ|s   sˤ    initial all           30  not_tested INCONCLUSIVE
+base              sˤ|s   sˤ    medial  all           66  validated  0.076 [0.015, 0.152]
+base              tˤ|t   t     *       all          244  rejected   INCONCLUSIVE
+base              tˤ|t   t     final   all          212  not_tested INCONCLUSIVE
+base              tˤ|t   t     medial  all           32  not_tested INCONCLUSIVE
+base              tˤ|t   tˤ    *       all          204  rejected   INCONCLUSIVE
+base              tˤ|t   tˤ    final   all           26  not_tested INCONCLUSIVE
+base              tˤ|t   tˤ    initial all           28  not_tested INCONCLUSIVE
+base              tˤ|t   tˤ    medial  all          150  not_tested INCONCLUSIVE
+base              zˤ|z   z     *       all          423  validated  0.139 [0.108, 0.172]
+base              zˤ|z   z     final   all           47  not_tested INCONCLUSIVE
+base              zˤ|z   z     initial all           64  validated  0.047 [0.0, 0.109]
+base              zˤ|z   z     medial  all          312  validated  0.170 [0.13, 0.211]
+base              zˤ|z   zˤ    *       all          256  validated  0.113 [0.075, 0.15]
+base              zˤ|z   zˤ    final   all           10  not_tested INCONCLUSIVE
+base              zˤ|z   zˤ    initial all           56  validated  0.000 [0.0, 0.0]
+base              zˤ|z   zˤ    medial  all          190  validated  0.142 [0.095, 0.194]
+base              ðˤ|ð   ð     *       all         3087  rejected   INCONCLUSIVE
+base              ðˤ|ð   ð     final   all         1034  validated  0.070 [0.054, 0.085]
+base              ðˤ|ð   ð     initial all         1475  not_tested INCONCLUSIVE
+base              ðˤ|ð   ð     medial  all          578  validated  0.100 [0.078, 0.126]
+base              ðˤ|ð   ðˤ    *       all          672  rejected   INCONCLUSIVE
+base              ðˤ|ð   ðˤ    final   all          418  validated  0.081 [0.057, 0.108]
+base              ðˤ|ð   ðˤ    medial  all          254  validated  0.051 [0.028, 0.078]
+base              ħ|h    h     *       all          608  validated  0.257 [0.224, 0.293]
+base              ħ|h    h     final   all           48  not_tested INCONCLUSIVE
+base              ħ|h    h     initial all           50  not_tested INCONCLUSIVE
+base              ħ|h    h     medial  all          510  validated  0.220 [0.183, 0.256]
+base              ħ|h    ħ     *       all          583  validated  0.415 [0.374, 0.454]
+base              ħ|h    ħ     final   all          135  not_tested INCONCLUSIVE
+base              ħ|h    ħ     initial all           80  not_tested INCONCLUSIVE
+base              ħ|h    ħ     medial  all          368  validated  0.391 [0.343, 0.443]
+base              ħ|χ    ħ     *       all          583  validated  0.700 [0.658, 0.74]
+base              ħ|χ    ħ     final   all          135  not_tested INCONCLUSIVE
+base              ħ|χ    ħ     initial all           80  validated  0.600 [0.487, 0.713]
+base              ħ|χ    ħ     medial  all          368  validated  0.720 [0.671, 0.766]
+base              ħ|χ    χ     *       all          335  validated  0.800 [0.755, 0.842]
+base              ħ|χ    χ     final   all           12  not_tested INCONCLUSIVE
+base              ħ|χ    χ     initial all           55  validated  0.727 [0.611, 0.833]
+base              ħ|χ    χ     medial  all          268  validated  0.806 [0.757, 0.853]
+base              ʕ|ħ    ħ     *       all          583  validated  0.654 [0.618, 0.693]
+base              ʕ|ħ    ħ     final   all          135  not_tested INCONCLUSIVE
+base              ʕ|ħ    ħ     initial all           80  validated  0.525 [0.412, 0.637]
+base              ʕ|ħ    ħ     medial  all          368  validated  0.690 [0.645, 0.738]
+base              ʕ|ħ    ʕ     *       all          564  validated  0.920 [0.896, 0.943]
+base              ʕ|ħ    ʕ     final   all           22  not_tested INCONCLUSIVE
+base              ʕ|ħ    ʕ     initial all           90  validated  0.867 [0.789, 0.933]
+base              ʕ|ħ    ʕ     medial  all          452  validated  0.929 [0.904, 0.951]
+base              ʕ|ʁ    ʁ     *       all         1286  rejected   INCONCLUSIVE
+base              ʕ|ʁ    ʁ     final   all          688  not_tested INCONCLUSIVE
+base              ʕ|ʁ    ʁ     initial all          194  validated  0.201 [0.143, 0.255]
+base              ʕ|ʁ    ʁ     medial  all          404  validated  0.235 [0.197, 0.279]
+base              ʕ|ʁ    ʕ     *       all          564  rejected   INCONCLUSIVE
+base              ʕ|ʁ    ʕ     final   all           22  not_tested INCONCLUSIVE
+base              ʕ|ʁ    ʕ     initial all           90  validated  0.356 [0.267, 0.456]
+base              ʕ|ʁ    ʕ     medial  all          452  validated  0.394 [0.347, 0.439]
+k2c4000           q|k    k     *       all          472  validated  0.017 [0.006, 0.029]
+k2c4000           q|k    k     final   all           90  validated  0.022 [0.0, 0.056]
+k2c4000           q|k    k     initial all           10  not_tested INCONCLUSIVE
+k2c4000           q|k    k     medial  all          372  validated  0.016 [0.005, 0.029]
+k2c4000           q|k    q     *       all          674  validated  0.828 [0.798, 0.857]
+k2c4000           q|k    q     final   all          100  validated  0.840 [0.77, 0.91]
+k2c4000           q|k    q     initial all           74  not_tested INCONCLUSIVE
+k2c4000           q|k    q     medial  all          500  validated  0.862 [0.829, 0.89]
+k2c4000           sˤ|s   s     *       all         1994  validated  0.022 [0.015, 0.029]
+k2c4000           sˤ|s   s     final   all          484  not_tested INCONCLUSIVE
+k2c4000           sˤ|s   s     initial all          514  not_tested INCONCLUSIVE
+k2c4000           sˤ|s   s     medial  all          996  validated  0.035 [0.024, 0.048]
+k2c4000           sˤ|s   sˤ    *       all          100  validated  0.660 [0.57, 0.755]
+k2c4000           sˤ|s   sˤ    final   all            4  not_tested INCONCLUSIVE
+k2c4000           sˤ|s   sˤ    initial all           30  not_tested INCONCLUSIVE
+k2c4000           sˤ|s   sˤ    medial  all           66  validated  0.682 [0.561, 0.788]
+k2c4000           tˤ|t   t     *       all          246  rejected   INCONCLUSIVE
+k2c4000           tˤ|t   t     final   all          214  not_tested INCONCLUSIVE
+k2c4000           tˤ|t   t     medial  all           32  not_tested INCONCLUSIVE
+k2c4000           tˤ|t   tˤ    *       all          204  rejected   INCONCLUSIVE
+k2c4000           tˤ|t   tˤ    final   all           26  not_tested INCONCLUSIVE
+k2c4000           tˤ|t   tˤ    initial all           28  not_tested INCONCLUSIVE
+k2c4000           tˤ|t   tˤ    medial  all          150  not_tested INCONCLUSIVE
+k2c4000           zˤ|z   z     *       all          424  validated  0.054 [0.033, 0.077]
+k2c4000           zˤ|z   z     final   all           48  not_tested INCONCLUSIVE
+k2c4000           zˤ|z   z     initial all           64  validated  0.000 [0.0, 0.0]
+k2c4000           zˤ|z   z     medial  all          312  validated  0.071 [0.042, 0.1]
+k2c4000           zˤ|z   zˤ    *       all          256  validated  0.957 [0.933, 0.981]
+k2c4000           zˤ|z   zˤ    final   all           10  not_tested INCONCLUSIVE
+k2c4000           zˤ|z   zˤ    initial all           56  validated  0.964 [0.911, 1.0]
+k2c4000           zˤ|z   zˤ    medial  all          190  validated  0.958 [0.928, 0.984]
+k2c4000           ðˤ|ð   ð     *       all         3088  rejected   INCONCLUSIVE
+k2c4000           ðˤ|ð   ð     final   all         1036  validated  0.026 [0.016, 0.037]
+k2c4000           ðˤ|ð   ð     initial all         1474  not_tested INCONCLUSIVE
+k2c4000           ðˤ|ð   ð     medial  all          578  validated  0.088 [0.066, 0.115]
+k2c4000           ðˤ|ð   ðˤ    *       all          676  rejected   INCONCLUSIVE
+k2c4000           ðˤ|ð   ðˤ    final   all          422  validated  0.950 [0.929, 0.969]
+k2c4000           ðˤ|ð   ðˤ    medial  all          254  validated  0.972 [0.952, 0.992]
+k2c4000           ħ|h    h     *       all          608  validated  0.234 [0.199, 0.268]
+k2c4000           ħ|h    h     final   all           48  not_tested INCONCLUSIVE
+k2c4000           ħ|h    h     initial all           50  not_tested INCONCLUSIVE
+k2c4000           ħ|h    h     medial  all          510  validated  0.225 [0.19, 0.262]
+k2c4000           ħ|h    ħ     *       all          588  validated  0.964 [0.948, 0.979]
+k2c4000           ħ|h    ħ     final   all          138  not_tested INCONCLUSIVE
+k2c4000           ħ|h    ħ     initial all           82  not_tested INCONCLUSIVE
+k2c4000           ħ|h    ħ     medial  all          368  validated  0.978 [0.963, 0.989]
+k2c4000           ħ|χ    ħ     *       all          588  validated  0.985 [0.973, 0.995]
+k2c4000           ħ|χ    ħ     final   all          138  not_tested INCONCLUSIVE
+k2c4000           ħ|χ    ħ     initial all           82  validated  0.976 [0.939, 1.0]
+k2c4000           ħ|χ    ħ     medial  all          368  validated  0.986 [0.975, 0.997]
+k2c4000           ħ|χ    χ     *       all          336  validated  0.045 [0.024, 0.067]
+k2c4000           ħ|χ    χ     final   all           12  not_tested INCONCLUSIVE
+k2c4000           ħ|χ    χ     initial all           56  validated  0.054 [0.0, 0.111]
+k2c4000           ħ|χ    χ     medial  all          268  validated  0.041 [0.019, 0.067]
+k2c4000           ʕ|ħ    ħ     *       all          588  validated  0.044 [0.029, 0.062]
+k2c4000           ʕ|ħ    ħ     final   all          138  not_tested INCONCLUSIVE
+k2c4000           ʕ|ħ    ħ     initial all           82  validated  0.134 [0.061, 0.207]
+k2c4000           ʕ|ħ    ħ     medial  all          368  validated  0.024 [0.011, 0.042]
+k2c4000           ʕ|ħ    ʕ     *       all          564  validated  0.998 [0.995, 1.0]
+k2c4000           ʕ|ħ    ʕ     final   all           22  not_tested INCONCLUSIVE
+k2c4000           ʕ|ħ    ʕ     initial all           90  validated  1.000 [1.0, 1.0]
+k2c4000           ʕ|ħ    ʕ     medial  all          452  validated  0.998 [0.993, 1.0]
+k2c4000           ʕ|ʁ    ʁ     *       all         1294  rejected   INCONCLUSIVE
+k2c4000           ʕ|ʁ    ʁ     final   all          694  not_tested INCONCLUSIVE
+k2c4000           ʕ|ʁ    ʁ     initial all          196  validated  0.010 [0.0, 0.026]
+k2c4000           ʕ|ʁ    ʁ     medial  all          404  validated  0.037 [0.02, 0.057]
+k2c4000           ʕ|ʁ    ʕ     *       all          564  rejected   INCONCLUSIVE
+k2c4000           ʕ|ʁ    ʕ     final   all           22  not_tested INCONCLUSIVE
+k2c4000           ʕ|ʁ    ʕ     initial all           90  validated  0.967 [0.922, 1.0]
+k2c4000           ʕ|ʁ    ʕ     medial  all          452  validated  0.960 [0.942, 0.978]
+real_reference    q|k    k     *       all          236  validated  0.004 [0.0, 0.013]
+real_reference    q|k    k     final   all           45  validated  0.022 [0.0, 0.067]
+real_reference    q|k    k     initial all            5  not_tested INCONCLUSIVE
+real_reference    q|k    k     medial  all          186  validated  0.000 [0.0, 0.0]
+real_reference    q|k    q     *       all          337  validated  0.979 [0.964, 0.994]
+real_reference    q|k    q     final   all           50  validated  0.980 [0.92, 1.0]
+real_reference    q|k    q     initial all           37  not_tested INCONCLUSIVE
+real_reference    q|k    q     medial  all          250  validated  0.980 [0.961, 0.996]
+real_reference    sˤ|s   s     *       all          997  validated  0.058 [0.043, 0.073]
+real_reference    sˤ|s   s     final   all          242  not_tested INCONCLUSIVE
+real_reference    sˤ|s   s     initial all          257  not_tested INCONCLUSIVE
+real_reference    sˤ|s   s     medial  all          498  validated  0.080 [0.056, 0.104]
+real_reference    sˤ|s   sˤ    *       all           50  validated  0.760 [0.633, 0.868]
+real_reference    sˤ|s   sˤ    final   all            2  not_tested INCONCLUSIVE
+real_reference    sˤ|s   sˤ    initial all           15  not_tested INCONCLUSIVE
+real_reference    sˤ|s   sˤ    medial  all           33  validated  0.788 [0.647, 0.914]
+real_reference    tˤ|t   t     *       all          123  rejected   INCONCLUSIVE
+real_reference    tˤ|t   t     final   all          107  not_tested INCONCLUSIVE
+real_reference    tˤ|t   t     medial  all           16  not_tested INCONCLUSIVE
+real_reference    tˤ|t   tˤ    *       all          102  rejected   INCONCLUSIVE
+real_reference    tˤ|t   tˤ    final   all           13  not_tested INCONCLUSIVE
+real_reference    tˤ|t   tˤ    initial all           14  not_tested INCONCLUSIVE
+real_reference    tˤ|t   tˤ    medial  all           75  not_tested INCONCLUSIVE
+real_reference    zˤ|z   z     *       all          212  validated  0.038 [0.014, 0.066]
+real_reference    zˤ|z   z     final   all           24  not_tested INCONCLUSIVE
+real_reference    zˤ|z   z     initial all           32  validated  0.031 [0.0, 0.097]
+real_reference    zˤ|z   z     medial  all          156  validated  0.032 [0.007, 0.06]
+real_reference    zˤ|z   zˤ    *       all          128  validated  0.891 [0.837, 0.944]
+real_reference    zˤ|z   zˤ    final   all            5  not_tested INCONCLUSIVE
+real_reference    zˤ|z   zˤ    initial all           28  validated  0.929 [0.821, 1.0]
+real_reference    zˤ|z   zˤ    medial  all           95  validated  0.884 [0.812, 0.947]
+real_reference    ðˤ|ð   ð     *       all         1546  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ð     final   all          518  validated  0.097 [0.071, 0.122]
+real_reference    ðˤ|ð   ð     initial all          739  not_tested INCONCLUSIVE
+real_reference    ðˤ|ð   ð     medial  all          289  validated  0.069 [0.042, 0.102]
+real_reference    ðˤ|ð   ðˤ    *       all          337  rejected   INCONCLUSIVE
+real_reference    ðˤ|ð   ðˤ    final   all          210  validated  0.857 [0.81, 0.904]
+real_reference    ðˤ|ð   ðˤ    medial  all          127  validated  0.882 [0.817, 0.937]
+real_reference    ħ|h    h     *       all          304  validated  0.102 [0.066, 0.139]
+real_reference    ħ|h    h     final   all           24  not_tested INCONCLUSIVE
+real_reference    ħ|h    h     initial all           25  not_tested INCONCLUSIVE
+real_reference    ħ|h    h     medial  all          255  validated  0.098 [0.059, 0.136]
+real_reference    ħ|h    ħ     *       all          294  validated  0.983 [0.967, 0.997]
+real_reference    ħ|h    ħ     final   all           69  not_tested INCONCLUSIVE
+real_reference    ħ|h    ħ     initial all           41  not_tested INCONCLUSIVE
+real_reference    ħ|h    ħ     medial  all          184  validated  0.984 [0.964, 1.0]
+real_reference    ħ|χ    ħ     *       all          294  validated  0.997 [0.99, 1.0]
+real_reference    ħ|χ    ħ     final   all           69  not_tested INCONCLUSIVE
+real_reference    ħ|χ    ħ     initial all           41  validated  1.000 [1.0, 1.0]
+real_reference    ħ|χ    ħ     medial  all          184  validated  0.995 [0.983, 1.0]
+real_reference    ħ|χ    χ     *       all          168  validated  0.012 [0.0, 0.03]
+real_reference    ħ|χ    χ     final   all            6  not_tested INCONCLUSIVE
+real_reference    ħ|χ    χ     initial all           28  validated  0.036 [0.0, 0.111]
+real_reference    ħ|χ    χ     medial  all          134  validated  0.000 [0.0, 0.0]
+real_reference    ʕ|ħ    ħ     *       all          294  validated  0.031 [0.013, 0.052]
+real_reference    ʕ|ħ    ħ     final   all           69  not_tested INCONCLUSIVE
+real_reference    ʕ|ħ    ħ     initial all           41  validated  0.073 [0.0, 0.171]
+real_reference    ʕ|ħ    ħ     medial  all          184  validated  0.022 [0.005, 0.043]
+real_reference    ʕ|ħ    ʕ     *       all          282  validated  0.986 [0.971, 0.997]
+real_reference    ʕ|ħ    ʕ     final   all           11  not_tested INCONCLUSIVE
+real_reference    ʕ|ħ    ʕ     initial all           45  validated  0.978 [0.933, 1.0]
+real_reference    ʕ|ħ    ʕ     medial  all          226  validated  0.991 [0.978, 1.0]
+real_reference    ʕ|ʁ    ʁ     *       all          647  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     final   all          347  not_tested INCONCLUSIVE
+real_reference    ʕ|ʁ    ʁ     initial all           98  validated  0.082 [0.031, 0.135]
+real_reference    ʕ|ʁ    ʁ     medial  all          202  validated  0.015 [0.0, 0.034]
+real_reference    ʕ|ʁ    ʕ     *       all          282  rejected   INCONCLUSIVE
+real_reference    ʕ|ʁ    ʕ     final   all           11  not_tested INCONCLUSIVE
+real_reference    ʕ|ʁ    ʕ     initial all           45  validated  0.956 [0.889, 1.0]
+real_reference    ʕ|ʁ    ʕ     medial  all          226  validated  0.969 [0.943, 0.987]
+t4000             q|k    k     *       all          472  validated  0.025 [0.013, 0.04]
+t4000             q|k    k     final   all           90  validated  0.011 [0.0, 0.033]
+t4000             q|k    k     initial all           10  not_tested INCONCLUSIVE
+t4000             q|k    k     medial  all          372  validated  0.030 [0.014, 0.048]
+t4000             q|k    q     *       all          674  validated  0.769 [0.737, 0.799]
+t4000             q|k    q     final   all          100  validated  0.780 [0.7, 0.86]
+t4000             q|k    q     initial all           74  not_tested INCONCLUSIVE
+t4000             q|k    q     medial  all          500  validated  0.818 [0.784, 0.852]
+t4000             sˤ|s   s     *       all         1994  validated  0.027 [0.02, 0.034]
+t4000             sˤ|s   s     final   all          484  not_tested INCONCLUSIVE
+t4000             sˤ|s   s     initial all          514  not_tested INCONCLUSIVE
+t4000             sˤ|s   s     medial  all          996  validated  0.034 [0.024, 0.045]
+t4000             sˤ|s   sˤ    *       all          100  validated  0.600 [0.51, 0.701]
+t4000             sˤ|s   sˤ    final   all            4  not_tested INCONCLUSIVE
+t4000             sˤ|s   sˤ    initial all           30  not_tested INCONCLUSIVE
+t4000             sˤ|s   sˤ    medial  all           66  validated  0.652 [0.529, 0.766]
+t4000             tˤ|t   t     *       all          246  rejected   INCONCLUSIVE
+t4000             tˤ|t   t     final   all          214  not_tested INCONCLUSIVE
+t4000             tˤ|t   t     medial  all           32  not_tested INCONCLUSIVE
+t4000             tˤ|t   tˤ    *       all          204  rejected   INCONCLUSIVE
+t4000             tˤ|t   tˤ    final   all           26  not_tested INCONCLUSIVE
+t4000             tˤ|t   tˤ    initial all           28  not_tested INCONCLUSIVE
+t4000             tˤ|t   tˤ    medial  all          150  not_tested INCONCLUSIVE
+t4000             zˤ|z   z     *       all          424  validated  0.061 [0.04, 0.084]
+t4000             zˤ|z   z     final   all           48  not_tested INCONCLUSIVE
+t4000             zˤ|z   z     initial all           64  validated  0.000 [0.0, 0.0]
+t4000             zˤ|z   z     medial  all          312  validated  0.083 [0.055, 0.114]
+t4000             zˤ|z   zˤ    *       all          256  validated  0.918 [0.883, 0.949]
+t4000             zˤ|z   zˤ    final   all           10  not_tested INCONCLUSIVE
+t4000             zˤ|z   zˤ    initial all           56  validated  0.946 [0.875, 1.0]
+t4000             zˤ|z   zˤ    medial  all          190  validated  0.911 [0.866, 0.948]
+t4000             ðˤ|ð   ð     *       all         3088  rejected   INCONCLUSIVE
+t4000             ðˤ|ð   ð     final   all         1036  validated  0.042 [0.03, 0.054]
+t4000             ðˤ|ð   ð     initial all         1474  not_tested INCONCLUSIVE
+t4000             ðˤ|ð   ð     medial  all          578  validated  0.095 [0.073, 0.121]
+t4000             ðˤ|ð   ðˤ    *       all          676  rejected   INCONCLUSIVE
+t4000             ðˤ|ð   ðˤ    final   all          422  validated  0.938 [0.916, 0.96]
+t4000             ðˤ|ð   ðˤ    medial  all          254  validated  0.957 [0.93, 0.98]
+t4000             ħ|h    h     *       all          608  validated  0.039 [0.024, 0.056]
+t4000             ħ|h    h     final   all           48  not_tested INCONCLUSIVE
+t4000             ħ|h    h     initial all           50  not_tested INCONCLUSIVE
+t4000             ħ|h    h     medial  all          510  validated  0.037 [0.021, 0.055]
+t4000             ħ|h    ħ     *       all          588  validated  0.998 [0.995, 1.0]
+t4000             ħ|h    ħ     final   all          138  not_tested INCONCLUSIVE
+t4000             ħ|h    ħ     initial all           82  not_tested INCONCLUSIVE
+t4000             ħ|h    ħ     medial  all          368  validated  1.000 [1.0, 1.0]
+t4000             ħ|χ    ħ     *       all          588  validated  0.995 [0.988, 1.0]
+t4000             ħ|χ    ħ     final   all          138  not_tested INCONCLUSIVE
+t4000             ħ|χ    ħ     initial all           82  validated  0.988 [0.963, 1.0]
+t4000             ħ|χ    ħ     medial  all          368  validated  0.997 [0.989, 1.0]
+t4000             ħ|χ    χ     *       all          336  validated  0.101 [0.069, 0.132]
+t4000             ħ|χ    χ     final   all           12  not_tested INCONCLUSIVE
+t4000             ħ|χ    χ     initial all           56  validated  0.125 [0.037, 0.218]
+t4000             ħ|χ    χ     medial  all          268  validated  0.101 [0.063, 0.138]
+t4000             ʕ|ħ    ħ     *       all          588  validated  0.017 [0.007, 0.029]
+t4000             ʕ|ħ    ħ     final   all          138  not_tested INCONCLUSIVE
+t4000             ʕ|ħ    ħ     initial all           82  validated  0.061 [0.012, 0.11]
+t4000             ʕ|ħ    ħ     medial  all          368  validated  0.014 [0.003, 0.027]
+t4000             ʕ|ħ    ʕ     *       all          564  validated  0.996 [0.991, 1.0]
+t4000             ʕ|ħ    ʕ     final   all           22  not_tested INCONCLUSIVE
+t4000             ʕ|ħ    ʕ     initial all           90  validated  1.000 [1.0, 1.0]
+t4000             ʕ|ħ    ʕ     medial  all          452  validated  0.996 [0.989, 1.0]
+t4000             ʕ|ʁ    ʁ     *       all         1294  rejected   INCONCLUSIVE
+t4000             ʕ|ʁ    ʁ     final   all          694  not_tested INCONCLUSIVE
+t4000             ʕ|ʁ    ʁ     initial all          196  validated  0.015 [0.0, 0.035]
+t4000             ʕ|ʁ    ʁ     medial  all          404  validated  0.057 [0.034, 0.081]
+t4000             ʕ|ʁ    ʕ     *       all          564  rejected   INCONCLUSIVE
+t4000             ʕ|ʁ    ʕ     final   all           22  not_tested INCONCLUSIVE
+t4000             ʕ|ʁ    ʕ     initial all           90  validated  0.978 [0.944, 1.0]
+t4000             ʕ|ʁ    ʕ     medial  all          452  validated  0.958 [0.938, 0.976]
+KAB_PROBE_SCORE_DONE

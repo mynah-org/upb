@@ -1,0 +1,40 @@
+{
+ "status": "COMPLETE",
+ "tag": "KR4",
+ "encoders": [
+  "realign=/home/gabriele/fable-upb-staging/regression/kab_realign/smoke/KR2",
+  "realign_replay=/home/gabriele/fable-upb-staging/regression/kab_realign/smoke/KR2"
+ ],
+ "ifaces": "base=realign,realign_replay kab=realign,realign_replay",
+ "items": 3,
+ "items_by_role": {
+  "eval_seen_word": 1,
+  "eval_novel_word": 1,
+  "eval_twin": 1
+ },
+ "models": [
+  "base+realign",
+  "base+realign_replay",
+  "kab+realign",
+  "kab+realign_replay"
+ ],
+ "skipped_text_sides": {
+  "base": [],
+  "kab": []
+ },
+ "records": 12,
+ "generation_s": 111.5,
+ "job_start": 1796350369,
+ "gen_start": 1796350493,
+ "gen_end": 1796350606,
+ "job_end": 1796350606,
+ "gpu_wall_s": 237,
+ "detached_scoring_pid": 2607768,
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/kab_realign/smoke/KR1/night/KR4_probes.json",
+  "/home/gabriele/fable-upb-staging/regression/kab_realign/smoke/KR1/night/KR4_probes.log",
+  "/home/gabriele/fable-upb-staging/regression/kab_realign/smoke/KR1/night/KR4_kab_realign.txt",
+  "/home/gabriele/fable-upb-staging/regression/kab_realign/smoke/KR1/night/KR4_kab_realign.json"
+ ],
+ "note": "probe scoring continues detached on CPU; KAB_PROBE_SCORE_DONE in the log"
+}

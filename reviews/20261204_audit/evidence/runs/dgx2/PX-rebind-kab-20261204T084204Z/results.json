@@ -1,0 +1,16 @@
+{
+ "status": "COMPLETE",
+ "rebound": {
+  "k2_004000": {
+   "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-kab-20261204T084204Z/train/delta_k2_004000.safetensors",
+   "from": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-lora-20261204T045124Z/train/delta_004000.safetensors",
+   "plan_sha256": "40726b358021e84d3636ea8e84cc5d6cbb63cf02ce4add483a7c52f3d3e185c5"
+  },
+  "kc_004000": {
+   "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-kab-20261204T084204Z/train/delta_kc_004000.safetensors",
+   "from": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-lora-20261204T061654Z/train/delta_004000.safetensors",
+   "plan_sha256": "40726b358021e84d3636ea8e84cc5d6cbb63cf02ce4add483a7c52f3d3e185c5"
+  }
+ },
+ "refused": {}
+}

@@ -1,0 +1,15 @@
+{
+ "status": "COMPLETE",
+ "readings": [
+  "V1 supported: the voice effect is specific to the acquired backbone (acquired capability gated by voice)",
+  "encoder realignment needed under the Kabyle voice"
+ ],
+ "n_pairs": 96,
+ "gen_wall_s": 330,
+ "job_wall_s": 507,
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/night/H1KVX.txt",
+  "/home/gabriele/fable-upb-staging/regression/night/H1KVX.json",
+  "/home/gabriele/fable-upb-staging/regression/night/H1KVX_newonly.txt"
+ ]
+}

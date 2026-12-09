@@ -1,0 +1,23 @@
+{
+  "id": "U7-S-train-d",
+  "worker": "dgx2",
+  "run_id": "U7-S-train-d-20261204T135749Z",
+  "started_at": "2026-12-04T12:57:49.575210+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/u7_redundancy/u7_train.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-train-d-20261204T135749Z d 1500",
+  "env_keys": [],
+  "timeout_s": 7200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 70"
+  ],
+  "finished_at": "2026-12-04T13:15:23.802457+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-train-d-20261204T135749Z/results.json",
+  "result_sha256": "7332d34d27edecf9603287929e406f6cbd27bda133b037f45d2fa3fecd0c1f09",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

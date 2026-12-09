@@ -1,0 +1,23 @@
+{
+  "id": "ER-F-rta-eval",
+  "worker": "dgx2b",
+  "run_id": "ER-F-rta-eval-20261204T160410Z",
+  "started_at": "2026-12-04T15:04:10.590638+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "ER_FLOOR=base:6,replay1500f:6 bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh eval /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rta-eval-20261204T160410Z /home/gabriele/fable-upb-staging/run/ta3 120 /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B9-ta3-eval-20261203T221345Z 'replay1500f=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B9-ta3-replay_only-20261203T220001Z/train/delta_001500.safetensors' 'base=base,replay1500f=replay1500'",
+  "env_keys": [],
+  "timeout_s": 5400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T15:44:11.112356+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rta-eval-20261204T160410Z/results.json",
+  "result_sha256": "2ba9d273613252395f0c12f25f4967c13103bffc88de5aac04e6288eef505b93",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

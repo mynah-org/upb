@@ -1,0 +1,120 @@
+[
+ {
+  "id": "KC-kab1c-twin-lora",
+  "status": "PENDING",
+  "command": "NL=/home/gabriele/fable-upb-staging/run/kab1c bash /home/gabriele/fable-upb-staging/regression/kab_contrast/kc_train.sh {run_dir}",
+  "depends": [
+   "AGK3-kab1c-c4000-fullgate"
+  ],
+  "allow_dependency_status": [
+   "FAIL",
+   "INCONCLUSIVE"
+  ],
+  "timeout_s": 5400,
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "PREFLIGHT_FAILED",
+   "INCOMPLETE"
+  ],
+  "package": "fable-upb-staging/regression/kab_contrast",
+  "hypothesis": "Kabyle h/ħ twin-contrastive arm (runs only if the h-balanced K2 failed or was inconclusive at its full gate): K2 exactly (run/kab1c, lora r16 + table, 4000 steps, seed 20261201, same replay, ckpt 500) + hinge relu(6.0 - Delta) x 5e-4, Delta = teacher-forced flow error with h<->ħ swapped text minus true text per swapped symbol, Kabyle target rows with h or ħ (regression/kab_contrast/train_r1_twin.py). K2 is the matched control. timeout 1.5 h = GPU cap (whole branch <= 2.5 GPU-h)."
+ },
+ {
+  "id": "KC-kab1c-twin-eval",
+  "status": "PENDING",
+  "command": "NL=/home/gabriele/fable-upb-staging/run/kab1c ITEMS=120 DELTAS='t4000=KC-kab1c-twin-lora:004000 t1500=KC-kab1c-twin-lora:001500 k2c4000=K2-kab1c-lora:004000' bash /home/gabriele/fable-upb-staging/jobs/ta2_eval.sh {run_dir}",
+  "depends": [
+   "KC-kab1c-twin-lora"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "timeout_s": 10800,
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "PARTIAL",
+   "COMPLETE",
+   "PASS"
+  ],
+  "fail_statuses": [
+   "PREFLIGHT_FAILED"
+  ],
+  "package": "fable-upb-staging/jobs",
+  "hypothesis": "Readout of KC on the K1/K2 evaluation items (ITEMS=120, seeds 11/12): base + t4000 + t1500 + K2 c4000 (matched control without the term, same run)."
+ },
+ {
+  "id": "GKC-kab1c-twin-gate",
+  "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/preserve_gate.sh {run_dir} KC-kab1c-twin-eval kab t4000 t1500 k2c4000",
+  "depends": [
+   "KC-kab1c-twin-eval"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "INCONCLUSIVE"
+  ],
+  "timeout_s": 1800,
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "PASS"
+  ],
+  "fail_statuses": [
+   "FAIL"
+  ],
+  "package": "fable-upb-staging/jobs",
+  "hypothesis": "GATE: content preservation of KC + detached Kabyle probe scoring (input of the full gate)."
+ },
+ {
+  "id": "AGKC-kab1c-twin-t4000-fullgate",
+  "status": "PENDING",
+  "command": "WAIT_S=9000 bash /home/gabriele/fable-upb-staging/jobs/adapt_gate.sh {run_dir} KC-kab1c-twin-eval kab t4000 t1500 k2c4000",
+  "depends": [
+   "GKC-kab1c-twin-gate"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE"
+  ],
+  "timeout_s": 12600,
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "PASS"
+  ],
+  "fail_statuses": [
+   "FAIL"
+  ],
+  "package": "fable-upb-staging/jobs",
+  "hypothesis": "FULL adaptation gate (frozen rule sha dd3d752c, unchanged) on KC-kab1c-twin-eval, t4000 decides, t1500 and K2 c4000 reported. No cumulative chain is bound to this gate (owner decision). Limitations kept in every results.json: leakage_evaluator_uncalibrated, contrast_original_languages_not_measured, probes validated on Kabyle / Tamil speech only, no listening."
+ },
+ {
+  "id": "KC-kab1c-twin-costs",
+  "status": "PENDING",
+  "command": "/home/gabriele/fable-upb-staging/cpu.sh /home/gabriele/fable-upb-staging/regression/kab_contrast/kc_costs.py {run_dir}",
+  "depends": [
+   "AGKC-kab1c-twin-t4000-fullgate"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE"
+  ],
+  "timeout_s": 600,
+  "result_file": "{run_dir}/results.json",
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "package": "fable-upb-staging/regression/kab_contrast",
+  "hypothesis": "CPU: actual GPU seconds of the KC chain + h / ħ cells (t4000, t1500, k2c4000, base) -> regression/kab_contrast/kc_costs.{json,txt}."
+ }
+]

@@ -1,0 +1,23 @@
+{
+  "id": "B3s2-ta2-lora",
+  "worker": "dgx2",
+  "run_id": "B3s2-ta2-lora-20261203T180554Z",
+  "started_at": "2026-12-03T17:05:54.256161+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "UPB_TRIM_SILENCE=0.10,0.15 SEED=20261202 NL=/home/gabriele/fable-upb-staging/run/ta2 bash /home/gabriele/fable-upb-staging/jobs/r1_nl_train_seed.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3s2-ta2-lora-20261203T180554Z lora 1500",
+  "env_keys": [],
+  "timeout_s": 14400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-03T17:23:00.391231+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "INCONCLUSIVE",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3s2-ta2-lora-20261203T180554Z/results.json",
+  "result_sha256": "f536c22e87c37a70a2302edca2c961758fed81b4a8b22e5ce6b4bdba686731db",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

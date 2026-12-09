@@ -1,0 +1,232 @@
+{
+  "status": "COMPLETE",
+  "schema": "upb-cpe-heldout-free-running/1",
+  "effective_config": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  },
+  "serving_defaults": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  },
+  "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "holdout": "ʒ",
+  "probe": true,
+  "arm_holdouts": {
+    "strict3": [
+      "ɡ",
+      "ɲ",
+      "ʒ"
+    ],
+    "strict3shuf": [
+      "ɡ",
+      "ɲ",
+      "ʒ"
+    ]
+  },
+  "neighbour": "ʃ",
+  "models": {
+    "teacher": {},
+    "strict3": {
+      "run_dir": "/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/N3-cpe23-strict3-factorized-20261202T054949Z",
+      "arm": "contextual_factorized",
+      "checkpoint_sha256": "bcd15add9302f47b3f1bb01cc4cb63d86ecb44cb0a3cfa9d85c46e117f5278a6",
+      "steps": 6000,
+      "held": [
+        "ɡ",
+        "ɲ",
+        "ʒ"
+      ],
+      "cpe_parameters": 895233
+    },
+    "strict3shuf": {
+      "run_dir": "/home/gabriele/fable-upb-staging/regression/eval_recovery/encoders/N3-cpe23-strict3-shuffled-20261202T071829Z",
+      "arm": "contextual_shuffled_features",
+      "checkpoint_sha256": "a19ace0c104338a8a7a0d946f755604f5ca9c5814214f89715c73304496cadba",
+      "steps": 6000,
+      "held": [
+        "ɡ",
+        "ɲ",
+        "ʒ"
+      ],
+      "cpe_parameters": 895233
+    }
+  },
+  "items": {
+    "per_role": {
+      "heldout": 1,
+      "seen": 1
+    },
+    "per_role_language": {
+      "heldout|cs": 1,
+      "seen|cs": 1
+    }
+  },
+  "seeds": [
+    11
+  ],
+  "references": [
+    {
+      "filename": "cs__common_voice_cs_21420642",
+      "language": "cs",
+      "ipa": "a pr̝̊ˈitom maː v ˈuːt͡sce nˈeɪstarʃiː pr̝̊ˈeʒitki ˈaristˌokrat͡sˌije",
+      "audio": "/home/gabriele/fable-upb-staging/data/eval_clean/target/cs__common_voice_cs_21420642.wav",
+      "target": {
+        "ref_index": 30,
+        "want": "ʒ",
+        "avoid": "ʃ"
+      }
+    },
+    {
+      "filename": "cs__12521091286679173627",
+      "language": "cs",
+      "ipa": "ktˈereː pˈokrat͡ʃˌujiː v t͡ʃˈase vˈolɲe prˈobiːhˌajiːt͡sˌiːho t͡sˈiklu ɪ bˈes pr̝̊ˈiːtomnˌosci vɲˈejʃiːx pˈodɲetuː",
+      "audio": "/home/gabriele/fable-upb-staging/data/eval_clean/target/cs__12521091286679173627.wav",
+      "target": {
+        "ref_index": 12,
+        "want": "ʃ",
+        "avoid": "ʒ"
+      }
+    }
+  ],
+  "records": [
+    {
+      "condition": "teacher@heldout",
+      "model": "teacher",
+      "role": "heldout",
+      "filename": "cs__common_voice_cs_21420642",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_21420642",
+      "ipa": "a pr̝̊ˈitom maː v ˈuːt͡sce nˈeɪstarʃiː pr̝̊ˈeʒitki ˈaristˌokrat͡sˌije",
+      "seed": 11,
+      "file": "wav/teacher__heldout__cs__common_voice_cs_21420642__s11.wav",
+      "frames": 51,
+      "hit_max_frames": false,
+      "duration_s": 4.08,
+      "target": {
+        "ref_index": 30,
+        "want": "ʒ",
+        "avoid": "ʃ"
+      },
+      "elapsed_s": 0.9955339431762695
+    },
+    {
+      "condition": "strict3@heldout",
+      "model": "strict3",
+      "role": "heldout",
+      "filename": "cs__common_voice_cs_21420642",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_21420642",
+      "ipa": "a pr̝̊ˈitom maː v ˈuːt͡sce nˈeɪstarʃiː pr̝̊ˈeʒitki ˈaristˌokrat͡sˌije",
+      "seed": 11,
+      "file": "wav/strict3__heldout__cs__common_voice_cs_21420642__s11.wav",
+      "frames": 46,
+      "hit_max_frames": false,
+      "duration_s": 3.68,
+      "target": {
+        "ref_index": 30,
+        "want": "ʒ",
+        "avoid": "ʃ"
+      },
+      "elapsed_s": 1.4748568534851074,
+      "segment_length": 44,
+      "cpe_prefill_ms": 83.44157598912716
+    },
+    {
+      "condition": "strict3shuf@heldout",
+      "model": "strict3shuf",
+      "role": "heldout",
+      "filename": "cs__common_voice_cs_21420642",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_21420642",
+      "ipa": "a pr̝̊ˈitom maː v ˈuːt͡sce nˈeɪstarʃiː pr̝̊ˈeʒitki ˈaristˌokrat͡sˌije",
+      "seed": 11,
+      "file": "wav/strict3shuf__heldout__cs__common_voice_cs_21420642__s11.wav",
+      "frames": 44,
+      "hit_max_frames": false,
+      "duration_s": 3.52,
+      "target": {
+        "ref_index": 30,
+        "want": "ʒ",
+        "avoid": "ʃ"
+      },
+      "elapsed_s": 0.6079654693603516,
+      "segment_length": 44,
+      "cpe_prefill_ms": 1.4285449869930744
+    },
+    {
+      "condition": "teacher@seen",
+      "model": "teacher",
+      "role": "seen",
+      "filename": "cs__12521091286679173627",
+      "language": "cs",
+      "speaker": "cs-utt-12521091286679173627",
+      "ipa": "ktˈereː pˈokrat͡ʃˌujiː v t͡ʃˈase vˈolɲe prˈobiːhˌajiːt͡sˌiːho t͡sˈiklu ɪ bˈes pr̝̊ˈiːtomnˌosci vɲˈejʃiːx pˈodɲetuː",
+      "seed": 11,
+      "file": "wav/teacher__seen__cs__12521091286679173627__s11.wav",
+      "frames": 93,
+      "hit_max_frames": false,
+      "duration_s": 7.44,
+      "target": {
+        "ref_index": 12,
+        "want": "ʃ",
+        "avoid": "ʒ"
+      },
+      "elapsed_s": 2.0806291103363037
+    },
+    {
+      "condition": "strict3@seen",
+      "model": "strict3",
+      "role": "seen",
+      "filename": "cs__12521091286679173627",
+      "language": "cs",
+      "speaker": "cs-utt-12521091286679173627",
+      "ipa": "ktˈereː pˈokrat͡ʃˌujiː v t͡ʃˈase vˈolɲe prˈobiːhˌajiːt͡sˌiːho t͡sˈiklu ɪ bˈes pr̝̊ˈiːtomnˌosci vɲˈejʃiːx pˈodɲetuː",
+      "seed": 11,
+      "file": "wav/strict3__seen__cs__12521091286679173627__s11.wav",
+      "frames": 65,
+      "hit_max_frames": false,
+      "duration_s": 5.2,
+      "target": {
+        "ref_index": 12,
+        "want": "ʃ",
+        "avoid": "ʒ"
+      },
+      "elapsed_s": 1.1053001880645752,
+      "segment_length": 71,
+      "cpe_prefill_ms": 1.6532500740140676
+    },
+    {
+      "condition": "strict3shuf@seen",
+      "model": "strict3shuf",
+      "role": "seen",
+      "filename": "cs__12521091286679173627",
+      "language": "cs",
+      "speaker": "cs-utt-12521091286679173627",
+      "ipa": "ktˈereː pˈokrat͡ʃˌujiː v t͡ʃˈase vˈolɲe prˈobiːhˌajiːt͡sˌiːho t͡sˈiklu ɪ bˈes pr̝̊ˈiːtomnˌosci vɲˈejʃiːx pˈodɲetuː",
+      "seed": 11,
+      "file": "wav/strict3shuf__seen__cs__12521091286679173627__s11.wav",
+      "frames": 68,
+      "hit_max_frames": false,
+      "duration_s": 5.44,
+      "target": {
+        "ref_index": 12,
+        "want": "ʃ",
+        "avoid": "ʒ"
+      },
+      "elapsed_s": 1.4452335834503174,
+      "segment_length": 71,
+      "cpe_prefill_ms": 4.016836988739669
+    }
+  ]
+}

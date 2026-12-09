@@ -1,0 +1,17 @@
+# P-DOSE single-position pharyngealized dose on the U3-ho encoder, adapted backbone (3 items, 3 speakers); judged = Kabyle L12 probe ðˤ|ð score > 0
+mapping issues: none; not generated: none
+condition         gen  loc  target rate [CI]            delta vs d0 [CI]          neighbour delta [CI]       selectivity [CI]
+pd:d0.00:s11        3    3  +0.000 [0.0, 0.0]           -                         -                          -
+pd:d0.00:s12        3    3  +0.000 [0.0, 0.0]           -                         -                          -
+pd:d1.00:s11        3    3  +0.000 [0.0, 0.0]           +0.000 [0.0, 0.0]         +0.000 [0.0, 0.0]          +0.000 [0.0, 0.0]
+pd:d1.00:s12        3    3  +0.333 [0.0, 1.0]           +0.333 [0.0, 1.0]         +0.000 [0.0, 0.0]          +0.333 [0.0, 1.0]
+pd:irr:s11          3    3  +0.000 [0.0, 0.0]           +0.000 [0.0, 0.0]         +0.000 [0.0, 0.0]          +0.000 [0.0, 0.0]
+pd:literal:s11      3    3  +0.000 [0.0, 0.0]           +0.000 [0.0, 0.0]         +0.000 [0.0, 0.0]          +0.000 [0.0, 0.0]
+pd:other:s11        3    3  +0.000 [0.0, 0.0]           +0.000 [0.0, 0.0]         +0.000 [0.0, 0.0]          +0.000 [0.0, 0.0]
+pd:sham:s11         3    3  +0.000 [0.0, 0.0]           +0.000 [0.0, 0.0]         +0.000 [0.0, 0.0]          +0.000 [0.0, 0.0]
+contrasts: {"slope_0_1_judged": {"value": null, "ci95": [null, null], "n_items": 0, "n_speakers": 0, "doses": [0.0, 1.0]}, "slope_0_1_score": {"value": null, "ci95": [null, null], "n_items": 0, "n_speakers": 0, "doses": [0.0, 1.0]}, "d1_minus_sham": {"value": 0.0, "ci95": [0.0, 0.0], "n_items": 3, "n_speakers": 3}, "d1_minus_irr": {"value": 0.0, "ci95": [0.0, 0.0], "n_items": 3, "n_speakers": 3}, "d1_minus_other": {"value": 0.0, "ci95": [0.0, 0.0], "n_items": 3, "n_speakers": 3}, "stratum_target_medial": {"target_delta": {"value": 0.0, "ci95": [0.0, 0.0], "n_items": 2, "n_speakers": 2}, "selectivity": {"value": 0.0, "ci95": [0.0, 0.0], "n_items": 2, "n_speakers": 2}}, "stratum_target_final": {"target_delta": {"value": 0.0, "ci95": [null, null], "n_items": 1, "n_speakers": 1}, "selectivity": {"value": 0.0, "ci95": [null, null], "n_items": 1, "n_speakers": 1}}, "stratum_neighbour_within_3": {"target_delta": {"value": 0.0, "ci95": [null, null], "n_items": 1, "n_speakers": 1}, "selectivity": {"value": 0.0, "ci95": [null, null], "n_items": 1, "n_speakers": 1}}, "stratum_neighbour_beyond_3": {"target_delta": {"value": 0.0, "ci95": [0.0, 0.0], "n_items": 2, "n_speakers": 2}, "selectivity": {"value": 0.0, "ci95": [0.0, 0.0], "n_items": 2, "n_speakers": 2}}}
+literal: {"items": 3, "features_equal": 3, "seg_ids_equal": 0, "same_length": 3, "encoder_out_max_abs_diff_max": 0.0, "wav_identical": 3, "pairs": 3, "literal_minus_d1": {"value": 0.0, "ci95": [0.0, 0.0], "n_items": 3, "n_speakers": 3}}
+
+readings:
+  INCONCLUSIVE: < 20 items with the target located at dose 0 and dose 1
+  scope: probe response only (no listening, no native judgement); one backbone, one encoder

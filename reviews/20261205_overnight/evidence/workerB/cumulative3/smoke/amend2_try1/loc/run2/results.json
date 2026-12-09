@@ -1,0 +1,82 @@
+{
+ "status": "COMPLETE",
+ "schema": "upb-acquisition-free-running/1+u7",
+ "effective_config": {
+  "temp": 0.3,
+  "cfg": 2.0,
+  "eos_threshold": -1.0,
+  "eos_countdown": 1,
+  "n_steps": 1,
+  "max_frames": 30,
+  "voice_sec": 5.0
+ },
+ "serving_defaults": {
+  "temp": 0.3,
+  "cfg": 2.0,
+  "eos_threshold": -1.0,
+  "eos_countdown": 1,
+  "n_steps": 1,
+  "max_frames": 375,
+  "voice_sec": 5.0
+ },
+ "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+ "items": "/home/gabriele/fable-upb-staging/regression/cumulative3/smoke/amend2/loc/key.json",
+ "models": {
+  "lora4000": {
+   "path": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/train/delta_b11_004000.safetensors",
+   "step": 4000,
+   "plan_sha256": "9ae7ac90ee43639b8a6d2bc939445961831d708e3977d35a5b7a9861b21d312e",
+   "arm": "lora"
+  }
+ },
+ "seeds": [
+  11
+ ],
+ "conds": [
+  "host"
+ ],
+ "stopped": null,
+ "not_generated": [],
+ "generation_s": 9.7,
+ "references": [
+  {
+   "filename": "taf_07894_01855865634",
+   "language": "ta",
+   "ipa": "ʲˈenʌveː ˈaɖʉttˌʌɖʉttˌʌdaːɡˌʌvʉm vˈetri pˈʌɖʌm kˈoɖʉkkʌ vˈeːɳɖʉm ʲˈenbʌdil ˈurʉdˌijaːɡʌ ˈiɹʉkkireːn",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01855865634.wav",
+   "target": {
+    "ref_index": 55,
+    "want": "l",
+    "avoid": "ɭ"
+   }
+  }
+ ],
+ "records": [
+  {
+   "condition": "lora4000@eval_twin",
+   "model": "lora4000",
+   "role": "eval_twin",
+   "filename": "taf_07894_01855865634",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "ʲˈenʌveː ˈaɖʉttˌʌɖʉttˌʌdaːɡˌʌvʉm vˈetri pˈʌɖʌm kˈoɖʉkkʌ vˈeːɳɖʉm ʲˈenbʌdil ˈurʉdˌijaːɡʌ ˈiɹʉkkireːn",
+   "seed": 11,
+   "file": "wav/lora4000__host__ta__eval_twin__taf_07894_01855865634__s11.wav",
+   "frames": 30,
+   "hit_max_frames": true,
+   "duration_s": 2.4,
+   "elapsed_s": 8.934,
+   "system": "lora4000+table",
+   "condition_h1": "host",
+   "text_id": "ta__eval_twin__taf_07894_01855865634",
+   "voice": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01652720169.wav",
+   "tag": null,
+   "voice_cond": "host",
+   "target": {
+    "ref_index": 55,
+    "want": "l",
+    "avoid": "ɭ"
+   }
+  }
+ ]
+}

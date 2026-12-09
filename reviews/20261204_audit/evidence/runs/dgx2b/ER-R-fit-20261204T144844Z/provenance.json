@@ -1,0 +1,23 @@
+{
+  "id": "ER-R-fit",
+  "worker": "dgx2b",
+  "run_id": "ER-R-fit-20261204T144844Z",
+  "started_at": "2026-12-04T13:48:44.261257+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh fit /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-R-fit-20261204T144844Z",
+  "env_keys": [],
+  "timeout_s": 1800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T13:48:54.290691+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-R-fit-20261204T144844Z/results.json",
+  "result_sha256": "f7613ef69afe1b17b97e4b025654610a2bf1a35155bda8d980651ebb655ec05d",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+ "rule": "G2P-CROSS am identical-label enrichment readout (CPU; PREREG_AMENDMENTS.md entry G2PX-AMX).\n    g2px_amx_readout.py --oo-orig DIR --nn-orig DIR --axo DIR --axn DIR --labels LABELS.json --out OUT.json\nE5 = NN - OO (NEW checkpoint + NEW labels minus OLD checkpoint + OLD labels) on am sentences whose OLD and NEW labels are\nbyte-identical (the input text is the same in both cells), frozen score_microtrain rows / boot (10,000 sentence-cluster\ndraws, RNG re-seeded 20261204 per estimand), margin .02: HARM lower > 0, GAIN upper < 0, NEGLIGIBLE inside (-.02, .02),\nelse INCONCLUSIVE.\n  PRIMARY  E5_new      : the 40 enrichment sentences only (never scored before; selection-free).\n  reported E5_original : the 16 identical sentences of the G2PMT panel (pre-seen in the CPU smoke, disclosed).\n  reported E5_pooled   : 56 sentences.",
+ "E5_new_PRIMARY": {
+  "d": 0.1002813158242675,
+  "ci95": [
+   -0.02018280035853969,
+   0.23805720974952488
+  ],
+  "status": "INCONCLUSIVE",
+  "items": 80,
+  "sentences": 40,
+  "cer_oo": 0.14340807283737636,
+  "cer_nn": 0.24368938866164386
+ },
+ "E5_original_preseen": {
+  "d": 0.016973571270636353,
+  "ci95": [
+   -0.0015888537182662257,
+   0.04167158822816314
+  ],
+  "status": "INCONCLUSIVE",
+  "items": 32,
+  "sentences": 16,
+  "cer_oo": 0.12037547887847867,
+  "cer_nn": 0.13734905014911503
+ },
+ "E5_pooled": {
+  "d": 0.07647910309465858,
+  "ci95": [
+   -0.011014668604968693,
+   0.17495091915035935
+  ],
+  "status": "INCONCLUSIVE",
+  "items": 112,
+  "sentences": 56,
+  "cer_oo": 0.13682733170626274,
+  "cer_nn": 0.21330643480092132
+ },
+ "empty_gross": {
+  "OO_new": {
+   "empty": 0,
+   "gross": 4
+  },
+  "NN_new": {
+   "empty": 0,
+   "gross": 8
+  }
+ }
+}

@@ -1,0 +1,41 @@
+R3_lolo5_heldout_languages  metric=per  verdict=INCONCLUSIVE
+verdict on the calibrated pool: STANDS if DiD 95% CI within +-0.02; CHANGED if CI excludes 0 and |DiD|>0.02; else INCONCLUSIVE. DiD = (X-Y | clean) - (X-Y | overlap).
+evidence: phone recogniser (wav2vec2-xlsr-53-espeak) + STIT energy estimates + WavLM-SV; no listening
+
+== lolo5s2-upb23_s1: verdict calibrated=INCONCLUSIVE exploratory-only=INCONCLUSIVE
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated        30   0.180   0.117   0.177   0.138   +0.063   +0.039  -0.024 [-0.074, +0.026]
+exploratory       30   0.503   0.516   0.480   0.491   -0.013   -0.011  +0.002 [-0.030, +0.030]
+es                30   0.180   0.117   0.177   0.138   +0.063   +0.039  -0.024 [-0.073, +0.027]
+ko                 8   0.668   0.727   0.666   0.676   -0.058   -0.010  +0.049 [+0.004, +0.086]
+pl                 6   0.434   0.437   0.424   0.428   -0.004   -0.005  -0.001 [-0.032, +0.059]
+sn                 8   0.448   0.378   0.376   0.346   +0.070   +0.031  -0.040 [-0.130, +0.029]
+yo                 8   0.418   0.471   0.395   0.469   -0.053   -0.074  -0.022 [-0.075, +0.029]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  first_phone_err  cal n=30 ovl x/y 0.167/0.133 cln x/y 0.183/0.150 DiD +0.000 [-0.117, +0.117] | exp n=30 ovl x/y 0.533/0.583 cln x/y 0.533/0.600 DiD -0.017 [-0.150, +0.117]
+  empty            cal n=30 ovl x/y 0.000/0.000 cln x/y 0.017/0.017 DiD +0.000 [+0.000, +0.000] | exp n=30 ovl x/y 0.050/0.000 cln x/y 0.033/0.000 DiD -0.017 [-0.050, +0.000]
+  cap              cal n=30 ovl x/y 0.000/0.000 cln x/y 0.000/0.000 DiD +0.000 [+0.000, +0.000] | exp n=30 ovl x/y 0.017/0.000 cln x/y 0.050/0.000 DiD +0.033 [+0.000, +0.100]
+  trail_s          cal n=30 ovl x/y 0.290/0.323 cln x/y 0.292/0.297 DiD +0.029 [-0.059, +0.113] | exp n=30 ovl x/y 1.616/0.639 cln x/y 3.313/0.534 DiD +1.802 [+0.559, +3.251]
+  near_silent      cal n=30 ovl x/y 0.000/0.000 cln x/y 0.017/0.017 DiD +0.000 [+0.000, +0.000] | exp n=30 ovl x/y 0.050/0.000 cln x/y 0.033/0.000 DiD -0.017 [-0.050, +0.000]
+  spk_sim          cal n=30 ovl x/y 0.962/0.964 cln x/y 0.952/0.956 DiD -0.002 [-0.011, +0.007] | exp n=29 ovl x/y 0.944/0.946 cln x/y 0.934/0.946 DiD -0.010 [-0.028, +0.004]
+  realised         cal n=30 ovl x/y 0.950/0.983 cln x/y 0.950/0.950 DiD +0.033 [-0.050, +0.117] | exp n=24 ovl x/y 0.771/0.771 cln x/y 0.792/0.812 DiD -0.021 [-0.126, +0.104]
+
+== lolo5s2-lolo5shuf: verdict calibrated=INCONCLUSIVE exploratory-only=INCONCLUSIVE
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated        30   0.180   0.115   0.177   0.132   +0.065   +0.045  -0.020 [-0.072, +0.029]
+exploratory       30   0.503   0.541   0.480   0.535   -0.038   -0.055  -0.017 [-0.050, +0.013]
+es                30   0.180   0.115   0.177   0.132   +0.065   +0.045  -0.020 [-0.068, +0.025]
+ko                 8   0.668   0.671   0.666   0.681   -0.003   -0.014  -0.011 [-0.025, +0.000]
+pl                 6   0.434   0.449   0.424   0.446   -0.015   -0.022  -0.006 [-0.029, +0.039]
+sn                 8   0.448   0.400   0.376   0.340   +0.048   +0.036  -0.012 [-0.134, +0.092]
+yo                 8   0.418   0.650   0.395   0.676   -0.232   -0.282  -0.050 [-0.143, +0.036]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  first_phone_err  cal n=30 ovl x/y 0.167/0.167 cln x/y 0.183/0.167 DiD +0.017 [-0.117, +0.150] | exp n=30 ovl x/y 0.533/0.483 cln x/y 0.533/0.567 DiD -0.083 [-0.233, +0.050]
+  empty            cal n=30 ovl x/y 0.000/0.000 cln x/y 0.017/0.000 DiD +0.017 [+0.000, +0.050] | exp n=30 ovl x/y 0.050/0.000 cln x/y 0.033/0.000 DiD -0.017 [-0.050, +0.000]
+  cap              cal n=30 ovl x/y 0.000/0.000 cln x/y 0.000/0.000 DiD +0.000 [+0.000, +0.000] | exp n=30 ovl x/y 0.017/0.000 cln x/y 0.050/0.017 DiD +0.017 [-0.050, +0.100]
+  trail_s          cal n=30 ovl x/y 0.290/0.147 cln x/y 0.292/0.159 DiD -0.010 [-0.079, +0.053] | exp n=30 ovl x/y 1.616/0.392 cln x/y 3.313/0.946 DiD +1.143 [-0.180, +2.737]
+  near_silent      cal n=30 ovl x/y 0.000/0.000 cln x/y 0.017/0.000 DiD +0.017 [+0.000, +0.050] | exp n=30 ovl x/y 0.050/0.000 cln x/y 0.033/0.000 DiD -0.017 [-0.050, +0.000]
+  spk_sim          cal n=30 ovl x/y 0.962/0.959 cln x/y 0.952/0.954 DiD -0.005 [-0.010, +0.000] | exp n=29 ovl x/y 0.944/0.946 cln x/y 0.934/0.941 DiD -0.005 [-0.024, +0.010]
+  realised         cal n=30 ovl x/y 0.950/1.000 cln x/y 0.950/0.967 DiD +0.033 [-0.033, +0.117] | exp n=24 ovl x/y 0.771/0.750 cln x/y 0.792/0.812 DiD -0.042 [-0.187, +0.105]
+
+notes: {"/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R3-lolo5-heldout-languages-20261204T005057Z/records.json": {"stit_observe_audio": "rc=0", "spk_sim": "WavLM-base-plus-sv cosine, generated vs real target recording, device cuda"}}

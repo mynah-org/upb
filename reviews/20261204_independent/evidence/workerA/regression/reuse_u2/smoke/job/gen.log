@@ -1,0 +1,13 @@
+phase done kab+realign scr_kabvoice 1 / 1 7
+phase done base+upb scr_kabvoice 1 / 1 13
+phase done kab+realign scr_hostvoice 1 / 1 22
+phase done base+upb scr_hostvoice 1 / 1 30
+phase done kab+table scr_kabvoice 1 / 1 37
+phase done kab+table scr_hostvoice 1 / 1 46
+phase done kab+realign_replay scr_kabvoice 1 / 1 53
+phase done kab+realign_replay scr_hostvoice 1 / 1 62
+phase done kab+realign fine_kabvoice 1 / 1 70
+phase done base+upb fine_kabvoice 1 / 1 77
+phase done kab+realign fine_hostvoice 1 / 1 86
+phase done base+upb fine_hostvoice 1 / 1 95
+DONE 12 stopped None s 95

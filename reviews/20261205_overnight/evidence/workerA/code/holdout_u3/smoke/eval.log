@@ -1,0 +1,4 @@
+encoders: ho=/home/gabriele/fable-upb-staging/regression/holdout_u3/smoke/ho sh=/home/gabriele/fable-upb-staging/regression/holdout_u3/smoke/sh ifaces: kab=ho,sh skipped:
+PREFLIGHT_OK
+kab 0 3 15
+DONE 6 items 3 s 45

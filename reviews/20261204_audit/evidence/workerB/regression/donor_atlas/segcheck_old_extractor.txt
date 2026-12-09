@@ -1,0 +1,10 @@
+stit segmenter_check 0.1.0:
+upb_iface.ipa:phone_string: 78 labelled phones, 0 collapsed segments
+  (no rows)
+  (no rows)
+INFO: no collapse
+Integrity (hard failures; MEASURED):
+  [FAIL] upb_iface.ipa:phone_string returns nothing for 1 labelled phones (555481 tokens): they vanish from every score
+      -> map them to a segment or declare them out of scope
+VERDICT: FAIL
+Next step: fix every FAIL line (hard integrity or a failed gate) and re-run; FAIL is never downgraded.

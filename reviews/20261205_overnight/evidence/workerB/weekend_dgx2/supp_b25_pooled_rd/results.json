@@ -1,0 +1,12 @@
+{
+ "status": "COMPLETE",
+ "decision": "FAIL",
+ "selected": null,
+ "arms": {
+  "sum11": "FAIL",
+  "c75_75": "FAIL",
+  "c1_75": "FAIL",
+  "conflict": "FAIL"
+ },
+ "out": "/home/gabriele/fable-upb-staging/regression/weekend_dgx2/out/B25_dev_pooled_SUPPLEMENTARY"
+}

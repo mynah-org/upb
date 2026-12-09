@@ -1,0 +1,19 @@
+{
+ "language": "ta",
+ "preference_order": [
+  "tae (B11 lora4000 + EOS head refit, TAE2-fit)",
+  "b11 (B11 lora4000)"
+ ],
+ "selected": null,
+ "limitations": [
+  "leakage_evaluator_uncalibrated",
+  "contrast_original_languages_not_measured",
+  "probes validated on Kabyle / Tamil speech only",
+  "no listening"
+ ],
+ "gate_run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-fullgate-20261204T121709Z",
+ "evaluation_run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-eval-20261204T105611Z",
+ "status": "NO_CANDIDATE_PASSED",
+ "gate_status": "FAIL",
+ "first_choice_status": "FAIL"
+}

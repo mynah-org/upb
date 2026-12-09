@@ -1,0 +1,23 @@
+{
+  "id": "H1-reuse-summary",
+  "worker": "dgx1",
+  "run_id": "H1-reuse-summary-20261204T094420Z",
+  "started_at": "2026-12-04T08:44:20.828791+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/reuse_h1/h1_reuse_summary.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/H1-reuse-summary-20261204T094420Z",
+  "env_keys": [],
+  "timeout_s": 16200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 72"
+  ],
+  "finished_at": "2026-12-04T09:06:25.084209+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/H1-reuse-summary-20261204T094420Z/results.json",
+  "result_sha256": "3cb401908b889f5dc72caff7a93d39a7df27217d2830460030c2e85e416ddeb1",
+  "gpu_after": [
+    "0, [N/A], [N/A], 73"
+  ]
+}

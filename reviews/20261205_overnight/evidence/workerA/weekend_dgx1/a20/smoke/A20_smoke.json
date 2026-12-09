@@ -1,0 +1,70 @@
+{
+ "schema": "a20-compose/1",
+ "prereg": "regression/weekend_dgx1/a20/PREREG_A20.md",
+ "pair": "ðˤ|ð",
+ "cell": "medial",
+ "seen_pair": "zˤ|z",
+ "table": {
+  "C": null,
+  "HO": null,
+  "SH": null,
+  "F": null,
+  "HT": {
+   "d": 0.0,
+   "se": 0.0,
+   "ci95": [
+    -0.0,
+    0.0
+   ],
+   "hit": 0.0,
+   "fa": 0.0,
+   "se_fa": 1e-06,
+   "n_hit": 1,
+   "n_fa": 1
+  },
+  "CT": null
+ },
+ "table_seen": {
+  "C": null,
+  "HO": null,
+  "SH": null,
+  "F": null,
+  "HT": null,
+  "CT": null
+ },
+ "table_novel_word": {
+  "C": null,
+  "HO": null,
+  "SH": null,
+  "F": null,
+  "HT": null,
+  "CT": null
+ },
+ "HO_minus_SH": null,
+ "HO_minus_F": null,
+ "fa_HO_minus_F": null,
+ "eos": {
+  "held+upb": {
+   "n": 3,
+   "max_frame_rate": 1.0,
+   "mean_s": 1.6
+  },
+  "held+table": {
+   "n": 3,
+   "max_frame_rate": 1.0,
+   "mean_s": 1.6
+  }
+ },
+ "preserve_gates": {
+  "held": "NOT_MEASURED (FileNotFoundError)",
+  "ceil": "NOT_MEASURED (FileNotFoundError)"
+ },
+ "verdict": "INCONCLUSIVE",
+ "reasons": [
+  "ceil+facc: missing or < 20 tokens",
+  "held+fac: missing or < 20 tokens",
+  "held+shuf: missing or < 20 tokens",
+  "held+upb: missing or < 20 tokens"
+ ],
+ "limits": "Kabyle L12 probes validated on Kabyle speech; one seed per arm; native voices only (no host-voice cell for ðˤ is calibrated); shuffled control weak by construction (U3); the same-/ð/ modifier-off control was not run (plain-ð false-alarm cell under the same encoder is the no-emphasis reference); no listening."
+}

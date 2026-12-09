@@ -1,0 +1,27 @@
+# KR5 preservation readout  smoke/synthB/VD/preserve_merged.json
+records 12  pairings ['base+table', 'kab+table']  skipped []
+languages ['cs', 'de', 'en', 'es', 'fr', 'it']; calibrated present ['cs', 'de', 'en', 'es', 'fr', 'it'] (decide); others EXPLORATORY
+
+## per pairing, calibrated languages: mean PER | first-phone err | empty | cap | voice_cos  (n)
+  base+table       0.500 | 0.000 | 0.000 | 0.667 | 0.9878  (6)
+  kab+table        0.500 | 0.000 | 0.000 | 0.667 | 0.9878  (6)
+
+## kab+table - base+table  (positive = worse for PER / first / empty / cap; negative = worse for voice_cos; * = CI excludes 0)
+  group                                                per                         first_err                             empty                               cap                         voice_cos
+  calibrated                     +0.000[+0.000,+0.000] (6)         +0.000[+0.000,+0.000] (6)         +0.000[+0.000,+0.000] (6)         +0.000[+0.000,+0.000] (6)         +0.000[+0.000,+0.000] (6)
+  other (EXPLORATORY)                                    -                                 -                                 -                                 -                                 -
+  all (pooled)                   +0.000[+0.000,+0.000] (6)         +0.000[+0.000,+0.000] (6)         +0.000[+0.000,+0.000] (6)         +0.000[+0.000,+0.000] (6)         +0.000[+0.000,+0.000] (6)
+  lang cs                        +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)
+  lang de                        +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)
+  lang en                        +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)
+  lang es                        +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)
+  lang fr                        +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)
+  lang it                        +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)         +0.000[+0.000,+0.000] (1)
+
+## verdicts (rule: pooled calibrated paired PER delta: upper 95% <= +0.03 PRESERVED; lower > 0 and mean > +0.03 DEGRADED; else INCONCLUSIVE)
+  primary: kab+realign vs base+upb           {'status': 'INCONCLUSIVE', 'reason': 'no paired calibrated PER for kab+realign vs base+upb'}
+  secondary: base+realign vs base+upb        {'status': 'INCONCLUSIVE', 'reason': 'no paired calibrated PER for base+realign vs base+upb'}
+  secondary: kab+table vs base+table         {'status': 'PRESERVED', 'mean': 0.0, 'ci95': [0.0, 0.0], 'n': 6}
+  secondary: kab+realign_replay vs base+upb  {'status': 'NOT_RUN'}
+
+Recogniser-based PER / first-phone; voice_cos is a coarse log-mel timbre proxy. Languages outside cs de en es fr it are exploratory. NOT VERIFIED by listening.

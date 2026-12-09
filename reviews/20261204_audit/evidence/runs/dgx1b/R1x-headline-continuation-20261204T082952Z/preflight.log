@@ -1,0 +1,235 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+{
+  "status": "COMPLETE",
+  "records": 6,
+  "items": {
+    "per_role": {
+      "heldout": 1,
+      "seen": 1
+    },
+    "per_role_language": {
+      "heldout|cs": 1,
+      "seen|cs": 1
+    }
+  },
+  "models": [
+    "teacher",
+    "upb23_s1",
+    "upb23_s2"
+  ],
+  "effective_config": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  }
+}
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+{
+  "status": "COMPLETE",
+  "real_speech_floor": {
+    "cs": {
+      "per": 0.2597402597402597,
+      "mean_utterance_per": 0.2730496453900709,
+      "ci95_utterance_per": [
+        0.2127659574468085,
+        0.3333333333333333
+      ],
+      "utterances": 2
+    }
+  },
+  "real_speech_contrast": {
+    "cs|want=k": {
+      "items": 1,
+      "realised_rate": 1.0,
+      "avoid_rate": 0.0,
+      "usable": true
+    },
+    "cs|want=t": {
+      "items": 1,
+      "realised_rate": 0.0,
+      "avoid_rate": 0.0,
+      "usable": false
+    }
+  },
+  "valid_languages": {
+    "cs": true
+  },
+  "by_condition_language": {
+    "teacher@heldout|cs": {
+      "per": 0.40425531914893614,
+      "mean_utterance_per": 0.40425531914893614,
+      "ci95_utterance_per": [
+        0.40425531914893614,
+        0.40425531914893614
+      ],
+      "utterances": 1,
+      "hit_max_frames_rate": 0.0,
+      "valid": true,
+      "target_realised_rate": 1.0,
+      "target_avoid_rate": 0.0,
+      "target_items": 1,
+      "neighbour_error_rate": 0.41304347826086957,
+      "contrast_usable": true
+    },
+    "teacher@seen|cs": {
+      "per": 0.3333333333333333,
+      "mean_utterance_per": 0.3333333333333333,
+      "ci95_utterance_per": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "utterances": 1,
+      "hit_max_frames_rate": 0.0,
+      "valid": true,
+      "target_realised_rate": 1.0,
+      "target_avoid_rate": 0.0,
+      "target_items": 1,
+      "neighbour_error_rate": 0.3448275862068966,
+      "contrast_usable": false
+    },
+    "upb23_s1@heldout|cs": {
+      "per": 0.2978723404255319,
+      "mean_utterance_per": 0.2978723404255319,
+      "ci95_utterance_per": [
+        0.2978723404255319,
+        0.2978723404255319
+      ],
+      "utterances": 1,
+      "hit_max_frames_rate": 0.0,
+      "valid": true,
+      "target_realised_rate": 1.0,
+      "target_avoid_rate": 0.0,
+      "target_items": 1,
+      "neighbour_error_rate": 0.30434782608695654,
+      "contrast_usable": true
+    },
+    "upb23_s1@seen|cs": {
+      "per": 0.26666666666666666,
+      "mean_utterance_per": 0.26666666666666666,
+      "ci95_utterance_per": [
+        0.26666666666666666,
+        0.26666666666666666
+      ],
+      "utterances": 1,
+      "hit_max_frames_rate": 0.0,
+      "valid": true,
+      "target_realised_rate": 1.0,
+      "target_avoid_rate": 0.0,
+      "target_items": 1,
+      "neighbour_error_rate": 0.27586206896551724,
+      "contrast_usable": false
+    },
+    "upb23_s2@heldout|cs": {
+      "per": 0.23404255319148937,
+      "mean_utterance_per": 0.23404255319148937,
+      "ci95_utterance_per": [
+        0.23404255319148937,
+        0.23404255319148937
+      ],
+      "utterances": 1,
+      "hit_max_frames_rate": 0.0,
+      "valid": true,
+      "target_realised_rate": 1.0,
+      "target_avoid_rate": 0.0,
+      "target_items": 1,
+      "neighbour_error_rate": 0.2391304347826087,
+      "contrast_usable": true
+    },
+    "upb23_s2@seen|cs": {
+      "per": 0.23333333333333334,
+      "mean_utterance_per": 0.23333333333333334,
+      "ci95_utterance_per": [
+        0.23333333333333334,
+        0.23333333333333334
+      ],
+      "utterances": 1,
+      "hit_max_frames_rate": 0.0,
+      "valid": true,
+      "target_realised_rate": 0.0,
+      "target_avoid_rate": 0.0,
+      "target_items": 1,
+      "neighbour_error_rate": 0.20689655172413793,
+      "contrast_usable": false
+    }
+  },
+  "paired_per_delta": {
+    "per: upb23_s1@heldout - teacher@heldout": {
+      "mean_delta": -0.10638297872340424,
+      "ci95": [
+        -0.10638297872340424,
+        -0.10638297872340424
+      ],
+      "n": 1
+    },
+    "target_realised: upb23_s1@heldout - teacher@heldout": {
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 1
+    },
+    "per: upb23_s1@seen - teacher@seen": {
+      "mean_delta": -0.06666666666666665,
+      "ci95": [
+        -0.06666666666666665,
+        -0.06666666666666665
+      ],
+      "n": 1
+    },
+    "target_realised: upb23_s1@seen - teacher@seen": {
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 1
+    },
+    "per: upb23_s2@heldout - teacher@heldout": {
+      "mean_delta": -0.17021276595744678,
+      "ci95": [
+        -0.17021276595744678,
+        -0.17021276595744678
+      ],
+      "n": 1
+    },
+    "target_realised: upb23_s2@heldout - teacher@heldout": {
+      "mean_delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 1
+    },
+    "per: upb23_s2@seen - teacher@seen": {
+      "mean_delta": -0.09999999999999998,
+      "ci95": [
+        -0.09999999999999998,
+        -0.09999999999999998
+      ],
+      "n": 1
+    },
+    "target_realised: upb23_s2@seen - teacher@seen": {
+      "mean_delta": -1.0,
+      "ci95": [
+        -1.0,
+        -1.0
+      ],
+      "n": 1
+    }
+  }
+}

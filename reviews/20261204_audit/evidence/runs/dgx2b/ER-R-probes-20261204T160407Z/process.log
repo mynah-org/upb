@@ -1,0 +1,20 @@
+{
+  "id": "ER-R-probes",
+  "worker": "dgx2b",
+  "run_id": "ER-R-probes-20261204T160407Z",
+  "started_at": "2026-12-04T15:04:07.515154+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh probes /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-R-probes-20261204T160407Z ER-R-eval ta lora4000r lora4000rf",
+  "env_keys": [],
+  "timeout_s": 1800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh probes /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-R-probes-20261204T160407Z ER-R-eval ta lora4000r lora4000rf
+
+lora4000r FAIL 0.0535023537686662 [0.022104990814529414, 0.08885936009803251] voice -0.0016 over.10 ['de', 'es', 'fr', 'it', 'pt']
+lora4000rf FAIL 0.05304655220529929 [0.021677748333940792, 0.0904873411854798] voice -0.0016 over.10 ['de', 'es', 'fr', 'it', 'pt']
+GATE FAIL

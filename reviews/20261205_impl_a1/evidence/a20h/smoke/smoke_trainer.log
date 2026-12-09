@@ -1,0 +1,8 @@
+orig rc 0
+copy rc 0
+FACTORISED_CODEPATH_BITWISE_IDENTICAL
+hybrid_pharyngeal rc 0
+hybrid_pharyngeal COMPLETE 896514 896514 {'schema': 'a20h-hybrid/1', 'base_arm': 'contextual_factorized', 'modifier_feature': 'pharyngealized', 'lane': 'output_residual_gated', 'perm_train': False, 'perm_seed': 20261205, 'added_parameters': 1281, 'perm_stats': {'rows': 0, 'flags': 0, 'moved': 0, 'unmovable': 0}}
+hybrid_pharyngeal_perm rc 0
+hybrid_pharyngeal_perm COMPLETE 896514 896514 {'schema': 'a20h-hybrid/1', 'base_arm': 'contextual_factorized', 'modifier_feature': 'pharyngealized', 'lane': 'output_residual_gated', 'perm_train': True, 'perm_seed': 20261205, 'added_parameters': 1281, 'perm_stats': {'rows': 1, 'flags': 1, 'moved': 1, 'unmovable': 0}}
+SMOKE_DONE

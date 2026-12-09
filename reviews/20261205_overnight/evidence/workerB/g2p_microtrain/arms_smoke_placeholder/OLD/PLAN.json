@@ -1,0 +1,38 @@
+{
+ "arm": "g2p_microtrain_OLD",
+ "parent": {
+  "step": 14250,
+  "path": "/home/gabriele/frankenstein-lab/phon/pilot_xhsn/arms/N/milestones/checkpoint_00014250.pt",
+  "sha256": "55a375b3eaf05d510fd332f7febbd777f108f9bfccf3605bd6978703e34689f6",
+  "optimizer_sidecar_sha256": "acd69887a7c0f926fc7bf15d5cf4444c6a20bb65450d6c1769cef054192cb0db",
+  "what": "Mixed23 arm N endpoint 14250 (the released v3-mixed23-n-14250 lineage): raw + EMA + AdamW"
+ },
+ "seed": 42,
+ "ema": true,
+ "optimizer": true,
+ "segments": [
+  {
+   "to": 15000,
+   "lr": 0.0002
+  },
+  {
+   "to": 15500,
+   "lr": 0.0002
+  },
+  {
+   "to": 16000,
+   "lr": 5e-05
+  },
+  {
+   "to": 16250,
+   "lr": 5e-05
+  }
+ ],
+ "batch_size": 32,
+ "e4": "EOS_PAD1=on (train_segments default)",
+ "endpoint": 16250,
+ "selection": "none (fixed endpoint)",
+ "differs_from_twin_only_in": "the labels of zu xh sn yo ha lg rw sw am (OLD: original manifest; NEW: relabelled with the v2 frontend); same rows, order, weights, seed",
+ "manifest_dir": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/smoke_placeholder_a8f8809/OLD",
+ "manifest_report": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/smoke_placeholder_a8f8809/REPORT.json"
+}

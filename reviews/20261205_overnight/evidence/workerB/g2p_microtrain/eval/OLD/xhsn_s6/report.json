@@ -1,0 +1,689 @@
+{
+ "summary": {
+  "OLD": {
+   "xh": {
+    "native": {
+     "wer": 0.315,
+     "cer": 0.054,
+     "n": 32,
+     "n_failed": 0,
+     "fail_rate": 0.0,
+     "n_ok": 32,
+     "wer_ok": 0.315,
+     "cer_ok": 0.054,
+     "n_gross": 0,
+     "gross_rate": 0.0,
+     "cer_nongross": 0.054
+    }
+   },
+   "sn": {
+    "native": {
+     "wer": 0.228,
+     "cer": 0.036,
+     "n": 32,
+     "n_failed": 0,
+     "fail_rate": 0.0,
+     "n_ok": 32,
+     "wer_ok": 0.228,
+     "cer_ok": 0.036,
+     "n_gross": 0,
+     "gross_rate": 0.0,
+     "cer_nongross": 0.036
+    }
+   }
+  }
+ },
+ "rows": [
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 0,
+   "voice": "native",
+   "ref": "I-Cochamó Valley - yindawo eyintloko yokunyuka amatye e-Chile, ikwaziwa njenge-Yosemite yakuMzantsi Merika, ngenxa yamadonga ahlukahlukeneyo elitye lenyengane.",
+   "hyp": "icochamovalle yindawo eyintloko yokunyuka amake echwile ikwaziwa njengeyosemithi yakhomzantsi merika ngenxa yamadonga ahlukahlukeneyo elitye lenyeingane",
+   "wer": 0.5263157894736842,
+   "cer": 0.07352941176470588
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 1,
+   "voice": "native",
+   "ref": "Iikhompawundi ezimbini ziyadibana zenze izinto eziqaqambileyo anokuqanda umsebenzi wentso, batsho abaphandi bakule yunivesithi.",
+   "hyp": "iikhompawundi ezimbini ziyadibana zenze izinto eziqaqambileyo anokuqanda umsebenzi wenzo batyho abaphandi bakule yunivesithi",
+   "wer": 0.15384615384615385,
+   "cer": 0.02654867256637168
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 2,
+   "voice": "native",
+   "ref": "Yenye yeendawo ezinomtsalane eMzantsi Afrika kwaye ithathwa njengeyona ndawo iphambili yeeNdawo zeSizwe zoMzantsi Afrika (SANParks).",
+   "hyp": "yenye yindawo ezinomtsalane emzantsi afrika kwaye ithathwa njengeyona ndawo phambili yiindawo zesizwe zomzantsi afrika sumpaks",
+   "wer": 0.26666666666666666,
+   "cer": 0.06956521739130435
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 3,
+   "voice": "native",
+   "ref": "Abantwana abaphatheke kakubi kusenokwenzeka ukuba baye bahlukunyezwa kakhulu ngaphambi kokuba balahlwe okanye babaleke.",
+   "hyp": "abantwana abaphatheke kakubi kusenokwenzeka ukuba baye bahlukunyezwa kakhulu ngaphambi kokuba balahlwe okanye babaleke",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 4,
+   "voice": "native",
+   "ref": "Incindi yekhaphetshu itshintsha umbala ngokuxhomekeke ukuba imuncu okanye ikrakra (alkaline) ikemikhali.",
+   "hyp": "incindeekha pheshu itshintsha umbala ngokuxomekeke ukuba imuncu okanye ikalkhalini ikhamikhali",
+   "wer": 0.5454545454545454,
+   "cer": 0.14285714285714285
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 5,
+   "voice": "native",
+   "ref": "Isininzi sokukhutshelwa kokuzimisela ngokwezeteknoloji zohlulelana ngamacebo amabini: ukuba uphuhliso lweteknoloji ubuqu lulandela indlela engekhulu engapha kwezamasiko okanye isandla sezepolitiki, futhi ukuba itreknoloji nayo “ineziphumo” kwiintlanga ezizimeleyo, kunezi zichatshazelwe ngabantu.",
+   "hyp": "esininzi sokukhutshelwa nkokuzimisela ngokwezeteknoloji zohlulelana ngamacebo amabili ukuphuhliso lweteknoloji ubuqu lulandela indlela engekhulu engapha kwezamasiko okanye isandla sezepolitiki futhi ukuba itekhnoloji nayo ineziphumo kwintlanga ezizimeleyo kunezi zixhatshazelwe",
+   "wer": 0.3103448275862069,
+   "cer": 0.06870229007633588
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 6,
+   "voice": "native",
+   "ref": "Abafoti bathabatha indawo yenenekazi esele likhulile njengoko lalifuna ilondolo. UMendoza wadutyulwa.",
+   "hyp": "abaf0 bathabatha indawo yenenikazi esele likhulile njengoko lalifuna ilondolo umendozawadithuva",
+   "wer": 0.36363636363636365,
+   "cer": 0.0898876404494382
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 7,
+   "voice": "native",
+   "ref": "Inani labantu ababelapho lalilikhulu kangangokuba ayingumntu wonke okwazileyo ukuphinda afikelele kumngcwabo owawuseSt.",
+   "hyp": "inani labantu ababelapho lalilikhulu kangangokuba ayingumntu wonke okwazileyo ukuphinda afikelele kumngcwabo owawuseste",
+   "wer": 0.08333333333333333,
+   "cer": 0.009345794392523364
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 8,
+   "voice": "native",
+   "ref": "Ezinye ii-athomu zine-nuclei engazinzanga oko kuthetha ukuba zihlala ziqhekeka ngaphandle kokukrokra okuncinci okanye ukungabikho.",
+   "hyp": "ezinye iiatom zinenucli ingazinzanga oko kuthetha ukuba zihlala ziqhekeka ngaphandle kokukhokha okuncinci okanye ungabikho",
+   "wer": 0.4375,
+   "cer": 0.07017543859649122
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 9,
+   "voice": "native",
+   "ref": "Umsebenzi wakhe ngowezinga eliphucukileyo futhi elicace gca kangangokuba ngomnye wee-philatelists “ezaziwa kuwo onke amakhaya” ezimbalwa. Abanye baziincutshe zokuqokelela imisebenzi yakhe kuphela.",
+   "hyp": "umsebenzi wakhe ngowezinga elibhucukileyo futhi elikhace cakhangangokuba ngomnye wepilatelist ezaziwa kuwo onke amakhaya ezimbalwa abanye bazincutsye zokuqokelela imisebenzi yakhe kuphelana",
+   "wer": 0.36363636363636365,
+   "cer": 0.07017543859649122
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 10,
+   "voice": "native",
+   "ref": "Ukhanyiselo sisithethe esinye ekwabelwana ngaso liqela labantu abaninzi abahlala baphinde basebenzisane eluntwini.",
+   "hyp": "ukhangiselo sisithethe esinye ikwabelwana ngaso liqela labantu abaninzi abahlala baphinde basebenzisane eludweni",
+   "wer": 0.25,
+   "cer": 0.049019607843137254
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 11,
+   "voice": "native",
+   "ref": "Ezi ngqimba bezifuneka ukuze kwenziwe iingqimba zesanti namalwandle aza kuba yindawo yokuhlala izilwanyana zasendle.",
+   "hyp": "ezi nqimba bazifuneka ukuze kwenziwe iingqimba zesanti namalwandle aza kuba yindawo yokuhlala izilwanyana zasendle",
+   "wer": 0.14285714285714285,
+   "cer": 0.0196078431372549
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 12,
+   "voice": "native",
+   "ref": "I-Intanethi idibanisa ezizinto zombini kunye nobunxibelelwano phakathi kwabantu.",
+   "hyp": "i-intanethi idibanisa ezi zinto zombini kunye nobunxibelelwano phakathi kwabantu",
+   "wer": 0.2222222222222222,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 13,
+   "voice": "native",
+   "ref": "Umphezulu weNyanga wenziwe ngamatye nothuli. Uluhlu lwangaphandle lweNyanga lubizwa ngokuba luqweqwe.",
+   "hyp": "umphezulu wenyanga wenziwe ngamakhe nothuli uluhlu lwangaphandle lwinyanga lubizwa ngokuba lugqweqwe",
+   "wer": 0.2727272727272727,
+   "cer": 0.0449438202247191
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 14,
+   "voice": "native",
+   "ref": "UDanielle Lantagne, ingcali ye-UN kwizzifo, uchaze wathi uqhambuko kusenokwenzwka ukuba lubangelwe ngabagadi boxolo.",
+   "hyp": "udaniyelle lentagne ingxali yee-yung kwizifo uchaze wathi uqhambuko kusenokwenziwakoukuba lubangelwe ngabagadi boxolo",
+   "wer": 0.5714285714285714,
+   "cer": 0.1
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 15,
+   "voice": "native",
+   "ref": "Iofisi yozinto ezingxamisekoileyo yaseMantla yathi akukho monakalo uxeliweyo kwisizwe.",
+   "hyp": "iofisi yezinto ezingxamisekeyileyo yasemandla yathi akukho monakalo uxeliwe kwesizwe",
+   "wer": 0.5555555555555556,
+   "cer": 0.09090909090909091
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 16,
+   "voice": "native",
+   "ref": "Inzululwazi zizama ukuqonda ukuba amazwe adelwe njani, ingakumbi Ihlabathi ladalwa njani, kuba oonomgca badibana Nehlabathi kude kudala.",
+   "hyp": "iinzululwazi zizama ukuqonda ukuka amazwe adelwe njani ingakumbi ihlabathi ladalwa njani kuba oonomca badibana nehlabathi ude kudala",
+   "wer": 0.23529411764705882,
+   "cer": 0.03418803418803419
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 17,
+   "voice": "native",
+   "ref": "Ngelixa wayephangela esibhedlela u Liggins waye waqalisa ukuphanda ngokuzala ngaphambi kwexesha oku ekwenza ngexesha lakhe elisecaleni.",
+   "hyp": "ngelixa wayephangela esibhedlela uliggins waye waqalisa ubuphanda ngokuzala ngaphambi kwexesha ekwenza ngexesha lakhe elisegaleni",
+   "wer": 0.3125,
+   "cer": 0.04201680672268908
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 18,
+   "voice": "native",
+   "ref": "Le yindawo yabakholoniyali base-Bhritane abayithathayo kwaye ke ukuba ufuna ubungqina bendawo eyadlulayo yommandla, le yindawo elungileyo ukuqala.",
+   "hyp": "leyindawo yabakoloniyali basebritan abayithathayo kwaye ke ukuba ufuna ubungqina bendawo eyadlulayo yomandla leyindawo elungileyo ukuqala",
+   "wer": 0.4444444444444444,
+   "cer": 0.031496062992125984
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 19,
+   "voice": "native",
+   "ref": "Waye wangeniswa kuqala kwisibhedlela i-James Paget Hospital e-Great Yarmouth.",
+   "hyp": "waye wangeniswa uqala kwisibhedlela ijama yespaget hospital egret yamouth",
+   "wer": 0.6363636363636364,
+   "cer": 0.07575757575757576
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 20,
+   "voice": "native",
+   "ref": "Unintsi lweziqithi ezincinci luba zizizwe ezizimeleyo, okanye ezinxulumene ne France, zaziwe ngeelwandle zolonwabo ezisemgangathweni.",
+   "hyp": "uninzi lwezigqithi ezincinci luba zizizwe ezizimeleyo okanye ezinxulumene nefransi zaziwe ngelwandle zolonwabo ezisemgangathweni",
+   "wer": 0.35714285714285715,
+   "cer": 0.05128205128205128
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 21,
+   "voice": "native",
+   "ref": "Esi sixeko sikwayeyona ndawo yokuqalisa ukunyuka i-volcano iNyiragongo, kunye nezinye iintaba ezingaduriyo ukozonyuka ekuthiwa ziiGorilla zaseAfrika.",
+   "hyp": "esi sixeko sikwayeyona ndawo yokuqalisa ukunyuka ivolcano inyeragongo kunye nezinye iintaba ezingaduliyo ozonyuka ekuthiwa ziigorila zase-afrika",
+   "wer": 0.47058823529411764,
+   "cer": 0.03816793893129771
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 22,
+   "voice": "native",
+   "ref": "Badla ngokuba nokutya okukhethekileyo, iziselo nezinto zolonwabo, ukugcina indwendwe zikwimo eyonwabileyo, baze bazigcini kumasango abo.",
+   "hyp": "hbadla ngoku uba nokutya okukhethekileyo iziselo nezinto zolonwabo ukugcina iintwendwe zikwimo ayomabileyo baze bazigcine kumasango abo",
+   "wer": 0.4,
+   "cer": 0.06779661016949153
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 23,
+   "voice": "native",
+   "ref": "Ngamanye amaxesha ngamalwandle adla ngokuzaliswa zintsapho yaye aneevenkile ezahlukahlukeneyo ezingasenxwemeni. Ukudada kukhuselekile.",
+   "hyp": "ngamanye amaxesha ngamalwandle adla ngokuzaldiswa zintsapho yaye ane-evenkile ezahlukahlukeneyo ezingasengxwemeni udada kukhwaselekile",
+   "wer": 0.5,
+   "cer": 0.049586776859504134
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 24,
+   "voice": "native",
+   "ref": "Emntla yaye ngokufikeleleka lula kukho idolophu ethandekayo yaseSintra eyenziwa yaduma kubantu basemzini emva kwengxelo esemagqabini kaLord Byron malunga nobuhle bayo.",
+   "hyp": "emglayaye ngokufikeleleka lula kukho iduluphu ethandekayo yasesintra eyenziwa yaduma kubantu basemzini emva kwengxelo esemagqabini calo biron malunga nobuhle bayo",
+   "wer": 0.25,
+   "cer": 0.05442176870748299
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 25,
+   "voice": "native",
+   "ref": "Ukuzikhusela kwabo okuqeqeshekileyo, izakhono zokuphatha ibhola kunye nomsebenzi ogqwesileyo weqela ubenze bagqama kwaye kwacaca ukuba eli liqela eliza kubethwa.",
+   "hyp": "ukuzikhusela kwabo oqeqeshekileyo izakhono zokuphatha ibhola kunye nomsebenzi ogqwesileyo weqela ubenze bagqama kwaye kwacaxa ukuba eli liqela eliza kubethwa",
+   "wer": 0.10526315789473684,
+   "cer": 0.02127659574468085
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 26,
+   "voice": "native",
+   "ref": "Sekunjalo, lisebenzise icebiso labasemagunyeni, thobela zonke izalathisi, uze unikele ingqalelo kwizilumkiso zokhuseleko.",
+   "hyp": "sekunjalo lisebenzise icebiso labasemaguyeni thobela zonke izalathisi uze unikele ingqalelo kwizilunkiso zokhuseleko",
+   "wer": 0.16666666666666666,
+   "cer": 0.018867924528301886
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 27,
+   "voice": "native",
+   "ref": "Enye yeendlela eziqhelekileyo ezisetyenziswayo ukubonisa ukubaluleka kokudibana kwabantu kukuthatha imzekelo embalwa weeimeko zelishwa apho abantwana baye abahoywa, intlekele, okanye baphathwa gadalala ngabom, bangadityansiwa nabanye abantu ngabantu abadalan ngelixa besakhula.",
+   "hyp": "enye yindlela eziqhelekileyo ezisetyenziswayo ukubonisa ukubaluleka kokudibana kwabantu ukuthatha imzekelo embalwa weemeko zelishwa apho abantwana baye abahoya intelekelo okanye baphathwa ngadalala ngabomba nabantu abantu ngabantu abadalana ngelikaa besakhula",
+   "wer": 0.3793103448275862,
+   "cer": 0.10612244897959183
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 28,
+   "voice": "native",
+   "ref": "Phantse zonke ziilwandle ezinesanti kwaye ezikhuselekileyo ekubhukudeni. Zikwanayo nemithunzi ebangelwa yimiti I pohutukwana.",
+   "hyp": "phantse zonke zilwandle ezinesanti kwaye ezikhuselekileyo ekubhoudeni zikwanayo nemithunzi ebangelwa yimiti ibothkwan",
+   "wer": 0.3076923076923077,
+   "cer": 0.07207207207207207
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 29,
+   "voice": "native",
+   "ref": "Uninzi lwabantu aluzicingeli ukuba zidayinososi kuba zineentsiba kwaye ziyabhabha.",
+   "hyp": "uninzi lwabantu aluzicingeli ukuba zidayinososi kuba zineentsiba kwaye ziyabhabha",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 30,
+   "voice": "native",
+   "ref": "Ukuba uza kuhamba kuMntla Baltic ebusika, jonga ukuba igumbi lindawoni, njengoko ukuhamba ekhephini kubangela ingxolo embi kwabo bachaphazelekayo.",
+   "hyp": "gokuba uza kuhamba kumhla baltic ebusika jonga ukuba igumbi lindawoni njengoko uhamba ephini ubangela ingcolo embi kwabo bachaphazelekayo",
+   "wer": 0.3333333333333333,
+   "cer": 0.0873015873015873
+  },
+  {
+   "tag": "OLD",
+   "lang": "xh",
+   "i": 31,
+   "voice": "native",
+   "ref": "Ezona zinto zifumaneka lula eziluncedo kwizityalo ziprotheyini ezifumaneka kumagqabi nakwii-legume, kodwa izinto okanye abantu abazityayo kunzima ukuba zicolwe yinkqubo yokucola yazo ngaphandle kokuba ziphekwe.",
+   "hyp": "ezona zinto zifumaneka lula eziluncedo kwizityalo ziprotheyini ezifumaneka kumagqabi nakwile gomi kodwa izinto okanye abantu abazityayo kunzima ukuba zicolwe yinkqubo yokucola yazo ngaphandle kokuba ziphekwe ziphekwe",
+   "wer": 0.12,
+   "cer": 0.059782608695652176
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 0,
+   "voice": "native",
+   "ref": "Mupata weCochamo- mutangiriri wekuChile wekukwira makomo, inozivikanwa seYosemite yekuChamhembe kweAmerica, inemadziro edombo akasiyana siyana nepamawere.",
+   "hyp": "mupata wechocha mumutangiriri wekuchire wekukwira makomo inozivikanwa seyose mite yekuchamhembe kweamerica ine madziro edombo akasiyana-siyana nepamawere",
+   "wer": 0.4666666666666667,
+   "cer": 0.022058823529411766
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 1,
+   "voice": "native",
+   "ref": "Zvinhu zviviri zvacho zvinoshanda pamwe chete zvogadzira matombo anogona kukanganisa kushanda kweitsvo, vakadaro vaongorori vepayunivhesiti.",
+   "hyp": "zvinhu zviviri zvacho zvinoshanda pamwe chete zvogadzira matombo anogona kukanganisa kushanda kuitrva vakadaro vaongorori vepayunivhesiti",
+   "wer": 0.06666666666666667,
+   "cer": 0.03225806451612903
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 2,
+   "voice": "native",
+   "ref": "Chimwe chezvinokwezva zvikuru zveSouth Africa uye chinotorwa semureza weSouth African National Parks (SANParks).",
+   "hyp": "zvimwe chezvinokwezvwa zvikuru zvesouth africa uye chinotorwa semureza wesouth african national parks sunparks",
+   "wer": 0.23076923076923078,
+   "cer": 0.041237113402061855
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 3,
+   "voice": "native",
+   "ref": "Vana vakakura vega vanokwanisa kunge vakashungurudzwa kana kushungurudzika vasati vasiiwa kana kutiziwa.",
+   "hyp": "vana vakakora vega vanokwanisa kunge vakashungurudzwa kana kushungurudzika vasati vasiyiwa kana kutiziwa",
+   "wer": 0.16666666666666666,
+   "cer": 0.021739130434782608
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 4,
+   "voice": "native",
+   "ref": "Muto wacho wekabichi unochinja ruvara zvichienderana nekuti kemikari yacho ine asidhi kana kuti alkaline yakawanda zvakadii.",
+   "hyp": "muto wacho wekabichi unochinja rwvara zvichienderana nekuti kemikari yacho ine asidhi kana kuti arkali neyakawanda zvakadii",
+   "wer": 0.1875,
+   "cer": 0.018518518518518517
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 5,
+   "voice": "native",
+   "ref": "Kakawanda zvinowanzobudiswa nevanhu vanoona nezvekugadzirwa kwezvinhu zvinobva papfungwa idzi mbiri: chekutanga ndechekuti tsika uye zvematongerwo enyika handizvo zvega zvinoteverwa nevanogadzira zvinhu, kwozotiwo kugadzirwa kwezvinhu kune zvakunochinja pamagariro evanhu.",
+   "hyp": "kakawanda zvinowanzobudiswa nevanhu vano nezvekugadzirwa kwezvinhu zvinobva papfungwa edzimbiri chekutanga ndechekuti tsika uye zvematongerwo enyika handizvo zvega zvinoteurwa nevanogadzira zvinokwozotiwo kugadzirwa kwezvinhu kune zvakunochinja pamagariro evanhu",
+   "wer": 0.21428571428571427,
+   "cer": 0.03305785123966942
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 6,
+   "voice": "native",
+   "ref": "Vatori vemufananidzo vacho vakazotora nzvimbo yechembere nekuti yaida kuenda kuchimbuzi. Mendoza akapfurwa nepfuti.",
+   "hyp": "vatori vemufananidzo vacho vakazotora nzvimbo yechemberi nekuti yaida kuenda kuchimbuzi mendoza akapfurwa nepfuti mguzi",
+   "wer": 0.15384615384615385,
+   "cer": 0.0594059405940594
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 7,
+   "voice": "native",
+   "ref": "Paiva nevanhu vakawanda zvekuti havasi vese vakakwanisa kupinda muSt.Peter's Square.",
+   "hyp": "paiva nevanhu vakawanda zvekuti havasi vese vakakwanisa kupinda muspete squari",
+   "wer": 0.3333333333333333,
+   "cer": 0.05555555555555555
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 8,
+   "voice": "native",
+   "ref": "Mamwe maatom ane nuclei isina kusimba zvekuti anogona kungotsemuka iwo angogumwa zvishoma kana kuti asina kutogumwa.",
+   "hyp": "mamwe maatom ane nuclea isina kusimba zvekuti anogona kungotsemuka iwo angoguma svishoma kana kuti asina kupigumwa",
+   "wer": 0.25,
+   "cer": 0.05
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 9,
+   "voice": "native",
+   "ref": "Basa rake nderemhando yepamusoro zvekuti ndiye mumwe wevashomanana vane mazita anozikanwa pavanhu vaiita zvekudzidza nezvemasitembi. Pane vaiita basa rekungounganidza zvinhu zvaakashanda chete.",
+   "hyp": "basa rake nderemhando yepamusoro zvekuti ndiye mumwe wevashomanana vane mazita anozikanwa pavanhu vaita zvekudzidza nezvemasitembi pane vaiita basa rekungounganidza zvinhu zvaakashanda chete",
+   "wer": 0.045454545454545456,
+   "cer": 0.0058823529411764705
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 10,
+   "voice": "native",
+   "ref": "Hunhu itsika imwechete inobvumiranwa nechikwata chevanhu vakati wandeyi vanogara nekusevenza semubatanidzwa, munharaunda.",
+   "hyp": "munhu itsika imwe chete inobvumiranwa nechikwata chevanhu vakati wandei vanogara nekusevenza semubatanidzwa munharaunda",
+   "wer": 0.3333333333333333,
+   "cer": 0.018518518518518517
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 11,
+   "voice": "native",
+   "ref": "Zvimedu zvinosarira zvaidikanwa pakugadzira masandbar nemahombe kombe, aizosevenzeswa sepekugarisa mhuka dzesango.",
+   "hyp": "zvimedu zvinosarira zvaidikanwa pakugadzira masanba nemahombekombe aizosevenziswa sepekugarisa mhuka dzesango",
+   "wer": 0.36363636363636365,
+   "cer": 0.029411764705882353
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 12,
+   "voice": "native",
+   "ref": "Indaneti inobatanidza pfungwa yese yekukurukurirana kwevanhu vakawanda uye kwemunhu nemumhu.",
+   "hyp": "indaneti inobatanidza pfungwa yese yekukurukurirana kwevanhu vakawanda uye kwemunhu nemumhe",
+   "wer": 0.1,
+   "cer": 0.012195121951219513
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 13,
+   "voice": "native",
+   "ref": "Pamusoro pemwedzi pakagadzirwa nematombo nehuruva. Kunze kwacho kwemwedzi kunonzi goko.",
+   "hyp": "pamusoro pemwedzi pakagadzirwa nematombo neurva kunze kwacho kwemwedzi kunonzi koko",
+   "wer": 0.2,
+   "cer": 0.039473684210526314
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 14,
+   "voice": "native",
+   "ref": "Danielle Lantagne, nyanzvi yeUnited Nations inoona nezvechirwere ichi, yakati kutanga kwechirwere ichi kunofanira kunge kwakakonzerwa nevanhu vanoda runyararo.",
+   "hyp": "daniel lantagnenyanzvi yeunited nations inoona nezvechirwere ichi akati kutanga kwechirwere ichi kunofanira kunge kwakakonzerwa nevanhu vanoda runyararo",
+   "wer": 0.2222222222222222,
+   "cer": 0.02158273381294964
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 15,
+   "voice": "native",
+   "ref": "Hofisi inoona nezvenjodzi yeNorthern Mariana yakataura kuti hapana chakaparadzwa munyika yacho.",
+   "hyp": "hofisi inoona nezvenjodzi yenorthern mariana yakataura kuti hapana chakaparadzwa munyika yacho",
+   "wer": 0.0,
+   "cer": 0.0
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 16,
+   "voice": "native",
+   "ref": "Masayendisiti anoshuvira kunzwisisa kuti Nyika dzinoumbwa sei, kunyanya maumbirwo akaitwa Pasi, sezvo macomets akambonderana nePasi kare.",
+   "hyp": "masaindisiti anoshuvira kunzwisisa kuti nyika dzinoumbwa sei kunyanya maumbiro akaitwa pasi sezvo makometsi akambonderana nebasi kare",
+   "wer": 0.25,
+   "cer": 0.05042016806722689
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 17,
+   "voice": "native",
+   "ref": "Paaive achishanda kuchipatara Liggins akatanga kuongorora kurwadziwa nepamuviri nguva isati yasvika panguva yake yaanenge asiri pabasa.",
+   "hyp": "paive achishanda kuchipatara rigins akatanga kuongorora kurwadziwa nepamuviri nguva isati yasvika panguva yake yaanenge asiri pabasa",
+   "wer": 0.125,
+   "cer": 0.025210084033613446
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 18,
+   "voice": "native",
+   "ref": "Nzvimbo iyi ndiyo iyo vapambipfuma vekuBritain vakatora sevaridzi vayo uye kana uchitsvaka umbowo hwekupambwa kwenzvimbo kare, iyi ndiyo nzvimbo yakanaka yekutangira.",
+   "hyp": "nzvimbo iyi ndiyo apambipfuma vekubritain vakatora sevaridzi vayo uye kana uchitsvaka umbowo hwekupambwa kwenzvimbo kare iyi ndiyo nzvimbo yakanaka yekutanjia",
+   "wer": 0.14285714285714285,
+   "cer": 0.041666666666666664
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 19,
+   "voice": "native",
+   "ref": "Chipatara chaakatanga kuiswa chinonzi James Paget uye chiri kuGreat Yarmouth.",
+   "hyp": "chipatara chaakatanga kuiswa chinonzi jame spaget uye chiri kugrit yamod",
+   "wer": 0.4,
+   "cer": 0.08955223880597014
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 20,
+   "voice": "native",
+   "ref": "Zvizhinji zvezvitsuwa zvidiki dzitori nyika dzakazvimirira, kana kuti dzinofambidzana neFrance, uye dzichizivikanwa senzvimbo dzekutandarira dzinodhura dzekumahombekombe.",
+   "hyp": "zvizhinji zvezvitsuwa zvidiki dzitori nyika dzakazvimirira kana kuti dzinofambidzana nefrance uye dzichizivikanwa senzvimbo dzekutandarira dzinodura dzekumahombekombe kombe",
+   "wer": 0.125,
+   "cer": 0.039473684210526314
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 21,
+   "voice": "native",
+   "ref": "Muguta iri ndimo zvakare munokwirwa gomo rinoputika reNyiragongo pamwe chete nekutevera nzira dzakachipa chaizvo dzemagorira emumakomo muAfrica.",
+   "hyp": "muguta iri ndimo zvakare munokwirwa gomo rinoputika renyiragomgo pamwe chete nekutevera nzira dzakachipa chaizvo dzemagorera emumakomo muafrica",
+   "wer": 0.11764705882352941,
+   "cer": 0.015748031496062992
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 22,
+   "voice": "native",
+   "ref": "Vane zvokudya, zvekunwa, nezvinovaraidza vaenzi kuti varambe vachifara uye kuti varambe vari panzvimbo yacho.",
+   "hyp": "vane zvekudya zvekonwa nezvinovaraidza vainzi kuti varambe vachifara uye kuti varambe vari panzvimbo yacho",
+   "wer": 0.21428571428571427,
+   "cer": 0.03225806451612903
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 23,
+   "voice": "native",
+   "ref": "Nzvimbo idzi dzeparutivi pegungwa dzinozara mhuri dziine zvitoro zvemhando dzepamusoro zvakakomberedza mahombekombe. Kutuhwina hakuna njodzi.",
+   "hyp": "nzvimbo idzi dzeparutiri pegungwa dzinozara mhuri dziine zvitoro zvemando dzepamusoro zvakakomberedza mahombekombe kutwina akuna njodzi",
+   "wer": 0.26666666666666666,
+   "cer": 0.04
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 24,
+   "voice": "native",
+   "ref": "Kumaodzanyemba uye zvakare pari pedyo kune guta rezverudo uye rinonanikidza reSintra iro rakawana mukurumbira kunevekunze kwenyika mushure mekutaurwa zvinoyevedza pamusoro pekunaka paro zvichinyorwa naIshe Byron.",
+   "hyp": "kumaodzanyemba uye zvakare pari pedyo kune guta rezverudo uye rinonanikidza resenda iro rakawana mukurumbira kune rekunze kwenyika mushure mekutaurwa zvinoyevedza pamusoro pekuna aka paro zvichinyorwa nai shebhiron",
+   "wer": 0.28,
+   "cer": 0.0374331550802139
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 25,
+   "voice": "native",
+   "ref": "Kudhifenda kwavo kweunyanzvi, kugona kubata bhora uye kushandidzana zvakanaka sechikwata kwakavasiyanisa nevamwe uye zvaitooneka kuti ndicho chikwata chaizokunda.",
+   "hyp": "kudhifenda kwavo kweunyanjo kugona kubata bhora uye kushandidzana zvakanaka sechikwata kwakavasiyanisa nevamwe uye zvaitotoneka kuti ndicho chikwata chaizokunda",
+   "wer": 0.1111111111111111,
+   "cer": 0.027972027972027972
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 26,
+   "voice": "native",
+   "ref": "Kunyange zvakadaro, shandisa mazano anobva kuvakuru vakuru, tevedzera masaini ese, uye teerera mashoko echenjedzo ekudzivisa njodzi.",
+   "hyp": "kunyange zvakadaro kushandisa mazano anobva kwavakuru vakuru tevedzera masaini ese uye teerera mashokochenjedzo yekudzivisa njodzi",
+   "wer": 0.3125,
+   "cer": 0.05309734513274336
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 27,
+   "voice": "native",
+   "ref": "Mamwe emaitiro anozivikanwa anosevenzeswa kuratidza kukosha kwesocialisation kutora zviitiko zvishoma zvinoshaisa mufaro zvevana vaive, vakapinda mukusiiwa, nhamo, kana kushungurudzwa zvisina chikonzero, vasina kuwadzana nevanhu vakuru pakukura.",
+   "hyp": "mamwe maitiro anozivikanwa anosevenziswa kuratidza kukosha kwesocialisation kutora zviitiko zvishoma zvinoshaisa mupfuavo zvevana vaivi vakapinda mukusiyiwa nhamo kana kushungurudzwa zvisina chikonzero vasina kuwadzana nevanhu vakuru pakukura",
+   "wer": 0.19230769230769232,
+   "cer": 0.03255813953488372
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 28,
+   "voice": "native",
+   "ref": "Anogona kuva mahombekombe ese ane jecha pane kutuhwina kusina njodzi, zvakare akawanda ane mumvuri inobva pamiti yemipohutukawa.",
+   "hyp": "anogona kuva mahombekombe ese ane jecha pane kutwina kusina njodzi zvakare akawanda ane mumvuri inobva pamiti yemibhol tokawa",
+   "wer": 0.17647058823529413,
+   "cer": 0.06363636363636363
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 29,
+   "voice": "native",
+   "ref": "Vakawanda havamaone semadinosaur nechikonzero chekuti zvine minhenga uye zvinokwanisa kubhururuka.",
+   "hyp": "vakawanda hava maone semadinosauro nechikonzero chekuti zvine minhinga uye zvinokwanisa kubururuka",
+   "wer": 0.5,
+   "cer": 0.03409090909090909
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 30,
+   "voice": "native",
+   "ref": "Kana uri kupfuura kuchamhembe kweBaltic munguva yechando, ziva panowanikwa kaimba kemusango, sezvo kupfuura nemuchando kunokonzera ruzha rwakanyanyisa kune vanovhiringidzwa narwo zvikuru.",
+   "hyp": "kana uri kupfuura kuchamaembi kwebhaltic munguva yechando ziva panowanikwa kaemba kemusango sezvokupfuura nemichando kunokonzera zvarakanyanyisa kune vanovhiringidzwa naro zvikuru",
+   "wer": 0.42857142857142855,
+   "cer": 0.06097560975609756
+  },
+  {
+   "tag": "OLD",
+   "lang": "sn",
+   "i": 31,
+   "voice": "native",
+   "ref": "Midziyo yezvirimwa inowanikwa zvirinyoresa ingadai iine maproteins ayo anowanikwa mumashizha uye nyemba, asi izvi zvakaomera mhuka dzakaita sesu kuti tigaye kunze kwekungwe abikwa.",
+   "hyp": "midziyo yezviri mmwe inowanikwa zviri nyoresa ingadai ine maproteins ayo anowanikwa mumashizha uye nyemba asi izvi zvakaomera mhuka dzakaita sesu kuti tigae kunze kwekunge abikwa",
+   "wer": 0.30434782608695654,
+   "cer": 0.03205128205128205
+  }
+ ],
+ "scoring": "failed-as-empty",
+ "recogniser": {
+  "name": "omni-ctc",
+  "weights": "omni3b_v2.safetensors",
+  "weights_sha256": "5f58a04195fcfea3c9e192110cef149f89bbc554bbdfcb5f6e4c51869ed06912",
+  "tokens": "omni_v2_tokens.txt",
+  "tokens_sha256": "7d99997ef207ff14c2cfe825f2aa037528ea250113cc3c6392bfe49326884ba6",
+  "precision": "bf16",
+  "decoding": "greedy CTC",
+  "resample": "scipy resample_poly to 16 kHz"
+ }
+}

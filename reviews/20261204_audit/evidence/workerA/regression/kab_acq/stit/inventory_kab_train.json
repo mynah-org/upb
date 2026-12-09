@@ -1,0 +1,718 @@
+{
+ "findings": [
+  {
+   "category": "unknown",
+   "category_basis": "HYPOTHESIS",
+   "check": "inventory.count_excess_minor",
+   "cite": "S1 (q, qʷ, ɢ), S2 (q, qʷ), S3 (q, qʷ or ɢ)",
+   "evidence": "MEASURED",
+   "examples": [
+    "beɣɣuɣ -> βəqːuʁ (q x0, q x2)",
+    "ɣɣarent -> qːarənt (q x0, q x2)",
+    "teɣɣareḍ -> θəqːarəðˤ (q x0, q x2)",
+    "meɣɣer -> məqːər (q x0, q x2)",
+    "yeɣɣar -> jəqːar (q x0, q x2)"
+   ],
+   "group": "kab",
+   "kind": "info",
+   "level": "INFO",
+   "message": "kab: 11 of 2889 words carry more q than 'q'",
+   "triage": "INFO",
+   "value": 0.0038
+  }
+ ],
+ "header": {
+  "command": "inventory",
+  "inputs": [
+   {
+    "bytes": 5951220,
+    "path": "/home/gabriele/fable-upb-staging/run/kab1/kab_train.jsonl",
+    "sha256": "856925b3c9565dce729891c2b7e574988caa65c7fc8e4d2b67261c6b1252bc0f"
+   },
+   {
+    "bytes": 7109,
+    "path": "kab_orthography_rules.json",
+    "sha256": "e2335cc27e5d96c09edfca78f7b2547a73722b370adb67ea7248a803c3558763"
+   }
+  ],
+  "params": {
+   "corpus_field": "corpus,source",
+   "corpus_regex": null,
+   "exposure": null,
+   "field_map": "path=audio,transcript=ipa",
+   "iso": null,
+   "lang_field": "language",
+   "lang_map": null,
+   "lang_regex": null,
+   "manifest": "/home/gabriele/fable-upb-staging/run/kab1/kab_train.jsonl",
+   "min_utts": 20,
+   "orthography": "kab_orthography_rules.json",
+   "phoible": null,
+   "reference": null,
+   "spelling_field": "spelling",
+   "tokmap": null
+  },
+  "schema": "stit.report/1",
+  "tool": "stit",
+  "tool_version": "0.1.0"
+ },
+ "kind": "inventory",
+ "languages": {
+  "kab": {
+   "marks": {
+    "ː": 11254,
+    "ˤ": 6681,
+    "̧": 2665
+   },
+   "orthography": {
+    "count_rules": {
+     "c": {
+      "cite": "S1, S2, S3",
+      "count": [
+       "ʃ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 2184
+     },
+     "e": {
+      "cite": "S1, S2, S3: e = schwa",
+      "count": [
+       "ə"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 22595
+     },
+     "j": {
+      "cite": "S1, S2, S3",
+      "count": [
+       "ʒ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 472
+     },
+     "q": {
+      "cite": "S1 (q, qʷ, ɢ), S2 (q, qʷ), S3 (q, qʷ or ɢ)",
+      "count": [
+       "q"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [
+       "beɣɣuɣ -> βəqːuʁ (q x0, q x2)",
+       "ɣɣarent -> qːarənt (q x0, q x2)",
+       "teɣɣareḍ -> θəqːarəðˤ (q x0, q x2)",
+       "meɣɣer -> məqːər (q x0, q x2)",
+       "yeɣɣar -> jəqːar (q x0, q x2)"
+      ],
+      "excess_exposure": 11.0,
+      "excess_share": 0.0038,
+      "excess_utts": 11,
+      "excess_words": 11,
+      "words": 2889
+     },
+     "x": {
+      "cite": "S1 (χ), S2 (χ), S3 (x~χ)",
+      "count": [
+       "χ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 1530
+     },
+     "č": {
+      "cite": "S1, S2, S3",
+      "count": [
+       "t͡ʃ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 329
+     },
+     "ǧ": {
+      "cite": "S1, S2, S3",
+      "count": [
+       "d͡ʒ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 384
+     },
+     "ɛ": {
+      "cite": "S1, S2, S3: ɛ = voiced pharyngeal fricative",
+      "count": [
+       "ʕ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 2568
+     },
+     "ɣ": {
+      "cite": "S1 (ʁ), S2 (ʁ), S3 (ɣ~ʁ)",
+      "count": [
+       "ʁ"
+      ],
+      "deficit_examples": [
+       "beɣɣuɣ -> βəqːuʁ",
+       "ɣɣarent -> qːarənt",
+       "teɣɣareḍ -> θəqːarəðˤ",
+       "meɣɣer -> məqːər",
+       "yeɣɣar -> jəqːar"
+      ],
+      "deficit_words": 11,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 5209
+     },
+     "ḍ": {
+      "cite": "S1, S2, S3 give the FRICATIVE ðˤ (not dˤ)",
+      "count": [
+       "ðˤ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 3180
+     },
+     "ḥ": {
+      "cite": "S1, S2, S3: ḥ = voiceless pharyngeal fricative",
+      "count": [
+       "ħ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 2854
+     },
+     "ṛ": {
+      "cite": "S1, S2, S3",
+      "count": [
+       "rˤ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 1023
+     },
+     "ṣ": {
+      "cite": "S1, S2, S3",
+      "count": [
+       "sˤ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 344
+     },
+     "ṭ": {
+      "cite": "S1, S2, S3: ṭ = pharyngealised (emphatic) t, a stop",
+      "count": [
+       "tˤ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 1108
+     },
+     "ẓ": {
+      "cite": "S1, S2, S3",
+      "count": [
+       "zˤ"
+      ],
+      "deficit_examples": [],
+      "deficit_words": 0,
+      "examples": [],
+      "excess_exposure": 0.0,
+      "excess_share": 0.0,
+      "excess_utts": 0,
+      "excess_words": 0,
+      "words": 914
+     }
+    },
+    "paired_utts": 9793,
+    "rules": {},
+    "unpaired_utts": 0
+   },
+   "phone_table": {
+    "a": {
+     "exposure": 29835.0,
+     "occ": 29835,
+     "utts": 9089,
+     "words": 5000
+    },
+    "b": {
+     "exposure": 18.0,
+     "occ": 18,
+     "utts": 18,
+     "words": 12
+    },
+    "bː": {
+     "exposure": 260.0,
+     "occ": 260,
+     "utts": 252,
+     "words": 150
+    },
+    "d": {
+     "exposure": 300.0,
+     "occ": 300,
+     "utts": 293,
+     "words": 63
+    },
+    "dː": {
+     "exposure": 1091.0,
+     "occ": 1091,
+     "utts": 1032,
+     "words": 348
+    },
+    "d͡z": {
+     "exposure": 182.0,
+     "occ": 182,
+     "utts": 179,
+     "words": 105
+    },
+    "d͡ʒ": {
+     "exposure": 257.0,
+     "occ": 257,
+     "utts": 249,
+     "words": 135
+    },
+    "d͡ʒː": {
+     "exposure": 139.0,
+     "occ": 139,
+     "utts": 136,
+     "words": 58
+    },
+    "f": {
+     "exposure": 2679.0,
+     "occ": 2679,
+     "utts": 2293,
+     "words": 1020
+    },
+    "fː": {
+     "exposure": 219.0,
+     "occ": 219,
+     "utts": 218,
+     "words": 104
+    },
+    "h": {
+     "exposure": 687.0,
+     "occ": 687,
+     "utts": 647,
+     "words": 336
+    },
+    "hː": {
+     "exposure": 16.0,
+     "occ": 16,
+     "utts": 16,
+     "words": 15
+    },
+    "i": {
+     "exposure": 19489.0,
+     "occ": 19489,
+     "utts": 8121,
+     "words": 4235
+    },
+    "iː": {
+     "exposure": 1.0,
+     "occ": 1,
+     "utts": 1,
+     "words": 1
+    },
+    "j": {
+     "exposure": 7589.0,
+     "occ": 7589,
+     "utts": 5064,
+     "words": 1896
+    },
+    "jː": {
+     "exposure": 105.0,
+     "occ": 105,
+     "utts": 104,
+     "words": 85
+    },
+    "k": {
+     "exposure": 478.0,
+     "occ": 478,
+     "utts": 460,
+     "words": 194
+    },
+    "kː": {
+     "exposure": 1146.0,
+     "occ": 1146,
+     "utts": 1068,
+     "words": 184
+    },
+    "l": {
+     "exposure": 7627.0,
+     "occ": 7627,
+     "utts": 5181,
+     "words": 2334
+    },
+    "lː": {
+     "exposure": 1399.0,
+     "occ": 1399,
+     "utts": 1317,
+     "words": 316
+    },
+    "m": {
+     "exposure": 8009.0,
+     "occ": 8009,
+     "utts": 5352,
+     "words": 2479
+    },
+    "mː": {
+     "exposure": 972.0,
+     "occ": 972,
+     "utts": 931,
+     "words": 266
+    },
+    "n": {
+     "exposure": 13290.0,
+     "occ": 13290,
+     "utts": 6580,
+     "words": 3709
+    },
+    "nː": {
+     "exposure": 1183.0,
+     "occ": 1183,
+     "utts": 1122,
+     "words": 193
+    },
+    "q": {
+     "exposure": 2228.0,
+     "occ": 2228,
+     "utts": 2070,
+     "words": 919
+    },
+    "qː": {
+     "exposure": 704.0,
+     "occ": 704,
+     "utts": 694,
+     "words": 228
+    },
+    "r": {
+     "exposure": 9059.0,
+     "occ": 9059,
+     "utts": 5543,
+     "words": 2383
+    },
+    "rː": {
+     "exposure": 575.0,
+     "occ": 575,
+     "utts": 556,
+     "words": 233
+    },
+    "rˤ": {
+     "exposure": 901.0,
+     "occ": 901,
+     "utts": 850,
+     "words": 508
+    },
+    "rˤː": {
+     "exposure": 128.0,
+     "occ": 128,
+     "utts": 122,
+     "words": 53
+    },
+    "s": {
+     "exposure": 7432.0,
+     "occ": 7432,
+     "utts": 4968,
+     "words": 2006
+    },
+    "sː": {
+     "exposure": 1158.0,
+     "occ": 1158,
+     "utts": 1102,
+     "words": 554
+    },
+    "sˤ": {
+     "exposure": 258.0,
+     "occ": 258,
+     "utts": 252,
+     "words": 183
+    },
+    "sˤː": {
+     "exposure": 88.0,
+     "occ": 88,
+     "utts": 87,
+     "words": 57
+    },
+    "t": {
+     "exposure": 1593.0,
+     "occ": 1593,
+     "utts": 1321,
+     "words": 664
+    },
+    "tˤ": {
+     "exposure": 730.0,
+     "occ": 730,
+     "utts": 672,
+     "words": 198
+    },
+    "tˤː": {
+     "exposure": 407.0,
+     "occ": 407,
+     "utts": 395,
+     "words": 165
+    },
+    "t͡s": {
+     "exposure": 1873.0,
+     "occ": 1873,
+     "utts": 1738,
+     "words": 972
+    },
+    "t͡ʃ": {
+     "exposure": 9.0,
+     "occ": 9,
+     "utts": 6,
+     "words": 6
+    },
+    "t͡ʃː": {
+     "exposure": 323.0,
+     "occ": 323,
+     "utts": 319,
+     "words": 67
+    },
+    "u": {
+     "exposure": 9170.0,
+     "occ": 9170,
+     "utts": 5798,
+     "words": 2755
+    },
+    "w": {
+     "exposure": 4498.0,
+     "occ": 4498,
+     "utts": 3483,
+     "words": 1269
+    },
+    "wː": {
+     "exposure": 313.0,
+     "occ": 313,
+     "utts": 309,
+     "words": 113
+    },
+    "z": {
+     "exposure": 1707.0,
+     "occ": 1707,
+     "utts": 1516,
+     "words": 646
+    },
+    "zˤ": {
+     "exposure": 787.0,
+     "occ": 787,
+     "utts": 767,
+     "words": 321
+    },
+    "zˤː": {
+     "exposure": 137.0,
+     "occ": 137,
+     "utts": 137,
+     "words": 82
+    },
+    "ç": {
+     "exposure": 2665.0,
+     "occ": 2665,
+     "utts": 2358,
+     "words": 595
+    },
+    "ð": {
+     "exposure": 9759.0,
+     "occ": 9759,
+     "utts": 6147,
+     "words": 1121
+    },
+    "ðˤ": {
+     "exposure": 3219.0,
+     "occ": 3219,
+     "utts": 2785,
+     "words": 1334
+    },
+    "ðˤː": {
+     "exposure": 26.0,
+     "occ": 26,
+     "utts": 26,
+     "words": 21
+    },
+    "ħ": {
+     "exposure": 2819.0,
+     "occ": 2819,
+     "utts": 2599,
+     "words": 1081
+    },
+    "ħː": {
+     "exposure": 38.0,
+     "occ": 38,
+     "utts": 38,
+     "words": 26
+    },
+    "ə": {
+     "exposure": 28610.0,
+     "occ": 28610,
+     "utts": 9408,
+     "words": 5000
+    },
+    "ɡ": {
+     "exposure": 233.0,
+     "occ": 233,
+     "utts": 227,
+     "words": 89
+    },
+    "ɡː": {
+     "exposure": 198.0,
+     "occ": 198,
+     "utts": 193,
+     "words": 122
+    },
+    "ʁ": {
+     "exposure": 5356.0,
+     "occ": 5356,
+     "utts": 3944,
+     "words": 1459
+    },
+    "ʃ": {
+     "exposure": 2149.0,
+     "occ": 2149,
+     "utts": 1816,
+     "words": 670
+    },
+    "ʃː": {
+     "exposure": 190.0,
+     "occ": 190,
+     "utts": 190,
+     "words": 102
+    },
+    "ʒ": {
+     "exposure": 433.0,
+     "occ": 433,
+     "utts": 421,
+     "words": 232
+    },
+    "ʒː": {
+     "exposure": 46.0,
+     "occ": 46,
+     "utts": 45,
+     "words": 32
+    },
+    "ʕ": {
+     "exposure": 2551.0,
+     "occ": 2551,
+     "utts": 2347,
+     "words": 1110
+    },
+    "ʕː": {
+     "exposure": 24.0,
+     "occ": 24,
+     "utts": 24,
+     "words": 18
+    },
+    "ʝ": {
+     "exposure": 2280.0,
+     "occ": 2280,
+     "utts": 1959,
+     "words": 587
+    },
+    "β": {
+     "exposure": 3200.0,
+     "occ": 3200,
+     "utts": 2707,
+     "words": 1071
+    },
+    "θ": {
+     "exposure": 11423.0,
+     "occ": 11423,
+     "utts": 5953,
+     "words": 3470
+    },
+    "χ": {
+     "exposure": 1170.0,
+     "occ": 1170,
+     "utts": 1112,
+     "words": 471
+    },
+    "χː": {
+     "exposure": 368.0,
+     "occ": 368,
+     "utts": 363,
+     "words": 35
+    }
+   },
+   "phones": 67,
+   "suprasegmentals": {},
+   "utts": 9793
+  }
+ },
+ "manifest": "/home/gabriele/fable-upb-staging/run/kab1/kab_train.jsonl",
+ "min_utts": 20,
+ "note": "every finding is INFO (never a verdict); categories are HYPOTHESIS unless category_basis is 'cited'; labels are never rewritten",
+ "schema": "stit.inventory/0",
+ "summary": {
+  "kab": {
+   "info": 1,
+   "investigate": 0
+  }
+ },
+ "tool": "stit",
+ "verdict": "INFO",
+ "version": "0.1.0"
+}

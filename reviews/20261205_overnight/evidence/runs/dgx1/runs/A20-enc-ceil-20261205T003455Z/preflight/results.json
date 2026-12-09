@@ -1,0 +1,185 @@
+{
+  "status": "COMPLETE",
+  "experiment": "neon_exp2_contextual_factorized_encoder",
+  "arm": "contextual_factorized",
+  "base_model_sha256": "d29165f0a4b592bd3ed913fcf2ab9668fdc243e311e17e7b8fdf9e01d526ae61",
+  "tokenizer_sha256": "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66f",
+  "target_norm": 31.944177627563477,
+  "cpe_parameters": 895233,
+  "total_trainable_parameters": 895233,
+  "train_layers": [],
+  "distill_layers": [
+    4,
+    12
+  ],
+  "holdout": null,
+  "init_from": "/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed1",
+  "guide": {
+    "gamma": null,
+    "pair": "",
+    "w": 1.0,
+    "random": false
+  },
+  "loss_weights": {
+    "z": 1.0,
+    "layers": 0.5,
+    "flow": 0.25,
+    "eos": 0.1
+  },
+  "lr_cpe": 0.0003,
+  "train_rows": 16,
+  "eval_rows": {
+    "all": 8
+  },
+  "dropped": {
+    "prompt_train": 0,
+    "prompt_dev": 0,
+    "long_train": 0,
+    "long_dev": 0
+  },
+  "steps": 2,
+  "batch_size": 8,
+  "checkpoint": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-enc-ceil-20261205T003455Z/preflight/cpe_checkpoint.safetensors",
+  "checkpoint_sha256": "acecc29826a33e70d9d24e4a2e1c72791e908943854b1bb67e114ede684f7a94",
+  "config_path": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-enc-ceil-20261205T003455Z/preflight/cpe_config.json",
+  "elapsed_s": 2.0690317153930664,
+  "wrong_text_reference": {
+    "all": {
+      "z_mse_wrong_text": 0.019092467096116807
+    }
+  },
+  "eval_history": [
+    {
+      "step": 0,
+      "all/true_lang": {
+        "total": 0.07093043625354767,
+        "z_mse": 0.0024109368678182364,
+        "layer_mse": 0.0023518926464021206,
+        "flow": 0.2661840617656708,
+        "eos": 0.007975376211106777,
+        "aux_probe": 0.0,
+        "mean_seg_len": 47.5,
+        "mean_unigram_len": 30.25,
+        "rows": 8,
+        "attention": {
+          "mean_norm_text_entropy": 0.8406708712379137,
+          "mean_text_attention_mass": 0.11141774878584935,
+          "samples": 192
+        },
+        "z_mse_over_wrong_text": 0.12627686383749714,
+        "z_mse_wrong_text": 0.019092467096116807
+      },
+      "all/null_lang": {
+        "total": 0.07102087140083313,
+        "z_mse": 0.0024346173740923405,
+        "layer_mse": 0.00238038320094347,
+        "flow": 0.26635318994522095,
+        "eos": 0.008077654987573624,
+        "aux_probe": 0.0,
+        "mean_seg_len": 47.5,
+        "mean_unigram_len": 30.25,
+        "rows": 8,
+        "attention": {
+          "mean_norm_text_entropy": 0.8406708712379137,
+          "mean_text_attention_mass": 0.11141774878584935,
+          "samples": 192
+        }
+      },
+      "all/wrong_lang": {
+        "total": 0.07134789228439331,
+        "z_mse": 0.0025273223873227835,
+        "layer_mse": 0.0025431658141314983,
+        "flow": 0.2667553126811981,
+        "eos": 0.008601600304245949,
+        "aux_probe": 0.0,
+        "mean_seg_len": 47.5,
+        "mean_unigram_len": 30.25,
+        "rows": 8,
+        "attention": {
+          "mean_norm_text_entropy": 0.8406708712379137,
+          "mean_text_attention_mass": 0.11141774878584935,
+          "samples": 192
+        }
+      }
+    },
+    {
+      "step": 2,
+      "all/true_lang": {
+        "total": 0.07092627137899399,
+        "z_mse": 0.0024085966870188713,
+        "layer_mse": 0.002352593932300806,
+        "flow": 0.26617851853370667,
+        "eos": 0.007967500947415829,
+        "aux_probe": 0.0,
+        "mean_seg_len": 47.5,
+        "mean_unigram_len": 30.25,
+        "rows": 8,
+        "attention": {
+          "mean_norm_text_entropy": 0.8406816062827905,
+          "mean_text_attention_mass": 0.11139806276575352,
+          "samples": 192
+        },
+        "z_mse_over_wrong_text": 0.12615429294146865,
+        "z_mse_wrong_text": 0.019092467096116807
+      },
+      "all/null_lang": {
+        "total": 0.0710161104798317,
+        "z_mse": 0.00243205763399601,
+        "layer_mse": 0.0023804581724107265,
+        "flow": 0.26634693145751953,
+        "eos": 0.008070902898907661,
+        "aux_probe": 0.0,
+        "mean_seg_len": 47.5,
+        "mean_unigram_len": 30.25,
+        "rows": 8,
+        "attention": {
+          "mean_norm_text_entropy": 0.8406816062827905,
+          "mean_text_attention_mass": 0.11139806276575352,
+          "samples": 192
+        }
+      },
+      "all/wrong_lang": {
+        "total": 0.07134220749139786,
+        "z_mse": 0.0025241835974156857,
+        "layer_mse": 0.0025434012059122324,
+        "flow": 0.26674723625183105,
+        "eos": 0.008595128543674946,
+        "aux_probe": 0.0,
+        "mean_seg_len": 47.5,
+        "mean_unigram_len": 30.25,
+        "rows": 8,
+        "attention": {
+          "mean_norm_text_entropy": 0.8406816062827905,
+          "mean_text_attention_mass": 0.11139806276575352,
+          "samples": 192
+        }
+      }
+    }
+  ],
+  "train_logs": [
+    {
+      "step": 1,
+      "grad_norm": 0.015336181968450546,
+      "total": 0.0842556431889534,
+      "z_mse": 0.002697066171094775,
+      "layer_mse": 0.0025900048203766346,
+      "flow": 0.31568294763565063,
+      "eos": 0.013428415171802044,
+      "aux_probe": 0.0,
+      "mean_seg_len": 52.5,
+      "mean_unigram_len": 35.25
+    },
+    {
+      "step": 2,
+      "grad_norm": 0.01468696165829897,
+      "total": 0.10220145434141159,
+      "z_mse": 0.002148747444152832,
+      "layer_mse": 0.002062980318441987,
+      "flow": 0.3907071053981781,
+      "eos": 0.01344443578273058,
+      "aux_probe": 0.0,
+      "mean_seg_len": 40.125,
+      "mean_unigram_len": 29.125
+    }
+  ]
+}

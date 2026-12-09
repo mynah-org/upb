@@ -1,0 +1,67 @@
+0 30
+
+ɭ|l  layer 12  held-out AUC 0.938  USABLE
+  pd:d0.00:s11  ɭ seen_ 0.50 (n 4)  l seen_ 0.00 (n 1)  l novel 0.00 (n 1)
+  pd:d0.00:s12  ɭ seen_ 0.50 (n 4)  l seen_ 0.00 (n 1)  l novel 0.00 (n 1)
+  pd:d0.50:s11  ɭ seen_ 0.25 (n 4)  l seen_ 0.00 (n 1)  l novel 0.00 (n 1)
+  pd:d1.00:s11  ɭ seen_ 0.67 (n 3)  l seen_ 0.00 (n 1)  l novel 0.00 (n 1)
+  pd:d1.00:s12  ɭ seen_ 0.25 (n 4)  l seen_ 0.00 (n 2)  l novel 0.00 (n 1)
+  pd:irr:s11    ɭ seen_ 0.50 (n 4)  l seen_ 0.00 (n 1)  l novel 0.00 (n 1)
+  pd:literal:s11ɭ seen_ 0.67 (n 3)  l seen_ 0.00 (n 1)  l novel 0.00 (n 1)
+  pd:other:s11  ɭ seen_ 0.50 (n 4)  l seen_ 0.00 (n 1)  l novel 1.00 (n 1)
+  pd:sham:s11   ɭ seen_ 0.50 (n 4)  l seen_ 0.00 (n 1)  l novel 0.00 (n 1)
+  pd:vowel:s11  ɭ seen_ 0.50 (n 4)  l seen_ 0.00 (n 1)  l novel 0.00 (n 1)
+  real_speech   ɭ seen_ 0.75 (n 4)  l seen_ 0.00 (n 4)  l novel 0.00 (n 1)
+
+ʈ|t  layer 12  held-out AUC 0.993  USABLE
+  pd:d0.00:s11  ʈ seen_ 1.00 (n 2)  t seen_ 0.00 (n 4)  t novel 0.00 (n 1)
+  pd:d0.00:s12  ʈ seen_ 1.00 (n 1)  t seen_ 0.00 (n 3)  t novel 0.00 (n 1)
+  pd:d0.50:s11  ʈ seen_ 1.00 (n 2)  t seen_ 0.00 (n 4)  t novel 0.00 (n 1)
+  pd:d1.00:s11  ʈ seen_ 1.00 (n 2)  t seen_ 0.00 (n 4)  t novel 0.00 (n 1)
+  pd:d1.00:s12  ʈ seen_ 1.00 (n 1)  t seen_ 0.25 (n 4)  t novel 0.00 (n 1)
+  pd:irr:s11    ʈ seen_ 1.00 (n 2)  t seen_ 0.25 (n 4)  t novel 0.00 (n 1)
+  pd:literal:s11ʈ seen_ 1.00 (n 2)  t seen_ 0.00 (n 4)  t novel 0.00 (n 1)
+  pd:other:s11  ʈ seen_ 1.00 (n 2)  t seen_ 0.00 (n 4)  t novel 0.00 (n 1)
+  pd:sham:s11   ʈ seen_ 1.00 (n 2)  t seen_ 0.00 (n 4)  t novel 0.00 (n 1)
+  pd:vowel:s11  ʈ seen_ 1.00 (n 2)  t seen_ 0.00 (n 4)  t novel 0.00 (n 1)
+  real_speech   t seen_ 0.00 (n 3)  t novel 0.00 (n 1)
+
+ɖ|d  layer 12  held-out AUC 0.999  USABLE
+  pd:d0.00:s11  ɖ seen_ 1.00 (n 3)  d seen_ 0.00 (n 8)  d novel 0.00 (n 1)
+  pd:d0.00:s12  ɖ seen_ 1.00 (n 2)  d seen_ 0.11 (n 9)  d novel 0.00 (n 1)
+  pd:d0.50:s11  ɖ seen_ 1.00 (n 3)  d seen_ 0.25 (n 8)  d novel 0.00 (n 1)
+  pd:d1.00:s11  ɖ seen_ 1.00 (n 2)  d seen_ 0.44 (n 9)  d novel 0.00 (n 1)
+  pd:d1.00:s12  ɖ seen_ 1.00 (n 3)  d seen_ 0.25 (n 8)  d novel 0.00 (n 1)
+  pd:irr:s11    ɖ seen_ 1.00 (n 2)  d seen_ 0.12 (n 8)  d novel 0.00 (n 1)
+  pd:literal:s11ɖ seen_ 1.00 (n 2)  ɖ novel 0.50 (n 2)  d seen_ 0.40 (n 5)  d novel 0.00 (n 2)
+  pd:other:s11  ɖ seen_ 1.00 (n 2)  d seen_ 0.22 (n 9)  d novel 1.00 (n 1)
+  pd:sham:s11   ɖ seen_ 1.00 (n 3)  d seen_ 0.00 (n 8)  d novel 0.00 (n 1)
+  pd:vowel:s11  ɖ seen_ 1.00 (n 2)  d seen_ 0.11 (n 9)  d novel 0.00 (n 1)
+  real_speech   ɖ seen_ 1.00 (n 3)  d seen_ 0.00 (n 10)  d novel 0.00 (n 1)
+
+ɳ|n  layer 12  held-out AUC 0.906  USABLE
+  pd:d0.00:s11  ɳ seen_ 0.50 (n 2)  n seen_ 0.00 (n 10)  n novel 0.00 (n 2)
+  pd:d0.00:s12  ɳ seen_ 0.50 (n 2)  n seen_ 0.00 (n 11)  n novel 0.00 (n 2)
+  pd:d0.50:s11  ɳ seen_ 0.50 (n 2)  n seen_ 0.00 (n 11)  n novel 0.00 (n 2)
+  pd:d1.00:s11  ɳ seen_ 1.00 (n 2)  n seen_ 0.10 (n 10)  n novel 0.00 (n 2)
+  pd:d1.00:s12  ɳ seen_ 0.50 (n 2)  n seen_ 0.20 (n 10)  n novel 0.00 (n 2)
+  pd:irr:s11    ɳ seen_ 0.50 (n 2)  n seen_ 0.00 (n 10)  n novel 0.00 (n 2)
+  pd:literal:s11ɳ seen_ 1.00 (n 2)  n seen_ 0.00 (n 8)  n novel 0.25 (n 4)
+  pd:other:s11  ɳ seen_ 0.50 (n 2)  n seen_ 0.00 (n 10)  n novel 0.00 (n 2)
+  pd:sham:s11   ɳ seen_ 0.50 (n 2)  n seen_ 0.00 (n 10)  n novel 0.00 (n 2)
+  pd:vowel:s11  ɳ seen_ 0.00 (n 2)  n seen_ 0.00 (n 10)  n novel 0.00 (n 2)
+  real_speech   ɳ seen_ 0.50 (n 2)  n seen_ 0.09 (n 11)  n novel 0.00 (n 2)
+
+ɻ|r  layer 12  held-out AUC 0.999  USABLE
+  pd:d0.00:s11  r seen_ 0.00 (n 1)
+  pd:d0.00:s12  r seen_ 0.00 (n 1)
+  pd:d0.50:s11  r seen_ 0.00 (n 1)
+  pd:d1.00:s11  r seen_ 0.00 (n 1)
+  pd:d1.00:s12  r seen_ 0.00 (n 1)
+  pd:irr:s11    r seen_ 0.00 (n 1)
+  pd:literal:s11r seen_ 0.00 (n 1)
+  pd:other:s11  r seen_ 0.00 (n 1)
+  pd:sham:s11   r seen_ 0.00 (n 1)
+  pd:vowel:s11  r seen_ 0.00 (n 1)
+  real_speech   r seen_ 0.00 (n 2)
+DONE

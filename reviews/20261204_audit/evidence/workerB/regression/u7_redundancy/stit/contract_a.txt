@@ -1,0 +1,20 @@
+stit training_contract 0.1.0: /home/gabriele/fable-upb-staging/run/u7_a/target_only.jsonl
+policy backbone (overlapping=FAIL, continuation=PASS, independent_same_speaker=PASS, different_speaker=FAIL, reversed_segments=WARNING, no_prompt=INFO, unknown=NOT_MEASURED); mode audio; 2334 rows
+relations: independent_same_speaker 2334 (100.0%)
+Per role and language:
+  role  lang  n     overlap  contin  indep_spk  diff_spk  reversed  no_prompt  unknown  overlap_share
+  all   kab   2334  0        0       2334       0         0         0          0        0.0          
+Checks:
+  check        outcome      findings  note                 what                                                                  
+  relation     PASS         0                              prompt-target relation of every row                                   
+  boundary     UNSUPPORTED  0         no continuation row  continuation boundaries (gap, prompt / target duration, cut: estimate)
+  transcript   WARN         239                            target transcript consistency (heuristics)                            
+  speaker      PASS         0                              prompt speaker == target speaker                                      
+  composition  PASS         0                              relation classes per role and language                                
+  integrity    PASS         0                              paths and audio                                                       
+Transcript checks are heuristics (WARNING at most); cut-in-speech is an energy estimate.
+Statistical findings (STATISTICAL: deviations, not causes):
+  [WARNING] 239 rows: HEURISTIC (transcript consistency; flags rows to read, never fails them): 0.825 transcript units per target second vs the language median 5.498 (x0.15); a transcript of the whole recording on a shorter target gives a high rate (first example)
+      -> check that the transcript matches the target segment
+VERDICT: WARNING
+Next step: training may proceed; read the WARNING lines and their '->' actions, and record why they are acceptable.

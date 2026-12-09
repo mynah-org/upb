@@ -1,0 +1,7 @@
+stit inventory 0.1.0: /home/gabriele/fable-upb-staging/run/kab1/kab_train.jsonl
+stit.inventory/0: every finding is INFO; triage INVESTIGATE marks what a person should read
+  lang  utts  phones  ref_covered  absent  unexpected  investigate
+  kab   9793  67                   0       0           0          
+Information (MEASURED):
+  [INFO] kab: 11 of 2889 words carry more q than 'q'
+VERDICT: INFO

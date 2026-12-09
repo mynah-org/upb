@@ -1,0 +1,548 @@
+{
+ "schema": "upb-preserve-gate/1",
+ "status": "PASS",
+ "decides": "t4000",
+ "source": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-eval-20261204T065758Z/gen",
+ "models": {
+  "t4000": {
+   "status": "PASS",
+   "pooled_paired_delta": 0.010063112537603804,
+   "ci95": [
+    -0.0017072083764795441,
+    0.022161490212183683
+   ],
+   "n": 240,
+   "voice_cos_delta": -0.0032,
+   "cap_delta": -0.0299,
+   "valid_languages_over_0.10": {},
+   "by_language": {
+    "am": {
+     "delta": 0.0101,
+     "base": 0.6354,
+     "n": 14,
+     "valid": false
+    },
+    "cs": {
+     "delta": 0.0505,
+     "base": 0.2798,
+     "n": 10,
+     "valid": true
+    },
+    "de": {
+     "delta": -0.0025,
+     "base": 0.0891,
+     "n": 12,
+     "valid": true
+    },
+    "en": {
+     "delta": 0.0152,
+     "base": 0.1585,
+     "n": 6,
+     "valid": true
+    },
+    "es": {
+     "delta": 0.0235,
+     "base": 0.1176,
+     "n": 8,
+     "valid": true
+    },
+    "et": {
+     "delta": -0.0337,
+     "base": 0.4425,
+     "n": 12,
+     "valid": true
+    },
+    "fr": {
+     "delta": 0.0014,
+     "base": 0.1108,
+     "n": 14,
+     "valid": true
+    },
+    "ha": {
+     "delta": -0.0293,
+     "base": 0.5098,
+     "n": 10,
+     "valid": false
+    },
+    "hi": {
+     "delta": 0.0272,
+     "base": 0.5201,
+     "n": 14,
+     "valid": false
+    },
+    "it": {
+     "delta": 0.0658,
+     "base": 0.2259,
+     "n": 6,
+     "valid": true
+    },
+    "ko": {
+     "delta": -0.0111,
+     "base": 0.721,
+     "n": 12,
+     "valid": false
+    },
+    "lg": {
+     "delta": 0.0257,
+     "base": 0.3456,
+     "n": 8,
+     "valid": true
+    },
+    "nl": {
+     "delta": -0.0069,
+     "base": 0.3102,
+     "n": 6,
+     "valid": true
+    },
+    "pl": {
+     "delta": 0.0035,
+     "base": 0.4196,
+     "n": 18,
+     "valid": false
+    },
+    "pt": {
+     "delta": 0.0136,
+     "base": 0.2301,
+     "n": 14,
+     "valid": true
+    },
+    "ru": {
+     "delta": 0.0033,
+     "base": 0.5066,
+     "n": 8,
+     "valid": false
+    },
+    "rw": {
+     "delta": 0.0083,
+     "base": 0.4417,
+     "n": 4,
+     "valid": true
+    },
+    "sn": {
+     "delta": 0.0064,
+     "base": 0.3003,
+     "n": 12,
+     "valid": true
+    },
+    "sw": {
+     "delta": -0.0349,
+     "base": 0.4186,
+     "n": 6,
+     "valid": false
+    },
+    "tr": {
+     "delta": 0.0122,
+     "base": 0.5163,
+     "n": 10,
+     "valid": false
+    },
+    "xh": {
+     "delta": -0.0082,
+     "base": 0.5061,
+     "n": 12,
+     "valid": true
+    },
+    "yo": {
+     "delta": 0.0223,
+     "base": 0.5279,
+     "n": 18,
+     "valid": false
+    },
+    "zu": {
+     "delta": -0.024,
+     "base": 0.4663,
+     "n": 6,
+     "valid": false
+    }
+   },
+   "target_deltas": {
+    "per: t4000@eval_novel_word - base@eval_novel_word": {
+     "mean_delta": -0.1803556353609701,
+     "ci95": [
+      -0.20432953164491563,
+      -0.1568661408286658
+     ],
+     "n": 230
+    },
+    "per: t4000@eval_seen_word - base@eval_seen_word": {
+     "mean_delta": -0.2163344851909667,
+     "ci95": [
+      -0.24681361164473367,
+      -0.18694353417020312
+     ],
+     "n": 240
+    },
+    "per: t4000@eval_twin - base@eval_twin": {
+     "mean_delta": -0.1111111106330279,
+     "ci95": [
+      -0.1380832794735327,
+      -0.08637482403118728
+     ],
+     "n": 240
+    }
+   }
+  },
+  "t1500": {
+   "status": "PASS",
+   "pooled_paired_delta": 0.0014352828945263017,
+   "ci95": [
+    -0.008437062993020201,
+    0.011356022838725426
+   ],
+   "n": 240,
+   "voice_cos_delta": -0.0025,
+   "cap_delta": -0.0165,
+   "valid_languages_over_0.10": {},
+   "by_language": {
+    "am": {
+     "delta": 0.0241,
+     "base": 0.6354,
+     "n": 14,
+     "valid": false
+    },
+    "cs": {
+     "delta": 0.0115,
+     "base": 0.2798,
+     "n": 10,
+     "valid": true
+    },
+    "de": {
+     "delta": -0.0012,
+     "base": 0.0891,
+     "n": 12,
+     "valid": true
+    },
+    "en": {
+     "delta": -0.0274,
+     "base": 0.1585,
+     "n": 6,
+     "valid": true
+    },
+    "es": {
+     "delta": 0.0309,
+     "base": 0.1176,
+     "n": 8,
+     "valid": true
+    },
+    "et": {
+     "delta": -0.0337,
+     "base": 0.4425,
+     "n": 12,
+     "valid": true
+    },
+    "fr": {
+     "delta": 0.0142,
+     "base": 0.1108,
+     "n": 14,
+     "valid": true
+    },
+    "ha": {
+     "delta": 0.0059,
+     "base": 0.5098,
+     "n": 10,
+     "valid": false
+    },
+    "hi": {
+     "delta": 0.0362,
+     "base": 0.5201,
+     "n": 14,
+     "valid": false
+    },
+    "it": {
+     "delta": -0.0044,
+     "base": 0.2259,
+     "n": 6,
+     "valid": true
+    },
+    "ko": {
+     "delta": -0.0222,
+     "base": 0.721,
+     "n": 12,
+     "valid": false
+    },
+    "lg": {
+     "delta": 0.011,
+     "base": 0.3456,
+     "n": 8,
+     "valid": true
+    },
+    "nl": {
+     "delta": 0.0046,
+     "base": 0.3102,
+     "n": 6,
+     "valid": true
+    },
+    "pl": {
+     "delta": 0.0018,
+     "base": 0.4196,
+     "n": 18,
+     "valid": false
+    },
+    "pt": {
+     "delta": 0.0,
+     "base": 0.2301,
+     "n": 14,
+     "valid": true
+    },
+    "ru": {
+     "delta": -0.0428,
+     "base": 0.5066,
+     "n": 8,
+     "valid": false
+    },
+    "rw": {
+     "delta": -0.025,
+     "base": 0.4417,
+     "n": 4,
+     "valid": true
+    },
+    "sn": {
+     "delta": 0.0288,
+     "base": 0.3003,
+     "n": 12,
+     "valid": true
+    },
+    "sw": {
+     "delta": -0.0349,
+     "base": 0.4186,
+     "n": 6,
+     "valid": false
+    },
+    "tr": {
+     "delta": 0.0014,
+     "base": 0.5163,
+     "n": 10,
+     "valid": false
+    },
+    "xh": {
+     "delta": -0.0367,
+     "base": 0.5061,
+     "n": 12,
+     "valid": true
+    },
+    "yo": {
+     "delta": 0.014,
+     "base": 0.5279,
+     "n": 18,
+     "valid": false
+    },
+    "zu": {
+     "delta": -0.0096,
+     "base": 0.4663,
+     "n": 6,
+     "valid": false
+    }
+   },
+   "target_deltas": {
+    "per: t1500@eval_novel_word - base@eval_novel_word": {
+     "mean_delta": -0.16224465458341314,
+     "ci95": [
+      -0.18533432374375255,
+      -0.13871508160241994
+     ],
+     "n": 230
+    },
+    "per: t1500@eval_seen_word - base@eval_seen_word": {
+     "mean_delta": -0.2148728345172763,
+     "ci95": [
+      -0.24611720606058995,
+      -0.18617334580286882
+     ],
+     "n": 240
+    },
+    "per: t1500@eval_twin - base@eval_twin": {
+     "mean_delta": -0.11943550217252888,
+     "ci95": [
+      -0.14620353019710375,
+      -0.0943205705650414
+     ],
+     "n": 240
+    }
+   }
+  },
+  "k2c4000": {
+   "status": "PASS",
+   "pooled_paired_delta": 0.003182746296056422,
+   "ci95": [
+    -0.006780422567614952,
+    0.014277497799305365
+   ],
+   "n": 240,
+   "voice_cos_delta": -0.0024,
+   "cap_delta": -0.0299,
+   "valid_languages_over_0.10": {},
+   "by_language": {
+    "am": {
+     "delta": 0.0177,
+     "base": 0.6354,
+     "n": 14,
+     "valid": false
+    },
+    "cs": {
+     "delta": 0.055,
+     "base": 0.2798,
+     "n": 10,
+     "valid": true
+    },
+    "de": {
+     "delta": 0.0124,
+     "base": 0.0891,
+     "n": 12,
+     "valid": true
+    },
+    "en": {
+     "delta": 0.0213,
+     "base": 0.1585,
+     "n": 6,
+     "valid": true
+    },
+    "es": {
+     "delta": 0.0176,
+     "base": 0.1176,
+     "n": 8,
+     "valid": true
+    },
+    "et": {
+     "delta": -0.0198,
+     "base": 0.4425,
+     "n": 12,
+     "valid": true
+    },
+    "fr": {
+     "delta": -0.0014,
+     "base": 0.1108,
+     "n": 14,
+     "valid": true
+    },
+    "ha": {
+     "delta": 0.0,
+     "base": 0.5098,
+     "n": 10,
+     "valid": false
+    },
+    "hi": {
+     "delta": 0.0312,
+     "base": 0.5201,
+     "n": 14,
+     "valid": false
+    },
+    "it": {
+     "delta": 0.0066,
+     "base": 0.2259,
+     "n": 6,
+     "valid": true
+    },
+    "ko": {
+     "delta": -0.021,
+     "base": 0.721,
+     "n": 12,
+     "valid": false
+    },
+    "lg": {
+     "delta": 0.0184,
+     "base": 0.3456,
+     "n": 8,
+     "valid": true
+    },
+    "nl": {
+     "delta": 0.0231,
+     "base": 0.3102,
+     "n": 6,
+     "valid": true
+    },
+    "pl": {
+     "delta": 0.0115,
+     "base": 0.4196,
+     "n": 18,
+     "valid": false
+    },
+    "pt": {
+     "delta": -0.001,
+     "base": 0.2301,
+     "n": 14,
+     "valid": true
+    },
+    "ru": {
+     "delta": -0.0428,
+     "base": 0.5066,
+     "n": 8,
+     "valid": false
+    },
+    "rw": {
+     "delta": -0.0167,
+     "base": 0.4417,
+     "n": 4,
+     "valid": true
+    },
+    "sn": {
+     "delta": -0.0176,
+     "base": 0.3003,
+     "n": 12,
+     "valid": true
+    },
+    "sw": {
+     "delta": -0.0523,
+     "base": 0.4186,
+     "n": 6,
+     "valid": false
+    },
+    "tr": {
+     "delta": -0.0027,
+     "base": 0.5163,
+     "n": 10,
+     "valid": false
+    },
+    "xh": {
+     "delta": -0.0102,
+     "base": 0.5061,
+     "n": 12,
+     "valid": true
+    },
+    "yo": {
+     "delta": 0.0042,
+     "base": 0.5279,
+     "n": 18,
+     "valid": false
+    },
+    "zu": {
+     "delta": -0.0625,
+     "base": 0.4663,
+     "n": 6,
+     "valid": false
+    }
+   },
+   "target_deltas": {
+    "per: k2c4000@eval_novel_word - base@eval_novel_word": {
+     "mean_delta": -0.17290406642321815,
+     "ci95": [
+      -0.19700858581677763,
+      -0.14869762560480676
+     ],
+     "n": 230
+    },
+    "per: k2c4000@eval_seen_word - base@eval_seen_word": {
+     "mean_delta": -0.21103042723140458,
+     "ci95": [
+      -0.24085111223941943,
+      -0.18169213618054197
+     ],
+     "n": 240
+    },
+    "per: k2c4000@eval_twin - base@eval_twin": {
+     "mean_delta": -0.10881420946967271,
+     "ci95": [
+      -0.135505827889203,
+      -0.08168597027675067
+     ],
+     "n": 240
+    }
+   }
+  }
+ },
+ "not_covered": [
+  "contrast preservation of earlier acquisitions",
+  "prompt leakage",
+  "onset"
+ ],
+ "rule": "Deterministic preservation gate for a backbone adaptation (rule fixed 2026-12-03 before the corrected-replay result).\nusage: preserve_gate.py EVAL_GEN_DIR OUT.json MODEL [MODEL ...]   (first MODEL decides the status; others are reported)\nReads per.json / preservation.json written by the evaluation job; reference = \"base\" (immutable Mixed23), role eval_replay.\nPASS: pooled paired phone-error delta upper 95% bound <= +0.03 AND no recogniser-valid language with delta > +0.10\n      AND voice-similarity drop <= 0.02 AND cap-rate increase <= 0.02.\nFAIL: pooled delta lower bound > 0 and mean > +0.03, or voice / cap limit broken.\nINCONCLUSIVE otherwise. Languages outside the recogniser's valid set are listed as exploratory and never decide."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "B9-ta3-replay_only",
+  "worker": "dgx2",
+  "run_id": "B9-ta3-replay_only-20261203T220001Z",
+  "started_at": "2026-12-03T21:00:01.777200+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "UPB_TRIM_SILENCE=0.10,0.15 NL=/home/gabriele/fable-upb-staging/run/ta3 bash /home/gabriele/fable-upb-staging/jobs/r1_nl_train.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B9-ta3-replay_only-20261203T220001Z replay_only 1500",
+  "env_keys": [],
+  "timeout_s": 14400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ UPB_TRIM_SILENCE=0.10,0.15 NL=/home/gabriele/fable-upb-staging/run/ta3 bash /home/gabriele/fable-upb-staging/jobs/r1_nl_train.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B9-ta3-replay_only-20261203T220001Z replay_only 1500
+
+PREFLIGHT_OK
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+{
+  "status": "COMPLETE",
+  "arm": "replay_only",
+  "final_step": 1500,
+  "rows": {
+    "target": 0,
+    "replay": 1240
+  },
+  "trainable_parameters": 10394624,
+  "step0_parity_max_abs": 0.0,
+  "restoration": null
+}

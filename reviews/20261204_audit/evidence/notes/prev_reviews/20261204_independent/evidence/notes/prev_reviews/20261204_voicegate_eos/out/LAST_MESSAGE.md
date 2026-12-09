@@ -1,0 +1,5 @@
+Completed [COREVIEW.md](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261204_voicegate_eos/out/COREVIEW.md), covering all six questions, and [EXPERIMENTS.tsv](/Users/gabrielemastrapasqua/source/personal/mynah-s2s/research/upb/reviews/20261204_voicegate_eos/out/EXPERIMENTS.tsv), with 11 ranked experiments. Each proposed screen is budgeted at 2 GPU-hours or less.
+
+H1KV-x shows that the prompt changes probe scores more strongly in the adapted systems with usable phonetic access. The highest-ranked experiment crosses prompt language and phonetic content within the same speaker, with blind phone judgments to distinguish pronunciation changes from probe effects.
+
+B11 with the stock EOS head passes extended preservation. The refitted head fails, and the final fit-set composition remains unverifiable from the supplied snapshot. I checked the report’s citations and TSV and recomputed the key EOS counts from the saved results.

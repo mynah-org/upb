@@ -1,0 +1,25 @@
+[
+ {
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "INCONCLUSIVE",
+   "FAILED",
+   "SKIPPED",
+   "COMPLETE",
+   "PREFLIGHT_FAILED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [],
+  "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/voice_inv",
+  "timeout_s": 9000,
+  "id": "PDOSE-RZH",
+  "command": "PDOSE_TAG=PDOSE_RZH PDOSE_PREREG=/home/gabriele/fable-upb-staging/regression/voice_inv/PREREG_PDOSE_RZH.md PDOSE_BASE=z PDOSE_TARGET_POS=medial,initial PDOSE_POOL=kab_eval_all GEN_BUDGET_S=1800 bash /home/gabriele/fable-upb-staging/regression/voice_inv/pdose_job.sh {run_dir}",
+  "depends": [],
+  "hypothesis": "P-DOSE replication R-ZH (PLAN_PDOSE_REPLICATION.md 1): pharyngealized dose on ONE plain z of 2-z carriers (26 held-out Kabyle items, 26 speakers), same U3-ho + K1 system, ladder, controls and rules R1-R7 as P-DOSE; judged = Kabyle L12 zˤ|z score > 0. ~.15 GPU-h + CPU scoring. Outputs regression/night/PDOSE_RZH*. Pre-registered regression/voice_inv/PREREG_PDOSE_RZH.md",
+  "status": "PENDING"
+ }
+]

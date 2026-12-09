@@ -1,0 +1,20 @@
+{
+ "status": "COMPLETE",
+ "verdict": "INCONCLUSIVE",
+ "secondary": null,
+ "encoders": [
+  "ho=/home/gabriele/fable-upb-staging/regression/holdout_u3/smoke/ho",
+  "sh=/home/gabriele/fable-upb-staging/regression/holdout_u3/smoke/sh"
+ ],
+ "skipped": [],
+ "job_start": 1796381873,
+ "gen_start": 1796381924,
+ "gen_end": 1796381972,
+ "score_end": 1796381978,
+ "gpu_wall_s": 99,
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/holdout_u3/smoke/eval2/night/U3_holdout.txt",
+  "/home/gabriele/fable-upb-staging/regression/holdout_u3/smoke/eval2/night/U3_holdout.json",
+  "/home/gabriele/fable-upb-staging/regression/holdout_u3/smoke/eval2/night/U3_probes.json"
+ ]
+}

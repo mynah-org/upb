@@ -1,0 +1,18 @@
+# K2-clean l_to_r: requested phone realised / original phone instead, edited sentences, self-window (K2) vs independent same-speaker prompts
+  teacher   languages ['de', 'es', 'fr', 'pt']
+    want  K2 0.243 (n 70) -> clean 0.243 (n 70)  delta +0.000 [-0.142, 0.142]
+    avoid K2 0.171 (n 70) -> clean 0.171 (n 70)  delta +0.000 [-0.125, 0.125]
+    de: K2 want/avoid 0.20/0.20 (10)  clean 0.20/0.20 (10)
+    es: K2 want/avoid 0.55/0.35 (20)  clean 0.55/0.35 (20)
+    fr: K2 want/avoid 0.05/0.00 (20)  clean 0.05/0.00 (20)
+    pt: K2 want/avoid 0.15/0.15 (20)  clean 0.15/0.15 (20)
+    reading: K2_HOLDS: the reversion to the original phone is not a prompt artefact (on these languages)
+  upb23_s1  languages ['de', 'es', 'fr', 'pt']
+    want  K2 0.243 (n 70) -> clean 0.243 (n 70)  delta +0.000 [-0.142, 0.142]
+    avoid K2 0.143 (n 70) -> clean 0.143 (n 70)  delta +0.000 [-0.116, 0.116]
+    de: K2 want/avoid 0.10/0.20 (10)  clean 0.10/0.20 (10)
+    es: K2 want/avoid 0.60/0.25 (20)  clean 0.60/0.25 (20)
+    fr: K2 want/avoid 0.10/0.00 (20)  clean 0.10/0.00 (20)
+    pt: K2 want/avoid 0.10/0.15 (20)  clean 0.10/0.15 (20)
+    reading: K2_HOLDS: the reversion to the original phone is not a prompt artefact (on these languages)
+limits: recogniser only (calibrated cs de en es fr it; other languages exploratory); English / Swahili / Turkish rows have no speaker identity and are NOT in the clean run; two seeds; no listening

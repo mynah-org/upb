@@ -1,0 +1,23 @@
+{
+  "id": "KR9r-kab-realign-summary",
+  "worker": "dgx1",
+  "run_id": "KR9r-kab-realign-summary-20261204T073915Z",
+  "started_at": "2026-12-04T06:39:15.983143+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/jobs/kr_summary.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR9r-kab-realign-summary-20261204T073915Z",
+  "env_keys": [],
+  "timeout_s": 10200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T06:39:18.014037+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "INCONCLUSIVE",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR9r-kab-realign-summary-20261204T073915Z/results.json",
+  "result_sha256": "143d91b9e1c763112054b57e0b658a0824a65fa9faa5d03c353020666e5a344e",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

@@ -1,0 +1,3324 @@
+{
+ "schema": "a20-holdout-audit/1",
+ "alias_rule": {
+  "ipa_regex": "ð[ːˑˈˌ]*[ˤˁ̴ˠ]",
+  "orth": [
+   "ḍ",
+   "Ḍ",
+   "ḍ",
+   "Ḍ"
+  ]
+ },
+ "pool_rows": 8851,
+ "pool_drop": {
+  "novel_word": 942
+ },
+ "pool_alias_rows": {
+  "ipa": 1864
+ },
+ "speakers_with_clean_prompt": 143,
+ "replay_rows": 1407,
+ "replay_alias_rows": 0,
+ "replay_prompt_alias": 0,
+ "replay_prompt_unresolved": 1045,
+ "replacements": [
+  {
+   "removed": "common_voice_kab_22940895",
+   "replacement": "common_voice_kab_22858715",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17983257",
+   "replacement": "common_voice_kab_17982499",
+   "cost": 0.329,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20498212",
+   "replacement": "common_voice_kab_20490442",
+   "cost": 0.347,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20111058",
+   "replacement": "common_voice_kab_20225625",
+   "cost": 0.243,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33119375",
+   "replacement": "common_voice_kab_33119113",
+   "cost": 0.233,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19014334",
+   "replacement": "common_voice_kab_19014315",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18998741",
+   "replacement": "common_voice_kab_18598765",
+   "cost": 0.517,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_32579354",
+   "replacement": "common_voice_kab_32258154",
+   "cost": 0.043,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21643537",
+   "replacement": "common_voice_kab_21692818",
+   "cost": 0.015,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22733222",
+   "replacement": "common_voice_kab_22951610",
+   "cost": 0.438,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22366384",
+   "replacement": "common_voice_kab_25514959",
+   "cost": 0.407,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20350402",
+   "replacement": "common_voice_kab_22351279",
+   "cost": 0.263,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18036605",
+   "replacement": "common_voice_kab_18000803",
+   "cost": 0.167,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22730668",
+   "replacement": "common_voice_kab_22729760",
+   "cost": 0.075,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18594317",
+   "replacement": "common_voice_kab_18861376",
+   "cost": 0.301,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17961021",
+   "replacement": "common_voice_kab_18137209",
+   "cost": 0.398,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23583776",
+   "replacement": "common_voice_kab_23177732",
+   "cost": 0.25,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33133205",
+   "replacement": "common_voice_kab_20225249",
+   "cost": 0.473,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18469647",
+   "replacement": "common_voice_kab_17802255",
+   "cost": 0.712,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_22353709",
+   "replacement": "common_voice_kab_22357727",
+   "cost": 0.174,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19873155",
+   "replacement": "common_voice_kab_19918263",
+   "cost": 0.463,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_25467484",
+   "replacement": "common_voice_kab_25422130",
+   "cost": 0.212,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17900688",
+   "replacement": "common_voice_kab_17900709",
+   "cost": 0.072,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18110036",
+   "replacement": "common_voice_kab_17944807",
+   "cost": 0.941,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_20885839",
+   "replacement": "common_voice_kab_21433821",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18265465",
+   "replacement": "common_voice_kab_17954461",
+   "cost": 0.417,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19029995",
+   "replacement": "common_voice_kab_18351261",
+   "cost": 0.523,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_18508387",
+   "replacement": "common_voice_kab_18407943",
+   "cost": 0.492,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17675888",
+   "replacement": "common_voice_kab_17675679",
+   "cost": 0.932,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21561229",
+   "replacement": "common_voice_kab_20369904",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19343487",
+   "replacement": "common_voice_kab_19343491",
+   "cost": 0.149,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19115228",
+   "replacement": "common_voice_kab_18407388",
+   "cost": 0.025,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20805752",
+   "replacement": "common_voice_kab_20719908",
+   "cost": 0.417,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17898174",
+   "replacement": "common_voice_kab_22903424",
+   "cost": 0.484,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18237776",
+   "replacement": "common_voice_kab_18275580",
+   "cost": 0.105,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19002287",
+   "replacement": "common_voice_kab_19004914",
+   "cost": 0.073,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18265460",
+   "replacement": "common_voice_kab_17954457",
+   "cost": 0.445,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18810171",
+   "replacement": "common_voice_kab_18810155",
+   "cost": 0.215,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22346917",
+   "replacement": "common_voice_kab_22349639",
+   "cost": 0.484,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18294311",
+   "replacement": "common_voice_kab_18301047",
+   "cost": 0.239,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18181189",
+   "replacement": "common_voice_kab_18093773",
+   "cost": 0.186,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22353404",
+   "replacement": "common_voice_kab_22369922",
+   "cost": 0.23,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18236435",
+   "replacement": "common_voice_kab_18236803",
+   "cost": 0.251,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33071906",
+   "replacement": "common_voice_kab_32258357",
+   "cost": 0.229,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17944826",
+   "replacement": "common_voice_kab_19453533",
+   "cost": 0.766,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_19343555",
+   "replacement": "common_voice_kab_19343490",
+   "cost": 0.425,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18669507",
+   "replacement": "common_voice_kab_18509704",
+   "cost": 0.406,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17946873",
+   "replacement": "common_voice_kab_17966528",
+   "cost": 0.665,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24263447",
+   "replacement": "common_voice_kab_24331640",
+   "cost": 0.273,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22934979",
+   "replacement": "common_voice_kab_22860717",
+   "cost": 0.007,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21463256",
+   "replacement": "common_voice_kab_21462637",
+   "cost": 0.224,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33407535",
+   "replacement": "common_voice_kab_33407222",
+   "cost": 0.499,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19047746",
+   "replacement": "common_voice_kab_19039395",
+   "cost": 0.268,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18756043",
+   "replacement": "common_voice_kab_18771916",
+   "cost": 0.45,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19447709",
+   "replacement": "common_voice_kab_18158625",
+   "cost": 0.737,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_19439110",
+   "replacement": "common_voice_kab_19408076",
+   "cost": 0.344,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19511550",
+   "replacement": "common_voice_kab_19393730",
+   "cost": 0.27,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18752620",
+   "replacement": "common_voice_kab_18792678",
+   "cost": 0.14,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18413793",
+   "replacement": "common_voice_kab_18093833",
+   "cost": 0.461,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18861378",
+   "replacement": "common_voice_kab_18861349",
+   "cost": 0.235,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19366445",
+   "replacement": "common_voice_kab_19362248",
+   "cost": 0.405,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21179459",
+   "replacement": "common_voice_kab_32395259",
+   "cost": 0.28,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19915050",
+   "replacement": "common_voice_kab_20416519",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18638997",
+   "replacement": "common_voice_kab_20361752",
+   "cost": 0.115,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19014322",
+   "replacement": "common_voice_kab_18996927",
+   "cost": 0.019,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21189429",
+   "replacement": "common_voice_kab_20965067",
+   "cost": 0.6,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18586737",
+   "replacement": "common_voice_kab_20459411",
+   "cost": 0.253,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20926176",
+   "replacement": "common_voice_kab_20925285",
+   "cost": 0.094,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23483306",
+   "replacement": "common_voice_kab_23440009",
+   "cost": 0.211,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18413794",
+   "replacement": "common_voice_kab_18413773",
+   "cost": 0.143,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20449241",
+   "replacement": "common_voice_kab_20478106",
+   "cost": 0.216,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21907991",
+   "replacement": "common_voice_kab_22122169",
+   "cost": 0.026,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18861410",
+   "replacement": "common_voice_kab_18752681",
+   "cost": 0.106,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19542999",
+   "replacement": "common_voice_kab_20388411",
+   "cost": 0.472,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18298337",
+   "replacement": "common_voice_kab_18349943",
+   "cost": 0.225,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17896003",
+   "replacement": "common_voice_kab_17984295",
+   "cost": 0.7,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_20433744",
+   "replacement": "common_voice_kab_20433301",
+   "cost": 0.063,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19436859",
+   "replacement": "common_voice_kab_20366880",
+   "cost": 0.209,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20382429",
+   "replacement": "common_voice_kab_20382699",
+   "cost": 0.239,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18311030",
+   "replacement": "common_voice_kab_18335474",
+   "cost": 0.211,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20365875",
+   "replacement": "common_voice_kab_18999490",
+   "cost": 0.252,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22736735",
+   "replacement": "common_voice_kab_22752139",
+   "cost": 0.304,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20845759",
+   "replacement": "common_voice_kab_21818729",
+   "cost": 0.012,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22733012",
+   "replacement": "common_voice_kab_22733027",
+   "cost": 0.233,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21818700",
+   "replacement": "common_voice_kab_20933193",
+   "cost": 0.018,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19588916",
+   "replacement": "common_voice_kab_19470077",
+   "cost": 0.229,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20446011",
+   "replacement": "common_voice_kab_20114553",
+   "cost": 0.231,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33047310",
+   "replacement": "common_voice_kab_20385767",
+   "cost": 0.272,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17516090",
+   "replacement": "common_voice_kab_23068024",
+   "cost": 0.433,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20381603",
+   "replacement": "common_voice_kab_20408397",
+   "cost": 0.065,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20933173",
+   "replacement": "common_voice_kab_20708434",
+   "cost": 0.115,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22730288",
+   "replacement": "common_voice_kab_21894790",
+   "cost": 0.312,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21818696",
+   "replacement": "common_voice_kab_20751938",
+   "cost": 0.243,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24797425",
+   "replacement": "common_voice_kab_24798039",
+   "cost": 0.611,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17741867",
+   "replacement": "common_voice_kab_17741932",
+   "cost": 0.701,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18932740",
+   "replacement": "common_voice_kab_18947391",
+   "cost": 0.213,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21892234",
+   "replacement": "common_voice_kab_21727344",
+   "cost": 0.605,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18735822",
+   "replacement": "common_voice_kab_18735901",
+   "cost": 0.29,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20360483",
+   "replacement": "common_voice_kab_20361365",
+   "cost": 0.281,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22914808",
+   "replacement": "common_voice_kab_34010255",
+   "cost": 0.527,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_20707302",
+   "replacement": "common_voice_kab_20763174",
+   "cost": 0.03,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18236781",
+   "replacement": "common_voice_kab_18140433",
+   "cost": 0.187,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18333412",
+   "replacement": "common_voice_kab_18330858",
+   "cost": 0.389,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17741559",
+   "replacement": "common_voice_kab_17741546",
+   "cost": 0.227,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24387409",
+   "replacement": "common_voice_kab_23562162",
+   "cost": 0.211,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20231849",
+   "replacement": "common_voice_kab_20365856",
+   "cost": 0.02,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17966515",
+   "replacement": "common_voice_kab_17966602",
+   "cost": 0.615,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33367011",
+   "replacement": "common_voice_kab_33366732",
+   "cost": 0.0,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22733157",
+   "replacement": "common_voice_kab_21895110",
+   "cost": 0.306,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20354831",
+   "replacement": "common_voice_kab_20354928",
+   "cost": 0.088,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17983787",
+   "replacement": "common_voice_kab_17984395",
+   "cost": 0.062,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19373800",
+   "replacement": "common_voice_kab_19330141",
+   "cost": 0.277,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20826649",
+   "replacement": "common_voice_kab_20826587",
+   "cost": 0.082,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17897232",
+   "replacement": "common_voice_kab_17897233",
+   "cost": 0.609,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17730813",
+   "replacement": "common_voice_kab_18069276",
+   "cost": 0.487,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18744300",
+   "replacement": "common_voice_kab_18772178",
+   "cost": 0.486,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20369601",
+   "replacement": "common_voice_kab_20572556",
+   "cost": 0.015,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33176977",
+   "replacement": "common_voice_kab_33215892",
+   "cost": 0.34,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20392025",
+   "replacement": "common_voice_kab_20382609",
+   "cost": 0.231,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_28671613",
+   "replacement": "common_voice_kab_28591565",
+   "cost": 0.398,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20981240",
+   "replacement": "common_voice_kab_22052580",
+   "cost": 0.259,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22253002",
+   "replacement": "common_voice_kab_17827808",
+   "cost": 0.693,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17966600",
+   "replacement": "common_voice_kab_17966582",
+   "cost": 0.813,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20483835",
+   "replacement": "common_voice_kab_20483120",
+   "cost": 0.305,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21327283",
+   "replacement": "common_voice_kab_20130253",
+   "cost": 0.626,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_20449354",
+   "replacement": "common_voice_kab_20449271",
+   "cost": 0.23,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20230660",
+   "replacement": "common_voice_kab_20231290",
+   "cost": 0.017,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18702789",
+   "replacement": "common_voice_kab_18938176",
+   "cost": 0.116,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18353165",
+   "replacement": "common_voice_kab_23029870",
+   "cost": 0.429,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18409489",
+   "replacement": "common_voice_kab_18409909",
+   "cost": 0.0,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18131357",
+   "replacement": "common_voice_kab_17972868",
+   "cost": 0.725,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_22914247",
+   "replacement": "common_voice_kab_22914778",
+   "cost": 0.226,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22914455",
+   "replacement": "common_voice_kab_22934155",
+   "cost": 0.494,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20139729",
+   "replacement": "common_voice_kab_20201392",
+   "cost": 0.267,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18939670",
+   "replacement": "common_voice_kab_19447888",
+   "cost": 0.218,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19003085",
+   "replacement": "common_voice_kab_20432275",
+   "cost": 0.337,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22351113",
+   "replacement": "common_voice_kab_20352413",
+   "cost": 0.207,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19382204",
+   "replacement": "common_voice_kab_19408104",
+   "cost": 0.424,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18885874",
+   "replacement": "common_voice_kab_18885809",
+   "cost": 0.077,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20751939",
+   "replacement": "common_voice_kab_21818806",
+   "cost": 0.377,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22903665",
+   "replacement": "common_voice_kab_22902432",
+   "cost": 0.297,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22260083",
+   "replacement": "common_voice_kab_22259940",
+   "cost": 0.464,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33150477",
+   "replacement": "common_voice_kab_33134714",
+   "cost": 0.225,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17983167",
+   "replacement": "common_voice_kab_17983147",
+   "cost": 0.352,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33150491",
+   "replacement": "common_voice_kab_17906155",
+   "cost": 0.223,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20273418",
+   "replacement": "common_voice_kab_19370367",
+   "cost": 0.429,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20354879",
+   "replacement": "common_voice_kab_20355067",
+   "cost": 0.107,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19358353",
+   "replacement": "common_voice_kab_18069690",
+   "cost": 0.512,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_18045271",
+   "replacement": "common_voice_kab_18045709",
+   "cost": 0.385,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17566161",
+   "replacement": "common_voice_kab_17627485",
+   "cost": 0.027,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22940922",
+   "replacement": "common_voice_kab_22858502",
+   "cost": 0.226,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23410711",
+   "replacement": "common_voice_kab_23545702",
+   "cost": 0.24,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18458545",
+   "replacement": "common_voice_kab_18465903",
+   "cost": 0.231,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19567857",
+   "replacement": "common_voice_kab_19259487",
+   "cost": 0.214,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18136968",
+   "replacement": "common_voice_kab_17961349",
+   "cost": 0.442,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19039332",
+   "replacement": "common_voice_kab_19039471",
+   "cost": 0.244,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23231969",
+   "replacement": "common_voice_kab_23231191",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17796658",
+   "replacement": "common_voice_kab_19166465",
+   "cost": 0.765,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17741432",
+   "replacement": "common_voice_kab_17741483",
+   "cost": 0.175,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17741542",
+   "replacement": "common_voice_kab_17732129",
+   "cost": 0.228,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18997054",
+   "replacement": "common_voice_kab_18996799",
+   "cost": 0.274,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17868652",
+   "replacement": "common_voice_kab_18413756",
+   "cost": 0.568,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22729730",
+   "replacement": "common_voice_kab_22735192",
+   "cost": 0.17,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20382493",
+   "replacement": "common_voice_kab_20382458",
+   "cost": 0.364,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20475653",
+   "replacement": "common_voice_kab_20673819",
+   "cost": 0.156,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17957655",
+   "replacement": "common_voice_kab_17987337",
+   "cost": 0.205,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22735717",
+   "replacement": "common_voice_kab_22731720",
+   "cost": 0.228,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19001097",
+   "replacement": "common_voice_kab_18996613",
+   "cost": 0.468,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18248497",
+   "replacement": "common_voice_kab_20595338",
+   "cost": 0.412,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20446009",
+   "replacement": "common_voice_kab_20450585",
+   "cost": 0.275,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21464198",
+   "replacement": "common_voice_kab_21192783",
+   "cost": 0.223,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17961328",
+   "replacement": "common_voice_kab_18137187",
+   "cost": 0.237,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21680119",
+   "replacement": "common_voice_kab_21573906",
+   "cost": 0.392,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20341019",
+   "replacement": "common_voice_kab_20361422",
+   "cost": 0.264,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21226672",
+   "replacement": "common_voice_kab_19135622",
+   "cost": 0.5,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17966638",
+   "replacement": "common_voice_kab_17966652",
+   "cost": 0.439,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23403995",
+   "replacement": "common_voice_kab_23011726",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18025401",
+   "replacement": "common_voice_kab_18025428",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20350799",
+   "replacement": "common_voice_kab_20558673",
+   "cost": 0.232,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22914437",
+   "replacement": "common_voice_kab_22914415",
+   "cost": 0.215,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19849611",
+   "replacement": "common_voice_kab_19849650",
+   "cost": 0.423,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20923558",
+   "replacement": "common_voice_kab_17947501",
+   "cost": 0.535,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_19539691",
+   "replacement": "common_voice_kab_19066687",
+   "cost": 0.825,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_18283351",
+   "replacement": "common_voice_kab_18275413",
+   "cost": 0.226,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18131268",
+   "replacement": "common_voice_kab_17935134",
+   "cost": 0.177,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33048321",
+   "replacement": "common_voice_kab_17679706",
+   "cost": 0.516,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17802224",
+   "replacement": "common_voice_kab_17983125",
+   "cost": 0.617,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20490449",
+   "replacement": "common_voice_kab_20464655",
+   "cost": 0.238,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22053084",
+   "replacement": "common_voice_kab_22208363",
+   "cost": 0.295,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18851398",
+   "replacement": "common_voice_kab_18339602",
+   "cost": 0.138,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20360092",
+   "replacement": "common_voice_kab_18639412",
+   "cost": 0.099,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33367016",
+   "replacement": "common_voice_kab_33366871",
+   "cost": 0.044,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19330348",
+   "replacement": "common_voice_kab_19330369",
+   "cost": 0.527,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18137242",
+   "replacement": "common_voice_kab_18141514",
+   "cost": 0.207,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17983587",
+   "replacement": "common_voice_kab_17928969",
+   "cost": 0.134,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17897332",
+   "replacement": "common_voice_kab_17983058",
+   "cost": 0.258,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19550372",
+   "replacement": "common_voice_kab_19781359",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18036060",
+   "replacement": "common_voice_kab_18043217",
+   "cost": 0.27,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20354910",
+   "replacement": "common_voice_kab_18800113",
+   "cost": 0.233,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17624857",
+   "replacement": "common_voice_kab_22277843",
+   "cost": 0.745,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_19343454",
+   "replacement": "common_voice_kab_20483301",
+   "cost": 0.243,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21894971",
+   "replacement": "common_voice_kab_17562807",
+   "cost": 0.516,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17990157",
+   "replacement": "common_voice_kab_18005425",
+   "cost": 0.646,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33426989",
+   "replacement": "common_voice_kab_33427500",
+   "cost": 0.226,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20928138",
+   "replacement": "common_voice_kab_20926191",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20003070",
+   "replacement": "common_voice_kab_19873653",
+   "cost": 0.456,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22346069",
+   "replacement": "common_voice_kab_22345547",
+   "cost": 0.241,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20463764",
+   "replacement": "common_voice_kab_20418267",
+   "cost": 0.292,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21714212",
+   "replacement": "common_voice_kab_21687013",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18424806",
+   "replacement": "common_voice_kab_18409172",
+   "cost": 0.434,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17913388",
+   "replacement": "common_voice_kab_17913398",
+   "cost": 0.116,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18236373",
+   "replacement": "common_voice_kab_18236383",
+   "cost": 0.022,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33387875",
+   "replacement": "common_voice_kab_34273648",
+   "cost": 0.0,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17720664",
+   "replacement": "common_voice_kab_17916038",
+   "cost": 0.802,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_19031913",
+   "replacement": "common_voice_kab_19386909",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19030600",
+   "replacement": "common_voice_kab_21389080",
+   "cost": 0.383,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18771844",
+   "replacement": "common_voice_kab_18830377",
+   "cost": 0.0,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33366772",
+   "replacement": "common_voice_kab_33367035",
+   "cost": 0.511,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21432780",
+   "replacement": "common_voice_kab_20359105",
+   "cost": 0.106,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17964089",
+   "replacement": "common_voice_kab_17968496",
+   "cost": 0.057,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33119359",
+   "replacement": "common_voice_kab_33116156",
+   "cost": 0.42,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18512891",
+   "replacement": "common_voice_kab_18722788",
+   "cost": 0.246,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33215925",
+   "replacement": "common_voice_kab_32874097",
+   "cost": 0.382,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18275275",
+   "replacement": "common_voice_kab_18301064",
+   "cost": 0.14,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22345468",
+   "replacement": "common_voice_kab_21563472",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18043185",
+   "replacement": "common_voice_kab_18033650",
+   "cost": 0.259,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18104672",
+   "replacement": "common_voice_kab_18128593",
+   "cost": 0.353,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18009599",
+   "replacement": "common_voice_kab_17962933",
+   "cost": 0.438,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33047282",
+   "replacement": "common_voice_kab_20353005",
+   "cost": 0.392,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24807827",
+   "replacement": "common_voice_kab_24798012",
+   "cost": 0.678,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33115513",
+   "replacement": "common_voice_kab_33176965",
+   "cost": 0.185,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20365722",
+   "replacement": "common_voice_kab_21527977",
+   "cost": 0.216,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20450605",
+   "replacement": "common_voice_kab_17935336",
+   "cost": 0.523,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_20347463",
+   "replacement": "common_voice_kab_20381179",
+   "cost": 0.337,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23606078",
+   "replacement": "common_voice_kab_23644795",
+   "cost": 0.233,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18127648",
+   "replacement": "common_voice_kab_18141177",
+   "cost": 0.183,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18036552",
+   "replacement": "common_voice_kab_18018440",
+   "cost": 0.231,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_28859510",
+   "replacement": "common_voice_kab_28856392",
+   "cost": 0.07,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20845778",
+   "replacement": "common_voice_kab_20752059",
+   "cost": 0.384,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18413742",
+   "replacement": "common_voice_kab_18181216",
+   "cost": 0.328,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20752388",
+   "replacement": "common_voice_kab_21760337",
+   "cost": 0.239,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_32258334",
+   "replacement": "common_voice_kab_32258086",
+   "cost": 0.024,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20419578",
+   "replacement": "common_voice_kab_20340553",
+   "cost": 0.226,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18883523",
+   "replacement": "common_voice_kab_21773107",
+   "cost": 0.045,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22733057",
+   "replacement": "common_voice_kab_22733160",
+   "cost": 0.046,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22076008",
+   "replacement": "common_voice_kab_20973722",
+   "cost": 0.126,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19808474",
+   "replacement": "common_voice_kab_19804392",
+   "cost": 0.269,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21714436",
+   "replacement": "common_voice_kab_21770424",
+   "cost": 0.088,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22903194",
+   "replacement": "common_voice_kab_17682360",
+   "cost": 0.907,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_20415328",
+   "replacement": "common_voice_kab_25591021",
+   "cost": 0.408,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19781337",
+   "replacement": "common_voice_kab_19781257",
+   "cost": 0.245,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20925331",
+   "replacement": "common_voice_kab_20925224",
+   "cost": 0.456,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20371772",
+   "replacement": "common_voice_kab_19056964",
+   "cost": 0.206,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23550691",
+   "replacement": "common_voice_kab_23589228",
+   "cost": 0.475,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33333648",
+   "replacement": "common_voice_kab_33388211",
+   "cost": 0.461,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18088049",
+   "replacement": "common_voice_kab_18236285",
+   "cost": 0.607,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18413796",
+   "replacement": "common_voice_kab_18413787",
+   "cost": 0.008,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21099508",
+   "replacement": "common_voice_kab_20200920",
+   "cost": 0.208,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21192729",
+   "replacement": "common_voice_kab_21236669",
+   "cost": 0.217,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19539475",
+   "replacement": "common_voice_kab_19543354",
+   "cost": 0.204,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21813501",
+   "replacement": "common_voice_kab_21878986",
+   "cost": 0.0,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19550732",
+   "replacement": "common_voice_kab_19551139",
+   "cost": 0.692,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18025345",
+   "replacement": "common_voice_kab_18039288",
+   "cost": 0.447,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18830397",
+   "replacement": "common_voice_kab_18771856",
+   "cost": 0.239,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18837679",
+   "replacement": "common_voice_kab_18517520",
+   "cost": 0.697,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_18482207",
+   "replacement": "common_voice_kab_18468973",
+   "cost": 0.508,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23442023",
+   "replacement": "common_voice_kab_22738920",
+   "cost": 0.229,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33363502",
+   "replacement": "common_voice_kab_33100068",
+   "cost": 0.297,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21462614",
+   "replacement": "common_voice_kab_21462374",
+   "cost": 0.051,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19265476",
+   "replacement": "common_voice_kab_18135611",
+   "cost": 0.607,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_22929939",
+   "replacement": "common_voice_kab_23068690",
+   "cost": 0.216,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18109150",
+   "replacement": "common_voice_kab_18122607",
+   "cost": 0.308,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18142338",
+   "replacement": "common_voice_kab_17960868",
+   "cost": 0.414,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18379651",
+   "replacement": "common_voice_kab_18379641",
+   "cost": 0.159,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20201520",
+   "replacement": "common_voice_kab_20201531",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_28570659",
+   "replacement": "common_voice_kab_28776969",
+   "cost": 0.3,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22357545",
+   "replacement": "common_voice_kab_22362154",
+   "cost": 0.441,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19115640",
+   "replacement": "common_voice_kab_19148891",
+   "cost": 0.416,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22733014",
+   "replacement": "common_voice_kab_22733156",
+   "cost": 0.443,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19376909",
+   "replacement": "common_voice_kab_19377837",
+   "cost": 0.499,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19047722",
+   "replacement": "common_voice_kab_19047732",
+   "cost": 0.182,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17621870",
+   "replacement": "common_voice_kab_17583347",
+   "cost": 0.065,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_25500305",
+   "replacement": "common_voice_kab_18131271",
+   "cost": 0.573,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_18379653",
+   "replacement": "common_voice_kab_18384845",
+   "cost": 0.237,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20685898",
+   "replacement": "common_voice_kab_20811556",
+   "cost": 0.343,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18039376",
+   "replacement": "common_voice_kab_18039235",
+   "cost": 0.226,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17586781",
+   "replacement": "common_voice_kab_33114526",
+   "cost": 0.504,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_18275338",
+   "replacement": "common_voice_kab_18273846",
+   "cost": 0.847,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19330777",
+   "replacement": "common_voice_kab_19373931",
+   "cost": 0.409,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33176770",
+   "replacement": "common_voice_kab_33177036",
+   "cost": 0.112,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18135576",
+   "replacement": "common_voice_kab_18110085",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23028494",
+   "replacement": "common_voice_kab_18353169",
+   "cost": 0.296,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18488203",
+   "replacement": "common_voice_kab_19356508",
+   "cost": 0.046,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23648992",
+   "replacement": "common_voice_kab_23644713",
+   "cost": 0.012,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18996959",
+   "replacement": "common_voice_kab_23408696",
+   "cost": 0.516,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_20388414",
+   "replacement": "common_voice_kab_20388089",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21687177",
+   "replacement": "common_voice_kab_21783317",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19433554",
+   "replacement": "common_voice_kab_20696730",
+   "cost": 0.252,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22904536",
+   "replacement": "common_voice_kab_22901042",
+   "cost": 0.356,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33365350",
+   "replacement": "common_voice_kab_33243266",
+   "cost": 0.6,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19469836",
+   "replacement": "common_voice_kab_19469852",
+   "cost": 0.807,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20926040",
+   "replacement": "common_voice_kab_20925351",
+   "cost": 0.228,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20370143",
+   "replacement": "common_voice_kab_20353197",
+   "cost": 0.208,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22277529",
+   "replacement": "common_voice_kab_22345004",
+   "cost": 0.24,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18932566",
+   "replacement": "common_voice_kab_18885881",
+   "cost": 0.278,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20369981",
+   "replacement": "common_voice_kab_21560728",
+   "cost": 0.407,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18732397",
+   "replacement": "common_voice_kab_18792692",
+   "cost": 0.071,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18069569",
+   "replacement": "common_voice_kab_18069620",
+   "cost": 0.062,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18932512",
+   "replacement": "common_voice_kab_18812322",
+   "cost": 0.236,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22356113",
+   "replacement": "common_voice_kab_22357218",
+   "cost": 0.121,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19567739",
+   "replacement": "common_voice_kab_19543353",
+   "cost": 0.13,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33133033",
+   "replacement": "common_voice_kab_33116733",
+   "cost": 0.247,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33407625",
+   "replacement": "common_voice_kab_33407875",
+   "cost": 0.249,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20081832",
+   "replacement": "common_voice_kab_20109206",
+   "cost": 0.213,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18938601",
+   "replacement": "common_voice_kab_18804573",
+   "cost": 0.32,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22356712",
+   "replacement": "common_voice_kab_22356108",
+   "cost": 0.244,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20941768",
+   "replacement": "common_voice_kab_20979995",
+   "cost": 0.418,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18069566",
+   "replacement": "common_voice_kab_18069719",
+   "cost": 0.356,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18259138",
+   "replacement": "common_voice_kab_18236567",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23715670",
+   "replacement": "common_voice_kab_23706240",
+   "cost": 0.254,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33077410",
+   "replacement": "common_voice_kab_32880956",
+   "cost": 0.501,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17730739",
+   "replacement": "common_voice_kab_17730753",
+   "cost": 0.406,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18240708",
+   "replacement": "common_voice_kab_18237810",
+   "cost": 0.42,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24270290",
+   "replacement": "common_voice_kab_24354379",
+   "cost": 0.207,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_28900290",
+   "replacement": "common_voice_kab_28533445",
+   "cost": 0.249,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22736393",
+   "replacement": "common_voice_kab_22736032",
+   "cost": 0.282,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20231177",
+   "replacement": "common_voice_kab_20230180",
+   "cost": 0.421,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23660769",
+   "replacement": "common_voice_kab_23648922",
+   "cost": 0.634,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22344938",
+   "replacement": "common_voice_kab_22277796",
+   "cost": 0.22,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18687994",
+   "replacement": "common_voice_kab_18722938",
+   "cost": 0.443,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18659079",
+   "replacement": "common_voice_kab_20434858",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_32579351",
+   "replacement": "common_voice_kab_33114304",
+   "cost": 0.252,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17564065",
+   "replacement": "common_voice_kab_17537206",
+   "cost": 0.416,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22733391",
+   "replacement": "common_voice_kab_22796142",
+   "cost": 0.081,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22914801",
+   "replacement": "common_voice_kab_21105346",
+   "cost": 0.54,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_22948790",
+   "replacement": "common_voice_kab_18466489",
+   "cost": 0.505,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_19408190",
+   "replacement": "common_voice_kab_19409999",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19467785",
+   "replacement": "common_voice_kab_19462392",
+   "cost": 0.172,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19782315",
+   "replacement": "common_voice_kab_19804093",
+   "cost": 0.442,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22738373",
+   "replacement": "common_voice_kab_22738376",
+   "cost": 0.43,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18771907",
+   "replacement": "common_voice_kab_18768372",
+   "cost": 0.221,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33115192",
+   "replacement": "common_voice_kab_33215875",
+   "cost": 0.22,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21773205",
+   "replacement": "common_voice_kab_21712965",
+   "cost": 0.462,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18236346",
+   "replacement": "common_voice_kab_34232975",
+   "cost": 0.504,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_18407109",
+   "replacement": "common_voice_kab_18349922",
+   "cost": 0.206,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17564074",
+   "replacement": "common_voice_kab_17537215",
+   "cost": 0.135,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22365123",
+   "replacement": "common_voice_kab_22365530",
+   "cost": 0.0,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20353470",
+   "replacement": "common_voice_kab_19386626",
+   "cost": 0.135,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18345794",
+   "replacement": "common_voice_kab_18345795",
+   "cost": 0.435,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21493618",
+   "replacement": "common_voice_kab_21493686",
+   "cost": 0.027,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18424586",
+   "replacement": "common_voice_kab_18437832",
+   "cost": 0.233,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19004916",
+   "replacement": "common_voice_kab_19004958",
+   "cost": 0.416,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20366186",
+   "replacement": "common_voice_kab_20254291",
+   "cost": 0.55,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18893628",
+   "replacement": "common_voice_kab_18821171",
+   "cost": 0.178,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21526051",
+   "replacement": "common_voice_kab_21496440",
+   "cost": 0.257,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20830111",
+   "replacement": "common_voice_kab_20795506",
+   "cost": 0.037,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18732404",
+   "replacement": "common_voice_kab_18861366",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19439117",
+   "replacement": "common_voice_kab_33243950",
+   "cost": 0.7,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_19039443",
+   "replacement": "common_voice_kab_19040618",
+   "cost": 0.094,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24664831",
+   "replacement": "common_voice_kab_24331723",
+   "cost": 0.41,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18514586",
+   "replacement": "common_voice_kab_18135597",
+   "cost": 0.557,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_19100874",
+   "replacement": "common_voice_kab_19100731",
+   "cost": 0.354,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22301322",
+   "replacement": "common_voice_kab_20975564",
+   "cost": 0.102,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18481594",
+   "replacement": "common_voice_kab_20737342",
+   "cost": 0.406,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19407912",
+   "replacement": "common_voice_kab_19407933",
+   "cost": 0.418,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17966534",
+   "replacement": "common_voice_kab_17966520",
+   "cost": 0.22,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22738403",
+   "replacement": "common_voice_kab_22738600",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21647400",
+   "replacement": "common_voice_kab_20200923",
+   "cost": 0.244,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18025447",
+   "replacement": "common_voice_kab_19781205",
+   "cost": 0.509,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_20808609",
+   "replacement": "common_voice_kab_20805441",
+   "cost": 0.242,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18040367",
+   "replacement": "common_voice_kab_18035533",
+   "cost": 0.138,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17892514",
+   "replacement": "common_voice_kab_17892615",
+   "cost": 0.481,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_25421883",
+   "replacement": "common_voice_kab_18108815",
+   "cost": 0.563,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17624190",
+   "replacement": "common_voice_kab_26039359",
+   "cost": 0.63,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_33366886",
+   "replacement": "common_voice_kab_33366744",
+   "cost": 0.41,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20696707",
+   "replacement": "common_voice_kab_19447666",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19066663",
+   "replacement": "common_voice_kab_19045523",
+   "cost": 0.468,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20391185",
+   "replacement": "common_voice_kab_20432336",
+   "cost": 0.362,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18283823",
+   "replacement": "common_voice_kab_18283827",
+   "cost": 0.626,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33142042",
+   "replacement": "common_voice_kab_33156615",
+   "cost": 0.168,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18481610",
+   "replacement": "common_voice_kab_20395181",
+   "cost": 0.216,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21818628",
+   "replacement": "common_voice_kab_20933197",
+   "cost": 0.247,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19346685",
+   "replacement": "common_voice_kab_19272552",
+   "cost": 0.01,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22353257",
+   "replacement": "common_voice_kab_22370261",
+   "cost": 0.482,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18413795",
+   "replacement": "common_voice_kab_18413781",
+   "cost": 0.309,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22252877",
+   "replacement": "common_voice_kab_22376437",
+   "cost": 0.037,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21818622",
+   "replacement": "common_voice_kab_21818819",
+   "cost": 0.249,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20440132",
+   "replacement": "common_voice_kab_20360014",
+   "cost": 0.42,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19539733",
+   "replacement": "common_voice_kab_19488188",
+   "cost": 0.227,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20925246",
+   "replacement": "common_voice_kab_20928167",
+   "cost": 0.381,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20229975",
+   "replacement": "common_voice_kab_19502715",
+   "cost": 0.237,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19040797",
+   "replacement": "common_voice_kab_20311226",
+   "cost": 0.838,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_20371310",
+   "replacement": "common_voice_kab_18471476",
+   "cost": 0.314,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18032354",
+   "replacement": "common_voice_kab_18000796",
+   "cost": 0.208,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20445553",
+   "replacement": "common_voice_kab_20372342",
+   "cost": 0.414,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24230023",
+   "replacement": "common_voice_kab_33407247",
+   "cost": 0.634,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_18730951",
+   "replacement": "common_voice_kab_18111918",
+   "cost": 0.314,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17966538",
+   "replacement": "common_voice_kab_17966706",
+   "cost": 0.878,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17960926",
+   "replacement": "common_voice_kab_17961326",
+   "cost": 0.382,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20382647",
+   "replacement": "common_voice_kab_20382548",
+   "cost": 0.008,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21464007",
+   "replacement": "common_voice_kab_21462441",
+   "cost": 0.301,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17974566",
+   "replacement": "common_voice_kab_22348241",
+   "cost": 0.721,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_33048710",
+   "replacement": "common_voice_kab_22928650",
+   "cost": 0.519,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_22903746",
+   "replacement": "common_voice_kab_19849692",
+   "cost": 0.515,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17996231",
+   "replacement": "common_voice_kab_24806806",
+   "cost": 0.504,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_18286581",
+   "replacement": "common_voice_kab_18287729",
+   "cost": 0.461,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19357622",
+   "replacement": "common_voice_kab_17741668",
+   "cost": 0.738,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_19472875",
+   "replacement": "common_voice_kab_19447008",
+   "cost": 0.446,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33215862",
+   "replacement": "common_voice_kab_33176463",
+   "cost": 0.342,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18639187",
+   "replacement": "common_voice_kab_20360101",
+   "cost": 0.045,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19946885",
+   "replacement": "common_voice_kab_18148326",
+   "cost": 0.506,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17954480",
+   "replacement": "common_voice_kab_17949342",
+   "cost": 0.093,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20200704",
+   "replacement": "common_voice_kab_21975298",
+   "cost": 0.291,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19409993",
+   "replacement": "common_voice_kab_19409990",
+   "cost": 0.443,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17992607",
+   "replacement": "common_voice_kab_17992704",
+   "cost": 0.242,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22357751",
+   "replacement": "common_voice_kab_22737754",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20399171",
+   "replacement": "common_voice_kab_20389231",
+   "cost": 0.417,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_28900313",
+   "replacement": "common_voice_kab_28591465",
+   "cost": 0.624,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22296993",
+   "replacement": "common_voice_kab_21919511",
+   "cost": 0.328,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_26286351",
+   "replacement": "common_voice_kab_18287494",
+   "cost": 0.217,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22191963",
+   "replacement": "common_voice_kab_22191930",
+   "cost": 0.129,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20339268",
+   "replacement": "common_voice_kab_18350255",
+   "cost": 0.23,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17929742",
+   "replacement": "common_voice_kab_17946974",
+   "cost": 0.747,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_19140469",
+   "replacement": "common_voice_kab_19887483",
+   "cost": 0.484,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21462277",
+   "replacement": "common_voice_kab_21463808",
+   "cost": 0.344,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22736317",
+   "replacement": "common_voice_kab_19915710",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17961938",
+   "replacement": "common_voice_kab_17966611",
+   "cost": 0.104,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21179932",
+   "replacement": "common_voice_kab_21892043",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21887505",
+   "replacement": "common_voice_kab_21869676",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21223402",
+   "replacement": "common_voice_kab_21029665",
+   "cost": 0.452,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21300665",
+   "replacement": "common_voice_kab_21145188",
+   "cost": 0.245,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18424242",
+   "replacement": "common_voice_kab_18426940",
+   "cost": 0.115,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21908161",
+   "replacement": "common_voice_kab_21869683",
+   "cost": 0.142,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18132019",
+   "replacement": "common_voice_kab_18756052",
+   "cost": 0.505,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_21275166",
+   "replacement": "common_voice_kab_21148281",
+   "cost": 0.655,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18825611",
+   "replacement": "common_voice_kab_18828701",
+   "cost": 0.38,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19343488",
+   "replacement": "common_voice_kab_18878685",
+   "cost": 0.11,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17968580",
+   "replacement": "common_voice_kab_17964088",
+   "cost": 0.275,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18459446",
+   "replacement": "common_voice_kab_18456126",
+   "cost": 0.116,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33407803",
+   "replacement": "common_voice_kab_33407079",
+   "cost": 0.487,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_32258167",
+   "replacement": "common_voice_kab_32579237",
+   "cost": 0.246,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20231383",
+   "replacement": "common_voice_kab_20231305",
+   "cost": 0.621,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24331724",
+   "replacement": "common_voice_kab_24263778",
+   "cost": 0.48,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23395675",
+   "replacement": "common_voice_kab_22919848",
+   "cost": 0.239,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18932431",
+   "replacement": "common_voice_kab_18804595",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22357516",
+   "replacement": "common_voice_kab_22361683",
+   "cost": 0.41,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18673081",
+   "replacement": "common_voice_kab_18273769",
+   "cost": 0.849,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22730730",
+   "replacement": "common_voice_kab_22736363",
+   "cost": 0.287,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24358282",
+   "replacement": "common_voice_kab_24256943",
+   "cost": 0.476,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20459421",
+   "replacement": "common_voice_kab_24295850",
+   "cost": 0.571,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_21810096",
+   "replacement": "common_voice_kab_21869235",
+   "cost": 0.105,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19467839",
+   "replacement": "common_voice_kab_19440496",
+   "cost": 0.238,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33407905",
+   "replacement": "common_voice_kab_33427504",
+   "cost": 0.229,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18379640",
+   "replacement": "common_voice_kab_18384806",
+   "cost": 0.206,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22730496",
+   "replacement": "common_voice_kab_21895030",
+   "cost": 0.421,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21713047",
+   "replacement": "common_voice_kab_18837830",
+   "cost": 0.264,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17785570",
+   "replacement": "common_voice_kab_23715944",
+   "cost": 0.39,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17852704",
+   "replacement": "common_voice_kab_17741885",
+   "cost": 0.624,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19507296",
+   "replacement": "common_voice_kab_19393727",
+   "cost": 0.415,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17741557",
+   "replacement": "common_voice_kab_17741434",
+   "cost": 0.451,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18800117",
+   "replacement": "common_voice_kab_20380245",
+   "cost": 0.207,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18257889",
+   "replacement": "common_voice_kab_18088066",
+   "cost": 0.5,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19433558",
+   "replacement": "common_voice_kab_20388490",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17944697",
+   "replacement": "common_voice_kab_17996361",
+   "cost": 0.149,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33407070",
+   "replacement": "common_voice_kab_22259880",
+   "cost": 0.524,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17574527",
+   "replacement": "common_voice_kab_17994186",
+   "cost": 0.76,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17902346",
+   "replacement": "common_voice_kab_17906159",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19550411",
+   "replacement": "common_voice_kab_19781422",
+   "cost": 0.256,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20367028",
+   "replacement": "common_voice_kab_20365731",
+   "cost": 0.486,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18384832",
+   "replacement": "common_voice_kab_18379657",
+   "cost": 0.006,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18892030",
+   "replacement": "common_voice_kab_18294356",
+   "cost": 0.248,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21785337",
+   "replacement": "common_voice_kab_21868351",
+   "cost": 0.062,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33407386",
+   "replacement": "common_voice_kab_33427437",
+   "cost": 0.526,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21463246",
+   "replacement": "common_voice_kab_21463249",
+   "cost": 0.067,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21680727",
+   "replacement": "common_voice_kab_21710598",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20572586",
+   "replacement": "common_voice_kab_18529622",
+   "cost": 0.5,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_18459243",
+   "replacement": "common_voice_kab_18463927",
+   "cost": 0.011,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20415592",
+   "replacement": "common_voice_kab_22912616",
+   "cost": 0.051,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22984011",
+   "replacement": "common_voice_kab_23559565",
+   "cost": 0.424,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20382663",
+   "replacement": "common_voice_kab_20382511",
+   "cost": 0.475,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18267605",
+   "replacement": "common_voice_kab_20595351",
+   "cost": 0.261,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20231678",
+   "replacement": "common_voice_kab_20231230",
+   "cost": 0.461,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21904485",
+   "replacement": "common_voice_kab_18303324",
+   "cost": 0.46,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20838211",
+   "replacement": "common_voice_kab_18422849",
+   "cost": 0.293,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18996947",
+   "replacement": "common_voice_kab_19012761",
+   "cost": 0.22,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19376907",
+   "replacement": "common_voice_kab_22365193",
+   "cost": 0.517,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_20311298",
+   "replacement": "common_voice_kab_19012758",
+   "cost": 0.745,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_19457477",
+   "replacement": "common_voice_kab_19444343",
+   "cost": 1.438,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24358556",
+   "replacement": "common_voice_kab_24358319",
+   "cost": 0.223,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23575299",
+   "replacement": "common_voice_kab_23595191",
+   "cost": 0.283,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19440398",
+   "replacement": "common_voice_kab_19470235",
+   "cost": 0.412,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18821155",
+   "replacement": "common_voice_kab_18732386",
+   "cost": 0.452,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19002270",
+   "replacement": "common_voice_kab_20648148",
+   "cost": 0.347,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33418280",
+   "replacement": "common_voice_kab_33408099",
+   "cost": 0.228,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33366911",
+   "replacement": "common_voice_kab_33366925",
+   "cost": 0.373,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21550168",
+   "replacement": "common_voice_kab_20435186",
+   "cost": 0.0,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20864587",
+   "replacement": "common_voice_kab_20866510",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20382368",
+   "replacement": "common_voice_kab_20382589",
+   "cost": 0.209,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22099699",
+   "replacement": "common_voice_kab_22194695",
+   "cost": 0.228,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20144555",
+   "replacement": "common_voice_kab_20144587",
+   "cost": 0.251,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19277796",
+   "replacement": "common_voice_kab_17855858",
+   "cost": 0.758,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_20203961",
+   "replacement": "common_voice_kab_19055360",
+   "cost": 0.444,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18149988",
+   "replacement": "common_voice_kab_18156253",
+   "cost": 0.014,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22940870",
+   "replacement": "common_voice_kab_22919414",
+   "cost": 0.324,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24399860",
+   "replacement": "common_voice_kab_24206323",
+   "cost": 0.231,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18532933",
+   "replacement": "common_voice_kab_18607694",
+   "cost": 0.693,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_22730322",
+   "replacement": "common_voice_kab_21894861",
+   "cost": 0.049,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18892052",
+   "replacement": "common_voice_kab_18304957",
+   "cost": 0.44,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20200810",
+   "replacement": "common_voice_kab_21099519",
+   "cost": 0.424,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20521892",
+   "replacement": "common_voice_kab_20230567",
+   "cost": 0.219,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21439047",
+   "replacement": "common_voice_kab_17908556",
+   "cost": 0.505,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17442755",
+   "replacement": "common_voice_kab_17441008",
+   "cost": 0.26,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17910949",
+   "replacement": "common_voice_kab_17914936",
+   "cost": 0.094,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18219327",
+   "replacement": "common_voice_kab_18194248",
+   "cost": 0.295,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19361445",
+   "replacement": "common_voice_kab_19376845",
+   "cost": 0.207,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20230976",
+   "replacement": "common_voice_kab_20231006",
+   "cost": 0.279,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17959220",
+   "replacement": "common_voice_kab_17959236",
+   "cost": 0.021,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18152009",
+   "replacement": "common_voice_kab_18156237",
+   "cost": 0.043,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_19115154",
+   "replacement": "common_voice_kab_18411870",
+   "cost": 0.443,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33366934",
+   "replacement": "common_voice_kab_33367006",
+   "cost": 0.348,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20973727",
+   "replacement": "common_voice_kab_19918197",
+   "cost": 0.085,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_33365053",
+   "replacement": "common_voice_kab_33668840",
+   "cost": 0.491,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20386856",
+   "replacement": "common_voice_kab_17964093",
+   "cost": 0.509,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17911166",
+   "replacement": "common_voice_kab_18303383",
+   "cost": 0.543,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18379339",
+   "replacement": "common_voice_kab_18384861",
+   "cost": 0.285,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18384821",
+   "replacement": "common_voice_kab_18384232",
+   "cost": 0.05,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21920651",
+   "replacement": "common_voice_kab_21869679",
+   "cost": 0.379,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_24303527",
+   "replacement": "common_voice_kab_24358503",
+   "cost": 0.232,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18148380",
+   "replacement": "common_voice_kab_18147017",
+   "cost": 0.287,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_23550098",
+   "replacement": "common_voice_kab_23550057",
+   "cost": 0.4,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18638976",
+   "replacement": "common_voice_kab_20201394",
+   "cost": 0.504,
+   "same_speaker": false
+  },
+  {
+   "removed": "common_voice_kab_17983917",
+   "replacement": "common_voice_kab_17983535",
+   "cost": 0.682,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21887540",
+   "replacement": "common_voice_kab_21920687",
+   "cost": 0.423,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_20812394",
+   "replacement": "common_voice_kab_22201637",
+   "cost": 0.212,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_21714302",
+   "replacement": "common_voice_kab_21687231",
+   "cost": 0.2,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_17892662",
+   "replacement": "common_voice_kab_17892705",
+   "cost": 0.0,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18528414",
+   "replacement": "common_voice_kab_18510018",
+   "cost": 0.384,
+   "same_speaker": true
+  },
+  {
+   "removed": "common_voice_kab_18109965",
+   "replacement": "common_voice_kab_18181222",
+   "cost": 0.747,
+   "same_speaker": false
+  }
+ ],
+ "arms": {
+  "ceiling": {
+   "rows": 2632,
+   "seconds": 9687.5,
+   "speakers": 143,
+   "alias_rows": 538,
+   "dh_tokens": 595,
+   "prompt_alias_rows": 0,
+   "tokens": {
+    "q": 858,
+    "ħ": 781,
+    "ʕ": 700,
+    "sˤ": 83,
+    "tˤ": 320,
+    "zˤ": 255,
+    "ðˤ": 595,
+    "k": 455,
+    "h": 180,
+    "s": 2275,
+    "t": 429,
+    "z": 455,
+    "ð": 2568,
+    "dˤ": 0,
+    "χ": 467,
+    "ʁ": 1454,
+    "rˤ": 286,
+    "lˤ": 0,
+    "q@init": 87,
+    "q@med": 658,
+    "q@fin": 113,
+    "k@init": 7,
+    "k@med": 358,
+    "k@fin": 90
+   }
+  },
+  "held": {
+   "rows": 2632,
+   "seconds": 9644.0,
+   "speakers": 143,
+   "alias_rows": 0,
+   "dh_tokens": 0,
+   "prompt_alias_rows": 0,
+   "tokens": {
+    "q": 900,
+    "ħ": 805,
+    "ʕ": 715,
+    "sˤ": 86,
+    "tˤ": 314,
+    "zˤ": 269,
+    "ðˤ": 0,
+    "k": 452,
+    "h": 160,
+    "s": 2325,
+    "t": 461,
+    "z": 462,
+    "ð": 2992,
+    "dˤ": 0,
+    "χ": 573,
+    "ʁ": 1454,
+    "rˤ": 249,
+    "lˤ": 0,
+    "q@init": 95,
+    "q@med": 694,
+    "q@fin": 111,
+    "k@init": 6,
+    "k@med": 342,
+    "k@fin": 104
+   }
+  }
+ }
+}

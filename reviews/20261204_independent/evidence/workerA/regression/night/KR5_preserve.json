@@ -1,0 +1,4023 @@
+{
+ "schema": "kab-preserve-an/1",
+ "results": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR5-kab-realign-preserve23-20261204T054005Z/gen/results.json",
+ "generation_s": 5810.2,
+ "pairings": [
+  "base+realign",
+  "base+table",
+  "base+upb",
+  "kab+realign",
+  "kab+table"
+ ],
+ "skipped_pairings": [],
+ "languages": [
+  "am",
+  "cs",
+  "de",
+  "en",
+  "es",
+  "et",
+  "fr",
+  "ha",
+  "hi",
+  "it",
+  "ko",
+  "lg",
+  "nl",
+  "pl",
+  "pt",
+  "ru",
+  "rw",
+  "sn",
+  "sw",
+  "tr",
+  "xh",
+  "yo",
+  "zu"
+ ],
+ "calibrated_present": [
+  "cs",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "cells": {
+  "base+realign": {
+   "per": 0.1322,
+   "first_err": 0.2317,
+   "empty": 0.0,
+   "cap": 0.0061,
+   "voice_cos": 0.984,
+   "n": 164
+  },
+  "base+table": {
+   "per": 0.1347,
+   "first_err": 0.2378,
+   "empty": 0.0,
+   "cap": 0.0061,
+   "voice_cos": 0.9845,
+   "n": 164
+  },
+  "base+upb": {
+   "per": 0.1474,
+   "first_err": 0.1707,
+   "empty": 0.0061,
+   "cap": 0.0,
+   "voice_cos": 0.9824,
+   "n": 164
+  },
+  "kab+realign": {
+   "per": 0.1404,
+   "first_err": 0.1463,
+   "empty": 0.0,
+   "cap": 0.0,
+   "voice_cos": 0.9832,
+   "n": 164
+  },
+  "kab+table": {
+   "per": 0.1416,
+   "first_err": 0.1037,
+   "empty": 0.0,
+   "cap": 0.0,
+   "voice_cos": 0.9826,
+   "n": 164
+  }
+ },
+ "paired": {
+  "base+realign-base+upb|calibrated|per": [
+   -0.0152,
+   -0.0306,
+   -0.0021,
+   164
+  ],
+  "base+realign-base+upb|calibrated|first_err": [
+   0.061,
+   0.0,
+   0.122,
+   164
+  ],
+  "base+realign-base+upb|calibrated|empty": [
+   -0.0061,
+   -0.0183,
+   0.0,
+   164
+  ],
+  "base+realign-base+upb|calibrated|cap": [
+   0.0061,
+   0.0,
+   0.0183,
+   164
+  ],
+  "base+realign-base+upb|calibrated|voice_cos": [
+   0.0015,
+   -0.0002,
+   0.0035,
+   163
+  ],
+  "base+realign-base+upb|other (EXPLORATORY)|per": [
+   0.005,
+   -0.0055,
+   0.0157,
+   202
+  ],
+  "base+realign-base+upb|other (EXPLORATORY)|first_err": [
+   -0.0297,
+   -0.0941,
+   0.0297,
+   202
+  ],
+  "base+realign-base+upb|other (EXPLORATORY)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   202
+  ],
+  "base+realign-base+upb|other (EXPLORATORY)|cap": [
+   0.0248,
+   0.005,
+   0.0495,
+   202
+  ],
+  "base+realign-base+upb|other (EXPLORATORY)|voice_cos": [
+   0.0032,
+   0.0011,
+   0.0055,
+   202
+  ],
+  "base+realign-base+upb|all (pooled)|per": [
+   -0.0041,
+   -0.0136,
+   0.0043,
+   366
+  ],
+  "base+realign-base+upb|all (pooled)|first_err": [
+   0.0109,
+   -0.0355,
+   0.0574,
+   366
+  ],
+  "base+realign-base+upb|all (pooled)|empty": [
+   -0.0027,
+   -0.0082,
+   0.0,
+   366
+  ],
+  "base+realign-base+upb|all (pooled)|cap": [
+   0.0164,
+   0.0055,
+   0.0301,
+   366
+  ],
+  "base+realign-base+upb|all (pooled)|voice_cos": [
+   0.0025,
+   0.001,
+   0.0038,
+   365
+  ],
+  "base+realign-base+upb|lang am (expl.)|per": [
+   0.0075,
+   -0.0375,
+   0.0483,
+   12
+  ],
+  "base+realign-base+upb|lang am (expl.)|first_err": [
+   0.0,
+   -0.25,
+   0.25,
+   12
+  ],
+  "base+realign-base+upb|lang am (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang am (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang am (expl.)|voice_cos": [
+   0.0003,
+   -0.0094,
+   0.0096,
+   12
+  ],
+  "base+realign-base+upb|lang cs|per": [
+   0.003,
+   -0.0222,
+   0.0243,
+   23
+  ],
+  "base+realign-base+upb|lang cs|first_err": [
+   0.1304,
+   -0.0435,
+   0.3043,
+   23
+  ],
+  "base+realign-base+upb|lang cs|empty": [
+   0.0,
+   0.0,
+   0.0,
+   23
+  ],
+  "base+realign-base+upb|lang cs|cap": [
+   0.0435,
+   0.0,
+   0.1304,
+   23
+  ],
+  "base+realign-base+upb|lang cs|voice_cos": [
+   0.0117,
+   0.0015,
+   0.0229,
+   23
+  ],
+  "base+realign-base+upb|lang de|per": [
+   -0.005,
+   -0.0243,
+   0.0143,
+   28
+  ],
+  "base+realign-base+upb|lang de|first_err": [
+   0.0357,
+   -0.0714,
+   0.1429,
+   28
+  ],
+  "base+realign-base+upb|lang de|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "base+realign-base+upb|lang de|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "base+realign-base+upb|lang de|voice_cos": [
+   0.0004,
+   -0.0004,
+   0.0012,
+   28
+  ],
+  "base+realign-base+upb|lang en|per": [
+   -0.0153,
+   -0.0383,
+   0.007,
+   30
+  ],
+  "base+realign-base+upb|lang en|first_err": [
+   0.0,
+   -0.1333,
+   0.1333,
+   30
+  ],
+  "base+realign-base+upb|lang en|empty": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "base+realign-base+upb|lang en|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "base+realign-base+upb|lang en|voice_cos": [
+   -0.0021,
+   -0.0063,
+   0.0018,
+   30
+  ],
+  "base+realign-base+upb|lang es|per": [
+   -0.0293,
+   -0.091,
+   0.008,
+   30
+  ],
+  "base+realign-base+upb|lang es|first_err": [
+   0.0667,
+   -0.1,
+   0.2333,
+   30
+  ],
+  "base+realign-base+upb|lang es|empty": [
+   -0.0333,
+   -0.1,
+   0.0,
+   30
+  ],
+  "base+realign-base+upb|lang es|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "base+realign-base+upb|lang es|voice_cos": [
+   -0.0003,
+   -0.0028,
+   0.0024,
+   29
+  ],
+  "base+realign-base+upb|lang et (expl.)|per": [
+   0.0508,
+   0.0025,
+   0.1225,
+   12
+  ],
+  "base+realign-base+upb|lang et (expl.)|first_err": [
+   0.0833,
+   -0.1667,
+   0.3333,
+   12
+  ],
+  "base+realign-base+upb|lang et (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang et (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang et (expl.)|voice_cos": [
+   0.0144,
+   0.0035,
+   0.0271,
+   12
+  ],
+  "base+realign-base+upb|lang fr|per": [
+   -0.0216,
+   -0.0804,
+   0.018,
+   25
+  ],
+  "base+realign-base+upb|lang fr|first_err": [
+   0.12,
+   0.0,
+   0.24,
+   25
+  ],
+  "base+realign-base+upb|lang fr|empty": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "base+realign-base+upb|lang fr|cap": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "base+realign-base+upb|lang fr|voice_cos": [
+   -0.0002,
+   -0.0023,
+   0.002,
+   25
+  ],
+  "base+realign-base+upb|lang ha (expl.)|per": [
+   -0.005,
+   -0.0492,
+   0.045,
+   12
+  ],
+  "base+realign-base+upb|lang ha (expl.)|first_err": [
+   0.0833,
+   -0.1667,
+   0.3333,
+   12
+  ],
+  "base+realign-base+upb|lang ha (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang ha (expl.)|cap": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+realign-base+upb|lang ha (expl.)|voice_cos": [
+   0.0009,
+   -0.0065,
+   0.008,
+   12
+  ],
+  "base+realign-base+upb|lang hi (expl.)|per": [
+   0.0033,
+   -0.0292,
+   0.0283,
+   12
+  ],
+  "base+realign-base+upb|lang hi (expl.)|first_err": [
+   0.0,
+   -0.3333,
+   0.3333,
+   12
+  ],
+  "base+realign-base+upb|lang hi (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang hi (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang hi (expl.)|voice_cos": [
+   0.004,
+   0.0013,
+   0.0076,
+   12
+  ],
+  "base+realign-base+upb|lang it|per": [
+   -0.0196,
+   -0.0311,
+   -0.0089,
+   28
+  ],
+  "base+realign-base+upb|lang it|first_err": [
+   0.0357,
+   -0.1429,
+   0.2143,
+   28
+  ],
+  "base+realign-base+upb|lang it|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "base+realign-base+upb|lang it|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "base+realign-base+upb|lang it|voice_cos": [
+   0.0014,
+   0.0001,
+   0.0028,
+   28
+  ],
+  "base+realign-base+upb|lang ko (expl.)|per": [
+   0.0092,
+   -0.035,
+   0.0483,
+   12
+  ],
+  "base+realign-base+upb|lang ko (expl.)|first_err": [
+   -0.0833,
+   -0.3333,
+   0.1667,
+   12
+  ],
+  "base+realign-base+upb|lang ko (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang ko (expl.)|cap": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+realign-base+upb|lang ko (expl.)|voice_cos": [
+   0.0137,
+   0.0063,
+   0.0221,
+   12
+  ],
+  "base+realign-base+upb|lang lg (expl.)|per": [
+   0.0175,
+   -0.0192,
+   0.0533,
+   12
+  ],
+  "base+realign-base+upb|lang lg (expl.)|first_err": [
+   -0.1667,
+   -0.5,
+   0.25,
+   12
+  ],
+  "base+realign-base+upb|lang lg (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang lg (expl.)|cap": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+realign-base+upb|lang lg (expl.)|voice_cos": [
+   -0.008,
+   -0.0156,
+   -0.0009,
+   12
+  ],
+  "base+realign-base+upb|lang nl (expl.)|per": [
+   0.015,
+   0.0017,
+   0.0292,
+   12
+  ],
+  "base+realign-base+upb|lang nl (expl.)|first_err": [
+   -0.1667,
+   -0.4167,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang nl (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang nl (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang nl (expl.)|voice_cos": [
+   -0.0029,
+   -0.0097,
+   0.0018,
+   12
+  ],
+  "base+realign-base+upb|lang pl (expl.)|per": [
+   0.0075,
+   -0.0317,
+   0.0575,
+   12
+  ],
+  "base+realign-base+upb|lang pl (expl.)|first_err": [
+   -0.0833,
+   -0.3333,
+   0.1667,
+   12
+  ],
+  "base+realign-base+upb|lang pl (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang pl (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang pl (expl.)|voice_cos": [
+   -0.0009,
+   -0.004,
+   0.0017,
+   12
+  ],
+  "base+realign-base+upb|lang pt (expl.)|per": [
+   -0.0217,
+   -0.0625,
+   0.0133,
+   12
+  ],
+  "base+realign-base+upb|lang pt (expl.)|first_err": [
+   -0.0833,
+   -0.25,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang pt (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang pt (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang pt (expl.)|voice_cos": [
+   0.001,
+   -0.003,
+   0.0039,
+   12
+  ],
+  "base+realign-base+upb|lang ru (expl.)|per": [
+   0.0017,
+   -0.0267,
+   0.0325,
+   12
+  ],
+  "base+realign-base+upb|lang ru (expl.)|first_err": [
+   -0.0833,
+   -0.4167,
+   0.1667,
+   12
+  ],
+  "base+realign-base+upb|lang ru (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang ru (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang ru (expl.)|voice_cos": [
+   0.005,
+   -0.0101,
+   0.0182,
+   12
+  ],
+  "base+realign-base+upb|lang rw (expl.)|per": [
+   -0.007,
+   -0.074,
+   0.058,
+   10
+  ],
+  "base+realign-base+upb|lang rw (expl.)|first_err": [
+   0.0,
+   -0.3,
+   0.3,
+   10
+  ],
+  "base+realign-base+upb|lang rw (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   10
+  ],
+  "base+realign-base+upb|lang rw (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   10
+  ],
+  "base+realign-base+upb|lang rw (expl.)|voice_cos": [
+   0.0038,
+   -0.0025,
+   0.0137,
+   10
+  ],
+  "base+realign-base+upb|lang sn (expl.)|per": [
+   0.0267,
+   -0.005,
+   0.0625,
+   12
+  ],
+  "base+realign-base+upb|lang sn (expl.)|first_err": [
+   0.1667,
+   0.0,
+   0.4167,
+   12
+  ],
+  "base+realign-base+upb|lang sn (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang sn (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang sn (expl.)|voice_cos": [
+   0.0082,
+   0.0017,
+   0.0178,
+   12
+  ],
+  "base+realign-base+upb|lang sw (expl.)|per": [
+   -0.0375,
+   -0.07,
+   0.0025,
+   12
+  ],
+  "base+realign-base+upb|lang sw (expl.)|first_err": [
+   -0.1667,
+   -0.5,
+   0.0833,
+   12
+  ],
+  "base+realign-base+upb|lang sw (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang sw (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang sw (expl.)|voice_cos": [
+   0.0044,
+   0.0005,
+   0.0094,
+   12
+  ],
+  "base+realign-base+upb|lang tr (expl.)|per": [
+   -0.01,
+   -0.0358,
+   0.0175,
+   12
+  ],
+  "base+realign-base+upb|lang tr (expl.)|first_err": [
+   0.0,
+   -0.25,
+   0.25,
+   12
+  ],
+  "base+realign-base+upb|lang tr (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang tr (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang tr (expl.)|voice_cos": [
+   0.0067,
+   0.002,
+   0.0119,
+   12
+  ],
+  "base+realign-base+upb|lang xh (expl.)|per": [
+   0.0542,
+   0.0042,
+   0.1067,
+   12
+  ],
+  "base+realign-base+upb|lang xh (expl.)|first_err": [
+   -0.0833,
+   -0.3333,
+   0.1667,
+   12
+  ],
+  "base+realign-base+upb|lang xh (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang xh (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang xh (expl.)|voice_cos": [
+   0.0044,
+   -0.0016,
+   0.0121,
+   12
+  ],
+  "base+realign-base+upb|lang yo (expl.)|per": [
+   0.0008,
+   -0.0192,
+   0.0225,
+   12
+  ],
+  "base+realign-base+upb|lang yo (expl.)|first_err": [
+   -0.0833,
+   -0.25,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang yo (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang yo (expl.)|cap": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+realign-base+upb|lang yo (expl.)|voice_cos": [
+   0.0006,
+   -0.0048,
+   0.0051,
+   12
+  ],
+  "base+realign-base+upb|lang zu (expl.)|per": [
+   -0.0308,
+   -0.08,
+   0.0142,
+   12
+  ],
+  "base+realign-base+upb|lang zu (expl.)|first_err": [
+   0.1667,
+   0.0,
+   0.4167,
+   12
+  ],
+  "base+realign-base+upb|lang zu (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+realign-base+upb|lang zu (expl.)|cap": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+realign-base+upb|lang zu (expl.)|voice_cos": [
+   -0.0005,
+   -0.0178,
+   0.0152,
+   12
+  ],
+  "base+table-base+upb|calibrated|per": [
+   -0.0127,
+   -0.0287,
+   0.0001,
+   164
+  ],
+  "base+table-base+upb|calibrated|first_err": [
+   0.0671,
+   -0.0061,
+   0.1402,
+   164
+  ],
+  "base+table-base+upb|calibrated|empty": [
+   -0.0061,
+   -0.0183,
+   0.0,
+   164
+  ],
+  "base+table-base+upb|calibrated|cap": [
+   0.0061,
+   0.0,
+   0.0183,
+   164
+  ],
+  "base+table-base+upb|calibrated|voice_cos": [
+   0.002,
+   0.0003,
+   0.0041,
+   163
+  ],
+  "base+table-base+upb|other (EXPLORATORY)|per": [
+   0.0111,
+   0.0006,
+   0.0221,
+   202
+  ],
+  "base+table-base+upb|other (EXPLORATORY)|first_err": [
+   -0.0198,
+   -0.0941,
+   0.0495,
+   202
+  ],
+  "base+table-base+upb|other (EXPLORATORY)|empty": [
+   0.005,
+   0.0,
+   0.0149,
+   202
+  ],
+  "base+table-base+upb|other (EXPLORATORY)|cap": [
+   0.0297,
+   0.0099,
+   0.0545,
+   202
+  ],
+  "base+table-base+upb|other (EXPLORATORY)|voice_cos": [
+   0.0023,
+   -0.0002,
+   0.0047,
+   202
+  ],
+  "base+table-base+upb|all (pooled)|per": [
+   0.0004,
+   -0.0093,
+   0.009,
+   366
+  ],
+  "base+table-base+upb|all (pooled)|first_err": [
+   0.0191,
+   -0.0328,
+   0.0683,
+   366
+  ],
+  "base+table-base+upb|all (pooled)|empty": [
+   0.0,
+   -0.0082,
+   0.0082,
+   366
+  ],
+  "base+table-base+upb|all (pooled)|cap": [
+   0.0191,
+   0.0055,
+   0.0355,
+   366
+  ],
+  "base+table-base+upb|all (pooled)|voice_cos": [
+   0.0022,
+   0.0005,
+   0.0037,
+   365
+  ],
+  "base+table-base+upb|lang am (expl.)|per": [
+   0.0375,
+   -0.0117,
+   0.0792,
+   12
+  ],
+  "base+table-base+upb|lang am (expl.)|first_err": [
+   -0.0833,
+   -0.25,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang am (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang am (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang am (expl.)|voice_cos": [
+   -0.0005,
+   -0.0088,
+   0.0074,
+   12
+  ],
+  "base+table-base+upb|lang cs|per": [
+   0.0174,
+   -0.0135,
+   0.0461,
+   23
+  ],
+  "base+table-base+upb|lang cs|first_err": [
+   0.2174,
+   0.0,
+   0.4348,
+   23
+  ],
+  "base+table-base+upb|lang cs|empty": [
+   0.0,
+   0.0,
+   0.0,
+   23
+  ],
+  "base+table-base+upb|lang cs|cap": [
+   0.0435,
+   0.0,
+   0.1304,
+   23
+  ],
+  "base+table-base+upb|lang cs|voice_cos": [
+   0.0113,
+   0.0011,
+   0.0239,
+   23
+  ],
+  "base+table-base+upb|lang de|per": [
+   -0.0129,
+   -0.0339,
+   0.0025,
+   28
+  ],
+  "base+table-base+upb|lang de|first_err": [
+   0.0714,
+   -0.0714,
+   0.2143,
+   28
+  ],
+  "base+table-base+upb|lang de|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "base+table-base+upb|lang de|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "base+table-base+upb|lang de|voice_cos": [
+   0.0001,
+   -0.0008,
+   0.001,
+   28
+  ],
+  "base+table-base+upb|lang en|per": [
+   -0.009,
+   -0.031,
+   0.0103,
+   30
+  ],
+  "base+table-base+upb|lang en|first_err": [
+   -0.1,
+   -0.2667,
+   0.0667,
+   30
+  ],
+  "base+table-base+upb|lang en|empty": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "base+table-base+upb|lang en|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "base+table-base+upb|lang en|voice_cos": [
+   0.0002,
+   -0.0025,
+   0.0033,
+   30
+  ],
+  "base+table-base+upb|lang es|per": [
+   -0.032,
+   -0.0903,
+   0.005,
+   30
+  ],
+  "base+table-base+upb|lang es|first_err": [
+   0.0333,
+   -0.1333,
+   0.2,
+   30
+  ],
+  "base+table-base+upb|lang es|empty": [
+   -0.0333,
+   -0.1,
+   0.0,
+   30
+  ],
+  "base+table-base+upb|lang es|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "base+table-base+upb|lang es|voice_cos": [
+   0.0002,
+   -0.0021,
+   0.0023,
+   29
+  ],
+  "base+table-base+upb|lang et (expl.)|per": [
+   0.0275,
+   -0.0117,
+   0.065,
+   12
+  ],
+  "base+table-base+upb|lang et (expl.)|first_err": [
+   0.0833,
+   -0.1667,
+   0.4167,
+   12
+  ],
+  "base+table-base+upb|lang et (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang et (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang et (expl.)|voice_cos": [
+   0.009,
+   -0.0011,
+   0.0207,
+   12
+  ],
+  "base+table-base+upb|lang fr|per": [
+   -0.0304,
+   -0.0852,
+   0.0056,
+   25
+  ],
+  "base+table-base+upb|lang fr|first_err": [
+   0.16,
+   0.04,
+   0.32,
+   25
+  ],
+  "base+table-base+upb|lang fr|empty": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "base+table-base+upb|lang fr|cap": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "base+table-base+upb|lang fr|voice_cos": [
+   0.0012,
+   -0.0004,
+   0.003,
+   25
+  ],
+  "base+table-base+upb|lang ha (expl.)|per": [
+   0.03,
+   -0.02,
+   0.07,
+   12
+  ],
+  "base+table-base+upb|lang ha (expl.)|first_err": [
+   0.25,
+   -0.0833,
+   0.5833,
+   12
+  ],
+  "base+table-base+upb|lang ha (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang ha (expl.)|cap": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+table-base+upb|lang ha (expl.)|voice_cos": [
+   -0.0013,
+   -0.009,
+   0.006,
+   12
+  ],
+  "base+table-base+upb|lang hi (expl.)|per": [
+   0.0058,
+   -0.05,
+   0.0517,
+   12
+  ],
+  "base+table-base+upb|lang hi (expl.)|first_err": [
+   0.1667,
+   -0.1667,
+   0.5,
+   12
+  ],
+  "base+table-base+upb|lang hi (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang hi (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang hi (expl.)|voice_cos": [
+   0.0023,
+   -0.0012,
+   0.0072,
+   12
+  ],
+  "base+table-base+upb|lang it|per": [
+   -0.005,
+   -0.0246,
+   0.02,
+   28
+  ],
+  "base+table-base+upb|lang it|first_err": [
+   0.0714,
+   -0.1429,
+   0.25,
+   28
+  ],
+  "base+table-base+upb|lang it|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "base+table-base+upb|lang it|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "base+table-base+upb|lang it|voice_cos": [
+   0.0008,
+   -0.0004,
+   0.0022,
+   28
+  ],
+  "base+table-base+upb|lang ko (expl.)|per": [
+   0.0225,
+   -0.0075,
+   0.0508,
+   12
+  ],
+  "base+table-base+upb|lang ko (expl.)|first_err": [
+   -0.0833,
+   -0.3333,
+   0.1667,
+   12
+  ],
+  "base+table-base+upb|lang ko (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang ko (expl.)|cap": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+table-base+upb|lang ko (expl.)|voice_cos": [
+   0.0132,
+   0.0063,
+   0.0212,
+   12
+  ],
+  "base+table-base+upb|lang lg (expl.)|per": [
+   0.025,
+   -0.0308,
+   0.0875,
+   12
+  ],
+  "base+table-base+upb|lang lg (expl.)|first_err": [
+   -0.1667,
+   -0.5,
+   0.1667,
+   12
+  ],
+  "base+table-base+upb|lang lg (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang lg (expl.)|cap": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+table-base+upb|lang lg (expl.)|voice_cos": [
+   -0.0215,
+   -0.0421,
+   -0.0026,
+   12
+  ],
+  "base+table-base+upb|lang nl (expl.)|per": [
+   0.0025,
+   -0.0175,
+   0.0225,
+   12
+  ],
+  "base+table-base+upb|lang nl (expl.)|first_err": [
+   -0.4167,
+   -0.75,
+   -0.1667,
+   12
+  ],
+  "base+table-base+upb|lang nl (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang nl (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang nl (expl.)|voice_cos": [
+   -0.0044,
+   -0.0106,
+   0.0003,
+   12
+  ],
+  "base+table-base+upb|lang pl (expl.)|per": [
+   -0.0008,
+   -0.0317,
+   0.0342,
+   12
+  ],
+  "base+table-base+upb|lang pl (expl.)|first_err": [
+   0.0833,
+   -0.25,
+   0.4167,
+   12
+  ],
+  "base+table-base+upb|lang pl (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang pl (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang pl (expl.)|voice_cos": [
+   -0.0002,
+   -0.0037,
+   0.0023,
+   12
+  ],
+  "base+table-base+upb|lang pt (expl.)|per": [
+   -0.0292,
+   -0.055,
+   -0.0017,
+   12
+  ],
+  "base+table-base+upb|lang pt (expl.)|first_err": [
+   0.0,
+   -0.25,
+   0.25,
+   12
+  ],
+  "base+table-base+upb|lang pt (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang pt (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang pt (expl.)|voice_cos": [
+   0.0003,
+   -0.0028,
+   0.0026,
+   12
+  ],
+  "base+table-base+upb|lang ru (expl.)|per": [
+   -0.0133,
+   -0.0467,
+   0.0183,
+   12
+  ],
+  "base+table-base+upb|lang ru (expl.)|first_err": [
+   0.0833,
+   -0.25,
+   0.4167,
+   12
+  ],
+  "base+table-base+upb|lang ru (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang ru (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang ru (expl.)|voice_cos": [
+   0.0059,
+   -0.0015,
+   0.0134,
+   12
+  ],
+  "base+table-base+upb|lang rw (expl.)|per": [
+   0.001,
+   -0.083,
+   0.077,
+   10
+  ],
+  "base+table-base+upb|lang rw (expl.)|first_err": [
+   -0.1,
+   -0.3,
+   0.0,
+   10
+  ],
+  "base+table-base+upb|lang rw (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   10
+  ],
+  "base+table-base+upb|lang rw (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   10
+  ],
+  "base+table-base+upb|lang rw (expl.)|voice_cos": [
+   0.0059,
+   -0.0029,
+   0.0165,
+   10
+  ],
+  "base+table-base+upb|lang sn (expl.)|per": [
+   0.0108,
+   -0.0208,
+   0.04,
+   12
+  ],
+  "base+table-base+upb|lang sn (expl.)|first_err": [
+   0.0,
+   -0.25,
+   0.25,
+   12
+  ],
+  "base+table-base+upb|lang sn (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang sn (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang sn (expl.)|voice_cos": [
+   0.0134,
+   0.0042,
+   0.0249,
+   12
+  ],
+  "base+table-base+upb|lang sw (expl.)|per": [
+   -0.025,
+   -0.0667,
+   0.0192,
+   12
+  ],
+  "base+table-base+upb|lang sw (expl.)|first_err": [
+   -0.0833,
+   -0.3333,
+   0.1667,
+   12
+  ],
+  "base+table-base+upb|lang sw (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang sw (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang sw (expl.)|voice_cos": [
+   -0.0007,
+   -0.0033,
+   0.0023,
+   12
+  ],
+  "base+table-base+upb|lang tr (expl.)|per": [
+   0.0208,
+   -0.0092,
+   0.0483,
+   12
+  ],
+  "base+table-base+upb|lang tr (expl.)|first_err": [
+   0.0833,
+   -0.1667,
+   0.3333,
+   12
+  ],
+  "base+table-base+upb|lang tr (expl.)|empty": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+table-base+upb|lang tr (expl.)|cap": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+table-base+upb|lang tr (expl.)|voice_cos": [
+   0.0105,
+   0.0046,
+   0.0169,
+   12
+  ],
+  "base+table-base+upb|lang xh (expl.)|per": [
+   0.0708,
+   0.0067,
+   0.135,
+   12
+  ],
+  "base+table-base+upb|lang xh (expl.)|first_err": [
+   -0.0833,
+   -0.4167,
+   0.1667,
+   12
+  ],
+  "base+table-base+upb|lang xh (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang xh (expl.)|cap": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+table-base+upb|lang xh (expl.)|voice_cos": [
+   0.0031,
+   -0.0033,
+   0.0112,
+   12
+  ],
+  "base+table-base+upb|lang yo (expl.)|per": [
+   0.0275,
+   0.0042,
+   0.0492,
+   12
+  ],
+  "base+table-base+upb|lang yo (expl.)|first_err": [
+   -0.1667,
+   -0.4167,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang yo (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang yo (expl.)|cap": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "base+table-base+upb|lang yo (expl.)|voice_cos": [
+   0.0029,
+   -0.003,
+   0.0079,
+   12
+  ],
+  "base+table-base+upb|lang zu (expl.)|per": [
+   -0.0258,
+   -0.0592,
+   0.0075,
+   12
+  ],
+  "base+table-base+upb|lang zu (expl.)|first_err": [
+   0.0833,
+   -0.1667,
+   0.3333,
+   12
+  ],
+  "base+table-base+upb|lang zu (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang zu (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "base+table-base+upb|lang zu (expl.)|voice_cos": [
+   0.002,
+   -0.0114,
+   0.0159,
+   12
+  ],
+  "kab+realign-base+upb|calibrated|per": [
+   -0.0071,
+   -0.0251,
+   0.0113,
+   164
+  ],
+  "kab+realign-base+upb|calibrated|first_err": [
+   -0.0244,
+   -0.0915,
+   0.0366,
+   164
+  ],
+  "kab+realign-base+upb|calibrated|empty": [
+   -0.0061,
+   -0.0183,
+   0.0,
+   164
+  ],
+  "kab+realign-base+upb|calibrated|cap": [
+   0.0,
+   0.0,
+   0.0,
+   164
+  ],
+  "kab+realign-base+upb|calibrated|voice_cos": [
+   0.0007,
+   -0.0006,
+   0.0021,
+   163
+  ],
+  "kab+realign-base+upb|other (EXPLORATORY)|per": [
+   0.0058,
+   -0.0044,
+   0.0151,
+   202
+  ],
+  "kab+realign-base+upb|other (EXPLORATORY)|first_err": [
+   -0.0693,
+   -0.1386,
+   0.0,
+   202
+  ],
+  "kab+realign-base+upb|other (EXPLORATORY)|empty": [
+   0.005,
+   0.0,
+   0.0149,
+   202
+  ],
+  "kab+realign-base+upb|other (EXPLORATORY)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   202
+  ],
+  "kab+realign-base+upb|other (EXPLORATORY)|voice_cos": [
+   0.0004,
+   -0.0019,
+   0.0027,
+   202
+  ],
+  "kab+realign-base+upb|all (pooled)|per": [
+   0.0001,
+   -0.0099,
+   0.0099,
+   366
+  ],
+  "kab+realign-base+upb|all (pooled)|first_err": [
+   -0.0492,
+   -0.0984,
+   0.0,
+   366
+  ],
+  "kab+realign-base+upb|all (pooled)|empty": [
+   0.0,
+   -0.0082,
+   0.0082,
+   366
+  ],
+  "kab+realign-base+upb|all (pooled)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   366
+  ],
+  "kab+realign-base+upb|all (pooled)|voice_cos": [
+   0.0005,
+   -0.0009,
+   0.002,
+   365
+  ],
+  "kab+realign-base+upb|lang am (expl.)|per": [
+   0.01,
+   -0.0208,
+   0.04,
+   12
+  ],
+  "kab+realign-base+upb|lang am (expl.)|first_err": [
+   -0.1667,
+   -0.4167,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang am (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang am (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang am (expl.)|voice_cos": [
+   0.0037,
+   -0.0133,
+   0.0151,
+   12
+  ],
+  "kab+realign-base+upb|lang cs|per": [
+   -0.0026,
+   -0.0413,
+   0.0313,
+   23
+  ],
+  "kab+realign-base+upb|lang cs|first_err": [
+   0.0435,
+   -0.087,
+   0.1739,
+   23
+  ],
+  "kab+realign-base+upb|lang cs|empty": [
+   0.0,
+   0.0,
+   0.0,
+   23
+  ],
+  "kab+realign-base+upb|lang cs|cap": [
+   0.0,
+   0.0,
+   0.0,
+   23
+  ],
+  "kab+realign-base+upb|lang cs|voice_cos": [
+   0.005,
+   0.0002,
+   0.011,
+   23
+  ],
+  "kab+realign-base+upb|lang de|per": [
+   -0.0021,
+   -0.0207,
+   0.0193,
+   28
+  ],
+  "kab+realign-base+upb|lang de|first_err": [
+   -0.0714,
+   -0.2143,
+   0.0714,
+   28
+  ],
+  "kab+realign-base+upb|lang de|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+realign-base+upb|lang de|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+realign-base+upb|lang de|voice_cos": [
+   -0.0019,
+   -0.003,
+   -0.0008,
+   28
+  ],
+  "kab+realign-base+upb|lang en|per": [
+   -0.0213,
+   -0.0427,
+   -0.001,
+   30
+  ],
+  "kab+realign-base+upb|lang en|first_err": [
+   -0.0667,
+   -0.2333,
+   0.1,
+   30
+  ],
+  "kab+realign-base+upb|lang en|empty": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+realign-base+upb|lang en|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+realign-base+upb|lang en|voice_cos": [
+   0.0013,
+   -0.0024,
+   0.0057,
+   30
+  ],
+  "kab+realign-base+upb|lang es|per": [
+   -0.0333,
+   -0.091,
+   0.002,
+   30
+  ],
+  "kab+realign-base+upb|lang es|first_err": [
+   -0.0667,
+   -0.2333,
+   0.1,
+   30
+  ],
+  "kab+realign-base+upb|lang es|empty": [
+   -0.0333,
+   -0.1,
+   0.0,
+   30
+  ],
+  "kab+realign-base+upb|lang es|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+realign-base+upb|lang es|voice_cos": [
+   0.0008,
+   -0.0016,
+   0.0031,
+   29
+  ],
+  "kab+realign-base+upb|lang et (expl.)|per": [
+   0.0208,
+   -0.0167,
+   0.0583,
+   12
+  ],
+  "kab+realign-base+upb|lang et (expl.)|first_err": [
+   -0.3333,
+   -0.5833,
+   -0.0833,
+   12
+  ],
+  "kab+realign-base+upb|lang et (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang et (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang et (expl.)|voice_cos": [
+   0.0151,
+   0.0013,
+   0.0337,
+   12
+  ],
+  "kab+realign-base+upb|lang fr|per": [
+   -0.032,
+   -0.09,
+   0.006,
+   25
+  ],
+  "kab+realign-base+upb|lang fr|first_err": [
+   0.08,
+   0.0,
+   0.2,
+   25
+  ],
+  "kab+realign-base+upb|lang fr|empty": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "kab+realign-base+upb|lang fr|cap": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "kab+realign-base+upb|lang fr|voice_cos": [
+   -0.0007,
+   -0.0027,
+   0.0011,
+   25
+  ],
+  "kab+realign-base+upb|lang ha (expl.)|per": [
+   0.0008,
+   -0.035,
+   0.0383,
+   12
+  ],
+  "kab+realign-base+upb|lang ha (expl.)|first_err": [
+   0.1667,
+   -0.1667,
+   0.5,
+   12
+  ],
+  "kab+realign-base+upb|lang ha (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang ha (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang ha (expl.)|voice_cos": [
+   0.0001,
+   -0.0048,
+   0.0057,
+   12
+  ],
+  "kab+realign-base+upb|lang hi (expl.)|per": [
+   0.0008,
+   -0.0242,
+   0.025,
+   12
+  ],
+  "kab+realign-base+upb|lang hi (expl.)|first_err": [
+   0.1667,
+   -0.1667,
+   0.5,
+   12
+  ],
+  "kab+realign-base+upb|lang hi (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang hi (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang hi (expl.)|voice_cos": [
+   0.005,
+   0.0003,
+   0.0104,
+   12
+  ],
+  "kab+realign-base+upb|lang it|per": [
+   0.05,
+   0.0043,
+   0.1171,
+   28
+  ],
+  "kab+realign-base+upb|lang it|first_err": [
+   -0.0357,
+   -0.2143,
+   0.1429,
+   28
+  ],
+  "kab+realign-base+upb|lang it|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+realign-base+upb|lang it|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+realign-base+upb|lang it|voice_cos": [
+   0.0002,
+   -0.0019,
+   0.0032,
+   28
+  ],
+  "kab+realign-base+upb|lang ko (expl.)|per": [
+   0.0183,
+   -0.0158,
+   0.0517,
+   12
+  ],
+  "kab+realign-base+upb|lang ko (expl.)|first_err": [
+   -0.0833,
+   -0.3333,
+   0.1667,
+   12
+  ],
+  "kab+realign-base+upb|lang ko (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang ko (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang ko (expl.)|voice_cos": [
+   0.0055,
+   -0.0003,
+   0.0133,
+   12
+  ],
+  "kab+realign-base+upb|lang lg (expl.)|per": [
+   0.05,
+   -0.005,
+   0.1125,
+   12
+  ],
+  "kab+realign-base+upb|lang lg (expl.)|first_err": [
+   -0.25,
+   -0.5,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang lg (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang lg (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang lg (expl.)|voice_cos": [
+   -0.0113,
+   -0.029,
+   -0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang nl (expl.)|per": [
+   -0.0067,
+   -0.0375,
+   0.0208,
+   12
+  ],
+  "kab+realign-base+upb|lang nl (expl.)|first_err": [
+   -0.1667,
+   -0.4167,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang nl (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang nl (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang nl (expl.)|voice_cos": [
+   -0.007,
+   -0.013,
+   -0.0023,
+   12
+  ],
+  "kab+realign-base+upb|lang pl (expl.)|per": [
+   -0.0042,
+   -0.02,
+   0.0117,
+   12
+  ],
+  "kab+realign-base+upb|lang pl (expl.)|first_err": [
+   0.0833,
+   -0.25,
+   0.4167,
+   12
+  ],
+  "kab+realign-base+upb|lang pl (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang pl (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang pl (expl.)|voice_cos": [
+   0.0,
+   -0.0032,
+   0.0024,
+   12
+  ],
+  "kab+realign-base+upb|lang pt (expl.)|per": [
+   0.0,
+   -0.045,
+   0.0375,
+   12
+  ],
+  "kab+realign-base+upb|lang pt (expl.)|first_err": [
+   -0.0833,
+   -0.25,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang pt (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang pt (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang pt (expl.)|voice_cos": [
+   -0.0054,
+   -0.0114,
+   -0.0012,
+   12
+  ],
+  "kab+realign-base+upb|lang ru (expl.)|per": [
+   -0.02,
+   -0.0558,
+   0.015,
+   12
+  ],
+  "kab+realign-base+upb|lang ru (expl.)|first_err": [
+   -0.25,
+   -0.5,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang ru (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang ru (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang ru (expl.)|voice_cos": [
+   0.0037,
+   -0.0026,
+   0.0113,
+   12
+  ],
+  "kab+realign-base+upb|lang rw (expl.)|per": [
+   -0.017,
+   -0.066,
+   0.027,
+   10
+  ],
+  "kab+realign-base+upb|lang rw (expl.)|first_err": [
+   0.1,
+   -0.2,
+   0.4,
+   10
+  ],
+  "kab+realign-base+upb|lang rw (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   10
+  ],
+  "kab+realign-base+upb|lang rw (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   10
+  ],
+  "kab+realign-base+upb|lang rw (expl.)|voice_cos": [
+   -0.0054,
+   -0.0209,
+   0.0053,
+   10
+  ],
+  "kab+realign-base+upb|lang sn (expl.)|per": [
+   0.0433,
+   0.0183,
+   0.0733,
+   12
+  ],
+  "kab+realign-base+upb|lang sn (expl.)|first_err": [
+   0.0,
+   -0.25,
+   0.25,
+   12
+  ],
+  "kab+realign-base+upb|lang sn (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang sn (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang sn (expl.)|voice_cos": [
+   -0.0003,
+   -0.0052,
+   0.0039,
+   12
+  ],
+  "kab+realign-base+upb|lang sw (expl.)|per": [
+   -0.03,
+   -0.0942,
+   0.0325,
+   12
+  ],
+  "kab+realign-base+upb|lang sw (expl.)|first_err": [
+   -0.3333,
+   -0.5833,
+   -0.0833,
+   12
+  ],
+  "kab+realign-base+upb|lang sw (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang sw (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang sw (expl.)|voice_cos": [
+   0.0009,
+   -0.0007,
+   0.0025,
+   12
+  ],
+  "kab+realign-base+upb|lang tr (expl.)|per": [
+   0.0242,
+   -0.0092,
+   0.0525,
+   12
+  ],
+  "kab+realign-base+upb|lang tr (expl.)|first_err": [
+   0.1667,
+   0.0,
+   0.4167,
+   12
+  ],
+  "kab+realign-base+upb|lang tr (expl.)|empty": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "kab+realign-base+upb|lang tr (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang tr (expl.)|voice_cos": [
+   0.0062,
+   -0.0021,
+   0.0129,
+   12
+  ],
+  "kab+realign-base+upb|lang xh (expl.)|per": [
+   0.0233,
+   -0.0342,
+   0.0783,
+   12
+  ],
+  "kab+realign-base+upb|lang xh (expl.)|first_err": [
+   0.0,
+   -0.3333,
+   0.3333,
+   12
+  ],
+  "kab+realign-base+upb|lang xh (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang xh (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang xh (expl.)|voice_cos": [
+   0.0003,
+   -0.0021,
+   0.0031,
+   12
+  ],
+  "kab+realign-base+upb|lang yo (expl.)|per": [
+   0.0158,
+   -0.0092,
+   0.0375,
+   12
+  ],
+  "kab+realign-base+upb|lang yo (expl.)|first_err": [
+   -0.3333,
+   -0.5833,
+   -0.0833,
+   12
+  ],
+  "kab+realign-base+upb|lang yo (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang yo (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang yo (expl.)|voice_cos": [
+   -0.0062,
+   -0.014,
+   0.0005,
+   12
+  ],
+  "kab+realign-base+upb|lang zu (expl.)|per": [
+   -0.0342,
+   -0.0617,
+   -0.005,
+   12
+  ],
+  "kab+realign-base+upb|lang zu (expl.)|first_err": [
+   0.1667,
+   -0.0833,
+   0.5,
+   12
+  ],
+  "kab+realign-base+upb|lang zu (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang zu (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+realign-base+upb|lang zu (expl.)|voice_cos": [
+   0.0001,
+   -0.0068,
+   0.0081,
+   12
+  ],
+  "kab+table-base+upb|calibrated|per": [
+   -0.0059,
+   -0.0223,
+   0.0081,
+   164
+  ],
+  "kab+table-base+upb|calibrated|first_err": [
+   -0.0671,
+   -0.128,
+   -0.0061,
+   164
+  ],
+  "kab+table-base+upb|calibrated|empty": [
+   -0.0061,
+   -0.0183,
+   0.0,
+   164
+  ],
+  "kab+table-base+upb|calibrated|cap": [
+   0.0,
+   0.0,
+   0.0,
+   164
+  ],
+  "kab+table-base+upb|calibrated|voice_cos": [
+   0.0001,
+   -0.0012,
+   0.0013,
+   163
+  ],
+  "kab+table-base+upb|other (EXPLORATORY)|per": [
+   0.0075,
+   -0.0039,
+   0.0187,
+   202
+  ],
+  "kab+table-base+upb|other (EXPLORATORY)|first_err": [
+   -0.0743,
+   -0.1535,
+   0.005,
+   202
+  ],
+  "kab+table-base+upb|other (EXPLORATORY)|empty": [
+   0.005,
+   0.0,
+   0.0149,
+   202
+  ],
+  "kab+table-base+upb|other (EXPLORATORY)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   202
+  ],
+  "kab+table-base+upb|other (EXPLORATORY)|voice_cos": [
+   0.0015,
+   -0.0007,
+   0.0037,
+   202
+  ],
+  "kab+table-base+upb|all (pooled)|per": [
+   0.0015,
+   -0.0081,
+   0.0104,
+   366
+  ],
+  "kab+table-base+upb|all (pooled)|first_err": [
+   -0.071,
+   -0.1202,
+   -0.0219,
+   366
+  ],
+  "kab+table-base+upb|all (pooled)|empty": [
+   0.0,
+   -0.0082,
+   0.0082,
+   366
+  ],
+  "kab+table-base+upb|all (pooled)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   366
+  ],
+  "kab+table-base+upb|all (pooled)|voice_cos": [
+   0.0009,
+   -0.0005,
+   0.0023,
+   365
+  ],
+  "kab+table-base+upb|lang am (expl.)|per": [
+   0.0208,
+   -0.02,
+   0.0658,
+   12
+  ],
+  "kab+table-base+upb|lang am (expl.)|first_err": [
+   -0.25,
+   -0.5,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang am (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang am (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang am (expl.)|voice_cos": [
+   0.0156,
+   0.0056,
+   0.0264,
+   12
+  ],
+  "kab+table-base+upb|lang cs|per": [
+   0.0157,
+   -0.0104,
+   0.0387,
+   23
+  ],
+  "kab+table-base+upb|lang cs|first_err": [
+   0.087,
+   0.0,
+   0.2174,
+   23
+  ],
+  "kab+table-base+upb|lang cs|empty": [
+   0.0,
+   0.0,
+   0.0,
+   23
+  ],
+  "kab+table-base+upb|lang cs|cap": [
+   0.0,
+   0.0,
+   0.0,
+   23
+  ],
+  "kab+table-base+upb|lang cs|voice_cos": [
+   0.0023,
+   -0.0039,
+   0.0083,
+   23
+  ],
+  "kab+table-base+upb|lang de|per": [
+   -0.0004,
+   -0.0211,
+   0.0171,
+   28
+  ],
+  "kab+table-base+upb|lang de|first_err": [
+   0.0,
+   -0.1071,
+   0.0714,
+   28
+  ],
+  "kab+table-base+upb|lang de|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+upb|lang de|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+upb|lang de|voice_cos": [
+   -0.0017,
+   -0.0029,
+   -0.0006,
+   28
+  ],
+  "kab+table-base+upb|lang en|per": [
+   -0.007,
+   -0.0283,
+   0.0133,
+   30
+  ],
+  "kab+table-base+upb|lang en|first_err": [
+   -0.2667,
+   -0.4333,
+   -0.1,
+   30
+  ],
+  "kab+table-base+upb|lang en|empty": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+table-base+upb|lang en|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+table-base+upb|lang en|voice_cos": [
+   0.0015,
+   -0.0016,
+   0.0052,
+   30
+  ],
+  "kab+table-base+upb|lang es|per": [
+   -0.0267,
+   -0.089,
+   0.012,
+   30
+  ],
+  "kab+table-base+upb|lang es|first_err": [
+   -0.0667,
+   -0.2,
+   0.0667,
+   30
+  ],
+  "kab+table-base+upb|lang es|empty": [
+   -0.0333,
+   -0.1,
+   0.0,
+   30
+  ],
+  "kab+table-base+upb|lang es|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+table-base+upb|lang es|voice_cos": [
+   -0.0006,
+   -0.0034,
+   0.0015,
+   29
+  ],
+  "kab+table-base+upb|lang et (expl.)|per": [
+   0.01,
+   -0.0158,
+   0.04,
+   12
+  ],
+  "kab+table-base+upb|lang et (expl.)|first_err": [
+   -0.25,
+   -0.5,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang et (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang et (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang et (expl.)|voice_cos": [
+   0.0164,
+   0.003,
+   0.032,
+   12
+  ],
+  "kab+table-base+upb|lang fr|per": [
+   -0.034,
+   -0.0916,
+   0.0036,
+   25
+  ],
+  "kab+table-base+upb|lang fr|first_err": [
+   0.0,
+   -0.12,
+   0.12,
+   25
+  ],
+  "kab+table-base+upb|lang fr|empty": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "kab+table-base+upb|lang fr|cap": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "kab+table-base+upb|lang fr|voice_cos": [
+   -0.0008,
+   -0.003,
+   0.0011,
+   25
+  ],
+  "kab+table-base+upb|lang ha (expl.)|per": [
+   0.0108,
+   -0.0508,
+   0.07,
+   12
+  ],
+  "kab+table-base+upb|lang ha (expl.)|first_err": [
+   0.0833,
+   -0.1667,
+   0.3333,
+   12
+  ],
+  "kab+table-base+upb|lang ha (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang ha (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang ha (expl.)|voice_cos": [
+   -0.0046,
+   -0.0149,
+   0.0046,
+   12
+  ],
+  "kab+table-base+upb|lang hi (expl.)|per": [
+   -0.0008,
+   -0.0542,
+   0.0442,
+   12
+  ],
+  "kab+table-base+upb|lang hi (expl.)|first_err": [
+   -0.0833,
+   -0.3333,
+   0.1667,
+   12
+  ],
+  "kab+table-base+upb|lang hi (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang hi (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang hi (expl.)|voice_cos": [
+   0.0023,
+   -0.0015,
+   0.0068,
+   12
+  ],
+  "kab+table-base+upb|lang it|per": [
+   0.0196,
+   -0.0132,
+   0.06,
+   28
+  ],
+  "kab+table-base+upb|lang it|first_err": [
+   -0.1071,
+   -0.3214,
+   0.1071,
+   28
+  ],
+  "kab+table-base+upb|lang it|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+upb|lang it|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+upb|lang it|voice_cos": [
+   0.0,
+   -0.0017,
+   0.0023,
+   28
+  ],
+  "kab+table-base+upb|lang ko (expl.)|per": [
+   0.0042,
+   -0.0275,
+   0.0375,
+   12
+  ],
+  "kab+table-base+upb|lang ko (expl.)|first_err": [
+   -0.0833,
+   -0.4167,
+   0.25,
+   12
+  ],
+  "kab+table-base+upb|lang ko (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang ko (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang ko (expl.)|voice_cos": [
+   0.0043,
+   -0.0012,
+   0.0116,
+   12
+  ],
+  "kab+table-base+upb|lang lg (expl.)|per": [
+   0.0467,
+   -0.0267,
+   0.11,
+   12
+  ],
+  "kab+table-base+upb|lang lg (expl.)|first_err": [
+   -0.0833,
+   -0.4167,
+   0.25,
+   12
+  ],
+  "kab+table-base+upb|lang lg (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang lg (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang lg (expl.)|voice_cos": [
+   -0.0066,
+   -0.0126,
+   -0.0019,
+   12
+  ],
+  "kab+table-base+upb|lang nl (expl.)|per": [
+   -0.0058,
+   -0.0267,
+   0.0175,
+   12
+  ],
+  "kab+table-base+upb|lang nl (expl.)|first_err": [
+   -0.4167,
+   -0.6667,
+   -0.1667,
+   12
+  ],
+  "kab+table-base+upb|lang nl (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang nl (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang nl (expl.)|voice_cos": [
+   -0.0073,
+   -0.0135,
+   -0.0022,
+   12
+  ],
+  "kab+table-base+upb|lang pl (expl.)|per": [
+   -0.0025,
+   -0.0192,
+   0.0142,
+   12
+  ],
+  "kab+table-base+upb|lang pl (expl.)|first_err": [
+   0.0833,
+   -0.25,
+   0.4167,
+   12
+  ],
+  "kab+table-base+upb|lang pl (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang pl (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang pl (expl.)|voice_cos": [
+   0.0008,
+   -0.0006,
+   0.0023,
+   12
+  ],
+  "kab+table-base+upb|lang pt (expl.)|per": [
+   -0.0325,
+   -0.0633,
+   -0.0042,
+   12
+  ],
+  "kab+table-base+upb|lang pt (expl.)|first_err": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "kab+table-base+upb|lang pt (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang pt (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang pt (expl.)|voice_cos": [
+   -0.0011,
+   -0.0037,
+   0.0014,
+   12
+  ],
+  "kab+table-base+upb|lang ru (expl.)|per": [
+   -0.0133,
+   -0.0417,
+   0.0142,
+   12
+  ],
+  "kab+table-base+upb|lang ru (expl.)|first_err": [
+   -0.1667,
+   -0.5833,
+   0.1667,
+   12
+  ],
+  "kab+table-base+upb|lang ru (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang ru (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang ru (expl.)|voice_cos": [
+   0.0024,
+   -0.0059,
+   0.0105,
+   12
+  ],
+  "kab+table-base+upb|lang rw (expl.)|per": [
+   -0.028,
+   -0.098,
+   0.033,
+   10
+  ],
+  "kab+table-base+upb|lang rw (expl.)|first_err": [
+   0.0,
+   -0.3,
+   0.3,
+   10
+  ],
+  "kab+table-base+upb|lang rw (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   10
+  ],
+  "kab+table-base+upb|lang rw (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   10
+  ],
+  "kab+table-base+upb|lang rw (expl.)|voice_cos": [
+   -0.012,
+   -0.0316,
+   0.0051,
+   10
+  ],
+  "kab+table-base+upb|lang sn (expl.)|per": [
+   0.0167,
+   -0.02,
+   0.0492,
+   12
+  ],
+  "kab+table-base+upb|lang sn (expl.)|first_err": [
+   0.0,
+   -0.3333,
+   0.3333,
+   12
+  ],
+  "kab+table-base+upb|lang sn (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang sn (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang sn (expl.)|voice_cos": [
+   0.0009,
+   -0.0036,
+   0.0053,
+   12
+  ],
+  "kab+table-base+upb|lang sw (expl.)|per": [
+   -0.0125,
+   -0.0892,
+   0.0583,
+   12
+  ],
+  "kab+table-base+upb|lang sw (expl.)|first_err": [
+   -0.25,
+   -0.5833,
+   0.0833,
+   12
+  ],
+  "kab+table-base+upb|lang sw (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang sw (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang sw (expl.)|voice_cos": [
+   -0.0014,
+   -0.0042,
+   0.001,
+   12
+  ],
+  "kab+table-base+upb|lang tr (expl.)|per": [
+   0.0392,
+   0.005,
+   0.0792,
+   12
+  ],
+  "kab+table-base+upb|lang tr (expl.)|first_err": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "kab+table-base+upb|lang tr (expl.)|empty": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "kab+table-base+upb|lang tr (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang tr (expl.)|voice_cos": [
+   0.0079,
+   0.003,
+   0.0131,
+   12
+  ],
+  "kab+table-base+upb|lang xh (expl.)|per": [
+   0.0508,
+   0.0042,
+   0.1008,
+   12
+  ],
+  "kab+table-base+upb|lang xh (expl.)|first_err": [
+   0.1667,
+   -0.0833,
+   0.5,
+   12
+  ],
+  "kab+table-base+upb|lang xh (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang xh (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang xh (expl.)|voice_cos": [
+   0.0038,
+   -0.0002,
+   0.0077,
+   12
+  ],
+  "kab+table-base+upb|lang yo (expl.)|per": [
+   0.0142,
+   -0.0158,
+   0.0433,
+   12
+  ],
+  "kab+table-base+upb|lang yo (expl.)|first_err": [
+   -0.3333,
+   -0.5833,
+   -0.0833,
+   12
+  ],
+  "kab+table-base+upb|lang yo (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang yo (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang yo (expl.)|voice_cos": [
+   -0.0017,
+   -0.0104,
+   0.0058,
+   12
+  ],
+  "kab+table-base+upb|lang zu (expl.)|per": [
+   0.0033,
+   -0.0408,
+   0.0475,
+   12
+  ],
+  "kab+table-base+upb|lang zu (expl.)|first_err": [
+   0.1667,
+   -0.1667,
+   0.5,
+   12
+  ],
+  "kab+table-base+upb|lang zu (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang zu (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+upb|lang zu (expl.)|voice_cos": [
+   0.0037,
+   -0.0072,
+   0.0154,
+   12
+  ],
+  "kab+table-base+table|calibrated|per": [
+   0.0069,
+   -0.0023,
+   0.0163,
+   164
+  ],
+  "kab+table-base+table|calibrated|first_err": [
+   -0.1341,
+   -0.2012,
+   -0.0671,
+   164
+  ],
+  "kab+table-base+table|calibrated|empty": [
+   0.0,
+   0.0,
+   0.0,
+   164
+  ],
+  "kab+table-base+table|calibrated|cap": [
+   -0.0061,
+   -0.0183,
+   0.0,
+   164
+  ],
+  "kab+table-base+table|calibrated|voice_cos": [
+   -0.0019,
+   -0.0035,
+   -0.0004,
+   164
+  ],
+  "kab+table-base+table|other (EXPLORATORY)|per": [
+   -0.0037,
+   -0.0134,
+   0.0067,
+   202
+  ],
+  "kab+table-base+table|other (EXPLORATORY)|first_err": [
+   -0.0545,
+   -0.1287,
+   0.0099,
+   202
+  ],
+  "kab+table-base+table|other (EXPLORATORY)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   202
+  ],
+  "kab+table-base+table|other (EXPLORATORY)|cap": [
+   -0.0297,
+   -0.0545,
+   -0.0099,
+   202
+  ],
+  "kab+table-base+table|other (EXPLORATORY)|voice_cos": [
+   -0.0008,
+   -0.0032,
+   0.0018,
+   202
+  ],
+  "kab+table-base+table|all (pooled)|per": [
+   0.0011,
+   -0.006,
+   0.0074,
+   366
+  ],
+  "kab+table-base+table|all (pooled)|first_err": [
+   -0.0902,
+   -0.1366,
+   -0.041,
+   366
+  ],
+  "kab+table-base+table|all (pooled)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   366
+  ],
+  "kab+table-base+table|all (pooled)|cap": [
+   -0.0191,
+   -0.0355,
+   -0.0055,
+   366
+  ],
+  "kab+table-base+table|all (pooled)|voice_cos": [
+   -0.0013,
+   -0.0029,
+   0.0002,
+   366
+  ],
+  "kab+table-base+table|lang am (expl.)|per": [
+   -0.0167,
+   -0.0567,
+   0.0183,
+   12
+  ],
+  "kab+table-base+table|lang am (expl.)|first_err": [
+   -0.1667,
+   -0.4167,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang am (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang am (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang am (expl.)|voice_cos": [
+   0.0161,
+   0.0094,
+   0.024,
+   12
+  ],
+  "kab+table-base+table|lang cs|per": [
+   -0.0017,
+   -0.0283,
+   0.0248,
+   23
+  ],
+  "kab+table-base+table|lang cs|first_err": [
+   -0.1304,
+   -0.3478,
+   0.087,
+   23
+  ],
+  "kab+table-base+table|lang cs|empty": [
+   0.0,
+   0.0,
+   0.0,
+   23
+  ],
+  "kab+table-base+table|lang cs|cap": [
+   -0.0435,
+   -0.1304,
+   0.0,
+   23
+  ],
+  "kab+table-base+table|lang cs|voice_cos": [
+   -0.009,
+   -0.018,
+   -0.0,
+   23
+  ],
+  "kab+table-base+table|lang de|per": [
+   0.0125,
+   0.0036,
+   0.0218,
+   28
+  ],
+  "kab+table-base+table|lang de|first_err": [
+   -0.0714,
+   -0.2143,
+   0.0714,
+   28
+  ],
+  "kab+table-base+table|lang de|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+table|lang de|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+table|lang de|voice_cos": [
+   -0.0017,
+   -0.003,
+   -0.0006,
+   28
+  ],
+  "kab+table-base+table|lang en|per": [
+   0.002,
+   -0.012,
+   0.016,
+   30
+  ],
+  "kab+table-base+table|lang en|first_err": [
+   -0.1667,
+   -0.3,
+   -0.0333,
+   30
+  ],
+  "kab+table-base+table|lang en|empty": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+table-base+table|lang en|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+table-base+table|lang en|voice_cos": [
+   0.0013,
+   -0.0014,
+   0.0044,
+   30
+  ],
+  "kab+table-base+table|lang es|per": [
+   0.0053,
+   -0.0123,
+   0.0253,
+   30
+  ],
+  "kab+table-base+table|lang es|first_err": [
+   -0.1,
+   -0.2333,
+   0.0333,
+   30
+  ],
+  "kab+table-base+table|lang es|empty": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+table-base+table|lang es|cap": [
+   0.0,
+   0.0,
+   0.0,
+   30
+  ],
+  "kab+table-base+table|lang es|voice_cos": [
+   -0.0008,
+   -0.0026,
+   0.0006,
+   30
+  ],
+  "kab+table-base+table|lang et (expl.)|per": [
+   -0.0175,
+   -0.0558,
+   0.0167,
+   12
+  ],
+  "kab+table-base+table|lang et (expl.)|first_err": [
+   -0.3333,
+   -0.5833,
+   -0.0833,
+   12
+  ],
+  "kab+table-base+table|lang et (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang et (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang et (expl.)|voice_cos": [
+   0.0074,
+   -0.0026,
+   0.0213,
+   12
+  ],
+  "kab+table-base+table|lang fr|per": [
+   -0.0036,
+   -0.0132,
+   0.006,
+   25
+  ],
+  "kab+table-base+table|lang fr|first_err": [
+   -0.16,
+   -0.32,
+   -0.04,
+   25
+  ],
+  "kab+table-base+table|lang fr|empty": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "kab+table-base+table|lang fr|cap": [
+   0.0,
+   0.0,
+   0.0,
+   25
+  ],
+  "kab+table-base+table|lang fr|voice_cos": [
+   -0.002,
+   -0.004,
+   -0.0003,
+   25
+  ],
+  "kab+table-base+table|lang ha (expl.)|per": [
+   -0.0192,
+   -0.0725,
+   0.0375,
+   12
+  ],
+  "kab+table-base+table|lang ha (expl.)|first_err": [
+   -0.1667,
+   -0.4167,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang ha (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang ha (expl.)|cap": [
+   -0.0833,
+   -0.25,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang ha (expl.)|voice_cos": [
+   -0.0033,
+   -0.0103,
+   0.0036,
+   12
+  ],
+  "kab+table-base+table|lang hi (expl.)|per": [
+   -0.0067,
+   -0.0433,
+   0.0267,
+   12
+  ],
+  "kab+table-base+table|lang hi (expl.)|first_err": [
+   -0.25,
+   -0.5833,
+   0.0833,
+   12
+  ],
+  "kab+table-base+table|lang hi (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang hi (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang hi (expl.)|voice_cos": [
+   0.0,
+   -0.0025,
+   0.0032,
+   12
+  ],
+  "kab+table-base+table|lang it|per": [
+   0.0246,
+   -0.0139,
+   0.065,
+   28
+  ],
+  "kab+table-base+table|lang it|first_err": [
+   -0.1786,
+   -0.3571,
+   0.0,
+   28
+  ],
+  "kab+table-base+table|lang it|empty": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+table|lang it|cap": [
+   0.0,
+   0.0,
+   0.0,
+   28
+  ],
+  "kab+table-base+table|lang it|voice_cos": [
+   -0.0008,
+   -0.002,
+   0.0005,
+   28
+  ],
+  "kab+table-base+table|lang ko (expl.)|per": [
+   -0.0183,
+   -0.0442,
+   0.0058,
+   12
+  ],
+  "kab+table-base+table|lang ko (expl.)|first_err": [
+   0.0,
+   -0.3333,
+   0.3333,
+   12
+  ],
+  "kab+table-base+table|lang ko (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang ko (expl.)|cap": [
+   -0.0833,
+   -0.25,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang ko (expl.)|voice_cos": [
+   -0.009,
+   -0.0168,
+   -0.0016,
+   12
+  ],
+  "kab+table-base+table|lang lg (expl.)|per": [
+   0.0217,
+   -0.0225,
+   0.0642,
+   12
+  ],
+  "kab+table-base+table|lang lg (expl.)|first_err": [
+   0.0833,
+   0.0,
+   0.25,
+   12
+  ],
+  "kab+table-base+table|lang lg (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang lg (expl.)|cap": [
+   -0.0833,
+   -0.25,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang lg (expl.)|voice_cos": [
+   0.015,
+   -0.0054,
+   0.0393,
+   12
+  ],
+  "kab+table-base+table|lang nl (expl.)|per": [
+   -0.0083,
+   -0.0342,
+   0.015,
+   12
+  ],
+  "kab+table-base+table|lang nl (expl.)|first_err": [
+   0.0,
+   -0.25,
+   0.25,
+   12
+  ],
+  "kab+table-base+table|lang nl (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang nl (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang nl (expl.)|voice_cos": [
+   -0.0029,
+   -0.0053,
+   -0.0006,
+   12
+  ],
+  "kab+table-base+table|lang pl (expl.)|per": [
+   -0.0017,
+   -0.0325,
+   0.0267,
+   12
+  ],
+  "kab+table-base+table|lang pl (expl.)|first_err": [
+   0.0,
+   -0.3333,
+   0.3333,
+   12
+  ],
+  "kab+table-base+table|lang pl (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang pl (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang pl (expl.)|voice_cos": [
+   0.001,
+   -0.0016,
+   0.0045,
+   12
+  ],
+  "kab+table-base+table|lang pt (expl.)|per": [
+   -0.0033,
+   -0.0275,
+   0.02,
+   12
+  ],
+  "kab+table-base+table|lang pt (expl.)|first_err": [
+   0.0833,
+   -0.1667,
+   0.3333,
+   12
+  ],
+  "kab+table-base+table|lang pt (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang pt (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang pt (expl.)|voice_cos": [
+   -0.0014,
+   -0.0049,
+   0.0024,
+   12
+  ],
+  "kab+table-base+table|lang ru (expl.)|per": [
+   0.0,
+   -0.0383,
+   0.0408,
+   12
+  ],
+  "kab+table-base+table|lang ru (expl.)|first_err": [
+   -0.25,
+   -0.5,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang ru (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang ru (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang ru (expl.)|voice_cos": [
+   -0.0035,
+   -0.01,
+   0.0036,
+   12
+  ],
+  "kab+table-base+table|lang rw (expl.)|per": [
+   -0.029,
+   -0.074,
+   0.016,
+   10
+  ],
+  "kab+table-base+table|lang rw (expl.)|first_err": [
+   0.1,
+   0.0,
+   0.3,
+   10
+  ],
+  "kab+table-base+table|lang rw (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   10
+  ],
+  "kab+table-base+table|lang rw (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   10
+  ],
+  "kab+table-base+table|lang rw (expl.)|voice_cos": [
+   -0.0179,
+   -0.0335,
+   -0.0059,
+   10
+  ],
+  "kab+table-base+table|lang sn (expl.)|per": [
+   0.0058,
+   -0.0175,
+   0.0292,
+   12
+  ],
+  "kab+table-base+table|lang sn (expl.)|first_err": [
+   0.0,
+   -0.3333,
+   0.3333,
+   12
+  ],
+  "kab+table-base+table|lang sn (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang sn (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang sn (expl.)|voice_cos": [
+   -0.0126,
+   -0.028,
+   -0.0018,
+   12
+  ],
+  "kab+table-base+table|lang sw (expl.)|per": [
+   0.0125,
+   -0.0367,
+   0.065,
+   12
+  ],
+  "kab+table-base+table|lang sw (expl.)|first_err": [
+   -0.1667,
+   -0.4167,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang sw (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang sw (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang sw (expl.)|voice_cos": [
+   -0.0008,
+   -0.0044,
+   0.0026,
+   12
+  ],
+  "kab+table-base+table|lang tr (expl.)|per": [
+   0.0183,
+   -0.015,
+   0.0558,
+   12
+  ],
+  "kab+table-base+table|lang tr (expl.)|first_err": [
+   0.0,
+   -0.3333,
+   0.3333,
+   12
+  ],
+  "kab+table-base+table|lang tr (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang tr (expl.)|cap": [
+   -0.0833,
+   -0.25,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang tr (expl.)|voice_cos": [
+   -0.0026,
+   -0.0083,
+   0.002,
+   12
+  ],
+  "kab+table-base+table|lang xh (expl.)|per": [
+   -0.02,
+   -0.0867,
+   0.05,
+   12
+  ],
+  "kab+table-base+table|lang xh (expl.)|first_err": [
+   0.25,
+   0.0,
+   0.5,
+   12
+  ],
+  "kab+table-base+table|lang xh (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang xh (expl.)|cap": [
+   -0.0833,
+   -0.25,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang xh (expl.)|voice_cos": [
+   0.0006,
+   -0.0056,
+   0.0059,
+   12
+  ],
+  "kab+table-base+table|lang yo (expl.)|per": [
+   -0.0133,
+   -0.04,
+   0.0142,
+   12
+  ],
+  "kab+table-base+table|lang yo (expl.)|first_err": [
+   -0.1667,
+   -0.4167,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang yo (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang yo (expl.)|cap": [
+   -0.0833,
+   -0.25,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang yo (expl.)|voice_cos": [
+   -0.0046,
+   -0.0119,
+   0.0027,
+   12
+  ],
+  "kab+table-base+table|lang zu (expl.)|per": [
+   0.0292,
+   0.0025,
+   0.0575,
+   12
+  ],
+  "kab+table-base+table|lang zu (expl.)|first_err": [
+   0.0833,
+   -0.1667,
+   0.3333,
+   12
+  ],
+  "kab+table-base+table|lang zu (expl.)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang zu (expl.)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   12
+  ],
+  "kab+table-base+table|lang zu (expl.)|voice_cos": [
+   0.0017,
+   -0.0112,
+   0.0144,
+   12
+  ]
+ },
+ "verdicts": {
+  "primary: kab+realign vs base+upb": {
+   "status": "PRESERVED",
+   "mean": -0.0071,
+   "ci95": [
+    -0.0251,
+    0.0113
+   ],
+   "n": 164
+  },
+  "secondary: base+realign vs base+upb": {
+   "status": "PRESERVED",
+   "mean": -0.0152,
+   "ci95": [
+    -0.0306,
+    -0.0021
+   ],
+   "n": 164
+  },
+  "secondary: kab+table vs base+table": {
+   "status": "PRESERVED",
+   "mean": 0.0069,
+   "ci95": [
+    -0.0023,
+    0.0163
+   ],
+   "n": 164
+  },
+  "secondary: kab+realign_replay vs base+upb": {
+   "status": "NOT_RUN"
+  }
+ },
+ "rule": "pooled calibrated paired PER delta: upper 95% <= +0.03 PRESERVED; lower > 0 and mean > +0.03 DEGRADED; else INCONCLUSIVE"
+}

@@ -1,0 +1,12 @@
+encoders: realign=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR2-kab-realign800-20261204T035235Z realign_replay=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR3-kab-realign-replayonly800-20261204T041244Z
+PREFLIGHT_OK
+kab 0 6 154
+DONE 30 items 6 s 314
+
+## verdicts (rule: pooled calibrated paired PER delta: upper 95% <= +0.03 PRESERVED; lower > 0 and mean > +0.03 DEGRADED; else INCONCLUSIVE)
+  primary: kab+realign vs base+upb           {'status': 'INCONCLUSIVE', 'mean': 0.015, 'ci95': [-0.0133, 0.0467], 'n': 6}
+  secondary: base+realign vs base+upb        {'status': 'INCONCLUSIVE', 'reason': 'no paired calibrated PER for base+realign vs base+upb'}
+  secondary: kab+table vs base+table         {'status': 'PRESERVED', 'mean': -0.015, 'ci95': [-0.045, 0.0133], 'n': 6}
+  secondary: kab+realign_replay vs base+upb  {'status': 'INCONCLUSIVE', 'mean': 0.0167, 'ci95': [-0.0067, 0.0417], 'n': 6}
+
+Recogniser-based PER / first-phone; voice_cos is a coarse log-mel timbre proxy. Languages outside cs de en es fr it are exploratory. NOT VERIFIED by listening.

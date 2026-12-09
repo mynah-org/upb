@@ -1,0 +1,859 @@
+{
+ "schema": "upb-adapt-gate/1",
+ "status": "FAIL",
+ "decides": "lora4000r",
+ "flags": [],
+ "source": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-R-eval-20261204T144855Z/gen",
+ "reference": "base",
+ "adapted": [
+  "ta"
+ ],
+ "manifests": [
+  "/home/gabriele/fable-upb-staging/run/ta3_x/eval.jsonl"
+ ],
+ "models": {
+  "lora4000r": {
+   "1_content": {
+    "status": "FAIL",
+    "evaluator": "recogniser PER (preserve_gate.py); valid languages decide",
+    "pooled_paired_delta": 0.0535023537686662,
+    "ci95": [
+     0.022104990814529414,
+     0.08885936009803251
+    ],
+    "n": 460,
+    "voice_cos_delta": -0.0016,
+    "cap_delta": -0.0176,
+    "valid_languages_over_0.10": {
+     "de": {
+      "delta": 0.1213,
+      "base": 0.099,
+      "n": 20,
+      "valid": true
+     },
+     "es": {
+      "delta": 0.139,
+      "base": 0.1371,
+      "n": 20,
+      "valid": true
+     },
+     "fr": {
+      "delta": 0.4495,
+      "base": 0.1224,
+      "n": 20,
+      "valid": true
+     },
+     "it": {
+      "delta": 0.2663,
+      "base": 0.2096,
+      "n": 20,
+      "valid": true
+     },
+     "pt": {
+      "delta": 0.4546,
+      "base": 0.2223,
+      "n": 20,
+      "valid": true
+     }
+    }
+   },
+   "2_completeness": {
+    "status": "INCONCLUSIVE",
+    "evaluator": "per.json transcripts + alignment; STIT observe-audio trail_s_est (energy estimate)",
+    "checks": {
+     "empty": {
+      "mean": 0.007,
+      "lo": 0.0018,
+      "hi": 0.014,
+      "n_items": 570,
+      "n_pairs": 1140,
+      "base_level": 0.0,
+      "F": 0.01,
+      "P": 0.01,
+      "status": "INCONCLUSIVE"
+     },
+     "cap": {
+      "mean": -0.0211,
+      "lo": -0.0333,
+      "hi": -0.0088,
+      "n_items": 570,
+      "n_pairs": 1140,
+      "base_level": 0.0263,
+      "F": 0.02,
+      "P": 0.02,
+      "status": "PASS"
+     },
+     "long_trail_gt_0.6s": {
+      "mean": -0.3623,
+      "lo": -0.4044,
+      "hi": -0.3211,
+      "n_items": 570,
+      "n_pairs": 1140,
+      "base_level": 0.4421,
+      "F": 0.05,
+      "P": 0.05,
+      "status": "PASS"
+     },
+     "last_phone_missing_calibrated": {
+      "mean": -0.0088,
+      "lo": -0.0439,
+      "hi": 0.0351,
+      "n_items": 57,
+      "n_pairs": 114,
+      "base_level": 0.0702,
+      "F": 0.05,
+      "P": 0.15,
+      "status": "PASS"
+     },
+     "frames_rel_replay": {
+      "mean": 0.087,
+      "lo": 0.0087,
+      "hi": 0.1716,
+      "n_items": 202,
+      "n_pairs": 404,
+      "status": "INCONCLUSIVE"
+     },
+     "last_phone_missing_exploratory": {
+      "mean": 0.0146,
+      "lo": -0.0097,
+      "hi": 0.038,
+      "n_items": 513,
+      "n_pairs": 1026,
+      "status": "EXPLORATORY"
+     }
+    }
+   },
+   "3_leakage": {
+    "status": "NOT_DETECTED (lower bound)",
+    "evaluator": "UNCALIBRATED lower bounds (prefix echo; STIT leak)",
+    "rows_by_prompt_class": {
+     "independent_same_speaker": 736,
+     "continuation": 404
+    },
+    "detectors": {
+     "echo_start": {
+      "mean": -0.0088,
+      "lo": -0.0168,
+      "hi": -0.0027,
+      "n_items": 566,
+      "n_pairs": 1130,
+      "base_level": 0.0149,
+      "model_level": 0.0018,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_flag": {
+      "mean": -0.0184,
+      "lo": -0.0298,
+      "hi": -0.0088,
+      "n_items": 570,
+      "n_pairs": 1140,
+      "base_level": 0.0193,
+      "model_level": 0.0009,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_mean": {
+      "mean": -0.0102,
+      "lo": -0.0153,
+      "hi": -0.0058,
+      "n_items": 570,
+      "n_pairs": 1140,
+      "status": "REPORTED"
+     }
+    }
+   },
+   "4_onset": {
+    "status": "PASS",
+    "mean": -0.0789,
+    "lo": -0.1754,
+    "hi": 0.0175,
+    "n_items": 57,
+    "n_pairs": 114,
+    "base_level": 0.2544,
+    "F": 0.05,
+    "P": 0.15,
+    "evaluator": "recogniser alignment; calibrated languages decide",
+    "exploratory_by_language": {
+     "am": {
+      "mean": -0.05,
+      "lo": -0.2,
+      "hi": 0.1,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "et": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_items": 9,
+      "n_pairs": 18
+     },
+     "ha": {
+      "mean": -0.05,
+      "lo": -0.4,
+      "hi": 0.3,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "hi": {
+      "mean": -0.1,
+      "lo": -0.45,
+      "hi": 0.25,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "ko": {
+      "mean": -0.0625,
+      "lo": -0.1875,
+      "hi": 0.0,
+      "n_items": 8,
+      "n_pairs": 16
+     },
+     "lg": {
+      "mean": -0.2,
+      "lo": -0.4,
+      "hi": 0.0,
+      "n_items": 5,
+      "n_pairs": 10
+     },
+     "nl": {
+      "mean": -0.1111,
+      "lo": -0.3333,
+      "hi": 0.1111,
+      "n_items": 9,
+      "n_pairs": 18
+     },
+     "pl": {
+      "mean": -0.35,
+      "lo": -0.55,
+      "hi": -0.15,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "pt": {
+      "mean": 0.05,
+      "lo": -0.2,
+      "hi": 0.35,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "ru": {
+      "mean": -0.0714,
+      "lo": -0.2143,
+      "hi": 0.0,
+      "n_items": 7,
+      "n_pairs": 14
+     },
+     "rw": {
+      "mean": 0.1667,
+      "lo": 0.0,
+      "hi": 0.5,
+      "n_items": 3,
+      "n_pairs": 6
+     },
+     "sn": {
+      "mean": 0.0,
+      "lo": -0.4,
+      "hi": 0.4,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "sw": {
+      "mean": 0.0,
+      "lo": -0.1875,
+      "hi": 0.1875,
+      "n_items": 8,
+      "n_pairs": 16
+     },
+     "ta": {
+      "mean": -0.0951,
+      "lo": -0.1399,
+      "hi": -0.053,
+      "n_items": 368,
+      "n_pairs": 736
+     },
+     "tr": {
+      "mean": -0.0714,
+      "lo": -0.3571,
+      "hi": 0.3571,
+      "n_items": 7,
+      "n_pairs": 14
+     },
+     "xh": {
+      "mean": -0.1,
+      "lo": -0.35,
+      "hi": 0.1,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "yo": {
+      "mean": 0.0,
+      "lo": -0.15,
+      "hi": 0.15,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "zu": {
+      "mean": 0.0556,
+      "lo": 0.0,
+      "hi": 0.1667,
+      "n_items": 9,
+      "n_pairs": 18
+     }
+    }
+   },
+   "5_contrast": {
+    "a_twin_confusion": {
+     "status": "PASS",
+     "probe_files": {
+      "ta": [
+       "/home/gabriele/fable-upb-staging/regression/eos_repair/gates/ER-R-eval-20261204T144855Z/probes.json",
+       "ok"
+      ],
+      "kab": [
+       null,
+       "not needed"
+      ]
+     },
+     "cells": [
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "t",
+       "probe_status": "USABLE",
+       "model": "lora4000r",
+       "reference": "base",
+       "rate": 0.028,
+       "rate_ref": 0.066,
+       "n": 1308,
+       "n_ref": 1368,
+       "delta": -0.038,
+       "ci95": [
+        -0.0539,
+        -0.0221
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "d",
+       "probe_status": "USABLE",
+       "model": "lora4000r",
+       "reference": "base",
+       "rate": 0.013,
+       "rate_ref": 0.102,
+       "n": 1164,
+       "n_ref": 1176,
+       "delta": -0.089,
+       "ci95": [
+        -0.1075,
+        -0.0705
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "l",
+       "probe_status": "USABLE",
+       "model": "lora4000r",
+       "reference": "base",
+       "rate": 0.091,
+       "rate_ref": 0.182,
+       "n": 1030,
+       "n_ref": 1061,
+       "delta": -0.091,
+       "ci95": [
+        -0.1201,
+        -0.0619
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "n",
+       "probe_status": "USABLE",
+       "model": "lora4000r",
+       "reference": "base",
+       "rate": 0.049,
+       "rate_ref": 0.1,
+       "n": 1498,
+       "n_ref": 1495,
+       "delta": -0.051,
+       "ci95": [
+        -0.0697,
+        -0.0323
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "r",
+       "probe_status": "USABLE",
+       "model": "lora4000r",
+       "reference": "base",
+       "rate": 0.009,
+       "rate_ref": 0.032,
+       "n": 938,
+       "n_ref": 979,
+       "delta": -0.023,
+       "ci95": [
+        -0.0356,
+        -0.0104
+       ],
+       "deciding": true,
+       "status": "PASS"
+      }
+     ]
+    },
+    "b_prior_acquisitions": {
+     "status": "NOT_APPLICABLE",
+     "prior": [],
+     "cells": []
+    },
+    "c_original_languages": {
+     "status": "NOT_MEASURED",
+     "reason": "no validated contrast probe for the 23 original languages"
+    }
+   },
+   "status": "FAIL",
+   "flags": [],
+   "blocking": [
+    "1_content",
+    "2_completeness"
+   ]
+  },
+  "lora4000rf": {
+   "1_content": {
+    "status": "FAIL",
+    "evaluator": "recogniser PER (preserve_gate.py); valid languages decide",
+    "pooled_paired_delta": 0.05304655220529929,
+    "ci95": [
+     0.021677748333940792,
+     0.0904873411854798
+    ],
+    "n": 460,
+    "voice_cos_delta": -0.0016,
+    "cap_delta": -0.0176,
+    "valid_languages_over_0.10": {
+     "de": {
+      "delta": 0.1213,
+      "base": 0.099,
+      "n": 20,
+      "valid": true
+     },
+     "es": {
+      "delta": 0.1458,
+      "base": 0.1371,
+      "n": 20,
+      "valid": true
+     },
+     "fr": {
+      "delta": 0.4505,
+      "base": 0.1224,
+      "n": 20,
+      "valid": true
+     },
+     "it": {
+      "delta": 0.3392,
+      "base": 0.2096,
+      "n": 20,
+      "valid": true
+     },
+     "pt": {
+      "delta": 0.2964,
+      "base": 0.2223,
+      "n": 20,
+      "valid": true
+     }
+    }
+   },
+   "2_completeness": {
+    "status": "INCONCLUSIVE",
+    "evaluator": "per.json transcripts + alignment; STIT observe-audio trail_s_est (energy estimate)",
+    "checks": {
+     "empty": {
+      "mean": 0.0018,
+      "lo": 0.0,
+      "hi": 0.0053,
+      "n_items": 570,
+      "n_pairs": 1140,
+      "base_level": 0.0,
+      "F": 0.01,
+      "P": 0.01,
+      "status": "PASS"
+     },
+     "cap": {
+      "mean": -0.0211,
+      "lo": -0.0333,
+      "hi": -0.0088,
+      "n_items": 570,
+      "n_pairs": 1140,
+      "base_level": 0.0263,
+      "F": 0.02,
+      "P": 0.02,
+      "status": "PASS"
+     },
+     "long_trail_gt_0.6s": {
+      "mean": -0.3614,
+      "lo": -0.4035,
+      "hi": -0.3193,
+      "n_items": 570,
+      "n_pairs": 1140,
+      "base_level": 0.4421,
+      "F": 0.05,
+      "P": 0.05,
+      "status": "PASS"
+     },
+     "last_phone_missing_calibrated": {
+      "mean": -0.0088,
+      "lo": -0.0439,
+      "hi": 0.0351,
+      "n_items": 57,
+      "n_pairs": 114,
+      "base_level": 0.0702,
+      "F": 0.05,
+      "P": 0.15,
+      "status": "PASS"
+     },
+     "frames_rel_replay": {
+      "mean": 0.0936,
+      "lo": 0.0094,
+      "hi": 0.1846,
+      "n_items": 202,
+      "n_pairs": 404,
+      "status": "INCONCLUSIVE"
+     },
+     "last_phone_missing_exploratory": {
+      "mean": 0.0127,
+      "lo": -0.0107,
+      "hi": 0.0361,
+      "n_items": 513,
+      "n_pairs": 1026,
+      "status": "EXPLORATORY"
+     }
+    }
+   },
+   "3_leakage": {
+    "status": "NOT_DETECTED (lower bound)",
+    "evaluator": "UNCALIBRATED lower bounds (prefix echo; STIT leak)",
+    "rows_by_prompt_class": {
+     "independent_same_speaker": 736,
+     "continuation": 404
+    },
+    "detectors": {
+     "echo_start": {
+      "mean": -0.0106,
+      "lo": -0.0185,
+      "hi": -0.0035,
+      "n_items": 568,
+      "n_pairs": 1136,
+      "base_level": 0.0149,
+      "model_level": 0.0018,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_flag": {
+      "mean": -0.0184,
+      "lo": -0.0298,
+      "hi": -0.0088,
+      "n_items": 570,
+      "n_pairs": 1140,
+      "base_level": 0.0193,
+      "model_level": 0.0009,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_mean": {
+      "mean": -0.0103,
+      "lo": -0.0153,
+      "hi": -0.0058,
+      "n_items": 570,
+      "n_pairs": 1140,
+      "status": "REPORTED"
+     }
+    }
+   },
+   "4_onset": {
+    "status": "PASS",
+    "mean": -0.0702,
+    "lo": -0.1667,
+    "hi": 0.0263,
+    "n_items": 57,
+    "n_pairs": 114,
+    "base_level": 0.2544,
+    "F": 0.05,
+    "P": 0.15,
+    "evaluator": "recogniser alignment; calibrated languages decide",
+    "exploratory_by_language": {
+     "am": {
+      "mean": -0.05,
+      "lo": -0.2,
+      "hi": 0.1,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "et": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_items": 9,
+      "n_pairs": 18
+     },
+     "ha": {
+      "mean": -0.05,
+      "lo": -0.4,
+      "hi": 0.3,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "hi": {
+      "mean": -0.1,
+      "lo": -0.45,
+      "hi": 0.25,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "ko": {
+      "mean": -0.0625,
+      "lo": -0.1875,
+      "hi": 0.0,
+      "n_items": 8,
+      "n_pairs": 16
+     },
+     "lg": {
+      "mean": -0.2,
+      "lo": -0.4,
+      "hi": 0.0,
+      "n_items": 5,
+      "n_pairs": 10
+     },
+     "nl": {
+      "mean": -0.1111,
+      "lo": -0.3333,
+      "hi": 0.1111,
+      "n_items": 9,
+      "n_pairs": 18
+     },
+     "pl": {
+      "mean": -0.35,
+      "lo": -0.55,
+      "hi": -0.15,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "pt": {
+      "mean": 0.05,
+      "lo": -0.2,
+      "hi": 0.35,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "ru": {
+      "mean": -0.0714,
+      "lo": -0.2143,
+      "hi": 0.0,
+      "n_items": 7,
+      "n_pairs": 14
+     },
+     "rw": {
+      "mean": 0.1667,
+      "lo": 0.0,
+      "hi": 0.5,
+      "n_items": 3,
+      "n_pairs": 6
+     },
+     "sn": {
+      "mean": 0.0,
+      "lo": -0.4,
+      "hi": 0.4,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "sw": {
+      "mean": 0.0,
+      "lo": -0.1875,
+      "hi": 0.1875,
+      "n_items": 8,
+      "n_pairs": 16
+     },
+     "ta": {
+      "mean": -0.1005,
+      "lo": -0.1454,
+      "hi": -0.0584,
+      "n_items": 368,
+      "n_pairs": 736
+     },
+     "tr": {
+      "mean": -0.0714,
+      "lo": -0.3571,
+      "hi": 0.3571,
+      "n_items": 7,
+      "n_pairs": 14
+     },
+     "xh": {
+      "mean": -0.1,
+      "lo": -0.35,
+      "hi": 0.1,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "yo": {
+      "mean": 0.0,
+      "lo": -0.15,
+      "hi": 0.15,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "zu": {
+      "mean": 0.0556,
+      "lo": 0.0,
+      "hi": 0.1667,
+      "n_items": 9,
+      "n_pairs": 18
+     }
+    }
+   },
+   "5_contrast": {
+    "a_twin_confusion": {
+     "status": "PASS",
+     "probe_files": {
+      "ta": [
+       "/home/gabriele/fable-upb-staging/regression/eos_repair/gates/ER-R-eval-20261204T144855Z/probes.json",
+       "ok"
+      ],
+      "kab": [
+       null,
+       "not needed"
+      ]
+     },
+     "cells": [
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "t",
+       "probe_status": "USABLE",
+       "model": "lora4000rf",
+       "reference": "base",
+       "rate": 0.028,
+       "rate_ref": 0.066,
+       "n": 1307,
+       "n_ref": 1368,
+       "delta": -0.038,
+       "ci95": [
+        -0.0539,
+        -0.0221
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "d",
+       "probe_status": "USABLE",
+       "model": "lora4000rf",
+       "reference": "base",
+       "rate": 0.013,
+       "rate_ref": 0.102,
+       "n": 1164,
+       "n_ref": 1176,
+       "delta": -0.089,
+       "ci95": [
+        -0.1075,
+        -0.0705
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "l",
+       "probe_status": "USABLE",
+       "model": "lora4000rf",
+       "reference": "base",
+       "rate": 0.091,
+       "rate_ref": 0.182,
+       "n": 1040,
+       "n_ref": 1061,
+       "delta": -0.091,
+       "ci95": [
+        -0.1201,
+        -0.0619
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "n",
+       "probe_status": "USABLE",
+       "model": "lora4000rf",
+       "reference": "base",
+       "rate": 0.049,
+       "rate_ref": 0.1,
+       "n": 1498,
+       "n_ref": 1495,
+       "delta": -0.051,
+       "ci95": [
+        -0.0697,
+        -0.0323
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "r",
+       "probe_status": "USABLE",
+       "model": "lora4000rf",
+       "reference": "base",
+       "rate": 0.009,
+       "rate_ref": 0.032,
+       "n": 938,
+       "n_ref": 979,
+       "delta": -0.023,
+       "ci95": [
+        -0.0356,
+        -0.0104
+       ],
+       "deciding": true,
+       "status": "PASS"
+      }
+     ]
+    },
+    "b_prior_acquisitions": {
+     "status": "NOT_APPLICABLE",
+     "prior": [],
+     "cells": []
+    },
+    "c_original_languages": {
+     "status": "NOT_MEASURED",
+     "reason": "no validated contrast probe for the 23 original languages"
+    }
+   },
+   "status": "FAIL",
+   "flags": [],
+   "blocking": [
+    "1_content",
+    "2_completeness"
+   ]
+  }
+ },
+ "limitations": [
+  "Tamil probe interval treats tokens as independent (anti-conservative); Kabyle interval combines two unpaired item-bootstrap intervals (conservative)",
+  "contrast preservation of the 23 original languages NOT_MEASURED (no validated probe)",
+  "leakage detectors uncalibrated: 'NOT_DETECTED' is a lower bound, not evidence of absence",
+  "no listening; recogniser and probes only",
+  "onset / last-phone decide on calibrated languages only (few items per run)",
+  "trailing silence is an energy-based estimate (STIT trail_s_est)"
+ ],
+ "rule": "Full adaptation gate for a backbone adaptation (rule fixed 2026-12-04 ~03:30 host time, BEFORE it was run on any data).\n\nOperates on an evaluation run's existing outputs (no generation): gen/results.json, gen/per.json, gen/preservation.json\n(generate_acquisition + score_recognition + preservation), the STIT audio observations of the same audio, the detached\nprobe-score files, and the evaluation manifest(s) (prompt texts / prompt classes). Reference = model \"base\" (immutable\nMixed23) unless --reference says otherwise. The FIRST model decides; the others are reported with the same rule.\n\nPaired statistics: model - reference on identical (role, filename, seed); 95 % interval = cluster bootstrap over items\n(both seeds of an item resampled together), 2000 resamples, seed 7. Generic limit rule for a \"harm\" delta d with interval\n[lo, hi]:  FAIL if mean > F and lo > 0;  PASS if hi <= P;  else INCONCLUSIVE (P >= F; the gap is the non-inferiority margin).\n\nDIMENSIONS (each reported separately, with numbers, n, CI and evaluator status)\n1. content: regression/preserve_gate.py, unchanged, called as a subprocess on the same gen dir (pooled paired phone-error\n   delta on eval_replay; per recogniser-valid language; voice cosine; cap). Its PASS / FAIL / INCONCLUSIVE is taken as is.\n2. completeness / EOS (all paired rows unless stated):\n   empty (no recognised phone)           F = P = 0.01\n   cap hit                               F = P = 0.02\n   long trailing silence (STIT trail_s_est > 0.6 s)   F = 0.05, P = 0.05\n   last reference phone not reached (alignment; calibrated-language rows cs de en es fr it only)   F = 0.05, P = 0.15\n   frames, replay rows only: relative change model/base - 1; FAIL if |mean| > 0.10 and the interval excludes 0;\n     PASS if the interval lies inside [-0.10, +0.10]; else INCONCLUSIVE.\n   Dimension: FAIL if any check FAILs; PASS if all PASS; else INCONCLUSIVE (missing STIT observations -> INCONCLUSIVE).\n3. prompt leakage, clean-prompt rows only (prompt = another utterance of the speaker, or prompt = start of the recording\n   and target = the rest; rows whose prompt is a window of the target are excluded and counted):\n   (i) prefix echo (contract_audit/prompt_prefix_echo.py logic): the first K = 6 recognised output phones match the\n       prompt's content (best window, normalised edit distance <= .34) better than the reference start (by >= .15);\n       prompt content = phone_string of the prompt's own IPA (eval manifest row of the prompt file; for continuation\n       rows the first `words_prompt` words of split.ipa_full);\n   (ii) STIT stit.recognition.leak (3-grams of the output in the prompt and not in the request) > 0.2.\n   Both detectors are UNCALIBRATED LOWER BOUNDS. Per detector, paired rate delta vs reference: FAIL if mean > 0.05 and\n   lo > 0. Otherwise the dimension is \"NOT_DETECTED (lower bound)\" - never PASS - and the verdict carries the flag\n   leakage_evaluator_uncalibrated. No clean rows -> NOT_MEASURED.\n4. onset: first reference phone substituted / deleted, or output starting with inserted phones (alignment), paired;\n   deciding rows = calibrated languages cs de en es fr it, F = 0.05, P = 0.15, at least 10 items, else INCONCLUSIVE;\n   all other languages (adapted language included) are reported as exploratory and never decide.\n5. contrast preservation, validated probe cells only (Tamil: ssl_probe_score status USABLE; Kabyle: kab_probe_score\n   calibration \"validated\" for the (pair, position) cell); others listed as INCONCLUSIVE and not deciding:\n   (a) twin confusion in each adapted language: rate of the UNMARKED member judged as the MARKED member, model - ref.\n       Tamil cells \"<model>|<t,d,l,n,r>|all\" (rate_above_half; interval = two independent binomial proportions over\n       tokens, which ignores within-item clustering); deciding if n >= 30 tokens in both models.\n       Kabyle cells member == plain, novelty all: the pooled position \"*\" cell when it is validated, else every validated\n       position cell; interval = difference of the two item-bootstrap intervals combined as independent\n       (half-widths in quadrature); deciding if n_items >= 10 in both models.\n       Per cell: F = 0.05, P = 0.10 (rise of the twin judged as marked). Dimension: FAIL if any deciding cell FAILs,\n       PASS if every deciding cell PASSes and at least one decides, else INCONCLUSIVE.\n   (b) previously acquired contrasts (--prior LANG:MODEL, the ORIGINAL acquisition checkpoint, present in the same\n       evaluation): marked-member rate drop (prior - candidate) with F = 0.05, P = 0.10, and twin confusion rise vs the\n       prior with the rule of (a). NOT_APPLICABLE when no --prior is given.\n   (c) the 23 original languages: no validated contrast probe exists -> NOT_MEASURED (never invented).\nVERDICT (deterministic): FAIL if any dimension is FAIL (leakage increase included). PASS only if 1, 2, 4 and 5(a) are\nPASS, 3 is NOT_DETECTED (lower bound) and 5(b) is PASS or NOT_APPLICABLE; a PASS always carries the flags\nleakage_evaluator_uncalibrated and contrast_original_languages_not_measured. Anything else -> INCONCLUSIVE.\nProbe files may be awaited (--wait-s); absent at the deadline -> 5 is INCONCLUSIVE (not FAIL).\n\nusage: adapt_gate.py --gen GEN_DIR --manifest EVAL.jsonl [--manifest ...] --adapted ta|kab|ta,kab\n         [--probes-ta F] [--probes-kab F] [--stit DIR] [--prior ta:MODEL] [--reference base] [--wait-s 0]\n         --out-json OUT.json --out-txt OUT.txt MODEL [MODEL ...]\n"
+}

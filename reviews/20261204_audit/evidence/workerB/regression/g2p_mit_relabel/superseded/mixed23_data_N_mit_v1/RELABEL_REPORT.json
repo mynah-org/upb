@@ -1,0 +1,420 @@
+{
+ "zu": {
+  "rows": 1776,
+  "words": 24155,
+  "same": 24138,
+  "sent_same": 1762,
+  "wordcount_mismatch": 26,
+  "word_agreement": 0.9993,
+  "sentence_identical": 0.9921,
+  "top_diffs": [
+   [
+    "eliɬe",
+    "eliɬeʔ",
+    3
+   ],
+   [
+    "ofljnn",
+    "oʔfljnn",
+    2
+   ],
+   [
+    "iojapoǀk",
+    "iʔojapoǀk",
+    2
+   ],
+   [
+    "nɡomusi",
+    "nɡomusiʔ",
+    2
+   ],
+   [
+    "jiespresso",
+    "jiespressoʔ",
+    2
+   ],
+   [
+    "belijisǀandinavian",
+    "belijiʔsǀandinavianʔ",
+    1
+   ],
+   [
+    "roɡerss",
+    "roɡersʔs",
+    1
+   ],
+   [
+    "wabafundi",
+    "wabafundiʔ",
+    1
+   ],
+   [
+    "ipʰaraohs",
+    "ipʰaraohʔs",
+    1
+   ],
+   [
+    "imontezumas",
+    "imontezumaʔs",
+    1
+   ],
+   [
+    "iworlds",
+    "iworldʔs",
+    1
+   ]
+  ]
+ },
+ "yo": {
+  "rows": 1886,
+  "words": 42656,
+  "same": 42609,
+  "sent_same": 1840,
+  "wordcount_mismatch": 68,
+  "word_agreement": 0.9989,
+  "sentence_identical": 0.9756,
+  "top_diffs": [
+   [
+    "ŋ",
+    "ŋ´",
+    3
+   ],
+   [
+    "äjɔ˥ke˥lɛ",
+    "äjɔ˥ke˥lɛ´",
+    3
+   ],
+   [
+    "sätuɾŋs",
+    "sätuɾŋʔs",
+    3
+   ],
+   [
+    "oʃãessj",
+    "oʔʃãessj",
+    3
+   ],
+   [
+    "kĩɡs",
+    "kĩɡʔs",
+    2
+   ],
+   [
+    "s",
+    "s´",
+    2
+   ],
+   [
+    "säläje",
+    "sʔäläje",
+    2
+   ],
+   [
+    "sou˥ŋd͡ʒɛ",
+    "sʔou˥ŋd͡ʒɛ",
+    2
+   ],
+   [
+    "ki",
+    "ki´",
+    2
+   ],
+   [
+    "äkɛkɔ",
+    "äkɛkɔʔ",
+    2
+   ],
+   [
+    "ɾɛ",
+    "ɾɛ´",
+    2
+   ],
+   [
+    "t͡ʃok͡peŋhäɡeŋs",
+    "t͡ʃok͡peŋhäɡeŋʔs",
+    2
+   ],
+   [
+    "ŋi",
+    "ŋi´",
+    2
+   ],
+   [
+    "mäslows",
+    "mäslowʔs",
+    2
+   ],
+   [
+    "heɾtzbeɾɡs",
+    "heɾtzbeɾɡʔs",
+    2
+   ]
+  ]
+ },
+ "ha": {
+  "rows": 2368,
+  "words": 53802,
+  "same": 42565,
+  "sent_same": 22,
+  "wordcount_mismatch": 21,
+  "word_agreement": 0.79114,
+  "sentence_identical": 0.0093,
+  "top_diffs": [
+   [
+    "ja",
+    "ya",
+    955
+   ],
+   [
+    "ija",
+    "iya",
+    400
+   ],
+   [
+    "daɡa",
+    "daga",
+    347
+   ],
+   [
+    "ji",
+    "yi",
+    328
+   ],
+   [
+    "jana",
+    "yana",
+    253
+   ],
+   [
+    "ɡa",
+    "ga",
+    175
+   ],
+   [
+    "jin",
+    "yin",
+    148
+   ],
+   [
+    "dunija",
+    "duniya",
+    137
+   ],
+   [
+    "jawa",
+    "yawa",
+    128
+   ],
+   [
+    "jajin",
+    "yayin",
+    122
+   ],
+   [
+    "bajan",
+    "bayan",
+    120
+   ],
+   [
+    "hanjaɾ",
+    "hanyaɾ",
+    120
+   ],
+   [
+    "d͡ʒiɾɡin",
+    "d͡ʒiɾgin",
+    100
+   ],
+   [
+    "jadda",
+    "yadda",
+    99
+   ],
+   [
+    "tafija",
+    "tafiya",
+    94
+   ]
+  ]
+ },
+ "lg": {
+  "rows": 11587,
+  "words": 86863,
+  "same": 79317,
+  "sent_same": 6124,
+  "wordcount_mismatch": 159,
+  "word_agreement": 0.91313,
+  "sentence_identical": 0.5285,
+  "top_diffs": [
+   [
+    "ezend͡ʒawulo",
+    "ezʔend͡ʒawulo",
+    45
+   ],
+   [
+    "ebjend͡ʒawulo",
+    "ebjʔend͡ʒawulo",
+    43
+   ],
+   [
+    "bwoba",
+    "bwʔoba",
+    43
+   ],
+   [
+    "je",
+    "jʔe",
+    30
+   ],
+   [
+    "zabantu",
+    "zʔabantu",
+    26
+   ],
+   [
+    "nabantu",
+    "nʔabantu",
+    25
+   ],
+   [
+    "wessomero",
+    "wʔessomero",
+    25
+   ],
+   [
+    "bomu",
+    "bʔomu",
+    21
+   ],
+   [
+    "bwensi",
+    "bwʔensi",
+    20
+   ],
+   [
+    "abend͡ʒawulo",
+    "abʔend͡ʒawulo",
+    18
+   ],
+   [
+    "ŋate",
+    "nɡʔate",
+    18
+   ],
+   [
+    "zettaka",
+    "zʔettaka",
+    18
+   ],
+   [
+    "olwokuba",
+    "olwʔokuba",
+    18
+   ],
+   [
+    "jemu",
+    "jʔemu",
+    18
+   ],
+   [
+    "joluɡanda",
+    "jʔoluɡanda",
+    17
+   ]
+  ]
+ },
+ "rw": {
+  "rows": 13495,
+  "words": 87964,
+  "same": 84188,
+  "sent_same": 10531,
+  "wordcount_mismatch": 261,
+  "word_agreement": 0.95707,
+  "sentence_identical": 0.7804,
+  "top_diffs": [
+   [
+    "nkuko",
+    "nkʔuko",
+    49
+   ],
+   [
+    "niβindi",
+    "nʔiβindi",
+    27
+   ],
+   [
+    "naβandi",
+    "nʔaβandi",
+    25
+   ],
+   [
+    "ju",
+    "jʔu",
+    24
+   ],
+   [
+    "nuko",
+    "nʔuko",
+    20
+   ],
+   [
+    "naβantu",
+    "nʔaβantu",
+    19
+   ],
+   [
+    "wimana",
+    "wʔimana",
+    19
+   ],
+   [
+    "bɡimana",
+    "bɡʔimana",
+    19
+   ],
+   [
+    "nubɡo",
+    "nʔubɡo",
+    18
+   ],
+   [
+    "jimana",
+    "jʔimana",
+    17
+   ],
+   [
+    "nimana",
+    "nʔimana",
+    17
+   ],
+   [
+    "numŋe",
+    "nʔumŋe",
+    17
+   ],
+   [
+    "nibɟo",
+    "nʔibɟo",
+    16
+   ],
+   [
+    "naβana",
+    "nʔaβana",
+    16
+   ],
+   [
+    "n",
+    "nʔ",
+    15
+   ]
+  ]
+ },
+ "tables_commit": "a696db2",
+ "tables_sha256": {
+  "zu": "b6d57424ba4d7430",
+  "yo": "266ec753f6cb375e",
+  "ha": "b0a7fd58d1fc43e0",
+  "lg": "d7aeccff23bcefc0",
+  "rw": "9c436003992458ba"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "schema": "vi-v0/1",
+ "position": "medial",
+ "models": {
+  "kab+HO": {
+   "marked_hit": {
+    "rate": 0.3,
+    "ci95": [
+     0.2,
+     0.41
+    ],
+    "n": 80
+   },
+   "plain_judged_marked": {
+    "rate": 0.051,
+    "ci95": [
+     0.0,
+     0.109
+    ],
+    "n": 59
+   }
+  },
+  "kab+HOtogon": {
+   "marked_hit": {
+    "rate": 0.263,
+    "ci95": [
+     0.167,
+     0.365
+    ],
+    "n": 80
+   },
+   "plain_judged_marked": {
+    "rate": 0.237,
+    "ci95": [
+     0.136,
+     0.344
+    ],
+    "n": 59
+   }
+  },
+  "kab+HOtogoff": {
+   "marked_hit": {
+    "rate": 0.05,
+    "ci95": [
+     0.012,
+     0.1
+    ],
+    "n": 80
+   },
+   "plain_judged_marked": {
+    "rate": 0.034,
+    "ci95": [
+     0.0,
+     0.088
+    ],
+    "n": 59
+   }
+  },
+  "kab+HOshuf": {
+   "marked_hit": {
+    "rate": 0.037,
+    "ci95": [
+     0.0,
+     0.087
+    ],
+    "n": 80
+   },
+   "plain_judged_marked": {
+    "rate": 0.051,
+    "ci95": [
+     0.0,
+     0.107
+    ],
+    "n": 59
+   }
+  }
+ },
+ "readings": [
+  "COLUMN-SUFFICIENT: setting only `pharyngealized` on plain ð makes it judged ðˤ (0.05 -> 0.24; shuffle 0.05)",
+  "COLUMN-NECESSARY: clearing `pharyngealized` on ðˤ removes it (0.30 -> 0.05)"
+ ]
+}

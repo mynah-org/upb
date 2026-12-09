@@ -1,0 +1,3370 @@
+{
+ "schema": "upb-adapt-gate/1",
+ "status": "FAIL",
+ "decides": "cmerge",
+ "flags": [],
+ "source": "/home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_A2/combined/gen",
+ "reference": "base",
+ "adapted": [
+  "ta",
+  "kab"
+ ],
+ "manifests": [
+  "/home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_A2/combined/eval_combined.jsonl"
+ ],
+ "models": {
+  "cmerge": {
+   "1_content": {
+    "status": "INCONCLUSIVE",
+    "evaluator": "recogniser PER (preserve_gate.py); valid languages decide",
+    "pooled_paired_delta": 0.019094891057747462,
+    "ci95": [
+     0.007634819859090755,
+     0.03007878496155528
+    ],
+    "n": 404,
+    "voice_cos_delta": -0.0043,
+    "cap_delta": -0.029,
+    "valid_languages_over_0.10": {
+     "pt": {
+      "delta": 0.1202,
+      "base": 0.2223,
+      "n": 20,
+      "valid": true
+     }
+    }
+   },
+   "2_completeness": {
+    "status": "FAIL",
+    "evaluator": "per.json transcripts + alignment; STIT observe-audio trail_s_est (energy estimate)",
+    "checks": {
+     "empty": {
+      "mean": -0.0009,
+      "lo": -0.0021,
+      "hi": 0.0,
+      "n_items": 1686,
+      "n_pairs": 3372,
+      "base_level": 0.0009,
+      "F": 0.01,
+      "P": 0.01,
+      "status": "PASS"
+     },
+     "cap": {
+      "mean": -0.032,
+      "lo": -0.0388,
+      "hi": -0.0258,
+      "n_items": 1686,
+      "n_pairs": 3372,
+      "base_level": 0.032,
+      "F": 0.02,
+      "P": 0.02,
+      "status": "PASS"
+     },
+     "long_trail_gt_0.6s": {
+      "mean": -0.312,
+      "lo": -0.333,
+      "hi": -0.2936,
+      "n_items": 1686,
+      "n_pairs": 3372,
+      "base_level": 0.317,
+      "F": 0.05,
+      "P": 0.05,
+      "status": "PASS"
+     },
+     "last_phone_missing_calibrated": {
+      "mean": 0.0439,
+      "lo": -0.0439,
+      "hi": 0.1316,
+      "n_items": 57,
+      "n_pairs": 114,
+      "base_level": 0.0702,
+      "F": 0.05,
+      "P": 0.15,
+      "status": "PASS"
+     },
+     "frames_rel_replay": {
+      "mean": -0.1629,
+      "lo": -0.1935,
+      "hi": -0.134,
+      "n_items": 202,
+      "n_pairs": 404,
+      "status": "FAIL"
+     },
+     "last_phone_missing_exploratory": {
+      "mean": -0.0239,
+      "lo": -0.0365,
+      "hi": -0.0123,
+      "n_items": 1629,
+      "n_pairs": 3258,
+      "status": "EXPLORATORY"
+     }
+    }
+   },
+   "3_leakage": {
+    "status": "NOT_DETECTED (lower bound)",
+    "evaluator": "UNCALIBRATED lower bounds (prefix echo; STIT leak)",
+    "rows_by_prompt_class": {
+     "independent_same_speaker": 2968,
+     "continuation": 404
+    },
+    "detectors": {
+     "echo_start": {
+      "mean": -0.012,
+      "lo": -0.0171,
+      "hi": -0.0075,
+      "n_items": 1680,
+      "n_pairs": 3341,
+      "base_level": 0.0134,
+      "model_level": 0.0015,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_flag": {
+      "mean": -0.0089,
+      "lo": -0.013,
+      "hi": -0.0053,
+      "n_items": 1686,
+      "n_pairs": 3372,
+      "base_level": 0.0092,
+      "model_level": 0.0003,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_mean": {
+      "mean": -0.0051,
+      "lo": -0.0071,
+      "hi": -0.0035,
+      "n_items": 1686,
+      "n_pairs": 3372,
+      "status": "REPORTED"
+     }
+    }
+   },
+   "4_onset": {
+    "status": "PASS",
+    "mean": -0.1053,
+    "lo": -0.2105,
+    "hi": 0.0,
+    "n_items": 57,
+    "n_pairs": 114,
+    "base_level": 0.2544,
+    "F": 0.05,
+    "P": 0.15,
+    "evaluator": "recogniser alignment; calibrated languages decide",
+    "exploratory_by_language": {
+     "am": {
+      "mean": -0.25,
+      "lo": -0.45,
+      "hi": -0.05,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "et": {
+      "mean": -0.1111,
+      "lo": -0.3333,
+      "hi": 0.1111,
+      "n_items": 9,
+      "n_pairs": 18
+     },
+     "ha": {
+      "mean": -0.25,
+      "lo": -0.45,
+      "hi": -0.05,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "hi": {
+      "mean": 0.0,
+      "lo": -0.2,
+      "hi": 0.25,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "kab": {
+      "mean": -0.1163,
+      "lo": -0.1429,
+      "hi": -0.0896,
+      "n_items": 1144,
+      "n_pairs": 2288
+     },
+     "ko": {
+      "mean": -0.3125,
+      "lo": -0.625,
+      "hi": 0.0,
+      "n_items": 8,
+      "n_pairs": 16
+     },
+     "lg": {
+      "mean": -0.1,
+      "lo": -0.3,
+      "hi": 0.0,
+      "n_items": 5,
+      "n_pairs": 10
+     },
+     "nl": {
+      "mean": 0.0,
+      "lo": -0.2222,
+      "hi": 0.2222,
+      "n_items": 9,
+      "n_pairs": 18
+     },
+     "pl": {
+      "mean": -0.5,
+      "lo": -0.7,
+      "hi": -0.3,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "pt": {
+      "mean": -0.05,
+      "lo": -0.35,
+      "hi": 0.3,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "ru": {
+      "mean": -0.0714,
+      "lo": -0.5,
+      "hi": 0.3571,
+      "n_items": 7,
+      "n_pairs": 14
+     },
+     "rw": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_items": 3,
+      "n_pairs": 6
+     },
+     "sn": {
+      "mean": 0.05,
+      "lo": -0.35,
+      "hi": 0.45,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "sw": {
+      "mean": 0.0625,
+      "lo": -0.125,
+      "hi": 0.25,
+      "n_items": 8,
+      "n_pairs": 16
+     },
+     "ta": {
+      "mean": -0.1721,
+      "lo": -0.2191,
+      "hi": -0.1279,
+      "n_items": 340,
+      "n_pairs": 680
+     },
+     "tr": {
+      "mean": 0.2143,
+      "lo": -0.1429,
+      "hi": 0.5714,
+      "n_items": 7,
+      "n_pairs": 14
+     },
+     "xh": {
+      "mean": -0.1,
+      "lo": -0.35,
+      "hi": 0.1,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "yo": {
+      "mean": 0.0,
+      "lo": -0.2,
+      "hi": 0.2,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "zu": {
+      "mean": 0.1111,
+      "lo": -0.1111,
+      "hi": 0.3889,
+      "n_items": 9,
+      "n_pairs": 18
+     }
+    }
+   },
+   "5_contrast": {
+    "a_twin_confusion": {
+     "status": "PASS",
+     "probe_files": {
+      "ta": [
+       "/home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_A2/combined/probes_ta.json",
+       "ok"
+      ],
+      "kab": [
+       "/home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_A2/combined/probes_kab.json",
+       "ok"
+      ]
+     },
+     "cells": [
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "t",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.029,
+       "rate_ref": 0.066,
+       "n": 1220,
+       "n_ref": 1264,
+       "delta": -0.037,
+       "ci95": [
+        -0.0536,
+        -0.0204
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "d",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.006,
+       "rate_ref": 0.105,
+       "n": 1068,
+       "n_ref": 1080,
+       "delta": -0.099,
+       "ci95": [
+        -0.1179,
+        -0.0801
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "l",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.09,
+       "rate_ref": 0.182,
+       "n": 1072,
+       "n_ref": 1061,
+       "delta": -0.092,
+       "ci95": [
+        -0.1209,
+        -0.0631
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "n",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.048,
+       "rate_ref": 0.104,
+       "n": 1382,
+       "n_ref": 1379,
+       "delta": -0.056,
+       "ci95": [
+        -0.0757,
+        -0.0363
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "r",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.017,
+       "rate_ref": 0.029,
+       "n": 907,
+       "n_ref": 923,
+       "delta": -0.012,
+       "ci95": [
+        -0.0257,
+        0.0017
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "q|k",
+       "phone": "k",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.038,
+       "rate_ref": 0.074,
+       "n_items": 410,
+       "n_items_ref": 410,
+       "delta": -0.036,
+       "ci95": [
+        -0.0656,
+        -0.0064
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "sˤ|s",
+       "phone": "s",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.027,
+       "rate_ref": 0.066,
+       "n_items": 1232,
+       "n_items_ref": 1229,
+       "delta": -0.039,
+       "ci95": [
+        -0.052,
+        -0.026
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "*",
+       "calibration": "rejected",
+       "model": "cmerge",
+       "reference": "base",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "final",
+       "calibration": "not_tested",
+       "model": "cmerge",
+       "reference": "base",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "medial",
+       "calibration": "not_tested",
+       "model": "cmerge",
+       "reference": "base",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "zˤ|z",
+       "phone": "z",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.064,
+       "rate_ref": 0.139,
+       "n_items": 364,
+       "n_items_ref": 363,
+       "delta": -0.075,
+       "ci95": [
+        -0.1144,
+        -0.0356
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "final",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.038,
+       "rate_ref": 0.07,
+       "n_items": 879,
+       "n_items_ref": 878,
+       "delta": -0.032,
+       "ci95": [
+        -0.0519,
+        -0.0121
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.073,
+       "rate_ref": 0.1,
+       "n_items": 522,
+       "n_items_ref": 522,
+       "delta": -0.027,
+       "ci95": [
+        -0.0599,
+        0.0059
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|h",
+       "phone": "h",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.048,
+       "rate_ref": 0.257,
+       "n_items": 578,
+       "n_items_ref": 578,
+       "delta": -0.209,
+       "ci95": [
+        -0.2475,
+        -0.1705
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|χ",
+       "phone": "χ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.089,
+       "rate_ref": 0.8,
+       "n_items": 316,
+       "n_items_ref": 316,
+       "delta": -0.711,
+       "ci95": [
+        -0.7636,
+        -0.6584
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ħ",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.037,
+       "rate_ref": 0.654,
+       "n_items": 526,
+       "n_items_ref": 521,
+       "delta": -0.617,
+       "ci95": [
+        -0.6574,
+        -0.5766
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "initial",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.061,
+       "rate_ref": 0.201,
+       "n_items": 190,
+       "n_items_ref": 188,
+       "delta": -0.14,
+       "ci95": [
+        -0.205,
+        -0.075
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "base",
+       "rate": 0.064,
+       "rate_ref": 0.235,
+       "n_items": 372,
+       "n_items_ref": 372,
+       "delta": -0.171,
+       "ci95": [
+        -0.2185,
+        -0.1235
+       ],
+       "deciding": true,
+       "status": "PASS"
+      }
+     ]
+    },
+    "b_prior_acquisitions": {
+     "status": "FAIL",
+     "prior": [
+      "ta:ta_orig",
+      "kab:kab_orig"
+     ],
+     "cells": [
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "ʈ",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "ta_orig",
+       "rate": 0.925,
+       "rate_ref": 0.902,
+       "n": 400,
+       "n_ref": 388,
+       "delta": 0.023,
+       "ci95": [
+        -0.0163,
+        0.0623
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "ɖ",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "ta_orig",
+       "rate": 0.956,
+       "rate_ref": 0.958,
+       "n": 607,
+       "n_ref": 624,
+       "delta": -0.002,
+       "ci95": [
+        -0.0247,
+        0.0207
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "ɭ",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "ta_orig",
+       "rate": 0.814,
+       "rate_ref": 0.818,
+       "n": 420,
+       "n_ref": 434,
+       "delta": -0.004,
+       "ci95": [
+        -0.056,
+        0.048
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "ɳ",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "ta_orig",
+       "rate": 0.755,
+       "rate_ref": 0.723,
+       "n": 245,
+       "n_ref": 235,
+       "delta": 0.032,
+       "ci95": [
+        -0.0466,
+        0.1106
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "ɻ",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "ta_orig",
+       "rate": 0.806,
+       "rate_ref": 0.838,
+       "n": 103,
+       "n_ref": 99,
+       "delta": -0.032,
+       "ci95": [
+        -0.1374,
+        0.0734
+       ],
+       "deciding": true,
+       "status": "INCONCLUSIVE"
+      },
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "t",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "ta_orig",
+       "rate": 0.029,
+       "rate_ref": 0.029,
+       "n": 1220,
+       "n_ref": 1210,
+       "delta": 0.0,
+       "ci95": [
+        -0.0133,
+        0.0133
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "d",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "ta_orig",
+       "rate": 0.006,
+       "rate_ref": 0.011,
+       "n": 1068,
+       "n_ref": 1065,
+       "delta": -0.005,
+       "ci95": [
+        -0.0128,
+        0.0028
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "l",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "ta_orig",
+       "rate": 0.09,
+       "rate_ref": 0.088,
+       "n": 1072,
+       "n_ref": 1022,
+       "delta": 0.002,
+       "ci95": [
+        -0.0224,
+        0.0264
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "n",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "ta_orig",
+       "rate": 0.048,
+       "rate_ref": 0.051,
+       "n": 1382,
+       "n_ref": 1379,
+       "delta": -0.003,
+       "ci95": [
+        -0.0192,
+        0.0132
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "r",
+       "probe_status": "USABLE",
+       "model": "cmerge",
+       "reference": "ta_orig",
+       "rate": 0.017,
+       "rate_ref": 0.007,
+       "n": 907,
+       "n_ref": 883,
+       "delta": 0.01,
+       "ci95": [
+        -0.0001,
+        0.0201
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "q|k",
+       "phone": "q",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.742,
+       "rate_ref": 0.769,
+       "n_items": 604,
+       "n_items_ref": 604,
+       "delta": -0.027,
+       "ci95": [
+        -0.0747,
+        0.0207
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "sˤ|s",
+       "phone": "sˤ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.52,
+       "rate_ref": 0.6,
+       "n_items": 96,
+       "n_items_ref": 96,
+       "delta": -0.08,
+       "ci95": [
+        -0.2165,
+        0.0565
+       ],
+       "deciding": true,
+       "status": "INCONCLUSIVE"
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "*",
+       "calibration": "rejected",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "final",
+       "calibration": "not_tested",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "initial",
+       "calibration": "not_tested",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "medial",
+       "calibration": "not_tested",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "zˤ|z",
+       "phone": "zˤ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.875,
+       "rate_ref": 0.918,
+       "n_items": 244,
+       "n_items_ref": 244,
+       "delta": -0.043,
+       "ci95": [
+        -0.0944,
+        0.0084
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ðˤ",
+       "position": "final",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.872,
+       "rate_ref": 0.938,
+       "n_items": 390,
+       "n_items_ref": 390,
+       "delta": -0.066,
+       "ci95": [
+        -0.1055,
+        -0.0265
+       ],
+       "deciding": true,
+       "status": "FAIL"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ðˤ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.894,
+       "rate_ref": 0.957,
+       "n_items": 246,
+       "n_items_ref": 246,
+       "delta": -0.063,
+       "ci95": [
+        -0.1074,
+        -0.0186
+       ],
+       "deciding": true,
+       "status": "FAIL"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|h",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.991,
+       "rate_ref": 0.998,
+       "n_items": 526,
+       "n_items_ref": 526,
+       "delta": -0.007,
+       "ci95": [
+        -0.0149,
+        0.0009
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|χ",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.986,
+       "rate_ref": 0.995,
+       "n_items": 526,
+       "n_items_ref": 526,
+       "delta": -0.009,
+       "ci95": [
+        -0.0194,
+        0.0014
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ħ",
+       "phone": "ʕ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.995,
+       "rate_ref": 0.996,
+       "n_items": 504,
+       "n_items_ref": 504,
+       "delta": -0.001,
+       "ci95": [
+        -0.0085,
+        0.0065
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʕ",
+       "position": "initial",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 1.0,
+       "rate_ref": 0.978,
+       "n_items": 90,
+       "n_items_ref": 90,
+       "delta": 0.022,
+       "ci95": [
+        -0.006,
+        0.05
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʕ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.962,
+       "rate_ref": 0.958,
+       "n_items": 408,
+       "n_items_ref": 408,
+       "delta": 0.004,
+       "ci95": [
+        -0.0215,
+        0.0295
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "q|k",
+       "phone": "k",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.038,
+       "rate_ref": 0.025,
+       "n_items": 410,
+       "n_items_ref": 410,
+       "delta": 0.013,
+       "ci95": [
+        -0.0095,
+        0.0355
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "sˤ|s",
+       "phone": "s",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.027,
+       "rate_ref": 0.027,
+       "n_items": 1232,
+       "n_items_ref": 1232,
+       "delta": 0.0,
+       "ci95": [
+        -0.0103,
+        0.0103
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "*",
+       "calibration": "rejected",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "final",
+       "calibration": "not_tested",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "medial",
+       "calibration": "not_tested",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "zˤ|z",
+       "phone": "z",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.064,
+       "rate_ref": 0.061,
+       "n_items": 364,
+       "n_items_ref": 364,
+       "delta": 0.003,
+       "ci95": [
+        -0.0295,
+        0.0355
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "final",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.038,
+       "rate_ref": 0.042,
+       "n_items": 879,
+       "n_items_ref": 880,
+       "delta": -0.004,
+       "ci95": [
+        -0.0217,
+        0.0137
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.073,
+       "rate_ref": 0.095,
+       "n_items": 522,
+       "n_items_ref": 522,
+       "delta": -0.022,
+       "ci95": [
+        -0.0549,
+        0.0109
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|h",
+       "phone": "h",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.048,
+       "rate_ref": 0.039,
+       "n_items": 578,
+       "n_items_ref": 578,
+       "delta": 0.009,
+       "ci95": [
+        -0.0137,
+        0.0317
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|χ",
+       "phone": "χ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.089,
+       "rate_ref": 0.101,
+       "n_items": 316,
+       "n_items_ref": 316,
+       "delta": -0.012,
+       "ci95": [
+        -0.0559,
+        0.0319
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ħ",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.037,
+       "rate_ref": 0.017,
+       "n_items": 526,
+       "n_items_ref": 526,
+       "delta": 0.02,
+       "ci95": [
+        0.0014,
+        0.0386
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "initial",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.061,
+       "rate_ref": 0.015,
+       "n_items": 190,
+       "n_items_ref": 190,
+       "delta": 0.046,
+       "ci95": [
+        0.0084,
+        0.0836
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "cmerge",
+       "reference": "kab_orig",
+       "rate": 0.064,
+       "rate_ref": 0.057,
+       "n_items": 372,
+       "n_items_ref": 372,
+       "delta": 0.007,
+       "ci95": [
+        -0.0259,
+        0.0399
+       ],
+       "deciding": true,
+       "status": "PASS"
+      }
+     ]
+    },
+    "c_original_languages": {
+     "status": "NOT_MEASURED",
+     "reason": "no validated contrast probe for the 23 original languages"
+    }
+   },
+   "status": "FAIL",
+   "flags": [],
+   "blocking": [
+    "1_content",
+    "2_completeness",
+    "5b_prior"
+   ]
+  },
+  "ta_orig": {
+   "1_content": {
+    "status": "INCONCLUSIVE",
+    "evaluator": "recogniser PER (preserve_gate.py); valid languages decide",
+    "pooled_paired_delta": null,
+    "ci95": null,
+    "n": null,
+    "voice_cos_delta": null,
+    "cap_delta": null,
+    "valid_languages_over_0.10": null
+   },
+   "2_completeness": {
+    "status": "FAIL",
+    "evaluator": "per.json transcripts + alignment; STIT observe-audio trail_s_est (energy estimate)",
+    "checks": {
+     "empty": {
+      "mean": 0.0162,
+      "lo": 0.0044,
+      "hi": 0.0294,
+      "n_items": 340,
+      "n_pairs": 680,
+      "base_level": 0.0009,
+      "F": 0.01,
+      "P": 0.01,
+      "status": "FAIL"
+     },
+     "cap": {
+      "mean": -0.025,
+      "lo": -0.0382,
+      "hi": -0.0132,
+      "n_items": 340,
+      "n_pairs": 680,
+      "base_level": 0.032,
+      "F": 0.02,
+      "P": 0.02,
+      "status": "PASS"
+     },
+     "long_trail_gt_0.6s": {
+      "mean": -0.4647,
+      "lo": -0.5088,
+      "hi": -0.4191,
+      "n_items": 340,
+      "n_pairs": 680,
+      "base_level": 0.317,
+      "F": 0.05,
+      "P": 0.05,
+      "status": "PASS"
+     },
+     "last_phone_missing_calibrated": {
+      "status": "NOT_MEASURED"
+     },
+     "frames_rel_replay": {
+      "status": "NOT_MEASURED"
+     },
+     "last_phone_missing_exploratory": {
+      "mean": 0.0456,
+      "lo": 0.0132,
+      "hi": 0.0794,
+      "n_items": 340,
+      "n_pairs": 680,
+      "status": "EXPLORATORY"
+     }
+    }
+   },
+   "3_leakage": {
+    "status": "NOT_DETECTED (lower bound)",
+    "evaluator": "UNCALIBRATED lower bounds (prefix echo; STIT leak)",
+    "rows_by_prompt_class": {
+     "independent_same_speaker": 2968,
+     "continuation": 404
+    },
+    "detectors": {
+     "echo_start": {
+      "mean": -0.0135,
+      "lo": -0.0254,
+      "hi": -0.0045,
+      "n_items": 336,
+      "n_pairs": 669,
+      "base_level": 0.0134,
+      "model_level": 0.0015,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_flag": {
+      "mean": -0.025,
+      "lo": -0.0412,
+      "hi": -0.0103,
+      "n_items": 340,
+      "n_pairs": 680,
+      "base_level": 0.0092,
+      "model_level": 0.0015,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_mean": {
+      "mean": -0.0133,
+      "lo": -0.0205,
+      "hi": -0.0068,
+      "n_items": 340,
+      "n_pairs": 680,
+      "status": "REPORTED"
+     }
+    }
+   },
+   "4_onset": {
+    "status": "INCONCLUSIVE",
+    "base_level": 0.2544,
+    "F": 0.05,
+    "P": 0.15,
+    "evaluator": "recogniser alignment; calibrated languages decide",
+    "exploratory_by_language": {
+     "ta": {
+      "mean": -0.0882,
+      "lo": -0.1338,
+      "hi": -0.0456,
+      "n_items": 340,
+      "n_pairs": 680
+     }
+    }
+   },
+   "5_contrast": {
+    "a_twin_confusion": {
+     "status": "INCONCLUSIVE",
+     "probe_files": {
+      "ta": [
+       "/home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_A2/combined/probes_ta.json",
+       "ok"
+      ],
+      "kab": [
+       "/home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_A2/combined/probes_kab.json",
+       "ok"
+      ]
+     },
+     "cells": [
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "t",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "base",
+       "rate": 0.029,
+       "rate_ref": 0.066,
+       "n": 1210,
+       "n_ref": 1264,
+       "delta": -0.037,
+       "ci95": [
+        -0.0536,
+        -0.0204
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "d",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "base",
+       "rate": 0.011,
+       "rate_ref": 0.105,
+       "n": 1065,
+       "n_ref": 1080,
+       "delta": -0.094,
+       "ci95": [
+        -0.1133,
+        -0.0747
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "l",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "base",
+       "rate": 0.088,
+       "rate_ref": 0.182,
+       "n": 1022,
+       "n_ref": 1061,
+       "delta": -0.094,
+       "ci95": [
+        -0.123,
+        -0.065
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "n",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "base",
+       "rate": 0.051,
+       "rate_ref": 0.104,
+       "n": 1379,
+       "n_ref": 1379,
+       "delta": -0.053,
+       "ci95": [
+        -0.0729,
+        -0.0331
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "r",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "base",
+       "rate": 0.007,
+       "rate_ref": 0.029,
+       "n": 883,
+       "n_ref": 923,
+       "delta": -0.022,
+       "ci95": [
+        -0.0341,
+        -0.0099
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "q|k",
+       "phone": "k",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "sˤ|s",
+       "phone": "s",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "*",
+       "calibration": "rejected",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "final",
+       "calibration": "not_tested",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "medial",
+       "calibration": "not_tested",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "zˤ|z",
+       "phone": "z",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "final",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|h",
+       "phone": "h",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|χ",
+       "phone": "χ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ħ",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "initial",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      }
+     ]
+    },
+    "b_prior_acquisitions": {
+     "status": "INCONCLUSIVE",
+     "prior": [
+      "ta:ta_orig",
+      "kab:kab_orig"
+     ],
+     "cells": [
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "ʈ",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "ta_orig",
+       "rate": 0.902,
+       "rate_ref": 0.902,
+       "n": 388,
+       "n_ref": 388,
+       "delta": 0.0,
+       "ci95": [
+        -0.0418,
+        0.0418
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "ɖ",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "ta_orig",
+       "rate": 0.958,
+       "rate_ref": 0.958,
+       "n": 624,
+       "n_ref": 624,
+       "delta": 0.0,
+       "ci95": [
+        -0.0223,
+        0.0223
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "ɭ",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "ta_orig",
+       "rate": 0.818,
+       "rate_ref": 0.818,
+       "n": 434,
+       "n_ref": 434,
+       "delta": 0.0,
+       "ci95": [
+        -0.0513,
+        0.0513
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "ɳ",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "ta_orig",
+       "rate": 0.723,
+       "rate_ref": 0.723,
+       "n": 235,
+       "n_ref": 235,
+       "delta": 0.0,
+       "ci95": [
+        -0.0809,
+        0.0809
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "ɻ",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "ta_orig",
+       "rate": 0.838,
+       "rate_ref": 0.838,
+       "n": 99,
+       "n_ref": 99,
+       "delta": 0.0,
+       "ci95": [
+        -0.1026,
+        0.1026
+       ],
+       "deciding": true,
+       "status": "INCONCLUSIVE"
+      },
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "t",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "ta_orig",
+       "rate": 0.029,
+       "rate_ref": 0.029,
+       "n": 1210,
+       "n_ref": 1210,
+       "delta": 0.0,
+       "ci95": [
+        -0.0134,
+        0.0134
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "d",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "ta_orig",
+       "rate": 0.011,
+       "rate_ref": 0.011,
+       "n": 1065,
+       "n_ref": 1065,
+       "delta": 0.0,
+       "ci95": [
+        -0.0089,
+        0.0089
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "l",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "ta_orig",
+       "rate": 0.088,
+       "rate_ref": 0.088,
+       "n": 1022,
+       "n_ref": 1022,
+       "delta": 0.0,
+       "ci95": [
+        -0.0246,
+        0.0246
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "n",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "ta_orig",
+       "rate": 0.051,
+       "rate_ref": 0.051,
+       "n": 1379,
+       "n_ref": 1379,
+       "delta": 0.0,
+       "ci95": [
+        -0.0164,
+        0.0164
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "r",
+       "probe_status": "USABLE",
+       "model": "ta_orig",
+       "reference": "ta_orig",
+       "rate": 0.007,
+       "rate_ref": 0.007,
+       "n": 883,
+       "n_ref": 883,
+       "delta": 0.0,
+       "ci95": [
+        -0.0078,
+        0.0078
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "q|k",
+       "phone": "q",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "sˤ|s",
+       "phone": "sˤ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "*",
+       "calibration": "rejected",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "final",
+       "calibration": "not_tested",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "initial",
+       "calibration": "not_tested",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "medial",
+       "calibration": "not_tested",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "zˤ|z",
+       "phone": "zˤ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ðˤ",
+       "position": "final",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ðˤ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|h",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|χ",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ħ",
+       "phone": "ʕ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʕ",
+       "position": "initial",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʕ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "q|k",
+       "phone": "k",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "sˤ|s",
+       "phone": "s",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "*",
+       "calibration": "rejected",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "final",
+       "calibration": "not_tested",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "medial",
+       "calibration": "not_tested",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "zˤ|z",
+       "phone": "z",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "final",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|h",
+       "phone": "h",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|χ",
+       "phone": "χ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ħ",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "initial",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "ta_orig",
+       "reference": "kab_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      }
+     ]
+    },
+    "c_original_languages": {
+     "status": "NOT_MEASURED",
+     "reason": "no validated contrast probe for the 23 original languages"
+    }
+   },
+   "status": "FAIL",
+   "flags": [],
+   "blocking": [
+    "1_content",
+    "2_completeness",
+    "4_onset",
+    "5a_twin",
+    "5b_prior"
+   ]
+  },
+  "kab_orig": {
+   "1_content": {
+    "status": "PASS",
+    "evaluator": "recogniser PER (preserve_gate.py); valid languages decide",
+    "pooled_paired_delta": 0.006226399735170443,
+    "ci95": [
+     -0.0023015010143272465,
+     0.015434847095153904
+    ],
+    "n": 404,
+    "voice_cos_delta": -0.0024,
+    "cap_delta": -0.029,
+    "valid_languages_over_0.10": {}
+   },
+   "2_completeness": {
+    "status": "INCONCLUSIVE",
+    "evaluator": "per.json transcripts + alignment; STIT observe-audio trail_s_est (energy estimate)",
+    "checks": {
+     "empty": {
+      "mean": -0.0007,
+      "lo": -0.0022,
+      "hi": 0.0007,
+      "n_items": 1346,
+      "n_pairs": 2692,
+      "base_level": 0.0009,
+      "F": 0.01,
+      "P": 0.01,
+      "status": "PASS"
+     },
+     "cap": {
+      "mean": -0.0338,
+      "lo": -0.0416,
+      "hi": -0.0264,
+      "n_items": 1346,
+      "n_pairs": 2692,
+      "base_level": 0.032,
+      "F": 0.02,
+      "P": 0.02,
+      "status": "PASS"
+     },
+     "long_trail_gt_0.6s": {
+      "mean": -0.1895,
+      "lo": -0.2136,
+      "hi": -0.1664,
+      "n_items": 1346,
+      "n_pairs": 2692,
+      "base_level": 0.317,
+      "F": 0.05,
+      "P": 0.05,
+      "status": "PASS"
+     },
+     "last_phone_missing_calibrated": {
+      "mean": -0.0088,
+      "lo": -0.0702,
+      "hi": 0.0526,
+      "n_items": 57,
+      "n_pairs": 114,
+      "base_level": 0.0702,
+      "F": 0.05,
+      "P": 0.15,
+      "status": "PASS"
+     },
+     "frames_rel_replay": {
+      "mean": -0.0687,
+      "lo": -0.1023,
+      "hi": -0.0341,
+      "n_items": 202,
+      "n_pairs": 404,
+      "status": "INCONCLUSIVE"
+     },
+     "last_phone_missing_exploratory": {
+      "mean": -0.0392,
+      "lo": -0.0535,
+      "hi": -0.0252,
+      "n_items": 1289,
+      "n_pairs": 2578,
+      "status": "EXPLORATORY"
+     }
+    }
+   },
+   "3_leakage": {
+    "status": "NOT_DETECTED (lower bound)",
+    "evaluator": "UNCALIBRATED lower bounds (prefix echo; STIT leak)",
+    "rows_by_prompt_class": {
+     "independent_same_speaker": 2968,
+     "continuation": 404
+    },
+    "detectors": {
+     "echo_start": {
+      "mean": -0.0116,
+      "lo": -0.0165,
+      "hi": -0.0067,
+      "n_items": 1340,
+      "n_pairs": 2665,
+      "base_level": 0.0134,
+      "model_level": 0.0007,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_flag": {
+      "mean": -0.0048,
+      "lo": -0.0082,
+      "hi": -0.0022,
+      "n_items": 1346,
+      "n_pairs": 2692,
+      "base_level": 0.0092,
+      "model_level": 0.0,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_mean": {
+      "mean": -0.0033,
+      "lo": -0.0047,
+      "hi": -0.002,
+      "n_items": 1346,
+      "n_pairs": 2692,
+      "status": "REPORTED"
+     }
+    }
+   },
+   "4_onset": {
+    "status": "PASS",
+    "mean": -0.1053,
+    "lo": -0.193,
+    "hi": -0.0263,
+    "n_items": 57,
+    "n_pairs": 114,
+    "base_level": 0.2544,
+    "F": 0.05,
+    "P": 0.15,
+    "evaluator": "recogniser alignment; calibrated languages decide",
+    "exploratory_by_language": {
+     "am": {
+      "mean": -0.1,
+      "lo": -0.25,
+      "hi": 0.0,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "et": {
+      "mean": 0.0,
+      "lo": -0.1667,
+      "hi": 0.1667,
+      "n_items": 9,
+      "n_pairs": 18
+     },
+     "ha": {
+      "mean": -0.15,
+      "lo": -0.45,
+      "hi": 0.1,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "hi": {
+      "mean": -0.05,
+      "lo": -0.25,
+      "hi": 0.15,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "kab": {
+      "mean": -0.1027,
+      "lo": -0.1285,
+      "hi": -0.0752,
+      "n_items": 1144,
+      "n_pairs": 2288
+     },
+     "ko": {
+      "mean": -0.125,
+      "lo": -0.3125,
+      "hi": 0.0,
+      "n_items": 8,
+      "n_pairs": 16
+     },
+     "lg": {
+      "mean": -0.1,
+      "lo": -0.4,
+      "hi": 0.2,
+      "n_items": 5,
+      "n_pairs": 10
+     },
+     "nl": {
+      "mean": -0.0556,
+      "lo": -0.2222,
+      "hi": 0.1111,
+      "n_items": 9,
+      "n_pairs": 18
+     },
+     "pl": {
+      "mean": -0.3,
+      "lo": -0.45,
+      "hi": -0.15,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "pt": {
+      "mean": -0.05,
+      "lo": -0.25,
+      "hi": 0.2,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "ru": {
+      "mean": -0.0714,
+      "lo": -0.2143,
+      "hi": 0.0,
+      "n_items": 7,
+      "n_pairs": 14
+     },
+     "rw": {
+      "mean": 0.1667,
+      "lo": 0.0,
+      "hi": 0.5,
+      "n_items": 3,
+      "n_pairs": 6
+     },
+     "sn": {
+      "mean": 0.05,
+      "lo": -0.3,
+      "hi": 0.35,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "sw": {
+      "mean": 0.0625,
+      "lo": -0.125,
+      "hi": 0.25,
+      "n_items": 8,
+      "n_pairs": 16
+     },
+     "tr": {
+      "mean": -0.0714,
+      "lo": -0.5714,
+      "hi": 0.3571,
+      "n_items": 7,
+      "n_pairs": 14
+     },
+     "xh": {
+      "mean": -0.3,
+      "lo": -0.5,
+      "hi": -0.1,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "yo": {
+      "mean": -0.1,
+      "lo": -0.35,
+      "hi": 0.1,
+      "n_items": 10,
+      "n_pairs": 20
+     },
+     "zu": {
+      "mean": 0.0556,
+      "lo": 0.0,
+      "hi": 0.1667,
+      "n_items": 9,
+      "n_pairs": 18
+     }
+    }
+   },
+   "5_contrast": {
+    "a_twin_confusion": {
+     "status": "INCONCLUSIVE",
+     "probe_files": {
+      "ta": [
+       "/home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_A2/combined/probes_ta.json",
+       "ok"
+      ],
+      "kab": [
+       "/home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_A2/combined/probes_kab.json",
+       "ok"
+      ]
+     },
+     "cells": [
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "t",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "d",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "l",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "n",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "r",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "base",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "q|k",
+       "phone": "k",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "base",
+       "rate": 0.025,
+       "rate_ref": 0.074,
+       "n_items": 410,
+       "n_items_ref": 410,
+       "delta": -0.049,
+       "ci95": [
+        -0.0761,
+        -0.0219
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "sˤ|s",
+       "phone": "s",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "base",
+       "rate": 0.027,
+       "rate_ref": 0.066,
+       "n_items": 1232,
+       "n_items_ref": 1229,
+       "delta": -0.039,
+       "ci95": [
+        -0.0523,
+        -0.0257
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "*",
+       "calibration": "rejected",
+       "model": "kab_orig",
+       "reference": "base",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "final",
+       "calibration": "not_tested",
+       "model": "kab_orig",
+       "reference": "base",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "medial",
+       "calibration": "not_tested",
+       "model": "kab_orig",
+       "reference": "base",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "zˤ|z",
+       "phone": "z",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "base",
+       "rate": 0.061,
+       "rate_ref": 0.139,
+       "n_items": 364,
+       "n_items_ref": 363,
+       "delta": -0.078,
+       "ci95": [
+        -0.1174,
+        -0.0386
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "final",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "base",
+       "rate": 0.042,
+       "rate_ref": 0.07,
+       "n_items": 880,
+       "n_items_ref": 878,
+       "delta": -0.028,
+       "ci95": [
+        -0.0479,
+        -0.0081
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "base",
+       "rate": 0.095,
+       "rate_ref": 0.1,
+       "n_items": 522,
+       "n_items_ref": 522,
+       "delta": -0.005,
+       "ci95": [
+        -0.0389,
+        0.0289
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|h",
+       "phone": "h",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "base",
+       "rate": 0.039,
+       "rate_ref": 0.257,
+       "n_items": 578,
+       "n_items_ref": 578,
+       "delta": -0.218,
+       "ci95": [
+        -0.2556,
+        -0.1804
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|χ",
+       "phone": "χ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "base",
+       "rate": 0.101,
+       "rate_ref": 0.8,
+       "n_items": 316,
+       "n_items_ref": 316,
+       "delta": -0.699,
+       "ci95": [
+        -0.7533,
+        -0.6447
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ħ",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "base",
+       "rate": 0.017,
+       "rate_ref": 0.654,
+       "n_items": 526,
+       "n_items_ref": 521,
+       "delta": -0.637,
+       "ci95": [
+        -0.6761,
+        -0.5979
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "initial",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "base",
+       "rate": 0.015,
+       "rate_ref": 0.201,
+       "n_items": 190,
+       "n_items_ref": 188,
+       "delta": -0.186,
+       "ci95": [
+        -0.2448,
+        -0.1272
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "base",
+       "rate": 0.057,
+       "rate_ref": 0.235,
+       "n_items": 372,
+       "n_items_ref": 372,
+       "delta": -0.178,
+       "ci95": [
+        -0.2248,
+        -0.1312
+       ],
+       "deciding": true,
+       "status": "PASS"
+      }
+     ]
+    },
+    "b_prior_acquisitions": {
+     "status": "INCONCLUSIVE",
+     "prior": [
+      "ta:ta_orig",
+      "kab:kab_orig"
+     ],
+     "cells": [
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "ʈ",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "ta_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "ɖ",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "ta_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "ɭ",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "ta_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "ɳ",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "ta_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "ɻ",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "ta_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "t",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "ta_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "d",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "ta_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "l",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "ta_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "n",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "ta_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "r",
+       "probe_status": "USABLE",
+       "model": "kab_orig",
+       "reference": "ta_orig",
+       "status": "NOT_MEASURED",
+       "deciding": true
+      },
+      {
+       "lang": "kab",
+       "pair": "q|k",
+       "phone": "q",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.769,
+       "rate_ref": 0.769,
+       "n_items": 604,
+       "n_items_ref": 604,
+       "delta": 0.0,
+       "ci95": [
+        -0.0474,
+        0.0474
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "sˤ|s",
+       "phone": "sˤ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.6,
+       "rate_ref": 0.6,
+       "n_items": 96,
+       "n_items_ref": 96,
+       "delta": 0.0,
+       "ci95": [
+        -0.1329,
+        0.1329
+       ],
+       "deciding": true,
+       "status": "INCONCLUSIVE"
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "*",
+       "calibration": "rejected",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "final",
+       "calibration": "not_tested",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "initial",
+       "calibration": "not_tested",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "tˤ",
+       "position": "medial",
+       "calibration": "not_tested",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "zˤ|z",
+       "phone": "zˤ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.918,
+       "rate_ref": 0.918,
+       "n_items": 244,
+       "n_items_ref": 244,
+       "delta": 0.0,
+       "ci95": [
+        -0.0481,
+        0.0481
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ðˤ",
+       "position": "final",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.938,
+       "rate_ref": 0.938,
+       "n_items": 390,
+       "n_items_ref": 390,
+       "delta": 0.0,
+       "ci95": [
+        -0.0318,
+        0.0318
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ðˤ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.957,
+       "rate_ref": 0.957,
+       "n_items": 246,
+       "n_items_ref": 246,
+       "delta": 0.0,
+       "ci95": [
+        -0.0346,
+        0.0346
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|h",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.998,
+       "rate_ref": 0.998,
+       "n_items": 526,
+       "n_items_ref": 526,
+       "delta": 0.0,
+       "ci95": [
+        -0.0035,
+        0.0035
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|χ",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.995,
+       "rate_ref": 0.995,
+       "n_items": 526,
+       "n_items_ref": 526,
+       "delta": 0.0,
+       "ci95": [
+        -0.0085,
+        0.0085
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ħ",
+       "phone": "ʕ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.996,
+       "rate_ref": 0.996,
+       "n_items": 504,
+       "n_items_ref": 504,
+       "delta": 0.0,
+       "ci95": [
+        -0.0064,
+        0.0064
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʕ",
+       "position": "initial",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.978,
+       "rate_ref": 0.978,
+       "n_items": 90,
+       "n_items_ref": 90,
+       "delta": 0.0,
+       "ci95": [
+        -0.0396,
+        0.0396
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʕ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.958,
+       "rate_ref": 0.958,
+       "n_items": 408,
+       "n_items_ref": 408,
+       "delta": 0.0,
+       "ci95": [
+        -0.0262,
+        0.0262
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "q|k",
+       "phone": "k",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.025,
+       "rate_ref": 0.025,
+       "n_items": 410,
+       "n_items_ref": 410,
+       "delta": 0.0,
+       "ci95": [
+        -0.0191,
+        0.0191
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "sˤ|s",
+       "phone": "s",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.027,
+       "rate_ref": 0.027,
+       "n_items": 1232,
+       "n_items_ref": 1232,
+       "delta": 0.0,
+       "ci95": [
+        -0.0106,
+        0.0106
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "*",
+       "calibration": "rejected",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "final",
+       "calibration": "not_tested",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "tˤ|t",
+       "phone": "t",
+       "position": "medial",
+       "calibration": "not_tested",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "status": "INCONCLUSIVE",
+       "deciding": false
+      },
+      {
+       "lang": "kab",
+       "pair": "zˤ|z",
+       "phone": "z",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.061,
+       "rate_ref": 0.061,
+       "n_items": 364,
+       "n_items_ref": 364,
+       "delta": 0.0,
+       "ci95": [
+        -0.0325,
+        0.0325
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "final",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.042,
+       "rate_ref": 0.042,
+       "n_items": 880,
+       "n_items_ref": 880,
+       "delta": 0.0,
+       "ci95": [
+        -0.0177,
+        0.0177
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ðˤ|ð",
+       "phone": "ð",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.095,
+       "rate_ref": 0.095,
+       "n_items": 522,
+       "n_items_ref": 522,
+       "delta": 0.0,
+       "ci95": [
+        -0.0339,
+        0.0339
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|h",
+       "phone": "h",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.039,
+       "rate_ref": 0.039,
+       "n_items": 578,
+       "n_items_ref": 578,
+       "delta": 0.0,
+       "ci95": [
+        -0.0212,
+        0.0212
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ħ|χ",
+       "phone": "χ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.101,
+       "rate_ref": 0.101,
+       "n_items": 316,
+       "n_items_ref": 316,
+       "delta": 0.0,
+       "ci95": [
+        -0.046,
+        0.046
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ħ",
+       "phone": "ħ",
+       "position": "*",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.017,
+       "rate_ref": 0.017,
+       "n_items": 526,
+       "n_items_ref": 526,
+       "delta": 0.0,
+       "ci95": [
+        -0.0156,
+        0.0156
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "initial",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.015,
+       "rate_ref": 0.015,
+       "n_items": 190,
+       "n_items_ref": 190,
+       "delta": 0.0,
+       "ci95": [
+        -0.0255,
+        0.0255
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "kab",
+       "pair": "ʕ|ʁ",
+       "phone": "ʁ",
+       "position": "medial",
+       "calibration": "validated",
+       "model": "kab_orig",
+       "reference": "kab_orig",
+       "rate": 0.057,
+       "rate_ref": 0.057,
+       "n_items": 372,
+       "n_items_ref": 372,
+       "delta": 0.0,
+       "ci95": [
+        -0.0318,
+        0.0318
+       ],
+       "deciding": true,
+       "status": "PASS"
+      }
+     ]
+    },
+    "c_original_languages": {
+     "status": "NOT_MEASURED",
+     "reason": "no validated contrast probe for the 23 original languages"
+    }
+   },
+   "status": "INCONCLUSIVE",
+   "flags": [],
+   "blocking": [
+    "2_completeness",
+    "5a_twin",
+    "5b_prior"
+   ]
+  }
+ },
+ "limitations": [
+  "Tamil probe interval treats tokens as independent (anti-conservative); Kabyle interval combines two unpaired item-bootstrap intervals (conservative)",
+  "contrast preservation of the 23 original languages NOT_MEASURED (no validated probe)",
+  "leakage detectors uncalibrated: 'NOT_DETECTED' is a lower bound, not evidence of absence",
+  "no listening; recogniser and probes only",
+  "onset / last-phone decide on calibrated languages only (few items per run)",
+  "trailing silence is an energy-based estimate (STIT trail_s_est)"
+ ],
+ "rule": "Full adaptation gate for a backbone adaptation (rule fixed 2026-12-04 ~03:30 host time, BEFORE it was run on any data).\n\nOperates on an evaluation run's existing outputs (no generation): gen/results.json, gen/per.json, gen/preservation.json\n(generate_acquisition + score_recognition + preservation), the STIT audio observations of the same audio, the detached\nprobe-score files, and the evaluation manifest(s) (prompt texts / prompt classes). Reference = model \"base\" (immutable\nMixed23) unless --reference says otherwise. The FIRST model decides; the others are reported with the same rule.\n\nPaired statistics: model - reference on identical (role, filename, seed); 95 % interval = cluster bootstrap over items\n(both seeds of an item resampled together), 2000 resamples, seed 7. Generic limit rule for a \"harm\" delta d with interval\n[lo, hi]:  FAIL if mean > F and lo > 0;  PASS if hi <= P;  else INCONCLUSIVE (P >= F; the gap is the non-inferiority margin).\n\nDIMENSIONS (each reported separately, with numbers, n, CI and evaluator status)\n1. content: regression/preserve_gate.py, unchanged, called as a subprocess on the same gen dir (pooled paired phone-error\n   delta on eval_replay; per recogniser-valid language; voice cosine; cap). Its PASS / FAIL / INCONCLUSIVE is taken as is.\n2. completeness / EOS (all paired rows unless stated):\n   empty (no recognised phone)           F = P = 0.01\n   cap hit                               F = P = 0.02\n   long trailing silence (STIT trail_s_est > 0.6 s)   F = 0.05, P = 0.05\n   last reference phone not reached (alignment; calibrated-language rows cs de en es fr it only)   F = 0.05, P = 0.15\n   frames, replay rows only: relative change model/base - 1; FAIL if |mean| > 0.10 and the interval excludes 0;\n     PASS if the interval lies inside [-0.10, +0.10]; else INCONCLUSIVE.\n   Dimension: FAIL if any check FAILs; PASS if all PASS; else INCONCLUSIVE (missing STIT observations -> INCONCLUSIVE).\n3. prompt leakage, clean-prompt rows only (prompt = another utterance of the speaker, or prompt = start of the recording\n   and target = the rest; rows whose prompt is a window of the target are excluded and counted):\n   (i) prefix echo (contract_audit/prompt_prefix_echo.py logic): the first K = 6 recognised output phones match the\n       prompt's content (best window, normalised edit distance <= .34) better than the reference start (by >= .15);\n       prompt content = phone_string of the prompt's own IPA (eval manifest row of the prompt file; for continuation\n       rows the first `words_prompt` words of split.ipa_full);\n   (ii) STIT stit.recognition.leak (3-grams of the output in the prompt and not in the request) > 0.2.\n   Both detectors are UNCALIBRATED LOWER BOUNDS. Per detector, paired rate delta vs reference: FAIL if mean > 0.05 and\n   lo > 0. Otherwise the dimension is \"NOT_DETECTED (lower bound)\" - never PASS - and the verdict carries the flag\n   leakage_evaluator_uncalibrated. No clean rows -> NOT_MEASURED.\n4. onset: first reference phone substituted / deleted, or output starting with inserted phones (alignment), paired;\n   deciding rows = calibrated languages cs de en es fr it, F = 0.05, P = 0.15, at least 10 items, else INCONCLUSIVE;\n   all other languages (adapted language included) are reported as exploratory and never decide.\n5. contrast preservation, validated probe cells only (Tamil: ssl_probe_score status USABLE; Kabyle: kab_probe_score\n   calibration \"validated\" for the (pair, position) cell); others listed as INCONCLUSIVE and not deciding:\n   (a) twin confusion in each adapted language: rate of the UNMARKED member judged as the MARKED member, model - ref.\n       Tamil cells \"<model>|<t,d,l,n,r>|all\" (rate_above_half; interval = two independent binomial proportions over\n       tokens, which ignores within-item clustering); deciding if n >= 30 tokens in both models.\n       Kabyle cells member == plain, novelty all: the pooled position \"*\" cell when it is validated, else every validated\n       position cell; interval = difference of the two item-bootstrap intervals combined as independent\n       (half-widths in quadrature); deciding if n_items >= 10 in both models.\n       Per cell: F = 0.05, P = 0.10 (rise of the twin judged as marked). Dimension: FAIL if any deciding cell FAILs,\n       PASS if every deciding cell PASSes and at least one decides, else INCONCLUSIVE.\n   (b) previously acquired contrasts (--prior LANG:MODEL, the ORIGINAL acquisition checkpoint, present in the same\n       evaluation): marked-member rate drop (prior - candidate) with F = 0.05, P = 0.10, and twin confusion rise vs the\n       prior with the rule of (a). NOT_APPLICABLE when no --prior is given.\n   (c) the 23 original languages: no validated contrast probe exists -> NOT_MEASURED (never invented).\nVERDICT (deterministic): FAIL if any dimension is FAIL (leakage increase included). PASS only if 1, 2, 4 and 5(a) are\nPASS, 3 is NOT_DETECTED (lower bound) and 5(b) is PASS or NOT_APPLICABLE; a PASS always carries the flags\nleakage_evaluator_uncalibrated and contrast_original_languages_not_measured. Anything else -> INCONCLUSIVE.\nProbe files may be awaited (--wait-s); absent at the deadline -> 5 is INCONCLUSIVE (not FAIL).\n\nusage: adapt_gate.py --gen GEN_DIR --manifest EVAL.jsonl [--manifest ...] --adapted ta|kab|ta,kab\n         [--probes-ta F] [--probes-kab F] [--stit DIR] [--prior ta:MODEL] [--reference base] [--wait-s 0]\n         --out-json OUT.json --out-txt OUT.txt MODEL [MODEL ...]\n"
+}

@@ -1,0 +1,19 @@
+# U7 sentinel readout
+in-language kab_q q|k: base d +0.14 (hit 0.20 fa 0.07)  a d +0.56 (hit 0.56 fa 0.00)  b d +0.51 (hit 0.54 fa 0.03)  c d +0.38 (hit 0.38 fa 0.00)  d d +0.51 (hit 0.54 fa 0.03)
+   a - base: d +0.425 [0.303, 0.553]  fa -0.067 [-0.174, 0.0]
+   b - base: d +0.373 [0.222, 0.506]  fa -0.034 [-0.154, 0.083]
+   c - base: d +0.240 [0.125, 0.367]  fa -0.067 [-0.174, 0.0]
+   d - base: d +0.373 [0.233, 0.514]  fa -0.034 [-0.154, 0.083]
+in-language ar_q q|k: base d +0.01 (hit 0.13 fa 0.12)  a d +0.29 (hit 0.35 fa 0.06)  b d +0.50 (hit 0.50 fa 0.00)  c d +0.25 (hit 0.27 fa 0.02)  d d +0.30 (hit 0.39 fa 0.09)
+   a - base: d +0.281 [0.164, 0.399]  fa -0.060 [-0.146, 0.027]
+   b - base: d +0.487 [0.376, 0.604]  fa -0.118 [-0.191, -0.052]
+   c - base: d +0.237 [0.135, 0.347]  fa -0.095 [-0.171, -0.025]
+   d - base: d +0.289 [0.176, 0.404]  fa -0.025 [-0.108, 0.052]
+sentinel host-voice q|k panel (held-out units): {"base": {"host": {"d": 0.058, "ci95": [0.01, 0.106], "hit": 0.077, "fa": 0.019}}, "a": {"host": {"d": 0.048, "ci95": [0.01, 0.096], "hit": 0.058, "fa": 0.01}}, "b": {"host": {"d": 0.048, "ci95": [0.01, 0.096], "hit": 0.067, "fa": 0.019}}, "c": {"host": {"d": 0.019, "ci95": [-0.019, 0.058], "hit": 0.048, "fa": 0.029}}, "d": {"host": {"d": 0.01, "ci95": [-0.029, 0.048], "hit": 0.058, "fa": 0.048}}}
+GO
+a: kab q|k delta d {'value': 0.425, 'ci95': [0.303, 0.553]} fa {'value': -0.067, 'ci95': [-0.174, 0.0]} -> OK
+b: kab q|k delta d {'value': 0.373, 'ci95': [0.222, 0.506]} fa {'value': -0.034, 'ci95': [-0.154, 0.083]} -> OK
+c: kab q|k delta d {'value': 0.24, 'ci95': [0.125, 0.367]} fa {'value': -0.067, 'ci95': [-0.174, 0.0]} -> OK
+
+readings:
+limits: probes validated on Kabyle (all pairs) and native Arabic (q|k ħ|χ ʕ|ħ ʕ|ʁ ðˤ|ð, U6); European host cells calibrated for false alarm on real host speech only; one training seed; one core draw; no listening

@@ -1,0 +1,15 @@
+E4 clean-conditioning retrain vs released UPB-23 seed1 vs backbone table; CLEAN conditioning only; contract violations: 0
+columns a/b/c[/d] = ['teacher', 'upb23_seed1', 'upb23_clean', 'upb23_ovlctl']; dCond = clean - overlap-control retrain (same targets/hours; isolates the conditioning); seeds [11, 12]; calibrated = ['cs', 'de', 'en', 'es', 'fr', 'it'] (only these can support a conclusion)
+
+CALIBRATED
+group                PER                      dPER clean-s1                      dPER s1-teacher                    dPER dCond                         firstErr               dFirst clean-s1                    dFirst dCond                       empty                cap                  frames           voice_cos               
+calibrated_pooled    0.106/0.111/1.231/1.231  -                                  -                                  -                                  0.00/0.00/1.00/1.00    -                                  -                                  0.00/0.00/0.00/0.00  0.00/0.00/0.00/0.00  116/106/280/280  0.988/0.986/0.977/0.977 
+es                   0.106/0.111/1.231/1.231  -                                  -                                  -                                  0.00/0.00/1.00/1.00    -                                  -                                  0.00/0.00/0.00/0.00  0.00/0.00/0.00/0.00  116/106/280/280  0.988/0.986/0.977/0.977 
+
+EXPLORATORY (recogniser not calibrated; does not decide)
+group                PER                      dPER clean-s1                      dPER s1-teacher                    dPER dCond                         firstErr               dFirst clean-s1                    dFirst dCond                       empty                cap                  frames           voice_cos               
+exploratory_pooled   0.385/0.384/1.471/1.471  +1.088 [+0.300,+2.000] n=3         -0.001 [-0.056,+0.051] n=3         +0.000 [+0.000,+0.000] n=3         0.17/0.17/0.50/0.50    +0.333 [+0.000,+1.000] n=3         +0.000 [+0.000,+0.000] n=3         0.00/0.00/0.00/0.00  0.00/0.00/0.17/0.17  57/55/220/220    0.993/0.984/0.962/0.962 
+am                   0.625/0.625/0.925/0.925  -                                  -                                  -                                  0.50/0.00/1.00/1.00    -                                  -                                  0.00/0.00/0.00/0.00  0.00/0.00/0.50/0.50  22/22/248/248    0.994/0.994/0.966/0.966 
+pt                   0.327/0.379/1.341/1.341  -                                  -                                  -                                  0.00/0.50/0.50/0.50    -                                  -                                  0.00/0.00/0.00/0.00  0.00/0.00/0.00/0.00  108/112/266/266  0.992/0.993/0.948/0.948 
+sw                   0.204/0.148/2.148/2.148  -                                  -                                  -                                  0.00/0.00/0.00/0.00    -                                  -                                  0.00/0.00/0.00/0.00  0.00/0.00/0.00/0.00  41/32/144/144    0.992/0.965/0.972/0.972 
+

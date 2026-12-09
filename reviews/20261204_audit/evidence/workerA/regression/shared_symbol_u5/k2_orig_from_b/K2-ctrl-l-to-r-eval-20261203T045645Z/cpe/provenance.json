@@ -1,0 +1,23 @@
+{
+  "id": "K2-ctrl-l-to-r-eval",
+  "worker": "dgx2",
+  "run_id": "K2-ctrl-l-to-r-eval-20261203T045645Z",
+  "started_at": "2026-12-03T03:56:45.494521+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "EXTRA='--allow-shared-readers --probe' DATA=/home/gabriele/fable-upb-staging/data/ctrl/l_to_r ITEMS=96 bash /home/gabriele/fable-upb-staging/jobs/cpe_eval2.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-ctrl-l-to-r-eval-20261203T045645Z r l upb23_s1=/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed1 upb23_s2=/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed2",
+  "env_keys": [],
+  "timeout_s": 10800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-03T04:13:11.783954+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "INCONCLUSIVE",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-ctrl-l-to-r-eval-20261203T045645Z/results.json",
+  "result_sha256": "df1501c12831e50612c452602c7bd071954b1911856b98d1df328ca66b52ecbb",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

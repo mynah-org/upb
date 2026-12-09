@@ -1,0 +1,89 @@
+{
+ "labelled": {
+  "fit|ta_short|ok": 2
+ },
+ "replay": {
+  "fit|ALL|all|adapted": {
+   "orig": {
+    "n": 2,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.19
+   },
+   "refit": {
+    "n": 2,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": -0.01
+   }
+  },
+  "fit|ALL|all|all": {
+   "orig": {
+    "n": 2,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.19
+   },
+   "refit": {
+    "n": 2,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": -0.01
+   }
+  },
+  "fit|ALL|cfg2|all": {
+   "orig": {
+    "n": 2,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.19
+   },
+   "refit": {
+    "n": 2,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": -0.01
+   }
+  },
+  "fit|ta_short|all|all": {
+   "orig": {
+    "n": 2,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.19
+   },
+   "refit": {
+    "n": 2,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": -0.01
+   }
+  },
+  "fit|ta_short|cfg2|adapted": {
+   "orig": {
+    "n": 2,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": 0.19
+   },
+   "refit": {
+    "n": 2,
+    "early": 0.0,
+    "late_gt_0.6s": 0.0,
+    "never": 0,
+    "median_delay_s": -0.01
+   }
+  }
+ },
+ "l2": "1e-3",
+ "tool": "/home/gabriele/frankenstein-lab/code-px-langemb/labs/phoneme_tts/eos_head_refit.py"
+}

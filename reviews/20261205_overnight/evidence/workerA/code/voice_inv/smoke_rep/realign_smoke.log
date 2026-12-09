@@ -1,0 +1,8 @@
+merged check True rows 24 missing 0
+PREFLIGHT_OK
+        "samples": 192
+      }
+    }
+  }
+}
+status COMPLETE elapsed_s 60.88537383079529 gpu_wall_s 231

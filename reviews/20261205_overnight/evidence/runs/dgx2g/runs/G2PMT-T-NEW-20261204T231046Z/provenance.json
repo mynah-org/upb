@@ -1,0 +1,23 @@
+{
+  "id": "G2PMT-T-NEW",
+  "worker": "dgx2g",
+  "run_id": "G2PMT-T-NEW-20261204T231046Z",
+  "started_at": "2026-12-04T22:10:46.657472+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/g2p_microtrain/run_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2g/runs/G2PMT-T-NEW-20261204T231046Z g2pmt-T-NEW",
+  "env_keys": [],
+  "timeout_s": 14400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T22:59:55.272889+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2g/runs/G2PMT-T-NEW-20261204T231046Z/results.json",
+  "result_sha256": "685858e4474d55cf468d8a34e02eb66c77d7830d3e1700e3f817ba0fbc8b023e",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

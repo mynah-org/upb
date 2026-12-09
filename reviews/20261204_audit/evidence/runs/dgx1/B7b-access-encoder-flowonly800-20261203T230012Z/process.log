@@ -1,0 +1,28 @@
+{
+  "id": "B7b-access-encoder-flowonly800",
+  "worker": "dgx1",
+  "run_id": "B7b-access-encoder-flowonly800-20261203T230012Z",
+  "started_at": "2026-12-03T22:00:12.953368+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "UPB_TRIM_SILENCE=0.10,0.15 bash /home/gabriele/fable-upb-staging/jobs/cpe_flowonly.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/B7b-access-encoder-flowonly800-20261203T230012Z /home/gabriele/fable-upb-staging/data/ta2_realign 800",
+  "env_keys": [],
+  "timeout_s": 10800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 72"
+  ]
+}
+
+$ UPB_TRIM_SILENCE=0.10,0.15 bash /home/gabriele/fable-upb-staging/jobs/cpe_flowonly.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/B7b-access-encoder-flowonly800-20261203T230012Z /home/gabriele/fable-upb-staging/data/ta2_realign 800
+
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+        "samples": 192
+      }
+    }
+  }
+}

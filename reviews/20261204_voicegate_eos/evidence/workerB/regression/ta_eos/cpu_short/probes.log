@@ -1,0 +1,82 @@
+0 552
+100 552
+200 552
+300 552
+400 552
+500 552
+
+ɭ|l  layer 12  held-out AUC 0.938  USABLE
+  base          ɭ seen_ 1.00 (n 2)  l seen_ 0.26 (n 31)
+  lora1500      ɭ seen_ 1.00 (n 2)  l seen_ 0.10 (n 38)
+  lora1500_n10  ɭ seen_ 1.00 (n 2)  l seen_ 0.12 (n 41)
+  lora1500_n5   ɭ seen_ 1.00 (n 2)  l seen_ 0.12 (n 41)
+  lora4000      ɭ seen_ 1.00 (n 2)  l seen_ 0.00 (n 32)
+  lora4000_n10  ɭ seen_ 1.00 (n 2)  l seen_ 0.03 (n 35)
+  lora4000_n20  ɭ seen_ 1.00 (n 2)  l seen_ 0.08 (n 38)
+  lora4000_n5   ɭ seen_ 1.00 (n 2)  l seen_ 0.03 (n 35)
+  lora500       l seen_ 0.25 (n 16)
+  lora500_n10   ɭ seen_ 1.00 (n 2)  l seen_ 0.11 (n 35)
+  real_speech   ɭ seen_ 1.00 (n 1)  l seen_ 0.00 (n 24)
+  replay1500    l seen_ 0.33 (n 6)
+  replay1500_n10ɭ seen_ 1.00 (n 2)  l seen_ 0.23 (n 35)
+
+ʈ|t  layer 12  held-out AUC 0.993  USABLE
+  base          ʈ seen_ 0.79 (n 14)  t seen_ 0.00 (n 6)  t novel 0.00 (n 2)
+  lora1500      ʈ seen_ 1.00 (n 8)  t seen_ 0.00 (n 8)  t novel 0.00 (n 2)
+  lora1500_n10  ʈ seen_ 1.00 (n 8)  t seen_ 0.00 (n 8)  t novel 0.00 (n 2)
+  lora1500_n5   ʈ seen_ 1.00 (n 8)  t seen_ 0.00 (n 8)  t novel 0.00 (n 2)
+  lora4000      ʈ seen_ 1.00 (n 9)  t seen_ 0.12 (n 8)  t novel 0.00 (n 2)
+  lora4000_n10  ʈ seen_ 1.00 (n 9)  t seen_ 0.12 (n 8)  t novel 0.00 (n 2)
+  lora4000_n20  ʈ seen_ 0.91 (n 11)  t seen_ 0.12 (n 8)  t novel 0.00 (n 2)
+  lora4000_n5   ʈ seen_ 1.00 (n 9)  t seen_ 0.12 (n 8)  t novel 0.00 (n 2)
+  lora500       ʈ seen_ 1.00 (n 6)  t seen_ 0.00 (n 8)  t novel 0.00 (n 2)
+  lora500_n10   ʈ seen_ 1.00 (n 8)  t seen_ 0.00 (n 8)  t novel 0.00 (n 2)
+  real_speech   ʈ seen_ 1.00 (n 4)  t seen_ 0.00 (n 4)  t novel 0.00 (n 1)
+  replay1500    t seen_ 0.00 (n 4)  t novel 0.00 (n 2)
+  replay1500_n10ʈ seen_ 0.88 (n 16)  t seen_ 0.12 (n 8)  t novel 0.00 (n 2)
+
+ɖ|d  layer 12  held-out AUC 0.999  USABLE
+  base          ɖ seen_ 0.00 (n 4)  ɖ novel 0.25 (n 4)  d seen_ 0.33 (n 3)
+  lora1500      ɖ seen_ 1.00 (n 3)  ɖ novel 1.00 (n 4)  d seen_ 0.00 (n 3)
+  lora1500_n10  ɖ seen_ 1.00 (n 3)  ɖ novel 1.00 (n 4)  d seen_ 0.00 (n 3)
+  lora1500_n5   ɖ seen_ 1.00 (n 3)  ɖ novel 1.00 (n 4)  d seen_ 0.00 (n 3)
+  lora4000      ɖ seen_ 1.00 (n 3)  ɖ novel 1.00 (n 4)  d seen_ 0.00 (n 4)
+  lora4000_n10  ɖ seen_ 1.00 (n 3)  ɖ novel 1.00 (n 4)  d seen_ 0.00 (n 4)
+  lora4000_n20  ɖ seen_ 1.00 (n 4)  ɖ novel 1.00 (n 4)  d seen_ 0.00 (n 4)
+  lora4000_n5   ɖ seen_ 1.00 (n 3)  ɖ novel 1.00 (n 4)  d seen_ 0.00 (n 4)
+  lora500       ɖ seen_ 1.00 (n 2)  ɖ novel 1.00 (n 3)  d seen_ 0.00 (n 4)
+  lora500_n10   ɖ seen_ 1.00 (n 2)  ɖ novel 1.00 (n 4)  d seen_ 0.00 (n 4)
+  real_speech   ɖ seen_ 1.00 (n 2)  ɖ novel 1.00 (n 2)  d seen_ 0.00 (n 2)
+  replay1500    ɖ seen_ 0.00 (n 2)  d seen_ 0.00 (n 1)
+  replay1500_n10ɖ seen_ 0.50 (n 4)  ɖ novel 0.50 (n 4)  d seen_ 0.00 (n 4)
+
+ɳ|n  layer 12  held-out AUC 0.906  USABLE
+  base          ɳ seen_ 1.00 (n 2)  ɳ novel 0.50 (n 2)  n seen_ 0.09 (n 33)  n novel 0.00 (n 1)
+  lora1500      ɳ seen_ 0.50 (n 2)  ɳ novel 0.00 (n 4)  n seen_ 0.00 (n 31)  n novel 0.00 (n 2)
+  lora1500_n10  ɳ seen_ 0.50 (n 2)  ɳ novel 0.00 (n 4)  n seen_ 0.00 (n 35)  n novel 0.00 (n 2)
+  lora1500_n5   ɳ seen_ 0.50 (n 2)  ɳ novel 0.00 (n 4)  n seen_ 0.00 (n 35)  n novel 0.00 (n 2)
+  lora4000      ɳ seen_ 0.00 (n 2)  ɳ novel 0.25 (n 4)  n seen_ 0.03 (n 29)  n novel 0.00 (n 2)
+  lora4000_n10  ɳ seen_ 0.00 (n 2)  ɳ novel 0.25 (n 4)  n seen_ 0.00 (n 32)  n novel 0.00 (n 2)
+  lora4000_n20  ɳ seen_ 0.00 (n 2)  ɳ novel 0.00 (n 4)  n seen_ 0.00 (n 34)  n novel 0.00 (n 2)
+  lora4000_n5   ɳ seen_ 0.00 (n 2)  ɳ novel 0.25 (n 4)  n seen_ 0.03 (n 32)  n novel 0.00 (n 2)
+  lora500       ɳ novel 0.00 (n 4)  n seen_ 0.00 (n 21)  n novel 0.00 (n 2)
+  lora500_n10   ɳ seen_ 0.50 (n 2)  ɳ novel 0.00 (n 4)  n seen_ 0.00 (n 33)  n novel 0.00 (n 2)
+  real_speech   ɳ seen_ 1.00 (n 1)  ɳ novel 0.00 (n 2)  n seen_ 0.11 (n 18)  n novel 0.00 (n 1)
+  replay1500    n seen_ 0.15 (n 13)  n novel 0.00 (n 1)
+  replay1500_n10ɳ seen_ 0.50 (n 2)  ɳ novel 0.00 (n 4)  n seen_ 0.11 (n 35)  n novel 0.00 (n 1)
+
+ɻ|r  layer 12  held-out AUC 0.999  USABLE
+  base          r seen_ 0.10 (n 21)  r novel 0.00 (n 5)
+  lora1500      r seen_ 0.05 (n 19)  r novel 0.00 (n 6)
+  lora1500_n10  r seen_ 0.05 (n 21)  r novel 0.00 (n 6)
+  lora1500_n5   r seen_ 0.05 (n 21)  r novel 0.00 (n 6)
+  lora4000      r seen_ 0.00 (n 18)  r novel 0.00 (n 6)
+  lora4000_n10  r seen_ 0.00 (n 20)  r novel 0.00 (n 6)
+  lora4000_n20  r seen_ 0.00 (n 20)  r novel 0.00 (n 6)
+  lora4000_n5   r seen_ 0.00 (n 20)  r novel 0.00 (n 6)
+  lora500       r seen_ 0.00 (n 12)  r novel 0.00 (n 6)
+  lora500_n10   r seen_ 0.00 (n 21)  r novel 0.00 (n 6)
+  real_speech   r seen_ 0.00 (n 10)  r novel 0.00 (n 3)
+  replay1500    r seen_ 0.29 (n 7)  r novel 0.00 (n 2)
+  replay1500_n10r seen_ 0.14 (n 21)  r novel 0.00 (n 6)
+DONE

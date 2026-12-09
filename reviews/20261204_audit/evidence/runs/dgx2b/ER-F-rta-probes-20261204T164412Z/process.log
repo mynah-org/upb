@@ -1,0 +1,19 @@
+{
+  "id": "ER-F-rta-probes",
+  "worker": "dgx2b",
+  "run_id": "ER-F-rta-probes-20261204T164412Z",
+  "started_at": "2026-12-04T15:44:12.155458+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh probes /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rta-probes-20261204T164412Z ER-F-rta-eval ta replay1500f",
+  "env_keys": [],
+  "timeout_s": 1800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/eos_repair/er_jobs.sh probes /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rta-probes-20261204T164412Z ER-F-rta-eval ta replay1500f
+
+replay1500f PASS 0.00039716159134141755 [-0.0140270633452401, 0.01594538430724875] voice -0.0014 over.10 []
+GATE PASS

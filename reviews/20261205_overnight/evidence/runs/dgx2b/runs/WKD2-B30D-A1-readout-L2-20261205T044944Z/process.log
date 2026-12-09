@@ -1,0 +1,22 @@
+{
+  "id": "WKD2-B30D-A1-readout-L2",
+  "worker": "dgx2b",
+  "run_id": "WKD2-B30D-A1-readout-L2-20261205T044944Z",
+  "started_at": "2026-12-05T03:49:44.829567+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30D-A1-readout-L2-20261205T044944Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30D-A1-train 18000 -- env WK_RUN=WKD2-B30D-A1-train WK_NM=b30d WK_VS=\"c1_75 b30m b30u\" WK_TAG=B30D_A1_dev bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/arm_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30D-A1-readout-L2-20261205T044944Z",
+  "env_keys": [],
+  "timeout_s": 24000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30D-A1-readout-L2-20261205T044944Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30D-A1-train 18000 -- env WK_RUN=WKD2-B30D-A1-train WK_NM=b30d WK_VS="c1_75 b30m b30u" WK_TAG=B30D_A1_dev bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/arm_readout.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30D-A1-readout-L2-20261205T044944Z
+
+2026-12-05T03:49:44Z prerequisite WKD2-B30D-A1-train = INCONCLUSIVE after 0 s
+  File "<string>", line 1
+    import json;json.dump({'status':'BLOCKED','taxonomy':'BLOCKED','note':'no complete run for 'WKD2-B30D-A1-train},open('/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/WKD2-B30D-A1-readout-L2-20261205T044944Z/results.json','w'),indent=1)
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?

@@ -1,0 +1,32 @@
+{
+  "status": "INVALID_EVALUATOR",
+  "real_speech_floor": {
+    "kab": {
+      "per": 0.5428571428571428,
+      "mean_utterance_per": 0.5441176470588236,
+      "ci95_utterance_per": [
+        0.5,
+        0.5882352941176471
+      ],
+      "utterances": 2
+    }
+  },
+  "real_speech_contrast": {},
+  "valid_languages": {
+    "kab": false
+  },
+  "by_condition_language": {
+    "base@distill_target|kab": {
+      "per": 0.8857142857142857,
+      "mean_utterance_per": 0.8888888888888888,
+      "ci95_utterance_per": [
+        0.7777777777777778,
+        1.0
+      ],
+      "utterances": 2,
+      "hit_max_frames_rate": 1.0,
+      "valid": false
+    }
+  },
+  "paired_per_delta": {}
+}

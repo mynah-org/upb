@@ -1,0 +1,672 @@
+{
+ "ar_train_full.jsonl": {
+  "source": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_train_full.jsonl",
+  "rows": 45695,
+  "flags_mismatch_old": 0,
+  "flags_mismatch_new": 0,
+  "same_utt": 15198,
+  "words": 255916,
+  "same_words": 199933,
+  "kept": 45693,
+  "rejected": 2,
+  "word_agreement": 0.7812,
+  "utt_agreement": 0.3326,
+  "rejected_by_reason": {
+   "unsupported_letter:ڨ": 1,
+   "unsupported_letter:ھ": 1
+  },
+  "usable_targets_old": {
+   "ʕ": 34799,
+   "dˤ": 6553,
+   "q": 24138,
+   "ħ": 18649,
+   "ðˤ": 2798,
+   "tˤ": 7773,
+   "sˤ": 8901
+  },
+  "usable_targets_new": {
+   "ʕ": 34799,
+   "dˤ": 6553,
+   "q": 24138,
+   "ħ": 18649,
+   "ðˤ": 2798,
+   "tˤ": 7773,
+   "sˤ": 8901
+  },
+  "top_diffs": [
+   [
+    "alːah",
+    "lːah",
+    833
+   ],
+   [
+    "alːahi",
+    "lːahi",
+    643
+   ],
+   [
+    "alːahu",
+    "lːahu",
+    619
+   ],
+   [
+    "aðːiː",
+    "lːaðiː",
+    540
+   ],
+   [
+    "alːaha",
+    "lːaha",
+    279
+   ],
+   [
+    "aðːiːna",
+    "lːaðiːna",
+    265
+   ],
+   [
+    "aðːiːn",
+    "lːaðiːn",
+    256
+   ],
+   [
+    "aliːwam",
+    "liːwam",
+    235
+   ],
+   [
+    "atːiː",
+    "lːatiː",
+    225
+   ],
+   [
+    "alʔaːn",
+    "lʔaːn",
+    205
+   ],
+   [
+    "anːaːs",
+    "nːaːs",
+    198
+   ],
+   [
+    "qaːla",
+    "qaːl",
+    181
+   ],
+   [
+    "kaːnw",
+    "kaːnuː",
+    172
+   ],
+   [
+    "alkataːb",
+    "lkataːb",
+    169
+   ],
+   [
+    "aluːqat",
+    "luːqat",
+    152
+   ]
+  ]
+ },
+ "ar_train_k1match.jsonl": {
+  "source": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_train_k1match.jsonl",
+  "rows": 8421,
+  "flags_mismatch_old": 0,
+  "flags_mismatch_new": 0,
+  "same_utt": 3335,
+  "words": 43074,
+  "same_words": 34716,
+  "kept": 8421,
+  "word_agreement": 0.806,
+  "utt_agreement": 0.396,
+  "rejected_by_reason": {},
+  "usable_targets_old": {
+   "q": 4039,
+   "ʕ": 5811,
+   "tˤ": 1512,
+   "ħ": 3361,
+   "sˤ": 1519,
+   "ðˤ": 458,
+   "dˤ": 1161
+  },
+  "usable_targets_new": {
+   "q": 4039,
+   "ʕ": 5811,
+   "tˤ": 1512,
+   "ħ": 3361,
+   "sˤ": 1519,
+   "ðˤ": 458,
+   "dˤ": 1161
+  },
+  "top_diffs": [
+   [
+    "alːah",
+    "lːah",
+    131
+   ],
+   [
+    "aðːiː",
+    "lːaðiː",
+    111
+   ],
+   [
+    "aliːwam",
+    "liːwam",
+    54
+   ],
+   [
+    "alːahi",
+    "lːahi",
+    53
+   ],
+   [
+    "anːaːs",
+    "nːaːs",
+    51
+   ],
+   [
+    "alːahu",
+    "lːahu",
+    50
+   ],
+   [
+    "alʔaːn",
+    "lʔaːn",
+    49
+   ],
+   [
+    "atːiː",
+    "lːatiː",
+    46
+   ],
+   [
+    "alkataːb",
+    "lkataːb",
+    41
+   ],
+   [
+    "albiːt",
+    "lbiːt",
+    39
+   ],
+   [
+    "almadarasa",
+    "lmadarasa",
+    37
+   ],
+   [
+    "alkaθiːr",
+    "lkaθiːr",
+    35
+   ],
+   [
+    "almanazal",
+    "lmanazal",
+    33
+   ],
+   [
+    "alʔinad͡ʒaliːziːa",
+    "lʔinad͡ʒaliːziːa",
+    32
+   ],
+   [
+    "alːaha",
+    "lːaha",
+    30
+   ]
+  ]
+ },
+ "ar_eval.jsonl": {
+  "source": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_eval.jsonl",
+  "rows": 1227,
+  "flags_mismatch_old": 0,
+  "flags_mismatch_new": 0,
+  "same_utt": 475,
+  "words": 6052,
+  "same_words": 4895,
+  "kept": 1227,
+  "word_agreement": 0.8088,
+  "utt_agreement": 0.3871,
+  "rejected_by_reason": {},
+  "usable_targets_old": {
+   "ʕ": 798,
+   "q": 580,
+   "dˤ": 158,
+   "ħ": 481,
+   "ðˤ": 67,
+   "sˤ": 214,
+   "tˤ": 217
+  },
+  "usable_targets_new": {
+   "ʕ": 798,
+   "q": 580,
+   "dˤ": 158,
+   "ħ": 481,
+   "ðˤ": 67,
+   "sˤ": 214,
+   "tˤ": 217
+  },
+  "top_diffs": [
+   [
+    "aðːiː",
+    "lːaðiː",
+    18
+   ],
+   [
+    "alːah",
+    "lːah",
+    15
+   ],
+   [
+    "anːaːs",
+    "nːaːs",
+    12
+   ],
+   [
+    "alːahi",
+    "lːahi",
+    7
+   ],
+   [
+    "alʔaradˤ",
+    "lʔaradˤ",
+    7
+   ],
+   [
+    "aliːwam",
+    "liːwam",
+    7
+   ],
+   [
+    "aðːiːn",
+    "lːaðiːn",
+    6
+   ],
+   [
+    "alkataːb",
+    "lkataːb",
+    6
+   ],
+   [
+    "alhuːaː",
+    "lhuːaː",
+    5
+   ],
+   [
+    "albaːb",
+    "lbaːb",
+    5
+   ],
+   [
+    "asːjaːra",
+    "sːjaːra",
+    5
+   ],
+   [
+    "almadarasa",
+    "lmadarasa",
+    5
+   ],
+   [
+    "atˤːariːq",
+    "tˤːariːq",
+    5
+   ],
+   [
+    "alːahu",
+    "lːahu",
+    4
+   ],
+   [
+    "alʔinad͡ʒaliːziːa",
+    "lʔinad͡ʒaliːziːa",
+    4
+   ]
+  ]
+ },
+ "ar_heldout_all.jsonl": {
+  "source": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_heldout_all.jsonl",
+  "rows": 2900,
+  "flags_mismatch_old": 0,
+  "flags_mismatch_new": 0,
+  "same_utt": 1175,
+  "words": 14500,
+  "same_words": 11792,
+  "kept": 2900,
+  "word_agreement": 0.8132,
+  "utt_agreement": 0.4052,
+  "rejected_by_reason": {},
+  "usable_targets_old": {
+   "ʕ": 1871,
+   "ħ": 1117,
+   "q": 1391,
+   "sˤ": 511,
+   "tˤ": 520,
+   "ðˤ": 165,
+   "dˤ": 368
+  },
+  "usable_targets_new": {
+   "ʕ": 1871,
+   "ħ": 1117,
+   "q": 1391,
+   "sˤ": 511,
+   "tˤ": 520,
+   "ðˤ": 165,
+   "dˤ": 368
+  },
+  "top_diffs": [
+   [
+    "alːah",
+    "lːah",
+    41
+   ],
+   [
+    "aðːiː",
+    "lːaðiː",
+    40
+   ],
+   [
+    "aliːwam",
+    "liːwam",
+    21
+   ],
+   [
+    "alːahi",
+    "lːahi",
+    19
+   ],
+   [
+    "anːaːs",
+    "nːaːs",
+    16
+   ],
+   [
+    "alʔaradˤ",
+    "lʔaradˤ",
+    16
+   ],
+   [
+    "almadarasa",
+    "lmadarasa",
+    14
+   ],
+   [
+    "alkataːb",
+    "lkataːb",
+    13
+   ],
+   [
+    "alːahu",
+    "lːahu",
+    13
+   ],
+   [
+    "alʔinad͡ʒaliːziːa",
+    "lʔinad͡ʒaliːziːa",
+    12
+   ],
+   [
+    "asːjaːra",
+    "sːjaːra",
+    10
+   ],
+   [
+    "atˤːariːq",
+    "tˤːariːq",
+    10
+   ],
+   [
+    "almanazal",
+    "lmanazal",
+    9
+   ],
+   [
+    "alkaθiːr",
+    "lkaθiːr",
+    9
+   ],
+   [
+    "azːamaːn",
+    "zːamaːn",
+    9
+   ]
+  ]
+ },
+ "after_train_full_plus_heldout.jsonl": {
+  "source": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/after_train_full_plus_heldout.jsonl",
+  "rows": 48595,
+  "flags_mismatch_old": 0,
+  "flags_mismatch_new": 0,
+  "same_utt": 16373,
+  "words": 270416,
+  "same_words": 211725,
+  "kept": 48593,
+  "rejected": 2,
+  "word_agreement": 0.783,
+  "utt_agreement": 0.3369,
+  "rejected_by_reason": {
+   "unsupported_letter:ڨ": 1,
+   "unsupported_letter:ھ": 1
+  },
+  "usable_targets_old": {
+   "ʕ": 36670,
+   "dˤ": 6921,
+   "q": 25529,
+   "ħ": 19766,
+   "ðˤ": 2963,
+   "tˤ": 8293,
+   "sˤ": 9412
+  },
+  "usable_targets_new": {
+   "ʕ": 36670,
+   "dˤ": 6921,
+   "q": 25529,
+   "ħ": 19766,
+   "ðˤ": 2963,
+   "tˤ": 8293,
+   "sˤ": 9412
+  },
+  "top_diffs": [
+   [
+    "alːah",
+    "lːah",
+    874
+   ],
+   [
+    "alːahi",
+    "lːahi",
+    662
+   ],
+   [
+    "alːahu",
+    "lːahu",
+    632
+   ],
+   [
+    "aðːiː",
+    "lːaðiː",
+    580
+   ],
+   [
+    "alːaha",
+    "lːaha",
+    287
+   ],
+   [
+    "aðːiːna",
+    "lːaðiːna",
+    270
+   ],
+   [
+    "aðːiːn",
+    "lːaðiːn",
+    265
+   ],
+   [
+    "aliːwam",
+    "liːwam",
+    256
+   ],
+   [
+    "atːiː",
+    "lːatiː",
+    233
+   ],
+   [
+    "anːaːs",
+    "nːaːs",
+    214
+   ],
+   [
+    "alʔaːn",
+    "lʔaːn",
+    213
+   ],
+   [
+    "qaːla",
+    "qaːl",
+    185
+   ],
+   [
+    "alkataːb",
+    "lkataːb",
+    182
+   ],
+   [
+    "kaːnw",
+    "kaːnuː",
+    177
+   ],
+   [
+    "alʔaradˤ",
+    "lʔaradˤ",
+    164
+   ]
+  ]
+ },
+ "pool_cv_before.jsonl": {
+  "source": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/pool_cv_before.jsonl",
+  "rows": 49297,
+  "flags_mismatch_old": 0,
+  "flags_mismatch_new": 0,
+  "same_utt": 16701,
+  "words": 273637,
+  "same_words": 214358,
+  "kept": 49295,
+  "rejected": 2,
+  "word_agreement": 0.7834,
+  "utt_agreement": 0.3388,
+  "rejected_by_reason": {
+   "unsupported_letter:ڨ": 1,
+   "unsupported_letter:ھ": 1
+  },
+  "usable_targets_old": {
+   "ʕ": 37127,
+   "q": 25817,
+   "sˤ": 9532,
+   "dˤ": 7000,
+   "tˤ": 8412,
+   "ħ": 20024,
+   "ðˤ": 2994
+  },
+  "usable_targets_new": {
+   "ʕ": 37127,
+   "q": 25817,
+   "sˤ": 9532,
+   "dˤ": 7000,
+   "tˤ": 8412,
+   "ħ": 20024,
+   "ðˤ": 2994
+  },
+  "top_diffs": [
+   [
+    "alːah",
+    "lːah",
+    879
+   ],
+   [
+    "alːahi",
+    "lːahi",
+    665
+   ],
+   [
+    "alːahu",
+    "lːahu",
+    633
+   ],
+   [
+    "aðːiː",
+    "lːaðiː",
+    587
+   ],
+   [
+    "alːaha",
+    "lːaha",
+    289
+   ],
+   [
+    "aðːiːna",
+    "lːaðiːna",
+    271
+   ],
+   [
+    "aðːiːn",
+    "lːaðiːn",
+    268
+   ],
+   [
+    "aliːwam",
+    "liːwam",
+    260
+   ],
+   [
+    "atːiː",
+    "lːatiː",
+    234
+   ],
+   [
+    "anːaːs",
+    "nːaːs",
+    221
+   ],
+   [
+    "alʔaːn",
+    "lʔaːn",
+    214
+   ],
+   [
+    "qaːla",
+    "qaːl",
+    187
+   ],
+   [
+    "alkataːb",
+    "lkataːb",
+    185
+   ],
+   [
+    "kaːnw",
+    "kaːnuː",
+    180
+   ],
+   [
+    "alʔaradˤ",
+    "lʔaradˤ",
+    167
+   ]
+  ]
+ },
+ "excluded.jsonl": {
+  "source": "/home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/excluded.jsonl",
+  "other_rows": 516,
+  "word_agreement": 0.0,
+  "utt_agreement": 0.0,
+  "rejected_by_reason": {},
+  "usable_targets_old": {},
+  "usable_targets_new": {},
+  "top_diffs": []
+ }
+}

@@ -1,0 +1,950 @@
+{
+ "schema": "ar-probe-score/1",
+ "manifest": "u6/exploratory_set.jsonl",
+ "manifest_sha256": "eee347cd3a42f56063d84d1dc87dd558e75af88a0597537d3a90bab9bc9d3b4d",
+ "probe_dir": "/home/gabriele/fable-upb-staging/regression/kab_acq/probe_L12_neutral",
+ "probes": {
+  "ħ|h": {
+   "sha256": "8e01983392bf40f721ea4612611a8fbb544b2fe55c5efe4d831094889f3a6522",
+   "usable_on_kabyle": true
+  },
+  "ħ|χ": {
+   "sha256": "b6913b470a58bf73d1818fc4388a1afdc92562304ced18af3dea6122e7846d72",
+   "usable_on_kabyle": true
+  },
+  "ʕ|ħ": {
+   "sha256": "2821aae6012fdbd633cede3b9cd9d0ca37beed0b12c1384e29ccabf5af043cb8",
+   "usable_on_kabyle": true
+  },
+  "ʕ|ʁ": {
+   "sha256": "f1d724e74a67f3efad87978fea8add3612281355cf07fb07bc46b44c2c72d796",
+   "usable_on_kabyle": true
+  },
+  "tˤ|t": {
+   "sha256": "696901690ce99156c869c726e22fc6d703459c7d55dadd619d136cf992ec45e3",
+   "usable_on_kabyle": false
+  },
+  "ðˤ|ð": {
+   "sha256": "ebbfa80c91b6258557e253f532fa532224c173bce6b6e9220c5adee90d366810",
+   "usable_on_kabyle": true
+  },
+  "sˤ|s": {
+   "sha256": "5b2a3cbe96d200be71ebcaf6ba649b3721e99efc5a7a7990974efc978a007f7f",
+   "usable_on_kabyle": true
+  },
+  "zˤ|z": {
+   "sha256": "69c97dbe2ebe790af8381c3583f7a63d584f9b0227a93feadba4b1f6cce412a4",
+   "usable_on_kabyle": true
+  },
+  "q|k": {
+   "sha256": "0b0b8bffe32b74d165453aed4c5dd1d286ddcbd3c6a2033036ae650c8c79e9a5",
+   "usable_on_kabyle": true
+  }
+ },
+ "stats": {
+  "items": 617,
+  "tokens": 9770,
+  "abstained_alignment": 1,
+  "unlocated": 8
+ },
+ "cells": {
+  "fleurs_ar_eg|q|k|marked": {
+   "source": "fleurs_ar_eg",
+   "pair": "q|k",
+   "member": "marked",
+   "n_tokens_all_positions": 853,
+   "rate_all_positions_not_for_conclusions": 0.755,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 853,
+   "n_items": 422,
+   "n_speakers": 58,
+   "recognised_top": [
+    [
+     "q",
+     500
+    ],
+    [
+     "k",
+     308
+    ],
+    [
+     "x",
+     12
+    ],
+    [
+     "t",
+     6
+    ],
+    [
+     "ʁ",
+     4
+    ],
+    [
+     "p",
+     4
+    ]
+   ],
+   "rate_judged_marked": 0.755,
+   "ci95_item": [
+    0.712,
+    0.794
+   ],
+   "by_position": {
+    "initial": [
+     139,
+     0.791
+    ],
+    "medial": [
+     586,
+     0.77
+    ],
+    "final": [
+     128,
+     0.648
+    ]
+   }
+  },
+  "fleurs_ar_eg|q|k|plain": {
+   "source": "fleurs_ar_eg",
+   "pair": "q|k",
+   "member": "plain",
+   "n_tokens_all_positions": 958,
+   "rate_all_positions_not_for_conclusions": 0.017,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 958,
+   "n_items": 445,
+   "n_speakers": 61,
+   "recognised_top": [
+    [
+     "k",
+     932
+    ],
+    [
+     "ɡ",
+     20
+    ],
+    [
+     "x",
+     2
+    ],
+    [
+     "j",
+     2
+    ],
+    [
+     "q",
+     1
+    ],
+    [
+     "a",
+     1
+    ]
+   ],
+   "rate_judged_marked": 0.017,
+   "ci95_item": [
+    0.009,
+    0.025
+   ],
+   "by_position": {
+    "initial": [
+     220,
+     0.005
+    ],
+    "medial": [
+     557,
+     0.02
+    ],
+    "final": [
+     181,
+     0.022
+    ]
+   }
+  },
+  "fleurs_ar_eg|sˤ|s|marked": {
+   "source": "fleurs_ar_eg",
+   "pair": "sˤ|s",
+   "member": "marked",
+   "n_tokens_all_positions": 388,
+   "rate_all_positions_not_for_conclusions": 0.497,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 388,
+   "n_items": 259,
+   "n_speakers": 45,
+   "recognised_top": [
+    [
+     "s",
+     364
+    ],
+    [
+     "z",
+     11
+    ],
+    [
+     "ts",
+     4
+    ],
+    [
+     "θ",
+     4
+    ],
+    [
+     "t",
+     2
+    ],
+    [
+     "f",
+     1
+    ]
+   ],
+   "rate_judged_marked": 0.497,
+   "ci95_item": [
+    0.443,
+    0.552
+   ],
+   "by_position": {
+    "initial": [
+     40,
+     0.625
+    ],
+    "medial": [
+     317,
+     0.521
+    ],
+    "final": [
+     31,
+     0.097
+    ]
+   }
+  },
+  "fleurs_ar_eg|sˤ|s|plain": {
+   "source": "fleurs_ar_eg",
+   "pair": "sˤ|s",
+   "member": "plain",
+   "n_tokens_all_positions": 846,
+   "rate_all_positions_not_for_conclusions": 0.089,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 846,
+   "n_items": 430,
+   "n_speakers": 56,
+   "recognised_top": [
+    [
+     "s",
+     812
+    ],
+    [
+     "z",
+     19
+    ],
+    [
+     "θ",
+     5
+    ],
+    [
+     "ts",
+     5
+    ],
+    [
+     "t",
+     4
+    ],
+    [
+     "d",
+     1
+    ]
+   ],
+   "rate_judged_marked": 0.089,
+   "ci95_item": [
+    0.069,
+    0.109
+   ],
+   "by_position": {
+    "initial": [
+     113,
+     0.08
+    ],
+    "medial": [
+     640,
+     0.102
+    ],
+    "final": [
+     93,
+     0.011
+    ]
+   }
+  },
+  "fleurs_ar_eg|tˤ|t|marked": {
+   "source": "fleurs_ar_eg",
+   "pair": "tˤ|t",
+   "member": "marked",
+   "n_tokens_all_positions": 426,
+   "rate_all_positions_not_for_conclusions": 0.906,
+   "validated_positions": [],
+   "n_tokens": 0,
+   "n_items": 0,
+   "n_speakers": 0,
+   "recognised_top": []
+  },
+  "fleurs_ar_eg|tˤ|t|plain": {
+   "source": "fleurs_ar_eg",
+   "pair": "tˤ|t",
+   "member": "plain",
+   "n_tokens_all_positions": 1884,
+   "rate_all_positions_not_for_conclusions": 0.579,
+   "validated_positions": [],
+   "n_tokens": 0,
+   "n_items": 0,
+   "n_speakers": 0,
+   "recognised_top": []
+  },
+  "fleurs_ar_eg|zˤ|z|plain": {
+   "source": "fleurs_ar_eg",
+   "pair": "zˤ|z",
+   "member": "plain",
+   "n_tokens_all_positions": 235,
+   "rate_all_positions_not_for_conclusions": 0.06,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 235,
+   "n_items": 176,
+   "n_speakers": 28,
+   "recognised_top": [
+    [
+     "z",
+     215
+    ],
+    [
+     "s",
+     10
+    ],
+    [
+     "dʒ",
+     6
+    ],
+    [
+     "t",
+     2
+    ],
+    [
+     "r",
+     1
+    ],
+    [
+     "ð",
+     1
+    ]
+   ],
+   "rate_judged_marked": 0.06,
+   "ci95_item": [
+    0.028,
+    0.097
+   ],
+   "by_position": {
+    "initial": [
+     22,
+     0.0
+    ],
+    "medial": [
+     148,
+     0.088
+    ],
+    "final": [
+     65,
+     0.015
+    ]
+   }
+  },
+  "fleurs_ar_eg|ðˤ|ð|marked": {
+   "source": "fleurs_ar_eg",
+   "pair": "ðˤ|ð",
+   "member": "marked",
+   "n_tokens_all_positions": 119,
+   "rate_all_positions_not_for_conclusions": 0.697,
+   "validated_positions": [
+    "medial",
+    "final"
+   ],
+   "n_tokens": 107,
+   "n_items": 96,
+   "n_speakers": 20,
+   "recognised_top": [
+    [
+     "z",
+     54
+    ],
+    [
+     "ð",
+     25
+    ],
+    [
+     "v",
+     20
+    ],
+    [
+     "d",
+     3
+    ],
+    [
+     "l",
+     2
+    ],
+    [
+     "r",
+     2
+    ]
+   ],
+   "rate_judged_marked": 0.682,
+   "ci95_item": [
+    0.59,
+    0.773
+   ],
+   "by_position": {
+    "initial": [
+     12,
+     0.833
+    ],
+    "medial": [
+     90,
+     0.656
+    ],
+    "final": [
+     17,
+     0.824
+    ]
+   }
+  },
+  "fleurs_ar_eg|ðˤ|ð|plain": {
+   "source": "fleurs_ar_eg",
+   "pair": "ðˤ|ð",
+   "member": "plain",
+   "n_tokens_all_positions": 281,
+   "rate_all_positions_not_for_conclusions": 0.021,
+   "validated_positions": [
+    "medial",
+    "final"
+   ],
+   "n_tokens": 234,
+   "n_items": 177,
+   "n_speakers": 43,
+   "recognised_top": [
+    [
+     "ð",
+     119
+    ],
+    [
+     "z",
+     70
+    ],
+    [
+     "d",
+     20
+    ],
+    [
+     "v",
+     11
+    ],
+    [
+     "l",
+     4
+    ],
+    [
+     "dʒ",
+     3
+    ]
+   ],
+   "rate_judged_marked": 0.021,
+   "ci95_item": [
+    0.004,
+    0.04
+   ],
+   "by_position": {
+    "initial": [
+     47,
+     0.021
+    ],
+    "medial": [
+     211,
+     0.014
+    ],
+    "final": [
+     23,
+     0.087
+    ]
+   }
+  },
+  "fleurs_ar_eg|ħ|h|marked": {
+   "source": "fleurs_ar_eg",
+   "pair": "ħ|h",
+   "member": "marked",
+   "n_tokens_all_positions": 688,
+   "rate_all_positions_not_for_conclusions": 0.996,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 688,
+   "n_items": 377,
+   "n_speakers": 59,
+   "recognised_top": [
+    [
+     "h",
+     469
+    ],
+    [
+     "ħ",
+     157
+    ],
+    [
+     "x",
+     41
+    ],
+    [
+     "f",
+     4
+    ],
+    [
+     "q",
+     3
+    ],
+    [
+     "s",
+     2
+    ]
+   ],
+   "rate_judged_marked": 0.996,
+   "ci95_item": [
+    0.99,
+    1.0
+   ],
+   "by_position": {
+    "initial": [
+     131,
+     1.0
+    ],
+    "medial": [
+     479,
+     0.998
+    ],
+    "final": [
+     78,
+     0.974
+    ]
+   }
+  },
+  "fleurs_ar_eg|ħ|h|plain": {
+   "source": "fleurs_ar_eg",
+   "pair": "ħ|h",
+   "member": "plain",
+   "n_tokens_all_positions": 1145,
+   "rate_all_positions_not_for_conclusions": 0.113,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 1145,
+   "n_items": 491,
+   "n_speakers": 72,
+   "recognised_top": [
+    [
+     "h",
+     858
+    ],
+    [
+     "a",
+     70
+    ],
+    [
+     "t",
+     67
+    ],
+    [
+     "l",
+     24
+    ],
+    [
+     "j",
+     20
+    ],
+    [
+     "ʔ",
+     10
+    ]
+   ],
+   "rate_judged_marked": 0.113,
+   "ci95_item": [
+    0.093,
+    0.135
+   ],
+   "by_position": {
+    "initial": [
+     172,
+     0.081
+    ],
+    "medial": [
+     479,
+     0.065
+    ],
+    "final": [
+     494,
+     0.17
+    ]
+   }
+  },
+  "fleurs_ar_eg|ħ|χ|marked": {
+   "source": "fleurs_ar_eg",
+   "pair": "ħ|χ",
+   "member": "marked",
+   "n_tokens_all_positions": 688,
+   "rate_all_positions_not_for_conclusions": 0.983,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 688,
+   "n_items": 377,
+   "n_speakers": 59,
+   "recognised_top": [
+    [
+     "h",
+     469
+    ],
+    [
+     "ħ",
+     157
+    ],
+    [
+     "x",
+     41
+    ],
+    [
+     "f",
+     4
+    ],
+    [
+     "q",
+     3
+    ],
+    [
+     "s",
+     2
+    ]
+   ],
+   "rate_judged_marked": 0.983,
+   "ci95_item": [
+    0.972,
+    0.992
+   ],
+   "by_position": {
+    "initial": [
+     131,
+     0.992
+    ],
+    "medial": [
+     479,
+     0.977
+    ],
+    "final": [
+     78,
+     1.0
+    ]
+   }
+  },
+  "fleurs_ar_eg|ħ|χ|plain": {
+   "source": "fleurs_ar_eg",
+   "pair": "ħ|χ",
+   "member": "plain",
+   "n_tokens_all_positions": 357,
+   "rate_all_positions_not_for_conclusions": 0.017,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 357,
+   "n_items": 251,
+   "n_speakers": 44,
+   "recognised_top": [
+    [
+     "x",
+     295
+    ],
+    [
+     "q",
+     32
+    ],
+    [
+     "h",
+     8
+    ],
+    [
+     "ʁ",
+     7
+    ],
+    [
+     "r",
+     6
+    ],
+    [
+     "f",
+     2
+    ]
+   ],
+   "rate_judged_marked": 0.017,
+   "ci95_item": [
+    0.005,
+    0.031
+   ],
+   "by_position": {
+    "initial": [
+     80,
+     0.025
+    ],
+    "medial": [
+     266,
+     0.015
+    ],
+    "final": [
+     11,
+     0.0
+    ]
+   }
+  },
+  "fleurs_ar_eg|ʕ|ħ|marked": {
+   "source": "fleurs_ar_eg",
+   "pair": "ʕ|ħ",
+   "member": "marked",
+   "n_tokens_all_positions": 1386,
+   "rate_all_positions_not_for_conclusions": 0.987,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 1386,
+   "n_items": 518,
+   "n_speakers": 68,
+   "recognised_top": [
+    [
+     "ʕ",
+     365
+    ],
+    [
+     "h",
+     269
+    ],
+    [
+     "a",
+     209
+    ],
+    [
+     "ʔ",
+     109
+    ],
+    [
+     "aː",
+     71
+    ],
+    [
+     "ɾ",
+     59
+    ]
+   ],
+   "rate_judged_marked": 0.987,
+   "ci95_item": [
+    0.98,
+    0.993
+   ],
+   "by_position": {
+    "initial": [
+     437,
+     0.986
+    ],
+    "medial": [
+     737,
+     0.991
+    ],
+    "final": [
+     212,
+     0.976
+    ]
+   }
+  },
+  "fleurs_ar_eg|ʕ|ħ|plain": {
+   "source": "fleurs_ar_eg",
+   "pair": "ʕ|ħ",
+   "member": "plain",
+   "n_tokens_all_positions": 688,
+   "rate_all_positions_not_for_conclusions": 0.01,
+   "validated_positions": [
+    "*"
+   ],
+   "n_tokens": 688,
+   "n_items": 377,
+   "n_speakers": 59,
+   "recognised_top": [
+    [
+     "h",
+     469
+    ],
+    [
+     "ħ",
+     157
+    ],
+    [
+     "x",
+     41
+    ],
+    [
+     "f",
+     4
+    ],
+    [
+     "q",
+     3
+    ],
+    [
+     "s",
+     2
+    ]
+   ],
+   "rate_judged_marked": 0.01,
+   "ci95_item": [
+    0.003,
+    0.019
+   ],
+   "by_position": {
+    "initial": [
+     131,
+     0.0
+    ],
+    "medial": [
+     479,
+     0.01
+    ],
+    "final": [
+     78,
+     0.026
+    ]
+   }
+  },
+  "fleurs_ar_eg|ʕ|ʁ|marked": {
+   "source": "fleurs_ar_eg",
+   "pair": "ʕ|ʁ",
+   "member": "marked",
+   "n_tokens_all_positions": 1386,
+   "rate_all_positions_not_for_conclusions": 0.759,
+   "validated_positions": [
+    "initial",
+    "medial"
+   ],
+   "n_tokens": 1174,
+   "n_items": 499,
+   "n_speakers": 65,
+   "recognised_top": [
+    [
+     "ʕ",
+     325
+    ],
+    [
+     "h",
+     231
+    ],
+    [
+     "a",
+     171
+    ],
+    [
+     "ʔ",
+     84
+    ],
+    [
+     "aː",
+     65
+    ],
+    [
+     "ɾ",
+     46
+    ]
+   ],
+   "rate_judged_marked": 0.77,
+   "ci95_item": [
+    0.744,
+    0.797
+   ],
+   "by_position": {
+    "initial": [
+     437,
+     0.748
+    ],
+    "medial": [
+     737,
+     0.783
+    ],
+    "final": [
+     212,
+     0.698
+    ]
+   }
+  },
+  "fleurs_ar_eg|ʕ|ʁ|plain": {
+   "source": "fleurs_ar_eg",
+   "pair": "ʕ|ʁ",
+   "member": "plain",
+   "n_tokens_all_positions": 204,
+   "rate_all_positions_not_for_conclusions": 0.039,
+   "validated_positions": [
+    "initial",
+    "medial"
+   ],
+   "n_tokens": 194,
+   "n_items": 151,
+   "n_speakers": 23,
+   "recognised_top": [
+    [
+     "ʁ",
+     92
+    ],
+    [
+     "r",
+     38
+    ],
+    [
+     "q",
+     38
+    ],
+    [
+     "ɡ",
+     11
+    ],
+    [
+     "x",
+     3
+    ],
+    [
+     "ə",
+     2
+    ]
+   ],
+   "rate_judged_marked": 0.041,
+   "ci95_item": [
+    0.01,
+    0.082
+   ],
+   "by_position": {
+    "initial": [
+     41,
+     0.098
+    ],
+    "medial": [
+     153,
+     0.026
+    ],
+    "final": [
+     10,
+     0.0
+    ]
+   }
+  }
+ }
+}

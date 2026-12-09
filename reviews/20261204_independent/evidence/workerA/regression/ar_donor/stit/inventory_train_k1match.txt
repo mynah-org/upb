@@ -1,0 +1,19 @@
+stit inventory 0.1.0: /home/gabriele/disk/ft-audio/ar_donor_20261204/manifests/ar_train_k1match.jsonl
+stit.inventory/0: every finding is INFO; triage INVESTIGATE marks what a person should read
+  lang  utts  phones  ref_covered  absent  unexpected  investigate
+  ar    8421  60                   0       0           7          
+Information (MEASURED):
+  [INFO] ar: 45 of 3951 words (1.1%) carry more q than the spelling writes 'ق'; 45 utterances, exposure 45.0
+  [INFO] ar: 190 of 1497 words (12.7%) carry more sˤ than the spelling writes 'ص'; 182 utterances, exposure 190.0
+  [INFO] ar: 54 of 1158 words (4.7%) carry more dˤ than the spelling writes 'ض'; 53 utterances, exposure 54.0
+  [INFO] ar: 175 of 1495 words (11.7%) carry more tˤ than the spelling writes 'ط'; 170 utterances, exposure 175.0
+  [INFO] ar: 29 of 457 words (6.3%) carry more ðˤ than the spelling writes 'ظ'; 29 utterances, exposure 29.0
+  [INFO] ar: 395 of 4273 words (9.2%) carry more s than the spelling writes 'س'; 378 utterances, exposure 395.0
+  [INFO] ar: 300 of 2118 words (14.2%) carry more ð than the spelling writes 'ذ'; 289 utterances, exposure 300.0
+  [INFO] ar: 12 of 3325 words carry more ħ than 'ح'
+  [INFO] ar: 2 of 5808 words carry more ʕ than 'ع'
+  [INFO] ar: 10 of 1407 words carry more χ than 'خ'
+  [INFO] ar: 38 of 5412 words carry more k than 'ك'
+  [INFO] ar: 6 of 6075 words carry more h than 'ه'
+  [INFO] ar: 17 of 2313 words carry more d͡ʒ than 'ج'
+VERDICT: INFO

@@ -1,0 +1,6 @@
+[{"id": "WKD2-B30-readout-L2", "status": "PENDING",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh {run_dir} /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2.json WKD2-B30-train 10800 -- env WK_SELECT=b30 WK_PAIR=targeted:uniform bash -c 'bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_readout.sh {run_dir} $(ls -d /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2*/runs/WKD2-B30-train-2* | sort | tail -1) /home/gabriele/fable-upb-staging/weekend/shared/dev.json uniform,targeted B30_dev'",
+  "depends": ["WKD2-B25-readout-L2"], "allow_dependency_status": ["PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE", "PREFLIGHT_FAILED", "BLOCKED"],
+  "pass_statuses": ["COMPLETE"], "fail_statuses": [], "timeout_s": 20000, "result_file": "{run_dir}/results.json",
+  "package": "fable-upb-staging/regression/weekend_dgx2",
+  "hypothesis": "Weekend DGX2 B30 dev readout moved to lane 2 (CPU; was WKD2-B30-readout on main): waits for WKD2-B30-train, then frozen cmerge_readout per arm, triage, paired targeted-vs-uniform tails, wk_decide (WK_SELECT=b30)."}]

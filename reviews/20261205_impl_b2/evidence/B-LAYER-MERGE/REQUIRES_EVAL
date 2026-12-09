@@ -1,0 +1,13 @@
+# B-LAYER-MERGE panel evaluation (GPU) preflight
+7137096b7a3e421d0fb1743f1474967666101de85a18d8923e012ed1601f798d  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/blayer/code/blayer_eval.sh
+f9fda8c6afcfa19d443f4b948e505f60cbdbb98ca8f633f4526e604e4037477a  /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/w2_head.sh
+b1a4fc17822e909cac4de69db257b101018e36578311f1a37dd79270341973a0  /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_gen.py
+c83f34ceb6afdf868649d1c9e51e9ad3249ca306aba9efd78210bbae06fd7aff  /home/gabriele/fable-upb-staging/weekend/shared/dev.json
+29c839741a1797d18a2d900c00c705637a1fc51bd19e9888c8a34583cdd6db8e  /home/gabriele/fable-upb-staging/weekend/shared/stress.json
+28a941b9b66edd7ab065a9f051b6eff8017ec9a50a67fc860d6d0fa84bc94ec8  /home/gabriele/fable-upb-staging/weekend/shared/devx/devx.json
+a65b2fedfd2ed82d5ce6aa5c7d80893de1a490738a793e208277ab909454bee9  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z/train/delta_b11_004000.safetensors
+1a90071546fa612b32dfc46b94638ee91c17a96e0f1b75c6e7a353cd4bc33ec4  /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-kab-20261204T084204Z/train/delta_kc_004000.safetensors
+8fdce3ab1ca2dbd2b12e389e3908e3d9100faa17e70630f34f0ccdf80544f84f  /home/gabriele/fable-upb-staging/fable-experiments/bin/score_recognition.py
+path /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/blayer/merges/BUILD.json
+path /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/blayer/merges/delta_ls.safetensors
+path /home/gabriele/fable-upb-staging/regression/weekend2_dgx2/blayer/merges/delta_nms.safetensors

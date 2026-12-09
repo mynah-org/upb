@@ -1,0 +1,37 @@
+Rx4_g7_guidance_nj_ext_new  metric=realised  verdict=INCONCLUSIVE
+verdict on the calibrated pool: STANDS if DiD 95% CI within +-0.02; CHANGED if CI excludes 0 and |DiD|>0.02; else INCONCLUSIVE. DiD = (X-Y | clean) - (X-Y | overlap).
+evidence: phone recogniser (wav2vec2-xlsr-53-espeak) + STIT energy estimates + WavLM-SV; no listening
+
+== s4g2-base3s4: verdict calibrated=INCONCLUSIVE exploratory-only=NOT_MEASURED
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated       150   0.483   0.317   0.513   0.287   +0.167   +0.227  +0.060 [-0.023, +0.143]
+exploratory      (n<3 or no items)
+cs               138   0.471   0.308   0.504   0.279   +0.163   +0.225  +0.062 [-0.029, +0.154]
+es                 3   1.000   0.667   0.833   0.500   +0.333   +0.333  +0.000 [-0.500, +0.500]
+it                 9   0.500   0.333   0.556   0.333   +0.167   +0.222  +0.056 [-0.000, +0.167]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  per              cal n=153 ovl x/y 0.257/0.264 cln x/y 0.222/0.225 DiD +0.004 [-0.006, +0.015] | exp n/a
+  first_phone_err  cal n=153 ovl x/y 0.324/0.343 cln x/y 0.248/0.265 DiD +0.003 [-0.043, +0.052] | exp n/a
+  empty            cal n=153 ovl x/y 0.042/0.069 cln x/y 0.000/0.000 DiD +0.026 [+0.003, +0.056] | exp n/a
+  cap              cal n=153 ovl x/y 0.003/0.003 cln x/y 0.000/0.000 DiD +0.000 [+0.000, +0.000] | exp n/a
+  trail_s          cal n=153 ovl x/y 0.537/0.462 cln x/y 0.611/0.550 DiD -0.014 [-0.120, +0.074] | exp n/a
+  near_silent      cal n=153 ovl x/y 0.042/0.069 cln x/y 0.000/0.000 DiD +0.026 [+0.003, +0.056] | exp n/a
+  spk_sim          cal n/a | exp n/a
+
+== s4g2-s4g0: verdict calibrated=INCONCLUSIVE exploratory-only=NOT_MEASURED
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated       150   0.483   0.287   0.513   0.300   +0.197   +0.213  +0.017 [-0.067, +0.100]
+exploratory      (n<3 or no items)
+cs               138   0.471   0.290   0.504   0.293   +0.181   +0.210  +0.029 [-0.053, +0.112]
+es                 3   1.000   0.333   0.833   0.667   +0.667   +0.167  -0.500 [-1.000, +0.000]
+it                 9   0.500   0.222   0.556   0.278   +0.278   +0.278  +0.000 [-0.167, +0.167]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  per              cal n=153 ovl x/y 0.257/0.263 cln x/y 0.222/0.220 DiD +0.008 [-0.001, +0.019] | exp n/a
+  first_phone_err  cal n=153 ovl x/y 0.324/0.346 cln x/y 0.248/0.245 DiD +0.026 [-0.026, +0.078] | exp n/a
+  empty            cal n=153 ovl x/y 0.042/0.062 cln x/y 0.000/0.000 DiD +0.020 [+0.000, +0.046] | exp n/a
+  cap              cal n=153 ovl x/y 0.003/0.007 cln x/y 0.000/0.000 DiD +0.003 [+0.000, +0.010] | exp n/a
+  trail_s          cal n=153 ovl x/y 0.537/0.574 cln x/y 0.611/0.580 DiD +0.069 [-0.069, +0.279] | exp n/a
+  near_silent      cal n=153 ovl x/y 0.042/0.062 cln x/y 0.000/0.000 DiD +0.020 [+0.000, +0.046] | exp n/a
+  spk_sim          cal n/a | exp n/a
+
+notes: {"/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R4x-g7-guidance-nj-20261204T103949Z/records.json": {"stit_observe_audio": "rc=0", "spk_sim": "NOT MEASURED: RuntimeError: Calculated padded input size per channel: (3). Kernel size: (7). Kernel size can't be greater than actual input size"}}

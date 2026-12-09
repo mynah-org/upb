@@ -1,0 +1,13 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+Traceback (most recent call last):
+  File "/home/gabriele/fable-upb-staging/cross-audit/audit/neon/neon-experiments-fixed/exp2_contextual_factorized_encoder/bin/train_cpe_distill.py", line 542, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/gabriele/fable-upb-staging/cross-audit/audit/neon/neon-experiments-fixed/exp2_contextual_factorized_encoder/bin/train_cpe_distill.py", line 344, in main
+    raise RuntimeError(f"insufficient train rows: {len(train_items)}")
+RuntimeError: insufficient train rows: 6

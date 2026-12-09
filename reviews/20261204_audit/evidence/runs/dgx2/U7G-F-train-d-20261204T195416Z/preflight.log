@@ -1,0 +1,23 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+{
+  "status": "DRY_RUN_OK",
+  "arm": "lora",
+  "final_step": 1502,
+  "rows": {
+    "target": 2340,
+    "replay": 1320
+  },
+  "trainable_parameters": 10394624,
+  "step0_parity_max_abs": 1.0944175720214844,
+  "restoration": {
+    "merged_delta_max_abs_dz": 8.64267349243164e-06,
+    "reloaded_factors_max_abs_dz": 0.0,
+    "adapted_vs_frozen_max_abs_dz": 1.0971646308898926,
+    "status": "PASS"
+  }
+}

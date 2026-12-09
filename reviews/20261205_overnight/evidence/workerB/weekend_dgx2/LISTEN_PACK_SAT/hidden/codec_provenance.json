@@ -1,0 +1,6 @@
+{
+ "model_yaml": "/home/gabriele/upb-remote-evacuation-20261129/upb-remote/hf_v3/model.yaml",
+ "model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+ "n": 20,
+ "sample_rate": 24000
+}

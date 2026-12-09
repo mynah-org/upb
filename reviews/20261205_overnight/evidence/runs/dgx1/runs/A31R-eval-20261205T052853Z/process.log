@@ -1,0 +1,35 @@
+{
+  "id": "A31R-eval",
+  "worker": "dgx1",
+  "run_id": "A31R-eval-20261205T052853Z",
+  "started_at": "2026-12-05T04:28:53.584277+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a31/a31_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31R-eval-20261205T052853Z A31R-train 1500",
+  "env_keys": [
+    "A31_OUT"
+  ],
+  "timeout_s": 7200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a31/a31_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A31R-eval-20261205T052853Z A31R-train 1500
+
+44c8e842f7431e96
+6a42a0319b97a1f9
+c57a68b412044aff
+52ba93678a95a88d
+PREFLIGHT_OK
+{
+ "status": "COMPLETE",
+ "stage": "gpu",
+ "generation_status": "COMPLETE,COMPLETE,COMPLETE,COMPLETE",
+ "gates": {
+  "a": "PASS",
+  "b": "PASS"
+ },
+ "gpu_stage_s": 1551,
+ "note": "CPU scoring + readout detached (a10_score.sh); verdict in regression/weekend_dgx1/a31/A31.{txt,json}"
+}JOB_DONE

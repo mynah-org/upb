@@ -1,0 +1,202 @@
+{
+ "cv17-test": {
+  "rows": 7266,
+  "hours": 8.77,
+  "speakers": 573,
+  "top_speaker_rows": 102,
+  "speakers_ge_10_rows": 198,
+  "vowels_written_rows": 621,
+  "flags_none": 0,
+  "tokens_unflagged": {
+   "q": 3411,
+   "ħ": 2920,
+   "ʕ": 5043,
+   "sˤ": 1340,
+   "dˤ": 1019,
+   "tˤ": 1317,
+   "ðˤ": 404,
+   "k": 4795,
+   "h": 5365,
+   "s": 3684,
+   "d": 4475,
+   "t": 6690,
+   "ð": 1804,
+   "z": 908,
+   "χ": 1258,
+   "ʁ": 751
+  },
+  "sample_rates": [
+   [
+    32000,
+    4604
+   ],
+   [
+    48000,
+    2635
+   ],
+   [
+    44100,
+    27
+   ]
+  ],
+  "accents": [
+   [
+    "فصحى",
+    76
+   ],
+   [
+    "Modern Standard Arabic",
+    35
+   ],
+   [
+    "مصريه",
+    21
+   ],
+   [
+    "Saudi Arabia ",
+    7
+   ],
+   [
+    "Standard Arabic,العربية الفصحى,الفصحى",
+    6
+   ],
+   [
+    "North African",
+    5
+   ],
+   [
+    "Syrian,fluent Arabic",
+    5
+   ],
+   [
+    "اللهجة العراقية,الفصحة",
+    3
+   ]
+  ],
+  "genders": [
+   [
+    "male_masculine",
+    3273
+   ],
+   [
+    "",
+    2632
+   ],
+   [
+    "female_feminine",
+    1361
+   ]
+  ]
+ },
+ "cv17-train": {
+  "rows": 28075,
+  "hours": 32.07,
+  "speakers": 23,
+  "top_speaker_rows": 2705,
+  "speakers_ge_10_rows": 23,
+  "vowels_written_rows": 7946,
+  "flags_none": 0,
+  "tokens_unflagged": {
+   "q": 15473,
+   "ħ": 11636,
+   "ʕ": 22212,
+   "sˤ": 5617,
+   "dˤ": 4198,
+   "tˤ": 4655,
+   "ðˤ": 1841,
+   "k": 20353,
+   "h": 26645,
+   "s": 16682,
+   "d": 17108,
+   "t": 25935,
+   "ð": 8635,
+   "z": 3622,
+   "χ": 5398,
+   "ʁ": 3150
+  },
+  "sample_rates": [
+   [
+    32000,
+    28018
+   ],
+   [
+    48000,
+    57
+   ]
+  ],
+  "accents": [],
+  "genders": [
+   [
+    "",
+    19907
+   ],
+   [
+    "female_feminine",
+    4588
+   ],
+   [
+    "male_masculine",
+    3580
+   ]
+  ]
+ },
+ "cv17-validation": {
+  "rows": 10354,
+  "hours": 12.66,
+  "speakers": 61,
+  "top_speaker_rows": 577,
+  "speakers_ge_10_rows": 61,
+  "vowels_written_rows": 1789,
+  "flags_none": 0,
+  "tokens_unflagged": {
+   "q": 5255,
+   "ħ": 4093,
+   "ʕ": 7544,
+   "sˤ": 1944,
+   "dˤ": 1336,
+   "tˤ": 1801,
+   "ðˤ": 553,
+   "k": 7261,
+   "h": 8643,
+   "s": 5694,
+   "d": 6162,
+   "t": 9648,
+   "ð": 2905,
+   "z": 1195,
+   "χ": 1715,
+   "ʁ": 1167
+  },
+  "sample_rates": [
+   [
+    32000,
+    8102
+   ],
+   [
+    48000,
+    2252
+   ]
+  ],
+  "accents": [],
+  "genders": [
+   [
+    "female_feminine",
+    4395
+   ],
+   [
+    "male_masculine",
+    3359
+   ],
+   [
+    "",
+    2600
+   ]
+  ]
+ },
+ "_speaker_overlap": {
+  "cv17-test&cv17-train": 0,
+  "cv17-test&cv17-validation": 0,
+  "cv17-train&cv17-validation": 0
+ },
+ "_dup_audio_sha1_groups": 0,
+ "_dup_filenames": 0
+}

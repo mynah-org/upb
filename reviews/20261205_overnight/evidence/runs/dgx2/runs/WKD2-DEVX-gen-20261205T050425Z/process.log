@@ -1,0 +1,25 @@
+{
+  "id": "WKD2-DEVX-gen",
+  "worker": "dgx2",
+  "run_id": "WKD2-DEVX-gen-20261205T050425Z",
+  "started_at": "2026-12-05T04:04:25.607115+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/devx_gen.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-DEVX-gen-20261205T050425Z",
+  "env_keys": [],
+  "timeout_s": 7200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/devx_gen.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-DEVX-gen-20261205T050425Z
+
+cap ok: used 299 + need 90 <= 585
+{
+ "status": "COMPLETE",
+ "slot": "DEVX",
+ "label": "EXPLORATORY",
+ "generation": "COMPLETE"
+}JOB_DONE
+GPU_MINUTES 49

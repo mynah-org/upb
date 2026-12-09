@@ -1,0 +1,14 @@
+# C-MERGE readout (RESEARCH_ONLY_EOS_LIMITED; additive B11 lora4000 + KC t4000 deltas on Mixed23)
+generation parity (u7_gen vs PX wavs): FAIL {'IDENTICAL': 0, 'DIFFERENT': 8, 'NO_PX_RECORD': 0}
+ta|ɻ|r    INCONCLUSIVE units 3 (marked 0 plain 3) USABLE
+ta|ɖ|d    INCONCLUSIVE units 4 (marked 4 plain 2) USABLE
+ta|ʈ|t    INCONCLUSIVE units 3 (marked 1 plain 3) USABLE
+ta|ɭ|l    INCONCLUSIVE units 4 (marked 2 plain 4) USABLE
+kab|q|k   INCONCLUSIVE units 1 (marked 0 plain 1) validated positions ['*', 'final', 'medial']
+kab|ħ|h   INCONCLUSIVE units 2 (marked 2 plain 0) validated positions ['*', 'medial']
+kab|zˤ|z  INCONCLUSIVE units 0 (marked 0 plain 0) validated positions ['*', 'initial', 'medial']
+kab|ðˤ|ð  INCONCLUSIVE units 4 (marked 2 plain 3) validated positions ['final', 'medial']
+preservation gate (kab1c_x eval_replay, frozen rule; reported): FAIL {"cmerge": {"status": "FAIL", "pooled_paired_delta": 0.11454081632653063, "ci95": [0.025000000000000022, 0.20408163265306123]}, "kab_orig": {"status": "INCONCLUSIVE", "pooled_paired_delta": 0.004591836734693905, "ci95": [-0.040816326530612235, 0.050000000000000044]}}
+adapt_gate (information only, never a selector input): FAIL
+STATUS INCONCLUSIVE: generation parity not PASS: comparators not reproduced
+limits: RESEARCH_ONLY_EOS_LIMITED lineage (stock EOS head, known early-stop / duration issues of both parents); probes validated on Tamil / Kabyle speech only; one merge rule (additive); no listening; never a CUM3 / production input

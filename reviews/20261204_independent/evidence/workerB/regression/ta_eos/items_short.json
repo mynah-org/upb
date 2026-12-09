@@ -1,0 +1,217 @@
+{
+ "selection_seed": 20261204,
+ "seeds": [
+  11,
+  12
+ ],
+ "items": [
+  {
+   "role": "eval_replay",
+   "filename": "taf_06796_00019711287",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "failing",
+   "ref_phones": 6,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "tag_05632_01741948007",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "failing",
+   "ref_phones": 6,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_00078730005",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "failing",
+   "ref_phones": 12,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_02020380744",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "failing",
+   "ref_phones": 10,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_replay",
+   "filename": "taf_06796_01211090225",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 12,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_replay",
+   "filename": "taf_06796_01227296171",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 16,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_replay",
+   "filename": "taf_06796_01633104277",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 15,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_replay",
+   "filename": "tag_05632_02093589900",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_seen_word",
+   "filename": "taf_06796_00480473834",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 16,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_00418445295",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_01054612481",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 10,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_01737054861",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 15,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_01908218385",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": false
+  },
+  {
+   "role": "eval_twin",
+   "filename": "taf_06796_02043662216",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_00294231354",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 16,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_00527415060",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 10,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_00612145708",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 16,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_00622817383",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 14,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_01182512811",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_01249921077",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 10,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_01500001397",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 15,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_01651535483",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 13,
+   "also_failing_other": true
+  },
+  {
+   "role": "eval_twin",
+   "filename": "tag_05632_01901493595",
+   "language": "ta",
+   "speaker": "ta-tag05632",
+   "group": "short_ctl",
+   "ref_phones": 10,
+   "also_failing_other": true
+  }
+ ],
+ "note": "short subset of items.json (failing + short_ctl): full set too slow on CPU"
+}

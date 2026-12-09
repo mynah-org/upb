@@ -1,0 +1,429 @@
+{
+ "schema": "vnat/1",
+ "prereg": "regression/reuse_u2/PREREG_VNAT.md",
+ "contrasts": {
+  "q|k": {
+   "kab": {
+    "n_complete": 54,
+    "n_incomplete": 6,
+    "cells": {
+     "kab+realign|vn_kQ": {
+      "hit": 0.444,
+      "fa": 0.056,
+      "d": 0.389,
+      "n": 54
+     },
+     "kab+realign|vn_kE": {
+      "hit": 0.463,
+      "fa": 0.019,
+      "d": 0.444,
+      "n": 54
+     },
+     "kab+realign|vn_k0": {
+      "hit": 0.5,
+      "fa": 0.037,
+      "d": 0.463,
+      "n": 54
+     },
+     "base+upb|vn_kQ": {
+      "hit": 0.093,
+      "fa": 0.093,
+      "d": 0.0,
+      "n": 54
+     },
+     "base+upb|vn_kE": {
+      "hit": 0.037,
+      "fa": 0.037,
+      "d": 0.0,
+      "n": 54
+     },
+     "base+upb|vn_k0": {
+      "hit": 0.111,
+      "fa": 0.111,
+      "d": 0.0,
+      "n": 54
+     }
+    },
+    "W_cand": {
+     "value": -0.074,
+     "ci95": [
+      -0.286,
+      0.143
+     ],
+     "n_pairs": 54,
+     "n_units": 54,
+     "n_speakers": 35
+    },
+    "W_floor": {
+     "value": 0.0,
+     "ci95": [
+      -0.2,
+      0.178
+     ],
+     "n_pairs": 54,
+     "n_units": 54,
+     "n_speakers": 35
+    },
+    "DID": {
+     "value": -0.074,
+     "ci95": [
+      -0.319,
+      0.205
+     ],
+     "n_pairs": 54,
+     "n_units": 54,
+     "n_speakers": 35
+    },
+    "DID_mismatched": {
+     "value": -0.019,
+     "ci95": [
+      -0.263,
+      0.261
+     ],
+     "n_pairs": 54,
+     "n_units": 54,
+     "n_speakers": 35
+    },
+    "specificity": {
+     "value": -0.056,
+     "ci95": [
+      -0.281,
+      0.171
+     ],
+     "n_pairs": 54,
+     "n_units": 54,
+     "n_speakers": 35
+    },
+    "k0_minus_host_cand": {
+     "value": 0.333,
+     "ci95": [
+      0.096,
+      0.562
+     ],
+     "n_pairs": 60,
+     "n_units": 60,
+     "n_speakers": 37
+    },
+    "k0_minus_host_DID": {
+     "value": 0.35,
+     "ci95": [
+      0.108,
+      0.581
+     ],
+     "n_pairs": 60,
+     "n_units": 60,
+     "n_speakers": 37
+    }
+   },
+   "ar": {
+    "n_complete": 58,
+    "n_incomplete": 2,
+    "cells": {
+     "kab+realign|vn_aQ": {
+      "hit": 0.414,
+      "fa": 0.052,
+      "d": 0.362,
+      "n": 58
+     },
+     "kab+realign|vn_a0": {
+      "hit": 0.397,
+      "fa": 0.0,
+      "d": 0.397,
+      "n": 58
+     },
+     "base+upb|vn_aQ": {
+      "hit": 0.069,
+      "fa": 0.034,
+      "d": 0.034,
+      "n": 58
+     },
+     "base+upb|vn_a0": {
+      "hit": 0.103,
+      "fa": 0.069,
+      "d": 0.034,
+      "n": 58
+     }
+    },
+    "W_cand": {
+     "value": -0.034,
+     "ci95": [
+      -0.212,
+      0.123
+     ],
+     "n_pairs": 58,
+     "n_units": 58,
+     "n_speakers": 58
+    },
+    "DID": {
+     "value": -0.034,
+     "ci95": [
+      -0.288,
+      0.185
+     ],
+     "n_pairs": 58,
+     "n_units": 58,
+     "n_speakers": 58
+    }
+   }
+  },
+  "zˤ|z": {
+   "kab": {
+    "n_complete": 35,
+    "n_incomplete": 3,
+    "cells": {
+     "kab+realign|vn_kE": {
+      "hit": 0.514,
+      "fa": 0.114,
+      "d": 0.4,
+      "n": 35
+     },
+     "kab+realign|vn_kQ": {
+      "hit": 0.571,
+      "fa": 0.057,
+      "d": 0.514,
+      "n": 35
+     },
+     "kab+realign|vn_k0": {
+      "hit": 0.514,
+      "fa": 0.143,
+      "d": 0.371,
+      "n": 35
+     },
+     "base+upb|vn_kE": {
+      "hit": 0.314,
+      "fa": 0.286,
+      "d": 0.029,
+      "n": 35
+     },
+     "base+upb|vn_kQ": {
+      "hit": 0.171,
+      "fa": 0.229,
+      "d": -0.057,
+      "n": 35
+     },
+     "base+upb|vn_k0": {
+      "hit": 0.229,
+      "fa": 0.2,
+      "d": 0.029,
+      "n": 35
+     }
+    },
+    "W_cand": {
+     "value": 0.029,
+     "ci95": [
+      -0.29,
+      0.333
+     ],
+     "n_pairs": 35,
+     "n_units": 31,
+     "n_speakers": 25
+    },
+    "W_floor": {
+     "value": 0.0,
+     "ci95": [
+      -0.212,
+      0.296
+     ],
+     "n_pairs": 35,
+     "n_units": 31,
+     "n_speakers": 25
+    },
+    "DID": {
+     "value": 0.029,
+     "ci95": [
+      -0.4,
+      0.419
+     ],
+     "n_pairs": 35,
+     "n_units": 31,
+     "n_speakers": 25
+    },
+    "DID_mismatched": {
+     "value": 0.229,
+     "ci95": [
+      0.0,
+      0.548
+     ],
+     "n_pairs": 35,
+     "n_units": 31,
+     "n_speakers": 25
+    },
+    "specificity": {
+     "value": -0.2,
+     "ci95": [
+      -0.533,
+      0.04
+     ],
+     "n_pairs": 35,
+     "n_units": 31,
+     "n_speakers": 25
+    },
+    "k0_minus_host_cand": {
+     "value": 0.184,
+     "ci95": [
+      -0.155,
+      0.535
+     ],
+     "n_pairs": 38,
+     "n_units": 34,
+     "n_speakers": 27
+    },
+    "k0_minus_host_DID": {
+     "value": 0.237,
+     "ci95": [
+      -0.22,
+      0.724
+     ],
+     "n_pairs": 38,
+     "n_units": 34,
+     "n_speakers": 27
+    }
+   },
+   "ar": {
+    "n_complete": 37,
+    "n_incomplete": 1,
+    "cells": {
+     "kab+realign|vn_aQ": {
+      "hit": 0.514,
+      "fa": 0.081,
+      "d": 0.432,
+      "n": 37
+     },
+     "kab+realign|vn_a0": {
+      "hit": 0.541,
+      "fa": 0.027,
+      "d": 0.514,
+      "n": 37
+     },
+     "base+upb|vn_aQ": {
+      "hit": 0.162,
+      "fa": 0.135,
+      "d": 0.027,
+      "n": 37
+     },
+     "base+upb|vn_a0": {
+      "hit": 0.243,
+      "fa": 0.297,
+      "d": -0.054,
+      "n": 37
+     }
+    },
+    "W_cand": {
+     "value": -0.081,
+     "ci95": [
+      -0.289,
+      0.1
+     ],
+     "n_pairs": 37,
+     "n_units": 33,
+     "n_speakers": 33
+    },
+    "DID": {
+     "value": -0.162,
+     "ci95": [
+      -0.433,
+      0.061
+     ],
+     "n_pairs": 37,
+     "n_units": 33,
+     "n_speakers": 33
+    }
+   }
+  }
+ },
+ "readings": [
+  "q|k Kabyle: presence effect NOT shown: DID -0.074 [-0.319, 0.205]; mismatched-presence DID -0.019 [-0.263, 0.261]; specificity -0.056 [-0.281, 0.171]",
+  "q|k Arabic (primary): presence effect NOT shown: DID -0.034 [-0.288, 0.185]",
+  "zˤ|z Kabyle: presence effect NOT shown: DID 0.029 [-0.4, 0.419]; mismatched-presence DID 0.229 [0.0, 0.548]; specificity -0.2 [-0.533, 0.04]",
+  "zˤ|z Arabic (off-target control): presence effect NOT shown: DID -0.162 [-0.433, 0.061]",
+  "not available: bilingual same-speaker prompts (Common Voice client ids are not linkable across locales)",
+  "scope: Kabyle probes (validated on Kabyle speech; host cells usable by realcal); prompt absence rests on labels + spelling; one seed; no listening"
+ ],
+ "selection": {
+  "n_units": 85,
+  "n_pairs": 98,
+  "pairs_by_contrast": {
+   "q|k": 60,
+   "zˤ|z": 38
+  },
+  "kab_speakers_used": 40,
+  "ar_speakers_used": 85,
+  "dropped": {
+   "kab": {
+    "over_matching_caps": 44,
+    "class_missing_after_presence_check": 15
+   },
+   "ar": {
+    "over_matching_caps": 11,
+    "class_missing_after_presence_check": 9
+   }
+  },
+  "presence_check": {
+   "kab": {
+    "Q|True": 120,
+    "E|True": 115,
+    "0|True": 136,
+    "E|False": 54,
+    "Q|False": 8
+   },
+   "ar": {
+    "Q|True": 390,
+    "0|True": 484,
+    "Q|False": 39
+   }
+  },
+  "balance": {
+   "kab": {
+    "Q": {
+     "window_s": 3.729,
+     "active_rel_s_est": 1.835,
+     "rms_dbfs": -22.056,
+     "voiced_prop_est": 0.334,
+     "mean_q_judged_in_window": 1.02,
+     "mean_emph_judged_in_window": 0.0,
+     "share_with_zh_judged": 0.0
+    },
+    "E": {
+     "window_s": 3.614,
+     "active_rel_s_est": 1.882,
+     "rms_dbfs": -21.467,
+     "voiced_prop_est": 0.365,
+     "mean_q_judged_in_window": 0.0,
+     "mean_emph_judged_in_window": 1.15,
+     "share_with_zh_judged": 0.275
+    },
+    "0": {
+     "window_s": 3.636,
+     "active_rel_s_est": 1.941,
+     "rms_dbfs": -21.761,
+     "voiced_prop_est": 0.354,
+     "mean_q_judged_in_window": 0.0,
+     "mean_emph_judged_in_window": 0.0,
+     "share_with_zh_judged": 0.0
+    },
+    "n_speakers": 40
+   },
+   "ar": {
+    "Q": {
+     "window_s": 4.209,
+     "active_rel_s_est": 2.542,
+     "rms_dbfs": -22.301,
+     "voiced_prop_est": 0.431,
+     "mean_q_judged_in_window": 1.26,
+     "mean_emph_judged_in_window": 0.17,
+     "share_with_zh_judged": 0.0
+    },
+    "0": {
+     "window_s": 4.149,
+     "active_rel_s_est": 2.462,
+     "rms_dbfs": -22.27,
+     "voiced_prop_est": 0.428,
+     "mean_q_judged_in_window": 0.0,
+     "mean_emph_judged_in_window": 0.22,
+     "share_with_zh_judged": 0.0
+    },
+    "n_speakers": 160
+   }
+  }
+ }
+}

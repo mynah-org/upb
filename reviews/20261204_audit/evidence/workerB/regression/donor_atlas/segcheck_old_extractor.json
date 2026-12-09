@@ -1,0 +1,81 @@
+{
+ "collapses": [],
+ "deleted": [
+  {
+   "phone": "ː",
+   "tokens": 555481
+  }
+ ],
+ "findings": [
+  {
+   "action": "map them to a segment or declare them out of scope",
+   "check": "segmenter.deletes",
+   "evidence": "MEASURED",
+   "examples": [
+    "ː"
+   ],
+   "kind": "integrity",
+   "level": "FAIL",
+   "message": "upb_iface.ipa:phone_string returns nothing for 1 labelled phones (555481 tokens): they vanish from every score",
+   "value": 1
+  }
+ ],
+ "header": {
+  "command": "segmenter-check",
+  "inputs": [
+   {
+    "bytes": 42805,
+    "path": "/home/gabriele/fable-upb-staging/regression/atlas/mixed23_exposure.json",
+    "sha256": "6e93ceba0a1ca59677368ac79703ab7dc5145327b955132cb2c09ba1ef2be320"
+   }
+  ],
+  "params": {
+   "atlas": [
+    "/home/gabriele/fable-upb-staging/regression/atlas/mixed23_exposure.json"
+   ],
+   "corpus_field": "corpus,source",
+   "corpus_regex": null,
+   "field_map": null,
+   "lang_field": "lang,language",
+   "lang_map": null,
+   "lang_regex": null,
+   "manifest": null,
+   "segmenter": "upb_iface.ipa:phone_string",
+   "segmenter_cmd": null,
+   "segmenter_path": "/home/gabriele/fable-upb-staging/fable-experiments",
+   "vs_contract": true
+  },
+  "schema": "stit.report/1",
+  "tool": "stit",
+  "tool_version": "0.1.0"
+ },
+ "kind": "segmenter_check",
+ "marks": [],
+ "phones": 78,
+ "segmenter": "upb_iface.ipa:phone_string",
+ "tool": "stit",
+ "verdict": "FAIL",
+ "version": "0.1.0",
+ "vs_contract": {
+  "agree": 77,
+  "by_kind": {
+   "splits": 1
+  },
+  "contract": "stit.ipa-seg/1",
+  "disagreements": [
+   {
+    "contract": [
+     "aː",
+     "a"
+    ],
+    "kind": "splits",
+    "phone": "ː",
+    "segmenter": [
+     "a",
+     "ː",
+     "a"
+    ]
+   }
+  ]
+ }
+}

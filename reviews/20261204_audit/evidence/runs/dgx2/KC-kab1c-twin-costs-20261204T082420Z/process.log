@@ -1,0 +1,45 @@
+{
+  "id": "KC-kab1c-twin-costs",
+  "worker": "dgx2",
+  "run_id": "KC-kab1c-twin-costs-20261204T082420Z",
+  "started_at": "2026-12-04T07:24:20.975701+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "/home/gabriele/fable-upb-staging/cpu.sh /home/gabriele/fable-upb-staging/regression/kab_contrast/kc_costs.py /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-costs-20261204T082420Z",
+  "env_keys": [],
+  "timeout_s": 600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ /home/gabriele/fable-upb-staging/cpu.sh /home/gabriele/fable-upb-staging/regression/kab_contrast/kc_costs.py /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-costs-20261204T082420Z
+
+KC-kab1c-twin-lora: {'run_dir': '/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-lora-20261204T061654Z', 'wall_s': 2462.7, 'status': 'PASS', 'loop_s': 2154.813778400421, 'steps': 4000}
+KC-kab1c-twin-eval: {'run_dir': '/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-eval-20261204T065758Z', 'wall_s': 2764.8, 'status': 'PASS', 'generation_s': 2552.5, 'records': 3800}
+GKC-kab1c-twin-gate: {'run_dir': '/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/GKC-kab1c-twin-gate-20261204T074404Z', 'wall_s': 2.0, 'status': 'PASS'}
+AGKC-kab1c-twin-t4000-fullgate: {'run_dir': '/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AGKC-kab1c-twin-t4000-fullgate-20261204T074407Z', 'wall_s': 2412.2, 'status': 'INCONCLUSIVE'}
+K2-kab1c-lora: {'run_dir': '/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-lora-20261204T045124Z', 'wall_s': 2078.3, 'status': 'PASS', 'loop_s': 1747.4287087917328, 'steps': 4000}
+K2-kab1c-eval: {'run_dir': '/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-eval-20261204T052604Z', 'wall_s': 1536.2, 'status': 'PASS', 'generation_s': 1402.8, 'records': 1900}
+KC GPU wall s (train + eval jobs): 5227.5
+gates: AGK3 INCONCLUSIVE AGKC INCONCLUSIVE
+  KC_eval(t4000,t1500,k2c4000,base) base|ħ|h|h|*|all: [44, 0.396, [0.261, 0.521]]
+  KC_eval(t4000,t1500,k2c4000,base) base|ħ|h|ħ|*|all: [187, 0.366, [0.306, 0.432]]
+  KC_eval(t4000,t1500,k2c4000,base) k2c4000|ħ|h|h|*|all: [44, 0.396, [0.261, 0.532]]
+  KC_eval(t4000,t1500,k2c4000,base) k2c4000|ħ|h|ħ|*|all: [190, 0.972, [0.949, 0.991]]
+  KC_eval(t4000,t1500,k2c4000,base) real_reference|ħ|h|h|*|all: [22, 0.083, [0.0, 0.217]]
+  KC_eval(t4000,t1500,k2c4000,base) real_reference|ħ|h|ħ|*|all: [95, 0.991, [0.971, 1.0]]
+  KC_eval(t4000,t1500,k2c4000,base) t1500|ħ|h|h|*|all: [44, 0.208, [0.104, 0.333]]
+  KC_eval(t4000,t1500,k2c4000,base) t1500|ħ|h|ħ|*|all: [190, 0.981, [0.962, 0.995]]
+  KC_eval(t4000,t1500,k2c4000,base) t4000|ħ|h|h|*|all: [44, 0.062, [0.0, 0.137]]
+  KC_eval(t4000,t1500,k2c4000,base) t4000|ħ|h|ħ|*|all: [190, 1.0, [1.0, 1.0]]
+  K1_eval1 base|ħ|h|h|*|all: [44, 0.396, [0.261, 0.521]]
+  K1_eval1 base|ħ|h|ħ|*|all: [187, 0.366, [0.306, 0.432]]
+  K1_eval1 lora1500|ħ|h|h|*|all: [44, 0.562, [0.429, 0.694]]
+  K1_eval1 lora1500|ħ|h|ħ|*|all: [190, 0.894, [0.85, 0.932]]
+  K1_eval1 lora4000|ħ|h|h|*|all: [44, 0.625, [0.481, 0.778]]
+  K1_eval1 lora4000|ħ|h|ħ|*|all: [190, 0.977, [0.955, 0.995]]
+  K1_eval1 lora500|ħ|h|h|*|all: [44, 0.479, [0.34, 0.609]]
+  K1_eval1 lora500|ħ|h|ħ|*|all: [190, 0.815, [0.763, 0.867]]
+  K1_eval1 real_reference|ħ|h|h|*|all: [22, 0.083, [0.0, 0.217]]
+  K1_eval1 real_reference|ħ|h|ħ|*|all: [95, 0.991, [0.971, 1.0]]

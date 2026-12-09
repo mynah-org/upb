@@ -1,0 +1,24 @@
+GATE OLD rc=0 sec=419
+DATA_GATE rows {'en': 5078, 'sw': 49492, 'rw': 44702, 'lg': 38378, 'sn': 70403, 'yo': 15439, 'xh': 70403, 'ha': 23495, 'tr': 19915, 'it': 14281, 'zu': 11731, 'cs': 10428, 'fr': 6245, 'ru': 18374, 'hi': 6405, 'de': 7937, 'am': 13605, 'es': 7290, 'et': 14394, 'pt': 2728, 'pl': 5354, 'ko': 6557, 'nl': 6523} unique {'en': 1939, 'sw': 14952, 'rw': 13493, 'lg': 11587, 'sn': 1880, 'yo': 1864, 'xh': 2598,
+DATA_GATE exposure {'am': 696, 'cs': 548, 'de': 384, 'en': 260, 'es': 393, 'et': 680, 'fr': 320, 'ha': 1187, 'hi': 319, 'it': 706, 'ko': 313, 'lg': 1992, 'nl': 340, 'pl': 285, 'pt': 148, 'ru': 970, 'rw': 2287, 'sn': 3632, 'sw': 2415, 'tr': 1059, 'xh': 3665, 'yo': 801, 'zu': 600}
+DATA_GATE PASS
+VERIFY OLD rc=0
+PARENT OLD rc=0
+RESUME_CHECK PASS parent: no EOS-head refit recorded
+E4CHK OLD rc=0
+E4CHK PASS
+GATE NEW rc=0 sec=290
+DATA_GATE rows {'en': 5078, 'sw': 49492, 'rw': 44702, 'lg': 38378, 'sn': 70403, 'yo': 15439, 'xh': 70403, 'ha': 23495, 'tr': 19915, 'it': 14281, 'zu': 11731, 'cs': 10428, 'fr': 6245, 'ru': 18374, 'hi': 6405, 'de': 7937, 'am': 13605, 'es': 7290, 'et': 14394, 'pt': 2728, 'pl': 5354, 'ko': 6557, 'nl': 6523} unique {'en': 1939, 'sw': 14952, 'rw': 13493, 'lg': 11587, 'sn': 1880, 'yo': 1864, 'xh': 2598,
+DATA_GATE exposure {'am': 700, 'cs': 548, 'de': 384, 'en': 258, 'es': 393, 'et': 679, 'fr': 321, 'ha': 1189, 'hi': 319, 'it': 705, 'ko': 312, 'lg': 1988, 'nl': 340, 'pl': 285, 'pt': 149, 'ru': 970, 'rw': 2280, 'sn': 3636, 'sw': 2410, 'tr': 1057, 'xh': 3671, 'yo': 803, 'zu': 603}
+DATA_GATE PASS
+VERIFY NEW rc=0
+PARENT NEW rc=0
+RESUME_CHECK PASS parent: no EOS-head refit recorded
+E4CHK NEW rc=0
+E4CHK PASS
+REPLAY OLD_vs_NEW: paths 19094 same count 19030 identical False
+STIT_PREFLIGHT OLD rc=0
+VERDICT: WARNING
+STIT_PREFLIGHT NEW rc=0
+VERDICT: WARNING
+PREP_ARMS_DONE

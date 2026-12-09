@@ -1,0 +1,668 @@
+B9 base: n=620 ta=412 empty=0 (ta 0) frames<=5=0 cap=14 empty_roles={}
+B9 lora1500: n=620 ta=412 empty=5 (ta 5) frames<=5=5 cap=1 empty_roles={'eval_twin': 2, 'eval_replay': 3}
+B9 lora500: n=620 ta=412 empty=18 (ta 18) frames<=5=18 cap=22 empty_roles={'eval_seen_word': 2, 'eval_twin': 11, 'eval_replay': 5}
+B9 replay1500: n=620 ta=412 empty=66 (ta 66) frames<=5=66 cap=0 empty_roles={'eval_seen_word': 10, 'eval_novel_word': 8, 'eval_twin': 38, 'eval_replay': 10}
+B11 base: n=620 ta=412 empty=0 (ta 0) frames<=5=0 cap=14 empty_roles={}
+B11 lora1500: n=620 ta=412 empty=5 (ta 5) frames<=5=5 cap=1 empty_roles={'eval_twin': 2, 'eval_replay': 3}
+B11 lora2500: n=620 ta=412 empty=4 (ta 4) frames<=5=4 cap=5 empty_roles={'eval_replay': 4}
+B11 lora4000: n=620 ta=412 empty=6 (ta 6) frames<=5=6 cap=0 empty_roles={'eval_twin': 3, 'eval_replay': 3}
+
+failing (role, filename) = 36
+
+== eval_novel_word taf_06796_00286310711 lang=ta spk=ta-taf06796 ref_phones=29 ipa_chars=36 first='ˈuŋɡʌɭ ˈilʌk'
+   B11  base       s11 frames=  72 hyp_len=35 
+   B11  base       s12 frames=  68 hyp_len=40 
+   B11  lora1500   s11 frames=  32 hyp_len=31 
+   B11  lora1500   s12 frames=  30 hyp_len=32 
+   B11  lora2500   s11 frames=  28 hyp_len=30 
+   B11  lora2500   s12 frames=  24 hyp_len=26 
+   B11  lora4000   s11 frames=  29 hyp_len=31 
+   B11  lora4000   s12 frames=  24 hyp_len=25 
+   B9   base       s11 frames=  72 hyp_len=35 
+   B9   base       s12 frames=  68 hyp_len=40 
+   B9   lora1500   s11 frames=  32 hyp_len=31 
+   B9   lora1500   s12 frames=  30 hyp_len=32 
+   B9   lora500    s11 frames=  30 hyp_len=32 
+   B9   lora500    s12 frames=  29 hyp_len=28 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_novel_word taf_06796_00344104151 lang=ta spk=ta-taf06796 ref_phones=22 ipa_chars=27 first='ɹˈʌvʉɳɖˌaːna'
+   B11  base       s11 frames=  79 hyp_len=30 
+   B11  base       s12 frames=  72 hyp_len=30 
+   B11  lora1500   s11 frames=  23 hyp_len=24 
+   B11  lora1500   s12 frames=  22 hyp_len=22 
+   B11  lora2500   s11 frames=  22 hyp_len=21 
+   B11  lora2500   s12 frames=  31 hyp_len=24 
+   B11  lora4000   s11 frames=  21 hyp_len=22 
+   B11  lora4000   s12 frames=  30 hyp_len=23 
+   B9   base       s11 frames=  79 hyp_len=30 
+   B9   base       s12 frames=  72 hyp_len=30 
+   B9   lora1500   s11 frames=  23 hyp_len=24 
+   B9   lora1500   s12 frames=  22 hyp_len=22 
+   B9   lora500    s11 frames=  32 hyp_len=22 
+   B9   lora500    s12 frames=  31 hyp_len=24 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_novel_word tag_05632_00688472002 lang=ta spk=ta-tag05632 ref_phones=28 ipa_chars=35 first='ˈuŋɡʌɭ ˈilʌk'
+   B11  base       s11 frames=  95 hyp_len=35 
+   B11  base       s12 frames=  42 hyp_len=33 
+   B11  lora1500   s11 frames=  22 hyp_len=23 
+   B11  lora1500   s12 frames=  23 hyp_len=23 
+   B11  lora2500   s11 frames=  79 hyp_len=22 
+   B11  lora2500   s12 frames=  22 hyp_len=23 
+   B11  lora4000   s11 frames=  22 hyp_len=23 
+   B11  lora4000   s12 frames=  22 hyp_len=23 
+   B9   base       s11 frames=  95 hyp_len=35 
+   B9   base       s12 frames=  42 hyp_len=33 
+   B9   lora1500   s11 frames=  22 hyp_len=23 
+   B9   lora1500   s12 frames=  23 hyp_len=23 
+   B9   lora500    s11 frames=  22 hyp_len=25 
+   B9   lora500    s12 frames=  23 hyp_len=27 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+== eval_novel_word tag_05632_01203832684 lang=ta spk=ta-tag05632 ref_phones=29 ipa_chars=36 first='ˈuŋɡʌɭ ˈilʌk'
+   B11  base       s11 frames=  59 hyp_len=35 
+   B11  base       s12 frames=  63 hyp_len=38 
+   B11  lora1500   s11 frames=  25 hyp_len=25 
+   B11  lora1500   s12 frames=  54 hyp_len=26 
+   B11  lora2500   s11 frames=  55 hyp_len=24 
+   B11  lora2500   s12 frames=  54 hyp_len=24 
+   B11  lora4000   s11 frames=  25 hyp_len=26 
+   B11  lora4000   s12 frames=  54 hyp_len=25 
+   B9   base       s11 frames=  59 hyp_len=35 
+   B9   base       s12 frames=  63 hyp_len=38 
+   B9   lora1500   s11 frames=  25 hyp_len=25 
+   B9   lora1500   s12 frames=  54 hyp_len=26 
+   B9   lora500    s11 frames=  60 hyp_len=31 
+   B9   lora500    s12 frames=  31 hyp_len=30 
+   B9   replay1500 s11 frames=   1 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+== eval_replay taf_06796_00019711287 lang=ta spk=ta-taf06796 ref_phones=6 ipa_chars=7 first='pˈinnʌr'
+   B11  base       s11 frames=  15 hyp_len=10 
+   B11  base       s12 frames=  15 hyp_len=8 
+   B11  lora1500   s11 frames=  17 hyp_len=9 
+   B11  lora1500   s12 frames=   1 hyp_len=0 EMPTY
+   B11  lora2500   s11 frames=   1 hyp_len=0 EMPTY
+   B11  lora2500   s12 frames=   1 hyp_len=0 EMPTY
+   B11  lora4000   s11 frames=   1 hyp_len=0 EMPTY
+   B11  lora4000   s12 frames=   1 hyp_len=0 EMPTY
+   B9   base       s11 frames=  15 hyp_len=10 
+   B9   base       s12 frames=  15 hyp_len=8 
+   B9   lora1500   s11 frames=  17 hyp_len=9 
+   B9   lora1500   s12 frames=   1 hyp_len=0 EMPTY
+   B9   lora500    s11 frames=  18 hyp_len=9 
+   B9   lora500    s12 frames=  17 hyp_len=9 
+   B9   replay1500 s11 frames=  16 hyp_len=10 
+   B9   replay1500 s12 frames=  17 hyp_len=9 
+
+== eval_replay taf_06796_01211090225 lang=ta spk=ta-taf06796 ref_phones=12 ipa_chars=15 first='mˈeːrkʉ nˈoː'
+   B11  base       s11 frames=  44 hyp_len=12 
+   B11  base       s12 frames=  19 hyp_len=11 
+   B11  lora1500   s11 frames=  16 hyp_len=8 
+   B11  lora1500   s12 frames=  17 hyp_len=9 
+   B11  lora2500   s11 frames=  16 hyp_len=9 
+   B11  lora2500   s12 frames=  17 hyp_len=9 
+   B11  lora4000   s11 frames=  16 hyp_len=9 
+   B11  lora4000   s12 frames=  16 hyp_len=9 
+   B9   base       s11 frames=  44 hyp_len=12 
+   B9   base       s12 frames=  19 hyp_len=11 
+   B9   lora1500   s11 frames=  16 hyp_len=8 
+   B9   lora1500   s12 frames=  17 hyp_len=9 
+   B9   lora500    s11 frames=   3 hyp_len=0 EMPTY
+   B9   lora500    s12 frames=  26 hyp_len=10 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_replay taf_06796_01227296171 lang=ta spk=ta-taf06796 ref_phones=16 ipa_chars=20 first='vˈʌɖʌmˌeːrkʉ'
+   B11  base       s11 frames=  32 hyp_len=15 
+   B11  base       s12 frames=  45 hyp_len=16 
+   B11  lora1500   s11 frames=  18 hyp_len=13 
+   B11  lora1500   s12 frames=  19 hyp_len=12 
+   B11  lora2500   s11 frames=  17 hyp_len=13 
+   B11  lora2500   s12 frames=  18 hyp_len=13 
+   B11  lora4000   s11 frames=  17 hyp_len=13 
+   B11  lora4000   s12 frames=  17 hyp_len=13 
+   B9   base       s11 frames=  32 hyp_len=15 
+   B9   base       s12 frames=  45 hyp_len=16 
+   B9   lora1500   s11 frames=  18 hyp_len=13 
+   B9   lora1500   s12 frames=  19 hyp_len=12 
+   B9   lora500    s11 frames=  29 hyp_len=13 
+   B9   lora500    s12 frames=  25 hyp_len=12 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   3 hyp_len=0 EMPTY
+
+== eval_replay taf_06796_01715263176 lang=ta spk=ta-taf06796 ref_phones=29 ipa_chars=36 first='tˈʌɹʌvʉ ˈiɳa'
+   B11  base       s11 frames=  96 hyp_len=37 
+   B11  base       s12 frames= 375 hyp_len=35 
+   B11  lora1500   s11 frames=  29 hyp_len=28 
+   B11  lora1500   s12 frames=  28 hyp_len=25 
+   B11  lora2500   s11 frames=  28 hyp_len=25 
+   B11  lora2500   s12 frames=  26 hyp_len=26 
+   B11  lora4000   s11 frames=  27 hyp_len=26 
+   B11  lora4000   s12 frames=  27 hyp_len=28 
+   B9   base       s11 frames=  96 hyp_len=37 
+   B9   base       s12 frames= 375 hyp_len=35 
+   B9   lora1500   s11 frames=  29 hyp_len=28 
+   B9   lora1500   s12 frames=  28 hyp_len=25 
+   B9   lora500    s11 frames=  34 hyp_len=26 
+   B9   lora500    s12 frames=  34 hyp_len=25 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_replay tag_05632_01741948007 lang=ta spk=ta-tag05632 ref_phones=6 ipa_chars=7 first='pˈinnʌr'
+   B11  base       s11 frames=  18 hyp_len=5 
+   B11  base       s12 frames=  22 hyp_len=9 
+   B11  lora1500   s11 frames=   1 hyp_len=0 EMPTY
+   B11  lora1500   s12 frames=   1 hyp_len=0 EMPTY
+   B11  lora2500   s11 frames=   1 hyp_len=0 EMPTY
+   B11  lora2500   s12 frames=   1 hyp_len=0 EMPTY
+   B11  lora4000   s11 frames=   8 hyp_len=6 
+   B11  lora4000   s12 frames=   1 hyp_len=0 EMPTY
+   B9   base       s11 frames=  18 hyp_len=5 
+   B9   base       s12 frames=  22 hyp_len=9 
+   B9   lora1500   s11 frames=   1 hyp_len=0 EMPTY
+   B9   lora1500   s12 frames=   1 hyp_len=0 EMPTY
+   B9   lora500    s11 frames=   1 hyp_len=0 EMPTY
+   B9   lora500    s12 frames=   1 hyp_len=0 EMPTY
+   B9   replay1500 s11 frames=   1 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+== eval_replay tag_05632_02093589900 lang=ta spk=ta-tag05632 ref_phones=13 ipa_chars=16 first='vˈʌɖʌkkʉ nˈo'
+   B11  base       s11 frames=  31 hyp_len=17 
+   B11  base       s12 frames= 375 hyp_len=11 
+   B11  lora1500   s11 frames=  15 hyp_len=12 
+   B11  lora1500   s12 frames=  16 hyp_len=10 
+   B11  lora2500   s11 frames=  13 hyp_len=12 
+   B11  lora2500   s12 frames=  14 hyp_len=10 
+   B11  lora4000   s11 frames=  14 hyp_len=10 
+   B11  lora4000   s12 frames=  14 hyp_len=9 
+   B9   base       s11 frames=  31 hyp_len=17 
+   B9   base       s12 frames= 375 hyp_len=11 
+   B9   lora1500   s11 frames=  15 hyp_len=12 
+   B9   lora1500   s12 frames=  16 hyp_len=10 
+   B9   lora500    s11 frames=   2 hyp_len=0 EMPTY
+   B9   lora500    s12 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_seen_word taf_06796_00480473834 lang=ta spk=ta-taf06796 ref_phones=16 ipa_chars=19 first='pˈʌjʌɳʌm mˈe'
+   B11  base       s11 frames=  32 hyp_len=13 
+   B11  base       s12 frames=  32 hyp_len=13 
+   B11  lora1500   s11 frames=  17 hyp_len=17 
+   B11  lora1500   s12 frames=  22 hyp_len=15 
+   B11  lora2500   s11 frames=  17 hyp_len=15 
+   B11  lora2500   s12 frames=  17 hyp_len=17 
+   B11  lora4000   s11 frames=  17 hyp_len=17 
+   B11  lora4000   s12 frames=  16 hyp_len=17 
+   B9   base       s11 frames=  32 hyp_len=13 
+   B9   base       s12 frames=  32 hyp_len=13 
+   B9   lora1500   s11 frames=  17 hyp_len=17 
+   B9   lora1500   s12 frames=  22 hyp_len=15 
+   B9   lora500    s11 frames=   2 hyp_len=0 EMPTY
+   B9   lora500    s12 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_seen_word taf_06796_00635374832 lang=ta spk=ta-taf06796 ref_phones=28 ipa_chars=35 first='pɹˈʌt͡ʃːʌnˌa'
+   B11  base       s11 frames=  50 hyp_len=33 
+   B11  base       s12 frames=  54 hyp_len=31 
+   B11  lora1500   s11 frames=  24 hyp_len=26 
+   B11  lora1500   s12 frames=  32 hyp_len=26 
+   B11  lora2500   s11 frames=  22 hyp_len=26 
+   B11  lora2500   s12 frames=  22 hyp_len=25 
+   B11  lora4000   s11 frames=  23 hyp_len=26 
+   B11  lora4000   s12 frames=  22 hyp_len=25 
+   B9   base       s11 frames=  50 hyp_len=33 
+   B9   base       s12 frames=  54 hyp_len=31 
+   B9   lora1500   s11 frames=  24 hyp_len=26 
+   B9   lora1500   s12 frames=  32 hyp_len=26 
+   B9   lora500    s11 frames=  34 hyp_len=26 
+   B9   lora500    s12 frames=  32 hyp_len=26 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_seen_word taf_06796_00671284671 lang=ta spk=ta-taf06796 ref_phones=31 ipa_chars=39 first='lˈeːsaːɡʌ ˈi'
+   B11  base       s11 frames=  92 hyp_len=39 
+   B11  base       s12 frames=  71 hyp_len=40 
+   B11  lora1500   s11 frames=  31 hyp_len=33 
+   B11  lora1500   s12 frames=  31 hyp_len=31 
+   B11  lora2500   s11 frames=  30 hyp_len=33 
+   B11  lora2500   s12 frames=  30 hyp_len=30 
+   B11  lora4000   s11 frames=  29 hyp_len=30 
+   B11  lora4000   s12 frames=  30 hyp_len=30 
+   B9   base       s11 frames=  92 hyp_len=39 
+   B9   base       s12 frames=  71 hyp_len=40 
+   B9   lora1500   s11 frames=  31 hyp_len=33 
+   B9   lora1500   s12 frames=  31 hyp_len=31 
+   B9   lora500    s11 frames=  79 hyp_len=30 
+   B9   lora500    s12 frames=  31 hyp_len=31 
+   B9   replay1500 s11 frames=   3 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_seen_word tag_05632_01923796222 lang=ta spk=ta-tag05632 ref_phones=28 ipa_chars=35 first='pɹˈʌt͡ʃːʌnˌa'
+   B11  base       s11 frames=  47 hyp_len=36 
+   B11  base       s12 frames=  44 hyp_len=29 
+   B11  lora1500   s11 frames=  21 hyp_len=25 
+   B11  lora1500   s12 frames=  21 hyp_len=24 
+   B11  lora2500   s11 frames=  20 hyp_len=23 
+   B11  lora2500   s12 frames=  19 hyp_len=25 
+   B11  lora4000   s11 frames=  20 hyp_len=24 
+   B11  lora4000   s12 frames=  20 hyp_len=24 
+   B9   base       s11 frames=  47 hyp_len=36 
+   B9   base       s12 frames=  44 hyp_len=29 
+   B9   lora1500   s11 frames=  21 hyp_len=25 
+   B9   lora1500   s12 frames=  21 hyp_len=24 
+   B9   lora500    s11 frames=  32 hyp_len=25 
+   B9   lora500    s12 frames=  36 hyp_len=23 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_seen_word tag_08288_02145657149 lang=ta spk=ta-tag08288 ref_phones=42 ipa_chars=53 first='vˈeːdaːɭʌm p'
+   B11  base       s11 frames=  56 hyp_len=49 
+   B11  base       s12 frames=  50 hyp_len=45 
+   B11  lora1500   s11 frames=  32 hyp_len=36 
+   B11  lora1500   s12 frames=  32 hyp_len=34 
+   B11  lora2500   s11 frames=  33 hyp_len=38 
+   B11  lora2500   s12 frames=  31 hyp_len=37 
+   B11  lora4000   s11 frames=  33 hyp_len=36 
+   B11  lora4000   s12 frames=  31 hyp_len=36 
+   B9   base       s11 frames=  56 hyp_len=49 
+   B9   base       s12 frames=  50 hyp_len=45 
+   B9   lora1500   s11 frames=  32 hyp_len=37 
+   B9   lora1500   s12 frames=  32 hyp_len=34 
+   B9   lora500    s11 frames=  32 hyp_len=38 
+   B9   lora500    s12 frames=  32 hyp_len=36 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+== eval_twin taf_06796_00042395679 lang=ta spk=ta-taf06796 ref_phones=20 ipa_chars=24 first='ˈiɹʌɳɖʉ kˈil'
+   B11  base       s11 frames=  48 hyp_len=26 
+   B11  base       s12 frames=  46 hyp_len=25 
+   B11  lora1500   s11 frames=  19 hyp_len=17 
+   B11  lora1500   s12 frames=  18 hyp_len=17 
+   B11  lora2500   s11 frames=  18 hyp_len=17 
+   B11  lora2500   s12 frames=  18 hyp_len=18 
+   B11  lora4000   s11 frames=  18 hyp_len=18 
+   B11  lora4000   s12 frames=  17 hyp_len=17 
+   B9   base       s11 frames=  48 hyp_len=26 
+   B9   base       s12 frames=  46 hyp_len=25 
+   B9   lora1500   s11 frames=  19 hyp_len=17 
+   B9   lora1500   s12 frames=  18 hyp_len=17 
+   B9   lora500    s11 frames=  25 hyp_len=18 
+   B9   lora500    s12 frames=  28 hyp_len=19 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_twin taf_06796_00078730005 lang=ta spk=ta-taf06796 ref_phones=12 ipa_chars=15 first='ɹˈʌjilil sˈe'
+   B11  base       s11 frames= 328 hyp_len=10 
+   B11  base       s12 frames=  32 hyp_len=11 
+   B11  lora1500   s11 frames=  28 hyp_len=13 
+   B11  lora1500   s12 frames=  34 hyp_len=12 
+   B11  lora2500   s11 frames=  28 hyp_len=11 
+   B11  lora2500   s12 frames=  33 hyp_len=12 
+   B11  lora4000   s11 frames=   2 hyp_len=0 EMPTY
+   B11  lora4000   s12 frames=   2 hyp_len=0 EMPTY
+   B9   base       s11 frames= 328 hyp_len=10 
+   B9   base       s12 frames=  32 hyp_len=11 
+   B9   lora1500   s11 frames=  28 hyp_len=13 
+   B9   lora1500   s12 frames=  34 hyp_len=11 
+   B9   lora500    s11 frames=   2 hyp_len=0 EMPTY
+   B9   lora500    s12 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_twin taf_06796_00418445295 lang=ta spk=ta-taf06796 ref_phones=13 ipa_chars=16 first='mˈukkaːl mˈa'
+   B11  base       s11 frames=  26 hyp_len=17 
+   B11  base       s12 frames=  25 hyp_len=15 
+   B11  lora1500   s11 frames=  16 hyp_len=13 
+   B11  lora1500   s12 frames=  16 hyp_len=11 
+   B11  lora2500   s11 frames=  15 hyp_len=11 
+   B11  lora2500   s12 frames=  15 hyp_len=11 
+   B11  lora4000   s11 frames=  16 hyp_len=10 
+   B11  lora4000   s12 frames=  15 hyp_len=11 
+   B9   base       s11 frames=  26 hyp_len=17 
+   B9   base       s12 frames=  25 hyp_len=15 
+   B9   lora1500   s11 frames=  16 hyp_len=13 
+   B9   lora1500   s12 frames=  16 hyp_len=11 
+   B9   lora500    s11 frames=  24 hyp_len=10 
+   B9   lora500    s12 frames=  25 hyp_len=10 
+   B9   replay1500 s11 frames=   3 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=  24 hyp_len=13 
+
+== eval_twin taf_06796_01031399966 lang=ta spk=ta-taf06796 ref_phones=17 ipa_chars=21 first='ˈoɹʉ kˈiloːm'
+   B11  base       s11 frames=  42 hyp_len=19 
+   B11  base       s12 frames=  37 hyp_len=16 
+   B11  lora1500   s11 frames=  17 hyp_len=13 
+   B11  lora1500   s12 frames=  17 hyp_len=14 
+   B11  lora2500   s11 frames=  17 hyp_len=14 
+   B11  lora2500   s12 frames=  17 hyp_len=13 
+   B11  lora4000   s11 frames=  17 hyp_len=15 
+   B11  lora4000   s12 frames=  17 hyp_len=13 
+   B9   base       s11 frames=  42 hyp_len=19 
+   B9   base       s12 frames=  37 hyp_len=16 
+   B9   lora1500   s11 frames=  17 hyp_len=13 
+   B9   lora1500   s12 frames=  17 hyp_len=14 
+   B9   lora500    s11 frames=  18 hyp_len=15 
+   B9   lora500    s12 frames=  17 hyp_len=13 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   3 hyp_len=0 EMPTY
+
+== eval_twin taf_06796_01737054861 lang=ta spk=ta-taf06796 ref_phones=15 ipa_chars=19 first='ʲˈeɳɳʉrʉ mˈi'
+   B11  base       s11 frames=  64 hyp_len=18 
+   B11  base       s12 frames=  47 hyp_len=19 
+   B11  lora1500   s11 frames=  16 hyp_len=14 
+   B11  lora1500   s12 frames=  16 hyp_len=14 
+   B11  lora2500   s11 frames=  16 hyp_len=14 
+   B11  lora2500   s12 frames=  16 hyp_len=13 
+   B11  lora4000   s11 frames=  17 hyp_len=15 
+   B11  lora4000   s12 frames=  16 hyp_len=13 
+   B9   base       s11 frames=  64 hyp_len=18 
+   B9   base       s12 frames=  47 hyp_len=19 
+   B9   lora1500   s11 frames=  16 hyp_len=14 
+   B9   lora1500   s12 frames=  16 hyp_len=14 
+   B9   lora500    s11 frames=  25 hyp_len=13 
+   B9   lora500    s12 frames=  28 hyp_len=12 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_twin taf_06796_02020380744 lang=ta spk=ta-taf06796 ref_phones=10 ipa_chars=13 first='ˈaɹaɪ mˈaɪli'
+   B11  base       s11 frames=  25 hyp_len=7 
+   B11  base       s12 frames= 354 hyp_len=12 
+   B11  lora1500   s11 frames=   2 hyp_len=0 EMPTY
+   B11  lora1500   s12 frames=   2 hyp_len=0 EMPTY
+   B11  lora2500   s11 frames=  25 hyp_len=9 
+   B11  lora2500   s12 frames=  23 hyp_len=8 
+   B11  lora4000   s11 frames=   2 hyp_len=0 EMPTY
+   B11  lora4000   s12 frames=  23 hyp_len=9 
+   B9   base       s11 frames=  25 hyp_len=7 
+   B9   base       s12 frames= 354 hyp_len=12 
+   B9   lora1500   s11 frames=   2 hyp_len=0 EMPTY
+   B9   lora1500   s12 frames=   2 hyp_len=0 EMPTY
+   B9   lora500    s11 frames=   2 hyp_len=0 EMPTY
+   B9   lora500    s12 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_twin taf_06796_02043662216 lang=ta spk=ta-taf06796 ref_phones=13 ipa_chars=16 first='nˈeːɹaːɡʌ sˈ'
+   B11  base       s11 frames=  24 hyp_len=15 
+   B11  base       s12 frames=  43 hyp_len=11 
+   B11  lora1500   s11 frames=  16 hyp_len=13 
+   B11  lora1500   s12 frames=  16 hyp_len=13 
+   B11  lora2500   s11 frames=  16 hyp_len=13 
+   B11  lora2500   s12 frames=  16 hyp_len=13 
+   B11  lora4000   s11 frames=  16 hyp_len=11 
+   B11  lora4000   s12 frames=  16 hyp_len=13 
+   B9   base       s11 frames=  24 hyp_len=15 
+   B9   base       s12 frames=  43 hyp_len=11 
+   B9   lora1500   s11 frames=  16 hyp_len=13 
+   B9   lora1500   s12 frames=  16 hyp_len=13 
+   B9   lora500    s11 frames=  26 hyp_len=13 
+   B9   lora500    s12 frames=  18 hyp_len=12 
+   B9   replay1500 s11 frames=   3 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=  30 hyp_len=12 
+
+== eval_twin tag_05632_00294231354 lang=ta spk=ta-tag05632 ref_phones=16 ipa_chars=20 first='mˈunnʉrʉ ɡˈe'
+   B11  base       s11 frames= 127 hyp_len=23 
+   B11  base       s12 frames= 118 hyp_len=22 
+   B11  lora1500   s11 frames=  15 hyp_len=14 
+   B11  lora1500   s12 frames=  17 hyp_len=15 
+   B11  lora2500   s11 frames=  15 hyp_len=13 
+   B11  lora2500   s12 frames=  15 hyp_len=15 
+   B11  lora4000   s11 frames=  15 hyp_len=14 
+   B11  lora4000   s12 frames=  15 hyp_len=15 
+   B9   base       s11 frames= 127 hyp_len=23 
+   B9   base       s12 frames= 118 hyp_len=22 
+   B9   lora1500   s11 frames=  15 hyp_len=14 
+   B9   lora1500   s12 frames=  17 hyp_len=15 
+   B9   lora500    s11 frames=  30 hyp_len=15 
+   B9   lora500    s12 frames=  33 hyp_len=14 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+== eval_twin tag_05632_00341296711 lang=ta spk=ta-tag05632 ref_phones=32 ipa_chars=39 first='sˈʌɹivʉb pˈa'
+   B11  base       s11 frames=  51 hyp_len=37 
+   B11  base       s12 frames= 375 hyp_len=32 
+   B11  lora1500   s11 frames=  27 hyp_len=25 
+   B11  lora1500   s12 frames=  28 hyp_len=25 
+   B11  lora2500   s11 frames=  79 hyp_len=28 
+   B11  lora2500   s12 frames=  54 hyp_len=24 
+   B11  lora4000   s11 frames=  27 hyp_len=28 
+   B11  lora4000   s12 frames=  27 hyp_len=29 
+   B9   base       s11 frames=  51 hyp_len=37 
+   B9   base       s12 frames= 375 hyp_len=32 
+   B9   lora1500   s11 frames=  27 hyp_len=25 
+   B9   lora1500   s12 frames=  28 hyp_len=25 
+   B9   lora500    s11 frames=  79 hyp_len=28 
+   B9   lora500    s12 frames=  61 hyp_len=27 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=  90 hyp_len=36 
+
+== eval_twin tag_05632_00350797492 lang=ta spk=ta-tag05632 ref_phones=21 ipa_chars=25 first='ˈonrʌɹaɪ kˈi'
+   B11  base       s11 frames= 375 hyp_len=15 
+   B11  base       s12 frames=  45 hyp_len=17 
+   B11  lora1500   s11 frames=  22 hyp_len=16 
+   B11  lora1500   s12 frames=  53 hyp_len=18 
+   B11  lora2500   s11 frames=  41 hyp_len=15 
+   B11  lora2500   s12 frames=  49 hyp_len=19 
+   B11  lora4000   s11 frames=  22 hyp_len=16 
+   B11  lora4000   s12 frames=  21 hyp_len=17 
+   B9   base       s11 frames= 375 hyp_len=15 
+   B9   base       s12 frames=  45 hyp_len=17 
+   B9   lora1500   s11 frames=  22 hyp_len=16 
+   B9   lora1500   s12 frames=  53 hyp_len=18 
+   B9   lora500    s11 frames=  33 hyp_len=17 
+   B9   lora500    s12 frames=  30 hyp_len=15 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=  38 hyp_len=15 
+
+== eval_twin tag_05632_00527415060 lang=ta spk=ta-tag05632 ref_phones=10 ipa_chars=13 first='kˈaːl mˈaɪli'
+   B11  base       s11 frames=  40 hyp_len=10 
+   B11  base       s12 frames=  34 hyp_len=9 
+   B11  lora1500   s11 frames=  12 hyp_len=10 
+   B11  lora1500   s12 frames=  12 hyp_len=10 
+   B11  lora2500   s11 frames=  12 hyp_len=10 
+   B11  lora2500   s12 frames=  12 hyp_len=9 
+   B11  lora4000   s11 frames=  12 hyp_len=9 
+   B11  lora4000   s12 frames=  12 hyp_len=10 
+   B9   base       s11 frames=  40 hyp_len=10 
+   B9   base       s12 frames=  34 hyp_len=9 
+   B9   lora1500   s11 frames=  12 hyp_len=10 
+   B9   lora1500   s12 frames=  12 hyp_len=10 
+   B9   lora500    s11 frames=   1 hyp_len=0 EMPTY
+   B9   lora500    s12 frames=   1 hyp_len=0 EMPTY
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+== eval_twin tag_05632_00612145708 lang=ta spk=ta-tag05632 ref_phones=16 ipa_chars=19 first='ˈaɪmbʌdʉ mˈi'
+   B11  base       s11 frames=  39 hyp_len=17 
+   B11  base       s12 frames=  40 hyp_len=16 
+   B11  lora1500   s11 frames=  42 hyp_len=14 
+   B11  lora1500   s12 frames=  16 hyp_len=13 
+   B11  lora2500   s11 frames=  41 hyp_len=11 
+   B11  lora2500   s12 frames=  14 hyp_len=14 
+   B11  lora4000   s11 frames=  14 hyp_len=13 
+   B11  lora4000   s12 frames=  14 hyp_len=15 
+   B9   base       s11 frames=  39 hyp_len=17 
+   B9   base       s12 frames=  40 hyp_len=16 
+   B9   lora1500   s11 frames=  42 hyp_len=14 
+   B9   lora1500   s12 frames=  16 hyp_len=13 
+   B9   lora500    s11 frames=  29 hyp_len=14 
+   B9   lora500    s12 frames=  26 hyp_len=12 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+== eval_twin tag_05632_00622817383 lang=ta spk=ta-tag05632 ref_phones=14 ipa_chars=17 first='nˈuːrʉ mˈiːʈ'
+   B11  base       s11 frames=  23 hyp_len=11 
+   B11  base       s12 frames=  45 hyp_len=17 
+   B11  lora1500   s11 frames=  15 hyp_len=13 
+   B11  lora1500   s12 frames=  15 hyp_len=12 
+   B11  lora2500   s11 frames=  15 hyp_len=11 
+   B11  lora2500   s12 frames=  14 hyp_len=12 
+   B11  lora4000   s11 frames=  16 hyp_len=11 
+   B11  lora4000   s12 frames=  16 hyp_len=11 
+   B9   base       s11 frames=  23 hyp_len=11 
+   B9   base       s12 frames=  45 hyp_len=17 
+   B9   lora1500   s11 frames=  15 hyp_len=13 
+   B9   lora1500   s12 frames=  15 hyp_len=12 
+   B9   lora500    s11 frames=   1 hyp_len=0 EMPTY
+   B9   lora500    s12 frames=   1 hyp_len=0 EMPTY
+   B9   replay1500 s11 frames=   1 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+== eval_twin tag_05632_00712133187 lang=ta spk=ta-tag05632 ref_phones=41 ipa_chars=52 first='sˈaːlaɪ pˈiɹ'
+   B11  base       s11 frames=  74 hyp_len=58 
+   B11  base       s12 frames=  70 hyp_len=56 
+   B11  lora1500   s11 frames=  36 hyp_len=37 
+   B11  lora1500   s12 frames=  34 hyp_len=37 
+   B11  lora2500   s11 frames=  79 hyp_len=36 
+   B11  lora2500   s12 frames=  54 hyp_len=36 
+   B11  lora4000   s11 frames=  35 hyp_len=37 
+   B11  lora4000   s12 frames=  90 hyp_len=36 
+   B9   base       s11 frames=  74 hyp_len=58 
+   B9   base       s12 frames=  70 hyp_len=56 
+   B9   lora1500   s11 frames=  36 hyp_len=37 
+   B9   lora1500   s12 frames=  34 hyp_len=37 
+   B9   lora500    s11 frames=  35 hyp_len=33 
+   B9   lora500    s12 frames=  85 hyp_len=35 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_twin tag_05632_00728684509 lang=ta spk=ta-tag05632 ref_phones=22 ipa_chars=26 first='kˈurʉkkʉmˌaː'
+   B11  base       s11 frames=  49 hyp_len=30 
+   B11  base       s12 frames=  50 hyp_len=28 
+   B11  lora1500   s11 frames=  21 hyp_len=19 
+   B11  lora1500   s12 frames=  35 hyp_len=17 
+   B11  lora2500   s11 frames=  42 hyp_len=19 
+   B11  lora2500   s12 frames=  20 hyp_len=17 
+   B11  lora4000   s11 frames=  20 hyp_len=20 
+   B11  lora4000   s12 frames=  19 hyp_len=18 
+   B9   base       s11 frames=  49 hyp_len=30 
+   B9   base       s12 frames=  50 hyp_len=28 
+   B9   lora1500   s11 frames=  21 hyp_len=19 
+   B9   lora1500   s12 frames=  35 hyp_len=17 
+   B9   lora500    s11 frames=  33 hyp_len=21 
+   B9   lora500    s12 frames=  35 hyp_len=18 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+== eval_twin tag_05632_01182512811 lang=ta spk=ta-tag05632 ref_phones=13 ipa_chars=16 first='nˈeːɹaːɡʌ sˈ'
+   B11  base       s11 frames= 101 hyp_len=11 
+   B11  base       s12 frames=  41 hyp_len=12 
+   B11  lora1500   s11 frames=  15 hyp_len=11 
+   B11  lora1500   s12 frames=  15 hyp_len=11 
+   B11  lora2500   s11 frames=  14 hyp_len=12 
+   B11  lora2500   s12 frames=  14 hyp_len=11 
+   B11  lora4000   s11 frames=  14 hyp_len=12 
+   B11  lora4000   s12 frames=  14 hyp_len=12 
+   B9   base       s11 frames= 101 hyp_len=11 
+   B9   base       s12 frames=  41 hyp_len=12 
+   B9   lora1500   s11 frames=  15 hyp_len=11 
+   B9   lora1500   s12 frames=  15 hyp_len=11 
+   B9   lora500    s11 frames=  83 hyp_len=11 
+   B9   lora500    s12 frames=  15 hyp_len=13 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_twin tag_05632_01249921077 lang=ta spk=ta-tag05632 ref_phones=10 ipa_chars=13 first='ˈaɹaɪ mˈaɪli'
+   B11  base       s11 frames=  24 hyp_len=11 
+   B11  base       s12 frames=  23 hyp_len=12 
+   B11  lora1500   s11 frames=  13 hyp_len=7 
+   B11  lora1500   s12 frames=  16 hyp_len=10 
+   B11  lora2500   s11 frames=  12 hyp_len=10 
+   B11  lora2500   s12 frames=  13 hyp_len=10 
+   B11  lora4000   s11 frames=  13 hyp_len=10 
+   B11  lora4000   s12 frames=  13 hyp_len=10 
+   B9   base       s11 frames=  24 hyp_len=11 
+   B9   base       s12 frames=  23 hyp_len=12 
+   B9   lora1500   s11 frames=  13 hyp_len=7 
+   B9   lora1500   s12 frames=  16 hyp_len=10 
+   B9   lora500    s11 frames=   2 hyp_len=0 EMPTY
+   B9   lora500    s12 frames= 126 hyp_len=10 
+   B9   replay1500 s11 frames=   1 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+== eval_twin tag_05632_01500001397 lang=ta spk=ta-tag05632 ref_phones=15 ipa_chars=18 first='ˈaɪnʉrʉ mˈiː'
+   B11  base       s11 frames=  39 hyp_len=19 
+   B11  base       s12 frames=  44 hyp_len=21 
+   B11  lora1500   s11 frames=  42 hyp_len=13 
+   B11  lora1500   s12 frames=  17 hyp_len=13 
+   B11  lora2500   s11 frames=  42 hyp_len=13 
+   B11  lora2500   s12 frames=  16 hyp_len=13 
+   B11  lora4000   s11 frames=  16 hyp_len=12 
+   B11  lora4000   s12 frames=  16 hyp_len=13 
+   B9   base       s11 frames=  39 hyp_len=19 
+   B9   base       s12 frames=  44 hyp_len=21 
+   B9   lora1500   s11 frames=  42 hyp_len=13 
+   B9   lora1500   s12 frames=  17 hyp_len=13 
+   B9   lora500    s11 frames=  28 hyp_len=14 
+   B9   lora500    s12 frames=  28 hyp_len=13 
+   B9   replay1500 s11 frames=   1 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+== eval_twin tag_05632_01651535483 lang=ta spk=ta-tag05632 ref_phones=13 ipa_chars=16 first='mˈunnʉrʉ ˈaɖ'
+   B11  base       s11 frames= 317 hyp_len=20 
+   B11  base       s12 frames=  40 hyp_len=15 
+   B11  lora1500   s11 frames=  41 hyp_len=11 
+   B11  lora1500   s12 frames=  15 hyp_len=12 
+   B11  lora2500   s11 frames=  15 hyp_len=12 
+   B11  lora2500   s12 frames=  14 hyp_len=14 
+   B11  lora4000   s11 frames=  15 hyp_len=13 
+   B11  lora4000   s12 frames=  15 hyp_len=12 
+   B9   base       s11 frames= 317 hyp_len=20 
+   B9   base       s12 frames=  40 hyp_len=15 
+   B9   lora1500   s11 frames=  41 hyp_len=11 
+   B9   lora1500   s12 frames=  15 hyp_len=14 
+   B9   lora500    s11 frames=   2 hyp_len=0 EMPTY
+   B9   lora500    s12 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_twin tag_05632_01901493595 lang=ta spk=ta-tag05632 ref_phones=10 ipa_chars=13 first='sˈutri sˈelɡ'
+   B11  base       s11 frames=  27 hyp_len=10 
+   B11  base       s12 frames= 331 hyp_len=10 
+   B11  lora1500   s11 frames=  13 hyp_len=10 
+   B11  lora1500   s12 frames=  13 hyp_len=11 
+   B11  lora2500   s11 frames=  12 hyp_len=10 
+   B11  lora2500   s12 frames=  13 hyp_len=9 
+   B11  lora4000   s11 frames=  13 hyp_len=12 
+   B11  lora4000   s12 frames=  13 hyp_len=11 
+   B9   base       s11 frames=  27 hyp_len=10 
+   B9   base       s12 frames= 331 hyp_len=10 
+   B9   lora1500   s11 frames=  13 hyp_len=10 
+   B9   lora1500   s12 frames=  13 hyp_len=11 
+   B9   lora500    s11 frames=  13 hyp_len=11 
+   B9   lora500    s12 frames=  14 hyp_len=10 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   2 hyp_len=0 EMPTY
+
+== eval_twin tag_05632_01979770596 lang=ta spk=ta-tag05632 ref_phones=17 ipa_chars=21 first='ˈoɹʉ kˈiloːm'
+   B11  base       s11 frames=  55 hyp_len=17 
+   B11  base       s12 frames=  39 hyp_len=18 
+   B11  lora1500   s11 frames=  18 hyp_len=14 
+   B11  lora1500   s12 frames=  18 hyp_len=15 
+   B11  lora2500   s11 frames=  18 hyp_len=14 
+   B11  lora2500   s12 frames=  17 hyp_len=13 
+   B11  lora4000   s11 frames=  19 hyp_len=14 
+   B11  lora4000   s12 frames=  21 hyp_len=14 
+   B9   base       s11 frames=  55 hyp_len=17 
+   B9   base       s12 frames=  39 hyp_len=18 
+   B9   lora1500   s11 frames=  18 hyp_len=14 
+   B9   lora1500   s12 frames=  18 hyp_len=15 
+   B9   lora500    s11 frames=  19 hyp_len=14 
+   B9   lora500    s12 frames=  31 hyp_len=16 
+   B9   replay1500 s11 frames=   2 hyp_len=0 EMPTY
+   B9   replay1500 s12 frames=   1 hyp_len=0 EMPTY
+
+frames distribution (Tamil rows), quantiles
+B9 base: min=15 q01=22 q05=29 q50=65 q95=145 max=375 n<=2=0 n<=10=0
+B9 lora1500: min=1 q01=2 q05=16 q50=44 q95=71 max=375 n<=2=5 n<=10=5
+B9 lora500: min=1 q01=1 q05=14 q50=45 q95=90 max=375 n<=2=17 n<=10=18
+B9 replay1500: min=1 q01=1 q05=2 q50=60 q95=124 max=170 n<=2=61 n<=10=66
+B11 base: min=15 q01=22 q05=29 q50=65 q95=145 max=375 n<=2=0 n<=10=0
+B11 lora1500: min=1 q01=2 q05=16 q50=44 q95=71 max=375 n<=2=5 n<=10=5
+B11 lora2500: min=1 q01=12 q05=15 q50=43 q95=85 max=375 n<=2=4 n<=10=4
+B11 lora4000: min=1 q01=2 q05=15 q50=43 q95=71 max=344 n<=2=6 n<=10=7

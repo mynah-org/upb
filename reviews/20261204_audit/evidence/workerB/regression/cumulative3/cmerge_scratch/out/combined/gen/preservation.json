@@ -1,0 +1,486 @@
+{
+ "schema": "upb-preservation/1",
+ "source": "/home/gabriele/fable-upb-staging/regression/cumulative3/cmerge_scratch/out/combined/gen/results.json",
+ "effective_config": {
+  "temp": 0.3,
+  "cfg": 2.0,
+  "eos_threshold": -1.0,
+  "eos_countdown": 1,
+  "n_steps": 1,
+  "max_frames": 375,
+  "voice_sec": 5.0
+ },
+ "cells": {
+  "base@eval_replay|am": {
+   "items": 2,
+   "frames": 21.5,
+   "cap": 0.0,
+   "voice_cos": 0.9934625414272351,
+   "voice_cos_other": null,
+   "rms_db": -34.93816375732422
+  },
+  "base@eval_replay|ha": {
+   "items": 2,
+   "frames": 67.0,
+   "cap": 0.0,
+   "voice_cos": 0.9950925141179173,
+   "voice_cos_other": null,
+   "rms_db": -32.43126106262207
+  },
+  "base@eval_seen_word|kab": {
+   "items": 4,
+   "frames": 42.0,
+   "cap": 0.0,
+   "voice_cos": 0.9511804884054762,
+   "voice_cos_other": 0.9361335655734995,
+   "rms_db": -23.771536827087402
+  },
+  "base@eval_seen_word|ta": {
+   "items": 4,
+   "frames": 70.75,
+   "cap": 0.0,
+   "voice_cos": 0.988031513280547,
+   "voice_cos_other": 0.9426777691072972,
+   "rms_db": -35.26326942443848
+  },
+  "base@eval_twin|kab": {
+   "items": 4,
+   "frames": 34.75,
+   "cap": 0.0,
+   "voice_cos": 0.934262332587861,
+   "voice_cos_other": 0.9465354097052838,
+   "rms_db": -28.670656204223633
+  },
+  "base@eval_twin|ta": {
+   "items": 4,
+   "frames": 75.0,
+   "cap": 0.0,
+   "voice_cos": 0.9722075514769533,
+   "voice_cos_other": 0.9651601405120783,
+   "rms_db": -30.492023468017578
+  },
+  "cmerge@eval_replay|am": {
+   "items": 2,
+   "frames": 16.0,
+   "cap": 0.0,
+   "voice_cos": 0.9850582879622727,
+   "voice_cos_other": null,
+   "rms_db": -32.44288444519043
+  },
+  "cmerge@eval_replay|ha": {
+   "items": 2,
+   "frames": 25.0,
+   "cap": 1.0,
+   "voice_cos": 0.9783521487591194,
+   "voice_cos_other": null,
+   "rms_db": -29.57217788696289
+  },
+  "cmerge@eval_seen_word|kab": {
+   "items": 4,
+   "frames": 20.25,
+   "cap": 0.25,
+   "voice_cos": 0.8858955380751288,
+   "voice_cos_other": 0.8729046482512672,
+   "rms_db": -17.60432195663452
+  },
+  "cmerge@eval_seen_word|ta": {
+   "items": 4,
+   "frames": 25.0,
+   "cap": 1.0,
+   "voice_cos": 0.9697896570631295,
+   "voice_cos_other": 0.9085609548488466,
+   "rms_db": -30.100120067596436
+  },
+  "cmerge@eval_twin|kab": {
+   "items": 4,
+   "frames": 21.0,
+   "cap": 0.5,
+   "voice_cos": 0.9371418645680869,
+   "voice_cos_other": 0.9038302149879732,
+   "rms_db": -24.893774032592773
+  },
+  "cmerge@eval_twin|ta": {
+   "items": 4,
+   "frames": 25.0,
+   "cap": 1.0,
+   "voice_cos": 0.9399015255821662,
+   "voice_cos_other": 0.9390731485777685,
+   "rms_db": -26.655442237854004
+  },
+  "kab_orig@eval_replay|am": {
+   "items": 2,
+   "frames": 20.0,
+   "cap": 0.0,
+   "voice_cos": 0.9866840578236697,
+   "voice_cos_other": null,
+   "rms_db": -35.28061103820801
+  },
+  "kab_orig@eval_replay|ha": {
+   "items": 2,
+   "frames": 45.0,
+   "cap": 0.0,
+   "voice_cos": 0.9919179217226368,
+   "voice_cos_other": null,
+   "rms_db": -30.1495943069458
+  },
+  "kab_orig@eval_seen_word|kab": {
+   "items": 4,
+   "frames": 21.0,
+   "cap": 0.0,
+   "voice_cos": 0.9188656220529255,
+   "voice_cos_other": 0.9059850232551826,
+   "rms_db": -20.29636812210083
+  },
+  "kab_orig@eval_twin|kab": {
+   "items": 4,
+   "frames": 24.25,
+   "cap": 0.0,
+   "voice_cos": 0.9319837550197158,
+   "voice_cos_other": 0.9155676299219283,
+   "rms_db": -28.31065845489502
+  },
+  "ta_orig@eval_seen_word|ta": {
+   "items": 4,
+   "frames": 48.25,
+   "cap": 0.0,
+   "voice_cos": 0.9834215870068321,
+   "voice_cos_other": 0.9346600753439326,
+   "rms_db": -31.941484928131104
+  },
+  "ta_orig@eval_twin|ta": {
+   "items": 4,
+   "frames": 41.5,
+   "cap": 0.0,
+   "voice_cos": 0.9642270909066597,
+   "voice_cos_other": 0.960548248151365,
+   "rms_db": -26.460219383239746
+  }
+ },
+ "paired_deltas": {
+  "frames: cmerge - base @eval_replay|am": {
+   "mean_delta": -5.5,
+   "ci95": [
+    -7.0,
+    -4.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: cmerge - base @eval_replay|am": {
+   "mean_delta": -0.008404253464962375,
+   "ci95": [
+    -0.011615223483674386,
+    -0.005193283446250363
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: cmerge - base @eval_replay|am": {
+   "mean_delta": 2.495279312133789,
+   "ci95": [
+    1.2853965759277344,
+    3.7051620483398438
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: cmerge - base @eval_replay|ha": {
+   "mean_delta": -42.0,
+   "ci95": [
+    -43.0,
+    -41.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: cmerge - base @eval_replay|ha": {
+   "mean_delta": -0.016740365358797915,
+   "ci95": [
+    -0.01707551347246239,
+    -0.01640521724513344
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: cmerge - base @eval_replay|ha": {
+   "mean_delta": 2.8590831756591797,
+   "ci95": [
+    2.2289581298828125,
+    3.489208221435547
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: cmerge - base @eval_seen_word|kab": {
+   "mean_delta": -21.75,
+   "ci95": [
+    -31.25,
+    -13.0
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "voice_cos: cmerge - base @eval_seen_word|kab": {
+   "mean_delta": -0.06528495033034734,
+   "ci95": [
+    -0.09789245137525726,
+    -0.04534767731368464
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "rms_db: cmerge - base @eval_seen_word|kab": {
+   "mean_delta": 6.167214870452881,
+   "ci95": [
+    5.308162212371826,
+    6.790994644165039
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "frames: cmerge - base @eval_seen_word|ta": {
+   "mean_delta": -45.75,
+   "ci95": [
+    -62.0,
+    -29.5
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "voice_cos: cmerge - base @eval_seen_word|ta": {
+   "mean_delta": -0.01824185621741753,
+   "ci95": [
+    -0.026388336953787173,
+    -0.011730405747668315
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "rms_db: cmerge - base @eval_seen_word|ta": {
+   "mean_delta": 5.163149356842041,
+   "ci95": [
+    3.7016797065734863,
+    6.412759780883789
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "frames: cmerge - base @eval_twin|kab": {
+   "mean_delta": -13.75,
+   "ci95": [
+    -19.25,
+    -10.5
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "voice_cos: cmerge - base @eval_twin|kab": {
+   "mean_delta": 0.002879531980225919,
+   "ci95": [
+    -0.04346762452157976,
+    0.0492266884820316
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "rms_db: cmerge - base @eval_twin|kab": {
+   "mean_delta": 3.7768821716308594,
+   "ci95": [
+    -0.3898744583129883,
+    7.582697868347168
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "frames: cmerge - base @eval_twin|ta": {
+   "mean_delta": -50.0,
+   "ci95": [
+    -77.5,
+    -22.5
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "voice_cos: cmerge - base @eval_twin|ta": {
+   "mean_delta": -0.03230602589478704,
+   "ci95": [
+    -0.041850655391471536,
+    -0.021639421043581908
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "rms_db: cmerge - base @eval_twin|ta": {
+   "mean_delta": 3.836581230163574,
+   "ci95": [
+    0.9139556884765625,
+    6.759206771850586
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "frames: kab_orig - base @eval_replay|am": {
+   "mean_delta": -1.5,
+   "ci95": [
+    -7.0,
+    4.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: kab_orig - base @eval_replay|am": {
+   "mean_delta": -0.006778483603565311,
+   "ci95": [
+    -0.015247633316679998,
+    0.001690666109549377
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: kab_orig - base @eval_replay|am": {
+   "mean_delta": -0.34244728088378906,
+   "ci95": [
+    -1.1025505065917969,
+    0.41765594482421875
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: kab_orig - base @eval_replay|ha": {
+   "mean_delta": -22.0,
+   "ci95": [
+    -23.0,
+    -21.0
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "voice_cos: kab_orig - base @eval_replay|ha": {
+   "mean_delta": -0.0031745923952805066,
+   "ci95": [
+    -0.004458639773383344,
+    -0.0018905450171776694
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "rms_db: kab_orig - base @eval_replay|ha": {
+   "mean_delta": 2.2816667556762695,
+   "ci95": [
+    2.065113067626953,
+    2.498220443725586
+   ],
+   "n": 2,
+   "pairs": 2
+  },
+  "frames: kab_orig - base @eval_seen_word|kab": {
+   "mean_delta": -21.0,
+   "ci95": [
+    -29.0,
+    -13.0
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "voice_cos: kab_orig - base @eval_seen_word|kab": {
+   "mean_delta": -0.03231486635255065,
+   "ci95": [
+    -0.046242456321988146,
+    -0.01838727638311316
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "rms_db: kab_orig - base @eval_seen_word|kab": {
+   "mean_delta": 3.4751687049865723,
+   "ci95": [
+    2.6940670013427734,
+    4.046941757202148
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "frames: kab_orig - base @eval_twin|kab": {
+   "mean_delta": -10.5,
+   "ci95": [
+    -16.0,
+    -7.0
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "voice_cos: kab_orig - base @eval_twin|kab": {
+   "mean_delta": -0.0022785775681451736,
+   "ci95": [
+    -0.043550735621254166,
+    0.03899358048496382
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "rms_db: kab_orig - base @eval_twin|kab": {
+   "mean_delta": 0.3599977493286133,
+   "ci95": [
+    -2.187501907348633,
+    2.9074974060058594
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "frames: ta_orig - base @eval_seen_word|ta": {
+   "mean_delta": -22.5,
+   "ci95": [
+    -35.75,
+    -11.5
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "voice_cos: ta_orig - base @eval_seen_word|ta": {
+   "mean_delta": -0.004609926273714787,
+   "ci95": [
+    -0.006743769809131744,
+    -0.0027680329021958494
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "rms_db: ta_orig - base @eval_seen_word|ta": {
+   "mean_delta": 3.321784496307373,
+   "ci95": [
+    1.9469232559204102,
+    4.696645736694336
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "frames: ta_orig - base @eval_twin|ta": {
+   "mean_delta": -33.5,
+   "ci95": [
+    -47.5,
+    -19.5
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "voice_cos: ta_orig - base @eval_twin|ta": {
+   "mean_delta": -0.007980460570293613,
+   "ci95": [
+    -0.0126991069972619,
+    -0.0037436684506430007
+   ],
+   "n": 4,
+   "pairs": 4
+  },
+  "rms_db: ta_orig - base @eval_twin|ta": {
+   "mean_delta": 4.031804084777832,
+   "ci95": [
+    2.4945249557495117,
+    5.569083213806152
+   ],
+   "n": 4,
+   "pairs": 4
+  }
+ },
+ "interpretation": "Length, level and a coarse long-term spectral proxy. voice_cos is usable as a preservation signal only where the base model's value clearly exceeds voice_cos_other."
+}

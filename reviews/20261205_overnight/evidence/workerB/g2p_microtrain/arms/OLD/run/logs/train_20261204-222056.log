@@ -1,0 +1,203 @@
+[04-12 22:20:56 INFO train] logging to /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run/logs/train_20261204-222056.log
+[04-12 22:20:56 INFO train] torch 2.13.0+cu130 | cuda (NVIDIA GB10) | world size 1
+[04-12 22:20:56 INFO train] resolved config from /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/smoke.yaml:
+data:
+  train_jsonl: /home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/mixed23_data_N_v2_3cab5b8/OLD/train_ipa.jsonl
+  valid_jsonl: /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/valid_ipa.jsonl
+  max_duration_sec: 30.0
+  max_voice_prompt_sec: 5.0
+  prompt_trim_max_sec: 0.5
+  final_punct_dropout: 0.3
+  shuffle: true
+  loader_procs: 2
+  num_bucket_batches: 2
+  precompute: true
+flow:
+  type: lsd
+  kwargs: {}
+optim:
+  lr: 0.0002
+  weight_decay: 0.1
+  betas:
+  - 0.9
+  - 0.95
+  eps: 1.0e-08
+  max_norm: 1.0
+  warmup_steps: 100
+  schedule: constant
+  lr_min_ratio: 0.0
+  type: adamw
+  muon_lr: 0.005
+  muon_momentum: 0.95
+  muon_head: false
+  muon_rms_match: false
+  muon_polar_steps: 6
+refl:
+  enabled: false
+  rows: 4
+  temp: 0.3
+  max_sec: 20.0
+  utmos_weight: 0.0
+  ctc_weight: 0.0
+  ctc_model: facebook/wav2vec2-large-960h-lv60-self
+  reward_decoder: ''
+  max_shift: 480
+model_config: /home/gabriele/frankenstein-lab/phon/v3_060/v3R2_def/model.yaml
+model_overrides:
+  flow_lm.lookup_table.tokenizer: tokenizers
+  flow_lm.lookup_table.tokenizer_path: /home/gabriele/frankenstein-lab/phon/v3_060/ipa_sp4000_v3.json
+  flow_lm.lookup_table.n_bins: 4006
+start_from_pretrained: true
+freeze_head: false
+reset_text_embedding: false
+text_embedding_init: {}
+text_embedding_init_file: /home/gabriele/frankenstein-lab/phon/v3_060/v3R2_def/text_init.json
+run_dir: /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run
+batch_size: 32
+grad_accum_steps: 1
+max_steps: 15000
+seed: 42
+flow_batch_multiplier: 4
+eos_loss_weight: 0.1
+text_dropout: 0.2
+voice_dropout: 0.2
+stats_ema_steps: 1000
+stats_ema_decay: 0.999
+log_freq: 50
+valid_freq: 500
+compile: false
+num_valid_batches: 6
+sample_sentences:
+- "b\u028Aond\u0361\u0292\u02C8\u0254rno vor\u027E\u02C8\u025Bi prenot\u02C8are un\
+  \ t\u02C8avolo per kw\u02C8at\u02D0ro pers\u02C8one"
+- "il tr\u02C8\u025Bno per mil\u02C8ano p\u02C8arte \u02CCalle \u02C8\u0254t\u02D0\
+  o e m\u02C8\u025Bd\u0361z\u02D0a"
+- "\u0261r\u02C8at\u0361sje m\u02C8ille ar\u027Eived\u02C8\u025Brt\u0361\u0283\u026A\
+  \ e b\u028A\u02C8\u0254na d\u0361\u0292orn\u02C8ata"
+- "bw\u02C8enos d\u02C8ias kisj\u02C8e\u027Ea r\u02CCese\u027E\u03B2\u02C8a\u027E\
+  \ \u02C8una m\u02C8esa p\u02CCa\u027Ea kw\u02C8at\u027Eo pe\u027Es\u02C8onas"
+- "el t\u027E\u02C8en p\u02CCa\u027Ea ma\xF0\u027E\u02C8id s\u02C8ale a las \u02C8\
+  ot\u0361\u0283o i m\u02C8e\xF0ja"
+- "m\u02C8ut\u0361\u0283as \u0261\u027E\u02C8a\u03B8jas a\xF0j\u02C8os i bw\u02C8\
+  en \xF0\u02C8ia"
+- "b\u0254\u0303\u0292\u02C8u\u0281 \u0292\u0259 vud\u0281\u02C8\u025B \u0281ez\u025B\
+  \u0281v\u02C8e yn t\u02C8abl pu\u0281 k\u02C8at\u0281 p\u025B\u0281s\u02C8\u0254\
+  n"
+- "l\u0259 t\u0281\u02C8\u025B\u0303 pu\u0281 pa\u0281\u02C8i p\u02C8a\u0281 a y\u02C8\
+  it \u02C8\u0153\u0281 e d\u0259m\u02C8i"
+- "m\u025B\u0281s\u02C8i bok\u02C8u o \u0281\u0259vw\u02C8a\u0281 e b\u02C8\u0254\
+  n \u0292u\u0281n\u02C8e"
+- "\u0261\u02C8u\u02D0t\u0259n t\u02C8\u0251\u02D0k \u026A\xE7 m\u02C8\u0153\xE7t\u0259\
+  \ \u02CCa\u026An\u0259n t\u02C8\u026A\u0283 fy\u02D0\u027E f\u02C8i\u02D0\u027E\
+  \ p\u025B\u027Ez\u02C8o\u02D0n\u0259n r\u02CCe\u02D0z\u025B\u027Ev\u02C8i\u02D0\
+  r\u0259n"
+- "d\u025B\u027E t\u0361s\u02C8u\u02D0k n\u0251\u02D0x b\u025B\u027El\u02C8i\u02D0\
+  n f\u02C8\u025B\u02D0\u027Et \u028Am h\u02C8alp n\u02C8\u0254\xF8n"
+- "f\u02C8i\u02D0l\u0259n d\u02C8a\u014Bk a\u028Af vi\u02D0d\u025Cz\u02C8e\u02D0\u0259\
+  n \u028Ant \u02CCa\u026An\u0259n \u0283\u02C8\xF8\u02D0n\u0259n t\u02C8\u0251\u02D0\
+  k"
+- "\u0261\u02C8\u028Ad m\u02C8\u0254\u02D0\u0279n\u026A\u014B \u02C8a\u026A w\u028A\
+  d l\u02C8a\u026Ak t\u0259 b\u02C8\u028Ak \u0250 t\u02C8e\u026Ab\u0259l f\u0254\u02D0\
+  \u0279 f\u02C8o\u02D0\u0279 p\u02C8i\u02D0p\u0259l"
+- "\xF0\u0259 t\u0279\u02C8e\u026An t\u0259 l\u02C8\u028Cnd\u0259n l\u02C8i\u02D0\
+  vz \xE6t h\u02C8\xE6f p\u02C8\xE6st \u02C8e\u026At"
+- "\u03B8\u02C8\xE6\u014Bk ju\u02D0 v\u02C8\u025B\u0279i m\u02C8\u028Ct\u0361\u0283\
+  \ \u0261\u028Adb\u02C8a\u026A \xE6nd h\xE6v \u0250 n\u02C8a\u026As d\u02C8e\u026A"
+- "\u0263\u02C8ud\u0259m\u02CC\u0254r\u0263\u0259n \u026Ak \u028B\u026Al \u0263r\u02C8\
+  a\u02D0x \u0259n t\u02C8a\u02D0f\u0259l v\u0254\u02D0r v\u02C8ir p\u025Brs\u02C8\
+  \u0254n\u0259n r\u02CCe\u02D0z\u0259rv\u02C8\u026A\u02D0r\u0259n"
+- "d\u0259 tr\u02C8\u025B\u026An na\u02D0r \u02C8\u0251mst\u0259rd\u02CC\u0251m v\u0259\
+  rtr\u02C8\u025Bkt \u0254m h\u02C8\u0251lf n\u02C8e\u02D0\u0263\u0259n"
+- "h\u02C8\u0251rt\u0259l\u0259k d\u02C8\u0251\u014Bk t\u0254t z\u02C8ins \u025Bn\
+  \ \u0259n f\u02C8\u025B\u026An\u0259 d\u02C8\u0251x"
+- "b\u02C8o\u014B d\u02C8i\u0250 \u0261\u02CCu\u0283t\u0250\u027E\u02C8i\u0250 d\u0268\
+  \ \u0281\u02CCez\u0268\u027E\u0259v\u02C8a\u0279 \u02CCum\u0250 m\u02C8ez\u0250\
+  \ p\u02CC\u0250\u027E\u0250 kw\u02C8at\u0279\u028A p\u02CC\u0268s\u02C8o\u0250\u0283"
+- "\u028A k\u02CCumb\u02C8o\u026A\u028A p\u02CC\u0250\u027E\u0250 l\u02CCi\u0292b\u02C8\
+  o\u0250 p\u02C8a\u027E\u0259t\u0268 \u0250\u0250\u0283 \u02C8o\u026At\u028A i m\u02C8\
+  e\u026A\u0250"
+- "mw\u02C8i\u014Bt\u028A \u02CC\u0254b\u0279i\u0261\u02C8ad\u028A \u0250d\u02C8e\u028A\
+  \u0283 i b\u02C8o\u014B d\u02C8i\u0250"
+- "d\u0291\u02C8\u025B\u0272 d\u02C8\u0254br\u0268 xt\u0255\u02C8awb\u0268m z\u02CC\
+  ar\u025Bz\u025Brv\u02C8\u0254vat\u0255 st\u02C8\u0254lik dla t\u0361\u0283t\u02C8\
+  \u025Br\u025Bx \u02C8\u0254sup"
+- "p\u02C8\u0254t\u0255\u0254\u014Bk d\u0254 var\u0283\u02C8av\u0268 \u0254dj\u02C8\
+  \u025B\u0292d\u0361\u0292a \u0254 fp\u02C8uw d\u0254 d\u0291\u025Bv\u02B2\u02C8\u0254\
+  nt\u025Bj"
+- "d\u0291\u025B\u014Bk\u02C8uj\u025B b\u02C8ard\u0291\u0254 d\u0254 vid\u0291\u02C8\
+  \u025B\u0272\u02B2a i miw\u02C8\u025B\u0261\u0254 d\u0272\u02B2\u02C8a"
+- "hab\u02C8ari za \u02CCasub\u02C8uhi n\u02CCi\u014B\u0261ep\u02C8enda kuw\u02C8\
+  eka m\u02C8eza kwa w\u02C8atu w\u02C8anne"
+- "tr\u02C8eni ja kw\u02C8enda n\u02CCair\u02C8obi \u02CCinaond\u02C8oka s\u02C8aa\
+  \ mb\u02C8ili na n\u02C8usu"
+- "as\u02C8ante s\u02C8ana kwah\u02C8eri na s\u02C8iku \u0272\u025F\u02C8ema"
+sample_freq: 500
+sample_temp: 0.3
+sample_cfg_coef: 2.0
+ckpt_freq: 500
+num_ckpt_keep: 10
+keep_best_metric: loss
+early_stop_patience: 0
+ema_decay: 0.999
+distill_cfg_coef: 0.0
+distill_teacher_config: ''
+distill_teacher_overrides: {}
+distill_teacher_weights: ''
+distill_teacher_use_ema: true
+student_init_from: ''
+init_from_use_ema: true
+distill_teacher_cache: ''
+head_distill: false
+head_distill_from: ''
+head_distill_loss: mse
+head_distill_samples: 1
+head_distill_temp: 1.0
+head_init_from: ''
+[04-12 22:20:56 INFO training.dataloader.manifest] indexed 469301 lines of train_ipa.jsonl
+[04-12 22:20:56 INFO pocket_tts.modules.text_conditioner] Loading tokenizers json from /home/gabriele/frankenstein-lab/phon/v3_060/ipa_sp4000_v3.json
+[04-12 22:20:57 INFO training.modules.builders] text table: 4000 pretrained rows kept, 6 new rows initialised
+[04-12 22:20:57 INFO train] flow_lm + objective: 316.0M trainable params
+[04-12 22:21:00 INFO training.checkpointing] resumed from /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run/checkpoint_00014250.pt (step 14250)
+[04-12 22:21:05 INFO train] starting training loop, first step can take a few minutes (compilation etc.)
+[04-12 22:21:11 INFO train] step 14251 | lr 2.00e-04 | grad 0.41 | 0.16 it/s | {'flow_diag': '12.8331', 'flow_loss': '0.0660', 'eos_loss': '0.0132', 'loss': '0.0674'}
+[04-12 22:21:12 INFO train] step 14252 | lr 2.00e-04 | grad 0.74 | 1.15 it/s | {'flow_diag': '14.4446', 'flow_loss': '0.1659', 'eos_loss': '0.0198', 'loss': '0.1679'}
+[04-12 22:21:18 INFO train] step 14253 | lr 2.00e-04 | grad 1.84 | 0.19 it/s | {'flow_diag': '10.7010', 'flow_distill': '0.2875', 'flow_loss': '-1.0150', 'eos_loss': '0.0147', 'loss': '-1.0136'}
+[04-12 22:21:18 INFO train] step 14254 | lr 2.00e-04 | grad 1.43 | 1.15 it/s | {'flow_diag': '13.5927', 'flow_distill': '0.2190', 'flow_loss': '-0.8414', 'eos_loss': '0.0265', 'loss': '-0.8388'}
+[04-12 22:21:19 INFO train] step 14255 | lr 2.00e-04 | grad 1.52 | 1.21 it/s | {'flow_diag': '11.5023', 'flow_loss': '-0.0164', 'eos_loss': '0.0369', 'loss': '-0.0128'}
+[04-12 22:21:21 INFO train] step 14256 | lr 2.00e-04 | grad 0.99 | 0.51 it/s | {'flow_diag': '11.6655', 'flow_loss': '-0.0063', 'eos_loss': '0.0172', 'loss': '-0.0046'}
+[04-12 22:21:22 INFO train] step 14257 | lr 2.00e-04 | grad 1.09 | 1.27 it/s | {'flow_diag': '13.1273', 'flow_loss': '0.0843', 'eos_loss': '0.0198', 'loss': '0.0863'}
+[04-12 22:21:23 INFO train] step 14258 | lr 2.00e-04 | grad 0.77 | 0.68 it/s | {'flow_diag': '13.4386', 'flow_loss': '0.1036', 'eos_loss': '0.0114', 'loss': '0.1047'}
+[04-12 22:21:24 INFO train] step 14259 | lr 2.00e-04 | grad 0.87 | 1.21 it/s | {'flow_diag': '12.8869', 'flow_loss': '0.0694', 'eos_loss': '0.0141', 'loss': '0.0708'}
+[04-12 22:21:26 INFO train] step 14260 | lr 2.00e-04 | grad 0.73 | 0.61 it/s | {'flow_diag': '12.0233', 'flow_loss': '0.0158', 'eos_loss': '0.0141', 'loss': '0.0173'}
+[04-12 22:21:26 INFO train] per-step logging done, logging every 50 steps from now on
+[04-12 22:22:18 INFO train] step 14300 | lr 2.00e-04 | grad 0.73 | 0.77 it/s | {'flow_diag': '14.2492', 'flow_loss': '0.1538', 'eos_loss': '0.0383', 'loss': '0.1577'}
+[04-12 22:23:22 INFO train] step 14350 | lr 2.00e-04 | grad 1.84 | 0.77 it/s | {'flow_diag': '14.7364', 'flow_distill': '0.2483', 'flow_loss': '-0.7713', 'eos_loss': '0.0325', 'loss': '-0.7680'}
+[04-12 22:24:28 INFO train] step 14400 | lr 2.00e-04 | grad 1.25 | 0.76 it/s | {'flow_diag': '12.9897', 'flow_distill': '0.2000', 'flow_loss': '-0.8840', 'eos_loss': '0.0226', 'loss': '-0.8817'}
+[04-12 22:25:34 INFO train] step 14450 | lr 2.00e-04 | grad 1.02 | 0.77 it/s | {'flow_diag': '14.8223', 'flow_loss': '0.1907', 'eos_loss': '0.0426', 'loss': '0.1950'}
+[04-12 22:26:36 INFO train] step 14500 | lr 2.00e-04 | grad 0.80 | 0.80 it/s | {'flow_diag': '14.1894', 'flow_loss': '0.1512', 'eos_loss': '0.0451', 'loss': '0.1557'}
+[04-12 22:26:39 INFO train] wrote 27 samples at step 14500
+[04-12 22:26:39 INFO training.dataloader.manifest] indexed 192 entries from /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/valid_ipa.jsonl (rank 0/1)
+[04-12 22:26:53 INFO train] valid @ step 14500: {'flow_diag': '15.8723', 'flow_distill': '0.2255', 'flow_loss': '0.0159', 'eos_loss': '0.0275', 'loss': '0.0186'}
+[04-12 22:27:13 INFO training.checkpointing] exported pocket-tts weights to /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run/best_model.safetensors
+[04-12 22:27:13 INFO training.checkpointing] new best loss=0.0186 at step 14500: saved /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run/best_checkpoint.pt
+[04-12 22:27:25 INFO training.checkpointing] saved /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run/checkpoint_00014500.pt
+[04-12 22:27:37 INFO training.checkpointing] exported pocket-tts weights to /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run/model.safetensors
+[04-12 22:28:44 INFO train] step 14550 | lr 2.00e-04 | grad 0.68 | 0.39 it/s | {'flow_diag': '13.3492', 'flow_loss': '0.0990', 'eos_loss': '0.0191', 'loss': '0.1009'}
+[04-12 22:29:48 INFO train] step 14600 | lr 2.00e-04 | grad 0.80 | 0.79 it/s | {'flow_diag': '13.0342', 'flow_loss': '0.0793', 'eos_loss': '0.0133', 'loss': '0.0806'}
+[04-12 22:30:53 INFO train] step 14650 | lr 2.00e-04 | grad 0.98 | 0.76 it/s | {'flow_diag': '13.1792', 'flow_loss': '0.0883', 'eos_loss': '0.0282', 'loss': '0.0912'}
+[04-12 22:32:01 INFO train] step 14700 | lr 2.00e-04 | grad 1.50 | 0.74 it/s | {'flow_diag': '13.1089', 'flow_distill': '0.2382', 'flow_loss': '-0.8841', 'eos_loss': '0.0236', 'loss': '-0.8817'}
+[04-12 22:33:07 INFO train] step 14750 | lr 2.00e-04 | grad 0.76 | 0.75 it/s | {'flow_diag': '12.5241', 'flow_loss': '0.0474', 'eos_loss': '0.0156', 'loss': '0.0490'}
+[04-12 22:34:13 INFO train] step 14800 | lr 2.00e-04 | grad 0.65 | 0.76 it/s | {'flow_diag': '12.5002', 'flow_loss': '0.0459', 'eos_loss': '0.0151', 'loss': '0.0474'}
+[04-12 22:35:18 INFO train] step 14850 | lr 2.00e-04 | grad 0.82 | 0.77 it/s | {'flow_diag': '13.7325', 'flow_loss': '0.1239', 'eos_loss': '0.0147', 'loss': '0.1254'}
+[04-12 22:36:21 INFO train] step 14900 | lr 2.00e-04 | grad 0.86 | 0.79 it/s | {'flow_diag': '14.4408', 'flow_loss': '0.1687', 'eos_loss': '0.0219', 'loss': '0.1709'}
+[04-12 22:37:24 INFO train] step 14950 | lr 2.00e-04 | grad 0.92 | 0.79 it/s | {'flow_diag': '15.3372', 'flow_loss': '0.2254', 'eos_loss': '0.0262', 'loss': '0.2280'}
+[04-12 22:38:29 INFO train] step 15000 | lr 2.00e-04 | grad 0.87 | 0.77 it/s | {'flow_diag': '12.5648', 'flow_loss': '0.0501', 'eos_loss': '0.0098', 'loss': '0.0511'}
+[04-12 22:38:32 INFO train] wrote 27 samples at step 15000
+[04-12 22:38:32 INFO training.dataloader.manifest] indexed 192 entries from /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/valid_ipa.jsonl (rank 0/1)
+[04-12 22:38:46 INFO train] valid @ step 15000: {'flow_diag': '15.9025', 'flow_distill': '0.2352', 'flow_loss': '0.0180', 'eos_loss': '0.0269', 'loss': '0.0207'}
+[04-12 22:38:54 INFO training.checkpointing] saved /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run/checkpoint_00015000.pt
+[04-12 22:39:03 INFO training.checkpointing] exported pocket-tts weights to /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run/model.safetensors
+[04-12 22:39:13 INFO training.checkpointing] saved /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run/checkpoint_00015000.pt
+[04-12 22:39:23 INFO training.checkpointing] exported pocket-tts weights to /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/OLD/run/model.safetensors
+[04-12 22:39:23 INFO train] peak GPU memory 29.8 GiB
+[04-12 22:39:23 INFO train] done

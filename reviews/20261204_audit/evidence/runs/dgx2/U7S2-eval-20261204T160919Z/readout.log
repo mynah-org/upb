@@ -1,0 +1,28 @@
+# U7S2 readout (PREREG_U7S2.md; checkpoints = the frozen 1500-step sentinel deltas)
+units: {'marked_items_with_scored_q': 69, 'plain_items_with_scored_k': 46, 'marked_tokens_expected': 144, 'plain_tokens_expected': 102, 'marked_speakers': 69, 'plain_speakers': 46}
+generation: {'base': {'records': 230, 'short_lt_0.2s': 0, 'hit_max_frames': 7}, 'a': {'records': 230, 'short_lt_0.2s': 0, 'hit_max_frames': 1}, 'b': {'records': 230, 'short_lt_0.2s': 0, 'hit_max_frames': 0}, 'c': {'records': 230, 'short_lt_0.2s': 0, 'hit_max_frames': 2}, 'd': {'records': 230, 'short_lt_0.2s': 0, 'hit_max_frames': 4}, 'expected_per_system': 230}
+[complete_case] base d +0.133 (hit 0.201 fa 0.069)  a d +0.515 (hit 0.583 fa 0.069)  b d +0.497 (hit 0.556 fa 0.059)  c d +0.375 (hit 0.424 fa 0.049)  d d +0.451 (hit 0.618 fa 0.167)
+   a - base: d +0.382 [0.223, 0.532]  fa +0.000 [-0.078, 0.073] upper95(1-sided) 0.065
+   b - base: d +0.364 [0.211, 0.509]  fa -0.010 [-0.09, 0.073] upper95(1-sided) 0.059
+   c - base: d +0.242 [0.102, 0.384]  fa -0.020 [-0.088, 0.042] upper95(1-sided) 0.038
+   d - base: d +0.319 [0.152, 0.474]  fa +0.098 [0.0, 0.202] upper95(1-sided) 0.188
+   b-a: d -0.018 [-0.113, 0.077]  fa -0.010 [-0.05, 0.038]
+   c-a: d -0.140 [-0.241, -0.034]  fa -0.020 [-0.073, 0.031]
+   b-d: d +0.045 [-0.068, 0.165]  fa -0.108 [-0.198, -0.029]
+   b-c: d +0.122 [0.026, 0.211]  fa +0.010 [-0.038, 0.069]
+[all_item] base d +0.133 (hit 0.201 fa 0.069)  a d +0.515 (hit 0.583 fa 0.069)  b d +0.497 (hit 0.556 fa 0.059)  c d +0.375 (hit 0.424 fa 0.049)  d d +0.451 (hit 0.618 fa 0.167)
+   a - base: d +0.382 [0.219, 0.534]  fa +0.000 [-0.08, 0.075] upper95(1-sided) 0.065
+   b - base: d +0.364 [0.212, 0.513]  fa -0.010 [-0.09, 0.07] upper95(1-sided) 0.056
+   c - base: d +0.242 [0.101, 0.38]  fa -0.020 [-0.088, 0.047] upper95(1-sided) 0.038
+   d - base: d +0.319 [0.156, 0.475]  fa +0.098 [0.0, 0.204] upper95(1-sided) 0.186
+   b-a: d -0.018 [-0.115, 0.082]  fa -0.010 [-0.056, 0.031]
+   c-a: d -0.140 [-0.247, -0.028]  fa -0.020 [-0.074, 0.031]
+   b-d: d +0.045 [-0.064, 0.162]  fa -0.108 [-0.196, -0.031]
+   b-c: d +0.122 [0.028, 0.215]  fa +0.010 [-0.038, 0.067]
+GO (COMPLETE)
+a: delta d 0.382 [0.223, 0.532]  fa rise 0.0 (one-sided upper95 0.065) -> OK
+b: delta d 0.364 [0.211, 0.509]  fa rise -0.01 (one-sided upper95 0.059) -> OK
+c: delta d 0.242 [0.102, 0.384]  fa rise -0.02 (one-sided upper95 0.038) -> OK
+co-occurring k in marked items (original estimand, descriptive): {"base": {"rate": 0.0, "n": 24}, "a": {"rate": 0.083, "n": 24}, "b": {"rate": 0.083, "n": 24}, "c": {"rate": 0.0, "n": 24}, "d": {"rate": 0.083, "n": 24}}
+limits: Kabyle L12 neutral probes (validated on Kabyle speech); one training seed; one core draw; checkpoints at 1500 steps; no listening; a GO is reported only and does NOT unlock U7-F-*
+U7_READOUT_DONE

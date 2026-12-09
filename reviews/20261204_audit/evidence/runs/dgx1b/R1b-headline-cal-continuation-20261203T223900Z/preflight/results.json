@@ -1,0 +1,216 @@
+{
+  "status": "COMPLETE",
+  "schema": "upb-cpe-heldout-free-running/1",
+  "effective_config": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  },
+  "serving_defaults": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  },
+  "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "holdout": "k",
+  "probe": true,
+  "arm_holdouts": {
+    "upb23_s1": [],
+    "upb23_s2": []
+  },
+  "neighbour": "t",
+  "models": {
+    "teacher": {},
+    "upb23_s1": {
+      "run_dir": "/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed1",
+      "arm": "contextual_factorized",
+      "checkpoint_sha256": "3ee5890fc07f1907e285996a656e148bbd7d663414242f44aebff4bc00a0f0b7",
+      "steps": 6000,
+      "held": [],
+      "cpe_parameters": 895233
+    },
+    "upb23_s2": {
+      "run_dir": "/home/gabriele/fable-upb-staging/checkpoints/20261201/bundles/UPB-23-seed2",
+      "arm": "contextual_factorized",
+      "checkpoint_sha256": "3881ae9585bd72462f54457b059b2c4a6753452ceae4f3e78b931de64abf4ed0",
+      "steps": 6000,
+      "held": [],
+      "cpe_parameters": 895233
+    }
+  },
+  "items": {
+    "per_role": {
+      "heldout": 1,
+      "seen": 1
+    },
+    "per_role_language": {
+      "heldout|cs": 1,
+      "seen|cs": 1
+    }
+  },
+  "seeds": [
+    11
+  ],
+  "references": [
+    {
+      "filename": "cs__common_voice_cs_23962588",
+      "language": "cs",
+      "ipa": "pˈostupu pro sxvˈalovˌaːɲiː kˈolejˌoviːx vˈozidel",
+      "audio": "/home/gabriele/fable-upb-staging/data/eval_clean/target/cs__common_voice_cs_23962588.wav",
+      "target": {
+        "ref_index": 22,
+        "want": "k",
+        "avoid": "t"
+      }
+    },
+    {
+      "filename": "cs__common_voice_cs_36660689",
+      "language": "cs",
+      "ipa": "tˈurneː po spˈojeniːx stˈaːtex",
+      "audio": "/home/gabriele/fable-upb-staging/data/eval_clean/target/cs__common_voice_cs_36660689.wav",
+      "target": {
+        "ref_index": 0,
+        "want": "t",
+        "avoid": "k"
+      }
+    }
+  ],
+  "records": [
+    {
+      "condition": "teacher@heldout",
+      "model": "teacher",
+      "role": "heldout",
+      "filename": "cs__common_voice_cs_23962588",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_23962588",
+      "ipa": "pˈostupu pro sxvˈalovˌaːɲiː kˈolejˌoviːx vˈozidel",
+      "seed": 11,
+      "file": "wav/teacher__heldout__cs__common_voice_cs_23962588__s11.wav",
+      "frames": 36,
+      "hit_max_frames": false,
+      "duration_s": 2.88,
+      "target": {
+        "ref_index": 22,
+        "want": "k",
+        "avoid": "t"
+      },
+      "elapsed_s": 0.6414167881011963
+    },
+    {
+      "condition": "upb23_s1@heldout",
+      "model": "upb23_s1",
+      "role": "heldout",
+      "filename": "cs__common_voice_cs_23962588",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_23962588",
+      "ipa": "pˈostupu pro sxvˈalovˌaːɲiː kˈolejˌoviːx vˈozidel",
+      "seed": 11,
+      "file": "wav/upb23_s1__heldout__cs__common_voice_cs_23962588__s11.wav",
+      "frames": 33,
+      "hit_max_frames": false,
+      "duration_s": 2.64,
+      "target": {
+        "ref_index": 22,
+        "want": "k",
+        "avoid": "t"
+      },
+      "elapsed_s": 0.5530591011047363,
+      "segment_length": 36,
+      "cpe_prefill_ms": 75.71978599298745
+    },
+    {
+      "condition": "upb23_s2@heldout",
+      "model": "upb23_s2",
+      "role": "heldout",
+      "filename": "cs__common_voice_cs_23962588",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_23962588",
+      "ipa": "pˈostupu pro sxvˈalovˌaːɲiː kˈolejˌoviːx vˈozidel",
+      "seed": 11,
+      "file": "wav/upb23_s2__heldout__cs__common_voice_cs_23962588__s11.wav",
+      "frames": 35,
+      "hit_max_frames": false,
+      "duration_s": 2.8,
+      "target": {
+        "ref_index": 22,
+        "want": "k",
+        "avoid": "t"
+      },
+      "elapsed_s": 0.6649723052978516,
+      "segment_length": 36,
+      "cpe_prefill_ms": 1.4848510036244988
+    },
+    {
+      "condition": "teacher@seen",
+      "model": "teacher",
+      "role": "seen",
+      "filename": "cs__common_voice_cs_36660689",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_36660689",
+      "ipa": "tˈurneː po spˈojeniːx stˈaːtex",
+      "seed": 11,
+      "file": "wav/teacher__seen__cs__common_voice_cs_36660689__s11.wav",
+      "frames": 26,
+      "hit_max_frames": false,
+      "duration_s": 2.08,
+      "target": {
+        "ref_index": 0,
+        "want": "t",
+        "avoid": "k"
+      },
+      "elapsed_s": 0.8706026077270508
+    },
+    {
+      "condition": "upb23_s1@seen",
+      "model": "upb23_s1",
+      "role": "seen",
+      "filename": "cs__common_voice_cs_36660689",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_36660689",
+      "ipa": "tˈurneː po spˈojeniːx stˈaːtex",
+      "seed": 11,
+      "file": "wav/upb23_s1__seen__cs__common_voice_cs_36660689__s11.wav",
+      "frames": 20,
+      "hit_max_frames": false,
+      "duration_s": 1.6,
+      "target": {
+        "ref_index": 0,
+        "want": "t",
+        "avoid": "k"
+      },
+      "elapsed_s": 0.6668939590454102,
+      "segment_length": 21,
+      "cpe_prefill_ms": 3.103847033344209
+    },
+    {
+      "condition": "upb23_s2@seen",
+      "model": "upb23_s2",
+      "role": "seen",
+      "filename": "cs__common_voice_cs_36660689",
+      "language": "cs",
+      "speaker": "cs-utt-common_voice_cs_36660689",
+      "ipa": "tˈurneː po spˈojeniːx stˈaːtex",
+      "seed": 11,
+      "file": "wav/upb23_s2__seen__cs__common_voice_cs_36660689__s11.wav",
+      "frames": 26,
+      "hit_max_frames": false,
+      "duration_s": 2.08,
+      "target": {
+        "ref_index": 0,
+        "want": "t",
+        "avoid": "k"
+      },
+      "elapsed_s": 0.4328005313873291,
+      "segment_length": 21,
+      "cpe_prefill_ms": 3.111046040430665
+    }
+  ]
+}

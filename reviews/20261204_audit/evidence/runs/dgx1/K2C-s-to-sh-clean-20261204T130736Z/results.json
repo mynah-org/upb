@@ -1,0 +1,14 @@
+{
+ "status": "COMPLETE",
+ "readings": [
+  "teacher: K2_HOLDS: the reversion to the original phone is not a prompt artefact (on these languages)",
+  "upb23_s1: K2_HOLDS: the reversion to the original phone is not a prompt artefact (on these languages)"
+ ],
+ "gen_wall_s": 1191,
+ "job_wall_s": 1241,
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/night/K2C_s_to_ʃ.txt",
+  "/home/gabriele/fable-upb-staging/regression/night/K2C_s_to_ʃ.json",
+  "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/K2C-s-to-sh-clean-20261204T130736Z/cpe/recognition.json"
+ ]
+}

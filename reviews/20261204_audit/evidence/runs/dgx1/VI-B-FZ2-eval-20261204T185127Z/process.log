@@ -1,0 +1,23 @@
+{
+  "id": "VI-B-FZ2-eval",
+  "worker": "dgx1",
+  "run_id": "VI-B-FZ2-eval-20261204T185127Z",
+  "started_at": "2026-12-04T17:51:27.049406+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-FZ2-eval-20261204T185127Z FZ2 TRAIN:VI-B-FZ2-train",
+  "env_keys": [],
+  "timeout_s": 7200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 71"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-FZ2-eval-20261204T185127Z FZ2 TRAIN:VI-B-FZ2-train
+
+label FZ2 delta /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-FZ2-train-20261204T181601Z/train/delta_004000.safetensors
+PREFLIGHT_OK
+access 300 926
+preserve 164 1685
+DONE FZ2 1685
+JOB_DONE

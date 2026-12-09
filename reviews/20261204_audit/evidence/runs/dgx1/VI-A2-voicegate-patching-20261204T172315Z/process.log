@@ -1,0 +1,20 @@
+{
+  "id": "VI-A2-voicegate-patching",
+  "worker": "dgx1",
+  "run_id": "VI-A2-voicegate-patching-20261204T172315Z",
+  "started_at": "2026-12-04T16:23:15.771207+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/voice_inv/via2_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-A2-voicegate-patching-20261204T172315Z",
+  "env_keys": [],
+  "timeout_s": 21600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 2"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/voice_inv/via2_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-A2-voicegate-patching-20261204T172315Z
+
+2c4c04094ae55be0
+5537d90bcf48bb72
+JOB_DONE

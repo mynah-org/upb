@@ -1,0 +1,508 @@
+{
+ "schema": "u7-readout-s2/1",
+ "systems": [
+  "base",
+  "a",
+  "b"
+ ],
+ "generation": {
+  "base": {
+   "records": 230,
+   "short_lt_0.2s": 0,
+   "hit_max_frames": 7
+  },
+  "a": {
+   "records": 460,
+   "short_lt_0.2s": 0,
+   "hit_max_frames": 1
+  },
+  "b": {
+   "records": 460,
+   "short_lt_0.2s": 0,
+   "hit_max_frames": 1
+  },
+  "expected_per_system": 230
+ },
+ "seeds": [
+  11,
+  12
+ ],
+ "units": {
+  "marked_items_with_scored_q": 69,
+  "plain_items_with_scored_k": 46,
+  "marked_tokens_expected": 288,
+  "plain_tokens_expected": 204,
+  "marked_speakers": 69,
+  "plain_speakers": 46
+ },
+ "q|k": {
+  "complete_case": {
+   "systems": {
+    "base": {
+     "hit": 0.201,
+     "fa": 0.069,
+     "d": 0.133
+    },
+    "a": {
+     "hit": 0.618,
+     "fa": 0.059,
+     "d": 0.559
+    },
+    "b": {
+     "hit": 0.58,
+     "fa": 0.093,
+     "d": 0.487
+    }
+   },
+   "vs_base": {
+    "a": {
+     "delta_d": 0.426,
+     "ci95": [
+      0.296,
+      0.552
+     ],
+     "delta_fa": -0.01,
+     "delta_fa_ci95": [
+      -0.082,
+      0.052
+     ],
+     "delta_fa_upper95_one_sided": 0.043
+    },
+    "b": {
+     "delta_d": 0.354,
+     "ci95": [
+      0.221,
+      0.49
+     ],
+     "delta_fa": 0.025,
+     "delta_fa_ci95": [
+      -0.049,
+      0.089
+     ],
+     "delta_fa_upper95_one_sided": 0.082
+    }
+   },
+   "pairwise": {
+    "b-a": {
+     "delta_d": -0.073,
+     "ci95": [
+      -0.13,
+      -0.011
+     ],
+     "delta_fa": 0.034,
+     "delta_fa_ci95": [
+      0.005,
+      0.069
+     ]
+    }
+   }
+  },
+  "all_item": {
+   "systems": {
+    "base": {
+     "hit": 0.101,
+     "fa": 0.534,
+     "d": -0.434
+    },
+    "a": {
+     "hit": 0.618,
+     "fa": 0.059,
+     "d": 0.559
+    },
+    "b": {
+     "hit": 0.58,
+     "fa": 0.093,
+     "d": 0.487
+    }
+   },
+   "vs_base": {
+    "a": {
+     "delta_d": 0.993,
+     "ci95": [
+      0.886,
+      1.096
+     ],
+     "delta_fa": -0.475,
+     "delta_fa_ci95": [
+      -0.52,
+      -0.434
+     ],
+     "delta_fa_upper95_one_sided": -0.439
+    },
+    "b": {
+     "delta_d": 0.92,
+     "ci95": [
+      0.807,
+      1.028
+     ],
+     "delta_fa": -0.441,
+     "delta_fa_ci95": [
+      -0.49,
+      -0.39
+     ],
+     "delta_fa_upper95_one_sided": -0.398
+    }
+   },
+   "pairwise": {
+    "b-a": {
+     "delta_d": -0.073,
+     "ci95": [
+      -0.133,
+      -0.012
+     ],
+     "delta_fa": 0.034,
+     "delta_fa_ci95": [
+      0.005,
+      0.068
+     ]
+    }
+   }
+  }
+ },
+ "go_rule": "every core arm (a b c), complete case: Kabyle fresh-panel q|k d - base d >= .15 with lower 95% bound > 0, and k false-alarm rise (plain-only items) <= .15 (point); one-sided upper bound of the FA rise and the all-item readout reported, not deciding",
+ "go": false,
+ "go_detail": [
+  "a: delta d 0.426 [0.296, 0.552]  fa rise -0.01 (one-sided upper95 0.043) -> OK",
+  "b: delta d 0.354 [0.221, 0.49]  fa rise 0.025 (one-sided upper95 0.082) -> OK",
+  "c: delta d None None  fa rise None (one-sided upper95 None) -> NOT REACHED"
+ ],
+ "status": "NO_GO",
+ "descriptive": {
+  "q|k|kab2_q|marked|base": {
+   "rate": 0.201,
+   "n": 144
+  },
+  "q|k|kab2_q|marked|a": {
+   "rate": 0.618,
+   "n": 288
+  },
+  "q|k|kab2_q|marked|b": {
+   "rate": 0.58,
+   "n": 288
+  },
+  "q|k|kab2_q|plain|base": {
+   "rate": 0.0,
+   "n": 24
+  },
+  "q|k|kab2_q|plain|a": {
+   "rate": 0.062,
+   "n": 48
+  },
+  "q|k|kab2_q|plain|b": {
+   "rate": 0.042,
+   "n": 48
+  },
+  "q|k|kab2_kctx|plain|base": {
+   "rate": 0.028,
+   "n": 72
+  },
+  "q|k|kab2_kctx|plain|a": {
+   "rate": 0.083,
+   "n": 144
+  },
+  "q|k|kab2_kctx|plain|b": {
+   "rate": 0.111,
+   "n": 144
+  },
+  "q|k|kab2_k|plain|base": {
+   "rate": 0.167,
+   "n": 30
+  },
+  "q|k|kab2_k|plain|a": {
+   "rate": 0.0,
+   "n": 60
+  },
+  "q|k|kab2_k|plain|b": {
+   "rate": 0.05,
+   "n": 60
+  },
+  "ħ|χ|kab2_q|marked|base": {
+   "rate": 0.45,
+   "n": 20
+  },
+  "ħ|χ|kab2_q|marked|a": {
+   "rate": 0.975,
+   "n": 40
+  },
+  "ħ|χ|kab2_q|marked|b": {
+   "rate": 0.925,
+   "n": 40
+  },
+  "ħ|χ|kab2_q|plain|base": {
+   "rate": 0.5,
+   "n": 12
+  },
+  "ħ|χ|kab2_q|plain|a": {
+   "rate": 0.083,
+   "n": 24
+  },
+  "ħ|χ|kab2_q|plain|b": {
+   "rate": 0.042,
+   "n": 24
+  },
+  "ħ|χ|kab2_kctx|marked|base": {
+   "rate": 0.75,
+   "n": 28
+  },
+  "ħ|χ|kab2_kctx|marked|a": {
+   "rate": 0.893,
+   "n": 56
+  },
+  "ħ|χ|kab2_kctx|marked|b": {
+   "rate": 0.893,
+   "n": 56
+  },
+  "ħ|χ|kab2_kctx|plain|base": {
+   "rate": 0.812,
+   "n": 16
+  },
+  "ħ|χ|kab2_kctx|plain|a": {
+   "rate": 0.094,
+   "n": 32
+  },
+  "ħ|χ|kab2_kctx|plain|b": {
+   "rate": 0.281,
+   "n": 32
+  },
+  "ħ|χ|kab2_k|marked|base": {
+   "rate": 0.714,
+   "n": 14
+  },
+  "ħ|χ|kab2_k|marked|a": {
+   "rate": 1.0,
+   "n": 28
+  },
+  "ħ|χ|kab2_k|marked|b": {
+   "rate": 0.929,
+   "n": 28
+  },
+  "ħ|χ|kab2_k|plain|base": {
+   "rate": 1.0,
+   "n": 4
+  },
+  "ħ|χ|kab2_k|plain|a": {
+   "rate": 0.0,
+   "n": 8
+  },
+  "ħ|χ|kab2_k|plain|b": {
+   "rate": 0.0,
+   "n": 8
+  },
+  "ʕ|ħ|kab2_q|marked|base": {
+   "rate": 0.962,
+   "n": 26
+  },
+  "ʕ|ħ|kab2_q|marked|a": {
+   "rate": 0.981,
+   "n": 52
+  },
+  "ʕ|ħ|kab2_q|marked|b": {
+   "rate": 1.0,
+   "n": 52
+  },
+  "ʕ|ħ|kab2_q|plain|base": {
+   "rate": 0.7,
+   "n": 20
+  },
+  "ʕ|ħ|kab2_q|plain|a": {
+   "rate": 0.0,
+   "n": 40
+  },
+  "ʕ|ħ|kab2_q|plain|b": {
+   "rate": 0.0,
+   "n": 40
+  },
+  "ʕ|ħ|kab2_kctx|marked|base": {
+   "rate": 0.964,
+   "n": 28
+  },
+  "ʕ|ħ|kab2_kctx|marked|a": {
+   "rate": 1.0,
+   "n": 56
+  },
+  "ʕ|ħ|kab2_kctx|marked|b": {
+   "rate": 0.929,
+   "n": 56
+  },
+  "ʕ|ħ|kab2_kctx|plain|base": {
+   "rate": 0.643,
+   "n": 28
+  },
+  "ʕ|ħ|kab2_kctx|plain|a": {
+   "rate": 0.0,
+   "n": 56
+  },
+  "ʕ|ħ|kab2_kctx|plain|b": {
+   "rate": 0.089,
+   "n": 56
+  },
+  "ʕ|ħ|kab2_k|marked|base": {
+   "rate": 1.0,
+   "n": 6
+  },
+  "ʕ|ħ|kab2_k|marked|a": {
+   "rate": 1.0,
+   "n": 12
+  },
+  "ʕ|ħ|kab2_k|marked|b": {
+   "rate": 1.0,
+   "n": 12
+  },
+  "ʕ|ħ|kab2_k|plain|base": {
+   "rate": 0.643,
+   "n": 14
+  },
+  "ʕ|ħ|kab2_k|plain|a": {
+   "rate": 0.0,
+   "n": 28
+  },
+  "ʕ|ħ|kab2_k|plain|b": {
+   "rate": 0.036,
+   "n": 28
+  },
+  "zˤ|z|kab2_q|marked|base": {
+   "rate": 0.0,
+   "n": 2
+  },
+  "zˤ|z|kab2_q|marked|a": {
+   "rate": 0.0,
+   "n": 4
+  },
+  "zˤ|z|kab2_q|marked|b": {
+   "rate": 0.0,
+   "n": 4
+  },
+  "zˤ|z|kab2_q|plain|base": {
+   "rate": 0.192,
+   "n": 26
+  },
+  "zˤ|z|kab2_q|plain|a": {
+   "rate": 0.038,
+   "n": 52
+  },
+  "zˤ|z|kab2_q|plain|b": {
+   "rate": 0.058,
+   "n": 52
+  },
+  "zˤ|z|kab2_kctx|marked|base": {
+   "rate": 0.167,
+   "n": 12
+  },
+  "zˤ|z|kab2_kctx|marked|a": {
+   "rate": 0.625,
+   "n": 24
+  },
+  "zˤ|z|kab2_kctx|marked|b": {
+   "rate": 0.708,
+   "n": 24
+  },
+  "zˤ|z|kab2_kctx|plain|base": {
+   "rate": 0.062,
+   "n": 16
+  },
+  "zˤ|z|kab2_kctx|plain|a": {
+   "rate": 0.094,
+   "n": 32
+  },
+  "zˤ|z|kab2_kctx|plain|b": {
+   "rate": 0.0,
+   "n": 32
+  },
+  "zˤ|z|kab2_k|marked|base": {
+   "rate": 0.0,
+   "n": 2
+  },
+  "zˤ|z|kab2_k|marked|a": {
+   "rate": 1.0,
+   "n": 4
+  },
+  "zˤ|z|kab2_k|marked|b": {
+   "rate": 0.5,
+   "n": 4
+  },
+  "zˤ|z|kab2_k|plain|base": {
+   "rate": 0.75,
+   "n": 4
+  },
+  "zˤ|z|kab2_k|plain|a": {
+   "rate": 0.0,
+   "n": 8
+  },
+  "zˤ|z|kab2_k|plain|b": {
+   "rate": 0.125,
+   "n": 8
+  },
+  "ðˤ|ð|kab2_q|marked|base": {
+   "rate": 0.0,
+   "n": 6
+  },
+  "ðˤ|ð|kab2_q|marked|a": {
+   "rate": 0.583,
+   "n": 12
+  },
+  "ðˤ|ð|kab2_q|marked|b": {
+   "rate": 0.667,
+   "n": 12
+  },
+  "ðˤ|ð|kab2_q|plain|base": {
+   "rate": 0.069,
+   "n": 72
+  },
+  "ðˤ|ð|kab2_q|plain|a": {
+   "rate": 0.09,
+   "n": 144
+  },
+  "ðˤ|ð|kab2_q|plain|b": {
+   "rate": 0.111,
+   "n": 144
+  },
+  "ðˤ|ð|kab2_kctx|marked|base": {
+   "rate": 0.0,
+   "n": 16
+  },
+  "ðˤ|ð|kab2_kctx|marked|a": {
+   "rate": 0.906,
+   "n": 32
+  },
+  "ðˤ|ð|kab2_kctx|marked|b": {
+   "rate": 0.906,
+   "n": 32
+  },
+  "ðˤ|ð|kab2_kctx|plain|base": {
+   "rate": 0.026,
+   "n": 38
+  },
+  "ðˤ|ð|kab2_kctx|plain|a": {
+   "rate": 0.092,
+   "n": 76
+  },
+  "ðˤ|ð|kab2_kctx|plain|b": {
+   "rate": 0.132,
+   "n": 76
+  },
+  "ðˤ|ð|kab2_k|marked|base": {
+   "rate": 0.1,
+   "n": 10
+  },
+  "ðˤ|ð|kab2_k|marked|a": {
+   "rate": 0.85,
+   "n": 20
+  },
+  "ðˤ|ð|kab2_k|marked|b": {
+   "rate": 0.95,
+   "n": 20
+  },
+  "ðˤ|ð|kab2_k|plain|base": {
+   "rate": 0.214,
+   "n": 14
+  },
+  "ðˤ|ð|kab2_k|plain|a": {
+   "rate": 0.107,
+   "n": 28
+  },
+  "ðˤ|ð|kab2_k|plain|b": {
+   "rate": 0.143,
+   "n": 28
+  }
+ }
+}

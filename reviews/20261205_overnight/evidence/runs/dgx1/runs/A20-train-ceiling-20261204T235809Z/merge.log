@@ -1,0 +1,41 @@
+merged {'base': '/home/gabriele/upb-remote-evacuation-20261129/upb-remote/hf_v3', 'base_sha256': '08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e', 'delta': '/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-train-ceiling-20261204T235809Z/train/delta_001500.safetensors (step 1500)', 'delta_sha256': '170b29dbd648638527523cc77ece0afe91c802d6b2618e4b80d9108d83a327ce', 'delta_plan_sha256': 'e8e1f44adce186f530c3ffab34253b3e7fdae1b8a55228b5b69a9ed19ebcc606', 'merged_sha256': 'd29165f0a4b592bd3ed913fcf2ab9668fdc243e311e17e7b8fdf9e01d526ae61', 'tensors_changed': 97, 'table_rows_changed': 1347, 'note': 'research artifact, not a release'}
+{
+ "status": "PASS",
+ "max_frames": 12,
+ "seed": 11,
+ "rows": [
+  {
+   "filename": "common_voice_kab_20811990",
+   "language": "kab",
+   "len_merged": 23040,
+   "len_base_plus_delta": 23040,
+   "max_abs_diff_merged_vs_base_plus_delta": 0.0,
+   "max_abs_diff_merged_vs_mixed23": 0.7359371185302734
+  },
+  {
+   "filename": "common_voice_kab_18638328",
+   "language": "kab",
+   "len_merged": 23040,
+   "len_base_plus_delta": 23040,
+   "max_abs_diff_merged_vs_base_plus_delta": 0.0,
+   "max_abs_diff_merged_vs_mixed23": 0.8430168628692627
+  },
+  {
+   "filename": "common_voice_kab_18840142",
+   "language": "kab",
+   "len_merged": 23040,
+   "len_base_plus_delta": 23040,
+   "max_abs_diff_merged_vs_base_plus_delta": 0.0,
+   "max_abs_diff_merged_vs_mixed23": 0.5508105158805847
+  },
+  {
+   "filename": "am__8094774696837279374",
+   "language": "am",
+   "len_merged": 23040,
+   "len_base_plus_delta": 23040,
+   "max_abs_diff_merged_vs_base_plus_delta": 0.0,
+   "max_abs_diff_merged_vs_mixed23": 0.00414256239309907
+  }
+ ],
+ "rule": "merged == Mixed23 + in-memory delta (max |diff| < 1e-3, same length) on every row, and merged != Mixed23 (sanity)"
+}

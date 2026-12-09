@@ -1,0 +1,25 @@
+{
+ "status": "COMPLETE",
+ "go": true,
+ "go_detail": [
+  "a: delta d 0.382 [0.223, 0.532]  fa rise 0.0 (one-sided upper95 0.065) -> OK",
+  "b: delta d 0.364 [0.211, 0.509]  fa rise -0.01 (one-sided upper95 0.059) -> OK",
+  "c: delta d 0.242 [0.102, 0.384]  fa rise -0.02 (one-sided upper95 0.038) -> OK"
+ ],
+ "generation_status": "COMPLETE",
+ "units": {
+  "marked_items_with_scored_q": 69,
+  "plain_items_with_scored_k": 46,
+  "marked_tokens_expected": 144,
+  "plain_tokens_expected": 102,
+  "marked_speakers": 69,
+  "plain_speakers": 46
+ },
+ "gen_s": 1787,
+ "prereg": "regression/u7_redundancy/PREREG_U7S2.md",
+ "note": "standalone U7S2; does NOT unlock or modify U7-F-*; original U7S NO_GO stays",
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/u7_redundancy/out/U7S2.txt",
+  "/home/gabriele/fable-upb-staging/regression/u7_redundancy/out/U7S2.json"
+ ]
+}

@@ -1,0 +1,15 @@
+# H1KV — Kabyle-voice controls (96 complete pairs, 83 units, {'q|k': 59, 'zˤ|z': 37})
+  kab+realign          host d +0.146 (hit 0.20 fa 0.05)  kabvoice d +0.417 (hit 0.45 fa 0.03)  VE +0.271 [0.16, 0.382]
+  base+upb             host d +0.031 (hit 0.05 fa 0.02)  kabvoice d -0.010 (hit 0.15 fa 0.16)  VE -0.042 [-0.11, 0.021]
+  kab+realign_replay   host d +0.000 (hit 0.04 fa 0.04)  kabvoice d +0.010 (hit 0.06 fa 0.05)  VE +0.010 [-0.052, 0.073]
+  kab+upb              host d +0.042 (hit 0.09 fa 0.05)  kabvoice d +0.073 (hit 0.08 fa 0.01)  VE +0.031 [-0.042, 0.107]
+  kab+table            host d +0.135 (hit 0.18 fa 0.04)  kabvoice d +0.500 (hit 0.54 fa 0.04)  VE +0.365 [0.255, 0.479]
+  DID(kab+realign − base+upb) +0.313 [0.182, 0.442]
+  DID(kab+realign − kab+realign_replay) +0.260 [0.13, 0.39]
+  DID(kab+realign − kab+upb) +0.240 [0.097, 0.378]
+  DID(kab+realign − kab+table) -0.094 [-0.213, 0.022]
+
+readings:
+  V1 supported: the voice effect is specific to the acquired backbone (acquired capability gated by voice)
+  encoder realignment needed under the Kabyle voice
+limits: Kabyle probes validated on Kabyle speech only; cross-language readings exploratory; one seed; no listening

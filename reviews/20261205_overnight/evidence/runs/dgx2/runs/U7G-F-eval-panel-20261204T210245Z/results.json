@@ -1,0 +1,12 @@
+{
+ "status": "COMPLETE",
+ "readings": [
+  "PRIMARY: all ~ a -> data composition does not unbind the voice gate -> mechanism change (U8 / voice invariance)",
+  "secondary b - d (Arabic with vs without q evidence, q dose matched): -0.036 [-0.085, 0.012] (~)"
+ ],
+ "gen_s": 4362,
+ "outputs": [
+  "/home/gabriele/fable-upb-staging/regression/u7_redundancy/out/U7F.txt",
+  "/home/gabriele/fable-upb-staging/regression/u7_redundancy/out/U7F.json"
+ ]
+}

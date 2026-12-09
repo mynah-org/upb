@@ -1,0 +1,2802 @@
+{
+ "am|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 7,
+  "hours": 0.01,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 8
+  },
+  "unflagged_tokens": {
+   "h": 8
+  },
+  "h_top_words": [
+   [
+    "jɨhonal",
+    2
+   ],
+   [
+    "hunetat͡ʃəw",
+    1
+   ],
+   [
+    "huneta",
+    1
+   ],
+   [
+    "hotel",
+    1
+   ],
+   [
+    "hajɨlu",
+    1
+   ],
+   [
+    "bihonɨm",
+    1
+   ],
+   [
+    "hono",
+    1
+   ]
+  ],
+  "h_n_word_types": 7,
+  "h_n_speakers": 7,
+  "h_top_speakers": [
+   [
+    "am-utt-7041518801100498339",
+    2
+   ],
+   [
+    "am-utt-6602040839223431253",
+    1
+   ],
+   [
+    "am-utt-9938080025374703482",
+    1
+   ],
+   [
+    "am-utt-9320523552732371384",
+    1
+   ],
+   [
+    "am-utt-11627916239481579774",
+    1
+   ]
+  ]
+ },
+ "am|train_replay": {
+  "rows": 67,
+  "rows_with_h": 31,
+  "hours": 0.1,
+  "hours_with_h": 0.05,
+  "tokens": {
+   "h": 45
+  },
+  "unflagged_tokens": {
+   "h": 45
+  },
+  "h_top_words": [
+   [
+    "bihonɨm",
+    3
+   ],
+   [
+    "sihon",
+    3
+   ],
+   [
+    "bəhwala",
+    2
+   ],
+   [
+    "bahɨl",
+    2
+   ],
+   [
+    "jəmihed",
+    1
+   ],
+   [
+    "bɨher",
+    1
+   ],
+   [
+    "hesɨpəronikəs",
+    1
+   ],
+   [
+    "jɨhɨm",
+    1
+   ],
+   [
+    "lihonu",
+    1
+   ],
+   [
+    "hajɨposərɨmija",
+    1
+   ],
+   [
+    "tɨmɨhɨrɨtɨm",
+    1
+   ],
+   [
+    "hotel",
+    1
+   ]
+  ],
+  "h_n_word_types": 39,
+  "h_n_speakers": 31,
+  "h_top_speakers": [
+   [
+    "am-utt-15396139062207422331",
+    3
+   ],
+   [
+    "am-utt-280678237047113547",
+    3
+   ],
+   [
+    "am-utt-11916029304750654350",
+    3
+   ],
+   [
+    "am-utt-4309287593711392011",
+    3
+   ],
+   [
+    "am-utt-9500119830348350407",
+    3
+   ]
+  ]
+ },
+ "cs|eval_replay": {
+  "rows": 7,
+  "rows_with_h": 4,
+  "hours": 0.01,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 6
+  },
+  "unflagged_tokens": {
+   "h": 6
+  },
+  "h_top_words": [
+   [
+    "prˈobiːhˌajiːt͡sˌiːho",
+    2
+   ],
+   [
+    "mnˈoha",
+    1
+   ],
+   [
+    "bjˈehem",
+    1
+   ],
+   [
+    "drˈuhoʊ",
+    1
+   ],
+   [
+    "pˈolohi",
+    1
+   ]
+  ],
+  "h_n_word_types": 5,
+  "h_n_speakers": 4,
+  "h_top_speakers": [
+   [
+    "cs-utt-12521091286679173627",
+    2
+   ],
+   [
+    "cs-utt-2971131678446662467",
+    2
+   ],
+   [
+    "cs-utt-2073502111743124627",
+    1
+   ],
+   [
+    "cs-utt-common_voice_cs_22465786",
+    1
+   ]
+  ]
+ },
+ "cs|train_replay": {
+  "rows": 43,
+  "rows_with_h": 14,
+  "hours": 0.05,
+  "hours_with_h": 0.02,
+  "tokens": {
+   "h": 22
+  },
+  "unflagged_tokens": {
+   "h": 22
+  },
+  "h_top_words": [
+   [
+    "nˈahɲedleː",
+    1
+   ],
+   [
+    "pr̝̊ˈiːʃciːho",
+    1
+   ],
+   [
+    "zˈadɲiːho",
+    1
+   ],
+   [
+    "hˈei",
+    1
+   ],
+   [
+    "nˈehoɟe",
+    1
+   ],
+   [
+    "ˈokruhu",
+    1
+   ],
+   [
+    "nˈehodu",
+    1
+   ],
+   [
+    "ˈethelret",
+    1
+   ],
+   [
+    "dˈosaːhnoʊt",
+    1
+   ],
+   [
+    "dˈohodi",
+    1
+   ],
+   [
+    "nˈavr̩hˌuje",
+    1
+   ],
+   [
+    "stˈeɪneːho",
+    1
+   ]
+  ],
+  "h_n_word_types": 22,
+  "h_n_speakers": 14,
+  "h_top_speakers": [
+   [
+    "cs-utt-16728883286663508821",
+    4
+   ],
+   [
+    "cs-utt-10353540578674130427",
+    3
+   ],
+   [
+    "cs-utt-12158379692658331464",
+    2
+   ],
+   [
+    "cs-utt-1879554742275869614",
+    2
+   ],
+   [
+    "cs-utt-common_voice_cs_23793460",
+    2
+   ]
+  ]
+ },
+ "de|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 5,
+  "hours": 0.02,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 7
+  },
+  "unflagged_tokens": {
+   "h": 7
+  },
+  "h_top_words": [
+   [
+    "hˈuːt",
+    1
+   ],
+   [
+    "hˈaʊptzɛçlˌɪç",
+    1
+   ],
+   [
+    "hˈɛɾn",
+    1
+   ],
+   [
+    "hˈaɾtman",
+    1
+   ],
+   [
+    "hˈɑːp",
+    1
+   ],
+   [
+    "hɪnˈap",
+    1
+   ],
+   [
+    "ˈʊnbəhˌɑːklɪçkˌaɪt",
+    1
+   ]
+  ],
+  "h_n_word_types": 7,
+  "h_n_speakers": 4,
+  "h_top_speakers": [
+   [
+    "de-10191",
+    4
+   ],
+   [
+    "de-2158",
+    1
+   ],
+   [
+    "de-3885",
+    1
+   ],
+   [
+    "de-3731",
+    1
+   ]
+  ]
+ },
+ "de|train_replay": {
+  "rows": 70,
+  "rows_with_h": 48,
+  "hours": 0.22,
+  "hours_with_h": 0.15,
+  "tokens": {
+   "h": 78
+  },
+  "unflagged_tokens": {
+   "h": 78
+  },
+  "h_top_words": [
+   [
+    "hˈeːɾ",
+    3
+   ],
+   [
+    "hˌatə",
+    3
+   ],
+   [
+    "hˈɪntɜ",
+    3
+   ],
+   [
+    "hˈaltən",
+    2
+   ],
+   [
+    "hˈɪn",
+    2
+   ],
+   [
+    "hˌɛtə",
+    2
+   ],
+   [
+    "foːɾhˈeːɾ",
+    2
+   ],
+   [
+    "hˈiːlt",
+    2
+   ],
+   [
+    "hˈɛɾ",
+    2
+   ],
+   [
+    "ˈaʊfhˌɪsən",
+    1
+   ],
+   [
+    "hˈɛɾbaɪs",
+    1
+   ],
+   [
+    "lˈeːphaftəstən",
+    1
+   ]
+  ],
+  "h_n_word_types": 66,
+  "h_n_speakers": 35,
+  "h_top_speakers": [
+   [
+    "de-2946",
+    6
+   ],
+   [
+    "de-2909",
+    6
+   ],
+   [
+    "de-5055",
+    4
+   ],
+   [
+    "de-5324",
+    4
+   ],
+   [
+    "de-4576",
+    3
+   ]
+  ]
+ },
+ "en|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 6,
+  "hours": 0.01,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 8
+  },
+  "unflagged_tokens": {
+   "h": 8
+  },
+  "h_top_words": [
+   [
+    "hæv",
+    4
+   ],
+   [
+    "hˌuː",
+    1
+   ],
+   [
+    "hɜː",
+    1
+   ],
+   [
+    "hɪz",
+    1
+   ],
+   [
+    "hˈɜːt͡sbɜːɡz",
+    1
+   ]
+  ],
+  "h_n_word_types": 5,
+  "h_n_speakers": 6,
+  "h_top_speakers": [
+   [
+    "en-utt-16971641335479052495",
+    3
+   ],
+   [
+    "en-utt-3057703231131723555",
+    1
+   ],
+   [
+    "en-utt-14695089505774308",
+    1
+   ],
+   [
+    "en-utt-15028487129475985282",
+    1
+   ],
+   [
+    "en-utt-3429484220502137150",
+    1
+   ]
+  ]
+ },
+ "en|train_replay": {
+  "rows": 68,
+  "rows_with_h": 25,
+  "hours": 0.1,
+  "hours_with_h": 0.04,
+  "tokens": {
+   "h": 29
+  },
+  "unflagged_tokens": {
+   "h": 29
+  },
+  "h_top_words": [
+   [
+    "hiː",
+    2
+   ],
+   [
+    "bᵻhˈeɪvjɚ",
+    2
+   ],
+   [
+    "hɐz",
+    2
+   ],
+   [
+    "hˈaɪɪst",
+    2
+   ],
+   [
+    "hˈɛmɪsfˌɪɹ",
+    1
+   ],
+   [
+    "hˈɑːɹt",
+    1
+   ],
+   [
+    "hæd",
+    1
+   ],
+   [
+    "bˈɜːheɪn",
+    1
+   ],
+   [
+    "hɪstˈɔːɹɪkəl",
+    1
+   ],
+   [
+    "məhˈæmɪd͡z",
+    1
+   ],
+   [
+    "hˈoʊm",
+    1
+   ],
+   [
+    "hjˈuːmənz",
+    1
+   ]
+  ],
+  "h_n_word_types": 25,
+  "h_n_speakers": 25,
+  "h_top_speakers": [
+   [
+    "en-utt-11675395515426720028",
+    2
+   ],
+   [
+    "en-utt-12761430989105427475",
+    2
+   ],
+   [
+    "en-utt-5610892390803761042",
+    2
+   ],
+   [
+    "en-utt-1418449209000414402",
+    2
+   ],
+   [
+    "en-utt-17691093005800193551",
+    1
+   ]
+  ]
+ },
+ "es|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 0,
+  "hours": 0.02,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "es|train_replay": {
+  "rows": 70,
+  "rows_with_h": 0,
+  "hours": 0.21,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "et|eval_replay": {
+  "rows": 9,
+  "rows_with_h": 6,
+  "hours": 0.01,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 7
+  },
+  "unflagged_tokens": {
+   "h": 7
+  },
+  "h_top_words": [
+   [
+    "hˈuvɪtatud",
+    1
+   ],
+   [
+    "hˈoidis",
+    1
+   ],
+   [
+    "rˈihmast",
+    1
+   ],
+   [
+    "lˈahhti",
+    1
+   ],
+   [
+    "kˈahjurˌite",
+    1
+   ],
+   [
+    "hˈindasid",
+    1
+   ],
+   [
+    "hˌyɡiˈeːn",
+    1
+   ]
+  ],
+  "h_n_word_types": 7,
+  "h_n_speakers": 6,
+  "h_top_speakers": [
+   [
+    "et-utt-common_voice_et_20837187",
+    2
+   ],
+   [
+    "et-utt-common_voice_et_24890977",
+    1
+   ],
+   [
+    "et-utt-common_voice_et_18318037",
+    1
+   ],
+   [
+    "et-utt-15911896622462100690",
+    1
+   ],
+   [
+    "et-utt-5347209341546053060",
+    1
+   ]
+  ]
+ },
+ "et|train_replay": {
+  "rows": 63,
+  "rows_with_h": 34,
+  "hours": 0.08,
+  "hours_with_h": 0.05,
+  "tokens": {
+   "h": 57
+  },
+  "unflagged_tokens": {
+   "h": 57
+  },
+  "h_top_words": [
+   [
+    "lˈihtrahvˌale",
+    2
+   ],
+   [
+    "tˈehɑ",
+    2
+   ],
+   [
+    "lˈahɪŋɡul",
+    2
+   ],
+   [
+    "vˈahɛl",
+    2
+   ],
+   [
+    "tˈehtud",
+    2
+   ],
+   [
+    "ˈyhɛl",
+    1
+   ],
+   [
+    "hˈaːrdes",
+    1
+   ],
+   [
+    "hˈiʎɪsˌemale",
+    1
+   ],
+   [
+    "lˈæhɛvad",
+    1
+   ],
+   [
+    "sˈuhtles",
+    1
+   ],
+   [
+    "lˈihvida",
+    1
+   ],
+   [
+    "pˈuhʊl",
+    1
+   ]
+  ],
+  "h_n_word_types": 52,
+  "h_n_speakers": 34,
+  "h_top_speakers": [
+   [
+    "et-utt-12583592563079012826",
+    4
+   ],
+   [
+    "et-utt-common_voice_et_18318326",
+    3
+   ],
+   [
+    "et-utt-common_voice_et_24867809",
+    3
+   ],
+   [
+    "et-utt-common_voice_et_24869444",
+    3
+   ],
+   [
+    "et-utt-17017873888840002634",
+    3
+   ]
+  ]
+ },
+ "fr|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 0,
+  "hours": 0.02,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "fr|train_replay": {
+  "rows": 70,
+  "rows_with_h": 0,
+  "hours": 0.21,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "ha|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 5,
+  "hours": 0.01,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 10
+  },
+  "unflagged_tokens": {
+   "h": 10
+  },
+  "h_top_words": [
+   [
+    "haɾshen",
+    2
+   ],
+   [
+    "haifaɾ",
+    1
+   ],
+   [
+    "hanjoji",
+    1
+   ],
+   [
+    "bishijaɾ",
+    1
+   ],
+   [
+    "shakatawa",
+    1
+   ],
+   [
+    "hutawa",
+    1
+   ],
+   [
+    "shaɾe",
+    1
+   ],
+   [
+    "shekaɾu",
+    1
+   ],
+   [
+    "hukuma",
+    1
+   ]
+  ],
+  "h_n_word_types": 9,
+  "h_n_speakers": 5,
+  "h_top_speakers": [
+   [
+    "ha-utt-16746726556399130175",
+    3
+   ],
+   [
+    "ha-utt-3772766411379965738",
+    2
+   ],
+   [
+    "ha-utt-15000040559409129781",
+    2
+   ],
+   [
+    "ha-utt-7448180677133069051",
+    2
+   ],
+   [
+    "ha-utt-16267127046807510922",
+    1
+   ]
+  ]
+ },
+ "ha|train_replay": {
+  "rows": 70,
+  "rows_with_h": 39,
+  "hours": 0.11,
+  "hours_with_h": 0.06,
+  "tokens": {
+   "h": 56
+  },
+  "unflagged_tokens": {
+   "h": 56
+  },
+  "h_top_words": [
+   [
+    "hanjoji",
+    4
+   ],
+   [
+    "hanjaɾ",
+    3
+   ],
+   [
+    "shine",
+    2
+   ],
+   [
+    "hanjan",
+    2
+   ],
+   [
+    "shaɾiʔah",
+    2
+   ],
+   [
+    "hat͡saɾin",
+    2
+   ],
+   [
+    "haifaɾ",
+    2
+   ],
+   [
+    "haɾshen",
+    2
+   ],
+   [
+    "shi",
+    2
+   ],
+   [
+    "shiɾin",
+    1
+   ],
+   [
+    "shajaɾwa",
+    1
+   ],
+   [
+    "hada",
+    1
+   ]
+  ],
+  "h_n_word_types": 44,
+  "h_n_speakers": 39,
+  "h_top_speakers": [
+   [
+    "ha-utt-18071613944542883181",
+    3
+   ],
+   [
+    "ha-utt-9484798623132354302",
+    3
+   ],
+   [
+    "ha-utt-13877664279238714894",
+    3
+   ],
+   [
+    "ha-utt-10367086143195403600",
+    3
+   ],
+   [
+    "ha-utt-8425750351714650286",
+    2
+   ]
+  ]
+ },
+ "hi|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 7,
+  "hours": 0.02,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 13
+  },
+  "unflagged_tokens": {
+   "h": 13
+  },
+  "h_top_words": [
+   [
+    "hɛ̃",
+    3
+   ],
+   [
+    "hɛː",
+    3
+   ],
+   [
+    "hˈʊeː",
+    1
+   ],
+   [
+    "mˌəhətʋəpˈuːrɳə",
+    1
+   ],
+   [
+    "hoː",
+    1
+   ],
+   [
+    "jˌəh",
+    1
+   ],
+   [
+    "kəhˈaːni",
+    1
+   ],
+   [
+    "bˈʌhʊt",
+    1
+   ],
+   [
+    "həqˈiːqət",
+    1
+   ]
+  ],
+  "h_n_word_types": 9,
+  "h_n_speakers": 7,
+  "h_top_speakers": [
+   [
+    "hi-utt-6872581639466838448",
+    3
+   ],
+   [
+    "hi-utt-11833995786646691440",
+    2
+   ],
+   [
+    "hi-utt-15693096418808683741",
+    2
+   ],
+   [
+    "hi-utt-8880616530455550869",
+    2
+   ],
+   [
+    "hi-utt-6517968542140439897",
+    2
+   ]
+  ]
+ },
+ "hi|train_replay": {
+  "rows": 68,
+  "rows_with_h": 62,
+  "hours": 0.1,
+  "hours_with_h": 0.09,
+  "tokens": {
+   "h": 157,
+   "χ": 4
+  },
+  "unflagged_tokens": {
+   "h": 157,
+   "χ": 4
+  },
+  "h_top_words": [
+   [
+    "hɛː",
+    38
+   ],
+   [
+    "hɛ̃",
+    19
+   ],
+   [
+    "nˈʌhĩ",
+    8
+   ],
+   [
+    "hoː",
+    7
+   ],
+   [
+    "hˈoːtaː",
+    5
+   ],
+   [
+    "tˈʌɾəh",
+    4
+   ],
+   [
+    "hˈʊaː",
+    4
+   ],
+   [
+    "hˈoːteː",
+    3
+   ],
+   [
+    "hˈi",
+    3
+   ],
+   [
+    "cˈaːhɪˌeː",
+    3
+   ],
+   [
+    "jˌəh",
+    3
+   ],
+   [
+    "ɾˌəheː",
+    3
+   ]
+  ],
+  "h_n_word_types": 62,
+  "h_n_speakers": 62,
+  "h_top_speakers": [
+   [
+    "hi-utt-1610456012550388255",
+    7
+   ],
+   [
+    "hi-utt-18306328878490311362",
+    6
+   ],
+   [
+    "hi-utt-17052337501993497703",
+    6
+   ],
+   [
+    "hi-utt-963627208811297992",
+    5
+   ],
+   [
+    "hi-utt-2219304887554516903",
+    5
+   ]
+  ]
+ },
+ "it|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 0,
+  "hours": 0.02,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "it|train_replay": {
+  "rows": 70,
+  "rows_with_h": 0,
+  "hours": 0.21,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "kab|eval_novel_word": {
+  "rows": 115,
+  "rows_with_h": 9,
+  "hours": 0.13,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "ħ": 39,
+   "ʕ": 40,
+   "χ": 16,
+   "h": 9
+  },
+  "unflagged_tokens": {
+   "ħ": 39,
+   "ʕ": 40,
+   "χ": 16,
+   "h": 9
+  },
+  "h_top_words": [
+   [
+    "ləhwa",
+    1
+   ],
+   [
+    "ahaθ",
+    1
+   ],
+   [
+    "dːhəβ",
+    1
+   ],
+   [
+    "hawai",
+    1
+   ],
+   [
+    "hənːiʁ",
+    1
+   ],
+   [
+    "θəhðˤərˤ",
+    1
+   ],
+   [
+    "uhu",
+    1
+   ],
+   [
+    "jəlhan",
+    1
+   ],
+   [
+    "θləhːuðˤ",
+    1
+   ]
+  ],
+  "h_n_word_types": 9,
+  "h_n_speakers": 8,
+  "h_top_speakers": [
+   [
+    "kab-32ef3c892761",
+    2
+   ],
+   [
+    "kab-486a4f0ed635",
+    1
+   ],
+   [
+    "kab-0d9323d481c8",
+    1
+   ],
+   [
+    "kab-17e5c8fdf346",
+    1
+   ],
+   [
+    "kab-1c9fb35a9f7a",
+    1
+   ]
+  ]
+ },
+ "kab|eval_seen_word": {
+  "rows": 173,
+  "rows_with_h": 9,
+  "hours": 0.19,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "ħ": 34,
+   "h": 10,
+   "ʕ": 35,
+   "χ": 16
+  },
+  "unflagged_tokens": {
+   "ħ": 34,
+   "h": 10,
+   "ʕ": 35,
+   "χ": 16
+  },
+  "h_top_words": [
+   [
+    "θçərˤhəðˤ",
+    1
+   ],
+   [
+    "anəmhal",
+    1
+   ],
+   [
+    "jəlha",
+    1
+   ],
+   [
+    "jəlhan",
+    1
+   ],
+   [
+    "ahaθ",
+    1
+   ],
+   [
+    "uhu",
+    1
+   ],
+   [
+    "lwəlha",
+    1
+   ],
+   [
+    "ah",
+    1
+   ],
+   [
+    "ihi",
+    1
+   ],
+   [
+    "rˤəhnəʁ",
+    1
+   ]
+  ],
+  "h_n_word_types": 10,
+  "h_n_speakers": 9,
+  "h_top_speakers": [
+   [
+    "kab-2f3e780b0aac",
+    2
+   ],
+   [
+    "kab-7a89ee1144c3",
+    1
+   ],
+   [
+    "kab-1cbe59d1d988",
+    1
+   ],
+   [
+    "kab-10979bc9f50f",
+    1
+   ],
+   [
+    "kab-62b426dfd210",
+    1
+   ]
+  ]
+ },
+ "kab|eval_twin": {
+  "rows": 616,
+  "rows_with_h": 42,
+  "hours": 0.71,
+  "hours_with_h": 0.05,
+  "tokens": {
+   "χ": 115,
+   "ʕ": 193,
+   "ħ": 187,
+   "h": 45
+  },
+  "unflagged_tokens": {
+   "χ": 115,
+   "ʕ": 193,
+   "ħ": 187,
+   "h": 45
+  },
+  "h_top_words": [
+   [
+    "d͡zhərˤ",
+    4
+   ],
+   [
+    "ahaθ",
+    3
+   ],
+   [
+    "lqahwa",
+    2
+   ],
+   [
+    "ihi",
+    2
+   ],
+   [
+    "shishir",
+    2
+   ],
+   [
+    "id͡ʒəhðən",
+    1
+   ],
+   [
+    "hənd",
+    1
+   ],
+   [
+    "zˤuhrˤa",
+    1
+   ],
+   [
+    "çərhən",
+    1
+   ],
+   [
+    "hadːað",
+    1
+   ],
+   [
+    "ħəmdːulːah",
+    1
+   ],
+   [
+    "sːəfhəm",
+    1
+   ]
+  ],
+  "h_n_word_types": 37,
+  "h_n_speakers": 39,
+  "h_top_speakers": [
+   [
+    "kab-232e020b910e",
+    3
+   ],
+   [
+    "kab-d7553c5e3e5b",
+    3
+   ],
+   [
+    "kab-82a0d2c9d4dc",
+    2
+   ],
+   [
+    "kab-17e5c8fdf346",
+    2
+   ],
+   [
+    "kab-093b3a82df2a",
+    1
+   ]
+  ]
+ },
+ "kab|kab_not_in_plan": {
+  "rows": 4047,
+  "rows_with_h": 240,
+  "hours": 3.88,
+  "hours_with_h": 0.25,
+  "tokens": {
+   "ʕ": 974,
+   "ħ": 1312,
+   "χ": 592,
+   "h": 255
+  },
+  "unflagged_tokens": {
+   "ʕ": 974,
+   "ħ": 1312,
+   "χ": 592,
+   "h": 255
+  },
+  "h_top_words": [
+   [
+    "lqahwa",
+    14
+   ],
+   [
+    "ahaθ",
+    8
+   ],
+   [
+    "jəlha",
+    8
+   ],
+   [
+    "ihi",
+    8
+   ],
+   [
+    "θfəhməðˤ",
+    6
+   ],
+   [
+    "uhu",
+    5
+   ],
+   [
+    "lhəm",
+    5
+   ],
+   [
+    "zˤːhər",
+    5
+   ],
+   [
+    "amahil",
+    5
+   ],
+   [
+    "wəlːah",
+    4
+   ],
+   [
+    "jəhləç",
+    4
+   ],
+   [
+    "nəd͡zəh",
+    4
+   ]
+  ],
+  "h_n_word_types": 144,
+  "h_n_speakers": 127,
+  "h_top_speakers": [
+   [
+    "kab-3d0a87457f89",
+    7
+   ],
+   [
+    "kab-ab5a182824f2",
+    5
+   ],
+   [
+    "kab-7adc2ecf17e6",
+    5
+   ],
+   [
+    "kab-f09da1987e82",
+    5
+   ],
+   [
+    "kab-81884e1a955a",
+    5
+   ]
+  ]
+ },
+ "kab|train_target": {
+  "rows": 1843,
+  "rows_with_h": 151,
+  "hours": 1.92,
+  "hours_with_h": 0.18,
+  "tokens": {
+   "ʕ": 376,
+   "χ": 219,
+   "ħ": 339,
+   "h": 160
+  },
+  "unflagged_tokens": {
+   "ʕ": 376,
+   "χ": 219,
+   "ħ": 339,
+   "h": 160
+  },
+  "h_top_words": [
+   [
+    "ahaθ",
+    9
+   ],
+   [
+    "ihi",
+    9
+   ],
+   [
+    "həðˤrˤəʁ",
+    6
+   ],
+   [
+    "ih",
+    4
+   ],
+   [
+    "ah",
+    4
+   ],
+   [
+    "abːuh",
+    4
+   ],
+   [
+    "θhədːrˤəðˤ",
+    3
+   ],
+   [
+    "jəlha",
+    3
+   ],
+   [
+    "jəlhan",
+    3
+   ],
+   [
+    "çərˤhəʁ",
+    2
+   ],
+   [
+    "inəhrˤən",
+    2
+   ],
+   [
+    "θçərˤhəðˤ",
+    2
+   ]
+  ],
+  "h_n_word_types": 111,
+  "h_n_speakers": 89,
+  "h_top_speakers": [
+   [
+    "kab-d18ef2afbf45",
+    6
+   ],
+   [
+    "kab-72c9904e9288",
+    6
+   ],
+   [
+    "kab-08ba1cac268a",
+    4
+   ],
+   [
+    "kab-5580c1485526",
+    4
+   ],
+   [
+    "kab-c12e3f062463",
+    4
+   ]
+  ]
+ },
+ "kab|train_twin": {
+  "rows": 4351,
+  "rows_with_h": 299,
+  "hours": 4.67,
+  "hours_with_h": 0.38,
+  "tokens": {
+   "ħ": 1368,
+   "χ": 783,
+   "ʕ": 1327,
+   "h": 316
+  },
+  "unflagged_tokens": {
+   "ħ": 1368,
+   "χ": 783,
+   "ʕ": 1327,
+   "h": 316
+  },
+  "h_top_words": [
+   [
+    "ahaθ",
+    14
+   ],
+   [
+    "ihi",
+    11
+   ],
+   [
+    "jəlhan",
+    11
+   ],
+   [
+    "dːhəβ",
+    10
+   ],
+   [
+    "lqahwa",
+    9
+   ],
+   [
+    "ha",
+    6
+   ],
+   [
+    "ləhna",
+    5
+   ],
+   [
+    "ləhlaç",
+    5
+   ],
+   [
+    "ʃəðhaʁ",
+    5
+   ],
+   [
+    "jəlha",
+    5
+   ],
+   [
+    "ðihin",
+    4
+   ],
+   [
+    "jahuða",
+    4
+   ]
+  ],
+  "h_n_word_types": 195,
+  "h_n_speakers": 124,
+  "h_top_speakers": [
+   [
+    "kab-67f2256bbb74",
+    8
+   ],
+   [
+    "kab-8d922631a7ab",
+    7
+   ],
+   [
+    "kab-fb6e186b2140",
+    7
+   ],
+   [
+    "kab-f22f14c20f0e",
+    6
+   ],
+   [
+    "kab-7f7e6c768a14",
+    6
+   ]
+  ]
+ },
+ "ko|eval_replay": {
+  "rows": 8,
+  "rows_with_h": 8,
+  "hours": 0.01,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 32
+  },
+  "unflagged_tokens": {
+   "h": 32
+  },
+  "h_top_words": [
+   [
+    "t͡ʃhuɫdʑʌnhɛtkʌnɐ",
+    2
+   ],
+   [
+    "sʌnthɛkhɛjɐ",
+    2
+   ],
+   [
+    "hɯnhi",
+    2
+   ],
+   [
+    "hɛŋsɐhɛt͡sɯpnidɐ",
+    2
+   ],
+   [
+    "ɡiɾokhɐn",
+    1
+   ],
+   [
+    "hɐnɐdo",
+    1
+   ],
+   [
+    "tɕʌnhɐqɐ",
+    1
+   ],
+   [
+    "ɯmdʑʌnhɐɾɯɫ",
+    1
+   ],
+   [
+    "hɐŋqoŋsɐɾɯɫ",
+    1
+   ],
+   [
+    "sindʑuŋhɐqe",
+    1
+   ],
+   [
+    "hɐpnidɐ",
+    1
+   ],
+   [
+    "hʌjoŋdwendɐ",
+    1
+   ]
+  ],
+  "h_n_word_types": 28,
+  "h_n_speakers": 8,
+  "h_top_speakers": [
+   [
+    "ko-utt-1808907636768801704",
+    7
+   ],
+   [
+    "ko-utt-4413887302527581110",
+    5
+   ],
+   [
+    "ko-utt-15736435504513413010",
+    5
+   ],
+   [
+    "ko-utt-6433789694781236951",
+    4
+   ],
+   [
+    "ko-utt-17253275206695161770",
+    4
+   ]
+  ]
+ },
+ "ko|train_replay": {
+  "rows": 69,
+  "rows_with_h": 65,
+  "hours": 0.12,
+  "hours_with_h": 0.11,
+  "tokens": {
+   "h": 244
+  },
+  "unflagged_tokens": {
+   "h": 244
+  },
+  "h_top_words": [
+   [
+    "hɐpnidɐ",
+    5
+   ],
+   [
+    "khonsɯthɐnthinophɯɾesʌ",
+    4
+   ],
+   [
+    "khonsɯthɐnthinophɯɾɯn",
+    4
+   ],
+   [
+    "dɛhɛ",
+    3
+   ],
+   [
+    "khonthent͡ʃhɯɾo",
+    3
+   ],
+   [
+    "hɐŋhɛhɐqo",
+    3
+   ],
+   [
+    "pɐɫsɛŋhɛt͡sɯpnidɐ",
+    3
+   ],
+   [
+    "phohɐmsikhinɯn",
+    3
+   ],
+   [
+    "t͡ʃhwedɛtkɐpsi",
+    2
+   ],
+   [
+    "dɛt͡ʃheɾo",
+    2
+   ],
+   [
+    "t͡ʃhɐn",
+    2
+   ],
+   [
+    "phɛsjʌn",
+    2
+   ]
+  ],
+  "h_n_word_types": 184,
+  "h_n_speakers": 65,
+  "h_top_speakers": [
+   [
+    "ko-utt-17331845607163410085",
+    9
+   ],
+   [
+    "ko-utt-5627455888760184143",
+    9
+   ],
+   [
+    "ko-utt-4021531021849867226",
+    8
+   ],
+   [
+    "ko-utt-12545113631698232838",
+    7
+   ],
+   [
+    "ko-utt-8607881421462487102",
+    7
+   ]
+  ]
+ },
+ "lg|eval_replay": {
+  "rows": 5,
+  "rows_with_h": 0,
+  "hours": 0.01,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "lg|train_replay": {
+  "rows": 46,
+  "rows_with_h": 0,
+  "hours": 0.05,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "nl|eval_replay": {
+  "rows": 9,
+  "rows_with_h": 4,
+  "hours": 0.02,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 9
+  },
+  "unflagged_tokens": {
+   "h": 9
+  },
+  "h_top_words": [
+   [
+    "hət",
+    3
+   ],
+   [
+    "hˈaːrlɛms",
+    1
+   ],
+   [
+    "ɔnthˈaːlt",
+    1
+   ],
+   [
+    "hˈœylən",
+    1
+   ],
+   [
+    "hˈɔndərt",
+    1
+   ],
+   [
+    "heːft",
+    1
+   ],
+   [
+    "hˈɛm",
+    1
+   ]
+  ],
+  "h_n_word_types": 7,
+  "h_n_speakers": 4,
+  "h_top_speakers": [
+   [
+    "nl-1775",
+    4
+   ],
+   [
+    "nl-123",
+    3
+   ],
+   [
+    "nl-6916",
+    1
+   ],
+   [
+    "nl-12500",
+    1
+   ]
+  ]
+ },
+ "nl|train_replay": {
+  "rows": 66,
+  "rows_with_h": 43,
+  "hours": 0.11,
+  "hours_with_h": 0.08,
+  "tokens": {
+   "h": 83
+  },
+  "unflagged_tokens": {
+   "h": 83
+  },
+  "h_top_words": [
+   [
+    "hət",
+    27
+   ],
+   [
+    "hɛɪ",
+    12
+   ],
+   [
+    "hˈir",
+    3
+   ],
+   [
+    "hˈeːn",
+    2
+   ],
+   [
+    "hˈu",
+    2
+   ],
+   [
+    "heːft",
+    2
+   ],
+   [
+    "hˈeːlə",
+    2
+   ],
+   [
+    "hˈeːt",
+    2
+   ],
+   [
+    "hˌɑdən",
+    2
+   ],
+   [
+    "hˈilt",
+    2
+   ],
+   [
+    "haːr",
+    2
+   ],
+   [
+    "hˈɑt",
+    1
+   ]
+  ],
+  "h_n_word_types": 36,
+  "h_n_speakers": 42,
+  "h_top_speakers": [
+   [
+    "nl-2951",
+    7
+   ],
+   [
+    "nl-1666",
+    6
+   ],
+   [
+    "nl-2450",
+    6
+   ],
+   [
+    "nl-2981",
+    5
+   ],
+   [
+    "nl-utt-15871060252583082731",
+    4
+   ]
+  ]
+ },
+ "pl|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 0,
+  "hours": 0.02,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "pl|train_replay": {
+  "rows": 68,
+  "rows_with_h": 0,
+  "hours": 0.1,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "pt|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 0,
+  "hours": 0.02,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "pt|train_replay": {
+  "rows": 70,
+  "rows_with_h": 0,
+  "hours": 0.22,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "ru|eval_replay": {
+  "rows": 7,
+  "rows_with_h": 0,
+  "hours": 0.01,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "ru|train_replay": {
+  "rows": 49,
+  "rows_with_h": 0,
+  "hours": 0.06,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "rw|eval_replay": {
+  "rows": 3,
+  "rows_with_h": 2,
+  "hours": 0.0,
+  "hours_with_h": 0.0,
+  "tokens": {
+   "h": 3
+  },
+  "unflagged_tokens": {
+   "h": 3
+  },
+  "h_top_words": [
+   [
+    "umuhanɡo",
+    1
+   ],
+   [
+    "ɡishja",
+    1
+   ],
+   [
+    "βuhaɡiʒe",
+    1
+   ]
+  ],
+  "h_n_word_types": 3,
+  "h_n_speakers": 2,
+  "h_top_speakers": [
+   [
+    "rw-utt-common_voice_rw_26273352",
+    2
+   ],
+   [
+    "rw-utt-common_voice_rw_24236425",
+    1
+   ]
+  ]
+ },
+ "rw|train_replay": {
+  "rows": 32,
+  "rows_with_h": 15,
+  "hours": 0.03,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 18
+  },
+  "unflagged_tokens": {
+   "h": 18
+  },
+  "h_top_words": [
+   [
+    "βiɡashimisha",
+    2
+   ],
+   [
+    "mahanɡa",
+    1
+   ],
+   [
+    "akoɾesheʒe",
+    1
+   ],
+   [
+    "βazasohoza",
+    1
+   ],
+   [
+    "tuɡaɾukaho",
+    1
+   ],
+   [
+    "βishjiɾɡwa",
+    1
+   ],
+   [
+    "aɡishjiɾa",
+    1
+   ],
+   [
+    "heʒuɾu",
+    1
+   ],
+   [
+    "jihamiɾiza",
+    1
+   ],
+   [
+    "camaɾushanŋwa",
+    1
+   ],
+   [
+    "ashinɡije",
+    1
+   ],
+   [
+    "βishonʒe",
+    1
+   ]
+  ],
+  "h_n_word_types": 17,
+  "h_n_speakers": 15,
+  "h_top_speakers": [
+   [
+    "rw-utt-common_voice_rw_24403096",
+    2
+   ],
+   [
+    "rw-utt-common_voice_rw_24307227",
+    2
+   ],
+   [
+    "rw-utt-common_voice_rw_24308341",
+    2
+   ],
+   [
+    "rw-utt-common_voice_rw_21026087",
+    1
+   ],
+   [
+    "rw-utt-common_voice_rw_24573596",
+    1
+   ]
+  ]
+ },
+ "sn|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 0,
+  "hours": 0.02,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "sn|train_replay": {
+  "rows": 66,
+  "rows_with_h": 0,
+  "hours": 0.11,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "sw|eval_replay": {
+  "rows": 8,
+  "rows_with_h": 2,
+  "hours": 0.01,
+  "hours_with_h": 0.0,
+  "tokens": {
+   "h": 2
+  },
+  "unflagged_tokens": {
+   "h": 2
+  },
+  "h_top_words": [
+   [
+    "hˈijo",
+    1
+   ],
+   [
+    "wˌajahˈudi",
+    1
+   ]
+  ],
+  "h_n_word_types": 2,
+  "h_n_speakers": 2,
+  "h_top_speakers": [
+   [
+    "sw-utt-common_voice_sw_30117951",
+    1
+   ],
+   [
+    "sw-utt-common_voice_sw_29296601",
+    1
+   ]
+  ]
+ },
+ "sw|train_replay": {
+  "rows": 50,
+  "rows_with_h": 19,
+  "hours": 0.05,
+  "hours_with_h": 0.02,
+  "tokens": {
+   "h": 22
+  },
+  "unflagged_tokens": {
+   "h": 22
+  },
+  "h_top_words": [
+   [
+    "hˌusababˈiʃa",
+    2
+   ],
+   [
+    "bahˈari",
+    1
+   ],
+   [
+    "hˈilo",
+    1
+   ],
+   [
+    "starˈehe",
+    1
+   ],
+   [
+    "hˌawafuˈati",
+    1
+   ],
+   [
+    "wˌanahˌeʃimˈiwa",
+    1
+   ],
+   [
+    "huˈiʃi",
+    1
+   ],
+   [
+    "hˈasa",
+    1
+   ],
+   [
+    "huˈundwa",
+    1
+   ],
+   [
+    "kˌujahˈama",
+    1
+   ],
+   [
+    "ˌimeɟˌihusˈiʃa",
+    1
+   ],
+   [
+    "hˌisabˈati",
+    1
+   ]
+  ],
+  "h_n_word_types": 21,
+  "h_n_speakers": 19,
+  "h_top_speakers": [
+   [
+    "sw-utt-10406128855852389254",
+    3
+   ],
+   [
+    "sw-utt-common_voice_sw_30574769",
+    2
+   ],
+   [
+    "sw-utt-1363700301815423741",
+    1
+   ],
+   [
+    "sw-utt-common_voice_sw_29211467",
+    1
+   ],
+   [
+    "sw-utt-common_voice_sw_29868289",
+    1
+   ]
+  ]
+ },
+ "tr|eval_replay": {
+  "rows": 7,
+  "rows_with_h": 5,
+  "hours": 0.01,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 7
+  },
+  "unflagged_tokens": {
+   "h": 7
+  },
+  "h_top_words": [
+   [
+    "tahˈɯɫ",
+    1
+   ],
+   [
+    "hajvanɫˈar",
+    1
+   ],
+   [
+    "dahˈɪl",
+    1
+   ],
+   [
+    "hˈavuzʊ",
+    1
+   ],
+   [
+    "taɾihˈɪ",
+    1
+   ],
+   [
+    "ʃɛhrˈidɪr",
+    1
+   ],
+   [
+    "haɫdˈæn",
+    1
+   ]
+  ],
+  "h_n_word_types": 7,
+  "h_n_speakers": 5,
+  "h_top_speakers": [
+   [
+    "tr-utt-15650712761018602753",
+    2
+   ],
+   [
+    "tr-utt-12189462787385807152",
+    2
+   ],
+   [
+    "tr-utt-18007905939256683678",
+    1
+   ],
+   [
+    "tr-utt-4951573105879120512",
+    1
+   ],
+   [
+    "tr-utt-2557925306547879663",
+    1
+   ]
+  ]
+ },
+ "tr|train_replay": {
+  "rows": 38,
+  "rows_with_h": 12,
+  "hours": 0.05,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 15
+  },
+  "unflagged_tokens": {
+   "h": 15
+  },
+  "h_top_words": [
+   [
+    "dɛhʃetˈɛ",
+    1
+   ],
+   [
+    "umʊmhanejˈɛ",
+    1
+   ],
+   [
+    "hanˈa",
+    1
+   ],
+   [
+    "hazɯrɫanmasɯnˈɯ",
+    1
+   ],
+   [
+    "sahibˈɪ",
+    1
+   ],
+   [
+    "hɛrkˈɛs",
+    1
+   ],
+   [
+    "hˈalɛ",
+    1
+   ],
+   [
+    "tɛhdˈɪt",
+    1
+   ],
+   [
+    "hafˈɪf",
+    1
+   ],
+   [
+    "hɯzɫɯd͡ʒˈa",
+    1
+   ],
+   [
+    "hastaɫɯkɫˈardɯr",
+    1
+   ],
+   [
+    "hɛrkɛstˈæn",
+    1
+   ]
+  ],
+  "h_n_word_types": 15,
+  "h_n_speakers": 12,
+  "h_top_speakers": [
+   [
+    "tr-utt-common_voice_tr_36558022",
+    3
+   ],
+   [
+    "tr-utt-common_voice_tr_32290203",
+    2
+   ],
+   [
+    "tr-utt-common_voice_tr_25754820",
+    1
+   ],
+   [
+    "tr-utt-common_voice_tr_27764862",
+    1
+   ],
+   [
+    "tr-utt-common_voice_tr_31046520",
+    1
+   ]
+  ]
+ },
+ "xh|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 0,
+  "hours": 0.01,
+  "hours_with_h": 0.0,
+  "tokens": {},
+  "unflagged_tokens": {},
+  "h_top_words": [],
+  "h_n_word_types": 0,
+  "h_n_speakers": 0,
+  "h_top_speakers": []
+ },
+ "xh|train_replay": {
+  "rows": 64,
+  "rows_with_h": 11,
+  "hours": 0.11,
+  "hours_with_h": 0.02,
+  "tokens": {
+   "h": 17
+  },
+  "unflagged_tokens": {
+   "h": 17
+  },
+  "h_top_words": [
+   [
+    "ukuhambha",
+    2
+   ],
+   [
+    "uhuhne",
+    2
+   ],
+   [
+    "ahaɲd͡ʒiswa",
+    1
+   ],
+   [
+    "nokuhamba",
+    1
+   ],
+   [
+    "mahala",
+    1
+   ],
+   [
+    "weintrahepatiǀ",
+    1
+   ],
+   [
+    "haji",
+    1
+   ],
+   [
+    "neeᵑǀʱambhu",
+    1
+   ],
+   [
+    "uhamba",
+    1
+   ],
+   [
+    "nehawaii",
+    1
+   ],
+   [
+    "zihawaii",
+    1
+   ],
+   [
+    "ukuhamba",
+    1
+   ]
+  ],
+  "h_n_word_types": 15,
+  "h_n_speakers": 11,
+  "h_top_speakers": [
+   [
+    "xh-utt-18139530915921421530",
+    2
+   ],
+   [
+    "xh-utt-1287793938783111914",
+    2
+   ],
+   [
+    "xh-utt-845807262974890866",
+    2
+   ],
+   [
+    "xh-utt-7566561231916069136",
+    2
+   ],
+   [
+    "xh-utt-10418240897638757883",
+    2
+   ]
+  ]
+ },
+ "yo|eval_replay": {
+  "rows": 10,
+  "rows_with_h": 4,
+  "hours": 0.02,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 5
+  },
+  "unflagged_tokens": {
+   "h": 5
+  },
+  "h_top_words": [
+   [
+    "ohũ",
+    3
+   ],
+   [
+    "säfihã",
+    1
+   ],
+   [
+    "o˩hũ",
+    1
+   ]
+  ],
+  "h_n_word_types": 3,
+  "h_n_speakers": 4,
+  "h_top_speakers": [
+   [
+    "yo-utt-4850876999456724705",
+    2
+   ],
+   [
+    "yo-utt-2275489952229408605",
+    1
+   ],
+   [
+    "yo-utt-14277085242229018677",
+    1
+   ],
+   [
+    "yo-utt-4875550219833413819",
+    1
+   ]
+  ]
+ },
+ "yo|train_replay": {
+  "rows": 70,
+  "rows_with_h": 13,
+  "hours": 0.12,
+  "hours_with_h": 0.02,
+  "tokens": {
+   "h": 14
+  },
+  "unflagged_tokens": {
+   "h": 14
+  },
+  "h_top_words": [
+   [
+    "ohũ",
+    6
+   ],
+   [
+    "thäilãd",
+    1
+   ],
+   [
+    "biɾmĩɡhäm",
+    1
+   ],
+   [
+    "oveɾt͡ʃhkĩ",
+    1
+   ],
+   [
+    "t͡ʃhĩä",
+    1
+   ],
+   [
+    "hämbuɾɡ",
+    1
+   ],
+   [
+    "hãoveɾ",
+    1
+   ],
+   [
+    "ä˩fihä˩ŋ",
+    1
+   ],
+   [
+    "hä˥",
+    1
+   ]
+  ],
+  "h_n_word_types": 9,
+  "h_n_speakers": 13,
+  "h_top_speakers": [
+   [
+    "yo-utt-3980554521167041150",
+    2
+   ],
+   [
+    "yo-utt-11885066674550407872",
+    1
+   ],
+   [
+    "yo-utt-5212007132884097015",
+    1
+   ],
+   [
+    "yo-utt-15898768342120728359",
+    1
+   ],
+   [
+    "yo-utt-1928368507093411671",
+    1
+   ]
+  ]
+ },
+ "zu|eval_replay": {
+  "rows": 9,
+  "rows_with_h": 1,
+  "hours": 0.02,
+  "hours_with_h": 0.0,
+  "tokens": {
+   "h": 2
+  },
+  "unflagged_tokens": {
+   "h": 2
+  },
+  "h_top_words": [
+   [
+    "eliheha",
+    2
+   ]
+  ],
+  "h_n_word_types": 1,
+  "h_n_speakers": 1,
+  "h_top_speakers": [
+   [
+    "zu-utt-14098563470010621842",
+    2
+   ]
+  ]
+ },
+ "zu|train_replay": {
+  "rows": 60,
+  "rows_with_h": 6,
+  "hours": 0.11,
+  "hours_with_h": 0.01,
+  "tokens": {
+   "h": 6
+  },
+  "unflagged_tokens": {
+   "h": 6
+  },
+  "h_top_words": [
+   [
+    "uhambo",
+    2
+   ],
+   [
+    "ɲd͡ʒenɡomholi",
+    1
+   ],
+   [
+    "iholela",
+    1
+   ],
+   [
+    "zinhelo",
+    1
+   ],
+   [
+    "kukahulumeni",
+    1
+   ]
+  ],
+  "h_n_word_types": 5,
+  "h_n_speakers": 6,
+  "h_top_speakers": [
+   [
+    "zu-utt-7400264951076490398",
+    1
+   ],
+   [
+    "zu-utt-9866102549192533019",
+    1
+   ],
+   [
+    "zu-utt-9138175672330804723",
+    1
+   ],
+   [
+    "zu-utt-16392072490880528220",
+    1
+   ],
+   [
+    "zu-utt-2469278225957187249",
+    1
+   ]
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "status": "INCONCLUSIVE",
+ "label": "RESEARCH_ONLY_EOS_LIMITED",
+ "determinism": "FAIL",
+ "generation_status": "COMPLETE",
+ "effective_config_identical_to_merged_arm": false,
+ "effective_config": {
+  "ta": {
+   "temp": 0.3,
+   "cfg": 2.0,
+   "eos_threshold": -1.0,
+   "eos_countdown": 1,
+   "n_steps": 1,
+   "max_frames": 20,
+   "voice_sec": 5.0
+  },
+  "kab": {
+   "temp": 0.3,
+   "cfg": 2.0,
+   "eos_threshold": -1.0,
+   "eos_countdown": 1,
+   "n_steps": 1,
+   "max_frames": 20,
+   "voice_sec": 5.0
+  },
+  "cmerge": {
+   "temp": 0.3,
+   "cfg": 2.0,
+   "eos_threshold": -1.0,
+   "eos_countdown": 1,
+   "n_steps": 1,
+   "max_frames": 375,
+   "voice_sec": 5.0
+  }
+ },
+ "merged_arm_run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/CMERGE-gen-20261204T164756Z",
+ "readout": "/home/gabriele/fable-upb-staging/regression/cumulative3/smoke/regen/gen/readout (detached CPU chain)",
+ "gpu_job_s": 243
+}

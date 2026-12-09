@@ -1,0 +1,411 @@
+{
+ "schema": "upb-adapt-gate/1",
+ "status": "INCONCLUSIVE",
+ "decides": "replay1500f",
+ "flags": [],
+ "source": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rta-eval-20261204T160410Z/gen",
+ "reference": "base",
+ "adapted": [
+  "ta"
+ ],
+ "manifests": [
+  "/home/gabriele/fable-upb-staging/run/ta3/eval.jsonl"
+ ],
+ "models": {
+  "replay1500f": {
+   "1_content": {
+    "status": "PASS",
+    "evaluator": "recogniser PER (preserve_gate.py); valid languages decide",
+    "pooled_paired_delta": 0.00039716159134141755,
+    "ci95": [
+     -0.0140270633452401,
+     0.01594538430724875
+    ],
+    "n": 240,
+    "voice_cos_delta": -0.0014,
+    "cap_delta": -0.0382,
+    "valid_languages_over_0.10": {}
+   },
+   "2_completeness": {
+    "status": "INCONCLUSIVE",
+    "evaluator": "per.json transcripts + alignment; STIT observe-audio trail_s_est (energy estimate)",
+    "checks": {
+     "empty": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_items": 310,
+      "n_pairs": 620,
+      "base_level": 0.0,
+      "F": 0.01,
+      "P": 0.01,
+      "status": "PASS"
+     },
+     "cap": {
+      "mean": -0.0226,
+      "lo": -0.0387,
+      "hi": -0.0097,
+      "n_items": 310,
+      "n_pairs": 620,
+      "base_level": 0.0226,
+      "F": 0.02,
+      "P": 0.02,
+      "status": "PASS"
+     },
+     "long_trail_gt_0.6s": {
+      "mean": -0.2774,
+      "lo": -0.3306,
+      "hi": -0.221,
+      "n_items": 310,
+      "n_pairs": 620,
+      "base_level": 0.4613,
+      "F": 0.05,
+      "P": 0.05,
+      "status": "PASS"
+     },
+     "last_phone_missing_calibrated": {
+      "mean": 0.0208,
+      "lo": 0.0,
+      "hi": 0.0625,
+      "n_items": 24,
+      "n_pairs": 48,
+      "base_level": 0.0208,
+      "F": 0.05,
+      "P": 0.15,
+      "status": "PASS"
+     },
+     "frames_rel_replay": {
+      "mean": -0.0725,
+      "lo": -0.1265,
+      "hi": -0.0197,
+      "n_items": 104,
+      "n_pairs": 208,
+      "status": "INCONCLUSIVE"
+     },
+     "last_phone_missing_exploratory": {
+      "mean": 0.0122,
+      "lo": -0.0122,
+      "hi": 0.0367,
+      "n_items": 286,
+      "n_pairs": 572,
+      "status": "EXPLORATORY"
+     }
+    }
+   },
+   "3_leakage": {
+    "status": "NOT_DETECTED (lower bound)",
+    "evaluator": "UNCALIBRATED lower bounds (prefix echo; STIT leak)",
+    "rows_by_prompt_class": {
+     "independent_same_speaker": 412,
+     "continuation": 208
+    },
+    "detectors": {
+     "echo_start": {
+      "mean": -0.0016,
+      "lo": -0.0097,
+      "hi": 0.0049,
+      "n_items": 310,
+      "n_pairs": 619,
+      "base_level": 0.0097,
+      "model_level": 0.0081,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_flag": {
+      "mean": 0.0,
+      "lo": -0.0081,
+      "hi": 0.0081,
+      "n_items": 310,
+      "n_pairs": 620,
+      "base_level": 0.0113,
+      "model_level": 0.0113,
+      "status": "NOT_DETECTED (lower bound)"
+     },
+     "stit_leak_mean": {
+      "mean": -0.0004,
+      "lo": -0.0029,
+      "hi": 0.0019,
+      "n_items": 310,
+      "n_pairs": 620,
+      "status": "REPORTED"
+     }
+    }
+   },
+   "4_onset": {
+    "status": "PASS",
+    "mean": -0.0625,
+    "lo": -0.2083,
+    "hi": 0.0833,
+    "n_items": 24,
+    "n_pairs": 48,
+    "base_level": 0.25,
+    "F": 0.05,
+    "P": 0.15,
+    "evaluator": "recogniser alignment; calibrated languages decide",
+    "exploratory_by_language": {
+     "am": {
+      "mean": -0.1,
+      "lo": -0.3,
+      "hi": 0.0,
+      "n_items": 5,
+      "n_pairs": 10
+     },
+     "et": {
+      "mean": -0.2,
+      "lo": -0.4,
+      "hi": 0.0,
+      "n_items": 5,
+      "n_pairs": 10
+     },
+     "ha": {
+      "mean": -0.5,
+      "lo": -0.875,
+      "hi": -0.125,
+      "n_items": 4,
+      "n_pairs": 8
+     },
+     "hi": {
+      "mean": -0.2143,
+      "lo": -0.5,
+      "hi": 0.1429,
+      "n_items": 7,
+      "n_pairs": 14
+     },
+     "ko": {
+      "mean": 0.0,
+      "lo": -0.25,
+      "hi": 0.25,
+      "n_items": 6,
+      "n_pairs": 12
+     },
+     "lg": {
+      "mean": -0.125,
+      "lo": -0.375,
+      "hi": 0.0,
+      "n_items": 4,
+      "n_pairs": 8
+     },
+     "nl": {
+      "mean": -0.25,
+      "lo": -0.5,
+      "hi": 0.0,
+      "n_items": 2,
+      "n_pairs": 4
+     },
+     "pl": {
+      "mean": -0.4167,
+      "lo": -0.75,
+      "hi": 0.0,
+      "n_items": 6,
+      "n_pairs": 12
+     },
+     "pt": {
+      "mean": -0.0833,
+      "lo": -0.3333,
+      "hi": 0.1667,
+      "n_items": 6,
+      "n_pairs": 12
+     },
+     "ru": {
+      "mean": 0.125,
+      "lo": 0.0,
+      "hi": 0.375,
+      "n_items": 4,
+      "n_pairs": 8
+     },
+     "rw": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_items": 2,
+      "n_pairs": 4
+     },
+     "sn": {
+      "mean": 0.0,
+      "lo": -0.3,
+      "hi": 0.3,
+      "n_items": 5,
+      "n_pairs": 10
+     },
+     "sw": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_items": 3,
+      "n_pairs": 6
+     },
+     "ta": {
+      "mean": -0.0243,
+      "lo": -0.0704,
+      "hi": 0.0218,
+      "n_items": 206,
+      "n_pairs": 412
+     },
+     "tr": {
+      "mean": 0.2,
+      "lo": 0.0,
+      "hi": 0.4,
+      "n_items": 5,
+      "n_pairs": 10
+     },
+     "xh": {
+      "mean": -0.2,
+      "lo": -0.4,
+      "hi": 0.0,
+      "n_items": 5,
+      "n_pairs": 10
+     },
+     "yo": {
+      "mean": -0.0625,
+      "lo": -0.1875,
+      "hi": 0.0,
+      "n_items": 8,
+      "n_pairs": 16
+     },
+     "zu": {
+      "mean": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "n_items": 3,
+      "n_pairs": 6
+     }
+    }
+   },
+   "5_contrast": {
+    "a_twin_confusion": {
+     "status": "PASS",
+     "probe_files": {
+      "ta": [
+       "/home/gabriele/fable-upb-staging/regression/eos_repair/gates/ER-F-rta-eval-20261204T160410Z/probes.json",
+       "ok"
+      ],
+      "kab": [
+       null,
+       "not needed"
+      ]
+     },
+     "cells": [
+      {
+       "lang": "ta",
+       "pair": "ʈ|t",
+       "phone": "t",
+       "probe_status": "USABLE",
+       "model": "replay1500f",
+       "reference": "base",
+       "rate": 0.05,
+       "rate_ref": 0.055,
+       "n": 863,
+       "n_ref": 860,
+       "delta": -0.005,
+       "ci95": [
+        -0.0261,
+        0.0161
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɖ|d",
+       "phone": "d",
+       "probe_status": "USABLE",
+       "model": "replay1500f",
+       "reference": "base",
+       "rate": 0.116,
+       "rate_ref": 0.1,
+       "n": 750,
+       "n_ref": 750,
+       "delta": 0.016,
+       "ci95": [
+        -0.0154,
+        0.0474
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɭ|l",
+       "phone": "l",
+       "probe_status": "USABLE",
+       "model": "replay1500f",
+       "reference": "base",
+       "rate": 0.174,
+       "rate_ref": 0.18,
+       "n": 625,
+       "n_ref": 623,
+       "delta": -0.006,
+       "ci95": [
+        -0.0484,
+        0.0364
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɳ|n",
+       "phone": "n",
+       "probe_status": "USABLE",
+       "model": "replay1500f",
+       "reference": "base",
+       "rate": 0.097,
+       "rate_ref": 0.097,
+       "n": 988,
+       "n_ref": 985,
+       "delta": 0.0,
+       "ci95": [
+        -0.0261,
+        0.0261
+       ],
+       "deciding": true,
+       "status": "PASS"
+      },
+      {
+       "lang": "ta",
+       "pair": "ɻ|r",
+       "phone": "r",
+       "probe_status": "USABLE",
+       "model": "replay1500f",
+       "reference": "base",
+       "rate": 0.026,
+       "rate_ref": 0.035,
+       "n": 549,
+       "n_ref": 547,
+       "delta": -0.009,
+       "ci95": [
+        -0.0294,
+        0.0114
+       ],
+       "deciding": true,
+       "status": "PASS"
+      }
+     ]
+    },
+    "b_prior_acquisitions": {
+     "status": "NOT_APPLICABLE",
+     "prior": [],
+     "cells": []
+    },
+    "c_original_languages": {
+     "status": "NOT_MEASURED",
+     "reason": "no validated contrast probe for the 23 original languages"
+    }
+   },
+   "status": "INCONCLUSIVE",
+   "flags": [],
+   "blocking": [
+    "2_completeness"
+   ]
+  }
+ },
+ "limitations": [
+  "Tamil probe interval treats tokens as independent (anti-conservative); Kabyle interval combines two unpaired item-bootstrap intervals (conservative)",
+  "contrast preservation of the 23 original languages NOT_MEASURED (no validated probe)",
+  "leakage detectors uncalibrated: 'NOT_DETECTED' is a lower bound, not evidence of absence",
+  "no listening; recogniser and probes only",
+  "onset / last-phone decide on calibrated languages only (few items per run)",
+  "trailing silence is an energy-based estimate (STIT trail_s_est)"
+ ],
+ "rule": "Full adaptation gate for a backbone adaptation (rule fixed 2026-12-04 ~03:30 host time, BEFORE it was run on any data).\n\nOperates on an evaluation run's existing outputs (no generation): gen/results.json, gen/per.json, gen/preservation.json\n(generate_acquisition + score_recognition + preservation), the STIT audio observations of the same audio, the detached\nprobe-score files, and the evaluation manifest(s) (prompt texts / prompt classes). Reference = model \"base\" (immutable\nMixed23) unless --reference says otherwise. The FIRST model decides; the others are reported with the same rule.\n\nPaired statistics: model - reference on identical (role, filename, seed); 95 % interval = cluster bootstrap over items\n(both seeds of an item resampled together), 2000 resamples, seed 7. Generic limit rule for a \"harm\" delta d with interval\n[lo, hi]:  FAIL if mean > F and lo > 0;  PASS if hi <= P;  else INCONCLUSIVE (P >= F; the gap is the non-inferiority margin).\n\nDIMENSIONS (each reported separately, with numbers, n, CI and evaluator status)\n1. content: regression/preserve_gate.py, unchanged, called as a subprocess on the same gen dir (pooled paired phone-error\n   delta on eval_replay; per recogniser-valid language; voice cosine; cap). Its PASS / FAIL / INCONCLUSIVE is taken as is.\n2. completeness / EOS (all paired rows unless stated):\n   empty (no recognised phone)           F = P = 0.01\n   cap hit                               F = P = 0.02\n   long trailing silence (STIT trail_s_est > 0.6 s)   F = 0.05, P = 0.05\n   last reference phone not reached (alignment; calibrated-language rows cs de en es fr it only)   F = 0.05, P = 0.15\n   frames, replay rows only: relative change model/base - 1; FAIL if |mean| > 0.10 and the interval excludes 0;\n     PASS if the interval lies inside [-0.10, +0.10]; else INCONCLUSIVE.\n   Dimension: FAIL if any check FAILs; PASS if all PASS; else INCONCLUSIVE (missing STIT observations -> INCONCLUSIVE).\n3. prompt leakage, clean-prompt rows only (prompt = another utterance of the speaker, or prompt = start of the recording\n   and target = the rest; rows whose prompt is a window of the target are excluded and counted):\n   (i) prefix echo (contract_audit/prompt_prefix_echo.py logic): the first K = 6 recognised output phones match the\n       prompt's content (best window, normalised edit distance <= .34) better than the reference start (by >= .15);\n       prompt content = phone_string of the prompt's own IPA (eval manifest row of the prompt file; for continuation\n       rows the first `words_prompt` words of split.ipa_full);\n   (ii) STIT stit.recognition.leak (3-grams of the output in the prompt and not in the request) > 0.2.\n   Both detectors are UNCALIBRATED LOWER BOUNDS. Per detector, paired rate delta vs reference: FAIL if mean > 0.05 and\n   lo > 0. Otherwise the dimension is \"NOT_DETECTED (lower bound)\" - never PASS - and the verdict carries the flag\n   leakage_evaluator_uncalibrated. No clean rows -> NOT_MEASURED.\n4. onset: first reference phone substituted / deleted, or output starting with inserted phones (alignment), paired;\n   deciding rows = calibrated languages cs de en es fr it, F = 0.05, P = 0.15, at least 10 items, else INCONCLUSIVE;\n   all other languages (adapted language included) are reported as exploratory and never decide.\n5. contrast preservation, validated probe cells only (Tamil: ssl_probe_score status USABLE; Kabyle: kab_probe_score\n   calibration \"validated\" for the (pair, position) cell); others listed as INCONCLUSIVE and not deciding:\n   (a) twin confusion in each adapted language: rate of the UNMARKED member judged as the MARKED member, model - ref.\n       Tamil cells \"<model>|<t,d,l,n,r>|all\" (rate_above_half; interval = two independent binomial proportions over\n       tokens, which ignores within-item clustering); deciding if n >= 30 tokens in both models.\n       Kabyle cells member == plain, novelty all: the pooled position \"*\" cell when it is validated, else every validated\n       position cell; interval = difference of the two item-bootstrap intervals combined as independent\n       (half-widths in quadrature); deciding if n_items >= 10 in both models.\n       Per cell: F = 0.05, P = 0.10 (rise of the twin judged as marked). Dimension: FAIL if any deciding cell FAILs,\n       PASS if every deciding cell PASSes and at least one decides, else INCONCLUSIVE.\n   (b) previously acquired contrasts (--prior LANG:MODEL, the ORIGINAL acquisition checkpoint, present in the same\n       evaluation): marked-member rate drop (prior - candidate) with F = 0.05, P = 0.10, and twin confusion rise vs the\n       prior with the rule of (a). NOT_APPLICABLE when no --prior is given.\n   (c) the 23 original languages: no validated contrast probe exists -> NOT_MEASURED (never invented).\nVERDICT (deterministic): FAIL if any dimension is FAIL (leakage increase included). PASS only if 1, 2, 4 and 5(a) are\nPASS, 3 is NOT_DETECTED (lower bound) and 5(b) is PASS or NOT_APPLICABLE; a PASS always carries the flags\nleakage_evaluator_uncalibrated and contrast_original_languages_not_measured. Anything else -> INCONCLUSIVE.\nProbe files may be awaited (--wait-s); absent at the deadline -> 5 is INCONCLUSIVE (not FAIL).\n\nusage: adapt_gate.py --gen GEN_DIR --manifest EVAL.jsonl [--manifest ...] --adapted ta|kab|ta,kab\n         [--probes-ta F] [--probes-kab F] [--stit DIR] [--prior ta:MODEL] [--reference base] [--wait-s 0]\n         --out-json OUT.json --out-txt OUT.txt MODEL [MODEL ...]\n",
+ "evaluation_run": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2b/runs/ER-F-rta-eval-20261204T160410Z"
+}

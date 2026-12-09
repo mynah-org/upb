@@ -1,0 +1,858 @@
+{
+ "schema": "wk-decide/1",
+ "rule": "Weekend DGX2 B25 / B30 dev decision (PREREG_B25.md, PREREG_B30.md). CPU, stdlib.\nInputs: per-candidate frozen cmerge_readout outputs (CAND_DIR/<arm>/CMERGE.json, arm renamed \"cmerge\"), the dev and\nstress triage JSON (wk_triage.py), the parity JSON. Rule per arm:\n  cells     every evaluable deciding cell (8 C-MERGE cells; Tamil usable probes, Kabyle validated positions) PASS\n            (delta d vs single lower 95 >= -.10 and FA rise upper 95 <= .10); a cell whose complete-case and all-item\n            (missing = miss / FA) conclusions differ -> INCONCLUSIVE; no evaluable cell -> INCONCLUSIVE\n  gains     point delta d vs Mixed23 > 0 on kab q|k and ta ɻ|r (ɻ|r not evaluable -> gain unmeasured -> INCONCLUSIVE)\n  clips     dev triage net harm (candidate-only minus reference-only severe flags) upper 95 <= +.05 in every group\n            (ta vs B11, kab vs KC, replay vs Mixed23) and no candidate-only cap / empty / <=3-frame / repeat flag on\n            the named stress keys where Mixed23 is clean; anything else unresolved -> INCONCLUSIVE (needs listening)\n  parity    PASS required, else every arm INCONCLUSIVE\nArm status PASS / PASS_PENDING_LISTEN (only an unconfirmed stress severe signature open) / FAIL (a failing evaluable\ncell or net-harm lower 95 > +.05) / INCONCLUSIVE. Dev mode (default): net-harm upper 95 > +.05 is reported, not blocking\n(\"no known severe harm\"); confirm mode (WK_MODE=confirm, B40): upper 95 must be <= +.05 (supported endpoint). Selection among PASS arms:\nbest worst-cell lower 95 delta d vs single; ties -> larger coefficient sum. Frozen before held-out.",
+ "parity": "PASS",
+ "arms": {
+  "sum11": {
+   "status": "FAIL",
+   "why": [
+    "ta|ɻ|r FAIL",
+    "ta|ɖ|d: complete-case PASS vs all-item FAIL",
+    "ta|ʈ|t: complete-case PASS vs all-item FAIL",
+    "ta|ɭ|l FAIL",
+    "kab|ðˤ|ð FAIL",
+    "some cells not evaluable / inconclusive: ta|ɖ|d,ta|ʈ|t,kab|ħ|h,kab|zˤ|z",
+    "(dev) clip net harm kab upper 95 0.2083 > .05: not excluded, reported",
+    "(dev) clip net harm replay upper 95 0.1458 > .05: not excluded, reported",
+    "(dev) clip net harm ta upper 95 0.0833 > .05: not excluded, reported",
+    "stress candidate-only severe signature (unconfirmed, needs blind listening): ['pl__3492_2857_000019|s11']"
+   ],
+   "worst_lower_delta_d": 0.048,
+   "gains_vs_base": {
+    "kab|q|k": 0.854,
+    "ta|ɻ|r": 0.723
+   },
+   "clip": "PENDING_LISTEN",
+   "net_harm": {
+    "all": {
+     "n": 168,
+     "units": 168,
+     "net_harm": 0.0417,
+     "ci95": [
+      -0.0298,
+      0.1131
+     ],
+     "cand_only": 28,
+     "ref_only": 21
+    },
+    "kab": {
+     "n": 72,
+     "units": 72,
+     "net_harm": 0.0972,
+     "ci95": [
+      -0.0139,
+      0.2083
+     ],
+     "cand_only": 12,
+     "ref_only": 5
+    },
+    "replay": {
+     "n": 48,
+     "units": 48,
+     "net_harm": -0.0208,
+     "ci95": [
+      -0.1875,
+      0.1458
+     ],
+     "cand_only": 14,
+     "ref_only": 15
+    },
+    "ta": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0208,
+     "ci95": [
+      -0.0417,
+      0.0833
+     ],
+     "cand_only": 2,
+     "ref_only": 1
+    }
+   },
+   "stress_severe": [
+    "pl__3492_2857_000019|s11"
+   ],
+   "cells": {
+    "ta|ɻ|r": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.205,
+      "delta_d_ci95": [
+       -0.411,
+       -0.002
+      ],
+      "delta_fa": 0.023,
+      "delta_fa_ci95": [
+       -0.014,
+       0.074
+      ]
+     },
+     "vs_base_d": 0.723,
+     "units": [
+      11,
+      38
+     ]
+    },
+    "ta|ɖ|d": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": {
+      "delta_d": -0.012,
+      "delta_d_ci95": [
+       -0.098,
+       0.067
+      ],
+      "delta_fa": -0.009,
+      "delta_fa_ci95": [
+       -0.033,
+       0.0
+      ]
+     },
+     "vs_base_d": 0.444,
+     "units": [
+      38,
+      41
+     ]
+    },
+    "ta|ʈ|t": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": {
+      "delta_d": 0.061,
+      "delta_d_ci95": [
+       -0.009,
+       0.144
+      ],
+      "delta_fa": -0.016,
+      "delta_fa_ci95": [
+       -0.048,
+       0.015
+      ]
+     },
+     "vs_base_d": 0.306,
+     "units": [
+      21,
+      38
+     ]
+    },
+    "ta|ɭ|l": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.101,
+      "delta_d_ci95": [
+       -0.224,
+       0.014
+      ],
+      "delta_fa": 0.078,
+      "delta_fa_ci95": [
+       -0.001,
+       0.17
+      ]
+     },
+     "vs_base_d": 0.243,
+     "units": [
+      38,
+      38
+     ]
+    },
+    "kab|q|k": {
+     "verdict": "PASS",
+     "vs_single": {
+      "delta_d": 0.174,
+      "delta_d_ci95": [
+       0.048,
+       0.304
+      ],
+      "delta_fa": 0.0,
+      "delta_fa_ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "vs_base_d": 0.854,
+     "units": [
+      18,
+      12
+     ]
+    },
+    "kab|ħ|h": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": null,
+     "vs_base_d": null,
+     "units": [
+      13,
+      8
+     ]
+    },
+    "kab|zˤ|z": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": null,
+     "vs_base_d": null,
+     "units": [
+      5,
+      9
+     ]
+    },
+    "kab|ðˤ|ð": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.075,
+      "delta_d_ci95": [
+       -0.172,
+       0.017
+      ],
+      "delta_fa": -0.02,
+      "delta_fa_ci95": [
+       -0.093,
+       0.047
+      ]
+     },
+     "vs_base_d": 0.773,
+     "units": [
+      47,
+      39
+     ]
+    }
+   },
+   "coef_sum": 2.0
+  },
+  "c75_75": {
+   "status": "FAIL",
+   "why": [
+    "ta|ɻ|r FAIL",
+    "ta|ʈ|t: complete-case PASS vs all-item FAIL",
+    "ta|ɭ|l FAIL",
+    "kab|q|k FAIL",
+    "kab|ðˤ|ð FAIL",
+    "some cells not evaluable / inconclusive: ta|ʈ|t,kab|ħ|h,kab|zˤ|z",
+    "(dev) clip net harm kab upper 95 0.1944 > .05: not excluded, reported",
+    "(dev) clip net harm replay upper 95 0.1667 > .05: not excluded, reported",
+    "(dev) clip net harm ta upper 95 0.1042 > .05: not excluded, reported",
+    "stress candidate-only severe signature (unconfirmed, needs blind listening): ['fr__11954_7727_000042|s11 continuation']"
+   ],
+   "worst_lower_delta_d": -0.072,
+   "gains_vs_base": {
+    "kab|q|k": 0.419,
+    "ta|ɻ|r": 0.627
+   },
+   "clip": "PENDING_LISTEN",
+   "net_harm": {
+    "all": {
+     "n": 168,
+     "units": 168,
+     "net_harm": 0.0536,
+     "ci95": [
+      -0.0179,
+      0.125
+     ],
+     "cand_only": 27,
+     "ref_only": 18
+    },
+    "kab": {
+     "n": 72,
+     "units": 72,
+     "net_harm": 0.0972,
+     "ci95": [
+      -0.0139,
+      0.1944
+     ],
+     "cand_only": 11,
+     "ref_only": 4
+    },
+    "replay": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0208,
+     "ci95": [
+      -0.1458,
+      0.1667
+     ],
+     "cand_only": 13,
+     "ref_only": 12
+    },
+    "ta": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0208,
+     "ci95": [
+      -0.0625,
+      0.1042
+     ],
+     "cand_only": 3,
+     "ref_only": 2
+    }
+   },
+   "stress_severe": [
+    "fr__11954_7727_000042|s11 continuation"
+   ],
+   "cells": {
+    "ta|ɻ|r": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.301,
+      "delta_d_ci95": [
+       -0.574,
+       -0.001
+      ],
+      "delta_fa": 0.001,
+      "delta_fa_ci95": [
+       0.0,
+       0.003
+      ]
+     },
+     "vs_base_d": 0.627,
+     "units": [
+      11,
+      38
+     ]
+    },
+    "ta|ɖ|d": {
+     "verdict": "PASS",
+     "vs_single": {
+      "delta_d": 0.013,
+      "delta_d_ci95": [
+       -0.072,
+       0.107
+      ],
+      "delta_fa": -0.009,
+      "delta_fa_ci95": [
+       -0.033,
+       0.0
+      ]
+     },
+     "vs_base_d": 0.468,
+     "units": [
+      38,
+      41
+     ]
+    },
+    "ta|ʈ|t": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": {
+      "delta_d": 0.056,
+      "delta_d_ci95": [
+       -0.086,
+       0.209
+      ],
+      "delta_fa": -0.016,
+      "delta_fa_ci95": [
+       -0.042,
+       0.0
+      ]
+     },
+     "vs_base_d": 0.301,
+     "units": [
+      21,
+      38
+     ]
+    },
+    "ta|ɭ|l": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.172,
+      "delta_d_ci95": [
+       -0.314,
+       -0.041
+      ],
+      "delta_fa": 0.038,
+      "delta_fa_ci95": [
+       -0.033,
+       0.119
+      ]
+     },
+     "vs_base_d": 0.172,
+     "units": [
+      38,
+      38
+     ]
+    },
+    "kab|q|k": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.261,
+      "delta_d_ci95": [
+       -0.455,
+       -0.1
+      ],
+      "delta_fa": 0.0,
+      "delta_fa_ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "vs_base_d": 0.419,
+     "units": [
+      18,
+      12
+     ]
+    },
+    "kab|ħ|h": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": null,
+     "vs_base_d": null,
+     "units": [
+      13,
+      8
+     ]
+    },
+    "kab|zˤ|z": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": null,
+     "vs_base_d": null,
+     "units": [
+      5,
+      9
+     ]
+    },
+    "kab|ðˤ|ð": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": 0.002,
+      "delta_d_ci95": [
+       -0.103,
+       0.122
+      ],
+      "delta_fa": -0.059,
+      "delta_fa_ci95": [
+       -0.154,
+       0.022
+      ]
+     },
+     "vs_base_d": 0.85,
+     "units": [
+      47,
+      39
+     ]
+    }
+   },
+   "coef_sum": 1.5
+  },
+  "c1_75": {
+   "status": "FAIL",
+   "why": [
+    "ta|ɻ|r FAIL",
+    "ta|ɖ|d FAIL",
+    "ta|ʈ|t: complete-case PASS vs all-item FAIL",
+    "ta|ɭ|l FAIL",
+    "kab|q|k FAIL",
+    "kab|ðˤ|ð FAIL",
+    "no evaluable passing cell",
+    "some cells not evaluable / inconclusive: ta|ʈ|t,kab|ħ|h,kab|zˤ|z",
+    "(dev) clip net harm kab upper 95 0.125 > .05: not excluded, reported",
+    "(dev) clip net harm replay upper 95 0.0625 > .05: not excluded, reported",
+    "stress candidate-only severe signature (unconfirmed, needs blind listening): ['pl__3492_2857_000019|s12 item1_type continuation']"
+   ],
+   "worst_lower_delta_d": null,
+   "gains_vs_base": {
+    "kab|q|k": 0.478,
+    "ta|ɻ|r": 0.746
+   },
+   "clip": "PENDING_LISTEN",
+   "net_harm": {
+    "all": {
+     "n": 168,
+     "units": 168,
+     "net_harm": -0.0179,
+     "ci95": [
+      -0.0833,
+      0.0476
+     ],
+     "cand_only": 20,
+     "ref_only": 23
+    },
+    "kab": {
+     "n": 72,
+     "units": 72,
+     "net_harm": 0.0139,
+     "ci95": [
+      -0.0972,
+      0.125
+     ],
+     "cand_only": 9,
+     "ref_only": 8
+    },
+    "replay": {
+     "n": 48,
+     "units": 48,
+     "net_harm": -0.0833,
+     "ci95": [
+      -0.2292,
+      0.0625
+     ],
+     "cand_only": 11,
+     "ref_only": 15
+    },
+    "ta": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "cand_only": 0,
+     "ref_only": 0
+    }
+   },
+   "stress_severe": [
+    "pl__3492_2857_000019|s12 item1_type continuation"
+   ],
+   "cells": {
+    "ta|ɻ|r": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.182,
+      "delta_d_ci95": [
+       -0.458,
+       0.012
+      ],
+      "delta_fa": 0.0,
+      "delta_fa_ci95": [
+       -0.034,
+       0.037
+      ]
+     },
+     "vs_base_d": 0.746,
+     "units": [
+      11,
+      38
+     ]
+    },
+    "ta|ɖ|d": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.026,
+      "delta_d_ci95": [
+       -0.119,
+       0.053
+      ],
+      "delta_fa": 0.027,
+      "delta_fa_ci95": [
+       -0.0,
+       0.059
+      ]
+     },
+     "vs_base_d": 0.429,
+     "units": [
+      38,
+      41
+     ]
+    },
+    "ta|ʈ|t": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": {
+      "delta_d": 0.071,
+      "delta_d_ci95": [
+       -0.02,
+       0.174
+      ],
+      "delta_fa": -0.024,
+      "delta_fa_ci95": [
+       -0.053,
+       0.0
+      ]
+     },
+     "vs_base_d": 0.316,
+     "units": [
+      21,
+      38
+     ]
+    },
+    "ta|ɭ|l": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.018,
+      "delta_d_ci95": [
+       -0.137,
+       0.095
+      ],
+      "delta_fa": 0.036,
+      "delta_fa_ci95": [
+       -0.04,
+       0.112
+      ]
+     },
+     "vs_base_d": 0.325,
+     "units": [
+      38,
+      38
+     ]
+    },
+    "kab|q|k": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.202,
+      "delta_d_ci95": [
+       -0.462,
+       0.0
+      ],
+      "delta_fa": 0.071,
+      "delta_fa_ci95": [
+       0.0,
+       0.231
+      ]
+     },
+     "vs_base_d": 0.478,
+     "units": [
+      18,
+      12
+     ]
+    },
+    "kab|ħ|h": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": null,
+     "vs_base_d": null,
+     "units": [
+      13,
+      8
+     ]
+    },
+    "kab|zˤ|z": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": null,
+     "vs_base_d": null,
+     "units": [
+      5,
+      9
+     ]
+    },
+    "kab|ðˤ|ð": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.054,
+      "delta_d_ci95": [
+       -0.167,
+       0.063
+      ],
+      "delta_fa": -0.059,
+      "delta_fa_ci95": [
+       -0.154,
+       0.022
+      ]
+     },
+     "vs_base_d": 0.793,
+     "units": [
+      47,
+      39
+     ]
+    }
+   },
+   "coef_sum": 1.75
+  },
+  "conflict": {
+   "status": "FAIL",
+   "why": [
+    "ta|ɻ|r FAIL",
+    "ta|ɖ|d FAIL",
+    "ta|ʈ|t: complete-case PASS vs all-item FAIL",
+    "ta|ɭ|l FAIL",
+    "kab|q|k FAIL",
+    "kab|ðˤ|ð FAIL",
+    "no evaluable passing cell",
+    "some cells not evaluable / inconclusive: ta|ʈ|t,kab|ħ|h,kab|zˤ|z",
+    "(dev) clip net harm kab upper 95 0.1944 > .05: not excluded, reported",
+    "(dev) clip net harm replay upper 95 0.1042 > .05: not excluded, reported",
+    "(dev) clip net harm ta upper 95 0.1042 > .05: not excluded, reported",
+    "stress candidate-only severe signature (unconfirmed, needs blind listening): ['pl__3492_2857_000019|s11 continuation', 'pl__3492_2857_000038|s12 continuation']"
+   ],
+   "worst_lower_delta_d": null,
+   "gains_vs_base": {
+    "kab|q|k": 0.463,
+    "ta|ɻ|r": 0.716
+   },
+   "clip": "PENDING_LISTEN",
+   "net_harm": {
+    "all": {
+     "n": 168,
+     "units": 168,
+     "net_harm": 0.0298,
+     "ci95": [
+      -0.0357,
+      0.1012
+     ],
+     "cand_only": 26,
+     "ref_only": 21
+    },
+    "kab": {
+     "n": 72,
+     "units": 72,
+     "net_harm": 0.0833,
+     "ci95": [
+      -0.0278,
+      0.1944
+     ],
+     "cand_only": 11,
+     "ref_only": 5
+    },
+    "replay": {
+     "n": 48,
+     "units": 48,
+     "net_harm": -0.0417,
+     "ci95": [
+      -0.2083,
+      0.1042
+     ],
+     "cand_only": 12,
+     "ref_only": 14
+    },
+    "ta": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0208,
+     "ci95": [
+      -0.0625,
+      0.1042
+     ],
+     "cand_only": 3,
+     "ref_only": 2
+    }
+   },
+   "stress_severe": [
+    "pl__3492_2857_000019|s11 continuation",
+    "pl__3492_2857_000038|s12 continuation"
+   ],
+   "cells": {
+    "ta|ɻ|r": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.212,
+      "delta_d_ci95": [
+       -0.521,
+       0.009
+      ],
+      "delta_fa": 0.012,
+      "delta_fa_ci95": [
+       -0.027,
+       0.056
+      ]
+     },
+     "vs_base_d": 0.716,
+     "units": [
+      11,
+      38
+     ]
+    },
+    "ta|ɖ|d": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.062,
+      "delta_d_ci95": [
+       -0.147,
+       0.016
+      ],
+      "delta_fa": 0.0,
+      "delta_fa_ci95": [
+       -0.029,
+       0.027
+      ]
+     },
+     "vs_base_d": 0.394,
+     "units": [
+      38,
+      41
+     ]
+    },
+    "ta|ʈ|t": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": {
+      "delta_d": 0.049,
+      "delta_d_ci95": [
+       -0.072,
+       0.183
+      ],
+      "delta_fa": -0.0,
+      "delta_fa_ci95": [
+       -0.022,
+       0.024
+      ]
+     },
+     "vs_base_d": 0.294,
+     "units": [
+      21,
+      38
+     ]
+    },
+    "ta|ɭ|l": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.159,
+      "delta_d_ci95": [
+       -0.322,
+       -0.002
+      ],
+      "delta_fa": -0.002,
+      "delta_fa_ci95": [
+       -0.08,
+       0.087
+      ]
+     },
+     "vs_base_d": 0.184,
+     "units": [
+      38,
+      38
+     ]
+    },
+    "kab|q|k": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.217,
+      "delta_d_ci95": [
+       -0.409,
+       -0.053
+      ],
+      "delta_fa": 0.0,
+      "delta_fa_ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "vs_base_d": 0.463,
+     "units": [
+      18,
+      12
+     ]
+    },
+    "kab|ħ|h": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": null,
+     "vs_base_d": null,
+     "units": [
+      13,
+      8
+     ]
+    },
+    "kab|zˤ|z": {
+     "verdict": "INCONCLUSIVE",
+     "vs_single": null,
+     "vs_base_d": null,
+     "units": [
+      5,
+      9
+     ]
+    },
+    "kab|ðˤ|ð": {
+     "verdict": "FAIL",
+     "vs_single": {
+      "delta_d": -0.17,
+      "delta_d_ci95": [
+       -0.271,
+       -0.077
+      ],
+      "delta_fa": 0.0,
+      "delta_fa_ci95": [
+       -0.061,
+       0.06
+      ]
+     },
+     "vs_base_d": 0.678,
+     "units": [
+      47,
+      39
+     ]
+    }
+   },
+   "coef_sum": 1.75
+  }
+ },
+ "selected": null,
+ "selected_status": null,
+ "status": "FAIL"
+}

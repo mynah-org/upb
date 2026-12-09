@@ -1,0 +1,28 @@
+{
+ "schema": "u2/1",
+ "prereg": "regression/reuse_u2/PREREG_U2_20261204.md",
+ "readings": [
+  "INCONCLUSIVE: 0 complete pairs < 15; M3 failed: the generated voice does not follow the scrambled Kabyle prompt"
+ ],
+ "manip": {
+  "M1M2_coarse": true,
+  "M3": {
+   "kab+realign": {
+    "scrambled_rate": null,
+    "n": 0,
+    "intact_rate_reference": null
+   },
+   "base+upb": {
+    "scrambled_rate": null,
+    "n": 0,
+    "intact_rate_reference": null
+   }
+  },
+  "M3_pass": false
+ },
+ "cells": {},
+ "terms": {},
+ "n_pairs": 0,
+ "n_units": 0,
+ "by_contrast": {}
+}

@@ -1,0 +1,17 @@
+{"_meta": {"what": "Arabic script -> IPA as used by regression/ar_donor/ar_g2p.py (MSA reading pronunciation). The ar.rules list is the STIT format (stit inventory --orthography): documented expectations checked against the IPA labels word by word, never applied to a label. Dialect realisations are NOT encoded in the labels; they are measured (PREREG_U6_label_accuracy.md).", "sources": {"S1": "Wikipedia (en), 'Arabic phonology' (consonant table; regional realisations of qaf, jim, interdentals; emphatics) https://en.wikipedia.org/wiki/Arabic_phonology (read 2026-12-04)", "S2": "Thelwall and Sa'adeddin (1990), Arabic, Journal of the International Phonetic Association 20(2), Illustrations of the IPA", "S3": "Wikipedia (en), 'Qaf' (dialect realisations q / ʔ / ɡ / k) https://en.wikipedia.org/wiki/Qaf"}},
+ "ar": {"rules": [
+  {"g": "ق", "count": ["q"], "cite": "S1, S2 (MSA voiceless uvular stop); S3: ʔ urban Egyptian / Levantine, ɡ Gulf / Iraqi / Sudanese / Bedouin", "note": "TARGET; realisation measured, not assumed"},
+  {"g": "ح", "count": ["ħ"], "cite": "S1, S2", "note": "TARGET"},
+  {"g": "ع", "count": ["ʕ"], "cite": "S1, S2 (voiced pharyngeal fricative / approximant)", "note": "TARGET"},
+  {"g": "ص", "count": ["sˤ"], "cite": "S1, S2", "note": "TARGET"},
+  {"g": "ض", "count": ["dˤ"], "cite": "S1, S2 (MSA stop dˤ); S1: ðˤ in many Gulf / Iraqi / Bedouin varieties", "note": "TARGET, no calibrated probe"},
+  {"g": "ط", "count": ["tˤ"], "cite": "S1, S2", "note": "TARGET, Kabyle probe unusable"},
+  {"g": "ظ", "count": ["ðˤ"], "cite": "S1, S2; S1: zˤ / dˤ in Egyptian and Levantine", "note": "TARGET"},
+  {"g": "خ", "count": ["χ"], "cite": "S1, S2 give x (velar) or χ (uvular); χ = campaign convention (Kabyle labels)", "note": "TWIN"},
+  {"g": "غ", "count": ["ʁ"], "cite": "S1, S2 give ɣ or ʁ; ʁ = campaign convention", "note": "TWIN"},
+  {"g": "ك", "count": ["k"], "cite": "S1, S2", "note": "TWIN"},
+  {"g": "ه", "count": ["h"], "cite": "S1, S2", "note": "TWIN"},
+  {"g": "س", "count": ["s"], "cite": "S1, S2", "note": "TWIN"},
+  {"g": "ذ", "count": ["ð"], "cite": "S1, S2", "note": "TWIN"},
+  {"g": "ج", "count": ["d͡ʒ"], "cite": "S1: d͡ʒ MSA, ɡ Egyptian, ʒ Levantine / Maghrebi, j some Gulf", "note": "flag jim_dialect"}
+ ]}}

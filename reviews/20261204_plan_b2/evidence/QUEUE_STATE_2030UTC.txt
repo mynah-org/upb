@@ -1,0 +1,22 @@
+##### dgx
+== persistent_dgx1.json [('VI-B-CC2-eval', 'RUNNING', '20:13'), ('VI-B-CC2-summary', 'PENDING', ''), ('VI-B-CC-realign', 'PENDING', ''), ('VI-B-enc-base-eval', 'PENDING', ''), ('VI-B-enc-K1-eval', 'PENDING', ''), ('VI-B-enc-CC-eval', 'PENDING', ''), ('VI-B-CC-enc-summary', 'PENDING', ''), ('VI-B-N15-train', 'PENDING', ''), ('VI-B-N15-eval', 'PENDING', '')]
+== persistent_dgx1b.json [('PDOSE-RRETRO', 'RUNNING', '20:02')]
+== persistent_dgx2.json []
+gpu samples ['62', '71', '72', '69', '86', '86']
+1908707       15:54  111 /home/gabriele/mynah-s2s/.venv-v2/bin/python /home/gabriele/fable-upb-staging/regression/voice_inv/vib_gen.py /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1
+1901109       26:39 99.4 /home/gabriele/mynah-s2s/.venv-v2/bin/python /home/gabriele/fable-upb-staging/regression/voice_inv/v0_gen.py /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b
+1441005    05:34:19  0.0 python3 scripts/queue_worker.py --queue /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx1.json --runtime /home/gabriele/upb-remote-
+1236978    07:31:31  0.0 python3 scripts/queue_worker.py --queue /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx1b.json --runtime /home/gabriele/upb-remote
+
+20:29 UTC
+##### dgx2
+== persistent_dgx1.json [('A05-causal-plan-evaluation', 'PENDING', ''), ('A08-acoustic-evaluator-default', 'PENDING', ''), ('A09-counterfactual-acoustic-pairs', 'PENDING', ''), ('A10-evaluator-short-window', 'PENDING', ''), ('A11-evaluator-existing-rms-audit', 'PENDING', ''), ('A12-evaluator-wide-window', 'PENDING', '')]
+== persistent_dgx2.json [('B20-interface-atomic-factorized-training', 'PENDING', ''), ('DS1-deepseek-b1-smoke-v2', 'PENDING', ''), ('DS2-deepseek-b1-full-v2', 'PENDING', ''), ('DS2R-deepseek-b1-full-v2', 'PENDING', ''), ('G10-ta3-alt-gate', 'PENDING', ''), ('U7G-F-eval-panel', 'RUNNING', '20:02'), ('G2PMT-T-OLD', 'PENDING', ''), ('G2PMT-T-NEW', 'PENDING', ''), ('G2PMT-E-OLD', 'PENDING', ''), ('G2PMT-E-NEW', 'PENDING', ''), ('G2PMT-E-BASE6', 'PENDING', '')]
+== persistent_dgx2b.json [('CMERGE-A2-readout', 'RUNNING', '19:56')]
+gpu samples ['66', '63', '66', '68', '65', '66']
+1999050       32:38  444 /home/gabriele/mynah-s2s/.venv-v2/bin/python /home/gabriele/fable-upb-staging/regression/ssl_probe_score.py /home/gabriele/fable-upb-staging/regression/cumulative3/out_cmerge_
+1999051       32:38  404 /home/gabriele/mynah-s2s/.venv-v2/bin/python /home/gabriele/fable-upb-staging/regression/kab_acq/kab_probe_score.py /home/gabriele/fable-upb-staging/regression/cumulative3/out
+2006580       27:16 98.5 /home/gabriele/mynah-s2s/.venv-v2/bin/python /home/gabriele/fable-upb-staging/regression/u7_redundancy/u7_gen.py /home/gabriele/fable-upb-staging/regression/u7_redundancy/eval
+2011192       23:33  0.0 /home/gabriele/mynah-s2s/.venv-v2/bin/python alpha_pack.py serve --out . --port 8931
+
+20:30 UTC

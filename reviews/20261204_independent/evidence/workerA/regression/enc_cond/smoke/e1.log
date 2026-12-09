@@ -1,0 +1,6 @@
+row 0/8 23s
+{"status": "INCONCLUSIVE", "rows": {"aff": 5, "ctrl": 3, "aff_rows_with_10_covered_frames": 5}, "C1": {"seed1": [false, -0.0326, -0.0132], "seed2": [false, -0.06, -0.011]}, "C2": {"seed1": [false, 0.0386, 0.0024], "seed2": [false, 0.0506, 0.0071]}}
+
+real	2m43,339s
+user	7m29,848s
+sys	0m28,357s

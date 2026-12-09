@@ -1,0 +1,42 @@
+{
+ "status": "COMPLETE",
+ "arm": "d",
+ "steps": 1500,
+ "rows": {
+  "target": 2340,
+  "replay": 1320
+ },
+ "counters": {
+  "no_prompt_or_missing": 87,
+  "too_long": 0
+ },
+ "target_speakers": 60,
+ "plan_sha256": "35313a3e79b5967134d3ccc4e55165c5d7345bbdeb2b27cbe856283a1baa1834",
+ "first": {
+  "kind": "train",
+  "step": 1,
+  "elapsed_s": 2.1575772762298584,
+  "drift_replay_rows": 0.0,
+  "eos": 0.03674871101975441,
+  "flow": 0.4196752607822418,
+  "flow_replay_rows": 0.329349160194397,
+  "flow_target_rows": 0.5192684531211853,
+  "grad": 0.02758685126900673,
+  "loss": 0.42335012555122375
+ },
+ "last": {
+  "kind": "train",
+  "step": 1500,
+  "elapsed_s": 800.4611670970917,
+  "drift_replay_rows": 0.0034826723858714104,
+  "eos": 0.006563262369018048,
+  "flow": 0.38582275807857513,
+  "flow_replay_rows": 0.3446441340446472,
+  "flow_target_rows": 0.4814066016674042,
+  "grad": 0.09631762385368348,
+  "loss": 0.3864790850877762
+ },
+ "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-train-d-20261204T135749Z/train/delta_001500.safetensors",
+ "delta_sha256": "88899bd490b4a71ea8aeaa91238e7f1f0f235cdc3e5dc1c67a23a12325959208",
+ "job_wall_s": 1055
+}

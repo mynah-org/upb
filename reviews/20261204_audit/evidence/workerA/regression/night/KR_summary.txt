@@ -1,0 +1,20 @@
+# Kabyle encoder realignment on the Kabyle-adapted backbone: summary (deterministic; probes + recogniser only, NO listening)
+
+ACCESS        INCONCLUSIVE  (KR4_kab_realign.json missing)
+PRESERVATION  PRESERVED  primary kab+realign vs base+upb, calibrated pooled PER delta -0.0071 CI [-0.0251, 0.0113] n 164
+              secondary: base+realign vs base+upb: PRESERVED -0.0152 [-0.0306, -0.0021]
+              secondary: kab+table vs base+table: PRESERVED 0.0069 [-0.0023, 0.0163]
+              secondary: kab+realign_replay vs base+upb: NOT_RUN  
+
+feature inventory (released encoder, 69-D): ðˤ|ð: pharyngealized (column never trained); sˤ|s: pharyngealized (column never trained); zˤ|z: pharyngealized (column never trained); tˤ|t: pharyngealized (column never trained); rˤ|r: pharyngealized (column never trained); ħ|h: place_glottal+place_pharyngeal (column never trained); ħ|χ: place_pharyngeal+place_uvular (column never trained); ʕ|ħ: voiced; ʕ|h: place_glottal+place_pharyngeal+voiced (column never trained); q|k: place_uvular+place_velar; χ|x: place_uvular+place_velar; ʁ|ɣ: place_uvular+place_velar
+merged backbone b724452340db022280cccd5e279bcfcd8b2c1f40699c0cb631871429f5af9da7 (Mixed23 08d0698a0efc + delta 04f0a68dd522), forward equivalence PASS
+
+## jobs (GPU = job wall time on the main lane)
+  KR1-kab-upb23-on-adapted           COMPLETE           gpu_wall_s 1633  trainer_elapsed_s None  run /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR1-kab-upb23-on-adapted-20261204T032519Z
+  KR2-kab-realign800                 COMPLETE           gpu_wall_s 1206  trainer_elapsed_s 982.1064846515656  run /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR2-kab-realign800-20261204T035235Z
+  KR3-kab-realign-replayonly800      COMPLETE           gpu_wall_s 1636  trainer_elapsed_s 1337.5417940616608  run /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR3-kab-realign-replayonly800-20261204T041244Z
+  KR4-kab-realign-eval               NO_RESULTS         gpu_wall_s None  trainer_elapsed_s None  run /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR4-kab-realign-eval-20261204T044003Z
+  KR5-kab-realign-preserve23         COMPLETE           gpu_wall_s 5979  trainer_elapsed_s None  run /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/KR5-kab-realign-preserve23-20261204T054005Z
+  total GPU wall 10454 s = 2.90 h
+
+Rules: ACCESS_RESTORED = realigned - UPB-23 on the adapted backbone > +.30 for ħ|h and one more validated contrast, replay-only control not; PARTIAL = some validated contrast > +.30; NOT_RESTORED otherwise. PRESERVED = pooled calibrated paired PER upper 95 % <= +.03; DEGRADED = lower > 0 and mean > +.03; else INCONCLUSIVE. Details: KR4_kab_realign.txt, KR5_preserve.txt.

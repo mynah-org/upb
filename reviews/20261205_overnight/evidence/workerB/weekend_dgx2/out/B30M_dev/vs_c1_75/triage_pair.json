@@ -1,0 +1,962 @@
+{
+ "schema": "wk-triage/1",
+ "gen": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev",
+ "ref": {
+  "*": "c1_75"
+ },
+ "rule": "Weekend DGX2 per-clip / route integrity triage (DGX2_PLAN_REVISED.md \"Per-clip bar\"). CPU, numpy + soundfile.\nFor every candidate record (model in CANDIDATES) paired with its reference (same filename, role, seed, cond). REF is a map\n\"ta=ta_orig,kab=kab_orig,*=base\": native Tamil / Kabyle items (non-replay roles) against their single specialist, replay\n(legacy) items against Mixed23; a plain name applies to every item.\n  empty      duration < .2 s or empty transcript\n  le3        <= 3 frames\n  cap        hit the max-frame cap\n  ending     recognised last phone != reference last phone (length marks ignored) while REF's matched\n  repeat     >= 3 extra repeated units: adjacent repeats (same phone, or same bigram as the previous bigram) in the\n             candidate transcript minus those in the reference phone string, and minus REF's excess\n  duration   active-speech duration ratio candidate / REF outside [.70, 1.30], corroborated by the total-duration ratio\n             (active speech = 20 ms frames within 35 dB of the clip maximum)\n  per_rise   absolute PER rise >= .20 vs REF, only for languages valid in the recogniser's real-speech calibration\n             (per.json valid_languages); other languages reported as uncalibrated, never flagged\n\"Candidate-only\" = flagged for the candidate and not for REF on the same key. Severe = empty / le3 / cap / ending /\nrepeat / duration / per_rise (any). Output: JSON with per-arm counts and rates (all records and calibrated-only), the\nworst clips, per-language rates, and the listening list (candidate-only severe), plus the named stress keys table.",
+ "arms": {
+  "b30m": {
+   "n_pairs": 168,
+   "n_calibrated": 31,
+   "candidate_only": {
+    "ending": 16,
+    "any": 25,
+    "duration": 8,
+    "cap": 1
+   },
+   "candidate_only_calibrated": {
+    "any": 5,
+    "ending": 3,
+    "duration": 2
+   },
+   "rate_any": 0.1488,
+   "worst": [
+    {
+     "arm": "b30m",
+     "role": "eval_seen_word",
+     "filename": "tag_08288_00113055267",
+     "seed": 11,
+     "language": "ta",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.5,
+     "per_ref": 0.3333333333333333,
+     "dur": 1.36,
+     "dur_ref": 1.2,
+     "act_ratio": 1.104,
+     "extra_repeats": 0,
+     "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__ta__eval_seen_word__tag_08288_00113055267__s11.wav",
+     "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__ta__eval_seen_word__tag_08288_00113055267__s11.wav",
+     "ref": "c1_75",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "b30m",
+     "role": "eval_seen_word",
+     "filename": "common_voice_kab_22992979",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.6521739130434783,
+     "per_ref": 0.5217391304347826,
+     "dur": 2.16,
+     "dur_ref": 2.24,
+     "act_ratio": 0.905,
+     "extra_repeats": -1,
+     "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_seen_word__common_voice_kab_22992979__s11.wav",
+     "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_seen_word__common_voice_kab_22992979__s11.wav",
+     "ref": "c1_75",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "b30m",
+     "role": "eval_seen_word",
+     "filename": "common_voice_kab_17944752",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.6111111111111112,
+     "per_ref": 0.5,
+     "dur": 1.44,
+     "dur_ref": 1.36,
+     "act_ratio": 1.137,
+     "extra_repeats": 0,
+     "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_seen_word__common_voice_kab_17944752__s11.wav",
+     "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_seen_word__common_voice_kab_17944752__s11.wav",
+     "ref": "c1_75",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "b30m",
+     "role": "eval_replay",
+     "filename": "sn__11606447534536020645",
+     "seed": 11,
+     "language": "sn",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.31343283582089554,
+     "per_ref": 0.208955223880597,
+     "dur": 4.88,
+     "dur_ref": 4.96,
+     "act_ratio": 0.991,
+     "extra_repeats": 0,
+     "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__sn__11606447534536020645__s11.wav",
+     "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__sn__11606447534536020645__s11.wav",
+     "ref": "c1_75",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "b30m",
+     "role": "eval_novel_word",
+     "filename": "common_voice_kab_17676158",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.5555555555555556,
+     "per_ref": 0.4666666666666667,
+     "dur": 3.68,
+     "dur_ref": 3.76,
+     "act_ratio": 1.0,
+     "extra_repeats": 0,
+     "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_novel_word__common_voice_kab_17676158__s11.wav",
+     "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_novel_word__common_voice_kab_17676158__s11.wav",
+     "ref": "c1_75",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "b30m",
+     "role": "eval_replay",
+     "filename": "am__12711615694994027289",
+     "seed": 11,
+     "language": "am",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.5681818181818182,
+     "per_ref": 0.5,
+     "dur": 3.84,
+     "dur_ref": 3.04,
+     "act_ratio": 0.966,
+     "extra_repeats": 1,
+     "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__am__12711615694994027289__s11.wav",
+     "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__am__12711615694994027289__s11.wav",
+     "ref": "c1_75",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "b30m",
+     "role": "eval_seen_word",
+     "filename": "common_voice_kab_17649642",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.625,
+     "per_ref": 0.5625,
+     "dur": 2.56,
+     "dur_ref": 1.52,
+     "act_ratio": 1.062,
+     "extra_repeats": 0,
+     "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_seen_word__common_voice_kab_17649642__s11.wav",
+     "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_seen_word__common_voice_kab_17649642__s11.wav",
+     "ref": "c1_75",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "b30m",
+     "role": "eval_seen_word",
+     "filename": "common_voice_kab_17614533",
+     "seed": 11,
+     "language": "kab",
+     "flags": [
+      "ending"
+     ],
+     "per": 0.6486486486486487,
+     "per_ref": 0.5945945945945946,
+     "dur": 2.8,
+     "dur_ref": 2.8,
+     "act_ratio": 1.0,
+     "extra_repeats": -1,
+     "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_seen_word__common_voice_kab_17614533__s11.wav",
+     "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_seen_word__common_voice_kab_17614533__s11.wav",
+     "ref": "c1_75",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "b30m",
+     "role": "eval_replay",
+     "filename": "tr__18438539782019733742",
+     "seed": 11,
+     "language": "tr",
+     "flags": [
+      "duration"
+     ],
+     "per": 0.5692307692307692,
+     "per_ref": 0.5384615384615384,
+     "dur": 6.0,
+     "dur_ref": 3.68,
+     "act_ratio": 1.63,
+     "extra_repeats": 0,
+     "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+     "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+     "ref": "c1_75",
+     "calibrated": false,
+     "uncalibrated_cues": []
+    },
+    {
+     "arm": "b30m",
+     "role": "eval_replay",
+     "filename": "xh__7555813308169067964",
+     "seed": 11,
+     "language": "xh",
+     "flags": [
+      "duration"
+     ],
+     "per": 0.2647058823529412,
+     "per_ref": 0.23529411764705882,
+     "dur": 6.08,
+     "dur_ref": 3.36,
+     "act_ratio": 1.842,
+     "extra_repeats": 0,
+     "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+     "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+     "ref": "c1_75",
+     "calibrated": true,
+     "uncalibrated_cues": []
+    }
+   ],
+   "per_language": {
+    "am": {
+     "n": 3,
+     "ending": 1,
+     "any": 2,
+     "duration": 1
+    },
+    "cs": {
+     "n": 3
+    },
+    "de": {
+     "n": 3,
+     "ending": 1,
+     "any": 1
+    },
+    "en": {
+     "n": 3
+    },
+    "es": {
+     "n": 3
+    },
+    "et": {
+     "n": 3
+    },
+    "fr": {
+     "n": 1
+    },
+    "ha": {
+     "n": 2
+    },
+    "hi": {
+     "n": 2,
+     "ending": 1,
+     "any": 1
+    },
+    "it": {
+     "n": 2,
+     "duration": 1,
+     "any": 1
+    },
+    "kab": {
+     "n": 72,
+     "ending": 9,
+     "any": 13,
+     "duration": 3,
+     "cap": 1
+    },
+    "ko": {
+     "n": 2
+    },
+    "lg": {
+     "n": 2
+    },
+    "nl": {
+     "n": 2
+    },
+    "pt": {
+     "n": 2,
+     "ending": 1,
+     "any": 1
+    },
+    "ru": {
+     "n": 2,
+     "duration": 1,
+     "any": 1
+    },
+    "rw": {
+     "n": 2
+    },
+    "sn": {
+     "n": 2,
+     "ending": 1,
+     "any": 1
+    },
+    "sw": {
+     "n": 1
+    },
+    "ta": {
+     "n": 48,
+     "ending": 1,
+     "any": 1
+    },
+    "tr": {
+     "n": 2,
+     "duration": 1,
+     "any": 1
+    },
+    "xh": {
+     "n": 2,
+     "duration": 1,
+     "any": 1
+    },
+    "yo": {
+     "n": 2,
+     "ending": 1,
+     "any": 1
+    },
+    "zu": {
+     "n": 2
+    }
+   },
+   "uncalibrated_cues_candidate_only": {
+    "loop": 3,
+    "stationary": 1
+   },
+   "uncalibrated_note": "repetition_check candidate cues: UNCALIBRATED triage signals, never a verdict",
+   "net_harm": {
+    "all": {
+     "n": 168,
+     "units": 168,
+     "net_harm": 0.006,
+     "ci95": [
+      -0.0655,
+      0.0714
+     ],
+     "cand_only": 25,
+     "ref_only": 24
+    },
+    "kab": {
+     "n": 72,
+     "units": 72,
+     "net_harm": 0.0,
+     "ci95": [
+      -0.125,
+      0.125
+     ],
+     "cand_only": 13,
+     "ref_only": 13
+    },
+    "replay": {
+     "n": 48,
+     "units": 48,
+     "net_harm": 0.0417,
+     "ci95": [
+      -0.1042,
+      0.1667
+     ],
+     "cand_only": 11,
+     "ref_only": 9
+    },
+    "ta": {
+     "n": 48,
+     "units": 48,
+     "net_harm": -0.0208,
+     "ci95": [
+      -0.0833,
+      0.0417
+     ],
+     "cand_only": 1,
+     "ref_only": 2
+    }
+   },
+   "harm_rule": "supported endpoint: upper 95 of net harm <= +.05"
+  }
+ },
+ "listen": [
+  {
+   "arm": "b30m",
+   "role": "eval_seen_word",
+   "filename": "tag_08288_00113055267",
+   "seed": 11,
+   "language": "ta",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5,
+   "per_ref": 0.3333333333333333,
+   "dur": 1.36,
+   "dur_ref": 1.2,
+   "act_ratio": 1.104,
+   "extra_repeats": 0,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__ta__eval_seen_word__tag_08288_00113055267__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__ta__eval_seen_word__tag_08288_00113055267__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_22340978",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.35294117647058826,
+   "per_ref": 0.4117647058823529,
+   "dur": 1.44,
+   "dur_ref": 1.52,
+   "act_ratio": 0.938,
+   "extra_repeats": -1,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_novel_word__common_voice_kab_22340978__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_novel_word__common_voice_kab_22340978__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_17415230",
+   "seed": 11,
+   "language": "kab",
+   "flags": [],
+   "uncalibrated_cues": [
+    "loop"
+   ],
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_twin__common_voice_kab_17415230__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_twin__common_voice_kab_17415230__s11.wav",
+   "ref": "c1_75"
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17422282",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.46296296296296297,
+   "per_ref": 0.5370370370370371,
+   "dur": 6.64,
+   "dur_ref": 4.24,
+   "act_ratio": 1.622,
+   "extra_repeats": -2,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_seen_word__common_voice_kab_17422282__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_seen_word__common_voice_kab_17422282__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_17802262",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.4782608695652174,
+   "per_ref": 0.5869565217391305,
+   "dur": 4.4,
+   "dur_ref": 4.64,
+   "act_ratio": 0.975,
+   "extra_repeats": -3,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_twin__common_voice_kab_17802262__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_twin__common_voice_kab_17802262__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_17447155",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.56,
+   "per_ref": 0.66,
+   "dur": 3.92,
+   "dur_ref": 4.24,
+   "act_ratio": 0.984,
+   "extra_repeats": 2,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_twin__common_voice_kab_17447155__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_twin__common_voice_kab_17447155__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_33336106",
+   "seed": 11,
+   "language": "kab",
+   "flags": [],
+   "uncalibrated_cues": [
+    "loop"
+   ],
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_seen_word__common_voice_kab_33336106__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_seen_word__common_voice_kab_33336106__s11.wav",
+   "ref": "c1_75"
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17649642",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.625,
+   "per_ref": 0.5625,
+   "dur": 2.56,
+   "dur_ref": 1.52,
+   "act_ratio": 1.062,
+   "extra_repeats": 0,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_seen_word__common_voice_kab_17649642__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_seen_word__common_voice_kab_17649642__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_17567782",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.34782608695652173,
+   "per_ref": 0.34782608695652173,
+   "dur": 4.48,
+   "dur_ref": 2.24,
+   "act_ratio": 1.943,
+   "extra_repeats": 0,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_twin__common_voice_kab_17567782__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_twin__common_voice_kab_17567782__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_17676144",
+   "seed": 11,
+   "language": "kab",
+   "flags": [],
+   "uncalibrated_cues": [
+    "loop",
+    "stationary"
+   ],
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_novel_word__common_voice_kab_17676144__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_novel_word__common_voice_kab_17676144__s11.wav",
+   "ref": "c1_75"
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_21430435",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.5555555555555556,
+   "per_ref": 0.5555555555555556,
+   "dur": 3.36,
+   "dur_ref": 1.52,
+   "act_ratio": 1.821,
+   "extra_repeats": -1,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_novel_word__common_voice_kab_21430435__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_novel_word__common_voice_kab_21430435__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17614533",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6486486486486487,
+   "per_ref": 0.5945945945945946,
+   "dur": 2.8,
+   "dur_ref": 2.8,
+   "act_ratio": 1.0,
+   "extra_repeats": -1,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_seen_word__common_voice_kab_17614533__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_seen_word__common_voice_kab_17614533__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_20158974",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "cap"
+   ],
+   "per": 0.5405405405405406,
+   "per_ref": 0.5135135135135135,
+   "dur": 30.0,
+   "dur_ref": 3.2,
+   "act_ratio": 0.898,
+   "extra_repeats": 1,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_twin__common_voice_kab_20158974__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_twin__common_voice_kab_20158974__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_22992979",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6521739130434783,
+   "per_ref": 0.5217391304347826,
+   "dur": 2.16,
+   "dur_ref": 2.24,
+   "act_ratio": 0.905,
+   "extra_repeats": -1,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_seen_word__common_voice_kab_22992979__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_seen_word__common_voice_kab_22992979__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_twin",
+   "filename": "common_voice_kab_17676141",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5769230769230769,
+   "per_ref": 0.6153846153846154,
+   "dur": 2.72,
+   "dur_ref": 2.56,
+   "act_ratio": 0.992,
+   "extra_repeats": 0,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_twin__common_voice_kab_17676141__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_twin__common_voice_kab_17676141__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_novel_word",
+   "filename": "common_voice_kab_17676158",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5555555555555556,
+   "per_ref": 0.4666666666666667,
+   "dur": 3.68,
+   "dur_ref": 3.76,
+   "act_ratio": 1.0,
+   "extra_repeats": 0,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_novel_word__common_voice_kab_17676158__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_novel_word__common_voice_kab_17676158__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_seen_word",
+   "filename": "common_voice_kab_17944752",
+   "seed": 11,
+   "language": "kab",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.6111111111111112,
+   "per_ref": 0.5,
+   "dur": 1.44,
+   "dur_ref": 1.36,
+   "act_ratio": 1.137,
+   "extra_repeats": 0,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_seen_word__common_voice_kab_17944752__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_seen_word__common_voice_kab_17944752__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_replay",
+   "filename": "am__12711615694994027289",
+   "seed": 11,
+   "language": "am",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.5681818181818182,
+   "per_ref": 0.5,
+   "dur": 3.84,
+   "dur_ref": 3.04,
+   "act_ratio": 0.966,
+   "extra_repeats": 1,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__am__12711615694994027289__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__am__12711615694994027289__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_replay",
+   "filename": "hi__4677670573856724171",
+   "seed": 11,
+   "language": "hi",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.4444444444444444,
+   "per_ref": 0.46296296296296297,
+   "dur": 4.16,
+   "dur_ref": 3.84,
+   "act_ratio": 1.064,
+   "extra_repeats": 0,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__hi__4677670573856724171__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__hi__4677670573856724171__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_replay",
+   "filename": "pt__10250_6390_000006",
+   "seed": 11,
+   "language": "pt",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.25925925925925924,
+   "per_ref": 0.38271604938271603,
+   "dur": 7.84,
+   "dur_ref": 7.04,
+   "act_ratio": 1.173,
+   "extra_repeats": 1,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__pt__10250_6390_000006__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__pt__10250_6390_000006__s11.wav",
+   "ref": "c1_75",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_replay",
+   "filename": "sn__11606447534536020645",
+   "seed": 11,
+   "language": "sn",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.31343283582089554,
+   "per_ref": 0.208955223880597,
+   "dur": 4.88,
+   "dur_ref": 4.96,
+   "act_ratio": 0.991,
+   "extra_repeats": 0,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__sn__11606447534536020645__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__sn__11606447534536020645__s11.wav",
+   "ref": "c1_75",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_replay",
+   "filename": "am__9938080025374703482",
+   "seed": 11,
+   "language": "am",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.42857142857142855,
+   "per_ref": 0.47619047619047616,
+   "dur": 6.8,
+   "dur_ref": 3.36,
+   "act_ratio": 2.061,
+   "extra_repeats": -1,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__am__9938080025374703482__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__am__9938080025374703482__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_replay",
+   "filename": "it__4261_2532_000014",
+   "seed": 11,
+   "language": "it",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.4342105263157895,
+   "per_ref": 0.5526315789473685,
+   "dur": 5.92,
+   "dur_ref": 3.04,
+   "act_ratio": 1.735,
+   "extra_repeats": -2,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__it__4261_2532_000014__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__it__4261_2532_000014__s11.wav",
+   "ref": "c1_75",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_replay",
+   "filename": "ru__common_voice_ru_20548777",
+   "seed": 11,
+   "language": "ru",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.5454545454545454,
+   "per_ref": 0.5757575757575758,
+   "dur": 2.64,
+   "dur_ref": 1.92,
+   "act_ratio": 1.396,
+   "extra_repeats": -1,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__ru__common_voice_ru_20548777__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_replay",
+   "filename": "tr__18438539782019733742",
+   "seed": 11,
+   "language": "tr",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.5692307692307692,
+   "per_ref": 0.5384615384615384,
+   "dur": 6.0,
+   "dur_ref": 3.68,
+   "act_ratio": 1.63,
+   "extra_repeats": 0,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__tr__18438539782019733742__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_replay",
+   "filename": "xh__7555813308169067964",
+   "seed": 11,
+   "language": "xh",
+   "flags": [
+    "duration"
+   ],
+   "per": 0.2647058823529412,
+   "per_ref": 0.23529411764705882,
+   "dur": 6.08,
+   "dur_ref": 3.36,
+   "act_ratio": 1.842,
+   "extra_repeats": 0,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__xh__7555813308169067964__s11.wav",
+   "ref": "c1_75",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_replay",
+   "filename": "yo__1921251132502180818",
+   "seed": 11,
+   "language": "yo",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.576271186440678,
+   "per_ref": 0.576271186440678,
+   "dur": 6.0,
+   "dur_ref": 5.68,
+   "act_ratio": 0.936,
+   "extra_repeats": -1,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__yo__1921251132502180818__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__yo__1921251132502180818__s11.wav",
+   "ref": "c1_75",
+   "calibrated": false,
+   "uncalibrated_cues": []
+  },
+  {
+   "arm": "b30m",
+   "role": "eval_replay",
+   "filename": "de__10191_8674_000003",
+   "seed": 11,
+   "language": "de",
+   "flags": [
+    "ending"
+   ],
+   "per": 0.09090909090909091,
+   "per_ref": 0.10606060606060606,
+   "dur": 6.48,
+   "dur_ref": 6.32,
+   "act_ratio": 1.008,
+   "extra_repeats": 0,
+   "file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z/dev_cand/wav/b30m__host__kab__eval_replay__de__10191_8674_000003__s11.wav",
+   "file_ref": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z/dev/wav/c1_75__host__kab__eval_replay__de__10191_8674_000003__s11.wav",
+   "ref": "c1_75",
+   "calibrated": true,
+   "uncalibrated_cues": []
+  }
+ ],
+ "stress": {}
+}

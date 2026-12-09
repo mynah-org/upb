@@ -1,0 +1,41 @@
+ADAPT GATE /home/gabriele/fable-upb-staging/regression/eos_repair/smoke/runs/SMK-eval-20261204T000000Z/gen  reference=base  adapted=ta  decides=lora4000eh
+
+== lora4000eh: FAIL flags=[] blocking=['1_content', '2_completeness', '5a_twin']
+  1 content      FAIL                       pooled 0.03754711989312824 ci [0.019003925273133944, 0.05610650633272259] n 460 voice -0.0038 cap -0.0301 over.10 ['de', 'es', 'fr', 'it', 'nl', 'pt']
+  2 completeness FAIL
+      empty                              FAIL          +0.025 [+0.013,+0.037] n_items=570  base 0.0
+      cap                                PASS          -0.026 [-0.037,-0.016] n_items=570  base 0.0263
+      long_trail_gt_0.6s                 PASS          -0.432 [-0.468,-0.396] n_items=570  base 0.4421
+      last_phone_missing_calibrated      FAIL          +0.263 [+0.149,+0.368] n_items=57  base 0.0702
+      frames_rel_replay                  FAIL          -0.275 [-0.310,-0.241] n_items=202  base None
+      last_phone_missing_exploratory     EXPLORATORY   +0.052 [+0.024,+0.078] n_items=513  base None
+  3 leakage      NOT_DETECTED (lower bound)   prompt classes {'independent_same_speaker': 736, 'continuation': 404}
+      echo_start                         NOT_DETECTED (lower bound) -0.010 [-0.017,-0.004] n_items=551  base 0.0149 model 0.0009
+      stit_leak_flag                     NOT_DETECTED (lower bound) -0.018 [-0.030,-0.009] n_items=570  base 0.0193 model 0.0009
+      stit_leak_mean                     REPORTED                   -0.011 [-0.015,-0.006] n_items=570  base None model None
+  4 onset        PASS          -0.035 [-0.132,+0.070] n_items=57 base 0.2544  (calibrated rows)
+      exploratory: am:-0.05 et:+0.06 ha:-0.10 hi:-0.10 ko:-0.06 lg:-0.20 nl:-0.11 pl:-0.25 pt:+0.05 ru:-0.07 rw:+0.17 sn:+0.05 sw:+0.00 ta:-0.08 tr:-0.07 xh:-0.10 yo:-0.05 zu:+0.06
+  5a a_twin_confusion       INCONCLUSIVE
+  5b b_prior_acquisitions   NOT_APPLICABLE
+  5c original languages NOT_MEASURED
+== lora4000: FAIL flags=[] blocking=['2_completeness', '5a_twin']
+  1 content      PASS                       pooled -0.015772851485533004 ci [-0.02866960527871011, -0.0031832537086974575] n 460 voice -0.0028 cap -0.028 over.10 []
+  2 completeness FAIL
+      empty                              FAIL          +0.012 [+0.004,+0.022] n_items=570  base 0.0
+      cap                                PASS          -0.025 [-0.036,-0.015] n_items=570  base 0.0263
+      long_trail_gt_0.6s                 PASS          -0.374 [-0.409,-0.337] n_items=570  base 0.4421
+      last_phone_missing_calibrated      PASS          +0.000 [-0.035,+0.035] n_items=57  base 0.0702
+      frames_rel_replay                  PASS          +0.028 [-0.030,+0.096] n_items=202  base None
+      last_phone_missing_exploratory     EXPLORATORY   +0.025 [-0.002,+0.051] n_items=513  base None
+  3 leakage      NOT_DETECTED (lower bound)   prompt classes {'independent_same_speaker': 736, 'continuation': 404}
+      echo_start                         NOT_DETECTED (lower bound) -0.009 [-0.016,-0.004] n_items=564  base 0.0149 model 0.0018
+      stit_leak_flag                     NOT_DETECTED (lower bound) -0.018 [-0.030,-0.009] n_items=570  base 0.0193 model 0.0009
+      stit_leak_mean                     REPORTED                   -0.010 [-0.015,-0.006] n_items=570  base None model None
+  4 onset        PASS          -0.044 [-0.140,+0.061] n_items=57 base 0.2544  (calibrated rows)
+      exploratory: am:-0.05 et:+0.06 ha:+0.00 hi:-0.10 ko:-0.06 lg:-0.20 nl:-0.17 pl:-0.30 pt:+0.05 ru:-0.07 rw:+0.17 sn:+0.00 sw:+0.00 ta:-0.10 tr:-0.07 xh:-0.10 yo:+0.00 zu:+0.11
+  5a a_twin_confusion       INCONCLUSIVE
+  5b b_prior_acquisitions   NOT_APPLICABLE
+  5c original languages NOT_MEASURED
+
+GATE FAIL flags=[]
+limitations: Tamil probe interval treats tokens as independent (anti-conservative); Kabyle interval combines two unpaired item-bootstrap intervals (conservative); contrast preservation of the 23 original languages NOT_MEASURED (no validated probe); leakage detectors uncalibrated: 'NOT_DETECTED' is a lower bound, not evidence of absence; no listening; recogniser and probes only; onset / last-phone decide on calibrated languages only (few items per run); trailing silence is an energy-based estimate (STIT trail_s_est)

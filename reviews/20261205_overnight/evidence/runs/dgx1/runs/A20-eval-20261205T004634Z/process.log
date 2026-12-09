@@ -1,0 +1,31 @@
+{
+  "id": "A20-eval",
+  "worker": "dgx1",
+  "run_id": "A20-eval-20261205T004634Z",
+  "started_at": "2026-12-04T23:46:34.859541+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a20/a20_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-eval-20261205T004634Z",
+  "env_keys": [],
+  "timeout_s": 7200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx1/a20/a20_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-eval-20261205T004634Z
+
+backbones held=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-train-held-20261204T234316Z/train/delta_001500.safetensors ceil=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-train-ceiling-20261204T235809Z/train/delta_001500.safetensors
+encoders fac=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-enc-ho-20261205T001121Z shuf=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-enc-sh-20261205T002310Z facc=/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/A20-enc-ceil-20261205T003455Z ifaces held=table,upb,fac,shuf ceil=table,facc skipped:
+PREFLIGHT_OK
+{
+ "status": "COMPLETE",
+ "stage": "gpu",
+ "gates": {
+  "ceil": "PASS",
+  "held": "PASS"
+ },
+ "skipped_encoders": [],
+ "gpu_stage_s": 1636,
+ "note": "CPU probe scoring + readout detached (a20_score.sh); verdict in regression/weekend_dgx1/a20/A20.{txt,json}"
+}JOB_DONE

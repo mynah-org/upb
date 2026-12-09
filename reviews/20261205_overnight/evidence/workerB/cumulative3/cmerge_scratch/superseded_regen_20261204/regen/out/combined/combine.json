@@ -1,0 +1,44 @@
+{
+ "sources": [
+  {
+   "model": "base",
+   "source": "/home/gabriele/fable-upb-staging/regression/cumulative3/smoke/regen/gen/regen_ta/gen",
+   "source_model": "base",
+   "records": 6,
+   "records_without_transcript": 0,
+   "items_expected": 340
+  },
+  {
+   "model": "base",
+   "source": "/home/gabriele/fable-upb-staging/regression/cumulative3/smoke/regen/gen/regen_kab/gen",
+   "source_model": "base",
+   "records": 8,
+   "records_without_transcript": 0,
+   "items_expected": 1346
+  },
+  {
+   "model": "ta_orig",
+   "source": "/home/gabriele/fable-upb-staging/regression/cumulative3/smoke/regen/gen/regen_ta/gen",
+   "source_model": "lora4000",
+   "records": 6,
+   "records_without_transcript": 0,
+   "items_expected": 340
+  },
+  {
+   "model": "kab_orig",
+   "source": "/home/gabriele/fable-upb-staging/regression/cumulative3/smoke/regen/gen/regen_kab/gen",
+   "source_model": "t4000",
+   "records": 8,
+   "records_without_transcript": 0,
+   "items_expected": 1346
+  },
+  {
+   "model": "cmerge",
+   "source": "/home/gabriele/fable-upb-staging/regression/cumulative3/smoke/regen/Gsmall/gen",
+   "source_model": "cmerge",
+   "records": 14,
+   "records_without_transcript": 0,
+   "items_expected": 1686
+  }
+ ]
+}

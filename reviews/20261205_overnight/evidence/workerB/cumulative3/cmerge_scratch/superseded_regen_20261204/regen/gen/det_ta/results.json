@@ -1,0 +1,119 @@
+{
+ "status": "COMPLETE",
+ "schema": "upb-acquisition-free-running/1+u7",
+ "effective_config": {
+  "temp": 0.3,
+  "cfg": 2.0,
+  "eos_threshold": -1.0,
+  "eos_countdown": 1,
+  "n_steps": 1,
+  "max_frames": 20,
+  "voice_sec": 5.0
+ },
+ "serving_defaults": {
+  "temp": 0.3,
+  "cfg": 2.0,
+  "eos_threshold": -1.0,
+  "eos_countdown": 1,
+  "n_steps": 1,
+  "max_frames": 375,
+  "voice_sec": 5.0
+ },
+ "base_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+ "items": "/home/gabriele/fable-upb-staging/regression/cumulative3/smoke/regen/gen/parity_ta.json",
+ "models": {
+  "cmerge": {
+   "path": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/CMERGE-gen-20261204T164756Z/merge/delta_cmerge.safetensors",
+   "step": 4000,
+   "plan_sha256": "none (research merge; evaluated with u7_gen.py, no plan guard)",
+   "arm": "cmerge"
+  }
+ },
+ "seeds": [
+  11
+ ],
+ "conds": [
+  "host"
+ ],
+ "stopped": null,
+ "not_generated": [],
+ "generation_s": 13.8,
+ "references": [
+  {
+   "filename": "taf_07064_01517441626",
+   "language": "ta",
+   "ipa": "vˈenizˌʉveːlˌaːvil ˈanaɪvˌʌɹʉkkʉm vˈiːɖʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01517441626.wav",
+   "target": {
+    "ref_index": 14,
+    "want": "l",
+    "avoid": "ɭ"
+   }
+  },
+  {
+   "filename": "tag_07879_01780930511",
+   "language": "ta",
+   "ipa": "kˈaːlirˌʉdib pˈoːʈʈiɡˌʌɭil ˈard͡ʒenɖˌinaː pˈʌɹaːɡˌʉveː ˈaɳiɡʌɭ tˈoːlvi",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_01780930511.wav",
+   "target": {
+    "ref_index": 47,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  }
+ ],
+ "records": [
+  {
+   "condition": "cmerge@eval_twin",
+   "model": "cmerge",
+   "role": "eval_twin",
+   "filename": "taf_07064_01517441626",
+   "language": "ta",
+   "speaker": "ta-taf07064",
+   "ipa": "vˈenizˌʉveːlˌaːvil ˈanaɪvˌʌɹʉkkʉm vˈiːɖʉ",
+   "seed": 11,
+   "file": "wav/cmerge__host__ta__eval_twin__taf_07064_01517441626__s11.wav",
+   "frames": 20,
+   "hit_max_frames": true,
+   "duration_s": 1.6,
+   "elapsed_s": 6.142,
+   "system": "cmerge+table",
+   "condition_h1": "host",
+   "text_id": "ta__eval_twin__taf_07064_01517441626",
+   "voice": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00933471641.wav",
+   "tag": null,
+   "voice_cond": "host",
+   "target": {
+    "ref_index": 14,
+    "want": "l",
+    "avoid": "ɭ"
+   }
+  },
+  {
+   "condition": "cmerge@eval_seen_word",
+   "model": "cmerge",
+   "role": "eval_seen_word",
+   "filename": "tag_07879_01780930511",
+   "language": "ta",
+   "speaker": "ta-tag07879",
+   "ipa": "kˈaːlirˌʉdib pˈoːʈʈiɡˌʌɭil ˈard͡ʒenɖˌinaː pˈʌɹaːɡˌʉveː ˈaɳiɡʌɭ tˈoːlvi",
+   "seed": 11,
+   "file": "wav/cmerge__host__ta__eval_seen_word__tag_07879_01780930511__s11.wav",
+   "frames": 20,
+   "hit_max_frames": true,
+   "duration_s": 1.6,
+   "elapsed_s": 6.543,
+   "system": "cmerge+table",
+   "condition_h1": "host",
+   "text_id": "ta__eval_seen_word__tag_07879_01780930511",
+   "voice": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_07879_02019527321.wav",
+   "tag": null,
+   "voice_cond": "host",
+   "target": {
+    "ref_index": 47,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  }
+ ]
+}

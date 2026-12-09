@@ -1,0 +1,55 @@
+{
+  "id": "K1-kab1b-eval-2",
+  "worker": "dgx2",
+  "run_id": "K1-kab1b-eval-2-20261204T022144Z",
+  "started_at": "2026-12-04T01:21:44.094625+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "NL=/home/gabriele/fable-upb-staging/run/kab1b ITEMS=120 DELTAS='lora4000=K1-kab1b-lora:004000 replay4000=K1-kab1b-replay_only:004000 table4000=K1-kab1b-table_only:004000' bash /home/gabriele/fable-upb-staging/jobs/ta2_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-eval-2-20261204T022144Z",
+  "env_keys": [],
+  "timeout_s": 10800,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ NL=/home/gabriele/fable-upb-staging/run/kab1b ITEMS=120 DELTAS='lora4000=K1-kab1b-lora:004000 replay4000=K1-kab1b-replay_only:004000 table4000=K1-kab1b-table_only:004000' bash /home/gabriele/fable-upb-staging/jobs/ta2_eval.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-eval-2-20261204T022144Z
+
+PREFLIGHT_OK
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+    "base",
+    "lora4000",
+    "replay4000",
+    "table4000"
+  ],
+  "effective_config": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0
+  }
+}
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+    }
+  }
+}
+ },
+ "interpretation": "Free phone recognition. PER deltas are paired on identical items; absolute PER is bounded below by the real-speech floor of the language. A target rate is meaningful only where contrast_usable is true."
+}
+{
+ "cells": 104,
+ "deltas": 234
+}

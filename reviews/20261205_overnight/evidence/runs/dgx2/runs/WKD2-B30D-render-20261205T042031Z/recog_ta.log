@@ -1,0 +1,49 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+{
+  "status": "INVALID_EVALUATOR",
+  "real_speech_floor": {
+    "ta": {
+      "per": 0.47108300945530485,
+      "mean_utterance_per": 0.4638229267924306,
+      "ci95_utterance_per": [
+        0.4545154352177532,
+        0.47268804891189337
+      ],
+      "utterances": 300
+    }
+  },
+  "real_speech_contrast": {},
+  "valid_languages": {
+    "ta": false
+  },
+  "by_condition_language": {
+    "ta_orig@distill_target|ta": {
+      "per": 0.48607702976635014,
+      "mean_utterance_per": 0.4858825424417345,
+      "ci95_utterance_per": [
+        0.4739927539755482,
+        0.49737509037431127
+      ],
+      "utterances": 150,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    },
+    "ta_orig@distill_twin|ta": {
+      "per": 0.45283498601576405,
+      "mean_utterance_per": 0.4486351098539912,
+      "ci95_utterance_per": [
+        0.4361218794015742,
+        0.46188959573687555
+      ],
+      "utterances": 150,
+      "hit_max_frames_rate": 0.0,
+      "valid": false
+    }
+  },
+  "paired_per_delta": {}
+}

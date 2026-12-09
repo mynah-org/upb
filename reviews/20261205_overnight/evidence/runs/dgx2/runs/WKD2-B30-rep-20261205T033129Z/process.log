@@ -1,0 +1,37 @@
+{
+  "id": "WKD2-B30-rep",
+  "worker": "dgx2",
+  "run_id": "WKD2-B30-rep-20261205T033129Z",
+  "started_at": "2026-12-05T02:31:29.929847+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30-rep-20261205T033129Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2b.json WKD2-B30M-readout-L2 14400 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b30_rep.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30-rep-20261205T033129Z",
+  "env_keys": [],
+  "timeout_s": 18000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/wk_wait.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30-rep-20261205T033129Z /home/gabriele/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/persistent_dgx2b.json WKD2-B30M-readout-L2 14400 -- bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b30_rep.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30-rep-20261205T033129Z
+
+2026-12-05T02:31:29Z prerequisite WKD2-B30M-readout-L2 = PASS after 0 s
+cap ok: used 255 + need 40 <= 585
+REPLICATE b30m targeted c1_75
+INIT_BUILT d8b32ff2cc5bc5100a9c41f64ae4509b8ffc4a075f9070cc9408be2459e0d849
+DRY /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30-rep-20261205T033129Z/dry_targeted/dry_run.json True {'target': 600, 'replay': 480} 10394624 0.0 PASS
+PREFLIGHT_OK
+EXPORT rep300 {"train_delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30-rep-20261205T033129Z/train_targeted/delta_000300.safetensors", "init": "c1_75", "parity_max_abs": 4.76837158203125e-07, "parity": "PASS", "sha256": "4a5f0b4290d7c85d05c75d0c914dda8f346cc3da0c378f1b5408047664d9c1e9"}
+EXPORT rep600 {"train_delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30-rep-20261205T033129Z/train_targeted/delta_000600.safetensors", "init": "c1_75", "parity_max_abs": 4.76837158203125e-07, "parity": "PASS", "sha256": "1b5406810a7dc595f8ff59b3f866fab06179a3b6ed3c0ee7f305222dfb5e0509"}
+TIE PASS 36 / 36
+{
+ "status": "COMPLETE",
+ "slot": "B30REP",
+ "replicate": "b30m",
+ "plan": "targeted",
+ "seed": 20261202,
+ "init": "c1_75",
+ "tie": "PASS",
+ "label": "RESEARCH_ONLY_EOS_LIMITED"
+}JOB_DONE
+GPU_MINUTES 12

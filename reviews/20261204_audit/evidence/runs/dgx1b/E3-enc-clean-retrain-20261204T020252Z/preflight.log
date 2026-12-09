@@ -1,0 +1,117 @@
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+{
+  "status": "DRY_RUN_OK",
+  "arm": "contextual_factorized",
+  "cpe_parameters": 894209,
+  "initial_eval": {
+    "step": 0,
+    "all/true_lang": {
+      "total": 0.14670402868227525,
+      "z_mse": 0.02517308210107413,
+      "layer_mse": 0.02898316928608851,
+      "flow": 0.4014417902989821,
+      "eos": 0.06678915105082772,
+      "aux_probe": 0.0,
+      "mean_seg_len": 56.89090922962536,
+      "mean_unigram_len": 48.654545454545456,
+      "rows": 55,
+      "attention": {
+        "mean_norm_text_entropy": 0.8960174831251303,
+        "mean_text_attention_mass": 0.18010205405880697,
+        "samples": 192
+      },
+      "z_mse_over_wrong_text": 1.0509709100625075,
+      "z_mse_wrong_text": 0.023952215860643507
+    },
+    "all/null_lang": {
+      "total": 0.14670402868227525,
+      "z_mse": 0.02517308210107413,
+      "layer_mse": 0.02898316928608851,
+      "flow": 0.4014417902989821,
+      "eos": 0.06678915105082772,
+      "aux_probe": 0.0,
+      "mean_seg_len": 56.89090922962536,
+      "mean_unigram_len": 48.654545454545456,
+      "rows": 55,
+      "attention": {
+        "mean_norm_text_entropy": 0.8960174831251303,
+        "mean_text_attention_mass": 0.18010205405880697,
+        "samples": 192
+      }
+    },
+    "all/wrong_lang": {
+      "total": 0.14670402868227525,
+      "z_mse": 0.02517308210107413,
+      "layer_mse": 0.02898316928608851,
+      "flow": 0.4014417902989821,
+      "eos": 0.06678915105082772,
+      "aux_probe": 0.0,
+      "mean_seg_len": 56.89090922962536,
+      "mean_unigram_len": 48.654545454545456,
+      "rows": 55,
+      "attention": {
+        "mean_norm_text_entropy": 0.8960174831251303,
+        "mean_text_attention_mass": 0.18010205405880697,
+        "samples": 192
+      }
+    }
+  },
+  "final_eval": {
+    "step": 0,
+    "all/true_lang": {
+      "total": 0.14670402868227525,
+      "z_mse": 0.02517308210107413,
+      "layer_mse": 0.02898316928608851,
+      "flow": 0.4014417902989821,
+      "eos": 0.06678915105082772,
+      "aux_probe": 0.0,
+      "mean_seg_len": 56.89090922962536,
+      "mean_unigram_len": 48.654545454545456,
+      "rows": 55,
+      "attention": {
+        "mean_norm_text_entropy": 0.8960174831251303,
+        "mean_text_attention_mass": 0.18010205405880697,
+        "samples": 192
+      },
+      "z_mse_over_wrong_text": 1.0509709100625075,
+      "z_mse_wrong_text": 0.023952215860643507
+    },
+    "all/null_lang": {
+      "total": 0.14670402868227525,
+      "z_mse": 0.02517308210107413,
+      "layer_mse": 0.02898316928608851,
+      "flow": 0.4014417902989821,
+      "eos": 0.06678915105082772,
+      "aux_probe": 0.0,
+      "mean_seg_len": 56.89090922962536,
+      "mean_unigram_len": 48.654545454545456,
+      "rows": 55,
+      "attention": {
+        "mean_norm_text_entropy": 0.8960174831251303,
+        "mean_text_attention_mass": 0.18010205405880697,
+        "samples": 192
+      }
+    },
+    "all/wrong_lang": {
+      "total": 0.14670402868227525,
+      "z_mse": 0.02517308210107413,
+      "layer_mse": 0.02898316928608851,
+      "flow": 0.4014417902989821,
+      "eos": 0.06678915105082772,
+      "aux_probe": 0.0,
+      "mean_seg_len": 56.89090922962536,
+      "mean_unigram_len": 48.654545454545456,
+      "rows": 55,
+      "attention": {
+        "mean_norm_text_entropy": 0.8960174831251303,
+        "mean_text_attention_mass": 0.18010205405880697,
+        "samples": 192
+      }
+    }
+  }
+}

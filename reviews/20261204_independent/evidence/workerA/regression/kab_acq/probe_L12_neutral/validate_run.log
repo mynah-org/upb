@@ -1,0 +1,81 @@
+ðˤ|ð rc=0
+stit contrast_validate :
+  context  status      auc    ci95            null_p99  unseen_word  unseen_group
+  *        rejected    0.959  [0.945, 0.969]  0.629     0.887        0.898       
+  final    validated   0.952  [0.905, 0.966]  0.553     0.856        0.866       
+  initial  not_tested  None   None            None      None         None        
+  medial   validated   0.952  [0.928, 0.971]  0.563     0.891        0.902       
+VERDICT: PASS
+Next step: nothing blocks; INFO lines are for reading only.
+ħ|h rc=0
+stit contrast_validate :
+  context  status      auc    ci95            null_p99  unseen_word  unseen_group
+  *        validated   0.974  [0.943, 0.997]  0.601     0.941        0.906       
+  final    not_tested  None   None            None      None         None        
+  initial  not_tested  None   None            None      None         None        
+  medial   validated   0.982  [0.951, 0.999]  0.582     0.94         0.904       
+VERDICT: PASS
+Next step: nothing blocks; INFO lines are for reading only.
+ħ|χ rc=0
+stit contrast_validate :
+  context  status      auc   ci95          null_p99  unseen_word  unseen_group
+  *        validated   1.0   [1.0, 1.0]    0.582     0.989        0.991       
+  final    not_tested  None  None          None      None         None        
+  initial  validated   1.0   [1.0, 1.0]    0.633     0.985        0.962       
+  medial   validated   1.0   [0.999, 1.0]  0.57      0.985        0.988       
+VERDICT: PASS
+Next step: nothing blocks; INFO lines are for reading only.
+q|k rc=0
+stit contrast_validate :
+  context  status      auc    ci95          null_p99  unseen_word  unseen_group
+  *        validated   1.0    [0.999, 1.0]  0.572     0.983        0.979       
+  final    validated   0.995  [0.984, 1.0]  0.625     0.907        0.914       
+  initial  not_tested  None   None          None      None         None        
+  medial   validated   1.0    [1.0, 1.0]    0.554     0.993        0.995       
+VERDICT: PASS
+Next step: nothing blocks; INFO lines are for reading only.
+sˤ|s rc=0
+stit contrast_validate :
+  context  status      auc    ci95            null_p99  unseen_word  unseen_group
+  *        validated   0.928  [0.877, 0.963]  0.591     0.861        0.82        
+  final    not_tested  None   None            None      None         None        
+  initial  not_tested  None   None            None      None         None        
+  medial   validated   0.931  [0.878, 0.969]  0.6       0.849        0.811       
+VERDICT: PASS
+Next step: nothing blocks; INFO lines are for reading only.
+tˤ|t rc=0
+stit contrast_validate :
+  context  status      auc    ci95          null_p99  unseen_word  unseen_group
+  *        rejected    0.998  [0.996, 1.0]  0.869     0.963        0.961       
+  final    not_tested  None   None          None      None         None        
+  initial  not_tested  None   None          None      None         None        
+  medial   not_tested  None   None          None      None         None        
+VERDICT: WARNING
+Next step: training may proceed; read the WARNING lines and their '->' actions, and record why they are acceptable.
+zˤ|z rc=0
+stit contrast_validate :
+  context  status      auc    ci95            null_p99  unseen_word  unseen_group
+  *        validated   0.976  [0.957, 0.99]   0.567     0.943        0.927       
+  final    not_tested  None   None            None      None         None        
+  initial  validated   0.978  [0.928, 1.0]    0.655     0.899        0.888       
+  medial   validated   0.975  [0.952, 0.991]  0.587     0.93         0.926       
+VERDICT: PASS
+Next step: nothing blocks; INFO lines are for reading only.
+ʕ|ħ rc=0
+stit contrast_validate :
+  context  status      auc    ci95            null_p99  unseen_word  unseen_group
+  *        validated   0.998  [0.996, 0.999]  0.578     0.968        0.976       
+  final    not_tested  None   None            None      None         None        
+  initial  validated   0.997  [0.992, 1.0]    0.607     0.924        0.937       
+  medial   validated   0.998  [0.995, 1.0]    0.561     0.978        0.981       
+VERDICT: PASS
+Next step: nothing blocks; INFO lines are for reading only.
+ʕ|ʁ rc=0
+stit contrast_validate :
+  context  status      auc    ci95            null_p99  unseen_word  unseen_group
+  *        rejected    0.991  [0.986, 0.995]  0.67      0.955        0.947       
+  final    not_tested  None   None            None      None         None        
+  initial  validated   0.99   [0.972, 0.998]  0.612     0.956        0.95        
+  medial   validated   0.995  [0.991, 0.998]  0.561     0.963        0.969       
+VERDICT: PASS
+Next step: nothing blocks; INFO lines are for reading only.

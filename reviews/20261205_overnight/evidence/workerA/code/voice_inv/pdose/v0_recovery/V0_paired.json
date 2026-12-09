@@ -1,0 +1,138 @@
+{
+ "summary": {
+  "kab+HOtogon|ð|medial": {
+   "transitions": {
+    "0->0": 45,
+    "0->1": 11,
+    "1->1": 3
+   },
+   "paired_delta": {
+    "value": 0.1827,
+    "ci95": [
+     0.0882,
+     0.2981
+    ],
+    "n_items": 52,
+    "n_speakers": 48
+   }
+  },
+  "kab+HOtogon|ð|final": {
+   "transitions": {
+    "0->1": 23,
+    "0->0": 103,
+    "1->1": 1
+   },
+   "paired_delta": {
+    "value": 0.1743,
+    "ci95": [
+     0.1075,
+     0.2471
+    ],
+    "n_items": 109,
+    "n_speakers": 93
+   }
+  },
+  "kab+HOtogoff|ðˤ|medial": {
+   "transitions": {
+    "0->0": 56,
+    "1->0": 20,
+    "1->1": 4
+   },
+   "paired_delta": {
+    "value": -0.2532,
+    "ci95": [
+     -0.3526,
+     -0.16
+    ],
+    "n_items": 77,
+    "n_speakers": 71
+   }
+  },
+  "kab+HOtogoff|ðˤ|final": {
+   "transitions": {
+    "0->0": 80,
+    "1->0": 41,
+    "1->1": 5
+   },
+   "paired_delta": {
+    "value": -0.3277,
+    "ci95": [
+     -0.416,
+     -0.2421
+    ],
+    "n_items": 119,
+    "n_speakers": 106
+   }
+  },
+  "kab+HOshuf|ð|medial": {
+   "transitions": {
+    "0->0": 55,
+    "0->1": 1,
+    "1->1": 2,
+    "1->0": 1
+   },
+   "paired_delta": {
+    "value": -0.0096,
+    "ci95": [
+     -0.06,
+     0.0208
+    ],
+    "n_items": 52,
+    "n_speakers": 48
+   }
+  },
+  "kab+HOshuf|ð|final": {
+   "transitions": {
+    "0->0": 124,
+    "0->1": 2,
+    "1->1": 1
+   },
+   "paired_delta": {
+    "value": 0.0138,
+    "ci95": [
+     0.0,
+     0.0385
+    ],
+    "n_items": 109,
+    "n_speakers": 93
+   }
+  },
+  "kab+HOshuf|ðˤ|medial": {
+   "transitions": {
+    "0->0": 55,
+    "1->0": 22,
+    "1->1": 2,
+    "0->1": 1
+   },
+   "paired_delta": {
+    "value": -0.2597,
+    "ci95": [
+     -0.3659,
+     -0.1558
+    ],
+    "n_items": 77,
+    "n_speakers": 71
+   }
+  },
+  "kab+HOshuf|ðˤ|final": {
+   "transitions": {
+    "0->0": 80,
+    "1->1": 9,
+    "1->0": 37
+   },
+   "paired_delta": {
+    "value": -0.2941,
+    "ci95": [
+     -0.3792,
+     -0.2131
+    ],
+    "n_items": 119,
+    "n_speakers": 106
+   }
+  }
+ },
+ "reproduction": {
+  "cells_identical": true,
+  "n_cells": 990
+ }
+}

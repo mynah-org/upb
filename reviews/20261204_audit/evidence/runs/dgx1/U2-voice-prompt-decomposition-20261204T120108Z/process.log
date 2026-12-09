@@ -1,0 +1,23 @@
+{
+  "id": "U2-voice-prompt-decomposition",
+  "worker": "dgx1",
+  "run_id": "U2-voice-prompt-decomposition-20261204T120108Z",
+  "started_at": "2026-12-04T11:01:08.536422+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/reuse_u2/u2_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/U2-voice-prompt-decomposition-20261204T120108Z",
+  "env_keys": [],
+  "timeout_s": 16200,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/reuse_u2/u2_job.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/U2-voice-prompt-decomposition-20261204T120108Z
+
+scrambled files 250 missing 0
+9aac0eb6b49bf667
+765df16bc95db2c1
+3628631250a5c3c9
+24735857b88ee413
+JOB_DONE

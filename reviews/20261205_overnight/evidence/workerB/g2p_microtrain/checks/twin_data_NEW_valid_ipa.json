@@ -1,0 +1,86 @@
+{
+ "old": "/home/gabriele/frankenstein-lab/phon/pilot_xhsn/arms/N/valid_ipa.jsonl",
+ "new": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/data_NEW/valid_ipa.jsonl",
+ "lines": 192,
+ "changed_langs": [
+  "am",
+  "ha",
+  "lg",
+  "rw",
+  "sn",
+  "sw",
+  "xh",
+  "yo",
+  "zu"
+ ],
+ "by_lang": {
+  "?": {
+   "rows": 34
+  },
+  "am": {
+   "rows": 9,
+   "transcript_changed": 3
+  },
+  "cs": {
+   "rows": 9
+  },
+  "en": {
+   "rows": 9
+  },
+  "et": {
+   "rows": 9
+  },
+  "ha": {
+   "rows": 9,
+   "transcript_changed": 7
+  },
+  "hi": {
+   "rows": 9
+  },
+  "it": {
+   "rows": 5
+  },
+  "ko": {
+   "rows": 9
+  },
+  "lg": {
+   "rows": 9,
+   "transcript_changed": 2
+  },
+  "nl": {
+   "rows": 9
+  },
+  "pl": {
+   "rows": 9
+  },
+  "pt": {
+   "rows": 9
+  },
+  "ru": {
+   "rows": 9
+  },
+  "rw": {
+   "rows": 9,
+   "transcript_changed": 5
+  },
+  "sw": {
+   "rows": 9,
+   "transcript_changed": 9
+  },
+  "tr": {
+   "rows": 9
+  },
+  "yo": {
+   "rows": 9,
+   "transcript_changed": 9
+  },
+  "zu": {
+   "rows": 9,
+   "transcript_changed": 9
+  }
+ },
+ "examples": [],
+ "hard_failures": [],
+ "line_count_or_path_failure": false,
+ "verdict": "PASS"
+}

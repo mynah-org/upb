@@ -1,0 +1,68 @@
+0 1176
+100 1176
+200 1176
+300 1176
+400 1176
+500 1176
+600 1176
+700 1176
+800 1176
+900 1176
+1000 1176
+1100 1176
+
+ɭ|l  layer 12  held-out AUC 0.938  USABLE
+  base+access_flowɭ seen_ 0.75 (n 79)  ɭ novel 0.79 (n 33)  l seen_ 0.16 (n 204)  l novel 0.22 (n 32)
+  base+access_tableɭ seen_ 0.77 (n 79)  ɭ novel 0.82 (n 33)  l seen_ 0.18 (n 204)  l novel 0.09 (n 33)
+  base+realign_taɭ seen_ 0.71 (n 80)  ɭ novel 0.85 (n 34)  l seen_ 0.13 (n 200)  l novel 0.17 (n 30)
+  lora4000+access_flowɭ seen_ 0.79 (n 70)  ɭ novel 0.79 (n 34)  l seen_ 0.11 (n 198)  l novel 0.11 (n 27)
+  lora4000+access_tableɭ seen_ 0.73 (n 73)  ɭ novel 0.81 (n 31)  l seen_ 0.12 (n 197)  l novel 0.16 (n 32)
+  lora4000+realign_taɭ seen_ 0.70 (n 81)  ɭ novel 0.94 (n 31)  l seen_ 0.10 (n 201)  l novel 0.12 (n 34)
+  lora4000+tableɭ seen_ 0.74 (n 81)  ɭ novel 0.88 (n 34)  l seen_ 0.13 (n 201)  l novel 0.14 (n 28)
+  lora4000+upb  ɭ seen_ 0.79 (n 79)  ɭ novel 0.88 (n 32)  l seen_ 0.13 (n 195)  l novel 0.23 (n 30)
+  real_speech   ɭ seen_ 0.73 (n 82)  ɭ novel 0.87 (n 30)  l seen_ 0.08 (n 210)  l novel 0.10 (n 31)
+
+ʈ|t  layer 12  held-out AUC 0.993  USABLE
+  base+access_flowʈ seen_ 0.78 (n 64)  ʈ novel 0.78 (n 27)  t seen_ 0.04 (n 277)  t novel 0.00 (n 43)
+  base+access_tableʈ seen_ 0.81 (n 63)  ʈ novel 0.72 (n 25)  t seen_ 0.01 (n 274)  t novel 0.00 (n 44)
+  base+realign_taʈ seen_ 0.70 (n 74)  ʈ novel 0.58 (n 31)  t seen_ 0.03 (n 274)  t novel 0.00 (n 41)
+  lora4000+access_flowʈ seen_ 0.84 (n 58)  ʈ novel 0.92 (n 26)  t seen_ 0.08 (n 279)  t novel 0.15 (n 41)
+  lora4000+access_tableʈ seen_ 0.89 (n 65)  ʈ novel 0.83 (n 29)  t seen_ 0.06 (n 275)  t novel 0.07 (n 43)
+  lora4000+realign_taʈ seen_ 0.92 (n 64)  ʈ novel 0.89 (n 28)  t seen_ 0.03 (n 275)  t novel 0.00 (n 41)
+  lora4000+tableʈ seen_ 0.92 (n 66)  ʈ novel 0.85 (n 26)  t seen_ 0.04 (n 272)  t novel 0.05 (n 43)
+  lora4000+upb  ʈ seen_ 0.92 (n 60)  ʈ novel 0.91 (n 22)  t seen_ 0.04 (n 280)  t novel 0.07 (n 43)
+  real_speech   ʈ seen_ 0.96 (n 55)  ʈ novel 0.96 (n 25)  t seen_ 0.01 (n 274)  t novel 0.05 (n 41)
+
+ɖ|d  layer 12  held-out AUC 0.999  USABLE
+  base+access_flowɖ seen_ 0.96 (n 129)  ɖ novel 0.95 (n 38)  d seen_ 0.00 (n 236)  d novel 0.00 (n 34)
+  base+access_tableɖ seen_ 0.93 (n 135)  ɖ novel 0.92 (n 37)  d seen_ 0.01 (n 242)  d novel 0.00 (n 33)
+  base+realign_taɖ seen_ 0.76 (n 130)  ɖ novel 0.72 (n 39)  d seen_ 0.03 (n 240)  d novel 0.00 (n 34)
+  lora4000+access_flowɖ seen_ 0.94 (n 124)  ɖ novel 0.93 (n 29)  d seen_ 0.04 (n 232)  d novel 0.03 (n 32)
+  lora4000+access_tableɖ seen_ 0.97 (n 124)  ɖ novel 0.93 (n 28)  d seen_ 0.01 (n 239)  d novel 0.06 (n 32)
+  lora4000+realign_taɖ seen_ 0.93 (n 136)  ɖ novel 0.94 (n 36)  d seen_ 0.02 (n 240)  d novel 0.00 (n 32)
+  lora4000+tableɖ seen_ 0.96 (n 132)  ɖ novel 0.94 (n 36)  d seen_ 0.01 (n 241)  d novel 0.00 (n 34)
+  lora4000+upb  ɖ seen_ 0.95 (n 125)  ɖ novel 0.94 (n 35)  d seen_ 0.01 (n 241)  d novel 0.00 (n 33)
+  real_speech   ɖ seen_ 0.95 (n 129)  ɖ novel 0.94 (n 33)  d seen_ 0.00 (n 238)  d novel 0.00 (n 32)
+
+ɳ|n  layer 12  held-out AUC 0.906  USABLE
+  base+access_flowɳ seen_ 0.76 (n 54)  ɳ novel 0.73 (n 11)  n seen_ 0.05 (n 298)  n novel 0.05 (n 56)
+  base+access_tableɳ seen_ 0.76 (n 50)  ɳ novel 0.88 (n 8)  n seen_ 0.05 (n 296)  n novel 0.07 (n 54)
+  base+realign_taɳ seen_ 0.57 (n 56)  ɳ novel 0.60 (n 10)  n seen_ 0.06 (n 298)  n novel 0.07 (n 55)
+  lora4000+access_flowɳ seen_ 0.79 (n 52)  ɳ novel 0.64 (n 11)  n seen_ 0.06 (n 296)  n novel 0.07 (n 55)
+  lora4000+access_tableɳ seen_ 0.73 (n 49)  ɳ novel 0.67 (n 12)  n seen_ 0.06 (n 298)  n novel 0.07 (n 55)
+  lora4000+realign_taɳ seen_ 0.78 (n 55)  ɳ novel 0.64 (n 11)  n seen_ 0.06 (n 298)  n novel 0.06 (n 54)
+  lora4000+tableɳ seen_ 0.79 (n 53)  ɳ novel 0.75 (n 12)  n seen_ 0.04 (n 297)  n novel 0.06 (n 53)
+  lora4000+upb  ɳ seen_ 0.81 (n 53)  ɳ novel 0.89 (n 9)  n seen_ 0.05 (n 298)  n novel 0.07 (n 54)
+  real_speech   ɳ seen_ 0.73 (n 55)  ɳ novel 0.64 (n 11)  n seen_ 0.06 (n 302)  n novel 0.12 (n 56)
+
+ɻ|r  layer 12  held-out AUC 0.999  USABLE
+  base+access_flowɻ seen_ 0.46 (n 26)  ɻ novel 0.50 (n 2)  r seen_ 0.05 (n 143)  r novel 0.00 (n 34)
+  base+access_tableɻ seen_ 0.59 (n 27)  ɻ novel 1.00 (n 2)  r seen_ 0.04 (n 151)  r novel 0.00 (n 34)
+  base+realign_taɻ seen_ 0.55 (n 29)  ɻ novel 0.50 (n 2)  r seen_ 0.03 (n 159)  r novel 0.00 (n 34)
+  lora4000+access_flowɻ seen_ 0.71 (n 28)  ɻ novel 0.50 (n 2)  r seen_ 0.03 (n 131)  r novel 0.00 (n 32)
+  lora4000+access_tableɻ seen_ 0.95 (n 22)  ɻ novel 1.00 (n 2)  r seen_ 0.03 (n 138)  r novel 0.00 (n 36)
+  lora4000+realign_taɻ seen_ 0.92 (n 25)  ɻ novel 0.50 (n 2)  r seen_ 0.01 (n 148)  r novel 0.00 (n 36)
+  lora4000+tableɻ seen_ 0.88 (n 25)  ɻ novel 0.50 (n 2)  r seen_ 0.01 (n 148)  r novel 0.00 (n 37)
+  lora4000+upb  ɻ seen_ 0.18 (n 28)  ɻ novel 0.00 (n 2)  r seen_ 0.01 (n 149)  r novel 0.03 (n 36)
+  real_speech   ɻ seen_ 0.92 (n 26)  ɻ novel 1.00 (n 1)  r seen_ 0.01 (n 153)  r novel 0.00 (n 36)
+DONE

@@ -1,0 +1,35 @@
+{
+  "id": "B8-ta2-table_only-to16000",
+  "worker": "dgx2",
+  "run_id": "B8-ta2-table_only-to16000-20261203T193812Z",
+  "started_at": "2026-12-03T18:38:12.847545+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "UPB_TRIM_SILENCE=0.10,0.15 NL=/home/gabriele/fable-upb-staging/run/ta2 CKPT=2000 bash /home/gabriele/fable-upb-staging/jobs/ta2_resume.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B8-ta2-table_only-to16000-20261203T193812Z table_only 16000 B3-ta2-table_only",
+  "env_keys": [],
+  "timeout_s": 14400,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ UPB_TRIM_SILENCE=0.10,0.15 NL=/home/gabriele/fable-upb-staging/run/ta2 CKPT=2000 bash /home/gabriele/fable-upb-staging/jobs/ta2_resume.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B8-ta2-table_only-to16000-20261203T193812Z table_only 16000 B3-ta2-table_only
+
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+{
+  "status": "COMPLETE",
+  "arm": "table_only",
+  "final_step": 16000,
+  "rows": {
+    "target": 2271,
+    "replay": 1275
+  },
+  "trainable_parameters": 4103168,
+  "step0_parity_max_abs": 0.6743094325065613,
+  "restoration": null
+}

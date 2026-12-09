@@ -1,0 +1,21 @@
+{
+  "id": "TAE-dump",
+  "worker": "dgx2",
+  "run_id": "TAE-dump-20261204T082424Z",
+  "started_at": "2026-12-04T07:24:24.061420+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/ta_eos/refit/tae_dump.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/TAE-dump-20261204T082424Z",
+  "env_keys": [],
+  "timeout_s": 3600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/ta_eos/refit/tae_dump.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/TAE-dump-20261204T082424Z
+
+PREFLIGHT_OK
+290 304
+300 304
+DONE 0

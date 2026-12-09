@@ -1,0 +1,314 @@
+{
+ "schema": "kab-preserve-an/1",
+ "results": "smoke/synthB/K1/preserve_merged.json",
+ "generation_s": 123.2,
+ "pairings": [
+  "base+table",
+  "kab+table"
+ ],
+ "skipped_pairings": [],
+ "languages": [
+  "cs",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "calibrated_present": [
+  "cs",
+  "de",
+  "en",
+  "es",
+  "fr",
+  "it"
+ ],
+ "cells": {
+  "base+table": {
+   "per": 0.5,
+   "first_err": 0.0,
+   "empty": 0.0,
+   "cap": 0.6667,
+   "voice_cos": 0.9878,
+   "n": 6
+  },
+  "kab+table": {
+   "per": 0.5,
+   "first_err": 0.0,
+   "empty": 0.0,
+   "cap": 0.6667,
+   "voice_cos": 0.9878,
+   "n": 6
+  }
+ },
+ "paired": {
+  "kab+table-base+table|calibrated|per": [
+   0.0,
+   0.0,
+   0.0,
+   6
+  ],
+  "kab+table-base+table|calibrated|first_err": [
+   0.0,
+   0.0,
+   0.0,
+   6
+  ],
+  "kab+table-base+table|calibrated|empty": [
+   0.0,
+   0.0,
+   0.0,
+   6
+  ],
+  "kab+table-base+table|calibrated|cap": [
+   0.0,
+   0.0,
+   0.0,
+   6
+  ],
+  "kab+table-base+table|calibrated|voice_cos": [
+   0.0,
+   0.0,
+   0.0,
+   6
+  ],
+  "kab+table-base+table|other (EXPLORATORY)|per": null,
+  "kab+table-base+table|other (EXPLORATORY)|first_err": null,
+  "kab+table-base+table|other (EXPLORATORY)|empty": null,
+  "kab+table-base+table|other (EXPLORATORY)|cap": null,
+  "kab+table-base+table|other (EXPLORATORY)|voice_cos": null,
+  "kab+table-base+table|all (pooled)|per": [
+   0.0,
+   0.0,
+   0.0,
+   6
+  ],
+  "kab+table-base+table|all (pooled)|first_err": [
+   0.0,
+   0.0,
+   0.0,
+   6
+  ],
+  "kab+table-base+table|all (pooled)|empty": [
+   0.0,
+   0.0,
+   0.0,
+   6
+  ],
+  "kab+table-base+table|all (pooled)|cap": [
+   0.0,
+   0.0,
+   0.0,
+   6
+  ],
+  "kab+table-base+table|all (pooled)|voice_cos": [
+   0.0,
+   0.0,
+   0.0,
+   6
+  ],
+  "kab+table-base+table|lang cs|per": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang cs|first_err": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang cs|empty": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang cs|cap": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang cs|voice_cos": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang de|per": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang de|first_err": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang de|empty": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang de|cap": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang de|voice_cos": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang en|per": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang en|first_err": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang en|empty": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang en|cap": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang en|voice_cos": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang es|per": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang es|first_err": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang es|empty": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang es|cap": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang es|voice_cos": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang fr|per": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang fr|first_err": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang fr|empty": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang fr|cap": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang fr|voice_cos": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang it|per": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang it|first_err": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang it|empty": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang it|cap": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ],
+  "kab+table-base+table|lang it|voice_cos": [
+   0.0,
+   0.0,
+   0.0,
+   1
+  ]
+ },
+ "verdicts": {
+  "primary: kab+realign vs base+upb": {
+   "status": "INCONCLUSIVE",
+   "reason": "no paired calibrated PER for kab+realign vs base+upb"
+  },
+  "secondary: base+realign vs base+upb": {
+   "status": "INCONCLUSIVE",
+   "reason": "no paired calibrated PER for base+realign vs base+upb"
+  },
+  "secondary: kab+table vs base+table": {
+   "status": "PRESERVED",
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "n": 6
+  },
+  "secondary: kab+realign_replay vs base+upb": {
+   "status": "NOT_RUN"
+  }
+ },
+ "rule": "pooled calibrated paired PER delta: upper 95% <= +0.03 PRESERVED; lower > 0 and mean > +0.03 DEGRADED; else INCONCLUSIVE"
+}

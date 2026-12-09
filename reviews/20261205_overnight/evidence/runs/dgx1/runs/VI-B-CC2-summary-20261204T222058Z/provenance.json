@@ -1,0 +1,23 @@
+{
+  "id": "VI-B-CC2-summary",
+  "worker": "dgx1",
+  "run_id": "VI-B-CC2-summary-20261204T222058Z",
+  "started_at": "2026-12-04T21:20:58.333706+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/voice_inv/vib_rep_summary.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-CC2-summary-20261204T222058Z cc2",
+  "env_keys": [],
+  "timeout_s": 3600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-04T21:21:02.360579+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-CC2-summary-20261204T222058Z/results.json",
+  "result_sha256": "13338dff3cf90c8a2c7220090f4a538ffcdafaae1e78418badc365c3dbf5985c",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}

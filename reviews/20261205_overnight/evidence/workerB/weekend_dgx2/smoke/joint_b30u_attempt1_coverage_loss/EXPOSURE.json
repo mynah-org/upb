@@ -1,0 +1,1086 @@
+{
+ "rule": "Weekend DGX2 B30U plan (PREREG_B30U.md): upweighted lost-cell consolidation. CPU, deterministic (seed 20261201).\nStart from the frozen B30M plan (weekend/shared/joint/targeted: 150 ta target + 150 ta twin + 150 kab target + 150 kab twin\nrows, 480 targeted replay positions). Replay positions are kept IDENTICAL. In each donor block 75 of the 300 rows (25 %)\nare replaced by unused specialist training rows carrying the cells the merge lost:\n  Tamil : 75 ta twin rows (plain l) WITHOUT ɻ are replaced by unused run/ta3 train_target rows that carry ɻ (every ta3\n          target row carries ɭ) -> more ɻ and ɭ carriers; 75 plain l twins stay for the ɭ|l contrast;\n  Kabyle: 75 kab twin rows WITHOUT q and WITHOUT ðˤ are replaced by unused run/kab1c train_target rows (all carry ðˤ),\n          preferring rows that also carry q -> more ðˤ carriers, q|k carriers kept (never removed).\nEach replacement matches the duration bin of the row it replaces (<3, 3-6, 6-10, >=10 s) where possible. Same exclusions\nas wk_b30_build.py (eval names / speakers, stress speakers / sentences, viability = in the manifests, <= 20 s, trainer\nprompt; audio / prompt hash screen against eval and stress audio). Outputs OUT/{plan.json,train.jsonl,eval.jsonl,used.jsonl}\n+ OUT/EXPOSURE.json (carrier counts before / after, frames, unique rows; frames within 5 % of B30M required).",
+ "replaced": {
+  "ta": 75,
+  "kab": 75
+ },
+ "log": [
+  {
+   "lang": "ta",
+   "out": "tag_01181_00897649538",
+   "in": "tag_01181_02046335232",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_05935_01882919962",
+   "in": "tag_01469_00567133315",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_08228_01292955487",
+   "in": "tag_03777_01582848800",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_03219_00156006704",
+   "in": "taf_02330_00755623654",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "taf_03822_00396982487",
+   "in": "tag_01469_01873981780",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_00008_01536890932",
+   "in": "taf_05572_00418320082",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_04696_00922816767",
+   "in": "tag_00535_01534306852",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "ta",
+   "out": "tag_08228_00765783252",
+   "in": "taf_02330_01226603971",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_03777_01687860904",
+   "in": "taf_07367_00647760336",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02027_00150647812",
+   "in": "tag_00535_01453903301",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02916_01766873330",
+   "in": "tag_07925_01601511815",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_01484_02113037526",
+   "in": "tag_08228_00825527753",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_03822_00288319178",
+   "in": "tag_08228_00969422355",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_07049_00006111753",
+   "in": "tag_03777_01580269411",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01424_01359485339",
+   "in": "tag_08228_01908251291",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01424_00576070277",
+   "in": "taf_01484_01512221985",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_04140_02032056323",
+   "in": "tag_08228_00867276427",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_05572_01882413707",
+   "in": "tag_00535_01307515094",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_05572_00843969196",
+   "in": "tag_01181_02131812500",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01409_00225118646",
+   "in": "taf_03219_01437285419",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_09674_00813281029",
+   "in": "taf_03219_01422606231",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_03762_00174283592",
+   "in": "tag_03777_00213220498",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01181_00623680609",
+   "in": "tag_09674_01897145869",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02916_00849489637",
+   "in": "taf_03219_01581605066",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02027_01703778972",
+   "in": "tag_08228_01535687192",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02916_00622277894",
+   "in": "taf_04125_01577014623",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_07049_00724323984",
+   "in": "taf_03822_00984428015",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_05572_01416631731",
+   "in": "taf_02916_00954545716",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01469_00586395967",
+   "in": "tag_08228_01643012823",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_09689_01753318142",
+   "in": "taf_07352_00051148683",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_03777_00799662516",
+   "in": "tag_07925_01895020565",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_08213_02088853550",
+   "in": "tag_03777_01455921309",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_04696_00838158885",
+   "in": "tag_00929_01264930172",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "ta",
+   "out": "taf_05572_00759104057",
+   "in": "taf_07367_02146013513",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_09689_00596910485",
+   "in": "taf_07352_00587371468",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "taf_09689_00393589833",
+   "in": "tag_03762_00442510764",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01469_02004397350",
+   "in": "taf_03219_00327176860",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_03777_00093379384",
+   "in": "tag_01424_01356603977",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_01484_00710399002",
+   "in": "tag_03777_01880942773",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_07352_00122270154",
+   "in": "taf_02027_01760065145",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02345_00123871996",
+   "in": "taf_05572_01256521051",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_03777_00192271180",
+   "in": "taf_09689_00638631168",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02027_02093605941",
+   "in": "taf_07352_01086856231",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "taf_05001_01589540990",
+   "in": "tag_03777_01709938953",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01469_01545077488",
+   "in": "tag_06418_02048106409",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_03777_00170412218",
+   "in": "taf_02345_01187544702",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_04696_00809739833",
+   "in": "tag_01818_00703215418",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "ta",
+   "out": "tag_03777_01527338858",
+   "in": "tag_07925_01353591323",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01818_00485651006",
+   "in": "tag_01469_01924189357",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_06418_00382094069",
+   "in": "tag_00929_00502464204",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_03822_01877583614",
+   "in": "taf_07352_00045750446",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_03777_01139092963",
+   "in": "taf_03219_01181195831",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02027_02101214898",
+   "in": "taf_03822_00175496129",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01181_00653779413",
+   "in": "taf_01484_00012429950",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01181_01623257690",
+   "in": "taf_02330_01651382673",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_06478_00871129561",
+   "in": "taf_04125_01267532931",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_05557_01829327165",
+   "in": "taf_02916_00423473199",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_09689_00702554521",
+   "in": "taf_08213_01300411466",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02042_00384752487",
+   "in": "tag_08228_00532151350",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02042_01490052249",
+   "in": "tag_05935_00100375119",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "taf_09689_01411134245",
+   "in": "tag_01469_01440426013",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01515_01826720603",
+   "in": "taf_02345_00769353602",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "taf_00008_00288826270",
+   "in": "tag_01469_00027690076",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_04696_00761494728",
+   "in": "tag_01469_02040958430",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02042_00041491294",
+   "in": "tag_03837_01600293485",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01424_00862422819",
+   "in": "tag_01818_00716523842",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "taf_02027_00071535583",
+   "in": "taf_05001_00014067057",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "taf_09689_00866189430",
+   "in": "tag_01424_00511251265",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_05557_01577064828",
+   "in": "tag_01818_00103605368",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_08228_00583828023",
+   "in": "tag_03762_00296725462",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_08213_01871234430",
+   "in": "taf_05572_01935435435",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "tag_03777_01258989824",
+   "in": "taf_06478_00239583841",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "ta",
+   "out": "tag_01469_01270791738",
+   "in": "taf_00008_00711050516",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_09689_01415924839",
+   "in": "taf_04125_01079358822",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "ta",
+   "out": "taf_07049_00449916034",
+   "in": "tag_00929_01604146377",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19280992",
+   "in": "common_voice_kab_19361473",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_17964812",
+   "in": "common_voice_kab_18142731",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_23177732",
+   "in": "common_voice_kab_28900262",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19002273",
+   "in": "common_voice_kab_22253069",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18892073",
+   "in": "common_voice_kab_18131403",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20145709",
+   "in": "common_voice_kab_22935037",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_33215875",
+   "in": "common_voice_kab_20354833",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_17732154",
+   "in": "common_voice_kab_20231725",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18133674",
+   "in": "common_voice_kab_18379651",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20483070",
+   "in": "common_voice_kab_17946583",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_22384004",
+   "in": "common_voice_kab_19489392",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_17955554",
+   "in": "common_voice_kab_33077707",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18181229",
+   "in": "common_voice_kab_22365421",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_24387071",
+   "in": "common_voice_kab_22738353",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_22122169",
+   "in": "common_voice_kab_19004915",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18236423",
+   "in": "common_voice_kab_18142866",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18257946",
+   "in": "common_voice_kab_20360483",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18282335",
+   "in": "common_voice_kab_17730739",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_17892420",
+   "in": "common_voice_kab_18732404",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_22357297",
+   "in": "common_voice_kab_18104663",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18137189",
+   "in": "common_voice_kab_17896094",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_34120476",
+   "in": "common_voice_kab_18340814",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20365889",
+   "in": "common_voice_kab_22346917",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20351158",
+   "in": "common_voice_kab_17914847",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_21236669",
+   "in": "common_voice_kab_20360092",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_22919848",
+   "in": "common_voice_kab_20787211",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_32258519",
+   "in": "common_voice_kab_18925280",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_22729642",
+   "in": "common_voice_kab_23068355",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19472554",
+   "in": "common_voice_kab_18257889",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18379524",
+   "in": "common_voice_kab_20225490",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_21869676",
+   "in": "common_voice_kab_24331186",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18938116",
+   "in": "common_voice_kab_22948723",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18283598",
+   "in": "common_voice_kab_18131243",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_24687274",
+   "in": "common_voice_kab_18409983",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20572517",
+   "in": "common_voice_kab_17902518",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_21492924",
+   "in": "common_voice_kab_21643537",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_17949324",
+   "in": "common_voice_kab_17675888",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19863595",
+   "in": "common_voice_kab_33426989",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20382500",
+   "in": "common_voice_kab_22353310",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19467831",
+   "in": "common_voice_kab_28859790",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_17913414",
+   "in": "common_voice_kab_21920697",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19873216",
+   "in": "common_voice_kab_17914897",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20361742",
+   "in": "common_voice_kab_24331446",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19539566",
+   "in": "common_voice_kab_28079322",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_17897233",
+   "in": "common_voice_kab_20365690",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20362405",
+   "in": "common_voice_kab_18938589",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20144564",
+   "in": "common_voice_kab_21462277",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18282327",
+   "in": "common_voice_kab_19447709",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19490000",
+   "in": "common_voice_kab_20558289",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_22314112",
+   "in": "common_voice_kab_18209217",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_23587340",
+   "in": "common_voice_kab_18948987",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20354928",
+   "in": "common_voice_kab_18735822",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18420621",
+   "in": "common_voice_kab_17959207",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19550248",
+   "in": "common_voice_kab_22738785",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18000832",
+   "in": "common_voice_kab_22934979",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_21686992",
+   "in": "common_voice_kab_21770408",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19039472",
+   "in": "common_voice_kab_22253002",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20134642",
+   "in": "common_voice_kab_22277529",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19068171",
+   "in": "common_voice_kab_21147711",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_24358304",
+   "in": "common_voice_kab_21894971",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18600969",
+   "in": "common_voice_kab_18424586",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18131807",
+   "in": "common_voice_kab_18098848",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_17914936",
+   "in": "common_voice_kab_18039359",
+   "bin_out": 0,
+   "bin_in": 0
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_21908233",
+   "in": "common_voice_kab_33119359",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18452810",
+   "in": "common_voice_kab_24797397",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_18051587",
+   "in": "common_voice_kab_33407639",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_21526129",
+   "in": "common_voice_kab_18236373",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19066657",
+   "in": "common_voice_kab_20991393",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_22914380",
+   "in": "common_voice_kab_17888692",
+   "bin_out": 2,
+   "bin_in": 2
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_17994231",
+   "in": "common_voice_kab_18532933",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_20380927",
+   "in": "common_voice_kab_18804538",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19230919",
+   "in": "common_voice_kab_33115513",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19014328",
+   "in": "common_voice_kab_20134392",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_19029892",
+   "in": "common_voice_kab_17625989",
+   "bin_out": 1,
+   "bin_in": 1
+  },
+  {
+   "lang": "kab",
+   "out": "common_voice_kab_21818680",
+   "in": "common_voice_kab_18409242",
+   "bin_out": 1,
+   "bin_in": 1
+  }
+ ],
+ "carriers_before": {
+  "ta_ɻ": 77,
+  "ta_ɭ": 150,
+  "ta_l_plain_twin": 150,
+  "kab_ðˤ": 157,
+  "kab_q": 80,
+  "kab_ħ": 74,
+  "kab_h_rows": 46
+ },
+ "carriers_after": {
+  "ta_ɻ": 150,
+  "ta_ɭ": 225,
+  "ta_l_plain_twin": 75,
+  "kab_ðˤ": 232,
+  "kab_q": 155,
+  "kab_ħ": 55,
+  "kab_h_rows": 39
+ },
+ "rows_before": 600,
+ "rows_after": 600,
+ "unique_after": 600,
+ "target_frames_before": 36860,
+ "target_frames_after": 37291,
+ "replay_identical": true,
+ "frames_rel_diff": 0.0117,
+ "status": "PASS",
+ "plan_sha256": "f14106d73bcf5bef76c861ecc25367c99b8d0db7371f6720f9127d5ff9723d80"
+}

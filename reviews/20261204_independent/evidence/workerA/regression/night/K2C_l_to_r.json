@@ -1,0 +1,173 @@
+{
+ "schema": "k2c/1",
+ "sub": "l_to_r",
+ "prereg": "regression/shared_symbol_u5/PREREG_K2C_20261204.md",
+ "models": {
+  "teacher": {
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "pt"
+   ],
+   "per_language": {
+    "de": {
+     "orig": [
+      0.2,
+      0.2,
+      10
+     ],
+     "clean": [
+      0.2,
+      0.2,
+      10
+     ]
+    },
+    "es": {
+     "orig": [
+      0.55,
+      0.35,
+      20
+     ],
+     "clean": [
+      0.4,
+      0.4,
+      20
+     ]
+    },
+    "fr": {
+     "orig": [
+      0.05,
+      0.0,
+      20
+     ],
+     "clean": [
+      0.0,
+      0.1,
+      20
+     ]
+    },
+    "pt": {
+     "orig": [
+      0.15,
+      0.15,
+      20
+     ],
+     "clean": [
+      0.05,
+      0.15,
+      20
+     ]
+    }
+   },
+   "want": {
+    "orig": 0.243,
+    "clean": 0.157,
+    "n_orig": 70,
+    "n_clean": 70,
+    "delta": -0.086,
+    "ci95": [
+     -0.217,
+     0.046
+    ]
+   },
+   "avoid": {
+    "orig": 0.171,
+    "clean": 0.214,
+    "n_orig": 70,
+    "n_clean": 70,
+    "delta": 0.043,
+    "ci95": [
+     -0.088,
+     0.173
+    ]
+   },
+   "reading": "INCONCLUSIVE (intervals)"
+  },
+  "upb23_s1": {
+   "languages": [
+    "de",
+    "es",
+    "fr",
+    "pt"
+   ],
+   "per_language": {
+    "de": {
+     "orig": [
+      0.1,
+      0.2,
+      10
+     ],
+     "clean": [
+      0.2,
+      0.2,
+      10
+     ]
+    },
+    "es": {
+     "orig": [
+      0.6,
+      0.25,
+      20
+     ],
+     "clean": [
+      0.5,
+      0.25,
+      20
+     ]
+    },
+    "fr": {
+     "orig": [
+      0.1,
+      0.0,
+      20
+     ],
+     "clean": [
+      0.05,
+      0.1,
+      20
+     ]
+    },
+    "pt": {
+     "orig": [
+      0.1,
+      0.15,
+      20
+     ],
+     "clean": [
+      0.2,
+      0.1,
+      20
+     ]
+    }
+   },
+   "want": {
+    "orig": 0.243,
+    "clean": 0.243,
+    "n_orig": 70,
+    "n_clean": 70,
+    "delta": 0.0,
+    "ci95": [
+     -0.142,
+     0.142
+    ]
+   },
+   "avoid": {
+    "orig": 0.143,
+    "clean": 0.157,
+    "n_orig": 70,
+    "n_clean": 70,
+    "delta": 0.014,
+    "ci95": [
+     -0.104,
+     0.133
+    ]
+   },
+   "reading": "K2_HOLDS: the reversion to the original phone is not a prompt artefact (on these languages)"
+  }
+ },
+ "readings": [
+  "teacher: INCONCLUSIVE (intervals)",
+  "upb23_s1: K2_HOLDS: the reversion to the original phone is not a prompt artefact (on these languages)"
+ ]
+}

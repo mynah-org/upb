@@ -1,0 +1,25 @@
+# VI-B voice-invariance training arms (table path), labels ['base', 'K1', 'RS', 'CC']
+H1KV-x host-reuse cells: 98 complete pairs, 85 units, {'q|k': 60, 'zˤ|z': 38}
+  base  host d +0.041 [-0.011, 0.1] (hit 0.07 fa 0.03)  kabvoice d -0.041 (hit 0.09 fa 0.13)  VE -0.082 [-0.162, 0.0]
+  K1    host d +0.133 [0.059, 0.212] (hit 0.17 fa 0.04)  kabvoice d +0.510 (hit 0.55 fa 0.04)  VE +0.378 [0.27, 0.484]  host-floor +0.092 [0.01, 0.175]
+  RS    host d +0.092 [0.032, 0.154] (hit 0.13 fa 0.04)  kabvoice d +0.306 (hit 0.35 fa 0.04)  VE +0.214 [0.117, 0.319]  host-floor +0.051 [-0.02, 0.12]  host-K1 -0.041 [-0.134, 0.059]  VE-K1 -0.163 [-0.31, -0.021]
+  CC    host d +0.204 [0.12, 0.289] (hit 0.24 fa 0.04)  kabvoice d +0.214 (hit 0.28 fa 0.06)  VE +0.010 [-0.082, 0.108]  host-floor +0.163 [0.074, 0.252]  host-RS +0.112 [0.02, 0.211]  VE-RS -0.204 [-0.333, -0.081]
+
+## in-language Kabyle access (KR4 items, table path): hit (n) / fa per validated contrast
+  K1    ħ|h 0.99(98)/0.57  ħ|χ 0.98(98)/0.03  ʕ|ħ 1.00(79)/0.01  ʕ|ʁ 0.95(62)/0.0  q|k 0.71(73)/0.0  ðˤ|ð 0.96(80)/0.07  zˤ|z 0.96(24)/0.02
+  RS    ħ|h 0.90(98)/0.48  ħ|χ 0.96(98)/0.06  ʕ|ħ 0.96(79)/0.05  ʕ|ʁ 0.94(62)/0.04  q|k 0.47(73)/0.02  ðˤ|ð 0.75(80)/0.1  zˤ|z 0.67(24)/0.02
+  CC    ħ|h 0.95(98)/0.57  ħ|χ 0.95(98)/0.17  ʕ|ħ 0.95(79)/0.03  ʕ|ʁ 0.95(62)/0.05  q|k 0.59(73)/0.02  ðˤ|ð 0.80(80)/0.09  zˤ|z 0.67(24)/0.04
+
+## preserve (calibrated languages, paired PER vs base+table; rule of KR5): {"K1": "PRESERVED", "RS": "PRESERVED", "CC": "PRESERVED"}
+
+RS: ratio host/kab +0.092/+0.306 ok=False; host-floor ok=False; in-language retention 0.86 (q|k 0.654, zˤ|z 0.696) ok=False; preserve PRESERVED; host gain vs K1 False; gate reduced vs K1 True
+   -> FAIL (cost): in-language access not retained 
+
+CC: ratio host/kab +0.204/+0.214 ok=True; host-floor ok=True; in-language retention 1.039 (q|k 1.264, zˤ|z 1.0) ok=True; preserve PRESERVED; host gain vs K1 True; gate reduced vs K1 True
+   -> SUCCESS: voice-invariant reuse (host d >= .5 x Kabyle-voice d, > floor, in-language retained, preserve not FAIL)
+
+readings:
+  RS: FAIL (cost): in-language access not retained 
+  CC: SUCCESS: voice-invariant reuse (host d >= .5 x Kabyle-voice d, > floor, in-language retained, preserve not FAIL)
+limits: Kabyle probes validated on Kabyle speech only (host-language readings exploratory); one seed per arm; table path only (the realigned-encoder path needs a realignment per arm); no listening
+VIB_SUMMARY_DONE

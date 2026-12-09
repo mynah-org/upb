@@ -1,0 +1,1063 @@
+{
+ "schema": "cmerge-items/1+wk",
+ "split": "hold",
+ "items": [
+  {
+   "id": "ta__eval_novel_word__taf_06796_00344104151",
+   "filename": "taf_06796_00344104151",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "ipa": "ɹˈʌvʉɳɖˌaːnaːvaɪ ˈuɭɭiɖˌʉɡʌ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00344104151.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00042395679.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 16,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__tag_03191_00036079093",
+   "filename": "tag_03191_00036079093",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-tag03191",
+   "ipa": "kɭˈaɪmaːks ʲˈeɖʉttʌ pˈirʌɡʉ ˈiɹʌɳɖʉ nˈaːɭ kˈʌɻit͡ʃːʉ ʲˈenʌkkʉ ˈadʉ ˈavvʌɭˌʌvaː pˈiɖikkˌʌlaɪ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00036079093.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00647020589.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 30,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_06796_00074442666",
+   "filename": "taf_06796_00074442666",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf06796#px",
+   "ipa": "mˈunnʉrʉ ɡˈed͡ʒʌttil",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00074442666.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01396439885.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_novel_word__taf_09705_01169384331",
+   "filename": "taf_09705_01169384331",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-taf09705",
+   "ipa": "mˈʌɳɳin pˈʌɖaɪppaɪɡ kˈoɳɖaːɖˌʉvʌdʉ ʲˈeŋɡʌɭin kˈʌɖʌmaɪ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01169384331.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01815239295.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 32,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__tag_03191_00938139924",
+   "filename": "tag_03191_00938139924",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-tag03191",
+   "ipa": "t͡ʃˈiːnʌ vˈaːnil mˈuːnrʉ sˈuːɹijˌʌnɡʌɭ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00938139924.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00647020589.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 28,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_08288_01633838494",
+   "filename": "tag_08288_01633838494",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag08288#px",
+   "ipa": "ˈarʉnˌʉrʉ sˈiɡsʌrɡʌɭ ˈaɖittʉ kˈiris kˈejl ˈulʌɡʌ sˈaːdʌnaɪ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01633838494.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00379586932.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_novel_word__taf_07064_01747370214",
+   "filename": "taf_07064_01747370214",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-taf07064",
+   "ipa": "pˈaːkkˌiɡʌɭaɪ ˈalaɪndʉ tˈiɹindʉ vˈʌsʉlˌikkʌ vˈeːɳɖi vˈʌɹʉm",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01747370214.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01477396803.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 8,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__tag_03191_01621223828",
+   "filename": "tag_03191_01621223828",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-tag03191",
+   "ipa": "pˈʌttʉ ˈaːɳɖʉkkʉ pˈin pˈuːd͡ʒd͡ʒijˌʌttil ˈiɹʉndʉ vˈʌʈʈi vˈiɡidʌm kˈaːl sˈʌdʌvˌiːdʌmˌaːɡʌ ˈujʌrttˌʌppʌʈʈˌʉɭɭʌdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01621223828.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01070187495.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 80,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_07894_01617005605",
+   "filename": "taf_07894_01617005605",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "sˈuːɖaːn vˈimaːnʌ vˈibʌttil ˈamaɪt͡ʃːʌr ˈuɖpʌɖʌ mˈuppʌtti ˈonrʉ pˈeːr ˈujiɹˌiɻʌppʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01617005605.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00874344028.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 21,
+    "want": "l",
+    "avoid": "ɭ"
+   }
+  },
+  {
+   "id": "ta__eval_novel_word__tag_03191_00647020589",
+   "filename": "tag_03191_00647020589",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-tag03191",
+   "ipa": "kˈolkʌttaː ɹˈoːɖʉɡˌʌɭil ˈad͡ʒid ˈoːɖijˌʌdʉm ˈittaːli kˈʌppʌlil ɹˈiskkˌaːnʌ kˈaːɖt͡ʃijil nˈʌɖittˌʌdʉm mˈʌrʌkkʌ mˈuɖijˌaːdʌdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00647020589.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00288524717.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 16,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_07064_00018436857",
+   "filename": "taf_07064_00018436857",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf07064",
+   "ipa": "nˈʌɖittʌ ʲˈendʌb pˈʌɖʌttˌilʉm vˈeːdaːɭʌm ˈaɭʌvˌʉkkʉ nˈʌɖippil skˈoːr sˈejdʌdʉ ˈillaɪ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00018436857.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01747370214.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 32,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_08288_01412234080",
+   "filename": "tag_08288_01412234080",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag08288#px",
+   "ipa": "kˈʌmʌlaɪ vˈaɪttʉ pˈoːʈʈoːʂʉɖ nˈʌɖʌttˌʌppʌʈʈʌ nˈilaɪjil ˈappʌɖʌm kˈaɪviɖˌʌppʌʈʈˌʌdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01412234080.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_00168015293.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_novel_word__taf_07064_01477396803",
+   "filename": "taf_07064_01477396803",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-taf07064",
+   "ipa": "ɹˈʌsiɡˌʌrɡʌɭin kˈaɪdʌʈʈˌʌlʉkkʉ vˈilaɪ nˈirɳʌjˌikkʌ mˈuɖijˌaːdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01477396803.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01676875335.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 9,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_09705_00202379033",
+   "filename": "taf_09705_00202379033",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf09705",
+   "ipa": "ˈaɪ pˈi ʲˈel kˈiɹikkeɖ pˈoːʈʈijil sˈuːdaːʈʈʌm nˈʌɖʌndˌʌdaːɡʌ kˈutrʌt͡ʃːˌaːʈʈʉɡʌɭ ʲˈeɻʉndˌʌdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00202379033.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01815239295.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 60,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_03191_01935459471",
+   "filename": "tag_03191_01935459471",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag03191#px",
+   "ipa": "ˈilʌŋɡˌaɪkkʉ mˈudʌl tˈʌŋɡʌm",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01935459471.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00641242380.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_novel_word__taf_09705_01421734132",
+   "filename": "taf_09705_01421734132",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-taf09705",
+   "ipa": "sˈʌt͡ʃːinin tˈiːviɹʌ ɹˈʌsiɡʌn nˈaːn ɡˈuːɡʉɭ sˈiioː sˈundʌr pˈit͡ʃːaɪ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01421734132.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00269578426.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 32,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_07064_01513796513",
+   "filename": "taf_07064_01513796513",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf07064",
+   "ipa": "ˈad͡ʒittin tˈʌŋɡaɪjˌaːɡʌ lˈʌkʂmi mˈeːnʌn nˈʌɖittˌʉɭɭaːr",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01513796513.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01816215702.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 39,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_05632_02123548392",
+   "filename": "tag_05632_02123548392",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag05632#px",
+   "ipa": "mˈukkaːl mˈaɪlil",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_02123548392.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00020588606.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_novel_word__taf_07894_01909982030",
+   "filename": "taf_07894_01909982030",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "ˈaɳɖaːrkʈikkaːvil sˈikkˌijʌ ɹˈʌʂjʌɡ kˈʌppʌl pˈʌjʌɳˌiɡʌɭ ˈaɪmbʌtti ˈiɹʌɳɖʉ pˈeːɹʉm mˈiːɖkʌppˌʌʈʈʌnʌr",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01909982030.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00184499930.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 43,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__tag_03191_01557683803",
+   "filename": "tag_03191_01557683803",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-tag03191",
+   "ipa": "pˈʌɳʌppˌʉɻʌkkʌm ˈoːɹʌɭˌʌvʉ ˈadiɡˌʌɹikkʉm",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01557683803.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01015329380.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 17,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_03191_01109459206",
+   "filename": "tag_03191_01109459206",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag03191#px",
+   "ipa": "bˈiːp pˈaːɖʌl vˈivʌɡˌaːɹʌm sˈimbʉvˌirkʉ ˈaːdʌɹˌʌvaːɡʌ tˈiːkkˌʉɭikkʌ mˈujʌnrʌ ɹˈʌsiɡˌʌrɡʌɭ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01109459206.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01935459471.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_novel_word__taf_07894_00854664140",
+   "filename": "taf_07894_00854664140",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "vˈiɡneːʂ sˈivʌnˌiɖʌm ˈavʌɹˌʌdʉ tˈiɹʉmˌʌɳʌm kˈurittʉ kˈeːɖkaːdʌ nˈiɹʉbˌʌrɡʌɭ ʲˈennʌ nˈiɹʉbˌʌrɡʌɭ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00854664140.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01667850262.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 71,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_09705_00368861792",
+   "filename": "taf_09705_00368861792",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf09705",
+   "ipa": "nˈaːnɡaːvˌʌdʉ ˈaɪ pˈi ʲˈel tˈuɖʉppˌaːʈʈʌb pˈoːʈʈiɡʌɭ ˈaːɹʌmbʌm",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00368861792.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00021478186.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 37,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_05632_00890312825",
+   "filename": "tag_05632_00890312825",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag05632#px",
+   "ipa": "ˈiɖʌdʉ pˈurʌm kˈurʉkkʉmˌaːtrʌttil sˈelɡʌ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00890312825.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00518105259.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_novel_word__taf_07894_01872920788",
+   "filename": "taf_07894_01872920788",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "d͡ʒˈʌnʌvˌʌɹi ˈiɹʉbˌʌtti ˈaɪndʉ dˈeːsijʌ vˈaːkkˌaːɭʌr dˈinʌm dˈeːsijʌ sˈutrʉlaː dˈinʌm",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01872920788.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00260387840.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 36,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_07064_00012413641",
+   "filename": "taf_07064_00012413641",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf07064",
+   "ipa": "sˈirʉ mˈudʌlˌiːʈʈaːɭˌʌrɡʌɭaɪ kˈʌvʌɹʌ kˈʌmiʂʌn ˈadiɡˌʌɹippʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00012413641.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01816215702.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 20,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_06796_00618146253",
+   "filename": "taf_06796_00618146253",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf06796#px",
+   "ipa": "ˈiɖʌdˌʉpʉrʌm tˈiɹʉmbˌʉɡʌ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00618146253.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01375023497.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_novel_word__tag_03191_01196493409",
+   "filename": "tag_03191_01196493409",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-tag03191",
+   "ipa": "ˈandʌmaːn tˈiːvʉɡˌʌɭin mˈudʌl mˈoɻi ˈaɡʌɹˌaːdi tˈoɡʉkkˌʌppʌʈʈˌʌdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01196493409.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01526248912.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 15,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_06796_00671284671",
+   "filename": "taf_06796_00671284671",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "ipa": "lˈeːsaːɡʌ ˈiɖʌdˌʉpʉrʌm vˈʌɭaɪndʉ sˈelɡʌ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00671284671.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00418445295.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 20,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_08288_01161067372",
+   "filename": "tag_08288_01161067372",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag08288#px",
+   "ipa": "kˈuɖippˌʌvʌrɡʌɭ ʲˈenraːleː ʲˈenʌkkʉb pˈiɖikkaːdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01161067372.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_08288_01989162470.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_novel_word__tag_03191_00197382639",
+   "filename": "tag_03191_00197382639",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-tag03191",
+   "ipa": "nˈiɹʌmbˌijʌdʉ vˈaɪɡaɪ ˈaɳaɪ ˈaːtraɪɡ kˈʌɖʌkkˌʌvʉm kˈuɭikkˌʌvʉm tˈʌɖaɪ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00197382639.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01798920224.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 40,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_07894_00662198144",
+   "filename": "taf_07894_00662198144",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "bˈʌɹoːɖaː vˈʌŋɡijil pˈʌttaːm vˈʌɡʉppʉ tˈeːrt͡ʃːi pˈetrʌvˌʌrɡʌɭˌʉkkʉ vˈeːlaɪ vˈaːjppʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00662198144.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00909826525.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 48,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_09705_00333212449",
+   "filename": "taf_09705_00333212449",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf09705",
+   "ipa": "mˈiːtteːn tˈiʈʈʌm sˈilʌ ˈaːjiɹʌm ˈaɖi ˈaːɻʌttil sˈaːdaːɹˌʌɳʌ nˈilaɪjil ˈiɹʉkkʉm mˈiːtteːn vˈaːjʉvaɪ pˈiɹittʉ ʲˈeɖʉppˌʌdaːɡʉm",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00333212449.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00724072328.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 48,
+    "want": "l",
+    "avoid": "ɭ"
+   }
+  },
+  {
+   "id": "ta__eval_novel_word__taf_07894_01852185315",
+   "filename": "taf_07894_01852185315",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "sˈukkˌiɹʌn mˈoːsʌmˌaːɡʌ ˈiɹʉndaːl kˈaːdʌlil tˈoːlvi tˈiɹʉmˌʌɳʌttˌirkʉ pˈin kˈurʉɡˌijʌ kˈaːlʌttil pˈiɹivʉ pˈoːnrʌ sˈʌmbʌvˌʌŋɡʌɭ ʲˈeːrpʌɖʉm",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01852185315.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01385742331.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 96,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_09705_00294634150",
+   "filename": "taf_09705_00294634150",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf09705",
+   "ipa": "d͡ʒˈoːdiɖˌʌttaɪb pˈorʉttˌʌvʌɹaɪ kˈeːɖkʌɡ kˈuːɖaːdʌ kˈeːɭvi ˈallʌdʉ sˈollʌɡ kˈuːɖaːdʌ vˈiʂʌjʌm ʲˈenrʉ ʲˈedʉvʉm kˈiɖaɪjˌaːdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00294634150.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00202379033.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 43,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_06796_00162892139",
+   "filename": "taf_06796_00162892139",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf06796#px",
+   "ipa": "ˈaːjiɹʌm ˈaɖijil",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00162892139.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00922809521.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_novel_word__taf_09705_00798797468",
+   "filename": "taf_09705_00798797468",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-taf09705",
+   "ipa": "vˈʌɡaɪjˌaːtrin kˈurʉkkeː kˈʌʈʈʌppˌʌʈʈʉɭɭʌ pˈeɹijˌaːrʉ ˈaɳaɪjaɪ pˈenni kˈujiɡ ʲˈenbʌvʌr kˈʌʈʈimˌʉɖittaːr",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00798797468.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00655788867.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 32,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_07894_00909826525",
+   "filename": "taf_07894_00909826525",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "ˈaːr pˈʌɖʌŋɡˌʌɭil ˈavʌr pˈaːɖʉvˌʌdʉ mˈaːdiɹˌijeː vˈeːrʉ kˈuɹʌlil pˈaːɖʉvaːr",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00909826525.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00383068492.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 10,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_09705_00719933722",
+   "filename": "taf_09705_00719933722",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf09705",
+   "ipa": "ˈulʌɡin ˈujʌɹˌʌmaːnʌ pˈaːlʌm mˈeɡsikkoːvil ˈamaɪkkˌʌppʌʈʈˌʌdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00719933722.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00213031034.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 19,
+    "want": "l",
+    "avoid": "ɭ"
+   }
+  },
+  {
+   "id": "ta__eval_novel_word__taf_06796_00286310711",
+   "filename": "taf_06796_00286310711",
+   "role": "eval_novel_word",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "ipa": "ˈuŋɡʌɭ ˈilʌkkʉ vˈʌlʌppˌʌkkʌmˌiɹʉkkʉm",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00286310711.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00344104151.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 4,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_07064_00203144398",
+   "filename": "taf_07064_00203144398",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf07064",
+   "ipa": "mˈinsaːɹʌ ɹˈʌjilˌiliɹˌʉndʉ tˈʌvʌri vˈiɻʉndʉ ˈiɭaɪɲʌr bˈʌli",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00203144398.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01870411174.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 35,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_06796_01231936189",
+   "filename": "taf_06796_01231936189",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "ipa": "nˈuːtri ˈaɪmbʌdʉ ɡˈed͡ʒʌttil",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01231936189.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00545012629.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 21,
+    "want": "l",
+    "avoid": "ɭ"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_06796_00635374832",
+   "filename": "taf_06796_00635374832",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "ipa": "pɹˈʌt͡ʃːʌnˌaɪjaɪ vˈivʌɹˌittiɖˌʉŋɡʌɭ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00635374832.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01737054861.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 27,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_09162_00449396530",
+   "filename": "tag_09162_00449396530",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag09162#px",
+   "ipa": "ˈakkʌm pˈʌkkʌttʉ kˈʌɖaɪkkaːɹˌʌrɡʌɭaɪb pˈʌɡaɪttʉɡ kˈoɭɭaːdˌiːrɡʌɭ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_00449396530.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_09162_01186819043.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_seen_word__taf_07894_00394467932",
+   "filename": "taf_07894_00394467932",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "ˈislaːmˌijʌɡ kˈiɭʌrt͡ʃːˌijaːɭˌʌrɡʌɭˌʉɖʌn tˈaːjlaːndʉ ˈamaɪdi ˈuɖʌnpˌaːʈʈil kˈaɪjeɻˌʉttiʈʈˌʌdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00394467932.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01747959468.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 22,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_06796_01031399966",
+   "filename": "taf_06796_01031399966",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "ipa": "ˈoɹʉ kˈiloːmˌiːʈʈʌɹil",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01031399966.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00545012629.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 16,
+    "want": "l",
+    "avoid": "ɭ"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__tag_03191_01475846989",
+   "filename": "tag_03191_01475846989",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-tag03191",
+   "ipa": "bˈudʌn nˈʌnraːɡʌ ˈamaɪjʌb pˈetrʌvˌʌrɡʌɭ sˈujʌmˌaːɡʌ mˈunneːrˌʉvaːrɡʌɭ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01475846989.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00116023919.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 54,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_05632_00224077959",
+   "filename": "tag_05632_00224077959",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag05632#px",
+   "ipa": "nˈuːtri ˈaɪmbʌdʉ ˈaɖijil",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00224077959.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00393576077.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_seen_word__taf_07894_00874344028",
+   "filename": "taf_07894_00874344028",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "kˈaːlirˌʉdib pˈoːʈʈiɡˌʌɭil ˈard͡ʒenɖˌinaː pˈʌɹaːɡˌʉveː ˈaɳiɡʌɭ tˈoːlvi",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00874344028.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01667850262.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 47,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_05632_00443018355",
+   "filename": "tag_05632_00443018355",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag05632#px",
+   "ipa": "ˈiɹʉnˌʉrʉ mˈiːʈʈʌɹil",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00443018355.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00815058503.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_seen_word__taf_06796_01708852338",
+   "filename": "taf_06796_01708852338",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "ipa": "vˈʌlʌdˌʉpʉrʌm lˈeːsaːɡʌ vˈʌɭaɪndʉ sˈʌɹivil sˈelɡʌ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01708852338.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01908218385.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 21,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_07064_00525964213",
+   "filename": "taf_07064_00525964213",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf07064",
+   "ipa": "ˈindijʌ ɡˈuɹʉ sˈʌttijʌ sˈaːj bˈaːbaː kˈaːlʌmˌaːnaːr",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_00525964213.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01913167929.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 30,
+    "want": "l",
+    "avoid": "ɭ"
+   }
+  },
+  {
+   "id": "ta__eval_seen_word__taf_06796_00480473834",
+   "filename": "taf_06796_00480473834",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf06796",
+   "ipa": "pˈʌjʌɳʌm mˈeːrkoɭɡʌ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00480473834.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01574678473.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 13,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_06796_00001910554",
+   "filename": "taf_06796_00001910554",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf06796#px",
+   "ipa": "nˈuːrʉ mˈiːʈʈʌɹil",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00001910554.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_02054449109.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_seen_word__taf_07064_01987234978",
+   "filename": "taf_07064_01987234978",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf07064",
+   "ipa": "d͡ʒˈʌppaːn ˈaɳʉ ˈulaɪɡˌʌɭaɪ mˈuːɖʉɡˌirʌdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01987234978.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07064_01913167929.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 17,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_05632_01020671129",
+   "filename": "tag_05632_01020671129",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag05632#px",
+   "ipa": "vˈʌlʌdˌʉpʉrʌm tˈiɹʉmbi sˈelɡʌ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_01020671129.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00815058503.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_seen_word__taf_07894_01747959468",
+   "filename": "taf_07894_01747959468",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "tˈen ˈaːfɹikkaːvin ˈonbʌdʉ ˈaːɳɖʉɡˌaːlʌ sˈaːdʌnˌaɪkkʉ mˈutrʉppˌʉɭɭi ˈindijʌ ˈaɳi ˈabaːɹʌ vˈetri",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01747959468.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00394467932.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 51,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_06796_01896271144",
+   "filename": "taf_06796_01896271144",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf06796#px",
+   "ipa": "ˈuŋɡʌɭ ˈilʌkkʉ ˈiɖʌppˌʌkkʌmˌiɹʉkkʉm",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01896271144.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_01690873712.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_seen_word__taf_07894_01652720169",
+   "filename": "taf_07894_01652720169",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf07894",
+   "ipa": "ˈiɹʌɳɖˌaːjiɹˌʌtti pˈʌdinˌonrʉ tˈuɖʉppˌaːʈʈʌ ˈulʌɡˌʌkkˌoːppaɪ pˈoːʈʈiɡʌɭ ˈaːɹʌmbʌm",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_01652720169.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_07894_00184499930.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 55,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_05632_00412899502",
+   "filename": "tag_05632_00412899502",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag05632#px",
+   "ipa": "ʲˈeʈʈʉ nˈuːrʉ mˈiːʈʈʌɹil",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00412899502.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_05632_00020588606.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_seen_word__taf_09705_01982205579",
+   "filename": "taf_09705_01982205579",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-taf09705",
+   "ipa": "vˈaːnilaɪ mˈaːtrʌŋɡʌɭ ʲˈeːrpʌɖʌɡ kˈaːɹʌɳˌʌmaːɡˌinrʌnʌ ʲˈenrʉ ˈindʌ ˈaːjvaːɭˌʌrɡʌɭ kˈuːrʉɡˌinrʌnʌr",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_01982205579.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_09705_00759370264.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 57,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__tag_03191_00641242380",
+   "filename": "tag_03191_00641242380",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-tag03191#px",
+   "ipa": "kˈeːɹʌɭʌ tˈʌmiɻˌʌɡʌ ʲˈellaɪjil ˈurpʌttˌijaːɡʉm pˈeɹijˌaːtrin kˈurʉkkeː nˈiːrtteːkkʌm kˈʌʈʈʌppˌʌʈʈʌdʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_00641242380.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_02095536773.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  },
+  {
+   "id": "ta__eval_seen_word__tag_03191_01380905830",
+   "filename": "tag_03191_01380905830",
+   "role": "eval_seen_word",
+   "language": "ta",
+   "speaker": "ta-tag03191",
+   "ipa": "hˈʌɹʌppaː sˈindʉ vˈeɭi pˈʌɡʉdˌijil ˈamaɪndˌiɹʉndʌ pˈʌɳɖaɪjʌ nˈʌɡʌɹˌʌŋɡʌɭil ˈonrʉ",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01380905830.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/tag_03191_01526248912.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x",
+   "target": {
+    "ref_index": 55,
+    "want": "ɭ",
+    "avoid": "l"
+   }
+  },
+  {
+   "id": "ta__eval_twin__taf_06796_02108492122",
+   "filename": "taf_06796_02108492122",
+   "role": "eval_twin",
+   "language": "ta",
+   "speaker": "ta-taf06796#px",
+   "ipa": "nˈuːrʉ ˈaɖijil",
+   "audio": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_02108492122.wav",
+   "voices": {
+    "host": "/home/gabriele/fable-upb-staging/data/ta_raw/wav/taf_06796_00028376719.wav"
+   },
+   "plan": "/home/gabriele/fable-upb-staging/run/ta3_x"
+  }
+ ]
+}

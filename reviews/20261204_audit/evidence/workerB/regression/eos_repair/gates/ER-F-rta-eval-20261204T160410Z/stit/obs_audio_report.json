@@ -1,0 +1,97 @@
+{
+ "counts": {
+  "base|active_level_dbfs|ABSTAINED": 4,
+  "base|audio_missing|MEASURED": 620,
+  "base|audio_nonfinite|MEASURED": 620,
+  "base|audio_unreadable|MEASURED": 620,
+  "base|cap_hit|MEASURED": 620,
+  "base|clipped|MEASURED": 620,
+  "base|empty|MEASURED": 620,
+  "base|internal_pause|ABSTAINED": 8,
+  "base|internal_pause|MEASURED": 612,
+  "base|long_lead|ABSTAINED": 8,
+  "base|long_lead|MEASURED": 612,
+  "base|long_trail|ABSTAINED": 8,
+  "base|long_trail|MEASURED": 612,
+  "base|max_internal_pause_s_est|ABSTAINED": 4,
+  "base|near_silent|MEASURED": 620,
+  "base|output_minus_prompt_db|ABSTAINED": 4,
+  "base|overlong|ABSTAINED": 8,
+  "base|overlong|MEASURED": 612,
+  "base|premature_end|ABSTAINED": 8,
+  "base|premature_end|MEASURED": 612,
+  "base|prompt_clipped|MEASURED": 620,
+  "base|prompt_level_out_of_range|MEASURED": 620,
+  "base|prompt_missing|MEASURED": 620,
+  "base|prompt_near_silent|MEASURED": 620,
+  "base|prompt_snr_low|MEASURED": 620,
+  "base|sec_per_phone|ABSTAINED": 4,
+  "base|snr_db_est|ABSTAINED": 4,
+  "base|very_quiet|MEASURED": 620,
+  "replay1500f|active_level_dbfs|ABSTAINED": 4,
+  "replay1500f|audio_missing|MEASURED": 620,
+  "replay1500f|audio_nonfinite|MEASURED": 620,
+  "replay1500f|audio_unreadable|MEASURED": 620,
+  "replay1500f|cap_hit|MEASURED": 620,
+  "replay1500f|clipped|MEASURED": 620,
+  "replay1500f|empty|MEASURED": 620,
+  "replay1500f|internal_pause|ABSTAINED": 8,
+  "replay1500f|internal_pause|MEASURED": 612,
+  "replay1500f|long_lead|ABSTAINED": 8,
+  "replay1500f|long_lead|MEASURED": 612,
+  "replay1500f|long_trail|ABSTAINED": 8,
+  "replay1500f|long_trail|MEASURED": 612,
+  "replay1500f|max_internal_pause_s_est|ABSTAINED": 4,
+  "replay1500f|near_silent|MEASURED": 620,
+  "replay1500f|output_minus_prompt_db|ABSTAINED": 4,
+  "replay1500f|overlong|ABSTAINED": 8,
+  "replay1500f|overlong|MEASURED": 612,
+  "replay1500f|premature_end|ABSTAINED": 8,
+  "replay1500f|premature_end|MEASURED": 612,
+  "replay1500f|prompt_clipped|MEASURED": 620,
+  "replay1500f|prompt_level_out_of_range|MEASURED": 620,
+  "replay1500f|prompt_missing|MEASURED": 620,
+  "replay1500f|prompt_near_silent|MEASURED": 620,
+  "replay1500f|prompt_snr_low|MEASURED": 620,
+  "replay1500f|sec_per_phone|ABSTAINED": 4,
+  "replay1500f|snr_db_est|ABSTAINED": 4,
+  "replay1500f|very_quiet|MEASURED": 620
+ },
+ "evaluators": [
+  "genaudio@1+c:92303878fece+u:ecd8cadbd71d"
+ ],
+ "findings": [
+  {
+   "check": "integrity.generated_audio",
+   "evidence": "MEASURED",
+   "kind": "info",
+   "level": "INFO",
+   "message": "1240 generated files present and readable"
+  }
+ ],
+ "header": {
+  "command": "observe-audio",
+  "inputs": [
+   {
+    "bytes": 710511,
+    "path": "/home/gabriele/fable-upb-staging/regression/eos_repair/gates/ER-F-rta-eval-20261204T160410Z/stit/gen.jsonl",
+    "sha256": "54093b736a70a3418eed6f81eab1931f8272a65d9284f234b0104e8052f5105c"
+   }
+  ],
+  "params": {
+   "config": null,
+   "filter": null,
+   "manifest": "/home/gabriele/fable-upb-staging/regression/eos_repair/gates/ER-F-rta-eval-20261204T160410Z/stit/gen.jsonl",
+   "obs_out": "/home/gabriele/fable-upb-staging/regression/eos_repair/gates/ER-F-rta-eval-20261204T160410Z/stit/obs_audio.jsonl",
+   "root": null
+  },
+  "schema": "stit.report/1",
+  "tool": "stit",
+  "tool_version": "0.1.0"
+ },
+ "kind": "observe",
+ "obs_out": "/home/gabriele/fable-upb-staging/regression/eos_repair/gates/ER-F-rta-eval-20261204T160410Z/stit/obs_audio.jsonl",
+ "observations": 33480,
+ "tool": "stit",
+ "verdict": "PASS"
+}

@@ -1,0 +1,11 @@
+{
+ "status": "COMPLETE",
+ "stage": "gpu",
+ "gates": {
+  "ceil": "PASS",
+  "held": "PASS"
+ },
+ "skipped_encoders": [],
+ "gpu_stage_s": 1636,
+ "note": "CPU probe scoring + readout detached (a20_score.sh); verdict in regression/weekend_dgx1/a20/A20.{txt,json}"
+}

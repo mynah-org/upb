@@ -1,0 +1,73 @@
+{
+ "plan": {
+  "onset": {
+   "items": 1,
+   "units": 1,
+   "generations": 14
+  },
+  "echo": {
+   "items": 1,
+   "units": 1,
+   "generations": 14
+  },
+  "short": {
+   "items": 1,
+   "units": 1,
+   "generations": 14
+  },
+  "sent23": {
+   "items": 1,
+   "units": 1,
+   "generations": 14
+  }
+ },
+ "head_note": "WARNING: refit-2 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_union_tv/head_refit.pt MISSING - rules a-f use the REFIT-1 head /home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_l2_1e-3/head_refit.pt instead",
+ "head1": "/home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_l2_1e-3/head_refit.pt",
+ "head2": "/home/gabriele/fable-upb-staging/regression/eos_refit_mixed23/fit_l2_1e-3/head_refit.pt",
+ "rules": {
+  "a_joint2": [
+   "joint",
+   2
+  ],
+  "b_joint3": [
+   "joint",
+   2
+  ],
+  "c_joint2x4then3": [
+   "joint",
+   2
+  ],
+  "d_tv3": [
+   "tv",
+   2
+  ],
+  "e_tv3x4then_joint2": [
+   "tv",
+   2
+  ],
+  "f_vt_t3_v1": [
+   "vt",
+   3
+  ],
+  "g_served_orig_short_safe": [
+   "joint",
+   2
+  ]
+ },
+ "seeds": {
+  "onset": [
+   11,
+   12
+  ],
+  "echo": [
+   11,
+   12
+  ],
+  "short": [
+   11
+  ],
+  "sent23": [
+   11
+  ]
+ }
+}

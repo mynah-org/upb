@@ -1,0 +1,23 @@
+{
+  "id": "U7-SA150-eval",
+  "worker": "dgx2",
+  "run_id": "U7-SA150-eval-20261204T151259Z",
+  "started_at": "2026-12-04T14:12:59.416878+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/u7_redundancy/u7_sentinel_amend.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-SA150-eval-20261204T151259Z",
+  "env_keys": [],
+  "timeout_s": 12600,
+  "gpu_before": [
+    "0, [N/A], [N/A], 71"
+  ],
+  "finished_at": "2026-12-04T15:06:48.073269+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "PASS",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-SA150-eval-20261204T151259Z/results.json",
+  "result_sha256": "36a0afaa7099401d5a075e6cf43540e08436e42f18f5f248800c84cc863c9acd",
+  "gpu_after": [
+    "0, [N/A], [N/A], 66"
+  ]
+}

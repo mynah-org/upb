@@ -1,0 +1,739 @@
+{
+ "name": "Rx4_g7_guidance_nj_ext",
+ "metric": "realised",
+ "pairs": [
+  "s4g2-base3s4",
+  "s4g2-s4g0"
+ ],
+ "runs": [
+  "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R4-g7-guidance-nj-20261204T012447Z",
+  "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R4x-g7-guidance-nj-20261204T103949Z"
+ ],
+ "notes": {
+  "/home/gabriele/fable-upb-staging/regression/eval_recovery/records_R4_g7_guidance_nj.json": {
+   "stit_observe_audio": "rc=0",
+   "spk_sim": "WavLM-base-plus-sv cosine, generated vs real target recording, device cuda"
+  },
+  "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R4x-g7-guidance-nj-20261204T103949Z/records.json": {
+   "stit_observe_audio": "rc=0",
+   "spk_sim": "NOT MEASURED: RuntimeError: Calculated padded input size per channel: (3). Kernel size: (7). Kernel size can't be greater than actual input size"
+  }
+ },
+ "languages": {
+  "calibrated": [
+   "cs",
+   "de",
+   "en",
+   "es",
+   "fr",
+   "it"
+  ],
+  "exploratory": []
+ },
+ "items_by_kind": {
+  "it|independent": 15,
+  "es|independent": 18,
+  "cs|continuation": 156,
+  "de|independent": 3,
+  "en|continuation": 3,
+  "fr|independent": 5
+ },
+ "primary": {
+  "s4g2-base3s4": {
+   "calibrated": {
+    "items": 179,
+    "level": {
+     "overlap": {
+      "s4g2": 0.5139664804469274,
+      "base3s4": 0.32122905027932963
+     },
+     "clean": {
+      "s4g2": 0.5446927374301676,
+      "base3s4": 0.29329608938547486
+     }
+    },
+    "gap_overlap": 0.19273743016759776,
+    "gap_overlap_ci95": [
+     0.12849162011173182,
+     0.25977653631284914
+    ],
+    "gap_clean": 0.2513966480446927,
+    "gap_clean_ci95": [
+     0.18994413407821226,
+     0.3184357541899442
+    ],
+    "did": 0.05865921787709494,
+    "did_ci95": [
+     -0.011173184357541943,
+     0.13407821229050282
+    ]
+   },
+   "exploratory": null
+  },
+  "s4g2-s4g0": {
+   "calibrated": {
+    "items": 179,
+    "level": {
+     "overlap": {
+      "s4g2": 0.5139664804469274,
+      "s4g0": 0.29608938547486036
+     },
+     "clean": {
+      "s4g2": 0.5446927374301676,
+      "s4g0": 0.30726256983240224
+     }
+    },
+    "gap_overlap": 0.21787709497206703,
+    "gap_overlap_ci95": [
+     0.1564245810055866,
+     0.2821229050279329
+    ],
+    "gap_clean": 0.2374301675977653,
+    "gap_clean_ci95": [
+     0.17318435754189948,
+     0.3016759776536313
+    ],
+    "did": 0.019553072625698276,
+    "did_ci95": [
+     -0.050279329608938494,
+     0.08938547486033527
+    ]
+   },
+   "exploratory": null
+  }
+ },
+ "per_language": {
+  "s4g2-base3s4": {
+   "cs": {
+    "items": 150,
+    "level": {
+     "overlap": {
+      "s4g2": 0.48333333333333334,
+      "base3s4": 0.31666666666666665
+     },
+     "clean": {
+      "s4g2": 0.52,
+      "base3s4": 0.2833333333333333
+     }
+    },
+    "gap_overlap": 0.16666666666666669,
+    "gap_overlap_ci95": [
+     0.10666666666666669,
+     0.2284166666666666
+    ],
+    "gap_clean": 0.2366666666666667,
+    "gap_clean_ci95": [
+     0.16491666666666663,
+     0.30666666666666664
+    ],
+    "did": 0.07,
+    "did_ci95": [
+     -0.018416666666666696,
+     0.1533333333333334
+    ]
+   },
+   "de": null,
+   "en": null,
+   "es": {
+    "items": 15,
+    "level": {
+     "overlap": {
+      "s4g2": 0.8666666666666667,
+      "base3s4": 0.43333333333333335
+     },
+     "clean": {
+      "s4g2": 0.8333333333333334,
+      "base3s4": 0.43333333333333335
+     }
+    },
+    "gap_overlap": 0.43333333333333335,
+    "gap_overlap_ci95": [
+     0.2,
+     0.6666666666666667
+    ],
+    "gap_clean": 0.4,
+    "gap_clean_ci95": [
+     0.14916666666666673,
+     0.6174999999999993
+    ],
+    "did": -0.033333333333333326,
+    "did_ci95": [
+     -0.19999999999999996,
+     0.11749999999999927
+    ]
+   },
+   "fr": null,
+   "it": {
+    "items": 12,
+    "level": {
+     "overlap": {
+      "s4g2": 0.4583333333333333,
+      "base3s4": 0.2916666666666667
+     },
+     "clean": {
+      "s4g2": 0.5416666666666666,
+      "base3s4": 0.2916666666666667
+     }
+    },
+    "gap_overlap": 0.16666666666666663,
+    "gap_overlap_ci95": [
+     -0.125,
+     0.5
+    ],
+    "gap_clean": 0.24999999999999994,
+    "gap_clean_ci95": [
+     0.041666666666666685,
+     0.5
+    ],
+    "did": 0.08333333333333331,
+    "did_ci95": [
+     -0.08333333333333331,
+     0.25
+    ]
+   }
+  },
+  "s4g2-s4g0": {
+   "cs": {
+    "items": 150,
+    "level": {
+     "overlap": {
+      "s4g2": 0.48333333333333334,
+      "s4g0": 0.3
+     },
+     "clean": {
+      "s4g2": 0.52,
+      "s4g0": 0.30333333333333334
+     }
+    },
+    "gap_overlap": 0.18333333333333335,
+    "gap_overlap_ci95": [
+     0.11333333333333334,
+     0.2484166666666666
+    ],
+    "gap_clean": 0.21666666666666667,
+    "gap_clean_ci95": [
+     0.15000000000000002,
+     0.29000000000000004
+    ],
+    "did": 0.033333333333333326,
+    "did_ci95": [
+     -0.041749999999999954,
+     0.10999999999999999
+    ]
+   },
+   "de": null,
+   "en": null,
+   "es": {
+    "items": 15,
+    "level": {
+     "overlap": {
+      "s4g2": 0.8666666666666667,
+      "s4g0": 0.3333333333333333
+     },
+     "clean": {
+      "s4g2": 0.8333333333333334,
+      "s4g0": 0.4
+     }
+    },
+    "gap_overlap": 0.5333333333333334,
+    "gap_overlap_ci95": [
+     0.2666666666666667,
+     0.8
+    ],
+    "gap_clean": 0.43333333333333335,
+    "gap_clean_ci95": [
+     0.16666666666666674,
+     0.6666666666666667
+    ],
+    "did": -0.10000000000000009,
+    "did_ci95": [
+     -0.29999999999999993,
+     0.06666666666666679
+    ]
+   },
+   "fr": null,
+   "it": {
+    "items": 12,
+    "level": {
+     "overlap": {
+      "s4g2": 0.4583333333333333,
+      "s4g0": 0.25
+     },
+     "clean": {
+      "s4g2": 0.5416666666666666,
+      "s4g0": 0.2916666666666667
+     }
+    },
+    "gap_overlap": 0.20833333333333331,
+    "gap_overlap_ci95": [
+     0.041666666666666685,
+     0.41666666666666663
+    ],
+    "gap_clean": 0.24999999999999994,
+    "gap_clean_ci95": [
+     0.08333333333333331,
+     0.4385416666666657
+    ],
+    "did": 0.04166666666666663,
+    "did_ci95": [
+     -0.08333333333333337,
+     0.16666666666666669
+    ]
+   }
+  }
+ },
+ "secondary": {
+  "s4g2-base3s4": {
+   "per": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.22363762315270935,
+       "base3s4": 0.22991071428571427
+      },
+      "clean": {
+       "s4g2": 0.19943041871921183,
+       "base3s4": 0.2026246921182266
+      }
+     },
+     "gap_overlap": -0.006273091133004921,
+     "gap_overlap_ci95": [
+      -0.01246320541760723,
+      -0.0002992395571040621
+     ],
+     "gap_clean": -0.003194273399014763,
+     "gap_clean_ci95": [
+      -0.009351498922812626,
+      0.002836272666110813
+     ],
+     "did": 0.003078817733990158,
+     "did_ci95": [
+      -0.0056986063090321915,
+      0.012151528079007122
+     ]
+    },
+    "exploratory": null
+   },
+   "first_phone_err": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.295,
+       "base3s4": 0.3075
+      },
+      "clean": {
+       "s4g2": 0.235,
+       "base3s4": 0.2475
+      }
+     },
+     "gap_overlap": -0.012500000000000011,
+     "gap_overlap_ci95": [
+      -0.04999999999999999,
+      0.02250000000000002
+     ],
+     "gap_clean": -0.012500000000000011,
+     "gap_clean_ci95": [
+      -0.04250000000000001,
+      0.014999999999999986
+     ],
+     "did": 0.0,
+     "did_ci95": [
+      -0.04250000000000001,
+      0.04249999999999998
+     ]
+    },
+    "exploratory": null
+   },
+   "empty": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.0325,
+       "base3s4": 0.0525
+      },
+      "clean": {
+       "s4g2": 0.0,
+       "base3s4": 0.0
+      }
+     },
+     "gap_overlap": -0.019999999999999997,
+     "gap_overlap_ci95": [
+      -0.04,
+      -0.0025000000000000022
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": 0.019999999999999997,
+     "did_ci95": [
+      0.0025000000000000022,
+      0.04
+     ]
+    },
+    "exploratory": null
+   },
+   "cap": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.0025,
+       "base3s4": 0.0025
+      },
+      "clean": {
+       "s4g2": 0.0,
+       "base3s4": 0.0
+      }
+     },
+     "gap_overlap": 0.0,
+     "gap_overlap_ci95": [
+      0.0,
+      0.0
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": 0.0,
+     "did_ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "exploratory": null
+   },
+   "trail_s": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.4793499999999999,
+       "base3s4": 0.40110000000000035
+      },
+      "clean": {
+       "s4g2": 0.5508999999999997,
+       "base3s4": 0.4826500000000003
+      }
+     },
+     "gap_overlap": 0.07824999999999954,
+     "gap_overlap_ci95": [
+      0.01589499999999969,
+      0.14515124999999968
+     ],
+     "gap_clean": 0.06824999999999942,
+     "gap_clean_ci95": [
+      0.01614749999999988,
+      0.13217249999999964
+     ],
+     "did": -0.01000000000000012,
+     "did_ci95": [
+      -0.09292000000000031,
+      0.06766124999999977
+     ]
+    },
+    "exploratory": null
+   },
+   "near_silent": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.0325,
+       "base3s4": 0.0525
+      },
+      "clean": {
+       "s4g2": 0.0,
+       "base3s4": 0.0
+      }
+     },
+     "gap_overlap": -0.019999999999999997,
+     "gap_overlap_ci95": [
+      -0.04,
+      -0.0025000000000000022
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": 0.019999999999999997,
+     "did_ci95": [
+      0.0025000000000000022,
+      0.04
+     ]
+    },
+    "exploratory": null
+   },
+   "spk_sim": {
+    "calibrated": {
+     "items": 47,
+     "level": {
+      "overlap": {
+       "s4g2": 0.9522847247884628,
+       "base3s4": 0.9513577013573749
+      },
+      "clean": {
+       "s4g2": 0.9464759370113941,
+       "base3s4": 0.9480070687354879
+      }
+     },
+     "gap_overlap": 0.0009270234310879699,
+     "gap_overlap_ci95": [
+      -0.0018067000552694419,
+      0.0036471433144935114
+     ],
+     "gap_clean": -0.0015311317240938038,
+     "gap_clean_ci95": [
+      -0.006545997315898883,
+      0.003177985485563911
+     ],
+     "did": -0.0024581551551817737,
+     "did_ci95": [
+      -0.008388219821326311,
+      0.003674907903087866
+     ]
+    },
+    "exploratory": null
+   }
+  },
+  "s4g2-s4g0": {
+   "per": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.22363762315270935,
+       "s4g0": 0.22660098522167488
+      },
+      "clean": {
+       "s4g2": 0.19943041871921183,
+       "s4g0": 0.1996613300492611
+      }
+     },
+     "gap_overlap": -0.002963362068965525,
+     "gap_overlap_ci95": [
+      -0.009762681712089012,
+      0.004657259475371718
+     ],
+     "gap_clean": -0.000230911330049266,
+     "gap_clean_ci95": [
+      -0.005826833008369899,
+      0.005725663864457536
+     ],
+     "did": 0.002732450738916259,
+     "did_ci95": [
+      -0.005676282922994276,
+      0.011306602111141605
+     ]
+    },
+    "exploratory": null
+   },
+   "first_phone_err": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.295,
+       "s4g0": 0.325
+      },
+      "clean": {
+       "s4g2": 0.235,
+       "s4g0": 0.235
+      }
+     },
+     "gap_overlap": -0.030000000000000027,
+     "gap_overlap_ci95": [
+      -0.06999999999999998,
+      0.0050000000000000044
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      -0.02756250000000002,
+      0.027499999999999997
+     ],
+     "did": 0.030000000000000027,
+     "did_ci95": [
+      -0.014999999999999986,
+      0.07249999999999998
+     ]
+    },
+    "exploratory": null
+   },
+   "empty": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.0325,
+       "s4g0": 0.0475
+      },
+      "clean": {
+       "s4g2": 0.0,
+       "s4g0": 0.0
+      }
+     },
+     "gap_overlap": -0.015,
+     "gap_overlap_ci95": [
+      -0.0325,
+      0.0
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": 0.015,
+     "did_ci95": [
+      0.0,
+      0.0325
+     ]
+    },
+    "exploratory": null
+   },
+   "cap": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.0025,
+       "s4g0": 0.005
+      },
+      "clean": {
+       "s4g2": 0.0,
+       "s4g0": 0.0
+      }
+     },
+     "gap_overlap": -0.0025,
+     "gap_overlap_ci95": [
+      -0.0075,
+      0.0
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": 0.0025,
+     "did_ci95": [
+      0.0,
+      0.0075
+     ]
+    },
+    "exploratory": null
+   },
+   "trail_s": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.4793499999999999,
+       "s4g0": 0.49725
+      },
+      "clean": {
+       "s4g2": 0.5508999999999997,
+       "s4g0": 0.5072500000000003
+      }
+     },
+     "gap_overlap": -0.017900000000000138,
+     "gap_overlap_ci95": [
+      -0.18201249999999963,
+      0.08550374999999936
+     ],
+     "gap_clean": 0.04364999999999941,
+     "gap_clean_ci95": [
+      -0.0001562500000002031,
+      0.09275749999999966
+     ],
+     "did": 0.06154999999999955,
+     "did_ci95": [
+      -0.050557500000000526,
+      0.2383175000000005
+     ]
+    },
+    "exploratory": null
+   },
+   "near_silent": {
+    "calibrated": {
+     "items": 200,
+     "level": {
+      "overlap": {
+       "s4g2": 0.0325,
+       "s4g0": 0.0475
+      },
+      "clean": {
+       "s4g2": 0.0,
+       "s4g0": 0.0
+      }
+     },
+     "gap_overlap": -0.015,
+     "gap_overlap_ci95": [
+      -0.0325,
+      0.0
+     ],
+     "gap_clean": 0.0,
+     "gap_clean_ci95": [
+      0.0,
+      0.0
+     ],
+     "did": 0.015,
+     "did_ci95": [
+      0.0,
+      0.0325
+     ]
+    },
+    "exploratory": null
+   },
+   "spk_sim": {
+    "calibrated": {
+     "items": 47,
+     "level": {
+      "overlap": {
+       "s4g2": 0.9522847247884628,
+       "s4g0": 0.9518978025050874
+      },
+      "clean": {
+       "s4g2": 0.9464759370113941,
+       "s4g0": 0.948055220411179
+      }
+     },
+     "gap_overlap": 0.000386922283375446,
+     "gap_overlap_ci95": [
+      -0.002638045175278522,
+      0.0038095648459930903
+     ],
+     "gap_clean": -0.0015792833997848588,
+     "gap_clean_ci95": [
+      -0.006419075201166435,
+      0.0025984498097541293
+     ],
+     "did": -0.0019662056831603048,
+     "did_ci95": [
+      -0.007552977318459336,
+      0.0031210247665009586
+     ]
+    },
+    "exploratory": null
+   }
+  }
+ },
+ "verdicts": {
+  "s4g2-base3s4": {
+   "calibrated": "INCONCLUSIVE",
+   "exploratory_only": "NOT_MEASURED"
+  },
+  "s4g2-s4g0": {
+   "calibrated": "INCONCLUSIVE",
+   "exploratory_only": "NOT_MEASURED"
+  }
+ },
+ "verdict": "INCONCLUSIVE",
+ "rule": "verdict on the calibrated pool: STANDS if DiD 95% CI within +-0.02; CHANGED if CI excludes 0 and |DiD|>0.02; else INCONCLUSIVE. DiD = (X-Y | clean) - (X-Y | overlap).",
+ "evidence": "phone recogniser (wav2vec2-xlsr-53-espeak) + STIT energy estimates + WavLM-SV; no listening",
+ "status": "COMPLETE"
+}

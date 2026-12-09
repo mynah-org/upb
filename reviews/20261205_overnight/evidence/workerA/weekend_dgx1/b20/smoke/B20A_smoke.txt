@@ -1,0 +1,16 @@
+# B20-on-A readout - verdict INCONCLUSIVE
+eligible []; primary []
+ɻ|r [USABLE] 
+     R-S1 None  R-T None  R-C None  faR-faT None
+ʈ|t [USABLE] T d +1.000 (hit 1.00 fa 0.00 n [3, 6])  S1 d +1.000 (hit 1.00 fa 0.00 n [2, 6])  R d +1.000 (hit 1.00 fa 0.00 n [2, 6])  C d +1.000 (hit 1.00 fa 0.00 n [3, 6])
+     R-S1 {'value': 0.0, 'ci95': [-0.0, 0.0]}  R-T {'value': 0.0, 'ci95': [-0.0, 0.0]}  R-C {'value': 0.0, 'ci95': [-0.0, 0.0]}  faR-faT {'value': 0.0, 'ci95': [-0.0, 0.0]}
+ɖ|d [USABLE] T d +0.833 (hit 0.83 fa 0.00 n [6, 12])  S1 d +0.667 (hit 0.67 fa 0.00 n [6, 12])  R d +0.833 (hit 0.83 fa 0.00 n [6, 12])  C d +0.833 (hit 0.83 fa 0.00 n [6, 12])
+     R-S1 {'value': 0.166, 'ci95': [-0.315, 0.647]}  R-T {'value': 0.0, 'ci95': [-0.422, 0.422]}  R-C {'value': 0.0, 'ci95': [-0.422, 0.422]}  faR-faT {'value': 0.0, 'ci95': [-0.0, 0.0]}
+ɳ|n [USABLE] T d +0.667 (hit 1.00 fa 0.33 n [2, 12])  S1 d +0.750 (hit 1.00 fa 0.25 n [2, 12])  R d +0.667 (hit 1.00 fa 0.33 n [2, 12])  C d +0.750 (hit 1.00 fa 0.25 n [2, 12])
+     R-S1 {'value': -0.083, 'ci95': [-0.445, 0.279]}  R-T {'value': 0.0, 'ci95': [-0.377, 0.377]}  R-C {'value': -0.083, 'ci95': [-0.445, 0.279]}  faR-faT {'value': 0.0, 'ci95': [-0.377, 0.377]}
+ɭ|l [USABLE] T d +1.000 (hit 1.00 fa 0.00 n [6, 10])  S1 d +1.000 (hit 1.00 fa 0.00 n [6, 10])  R d +1.000 (hit 1.00 fa 0.00 n [6, 10])  C d +1.000 (hit 1.00 fa 0.00 n [6, 10])
+     R-S1 {'value': 0.0, 'ci95': [-0.0, 0.0]}  R-T {'value': 0.0, 'ci95': [-0.0, 0.0]}  R-C {'value': 0.0, 'ci95': [-0.0, 0.0]}  faR-faT {'value': 0.0, 'ci95': [-0.0, 0.0]}
+EOS/clip {"T": {"n": 6, "max_frame_rate": 0.0, "le3_frames_rate": 0.0, "mean_s": 3.2}, "S1": {"n": 6, "max_frame_rate": 0.0, "le3_frames_rate": 0.0, "mean_s": 3.28}, "R": {"n": 6, "max_frame_rate": 0.0, "le3_frames_rate": 0.0, "mean_s": 3.4}, "C": {"n": 6, "max_frame_rate": 0.0, "le3_frames_rate": 0.0, "mean_s": 3.333}}
+voice_cos {'T': 0.9794, 'S1': 0.9787, 'R': 0.9785, 'C': 0.9782}
+no eligible Tamil cell
+Tamil SSL L12 probes (calibrated on Tamil real speech; ɻ|r status as recorded by the scorer); binomial se, unpaired; one training seed per arm; replay-only control frames +11 % over the Tamil arm (equal rows; +-5 % not attainable from the replay pools on worker A); no listening; no Polish / F-divergent stress cases (they run on worker B).

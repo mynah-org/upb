@@ -1,0 +1,94 @@
+{
+ "old": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/smoke_placeholder_a8f8809/OLD/train_ipa_latents.jsonl",
+ "new": "/home/gabriele/fable-upb-staging/regression/g2p_microtrain/manifests/smoke_placeholder_a8f8809/NEW/train_ipa_latents.jsonl",
+ "lines": 469157,
+ "changed_langs": [
+  "am",
+  "ha",
+  "lg",
+  "rw",
+  "sn",
+  "sw",
+  "xh",
+  "yo",
+  "zu"
+ ],
+ "by_lang": {
+  "?": {
+   "rows": 29950
+  },
+  "am": {
+   "rows": 13605,
+   "transcript_changed": 5474
+  },
+  "cs": {
+   "rows": 10428
+  },
+  "en": {
+   "rows": 5078
+  },
+  "et": {
+   "rows": 14394
+  },
+  "ha": {
+   "rows": 23495,
+   "transcript_changed": 16000
+  },
+  "hi": {
+   "rows": 6405
+  },
+  "it": {
+   "rows": 5803
+  },
+  "ko": {
+   "rows": 6557
+  },
+  "lg": {
+   "rows": 38378,
+   "transcript_changed": 5382
+  },
+  "nl": {
+   "rows": 6523
+  },
+  "pl": {
+   "rows": 5354
+  },
+  "pt": {
+   "rows": 2728
+  },
+  "ru": {
+   "rows": 18374
+  },
+  "rw": {
+   "rows": 44702,
+   "transcript_changed": 29170
+  },
+  "sn": {
+   "rows": 70403,
+   "transcript_changed": 66619
+  },
+  "sw": {
+   "rows": 49492,
+   "transcript_changed": 49492
+  },
+  "tr": {
+   "rows": 19915
+  },
+  "xh": {
+   "rows": 70403,
+   "transcript_changed": 68312
+  },
+  "yo": {
+   "rows": 15439,
+   "transcript_changed": 15041
+  },
+  "zu": {
+   "rows": 11731,
+   "transcript_changed": 11523
+  }
+ },
+ "examples": [],
+ "hard_failures": [],
+ "line_count_or_path_failure": false,
+ "verdict": "PASS"
+}

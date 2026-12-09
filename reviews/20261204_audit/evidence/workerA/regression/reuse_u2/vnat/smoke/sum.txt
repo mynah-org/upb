@@ -1,0 +1,55 @@
+# V-NAT natural prompt crossover (98 usable pairs; Kabyle prompt speakers 40, Arabic 85); host tag throughout; d = hit - FA
+
+## q|k
+  [kab] complete pairs 1 (incomplete 59)
+    kab+realign|vn_kQ      {'hit': 1.0, 'fa': 0.0, 'd': 1.0, 'n': 1}
+    kab+realign|vn_kE      {'hit': 1.0, 'fa': 0.0, 'd': 1.0, 'n': 1}
+    kab+realign|vn_k0      {'hit': 1.0, 'fa': 1.0, 'd': 0.0, 'n': 1}
+    base+upb|vn_kQ         {'hit': 0.0, 'fa': 0.0, 'd': 0.0, 'n': 1}
+    base+upb|vn_kE         {'hit': 0.0, 'fa': 0.0, 'd': 0.0, 'n': 1}
+    base+upb|vn_k0         {'hit': 0.0, 'fa': 1.0, 'd': -1.0, 'n': 1}
+    W_cand                 1.0 [None, None]
+    W_floor                1.0 [None, None]
+    DID                    0.0 [None, None]
+    DID_mismatched         0.0 [None, None]
+    specificity            0.0 [None, None]
+    k0_minus_host_cand     0.0 [None, None]
+    k0_minus_host_DID      1.0 [None, None]
+  [ar] complete pairs 1 (incomplete 59)
+    kab+realign|vn_aQ      {'hit': 0.0, 'fa': 0.0, 'd': 0.0, 'n': 1}
+    kab+realign|vn_a0      {'hit': 0.0, 'fa': 0.0, 'd': 0.0, 'n': 1}
+    base+upb|vn_aQ         {'hit': 0.0, 'fa': 0.0, 'd': 0.0, 'n': 1}
+    base+upb|vn_a0         {'hit': 0.0, 'fa': 0.0, 'd': 0.0, 'n': 1}
+    W_cand                 0.0 [None, None]
+    DID                    0.0 [None, None]
+
+## zˤ|z
+  [kab] complete pairs 0 (incomplete 38)
+    kab+realign|vn_kE      None
+    kab+realign|vn_kQ      None
+    kab+realign|vn_k0      None
+    base+upb|vn_kE         None
+    base+upb|vn_kQ         None
+    base+upb|vn_k0         None
+    W_cand                 None [None, None]
+    W_floor                None [None, None]
+    DID                    None [None, None]
+    DID_mismatched         None [None, None]
+    specificity            None [None, None]
+    k0_minus_host_cand     None [None, None]
+    k0_minus_host_DID      None [None, None]
+  [ar] complete pairs 0 (incomplete 38)
+    kab+realign|vn_aQ      None
+    kab+realign|vn_a0      None
+    base+upb|vn_aQ         None
+    base+upb|vn_a0         None
+    W_cand                 None [None, None]
+    DID                    None [None, None]
+
+readings:
+  q|k Kabyle: INCONCLUSIVE (1 complete pairs < 15)
+  q|k Arabic: INCONCLUSIVE (1 complete pairs < 15)
+  zˤ|z Kabyle: INCONCLUSIVE (0 complete pairs < 15)
+  zˤ|z Arabic: INCONCLUSIVE (0 complete pairs < 15)
+  not available: bilingual same-speaker prompts (Common Voice client ids are not linkable across locales)
+  scope: Kabyle probes (validated on Kabyle speech; host cells usable by realcal); prompt absence rests on labels + spelling; one seed; no listening

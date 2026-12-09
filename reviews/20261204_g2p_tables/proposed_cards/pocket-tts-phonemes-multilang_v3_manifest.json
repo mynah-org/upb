@@ -1,0 +1,76 @@
+{
+  "name": "pocket-tts-phonemes-multilang",
+  "version": "mixed23-n-14250",
+  "status": "release",
+  "languages": [
+    "it",
+    "es",
+    "fr",
+    "de",
+    "en",
+    "nl",
+    "pt",
+    "pl",
+    "cs",
+    "ru",
+    "tr",
+    "et",
+    "hi",
+    "ko",
+    "sw",
+    "am",
+    "zu",
+    "yo",
+    "ha",
+    "lg",
+    "rw",
+    "xh",
+    "sn"
+  ],
+  "step": 14250,
+  "training_arm": "Mixed23 N continuation from raw R2@13000",
+  "training_parent_sha256": "a88ec6d026dc456f3e5322c35d96514f40cdd096564b1f3808d0fb03bf1afc1b",
+  "model_safetensors_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "keep_stress": true,
+  "frontend": 2,
+  "n_bins": 4006,
+  "tokenizer_sha256": "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66f",
+  "g2p": {
+    "xh": "rules",
+    "sn": "rules",
+    "zu": "rules",
+    "yo": "rules",
+    "ha": "rules",
+    "lg": "rules",
+    "rw": "rules",
+    "*": "espeak"
+  },
+  "evaluation": {
+    "xh_native_wer": 0.309,
+    "xh_native_cer": 0.055,
+    "sn_native_wer": 0.22,
+    "sn_native_cer": 0.038,
+    "n_per_language": 32,
+    "failed": 0
+  },
+  "limitations": [
+    "quality differs by language",
+    "xh/sn rules are included as experimental G2P assets",
+    "phonetic correctness beyond ASR and phone recognition is not confirmed by native listening",
+    "front end 2 and this tokenizer are not interchangeable with the 14-language model on the default branch"
+  ],
+  "licences": {
+    "weights": "CC-BY-4.0 derivative of kyutai/pocket-tts",
+    "tokenizer": "MIT AfriSpeech/africa-tts",
+    "xh_sn_g2p": "MIT rule tables of mynah-s2s (labs/phoneme_tts/g2p), the versions shipped in g2p/",
+    "label_provenance": "zu yo ha lg rw training IPA from africa-g2p 0.3.5, reproduced by the MIT rule tables; sw am from espeak-ng 1.51; xh sn from the MIT rule tables"
+  },
+  "code": "https://github.com/mynah-org/mynah-s2s",
+  "revision": "v3-mixed23-n-14250",
+  "related": {
+    "upb_research_preview": "gabrione/pocket-tts-upb",
+    "previous": {
+      "v1-eu14-s9-15000": "14 languages, the default branch"
+    }
+  }
+}

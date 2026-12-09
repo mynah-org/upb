@@ -1,0 +1,16 @@
+# B20-on-A readout - verdict INCONCLUSIVE
+eligible ['ɻ|r', 'ʈ|t', 'ɖ|d', 'ɳ|n', 'ɭ|l']; primary ['ɻ|r']
+ɻ|r [USABLE eligible] T d +0.900 (hit 0.91 fa 0.01 n [43, 281])  S1 d +0.071 (hit 0.07 fa 0.00 n [40, 279])  R d +0.899 (hit 0.91 fa 0.01 n [46, 277])  C d +0.058 (hit 0.07 fa 0.01 n [46, 283])
+     R-S1 {'value': 0.828, 'ci95': [0.712, 0.944]}  R-T {'value': -0.001, 'ci95': [-0.121, 0.119]}  R-C {'value': 0.841, 'ci95': [0.731, 0.951]}  faR-faT {'value': 0.007, 'ci95': [-0.01, 0.024]}
+ʈ|t [USABLE eligible] T d +0.861 (hit 0.87 fa 0.01 n [151, 474])  S1 d +0.910 (hit 0.93 fa 0.01 n [146, 481])  R d +0.908 (hit 0.94 fa 0.03 n [153, 476])  C d +0.924 (hit 0.94 fa 0.01 n [147, 477])
+     R-S1 {'value': -0.002, 'ci95': [-0.063, 0.059]}  R-T {'value': 0.047, 'ci95': [-0.021, 0.115]}  R-C {'value': -0.016, 'ci95': [-0.074, 0.042]}  faR-faT {'value': 0.014, 'ci95': [-0.004, 0.032]}
+ɖ|d [USABLE eligible] T d +0.962 (hit 0.97 fa 0.01 n [249, 389])  S1 d +0.911 (hit 0.92 fa 0.01 n [247, 394])  R d +0.944 (hit 0.95 fa 0.01 n [244, 400])  C d +0.903 (hit 0.91 fa 0.01 n [249, 398])
+     R-S1 {'value': 0.033, 'ci95': [-0.012, 0.078]}  R-T {'value': -0.018, 'ci95': [-0.054, 0.018]}  R-C {'value': 0.041, 'ci95': [-0.005, 0.087]}  faR-faT {'value': -0.003, 'ci95': [-0.016, 0.01]}
+ɳ|n [USABLE eligible] T d +0.678 (hit 0.74 fa 0.07 n [109, 541])  S1 d +0.740 (hit 0.80 fa 0.06 n [112, 542])  R d +0.658 (hit 0.73 fa 0.08 n [117, 544])  C d +0.693 (hit 0.75 fa 0.06 n [116, 540])
+     R-S1 {'value': -0.082, 'ci95': [-0.195, 0.031]}  R-T {'value': -0.02, 'ci95': [-0.139, 0.099]}  R-C {'value': -0.035, 'ci95': [-0.151, 0.081]}  faR-faT {'value': 0.012, 'ci95': [-0.019, 0.043]}
+ɭ|l [USABLE eligible] T d +0.655 (hit 0.78 fa 0.13 n [183, 325])  S1 d +0.608 (hit 0.73 fa 0.13 n [162, 316])  R d +0.618 (hit 0.75 fa 0.13 n [181, 331])  C d +0.610 (hit 0.74 fa 0.13 n [174, 327])
+     R-S1 {'value': 0.01, 'ci95': [-0.096, 0.116]}  R-T {'value': -0.037, 'ci95': [-0.138, 0.064]}  R-C {'value': 0.008, 'ci95': [-0.096, 0.112]}  faR-faT {'value': 0.007, 'ci95': [-0.044, 0.058]}
+EOS/clip {"T": {"n": 214, "max_frame_rate": 0.0, "le3_frames_rate": 0.0, "mean_s": 3.719}, "S1": {"n": 214, "max_frame_rate": 0.0, "le3_frames_rate": 0.0467, "mean_s": 3.526}, "R": {"n": 214, "max_frame_rate": 0.0, "le3_frames_rate": 0.0, "mean_s": 3.698}, "C": {"n": 214, "max_frame_rate": 0.0, "le3_frames_rate": 0.0234, "mean_s": 3.729}}
+voice_cos {'T': 0.9695, 'S1': 0.973, 'R': 0.9673, 'C': 0.9728}
+access cells pass: False; clip/EOS ok True; voice ok True (voice {'T': 0.9695, 'S1': 0.973, 'R': 0.9673, 'C': 0.9728})
+Tamil SSL L12 probes (calibrated on Tamil real speech; ɻ|r status as recorded by the scorer); binomial se, unpaired; one training seed per arm; replay-only control frames +11 % over the Tamil arm (equal rows; +-5 % not attainable from the replay pools on worker A); no listening; no Polish / F-divergent stress cases (they run on worker B).

@@ -1,0 +1,78 @@
+{
+ "cells": [
+  {
+   "auc": 0.998,
+   "ci95": [
+    0.996,
+    1.0
+   ],
+   "context": "*",
+   "null_p99": 0.869,
+   "status": "rejected",
+   "unseen_group": 0.961,
+   "unseen_word": 0.963
+  },
+  {
+   "auc": null,
+   "ci95": null,
+   "context": "final",
+   "null_p99": null,
+   "status": "not_tested",
+   "unseen_group": null,
+   "unseen_word": null
+  },
+  {
+   "auc": null,
+   "ci95": null,
+   "context": "initial",
+   "null_p99": null,
+   "status": "not_tested",
+   "unseen_group": null,
+   "unseen_word": null
+  },
+  {
+   "auc": null,
+   "ci95": null,
+   "context": "medial",
+   "null_p99": null,
+   "status": "not_tested",
+   "unseen_group": null,
+   "unseen_word": null
+  }
+ ],
+ "header": {
+  "command": "contrast-validate",
+  "inputs": [
+   {
+    "bytes": 93431,
+    "path": "/home/gabriele/fable-upb-staging/regression/kab_acq/probe_L12_neutral/tokens_tˤ_t.jsonl",
+    "sha256": "637676ebed6cabd2b9ba0f435eeb074045d2370a1a243c7ba05a5a99853f82d2"
+   }
+  ],
+  "params": {
+   "config_selected_on": "prespecified",
+   "config_sha256": null,
+   "evaluator": "kab_hidden_state_L12_W0",
+   "feature": "kab:tˤ|t",
+   "lang": "kab",
+   "measure": "lda_score",
+   "min_auc_low": 0.75,
+   "min_bacc": 0.7,
+   "min_tokens": 20,
+   "pair": null,
+   "registry_out": "/home/gabriele/fable-upb-staging/regression/kab_acq/probe_L12_neutral/validate/registry_tˤ_t.json",
+   "segmenter": null,
+   "segmenter_path": null,
+   "source": "CV17 kab test split (held-out speakers and sentences)",
+   "tokens": "/home/gabriele/fable-upb-staging/regression/kab_acq/probe_L12_neutral/tokens_tˤ_t.jsonl",
+   "weights_sha256": null
+  },
+  "schema": "stit.report/1",
+  "tool": "stit",
+  "tool_version": "0.1.0"
+ },
+ "kind": "contrast_validate",
+ "registry_out": "/home/gabriele/fable-upb-staging/regression/kab_acq/probe_L12_neutral/validate/registry_tˤ_t.json",
+ "tool": "stit",
+ "verdict": "WARNING"
+}

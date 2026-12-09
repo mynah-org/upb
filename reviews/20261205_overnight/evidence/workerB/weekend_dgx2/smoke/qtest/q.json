@@ -1,0 +1,116 @@
+[
+  {
+    "id": "F-ok",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/qtest/fake_ok.sh {run_dir} ok",
+    "depends": [],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 120,
+    "result_file": "{run_dir}/results.json",
+    "started_at": "2026-12-05T00:54:08.769716+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "F-ok-20261205T015408Z",
+    "finished_at": "2026-12-05T00:54:10.803266+00:00",
+    "result_sha256": "019c75ab3f89fd47d6f9b690432f6c37dbd61c882e100136e77d889ab26961ef",
+    "returncode": 0
+  },
+  {
+    "id": "F-inc",
+    "status": "INCONCLUSIVE",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/qtest/fake_ok.sh {run_dir} inc",
+    "depends": [
+      "F-ok"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 120,
+    "result_file": "{run_dir}/results.json",
+    "started_at": "2026-12-05T00:54:11.845650+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "F-inc-20261205T015411Z",
+    "finished_at": "2026-12-05T00:54:13.876402+00:00",
+    "result_sha256": "dde8937e806437d6baffb72ccef04604e73405eef018cd2aa447e66b32fe3cd4",
+    "returncode": 0
+  },
+  {
+    "id": "F-pf",
+    "status": "INCONCLUSIVE",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/qtest/fake_ok.sh {run_dir} pf",
+    "depends": [
+      "F-inc"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 120,
+    "result_file": "{run_dir}/results.json",
+    "started_at": "2026-12-05T00:54:14.922415+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "F-pf-20261205T015414Z",
+    "finished_at": "2026-12-05T00:54:16.957048+00:00",
+    "result_sha256": "491387b82d5592a0d6840a79b9f54b694b89bd53841a1e830b2fbb374d8de4d7",
+    "returncode": 0
+  },
+  {
+    "id": "F-after",
+    "status": "PASS",
+    "command": "bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/smoke/qtest/fake_ok.sh {run_dir} ok",
+    "depends": [
+      "F-pf"
+    ],
+    "allow_dependency_status": [
+      "PASS",
+      "FAIL",
+      "INCONCLUSIVE",
+      "FAILED",
+      "SKIPPED",
+      "COMPLETE",
+      "PREFLIGHT_FAILED"
+    ],
+    "pass_statuses": [
+      "COMPLETE"
+    ],
+    "fail_statuses": [],
+    "timeout_s": 120,
+    "result_file": "{run_dir}/results.json",
+    "started_at": "2026-12-05T00:54:18.001011+00:00",
+    "worker_host": "edgexpert-944a",
+    "run_id": "F-after-20261205T015418Z",
+    "finished_at": "2026-12-05T00:54:20.033166+00:00",
+    "result_sha256": "019c75ab3f89fd47d6f9b690432f6c37dbd61c882e100136e77d889ab26961ef",
+    "returncode": 0
+  }
+]

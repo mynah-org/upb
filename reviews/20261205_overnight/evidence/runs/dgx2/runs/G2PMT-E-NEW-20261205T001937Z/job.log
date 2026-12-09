@@ -1,0 +1,84 @@
+budget ok: used 120 + 24 <= 170
+omni3b_v2.safetensors: OK
+omni_v2_tokens.txt: OK
+SAY_IPA_OVERRIDE langs ['am', 'ha', 'lg', 'rw', 'sn', 'sw', 'xh', 'yo', 'zu'] items 232
+CELL xhsn_s5 seed 5 offset 0 --g2p xh=rules --g2p sn=rules --native xh=/home/gabriele/frankenstein-lab/phon/pilot_xhsn/pf/prompts/C1/xh_dev_12441122108352492752.wav --native sn=/home/gabriele/frankens
+LOADED NEW 16250 weights raw /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/NEW/milestones/checkpoint_00016250.pt
+SAID NEW 16250 sn native 32
+SAID NEW 16250 xh native 32
+CELL_DONE xhsn_s5 65.6s
+CELL af_s5 seed 5 offset 0 --g2p zu=rules --g2p yo=rules --g2p ha=rules --g2p lg=rules --g2p rw=rules
+LOADED NEW 16250 weights raw /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/NEW/milestones/checkpoint_00016250.pt
+SAID NEW 16250 am clone 24
+SAID NEW 16250 ha clone 24
+SAID NEW 16250 lg clone 24
+SAID NEW 16250 rw clone 24
+SAID NEW 16250 sw clone 24
+SAID NEW 16250 yo clone 24
+SAID NEW 16250 zu clone 24
+CELL_DONE af_s5 166.1s
+CELL xhsn_s6 seed 6 offset 0 --g2p xh=rules --g2p sn=rules --native xh=/home/gabriele/frankenstein-lab/phon/pilot_xhsn/pf/prompts/C1/xh_dev_12441122108352492752.wav --native sn=/home/gabriele/frankens
+LOADED NEW 16250 weights raw /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/NEW/milestones/checkpoint_00016250.pt
+SAID NEW 16250 sn native 32
+SAID NEW 16250 xh native 32
+CELL_DONE xhsn_s6 77.9s
+CELL af_s6 seed 6 offset 0 --g2p zu=rules --g2p yo=rules --g2p ha=rules --g2p lg=rules --g2p rw=rules
+LOADED NEW 16250 weights raw /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/NEW/milestones/checkpoint_00016250.pt
+SAID NEW 16250 am clone 24
+SAID NEW 16250 ha clone 24
+SAID NEW 16250 lg clone 24
+SAID NEW 16250 rw clone 24
+SAID NEW 16250 sw clone 24
+SAID NEW 16250 yo clone 24
+SAID NEW 16250 zu clone 24
+CELL_DONE af_s6 153.2s
+CELL eu_s5 seed 5 offset 0 --native it=/home/gabriele/frankenstein-lab/phon/voices/it_restaurant_0.wav --native es=/home/gabriele/frankenstein-lab/phon/voices/es_store_0.wav --native fr=/home/gabriele
+LOADED NEW 16250 weights raw /home/gabriele/fable-upb-staging/regression/g2p_microtrain/arms/NEW/milestones/checkpoint_00016250.pt
+SAID NEW 16250 cs native 20
+SAID NEW 16250 cs clone 20
+SAID NEW 16250 de native 20
+SAID NEW 16250 de clone 20
+SAID NEW 16250 en native 20
+SAID NEW 16250 en clone 20
+SAID NEW 16250 es native 20
+SAID NEW 16250 es clone 20
+SAID NEW 16250 et native 20
+SAID NEW 16250 et clone 20
+SAID NEW 16250 fr native 20
+SAID NEW 16250 fr clone 20
+SAID NEW 16250 hi native 20
+SAID NEW 16250 hi clone 20
+SAID NEW 16250 it native 20
+SAID NEW 16250 it clone 20
+SAID NEW 16250 ko native 20
+SAID NEW 16250 ko clone 20
+SAID NEW 16250 nl native 20
+SAID NEW 16250 nl clone 20
+SAID NEW 16250 pl native 20
+SAID NEW 16250 pl clone 20
+SAID NEW 16250 pt native 20
+SAID NEW 16250 pt clone 20
+SAID NEW 16250 ru native 20
+SAID NEW 16250 ru clone 20
+SAID NEW 16250 tr native 20
+SAID NEW 16250 tr clone 20
+CELL_DONE eu_s5 438.1s
+== gen end 2026-12-05T00:34:54+01:00
+ASR_PRELOADED
+ASR xhsn_s5
+ASR_DONE xhsn_s5 24.3s
+ASR af_s5
+ASR_DONE af_s5 53.4s
+ASR xhsn_s6
+ASR_DONE xhsn_s6 22.1s
+ASR af_s6
+ASR_DONE af_s6 57.1s
+ASR eu_s5
+ASR_DONE eu_s5 99.5s
+  File "/home/gabriele/frankenstein-lab/envs/f2/lib/python3.12/site-packages/transformers/feature_extraction_utils.py", line 529, in get_feature_extractor_dict
+    raise OSError(
+OSError: Can't load feature extractor for 'microsoft/wavlm-base-plus-sv'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't have a local directory with the same n
+1024
+LEFT_ON_GPU 0
+g2pmt-E-NEW_DONE
+GPU_SECONDS 1019

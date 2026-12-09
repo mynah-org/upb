@@ -1,0 +1,92 @@
+{
+  "id": "R9-eval-recovery-summary",
+  "worker": "dgx1b",
+  "run_id": "R9-eval-recovery-summary-20261204T020249Z",
+  "started_at": "2026-12-04T01:02:49.764176+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "/home/gabriele/mynah-s2s/.venv-v2/bin/python /home/gabriele/fable-upb-staging/regression/eval_recovery/summary.py /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R9-eval-recovery-summary-20261204T020249Z",
+  "env_keys": [],
+  "timeout_s": 900,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
+
+$ /home/gabriele/mynah-s2s/.venv-v2/bin/python /home/gabriele/fable-upb-staging/regression/eval_recovery/summary.py /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/R9-eval-recovery-summary-20261204T020249Z
+
+R1_headline_pooled  metric=per  verdict=INCONCLUSIVE
+verdict on the calibrated pool: STANDS if DiD 95% CI within +-0.02; CHANGED if CI excludes 0 and |DiD|>0.02; else INCONCLUSIVE. DiD = (X-Y | clean) - (X-Y | overlap).
+evidence: phone recogniser (wav2vec2-xlsr-53-espeak) + STIT energy estimates + WavLM-SV; no listening
+
+== upb23_s1-teacher: verdict calibrated=INCONCLUSIVE exploratory-only=INCONCLUSIVE
+group          items   x|ovl   y|ovl   x|cln   y|cln  gap ovl  gap cln     DiD DiD 95% CI
+calibrated       162   0.149   0.142   0.157   0.139   +0.007   +0.017  +0.010 [-0.004, +0.025]
+exploratory      129   0.438   0.441   0.420   0.441   -0.004   -0.021  -0.017 [-0.036, +0.000]
+am                 8   0.559   0.580   0.527   0.584   -0.020   -0.057  -0.036 [-0.111, +0.039]
+cs                22   0.249   0.229   0.203   0.223   +0.020   -0.020  -0.041 [-0.093, +0.002]
+de                28   0.087   0.090   0.097   0.085   -0.003   +0.012  +0.015 [-0.003, +0.036]
+en                30   0.179   0.170   0.162   0.167   +0.010   -0.006  -0.015 [-0.040, +0.007]
+es                30   0.117   0.112   0.138   0.111   +0.005   +0.027  +0.022 [-0.010, +0.061]
+et                 8   0.317   0.329   0.300   0.344   -0.012   -0.044  -0.031 [-0.074, +0.032]
+fr                25   0.124   0.107   0.136   0.104   +0.017   +0.033  +0.016 [+0.000, +0.036]
+ha                 8   0.423   0.471   0.423   0.462   -0.048   -0.038  +0.010 [-0.040, +0.062]
+hi                 7   0.545   0.543   0.514   0.560   +0.002   -0.047  -0.049 [-0.079, -0.014]
+it                27   0.217   0.210   0.235   0.209   +0.007   +0.026  +0.019 [-0.015, +0.058]
+ko                 8   0.719   0.715   0.686   0.723   +0.004   -0.036  -0.040 [-0.101, +0.046]
+lg                 8   0.401   0.417   0.325   0.395   -0.016   -0.070  -0.054 [-0.117, +0.015]
+nl                 8   0.375   0.396   0.377   0.386   -0.021   -0.010  +0.011 [-0.017, +0.037]
+pl                 6   0.430   0.425   0.430   0.423   +0.005   +0.007  +0.002 [-0.036, +0.029]
+pt                 7   0.276   0.269   0.272   0.246   +0.008   +0.026  +0.019 [-0.048, +0.084]
+ru                 8   0.514   0.503   0.484   0.500   +0.011   -0.016  -0.027 [-0.102, +0.033]
+rw                 6   0.411   0.443   0.432   0.476   -0.032   -0.043  -0.011 [-0.188, +0.143]
+sn                 8   0.378   0.343   0.332   0.327   +0.035   +0.005  -0.029 [-0.081, +0.043]
+sw                 8   0.358   0.367   0.354   0.332   -0.009   +0.022  +0.031 [-0.059, +0.127]
+tr                 8   0.541   0.478   0.500   0.523   +0.063   -0.023  -0.086 [-0.203, +0.009]
+xh                 8   0.408   0.435   0.363   0.474   -0.026   -0.111  -0.085 [-0.207, +0.042]
+yo                 8   0.430   0.533   0.474   0.508   -0.102   -0.034  +0.068 [+0.013, +0.115]
+zu                 7   0.368   0.336   0.354   0.318   +0.032   +0.036  +0.004 [-0.070, +0.092]
+secondary dimensions (DiD of the same gap; calibrated | exploratory):
+  first_phone_err  cal n=162 ovl x/y 0.176/0.247 cln x/y 0.157/0.225 DiD +0.003 [-0.059, +0.065] | exp n=129 ovl x/y 0.403/0.481 cln x/y 0.481/0.488 DiD +0.070 [-0.047, +0.186]
+  empty            cal n=162 ovl x/y 0.009/0.000 cln x/y 0.003/0.000 DiD -0.006 [-0.019, +0.006] | exp n=129 ovl x/y 0.008/0.000 cln x/y 0.000/0.000 DiD -0.008 [-0.023, +0.000]
+  cap              cal n=162 ovl x/y 0.000/0.003 cln x/y 0.000/0.006 DiD -0.003 [-0.019, +0.009] | exp n=129 ovl x/y 0.000/0.016 cln x/y 0.000/0.031 DiD -0.016 [-0.054, +0.023]
+  trail_s          cal n=162 ovl x/y 0.200/0.302 cln x/y 0.241/0.444 DiD -0.101 [-0.432, +0.105] | exp n=129 ovl x/y 0.302/1.026 cln x/y 0.381/1.500 DiD -0.394 [-1.338, +0.494]
+  near_silent      cal n=162 ovl x/y 0.009/0.000 cln x/y 0.003/0.000 DiD -0.006 [-0.019, +0.006] | exp n=129 ovl x/y 0.008/0.000 cln x/y 0.008/0.008 DiD -0.008 [-0.023, +0.000]
+  spk_sim          cal n=110 ovl x/y 0.969/0.968 cln x/y 0.964/0.963 DiD +0.000 [-0.002, +0.002] | exp n=128 ovl x/y 0.941/0.940 cln x/y 0.940/0.931 DiD +0.008 [+0.002, +0.015]
+  realised         cal n=150 ovl x/y 0.967/0.943 cln x/y 0.953/0.960 DiD -0.030 [-0.063, +0.003] | exp n=102 ovl x/y 0.706/0.745 cln x/y 0.804/0.725 DiD +0.118 [+0.020, +0.225]
+
+Evaluation recovery: verdict per conclusion (DiD = encoder/control gap under clean minus under overlapping prompts)
+rule: STANDS = DiD 95% CI within +-0.02; CHANGED = CI excludes 0 and |DiD| > 0.02; else INCONCLUSIVE (calibrated cs de en es fr it only)
+evidence: phone recogniser + STIT energy estimates + WavLM-SV; no listening
+
+R1_headline_pooled               INCONCLUSIVE           -- Released UPB-23 s1/s2 match the teacher's phone error over 23 languages (model card retention claim)
+    upb23_s1-teacher             calibrated  n=162 gap ovl +0.007 cln +0.017 DiD +0.010 [-0.004, +0.025]  verdict INCONCLUSIVE
+    upb23_s1-teacher             exploratory n=129 gap ovl -0.004 cln -0.021 DiD -0.017 [-0.036, +0.000]  verdict INCONCLUSIVE
+    upb23_s2-teacher             calibrated  n=162 gap ovl -0.003 cln -0.001 DiD +0.002 [-0.006, +0.009]  verdict STANDS
+    upb23_s2-teacher             exploratory n=129 gap ovl -0.003 cln -0.026 DiD -0.023 [-0.041, -0.006]  verdict CHANGED
+R1a_headline_cal_readers         INCONCLUSIVE           -- same, calibrated reader languages de/es/fr/it (independent same-speaker prompt)
+    upb23_s1-teacher             calibrated  n=110 gap ovl +0.006 cln +0.024 DiD +0.018 [+0.003, +0.035]  verdict INCONCLUSIVE
+    upb23_s2-teacher             calibrated  n=110 gap ovl -0.003 cln -0.001 DiD +0.002 [-0.006, +0.011]  verdict STANDS
+R1b_headline_cal_continuation    CHANGED                -- same, calibrated cs/en (continuation prompt)
+    upb23_s1-teacher             calibrated  n= 52 gap ovl +0.014 cln -0.012 DiD -0.025 [-0.050, -0.004]  verdict CHANGED
+    upb23_s2-teacher             calibrated  n= 52 gap ovl -0.002 cln -0.003 DiD -0.001 [-0.015, +0.012]  verdict STANDS
+R1c_headline_exploratory         NO_CALIBRATED_LANGUAGE -- same, 17 exploratory languages (not conclusion-bearing)
+    upb23_s1-teacher             exploratory n=129 gap ovl -0.004 cln -0.021 DiD -0.017 [-0.036, +0.000]  verdict INCONCLUSIVE
+    upb23_s2-teacher             exploratory n=129 gap ovl -0.003 cln -0.026 DiD -0.023 [-0.041, -0.006]  verdict CHANGED
+R2g_strict_holdout_g             INCONCLUSIVE           -- strict holdout: factorized reaches held-out ɡ, shuffled control does not (research encoders)
+    strict3-strict3shuf          calibrated  n= 59 gap ovl +0.814 cln +0.839 DiD +0.025 [-0.042, +0.093]  verdict INCONCLUSIVE
+    strict3-teacher              calibrated  n= 59 gap ovl -0.034 cln -0.017 DiD +0.017 [-0.068, +0.093]  verdict INCONCLUSIVE
+R2nj_strict_holdout_nj           INCONCLUSIVE           -- strict holdout: held-out ɲ (factorized partial, shuffled near 0)
+    strict3-strict3shuf          calibrated  n= 29 gap ovl +0.638 cln +0.672 DiD +0.034 [-0.103, +0.172]  verdict INCONCLUSIVE
+    strict3-teacher              calibrated  n= 29 gap ovl +0.017 cln -0.052 DiD -0.069 [-0.259, +0.103]  verdict INCONCLUSIVE
+R2zh_strict_holdout_zh           INCONCLUSIVE           -- strict holdout: held-out ʒ
+    strict3-strict3shuf          calibrated  n= 44 gap ovl +0.886 cln +0.875 DiD -0.011 [-0.080, +0.046]  verdict INCONCLUSIVE
+    strict3-teacher              calibrated  n= 44 gap ovl -0.057 cln -0.011 DiD +0.045 [-0.045, +0.136]  verdict INCONCLUSIVE
+R4_g7_guidance_nj                INCONCLUSIVE           -- guidance distillation G7: guided encoder (g2) realises held-out ɲ more than its base and the g0 control
+    s4g2-base3s4                 calibrated  n= 29 gap ovl +0.328 cln +0.379 DiD +0.052 [-0.086, +0.190]  verdict INCONCLUSIVE
+    s4g2-s4g0                    calibrated  n= 29 gap ovl +0.328 cln +0.362 DiD +0.034 [-0.069, +0.155]  verdict INCONCLUSIVE
+R3_lolo5_heldout_languages       INCONCLUSIVE           -- leave-5-languages-out encoder vs UPB-23 and vs shuffled control on the held-out languages (only es calibrated)
+    lolo5s2-upb23_s1             calibrated  n= 30 gap ovl +0.063 cln +0.039 DiD -0.024 [-0.074, +0.026]  verdict INCONCLUSIVE
+    lolo5s2-upb23_s1             exploratory n= 30 gap ovl -0.013 cln -0.011 DiD +0.002 [-0.030, +0.030]  verdict INCONCLUSIVE
+    lolo5s2-lolo5shuf            calibrated  n= 30 gap ovl +0.065 cln +0.045 DiD -0.020 [-0.072, +0.029]  verdict INCONCLUSIVE
+    lolo5s2-lolo5shuf            exploratory n= 30 gap ovl -0.038 cln -0.055 DiD -0.017 [-0.050, +0.013]  verdict INCONCLUSIVE

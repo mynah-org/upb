@@ -1,0 +1,73 @@
+{
+ "built": "2026-12-04T07:45:31",
+ "excluded_filenames": 18256,
+ "kab": {
+  "skipped": {
+   "test_g2p_rejected": 326,
+   "test_under_2s": 263,
+   "k_train_sentence": 460,
+   "k_eval_sentence": 10,
+   "k_used_file": 1352,
+   "k_dup_sentence": 46
+  },
+  "pool_sentences": 12541,
+  "pool_h_sentences": 920,
+  "pool_h_speakers": 389,
+  "items": 240,
+  "item_h_tokens": 252,
+  "items_speakers": 166,
+  "items_speakers_also_existing_eval": 28,
+  "prompt_only_rows": 165,
+  "items_with_audio": 240,
+  "prompt_rows_with_audio": 165
+ },
+ "ta": {
+  "skipped": {
+   "t_used_file": 3704,
+   "t_g2p": 7,
+   "t_duration": 31
+  },
+  "pool": 549,
+  "pool_speakers": 9,
+  "items": 150,
+  "by_class": {
+   "short": 50,
+   "long": 30,
+   "long_other_speaker": 70
+  },
+  "speakers_by_class": {
+   "long_other_speaker": 7,
+   "long": 2,
+   "short": 2
+  },
+  "short_speakers": 2,
+  "items_speakers": 9,
+  "short_sentence_in_training": 44,
+  "items_sentence_in_training": 120,
+  "short_per_speaker": {
+   "ta-taf06796": 24,
+   "ta-tag05632": 26
+  },
+  "prompt_only_rows": 7
+ },
+ "plans": {
+  "kab1c_x": {
+   "eval_twin": 856,
+   "eval_novel_word": 115,
+   "eval_replay": 202,
+   "eval_seen_word": 173
+  },
+  "kab1b_x": {
+   "eval_twin": 394,
+   "eval_novel_word": 115,
+   "eval_replay": 120,
+   "eval_seen_word": 122
+  },
+  "ta3_x": {
+   "eval_replay": 230,
+   "eval_twin": 241,
+   "eval_seen_word": 72,
+   "eval_novel_word": 27
+  }
+ }
+}

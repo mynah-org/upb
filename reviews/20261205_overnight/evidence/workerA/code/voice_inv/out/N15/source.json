@@ -1,0 +1,6 @@
+{
+ "label": "N15",
+ "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-N15-train-20261204T214419Z/train/delta_001500.safetensors",
+ "gen_dir": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1/runs/VI-B-N15-eval-20261204T220003Z/gen",
+ "scoring": "OK"
+}

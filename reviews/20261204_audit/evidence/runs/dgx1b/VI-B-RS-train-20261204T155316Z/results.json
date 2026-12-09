@@ -1,0 +1,37 @@
+{
+ "status": "COMPLETE",
+ "arm": "RS",
+ "options": "--two-prompt resample",
+ "rc": 0,
+ "first": {
+  "kind": "train",
+  "step": 1,
+  "elapsed_s": 1.3579216003417969,
+  "drift_replay_rows": 0.0,
+  "eos": 0.04942547157406807,
+  "flow": 0.38758137822151184,
+  "flow_replay_rows": 0.3136618137359619,
+  "flow_target_rows": 0.530534565448761,
+  "grad": 0.0331747941672802,
+  "loss": 0.3925239145755768,
+  "target_rows_prompt_b": 1.0,
+  "target_rows_voice_dropped": 0.0
+ },
+ "last": {
+  "kind": "train",
+  "step": 1500,
+  "elapsed_s": 839.0600457191467,
+  "drift_replay_rows": 0.0037464930210262537,
+  "eos": 0.006517266567097977,
+  "flow": 0.3811860948801041,
+  "flow_replay_rows": 0.33201632410287857,
+  "flow_target_rows": 0.4908013445138931,
+  "grad": 0.09378912642598153,
+  "loss": 0.3818378221988678,
+  "target_rows_prompt_b": 1.86,
+  "target_rows_voice_dropped": 0.0
+ },
+ "steps": 1500,
+ "delta": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/VI-B-RS-train-20261204T155316Z/train/delta_001500.safetensors",
+ "gpu_wall_s": 1325
+}

@@ -1,0 +1,34 @@
+{
+  "id": "E1-enc-overlap-diag",
+  "worker": "dgx1b",
+  "run_id": "E1-enc-overlap-diag-20261203T214223Z",
+  "started_at": "2026-12-03T20:42:23.439641+00:00",
+  "host": "spark-950f",
+  "canonical_commit": "91fa20f",
+  "command": "bash /home/gabriele/fable-upb-staging/regression/enc_cond/jobs/e1.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/E1-enc-overlap-diag-20261203T214223Z",
+  "env_keys": [],
+  "timeout_s": 3000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 64"
+  ]
+}
+
+$ bash /home/gabriele/fable-upb-staging/regression/enc_cond/jobs/e1.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx1b/runs/E1-enc-overlap-diag-20261203T214223Z
+
+/home/gabriele/mynah-s2s/.venv-v2/lib/python3.12/site-packages/torch/cuda/__init__.py:435: UserWarning: 
+    Found GPU0 NVIDIA GB10 which is of cuda capability 12.1.
+    Minimum and Maximum cuda capability supported by this version of PyTorch is
+    (8.0) - (12.0)
+    
+  queued_call()
+row 0/485 6s
+row 50/485 54s
+row 100/485 103s
+row 150/485 149s
+row 200/485 192s
+row 250/485 227s
+row 300/485 274s
+row 350/485 319s
+row 400/485 365s
+row 450/485 404s
+{"status": "NO_EVIDENCE", "rows": {"aff": 350, "ctrl": 135, "aff_rows_with_10_covered_frames": 350}, "C1": {"seed1": [false, 0.0669, 0.005], "seed2": [false, 0.0695, 0.0068]}, "C2": {"seed1": [false, 0.067, 0.0084], "seed2": [false, 0.0659, 0.0064]}}

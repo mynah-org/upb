@@ -1,0 +1,23 @@
+{
+  "id": "WKD2-B30D-train",
+  "worker": "dgx2",
+  "run_id": "WKD2-B30D-train-20261205T042830Z",
+  "started_at": "2026-12-05T03:28:30.965769+00:00",
+  "host": "edgexpert-944a",
+  "canonical_commit": "91fa20f",
+  "command": "bash -c \"if [ -s $(ls -d /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2*/runs/WKD2-B30U-train-2* 2>/dev/null | sort | tail -1)/dev/results.json ]; then export WK_BASE_RUN=WKD2-B30U-train; fi; bash /home/gabriele/fable-upb-staging/regression/weekend_dgx2/b30d_train.sh /home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30D-train-20261205T042830Z\"",
+  "env_keys": [],
+  "timeout_s": 6000,
+  "gpu_before": [
+    "0, [N/A], [N/A], 0"
+  ],
+  "finished_at": "2026-12-05T03:28:32.994496+00:00",
+  "returncode": 0,
+  "timed_out": false,
+  "status": "INCONCLUSIVE",
+  "result_file": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30D-train-20261205T042830Z/results.json",
+  "result_sha256": "80ae94271eedfe0090496a2e981d122c48fa53d9eb11680f8ec8a6103a728f68",
+  "gpu_after": [
+    "0, [N/A], [N/A], 0"
+  ]
+}
