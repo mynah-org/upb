@@ -6,7 +6,11 @@
 #      generates > 0 records and equals the straight run.
 #   3. A second --resume over a complete journal regenerates nothing (checked through a fresh directory copy).
 # Equal = same record set, identical frame counts, waveform max abs difference <= 1e-4 (full scale 1.0).
-# usage: run_resume_smoke.sh OUT CHECKPOINT REFERENCE_GEN_DIR
+# First run on worker A (R9-R3-RESUME-SMOKE-C, kept as SMOKE_FAILED): everything bit-identical, but the reference
+# run was made by an earlier evaluator build (589019a6, before the prompt-mate pool fix) and lacks the 2 Italian
+# rows, so criterion 1 could not hold by construction. REFERENCE = make builds the reference with the evaluator
+# the recovery readouts actually used (3dde28ad); the criteria are unchanged.
+# usage: run_resume_smoke.sh OUT CHECKPOINT REFERENCE_GEN_DIR|make
 set -euo pipefail
 OUT=${1:?}; CKPT=${2:?}; REF=${3:?}
 STAGE=/home/gabriele/fable-upb-staging; R9=$STAGE/regression/upb_native_r9
@@ -14,11 +18,22 @@ REMOTE=/home/gabriele/upb-remote-evacuation-20261129
 PY=/home/gabriele/mynah-s2s/.venv-v2/bin/python
 export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
 mkdir -p "$OUT"
+# GB10 unified memory: a model load needs free (not merely reclaimable) memory; drop the clean page cache first
+# when little is free (2026-12-09: CUDA out of memory at load with 25 GB free and 73 GB cached).
+read -r free cached < <(awk '/^MemFree:/{f=$2} /^Cached:/{c=$2} END{print int(f/1048576), int(c/1048576)}' /proc/meminfo)
+if (( free < 40 && cached > 20 )); then sync; sudo -n sh -c 'echo 1 > /proc/sys/vm/drop_caches' || true; fi
 ev() { local out=$1; shift
   "$PY" "$R9/r3/eval_upb_native.py" --checkpoint "$CKPT" --model-dir "$STAGE/regression/upb_native/english24l" \
     --pocket-root "$REMOTE/upb-pocket-tts" --phoneme-root "$REMOTE/upb-remote" \
     --manifest "$R9/panels/panel_test8.jsonl" --out "$out" --per-language 2 --seed 11 --cfg 1.0 --cfg 2.0 \
     --lang-mode true --unknown-language null --base-text-control --expect-step 2000 "$@"; }
+if [[ "$REF" == make ]]; then   # reference made now by the deployed recovery evaluator, same options
+  REF="$OUT/old"
+  "$PY" "$R9/eval_upb_native.py" --checkpoint "$CKPT" --model-dir "$STAGE/regression/upb_native/english24l" \
+    --pocket-root "$REMOTE/upb-pocket-tts" --phoneme-root "$REMOTE/upb-remote" \
+    --manifest "$R9/panels/panel_test8.jsonl" --out "$REF" --per-language 2 --seed 11 --cfg 1.0 --cfg 2.0 \
+    --lang-mode true --unknown-language null --base-text-control --expect-step 2000 > "$OUT/old.log" 2>&1
+fi
 ev "$OUT/straight" > "$OUT/straight.log" 2>&1
 ev "$OUT/resumed" > "$OUT/resumed_1.log" 2>&1 &
 pid=$!

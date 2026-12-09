@@ -69,3 +69,37 @@ inflates PER through insertions, so part of the cfg 1 deficit is a stopping prob
 Operational note: `R9-RECOVER-B-ORIG-4K` was killed by its 7,200 s limit while generating (three lanes on one
 GPU). The failed entry is kept in the queue history; the limit of the remaining recovery jobs is 14,400 s and the
 job was re-queued. No partial numbers from the killed run are used.
+
+## 8K, arm B (appended 2026-12-09 13:00 UTC)
+
+| run | condition | mean PER (cs,en,it,sw,xh) | unseen | cs | en | it | sw | xh | cap | long | dur ratio |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| B-8K | upb_true_cfg1 | .361 | .359 | .294 | .256 | .243 | .403 | .608 | .002 | .040 | 1.00 |
+| B-8K | upb_true_cfg2 | .345 | .339 | .287 | .227 | .310 | .406 | .494 | .002 | .010 | 0.87 |
+| B-8K | upb_null_cfg1 | .359 | .357 | .318 | .271 | .257 | .349 | .603 | .002 | .047 | 0.99 |
+| B-8K | upb_null_cfg2 | .332 | .327 | .298 | .226 | .295 | .361 | .478 | .002 | .005 | 0.88 |
+
+9. Arm B at 8K is worse than at 2K at cfg 2 (.254 -> .345) and slightly better at cfg 1 (.385 -> .361): the
+   25-pass run overfits its 2,528 rows (finding 2.2) and the guidance gain shrinks from .13 to .02. cfg 2 is
+   still not worse than cfg 1 on the mean; Italian and Swahili are already better at cfg 1 or equal. The
+   stopping behaviour at cfg 1 is repaired by 8K (long .17 -> .04, duration ratio 1.22 -> 1.00).
+10. Three milestones over two arms (B 2K, 8K; C 2K, 4K) agree on the direction but are not a series for one
+    arm. The remaining readouts (1K, 4K, 6K, both LR forks per arm) and the bounded guidance sweep
+    (`R9-CFGSWEEP-{B,C}`: cfg 1.25 / 1.5 / 1.75 on the best and the latest checkpoint, rule fixed in
+    `experiments/r9/r3/run_cfg_sweep.sh`) decide whether there is a crossing and where the optimum lies.
+
+## Evaluator used from 13:00 UTC on (resumable build)
+
+Readouts that had not started by 12:56 UTC run with `r3/eval_upb_native.py` (sha 7b0f8a08): the same generation
+code plus a journal of finished generations (resume after a time limit) and a pause between rows while
+dependency-critical evaluations of other lanes run. Equivalence was measured, not assumed
+(`R9-R3-RESUME-SMOKE2-{B,C}`, SMOKE_OK on both workers): 36 / 36 generations bit-identical to the evaluator used
+before (3dde28ad), and a run killed after 10 generations and resumed is bit-identical to a straight run (11 - 12
+reused, 24 - 25 generated; a further resume regenerates nothing). The first smoke on worker A
+(`R9-R3-RESUME-SMOKE-C`) stays SMOKE_FAILED: its reference had been made by an earlier evaluator build without
+the two Italian rows, so the record sets could not match; the generations it shared were bit-identical.
+
+GPU contention behind this change (measured on the queue history of 2026-12-09): generation runs at 67 frames/s
+alone, 48 - 51 with one other GPU job and 18.5 with two; two evaluations side by side total about the solo rate,
+so concurrency buys no generation throughput. Training loses about 15 % (13 -> 15 min per 1,000 steps) from a
+second neighbour. Scoring is about 2 min of a readout and stays on the GPU.

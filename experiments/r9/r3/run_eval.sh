@@ -22,6 +22,10 @@ for c in "$REMOTE/upb-remote/hf_models/hub/models--facebook--wav2vec2-xlsr-53-es
 done
 test -n "$CTC"; test -s "$CKPT"; test -s "$MANIFEST"
 mkdir -p "$RUN" "$OUT"
+# GB10 unified memory: a model load needs free (not merely reclaimable) memory; drop the clean page cache first
+# when little is free (2026-12-09: CUDA out of memory at load with 25 GB free and 73 GB cached).
+read -r free cached < <(awk '/^MemFree:/{f=$2} /^Cached:/{c=$2} END{print int(f/1048576), int(c/1048576)}' /proc/meminfo)
+if (( free < 40 && cached > 20 )); then sync; sudo -n sh -c 'echo 1 > /proc/sys/vm/drop_caches' || true; fi
 sha256sum "$R9/r3/eval_upb_native.py" "$R9/r3/run_eval.sh" "$MANIFEST" "$STAGE/fable-experiments/bin/score_recognition.py" > "$OUT/source_hashes.sha256"
 T0=$(date +%s)
 if [[ -s "$OUT/gen/results.json" ]] && grep -q '"status": "COMPLETE"' "$OUT/gen/results.json"; then
