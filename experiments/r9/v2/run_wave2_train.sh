@@ -10,7 +10,11 @@ read -r BATCH RECIPE < <(python3 -c "import json,sys; s=json.load(open(sys.argv[
 STEPS=$((EXPOSURE / BATCH))
 SAVES=$(python3 -c "import sys; n=int(sys.argv[1]); print(','.join(str(x) for x in sorted({250,500,1000,n//4,n//2,3*n//4,n})))" "$STEPS")
 # Pool: sentence-disjoint from dev / test (r9pool7 itself failed that check on 2026-12-09 and is not used).
-POOL=/home/gabriele/fable-upb-staging/data/r9pool7s
+POOL=${POOL_OVERRIDE:-/home/gabriele/fable-upb-staging/data/r9pool7s}
+if [[ -n "${POOL_OVERRIDE:-}" ]]; then   # fallback on the base corpus: admitted by its own historical audit
+  export TRAIN_MANIFEST=$POOL/train.jsonl
+  exec bash "$R9/v2/run_train.sh" "$R9/runs/$NAME" "$ARM" $RECIPE --steps "$STEPS" --save-every "$SAVES" --eval-every 500 --seed 20261209 "$@"
+fi
 python3 -c "import json,sys; a=json.load(open(sys.argv[1])); sys.exit(0 if a['status']=='ADMITTED' else 1)" "$POOL/POOL_ADMISSION.json" \
   || { echo "pool not admitted: $POOL" >&2; exit 3; }
 export TRAIN_MANIFEST=$POOL/train.jsonl

@@ -23,17 +23,23 @@ Readings (the probes decide only in validated / usable cells; everything else is
 A material loss of preservation (mean calibrated PER +0.05 or cap + empty +0.05 vs P) marks the arm as harmful
 whatever its acquisition. No arm is promoted by this screen.
 
-usage: queue_acq.py PARENT_RUN(W2-HYBRID|W2-FLAT) DEPENDS_ID..."""
+The parent is the first of the candidate runs with a COMPLETE final readout (pool arm, else its base-corpus
+fallback), chosen on the worker by wait_parent.sh; P, the floor of every comparison, is that same checkpoint.
+
+usage: queue_acq.py SHORT(HYBRID|FLAT) [TIMEOUT_S]"""
 import json
 import os
 import sys
 
-parent, depends = sys.argv[1], sys.argv[2:]
+P = sys.argv[1]
+LIMIT = sys.argv[2] if len(sys.argv) > 2 else "43200"
 TAG = os.environ.get("IDTAG", "")
 R9 = "/home/gabriele/fable-upb-staging/regression/upb_native_r9"
 ACQ, RUNS = f"{R9}/acq", f"{R9}/runs"
-P = parent.replace("W2-", "")
-PCK = f"$(bash {ACQ}/final_ckpt.sh {parent})"
+PFILE = f"{RUNS}/ACQ_PARENT_{P}.txt"
+PCK = f"$(bash {ACQ}/final_ckpt.sh $(cat {PFILE}))"
+SMOKE = {"HYBRID": "R9-ACQ-SMOKE-HYBRID-V3", "FLAT": "R9-ACQ-SMOKE-FLAT-V2"}[P]   # the chain's own operational gate
+depends = [f"R9{TAG}-ACQ-{P}-WAIT", SMOKE]
 SEL = "--scope selective --steps 1000 --save-every 250,500,1000 --max-donor-rows 3000 --max-replay-rows 3000"
 ARMS = [
     ("A0", SEL + " --donor-share 0"),
@@ -47,6 +53,12 @@ ARMS = [
 doc = __doc__.split("usage:")[0].strip()
 common = {"pass_statuses": ["COMPLETE"], "allow_dependency_status": ["PASS"]}
 out = [{
+    "id": f"R9{TAG}-ACQ-{P}-WAIT", "status": "PENDING",
+    "command": f"bash {ACQ}/wait_parent.sh {PFILE} {LIMIT} W2-{P} W2FB-{P}",
+    "depends": [], "pass_statuses": ["READY"], "fail_statuses": ["NO_PARENT"], "timeout_s": int(LIMIT) + 900,
+    "result_file": f"{PFILE}.json", "hypothesis": "A wave-2 parent with a valid final readout exists.",
+    "package": "wait_parent.sh", "scientific_gate": "Scheduling only.",
+}, {
     "id": f"R9{TAG}-ACQ-{P}-P-EVAL", "status": "PENDING",
     "command": f"bash {ACQ}/run_acq_eval.sh {RUNS}/ACQ-{P}-P/eval {PCK} {P}-P",
     "depends": depends, **common, "fail_statuses": ["SCORING_FAILED", "CONTRACT_VIOLATION"], "timeout_s": 10800,

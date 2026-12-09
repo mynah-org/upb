@@ -13,7 +13,9 @@ R9 = "/home/gabriele/fable-upb-staging/regression/upb_native_r9"
 V2, RUNS = f"{R9}/v2", f"{R9}/runs"
 ARMS = {"1": [("HYBRID", "hybrid_v3"), ("ATOMIC", "atomic_fixed")], "2": [("FLAT", "flat_v2"), ("SHUF", "hybrid_v3_shuffled")]}[machine]
 common = {"pass_statuses": ["COMPLETE"], "timeout_s": 21600}
-out = [{
+HTAG = os.environ.get("HTAG", "H")              # name tag of the held-out variant (H = ɡ, N = ɲ, ...)
+ONLY_HOLDOUT = os.environ.get("ONLY_HOLDOUT") == "1"
+out = [] if ONLY_HOLDOUT else [{
     "id": f"R9{TAG}-W1-SELECT", "status": "PENDING",
     "command": f"python3 {V2}/select_recipe.py {RUNS} {peer} {RUNS}/W1_SELECTION.json --wait-s 14400",
     "depends": w1_evals, "allow_dependency_status": ["PASS", "FAIL", "FAILED", "INCONCLUSIVE", "SKIPPED", "BLOCKED"],
@@ -22,12 +24,15 @@ out = [{
     "hypothesis": "Pre-registered rule (select_recipe.py docstring) picks the wave-2 recipe from wave-1 readouts.",
     "package": "select_recipe.py", "scientific_gate": "Selection for further training only; not a promotion.",
 }]
-for tag, hold in (("", ""), ("H", holdout)):
+for tag, hold in (((HTAG, holdout),) if ONLY_HOLDOUT else (("", ""), (HTAG, holdout))):
     for short, arm in ARMS:
         name = f"W2{tag}-{short}"
         extra = f" --holdout-segments {hold}" if hold else ""
-        hyp = ("Held-out segment: a compositional representation realises a segment whose features were all seen "
-               "in other segments; the atomic and shuffled arms cannot." if hold else
+        hyp = (f"Joint holdout of {hold} (no training row contains it; backbone AND encoder never see it in training). "
+               "A compositional representation realises a segment whose features were all seen in other segments; "
+               "the atomic and shuffled arms cannot. NOTE: the English parent already produces ɡ, so the ɡ variant "
+               "tests access to an inherited sound through unseen feature composition, not acoustic acquisition; "
+               "ɲ does not exist in the parent's language." if hold else
                "Seen-language quality of four representations with symmetric boundaries, prosody and unknown handling.")
         out.append({
             "id": f"R9{TAG}-{name}-TRAIN", "status": "PENDING",

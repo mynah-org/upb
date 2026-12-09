@@ -7,9 +7,14 @@ R9=$STAGE/regression/upb_native_r9
 RUN=$R9/runs/$NAME
 export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
 test -s "$PARENT"; test ! -e "$RUN/train/results.json"
+# replay rows: the admitted sentence-disjoint pool, else the base corpus (never an unadmitted pool)
+REPLAY=$STAGE/data/mls23clean/train.jsonl
+if python3 -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))['status']=='ADMITTED' else 1)" "$STAGE/data/r9pool7s/POOL_ADMISSION.json" 2>/dev/null; then
+  REPLAY=$STAGE/data/r9pool7s/train.jsonl
+fi
 mkdir -p "$RUN"
 sha256sum "$R9"/v2/upbn/*.py "$PARENT" "$STAGE/run/kab1b/kab_train.jsonl" "$STAGE/run/kab1b/kab_eval.jsonl" \
-  "$STAGE/data/r9pool7s/train.jsonl" > "$RUN/source_hashes.sha256"
+  "$REPLAY" > "$RUN/source_hashes.sha256"
 cat > "$RUN/DONOR_RECEIPT.json" <<JSON
 {"donor": "kab", "source": "Mozilla Common Voice 17.0 Kabyle (field source=cv17-train / cv17 splits in the manifests)",
  "licence": "CC0-1.0 (Common Voice audio and text)", "use": "research training only; no checkpoint or audio release",
@@ -21,5 +26,5 @@ JSON
 exec /home/gabriele/mynah-s2s/.venv-v2/bin/python "$R9/v2/upbn/acquire.py" --parent "$PARENT" \
   --model-dir "$STAGE/regression/upb_native/english24l" --pocket-root /home/gabriele/upb-remote-evacuation-20261129/upb-pocket-tts \
   --donor-manifest "$STAGE/run/kab1b/kab_train.jsonl" --donor-dev-manifest "$STAGE/run/kab1b/kab_eval.jsonl" --donor-language kab \
-  --replay-manifest "$STAGE/data/r9pool7s/train.jsonl" --replay-dev-manifest "$STAGE/data/mls23clean/dev.jsonl" \
+  --replay-manifest "$REPLAY" --replay-dev-manifest "$STAGE/data/mls23clean/dev.jsonl" \
   --out "$RUN/train" "$@"
