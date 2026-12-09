@@ -3752,3 +3752,16 @@ CV rows have no speaker identity, so speaker disjointness is by recording for th
   B 2K cfg 2 = .254 (cfg 1 = .385, 17 % over-long outputs); C 2K cfg 2 = .268 (cfg 1 = .372). English .17 at
   cfg 2 = the parent reading orthographic English (.177). Null vs true language: no difference. The review's
   hypothesis "cfg 1 beats cfg 2" is CONTRADICTED at 2K; 4K / 8K pending.
+- **STIT training-contract is now MEASURED** (pinned 986d853, flat view `experiments/r9/v2/stit_contract_view.py`,
+  reports on worker A `regression/upb_native_r9/stit/`): pool `r9pool7s` train = 11,012 continuation, 400
+  no_prompt (the Italian reader rows, whose same-speaker prompt is assigned by the trainer and checked there),
+  0 overlapping → WARNING (statistical only: cut-inside-speech energy estimate, gap, rate-outlier heuristics).
+  Evaluation panel = 174 continuation + 28 independent same-speaker, 0 overlapping → WARNING (same statistical
+  lines + mixed relation classes in one role: Italian uses reader mates, the other languages a split). The
+  2026-12-06 leak fixture (prompt = target recording) → FAIL. Earlier NOT_MEASURED came from unmapped fields.
+- **Holdouts are strict manifest filters** (`filter_holdout.py`, applied by `run_wave2_train.sh`): every row with
+  any variant of the phone is removed (the trainer option kept long / modified variants). ɡ: 6,589 rows kept
+  (10.9 h; xh 104 rows); ɲ: 9,202 rows kept (18.1 h; cs 777; 226 rows keep the alias sequence n+j). ɡ is an
+  inherited English sound → the ɡ arms test ACCESS through unseen feature composition under joint training, not
+  acquisition; ɲ is absent from the parent's language. An encoder-only holdout (backbone has heard the phone,
+  the encoder never) is a separate, not yet queued, design.
