@@ -106,14 +106,14 @@ def select_prompt(row: dict) -> tuple[str | None, str]:
     return str(prompt), "explicit_independent"
 
 
-def assign_prompts(rows: list[dict]) -> tuple[list[dict], dict]:
+def assign_prompts(rows: list[dict], pool: list[dict] | None = None) -> tuple[list[dict], dict]:
     """Rows with a prompt that is a different recording with different text; the rest are counted by reason.
 
     Rows without an own prompt get a same-speaker mate whose recording and text both differ
     (two derived rows of one recording, e.g. an intervention pair, are never mates).
     """
     by_spk: dict[tuple[str, str], list[dict]] = defaultdict(list)
-    for r in rows:
+    for r in (rows if pool is None else pool):
         by_spk[(str(r["language"]), str(r["speaker"]))].append(r)
     kept, skipped = [], defaultdict(int)
     for r in rows:
@@ -390,7 +390,7 @@ def main() -> int:
     raw = [json.loads(x) for x in args.manifest.read_text(encoding="utf-8").splitlines() if x.strip()]
     langs = {x.strip() for x in args.languages.split(",") if x.strip()}
     chosen = choose_rows(raw, langs, args.per_language, args.min_seconds, args.max_seconds)
-    rows, skipped = assign_prompts(chosen)
+    rows, skipped = assign_prompts(chosen, pool=raw)   # mates come from the whole manifest, not only the panel
     for r in rows:
         if os.path.realpath(r["prompt_audio"]) == os.path.realpath(str(r["audio"])):
             fail(f"prompt equals target recording for {r['filename']}")

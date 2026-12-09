@@ -54,3 +54,11 @@ def test_choose_rows_is_deterministic_and_bounded():
     a = ev.choose_rows(rows, {"hi"}, 5, 1.5, 14.0)
     assert len(a) == 5 and a == ev.choose_rows(list(reversed(rows)), {"hi"}, 5, 1.5, 14.0)
     assert all(r["filename"] != "long" for r in ev.choose_rows(rows, set(), 0, 1.5, 14.0))
+
+
+def test_mates_come_from_the_whole_pool():
+    # smoke 2026-12-09: with 2 rows per language every multi-speaker row was skipped, because mates were
+    # searched only among the selected rows.
+    pool = [row("a", "/d/a.wav", "x"), row("b", "/d/b.wav", "y")]
+    kept, skipped = ev.assign_prompts(pool[:1], pool=pool)
+    assert kept[0]["prompt_audio"] == "/d/b.wav" and skipped == {}
