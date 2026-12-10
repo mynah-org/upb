@@ -49,7 +49,7 @@ readout.
 
 - Every panel is split once into SELECT and REPORT halves by the parity of the first hex digit of
   `sha256("upb-select-report-20261210:" + key)` (key = sentence file name, or pair unit for host-text pairs),
-  before any revision-3 or interpolation result is read. Amended 2026-12-10 10:55 UTC, still before any such
+  before any revision-3 or interpolation result is read. Amended 2026-12-10 10:22 UTC, still before any such
   result existed: the first wording used the unsalted digest, which cannot split panels that were built by
   taking the rows with the smallest unsalted digest (found on a dry run over existing revision-2 readouts).
   Tool: `experiments/r9/v3/split_table.py`. Choices (interpolation alpha, anchor weight, scope, margin variant)
@@ -87,7 +87,7 @@ the hybrid replication of the arm that passes G5, then C6 on its two parents whi
 C5 follows G5. Total ≈ 20 GPU-h of arms + ≈ 6 GPU-h of finalist readouts: about 13 h of wall time on two machines
 at one job each.
 
-Encoder diagnostics bearing on the design (2026-12-10, audited; `ACQ_READOUT.md` 10:45): the analogy result is
+Encoder diagnostics bearing on the design (2026-12-10, audited; `ACQ_READOUT.md` 10:20): the analogy result is
 vacuous for the flat encoder and built into the architecture for the hybrid one; it says nothing about acoustics.
 What the audit did establish: in the flat encoder only the twin margin separates a marked phone from its plain twin,
 the invariance term collapsed that separation, and flat A2X never had it. Consequences: (a) every R10 arm reports

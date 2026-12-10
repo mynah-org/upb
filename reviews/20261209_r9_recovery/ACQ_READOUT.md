@@ -511,7 +511,7 @@ training and becomes the REPA baseline.
 Operations: worker 2 runs one GPU job at a time from now on (`serial_gate.py`, order in
 `serial_order_dgx2.json`); the three jobs that were already running finish first.
 
-## 2026-12-10 10:45 UTC — analogy result audited: correction of the 10:05 reading
+## 2026-12-10 10:20 UTC — analogy result audited: correction of the 10:05 reading
 
 The 10:05 entry said the encoder "puts an unseen emphatic where the seen ones predict" and that this "removes the
 encoder as the suspect for the A2X result". The audit (`v3/analogy_audit.py`, `runs/ANALOGY3/audit/`) keeps the

@@ -98,7 +98,7 @@ a drifting learned weight); a free-running result is not invalidated by that.
 | The backbone composes an unseen feature combination | dosed holdout on flat / hybrid / shuffled / atomic, several evaluation seeds |
 | Weight interpolation finds a better acquisition / retention trade-off | alpha .25 / .5 / .75 (running), selection and report on disjoint halves |
 
-## Amendments 2026-12-10 10:45 UTC (analogy audit and twin separation; `ACQ_READOUT.md` same time)
+## Amendments 2026-12-10 10:20 UTC (analogy audit and twin separation; `ACQ_READOUT.md` same time)
 
 - Section 2, encoder analogy: the flat result is **vacuous** (the emphatic is the nearest phone to its plain twin
   without any offset; random offsets retrieve it). The hybrid result is real, context-independent and specific, and
