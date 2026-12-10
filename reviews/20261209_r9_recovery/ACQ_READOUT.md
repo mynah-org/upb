@@ -182,8 +182,9 @@ host q d=+0.03 (none); preserve .263 (parent .242; xh .377), caps 13/188 (yo 9/2
 NEGATIVE (one seed): full plasticity with the invariance term acquires nothing — every emphatic cell is at or below
 the untouched parent (ðˤ final .30/.13, medial .35/.04) and plain-twin false alarms rise. Together with FLAT-A3
 (selective scope, same two terms: ðˤ .23/.29) the invariance term, as implemented, removes the acquisition that
-A2 / A2K reach, in both scopes; it does not buy host reuse. Both arms predate nothing relevant: they were trained
-after the twin-margin RNG fix (deployed 21:20 UTC). Preservation loss (+.021) is under the pre-registered harm
+A2 / A2K reach, in both scopes; it does not buy host reuse. A4 was trained after the twin-margin RNG fix (deployed ≈21:20 UTC);
+FLAT-A3 started within minutes of that deployment and which code it ran is NOT VERIFIED, so the A3 half of this
+reading may carry the old RNG handling. Preservation loss (+.021) is under the pre-registered harm
 threshold (+.05).
 
 Queue note: `R9b-W2-ATOMIC-EVAL-FINAL-RAW` ended by its 18000 s limit (non-resumable evaluator, four to five jobs
