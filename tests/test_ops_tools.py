@@ -119,13 +119,13 @@ def test_qrelease_releases_only_against_a_passing_gate_for_this_ledger(tmp_path)
         return subprocess.run([sys.executable, str(ROOT / "experiments" / "r9" / "qrelease.py"), str(q), str(gate), "R10_RELEASE", str(ledger), "LEDGER", *ids],
                               capture_output=True, text=True).returncode
 
-    for bad in ({"status": "FAILED", "stage": "R10_RELEASE", "evidence_checked": True, "ledger_sha256": sha},
+    for bad in ({"status": "FAILED", "stage": "R10_RELEASE", "evidence_checked": True, "ledger_sha256": sha, "generated_at": __import__("time").strftime("%Y-%m-%dT%H:%M:%SZ", __import__("time").gmtime())},
                 {"status": "COMPLETE", "stage": "C5", "evidence_checked": True, "ledger_sha256": sha},
                 {"status": "COMPLETE", "stage": "R10_RELEASE", "evidence_checked": False, "ledger_sha256": sha},
                 {"status": "COMPLETE", "stage": "R10_RELEASE", "evidence_checked": True, "ledger_sha256": "0" * 64}):
         gate.write_text(json.dumps(bad))
         assert release("R10-A") != 0 and json.loads(q.read_text()) == entries, bad
-    gate.write_text(json.dumps({"status": "COMPLETE", "stage": "R10_RELEASE", "evidence_checked": True, "ledger_sha256": sha, "generated_at": "t"}))
+    gate.write_text(json.dumps({"status": "COMPLETE", "stage": "R10_RELEASE", "evidence_checked": True, "ledger_sha256": sha, "generated_at": __import__("time").strftime("%Y-%m-%dT%H:%M:%SZ", __import__("time").gmtime())}))
     for other in ("OTHER", "OTHER-STAGE", "LOOSE", "NO-GATE"):                         # LO-08: holds this gate must not release
         assert release(other) != 0 and release("R10-A", other) != 0, other
     assert json.loads(q.read_text()) == entries

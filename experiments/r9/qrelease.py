@@ -20,6 +20,16 @@ if gate.get("status") != "COMPLETE" or gate.get("stage") != stage or not gate.ge
     sys.exit(f"release gate {gate_path}: status {gate.get('status')} stage {gate.get('stage')} evidence_checked {gate.get('evidence_checked')}: nothing released")
 if gate.get("ledger_sha256") != ledger_sha:
     sys.exit("the release gate was computed on another ledger: nothing released")
+# A gate file is evidence of the moment it was computed (the evidence on disk can change afterwards): it releases only
+# while it is fresh. The gate job computes it and calls this tool in the same command; a hand-made later call with an old
+# file releases nothing (second-round review: an entry held again must not be released by yesterday's gate).
+import datetime as _dt
+try:
+    _age = (_dt.datetime.now(_dt.timezone.utc) - _dt.datetime.strptime(gate["generated_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc)).total_seconds()
+except Exception:
+    sys.exit("the release gate carries no readable generation time: nothing released")
+if not -60 <= _age <= 600:
+    sys.exit(f"the release gate was computed {_age:.0f} s ago (limit 600): compute it again; nothing released")
 with open(path + ".lock", "a+") as lock:
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
     q = json.load(open(path))

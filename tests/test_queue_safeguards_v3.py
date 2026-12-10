@@ -307,7 +307,7 @@ def test_a_repeated_gate_job_does_not_fail_on_entries_it_already_released(tmp_pa
     ledger, gate, q = tmp_path / "ledger.json", tmp_path / "gate.json", tmp_path / "queue.json"
     ledger.write_text("{}")
     sha = hashlib.sha256(ledger.read_bytes()).hexdigest()
-    gate.write_text(json.dumps({"status": "COMPLETE", "stage": "C9", "evidence_checked": True, "ledger_sha256": sha, "generated_at": "t"}))
+    gate.write_text(json.dumps({"status": "COMPLETE", "stage": "C9", "evidence_checked": True, "ledger_sha256": sha, "generated_at": __import__("time").strftime("%Y-%m-%dT%H:%M:%SZ", __import__("time").gmtime())}))
     hold = "LEDGER: release only through the audit-ledger gate (C9)"
     q.write_text(json.dumps([{"id": "E1", "status": "HELD", "held_reason": hold, "command": "eval"}, {"id": "E2", "status": "HELD", "held_reason": hold, "command": "eval"}]))
     rel = lambda *ids: subprocess.run([sys.executable, str(R9 / "qrelease.py"), str(q), str(gate), "C9", str(ledger), "LEDGER", *ids], capture_output=True, text=True)  # noqa: E731
@@ -315,6 +315,13 @@ def test_a_repeated_gate_job_does_not_fail_on_entries_it_already_released(tmp_pa
     r = rel("E1", "E2")                                                            # the queue runs it again after the recovery
     assert r.returncode == 0 and "already released by this gate ['E1']" in r.stdout, r.stderr
     assert {e["id"]: e["status"] for e in json.loads(q.read_text())} == {"E1": "PENDING", "E2": "PENDING"}
+    # an entry held again with the same reason is NOT released by an old gate file: the gate must be computed again
+    data = json.loads(q.read_text()); data[1].update(status="HELD", held_reason=hold); q.write_text(json.dumps(data))
+    old = json.loads(gate.read_text()); old["generated_at"] = "2026-12-09T00:00:00Z"; gate.write_text(json.dumps(old))
+    r = rel("E2")
+    assert r.returncode != 0 and "compute it again" in r.stderr and json.loads(q.read_text())[1]["status"] == "HELD"
+    old.pop("generated_at"); gate.write_text(json.dumps(old))
+    assert rel("E2").returncode != 0
     data = json.loads(q.read_text()); data[0]["releases"][-1]["gate"]["ledger_sha256"] = "other"; data[1].update(status="HELD", held_reason="SERIAL"); q.write_text(json.dumps(data))
     assert rel("E1").returncode != 0 and rel("E2").returncode != 0                 # another ledger's release, another hold: still refused
 
@@ -476,7 +483,7 @@ def test_queue_editors_work_around_malformed_items_and_never_add_one(tmp_path): 
     assert run("qretry.py", "infrastructure", "F").returncode == 0
     ledger, gate = tmp_path / "l.json", tmp_path / "g.json"
     ledger.write_text("{}")
-    gate.write_text(json.dumps({"status": "COMPLETE", "stage": "S", "evidence_checked": True, "ledger_sha256": hashlib.sha256(b"{}").hexdigest()}))
+    gate.write_text(json.dumps({"status": "COMPLETE", "stage": "S", "evidence_checked": True, "ledger_sha256": hashlib.sha256(b"{}").hexdigest(), "generated_at": __import__("time").strftime("%Y-%m-%dT%H:%M:%SZ", __import__("time").gmtime())}))
     assert run("qrelease.py", str(gate), "S", str(ledger), "LEDGER", "H").returncode == 0
     assert run("qadd.py", stdin=json.dumps([{"id": "NEW", "status": "PENDING", "command": "x", "depends": ["A"]}])).returncode == 0
     for bad in ([{"status": "PENDING"}], ["x"], [{"id": "NOSTATUS"}]):
