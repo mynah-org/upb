@@ -12,8 +12,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "15efd87",
-  "repo_tree_digest": "89482d39717adff6aa095b2ef3f4d08aeb09fdc034a5c724ef33471c85914014"
+  "repo_commit": "bc53054",
+  "repo_tree_digest": "45f060cfeb2eb28b16044cd09b24a5572c464b77a644fb3672fcc048efa8853c"
  },
  "stages": [
   "R10_RELEASE",
@@ -4166,6 +4166,31 @@
    "rationale": "",
    "mitigation": "",
    "auto_verify": []
+  },
+  {
+   "id": "OWN-30",
+   "source": "own discovery",
+   "source_ref": "second part of the night 16:50 (first execution of the new table on real data)",
+   "severity": "MEDIUM",
+   "class": "readout",
+   "description": "xz_table.py read only the token-export schema of before 2026-12-10; on a current evaluation it raised (records without a pair field). Its unit tests used the old schema only: a green test that did not exercise the real path.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Found by running the tool on a real evaluation before queueing anything. Both schemas are read as in split_table.py (scored tokens only); on R10-FLAT-A4K / R10-FLAT-A0 it reproduces the recorded readouts (q .62 / .00, zˤ .63 / .02). The real recordings' rates are printed beside each system.",
+   "patch": "bc53054",
+   "regression_tests": [
+    "tests/test_xz_table.py::test_current_scorer_schema_is_read_with_real_reference_rates_and_unscored_tokens_left_out"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": [],
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   }
  ]
 }
