@@ -195,3 +195,19 @@ def test_real_worker_blocks_the_chain_keeps_holds_and_reopens_after_a_retry(tmp_
     before = (tmp_path / "queue.json").read_text()
     assert start_worker(tmp_path, seconds=3).returncode == 0    # idle worker on a settled queue: nothing is rewritten
     assert (tmp_path / "queue.json").read_text() == before
+
+
+def test_dry_run_lists_entries_that_would_start_after_the_blocks():
+    # worker 1, 2026-12-10: an entry that ACCEPTS blocked dependencies became admissible once they were blocked, and ran
+    spec2 = importlib.util.spec_from_file_location("qdryrun", ROOT / "experiments" / "r9" / "qdryrun.py")
+    dr = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(dr)
+    q = [E("SMOKE", "FAIL", taxonomy="FAIL"), E("TRAIN", depends=["SMOKE"]), E("EVAL", depends=["TRAIN"]),
+         {**E("SELECT", depends=["EVAL"]), "allow_dependency_status": ["PASS", "FAILED", "BLOCKED"]},
+         E("NEXT-STAGE", depends=["SELECT"]), E("HELD", "HELD", depends=["SMOKE"], held_reason="AUDIT")]
+    before = json.loads(json.dumps(q))
+    res = dr.simulate(qw, q)
+    assert q == before                                           # the queue is not touched
+    assert res["would_block"][:2] == ["TRAIN", "EVAL"] and "NEXT-STAGE" in res["would_block"]
+    assert res["would_start"] == ["SELECT", "NEXT-STAGE"]        # SELECT starts; NEXT-STAGE too if SELECT passes
+    assert "HELD" not in res["would_start"] + res["would_block"]
+    assert dr.simulate(qw, [E("A", "PASS"), E("B", depends=["A"])])["would_start"] == ["B"]     # an ordinary pending entry
