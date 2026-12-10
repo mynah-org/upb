@@ -173,7 +173,7 @@ add("NA-I13a", NA, "item 13 (defaults)", "MEDIUM", "trainer", "R3 defaults diffe
 add("NA-I13b", NA, "item 13 (skip cadence)", "LOW", "trainer", "The objective's private skip generator advances once per step in R3, twice in R2 with the margin: the steps that compute flow_distill differ.",
     "REJECTED", [], "True and inherent to a flow_diag-only margin.", rationale="Declared design difference of the corrected margin, stated in the bridge entries' hypothesis; not a defect.")
 add("NA-I13c", NA, "item 13 (control readout)", "MEDIUM", "experiment", "The replay-only control has no EMA readout (asymmetric with the twin-margin arm).",
-    "VERIFIED", [R10], "Confirmed. The bridge entries read raw and EMA for both arms and add the EMA readout of the historical control.", "791261e (queue entries)",
+    "VERIFIED", [R10], "Confirmed. The bridge entries read raw and EMA for both arms and add the EMA readout of the historical control.", "R10d queue entries (experiments/r9/v3/queued/r10d_bridge_entries_20261210.json)",
     [], [], ["BRIDGE-ENTRIES"], overlaps=["LU-06"])
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -280,7 +280,7 @@ add("LU-05", LU, "new defect 5 (HIGH)", "HIGH", "check", "The CPU experiment doe
     "51e4734", [], [], ["CPU-HYBRID2", "CPU-FLAT2"])
 add("LU-05b", LU, "new defect 5 (single thread)", "MEDIUM", "check", "The identity test should run single-threaded.",
     "REJECTED", [], "The 12-thread straight rerun is bit-identical at steps 3 and 6 on both parents.", rationale="Reproducibility of the reference is the control the experiment needs, and it is measured; a non-reproducible rerun would make the verdict INCONCLUSIVE, not a pass.")
-add("LU-06", LU, "new defect 6 (HIGH)", "HIGH", "experiment", "The control arm has no EMA readout.", "VERIFIED", [R10], "See NA-I13c.", "791261e (queue entries)", [], [], ["BRIDGE-ENTRIES"], overlaps=["NA-I13c"])
+add("LU-06", LU, "new defect 6 (HIGH)", "HIGH", "experiment", "The control arm has no EMA readout.", "VERIFIED", [R10], "See NA-I13c.", "R10d queue entries (experiments/r9/v3/queued/r10d_bridge_entries_20261210.json)", [], [], ["BRIDGE-ENTRIES"], overlaps=["NA-I13c"])
 add("LU-07", LU, "new defect 7 (MEDIUM)", "MEDIUM", "check", "Smoke term threshold floor 1e-6 is looser than the stated 1e-7.", "VERIFIED", [R10], "Confirmed. 1e-7.", "51e4734", [], [MUT % "small_term_drift"], ["SMOKE-H2", "SMOKE-F3W1"])
 add("LU-08", LU, "new defect 8 (MEDIUM)", "MEDIUM", "trainer", "Atomic writes are not durable (no fsync of file and directory).", "PATCHED", [], "Confirmed. fsync added for JSON and checkpoints. Not testable without cutting power.", "51e4734", overlaps=["NA-D13d"])
 add("LU-09", LU, "new defect 9 (MEDIUM)", "MEDIUM", "check", "smoke.json itself is written non-atomically.", "PATCHED", [], "Confirmed. Temporary file, fsync, rename. Every final smoke wrote its report through it.", "51e4734", [], [], ["SMOKE-H2"])
@@ -313,7 +313,7 @@ add("OWN-05", OWN, "smoke 12:28 (regression of the D-08 correction)", "HIGH", "t
     "VERIFIED", [R10], "Seen in the smoke and in both CPU experiments. The checkpoint stores the locked options as given; valid resumes run bit-exactly on the CPU.", "8237090",
     [T3 + "test_resume_validation_compares_the_options_as_given"], [], ["CPU-HYBRID2", "CPU-FLAT2", "SMOKE-H2"], regression_of=["NA-D08"])
 add("OWN-06", OWN, "process 13:01", "MEDIUM", "process", "A smoke (R9d-ACQ3-SMOKE-FLAT1) ran across a deployment: its runs used two code revisions; its PASS is not counted.",
-    "VERIFIED", [R10], "The bridge preflight pins the digest of SOURCES.sha256; the ledger gate compares the sources recorded by every evidence run with the deployed files.", "791261e, ledger gate",
+    "VERIFIED", [R10], "The bridge preflight pins the digest of SOURCES.sha256; the ledger gate compares the sources recorded by every evidence run with the deployed files.", "R10d queue entries, ledger gate (7bc0221)",
     ["tests/test_audit_ledger.py::test_gate_refuses_evidence_from_another_revision"], [], ["TESTS-REPO"])
 add("OWN-07", OWN, "process 13:21", "MEDIUM", "process", "The bridge was queued behind file gates before all findings were reconciled in one place (owner's concern); stopped at 13:24 before any training.",
     "VERIFIED", [R10], "R10c-FLAT-A4K-TRAIN ended FAILED rc 143 while waiting (deliberate stop, no run directory); the other entries are HELD. Release now goes through this ledger's gate.",

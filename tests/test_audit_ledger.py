@@ -49,6 +49,9 @@ def test_gate_passes_when_every_blocking_finding_is_verified_on_the_final_revisi
     assert res["status"] == "COMPLETE" and res["deferred_non_blocking"] == [{"id": "C", "rationale": "later", "mitigation": "guard"}]
     assert run(ledger, root, "LATER")["status"] == "FAILED"            # the open finding blocks its own stage, not this one
     assert run(ledger, None)["status"] == "FAILED"                     # without the evidence on disk the gate never passes
+    tw = Path(root) / "runs" / "E" / "tests_worker.json"            # a parametrised test is named by its base id
+    tw.write_text(json.dumps({"status": "COMPLETE", "sources_digest": ledger["final_revision"]["sources_digest"], "passed": [T + "[a]", T + "[b]"], "mutations": {"m": "DETECTED"}}))
+    assert run(ledger, root)["status"] == "COMPLETE"
 
 
 def test_gate_refuses_an_unresolved_blocking_finding(tmp_path):

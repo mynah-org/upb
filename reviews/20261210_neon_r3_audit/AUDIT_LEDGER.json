@@ -11,7 +11,7 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "PENDING"
+  "repo_commit": "7bc0221"
  },
  "stages": [
   "R10_RELEASE",
@@ -1228,7 +1228,7 @@
     "R10_RELEASE"
    ],
    "verification": "Confirmed. The bridge entries read raw and EMA for both arms and add the EMA readout of the historical control.",
-   "patch": "791261e (queue entries)",
+   "patch": "R10d queue entries (experiments/r9/v3/queued/r10d_bridge_entries_20261210.json)",
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [
@@ -2236,7 +2236,7 @@
     "R10_RELEASE"
    ],
    "verification": "See NA-I13c.",
-   "patch": "791261e (queue entries)",
+   "patch": "R10d queue entries (experiments/r9/v3/queued/r10d_bridge_entries_20261210.json)",
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [
@@ -2584,7 +2584,7 @@
     "R10_RELEASE"
    ],
    "verification": "The bridge preflight pins the digest of SOURCES.sha256; the ledger gate compares the sources recorded by every evidence run with the deployed files.",
-   "patch": "791261e, ledger gate",
+   "patch": "R10d queue entries, ledger gate (7bc0221)",
    "regression_tests": [
     "tests/test_audit_ledger.py::test_gate_refuses_evidence_from_another_revision"
    ],

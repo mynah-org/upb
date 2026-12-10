@@ -1,5 +1,11 @@
 # UPB research handoff (written 2026-12-04 ≈07:30 UTC by the coordinator; for the next coordinator session)
 
+> **2026-12-10 — audited code: reload the audit ledger before anything else.** The revision-3 trainer, its
+> preflight, launcher, queue and readout tools are governed by `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`
+> (machine-readable `AUDIT_LEDGER.json`, source `build_ledger.py`). The bridge (`R10d-*` on worker 1) is queued
+> HELD and starts only when `experiments/r9/v3/audit_ledger.py gate … R10_RELEASE --evidence-root` is COMPLETE on
+> the worker, then `experiments/r9/qrelease.py`. Rules: `AGENTS.md`, "Audit ledger and release gates".
+
 ## Continuous-research boundary — 2026-12-05
 
 The maintenance/publication phase is closed. New work uses the existing queue

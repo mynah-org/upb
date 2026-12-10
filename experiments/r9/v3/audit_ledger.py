@@ -160,7 +160,9 @@ def evidence_problems(ledger: dict, stage: str, root: str) -> list[str]:
             passed |= set(data.get("passed", []))
             passed |= {f"mutation:{k}" for k, v in (data.get("mutations") or {}).items() if v == "DETECTED"}
     for t in sorted(tests):
-        if t not in passed:
+        # a parametrised test is named without its parameters: every instance ran and passed (a failed instance makes
+        # the evidence file FAILED as a whole, which is reported above)
+        if t not in passed and not any(p.startswith(t + "[") for p in passed):
             problems.append(f"test {t} is not in the passed list of the final revision")
     return problems
 
