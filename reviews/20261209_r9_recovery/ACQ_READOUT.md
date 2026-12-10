@@ -129,3 +129,34 @@ running.
    (other languages) and the emphatic modifier seen on zˤ / sˤ / tˤ; without direct exposure the contrast is
    not acquired. This is the floor the hybrid A2X (queued on the first worker) is compared with: the
    compositional claim of the hybrid encoder stands or falls on that cell.
+
+## 2026-12-10 02:45 UTC — hybrid twin margin (A2K) and hybrid 4K dose (A2L)
+
+One seed, marked / plain twin, pooled over items ("all"); real-speech reference q|k .97/.00, ðˤ|ð final .90/.13,
+medial .77/.09, zˤ|z .95/.04.
+
+| Arm | q\|k | zˤ\|z | ðˤ\|ð final | ðˤ\|ð medial | ħ\|h | ʕ\|ħ | preserve PER | caps |
+|---|---|---|---|---|---|---|---|---|
+| HYBRID-A2 (1K) | .17 / – | – | .80 / .10 | .77 / .00 | – | – | .247 | 21/188 |
+| HYBRID-A2K (1K, twin margin) | .25 / .00 | .47 / .00 | .53 / .04 | .53 / .00 | .77 / .08 | .93 / .28 | .245 | 14/188 (yo 9/24) |
+| HYBRID-A2L @2K | .29 / .00 | – | .83 / .07 | .82 / .04 | – | .98 / .07 | .244 | 12/188 |
+| HYBRID-A2L @4K | .62 / .06 | .68 / .04 | .87 / .09 | .82 / .09 | .96 / .31 | .95 / .06 | .260 | 3/188 |
+
+- **Dose (MEASURED, one seed):** q|k rises .17 → .29 → .62 from 1K to 4K steps with the plain twin at .06; novel
+  words .64/.00. This is the first arm where q moves most of the way to the real level; it is still below it (.97).
+  ðˤ|ð saturates at about the real level by 2K.
+- **Cost at 4K:** preservation mean .244 → .260, carried by sw (.311) and xh (.351); en improves (.208). ħ|h false
+  alarms rise to .31 (n=13 plain tokens). Caps fall to 3/188.
+- **Twin margin on the hybrid:** A2K does not improve ðˤ|ð over A2 (.53 vs .80 final, .53 vs .77 medial) and keeps
+  the Yoruba caps (9/24). The flat-parent gain of A2K is not reproduced on the hybrid parent. The corrected-RNG
+  repeats (A2K2, A4K) are still queued on the flat parent only.
+- **Host reuse:** q|k stays at 0.00–0.03 edited rate in the host cells for both arms (n=32): no transfer of q into
+  host voices or languages at either dose.
+- Not established: seed stability (one stream), whether the 4K preservation cost is dose or drift (no matched
+  4K no-Kabyle control).
+
+Queue notes, 02:40 UTC: `R9-RECOVER-B-LRFORK-CUM6K` ended by its 14400 s limit a second time under five-lane GPU
+contention with 1429 of about 1620 generations journalled; the retry tool refuses a third retry (cap of two) and
+the cap was not bypassed: the readout stays FAILED/incomplete, journal kept. The remaining historical readouts
+(ORIG-6K, LISTEN-RECOVERY, CFGSWEEP, both lanes) are HELD behind the REPA chains and released on-box
+(`after_w3r_<lane>.sh`) when no W3R entry of the lane is pending or running.
