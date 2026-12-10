@@ -1,5 +1,24 @@
 # UPB research handoff state
 
+## 2026-12-10 21:15 UTC — third review (quality of the fixes) reconciled; nothing installed on the workers
+
+- Neon's review of tonight's fixes: `reviews/20261210_neon_r3_audit/NEON_FIX_QUALITY_REVIEW.md` (20 findings). Each
+  read against the code, the in-use ones against the live queues and real exports. Ledger: NFQ-01..18 (238 findings,
+  consistent, built in the repository; the workers keep the ledger of commit 91c665b, whose gates are unaffected).
+- No damage tonight: the 22 commands rewritten by `qsave_final_only.py` are correct, the three dependencies removed
+  by `qundepend.py` were order-only, the real exports have complete positions and identical real-recording scoring.
+- Corrected in the repository (commits 9a4741e and the following one), with tests: `xz_table.py` (FA bound order,
+  shared inventory, no coverage against the model's own tokens), `budget_guard.py` (fail closed, stale peer charged
+  once), `readout_check.py` (positions, real recordings), `audit_ledger.py`, both queue editors, three edges of the
+  undeployed worker tools.
+- NOT INSTALLED on the workers (installing gate / readout tools on running workers needs the owner's GO). Consequence
+  for the morning: the automatic tables are produced by the deployed `xz_table.py`, whose FA sensitivity range is
+  printed (for, against) under a label saying (against, for). The report recomputes every coverage / sensitivity line
+  with the corrected tool from a scratch copy on the worker (`/tmp/toolstrial/`, reads only).
+- Open after this review: NFQ-12 (two points), NFQ-15, NFQ-16, NFQ-17, NFQ-18; W2_DEPLOY stays blocked.
+- Storage audit of both machines (read-only, owner request 20:50): `reviews/20261210_storage_audit/STORAGE_AUDIT.md`
+  when the background audit finishes. Nothing is deleted by it.
+
 ## 2026-12-10 19:45 UTC — overnight campaign running on both workers; R4 / R5 stages queued behind their gates
 
 Read first: `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md` (218 findings; the ledger decides every release),

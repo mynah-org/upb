@@ -5,6 +5,7 @@
   "Luna infrastructure review v3": "LUNA_INFRA_V3_REVIEW.md",
   "Luna infrastructure review v3, round 2": "LUNA_INFRA_V3_REVIEW2.md",
   "Neon revision-4 review": "NEON_R4_REVIEW.md",
+  "Neon fix-quality review": "NEON_FIX_QUALITY_REVIEW.md",
   "Neon revision-5 review": "NEON_R5_REVIEW.md",
   "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md",
   "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
@@ -16,8 +17,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "91c665b",
-  "repo_tree_digest": "29d0a81d48e4a1f582126b56c54af7894e79d5ec17d2078184d3f36607db6321"
+  "repo_commit": "0ce45dc",
+  "repo_tree_digest": "604af25ed52a704c9017eec715ed747f87e985260fbc9fc34eab661ffa5c8ebd"
  },
  "revisions": {
   "r4": {
@@ -4803,6 +4804,63 @@
    "auto_verify": []
   },
   {
+   "id": "OWN-37",
+   "source": "own discovery",
+   "source_ref": "revision-5 validation 20:05",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "The first verdict of the revision-5 validation FAILED on its own criterion, as the revision-4 one had (OWN-36): the stored configuration lists every option, so revision 5 carries one key more (the new option, False), which payload_compare reports as a configuration difference. Also, the first worker run of the revision-5 mutations left one mutation undetected (padding index of the grown table).",
+   "status": "VERIFIED",
+   "blocks": [
+    "C6ZA"
+   ],
+   "verification": "Both failed results are kept (r5_validation_HYB2.attempt1_FAILED_verdict_criterion.json, tests_worker_v5.attempt2_one_mutation_survived.json). The verdict was recomputed on the same finished runs ignoring ONLY the sources and the one declared key, which must be absent from the revision-4 run and False in the revision-5 run: the four comparisons (feature parent and atomic parent, steps 3 and 6) are identical. The test now asserts the padding index of the grown table; all 28 mutations are detected.",
+   "patch": "91c665b; scratch harness kept in validation_scripts/",
+   "regression_tests": [
+    "tests/test_objective3.py::test_atomic_extension_edges_found_by_the_independent_review"
+   ],
+   "mutation_tests": [
+    "mutation:atomic_padding_row_trained"
+   ],
+   "execution_evidence": [
+    "R5-VALIDATION"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": [],
+   "validated_revision": "473ee7de3339333123d818a6fdaf9f694868540ad01028680b4a8adc5edfb5d0"
+  },
+  {
+   "id": "OWN-38",
+   "source": "own discovery",
+   "source_ref": "pre-disconnect verification 20:10",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "Disk, not budget, bounds the night on worker 1: every arm wrote 13 GB (checkpoints at steps 0, 500 and 1000) and every smoke case about 4.7 GB; with 238 GB free and the launcher's 125 GB reserve the queued work (about 270 GB) would have been refused by the free-space check from the middle of the night on. The coverage calculation counted hours only.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Measured on the finished arms (du). Nothing was deleted. The trainings that had not started (16 entries on worker 1, 6 on worker 2; three of them superseded HELD entries that will never run) now keep only their final checkpoint and write no step-0 checkpoint (ops/qsave_final_only.py: previous commands kept in the entries, queue files copied first; run with / without the initial save compared bit for bit earlier, ledger NA-D07). Projection on worker 1 after the change: the revision-3 stages need about 115 GB against 113 GB usable above the reserve (borderline: the last stage may be refused), the revision-4 and revision-5 stages do not fit without freed space. Freeing or moving finished artifacts (CPU validation runs, smoke run directories, intermediate checkpoints of evaluated arms: about 170 GB on worker 1) needs the owner's decision. | 2026-12-10 evening: Owner GO 20:25 for categories A (completed smoke tests) and B (completed CPU validation runs), not C (scientific checkpoints, kept, intermediate ones included). Executed on worker 1 at 20:28 with ops/prune_validation_artifacts.py: manifest written first (summaries/cleanup_20261210/prune_manifest_w1.json: 86 checkpoint payload files of 47 revision-3+ validation runs, 187.1 GB, each with its sha256 and reason); no RUNNING / PENDING / HELD entry of any queue and no ledger evidence named a selected file or read a checkpoint of a selected run; configuration, telemetry, results, logs, source hashes, checkpoint index files and every verdict stay; the earlier campaign's smoke runs, every scientific run, parents, datasets and listening packs were not matched. Free space 226 -> 401 GB; the pinned sources and the stage gates are unchanged after it. Worker 2 was not cleaned (about 80 GB above its reserve). Retention from now on: a stage smoke whose verdict PASSED removes its 2-step checkpoint copies itself (index with sha256 kept, a line in RETENTION.txt); a failed smoke keeps everything.",
+   "patch": "see the commit of qsave_final_only.py, see the commits of prune_validation_artifacts.py and of the stage-smoke retention",
+   "regression_tests": [
+    "tests/test_queue_safeguards_v3.py::test_final_checkpoint_only_touches_unstarted_trainings_and_nothing_else_in_them",
+    "tests/test_queue_safeguards_v3.py::test_pruning_removes_only_checkpoint_files_of_finished_validation_runs_and_refuses_anything_in_use"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": [],
+   "status_history": [
+    "PATCHED"
+   ]
+  },
+  {
    "id": "NR5-01",
    "source": "Neon revision-5 review",
    "source_ref": "finding 1 (BLOCKER)",
@@ -6197,6 +6255,415 @@
    ],
    "verification": "True on reading W2_DEPLOY_RUNBOOK.md. The draft is NOT corrected yet: it must be rewritten (stop admission first, one versioned tree, fresh-heartbeat and cgroup checks, a canary with GPU observation, a rollback that drains scopes) and reviewed again before any authorisation.",
    "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-01",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 1 (BLOCKER)",
+   "severity": "BLOCKER",
+   "class": "readout",
+   "description": "xz_table.py printed the false-alarm sensitivity best case first under a label (and a docstring) promising the worst case first: for false alarm lower is better, so the first number was the favourable one.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. Both ranges are now [missing counted against the system, missing counted for it] and the line says so; the JSON names the order (schema upb-xz-table/2). The table DEPLOYED on the workers tonight still prints the old order: every FA range of the automatic morning tables is read as (for, against) and the report recomputes it with the corrected tool.",
+   "patch": "9a4741e",
+   "regression_tests": [
+    "tests/test_xz_table.py::test_coverage_and_conservative_bounds_count_every_missing_token_against_the_system"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-02",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 2 (BLOCKER)",
+   "severity": "BLOCKER",
+   "class": "readout",
+   "description": "xz_table.py coverage: (a) without scored real recordings the expected inventory fell back to the model's own tokens (coverage 100 % whatever was lost); (b) tokens the probe cannot score on the real recording either are in no inventory, and unscored reference files were not reported; (c) the paired sensitivity subtracted two rates with their own denominators.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading; on the workers' real exports (six evaluations inspected) the real recordings are scored identically in every export (901 positions, 5 files the text mapping cannot handle, 9 flagged tokens), every token has a position and none is duplicated, so no number read so far is affected. Corrected: no coverage without scored real recordings; the paired sensitivity uses ONE shared inventory; the real recordings' unscored files and tokens are counted and printed (the limit of (b) is stated in the tool, not removed).",
+   "patch": "9a4741e",
+   "regression_tests": [
+    "tests/test_xz_table.py::test_coverage_is_never_computed_against_the_models_own_tokens",
+    "tests/test_xz_table.py::test_paired_sensitivity_uses_one_inventory_and_reports_unscored_real_recordings"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-03",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 3 (BLOCKER)",
+   "severity": "BLOCKER",
+   "class": "queue / ops",
+   "description": "qsave_final_only.py appended --no-initial-save at the END of the command: for a command that continues after the training (&&, pipe) the flag goes to the last program.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. Live queues inspected (20:35): of the 22 commands it rewrote, two are compound (wait_files.sh && run_acq3_train.sh ..., both superseded HELD entries) and there the training is the LAST program, so the flag landed correctly; no command was damaged. The flag is now inserted beside --save-every; two trainings in one command, another program's options and the = form are refused.",
+   "patch": "9a4741e",
+   "regression_tests": [
+    "tests/test_queue_safeguards_v3.py::test_final_checkpoint_only_touches_unstarted_trainings_and_nothing_else_in_them"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-04",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 4 (BLOCKER)",
+   "severity": "BLOCKER",
+   "class": "check",
+   "description": "budget_guard.py failed open: without the authorisation file an unreadable peer queue counted zero; an authorisation file that exists and is broken (for example a lowered ceiling with a typo) fell back to the command's ceiling with no margin and no peer check.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading (first part already recorded as open in L3-17). On both workers the file is valid and the peer snapshot readable, so tonight's gates are not on these paths. Corrected: every queue named must be readable, a peer queue must carry its snapshot time, an existing invalid authorisation refuses. Trial on both workers' real queues from a scratch copy: COMPLETE, 11.87 h used against 12.07 h by the deployed guard (the difference is NFQ-08). Deployed guard unchanged.",
+   "patch": "9a4741e",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_budget_guard_fails_closed_and_charges_a_stale_peer_once",
+    "tests/test_ops_tools.py::test_budget_guard_counts_finished_running_and_retried_entries_and_refuses_over_the_ceiling"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "L3-17"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-05",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 5 (BLOCKER)",
+   "severity": "BLOCKER",
+   "class": "check",
+   "description": "audit_ledger.py compares repository test evidence with the final revision's commit even when the evidence names a later revision.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Read: no such evidence exists (repository tests are bound to the ledger's own commit by design; revisions carry no commit), so nothing was mis-checked. The combination is now refused by the consistency check instead of being checked against the wrong commit.",
+   "patch": "9a4741e",
+   "regression_tests": [
+    "tests/test_audit_ledger.py::test_the_real_ledger_is_consistent_and_rendered"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-06",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 6 (HIGH)",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "qundepend.py judged 'order only' by the id prefix: it would also drop a dependency that must PASS or whose artifact is required.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. Live queue of worker 2 inspected: the three dependencies removed tonight each allowed every outcome of the dependency (PASS, FAIL, FAILED, INCONCLUSIVE, BLOCKED, SKIPPED) and required no artifact: order only. The tool now refuses a dependency that must succeed or whose artifact is required.",
+   "patch": "9a4741e",
+   "regression_tests": [
+    "tests/test_queue_safeguards_v3.py::test_order_only_dependencies_can_be_dropped_and_nothing_else"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "OWN-34"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-07",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 7 (HIGH)",
+   "severity": "HIGH",
+   "class": "readout",
+   "description": "readout_check.py: (a) a candidate that aligns a file the reference abstained on is refused; (b) scored-token presence; (c) token positions and the real recordings, on which the table's coverage is built, were not checked; blank lines crashed it.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "(a) is the stated criterion (the reference must be a scoring without alignment abstention; on the real exports the only abstentions are 5 files the TEXT mapping cannot handle, identical in every export and in the real recordings) and stays: CONFIRMED as a limit, OWN-32. (b) REJECTED as written: check_dir requires at least 100 scored model tokens; the scored counts of every directory and of the reference are now reported. (c) corrected: positions present and unique, scored real recordings present and identical to the reference's; blank lines accepted. Trial on real exports: COMPLETE.",
+   "patch": "9a4741e",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_readout_check_identity_against_a_checked_reference"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "OWN-32",
+    "L3-16"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-08",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 8 (HIGH)",
+   "severity": "HIGH",
+   "class": "check",
+   "description": "budget_guard.py: a stale peer snapshot holding a RUNNING entry was charged twice (to now, plus the snapshot's age); a missing or unreadable snapshot stamp charged nothing; a naive or malformed timestamp crashed the guard without a verdict; an entry with a start, no end and no RUNNING status was billed for ever; two machines passing their gates inside one synchronisation interval do not see each other's new stage.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading; the live queues hold no naive timestamp and no started-unfinished entry that is not RUNNING. Corrected except the last point, which is CONFIRMED and stated in the tool: the margin (0.5 h) covers a running job, not a stage released on the peer inside the same 20-minute interval; the stage estimates are upper bounds and the projection of the night (35.6 of 36 h) leaves no room for it, so the report states the hours really used.",
+   "patch": "9a4741e",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_budget_guard_fails_closed_and_charges_a_stale_peer_once"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "L3-17"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Hours really used are read from the queues in the morning report; a stage over the ceiling would be reported as such.",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-09",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 9 (HIGH)",
+   "severity": "HIGH",
+   "class": "check",
+   "description": "audit_ledger.py: test evidence bound to the stage's revision was loaded only when named again as stage evidence; a stage could include a stage of another revision.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading; both fail closed and neither occurs in the ledger (the revision-bound test evidence is named by its stages; no stage includes a revision-bound stage; a finding verified on a later revision that blocks an unbound stage was already refused). Corrected. Trial on worker 1 from a scratch copy: the corrected gate returns the deployed gate's verdict, field for field, for C3, C4, C6ZF, EXTW, C4_DONOR and C6ZA.",
+   "patch": "9a4741e",
+   "regression_tests": [
+    "tests/test_audit_ledger.py::test_a_later_revision_beside_the_final_one_binds_its_own_stage_and_evidence"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-10",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 10 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "readout",
+   "description": "xz_table.py: hits were summed over token records and the inventory counted as a set of positions: a token without a position or a duplicated position gave bounds above 1.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading; not present in the real exports (NFQ-02). Rates of the bounds now come from the position map; a scored token without a position or a position scored twice makes the coverage unavailable.",
+   "patch": "9a4741e",
+   "regression_tests": [
+    "tests/test_xz_table.py::test_coverage_is_never_computed_against_the_models_own_tokens"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-11",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 11 (HIGH)",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "Undeployed worker: the check for an existing unit BEFORE the command was not protected: a silent service manager raised out of run_command with the entry RUNNING.",
+   "status": "PATCHED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Confirmed by reading. Now a technical failure (SCOPE_UNKNOWN), command not started.",
+   "patch": "0ce45dc",
+   "regression_tests": [
+    "tests/test_queue_safeguards_v3.py::test_third_review_corrections_of_the_undeployed_worker"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [
+    "L3-03"
+   ],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-12",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 12 (HIGH)",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "qlive.py: death evidence looked up the control groups of the EMPTY lane name when the job record held none (a living supervised job declared dead); with both runtime records missing and a silent manager the lane counts as unsupervised (fail open); a lane switched from supervised to unsupervised stays 'supervised' until its next job.",
+   "status": "PATCHED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "First point confirmed and corrected (the runtime directory's name, as the liveness check). Second and third CONFIRMED, not corrected: they need the supervision mode stated to the recovery tool instead of read from the last job record (deployment procedure).",
+   "patch": "0ce45dc",
+   "regression_tests": [
+    "tests/test_queue_safeguards_v3.py::test_third_review_corrections_of_the_undeployed_worker"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [
+    "L3-05"
+   ],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-13",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 13 (HIGH)",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Revision 5: with the option on, an excluded segment that already has a row in the PARENT's atomic vocabulary refuses the run.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "Read: that is the requirement of the control, not a regression. The atomic control reads the held-out segment as <unk>; a parent that already holds a row for it cannot serve as that control, and the run must not start. With the option off the behaviour is revision 4's, bit for bit (R5-VALIDATION), which is why the rule is not applied there. The stage smoke C6A runs the excluded case on the real atomic parent before the gate.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Intended refusal: a pre-existing row for the held-out segment invalidates the atomic control (OVERNIGHT_PLAN third addendum).",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-14",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 14 (HIGH)",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Revision 5: list(cfg.atomic_vocab) on non-atomic arms and donor keys computed with the option off would crash.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "Read: EncoderConfig.atomic_vocab defaults to an empty list (never None), and the donor keys are computed only for the atomic encoder from manifest rows that always carry their IPA. The revision-5 validation ran a feature parent with the option off, bit-identical to revision 4.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "The two crashes need values the code cannot produce; executed evidence R5-VALIDATION covers the non-atomic path.",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-15",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 15 (HIGH)",
+   "severity": "LOW",
+   "class": "trainer",
+   "description": "Revision 5: add_segments replaces the vocabulary LIST but rebinds it on the same configuration object: two encoders sharing one configuration OBJECT would both see the grown vocabulary; the comment claims more than the code does.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Confirmed by reading; not reachable in the trainer: every encoder is built on a deep copy of its checkpoint's configuration (fresh_encoder), student and teacher included. Revision 5 is pinned and is not edited for a comment; to be corrected (copy of the configuration) in the next trainer revision.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "fresh_encoder deep-copies the configuration for every encoder the trainer builds.",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-16",
+   "source": "Neon fix-quality review",
+   "source_ref": "findings 16-18, 20 (MEDIUM / LOW)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "Undeployed recovery tools: qrecover --dry-run never returns 5 and its directory fsync is unguarded; qretry read an id as the override reason, retries a FAILED entry without taxonomy and accepts a blank reason; qrelease accepts a replay inside its ten-minute window and only one timestamp format; qdryrun's pinned branch does not check the artifact state.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: confirmed as described. Corrected: the override parsing (0ce45dc). The rest is open and belongs to the deployment review of the queue safeguards (third round).",
+   "patch": "0ce45dc",
+   "regression_tests": [
+    "tests/test_queue_safeguards_v3.py::test_third_review_corrections_of_the_undeployed_worker"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-17",
+   "source": "Neon fix-quality review",
+   "source_ref": "finding 19 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "revision_equivalence.py: the 'every line' rule for a declared new telemetry field holds only for lines with a twin term; the sources digest it stamps is not compared with the runs' recorded sources; comparisons are keyed by file name.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Confirmed by reading. The two verdicts it produced (R4-EQUIVALENCE, and the revision-5 validation's own script) were also checked by hand at the time (OWN-36, OWN-37) and the runs' sources are checked by the gate through the run evidence (CPU-RESUME-R4, SMOKE-R4, stage smokes). Not corrected tonight: the tool is evidence-producing and a change needs the verdicts recomputed.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Gate evidence of kind run / peer_run checks each run's recorded sources against the revision's file list independently of this tool.",
+   "auto_verify": []
+  },
+  {
+   "id": "NFQ-18",
+   "source": "Neon fix-quality review",
+   "source_ref": "section 3 (cross-tool)",
+   "severity": "LOW",
+   "class": "queue / ops",
+   "description": "Cross-tool inconsistencies: heartbeat omits the lane token and qlive recomputes it; scopes started before a cutover to digest names are not seen; queue editors did not fsync the directory.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: confirmed. The two live queue editors now fsync the directory (9a4741e); the cutover point is covered by the deployment procedure's stop-the-world (no job runs across the installation); the heartbeat field is open.",
+   "patch": "9a4741e",
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [],
