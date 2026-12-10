@@ -52,8 +52,9 @@ def alive_reasons(runtime: str, proc: str = "/proc") -> list[str]:
                 fcntl.flock(f.fileno(), fcntl.LOCK_UN)
             except OSError:
                 reasons.append(f"job lock {lock} is held by a living process")
-    lane = next((r["lane"] for r in _job_records(runtime) if isinstance(r.get("lane"), str)), os.path.basename(os.path.normpath(runtime)))   # the worker's own name for the lane
-    scopes = lane_scopes(lane)
+    recs = _job_records(runtime)
+    lane = next((r["lane"] for r in recs if isinstance(r.get("lane"), str)), os.path.basename(os.path.normpath(runtime)))   # the worker's own name for the lane
+    scopes = lane_scopes(lane, supervised=any(r.get("job_scope") == "systemd" for r in recs))
     if scopes:
         reasons.append(f"control groups of this lane still hold processes: {scopes[:4]}")
     for hb in _job_records(runtime):
@@ -65,18 +66,24 @@ def alive_reasons(runtime: str, proc: str = "/proc") -> list[str]:
     return reasons
 
 
-def lane_scopes(lane: str) -> list[str]:
-    """Active systemd user scopes of the lane's jobs (safeguards v3 with --job-scope systemd): the kernel keeps every
-    descendant of a job in its control group, whatever it did to its session or descriptors. [] when there is no
-    user manager to ask (then the other signs decide)."""
+def lane_token(lane: str) -> str:
+    import hashlib
+    return hashlib.sha256(lane.encode()).hexdigest()[:12]          # the worker's own formula (scripts/queue_worker.py lane_token)
+
+
+def lane_scopes(lane: str, supervised: bool = False) -> list[str]:
+    """Active systemd user scopes of the lane's jobs (safeguards v3 with --job-scope systemd). When the lane's worker
+    recorded that it supervises by scopes (`supervised`) and the manager cannot be asked, the answer is UNKNOWN and is
+    returned as a living sign (fail closed: second review round 2). Without that record, [] (the other signs decide)."""
     import subprocess
     env = dict(os.environ); env.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
-    pat = "".join(c if c.isalnum() else "_" for c in lane)
     try:
-        r = subprocess.run(["systemctl", "--user", "list-units", "--type=scope", "--all", "--no-legend", "--plain", f"upb*-{pat}-*.scope"], capture_output=True, text=True, timeout=15, env=env)
-    except (OSError, subprocess.SubprocessError):
-        return []
-    return [f.split()[0] for f in r.stdout.splitlines() if len(f.split()) >= 3 and f.split()[2] in ("active", "activating", "deactivating")] if r.returncode == 0 else []
+        r = subprocess.run(["systemctl", "--user", "list-units", "--type=scope", "--all", "--no-legend", "--plain", f"upb*-{lane_token(lane)}-*.scope"], capture_output=True, text=True, timeout=15, env=env)
+        if r.returncode != 0:
+            raise OSError(r.stderr.strip()[:120])
+    except (OSError, subprocess.SubprocessError) as exc:
+        return [f"UNKNOWN: the user manager did not answer ({type(exc).__name__}: {exc})"] if supervised else []
+    return [f.split()[0] for f in r.stdout.splitlines() if len(f.split()) >= 3 and f.split()[2] in ("active", "activating", "deactivating")]
 
 
 def boot_time(proc: str = "/proc") -> float | None:
@@ -101,10 +108,19 @@ def death_evidence(runtime: str, entry: dict, proc: str = "/proc") -> str | None
                 return "the machine booted after the entry started"
         except ValueError:
             pass
-    for hb in _job_records(runtime):
+    recs = _job_records(runtime)
+    supervised = any(r.get("job_scope") == "systemd" for r in recs)
+    for hb in recs:
         pid = hb.get("child_pid")
         if hb.get("entry") == entry.get("id") and isinstance(pid, int) and pid > 1:
-            return None if group_members(pid, proc) else f"process group {pid} of this entry has no member left"
+            if group_members(pid, proc):
+                return None
+            if supervised:                                      # the recorded pid is the scope's client: the control group decides
+                lane = next((r["lane"] for r in recs if isinstance(r.get("lane"), str)), "")
+                if lane_scopes(lane, supervised=True):
+                    return None
+                return f"process group {pid} and every control group of the lane are empty"
+            return f"process group {pid} of this entry has no member left"
     return None
 
 
@@ -114,9 +130,11 @@ def _job_records(runtime: str) -> list[dict]:
     out = []
     for name in ("last_job.json", "heartbeat.json"):
         try:
-            out.append(json.load(open(os.path.join(runtime, name))))
+            rec = json.load(open(os.path.join(runtime, name)))
         except (OSError, ValueError):
-            pass
+            continue
+        if isinstance(rec, dict):                               # a file holding anything else describes nothing
+            out.append(rec)
     return out
 
 

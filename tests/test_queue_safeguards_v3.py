@@ -243,7 +243,7 @@ def test_recovery_of_the_revision3_trainer_keeps_a_verified_checkpoint_and_moves
     dry = subprocess.run(rec + ["--dry-run"], capture_output=True, text=True)
     assert dry.returncode == 0 and json.loads(q.read_text())[0]["status"] == "RUNNING" and bad.exists()      # a dry run changes nothing
     r = subprocess.run(rec, capture_output=True, text=True)
-    assert r.returncode == 0, r.stderr
+    assert r.returncode == 5 and "unresolved RUNNING" in r.stderr, r.stderr      # DONE has a result: recovered what it could, and says a lease remains (no worker may start)
     by = {e["id"]: e for e in json.loads(q.read_text())}
     assert by["GOOD"]["status"] == "PENDING" and good.exists() and "continues from checkpoint_000003.pt" in by["GOOD"]["interruptions"][0]["action"]
     assert by["GOOD"]["command"] == entry("GOOD")["command"]                      # the launcher resumes by itself: the command is not edited
@@ -252,13 +252,14 @@ def test_recovery_of_the_revision3_trainer_keeps_a_verified_checkpoint_and_moves
     assert by["NONE"]["status"] == "PENDING" and none.exists()                    # the launcher moves a checkpoint-less partial aside itself
     assert by["DONE"]["status"] == "RUNNING"                                      # result present: left for review, never restarted
     assert by["AFTER"]["status"] == "PENDING"
-    assert subprocess.run(rec, capture_output=True, text=True).returncode == 0   # idempotent: only DONE is still RUNNING
+    assert subprocess.run(rec, capture_output=True, text=True).returncode == 5   # idempotent: only DONE is still RUNNING
     assert {e["id"]: e["status"] for e in json.loads(q.read_text())} == {i: e["status"] for i, e in by.items()}
     # the entry with a result is resolved by a decision, not by a restart
     stale = subprocess.run([sys.executable, str(R9 / "qstale.py"), str(q), "finished before the cut; result kept", "--runtime", str(rt), "DONE"], capture_output=True, text=True)
     assert stale.returncode == 0, stale.stderr
     e = {x["id"]: x for x in json.loads(q.read_text())}["DONE"]
     assert e["status"] == "HELD" and e["held_reason"].startswith("STALE: ") and e["interruptions"][-1]["result_file_present"] is True
+    assert subprocess.run(rec, capture_output=True, text=True).returncode == 0   # nothing RUNNING is left: a worker may start
     assert len(list(tmp_path.glob("queue.json.before_qstale_*"))) == 1
     assert subprocess.run([sys.executable, str(R9 / "qstale.py"), str(q), "x", "--runtime", str(rt), "GOOD"], capture_output=True, text=True).returncode == 5   # not RUNNING
 
@@ -590,3 +591,31 @@ def test_the_worker_refuses_supervision_it_cannot_provide(tmp_path):
     r = subprocess.run([sys.executable, str(WORKER), "--queue", str(d / "queue.json"), "--runtime", str(d / "runtime"), "--root", str(d / "root"), "--coord", str(d / "coord"),
                         "--worker", "a", "--commit", "t", "--max-runtime-s", "1", "--no-gpu-lock", "--job-scope", "systemd"], capture_output=True, text=True, env=env)
     assert r.returncode != 0 and not (d / "runtime" / "heartbeat.json").exists()
+
+
+def test_second_round_review_corrections():
+    """Round 2 of the infrastructure review: a requirement pinned to the run in progress, an empty override, auxiliary
+    state of another shape, lane tokens that cannot collide."""
+    q = [{"id": "PROD", "status": "RUNNING", "run_id": "R1", "expect": {"f": 1}}, {"id": "CONS", "status": "PENDING", "requires": [{"id": "PROD", "run_id": "R1"}]},
+         {"id": "OTHER", "status": "PENDING", "requires": [{"id": "PROD", "run_id": "R0"}]}]
+    assert dr.may_start(qw, q) == ["CONS"]                                         # the run in progress may satisfy its own pin; another run id cannot
+    assert qw.lane_token("foo-bar") != qw.lane_token("foo_bar") and qw.scope_name("gpu", "a", "X-1", "main") != qw.scope_name("gpu", "a", "X_1", "main")
+    ql = load(R9 / "qlive.py", "qlive_r2")
+    assert ql.lane_token("foo-bar") == qw.lane_token("foo-bar")                    # one formula on both sides
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "heartbeat.json").write_text("[]"); Path(d, "last_job.json").write_text('"x"')
+        assert ql.alive_reasons(d) == [] and ql.death_evidence(d, {"id": "E", "started_at": "2099-01-01T00:00:00+00:00"}) is None    # no crash, and no evidence
+        Path(d, "last_job.json").write_text(json.dumps({"lane": "zz", "job_scope": "systemd", "entry": "E", "child_pid": 999999999}))
+        env_backup = os.environ.get("PATH")
+        os.environ["PATH"] = d                                                     # no systemctl reachable: the manager cannot be asked
+        try:
+            assert any("UNKNOWN" in r for r in ql.alive_reasons(d))                # a supervised lane whose manager is silent is not declared dead
+            assert ql.death_evidence(d, {"id": "E", "started_at": "2099-01-01T00:00:00+00:00"}) is None
+        finally:
+            os.environ["PATH"] = env_backup
+    with tempfile.TemporaryDirectory() as d:
+        qp = Path(d, "q.json"); qp.write_text(json.dumps([{"id": "V", "status": "FAIL", "taxonomy": "FAIL", "command": "x"}, {"id": "W", "status": "FAILED", "taxonomy": "FAIL", "command": "x"}]))
+        run = lambda *a: subprocess.run([sys.executable, str(R9 / "qretry.py"), str(qp), "r", *a], capture_output=True, text=True)  # noqa: E731
+        assert run("--override-verdict", " ", "V").returncode != 0 and run("W").returncode != 0      # empty reason; FAILED with a verdict taxonomy
+        assert json.loads(qp.read_text())[0]["status"] == "FAIL"

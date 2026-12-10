@@ -163,8 +163,19 @@ with open(path + ".worker.lock", "a+") as wl:
             tmp = path + ".qrecover.tmp"
             with open(tmp, "w") as f:
                 f.write(json.dumps(q, ensure_ascii=False, indent=2) + "\n")
+                f.flush(); os.fsync(f.fileno())
             os.replace(tmp, path)
+            dfd = os.open(os.path.dirname(path) or ".", os.O_RDONLY)
+            try:
+                os.fsync(dfd)
+            finally:
+                os.close(dfd)
         for r in report:
             print("DRY" if dry else "RECOVER", *r)
         if refused:
             sys.exit(4)
+        if not dry and any(isinstance(e, dict) and e.get("status") == "RUNNING" for e in q):
+            # e.g. a result file is present: a human decides (qstale.py, or the entry's real outcome). A worker started now
+            # would wait for ever on that lease: say so with an exit code start_worker.sh does not accept.
+            print("unresolved RUNNING entries remain (see above): resolve them before a worker is started", file=sys.stderr)
+            sys.exit(5)

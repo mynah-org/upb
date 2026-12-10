@@ -9,6 +9,8 @@ import sys
 rest, override = sys.argv[3:], None
 if rest[:1] == ["--override-verdict"]:
     override, rest = rest[1], rest[2:]
+    if not override.strip():
+        sys.exit("--override-verdict needs a reason")
 path, reason, ids = sys.argv[1], sys.argv[2], set(rest)
 path = os.path.realpath(path)          # one lock file per queue, whatever spelling of the path is given (the worker resolves it too)
 with open(path + ".lock", "a+") as lock:
@@ -23,7 +25,8 @@ with open(path + ".lock", "a+") as lock:
         if e["status"] in ("PENDING", "RUNNING", "PASS", "HELD"):
             # HELD is a decision (audit hold, serial order), not an outcome: a retry must never release it
             sys.exit(f"{e['id']} is {e['status']}: not retried")
-        technical = e["status"] == "FAILED" or e.get("taxonomy") == "TECHNICAL_FAILURE"
+        # a crash (FAILED) whose taxonomy, when recorded, is technical; or a non-verdict status recorded as a technical failure
+        technical = (e["status"] == "FAILED" and e.get("taxonomy") in (None, "TECHNICAL_FAILURE")) or (e["status"] in ("INCONCLUSIVE", "FAILED") and e.get("taxonomy") == "TECHNICAL_FAILURE")
         if not technical and override is None:
             # a verdict (FAIL, INCONCLUSIVE with its own taxonomy), a failed preflight or gate, a missing requirement, or an
             # entry blocked behind a dependency (retry the dependency: the worker re-opens this one) is not an accident

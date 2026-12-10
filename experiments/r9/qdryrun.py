@@ -91,6 +91,8 @@ def may_start(qw, queue, released=()):
             return False
         if r.get("run_id") or r.get("result_sha256"):           # only the recorded run can match a pin
             e = by_id[p]
+            if status[p] == "RUNNING":                          # the run in progress keeps its id; its result digest is not known yet: it may match
+                return not r.get("run_id") or e.get("run_id") in (None, r["run_id"])
             return status[p] not in waiting and (not r.get("run_id") or e.get("run_id") == r["run_id"]) and (not r.get("result_sha256") or e.get("result_sha256") == r["result_sha256"])
         allow = r.get("artifact_state", "READY")
         allow = {allow} if isinstance(allow, str) else set(allow)

@@ -326,9 +326,14 @@ def kill_scope(unit, wait_s=20):
     return False
 
 
+def lane_token(lane):
+    """Collision-free token of a lane name for unit names (second review round 2: `foo-bar` and `foo_bar` must differ)."""
+    return hashlib.sha256(lane.encode()).hexdigest()[:12]
+
+
 def scope_name(kind, lane, run_id, phase):
-    safe = "".join(c if c.isalnum() else "_" for c in f"{run_id}_{phase}")[-180:]
-    return f"upb{kind}-{''.join(c if c.isalnum() else '_' for c in lane)}-{safe}.scope"
+    """upb<kind>-<lane token>-<attempt token>-<phase>.scope: tokens are digests, so two lanes or two attempts never share a unit."""
+    return f"upb{kind}-{lane_token(lane)}-{hashlib.sha256(f'{lane}|{run_id}'.encode()).hexdigest()[:20]}-{phase}.scope"
 
 
 def probe_scopes():
@@ -345,13 +350,23 @@ def run_command(command, cwd, env, output, timeout_s, beat, limit_mb=None, pass_
     if scope is None:
         return _run_command(command, cwd, env, output, timeout_s, beat, limit_mb, pass_fds, ["bash", "-lc", command])[:2]
     env = dict(env); env.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+    if scope in active_scopes(scope):                          # never start into (and later kill) a unit this attempt does not own
+        output.write(f"\nSCOPE {scope} already exists: command not started\n"); output.flush()
+        run_command.left.append({"scope": scope, "killed": False, "note": "unit existed before the command"})
+        return 125, "SCOPE_CONFLICT"
     argv = ["systemd-run", "--user", "--scope", "--quiet", "--collect", f"--unit={scope}", "--", "bash", "-lc", command]
     rc, killed, _ = _run_command(command, cwd, env, output, timeout_s, beat, limit_mb, pass_fds, argv)
-    left = scope in active_scopes(scope)                       # the command is over: anything still in its group was left behind (or survived the kill)
+    try:
+        left = scope in active_scopes(scope)                   # the command is over: anything still in its group was left behind (or survived the kill)
+        gone = kill_scope(scope) if left else True
+    except Exception as exc:                                   # the manager cannot be asked: the group's state is unknown, which is never a clean end
+        left, gone = True, False
+        output.write(f"\nSCOPE {scope}: state unknown ({type(exc).__name__}: {exc})\n"); output.flush()
     if left:
-        gone = kill_scope(scope)
-        output.write(f"\nSCOPE {scope}: processes outlived the command; the whole control group was killed ({'gone' if gone else 'STILL ALIVE'})\n"); output.flush()
+        output.write(f"\nSCOPE {scope}: processes outlived the command; the whole control group was killed ({'gone' if gone else 'STILL ALIVE OR UNKNOWN'})\n"); output.flush()
         run_command.left.append({"scope": scope, "killed": gone})
+        if not gone:
+            killed = killed or "SCOPE_NOT_EMPTY"               # never a PASS while processes of the job may still run
     return rc, killed
 
 
@@ -693,7 +708,7 @@ def main():
         try:
             (args.runtime / "heartbeat").write_text(now() + "\n")
             if pid:                                             # kept apart from the heartbeat: a restarted worker must not erase the last job's identity
-                atomic_write(args.runtime / "last_job.json", {"lane": args.worker, "entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "at": now(), "safeguards": SAFEGUARDS})
+                atomic_write(args.runtime / "last_job.json", {"lane": args.worker, "lane_token": lane_token(args.worker), "job_scope": args.job_scope, "entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "at": now(), "safeguards": SAFEGUARDS})
             atomic_write(args.runtime / "heartbeat.json", {"at": now(), "state": state, "entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "safeguards": SAFEGUARDS,
                                                            "waiting": beat.waiting, "gpu_lock": str(args.gpu_lock) if args.gpu_lock else None, "malformed": beat.malformed, "job_scope": args.job_scope, "lane": args.worker})
         except Exception:
@@ -724,10 +739,12 @@ def main():
                 # lane is alive, or (GPU jobs) while another lane's job holds the machine's GPU
                 busy_scopes = []
                 if args.job_scope == "systemd":                 # the control groups are the authority on what still runs
-                    lane_pat = "".join(c if c.isalnum() else "_" for c in args.worker)
-                    busy_scopes = active_scopes(f"upb*-{lane_pat}-*.scope")
-                    if not busy_scopes and entry.get("gpu", True) is not False:
-                        busy_scopes = active_scopes("upbgpu-*.scope")
+                    try:
+                        busy_scopes = active_scopes(f"upb*-{lane_token(args.worker)}-*.scope")
+                        if not busy_scopes and entry.get("gpu", True) is not False:
+                            busy_scopes = active_scopes("upbgpu-*.scope")
+                    except Exception as exc:                    # no answer from the manager = unknown = busy; nothing starts, the worker stays up
+                        busy_scopes = [f"UNKNOWN ({type(exc).__name__}: {str(exc)[:120]})"]
                 job = try_flock(args.runtime / "job.lock", f"lane {args.worker} entry {entry['id']}") if not busy_scopes else None
                 if busy_scopes:
                     waiting, entry = f"control groups still hold processes: {busy_scopes[:4]}", None
