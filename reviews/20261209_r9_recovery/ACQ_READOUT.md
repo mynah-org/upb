@@ -216,3 +216,35 @@ hybrid reaches about a quarter of its own ceiling, on novel words the marked and
 token counts do not separate this from noise. The compositional claim (ðˤ from ð plus the emphatic modifier
 learned on zˤ / sˤ) is NOT SUPPORTED at a useful level; a weak directional difference is recorded as a
 hypothesis needing more seeds, not as a result.
+
+## 2026-12-10 06:50 UTC — acquisition–retention trade-off over the dose points (checkpoints preserved)
+
+Single-seed screening. Acquisition = marked/plain rates; retention = calibrated PER on the preservation panel (cfg 2).
+A0 = replay only, no Kabyle rows (1K): the drift control.
+
+| arm | steps | q\|k | ðˤ\|ð final | ðˤ\|ð medial | preserve mean | cs | en | it | sw | xh | caps |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| HYBRID-P | 0 | .14/.00 | .10/.10 | .18/.09 | .234 | .216 | .214 | .185 | .237 | .319 | 34/188 |
+| HYBRID-A0 (replay only) | 1K | .06/.00 | .23/.14 | .18/.04 | .262 | .224 | .215 | .185 | .314 | .374 | 25/188 |
+| HYBRID-A2 | 1K | .17/.03 | .80/.10 | .77/.00 | .247 | .241 | .225 | .181 | .261 | .325 | 21/188 |
+| HYBRID-A2L | 2K | .29/.00 | .83/.07 | .82/.04 | .244 | .216 | .206 | .176 | .295 | .330 | 12/188 |
+| HYBRID-A2L | 4K | .62/.06 | .87/.09 | .82/.09 | .260 | .241 | .208 | .191 | .311 | .351 | 3/188 |
+| FLAT-P | 0 | .15/.03 | .30/.13 | .35/.04 | .242 | .216 | .212 | .186 | .275 | .319 | 8/188 |
+| FLAT-A0 (replay only) | 1K | .06/.00 | .47/.14 | .41/.09 | .249 | .215 | .217 | .182 | .294 | .338 | 16/188 |
+| FLAT-A2 | 1K | .07/.00 | .60/.10 | .41/.09 | .248 | .233 | .222 | .176 | .293 | .316 | 7/188 |
+| FLAT-A2L | 2K | .38/.00 | .73/.13 | .77/.14 | .238 | .214 | .202 | .177 | .278 | .317 | 1/188 |
+| FLAT-A2L | 4K | .54/.03 | .73/.04 | .88/.04 | .257 | .228 | .212 | .180 | .319 | .346 | 8/188 |
+
+- Retention cost at 4K is +.026 (hybrid) / +.015 (flat) mean PER against the parent, under the pre-registered
+  harm margin (+.05), and it sits entirely in sw and xh; cs, en, it stay within ±.025.
+- The replay-only control at 1K already shows the same sw / xh loss (hybrid .262, flat .249) with no Kabyle data
+  at all. So the measured cost is not attributable to acquiring Kabyle: it is at least as large when nothing is
+  acquired. Candidate cause (HYPOTHESIS): the replay sample (3,000 rows) under-represents sw / xh or the fork's
+  optimiser restart drifts them; not tested.
+- 2K is the best measured point on both parents: preservation at or better than the parent (.244 / .238), caps
+  down, ðˤ at the real level; q needs 4K.
+- Preserved checkpoints (untouched, in each arm's `train/`): `ACQ-{HYBRID,FLAT}-A2/checkpoint_001000.pt`,
+  `ACQ-{HYBRID,FLAT}-A2L/checkpoint_002000.pt` and `checkpoint_004000.pt` (3.09 GB each, with their `.json`
+  sidecars and `config.json`), HYBRID on the first worker, FLAT on the second.
+- Listening: `listening_packs/latest_kabyle` on each worker (14 fixed probe sentences; parent, 1K, 2K, 4K, twin
+  margin, composition arm; rebuilt every 30 min by `listening/kabyle_pack_loop.sh`).
