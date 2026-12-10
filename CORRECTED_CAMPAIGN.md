@@ -47,8 +47,12 @@ readout.
 
 ## 3. Selection and reporting
 
-- Every panel is split once into SELECT and REPORT halves by `sha256(file name)` parity (first hex digit even /
-  odd), before any revision-3 result is read. Choices (interpolation alpha, anchor weight, scope, margin variant)
+- Every panel is split once into SELECT and REPORT halves by the parity of the first hex digit of
+  `sha256("upb-select-report-20261210:" + key)` (key = sentence file name, or pair unit for host-text pairs),
+  before any revision-3 or interpolation result is read. Amended 2026-12-10 10:55 UTC, still before any such
+  result existed: the first wording used the unsalted digest, which cannot split panels that were built by
+  taking the rows with the smallest unsalted digest (found on a dry run over existing revision-2 readouts).
+  Tool: `experiments/r9/v3/split_table.py`. Choices (interpolation alpha, anchor weight, scope, margin variant)
   are made on SELECT; the effect is reported on REPORT. The same split serves the interpolation sweep.
 - Every transferred contrast is reported as target recall **and** twin false alarm; a non-validated probe cell is
   INCONCLUSIVE.
