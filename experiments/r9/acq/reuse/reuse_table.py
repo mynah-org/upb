@@ -58,15 +58,16 @@ def content(model, cell, mode):
     if not os.path.exists(p):
         return ""
     d = json.load(open(p, encoding="utf-8"))
-    tot = defaultdict(float)
+    per = dele = 0.0
     n = 0
     for it in d["items"]:
         if it["condition"] != f"upb_{mode}_cfg2":
             continue
         n += 1
-        for k in ("per", "deletion_rate"):
-            tot[k] += it.get(k) or 0.0
-    return f"  zipa PER {tot['per'] / n:.3f} del {tot['deletion_rate'] / n:.3f} (n={n})" if n else ""
+        per += it.get("per") or 0.0
+        # the scorer writes the deletion COUNT ("del") and the reference length ("n"), not a rate
+        dele += (it.get("del") or 0) / it["n"] if it.get("n") else 0.0
+    return f"  zipa PER {per / n:.3f} del {dele / n:.3f} (n={n})" if n else ""
 
 
 def k_tokens(model, cell, mode, drop):

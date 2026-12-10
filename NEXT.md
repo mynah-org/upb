@@ -4050,3 +4050,9 @@ Reassessed and NOT queued now (reason, and what would reopen it):
   REPA readouts, matched replay-only controls A0M, corrected-recipe screen with its controls, q-probe acoustic
   cross-check (CPU).
 - Held: wave-2 holdout chains, three-way comparison, factorial stage 3, hybrid A5, A6E, historical readouts.
+
+## 2026-12-10 09:40 UTC — independent training review received and verified
+Review and point-by-point verification: `reviews/20261210_neon_training_review/` (NEON_UPB_TRAINING_REVIEW.md,
+VERIFICATION.md). Confirmed code defects: drifting loss weight in logged flow losses, unsynchronised dropout and fixed
+voice in the contrast pass, unused host draw, untrimmed pool targets, deletion column of the reuse table (fixed).
+Roadmap unchanged pending the owner's decision on the four proposals in VERIFICATION.md section 4.

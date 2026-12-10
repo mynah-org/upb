@@ -441,3 +441,22 @@ lying between the k and q modes (earlier section), the supported statement is: *
 A4K, and the probe's threshold probably overstates how much; the true size is not established** (about 19
 tokens with a following vowel per cell, one model, one seed, weak acoustic measure, shared alignment).
 Listening pack `listening_packs/q_voice_FLAT-A4K` (second worker) is the remaining check.
+
+## 2026-12-10 09:40 UTC — corrections after the independent training review
+
+Earlier text is kept; these statements replace the ones named.
+- **A6 layer set.** Hybrid A6 trained layers 0, 1, 8, **15**, 16-23 (run config); only flat A6 used 13. The 09:00
+  entry gave the flat set for both.
+- **Replay-only drift.** "The replay draw is the suspect (145 Xhosa rows of 2,997)" is withdrawn as the explanation:
+  in A0M Swahili was the largest replay language (623 rows) and lost most (+.054); Xhosa's share (4.8 %) was above
+  its pool share (3.0 %). Cause open; the stratified and batch-multiplier arms remain the tests.
+- **Reuse table.** The `del 0.000` column printed so far was a readout bug (wrong key), now fixed; PER values and all
+  probe numbers were unaffected.
+- **Flow losses.** The objective's learned loss weight drifts linearly in every joint-scope run (0 → 0.075 over 8K
+  steps of W2-FLAT, checked on the checkpoints) and lowers the logged flow loss by about 0.0035 per 500 steps
+  whatever the model does; it is frozen in selective runs. Dev / replay flow losses must not be compared across
+  step counts or scopes.
+- **A5.** Voice dropout was applied to the main batch only; the contrast pass always kept the voice.
+- **A4K host-voice q.** .21 against .18 for the EMA parent with a Kabyle voice on the same panel: the gain is not
+  established until the parent's host-voice cells are read.
+Full check: `reviews/20261210_neon_training_review/VERIFICATION.md`.
