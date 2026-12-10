@@ -261,3 +261,28 @@ def test_a_later_revision_beside_the_final_one_binds_its_own_stage_and_evidence(
     assert any("does not train with that revision" in p for p in al.check(wrong))
     unknown = copy.deepcopy(ledger); unknown["stage_revision"] = {"NEW": "r9"}
     assert al.check(unknown) != []
+
+
+def test_on_demand_test_evidence_is_needed_only_by_the_stages_whose_findings_name_it(tmp_path):
+    """Linux-only test evidence (recovery, control groups) must not become a requirement of every stage: a missing or
+    stale file there would stop unrelated, validated work. It is checked when a blocking finding of the stage names it."""
+    ledger, root = world(tmp_path)
+    ledger["evidence"]["TL"] = {"kind": "tests", "where": "repo", "on_demand": True, "path": "runs/E/tests_linux.json"}
+    assert run(ledger, root)["status"] == "COMPLETE"                                  # absent, and nobody needs it
+    base = {k: ledger["findings"][0][k] for k in ("source", "source_ref", "severity", "class", "description", "verification", "patch")}
+    ledger["stages"] += ["DEPLOY"]
+    ledger["findings"].append({**base, "id": "L", "status": "VERIFIED", "blocks": ["DEPLOY"], "regression_tests": ["tests/test_l.py::test_linux_only"], "execution_evidence": ["TL"],
+                               "validated_revision": ledger["final_revision"]["sources_digest"]})
+    assert run(ledger, root, "DEPLOY")["status"] == "FAILED" and run(ledger, root)["status"] == "COMPLETE"
+    (Path(root) / "runs" / "E" / "tests_linux.json").write_text(json.dumps({"status": "COMPLETE", "git_commit": "abc", "tree_digest": "tree1", "passed": ["tests/test_l.py::test_linux_only"]}))
+    assert run(ledger, root, "DEPLOY")["status"] == "COMPLETE"
+    (Path(root) / "runs" / "E" / "tests_linux.json").write_text(json.dumps({"status": "COMPLETE", "git_commit": "abc", "tree_digest": "OLD", "passed": ["tests/test_l.py::test_linux_only"]}))
+    assert run(ledger, root, "DEPLOY")["status"] == "FAILED"                          # produced on another tree
+
+
+def test_linux_evidence_uses_the_ledgers_tree_digest_formula():
+    spec2 = importlib.util.spec_from_file_location("ml", ROOT / "experiments" / "r9" / "v3" / "make_linux_test_evidence.py")
+    ml = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(ml)
+    import subprocess
+    names = sorted(set(subprocess.run(["git", "ls-files", "--", *ml.TESTED], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split("\n")) - {""})
+    assert ml.digest_of({n: ml.sha(ROOT / n) for n in names}) == al.tree_digest(str(ROOT), ml.TESTED)

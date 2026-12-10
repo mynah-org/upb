@@ -525,7 +525,8 @@ amend("LO-17", "VERIFIED", "Malformed items (not an object, no id, no status, du
       [QS + "test_malformed_entries_never_run_and_never_crash"], evidence=["TESTS-REPO"])
 amend("LO-19", "VERIFIED", "serial_gate.py uses the worker's default allow-list (equality tested on the two sources).", INFRA,
       [SG + "test_without_an_allow_list_the_gate_uses_the_workers_default"], evidence=["TESTS-REPO"])
-amend("LO-20", "PATCHED", "power_recover.sh starts a lane only when its recovery returned 0 (recovered) or 3 (worker alive) and logs an alert otherwise. Its test needs the flock command: it passed on the Linux worker (48 tests, log tmp_infra_v3/linux_tests_final.log) and is skipped on the development machine, so the repository evidence does not carry it: PATCHED, not VERIFIED.", INFRA)
+amend("LO-20", "VERIFIED", "power_recover.sh starts a lane only when its recovery returned 0 (recovered) or 3 (worker alive) and logs an alert otherwise. Its test needs the flock command: skipped on the development machine, executed on the Linux worker on the same tree digest (evidence TESTS-LINUX).", INFRA,
+      [QS + "test_power_recover_does_not_start_a_lane_whose_recovery_failed"], evidence=["TESTS-LINUX"])
 amend("LO-21", "CONFIRMED", "Narrowed: two recoveries on one directory (TWICE) and a checkpoint that no longer matches its index (CORRUPT) are now executed end to end, and a write cut before its rename is covered at unit level. Still not executed: a kill during the checkpoint write or rename itself, a partial queue write, lock files across a real boot (L3-19).")
 amend("NA-I12a", "VERIFIED", "serial_gate.py holds a singleton lock per ORDER file; a second instance exits 3. The ordering of workers and gate after a reboot is L3-08 (the gate is not part of a v3 deployment: the machine GPU lock gives the exclusion).", INFRA,
       [SG + "test_a_second_gate_on_the_same_order_file_refuses"], evidence=["TESTS-REPO"])
@@ -552,9 +553,17 @@ add("OWN-33", OWN, "second-seed readout 17:05", "MEDIUM", "documentation", "The 
 
 add("OWN-34", OWN, "pre-disconnect verification 18:15", "HIGH", "queue / ops", "On worker 2 (worker safeguards v1: no dependency propagation) the stages of the second part waited for 'the previous stage's gate, whatever its outcome': a stage whose smoke failed would leave its gate PENDING for ever and strand every later stage, the reuse panels and the morning tables. (Worker 1, safeguards v2, blocks such a gate, and BLOCKED is an accepted outcome there.)",
     "VERIFIED", [], "Found while checking that a failed gate cannot strand unrelated work. The three order-only dependencies between stages were removed from the PENDING entries on worker 2 with ops/qundepend.py (previous value kept in the entries, queue file copied first): the list order alone sequences the stages. Dependencies inside a stage (smoke -> gate -> training -> evaluation) are untouched. Checked on the live queue: every later stage is admissible independently of the earlier ones.",
-    "see the commit of qundepend.py", [QS + "test_order_only_dependencies_can_be_dropped_and_nothing_else"], [], ["TESTS-REPO"])
+    "cc0ecc7", [QS + "test_order_only_dependencies_can_be_dropped_and_nothing_else"], [], ["TESTS-REPO"])
 amend("OWN-32", "CONFIRMED", "Owner instruction 18:10: every phonetic readout now reports alignment coverage (scored / expected tokens, expected = positions scored on the real recordings), the paired difference on common scored sentences, and the range of the difference over ALL expected tokens with every missing token counted against / for the system (xz_table.py; the morning tables run it for every arm / control pair). Second seed: q of the donor arm over its control +.53 on common sentences, +.49 .. +.54 over all tokens: robust to the unscored files.",
       tests=["tests/test_xz_table.py::test_coverage_and_conservative_bounds_count_every_missing_token_against_the_system"])
+
+add("OWN-35", OWN, "revision-4 validation 18:50", "MEDIUM", "check", "The CPU validation script of revision 4 waited for 'no process named v4/run_audit_evidence.sh' while the shell that had started it carried that name on its own command line: it waited for itself for 90 minutes and nothing ran.",
+    "VERIFIED", [], "Seen in the process list (the validation's first run directory never appeared). The two processes were stopped by exact PID, the wait removed, the validation restarted; a later chain waits on one exact PID. No result was produced by the stuck attempt (its log is kept).",
+    "none: scratch harness on the worker (staging_v4/validate_v4.sh, copy kept)", [], [], ["R4-EQUIVALENCE"])
+add("OWN-36", OWN, "revision-4 validation 19:05", "MEDIUM", "check", "The first equivalence verdict of revision 4 required payload_compare's `identical` flag, which is false for ANY telemetry difference; revision 4 adds one telemetry field by design (the measured margin noise level), so the verdict FAILED although checkpoints, evaluation records and every other telemetry field were bit-identical.",
+    "VERIFIED", [C4D], "The failed verdict is kept (r4_equivalence_HYB2.attempt1_FAILED_verdict_criterion.json). The criterion was wrong, not the runs: revision_equivalence.py requires bit-identical checkpoints (steps 3 and 6) and evaluation records, and telemetry equal apart from fields DECLARED as new, absent from the earlier revision and at their neutral value on every line of the later one; any other difference fails. Recomputed on the same two runs: COMPLETE.",
+    "2f7cd76", [OT + "test_revision_equivalence_states_the_declared_difference_and_nothing_else"], [], ["TESTS-REPO", "R4-EQUIVALENCE"])
+F[-1]["validated_revision"] = DIGEST4
 
 # Neon's review of revision 4 (NEON_R4_REVIEW.md)
 add4("NR4-01", NR4, "finding 1 (BLOCKER)", "BLOCKER", "check", "The test of 'nothing drawn when the option is off' compared the function with itself; the mutation that draws when off survived.",
@@ -583,9 +592,10 @@ add("L3-01", L3, "finding 1 (BLOCKER)", "BLOCKER", "queue / ops", "No production
     "VERIFIED", [W2], "True. The option is mandatory (or waived explicitly), start_worker.sh passes one absolute path per machine, the heartbeat records it.", "f560073",
     [QS + "test_launcher_passes_the_machine_gpu_lock_and_the_worker_refuses_to_start_without_a_choice"], [], ["TESTS-REPO"])
 add("L3-02", L3, "finding 2 (BLOCKER)", "BLOCKER", "queue / ops", "A rolling deployment is unsafe: an old worker on another lane does not take the machine lock; an entry declared CPU-only can run a GPU command.",
-    "CONFIRMED", [W2], "True by construction. Not a code defect: a deployment must stop every worker of the machine first and start all lanes on v3 (no lane-by-lane upgrade). The dry run lists the entries declared CPU-only for inspection. The stop-the-world procedure is not written and not reviewed yet: the deployment stays blocked.")
+    "CONFIRMED", [W2], "True by construction. Not a code defect: a deployment must stop every worker of the machine first and start all lanes on v3 (no lane-by-lane upgrade). The dry run lists the entries declared CPU-only for inspection. The stop-the-world procedure is written as a DRAFT (W2_DEPLOY_RUNBOOK.md); it is not reviewed independently and not authorised: the deployment stays blocked.")
 add("L3-03", L3, "finding 3 (BLOCKER)", "BLOCKER", "queue / ops", "Inherited lock descriptors are not process lifetime: a child started with closed descriptors, a detached or setsid process can drop the lock while it runs, or keep it for ever after escaping the group kill.",
-    "CONFIRMED", [W2], "True in general. The campaign's launchers wait for their children and start nothing detached (read: run_acq3_train.sh execs the trainer; run_acq_eval.sh waits for its scorers), and the process group of the last job is checked as a second sign. A supervised scope per job (cgroup) for termination and liveness is the complete answer: new infrastructure, an owner decision.")
+    "PATCHED", [W2], "True in general. Owner GO 19:00: per-job supervision by control group. With --job-scope systemd every command of an entry runs in its own systemd user scope: a timeout kills the whole group, processes left at exit are killed and recorded, no GPU entry starts while a GPU scope of the machine is active, the recovery tools read the lane's scopes. Executed on a Linux worker with real processes that leave their session, group and descriptors (killed on timeout; killed and reported at exit; GPU held through the group while the descriptor lock is free; the same case WITHOUT supervision starts a second job, the test's own mutation). PATCHED, not VERIFIED: the second-round independent review of this change is pending and lingering is not enabled on the workers (a deployment precondition).",
+    "1b76745", [QS + "test_a_process_that_escapes_session_group_and_descriptors_is_still_killed_and_reported", QS + "test_a_job_that_dropped_its_lock_descriptors_still_holds_the_gpu_through_its_control_group", QS + "test_the_worker_refuses_supervision_it_cannot_provide"], [], ["TESTS-LINUX"])
 add("L3-04", L3, "finding 4 (HIGH)", "HIGH", "queue / ops", "RUNNING is saved before the process exists; a worker restart did not recover it and later entries could run past it.",
     "VERIFIED", [W2], "True. A worker admits nothing while its own queue holds a RUNNING entry; start_worker.sh runs qrecover.py before every worker start; the attempt id is recorded at dispatch, so an attempt that never created its directory is recovered on that evidence.", "f560073",
     [QS + "test_a_worker_never_steps_over_a_running_lease_and_names_the_attempt_before_the_process"], [], ["TESTS-REPO"])
@@ -611,7 +621,8 @@ add("L3-11", L3, "finding 11 (HIGH)", "HIGH", "queue / ops", "The idempotent rep
 add("L3-12", L3, "finding 12 (MEDIUM)", "MEDIUM", "queue / ops", "The retry history is still not a complete attempt record (command, host, provenance).",
     "DEFERRED", [], "True.", rationale="The history carries the attempt's run id; the attempt's provenance.json and the registry hold the rest.", mitigation="Run directories and the registry are never deleted.", overlaps=["LO-15"])
 add("L3-13", L3, "finding 13 (MEDIUM)", "MEDIUM", "queue / ops", "Malformed-entry handling stops at the worker: the other tools raise on a non-object or id-less item; the heartbeat did not carry the count.",
-    "PATCHED", [W2], "Partly corrected: qrecover.py and qstale.py skip non-objects, the heartbeat carries the count. qretry / qrelease / the serial gate still raise (they fail closed, changing nothing). No test of the tools on a malformed queue yet.", "f560073")
+    "VERIFIED", [W2], "True. qrecover / qstale / qretry / qrelease / qhold / qtimeout / qenv work around malformed items without touching them, qadd refuses to add one, the heartbeat carries the count. The serial gate is not corrected (not part of a v3 deployment, L3-08).", "f560073, e771481",
+    [QS + "test_queue_editors_work_around_malformed_items_and_never_add_one", QS + "test_malformed_entries_never_run_and_never_crash"], [], ["TESTS-REPO"])
 add("L3-14", L3, "finding 14 (MEDIUM)", "MEDIUM", "queue / ops", "The worker resolved the queue path for the lock only: through a final symlink it locked one file and replaced another.",
     "VERIFIED", [W2], "True. The path is resolved once for locks, reads and writes.", "f560073", [QS + "test_the_queue_is_read_and_written_through_a_final_symlink"], [], ["TESTS-REPO"])
 add("L3-15", L3, "finding 15 (HIGH)", "HIGH", "queue / ops", "qdryrun `may_start` was unsound: an entry hard-blocked at admission (missing dependency or producer) was not modelled as BLOCKED, so what accepts BLOCKED behind it was missed; duplicates were indexed before the quarantine.",
@@ -675,10 +686,16 @@ for _name in ("C6S", "C6ZW2", "C5B"):
 for _st in NIGHT2:
     EVIDENCE[f"ARM-COMMANDS-{_st}"] = {"kind": "record", "sources_bound": True, "path": f"runs/AUDIT-EVIDENCE/arm_commands_{_st}.json"}
 # revision 4 (v4/ beside v3) and the queue-managed recovery
-REVISIONS = {"r4": {"sources_digest": DIGEST4, "sources_file": "v4/SOURCES.sha256"}}
-STAGE_REVISION = {C4D: "r4"}
+DIGEST5 = "0be2f0396f38b3df95592954e3c5cee5de9a62bc567587c03f56fefd42094c89"    # sha256 of the deployed v5/SOURCES.sha256 (revision 5)
+REVISIONS = {"r4": {"sources_digest": DIGEST4, "sources_file": "v4/SOURCES.sha256"}, "r5": {"sources_digest": DIGEST5, "sources_file": "v5/SOURCES.sha256"}}
+STAGE_REVISION = {C4D: "r4", C6ZA: "r5"}
 STAGE_INCLUDES[C4D] = [R10, LATER]
 EVIDENCE.update({
+    "TESTS-LINUX": {"kind": "tests", "where": "repo", "on_demand": True, "path": "peer/runs/AUDIT-EVIDENCE/tests_linux.json"},
+    "TESTS-WORKER-R5": {"kind": "tests", "where": "worker", "revision": "r5", "path": "runs/AUDIT-EVIDENCE/tests_worker_v5.json"},
+    "R5-VALIDATION": {"kind": "record", "sources_bound": True, "revision": "r5", "path": "runs/AUDIT-EVIDENCE/r5_validation_HYB.json"},
+    "STAGE-SMOKE-C6A": {"kind": "peer_run", "revision": "r5", "path": "runs/AUDIT-EVIDENCE/stage_smoke_C6A.json"},
+    "ARM-COMMANDS-C6ZA": {"kind": "record", "sources_bound": True, "revision": "r5", "path": "runs/AUDIT-EVIDENCE/arm_commands_C6ZA.json"},
     "QUEUE-POWERCUT": {"kind": "peer_run", "path": "peer/runs/AUDIT-EVIDENCE/queue_powercut_FLATQ2.json"},
     "TESTS-WORKER-R4": {"kind": "tests", "where": "worker", "revision": "r4", "path": "runs/AUDIT-EVIDENCE/tests_worker_v4.json"},
     "R4-EQUIVALENCE": {"kind": "record", "sources_bound": True, "revision": "r4", "path": "runs/AUDIT-EVIDENCE/r4_equivalence_HYB2.json"},
@@ -686,6 +703,7 @@ EVIDENCE.update({
     "SMOKE-R4": {"kind": "run", "revision": "r4", "path": "runs/ACQ3-SMOKE-R4FA/smoke.json", "config": "runs/ACQ3-SMOKE-R4FA/train/config.json"},
     "STAGE-SMOKE-C4D": {"kind": "peer_run", "revision": "r4", "path": "runs/AUDIT-EVIDENCE/stage_smoke_C4D.json"},
     "ARM-COMMANDS-C4_DONOR": {"kind": "record", "sources_bound": True, "revision": "r4", "path": "runs/AUDIT-EVIDENCE/arm_commands_C4_DONOR.json"}})
+STAGE_EVIDENCE[C6ZA] = ["TESTS-WORKER-R5", "R5-VALIDATION", "STAGE-SMOKE-C6A", "ARM-COMMANDS-C6ZA"]
 STAGE_EVIDENCE[C4D] = ["TESTS-WORKER-R4", "R4-EQUIVALENCE", "CPU-RESUME-R4", "SMOKE-R4", "STAGE-SMOKE-C4D", "ARM-COMMANDS-C4_DONOR"]
 # the same evidence seen from worker 2: its own runs are local there, worker 1's arrive under peer/ (peer_sync)
 _P = "peer/runs/"
@@ -702,7 +720,7 @@ EVIDENCE_BY_WORKER = {"w2": {
     "SAMPLER-KEYS": {"path": _P + "AUDIT-EVIDENCE/sampler_keys.json"}, "ENDPOINTS": {"path": _P + "AUDIT-EVIDENCE/endpoints.json"},
     "BRIDGE-ENTRIES": {"path": _P + "AUDIT-EVIDENCE/bridge_entries.json"}, "RECORDS": {"path": _P + "AUDIT-EVIDENCE/records.json"},
     "READOUT-ALL": {"path": _P + "AUDIT-EVIDENCE/readout_check_all.json"},
-    "ARM-COMMANDS-EXT": {"path": "runs/AUDIT-EVIDENCE/arm_commands_EXT.json"}, "QUEUE-POWERCUT": {"path": "runs/AUDIT-EVIDENCE/queue_powercut_FLATQ2.json"}}}
+    "ARM-COMMANDS-EXT": {"path": "runs/AUDIT-EVIDENCE/arm_commands_EXT.json"}, "QUEUE-POWERCUT": {"path": "runs/AUDIT-EVIDENCE/queue_powercut_FLATQ2.json"}, "TESTS-LINUX": {"path": "runs/AUDIT-EVIDENCE/tests_linux.json"}}}
 
 
 def _tool():

@@ -131,3 +131,12 @@ def test_revision4_margin_history_noise_is_measured_not_assumed():
         t["twin_history_rms"] = 0.0
     assert ss.judge_case(tel, cfg, {"joint", "noanchor", "twin", "twinclean"}, 2) == []
     assert ss.judge_case(tel, cfg, {"joint", "noanchor", "twin", "twinnoise"}, 2) == ["expectation twinnoise not met"]       # option off
+
+
+def test_revision5_atomic_extension_must_be_recorded_and_exclude_the_held_out_segment():
+    tel, cfg = run(JOINT, anchor=False)
+    assert ss.judge_case(tel, cfg, {"joint", "noanchor", "twin", "atomicext"}, 2) == ["expectation atomicext not met"]      # not extended (revision 3 / 4, or option off)
+    cfg.update(atomic_segments_added=["q", "sˤ"], atomic_vocab_size=60, excluded_segments=["zˤ"])
+    assert ss.judge_case(tel, cfg, {"joint", "noanchor", "twin", "atomicext"}, 2) == []
+    cfg["atomic_segments_added"] = ["q", "zˤ"]
+    assert ss.judge_case(tel, cfg, {"joint", "noanchor", "twin", "atomicext"}, 2) == ["expectation atomicext not met"]      # the held-out segment got a row

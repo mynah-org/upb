@@ -202,7 +202,7 @@ def evidence_problems(ledger: dict, stage: str, root: str, worker: str | None = 
         need |= set((ledger.get("stage_evidence") or {}).get(s, []))
     tests = {t for f in relevant for t in f.get("regression_tests", []) + f.get("mutation_tests", [])}
     loaded = {}
-    for eid in sorted(need | {e for e, spec in ledger["evidence"].items() if spec.get("kind") == "tests" and not spec.get("revision")}):
+    for eid in sorted(need | {e for e, spec in ledger["evidence"].items() if spec.get("kind") == "tests" and not spec.get("revision") and not spec.get("on_demand")}):
         spec = {**ledger["evidence"][eid], **override.get(eid, {})}
         rev = spec.get("revision")
         if rev not in listed_by:

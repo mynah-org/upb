@@ -32,6 +32,9 @@ case "$STAGE_ID" in
   C4D) # revision 4 only (the contrast pass of revision 3 has no history noise): donor arm with history noise and its clean reference
        add REF    "--scope joint --twin-weight 1.0"                         "joint,noanchor,twin,twinclean"
        add HN     "--scope joint --twin-weight 1.0 --history-noise 0.15"    "joint,noanchor,twin,histnoise,twinnoise,noisechanges@REF" ;;
+  C6A) # revision 5 only, PARENT = the atomic parent: composition control with its vocabulary extended by the donor segments used
+       add A4K    "--scope joint --twin-weight 1.0 --atomic-add-donor-segments"                                                  "joint,noanchor,twin,atomicext"
+       add XZ     "--scope joint --twin-weight 1.0 --exclude-donor-segments zˤ --twin-pairs $NOZ --atomic-add-donor-segments"   "joint,noanchor,twin,excluded,atomicext" ;;
   *) echo "unknown stage $STAGE_ID" >&2; exit 2 ;;
 esac
 WEIGHTS=ema; [[ "$STAGE_ID" == C5 ]] && WEIGHTS=raw

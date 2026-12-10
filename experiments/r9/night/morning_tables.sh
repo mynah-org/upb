@@ -34,6 +34,7 @@ pairs = [  # (stage, control run, arm run)
  ("EXT", F+"A4K", F+"A4K-VD5"), ("EXT", F+"A4K", F+"A4K-F1"), ("EXT", F+"A4K", F+"A4K-2K"),
  # added 2026-12-10 17:30 (second part of the night, OVERNIGHT_PLAN addendum)
  ("C6ZS", "R10-SHUF-PE", "R10-SHUF-A4K"), ("C6ZS", "R10-SHUF-A4K", "R10-SHUF-XZ"), ("C6ZS", "R10-SHUF-PE", "R10-SHUF-XZ"), ("C6ZS", F+"A4K-S3", F+"XZ-S3"),
+ ("C6ZA", "R10-ATOM-PE", "R10-ATOM-A4K"), ("C6ZA", "R10-ATOM-A4K", "R10-ATOM-XZ"), ("C6ZA", "R10-ATOM-PE", "R10-ATOM-XZ"),
  ("C4D", F+"A4K", F+"A4K-HN"), ("C4D", F+"A0-HN", F+"A4K-HN"),
  ("C5B", F+"A4K", F+"A4K-DVD8"), ("EXT2", F+"A0", F+"A0-2K"), ("EXT2", F+"A0-2K", F+"A4K-2K"), ("EXT2", F+"A0", F+"A0-VD5"), ("EXT2", F+"A0-VD5", F+"A4K-VD5"),
 ]
@@ -106,7 +107,7 @@ xz = sorted(d for d in glob.glob("runs/XZ/*") + glob.glob("peer/runs/XZ/*") if o
 if xz and os.path.exists("acq/xz/xz_table.py"):
     ok = [d for d in xz if json.load(open(d + "/results.json")).get("status") == "COMPLETE" and os.path.exists(d + "/kab_tokens.jsonl")]
     lines += ["## Held-out zˤ panel (runs/XZ; local and peer). Not complete: " + (", ".join(sorted(set(xz) - set(ok))) or "none")]
-    for fam, refs in (("FLAT", ("FLAT-A4K", "FLAT-A4K-S3")), ("SHUF", ("SHUF-A4K",)), ("HYBRID", ("HYBRID-A4K",))):
+    for fam, refs in (("FLAT", ("FLAT-A4K", "FLAT-A4K-S3")), ("SHUF", ("SHUF-A4K",)), ("HYBRID", ("HYBRID-A4K",)), ("ATOM", ("ATOM-A4K",))):
         mine = [d for d in ok if os.path.basename(d).startswith(fam)]
         labels = {os.path.basename(d): d for d in mine}                # a label present on both machines: the local one wins (sorted: peer/ first, runs/ last)
         ref = next((r for r in refs if r in labels), None)

@@ -13,6 +13,11 @@ Applies to one machine at a time. "Old" = any worker below safeguards v3.
 2. No entry is RUNNING in any lane of the machine and the GPU is idle (`qstat.py` of every queue, `nvidia-smi`).
    A deployment never interrupts an experiment: wait for the running entry, or choose another window.
 3. The owner has authorised the window (date, machine).
+4a. Per-job supervision needs a systemd user manager that outlives logins and exists after a boot: lingering must be
+    enabled for the campaign user (`loginctl enable-linger <user>`; check `loginctl show-user <user>` → `Linger=yes`,
+    and `systemd-run --user --scope true` from a cron-like environment with only `XDG_RUNTIME_DIR=/run/user/<uid>`).
+    This is a machine setting: it is changed in the authorised window, recorded, and never during a running job. A
+    worker started with `--job-scope systemd` refuses to start when it cannot create a scope.
 
 ## Stop the world
 
@@ -44,7 +49,8 @@ Applies to one machine at a time. "Old" = any worker below safeguards v3.
    `qdryrun.py`, `start_worker.sh`, `power_recover.sh` from the reviewed commit (digests recorded in the ledger
    evidence). Verify the digests on the machine.
 10. Start ONE lane with `start_worker.sh`; verify in its heartbeat: `safeguards` v3, `gpu_lock` = the machine's
-    absolute lock path, `waiting` empty or as expected, `malformed` 0. Then the other lanes, each verified the same
+    absolute lock path, `job_scope` = `systemd`, `waiting` empty or as expected, `malformed` 0; while its first entry
+    runs, `systemctl --user list-units 'upb*-<lane>-*.scope'` shows exactly one scope holding the job's processes. Then the other lanes, each verified the same
     way: every lane must show the SAME `gpu_lock` path.
 11. Watch the first entry of each lane start and finish; check that no two GPU entries of different lanes overlap
     (start / finish times in the queues).
@@ -59,9 +65,11 @@ Applies to one machine at a time. "Old" = any worker below safeguards v3.
 
 ## Known limits (stated, not solved by this procedure)
 
-- A job process that detaches from its process group and closes inherited descriptors is not seen by the locks
-  (ledger L3-03). The campaign's launchers do not do this; a supervised scope per job (cgroup) is the complete
-  answer and an owner decision.
+- Supervision is by control group (systemd user scope per command): a process that leaves its session, process
+  group and descriptors stays in the scope, is killed with it on a timeout, is killed and reported when its command
+  exits, and keeps the GPU busy for every lane while it lives (tested on the workers with such processes). Not
+  covered: a process that moves itself to ANOTHER control group (needs `systemd-run` / D-Bus calls from inside the
+  job: none of the campaign's launchers does that), and GPU users outside the campaign's workers.
 - After a reboot, lanes are recovered and started by `power_recover.sh`; an entry is re-queued only with positive
   evidence that its job is dead (the reboot itself is such evidence).
 - The power-cut validation executed four scenarios on the CPU (ledger LO-10); a cut during a checkpoint write or a
