@@ -195,11 +195,15 @@ class UPBEncoder(nn.Module):
         return len(self.cfg.languages)
 
     def atomic_keys_of(self, texts: list[str]) -> list[str]:
-        """Stress-free segment keys of `texts`, in first-seen order, exactly as featurize_texts looks them up."""
+        """Stress-free segment keys of `texts`, in first-seen order: the fallback key featurize_texts uses for a segment
+        whose exact (possibly stressed) text is not in the vocabulary. Length marks are part of the key (a geminate is
+        its own row, as in the parent's vocabulary)."""
         out: dict[str, None] = {}
         for t in texts:
             for tok in v2.segment_utterance(t, self.cfg.segmenter):
-                out.setdefault(_strip_stress(tok.text)[1], None)
+                base = _strip_stress(tok.text)[1]
+                if base:
+                    out.setdefault(base, None)
         return list(out)
 
     def add_segments(self, segments: list[str]) -> list[str]:
@@ -210,18 +214,23 @@ class UPBEncoder(nn.Module):
         the optimiser is built (as add_language without an optimiser). -> the segments actually added."""
         if self.arm != "atomic_fixed":
             raise ValueError("add_segments is defined for the atomic arm only")
+        stressed = [x for x in segments if _strip_stress(x)[0]]
+        if stressed:                                            # a stressed key would stop falling back to its base row: not a copy of what it used before
+            raise ValueError(f"add_segments takes stress-free keys (atomic_keys_of); got {stressed[:3]}")
         new = [x for x in dict.fromkeys(segments) if x and x not in self.seg_to_id]
         if not new:
             return []
         old = self.atomic.weight.detach()
-        grown = nn.Embedding(old.shape[0] + len(new), old.shape[1], padding_idx=PAD).to(old.device, old.dtype)
-        with torch.no_grad():
-            grown.weight[:old.shape[0]] = old
-            grown.weight[old.shape[0]:] = old[UNK].unsqueeze(0).expand(len(new), -1)
+        # built from the tensors themselves: no random initialisation is drawn (the random stream of the run is untouched)
+        weight = torch.cat([old, old[UNK].unsqueeze(0).expand(len(new), -1)], dim=0).clone()
+        grown = nn.Embedding(weight.shape[0], weight.shape[1], padding_idx=PAD, _weight=weight)
+        grown.weight.requires_grad_(self.atomic.weight.requires_grad)
         self.atomic = grown
+        vocab = list(self.cfg.atomic_vocab)                     # a new list: a configuration object shared with another encoder is not edited
         for x in new:
-            self.seg_to_id[x] = len(self.cfg.atomic_vocab) + 2
-            self.cfg.atomic_vocab.append(x)
+            self.seg_to_id[x] = len(vocab) + 2
+            vocab.append(x)
+        self.cfg.atomic_vocab = vocab
         return new
 
     # ------------------------------------------------------------------ featurisation

@@ -43,11 +43,16 @@ if "c_history" in src:      # revision 4 text: two sites of the revision-3 mutat
 enc_path = f"{w}/upbn/encoder.py"
 enc_src = open(enc_path).read()
 ENC_MUT = {
- "atomic_new_rows_random": ("            grown.weight[old.shape[0]:] = old[UNK].unsqueeze(0).expand(len(new), -1)", "            pass", "atomic_extension_keeps_the_parent_function"),
- "atomic_old_rows_lost": ("            grown.weight[:old.shape[0]] = old\n", "            grown.weight[:old.shape[0]] = old * 0.5\n", "atomic_extension_keeps_the_parent_function"),
- "atomic_ids_shifted": ("            self.seg_to_id[x] = len(self.cfg.atomic_vocab) + 2", "            self.seg_to_id[x] = len(self.cfg.atomic_vocab) + 1", "atomic_extension"),
- "atomic_vocab_not_recorded": ("            self.cfg.atomic_vocab.append(x)", "            self.cfg.atomic_vocab.append(x) if False else None", "atomic_extension"),
- "atomic_extension_on_any_arm": ('        if self.arm != "atomic_fixed":\n            raise ValueError("add_segments is defined for the atomic arm only")', "        pass", "atomic_extension_survives_a_checkpoint"),
+ "atomic_new_rows_not_unk": ("        weight = torch.cat([old, old[UNK].unsqueeze(0).expand(len(new), -1)], dim=0).clone()", "        weight = torch.cat([old, old[UNK + 1].unsqueeze(0).expand(len(new), -1)], dim=0).clone()", "atomic_extension_keeps_the_parent_function"),
+ "atomic_old_rows_lost": ("        weight = torch.cat([old, old[UNK]", "        weight = torch.cat([old * 0.5, old[UNK]", "atomic_extension_keeps_the_parent_function"),
+ "atomic_ids_shifted": ("            self.seg_to_id[x] = len(vocab) + 2", "            self.seg_to_id[x] = len(vocab) + 1", "atomic_extension"),
+ "atomic_vocab_not_recorded": ("        self.cfg.atomic_vocab = vocab\n        return new", "        return new", "atomic_extension"),
+ "atomic_extension_on_any_arm": ('        if self.arm != "atomic_fixed":\n            raise ValueError("add_segments is defined for the atomic arm only")', "        pass", "atomic_extension_survives_a_checkpoint or atomic_extension_edges"),
+ "atomic_random_init_drawn": ("        grown = nn.Embedding(weight.shape[0], weight.shape[1], padding_idx=PAD, _weight=weight)", "        grown = nn.Embedding(weight.shape[0], weight.shape[1], padding_idx=PAD); grown.weight.data.copy_(weight)", "atomic_extension_edges"),
+ "atomic_padding_row_trained": ("        grown = nn.Embedding(weight.shape[0], weight.shape[1], padding_idx=PAD, _weight=weight)", "        grown = nn.Embedding(weight.shape[0], weight.shape[1], _weight=weight)", "atomic_extension_edges"),
+ "atomic_shared_vocab_edited": ("        vocab = list(self.cfg.atomic_vocab)", "        vocab = self.cfg.atomic_vocab", "atomic_extension_edges"),
+ "atomic_stressed_key_accepted": ("        if stressed:", "        if False:", "atomic_extension_edges"),
+ "atomic_sorted_order": ("        new = [x for x in dict.fromkeys(segments) if x and x not in self.seg_to_id]", "        new = sorted(x for x in dict.fromkeys(segments) if x and x not in self.seg_to_id)", "atomic_extension_edges"),
 }
 mut = {}
 for name, (a, b, k) in MUT.items():
@@ -59,6 +64,22 @@ for name, (a, b, k) in MUT.items():
     r = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests/test_objective3.py", "-k", k, "-p", "no:cacheprovider"], cwd=w, capture_output=True, text=True)
     mut[name] = "DETECTED" if r.returncode == 1 and " failed" in r.stdout else "NOT_DETECTED"
 open(f"{w}/upbn/objective3.py", "w").write(src)
+acq_path = f"{w}/upbn/acquire3.py"
+acq_src = open(acq_path).read()
+ACQ_MUT = {  # trainer-side checks of the extension (pure function, tested without a model)
+ "atomic_resume_flag_not_required": ("    if resume and bool(stored) != bool(flag):", "    if False:", "atomic_extension_is_checked_before_training"),
+ "atomic_held_out_row_accepted": ("    if held:", "    if False:", "atomic_extension_is_checked_before_training"),
+ "atomic_missing_row_accepted": ("    if missing:", "    if False:", "atomic_extension_is_checked_before_training"),
+ "atomic_resume_rows_not_compared": ("    if resume and stored and not set(stored) <= set(donor_keys):", "    if False:", "atomic_extension_is_checked_before_training"),
+}
+if "def atomic_extension_problems" in acq_src:
+    for name, (a, b, k) in ACQ_MUT.items():
+        if acq_src.count(a) != 1:
+            mut[name] = "MUTATION_SITE_NOT_FOUND"; continue
+        open(acq_path, "w").write(acq_src.replace(a, b))
+        r = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests/test_objective3.py", "-k", k, "-p", "no:cacheprovider"], cwd=w, capture_output=True, text=True)
+        mut[name] = "DETECTED" if r.returncode == 1 and " failed" in r.stdout else "NOT_DETECTED"
+    open(acq_path, "w").write(acq_src)
 if "def add_segments" in enc_src:
     for name, (a, b, k) in ENC_MUT.items():
         if enc_src.count(a) != 1:

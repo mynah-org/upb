@@ -621,3 +621,47 @@ def test_atomic_extension_survives_a_checkpoint_and_is_refused_on_other_encoders
         other = UPBEncoder.build_for_corpus(arm, ROWS, seed=7, d_model=D, d_enc=32, lang_rank=4)
         with pytest.raises(ValueError):
             other.add_segments(["q"])
+
+
+def test_atomic_extension_edges_found_by_the_independent_review():
+    """Neon review of revision 5: stressed keys, order, duplicates, the padding row in a padded batch, the shuffled arm,
+    a configuration shared with the parent, the random stream, a frozen embedding."""
+    enc = _atomic_world()
+    with pytest.raises(ValueError):
+        enc.add_segments(["ˈq"])                                  # a stressed key would stop falling back to its base row
+    assert enc.atomic_keys_of(["ˈsˤa qa", "sˤa"]) == ["sˤ", "a", "q"]                # stress stripped, first-seen order, no duplicate
+    parent_cfg = enc.cfg.to_json()
+    child = fresh_encoder(parent_cfg, copy.deepcopy(enc.state_dict()))
+    shared = enc.cfg.atomic_vocab
+    torch.manual_seed(11); before = torch.rand(4)
+    torch.manual_seed(11)
+    assert enc.add_segments(["sˤ", "q", "sˤ", "", "q"]) == ["sˤ", "q"]             # given order kept (not alphabetical), duplicates and empty dropped
+    assert torch.equal(torch.rand(4), before)                    # no random number drawn by the extension
+    assert enc.cfg.atomic_vocab[-2:] == ["sˤ", "q"] and "q" not in shared and "q" not in child.seg_to_id and "q" not in parent_cfg["atomic_vocab"]   # nobody else's vocabulary edited
+    enc.train(); enc.cfg.unk_dropout = 0.0
+    pk = enc.featurize_texts(["aqsˤa", "a"], ["en", "en"])        # a padded batch
+    assert bool((pk["seg_ids"] == 0).any())
+    enc.zero_grad(); enc(pk).sum().backward()
+    assert float(enc.atomic.weight.grad[0].abs().sum()) == 0 and float(enc.atomic.weight[0].abs().sum()) == 0     # the padding row stays zero and untrained
+    frozen = _atomic_world(); frozen.atomic.weight.requires_grad_(False)
+    frozen.add_segments(["q"])
+    assert frozen.atomic.weight.requires_grad is False
+    shuf = UPBEncoder.build_for_corpus("hybrid_v3_shuffled", ROWS, seed=7, d_model=D, d_enc=32, lang_rank=4)
+    with pytest.raises(ValueError):
+        shuf.add_segments(["q"])
+
+
+def test_atomic_extension_is_checked_before_training_and_on_resume():
+    """Neon review of revision 5, findings 1 and 2: a resume without the option left the teacher with the parent's
+    vocabulary; a resume with it compared the checkpoint with itself."""
+    key = lambda k: k                                             # noqa: E731
+    P = lambda **k: A3.atomic_extension_problems(k.get("flag", True), k.get("resume", False), k.get("stored"), k.get("vocab", {"a", "q", "sˤ"}), k.get("donor", ["a", "q", "sˤ"]), k.get("excl", {"zˤ"}), key)  # noqa: E731
+    assert P() == []
+    assert P(vocab={"a", "q"}) != []                              # a donor segment without a row
+    assert P(vocab={"a", "q", "sˤ", "zˤ"}) != [] and P(vocab={"a", "q", "sˤ", "zˤː"}) != []     # the held-out segment (or its geminate) has a row
+    stored = {"atomic_segments_added": ["q", "sˤ"]}
+    assert P(resume=True, stored=stored) == []
+    assert P(resume=True, stored=stored, flag=False) != []        # finding 1: the run extended the vocabulary, the resume does not say so
+    assert P(resume=True, stored={}, flag=True) != []             # the option on a run that never extended
+    assert P(resume=True, stored=stored, donor=["a", "q"]) != []  # finding 2: the recorded rows are not this command's donor segments
+    assert P(flag=False, vocab={"a"}, donor=["a", "q"]) == []     # without the option nothing is required (revision 4 behaviour)

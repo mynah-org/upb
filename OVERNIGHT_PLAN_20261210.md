@@ -249,7 +249,7 @@ noise level on the margin pass of the real model; clean reference case), explici
 
 ---
 
-# Third addendum, 2026-12-10 19:30 UTC — atomic composition control, measured coverage, fallbacks (before any result)
+# Third addendum, 2026-12-10 19:10 UTC — atomic composition control, measured coverage, fallbacks (before any result)
 
 **Coverage recalculated on measured durations** (19:00 UTC; training 1,000 steps 0.23-0.25 h, evaluation 0.20 h,
 reuse panel 0.34 h — the plan's estimates were 30-50 % higher): worker 1 has work until ≈ 06:30 UTC, then stage

@@ -272,6 +272,28 @@ def eval_terms(model, enc, items, batch_size, device, seed, eos_weight=0.1) -> d
     return {k: v / n for k, v in sums.items()} | {"rows": n}
 
 
+def atomic_extension_problems(flag: bool, resume: bool, stored_config: dict | None, vocab_keys: set, donor_keys: list[str], excluded: set, base_key) -> list[str]:
+    """Consistency of the atomic vocabulary extension (revision 5) for a run about to train. `vocab_keys`: the student's
+    vocabulary after loading (and, on a fresh run, after extending). On a resume the checkpoint decides the vocabulary:
+    the option must be given exactly when the run being continued extended it, every donor segment used now must have
+    its row, no excluded segment may have one, and the recorded rows must be donor segments of this run."""
+    stored = (stored_config or {}).get("atomic_segments_added")
+    problems = []
+    if resume and bool(stored) != bool(flag):
+        problems.append("--atomic-add-donor-segments must be given exactly when the run being continued extended the vocabulary")
+    if not flag:
+        return problems
+    missing = [k for k in donor_keys if k not in vocab_keys]
+    if missing:
+        problems.append(f"donor segments without a vocabulary row: {missing[:5]}")
+    held = sorted(k for k in vocab_keys if base_key(k).replace("ː", "") in excluded)
+    if held:
+        problems.append(f"an excluded segment has a vocabulary row: {held[:5]}")
+    if resume and stored and not set(stored) <= set(donor_keys):
+        problems.append("the rows added by the run being continued are not donor segments of this command (other donor rows or exclusions)")
+    return problems
+
+
 CONTRAST_HISTORY = "noised_with_history_noise"       # revision 4: the margin pass sees the same kind of history as the main pass
 
 
@@ -423,22 +445,22 @@ def main(argv=None) -> int:
     # one <unk> row and a seen segment cannot be told from a held-out one. Resume: the checkpoint's vocabulary already
     # holds the rows (nothing is added twice).
     atomic_added = None
+    donor_keys = enc.atomic_keys_of([r["ipa"] for r in donor_raw]) if enc.arm == "atomic_fixed" else []
     if a.atomic_add_donor_segments:
         if enc.arm != "atomic_fixed":
             raise SystemExit("--atomic-add-donor-segments is for a parent with the atomic encoder")
         if a.donor_share <= 0:
             raise SystemExit("--atomic-add-donor-segments needs donor rows (a replay-only run would add rows that are never trained)")
-        donor_keys = enc.atomic_keys_of([r["ipa"] for r in donor_raw])
-        if any(v2.base_segment_key(k).replace("ː", "") in excl for k in donor_keys):
-            raise SystemExit("an excluded segment is still in the donor rows")
         if a.resume:
             atomic_added = ck["config"].get("atomic_segments_added")
-            if not atomic_added or any(k not in enc.seg_to_id for k in atomic_added):
-                raise SystemExit("--resume with --atomic-add-donor-segments: the run being continued did not extend the vocabulary (or not with these rows)")
         else:
             atomic_added = enc.add_segments(donor_keys)
             if not atomic_added:
                 raise SystemExit("--atomic-add-donor-segments: the parent's vocabulary already holds every donor segment; nothing to add")
+    if enc.arm == "atomic_fixed":
+        bad = atomic_extension_problems(a.atomic_add_donor_segments, bool(a.resume), ck["config"] if a.resume else None, set(enc.seg_to_id), donor_keys, excl, v2.base_segment_key)
+        if bad:
+            raise SystemExit("atomic vocabulary: " + "; ".join(bad))
 
     teacher = None
     if use_anchor:
@@ -451,8 +473,8 @@ def main(argv=None) -> int:
             t_enc.add_language(a.donor_language, init_from=init or None, profile=profile)
         if a.atomic_add_donor_segments:                        # same ids as the student; rows = the parent's <unk>: the teacher's function is the parent's
             t_enc.add_segments([k for k in enc.cfg.atomic_vocab if k not in t_enc.seg_to_id])
-            if list(t_enc.cfg.atomic_vocab) != list(enc.cfg.atomic_vocab):
-                raise SystemExit("anchor teacher and student disagree on the atomic vocabulary")
+        if list(t_enc.cfg.atomic_vocab) != list(enc.cfg.atomic_vocab):      # always: a teacher with other ids would be read with the student's
+            raise SystemExit("anchor teacher and student disagree on the atomic vocabulary")
         if list(t_enc.cfg.languages) != list(enc.cfg.languages):
             raise SystemExit("anchor teacher and student disagree on the language list")
         for p in list(t_model.parameters()) + list(t_enc.parameters()):
