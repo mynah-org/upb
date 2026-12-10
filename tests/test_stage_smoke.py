@@ -77,3 +77,37 @@ def test_inactive_or_wrong_paths_fail(name):
     elif name == "unknown_expectation":
         expect = {"joint", "sideways"}
     assert ss.judge_case(tel, cfg, expect, 2), name
+
+
+def test_stage_specific_expectations():
+    tel, cfg = run(JOINT, anchor=False)
+    cfg["twin_pairs"] = {"q": "k", "k": "q", "zˤ": "z", "z": "zˤ"}
+    assert ss.judge_case(tel, cfg, {"joint", "twin", "noanchor", "sympairs"}, 2) == []
+    cfg["twin_pairs"] = {"q": "k", "zˤ": "z"}
+    assert ss.judge_case(tel, cfg, {"sympairs"}, 2)                                   # one direction only
+    tel, cfg = run(JOINT)
+    cfg.update(parent={"mode": "continuation_known_language"}, allow_existing_language=True, voice_dropout=0.2, donor_voice_dropout_effective=0.8)
+    for t in tel:
+        t["twin_dropped_voice"] = 3
+    assert ss.judge_case(tel, cfg, {"joint", "anchor", "twin", "knownlang", "dvd"}, 2) == []
+    assert ss.judge_case(tel, {**cfg, "parent": {"mode": "donor_admission_fork"}}, {"knownlang"}, 2)
+    assert ss.judge_case(tel, {**cfg, "donor_voice_dropout_effective": 0.2}, {"dvd"}, 2)
+    for t in tel:
+        t["twin_dropped_voice"] = 0
+    assert ss.judge_case(tel, cfg, {"dvd"}, 2)                                        # configured but never seen
+    tel, cfg = run(JOINT, anchor=False)
+    cfg.update(excluded_segments=["zˤ"], donor_rows_removed_excluded=37, twin_pairs={"q": "k"})
+    assert ss.judge_case(tel, cfg, {"joint", "twin", "noanchor", "excluded"}, 2) == []
+    assert ss.judge_case(tel, {**cfg, "twin_pairs": {"zˤ": "z"}}, {"excluded"}, 2)   # the held-out segment must not be in the margin
+    assert ss.judge_case(tel, {**cfg, "donor_rows_removed_excluded": 0}, {"excluded"}, 2)
+
+
+def test_history_noise_must_change_the_loss_against_its_reference_case():
+    ref = run(JOINT, anchor=False, twin=False, donor=0)
+    tel, cfg = run(JOINT, anchor=False, twin=False, donor=0, noise=0.15)
+    for t in tel:
+        t["flow_diag"] += 0.01; t["flow"] = 0.75 * t["flow_diag"] + (t["flow_distill"] or 0.0)
+    assert ss.judge_case(tel, cfg, {"joint", "notwin", "noanchor", "histnoise", "noisechanges"}, 2, ref=ref) == []
+    same, cfg2 = run(JOINT, anchor=False, twin=False, donor=0, noise=0.15)             # configured, but the loss is the reference's
+    assert ss.judge_case(same, cfg2, {"noisechanges"}, 2, ref=ref)
+    assert ss.judge_case(tel, cfg, {"noisechanges"}, 2)                                # no reference given

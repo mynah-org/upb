@@ -237,3 +237,24 @@ def test_arm_commands_must_state_the_recipe_and_carry_pin_and_gate(tmp_path):   
     assert ac.main([str(q), "R10g", "C1", "DIGEST", str(out)]) == 0 and json.loads(out.read_text())["status"] == "COMPLETE"
     assert ac.main([str(q), "OTHER", "C1", "DIGEST", str(out)]) == 4
     assert ac.main([str(q), "NONE", "C1", "DIGEST", str(out)]) == 4                    # no training entry is not a pass
+
+
+def test_budget_guard_counts_finished_running_and_retried_entries_and_refuses_over_the_ceiling(tmp_path):
+    spec = importlib.util.spec_from_file_location("budget_guard", V3 / "budget_guard.py")
+    bg = importlib.util.module_from_spec(spec); spec.loader.exec_module(bg)
+    import datetime as dt
+    now = dt.datetime.now(dt.timezone.utc)
+    iso = lambda h: (now - dt.timedelta(hours=h)).isoformat()  # noqa: E731
+    q, peer, out = tmp_path / "q.json", tmp_path / "peer.json", tmp_path / "out.json"
+    q.write_text(json.dumps([{"id": "R10d-A", "started_at": iso(5), "finished_at": iso(4)},                       # 1 h
+                             {"id": "R10e-B", "started_at": iso(2), "finished_at": iso(1.5), "history": [{"started_at": iso(4), "finished_at": iso(3.5)}]},   # 0.5 + 0.5
+                             {"id": "R10g-C", "started_at": iso(0.25)},                                             # running: 0.25 so far
+                             {"id": "R9c-OLD", "started_at": iso(30), "finished_at": iso(20)}, {"id": "R10x-PENDING"}]))
+    peer.write_text(json.dumps([{"id": "R10f-REUSE", "started_at": iso(3), "finished_at": iso(2)}]))             # 1 h
+    assert bg.main([str(out), "26", "1.4", "R10", str(q), str(peer)]) == 0
+    r = json.loads(out.read_text())
+    assert abs(r["used_h"] - 3.25) < 0.01 and r["status"] == "COMPLETE" and abs(r["remaining_after_stage_h"] - 21.35) < 0.01
+    assert bg.main([str(out), "4", "1.4", "R10", str(q), str(peer)]) == 4                                         # 3.25 + 1.4 > 4
+    assert bg.main([str(out), "26", "1.4", "R10", str(q), str(tmp_path / "absent.json")]) == 0                    # peer not synchronised yet: counted as unknown, reported
+    assert json.loads(out.read_text())["unreadable"]
+    assert bg.main([str(out), "26", "1.4", "R10", str(tmp_path / "absent.json"), str(peer)]) == 4                 # the local queue must be readable

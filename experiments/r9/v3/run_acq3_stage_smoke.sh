@@ -1,28 +1,41 @@
 #!/usr/bin/env bash
 # Stage smoke: 2 training steps of every new option combination of a campaign stage on the real parent (GPU, small
 # data), judged by stage_smoke_check.py. Required evidence of the stage's release gate in the audit ledger.
-# usage: run_acq3_stage_smoke.sh STAGE PARENT_CKPT  -> runs/ACQ3-STAGE-<STAGE>-<CASE>/, verdict runs/AUDIT-EVIDENCE/stage_smoke_<STAGE>.json
+# usage: run_acq3_stage_smoke.sh STAGE PARENT_CKPT [TAG] -> runs/ACQ3-STAGE-<STAGE><TAG>-<CASE>/, verdict runs/AUDIT-EVIDENCE/stage_smoke_<STAGE><TAG>.json
 set -euo pipefail
 STAGE_ID=${1:?}; PARENT=${2:?}
 R9=/home/gabriele/fable-upb-staging/regression/upb_native_r9
-DATA=(--max-donor-rows 200 --max-replay-rows 70 --warmup 2 --no-initial-save --steps 2 --save-every 2 --eval-every 2 --parent-weights ema --flow-batch-multiplier 4 --max-dev-rows 16)
 ANC=(--anchor-z-weight 0.5 --anchor-eos-weight 0.2)
-declare -A OPTS EXPECT
+declare -A OPTS EXPECT PARENT_OF
+ORDER=()
+SYM="q:k,k:q,ħ:h,h:ħ,ðˤ:ð,ð:ðˤ,zˤ:z,z:zˤ,tˤ:t,t:tˤ,sˤ:s,s:sˤ,rˤ:r,r:rˤ"
+NOZ="q:k,ħ:h,ðˤ:ð,tˤ:t,sˤ:s,rˤ:r"
+add() { ORDER+=("$1"); OPTS[$1]=$2; EXPECT[$1]=$3; PARENT_OF[$1]=${4:-$PARENT}; }
 case "$STAGE_ID" in
-  C1) OPTS[A0ANC]="--scope joint --donor-share 0 --batch-size 4 ${ANC[*]}";  EXPECT[A0ANC]="joint,anchor,notwin"
-      OPTS[A4KANC]="--scope joint --twin-weight 1.0 ${ANC[*]}";              EXPECT[A4KANC]="joint,anchor,twin" ;;
-  C2) OPTS[HEAD]="--scope selective --selective-modules flow_net,out_eos --twin-weight 1.0 ${ANC[*]}"; EXPECT[HEAD]="head,anchor,twin"
-      OPTS[BODY]="--scope joint --freeze-modules flow_net --twin-weight 1.0 ${ANC[*]}";                EXPECT[BODY]="nohead,anchor,twin"
-      OPTS[NOSPK]="--scope joint --freeze-modules speaker_proj --twin-weight 1.0 ${ANC[*]}";           EXPECT[NOSPK]="nospk,anchor,twin" ;;
+  C1)  add A0ANC  "--scope joint --donor-share 0 --batch-size 4 ${ANC[*]}"  "joint,anchor,notwin"
+       add A4KANC "--scope joint --twin-weight 1.0 ${ANC[*]}"               "joint,anchor,twin" ;;
+  C2)  add HEAD   "--scope selective --selective-modules flow_net,out_eos --twin-weight 1.0"  "head,noanchor,twin"
+       add BODY   "--scope joint --freeze-modules flow_net --twin-weight 1.0"                 "nohead,noanchor,twin"
+       add NOSPK  "--scope joint --freeze-modules speaker_proj --twin-weight 1.0"             "nospk,noanchor,twin" ;;
+  C3)  add SYM    "--scope joint --twin-weight 1.0 --twin-pairs $SYM"        "joint,noanchor,twin,sympairs"
+       add LOC    "--scope joint --twin-weight 1.0 --twin-frame-frac 0.25"   "joint,noanchor,twin,local" ;;
+  C4)  add HN0    "--scope joint --donor-share 0 --batch-size 4"                        "joint,noanchor,notwin"
+       add HN15   "--scope joint --donor-share 0 --batch-size 4 --history-noise 0.15"   "joint,noanchor,notwin,histnoise,noisechanges@HN0" ;;
+  C5)  # PARENT here is the acquisition checkpoint to consolidate (raw weights, the donor language already known)
+       add CONS   "--scope joint --twin-weight 1.0 --allow-existing-language --donor-voice-dropout 0.8 ${ANC[*]}"  "joint,anchor,twin,knownlang,dvd" ;;
+  C6Z) add XZ     "--scope joint --twin-weight 1.0 --exclude-donor-segments zˤ --twin-pairs $NOZ"   "joint,noanchor,twin,excluded" ;;
   *) echo "unknown stage $STAGE_ID" >&2; exit 2 ;;
 esac
+WEIGHTS=ema; [[ "$STAGE_ID" == C5 ]] && WEIGHTS=raw
+DATA=(--max-donor-rows 200 --max-replay-rows 70 --warmup 2 --no-initial-save --steps 2 --save-every 2 --eval-every 2 --parent-weights "$WEIGHTS" --flow-batch-multiplier 4 --max-dev-rows 16)
+TAG=${3:-}                                   # optional suffix for a second parent of the same stage (e.g. C6Z on the hybrid parent)
 CASES=()
-for c in "${!OPTS[@]}"; do
-  N=ACQ3-STAGE-$STAGE_ID-$c
+for c in "${ORDER[@]}"; do
+  N=ACQ3-STAGE-$STAGE_ID$TAG-$c
   test ! -e "$R9/runs/$N" || { echo "$R9/runs/$N exists" >&2; exit 6; }
   # shellcheck disable=SC2086
-  bash "$R9/v3/run_acq3_train.sh" "$N" "$PARENT" "${DATA[@]}" ${OPTS[$c]}
+  bash "$R9/v3/run_acq3_train.sh" "$N" "${PARENT_OF[$c]}" "${DATA[@]}" ${OPTS[$c]}
   CASES+=("$c=$R9/runs/$N/train:${EXPECT[$c]}")
 done
 mkdir -p "$R9/runs/AUDIT-EVIDENCE"
-CUDA_VISIBLE_DEVICES="" /home/gabriele/mynah-s2s/.venv-v2/bin/python "$R9/v3/stage_smoke_check.py" "$R9/runs/AUDIT-EVIDENCE/stage_smoke_$STAGE_ID.json" 2 "${CASES[@]}"
+CUDA_VISIBLE_DEVICES="" /home/gabriele/mynah-s2s/.venv-v2/bin/python "$R9/v3/stage_smoke_check.py" "$R9/runs/AUDIT-EVIDENCE/stage_smoke_$STAGE_ID$TAG.json" 2 "${CASES[@]}"

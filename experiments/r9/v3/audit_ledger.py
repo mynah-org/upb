@@ -6,7 +6,7 @@ reviews and of our own discoveries, each with a stable id. This tool is the only
 
   check   LEDGER                      schema and consistency; exit 0 / 2
   render  LEDGER OUT.md               human-readable ledger
-  gate    LEDGER STAGE OUT.json [--evidence-root R9] [--now ISO]
+  gate    LEDGER STAGE OUT.json [--evidence-root R9] [--worker NAME] [--now ISO]
                                       release gate for STAGE (a value of the findings' `blocks` field, e.g.
                                       R10_RELEASE). Writes OUT.json with status COMPLETE or FAILED; exit 0 / 4.
 
@@ -90,7 +90,9 @@ def check(ledger: dict) -> list[str]:
         if st == "DEFERRED":
             if not (f.get("rationale") and f.get("mitigation")):
                 problems.append(f"{i}: DEFERRED needs a rationale and a mitigation")
-        for e in f.get("execution_evidence", []):
+        if f.get("auto_verify") and st != "PATCHED":
+            problems.append(f"{i}: auto_verify is only for PATCHED findings")
+        for e in f.get("execution_evidence", []) + f.get("auto_verify", []):
             if e not in evidence:
                 problems.append(f"{i}: unknown evidence id {e}")
         for t in f.get("regression_tests", []) + f.get("mutation_tests", []):
@@ -129,12 +131,26 @@ def blocks_stage(ledger: dict, finding: dict, stage: str) -> bool:
 
 def unresolved(ledger: dict, stage: str) -> list[dict]:
     """Findings that block `stage` (or a stage it includes) and are neither VERIFIED nor REJECTED."""
-    return [f for f in ledger["findings"] if blocks_stage(ledger, f, stage) and f["status"] not in ("VERIFIED", "REJECTED")]
+    return [f for f in ledger["findings"] if blocks_stage(ledger, f, stage) and f["status"] not in ("VERIFIED", "REJECTED")
+            and not (f["status"] == "PATCHED" and f.get("auto_verify"))]
 
 
-def evidence_problems(ledger: dict, stage: str, root: str) -> list[str]:
-    """Evidence on disk for the VERIFIED findings that block `stage` (and the stage's required evidence)."""
+def by_evidence(ledger: dict, stage: str) -> list[dict]:
+    """PATCHED findings that block `stage` and name `auto_verify` evidence: the correction exists, its execution-path
+    validation is produced by the stage's own preflight (a stage smoke) on the worker, possibly with nobody
+    watching. They stay PATCHED in the ledger; the gate lets the stage start only if every named evidence passes on
+    the final revision, and reports them so that they are promoted (or not) by hand afterwards."""
+    return [f for f in ledger["findings"] if blocks_stage(ledger, f, stage) and f["status"] == "PATCHED" and f.get("auto_verify")]
+
+
+def evidence_problems(ledger: dict, stage: str, root: str, worker: str | None = None) -> list[str]:
+    """Evidence on disk for the VERIFIED findings that block `stage` (and the stage's required evidence). `worker`
+    selects the path overrides of `evidence_by_worker`: the same evidence lives under other paths on the other
+    machine (its own runs are local there, the first machine's arrive under peer/)."""
     problems = []
+    override = (ledger.get("evidence_by_worker") or {}).get(worker, {}) if worker else {}
+    if worker and worker not in (ledger.get("evidence_by_worker") or {}):
+        return [f"no evidence paths defined for worker {worker}"]
     final = ledger["final_revision"]
     src = os.path.join(root, final.get("sources_file", "v3/SOURCES.sha256"))
     if not os.path.exists(src) or sha256(src) != final["sources_digest"]:
@@ -149,13 +165,13 @@ def evidence_problems(ledger: dict, stage: str, root: str) -> list[str]:
         if not os.path.exists(p) or sha256(p) != digest:
             problems.append(f"deployed file {name} differs from the final revision")
     relevant = [f for f in ledger["findings"] if blocks_stage(ledger, f, stage) and f["status"] == "VERIFIED"]
-    need = {e for f in relevant for e in f.get("execution_evidence", [])}
+    need = {e for f in relevant for e in f.get("execution_evidence", [])} | {e for f in by_evidence(ledger, stage) for e in f["auto_verify"]}
     for s in stages_of(ledger, stage):
         need |= set((ledger.get("stage_evidence") or {}).get(s, []))
     tests = {t for f in relevant for t in f.get("regression_tests", []) + f.get("mutation_tests", [])}
     loaded = {}
     for eid in sorted(need | {e for e, spec in ledger["evidence"].items() if spec.get("kind") == "tests"}):
-        spec = ledger["evidence"][eid]
+        spec = {**ledger["evidence"][eid], **override.get(eid, {})}
         path = os.path.join(root, spec["path"])
         try:
             data = json.load(open(path))
@@ -209,19 +225,19 @@ def evidence_problems(ledger: dict, stage: str, root: str) -> list[str]:
     return problems
 
 
-def gate(ledger: dict, stage: str, root: str | None, ledger_sha: str, now: str) -> dict:
+def gate(ledger: dict, stage: str, root: str | None, ledger_sha: str, now: str, worker: str | None = None) -> dict:
     problems = check(ledger)
     if stage not in (ledger.get("stages") or []):
         problems.append(f"unknown stage {stage}")
     blocking = unresolved(ledger, stage) if not problems else []
-    ev = evidence_problems(ledger, stage, root) if root and not problems else []
+    ev = evidence_problems(ledger, stage, root, worker) if root and not problems else []
     counts = {s: sum(f["status"] == s for f in ledger.get("findings", [])) for s in STATUSES}
     deferred = [{"id": f["id"], "rationale": f["rationale"], "mitigation": f["mitigation"]} for f in ledger.get("findings", []) if f.get("status") == "DEFERRED" and not problems]
     ok = not problems and not blocking and not ev and root is not None
-    return {"schema": "upb-audit-release-gate/1", "stage": stage, "status": "COMPLETE" if ok else "FAILED", "generated_at": now,
+    return {"schema": "upb-audit-release-gate/1", "stage": stage, "worker": worker, "status": "COMPLETE" if ok else "FAILED", "generated_at": now,
             "ledger_sha256": ledger_sha, "final_revision": ledger.get("final_revision"), "evidence_checked": root is not None,
             "ledger_problems": problems, "blocking_unresolved": [{"id": f["id"], "status": f["status"], "description": f["description"]} for f in blocking],
-            "evidence_problems": ev, "counts": counts, "findings": len(ledger.get("findings", [])), "deferred_non_blocking": deferred}
+            "evidence_problems": ev, "resolved_by_evidence_only": [f["id"] for f in by_evidence(ledger, stage)] if not problems else [], "counts": counts, "findings": len(ledger.get("findings", [])), "deferred_non_blocking": deferred}
 
 
 def render(ledger: dict) -> str:
@@ -264,7 +280,8 @@ def main(argv: list[str]) -> int:
     stage, out = argv[2], argv[3]
     root = argv[argv.index("--evidence-root") + 1] if "--evidence-root" in argv else None
     now = argv[argv.index("--now") + 1] if "--now" in argv else time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
-    res = gate(ledger, stage, root, sha256(argv[1]), now)
+    worker = argv[argv.index("--worker") + 1] if "--worker" in argv else None
+    res = gate(ledger, stage, root, sha256(argv[1]), now, worker)
     tmp = out + ".tmp"
     with open(tmp, "w") as f:
         json.dump(res, f, indent=1, ensure_ascii=False)

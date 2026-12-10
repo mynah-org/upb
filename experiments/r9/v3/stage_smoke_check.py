@@ -14,6 +14,13 @@ Each case: NAME=TRAIN_DIR:EXPECT[,EXPECT...] with EXPECT in
   nohead      joint scope with the flow head frozen
   nospk       joint scope with the voice projection frozen
   histnoise   history noise configured > 0
+  sympairs    the twin pairs hold both directions of every pair (q:k and k:q, ...)
+  knownlang   continuation of a parent that already has the donor language (no language added)
+  dvd         donor voice dropout differs from the replay rows' and voices were dropped in the contrast pass
+  excluded    donor rows with an excluded segment were removed and the segment is in no twin pair
+A case may name a reference case after `@`: NAME=DIR:EXPECT,...@REF. Then `noisechanges` (in EXPECT) requires that
+the case's step-1 flow_diag differs from the reference's (same seed, same data: the only difference is the history
+noise, so the noise really reaches the model) while both runs logged the same rows.
 usage: stage_smoke_check.py OUT.json STEPS CASE [CASE ...]   exit 0 / 4"""
 from __future__ import annotations
 
@@ -29,7 +36,8 @@ spec.loader.exec_module(sc)
 LAYERS = {f"layer_{i:02d}" for i in range(24)}
 
 
-def judge_case(tel: list[dict], cfg: dict, expect: set[str], steps: int, p_equal: float = 0.75, distill_weight: float = 1.0) -> list[str]:
+def judge_case(tel: list[dict], cfg: dict, expect: set[str], steps: int, p_equal: float = 0.75, distill_weight: float = 1.0,
+               ref: tuple[list[dict], dict] | None = None) -> list[str]:
     problems = []
     if [t.get("step") for t in tel] != list(range(1, steps + 1)):
         return [f"telemetry steps {[t.get('step') for t in tel]}, expected 1..{steps}"]
@@ -53,6 +61,14 @@ def judge_case(tel: list[dict], cfg: dict, expect: set[str], steps: int, p_equal
         "nohead": LAYERS <= groups and "flow_net" not in groups and "upb_encoder" in groups,
         "nospk": LAYERS <= groups and "flow_net" in groups and "speaker_proj_weight" not in groups,
         "histnoise": cfg.get("history_noise", 0) > 0,
+        "sympairs": bool(cfg.get("twin_pairs")) and all(cfg["twin_pairs"].get(v) == k for k, v in cfg["twin_pairs"].items()),
+        "knownlang": (cfg.get("parent") or {}).get("mode") == "continuation_known_language" and bool(cfg.get("allow_existing_language")),
+        "dvd": cfg.get("donor_voice_dropout_effective") not in (None, cfg.get("voice_dropout")) and sum(t.get("twin_dropped_voice", 0) for t in tel) > 0,
+        "excluded": bool(cfg.get("excluded_segments")) and cfg.get("donor_rows_removed_excluded", 0) > 0
+                    and not any(seg in (cfg.get("twin_pairs") or {}) for seg in cfg.get("excluded_segments", [])),
+        "noisechanges": ref is not None and cfg.get("history_noise", 0) > 0 and (ref[1].get("history_noise") or 0) == 0
+                        and tel[0]["flow_diag"] != ref[0][0]["flow_diag"]
+                        and [t.get("dropped_text") for t in tel] == [t.get("dropped_text") for t in ref[0]],
     }
     for e in sorted(expect):
         if e not in checks:
@@ -67,13 +83,19 @@ def main(argv: list[str]) -> int:
     import time
     res = {"schema": "upb-stage-smoke/2", "steps": steps, "cases": {}, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     sources = None
+    loaded = {}
     for case in cases:
         name, rest = case.split("=", 1)
         d, expect = rest.rsplit(":", 1)
+        expect, _, refname = expect.partition("@")
         try:
             tel = [json.loads(line) for line in open(f"{d}/train_telemetry.jsonl")]
             cfg = json.load(open(f"{d}/config.json"))
-            problems = judge_case(tel, cfg, set(expect.split(",")), steps)
+            loaded[name] = (tel, cfg)
+            if refname and refname not in loaded:
+                raise ValueError(f"reference case {refname} must be listed before {name}")
+            problems = judge_case(tel, cfg, set(expect.split(",")), steps, ref=loaded.get(refname) if refname else None)
+            cfg = dict(cfg)
             sources = sources or cfg.get("sources")
             if cfg.get("sources") != sources:
                 problems.append("cases were run with different sources")

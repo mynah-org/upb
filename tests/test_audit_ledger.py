@@ -177,3 +177,40 @@ def test_no_finding_ever_disappears_from_the_ledger():
         old = subprocess.run(["git", "show", f"{rev}:{path}"], cwd=ROOT, capture_output=True, text=True).stdout
         lost = {f["id"] for f in json.loads(old)["findings"]} - now
         assert not lost, (rev, sorted(lost))
+
+
+def test_a_patched_finding_can_be_resolved_for_the_gate_only_by_its_named_evidence(tmp_path):
+    ledger, root = world(tmp_path)
+    f = ledger["findings"][0]
+    f.update(status="PATCHED", regression_tests=[], mutation_tests=[], execution_evidence=[], auto_verify=["SMOKE"])
+    f.pop("validated_revision")
+    assert al.check(ledger) == []
+    res = run(ledger, root)
+    assert res["status"] == "COMPLETE" and res["resolved_by_evidence_only"] == ["A"] and res["counts"]["PATCHED"] == 1    # still PATCHED in the ledger
+    (Path(root) / "runs" / "E" / "smoke.json").write_text(json.dumps({"status": "FAILED"}))
+    assert run(ledger, root)["status"] == "FAILED"
+    (Path(root) / "runs" / "E" / "smoke.json").unlink()
+    assert run(ledger, root)["status"] == "FAILED"
+    ledger, root = world(tmp_path / "b")
+    ledger["findings"][0].update(status="PATCHED", auto_verify=[])                     # PATCHED without named evidence still blocks
+    assert run(ledger, root)["status"] == "FAILED"
+    bad, _ = world(tmp_path / "c")
+    bad["findings"][0]["auto_verify"] = ["SMOKE"]                                      # not allowed on a VERIFIED finding
+    assert al.check(bad)
+    bad["findings"][0].update(status="PATCHED", auto_verify=["NOPE"])
+    assert al.check(bad)
+
+
+def test_worker_overrides_point_the_same_evidence_at_other_paths(tmp_path):
+    ledger, root = world(tmp_path)
+    assert al.gate(ledger, "R10", root, "sha", "now", "w2")["status"] == "FAILED"      # no paths defined for that worker
+    other = Path(root) / "peer" / "runs" / "E"; (other / "train").mkdir(parents=True)
+    (other / "smoke.json").write_text((Path(root) / "runs" / "E" / "smoke.json").read_text())
+    (other / "train" / "config.json").write_text((Path(root) / "runs" / "E" / "train" / "config.json").read_text())
+    (Path(root) / "runs" / "E" / "smoke.json").unlink()                               # on this worker it only exists under peer/
+    ledger["evidence_by_worker"] = {"w2": {"SMOKE": {"path": "peer/runs/E/smoke.json", "config": "peer/runs/E/train/config.json"}}}
+    assert run(ledger, root)["status"] == "FAILED"
+    res = al.gate(ledger, "R10", root, "sha", "now", "w2")
+    assert res["status"] == "COMPLETE" and res["worker"] == "w2"
+    (other / "train" / "config.json").write_text(json.dumps({"sources": {"upbn/acquire3.py": "0" * 64}}))    # still checked against the deployed sources
+    assert al.gate(ledger, "R10", root, "sha", "now", "w2")["status"] == "FAILED"
