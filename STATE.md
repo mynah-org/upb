@@ -23,6 +23,10 @@ Read first: `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md` (218 findings; the 
 - **Readouts**: every phonetic readout carries alignment coverage, the paired difference on common scored sentences
   and missing-sample bounds (`acq/xz/xz_table.py`; morning tables). Second seed: acquisition and preservation
   replicated; frame caps and host-text transfer NOT replicated (the bridge's cap reading is withdrawn, OWN-33).
+- **DISK, resolved 20:28 UTC** (owner GO for categories A and B): 187 GB of checkpoint copies of completed smoke and CPU
+  validation runs removed on worker 1 (manifest `summaries/cleanup_20261210/prune_manifest_w1.json`; evidence, logs,
+  configs, digests kept; scientific checkpoints untouched). Free 401 GB: the whole queue, the revision-4 and revision-5
+  stages included, fits above the reserve. Stage smokes now drop their checkpoint copy after a passed verdict.
 - **DISK (found 20:10 UTC, ledger OWN-38)**: worker 1 had 238 GB free; the launcher refuses a training below 125 GB.
   Unstarted trainings on both workers now keep only their final checkpoint (5.5 GB instead of 13 GB per arm). Worker
   1: the revision-3 stages fit only just (≈ 115 GB needed, 113 GB usable): the last ones may be refused by the
