@@ -90,3 +90,7 @@ differences between systems on identical items.
 - **Xhosa dilution: NOT SUPPORTED.** Five times the Xhosa exposure leaves Xhosa PER where it was (.414 → .424 at
   cfg 2, .587 → .579 at cfg 1). The weak Xhosa of wave 2 is not explained by its 3 % share of rows. One seed, one
   recogniser; the ZIPA deletion audit (EOS section 17) suggests a content-loss problem specific to Xhosa at cfg 1.
+
+Correction 2026-12-10 08:30 UTC: the W2B control repeats the same 348 Xhosa rows five times. It refutes "too few
+Xhosa exposures"; it does not test "too few distinct Xhosa rows", and the earlier W1 vs W2 Xhosa comparison used
+different item sets (12 vs 30). The dilution verdict is narrowed accordingly.
