@@ -92,3 +92,27 @@ owner GO.
 Not started, by instruction: hybrid v4, any further invariance training, asymmetric dropout. Training arms
 already queued before this instruction (corrected-recipe screen and its matched replay-only controls) stay;
 nothing new is added until REPA, shuffled REPA, the decomposition and the controls are read.
+
+## Update 09:15 UTC (machine clock) — owner directions on retention, REPA and A6
+
+- **Retention:** the matched replay-only control (hybrid) shows that part of the retention damage comes from
+  the continuation / replay recipe, not from phonetic acquisition. The cause inside the recipe is NOT
+  identified: the low Xhosa share of the replay draw is one candidate, to be judged only when the stratified
+  intervention (queued, with its own matched control) is read. Flat matched control: readout running.
+- **A6** is kept as a CONTRAST-SPECIFIC acquisition result (single seed): emphatics at real-speech level on the
+  hybrid parent, no gain on q. Different contrasts may need different adaptation; this is not a causal
+  localisation of anything to a group of layers.
+- **REPA:** no benefit established. The only separating cell is a raw-iterate difference of the baseline at one
+  step and guidance scale (WAVE1_READOUT 09:15). Pending: 4K shuffled EMA, zero-weight control, independent
+  secondary outcomes. No new REPA variants.
+- **Historical readouts** no longer start by themselves: the release one-shots and the first worker's
+  auto-retry helper were stopped by exact process id, the pending historical entries are HELD on both workers,
+  and the one that had started beside the priority readout (original-recipe 6K on the first worker, 13 min in,
+  journalled and resumable) was stopped by exact process id. They are released by hand when a GPU is otherwise
+  free. Note: the reboot recovery script would start the auto-retry helper again.
+
+Longer-term direction recorded (owner; nothing launched): **sequential capability acquisition** (acquire a
+contrast effectively first), **retention-aware replay** (a continuation recipe whose replay-only control shows
+no drift before any donor is added: the control is part of the recipe, not an afterthought) and
+**voice-independent consolidation** (a second stage from the acquired checkpoint, H-SEQ above), each judged
+per contrast with recall and twin false alarms, and each with its matched control.

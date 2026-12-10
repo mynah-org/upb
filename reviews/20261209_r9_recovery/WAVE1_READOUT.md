@@ -56,3 +56,38 @@ REPA and still shows nothing. Status: INCOMPLETE until SHUF 4K; the matched-init
 and the secondary outcomes (independent recogniser, unseen sentences) follow. The first start of the secondary
 job on the first worker failed in 4 s: that worker's STIT copy carries no recorded commit; the pinned snapshot
 (b48ea48) was relayed from the peer into a new directory, the runner falls back to it, first retry queued.
+
+## 2026-12-10 09:15 UTC (machine clock) — REPA: raw-versus-EMA discrepancy, paired per item
+
+Mean utterance PER over the 120 items of the five calibrated languages; paired bootstrap over items (so the
+values differ slightly from the pooled table above). SHUF 4K EMA still running.
+
+| cell | REPA - DROP | REPA - SHUF | SHUF - DROP |
+|---|---|---|---|
+| 2K raw, cfg 2 | -.010 [-.026,+.006] | -.012 [-.030,+.006] | +.002 [-.014,+.016] |
+| 2K EMA, cfg 2 | +.009 [-.003,+.021] | +.005 [-.005,+.016] | +.004 [-.008,+.015] |
+| 4K raw, cfg 2 | **-.026 [-.041,-.010]** | -.019 [-.037,-.002] | -.006 [-.023,+.010] |
+| 4K EMA, cfg 2 | +.004 [-.010,+.019] | pending | pending |
+| 2K raw, cfg 1 | +.002 [-.019,+.022] | +.016 [-.006,+.039] | -.015 [-.036,+.006] |
+| 2K EMA, cfg 1 | +.008 [-.008,+.024] | +.007 [-.011,+.024] | +.001 |
+| 4K raw, cfg 1 | +.002 [-.018,+.022] | -.011 [-.030,+.007] | +.013 |
+| 4K EMA, cfg 1 | -.009 [-.026,+.009] | pending | pending |
+
+Raw minus EMA of the same run, cfg 2: DROP +.014 at 2K and **+.034 [+.018,+.050] at 4K**; REPA -.005 and +.005;
+SHUF +.011 at 2K. At cfg 1 the gap is at 2K instead (DROP +.038, REPA +.032, SHUF +.023) and gone at 4K.
+
+What this does and does not show.
+- The one cell where REPA separates from the baseline (4K raw, cfg 2) is the cell where the BASELINE's raw
+  iterate is worse than its own EMA by .034. REPA's raw iterate is not. The difference is located in the
+  baseline's raw weights at one step and one guidance scale; it is absent in the EMA weights of both runs, at
+  2K, and at cfg 1.
+- Against the shuffled control the same cell gives -.019, under the pre-registered .02, with an interval that
+  only just excludes zero; the shuffled control itself does not separate from the baseline.
+- Explanations still open, none favoured by the data in hand: (a) noise of a single raw iterate (one seed, one
+  checkpoint; the raw-EMA gap moves between steps and guidance scales in every arm); (b) an auxiliary loss with
+  real targets damping the raw trajectory (optimisation effect); (c) a representation benefit. A representation
+  benefit would be expected to survive in the EMA weights and at cfg 1; it does not. This cell alone does NOT
+  establish a representation-learning benefit.
+- Decides: the matched-initialisation zero-weight control (same code path, weight 0), SHUF 4K EMA, and the
+  secondary outcomes with the independent recogniser (the registered one is the alignment teacher). All queued
+  or running; no further REPA variant is added.
