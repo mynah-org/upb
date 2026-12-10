@@ -19,18 +19,19 @@ import time
 
 def rewrite(command: str) -> str | None:
     """The command with only the final checkpoint, or None when it is not an eligible training command / already minimal."""
-    if "run_acq3_train.sh" not in command:
-        return None
+    if command.count("run_acq3_train.sh") != 1 or command.count("--save-every") != 1 or command.count("--steps") != 1:
+        return None                                             # two trainings in one command, or an `=` form: not understood, not touched
     m = re.search(r"--save-every (\d+(?:,\d+)*)(?=\s|$)", command)
     s = re.search(r"--steps (\d+)(?=\s|$)", command)
-    if not m or not s:
-        return None
+    if not m or not s or min(m.start(), s.start()) < command.index("run_acq3_train.sh"):
+        return None                                             # the options must be the training's own
     steps = m.group(1).split(",")
     if steps[-1] != s.group(1):
         return None                                             # the last checkpoint must be the last step: anything else is not understood, not touched
-    new = command[:m.start()] + f"--save-every {steps[-1]}" + command[m.end():]
-    if "--no-initial-save" not in new:
-        new += " --no-initial-save"
+    # the flag goes beside the option it belongs with, never at the end of the command: a command that continues
+    # after the training (`&& ...`, `| tee ...`) would hand it to the last program (review of 2026-12-10, finding 3)
+    flag = "" if "--no-initial-save" in command else " --no-initial-save"
+    new = command[:m.start()] + f"--save-every {steps[-1]}{flag}" + command[m.end():]
     return None if new == command else new
 
 
@@ -56,6 +57,13 @@ def main(argv: list[str]) -> int:
             with open(tmp, "w") as f:
                 f.write(json.dumps(q, ensure_ascii=False, indent=2) + "\n"); f.flush(); os.fsync(f.fileno())
             os.replace(tmp, path)
+            dfd = os.open(os.path.dirname(path), os.O_RDONLY)
+            try:
+                os.fsync(dfd)
+            except OSError:
+                pass
+            finally:
+                os.close(dfd)
     print(("would change" if dry else "changed"), len(changed), changed)
     return 0
 

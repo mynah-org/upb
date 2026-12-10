@@ -67,6 +67,8 @@ def check_dir(d: str, sizes: dict) -> list[str]:
         n = scored = 0
         with open(p, encoding="utf-8") as f:
             for line in f:
+                if not line.strip():
+                    continue
                 t = json.loads(line)
                 if t.get("role") == "reference" or t.get("rec") == "file":
                     continue
@@ -111,6 +113,8 @@ def _tokens(d):
     inv, legacy, files = Counter(), None, {}
     with open(os.path.join(d, "kab_tokens.jsonl"), encoding="utf-8") as f:
         for line in f:
+            if not line.strip():
+                continue                                   # the table reader accepts blank lines: so does the check
             t = json.loads(line)
             if t.get("role") == "reference":
                 continue                                   # reference speech (skipped BEFORE the schema is read off a record)
@@ -164,6 +168,59 @@ def token_identity(inv, legacy, files, rinv, rlegacy, rfiles):
     if stray:
         problems.append(f"tokens: token records for {len(stray)} files the scorer did not mark ok")
     return problems
+
+
+def _positions(d):
+    """Current schema only: ({(file, position, symbol)} scored on the generated audio, the same on the REAL recordings
+    of the panel, problems). The table's coverage and missing-sample bounds are built on these positions (expected =
+    scored on real speech): a token without a position, a position written twice or an export without scored real
+    recordings would make them wrong or unavailable without any other sign (review of 2026-12-10, finding 7)."""
+    model, real, problems, current = set(), set(), [], False
+    index = {True: {}, False: {}}                            # per side: file -> its scored positions
+    with open(os.path.join(d, "kab_tokens.jsonl"), encoding="utf-8") as f:
+        for line in f:
+            if not line.strip():
+                continue
+            t = json.loads(line)
+            if t.get("rec") != "token":
+                continue
+            current = True
+            side = real if t.get("role") == "reference" else model
+            side_index = index[t.get("role") == "reference"]
+            if "j" not in t:
+                problems.append("a token record without a position"); break
+            key = (t["filename"], t["j"], str(t.get("sym")).replace("ː", ""))
+            if t.get("status") != "ok":
+                continue
+            if any(k[0] == key[0] and k[1] == key[1] for k in side_index.get(key[0], ())):
+                problems.append("a position scored twice"); break
+            side.add(key); side_index.setdefault(key[0], []).append(key)
+    if current and not problems and not real:
+        problems.append("no scored token of the real recordings (the expected inventory of the coverage)")
+    return model, real, problems, current
+
+
+def position_identity(d, ref):
+    """Problems of the positions of `d` against the checked reference's (both in the current schema; nothing to
+    compare otherwise): the real recordings are the same audio scored by the same probe, so their scored positions
+    must be the reference's exactly."""
+    model, real, problems, current = _positions(d)
+    _, rreal, rproblems, rcurrent = _positions(ref)
+    if not current or not rcurrent:
+        return []
+    out = [f"tokens: {x}" for x in problems] + [f"tokens (reference): {x}" for x in rproblems]
+    if not problems and not rproblems and real != rreal:
+        out.append(f"tokens: {len(real ^ rreal)} scored positions of the real recordings differ from the reference's")
+    return out
+
+
+def scored_counts(d):
+    """{model, real}: scored token positions (current schema), read beside every rate; {} when not available."""
+    try:
+        model, real, _, current = _positions(d)
+        return {"model": len(model), "real": len(real)} if current else {}
+    except Exception:
+        return {}
 
 
 def abstained(d):
@@ -228,6 +285,7 @@ def identity_problems(d: str, ref: str) -> list[str]:
         same(f"{name} panel", lambda x, rel=rel: _panel_ids(x, rel))
     try:
         problems += token_identity(*_tokens(d), *_tokens(ref))
+        problems += position_identity(d, ref)
     except Exception as exc:
         problems.append(f"tokens: {type(exc).__name__}: {exc}")
     same("host targets", lambda x: _targets(x, "h1_host_scores.json"))
@@ -260,7 +318,8 @@ def main(argv: list[str]) -> int:
     import time
     res = {"schema": "upb-readout-check/2", "status": status, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
            "reference": ref, "sizes": sizes, "directories": per,
-           "kab_files_not_scored": {d: abstained(d) for d in dirs}}       # their tokens are in no rate (survivors only): read beside every recall
+           "kab_tokens_scored": {d: scored_counts(d) for d in dirs + ([ref] if ref else [])},
+           "kab_files_not_scored": {d: abstained(d) for d in dirs + ([ref] if ref else [])}}       # their tokens are in no rate (survivors only): read beside every recall
     tmp = out + ".tmp"
     with open(tmp, "w") as f:
         json.dump(res, f, indent=1, ensure_ascii=False)

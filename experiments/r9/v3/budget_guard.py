@@ -9,6 +9,14 @@ file next to the ledger, `audit/budget_ceiling.json` ({"ceiling_h": H, "authoris
 guard on that worker: queued gate jobs are not edited. With that file a margin (`peer_margin_h`, default 0.5) is
 added to the hours used, for the part of the peer's running job that its last synchronised queue file cannot show.
 
+Fail closed (review of 2026-12-10, findings 4 and 8): every queue named must be readable, with readable timestamps;
+a peer queue must carry its snapshot time (`snapshot_at.txt` beside it); an authorisation file that exists must be
+valid. A peer's RUNNING entry is counted up to the snapshot time, and the time since a snapshot older than 20
+minutes is charged once on top (before, a stale snapshot with a running entry was charged twice). Only a RUNNING
+entry is counted "so far": any other entry with a start and no end is reported (`started_without_finish`), its open
+attempt is not guessed. Not solved here, stated: two machines that pass their gates inside one synchronisation
+interval do not see each other's new stage (the margin covers a running job, not a newly released stage).
+
 usage: budget_guard.py OUT.json CEILING_H STAGE_ESTIMATE_H ID_PREFIXES(comma) QUEUE.json [PEER_QUEUE.json ...]   exit 0 / 4"""
 import datetime as dt
 import json
@@ -16,32 +24,43 @@ import os
 import sys
 
 
-def hours(queue_path, prefixes, now):
-    total, rows = 0.0, {}
+def stamp(text):
+    """A queue timestamp as an aware UTC time (a naive one is UTC, as the workers write; `Z` is accepted)."""
+    t = dt.datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+
+
+def hours(queue_path, prefixes, now, open_end=None):
+    """(hours, {id: hours of its current attempt}, [ids started and not finished while not RUNNING]); (None, {}, [])
+    when the file or one of its counted timestamps cannot be read. `open_end`: the time up to which a RUNNING entry
+    is counted (the snapshot time of a peer's queue file; `now` for the local queue)."""
+    total, rows, odd = 0.0, {}, []
+    open_end = open_end or now
     try:
         q = json.load(open(queue_path))
-    except Exception:
-        return None, {}
-    for e in q:
-        if not isinstance(e, dict) or not str(e.get("id", "")).startswith(prefixes):
-            continue
-        if not e.get("started_at"):
-            e = {**e, "started_at": now.isoformat(), "finished_at": now.isoformat()}     # not running now: only its earlier attempts count
-        t0 = dt.datetime.fromisoformat(e["started_at"])
-        t1 = dt.datetime.fromisoformat(e["finished_at"]) if e.get("finished_at") else now
-        h = max((t1 - t0).total_seconds(), 0.0) / 3600
-        rows[e["id"]] = round(h, 3)
-        total += h
-        for cut in e.get("interruptions", []):              # attempts cut by a power loss / dead worker (qrecover.py): started_at .. at
-            try:
+        for e in q:
+            if not isinstance(e, dict) or not str(e.get("id", "")).startswith(prefixes):
+                continue
+            h = 0.0
+            if e.get("started_at"):
+                t0 = stamp(e["started_at"])
+                if e.get("finished_at"):
+                    h = max((stamp(e["finished_at"]) - t0).total_seconds(), 0.0) / 3600
+                elif e.get("status") == "RUNNING":
+                    h = max((open_end - t0).total_seconds(), 0.0) / 3600
+                else:
+                    odd.append(e["id"])
+            rows[e["id"]] = round(h, 3)
+            total += h
+            for cut in e.get("interruptions", []):          # attempts cut by a power loss / dead worker (qrecover.py): started_at .. at
                 t1 = dt.datetime.strptime(cut["at"], "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
-                total += max((t1 - dt.datetime.fromisoformat(cut["started_at"])).total_seconds(), 0.0) / 3600
-            except Exception:
-                pass
-        for old in e.get("history", []):                    # earlier attempts of a retried entry count too
-            if old.get("started_at") and old.get("finished_at"):
-                total += max((dt.datetime.fromisoformat(old["finished_at"]) - dt.datetime.fromisoformat(old["started_at"])).total_seconds(), 0.0) / 3600
-    return total, rows
+                total += max((t1 - stamp(cut["started_at"])).total_seconds(), 0.0) / 3600
+            for old in e.get("history", []):                # earlier attempts of a retried entry count too
+                if old.get("started_at") and old.get("finished_at"):
+                    total += max((stamp(old["finished_at"]) - stamp(old["started_at"])).total_seconds(), 0.0) / 3600
+    except Exception:
+        return None, {}, []
+    return total, rows, odd
 
 
 def authorised_ceiling(path, command_ceiling):
@@ -67,30 +86,34 @@ def main(argv, ceiling_file=None):
     ceiling_file = ceiling_file or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "audit", "budget_ceiling.json")
     ceiling, margin, authorisation = authorised_ceiling(ceiling_file, ceiling)
     used, per, unreadable = margin, {}, []
-    stale = {}
+    stale, odd_all = {}, {}
     for n, qp in enumerate(queues):
-        # a peer snapshot carries the time it was taken (night_keeper.sh writes snapshot_at.txt beside it): while it is
-        # older than 20 minutes the peer may have been running all that time unseen, and that time is charged
-        stamp = os.path.join(os.path.dirname(qp), "snapshot_at.txt")
-        if n > 0 and os.path.exists(stamp):
+        # a peer snapshot carries the time it was taken (night_keeper.sh writes snapshot_at.txt beside it): its RUNNING
+        # entry is counted up to that time; while the snapshot is older than 20 minutes the peer may have been running
+        # all the time since, unseen, and that time is charged (once)
+        open_end = now
+        if n > 0:
             try:
-                age = (now.timestamp() - float(open(stamp).read().split()[0])) / 3600
-                if age > 20 / 60:
-                    stale[qp] = round(age, 3); used += age
-            except Exception:
-                stale[qp] = "unreadable stamp"
-        h, rows = hours(qp, prefixes, now)
+                taken = dt.datetime.fromtimestamp(float(open(os.path.join(os.path.dirname(qp), "snapshot_at.txt")).read().split()[0]), dt.timezone.utc)
+            except Exception as exc:
+                stale[qp] = f"no readable snapshot time ({type(exc).__name__})"
+                unreadable.append(qp); continue
+            open_end = min(taken, now)
+            age = max((now - taken).total_seconds(), 0.0) / 3600
+            if age > 20 / 60:
+                stale[qp] = round(age, 3); used += age
+        h, rows, odd = hours(qp, prefixes, now, open_end)
         if h is None:
             unreadable.append(qp); continue
         per[qp] = {"hours": round(h, 3), "entries": len(rows)}
+        if odd:
+            odd_all[qp] = odd
         used += h
-    ok = not unreadable[:1] or len(unreadable) < len(queues)   # the local queue (first) must be readable
-    ok = ok and queues and queues[0] not in unreadable and used + estimate <= ceiling
-    if authorisation and "ceiling_h" in authorisation and unreadable:
-        ok = False                                            # the extended budget is shared: every queue must be readable
+    bad_authorisation = bool(authorisation) and "ceiling_h" not in authorisation      # the file exists and is not a valid authorisation
+    ok = bool(queues) and not unreadable and not bad_authorisation and used + estimate <= ceiling
     res = {"schema": "upb-budget-guard/1", "status": "COMPLETE" if ok else "FAILED", "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
            "ceiling_h": ceiling, "ceiling_h_on_command": command_ceiling, "authorisation": authorisation, "peer_margin_h": margin, "used_h": round(used, 3), "stage_estimate_h": estimate, "remaining_after_stage_h": round(ceiling - used - estimate, 3),
-           "queues": per, "unreadable": unreadable, "stale_peer_snapshots_charged_h": stale, "prefixes": list(prefixes)}
+           "queues": per, "unreadable": unreadable, "stale_peer_snapshots_charged_h": stale, "started_without_finish": odd_all, "prefixes": list(prefixes)}
     tmp = out + ".tmp"
     with open(tmp, "w") as f:
         json.dump(res, f, indent=1)

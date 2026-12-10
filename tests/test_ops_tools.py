@@ -144,7 +144,8 @@ def _eval_dir(d, n=4):                                                          
     (d / "results.json").write_text(json.dumps({"status": "COMPLETE", "scorer_rc": {"kab_probe": 0, "h1_host": 0, "h1_kabvoice": 0}}))
     # as the scorer writes it: one file record per generated file, then its token records
     (d / "kab_tokens.jsonl").write_text(json.dumps({"rec": "file", "role": "m", "filename": "f", "status": "ok"}) + "\n"
-                                        + "".join(json.dumps({"rec": "token", "role": "m", "filename": "f", "sym": "q", "status": "ok", "scores": {"q|k": 1.0}}) + "\n" for _ in range(120)))
+                                        + "".join(json.dumps({"rec": "token", "role": "m", "filename": "f", "j": j, "sym": "q", "status": "ok", "scores": {"q|k": 1.0}}) + "\n" for j in range(120))
+                                        + "\n" + "".join(json.dumps({"rec": "token", "role": "reference", "filename": "f", "j": j, "sym": "q", "status": "ok", "scores": {"q|k": 2.0}}) + "\n" for j in range(120)))
     (d / "kab_probe.json").write_text(json.dumps({"cells": {"c": {}}}))
     sc = {"records": [{"text_id": f"t{i}", "targets": {"3": {"status": "ok", "scores": {"q|k": 1.0}}}} for i in range(n)]}
     (d / "h1_host_scores.json").write_text(json.dumps(sc)); (d / "h1_kabvoice_scores.json").write_text(json.dumps(sc))
@@ -215,6 +216,21 @@ def test_readout_check_identity_against_a_checked_reference(tmp_path):          
         d = _eval_dir(tmp_path / ("id_" + name.replace(" ", "_")))
         hole(d)
         assert rc.main([str(out), "--reference", str(ref), str(d), "--sizes", sz]) == 4, name
+    # review of 2026-12-10, finding 7: the coverage of the table is built on token positions and on the real recordings
+    tok = lambda role, j, status="ok", **kw: json.dumps({"rec": "token", "role": role, "filename": "f", "j": j, "sym": "q", "status": status, "scores": {"q|k": 1.0}, **kw}) + "\n"   # noqa: E731
+    head = json.dumps({"rec": "file", "role": "m", "filename": "f", "status": "ok"}) + "\n"
+    model, real = "".join(tok("m", j) for j in range(120)), "".join(tok("reference", j) for j in range(120))
+    pos = {"no real recordings": head + model,
+           "other real positions": head + model + "".join(tok("reference", j) for j in range(119)),
+           "position scored twice": head + model + tok("m", 5) + real,
+           "token without position": head + model + real + json.dumps({"rec": "token", "role": "reference", "filename": "f", "sym": "q", "status": "ok", "scores": {"q|k": 1.0}}) + "\n"}
+    for name, text in pos.items():
+        d = _eval_dir(tmp_path / ("pos_" + name.replace(" ", "_")))
+        (d / "kab_tokens.jsonl").write_text(text)
+        assert rc.main([str(out), "--reference", str(ref), str(d), "--sizes", sz]) == 4, name
+        assert "tokens" in " ".join(json.loads(out.read_text())["directories"][str(d)]), name
+    assert rc.main([str(out), "--reference", str(ref), str(good), "--sizes", sz]) == 0
+    assert json.loads(out.read_text())["kab_tokens_scored"] == {str(good): {"model": 120, "real": 120}, str(ref): {"model": 120, "real": 120}}
     bad_ref = _eval_dir(tmp_path / "bad_ref"); (bad_ref / "kab_probe.json").write_text("{")
     assert rc.main([str(out), "--reference", str(bad_ref), str(good), "--sizes", sz]) == 4          # an unchecked reference proves nothing
 
@@ -250,14 +266,15 @@ def test_budget_guard_counts_finished_running_and_retried_entries_and_refuses_ov
     q, peer, out = tmp_path / "q.json", tmp_path / "peer.json", tmp_path / "out.json"
     q.write_text(json.dumps([{"id": "R10d-A", "started_at": iso(5), "finished_at": iso(4)},                       # 1 h
                              {"id": "R10e-B", "started_at": iso(2), "finished_at": iso(1.5), "history": [{"started_at": iso(4), "finished_at": iso(3.5)}]},   # 0.5 + 0.5
-                             {"id": "R10g-C", "started_at": iso(0.25)},                                             # running: 0.25 so far
+                             {"id": "R10g-C", "status": "RUNNING", "started_at": iso(0.25)},                         # running: 0.25 so far
                              {"id": "R9c-OLD", "started_at": iso(30), "finished_at": iso(20)}, {"id": "R10x-PENDING"}]))
     peer.write_text(json.dumps([{"id": "R10f-REUSE", "started_at": iso(3), "finished_at": iso(2)}]))             # 1 h
+    (tmp_path / "snapshot_at.txt").write_text(f"{now.timestamp():.0f}\n")
     assert bg.main([str(out), "26", "1.4", "R10", str(q), str(peer)]) == 0
     r = json.loads(out.read_text())
     assert abs(r["used_h"] - 3.25) < 0.01 and r["status"] == "COMPLETE" and abs(r["remaining_after_stage_h"] - 21.35) < 0.01
     assert bg.main([str(out), "4", "1.4", "R10", str(q), str(peer)]) == 4                                         # 3.25 + 1.4 > 4
-    assert bg.main([str(out), "26", "1.4", "R10", str(q), str(tmp_path / "absent.json")]) == 0                    # peer not synchronised yet: counted as unknown, reported
+    assert bg.main([str(out), "26", "1.4", "R10", str(q), str(tmp_path / "absent.json")]) == 4                    # every queue named must be readable (review 2026-12-10, finding 4)
     assert json.loads(out.read_text())["unreadable"]
     assert bg.main([str(out), "26", "1.4", "R10", str(tmp_path / "absent.json"), str(peer)]) == 4                 # the local queue must be readable
 
@@ -271,6 +288,7 @@ def test_budget_guard_authorised_ceiling_file_raises_the_ceiling_with_a_margin_a
     q, peer, out, auth = tmp_path / "q.json", tmp_path / "peer.json", tmp_path / "out.json", tmp_path / "ceiling.json"
     q.write_text(json.dumps([{"id": "R10d-A", "started_at": iso(21), "finished_at": iso(1)}]))                    # 20 h
     peer.write_text(json.dumps([{"id": "R10f-B", "started_at": iso(6), "finished_at": iso(1)}]))                  # 5 h
+    (tmp_path / "snapshot_at.txt").write_text(f"{now.timestamp():.0f}\n")
     args = [str(out), "26", "2", "R10", str(q), str(peer)]
     assert bg.main(args, ceiling_file=str(tmp_path / "none.json")) == 4                                           # 25 + 2 > 26 as queued
     auth.write_text(json.dumps({"ceiling_h": 36, "authorised": "owner, 2026-12-10"}))
@@ -283,6 +301,40 @@ def test_budget_guard_authorised_ceiling_file_raises_the_ceiling_with_a_margin_a
     for bad in ('{"ceiling_h": 99}', '{"ceiling_h": 99, "authorised": " "}', "not json"):                        # an invalid authorisation never raises the ceiling
         auth.write_text(bad)
         assert bg.main(args, ceiling_file=str(auth)) == 4 and json.loads(out.read_text())["ceiling_h"] == 26
+
+
+def test_budget_guard_fails_closed_and_charges_a_stale_peer_once(tmp_path):
+    """Review of 2026-12-10, findings 4 and 8: an unreadable peer queue or authorisation let stages through; a stale
+    snapshot holding a RUNNING entry was charged twice; a naive timestamp crashed the guard without a verdict; an
+    entry with a start, no end and no RUNNING status was billed for ever."""
+    spec = importlib.util.spec_from_file_location("budget_guard", V3 / "budget_guard.py")
+    bg = importlib.util.module_from_spec(spec); spec.loader.exec_module(bg)
+    import datetime as dt
+    now = dt.datetime.now(dt.timezone.utc)
+    iso = lambda h: (now - dt.timedelta(hours=h)).isoformat()  # noqa: E731
+    pd = tmp_path / "peer"; pd.mkdir()
+    q, peer, out, auth, snap = tmp_path / "q.json", pd / "peer.json", tmp_path / "out.json", tmp_path / "ceiling.json", pd / "snapshot_at.txt"
+    auth.write_text(json.dumps({"ceiling_h": 36, "authorised": "owner", "peer_margin_h": 0.5}))
+    q.write_text(json.dumps([{"id": "R10-A", "status": "PASS", "started_at": iso(3).replace("+00:00", ""), "finished_at": iso(2).replace("+00:00", "Z")},   # naive start, Z end: 1 h
+                             {"id": "R10-OLD", "status": "PENDING", "started_at": iso(400)}]))                                                     # no end, not running
+    peer.write_text(json.dumps([{"id": "R10-P", "status": "RUNNING", "started_at": iso(3)}]))                     # running; the snapshot is 2 h old
+    args = [str(out), "26", "1", "R10", str(q), str(peer)]
+    assert bg.main(args, ceiling_file=str(auth)) == 4 and "snapshot" in str(json.loads(out.read_text())["stale_peer_snapshots_charged_h"])   # no snapshot time
+    snap.write_text(f"{(now - dt.timedelta(hours=2)).timestamp():.0f}\n")
+    assert bg.main(args, ceiling_file=str(auth)) == 0
+    r = json.loads(out.read_text())
+    assert abs(r["used_h"] - (0.5 + 1 + 1 + 2)) < 0.01, r                    # margin + local 1 h + peer 1 h up to the snapshot + 2 h since, once
+    assert r["started_without_finish"] == {str(q): ["R10-OLD"]}
+    snap.write_text("garbage\n")
+    assert bg.main(args, ceiling_file=str(auth)) == 4
+    snap.write_text(f"{now.timestamp():.0f}\n")
+    assert bg.main(args, ceiling_file=str(auth)) == 0
+    q.write_text(json.dumps([{"id": "R10-A", "status": "PASS", "started_at": "yesterday", "finished_at": iso(2)}]))
+    assert bg.main(args, ceiling_file=str(auth)) == 4 and json.loads(out.read_text())["unreadable"] == [str(q)]  # a verdict is written, not a crash
+    q.write_text(json.dumps([{"id": "R10-A", "status": "PASS", "started_at": iso(3), "finished_at": iso(2)}]))
+    auth.write_text('{"ceiling_h": 20')                                         # the owner lowered the ceiling and the file is broken: not "back to 26"
+    assert bg.main(args, ceiling_file=str(auth)) == 4
+    assert bg.main(args, ceiling_file=str(tmp_path / "none.json")) == 0         # no file at all: the ceiling of the command
 
 
 def test_token_identity_accounts_for_files_the_scorer_abstained_on():

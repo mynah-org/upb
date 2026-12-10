@@ -111,9 +111,17 @@ def check(ledger: dict) -> list[str]:
     for e, spec in evidence.items():
         if spec.get("revision") and spec["revision"] not in (ledger.get("revisions") or {}):
             problems.append(f"evidence {e} names an unknown revision {spec['revision']}")
+        if spec.get("revision") and spec.get("kind") == "tests" and spec.get("where") == "repo":
+            # repository tests are bound to the ledger's own commit and tree (final_revision.repo_*), never to a worker
+            # revision: such an entry would be checked against the wrong commit (review of 2026-12-10, finding 5)
+            problems.append(f"evidence {e}: repository test evidence cannot be bound to a worker revision")
     for s, inc in (ledger.get("stage_includes") or {}).items():
         if s not in stages or any(x not in stages for x in inc):
             problems.append(f"stage_includes of {s} names an unknown stage")
+        bound = ledger.get("stage_revision") or {}
+        for x in inc:                                         # an included stage of another revision would bring findings verified on sources this stage does not train with
+            if x in bound and bound.get(x) != bound.get(s):
+                problems.append(f"stage_includes of {s}: {x} trains with revision {bound[x]}, {s} does not")
     for s, ev in (ledger.get("stage_evidence") or {}).items():
         if s not in stages or any(e not in evidence for e in ev):
             problems.append(f"stage_evidence of {s} names an unknown stage or evidence id")
@@ -202,7 +210,7 @@ def evidence_problems(ledger: dict, stage: str, root: str, worker: str | None = 
         need |= set((ledger.get("stage_evidence") or {}).get(s, []))
     tests = {t for f in relevant for t in f.get("regression_tests", []) + f.get("mutation_tests", [])}
     loaded = {}
-    for eid in sorted(need | {e for e, spec in ledger["evidence"].items() if spec.get("kind") == "tests" and not spec.get("revision") and not spec.get("on_demand")}):
+    for eid in sorted(need | {e for e, spec in ledger["evidence"].items() if spec.get("kind") == "tests" and spec.get("revision") in (None, stage_rev) and not spec.get("on_demand")}):
         spec = {**ledger["evidence"][eid], **override.get(eid, {})}
         rev = spec.get("revision")
         if rev not in listed_by:

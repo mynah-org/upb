@@ -37,6 +37,14 @@ def main(argv: list[str]) -> int:
                 print(f"{i}: depends is {e.get('depends')}, not exactly [{d}]", file=sys.stderr); return 5
             if stage_of(i) == stage_of(d):
                 print(f"{i}: {d} is an entry of its own stage; that dependency stays", file=sys.stderr); return 5
+            # order only = the entry was already allowed to start after a FAILED dependency, and needs nothing it
+            # produces; a dependency that had to PASS, or whose artifact is required, is a real one and stays
+            # (review of 2026-12-10, finding 6: the stage prefix alone does not show that)
+            allowed = set(e.get("allow_dependency_status") or [])
+            if not allowed & {"FAIL", "FAILED"}:
+                print(f"{i}: its dependency must succeed (allow_dependency_status {sorted(allowed)}); not an order-only dependency", file=sys.stderr); return 5
+            if d in json.dumps(e.get("requires_artifacts") or "") or d in json.dumps(e.get("requires") or ""):
+                print(f"{i}: requires an artifact of {d}; that dependency stays", file=sys.stderr); return 5
         shutil.copy2(path, f"{path}.before_qundepend_{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}")
         for i, d in pairs:
             by[i].setdefault("depends_history", []).append({"depends": by[i]["depends"], "allow_dependency_status": by[i].get("allow_dependency_status"), "reason": reason})
@@ -45,6 +53,13 @@ def main(argv: list[str]) -> int:
         with open(tmp, "w") as f:
             f.write(json.dumps(q, ensure_ascii=False, indent=2) + "\n"); f.flush(); os.fsync(f.fileno())
         os.replace(tmp, path)
+        dfd = os.open(os.path.dirname(path), os.O_RDONLY)
+        try:
+            os.fsync(dfd)
+        except OSError:
+            pass
+        finally:
+            os.close(dfd)
     print("order-only dependencies removed:", [i for i, _ in pairs])
     return 0
 

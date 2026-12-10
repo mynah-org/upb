@@ -444,7 +444,8 @@ def test_budget_counts_interrupted_attempts_and_rejects_a_senseless_authorisatio
     assert abs(json.loads(out.read_text())["used_h"] - 7.5) < 0.02
     for bad in ({"ceiling_h": float("inf"), "authorised": "x"}, {"ceiling_h": 36, "authorised": "x", "peer_margin_h": -5}, {"ceiling_h": 9999, "authorised": "x"}):
         auth.write_text(json.dumps(bad))
-        assert bg.main([str(out), "26", "0", "R10", str(q)], ceiling_file=str(auth)) == 0 and json.loads(out.read_text())["ceiling_h"] == 26, bad
+        # never raises the ceiling; and, since the review of 2026-12-10 (finding 4), an authorisation file that exists and is invalid refuses
+        assert bg.main([str(out), "26", "0", "R10", str(q)], ceiling_file=str(auth)) == 4 and json.loads(out.read_text())["ceiling_h"] == 26, bad
     # a peer snapshot older than 20 minutes: the unseen time is charged
     peer = tmp_path / "peer"; peer.mkdir(); (peer / "p.json").write_text("[]")
     (peer / "snapshot_at.txt").write_text(str(int(now.timestamp() - 2 * 3600)))
@@ -460,12 +461,16 @@ def test_order_only_dependencies_can_be_dropped_and_nothing_else(tmp_path):
     q.write_text(json.dumps([{"id": "R10n-A-SMOKE", "status": "FAILED"}, {"id": "R10n-A-GATE", "status": "PENDING", "depends": ["R10n-A-SMOKE"], "allow_dependency_status": ["PASS"]},
                              {"id": "R10n-B-SMOKE", "status": "PENDING", "depends": ["R10n-A-GATE"], "allow_dependency_status": ["PASS", "FAILED", "BLOCKED"]},
                              {"id": "R10n-B-GATE", "status": "PENDING", "depends": ["R10n-B-SMOKE"], "allow_dependency_status": ["PASS"]},
-                             {"id": "R10n-B-TRAIN", "status": "HELD", "depends": ["R10n-B-GATE"]}]))
+                             {"id": "R10n-B-TRAIN", "status": "HELD", "depends": ["R10n-B-GATE"]},
+                             {"id": "R10n-C-EVAL", "status": "PENDING", "depends": ["R10n-A-GATE"], "allow_dependency_status": ["PASS"]},          # another stage, and it must pass
+                             {"id": "R10n-D-EVAL", "status": "PENDING", "depends": ["R10n-A-GATE"], "allow_dependency_status": ["PASS", "FAILED"],
+                              "requires": [{"id": "R10n-A-GATE", "artifact_state": "READY"}]}]))                                                   # needs what it produces
     run = lambda *a: subprocess.run([sys.executable, str(R9 / "ops" / "qundepend.py"), str(q), "order only", *a], capture_output=True, text=True)  # noqa: E731
     v1_admission = lambda: next((e["id"] for e in json.loads(q.read_text()) if e["status"] == "PENDING" and all(  # noqa: E731
         {x["id"]: x["status"] for x in json.loads(q.read_text())}[d] in e.get("allow_dependency_status", []) for d in e.get("depends", []))), None)
     assert v1_admission() is None                                                   # stranded: nothing can ever start
-    for refused in ("R10n-B-GATE:R10n-B-SMOKE", "R10n-B-TRAIN:R10n-B-GATE", "R10n-B-SMOKE:R10n-OTHER", "R10n-NONE:R10n-A-GATE"):
+    for refused in ("R10n-B-GATE:R10n-B-SMOKE", "R10n-B-TRAIN:R10n-B-GATE", "R10n-B-SMOKE:R10n-OTHER", "R10n-NONE:R10n-A-GATE",
+                    "R10n-C-EVAL:R10n-A-GATE", "R10n-D-EVAL:R10n-A-GATE"):         # review of 2026-12-10, finding 6: a real dependency of another stage
         assert run(refused).returncode == 5, refused
     assert run("R10n-B-SMOKE:R10n-A-GATE").returncode == 0
     by = {e["id"]: e for e in json.loads(q.read_text())}
@@ -632,7 +637,13 @@ def test_final_checkpoint_only_touches_unstarted_trainings_and_nothing_else_in_t
     spec = importlib.util.spec_from_file_location("qsfo", R9 / "ops" / "qsave_final_only.py")
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     base = "bash /r/v3/run_acq3_train.sh RUN /p.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --seed 1 --twin-weight 1.0"
-    assert m.rewrite(base) == base.replace("--save-every 500,1000", "--save-every 1000") + " --no-initial-save"
+    assert m.rewrite(base) == base.replace("--save-every 500,1000", "--save-every 1000 --no-initial-save")
+    # review of 2026-12-10, finding 3: a command that continues after the training keeps the flag on the training
+    for tail in (" && bash /r/acq/run_acq_eval.sh OUT CK L", " 2>&1 | tee train.log", "; echo done"):
+        new = m.rewrite(base + tail)
+        assert new.endswith(tail) and "--save-every 1000 --no-initial-save --max-donor-rows" in new, tail
+    assert m.rewrite("bash wait.sh --steps 1000 --save-every 500,1000 && " + base.replace(" --steps 1000 --save-every 500,1000", "")) is None   # another program's options
+    assert m.rewrite(base + " && " + base) is None and m.rewrite(base.replace("--save-every 500,1000", "--save-every=500,1000")) is None
     assert m.rewrite(base.replace("--steps 1000 --save-every 500,1000", "--steps 2000 --save-every 1000,2000")).count("--save-every 2000 ") == 1
     assert m.rewrite(m.rewrite(base)) is None                                         # idempotent
     assert m.rewrite("bash /r/acq/run_acq_eval.sh OUT CK LABEL") is None and m.rewrite(base.replace("--steps 1000", "--steps 1500")) is None   # not a training / last save is not the last step

@@ -120,5 +120,62 @@ def test_coverage_and_conservative_bounds_count_every_missing_token_against_the_
     lo, hi = a["recall_minus_ref_sensitivity"]
     assert abs(lo - (0.6 - 0.8)) < 1e-9 and abs(hi - (1.0 - 0.8)) < 1e-9      # all expected tokens: -.20 .. +.20, the sign is not determined
     assert a["recall_minus_ref"]["items"] == 6 and a["recall_minus_ref"]["diff"] == 0.0   # on the 6 common scored sentences both are perfect
-    flo, fhi = a["fa_minus_ref_sensitivity"]
-    assert abs(flo - 0.1) < 1e-9 and abs(fhi - 0.5) < 1e-9
+    against, for_ = a["fa_minus_ref_sensitivity"]             # review of 2026-12-10 (finding 1): the first number is the one AGAINST the system
+    assert abs(against - 0.5) < 1e-9 and abs(for_ - 0.1) < 1e-9 and against > for_ and a["sensitivity_order"][0] == "missing_against_system"
+
+
+def _export(tmp_path, name, real, model, files=()):
+    """real / model: {(file, j, sym): score or None (written with a not-scored status)}."""
+    d = tmp_path / name; d.mkdir()
+    lines = [{"rec": "file", "model": "x", "role": role, "filename": f, "status": st} for role, f, st in files]
+    for role, toks in (("reference", real), ("m", model)):
+        for (f, j, sym), sc in toks.items():
+            lines.append({"rec": "token", "model": "x", "role": role, "filename": f, **({} if j is None else {"j": j}), "sym": sym,
+                          "status": "ok" if sc is not None else "unlocated", "scores": {"zˤ|z": sc} if sc is not None else {}})
+    (d / "kab_tokens.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lines) + "\n", encoding="utf-8")
+    (d / "kab_probe.json").write_text(json.dumps({"cells": {"k": {"pair": "zˤ|z", "position": "*", "novelty": "all", "calibration": "validated"}}}), encoding="utf-8")
+    return f"{name}={d}"
+
+
+def test_coverage_is_never_computed_against_the_models_own_tokens(tmp_path, capsys):
+    """Review of 2026-12-10, findings 2 and 10: without scored real recordings the expected inventory was the model's
+    own tokens (coverage 100 % whatever was lost); a scored token without a position, or a position scored twice,
+    gave bounds above 1."""
+    xt = mod("xz_table")
+    model = {(f"s{i}", 0, "zˤ"): 1.0 for i in range(5)} | {(f"s{i}", 1, "z"): -1.0 for i in range(5)}
+    real = {(f"s{i}", 0, "zˤ"): 2.0 for i in range(10)} | {(f"s{i}", 1, "z"): -2.0 for i in range(10)}
+    out = tmp_path / "t.json"
+    assert xt.main(["--pairs", "zˤ|z", "--json", str(out), _export(tmp_path, "NOREAL", {}, model)]) == 0
+    r = json.loads(out.read_text())["systems"]["NOREAL"]["zˤ|z"]
+    assert r["recall_coverage"] is None and r["fa_coverage"] is None and "not available" in capsys.readouterr().out
+    nopos = dict(model); nopos[("s7", None, "zˤ")] = 1.0
+    assert xt.main(["--pairs", "zˤ|z", "--json", str(out), _export(tmp_path, "NOPOS", real, nopos)]) == 0
+    r = json.loads(out.read_text())["systems"]["NOPOS"]["zˤ|z"]
+    assert r["recall_coverage"] is None and r["fa_coverage"]["coverage"] == 0.5
+    assert xt.main(["--pairs", "zˤ|z", "--json", str(out), _export(tmp_path, "OK", real, model)]) == 0
+    r = json.loads(out.read_text())["systems"]["OK"]["zˤ|z"]
+    assert r["recall_coverage"]["coverage"] == 0.5 and r["recall_coverage"]["rate_if_missing_judged_marked"] == 1.0
+
+
+def test_paired_sensitivity_uses_one_inventory_and_reports_unscored_real_recordings(tmp_path, capsys):
+    """Review of 2026-12-10, finding 2: two systems whose exports score different real positions were compared on
+    different denominators (and a width of zero was reported for tokens one of them had lost)."""
+    xt = mod("xz_table")
+    full = {(f"s{i}", 0, "zˤ"): 2.0 for i in range(10)} | {(f"s{i}", 1, "z"): -2.0 for i in range(10)}
+    short = {k: v for k, v in full.items() if int(k[0][1:]) < 8}                 # this export's real recordings miss two sentences
+    short[("s9", 0, "zˤ")] = None                                               # and one real token is present but not scored
+    ref = _export(tmp_path, "REF", full, {k: (1.0 if k[2] == "zˤ" else -1.0) for k in full})          # recall 1, FA 0 on 10
+    arm = _export(tmp_path, "ARM", short, {k: (1.0 if k[2] == "zˤ" else -1.0) for k in short if short[k] is not None},
+                  files=[("reference", "s8", "abstained_unmapped")])            # perfect on its 8, nothing on the other 2
+    out = tmp_path / "t.json"
+    assert xt.main(["--pairs", "zˤ|z", "--against", "REF", "--json", str(out), arm, ref]) == 0
+    r = json.loads(out.read_text())["systems"]
+    a = r["ARM"]["zˤ|z"]
+    assert a["recall_coverage"]["expected"] == 8 and a["recall_coverage"]["coverage"] == 1.0     # alone, against its own export's real recordings
+    assert a["sensitivity_inventory"] == {"marked": 10, "plain": 10}
+    lo, hi = a["recall_minus_ref_sensitivity"]
+    assert abs(lo - (0.8 - 1.0)) < 1e-9 and abs(hi - 0.0) < 1e-9                # the two lost sentences count: -.20 .. 0, not 0 .. 0
+    against, for_ = a["fa_minus_ref_sensitivity"]
+    assert abs(against - 0.2) < 1e-9 and abs(for_ - 0.0) < 1e-9
+    assert r["ARM"]["reference_not_scored"] == {"abstained_unmapped": 1, "token:unlocated": 1}
+    assert "real recordings the probe could not score" in capsys.readouterr().out
