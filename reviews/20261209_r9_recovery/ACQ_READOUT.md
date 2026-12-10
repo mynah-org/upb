@@ -784,3 +784,46 @@ R10-A4K EMA: q +.56 [+.44, +.66]; preservation −.010 [−.028, +.008]; caps 7 
   the margin is mostly satisfied); largest gradient group flow_net (.54), then input_linear (.20). Fixed-weight
   dev terms: donor flow_diag .421 → .403, replay .356 → .363 (step 0 values equal the retrospective ones of the
   parent EMA to 4 digits: the two tools agree).
+
+## 2026-12-10 15:25 UTC — bridge, control pair: R10-FLAT-A0 (revision 3) against historical A0K; bridge complete
+
+Replay-only continuation, joint scope, batch 4, multiplier 4, EMA parent, same seed and data: the two runs differ in
+the fixed loss weight only (stored configurations compared; `recipe_revision` 3 against none). Evaluation
+directories validated (`readout_check_r10_a0.json` COMPLETE). One training run per arm; intervals are paired
+bootstraps over the panel.
+
+| model | q recall / FA | zˤ | ħ | host text q d: host / Kabyle voice | preserve mean / sw / xh | caps |
+|---|---|---|---|---|---|---|
+| parent EMA | .06 / .00 | .32 / .28 | .89 / .46 | +.06 / +.03 | .25 / .31 / .35 | 7/188 |
+| A0K raw (revision 2) | .07 / .03 | .37 / .26 | .81 / .54 | +.03 / +.07 | .26 / .28 / .37 | 2/188 |
+| R10-A0 raw (revision 3) | .08 / .00 | .53 / .26 | .85 / .62 | +.03 / +.13 | .26 / .31 / .37 | 2/188 |
+| A0K EMA (revision 2) | .07 / .00 | .37 / .30 | .87 / .54 | +.03 / +.03 | .27 / .32 / .38 | 16/188 |
+| R10-A0 EMA (revision 3) | .11 / .03 | .58 / .22 | .92 / .54 | −.03 / .00 | .27 / .32 / .38 | 14/188 |
+
+Paired, revision 3 minus revision 2: raw q recall +.01 [−.05, +.08], preservation +.009 [−.009, +.029], caps 2 → 2;
+EMA q +.04 [−.02, +.11], preservation −.007 [−.024, +.007], caps 16 → 20 of 551 (+.007 [−.002, +.018]).
+R10-A0 against the parent: preservation +.018 [−.006, +.043] (xh +.05 [−.03, +.13]), caps 7 → 2.
+R10-A4K against R10-A0 (the donor arm against its own replay-only control, both revision 3): q recall +.54
+[+.43, +.65]; preservation −.005 [−.034, +.022]; caps 2 → 5 of 551 (+.005 [−.002, +.013]).
+
+- **The fixed loss weight alone changes no measured outcome of a replay-only continuation** (q, emphatics,
+  preservation, caps: every paired interval contains 0). Its verified effects are on what the optimiser sees
+  (backbone clipped on 4-8 % of the steps instead of about 30 %) and on the logged losses, not on these readouts
+  at 1,000 steps.
+- Consequently **the better retention and the fewer frame caps of R10-A4K against the historical A4K are not
+  explained by the fixed weight**: they come with the corrected margin, or they are run-to-run variation of the
+  donor arm (one run each). Deciding between the two needs a second seed of the donor arm; it is not claimed.
+- **In revision 3 the donor arm costs no measurable preservation over its own replay-only control** (−.005
+  [−.034, +.022]) while acquiring q (+.54) with no false alarm; in revision 2 the same comparison was .28 against
+  .26. Both arms sit at +.01 to +.02 above the parent with intervals that include 0.
+- Replay-only EMA readouts have more caps than raw ones in both revisions (14-16 against 2 of 188); the donor arm
+  shows the same direction (12 against 6). Recorded; not explained.
+- zˤ recall in the replay-only arms (.37-.58 with false alarm .22-.30) is the parent's high-false-alarm pattern,
+  not acquisition.
+- Fixed-weight dev terms of this run start at donor .4194 / replay .3565, the donor arm's at .4211 / .3562: the
+  common random numbers of `eval_terms` depend on the batch size (4 here, 8 there), so these dev terms are
+  comparable between runs of equal batch size only (ledger OWN-19); `retro_terms.py` is the tool for comparisons
+  across runs.
+
+**Bridge stage C0: complete.** G3 PASS (14:55). Budget used by the bridge: about 1.3 GPU-hours on worker 1
+(13:59-15:17, two trainings, five evaluations).

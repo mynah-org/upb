@@ -4,13 +4,13 @@ Generated from `AUDIT_LEDGER.json` by `experiments/r9/v3/audit_ledger.py render`
 
 Final revision: sources digest `3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a`, repository commit `2f85800`.
 
-Status counts: OPEN 5, CONFIRMED 0, PATCHED 14, VERIFIED 66, REJECTED 4, DEFERRED 25 (total 114).
+Status counts: OPEN 6, CONFIRMED 0, PATCHED 14, VERIFIED 66, REJECTED 4, DEFERRED 25 (total 115).
 
 - Stage `R10_RELEASE`: 40 blocking findings, 0 unresolved.
 - Stage `R10_READOUT`: 8 blocking findings, 0 unresolved.
 - Stage `C4`: 2 blocking findings, 2 unresolved: NA-D03H, NA-I03
 - Stage `C5`: 2 blocking findings, 2 unresolved: NA-D09a, NQ-F12
-- Stage `LATER_ARMS`: 1 blocking findings, 1 unresolved: NA-I13a
+- Stage `LATER_ARMS`: 2 blocking findings, 2 unresolved: NA-I13a, OWN-19
 
 ## Findings
 
@@ -130,6 +130,7 @@ Status counts: OPEN 5, CONFIRMED 0, PATCHED 14, VERIFIED 66, REJECTED 4, DEFERRE
 | OWN-16 | own discovery readout 13:18 (LOW) | process | A peer-synced evaluation was read while its files were still arriving (partial table for one EMA readout). | **VERIFIED** | R10_READOUT | none: procedure | test_wait_files_passes_only_on_a_passing_status; TESTS-REPO | Readouts are taken only from directories whose results.json reports a passing status; the affected row was re-read after completion (ACQ_READOUT 13:25). |
 | OWN-17 | own discovery ledger build 13:35 (LOW) | check | Operations and readout tests assume the repository layout and cannot run on the workers: their evidence is produced on the development machine. | **DEFERRED** | — |  |  | True. Rationale: Deploying the repository test tree to the workers is new infrastructure. Mitigation: The repository evidence file records the commit and the tests; the gate requires that commit to be the ledger's. |
 | OWN-18 | own discovery readout check, first execution 14:50 (regression of the NA-I12c correction) (LOW) | check | readout_check.py rejected every real evaluation: it expected integer scorer return codes, the runner stores them as text. | **VERIFIED** | R10_READOUT | 2f85800 | test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole; TESTS-REPO, READOUT-A4K | Seen on the first run against real directories (all six refused for that reason only). Text and integer codes accepted; a non-zero code in either form is refused. Regression of: NA-I12c |
+| OWN-19 | own discovery bridge readout 15:20 (LOW) | telemetry | The fixed-weight dev terms of acquire3 (eval_terms) use common random numbers that depend on the batch size: runs with different --batch-size start from different step-0 values (.4194 against .4211 on the same parent). | **OPEN** | LATER_ARMS |  |  | Seen in the two bridge arms (batch 4 against 8). The values of equal-batch runs agree with retro_terms.py to 4 digits. |
 
 ## Evidence
 

@@ -350,6 +350,8 @@ add("OWN-17", OWN, "ledger build 13:35", "LOW", "check", "Operations and readout
 add("OWN-18", OWN, "readout check, first execution 14:50 (regression of the NA-I12c correction)", "LOW", "check", "readout_check.py rejected every real evaluation: it expected integer scorer return codes, the runner stores them as text.",
     "VERIFIED", [READ], "Seen on the first run against real directories (all six refused for that reason only). Text and integer codes accepted; a non-zero code in either form is refused.",
     "2f85800", [OT + "test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"], [], ["TESTS-REPO", "READOUT-A4K"], regression_of=["NA-I12c"])
+add("OWN-19", OWN, "bridge readout 15:20", "LOW", "telemetry", "The fixed-weight dev terms of acquire3 (eval_terms) use common random numbers that depend on the batch size: runs with different --batch-size start from different step-0 values (.4194 against .4211 on the same parent).",
+    "OPEN", [LATER], "Seen in the two bridge arms (batch 4 against 8). The values of equal-batch runs agree with retro_terms.py to 4 digits.")
 
 STAGES = [R10, READ, C4, C5, LATER]
 EVIDENCE = {

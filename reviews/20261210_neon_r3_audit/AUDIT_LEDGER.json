@@ -2923,6 +2923,27 @@
    "rationale": "",
    "mitigation": "",
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-19",
+   "source": "own discovery",
+   "source_ref": "bridge readout 15:20",
+   "severity": "LOW",
+   "class": "telemetry",
+   "description": "The fixed-weight dev terms of acquire3 (eval_terms) use common random numbers that depend on the batch size: runs with different --batch-size start from different step-0 values (.4194 against .4211 on the same parent).",
+   "status": "OPEN",
+   "blocks": [
+    "LATER_ARMS"
+   ],
+   "verification": "Seen in the two bridge arms (batch 4 against 8). The values of equal-batch runs agree with retro_terms.py to 4 digits.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
   }
  ]
 }
