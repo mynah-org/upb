@@ -188,6 +188,14 @@ def eval_terms(model, enc, items, batch_size, device, seed) -> dict:
     return {k: v / n for k, v in sums.items()} | {"rows": n}
 
 
+def fresh_encoder(cfg_json: dict, state: dict | None = None):
+    """Encoder built on a private copy of the checkpoint's configuration. `add_language` appends to the language
+    list of the configuration it was built from; without the copy the student's new language leaked into the
+    parent checkpoint's configuration and the anchor teacher (stored without that language) could not be loaded
+    (GPU smoke of 2026-12-10)."""
+    return build_encoder(copy.deepcopy(cfg_json), state)
+
+
 def main(argv=None) -> int:
     a = parse(argv)
     device = torch.device(a.device)
@@ -234,7 +242,7 @@ def main(argv=None) -> int:
     model_state, cpe_state = weights_of(ck, "raw" if a.resume else a.parent_weights)
     model.load_state_dict(model_state, strict=True)
     flow_weight = O.fix_flow_weight(model)                      # after the load: stored values become inert buffers
-    enc = build_encoder(ck["cpe_config"], cpe_state).to(device)
+    enc = fresh_encoder(ck["cpe_config"], cpe_state).to(device)
     seg_cfg = enc.cfg.segmenter
 
     donor_raw = [r for r in read_manifest(a.donor_manifest, 0, []) if str(r.get("language")) == a.donor_language]
@@ -286,7 +294,7 @@ def main(argv=None) -> int:
         t_model_state, t_cpe_state = weights_of(pck, a.parent_weights)
         t_model = copy.deepcopy(model)
         t_model.load_state_dict(t_model_state, strict=True)
-        t_enc = build_encoder(pck["cpe_config"], t_cpe_state).to(device)
+        t_enc = fresh_encoder(pck["cpe_config"], t_cpe_state).to(device)
         t_enc.add_language(a.donor_language, init_from=init or None, profile=profile)
         for p in list(t_model.parameters()) + list(t_enc.parameters()):
             p.requires_grad_(False)

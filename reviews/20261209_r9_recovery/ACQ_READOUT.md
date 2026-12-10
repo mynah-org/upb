@@ -563,3 +563,62 @@ Readings (measured, encoder output only):
    test composition. Hybrid A2X gives the held-out ðˤ the same separation as the seen ones (.66 against .68-.70),
    which is the built-in level of its replay-only control (.72): there the open question is the backbone.
 4. A5's separation equals the other twin-margin arms: its failure is not an encoder-side collapse.
+
+## 2026-12-10 11:15 UTC — revision-3 smoke failure and fix; interpolation (provisional); control arms
+
+**Smoke `R9d-ACQ3-SMOKE-HYBRID`: FAILED 11:06 (kept in the entry's history), trainer defect, fixed.** The anchor
+teacher could not be loaded: `add_language` on the student appends to the language list of the configuration object
+it was built from, which was the parent checkpoint's own `cpe_config`; the teacher was then built with 9 language
+rows against 8 stored. Not caught by the CPU tests (they never went through `main`). Fix: `acquire3.fresh_encoder`
+builds every encoder on a private copy; regression test added (16 tests pass on worker 1 CPU; the old path
+reproduces the smoke error). Sources list refreshed on both workers (previous list kept next to it), failed run
+directory moved aside, entry retried (1 of 2). Revision-2 trainers and running jobs untouched. Worker 2's flat smoke
+had not started and will run the fixed file.
+
+**Interpolation parent → A4K (flat), alpha .25 / .5 / .75; endpoints provisional** (historical PE and A4K
+evaluations; the alpha 0 / 1 evaluations under the same contract are still queued, the final table and the
+endpoint identity check follow). Selection criterion, written before the read: on SELECT, among alphas with q
+recall ≥ .60 and twin false alarm ≤ .06, the lowest preservation PER; if none, no interior point is selected.
+
+| alpha | SELECT q recall / FA (42:21) | REPORT q recall / FA (30:13) | REPORT ħ recall / FA (27:8) | preserve mean S / R | caps ALL |
+|---|---|---|---|---|---|
+| 0 (PE) | .07 / .00 | .03 / .00 | .85 / .50 | .25 / .25 | 7/188 |
+| .25 | .10 / .00 | .03 / .00 | .89 / .00 | .25 / .26 | 7/188 |
+| .50 | .10 / .05 | .03 / .00 | .85 / .00 | .24 / .25 | 13/188 |
+| .75 | .31 / .00 | .27 / .00 | .96 / .00 | .24 / .26 | 14/188 |
+| 1 (A4K) | .60 / .00 | .60 / .00 | .96 / .00 | .28 / .28 | 19/188 |
+
+- SELECT: no interior alpha meets the criterion; none selected. REPORT agrees: q stays at the parent's floor up to
+  alpha .5 and reaches less than half of A4K at .75. **Weight interpolation offers no better acquisition /
+  retention point**: q and the preservation cost both arrive in the last quarter of the path. The hypothesis in
+  RECLASSIFICATION section 6 is answered NEGATIVE for this pair (one training seed, one path).
+- Host-text d for q (ALL): .06 / .00 / .06 / .06 / .19 with host voices, .03 / .03 / .07 / .10 / .37 with Kabyle
+  voices: same shape.
+- Frame caps grow along the path from alpha .5 (7 → 13 → 14 → 19 of 188) before q appears.
+- ħ twin false alarm falls early (REPORT .50 → .00 at alpha .25; ALL .46 → .15 → .08) while recall is unchanged:
+  8-13 plain tokens only, an observation, not a result. zˤ / sˤ halves hold 2-19 marked tokens: not read per half.
+- The historical token files use the scorer's earlier schema (no status field); `split_table.py` reads both. The
+  final table uses the queued endpoint evaluations (current schema).
+
+**Control arms on the full panel (no choice is made here; Kabyle voice, Kabyle text recall / twin FA):**
+
+| arm | q | zˤ | ħ | host text q d (host / Kabyle voice) | preserve mean / sw / xh | caps |
+|---|---|---|---|---|---|---|
+| hybrid PE | .14 / .03 | .16 / .13 | .66 / .38 | .00 / .00 | .25 / .28 / .36 | 10/188 |
+| hybrid A0M (replay only, selective, raw parent, multiplier 4) | .14 / .03 | .16 / .24 | .70 / .31 | .00 / .03 | .26 / .30 / .38 | 25/188 |
+| hybrid A0C (replay only, joint, EMA parent, stratified, multiplier 1) | .12 / .00 | .28 / .20 | .68 / .38 | .00 / .00 | .27 / .29 / .41 | 7/188 |
+| hybrid A4K | .38 / .00 | .79 / .04 | .98 / .31 | .00 / .00 | .27 / .29 / .39 | 28/188 |
+| hybrid A4KC (stratified, multiplier 1) | .42 / .00 | .79 / .04 | .96 / .00 | +.06 / +.10 | .25 / .29 / .37 | 31/188 |
+| flat PE | .06 / .00 | .32 / .28 | .89 / .46 | +.06 / +.03 | .25 / .31 / .35 | 7/188 |
+| flat A4K | .60 / .00 | .74 / .02 | .98 / .08 | +.19 / +.37 | .28 / .33 / .41 | 19/188 |
+| flat A4KC (stratified, multiplier 1) | .50 / .00 | .58 / .09 | .94 / .08 | +.09 / +.17 | .28 / .35 / .41 | 37/188 |
+
+- Replay-only continuation without any donor (hybrid A0C) moves preservation by +.02 (xh +.05): the same size as
+  the cost of the donor arms. The retention cost of A4K is therefore not attributable to the donor on this
+  evidence; a paired interval on the 24-items-per-language panel is still owed before calling it drift.
+- Stratified replay with multiplier 1 did not improve retention in flat (.28 = .28) and gave less q (.50 against
+  .60) and more caps (37 against 19); in hybrid it is equal or slightly better on every column except caps. One
+  seed each: no recipe conclusion, and the stratified recipe is not adopted as the corrected default on this basis.
+- Frame caps rise in every arm trained with donor rows (19-37 of 188 against 7-10 for the parents) and in A0M;
+  consistent with the untrimmed pool targets defect. Caps are reported next to every arm from now on.
+- Hybrid acquires less q than flat (.38-.42 against .50-.60) with the same recipe, and shows no host-text q.

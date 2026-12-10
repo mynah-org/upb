@@ -65,6 +65,12 @@ def kab(d: str, which: str) -> dict:
         t = json.loads(line)
         # scorer token records: symbol, its probe scores per pair "marked|plain" (> 0 = judged marked). Status "ok"
         # means scored (a `flag` there is an annotation); "flagged_not_scored" / unlocated tokens carry no score
+        if "rec" not in t and "member" in t:
+            # token files written before the scorer's 2026-12-10 schema: one record per (token, pair), no status
+            # field (the few tokens the current scorer flags as not scorable are included there)
+            if t.get("role") != "reference" and (which == "ALL" or half(t["filename"]) == which):
+                acc[t["pair"]][t["member"]].append(float(bool(t["judged_marked"])))
+            continue
         if t.get("rec") != "token" or t.get("role") == "reference" or t.get("status") != "ok":
             continue
         if which != "ALL" and half(t["filename"]) != which:

@@ -12,7 +12,7 @@ from torch import nn  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 from upbn import objective3 as O  # noqa: E402
-from upbn.acquire3 import ClipStats, module_list, set_scope  # noqa: E402
+from upbn.acquire3 import ClipStats, fresh_encoder, module_list, set_scope  # noqa: E402
 from upbn.encoder import UPBEncoder  # noqa: E402
 from upbn.train import assemble, collate  # noqa: E402
 
@@ -289,3 +289,17 @@ def test_per_row_voice_dropout_hits_donor_rows_only_and_keeps_the_random_stream(
     other = {**batch, "voice": torch.cat([torch.randn_like(batch["voice"][:2]), batch["voice"][2:]])}
     reset(); _, m3 = O.native_loss3(model, enc, other, assemble=assemble, voice_dropout=0.2, voice_dropout_rows=probs)
     assert m3["total"] == m["total"]                           # the dropped rows' voices do not enter
+
+
+def test_adding_a_language_to_the_student_leaves_the_parent_configuration_loadable():
+    # GPU smoke 2026-12-10: the student's add_language mutated the checkpoint configuration, so the anchor teacher
+    # was built with one language more than its stored weights
+    _, enc, _ = world()
+    cfg_json, state = copy.deepcopy(enc.cfg.to_json()), {k: v.clone() for k, v in enc.state_dict().items()}
+    n = len(cfg_json["languages"])
+    student = fresh_encoder(cfg_json, state)
+    student.add_language("zz")
+    assert len(cfg_json["languages"]) == n and "zz" not in cfg_json.get("profiles", {})
+    teacher = fresh_encoder(cfg_json, state)                    # strict load: fails if the configuration grew
+    teacher.add_language("zz")
+    assert teacher.lang_film.w.shape == student.lang_film.w.shape
