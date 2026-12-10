@@ -128,6 +128,9 @@ command needs diagnosis before retry.
 
 ## Recovery after compaction or a new session
 
+0. If audited code is involved (revision-3 trainer and its tools): reload the audit ledger first, see
+   "Audit ledger and release gates" below. No stage decision before that.
+
 1. Run `git status`, `git log -5` and `python3 -m py_compile scripts/*.py
    scripts/vast_phase1_9/*.py` locally.
 2. Read `STATE.md` and, when distributed execution is enabled, compare the
@@ -141,6 +144,45 @@ command needs diagnosis before retry.
    in one commit after each meaningful state transition.
 6. If a DGX is unavailable, continue CPU-only audit/documentation and do not
    infer a scientific result from missing artifacts.
+
+## Audit ledger and release gates (owner, 2026-12-10; binding)
+
+Findings are not tracked by memory, by the latest failing smoke or by a narrative record. For any code that an
+external or internal review has audited there is ONE ledger, and it alone decides whether a stage may start.
+
+- Ledger of the revision-3 trainer: `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.json` (machine-readable, the
+  file the gate reads), rendered as `AUDIT_LEDGER.md`. Its source is `build_ledger.py` in the same directory:
+  every finding is added or changed THERE, then `python3 build_ledger.py` regenerates both files. Tool and gate:
+  `experiments/r9/v3/audit_ledger.py` (`check`, `render`, `gate`). `VERIFICATION.md` stays the narrative record.
+- **Reload first.** After every context compaction, restart, waiter notification or session handoff, before
+  deciding what to do next: read `AUDIT_LEDGER.md` (status counts and the unresolved list per stage) and run
+  `python3 experiments/r9/v3/audit_ledger.py check reviews/20261210_neon_r3_audit/AUDIT_LEDGER.json`. Work from
+  the ledger's unresolved findings, systematically, not from the last error message.
+- **Every finding gets a stable id** and keeps its source, original severity and description for ever: external
+  review points (also the ones marked partial, and un-numbered remarks), our own discoveries, and **every
+  regression introduced by a corrective patch as a NEW finding** with `regression_of`. Overlapping findings stay
+  separate entries linked by `overlaps`; none is deleted or merged away.
+- **Statuses**: OPEN (reported) → CONFIRMED (examined, real) → PATCHED (a correction exists) → VERIFIED
+  (correction validated on the final revision); REJECTED (not a defect, rationale); DEFERRED (real, deliberately
+  not resolved now: rationale AND mitigation). **PATCHED is not VERIFIED.** VERIFIED needs, on the ledger's final
+  revision: a verification text and at least one of regression test, mutation test, execution evidence, each
+  present and passing in that revision's evidence. A passing smoke closes only the findings that name it as
+  evidence; it never closes an unrelated finding.
+- **One final revision.** The ledger names the digest of the deployed `v3/SOURCES.sha256`. Any change to a listed
+  source changes the digest: then EVERY applicable finding is re-validated on the new revision (tests and
+  mutations `v3/run_audit_evidence.sh`, smokes, CPU resume and power-cut experiments, `v3/run_audit_records.sh`,
+  repository tests `v3/make_repo_test_evidence.py`) before any is VERIFIED again. Evidence from an intermediate
+  revision is history, not validation. Never deploy while a gate run is in progress.
+- **Release gate.** A stage starts only when `audit_ledger.py gate LEDGER <STAGE> OUT.json --evidence-root R9`
+  reports COMPLETE on the worker: ledger consistent, no finding that blocks the stage outside VERIFIED / REJECTED,
+  deployed sources equal to the final revision, every named evidence file passing and produced by those sources,
+  every named test in the passed list. Entries of a gated stage are queued HELD (reason `LEDGER`), carry the gate
+  in their preflight, and are released only with `experiments/r9/qrelease.py` against the passing gate file.
+  Stages: `R10_RELEASE`, `R10_READOUT`, `C4`, `C5`, `LATER_ARMS`; a new stage adds its blocking findings first.
+- **Deferred items** are listed by the gate output with rationale and mitigation; a DEFERRED finding that blocks
+  a stage keeps blocking that stage. Do not weaken a threshold or a criterion to turn a finding green: record
+  the evidence and propose a separately validated criterion.
+- No refactoring campaign for the sake of the ledger: reuse the existing tests, smokes and scripts.
 
 ## Artifact locations
 

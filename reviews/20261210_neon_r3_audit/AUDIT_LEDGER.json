@@ -1,0 +1,2860 @@
+{
+ "schema": "upb-audit-ledger/1",
+ "subject": "revision-3 acquisition trainer, its preflight, launcher, queue tools and readout tools",
+ "sources": {
+  "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md",
+  "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
+  "Luna second review": "LUNA_SECOND_REVIEW.md",
+  "Neon training review (verified R2 defect)": "../20261210_neon_training_review/RECLASSIFICATION.md",
+  "own discovery": "VERIFICATION.md, ../20261209_r9_recovery/ACQ_READOUT.md"
+ },
+ "final_revision": {
+  "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
+  "sources_file": "v3/SOURCES.sha256",
+  "repo_commit": "PENDING"
+ },
+ "stages": [
+  "R10_RELEASE",
+  "R10_READOUT",
+  "C4",
+  "C5",
+  "LATER_ARMS"
+ ],
+ "stage_evidence": {
+  "R10_RELEASE": [
+   "TESTS-WORKER",
+   "TESTS-REPO",
+   "SMOKE-H2",
+   "SMOKE-F3W1",
+   "SMOKE-F3W2",
+   "CPU-HYBRID2",
+   "CPU-FLAT2",
+   "POWERCUT-HYBRID",
+   "POWERCUT-LAST",
+   "BRIDGE-ENTRIES"
+  ]
+ },
+ "evidence": {
+  "TESTS-WORKER": {
+   "kind": "tests",
+   "where": "worker",
+   "path": "runs/AUDIT-EVIDENCE/tests_worker.json"
+  },
+  "TESTS-REPO": {
+   "kind": "tests",
+   "where": "repo",
+   "path": "runs/AUDIT-EVIDENCE/tests_repo.json"
+  },
+  "SMOKE-H2": {
+   "kind": "run",
+   "path": "runs/ACQ3-SMOKE-H2A/smoke.json",
+   "config": "runs/ACQ3-SMOKE-H2A/train/config.json"
+  },
+  "SMOKE-F3W1": {
+   "kind": "run",
+   "path": "runs/ACQ3-SMOKE-F3A/smoke.json",
+   "config": "runs/ACQ3-SMOKE-F3A/train/config.json"
+  },
+  "SMOKE-F3W2": {
+   "kind": "run",
+   "path": "peer/runs/ACQ3-SMOKE-F3A/smoke.json",
+   "config": "peer/runs/ACQ3-SMOKE-F3A/train/config.json"
+  },
+  "CPU-HYBRID2": {
+   "kind": "run",
+   "path": "runs/ACQ3-CPURESUME-HYBRID2A/cpu_resume.json",
+   "config": "runs/ACQ3-CPURESUME-HYBRID2A/train/config.json"
+  },
+  "CPU-FLAT2": {
+   "kind": "run",
+   "path": "peer/runs/ACQ3-CPURESUME-FLAT2A/cpu_resume.json",
+   "config": "peer/runs/ACQ3-CPURESUME-FLAT2A/train/config.json"
+  },
+  "POWERCUT-HYBRID": {
+   "kind": "run",
+   "path": "runs/ACQ3-POWERCUT-HYBRID-MID/powercut.json",
+   "config": "runs/ACQ3-POWERCUT-HYBRID-MID/train/config.json"
+  },
+  "POWERCUT-LAST": {
+   "kind": "run",
+   "path": "runs/ACQ3-POWERCUT-HYBRIDL-LAST/powercut_last.json",
+   "config": "runs/ACQ3-POWERCUT-HYBRIDL-LAST/train/config.json"
+  },
+  "SAMPLER-KEYS": {
+   "kind": "record",
+   "path": "runs/AUDIT-EVIDENCE/sampler_keys.json"
+  },
+  "ENDPOINTS": {
+   "kind": "record",
+   "path": "runs/AUDIT-EVIDENCE/endpoints.json"
+  },
+  "BRIDGE-ENTRIES": {
+   "kind": "record",
+   "path": "runs/AUDIT-EVIDENCE/bridge_entries.json"
+  },
+  "RECORDS": {
+   "kind": "record",
+   "path": "runs/AUDIT-EVIDENCE/records.json"
+  }
+ },
+ "findings": [
+  {
+   "id": "RV-01",
+   "source": "Neon training review (verified R2 defect)",
+   "source_ref": "RECLASSIFICATION 1, row 1",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Learned loss weight (flow.w_s_t) trained in the backbone group: drifting logged losses, clipped norm contaminated.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "R3 replaces it by a constant log-variance 0 with no parameters; the logged flow loss equals 0.75 flow_diag (+ flow_distill) on the real objective.",
+   "patch": "8791bdf, c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_fixed_weight_has_no_parameters_and_keeps_checkpoint_keys",
+    "tests/test_objective3.py::test_fixed_weight_is_constant_whatever_the_stored_values",
+    "tests/test_objective3.py::test_flow_loss_gets_no_gradient_from_the_weight_and_logs_unweighted_terms",
+    "tests/test_objective3.py::test_scopes_isolate_modules_and_never_train_the_loss_weight"
+   ],
+   "mutation_tests": [
+    "mutation:fixed_weight_returns_stored_value",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_weight]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_ema_weight_key]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "RV-02",
+   "source": "Neon training review (verified R2 defect)",
+   "source_ref": "RECLASSIFICATION 1, row 2",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "True and twin text encoded with independent dropout draws in the contrast pass.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Generator state restored before the twin's encoder (and, since the audit, backbone and flow head).",
+   "patch": "8791bdf, c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_contrast_shares_every_random_draw_between_true_and_twin",
+    "tests/test_objective3.py::test_unsynchronised_encoding_is_detected_by_the_same_probe"
+   ],
+   "mutation_tests": [
+    "mutation:twin_fresh_dropout_draws"
+   ],
+   "execution_evidence": [
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "RV-03",
+   "source": "Neon training review (verified R2 defect)",
+   "source_ref": "RECLASSIFICATION 1, row 3",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Contrast pass always keeps the voice (voice dropout never reached the twin term).",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "contrast_terms3 draws the voice-dropout decision once and shares it; the smoke requires dropped voices in the contrast pass.",
+   "patch": "8791bdf",
+   "regression_tests": [
+    "tests/test_objective3.py::test_contrast_respects_voice_dropout_and_never_calls_the_full_objective"
+   ],
+   "mutation_tests": [
+    "mutation:contrast_keeps_voice_always"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "RV-04",
+   "source": "Neon training review (verified R2 defect)",
+   "source_ref": "RECLASSIFICATION 1, row 4",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "Margin computed on the full objective, self-distillation term included on a quarter of the steps.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Margin on the instantaneous flow_diag error only; the objective's loss() is never called in the contrast pass.",
+   "patch": "8791bdf",
+   "regression_tests": [
+    "tests/test_objective3.py::test_contrast_respects_voice_dropout_and_never_calls_the_full_objective"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "RV-05",
+   "source": "Neon training review (verified R2 defect)",
+   "source_ref": "RECLASSIFICATION 1, row 5",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "Host rows drawn for a disabled invariance term: replay order and passes of twin-margin arms shifted.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "acquire3 has no host draw: the sampler of a revision-3 checkpoint holds donor / replay / contrast streams only (checked in the CPU experiment checkpoints; both external reviews read the same).",
+   "patch": "8791bdf",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "CPU-HYBRID2",
+    "CPU-FLAT2",
+    "SAMPLER-KEYS"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "RV-06",
+   "source": "Neon training review (verified R2 defect)",
+   "source_ref": "RECLASSIFICATION 1, row 6",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Invariance term: un-detached encoder path, teacher-forced donor audio after a host prompt.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Not part of revision 3: the invariance term does not exist in acquire3.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "The cross-voice invariance term is a gated later direction (owner 2026-12-10), not an established solution.",
+   "mitigation": "No revision-3 arm can enable it; any re-introduction is a new finding with its own tests."
+  },
+  {
+   "id": "RV-07",
+   "source": "Neon training review (verified R2 defect)",
+   "source_ref": "RECLASSIFICATION 1, row 7",
+   "severity": "HIGH",
+   "class": "data",
+   "description": "Pool targets keep the full trailing silence; prompts cut from the same recording (EOS / frame caps of the W2 parents).",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Data defect of the parents, untouched by the trainer revision.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "The bridge keeps the historical parent and data on purpose (matched comparison).",
+   "mitigation": "Frame caps are reported next to every arm; the trimmed parent (W2T) exists for later stages."
+  },
+  {
+   "id": "RV-08",
+   "source": "Neon training review (verified R2 defect)",
+   "source_ref": "RECLASSIFICATION 1, row 8",
+   "severity": "MEDIUM",
+   "class": "telemetry",
+   "description": "Gradient anatomy ranked transformer layers only (flow head and input projection never candidates).",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "grad_report groups every trainable parameter (flow_net, out_eos, input_linear, speaker projection, layers, encoder); logged before clipping.",
+   "patch": "8791bdf",
+   "regression_tests": [
+    "tests/test_objective3.py::test_gradient_report_groups_and_clip_statistics"
+   ],
+   "mutation_tests": [
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_scope]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_dead_group]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "RV-09",
+   "source": "Neon training review (verified R2 defect)",
+   "source_ref": "RECLASSIFICATION 1, row 9",
+   "severity": "LOW",
+   "class": "readout",
+   "description": "Reuse table deletion column read a key the scorer never writes (printed del 0.000).",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Deletion rate from count and reference length; missing values reported.",
+   "patch": "889aeff",
+   "regression_tests": [
+    "tests/test_reuse_table.py::test_deletion_rate_comes_from_count_and_reference_length",
+    "tests/test_reuse_table.py::test_missing_values_are_reported_not_averaged_as_zero"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [
+    "OWN-11"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "RV-10",
+   "source": "Neon training review (verified R2 defect)",
+   "source_ref": "RECLASSIFICATION 1, row 10",
+   "severity": "MEDIUM",
+   "class": "trainer (REPA wrapper)",
+   "description": "Zero-weight REPA wrapper initialises the encoder from a shifted random stream (ZEROCHECK = DIFFERENT).",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Outside the acquisition trainer; measured and recorded 09:49.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "The wrapped zero-weight arm was trained as the REPA baseline instead; no revision-3 stage uses the wrapper.",
+   "mitigation": "REPA and shuffled arms are compared with the wrapped zero arm only."
+  },
+  {
+   "id": "RV-11",
+   "source": "Neon training review (verified R2 defect)",
+   "source_ref": "owner GO, corrective phase 1",
+   "severity": "MEDIUM",
+   "class": "telemetry",
+   "description": "Unweighted flow_diag, flow_distill, EOS, auxiliary terms, per-group gradient norms and clipping statistics were not logged.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Logged every step up to 10 and every 50; the smoke requires the fields on every logged step.",
+   "patch": "8791bdf, c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_gradient_report_groups_and_clip_statistics",
+    "tests/test_objective3.py::test_clip_statistics_survive_a_checkpoint"
+   ],
+   "mutation_tests": [
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_missing_group_norms]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_short_log]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D01",
+   "source": "Neon implementation audit",
+   "source_ref": "D-01",
+   "severity": "HIGH",
+   "class": "check",
+   "description": "Smoke compared the flow generator state through str() (truncated) and accepted an empty CUDA state list.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Reproduced (5,056-byte tensor prints with an ellipsis). smoke_check v2 uses torch.equal and requires non-empty CUDA states.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_smoke_check.py::test_truncated_string_comparison_would_not_have_seen_the_generator",
+    "tests/test_smoke_check.py::test_sound_runs_pass"
+   ],
+   "mutation_tests": [
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_flow_generator]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_cuda_state]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1",
+    "SMOKE-F3W2"
+   ],
+   "overlaps": [
+    "NQ-F03"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D02",
+   "source": "Neon implementation audit",
+   "source_ref": "D-02 / item 11",
+   "severity": "HIGH",
+   "class": "check",
+   "description": "resume_close (< 1e-4, no loss or optimiser check) accepts a lost EMA, lost Adam moments, a wrong lr step, a lost skip generator.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed by arithmetic. Branch removed; resume needs equal states and optimiser structure, differences within 3x the spread of three straight runs and below 5 % of an lr step, every logged term.",
+   "patch": "c324911, 51e4734",
+   "regression_tests": [
+    "tests/test_smoke_check.py::test_sound_runs_pass"
+   ],
+   "mutation_tests": [
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_ema]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_adam]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_opt_step]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_post_resume_loss]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_distill_cadence]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_two_runs_only]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1",
+    "SMOKE-F3W2"
+   ],
+   "overlaps": [
+    "NQ-F03",
+    "OWN-04"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D03",
+   "source": "Neon implementation audit",
+   "source_ref": "D-03",
+   "severity": "HIGH",
+   "class": "check",
+   "description": "Smoke passes with the weight merely frozen at a non-zero value, anchor / twin / history noise inactive, leaked gradients; the bridge paths (joint scope; donor share 0) never run.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed by reading. v2 checks the fixed-weight identity on every logged step, anchor 0 then positive, margin on a strict subset of frames with voice dropout, exact gradient groups, and runs J and Z.",
+   "patch": "c324911, 51e4734",
+   "regression_tests": [
+    "tests/test_smoke_check.py::test_sound_runs_pass"
+   ],
+   "mutation_tests": [
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_weight]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_anchor]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_frames]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_units]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_scope]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_dead_group]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_joint]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_replay_only]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1",
+    "SMOKE-F3W2"
+   ],
+   "overlaps": [
+    "NQ-F03",
+    "NQ-F22",
+    "LU-01"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D03H",
+   "source": "Neon implementation audit",
+   "source_ref": "D-03 (history noise)",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "The smoke cannot see whether history noise is really applied (only that it is configured).",
+   "status": "DEFERRED",
+   "blocks": [
+    "C4"
+   ],
+   "verification": "True: no telemetry field depends on the noise alone. The function is covered by a unit test with two mutations (noise ignored; noise on targets).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "History noise is not used by the bridge arms; it matters for stage C4 only.",
+   "mitigation": "Unit test and mutations pass on the final revision; C4 must add an execution check (a logged statistic of the noised history) before it starts."
+  },
+  {
+   "id": "NA-D04",
+   "source": "Neon implementation audit",
+   "source_ref": "D-04",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "wait_files.sh accepts any non-empty file: a failed result on the peer would release the bridge. Exits 0 without files.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Reproduced (exit 0 on SCORING_FAILED). Now passes only on a passing status, exit 8 on a failed one, missing on unreadable JSON, exit 2 without files.",
+   "patch": "3435b28, c324911",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_wait_files_passes_only_on_a_passing_status"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [
+    "NQ-F28"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D05",
+   "source": "Neon implementation audit",
+   "source_ref": "D-05",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "queue_worker.py leaves dependents of an entry that ended in a non-accepted status PENDING for ever; the serial gate released them and stalled the machine.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Confirmed (happened on worker 2, 11:27-11:46). Worker correction prepared and tested (safeguards v2), not deployed.",
+   "patch": "013861d (repository only)",
+   "regression_tests": [
+    "tests/test_queue_worker_dependencies.py::test_failure_propagates_transitively_with_the_right_kind",
+    "tests/test_queue_worker_dependencies.py::test_real_worker_blocks_the_chain_keeps_holds_and_reopens_after_a_retry"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [
+    "NQ-F10",
+    "LU-02"
+   ],
+   "regression_of": [],
+   "rationale": "Owner 2026-12-10: deploy the worker only in a maintenance window with no active job; keep the serial gate protection until then.",
+   "mitigation": "serial_gate.py treats every final non-accepted dependency status as dead (NQ-F10, verified); on worker 1 such entries stay PENDING and visible, and every waiter exits on FAILED / BLOCKED. Dry run on the live queues recorded (20 historical entries would be blocked)."
+  },
+  {
+   "id": "NA-D06",
+   "source": "Neon implementation audit",
+   "source_ref": "D-06",
+   "severity": "HIGH",
+   "class": "trainer (train3.py)",
+   "description": "train3.py: revision-2 loss-weight tensors re-enter the EMA on --init-from; step labels restart on resume; --accum logs the last micro-batch; group norms after clipping; argv parsing; native_loss not restored.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Confirmed by reading train.py (the whole EMA shadow is replaced on --init-from). The wrapper now refuses to run.",
+   "patch": "c324911 (guard only)",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NQ-F04",
+    "NQ-F07",
+    "NQ-F15",
+    "NQ-F29"
+   ],
+   "regression_of": [],
+   "rationale": "No stage of the corrected campaign uses train3.py (all stages are acquisition runs).",
+   "mitigation": "main() exits before doing anything; it must be corrected, tested through train.main and smoked on a GPU, as new ledger work, before any parent training with revision 3."
+  },
+  {
+   "id": "NA-D07",
+   "source": "Neon implementation audit",
+   "source_ref": "D-07",
+   "severity": "HIGH",
+   "class": "trainer + queue",
+   "description": "A restart after a power cut without --resume appends to the dead run's logs and keeps its checkpoints next to the new ones.",
+   "status": "PATCHED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed by reading. Trainer refuses a fresh start in a non-empty directory; launcher continues from the last complete checkpoint, moves a checkpoint-less partial run aside, never touches a finished run. Execution validation by real kills on the CPU: pending.",
+   "patch": "c324911, 51e4734",
+   "regression_tests": [
+    "tests/test_objective3.py::test_fresh_run_refuses_a_non_empty_directory_before_touching_anything",
+    "tests/test_objective3.py::test_log_lines_beyond_the_resumed_checkpoint_are_set_aside"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-D08",
+   "source": "Neon implementation audit",
+   "source_ref": "D-08",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Resume: crash when step == last step; provenance of the fork overwritten; no validation of --parent / options; stdout says COMPLETE for a stopped run.",
+   "status": "PATCHED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed (the smoke's own config of run B showed mode resume, step None). Provenance kept and options validated: exercised bit-exactly by the CPU experiments. The step == last-step path is not executed yet (power-cut scenario LAST pending).",
+   "patch": "c324911, 8237090",
+   "regression_tests": [
+    "tests/test_objective3.py::test_resume_validation_compares_the_options_as_given"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "CPU-HYBRID2",
+    "CPU-FLAT2"
+   ],
+   "overlaps": [
+    "NQ-F16"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-D09a",
+   "source": "Neon implementation audit",
+   "source_ref": "D-09 (first part)",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "A parent that already has the donor language is refused: blocks the consolidation stage C5.",
+   "status": "PATCHED",
+   "blocks": [
+    "C5"
+   ],
+   "verification": "Confirmed. --allow-existing-language added; teacher and student language lists compared. Never executed.",
+   "patch": "c324911",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NQ-F12"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-D09b",
+   "source": "Neon implementation audit",
+   "source_ref": "D-09 (second part)",
+   "severity": "LOW",
+   "class": "trainer",
+   "description": "Anchor silently inactive with donor share 1 (no replay rows).",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Confirmed. Now an error before any model is loaded.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_anchor_without_replay_rows_is_refused"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D10a",
+   "source": "Neon implementation audit",
+   "source_ref": "D-10 (scale)",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "Twin margin on the bare per-dimension flow_diag; revision 2 used 0.75 x exp(logvar) x flow_diag: undeclared 1.24-1.33x difference of margin / gradient for the bridge.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed against acquire.py row_flow_loss. Margin now on p_equal x flow_diag (the main loss's units at the fixed weight); twin_gap_diag logs the bare gap; the smoke requires twin_scale == 0.75.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_contrast_margin_is_in_objective_units"
+   ],
+   "mutation_tests": [
+    "mutation:margin_in_bare_units",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_units]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D10b",
+   "source": "Neon implementation audit",
+   "source_ref": "D-10 (backbone draws) / item 4",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "Latent: random draws in the backbone / flow head not shared between true and twin, nor with the anchor teacher (no effect while the backbone is deterministic).",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed as latent (anchor exactly 0 at step 1 with history noise on). Generator restored before the twin's and the teacher's backbone.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_backbone_dropout_is_shared_between_twins_and_with_the_anchor_teacher",
+    "tests/test_objective3.py::test_anchor_does_not_shift_the_training_random_stream"
+   ],
+   "mutation_tests": [
+    "mutation:backbone_draws_not_shared"
+   ],
+   "execution_evidence": [
+    "CPU-HYBRID2"
+   ],
+   "overlaps": [
+    "NQ-F20"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D10c",
+   "source": "Neon implementation audit",
+   "source_ref": "D-10 (lengths)",
+   "severity": "LOW",
+   "class": "trainer",
+   "description": "contrast_terms3 used the true pack's lengths for the twin (safe in main through an assert, fragile for direct callers).",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Confirmed. Explicit error on different segment counts.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_contrast_refuses_a_twin_with_other_segment_counts"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D11a",
+   "source": "Neon implementation audit",
+   "source_ref": "D-11 (qretry)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "qretry.py turns a HELD entry into PENDING (could release audit-held arms), keeps the gate marker and stale block fields.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed by reading. HELD is refused; a gated entry goes back behind its gate (seen in production 12:40: the retried smoke returned to HELD SERIAL and was re-released in order).",
+   "patch": "c324911, 013861d",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_qretry_never_releases_a_hold_and_returns_gated_entries_behind_their_gate"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D11b",
+   "source": "Neon implementation audit",
+   "source_ref": "D-11 (rewire helper)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "One-off rewire helper: third run directory not renamed, BLOCKED dependents not reset, non-durable write.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Confirmed by reading; it ran once and exited on PASS without writing. It now refuses to run.",
+   "patch": "51e4734",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_rewire_helper_refuses_to_run"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [
+    "NQ-F11"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D11c",
+   "source": "Neon implementation audit",
+   "source_ref": "D-11 (preflights)",
+   "severity": "LOW",
+   "class": "queue / ops",
+   "description": "Smoke queue preflights did not list every run directory of the smoke.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "The smoke script itself refuses to start if any of its six run directories exists.",
+   "patch": "c324911",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D12",
+   "source": "Neon implementation audit",
+   "source_ref": "D-12",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "Two vacuous unit tests: history-noise test never checks the targets; loss-weight test never backpropagates and passes without the fix.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed. Rewritten; three source mutations (weight returns stored value, noise on targets, noise ignored) are now detected.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_flow_loss_gets_no_gradient_from_the_weight_and_logs_unweighted_terms",
+    "tests/test_objective3.py::test_history_noise_touches_inputs_only_and_only_in_training"
+   ],
+   "mutation_tests": [
+    "mutation:fixed_weight_returns_stored_value",
+    "mutation:history_noise_corrupts_targets",
+    "mutation:history_noise_ignored"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NQ-F27"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D13a",
+   "source": "Neon implementation audit",
+   "source_ref": "D-13 (bos)",
+   "severity": "LOW",
+   "class": "trainer",
+   "description": "MODULES omits bos_before_voice: --freeze-modules bos still trains it.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Confirmed against the checkpoint schema. The bos module covers both tensors.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_bos_module_covers_both_bos_tensors_and_absent_ones_are_tolerated"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D13b",
+   "source": "Neon implementation audit",
+   "source_ref": "D-13 (eval eos weight)",
+   "severity": "LOW",
+   "class": "trainer",
+   "description": "eval_terms hard-codes the EOS weight 0.1.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. The run's --eos-weight is passed; no behaviour change at the default used by every arm; no dedicated test.",
+   "patch": "c324911",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-D13c",
+   "source": "Neon implementation audit",
+   "source_ref": "D-13 (clip statistics)",
+   "severity": "LOW",
+   "class": "trainer",
+   "description": "ClipStats not in the checkpoint; logging window after resume keyed on the resumed step.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Confirmed. Checkpointed and restored; logging keyed on the global step. The CPU experiments compare clip statistics and every logged field bit for bit.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_clip_statistics_survive_a_checkpoint"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "CPU-HYBRID2",
+    "CPU-FLAT2"
+   ],
+   "overlaps": [
+    "NQ-F21"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-D13d",
+   "source": "Neon implementation audit",
+   "source_ref": "D-13 (atomic JSON)",
+   "severity": "LOW",
+   "class": "trainer",
+   "description": "config / results / checkpoint index written non-atomically.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. write_json: temporary file, fsync, rename, directory fsync. Durability itself cannot be tested without cutting power.",
+   "patch": "c324911, 51e4734",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "LU-08"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-I03",
+   "source": "Neon implementation audit",
+   "source_ref": "item 3 (note)",
+   "severity": "LOW",
+   "class": "trainer",
+   "description": "The contrast pass always uses the clean history, never the history noise of the main batch.",
+   "status": "OPEN",
+   "blocks": [
+    "C4"
+   ],
+   "verification": "Read: true by construction. Not examined as a design question yet.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-I05",
+   "source": "Neon implementation audit",
+   "source_ref": "item 5 / second review E",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "Unit tests use a toy backbone and a toy flow objective (1-argument log-variance call, fake distillation without jvp); no test runs acquire3.main.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "True for the unit tests.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "A CPU-sized toy of the real 24-layer model through main would be a second implementation to maintain.",
+   "mitigation": "The real model and the real LSD objective are exercised end to end by the GPU smokes (fixed-weight identity on distillation and skip steps, anchor, margin, both joint paths) and by the CPU resume / power-cut experiments through main."
+  },
+  {
+   "id": "NA-I09a",
+   "source": "Neon implementation audit",
+   "source_ref": "item 9 (history)",
+   "severity": "LOW",
+   "class": "trainer",
+   "description": "Evaluations before a resume are missing from results.json history.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "History is reloaded from progress.jsonl on resume; progress equality is checked by the CPU experiments, results.json history is not compared.",
+   "patch": "c324911",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-I09b",
+   "source": "Neon implementation audit",
+   "source_ref": "item 9 (elapsed)",
+   "severity": "LOW",
+   "class": "telemetry",
+   "description": "elapsed_s restarts at 0 after a resume.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "True.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Wall-clock bookkeeping only.",
+   "mitigation": "Queue entries carry start and finish times; elapsed_s is excluded from every equality check."
+  },
+  {
+   "id": "NA-I09c",
+   "source": "Neon implementation audit",
+   "source_ref": "item 9 (save / evaluate order)",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "A crash between save(S) and evaluate(S) skips the evaluation of step S for ever; resuming from step 0 repeats evaluate(0).",
+   "status": "PATCHED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed by reading. evaluate() is idempotent on the steps already in progress.jsonl and runs at resume when the checkpoint's step is an evaluation step. Execution: power-cut scenario LAST pending.",
+   "patch": "c324911",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-I10",
+   "source": "Neon implementation audit",
+   "source_ref": "item 10",
+   "severity": "HIGH",
+   "class": "check",
+   "description": "The numerical resume discrepancy on the GPU cannot be attributed from the available evidence (CUDA nondeterminism or a state that is not restored).",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "The settling experiment the audit asked for was run: on the CPU, straight rerun bit-identical and stopped + resumed bit-identical over the whole checkpoint payload and every logged field, both parents. See OWN-14 for what this does not prove.",
+   "patch": "c324911, 51e4734",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "CPU-HYBRID2",
+    "CPU-FLAT2"
+   ],
+   "overlaps": [
+    "OWN-14"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NA-I12a",
+   "source": "Neon implementation audit",
+   "source_ref": "item 12 (gate singleton / reboot race)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "serial_gate.py has no singleton lock; after a reboot the workers start 60 s before the gate; non-gated PENDING entries on other lanes can start next to a gated job.",
+   "status": "OPEN",
+   "blocks": [],
+   "verification": "Read: true. Concerns worker 2 (several lanes). Worker 1 runs one active lane.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-I12b",
+   "source": "Neon implementation audit",
+   "source_ref": "item 12 (expect / requires)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "No R9d / R10 queue entry defines expect / requires: artefact completeness is never verified by the worker (artifact_state UNVERIFIED).",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "True.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Writing EXPECT specs for every job kind is new infrastructure, excluded by the owner for this phase.",
+   "mitigation": "Each entry's result file status decides PASS; the bridge's gates go through wait_files.sh (status-checked) and through the ledger gate; evaluation preflights test the checkpoint file."
+  },
+  {
+   "id": "NA-I12c",
+   "source": "Neon implementation audit",
+   "source_ref": "item 12 (run_acq_eval)",
+   "severity": "LOW",
+   "class": "readout",
+   "description": "run_acq_eval.sh checks only the existence of the readout files before reporting COMPLETE.",
+   "status": "OPEN",
+   "blocks": [
+    "R10_READOUT"
+   ],
+   "verification": "Read: true. An empty readout would be reported COMPLETE; split_table.py would then show missing values rather than numbers.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-I12d",
+   "source": "Neon implementation audit",
+   "source_ref": "item 12 (auto_retry)",
+   "severity": "LOW",
+   "class": "queue / ops",
+   "description": "power_recover.sh starts auto_retry.sh without a guard against a second instance.",
+   "status": "OPEN",
+   "blocks": [],
+   "verification": "Not examined (auto_retry.sh was not in the bundle).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-I13a",
+   "source": "Neon implementation audit",
+   "source_ref": "item 13 (defaults)",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "R3 defaults differ from R2 (--flow-batch-multiplier 1 instead of 4, --selective-layers empty, --parent-weights ema): a later arm that omits them silently changes recipe.",
+   "status": "OPEN",
+   "blocks": [
+    "LATER_ARMS"
+   ],
+   "verification": "True. The bridge command lines state them explicitly (checked against the stored historical configurations).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-I13b",
+   "source": "Neon implementation audit",
+   "source_ref": "item 13 (skip cadence)",
+   "severity": "LOW",
+   "class": "trainer",
+   "description": "The objective's private skip generator advances once per step in R3, twice in R2 with the margin: the steps that compute flow_distill differ.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "True and inherent to a flow_diag-only margin.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Declared design difference of the corrected margin, stated in the bridge entries' hypothesis; not a defect.",
+   "mitigation": ""
+  },
+  {
+   "id": "NA-I13c",
+   "source": "Neon implementation audit",
+   "source_ref": "item 13 (control readout)",
+   "severity": "MEDIUM",
+   "class": "experiment",
+   "description": "The replay-only control has no EMA readout (asymmetric with the twin-margin arm).",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed. The bridge entries read raw and EMA for both arms and add the EMA readout of the historical control.",
+   "patch": "791261e (queue entries)",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "BRIDGE-ENTRIES"
+   ],
+   "overlaps": [
+    "LU-06"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F01",
+   "source": "Neon quick code review",
+   "source_ref": "F01",
+   "severity": "BLOCKER",
+   "class": "readout",
+   "description": "reuse_table.py reads the earlier token schema only: Kabyle contrasts would vanish with exit 0 on the current schema.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Latent: the reuse pipeline still writes the earlier schema. Both schemas read; an unknown schema is an error. Tables regenerated: identical in the standard mode.",
+   "patch": "3435b28",
+   "regression_tests": [
+    "tests/test_reuse_table.py::test_tokens_are_read_from_both_scorer_schemas",
+    "tests/test_reuse_table.py::test_unknown_token_schema_is_an_error_not_an_empty_table"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F02",
+   "source": "Neon quick code review",
+   "source_ref": "F02",
+   "severity": "BLOCKER",
+   "class": "readout",
+   "description": "reuse_table.py --no-capped: capped host recordings not excluded by id; the content column never excludes them.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Host units now excluded by id (patched 3435b28). The content PER / deletion column under --no-capped still averages capped items (second review: PARTIAL).",
+   "patch": "3435b28 (partial)",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "LU-P02"
+   ],
+   "regression_of": [],
+   "rationale": "The standard-mode tables are unaffected and are the ones cited.",
+   "mitigation": "Content columns of the --no-capped variant are not to be cited (recorded in VERIFICATION.md and ACQ_READOUT)."
+  },
+  {
+   "id": "NQ-F03",
+   "source": "Neon quick code review",
+   "source_ref": "F03",
+   "severity": "BLOCKER",
+   "class": "check",
+   "description": "False-green smoke: truncated generator string, zip over CUDA states, resume_close without loss check, resume_exact without states.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "All four parts confirmed; see NA-D01, NA-D02, NA-D03, LU-01.",
+   "patch": "c324911, 51e4734",
+   "regression_tests": [
+    "tests/test_smoke_check.py::test_sound_runs_pass"
+   ],
+   "mutation_tests": [
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_flow_generator]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_cuda_state]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_post_resume_loss]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_ema]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [
+    "NA-D01",
+    "NA-D02",
+    "NA-D03"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F04",
+   "source": "Neon quick code review",
+   "source_ref": "F04",
+   "severity": "BLOCKER",
+   "class": "trainer (train3.py)",
+   "description": "train3.py --init-from re-introduces w_s_t into the EMA.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "See NA-D06.",
+   "patch": "c324911 (guard only)",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-D06"
+   ],
+   "regression_of": [],
+   "rationale": "train3.py is not used by any stage.",
+   "mitigation": "It refuses to run."
+  },
+  {
+   "id": "NQ-F05",
+   "source": "Neon quick code review",
+   "source_ref": "F05",
+   "severity": "BLOCKER",
+   "class": "readout",
+   "description": "split_table.py legacy branch counts unscored / unlocated tokens (flags != present, judged_marked null).",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_READOUT"
+   ],
+   "verification": "Confirmed by reading; the historical files in use hold only scored tokens. Filter added. The verified endpoints give identical metrics from a legacy and a current file.",
+   "patch": "3435b28",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_split_table_reads_both_token_schemas_and_skips_unscored_legacy_tokens"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO",
+    "ENDPOINTS"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F06",
+   "source": "Neon quick code review",
+   "source_ref": "F06",
+   "severity": "BLOCKER",
+   "class": "readout",
+   "description": "reuse_table.py takes the first available cell as reference instead of the named reference cells.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. Only the named cells are references; a missing reference is printed. No dedicated test.",
+   "patch": "3435b28",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NQ-F07",
+   "source": "Neon quick code review",
+   "source_ref": "F07",
+   "severity": "BLOCKER",
+   "class": "trainer (train3.py)",
+   "description": "train_terms.jsonl: step labels restart on resume, last micro-batch only, norms after clipping.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "See NA-D06.",
+   "patch": "c324911 (guard only)",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-D06"
+   ],
+   "regression_of": [],
+   "rationale": "train3.py is not used by any stage.",
+   "mitigation": "It refuses to run."
+  },
+  {
+   "id": "NQ-F08",
+   "source": "Neon quick code review",
+   "source_ref": "F08",
+   "severity": "BLOCKER",
+   "class": "trainer",
+   "description": "eval_terms does not seed the private skip generator; None averaged as 0.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "In eval mode the objective never draws from that generator and always computes the distillation term (samplers.py 140-146).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Not a defect; the second reviewer agrees. The `or 0.0` was removed so that a None would now raise.",
+   "mitigation": ""
+  },
+  {
+   "id": "NQ-F09",
+   "source": "Neon quick code review",
+   "source_ref": "F09",
+   "severity": "BLOCKER",
+   "class": "readout",
+   "description": "retro_terms.py / analogy_audit.py silently read raw weights for an unknown or absent EMA selection.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. Both refuse an unknown selection and an EMA-less checkpoint. No dedicated test; the recorded retrospective tables used valid selections.",
+   "patch": "3435b28",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NQ-F10",
+   "source": "Neon quick code review",
+   "source_ref": "F10",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "serial_gate.py: an entry released behind a failed dependency keeps the gate busy for ever (deadlock).",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed (production, worker 2). Dead dependencies neither block the gate nor are released; every final non-accepted status counts.",
+   "patch": "3435b28, 51e4734",
+   "regression_tests": [
+    "tests/test_serial_gate.py::test_entry_behind_a_failed_dependency_neither_blocks_the_gate_nor_is_released",
+    "tests/test_serial_gate.py::test_any_final_status_that_the_entry_does_not_accept_is_a_dead_dependency",
+    "tests/test_serial_gate.py::test_released_entry_waiting_for_a_live_dependency_keeps_the_gate_busy",
+    "tests/test_serial_gate.py::test_releases_in_order_and_waits_for_running"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [
+    "NA-D05"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F10b",
+   "source": "Neon quick code review",
+   "source_ref": "F10 (race)",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "serial_gate.py: busy() reads without the lock and ignores non-gated PENDING entries; release does not re-check.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "True (second review: PARTIAL).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "LU-P10",
+    "NA-I12a"
+   ],
+   "regression_of": [],
+   "rationale": "On the serial machine every entry is released by the gate only; a second releaser does not exist.",
+   "mitigation": "Two quiet ticks before a release; entries are added HELD with the gate tag. To be closed together with the worker deployment (NA-D05)."
+  },
+  {
+   "id": "NQ-F11",
+   "source": "Neon quick code review",
+   "source_ref": "F11",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "rewire_smoke_hybrid2_20261210.py: three defects.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "See NA-D11b: it refuses to run.",
+   "patch": "51e4734",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_rewire_helper_refuses_to_run"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [
+    "NA-D11b"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F12",
+   "source": "Neon quick code review",
+   "source_ref": "F12",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Stage C5 would abort: the donor language is already in the parent.",
+   "status": "PATCHED",
+   "blocks": [
+    "C5"
+   ],
+   "verification": "See NA-D09a.",
+   "patch": "c324911",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-D09a"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NQ-F13",
+   "source": "Neon quick code review",
+   "source_ref": "F13",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "cp -n exits 1 under set -e on newer coreutils when the destination exists.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "On these machines it returns 0 with a warning (the smoke's resume run passed through it).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Not a defect here; replaced by an explicit test anyway (second reviewer agrees).",
+   "mitigation": ""
+  },
+  {
+   "id": "NQ-F14",
+   "source": "Neon quick code review",
+   "source_ref": "F14",
+   "severity": "HIGH",
+   "class": "readout",
+   "description": "interp_ckpt.py computes the distance before checking compatibility: crash instead of an INCOMPATIBLE report.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. Distance only when compatible. No dedicated test; the recorded interpolation used compatible checkpoints.",
+   "patch": "3435b28",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NQ-F15",
+   "source": "Neon quick code review",
+   "source_ref": "F15",
+   "severity": "HIGH",
+   "class": "trainer (train3.py)",
+   "description": "train3.py argv handling and missing restore of native_loss.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "See NA-D06.",
+   "patch": "c324911 (guard only)",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-D06"
+   ],
+   "regression_of": [],
+   "rationale": "train3.py is not used by any stage.",
+   "mitigation": "It refuses to run."
+  },
+  {
+   "id": "NQ-F16",
+   "source": "Neon quick code review",
+   "source_ref": "F16",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Resume overwrites parent provenance; IndexError when resumed at the last step; COMPLETE printed for a stopped run.",
+   "status": "PATCHED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "See NA-D08.",
+   "patch": "c324911, 8237090",
+   "regression_tests": [
+    "tests/test_objective3.py::test_resume_validation_compares_the_options_as_given"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "CPU-HYBRID2"
+   ],
+   "overlaps": [
+    "NA-D08"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NQ-F17",
+   "source": "Neon quick code review",
+   "source_ref": "F17",
+   "severity": "HIGH",
+   "class": "readout",
+   "description": "reuse_table.py crashes when a tokens file is absent next to an existing probe file.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. Printed as not available. No dedicated test.",
+   "patch": "3435b28",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NQ-F18",
+   "source": "Neon quick code review",
+   "source_ref": "F18",
+   "severity": "HIGH",
+   "class": "readout",
+   "description": "split_table.py --same: crash on a missing recall, panels only in the second directory ignored, missing frame counts counted as identical.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_READOUT"
+   ],
+   "verification": "Confirmed by reading. Fixed; the endpoint check ran on real directories (all frame counts present and identical).",
+   "patch": "3435b28",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_same_contract_check_does_not_count_missing_frame_counts_as_identical"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO",
+    "ENDPOINTS"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F19",
+   "source": "Neon quick code review",
+   "source_ref": "F19",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Output-directory check by string prefix: false refusal for a sibling whose name starts with the parent's.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. Path containment. Every smoke passes through it; the refusal branch has no test.",
+   "patch": "c324911",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NQ-F20",
+   "source": "Neon quick code review",
+   "source_ref": "F20",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "Generator snapshot covers the encoder only, not the backbone or the flow head.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "See NA-D10b.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_backbone_dropout_is_shared_between_twins_and_with_the_anchor_teacher"
+   ],
+   "mutation_tests": [
+    "mutation:backbone_draws_not_shared"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-D10b"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F21",
+   "source": "Neon quick code review",
+   "source_ref": "F21",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "ClipStats not saved in checkpoints.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "See NA-D13c.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_clip_statistics_survive_a_checkpoint"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "CPU-HYBRID2"
+   ],
+   "overlaps": [
+    "NA-D13c"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F22",
+   "source": "Neon quick code review",
+   "source_ref": "F22",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "Smoke blind spots: dtype of the EMA overlay, crash without w_s_t keys, zero gradient passes, optimiser never compared, only the flow term compared.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed. All covered by smoke_check v2 (empty or short logs fail since the second review).",
+   "patch": "c324911, 51e4734",
+   "regression_tests": [
+    "tests/test_smoke_check.py::test_sound_runs_pass"
+   ],
+   "mutation_tests": [
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_dead_group]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_adam]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_opt_step]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_small_term_drift]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_missing_group_norms]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_empty_joint_log]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [
+    "NA-D03"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F23",
+   "source": "Neon quick code review",
+   "source_ref": "F23",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "serial_gate.py dies at boot when a listed queue file does not exist.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Confirmed (it had crashed once on a malformed order file). A missing queue is an empty lane.",
+   "patch": "3435b28",
+   "regression_tests": [
+    "tests/test_serial_gate.py::test_missing_queue_file_is_an_empty_lane"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [
+    "OWN-08"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F24a",
+   "source": "Neon quick code review",
+   "source_ref": "F24 (pairing)",
+   "severity": "MEDIUM",
+   "class": "readout",
+   "description": "reuse_table.py paired_recall resamples the union of sentences instead of the intersection.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Confirmed. Intersection; --no-capped intervals moved by 0.01-0.05, no conclusion changed.",
+   "patch": "3435b28",
+   "regression_tests": [
+    "tests/test_reuse_table.py::test_paired_recall_uses_sentences_present_in_both_cells"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F24b",
+   "source": "Neon quick code review",
+   "source_ref": "F24 (weighting)",
+   "severity": "MEDIUM",
+   "class": "readout",
+   "description": "reuse_table.py host cells: d is unit-weighted while edited / control are pair-weighted.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "True (second review: PARTIAL).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "LU-P24"
+   ],
+   "regression_of": [],
+   "rationale": "The printed header states that d and its interval are over pair units; edited / control are descriptive.",
+   "mitigation": "Conclusions use d and its unit bootstrap only."
+  },
+  {
+   "id": "NQ-F25",
+   "source": "Neon quick code review",
+   "source_ref": "F25",
+   "severity": "MEDIUM",
+   "class": "readout",
+   "description": "split_table.py omits the held-out contrast and crashes on a partial evaluation directory.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_READOUT"
+   ],
+   "verification": "Confirmed. Contrast printed (marked not validated); missing panels give empty cells.",
+   "patch": "3435b28",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_split_table_reads_both_token_schemas_and_skips_unscored_legacy_tokens"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO",
+    "ENDPOINTS"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F26",
+   "source": "Neon quick code review",
+   "source_ref": "F26",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "FixedLogVar converts the parameters of direct children only.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Latent (the real network has that shape). Any depth and the module's own tensors.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_fixed_weight_converts_parameters_at_any_depth_and_on_the_module_itself",
+    "tests/test_objective3.py::test_fixed_weight_has_no_parameters_and_keeps_checkpoint_keys"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F27",
+   "source": "Neon quick code review",
+   "source_ref": "F27",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "Two vacuous tests.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "See NA-D12.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_history_noise_touches_inputs_only_and_only_in_training"
+   ],
+   "mutation_tests": [
+    "mutation:history_noise_corrupts_targets",
+    "mutation:history_noise_ignored",
+    "mutation:fixed_weight_returns_stored_value"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-D12"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F28",
+   "source": "Neon quick code review",
+   "source_ref": "F28",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "wait_files.sh exits 0 without files and overshoots short timeouts by up to 300 s.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "See NA-D04.",
+   "patch": "3435b28, c324911",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_wait_files_passes_only_on_a_passing_status"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [
+    "NA-D04"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "NQ-F29",
+   "source": "Neon quick code review",
+   "source_ref": "F29",
+   "severity": "LOW",
+   "class": "trainer (train3.py)",
+   "description": "train3.py metadata: weight recorded before the load, no revision in the checkpoint config, dev terms dropped.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "See NA-D06.",
+   "patch": "c324911 (guard only)",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-D06"
+   ],
+   "regression_of": [],
+   "rationale": "train3.py is not used by any stage.",
+   "mitigation": "It refuses to run."
+  },
+  {
+   "id": "NQ-F30",
+   "source": "Neon quick code review",
+   "source_ref": "F30",
+   "severity": "LOW",
+   "class": "queue / ops",
+   "description": "run_acq3_train.sh rejects --resume=PATH and overwrites the source hashes on resume.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Both forms recognised; resume hashes go to a separate file. The `=` form is not executed by any job.",
+   "patch": "c324911",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NQ-F31",
+   "source": "Neon quick code review",
+   "source_ref": "F31",
+   "severity": "LOW",
+   "class": "readout",
+   "description": "twin_separation.py crashes without the language field.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Optional field. Executed with the three-field form only.",
+   "patch": "3435b28",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "NQ-F32",
+   "source": "Neon quick code review",
+   "source_ref": "F32",
+   "severity": "LOW",
+   "class": "readout",
+   "description": "interp_ckpt.py validates alphas inside the write loop (partial outputs).",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Alphas and targets are validated before the first checkpoint is written (patched 3435b28); the compatibility report is still written before that validation (second review: PARTIAL).",
+   "patch": "3435b28 (partial)",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "LU-P32"
+   ],
+   "regression_of": [],
+   "rationale": "No checkpoint can be written partially any more; the report is harmless.",
+   "mitigation": "None needed."
+  },
+  {
+   "id": "NQ-F33",
+   "source": "Neon quick code review",
+   "source_ref": "F33",
+   "severity": "LOW",
+   "class": "trainer",
+   "description": "Per-row voice dropout draws a random vector when the scalar path would not.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Draws only when a probability is non-zero. The existing stream test does not cover the new condition; no arm of the bridge uses per-row voice dropout.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_objective3.py::test_per_row_voice_dropout_hits_donor_rows_only_and_keeps_the_random_stream"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LU-01",
+   "source": "Luna second review",
+   "source_ref": "new defect 1 (BLOCKER)",
+   "severity": "BLOCKER",
+   "class": "check",
+   "description": "Smoke v2 accepts inactive J / Z paths: an empty joint or replay-only log satisfies all(...).",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed. Every log must hold exactly its expected steps; an empty log fails the identity and the group checks.",
+   "patch": "51e4734",
+   "regression_tests": [
+    "tests/test_smoke_check.py::test_sound_runs_pass"
+   ],
+   "mutation_tests": [
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_empty_joint_log]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_empty_replay_only_log]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_short_log]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_missing_group_norms]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1",
+    "SMOKE-F3W2"
+   ],
+   "overlaps": [
+    "NA-D03"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "LU-02",
+   "source": "Luna second review",
+   "source_ref": "new defect 2 (BLOCKER)",
+   "severity": "BLOCKER",
+   "class": "queue / ops",
+   "description": "Dependency deadlock remains for INCONCLUSIVE, FAIL or any other non-accepted final status (queue_worker.py, serial_gate.py).",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Confirmed. Gate extended to every final status (NQ-F10, verified); worker correction prepared and tested, deployment deferred.",
+   "patch": "51e4734 (gate), 013861d (worker, repository only)",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-D05",
+    "NQ-F10"
+   ],
+   "regression_of": [],
+   "rationale": "Owner 2026-12-10: deploy the worker only in a maintenance window.",
+   "mitigation": "See NA-D05."
+  },
+  {
+   "id": "LU-03",
+   "source": "Luna second review",
+   "source_ref": "new defect 3 (HIGH)",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Resume from checkpoint_000000.pt is not equivalent to a straight run: the checkpoint is saved before the post-evaluation seeding.",
+   "status": "PATCHED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed by reading. Step-0 checkpoint written after the seeding. Execution: power-cut scenario ZERO pending.",
+   "patch": "51e4734",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LU-04",
+   "source": "Luna second review",
+   "source_ref": "new defect 4 (HIGH)",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "A torn last line of a JSONL log (power cut during an append) crashes the restart.",
+   "status": "PATCHED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed (my truncate_log parsed every line). A torn last line is set aside; a malformed line elsewhere stops the run. Execution: power-cut scenario MID pending.",
+   "patch": "51e4734",
+   "regression_tests": [
+    "tests/test_objective3.py::test_torn_last_log_line_is_set_aside_and_a_torn_middle_line_stops"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [
+    "NA-D07"
+   ],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LU-05",
+   "source": "Luna second review",
+   "source_ref": "new defect 5 (HIGH)",
+   "severity": "HIGH",
+   "class": "check",
+   "description": "The CPU experiment does not compare the whole checkpoint / configuration payload.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed. It compares every payload key (fails on a key it does not compare), the stored configuration except run-naming fields, every logged field except the wall clock. Re-run on both parents.",
+   "patch": "51e4734",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "CPU-HYBRID2",
+    "CPU-FLAT2"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "LU-05b",
+   "source": "Luna second review",
+   "source_ref": "new defect 5 (single thread)",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "The identity test should run single-threaded.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "The 12-thread straight rerun is bit-identical at steps 3 and 6 on both parents.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Reproducibility of the reference is the control the experiment needs, and it is measured; a non-reproducible rerun would make the verdict INCONCLUSIVE, not a pass.",
+   "mitigation": ""
+  },
+  {
+   "id": "LU-06",
+   "source": "Luna second review",
+   "source_ref": "new defect 6 (HIGH)",
+   "severity": "HIGH",
+   "class": "experiment",
+   "description": "The control arm has no EMA readout.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "See NA-I13c.",
+   "patch": "791261e (queue entries)",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "BRIDGE-ENTRIES"
+   ],
+   "overlaps": [
+    "NA-I13c"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "LU-07",
+   "source": "Luna second review",
+   "source_ref": "new defect 7 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "Smoke term threshold floor 1e-6 is looser than the stated 1e-7.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed. 1e-7.",
+   "patch": "51e4734",
+   "regression_tests": [],
+   "mutation_tests": [
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_small_term_drift]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "LU-08",
+   "source": "Luna second review",
+   "source_ref": "new defect 8 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "Atomic writes are not durable (no fsync of file and directory).",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. fsync added for JSON and checkpoints. Not testable without cutting power.",
+   "patch": "51e4734",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-D13d"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LU-09",
+   "source": "Luna second review",
+   "source_ref": "new defect 9 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "smoke.json itself is written non-atomically.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Temporary file, fsync, rename. Every final smoke wrote its report through it.",
+   "patch": "51e4734",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "SMOKE-H2"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LU-P02",
+   "source": "Luna second review",
+   "source_ref": "table A: F02 PARTIAL",
+   "severity": "LOW",
+   "class": "readout",
+   "description": "reuse_table.py content units not filtered under --no-capped.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "See NQ-F02.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NQ-F02"
+   ],
+   "regression_of": [],
+   "rationale": "Standard-mode tables are the ones cited.",
+   "mitigation": "--no-capped content columns are not cited."
+  },
+  {
+   "id": "LU-P10",
+   "source": "Luna second review",
+   "source_ref": "table A: F10 PARTIAL",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "serial_gate.py TOCTOU / global lock remains.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "See NQ-F10b.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NQ-F10b"
+   ],
+   "regression_of": [],
+   "rationale": "Single releaser on the serial machine.",
+   "mitigation": "See NQ-F10b."
+  },
+  {
+   "id": "LU-P24",
+   "source": "Luna second review",
+   "source_ref": "table A: F24 PARTIAL",
+   "severity": "LOW",
+   "class": "readout",
+   "description": "reuse_table.py unit weighting / content filtering incomplete.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "See NQ-F24b, NQ-F02.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NQ-F24b",
+    "NQ-F02"
+   ],
+   "regression_of": [],
+   "rationale": "See NQ-F24b.",
+   "mitigation": "See NQ-F24b."
+  },
+  {
+   "id": "LU-P32",
+   "source": "Luna second review",
+   "source_ref": "table A: F32 PARTIAL",
+   "severity": "LOW",
+   "class": "readout",
+   "description": "interp_ckpt.py writes its report before validating alphas.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "See NQ-F32.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NQ-F32"
+   ],
+   "regression_of": [],
+   "rationale": "Harmless.",
+   "mitigation": "None needed."
+  },
+  {
+   "id": "LU-D4",
+   "source": "Luna second review",
+   "source_ref": "section 4 (historical control command)",
+   "severity": "MEDIUM",
+   "class": "experiment",
+   "description": "The exact historical command of the replay-only control was not in the bundle: equivalence of the control pair not strictly checked.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Checked on the worker: A0K = base options + --donor-share 0 --batch-size 4 with revision-2 defaults (multiplier 4), EMA parent; the bridge control passes the same explicitly.",
+   "patch": "none: verification only",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "BRIDGE-ENTRIES"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-01",
+   "source": "own discovery",
+   "source_ref": "smoke 11:06",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "Anchor teacher could not be built: add_language on the student mutated the parent checkpoint's encoder configuration.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Reproduced on the CPU (old path fails as in the smoke). Encoders are built on a private copy of the configuration.",
+   "patch": "1d07427",
+   "regression_tests": [
+    "tests/test_objective3.py::test_adding_a_language_to_the_student_leaves_the_parent_configuration_loadable"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-02",
+   "source": "own discovery",
+   "source_ref": "smoke 11:26",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "The first smoke check demanded bit-identical tensors after a resume on the GPU; two straight runs already differ by 1e-7.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Measured (straight runs differ at step 3 with equal generator states). The criterion is the spread of three straight runs; bit-exactness is decided on the CPU.",
+   "patch": "ef96475, c324911",
+   "regression_tests": [
+    "tests/test_smoke_check.py::test_sound_runs_pass"
+   ],
+   "mutation_tests": [
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_two_runs_only]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "CPU-HYBRID2"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-03",
+   "source": "own discovery",
+   "source_ref": "smoke 11:26",
+   "severity": "LOW",
+   "class": "check",
+   "description": "The smoke compared the stored loss-weight tensors with the raw parent while the trainer loads the EMA weights (false difference 0.0076).",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Comparison against the weights actually loaded; 0.0 on every final smoke.",
+   "patch": "ef96475, c324911",
+   "regression_tests": [
+    "tests/test_smoke_check.py::test_sound_runs_pass"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "SMOKE-H2",
+    "SMOKE-F3W1"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-04",
+   "source": "own discovery",
+   "source_ref": "smoke check 11:47 (regression of my own correction)",
+   "severity": "HIGH",
+   "class": "check",
+   "description": "Transcribing the revision-2 acceptance I added an absolute 'within 1e-4' branch: a weakening that would pass broken resumes.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Same as NA-D02 (found independently by both reviewers and the owner). Withdrawn.",
+   "patch": "c324911",
+   "regression_tests": [
+    "tests/test_smoke_check.py::test_sound_runs_pass"
+   ],
+   "mutation_tests": [
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_ema]",
+    "tests/test_smoke_check.py::test_every_silent_failure_is_caught[break_adam]"
+   ],
+   "execution_evidence": [
+    "SMOKE-H2"
+   ],
+   "overlaps": [
+    "NA-D02"
+   ],
+   "regression_of": [
+    "OWN-02"
+   ],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-05",
+   "source": "own discovery",
+   "source_ref": "smoke 12:28 (regression of the D-08 correction)",
+   "severity": "HIGH",
+   "class": "trainer",
+   "description": "The new resume validation compared the stored (parsed) twin pairs with the command-line string and refused every resume.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Seen in the smoke and in both CPU experiments. The checkpoint stores the locked options as given; valid resumes run bit-exactly on the CPU.",
+   "patch": "8237090",
+   "regression_tests": [
+    "tests/test_objective3.py::test_resume_validation_compares_the_options_as_given"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "CPU-HYBRID2",
+    "CPU-FLAT2",
+    "SMOKE-H2"
+   ],
+   "overlaps": [],
+   "regression_of": [
+    "NA-D08"
+   ],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-06",
+   "source": "own discovery",
+   "source_ref": "process 13:01",
+   "severity": "MEDIUM",
+   "class": "process",
+   "description": "A smoke (R9d-ACQ3-SMOKE-FLAT1) ran across a deployment: its runs used two code revisions; its PASS is not counted.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "The bridge preflight pins the digest of SOURCES.sha256; the ledger gate compares the sources recorded by every evidence run with the deployed files.",
+   "patch": "791261e, ledger gate",
+   "regression_tests": [
+    "tests/test_audit_ledger.py::test_gate_refuses_evidence_from_another_revision"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-07",
+   "source": "own discovery",
+   "source_ref": "process 13:21",
+   "severity": "MEDIUM",
+   "class": "process",
+   "description": "The bridge was queued behind file gates before all findings were reconciled in one place (owner's concern); stopped at 13:24 before any training.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "R10c-FLAT-A4K-TRAIN ended FAILED rc 143 while waiting (deliberate stop, no run directory); the other entries are HELD. Release now goes through this ledger's gate.",
+   "patch": "ledger gate",
+   "regression_tests": [
+    "tests/test_audit_ledger.py::test_gate_refuses_an_unresolved_blocking_finding"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-08",
+   "source": "own discovery",
+   "source_ref": "serial gate start 10:xx",
+   "severity": "LOW",
+   "class": "queue / ops",
+   "description": "The serial gate crashed at start on an order file with an empty path prefix.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Order file rewritten with absolute paths; a missing queue file no longer kills the gate.",
+   "patch": "3435b28",
+   "regression_tests": [
+    "tests/test_serial_gate.py::test_missing_queue_file_is_an_empty_lane"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [
+    "NQ-F23"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-09",
+   "source": "own discovery",
+   "source_ref": "split dry run 10:22",
+   "severity": "MEDIUM",
+   "class": "readout",
+   "description": "SELECT / REPORT split degenerate: the panels were built by smallest unsalted sha256, so every digest started with 0.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_READOUT"
+   ],
+   "verification": "Salted hash; halves hold 42:30 q tokens on the real panel. Rule amended before any result was read.",
+   "patch": "79ad7f6",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_split_halves_are_both_populated_and_disjoint"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO",
+    "ENDPOINTS"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-10",
+   "source": "own discovery",
+   "source_ref": "readout 11:10",
+   "severity": "MEDIUM",
+   "class": "readout",
+   "description": "split_table.py printed empty Kabyle columns for evaluations written with the scorer's earlier token schema.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_READOUT"
+   ],
+   "verification": "Both schemas read; the endpoint check gives identical metrics from a legacy and a current file of the same model.",
+   "patch": "1d07427, 3435b28",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_split_table_reads_both_token_schemas_and_skips_unscored_legacy_tokens"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO",
+    "ENDPOINTS"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-11",
+   "source": "own discovery",
+   "source_ref": "reuse table 09:40",
+   "severity": "LOW",
+   "class": "readout",
+   "description": "Reuse table printed del 0.000 (missing key).",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "See RV-09.",
+   "patch": "889aeff",
+   "regression_tests": [
+    "tests/test_reuse_table.py::test_deletion_rate_comes_from_count_and_reference_length"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [
+    "RV-09"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-12",
+   "source": "own discovery",
+   "source_ref": "smoke evidence 13:20",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "The absolute backbone cap of the smoke (5.0e-7 = 5 % of one lr step) lies inside the measured spread among identical straight runs (up to 9.8e-7): a correct resume can fail it by chance.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Measured (table in VERIFICATION.md 13:20). Final smokes passed at 3.9e-7 (hybrid) and 6.0e-8 (flat).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Owner 2026-12-10: thresholds are not relaxed retrospectively.",
+   "mitigation": "A failure on the cap alone is recorded as a failure; a replacement criterion (several resumes from one checkpoint against several straight runs) would be validated separately before use."
+  },
+  {
+   "id": "OWN-13",
+   "source": "own discovery",
+   "source_ref": "records 13:10",
+   "severity": "MEDIUM",
+   "class": "documentation",
+   "description": "I wrote that the CPU result shows the GPU differences 'are run-to-run arithmetic, not a state that is not restored': more than the evidence supports.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Corrected in VERIFICATION.md (13:20) at the owner's request; the ledger carries the residual as OWN-14.",
+   "patch": "013861d",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "RECORDS"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-14",
+   "source": "own discovery",
+   "source_ref": "residual of NA-I10",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "CPU bit-exact resume plus GPU differences within the measured spread are consistent with CUDA nondeterminism; they do not exclude a restoration defect that exists only on the GPU path.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Stated as such (owner's wording).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-I10"
+   ],
+   "regression_of": [],
+   "rationale": "A GPU-only defect cannot be excluded without deterministic CUDA execution, which is a separate experiment.",
+   "mitigation": "The GPU smoke bounds its size: equal CUDA generator states, optimiser step counts and structure, tensors within 3x the straight-run spread and 5 % of an lr step, every logged term within the spread. Proposed, not run: 6 vs 3+3 steps with torch.use_deterministic_algorithms."
+  },
+  {
+   "id": "OWN-15",
+   "source": "own discovery",
+   "source_ref": "dry run 13:15",
+   "severity": "LOW",
+   "class": "queue / ops",
+   "description": "Lane dgx2r9y shows an entry RUNNING since 09:54 that does not use the GPU (stale or hung).",
+   "status": "OPEN",
+   "blocks": [],
+   "verification": "Seen in the read-only dry run of the worker correction. Not touched; to be examined in the maintenance window of NA-D05. Worker 2, not the bridge machine.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "OWN-16",
+   "source": "own discovery",
+   "source_ref": "readout 13:18",
+   "severity": "LOW",
+   "class": "process",
+   "description": "A peer-synced evaluation was read while its files were still arriving (partial table for one EMA readout).",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_READOUT"
+   ],
+   "verification": "Readouts are taken only from directories whose results.json reports a passing status; the affected row was re-read after completion (ACQ_READOUT 13:25).",
+   "patch": "none: procedure",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_wait_files_passes_only_on_a_passing_status"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-17",
+   "source": "own discovery",
+   "source_ref": "ledger build 13:35",
+   "severity": "LOW",
+   "class": "check",
+   "description": "Operations and readout tests assume the repository layout and cannot run on the workers: their evidence is produced on the development machine.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "True.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Deploying the repository test tree to the workers is new infrastructure.",
+   "mitigation": "The repository evidence file records the commit and the tests; the gate requires that commit to be the ledger's."
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+"""Pure-Python checks of the small gate / readout tools touched by the R3 audit (ledger ids in each test name's
+comment): wait_files.sh (NA-D04, NQ-F28), qretry.py (NA-D11), split_table.py (NQ-F05, NQ-F18, NQ-F25, OWN-09, OWN-10)
+and the one-off rewire helper (NQ-F11)."""
+import importlib.util
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+V3 = ROOT / "experiments" / "r9" / "v3"
+
+
+def sh(*args):
+    return subprocess.run(["bash", str(V3 / "wait_files.sh"), *map(str, args)], capture_output=True, text=True).returncode
+
+
+def test_wait_files_passes_only_on_a_passing_status(tmp_path):                      # NA-D04, NQ-F28
+    for name, body in (("ok", '{"status": "COMPLETE"}'), ("failed", '{"status": "SCORING_FAILED"}'), ("torn", '{"status":'),
+                       ("nostatus", '{"x": 1}'), ("empty", "")):
+        (tmp_path / f"{name}.json").write_text(body)
+    assert sh(2, tmp_path / "ok.json") == 0
+    assert sh(2, tmp_path / "failed.json") == 8                                     # a failed gate ends the wait at once
+    assert sh(2, tmp_path / "ok.json", tmp_path / "failed.json") == 8
+    for missing in ("torn", "nostatus", "empty", "absent"):
+        assert sh(1, tmp_path / "ok.json", tmp_path / f"{missing}.json") == 7, missing   # never "present"
+    assert sh(2) == 2                                                               # an empty list is not a pass
+
+
+def qretry(queue, *ids):
+    return subprocess.run([sys.executable, str(ROOT / "experiments" / "r9" / "qretry.py"), str(queue), "test", *ids], capture_output=True, text=True)
+
+
+def test_qretry_never_releases_a_hold_and_returns_gated_entries_behind_their_gate(tmp_path):    # NA-D11
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([{"id": "HELD", "status": "HELD", "held_reason": "AUDIT"},
+                             {"id": "GATED", "status": "FAILED", "gate": "released_by_gate:SERIAL", "run_id": "r", "blocked_reason": "x", "blocked_origin": "dependency"},
+                             {"id": "PLAIN", "status": "FAILED", "run_id": "r", "taxonomy": "TECHNICAL_FAILURE"}]))
+    assert qretry(q, "HELD").returncode != 0
+    assert json.loads(q.read_text())[0] == {"id": "HELD", "status": "HELD", "held_reason": "AUDIT"}
+    assert qretry(q, "GATED", "PLAIN").returncode == 0
+    e = {x["id"]: x for x in json.loads(q.read_text())}
+    assert e["GATED"]["status"] == "HELD" and e["GATED"]["held_reason"] == "SERIAL" and "gate" not in e["GATED"]
+    assert "blocked_reason" not in e["GATED"] and "blocked_origin" not in e["GATED"] and len(e["GATED"]["history"]) == 1
+    assert e["PLAIN"]["status"] == "PENDING" and "taxonomy" not in e["PLAIN"] and e["PLAIN"]["history"][0]["status"] == "FAILED"
+
+
+def test_rewire_helper_refuses_to_run(tmp_path):                                    # NQ-F11
+    r = subprocess.run([sys.executable, str(ROOT / "experiments" / "r9" / "ops" / "rewire_smoke_hybrid2_20261210.py"), str(tmp_path / "q.json")],
+                       capture_output=True, text=True)
+    assert r.returncode != 0 and "must not be run" in r.stderr and not list(tmp_path.iterdir())
+
+
+spec = importlib.util.spec_from_file_location("split_table", V3 / "split_table.py")
+st = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(st)
+
+
+def write_eval(d, tokens, frames=None):
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "kab_tokens.jsonl").write_text("".join(json.dumps(t, ensure_ascii=False) + "\n" for t in tokens), encoding="utf-8")
+    if frames is not None:
+        (d / "kab").mkdir(exist_ok=True)
+        (d / "kab" / "results.json").write_text(json.dumps({"records": [{"filename": f, "seed": 1, "condition": "c", "frames": n} for f, n in frames]}))
+
+
+def test_split_halves_are_both_populated_and_disjoint():                            # OWN-09
+    names = [f"common_voice_kab_{i}" for i in range(400)]
+    halves = [st.half(n) for n in names]
+    assert 120 < halves.count("SELECT") < 280 and set(halves) == {"SELECT", "REPORT"}
+    assert all(st.half(n) == h for n, h in zip(names, halves))                      # deterministic
+
+
+def test_split_table_reads_both_token_schemas_and_skips_unscored_legacy_tokens(tmp_path):    # NQ-F05, OWN-10
+    legacy = [{"role": "upb", "filename": "a", "pair": "q|k", "member": "marked", "judged_marked": True, "flags": "present"},
+              {"role": "upb", "filename": "a", "pair": "q|k", "member": "marked", "judged_marked": None, "flags": "present"},
+              {"role": "upb", "filename": "a", "pair": "q|k", "member": "marked", "judged_marked": True, "flags": "absent"},
+              {"role": "upb", "filename": "a", "pair": "q|k", "member": "plain", "judged_marked": False, "flags": "present"},
+              {"role": "upb", "filename": "a", "pair": "ðˤ|ð", "member": "marked", "judged_marked": True, "flags": "present"}]
+    current = [{"rec": "token", "role": "reference", "filename": "a", "sym": "q", "status": "ok", "scores": {"q|k": 1.0}},
+               {"rec": "token", "role": "upb", "filename": "a", "sym": "q", "status": "ok", "scores": {"q|k": 1.0}},
+               {"rec": "token", "role": "upb", "filename": "a", "sym": "q", "status": "flagged_not_scored", "scores": {"q|k": 1.0}},
+               {"rec": "token", "role": "upb", "filename": "a", "sym": "k", "status": "ok", "scores": {"q|k": -1.0}},
+               {"rec": "token", "role": "upb", "filename": "a", "sym": "ðˤ", "status": "ok", "scores": {"ðˤ|ð": 2.0}}]
+    for name, rows in (("legacy", legacy), ("current", current)):
+        write_eval(tmp_path / name, rows)
+        k = st.kab(str(tmp_path / name), "ALL")
+        assert k["q|k"]["n"] == (1, 1) and k["q|k"]["recall"] == 1.0 and k["q|k"]["fa"] == 0.0, name
+        assert k["ðˤ|ð"]["n"] == (1, 0), name
+    assert "ðˤ|ð" in st.CONTRASTS                                                    # NQ-F25: the held-out contrast is printed
+    assert st.kab(str(tmp_path / "absent"), "ALL") == {} and st.preserve(str(tmp_path / "absent"), "ALL")["mean"] is None
+
+
+def test_same_contract_check_does_not_count_missing_frame_counts_as_identical(tmp_path):    # NQ-F18
+    write_eval(tmp_path / "a", [], frames=[("x", 10), ("y", None), ("z", 7)])
+    write_eval(tmp_path / "b", [], frames=[("x", 10), ("y", None), ("z", 8)])
+    fa, fb = st.frames(str(tmp_path / "a")), st.frames(str(tmp_path / "b"))
+    keys = set(fa["kab"]) & set(fb["kab"])
+    same = sum(fa["kab"][k] is not None and fa["kab"][k] == fb["kab"][k] for k in keys)
+    assert same == 1 and len(keys) == 3
+
+
+def test_qrelease_releases_only_against_a_passing_gate_for_this_ledger(tmp_path):    # OWN-07
+    import hashlib
+    q, gate, ledger = tmp_path / "q.json", tmp_path / "gate.json", tmp_path / "ledger.json"
+    ledger.write_text('{"findings": []}')
+    sha = hashlib.sha256(ledger.read_bytes()).hexdigest()
+    entries = [{"id": "R10-A", "status": "HELD", "held_reason": "LEDGER: release only through the audit-ledger gate"},
+               {"id": "OTHER", "status": "HELD", "held_reason": "SERIAL"}]
+    q.write_text(json.dumps(entries))
+
+    def release(*ids):
+        return subprocess.run([sys.executable, str(ROOT / "experiments" / "r9" / "qrelease.py"), str(q), str(gate), "R10_RELEASE", str(ledger), "LEDGER", *ids],
+                              capture_output=True, text=True).returncode
+
+    for bad in ({"status": "FAILED", "stage": "R10_RELEASE", "evidence_checked": True, "ledger_sha256": sha},
+                {"status": "COMPLETE", "stage": "C5", "evidence_checked": True, "ledger_sha256": sha},
+                {"status": "COMPLETE", "stage": "R10_RELEASE", "evidence_checked": False, "ledger_sha256": sha},
+                {"status": "COMPLETE", "stage": "R10_RELEASE", "evidence_checked": True, "ledger_sha256": "0" * 64}):
+        gate.write_text(json.dumps(bad))
+        assert release("R10-A") != 0 and json.loads(q.read_text()) == entries, bad
+    gate.write_text(json.dumps({"status": "COMPLETE", "stage": "R10_RELEASE", "evidence_checked": True, "ledger_sha256": sha, "generated_at": "t"}))
+    assert release("OTHER") != 0 and release("R10-A", "OTHER") != 0 and json.loads(q.read_text()) == entries    # a hold of another kind
+    assert release("R10-A") == 0
+    e = json.loads(q.read_text())
+    assert e[0]["status"] == "PENDING" and "held_reason" not in e[0] and e[0]["releases"][0]["gate"]["stage"] == "R10_RELEASE" and e[1] == entries[1]

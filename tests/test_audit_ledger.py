@@ -1,0 +1,136 @@
+"""The audit ledger's consistency rules and release gate (experiments/r9/v3/audit_ledger.py): the gate must refuse a
+stage while a blocking finding is unresolved, while the ledger is inconsistent, or while the evidence on disk is
+missing, failing or produced by another code revision."""
+import copy
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("audit_ledger", ROOT / "experiments" / "r9" / "v3" / "audit_ledger.py")
+al = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(al)
+T = "tests/test_x.py::test_it"
+
+
+def world(tmp_path):
+    """A deployed tree with one source file, passing test evidence and one run, and a ledger that points at it."""
+    v3 = tmp_path / "v3"; (v3 / "upbn").mkdir(parents=True)
+    (v3 / "upbn" / "acquire3.py").write_text("code 1\n")
+    file_digest = hashlib.sha256(b"code 1\n").hexdigest()
+    (v3 / "SOURCES.sha256").write_text(f"{file_digest}  upbn/acquire3.py\n")
+    digest = al.sha256(str(v3 / "SOURCES.sha256"))
+    ev = tmp_path / "runs" / "E"; (ev / "train").mkdir(parents=True)
+    (ev / "tests_worker.json").write_text(json.dumps({"status": "COMPLETE", "sources_digest": digest, "passed": [T], "mutations": {"m": "DETECTED"}}))
+    (ev / "tests_repo.json").write_text(json.dumps({"status": "COMPLETE", "git_commit": "abc", "passed": ["tests/test_y.py::test_ops"]}))
+    (ev / "smoke.json").write_text(json.dumps({"status": "COMPLETE"}))
+    (ev / "train" / "config.json").write_text(json.dumps({"sources": {"upbn/acquire3.py": file_digest}}))
+    base = {"source": "review", "source_ref": "D-1", "severity": "HIGH", "class": "trainer", "description": "d", "verification": "v", "patch": "c1"}
+    ledger = {"final_revision": {"sources_digest": digest, "sources_file": "v3/SOURCES.sha256", "repo_commit": "abc"}, "stages": ["R10", "LATER"],
+              "stage_evidence": {"R10": ["TW", "TR", "SMOKE"]},
+              "evidence": {"TW": {"kind": "tests", "where": "worker", "path": "runs/E/tests_worker.json"}, "TR": {"kind": "tests", "where": "repo", "path": "runs/E/tests_repo.json"},
+                           "SMOKE": {"kind": "run", "path": "runs/E/smoke.json", "config": "runs/E/train/config.json"}},
+              "findings": [{**base, "id": "A", "status": "VERIFIED", "blocks": ["R10"], "regression_tests": [T], "mutation_tests": ["mutation:m"], "execution_evidence": ["SMOKE"], "validated_revision": digest},
+                           {**base, "id": "B", "status": "REJECTED", "blocks": ["R10"], "rationale": "not a defect"},
+                           {**base, "id": "C", "status": "DEFERRED", "blocks": [], "rationale": "later", "mitigation": "guard"},
+                           {**base, "id": "D", "status": "OPEN", "blocks": ["LATER"], "verification": ""}]}
+    return ledger, str(tmp_path)
+
+
+def run(ledger, root, stage="R10"):
+    return al.gate(ledger, stage, root, "sha", "now")
+
+
+def test_gate_passes_when_every_blocking_finding_is_verified_on_the_final_revision(tmp_path):
+    ledger, root = world(tmp_path)
+    assert al.check(ledger) == []
+    res = run(ledger, root)
+    assert res["status"] == "COMPLETE" and res["deferred_non_blocking"] == [{"id": "C", "rationale": "later", "mitigation": "guard"}]
+    assert run(ledger, root, "LATER")["status"] == "FAILED"            # the open finding blocks its own stage, not this one
+    assert run(ledger, None)["status"] == "FAILED"                     # without the evidence on disk the gate never passes
+
+
+def test_gate_refuses_an_unresolved_blocking_finding(tmp_path):
+    for status in ("OPEN", "CONFIRMED", "PATCHED", "DEFERRED"):
+        ledger, root = world(tmp_path / status)
+        f = ledger["findings"][0]
+        f.update(status=status, rationale="r", mitigation="m")
+        res = run(ledger, root)
+        assert res["status"] == "FAILED" and [b["id"] for b in res["blocking_unresolved"]] == ["A"], status
+
+
+def test_patched_is_not_verified_and_verified_needs_proof_on_the_final_revision(tmp_path):
+    ledger, root = world(tmp_path)
+    f = ledger["findings"][0]
+    for change in ({"regression_tests": [], "mutation_tests": [], "execution_evidence": []}, {"validated_revision": "0" * 64}, {"verification": ""}, {"patch": ""}):
+        broken = copy.deepcopy(ledger); broken["findings"][0].update(change)
+        assert al.check(broken) and run(broken, root)["status"] == "FAILED", change
+    assert al.check(ledger) == [] and f["status"] == "VERIFIED"
+
+
+def test_ledger_consistency_rules(tmp_path):
+    ledger, _ = world(tmp_path)
+    cases = [lambda L: L["findings"].append(copy.deepcopy(L["findings"][0])),                       # duplicate id
+             lambda L: L["findings"][1].update(rationale=""),                                         # rejected without rationale
+             lambda L: L["findings"][2].update(mitigation=""),                                        # deferred without mitigation
+             lambda L: L["findings"][0].update(overlaps=["NOPE"]),                                    # dangling reference
+             lambda L: L["findings"][0].update(regression_of=["NOPE"]),
+             lambda L: L["findings"][0].update(execution_evidence=["NOPE"]),
+             lambda L: L["findings"][0].update(blocks=["NOPE"]),
+             lambda L: L["findings"][0].update(status="DONE"),
+             lambda L: L["findings"][0].update(regression_tests=["just a name"]),
+             lambda L: L["findings"][0].pop("severity")]
+    for i, mutate in enumerate(cases):
+        L = copy.deepcopy(ledger); mutate(L)
+        assert al.check(L), i
+
+
+def test_gate_refuses_evidence_from_another_revision(tmp_path):
+    ledger, root = world(tmp_path)
+    # the deployed file changes after the evidence was produced (a deployment across a gate run)
+    (Path(root) / "v3" / "upbn" / "acquire3.py").write_text("code 2\n")
+    assert any("differs from the final revision" in p for p in run(ledger, root)["evidence_problems"])
+    ledger, root = world(tmp_path / "b")
+    cfg = Path(root) / "runs" / "E" / "train" / "config.json"
+    cfg.write_text(json.dumps({"sources": {"upbn/acquire3.py": "0" * 64}}))                         # the run used another file
+    assert any("produced with another" in p for p in run(ledger, root)["evidence_problems"])
+    ledger, root = world(tmp_path / "c")
+    tw = Path(root) / "runs" / "E" / "tests_worker.json"
+    tw.write_text(json.dumps({"status": "COMPLETE", "sources_digest": "0" * 64, "passed": [T], "mutations": {"m": "DETECTED"}}))
+    assert any("not the final revision" in p for p in run(ledger, root)["evidence_problems"])
+    ledger, root = world(tmp_path / "d")
+    (Path(root) / "v3" / "SOURCES.sha256").write_text("changed\n")                                  # the source list itself
+    assert run(ledger, root)["status"] == "FAILED"
+
+
+def test_gate_refuses_missing_failing_or_incomplete_evidence(tmp_path):
+    ledger, root = world(tmp_path)
+    (Path(root) / "runs" / "E" / "smoke.json").write_text(json.dumps({"status": "FAILED"}))
+    assert run(ledger, root)["status"] == "FAILED"
+    ledger, root = world(tmp_path / "b")
+    (Path(root) / "runs" / "E" / "smoke.json").unlink()
+    assert run(ledger, root)["status"] == "FAILED"
+    ledger, root = world(tmp_path / "c")
+    tw = Path(root) / "runs" / "E" / "tests_worker.json"
+    tw.write_text(json.dumps({"status": "COMPLETE", "sources_digest": ledger["final_revision"]["sources_digest"], "passed": [], "mutations": {"m": "DETECTED"}}))
+    assert any("not in the passed list" in p for p in run(ledger, root)["evidence_problems"])        # the named test did not run
+    ledger, root = world(tmp_path / "d")
+    tw = Path(root) / "runs" / "E" / "tests_worker.json"
+    tw.write_text(json.dumps({"status": "COMPLETE", "sources_digest": ledger["final_revision"]["sources_digest"], "passed": [T], "mutations": {"m": "NOT_DETECTED"}}))
+    assert any("mutation:m" in p for p in run(ledger, root)["evidence_problems"])
+    ledger, root = world(tmp_path / "e")
+    (Path(root) / "runs" / "E" / "tests_repo.json").write_text(json.dumps({"status": "COMPLETE", "git_commit": "other", "passed": []}))
+    assert run(ledger, root)["status"] == "FAILED"
+
+
+def test_the_real_ledger_is_consistent_and_rendered():
+    path = ROOT / "reviews" / "20261210_neon_r3_audit" / "AUDIT_LEDGER.json"
+    ledger = json.load(open(path, encoding="utf-8"))
+    assert al.check(ledger) == []
+    assert (path.parent / "AUDIT_LEDGER.md").read_text(encoding="utf-8") == al.render(ledger)       # the rendered copy is current
+    ids = [f["id"] for f in ledger["findings"]]
+    assert len(ids) == len(set(ids)) >= 100
+    for f in ledger["findings"]:                                                                    # a regression carries its origin
+        if "regression" in f["source_ref"]:
+            assert f["regression_of"], f["id"]
