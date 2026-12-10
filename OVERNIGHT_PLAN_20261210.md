@@ -215,3 +215,34 @@ Queue-managed recovery end to end (LO-10), machine-level GPU mutual exclusion (L
 04 / 05 / 06 / 07 / 16 / 17 / 19 / 20, stale RUNNING entries (OWN-15), complete dry-run simulation; on isolated
 queues in temporary directories; independent review before any deployment; deployment only in a window with no
 active job (not tonight unless a lane is empty and the review is clean).
+
+---
+
+# Second addendum, 2026-12-10 18:00 UTC — donor arm with history noise (written before any of its results)
+
+**Stage `C4_DONOR`, trainer revision 4** (`v4/` beside the pinned revision 3; revision 3 + the same history noise in
+the margin pass, ledger NA-I03; with the option off revision 4 is bit-identical to revision 3 on the CPU, so
+revision-3 arms are valid controls). Appended to worker 1's lane, where the revision-4 evidence lives.
+
+Question: does history noise (σ 0.15 on the teacher-forced audio history, main AND margin pass) reduce exposure bias
+in a **donor** arm — the free-running failures that every continuation shows as frame caps, now known to be
+seed-dependent (second seed: 19-23/188 in arm and control) — without costing acquisition or preservation?
+
+Arm `R10-FLAT-A4K-HN` (seed 20261209, as `R10-FLAT-A4K`). Controls: `R10-FLAT-A4K` (same seed; seeds 2 and 3 for the
+spread), `R10-FLAT-A0-HN` (replay-only with history noise, stage C4), `R10-FLAT-A0`. Readouts: standard raw and EMA,
+plus guidance-1 preservation of the arm and of `R10-FLAT-A4K`.
+
+Criteria (fixed now; all read separately):
+- acquisition kept: q ≥ .50 with FA ≤ .06 and q within .08 of `R10-FLAT-A4K` (paired interval reported);
+- preservation at guidance 2 not worse than `R10-FLAT-A4K` by more than .010 (paired);
+- benefit: caps of the arm ≤ caps of `R10-FLAT-A4K` (same seed) on every panel AND guidance-1 preservation gap to
+  guidance 2 smaller by ≥ .02 than the control's, or fewer unscored / capped Kabyle files.
+Outcomes: benefit with acquisition kept → history noise is a candidate default for donor arms, to be replicated on
+the high-cap seed (seed 2) before any claim (one run is a direction); no benefit, no cost → not needed at this σ;
+acquisition lost (q < .40) → the noise interferes with the margin at this σ (a smaller σ is a morning decision, not
+automatic). Because seed 1 has few caps (2-6/188), a cap benefit may be unmeasurable on this seed: then INCONCLUSIVE
+on caps, and the seed-2 replication becomes the informative run (prepared, not queued: budget).
+
+Gate evidence (all on revision 4): tests and seven mutations on the worker, CPU equivalence with revision 3 (option
+off), CPU stop / resume (option on, measured margin noise on every step), GPU resume smoke, stage smoke (measured
+noise level on the margin pass of the real model; clean reference case), explicit-recipe check.

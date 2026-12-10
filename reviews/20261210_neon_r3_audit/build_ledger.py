@@ -461,6 +461,171 @@ add("OWN-30", OWN, "second part of the night 16:50 (first execution of the new t
     "VERIFIED", [], "Found by running the tool on a real evaluation before queueing anything. Both schemas are read as in split_table.py (scored tokens only); on R10-FLAT-A4K / R10-FLAT-A0 it reproduces the recorded readouts (q .62 / .00, zˤ .63 / .02). The real recordings' rates are printed beside each system.",
     "bc53054", ["tests/test_xz_table.py::test_current_scorer_schema_is_read_with_real_reference_rates_and_unscored_tokens_left_out"], [], ["TESTS-REPO"])
 
+
+# ---------------------------------------------------------------------------------------------------------------------
+# H. Evening of 2026-12-10: corrections of the open infrastructure findings (queue safeguards v3, NOT deployed), the two
+#    independent reviews of them and of trainer revision 4, and the status changes they justify. A status changes ONLY
+#    here: `amend` keeps the finding's description and appends to its verification text.
+DIGEST4 = "b007b63034cd3b09cbe666633f886e86acf8fd2a4aaa3b8f6ef081ba960e0415"    # sha256 of the deployed v4/SOURCES.sha256 (revision 4)
+QS = "tests/test_queue_safeguards_v3.py::"
+L3, NR4 = "Luna infrastructure review v3", "Neon revision-4 review"
+INFRA = "de78b33, f560073"
+
+
+def amend(fid, status, note, patch=None, tests=(), mutations=(), evidence=(), blocks=None, revision=None, rationale=None, mitigation=None, auto_verify=None):
+    f = next(x for x in F if x["id"] == fid)
+    f["status_history"] = f.get("status_history", []) + [f["status"]]
+    f["status"] = status
+    f["verification"] = (f["verification"] + " | 2026-12-10 evening: " + note).strip(" |")
+    if patch:
+        f["patch"] = (f["patch"] + ", " + patch).strip(", ")
+    f["regression_tests"] += list(tests); f["mutation_tests"] += list(mutations); f["execution_evidence"] += list(evidence)
+    if blocks is not None:
+        f["blocks"] = list(blocks)
+    if rationale:
+        f["rationale"] = rationale
+    if mitigation:
+        f["mitigation"] = mitigation
+    if auto_verify is not None:
+        f["auto_verify"] = list(auto_verify)
+    f.pop("validated_revision", None)
+    if status == "VERIFIED":
+        f["validated_revision"] = revision or DIGEST
+
+
+def add4(*a, **k):
+    """A finding verified on revision 4 (stages bound to it only)."""
+    add(*a, **k)
+    if F[-1]["status"] == "VERIFIED":
+        F[-1]["validated_revision"] = DIGEST4
+
+
+amend("LO-01", "VERIFIED", "The worker takes a machine-wide lock file (flock, inherited by the job's processes) before marking an entry RUNNING; the option is mandatory (or waived explicitly) and start_worker.sh passes one absolute path per machine. Two real workers on isolated queues never overlap GPU jobs; without the option they do (the test's own mutation). Residuals of the second review are their own findings (L3-02, L3-03).",
+      INFRA, [QS + "test_two_lanes_never_run_two_gpu_jobs_at_once_but_cpu_jobs_run_beside_them", QS + "test_without_the_gpu_lock_option_two_lanes_overlap", QS + "test_launcher_passes_the_machine_gpu_lock_and_the_worker_refuses_to_start_without_a_choice"], evidence=["TESTS-REPO"])
+amend("LO-02", "VERIFIED", "An entry re-opened by the reconciliation that carried a serial-gate release goes back to HELD behind that gate, marker removed.", INFRA,
+      [QS + "test_an_entry_released_by_a_serial_gate_is_reopened_behind_the_gate"], evidence=["TESTS-REPO"])
+amend("LO-04", "VERIFIED", "admission() requires every dependency to be final AND accepted; the PENDING, RUNNING and HELD cases are each tested with the dependent listed first.", INFRA,
+      [QS + "test_a_waiting_status_in_the_allow_list_does_not_admit"], evidence=["TESTS-REPO"])
+amend("LO-05", "VERIFIED", "qdryrun.py plays every outcome the worker can produce and computes `may_start`, an over-approximation of what any combination of outcomes can start; an exhaustive test plays every combination through the worker's own functions on small queues and requires inclusion.", INFRA,
+      [QS + "test_dry_run_simulates_every_outcome_and_requires_transitions", QS + "test_may_start_contains_every_entry_any_combination_of_outcomes_can_start"], evidence=["TESTS-REPO"])
+amend("LO-06", "VERIFIED", "`requires` transitions (artifact states by outcome and expect spec, pins, missing producers as hard blocks) are followed by the dry run.", INFRA,
+      [QS + "test_dry_run_simulates_every_outcome_and_requires_transitions", QS + "test_may_start_contains_every_entry_any_combination_of_outcomes_can_start"], evidence=["TESTS-REPO"])
+amend("LO-07", "VERIFIED", "qrecover.py refuses while a job of the lane lives (job lock, process group of the last job) and needs positive evidence that a RUNNING entry's job is dead (reboot after its start, dead group of that entry, attempt never created) or a recorded statement; a real job that outlived its killed worker kept the GPU lock, was not duplicated, and was recovered after it ended. Lane y of worker 2: resolved with qstale.py (OWN-15).", INFRA,
+      [QS + "test_a_job_that_outlives_its_worker_keeps_the_gpu_and_cannot_be_duplicated", QS + "test_a_worker_never_steps_over_a_running_lease_and_names_the_attempt_before_the_process"], evidence=["TESTS-REPO"])
+amend("LO-10", "VERIFIED", "Decided: the queue path RESUMES. qrecover.py leaves a revision-3 training in place when its last checkpoint matches its index and the pinned launcher continues from it. Executed end to end on the CPU with a real worker, launcher and trainer and simulated power cuts (cut after checkpoint 3; cut twice; cut before any checkpoint; checkpoint corrupted after the cut): every recovered run ended PASS through the queue with its dependent entry after it, bit-identical to the straight reference. Not covered: see LO-21.", INFRA,
+      [QS + "test_recovery_of_the_revision3_trainer_keeps_a_verified_checkpoint_and_moves_a_bad_one_aside"], evidence=["QUEUE-POWERCUT", "TESTS-REPO"])
+amend("LO-11", "DEFERRED", "The launcher itself is unchanged (pinned). Under the queue the checkpoint is verified against its index by qrecover.py before the entry is re-queued, and a mismatch moves the output aside (end-to-end scenario CORRUPT). The second review notes this is self-consistency of index and file (L3-07).",
+      rationale="The launcher is part of the pinned revisions 3 and 4; the trainer refuses a checkpoint of another parent / other options / a later step, and a torn file fails to load.",
+      mitigation="Queue-level digest check before every recovery (qrecover.py); direct launcher restarts remain a manual operation.")
+amend("LO-15", "VERIFIED", "qretry.py keeps the whole previous outcome in the history (result digest, artifact state, kill, verification, preflight fields).", INFRA,
+      [QS + "test_queue_editors_lock_the_resolved_path"], evidence=["TESTS-REPO"])
+amend("LO-16", "VERIFIED", "Every queue editor, the recovery tools and the worker resolve the queue path before locking, reading and writing (directory and final symlinks).", INFRA,
+      [QS + "test_queue_editors_lock_the_resolved_path", QS + "test_the_queue_is_read_and_written_through_a_final_symlink"], evidence=["TESTS-REPO"])
+amend("LO-17", "VERIFIED", "Malformed items (not an object, no id, no status, duplicate id) are quarantined by the worker, never run, counted in the heartbeat; a legacy FAILED entry without taxonomy stays a definitive failure (tested as intended). The other tools: L3-13.", INFRA,
+      [QS + "test_malformed_entries_never_run_and_never_crash"], evidence=["TESTS-REPO"])
+amend("LO-19", "VERIFIED", "serial_gate.py uses the worker's default allow-list (equality tested on the two sources).", INFRA,
+      [SG + "test_without_an_allow_list_the_gate_uses_the_workers_default"], evidence=["TESTS-REPO"])
+amend("LO-20", "PATCHED", "power_recover.sh starts a lane only when its recovery returned 0 (recovered) or 3 (worker alive) and logs an alert otherwise. Its test needs the flock command: it passed on the Linux worker (48 tests, log tmp_infra_v3/linux_tests_final.log) and is skipped on the development machine, so the repository evidence does not carry it: PATCHED, not VERIFIED.", INFRA)
+amend("LO-21", "CONFIRMED", "Narrowed: two recoveries on one directory (TWICE) and a checkpoint that no longer matches its index (CORRUPT) are now executed end to end, and a write cut before its rename is covered at unit level. Still not executed: a kill during the checkpoint write or rename itself, a partial queue write, lock files across a real boot (L3-19).")
+amend("NA-I12a", "VERIFIED", "serial_gate.py holds a singleton lock per ORDER file; a second instance exits 3. The ordering of workers and gate after a reboot is L3-08 (the gate is not part of a v3 deployment: the machine GPU lock gives the exclusion).", INFRA,
+      [SG + "test_a_second_gate_on_the_same_order_file_refuses"], evidence=["TESTS-REPO"])
+amend("NA-I12d", "REJECTED", "Read again: auto_retry.sh takes a non-blocking flock on its own lock file in its first lines and exits when another instance holds it, since its first commit (dd36f89).",
+      rationale="The guard the finding asks for exists in the script itself; power_recover.sh can start it any number of times.")
+amend("OWN-15", "VERIFIED", "Examined on worker 2: the lane's worker ended on 2026-12-09, no worker session, no living process, no result file. The entry (an RNG audit of the revision-2 trainer) was put on HOLD with qstale.py (reason recorded, queue file copied beside it first); the dry run of the lane shows nothing can start, and what releasing the hold would start.", INFRA,
+      [QS + "test_recovery_of_the_revision3_trainer_keeps_a_verified_checkpoint_and_moves_a_bad_one_aside", QS + "test_dry_run_reports_what_releasing_an_obsolete_hold_could_start"], evidence=["TESTS-REPO"])
+amend("OWN-29", "VERIFIED", "Tested; the second review's points on the authorisation file are L3-17 / L3-18.", tests=[QS + "test_budget_counts_interrupted_attempts_and_rejects_a_senseless_authorisation"], evidence=["TESTS-REPO"])
+amend("NA-I03", "VERIFIED", "Corrected in trainer revision 4 (v4/ beside the pinned revision 3): the margin pass takes the same history noise as the main pass, ONE draw shared by the true and the twin text, inputs only, nothing drawn when the option is off. Independent review (Neon) of the change: its findings are NR4-01..07. Evidence on revision 4: tests and mutations on the worker; with the option off a revision-4 run is bit-identical to a revision-3 run (CPU); stop / resume and rerun bit-identical with the option on (CPU), with the measured noise level on the margin pass logged on every step. The GPU resume smoke and the stage smoke of revision 4 are required evidence of stage C4_DONOR.",
+      "4abaddd, 204758a", [T3 + "test_contrast_history_noise_is_one_shared_draw_on_inputs_only_and_only_in_training", T3 + "test_contrast_without_history_noise_draws_exactly_what_revision3_drew"],
+      ["mutation:contrast_history_noise_ignored", "mutation:contrast_history_noise_per_text", "mutation:contrast_history_noise_on_targets", "mutation:contrast_history_noise_on_padding",
+       "mutation:contrast_history_noise_wrong_level_reported", "mutation:contrast_history_noise_in_eval", "mutation:contrast_history_noise_draws_when_off"],
+      ["R4-EQUIVALENCE", "CPU-RESUME-R4"], revision=DIGEST4)
+
+add("OWN-31", OWN, "second-seed readout 17:00 (regression of the LO-03 correction)", "HIGH", "readout", "readout_check.py (version 2) assumed one token inventory for every model; the Kabyle scorer writes no token record for a generated file it cannot align, so a VALID evaluation of a model with such files was refused (both evaluations of the second-seed control), and the morning tables would have listed its pairs as invalid.",
+    "VERIFIED", [READ], "Found on the first real evaluation with alignment abstentions. Identity is now: the same file records as the reference; identical token counts on the files both scorings aligned; no token for a file not marked scored; no scored file the reference cannot check; never its own reference. All four second-seed evaluations and the earlier ones pass; the files not scored are reported per evaluation.",
+    "de78b33, f560073", [OT + "test_token_identity_accounts_for_files_the_scorer_abstained_on", OT + "test_token_identity_counts_tokens_and_refuses_what_it_cannot_check"], [], ["TESTS-REPO"], regression_of=["LO-03"])
+add("OWN-32", OWN, "second-seed readout 17:00", "MEDIUM", "readout", "Survivorship in every Kabyle recall / false-alarm rate: tokens of generated files the scorer cannot align are in no rate, so a model whose worst outputs cannot be aligned is read on its surviving sentences (second-seed control: 11 of 200 files raw, 6 EMA; the donor arms and seed 1: none).",
+    "CONFIRMED", [], "Counted on the real exports. Not corrected in any number: the rates are what the scorer could measure. readout_check.py and xz_table.py now print the files not scored beside every system.",
+    mitigation="Read every rate with its count of unscored files; paired differences use common sentences. An abstention policy (e.g. an evaluation with more than N unscored files is INCONCLUSIVE for recall) would be a new acceptance criterion: proposed to the owner, not applied.")
+add("OWN-33", OWN, "second-seed readout 17:05", "MEDIUM", "documentation", "The bridge record read '30 -> 5 frame caps of 551 with the corrected trainer' as an improvement of the correction. It compared one seed of each trainer.",
+    "CONFIRMED", [], "The second seed has 36 of 551 caps in the donor arm and 29 in its replay-only control (seed 1: 5 and 2): the cap level depends on the seed of the continuation, with or without the donor. The claim is withdrawn in ACQ_READOUT.md (17:05); the earlier text is kept.",
+    mitigation="Caps are read per seed against the control of the same seed; stage EXTW (trimmed parent) and the third seed give more runs.")
+
+# Neon's review of revision 4 (NEON_R4_REVIEW.md)
+add4("NR4-01", NR4, "finding 1 (BLOCKER)", "BLOCKER", "check", "The test of 'nothing drawn when the option is off' compared the function with itself; the mutation that draws when off survived.",
+     "VERIFIED", [C4D], "Confirmed by the worker's own mutation run (NOT_DETECTED). The reference is now the list of revision 3's draws replayed in the test, in training and evaluation mode.", "204758a",
+     [T3 + "test_contrast_without_history_noise_draws_exactly_what_revision3_drew"], ["mutation:contrast_history_noise_draws_when_off"])
+add4("NR4-02", NR4, "finding 2 (BLOCKER)", "BLOCKER", "check", "The noise test looked at a loss that changes anyway (the extra draw shifts every later draw) and at a level computed from the draw, not from what the backbone gets; the 'ignored' mutation survived.",
+     "VERIFIED", [C4D], "Confirmed (NOT_DETECTED). The test now records the history tensor both texts receive: equal, valid frames noised at the reported level, padding untouched, clean when off or in evaluation mode; the level is measured on (history - clean history).", "204758a",
+     [T3 + "test_contrast_history_noise_is_one_shared_draw_on_inputs_only_and_only_in_training"], ["mutation:contrast_history_noise_ignored", "mutation:contrast_history_noise_wrong_level_reported", "mutation:contrast_history_noise_on_padding"])
+add4("NR4-03", NR4, "finding 3 (BLOCKER)", "BLOCKER", "check", "The per-text mutation drew inside the shared backbone draws, so both texts still got the same noise: it tested nothing.",
+     "VERIFIED", [C4D], "Confirmed (NOT_DETECTED). The mutation now gives the twin another history outside the shared draws.", "204758a",
+     [T3 + "test_contrast_history_noise_is_one_shared_draw_on_inputs_only_and_only_in_training"], ["mutation:contrast_history_noise_per_text"])
+add4("NR4-04", NR4, "finding 4 (HIGH)", "HIGH", "check", "The CPU validation script could end 0 on a failure, did not show that the option reaches the margin pass end to end, compared only the last checkpoint, and nothing covered the CUDA generator.",
+     "VERIFIED", [C4D], "Accepted. The script exits non-zero on any failed part, verifies both deployed revisions, compares checkpoints 3 and 6, requires the measured margin noise level on every step of the three resume runs. The CUDA path is the revision-4 GPU resume smoke (history noise and margin on) and the stage smoke (measured level on the real model): required evidence of the stage.", "204758a",
+     [], [], ["R4-EQUIVALENCE", "CPU-RESUME-R4"])
+add4("NR4-05", NR4, "finding 5 (MEDIUM)", "MEDIUM", "trainer", "Revisions 3 and 4 take the same options with another meaning (history noise + margin): a revision-3 checkpoint resumed under revision 4 would change the objective mid-run; a negative history noise was accepted.",
+     "VERIFIED", [C4D], "Accepted. The configuration records the margin's history regime; a run with both options refuses to continue a checkpoint without that record; negative values are refused.", "204758a",
+     [T3 + "test_resume_across_revisions_is_refused_when_the_margin_history_would_change"])
+add4("NR4-06", NR4, "finding 6 (MEDIUM)", "MEDIUM", "check", "No test of padding frames or of a frame fraction with the margin noise.",
+     "VERIFIED", [C4D], "Accepted: both are in the test (padding frames exactly untouched; frame fraction 0.25 with clean targets).", "204758a",
+     [T3 + "test_contrast_history_noise_is_one_shared_draw_on_inputs_only_and_only_in_training"], ["mutation:contrast_history_noise_on_padding", "mutation:contrast_history_noise_on_targets"])
+add("NR4-07", NR4, "finding 7 (LOW)", "LOW", "telemetry", "The measured level would be NaN on a batch without valid frames; the main pass logs no such level.",
+    "PATCHED", [], "Guarded (0.0 on an empty mask). No test builds an empty batch; the main pass's level is not logged (unchanged objective code of revision 3).", "204758a")
+
+# Luna's review of queue safeguards v3 (LUNA_INFRA_V3_REVIEW.md): verdict 'do not deploy as supplied'
+add("L3-01", L3, "finding 1 (BLOCKER)", "BLOCKER", "queue / ops", "No production launcher passed --gpu-lock: two v3 workers would only have taken per-lane locks.",
+    "VERIFIED", [W2], "True. The option is mandatory (or waived explicitly), start_worker.sh passes one absolute path per machine, the heartbeat records it.", "f560073",
+    [QS + "test_launcher_passes_the_machine_gpu_lock_and_the_worker_refuses_to_start_without_a_choice"], [], ["TESTS-REPO"])
+add("L3-02", L3, "finding 2 (BLOCKER)", "BLOCKER", "queue / ops", "A rolling deployment is unsafe: an old worker on another lane does not take the machine lock; an entry declared CPU-only can run a GPU command.",
+    "CONFIRMED", [W2], "True by construction. Not a code defect: a deployment must stop every worker of the machine first and start all lanes on v3 (no lane-by-lane upgrade). The dry run lists the entries declared CPU-only for inspection. The stop-the-world procedure is not written and not reviewed yet: the deployment stays blocked.")
+add("L3-03", L3, "finding 3 (BLOCKER)", "BLOCKER", "queue / ops", "Inherited lock descriptors are not process lifetime: a child started with closed descriptors, a detached or setsid process can drop the lock while it runs, or keep it for ever after escaping the group kill.",
+    "CONFIRMED", [W2], "True in general. The campaign's launchers wait for their children and start nothing detached (read: run_acq3_train.sh execs the trainer; run_acq_eval.sh waits for its scorers), and the process group of the last job is checked as a second sign. A supervised scope per job (cgroup) for termination and liveness is the complete answer: new infrastructure, an owner decision.")
+add("L3-04", L3, "finding 4 (HIGH)", "HIGH", "queue / ops", "RUNNING is saved before the process exists; a worker restart did not recover it and later entries could run past it.",
+    "VERIFIED", [W2], "True. A worker admits nothing while its own queue holds a RUNNING entry; start_worker.sh runs qrecover.py before every worker start; the attempt id is recorded at dispatch, so an attempt that never created its directory is recovered on that evidence.", "f560073",
+    [QS + "test_a_worker_never_steps_over_a_running_lease_and_names_the_attempt_before_the_process"], [], ["TESTS-REPO"])
+add("L3-05", L3, "finding 5 (HIGH)", "HIGH", "queue / ops", "The liveness check failed open: without a heartbeat a surviving job of an older worker looked dead and would be duplicated.",
+    "VERIFIED", [W2], "True. Recovery now needs positive evidence of death per entry (reboot after its start, the dead process group of THAT entry, an attempt that never started) or a recorded operator statement; the last job's identity is kept apart from the heartbeat a restarted worker overwrites.", "f560073",
+    [QS + "test_recovery_of_the_revision3_trainer_keeps_a_verified_checkpoint_and_moves_a_bad_one_aside", QS + "test_a_worker_never_steps_over_a_running_lease_and_names_the_attempt_before_the_process"], [], ["TESTS-REPO"])
+add("L3-06", L3, "finding 6 (HIGH)", "HIGH", "queue / ops", "A result written under the default {run_dir} path was invisible to recovery (the queue held the template); a same-second retry could reuse an attempt directory.",
+    "VERIFIED", [W2], "True. The resolved result path and a unique attempt id are stored at dispatch and read by qrecover.py; an attempt directory is never reused.", "f560073",
+    [QS + "test_a_worker_never_steps_over_a_running_lease_and_names_the_attempt_before_the_process"], [], ["TESTS-REPO"])
+add("L3-07", L3, "finding 7 (HIGH)", "HIGH", "trainer launcher", "The checkpoint check before a recovery is self-consistency of file and index, and the launcher does not re-check it before loading.",
+    "DEFERRED", [], "Partly true. Not self-evident from the review: the trainer refuses to resume a checkpoint of another parent, other options or a step beyond the run (acquire3 resume validation), and a torn file does not load.",
+    rationale="A trainer-written manifest re-validated by the launcher changes the pinned launcher and trainer: a new revision with its own validation, not justified for one night.", mitigation="Queue-level digest check (LO-11); resume validation in the trainer; nothing writes into a run directory between recovery and launch.", overlaps=["LO-11"])
+add("L3-08", L3, "finding 8 (HIGH)", "HIGH", "queue / ops", "power_recover.sh starts the workers and never the serial gate: after a reboot ordinary PENDING entries can start before a gated one.",
+    "DEFERRED", [], "True for a machine that still used the serial gate.", rationale="Under safeguards v3 the exclusion is the machine GPU lock; the serial gate only ordered lanes and is not part of a v3 deployment. Until then each machine runs ONE active campaign lane (list order).",
+    mitigation="No SERIAL hold in any campaign entry since 2026-12-10; the dry run lists held entries and what releasing them would start.", overlaps=["NA-I12a"])
+add("L3-09", L3, "finding 9 (HIGH)", "HIGH", "queue / ops", "The serial gate releases an entry whose dependency is still waiting (possible deadlock between ordered entries), ignores `requires`, and scans the queues without a lock.",
+    "DEFERRED", [], "True (read).", rationale="Same as L3-08: the gate is retired by the machine GPU lock and is not corrected further.", mitigation="Not used by any current entry; a v3 deployment procedure must not start it.", overlaps=["LO-01", "NQ-F10b"])
+add("L3-10", L3, "finding 10 (HIGH)", "HIGH", "queue / ops", "qretry.py retried verdicts and definitive blocks (FAIL, INCONCLUSIVE, a failed preflight or gate).",
+    "VERIFIED", [W2], "True. Only technical failures are retried; anything else needs a recorded override.", "f560073", [QS + "test_retry_is_for_technical_failures_only"], [], ["TESTS-REPO"])
+add("L3-11", L3, "finding 11 (HIGH)", "HIGH", "queue / ops", "The idempotent replay of qrelease could release a freshly held, edited entry under an old gate.",
+    "REJECTED", [], "Read against the code: the replay branch applies only to an entry that is NOT held (it reports it as already released and changes nothing). An entry held again with this stage's reason is released by the normal path, i.e. only against a gate file computed on the current ledger, which the gate job recomputes before calling the tool.",
+    rationale="No release happens in the replay branch. The preflight string check is a guard against mistakes of a trusted operator, not an authentication.")
+add("L3-12", L3, "finding 12 (MEDIUM)", "MEDIUM", "queue / ops", "The retry history is still not a complete attempt record (command, host, provenance).",
+    "DEFERRED", [], "True.", rationale="The history carries the attempt's run id; the attempt's provenance.json and the registry hold the rest.", mitigation="Run directories and the registry are never deleted.", overlaps=["LO-15"])
+add("L3-13", L3, "finding 13 (MEDIUM)", "MEDIUM", "queue / ops", "Malformed-entry handling stops at the worker: the other tools raise on a non-object or id-less item; the heartbeat did not carry the count.",
+    "PATCHED", [W2], "Partly corrected: qrecover.py and qstale.py skip non-objects, the heartbeat carries the count. qretry / qrelease / the serial gate still raise (they fail closed, changing nothing). No test of the tools on a malformed queue yet.", "f560073")
+add("L3-14", L3, "finding 14 (MEDIUM)", "MEDIUM", "queue / ops", "The worker resolved the queue path for the lock only: through a final symlink it locked one file and replaced another.",
+    "VERIFIED", [W2], "True. The path is resolved once for locks, reads and writes.", "f560073", [QS + "test_the_queue_is_read_and_written_through_a_final_symlink"], [], ["TESTS-REPO"])
+add("L3-15", L3, "finding 15 (HIGH)", "HIGH", "queue / ops", "qdryrun `may_start` was unsound: an entry hard-blocked at admission (missing dependency or producer) was not modelled as BLOCKED, so what accepts BLOCKED behind it was missed; duplicates were indexed before the quarantine.",
+    "VERIFIED", [W2], "True (the review's example reproduced). Corrected and tested exhaustively over every outcome combination on small queues.", "f560073",
+    [QS + "test_may_start_contains_every_entry_any_combination_of_outcomes_can_start"], [], ["TESTS-REPO"], regression_of=["LO-05"])
+add("L3-16", L3, "finding 16 (HIGH)", "HIGH", "readout", "The corrected token identity was weaker than stated: counts collapsed in a set, an evaluation scored on files the reference did not score could not be checked, two earlier-schema sides needed only an intersection, the schema was read off a reference record, a directory could be its own reference.",
+    "VERIFIED", [READ], "True. Counts are compared, unverifiable files and an empty common set are problems, two earlier-schema sides must be equal, reference records are skipped before the schema is read, a directory is never its own reference (the morning tables check the reference against a second checked evaluation). Not adopted: an abstention policy (OWN-32, an acceptance criterion for the owner).", "f560073",
+    [OT + "test_token_identity_counts_tokens_and_refuses_what_it_cannot_check"], [], ["TESTS-REPO"], regression_of=["OWN-31"])
+add("L3-17", L3, "finding 17 (HIGH)", "HIGH", "queue / ops", "The budget guard did not count attempts cut by a power loss, and a stale peer snapshot hid the peer's later jobs.",
+    "VERIFIED", [], "True. Interrupted attempts are counted from the recovery record; the keeper stamps each snapshot and the guard charges the whole age of a snapshot older than 20 minutes; with the extended ceiling an unreadable peer refuses the stage.", "f560073",
+    [QS + "test_budget_counts_interrupted_attempts_and_rejects_a_senseless_authorisation"], [], ["TESTS-REPO"], regression_of=["OWN-29"])
+add("L3-18", L3, "finding 18 (HIGH)", "HIGH", "queue / ops", "The authorisation file is not authenticated; it accepted a non-finite ceiling and a negative margin.",
+    "VERIFIED", [], "The validation part is corrected and tested (finite ceiling within a sane bound, non-negative margin). A signed record is not adopted: the file is placed by the operator on the owner's machines after an owner authorisation recorded in the ledger (OWN-29) and in the plan; anyone who can write it can edit the queue itself.", "f560073",
+    [QS + "test_budget_counts_interrupted_attempts_and_rejects_a_senseless_authorisation"], [], ["TESTS-REPO"])
+add("L3-19", L3, "finding 19 (MEDIUM)", "MEDIUM", "check", "The power-cut end-to-end test is narrower than its claim: no cut during a checkpoint write or rename, no real boot with lock files on disk, no queue-write cut, no result already present, not through power_recover.sh / start_worker.sh, the launcher is the production one.",
+    "CONFIRMED", [], "True; the ledger states what was executed (LO-10) and what was not (LO-21). The launcher under test IS the pinned production launcher on purpose. power_recover.sh has its own test with stubbed tools (Linux).", overlaps=["LO-21"])
+add("L3-20", L3, "finding 20 (HIGH)", "HIGH", "check", "The first v3 test file left the main deployment failures uncovered (launcher option, the PENDING dependency case, liveness without heartbeat, retry of verdicts, budget and readout tools, final symlink).",
+    "VERIFIED", [W2], "True, case by case. Each named gap has a test now (see L3-01, LO-04, L3-05, L3-10, L3-17, L3-16, L3-14). Still without a test: malformed queues in the editors (L3-13), a replayed release of an edited entry (L3-11, rejected).", "f560073",
+    [QS + "test_launcher_passes_the_machine_gpu_lock_and_the_worker_refuses_to_start_without_a_choice", QS + "test_retry_is_for_technical_failures_only", QS + "test_the_queue_is_read_and_written_through_a_final_symlink"], [], ["TESTS-REPO"])
+
 STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER, W2, HYB, C6ZF, C6ZH, EXT, EXTW, C4D, C6ZS, C5B, EXT2, C6ZA]
 STAGE_INCLUDES = {st: [R10, LATER] for st in NIGHT + NIGHT2 + [C6ZA]}       # amended 2026-12-10 16:30: stages independent of each other (OVERNIGHT_PLAN)
 EVIDENCE = {
@@ -503,6 +668,19 @@ for _name in ("C6S", "C6ZW2", "C5B"):
     EVIDENCE[f"STAGE-SMOKE-{_name}"] = {"kind": "peer_run", "path": f"runs/AUDIT-EVIDENCE/stage_smoke_{_name}.json"}
 for _st in NIGHT2:
     EVIDENCE[f"ARM-COMMANDS-{_st}"] = {"kind": "record", "sources_bound": True, "path": f"runs/AUDIT-EVIDENCE/arm_commands_{_st}.json"}
+# revision 4 (v4/ beside v3) and the queue-managed recovery
+REVISIONS = {"r4": {"sources_digest": DIGEST4, "sources_file": "v4/SOURCES.sha256"}}
+STAGE_REVISION = {C4D: "r4"}
+STAGE_INCLUDES[C4D] = [R10, LATER]
+EVIDENCE.update({
+    "QUEUE-POWERCUT": {"kind": "peer_run", "path": "peer/runs/AUDIT-EVIDENCE/queue_powercut_FLATQ2.json"},
+    "TESTS-WORKER-R4": {"kind": "tests", "where": "worker", "revision": "r4", "path": "runs/AUDIT-EVIDENCE/tests_worker_v4.json"},
+    "R4-EQUIVALENCE": {"kind": "record", "sources_bound": True, "revision": "r4", "path": "runs/AUDIT-EVIDENCE/r4_equivalence_HYB2.json"},
+    "CPU-RESUME-R4": {"kind": "run", "revision": "r4", "path": "runs/ACQ3-CPURESUME-R4HYB2A/cpu_resume.json", "config": "runs/ACQ3-CPURESUME-R4HYB2A/train/config.json"},
+    "SMOKE-R4": {"kind": "run", "revision": "r4", "path": "runs/ACQ3-SMOKE-R4FA/smoke.json", "config": "runs/ACQ3-SMOKE-R4FA/train/config.json"},
+    "STAGE-SMOKE-C4D": {"kind": "peer_run", "revision": "r4", "path": "runs/AUDIT-EVIDENCE/stage_smoke_C4D.json"},
+    "ARM-COMMANDS-C4_DONOR": {"kind": "record", "sources_bound": True, "revision": "r4", "path": "runs/AUDIT-EVIDENCE/arm_commands_C4_DONOR.json"}})
+STAGE_EVIDENCE[C4D] = ["TESTS-WORKER-R4", "R4-EQUIVALENCE", "CPU-RESUME-R4", "SMOKE-R4", "STAGE-SMOKE-C4D", "ARM-COMMANDS-C4_DONOR"]
 # the same evidence seen from worker 2: its own runs are local there, worker 1's arrive under peer/ (peer_sync)
 _P = "peer/runs/"
 EVIDENCE_BY_WORKER = {"w2": {
@@ -518,7 +696,7 @@ EVIDENCE_BY_WORKER = {"w2": {
     "SAMPLER-KEYS": {"path": _P + "AUDIT-EVIDENCE/sampler_keys.json"}, "ENDPOINTS": {"path": _P + "AUDIT-EVIDENCE/endpoints.json"},
     "BRIDGE-ENTRIES": {"path": _P + "AUDIT-EVIDENCE/bridge_entries.json"}, "RECORDS": {"path": _P + "AUDIT-EVIDENCE/records.json"},
     "READOUT-ALL": {"path": _P + "AUDIT-EVIDENCE/readout_check_all.json"},
-    "ARM-COMMANDS-EXT": {"path": "runs/AUDIT-EVIDENCE/arm_commands_EXT.json"}}}
+    "ARM-COMMANDS-EXT": {"path": "runs/AUDIT-EVIDENCE/arm_commands_EXT.json"}, "QUEUE-POWERCUT": {"path": "runs/AUDIT-EVIDENCE/queue_powercut_FLATQ2.json"}}}
 
 
 def _tool():
@@ -534,12 +712,12 @@ AL_TOOL = _tool()
 def main() -> int:
     commit = sys.argv[1] if len(sys.argv) > 1 else json.load(open(HERE / "AUDIT_LEDGER.json"))["final_revision"]["repo_commit"]
     ledger = {"schema": "upb-audit-ledger/1", "subject": "revision-3 acquisition trainer, its preflight, launcher, queue tools and readout tools",
-              "sources": {"Neon quick code review": "NEON_QUICK_CODE_REVIEW.md", "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
+              "sources": {"Luna infrastructure review v3": "LUNA_INFRA_V3_REVIEW.md", "Neon revision-4 review": "NEON_R4_REVIEW.md", "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md", "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
                           "Luna second review": "LUNA_SECOND_REVIEW.md", "Luna operations review": "LUNA_OPS_REVIEW.md", "Neon training review (verified R2 defect)": "../20261210_neon_training_review/RECLASSIFICATION.md",
                           "own discovery": "VERIFICATION.md, ../20261209_r9_recovery/ACQ_READOUT.md"},
               "final_revision": {"sources_digest": DIGEST, "sources_file": "v3/SOURCES.sha256", "repo_commit": commit,
                                  "repo_tree_digest": AL_TOOL.tree_digest(str(HERE.parents[1]), ["scripts/queue_worker.py", "experiments/r9", "tests"])},
-              "stages": STAGES, "stage_includes": STAGE_INCLUDES, "stage_evidence": STAGE_EVIDENCE, "evidence_by_worker": EVIDENCE_BY_WORKER, "evidence": EVIDENCE, "findings": F}
+              "revisions": REVISIONS, "stage_revision": STAGE_REVISION, "stages": STAGES, "stage_includes": STAGE_INCLUDES, "stage_evidence": STAGE_EVIDENCE, "evidence_by_worker": EVIDENCE_BY_WORKER, "evidence": EVIDENCE, "findings": F}
     (HERE / "AUDIT_LEDGER.json").write_text(json.dumps(ledger, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     rc = subprocess.run([sys.executable, str(TOOL), "check", str(HERE / "AUDIT_LEDGER.json")]).returncode
     subprocess.run([sys.executable, str(TOOL), "render", str(HERE / "AUDIT_LEDGER.json"), str(HERE / "AUDIT_LEDGER.md")], check=True)
