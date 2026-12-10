@@ -4,6 +4,8 @@
 Per system and probed pair: recall on the marked phone AND false alarm on the plain twin (rate judged marked), token
 and sentence counts, 95 % interval by bootstrap over sentences. A pair whose pooled probe cell is not `validated` in
 the system's kab_probe.json is printed INCONCLUSIVE without a rate (an unvalidated cell is never a model verdict).
+When the export holds the real recordings of the panel sentences, the probe's rates on them are printed beside each
+system (ceiling of recall and floor of false alarm of this probe on these sentences).
 `--against REF`: paired differences (system minus REF) of recall and of false alarm over the sentences both systems
 hold, bootstrap over those sentences. An interval that contains 0 is not equivalence.
 
@@ -18,18 +20,33 @@ from collections import defaultdict
 B = 2000
 
 
-def load(d: str) -> tuple[dict, dict]:
-    """({pair: {member: {filename: [judged, ...]}}}, {pair: calibration status of the pooled cell})."""
-    toks: dict = defaultdict(lambda: {"marked": defaultdict(list), "plain": defaultdict(list)})
+def load(d: str) -> tuple[dict, dict, dict]:
+    """(generated tokens {pair: {member: {filename: [judged, ...]}}}, the same for the REAL reference recordings of
+    the panel when the export holds them, {pair: calibration status of the pooled cell}). Both token-export schemas
+    of the scorer are read, as in v3/split_table.py: only scored tokens count (status ok / flags present)."""
+    new = lambda: defaultdict(lambda: {"marked": defaultdict(list), "plain": defaultdict(list)})  # noqa: E731
+    toks, real = new(), new()
     for line in open(f"{d}/kab_tokens.jsonl", encoding="utf-8"):
-        if line.strip():
-            t = json.loads(line)
-            toks[t["pair"]][t["member"]][t["filename"]].append(1.0 if t["judged_marked"] else 0.0)
+        if not line.strip():
+            continue
+        t = json.loads(line)
+        dst = real if t.get("role") == "reference" else toks
+        if "rec" not in t and "member" in t:                # schema before 2026-12-10: one record per (token, pair)
+            if t.get("judged_marked") is not None and t.get("flags", "present") == "present":
+                dst[t["pair"]][t["member"]][t["filename"]].append(1.0 if t["judged_marked"] else 0.0)
+            continue
+        if t.get("rec") != "token" or t.get("status") != "ok":
+            continue
+        sym = t["sym"].replace("ː", "")
+        for pair, score in (t.get("scores") or {}).items():
+            marked, plain = pair.split("|")
+            if sym in (marked, plain):
+                dst[pair]["marked" if sym == marked else "plain"][t["filename"]].append(1.0 if score > 0 else 0.0)
     cal = {}
     for c in json.load(open(f"{d}/kab_probe.json", encoding="utf-8"))["cells"].values():
         if c["position"] == "*" and c["novelty"] == "all":
             cal.setdefault(c["pair"], set()).add(c["calibration"])
-    return toks, {p: ("validated" if s == {"validated"} else "/".join(sorted(s))) for p, s in cal.items()}
+    return toks, real, {p: ("validated" if s == {"validated"} else "/".join(sorted(s))) for p, s in cal.items()}
 
 
 def rate(by_item: dict, items: list[str]) -> float | None:
@@ -89,7 +106,7 @@ def main(argv: list[str]) -> int:
         print(f"reference {against} is not among the systems", file=sys.stderr)
         return 2
     res: dict = {"schema": "upb-xz-table/1", "pairs": pairs, "against": against, "systems": {}}
-    for lab, (toks, cal) in data.items():
+    for lab, (toks, real, cal) in data.items():
         res["systems"][lab] = {}
         for p in pairs:
             status = cal.get(p, "absent")
@@ -99,7 +116,10 @@ def main(argv: list[str]) -> int:
                 continue
             row = {"calibration": status, "recall": cell(toks[p]["marked"]), "false_alarm": cell(toks[p]["plain"])}
             line = f"{lab:22s} {p:6s} recall {fmt(row['recall'])}   twin FA {fmt(row['false_alarm'])}"
-            if against and lab != against and data[against][1].get(p) == "validated":
+            if real[p]["marked"] or real[p]["plain"]:           # the probe on the real recordings of the same sentences: its ceiling and floor here
+                row["real_recall"], row["real_false_alarm"] = cell(real[p]["marked"]), cell(real[p]["plain"])
+                line += f"   [real speech: recall {fmt(row['real_recall'])}, FA {fmt(row['real_false_alarm'])}]"
+            if against and lab != against and data[against][2].get(p) == "validated":
                 ref = data[against][0]
                 row["recall_minus_ref"], row["fa_minus_ref"] = paired(toks[p]["marked"], ref[p]["marked"]), paired(toks[p]["plain"], ref[p]["plain"])
                 line += f"   vs {against}: recall {fmt(row['recall_minus_ref'])}  FA {fmt(row['fa_minus_ref'])}"
