@@ -1,0 +1,13 @@
+Read-only adversarial review of a small trainer change ("revision 4"). Do not modify files.
+
+Context: `upbn/objective3.py` holds the objective of a TTS fine-tuning trainer. `native_loss3` is the main pass; `contrast_terms3` is a margin ("twin") pass on donor rows: the same audio is conditioned on the true text and on a "twin" text (one phone swapped) and a hinge asks the flow-matching error to be larger for the twin. Every random draw must be shared between the two texts. The main pass has optional noise on the teacher-forced audio history (`history_noise`: inputs only, targets clean, training mode only). Finding NA-I03: the contrast pass always used the CLEAN history, so a donor arm trained with history noise would see two different input distributions. Revision 4 (REVISION4.diff) adds `history_noise` to `contrast_terms3`: ONE draw shared by true and twin, inputs only, nothing drawn when the option is 0 (so revision 4 with the option off must be bit-identical to revision 3), and `upbn/acquire3.py` passes the option through. Tests added in tests/test_objective3.py; mutations added to the mutation harness; validate_v4.sh is the CPU validation (rev 3 vs rev 4 with the option off: bit-identical payload; stop/resume bit-exact with it on).
+
+Check, concretely:
+1. Is the noise really shared by both texts, applied to the backbone input only, never to `target`, never in eval mode? Any path (frame selection, `_backbone_z`, `assemble`, masks, padding frames, the voice prompt) where the clean history still leaks or the noise touches something else?
+2. Random-stream order: where the draw sits relative to `keep_voice`, the encoder snapshot/restore, the backbone snapshot/restore and the flow-head draws. Does it break any existing sharing (true vs twin), the resume determinism (is every generator that the draw uses checkpointed?), or the claim "no draw when 0"? Device / dtype of the draw (CPU vs CUDA generator) and whether `rng_snapshot` covers it.
+3. Is the scale consistent with the main pass (same formula, same mask)? Is `twin_history_rms` a correct measurement?
+4. Do the two new tests and the four mutations actually discriminate (name a broken implementation they would pass)?
+5. Does validate_v4.sh prove what it claims? What does it not cover?
+6. Anything in acquire3.py that must change with this (resume-locked options, config, telemetry, the anchor teacher, evaluation paths) and did not?
+
+Output: numbered findings with severity (BLOCKER/HIGH/MEDIUM/LOW), location, concrete failing scenario, minimal fix; then a one-paragraph verdict on whether a donor arm with history noise trained on this revision implements the intended experiment.

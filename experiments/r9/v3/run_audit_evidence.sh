@@ -28,11 +28,17 @@ MUT = {  # name: (text to replace, replacement, tests that must fail)
  "twin_fresh_dropout_draws": ("    rng_restore(state)\n    twin_emb = enc(twin_pack)", "    twin_emb = enc(twin_pack)", "contrast_shares_every_random_draw"),
  "margin_in_bare_units": ('    scale = float(getattr(model.flow, "p_equal", 1.0))', "    scale = 1.0", "contrast_margin_is_in_objective_units"),
  "contrast_history_noise_ignored": ("        c_history = normalized + c_delta", "        c_history = normalized", "contrast_history_noise_is_one_shared_draw"),
- "contrast_history_noise_per_text": ("        x, prefix = assemble(fl, c_history, emb, lens,", "        x, prefix = assemble(fl, c_history + (0.5 * torch.randn_like(normalized) if history_noise > 0 and model.training else 0), emb, lens,", "contrast_history_noise_is_one_shared_draw"),
+ "contrast_history_noise_per_text": ("    z_twin = run(twin_emb)", "    c_history = normalized + torch.roll(c_history - normalized, 1, 0)\n    z_twin = run(twin_emb)", "contrast_history_noise_is_one_shared_draw"),
  "contrast_history_noise_on_targets": ("    target = normalized[sel].float()\n    noise = torch.randn_like(target)", "    target = c_history[sel].float()\n    noise = torch.randn_like(target)", "contrast_history_noise_is_one_shared_draw"),
- "contrast_history_noise_draws_when_off": ("    if history_noise > 0 and model.training:\n        c_delta", "    torch.rand(1)\n    if history_noise > 0 and model.training:\n        c_delta", "contrast_without_history_noise_draws_nothing_more"),
+ "contrast_history_noise_on_padding": ('        c_delta = history_noise * torch.randn_like(normalized) * batch["mask"].unsqueeze(-1)', "        c_delta = history_noise * torch.randn_like(normalized)", "contrast_history_noise_is_one_shared_draw"),
+ "contrast_history_noise_wrong_level_reported": ("        c_rms = float((c_history - normalized)[", "        c_history = normalized + 2.0 * c_delta\n        c_rms = float(c_delta[", "contrast_history_noise_is_one_shared_draw"),
+ "contrast_history_noise_in_eval": ("    if history_noise > 0 and model.training:\n        c_delta", "    if history_noise > 0:\n        c_delta", "contrast_history_noise_is_one_shared_draw or contrast_without_history_noise_draws_exactly"),
+ "contrast_history_noise_draws_when_off": ("    if history_noise > 0 and model.training:\n        c_delta", "    torch.rand(1)\n    if history_noise > 0 and model.training:\n        c_delta", "contrast_without_history_noise_draws_exactly"),
  "backbone_draws_not_shared": ("    rng_restore(body)                                          # same draws in the backbone for the twin, if it has any\n", "", "backbone_dropout_is_shared"),
 }
+if "c_history" in src:      # revision 4 text: two sites of the revision-3 mutations read differently there (same mutations)
+    MUT["history_noise_ignored"] = ("    if history_noise > 0 and model.training:\n        history = normalized", "    if False:\n        history = normalized", "history_noise_touches_inputs_only")
+    MUT["contrast_keeps_voice_always"] = ("    keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)\n    c_history, c_rms", "    keep_voice = torch.ones(B, dtype=torch.bool)\n    c_history, c_rms", "contrast_respects_voice_dropout")
 mut = {}
 for name, (a, b, k) in MUT.items():
     if name.startswith("contrast_history_noise") and "c_history" not in src:

@@ -269,6 +269,19 @@ def eval_terms(model, enc, items, batch_size, device, seed, eos_weight=0.1) -> d
     return {k: v / n for k, v in sums.items()} | {"rows": n}
 
 
+CONTRAST_HISTORY = "noised_with_history_noise"       # revision 4: the margin pass sees the same kind of history as the main pass
+
+
+def contrast_history_problem(stored_config: dict | None, a) -> str | None:
+    """Revision 3 and revision 4 take the same options with another meaning when history noise and the margin pass are
+    both on (clean history in the margin before, noised since). A run with both can only continue a checkpoint whose
+    configuration says its margin pass was noised; anything else would change the objective in the middle of a run."""
+    if a.history_noise > 0 and a.twin_weight > 0 and a.donor_share > 0 and (stored_config or {}).get("contrast_history") != CONTRAST_HISTORY:
+        return ("--resume: the run being continued was written by a revision whose margin pass used the clean history; "
+                "with --history-noise and the margin pass on, this revision would change the objective mid-run")
+    return None
+
+
 def locked_options(a) -> dict:
     """The experiment-defining options exactly as given on the command line (the stored `config` replaces some of
     them by derived values, e.g. the parsed twin pairs: comparing against those refused every resume, 2026-12-10)."""
@@ -295,6 +308,8 @@ def fresh_encoder(cfg_json: dict, state: dict | None = None):
 def main(argv=None) -> int:
     a = parse(argv)
     device = torch.device(a.device)
+    if a.history_noise < 0:
+        raise SystemExit("--history-noise must be >= 0")
     if not a.resume and a.out.exists() and any(a.out.iterdir()):
         # a finished run, or the partial output of a run that died: a fresh start there would append to its logs and
         # keep its checkpoints next to the new ones. Continue it with --resume or use a new directory.
@@ -343,6 +358,8 @@ def main(argv=None) -> int:
         diff = options_diff(ck["config"].get("options"), a)
         if diff:
             raise SystemExit(f"--resume: options differ from the run being continued (stored, given): {diff}")
+        if contrast_history_problem(ck["config"], a):
+            raise SystemExit(contrast_history_problem(ck["config"], a))
         if int(ck["step"]) > last_step:
             raise SystemExit(f"--resume: the checkpoint is at step {ck['step']}, beyond the last step {last_step}")
     model, mimi = T.make_model(a.model_dir, a.pocket_root, a.batch_size, device)
@@ -495,7 +512,7 @@ def main(argv=None) -> int:
         config["resumes"][-1]["log_lines_beyond_checkpoint_set_aside"] = removed_lines
     config.update({
         "options": locked_options(a), "parent": parent, "model_sha256": model_sha, "tokenizer_sha256": tok_sha, "contract_revision": 2,
-        "recipe_revision": O.RECIPE_REVISION, "flow_weight": flow_weight, "donor_voice_dropout_effective": contrast_vd,
+        "recipe_revision": O.RECIPE_REVISION, "contrast_history": CONTRAST_HISTORY, "flow_weight": flow_weight, "donor_voice_dropout_effective": contrast_vd,
         "feature_version": parent_cfg.get("feature_version"), "kind": "donor_admission",
         "sources": {f"upbn/{n}": T.sha256(HERE / n) for n in ("acquire3.py", "objective3.py", "acquire.py", "train.py",
                                                              "encoder.py", "schema_v3.py", "phonetics_v2.py")},

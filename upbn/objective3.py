@@ -221,7 +221,8 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
     if history_noise > 0 and model.training:
         c_delta = history_noise * torch.randn_like(normalized) * batch["mask"].unsqueeze(-1)   # one draw for both texts
         c_history = normalized + c_delta
-        c_rms = float(c_delta[batch["mask"]].float().square().mean().sqrt())
+        # measured on what the backbone will really get (history minus clean history), valid frames only
+        c_rms = float((c_history - normalized)[batch["mask"]].float().square().mean().sqrt()) if bool(batch["mask"].any()) else 0.0
     state = rng_snapshot(dev)
     true_emb = enc(batch["pack"])
     rng_restore(state)

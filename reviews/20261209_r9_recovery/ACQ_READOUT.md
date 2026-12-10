@@ -827,3 +827,46 @@ R10-A4K against R10-A0 (the donor arm against its own replay-only control, both 
 
 **Bridge stage C0: complete.** G3 PASS (14:55). Budget used by the bridge: about 1.3 GPU-hours on worker 1
 (13:59-15:17, two trainings, five evaluations).
+
+## 2026-12-10 17:05 UTC — second seed of the bridge pair (R10-FLAT-A4K-S2, R10-FLAT-A0-S2; seed 20261211)
+
+Criteria written before the result (OVERNIGHT_PLAN_20261210.md, S2): q ≥ .50 with FA ≤ .06; preservation within +.02
+of its own control (paired interval); caps ≤ 12/188. One run per seed: two seeds are a replication, not a proof.
+
+Validity: both evaluations of the donor arm pass `readout_check.py` against the checked reference. The control's
+two evaluations were first REFUSED by the check, wrongly (ledger OWN-31: the check assumed one token inventory for
+every model; the Kabyle scorer writes no token for a generated file it cannot align). With the corrected identity
+(every panel file accounted for, identical tokens on the files both scorings aligned) all four pass; files not
+scored: A0-S2 raw 11 alignment abstentions (+5 unmapped, as every system), EMA 6; A4K-S2 0; seed 1 0.
+**Their tokens are in no recall / false-alarm rate** (ledger OWN-32): the control's rates are over surviving sentences.
+
+| system (full panel) | q recall / FA | zˤ recall / FA | host-text q (host voice ; Kabyle voice) | preserve mean (sw, xh) | caps |
+|---|---|---|---|---|---|
+| R10-FLAT-A0 (seed 1, control) | .08 / .00 | .53 / .26 | +.03 ; +.13 | .26 (.31, .37) | 2/188 |
+| R10-FLAT-A0-S2 (control) | .03 / .00 | .26 / .19 | +.00 ; +.07 | .26 (.31, .34) | 23/188 |
+| R10-FLAT-A4K (seed 1) | .62 / .00 | .63 / .02 | +.25 ; +.57 | .26 (.34, .33) | 6/188 |
+| R10-FLAT-A4K-S2 | .57 / .00 | .68 / .00 | +.09 ; +.17 | .25 (.30, .34) | 19/188 |
+| R10-FLAT-A4K-S2 (EMA) | .42 / .00 | .58 / .02 | +.06 ; +.10 | .24 (.29, .32) | 20/188 |
+| R10-FLAT-A0-S2 (EMA) | .04 / .00 | .37 / .28 | +.00 ; +.00 | .25 (.30, .35) | 24/188 |
+
+Paired bootstrap (sentences / items):
+- donor arm against its own control, seed 2 (raw): q **+.53 [+.41, +.65]**, zˤ recall +.42 [+.20, +.67] with FA
+  −.19 [−.30, −.08]; preservation −.004 [−.021, +.014]; all recordings' cap rate +.013 [−.009, +.036] (29 → 36 of 551).
+  EMA: q +.39 [+.28, +.49]; preservation −.001 [−.023, +.021].
+- seed 2 against seed 1, donor arm: q −.06 [−.19, +.08]; preservation −.011 [−.027, +.004]; cap rate
+  **+.056 [+.038, +.076] (5 → 36 of 551)**.
+- seed 2 against seed 1, control: preservation −.012 [−.036, +.011]; cap rate **+.049 [+.031, +.069] (2 → 29 of 551)**.
+
+Reading, gate by gate:
+1. **Acquisition: replicated.** q .57 / .00 (criterion met), zˤ .68 / .00, again with the plain twins protected
+   (FA of zˤ falls against the control). The donor effect over its own control has the same size as in seed 1 (+.54).
+2. **Preservation: replicated.** The donor arm costs nothing against its own control (interval within ±.021).
+3. **Frame caps: criterion NOT met (19/188 > 12/188), and the reading of the bridge changes.** The control of the
+   same seed has 23/188: the cap level is a property of the continuation's seed, with or without the donor
+   (2 → 23 in the replay-only control). The bridge's "30 → 5 of 551 caps with the corrected trainer" compared one
+   seed of each trainer: it is NOT established as an effect of the correction. Caps / EOS stay an open, separate
+   problem of every 1,000-step continuation of this parent (stage EXTW tests the trimmed parent tonight).
+4. **Host-text transfer: not replicated in size.** q on host text +.09 (host voices) / +.17 (Kabyle voices) against
+   +.25 / +.57 in seed 1 (n = 32 / 30 pairs: wide intervals). The first seed's transfer must not be quoted as the
+   recipe's value; the third seed (worker 2) and the reuse panels decide.
+5. EMA of the donor arm is lower than raw on q in both seeds (.42 here): readouts stay raw AND EMA.

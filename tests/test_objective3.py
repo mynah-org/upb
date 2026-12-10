@@ -262,55 +262,107 @@ def test_history_noise_touches_inputs_only_and_only_in_training():
     assert len(seen["targets"]) == 2 and all(torch.equal(t, clean) for t in seen["targets"])   # targets never noised
 
 
+def _history_spy(fn):
+    """assemble wrapped to record the history tensor of every call."""
+    seen = []
+
+    def spy(fl, history, *rest):
+        seen.append(history.detach().clone())
+        return fn(fl, history, *rest)
+    return spy, seen
+
+
 def test_contrast_history_noise_is_one_shared_draw_on_inputs_only_and_only_in_training():
     """Audit ledger NA-I03 (revision 4): the contrast pass always used the clean history. With history noise it must
-    use ONE noised history for the true and the twin text (identical texts -> gap exactly 0), leave the targets
-    clean, do nothing in evaluation mode, and report the measured noise level."""
+    give ONE noised history to the true and the twin text, noise the valid frames only, leave the targets clean, do
+    nothing in evaluation mode or with the option off, and report the level it really applied. Checked on the tensor
+    the backbone receives (independent review 2026-12-10: a loss that merely changes proves nothing, the extra draw
+    shifts every later draw)."""
     model, enc, batch = world()
     O.fix_flow_weight(model)
-    for seed in range(4):                                       # shared draw: a twin equal to the true text has no gap
-        torch.manual_seed(seed)
-        _, st = O.contrast_terms3(model, enc, batch, batch["pack"], assemble=assemble, margin=0.05, voice_dropout=0.5, history_noise=0.5)
-        assert st["twin_gap"] == 0.0 and 0.4 < st["twin_history_rms"] < 0.6
+    fl = model.flow_lm
+    normalized = (batch["latents"] - fl.emb_mean) / fl.emb_std
+    mask = batch["mask"]
+    assert bool((~mask).any())                                   # the batch has padding frames
     twin_pack = {**batch["pack"], "features": batch["pack"]["features"].roll(1, dims=1)}
-    seen = []
+    targets = []
     original = O.flow_diag_frames
 
-    def spy(m, z_sel, target, noise, t):
-        seen.append(target.detach().clone())
+    def target_spy(m, z_sel, target, noise, t):
+        targets.append(target.detach().clone())
         return original(m, z_sel, target, noise, t)
 
-    O.flow_diag_frames = spy
+    O.flow_diag_frames = target_spy
     try:
-        enc.eval()                                              # encoder dropout off: the only difference is the noise
-        out = []
-        for sigma in (0.0, 0.5):
-            torch.manual_seed(3)
-            out.append(O.contrast_terms3(model, enc, batch, twin_pack, assemble=assemble, margin=0.05, history_noise=sigma)[1])
+        for frac in (0.0, 0.25):
+            for seed in range(3):
+                spy, seen = _history_spy(assemble)
+                targets.clear()
+                torch.manual_seed(seed)
+                _, st = O.contrast_terms3(model, enc, batch, twin_pack, assemble=spy, margin=0.05, voice_dropout=0.5, history_noise=0.5, frame_frac=frac)
+                assert len(seen) == 2 and torch.equal(seen[0], seen[1])                         # one draw for both texts
+                delta = seen[0] - normalized
+                assert bool((delta[~mask] == 0).all())                                             # padding frames untouched
+                rms = float(delta[mask].float().square().mean().sqrt())
+                assert 0.4 < rms < 0.6 and abs(rms - st["twin_history_rms"]) < 1e-6                # the level applied is the level reported
+                assert len(targets) == 2 and torch.equal(targets[0], targets[1])
+                assert all(bool((t.unsqueeze(1) == normalized[mask].float().unsqueeze(0)).all(-1).any(1).all()) for t in targets)   # every target row is a clean valid frame
+                if frac == 0.0:
+                    assert torch.equal(targets[0], normalized[mask].float())
+        spy, seen = _history_spy(assemble)                       # option off: the clean history, level 0
+        torch.manual_seed(0)
+        _, st = O.contrast_terms3(model, enc, batch, twin_pack, assemble=spy, margin=0.05, voice_dropout=0.5)
+        assert torch.equal(seen[0], normalized) and torch.equal(seen[1], normalized) and st["twin_history_rms"] == 0.0
+        model.eval()                                             # evaluation mode: never noised
+        spy, seen = _history_spy(assemble)
+        torch.manual_seed(0)
+        _, st = O.contrast_terms3(model, enc, batch, twin_pack, assemble=spy, margin=0.05, history_noise=0.5)
+        assert torch.equal(seen[0], normalized) and torch.equal(seen[1], normalized) and st["twin_history_rms"] == 0.0
     finally:
         O.flow_diag_frames = original
-    assert out[0]["twin_history_rms"] == 0.0 and out[0]["twin_gap"] != out[1]["twin_gap"]      # the noise reaches the backbone
-    fl = model.flow_lm
-    clean = ((batch["latents"] - fl.emb_mean) / fl.emb_std)[batch["mask"]].float()
-    assert len(seen) == 4 and all(torch.equal(t, clean) for t in seen)                         # targets never noised (frame_frac 0: all valid frames)
-    model.eval()
-    torch.manual_seed(3); _, a = O.contrast_terms3(model, enc, batch, twin_pack, assemble=assemble, margin=0.05)
-    torch.manual_seed(3); _, b = O.contrast_terms3(model, enc, batch, twin_pack, assemble=assemble, margin=0.05, history_noise=0.5)
-    assert a == b and b["twin_history_rms"] == 0.0
+    model.train()
+    torch.manual_seed(1)                                         # identical texts: no gap, whatever the noise
+    _, st = O.contrast_terms3(model, enc, batch, batch["pack"], assemble=assemble, margin=0.05, voice_dropout=0.5, history_noise=0.5)
+    assert st["twin_gap"] == 0.0
 
 
-def test_contrast_without_history_noise_draws_nothing_more_than_revision3():
-    """Revision 4 must be revision 3 when the option is off: same result AND the same random stream afterwards."""
+def test_contrast_without_history_noise_draws_exactly_what_revision3_drew():
+    """Revision 4 must be revision 3 when the option is off. The reference is NOT the function itself (a call compared
+    with itself proves nothing, independent review 2026-12-10) but the list of draws revision 3 made, replayed here:
+    the voice-dropout decision, the flow noise, the flow time. Encoder dropout off, toy backbone without dropout."""
     model, enc, batch = world()
     O.fix_flow_weight(model)
+    enc.eval()
+    fl = model.flow_lm
+    normalized = (batch["latents"] - fl.emb_mean) / fl.emb_std
+    target = normalized[batch["mask"]].float()
     twin_pack = {**batch["pack"], "features": batch["pack"]["features"].roll(1, dims=1)}
-    torch.manual_seed(5); x, a = O.contrast_terms3(model, enc, batch, twin_pack, assemble=assemble, margin=0.05, voice_dropout=0.5)
-    after_a = torch.rand(3)
-    torch.manual_seed(5); y, b = O.contrast_terms3(model, enc, batch, twin_pack, assemble=assemble, margin=0.05, voice_dropout=0.5, history_noise=0.0)
-    after_b = torch.rand(3)
-    assert torch.equal(x, y) and a == b and torch.equal(after_a, after_b)
-    torch.manual_seed(5); O.contrast_terms3(model, enc, batch, twin_pack, assemble=assemble, margin=0.05, voice_dropout=0.5, history_noise=0.5)
-    assert not torch.equal(torch.rand(3), after_a)              # power: with the option on the stream does move
+    for mode in ("train", "eval"):
+        getattr(model, mode)()
+        torch.manual_seed(5)
+        torch.rand(normalized.shape[0]); torch.randn_like(target); model.flow.sample_t(target)      # revision 3's draws, in order
+        expected = torch.rand(3)
+        for sigma in ((0.0,) if mode == "train" else (0.0, 0.5)):                                 # in evaluation mode the option must draw nothing either
+            torch.manual_seed(5)
+            O.contrast_terms3(model, enc, batch, twin_pack, assemble=assemble, margin=0.05, voice_dropout=0.5, history_noise=sigma)
+            assert torch.equal(torch.rand(3), expected), (mode, sigma)
+    model.train()
+    torch.manual_seed(5)
+    O.contrast_terms3(model, enc, batch, twin_pack, assemble=assemble, margin=0.05, voice_dropout=0.5, history_noise=0.5)
+    assert not torch.equal(torch.rand(3), expected)              # power: with the option on, in training, the stream does move
+
+
+def test_resume_across_revisions_is_refused_when_the_margin_history_would_change():
+    """Independent review 2026-12-10: revisions 3 and 4 take the same options with another meaning (history noise +
+    margin). A revision-3 checkpoint (no marker in its configuration) must not be continued with both on."""
+    argv = ["--parent", "p.pt", "--model-dir", "m", "--pocket-root", "r", "--donor-manifest", "d", "--donor-dev-manifest", "d",
+            "--donor-language", "kab", "--replay-manifest", "r", "--replay-dev-manifest", "r", "--out", "o", "--scope", "joint"]
+    both = A3.parse(argv + ["--twin-weight", "1.0", "--history-noise", "0.15"])
+    rev3, rev4 = {"recipe_revision": 3}, {"recipe_revision": 3, "contrast_history": A3.CONTRAST_HISTORY}
+    assert "clean history" in A3.contrast_history_problem(rev3, both) and "clean history" in A3.contrast_history_problem(None, both)
+    assert A3.contrast_history_problem(rev4, both) is None
+    for harmless in (["--twin-weight", "1.0"], ["--history-noise", "0.15", "--donor-share", "0"], ["--history-noise", "0.15", "--twin-weight", "0"]):
+        assert A3.contrast_history_problem(rev3, A3.parse(argv + harmless)) is None, harmless   # same meaning in both revisions
 
 
 # --- scope and telemetry ---------------------------------------------------------------------------------------------
