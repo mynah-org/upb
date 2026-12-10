@@ -49,4 +49,19 @@ for c in "${ORDER[@]}"; do
   CASES+=("$c=$R9/runs/$N/train:${EXPECT[$c]}")
 done
 mkdir -p "$R9/runs/AUDIT-EVIDENCE"
-CUDA_VISIBLE_DEVICES="" /home/gabriele/mynah-s2s/.venv-v2/bin/python "$R9/v3/stage_smoke_check.py" "$R9/runs/AUDIT-EVIDENCE/stage_smoke_$STAGE_ID$TAG.json" 2 "${CASES[@]}"
+RC=0
+CUDA_VISIBLE_DEVICES="" /home/gabriele/mynah-s2s/.venv-v2/bin/python "$R9/v3/stage_smoke_check.py" "$R9/runs/AUDIT-EVIDENCE/stage_smoke_$STAGE_ID$TAG.json" 2 "${CASES[@]}" || RC=$?
+# Retention (owner 2026-12-10): a PASSED stage smoke keeps what reproduces and documents it (configuration, telemetry,
+# results, logs, source hashes, the checkpoint index with its sha256, the verdict) and not the multi-GB checkpoint copy
+# of a 2-step run. A FAILED smoke keeps everything for the diagnosis.
+if (( RC == 0 )); then
+  for c in "${ORDER[@]}"; do
+    D=$R9/runs/ACQ3-STAGE-$STAGE_ID$TAG-$c/train
+    for f in "$D"/checkpoint_*.pt; do
+      [[ -f "$f" && -s "${f%.pt}.json" ]] || continue          # only a checkpoint whose index (digest) exists
+      echo "$(date -u +%FT%TZ) removed after the passed verdict: $(basename "$f") $(stat -c %s "$f") bytes, sha256 in $(basename "${f%.pt}.json")" >> "$D/RETENTION.txt"
+      rm -f "$f"
+    done
+  done
+fi
+exit $RC
