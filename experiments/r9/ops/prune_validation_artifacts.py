@@ -14,7 +14,13 @@ refused, with nothing removed, when:
   - a path resolves outside RUNS_DIR.
 Never matched, whatever the pattern: scientific runs (R10-*, ACQ-*, W2*, parents), `_moved_aside`, panels, summaries.
 
-usage: prune_validation_artifacts.py RUNS_DIR MANIFEST.json LEDGER.json QUEUE_GLOB [--apply] [--only NAME ...]"""
+`--tree REASON` (owner authorisation 2026-12-10 21:10, the returned smoke tests of 2026-12-09 on worker 2): RUNS_DIR
+is then a directory of smoke-test directories of ANY name, each holding sub-runs (`<smoke>/<sub>/train/`); the same
+files are selected in every sub-run, the same refusals apply, and in addition nothing is removed when a queue entry
+still to run or the configuration of any run under `--genealogy DIR` (its parent / resume fields) names the tree.
+
+usage: prune_validation_artifacts.py RUNS_DIR MANIFEST.json LEDGER.json QUEUE_GLOB [--apply] [--only NAME ...]
+       prune_validation_artifacts.py TREE MANIFEST.json LEDGER.json QUEUE_GLOB --tree REASON --genealogy RUNS_DIR [--apply]"""
 import glob
 import hashlib
 import json
@@ -67,6 +73,58 @@ def select(runs: str, only: list[str], now: float) -> tuple[list[dict], list[str
     return files, skipped
 
 
+def select_tree(tree: str, reason: str, now: float) -> tuple[list[dict], list[str]]:
+    files, skipped = [], []
+    for name in sorted(os.listdir(tree)):
+        top = os.path.join(tree, name)
+        if not os.path.isdir(top) or os.path.islink(top):
+            continue
+        newest = max((os.path.getmtime(os.path.join(root, f)) for root, _, fs in os.walk(top) for f in fs), default=now)
+        if now - newest < 1200:
+            skipped.append(f"{name}: modified in the last 20 minutes"); continue
+        for sub in sorted(os.listdir(top)):
+            train = os.path.join(top, sub, "train")
+            cks = sorted(glob.glob(os.path.join(train, "checkpoint_*.pt")) + glob.glob(os.path.join(train, "*.pt.tmp")))
+            if not cks:
+                continue
+            if not os.path.exists(os.path.join(train, "results.json")):
+                skipped.append(f"{name}/{sub}: not finished"); continue
+            for p in cks:
+                if os.path.islink(p) or not os.path.realpath(p).startswith(os.path.realpath(tree) + os.sep):
+                    skipped.append(f"{p}: link or outside the tree"); continue
+                digest = None
+                try:
+                    digest = json.load(open(p[:-3] + ".json")).get("full_sha256")
+                except Exception:
+                    pass
+                files.append({"path": p, "run": f"{name}/{sub}", "bytes": os.path.getsize(p), "sha256": digest, "sha256_from": "checkpoint index" if digest else None, "reason": reason})
+    return files, skipped
+
+
+def tree_references(tree: str, queue_glob: str, genealogy: str) -> list[str]:
+    """Anything still to run, or any run's configuration, that names the tree (by its directory name or a smoke's name)."""
+    out, keys = [], [os.path.basename(os.path.normpath(tree))] + sorted(n for n in os.listdir(tree) if os.path.isdir(os.path.join(tree, n)))
+    for qp in sorted(glob.glob(queue_glob)):
+        try:
+            q = json.load(open(qp))
+        except Exception:
+            continue                                            # reported by references()
+        for e in q if isinstance(q, list) else []:
+            if isinstance(e, dict) and e.get("status") in ("RUNNING", "PENDING", "HELD"):
+                text = json.dumps([e.get("command"), e.get("preflight"), e.get("requires"), e.get("env")], ensure_ascii=False)
+                out += [f"{os.path.basename(qp)} {e.get('id')} ({e.get('status')}) names {k}" for k in keys if k in text]
+    real = os.path.realpath(tree)
+    for cfg in sorted(glob.glob(os.path.join(genealogy, "*", "train", "config.json")) + glob.glob(os.path.join(genealogy, "*", "*", "train", "config.json"))):
+        if os.path.realpath(cfg).startswith(real + os.sep):
+            continue
+        try:
+            text = open(cfg, encoding="utf-8").read()
+        except Exception as exc:
+            out.append(f"{cfg}: unreadable ({type(exc).__name__})"); continue
+        out += [f"run configuration {cfg} names {k}" for k in keys if k in text]
+    return out
+
+
 def references(files: list[dict], queue_glob: str, ledger: str, runs: str) -> list[str]:
     """Reasons to refuse: something still to run, or the ledger's evidence, names a selected file or run as an input."""
     out = []
@@ -104,12 +162,17 @@ def main(argv: list[str]) -> int:
     only = argv[argv.index("--only") + 1:] if "--only" in argv else []
     only = [x for x in only if not x.startswith("--")]
     now = time.time()
-    files, skipped = select(runs, only, now)
-    refusals = references(files, queue_glob, ledger, runs)
+    tree_reason = argv[argv.index("--tree") + 1] if "--tree" in argv else None
+    if tree_reason is not None:
+        files, skipped = select_tree(runs, tree_reason, now)
+        refusals = references(files, queue_glob, ledger, runs) + tree_references(runs, queue_glob, argv[argv.index("--genealogy") + 1])
+    else:
+        files, skipped = select(runs, only, now)
+        refusals = references(files, queue_glob, ledger, runs)
     for f in files:
         if f["sha256"] is None and apply and not refusals:      # identity of what is removed: computed when the index does not hold it
             f["sha256"], f["sha256_from"] = sha256(f["path"]), "computed before removal"
-    res = {"schema": "upb-prune-manifest/1", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "authorisation": "owner, 2026-12-10: categories A (completed smoke tests) and B (completed CPU validation runs)",
+    res = {"schema": "upb-prune-manifest/1", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "authorisation": "owner, 2026-12-10: categories A (completed smoke tests) and B (completed CPU validation runs)" + ("; 21:10 UTC: the returned smoke tests of 2026-12-09 on worker 2" if tree_reason else ""),
            "runs_dir": runs, "applied": False, "refusals": refusals, "skipped": skipped, "files": files, "bytes": sum(f["bytes"] for f in files),
            "kept_in_every_run": "directory, config.json, telemetry, progress, results, logs, source hashes, checkpoint index files (sha256), verdict / comparison JSON"}
     def write():

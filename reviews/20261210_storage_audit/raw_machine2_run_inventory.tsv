@@ -1,0 +1,962 @@
+family	path	bytes_walk(hardlinks counted per unit)	files	weight_files	weight_bytes	weight_kinds(n/GiB)	last_step	distinct_steps	first_mtime	last_mtime	hardlinked_bytes
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A0	11346780160	693	4	11149176832	ckpt:4/10.4G	1000	4	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A0C	12704436224	691	3	12562952192	ckpt:3/11.7G	1000	3	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A0M	11305447424	693	4	11149176832	ckpt:4/10.4G	1000	4	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A1	5265276928	693	4	5107003392	ckpt:4/4.8G	1000	4	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A2	11339497472	693	4	11149201408	ckpt:4/10.4G	1000	4	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A2K	11474255872	1232	4	11149225984	ckpt:4/10.4G	1000	4	2026-12-09	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A2K2	8220758016	691	3	8058011648	ckpt:3/7.5G	1000	3	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A2L	8379875328	1370	3	8057995264	ckpt:3/7.5G	4000	3	2026-12-09	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A2X	11329069056	693	4	11149201408	ckpt:4/10.4G	1000	4	2026-12-09	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A3	11449876480	1232	4	11149225984	ckpt:4/10.4G	1000	4	2026-12-09	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A4	17735282688	693	4	17584906240	ckpt:4/16.4G	1000	4	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A4K	12919046144	1370	3	12562984960	ckpt:3/11.7G	1000	3	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A4KC	12992270336	1370	3	12563001344	ckpt:3/11.7G	1000	3	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A5	11358261248	693	4	11149225984	ckpt:4/10.4G	1000	4	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A6	11319894016	693	4	11149225984	ckpt:4/10.4G	1000	4	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-GC	16384	1	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-P	156729344	679	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-PE	149786624	679	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-SMOKE-R9-ACQ-SMOKE-FLAT-V2-20261209T120526Z	8058003456	12	3	8057958400	ckpt:3/7.5G	4	3	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ-SMOKE-RECIPE-FLAT	7541080064	10	2	7541039104	ckpt:2/7.0G	12	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-CPURESUME-FLAT2A	3697815552	11	2	3697762304	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-CPURESUME-FLAT2B	3697815552	11	2	3697762304	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-CPURESUME-FLAT2C	3697811456	10	2	3697762304	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-CPURESUME-FLATA	3697815552	11	2	3697762304	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-CPURESUME-FLATB	3697815552	11	2	3697762304	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-CPURESUME-FLATC	3697811456	10	2	3697762304	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-QPOWERCUT-FLATQ1-CORRUPT	5546717184	15	3	5546643456	ckpt:3/5.2G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-QPOWERCUT-FLATQ1-MID	3697823744	13	2	3697762304	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-QPOWERCUT-FLATQ1-NONE	3697815552	11	2	3697762304	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-QPOWERCUT-FLATQ1-TWICE	3697831936	14	2	3697766400	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-QPOWERCUT-FLATQ2-CORRUPT	5546717184	15	3	5546643456	ckpt:3/5.2G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-QPOWERCUT-FLATQ2-MID	3697823744	13	2	3697762304	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-QPOWERCUT-FLATQ2-NONE	3697815552	11	2	3697762304	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-QPOWERCUT-FLATQ2-TWICE	3697831936	14	2	3697766400	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F2A	3697840128	11	2	3697786880	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F2B	3697840128	11	2	3697786880	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F2C1	3697836032	10	2	3697786880	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F2C2	3697836032	10	2	3697786880	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F2J	5021904896	8	1	5021863936	ckpt:1/4.7G	2	1	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F2Z	5021904896	8	1	5021863936	ckpt:1/4.7G	2	1	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F3A	3697840128	11	2	3697786880	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F3B	3697840128	11	2	3697786880	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F3C1	3697836032	10	2	3697786880	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F3C2	3697836032	10	2	3697786880	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F3J	5021904896	8	1	5021863936	ckpt:1/4.7G	2	1	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F3Z	5021904896	8	1	5021863936	ckpt:1/4.7G	2	1	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-FLATA	3697836032	11	2	3697786880	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-FLATB	3697831936	10	2	3697786880	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-FLATC	3697831936	10	2	3697786880	ckpt:2/3.4G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-STAGE-C6S-A4K	45056	8	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-STAGE-C6S-XZ	45056	8	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-STAGE-C6ZW2-XZ	45056	8	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ANALOGY	49152	3	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ANALOGY3	122880	12	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE	98304	14	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/CFGSWEEP	57344	4	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/EOSFACT	609816576	1614	0	0			0	2026-12-09	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/GC-W1-DROP-4K	16384	1	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/INTERP-FLAT-A4K	6338748416	6	5	6338744320	otherw:5/5.9G		0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/PEER-W2T-FLAT	215941120	812	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/QUEUE-SNAPSHOT	569344	8	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3	12935823360	1370	3	12562874368	ckpt:3/11.7G	1000	3	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K	12888522752	1370	3	12562898944	ckpt:3/11.7G	2000	3	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1	12913459200	1370	3	12562898944	ckpt:3/11.7G	1000	3	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-FROM-W1	5021896704	3	1	5021884416	ckpt:1/4.7G	1000	1	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3	12996325376	1370	3	12562898944	ckpt:3/11.7G	1000	3	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5	12908937216	1370	3	12562898944	ckpt:3/11.7G	1000	3	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/R10-SHUF-A4K	5022875648	17	1	5021331456	ckpt:1/4.7G	1000	1	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/R3-RESUME-SMOKE-B	4096	1	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/R3-RESUME-SMOKE-B_failed_cuda_oom_1155	4096	1	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/R3-RESUME-SMOKE2-B	34619392	165	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/RECOVER	1706397696	5568	0	0			0	2026-12-09	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/REPA-SMOKE2	15096688640	45	4	15094652928	ckpt:4/14.1G	40	2	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/RETRO	61440	1	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/REUSE	2088112128	10196	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/RNG-AUDIT-FLAT-V2	42529140736	70	12	42528854016	ckpt:12/39.6G	6	4	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/RNG-AUDIT-FLAT-V2-Y	32039858176	47	9	32039686144	ckpt:9/29.8G	6	2	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/ROLLING-SMOKE	37688918016	44	9	37688758272	ckpt:7/25.7G rolling:1/4.7G otherw:1/4.7G	6	3	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/W1-DROP	33099153408	1556	7	32650543104	ckpt:7/30.4G	4000	7	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/W1-R9	430088192	1549	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT	38651240448	2846	8	37672644608	ckpt:8/35.1G	8000	8	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/W2-SHUF	39438045184	4622	8	37668495360	ckpt:8/35.1G	8000	8	2026-12-09	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/W2B-FLAT	27919732736	834	6	27628785664	ckpt:5/21.1G rolling:1/4.7G	8000	5	2026-12-09	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/W2H-FLAT	8192	2	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/W3R-SECONDARY-SELFTEST	102400	4	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/W3R-SECONDARY-SHUF	389120	11	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/W3R-SHUF	33128202240	1560	7	32677859328	ckpt:7/30.4G	4000	7	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/W3R-ZERO	33114038272	1559	7	32665251840	ckpt:7/30.4G	4000	7	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/W3R-ZEROCHECK	7545565184	14	2	7545241600	ckpt:2/7.0G	250	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/_moved_aside	29582684160	93	16	29582258176	ckpt:16/27.6G	6	2	2026-12-10	2026-12-10	0
+upb_r9_runs	~/fable-upb-staging/regression/upb_native_r9/runs/_queue_powercut	729088	186	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_smokes_returned	~/fable-upb-staging/regression/upb_native_r9/smokes_20261209_returned/R9-V2-SMOKE-FLAT-V2-20261209T100501Z	30161764352	82	7	30147686400	ckpt:6/23.4G otherw:1/4.7G	6	3	2026-12-09	2026-12-09	0
+upb_r9_smokes_returned	~/fable-upb-staging/regression/upb_native_r9/smokes_20261209_returned/R9-V2-SMOKE-HYBRID-V3-SHUFFLED-20261209T101034Z	30166294528	83	7	30144360448	ckpt:6/23.4G otherw:1/4.7G	6	3	2026-12-09	2026-12-09	0
+upb_r9_smokes_returned	~/fable-upb-staging/regression/upb_native_r9/smokes_20261209_returned/R9-V2-SMOKE2-FLAT-V2-20261209T101706Z	42724843520	96	10	42710585344	ckpt:9/35.1G otherw:1/4.7G	6	3	2026-12-09	2026-12-09	0
+upb_r9_smokes_returned	~/fable-upb-staging/regression/upb_native_r9/smokes_20261209_returned/R9-V2-SMOKE2-HYBRID-V3-SHUFFLED-20261209T102417Z	42728300544	96	10	42705874944	ckpt:9/35.1G otherw:1/4.7G	6	3	2026-12-09	2026-12-09	0
+upb_r9_smokes_returned	~/fable-upb-staging/regression/upb_native_r9/smokes_20261209_returned/R9-V2-SMOKE3-FLAT-V2-20261209T103527Z	42724610048	96	10	42710650880	ckpt:9/35.1G otherw:1/4.7G	6	3	2026-12-09	2026-12-09	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/access	16384	4	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/acq	196608	30	0	0			0	2026-12-09	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/audit	569344	8	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/eos	53248	7	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/listening	36864	9	0	0			0	2026-12-09	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/listening_packs	189562880	810	0	0			0	2026-12-09	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/night	40960	5	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/ops	8192	2	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/panels	133668864	219	0	0			0	2026-12-09	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/peer	265469952	2742	0	0			0	2026-12-09	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/peer_runs	7327744	66	0	0			0	2026-12-09	2026-12-09	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/smokes_20261209_returned	188505812992	453	44	188419158016	ckpt:39/152.1G otherw:5/23.4G	6	3	2026-12-09	2026-12-09	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/staging_ledger	581632	21	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/staging_night2	311296	13	0	0			0	2026-12-10	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/summaries	23293952	113	0	0			0	2026-12-09	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/v2	667648	66	0	0			0	2026-12-09	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/v3	913408	65	0	0			0	2026-12-09	2026-12-10	0
+upb_r9_other	~/fable-upb-staging/regression/upb_native_r9/r3	393216	20	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AG11-ta3-lora4000-fullgate-20261204T042849Z	53248	5	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AGK2-kab1b-lora4000-fullgate-20261204T045115Z	65536	5	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AGK3-kab1c-c4000-fullgate-20261204T055144Z	36864	5	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AGKC-kab1c-twin-t4000-fullgate-20261204T074407Z	65536	5	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/AGTA-select-fullgate-20261204T045100Z	61440	6	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B10-counterfactual-acoustic-pairs-20261130T063910Z	225280	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B10-counterfactual-acoustic-pairs-20261130T064029Z	225280	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B10-counterfactual-acoustic-pairs-20261130T064405Z	225280	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B11-acoustic-evaluator-replication-20261130T063913Z	823296	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B11-acoustic-evaluator-replication-20261130T064032Z	823296	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B11-acoustic-evaluator-replication-20261130T064408Z	823296	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B11-ta3-eval-20261204T034926Z	568205312	2497	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B11-ta3-lora4000-20261204T031320Z	11269459968	30	13	11269361664	delta:9/10.3G otherw:2/0.1G optim:2/0.2G	4000	9	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B12-guided-per-head-attention-20261130T121155Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B13-guided-per-head-attention-retry-20261130T121558Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B14-guided-per-head-attention-retry2-20261130T121828Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B15-guided-per-head-attention-retry3-20261130T121958Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B16-guided-per-head-attention-retry4-20261130T122208Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B17-guided-per-head-attention-retry5-20261130T122315Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B18-guided-per-head-attention-retry6-20261130T122507Z	3518464	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B19-segmentation-inference-probe-20261130T125441Z	7987200	62	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B21-segmentation-inference-probe-json-retry-20261130T130016Z	8036352	63	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B21-segmentation-inference-probe-json-retry-20261130T130145Z	8036352	63	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B22-interface-atomic-factorized-training-20261130T130050Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B23-interface-atomic-factorized-path-retry-20261130T130218Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B23-interface-atomic-factorized-training-path-retry-20261205T154850Z	811008	5	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B24-interface-atomic-factorized-preflight-retry-20261130T130401Z	811008	5	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B24R-interface-free-running-path-retry-20261205T155616Z	24616960	51	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B25-interface-free-running-heldout-20261130T130659Z	24858624	50	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B26-interface-free-running-json-retry-20261130T130937Z	24887296	51	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B27-interface-ctc-free-recognition-20261130T131315Z	36864	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B28-canonical-segment-interface-training-20261130T132002Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3-ta2-eval-1-20261203T145922Z	297476096	1193	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3-ta2-eval-2-20261203T162904Z	313335808	1193	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3-ta2-eval-all-20261203T165056Z	8192	2	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3-ta2-eval-all-r1-20261203T165140Z	1123659776	3917	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3-ta2-eval-disjoint-20261203T164951Z	16384	4	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3-ta2-lora-20261203T142042Z	11269455872	30	13	11269357568	delta:9/10.3G otherw:2/0.1G optim:2/0.2G	4000	9	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3-ta2-replay_only-20261203T151935Z	11269455872	30	13	11269361664	delta:9/10.3G otherw:2/0.1G optim:2/0.2G	4000	9	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3-ta2-table_only-20261203T160001Z	246341632	30	13	246243328	delta:9/0.1G otherw:2/0.0G optim:2/0.1G	4000	9	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B30-canonical-segment-interface-training-retry-20261130T132135Z	798720	7	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B31-canonical-segment-interface-free-running-20261130T132318Z	56147968	75	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B32-canonical-segment-ctc-diagnostic-20261130T133157Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B33-canonical-segment-ctc-retry-20261130T133407Z	40960	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B35-mixed-segmentation-teacher-distillation-20261130T134232Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B36-mixed-segmentation-teacher-distillation-retry-20261130T134315Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B37-mixed-segmentation-teacher-distillation-datafix-20261130T134432Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B39-mixed-segmentation-distill-external-prompt-20261130T135826Z	16637952	5	1	16617472	otherw:1/0.0G		0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3s2-ta2-eval-20261203T183538Z	525885440	2087	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3s2-ta2-lora-20261203T180554Z	5147475968	20	8	5147418624	delta:4/4.6G otherw:2/0.1G optim:2/0.2G	1500	4	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B3s2-ta2-table_only-20261203T182301Z	164216832	20	8	164159488	delta:4/0.1G otherw:2/0.0G optim:2/0.1G	1500	4	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B45-mixed-interface-free-running-retention-b39-20261130T141444Z	32235520	51	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B8-ta2-table_only-long-eval-20261203T205648Z	739684352	2915	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B8-ta2-table_only-to16000-20261203T193812Z	147832832	19	8	147746816	delta:6/0.1G otherw:1/0.0G optim:1/0.0G	16000	6	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B9-ta3-eval-20261203T221345Z	620769280	2497	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B9-ta3-lora-20261203T214514Z	5147467776	20	8	5147410432	delta:4/4.6G otherw:2/0.1G optim:2/0.2G	1500	4	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/B9-ta3-replay_only-20261203T220001Z	5147467776	20	8	5147410432	delta:4/4.6G otherw:2/0.1G optim:2/0.2G	1500	4	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C02-deepseek-b1-device-smoke-20261130T143729Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C02-deepseek-b1-rekey-gap-doreco-limited-20261130T143003Z	598016	106	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C04-deepseek-b1-device-smoke-pathfix-20261130T143819Z	61440	9	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C06-deepseek-b1-device-smoke-devicefix-20261130T143954Z	114688	9	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C1-ta-upb23-probe-eval-20261202T012649Z	452907008	1941	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C2-cpe7-full-factorized-20261201T084233Z	3616768	3	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C2-cpe7-multi-eval-g-20261201T121740Z	476835840	853	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C2-cpe7-multi-eval-nj-20261201T125030Z	444928000	799	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C2-cpe7-multi-eval-zh-20261201T131853Z	406368256	733	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C2-cpe7-multi-factorized-20261201T084254Z	3653632	5	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C2-cpe7-multi-shuffled-20261201T100804Z	3661824	5	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C2-ta-probe-ll-20261201T153802Z	124928000	487	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C2-ta-probe-nn-20261201T152936Z	125423616	487	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C2-ta-probe-tt-20261201T152029Z	129900544	487	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C3-cpe23-full-factorized-seed2-20261201T154611Z	359563264	1040	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C3-cpe23-multi-seed2-eval-g-20261201T233445Z	663252992	1921	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C3-cpe23-multi-seed2-eval-nj-20261202T001636Z	548544512	1603	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C3-cpe23-multi-seed2-eval-zh-20261202T005126Z	557068288	1555	0	0			0	2026-12-01	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C3-cpe23-multi-seed2-factorized-20261201T203640Z	3727360	5	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C3-cpe23-multi-seed2-shuffled-20261201T220614Z	3739648	5	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C3-cpe23-prompt-preprocessing-20261201T180515Z	458772480	1373	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C3-cpe23-retention-proc-full-20261201T183847Z	1310347264	3937	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/C3-cpe23-retention-qc-prompts-20261201T173026Z	526344192	1549	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/CMERGE-gen-20261204T164756Z	1765679104	4047	1	1224388608	delta:1/1.1G		0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/CMERGE-readout-20261204T175440Z	24576	6	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/D01-fable-p5a-layer-probe-device-smoke-20261130T144504Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/D03-fable-p5a-layer-probe-device-smoke-all-speakers-20261130T144718Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/D05-fable-p5a-layer-probe-device-smoke-outputfix-20261130T144837Z	20480	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/D06-fable-p5a-layer-probe-doreco-outputfix-20261130T144857Z	24576	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DS0-deepseek-device-check-20261130T150548Z	12288	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DS0R-deepseek-device-check-normalized-retry-20261130T150941Z	12288	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DS1R-deepseek-b1-smoke-v2-20261130T151040Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DS1R2-deepseek-b1-smoke-v2-timeout-fix-20261130T151115Z	114688	9	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DS1R3-deepseek-b1-smoke-indexguard-20261130T174512Z	65536	10	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DS1R4-deepseek-b1-smoke-single-contract-20261130T175158Z	73728	10	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DS2R4-deepseek-b1-full-single-contract-20261130T175207Z	700416	99	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DSA0-deepseek-interface-segseq-dry-run-doreco-20261130T151628Z	1331200	242	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DSA1-deepseek-interface-segseq-all-400-20261130T152121Z	22126592	990	1	16420864	otherw:1/0.0G		0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DSA2-deepseek-interface-scramble-400-20261130T152228Z	24576	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DSA2R-deepseek-interface-scramble-400-check-fix-20261130T152539Z	22126592	990	1	16420864	otherw:1/0.0G		0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DSA3-deepseek-interface-segseq-lower2-400-20261130T152648Z	122830848	990	1	117116928	otherw:1/0.1G		0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DSA4-deepseek-interface-free-running-retention-20261130T152803Z	24576	9	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DSA4R-deepseek-interface-free-running-retention-path-fix-20261130T152926Z	24576	9	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DSA4R2-deepseek-interface-free-running-retention-device-fix-20261130T153045Z	139485184	300	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DSA5-deepseek-interface-segseq-all-400-eos-fixed-20261130T180149Z	22126592	990	1	16420864	otherw:1/0.0G		0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DSA6-deepseek-interface-segseq-all-eos-fixed-free-running-20261130T180518Z	55271424	131	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/DSB2-deepseek-feature-directions-doreco-20261130T151741Z	8192	2	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/E01-fable-p1-dry-run-doreco-20261130T145027Z	16384	4	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/E02-fable-p1-A-control-doreco-20261130T145038Z	115998720	15	6	115834880	ckpt:5/0.1G optim:1/0.0G	1000	5	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/E03-fable-p1-A-mixed-doreco-20261130T145335Z	115998720	15	6	115834880	ckpt:5/0.1G optim:1/0.0G	1000	5	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/E04-fable-p1-A-compact-doreco-20261130T145628Z	115998720	15	6	115834880	ckpt:5/0.1G optim:1/0.0G	1000	5	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/E05-fable-p1-free-running-mixed-pilot-20261130T150046Z	48054272	387	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/F1-cpe23-featv2-eval-c-20261202T042846Z	8192	2	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/F1-cpe23-featv2-eval-retention-20261202T042851Z	1281576960	3937	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/F1-cpe23-featv2-factorized-20261202T025647Z	3690496	5	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-compact-20261130T162311Z	116490240	15	6	116342784	ckpt:5/0.1G optim:1/0.0G	1000	5	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-control-20261130T154136Z	116494336	15	6	116342784	ckpt:5/0.1G optim:1/0.0G	1000	5	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-dry-run-20261130T154019Z	16384	4	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z	844283904	1471	0	0			0	2026-11-30	2026-11-30	23330816
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-mixed-20261130T160213Z	116494336	15	6	116342784	ckpt:5/0.1G optim:1/0.0G	1000	5	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-OMNI-ASR-preserved-audio-20261130T180930Z	143360	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-OMNI-ASR-preserved-audio-R1-20261130T181604Z	143360	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-OMNI-ASR-preserved-audio-R2-20261130T182243Z	1167360	4	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P5A-MLS-GPU-layer-probe-20261130T153904Z	24576	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G11-ta3-lora4000-gate-20261204T042846Z	24576	4	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G1c-cpe23s2-contrast-eval-nj-20261202T024129Z	144662528	497	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G1d-cpe23-contrast-wrongphone-nj-20261202T025052Z	88883200	301	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G1e-cpe23s2-contrast-wrongphone-nj-20261202T110753Z	88035328	301	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G2PMT-4K-NEW-20261205T180222Z	8192	2	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G2PMT-4K-NEW-repair-18250-20261205-20261205T182726Z	16384	4	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G2PMT-4K-NEW-repair2-18250-authorized-20261205-20261205T182911Z	16384	4	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G2PMT-4K-NEW-repair3-18250-authorized-20261205-20261205T183043Z	20480	5	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G2PMT-4K-OLD-20261205T165908Z	8192	2	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G2PMT-4K-OLD-20261205T173834Z	20480	5	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G2PMT-E-BASE6-R-20261205T013711Z	16384	4	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G2PMT-E-NEW-20261205T001937Z	16384	4	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G2PMT-E-OLD-20261204T234827Z	16384	4	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G6-nj-gd-strict3s2-eval-nj-20261202T224923Z	697708544	2135	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G6-nj-gd-strict3s2-eval-zh-20261202T233742Z	698527744	2071	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G6-nj-gd-strict3s2-g0-20261202T220243Z	3616768	5	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G6-nj-gd-strict3s2-g2-20261202T222602Z	3616768	5	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G6-nj-manifests-strict3s2-20261202T220239Z	1417216	7	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G6-nj-rollouts-strict3s2-20261202T212450Z	535760896	1863	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G7-nj-gd-strict3s4-eval-nj-20261203T061950Z	532062208	1603	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G7-nj-gd-strict3s4-g2-20261203T055814Z	3616768	5	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G7-nj-manifests-strict3s4-20261203T055811Z	1277952	7	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G7-nj-rollouts-strict3s4-20261203T052358Z	532889600	1863	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G7b-nj-gd-strict3s4-eval-nj-20261203T071755Z	703434752	2135	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G7b-nj-gd-strict3s4-eval-zh-20261203T080154Z	703389696	2071	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G7b-nj-gd-strict3s4-g0-20261203T065535Z	3616768	5	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G8-ta2-table-long-gate-20261203T225434Z	36864	4	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/G9-ta3-preserve-gate-20261203T225437Z	24576	4	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/GK0-kab1b-table-gate-20261204T002447Z	24576	4	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/GK1-kab1b-lora-gate-20261204T014631Z	24576	4	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/GK2-kab1b-arms-gate-20261204T031317Z	24576	4	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/GK3-kab1c-gate-20261204T055141Z	20480	4	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/GKC-kab1c-twin-gate-20261204T074404Z	24576	4	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/H1-nj-gd-strict3-eval-nj-20261202T123011Z	682934272	2135	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/H1-nj-gd-strict3-eval-zh-20261202T131400Z	679272448	2071	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/H1-nj-gd-strict3-g0-20261202T114708Z	3616768	5	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/H1-nj-gd-strict3-g2-20261202T120844Z	3616768	5	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/H1-nj-manifests-strict3-20261202T114705Z	1560576	7	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/H1-nj-rollouts-strict3-20261202T111352Z	517091328	1863	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-eval-1-20261204T005830Z	713396224	3817	0	0			0	2026-12-03	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-eval-2-20261204T022144Z	778506240	3817	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-eval-table-20261203T232220Z	938528768	3817	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-lora-20261204T002450Z	11269459968	30	13	11269361664	delta:9/10.3G otherw:2/0.1G optim:2/0.2G	4000	9	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-replay_only-20261204T014634Z	11269451776	30	13	11269357568	delta:9/10.3G otherw:2/0.1G optim:2/0.2G	4000	9	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-kab1b-table_only-20261203T225440Z	246341632	30	13	246243328	delta:9/0.1G otherw:2/0.0G optim:2/0.1G	4000	9	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K1-neon-exp3a-velocity-cfg-eval-20261202T135958Z	150315008	1347	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-ctrl-b-to-p-eval-20261203T051312Z	152997888	511	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-ctrl-l-to-r-eval-20261203T045645Z	258990080	715	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-costs-20261204T061651Z	12288	3	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-eval-20261204T052604Z	374665216	1917	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/K2-kab1c-lora-20261204T045124Z	11269496832	34	13	11269361664	delta:9/10.3G otherw:2/0.1G optim:2/0.2G	4000	9	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-costs-20261204T082420Z	12288	3	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-eval-20261204T065758Z	703172608	3817	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/KC-kab1c-twin-lora-20261204T061654Z	11269513216	36	13	11269361664	delta:9/10.3G otherw:2/0.1G optim:2/0.2G	4000	9	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/L1-cpe18-lolo5-eval-20261202T210229Z	348938240	907	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/L1-cpe18-lolo5-factorized-20261202T193745Z	3678208	5	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/L3-cpe18-lolo5-eval-b-20261203T134725Z	471785472	1207	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/L3-cpe18-lolo5-factorized-s5-20261203T105230Z	3678208	5	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/L3-cpe18-lolo5-shuffled-s2-20261203T121825Z	3690496	5	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N3-cpe23-strict3-eval-g-20261202T093029Z	827056128	2559	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N3-cpe23-strict3-eval-nj-20261202T102229Z	694927360	2135	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N3-cpe23-strict3-eval-zh-20261202T084716Z	689430528	2071	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N3-cpe23-strict3-factorized-20261202T054949Z	3727360	5	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N3-cpe23-strict3-shuffled-20261202T071829Z	3739648	5	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N4-cpe23-strict3s2-eval-g-20261202T180125Z	830111744	2559	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N4-cpe23-strict3s2-eval-nj-20261202T185339Z	698003456	2135	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N4-cpe23-strict3s2-eval-zh-20261202T171738Z	693125120	2071	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N4-cpe23-strict3s2-factorized-20261202T141105Z	3727360	5	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N4-cpe23-strict3s2-shuffled-20261202T154541Z	3739648	5	0	0			0	2026-12-02	2026-12-02	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N5-cpe23-strict3-seeds-eval-nj-20261203T032856Z	701632512	2135	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N5-cpe23-strict3-seeds-eval-zh-20261203T041251Z	700088320	2071	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N5-cpe23-strict3s3-factorized-20261203T002512Z	3727360	5	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/N5-cpe23-strict3s4-factorized-20261203T020010Z	3727360	5	0	0			0	2026-12-03	2026-12-03	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/P3A-GPU-R1-20261205T201419Z	184320	4	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/P3B-GPU-R1-20261205T201857Z	111648768	197	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/P5C4-ta-retroflex-recombination-20261201T100733Z	16384	4	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/P5C4-ta-retroflex-recombination-r1-20261201T114025Z	561229824	1785	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/P5b-comp_L6-holdout-g-20261201T042012Z	1861447680	988	5	1100886016	ckpt:5/1.0G	2000	4	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/P5b-shuf_L6-holdout-g-20261201T060725Z	1978875904	988	5	1100881920	ckpt:5/1.0G	2000	4	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-costs-20261204T121737Z	12288	4	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-k1-eval-20261204T101617Z	579710976	3021	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-k1-fullgate-20261204T121658Z	36864	5	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-k1-probes-20261204T105559Z	20480	5	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-eval-20261204T084213Z	1440489472	8093	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-fullgate-20261204T114745Z	57344	6	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-kab-probes-20261204T101607Z	20480	5	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-k1-20261204T101610Z	1224413184	8	1	1224388608	delta:1/1.1G	4000	1	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-kab-20261204T084204Z	2448805888	10	2	2448777216	delta:2/2.3G	4000	1	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-rebind-ta-20261204T105602Z	2448809984	10	2	2448781312	delta:2/2.3G	4000	1	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-sel-kab-20261204T121731Z	12288	4	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-sel-ta-20261204T121734Z	12288	4	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-eval-20261204T105611Z	732450816	3437	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-fullgate-20261204T121709Z	53248	6	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/PX-ta-probes-20261204T114742Z	24576	5	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1-beja-eval-20261130T214203Z	872529920	7522	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1-beja-lora-20261130T203835Z	3798138880	13	5	3798097920	delta:3/3.4G otherw:1/0.0G optim:1/0.1G	1500	3	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1-beja-replay_only-20261130T211725Z	3798134784	13	5	3798093824	delta:3/3.4G otherw:1/0.0G optim:1/0.1G	1500	3	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1-beja-table_only-20261130T210118Z	98537472	13	5	98496512	delta:3/0.0G otherw:1/0.0G optim:1/0.0G	1500	3	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1t-beja-eval-20261130T235457Z	664629248	6026	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1t-beja-lora-20261130T233314Z	3798134784	13	5	3798093824	delta:3/3.4G otherw:1/0.0G optim:1/0.1G	1500	3	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1t-beja-replay_only-20261130T230908Z	3798134784	13	5	3798093824	delta:3/3.4G otherw:1/0.0G optim:1/0.1G	1500	3	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1ta-base-scan-20261201T100727Z	16384	4	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1ta-base-scan-r1-20261201T113316Z	97873920	257	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1ta-eval-20261201T100759Z	16384	4	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1ta-lora-20261201T100738Z	16384	4	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1ta-replay_only-20261201T100745Z	16384	4	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1ta-table_only-20261201T100752Z	16384	4	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1tb-eval-20261201T144819Z	437059584	1229	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1tb-lora-20261201T134447Z	5147467776	20	8	5147410432	delta:4/4.6G otherw:2/0.1G optim:2/0.2G	1500	4	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1tb-replay_only-20261201T140728Z	5147467776	20	8	5147410432	delta:4/4.6G otherw:2/0.1G optim:2/0.2G	1500	4	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R1tb-table_only-20261201T143140Z	164216832	20	8	164159488	delta:4/0.1G otherw:2/0.0G optim:2/0.1G	1500	4	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R3-P5A-neon-corrected-layer-probe-1000rows-20261130T183407Z	28672	3	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R3-beja-cpe-zero-shot-quantity-20261130T223805Z	499048448	5755	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R3-cpe-heldout-free-running-20261130T201301Z	412188672	679	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R3-neon-exp2-contextual_atomic_only-20261130T190952Z	3379200	5	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R3-neon-exp2-contextual_factorized-20261130T183700Z	3604480	5	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R3-neon-exp2-contextual_shuffled_features-20261130T194129Z	3608576	5	0	0			0	2026-11-30	2026-11-30	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R3c-beja-cpe7-zero-shot-quantity-20261201T032703Z	366915584	4323	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R3c-cpe7-eval-holdout-g-20261201T032700Z	8192	2	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R3c-cpe7-eval-holdout-g-r1-20261201T035012Z	474230784	853	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R3c-cpe7-factorized-holdout-g-20261201T003813Z	3653632	5	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/R3c-cpe7-shuffled-holdout-g-20261201T020233Z	3661824	5	0	0			0	2026-12-01	2026-12-01	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/TAE-dump-20261204T082424Z	266207232	618	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/TAE2-fit-20261204T084153Z	1224503296	11	1	1224392704	delta:1/1.1G	4000	1	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-eval-20261204T141524Z	301821952	1657	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-train-a-20261204T130151Z	5147467776	20	8	5147410432	delta:4/4.6G otherw:2/0.1G optim:2/0.2G	1500	4	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-train-b-20261204T132015Z	5147475968	20	8	5147418624	delta:4/4.6G otherw:2/0.1G optim:2/0.2G	1500	4	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-train-c-20261204T133928Z	5147471872	20	8	5147414528	delta:4/4.6G otherw:2/0.1G optim:2/0.2G	1500	4	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-S-train-d-20261204T135749Z	5147467776	20	8	5147410432	delta:4/4.6G otherw:2/0.1G optim:2/0.2G	1500	4	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7-SA150-eval-20261204T151259Z	298016768	1511	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7G-F-eval-inlang-20261204T201453Z	548446208	2726	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7G-F-eval-panel-20261204T210245Z	1022414848	5882	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7G-F-train-a-20261204T185306Z	7596269568	24	10	7596191744	delta:6/6.8G otherw:2/0.1G optim:2/0.2G	4000	6	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7G-F-train-b-20261204T191327Z	7596265472	24	10	7596187648	delta:6/6.8G otherw:2/0.1G optim:2/0.2G	4000	6	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7G-F-train-c-20261204T193355Z	7596269568	24	10	7596191744	delta:6/6.8G otherw:2/0.1G optim:2/0.2G	4000	6	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7G-F-train-d-20261204T195416Z	7596265472	24	10	7596187648	delta:6/6.8G otherw:2/0.1G optim:2/0.2G	4000	6	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/U7S2-eval-20261204T160919Z	202854400	1164	0	0			0	2026-12-04	2026-12-04	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-CONTROL-DGX2-B-FULL-4K-R1-20261206T081815Z	8192	2	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-CONTROL-DGX2-B-FULL-4K-R2-20261206T082110Z	17379328	76	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-DONOR-ACCESS-DGX2-KABYLE-FULL-4K-R1-20261206T082524Z	19656704	105	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-DONOR-ACCESS-DGX2-TAMIL-RETROFLEX-4K-R1-20261206T082813Z	17367040	79	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-FREERUN-1K-R1-20261206T035031Z	32866304	119	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-FREERUN-2K-R1-20261206T035222Z	35069952	119	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-FREERUN-4K-ITALIAN-R1-20261206T074000Z	5775360	13	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-FREERUN-4K-R1-20261205T232351Z	8192	2	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-FREERUN-4K-R2-20261206T031220Z	40960	6	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-FREERUN-4K-R3-20261206T031323Z	40960	6	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-FREERUN-4K-R4-20261206T031506Z	3444736	7	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-FREERUN-4K-R5-20261206T031602Z	37163008	119	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-FREERUN-6K-R1-20261206T035419Z	40742912	119	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-FREERUN-8K-R1-20261206T032107Z	41607168	119	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-LR-FORK-2K-R1-20261206T040631Z	32784371712	44	14	32760381440	otherw:7/8.3G ckpt:7/22.2G	4000	7	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-LR-FORK-FREERUN-2K-R1-20261206T064448Z	34512896	119	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-LR-FORK-FREERUN-4K-R1-20261206T064643Z	34664448	119	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-OVERNIGHT-R1-20261205T220345Z	37825318912	50	16	37797924864	otherw:8/9.4G ckpt:8/25.8G	8000	8	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-RECOGNITION-READOUT-R1-20261206T035759Z	12288	3	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-RECOGNITION-READOUT-R2-20261206T035902Z	12288	3	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-RECOGNITION-READOUT-R3-20261206T040105Z	192512	6	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-RECOGNITION-READOUT-R4-20261206T040231Z	532480	8	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/UPB-NATIVE-B-RECOGNITION-READOUT-R5-20261206T040434Z	1314816	15	0	0			0	2026-12-06	2026-12-06	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/W2-BLAYER-EVAL-R2-live-20261205-20261205T194156Z	319270912	2463	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/W2-BLAYER-INTERF-R2-live-20261205-20261205T193347Z	3673796608	23	3	3673165824	delta:3/3.4G		0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/W2-G2PX-AMX-20261205T092753Z	57344	10	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/W2-G2PX-BASECK-20261205T091126Z	86016	10	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/W2-G2PX-FINAL-AMX-8AD6138-20261205T132126Z	49152	10	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/W2-G2PX-FINAL-AMX-8AD6138-R2-20261205T132529Z	49152	10	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/W2-G2PX-FINAL-AMX-8AD6138-R3-20261205T133011Z	57344	10	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/W2-G2PX-NEWCK-20261205T090207Z	86016	10	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/W2-G2PX-OLDCK-20261205T084811Z	102400	10	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-20261205T014215Z	283566080	1398	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B25-gen-s12-20261205T021815Z	218165248	1183	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30-rep-20261205T033129Z	6419447808	266	9	6371803136	delta:5/5.7G otherw:2/0.1G optim:2/0.2G	600	3	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30-train-20261205T023314Z	12844789760	515	18	12743610368	delta:10/11.4G otherw:4/0.2G optim:4/0.3G	600	3	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30D-A1-train-20261205T044131Z	12288	3	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30D-render-20261205T042031Z	93347840	617	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30D-train-20261205T042830Z	12288	3	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30M-train-20261205T025520Z	6422724608	266	9	6371803136	delta:5/5.7G otherw:2/0.1G optim:2/0.2G	600	3	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30U-s2-20261205T042834Z	6424432640	267	9	6371799040	delta:5/5.7G otherw:2/0.1G optim:2/0.2G	2600	5	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30U-train-20261205T040854Z	6424129536	266	9	6371807232	delta:5/5.7G otherw:2/0.1G optim:2/0.2G	600	3	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30US-s2-20261205T064508Z	6513041408	881	9	6371803136	delta:5/5.7G otherw:2/0.1G optim:2/0.2G	2600	5	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B30US-train-20261205T062715Z	6519406592	881	9	6371799040	delta:5/5.7G otherw:2/0.1G optim:2/0.2G	600	3	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B40-cand-20261205T033126Z	16384	4	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B40-controls-20261205T020518Z	188698624	860	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-B40-pregen-20261205T030715Z	349818880	1780	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2	~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/WKD2-DEVX-gen-20261205T050425Z	715751424	4912	0	0			0	2026-12-05	2026-12-05	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9-V2-SMOKE-FLAT-V2-20261209T100501Z	0	0	0	0			0	-	-	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9-V2-SMOKE-HYBRID-V3-SHUFFLED-20261209T101034Z	0	0	0	0			0	-	-	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9-V2-SMOKE2-FLAT-V2-20261209T101706Z	0	0	0	0			0	-	-	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9-V2-SMOKE2-HYBRID-V3-SHUFFLED-20261209T102417Z	0	0	0	0			0	-	-	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9-V2-SMOKE3-FLAT-V2-20261209T103527Z	0	0	0	0			0	-	-	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9-V2-SMOKE3-HYBRID-V3-SHUFFLED-20261209T104252Z	25123155968	26	6	25123061760	ckpt:5/18.7G otherw:1/4.7G	6	3	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9-V2-SMOKE3-HYBRID-V3-SHUFFLED-20261209T124105Z	42728108032	96	10	42705928192	ckpt:9/35.1G otherw:1/4.7G	6	3	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-DROP-EVAL-2000-EMA-20261209T130432Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-DROP-EVAL-2000-RAW-20261209T124842Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-DROP-EVAL-4000-EMA-20261209T133453Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-DROP-EVAL-4000-RAW-20261209T131924Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-DROP-TRAIN-20261209T104457Z	12288	3	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-DROP-TRAIN-20261209T114413Z	12288	3	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-R9-EVAL-1000-EMA-20261209T140709Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-R9-EVAL-1000-RAW-20261209T135145Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-R9-EVAL-2000-EMA-20261209T143613Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-R9-EVAL-2000-RAW-20261209T142229Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-R9-TRAIN-20261209T104506Z	12288	3	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W1-SELECT-20261209T145022Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2-FLAT-EVAL-FINAL-EMA-20261209T173200Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2-FLAT-EVAL-FINAL-RAW-20261209T165743Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2-FLAT-EVAL-HALF-RAW-20261209T165050Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2-FLAT-TRAIN-20261209T145025Z	12288	3	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2-SHUF-EVAL-FINAL-EMA-20261209T224102Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2-SHUF-EVAL-FINAL-EMA-20261210T054128Z	8192	2	0	0			0	2026-12-10	2026-12-10	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2-SHUF-EVAL-FINAL-RAW-20261209T204100Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2-SHUF-EVAL-FINAL-RAW-20261210T004105Z	8192	2	0	0			0	2026-12-10	2026-12-10	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2-SHUF-EVAL-FINAL-RAW-20261210T081242Z	8192	2	0	0			0	2026-12-10	2026-12-10	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2-SHUF-EVAL-HALF-RAW-20261209T202341Z	8192	2	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2-SHUF-TRAIN-20261209T181533Z	12288	3	0	0			0	2026-12-09	2026-12-09	0
+evac_dgx2r9t	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t/runs/R9b-W2H-FLAT-TRAIN-20261210T083432Z	12288	3	0	0			0	2026-12-10	2026-12-10	0
+evac_other	~/upb-remote-evacuation-20261129/coordinator	4026368	236	0	0			0	2026-11-29	2026-12-10	0
+evac_other	~/upb-remote-evacuation-20261129/evaluator-runtime	463560704	11071	1	44900352	otherw:1/0.0G		0	2020-03-04	2026-11-29	0
+evac_other	~/upb-remote-evacuation-20261129/external-cache	75575296	1	1	75575296	otherw:1/0.1G		0	2026-11-29	2026-11-29	0
+evac_other	~/upb-remote-evacuation-20261129/hf_cache	2527109120	26	0	0			0	2026-11-29	2026-11-29	0
+evac_other	~/upb-remote-evacuation-20261129/recovery	12079104	6	0	0			0	2026-11-29	2026-11-29	0
+evac_other	~/upb-remote-evacuation-20261129/runtime	593920	59	0	0			0	2026-11-29	2026-11-29	0
+evac_other	~/upb-remote-evacuation-20261129/upb-pocket-tts	4042752	244	0	0			0	2026-11-29	2026-11-29	0
+evac_other	~/upb-remote-evacuation-20261129/upb-remote	12598431744	4258	5	6400856064	otherw:5/6.0G		0	2026-03-24	2026-12-04	0
+evac_wr_other	~/upb-remote-evacuation-20261129/worker-runtime/dgx2	354738143232	188695	441	308714348544	otherw:90/20.4G delta:220/211.5G optim:76/5.1G ckpt:55/50.5G	16000	24	2026-11-30	2026-12-06	23330816
+evac_wr_other	~/upb-remote-evacuation-20261129/worker-runtime/dgx2b	2472656896	9669	0	0			0	2026-12-04	2026-12-06	0
+evac_wr_other	~/upb-remote-evacuation-20261129/worker-runtime/dgx2g	421888	11	0	0			0	2026-12-04	2026-12-04	0
+evac_wr_other	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9	1786306560	6047	0	0			0	2026-12-09	2026-12-10	0
+evac_wr_other	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9s	204800	35	0	0			0	2026-12-09	2026-12-10	0
+evac_wr_other	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9t	67851726848	182	16	67828989952	ckpt:14/53.8G otherw:2/9.4G	6	3	2026-12-09	2026-12-10	0
+evac_wr_other	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9x	27992064	230	0	0			0	2026-12-09	2026-12-10	0
+evac_wr_other	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9y	36864	8	0	0			0	2026-12-09	2026-12-09	0
+evac_wr_other	~/upb-remote-evacuation-20261129/worker-runtime/dgx2r9z	1085440	129	0	0			0	2026-12-09	2026-12-10	0
+evac_wr_other	~/upb-remote-evacuation-20261129/worker-runtime/shared	66719744	1033	3	49262592	otherw:3/0.0G		0	2026-11-30	2026-11-30	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/audit_v3e	94208	8	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/candidates_20261126	15196684288	166	6	15170396160	optim:2/4.7G ckpt:4/9.4G	13000	2	2026-11-25	2026-11-26	12642004992
+phon_v3_060	~/frankenstein-lab/phon/v3_060/contrast_v_dgx2	192098304	1311	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/data_a70	321835008	7	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/data_b70	617705472	5	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/data_pab_phon	816177152	6	0	0			0	2026-11-26	2026-11-26	811831296
+phon_v3_060	~/frankenstein-lab/phon/v3_060/data_r2def	809013248	8	0	0			0	2026-11-25	2026-11-28	803749888
+phon_v3_060	~/frankenstein-lab/phon/v3_060/data_r3rw	820826112	6	0	0			0	2026-11-25	2026-11-25	816480256
+phon_v3_060	~/frankenstein-lab/phon/v3_060/e4	13660160	41	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/ema_eval_R2_13000_B2_10000	691847168	1987	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/eos_c1	580804608	1252	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/eos_d1_from_dgx1	212594688	341	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/eos_d1c	4239622144	3127	1	2528366592	ckpt:1/2.4G	13000	1	2026-11-24	2026-11-26	2528366592
+phon_v3_060	~/frankenstein-lab/phon/v3_060/eos_p1	1470640128	929	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/eos_v	2368151552	4441	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/eos_w	2209771520	2568	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/eos_x	4150710272	9036	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/eosfix_r2	799412224	3	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/eosfix_r2_v2	799416320	3	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/eval_ref	1966080	7	0	0			0	2026-11-24	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/full_B2_10000	886829056	2170	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/full_B2_10000_ema	973254656	2171	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/h5_gates	2195456	102	0	0			0	2026-11-28	2026-11-28	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/listening_seg	94826496	80	0	0			0	2026-11-27	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/moved_aside	6006861824	238	2	5056819200	ckpt:1/2.4G optim:1/2.4G	13000	1	2026-11-25	2026-11-27	4341760
+phon_v3_060	~/frankenstein-lab/phon/v3_060/p0_conditioning	278528	7	0	0			0	2026-11-27	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/p0_hausa	204800	10	0	0			0	2026-11-27	2026-11-28	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/p0_prompt_fu	311889920	1178	0	0			0	2026-11-27	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/p0_prompt_int	540569600	1457	0	0			0	2026-11-27	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/phonaware	18124800	63	0	0			0	2026-11-25	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/ref_sha_edgexper	69632	2	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/rpilot	44953600	250	0	0			0	2026-11-27	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/s9_evalonly	16384	3	0	0			0	2026-11-27	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/segproto	353767424	248	0	0			0	2026-11-26	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/segproto3	129585152	179	0	0			0	2026-11-27	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/short_suite_hist_dgx2	52707328	404	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v2listen	391929856	1289	0	0			0	2026-11-27	2026-11-28	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v2short	39936000	593	0	0			0	2026-11-27	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v2tail	1888256	3	0	0			0	2026-11-27	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v2val	583843840	1376	0	0			0	2026-11-27	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v2val3_from_dgx1	712704	8	0	0			0	2026-11-27	2026-11-27	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3B2_b70	80528355328	613	33	79805079552	ckpt:20/45.9G optim:10/23.5G best:2/3.6G otherw:1/1.3G	10000	15	2026-11-25	2026-11-25	30954196992
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3B2_b70_eval_1000	172888064	503	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3B2_b70_eval_10000	181284864	503	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3B2_b70_eval_2000_3000	493031424	997	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3B2_b70_eval_5000	199942144	503	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3B2_b70_eval_7000	154689536	503	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3B2_b70_eval_8000	192020480	503	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3B_a70	1577873408	13	1	1264209920	ckpt:1/1.2G	0	1	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3B_b70	18486038528	82	8	17859121152	best:2/3.6G ckpt:3/7.1G optim:2/4.7G otherw:1/1.3G	1000	2	2026-11-25	2026-11-25	10727002112
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3B_b70_eval_0	190742528	503	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3B_b70_eval_1000	229982208	503	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3E4b	26263588864	95	11	25444339712	optim:3/7.1G best:2/3.6G otherw:1/1.3G ckpt:5/11.8G	14000	3	2026-11-25	2026-11-26	15969841152
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3R2_def	41463029760	208	17	40614756352	best:2/3.6G ckpt:10/23.5G otherw:1/1.3G optim:4/9.4G	13000	7	2026-11-25	2026-11-28	21026643968
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3R2_def_eval_11000	155426816	502	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3R2_def_eval_12000	173408256	502	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3R2_def_eval_13000	163803136	502	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3R3_rw	31342440448	145	13	30501138432	best:2/3.6G otherw:1/1.3G ckpt:7/16.5G optim:3/7.1G	15000	5	2026-11-25	2026-11-25	15986917376
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3R3_rw_eval_14000	168652800	502	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3R3_rw_eval_15000	161054720	502	0	0			0	2026-11-25	2026-11-25	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3RC_eos03	33848733696	99	14	33029558272	optim:4/9.4G best:2/3.6G otherw:1/1.3G ckpt:7/16.5G	14000	4	2026-11-25	2026-11-26	21026639872
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3UB_phon	31347077120	149	13	30501138432	best:2/3.6G otherw:1/1.3G ckpt:7/16.5G optim:3/7.1G	15000	5	2026-11-26	2026-11-26	15982268416
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3UB_phon_eval_14000	31965184	293	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3UB_phon_eval_15000	920756224	2966	0	0			0	2026-11-26	2026-11-26	0
+phon_v3_060	~/frankenstein-lab/phon/v3_060/v3WB_eosfix2	26264997888	94	11	25444339712	optim:3/7.1G best:2/3.6G otherw:1/1.3G ckpt:5/11.8G	14000	3	2026-11-25	2026-11-26	15170437120
+phon_recipe_eu	~/frankenstein-lab/phon/recipe_eu/data	21719015424	42355	0	0			0	2026-11-20	2026-11-21	0
+phon_recipe_eu	~/frankenstein-lab/phon/recipe_eu/s3	2528350208	1	1	2528350208	ckpt:1/2.4G	5000	1	2026-11-20	2026-11-20	0
+phon_recipe_eu	~/frankenstein-lab/phon/recipe_eu/s9	1625112576	90650	0	0			0	2026-11-21	2026-11-21	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a1	20448477184	2108	9	20387106816	ckpt:5/11.8G best:2/3.6G otherw:1/1.3G optim:1/2.4G	7000	5	2026-11-20	2026-11-21	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a1.failed-skip	0	0	0	0			0	-	-	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a1base	17919594496	2107	8	17858756608	best:2/3.6G ckpt:4/9.4G optim:1/2.4G otherw:1/1.3G	2000	4	2026-11-21	2026-11-21	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a1base.failed-mms	0	0	0	0			0	-	-	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a1base.failed-skip	0	0	0	0			0	-	-	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a2	15441051648	4157	7	15330406400	ckpt:3/7.1G best:2/3.6G otherw:1/1.3G optim:1/2.4G	6500	3	2026-11-20	2026-11-21	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a3	18144931840	10191	8	17858756608	best:2/3.6G ckpt:4/9.4G otherw:1/1.3G optim:1/2.4G	8000	4	2026-11-21	2026-11-21	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a4	18197114880	12221	8	17858756608	ckpt:4/9.4G best:2/3.6G otherw:1/1.3G optim:1/2.4G	9500	4	2026-11-21	2026-11-21	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a5	21286469632	56706	9	20387106816	ckpt:5/11.8G optim:1/2.4G best:2/3.6G otherw:1/1.3G	10500	5	2026-11-21	2026-11-21	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a6	18845724672	56241	8	17858756608	best:2/3.6G ckpt:4/9.4G otherw:1/1.3G optim:1/2.4G	11500	4	2026-11-21	2026-11-21	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a6_v2c	108269568	4	0	0			0	2026-11-24	2026-11-24	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a6_v2e	108093440	4	0	0			0	2026-11-24	2026-11-24	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/a6_v2f	108130304	4	0	0			0	2026-11-24	2026-11-24	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/afrA_052	15448739840	32	7	15330406400	best:2/3.6G ckpt:3/7.1G otherw:1/1.3G optim:1/2.4G	1500	3	2026-11-24	2026-11-24	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/afrB_052	15766093824	42	7	15330406400	best:2/3.6G ckpt:3/7.1G otherw:1/1.3G optim:1/2.4G	1500	3	2026-11-24	2026-11-24	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/data	24118034432	49141	0	0			0	2026-11-20	2026-11-21	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/data.failed-cache	0	0	0	0			0	-	-	0
+phon_recipe_africa	~/frankenstein-lab/phon/recipe_africa/moved_aside_a6_v2d_bad_backtick	108085248	4	0	0			0	2026-11-24	2026-11-24	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B	8935194624	44	4	8929996800	otherw:1/1.3G ckpt:2/4.7G optim:1/2.4G	13250	2	2026-11-28	2026-11-28	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B2	7585714176	15	3	7585566720	optim:1/2.4G ckpt:2/4.7G	13063	2	2026-11-28	2026-11-28	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B3	43158315008	102	18	43145949184	ckpt:10/23.5G best:2/3.6G otherw:1/1.3G optim:5/11.8G	14250	6	2026-11-28	2026-11-28	25285763072
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B_cpu2_inject	5056946176	10	2	5056819200	ckpt:1/2.4G optim:1/2.4G	13000	1	2026-11-28	2026-11-28	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B_cpu2_normal	5056913408	6	2	5056819200	ckpt:1/2.4G optim:1/2.4G	13000	1	2026-11-28	2026-11-28	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B_cpu2_timeout	5056958464	13	2	5056819200	ckpt:1/2.4G optim:1/2.4G	13000	1	2026-11-28	2026-11-28	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B_cpu_inject	5056917504	7	2	5056819200	ckpt:1/2.4G optim:1/2.4G	13000	1	2026-11-28	2026-11-28	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B_cpu_normal	5056913408	6	2	5056819200	ckpt:1/2.4G optim:1/2.4G	13000	1	2026-11-28	2026-11-28	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B_cpu_timeout	5056917504	7	2	5056819200	ckpt:1/2.4G optim:1/2.4G	13000	1	2026-11-28	2026-11-28	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B_pf	55977013248	234	24	55949115392	best:4/7.2G ckpt:12/28.3G otherw:2/2.5G optim:6/14.1G	13200	6	2026-11-28	2026-11-28	15171477504
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B_smoke2	8930172928	16	4	8929996800	otherw:1/1.3G ckpt:2/4.7G optim:1/2.4G	13010	2	2026-11-28	2026-11-28	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B_smoke3	15340322816	71	7	15331565568	best:2/3.6G ckpt:3/7.1G otherw:1/1.3G optim:1/2.4G	13010	3	2026-11-28	2026-11-28	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/B_smoke_failed1_runDirPointedToA	5056937984	11	2	5056819200	ckpt:1/2.4G optim:1/2.4G	13000	1	2026-11-28	2026-11-28	0
+phon_langemb	~/frankenstein-lab/phon/langemb_exp/arms/Bp3	22757285888	13	9	22757265408	optim:5/11.8G ckpt:4/9.4G	14250	4	2026-11-28	2026-11-28	0
+phon_pilot_xhsn	~/frankenstein-lab/phon/pilot_xhsn/arms/A	44501639168	116	19	44487778304	ckpt:10/23.5G best:2/3.6G otherw:2/2.5G optim:5/11.8G	14250	6	2026-11-27	2026-11-28	27812433920
+phon_pilot_xhsn	~/frankenstein-lab/phon/pilot_xhsn/arms/Ap	40630398976	110	17	40614776832	ckpt:9/21.2G best:2/3.6G otherw:1/1.3G optim:5/11.8G	14250	5	2026-11-27	2026-11-28	27812433920
+phon_pilot_xhsn	~/frankenstein-lab/phon/pilot_xhsn/arms/N	40635613184	116	17	40614776832	ckpt:9/21.2G best:2/3.6G otherw:1/1.3G optim:5/11.8G	14250	5	2026-11-27	2026-11-28	27812433920
+phon_top	~/frankenstein-lab/phon/afr_cand_052	208896	29	0	0			0	2026-11-24	2026-11-24	0
+phon_top	~/frankenstein-lab/phon/allophant	1631039488	11482	1	1294151680	otherw:1/1.2G		0	2026-11-27	2026-11-27	0
+phon_top	~/frankenstein-lab/phon/audit_031	65536	5	0	0			0	2026-11-23	2026-11-23	0
+phon_top	~/frankenstein-lab/phon/contrast_032	20041728	192	0	0			0	2026-11-23	2026-11-23	0
+phon_top	~/frankenstein-lab/phon/contrast_af7_053	48095232	483	0	0			0	2026-11-24	2026-11-24	0
+phon_top	~/frankenstein-lab/phon/crossed_af7_057	194363392	451	0	0			0	2026-11-24	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/diag_t123	12808925184	113	6	12802809856	otherw:2/2.5G optim:2/4.7G ckpt:2/4.7G	13250	1	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/ext_models_w	1783218176	37	2	1782358016	otherw:2/1.7G		0	2026-11-26	2026-11-26	0
+phon_top	~/frankenstein-lab/phon/f1_trill	76320768	2505	0	0			0	2026-11-28	2026-11-29	0
+phon_top	~/frankenstein-lab/phon/fix_suite_phx001	2826240	19	0	0			0	2026-11-23	2026-11-23	0
+phon_top	~/frankenstein-lab/phon/fleurs_af5_006	372334592	604	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_af5_007	259899392	454	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_af7_008	379924480	724	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_af7_009	274403328	544	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_af7_010	1372762112	2798	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_af7_053	1252839424	2801	0	0			0	2026-11-24	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_af7_long2_014	609640448	704	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_af7_long_012	548237312	353	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_af7_rules_015	223727616	503	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_cache	22796083200	15695	0	0			0	2022-04-10	2026-11-27	0
+phon_top	~/frankenstein-lab/phon/fleurs_cmp_001.failed-deps	86126592	152	0	0			0	2026-11-21	2026-11-21	0
+phon_top	~/frankenstein-lab/phon/fleurs_cmp_002	319721472	640	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_eu14_016	135168	1	0	0			0	2026-11-21	2026-11-21	0
+phon_top	~/frankenstein-lab/phon/fleurs_eu14_s9_027	338239488	841	0	0			0	2026-11-21	2026-11-21	0
+phon_top	~/frankenstein-lab/phon/fleurs_sw_001	49152	4	0	0			0	2026-11-20	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_sw_002.failed-skip	49152	4	0	0			0	2026-11-20	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_sw_003	71426048	122	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_sw_004	54657024	94	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/fleurs_swam_005	107618304	184	0	0			0	2026-11-21	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/frozen	16840593408	37	9	16834998272	otherw:5/6.3G ckpt:4/9.4G	15000	4	2026-11-19	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/g2_closure_20261128	4335321088	190	3	4033032192	otherw:3/3.8G		0	2026-11-27	2026-11-28	4033032192
+phon_top	~/frankenstein-lab/phon/g2p_maps	24576	6	0	0			0	2026-11-21	2026-11-21	0
+phon_top	~/frankenstein-lab/phon/g2p_work	14667776	52	0	0			0	2026-11-21	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/g56_a6_20261128	1478656	21	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/gold_034	21164032	209	0	0			0	2026-11-23	2026-11-23	0
+phon_top	~/frankenstein-lab/phon/h2_contract_20261128	78147584	5450	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/h4_g0	210681856	450	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/hf	18123943936	180	2	2526961664	otherw:2/2.4G		0	2026-11-20	2026-11-26	0
+phon_top	~/frankenstein-lab/phon/hf_pocket_phonemes_africa	1344610304	11	1	1344319488	otherw:1/1.3G		0	2026-11-21	2026-11-21	0
+phon_top	~/frankenstein-lab/phon/hf_pocket_phonemes_multilang	249856	1	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/hf_staging_junk	40960	9	0	0			0	2026-11-21	2026-11-21	0
+phon_top	~/frankenstein-lab/phon/hf_upload_v3_wip_20261129	1444974592	51	1	1344344064	otherw:1/1.3G		0	2026-11-26	2026-11-29	0
+phon_top	~/frankenstein-lab/phon/inv_054	98304	1	0	0			0	2026-11-24	2026-11-24	0
+phon_top	~/frankenstein-lab/phon/langemb_exp	201355276288	3173	85	200635715584	otherw:8/9.9G ckpt:42/98.9G optim:27/63.6G best:8/14.4G	14250	14	2026-11-26	2026-11-28	40457240576
+phon_top	~/frankenstein-lab/phon/listen_af7_long	18096128	22	0	0			0	2026-11-21	2026-11-21	0
+phon_top	~/frankenstein-lab/phon/logs_052	20480	4	0	0			0	2026-11-24	2026-11-24	0
+phon_top	~/frankenstein-lab/phon/mls_dev	1252188160	4865	0	0			0	2026-11-20	2026-11-20	0
+phon_top	~/frankenstein-lab/phon/mls_esv	1080156160	4221	0	0			0	2026-11-20	2026-11-20	0
+phon_top	~/frankenstein-lab/phon/mls_frv	1221103616	4842	0	0			0	2026-11-20	2026-11-20	0
+phon_top	~/frankenstein-lab/phon/mls_itv	876916736	3456	0	0			0	2026-11-20	2026-11-20	0
+phon_top	~/frankenstein-lab/phon/parity_057	8192	2	0	0			0	2026-11-24	2026-11-24	0
+phon_top	~/frankenstein-lab/phon/pilot_xhsn	173817614336	33094	65	154874171392	ckpt:34/80.1G best:6/10.8G otherw:5/6.3G optim:20/47.1G	14250	7	2026-11-27	2026-11-28	101875064832
+phon_top	~/frankenstein-lab/phon/profile_033	135168	1	0	0			0	2026-11-23	2026-11-23	0
+phon_top	~/frankenstein-lab/phon/recipe_africa	186049380352	192973	71	158200459264	best:18/32.5G ckpt:35/82.4G optim:9/21.2G otherw:9/11.3G	11500	18	2026-11-20	2026-11-24	0
+phon_top	~/frankenstein-lab/phon/recipe_eu	25872478208	133006	1	2528350208	ckpt:1/2.4G	5000	1	2026-11-20	2026-11-21	0
+phon_top	~/frankenstein-lab/phon/ref_sha256	360448	12	0	0			0	2026-11-25	2026-11-25	0
+phon_top	~/frankenstein-lab/phon/refs	450560	72	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/release_v2	4244951040	103	3	4033007616	otherw:3/3.8G		0	2026-11-26	2026-11-27	0
+phon_top	~/frankenstein-lab/phon/stit_evalfw	798720	14	0	0			0	2026-11-27	2026-11-27	0
+phon_top	~/frankenstein-lab/phon/stit_review2	20480	3	0	0			0	2026-11-27	2026-11-27	0
+phon_top	~/frankenstein-lab/phon/stit_review3	57344	8	0	0			0	2026-11-27	2026-11-27	0
+phon_top	~/frankenstein-lab/phon/stit_rt	21500092416	23528	0	0			0	2026-11-21	2026-11-29	0
+phon_top	~/frankenstein-lab/phon/talker_check_af_016	0	0	0	0			0	-	-	0
+phon_top	~/frankenstein-lab/phon/talker_check_af_017	6885376	44	0	0			0	2026-11-21	2026-11-21	0
+phon_top	~/frankenstein-lab/phon/upb-v3-20261128	276963328	1431	0	0			0	2026-11-27	2026-11-29	0
+phon_top	~/frankenstein-lab/phon/v3_060	341671038976	48905	130	307219263488	optim:35/82.4G ckpt:71/164.8G best:16/28.9G otherw:8/10.0G	15000	27	2026-11-24	2026-11-28	164450721792
+phon_top	~/frankenstein-lab/phon/v3_prep_058	109584384	14	0	0			0	2026-11-24	2026-11-24	0
+phon_top	~/frankenstein-lab/phon/v3_prep_059	978505728	56220	0	0			0	2026-11-21	2026-11-24	0
+phon_top	~/frankenstein-lab/phon/versa_proto	12977704960	80895	2	894738432	otherw:2/0.8G		0	2023-05-16	2026-11-27	0
+phon_top	~/frankenstein-lab/phon/voices	3117056	30	0	0			0	2026-11-20	2026-11-21	0
+phon_top	~/frankenstein-lab/phon/whisper_v3	3092779008	40	0	0			0	2026-11-27	2026-11-27	0
+phon_top	~/frankenstein-lab/phon/wordcheck_v3	190873600	1045	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/x1_L	67948544	299	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/x1_L2	160669696	758	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/x1_code	22163456	2938	0	0			0	2026-11-23	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/x1_dry	5095424	535	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/x1_g	4096	2	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/x1_g.failed_phonver	4096	1	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/x1_g0r1	104308736	176	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/x1_it	12288	3	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/x1_jobs	233472	14	0	0			0	2026-11-28	2026-11-28	0
+phon_top	~/frankenstein-lab/phon/x1_phx_from_m1	243744768	1902	0	0			0	2026-11-23	2026-11-23	0
+phon_top	~/frankenstein-lab/phon/xlsr	1269772288	8	1	1269743616	otherw:1/1.2G		0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/afr-pylibs	12201984	727	0	0			0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/africa-pylibs	19783680	975	0	0			0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/africa_tts	18214912	299	0	0			0	2026-11-19	2026-11-28	0
+fl_top	~/frankenstein-lab/africa_tts_langemb	9760768	215	0	0			0	2026-11-28	2026-11-28	0
+fl_top	~/frankenstein-lab/afrique_tools_lora10_ins	8431579136	6	1	8411566080	otherw:1/7.8G		0	2026-11-22	2026-11-22	0
+fl_top	~/frankenstein-lab/afrique_tools_lora4	8431579136	6	1	8411566080	otherw:1/7.8G		0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/afrique_tools_lora5_ins	8431579136	6	1	8411566080	otherw:1/7.8G		0	2026-11-19	2026-11-19	8431579136
+fl_top	~/frankenstein-lab/afrique_tools_lora6_ins	8431579136	6	1	8411566080	otherw:1/7.8G		0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/afrique_tools_lora7_ins	8431579136	6	1	8411566080	otherw:1/7.8G		0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/afrique_tools_lora8_ins	8431591424	7	1	8411566080	otherw:1/7.8G		0	2026-11-20	2026-11-21	0
+fl_top	~/frankenstein-lab/afrique_tools_lora8b_ins	8431579136	6	1	8411566080	otherw:1/7.8G		0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/afrique_tools_lora9_ins	8431579136	6	1	8411566080	otherw:1/7.8G		0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/asr-bench-cache	23330013184	14182	0	0			0	2026-11-20	2026-11-27	0
+fl_top	~/frankenstein-lab/bundles	4206592	1	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/cache	22716186624	43	1	2552393728	otherw:1/2.4G		0	2026-02-03	2026-11-17	0
+fl_top	~/frankenstein-lab/check	15368192	980	0	0			0	2026-11-14	2026-11-18	0
+fl_top	~/frankenstein-lab/code	13312000	864	0	0			0	2026-11-17	2026-11-18	0
+fl_top	~/frankenstein-lab/code-0a9a252	14585856	1357	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-1756a42	14372864	1344	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-66c83c1	14372864	1344	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-81a2b04	14303232	1340	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-84ea639	14876672	1367	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-95a3a9d	14274560	1338	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-963cb66	8712192	965	0	0			0	2026-11-28	2026-11-28	0
+fl_top	~/frankenstein-lab/code-L2-a245897	7581696	842	0	0			0	2026-11-28	2026-12-03	0
+fl_top	~/frankenstein-lab/code-ac7175d	14278656	1338	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-asrfix	14266368	1336	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-b7d883d	14462976	1348	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-ba732ac	14393344	1345	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-d259652	14274560	1337	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-e1-4510d55	6975488	806	0	0			0	2026-11-27	2026-11-28	0
+fl_top	~/frankenstein-lab/code-e1-9d806e9	6914048	800	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-hyb-a01	9314304	791	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-hyb-a02	10895360	886	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-hyb-a03	9297920	795	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-hyb-a04	10932224	893	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-hyb-a05	9605120	808	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-hyb-a06	9674752	811	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-hyb-a07	10903552	890	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-hyb-a08	10903552	890	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-hyb-a09	10928128	890	0	0			0	2026-11-22	2026-11-22	0
+fl_top	~/frankenstein-lab/code-hyb-a10	13668352	1295	0	0			0	2026-11-22	2026-11-22	0
+fl_top	~/frankenstein-lab/code-hyb-a11	12050432	1204	0	0			0	2026-11-22	2026-11-22	0
+fl_top	~/frankenstein-lab/code-hyb-a12	12259328	1210	0	0			0	2026-11-22	2026-11-22	0
+fl_top	~/frankenstein-lab/code-hyb-a13	12263424	1210	0	0			0	2026-11-22	2026-11-22	0
+fl_top	~/frankenstein-lab/code-hyb-a14	14008320	1310	0	0			0	2026-11-22	2026-11-22	0
+fl_top	~/frankenstein-lab/code-hyb-a15	14004224	1309	0	0			0	2026-11-22	2026-11-22	0
+fl_top	~/frankenstein-lab/code-hyb-a16	14049280	1313	0	0			0	2026-11-22	2026-11-22	0
+fl_top	~/frankenstein-lab/code-hyb-a17	17096704	1440	0	0			0	2026-11-21	2026-11-24	0
+fl_top	~/frankenstein-lab/code-hyb-g10	12292096	1214	0	0			0	2026-11-22	2026-11-22	0
+fl_top	~/frankenstein-lab/code-hyb-webui-001	14077952	1295	0	0			0	2026-11-21	2026-11-23	0
+fl_top	~/frankenstein-lab/code-langemb-serving-06f9a25	7507968	840	0	0			0	2026-11-28	2026-12-04	0
+fl_top	~/frankenstein-lab/code-phon-001	8736768	745	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-phon-002	8744960	746	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-phon-003	8744960	746	0	0			0	2026-11-20	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-004	8744960	746	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-005	8749056	746	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-006	8757248	747	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-007	8757248	748	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-008	8757248	748	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-009	8683520	739	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-010	8777728	749	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-011	8781824	749	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-012	8794112	749	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-013	8777728	748	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-014	8699904	740	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-015	9023488	758	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-016	9052160	764	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-017	8966144	755	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-018	9117696	774	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-019	9211904	783	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-phon-052	811008	94	0	0			0	2026-11-23	2026-11-24	0
+fl_top	~/frankenstein-lab/code-phon-055	7749632	893	0	0			0	2026-11-23	2026-12-03	0
+fl_top	~/frankenstein-lab/code-phon-056	7725056	899	0	0			0	2026-11-23	2026-11-24	0
+fl_top	~/frankenstein-lab/code-phon-058	7630848	887	0	0			0	2026-11-23	2026-11-24	0
+fl_top	~/frankenstein-lab/code-phon-059	13402112	1284	0	0			0	2026-11-24	2026-11-24	0
+fl_top	~/frankenstein-lab/code-phon-060	15945728	1443	0	0			0	2026-11-24	2026-11-28	0
+fl_top	~/frankenstein-lab/code-phon-p4	14176256	1332	0	0			0	2026-11-26	2026-11-27	0
+fl_top	~/frankenstein-lab/code-px-28a5f93	15097856	1377	0	0			0	2026-11-27	2026-12-04	0
+fl_top	~/frankenstein-lab/code-px-8d189bc	14536704	1354	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-px-bcd65b5	14573568	1354	0	0			0	2026-11-27	2026-11-27	0
+fl_top	~/frankenstein-lab/code-px-langemb	15069184	1376	0	0			0	2026-11-27	2026-11-28	0
+fl_top	~/frankenstein-lab/code-v2	11264000	688	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-044	11280384	688	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-045	11288576	689	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-046	11321344	691	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-047	11329536	692	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-048	11403264	693	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-050	11411456	693	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-051	11436032	693	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-052	11505664	695	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-053	11509760	695	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-054	11636736	701	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-055	11636736	701	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-056	11636736	701	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-057	11644928	701	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-058	11759616	706	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-059	11808768	710	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-060	11849728	713	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-061	11857920	714	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-062	11866112	715	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-063	13754368	818	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-067	13824000	827	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-072	13991936	834	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-073	9564160	687	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v2-074	8658944	648	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v3a-001	8581120	722	0	0			0	2026-11-19	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3a-002	8585216	722	0	0			0	2026-11-19	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-001	9494528	781	0	0			0	2026-11-19	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-002	9244672	766	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-003	8613888	717	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-004	9535488	781	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-005	8646656	720	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-006	9248768	769	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-007	9965568	796	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-008	9342976	776	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-009	9347072	776	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-010	8589312	727	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-011	9359360	778	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-012	11468800	893	0	0			0	2026-11-20	2026-11-20	1142784
+fl_top	~/frankenstein-lab/code-v3e-013	10080256	807	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-014	9113600	760	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-015	10072064	810	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-016	10141696	815	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-017	21360640	952	0	0			0	2026-11-20	2026-11-20	1142784
+fl_top	~/frankenstein-lab/code-v3e-018	9637888	796	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-019	9236480	769	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-020	9773056	805	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3e-021	9687040	806	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/code-v3i-075	13651968	1066	0	0			0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v3i-076	12677120	1019	0	0			0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v3i-077	12705792	1023	0	0			0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v3i-078	12795904	1030	0	0			0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v3i-079	13787136	1076	0	0			0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/code-v3s-001	8396800	710	0	0			0	2026-11-19	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3s-002	8441856	715	0	0			0	2026-11-19	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3s-003	9809920	793	0	0			0	2026-11-19	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3s-004	9465856	769	0	0			0	2026-11-19	2026-11-20	0
+fl_top	~/frankenstein-lab/code-v3s-005	9752576	786	0	0			0	2026-11-19	2026-11-20	0
+fl_top	~/frankenstein-lab/data	6348017664	1159	0	0			0	2026-11-17	2026-11-17	0
+fl_top	~/frankenstein-lab/e2e-fresh-006	1859584	372	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/e2e_fetch_test	4145152	681	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/e2e_fetch_test_v3	1859584	372	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/e2e_samples_v1	3002368	225	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/e2e_samples_v2	3149824	226	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/envs	7927590912	89094	0	0			0	2026-11-17	2026-12-05	0
+fl_top	~/frankenstein-lab/f2-setup-test	14292062208	218	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/f2-setup-test2	1466368	49	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/f2-setup-test3	13398016	135	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/f3-setup-test	6317862912	35090	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/f3-setup-test2	341196800	6661	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/f3-setup-test3	367271936	6848	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/f3-setup-test5	12049588224	559	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/fresh_w001	13825323008	7880	0	0			0	2026-11-21	2026-11-23	0
+fl_top	~/frankenstein-lab/hf-upload	24088109056	24	10	24067964928	otherw:10/22.4G		0	2026-11-19	2026-11-20	24088072192
+fl_top	~/frankenstein-lab/hf_staging_junk	8192	2	0	0			0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/hf_staging_moved	4096	1	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/hfcards_lex	12288	2	0	0			0	2026-11-21	2026-11-21	0
+fl_top	~/frankenstein-lab/listen	741949440	224	0	0			0	2026-11-17	2026-11-18	0
+fl_top	~/frankenstein-lab/logs	96821248	330	0	0			0	2026-11-17	2026-11-21	0
+fl_top	~/frankenstein-lab/moved_aside	37603278848	34	4	37523185664	otherw:4/34.9G		0	2026-11-20	2026-11-20	0
+fl_top	~/frankenstein-lab/omni_capability	7151616	14	0	0			0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/omni_torch	5941665792	8	6	5941485568	otherw:6/5.5G		0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/omni_v2	44388323328	23	18	44388122624	otherw:18/41.3G		0	2025-12-10	2026-11-20	15656493056
+fl_top	~/frankenstein-lab/ops_tests	7081984	1900	0	0			0	2026-11-28	2026-11-28	0
+fl_top	~/frankenstein-lab/phon	1066520510464	647870	383	871618424832	optim:93/219.0G ckpt:189/442.7G best:48/86.6G otherw:53/63.5G	15000	38	2022-04-10	2026-11-29	310816059392
+fl_top	~/frankenstein-lab/pocket-pkgs	7118790656	149	74	7109439488	delta:37/5.4G otherw:37/1.3G		0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/pocket-tts-deltas	16438599680	869	136	16420827136	delta:68/12.9G otherw:68/2.4G		0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/pocket-voices	7736430592	2190	216	5280301056	otherw:216/4.9G		0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/pubcheck_20261128	219217920	8064	0	0			0	2026-11-28	2026-11-28	0
+fl_top	~/frankenstein-lab/runs	7957712896	14541	0	0			0	2024-10-23	2026-11-23	0
+fl_top	~/frankenstein-lab/runs-v2	11131695104	6656	0	0			0	2026-11-18	2026-11-19	0
+fl_top	~/frankenstein-lab/runs-v3	2588995584	7319	0	0			0	2026-11-19	2026-11-22	0
+fl_top	~/frankenstein-lab/src	88383488	998	0	0			0	2026-11-18	2026-11-18	0
+fl_top	~/frankenstein-lab/student100m	931368960	197	10	546746368	best:10/0.5G		0	2026-11-17	2026-11-17	0
+fl_top	~/frankenstein-lab/suite-v2c-001	10522624	687	0	0			0	2026-11-18	2026-11-18	0
+fl_top	~/frankenstein-lab/triton-cache	26726400	434	0	0			0	2026-11-17	2026-11-17	0
+fl_top	~/frankenstein-lab/v3-ab	32768	1	0	0			0	2026-11-19	2026-11-19	0
+fl_top	~/frankenstein-lab/voices-refs	125018112	283	0	0			0	2026-11-19	2026-11-19	0
+upb_regression	~/fable-upb-staging/regression/adapt_gate_work	600965120	46	0	0			0	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/alpha_listen_20261204	99549184	456	0	0			0	2019-04-10	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/atlas	49152	2	0	0			0	2026-12-03	2026-12-03	0
+upb_regression	~/fable-upb-staging/regression/contract_audit	225468416	104	0	0			0	2026-12-03	2026-12-03	0
+upb_regression	~/fable-upb-staging/regression/controllability	4096	1	0	0			0	2026-12-02	2026-12-02	0
+upb_regression	~/fable-upb-staging/regression/cumulative	6217728	26	0	0			0	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/cumulative2	368640	17	0	0			0	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/cumulative3	5558542336	357	4	4897558528	delta:4/4.6G	2	1	2026-12-03	2026-12-05	0
+upb_regression	~/fable-upb-staging/regression/donor_atlas	4288512	29	0	0			0	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/enc_cond	11628544	2	0	0			0	2026-12-03	2026-12-03	0
+upb_regression	~/fable-upb-staging/regression/eos_repair	232706048	129	0	0			0	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/eval_recovery	16384	3	0	0			0	2026-12-03	2026-12-03	0
+upb_regression	~/fable-upb-staging/regression/g2p_final_8ad6138	757760	35	0	0			0	2026-12-05	2026-12-05	0
+upb_regression	~/fable-upb-staging/regression/g2p_final_8ad6138_r2	708608	32	0	0			0	2026-12-05	2026-12-05	0
+upb_regression	~/fable-upb-staging/regression/g2p_final_8ad6138_r3	69234688	208	0	0			0	2026-12-05	2026-12-05	0
+upb_regression	~/fable-upb-staging/regression/g2p_microtrain	170822000640	8525	68	162459025408	ckpt:40/94.2G best:8/14.4G otherw:4/5.0G optim:16/37.7G	18250	12	2026-12-04	2026-12-05	91022540800
+upb_regression	~/fable-upb-staging/regression/g2p_mit_relabel	8709840896	103	0	0			0	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/gate_v2	22822912	135	0	0			0	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/kab_acq	299114496	205	0	0			0	2026-12-03	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/kab_contrast	4048191488	41	9	4047937536	delta:3/3.4G otherw:3/0.1G optim:3/0.2G	2	1	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/kab_twin	2703429632	40	6	2698625024	delta:2/2.3G otherw:2/0.1G optim:2/0.2G	2	1	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/night	3723264	83	0	0			0	2026-12-03	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/phonetic_set	352256	10	0	0			0	2026-12-02	2026-12-02	0
+upb_regression	~/fable-upb-staging/regression/power_x	9809330176	83	8	9795108864	delta:8/9.1G	4000	1	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/reuse_h1	712704	15	0	0			0	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/reuse_h1kv	487424	1	0	0			0	2026-12-09	2026-12-09	0
+upb_regression	~/fable-upb-staging/regression/short_utterance_20261202	5756579840	3109	2	3872743424	otherw:1/1.3G ckpt:1/2.4G	13000	1	2026-11-25	2026-12-03	0
+upb_regression	~/fable-upb-staging/regression/short_utterance_diag	585052160	7682	0	0			0	2026-12-02	2026-12-03	0
+upb_regression	~/fable-upb-staging/regression/smoke	5525504	1369	0	0			0	2026-12-05	2026-12-05	0
+upb_regression	~/fable-upb-staging/regression/stit_integration	901152768	714	0	0			0	2026-12-03	2026-12-03	0
+upb_regression	~/fable-upb-staging/regression/ta_acq	1818624	94	0	0			0	2026-12-03	2026-12-03	0
+upb_regression	~/fable-upb-staging/regression/ta_eos	1298780160	618	1	1224392704	delta:1/1.1G	4000	1	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/u7_redundancy	5428531200	379	12	5397250048	delta:4/4.6G otherw:4/0.2G optim:4/0.3G	4	2	2026-12-04	2026-12-04	0
+upb_regression	~/fable-upb-staging/regression/upb_native	10107588608	30	6	10107449344	otherw:3/3.5G ckpt:3/5.9G	2	2	2026-12-05	2026-12-06	0
+upb_regression	~/fable-upb-staging/regression/upb_native_r9	946368548864	60564	277	930577686528	ckpt:264/823.3G otherw:11/34.0G rolling:2/9.4G	8000	15	2026-12-09	2026-12-10	0
+upb_regression	~/fable-upb-staging/regression/weekend2_dgx2	20297302016	2293	27	19235328000	delta:14/16.0G otherw:7/1.5G optim:6/0.5G	4000	4	2026-12-04	2026-12-05	1224388608
+upb_regression	~/fable-upb-staging/regression/weekend_dgx2	2932064256	1055	2	2568732672	otherw:1/1.3G delta:1/1.1G	500	1	2026-12-04	2026-12-05	0
+upb_g2p_micro	~/fable-upb-staging/regression/g2p_microtrain/arms/NEW	50761789440	225	21	50728374272	ckpt:13/30.6G best:2/3.6G otherw:1/1.3G optim:5/11.8G	17250	9	2026-12-04	2026-12-05	25284014080
+upb_g2p_micro	~/fable-upb-staging/regression/g2p_microtrain/arms/NEW_4K_20261205	30516027392	89	13	30501138432	ckpt:7/16.5G best:2/3.6G otherw:1/1.3G optim:3/7.1G	18250	5	2026-12-04	2026-12-05	20227256320
+upb_g2p_micro	~/fable-upb-staging/regression/g2p_microtrain/arms/OLD	50761969664	225	21	50728374272	ckpt:13/30.6G best:2/3.6G otherw:1/1.3G optim:5/11.8G	17250	9	2026-12-04	2026-12-05	25284014080
+upb_g2p_micro	~/fable-upb-staging/regression/g2p_microtrain/arms/OLD_4K_20261205	30518177792	88	13	30501138432	ckpt:7/16.5G best:2/3.6G otherw:1/1.3G optim:3/7.1G	18250	5	2026-12-04	2026-12-05	20227256320
+upb_run	~/fable-upb-staging/run/L1_smoke	3579904	3	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/UPB_Research_Listening_Pack	6512640	37	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/beja	30711808	106	0	0			0	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/contract	40960	2	0	0			0	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/contract_p2	57344	2	0	0			0	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/cpe23_cpu	3588096	3	0	0			0	2026-12-01	2026-12-01	0
+upb_run	~/fable-upb-staging/run/cum_tk	5436825600	71	10	5392281600	otherw:4/1.4G delta:3/3.4G optim:3/0.2G	2	1	2026-11-29	2026-12-04	0
+upb_run	~/fable-upb-staging/run/cum_tk2	4093370368	58	9	4047937536	delta:3/3.4G otherw:3/0.1G optim:3/0.2G	2	1	2026-12-04	2026-12-04	0
+upb_run	~/fable-upb-staging/run/cum_tk3	6788608000	89	13	6741594112	otherw:5/1.4G delta:4/4.6G optim:4/0.3G	2	1	2026-11-29	2026-12-04	0
+upb_run	~/fable-upb-staging/run/enc23	3657728	3	0	0			0	2026-12-01	2026-12-01	0
+upb_run	~/fable-upb-staging/run/kab1	1372278784	21	3	1349312512	delta:1/1.1G otherw:1/0.0G optim:1/0.1G	2	1	2026-12-03	2026-12-03	0
+upb_run	~/fable-upb-staging/run/kab1b	2725347328	23	6	2698625024	delta:2/2.3G otherw:2/0.1G optim:2/0.2G	2	1	2026-12-03	2026-12-03	0
+upb_run	~/fable-upb-staging/run/kab1b_x	18972672	6	0	0			0	2026-12-04	2026-12-04	0
+upb_run	~/fable-upb-staging/run/kab1c	19460096	7	0	0			0	2026-12-03	2026-12-04	0
+upb_run	~/fable-upb-staging/run/kab1c_x	19480576	6	0	0			0	2026-12-04	2026-12-04	0
+upb_run	~/fable-upb-staging/run/listening_20261201	70160384	257	0	0			0	2026-12-01	2026-12-01	0
+upb_run	~/fable-upb-staging/run/listening_20261201b	38567936	181	0	0			0	2026-12-01	2026-12-01	0
+upb_run	~/fable-upb-staging/run/p1_dry2	8192	2	0	0			0	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/p1_dry_cpu	8192	2	0	0			0	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/p1_fr	1290240	10	0	0			0	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/p1_smoke	519172096	13	6	519139328	ckpt:5/0.3G optim:1/0.2G	5	5	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/p2_dry	8192	2	0	0			0	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/p3a_smoke	53248	1	0	0			0	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/p3b_smoke	176128	5	0	0			0	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/p4	587194368	23	4	585572352	delta:3/0.3G optim:1/0.2G	4	3	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/p5	358633472	14	3	358428672	ckpt:3/0.3G	3	3	2026-11-30	2026-11-30	0
+upb_run	~/fable-upb-staging/run/p5c3_cpu	2207744	15	0	0			0	2026-12-01	2026-12-01	0
+upb_run	~/fable-upb-staging/run/p5cta_cpu	2830336	20	0	0			0	2026-12-01	2026-12-01	0
+upb_run	~/fable-upb-staging/run/proto_smoke	770048	9	0	0			0	2026-12-01	2026-12-01	0
+upb_run	~/fable-upb-staging/run/release_pack_20261202	5480448	51	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_pack_20261202_extra	7589888	31	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_pack_20261202_extra2	4845568	70	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_pack_20261202_extra3	4796416	42	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_pack_20261202_maji	2158592	50	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_pack_20261202_norm	9814016	106	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_pack_20261202_scores	18014208	179	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_pack_20261202_short_safe	3657728	31	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_pack_20261202_variety	8351744	152	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_pack_in	24576	6	0	0			0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_smoke_124135	1380597760	1337	1	1344344064	otherw:1/1.3G		0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_smoke_124225	1386909696	1572	1	1344344064	otherw:1/1.3G		0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/release_smoke_published	1386790912	1624	1	1344344064	otherw:1/1.3G		0	2026-12-02	2026-12-02	0
+upb_run	~/fable-upb-staging/run/ta	3452928	8	0	0			0	2026-12-01	2026-12-01	0
+upb_run	~/fable-upb-staging/run/ta2	11247616	13	0	0			0	2026-12-03	2026-12-03	0
+upb_run	~/fable-upb-staging/run/ta2_disjoint	2347008	1	0	0			0	2026-12-03	2026-12-03	0
+upb_run	~/fable-upb-staging/run/ta3	5849088	5	0	0			0	2026-12-03	2026-12-03	0
+upb_run	~/fable-upb-staging/run/ta3_x	5816320	5	0	0			0	2026-12-04	2026-12-04	0
+upb_run	~/fable-upb-staging/run/ta_cpu_dry	1349332992	6	3	1349320704	delta:1/1.1G otherw:1/0.0G optim:1/0.1G	2	1	2026-12-01	2026-12-01	0
+upb_run	~/fable-upb-staging/run/ta_cpu_gen	942080	5	0	0			0	2026-12-01	2026-12-01	0
+upb_run	~/fable-upb-staging/run/u7_a	6090752	4	0	0			0	2026-12-04	2026-12-04	0
+upb_run	~/fable-upb-staging/run/u7_b	6672384	4	0	0			0	2026-12-04	2026-12-04	0
+upb_run	~/fable-upb-staging/run/u7_c	6209536	4	0	0			0	2026-12-04	2026-12-04	0
+upb_run	~/fable-upb-staging/run/u7_d	6516736	4	0	0			0	2026-12-04	2026-12-04	0
+upb_run	~/fable-upb-staging/run/upb_proto_v1	6008832	51	0	0			0	2026-12-01	2026-12-01	0
+upb_ckpt	~/fable-upb-staging/checkpoints/20261201	90640384	101	0	0			0	2026-11-30	2026-12-01	0
+upb_ckpt	~/fable-upb-staging/checkpoints/20261202-research	7217152	6	0	0			0	2026-12-02	2026-12-02	0
+upb_top	~/fable-upb-staging/campaign-audit	5484044288	224	15	5462913024	delta:5/4.6G otherw:5/0.2G optim:5/0.3G	4	2	2026-11-30	2026-11-30	0
+upb_top	~/fable-upb-staging/checkpoints	97857536	107	0	0			0	2026-11-30	2026-12-02	0
+upb_top	~/fable-upb-staging/cross-audit	42663936	497	1	16437248	otherw:1/0.0G		0	2026-11-30	2026-12-05	0
+upb_top	~/fable-upb-staging/data	17392603136	51720	0	0			0	2019-04-10	2026-12-09	0
+upb_top	~/fable-upb-staging/fable-experiments	1282048	118	0	0			0	2026-11-30	2026-12-04	0
+upb_top	~/fable-upb-staging/jobs	245760	55	0	0			0	2026-11-30	2026-12-05	0
+upb_top	~/fable-upb-staging/recovered_workerA_20261205	66801664	427	0	0			0	2026-11-30	2026-12-04	0
+upb_top	~/fable-upb-staging/regression	1196914130944	88607	422	1156881838080	delta:37/42.2G otherw:36/46.9G optim:31/38.8G ckpt:308/925.8G best:8/14.4G rolling:2/9.4G	18250	30	2019-04-10	2026-12-10	92246929408
+upb_top	~/fable-upb-staging/release	72298496	146	0	0			0	2026-12-02	2026-12-05	0
+upb_top	~/fable-upb-staging/run	27733143552	6360	60	27075244032	delta:17/16.3G otherw:19/6.8G optim:16/1.5G ckpt:8/0.6G	5	5	2026-11-29	2026-12-04	0
+upb_top	~/fable-upb-staging/source-baselines	108658688	12224	0	0			0	2026-12-05	2026-12-05	0
+upb_top	~/fable-upb-staging/stit-baselines	5562368	241	0	0			0	2026-12-04	2026-12-05	0
+upb_top	~/fable-upb-staging/tmp_infra_v3	2301952	191	0	0			0	2026-12-09	2026-12-10	0
+upb_top	~/fable-upb-staging/voicebank	4456448	25	0	0			0	2026-12-02	2026-12-02	0
+upb_top	~/fable-upb-staging/weekend	17944170496	169	14	17861173248	delta:8/9.1G otherw:6/7.5G		0	2026-12-04	2026-12-05	1224388608
+s2s_top	~/mynah-s2s/cache	1250021376	25920	0	0			0	2026-11-10	2026-11-27	58589184
+s2s_top	~/mynah-s2s/proj-masked	7565385728	20251	1	826417152	otherw:1/0.8G		0	2026-11-03	2026-11-13	135065600
+s2s_top	~/mynah-s2s/data	6717214720	2446	0	0			0	2022-04-09	2026-11-15	0
+s2s_top	~/mynah-s2s/experiments	3256320	364	0	0			0	2026-11-14	2026-11-15	0
+s2s_top	~/mynah-s2s/f3-venv	341344256	6666	0	0			0	2026-11-20	2026-11-28	0
+s2s_top	~/mynah-s2s/hf-cache	59200159744	470	0	0			0	2026-11-09	2026-11-24	0
+s2s_top	~/mynah-s2s/hf-v3	57845067776	665	0	0			0	2026-11-19	2026-12-05	0
+s2s_top	~/mynah-s2s/inspect-tool	26529792	1061	0	0			0	2026-11-16	2026-11-16	0
+s2s_top	~/mynah-s2s/logs	86302720	917	0	0			0	2026-11-10	2026-12-05	0
+s2s_top	~/mynah-s2s/models	23159250944	9	6	23159058432	otherw:6/21.6G		0	2026-11-10	2026-11-10	0
+s2s_top	~/mynah-s2s/queue	8302592	1926	0	0			0	2026-11-10	2026-11-29	0
+s2s_top	~/mynah-s2s/repo	4431872	400	0	0			0	2026-11-09	2026-11-28	0
+s2s_top	~/mynah-s2s/repo-snap	156041216	12266	0	0			0	2026-11-12	2026-11-13	0
+s2s_top	~/mynah-s2s/results	5182402560	5897	0	0			0	2026-11-10	2026-11-17	0
+s2s_top	~/mynah-s2s/third_party	2368225280	17524	4	53305344	otherw:4/0.0G		0	-	2026-11-12	0

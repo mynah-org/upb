@@ -735,3 +735,35 @@ def test_third_review_corrections_of_the_undeployed_worker(tmp_path, monkeypatch
         r = subprocess.run([sys.executable, str(R9 / "qretry.py"), str(q), "why", *args], capture_output=True, text=True)
         assert r.returncode != 0 and "usage" in r.stderr and "Traceback" not in r.stderr, args
     assert json.loads(q.read_text()) == [{"id": "A", "status": "FAIL"}]
+
+
+def test_pruning_a_tree_of_returned_smokes_keeps_evidence_and_refuses_anything_still_named(tmp_path):
+    """Owner authorisation 2026-12-10 21:10: the returned smoke tests of 2026-12-09 (smoke / sub-run / train)."""
+    pr = load(R9 / "ops" / "prune_validation_artifacts.py", "prune_tree")
+    tree, runs, old = tmp_path / "smokes_returned", tmp_path / "runs", time.time() - 7200
+    for smoke, subs in (("R9-V2-SMOKE-A", ("first", "straight")), ("R9-V2-SMOKE-B", ("first",))):
+        for sub in subs:
+            t = tree / smoke / sub / "train"; t.mkdir(parents=True)
+            for f, body in (("checkpoint_000003.pt", b"w3"), ("checkpoint_000003.json", json.dumps({"full_sha256": hashlib.sha256(b"w3").hexdigest()}).encode()), ("config.json", b"{}"), ("results.json", b"{}")):
+                (t / f).write_bytes(body)
+        (tree / smoke / "process.log").write_text("log"); (tree / smoke / "eval_raw").mkdir(); (tree / smoke / "eval_raw" / "a.wav").write_bytes(b"RIFF")
+    (tree / "R9-V2-SMOKE-B" / "first" / "train" / "results.json").unlink()                # an unfinished sub-run is left alone
+    for root, _, fs in os.walk(tree):
+        for f in fs:
+            os.utime(os.path.join(root, f), (old, old))
+    child = runs / "R10-X" / "train"; child.mkdir(parents=True)
+    child.joinpath("config.json").write_text(json.dumps({"parent": f"{tree}/R9-V2-SMOKE-A/first/train/checkpoint_000003.pt"}))
+    ledger, q, man = tmp_path / "ledger.json", tmp_path / "queue_x.json", tmp_path / "m.json"
+    ledger.write_text(json.dumps({"evidence": {}})); q.write_text("[]")
+    args = [str(tree), str(man), str(ledger), str(tmp_path / "queue_*.json"), "--tree", "A: completed smoke test (returned)", "--genealogy", str(runs)]
+    assert pr.main(args + ["--apply"]) == 4 and "run configuration" in json.loads(man.read_text())["refusals"][0]      # a run was started from it: nothing removed
+    child.joinpath("config.json").write_text("{}")
+    q.write_text(json.dumps([{"id": "E", "status": "HELD", "command": "bash eval.sh smokes_returned/R9-V2-SMOKE-A/first"}]))
+    assert pr.main(args + ["--apply"]) == 4 and len(list(tree.rglob("*.pt"))) == 3
+    q.write_text(json.dumps([{"id": "E", "status": "PASS", "command": "bash eval.sh smokes_returned/R9-V2-SMOKE-A/first"}]))
+    assert pr.main(args) == 0 and len(list(tree.rglob("*.pt"))) == 3                       # manifest only
+    assert pr.main(args + ["--apply"]) == 0
+    m = json.loads(man.read_text())
+    assert m["applied"] and sorted(f["run"] for f in m["files"]) == ["R9-V2-SMOKE-A/first", "R9-V2-SMOKE-A/straight"] and all(f["sha256"] for f in m["files"])
+    assert [str(p.relative_to(tree)) for p in tree.rglob("*.pt")] == ["R9-V2-SMOKE-B/first/train/checkpoint_000003.pt"] and m["skipped"] == ["R9-V2-SMOKE-B/first: not finished"]
+    assert len(list(tree.rglob("*.json"))) == 8 and (tree / "R9-V2-SMOKE-A" / "process.log").exists() and (tree / "R9-V2-SMOKE-A" / "eval_raw" / "a.wav").exists()

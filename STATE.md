@@ -22,6 +22,22 @@
   the installed budget guard returns COMPLETE on the real queues (12.17 h used). The morning tables therefore print
   the corrected FA order (against, for); the note above about recomputing applies only to tables written before 20:50.
   To add to the ledger at its next build (NFQ-01, 02, 04, 05, 07..10: installed; still PATCHED, not VERIFIED).
+- 21:30 UTC, owner GO (storage maintenance, worker 2): categories A / B extended to worker 2 and the returned smoke
+  tests of 2026-12-09 cleaned, checkpoint payloads only, with `ops/prune_validation_artifacts.py` (new `--tree` mode,
+  tested). Manifests written before removal: `summaries/cleanup_20261210/prune_manifest_w2.json` (54 files of 29
+  runs, 104.8 GiB) and `prune_manifest_w2_returned_smokes.json` (39 files of 18 sub-runs, 152.1 GiB), every file with
+  the sha256 of its checkpoint index; dry-run copies kept beside them. No refusal: no RUNNING / PENDING / HELD entry
+  of any of the 11 queue files, no ledger evidence and no run configuration names a removed file (the two runs the
+  audit flagged are named only by finished entries and by evidence JSON files, which stay). Kept: configs,
+  telemetry, results, logs, source hashes, indexes, verdicts, generated audio; 5 `.pt` files of the returned tree
+  that are not finished-sub-run checkpoints (24 GiB) were not touched. Free 267 -> 512 GiB; pinned sources intact;
+  gate verdict of C5B identical before and after; the running job was not touched.
+- Takeover evidence of 2026-11-28 copied out of `/tmp` on worker 2 to
+  `~/fable-upb-staging/preserved_tmp_evidence_20261210/upb_takeover_cpu_20261128` (13 files, 12 GiB) with
+  `upb_takeover_cpu_20261128.SHA256SUMS` computed on the originals and verified on the copy. Originals not removed.
+- Protected archives, the 338 GiB mirror, ASR backups, scientific checkpoints: untouched.
+- Proposal for the checkpoint lifecycle: `reviews/20261210_storage_audit/CHECKPOINT_LIFECYCLE_PROPOSAL.md`
+  (nothing implemented, nothing deleted).
 - Open after this review: NFQ-12 (two points), NFQ-15, NFQ-16, NFQ-17, NFQ-18; W2_DEPLOY stays blocked.
 - Storage audit of both machines (read-only, owner request 20:50): `reviews/20261210_storage_audit/STORAGE_AUDIT.md`
   when the background audit finishes. Nothing is deleted by it.
