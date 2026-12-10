@@ -1,6 +1,6 @@
 # UPB research handoff state
 
-## 2026-12-10 21:15 UTC — third review (quality of the fixes) reconciled; nothing installed on the workers
+## 2026-12-10 20:45 UTC — third review (quality of the fixes) reconciled; nothing installed on the workers
 
 - Neon's review of tonight's fixes: `reviews/20261210_neon_r3_audit/NEON_FIX_QUALITY_REVIEW.md` (20 findings). Each
   read against the code, the in-use ones against the live queues and real exports. Ledger: NFQ-01..18 (238 findings,
