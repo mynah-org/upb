@@ -105,8 +105,8 @@ separate owner decision) before it is designed.
 | scope leaks | `test_scopes_isolate_modules_*` | done |
 | deletion column, missing values | `test_reuse_table.py` | done |
 | serial execution | `test_serial_gate.py` | done |
-| pool targets with untrimmed tail; prompt cut from the target's recording | STIT: EOS-target trailing-silence validation exists (`pocket_tts_phonemic` profile); same-recording prompt rule to add as a STIT case | to do (CPU) |
-| logged loss not comparable across runs | STIT telemetry rule: a logged objective term that carries a trainable weight is flagged | to do (CPU) |
+| pool targets with untrimmed tail; prompt cut from the target's recording | STIT, existing: EOS-target trailing-silence validation (`pocket_tts_phonemic` profile); `stit training-contract` relation class `continuation` (`case:replay-self-prompt`) | covered before this phase |
+| trainable loss weight; logged losses not comparable; report key never written | STIT `stit.loss_audit` (`case:trainable-loss-weight`, `case:common-loss-drift`, `case:report-missing-key`), integration branch, local | done (494 STIT tests pass) |
 
 ## 7. Operations
 
