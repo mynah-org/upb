@@ -428,3 +428,17 @@ def test_anchor_without_replay_rows_is_refused(tmp_path):
             "--out", str(tmp_path / "o"), "--scope", "joint", "--device", "cpu", "--donor-share", "1.0", "--anchor-z-weight", "0.5"]
     with pytest.raises(SystemExit, match="replay rows"):
         A3.main(argv)
+
+
+def test_resume_validation_compares_the_options_as_given():
+    # second smoke of the corrected trainer, 2026-12-10: the stored configuration holds the PARSED twin pairs, the
+    # command line the string; comparing the two refused every resume
+    argv = ["--parent", "p.pt", "--model-dir", "m", "--pocket-root", "r", "--donor-manifest", "d", "--donor-dev-manifest", "d",
+            "--donor-language", "kab", "--replay-manifest", "r", "--replay-dev-manifest", "r", "--out", "o", "--scope", "joint",
+            "--twin-pairs", "q:k,k:q", "--twin-weight", "1.0"]
+    a = A3.parse(argv)
+    stored = A3.locked_options(a)
+    assert stored["twin_pairs"] == "q:k,k:q" and A3.options_diff(stored, a) == {}
+    assert A3.options_diff(stored, A3.parse(argv + ["--stop-at", "3", "--resume", "x.pt"])) == {}     # not experiment-defining
+    assert A3.options_diff(stored, A3.parse(argv[:-2] + ["--twin-weight", "0.5"])) == {"twin_weight": (1.0, 0.5)}
+    assert "options" in A3.options_diff(None, a)

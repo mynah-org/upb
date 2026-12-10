@@ -52,3 +52,13 @@ never reads them (`weights_loading.py` drops them; decoding does not use the los
 4. The pending controls the bridge depends on, read with recall and twin false alarm.
 
 All earlier verdicts stay in the queue entries' histories; failed run directories are under `runs/_moved_aside/`.
+
+## 12:40 UTC — first runs of the corrected trainer: one more trainer defect, fixed
+
+`R9e-ACQ3-SMOKE2-FLAT` FAILED at 12:28 (kept) and both CPU resume experiments stopped at their resume step: the new
+resume validation compared the stored configuration, which holds the *parsed* twin pairs, with the command-line
+string, and refused every resume. Class: trainer defect introduced by the correction of D-08; caught by the
+preflight, before any experiment. Fix: the checkpoint stores the locked options exactly as given
+(`config.options`) and the validation compares those; a checkpoint without the record is refused. Regression test
+added (45 tests pass on the worker CPU). Failed attempts moved aside; smoke retried behind the serial gate (1 of
+2), CPU experiments restarted on both workers.

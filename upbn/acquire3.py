@@ -239,6 +239,21 @@ def eval_terms(model, enc, items, batch_size, device, seed, eos_weight=0.1) -> d
     return {k: v / n for k, v in sums.items()} | {"rows": n}
 
 
+def locked_options(a) -> dict:
+    """The experiment-defining options exactly as given on the command line (the stored `config` replaces some of
+    them by derived values, e.g. the parsed twin pairs: comparing against those refused every resume, 2026-12-10)."""
+    return {k: getattr(a, k) for k in RESUME_LOCKED}
+
+
+def options_diff(stored: dict | None, a) -> dict:
+    """{option: (stored, given)} for every locked option that differs; a checkpoint without the record cannot be
+    validated and is reported as such."""
+    if not stored:
+        return {"options": ("not recorded in the checkpoint", "cannot validate the resume")}
+    now = locked_options(a)
+    return {k: (stored.get(k), now[k]) for k in RESUME_LOCKED if stored.get(k) != now[k]}
+
+
 def fresh_encoder(cfg_json: dict, state: dict | None = None):
     """Encoder built on a private copy of the checkpoint's configuration. `add_language` appends to the language
     list of the configuration it was built from; without the copy the student's new language leaked into the
@@ -295,8 +310,7 @@ def main(argv=None) -> int:
         if was.get("sha256") != parent_sha or was.get("weights") != a.parent_weights:
             raise SystemExit(f"--resume: --parent / --parent-weights differ from the run being continued "
                              f"({was.get('path')}, {was.get('weights')})")
-        diff = {k: (ck["config"].get(k), getattr(a, k)) for k in RESUME_LOCKED
-                if k in ck["config"] and ck["config"].get(k) != getattr(a, k)}
+        diff = options_diff(ck["config"].get("options"), a)
         if diff:
             raise SystemExit(f"--resume: options differ from the run being continued (stored, given): {diff}")
         if int(ck["step"]) > last_step:
@@ -450,7 +464,7 @@ def main(argv=None) -> int:
         removed_lines = {n: truncate_log(a.out / n, step) for n in ("train_telemetry.jsonl", "progress.jsonl")}
         config["resumes"][-1]["log_lines_beyond_checkpoint_set_aside"] = removed_lines
     config.update({
-        "parent": parent, "model_sha256": model_sha, "tokenizer_sha256": tok_sha, "contract_revision": 2,
+        "options": locked_options(a), "parent": parent, "model_sha256": model_sha, "tokenizer_sha256": tok_sha, "contract_revision": 2,
         "recipe_revision": O.RECIPE_REVISION, "flow_weight": flow_weight, "donor_voice_dropout_effective": contrast_vd,
         "feature_version": parent_cfg.get("feature_version"), "kind": "donor_admission",
         "sources": {f"upbn/{n}": T.sha256(HERE / n) for n in ("acquire3.py", "objective3.py", "acquire.py", "train.py",
