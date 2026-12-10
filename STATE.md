@@ -1,5 +1,31 @@
 # UPB research handoff state
 
+## 2026-12-10 19:45 UTC — overnight campaign running on both workers; R4 / R5 stages queued behind their gates
+
+Read first: `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md` (218 findings; the ledger decides every release),
+`OVERNIGHT_PLAN_20261210.md` (plan + three addenda, all written before results), `reviews/20261209_r9_recovery/ACQ_READOUT.md`
+(17:05: second seed).
+
+- **Budget**: ceiling 36 GPU-h (owner 17:00), file `audit/budget_ceiling.json` on both workers; ≈ 9 h used at 19:45;
+  projected 31-35 h on measured durations (training 0.23-0.25 h, evaluation 0.20 h, reuse panel 0.34 h).
+- **Worker 1** (lane `dgx1r9x`, worker safeguards v2): C1 and C5 done, HYB running, then C2, C3, C4, C6ZF, C6ZH, EXTW
+  (revision 3), morning tables, held-out panel readouts, then `C4_DONOR` (revision 4, `v4/`) and `C6ZA` (revision 5,
+  `v5/`). Work until ≈ 09:00 UTC if every gate passes.
+- **Worker 2** (lane `dgx2r9z`, worker safeguards v1): EXT finishing, then C6ZS, C5B, EXT2, peer reuse panels, three
+  fallback reuse panels, morning tables. Work until ≈ 07:00 UTC. Order-only dependencies between stages were removed
+  there (ledger OWN-34): a failed stage cannot strand the later ones.
+- **Trainer revisions**: 3 (`v3/`, digest 3195989e, pinned, untouched), 4 (`v4/`, b007b630: history noise in the margin
+  pass; CPU evidence complete; GPU smokes are part of its stage), 5 (`v5/`, 473ee7de: atomic vocabulary extension;
+  tests / mutations and CPU validation in progress at 19:45 — its stage stays held until that evidence exists).
+- **Queue safeguards v3** (GPU lock, control-group supervision, recovery from checkpoint, lease rule): in the
+  repository only, NOT deployed. Two review rounds say "do not deploy"; ledger stage `W2_DEPLOY` has 25 unresolved
+  findings (procedure rewrite, attempt manifests, CPU-only enforcement). Draft procedure: `W2_DEPLOY_RUNBOOK.md`.
+- **Readouts**: every phonetic readout carries alignment coverage, the paired difference on common scored sentences
+  and missing-sample bounds (`acq/xz/xz_table.py`; morning tables). Second seed: acquisition and preservation
+  replicated; frame caps and host-text transfer NOT replicated (the bridge's cap reading is withdrawn, OWN-33).
+- **Morning**: `summaries/overnight_20261210/tables_w1*.txt`, `tables_w2*.txt`, `morning_*.json`, `xz_*.json` on the
+  workers; listening pack `listening_packs/latest_r10` (worker 1).
+
 ## Current state — 2026-12-10 16:25 UTC: autonomous overnight campaign running
 
 Read first: `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md` (144 findings), then `OVERNIGHT_PLAN_20261210.md`
