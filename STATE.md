@@ -1,5 +1,27 @@
 # UPB research handoff state
 
+## Current state — 2026-12-10 16:25 UTC: autonomous overnight campaign running
+
+Read first: `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md` (144 findings), then `OVERNIGHT_PLAN_20261210.md`
+(what runs, why, criteria and branches fixed in advance), then this section. Nothing here needs the Mac or a session.
+
+- **Worker 1**, lane `dgx1r9x` (worker safeguards v2): second-seed control running → C1 (stage smoke, gate job,
+  `R10-FLAT-A0-ANC`, `R10-FLAT-A4K-ANC`) → C5 consolidation (`R10-FLAT-CONS`, `-CTL`) → hybrid pair → C2 scope
+  (3 arms) → C3 margin (2) → C4 history noise (+ guidance-1 readouts) → composition screen (flat, hybrid) → trimmed
+  parent pair → `R10n-MORNING-W1`. Ids `R10g-*`, `R10n-*`; 14 trainings queued, each with raw and EMA readouts.
+- **Worker 2**, lane `dgx2r9z` (single active lane): stage EXT released by its own gate at 16:19 and training
+  (`R10-FLAT-A4K-S3`, `A0-S3`, `A4K-VD5`, `A4K-F1`, `A4K-2K`) → reuse panels (VD5, F1, then worker-1 checkpoints
+  fetched and verified: S2, ANC, CONS, CONS-CTL, S-NOSPK, CONS EMA) → `R10n-MORNING-W2`.
+- **Each stage** releases itself on the worker: stage smoke → gate job = budget guard (26 h ceiling, both machines'
+  `R10*` entries) + explicit-recipe check + ledger gate + `qrelease.py`. A failed stage stays held; the next starts.
+- **Keeper** (`night/night_keeper.sh`, cron every 10 min on both): restarts the lane worker if its session ended,
+  page-cache guard, peer sync, queue snapshots, listening-pack loop (`listening_packs/latest_r10` on worker 1).
+- **Morning**: `summaries/overnight_20261210/tables_w1.txt`, `tables_w2.txt`, `morning_w*.json` on the workers
+  (pairs read only if both readouts pass `readout_check.py`); then: update the ledger (promote or not the findings
+  resolved by evidence only: NA-D03H, NA-D09a, NQ-F12), write the consolidated report.
+- **Budget**: ≈ 3.6 h spent before the night; ≈ 12 h (worker 1) + ≈ 7 h (worker 2) queued; guard refuses above 26 h.
+- **Not running**: worker deployment on worker 2 (`W2_DEPLOY`, 10 open findings), `train3.py`, gated directions.
+
 ## Current state — 2026-12-10 15:45 UTC (corrected campaign, autonomous execution)
 
 Start from the audit ledger (`reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`, rules in `AGENTS.md`), then this

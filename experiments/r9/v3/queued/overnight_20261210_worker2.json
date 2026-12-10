@@ -1,0 +1,602 @@
+[
+ {
+  "id": "R10n-EXT-GATE",
+  "status": "PENDING",
+  "depends": [
+   "R10f-REUSE-FLAT-R10A4KE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 900,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXT.json",
+  "preflight": "set -e; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control.",
+  "command": "python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/budget_guard.py /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/budget_EXT.json 26 4.6 R10 /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx2r9z.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx1r9x.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/check_arm_commands.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx2r9z.json R10n-EXT- EXT 3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/arm_commands_EXT.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json EXT /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXT.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 --worker w2 && python3 /home/user/fable-upb-staging/regression/upb_native_r9/qrelease.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx2r9z.json /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXT.json EXT /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json LEDGER R10n-EXT-R10-FLAT-A4K-S3-TRAIN R10n-EXT-R10-FLAT-A4K-S3-EVAL R10n-EXT-R10-FLAT-A4K-S3-EVAL-EMA R10n-EXT-R10-FLAT-A0-S3-TRAIN R10n-EXT-R10-FLAT-A0-S3-EVAL R10n-EXT-R10-FLAT-A0-S3-EVAL-EMA R10n-EXT-R10-FLAT-A4K-VD5-TRAIN R10n-EXT-R10-FLAT-A4K-VD5-EVAL R10n-EXT-R10-FLAT-A4K-VD5-EVAL-EMA R10n-EXT-R10-FLAT-A4K-F1-TRAIN R10n-EXT-R10-FLAT-A4K-F1-EVAL R10n-EXT-R10-FLAT-A4K-F1-EVAL-EMA R10n-EXT-R10-FLAT-A4K-2K-TRAIN R10n-EXT-R10-FLAT-A4K-2K-EVAL R10n-EXT-R10-FLAT-A4K-2K-EVAL-EMA"
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-S3-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A4K-S3 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261212 --twin-weight 1.0",
+  "depends": [
+   "R10n-EXT-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json EXT /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXT.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 --worker w2 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-S3-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/train/checkpoint_001000.pt R10-FLAT-A4K-S3",
+  "depends": [
+   "R10n-EXT-R10-FLAT-A4K-S3-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-S3-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/train/checkpoint_001000.pt R10-FLAT-A4K-S3E 200 --weights ema",
+  "depends": [
+   "R10n-EXT-R10-FLAT-A4K-S3-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S3/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A0-S3-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A0-S3 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261212 --donor-share 0 --batch-size 4",
+  "depends": [
+   "R10n-EXT-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json EXT /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXT.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 --worker w2 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A0-S3-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/train/checkpoint_001000.pt R10-FLAT-A0-S3",
+  "depends": [
+   "R10n-EXT-R10-FLAT-A0-S3-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A0-S3-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/train/checkpoint_001000.pt R10-FLAT-A0-S3E 200 --weights ema",
+  "depends": [
+   "R10n-EXT-R10-FLAT-A0-S3-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S3/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-VD5-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A4K-VD5 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --voice-dropout 0.5",
+  "depends": [
+   "R10n-EXT-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json EXT /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXT.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 --worker w2 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-VD5-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/train/checkpoint_001000.pt R10-FLAT-A4K-VD5",
+  "depends": [
+   "R10n-EXT-R10-FLAT-A4K-VD5-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-VD5-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/train/checkpoint_001000.pt R10-FLAT-A4K-VD5E 200 --weights ema",
+  "depends": [
+   "R10n-EXT-R10-FLAT-A4K-VD5-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-F1-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A4K-F1 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 1 --seed 20261209 --twin-weight 1.0",
+  "depends": [
+   "R10n-EXT-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json EXT /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXT.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 --worker w2 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-F1-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/train/checkpoint_001000.pt R10-FLAT-A4K-F1",
+  "depends": [
+   "R10n-EXT-R10-FLAT-A4K-F1-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-F1-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/train/checkpoint_001000.pt R10-FLAT-A4K-F1E 200 --weights ema",
+  "depends": [
+   "R10n-EXT-R10-FLAT-A4K-F1-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-2K-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A4K-2K /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 2000 --save-every 1000,2000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0",
+  "depends": [
+   "R10n-EXT-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json EXT /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXT.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 --worker w2 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-2K-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/train/checkpoint_002000.pt R10-FLAT-A4K-2K",
+  "depends": [
+   "R10n-EXT-R10-FLAT-A4K-2K-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/train/checkpoint_002000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-EXT-R10-FLAT-A4K-2K-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXT)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/train/checkpoint_002000.pt R10-FLAT-A4K-2KE 200 --weights ema",
+  "depends": [
+   "R10n-EXT-R10-FLAT-A4K-2K-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/train/checkpoint_002000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-2K/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Extra arms on validated paths (joint scope, twin margin; one option changed against the bridge arm R10-FLAT-A4K): third training seed of the bridge pair (replication); voice dropout 0.5 in both passes (the historical A5 never applied it to the contrast pass); flow-batch multiplier 1 (the historical A4KF had the highest q and host-text transfer); 2,000 steps (dose). Each is read against R10-FLAT-A4K (two seeds on worker 1) and its replay-only control."
+ },
+ {
+  "id": "R10n-REUSE-FLAT-R10VD5",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/reuse/run_reuse.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10VD5 /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/train/checkpoint_001000.pt FLAT-R10VD5 raw",
+  "depends": [
+   "R10n-EXT-GATE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED"
+  ],
+  "timeout_s": 21600,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10VD5/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-VD5/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10VD5/results.json",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Cross-voice reuse panels (12 cells, inference only) of the night's checkpoints, against R10-FLAT-A4K raw / EMA (done) and the parent floors."
+ },
+ {
+  "id": "R10n-REUSE-FLAT-R10F1",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/reuse/run_reuse.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10F1 /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/train/checkpoint_001000.pt FLAT-R10F1 raw",
+  "depends": [
+   "R10n-REUSE-FLAT-R10VD5"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED"
+  ],
+  "timeout_s": 21600,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10F1/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-F1/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10F1/results.json",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Cross-voice reuse panels (12 cells, inference only) of the night's checkpoints, against R10-FLAT-A4K raw / EMA (done) and the parent floors."
+ },
+ {
+  "id": "R10n-REUSE-FLAT-R10A4KS2",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/night/fetch_and_reuse.sh R10-FLAT-A4K-S2 1000 FLAT-R10A4KS2 raw 28800",
+  "depends": [
+   "R10n-REUSE-FLAT-R10F1"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED"
+  ],
+  "timeout_s": 36000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10A4KS2/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10A4KS2/results.json",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Cross-voice reuse panels (12 cells, inference only) of the night's checkpoints, against R10-FLAT-A4K raw / EMA (done) and the parent floors. Checkpoint of worker 1, copied box to box with its digest verified; the job waits without GPU until the peer's index arrives."
+ },
+ {
+  "id": "R10n-REUSE-FLAT-R10ANC",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/night/fetch_and_reuse.sh R10-FLAT-A4K-ANC 1000 FLAT-R10ANC raw 28800",
+  "depends": [
+   "R10n-REUSE-FLAT-R10A4KS2"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED"
+  ],
+  "timeout_s": 36000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10ANC/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10ANC/results.json",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Cross-voice reuse panels (12 cells, inference only) of the night's checkpoints, against R10-FLAT-A4K raw / EMA (done) and the parent floors. Checkpoint of worker 1, copied box to box with its digest verified; the job waits without GPU until the peer's index arrives."
+ },
+ {
+  "id": "R10n-REUSE-FLAT-R10CONS",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/night/fetch_and_reuse.sh R10-FLAT-CONS 500 FLAT-R10CONS raw 28800",
+  "depends": [
+   "R10n-REUSE-FLAT-R10ANC"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED"
+  ],
+  "timeout_s": 36000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10CONS/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10CONS/results.json",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Cross-voice reuse panels (12 cells, inference only) of the night's checkpoints, against R10-FLAT-A4K raw / EMA (done) and the parent floors. Checkpoint of worker 1, copied box to box with its digest verified; the job waits without GPU until the peer's index arrives."
+ },
+ {
+  "id": "R10n-REUSE-FLAT-R10CONSCTL",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/night/fetch_and_reuse.sh R10-FLAT-CONS-CTL 500 FLAT-R10CONSCTL raw 28800",
+  "depends": [
+   "R10n-REUSE-FLAT-R10CONS"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED"
+  ],
+  "timeout_s": 36000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10CONSCTL/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10CONSCTL/results.json",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Cross-voice reuse panels (12 cells, inference only) of the night's checkpoints, against R10-FLAT-A4K raw / EMA (done) and the parent floors. Checkpoint of worker 1, copied box to box with its digest verified; the job waits without GPU until the peer's index arrives."
+ },
+ {
+  "id": "R10n-REUSE-FLAT-R10NOSPK",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/night/fetch_and_reuse.sh R10-FLAT-S-NOSPK 1000 FLAT-R10NOSPK raw 28800",
+  "depends": [
+   "R10n-REUSE-FLAT-R10CONSCTL"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED"
+  ],
+  "timeout_s": 36000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10NOSPK/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10NOSPK/results.json",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Cross-voice reuse panels (12 cells, inference only) of the night's checkpoints, against R10-FLAT-A4K raw / EMA (done) and the parent floors. Checkpoint of worker 1, copied box to box with its digest verified; the job waits without GPU until the peer's index arrives."
+ },
+ {
+  "id": "R10n-REUSE-FLAT-R10CONSE",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/night/fetch_and_reuse.sh R10-FLAT-CONS 500 FLAT-R10CONSE ema 28800",
+  "depends": [
+   "R10n-REUSE-FLAT-R10NOSPK"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED"
+  ],
+  "timeout_s": 36000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10CONSE/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/REUSE/FLAT-R10CONSE/results.json",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Cross-voice reuse panels (12 cells, inference only) of the night's checkpoints, against R10-FLAT-A4K raw / EMA (done) and the parent floors. Checkpoint of worker 1, copied box to box with its digest verified; the job waits without GPU until the peer's index arrives."
+ },
+ {
+  "id": "R10n-MORNING-W2",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/night/morning_tables.sh w2",
+  "depends": [
+   "R10n-REUSE-FLAT-R10CONSE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 7200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/summaries/overnight_20261210/morning_w2.json",
+  "preflight": "set -e; true",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Morning tables of worker 2 (CPU)."
+ }
+]

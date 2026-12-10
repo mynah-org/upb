@@ -4,7 +4,7 @@ Generated from `AUDIT_LEDGER.json` by `experiments/r9/v3/audit_ledger.py render`
 
 Final revision: sources digest `3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a`, repository commit `cd312fa`.
 
-Status counts: OPEN 4, CONFIRMED 13, PATCHED 18, VERIFIED 74, REJECTED 5, DEFERRED 29 (total 143).
+Status counts: OPEN 4, CONFIRMED 13, PATCHED 19, VERIFIED 74, REJECTED 5, DEFERRED 29 (total 144).
 
 - Stage `R10_RELEASE`: 42 blocking findings, 0 unresolved.
 - Stage `R10_READOUT`: 10 blocking findings, 0 unresolved.
@@ -169,6 +169,7 @@ Status counts: OPEN 4, CONFIRMED 13, PATCHED 18, VERIFIED 74, REJECTED 5, DEFERR
 | LO-L2 | Luna operations review ledger review: classifications (MEDIUM) | documentation | NA-I12a / NQ-F10b (serial-gate race) and NA-D05 / LU-02 (worker deployment) block no stage; NA-I12c, OWN-20, LU-05, OWN-17 are VERIFIED / DEFERRED on evidence weaker than their descriptions. | **VERIFIED** | — | ledger (this entry) | test_no_finding_ever_disappears_from_the_ledger; TESTS-REPO | Accepted: the gate race and the worker findings now block the new stage W2_DEPLOY (LO-01, LO-02, LO-04..LO-08, LO-16, LO-17, LO-19, LO-20); NA-I12c, OWN-20 and LU-05 are re-opened through LO-03, LO-05 / LO-06 and LO-12, which block the stages they affect; OWN-17 through LO-13. |
 | OWN-23 | own discovery overnight preparation 16:15 (HIGH) | queue / ops | The lane workers run in a shell loop of four 12-hour runs: a lane ends for good when the loop is exhausted (possibly in the middle of the night; the restart of worker 1 at 15:20 consumed one run). | **PATCHED** | — | cd312fa |  | Read in start_worker.sh. night_keeper.sh (cron, every 10 minutes, flock) starts the campaign lane's worker again when its session is gone, with the documented start_worker.sh, and changes nothing else. |
 | OWN-24 | own discovery overnight preparation 16:10 (MEDIUM) | queue / ops | The page-cache guard was not running on worker 2 (unified memory: large loads can freeze the machine). | **PATCHED** | — | cd312fa |  | Seen in the process list; restarted with the documented command; night_keeper.sh restarts it when absent. |
+| OWN-25 | own discovery overnight preparation 16:19 (LOW) | queue / ops | The keeper's cron line was installed with the development machine's home directory expanded into the path (it pointed at a file that does not exist on the workers). | **PATCHED** | — | none: crontab entry corrected on both workers |  | Seen in the crontab listing right after installing it; replaced within two minutes on both workers with the workers' own path. The keeper's log on each worker shows its runs. |
 
 ## Evidence
 

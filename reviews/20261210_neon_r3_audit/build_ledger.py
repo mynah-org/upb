@@ -439,6 +439,8 @@ add("OWN-23", OWN, "overnight preparation 16:15", "HIGH", "queue / ops", "The la
     "cd312fa")
 add("OWN-24", OWN, "overnight preparation 16:10", "MEDIUM", "queue / ops", "The page-cache guard was not running on worker 2 (unified memory: large loads can freeze the machine).",
     "PATCHED", [], "Seen in the process list; restarted with the documented command; night_keeper.sh restarts it when absent.", "cd312fa")
+add("OWN-25", OWN, "overnight preparation 16:19", "LOW", "queue / ops", "The keeper's cron line was installed with the development machine's home directory expanded into the path (it pointed at a file that does not exist on the workers).",
+    "PATCHED", [], "Seen in the crontab listing right after installing it; replaced within two minutes on both workers with the workers' own path. The keeper's log on each worker shows its runs.", "none: crontab entry corrected on both workers")
 
 STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER, W2, HYB, C6ZF, C6ZH, EXT, EXTW, C4D]
 STAGE_INCLUDES = {st: [R10, LATER] for st in NIGHT}       # amended 2026-12-10 16:30: stages independent of each other (OVERNIGHT_PLAN)

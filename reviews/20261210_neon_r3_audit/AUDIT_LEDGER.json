@@ -4001,6 +4001,26 @@
    "rationale": "",
    "mitigation": "",
    "auto_verify": []
+  },
+  {
+   "id": "OWN-25",
+   "source": "own discovery",
+   "source_ref": "overnight preparation 16:19",
+   "severity": "LOW",
+   "class": "queue / ops",
+   "description": "The keeper's cron line was installed with the development machine's home directory expanded into the path (it pointed at a file that does not exist on the workers).",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Seen in the crontab listing right after installing it; replaced within two minutes on both workers with the workers' own path. The keeper's log on each worker shows its runs.",
+   "patch": "none: crontab entry corrected on both workers",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
   }
  ]
 }

@@ -1,0 +1,1418 @@
+[
+ {
+  "id": "R10n-C5-SMOKE",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_stage_smoke.sh C5 /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/train/checkpoint_001000.pt",
+  "depends": [
+   "R10g-C1-GATE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 3600,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C5.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C5.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C5, consolidation: 500 more steps from the acquired checkpoint R10-FLAT-A4K (raw, G5 met: q .62 / .00) with donor voice dropout 0.8 in both passes and the anchor to that checkpoint (CONS), against 500 more steps without those two devices (CONS-CTL). Question: does consolidation raise q under host voices without lowering it under donor voices."
+ },
+ {
+  "id": "R10n-C5-GATE",
+  "status": "PENDING",
+  "depends": [
+   "R10n-C5-SMOKE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 900,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C5.json",
+  "preflight": "set -e; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C5, consolidation: 500 more steps from the acquired checkpoint R10-FLAT-A4K (raw, G5 met: q .62 / .00) with donor voice dropout 0.8 in both passes and the anchor to that checkpoint (CONS), against 500 more steps without those two devices (CONS-CTL). Question: does consolidation raise q under host voices without lowering it under donor voices.",
+  "command": "python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/budget_guard.py /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/budget_C5.json 26 1.2 R10 /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx2r9z.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/check_arm_commands.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json R10n-C5- C5 3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/arm_commands_C5.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C5 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C5.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 && python3 /home/user/fable-upb-staging/regression/upb_native_r9/qrelease.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C5.json C5 /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json LEDGER R10n-C5-R10-FLAT-CONS-TRAIN R10n-C5-R10-FLAT-CONS-EVAL R10n-C5-R10-FLAT-CONS-EVAL-EMA R10n-C5-R10-FLAT-CONS-CTL-TRAIN R10n-C5-R10-FLAT-CONS-CTL-EVAL R10n-C5-R10-FLAT-CONS-CTL-EVAL-EMA"
+ },
+ {
+  "id": "R10n-C5-R10-FLAT-CONS-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C5)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-CONS /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/train/checkpoint_001000.pt --scope joint --steps 500 --save-every 250,500 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights raw --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --allow-existing-language --donor-voice-dropout 0.8 --anchor-z-weight 0.5 --anchor-eos-weight 0.2",
+  "depends": [
+   "R10n-C5-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C5 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C5.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C5, consolidation: 500 more steps from the acquired checkpoint R10-FLAT-A4K (raw, G5 met: q .62 / .00) with donor voice dropout 0.8 in both passes and the anchor to that checkpoint (CONS), against 500 more steps without those two devices (CONS-CTL). Question: does consolidation raise q under host voices without lowering it under donor voices."
+ },
+ {
+  "id": "R10n-C5-R10-FLAT-CONS-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C5)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/train/checkpoint_000500.pt R10-FLAT-CONS",
+  "depends": [
+   "R10n-C5-R10-FLAT-CONS-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/train/checkpoint_000500.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C5, consolidation: 500 more steps from the acquired checkpoint R10-FLAT-A4K (raw, G5 met: q .62 / .00) with donor voice dropout 0.8 in both passes and the anchor to that checkpoint (CONS), against 500 more steps without those two devices (CONS-CTL). Question: does consolidation raise q under host voices without lowering it under donor voices."
+ },
+ {
+  "id": "R10n-C5-R10-FLAT-CONS-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C5)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/train/checkpoint_000500.pt R10-FLAT-CONSE 200 --weights ema",
+  "depends": [
+   "R10n-C5-R10-FLAT-CONS-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/train/checkpoint_000500.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C5, consolidation: 500 more steps from the acquired checkpoint R10-FLAT-A4K (raw, G5 met: q .62 / .00) with donor voice dropout 0.8 in both passes and the anchor to that checkpoint (CONS), against 500 more steps without those two devices (CONS-CTL). Question: does consolidation raise q under host voices without lowering it under donor voices."
+ },
+ {
+  "id": "R10n-C5-R10-FLAT-CONS-CTL-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C5)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-CONS-CTL /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/train/checkpoint_001000.pt --scope joint --steps 500 --save-every 250,500 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights raw --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --allow-existing-language",
+  "depends": [
+   "R10n-C5-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C5 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C5.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C5, consolidation: 500 more steps from the acquired checkpoint R10-FLAT-A4K (raw, G5 met: q .62 / .00) with donor voice dropout 0.8 in both passes and the anchor to that checkpoint (CONS), against 500 more steps without those two devices (CONS-CTL). Question: does consolidation raise q under host voices without lowering it under donor voices."
+ },
+ {
+  "id": "R10n-C5-R10-FLAT-CONS-CTL-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C5)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/train/checkpoint_000500.pt R10-FLAT-CONS-CTL",
+  "depends": [
+   "R10n-C5-R10-FLAT-CONS-CTL-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/train/checkpoint_000500.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C5, consolidation: 500 more steps from the acquired checkpoint R10-FLAT-A4K (raw, G5 met: q .62 / .00) with donor voice dropout 0.8 in both passes and the anchor to that checkpoint (CONS), against 500 more steps without those two devices (CONS-CTL). Question: does consolidation raise q under host voices without lowering it under donor voices."
+ },
+ {
+  "id": "R10n-C5-R10-FLAT-CONS-CTL-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C5)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/train/checkpoint_000500.pt R10-FLAT-CONS-CTLE 200 --weights ema",
+  "depends": [
+   "R10n-C5-R10-FLAT-CONS-CTL-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/train/checkpoint_000500.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-CONS-CTL/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C5, consolidation: 500 more steps from the acquired checkpoint R10-FLAT-A4K (raw, G5 met: q .62 / .00) with donor voice dropout 0.8 in both passes and the anchor to that checkpoint (CONS), against 500 more steps without those two devices (CONS-CTL). Question: does consolidation raise q under host voices without lowering it under donor voices."
+ },
+ {
+  "id": "R10n-HYB-GATE",
+  "status": "PENDING",
+  "depends": [
+   "R10n-C5-GATE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 900,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_HYB.json",
+  "preflight": "set -e; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Hybrid replication of the bridge pair: the historical hybrid arm acquired less q (.38-.42) and its margin had the strongest unsynchronised dropout (per-segment interaction dropout). Question: does the corrected margin change acquisition in the hybrid encoder. Control: historical hybrid A4K, and the replay-only pair.",
+  "command": "python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/budget_guard.py /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/budget_HYB.json 26 1.5 R10 /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx2r9z.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/check_arm_commands.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json R10n-HYB- HYB 3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/arm_commands_HYB.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json HYB /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_HYB.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 && python3 /home/user/fable-upb-staging/regression/upb_native_r9/qrelease.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_HYB.json HYB /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json LEDGER R10n-HYB-R10-HYBRID-A4K-TRAIN R10n-HYB-R10-HYBRID-A4K-EVAL R10n-HYB-R10-HYBRID-A4K-EVAL-EMA R10n-HYB-R10-HYBRID-A0-TRAIN R10n-HYB-R10-HYBRID-A0-EVAL R10n-HYB-R10-HYBRID-A0-EVAL-EMA"
+ },
+ {
+  "id": "R10n-HYB-R10-HYBRID-A4K-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (HYB)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-HYBRID-A4K /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0",
+  "depends": [
+   "R10n-HYB-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json HYB /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_HYB.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Hybrid replication of the bridge pair: the historical hybrid arm acquired less q (.38-.42) and its margin had the strongest unsynchronised dropout (per-segment interaction dropout). Question: does the corrected margin change acquisition in the hybrid encoder. Control: historical hybrid A4K, and the replay-only pair."
+ },
+ {
+  "id": "R10n-HYB-R10-HYBRID-A4K-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (HYB)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/train/checkpoint_001000.pt R10-HYBRID-A4K",
+  "depends": [
+   "R10n-HYB-R10-HYBRID-A4K-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Hybrid replication of the bridge pair: the historical hybrid arm acquired less q (.38-.42) and its margin had the strongest unsynchronised dropout (per-segment interaction dropout). Question: does the corrected margin change acquisition in the hybrid encoder. Control: historical hybrid A4K, and the replay-only pair."
+ },
+ {
+  "id": "R10n-HYB-R10-HYBRID-A4K-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (HYB)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/train/checkpoint_001000.pt R10-HYBRID-A4KE 200 --weights ema",
+  "depends": [
+   "R10n-HYB-R10-HYBRID-A4K-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A4K/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Hybrid replication of the bridge pair: the historical hybrid arm acquired less q (.38-.42) and its margin had the strongest unsynchronised dropout (per-segment interaction dropout). Question: does the corrected margin change acquisition in the hybrid encoder. Control: historical hybrid A4K, and the replay-only pair."
+ },
+ {
+  "id": "R10n-HYB-R10-HYBRID-A0-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (HYB)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-HYBRID-A0 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --donor-share 0 --batch-size 4",
+  "depends": [
+   "R10n-HYB-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json HYB /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_HYB.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Hybrid replication of the bridge pair: the historical hybrid arm acquired less q (.38-.42) and its margin had the strongest unsynchronised dropout (per-segment interaction dropout). Question: does the corrected margin change acquisition in the hybrid encoder. Control: historical hybrid A4K, and the replay-only pair."
+ },
+ {
+  "id": "R10n-HYB-R10-HYBRID-A0-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (HYB)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/train/checkpoint_001000.pt R10-HYBRID-A0",
+  "depends": [
+   "R10n-HYB-R10-HYBRID-A0-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Hybrid replication of the bridge pair: the historical hybrid arm acquired less q (.38-.42) and its margin had the strongest unsynchronised dropout (per-segment interaction dropout). Question: does the corrected margin change acquisition in the hybrid encoder. Control: historical hybrid A4K, and the replay-only pair."
+ },
+ {
+  "id": "R10n-HYB-R10-HYBRID-A0-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (HYB)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/train/checkpoint_001000.pt R10-HYBRID-A0E 200 --weights ema",
+  "depends": [
+   "R10n-HYB-R10-HYBRID-A0-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-A0/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Hybrid replication of the bridge pair: the historical hybrid arm acquired less q (.38-.42) and its margin had the strongest unsynchronised dropout (per-segment interaction dropout). Question: does the corrected margin change acquisition in the hybrid encoder. Control: historical hybrid A4K, and the replay-only pair."
+ },
+ {
+  "id": "R10n-C2-SMOKE",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_stage_smoke.sh C2 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+  "depends": [
+   "R10n-HYB-GATE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 3600,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C2.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C2.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C2, scope (amended: without the anchor, control R10-FLAT-A4K with two seeds): flow head + EOS head + encoder only (S-HEAD); joint with the flow head frozen (S-BODY); joint with the voice projection frozen (S-NOSPK). Question: where is q acquired, and does voice binding pass through the voice projection."
+ },
+ {
+  "id": "R10n-C2-GATE",
+  "status": "PENDING",
+  "depends": [
+   "R10n-C2-SMOKE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 900,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C2.json",
+  "preflight": "set -e; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C2, scope (amended: without the anchor, control R10-FLAT-A4K with two seeds): flow head + EOS head + encoder only (S-HEAD); joint with the flow head frozen (S-BODY); joint with the voice projection frozen (S-NOSPK). Question: where is q acquired, and does voice binding pass through the voice projection.",
+  "command": "python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/budget_guard.py /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/budget_C2.json 26 2.2 R10 /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx2r9z.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/check_arm_commands.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json R10n-C2- C2 3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/arm_commands_C2.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C2 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C2.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 && python3 /home/user/fable-upb-staging/regression/upb_native_r9/qrelease.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C2.json C2 /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json LEDGER R10n-C2-R10-FLAT-S-HEAD-TRAIN R10n-C2-R10-FLAT-S-HEAD-EVAL R10n-C2-R10-FLAT-S-HEAD-EVAL-EMA R10n-C2-R10-FLAT-S-BODY-TRAIN R10n-C2-R10-FLAT-S-BODY-EVAL R10n-C2-R10-FLAT-S-BODY-EVAL-EMA R10n-C2-R10-FLAT-S-NOSPK-TRAIN R10n-C2-R10-FLAT-S-NOSPK-EVAL R10n-C2-R10-FLAT-S-NOSPK-EVAL-EMA"
+ },
+ {
+  "id": "R10n-C2-R10-FLAT-S-HEAD-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C2)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-S-HEAD /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope selective --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --selective-modules flow_net,out_eos --twin-weight 1.0",
+  "depends": [
+   "R10n-C2-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C2 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C2.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C2, scope (amended: without the anchor, control R10-FLAT-A4K with two seeds): flow head + EOS head + encoder only (S-HEAD); joint with the flow head frozen (S-BODY); joint with the voice projection frozen (S-NOSPK). Question: where is q acquired, and does voice binding pass through the voice projection."
+ },
+ {
+  "id": "R10n-C2-R10-FLAT-S-HEAD-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C2)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/train/checkpoint_001000.pt R10-FLAT-S-HEAD",
+  "depends": [
+   "R10n-C2-R10-FLAT-S-HEAD-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C2, scope (amended: without the anchor, control R10-FLAT-A4K with two seeds): flow head + EOS head + encoder only (S-HEAD); joint with the flow head frozen (S-BODY); joint with the voice projection frozen (S-NOSPK). Question: where is q acquired, and does voice binding pass through the voice projection."
+ },
+ {
+  "id": "R10n-C2-R10-FLAT-S-HEAD-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C2)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/train/checkpoint_001000.pt R10-FLAT-S-HEADE 200 --weights ema",
+  "depends": [
+   "R10n-C2-R10-FLAT-S-HEAD-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-HEAD/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C2, scope (amended: without the anchor, control R10-FLAT-A4K with two seeds): flow head + EOS head + encoder only (S-HEAD); joint with the flow head frozen (S-BODY); joint with the voice projection frozen (S-NOSPK). Question: where is q acquired, and does voice binding pass through the voice projection."
+ },
+ {
+  "id": "R10n-C2-R10-FLAT-S-BODY-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C2)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-S-BODY /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --freeze-modules flow_net --twin-weight 1.0",
+  "depends": [
+   "R10n-C2-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C2 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C2.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C2, scope (amended: without the anchor, control R10-FLAT-A4K with two seeds): flow head + EOS head + encoder only (S-HEAD); joint with the flow head frozen (S-BODY); joint with the voice projection frozen (S-NOSPK). Question: where is q acquired, and does voice binding pass through the voice projection."
+ },
+ {
+  "id": "R10n-C2-R10-FLAT-S-BODY-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C2)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/train/checkpoint_001000.pt R10-FLAT-S-BODY",
+  "depends": [
+   "R10n-C2-R10-FLAT-S-BODY-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C2, scope (amended: without the anchor, control R10-FLAT-A4K with two seeds): flow head + EOS head + encoder only (S-HEAD); joint with the flow head frozen (S-BODY); joint with the voice projection frozen (S-NOSPK). Question: where is q acquired, and does voice binding pass through the voice projection."
+ },
+ {
+  "id": "R10n-C2-R10-FLAT-S-BODY-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C2)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/train/checkpoint_001000.pt R10-FLAT-S-BODYE 200 --weights ema",
+  "depends": [
+   "R10n-C2-R10-FLAT-S-BODY-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-BODY/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C2, scope (amended: without the anchor, control R10-FLAT-A4K with two seeds): flow head + EOS head + encoder only (S-HEAD); joint with the flow head frozen (S-BODY); joint with the voice projection frozen (S-NOSPK). Question: where is q acquired, and does voice binding pass through the voice projection."
+ },
+ {
+  "id": "R10n-C2-R10-FLAT-S-NOSPK-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C2)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-S-NOSPK /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --freeze-modules speaker_proj --twin-weight 1.0",
+  "depends": [
+   "R10n-C2-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C2 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C2.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C2, scope (amended: without the anchor, control R10-FLAT-A4K with two seeds): flow head + EOS head + encoder only (S-HEAD); joint with the flow head frozen (S-BODY); joint with the voice projection frozen (S-NOSPK). Question: where is q acquired, and does voice binding pass through the voice projection."
+ },
+ {
+  "id": "R10n-C2-R10-FLAT-S-NOSPK-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C2)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/train/checkpoint_001000.pt R10-FLAT-S-NOSPK",
+  "depends": [
+   "R10n-C2-R10-FLAT-S-NOSPK-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C2, scope (amended: without the anchor, control R10-FLAT-A4K with two seeds): flow head + EOS head + encoder only (S-HEAD); joint with the flow head frozen (S-BODY); joint with the voice projection frozen (S-NOSPK). Question: where is q acquired, and does voice binding pass through the voice projection."
+ },
+ {
+  "id": "R10n-C2-R10-FLAT-S-NOSPK-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C2)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/train/checkpoint_001000.pt R10-FLAT-S-NOSPKE 200 --weights ema",
+  "depends": [
+   "R10n-C2-R10-FLAT-S-NOSPK-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-S-NOSPK/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C2, scope (amended: without the anchor, control R10-FLAT-A4K with two seeds): flow head + EOS head + encoder only (S-HEAD); joint with the flow head frozen (S-BODY); joint with the voice projection frozen (S-NOSPK). Question: where is q acquired, and does voice binding pass through the voice projection."
+ },
+ {
+  "id": "R10n-C3-SMOKE",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_stage_smoke.sh C3 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+  "depends": [
+   "R10n-C2-GATE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 3600,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C3.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C3.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C3, margin (on the joint recipe of the bridge): twin pairs in both directions (M-SYM); margin on the 25 % most changed frames (M-LOC). Question: does a symmetric margin protect the plain twins, does a local margin sharpen the contrast. Control R10-FLAT-A4K."
+ },
+ {
+  "id": "R10n-C3-GATE",
+  "status": "PENDING",
+  "depends": [
+   "R10n-C3-SMOKE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 900,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C3.json",
+  "preflight": "set -e; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C3, margin (on the joint recipe of the bridge): twin pairs in both directions (M-SYM); margin on the 25 % most changed frames (M-LOC). Question: does a symmetric margin protect the plain twins, does a local margin sharpen the contrast. Control R10-FLAT-A4K.",
+  "command": "python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/budget_guard.py /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/budget_C3.json 26 1.5 R10 /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx2r9z.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/check_arm_commands.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json R10n-C3- C3 3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/arm_commands_C3.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C3 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C3.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 && python3 /home/user/fable-upb-staging/regression/upb_native_r9/qrelease.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C3.json C3 /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json LEDGER R10n-C3-R10-FLAT-M-SYM-TRAIN R10n-C3-R10-FLAT-M-SYM-EVAL R10n-C3-R10-FLAT-M-SYM-EVAL-EMA R10n-C3-R10-FLAT-M-LOC-TRAIN R10n-C3-R10-FLAT-M-LOC-EVAL R10n-C3-R10-FLAT-M-LOC-EVAL-EMA"
+ },
+ {
+  "id": "R10n-C3-R10-FLAT-M-SYM-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C3)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-M-SYM /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --twin-pairs q:k,k:q,ħ:h,h:ħ,ðˤ:ð,ð:ðˤ,zˤ:z,z:zˤ,tˤ:t,t:tˤ,sˤ:s,s:sˤ,rˤ:r,r:rˤ",
+  "depends": [
+   "R10n-C3-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C3 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C3.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C3, margin (on the joint recipe of the bridge): twin pairs in both directions (M-SYM); margin on the 25 % most changed frames (M-LOC). Question: does a symmetric margin protect the plain twins, does a local margin sharpen the contrast. Control R10-FLAT-A4K."
+ },
+ {
+  "id": "R10n-C3-R10-FLAT-M-SYM-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C3)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/train/checkpoint_001000.pt R10-FLAT-M-SYM",
+  "depends": [
+   "R10n-C3-R10-FLAT-M-SYM-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C3, margin (on the joint recipe of the bridge): twin pairs in both directions (M-SYM); margin on the 25 % most changed frames (M-LOC). Question: does a symmetric margin protect the plain twins, does a local margin sharpen the contrast. Control R10-FLAT-A4K."
+ },
+ {
+  "id": "R10n-C3-R10-FLAT-M-SYM-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C3)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/train/checkpoint_001000.pt R10-FLAT-M-SYME 200 --weights ema",
+  "depends": [
+   "R10n-C3-R10-FLAT-M-SYM-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-SYM/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C3, margin (on the joint recipe of the bridge): twin pairs in both directions (M-SYM); margin on the 25 % most changed frames (M-LOC). Question: does a symmetric margin protect the plain twins, does a local margin sharpen the contrast. Control R10-FLAT-A4K."
+ },
+ {
+  "id": "R10n-C3-R10-FLAT-M-LOC-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C3)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-M-LOC /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --twin-frame-frac 0.25",
+  "depends": [
+   "R10n-C3-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C3 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C3.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C3, margin (on the joint recipe of the bridge): twin pairs in both directions (M-SYM); margin on the 25 % most changed frames (M-LOC). Question: does a symmetric margin protect the plain twins, does a local margin sharpen the contrast. Control R10-FLAT-A4K."
+ },
+ {
+  "id": "R10n-C3-R10-FLAT-M-LOC-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C3)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/train/checkpoint_001000.pt R10-FLAT-M-LOC",
+  "depends": [
+   "R10n-C3-R10-FLAT-M-LOC-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C3, margin (on the joint recipe of the bridge): twin pairs in both directions (M-SYM); margin on the 25 % most changed frames (M-LOC). Question: does a symmetric margin protect the plain twins, does a local margin sharpen the contrast. Control R10-FLAT-A4K."
+ },
+ {
+  "id": "R10n-C3-R10-FLAT-M-LOC-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C3)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/train/checkpoint_001000.pt R10-FLAT-M-LOCE 200 --weights ema",
+  "depends": [
+   "R10n-C3-R10-FLAT-M-LOC-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-M-LOC/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C3, margin (on the joint recipe of the bridge): twin pairs in both directions (M-SYM); margin on the 25 % most changed frames (M-LOC). Question: does a symmetric margin protect the plain twins, does a local margin sharpen the contrast. Control R10-FLAT-A4K."
+ },
+ {
+  "id": "R10n-C4-SMOKE",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_stage_smoke.sh C4 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+  "depends": [
+   "R10n-C3-GATE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 3600,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C4.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C4.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C4, history noise: replay-only continuation with noise (sigma 0.15) on the teacher-forced audio history, against R10-FLAT-A0. Question: does it reduce exposure bias (gap between guidance 1 and 2 on preservation, frame caps) without hurting the guidance-2 readout. Guidance-1 preservation readouts of the arm, its control and the parent are added."
+ },
+ {
+  "id": "R10n-C4-GATE",
+  "status": "PENDING",
+  "depends": [
+   "R10n-C4-SMOKE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 900,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C4.json",
+  "preflight": "set -e; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C4, history noise: replay-only continuation with noise (sigma 0.15) on the teacher-forced audio history, against R10-FLAT-A0. Question: does it reduce exposure bias (gap between guidance 1 and 2 on preservation, frame caps) without hurting the guidance-2 readout. Guidance-1 preservation readouts of the arm, its control and the parent are added.",
+  "command": "python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/budget_guard.py /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/budget_C4.json 26 1.1 R10 /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx2r9z.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/check_arm_commands.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json R10n-C4- C4 3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/arm_commands_C4.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C4 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C4.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 && python3 /home/user/fable-upb-staging/regression/upb_native_r9/qrelease.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C4.json C4 /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json LEDGER R10n-C4-R10-FLAT-A0-HN-TRAIN R10n-C4-R10-FLAT-A0-HN-EVAL R10n-C4-R10-FLAT-A0-HN-EVAL-EMA R10n-C4-CFG1-A0-HN R10n-C4-CFG1-A0 R10n-C4-CFG1-PARENT"
+ },
+ {
+  "id": "R10n-C4-R10-FLAT-A0-HN-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C4)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A0-HN /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --donor-share 0 --batch-size 4 --history-noise 0.15",
+  "depends": [
+   "R10n-C4-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C4 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C4.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C4, history noise: replay-only continuation with noise (sigma 0.15) on the teacher-forced audio history, against R10-FLAT-A0. Question: does it reduce exposure bias (gap between guidance 1 and 2 on preservation, frame caps) without hurting the guidance-2 readout. Guidance-1 preservation readouts of the arm, its control and the parent are added."
+ },
+ {
+  "id": "R10n-C4-R10-FLAT-A0-HN-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C4)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/train/checkpoint_001000.pt R10-FLAT-A0-HN",
+  "depends": [
+   "R10n-C4-R10-FLAT-A0-HN-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C4, history noise: replay-only continuation with noise (sigma 0.15) on the teacher-forced audio history, against R10-FLAT-A0. Question: does it reduce exposure bias (gap between guidance 1 and 2 on preservation, frame caps) without hurting the guidance-2 readout. Guidance-1 preservation readouts of the arm, its control and the parent are added."
+ },
+ {
+  "id": "R10n-C4-R10-FLAT-A0-HN-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C4)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/train/checkpoint_001000.pt R10-FLAT-A0-HNE 200 --weights ema",
+  "depends": [
+   "R10n-C4-R10-FLAT-A0-HN-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C4, history noise: replay-only continuation with noise (sigma 0.15) on the teacher-forced audio history, against R10-FLAT-A0. Question: does it reduce exposure bias (gap between guidance 1 and 2 on preservation, frame caps) without hurting the guidance-2 readout. Guidance-1 preservation readouts of the arm, its control and the parent are added."
+ },
+ {
+  "id": "R10n-C4-CFG1-A0-HN",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v2/run_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/eval_cfg1 /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/train/checkpoint_001000.pt /home/user/fable-upb-staging/regression/upb_native_r9/panels/panel_test8.jsonl --per-language 12 --seed 11 --seed 29 --cfg 1.0 --unknown-language null",
+  "depends": [
+   "R10n-C4-R10-FLAT-A0-HN-EVAL-EMA"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED"
+  ],
+  "timeout_s": 7200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/eval_cfg1/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-HN/eval_cfg1/results.json",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C4)",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C4, history noise: replay-only continuation with noise (sigma 0.15) on the teacher-forced audio history, against R10-FLAT-A0. Question: does it reduce exposure bias (gap between guidance 1 and 2 on preservation, frame caps) without hurting the guidance-2 readout. Guidance-1 preservation readouts of the arm, its control and the parent are added."
+ },
+ {
+  "id": "R10n-C4-CFG1-A0",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v2/run_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/eval_cfg1 /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/train/checkpoint_001000.pt /home/user/fable-upb-staging/regression/upb_native_r9/panels/panel_test8.jsonl --per-language 12 --seed 11 --seed 29 --cfg 1.0 --unknown-language null",
+  "depends": [
+   "R10n-C4-R10-FLAT-A0-HN-EVAL-EMA"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED"
+  ],
+  "timeout_s": 7200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/eval_cfg1/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/eval_cfg1/results.json",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C4)",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C4, history noise: replay-only continuation with noise (sigma 0.15) on the teacher-forced audio history, against R10-FLAT-A0. Question: does it reduce exposure bias (gap between guidance 1 and 2 on preservation, frame caps) without hurting the guidance-2 readout. Guidance-1 preservation readouts of the arm, its control and the parent are added."
+ },
+ {
+  "id": "R10n-C4-CFG1-PARENT",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v2/run_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/eval_cfg1 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt /home/user/fable-upb-staging/regression/upb_native_r9/panels/panel_test8.jsonl --per-language 12 --seed 11 --seed 29 --cfg 1.0 --unknown-language null --weights ema",
+  "depends": [
+   "R10n-C4-R10-FLAT-A0-HN-EVAL-EMA"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED"
+  ],
+  "timeout_s": 7200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/eval_cfg1/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/eval_cfg1/results.json",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C4)",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Stage C4, history noise: replay-only continuation with noise (sigma 0.15) on the teacher-forced audio history, against R10-FLAT-A0. Question: does it reduce exposure bias (gap between guidance 1 and 2 on preservation, frame caps) without hurting the guidance-2 readout. Guidance-1 preservation readouts of the arm, its control and the parent are added."
+ },
+ {
+  "id": "R10n-C6ZF-SMOKEF",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_stage_smoke.sh C6Z /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt F",
+  "depends": [
+   "R10n-C4-GATE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 3600,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C6ZF.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C6ZF.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Composition screen, flat encoder: the emphatic zˤ is held out of the donor data (rows removed) and of the margin; the other emphatics and q are trained as in the bridge. Question: is the held-out zˤ realised (recall with twin false alarm, validated probe cell) above the parent, towards the arm that saw it (R10-FLAT-A4K). Screen only: 19 tokens, no atomic / shuffled control tonight."
+ },
+ {
+  "id": "R10n-C6ZF-GATE",
+  "status": "PENDING",
+  "depends": [
+   "R10n-C6ZF-SMOKEF"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 900,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C6ZF.json",
+  "preflight": "set -e; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Composition screen, flat encoder: the emphatic zˤ is held out of the donor data (rows removed) and of the margin; the other emphatics and q are trained as in the bridge. Question: is the held-out zˤ realised (recall with twin false alarm, validated probe cell) above the parent, towards the arm that saw it (R10-FLAT-A4K). Screen only: 19 tokens, no atomic / shuffled control tonight.",
+  "command": "python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/budget_guard.py /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/budget_C6ZF.json 26 0.8 R10 /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx2r9z.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/check_arm_commands.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json R10n-C6ZF- C6ZF 3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/arm_commands_C6ZF.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C6ZF /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C6ZF.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 && python3 /home/user/fable-upb-staging/regression/upb_native_r9/qrelease.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C6ZF.json C6ZF /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json LEDGER R10n-C6ZF-R10-FLAT-XZ-TRAIN R10n-C6ZF-R10-FLAT-XZ-EVAL R10n-C6ZF-R10-FLAT-XZ-EVAL-EMA"
+ },
+ {
+  "id": "R10n-C6ZF-R10-FLAT-XZ-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C6ZF)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-XZ /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --exclude-donor-segments zˤ --twin-pairs q:k,ħ:h,ðˤ:ð,tˤ:t,sˤ:s,rˤ:r",
+  "depends": [
+   "R10n-C6ZF-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C6ZF /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C6ZF.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Composition screen, flat encoder: the emphatic zˤ is held out of the donor data (rows removed) and of the margin; the other emphatics and q are trained as in the bridge. Question: is the held-out zˤ realised (recall with twin false alarm, validated probe cell) above the parent, towards the arm that saw it (R10-FLAT-A4K). Screen only: 19 tokens, no atomic / shuffled control tonight."
+ },
+ {
+  "id": "R10n-C6ZF-R10-FLAT-XZ-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C6ZF)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/train/checkpoint_001000.pt R10-FLAT-XZ",
+  "depends": [
+   "R10n-C6ZF-R10-FLAT-XZ-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Composition screen, flat encoder: the emphatic zˤ is held out of the donor data (rows removed) and of the margin; the other emphatics and q are trained as in the bridge. Question: is the held-out zˤ realised (recall with twin false alarm, validated probe cell) above the parent, towards the arm that saw it (R10-FLAT-A4K). Screen only: 19 tokens, no atomic / shuffled control tonight."
+ },
+ {
+  "id": "R10n-C6ZF-R10-FLAT-XZ-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C6ZF)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/train/checkpoint_001000.pt R10-FLAT-XZE 200 --weights ema",
+  "depends": [
+   "R10n-C6ZF-R10-FLAT-XZ-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-XZ/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Composition screen, flat encoder: the emphatic zˤ is held out of the donor data (rows removed) and of the margin; the other emphatics and q are trained as in the bridge. Question: is the held-out zˤ realised (recall with twin false alarm, validated probe cell) above the parent, towards the arm that saw it (R10-FLAT-A4K). Screen only: 19 tokens, no atomic / shuffled control tonight."
+ },
+ {
+  "id": "R10n-C6ZH-SMOKEH",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_stage_smoke.sh C6Z /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt H",
+  "depends": [
+   "R10n-C6ZF-GATE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 3600,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C6ZH.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C6ZH.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Composition screen, hybrid encoder (features with per-segment interaction): same holdout of zˤ; seen reference R10-HYBRID-A4K."
+ },
+ {
+  "id": "R10n-C6ZH-GATE",
+  "status": "PENDING",
+  "depends": [
+   "R10n-C6ZH-SMOKEH"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 900,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C6ZH.json",
+  "preflight": "set -e; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Composition screen, hybrid encoder (features with per-segment interaction): same holdout of zˤ; seen reference R10-HYBRID-A4K.",
+  "command": "python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/budget_guard.py /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/budget_C6ZH.json 26 0.8 R10 /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx2r9z.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/check_arm_commands.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json R10n-C6ZH- C6ZH 3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/arm_commands_C6ZH.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C6ZH /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C6ZH.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 && python3 /home/user/fable-upb-staging/regression/upb_native_r9/qrelease.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C6ZH.json C6ZH /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json LEDGER R10n-C6ZH-R10-HYBRID-XZ-TRAIN R10n-C6ZH-R10-HYBRID-XZ-EVAL R10n-C6ZH-R10-HYBRID-XZ-EVAL-EMA"
+ },
+ {
+  "id": "R10n-C6ZH-R10-HYBRID-XZ-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C6ZH)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-HYBRID-XZ /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --exclude-donor-segments zˤ --twin-pairs q:k,ħ:h,ðˤ:ð,tˤ:t,sˤ:s,rˤ:r",
+  "depends": [
+   "R10n-C6ZH-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C6ZH /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C6ZH.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Composition screen, hybrid encoder (features with per-segment interaction): same holdout of zˤ; seen reference R10-HYBRID-A4K."
+ },
+ {
+  "id": "R10n-C6ZH-R10-HYBRID-XZ-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C6ZH)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/train/checkpoint_001000.pt R10-HYBRID-XZ",
+  "depends": [
+   "R10n-C6ZH-R10-HYBRID-XZ-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Composition screen, hybrid encoder (features with per-segment interaction): same holdout of zˤ; seen reference R10-HYBRID-A4K."
+ },
+ {
+  "id": "R10n-C6ZH-R10-HYBRID-XZ-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (C6ZH)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/train/checkpoint_001000.pt R10-HYBRID-XZE 200 --weights ema",
+  "depends": [
+   "R10n-C6ZH-R10-HYBRID-XZ-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-HYBRID-XZ/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Composition screen, hybrid encoder (features with per-segment interaction): same holdout of zˤ; seen reference R10-HYBRID-A4K."
+ },
+ {
+  "id": "R10n-EXTW-GATE",
+  "status": "PENDING",
+  "depends": [
+   "R10n-C6ZH-GATE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 900,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXTW.json",
+  "preflight": "set -e; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Trimmed parent (W2T-FLAT: pool targets without the trailing silence, the verified EOS defect of the W2 parents): bridge pair on that parent. Question: are the frame caps that rise in every donor arm a consequence of the untrimmed parent. Controls: the pair on the untrimmed parent, and the trimmed parent's own readout.",
+  "command": "python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/budget_guard.py /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/budget_EXTW.json 26 1.8 R10 /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx2r9z.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/check_arm_commands.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json R10n-EXTW- EXTW 3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/arm_commands_EXTW.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json EXTW /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXTW.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 && python3 /home/user/fable-upb-staging/regression/upb_native_r9/qrelease.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXTW.json EXTW /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json LEDGER R10n-EXTW-R10-W2T-A4K-TRAIN R10n-EXTW-R10-W2T-A4K-EVAL R10n-EXTW-R10-W2T-A4K-EVAL-EMA R10n-EXTW-R10-W2T-A0-TRAIN R10n-EXTW-R10-W2T-A0-EVAL R10n-EXTW-R10-W2T-A0-EVAL-EMA R10n-EXTW-PARENT-EVAL"
+ },
+ {
+  "id": "R10n-EXTW-R10-W2T-A4K-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXTW)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-W2T-A4K /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2T-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0",
+  "depends": [
+   "R10n-EXTW-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json EXTW /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXTW.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Trimmed parent (W2T-FLAT: pool targets without the trailing silence, the verified EOS defect of the W2 parents): bridge pair on that parent. Question: are the frame caps that rise in every donor arm a consequence of the untrimmed parent. Controls: the pair on the untrimmed parent, and the trimmed parent's own readout."
+ },
+ {
+  "id": "R10n-EXTW-R10-W2T-A4K-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXTW)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/train/checkpoint_001000.pt R10-W2T-A4K",
+  "depends": [
+   "R10n-EXTW-R10-W2T-A4K-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Trimmed parent (W2T-FLAT: pool targets without the trailing silence, the verified EOS defect of the W2 parents): bridge pair on that parent. Question: are the frame caps that rise in every donor arm a consequence of the untrimmed parent. Controls: the pair on the untrimmed parent, and the trimmed parent's own readout."
+ },
+ {
+  "id": "R10n-EXTW-R10-W2T-A4K-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXTW)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/train/checkpoint_001000.pt R10-W2T-A4KE 200 --weights ema",
+  "depends": [
+   "R10n-EXTW-R10-W2T-A4K-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A4K/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Trimmed parent (W2T-FLAT: pool targets without the trailing silence, the verified EOS defect of the W2 parents): bridge pair on that parent. Question: are the frame caps that rise in every donor arm a consequence of the untrimmed parent. Controls: the pair on the untrimmed parent, and the trimmed parent's own readout."
+ },
+ {
+  "id": "R10n-EXTW-R10-W2T-A0-TRAIN",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXTW)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-W2T-A0 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2T-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --donor-share 0 --batch-size 4",
+  "depends": [
+   "R10n-EXTW-GATE"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 43200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/train/results.json",
+  "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json EXTW /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_EXTW.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Trimmed parent (W2T-FLAT: pool targets without the trailing silence, the verified EOS defect of the W2 parents): bridge pair on that parent. Question: are the frame caps that rise in every donor arm a consequence of the untrimmed parent. Controls: the pair on the untrimmed parent, and the trimmed parent's own readout."
+ },
+ {
+  "id": "R10n-EXTW-R10-W2T-A0-EVAL",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXTW)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/train/checkpoint_001000.pt R10-W2T-A0",
+  "depends": [
+   "R10n-EXTW-R10-W2T-A0-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/eval/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Trimmed parent (W2T-FLAT: pool targets without the trailing silence, the verified EOS defect of the W2 parents): bridge pair on that parent. Question: are the frame caps that rise in every donor arm a consequence of the untrimmed parent. Controls: the pair on the untrimmed parent, and the trimmed parent's own readout."
+ },
+ {
+  "id": "R10n-EXTW-R10-W2T-A0-EVAL-EMA",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXTW)",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/train/checkpoint_001000.pt R10-W2T-A0E 200 --weights ema",
+  "depends": [
+   "R10n-EXTW-R10-W2T-A0-TRAIN"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/eval_ema/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-A0/eval_ema/results.json",
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Trimmed parent (W2T-FLAT: pool targets without the trailing silence, the verified EOS defect of the W2 parents): bridge pair on that parent. Question: are the frame caps that rise in every donor arm a consequence of the untrimmed parent. Controls: the pair on the untrimmed parent, and the trimmed parent's own readout."
+ },
+ {
+  "id": "R10n-EXTW-PARENT-EVAL",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-PE/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2T-FLAT/train/checkpoint_008000.pt R10-W2T-PE 200 --weights ema",
+  "depends": [
+   "R10n-EXTW-GATE"
+  ],
+  "allow_dependency_status": [
+   "PASS"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "SCORING_FAILED",
+   "FAILED"
+  ],
+  "timeout_s": 18000,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-PE/eval/results.json",
+  "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2T-FLAT/train/checkpoint_008000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-W2T-PE/eval/results.json",
+  "status": "HELD",
+  "held_reason": "LEDGER: release only through the audit-ledger gate (EXTW)",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Trimmed parent (W2T-FLAT: pool targets without the trailing silence, the verified EOS defect of the W2 parents): bridge pair on that parent. Question: are the frame caps that rise in every donor arm a consequence of the untrimmed parent. Controls: the pair on the untrimmed parent, and the trimmed parent's own readout."
+ },
+ {
+  "id": "R10n-MORNING-W1",
+  "status": "PENDING",
+  "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/night/morning_tables.sh w1",
+  "depends": [
+   "R10n-EXTW-GATE"
+  ],
+  "allow_dependency_status": [
+   "PASS",
+   "FAIL",
+   "FAILED",
+   "INCONCLUSIVE",
+   "BLOCKED",
+   "SKIPPED"
+  ],
+  "pass_statuses": [
+   "COMPLETE"
+  ],
+  "fail_statuses": [
+   "FAILED"
+  ],
+  "timeout_s": 7200,
+  "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/summaries/overnight_20261210/morning_w1.json",
+  "preflight": "set -e; true",
+  "hypothesis": "Overnight campaign 2026-12-10 (owner GO 16:20; OVERNIGHT_PLAN_20261210.md, where question, controls, criteria and branches of each experiment are written before any result). Morning tables of worker 1 (CPU)."
+ }
+]
