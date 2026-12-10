@@ -18,6 +18,8 @@ Each case: NAME=TRAIN_DIR:EXPECT[,EXPECT...] with EXPECT in
   knownlang   continuation of a parent that already has the donor language (no language added)
   dvd         donor voice dropout differs from the replay rows' and voices were dropped in the contrast pass
   excluded    donor rows with an excluded segment were removed and the segment is in no twin pair
+  twinnoise   (revision 4) the margin pass ran on a noised history: measured level within 0.5-1.5 of the option
+  twinclean   (revision 4) the margin pass ran on the clean history (measured level exactly 0)
 A case may name a reference case after `@`: NAME=DIR:EXPECT,...@REF. Then `noisechanges` (in EXPECT) requires that
 the case's step-1 flow_diag differs from the reference's (same seed, same data: the only difference is the history
 noise, so the noise really reaches the model) while both runs logged the same rows.
@@ -66,6 +68,10 @@ def judge_case(tel: list[dict], cfg: dict, expect: set[str], steps: int, p_equal
         "dvd": cfg.get("donor_voice_dropout_effective") not in (None, cfg.get("voice_dropout")) and sum(t.get("twin_dropped_voice", 0) for t in tel) > 0,
         "excluded": bool(cfg.get("excluded_segments")) and cfg.get("donor_rows_removed_excluded", 0) > 0
                     and not any(seg in (cfg.get("twin_pairs") or {}) for seg in cfg.get("excluded_segments", [])),
+        # revision 4 (ledger NA-I03): the contrast pass reports the measured level of the noise on ITS history
+        "twinnoise": has_twin and cfg.get("history_noise", 0) > 0
+                     and all(0.5 * cfg["history_noise"] < (t.get("twin_history_rms") or 0.0) < 1.5 * cfg["history_noise"] for t in tel),
+        "twinclean": has_twin and all(t.get("twin_history_rms") == 0.0 for t in tel),
         "noisechanges": ref is not None and cfg.get("history_noise", 0) > 0 and (ref[1].get("history_noise") or 0) == 0
                         and tel[0]["flow_diag"] != ref[0][0]["flow_diag"]
                         and [t.get("dropped_text") for t in tel] == [t.get("dropped_text") for t in ref[0]],

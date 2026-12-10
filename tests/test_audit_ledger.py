@@ -214,3 +214,50 @@ def test_worker_overrides_point_the_same_evidence_at_other_paths(tmp_path):
     assert res["status"] == "COMPLETE" and res["worker"] == "w2"
     (other / "train" / "config.json").write_text(json.dumps({"sources": {"upbn/acquire3.py": "0" * 64}}))    # still checked against the deployed sources
     assert al.gate(ledger, "R10", root, "sha", "now", "w2")["status"] == "FAILED"
+
+
+def test_a_later_revision_beside_the_final_one_binds_its_own_stage_and_evidence(tmp_path):
+    """Revision 4 lives in its own directory; revision 3 stays deployed and pinned. A stage bound to the later revision
+    needs BOTH deployed intact, its own evidence produced on the later sources, and a finding verified on the later
+    revision resolves only stages that train with it."""
+    ledger, root = world(tmp_path)
+    v4 = Path(root) / "v4"; (v4 / "upbn").mkdir(parents=True)
+    (v4 / "upbn" / "acquire3.py").write_text("code 4\n")
+    fd4 = hashlib.sha256(b"code 4\n").hexdigest()
+    (v4 / "SOURCES.sha256").write_text(f"{fd4}  upbn/acquire3.py\n")
+    d4 = al.sha256(str(v4 / "SOURCES.sha256"))
+    ev = Path(root) / "runs" / "E4"; (ev / "train").mkdir(parents=True)
+    (ev / "tests_worker.json").write_text(json.dumps({"status": "COMPLETE", "sources_digest": d4, "passed": [T + "_r4"], "mutations": {}}))
+    (ev / "smoke.json").write_text(json.dumps({"status": "COMPLETE", "sources": {"upbn/acquire3.py": fd4}}))
+    (ev / "fact.json").write_text(json.dumps({"status": "COMPLETE", "generated_at": "t", "sources_digest": d4}))
+    ledger["revisions"] = {"r4": {"sources_digest": d4, "sources_file": "v4/SOURCES.sha256"}}
+    ledger["stages"] += ["NEW"]; ledger["stage_revision"] = {"NEW": "r4"}; ledger["stage_includes"] = {"NEW": ["R10"]}
+    ledger["evidence"].update({"TW4": {"kind": "tests", "where": "worker", "revision": "r4", "path": "runs/E4/tests_worker.json"},
+                               "SMOKE4": {"kind": "peer_run", "revision": "r4", "path": "runs/E4/smoke.json"},
+                               "FACT4": {"kind": "record", "sources_bound": True, "revision": "r4", "path": "runs/E4/fact.json"}})
+    ledger["stage_evidence"]["NEW"] = ["TW4", "SMOKE4", "FACT4"]
+    base = {k: ledger["findings"][0][k] for k in ("source", "source_ref", "severity", "class", "description", "verification", "patch")}
+    ledger["findings"].append({**base, "id": "N", "status": "VERIFIED", "blocks": ["NEW"], "regression_tests": [T + "_r4"], "execution_evidence": ["SMOKE4"], "validated_revision": d4})
+    assert al.check(ledger) == []
+    assert run(ledger, root, "NEW")["status"] == "COMPLETE", run(ledger, root, "NEW")
+    assert run(ledger, root)["status"] == "COMPLETE"                    # the base stage does not need the later revision's evidence
+    for breakage, needle in ((lambda: (v4 / "upbn" / "acquire3.py").write_text("edited\n"), "differs from revision r4"),
+                             (lambda: (ev / "tests_worker.json").write_text(json.dumps({"status": "COMPLETE", "sources_digest": ledger["final_revision"]["sources_digest"], "passed": [T + "_r4"]})), "not the final revision"),
+                             (lambda: (ev / "smoke.json").write_text(json.dumps({"status": "COMPLETE", "sources": {"upbn/acquire3.py": "0" * 64}})), "produced with another"),
+                             (lambda: (ev / "fact.json").write_text(json.dumps({"status": "COMPLETE", "generated_at": "t", "sources_digest": ledger["final_revision"]["sources_digest"]})), "not the final revision"),
+                             (lambda: (Path(root) / "v3" / "upbn" / "acquire3.py").write_text("edited\n"), "differs from the final revision")):
+        saved = {p: p.read_text() for p in (v4 / "upbn" / "acquire3.py", ev / "tests_worker.json", ev / "smoke.json", ev / "fact.json", Path(root) / "v3" / "upbn" / "acquire3.py")}
+        breakage()
+        res = run(ledger, root, "NEW")
+        assert res["status"] == "FAILED" and any(needle in p for p in res["evidence_problems"]), (needle, res["evidence_problems"])
+        for p, text in saved.items():
+            p.write_text(text)
+    assert run(ledger, root, "NEW")["status"] == "COMPLETE"
+    # evidence of the later revision cannot serve a stage that trains with the final one
+    other = copy.deepcopy(ledger); other["stage_evidence"]["R10"] = other["stage_evidence"]["R10"] + ["SMOKE4"]
+    assert any("not the revision of stage R10" in p for p in run(other, root)["evidence_problems"])
+    # a finding verified on the later revision must block only stages bound to it
+    wrong = copy.deepcopy(ledger); wrong["findings"][-1]["blocks"] = ["NEW", "R10"]
+    assert any("does not train with that revision" in p for p in al.check(wrong))
+    unknown = copy.deepcopy(ledger); unknown["stage_revision"] = {"NEW": "r9"}
+    assert al.check(unknown) != []

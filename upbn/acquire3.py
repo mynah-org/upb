@@ -615,7 +615,7 @@ def main(argv=None) -> int:
             cb = T.collate(crow, device)
             twin_pack = T.collate([{**it, "pack": it["twin_pack"]} for it in crow], device)["pack"]
             twin, cs = O.contrast_terms3(model, enc, cb, twin_pack, assemble=T.assemble, margin=a.twin_margin,
-                                         voice_dropout=contrast_vd, frame_frac=a.twin_frame_frac)
+                                         voice_dropout=contrast_vd, frame_frac=a.twin_frame_frac, history_noise=a.history_noise)
             loss = loss + a.twin_weight * twin
             rec.update(cs)
         if not torch.isfinite(loss):

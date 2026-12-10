@@ -3,18 +3,20 @@
 # five source mutations of the objective that the tests must detect. Output: runs/AUDIT-EVIDENCE/tests_worker.json
 # with the digest of v3/SOURCES.sha256, the passed / failed test ids and the mutation verdicts. Nothing deployed is
 # modified: mutations are applied to a scratch copy.
-# usage: run_audit_evidence.sh
+# usage: run_audit_evidence.sh [REVISION_DIR]   (default v3 -> tests_worker.json; another directory, e.g. v4, holds a
+#        later revision deployed BESIDE revision 3 -> tests_worker_<dir>.json; its tests and checkers are its own)
 set -uo pipefail
+V=${1:-v3}; SFX=""; [[ "$V" == v3 ]] || SFX="_$V"
 R9=/home/gabriele/fable-upb-staging/regression/upb_native_r9
 PYT() { CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=6 nice -n 15 /home/gabriele/mynah-s2s/.venv-v2/bin/python "$@"; }
 OUT=$R9/runs/AUDIT-EVIDENCE; mkdir -p "$OUT"
-( cd "$R9/v3" && sha256sum -c SOURCES.sha256 --quiet ) || { echo "deployed sources differ from SOURCES.sha256" >&2; exit 5; }
-DIGEST=$(sha256sum "$R9/v3/SOURCES.sha256" | cut -d' ' -f1)
-W=$(mktemp -d); cp -r "$R9/v3/upbn" "$R9/v3/tests" "$W/"; cp "$R9/v3/smoke_check.py" "$R9/v3/stage_smoke_check.py" "$R9/v3/payload_compare.py" "$W/"; rm -rf "$W"/*/__pycache__
+( cd "$R9/$V" && sha256sum -c SOURCES.sha256 --quiet ) || { echo "deployed sources differ from SOURCES.sha256" >&2; exit 5; }
+DIGEST=$(sha256sum "$R9/$V/SOURCES.sha256" | cut -d' ' -f1)
+W=$(mktemp -d); cp -r "$R9/$V/upbn" "$R9/$V/tests" "$W/"; cp "$R9/$V/smoke_check.py" "$R9/$V/stage_smoke_check.py" "$R9/$V/payload_compare.py" "$W/"; rm -rf "$W"/*/__pycache__
 ( cd "$W" && PYT -m pytest -q tests/test_objective3.py tests/test_smoke_check.py tests/test_stage_smoke.py tests/test_payload_compare.py -rA -p no:cacheprovider > "$W/pytest.txt" 2>&1 ); RC=$?
-PYT - "$W" "$OUT" "$DIGEST" "$RC" <<'PY'
+PYT - "$W" "$OUT" "$DIGEST" "$RC" "$SFX" <<'PY'
 import json, re, subprocess, sys, shutil
-w, out, digest, rc = sys.argv[1:5]
+w, out, digest, rc, sfx = sys.argv[1:6]
 txt = open(f"{w}/pytest.txt").read()
 passed = sorted(set(re.findall(r"^PASSED (\S+)", txt, re.M))); failed = sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+)", txt, re.M)))
 src = open(f"{w}/upbn/objective3.py").read()
@@ -25,10 +27,16 @@ MUT = {  # name: (text to replace, replacement, tests that must fail)
  "contrast_keeps_voice_always": ("    keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)\n    state = rng_snapshot(dev)", "    keep_voice = torch.ones(B, dtype=torch.bool)\n    state = rng_snapshot(dev)", "contrast_respects_voice_dropout"),
  "twin_fresh_dropout_draws": ("    rng_restore(state)\n    twin_emb = enc(twin_pack)", "    twin_emb = enc(twin_pack)", "contrast_shares_every_random_draw"),
  "margin_in_bare_units": ('    scale = float(getattr(model.flow, "p_equal", 1.0))', "    scale = 1.0", "contrast_margin_is_in_objective_units"),
+ "contrast_history_noise_ignored": ("        c_history = normalized + c_delta", "        c_history = normalized", "contrast_history_noise_is_one_shared_draw"),
+ "contrast_history_noise_per_text": ("        x, prefix = assemble(fl, c_history, emb, lens,", "        x, prefix = assemble(fl, c_history + (0.5 * torch.randn_like(normalized) if history_noise > 0 and model.training else 0), emb, lens,", "contrast_history_noise_is_one_shared_draw"),
+ "contrast_history_noise_on_targets": ("    target = normalized[sel].float()\n    noise = torch.randn_like(target)", "    target = c_history[sel].float()\n    noise = torch.randn_like(target)", "contrast_history_noise_is_one_shared_draw"),
+ "contrast_history_noise_draws_when_off": ("    if history_noise > 0 and model.training:\n        c_delta", "    torch.rand(1)\n    if history_noise > 0 and model.training:\n        c_delta", "contrast_without_history_noise_draws_nothing_more"),
  "backbone_draws_not_shared": ("    rng_restore(body)                                          # same draws in the backbone for the twin, if it has any\n", "", "backbone_dropout_is_shared"),
 }
 mut = {}
 for name, (a, b, k) in MUT.items():
+    if name.startswith("contrast_history_noise") and "c_history" not in src:
+        continue                                    # revision 3 has no history noise in the contrast pass (ledger NA-I03)
     if src.count(a) != 1:
         mut[name] = "MUTATION_SITE_NOT_FOUND"; continue
     open(f"{w}/upbn/objective3.py", "w").write(src.replace(a, b))
@@ -38,7 +46,7 @@ open(f"{w}/upbn/objective3.py", "w").write(src)
 ok = rc == "0" and not failed and len(passed) > 0 and all(v == "DETECTED" for v in mut.values())
 res = {"schema": "upb-audit-test-evidence/1", "status": "COMPLETE" if ok else "FAILED", "where": "worker", "sources_digest": digest,
        "passed": passed, "failed": failed, "pytest_rc": int(rc), "mutations": mut}
-json.dump(res, open(f"{out}/tests_worker.json", "w"), indent=1)
+json.dump(res, open(f"{out}/tests_worker{sfx}.json", "w"), indent=1)
 print(json.dumps({k: v for k, v in res.items() if k != "passed"} | {"passed": len(passed)}, indent=1))
 shutil.rmtree(w, ignore_errors=True)
 sys.exit(0 if ok else 4)

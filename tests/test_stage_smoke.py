@@ -111,3 +111,23 @@ def test_history_noise_must_change_the_loss_against_its_reference_case():
     same, cfg2 = run(JOINT, anchor=False, twin=False, donor=0, noise=0.15)             # configured, but the loss is the reference's
     assert ss.judge_case(same, cfg2, {"noisechanges"}, 2, ref=ref)
     assert ss.judge_case(tel, cfg, {"noisechanges"}, 2)                                # no reference given
+
+
+def test_revision4_margin_history_noise_is_measured_not_assumed():
+    """Ledger NA-I03: a donor arm with history noise must show the noise ON THE MARGIN PASS'S history (measured level),
+    and its clean reference must show exactly none; a revision-3 log (no such field) satisfies neither."""
+    tel, cfg = run(JOINT, anchor=False, noise=0.15)
+    for t in tel:
+        t["twin_history_rms"] = 0.149
+    assert ss.judge_case(tel, cfg, {"joint", "noanchor", "twin", "histnoise", "twinnoise"}, 2) == []
+    assert ss.judge_case(tel, cfg, {"joint", "noanchor", "twin", "twinclean"}, 2) == ["expectation twinclean not met"]
+    for bad in (0.0, 0.05, 0.3, None):                           # not applied, far too weak, far too strong, not reported (revision 3)
+        for t in tel:
+            t["twin_history_rms"] = bad
+        assert ss.judge_case(tel, cfg, {"joint", "noanchor", "twin", "histnoise", "twinnoise"}, 2) == ["expectation twinnoise not met"], bad
+    tel, cfg = run(JOINT, anchor=False)
+    assert ss.judge_case(tel, cfg, {"joint", "noanchor", "twin", "twinclean"}, 2) == ["expectation twinclean not met"]       # field absent: not proven clean
+    for t in tel:
+        t["twin_history_rms"] = 0.0
+    assert ss.judge_case(tel, cfg, {"joint", "noanchor", "twin", "twinclean"}, 2) == []
+    assert ss.judge_case(tel, cfg, {"joint", "noanchor", "twin", "twinnoise"}, 2) == ["expectation twinnoise not met"]       # option off

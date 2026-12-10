@@ -29,6 +29,9 @@ case "$STAGE_ID" in
        add XZ     "--scope joint --twin-weight 1.0 --exclude-donor-segments zˤ --twin-pairs $NOZ"   "joint,noanchor,twin,excluded" ;;
   C5B) # acquisition with the donor rows' voice dropped (no anchor, donor language new to the parent)
        add DVD    "--scope joint --twin-weight 1.0 --donor-voice-dropout 0.8"                        "joint,noanchor,twin,dvd" ;;
+  C4D) # revision 4 only (the contrast pass of revision 3 has no history noise): donor arm with history noise and its clean reference
+       add REF    "--scope joint --twin-weight 1.0"                         "joint,noanchor,twin,twinclean"
+       add HN     "--scope joint --twin-weight 1.0 --history-noise 0.15"    "joint,noanchor,twin,histnoise,twinnoise,noisechanges@REF" ;;
   *) echo "unknown stage $STAGE_ID" >&2; exit 2 ;;
 esac
 WEIGHTS=ema; [[ "$STAGE_ID" == C5 ]] && WEIGHTS=raw

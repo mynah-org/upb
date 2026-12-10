@@ -195,8 +195,14 @@ def frame_selection(z_true: torch.Tensor, z_twin: torch.Tensor, mask: torch.Tens
 
 
 def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margin: float, voice_dropout: float = 0.0,
-                    frame_frac: float = 0.0) -> tuple[torch.Tensor, dict]:
+                    frame_frac: float = 0.0, history_noise: float = 0.0) -> tuple[torch.Tensor, dict]:
     """Hinge on (twin error - true error) per row, flow_diag only, everything random shared between the two texts.
+
+    `history_noise` (revision 4, audit ledger NA-I03): the teacher-forced audio history of the contrast pass gets
+    the same kind of noise as the main pass (inputs only, targets clean, training mode only), ONE draw shared by the
+    true and the twin text, so that a donor arm trained with history noise does not see a clean history in the
+    margin and a noised one in the main loss. With 0 no random number is drawn: the pass is bit-identical to
+    revision 3. `twin_history_rms` reports the measured noise level on the valid frames.
 
     Units. The errors are multiplied by the flow objective's own weight of the flow_diag term (`model.flow.p_equal`,
     0.75 in the base recipe), so margin and weight mean what they mean in the main loss at the fixed loss weight
@@ -211,6 +217,11 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
     dev = normalized.device
     keep_text = torch.ones(B, dtype=torch.bool)
     keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)
+    c_history, c_rms = normalized, 0.0
+    if history_noise > 0 and model.training:
+        c_delta = history_noise * torch.randn_like(normalized) * batch["mask"].unsqueeze(-1)   # one draw for both texts
+        c_history = normalized + c_delta
+        c_rms = float(c_delta[batch["mask"]].float().square().mean().sqrt())
     state = rng_snapshot(dev)
     true_emb = enc(batch["pack"])
     rng_restore(state)
@@ -220,7 +231,7 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
         raise ValueError("true and twin texts must have the same segment counts")
 
     def run(emb):
-        x, prefix = assemble(fl, normalized, emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
+        x, prefix = assemble(fl, c_history, emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
         return _backbone_z(fl, x, prefix, Ta)
 
     body = rng_snapshot(dev)
@@ -245,7 +256,7 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
                   "twin_scale": scale, "twin": float(twin.detach()),
                   "twin_active": float((gap.detach() < margin).float().mean()),
                   "twin_frames": float(sel.sum()) / max(float(mask.sum()), 1.0),
-                  "twin_dropped_voice": int((~keep_voice).sum())}
+                  "twin_dropped_voice": int((~keep_voice).sum()), "twin_history_rms": c_rms}
 
 
 def group_of(name: str) -> str:

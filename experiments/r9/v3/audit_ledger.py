@@ -84,7 +84,14 @@ def check(ledger: dict) -> list[str]:
             if not (f.get("regression_tests") or f.get("mutation_tests") or f.get("execution_evidence")):
                 problems.append(f"{i}: VERIFIED needs a regression test, a mutation test or execution evidence")
             if f.get("validated_revision") != final.get("sources_digest"):
-                problems.append(f"{i}: VERIFIED on revision {str(f.get('validated_revision'))[:12]}, not on the final revision")
+                # a finding corrected in a later revision deployed beside the final one counts only for the stages that
+                # train with that revision: every stage it blocks must be bound to it
+                later = {r["sources_digest"]: name for name, r in (ledger.get("revisions") or {}).items()}
+                name = later.get(f.get("validated_revision"))
+                if name is None:
+                    problems.append(f"{i}: VERIFIED on revision {str(f.get('validated_revision'))[:12]}, not on the final revision")
+                elif not f.get("blocks") or any((ledger.get("stage_revision") or {}).get(b) != name for b in f.get("blocks", [])):
+                    problems.append(f"{i}: VERIFIED on revision {name}, but it blocks a stage that does not train with that revision")
         if st == "REJECTED" and not f.get("rationale"):
             problems.append(f"{i}: REJECTED needs a rationale")
         if st == "DEFERRED":
@@ -98,6 +105,12 @@ def check(ledger: dict) -> list[str]:
         for t in f.get("regression_tests", []) + f.get("mutation_tests", []):
             if "::" not in t and not t.startswith("mutation:"):
                 problems.append(f"{i}: test id {t!r} must be a pytest node id (file::test) or mutation:<name>")
+    for s, name in (ledger.get("stage_revision") or {}).items():
+        if s not in stages or name not in (ledger.get("revisions") or {}):
+            problems.append(f"stage_revision of {s} names an unknown stage or revision")
+    for e, spec in evidence.items():
+        if spec.get("revision") and spec["revision"] not in (ledger.get("revisions") or {}):
+            problems.append(f"evidence {e} names an unknown revision {spec['revision']}")
     for s, inc in (ledger.get("stage_includes") or {}).items():
         if s not in stages or any(x not in stages for x in inc):
             problems.append(f"stage_includes of {s} names an unknown stage")
@@ -152,26 +165,50 @@ def evidence_problems(ledger: dict, stage: str, root: str, worker: str | None = 
     if worker and worker not in (ledger.get("evidence_by_worker") or {}):
         return [f"no evidence paths defined for worker {worker}"]
     final = ledger["final_revision"]
-    src = os.path.join(root, final.get("sources_file", "v3/SOURCES.sha256"))
-    if not os.path.exists(src) or sha256(src) != final["sources_digest"]:
-        problems.append(f"deployed sources ({src}) are not the ledger's final revision {final['sources_digest'][:12]}")
-        return problems
-    listed = {}
-    for line in open(src):
-        digest, name = line.split(None, 1)
-        listed[name.strip()] = digest
-    for name, digest in listed.items():
-        p = os.path.join(os.path.dirname(src), name)
-        if not os.path.exists(p) or sha256(p) != digest:
-            problems.append(f"deployed file {name} differs from the final revision")
+    # A later revision deployed BESIDE the final one (`revisions`: name -> sources digest and file; `stage_revision`:
+    # the stages that train with it). Evidence that names a `revision` is checked against that revision's sources;
+    # everything else, as before, against the final revision, which must stay deployed and intact.
+    revisions = {None: final, **(ledger.get("revisions") or {})}
+    stage_rev = (ledger.get("stage_revision") or {}).get(stage)
+
+    def deployed(rev):
+        spec = revisions[rev]
+        src = os.path.join(root, spec.get("sources_file", "v3/SOURCES.sha256"))
+        label = "the final revision" if rev is None else f"revision {rev}"
+        if not os.path.exists(src) or sha256(src) != spec["sources_digest"]:
+            return None, [f"deployed sources ({src}) are not {label} {spec['sources_digest'][:12]}"]
+        files, bad = {}, []
+        for line in open(src):
+            digest, name = line.split(None, 1)
+            files[name.strip()] = digest
+        for name, digest in files.items():
+            p = os.path.join(os.path.dirname(src), name)
+            if not os.path.exists(p) or sha256(p) != digest:
+                bad.append(f"deployed file {name} differs from {label}")
+        return files, bad
+
+    listed_by, digest_by = {}, {}
+    for rev in [None] + ([stage_rev] if stage_rev else []):
+        if rev not in revisions:
+            return [f"stage {stage} names an unknown revision {rev}"]
+        files, bad = deployed(rev)
+        problems += bad
+        if files is None:
+            return problems
+        listed_by[rev], digest_by[rev] = files, revisions[rev]["sources_digest"]
     relevant = [f for f in ledger["findings"] if blocks_stage(ledger, f, stage) and f["status"] == "VERIFIED"]
     need = {e for f in relevant for e in f.get("execution_evidence", [])} | {e for f in by_evidence(ledger, stage) for e in f["auto_verify"]}
     for s in stages_of(ledger, stage):
         need |= set((ledger.get("stage_evidence") or {}).get(s, []))
     tests = {t for f in relevant for t in f.get("regression_tests", []) + f.get("mutation_tests", [])}
     loaded = {}
-    for eid in sorted(need | {e for e, spec in ledger["evidence"].items() if spec.get("kind") == "tests"}):
+    for eid in sorted(need | {e for e, spec in ledger["evidence"].items() if spec.get("kind") == "tests" and not spec.get("revision")}):
         spec = {**ledger["evidence"][eid], **override.get(eid, {})}
+        rev = spec.get("revision")
+        if rev not in listed_by:
+            problems.append(f"evidence {eid}: bound to revision {rev}, which is not the revision of stage {stage}")
+            continue
+        listed, final_digest = listed_by[rev], digest_by[rev]
         path = os.path.join(root, spec["path"])
         try:
             data = json.load(open(path))
@@ -184,7 +221,7 @@ def evidence_problems(ledger: dict, stage: str, root: str, worker: str | None = 
             problems.append(f"evidence {eid}: status {data.get('status')}")
         kind = spec.get("kind")
         if kind == "tests":
-            if spec.get("where") == "worker" and data.get("sources_digest") != final["sources_digest"]:
+            if spec.get("where") == "worker" and data.get("sources_digest") != final_digest:
                 problems.append(f"evidence {eid}: produced on sources {str(data.get('sources_digest'))[:12]}, not the final revision")
             if spec.get("where") == "repo" and (data.get("git_commit") != final.get("repo_commit") or not data.get("tree_digest")
                                                 or data.get("tree_digest") != final.get("repo_tree_digest")):
@@ -203,14 +240,14 @@ def evidence_problems(ledger: dict, stage: str, root: str, worker: str | None = 
             # a recorded fact: it must say when it was produced, and, when it depends on the code revision, on which
             if not data.get("generated_at"):
                 problems.append(f"evidence {eid}: no generation time")
-            if spec.get("sources_bound") and data.get("sources_digest") != final["sources_digest"]:
+            if spec.get("sources_bound") and data.get("sources_digest") != final_digest:
                 problems.append(f"evidence {eid}: produced on sources {str(data.get('sources_digest'))[:12]}, not the final revision")
         elif kind == "peer_run":
             if data.get("sources") is not None:
                 for name, digest in data["sources"].items():
                     if listed.get(name) != digest:
                         problems.append(f"evidence {eid}: produced with another {name} than the final revision")
-            elif spec.get("sources_digest_recorded") != final["sources_digest"]:
+            elif spec.get("sources_digest_recorded") != final_digest:
                 problems.append(f"evidence {eid}: no source record, and the ledger does not vouch for the final revision")
     passed = set()
     for eid, data in loaded.items():
