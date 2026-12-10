@@ -160,3 +160,16 @@ contention with 1429 of about 1620 generations journalled; the retry tool refuse
 the cap was not bypassed: the readout stays FAILED/incomplete, journal kept. The remaining historical readouts
 (ORIG-6K, LISTEN-RECOVERY, CFGSWEEP, both lanes) are HELD behind the REPA chains and released on-box
 (`after_w3r_<lane>.sh`) when no W3R entry of the lane is pending or running.
+
+## 2026-12-10 03:15 UTC — flat 4K dose (A2L)
+
+| Arm @4K (marked / plain) | q\|k | zˤ\|z | ðˤ\|ð final | ðˤ\|ð medial | ħ\|h | preserve PER | caps |
+|---|---|---|---|---|---|---|---|
+| FLAT-A2L | .54 / .03 | .74 / .02 | .73 / .04 | .88 / .04 | .96 / .46 | .257 (sw .319, xh .346) | 8/188 |
+| HYBRID-A2L | .62 / .06 | .68 / .04 | .87 / .09 | .82 / .09 | .96 / .31 | .260 (sw .311, xh .351) | 3/188 |
+
+At the same dose the two encoders are within one-seed noise of each other on every validated pair (n = 72 marked q
+tokens: .54 vs .62 is 39 vs 45 tokens). The dose effect on q (flat .07 → .38 → .54; hybrid .17 → .29 → .62) and
+the 4K preservation cost on sw/xh are shared by both parents. No encoder advantage for seen-contrast acquisition is
+supported at 2K or 4K; the remaining architectural discriminator is the composition arm (flat A2X floor .10/.12,
+hybrid A2X readout pending). Host q reuse: flat .03 (kab-voice tag .10), i.e. none.
