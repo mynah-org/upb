@@ -100,3 +100,51 @@ backward computation after the margin-units fix.
 Superseding gates on the final code (commit of this entry): CPU experiments `HYBRID2` / `FLAT2` with the full
 comparison; smokes `R9e-ACQ3-SMOKE2-HYBRID` (worker 1), `R9f-ACQ3-SMOKE3-FLAT-W1` (worker 1, the machine and parent
 of the bridge), `R9f-ACQ3-SMOKE3-FLAT` (worker 2). `R9d-ACQ3-SMOKE-FLAT1` ran across a deployment and is not counted.
+
+## 13:20 UTC — corrections requested by the owner
+
+**Wording on the resume (correction of the 13:10 entry and of my chat reports).** I wrote that the CPU result shows
+the GPU differences "are run-to-run arithmetic, not a state that is not restored". That is more than the evidence
+supports. What is established: (a) on the CPU the resumed run is bit-identical to the straight run, with a
+bit-identical straight rerun as the control; (b) on the GPU the resume differences are of the same size as the
+differences among straight runs, with equal generator states, sampler, optimiser step counts and logged terms within
+the same spread. Together these are **consistent with CUDA nondeterminism**; they do **not conclusively exclude a
+restoration defect that exists only on the GPU path** (for example a CUDA generator or device-side state that the CPU
+run never exercises). The GPU smoke bounds how large such a defect could be (below the thresholds), it does not
+prove its absence.
+
+**Thresholds are not relaxed retrospectively.** Final-code smokes on worker 1 (check unchanged, both COMPLETE):
+
+| parent | part | resume vs straight | spread of 3 straight runs | limit 3 x spread | absolute cap (5 % of an lr step) |
+|---|---|---|---|---|---|
+| hybrid | model | 3.9e-7 | 3.0e-7 | 9.0e-7 | 5.0e-7 |
+| hybrid | encoder | 5.3e-6 | 2.3e-6 | 6.9e-6 | 1.0e-5 |
+| hybrid | EMA | 3.0e-6 | 1.3e-6 | 3.9e-6 | 1.0e-5 |
+| hybrid | optimiser moments | 4.6e-7 | 3.3e-7 | 9.9e-7 | — |
+| hybrid | logged terms after resume | 3.4e-7 | 2.8e-7 | 8.3e-7 | — |
+| flat | model | 6.0e-8 | 6.0e-7 | 1.8e-6 | 5.0e-7 |
+| flat | encoder | 1.2e-7 | 7.6e-7 | 2.3e-6 | 1.0e-5 |
+| flat | EMA | 1.2e-7 | 6.6e-7 | 2.0e-6 | 1.0e-5 |
+
+Evidence that one threshold sits inside the measured variability: the backbone cap (5.0e-7) is below the spread
+among identical straight runs observed today (up to 9.8e-7 in the earlier flat smoke, 6.0e-7 here), so a correct
+resume can exceed it by chance; the hybrid smoke passed at 3.9e-7. The cap stays as it is for this preflight. If a
+later smoke fails on it alone, the failure is recorded as a failure, and a replacement criterion would be proposed
+and validated separately (several resumes from one checkpoint against several straight runs, the cap set from that
+distribution) before being used: not adopted here.
+
+**`queue_worker.py` (prepared and tested, NOT deployed).** Safeguards v2 in `scripts/queue_worker.py` (the deployed
+file is unchanged, sha 2b77e86d…): before each admission the worker blocks PENDING entries behind a dependency in
+a final non-accepted status, transitively, recording the blocking dependency, its run and a kind (retryable: no
+verdict was reached; definitive: a verdict, a failed gate or preflight, including a check that exits non-zero and
+reports a fail status; transitive); it re-opens such entries, and only such entries, when the dependency is no
+longer in that status (authorised retry); HELD, RUNNING and final entries are never changed; the pass is a pure
+function of the queue. Tests (`tests/test_queue_worker_dependencies.py`, 11): transitive chains, kinds, accepted
+statuses and legacy default, holds, retry and re-block with history, other kinds of block untouched, idempotency
+and restart, reboot recovery of an interrupted job, cycles and unknown ids, a 60-entry chain in the worst order,
+and a real worker process on an isolated temporary queue (block, hold kept, corrected retry, completion, an idle
+restart that rewrites nothing). Dry run on copies of the 11 live queues, read-only: deployment would block 20
+historical wave-1 entries that have been sitting PENDING behind two failed smokes (lanes `dgx1r9t`, `dgx2r9t`) and
+nothing else; no entry would be re-opened. Deployment waits for a window with no active job on the machine; the
+serial gate protection stays until then. Also seen: lane `dgx2r9y` shows an entry RUNNING since 09:54 that is not
+consuming the GPU; left untouched, to be looked at in the same window.

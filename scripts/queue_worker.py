@@ -29,6 +29,26 @@ Safeguards v1 (2026-12-05, overnight FAILURE_AUDIT F01 F02 F03 F09 F12 F18):
   The legacy status strings (PASS / FAIL / INCONCLUSIVE / FAILED) and allow-lists are unchanged; BLOCKED is new.
 - a dependency (depends or requires) on an ID absent from the queue makes the entry BLOCKED instead of a silent hang.
 - entries dispatched without "expect" get dispatch_warning (their artifact_state stays UNVERIFIED).
+
+Safeguards v2 (2026-12-10, R3 implementation audit D-05 and second review): dependency outcomes are propagated.
+Before v2 an entry whose `depends` item ended in a status outside its allow-list stayed PENDING for ever (invisible
+dead entry; it stalled a serial gate). `reconcile_dependencies` runs under the queue lock before every admission:
+- a PENDING entry with a dependency in a FINAL status it does not accept becomes BLOCKED, with `blocked_origin:
+  "dependency"`, `blocked_by` (the dependency ids and the run each one ended with) and `blocked_kind`:
+    DEPENDENCY_RETRYABLE   every blocking dependency failed technically (taxonomy TECHNICAL_FAILURE: crash, timeout,
+                           kill, missing result): a bounded retry of the dependency may clear it;
+    DEPENDENCY_DEFINITIVE  at least one blocking dependency ended with a verdict (FAIL, INCONCLUSIVE, a failed
+                           preflight or gate, a block that is not itself a dependency block, or a non-zero exit
+                           whose own result file reports one of the entry's fail_statuses: a check that judged
+                           and said no is a verdict, not a crash);
+    DEPENDENCY_TRANSITIVE  blocked only through entries that are themselves dependency-blocked;
+  the block is propagated to the entries that depend on it in the same pass (fixed point).
+- re-evaluation: an entry blocked by this mechanism (and only by it) returns to PENDING as soon as none of its
+  dependencies is in a final non-accepted status any more, i.e. after an authorised retry or correction of the
+  dependency (qretry); the previous block is appended to `block_history`. Nothing else un-blocks an entry.
+- HELD is a decision and is never changed here, whatever its dependencies did; RUNNING and final entries are
+  never changed; a dependency that is PENDING, RUNNING or HELD makes the dependent wait, not block.
+- the pass is a pure function of the queue: repeating it, or running it after a reboot, changes nothing more.
 """
 import argparse
 import datetime as dt
@@ -45,7 +65,7 @@ import time
 from pathlib import Path
 
 
-SAFEGUARDS = "upb-queue-safeguards/1 (2026-12-05)"
+SAFEGUARDS = "upb-queue-safeguards/2 (2026-12-10)"
 TERMINAL = {"PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE_HISTORY", "BLOCKED"}
 TAXONOMY = ("TECHNICAL_FAILURE", "BLOCKED", "INCONCLUSIVE", "FAIL", "PASS")
 WAITING = {"PENDING", "RUNNING", "HELD"}
@@ -381,6 +401,79 @@ def requirement_check(req, local, other_cache):
     return "OK", f"producer {pid} {st} {state}"
 
 
+def _accepted(entry):
+    return set(entry.get("allow_dependency_status", DEFAULT_ALLOW))
+
+
+def dependency_blockers(entry, by_id, status, origin):
+    """Dependencies of `entry` that are in a final status the entry does not accept: [(id, kind)], kind in
+    RETRYABLE / DEFINITIVE / TRANSITIVE. `status` / `origin` give each entry's status and blocked_origin (possibly
+    as they will be after the pass being computed). A missing dependency is not handled here (admission blocks it)."""
+    out, allow = [], _accepted(entry)
+    for d in entry.get("depends", []):
+        if d not in by_id or status[d] in WAITING or status[d] in allow:
+            continue
+        if status[d] == "BLOCKED" and origin[d] == "dependency":
+            kind = "TRANSITIVE"
+        elif (by_id[d].get("taxonomy") == "TECHNICAL_FAILURE"
+              and str(by_id[d].get("raw_status", "")).upper() not in {str(x).upper() for x in by_id[d].get("fail_statuses", [])}):
+            kind = "RETRYABLE"                                  # crash, timeout, kill, no result: no verdict was reached
+        else:
+            kind = "DEFINITIVE"
+        out.append((d, kind))
+    return out
+
+
+def reconcile_dependencies(queue):
+    """Pure: -> (to_block: [(entry, fields)], to_unblock: [entry]) so that, once applied, no PENDING entry sits behind
+    a dependency that can no longer satisfy it and no dependency-blocked entry stays blocked after its dependencies
+    recovered. Computed to a fixed point on private copies of the statuses; the queue is not modified."""
+    by_id = _index(queue)
+    status = {i: e.get("status", "PENDING") for i, e in by_id.items()}
+    origin = {i: e.get("blocked_origin") for i, e in by_id.items()}
+    block, unblock = {}, {}
+    for _ in range(2 * len(by_id) + 2):                         # each entry can change at most twice (see tests)
+        changed = False
+        for i, entry in by_id.items():
+            blockers = dependency_blockers(entry, by_id, status, origin)
+            if status[i] == "PENDING" and blockers:
+                kinds = {k for _, k in blockers}
+                kind = "DEPENDENCY_DEFINITIVE" if "DEFINITIVE" in kinds else "DEPENDENCY_RETRYABLE" if "RETRYABLE" in kinds else "DEPENDENCY_TRANSITIVE"
+                block[i] = {"blocked_kind": kind,
+                            "blocked_by": [{"id": d, "status": status[d], "run_id": by_id[d].get("run_id"), "kind": k} for d, k in blockers],
+                            "blocked_reason": "dependency in a final status that is not accepted: " + ", ".join(f"{d}={status[d]} ({k.lower()})" for d, k in blockers)}
+                was_blocked_before = unblock.pop(i, None) is not None
+                if was_blocked_before and by_id[i].get("blocked_by") == block[i]["blocked_by"] and by_id[i].get("blocked_kind") == kind:
+                    del block[i]                                # back to exactly the block it already carries: no change
+                status[i], origin[i], changed = "BLOCKED", "dependency", True
+            elif status[i] == "BLOCKED" and origin[i] == "dependency" and not blockers:
+                if block.pop(i, None) is None:                  # not blocked in this same pass: a real un-block
+                    unblock[i] = entry
+                status[i], origin[i], changed = "PENDING", None, True
+        if not changed:
+            return [(by_id[i], f) for i, f in block.items()], list(unblock.values())
+    raise RuntimeError("dependency reconciliation did not reach a fixed point")
+
+
+BLOCK_FIELDS = ("blocked_origin", "blocked_kind", "blocked_by", "blocked_reason", "blocked_at", "taxonomy", "raw_status", "artifact_state")
+
+
+def apply_reconciliation(queue, host=None):
+    """Apply reconcile_dependencies to the queue in place. -> (blocked entries, unblocked entries)."""
+    to_block, to_unblock = reconcile_dependencies(queue)
+    for entry, fields in to_block:
+        entry.update({"status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "DEPENDENCY_NOT_SATISFIED", "artifact_state": "NONE",
+                      "blocked_origin": "dependency", "blocked_at": now(), **fields})
+        if host:
+            entry["worker_host"] = host
+    for entry in to_unblock:
+        entry.setdefault("block_history", []).append({**{k: entry.get(k) for k in BLOCK_FIELDS}, "unblocked_at": now()})
+        for k in BLOCK_FIELDS:
+            entry.pop(k, None)
+        entry["status"] = "PENDING"
+    return [e for e, _ in to_block], to_unblock
+
+
 def admission(queue):
     """-> (first admissible PENDING entry or None, [(entry, reason)] entries that can never run -> BLOCKED)."""
     statuses = {x["id"]: x.get("status", "PENDING") for x in queue}
@@ -440,6 +533,7 @@ def main():
         with QueueLock(args.queue):
             container = load_queue(args.queue)
             queue = entries_of(container)
+            dep_blocked, dep_unblocked = apply_reconciliation(queue, socket.gethostname())
             entry, blocked = admission(queue)
             for b, reason in blocked:
                 b.update({"status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "NOT_ADMITTED", "artifact_state": "NONE", "blocked_reason": reason, "blocked_at": now(), "worker_host": socket.gethostname()})
@@ -447,9 +541,14 @@ def main():
                 entry["status"] = "RUNNING"; entry["started_at"] = now(); entry["worker_host"] = socket.gethostname()
                 if not entry.get("expect"):
                     entry["dispatch_warning"] = "no expect spec: artifact completeness not verified (artifact_state UNVERIFIED; cannot satisfy requires READY)"
-            if entry is not None or blocked:
+            if entry is not None or blocked or dep_blocked or dep_unblocked:
                 save_queue(args.queue, container)
         atomic_write(args.runtime / "queue.json", container)
+        for b in dep_blocked:
+            append_jsonl(ledger, {"experiment": b["id"], "status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "DEPENDENCY_NOT_SATISFIED", "artifact_state": "NONE",
+                                  "blocked_kind": b.get("blocked_kind"), "blocked_by": b.get("blocked_by"), "reason": b.get("blocked_reason"), "at": now(), "safeguards": SAFEGUARDS})
+        for b in dep_unblocked:
+            append_jsonl(ledger, {"experiment": b["id"], "status": "PENDING", "event": "UNBLOCKED_DEPENDENCIES_RECOVERED", "at": now(), "safeguards": SAFEGUARDS})
         for b, reason in blocked:
             append_jsonl(ledger, {"experiment": b["id"], "status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "NOT_ADMITTED", "artifact_state": "NONE", "reason": reason, "at": now(), "safeguards": SAFEGUARDS})
         beat()

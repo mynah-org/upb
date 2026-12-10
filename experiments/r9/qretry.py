@@ -24,7 +24,7 @@ with open(path + ".lock", "a+") as lock:
         hist.append({**{k: e.get(k) for k in keep}, "retry_reason": reason})
         for k in keep[1:] + ("result_sha256", "artifact_state"):
             e.pop(k, None)
-        for k in ("blocked_reason", "preflight_rc", "killed"):
+        for k in ("blocked_reason", "blocked_origin", "blocked_kind", "blocked_by", "blocked_at", "preflight_rc", "killed"):
             e.pop(k, None)
         gate = e.pop("gate", None)
         if gate and gate.startswith("released_by_gate:"):
