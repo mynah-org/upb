@@ -95,10 +95,12 @@ def _eos_loss(fl, z: torch.Tensor, mask: torch.Tensor) -> tuple[torch.Tensor, to
 
 
 def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout=0.0, fbm=1, eos_weight=0.1,
-                 force_null=False, history_noise=0.0, anchor=None):
+                 force_null=False, history_noise=0.0, anchor=None, voice_dropout_rows=None):
     """The revision-2 objective with a fixed loss weight expected on the model, its terms reported separately,
     optional noise on the teacher-forced audio history (inputs only, targets clean) and an optional function-space
-    anchor: anchor = {"model": frozen, "enc": frozen, "rows": bool (B,), "z_weight": w, "eos_weight": w}."""
+    anchor: anchor = {"model": frozen, "enc": frozen, "rows": bool (B,), "z_weight": w, "eos_weight": w}.
+    `voice_dropout_rows` (B,) gives each row its own voice-dropout probability (donor rows against replay rows); it
+    consumes the same random draw as the scalar, so switching it on does not shift the random stream."""
     from functools import partial
 
     fl = model.flow_lm
@@ -110,7 +112,10 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
         keep_text = keep_voice = torch.zeros(B, dtype=torch.bool)
     else:
         keep_text = torch.rand(B) >= text_dropout if text_dropout > 0 else torch.ones(B, dtype=torch.bool)
-        keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)
+        if voice_dropout_rows is not None:
+            keep_voice = torch.rand(B) >= voice_dropout_rows.to(torch.float32).cpu()
+        else:
+            keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)
     history = normalized
     if history_noise > 0 and model.training:
         history = normalized + history_noise * torch.randn_like(normalized) * batch["mask"].unsqueeze(-1)

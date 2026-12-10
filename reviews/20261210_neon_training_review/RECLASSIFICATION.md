@@ -97,3 +97,16 @@ a drifting learned weight); a free-running result is not invalidated by that.
 | Sequential acquisition then consolidation gives voice-independent access | two-stage arm read on the 12-cell reuse panel with the parent floor |
 | The backbone composes an unseen feature combination | dosed holdout on flat / hybrid / shuffled / atomic, several evaluation seeds |
 | Weight interpolation finds a better acquisition / retention trade-off | alpha .25 / .5 / .75 (running), selection and report on disjoint halves |
+
+## Amendments 2026-12-10 10:45 UTC (analogy audit and twin separation; `ACQ_READOUT.md` same time)
+
+- Section 2, encoder analogy: the flat result is **vacuous** (the emphatic is the nearest phone to its plain twin
+  without any offset; random offsets retrieve it). The hybrid result is real, context-independent and specific, and
+  already present in a freshly initialised encoder: **built into the architecture, not learned, not acoustic**.
+- Section 4, A3 / A4: the cause is now MEASURED on the encoder side: the invariance term collapsed the twin
+  separation (cosine .98-1.00 in flat). Still a negative for that implementation only.
+- Section 4, A2X: flat A2X is **not a test of composition** (seen emphatics not separated in the encoder, .96).
+  Hybrid A2X remains OPEN with the question on the backbone.
+- New MEASURED: in the flat encoder the twin margin, not the flow loss, separates marked from plain phones.
+- New precondition for any compositional holdout: seen twins separated in the encoder (cosine ≤ .75) before the
+  held-out phone is read; the held-out twin's cosine is reported next to its recall and false alarm.

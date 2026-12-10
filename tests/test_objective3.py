@@ -274,3 +274,18 @@ def test_gradient_report_groups_and_clip_statistics():
         cs.add("backbone", g)
     r = cs.report()
     assert r["backbone"] == {"steps": 4, "clipped_share": 0.5, "max_norm": 2.0} and cs.report() == {}
+
+
+def test_per_row_voice_dropout_hits_donor_rows_only_and_keeps_the_random_stream():
+    model, enc, batch = world()
+    O.fix_flow_weight(model)
+    probs = torch.tensor([1.0, 1.0, 0.0, 0.0])                 # donor rows always dropped, replay rows never
+    reset = lambda: (model.flow._skip_rng.manual_seed(0), torch.manual_seed(4))  # noqa: E731  (the objective's own generator too)
+    reset(); _, m = O.native_loss3(model, enc, batch, assemble=assemble, voice_dropout=0.2, voice_dropout_rows=probs)
+    a = torch.rand(3)
+    assert m["dropped_voice"] == 2
+    reset(); _, m2 = O.native_loss3(model, enc, batch, assemble=assemble, voice_dropout=0.2)
+    assert torch.equal(a, torch.rand(3))                       # same number of draws either way
+    other = {**batch, "voice": torch.cat([torch.randn_like(batch["voice"][:2]), batch["voice"][2:]])}
+    reset(); _, m3 = O.native_loss3(model, enc, other, assemble=assemble, voice_dropout=0.2, voice_dropout_rows=probs)
+    assert m3["total"] == m["total"]                           # the dropped rows' voices do not enter

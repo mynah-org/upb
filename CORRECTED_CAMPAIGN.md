@@ -83,9 +83,14 @@ the hybrid replication of the arm that passes G5, then C6 on its two parents whi
 C5 follows G5. Total ≈ 20 GPU-h of arms + ≈ 6 GPU-h of finalist readouts: about 13 h of wall time on two machines
 at one job each.
 
-Encoder analogy result bearing on C6 (2026-12-10): the true-feature encoders already place held-out ðˤ at the
-predicted position, shuffled and atomic do not. C6 therefore asks about the backbone, and an encoder redesign is
-not the next step whatever its outcome.
+Encoder diagnostics bearing on the design (2026-12-10, audited; `ACQ_READOUT.md` 10:45): the analogy result is
+vacuous for the flat encoder and built into the architecture for the hybrid one; it says nothing about acoustics.
+What the audit did establish: in the flat encoder only the twin margin separates a marked phone from its plain twin,
+the invariance term collapsed that separation, and flat A2X never had it. Consequences: (a) every R10 arm reports
+the encoder twin cosine (`v3/twin_separation.py`, CPU) next to recall and false alarm; (b) C6 requires seen twins
+separated (cosine ≤ .75) before the held-out phone is read, and uses the twin margin on the seen pairs; (c) C2 reads
+the flow-head arms together with the encoder separation, since a frozen-encoder effect could be mistaken for a
+scope effect.
 
 ## 5. Gated directions (not established, not scheduled)
 

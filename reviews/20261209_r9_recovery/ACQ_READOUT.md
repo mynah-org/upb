@@ -510,3 +510,56 @@ training and becomes the REPA baseline.
 
 Operations: worker 2 runs one GPU job at a time from now on (`serial_gate.py`, order in
 `serial_order_dgx2.json`); the three jobs that were already running finish first.
+
+## 2026-12-10 10:45 UTC — analogy result audited: correction of the 10:05 reading
+
+The 10:05 entry said the encoder "puts an unseen emphatic where the seen ones predict" and that this "removes the
+encoder as the suspect for the A2X result". The audit (`v3/analogy_audit.py`, `runs/ANALOGY3/audit/`) keeps the
+numbers and withdraws that reading for the flat encoder.
+
+Audit design: offset from the other pairs only (target pair excluded), estimated in contexts disjoint from the test
+contexts (carrier vowel; word-initial; word-final), 5 targets, 43 candidates each; controls: no offset at all,
+the voicing offset, 500 random offsets of the same length, and a freshly initialised encoder of the same
+configuration. Training exclusion checked in the run config: 2,806 donor rows with ðˤ removed in both A2X runs.
+
+| encoder | state | top-1 with offset | no offset | voicing offset | random offsets | held-out ðˤ rank (no offset) |
+|---|---|---|---|---|---|---|
+| flat, A2X | trained | 5/5 | **5/5** | **5/5** | **1.00** | 1 (1) |
+| flat, A2X config | fresh initialisation | 5/5 | 5/5 | 3/5 | .69-.73 | 1 (1) |
+| hybrid, A2X | trained | 5/5 in all four splits | 0-2/5 | 0/5 | .09-.18 | 1 (2-3) |
+| hybrid, A2X config | fresh initialisation | 5/5 | 0/5 | 0/5 | .07 | 1 (39) |
+| shuffled parent | trained | 0/5 | 0/5 | 0/5 | .01 | — |
+| atomic parent | trained | 0-2/5 | 0/5 | 0/5 | .01-.02 | — |
+
+- No leakage of the held-out phone was found (rows excluded, target excluded from the offset, disjoint contexts).
+- **Flat: the test is vacuous.** The emphatic is the nearest phone to its plain twin with no offset, and any offset
+  retrieves it. The analogy score says only that the two vectors are almost the same.
+- **Hybrid: the geometry is real but built in.** The offset is needed and specific (the voicing offset and random
+  offsets fail), and it holds across contexts; a freshly initialised encoder already has it. It is a property of the
+  architecture (additive modifier vector), not something learned, and it is not acoustic compositionality.
+
+**Twin separation in the encoder output, every existing arm** (`v3/twin_separation.py`; cosine between the marked
+phone and its plain twin; 1 = identical; fork value in the first row):
+
+| arm | flat z:zˤ | flat ð:ðˤ | flat k:q | hybrid z:zˤ | hybrid ð:ðˤ | hybrid k:q |
+|---|---|---|---|---|---|---|
+| A0 (replay only) | .98 | .98 | .83 | .67 | .72 | .80 |
+| A2 (flow loss only) | .93 | .91 | .78 | .70 | .70 | .70 |
+| A2X (ðˤ held out) | .96 | .98 | .75 | .68 | .66 | .70 |
+| A2K / A2K2 (twin margin) | .64 / .54 | .58 / .44 | .51 / .44 | .46 / — | .37 / — | .60 / — |
+| A6 (twin margin) | .61 | .51 | .50 | .47 | .44 | .54 |
+| A4K (twin margin, joint) | .62 | .52 | .39 | .51 | .50 | .47 |
+| A5 (twin margin + voice dropout) | .53 | .55 | .52 | — | — | — |
+| A3 / A4 (invariance term) | **1.00 / 1.00** | **1.00 / 1.00** | **.98 / .98** | .87 / .77 | .85 / .68 | .92 / .85 |
+
+Readings (measured, encoder output only):
+1. With the flow loss alone the flat encoder leaves marked and plain phones nearly identical after 1K steps
+   (.91-.98); the twin margin is what separates them (.39-.64). Every flat arm that acquired a contrast has the
+   separation; no flat arm without it did.
+2. The invariance term **collapsed** the separation (flat .98-1.00, above the fork value): direct evidence for the
+   review's mechanism for A3 / A4 (the term pulled the two encodings together). A3 / A4 are a negative for that
+   implementation, now with a measured cause.
+3. Flat A2X never separated even the seen emphatics (.96), and its held-out ðˤ sits at .98: that run could not
+   test composition. Hybrid A2X gives the held-out ðˤ the same separation as the seen ones (.66 against .68-.70),
+   which is the built-in level of its replay-only control (.72): there the open question is the backbone.
+4. A5's separation equals the other twin-margin arms: its failure is not an encoder-side collapse.

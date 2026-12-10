@@ -89,7 +89,8 @@ def parse(argv=None) -> argparse.Namespace:
     p.add_argument("--text-dropout", type=float, default=0.2)
     p.add_argument("--voice-dropout", type=float, default=0.2)
     p.add_argument("--donor-voice-dropout", type=float, default=-1.0,
-                   help="voice dropout of the contrast pass; negative = same as --voice-dropout")
+                   help="voice dropout of donor rows, in the main batch and in the contrast pass; "
+                        "negative = same as --voice-dropout (replay rows always use --voice-dropout)")
     p.add_argument("--lr-backbone", type=float, default=1e-5)
     p.add_argument("--lr-encoder", type=float, default=2e-4)
     p.add_argument("--lr-min-ratio", type=float, default=1.0)
@@ -360,7 +361,7 @@ def main(argv=None) -> int:
     config = {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}
     config.update({
         "parent": parent, "model_sha256": model_sha, "tokenizer_sha256": tok_sha, "contract_revision": 2,
-        "recipe_revision": O.RECIPE_REVISION, "flow_weight": flow_weight, "contrast_voice_dropout": contrast_vd,
+        "recipe_revision": O.RECIPE_REVISION, "flow_weight": flow_weight, "donor_voice_dropout_effective": contrast_vd,
         "feature_version": parent_cfg.get("feature_version"), "kind": "donor_admission",
         "sources": {f"upbn/{n}": T.sha256(HERE / n) for n in ("acquire3.py", "objective3.py", "acquire.py", "train.py",
                                                              "encoder.py", "schema_v3.py", "phonetics_v2.py")},
@@ -436,6 +437,9 @@ def main(argv=None) -> int:
     replay_langs_sorted = sorted(replay_by_lang)
     clip_stats = ClipStats(a.clip)
     anchor_rows = torch.arange(a.batch_size) >= n_donor          # the replay rows of the main batch
+    vd_rows = None
+    if contrast_vd != a.voice_dropout:
+        vd_rows = torch.where(anchor_rows, torch.tensor(a.voice_dropout), torch.tensor(contrast_vd))
 
     def draw_replay(n: int) -> list[int]:
         if not a.replay_stratified:
@@ -454,7 +458,7 @@ def main(argv=None) -> int:
         rows = [donor[i] for i in draw("donor", donor_idx, n_donor)] + [replay[i] for i in draw_replay(a.batch_size - n_donor)]
         loss, m = O.native_loss3(model, enc, T.collate(rows, device), assemble=T.assemble, text_dropout=a.text_dropout,
                                  voice_dropout=a.voice_dropout, fbm=a.flow_batch_multiplier, eos_weight=a.eos_weight,
-                                 history_noise=a.history_noise,
+                                 history_noise=a.history_noise, voice_dropout_rows=vd_rows,
                                  anchor=({**teacher, "rows": anchor_rows} if teacher is not None else None))
         rec = dict(m)
         if use_contrast:
