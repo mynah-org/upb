@@ -52,6 +52,10 @@ def alive_reasons(runtime: str, proc: str = "/proc") -> list[str]:
                 fcntl.flock(f.fileno(), fcntl.LOCK_UN)
             except OSError:
                 reasons.append(f"job lock {lock} is held by a living process")
+    lane = next((r["lane"] for r in _job_records(runtime) if isinstance(r.get("lane"), str)), os.path.basename(os.path.normpath(runtime)))   # the worker's own name for the lane
+    scopes = lane_scopes(lane)
+    if scopes:
+        reasons.append(f"control groups of this lane still hold processes: {scopes[:4]}")
     for hb in _job_records(runtime):
         pid = hb.get("child_pid")
         if isinstance(pid, int) and pid > 1:
@@ -59,6 +63,20 @@ def alive_reasons(runtime: str, proc: str = "/proc") -> list[str]:
             if members and not any(str(pid) in r for r in reasons):
                 reasons.append(f"process group {pid} of entry {hb.get('entry')} has living members {members[:8]}")
     return reasons
+
+
+def lane_scopes(lane: str) -> list[str]:
+    """Active systemd user scopes of the lane's jobs (safeguards v3 with --job-scope systemd): the kernel keeps every
+    descendant of a job in its control group, whatever it did to its session or descriptors. [] when there is no
+    user manager to ask (then the other signs decide)."""
+    import subprocess
+    env = dict(os.environ); env.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+    pat = "".join(c if c.isalnum() else "_" for c in lane)
+    try:
+        r = subprocess.run(["systemctl", "--user", "list-units", "--type=scope", "--all", "--no-legend", "--plain", f"upb*-{pat}-*.scope"], capture_output=True, text=True, timeout=15, env=env)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    return [f.split()[0] for f in r.stdout.splitlines() if len(f.split()) >= 3 and f.split()[2] in ("active", "activating", "deactivating")] if r.returncode == 0 else []
 
 
 def boot_time(proc: str = "/proc") -> float | None:

@@ -118,9 +118,10 @@ def lane(tmp, name):
     return d
 
 
-def worker(d, seconds, gpu_lock=None, wait=True):
+def worker(d, seconds, gpu_lock=None, wait=True, scope=False):
     args = [sys.executable, str(WORKER), "--queue", str(d / "queue.json"), "--runtime", str(d / "runtime"), "--root", str(d / "root"),
             "--coord", str(d / "coord"), "--worker", d.name, "--commit", "test", "--poll-s", "0.2", "--max-runtime-s", str(seconds)]
+    args += ["--job-scope", "systemd"] if scope else []
     args += ["--gpu-lock", str(gpu_lock)] if gpu_lock else ["--no-gpu-lock"]
     if wait:
         return subprocess.run(args, capture_output=True, text=True, timeout=180)
@@ -483,3 +484,109 @@ def test_queue_editors_work_around_malformed_items_and_never_add_one(tmp_path): 
     assert after[:3] == junk and {e["id"]: e["status"] for e in after[3:]} == {"A": "HELD", "F": "PENDING", "H": "PENDING", "NEW": "PENDING"}
     rec = subprocess.run([sys.executable, str(R9 / "qrecover.py"), str(q), "test", "--runtime", str(tmp_path / "rt"), "--runs", str(tmp_path / "runs")], capture_output=True, text=True)
     assert rec.returncode == 0 and json.loads(q.read_text()) == after
+
+
+# --- per-job control groups (second infrastructure review, finding 3). Linux with a systemd user manager only. -------------
+
+def _scopes_available():
+    import shutil
+    if not shutil.which("systemd-run"):
+        return False
+    env = {**os.environ, "XDG_RUNTIME_DIR": os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")}
+    return subprocess.run(["systemd-run", "--user", "--scope", "--quiet", "--collect", f"--unit=upbtest-{os.getpid()}-{int(time.time() * 1000)}", "true"], capture_output=True, env=env).returncode == 0
+
+
+def _alive(pid):
+    try:
+        os.kill(pid, 0)
+        return True
+    except ProcessLookupError:
+        return False
+
+
+def _wait_file(path, seconds=20):
+    t0 = time.time()
+    while time.time() - t0 < seconds and not (path.exists() and path.read_text().strip()):
+        time.sleep(0.1)
+    return int(path.read_text().strip())
+
+
+def _lane_name(tmp_path, base):
+    return f"{base}{abs(hash(str(tmp_path))) % 10 ** 8}"        # scope names are machine-wide: unique per test run
+
+
+ESCAPE = "import os,sys,time; os.closerange(3,256); open(sys.argv[1],'w').write(str(os.getpid())); time.sleep(float(sys.argv[2]))"
+
+
+def test_a_process_that_escapes_session_group_and_descriptors_is_still_killed_and_reported(tmp_path):
+    import pytest
+    if not _scopes_available():
+        pytest.skip("needs a systemd user manager (Linux workers); this test runs there")
+    d = lane(tmp_path, _lane_name(tmp_path, "s"))
+    pid_left, pid_timeout = tmp_path / "left.pid", tmp_path / "timeout.pid"
+    esc = tmp_path / "escape.py"; esc.write_text(ESCAPE.replace("; ", "\n"))
+    leave = (f"sh -c 'setsid nohup {sys.executable} {esc} {pid_left} 300 > /dev/null 2>&1 < /dev/null & "
+             'sleep 1; printf %s "{{\\"status\\": \\"COMPLETE\\"}}" > {run_dir}/result.json\'')
+    hang = f"sh -c 'setsid nohup {sys.executable} {esc} {pid_timeout} 300 > /dev/null 2>&1 < /dev/null & sleep 300'"
+    (d / "queue.json").write_text(json.dumps([
+        {"id": "LEAVES", "status": "PENDING", "command": leave, "result_file": "{run_dir}/result.json", "pass_statuses": ["COMPLETE"], "timeout_s": 60},
+        {"id": "HANGS", "status": "PENDING", "command": hang, "result_file": "{run_dir}/result.json", "pass_statuses": ["COMPLETE"], "timeout_s": 4}]))
+    r = worker(d, 40, tmp_path / "gpu.lock", scope=True)
+    assert r.returncode == 0, r.stderr
+    q = {e["id"]: e for e in json.loads((d / "queue.json").read_text())}
+    assert q["LEAVES"]["status"] == "PASS" and q["LEAVES"]["left_processes"] and q["LEAVES"]["left_processes"][0]["killed"] is True
+    assert q["HANGS"]["status"] == "FAILED" and q["HANGS"]["killed"] == "TIMEOUT"
+    for f in (pid_left, pid_timeout):
+        pid = _wait_file(f, 1)
+        deadline = time.time() + 10
+        while time.time() < deadline and _alive(pid):
+            time.sleep(0.2)
+        assert not _alive(pid), f"{f.name}: a process that left its session, group and descriptors survived"
+    assert json.loads((d / "runtime" / "heartbeat.json").read_text())["job_scope"] == "systemd"
+
+
+def test_a_job_that_dropped_its_lock_descriptors_still_holds_the_gpu_through_its_control_group(tmp_path):
+    import pytest
+    if not _scopes_available():
+        pytest.skip("needs a systemd user manager (Linux workers); this test runs there")
+    a, b, c = (lane(tmp_path, _lane_name(tmp_path, x)) for x in "abc")
+    gpu, log, pidf = tmp_path / "gpu.lock", tmp_path / "log.txt", tmp_path / "orphan.pid"
+    esc = tmp_path / "escape.py"; esc.write_text(ESCAPE.replace("; ", "\n"))
+    orphan = f"exec setsid {sys.executable} {esc} {pidf} 40"       # new session and group, every inherited descriptor closed
+    (a / "queue.json").write_text(json.dumps([{"id": "ESCAPED", "status": "PENDING", "command": orphan, "result_file": "{run_dir}/result.json", "pass_statuses": ["COMPLETE"], "timeout_s": 120}]))
+    (b / "queue.json").write_text(json.dumps([timed("B1", log, 1)]))
+    (c / "queue.json").write_text(json.dumps([timed("C1", log, 1)]))
+    pa = worker(a, 120, gpu, wait=False, scope=True)
+    pid = _wait_file(pidf)
+    os.kill(pa.pid, signal.SIGKILL); pa.wait()                                   # the worker dies; its job lives, holding NO lock descriptor
+    try:
+        assert _alive(pid)
+        probe = qw.try_flock(gpu, "probe")
+        assert probe is not None, "the descriptor-based lock is expected to be FREE here (that is the gap)"
+        probe.close()
+        qlive = load(R9 / "qlive.py", "qlive_scopes")
+        assert any("control groups" in r for r in qlive.alive_reasons(str(a / "runtime")))
+        rec = subprocess.run([sys.executable, str(R9 / "qrecover.py"), str(a / "queue.json"), "test", "--runtime", str(a / "runtime"), "--runs", str(tmp_path / "runs")], capture_output=True, text=True)
+        assert rec.returncode == 4 and "alive" in rec.stderr
+        worker(b, 4, gpu, scope=True)                                             # a supervised worker of another lane: the GPU is not free
+        assert statuses(b)["B1"] == "PENDING" and "control groups" in json.loads((b / "runtime" / "heartbeat.json").read_text())["waiting"]
+        worker(c, 6, gpu)                                                         # the mutation: without supervision the job starts beside the orphan
+        assert statuses(c)["C1"] == "PASS"
+    finally:
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    deadline = time.time() + 10
+    while time.time() < deadline and load(R9 / "qlive.py", "qlive_scopes2").alive_reasons(str(a / "runtime")):
+        time.sleep(0.3)
+    worker(b, 6, gpu, scope=True)
+    assert statuses(b)["B1"] == "PASS"                                            # the group emptied: the GPU is free again
+
+
+def test_the_worker_refuses_supervision_it_cannot_provide(tmp_path):
+    d = lane(tmp_path, "a"); (d / "queue.json").write_text("[]")
+    env = {**os.environ, "PATH": str(tmp_path), "XDG_RUNTIME_DIR": str(tmp_path / "none")}      # no systemd-run reachable
+    r = subprocess.run([sys.executable, str(WORKER), "--queue", str(d / "queue.json"), "--runtime", str(d / "runtime"), "--root", str(d / "root"), "--coord", str(d / "coord"),
+                        "--worker", "a", "--commit", "t", "--max-runtime-s", "1", "--no-gpu-lock", "--job-scope", "systemd"], capture_output=True, text=True, env=env)
+    assert r.returncode != 0 and not (d / "runtime" / "heartbeat.json").exists()

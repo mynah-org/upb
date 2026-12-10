@@ -64,6 +64,14 @@ Safeguards v3 (2026-12-10, operations review LO-01 / 02 / 04 / 07 / 17; not depl
   gate (as qretry.py does), never to PENDING with a stale gate marker.
 - a malformed entry (not an object, no id, no status, duplicate id) is never run and never crashes the worker: it is
   reported (`malformed` in the heartbeat and the registry) and, when it is an object, marked BLOCKED / MALFORMED_ENTRY.
+- per-job supervision by control group (`--job-scope systemd`, second infrastructure review finding 3): every command
+  of an entry runs in its own transient systemd user scope (`upbgpu-<lane>-...` for GPU entries, `upbjob-<lane>-...`
+  otherwise). The kernel keeps EVERY descendant in that group, whatever it does to its session, process group or file
+  descriptors. Consequences: a timeout or resource-limit kill ends the whole group; processes a command leaves behind
+  when it exits are killed and reported (`left_processes`); no GPU entry starts while any `upbgpu-*` scope of the
+  machine is active; the recovery tools read the lane's scopes as a sign of life. The locks stay (they order the
+  workers); the scopes are the authority on what is still running. The worker refuses to start if the option is
+  given and scopes cannot be created (no user manager: `loginctl enable-linger` is a deployment precondition).
 """
 import argparse
 import datetime as dt
@@ -288,10 +296,72 @@ def holder_of(path):
         return "?"
 
 
-def run_command(command, cwd, env, output, timeout_s, beat, limit_mb=None, pass_fds=()):
+def _systemctl(*args, timeout=15):
+    env = dict(os.environ)
+    env.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+    return subprocess.run(["systemctl", "--user", *args], capture_output=True, text=True, timeout=timeout, env=env)
+
+
+def active_scopes(pattern):
+    """Names of the user scopes matching `pattern` that still hold a process (active / activating / deactivating)."""
+    r = _systemctl("list-units", "--type=scope", "--all", "--no-legend", "--plain", pattern)
+    if r.returncode != 0:
+        raise RuntimeError(f"systemctl list-units failed: {r.stderr.strip()[:200]}")
+    out = []
+    for line in r.stdout.splitlines():
+        f = line.split()
+        if len(f) >= 3 and f[2] in ("active", "activating", "deactivating"):
+            out.append(f[0])
+    return out
+
+
+def kill_scope(unit, wait_s=20):
+    """KILL every process of the scope and wait until it is gone. -> True if it is gone."""
+    _systemctl("kill", "--signal=SIGKILL", unit)
+    deadline = time.monotonic() + wait_s
+    while time.monotonic() < deadline:
+        if unit not in active_scopes(unit):
+            return True
+        time.sleep(0.3)
+    return False
+
+
+def scope_name(kind, lane, run_id, phase):
+    safe = "".join(c if c.isalnum() else "_" for c in f"{run_id}_{phase}")[-180:]
+    return f"upb{kind}-{''.join(c if c.isalnum() else '_' for c in lane)}-{safe}.scope"
+
+
+def probe_scopes():
+    """Can this process create a user scope? (the worker refuses to start with --job-scope systemd otherwise)"""
+    env = dict(os.environ); env.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+    try:
+        r = subprocess.run(["systemd-run", "--user", "--scope", "--quiet", "--collect", f"--unit=upbprobe-{os.getpid()}-{int(time.time())}", "true"], capture_output=True, text=True, timeout=30, env=env)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return False, f"{type(exc).__name__}: {exc}"
+    return r.returncode == 0, r.stderr.strip()[:300]
+
+
+def run_command(command, cwd, env, output, timeout_s, beat, limit_mb=None, pass_fds=(), scope=None):
+    if scope is None:
+        return _run_command(command, cwd, env, output, timeout_s, beat, limit_mb, pass_fds, ["bash", "-lc", command])[:2]
+    env = dict(env); env.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+    argv = ["systemd-run", "--user", "--scope", "--quiet", "--collect", f"--unit={scope}", "--", "bash", "-lc", command]
+    rc, killed, _ = _run_command(command, cwd, env, output, timeout_s, beat, limit_mb, pass_fds, argv)
+    left = scope in active_scopes(scope)                       # the command is over: anything still in its group was left behind (or survived the kill)
+    if left:
+        gone = kill_scope(scope)
+        output.write(f"\nSCOPE {scope}: processes outlived the command; the whole control group was killed ({'gone' if gone else 'STILL ALIVE'})\n"); output.flush()
+        run_command.left.append({"scope": scope, "killed": gone})
+    return rc, killed
+
+
+run_command.left = []
+
+
+def _run_command(command, cwd, env, output, timeout_s, beat, limit_mb, pass_fds, argv):
     """Run one shell command in its own session. -> (returncode, killed) with killed None / TIMEOUT / RESOURCE_LIMIT.
     `pass_fds`: lock descriptors the job's processes inherit (see safeguards v3)."""
-    proc = subprocess.Popen(["bash", "-lc", command], cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT, start_new_session=True, pass_fds=tuple(pass_fds))
+    proc = subprocess.Popen(argv, cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT, start_new_session=True, pass_fds=tuple(pass_fds))
     deadline = time.monotonic() + float(timeout_s)
     killed, last_beat = None, 0.0
     while proc.poll() is None:
@@ -313,7 +383,7 @@ def run_command(command, cwd, env, output, timeout_s, beat, limit_mb=None, pass_
     if killed:
         terminate_group(proc)
         output.write(f"\n{killed}: process group terminated (TERM, {TERM_GRACE_S} s grace, KILL); rc={proc.returncode}\n"); output.flush()
-    return proc.returncode, killed
+    return proc.returncode, killed, proc.pid
 
 
 def _ctx(args):
@@ -321,6 +391,9 @@ def _ctx(args):
 
 
 def run_entry(entry, args, beat, pass_fds=()):
+    run_command.left = []
+    kind = "gpu" if entry.get("gpu", True) is not False else "job"
+    sc = (lambda phase: scope_name(kind, args.worker, entry.get("run_id") or entry["id"], phase)) if getattr(args, "job_scope", None) == "systemd" else (lambda phase: None)
     run_id = entry.get("run_id") or f"{entry['id']}-{dt.datetime.now().strftime('%Y%m%dT%H%M%SZ')}"
     run_dir = args.runtime / "runs" / run_id
     run_dir.mkdir(parents=True, exist_ok=False)                # an attempt never reuses a directory
@@ -347,7 +420,7 @@ def run_entry(entry, args, beat, pass_fds=()):
             provenance.update({"source_identity_manifest": str(manifest), "source_identity_command": source_identity_cmd})
             with open(run_dir / "preflight.log", "w") as plog:
                 plog.write(f"$ {source_identity_cmd}\n\n"); plog.flush()
-                source_identity_rc, skilled = run_command(source_identity_cmd, str(args.coord), env, plog, entry.get("source_identity_timeout_s", 120), beat, pass_fds=pass_fds)
+                source_identity_rc, skilled = run_command(source_identity_cmd, str(args.coord), env, plog, entry.get("source_identity_timeout_s", 120), beat, pass_fds=pass_fds, scope=sc("identity"))
             output.write(f"SOURCE_IDENTITY rc={source_identity_rc} killed={skilled} (preflight.log)\n"); output.flush()
             if source_identity_rc != 0 or skilled:
                 provenance.update({"finished_at": now(), "returncode": None, "timed_out": False, "killed": None,
@@ -365,14 +438,14 @@ def run_entry(entry, args, beat, pass_fds=()):
                 if source_identity_rc is not None:
                     plog.write("\n")
                 plog.write(f"$ {pre}\n\n"); plog.flush()
-                preflight_rc, pkilled = run_command(pre, str(args.coord), env, plog, entry.get("preflight_timeout_s", 1800), beat, pass_fds=pass_fds)
+                preflight_rc, pkilled = run_command(pre, str(args.coord), env, plog, entry.get("preflight_timeout_s", 1800), beat, pass_fds=pass_fds, scope=sc("preflight"))
             output.write(f"PREFLIGHT rc={preflight_rc} killed={pkilled} (preflight.log)\n"); output.flush()
             if preflight_rc != 0 or pkilled:
                 provenance.update({"finished_at": now(), "returncode": None, "timed_out": False, "killed": None, "preflight_rc": preflight_rc, "status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "PREFLIGHT_FAILED", "artifact_state": "NONE", "result_file": None, "result_sha256": None, "gpu_after": gpu_snapshot(), "note": "preflight failed: main command not started"})
                 atomic_write(run_dir / "provenance.json", provenance)
                 return "BLOCKED", run_id, None, provenance
         output.write("$ " + command + "\n\n"); output.flush()
-        returncode, killed = run_command(command, str(args.coord), env, output, entry.get("timeout_s", 1800), beat, entry.get("max_gpu_memory_mb"), pass_fds=pass_fds)
+        returncode, killed = run_command(command, str(args.coord), env, output, entry.get("timeout_s", 1800), beat, entry.get("max_gpu_memory_mb"), pass_fds=pass_fds, scope=sc("main"))
     result_path = Path(interpolate(entry.get("result_file", "{run_dir}/results.json"), ctx))
     result = read_result(result_path)
     stale = result_path.exists() and result_path.stat().st_mtime < t_start - 1
@@ -386,7 +459,7 @@ def run_entry(entry, args, beat, pass_fds=()):
         with open(run_dir / "verify.log", "w") as vlog:
             vcmd = " ".join(shlex.quote(str(x)) for x in (sys.executable, VERIFY, run_dir, spec_path, "--out", verify_report))
             vlog.write(f"$ {vcmd}\n\n"); vlog.flush()
-            vrc, vkilled = run_command(vcmd, str(args.coord), env, vlog, entry.get("expect_timeout_s", 1800), beat, pass_fds=pass_fds)
+            vrc, vkilled = run_command(vcmd, str(args.coord), env, vlog, entry.get("expect_timeout_s", 1800), beat, pass_fds=pass_fds, scope=sc("verify"))
         verified = (vrc == 0 and not vkilled)
     status, taxonomy = classify(entry, result, returncode, killed, stale, verified)
     if verified is None:
@@ -400,7 +473,8 @@ def run_entry(entry, args, beat, pass_fds=()):
                        "source_identity_rc": source_identity_rc, "preflight_rc": preflight_rc,
                        "status": status, "taxonomy": taxonomy, "raw_status": "STALE_RESULT" if stale else raw_status_of(result), "artifact_state": artifact_state,
                        "verified": verified, "verify_report": str(verify_report) if verify_report else None, "verdict": verdict if isinstance(verdict, (str, int, float, type(None))) else str(verdict)[:200],
-                       "result_file": str(result_path), "result_sha256": sha256(result_path) if result_path.exists() else None, "gpu_after": gpu_snapshot()})
+                       "result_file": str(result_path), "result_sha256": sha256(result_path) if result_path.exists() else None, "gpu_after": gpu_snapshot(),
+                       "left_processes": list(run_command.left) or None})
     atomic_write(run_dir / "provenance.json", provenance)
     return status, run_id, result, provenance
 
@@ -597,12 +671,18 @@ def main():
     ap.add_argument("--poll-s", type=float, default=10)
     ap.add_argument("--max-runtime-s", type=float, default=43200)
     ap.add_argument("--gpu-lock", type=Path, default=None, help="machine-wide lock file shared by every lane; an entry is a GPU job unless it says \"gpu\": false")
+    ap.add_argument("--job-scope", choices=["systemd"], default=None, help="run every command of an entry in its own systemd user scope (control group): see safeguards v3")
     ap.add_argument("--no-gpu-lock", action="store_true", help="explicitly run without the machine-wide GPU lock (isolated tests, a machine with one lane and no other GPU user)")
     args = ap.parse_args()
     if args.gpu_lock is None and not args.no_gpu_lock:       # second infrastructure review: a launcher that forgets the option must not start
         ap.error("--gpu-lock FILE is required (or --no-gpu-lock, stated explicitly)")
     if args.gpu_lock is not None:
         args.gpu_lock = args.gpu_lock.resolve()
+    if args.job_scope == "systemd":
+        ok, why = probe_scopes()
+        if not ok:
+            print(f"{now()} REFUSED: --job-scope systemd but a user scope cannot be created ({why}); enable lingering for this user", file=sys.stderr, flush=True)
+            sys.exit(4)
     args.queue = args.queue.resolve()                         # reads, writes and locks all use the resolved path (a final symlink too)
     args.runtime.mkdir(parents=True, exist_ok=True)
     singleton = acquire_singleton([args.runtime / "worker.lock", str(args.queue.resolve()) + ".worker.lock"])  # noqa: F841 (held for the process lifetime)
@@ -613,9 +693,9 @@ def main():
         try:
             (args.runtime / "heartbeat").write_text(now() + "\n")
             if pid:                                             # kept apart from the heartbeat: a restarted worker must not erase the last job's identity
-                atomic_write(args.runtime / "last_job.json", {"entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "at": now(), "safeguards": SAFEGUARDS})
+                atomic_write(args.runtime / "last_job.json", {"lane": args.worker, "entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "at": now(), "safeguards": SAFEGUARDS})
             atomic_write(args.runtime / "heartbeat.json", {"at": now(), "state": state, "entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "safeguards": SAFEGUARDS,
-                                                           "waiting": beat.waiting, "gpu_lock": str(args.gpu_lock) if args.gpu_lock else None, "malformed": beat.malformed})
+                                                           "waiting": beat.waiting, "gpu_lock": str(args.gpu_lock) if args.gpu_lock else None, "malformed": beat.malformed, "job_scope": args.job_scope, "lane": args.worker})
         except Exception:
             pass
     beat.entry, beat.waiting, beat.malformed = None, None, 0
@@ -642,8 +722,16 @@ def main():
             if entry is not None:
                 # locks first, RUNNING after: an entry is never marked RUNNING while a process of a previous job of this
                 # lane is alive, or (GPU jobs) while another lane's job holds the machine's GPU
-                job = try_flock(args.runtime / "job.lock", f"lane {args.worker} entry {entry['id']}")
-                if job is None:
+                busy_scopes = []
+                if args.job_scope == "systemd":                 # the control groups are the authority on what still runs
+                    lane_pat = "".join(c if c.isalnum() else "_" for c in args.worker)
+                    busy_scopes = active_scopes(f"upb*-{lane_pat}-*.scope")
+                    if not busy_scopes and entry.get("gpu", True) is not False:
+                        busy_scopes = active_scopes("upbgpu-*.scope")
+                job = try_flock(args.runtime / "job.lock", f"lane {args.worker} entry {entry['id']}") if not busy_scopes else None
+                if busy_scopes:
+                    waiting, entry = f"control groups still hold processes: {busy_scopes[:4]}", None
+                elif job is None:
                     waiting, entry = f"a process of a previous job of this lane is still alive ({holder_of(args.runtime / 'job.lock')})", None
                 else:
                     locks.append(job)
@@ -692,7 +780,7 @@ def main():
         beat.entry = None
         update = {"status": status, "run_id": run_id, "finished_at": provenance["finished_at"], "result_sha256": provenance.get("result_sha256"), "returncode": provenance.get("returncode"),
                   "raw_status": provenance.get("raw_status"), "taxonomy": provenance.get("taxonomy"), "artifact_state": provenance.get("artifact_state")}
-        for k in ("killed", "verified", "verify_report", "source_identity_rc", "preflight_rc", "error", "note"):
+        for k in ("killed", "verified", "verify_report", "source_identity_rc", "preflight_rc", "error", "note", "left_processes"):
             if provenance.get(k) is not None:
                 update[k] = provenance[k]
         with QueueLock(args.queue):
