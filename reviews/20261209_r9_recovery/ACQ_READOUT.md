@@ -308,3 +308,40 @@ Timestamp note: three headings written minutes earlier as "08:30 UTC" were estim
   acquired nothing, so on the flat parent the invariance term is what removed the acquisition.
 - Checkpoint preserved: `ACQ-FLAT-A4K/train/checkpoint_001000.pt` (second worker). Added to the Kabyle pack loop
   list already (`A4K`).
+
+## 2026-12-10 07:45 UTC (machine clock) — FLAT-A5 (A2K recipe with voice-prompt dropout 0.5; fixed trainer, raw fork)
+
+q|k .22/.00, zˤ|z .63/.00, ðˤ|ð .80/.00 final and .65/.04 medial, ħ|h .85/.00; host q d=0.00 [0, 0] (n=32), with a
+Kabyle voice +.07 [0, .17]; preserve .271 (en .257, sw .320, xh .361); caps 14/188 (yo 11/24).
+Single seed: more voice-prompt dropout on all rows gives the same in-donor acquisition as the twin-margin arm and
+NO host reuse, at a larger preservation cost than A2K2 (.233). Symmetric prompt dropout is not the mechanism
+that produced A4K's reuse. Asymmetric (donor-only) dropout stays deferred until the decomposition below is read.
+
+## 2026-12-10 07:45 UTC — work queued on the owner's instructions of this morning
+
+1. **Reuse decomposition** (inference only; `experiments/r9/acq/reuse/`): text (100 held-out Kabyle probe
+   sentences / the pre-registered host pairs) × voice (Kabyle / host speaker) × language id (kab / null / host),
+   12 cells per model, seed 11, cfg 2, pinned evaluator and standard scorers. Models, in this order on the second
+   worker: FLAT-A4K (raw weights, as in its readout), its EMA parent, FLAT-A2K2. Every prompt is level-controlled:
+   active-speech RMS −23 dBFS (one gain per file, reduced only where the peak would pass −1 dBFS: 1 of 200
+   prompts, at −25.5). The original prompts span −64 to −9 dBFS active RMS, so level was confounded with
+   everything in the earlier host readouts. Kabyle sentences get host voices round-robin from 67 host prompts
+   (independent of the text); the "host" language id of a Kabyle sentence is the language of that voice.
+2. **Corrected recipe on the joint scope** (`experiments/r9/acq/queue_acq_recipe.py`, pre-registered reading
+   rule inside): A4KC (stratified replay + multiplier 1), each correction alone (A4KS, A4KF), matched replay-only
+   controls with 4 replay rows per step (A0K with A4K's replay recipe, A0C with the corrected one), EMA readouts
+   of A4K and A4KC beside the raw ones. Hybrid parent on the first worker: PE floor and A4K like for like, then
+   A4KC and A0C. A 12-step smoke of the new trainer options gates every arm. Trainer change: `--replay-stratified`
+   (defaults unchanged; deployed copy `0cbfd304…`, previous kept beside it).
+3. The joint scope unlocks all backbone layers, the flow network and the heads together; no statement about
+   layers 16–23 is made from A4K.
+4. **One heavy job per machine:** the wave-2 holdout / noise / fallback chains (30 + 29 pending entries), the
+   hybrid sentinels, hybrid A5, flat A6E, factorial stage 3 and the remaining historical readouts are HELD with
+   recorded reasons. Stopped by exact process id: the idle three-way waiter that held the lane in front of the
+   voice-prompt intervention (twice; now re-queued HELD as THREEWAY5), the shuffled arm's raw final readout
+   (non-resumable, secondary, 22 min in; partial output set aside) and the holdout training that its lane started
+   right after (2 min in; entry FAILED, partial run directory left in place, to be retried when the chain is
+   released).
+5. **Voice-prompt intervention:** its first start failed at once on my design file (prompt paths relative to the
+   staging directory); paths made absolute (original kept), failed start set aside, first retry running since
+   07:33.

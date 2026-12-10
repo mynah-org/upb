@@ -20,7 +20,9 @@ Optional terms, each off by default so that every arm differs from its control i
                   donor difference. Nothing here assumes speaker identity cancels in the difference: speaker
                   similarity and donor competence are measured by the evaluation, not implied by the loss.
 
-`--donor-share 0` is the replay-only control (same steps, optimiser and replay exposure, no donor rows).
+`--donor-share 0` is the replay-only control (same steps and optimiser, no donor rows). Its replay exposure is the
+whole batch: with the default batch of 8 it sees TWICE the replay rows of an acquisition arm (found 2026-12-10);
+a matched control needs `--batch-size` equal to the acquisition arm's replay rows per step.
 Checkpoints use the revision-2 schema, so `eval_upb_native.py` reads them unchanged.
 """
 from __future__ import annotations
@@ -63,6 +65,10 @@ def parse() -> argparse.Namespace:
     p.add_argument("--exclude-donor-segments", default="", help="donor rows containing one of these are removed (held-out combination)")
     p.add_argument("--max-donor-rows", type=int, default=0)
     p.add_argument("--max-replay-rows", type=int, default=0)
+    p.add_argument("--replay-stratified", action="store_true",
+                   help="replay rows are selected and drawn balanced by language (equal quota per language of "
+                        "--max-replay-rows, each replay slot draws from the next language of a shuffled cycle); "
+                        "default: first rows by file-name hash, uniform draw (the recipe of the first screen)")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--scope", choices=("encoder", "selective", "joint"), required=True)
     p.add_argument("--selective-layers", default="0-3,8-15")
@@ -250,7 +256,16 @@ def main() -> int:
         donor_raw = sorted(donor_raw, key=order_key)[:a.max_donor_rows]
     replay_langs = {x.strip() for x in a.replay_languages.split(",") if x.strip()}
     replay_raw = T.filtered(read_manifest(a.replay_manifest, 0, []), replay_langs)
-    if a.max_replay_rows:
+    if a.max_replay_rows and a.replay_stratified:
+        quota = a.max_replay_rows // max(len({str(r["language"]) for r in replay_raw}), 1)
+        seen: dict[str, int] = {}
+        kept = []
+        for r in sorted(replay_raw, key=order_key):
+            if seen.get(str(r["language"]), 0) < quota:
+                seen[str(r["language"])] = seen.get(str(r["language"]), 0) + 1
+                kept.append(r)
+        replay_raw = kept
+    elif a.max_replay_rows:
         replay_raw = sorted(replay_raw, key=order_key)[:a.max_replay_rows]
     replay_dev_raw = T.filtered(read_manifest(a.replay_dev_manifest, 0, []), replay_langs)
     if {str(r["speaker"]) for r in donor_raw} & {str(r["speaker"]) for r in donor_dev_raw}:
@@ -357,6 +372,8 @@ def main() -> int:
         "donor_dev_rows": len(donor_dev), "replay_dev_rows": len(replay_dev),
         "donor_dev_words_seen_in_train": sum(w in {x for r in donor_raw for x in r["ipa"].split()} for w in dev_words) / max(len(dev_words), 1),
         "dropped_prompt": [d1, d2, d3, d4], "donor_rows_per_step": n_donor, "replay_rows_per_step": a.batch_size - n_donor,
+        "replay_rows_by_language": {lg: sum(str(r.get("language")) == lg for r in replay)
+                                    for lg in sorted({str(r.get("language")) for r in replay})},
         "layers_trained": layers_trained, "trainable_backbone_parameters": sum(p.numel() for p in backbone),
         "trainable_encoder_parameters": sum(p.numel() for p in encoder_params), "featurization": feat,
         "languages": list(enc.cfg.languages), "twin_pairs": pairs,
@@ -366,7 +383,7 @@ def main() -> int:
     t0 = time.time()
 
     def draw(name: str, pool: list[int], n: int) -> list[int]:
-        st = sampler[name]
+        st = sampler.setdefault(name, [[], 0, 0])
         out: list[int] = []
         while len(out) < n:
             if st[1] >= len(st[0]):
@@ -413,6 +430,20 @@ def main() -> int:
     by_name = {g["name"]: g for g in opt.param_groups}
     dh_layers = tuple(int(x) for x in a.dh_layers.split(",") if x.strip())
     donor_idx, replay_idx, first_step = list(range(len(donor))), list(range(len(replay))), step
+    replay_by_lang: dict[str, list[int]] = {}
+    for i, it in enumerate(replay):
+        replay_by_lang.setdefault(str(it.get("language")), []).append(i)
+    replay_langs_sorted = sorted(replay_by_lang)
+
+    def draw_replay(n: int) -> list[int]:
+        if not a.replay_stratified:
+            return draw("replay", replay_idx, n)
+        out: list[int] = []
+        for li in draw("replay_languages", list(range(len(replay_langs_sorted))), n):
+            lg = replay_langs_sorted[li]
+            out.extend(draw(f"replay:{lg}", replay_by_lang[lg], 1))
+        return out
+
 
     while step < last_step:
         step += 1
@@ -420,7 +451,7 @@ def main() -> int:
             by_name["backbone"]["lr"] = a.lr_backbone * T.lr_factor(step, a.steps, a.warmup, a.lr_min_ratio)
         by_name["upb_encoder"]["lr"] = a.lr_encoder * T.lr_factor(step, a.steps, a.warmup, a.lr_min_ratio)
         opt.zero_grad(set_to_none=True)
-        rows = [donor[i] for i in draw("donor", donor_idx, n_donor)] + [replay[i] for i in draw("replay", replay_idx, a.batch_size - n_donor)]
+        rows = [donor[i] for i in draw("donor", donor_idx, n_donor)] + [replay[i] for i in draw_replay(a.batch_size - n_donor)]
         loss, m = T.native_loss(model, enc, T.collate(rows, device), text_dropout=a.text_dropout,
                                 voice_dropout=a.voice_dropout, fbm=a.flow_batch_multiplier, eos_weight=a.eos_weight)
         rec = dict(m)
