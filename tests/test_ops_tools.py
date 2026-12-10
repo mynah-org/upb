@@ -124,3 +124,48 @@ def test_qrelease_releases_only_against_a_passing_gate_for_this_ledger(tmp_path)
     assert release("R10-A") == 0
     e = json.loads(q.read_text())
     assert e[0]["status"] == "PENDING" and "held_reason" not in e[0] and e[0]["releases"][0]["gate"]["stage"] == "R10_RELEASE" and e[1] == entries[1]
+
+
+def _eval_dir(d, n=4):                                                                # a complete miniature evaluation
+    for sub in ("kab", "host", "kabvoice", "preserve"):
+        (d / sub).mkdir(parents=True)
+    recs = {"records": [{"filename": f"f{i}", "frames": 10 + i} for i in range(n)]}
+    for rel in ("kab/results.json", "host/results.json", "kabvoice/results.json", "preserve/recognition_input.json"):
+        (d / rel).write_text(json.dumps(recs))
+    (d / "results.json").write_text(json.dumps({"status": "COMPLETE", "scorer_rc": {"kab_probe": 0, "h1_host": 0, "h1_kabvoice": 0}}))
+    (d / "kab_tokens.jsonl").write_text("".join(json.dumps({"rec": "token", "role": "m", "filename": "f", "sym": "q", "status": "ok", "scores": {"q|k": 1.0}}) + "\n" for _ in range(120)))
+    (d / "kab_probe.json").write_text(json.dumps({"cells": {"c": {}}}))
+    sc = {"records": [{"text_id": f"t{i}", "targets": {"3": {"status": "ok", "scores": {"q|k": 1.0}}}} for i in range(n)]}
+    (d / "h1_host_scores.json").write_text(json.dumps(sc)); (d / "h1_kabvoice_scores.json").write_text(json.dumps(sc))
+    (d / "preserve" / "recognition.json").write_text(json.dumps({"items": [{"filename": f"f{i}", "ref": ["a"], "hyp": ["a"]} for i in range(n)]}))
+    return d
+
+
+def test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole(tmp_path):    # NA-I12c
+    spec = importlib.util.spec_from_file_location("readout_check", V3 / "readout_check.py")
+    rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
+    sizes = dict(kab=4, host=4, kabvoice=4, preserve=4)
+    assert rc.check_dir(str(_eval_dir(tmp_path / "ok")), sizes) == []
+    d = _eval_dir(tmp_path / "text_rc")                                               # the real runner writes "0" as text
+    (d / "results.json").write_text(json.dumps({"status": "COMPLETE", "scorer_rc": {"kab_probe": "0", "h1_host": "0\n", "h1_kabvoice": "0"}}))
+    assert rc.check_dir(str(d), sizes) == []
+    (d / "results.json").write_text(json.dumps({"status": "COMPLETE", "scorer_rc": {"kab_probe": "0", "h1_host": "1", "h1_kabvoice": "0"}}))
+    assert rc.check_dir(str(d), sizes)
+    breaks = {"empty readout": lambda d: (d / "h1_host_scores.json").write_text(""),
+              "missing readout": lambda d: (d / "preserve" / "recognition.json").unlink(),
+              "torn json": lambda d: (d / "kab_probe.json").write_text('{"cells": {'),
+              "short panel": lambda d: (d / "kab" / "results.json").write_text(json.dumps({"records": [{"filename": "f", "frames": 3}]})),
+              "no frames": lambda d: (d / "host" / "results.json").write_text(json.dumps({"records": [{"filename": f"f{i}"} for i in range(4)]})),
+              "scorer failed": lambda d: (d / "results.json").write_text(json.dumps({"status": "COMPLETE", "scorer_rc": {"kab_probe": 1}})),
+              "not complete": lambda d: (d / "results.json").write_text(json.dumps({"status": "SCORING_FAILED", "scorer_rc": {"kab_probe": 0}})),
+              "no scored tokens": lambda d: (d / "kab_tokens.jsonl").write_text(json.dumps({"rec": "token", "role": "m", "status": "flagged_not_scored"}) + "\n"),
+              "unrecognised items": lambda d: (d / "preserve" / "recognition.json").write_text(json.dumps({"items": [{"ref": ["a"], "hyp": None}] * 4})),
+              "no scored targets": lambda d: (d / "h1_kabvoice_scores.json").write_text(json.dumps({"records": [{"targets": {}}] * 4}))}
+    for name, hole in breaks.items():
+        d = _eval_dir(tmp_path / name.replace(" ", "_"))
+        hole(d)
+        assert rc.check_dir(str(d), sizes), name
+    out = tmp_path / "out.json"
+    assert rc.main([str(out), str(tmp_path / "ok"), "--sizes", "kab=4,host=4,kabvoice=4,preserve=4"]) == 0
+    assert rc.main([str(out), str(tmp_path / "ok"), str(tmp_path / "torn_json"), "--sizes", "kab=4,host=4,kabvoice=4,preserve=4"]) == 4
+    assert rc.main([str(out)]) == 4 and json.loads(out.read_text())["status"] == "FAILED"         # no directory is not a pass
