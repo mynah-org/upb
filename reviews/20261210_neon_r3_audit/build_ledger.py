@@ -592,6 +592,10 @@ add("OWN-37", OWN, "revision-5 validation 20:05", "MEDIUM", "check", "The first 
     "91c665b; scratch harness kept in validation_scripts/", [T3 + "test_atomic_extension_edges_found_by_the_independent_review"], ["mutation:atomic_padding_row_trained"], ["R5-VALIDATION"])
 F[-1]["validated_revision"] = "473ee7de3339333123d818a6fdaf9f694868540ad01028680b4a8adc5edfb5d0"
 
+add("OWN-38", OWN, "pre-disconnect verification 20:10", "HIGH", "queue / ops", "Disk, not budget, bounds the night on worker 1: every arm wrote 13 GB (checkpoints at steps 0, 500 and 1000) and every smoke case about 4.7 GB; with 238 GB free and the launcher's 125 GB reserve the queued work (about 270 GB) would have been refused by the free-space check from the middle of the night on. The coverage calculation counted hours only.",
+    "PATCHED", [], "Measured on the finished arms (du). Nothing was deleted. The trainings that had not started (16 entries on worker 1, 6 on worker 2; three of them superseded HELD entries that will never run) now keep only their final checkpoint and write no step-0 checkpoint (ops/qsave_final_only.py: previous commands kept in the entries, queue files copied first; run with / without the initial save compared bit for bit earlier, ledger NA-D07). Projection on worker 1 after the change: the revision-3 stages need about 115 GB against 113 GB usable above the reserve (borderline: the last stage may be refused), the revision-4 and revision-5 stages do not fit without freed space. Freeing or moving finished artifacts (CPU validation runs, smoke run directories, intermediate checkpoints of evaluated arms: about 170 GB on worker 1) needs the owner's decision.",
+    "see the commit of qsave_final_only.py", [QS + "test_final_checkpoint_only_touches_unstarted_trainings_and_nothing_else_in_them"], [], ["TESTS-REPO"])
+
 # Neon's review of revision 5 (NEON_R5_REVIEW.md): atomic vocabulary extension
 DIGEST5_ = "473ee7de3339333123d818a6fdaf9f694868540ad01028680b4a8adc5edfb5d0"
 NR5 = "Neon revision-5 review"

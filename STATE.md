@@ -23,6 +23,14 @@ Read first: `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md` (218 findings; the 
 - **Readouts**: every phonetic readout carries alignment coverage, the paired difference on common scored sentences
   and missing-sample bounds (`acq/xz/xz_table.py`; morning tables). Second seed: acquisition and preservation
   replicated; frame caps and host-text transfer NOT replicated (the bridge's cap reading is withdrawn, OWN-33).
+- **DISK (found 20:10 UTC, ledger OWN-38)**: worker 1 had 238 GB free; the launcher refuses a training below 125 GB.
+  Unstarted trainings on both workers now keep only their final checkpoint (5.5 GB instead of 13 GB per arm). Worker
+  1: the revision-3 stages fit only just (≈ 115 GB needed, 113 GB usable): the last ones may be refused by the
+  free-space check; `C4_DONOR` and `C6ZA` need freed space. Nothing was deleted: which finished artifacts may be
+  removed or moved (CPU validation runs, smoke run directories, intermediate checkpoints of evaluated arms, ≈ 170 GB)
+  is an owner decision. Worker 2 has ≈ 80 GB of margin above the reserve.
+- **Revision 5** validated on the CPU at 20:05 (first verdict failed on its own criterion, kept; ledger OWN-37): the
+  gate of `C6ZA` now refuses only for the evidence its own chain produces.
 - **Morning**: `summaries/overnight_20261210/tables_w1*.txt`, `tables_w2*.txt`, `morning_*.json`, `xz_*.json` on the
   workers; listening pack `listening_packs/latest_r10` (worker 1).
 
