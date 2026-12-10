@@ -460,3 +460,53 @@ Earlier text is kept; these statements replace the ones named.
 - **A4K host-voice q.** .21 against .18 for the EMA parent with a Kabyle voice on the same panel: the gain is not
   established until the parent's host-voice cells are read.
 Full check: `reviews/20261210_neon_training_review/VERIFICATION.md`.
+
+## 2026-12-10 10:05 UTC — corrective phase: first CPU results
+
+**Reuse tables regenerated** (`summaries/reuse_r2/` on worker 2; real deletion rate, missing values reported).
+Deletion rate of the independent recogniser: .035-.051 on Kabyle text, .011-.013 on host text; no cell stands out,
+so the voice and language-id contrasts are not explained by dropped phones. PER and probe columns unchanged.
+
+**A4K against its EMA parent on the same cells, same sentences and noise** (Kabyle text; paired cluster bootstrap
+over sentences; recall on the marked phone, false alarm on the plain twin):
+
+| cell | contrast | A4K recall / FA | parent recall / FA | recall diff CI | FA diff CI |
+|---|---|---|---|---|---|
+| Kabyle voice | q\|k | .66 / .06 | .18 / .00 | [+.32, +.66] | [.00, +.19] |
+| Kabyle voice | zˤ\|z | .82 / .00 | .45 / .38 | [+.09, +.70] | [−.57, −.14] |
+| Kabyle voice | ħ\|h | 1.00 / .00 | .92 / .80 | [.00, +.18] | [−1.00, −.25] (5 plain tokens) |
+| host voice | q\|k | .21 / .00 | .08 / .00 | [−.02, +.28] | — |
+| host voice | zˤ\|z | .73 / .00 | .45 / .31 | [−.10, +.60] | [−.56, −.11] |
+| host voice | sˤ\|s | .43 / .03 | .43 / .11 | [−.43, +.43] | [−.17, −.02] |
+| host voice | ħ\|h | 1.00 / .20 | .81 / .60 | [+.04, +.38] | [−.75, .00] (5 plain tokens) |
+
+Reading. (1) q is acquired with the donor's voices; under host voices the gain over the parent is +.13 and its
+interval includes zero: **not established**, neither transfer nor absence of transfer. (2) For zˤ and ħ the parent
+already "recalls" the marked phone because its probe score is high on both members (false alarm .31-.80): it has
+no contrast. What A4K adds, and what survives under host voices, is mostly the **removal of the false alarms on
+the plain twin**. Recall alone would have hidden both facts. (3) Host-text cells of the parent: still running.
+
+**Encoder analogy on the pharyngealisation offset** (`runs/ANALOGY3/`, CPU, tool `v3/analogy_emphatic.py`, statistics
+and reading rule of `upbn/analogy.py`): top-1 and offset cosine of emphatic = plain + shared offset.
+
+| encoder | checkpoint | seen pairs | held-out ðˤ | null p95 | verdict |
+|---|---|---|---|---|---|
+| flat | parent EMA (no emphatic ever seen) | 1.00 / .75 | — | .50 | PRESENT |
+| flat | A2X (ðˤ held out) | 1.00 / .84 | 1.00 / .74 | .50 | PRESENT |
+| flat | A4K | 1.00 / .95 | — | .48 | PRESENT |
+| hybrid | parent EMA | 1.00 / .93 | — | .46 | PRESENT |
+| hybrid | A2X (ðˤ held out) | 1.00 / .92 | 1.00 / .93 | .46 | PRESENT |
+| shuffled features | parent EMA | .10 / .15 | — | .40 | ABSENT |
+| atomic | parent EMA | .00 / .54 | — | .25 | ABSENT |
+
+With true features the encoder puts an unseen emphatic where the seen ones predict, before and after acquisition;
+the controls do not. This is a property of the encoder's output space only. It moves the open compositional
+question to the backbone (does it realise an encoder vector it was never trained on) and removes the encoder as
+the suspect for the A2X result; it is not evidence that composition works.
+
+**ZEROCHECK**: DIFFERENT (encoder tensors differ by up to 1.13 after 250 steps): the wrapped trainer at weight 0
+does not reproduce W1-DROP, as the review predicted from the shifted random stream; the wrapped zero-weight arm is
+training and becomes the REPA baseline.
+
+Operations: worker 2 runs one GPU job at a time from now on (`serial_gate.py`, order in
+`serial_order_dgx2.json`); the three jobs that were already running finish first.

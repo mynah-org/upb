@@ -4056,3 +4056,13 @@ Review and point-by-point verification: `reviews/20261210_neon_training_review/`
 VERIFICATION.md). Confirmed code defects: drifting loss weight in logged flow losses, unsynchronised dropout and fixed
 voice in the contrast pass, unused host draw, untrimmed pool targets, deletion column of the reuse table (fixed).
 Roadmap unchanged pending the owner's decision on the four proposals in VERIFICATION.md section 4.
+
+## 2026-12-10 10:05 UTC — corrective phase (owner GO)
+Done: revision-3 objective and acquisition trainer with tests (`upbn/objective3.py`, `upbn/acquire3.py`,
+`tests/test_objective3.py`, 18 tests pass on a worker), serial gate on worker 2, reuse tables regenerated,
+interpolation checkpoints (alpha .25 / .5 / .75) written and queued on worker 1, encoder analogy diagnostics,
+reclassification (`reviews/20261210_neon_training_review/RECLASSIFICATION.md`), campaign design
+(`CORRECTED_CAMPAIGN.md`). Queued: `R9d-ACQ3-SMOKE-*` (preflight, exact resume), `R9d-RETRO-*` (fixed-weight dev
+terms of 21 + 24 existing checkpoints), `R9d-INTERP-FLAT-A4K-*`.
+Next: read G0 controls as they finish, then G1 / G2; STIT cases for the two data-contract defects; parent trainer
+wrapper and per-row donor voice dropout before the stages that need them. No R10 arm before G0-G2.
