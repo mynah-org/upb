@@ -416,3 +416,28 @@ parent the comparison is CONFOUNDED (A6 raw fork and newer trainer file, A2K2 EM
 rises to .12, so its q gain is not counted. Neither A6 reaches A4K on q. The layer set of A6 is a data-driven
 choice of one run; **no claim that any particular group of layers is the bottleneck follows from it** — the
 full-scope arm unlocks everything at once and remains the stronger result.
+
+## 2026-12-10 09:20 UTC (machine clock) — q probe under speaker change: acoustic cross-check (FLAT-A4K), first read
+
+Tool `experiments/r9/acq/reuse/q_acoustic.py` (release spectrum and adjacent-vowel formants with STIT's numpy
+extractors; token located with the probe's own label-independent alignment). Calibration on real Kabyle speech,
+661 tokens (433 q, 228 k), 265 speakers split in two halves: held-out AUC .70 with the release spectrum alone,
+**.81 with release + following-vowel F1 / F2** (real q judged q .75, real k .23). This is a WEAK measure (the
+hidden-state probe has AUC 1.00 on real speech): it can support a direction, not a rate.
+
+| FLAT-A4K, Kabyle text | acoustic: q judged q | acoustic: k judged q | F2 after q / after k (Hz, median) | probe recall / FA |
+|---|---|---|---|---|
+| real Kabyle speech | .75 (held-out) | .23 | 1494 / 2107 | .97 / .00 |
+| Kabyle voice, Kabyle id | .90 (n=20) | .07 (n=14) | 1279 / 2013 | .66 / .06 |
+| Kabyle voice, host id | .83 (n=18) | .14 (n=14) | 1386 / 2039 | .71 / .06 |
+| host voice, Kabyle id | .63 (n=19) | .25 (n=16) | 1734 / 2105 | .21 / .00 |
+| host voice, host id | .63 (n=19) | .27 (n=15) | 1663 / 1962 | .26 / .00 |
+
+Reading: the independent measure agrees on the DIRECTION (under a host voice the q tokens are less uvular: the
+F2 lowering after q shrinks from about 730 Hz to about 370 Hz, against 610 Hz in real speech) but not on the
+SIZE: by the acoustic measure host-voice q is partially realised (.63 against .90, with k false alarms rising
+from .07 to .25), by the probe it mostly fails (.21 against .66). Together with the probe scores of host-voice q
+lying between the k and q modes (earlier section), the supported statement is: **q is voice-dependent in
+A4K, and the probe's threshold probably overstates how much; the true size is not established** (about 19
+tokens with a following vowel per cell, one model, one seed, weak acoustic measure, shared alignment).
+Listening pack `listening_packs/q_voice_FLAT-A4K` (second worker) is the remaining check.
