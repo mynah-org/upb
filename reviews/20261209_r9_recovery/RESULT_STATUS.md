@@ -39,3 +39,12 @@ Four classes, kept apart. Sources: `EOS_INVESTIGATION.md`, `ACQ_READOUT.md`, `WA
 ## Listening packs (on each worker, `listening_packs/`)
 - `latest` — campaign models incl. W2T-FLAT; `latest_w2t` (first worker) — flat parent vs W2T, cfg 1 and 2;
   `latest_kabyle` — parent, 1K, 2K, 4K, twin-margin and composition arms on 14 fixed Kabyle sentences.
+
+## Corrections 08:30 UTC (independent review verified, `../20261210_neon_r9_night_review/VERIFICATION.md`)
+- Composition arm A2X moves from Negative to Incomplete / inconclusive (under-dosed, under-powered).
+- "Five-fold Xhosa exposure does not improve Xhosa" stays, with its scope: the same 348 rows repeated; it does not
+  test more distinct Xhosa data.
+- "Twin margin not reproduced on hybrid" and "the 4K retention cost also appears with replay only" are withdrawn
+  (code-version confound; unmatched replay exposure). Matched replay control A0M queued on both parents.
+- Host reuse "zero in every arm" is narrowed to host text + host language id.
+- W2T Yoruba completeness is not verified by the deletion audit; an independent content check is running.

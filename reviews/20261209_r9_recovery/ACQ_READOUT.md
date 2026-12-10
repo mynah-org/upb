@@ -248,3 +248,18 @@ A0 = replay only, no Kabyle rows (1K): the drift control.
   sidecars and `config.json`), HYBRID on the first worker, FLAT on the second.
 - Listening: `listening_packs/latest_kabyle` on each worker (14 fixed probe sentences; parent, 1K, 2K, 4K, twin
   margin, composition arm; rebuilt every 30 min by `listening/kabyle_pack_loop.sh`).
+
+## 2026-12-10 08:30 UTC — corrections after the independent review (see `../20261210_neon_r9_night_review/VERIFICATION.md`)
+
+- WITHDRAWN: "the measured cost is not attributable to acquiring Kabyle" (trade-off section). A0 drew 8 replay rows
+  per step, the acquisition arms 4 (run configs): A0 is not the matched control. Matched control A0M queued.
+- WITHDRAWN: "the flat-parent gain of A2K is not reproduced on the hybrid parent". FLAT-A2K ran the trainer before
+  the twin-margin RNG fix, HYBRID-A2K after it (source hashes in the run configs). Like-for-like: FLAT-A2K2.
+- RECLASSIFIED: composition arm A2X from NEGATIVE to INCONCLUSIVE — the emphatic modifier itself was only half
+  acquired at 1K (seen zˤ / sˤ .42 / .44) and the token counts cannot separate 3/30 from 7/30.
+- NARROWED: "zero host reuse" holds for host text with the host language id; with a Kabyle voice the same cell is
+  also low (.10 at flat 4K), so the readout does not isolate voice gating.
+- Provenance by source hash — pre-fix trainer: FLAT A0, A1, A2, A2K, A3; HYBRID A0, A1, A2L. Fixed trainer: FLAT
+  A2L, A2X, A4, A2K2, A4K, A5; HYBRID A2, A2K, A2X, A3, A4. (Arms without the twin term are unaffected by the fix.)
+- Telemetry: the invariance term keeps the twin gap at about zero (−.012 … +.012) where arms without it reach
+  +.03 … +.06: it cancels the contrast. Its loss value is small (.07–.09), not exploding.
