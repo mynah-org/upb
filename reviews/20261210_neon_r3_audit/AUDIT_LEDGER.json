@@ -11,7 +11,7 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "2f85800"
+  "repo_commit": "840cdc1"
  },
  "stages": [
   "R10_RELEASE",
@@ -567,8 +567,8 @@
    "description": "queue_worker.py leaves dependents of an entry that ended in a non-accepted status PENDING for ever; the serial gate released them and stalled the machine.",
    "status": "DEFERRED",
    "blocks": [],
-   "verification": "Confirmed (happened on worker 2, 11:27-11:46). Worker correction prepared and tested (safeguards v2), not deployed.",
-   "patch": "013861d (repository only)",
+   "verification": "Confirmed (happened on worker 2, 11:27-11:46). Worker correction (safeguards v2) tested and DEPLOYED ON WORKER 1 at 15:20 in a window with no running job: five lane workers restarted by exact PID, all heartbeats report safeguards/2; 26 historical wave entries blocked with their kinds. Worker 2 still runs safeguards/1 (jobs active behind the serial gate). See OWN-20 for the side effect of the deployment.",
+   "patch": "013861d (worker 1 deployed; worker 2 pending)",
    "regression_tests": [
     "tests/test_queue_worker_dependencies.py::test_failure_propagates_transitively_with_the_right_kind",
     "tests/test_queue_worker_dependencies.py::test_real_worker_blocks_the_chain_keeps_holds_and_reopens_after_a_retry"
@@ -583,7 +583,7 @@
    ],
    "regression_of": [],
    "rationale": "Owner 2026-12-10: deploy the worker only in a maintenance window with no active job; keep the serial gate protection until then.",
-   "mitigation": "serial_gate.py treats every final non-accepted dependency status as dead (NQ-F10, verified); on worker 1 such entries stay PENDING and visible, and every waiter exits on FAILED / BLOCKED. Dry run on the live queues recorded (20 historical entries would be blocked)."
+   "mitigation": "Worker 2: serial_gate.py treats every final non-accepted dependency status as dead (NQ-F10, verified). Before deploying there: qdryrun.py on every lane, explicit HOLD of every entry it lists under would_start (17 historical wave entries today), then deploy and restart in a window with no running job."
   },
   {
    "id": "NA-D06",
@@ -2944,6 +2944,32 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": ""
+  },
+  {
+   "id": "OWN-20",
+   "source": "own discovery",
+   "source_ref": "worker deployment 15:21 (side effect of the NA-D05 correction)",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "The dry run before deploying the worker correction listed only the entries the reconciliation would block. On worker 1 a historical entry that ACCEPTS blocked dependencies (R9-W1-SELECT) became admissible once they were blocked and ran; had it passed, the historical wave-2 trainings behind it would have started.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Seen at 15:21: the entry ran 2 s on the CPU, refused to overwrite its existing output (rc 1) and modified nothing; its dependents were then blocked; no GPU job started; queue files were backed up before the deployment. qdryrun.py now simulates reconciliation AND admission to a fixed point for both outcomes of every started entry and lists would_start; on worker 2 it lists 17 historical entries, to be put on HOLD before any deployment there.",
+   "patch": "840cdc1 (qdryrun.py)",
+   "regression_tests": [
+    "tests/test_queue_worker_dependencies.py::test_dry_run_lists_entries_that_would_start_after_the_blocks"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [
+    "NA-D05"
+   ],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   }
  ]
 }

@@ -97,10 +97,10 @@ add("NA-D04", NA, "D-04", "HIGH", "queue / ops", "wait_files.sh accepts any non-
     "VERIFIED", [R10], "Reproduced (exit 0 on SCORING_FAILED). Now passes only on a passing status, exit 8 on a failed one, missing on unreadable JSON, exit 2 without files.",
     "3435b28, c324911", [OT + "test_wait_files_passes_only_on_a_passing_status"], [], ["TESTS-REPO"], overlaps=["NQ-F28"])
 add("NA-D05", NA, "D-05", "HIGH", "queue / ops", "queue_worker.py leaves dependents of an entry that ended in a non-accepted status PENDING for ever; the serial gate released them and stalled the machine.",
-    "DEFERRED", [], "Confirmed (happened on worker 2, 11:27-11:46). Worker correction prepared and tested (safeguards v2), not deployed.", "013861d (repository only)",
+    "DEFERRED", [], "Confirmed (happened on worker 2, 11:27-11:46). Worker correction (safeguards v2) tested and DEPLOYED ON WORKER 1 at 15:20 in a window with no running job: five lane workers restarted by exact PID, all heartbeats report safeguards/2; 26 historical wave entries blocked with their kinds. Worker 2 still runs safeguards/1 (jobs active behind the serial gate). See OWN-20 for the side effect of the deployment.", "013861d (worker 1 deployed; worker 2 pending)",
     [QW + "test_failure_propagates_transitively_with_the_right_kind", QW + "test_real_worker_blocks_the_chain_keeps_holds_and_reopens_after_a_retry"], [], ["TESTS-REPO"],
     overlaps=["NQ-F10", "LU-02"], rationale="Owner 2026-12-10: deploy the worker only in a maintenance window with no active job; keep the serial gate protection until then.",
-    mitigation="serial_gate.py treats every final non-accepted dependency status as dead (NQ-F10, verified); on worker 1 such entries stay PENDING and visible, and every waiter exits on FAILED / BLOCKED. Dry run on the live queues recorded (20 historical entries would be blocked).")
+    mitigation="Worker 2: serial_gate.py treats every final non-accepted dependency status as dead (NQ-F10, verified). Before deploying there: qdryrun.py on every lane, explicit HOLD of every entry it lists under would_start (17 historical wave entries today), then deploy and restart in a window with no running job.")
 add("NA-D06", NA, "D-06", "HIGH", "trainer (train3.py)", "train3.py: revision-2 loss-weight tensors re-enter the EMA on --init-from; step labels restart on resume; --accum logs the last micro-batch; group norms after clipping; argv parsing; native_loss not restored.",
     "DEFERRED", [], "Confirmed by reading train.py (the whole EMA shadow is replaced on --init-from). The wrapper now refuses to run.", "c324911 (guard only)",
     overlaps=["NQ-F04", "NQ-F07", "NQ-F15", "NQ-F29"], rationale="No stage of the corrected campaign uses train3.py (all stages are acquisition runs).",
@@ -352,6 +352,9 @@ add("OWN-18", OWN, "readout check, first execution 14:50 (regression of the NA-I
     "2f85800", [OT + "test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"], [], ["TESTS-REPO", "READOUT-A4K"], regression_of=["NA-I12c"])
 add("OWN-19", OWN, "bridge readout 15:20", "LOW", "telemetry", "The fixed-weight dev terms of acquire3 (eval_terms) use common random numbers that depend on the batch size: runs with different --batch-size start from different step-0 values (.4194 against .4211 on the same parent).",
     "OPEN", [LATER], "Seen in the two bridge arms (batch 4 against 8). The values of equal-batch runs agree with retro_terms.py to 4 digits.")
+add("OWN-20", OWN, "worker deployment 15:21 (side effect of the NA-D05 correction)", "HIGH", "queue / ops", "The dry run before deploying the worker correction listed only the entries the reconciliation would block. On worker 1 a historical entry that ACCEPTS blocked dependencies (R9-W1-SELECT) became admissible once they were blocked and ran; had it passed, the historical wave-2 trainings behind it would have started.",
+    "VERIFIED", [], "Seen at 15:21: the entry ran 2 s on the CPU, refused to overwrite its existing output (rc 1) and modified nothing; its dependents were then blocked; no GPU job started; queue files were backed up before the deployment. qdryrun.py now simulates reconciliation AND admission to a fixed point for both outcomes of every started entry and lists would_start; on worker 2 it lists 17 historical entries, to be put on HOLD before any deployment there.",
+    "840cdc1 (qdryrun.py)", [QW + "test_dry_run_lists_entries_that_would_start_after_the_blocks"], [], ["TESTS-REPO"], regression_of=["NA-D05"])
 
 STAGES = [R10, READ, C4, C5, LATER]
 EVIDENCE = {

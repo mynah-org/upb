@@ -177,3 +177,24 @@ From here on the list of findings and their statuses lives in `AUDIT_LEDGER.json
   ledger (they block `R10_READOUT`: 1, `C4`: 2, `C5`: 2, `LATER_ARMS`: 1, or no stage).
 - Released with `qrelease.py` against that gate file: `R10d-FLAT-A4K-TRAIN` started 13:59 after its own preflight
   recomputed the gate (COMPLETE 13:59:17).
+
+## 15:30 UTC — bridge complete; queue worker deployed on worker 1, with a side effect
+
+- Bridge stage C0 complete and read through the readout gate (`ACQ_READOUT.md` 14:55 and 15:25): G3 PASS.
+- **`queue_worker.py` safeguards v2 deployed on worker 1 at 15:20**, in a window with no running job on any of its
+  five lanes (bridge finished 15:17): previous file and the five queue files backed up next to them, new file
+  installed, the five lane workers stopped by exact PID and restarted by their own loops; every heartbeat reports
+  `upb-queue-safeguards/2`. Lane `dgx1r9x` (the campaign lane) is unchanged. Worker 2 still runs safeguards/1.
+- **Side effect, not predicted by my dry run (ledger OWN-20).** The dry run had listed the 10 entries the
+  reconciliation would block. It did not simulate what becomes admissible afterwards: the historical entry
+  `R9-W1-SELECT` accepts BLOCKED dependencies, became admissible as soon as its eight dependencies were blocked, and
+  **ran** at 15:21:06. It is a CPU script; it found its output of yesterday, refused to overwrite it and exited 1
+  after 2 seconds. Nothing was modified, no GPU job started. Its 16 dependents (historical wave-2 trainings and
+  evaluations, superseded by the `R9b-W2-*` runs) were then blocked as retryable. Had the script passed, those
+  historical 8K-step trainings would have started on worker 1: this was avoided by the script's own guard, not by
+  my procedure. Result on lane `dgx1r9t`: 26 entries PENDING → BLOCKED, 1 PENDING → FAILED; the file before the
+  deployment is kept as `campaign_20261209_dgx1r9t.json.before_worker_v2_20261210T1520`.
+- Correction of the procedure: `experiments/r9/qdryrun.py` simulates reconciliation and admission to a fixed point
+  for both outcomes of every started entry and lists `would_start` (test added). On worker 2 it lists 17 historical
+  entries that would start; they must be put on HOLD before the worker is deployed there. Not done yet: worker 2
+  has jobs behind its serial gate.
