@@ -40,7 +40,7 @@ Four classes, kept apart. Sources: `EOS_INVESTIGATION.md`, `ACQ_READOUT.md`, `WA
 - `latest` — campaign models incl. W2T-FLAT; `latest_w2t` (first worker) — flat parent vs W2T, cfg 1 and 2;
   `latest_kabyle` — parent, 1K, 2K, 4K, twin-margin and composition arms on 14 fixed Kabyle sentences.
 
-## Corrections 08:30 UTC (independent review verified, `../20261210_neon_r9_night_review/VERIFICATION.md`)
+## Corrections 06:55 UTC (independent review verified, `../20261210_neon_r9_night_review/VERIFICATION.md`)
 - Composition arm A2X moves from Negative to Incomplete / inconclusive (under-dosed, under-powered).
 - "Five-fold Xhosa exposure does not improve Xhosa" stays, with its scope: the same 348 rows repeated; it does not
   test more distinct Xhosa data.

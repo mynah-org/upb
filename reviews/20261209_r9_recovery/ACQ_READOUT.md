@@ -249,7 +249,7 @@ A0 = replay only, no Kabyle rows (1K): the drift control.
 - Listening: `listening_packs/latest_kabyle` on each worker (14 fixed probe sentences; parent, 1K, 2K, 4K, twin
   margin, composition arm; rebuilt every 30 min by `listening/kabyle_pack_loop.sh`).
 
-## 2026-12-10 08:30 UTC — corrections after the independent review (see `../20261210_neon_r9_night_review/VERIFICATION.md`)
+## 2026-12-10 06:55 UTC — corrections after the independent review (see `../20261210_neon_r9_night_review/VERIFICATION.md`)
 
 - WITHDRAWN: "the measured cost is not attributable to acquiring Kabyle" (trade-off section). A0 drew 8 replay rows
   per step, the acquisition arms 4 (run configs): A0 is not the matched control. Matched control A0M queued.
@@ -263,3 +263,27 @@ A0 = replay only, no Kabyle rows (1K): the drift control.
   A2L, A2X, A4, A2K2, A4K, A5; HYBRID A2, A2K, A2X, A3, A4. (Arms without the twin term are unaffected by the fix.)
 - Telemetry: the invariance term keeps the twin gap at about zero (−.012 … +.012) where arms without it reach
   +.03 … +.06: it cancels the contrast. Its loss value is small (.07–.09), not exploding.
+
+## 2026-12-10 07:05 UTC (machine clock) — FLAT-A2K2 and HYBRID-A4
+
+Timestamp note: three headings written minutes earlier as "08:30 UTC" were estimated; the machine clock was
+≈06:55 UTC and they have been corrected. Section times of this night are within about 20 minutes of the clock.
+
+| arm (trainer after the RNG fix) | q\|k | zˤ\|z | ðˤ\|ð final | ðˤ\|ð medial | ħ\|h | preserve | caps |
+|---|---|---|---|---|---|---|---|
+| FLAT-PE (EMA parent, floor) | .06/.00 | .32/.28 | .33/.16 | .23/.04 | .89/.46 | .240 | 7/188 |
+| FLAT-A2 (raw fork, no twin term; pre-fix trainer, term unused) | .07/.00 | .53/.17 | .60/.10 | .41/.09 | .81/.46 | .248 | 7/188 |
+| FLAT-A2K2 (EMA fork, twin margin, 1K) | .28/.00 | .53/.02 | .67/.01 | .59/.00 | .93/.00 | .233 | 9/188 |
+| HYBRID-A2K (raw fork, twin margin, 1K) | .25/.00 | .47/.00 | .53/.04 | .53/.00 | .77/.08 | .245 | 14/188 |
+| HYBRID-A4 (joint scope + twin + invariance, 1K) | .06/.03 | .74/.00 | .83/.04 | .82/.00 | .94/.15 | .232 | 26/188 |
+
+- **Twin margin, like for like (fixed trainer on both parents):** q|k at 1K is .28 (flat) and .25 (hybrid) against
+  .07 / .17 without the term, plain-twin false alarms fall to .00–.04 on every pair, and preservation is at or
+  better than the parent (.233 vs .240 flat). Single seed; the direction agrees on both encoders. The earlier
+  preservation damage of FLAT-A2K (.273, pre-fix trainer, raw fork) is not seen in the corrected repeat.
+- **HYBRID-A4 contradicts the blanket negative on the invariance term:** with the joint scope on the hybrid
+  parent the emphatics reach the best 1K values of the screen (zˤ .74, ðˤ .83 / .82, false alarms ≤ .04) with
+  preservation intact, while q stays at the floor (.06) and host reuse is zero (host q d=0.00). FLAT-A4 (same
+  recipe) acquired nothing. So "the invariance term destroys acquisition" holds in 3 of 4 arms and is NOT a
+  general statement; arm × parent interaction on one seed. No further invariance variants are launched.
+- Host reuse of q remains ≤ .07 in every arm (host text + host language id; see the narrowing above).

@@ -454,3 +454,18 @@ MEASURED: trimming the targets removes the caps and the seed-locked stops withou
 deleted content on this panel and recogniser. Limits: ZIPA's floor is not valid for cs, hi, yo (deletion counts
 are still comparable between arms on the same items, PER is not); two streams for the deletion audit; no
 listening yet. Separate finding: Xhosa at cfg 1 loses 29 % of its phones in BOTH models.
+
+## 18. Eight-stream deletion audit, W2T-FLAT vs W2-FLAT, 2026-12-10 07:05 UTC (machine clock)
+
+ZIPA per item on the 480 generations of each eight-stream readout (30 items × 8 streams per language, cfg 2, EMA).
+
+| model | en PER (floor-valid) | en deletions | yo deletions (floor not valid) | items with > 25 % phones deleted |
+|---|---|---|---|---|
+| W2-FLAT | .277 | .016 | .025 | 0/240 en, 0/240 yo |
+| W2T-FLAT | .249 | .012 | .022 | 0/240 en, 0/240 yo (one yo item above 15 %) |
+
+MEASURED: on English, where the recogniser is valid, the trimmed-target model has fewer deletions and a lower
+PER than its parent over eight streams; no generation in either language loses a quarter of its phones. This
+verifies the absence of premature stops for English. For Yoruba the deletion counts agree but the recogniser's
+floor fails, so Yoruba completeness still rests on the pending independent content check (OmniASR, paired CER
+against the real recording) and on listening (`listening_packs/latest_w2t`).
