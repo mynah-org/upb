@@ -11,6 +11,16 @@ hold, bootstrap over those sentences. An interval that contains 0 is not equival
 Generated files the scorer could not align or map carry no token: they are counted per system (`files_not_scored`)
 and printed, because every rate is then a rate over the surviving sentences.
 
+Coverage and missing-sample sensitivity (owner instruction 2026-12-10, for every phonetic readout). The export
+holds the real recordings of the same sentences: the token positions the probe scored on REAL speech are the expected
+inventory of each pair. Per system and member: `coverage` = scored / expected tokens (a token is missing when its
+generated file could not be aligned or mapped, or the token could not be located); the rate on the scored tokens;
+and two conservative bounds that count every missing token against the system (recall: missing = miss; false alarm:
+missing = false alarm) and for it. With `--against REF` the paired difference on common scored sentences is printed
+with its worst case (system at its unfavourable bound, reference at its favourable one) and best case. A conclusion
+that changes sign between the bounds is not robust to the unscored samples. (Earlier-schema exports carry no token
+positions: coverage and bounds are then not available and are printed as such.)
+
 usage: xz_table.py [--pairs 'zˤ|z,sˤ|s'] [--against LABEL] [--json OUT.json] LABEL=DIR [LABEL=DIR ...]"""
 from __future__ import annotations
 
@@ -29,6 +39,7 @@ def load(d: str) -> tuple[dict, dict, dict]:
     new = lambda: defaultdict(lambda: {"marked": defaultdict(list), "plain": defaultdict(list)})  # noqa: E731
     toks, real = new(), new()
     not_scored: dict = {}
+    pos: dict = defaultdict(lambda: {"marked": {"model": set(), "real": set()}, "plain": {"model": set(), "real": set()}})   # pair -> member -> scored (file, position)
     for line in open(f"{d}/kab_tokens.jsonl", encoding="utf-8"):
         if not line.strip():
             continue
@@ -46,16 +57,42 @@ def load(d: str) -> tuple[dict, dict, dict]:
         for pair, score in (t.get("scores") or {}).items():
             marked, plain = pair.split("|")
             if sym in (marked, plain):
-                dst[pair]["marked" if sym == marked else "plain"][t["filename"]].append(1.0 if score > 0 else 0.0)
+                member = "marked" if sym == marked else "plain"
+                dst[pair][member][t["filename"]].append(1.0 if score > 0 else 0.0)
+                if "j" in t:
+                    pos[pair][member]["real" if dst is real else "model"].add((t["filename"], t["j"]))
     cal = {}
     for c in json.load(open(f"{d}/kab_probe.json", encoding="utf-8"))["cells"].values():
         if c["position"] == "*" and c["novelty"] == "all":
             cal.setdefault(c["pair"], set()).add(c["calibration"])
     load.not_scored[d] = not_scored
+    load.positions[d] = pos
     return toks, real, {p: ("validated" if s == {"validated"} else "/".join(sorted(s))) for p, s in cal.items()}
 
 
-load.not_scored = {}
+load.not_scored, load.positions = {}, {}
+
+
+def coverage(pos_member: dict, by_item: dict) -> dict | None:
+    """Scored / expected tokens of one member and the conservative bounds of its rate. Expected = positions the probe
+    scored on the real recordings (plus any position scored only on the model). None without position records."""
+    model, real = pos_member["model"], pos_member["real"]
+    if not real and not model:
+        return None
+    expected = len(real | model)
+    scored = [v for vals in by_item.values() for v in vals]
+    missing = expected - len(model)
+    hits = sum(scored)
+    return {"scored": len(model), "expected": expected, "missing": missing, "coverage": len(model) / expected if expected else None,
+            "rate_if_missing_judged_plain": hits / expected if expected else None, "rate_if_missing_judged_marked": (hits + missing) / expected if expected else None}
+
+
+def bounds(row: dict) -> str:
+    cr, cf = row.get("recall_coverage"), row.get("fa_coverage")
+    if not cr or not cf:
+        return "   coverage: not available (no token positions in this export)"
+    return (f"   coverage marked {cr['scored']}/{cr['expected']} plain {cf['scored']}/{cf['expected']}; "
+            f"recall if missing = miss {cr['rate_if_missing_judged_plain']:.3f}, FA if missing = false alarm {cf['rate_if_missing_judged_marked']:.3f}")
 
 
 def rate(by_item: dict, items: list[str]) -> float | None:
@@ -115,7 +152,9 @@ def main(argv: list[str]) -> int:
         print(f"reference {against} is not among the systems", file=sys.stderr)
         return 2
     res: dict = {"schema": "upb-xz-table/1", "pairs": pairs, "against": against, "systems": {}}
-    for lab, (toks, real, cal) in data.items():
+    order = ([against] if against else []) + [k for k in data if k != against]      # the reference first: its bounds are needed by the others
+    for lab in order:
+        toks, real, cal = data[lab]
         ns = load.not_scored.get(dict(systems)[lab]) or {}
         res["systems"][lab] = {"files_not_scored": ns}
         if ns:                                                  # their tokens are in no rate below: the model's worst sentences are missing from it
@@ -127,14 +166,24 @@ def main(argv: list[str]) -> int:
                 print(f"{lab:22s} {p:6s} INCONCLUSIVE (probe cell {status})")
                 continue
             row = {"calibration": status, "recall": cell(toks[p]["marked"]), "false_alarm": cell(toks[p]["plain"])}
-            line = f"{lab:22s} {p:6s} recall {fmt(row['recall'])}   twin FA {fmt(row['false_alarm'])}"
+            P = load.positions.get(dict(systems)[lab]) or {}
+            row["recall_coverage"] = coverage(P[p]["marked"], toks[p]["marked"]) if p in P else None
+            row["fa_coverage"] = coverage(P[p]["plain"], toks[p]["plain"]) if p in P else None
+            line = f"{lab:22s} {p:6s} recall {fmt(row['recall'])}   twin FA {fmt(row['false_alarm'])}" + bounds(row)
             if real[p]["marked"] or real[p]["plain"]:           # the probe on the real recordings of the same sentences: its ceiling and floor here
                 row["real_recall"], row["real_false_alarm"] = cell(real[p]["marked"]), cell(real[p]["plain"])
                 line += f"   [real speech: recall {fmt(row['real_recall'])}, FA {fmt(row['real_false_alarm'])}]"
             if against and lab != against and data[against][2].get(p) == "validated":
                 ref = data[against][0]
                 row["recall_minus_ref"], row["fa_minus_ref"] = paired(toks[p]["marked"], ref[p]["marked"]), paired(toks[p]["plain"], ref[p]["plain"])
-                line += f"   vs {against}: recall {fmt(row['recall_minus_ref'])}  FA {fmt(row['fa_minus_ref'])}"
+                line += f"   vs {against} (common scored sentences): recall {fmt(row['recall_minus_ref'])}  FA {fmt(row['fa_minus_ref'])}"
+                rr = res["systems"][against][p] if against in res["systems"] and p in res["systems"][against] else None
+                if rr and row["recall_coverage"] and rr.get("recall_coverage") and row["fa_coverage"] and rr.get("fa_coverage"):
+                    a, b, fa, fb = row["recall_coverage"], rr["recall_coverage"], row["fa_coverage"], rr["fa_coverage"]
+                    row["recall_minus_ref_sensitivity"] = [a["rate_if_missing_judged_plain"] - b["rate_if_missing_judged_marked"], a["rate_if_missing_judged_marked"] - b["rate_if_missing_judged_plain"]]
+                    row["fa_minus_ref_sensitivity"] = [fa["rate_if_missing_judged_plain"] - fb["rate_if_missing_judged_marked"], fa["rate_if_missing_judged_marked"] - fb["rate_if_missing_judged_plain"]]
+                    lo, hi = row["recall_minus_ref_sensitivity"]; flo, fhi = row["fa_minus_ref_sensitivity"]
+                    line += f"; all expected tokens, missing against / for the system: recall {lo:+.3f} .. {hi:+.3f}, FA {flo:+.3f} .. {fhi:+.3f}"
             res["systems"][lab][p] = row
             print(line)
     if out_json:

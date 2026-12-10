@@ -83,3 +83,42 @@ def test_current_scorer_schema_is_read_with_real_reference_rates_and_unscored_to
     r = json.loads(out.read_text())["systems"]["M"]["zˤ|z"]
     assert r["recall"]["rate"] == 0.5 and r["recall"]["tokens"] == 2 and r["false_alarm"]["rate"] == 0.0 and r["false_alarm"]["tokens"] == 1
     assert r["real_recall"]["rate"] == 1.0 and r["real_false_alarm"]["rate"] == 0.0
+
+
+def test_coverage_and_conservative_bounds_count_every_missing_token_against_the_system(tmp_path):
+    """Owner instruction 2026-12-10: alignment coverage, paired common-sample result and a missing-sample sensitivity
+    for every phonetic readout. Expected tokens = positions scored on the real recordings."""
+    xt = mod("xz_table")
+
+    def system(name, marked_hits, marked_scored, plain_fa, plain_scored, expected=10):
+        d = tmp_path / name; d.mkdir()
+        lines = []
+        for j in range(expected):                                                    # real recordings: every position scored
+            lines.append({"rec": "token", "model": "real_reference", "role": "reference", "filename": f"s{j}", "j": 0, "sym": "zˤ", "status": "ok", "scores": {"zˤ|z": 3.0}})
+            lines.append({"rec": "token", "model": "real_reference", "role": "reference", "filename": f"s{j}", "j": 1, "sym": "z", "status": "ok", "scores": {"zˤ|z": -3.0}})
+        for j in range(expected):
+            ok = j < marked_scored
+            lines.append({"rec": "file", "model": name, "role": "m", "filename": f"s{j}", "status": "ok" if ok else "abstained_alignment"})
+            if ok:
+                lines.append({"rec": "token", "model": name, "role": "m", "filename": f"s{j}", "j": 0, "sym": "zˤ", "status": "ok", "scores": {"zˤ|z": 1.0 if j < marked_hits else -1.0}})
+            if j < plain_scored:
+                lines.append({"rec": "token", "model": name, "role": "m", "filename": f"s{j}", "j": 1, "sym": "z", "status": "ok", "scores": {"zˤ|z": 1.0 if j < plain_fa else -1.0}})
+        (d / "kab_tokens.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lines), encoding="utf-8")
+        (d / "kab_probe.json").write_text(json.dumps({"cells": {"k": {"pair": "zˤ|z", "position": "*", "novelty": "all", "calibration": "validated"}}}), encoding="utf-8")
+        return f"{name}={d}"
+
+    ref = system("REF", 8, 10, 0, 10)                         # everything scored: recall .8, FA 0
+    arm = system("ARM", 6, 6, 1, 6)                           # 4 of 10 sentences not scored; perfect on the survivors
+    out = tmp_path / "t.json"
+    assert xt.main(["--pairs", "zˤ|z", "--against", "REF", "--json", str(out), arm, ref]) == 0
+    r = json.loads(out.read_text())["systems"]
+    a = r["ARM"]["zˤ|z"]
+    assert a["recall"]["rate"] == 1.0 and a["recall_coverage"] == {"scored": 6, "expected": 10, "missing": 4, "coverage": 0.6,
+                                                                    "rate_if_missing_judged_plain": 0.6, "rate_if_missing_judged_marked": 1.0}
+    assert a["fa_coverage"]["rate_if_missing_judged_marked"] == 0.5 and abs(a["false_alarm"]["rate"] - 1 / 6) < 1e-9
+    assert r["REF"]["zˤ|z"]["recall_coverage"]["coverage"] == 1.0 and r["ARM"]["files_not_scored"] == {"abstained_alignment": 4}
+    lo, hi = a["recall_minus_ref_sensitivity"]
+    assert abs(lo - (0.6 - 0.8)) < 1e-9 and abs(hi - (1.0 - 0.8)) < 1e-9      # all expected tokens: -.20 .. +.20, the sign is not determined
+    assert a["recall_minus_ref"]["items"] == 6 and a["recall_minus_ref"]["diff"] == 0.0   # on the 6 common scored sentences both are perfect
+    flo, fhi = a["fa_minus_ref_sensitivity"]
+    assert abs(flo - 0.1) < 1e-9 and abs(fhi - 0.5) < 1e-9

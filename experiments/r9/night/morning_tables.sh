@@ -88,6 +88,19 @@ if os.path.exists("acq/reuse/reuse_table.py"):
         if os.path.exists(d + "/results.json"):
             rc, txt = run(["python3", "acq/reuse/reuse_table.py", PAIRS_JSON, CAL, d])
             lines += [f"## Reuse panel {os.path.basename(d)}", txt, ""]
+# alignment coverage, paired common-sample differences and missing-sample sensitivity of every pair read above
+# (owner instruction 2026-12-10 18:10: for all phonetic readouts)
+if os.path.exists("acq/xz/xz_table.py") and done:
+    lines += ["## Coverage and missing-sample sensitivity (standard Kabyle panel): arm against control, per pair of systems"]
+    seen_pairs = set()
+    for stage, c, a in pairs:
+        for sub in ("eval", "eval_ema"):
+            dc, da = f"{loc(c)}/{sub}" if sub == "eval" or os.path.exists(f"{loc(c)}/{sub}") else f"{loc(c)}/eval", f"{loc(a)}/{sub}"
+            if (dc, da) in seen_pairs or not (checked.get(dc) and checked.get(da)):
+                continue
+            seen_pairs.add((dc, da))
+            rc, txt = run(["python3", "acq/xz/xz_table.py", "--pairs", "q|k,zˤ|z,sˤ|s,ħ|h", "--against", "CONTROL", f"CONTROL={dc}", f"ARM={da}"])
+            lines += [f"### {stage}: ARM = {a}/{sub}, CONTROL = {c}/{os.path.basename(dc)}", txt.strip(), ""]
 # held-out-segment panel (composition stages): recall and twin false alarm of zˤ on 146 held-out sentences
 xz = sorted(d for d in glob.glob("runs/XZ/*") + glob.glob("peer/runs/XZ/*") if os.path.exists(d + "/results.json"))
 if xz and os.path.exists("acq/xz/xz_table.py"):
