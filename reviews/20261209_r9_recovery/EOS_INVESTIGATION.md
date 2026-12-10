@@ -383,3 +383,27 @@ removes, while (2) was measured with prompts of different speakers and languages
 controlled. What to check before any architecture claim, with existing tools: the levels of the prompts used in
 the 2026-12-04 voice-gating runs, and whether the Kabyle host-voice readouts of this campaign change when the
 prompts are level-matched. No new architecture or training arm for this tonight.
+
+## 15. W2T-FLAT final readout (trimmed targets), 2026-12-10 04:15 UTC
+
+Same recipe as W2-FLAT with `UPB_TRIM_SILENCE=0.1,0.4`, 8K steps, EMA; standard two-seed panel (n=404 per
+condition), `v2/summarize_evals.py`.
+
+| run | cfg | mean PER (cs,en,it,sw,xh) | cap | short | long | duration ratio |
+|---|---|---|---|---|---|---|
+| W2-FLAT | 1 | .334 | .109 | .000 | .235 | 1.25 |
+| W2T-FLAT | 1 | .328 | .020 | .017 | .089 | 0.95 |
+| W2-FLAT | 2 | .253 | .045 | .000 | .109 | 1.00 |
+| W2T-FLAT | 2 | .258 | .002 | .017 | .022 | 0.80 |
+
+MEASURED: caps fall from 18 to 1 of 404 at cfg 2 (44 to 8 at cfg 1) with PER unchanged (.253 vs .258; per-language
+differences ≤ .012). New and not yet examined: 7 of 404 generations per condition are now flagged `short`
+(none before) and the duration ratio at cfg 2 is .80 (the original English parent: .75). Whether those are
+premature stops with lost content is NOT VERIFIED; a cap reduction alone is not accepted as a fix.
+
+Reading against the earlier results: the trailing-silence hypothesis was weakened by the corpus statistics
+(section 5), yet removing the trailing silence from the targets removes nearly all caps on these two streams. Both
+this and the prompt-level dependence (section 13) can hold: quieter prompts with leading silence and long silent
+target tails both move the model toward a state where the stop depends on a single noise draw. The eight-stream
+check (`R9b-EOSSEED-W2T`, running) decides whether seed-locked stop frames and the hostile streams are gone, and
+the content-completeness check of the short items is owed before W2T is called a corrective mechanism.

@@ -189,3 +189,13 @@ threshold (+.05).
 
 Queue note: `R9b-W2-ATOMIC-EVAL-FINAL-RAW` ended by its 18000 s limit (non-resumable evaluator, four to five jobs
 on the GPU); partial output moved aside (`eval_final_raw_timeout_20261210T0322Z`), limit 28800 s, first retry.
+
+## 2026-12-10 04:20 UTC — hybrid A3 (invariance) and flat PE (EMA parent floor)
+
+- HYBRID-A3 (A2K + cross-voice invariance, 1K): q|k .03/.00, zˤ|z .21/.02, ðˤ|ð final .53/.01, medial .41/.00,
+  ħ|h .74/.15; host q d=0.00, zˤ d=0.00 (n=32, 21); preserve .232, caps 15/188 (yo 9/24).
+  Against HYBRID-A2K (q .25, zˤ .47, ðˤ .53/.53): the invariance term lowers q and zˤ, leaves ðˤ about where A2K
+  has it, and buys no host reuse at all. Third arm (after FLAT-A3, FLAT-A4) where this term costs acquisition
+  without the reuse it was built for: NEGATIVE for the mechanism as implemented, both encoders.
+- FLAT-PE (the flat parent with EMA weights, no training; floor of A2K2 / A4K / A6E): q .06/.00, ðˤ final .33/.16,
+  medial .23/.04, ħ|h .89/.46, preserve .240, caps 7/188 (all yo). Same level as the raw-weight floor FLAT-P.
