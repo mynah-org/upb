@@ -26,6 +26,8 @@ with open(path + ".lock", "a+") as lock:
     done, already = [], []
     expected = f"{reason}: release only through the audit-ledger gate ({stage})"
     for e in q:
+        if not isinstance(e, dict) or not isinstance(e.get("id"), str):
+            continue                                # a malformed item is the worker's to quarantine; it is never edited here
         if e["id"] in ids:
             # the hold must name THIS stage's gate exactly (a SERIAL hold, or a hold for another stage, is not released
             # by a passing gate of this one), and a training entry must itself carry this stage's gate in its preflight

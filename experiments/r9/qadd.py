@@ -12,10 +12,14 @@ new = json.load(sys.stdin)
 with open(path + ".lock", "a+") as lock:
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
     q = json.load(open(path))
-    dup = [e["id"] for e in new if e["id"] in {x["id"] for x in q}]
+    have = {x["id"] for x in q if isinstance(x, dict) and isinstance(x.get("id"), str)}        # malformed items carry no usable id
+    bad = [e for e in new if not isinstance(e, dict) or not isinstance(e.get("id"), str) or not isinstance(e.get("status"), str)]
+    if bad:
+        sys.exit(f"{len(bad)} new entries are malformed (an object with a string id and a status is required): nothing added")
+    dup = [e["id"] for e in new if e["id"] in have]
     if dup:
         sys.exit(f"duplicate ids {dup}")
-    known = {x["id"] for x in q} | {e["id"] for e in new}
+    known = have | {e["id"] for e in new}
     missing = sorted({d for e in new for d in e.get("depends", []) if d not in known})
     if missing:
         sys.exit(f"unknown dependencies {missing}")

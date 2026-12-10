@@ -17,6 +17,8 @@ with open(path + ".lock", "a+") as lock:
     q = json.load(open(path))
     done = []
     for e in q:
+        if not isinstance(e, dict) or not isinstance(e.get("id"), str):
+            continue                                # a malformed item is the worker's to quarantine; it is never edited here
         if e["id"] in ids:
             if e["status"] == "RUNNING":
                 sys.exit(f"{e['id']} is RUNNING: not edited")

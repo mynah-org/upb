@@ -462,3 +462,24 @@ def test_order_only_dependencies_can_be_dropped_and_nothing_else(tmp_path):
     by = {e["id"]: e for e in json.loads(q.read_text())}
     assert by["R10n-B-SMOKE"]["depends"] == [] and by["R10n-B-SMOKE"]["depends_history"][0]["depends"] == ["R10n-A-GATE"]
     assert by["R10n-B-GATE"]["depends"] == ["R10n-B-SMOKE"] and v1_admission() == "R10n-B-SMOKE" and len(list(tmp_path.glob("q.json.before_qundepend_*"))) == 1
+
+
+def test_queue_editors_work_around_malformed_items_and_never_add_one(tmp_path):                # second review, finding 13
+    q = tmp_path / "q.json"
+    junk = ["not an object", {"status": "PENDING"}, {"id": 7, "status": "PENDING"}]
+    q.write_text(json.dumps(junk + [{"id": "A", "status": "PENDING", "command": "x", "timeout_s": 5}, {"id": "F", "status": "FAILED", "taxonomy": "TECHNICAL_FAILURE", "command": "x"},
+                                    {"id": "H", "status": "HELD", "held_reason": "LEDGER: release only through the audit-ledger gate (S)", "command": "eval"}]))
+    run = lambda tool, *a, stdin=None: subprocess.run([sys.executable, str(R9 / tool), str(q), *a], input=stdin, capture_output=True, text=True)  # noqa: E731
+    assert run("qhold.py", "reason", "A").returncode == 0 and run("qtimeout.py", "9", "reason", "A").returncode == 0 and run("qenv.py", "reason", "X=1", "A").returncode == 0
+    assert run("qretry.py", "infrastructure", "F").returncode == 0
+    ledger, gate = tmp_path / "l.json", tmp_path / "g.json"
+    ledger.write_text("{}")
+    gate.write_text(json.dumps({"status": "COMPLETE", "stage": "S", "evidence_checked": True, "ledger_sha256": hashlib.sha256(b"{}").hexdigest()}))
+    assert run("qrelease.py", str(gate), "S", str(ledger), "LEDGER", "H").returncode == 0
+    assert run("qadd.py", stdin=json.dumps([{"id": "NEW", "status": "PENDING", "command": "x", "depends": ["A"]}])).returncode == 0
+    for bad in ([{"status": "PENDING"}], ["x"], [{"id": "NOSTATUS"}]):
+        assert run("qadd.py", stdin=json.dumps(bad)).returncode != 0
+    after = json.loads(q.read_text())
+    assert after[:3] == junk and {e["id"]: e["status"] for e in after[3:]} == {"A": "HELD", "F": "PENDING", "H": "PENDING", "NEW": "PENDING"}
+    rec = subprocess.run([sys.executable, str(R9 / "qrecover.py"), str(q), "test", "--runtime", str(tmp_path / "rt"), "--runs", str(tmp_path / "runs")], capture_output=True, text=True)
+    assert rec.returncode == 0 and json.loads(q.read_text()) == after
