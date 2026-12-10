@@ -23,7 +23,11 @@ for c in "$REMOTE/upb-remote/hf_models/hub/models--facebook--wav2vec2-xlsr-53-es
 done
 test -n "$CTC"; test -s "$CKPT"; test -s "$SEEDRUN/recognition_input.json"; test -s "$PANEL"
 mkdir -p "$RUN" "$OUT"
-[[ -s "$OUT/design/manifest.jsonl" ]] || python3 "$R9/eos/build_factorial.py" "$SEEDRUN" "$PANEL" "$OUT/design"
+# DESIGN_DIR: a manifest prepared beforehand (for example the voice-prompt intervention) is copied in instead
+if [[ ! -s "$OUT/design/manifest.jsonl" ]]; then
+  if [[ -n "${DESIGN_DIR:-}" ]]; then mkdir -p "$OUT/design"; cp "$DESIGN_DIR"/manifest.jsonl "$DESIGN_DIR"/*.json "$OUT/design/"
+  else python3 "$R9/eos/build_factorial.py" "$SEEDRUN" "$PANEL" "$OUT/design"; fi
+fi
 MANIFEST=$OUT/design/manifest.jsonl
 read -r free cached < <(awk '/^MemFree:/{f=$2} /^Cached:/{c=$2} END{print int(f/1048576), int(c/1048576)}' /proc/meminfo)
 if (( free < 40 && cached > 20 )); then sync; sudo -n sh -c 'echo 1 > /proc/sys/vm/drop_caches' || true; fi

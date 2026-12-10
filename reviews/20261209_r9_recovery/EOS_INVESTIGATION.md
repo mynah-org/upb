@@ -351,3 +351,35 @@ Consequences already clear: (a) the Yoruba "language effect" on stopping is at l
 matter for stopping, so the K/V hypothesis is alive in a broader form (prompt-dependent eligibility), although
 attention mass in layers 6 - 11 did not differ at the stop (section 9); (c) stages S2 / S3 add streams but
 not this question. Recordings so far: 112 MB.
+
+## 14. Voice-prompt intervention queued (`R9b-EOSPROMPT-FLAT`, owner-authorised, bounded; 2026-12-10 ≈00:40 UTC)
+
+Inference only, flat parent EMA cfg 2, streams 11 and 29, five texts that are not prompt donors (H2, M1, M2, N2,
+N4), same noise vectors and settings in every cell. Prompts (`eos/build_prompt_plan.py`, table in
+`runs/EOSPROMPT/design/prompt_table.json` on the first worker):
+
+- four difficult prompts (12 of 12 capped in stream 29): original, gain +15 dB, leading silence removed (no gain),
+  level normalised (no trimming), trimmed and normalised: the rescue direction;
+- four easy prompts (0 of 12): original, gain -15 dB: the failure-induction direction.
+
+What the encoder receives, checked before the run. The serving loop applies NO level normalisation: mono mix,
+resample to 24 kHz, first 5 s, Mimi. Measured on those first 5 s: difficult originals have active-speech RMS
+-36.3 to -38.6 dBFS (whole-prompt RMS -38.3 to -42.4) and 1.06 - 1.42 s of leading silence; easy originals
+-20.7 to -24.0 dBFS active. Normalisation target = median active-speech RMS of the easy prompts (-21.45 dBFS):
+effective gains +14.8 to +17.2 dB. No derived file clips (peaks <= -5 dBFS after gain; originals are written
+unchanged: a first build had backed one loud original off by 0.7 dB and was set aside). The recording loop logs
+the latents Mimi returns for every prompt file (`diag/prompt_latents.jsonl`).
+
+To be read, not only caps: premature stops, content completeness and post-content duration (independent
+recogniser and speech bounds), phone error relative to the original-prompt generation of the same text and
+stream, similarity to the prompt speaker. Fewer caps with damaged content or a changed voice is not a rescue.
+
+**Hypothesis recorded, nothing launched: voice conditioning may entangle three things.** The same prefix now
+appears in three findings: (1) speaker identity (its purpose); (2) access to phonetic capability (2026-12-04:
+the Kabyle contrast gate opened with Kabyle voice-prefix states and closed with host ones, layers 6 - 11 a
+sufficient intervention site); (3) termination (tonight: caps follow the prompt, ordered by its level). These
+need not share a mechanism: (3) may be a level or channel effect of the encoder input that normalisation
+removes, while (2) was measured with prompts of different speakers and languages, where level was not
+controlled. What to check before any architecture claim, with existing tools: the levels of the prompts used in
+the 2026-12-04 voice-gating runs, and whether the Kabyle host-voice readouts of this campaign change when the
+prompts are level-matched. No new architecture or training arm for this tonight.

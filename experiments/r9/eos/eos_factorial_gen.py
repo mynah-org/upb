@@ -277,9 +277,20 @@ def main() -> int:
     install_attention_capture(att_mod)
     original = serving.PhonemeBatchTTS.voice_latents
 
+    seen_prompts = set()
+
     def voice_latents(self, path, *a, **k):
         CAPTURE["prompt"] = str(Path(path).resolve())
-        return original(self, path, *a, **k)
+        lat = original(self, path, *a, **k)
+        if CAPTURE["prompt"] not in seen_prompts:       # what Mimi returned for this prompt, once per file
+            seen_prompts.add(CAPTURE["prompt"])
+            n = lat.float().norm(dim=-1)
+            with (diag_dir / "prompt_latents.jsonl").open("a") as f:
+                f.write(json.dumps({"prompt": CAPTURE["prompt"], "frames": int(lat.shape[0]), "dim": int(lat.shape[-1]),
+                                    "norm_mean": round(float(n.mean()), 4), "norm_min": round(float(n.min()), 4),
+                                    "norm_max": round(float(n.max()), 4),
+                                    "mean_abs": round(float(lat.float().abs().mean()), 5)}) + "\n")
+        return lat
 
     serving.PhonemeBatchTTS.voice_latents = voice_latents
     ev.generate = make_generate(diag_dir, index)

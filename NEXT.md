@@ -4025,3 +4025,17 @@ Reassessed and NOT queued now (reason, and what would reopen it):
   recovery pack has produced it, best historical checkpoints, every new model whose final EMA readout is
   complete) into `listening_packs/pack_<time>`, `latest` -> newest. First builds at 21:54 UTC: five systems each.
 - Trim margin for W2T set to 0.4 s before the run (`EOS_INVESTIGATION.md` section 6).
+
+## 2026-12-10 ≈00:40 UTC — stopping: three causal results and two authorised diagnostics queued
+
+- `EOS_INVESTIGATION.md` sections 8 - 14. Noise intervention: one draw before the stop is necessary and
+  sufficient, the window moves with the noise, the same draws do not stop an unfinished text. The original
+  English parent has no seed-locked stop frames: the behaviour comes with our training. Factorial stage S1: caps
+  follow the voice prompt (ordered by its level), not the text. The interaction-residual hypothesis is refuted.
+- Queued, both owner-authorised and bounded: `R9b-EOSTEMP-FLAT` (tail noise scale after a verified content frame;
+  first worker smoke lane, after the trimmed parent's chain) and `R9b-EOSPROMPT-FLAT` (prompt gain / leading
+  silence, rescue and induction; first worker auxiliary lane).
+- Kabyle: HYBRID-A2 reaches real-speech level on ðˤ|ð with low false alarms (flat: .60 / .41); 2K dose moves q
+  to .29. `ACQ_READOUT.md`.
+- Running without the Mac: trimmed parent (first worker), balanced-exposure control (second worker), factorial
+  stages S2 / S3 after it, twin-margin repeats, REPA arms behind the recovery readouts, listening pack loops.
