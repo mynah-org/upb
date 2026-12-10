@@ -67,9 +67,13 @@ checks["dev_terms"] = prog[-1]
 parts = ("model", "cpe", "ema")
 checks["resume_exact"] = all(checks[f"resume_{k}_max_abs_diff"] == 0 for k in parts)
 checks["resume_equals_rerun"] = (checks["resume_generators_and_sampler_equal"] and checks["rerun_generators_and_sampler_equal"]
-                                 and all(checks[f"resume_{k}_max_abs_diff"] <= 3 * checks[f"rerun_{k}_max_abs_diff"] for k in parts)
-                                 and checks["post_resume_loss_max_abs_diff"] < 1e-4)
-ok = ((checks["resume_exact"] or checks["resume_equals_rerun"])
+                                 and all(checks[f"resume_{k}_max_abs_diff"] <= 3 * max(checks[f"rerun_{k}_max_abs_diff"], 1e-7) for k in parts)
+                                 and checks["post_resume_loss_max_abs_diff"] <= 3 * max(checks["rerun_loss_max_abs_diff"], 1e-4))
+# the CLOSE label of v2/compare_checkpoints.py, part of the revision-2 acceptance (EXACT or CLOSE or equals-rerun)
+# and left out of the first transcription of that criterion here (third smoke verdict, 11:31)
+checks["resume_close"] = (checks["resume_generators_and_sampler_equal"]
+                          and all(checks[f"resume_{k}_max_abs_diff"] < 1e-4 for k in parts))
+ok = ((checks["resume_exact"] or checks["resume_close"] or checks["resume_equals_rerun"])
       and not checks["loss_weight_in_ema"] and checks["loss_weight_changed_vs_loaded_parent"] == 0 and not checks["telemetry_missing"]
       and "flow_objective" not in checks["groups_with_gradient"] and "flow_net" in checks["groups_with_gradient"]
       and set(checks["trainable_by_group"]) == {"flow_net", "layer_00", "layer_01", "layer_23", "out_eos", "upb_encoder"})

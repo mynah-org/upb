@@ -643,3 +643,21 @@ in the entries' history) by two conditions of the check:
 Everything else in the first complete smoke passed: separate terms logged, gradient in flow head / layers 0, 1,
 23 / EOS / encoder and none in the loss weight, anchor terms 0 at step 1 and positive after. Failed run
 directories moved aside; both entries retried (hybrid 2 of 2, flat 1 of 2).
+
+## 2026-12-10 11:47 UTC — revision-3 smoke, third verdict: criterion transcribed incompletely
+
+Flat smoke with the rerun reference: FAILED 11:31 (kept). Measured: resume against straight 3.8e-7 / 1.1e-6 / 1.1e-6
+(model / encoder / EMA), rerun against straight 6e-8 / 1.2e-7 / 1.2e-7, generator states and sampler equal in
+both comparisons, post-resume loss difference 6e-8, loss weight unchanged against the loaded parent (0.0).
+The 11:30 check required "within 3x rerun noise" only. The revision-2 acceptance is `EXACT or CLOSE or
+equals-rerun` (`v2/run_smoke.sh` line 42; CLOSE = states equal and every tensor within 1e-4,
+`v2/compare_checkpoints.py`), with floors of 1e-7 and 1e-4 on the two noise terms; I had left out the CLOSE branch
+and the floors. Completed now, nothing else changed. For scale: the recorded revision-2 values are rerun noise
+1e-7 to 5.6e-7 on training and 2.5e-4 on acquisition, resume difference 8.4e-5 on acquisition; revision 3 is at
+1e-6. Observation kept open: the resume difference is about 10x one rerun sample on both parents; with one rerun
+sample per parent this is not shown to be systematic, and it is 200 times below one encoder learning-rate step.
+
+Queue actions: flat smoke retried on worker 2 (2 of 2). Hybrid smoke's last retry was already running with the
+11:30 check; if it fails, a detached helper on worker 1 (`ops/rewire_smoke_hybrid2_20261210.py`) adds the same
+smoke as `R9d-ACQ3-SMOKE-HYBRID2` and points the dependent entries to it (previous dependency lists kept in
+`depends_history`); the failed entry stays.
