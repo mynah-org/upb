@@ -23,6 +23,8 @@ NQ, NA, LU, OWN, RV = ("Neon quick code review", "Neon implementation audit", "L
 R10, READ, C4, C5, LATER = "R10_RELEASE", "R10_READOUT", "C4", "C5", "LATER_ARMS"
 C1, C2, C3 = "C1", "C2", "C3"
 W2 = "W2_DEPLOY"
+HYB, C6ZF, C6ZH, EXT, EXTW, C4D = "HYB", "C6ZF", "C6ZH", "EXT", "EXTW", "C4_DONOR"
+NIGHT = [C1, HYB, C2, C3, C4, C5, C6ZF, C6ZH, EXT, EXTW]
 SS = "tests/test_stage_smoke.py::"
 AL = "tests/test_audit_ledger.py::"
 PC = "tests/test_payload_compare.py::"
@@ -31,11 +33,11 @@ F = []
 
 
 def add(fid, source, ref, sev, cls, desc, status, blocks=(), verification="", patch="", tests=(), mutations=(), evidence=(),
-        overlaps=(), regression_of=(), rationale="", mitigation=""):
+        overlaps=(), regression_of=(), rationale="", mitigation="", auto_verify=()):
     f = {"id": fid, "source": source, "source_ref": ref, "severity": sev, "class": cls, "description": desc, "status": status,
          "blocks": list(blocks), "verification": verification, "patch": patch, "regression_tests": list(tests),
          "mutation_tests": list(mutations), "execution_evidence": list(evidence), "overlaps": list(overlaps),
-         "regression_of": list(regression_of), "rationale": rationale, "mitigation": mitigation}
+         "regression_of": list(regression_of), "rationale": rationale, "mitigation": mitigation, "auto_verify": list(auto_verify)}
     if status == "VERIFIED":
         f["validated_revision"] = DIGEST
     F.append(f)
@@ -96,9 +98,9 @@ add("NA-D03", NA, "D-03", "HIGH", "check", "Smoke passes with the weight merely 
     "c324911, 51e4734", [SC + "test_sound_runs_pass"], [MUT % "weight", MUT % "anchor", MUT % "frames", MUT % "units", MUT % "scope", MUT % "dead_group", MUT % "joint", MUT % "replay_only"],
     ["SMOKE-H2", "SMOKE-F3W1", "SMOKE-F3W2"], overlaps=["NQ-F03", "NQ-F22", "LU-01"])
 add("NA-D03H", NA, "D-03 (history noise)", "MEDIUM", "check", "The smoke cannot see whether history noise is really applied (only that it is configured).",
-    "DEFERRED", [C4], "True: no telemetry field depends on the noise alone. The function is covered by a unit test with two mutations (noise ignored; noise on targets).",
-    rationale="History noise is not used by the bridge arms; it matters for stage C4 only.",
-    mitigation="Unit test and mutations pass on the final revision; C4 must add an execution check (a logged statistic of the noised history) before it starts.")
+    "PATCHED", [C4], "True: no telemetry field depends on the noise alone. Unit test with two mutations (noise ignored; noise on targets) pass on the final revision; the C4 stage smoke runs the same two steps with and without noise (same seed and data) and requires a different step-1 flow_diag with identical row draws: executed evidence that the noise reaches the model.",
+    "stage_smoke_check.py `noisechanges` (cd312fa)", [T3 + "test_history_noise_touches_inputs_only_and_only_in_training", SS + "test_history_noise_must_change_the_loss_against_its_reference_case"],
+    ["mutation:history_noise_ignored", "mutation:history_noise_corrupts_targets"], [], auto_verify=["STAGE-SMOKE-C4"])
 add("NA-D04", NA, "D-04", "HIGH", "queue / ops", "wait_files.sh accepts any non-empty file: a failed result on the peer would release the bridge. Exits 0 without files.",
     "VERIFIED", [R10], "Reproduced (exit 0 on SCORING_FAILED). Now passes only on a passing status, exit 8 on a failed one, missing on unreadable JSON, exit 2 without files.",
     "3435b28, c324911", [OT + "test_wait_files_passes_only_on_a_passing_status"], [], ["TESTS-REPO"], overlaps=["NQ-F28"])
@@ -118,7 +120,8 @@ add("NA-D08", NA, "D-08", "HIGH", "trainer", "Resume: crash when step == last st
     "VERIFIED", [R10], "Confirmed (the smoke's own config of run B showed mode resume, step None). Provenance kept and options validated: exercised bit-exactly by the CPU experiments. Resume at the last step executed: killed after the last checkpoint and before results.json, the second launch ran no step, wrote the missing evaluation and a COMPLETE results.json identical to the reference.",
     "c324911, 8237090", [T3 + "test_resume_validation_compares_the_options_as_given"], [], ["CPU-HYBRID2", "CPU-FLAT2", "POWERCUT-LAST"], overlaps=["NQ-F16"])
 add("NA-D09a", NA, "D-09 (first part)", "MEDIUM", "trainer", "A parent that already has the donor language is refused: blocks the consolidation stage C5.",
-    "PATCHED", [C5], "Confirmed. --allow-existing-language added; teacher and student language lists compared. Never executed.", "c324911", overlaps=["NQ-F12"])
+    "PATCHED", [C5], "Confirmed. --allow-existing-language added; teacher and student language lists compared. First executed by the C5 stage smoke (continuation of R10-FLAT-A4K with the anchor and donor voice dropout 0.8: the smoke requires the known-language mode, anchor 0 then positive, dropped voices in the contrast pass).",
+    "c324911", overlaps=["NQ-F12"], auto_verify=["STAGE-SMOKE-C5"])
 add("NA-D09b", NA, "D-09 (second part)", "LOW", "trainer", "Anchor silently inactive with donor share 1 (no replay rows).",
     "VERIFIED", [], "Confirmed. Now an error before any model is loaded.", "c324911", [T3 + "test_anchor_without_replay_rows_is_refused"])
 add("NA-D10a", NA, "D-10 (scale)", "MEDIUM", "trainer", "Twin margin on the bare per-dimension flow_diag; revision 2 used 0.75 x exp(logvar) x flow_diag: undeclared 1.24-1.33x difference of margin / gradient for the bridge.",
@@ -151,7 +154,7 @@ add("NA-D13c", NA, "D-13 (clip statistics)", "LOW", "trainer", "ClipStats not in
 add("NA-D13d", NA, "D-13 (atomic JSON)", "LOW", "trainer", "config / results / checkpoint index written non-atomically.",
     "PATCHED", [], "Confirmed. write_json: temporary file, fsync, rename, directory fsync. Durability itself cannot be tested without cutting power.", "c324911, 51e4734", overlaps=["LU-08"])
 add("NA-I03", NA, "item 3 (note)", "LOW", "trainer", "The contrast pass always uses the clean history, never the history noise of the main batch.",
-    "OPEN", [C4], "Read: true by construction. Not examined as a design question yet.")
+    "OPEN", [C4D], "Read: true by construction. It concerns a donor arm with history noise; the scheduled C4 arm is replay-only (no contrast pass), so this blocks only a future donor arm with history noise (stage C4_DONOR, not scheduled).")
 add("NA-I05", NA, "item 5 / second review E", "MEDIUM", "check", "Unit tests use a toy backbone and a toy flow objective (1-argument log-variance call, fake distillation without jvp); no test runs acquire3.main.",
     "DEFERRED", [], "True for the unit tests.", rationale="A CPU-sized toy of the real 24-layer model through main would be a second implementation to maintain.",
     mitigation="The real model and the real LSD objective are exercised end to end by the GPU smokes (fixed-weight identity on distillation and skip steps, anchor, margin, both joint paths) and by the CPU resume / power-cut experiments through main.")
@@ -220,7 +223,7 @@ add("NQ-F10b", NQ, "F10 (race)", "HIGH", "queue / ops", "serial_gate.py: busy() 
     mitigation="Two quiet ticks before a release; entries are added HELD with the gate tag. To be closed together with the worker deployment (NA-D05).", overlaps=["LU-P10", "NA-I12a"])
 add("NQ-F11", NQ, "F11", "HIGH", "queue / ops", "rewire_smoke_hybrid2_20261210.py: three defects.", "VERIFIED", [], "See NA-D11b: it refuses to run.", "51e4734",
     [OT + "test_rewire_helper_refuses_to_run"], [], ["TESTS-REPO"], overlaps=["NA-D11b"])
-add("NQ-F12", NQ, "F12", "HIGH", "trainer", "Stage C5 would abort: the donor language is already in the parent.", "PATCHED", [C5], "See NA-D09a.", "c324911", overlaps=["NA-D09a"])
+add("NQ-F12", NQ, "F12", "HIGH", "trainer", "Stage C5 would abort: the donor language is already in the parent.", "PATCHED", [C5], "See NA-D09a.", "c324911", overlaps=["NA-D09a"], auto_verify=["STAGE-SMOKE-C5"])
 add("NQ-F13", NQ, "F13", "HIGH", "queue / ops", "cp -n exits 1 under set -e on newer coreutils when the destination exists.",
     "REJECTED", [], "On these machines it returns 0 with a warning (the smoke's resume run passed through it).", rationale="Not a defect here; replaced by an explicit test anyway (second reviewer agrees).")
 add("NQ-F14", NQ, "F14", "HIGH", "readout", "interp_ckpt.py computes the distance before checking compatibility: crash instead of an INCOMPATIBLE report.",
@@ -365,7 +368,7 @@ add("OWN-20", OWN, "worker deployment 15:21 (side effect of the NA-D05 correctio
     "PATCHED", [], "Seen at 15:21: the entry ran 2 s on the CPU, refused to overwrite its existing output (rc 1) and modified nothing; its dependents were then blocked; no GPU job started; queue files were backed up before the deployment. qdryrun.py now simulates reconciliation AND admission to a fixed point for both outcomes of every started entry and lists would_start; on worker 2 it lists 17 historical entries, to be put on HOLD before any deployment there.",
     "840cdc1 (qdryrun.py)", [QW + "test_dry_run_lists_entries_that_would_start_after_the_blocks"], [], ["TESTS-REPO"], regression_of=["NA-D05"])
 add("OWN-21", OWN, "stage preparation 15:45", "MEDIUM", "check", "The preflight of the bridge executed the bridge's own option combinations only: a later stage's new combinations (anchor with the joint scope, module freezes, selective flow head) would first run in the experiment itself.",
-    "VERIFIED", [C1, C2], "Each stage now has a stage smoke (2 steps of every new option combination on the real parent, judged by stage_smoke_check.py: anchor 0 then positive, margin terms and units, exact trainable groups for the scope, fixed-weight identity, no donor pass in controls) whose passing report is required evidence of the stage's gate; the gate refuses a stage whose required evidence is missing.",
+    "VERIFIED", [C1, C2, C3, C4, C5, C6ZF, C6ZH], "Each stage now has a stage smoke (2 steps of every new option combination on the real parent, judged by stage_smoke_check.py: anchor 0 then positive, margin terms and units, exact trainable groups for the scope, fixed-weight identity, no donor pass in controls) whose passing report is required evidence of the stage's gate; the gate refuses a stage whose required evidence is missing.",
     "stage_smoke_check.py, run_acq3_stage_smoke.sh (76a98f7)", [SS + "test_expected_paths_pass", SS + "test_inactive_or_wrong_paths_fail", AL + "test_a_stage_inherits_the_blocking_findings_and_evidence_of_the_stages_it_includes"], [], ["TESTS-WORKER", "TESTS-REPO"])
 add("OWN-22", OWN, "ledger edit 15:50", "MEDIUM", "process", "While editing the ledger source a finding (OWN-20) was dropped by a text replacement; the ledger still reported itself consistent.",
     "VERIFIED", [], "Caught before any commit by the finding count (116 instead of 117); restored from the committed source. A test now compares the ledger with every committed version of itself: an id that ever existed must still be there.",
@@ -431,9 +434,14 @@ add("LO-L1", LO, "ledger review: NA-I10", "MEDIUM", "documentation", "NA-I10 is 
 add("LO-L2", LO, "ledger review: classifications", "MEDIUM", "documentation", "NA-I12a / NQ-F10b (serial-gate race) and NA-D05 / LU-02 (worker deployment) block no stage; NA-I12c, OWN-20, LU-05, OWN-17 are VERIFIED / DEFERRED on evidence weaker than their descriptions.",
     "VERIFIED", [], "Accepted: the gate race and the worker findings now block the new stage W2_DEPLOY (LO-01, LO-02, LO-04..LO-08, LO-16, LO-17, LO-19, LO-20); NA-I12c, OWN-20 and LU-05 are re-opened through LO-03, LO-05 / LO-06 and LO-12, which block the stages they affect; OWN-17 through LO-13.",
     "ledger (this entry)", [AL + "test_no_finding_ever_disappears_from_the_ledger"], [], ["TESTS-REPO"])
+add("OWN-23", OWN, "overnight preparation 16:15", "HIGH", "queue / ops", "The lane workers run in a shell loop of four 12-hour runs: a lane ends for good when the loop is exhausted (possibly in the middle of the night; the restart of worker 1 at 15:20 consumed one run).",
+    "PATCHED", [], "Read in start_worker.sh. night_keeper.sh (cron, every 10 minutes, flock) starts the campaign lane's worker again when its session is gone, with the documented start_worker.sh, and changes nothing else.",
+    "cd312fa")
+add("OWN-24", OWN, "overnight preparation 16:10", "MEDIUM", "queue / ops", "The page-cache guard was not running on worker 2 (unified memory: large loads can freeze the machine).",
+    "PATCHED", [], "Seen in the process list; restarted with the documented command; night_keeper.sh restarts it when absent.", "cd312fa")
 
-STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER, W2]
-STAGE_INCLUDES = {C1: [R10, LATER], C2: [C1], C3: [C2], C4: [R10, LATER], C5: [C3]}
+STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER, W2, HYB, C6ZF, C6ZH, EXT, EXTW, C4D]
+STAGE_INCLUDES = {st: [R10, LATER] for st in NIGHT}       # amended 2026-12-10 16:30: stages independent of each other (OVERNIGHT_PLAN)
 EVIDENCE = {
     "TESTS-WORKER": {"kind": "tests", "where": "worker", "path": "runs/AUDIT-EVIDENCE/tests_worker.json"},
     "TESTS-REPO": {"kind": "tests", "where": "repo", "path": "runs/AUDIT-EVIDENCE/tests_repo.json"},
@@ -462,7 +470,29 @@ EVIDENCE = {
 STAGE_EVIDENCE = {R10: ["TESTS-WORKER", "TESTS-REPO", "SMOKE-H2", "SMOKE-F3W1", "SMOKE-F3W2", "CPU-HYBRID2", "CPU-FLAT2", "POWERCUT-HYBRID", "POWERCUT-LAST", "BRIDGE-ENTRIES",
                         "STRICT-W1", "STRICT-W2"],
                   READ: ["TESTS-REPO", "READOUT-ALL"],
-                  C1: ["STAGE-SMOKE-C1", "ARM-COMMANDS-C1"], C2: ["STAGE-SMOKE-C2", "ARM-COMMANDS-C2"]}
+                  C1: ["STAGE-SMOKE-C1", "ARM-COMMANDS-C1"], C2: ["STAGE-SMOKE-C2", "ARM-COMMANDS-C2"], C3: ["STAGE-SMOKE-C3", "ARM-COMMANDS-C3"],
+                  C4: ["STAGE-SMOKE-C4", "ARM-COMMANDS-C4"], C5: ["STAGE-SMOKE-C5", "ARM-COMMANDS-C5"], C6ZF: ["STAGE-SMOKE-C6ZF", "ARM-COMMANDS-C6ZF"],
+                  C6ZH: ["STAGE-SMOKE-C6ZH", "ARM-COMMANDS-C6ZH"], HYB: ["ARM-COMMANDS-HYB"], EXT: ["ARM-COMMANDS-EXT"], EXTW: ["ARM-COMMANDS-EXTW"]}
+for _st in (C3, C4, C5, C6ZF, C6ZH):
+    EVIDENCE[f"STAGE-SMOKE-{_st}"] = {"kind": "peer_run", "path": f"runs/AUDIT-EVIDENCE/stage_smoke_{_st}.json"}
+for _st in (C3, C4, C5, C6ZF, C6ZH, HYB, EXT, EXTW):
+    EVIDENCE[f"ARM-COMMANDS-{_st}"] = {"kind": "record", "sources_bound": True, "path": f"runs/AUDIT-EVIDENCE/arm_commands_{_st}.json"}
+# the same evidence seen from worker 2: its own runs are local there, worker 1's arrive under peer/ (peer_sync)
+_P = "peer/runs/"
+EVIDENCE_BY_WORKER = {"w2": {
+    "TESTS-REPO": {"path": "runs/AUDIT-EVIDENCE/tests_repo.json"}, "TESTS-WORKER": {"path": "runs/AUDIT-EVIDENCE/tests_worker.json"},
+    "SMOKE-H2": {"path": _P + "ACQ3-SMOKE-H2A/smoke.json", "config": _P + "ACQ3-SMOKE-H2A/train/config.json"},
+    "SMOKE-F3W1": {"path": _P + "ACQ3-SMOKE-F3A/smoke.json", "config": _P + "ACQ3-SMOKE-F3A/train/config.json"},
+    "SMOKE-F3W2": {"path": "runs/ACQ3-SMOKE-F3A/smoke.json", "config": "runs/ACQ3-SMOKE-F3A/train/config.json"},
+    "CPU-HYBRID2": {"path": _P + "ACQ3-CPURESUME-HYBRID2A/cpu_resume.json", "config": _P + "ACQ3-CPURESUME-HYBRID2A/train/config.json"},
+    "CPU-FLAT2": {"path": "runs/ACQ3-CPURESUME-FLAT2A/cpu_resume.json", "config": "runs/ACQ3-CPURESUME-FLAT2A/train/config.json"},
+    "POWERCUT-HYBRID": {"path": _P + "ACQ3-POWERCUT-HYBRID-MID/powercut.json", "config": _P + "ACQ3-POWERCUT-HYBRID-MID/train/config.json"},
+    "POWERCUT-LAST": {"path": _P + "ACQ3-POWERCUT-HYBRIDL-LAST/powercut_last.json", "config": _P + "ACQ3-POWERCUT-HYBRIDL-LAST/train/config.json"},
+    "STRICT-W1": {"path": _P + "AUDIT-EVIDENCE/strict_w1.json"}, "STRICT-W2": {"path": "runs/AUDIT-EVIDENCE/strict_w2.json"},
+    "SAMPLER-KEYS": {"path": _P + "AUDIT-EVIDENCE/sampler_keys.json"}, "ENDPOINTS": {"path": _P + "AUDIT-EVIDENCE/endpoints.json"},
+    "BRIDGE-ENTRIES": {"path": _P + "AUDIT-EVIDENCE/bridge_entries.json"}, "RECORDS": {"path": _P + "AUDIT-EVIDENCE/records.json"},
+    "READOUT-ALL": {"path": _P + "AUDIT-EVIDENCE/readout_check_all.json"},
+    "ARM-COMMANDS-EXT": {"path": "runs/AUDIT-EVIDENCE/arm_commands_EXT.json"}}}
 
 
 def _tool():
@@ -483,7 +513,7 @@ def main() -> int:
                           "own discovery": "VERIFICATION.md, ../20261209_r9_recovery/ACQ_READOUT.md"},
               "final_revision": {"sources_digest": DIGEST, "sources_file": "v3/SOURCES.sha256", "repo_commit": commit,
                                  "repo_tree_digest": AL_TOOL.tree_digest(str(HERE.parents[1]), ["scripts/queue_worker.py", "experiments/r9", "tests"])},
-              "stages": STAGES, "stage_includes": STAGE_INCLUDES, "stage_evidence": STAGE_EVIDENCE, "evidence": EVIDENCE, "findings": F}
+              "stages": STAGES, "stage_includes": STAGE_INCLUDES, "stage_evidence": STAGE_EVIDENCE, "evidence_by_worker": EVIDENCE_BY_WORKER, "evidence": EVIDENCE, "findings": F}
     (HERE / "AUDIT_LEDGER.json").write_text(json.dumps(ledger, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     rc = subprocess.run([sys.executable, str(TOOL), "check", str(HERE / "AUDIT_LEDGER.json")]).returncode
     subprocess.run([sys.executable, str(TOOL), "render", str(HERE / "AUDIT_LEDGER.json"), str(HERE / "AUDIT_LEDGER.md")], check=True)

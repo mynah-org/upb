@@ -12,8 +12,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "6dd4977",
-  "repo_tree_digest": "afa4505848880c8141a533701b4723a527a6e356e1d7f024ec53c4e1e9ca75ec"
+  "repo_commit": "cd312fa",
+  "repo_tree_digest": "42eb6fe48e6bd236b30c64fda01d0280ebc6cbf597f38f720dd31f484dd40f78"
  },
  "stages": [
   "R10_RELEASE",
@@ -24,25 +24,54 @@
   "C4",
   "C5",
   "LATER_ARMS",
-  "W2_DEPLOY"
+  "W2_DEPLOY",
+  "HYB",
+  "C6ZF",
+  "C6ZH",
+  "EXT",
+  "EXTW",
+  "C4_DONOR"
  ],
  "stage_includes": {
   "C1": [
    "R10_RELEASE",
    "LATER_ARMS"
   ],
+  "HYB": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
   "C2": [
-   "C1"
+   "R10_RELEASE",
+   "LATER_ARMS"
   ],
   "C3": [
-   "C2"
+   "R10_RELEASE",
+   "LATER_ARMS"
   ],
   "C4": [
    "R10_RELEASE",
    "LATER_ARMS"
   ],
   "C5": [
-   "C3"
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "C6ZF": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "C6ZH": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "EXT": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "EXTW": [
+   "R10_RELEASE",
+   "LATER_ARMS"
   ]
  },
  "stage_evidence": {
@@ -71,7 +100,98 @@
   "C2": [
    "STAGE-SMOKE-C2",
    "ARM-COMMANDS-C2"
+  ],
+  "C3": [
+   "STAGE-SMOKE-C3",
+   "ARM-COMMANDS-C3"
+  ],
+  "C4": [
+   "STAGE-SMOKE-C4",
+   "ARM-COMMANDS-C4"
+  ],
+  "C5": [
+   "STAGE-SMOKE-C5",
+   "ARM-COMMANDS-C5"
+  ],
+  "C6ZF": [
+   "STAGE-SMOKE-C6ZF",
+   "ARM-COMMANDS-C6ZF"
+  ],
+  "C6ZH": [
+   "STAGE-SMOKE-C6ZH",
+   "ARM-COMMANDS-C6ZH"
+  ],
+  "HYB": [
+   "ARM-COMMANDS-HYB"
+  ],
+  "EXT": [
+   "ARM-COMMANDS-EXT"
+  ],
+  "EXTW": [
+   "ARM-COMMANDS-EXTW"
   ]
+ },
+ "evidence_by_worker": {
+  "w2": {
+   "TESTS-REPO": {
+    "path": "runs/AUDIT-EVIDENCE/tests_repo.json"
+   },
+   "TESTS-WORKER": {
+    "path": "runs/AUDIT-EVIDENCE/tests_worker.json"
+   },
+   "SMOKE-H2": {
+    "path": "peer/runs/ACQ3-SMOKE-H2A/smoke.json",
+    "config": "peer/runs/ACQ3-SMOKE-H2A/train/config.json"
+   },
+   "SMOKE-F3W1": {
+    "path": "peer/runs/ACQ3-SMOKE-F3A/smoke.json",
+    "config": "peer/runs/ACQ3-SMOKE-F3A/train/config.json"
+   },
+   "SMOKE-F3W2": {
+    "path": "runs/ACQ3-SMOKE-F3A/smoke.json",
+    "config": "runs/ACQ3-SMOKE-F3A/train/config.json"
+   },
+   "CPU-HYBRID2": {
+    "path": "peer/runs/ACQ3-CPURESUME-HYBRID2A/cpu_resume.json",
+    "config": "peer/runs/ACQ3-CPURESUME-HYBRID2A/train/config.json"
+   },
+   "CPU-FLAT2": {
+    "path": "runs/ACQ3-CPURESUME-FLAT2A/cpu_resume.json",
+    "config": "runs/ACQ3-CPURESUME-FLAT2A/train/config.json"
+   },
+   "POWERCUT-HYBRID": {
+    "path": "peer/runs/ACQ3-POWERCUT-HYBRID-MID/powercut.json",
+    "config": "peer/runs/ACQ3-POWERCUT-HYBRID-MID/train/config.json"
+   },
+   "POWERCUT-LAST": {
+    "path": "peer/runs/ACQ3-POWERCUT-HYBRIDL-LAST/powercut_last.json",
+    "config": "peer/runs/ACQ3-POWERCUT-HYBRIDL-LAST/train/config.json"
+   },
+   "STRICT-W1": {
+    "path": "peer/runs/AUDIT-EVIDENCE/strict_w1.json"
+   },
+   "STRICT-W2": {
+    "path": "runs/AUDIT-EVIDENCE/strict_w2.json"
+   },
+   "SAMPLER-KEYS": {
+    "path": "peer/runs/AUDIT-EVIDENCE/sampler_keys.json"
+   },
+   "ENDPOINTS": {
+    "path": "peer/runs/AUDIT-EVIDENCE/endpoints.json"
+   },
+   "BRIDGE-ENTRIES": {
+    "path": "peer/runs/AUDIT-EVIDENCE/bridge_entries.json"
+   },
+   "RECORDS": {
+    "path": "peer/runs/AUDIT-EVIDENCE/records.json"
+   },
+   "READOUT-ALL": {
+    "path": "peer/runs/AUDIT-EVIDENCE/readout_check_all.json"
+   },
+   "ARM-COMMANDS-EXT": {
+    "path": "runs/AUDIT-EVIDENCE/arm_commands_EXT.json"
+   }
+  }
  },
  "evidence": {
   "TESTS-WORKER": {
@@ -174,6 +294,66 @@
    "kind": "record",
    "sources_bound": true,
    "path": "runs/AUDIT-EVIDENCE/arm_commands_C2.json"
+  },
+  "STAGE-SMOKE-C3": {
+   "kind": "peer_run",
+   "path": "runs/AUDIT-EVIDENCE/stage_smoke_C3.json"
+  },
+  "STAGE-SMOKE-C4": {
+   "kind": "peer_run",
+   "path": "runs/AUDIT-EVIDENCE/stage_smoke_C4.json"
+  },
+  "STAGE-SMOKE-C5": {
+   "kind": "peer_run",
+   "path": "runs/AUDIT-EVIDENCE/stage_smoke_C5.json"
+  },
+  "STAGE-SMOKE-C6ZF": {
+   "kind": "peer_run",
+   "path": "runs/AUDIT-EVIDENCE/stage_smoke_C6ZF.json"
+  },
+  "STAGE-SMOKE-C6ZH": {
+   "kind": "peer_run",
+   "path": "runs/AUDIT-EVIDENCE/stage_smoke_C6ZH.json"
+  },
+  "ARM-COMMANDS-C3": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_C3.json"
+  },
+  "ARM-COMMANDS-C4": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_C4.json"
+  },
+  "ARM-COMMANDS-C5": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_C5.json"
+  },
+  "ARM-COMMANDS-C6ZF": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_C6ZF.json"
+  },
+  "ARM-COMMANDS-C6ZH": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_C6ZH.json"
+  },
+  "ARM-COMMANDS-HYB": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_HYB.json"
+  },
+  "ARM-COMMANDS-EXT": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_EXT.json"
+  },
+  "ARM-COMMANDS-EXTW": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_EXTW.json"
   }
  },
  "findings": [
@@ -209,6 +389,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -238,6 +419,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -267,6 +449,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -293,6 +476,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -319,6 +503,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -338,7 +523,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "The cross-voice invariance term is a gated later direction (owner 2026-12-10), not an established solution.",
-   "mitigation": "No revision-3 arm can enable it; any re-introduction is a new finding with its own tests."
+   "mitigation": "No revision-3 arm can enable it; any re-introduction is a new finding with its own tests.",
+   "auto_verify": []
   },
   {
    "id": "RV-07",
@@ -357,7 +543,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "The bridge keeps the historical parent and data on purpose (matched comparison).",
-   "mitigation": "Frame caps are reported next to every arm; the trimmed parent (W2T) exists for later stages."
+   "mitigation": "Frame caps are reported next to every arm; the trimmed parent (W2T) exists for later stages.",
+   "auto_verify": []
   },
   {
    "id": "RV-08",
@@ -384,6 +571,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -411,6 +599,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -430,7 +619,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "The wrapped zero-weight arm was trained as the REPA baseline instead; no revision-3 stage uses the wrapper.",
-   "mitigation": "REPA and shuffled arms are compared with the wrapped zero arm only."
+   "mitigation": "REPA and shuffled arms are compared with the wrapped zero arm only.",
+   "auto_verify": []
   },
   {
    "id": "RV-11",
@@ -461,6 +651,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -495,6 +686,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -533,6 +725,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -574,6 +767,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -583,19 +777,28 @@
    "severity": "MEDIUM",
    "class": "check",
    "description": "The smoke cannot see whether history noise is really applied (only that it is configured).",
-   "status": "DEFERRED",
+   "status": "PATCHED",
    "blocks": [
     "C4"
    ],
-   "verification": "True: no telemetry field depends on the noise alone. The function is covered by a unit test with two mutations (noise ignored; noise on targets).",
-   "patch": "",
-   "regression_tests": [],
-   "mutation_tests": [],
+   "verification": "True: no telemetry field depends on the noise alone. Unit test with two mutations (noise ignored; noise on targets) pass on the final revision; the C4 stage smoke runs the same two steps with and without noise (same seed and data) and requires a different step-1 flow_diag with identical row draws: executed evidence that the noise reaches the model.",
+   "patch": "stage_smoke_check.py `noisechanges` (cd312fa)",
+   "regression_tests": [
+    "tests/test_objective3.py::test_history_noise_touches_inputs_only_and_only_in_training",
+    "tests/test_stage_smoke.py::test_history_noise_must_change_the_loss_against_its_reference_case"
+   ],
+   "mutation_tests": [
+    "mutation:history_noise_ignored",
+    "mutation:history_noise_corrupts_targets"
+   ],
    "execution_evidence": [],
    "overlaps": [],
    "regression_of": [],
-   "rationale": "History noise is not used by the bridge arms; it matters for stage C4 only.",
-   "mitigation": "Unit test and mutations pass on the final revision; C4 must add an execution check (a logged statistic of the noised history) before it starts."
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": [
+    "STAGE-SMOKE-C4"
+   ]
   },
   {
    "id": "NA-D04",
@@ -623,6 +826,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -650,7 +854,8 @@
    ],
    "regression_of": [],
    "rationale": "Owner 2026-12-10: deploy the worker only in a maintenance window with no active job; keep the serial gate protection until then.",
-   "mitigation": "Worker 2: serial_gate.py treats every final non-accepted dependency status as dead (NQ-F10, verified). Before deploying there: qdryrun.py on every lane, explicit HOLD of every entry it lists under would_start (17 historical wave entries today), then deploy and restart in a window with no running job."
+   "mitigation": "Worker 2: serial_gate.py treats every final non-accepted dependency status as dead (NQ-F10, verified). Before deploying there: qdryrun.py on every lane, explicit HOLD of every entry it lists under would_start (17 historical wave entries today), then deploy and restart in a window with no running job.",
+   "auto_verify": []
   },
   {
    "id": "NA-D06",
@@ -674,7 +879,8 @@
    ],
    "regression_of": [],
    "rationale": "No stage of the corrected campaign uses train3.py (all stages are acquisition runs).",
-   "mitigation": "main() exits before doing anything; it must be corrected, tested through train.main and smoked on a GPU, as new ledger work, before any parent training with revision 3."
+   "mitigation": "main() exits before doing anything; it must be corrected, tested through train.main and smoked on a GPU, as new ledger work, before any parent training with revision 3.",
+   "auto_verify": []
   },
   {
    "id": "NA-D07",
@@ -702,6 +908,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -732,6 +939,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -745,7 +953,7 @@
    "blocks": [
     "C5"
    ],
-   "verification": "Confirmed. --allow-existing-language added; teacher and student language lists compared. Never executed.",
+   "verification": "Confirmed. --allow-existing-language added; teacher and student language lists compared. First executed by the C5 stage smoke (continuation of R10-FLAT-A4K with the anchor and donor voice dropout 0.8: the smoke requires the known-language mode, anchor 0 then positive, dropped voices in the contrast pass).",
    "patch": "c324911",
    "regression_tests": [],
    "mutation_tests": [],
@@ -755,7 +963,10 @@
    ],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": [
+    "STAGE-SMOKE-C5"
+   ]
   },
   {
    "id": "NA-D09b",
@@ -777,6 +988,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -807,6 +1019,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -838,6 +1051,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -860,6 +1074,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -886,6 +1101,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -912,6 +1128,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -935,6 +1152,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -966,6 +1184,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -988,6 +1207,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1007,7 +1227,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NA-D13c",
@@ -1034,6 +1255,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1055,7 +1277,8 @@
    ],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NA-I03",
@@ -1066,9 +1289,9 @@
    "description": "The contrast pass always uses the clean history, never the history noise of the main batch.",
    "status": "OPEN",
    "blocks": [
-    "C4"
+    "C4_DONOR"
    ],
-   "verification": "Read: true by construction. Not examined as a design question yet.",
+   "verification": "Read: true by construction. It concerns a donor arm with history noise; the scheduled C4 arm is replay-only (no contrast pass), so this blocks only a future donor arm with history noise (stage C4_DONOR, not scheduled).",
    "patch": "",
    "regression_tests": [],
    "mutation_tests": [],
@@ -1076,7 +1299,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NA-I05",
@@ -1095,7 +1319,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "A CPU-sized toy of the real 24-layer model through main would be a second implementation to maintain.",
-   "mitigation": "The real model and the real LSD objective are exercised end to end by the GPU smokes (fixed-weight identity on distillation and skip steps, anchor, margin, both joint paths) and by the CPU resume / power-cut experiments through main."
+   "mitigation": "The real model and the real LSD objective are exercised end to end by the GPU smokes (fixed-weight identity on distillation and skip steps, anchor, margin, both joint paths) and by the CPU resume / power-cut experiments through main.",
+   "auto_verify": []
   },
   {
    "id": "NA-I09a",
@@ -1117,6 +1342,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1136,7 +1362,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "Wall-clock bookkeeping only.",
-   "mitigation": "Queue entries carry start and finish times; elapsed_s is excluded from every equality check."
+   "mitigation": "Queue entries carry start and finish times; elapsed_s is excluded from every equality check.",
+   "auto_verify": []
   },
   {
    "id": "NA-I09c",
@@ -1161,6 +1388,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1188,6 +1416,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1207,7 +1436,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NA-I12b",
@@ -1226,7 +1456,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "Writing EXPECT specs for every job kind is new infrastructure, excluded by the owner for this phase.",
-   "mitigation": "Each entry's result file status decides PASS; the bridge's gates go through wait_files.sh (status-checked) and through the ledger gate; evaluation preflights test the checkpoint file."
+   "mitigation": "Each entry's result file status decides PASS; the bridge's gates go through wait_files.sh (status-checked) and through the ledger gate; evaluation preflights test the checkpoint file.",
+   "auto_verify": []
   },
   {
    "id": "NA-I12c",
@@ -1256,6 +1487,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1275,7 +1507,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NA-I13a",
@@ -1301,6 +1534,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1320,7 +1554,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "Declared design difference of the corrected margin, stated in the bridge entries' hypothesis; not a defect.",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NA-I13c",
@@ -1346,6 +1581,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1371,6 +1607,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1392,7 +1629,8 @@
    ],
    "regression_of": [],
    "rationale": "The standard-mode tables are unaffected and are the ones cited.",
-   "mitigation": "Content columns of the --no-capped variant are not to be cited (recorded in VERIFICATION.md and ACQ_READOUT)."
+   "mitigation": "Content columns of the --no-capped variant are not to be cited (recorded in VERIFICATION.md and ACQ_READOUT).",
+   "auto_verify": []
   },
   {
    "id": "NQ-F03",
@@ -1428,6 +1666,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1449,7 +1688,8 @@
    ],
    "regression_of": [],
    "rationale": "train3.py is not used by any stage.",
-   "mitigation": "It refuses to run."
+   "mitigation": "It refuses to run.",
+   "auto_verify": []
   },
   {
    "id": "NQ-F05",
@@ -1476,6 +1716,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1495,7 +1736,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NQ-F07",
@@ -1516,7 +1758,8 @@
    ],
    "regression_of": [],
    "rationale": "train3.py is not used by any stage.",
-   "mitigation": "It refuses to run."
+   "mitigation": "It refuses to run.",
+   "auto_verify": []
   },
   {
    "id": "NQ-F08",
@@ -1535,7 +1778,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "Not a defect; the second reviewer agrees. The `or 0.0` was removed so that a None would now raise.",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NQ-F09",
@@ -1554,7 +1798,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NQ-F10",
@@ -1585,6 +1830,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1607,7 +1853,8 @@
    ],
    "regression_of": [],
    "rationale": "On the serial machine every entry is released by the gate only; a second releaser does not exist.",
-   "mitigation": "Two quiet ticks before a release; entries are added HELD with the gate tag. To be closed together with the worker deployment (NA-D05)."
+   "mitigation": "Two quiet ticks before a release; entries are added HELD with the gate tag. To be closed together with the worker deployment (NA-D05).",
+   "auto_verify": []
   },
   {
    "id": "NQ-F11",
@@ -1633,6 +1880,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1656,7 +1904,10 @@
    ],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": [
+    "STAGE-SMOKE-C5"
+   ]
   },
   {
    "id": "NQ-F13",
@@ -1675,7 +1926,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "Not a defect here; replaced by an explicit test anyway (second reviewer agrees).",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NQ-F14",
@@ -1694,7 +1946,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NQ-F15",
@@ -1715,7 +1968,8 @@
    ],
    "regression_of": [],
    "rationale": "train3.py is not used by any stage.",
-   "mitigation": "It refuses to run."
+   "mitigation": "It refuses to run.",
+   "auto_verify": []
   },
   {
    "id": "NQ-F16",
@@ -1744,6 +1998,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1763,7 +2018,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NQ-F18",
@@ -1790,6 +2046,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1809,7 +2066,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NQ-F20",
@@ -1837,6 +2095,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1863,6 +2122,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1899,6 +2159,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1925,6 +2186,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1949,6 +2211,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -1970,7 +2233,8 @@
    ],
    "regression_of": [],
    "rationale": "The printed header states that d and its interval are over pair units; edited / control are descriptive.",
-   "mitigation": "Conclusions use d and its unit bootstrap only."
+   "mitigation": "Conclusions use d and its unit bootstrap only.",
+   "auto_verify": []
   },
   {
    "id": "NQ-F25",
@@ -1997,6 +2261,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2024,6 +2289,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2054,6 +2320,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2082,6 +2349,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2103,7 +2371,8 @@
    ],
    "regression_of": [],
    "rationale": "train3.py is not used by any stage.",
-   "mitigation": "It refuses to run."
+   "mitigation": "It refuses to run.",
+   "auto_verify": []
   },
   {
    "id": "NQ-F30",
@@ -2122,7 +2391,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NQ-F31",
@@ -2141,7 +2411,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "NQ-F32",
@@ -2162,7 +2433,8 @@
    ],
    "regression_of": [],
    "rationale": "No checkpoint can be written partially any more; the report is harmless.",
-   "mitigation": "None needed."
+   "mitigation": "None needed.",
+   "auto_verify": []
   },
   {
    "id": "NQ-F33",
@@ -2183,7 +2455,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LU-01",
@@ -2218,6 +2491,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2240,7 +2514,8 @@
    ],
    "regression_of": [],
    "rationale": "Owner 2026-12-10: deploy the worker only in a maintenance window.",
-   "mitigation": "See NA-D05."
+   "mitigation": "See NA-D05.",
+   "auto_verify": []
   },
   {
    "id": "LU-03",
@@ -2264,6 +2539,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2292,6 +2568,7 @@
    ],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2322,6 +2599,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2341,7 +2619,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "Reproducibility of the reference is the control the experiment needs, and it is measured; a non-reproducible rerun would make the verdict INCONCLUSIVE, not a pass.",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LU-06",
@@ -2367,6 +2646,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2394,6 +2674,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2415,7 +2696,8 @@
    ],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LU-09",
@@ -2436,7 +2718,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LU-P02",
@@ -2457,7 +2740,8 @@
    ],
    "regression_of": [],
    "rationale": "Standard-mode tables are the ones cited.",
-   "mitigation": "--no-capped content columns are not cited."
+   "mitigation": "--no-capped content columns are not cited.",
+   "auto_verify": []
   },
   {
    "id": "LU-P10",
@@ -2478,7 +2762,8 @@
    ],
    "regression_of": [],
    "rationale": "Single releaser on the serial machine.",
-   "mitigation": "See NQ-F10b."
+   "mitigation": "See NQ-F10b.",
+   "auto_verify": []
   },
   {
    "id": "LU-P24",
@@ -2500,7 +2785,8 @@
    ],
    "regression_of": [],
    "rationale": "See NQ-F24b.",
-   "mitigation": "See NQ-F24b."
+   "mitigation": "See NQ-F24b.",
+   "auto_verify": []
   },
   {
    "id": "LU-P32",
@@ -2521,7 +2807,8 @@
    ],
    "regression_of": [],
    "rationale": "Harmless.",
-   "mitigation": "None needed."
+   "mitigation": "None needed.",
+   "auto_verify": []
   },
   {
    "id": "LU-D4",
@@ -2545,6 +2832,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2570,6 +2858,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2599,6 +2888,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2626,6 +2916,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2659,6 +2950,7 @@
    ],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2689,6 +2981,7 @@
    ],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2715,6 +3008,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2741,6 +3035,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2767,6 +3062,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2794,6 +3090,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2821,6 +3118,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2847,6 +3145,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2866,7 +3165,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "Owner 2026-12-10: thresholds are not relaxed retrospectively.",
-   "mitigation": "A failure on the cap alone is recorded as a failure; a replacement criterion (several resumes from one checkpoint against several straight runs) would be validated separately before use."
+   "mitigation": "A failure on the cap alone is recorded as a failure; a replacement criterion (several resumes from one checkpoint against several straight runs) would be validated separately before use.",
+   "auto_verify": []
   },
   {
    "id": "OWN-13",
@@ -2888,6 +3188,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2909,7 +3210,8 @@
    ],
    "regression_of": [],
    "rationale": "A GPU-only defect cannot be excluded without deterministic CUDA execution, which is a separate experiment.",
-   "mitigation": "The GPU smoke bounds its size: equal CUDA generator states, optimiser step counts and structure, tensors within 3x the straight-run spread and 5 % of an lr step, every logged term within the spread. Proposed, not run: 6 vs 3+3 steps with torch.use_deterministic_algorithms."
+   "mitigation": "The GPU smoke bounds its size: equal CUDA generator states, optimiser step counts and structure, tensors within 3x the straight-run spread and 5 % of an lr step, every logged term within the spread. Proposed, not run: 6 vs 3+3 steps with torch.use_deterministic_algorithms.",
+   "auto_verify": []
   },
   {
    "id": "OWN-15",
@@ -2928,7 +3230,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "OWN-16",
@@ -2954,6 +3257,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -2973,7 +3277,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "Deploying the repository test tree to the workers is new infrastructure.",
-   "mitigation": "The repository evidence file records the commit and the tests; the gate requires that commit to be the ledger's."
+   "mitigation": "The repository evidence file records the commit and the tests; the gate requires that commit to be the ledger's.",
+   "auto_verify": []
   },
   {
    "id": "OWN-18",
@@ -3002,6 +3307,7 @@
    ],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -3021,7 +3327,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "Changing eval_terms changes the pinned trainer revision and would require the whole preflight again, for a logging convenience.",
-   "mitigation": "Dev terms logged by the trainer are compared only between runs of equal batch size; comparisons across arms use retro_terms.py (one fixed batching for every checkpoint). Stated in ACQ_READOUT 15:25."
+   "mitigation": "Dev terms logged by the trainer are compared only between runs of equal batch size; comparisons across arms use retro_terms.py (one fixed batching for every checkpoint). Stated in ACQ_READOUT 15:25.",
+   "auto_verify": []
   },
   {
    "id": "OWN-20",
@@ -3046,7 +3353,8 @@
     "NA-D05"
    ],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "OWN-21",
@@ -3058,7 +3366,12 @@
    "status": "VERIFIED",
    "blocks": [
     "C1",
-    "C2"
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6ZF",
+    "C6ZH"
    ],
    "verification": "Each stage now has a stage smoke (2 steps of every new option combination on the real parent, judged by stage_smoke_check.py: anchor 0 then positive, margin terms and units, exact trainable groups for the scope, fixed-weight identity, no donor pass in controls) whose passing report is required evidence of the stage's gate; the gate refuses a stage whose required evidence is missing.",
    "patch": "stage_smoke_check.py, run_acq3_stage_smoke.sh (76a98f7)",
@@ -3076,6 +3389,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -3100,6 +3414,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -3125,7 +3440,8 @@
    ],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-02",
@@ -3148,7 +3464,8 @@
     "NA-D05"
    ],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-03",
@@ -3178,6 +3495,7 @@
    ],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -3199,7 +3517,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-05",
@@ -3222,7 +3541,8 @@
     "OWN-20"
    ],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-06",
@@ -3245,7 +3565,8 @@
     "OWN-20"
    ],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-07",
@@ -3268,7 +3589,8 @@
    ],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-08",
@@ -3297,6 +3619,7 @@
    ],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -3316,7 +3639,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "No entry of the corrected campaign uses `requires`.",
-   "mitigation": "Campaign entries use `depends` only; a `requires` block stays visible as BLOCKED and needs a manual retry."
+   "mitigation": "Campaign entries use `depends` only; a `requires` block stays visible as BLOCKED and needs a manual retry.",
+   "auto_verify": []
   },
   {
    "id": "LO-10",
@@ -3335,7 +3659,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-11",
@@ -3354,7 +3679,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "The launcher is part of the pinned revision. A checkpoint file only appears through write-to-temporary, fsync, rename (verified by the power-cut runs), so a torn .pt under the final name needs a storage fault; a corrupt file fails torch.load and the job fails closed.",
-   "mitigation": "Recorded for the next revision of the launcher (use the index digest as qrecover.py does)."
+   "mitigation": "Recorded for the next revision of the launcher (use the index digest as qrecover.py does).",
+   "auto_verify": []
   },
   {
    "id": "LO-12",
@@ -3385,6 +3711,7 @@
    ],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -3416,6 +3743,7 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
@@ -3435,7 +3763,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "The queue entry itself carries the outcome; the registry is a secondary log.",
-   "mitigation": "None added."
+   "mitigation": "None added.",
+   "auto_verify": []
   },
   {
    "id": "LO-15",
@@ -3454,7 +3783,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-16",
@@ -3475,7 +3805,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-17",
@@ -3496,7 +3827,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-18",
@@ -3515,7 +3847,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "No campaign entry forms a cycle; entries are generated in dependency order.",
-   "mitigation": "check of new entries by qdryrun before release."
+   "mitigation": "check of new entries by qdryrun before release.",
+   "auto_verify": []
   },
   {
    "id": "LO-19",
@@ -3536,7 +3869,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-20",
@@ -3557,7 +3891,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-21",
@@ -3576,7 +3911,8 @@
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-L1",
@@ -3598,7 +3934,8 @@
    ],
    "regression_of": [],
    "rationale": "The owner fixed the wording of this residual (2026-12-10: consistent with CUDA nondeterminism, GPU-only restoration defects not conclusively excluded) and authorised the bridge and the later stages with it stated. It is carried in every record as unresolved, not as verified.",
-   "mitigation": ""
+   "mitigation": "",
+   "auto_verify": []
   },
   {
    "id": "LO-L2",
@@ -3622,7 +3959,48 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": [],
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-23",
+   "source": "own discovery",
+   "source_ref": "overnight preparation 16:15",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "The lane workers run in a shell loop of four 12-hour runs: a lane ends for good when the loop is exhausted (possibly in the middle of the night; the restart of worker 1 at 15:20 consumed one run).",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Read in start_worker.sh. night_keeper.sh (cron, every 10 minutes, flock) starts the campaign lane's worker again when its session is gone, with the documented start_worker.sh, and changes nothing else.",
+   "patch": "cd312fa",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "OWN-24",
+   "source": "own discovery",
+   "source_ref": "overnight preparation 16:10",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "The page-cache guard was not running on worker 2 (unified memory: large loads can freeze the machine).",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Seen in the process list; restarted with the documented command; night_keeper.sh restarts it when absent.",
+   "patch": "cd312fa",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
   }
  ]
 }
