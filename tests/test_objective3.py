@@ -12,7 +12,8 @@ from torch import nn  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 from upbn import objective3 as O  # noqa: E402
-from upbn.acquire3 import ClipStats, fresh_encoder, module_list, set_scope  # noqa: E402
+from upbn.acquire3 import ClipStats, fresh_encoder, module_list, module_params, set_scope, truncate_log  # noqa: E402
+from upbn import acquire3 as A3  # noqa: E402
 from upbn.encoder import UPBEncoder  # noqa: E402
 from upbn.train import assemble, collate  # noqa: E402
 
@@ -72,6 +73,7 @@ class Flow(nn.Module):
                 nn.init.zeros_(m.weight); nn.init.zeros_(m.bias)
         self._skip_rng = torch.Generator().manual_seed(0)
         self.calls = 0
+        self.p_equal = 0.75
 
     def sample_t(self, x):
         return torch.sigmoid(torch.randn_like(x[..., :1]) + 0.4)
@@ -129,9 +131,15 @@ def test_fixed_weight_is_constant_whatever_the_stored_values():
 
 def test_flow_loss_gets_no_gradient_from_the_weight_and_logs_unweighted_terms():
     model, enc, batch = world()
-    O.fix_flow_weight(model)
+    with torch.no_grad():
+        model.flow.w_s_t[2].bias.fill_(0.0752)                 # a drifted stored weight, as in the revision-2 parents:
+    O.fix_flow_weight(model)                                   # without this call the identity below does not hold
     model.eval()                                               # the distillation term is always computed in eval
     loss, m = O.native_loss3(model, enc, batch, assemble=assemble)
+    loss.backward()
+    assert not list(model.flow.parameters())                   # nothing of the loss weight can take a gradient
+    assert all(not b.requires_grad and b.grad is None for b in model.flow.w_s_t.buffers())
+    assert float(model.flow.state_dict()["w_s_t.2.bias"]) == pytest.approx(0.0752)   # stored value kept, inert
     assert {"flow", "eos", "flow_diag", "flow_distill", "total"} <= set(m) and m["flow_distill"] is not None
     assert abs(m["total"] - (m["flow"] + 0.1 * m["eos"])) < 1e-6
     assert abs(m["flow"] - (0.75 * m["flow_diag"] + 0.25 * m["flow_distill"])) < 1e-5   # weight exactly 1, offset 0
@@ -235,9 +243,23 @@ def test_history_noise_touches_inputs_only_and_only_in_training():
     torch.manual_seed(2); _, a = O.native_loss3(model, enc, batch, assemble=assemble)
     torch.manual_seed(2); _, b = O.native_loss3(model, enc, batch, assemble=assemble, history_noise=0.5)
     assert a == b
-    model.train()
-    torch.manual_seed(2); _, c = O.native_loss3(model, enc, batch, assemble=assemble, history_noise=0.5)
-    assert c["total"] != a["total"]
+    seen = {}
+    original = model.flow.loss
+
+    def spy(v_t, x_0, x_1):
+        seen.setdefault("targets", []).append(x_1.detach().clone())
+        return original(v_t, x_0, x_1)
+
+    model.flow.loss = spy
+    model.train(); enc.eval()                                  # encoder dropout off: the only difference is the noise
+    out = []
+    for noise in (0.0, 0.5):
+        torch.manual_seed(2); model.flow._skip_rng.manual_seed(0)
+        out.append(O.native_loss3(model, enc, batch, assemble=assemble, history_noise=noise)[1])
+    assert out[0]["total"] != out[1]["total"]                  # same draws elsewhere: the noise alone changes the loss
+    fl = model.flow_lm
+    clean = ((batch["latents"] - fl.emb_mean) / fl.emb_std)[batch["mask"]].float()
+    assert len(seen["targets"]) == 2 and all(torch.equal(t, clean) for t in seen["targets"])   # targets never noised
 
 
 # --- scope and telemetry ---------------------------------------------------------------------------------------------
@@ -303,3 +325,106 @@ def test_adding_a_language_to_the_student_leaves_the_parent_configuration_loadab
     teacher = fresh_encoder(cfg_json, state)                    # strict load: fails if the configuration grew
     teacher.add_language("zz")
     assert teacher.lang_film.w.shape == student.lang_film.w.shape
+
+
+def test_contrast_margin_is_in_objective_units():
+    # audit D-10: the margin must be on p_equal * flow_diag (the main loss's flow_diag term at the fixed weight)
+    model, enc, batch = world()
+    O.fix_flow_weight(model)
+    twin = dict(batch["pack"]); twin["features"] = batch["pack"]["features"].roll(1, 0)
+    torch.manual_seed(5); _, a = O.contrast_terms3(model, enc, batch, twin, assemble=assemble, margin=0.05)
+    assert a["twin_scale"] == 0.75 and a["twin_gap"] == pytest.approx(0.75 * a["twin_gap_diag"], rel=1e-5)
+    model.flow.p_equal = 0.5
+    torch.manual_seed(5); _, b = O.contrast_terms3(model, enc, batch, twin, assemble=assemble, margin=0.05)
+    assert b["twin_gap_diag"] == pytest.approx(a["twin_gap_diag"], rel=1e-5) and b["twin_gap"] == pytest.approx(0.5 * b["twin_gap_diag"], rel=1e-5)
+
+
+def test_contrast_refuses_a_twin_with_other_segment_counts():
+    model, enc, batch = world()
+    twin = dict(batch["pack"]); twin["lengths"] = batch["pack"]["lengths"] - 1
+    with pytest.raises(ValueError):
+        O.contrast_terms3(model, enc, batch, twin, assemble=assemble, margin=0.05)
+
+
+class _DropLayer(nn.Module):
+    def __init__(self, inner):
+        super().__init__(); self.inner = inner
+
+    def forward(self, x, *a, **k):
+        return torch.nn.functional.dropout(self.inner(x, *a, **k), 0.5, self.training)
+
+
+def test_backbone_dropout_is_shared_between_twins_and_with_the_anchor_teacher():
+    # audit D-10 / item 4: latent desynchronisation if the backbone ever has a stochastic layer
+    model, enc, batch = world()
+    O.fix_flow_weight(model)
+    model.flow_lm.transformer = _DropLayer(model.flow_lm.transformer)
+    model.train(); enc.train()
+    torch.manual_seed(3)
+    _, c = O.contrast_terms3(model, enc, batch, batch["pack"], assemble=assemble, margin=0.05, voice_dropout=0.5)
+    assert c["twin_gap"] == 0.0
+    teacher, t_enc = copy.deepcopy(model), copy.deepcopy(enc)
+    teacher.train(); t_enc.train()
+    rows = torch.ones(batch["latents"].shape[0], dtype=torch.bool)
+    torch.manual_seed(4)
+    _, m = O.native_loss3(model, enc, batch, assemble=assemble, text_dropout=0.3, voice_dropout=0.3, history_noise=0.2,
+                          anchor={"model": teacher, "enc": t_enc, "rows": rows, "z_weight": 1.0, "eos_weight": 1.0})
+    assert m["anchor_z"] == 0.0 and m["anchor_eos"] == 0.0
+
+
+def test_fixed_weight_converts_parameters_at_any_depth_and_on_the_module_itself():
+    class Odd(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.scale = nn.Parameter(torch.ones(1))
+            self.inner = nn.Sequential(nn.Sequential(nn.Linear(2, 2)), nn.Linear(2, 1))
+
+    model, _, _ = world()
+    model.flow.w_s_t = Odd()
+    keys = set(model.flow.state_dict())
+    O.fix_flow_weight(model)
+    assert not list(model.flow.parameters()) and set(model.flow.state_dict()) == keys
+
+
+def test_bos_module_covers_both_bos_tensors_and_absent_ones_are_tolerated():
+    fl = nn.Module()
+    fl.bos_emb, fl.bos_before_voice = nn.Parameter(torch.zeros(2)), nn.Parameter(torch.zeros(3))
+    assert {id(p) for p in module_params(fl, "bos")} == {id(fl.bos_emb), id(fl.bos_before_voice)}
+    del fl.bos_before_voice
+    assert [id(p) for p in module_params(fl, "bos")] == [id(fl.bos_emb)]
+    with pytest.raises(SystemExit):
+        module_params(nn.Module(), "bos")
+
+
+def test_clip_statistics_survive_a_checkpoint():
+    c = ClipStats(1.0); c.add("backbone", 2.0); c.add("backbone", 0.5)
+    d = ClipStats(1.0); d.load(c.state())
+    assert d.report() == c.report() == {"backbone": {"steps": 2, "clipped_share": 0.5, "max_norm": 2.0}}
+
+
+def test_log_lines_beyond_the_resumed_checkpoint_are_set_aside(tmp_path):
+    import json
+    log = tmp_path / "train_telemetry.jsonl"
+    log.write_text("".join(json.dumps({"step": s}) + "\n" for s in (1, 2, 3, 4, 5)))
+    assert truncate_log(log, 3) == 2
+    assert [json.loads(x)["step"] for x in log.read_text().splitlines()] == [1, 2, 3]
+    assert [json.loads(x)["step"] for x in (tmp_path / "train_telemetry.jsonl.after_step_000003").read_text().splitlines()] == [4, 5]
+    assert truncate_log(log, 3) == 0 and truncate_log(tmp_path / "absent.jsonl", 3) == 0
+
+
+def test_fresh_run_refuses_a_non_empty_directory_before_touching_anything(tmp_path):
+    out = tmp_path / "train"; out.mkdir(); (out / "train_telemetry.jsonl").write_text("{}\n")
+    argv = ["--parent", str(tmp_path / "p" / "x.pt"), "--model-dir", "m", "--pocket-root", "r", "--donor-manifest", "d",
+            "--donor-dev-manifest", "d", "--donor-language", "kab", "--replay-manifest", "r", "--replay-dev-manifest", "r",
+            "--out", str(out), "--scope", "joint", "--device", "cpu"]
+    with pytest.raises(SystemExit, match="non-empty"):
+        A3.main(argv)
+    assert sorted(p.name for p in out.iterdir()) == ["train_telemetry.jsonl"]
+
+
+def test_anchor_without_replay_rows_is_refused(tmp_path):
+    argv = ["--parent", str(tmp_path / "p" / "x.pt"), "--model-dir", "m", "--pocket-root", "r", "--donor-manifest", "d",
+            "--donor-dev-manifest", "d", "--donor-language", "kab", "--replay-manifest", "r", "--replay-dev-manifest", "r",
+            "--out", str(tmp_path / "o"), "--scope", "joint", "--device", "cpu", "--donor-share", "1.0", "--anchor-z-weight", "0.5"]
+    with pytest.raises(SystemExit, match="replay rows"):
+        A3.main(argv)

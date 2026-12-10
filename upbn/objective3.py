@@ -40,11 +40,16 @@ class FixedLogVar(nn.Module):
     def __init__(self, old: nn.Module, value: float = REFERENCE_LOGVAR):
         super().__init__()
         self.value = float(value)
-        for name, child in old.named_children():
-            for pname in list(child._parameters):
-                t = child._parameters.pop(pname)
+        for module in old.modules():                           # any depth: no parameter of the old network survives
+            holder = self if module is old else module         # tensors held by the old module itself move here
+            for pname in list(module._parameters):
+                t = module._parameters.pop(pname)
                 if t is not None:
-                    child.register_buffer(pname, t.detach().clone())
+                    holder.register_buffer(pname, t.detach().clone())
+        for pname, t in list(old._buffers.items()):
+            if t is not None and pname not in self._buffers:
+                self.register_buffer(pname, t)
+        for name, child in old.named_children():
             self.add_module(name, child)
 
     def forward(self, input: torch.Tensor, *rest: torch.Tensor) -> torch.Tensor:  # noqa: A002
@@ -100,7 +105,8 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
     optional noise on the teacher-forced audio history (inputs only, targets clean) and an optional function-space
     anchor: anchor = {"model": frozen, "enc": frozen, "rows": bool (B,), "z_weight": w, "eos_weight": w}.
     `voice_dropout_rows` (B,) gives each row its own voice-dropout probability (donor rows against replay rows); it
-    consumes the same random draw as the scalar, so switching it on does not shift the random stream."""
+    consumes the same random draw as the scalar whenever the scalar would draw, and one draw when only the per-row
+    probabilities are non-zero."""
     from functools import partial
 
     fl = model.flow_lm
@@ -112,7 +118,7 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
         keep_text = keep_voice = torch.zeros(B, dtype=torch.bool)
     else:
         keep_text = torch.rand(B) >= text_dropout if text_dropout > 0 else torch.ones(B, dtype=torch.bool)
-        if voice_dropout_rows is not None:
+        if voice_dropout_rows is not None and (voice_dropout > 0 or bool((voice_dropout_rows > 0).any())):
             keep_voice = torch.rand(B) >= voice_dropout_rows.to(torch.float32).cpu()
         else:
             keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)
@@ -120,6 +126,7 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
     if history_noise > 0 and model.training:
         history = normalized + history_noise * torch.randn_like(normalized) * batch["mask"].unsqueeze(-1)
     lens, voice, vframes = batch["pack"]["lengths"], batch["voice"], batch["voice_frames"]
+    body_rng = rng_snapshot(normalized.device)                 # for the anchor teacher: same draws in the backbone too
     x, prefix = assemble(fl, history, text_emb, lens, voice, vframes, keep_text, keep_voice)
     z = _backbone_z(fl, x, prefix, T)
     mask = batch["mask"]
@@ -140,6 +147,7 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
         with torch.no_grad():
             rng_restore(enc_rng)                               # the frozen encoder sees the same dropout draws
             t_emb = anchor["enc"](batch["pack"])
+            rng_restore(body_rng)                              # and the same draws in the backbone, if it has any
             tx, tprefix = assemble(anchor["model"].flow_lm, history, t_emb, lens, voice, vframes, keep_text, keep_voice)
             tz = _backbone_z(anchor["model"].flow_lm, tx, tprefix, T)
             t_logits = anchor["model"].flow_lm.out_eos(tz).squeeze(-1)
@@ -188,7 +196,15 @@ def frame_selection(z_true: torch.Tensor, z_twin: torch.Tensor, mask: torch.Tens
 
 def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margin: float, voice_dropout: float = 0.0,
                     frame_frac: float = 0.0) -> tuple[torch.Tensor, dict]:
-    """Hinge on (twin error - true error) per row, flow_diag only, everything random shared between the two texts."""
+    """Hinge on (twin error - true error) per row, flow_diag only, everything random shared between the two texts.
+
+    Units. The errors are multiplied by the flow objective's own weight of the flow_diag term (`model.flow.p_equal`,
+    0.75 in the base recipe), so margin and weight mean what they mean in the main loss at the fixed loss weight
+    (flow = p_equal * flow_diag on the steps without self-distillation). The revision-2 margin was computed on
+    that weighted loss (times exp of the drifting log-variance, about 0.80-0.81 in all); the first revision-3
+    version used the bare per-dimension error, i.e. a margin about 1.25 times looser in flow_diag units and a
+    gradient 1.24-1.33 times larger than revision 2 at the same options (implementation audit 2026-12-10, D-10).
+    `twin_gap_diag` reports the gap in bare flow_diag units."""
     fl = model.flow_lm
     normalized = (batch["latents"] - fl.emb_mean) / fl.emb_std
     B, Ta, _ = normalized.shape
@@ -200,24 +216,33 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
     rng_restore(state)
     twin_emb = enc(twin_pack)
     lens = batch["pack"]["lengths"]
+    if not torch.equal(lens, twin_pack["lengths"]):
+        raise ValueError("true and twin texts must have the same segment counts")
 
     def run(emb):
         x, prefix = assemble(fl, normalized, emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
         return _backbone_z(fl, x, prefix, Ta)
 
-    z_true, z_twin = run(true_emb), run(twin_emb)
+    body = rng_snapshot(dev)
+    z_true = run(true_emb)
+    rng_restore(body)                                          # same draws in the backbone for the twin, if it has any
+    z_twin = run(twin_emb)
     mask = batch["mask"]
     sel = frame_selection(z_true, z_twin, mask, frame_frac)
     target = normalized[sel].float()
     noise = torch.randn_like(target)
     t = model.flow.sample_t(target)
+    head = rng_snapshot(dev)
     e_true = flow_diag_frames(model, z_true[sel].float(), target, noise, t)
+    rng_restore(head)
     e_twin = flow_diag_frames(model, z_twin[sel].float(), target, noise, t)
+    scale = float(getattr(model.flow, "p_equal", 1.0))
     rows = torch.arange(B, device=dev)[:, None].expand_as(sel)[sel]
     count = sel.sum(1).clamp_min(1)
-    gap = torch.zeros(B, device=dev, dtype=e_true.dtype).index_add_(0, rows, e_twin - e_true) / count
+    gap = scale * torch.zeros(B, device=dev, dtype=e_true.dtype).index_add_(0, rows, e_twin - e_true) / count
     twin = F.relu(margin - gap).mean()
-    return twin, {"twin_gap": float(gap.mean().detach()), "twin": float(twin.detach()),
+    return twin, {"twin_gap": float(gap.mean().detach()), "twin_gap_diag": float(gap.mean().detach()) / scale,
+                  "twin_scale": scale, "twin": float(twin.detach()),
                   "twin_active": float((gap.detach() < margin).float().mean()),
                   "twin_frames": float(sel.sum()) / max(float(mask.sum()), 1.0),
                   "twin_dropped_voice": int((~keep_voice).sum())}

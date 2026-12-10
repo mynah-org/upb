@@ -47,8 +47,16 @@ from upbn import train as T  # noqa: E402
 from upbn.acquire import parse_layers, twin_text  # noqa: E402
 from upbn.encoder import build_encoder  # noqa: E402
 
-MODULES = {"flow_net": "flow_net", "input_linear": "input_linear", "out_norm": "out_norm", "out_eos": "out_eos",
-           "speaker_proj": "speaker_proj_weight", "bos": "bos_emb"}
+MODULES = {"flow_net": ("flow_net",), "input_linear": ("input_linear",), "out_norm": ("out_norm",), "out_eos": ("out_eos",),
+           "speaker_proj": ("speaker_proj_weight",), "bos": ("bos_emb", "bos_before_voice")}
+# arguments that define the experiment: a resume must carry the same values as the checkpoint it continues
+RESUME_LOCKED = ("parent_weights", "donor_language", "init_language_from", "replay_languages", "exclude_donor_segments",
+                 "max_donor_rows", "max_replay_rows", "max_dev_rows", "replay_stratified", "scope", "selective_layers", "selective_modules",
+                 "freeze_modules", "steps", "batch_size", "donor_share", "contrast_batch", "twin_pairs", "twin_weight",
+                 "twin_margin", "twin_frame_frac", "anchor_z_weight", "anchor_eos_weight", "history_noise",
+                 "flow_batch_multiplier", "text_dropout", "voice_dropout", "donor_voice_dropout", "lr_backbone",
+                 "lr_encoder", "lr_min_ratio", "warmup", "weight_decay", "clip", "ema_decay", "eos_weight", "eval_every",
+                 "seed", "eval_seed", "max_seconds", "prompt_seconds", "allow_existing_language")
 
 
 def parse(argv=None) -> argparse.Namespace:
@@ -60,6 +68,9 @@ def parse(argv=None) -> argparse.Namespace:
     p.add_argument("--donor-manifest", type=Path, required=True)
     p.add_argument("--donor-dev-manifest", type=Path, required=True)
     p.add_argument("--donor-language", required=True)
+    p.add_argument("--allow-existing-language", action="store_true",
+                   help="continue from a parent that already has the donor language (consolidation stage); "
+                        "without it such a parent is refused")
     p.add_argument("--init-language-from", default="")
     p.add_argument("--replay-manifest", type=Path, required=True)
     p.add_argument("--replay-dev-manifest", type=Path, required=True)
@@ -67,6 +78,8 @@ def parse(argv=None) -> argparse.Namespace:
     p.add_argument("--exclude-donor-segments", default="")
     p.add_argument("--max-donor-rows", type=int, default=0)
     p.add_argument("--max-replay-rows", type=int, default=0)
+    p.add_argument("--max-dev-rows", type=int, default=0, help="0 = the full dev sets (200 donor rows, all replay rows); "
+                   "a small number only for preflights on the CPU")
     p.add_argument("--replay-stratified", action="store_true")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--scope", choices=("encoder", "selective", "joint"), required=True)
@@ -122,8 +135,15 @@ def module_list(spec: str) -> list[str]:
 
 
 def module_params(fl, name: str) -> list[torch.nn.Parameter]:
-    obj = getattr(fl, MODULES[name])
-    return [obj] if isinstance(obj, torch.nn.Parameter) else list(obj.parameters())
+    out: list[torch.nn.Parameter] = []
+    for attr in MODULES[name]:
+        obj = getattr(fl, attr, None)
+        if obj is None:
+            continue                                           # optional tensors (e.g. bos_before_voice) may be absent
+        out += [obj] if isinstance(obj, torch.nn.Parameter) else list(obj.parameters())
+    if not out:
+        raise SystemExit(f"module {name!r} has no parameters in this model")
+    return out
 
 
 def set_scope(model, scope: str, layers: list[int], selective: list[str], frozen: list[str]) -> list[torch.nn.Parameter]:
@@ -165,9 +185,40 @@ class ClipStats:
         self.n, self.hit, self.peak = {}, {}, {}
         return out
 
+    def state(self) -> dict:
+        return {"n": dict(self.n), "hit": dict(self.hit), "peak": dict(self.peak)}
+
+    def load(self, state: dict | None) -> None:
+        if state:
+            self.n, self.hit, self.peak = dict(state["n"]), dict(state["hit"]), dict(state["peak"])
+
+
+def write_json(path: Path, obj) -> None:
+    """Atomic: a reader (peer sync, queue, a restart after a power cut) never sees a half-written file."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2, default=str) + "\n")
+    os.replace(tmp, path)
+
+
+def truncate_log(path: Path, step: int) -> int:
+    """Drop the records of a JSONL log beyond `step` (a run that died after its last checkpoint left them); the
+    removed lines are kept next to the log. Returns the number of lines removed."""
+    if not path.exists():
+        return 0
+    keep, drop = [], []
+    for line in path.read_text().splitlines():
+        (keep if int(json.loads(line).get("step", 0)) <= step else drop).append(line)
+    if drop:
+        with path.with_name(f"{path.name}.after_step_{step:06d}").open("a") as f:
+            f.write("\n".join(drop) + "\n")
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text("".join(x + "\n" for x in keep))
+        os.replace(tmp, path)
+    return len(drop)
+
 
 @torch.no_grad()
-def eval_terms(model, enc, items, batch_size, device, seed) -> dict:
+def eval_terms(model, enc, items, batch_size, device, seed, eos_weight=0.1) -> dict:
     """Dev terms with the fixed loss weight; no generator used by the training is advanced."""
     if not items:
         return {"rows": 0}
@@ -178,9 +229,9 @@ def eval_terms(model, enc, items, batch_size, device, seed) -> dict:
     sums, n = dict.fromkeys(keys, 0.0), 0
     for i in range(0, len(items), batch_size):
         chunk = items[i:i + batch_size]
-        _, m = O.native_loss3(model, enc, T.collate(chunk, device), assemble=T.assemble, fbm=4)
+        _, m = O.native_loss3(model, enc, T.collate(chunk, device), assemble=T.assemble, fbm=4, eos_weight=eos_weight)
         for k in keys:
-            sums[k] += (m[k] or 0.0) * len(chunk)
+            sums[k] += m[k] * len(chunk)                       # eval mode: every term is computed; None would be a bug
         n += len(chunk)
     model.train(); enc.train()
     O.rng_restore(state)
@@ -199,10 +250,12 @@ def fresh_encoder(cfg_json: dict, state: dict | None = None):
 def main(argv=None) -> int:
     a = parse(argv)
     device = torch.device(a.device)
+    if not a.resume and a.out.exists() and any(a.out.iterdir()):
+        # a finished run, or the partial output of a run that died: a fresh start there would append to its logs and
+        # keep its checkpoints next to the new ones. Continue it with --resume or use a new directory.
+        raise SystemExit(f"refusing to start a fresh run in a non-empty directory: {a.out}")
     a.out.mkdir(parents=True, exist_ok=True)
-    if (a.out / "results.json").exists() and not a.resume:
-        raise SystemExit(f"refusing to write into a finished run directory: {a.out}")
-    if os.path.realpath(a.out).startswith(os.path.realpath(a.parent.parent)):
+    if Path(os.path.realpath(a.out)).is_relative_to(Path(os.path.realpath(a.parent.parent))):
         raise SystemExit("the output directory must not be inside the parent's run directory")
     selective, frozen = module_list(a.selective_modules), module_list(a.freeze_modules)
     if a.scope != "selective" and (a.selective_layers or a.selective_modules != "out_eos"):
@@ -210,6 +263,8 @@ def main(argv=None) -> int:
     if a.scope != "joint" and frozen:
         raise SystemExit("--freeze-modules needs --scope joint")
     use_anchor = a.anchor_z_weight > 0 or a.anchor_eos_weight > 0
+    if use_anchor and int(round(a.batch_size * a.donor_share)) >= a.batch_size:
+        raise SystemExit("the anchor acts on replay rows: --donor-share leaves none in the batch")
     last_step = min(a.steps, a.stop_at) if a.stop_at else a.steps
     save_steps = {int(x) for x in a.save_every.split(",") if x.strip()} | {last_step}
     random.seed(a.seed); torch.manual_seed(a.seed)
@@ -235,6 +290,17 @@ def main(argv=None) -> int:
     if ck.get("schema") != T.CHECKPOINT_SCHEMA:
         raise SystemExit(f"{src} is not a {T.CHECKPOINT_SCHEMA} checkpoint")
     parent_sha = T.sha256(a.parent)
+    if a.resume:
+        was = ck.get("parent") or {}
+        if was.get("sha256") != parent_sha or was.get("weights") != a.parent_weights:
+            raise SystemExit(f"--resume: --parent / --parent-weights differ from the run being continued "
+                             f"({was.get('path')}, {was.get('weights')})")
+        diff = {k: (ck["config"].get(k), getattr(a, k)) for k in RESUME_LOCKED
+                if k in ck["config"] and ck["config"].get(k) != getattr(a, k)}
+        if diff:
+            raise SystemExit(f"--resume: options differ from the run being continued (stored, given): {diff}")
+        if int(ck["step"]) > last_step:
+            raise SystemExit(f"--resume: the checkpoint is at step {ck['step']}, beyond the last step {last_step}")
     model, mimi = T.make_model(a.model_dir, a.pocket_root, a.batch_size, device)
     model_sha, tok_sha = T.sha256(a.model_dir / "model.safetensors"), T.sha256(a.model_dir / "tokenizer.json")
     if model_sha != ck["config"]["model_sha256"]:
@@ -283,10 +349,12 @@ def main(argv=None) -> int:
 
     init = [x.strip() for x in a.init_language_from.split(",") if x.strip()]
     profile = v3.profile_from_rows(a.donor_language, [r["ipa"] for r in donor_raw])
+    language_known = a.donor_language in enc.cfg.languages      # before anything is added
     if not a.resume:
-        if a.donor_language in enc.cfg.languages:
-            raise SystemExit(f"{a.donor_language} is already a language of the parent")
-        enc.add_language(a.donor_language, init_from=init or None, profile=profile)
+        if language_known and not a.allow_existing_language:
+            raise SystemExit(f"{a.donor_language} is already a language of the parent (--allow-existing-language to continue it)")
+        if not language_known:
+            enc.add_language(a.donor_language, init_from=init or None, profile=profile)
 
     teacher = None
     if use_anchor:
@@ -295,7 +363,10 @@ def main(argv=None) -> int:
         t_model = copy.deepcopy(model)
         t_model.load_state_dict(t_model_state, strict=True)
         t_enc = fresh_encoder(pck["cpe_config"], t_cpe_state).to(device)
-        t_enc.add_language(a.donor_language, init_from=init or None, profile=profile)
+        if a.donor_language not in t_enc.cfg.languages:
+            t_enc.add_language(a.donor_language, init_from=init or None, profile=profile)
+        if list(t_enc.cfg.languages) != list(enc.cfg.languages):
+            raise SystemExit("anchor teacher and student disagree on the language list")
         for p in list(t_model.parameters()) + list(t_enc.parameters()):
             p.requires_grad_(False)
         t_model.train(); t_enc.train()          # train mode: the frozen encoder must take the student's dropout draws
@@ -307,9 +378,9 @@ def main(argv=None) -> int:
     cache = partial(cache_audio_rows, mimi=mimi, tokenizer=model.flow_lm.conditioner.tokenizer, convert_audio=convert_audio,
                     device=device, max_s=a.max_seconds, prompt_s=a.prompt_seconds)
     donor, _ = cache(donor_raw)
-    donor_dev, _ = cache(donor_dev_raw[:200])
+    donor_dev, _ = cache(donor_dev_raw[:a.max_dev_rows or 200])
     replay, _ = cache(replay_raw)
-    replay_dev, _ = cache(replay_dev_raw)
+    replay_dev, _ = cache(replay_dev_raw[:a.max_dev_rows] if a.max_dev_rows else replay_dev_raw)
     pairs = dict(x.split(":") for x in a.twin_pairs.split(",") if x.strip())
     feat = {"segments": 0, "unknown_symbol": 0, "atomic_unknown": 0, "atomic_fallback_base": 0, "unknown_language_rows": 0}
 
@@ -358,15 +429,26 @@ def main(argv=None) -> int:
         T.set_flow_rng_state(model, ck.get("rng_flow"))
         if ema is not None and ck.get("ema"):
             ema.shadow = {k: t.to(device).float() for k, t in ck["ema"].items()}
-    parent = {"path": str(a.parent), "sha256": parent_sha, "step": int(ck["step"]) if not a.resume else None,
-              "weights": a.parent_weights, "mode": "resume" if a.resume else "donor_admission_fork",
-              "arm": ck["cpe_config"]["arm"]}
+    if a.resume:                                              # the run keeps the provenance of its fork
+        parent = dict(ck["parent"])
+        resumed_from = {"path": str(a.resume), "sha256": T.sha256(a.resume), "step": int(ck["step"])}
+    else:
+        parent = {"path": str(a.parent), "sha256": parent_sha, "step": int(ck["step"]), "weights": a.parent_weights,
+                  "mode": "donor_admission_fork" if not language_known else "continuation_known_language",
+                  "arm": ck["cpe_config"]["arm"]}
+        resumed_from = None
+    clip_state = ck.get("clip_stats") if a.resume else None
     parent_cfg = ck["config"]
     del ck
 
     n_donor = int(round(a.batch_size * a.donor_share))
     contrast_vd = a.voice_dropout if a.donor_voice_dropout < 0 else a.donor_voice_dropout
     config = {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}
+    if a.resume:
+        prev = json.loads((a.out / "config.json").read_text()) if (a.out / "config.json").exists() else {}
+        config["resumes"] = list(prev.get("resumes", [])) + [resumed_from]
+        removed_lines = {n: truncate_log(a.out / n, step) for n in ("train_telemetry.jsonl", "progress.jsonl")}
+        config["resumes"][-1]["log_lines_beyond_checkpoint_set_aside"] = removed_lines
     config.update({
         "parent": parent, "model_sha256": model_sha, "tokenizer_sha256": tok_sha, "contract_revision": 2,
         "recipe_revision": O.RECIPE_REVISION, "flow_weight": flow_weight, "donor_voice_dropout_effective": contrast_vd,
@@ -389,8 +471,10 @@ def main(argv=None) -> int:
         "languages": list(enc.cfg.languages), "twin_pairs": pairs,
         "manifests_sha256": {str(p): T.sha256(p) for p in (a.donor_manifest, a.donor_dev_manifest, a.replay_manifest, a.replay_dev_manifest)},
     })
-    (a.out / "config.json").write_text(json.dumps(config, ensure_ascii=False, indent=2, default=str) + "\n")
+    write_json(a.out / "config.json", config)
     t0 = time.time()
+
+    clip_stats = ClipStats(a.clip)
 
     def draw(name: str, pool: list[int], n: int) -> list[int]:
         st = sampler.setdefault(name, [[], 0, 0])
@@ -412,38 +496,46 @@ def main(argv=None) -> int:
                    "optimizer": opt.state_dict(), "acq_sampler": sampler, "sampler_order": [], "sampler_pos": 0,
                    "completed_passes": sampler["donor"][2], "rng_python": random.getstate(), "rng_cpu": torch.get_rng_state(),
                    "rng_cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
-                   "rng_flow": T.flow_rng_state(model), "config": config,
+                   "rng_flow": T.flow_rng_state(model), "config": config, "clip_stats": clip_stats.state(),
                    "parent": parent, "exposure_rows": step_now * a.batch_size}
         tmp = path.with_name(path.name + ".tmp")
         torch.save(payload, tmp)
         os.replace(tmp, path)
-        (a.out / f"checkpoint_{step_now:06d}.json").write_text(json.dumps(
-            {"step": step_now, "full": str(path), "full_sha256": T.sha256(path), "parent": parent}, indent=2) + "\n")
+        write_json(a.out / f"checkpoint_{step_now:06d}.json",
+                   {"step": step_now, "full": str(path), "full_sha256": T.sha256(path), "parent": parent})
 
     def evaluate(step_now: int) -> dict:
+        done = next((h for h in history if h["step"] == step_now), None)
+        if done is not None:
+            return done                                        # already in progress.jsonl (resume): never twice
         rec = {"step": step_now,
-               "donor_dev": eval_terms(model, enc, donor_dev, a.batch_size, device, a.eval_seed),
-               "replay_dev": eval_terms(model, enc, replay_dev, a.batch_size, device, a.eval_seed + 1)}
+               "donor_dev": eval_terms(model, enc, donor_dev, a.batch_size, device, a.eval_seed, a.eos_weight),
+               "replay_dev": eval_terms(model, enc, replay_dev, a.batch_size, device, a.eval_seed + 1, a.eos_weight)}
         with (a.out / "progress.jsonl").open("a") as f:
             f.write(json.dumps(rec) + "\n")
+        history.append(rec)
         return rec
 
     history = []
-    if step == 0:
+    if a.resume and (a.out / "progress.jsonl").exists():      # the evaluations of the run so far
+        history = [json.loads(line) for line in (a.out / "progress.jsonl").read_text().splitlines()]
+    if step == 0 and not a.resume:
         if not a.no_initial_save:
             save(0)
-        history.append(evaluate(0))
+        evaluate(0)
         torch.manual_seed(a.seed + 1)
         if device.type == "cuda":
             torch.cuda.manual_seed_all(a.seed + 1)
+    elif step % a.eval_every == 0 or step == last_step:
+        evaluate(step)                                         # a run that died between its checkpoint and its evaluation
     model.train(); enc.train()
     by_name = {g["name"]: g for g in opt.param_groups}
-    donor_idx, replay_idx, first_step = list(range(len(donor))), list(range(len(replay))), step
+    donor_idx, replay_idx = list(range(len(donor))), list(range(len(replay)))
     replay_by_lang: dict[str, list[int]] = {}
     for i, it in enumerate(replay):
         replay_by_lang.setdefault(str(it.get("language")), []).append(i)
     replay_langs_sorted = sorted(replay_by_lang)
-    clip_stats = ClipStats(a.clip)
+    clip_stats.load(clip_state)
     anchor_rows = torch.arange(a.batch_size) >= n_donor          # the replay rows of the main batch
     vd_rows = None
     if contrast_vd != a.voice_dropout:
@@ -480,7 +572,7 @@ def main(argv=None) -> int:
         if not torch.isfinite(loss):
             raise RuntimeError(f"non-finite loss at step {step}")
         loss.backward()
-        logging = step % 50 == 0 or step - first_step < 10
+        logging = step % 50 == 0 or step <= 10                # by global step: a resume logs what a straight run logs
         by_group = O.grad_report(named) if logging else None      # before clipping
         gn_b = float(torch.nn.utils.clip_grad_norm_(backbone, a.clip)) if backbone else 0.0
         gn_e = float(torch.nn.utils.clip_grad_norm_(encoder_params, a.clip))
@@ -500,13 +592,13 @@ def main(argv=None) -> int:
         if step in save_steps:
             save(step)
         if step % a.eval_every == 0 or step == last_step:
-            history.append(evaluate(step))
+            evaluate(step)
 
     result = {"schema": "upb-native-acquisition-result/3", "status": "COMPLETE" if step == a.steps else "STOPPED",
               "steps": step, "scope": a.scope, "elapsed_s": time.time() - t0, "parent": parent, "history": history,
               "config": config, "last_checkpoint": str(a.out / f"checkpoint_{step:06d}.pt")}
-    (a.out / "results.json").write_text(json.dumps(result, ensure_ascii=False, indent=2, default=str) + "\n")
-    print(json.dumps({"status": "COMPLETE", "scope": a.scope, "steps": step, "last": history[-1]}, indent=2))
+    write_json(a.out / "results.json", result)
+    print(json.dumps({"status": result["status"], "scope": a.scope, "steps": step, "last": history[-1] if history else None}, indent=2))
     return 0
 
 

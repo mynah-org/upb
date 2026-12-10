@@ -9,9 +9,9 @@
 set -euo pipefail
 TAG=${1:?}; PARENT=${2:?}
 R9=/home/gabriele/fable-upb-staging/regression/upb_native_r9
-export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=6 MKL_NUM_THREADS=6 OPENBLAS_NUM_THREADS=6 TOKENIZERS_PARALLELISM=false
+export CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=12 MKL_NUM_THREADS=12 OPENBLAS_NUM_THREADS=12 TOKENIZERS_PARALLELISM=false
 OPTS=(--device cpu --scope selective --selective-layers 0,1,23 --selective-modules flow_net,out_eos --steps 6 --save-every 3,6 --eval-every 3
-      --max-donor-rows 200 --max-replay-rows 70 --replay-stratified --twin-weight 1.0 --twin-frame-frac 0.25
+      --max-donor-rows 40 --max-replay-rows 35 --max-dev-rows 8 --replay-stratified --twin-weight 1.0 --twin-frame-frac 0.25
       --twin-pairs "q:k,k:q,ħ:h,ðˤ:ð,zˤ:z,tˤ:t,sˤ:s" --anchor-z-weight 0.5 --anchor-eos-weight 0.2 --history-noise 0.15
       --voice-dropout 0.5 --warmup 2 --no-initial-save)
 A=ACQ3-CPURESUME-${TAG}A; B=ACQ3-CPURESUME-${TAG}B; C=ACQ3-CPURESUME-${TAG}C
@@ -46,19 +46,33 @@ def compare(x, y):
     return out
 
 tel = lambda d: [json.loads(l) for l in open(d + "/train_telemetry.jsonl")]
-terms = ("total", "flow", "flow_diag", "eos", "twin", "twin_gap", "anchor_z", "anchor_eos", "loss")
+terms = ("total", "flow", "flow_diag", "flow_distill", "eos", "twin", "twin_gap", "anchor_z", "anchor_eos", "loss")
 def tel_diff(x, y):
     x, y = {t["step"]: t for t in x}, {t["step"]: t for t in y}
-    return {k: max(abs(x[s][k] - y[s][k]) for s in x if s in y and x[s].get(k) is not None and y[s].get(k) is not None) for k in terms if any(k in t for t in x.values())}
+    if set(x) != set(y):
+        return {"steps_differ": [sorted(x), sorted(y)]}
+    out = {}
+    for k in terms:
+        vals = [(x[s].get(k), y[s].get(k)) for s in x]
+        out[k] = float("inf") if any((u is None) != (v is None) for u, v in vals) else max([abs(u - v) for u, v in vals if u is not None] or [0.0])
+    return out
 
 res = {"device": "cpu", "threads": torch.get_num_threads(),
        "rerun_step3": compare(L(a_dir, 3), L(c_dir, 3)), "rerun_step6": compare(L(a_dir, 6), L(c_dir, 6)),
        "stopped_step3_vs_straight": compare(L(a_dir, 3), L(b_dir, 3)), "resume_step6": compare(L(a_dir, 6), L(b_dir, 6)),
        "telemetry_rerun": tel_diff(tel(a_dir), tel(c_dir)), "telemetry_resume": tel_diff(tel(a_dir), tel(b_dir)),
        "telemetry_steps": {"A": [t["step"] for t in tel(a_dir)], "B": [t["step"] for t in tel(b_dir)]}}
-reproducible = res["rerun_step3"]["bit_identical"] and res["rerun_step6"]["bit_identical"]
+cfg_a, cfg_b = json.load(open(a_dir + "/config.json")), json.load(open(b_dir + "/config.json"))
+res["provenance_kept_on_resume"] = cfg_a["parent"] == cfg_b["parent"] and len(cfg_b.get("resumes", [])) == 1
+prog = lambda d: [json.loads(l) for l in open(d + "/progress.jsonl")]  # noqa: E731
+res["progress_equal"] = prog(a_dir) == prog(b_dir)
+reproducible = res["rerun_step3"]["bit_identical"] and res["rerun_step6"]["bit_identical"] and not any(res["telemetry_rerun"].values())
+exact = (res["resume_step6"]["bit_identical"] and res["stopped_step3_vs_straight"]["bit_identical"]
+         and not any(res["telemetry_resume"].values()) and res["provenance_kept_on_resume"] and res["progress_equal"])
 res["verdict"] = ("INCONCLUSIVE_CPU_NOT_REPRODUCIBLE" if not reproducible else
-                  "RESUME_BIT_EXACT_ON_CPU" if res["resume_step6"]["bit_identical"] else "RESUME_DEFECT")
+                  "RESUME_BIT_EXACT_ON_CPU" if exact else "RESUME_DEFECT")
+res["status"] = "COMPLETE" if res["verdict"] == "RESUME_BIT_EXACT_ON_CPU" else "FAILED"
 json.dump(res, open(a_dir + "/../cpu_resume.json", "w"), indent=1)
 print(json.dumps(res, indent=1))
+sys.exit(0 if res["status"] == "COMPLETE" else 4)
 PY

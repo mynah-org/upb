@@ -14,7 +14,8 @@ with open(path + ".lock", "a+") as lock:
     for e in q:
         if e["id"] not in ids:
             continue
-        if e["status"] in ("PENDING", "RUNNING", "PASS"):
+        if e["status"] in ("PENDING", "RUNNING", "PASS", "HELD"):
+            # HELD is a decision (audit hold, serial order), not an outcome: a retry must never release it
             sys.exit(f"{e['id']} is {e['status']}: not retried")
         hist = e.setdefault("history", [])
         if len(hist) >= 2:
@@ -23,7 +24,15 @@ with open(path + ".lock", "a+") as lock:
         hist.append({**{k: e.get(k) for k in keep}, "retry_reason": reason})
         for k in keep[1:] + ("result_sha256", "artifact_state"):
             e.pop(k, None)
-        e["status"] = "PENDING"
+        for k in ("blocked_reason", "preflight_rc", "killed"):
+            e.pop(k, None)
+        gate = e.pop("gate", None)
+        if gate and gate.startswith("released_by_gate:"):
+            # an entry of a serial lane goes back behind its gate, which releases it when the machine is free;
+            # PENDING here could start it next to a job of another lane
+            e["status"], e["held_reason"] = "HELD", gate.split(":", 1)[1]
+        else:
+            e["status"] = "PENDING"
         done.append(e["id"])
     if set(done) != ids:
         sys.exit(f"unknown ids {sorted(ids - set(done))}")

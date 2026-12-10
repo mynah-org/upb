@@ -43,6 +43,12 @@ def pop_option(argv: list[str], name: str, default: float) -> float:
 
 
 def main() -> int:
+    # NOT VALIDATED (implementation audit 2026-12-10, D-06; never run on a GPU): with --init-from a revision-2
+    # checkpoint the base trainer copies the stored loss-weight tensors back into the EMA; on --resume the step
+    # labels of train_terms.jsonl restart; with --accum > 1 only the last micro-batch is logged; the group norms are
+    # taken after clipping. No stage of the corrected campaign uses this wrapper. It refuses to run until these are
+    # fixed, tested through train.main and smoked.
+    raise SystemExit("train3.py is not validated (reviews/20261210_neon_r3_audit, D-06): it must not be used yet")
     argv = sys.argv
     STATE["noise"] = pop_option(argv, "--history-noise", 0.0)
     STATE["out"] = Path(argv[argv.index("--out") + 1])
