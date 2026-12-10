@@ -643,6 +643,8 @@ def test_atomic_extension_edges_found_by_the_independent_review():
     assert bool((pk["seg_ids"] == 0).any())
     enc.zero_grad(); enc(pk).sum().backward()
     assert float(enc.atomic.weight.grad[0].abs().sum()) == 0 and float(enc.atomic.weight[0].abs().sum()) == 0     # the padding row stays zero and untrained
+    assert enc.atomic.padding_idx == 0                           # the grown table is still a padded embedding (first worker run: without this line the mutation
+                                                                 # that drops padding_idx survived, because masked positions get no gradient either way)
     frozen = _atomic_world(); frozen.atomic.weight.requires_grad_(False)
     frozen.add_segments(["q"])
     assert frozen.atomic.weight.requires_grad is False
