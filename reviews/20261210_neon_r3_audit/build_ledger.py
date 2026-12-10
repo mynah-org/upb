@@ -587,6 +587,11 @@ add4("NR4-06", NR4, "finding 6 (MEDIUM)", "MEDIUM", "check", "No test of padding
 add("NR4-07", NR4, "finding 7 (LOW)", "LOW", "telemetry", "The measured level would be NaN on a batch without valid frames; the main pass logs no such level.",
     "PATCHED", [], "Guarded (0.0 on an empty mask). No test builds an empty batch; the main pass's level is not logged (unchanged objective code of revision 3).", "204758a")
 
+add("OWN-37", OWN, "revision-5 validation 20:05", "MEDIUM", "check", "The first verdict of the revision-5 validation FAILED on its own criterion, as the revision-4 one had (OWN-36): the stored configuration lists every option, so revision 5 carries one key more (the new option, False), which payload_compare reports as a configuration difference. Also, the first worker run of the revision-5 mutations left one mutation undetected (padding index of the grown table).",
+    "VERIFIED", [C6ZA], "Both failed results are kept (r5_validation_HYB2.attempt1_FAILED_verdict_criterion.json, tests_worker_v5.attempt2_one_mutation_survived.json). The verdict was recomputed on the same finished runs ignoring ONLY the sources and the one declared key, which must be absent from the revision-4 run and False in the revision-5 run: the four comparisons (feature parent and atomic parent, steps 3 and 6) are identical. The test now asserts the padding index of the grown table; all 28 mutations are detected.",
+    "91c665b; scratch harness kept in validation_scripts/", [T3 + "test_atomic_extension_edges_found_by_the_independent_review"], ["mutation:atomic_padding_row_trained"], ["R5-VALIDATION"])
+F[-1]["validated_revision"] = "473ee7de3339333123d818a6fdaf9f694868540ad01028680b4a8adc5edfb5d0"
+
 # Neon's review of revision 5 (NEON_R5_REVIEW.md): atomic vocabulary extension
 DIGEST5_ = "473ee7de3339333123d818a6fdaf9f694868540ad01028680b4a8adc5edfb5d0"
 NR5 = "Neon revision-5 review"
