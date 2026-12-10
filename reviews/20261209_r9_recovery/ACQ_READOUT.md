@@ -622,3 +622,24 @@ recall ≥ .60 and twin false alarm ≤ .06, the lowest preservation PER; if non
 - Frame caps rise in every arm trained with donor rows (19-37 of 188 against 7-10 for the parents) and in A0M;
   consistent with the untrimmed pool targets defect. Caps are reported next to every arm from now on.
 - Hybrid acquires less q than flat (.38-.42 against .50-.60) with the same recipe, and shows no host-text q.
+
+## 2026-12-10 11:30 UTC — revision-3 smoke, second failure: the check, not the trainer
+
+Both smokes ran to the end after the 11:15 fix and were marked FAILED (hybrid 11:26, flat 11:25; both verdicts kept
+in the entries' history) by two conditions of the check:
+
+1. **Bit-exact resume** not met: resumed against straight run differ by 7e-8 (model) to 1e-6 (encoder). Measured
+   cause: the two runs already differ by 6e-8 to 1e-7 at step 3, where both were straight runs, with every generator
+   state equal (CPU, CUDA, Python, flow) and identical logged losses to 7 digits at all 6 steps. This is the
+   run-to-run GPU arithmetic already found by the revision-2 smoke, not a resume defect; the bit-exact condition
+   was a mistake of mine in writing the revision-3 check. Criterion now in force is the revision-2 one, unchanged
+   (`v2/run_smoke.sh`, `acq/run_rng_audit.sh`): generator states and sampler position equal, tensor differences
+   within 3x those between two straight runs (a third run C added as the reference), post-resume loss differences
+   below 1e-4. The bit-exact verdict is still computed and stored as `resume_exact`.
+2. **Loss weight "changed" by 0.0076**: the check compared the checkpoint with the parent's raw weights while the
+   trainer starts from the EMA weights (stored bias 0.0675 EMA, 0.0752 raw). The check now compares with the loaded
+   weights. The constant weight (log-variance 0) and its absence from optimiser and EMA were already verified.
+
+Everything else in the first complete smoke passed: separate terms logged, gradient in flow head / layers 0, 1,
+23 / EOS / encoder and none in the loss weight, anchor terms 0 at step 1 and positive after. Failed run
+directories moved aside; both entries retried (hybrid 2 of 2, flat 1 of 2).
