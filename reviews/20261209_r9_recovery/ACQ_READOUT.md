@@ -287,3 +287,24 @@ Timestamp note: three headings written minutes earlier as "08:30 UTC" were estim
   recipe) acquired nothing. So "the invariance term destroys acquisition" holds in 3 of 4 arms and is NOT a
   general statement; arm × parent interaction on one seed. No further invariance variants are launched.
 - Host reuse of q remains ≤ .07 in every arm (host text + host language id; see the narrowing above).
+
+## 2026-12-10 07:15 UTC (machine clock) — FLAT-A4K (joint scope, twin margin only, EMA fork, 1K steps)
+
+| arm | q\|k | zˤ\|z | ðˤ\|ð final | ðˤ\|ð medial | ħ\|h | host q (edited − control) | host q with Kabyle voice | preserve | caps |
+|---|---|---|---|---|---|---|---|---|---|
+| real speech | .97/.00 | .95/.04 | .90/.13 | .77/.09 | 1.00/.08 | – | – | – | – |
+| FLAT-PE (floor) | .06/.00 | .32/.28 | .33/.16 | .23/.04 | .89/.46 | – | – | .240 | 7/188 |
+| FLAT-A2K2 (selective scope) | .28/.00 | .53/.02 | .67/.01 | .59/.00 | .93/.00 | +.06 [.00, .16] | +.07 [−.07, .20] | .233 | 9/188 |
+| FLAT-A4K (joint scope) | .60/.00 | .74/.02 | .93/.04 | .88/.09 | .98/.08 | +.19 [.06, .34] | +.37 [.20, .53] | .267 | 19/188 |
+
+- **Strongest acquisition of the screen, at 1K steps:** q|k .60 with zero false alarms (the selective scope needs
+  4K for .54–.62), ðˤ and ħ at the real-speech level. One seed.
+- **First non-zero host reuse:** q appears in host-language sentences in host voices (+.19, interval excludes 0,
+  n=32) and more with a Kabyle voice (+.37, n=30). Every earlier arm was ≤ +.07.
+- **Cost:** preservation .267 against .240 (+.027, under the +.05 harm margin), carried by xh (.383) and sw
+  (.310); Yoruba caps 11/24.
+- Reading: the scope, not only the dose, limited q — consistent with the review's remark that layers 16–23 and the
+  flow head were frozen in every clean arm before this one. FLAT-A4 (same scope plus the invariance term)
+  acquired nothing, so on the flat parent the invariance term is what removed the acquisition.
+- Checkpoint preserved: `ACQ-FLAT-A4K/train/checkpoint_001000.pt` (second worker). Added to the Kabyle pack loop
+  list already (`A4K`).

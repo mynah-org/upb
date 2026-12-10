@@ -94,3 +94,17 @@ differences between systems on identical items.
 Correction 2026-12-10 06:55 UTC: the W2B control repeats the same 348 Xhosa rows five times. It refutes "too few
 Xhosa exposures"; it does not test "too few distinct Xhosa rows", and the earlier W1 vs W2 Xhosa comparison used
 different item sets (12 vs 30). The dilution verdict is narrowed accordingly.
+
+## 2026-12-10 07:12 UTC (machine clock) — shuffled-feature control, final EMA
+
+| run | cfg 2 PER | cfg 1 PER | cap cfg 2 | cap cfg 1 |
+|---|---|---|---|---|
+| W2-FLAT | .253 | .334 | .045 | .109 |
+| W2-HYBRID | .254 | .336 | .057 | .158 |
+| W2-ATOMIC | .251 | .325 | .072 | .188 |
+| W2-SHUF (features deranged across segments) | .250 | .333 | .064 | .171 |
+
+The control whose phonetic features are a fixed derangement reaches the same PER as the arms with true features.
+On seen languages and seen segments, aggregate PER therefore carries NO evidence that the feature structure is
+used: any consistent code per segment does as well. The feature hypothesis can only be decided on held-out
+segments / combinations (the access and composition tests), not on this readout.

@@ -469,3 +469,54 @@ PER than its parent over eight streams; no generation in either language loses a
 verifies the absence of premature stops for English. For Yoruba the deletion counts agree but the recogniser's
 floor fails, so Yoruba completeness still rests on the pending independent content check (OmniASR, paired CER
 against the real recording) and on listening (`listening_packs/latest_w2t`).
+
+## 19. Tail-temperature diagnostic (`R9b-EOSTEMP-FLAT`, oracle, 07:03 UTC machine clock)
+
+Flat parent EMA cfg 2; noise scaled only from each item's verified content frame `c` on, same underlying draws;
+34 verified (item, stream) pairs (18 on stream 11, 16 on stream 29; 11 English, 23 Yoruba). Identity 24/24;
+the pre-content latents are identical to the baseline in 34/34 pairs at every scale.
+
+| tail scale | caps, stream 11 | caps, stream 29 | post-content frames when it stops (median, 11 / 29) | tail latent norm | frame-to-frame variance | tail audio RMS dBFS (11 / 29) | tail peak dBFS (11 / 29) |
+|---|---|---|---|---|---|---|---|
+| 0 | 10/18 | 8/16 | 101 / 98 | 7.0 | .05–.06 | −69 / −71 | −58 / −57 |
+| 0.5 | 12/18 | 10/16 | 32 / 22 | 6.8 | .07–.08 | −70 / −70 | −58 / −57 |
+| 1.0 (baseline) | 0/18 | 6/16 | 36 / 19 | 6.4–6.7 | .19–.32 | −69 / −69 | −57 / −56 |
+| 1.5 | 0/18 | 0/16 | 24 / 27 | 6.1–6.3 | .64 | −69 / −67 | −56 / −48 |
+| 2.0 | 0/18 | 0/16 | 18 / 19 | 6.0 | 1.3–1.7 | −68 / −59 | −56 / −47 |
+
+- **Noise-dependent triggering: CONFIRMED with a dose response.** Caps go 18/34 → 22/34 → 6/34 → 0/34 → 0/34
+  as the post-content noise scale goes 0 → 0.5 → 1 → 1.5 → 2; at 1.5 and above every pair stops, within about 20
+  frames of the content end. The preceding history is identical, so this is the tail draws alone.
+- **A stable silence attractor exists.** The 18 runs that cap at scale 0 end in a fixed point: frame-to-frame
+  latent change exactly 0 over the last 20 frames, latent norm 7.3, EOS logit constant at −5.27 (threshold −1).
+  With noise the trajectory leaves it: norm falls to 6.0 and frame-to-frame variance rises 25-fold at scale 2.
+- **The pre-registered prediction "scale 0 never stops" is REFUTED in part.** 16 of 34 pairs still stop with no
+  noise at all, some earlier than their baseline and some about 100 frames after the content. So there is also a
+  deterministic route to the stop; the draw is sufficient and, for the pairs that converge to the fixed point,
+  necessary, but it is not the only path. Eligibility (content) and trigger (noise) stay distinct: nothing here
+  changed the content.
+- **Artefacts:** the tail stays below −67 dBFS RMS up to scale 1.5; at scale 2 on stream 29 it rises to −59 dBFS
+  with peaks at −47 dBFS (audible check not done). Not a deployable setting; oracle only.
+- **Single-draw intervention on more items (24 items, three stopping streams):** giving stream 29 the stopping
+  stream's draw at frame w−1 makes 10 of the 12 items that cap in stream 29 stop at exactly the donor stream's
+  frame (stream 11); replacing that draw in stream 11 moves or removes the stop in 22 of 24 items. Streams 23
+  and 5 as donors (9308–9412) are recorded in `summary.txt`; their own baselines are in the eight-stream run and
+  were not re-read here.
+
+## 20. Factorial stage S2 (streams 5 and 23 added; four full streams), 07:14 UTC machine clock
+
+Caps by prompt level group (section 13 grouping: quiet four = H1, H3, H4, H5; loud five = N1, N3, N5, I1, X1):
+
+| stream | quiet four | middle seven | loud five |
+|---|---|---|---|
+| 5 | 48/48 | 7/84 | 0/60 |
+| 11 | 8/48 | 2/84 | 0/60 |
+| 23 | 21/48 | 3/84 | 0/60 |
+| 29 | 48/48 | 25/84 | 0/60 |
+| all | 125/192 | 37/336 | 0/240 |
+
+By text group over everything recorded: H 85/332, M 26/130, N 63/328. The stage-1 finding replicates on two more
+streams: the five loudest prompts never cap in 240 generations whatever the text and stream, the four quietest
+cap in every generation of the two hostile streams, and the text group does not matter. The prompt sets the
+susceptibility and the stream decides whether it is expressed. Level, leading silence, speaker and channel are
+still confounded here; `R9b-EOSPROMPT-FLAT` separates them. Stage 3 is held.
