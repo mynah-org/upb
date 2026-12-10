@@ -729,3 +729,58 @@ voice-dependent like A4K's and does not reach host text; its emphatics hold acro
 
 **Bridge released at 13:21** as `R10c-FLAT-*` on worker 1, pinned to the audited code revision; the first entry
 waits (no GPU) for the two CPU resume verdicts on the final code.
+
+## 2026-12-10 14:55 UTC — bridge, first arm: R10-FLAT-A4K (revision 3) against historical A4K (gate G3)
+
+Released through the audit ledger gate (`R10_RELEASE` COMPLETE 13:58), trained 13:59-14:16 on worker 1 with the
+pinned revision, no recovery event. Read after the readout gate (`R10_READOUT` COMPLETE: the six evaluation
+directories used here pass `v3/readout_check.py`). Same parent (EMA), data, seed, steps, batch, multiplier, panels and
+evaluation seeds as A4K; differences: fixed loss weight and the corrected margin (declared in the queue entry).
+**One training run per arm**: the intervals below are paired bootstraps over panel sentences / items (2000
+resamples); they describe the panel, not run-to-run training variation. Tool: `experiments/r9/v3/paired_bridge.py`
+(inline helper, candidate for STIT's cluster bootstrap).
+
+Kabyle voice and text, full panel: recall / twin false alarm.
+
+| model | q | zˤ | sˤ (9 tokens) | ħ | host text q d: host / Kabyle voice | preserve mean / sw / xh | caps |
+|---|---|---|---|---|---|---|---|
+| parent EMA | .06 / .00 | .32 / .28 | .44 / .19 | .89 / .46 | +.06 / +.03 | .25 / .31 / .35 | 7/188 |
+| A0K (historical replay only) | .07 / .03 | .37 / .26 | .33 / .18 | .81 / .54 | +.03 / +.07 | .26 / .28 / .37 | 2/188 |
+| A4K raw (revision 2) | .60 / .00 | .74 / .02 | .33 / .04 | .98 / .08 | +.19 / +.37 | .28 / .33 / .41 | 19/188 |
+| **R10-A4K raw (revision 3)** | **.62 / .00** | .63 / .02 | .78 / .03 | 1.00 / .08 | +.25 / +.57 | .26 / .34 / .33 | 6/188 |
+| A4K EMA (revision 2) | .49 / .00 | .74 / .00 | .44 / .04 | 1.00 / .08 | +.03 / +.20 | .25 / .32 / .30 | 22/188 |
+| **R10-A4K EMA (revision 3)** | **.61 / .00** | .68 / .00 | .67 / .02 | .96 / .00 | +.25 / +.47 | .25 / .29 / .33 | 12/188 |
+
+REPORT half, q: parent .03, A4K .60, R10-A4K .67, A4K EMA .53, R10-A4K EMA .63; false alarm .00 in all.
+
+Paired differences, revision 3 minus revision 2 (raw): q recall +.03 [−.11, +.16], q false alarm 0; zˤ recall −.11
+[−.27, 0]; ħ recall +.02 [0, +.06]; sˤ recall +.44 [+.13, +.78] on 9 tokens (not for conclusions); preservation
+PER −.027 [−.054, −.005] over 60 calibrated items (xh −.091 [−.169, −.030], sw +.014 [−.028, +.057]); frame caps
+30 → 5 of 551 recordings, −.045 [−.064, −.029]. EMA: q recall +.13 [0, +.25]; preservation −.015 [−.040, +.011];
+caps 39 → 17, −.040 [−.060, −.022].
+
+Against the parent (same panels): R10-A4K raw q +.57 [+.46, +.69] with false alarm 0; zˤ recall +.32 [+.06, +.57]
+with false alarm −.26 [−.40, −.12]; ħ false alarm −.39 [−.73, −.13]; preservation +.013 [−.007, +.034]; caps 7 → 5.
+R10-A4K EMA: q +.56 [+.44, +.66]; preservation −.010 [−.028, +.008]; caps 7 → 17, +.018 [+.005, +.031].
+
+- **G3 (the corrections do not remove the acquisition): PASS.** q recall is reproduced within the paired interval
+  (.62 against .60, false alarm .00 in both); the fallback condition (q < .45 or false alarm > .10) is not met.
+  Emphatic and pharyngeal recall with their false alarms are at the historical level (zˤ lower by .11 with an
+  interval touching 0, 19 tokens).
+- **Retention and frame caps are better than in the historical run, on this single pair of runs**: preservation is
+  back within the interval of the parent (+.013 [−.007, +.034] raw; the historical arm was at +.03), caps fall from
+  30 to 5 recordings. This is one training run against one training run: it is an observation on the corrected
+  recipe, not yet an effect of the corrections. The replay-only pair (`R10-FLAT-A0` against A0K, training now)
+  isolates the fixed loss weight; a second seed would be needed to call the retention difference established.
+- **The EMA readout keeps the host-text q in revision 3** (+.25 [.25 / .00, n 32] with host voices; it was +.03 in
+  the revision-2 EMA readout) at the parent's preservation (.25), with more caps than the parent (17 against 7).
+- Host-text q under Kabyle voices is higher (+.57 against +.37 raw); under host voices +.25 against +.19. Parent
+  floor +.06 / +.03. The paired tests on host-text units against the historical arm are still to be computed.
+- Encoder twin cosine after training (flat): z:zˤ .56, s:sˤ .63, ð:ðˤ .50, k:q .51 (historical A4K .47-.51;
+  replay-only .97 / .85): the corrected margin separates the twins as the historical one did.
+- Training telemetry (first use on a full run): backbone clipped on 6-8 % of the steps of the last 100 (about 30 %
+  in the revision-2 joint runs, where the loss-weight gradient entered the norm); encoder never clipped; margin
+  active on 14 % of the contrast rows after step 500 (mean gap .22 in objective units against a margin of .05:
+  the margin is mostly satisfied); largest gradient group flow_net (.54), then input_linear (.20). Fixed-weight
+  dev terms: donor flow_diag .421 → .403, replay .356 → .363 (step 0 values equal the retrospective ones of the
+  parent EMA to 4 digits: the two tools agree).

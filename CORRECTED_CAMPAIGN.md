@@ -123,3 +123,15 @@ One GPU workload per worker (worker 2: serial gate over its lanes; worker 1: sin
 recovery run on the workers; nothing depends on the laptop. Historical readouts stay held. Listening packs are
 rebuilt for every finalist together with its control. Nothing is pushed or published; provenance archives and
 existing checkpoints are not modified.
+
+## Status 2026-12-10 14:55 UTC
+
+- Implementation audit of the revision-3 trainer: `reviews/20261210_neon_r3_audit/` (two external reviews, a second
+  review, 114 findings in `AUDIT_LEDGER.md`). Stages start only through the ledger's release gate (`AGENTS.md`).
+- G0 / G1 / G2: reconciled (`ACQ_READOUT.md` 13:25); preflight = unit tests + mutations, GPU smokes with check v2 on
+  both parents, CPU bit-exact resume and power-cut experiments, all on source digest 3195989e….
+- **G3 PASS** for the twin-margin arm (`ACQ_READOUT.md` 14:55): q .62 / .00 against .60 / .00, paired difference
+  +.03 [−.11, +.16]. Replay-only pair (isolation of the fixed weight) training; then the historical control's EMA
+  readout.
+- Before C1: ledger findings that block later stages (`C4`: NA-D03H, NA-I03; `C5`: NA-D09a, NQ-F12;
+  `LATER_ARMS`: NA-I13a, every arm command must state multiplier, parent weights and scope explicitly).
