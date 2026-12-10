@@ -148,3 +148,32 @@ historical wave-1 entries that have been sitting PENDING behind two failed smoke
 nothing else; no entry would be re-opened. Deployment waits for a window with no active job on the machine; the
 serial gate protection stays until then. Also seen: lane `dgx2r9y` shows an entry RUNNING since 09:54 that is not
 consuming the GPU; left untouched, to be looked at in the same window.
+
+## 14:00 UTC — audit ledger, remaining validations, bridge released through the gate
+
+From here on the list of findings and their statuses lives in `AUDIT_LEDGER.json` / `AUDIT_LEDGER.md` (source
+`build_ledger.py`; rules in `AGENTS.md`, "Audit ledger and release gates"). This file stays the narrative.
+
+- The bridge queued at 13:21 was stopped at 13:24 while still waiting on its file gates (entry
+  `R10c-FLAT-A4K-TRAIN` FAILED rc 143 by a deliberate stop; no run directory existed; the other `R10c` entries
+  HELD) so that the release would go through one reconciled ledger (ledger OWN-07).
+- Ledger: 113 findings (two Neon reports, the second review including its "partial" verdicts and un-numbered
+  remarks, the revision-2 defects revision 3 must correct, own discoveries; regressions of corrective patches as
+  findings of their own).
+- Validations added for patched findings that had only been read or unit-tested:
+  - **power cut, real SIGKILL of the trainer on the CPU, same launcher command issued again** (`POWERCUT-HYBRID`):
+    mid-run with a simulated torn telemetry line (continued from checkpoint 3; 2 later lines and the torn line set
+    aside), after the step-0 checkpoint (continued from step 0), before any checkpoint (partial output moved
+    aside, started again), finished run (refused, untouched). Each recovered run is bit-identical to the straight
+    reference in the whole checkpoint payload, telemetry and progress.
+  - **power cut after the last checkpoint, before results.json** (`POWERCUT-LAST`): the restart ran no step, wrote
+    the missing final evaluation once and a COMPLETE results.json whose history equals the reference's.
+  - **source mutations of the objective** (7, all detected by the tests on the deployed revision) and tests of
+    `wait_files.sh`, `qretry.py`, `split_table.py`, the release tool and the gate itself.
+- Gate on worker 1 at 13:58, stage `R10_RELEASE`: COMPLETE (ledger consistent; 40 blocking findings all VERIFIED
+  or REJECTED; deployed sources equal to digest 3195989e…; every named evidence passing and produced by those
+  sources; every named test in the passed lists). 25 deferred non-blocking findings are listed in the gate output
+  with rationale and mitigation; 14 PATCHED and 6 OPEN findings do not block this stage and stay open in the
+  ledger (they block `R10_READOUT`: 1, `C4`: 2, `C5`: 2, `LATER_ARMS`: 1, or no stage).
+- Released with `qrelease.py` against that gate file: `R10d-FLAT-A4K-TRAIN` started 13:59 after its own preflight
+  recomputed the gate (COMPLETE 13:59:17).

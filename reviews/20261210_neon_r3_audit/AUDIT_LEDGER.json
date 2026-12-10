@@ -11,7 +11,7 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "7bc0221"
+  "repo_commit": "9fe4987"
  },
  "stages": [
   "R10_RELEASE",
@@ -604,22 +604,26 @@
    "severity": "HIGH",
    "class": "trainer + queue",
    "description": "A restart after a power cut without --resume appends to the dead run's logs and keeps its checkpoints next to the new ones.",
-   "status": "PATCHED",
+   "status": "VERIFIED",
    "blocks": [
     "R10_RELEASE"
    ],
-   "verification": "Confirmed by reading. Trainer refuses a fresh start in a non-empty directory; launcher continues from the last complete checkpoint, moves a checkpoint-less partial run aside, never touches a finished run. Execution validation by real kills on the CPU: pending.",
+   "verification": "Confirmed by reading. Trainer refuses a fresh start in a non-empty directory; launcher continues from the last complete checkpoint, moves a checkpoint-less partial run aside, never touches a finished run. Executed with real kills on the CPU: mid-run (continued from checkpoint 3, later log lines and a torn line set aside), before any checkpoint (partial output moved aside, started again), finished run (refused, untouched); each recovered run bit-identical to the straight reference.",
    "patch": "c324911, 51e4734",
    "regression_tests": [
     "tests/test_objective3.py::test_fresh_run_refuses_a_non_empty_directory_before_touching_anything",
     "tests/test_objective3.py::test_log_lines_beyond_the_resumed_checkpoint_are_set_aside"
    ],
    "mutation_tests": [],
-   "execution_evidence": [],
+   "execution_evidence": [
+    "POWERCUT-HYBRID",
+    "POWERCUT-LAST"
+   ],
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
    "id": "NA-D08",
@@ -628,11 +632,11 @@
    "severity": "HIGH",
    "class": "trainer",
    "description": "Resume: crash when step == last step; provenance of the fork overwritten; no validation of --parent / options; stdout says COMPLETE for a stopped run.",
-   "status": "PATCHED",
+   "status": "VERIFIED",
    "blocks": [
     "R10_RELEASE"
    ],
-   "verification": "Confirmed (the smoke's own config of run B showed mode resume, step None). Provenance kept and options validated: exercised bit-exactly by the CPU experiments. The step == last-step path is not executed yet (power-cut scenario LAST pending).",
+   "verification": "Confirmed (the smoke's own config of run B showed mode resume, step None). Provenance kept and options validated: exercised bit-exactly by the CPU experiments. Resume at the last step executed: killed after the last checkpoint and before results.json, the second launch ran no step, wrote the missing evaluation and a COMPLETE results.json identical to the reference.",
    "patch": "c324911, 8237090",
    "regression_tests": [
     "tests/test_objective3.py::test_resume_validation_compares_the_options_as_given"
@@ -640,14 +644,16 @@
    "mutation_tests": [],
    "execution_evidence": [
     "CPU-HYBRID2",
-    "CPU-FLAT2"
+    "CPU-FLAT2",
+    "POWERCUT-LAST"
    ],
    "overlaps": [
     "NQ-F16"
    ],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
    "id": "NA-D09a",
@@ -1019,17 +1025,20 @@
    "severity": "LOW",
    "class": "trainer",
    "description": "Evaluations before a resume are missing from results.json history.",
-   "status": "PATCHED",
+   "status": "VERIFIED",
    "blocks": [],
-   "verification": "History is reloaded from progress.jsonl on resume; progress equality is checked by the CPU experiments, results.json history is not compared.",
+   "verification": "History is reloaded from progress.jsonl on resume; the results.json history of a run killed after its last checkpoint and restarted equals the straight reference's.",
    "patch": "c324911",
    "regression_tests": [],
    "mutation_tests": [],
-   "execution_evidence": [],
+   "execution_evidence": [
+    "POWERCUT-LAST"
+   ],
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
    "id": "NA-I09b",
@@ -1057,19 +1066,23 @@
    "severity": "MEDIUM",
    "class": "trainer",
    "description": "A crash between save(S) and evaluate(S) skips the evaluation of step S for ever; resuming from step 0 repeats evaluate(0).",
-   "status": "PATCHED",
+   "status": "VERIFIED",
    "blocks": [
     "R10_RELEASE"
    ],
-   "verification": "Confirmed by reading. evaluate() is idempotent on the steps already in progress.jsonl and runs at resume when the checkpoint's step is an evaluation step. Execution: power-cut scenario LAST pending.",
+   "verification": "Confirmed by reading. evaluate() is idempotent on the steps already in progress.jsonl and runs at resume when the checkpoint's step is an evaluation step. Executed: killed after the last checkpoint with its evaluation missing (2 of 3 progress lines); the restart wrote it once; resume from step 0 did not repeat evaluate(0) (progress identical to the reference).",
    "patch": "c324911",
    "regression_tests": [],
    "mutation_tests": [],
-   "execution_evidence": [],
+   "execution_evidence": [
+    "POWERCUT-LAST",
+    "POWERCUT-HYBRID"
+   ],
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
    "id": "NA-I10",
@@ -1618,7 +1631,7 @@
    "severity": "HIGH",
    "class": "trainer",
    "description": "Resume overwrites parent provenance; IndexError when resumed at the last step; COMPLETE printed for a stopped run.",
-   "status": "PATCHED",
+   "status": "VERIFIED",
    "blocks": [
     "R10_RELEASE"
    ],
@@ -1629,14 +1642,16 @@
    ],
    "mutation_tests": [],
    "execution_evidence": [
-    "CPU-HYBRID2"
+    "CPU-HYBRID2",
+    "POWERCUT-LAST"
    ],
    "overlaps": [
     "NA-D08"
    ],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
    "id": "NQ-F17",
@@ -2141,19 +2156,22 @@
    "severity": "HIGH",
    "class": "trainer",
    "description": "Resume from checkpoint_000000.pt is not equivalent to a straight run: the checkpoint is saved before the post-evaluation seeding.",
-   "status": "PATCHED",
+   "status": "VERIFIED",
    "blocks": [
     "R10_RELEASE"
    ],
-   "verification": "Confirmed by reading. Step-0 checkpoint written after the seeding. Execution: power-cut scenario ZERO pending.",
+   "verification": "Confirmed by reading. Step-0 checkpoint written after the seeding. Executed: a run killed after its step-0 checkpoint and continued from step 0 is bit-identical to the straight reference (payload, telemetry, progress).",
    "patch": "51e4734",
    "regression_tests": [],
    "mutation_tests": [],
-   "execution_evidence": [],
+   "execution_evidence": [
+    "POWERCUT-HYBRID"
+   ],
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
    "id": "LU-04",
@@ -2162,23 +2180,26 @@
    "severity": "HIGH",
    "class": "trainer",
    "description": "A torn last line of a JSONL log (power cut during an append) crashes the restart.",
-   "status": "PATCHED",
+   "status": "VERIFIED",
    "blocks": [
     "R10_RELEASE"
    ],
-   "verification": "Confirmed (my truncate_log parsed every line). A torn last line is set aside; a malformed line elsewhere stops the run. Execution: power-cut scenario MID pending.",
+   "verification": "Confirmed (my truncate_log parsed every line). A torn last line is set aside; a malformed line elsewhere stops the run. Executed: real kill mid-run plus a simulated half-written telemetry line; the restart set it aside and finished bit-identical to the reference.",
    "patch": "51e4734",
    "regression_tests": [
     "tests/test_objective3.py::test_torn_last_log_line_is_set_aside_and_a_torn_middle_line_stops"
    ],
    "mutation_tests": [],
-   "execution_evidence": [],
+   "execution_evidence": [
+    "POWERCUT-HYBRID"
+   ],
    "overlaps": [],
    "regression_of": [
     "NA-D07"
    ],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
    "id": "LU-05",

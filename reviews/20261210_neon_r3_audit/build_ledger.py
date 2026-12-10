@@ -106,11 +106,11 @@ add("NA-D06", NA, "D-06", "HIGH", "trainer (train3.py)", "train3.py: revision-2 
     overlaps=["NQ-F04", "NQ-F07", "NQ-F15", "NQ-F29"], rationale="No stage of the corrected campaign uses train3.py (all stages are acquisition runs).",
     mitigation="main() exits before doing anything; it must be corrected, tested through train.main and smoked on a GPU, as new ledger work, before any parent training with revision 3.")
 add("NA-D07", NA, "D-07", "HIGH", "trainer + queue", "A restart after a power cut without --resume appends to the dead run's logs and keeps its checkpoints next to the new ones.",
-    "PATCHED", [R10], "Confirmed by reading. Trainer refuses a fresh start in a non-empty directory; launcher continues from the last complete checkpoint, moves a checkpoint-less partial run aside, never touches a finished run. Execution validation by real kills on the CPU: pending.",
-    "c324911, 51e4734", [T3 + "test_fresh_run_refuses_a_non_empty_directory_before_touching_anything", T3 + "test_log_lines_beyond_the_resumed_checkpoint_are_set_aside"], [], [])
+    "VERIFIED", [R10], "Confirmed by reading. Trainer refuses a fresh start in a non-empty directory; launcher continues from the last complete checkpoint, moves a checkpoint-less partial run aside, never touches a finished run. Executed with real kills on the CPU: mid-run (continued from checkpoint 3, later log lines and a torn line set aside), before any checkpoint (partial output moved aside, started again), finished run (refused, untouched); each recovered run bit-identical to the straight reference.",
+    "c324911, 51e4734", [T3 + "test_fresh_run_refuses_a_non_empty_directory_before_touching_anything", T3 + "test_log_lines_beyond_the_resumed_checkpoint_are_set_aside"], [], ["POWERCUT-HYBRID", "POWERCUT-LAST"])
 add("NA-D08", NA, "D-08", "HIGH", "trainer", "Resume: crash when step == last step; provenance of the fork overwritten; no validation of --parent / options; stdout says COMPLETE for a stopped run.",
-    "PATCHED", [R10], "Confirmed (the smoke's own config of run B showed mode resume, step None). Provenance kept and options validated: exercised bit-exactly by the CPU experiments. The step == last-step path is not executed yet (power-cut scenario LAST pending).",
-    "c324911, 8237090", [T3 + "test_resume_validation_compares_the_options_as_given"], [], ["CPU-HYBRID2", "CPU-FLAT2"], overlaps=["NQ-F16"])
+    "VERIFIED", [R10], "Confirmed (the smoke's own config of run B showed mode resume, step None). Provenance kept and options validated: exercised bit-exactly by the CPU experiments. Resume at the last step executed: killed after the last checkpoint and before results.json, the second launch ran no step, wrote the missing evaluation and a COMPLETE results.json identical to the reference.",
+    "c324911, 8237090", [T3 + "test_resume_validation_compares_the_options_as_given"], [], ["CPU-HYBRID2", "CPU-FLAT2", "POWERCUT-LAST"], overlaps=["NQ-F16"])
 add("NA-D09a", NA, "D-09 (first part)", "MEDIUM", "trainer", "A parent that already has the donor language is refused: blocks the consolidation stage C5.",
     "PATCHED", [C5], "Confirmed. --allow-existing-language added; teacher and student language lists compared. Never executed.", "c324911", overlaps=["NQ-F12"])
 add("NA-D09b", NA, "D-09 (second part)", "LOW", "trainer", "Anchor silently inactive with donor share 1 (no replay rows).",
@@ -150,12 +150,12 @@ add("NA-I05", NA, "item 5 / second review E", "MEDIUM", "check", "Unit tests use
     "DEFERRED", [], "True for the unit tests.", rationale="A CPU-sized toy of the real 24-layer model through main would be a second implementation to maintain.",
     mitigation="The real model and the real LSD objective are exercised end to end by the GPU smokes (fixed-weight identity on distillation and skip steps, anchor, margin, both joint paths) and by the CPU resume / power-cut experiments through main.")
 add("NA-I09a", NA, "item 9 (history)", "LOW", "trainer", "Evaluations before a resume are missing from results.json history.",
-    "PATCHED", [], "History is reloaded from progress.jsonl on resume; progress equality is checked by the CPU experiments, results.json history is not compared.", "c324911")
+    "VERIFIED", [], "History is reloaded from progress.jsonl on resume; the results.json history of a run killed after its last checkpoint and restarted equals the straight reference's.", "c324911", [], [], ["POWERCUT-LAST"])
 add("NA-I09b", NA, "item 9 (elapsed)", "LOW", "telemetry", "elapsed_s restarts at 0 after a resume.",
     "DEFERRED", [], "True.", rationale="Wall-clock bookkeeping only.", mitigation="Queue entries carry start and finish times; elapsed_s is excluded from every equality check.")
 add("NA-I09c", NA, "item 9 (save / evaluate order)", "MEDIUM", "trainer", "A crash between save(S) and evaluate(S) skips the evaluation of step S for ever; resuming from step 0 repeats evaluate(0).",
-    "PATCHED", [R10], "Confirmed by reading. evaluate() is idempotent on the steps already in progress.jsonl and runs at resume when the checkpoint's step is an evaluation step. Execution: power-cut scenario LAST pending.",
-    "c324911")
+    "VERIFIED", [R10], "Confirmed by reading. evaluate() is idempotent on the steps already in progress.jsonl and runs at resume when the checkpoint's step is an evaluation step. Executed: killed after the last checkpoint with its evaluation missing (2 of 3 progress lines); the restart wrote it once; resume from step 0 did not repeat evaluate(0) (progress identical to the reference).",
+    "c324911", [], [], ["POWERCUT-LAST", "POWERCUT-HYBRID"])
 add("NA-I10", NA, "item 10", "HIGH", "check", "The numerical resume discrepancy on the GPU cannot be attributed from the available evidence (CUDA nondeterminism or a state that is not restored).",
     "VERIFIED", [R10], "The settling experiment the audit asked for was run: on the CPU, straight rerun bit-identical and stopped + resumed bit-identical over the whole checkpoint payload and every logged field, both parents. See OWN-14 for what this does not prove.",
     "c324911, 51e4734", [], [], ["CPU-HYBRID2", "CPU-FLAT2"], overlaps=["OWN-14"])
@@ -219,7 +219,7 @@ add("NQ-F14", NQ, "F14", "HIGH", "readout", "interp_ckpt.py computes the distanc
 add("NQ-F15", NQ, "F15", "HIGH", "trainer (train3.py)", "train3.py argv handling and missing restore of native_loss.", "DEFERRED", [], "See NA-D06.", "c324911 (guard only)",
     overlaps=["NA-D06"], rationale="train3.py is not used by any stage.", mitigation="It refuses to run.")
 add("NQ-F16", NQ, "F16", "HIGH", "trainer", "Resume overwrites parent provenance; IndexError when resumed at the last step; COMPLETE printed for a stopped run.",
-    "PATCHED", [R10], "See NA-D08.", "c324911, 8237090", [T3 + "test_resume_validation_compares_the_options_as_given"], [], ["CPU-HYBRID2"], overlaps=["NA-D08"])
+    "VERIFIED", [R10], "See NA-D08.", "c324911, 8237090", [T3 + "test_resume_validation_compares_the_options_as_given"], [], ["CPU-HYBRID2", "POWERCUT-LAST"], overlaps=["NA-D08"])
 add("NQ-F17", NQ, "F17", "HIGH", "readout", "reuse_table.py crashes when a tokens file is absent next to an existing probe file.",
     "PATCHED", [], "Confirmed by reading. Printed as not available. No dedicated test.", "3435b28")
 add("NQ-F18", NQ, "F18", "HIGH", "readout", "split_table.py --same: crash on a missing recall, panels only in the second directory ignored, missing frame counts counted as identical.",
@@ -271,10 +271,10 @@ add("LU-02", LU, "new defect 2 (BLOCKER)", "BLOCKER", "queue / ops", "Dependency
     "DEFERRED", [], "Confirmed. Gate extended to every final status (NQ-F10, verified); worker correction prepared and tested, deployment deferred.", "51e4734 (gate), 013861d (worker, repository only)",
     overlaps=["NA-D05", "NQ-F10"], rationale="Owner 2026-12-10: deploy the worker only in a maintenance window.", mitigation="See NA-D05.")
 add("LU-03", LU, "new defect 3 (HIGH)", "HIGH", "trainer", "Resume from checkpoint_000000.pt is not equivalent to a straight run: the checkpoint is saved before the post-evaluation seeding.",
-    "PATCHED", [R10], "Confirmed by reading. Step-0 checkpoint written after the seeding. Execution: power-cut scenario ZERO pending.", "51e4734")
+    "VERIFIED", [R10], "Confirmed by reading. Step-0 checkpoint written after the seeding. Executed: a run killed after its step-0 checkpoint and continued from step 0 is bit-identical to the straight reference (payload, telemetry, progress).", "51e4734", [], [], ["POWERCUT-HYBRID"])
 add("LU-04", LU, "new defect 4 (HIGH)", "HIGH", "trainer", "A torn last line of a JSONL log (power cut during an append) crashes the restart.",
-    "PATCHED", [R10], "Confirmed (my truncate_log parsed every line). A torn last line is set aside; a malformed line elsewhere stops the run. Execution: power-cut scenario MID pending.", "51e4734",
-    [T3 + "test_torn_last_log_line_is_set_aside_and_a_torn_middle_line_stops"], regression_of=["NA-D07"])
+    "VERIFIED", [R10], "Confirmed (my truncate_log parsed every line). A torn last line is set aside; a malformed line elsewhere stops the run. Executed: real kill mid-run plus a simulated half-written telemetry line; the restart set it aside and finished bit-identical to the reference.", "51e4734",
+    [T3 + "test_torn_last_log_line_is_set_aside_and_a_torn_middle_line_stops"], [], ["POWERCUT-HYBRID"], regression_of=["NA-D07"])
 add("LU-05", LU, "new defect 5 (HIGH)", "HIGH", "check", "The CPU experiment does not compare the whole checkpoint / configuration payload.",
     "VERIFIED", [R10], "Confirmed. It compares every payload key (fails on a key it does not compare), the stored configuration except run-naming fields, every logged field except the wall clock. Re-run on both parents.",
     "51e4734", [], [], ["CPU-HYBRID2", "CPU-FLAT2"])
