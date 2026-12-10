@@ -109,3 +109,23 @@ q|k .29/.00 (1K: .17/.03), ðˤ|ð final .83/.07 and medial .82/.04, zˤ|z .58/.
 preservation .244 on the valid languages (parent .234), caps 12/188 (parent 34). More dose moves q slowly and
 keeps the acquired contrasts with low false alarms; q is still far from real speech (.97). The 4K readout is
 running.
+
+## Readouts of 2026-12-10 00:26 - 00:46 UTC (flat parent; one stream; marked / plain)
+
+| stage | q|k | ðˤ|ð final | ðˤ|ð medial | zˤ|z | ʕ|ħ | preserve PER | caps |
+|---|---|---|---|---|---|---|---|
+| FLAT-P | .15/.03 | .30/.13 | .35/.04 | .47/.24 | .97/.51 | .242 | 8/188 |
+| FLAT-A2 (1K) | .07/.00 | .60/.10 | .41/.09 | .53/.17 | 1.00/.13 | .248 | 7/188 |
+| FLAT-A2L at 2K | .38/.00 | .73/.13 | .77/.14 | .53/.09 | 1.00/.02 | .238 | 1/188 |
+| FLAT-A2X (no ðˤ in the donor rows) | .17/.00 | .10/.04 | .12/.09 | .37/.07 | .85/.06 | .248 | 16/188 |
+| HYBRID-A2L at 2K (for comparison) | .29/.00 | .83/.07 | .82/.04 | .58/.07 | .98/.07 | .244 | 12/188 |
+
+1. Dose matters on the flat arm: from 1K to 2K steps q|k goes .07 -> .38 with no false alarm, ðˤ|ð medial
+   .41 -> .77, preservation does not move (.238) and the caps of the preservation panel fall to 1 of 188. At 2K
+   the two arms are close (hybrid ahead on ðˤ|ð, flat ahead on q); the hybrid advantage seen at 1K is at least
+   partly a speed advantage. The 4K readouts decide whether q keeps rising.
+2. Composition, flat arm (A2X: 2 806 donor rows containing ðˤ removed, the rest unchanged): ðˤ|ð falls to
+   .10/.04 and .12/.09, BELOW the untouched parent (.30/.13, .35/.04). The flat encoder does not build ðˤ from ð
+   (other languages) and the emphatic modifier seen on zˤ / sˤ / tˤ; without direct exposure the contrast is
+   not acquired. This is the floor the hybrid A2X (queued on the first worker) is compared with: the
+   compositional claim of the hybrid encoder stands or falls on that cell.
