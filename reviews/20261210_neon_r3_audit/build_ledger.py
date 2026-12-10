@@ -165,7 +165,9 @@ add("NA-I12b", NA, "item 12 (expect / requires)", "MEDIUM", "queue / ops", "No R
     "DEFERRED", [], "True.", rationale="Writing EXPECT specs for every job kind is new infrastructure, excluded by the owner for this phase.",
     mitigation="Each entry's result file status decides PASS; the bridge's gates go through wait_files.sh (status-checked) and through the ledger gate; evaluation preflights test the checkpoint file.")
 add("NA-I12c", NA, "item 12 (run_acq_eval)", "LOW", "readout", "run_acq_eval.sh checks only the existence of the readout files before reporting COMPLETE.",
-    "OPEN", [READ], "Read: true. An empty readout would be reported COMPLETE; split_table.py would then show missing values rather than numbers.")
+    "VERIFIED", [READ], "True: an empty or torn readout would be reported COMPLETE. The runner (in use by running jobs) is unchanged; v3/readout_check.py validates every evaluation directory before a number is read "
+    "(status, scorer return codes, panel sizes, frame counts, scored tokens, probe cells, scored targets, recognised items) and is required evidence of the readout stage.",
+    "2f85800", [OT + "test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"], [], ["TESTS-REPO", "READOUT-A4K"])
 add("NA-I12d", NA, "item 12 (auto_retry)", "LOW", "queue / ops", "power_recover.sh starts auto_retry.sh without a guard against a second instance.",
     "OPEN", [], "Not examined (auto_retry.sh was not in the bundle).")
 add("NA-I13a", NA, "item 13 (defaults)", "MEDIUM", "trainer", "R3 defaults differ from R2 (--flow-batch-multiplier 1 instead of 4, --selective-layers empty, --parent-weights ema): a later arm that omits them silently changes recipe.",
@@ -345,6 +347,9 @@ add("OWN-16", OWN, "readout 13:18", "LOW", "process", "A peer-synced evaluation 
 add("OWN-17", OWN, "ledger build 13:35", "LOW", "check", "Operations and readout tests assume the repository layout and cannot run on the workers: their evidence is produced on the development machine.",
     "DEFERRED", [], "True.", rationale="Deploying the repository test tree to the workers is new infrastructure.",
     mitigation="The repository evidence file records the commit and the tests; the gate requires that commit to be the ledger's.")
+add("OWN-18", OWN, "readout check, first execution 14:50 (regression of the NA-I12c correction)", "LOW", "check", "readout_check.py rejected every real evaluation: it expected integer scorer return codes, the runner stores them as text.",
+    "VERIFIED", [READ], "Seen on the first run against real directories (all six refused for that reason only). Text and integer codes accepted; a non-zero code in either form is refused.",
+    "2f85800", [OT + "test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"], [], ["TESTS-REPO", "READOUT-A4K"], regression_of=["NA-I12c"])
 
 STAGES = [R10, READ, C4, C5, LATER]
 EVIDENCE = {
@@ -361,9 +366,12 @@ EVIDENCE = {
     "ENDPOINTS": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/endpoints.json"},
     "BRIDGE-ENTRIES": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/bridge_entries.json"},
     "RECORDS": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/records.json"},
+    "READOUT-A4K": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/readout_check_r10_a4k.json"},
+    "READOUT-A0": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/readout_check_r10_a0.json"},
 }
 # evidence every release of the stage needs, whatever the findings name
-STAGE_EVIDENCE = {R10: ["TESTS-WORKER", "TESTS-REPO", "SMOKE-H2", "SMOKE-F3W1", "SMOKE-F3W2", "CPU-HYBRID2", "CPU-FLAT2", "POWERCUT-HYBRID", "POWERCUT-LAST", "BRIDGE-ENTRIES"]}
+STAGE_EVIDENCE = {R10: ["TESTS-WORKER", "TESTS-REPO", "SMOKE-H2", "SMOKE-F3W1", "SMOKE-F3W2", "CPU-HYBRID2", "CPU-FLAT2", "POWERCUT-HYBRID", "POWERCUT-LAST", "BRIDGE-ENTRIES"],
+                  READ: ["TESTS-REPO", "READOUT-A4K"]}
 
 
 def main() -> int:

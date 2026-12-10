@@ -11,7 +11,7 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "9fe4987"
+  "repo_commit": "2f85800"
  },
  "stages": [
   "R10_RELEASE",
@@ -32,6 +32,10 @@
    "POWERCUT-HYBRID",
    "POWERCUT-LAST",
    "BRIDGE-ENTRIES"
+  ],
+  "R10_READOUT": [
+   "TESTS-REPO",
+   "READOUT-A4K"
   ]
  },
  "evidence": {
@@ -95,6 +99,14 @@
   "RECORDS": {
    "kind": "record",
    "path": "runs/AUDIT-EVIDENCE/records.json"
+  },
+  "READOUT-A4K": {
+   "kind": "record",
+   "path": "runs/AUDIT-EVIDENCE/readout_check_r10_a4k.json"
+  },
+  "READOUT-A0": {
+   "kind": "record",
+   "path": "runs/AUDIT-EVIDENCE/readout_check_r10_a0.json"
   }
  },
  "findings": [
@@ -1156,19 +1168,25 @@
    "severity": "LOW",
    "class": "readout",
    "description": "run_acq_eval.sh checks only the existence of the readout files before reporting COMPLETE.",
-   "status": "OPEN",
+   "status": "VERIFIED",
    "blocks": [
     "R10_READOUT"
    ],
-   "verification": "Read: true. An empty readout would be reported COMPLETE; split_table.py would then show missing values rather than numbers.",
-   "patch": "",
-   "regression_tests": [],
+   "verification": "True: an empty or torn readout would be reported COMPLETE. The runner (in use by running jobs) is unchanged; v3/readout_check.py validates every evaluation directory before a number is read (status, scorer return codes, panel sizes, frame counts, scored tokens, probe cells, scored targets, recognised items) and is required evidence of the readout stage.",
+   "patch": "2f85800",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"
+   ],
    "mutation_tests": [],
-   "execution_evidence": [],
+   "execution_evidence": [
+    "TESTS-REPO",
+    "READOUT-A4K"
+   ],
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
    "id": "NA-I12d",
@@ -2876,6 +2894,35 @@
    "regression_of": [],
    "rationale": "Deploying the repository test tree to the workers is new infrastructure.",
    "mitigation": "The repository evidence file records the commit and the tests; the gate requires that commit to be the ledger's."
+  },
+  {
+   "id": "OWN-18",
+   "source": "own discovery",
+   "source_ref": "readout check, first execution 14:50 (regression of the NA-I12c correction)",
+   "severity": "LOW",
+   "class": "check",
+   "description": "readout_check.py rejected every real evaluation: it expected integer scorer return codes, the runner stores them as text.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_READOUT"
+   ],
+   "verification": "Seen on the first run against real directories (all six refused for that reason only). Text and integer codes accepted; a non-zero code in either form is refused.",
+   "patch": "2f85800",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO",
+    "READOUT-A4K"
+   ],
+   "overlaps": [],
+   "regression_of": [
+    "NA-I12c"
+   ],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   }
  ]
 }
