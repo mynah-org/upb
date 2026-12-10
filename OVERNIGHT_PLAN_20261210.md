@@ -246,3 +246,38 @@ on caps, and the seed-2 replication becomes the informative run (prepared, not q
 Gate evidence (all on revision 4): tests and seven mutations on the worker, CPU equivalence with revision 3 (option
 off), CPU stop / resume (option on, measured margin noise on every step), GPU resume smoke, stage smoke (measured
 noise level on the margin pass of the real model; clean reference case), explicit-recipe check.
+
+---
+
+# Third addendum, 2026-12-10 19:30 UTC — atomic composition control, measured coverage, fallbacks (before any result)
+
+**Coverage recalculated on measured durations** (19:00 UTC; training 1,000 steps 0.23-0.25 h, evaluation 0.20 h,
+reuse panel 0.34 h — the plan's estimates were 30-50 % higher): worker 1 has work until ≈ 06:30 UTC, then stage
+C4_DONOR (≈ 1.1 h) and stage C6ZA (≈ 2.5 h) if their gates pass; worker 2 until ≈ 06:00 UTC, then three fallback reuse
+panels (≈ 1 h). Projected total ≈ 31-35 h of the 36 h ceiling; every stage and every fallback entry is behind the
+budget guard, which refuses whatever would pass the ceiling.
+
+**Stage `C6ZA`, trainer revision 5** (`v5/`: revision 4 + atomic vocabulary extension, ledger OWN-28; with the option
+off bit-identical to revision 4). Worker 1 (atomic parent). The missing control of the composition stages: an
+encoder with one independent row per segment and no features **cannot** build an unseen segment from known ones.
+Arms, matched to the flat / hybrid / shuffled ones (same donor rows, row caps, steps, seed 20261209, margin):
+`R10-ATOM-A4K` (seen reference: every donor segment used gets its own row, copied from `<unk>` so that the parent's
+function is unchanged at step 0) and `R10-ATOM-XZ` (zˤ removed from donor rows and margin: it gets no row and stays
+`<unk>` at training and evaluation time). Readouts: standard raw / EMA and the held-out panel (146 sentences) of the
+parent, the seen arm and the held-out arm, with coverage and missing-sample bounds.
+
+Criteria (fixed now). Precondition: the seen arm acquires on this encoder (panel zˤ recall ≥ .50 with FA ≤ .10; q
+≥ .50 / FA ≤ .06 on the standard panel); else the control is INCONCLUSIVE (the atomic encoder did not learn the donor
+at this dose), not a floor. Expected if the readout measures composition: held-out zˤ recall of `R10-ATOM-XZ` within
+its parent's interval (no paired gain) with the precondition met. Then the reading of C6ZS / C6ZF / C6ZH is as
+pre-registered there (flat / hybrid above their parents with atomic and shuffled at theirs → composition from the
+feature space is supported, one held-out segment, one language). If `R10-ATOM-XZ` DOES gain on held-out zˤ (paired
+interval above 0): the panel can be passed without composing (a `<unk>` row dragged towards the emphatics, an
+acoustic / probe shortcut, context): then a gain of the feature arms is NOT evidence of composition unless it
+exceeds the atomic gain by a paired margin whose interval excludes 0. Known confound, stated: `<unk>` is also what
+`unk_dropout` (1 %) trains on every row, and in the held-out arm the only `<unk>` segment of the evaluation text is
+zˤ itself.
+
+**Worker 2 fallback** (evaluation of existing checkpoints, after its queue): reuse panels of `R10-FLAT-A0-S3`
+(replay-only control of the third seed: the floor of every reuse cell at matched seed), `R10-FLAT-A4K-S3` (EMA) and
+`R10-FLAT-A4K-DVD8` (EMA). No training is added without a new question.
