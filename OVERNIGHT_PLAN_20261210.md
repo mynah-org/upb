@@ -281,3 +281,12 @@ zˤ itself.
 **Worker 2 fallback** (evaluation of existing checkpoints, after its queue): reuse panels of `R10-FLAT-A0-S3`
 (replay-only control of the third seed: the floor of every reuse cell at matched seed), `R10-FLAT-A4K-S3` (EMA) and
 `R10-FLAT-A4K-DVD8` (EMA). No training is added without a new question.
+
+**Reading rule added 19:20 UTC after the independent review of revision 5, before any atomic result** (ledger
+NR5-04, NR5-07). In the atomic held-out arm zˤ is the `<unk>` row, and that row is trained on donor rows by the
+parent's own `unk_dropout` (1 %, also in the margin pass). The atomic result is therefore reported with: (a) the
+drift of the `<unk>` row against the parent's (norm of the difference and cosine, read from the checkpoints) in both
+atomic arms; (b) the number of evaluation tokens that are `<unk>` without being zˤ (unseen geminates and the like:
+they share the row); (c) as everywhere, coverage and missing-sample bounds. A held-out gain of the atomic arm with a
+moved `<unk>` row is read as leakage through `<unk>`, not as composition and not as a clean floor; the ablation
+(both atomic arms with `unk_dropout` 0) is then the next run (a morning decision, not queued).

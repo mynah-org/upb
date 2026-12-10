@@ -587,6 +587,52 @@ add4("NR4-06", NR4, "finding 6 (MEDIUM)", "MEDIUM", "check", "No test of padding
 add("NR4-07", NR4, "finding 7 (LOW)", "LOW", "telemetry", "The measured level would be NaN on a batch without valid frames; the main pass logs no such level.",
     "PATCHED", [], "Guarded (0.0 on an empty mask). No test builds an empty batch; the main pass's level is not logged (unchanged objective code of revision 3).", "204758a")
 
+# Neon's review of revision 5 (NEON_R5_REVIEW.md): atomic vocabulary extension
+DIGEST5_ = "473ee7de3339333123d818a6fdaf9f694868540ad01028680b4a8adc5edfb5d0"
+NR5 = "Neon revision-5 review"
+
+
+def add5(*a, **k):
+    add(*a, **k)
+    if F[-1]["status"] == "VERIFIED":
+        F[-1]["validated_revision"] = DIGEST5_
+
+
+R5C = "23881f7"
+add5("NR5-01", NR5, "finding 1 (BLOCKER)", "BLOCKER", "trainer", "A run that extended the atomic vocabulary could be resumed WITHOUT the option: the student loads the grown vocabulary, the anchor teacher keeps the parent's (other ids), and the configuration loses the record of the rows.",
+     "VERIFIED", [C6ZA], "True (read). The option must be given exactly when the run being continued extended the vocabulary; teacher and student vocabularies are compared in every atomic run.", R5C,
+     [T3 + "test_atomic_extension_is_checked_before_training_and_on_resume"], ["mutation:atomic_resume_flag_not_required"])
+add5("NR5-02", NR5, "finding 2 (HIGH)", "HIGH", "trainer", "The resume check with the option compared the checkpoint's record with the checkpoint's own vocabulary and never looked at the donor segments or the exclusions of the command.",
+     "VERIFIED", [C6ZA], "True. Every donor segment used must have a row, no excluded segment may have one, the recorded rows must be donor segments of this command (a pure function, tested; the locked options already refused changed row caps / exclusions).", R5C,
+     [T3 + "test_atomic_extension_is_checked_before_training_and_on_resume"], ["mutation:atomic_held_out_row_accepted", "mutation:atomic_missing_row_accepted", "mutation:atomic_resume_rows_not_compared"])
+add5("NR5-03", NR5, "finding 3 (HIGH)", "HIGH", "trainer", "add_segments given a STRESSED key whose base is known would create a row copied from <unk> while the segment used its base row before: the parity claim would be false.",
+     "VERIFIED", [C6ZA], "True for a direct call (the trainer passes stress-free keys). Stressed keys are refused.", R5C,
+     [T3 + "test_atomic_extension_edges_found_by_the_independent_review"], ["mutation:atomic_stressed_key_accepted"])
+add("NR5-04", NR5, "finding 4 (HIGH)", "HIGH", "readout", "The <unk> row, which is what the held-out segment IS in the atomic control, is trained on donor rows by unk_dropout (1 %), also inside the margin pass (where an emphatic dropped to <unk> is pushed away from its plain twin): the floor is not frozen and can drift towards the emphatics.",
+    "CONFIRMED", [], "True by construction (the dropout is the parent's recipe, shared between true and twin text). Not changed in the trainer: the atomic arms keep the parent's recipe, matched to the other encoders. Stated in the plan before any result.",
+    mitigation="Reading rule (OVERNIGHT_PLAN third addendum): the atomic held-out result is read with the drift of the <unk> row against the parent's (norm and cosine, from the checkpoints) and with the count of evaluation tokens that are <unk> without being the held-out segment; an ablation with unk_dropout 0 in both atomic arms is prepared as a morning decision if the atomic arm shows a held-out gain.")
+add5("NR5-05", NR5, "finding 5 (MEDIUM)", "MEDIUM", "trainer", "The grown embedding was created with a random initialisation (drawn from the run's random stream, then overwritten) and lost a frozen state.",
+     "VERIFIED", [C6ZA], "True. The weight is built from the old tensors; no random number is drawn; requires_grad is kept.", R5C,
+     [T3 + "test_atomic_extension_edges_found_by_the_independent_review"], ["mutation:atomic_random_init_drawn"])
+add5("NR5-06", NR5, "finding 6 (MEDIUM)", "MEDIUM", "check", "validate_v5.sh dropped its last return code (slice off by one), its 'rows moved' check could pass with untrained rows, the atomic code path with the option off was not compared, EMA and parent facts were not read.",
+     "VERIFIED", [C6ZA], "True. Eight return codes are read; the option-off equivalence is also run on the atomic parent; the checkpoint is checked for: padding row zero, new rows distinct from each other, EMA embedding of the grown size, the parent's vocabulary as a prefix, added rows unknown to the parent.", R5C,
+     [], [], ["R5-VALIDATION"])
+add("NR5-07", NR5, "finding 7 (MEDIUM)", "MEDIUM", "readout", "Geminate variants are separate atomic rows (a seen consonant met only as singleton in training is <unk> as a geminate at evaluation); the donor keys come from the rows before the audio cache filter; twin targets absent from parent and donor stay <unk>.",
+    "CONFIRMED", [], "True; the same holds for the parent's own vocabulary (length marks are part of its keys). Not changed.",
+    mitigation="The evaluator already counts unknown atomic segments per generated sentence: the readout reports how many <unk> tokens are NOT the held-out segment (they share its row). The twin targets of the campaign's pairs are plain consonants of the parent's languages.")
+add("NR5-08", NR5, "finding 8 (MEDIUM)", "MEDIUM", "trainer", "Integration points outside the diff could be wrong: EMA built before the extension, packs cached before it, the anchor pulling new rows back to <unk> on donor rows.",
+    "REJECTED", [], "Read in acquire3.py: the extension runs right after the language is added, before the audio cache, the packs, the optimiser and the EMA are built (EMA from the grown parameters; the validation reads the EMA embedding's size from the checkpoint); the anchor is computed on replay rows only, and the atomic stage runs without anchor.",
+    rationale="None of the three applies to the code as written; the EMA size is nevertheless checked by the validation (NR5-06).")
+add5("NR5-09", NR5, "finding 9 (MEDIUM)", "MEDIUM", "check", "The tests and mutations missed: padding row in a padded batch, key order, duplicates, the shuffled arm, a vocabulary list shared with the parent, and every trainer-side check.",
+     "VERIFIED", [C6ZA], "True. Each has a test and a mutation now (ten encoder mutations, four trainer mutations). Device / dtype other than CPU float32 is not unit-tested: the stage smoke runs the extension on the GPU.", R5C,
+     [T3 + "test_atomic_extension_edges_found_by_the_independent_review", T3 + "test_atomic_extension_is_checked_before_training_and_on_resume"],
+     ["mutation:atomic_padding_row_trained", "mutation:atomic_sorted_order", "mutation:atomic_shared_vocab_edited", "mutation:atomic_extension_on_any_arm"])
+add5("NR5-10", NR5, "finding 10 (LOW)", "LOW", "trainer", "Bookkeeping edges: vocabulary list edited in place, empty keys, docstring of the key function.",
+     "VERIFIED", [C6ZA], "Corrected with NR5-03 / NR5-09.", R5C, [T3 + "test_atomic_extension_edges_found_by_the_independent_review"], ["mutation:atomic_shared_vocab_edited"])
+amend("OWN-28", "VERIFIED", "Corrected in trainer revision 5 (v5/ beside revisions 3 and 4): UPBEncoder.add_segments and --atomic-add-donor-segments. Each donor segment used gets a row copied from <unk> (the encoder's output is bit-identical right after the extension); the excluded segment stays <unk>. Independent review: NR5-01..10. Evidence on revision 5: tests and mutations on the worker; option off bit-identical to revision 4 on a feature parent and on the atomic parent; option on: stop / resume and rerun bit-identical, vocabulary facts read from the checkpoint. The stage smoke on the GPU is required evidence of stage C6ZA.",
+      "ca407b5, 23881f7", [T3 + "test_atomic_extension_keeps_the_parent_function_and_separates_seen_from_held_out", T3 + "test_atomic_extension_survives_a_checkpoint_and_is_refused_on_other_encoders"],
+      ["mutation:atomic_new_rows_not_unk", "mutation:atomic_old_rows_lost", "mutation:atomic_ids_shifted", "mutation:atomic_vocab_not_recorded"], ["R5-VALIDATION"], revision=DIGEST5_)
+
 # Luna's review of queue safeguards v3 (LUNA_INFRA_V3_REVIEW.md): verdict 'do not deploy as supplied'
 add("L3-01", L3, "finding 1 (BLOCKER)", "BLOCKER", "queue / ops", "No production launcher passed --gpu-lock: two v3 workers would only have taken per-lane locks.",
     "VERIFIED", [W2], "True. The option is mandatory (or waived explicitly), start_worker.sh passes one absolute path per machine, the heartbeat records it.", "f560073",
@@ -736,7 +782,7 @@ AL_TOOL = _tool()
 def main() -> int:
     commit = sys.argv[1] if len(sys.argv) > 1 else json.load(open(HERE / "AUDIT_LEDGER.json"))["final_revision"]["repo_commit"]
     ledger = {"schema": "upb-audit-ledger/1", "subject": "revision-3 acquisition trainer, its preflight, launcher, queue tools and readout tools",
-              "sources": {"Luna infrastructure review v3": "LUNA_INFRA_V3_REVIEW.md", "Neon revision-4 review": "NEON_R4_REVIEW.md", "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md", "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
+              "sources": {"Luna infrastructure review v3": "LUNA_INFRA_V3_REVIEW.md", "Neon revision-4 review": "NEON_R4_REVIEW.md", "Neon revision-5 review": "NEON_R5_REVIEW.md", "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md", "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
                           "Luna second review": "LUNA_SECOND_REVIEW.md", "Luna operations review": "LUNA_OPS_REVIEW.md", "Neon training review (verified R2 defect)": "../20261210_neon_training_review/RECLASSIFICATION.md",
                           "own discovery": "VERIFICATION.md, ../20261209_r9_recovery/ACQ_READOUT.md"},
               "final_revision": {"sources_digest": DIGEST, "sources_file": "v3/SOURCES.sha256", "repo_commit": commit,
