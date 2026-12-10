@@ -323,3 +323,23 @@ def test_token_identity_counts_tokens_and_refuses_what_it_cannot_check():
     assert any("cannot be checked" in p for p in swapped) and any("no file is scored in both" in p for p in swapped)
     assert rc.token_identity(Counter({("z", "q"): 1}), True, {}, Counter({("y", "q"): 1}), True, {}) != []        # two earlier-schema sides must be equal
     assert rc.main(["/dev/null", "--reference", "/tmp", "/tmp"]) == 2
+
+
+def test_revision_equivalence_states_the_declared_difference_and_nothing_else():
+    """Own finding 2026-12-10 19:05: the first verdict of revision 4 failed on the one telemetry field the revision
+    adds. The corrected verdict names that field, requires its neutral value, and still fails on anything else."""
+    spec = importlib.util.spec_from_file_location("revision_equivalence", V3 / "revision_equivalence.py")
+    re_ = importlib.util.module_from_spec(spec); spec.loader.exec_module(re_)
+    ta = [{"step": s, "flow": 0.1 * s, "twin": 0.05, "elapsed_s": s} for s in (1, 2)]
+    tb = [{**t, "twin_history_rms": 0.0, "elapsed_s": 9} for t in ta]
+    ca, cb = {"sources": {"a.py": "1", "o.py": "1"}}, {"sources": {"a.py": "1", "o.py": "2"}}
+    good = {"c6": {"checkpoint": {"bit_identical": True, "config_differences": [], "payload_keys_not_compared": []}, "progress_equal": True, "telemetry_equal": False, "identical": False}}
+    v = lambda **k: re_.verdict(k.get("ta", ta), k.get("tb", tb), ca, k.get("cb", cb), k.get("cmp", good), ["o.py"], k.get("nf", {"twin_history_rms": 0.0}))[0]  # noqa: E731
+    assert v() == []
+    assert v(tb=[{**t, "flow": 9} for t in tb]) != []                                        # another telemetry difference
+    assert v(tb=[{**t, "twin_history_rms": 0.15} for t in tb]) != []                         # the new field is not neutral: the option was on
+    assert v(tb=ta) != []                                                                    # the later revision does not log the field at all
+    assert v(ta=tb) != []                                                                    # not a NEW field
+    assert v(nf={}) != []                                                                    # undeclared difference
+    assert v(cmp={"c6": {**good["c6"], "checkpoint": {"bit_identical": False}}}) != [] and v(cmp={"c6": {**good["c6"], "progress_equal": False}}) != [] and v(cmp={}) != []
+    assert v(cb={"sources": {"a.py": "2", "o.py": "2"}}) != [] and v(tb=tb[:1]) != []        # another file changed; a shorter log
