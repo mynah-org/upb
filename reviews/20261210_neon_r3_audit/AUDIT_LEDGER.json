@@ -5,13 +5,15 @@
   "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md",
   "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
   "Luna second review": "LUNA_SECOND_REVIEW.md",
+  "Luna operations review": "LUNA_OPS_REVIEW.md",
   "Neon training review (verified R2 defect)": "../20261210_neon_training_review/RECLASSIFICATION.md",
   "own discovery": "VERIFICATION.md, ../20261209_r9_recovery/ACQ_READOUT.md"
  },
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "c43da85"
+  "repo_commit": "6dd4977",
+  "repo_tree_digest": "afa4505848880c8141a533701b4723a527a6e356e1d7f024ec53c4e1e9ca75ec"
  },
  "stages": [
   "R10_RELEASE",
@@ -21,7 +23,8 @@
   "C3",
   "C4",
   "C5",
-  "LATER_ARMS"
+  "LATER_ARMS",
+  "W2_DEPLOY"
  ],
  "stage_includes": {
   "C1": [
@@ -53,11 +56,13 @@
    "CPU-FLAT2",
    "POWERCUT-HYBRID",
    "POWERCUT-LAST",
-   "BRIDGE-ENTRIES"
+   "BRIDGE-ENTRIES",
+   "STRICT-W1",
+   "STRICT-W2"
   ],
   "R10_READOUT": [
    "TESTS-REPO",
-   "READOUT-A4K"
+   "READOUT-ALL"
   ],
   "C1": [
    "STAGE-SMOKE-C1",
@@ -116,6 +121,7 @@
   },
   "SAMPLER-KEYS": {
    "kind": "record",
+   "sources_bound": true,
    "path": "runs/AUDIT-EVIDENCE/sampler_keys.json"
   },
   "ENDPOINTS": {
@@ -124,7 +130,16 @@
   },
   "BRIDGE-ENTRIES": {
    "kind": "record",
+   "sources_bound": true,
    "path": "runs/AUDIT-EVIDENCE/bridge_entries.json"
+  },
+  "STRICT-W1": {
+   "kind": "peer_run",
+   "path": "runs/AUDIT-EVIDENCE/strict_w1.json"
+  },
+  "STRICT-W2": {
+   "kind": "peer_run",
+   "path": "peer/runs/AUDIT-EVIDENCE/strict_w2.json"
   },
   "RECORDS": {
    "kind": "record",
@@ -138,12 +153,17 @@
    "kind": "record",
    "path": "runs/AUDIT-EVIDENCE/readout_check_r10_a0.json"
   },
+  "READOUT-ALL": {
+   "kind": "record",
+   "path": "runs/AUDIT-EVIDENCE/readout_check_all.json"
+  },
   "STAGE-SMOKE-C1": {
    "kind": "peer_run",
    "path": "runs/AUDIT-EVIDENCE/stage_smoke_C1.json"
   },
   "ARM-COMMANDS-C1": {
    "kind": "record",
+   "sources_bound": true,
    "path": "runs/AUDIT-EVIDENCE/arm_commands_C1.json"
   },
   "STAGE-SMOKE-C2": {
@@ -152,6 +172,7 @@
   },
   "ARM-COMMANDS-C2": {
    "kind": "record",
+   "sources_bound": true,
    "path": "runs/AUDIT-EVIDENCE/arm_commands_C2.json"
   }
  },
@@ -1221,14 +1242,17 @@
    "verification": "True: an empty or torn readout would be reported COMPLETE. The runner (in use by running jobs) is unchanged; v3/readout_check.py validates every evaluation directory before a number is read (status, scorer return codes, panel sizes, frame counts, scored tokens, probe cells, scored targets, recognised items) and is required evidence of the readout stage.",
    "patch": "2f85800",
    "regression_tests": [
-    "tests/test_ops_tools.py::test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"
+    "tests/test_ops_tools.py::test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole",
+    "tests/test_ops_tools.py::test_readout_check_identity_against_a_checked_reference"
    ],
    "mutation_tests": [],
    "execution_evidence": [
     "TESTS-REPO",
-    "READOUT-A4K"
+    "READOUT-ALL"
    ],
-   "overlaps": [],
+   "overlaps": [
+    "LO-03"
+   ],
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
@@ -2282,12 +2306,17 @@
     "R10_RELEASE"
    ],
    "verification": "Confirmed. It compares every payload key (fails on a key it does not compare), the stored configuration except run-naming fields, every logged field except the wall clock. Re-run on both parents.",
-   "patch": "51e4734",
-   "regression_tests": [],
+   "patch": "51e4734, 6dd4977 (strict comparison, LO-12)",
+   "regression_tests": [
+    "tests/test_payload_compare.py::test_every_kind_of_difference_is_reported"
+   ],
    "mutation_tests": [],
    "execution_evidence": [
     "CPU-HYBRID2",
-    "CPU-FLAT2"
+    "CPU-FLAT2",
+    "STRICT-W1",
+    "STRICT-W2",
+    "TESTS-WORKER"
    ],
    "overlaps": [],
    "regression_of": [],
@@ -2965,7 +2994,7 @@
    "mutation_tests": [],
    "execution_evidence": [
     "TESTS-REPO",
-    "READOUT-A4K"
+    "READOUT-ALL"
    ],
    "overlaps": [],
    "regression_of": [
@@ -3001,7 +3030,7 @@
    "severity": "HIGH",
    "class": "queue / ops",
    "description": "The dry run before deploying the worker correction listed only the entries the reconciliation would block. On worker 1 a historical entry that ACCEPTS blocked dependencies (R9-W1-SELECT) became admissible once they were blocked and ran; had it passed, the historical wave-2 trainings behind it would have started.",
-   "status": "VERIFIED",
+   "status": "PATCHED",
    "blocks": [],
    "verification": "Seen at 15:21: the entry ran 2 s on the CPU, refused to overwrite its existing output (rc 1) and modified nothing; its dependents were then blocked; no GPU job started; queue files were backed up before the deployment. qdryrun.py now simulates reconciliation AND admission to a fixed point for both outcomes of every started entry and lists would_start; on worker 2 it lists 17 historical entries, to be put on HOLD before any deployment there.",
    "patch": "840cdc1 (qdryrun.py)",
@@ -3017,8 +3046,7 @@
     "NA-D05"
    ],
    "rationale": "",
-   "mitigation": "",
-   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+   "mitigation": ""
   },
   {
    "id": "OWN-21",
@@ -3061,6 +3089,528 @@
    "blocks": [],
    "verification": "Caught before any commit by the finding count (116 instead of 117); restored from the committed source. A test now compares the ledger with every committed version of itself: an id that ever existed must still be there.",
    "patch": "c43da85",
+   "regression_tests": [
+    "tests/test_audit_ledger.py::test_no_finding_ever_disappears_from_the_ledger"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "LO-01",
+   "source": "Luna operations review",
+   "source_ref": "defect 1 (BLOCKER)",
+   "severity": "BLOCKER",
+   "class": "queue / ops",
+   "description": "The serial gate does not enforce one GPU job per machine: workers are singletons per lane only, busy() ignores ordinary PENDING entries, release does not re-check, two gate instances can run.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: true (same root as NA-I12a, NQ-F10b). Today's protection is procedural: on worker 2 every runnable entry is added HELD with the gate tag and one gate process is started by hand; on worker 1 one lane only has runnable entries.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-I12a",
+    "NQ-F10b",
+    "LU-P10"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-02",
+   "source": "Luna operations review",
+   "source_ref": "defect 2 (BLOCKER)",
+   "severity": "BLOCKER",
+   "class": "queue / ops",
+   "description": "With worker v2 a gate-released serial entry that is blocked and later re-opened comes back as ordinary PENDING with a stale gate marker: it can start without the gate.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: true (apply_reconciliation restores PENDING and keeps `gate`). Not reachable on worker 1 (no serial gate there); reachable on worker 2 after a deployment.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [
+    "NA-D05"
+   ],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-03",
+   "source": "Luna operations review",
+   "source_ref": "defect 3 (BLOCKER)",
+   "severity": "BLOCKER",
+   "class": "readout",
+   "description": "readout_check.py accepts a fabricated evaluation: no check of scorer names, panel identity, unique file names, token identity, score payloads, reference / hypothesis types.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_READOUT"
+   ],
+   "verification": "Confirmed (the review's fabricated directory passed the first version). Version 2 requires a checked reference evaluation of the same panels and compares identities: every panel's items exactly once, the token inventory, the host targets with numeric scores, the recognised items with the reference's transcriptions, exactly the three scorers; without a reference the result is never COMPLETE. All nine real directories pass against a checked reference.",
+   "patch": "6dd4977",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_readout_check_identity_against_a_checked_reference",
+    "tests/test_ops_tools.py::test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO",
+    "READOUT-ALL"
+   ],
+   "overlaps": [],
+   "regression_of": [
+    "NA-I12c"
+   ],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "LO-04",
+   "source": "Luna operations review",
+   "source_ref": "defect 4 (HIGH)",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "admission() accepts a dependency in a waiting status (PENDING / RUNNING / HELD) when that status is listed in allow_dependency_status.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: true, and it is the behaviour of worker v1 as well. No current entry lists a waiting status in its allow-list (to be checked on every live queue before any deployment).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-05",
+   "source": "Luna operations review",
+   "source_ref": "defect 5 (HIGH)",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "qdryrun.py simulates only the outcomes FAILED and PASS of a started entry (not FAIL, INCONCLUSIVE, BLOCKED, timeout) and records blocks / re-opens from one branch only.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: true. OWN-20's claim of 'both outcomes' was accurate but the two outcomes are not all the outcomes.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [
+    "OWN-20"
+   ],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-06",
+   "source": "Luna operations review",
+   "source_ref": "defect 6 (HIGH)",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "qdryrun.py does not simulate `requires` artefact transitions (artifact_state, run_id, result digest of a simulated producer).",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: true.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [
+    "OWN-20"
+   ],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-07",
+   "source": "Luna operations review",
+   "source_ref": "defect 7 (HIGH)",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "qrecover.py puts a RUNNING entry back to PENDING on the worker lock alone: a child process that outlived its worker would be duplicated. Lane y of worker 2 has such a stale RUNNING entry.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: true for qrecover.py. Lane y: to be resolved by hand (process list, result file) before anything is recovered or deployed there.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "OWN-15"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-08",
+   "source": "Luna operations review",
+   "source_ref": "defect 8 (HIGH)",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "qrelease.py checks only HELD, a reason prefix and a passing gate file: it can release a SERIAL-held entry with any passing stage gate, or an entry whose preflight does not carry that gate.",
+   "status": "VERIFIED",
+   "blocks": [
+    "C1",
+    "W2_DEPLOY"
+   ],
+   "verification": "Confirmed. The hold reason must now be exactly the ledger hold of THAT stage, and a training entry must carry that stage's gate in its own preflight; a SERIAL hold, a hold of another stage and a training entry without the gate are refused.",
+   "patch": "6dd4977",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_qrelease_releases_only_against_a_passing_gate_for_this_ledger"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [
+    "OWN-07"
+   ],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "LO-09",
+   "source": "Luna operations review",
+   "source_ref": "defect 9 (HIGH)",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "A consumer blocked through `requires` is not re-opened when its producer recovers; cross-queue requirements are read without locking the producer queue.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Read: true; pre-existing behaviour of worker v1, outside the v2 change.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "No entry of the corrected campaign uses `requires`.",
+   "mitigation": "Campaign entries use `depends` only; a `requires` block stays visible as BLOCKED and needs a manual retry."
+  },
+  {
+   "id": "LO-10",
+   "source": "Luna operations review",
+   "source_ref": "defect 10 (HIGH)",
+   "severity": "HIGH",
+   "class": "check",
+   "description": "The power-cut validation reruns the same launcher; under the queue, qrecover.py does not recognise run_acq3_train.sh as resumable and moves runs/X/train aside: the queue path restarts from scratch and was never executed.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Read: true. Both behaviours are safe (nothing mixed, nothing deleted): the queue path loses the progress of the interrupted run, the direct path resumes it. Which one the campaign wants is not decided; the queue path itself is untested.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-11",
+   "source": "Luna operations review",
+   "source_ref": "defect 11 (HIGH)",
+   "severity": "HIGH",
+   "class": "trainer launcher",
+   "description": "run_acq3_train.sh continues from the lexically last checkpoint_*.pt without validating it against its index / digest.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Read: true.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "The launcher is part of the pinned revision. A checkpoint file only appears through write-to-temporary, fsync, rename (verified by the power-cut runs), so a torn .pt under the final name needs a storage fault; a corrupt file fails torch.load and the job fails closed.",
+   "mitigation": "Recorded for the next revision of the launcher (use the index digest as qrecover.py does)."
+  },
+  {
+   "id": "LO-12",
+   "source": "Luna operations review",
+   "source_ref": "defect 12 (HIGH)",
+   "severity": "HIGH",
+   "class": "check",
+   "description": "payload_compare.py (and the comparison inside the CPU resume experiment) iterate the nested optimiser-state keys of the first checkpoint only; only checkpoint 6 and selected fields are compared.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE"
+   ],
+   "verification": "Confirmed. A recursive comparison of the whole payload (key sets of every nested level on both sides, tensors bit for bit, every checkpoint step both runs hold, results.json, telemetry, progress) was added and RE-RUN on the existing runs: resume and rerun of both parents, and the four power-cut recoveries, are identical (the one declared difference: the initial-save flag of the step-0 scenario).",
+   "patch": "6dd4977",
+   "regression_tests": [
+    "tests/test_payload_compare.py::test_identical_payloads_have_no_difference_and_run_naming_fields_can_be_ignored",
+    "tests/test_payload_compare.py::test_every_kind_of_difference_is_reported"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-WORKER",
+    "STRICT-W1",
+    "STRICT-W2"
+   ],
+   "overlaps": [],
+   "regression_of": [
+    "LU-05"
+   ],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "LO-13",
+   "source": "Luna operations review",
+   "source_ref": "defect 13 (HIGH)",
+   "severity": "HIGH",
+   "class": "check",
+   "description": "Ledger gate: `record` evidence has only a status check (no source digest, no freshness); repository evidence is tied to a commit by a self-reported string; a parametrised test is accepted if any instance appears.",
+   "status": "VERIFIED",
+   "blocks": [
+    "R10_RELEASE",
+    "R10_READOUT",
+    "C1"
+   ],
+   "verification": "Confirmed for the first two parts. A record must now carry its generation time and, when it depends on the code, the source digest of the final revision; repository evidence must carry the digest of the tracked files it ran on, equal to the one the ledger was built from. Third part not adopted: the evidence file is COMPLETE only when pytest returned 0 with no failed instance, so every collected instance of a parametrised test passed; records that describe data directories (endpoints, readout checks) are dated but not code-bound, by nature.",
+   "patch": "6dd4977",
+   "regression_tests": [
+    "tests/test_audit_ledger.py::test_gate_refuses_missing_failing_or_incomplete_evidence",
+    "tests/test_audit_ledger.py::test_gate_refuses_evidence_from_another_revision"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [
+    "OWN-17"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "LO-14",
+   "source": "Luna operations review",
+   "source_ref": "defect 14 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "The worker saves the queue before appending the registry event: a crash in between loses the event.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Read: true; pre-existing order of worker v1, unchanged by v2.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "The queue entry itself carries the outcome; the registry is a secondary log.",
+   "mitigation": "None added."
+  },
+  {
+   "id": "LO-15",
+   "source": "Luna operations review",
+   "source_ref": "defect 15 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "qretry.py history omits result digest, artifact state, kill / verification fields of the previous attempt.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Read: true. The run directory and the registry keep them; the queue entry's history does not.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-16",
+   "source": "Luna operations review",
+   "source_ref": "defect 16 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "Queue tools lock the queue path as given while the worker locks the resolved path: a relative path uses another lock file.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: true. Every invocation so far used absolute paths (commands recorded in this session).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-17",
+   "source": "Luna operations review",
+   "source_ref": "defect 17 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "Malformed or legacy entries: missing id raises, missing status is PENDING for reconciliation but skipped by admission, a FAILED entry without taxonomy is classified definitive.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: true. The live queues were all loaded by the dry runs without error; legacy FAILED entries without taxonomy exist and are treated as definitive (conservative).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-18",
+   "source": "Luna operations review",
+   "source_ref": "defect 18 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "A dependency cycle terminates the reconciliation but stays PENDING for ever, undiagnosed.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Read: true (covered by a test as non-oscillating).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "No campaign entry forms a cycle; entries are generated in dependency order.",
+   "mitigation": "check of new entries by qdryrun before release."
+  },
+  {
+   "id": "LO-19",
+   "source": "Luna operations review",
+   "source_ref": "defect 19 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "serial_gate.py assumes allow-list [PASS] when an entry has none; the worker's default accepts FAIL / INCONCLUSIVE / COMPLETE_*: the two can disagree on whether an entry is dead.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: true. Every campaign entry states its allow-list explicitly.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-20",
+   "source": "Luna operations review",
+   "source_ref": "defect 20 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "power_recover.sh restarts a lane's worker even when qrecover.py failed for that lane.",
+   "status": "CONFIRMED",
+   "blocks": [
+    "W2_DEPLOY"
+   ],
+   "verification": "Read: true (no set -e, no status check).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-21",
+   "source": "Luna operations review",
+   "source_ref": "defect 21 (MEDIUM)",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "Power-cut validation does not kill during the checkpoint write or rename, does not run two recoveries on one directory, does not compare intermediate checkpoints and results.json in the MID / ZERO / NONE scenarios.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Read: true. The LAST scenario compares results.json; the others compare checkpoint 6, telemetry and progress.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-L1",
+   "source": "Luna operations review",
+   "source_ref": "ledger review: NA-I10",
+   "severity": "MEDIUM",
+   "class": "documentation",
+   "description": "NA-I10 is VERIFIED on CPU evidence for an uncertainty that is GPU-specific; it should be DEFERRED or CONFIRMED and keep blocking the release.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "NA-I10 is the audit's statement that the evidence was insufficient and its request for a settling experiment, which was run. The GPU-specific residual is its own finding (OWN-14, DEFERRED with mitigation).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NA-I10",
+    "OWN-14"
+   ],
+   "regression_of": [],
+   "rationale": "The owner fixed the wording of this residual (2026-12-10: consistent with CUDA nondeterminism, GPU-only restoration defects not conclusively excluded) and authorised the bridge and the later stages with it stated. It is carried in every record as unresolved, not as verified.",
+   "mitigation": ""
+  },
+  {
+   "id": "LO-L2",
+   "source": "Luna operations review",
+   "source_ref": "ledger review: classifications",
+   "severity": "MEDIUM",
+   "class": "documentation",
+   "description": "NA-I12a / NQ-F10b (serial-gate race) and NA-D05 / LU-02 (worker deployment) block no stage; NA-I12c, OWN-20, LU-05, OWN-17 are VERIFIED / DEFERRED on evidence weaker than their descriptions.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Accepted: the gate race and the worker findings now block the new stage W2_DEPLOY (LO-01, LO-02, LO-04..LO-08, LO-16, LO-17, LO-19, LO-20); NA-I12c, OWN-20 and LU-05 are re-opened through LO-03, LO-05 / LO-06 and LO-12, which block the stages they affect; OWN-17 through LO-13.",
+   "patch": "ledger (this entry)",
    "regression_tests": [
     "tests/test_audit_ledger.py::test_no_finding_ever_disappears_from_the_ledger"
    ],

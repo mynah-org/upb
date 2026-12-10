@@ -18,11 +18,14 @@ RT = "tests/test_reuse_table.py::"
 OT = "tests/test_ops_tools.py::"
 QW = "tests/test_queue_worker_dependencies.py::"
 
+LO = "Luna operations review"
 NQ, NA, LU, OWN, RV = ("Neon quick code review", "Neon implementation audit", "Luna second review", "own discovery", "Neon training review (verified R2 defect)")
 R10, READ, C4, C5, LATER = "R10_RELEASE", "R10_READOUT", "C4", "C5", "LATER_ARMS"
 C1, C2, C3 = "C1", "C2", "C3"
+W2 = "W2_DEPLOY"
 SS = "tests/test_stage_smoke.py::"
 AL = "tests/test_audit_ledger.py::"
+PC = "tests/test_payload_compare.py::"
 
 F = []
 
@@ -170,7 +173,7 @@ add("NA-I12b", NA, "item 12 (expect / requires)", "MEDIUM", "queue / ops", "No R
 add("NA-I12c", NA, "item 12 (run_acq_eval)", "LOW", "readout", "run_acq_eval.sh checks only the existence of the readout files before reporting COMPLETE.",
     "VERIFIED", [READ], "True: an empty or torn readout would be reported COMPLETE. The runner (in use by running jobs) is unchanged; v3/readout_check.py validates every evaluation directory before a number is read "
     "(status, scorer return codes, panel sizes, frame counts, scored tokens, probe cells, scored targets, recognised items) and is required evidence of the readout stage.",
-    "2f85800", [OT + "test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"], [], ["TESTS-REPO", "READOUT-A4K"])
+    "2f85800", [OT + "test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole", OT + "test_readout_check_identity_against_a_checked_reference"], [], ["TESTS-REPO", "READOUT-ALL"], overlaps=["LO-03"])
 add("NA-I12d", NA, "item 12 (auto_retry)", "LOW", "queue / ops", "power_recover.sh starts auto_retry.sh without a guard against a second instance.",
     "OPEN", [], "Not examined (auto_retry.sh was not in the bundle).")
 add("NA-I13a", NA, "item 13 (defaults)", "MEDIUM", "trainer", "R3 defaults differ from R2 (--flow-batch-multiplier 1 instead of 4, --selective-layers empty, --parent-weights ema): a later arm that omits them silently changes recipe.",
@@ -283,7 +286,7 @@ add("LU-04", LU, "new defect 4 (HIGH)", "HIGH", "trainer", "A torn last line of 
     [T3 + "test_torn_last_log_line_is_set_aside_and_a_torn_middle_line_stops"], [], ["POWERCUT-HYBRID"], regression_of=["NA-D07"])
 add("LU-05", LU, "new defect 5 (HIGH)", "HIGH", "check", "The CPU experiment does not compare the whole checkpoint / configuration payload.",
     "VERIFIED", [R10], "Confirmed. It compares every payload key (fails on a key it does not compare), the stored configuration except run-naming fields, every logged field except the wall clock. Re-run on both parents.",
-    "51e4734", [], [], ["CPU-HYBRID2", "CPU-FLAT2"])
+    "51e4734, 6dd4977 (strict comparison, LO-12)", [PC + "test_every_kind_of_difference_is_reported"], [], ["CPU-HYBRID2", "CPU-FLAT2", "STRICT-W1", "STRICT-W2", "TESTS-WORKER"])
 add("LU-05b", LU, "new defect 5 (single thread)", "MEDIUM", "check", "The identity test should run single-threaded.",
     "REJECTED", [], "The 12-thread straight rerun is bit-identical at steps 3 and 6 on both parents.", rationale="Reproducibility of the reference is the control the experiment needs, and it is measured; a non-reproducible rerun would make the verdict INCONCLUSIVE, not a pass.")
 add("LU-06", LU, "new defect 6 (HIGH)", "HIGH", "experiment", "The control arm has no EMA readout.", "VERIFIED", [R10], "See NA-I13c.", "R10d queue entries (experiments/r9/v3/queued/r10d_bridge_entries_20261210.json)", [], [], ["BRIDGE-ENTRIES"], overlaps=["NA-I13c"])
@@ -353,13 +356,13 @@ add("OWN-17", OWN, "ledger build 13:35", "LOW", "check", "Operations and readout
     mitigation="The repository evidence file records the commit and the tests; the gate requires that commit to be the ledger's.")
 add("OWN-18", OWN, "readout check, first execution 14:50 (regression of the NA-I12c correction)", "LOW", "check", "readout_check.py rejected every real evaluation: it expected integer scorer return codes, the runner stores them as text.",
     "VERIFIED", [READ], "Seen on the first run against real directories (all six refused for that reason only). Text and integer codes accepted; a non-zero code in either form is refused.",
-    "2f85800", [OT + "test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"], [], ["TESTS-REPO", "READOUT-A4K"], regression_of=["NA-I12c"])
+    "2f85800", [OT + "test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"], [], ["TESTS-REPO", "READOUT-ALL"], regression_of=["NA-I12c"])
 add("OWN-19", OWN, "bridge readout 15:20", "LOW", "telemetry", "The fixed-weight dev terms of acquire3 (eval_terms) use common random numbers that depend on the batch size: runs with different --batch-size start from different step-0 values (.4194 against .4211 on the same parent).",
     "DEFERRED", [], "Seen in the two bridge arms (batch 4 against 8). The values of equal-batch runs agree with retro_terms.py to 4 digits.",
     rationale="Changing eval_terms changes the pinned trainer revision and would require the whole preflight again, for a logging convenience.",
     mitigation="Dev terms logged by the trainer are compared only between runs of equal batch size; comparisons across arms use retro_terms.py (one fixed batching for every checkpoint). Stated in ACQ_READOUT 15:25.")
 add("OWN-20", OWN, "worker deployment 15:21 (side effect of the NA-D05 correction)", "HIGH", "queue / ops", "The dry run before deploying the worker correction listed only the entries the reconciliation would block. On worker 1 a historical entry that ACCEPTS blocked dependencies (R9-W1-SELECT) became admissible once they were blocked and ran; had it passed, the historical wave-2 trainings behind it would have started.",
-    "VERIFIED", [], "Seen at 15:21: the entry ran 2 s on the CPU, refused to overwrite its existing output (rc 1) and modified nothing; its dependents were then blocked; no GPU job started; queue files were backed up before the deployment. qdryrun.py now simulates reconciliation AND admission to a fixed point for both outcomes of every started entry and lists would_start; on worker 2 it lists 17 historical entries, to be put on HOLD before any deployment there.",
+    "PATCHED", [], "Seen at 15:21: the entry ran 2 s on the CPU, refused to overwrite its existing output (rc 1) and modified nothing; its dependents were then blocked; no GPU job started; queue files were backed up before the deployment. qdryrun.py now simulates reconciliation AND admission to a fixed point for both outcomes of every started entry and lists would_start; on worker 2 it lists 17 historical entries, to be put on HOLD before any deployment there.",
     "840cdc1 (qdryrun.py)", [QW + "test_dry_run_lists_entries_that_would_start_after_the_blocks"], [], ["TESTS-REPO"], regression_of=["NA-D05"])
 add("OWN-21", OWN, "stage preparation 15:45", "MEDIUM", "check", "The preflight of the bridge executed the bridge's own option combinations only: a later stage's new combinations (anchor with the joint scope, module freezes, selective flow head) would first run in the experiment itself.",
     "VERIFIED", [C1, C2], "Each stage now has a stage smoke (2 steps of every new option combination on the real parent, judged by stage_smoke_check.py: anchor 0 then positive, margin terms and units, exact trainable groups for the scope, fixed-weight identity, no donor pass in controls) whose passing report is required evidence of the stage's gate; the gate refuses a stage whose required evidence is missing.",
@@ -368,7 +371,68 @@ add("OWN-22", OWN, "ledger edit 15:50", "MEDIUM", "process", "While editing the 
     "VERIFIED", [], "Caught before any commit by the finding count (116 instead of 117); restored from the committed source. A test now compares the ledger with every committed version of itself: an id that ever existed must still be there.",
     "c43da85", [AL + "test_no_finding_ever_disappears_from_the_ledger"], [], ["TESTS-REPO"])
 
-STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER]
+# ---------------------------------------------------------------------------------------------------------------------
+# F. Luna operations review (LUNA_OPS_REVIEW.md, 2026-12-10 ~16:00): queue worker v2, deployment plan, ledger gate,
+#    recovery validation, readout check. Verdict: worker-2 deployment not safe as written.
+add("LO-01", LO, "defect 1 (BLOCKER)", "BLOCKER", "queue / ops", "The serial gate does not enforce one GPU job per machine: workers are singletons per lane only, busy() ignores ordinary PENDING entries, release does not re-check, two gate instances can run.",
+    "CONFIRMED", [W2], "Read: true (same root as NA-I12a, NQ-F10b). Today's protection is procedural: on worker 2 every runnable entry is added HELD with the gate tag and one gate process is started by hand; on worker 1 one lane only has runnable entries.",
+    overlaps=["NA-I12a", "NQ-F10b", "LU-P10"])
+add("LO-02", LO, "defect 2 (BLOCKER)", "BLOCKER", "queue / ops", "With worker v2 a gate-released serial entry that is blocked and later re-opened comes back as ordinary PENDING with a stale gate marker: it can start without the gate.",
+    "CONFIRMED", [W2], "Read: true (apply_reconciliation restores PENDING and keeps `gate`). Not reachable on worker 1 (no serial gate there); reachable on worker 2 after a deployment.", regression_of=["NA-D05"])
+add("LO-03", LO, "defect 3 (BLOCKER)", "BLOCKER", "readout", "readout_check.py accepts a fabricated evaluation: no check of scorer names, panel identity, unique file names, token identity, score payloads, reference / hypothesis types.",
+    "VERIFIED", [READ], "Confirmed (the review's fabricated directory passed the first version). Version 2 requires a checked reference evaluation of the same panels and compares identities: every panel's items exactly once, the token inventory, the host targets with numeric scores, the recognised items with the reference's transcriptions, exactly the three scorers; without a reference the result is never COMPLETE. All nine real directories pass against a checked reference.",
+    "6dd4977", [OT + "test_readout_check_identity_against_a_checked_reference", OT + "test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"], [], ["TESTS-REPO", "READOUT-ALL"],
+    regression_of=["NA-I12c"])
+add("LO-04", LO, "defect 4 (HIGH)", "HIGH", "queue / ops", "admission() accepts a dependency in a waiting status (PENDING / RUNNING / HELD) when that status is listed in allow_dependency_status.",
+    "CONFIRMED", [W2], "Read: true, and it is the behaviour of worker v1 as well. No current entry lists a waiting status in its allow-list (to be checked on every live queue before any deployment).")
+add("LO-05", LO, "defect 5 (HIGH)", "HIGH", "queue / ops", "qdryrun.py simulates only the outcomes FAILED and PASS of a started entry (not FAIL, INCONCLUSIVE, BLOCKED, timeout) and records blocks / re-opens from one branch only.",
+    "CONFIRMED", [W2], "Read: true. OWN-20's claim of 'both outcomes' was accurate but the two outcomes are not all the outcomes.", regression_of=["OWN-20"])
+add("LO-06", LO, "defect 6 (HIGH)", "HIGH", "queue / ops", "qdryrun.py does not simulate `requires` artefact transitions (artifact_state, run_id, result digest of a simulated producer).",
+    "CONFIRMED", [W2], "Read: true.", regression_of=["OWN-20"])
+add("LO-07", LO, "defect 7 (HIGH)", "HIGH", "queue / ops", "qrecover.py puts a RUNNING entry back to PENDING on the worker lock alone: a child process that outlived its worker would be duplicated. Lane y of worker 2 has such a stale RUNNING entry.",
+    "CONFIRMED", [W2], "Read: true for qrecover.py. Lane y: to be resolved by hand (process list, result file) before anything is recovered or deployed there.", overlaps=["OWN-15"])
+add("LO-08", LO, "defect 8 (HIGH)", "HIGH", "queue / ops", "qrelease.py checks only HELD, a reason prefix and a passing gate file: it can release a SERIAL-held entry with any passing stage gate, or an entry whose preflight does not carry that gate.",
+    "VERIFIED", [C1, W2], "Confirmed. The hold reason must now be exactly the ledger hold of THAT stage, and a training entry must carry that stage's gate in its own preflight; a SERIAL hold, a hold of another stage and a training entry without the gate are refused.",
+    "6dd4977", [OT + "test_qrelease_releases_only_against_a_passing_gate_for_this_ledger"], [], ["TESTS-REPO"], regression_of=["OWN-07"])
+add("LO-09", LO, "defect 9 (HIGH)", "HIGH", "queue / ops", "A consumer blocked through `requires` is not re-opened when its producer recovers; cross-queue requirements are read without locking the producer queue.",
+    "DEFERRED", [], "Read: true; pre-existing behaviour of worker v1, outside the v2 change.", rationale="No entry of the corrected campaign uses `requires`.", mitigation="Campaign entries use `depends` only; a `requires` block stays visible as BLOCKED and needs a manual retry.")
+add("LO-10", LO, "defect 10 (HIGH)", "HIGH", "check", "The power-cut validation reruns the same launcher; under the queue, qrecover.py does not recognise run_acq3_train.sh as resumable and moves runs/X/train aside: the queue path restarts from scratch and was never executed.",
+    "CONFIRMED", [], "Read: true. Both behaviours are safe (nothing mixed, nothing deleted): the queue path loses the progress of the interrupted run, the direct path resumes it. Which one the campaign wants is not decided; the queue path itself is untested.")
+add("LO-11", LO, "defect 11 (HIGH)", "HIGH", "trainer launcher", "run_acq3_train.sh continues from the lexically last checkpoint_*.pt without validating it against its index / digest.",
+    "DEFERRED", [], "Read: true.", rationale="The launcher is part of the pinned revision. A checkpoint file only appears through write-to-temporary, fsync, rename (verified by the power-cut runs), so a torn .pt under the final name needs a storage fault; a corrupt file fails torch.load and the job fails closed.",
+    mitigation="Recorded for the next revision of the launcher (use the index digest as qrecover.py does).")
+add("LO-12", LO, "defect 12 (HIGH)", "HIGH", "check", "payload_compare.py (and the comparison inside the CPU resume experiment) iterate the nested optimiser-state keys of the first checkpoint only; only checkpoint 6 and selected fields are compared.",
+    "VERIFIED", [R10], "Confirmed. A recursive comparison of the whole payload (key sets of every nested level on both sides, tensors bit for bit, every checkpoint step both runs hold, results.json, telemetry, progress) was added and RE-RUN on the existing runs: resume and rerun of both parents, and the four power-cut recoveries, are identical (the one declared difference: the initial-save flag of the step-0 scenario).",
+    "6dd4977", [PC + "test_identical_payloads_have_no_difference_and_run_naming_fields_can_be_ignored", PC + "test_every_kind_of_difference_is_reported"], [], ["TESTS-WORKER", "STRICT-W1", "STRICT-W2"],
+    regression_of=["LU-05"])
+add("LO-13", LO, "defect 13 (HIGH)", "HIGH", "check", "Ledger gate: `record` evidence has only a status check (no source digest, no freshness); repository evidence is tied to a commit by a self-reported string; a parametrised test is accepted if any instance appears.",
+    "VERIFIED", [R10, READ, C1], "Confirmed for the first two parts. A record must now carry its generation time and, when it depends on the code, the source digest of the final revision; repository evidence must carry the digest of the tracked files it ran on, equal to the one the ledger was built from. Third part not adopted: the evidence file is COMPLETE only when pytest returned 0 with no failed instance, so every collected instance of a parametrised test passed; records that describe data directories (endpoints, readout checks) are dated but not code-bound, by nature.",
+    "6dd4977", [AL + "test_gate_refuses_missing_failing_or_incomplete_evidence", AL + "test_gate_refuses_evidence_from_another_revision"], [], ["TESTS-REPO"], overlaps=["OWN-17"])
+add("LO-14", LO, "defect 14 (MEDIUM)", "MEDIUM", "queue / ops", "The worker saves the queue before appending the registry event: a crash in between loses the event.",
+    "DEFERRED", [], "Read: true; pre-existing order of worker v1, unchanged by v2.", rationale="The queue entry itself carries the outcome; the registry is a secondary log.", mitigation="None added.")
+add("LO-15", LO, "defect 15 (MEDIUM)", "MEDIUM", "queue / ops", "qretry.py history omits result digest, artifact state, kill / verification fields of the previous attempt.",
+    "CONFIRMED", [], "Read: true. The run directory and the registry keep them; the queue entry's history does not.")
+add("LO-16", LO, "defect 16 (MEDIUM)", "MEDIUM", "queue / ops", "Queue tools lock the queue path as given while the worker locks the resolved path: a relative path uses another lock file.",
+    "CONFIRMED", [W2], "Read: true. Every invocation so far used absolute paths (commands recorded in this session).")
+add("LO-17", LO, "defect 17 (MEDIUM)", "MEDIUM", "queue / ops", "Malformed or legacy entries: missing id raises, missing status is PENDING for reconciliation but skipped by admission, a FAILED entry without taxonomy is classified definitive.",
+    "CONFIRMED", [W2], "Read: true. The live queues were all loaded by the dry runs without error; legacy FAILED entries without taxonomy exist and are treated as definitive (conservative).")
+add("LO-18", LO, "defect 18 (MEDIUM)", "MEDIUM", "queue / ops", "A dependency cycle terminates the reconciliation but stays PENDING for ever, undiagnosed.",
+    "DEFERRED", [], "Read: true (covered by a test as non-oscillating).", rationale="No campaign entry forms a cycle; entries are generated in dependency order.", mitigation="check of new entries by qdryrun before release.")
+add("LO-19", LO, "defect 19 (MEDIUM)", "MEDIUM", "queue / ops", "serial_gate.py assumes allow-list [PASS] when an entry has none; the worker's default accepts FAIL / INCONCLUSIVE / COMPLETE_*: the two can disagree on whether an entry is dead.",
+    "CONFIRMED", [W2], "Read: true. Every campaign entry states its allow-list explicitly.")
+add("LO-20", LO, "defect 20 (MEDIUM)", "MEDIUM", "queue / ops", "power_recover.sh restarts a lane's worker even when qrecover.py failed for that lane.",
+    "CONFIRMED", [W2], "Read: true (no set -e, no status check).")
+add("LO-21", LO, "defect 21 (MEDIUM)", "MEDIUM", "check", "Power-cut validation does not kill during the checkpoint write or rename, does not run two recoveries on one directory, does not compare intermediate checkpoints and results.json in the MID / ZERO / NONE scenarios.",
+    "CONFIRMED", [], "Read: true. The LAST scenario compares results.json; the others compare checkpoint 6, telemetry and progress.")
+add("LO-L1", LO, "ledger review: NA-I10", "MEDIUM", "documentation", "NA-I10 is VERIFIED on CPU evidence for an uncertainty that is GPU-specific; it should be DEFERRED or CONFIRMED and keep blocking the release.",
+    "REJECTED", [], "NA-I10 is the audit's statement that the evidence was insufficient and its request for a settling experiment, which was run. The GPU-specific residual is its own finding (OWN-14, DEFERRED with mitigation).",
+    rationale="The owner fixed the wording of this residual (2026-12-10: consistent with CUDA nondeterminism, GPU-only restoration defects not conclusively excluded) and authorised the bridge and the later stages with it stated. It is carried in every record as unresolved, not as verified.",
+    overlaps=["NA-I10", "OWN-14"])
+add("LO-L2", LO, "ledger review: classifications", "MEDIUM", "documentation", "NA-I12a / NQ-F10b (serial-gate race) and NA-D05 / LU-02 (worker deployment) block no stage; NA-I12c, OWN-20, LU-05, OWN-17 are VERIFIED / DEFERRED on evidence weaker than their descriptions.",
+    "VERIFIED", [], "Accepted: the gate race and the worker findings now block the new stage W2_DEPLOY (LO-01, LO-02, LO-04..LO-08, LO-16, LO-17, LO-19, LO-20); NA-I12c, OWN-20 and LU-05 are re-opened through LO-03, LO-05 / LO-06 and LO-12, which block the stages they affect; OWN-17 through LO-13.",
+    "ledger (this entry)", [AL + "test_no_finding_ever_disappears_from_the_ledger"], [], ["TESTS-REPO"])
+
+STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER, W2]
 STAGE_INCLUDES = {C1: [R10, LATER], C2: [C1], C3: [C2], C4: [R10, LATER], C5: [C3]}
 EVIDENCE = {
     "TESTS-WORKER": {"kind": "tests", "where": "worker", "path": "runs/AUDIT-EVIDENCE/tests_worker.json"},
@@ -380,30 +444,45 @@ EVIDENCE = {
     "CPU-FLAT2": {"kind": "run", "path": "peer/runs/ACQ3-CPURESUME-FLAT2A/cpu_resume.json", "config": "peer/runs/ACQ3-CPURESUME-FLAT2A/train/config.json"},
     "POWERCUT-HYBRID": {"kind": "run", "path": "runs/ACQ3-POWERCUT-HYBRID-MID/powercut.json", "config": "runs/ACQ3-POWERCUT-HYBRID-MID/train/config.json"},
     "POWERCUT-LAST": {"kind": "run", "path": "runs/ACQ3-POWERCUT-HYBRIDL-LAST/powercut_last.json", "config": "runs/ACQ3-POWERCUT-HYBRIDL-LAST/train/config.json"},
-    "SAMPLER-KEYS": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/sampler_keys.json"},
+    "SAMPLER-KEYS": {"kind": "record", "sources_bound": True, "path": "runs/AUDIT-EVIDENCE/sampler_keys.json"},
     "ENDPOINTS": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/endpoints.json"},
-    "BRIDGE-ENTRIES": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/bridge_entries.json"},
+    "BRIDGE-ENTRIES": {"kind": "record", "sources_bound": True, "path": "runs/AUDIT-EVIDENCE/bridge_entries.json"},
+    "STRICT-W1": {"kind": "peer_run", "path": "runs/AUDIT-EVIDENCE/strict_w1.json"},
+    "STRICT-W2": {"kind": "peer_run", "path": "peer/runs/AUDIT-EVIDENCE/strict_w2.json"},
     "RECORDS": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/records.json"},
     "READOUT-A4K": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/readout_check_r10_a4k.json"},
     "READOUT-A0": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/readout_check_r10_a0.json"},
+    "READOUT-ALL": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/readout_check_all.json"},
     "STAGE-SMOKE-C1": {"kind": "peer_run", "path": "runs/AUDIT-EVIDENCE/stage_smoke_C1.json"},
-    "ARM-COMMANDS-C1": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/arm_commands_C1.json"},
+    "ARM-COMMANDS-C1": {"kind": "record", "sources_bound": True, "path": "runs/AUDIT-EVIDENCE/arm_commands_C1.json"},
     "STAGE-SMOKE-C2": {"kind": "peer_run", "path": "runs/AUDIT-EVIDENCE/stage_smoke_C2.json"},
-    "ARM-COMMANDS-C2": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/arm_commands_C2.json"},
+    "ARM-COMMANDS-C2": {"kind": "record", "sources_bound": True, "path": "runs/AUDIT-EVIDENCE/arm_commands_C2.json"},
 }
 # evidence every release of the stage needs, whatever the findings name
-STAGE_EVIDENCE = {R10: ["TESTS-WORKER", "TESTS-REPO", "SMOKE-H2", "SMOKE-F3W1", "SMOKE-F3W2", "CPU-HYBRID2", "CPU-FLAT2", "POWERCUT-HYBRID", "POWERCUT-LAST", "BRIDGE-ENTRIES"],
-                  READ: ["TESTS-REPO", "READOUT-A4K"],
+STAGE_EVIDENCE = {R10: ["TESTS-WORKER", "TESTS-REPO", "SMOKE-H2", "SMOKE-F3W1", "SMOKE-F3W2", "CPU-HYBRID2", "CPU-FLAT2", "POWERCUT-HYBRID", "POWERCUT-LAST", "BRIDGE-ENTRIES",
+                        "STRICT-W1", "STRICT-W2"],
+                  READ: ["TESTS-REPO", "READOUT-ALL"],
                   C1: ["STAGE-SMOKE-C1", "ARM-COMMANDS-C1"], C2: ["STAGE-SMOKE-C2", "ARM-COMMANDS-C2"]}
+
+
+def _tool():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("audit_ledger", TOOL)
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+AL_TOOL = _tool()
 
 
 def main() -> int:
     commit = sys.argv[1] if len(sys.argv) > 1 else json.load(open(HERE / "AUDIT_LEDGER.json"))["final_revision"]["repo_commit"]
     ledger = {"schema": "upb-audit-ledger/1", "subject": "revision-3 acquisition trainer, its preflight, launcher, queue tools and readout tools",
               "sources": {"Neon quick code review": "NEON_QUICK_CODE_REVIEW.md", "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
-                          "Luna second review": "LUNA_SECOND_REVIEW.md", "Neon training review (verified R2 defect)": "../20261210_neon_training_review/RECLASSIFICATION.md",
+                          "Luna second review": "LUNA_SECOND_REVIEW.md", "Luna operations review": "LUNA_OPS_REVIEW.md", "Neon training review (verified R2 defect)": "../20261210_neon_training_review/RECLASSIFICATION.md",
                           "own discovery": "VERIFICATION.md, ../20261209_r9_recovery/ACQ_READOUT.md"},
-              "final_revision": {"sources_digest": DIGEST, "sources_file": "v3/SOURCES.sha256", "repo_commit": commit},
+              "final_revision": {"sources_digest": DIGEST, "sources_file": "v3/SOURCES.sha256", "repo_commit": commit,
+                                 "repo_tree_digest": AL_TOOL.tree_digest(str(HERE.parents[1]), ["scripts/queue_worker.py", "experiments/r9", "tests"])},
               "stages": STAGES, "stage_includes": STAGE_INCLUDES, "stage_evidence": STAGE_EVIDENCE, "evidence": EVIDENCE, "findings": F}
     (HERE / "AUDIT_LEDGER.json").write_text(json.dumps(ledger, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     rc = subprocess.run([sys.executable, str(TOOL), "check", str(HERE / "AUDIT_LEDGER.json")]).returncode

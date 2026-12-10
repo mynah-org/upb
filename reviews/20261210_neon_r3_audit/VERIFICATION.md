@@ -198,3 +198,32 @@ From here on the list of findings and their statuses lives in `AUDIT_LEDGER.json
   for both outcomes of every started entry and lists `would_start` (test added). On worker 2 it lists 17 historical
   entries that would start; they must be put on HOLD before the worker is deployed there. Not done yet: worker 2
   has jobs behind its serial gate.
+
+## 16:05 UTC — independent review of the queue infrastructure and the gate (`LUNA_OPS_REVIEW.md`)
+
+Requested before touching worker 2 (owner: independent review for substantive changes to recovery infrastructure).
+Verdict: **the worker-2 deployment plan was not safe as written**; it also found holes in my readout check, release
+tool, comparators and in the gate's evidence model. All 23 points are in the ledger as `LO-*` (141 findings in all);
+three findings I had marked VERIFIED were re-opened through them (NA-I12c, LU-05, OWN-20).
+
+Corrected, tested and evidenced on the unchanged code revision (commit 6dd4977; sources digest unchanged):
+- **Readout check** (LO-03, BLOCKER): the first version accepted a fabricated directory. Version 2 compares identities
+  with a checked reference evaluation of the same panels (items of every panel exactly once, token inventory, host
+  targets with numeric scores, recognised items with the reference's transcriptions, exactly the three scorers) and
+  is never COMPLETE without a reference. The review's fabricated directory is a test case. The nine real
+  directories read so far pass; the bridge readouts stand.
+- **Comparators** (LO-12): recursive comparison of whole run payloads (both sides' keys at every level, every common
+  checkpoint, results.json, logs), re-run on the existing runs: resume and rerun of both parents and the four
+  power-cut recoveries are identical. The earlier verdicts stand, now on a complete comparison.
+- **Release tool** (LO-08): releases only a hold that names that stage's gate, and a training entry only if its own
+  preflight recomputes that gate.
+- **Gate evidence** (LO-13): records must be dated and, when code-dependent, carry the final source digest;
+  repository test evidence must carry the digest of the files it ran on, equal to the ledger's.
+
+Not corrected yet, blocking the new stage `W2_DEPLOY` (11 findings): one-GPU invariant not enforced by the serial
+gate (LO-01), a re-opened serial entry loses its gate (LO-02), admission accepts waiting dependencies listed in an
+allow-list (LO-04), dry run incomplete (LO-05, LO-06), recovery of a stale RUNNING entry can duplicate a live child
+(LO-07, lane y of worker 2), lock paths, legacy entries, allow-list defaults, fail-open power recovery (LO-16,
+LO-17, LO-19, LO-20). Worker 2 stays on the previous worker with the serial gate until these are closed.
+Rejected with reason: re-classifying the GPU-only resume residual as blocking (LO-L1: the owner fixed its wording
+and authorised the campaign with it stated; it is carried as unresolved in OWN-14).
