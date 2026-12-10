@@ -199,3 +199,20 @@ on the GPU); partial output moved aside (`eval_final_raw_timeout_20261210T0322Z`
   without the reuse it was built for: NEGATIVE for the mechanism as implemented, both encoders.
 - FLAT-PE (the flat parent with EMA weights, no training; floor of A2K2 / A4K / A6E): q .06/.00, ðˤ final .33/.16,
   medial .23/.04, ħ|h .89/.46, preserve .240, caps 7/188 (all yo). Same level as the raw-weight floor FLAT-P.
+
+## 2026-12-10 05:20 UTC — hybrid composition arm (A2X: no donor row contains ðˤ)
+
+| ðˤ\|ð marked / plain | final (n=30/69) | medial (n=17/22) | novel words final / medial |
+|---|---|---|---|
+| FLAT-P → FLAT-A2X | .30/.13 → .10/.04 | .35/.04 → .12/.09 | – |
+| HYBRID-P → HYBRID-A2X | .10/.10 → .23/.06 | .18/.09 → .29/.04 | .27/.25, .30/.20 |
+| HYBRID-A2 (ðˤ seen, ceiling) | .80/.10 | .77/.00 | – |
+
+HYBRID-A2X also: q|k .18/.00, zˤ|z .42/.09, sˤ|s .44/.03, preserve .252, caps 22/188, host d=0.00.
+
+Reading (one seed): without ðˤ in the data the hybrid moves the marked rate from 3 to 7 of 30 tokens (final) and
+3 to 5 of 17 (medial), where the flat encoder moved down. The direction differs between the encoders, but the
+hybrid reaches about a quarter of its own ceiling, on novel words the marked and plain rates are equal, and the
+token counts do not separate this from noise. The compositional claim (ðˤ from ð plus the emphatic modifier
+learned on zˤ / sˤ) is NOT SUPPORTED at a useful level; a weak directional difference is recorded as a
+hypothesis needing more seeds, not as a result.

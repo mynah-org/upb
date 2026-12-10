@@ -433,3 +433,24 @@ Short outputs of the standard readout (section 15; ratio < .5; ZIPA per item, `v
 So W2T removes the cap mechanism but has at least one verified premature termination on a long sentence. How
 frequent truncation is over the panel is being measured with the same recogniser on the untrimmed parent's
 generations (deletion rates per language, same items); until then W2T is a strong candidate, not a selected fix.
+
+## 17. Correction to section 16: the Xhosa item is not a W2T truncation, 2026-12-10 05:20 UTC
+
+The same recogniser on the untrimmed parent's generations of the same panel (`zipa_per_W2-FLAT_eval_final_ema`):
+
+| xh item 1398…, deletions of 70 reference phones | cfg 1, seeds 11 / 29 | cfg 2, seeds 11 / 29 |
+|---|---|---|
+| W2-FLAT (73–105 frames) | 68 / 62 | 39 / 31 |
+| W2T-FLAT (39–42 frames at cfg 1) | 68 / 67 | 36 / 33 |
+
+The parent loses the same phones while generating twice as many frames, so the "premature stop with lost content"
+verdict of section 16 is WITHDRAWN for this item: its content is missing in both models and the extra frames of
+the parent carried no recognised speech. Over the panel, deletion rates per language are unchanged (cfg 2: cs
+.014/.014, en .017/.012, hi .016/.016, it .012/.014, rw .034/.034, sw .024/.022, xh .092/.092, yo .025/.020;
+cfg 1 xh .290/.288) and items with more than a quarter of their phones deleted are 6 vs 7 of 404, mostly the same
+Xhosa sentences.
+
+MEASURED: trimming the targets removes the caps and the seed-locked stops without any measurable increase of
+deleted content on this panel and recogniser. Limits: ZIPA's floor is not valid for cs, hi, yo (deletion counts
+are still comparable between arms on the same items, PER is not); two streams for the deletion audit; no
+listening yet. Separate finding: Xhosa at cfg 1 loses 29 % of its phones in BOTH models.

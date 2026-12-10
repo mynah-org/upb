@@ -72,3 +72,21 @@ this parent in six of seven scored languages (Hindi is the exception); English a
 Italian was not scored: the real-recording transcripts are missing for the 28 Italian rows (a gap of this
 readout, to fix before it is used for Italian). No threshold is attached to these numbers; they are for paired
 differences between systems on identical items.
+
+## 2026-12-10 05:20 UTC — ATOMIC final EMA and the Xhosa-balanced control (W2B)
+
+`v2/summarize_evals.py`, EMA, n=404 per condition, mean PER over cs, en, it, sw, xh.
+
+| run | cfg 2 PER | cfg 1 PER | cap cfg 2 | cap cfg 1 | xh cfg 2 | sw cfg 2 |
+|---|---|---|---|---|---|---|
+| W2-FLAT | .253 | .334 | .045 | .109 | .414 | .273 |
+| W2-HYBRID | .254 | .336 | .057 | .158 | .416 | .271 |
+| W2-ATOMIC | .251 | .325 | .072 | .188 | .424 | .254 |
+| W2B-FLAT (Xhosa rows ×5) | .252 | .327 | .052 | .111 | .424 | .256 |
+| W2T-FLAT (trimmed targets) | .258 | .328 | .002 | .020 | .426 | .278 |
+
+- The three encoders are tied on aggregate PER (.251–.254); no winner is selected from this, as pre-registered.
+  They differ on caps (flat lowest, atomic highest); SHUF final EMA is still running.
+- **Xhosa dilution: NOT SUPPORTED.** Five times the Xhosa exposure leaves Xhosa PER where it was (.414 → .424 at
+  cfg 2, .587 → .579 at cfg 1). The weak Xhosa of wave 2 is not explained by its 3 % share of rows. One seed, one
+  recogniser; the ZIPA deletion audit (EOS section 17) suggests a content-loss problem specific to Xhosa at cfg 1.
