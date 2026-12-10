@@ -52,16 +52,54 @@ def alive_reasons(runtime: str, proc: str = "/proc") -> list[str]:
                 fcntl.flock(f.fileno(), fcntl.LOCK_UN)
             except OSError:
                 reasons.append(f"job lock {lock} is held by a living process")
-    try:
-        hb = json.load(open(os.path.join(runtime, "heartbeat.json")))
+    for hb in _job_records(runtime):
         pid = hb.get("child_pid")
         if isinstance(pid, int) and pid > 1:
             members = group_members(pid, proc)
-            if members:
+            if members and not any(str(pid) in r for r in reasons):
                 reasons.append(f"process group {pid} of entry {hb.get('entry')} has living members {members[:8]}")
-    except (OSError, ValueError):
-        pass
     return reasons
+
+
+def boot_time(proc: str = "/proc") -> float | None:
+    try:
+        for line in open(f"{proc}/stat"):
+            if line.startswith("btime "):
+                return float(line.split()[1])
+    except OSError:
+        pass
+    return None
+
+
+def death_evidence(runtime: str, entry: dict, proc: str = "/proc") -> str | None:
+    """Positive evidence that the job of a RUNNING entry is dead (second infrastructure review: an absent heartbeat
+    is not evidence). Either the machine booted after the entry started (nothing survives a boot), or the heartbeat
+    names THIS entry with a child whose process group has no member left. None = no evidence: do not recover."""
+    import datetime as dt
+    bt, started = boot_time(proc), entry.get("started_at")
+    if bt and started:
+        try:
+            if dt.datetime.fromisoformat(started).timestamp() < bt:
+                return "the machine booted after the entry started"
+        except ValueError:
+            pass
+    for hb in _job_records(runtime):
+        pid = hb.get("child_pid")
+        if hb.get("entry") == entry.get("id") and isinstance(pid, int) and pid > 1:
+            return None if group_members(pid, proc) else f"process group {pid} of this entry has no member left"
+    return None
+
+
+def _job_records(runtime: str) -> list[dict]:
+    """The last job the lane's worker started: last_job.json (safeguards v3, survives a worker restart), then the
+    heartbeat (every version; a restarted worker overwrites it)."""
+    out = []
+    for name in ("last_job.json", "heartbeat.json"):
+        try:
+            out.append(json.load(open(os.path.join(runtime, name))))
+        except (OSError, ValueError):
+            pass
+    return out
 
 
 def runtime_of(queue_path: str) -> str:

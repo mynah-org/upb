@@ -6,7 +6,10 @@ import json
 import os
 import sys
 
-path, reason, ids = sys.argv[1], sys.argv[2], set(sys.argv[3:])
+rest, override = sys.argv[3:], None
+if rest[:1] == ["--override-verdict"]:
+    override, rest = rest[1], rest[2:]
+path, reason, ids = sys.argv[1], sys.argv[2], set(rest)
 path = os.path.realpath(path)          # one lock file per queue, whatever spelling of the path is given (the worker resolves it too)
 with open(path + ".lock", "a+") as lock:
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
@@ -18,13 +21,19 @@ with open(path + ".lock", "a+") as lock:
         if e["status"] in ("PENDING", "RUNNING", "PASS", "HELD"):
             # HELD is a decision (audit hold, serial order), not an outcome: a retry must never release it
             sys.exit(f"{e['id']} is {e['status']}: not retried")
+        technical = e["status"] == "FAILED" or e.get("taxonomy") == "TECHNICAL_FAILURE"
+        if not technical and override is None:
+            # a verdict (FAIL, INCONCLUSIVE with its own taxonomy), a failed preflight or gate, a missing requirement, or an
+            # entry blocked behind a dependency (retry the dependency: the worker re-opens this one) is not an accident
+            sys.exit(f"{e['id']} is {e['status']} / {e.get('taxonomy')} / {e.get('raw_status')}: a verdict or a block, not a technical failure; "
+                     "not retried (state --override-verdict REASON before the ids to record a decision)")
         hist = e.setdefault("history", [])
         if len(hist) >= 2:
             sys.exit(f"{e['id']} already retried twice")
         keep = ("status", "run_id", "returncode", "raw_status", "started_at", "finished_at", "taxonomy")
         more = ("result_sha256", "artifact_state", "killed", "verified", "verify_report", "preflight_rc", "source_identity_rc", "error", "note",
                 "blocked_reason", "blocked_origin", "blocked_kind", "blocked_by", "blocked_at")
-        hist.append({**{k: e.get(k) for k in keep}, **{k: e[k] for k in more if k in e}, "retry_reason": reason})   # the whole previous outcome
+        hist.append({**{k: e.get(k) for k in keep}, **{k: e[k] for k in more if k in e}, "retry_reason": reason, **({"override_verdict": override} if override else {})})   # the whole previous outcome
         for k in keep[1:] + more:
             e.pop(k, None)
         gate = e.pop("gate", None)

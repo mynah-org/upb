@@ -68,7 +68,11 @@ def world(qw, queue, outcome):
 def may_start(qw, queue, released=()):
     """Fixed point: ids that may start, and for every id the set of statuses it may end in."""
     waiting = set(qw.WAITING)
-    entries = [e for e in queue if isinstance(e, dict) and isinstance(e.get("id"), str) and isinstance(e.get("status"), str)]
+    queue = copy.deepcopy(queue)
+    if hasattr(qw, "quarantine_malformed"):
+        qw.quarantine_malformed(queue)                          # as the worker does first: a later duplicate never shadows the entry that runs
+    bad = {id(x) for _, x, _ in qw.malformed_entries(queue)} if hasattr(qw, "malformed_entries") else set()
+    entries = [e for e in queue if isinstance(e, dict) and isinstance(e.get("id"), str) and isinstance(e.get("status"), str) and id(e) not in bad]
     by_id = {e["id"]: e for e in entries}
     status = {i: ("PENDING" if i in released and e["status"] == "HELD" else e["status"]) for i, e in by_id.items()}
     ends = {i: ({s} if s not in ("PENDING", "RUNNING") else set()) for i, s in status.items()}       # HELD stays HELD
@@ -100,6 +104,13 @@ def may_start(qw, queue, released=()):
             deps = e.get("depends", [])
             allow = set(e.get("allow_dependency_status", qw.DEFAULT_ALLOW))
             final = lambda d: ends[d] - waiting                 # noqa: E731
+            # the worker's hard admission blocks: a dependency or a required producer that does not exist, a requirement
+            # that can never be met. The entry may then end BLOCKED, and whatever accepts BLOCKED behind it may start.
+            reqs = [({"id": r} if isinstance(r, str) else r) for r in e.get("requires", [])]
+            hard = any(d not in by_id for d in deps) or any(not r.get("queue") and r.get("id") not in by_id for r in reqs) or (
+                all(d in by_id and final(d) & allow for d in deps) and any(not req_ok(r) for r in reqs))
+            if hard and "BLOCKED" not in ends[i]:
+                ends[i].add("BLOCKED"); changed = True
             if all(d in by_id for d in deps) and all(final(d) & allow for d in deps) and all(req_ok(r) for r in e.get("requires", [])):
                 if i not in can:
                     can.add(i); changed = True
@@ -117,7 +128,7 @@ def simulate(qw, queue):
     dedup = lambda xs: list(dict.fromkeys(xs))                      # noqa: E731
     base = may_start(qw, queue)
     held = [e["id"] for e in queue if isinstance(e, dict) and e.get("status") == "HELD"]
-    return {"may_start": base, "held": held, "may_start_if_released": {h: [i for i in may_start(qw, queue, released=(h,)) if i not in base] for h in held},
+    return {"may_start": base, "held": held, "declared_cpu_only": [e["id"] for e in queue if isinstance(e, dict) and e.get("gpu") is False and e.get("status") in ("PENDING", "HELD")], "may_start_if_released": {h: [i for i in may_start(qw, queue, released=(h,)) if i not in base] for h in held},
             "malformed": [[pos, reason] for pos, _x, reason in qw.malformed_entries(queue)] if hasattr(qw, "malformed_entries") else None,
             "worlds": worlds, "would_block": dedup(union("blocks")), "would_reopen": dedup(union("reopens")), "would_start": dedup(union("starts"))}
 

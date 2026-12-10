@@ -23,13 +23,21 @@ def hours(queue_path, prefixes, now):
     except Exception:
         return None, {}
     for e in q:
-        if not e["id"].startswith(prefixes) or not e.get("started_at"):
+        if not isinstance(e, dict) or not str(e.get("id", "")).startswith(prefixes):
             continue
+        if not e.get("started_at"):
+            e = {**e, "started_at": now.isoformat(), "finished_at": now.isoformat()}     # not running now: only its earlier attempts count
         t0 = dt.datetime.fromisoformat(e["started_at"])
         t1 = dt.datetime.fromisoformat(e["finished_at"]) if e.get("finished_at") else now
         h = max((t1 - t0).total_seconds(), 0.0) / 3600
         rows[e["id"]] = round(h, 3)
         total += h
+        for cut in e.get("interruptions", []):              # attempts cut by a power loss / dead worker (qrecover.py): started_at .. at
+            try:
+                t1 = dt.datetime.strptime(cut["at"], "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
+                total += max((t1 - dt.datetime.fromisoformat(cut["started_at"])).total_seconds(), 0.0) / 3600
+            except Exception:
+                pass
         for old in e.get("history", []):                    # earlier attempts of a retried entry count too
             if old.get("started_at") and old.get("finished_at"):
                 total += max((dt.datetime.fromisoformat(old["finished_at"]) - dt.datetime.fromisoformat(old["started_at"])).total_seconds(), 0.0) / 3600
@@ -41,9 +49,11 @@ def authorised_ceiling(path, command_ceiling):
     try:
         a = json.load(open(path))
         ceiling, who = float(a["ceiling_h"]), str(a["authorised"])
-        if not who.strip() or ceiling <= 0:
-            raise ValueError("empty authorisation")
-        return ceiling, float(a.get("peer_margin_h", 0.5)), {"file": path, "ceiling_h": ceiling, "authorised": who}
+        margin = float(a.get("peer_margin_h", 0.5))
+        import math
+        if not who.strip() or not math.isfinite(ceiling) or not 0 < ceiling <= 500 or not math.isfinite(margin) or margin < 0:
+            raise ValueError("empty authorisation, or a ceiling / margin that is not a finite sensible number")
+        return ceiling, margin, {"file": path, "ceiling_h": ceiling, "authorised": who}
     except FileNotFoundError:
         return command_ceiling, 0.0, None
     except Exception as exc:                                  # an unreadable authorisation never raises the ceiling
@@ -57,7 +67,18 @@ def main(argv, ceiling_file=None):
     ceiling_file = ceiling_file or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "audit", "budget_ceiling.json")
     ceiling, margin, authorisation = authorised_ceiling(ceiling_file, ceiling)
     used, per, unreadable = margin, {}, []
-    for qp in queues:
+    stale = {}
+    for n, qp in enumerate(queues):
+        # a peer snapshot carries the time it was taken (night_keeper.sh writes snapshot_at.txt beside it): while it is
+        # older than 20 minutes the peer may have been running all that time unseen, and that time is charged
+        stamp = os.path.join(os.path.dirname(qp), "snapshot_at.txt")
+        if n > 0 and os.path.exists(stamp):
+            try:
+                age = (now.timestamp() - float(open(stamp).read().split()[0])) / 3600
+                if age > 20 / 60:
+                    stale[qp] = round(age, 3); used += age
+            except Exception:
+                stale[qp] = "unreadable stamp"
         h, rows = hours(qp, prefixes, now)
         if h is None:
             unreadable.append(qp); continue
@@ -69,7 +90,7 @@ def main(argv, ceiling_file=None):
         ok = False                                            # the extended budget is shared: every queue must be readable
     res = {"schema": "upb-budget-guard/1", "status": "COMPLETE" if ok else "FAILED", "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
            "ceiling_h": ceiling, "ceiling_h_on_command": command_ceiling, "authorisation": authorisation, "peer_margin_h": margin, "used_h": round(used, 3), "stage_estimate_h": estimate, "remaining_after_stage_h": round(ceiling - used - estimate, 3),
-           "queues": per, "unreadable": unreadable, "prefixes": list(prefixes)}
+           "queues": per, "unreadable": unreadable, "stale_peer_snapshots_charged_h": stale, "prefixes": list(prefixes)}
     tmp = out + ".tmp"
     with open(tmp, "w") as f:
         json.dump(res, f, indent=1)

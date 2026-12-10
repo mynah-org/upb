@@ -142,7 +142,7 @@ def test_long_chain_reaches_the_fixed_point_in_one_pass_both_ways():
 
 def start_worker(tmp, seconds=6):
     args = [sys.executable, str(WORKER), "--queue", str(tmp / "queue.json"), "--runtime", str(tmp / "runtime"), "--root", str(tmp / "root"),
-            "--coord", str(tmp / "coord"), "--worker", "sim", "--commit", "test", "--poll-s", "0.2", "--max-runtime-s", str(seconds)]
+            "--coord", str(tmp / "coord"), "--worker", "sim", "--commit", "test", "--poll-s", "0.2", "--max-runtime-s", str(seconds), "--no-gpu-lock"]
     return subprocess.run(args, capture_output=True, text=True, timeout=120)
 
 

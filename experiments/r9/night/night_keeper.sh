@@ -17,6 +17,7 @@ SNAP=$R9/runs/QUEUE-SNAPSHOT; mkdir -p "$SNAP"
   for lane in "$@"; do
     tmux has-session -t "upb-$lane" 2>/dev/null || { echo "$(date -u +%FT%TZ) lane $lane has no worker session: starting"; bash "$R9/start_worker.sh" "$lane" "$COMMIT" | head -2; }
   done
+  date -u +%s > "$SNAP/snapshot_at.txt.tmp" && mv "$SNAP/snapshot_at.txt.tmp" "$SNAP/snapshot_at.txt"      # read by the peer's budget guard
   for f in "$Q"/campaign_20261209_*.json; do cp -p "$f" "$SNAP/$(basename "$f").tmp" && mv "$SNAP/$(basename "$f").tmp" "$SNAP/$(basename "$f")"; done
   pgrep -f "$R9/cache_guard.sh" > /dev/null || { echo "$(date -u +%FT%TZ) cache guard not running: starting"; ( cd "$R9" && nohup bash "$R9/cache_guard.sh" < /dev/null > /dev/null 2>&1 7>&- & ); }
   pgrep -f "peer_sync.sh $PEER" > /dev/null || { echo "$(date -u +%FT%TZ) peer sync not running: starting"; ( cd "$R9" && nohup bash peer_sync.sh "$PEER" < /dev/null > /dev/null 2>&1 7>&- & ); }

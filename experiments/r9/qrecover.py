@@ -98,11 +98,17 @@ with open(path + ".worker.lock", "a+") as wl:
     with open(path + ".lock", "a+") as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
         q = json.load(open(path))
-        report = []
+        report, refused = [], False
+        assume = opt("--assume-dead", None)                     # a human's statement, recorded, when no evidence can exist (old worker, no heartbeat)
         for e in q:
-            if e.get("status") != "RUNNING":
-                continue
-            rf, cmd = e.get("result_file") or "", e["command"]
+            if not isinstance(e, dict) or e.get("status") != "RUNNING":
+                continue                                        # malformed items are the worker's to quarantine; they are never recovered
+            why_dead = qlive.death_evidence(RUNTIME, e) or (f"stated by the operator: {assume}" if assume else None)
+            if why_dead is None and not (e.get("run_id") and not os.path.isdir(os.path.join(RUNTIME, "runs", e["run_id"]))):
+                report.append((e.get("id"), "no evidence that its job is dead (no reboot since it started, no heartbeat of it): left RUNNING; "
+                                            "check the process list, then --assume-dead REASON or qstale.py")); refused = True; continue
+            why_dead = why_dead or "its attempt directory was never created: the worker died before starting the process"
+            rf, cmd = e.get("result_file_resolved") or e.get("result_file") or "", e["command"]
             out = os.path.dirname(rf) if rf and "{run_dir}" not in rf else ""
             action = "pending"
             if rf and "{run_dir}" not in rf and os.path.exists(rf):
@@ -148,8 +154,8 @@ with open(path + ".worker.lock", "a+") as wl:
                     os.rename(out, f"{out}_interrupted_{stamp}")
                 action = f"partial output moved aside: {out}_interrupted_{stamp}"
             keep = ("run_id", "started_at", "worker_host")
-            e.setdefault("interruptions", []).append({**{k: e.get(k) for k in keep}, "reason": reason, "at": stamp, "action": action})
-            for k in keep:
+            e.setdefault("interruptions", []).append({**{k: e.get(k) for k in keep}, "reason": reason, "at": stamp, "action": action, "dead_because": why_dead})
+            for k in keep + ("result_file_resolved",):
                 e.pop(k, None)
             e["status"] = "PENDING"
             report.append((e["id"], action))
@@ -160,3 +166,5 @@ with open(path + ".worker.lock", "a+") as wl:
             os.replace(tmp, path)
         for r in report:
             print("DRY" if dry else "RECOVER", *r)
+        if refused:
+            sys.exit(4)

@@ -305,3 +305,21 @@ def test_token_identity_accounts_for_files_the_scorer_abstained_on():
     assert any("did not mark ok" in p for p in ident(rinv | {("c", "q")}, dict(rfiles)))                  # tokens for an abstained file
     # an earlier-schema side: inclusion only, as before
     assert rc.token_identity({("a", "q")}, True, {}, rinv, False, rfiles) == [] and rc.token_identity({("z", "q")}, True, {}, rinv, False, rfiles) != []
+
+
+def test_token_identity_counts_tokens_and_refuses_what_it_cannot_check():
+    """Second infrastructure review, finding 16: a set of (file, symbol) hid duplicated / dropped tokens; an evaluation
+    scored on files the reference did not score cannot be checked; a directory is never its own reference."""
+    from collections import Counter
+    spec = importlib.util.spec_from_file_location("readout_check", V3 / "readout_check.py")
+    rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
+    rfiles = {"a": "ok", "b": "abstained_alignment"}
+    rinv = Counter({("a", "q"): 2, ("a", "k"): 1})
+    ident = lambda inv, files: rc.token_identity(Counter(inv), False, files, rinv, False, rfiles)   # noqa: E731
+    assert ident({("a", "q"): 2, ("a", "k"): 1}, dict(rfiles)) == []
+    assert any("with their counts" in p for p in ident({("a", "q"): 1, ("a", "k"): 1}, dict(rfiles)))            # one of two tokens dropped
+    assert any("with their counts" in p for p in ident({("a", "q"): 3, ("a", "k"): 1}, dict(rfiles)))            # one duplicated
+    swapped = ident({("b", "z"): 1}, {"a": "abstained_alignment", "b": "ok"})                                      # the review's swap: nothing in common
+    assert any("cannot be checked" in p for p in swapped) and any("no file is scored in both" in p for p in swapped)
+    assert rc.token_identity(Counter({("z", "q"): 1}), True, {}, Counter({("y", "q"): 1}), True, {}) != []        # two earlier-schema sides must be equal
+    assert rc.main(["/dev/null", "--reference", "/tmp", "/tmp"]) == 2

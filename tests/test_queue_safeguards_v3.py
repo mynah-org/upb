@@ -35,8 +35,8 @@ def E(i, status="PENDING", depends=(), **kw):
 
 def test_a_waiting_status_in_the_allow_list_does_not_admit():                      # LO-04
     for waiting in ("PENDING", "RUNNING", "HELD"):
-        q = [E("DEP", waiting, command="x") if waiting != "PENDING" else E("DEP", "HELD"), {**E("NEXT", depends=["DEP"]), "allow_dependency_status": ["PASS", "PENDING", "RUNNING", "HELD"]}]
-        q[0]["status"] = waiting if waiting != "PENDING" else "HELD"
+        # NEXT is listed FIRST, so that it is the entry admission meets before DEP (second review: the PENDING case was not tested)
+        q = [{**E("NEXT", depends=["DEP"]), "allow_dependency_status": ["PASS", "PENDING", "RUNNING", "HELD"]}, {**E("DEP", waiting), "depends": ["BLOCKER"]}, E("BLOCKER", "HELD")]
         assert qw.admission(q)[0] is None, waiting
     q = [{**E("DEP"), "depends": ["GONE-HELD"]}, E("GONE-HELD", "HELD"), {**E("NEXT", depends=["DEP"]), "allow_dependency_status": ["PASS", "PENDING"]}]
     assert qw.admission(q)[0] is None                                              # DEP itself waits; NEXT must not jump ahead of it
@@ -121,8 +121,7 @@ def lane(tmp, name):
 def worker(d, seconds, gpu_lock=None, wait=True):
     args = [sys.executable, str(WORKER), "--queue", str(d / "queue.json"), "--runtime", str(d / "runtime"), "--root", str(d / "root"),
             "--coord", str(d / "coord"), "--worker", d.name, "--commit", "test", "--poll-s", "0.2", "--max-runtime-s", str(seconds)]
-    if gpu_lock:
-        args += ["--gpu-lock", str(gpu_lock)]
+    args += ["--gpu-lock", str(gpu_lock)] if gpu_lock else ["--no-gpu-lock"]
     if wait:
         return subprocess.run(args, capture_output=True, text=True, timeout=180)
     return subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -218,7 +217,7 @@ def test_recovery_of_the_revision3_trainer_keeps_a_verified_checkpoint_and_moves
     runs = tmp_path / "runs"
     def entry(name):
         return {"id": name, "status": "RUNNING", "command": f"bash /x/v3/run_acq3_train.sh {name} /p.pt --steps 6", "result_file": f"{runs}/{name}/train/results.json",
-                "run_id": f"{name}-1", "started_at": "2026-12-10T00:00:00+00:00", "worker_host": "h"}
+                "started_at": "2099-01-01T00:00:00+00:00", "worker_host": "h"}       # as an earlier worker leaves it: no attempt id while RUNNING
     def train(name, ckpts, good=True, index=True):
         d = runs / name / "train"; d.mkdir(parents=True)
         (d / "config.json").write_text("{}")
@@ -235,6 +234,11 @@ def test_recovery_of_the_revision3_trainer_keeps_a_verified_checkpoint_and_moves
     q.write_text(json.dumps([entry(n) for n in ("GOOD", "BAD", "NOINDEX", "NONE", "DONE")] + [{**E("AFTER", depends=["GOOD"])}]))
     rt = tmp_path / "runtime"; rt.mkdir()
     rec = [sys.executable, str(R9 / "qrecover.py"), str(q), "power cut", "--runtime", str(rt), "--runs", str(runs)]
+    # no heartbeat, no reboot since the entries "started": no evidence that their jobs are dead -> nothing is recovered
+    r = subprocess.run(rec, capture_output=True, text=True)
+    assert r.returncode == 4 and "no evidence" in r.stdout and all(e["status"] in ("RUNNING", "PENDING") and "interruptions" not in e for e in json.loads(q.read_text()))
+    assert good.exists() and bad.exists()
+    rec += ["--assume-dead", "test: the processes were checked by hand"]
     dry = subprocess.run(rec + ["--dry-run"], capture_output=True, text=True)
     assert dry.returncode == 0 and json.loads(q.read_text())[0]["status"] == "RUNNING" and bad.exists()      # a dry run changes nothing
     r = subprocess.run(rec, capture_output=True, text=True)
@@ -311,3 +315,130 @@ def test_a_repeated_gate_job_does_not_fail_on_entries_it_already_released(tmp_pa
     assert {e["id"]: e["status"] for e in json.loads(q.read_text())} == {"E1": "PENDING", "E2": "PENDING"}
     data = json.loads(q.read_text()); data[0]["releases"][-1]["gate"]["ledger_sha256"] = "other"; data[1].update(status="HELD", held_reason="SERIAL"); q.write_text(json.dumps(data))
     assert rel("E1").returncode != 0 and rel("E2").returncode != 0                 # another ledger's release, another hold: still refused
+
+
+def test_launcher_passes_the_machine_gpu_lock_and_the_worker_refuses_to_start_without_a_choice(tmp_path):
+    """Second infrastructure review, finding 1: the option existed and no launcher passed it."""
+    sh = (R9 / "start_worker.sh").read_text()
+    assert "--gpu-lock $GPULOCK" in sh and "GPULOCK=$REMOTE/worker-runtime/machine_gpu.lock" in sh and "qrecover.py $QUEUE" in sh
+    d = lane(tmp_path, "a"); (d / "queue.json").write_text("[]")
+    base = [sys.executable, str(WORKER), "--queue", str(d / "queue.json"), "--runtime", str(d / "runtime"), "--root", str(d / "root"), "--coord", str(d / "coord"),
+            "--worker", "a", "--commit", "t", "--max-runtime-s", "1"]
+    r = subprocess.run(base, capture_output=True, text=True)
+    assert r.returncode == 2 and "--gpu-lock FILE is required" in r.stderr
+    assert subprocess.run(base + ["--no-gpu-lock"], capture_output=True, text=True).returncode == 0
+    assert subprocess.run(base + ["--gpu-lock", str(tmp_path / "g.lock")], capture_output=True, text=True).returncode == 0
+    assert json.loads((d / "runtime" / "heartbeat.json").read_text())["gpu_lock"] == str((tmp_path / "g.lock").resolve())
+
+
+def test_a_worker_never_steps_over_a_running_lease_and_names_the_attempt_before_the_process(tmp_path):
+    """Finding 4 and 6: a worker that died after marking an entry RUNNING leaves a lease; the next worker must not run
+    later entries past it. The attempt id and resolved result path are in the queue from the moment of dispatch."""
+    d = lane(tmp_path, "a"); log = tmp_path / "log.txt"
+    (d / "queue.json").write_text(json.dumps([{**timed("LEASE", log, 1), "status": "RUNNING", "started_at": "2026-12-10T00:00:00+00:00"}, timed("LATER", log, 1)]))
+    worker(d, 3)
+    assert statuses(d) == {"LEASE": "RUNNING", "LATER": "PENDING"} and not log.exists()
+    assert "unrecovered RUNNING entries ['LEASE']" in json.loads((d / "runtime" / "heartbeat.json").read_text())["waiting"]
+    rec = [sys.executable, str(R9 / "qrecover.py"), str(d / "queue.json"), "test", "--runtime", str(d / "runtime"), "--runs", str(tmp_path / "runs")]
+    assert subprocess.run(rec, capture_output=True, text=True).returncode == 4                    # no evidence of death: fail closed
+    assert subprocess.run(rec + ["--assume-dead", "checked"], capture_output=True, text=True).returncode == 0
+    worker(d, 8)
+    assert statuses(d) == {"LEASE": "PASS", "LATER": "PASS"}
+    e = json.loads((d / "queue.json").read_text())[1]
+    assert e["run_id"].startswith("LATER-") and e["result_file_resolved"] == str(d.resolve() / "runtime" / "runs" / e["run_id"] / "result.json") and Path(e["result_file_resolved"]).exists()
+    # a worker that died before creating the attempt directory left positive evidence: the lease is recovered without a statement
+    q = json.loads((d / "queue.json").read_text())
+    q.append({**timed("NEVER-STARTED", log, 1), "status": "RUNNING", "run_id": "NEVER-STARTED-x", "started_at": "2026-12-10T00:00:00+00:00"})
+    (d / "queue.json").write_text(json.dumps(q))
+    r = subprocess.run(rec, capture_output=True, text=True)
+    assert r.returncode == 0 and statuses(d)["NEVER-STARTED"] == "PENDING", r.stdout + r.stderr
+
+
+def test_the_queue_is_read_and_written_through_a_final_symlink(tmp_path):                      # finding 14
+    d = lane(tmp_path, "a"); log = tmp_path / "log.txt"
+    real = d / "archive.json"; real.write_text(json.dumps([timed("J", log, 0)]))
+    (d / "queue.json").symlink_to(real)
+    worker(d, 5)
+    assert (d / "queue.json").is_symlink() and json.loads(real.read_text())[0]["status"] == "PASS"
+    assert (d / "archive.json.lock").exists() and not (d / "queue.json.lock").exists()
+
+
+def test_retry_is_for_technical_failures_only(tmp_path):                                        # finding 10
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([{"id": "CRASH", "status": "FAILED", "taxonomy": "TECHNICAL_FAILURE", "command": "x"}, {"id": "VERDICT", "status": "FAIL", "taxonomy": "FAIL", "command": "x"},
+                             {"id": "INC", "status": "INCONCLUSIVE", "taxonomy": "INCONCLUSIVE", "command": "x"}, {"id": "TECH-INC", "status": "INCONCLUSIVE", "taxonomy": "TECHNICAL_FAILURE", "command": "x"},
+                             {"id": "PRE", "status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "PREFLIGHT_FAILED", "command": "x"},
+                             {"id": "DEP", "status": "BLOCKED", "taxonomy": "BLOCKED", "blocked_origin": "dependency", "blocked_kind": "DEPENDENCY_RETRYABLE", "command": "x"}]))
+    run = lambda *a: subprocess.run([sys.executable, str(R9 / "qretry.py"), str(q), "reason", *a], capture_output=True, text=True)  # noqa: E731
+    for refused in ("VERDICT", "INC", "PRE", "DEP"):
+        r = run(refused)
+        assert r.returncode != 0 and "not a technical failure" in r.stderr, refused
+    assert run("CRASH", "TECH-INC").returncode == 0
+    assert run("--override-verdict", "owner decision 2026-12-10", "VERDICT").returncode == 0
+    by = {e["id"]: e for e in json.loads(q.read_text())}
+    assert by["CRASH"]["status"] == by["TECH-INC"]["status"] == by["VERDICT"]["status"] == "PENDING" and by["INC"]["status"] == "INCONCLUSIVE"
+    assert by["VERDICT"]["history"][0]["override_verdict"] == "owner decision 2026-12-10" and "override_verdict" not in by["CRASH"]["history"][0]
+
+
+def test_may_start_contains_every_entry_any_combination_of_outcomes_can_start():               # finding 15
+    """Exhaustive: for small queues, EVERY assignment of outcomes to the entries is played through the worker's own
+    functions; whatever starts in any of them must be in may_start (an over-approximation must never miss)."""
+    import itertools
+    outcomes = list(dr.OUTCOMES)
+
+    def play(queue, choice):
+        q = copy.deepcopy(queue); started = []
+        for _ in range(3 * len(q) + 3):
+            qw.quarantine_malformed(q); qw.apply_reconciliation(q)
+            entry, hard = qw.admission(q)
+            for e, _r in hard:
+                e.update(status="BLOCKED", taxonomy="BLOCKED", raw_status="NOT_ADMITTED")
+            if entry is None:
+                if not hard:
+                    break
+                continue
+            started.append(entry["id"])
+            entry.update(dr.OUTCOMES[choice[entry["id"]]]); entry["run_id"] = "r"
+            entry["artifact_state"] = sorted(dr.artifact_states(entry, choice[entry["id"]]))[0]
+        return started
+
+    queues = [
+        [{"id": "C", "status": "PENDING", "requires": [{"id": "MISSING"}]}, {"id": "D", "status": "PENDING", "depends": ["C"], "allow_dependency_status": ["BLOCKED"]}],   # the review's example
+        [{"id": "C", "status": "PENDING", "depends": ["GONE"]}, {"id": "D", "status": "PENDING", "depends": ["C"], "allow_dependency_status": ["BLOCKED"]}],
+        [{"id": "X", "status": "PENDING", "command": "first"}, {"id": "X", "status": "HELD", "command": "duplicate"}, E("Y", depends=["X"])],
+        [E("A"), {**E("B", depends=["A"]), "allow_dependency_status": ["FAIL", "BLOCKED"]}, {**E("C", depends=["B"]), "allow_dependency_status": ["PASS", "INCONCLUSIVE"]},
+         {**E("D", depends=["A", "C"]), "allow_dependency_status": ["PASS", "FAILED", "BLOCKED"]}],
+        [{**E("P"), "expect": {"f": 1}}, {**E("Q"), "requires": ["P"]}, {**E("R", depends=["Q"]), "allow_dependency_status": ["BLOCKED", "PASS"]}, {**E("S", "HELD", depends=["P"])}, E("T", depends=["S"])],
+        [E("F", "FAILED", taxonomy="TECHNICAL_FAILURE"), E("G", depends=["F"]), {**E("H", depends=["G"]), "allow_dependency_status": ["BLOCKED"]}, {**E("I", depends=["H"]), "allow_dependency_status": ["PASS", "FAIL"]}],
+    ]
+    for queue in queues:
+        ids = [e["id"] for e in queue if isinstance(e, dict)]
+        may = set(dr.may_start(qw, queue))
+        seen = set()
+        for combo in itertools.product(outcomes, repeat=len(set(ids))):
+            seen |= set(play(queue, dict(zip(sorted(set(ids)), combo))))
+        assert seen <= may, (queue, sorted(seen - may))
+    assert dr.may_start(qw, queues[0]) == ["D"] and dr.may_start(qw, queues[2]) == ["X", "Y"]
+    assert "T" not in dr.may_start(qw, queues[4]) and "S" not in dr.may_start(qw, queues[4])     # still exact enough to exclude what hangs on a hold
+
+
+def test_budget_counts_interrupted_attempts_and_rejects_a_senseless_authorisation(tmp_path):   # findings 17, 18
+    bg = load(R9 / "v3" / "budget_guard.py", "budget_guard_v2")
+    import datetime as dt
+    now = dt.datetime.now(dt.timezone.utc)
+    iso = lambda h: (now - dt.timedelta(hours=h)).isoformat()  # noqa: E731
+    stamp = lambda h: (now - dt.timedelta(hours=h)).strftime("%Y%m%dT%H%M%SZ")  # noqa: E731
+    q, out, auth = tmp_path / "q.json", tmp_path / "o.json", tmp_path / "a.json"
+    q.write_text(json.dumps([{"id": "R10-A", "started_at": iso(1), "finished_at": iso(0.5), "interruptions": [{"started_at": iso(9), "at": stamp(3)}]},     # 0.5 + 6
+                             {"id": "R10-B", "status": "PENDING", "interruptions": [{"started_at": iso(5), "at": stamp(4)}]}, "not an object"]))            # 1, not running now
+    assert bg.main([str(out), "26", "0", "R10", str(q)], ceiling_file=str(tmp_path / "none.json")) == 0
+    assert abs(json.loads(out.read_text())["used_h"] - 7.5) < 0.02
+    for bad in ({"ceiling_h": float("inf"), "authorised": "x"}, {"ceiling_h": 36, "authorised": "x", "peer_margin_h": -5}, {"ceiling_h": 9999, "authorised": "x"}):
+        auth.write_text(json.dumps(bad))
+        assert bg.main([str(out), "26", "0", "R10", str(q)], ceiling_file=str(auth)) == 0 and json.loads(out.read_text())["ceiling_h"] == 26, bad
+    # a peer snapshot older than 20 minutes: the unseen time is charged
+    peer = tmp_path / "peer"; peer.mkdir(); (peer / "p.json").write_text("[]")
+    (peer / "snapshot_at.txt").write_text(str(int(now.timestamp() - 2 * 3600)))
+    assert bg.main([str(out), "26", "0", "R10", str(q), str(peer / "p.json")], ceiling_file=str(tmp_path / "none.json")) == 0
+    r = json.loads(out.read_text())
+    assert abs(r["used_h"] - 9.5) < 0.05 and r["stale_peer_snapshots_charged_h"]

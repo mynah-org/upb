@@ -107,14 +107,15 @@ def _tokens(d):
     record per text token of every file it could align; a file whose generated audio it could not align or map
     (`abstained_*`) has a file record and NO token records. The earlier scorer wrote one record per (scored token,
     pair), so its inventory is a subset. Scored records must carry numeric scores / a boolean verdict."""
-    inv, legacy, files = set(), None, {}
+    from collections import Counter
+    inv, legacy, files = Counter(), None, {}
     with open(os.path.join(d, "kab_tokens.jsonl"), encoding="utf-8") as f:
         for line in f:
             t = json.loads(line)
+            if t.get("role") == "reference":
+                continue                                   # reference speech (skipped BEFORE the schema is read off a record)
             if legacy is None:
                 legacy = "rec" not in t
-            if t.get("role") == "reference":
-                continue                                   # reference speech
             if t.get("rec") == "file":
                 files[t["filename"]] = str(t.get("status"))
             if t.get("rec") not in (None, "token"):
@@ -122,11 +123,11 @@ def _tokens(d):
             if "rec" in t:
                 if t.get("status") == "ok" and (not t.get("scores") or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in t["scores"].values())):
                     raise ValueError("scored token with non-numeric or missing scores")
-                inv.add((t["filename"], str(t["sym"]).replace("ː", "")))
+                inv[(t["filename"], str(t["sym"]).replace("ː", ""))] += 1          # a multiset: a duplicated or dropped token changes it
             else:
                 if t.get("judged_marked") is not None and not isinstance(t["judged_marked"], bool):
                     raise ValueError("legacy token with a non-boolean verdict")
-                inv.add((t["filename"], str(t.get("phone")).replace("ː", "")))
+                inv[(t["filename"], str(t.get("phone")).replace("ː", ""))] += 1
     return inv, bool(legacy), files
 
 
@@ -135,11 +136,14 @@ def token_identity(inv, legacy, files, rinv, rlegacy, rfiles):
     file has a file record in both; the files the scorer aligned in BOTH carry exactly the same (file, symbol)
     records; a file without token records must be one the scorer abstained on (its tokens are then missing from every
     rate: reported, see `abstained`). With an earlier-schema side only inclusion can be checked."""
+    from collections import Counter
+    inv, rinv = Counter(inv), Counter(rinv)                     # (file, symbol) -> count; a plain set counts each once
     if not inv:
         return ["tokens: no token record"]
     if legacy or rlegacy:
-        ok = inv <= rinv if legacy and not rlegacy else rinv <= inv if rlegacy and not legacy else bool(inv & rinv)
-        return [] if ok else [f"tokens: {len(inv - rinv)} (file, symbol) records are not in the reference's inventory ({'earlier' if legacy else 'current'} schema against {'earlier' if rlegacy else 'current'})"]
+        a_, b_ = set(inv), set(rinv)
+        ok = a_ <= b_ if legacy and not rlegacy else b_ <= a_ if rlegacy and not legacy else bool(a_) and a_ == b_
+        return [] if ok else [f"tokens: {len(set(inv) - set(rinv))} (file, symbol) records are not in the reference's inventory ({'earlier' if legacy else 'current'} schema against {'earlier' if rlegacy else 'current'})"]
     problems = []
     if set(files) != set(rfiles):
         problems.append(f"tokens: file records differ from the reference's ({len(set(files) ^ set(rfiles))} files)")
@@ -147,9 +151,15 @@ def token_identity(inv, legacy, files, rinv, rlegacy, rfiles):
     if silent:
         problems.append(f"tokens: {len(silent)} files marked ok carry no token record")
     both = {f for f in files if files[f] == "ok" and rfiles.get(f) == "ok"}
-    a, b = {x for x in inv if x[0] in both}, {x for x in rinv if x[0] in both}
+    a = {x: n for x, n in inv.items() if x[0] in both}
+    b = {x: n for x, n in rinv.items() if x[0] in both}
     if a != b:
-        problems.append(f"tokens: {len(a ^ b)} (file, symbol) records differ from the reference's on files both scorings aligned")
+        problems.append(f"tokens: {len(set(a.items()) ^ set(b.items()))} (file, symbol) records (with their counts) differ from the reference's on files both scorings aligned")
+    unverifiable = sorted(f for f in files if files[f] == "ok" and rfiles.get(f) != "ok")
+    if unverifiable:                                            # tokens nobody can check: the reference must be a scoring with no alignment abstention
+        problems.append(f"tokens: {len(unverifiable)} files are scored here and not in the reference: their tokens cannot be checked against it")
+    if not both:
+        problems.append("tokens: no file is scored in both this evaluation and the reference")
     stray = {x[0] for x in inv} - {f for f, st in files.items() if st == "ok"}
     if stray:
         problems.append(f"tokens: token records for {len(stray)} files the scorer did not mark ok")
@@ -238,6 +248,9 @@ def main(argv: list[str]) -> int:
         sizes.update({k: int(v) for k, v in (x.split("=") for x in argv[i + 1].split(","))})
         del argv[i:i + 2]
     out, dirs = argv[0], argv[1:]
+    if ref is not None and os.path.realpath(ref) in {os.path.realpath(d) for d in dirs}:
+        print("the reference cannot be one of the checked directories", file=sys.stderr)
+        return 2
     per = {d: check_dir(d, sizes) for d in dirs}
     if ref is not None:
         ref_problems = check_dir(ref, sizes)

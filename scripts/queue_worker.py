@@ -316,11 +316,15 @@ def run_command(command, cwd, env, output, timeout_s, beat, limit_mb=None, pass_
     return proc.returncode, killed
 
 
+def _ctx(args):
+    return {"root": str(args.root), "evac": str(args.root.parent), "coord": str(args.coord), "runtime": str(args.runtime), "python": args.python, "pocket": str(args.root.parent / "upb-pocket-tts"), "training": str(args.root.parent / "runtime" / "training"), "metadata": str(args.root / "datasets/doreco_beja_quantity/metadata_fullphones.jsonl"), "host": socket.gethostname()}
+
+
 def run_entry(entry, args, beat, pass_fds=()):
-    run_id = f"{entry['id']}-{dt.datetime.now().strftime('%Y%m%dT%H%M%SZ')}"
+    run_id = entry.get("run_id") or f"{entry['id']}-{dt.datetime.now().strftime('%Y%m%dT%H%M%SZ')}"
     run_dir = args.runtime / "runs" / run_id
-    run_dir.mkdir(parents=True, exist_ok=True)
-    ctx = {"root": str(args.root), "evac": str(args.root.parent), "coord": str(args.coord), "runtime": str(args.runtime), "run_dir": str(run_dir), "python": args.python, "pocket": str(args.root.parent / "upb-pocket-tts"), "training": str(args.root.parent / "runtime" / "training"), "metadata": str(args.root / "datasets/doreco_beja_quantity/metadata_fullphones.jsonl"), "host": socket.gethostname()}
+    run_dir.mkdir(parents=True, exist_ok=False)                # an attempt never reuses a directory
+    ctx = {**_ctx(args), "run_dir": str(run_dir)}
     command = interpolate(entry["command"], ctx)
     env = os.environ.copy()
     env.update({k: interpolate(v, ctx) for k, v in entry.get("env", {}).items()})
@@ -593,7 +597,13 @@ def main():
     ap.add_argument("--poll-s", type=float, default=10)
     ap.add_argument("--max-runtime-s", type=float, default=43200)
     ap.add_argument("--gpu-lock", type=Path, default=None, help="machine-wide lock file shared by every lane; an entry is a GPU job unless it says \"gpu\": false")
+    ap.add_argument("--no-gpu-lock", action="store_true", help="explicitly run without the machine-wide GPU lock (isolated tests, a machine with one lane and no other GPU user)")
     args = ap.parse_args()
+    if args.gpu_lock is None and not args.no_gpu_lock:       # second infrastructure review: a launcher that forgets the option must not start
+        ap.error("--gpu-lock FILE is required (or --no-gpu-lock, stated explicitly)")
+    if args.gpu_lock is not None:
+        args.gpu_lock = args.gpu_lock.resolve()
+    args.queue = args.queue.resolve()                         # reads, writes and locks all use the resolved path (a final symlink too)
     args.runtime.mkdir(parents=True, exist_ok=True)
     singleton = acquire_singleton([args.runtime / "worker.lock", str(args.queue.resolve()) + ".worker.lock"])  # noqa: F841 (held for the process lifetime)
     ledger = args.runtime / "runtime_registry.jsonl"
@@ -602,11 +612,13 @@ def main():
     def beat(state="IDLE", pid=None, entry_id=None):
         try:
             (args.runtime / "heartbeat").write_text(now() + "\n")
+            if pid:                                             # kept apart from the heartbeat: a restarted worker must not erase the last job's identity
+                atomic_write(args.runtime / "last_job.json", {"entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "at": now(), "safeguards": SAFEGUARDS})
             atomic_write(args.runtime / "heartbeat.json", {"at": now(), "state": state, "entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "safeguards": SAFEGUARDS,
-                                                           "waiting": beat.waiting})
+                                                           "waiting": beat.waiting, "gpu_lock": str(args.gpu_lock) if args.gpu_lock else None, "malformed": beat.malformed})
         except Exception:
             pass
-    beat.entry, beat.waiting = None, None
+    beat.entry, beat.waiting, beat.malformed = None, None, 0
     beat()
     print(f"{now()} queue worker {args.worker} pid {os.getpid()} {SAFEGUARDS} queue {args.queue}", flush=True)
     reported_malformed = set()
@@ -616,8 +628,15 @@ def main():
             container = load_queue(args.queue)
             queue = entries_of(container)
             malformed = quarantine_malformed(queue)
+            beat.malformed = len(malformed_entries(queue))
             dep_blocked, dep_unblocked = apply_reconciliation(queue, socket.gethostname())
             entry, blocked = admission(queue)
+            # an entry RUNNING in this worker's own queue is a lease nobody holds (this worker is the only one on the
+            # queue and is not running anything): a worker died between marking it and finishing it. Nothing is admitted
+            # until qrecover.py / qstale.py resolved it (start_worker.sh runs the recovery before every worker start).
+            leases = [e["id"] for e in queue if isinstance(e, dict) and e.get("status") == "RUNNING"]
+            if leases and entry is not None:
+                waiting, entry = f"unrecovered RUNNING entries {leases}: run qrecover.py (or qstale.py) on this queue", None
             for b, reason in blocked:
                 b.update({"status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "NOT_ADMITTED", "artifact_state": "NONE", "blocked_reason": reason, "blocked_at": now(), "worker_host": socket.gethostname()})
             if entry is not None:
@@ -637,6 +656,9 @@ def main():
                             locks.append(gpu)
             if entry is not None:
                 entry["status"] = "RUNNING"; entry["started_at"] = now(); entry["worker_host"] = socket.gethostname()
+                # the attempt is named BEFORE the process exists, so that a recovery can find its directory and result
+                entry["run_id"] = f"{entry['id']}-{dt.datetime.now().strftime('%Y%m%dT%H%M%S')}-{os.getpid()}-{int(time.time() * 1e6) % 1000000:06d}"
+                entry["result_file_resolved"] = interpolate(entry.get("result_file", "{run_dir}/results.json"), {**_ctx(args), "run_dir": str(args.runtime / "runs" / entry["run_id"])})
                 if not entry.get("expect"):
                     entry["dispatch_warning"] = "no expect spec: artifact completeness not verified (artifact_state UNVERIFIED; cannot satisfy requires READY)"
             new_malformed = [m for m in malformed if (m[0], m[2]) not in reported_malformed]

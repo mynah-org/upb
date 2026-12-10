@@ -48,7 +48,9 @@ def valid(d):
         if not os.path.exists(d + "/results.json"):
             checked[d] = None
         else:
-            rc, _ = run(["python3", "v3/readout_check.py", f"{out}/readout_{w}_{d.replace('/', '_')}.json", "--reference", ref, d]) if ref else (4, "")
+            # the reference itself is checked against another checked evaluation (a directory is never its own reference)
+            r_ = ref if ref and os.path.realpath(d) != os.path.realpath(ref) else next((x for x in (loc(F+"A4K") + "/eval",) if os.path.exists(x + "/results.json")), None)
+            rc, _ = run(["python3", "v3/readout_check.py", f"{out}/readout_{w}_{d.replace('/', '_')}.json", "--reference", r_, d]) if r_ else (4, "")
             checked[d] = rc == 0
     return checked[d]
 systems = {}
