@@ -12,8 +12,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "cd312fa",
-  "repo_tree_digest": "42eb6fe48e6bd236b30c64fda01d0280ebc6cbf597f38f720dd31f484dd40f78"
+  "repo_commit": "15efd87",
+  "repo_tree_digest": "89482d39717adff6aa095b2ef3f4d08aeb09fdc034a5c724ef33471c85914014"
  },
  "stages": [
   "R10_RELEASE",
@@ -30,7 +30,11 @@
   "C6ZH",
   "EXT",
   "EXTW",
-  "C4_DONOR"
+  "C4_DONOR",
+  "C6ZS",
+  "C5B",
+  "EXT2",
+  "C6ZA"
  ],
  "stage_includes": {
   "C1": [
@@ -70,6 +74,22 @@
    "LATER_ARMS"
   ],
   "EXTW": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "C6ZS": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "C5B": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "EXT2": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "C6ZA": [
    "R10_RELEASE",
    "LATER_ARMS"
   ]
@@ -129,6 +149,18 @@
   ],
   "EXTW": [
    "ARM-COMMANDS-EXTW"
+  ],
+  "C6ZS": [
+   "STAGE-SMOKE-C6S",
+   "STAGE-SMOKE-C6ZW2",
+   "ARM-COMMANDS-C6ZS"
+  ],
+  "C5B": [
+   "STAGE-SMOKE-C5B",
+   "ARM-COMMANDS-C5B"
+  ],
+  "EXT2": [
+   "ARM-COMMANDS-EXT2"
   ]
  },
  "evidence_by_worker": {
@@ -354,6 +386,33 @@
    "kind": "record",
    "sources_bound": true,
    "path": "runs/AUDIT-EVIDENCE/arm_commands_EXTW.json"
+  },
+  "STAGE-SMOKE-C6S": {
+   "kind": "peer_run",
+   "path": "runs/AUDIT-EVIDENCE/stage_smoke_C6S.json"
+  },
+  "STAGE-SMOKE-C6ZW2": {
+   "kind": "peer_run",
+   "path": "runs/AUDIT-EVIDENCE/stage_smoke_C6ZW2.json"
+  },
+  "STAGE-SMOKE-C5B": {
+   "kind": "peer_run",
+   "path": "runs/AUDIT-EVIDENCE/stage_smoke_C5B.json"
+  },
+  "ARM-COMMANDS-C6ZS": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_C6ZS.json"
+  },
+  "ARM-COMMANDS-C5B": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_C5B.json"
+  },
+  "ARM-COMMANDS-EXT2": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_EXT2.json"
   }
  },
  "findings": [
@@ -4016,6 +4075,92 @@
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "OWN-26",
+   "source": "own discovery",
+   "source_ref": "second part of the night 17:10",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "The peer-checkpoint reuse jobs of worker 2 wait for a worker-1 checkpoint inside the lane, without GPU, for up to 8 hours: placed before GPU work they can leave the machine idle (the S-NOSPK checkpoint was expected about when worker 2 would reach its job).",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Read in fetch_and_reuse.sh and the queue order. The six pending jobs and the morning job were put on HOLD (reason recorded, entries kept) and re-queued with new ids behind the GPU stages of the second part, with a 4-hour wait.",
+   "patch": "b95ff3b, 15efd87",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "OWN-27",
+   "source": "own discovery",
+   "source_ref": "second part of the night 17:20",
+   "severity": "MEDIUM",
+   "class": "readout",
+   "description": "Shuffled encoder as a composition control: a segment absent from the parent's derangement map keeps its TRUE features (encoder.py, shuffle_map.get(base, base)), so every new donor segment, held out or seen, is true-featured while the parent's segments are deranged. The control is 'the features of the known segments carry no phonetics', not 'no feature structure at all': the held-out zˤ still shares its true features with the seen emphatics.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Read in encoder.py. Not a defect of the trainer: a limit of what the shuffled arm can show, written into the plan before any result (a shuffled held-out recall above its parent is compatible with composition among the donor segments themselves; only shuffled at its parent's level WITH flat / hybrid above theirs supports composition from the parent's feature space).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Reading rule in OVERNIGHT_PLAN_20261210.md (addendum, C6ZS). A control without any feature sharing is the atomic arm (OWN-28).",
+   "auto_verify": []
+  },
+  {
+   "id": "OWN-28",
+   "source": "own discovery",
+   "source_ref": "second part of the night 17:20",
+   "severity": "MEDIUM",
+   "class": "trainer",
+   "description": "Atomic encoder: every segment absent from the parent's vocabulary is the single <unk> row (encoder.py featurize_texts; only stress is stripped), and the acquisition trainer does not extend the vocabulary. All new donor segments, seen and held out, would share one row and the margin would compare <unk> with the plain twin: an atomic composition control cannot be run on this revision.",
+   "status": "OPEN",
+   "blocks": [
+    "C6ZA"
+   ],
+   "verification": "Read in encoder.py and acquire3.py (add_language only). Needs a vocabulary extension for the seen donor segments (new rows, optimiser state padded) in the next trainer revision, with its own tests and smoke; the held-out segment then stays <unk>.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "OWN-29",
+   "source": "own discovery",
+   "source_ref": "second part of the night 17:15",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "The budget ceiling is written into every queued gate command (26): after the owner's extension to 36 the queued gates of worker 1 would refuse their stages once both machines' hours pass 26, and editing queued commands is queue surgery.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "budget_guard.py reads an authorisation file next to the ledger (audit/budget_ceiling.json: ceiling, who, when); with it a 0.5-hour margin for the peer's unsynchronised time is added and an unreadable peer queue refuses the stage (shared budget). An invalid file never raises the ceiling. Queued entries are not edited.",
+   "patch": "b95ff3b, 15efd87",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_budget_guard_authorised_ceiling_file_raises_the_ceiling_with_a_margin_and_needs_every_queue"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
    "overlaps": [],
    "regression_of": [],
    "rationale": "",

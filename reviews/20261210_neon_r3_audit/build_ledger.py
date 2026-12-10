@@ -448,7 +448,7 @@ C6ZS, C5B, EXT2, C6ZA = "C6ZS", "C5B", "EXT2", "C6ZA"
 NIGHT2 = [C6ZS, C5B, EXT2]
 add("OWN-26", OWN, "second part of the night 17:10", "HIGH", "queue / ops", "The peer-checkpoint reuse jobs of worker 2 wait for a worker-1 checkpoint inside the lane, without GPU, for up to 8 hours: placed before GPU work they can leave the machine idle (the S-NOSPK checkpoint was expected about when worker 2 would reach its job).",
     "PATCHED", [], "Read in fetch_and_reuse.sh and the queue order. The six pending jobs and the morning job were put on HOLD (reason recorded, entries kept) and re-queued with new ids behind the GPU stages of the second part, with a 4-hour wait.",
-    "see the commit of the second part")
+    "b95ff3b, 15efd87")
 add("OWN-27", OWN, "second part of the night 17:20", "MEDIUM", "readout", "Shuffled encoder as a composition control: a segment absent from the parent's derangement map keeps its TRUE features (encoder.py, shuffle_map.get(base, base)), so every new donor segment, held out or seen, is true-featured while the parent's segments are deranged. The control is 'the features of the known segments carry no phonetics', not 'no feature structure at all': the held-out zˤ still shares its true features with the seen emphatics.",
     "CONFIRMED", [], "Read in encoder.py. Not a defect of the trainer: a limit of what the shuffled arm can show, written into the plan before any result (a shuffled held-out recall above its parent is compatible with composition among the donor segments themselves; only shuffled at its parent's level WITH flat / hybrid above theirs supports composition from the parent's feature space).",
     mitigation="Reading rule in OVERNIGHT_PLAN_20261210.md (addendum, C6ZS). A control without any feature sharing is the atomic arm (OWN-28).")
@@ -456,7 +456,7 @@ add("OWN-28", OWN, "second part of the night 17:20", "MEDIUM", "trainer", "Atomi
     "OPEN", [C6ZA], "Read in encoder.py and acquire3.py (add_language only). Needs a vocabulary extension for the seen donor segments (new rows, optimiser state padded) in the next trainer revision, with its own tests and smoke; the held-out segment then stays <unk>.")
 add("OWN-29", OWN, "second part of the night 17:15", "MEDIUM", "queue / ops", "The budget ceiling is written into every queued gate command (26): after the owner's extension to 36 the queued gates of worker 1 would refuse their stages once both machines' hours pass 26, and editing queued commands is queue surgery.",
     "PATCHED", [], "budget_guard.py reads an authorisation file next to the ledger (audit/budget_ceiling.json: ceiling, who, when); with it a 0.5-hour margin for the peer's unsynchronised time is added and an unreadable peer queue refuses the stage (shared budget). An invalid file never raises the ceiling. Queued entries are not edited.",
-    "see the commit of the second part", [OT + "test_budget_guard_authorised_ceiling_file_raises_the_ceiling_with_a_margin_and_needs_every_queue"], [], ["TESTS-REPO"])
+    "b95ff3b, 15efd87", [OT + "test_budget_guard_authorised_ceiling_file_raises_the_ceiling_with_a_margin_and_needs_every_queue"], [], ["TESTS-REPO"])
 
 STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER, W2, HYB, C6ZF, C6ZH, EXT, EXTW, C4D, C6ZS, C5B, EXT2, C6ZA]
 STAGE_INCLUDES = {st: [R10, LATER] for st in NIGHT + NIGHT2 + [C6ZA]}       # amended 2026-12-10 16:30: stages independent of each other (OVERNIGHT_PLAN)

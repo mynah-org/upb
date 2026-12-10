@@ -2,9 +2,9 @@
 
 Generated from `AUDIT_LEDGER.json` by `experiments/r9/v3/audit_ledger.py render`. Do not edit by hand.
 
-Final revision: sources digest `3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a`, repository commit `cd312fa`.
+Final revision: sources digest `3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a`, repository commit `15efd87`.
 
-Status counts: OPEN 4, CONFIRMED 13, PATCHED 19, VERIFIED 74, REJECTED 5, DEFERRED 29 (total 144).
+Status counts: OPEN 5, CONFIRMED 14, PATCHED 21, VERIFIED 74, REJECTED 5, DEFERRED 29 (total 148).
 
 - Stage `R10_RELEASE`: 42 blocking findings, 0 unresolved.
 - Stage `R10_READOUT`: 10 blocking findings, 0 unresolved.
@@ -21,6 +21,10 @@ Status counts: OPEN 4, CONFIRMED 13, PATCHED 19, VERIFIED 74, REJECTED 5, DEFERR
 - Stage `EXT` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
 - Stage `EXTW` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
 - Stage `C4_DONOR`: 1 blocking findings, 1 unresolved: NA-I03
+- Stage `C6ZS` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
+- Stage `C5B` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
+- Stage `EXT2` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
+- Stage `C6ZA` (includes LATER_ARMS, R10_RELEASE): 44 blocking findings, 1 unresolved: OWN-28
 
 ## Findings
 
@@ -170,6 +174,10 @@ Status counts: OPEN 4, CONFIRMED 13, PATCHED 19, VERIFIED 74, REJECTED 5, DEFERR
 | OWN-23 | own discovery overnight preparation 16:15 (HIGH) | queue / ops | The lane workers run in a shell loop of four 12-hour runs: a lane ends for good when the loop is exhausted (possibly in the middle of the night; the restart of worker 1 at 15:20 consumed one run). | **PATCHED** | — | cd312fa |  | Read in start_worker.sh. night_keeper.sh (cron, every 10 minutes, flock) starts the campaign lane's worker again when its session is gone, with the documented start_worker.sh, and changes nothing else. |
 | OWN-24 | own discovery overnight preparation 16:10 (MEDIUM) | queue / ops | The page-cache guard was not running on worker 2 (unified memory: large loads can freeze the machine). | **PATCHED** | — | cd312fa |  | Seen in the process list; restarted with the documented command; night_keeper.sh restarts it when absent. |
 | OWN-25 | own discovery overnight preparation 16:19 (LOW) | queue / ops | The keeper's cron line was installed with the development machine's home directory expanded into the path (it pointed at a file that does not exist on the workers). | **PATCHED** | — | none: crontab entry corrected on both workers |  | Seen in the crontab listing right after installing it; replaced within two minutes on both workers with the workers' own path. The keeper's log on each worker shows its runs. |
+| OWN-26 | own discovery second part of the night 17:10 (HIGH) | queue / ops | The peer-checkpoint reuse jobs of worker 2 wait for a worker-1 checkpoint inside the lane, without GPU, for up to 8 hours: placed before GPU work they can leave the machine idle (the S-NOSPK checkpoint was expected about when worker 2 would reach its job). | **PATCHED** | — | b95ff3b, 15efd87 |  | Read in fetch_and_reuse.sh and the queue order. The six pending jobs and the morning job were put on HOLD (reason recorded, entries kept) and re-queued with new ids behind the GPU stages of the second part, with a 4-hour wait. |
+| OWN-27 | own discovery second part of the night 17:20 (MEDIUM) | readout | Shuffled encoder as a composition control: a segment absent from the parent's derangement map keeps its TRUE features (encoder.py, shuffle_map.get(base, base)), so every new donor segment, held out or seen, is true-featured while the parent's segments are deranged. The control is 'the features of the known segments carry no phonetics', not 'no feature structure at all': the held-out zˤ still shares its true features with the seen emphatics. | **CONFIRMED** | — |  |  | Read in encoder.py. Not a defect of the trainer: a limit of what the shuffled arm can show, written into the plan before any result (a shuffled held-out recall above its parent is compatible with composition among the donor segments themselves; only shuffled at its parent's level WITH flat / hybrid above theirs supports composition from the parent's feature space). Mitigation: Reading rule in OVERNIGHT_PLAN_20261210.md (addendum, C6ZS). A control without any feature sharing is the atomic arm (OWN-28). |
+| OWN-28 | own discovery second part of the night 17:20 (MEDIUM) | trainer | Atomic encoder: every segment absent from the parent's vocabulary is the single <unk> row (encoder.py featurize_texts; only stress is stripped), and the acquisition trainer does not extend the vocabulary. All new donor segments, seen and held out, would share one row and the margin would compare <unk> with the plain twin: an atomic composition control cannot be run on this revision. | **OPEN** | C6ZA |  |  | Read in encoder.py and acquire3.py (add_language only). Needs a vocabulary extension for the seen donor segments (new rows, optimiser state padded) in the next trainer revision, with its own tests and smoke; the held-out segment then stays <unk>. |
+| OWN-29 | own discovery second part of the night 17:15 (MEDIUM) | queue / ops | The budget ceiling is written into every queued gate command (26): after the owner's extension to 36 the queued gates of worker 1 would refuse their stages once both machines' hours pass 26, and editing queued commands is queue surgery. | **PATCHED** | — | b95ff3b, 15efd87 | test_budget_guard_authorised_ceiling_file_raises_the_ceiling_with_a_margin_and_needs_every_queue; TESTS-REPO | budget_guard.py reads an authorisation file next to the ledger (audit/budget_ceiling.json: ceiling, who, when); with it a 0.5-hour margin for the peer's unsynchronised time is added and an unreadable peer queue refuses the stage (shared budget). An invalid file never raises the ceiling. Queued entries are not edited. |
 
 ## Evidence
 
@@ -210,3 +218,9 @@ Status counts: OPEN 4, CONFIRMED 13, PATCHED 19, VERIFIED 74, REJECTED 5, DEFERR
 | ARM-COMMANDS-HYB | record | `runs/AUDIT-EVIDENCE/arm_commands_HYB.json` |
 | ARM-COMMANDS-EXT | record | `runs/AUDIT-EVIDENCE/arm_commands_EXT.json` |
 | ARM-COMMANDS-EXTW | record | `runs/AUDIT-EVIDENCE/arm_commands_EXTW.json` |
+| STAGE-SMOKE-C6S | peer_run | `runs/AUDIT-EVIDENCE/stage_smoke_C6S.json` |
+| STAGE-SMOKE-C6ZW2 | peer_run | `runs/AUDIT-EVIDENCE/stage_smoke_C6ZW2.json` |
+| STAGE-SMOKE-C5B | peer_run | `runs/AUDIT-EVIDENCE/stage_smoke_C5B.json` |
+| ARM-COMMANDS-C6ZS | record | `runs/AUDIT-EVIDENCE/arm_commands_C6ZS.json` |
+| ARM-COMMANDS-C5B | record | `runs/AUDIT-EVIDENCE/arm_commands_C5B.json` |
+| ARM-COMMANDS-EXT2 | record | `runs/AUDIT-EVIDENCE/arm_commands_EXT2.json` |
