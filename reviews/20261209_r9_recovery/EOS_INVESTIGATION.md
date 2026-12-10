@@ -407,3 +407,29 @@ this and the prompt-level dependence (section 13) can hold: quieter prompts with
 target tails both move the model toward a state where the stop depends on a single noise draw. The eight-stream
 check (`R9b-EOSSEED-W2T`, running) decides whether seed-locked stop frames and the hostile streams are gone, and
 the content-completeness check of the short items is owed before W2T is called a corrective mechanism.
+
+## 16. W2T-FLAT on eight noise streams and the short outputs, 2026-12-10 05:00 UTC
+
+`R9b-EOSSEED-W2T` (same panel, seeds, cfg 2, EMA as section 3; 30 items per language and stream):
+
+| model | yo caps (8 streams) | per stream 3, 5, 7, 11, 13, 17, 23, 29 | en caps | most frequent yo stop frame per stream (count of 30) |
+|---|---|---|---|---|
+| W2-FLAT | 58/240 | 7, 8, 8, 1, 8, 8, 2, 16 | 2/240 | 97 (9), 92 (11), 151 (7), 105 (9), 137 (9), 110 (13), 113 (9), 119 (2) |
+| W2T-FLAT | 7/240 | 1, 1, 0, 0, 1, 2, 1, 1 | 2/240 | 35 (4), 63 (3), 64 (3), 67 (3), 137 (2), 63 (3), 51 (2), 40 (2) |
+
+MEASURED: with trimmed training targets the hostile streams are gone (worst stream 16/30 → 1/30) and so are the
+seed-locked stop frames (a single frame collected 9–13 of 30 items per stream; now at most 4). Stops happen at
+frames 25–67 instead of 90–170, i.e. near the content end found in section 8. Yoruba median duration ratio .67,
+English .86 (reference durations include the recordings' silence).
+
+Short outputs of the standard readout (section 15; ratio < .5; ZIPA per item, `v2/independent_per.py`, STIT
+8a8dc12): five utterances, the same ones on both seeds.
+- cs (1), yo (2): zero or near-zero deletions (0–1 of 15–26 reference phones): complete, short only against a
+  reference with long silence. (ZIPA is not floor-valid for cs / yo: deletions are read, not PER.)
+- sw (1): 1–4 deletions of 25, many substitutions: not truncated, poor.
+- xh (1, the longest Xhosa sentence, 70 reference phones): 33–36 deletions at cfg 2 and 67–68 at cfg 1, in 39–42
+  frames where the untrimmed parent used 73–105. This is a PREMATURE STOP with lost content.
+
+So W2T removes the cap mechanism but has at least one verified premature termination on a long sentence. How
+frequent truncation is over the panel is being measured with the same recogniser on the untrimmed parent's
+generations (deletion rates per language, same items); until then W2T is a strong candidate, not a selected fix.
