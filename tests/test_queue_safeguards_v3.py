@@ -652,3 +652,49 @@ def test_final_checkpoint_only_touches_unstarted_trainings_and_nothing_else_in_t
     cac = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(cac)
     full = after[1]["command"].replace("--seed 1", "--max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 1")
     assert cac.problems_of({"command": full, "preflight": "DIGEST audit_ledger.py gate L S x"}, "S", "DIGEST") == []
+
+
+def test_pruning_removes_only_checkpoint_files_of_finished_validation_runs_and_refuses_anything_in_use(tmp_path):
+    spec = importlib.util.spec_from_file_location("prune", R9 / "ops" / "prune_validation_artifacts.py")
+    pr = importlib.util.module_from_spec(spec); spec.loader.exec_module(pr)
+    runs = tmp_path / "runs"
+    old = time.time() - 7200
+
+    def run_dir(name, finished=True, fresh=False, index=True):
+        t = runs / name / "train"; t.mkdir(parents=True)
+        for f, body in (("checkpoint_000002.pt", b"weights"), ("config.json", b"{}"), ("train_telemetry.jsonl", b"{}\n"), ("checkpoint_000002.pt.tmp", b"torn")):
+            (t / f).write_bytes(body)
+        if index:
+            (t / "checkpoint_000002.json").write_text(json.dumps({"full_sha256": hashlib.sha256(b"weights").hexdigest()}))
+        if finished:
+            (t / "results.json").write_text("{}")
+        if not fresh:
+            for root, _, fs in os.walk(runs / name):
+                for f in fs:
+                    os.utime(os.path.join(root, f), (old, old))
+        return t
+    smoke, cpu, noidx = run_dir("ACQ3-STAGE-C1-A0ANC"), run_dir("ACQ3-CPURESUME-HYB2A"), run_dir("ACQ3-R5EQ-X-V5", index=False)
+    science, unfinished, fresh, used = run_dir("R10-FLAT-A4K"), run_dir("ACQ3-STAGE-C2-HEAD", finished=False), run_dir("ACQ3-SMOKE-NEW", fresh=True), run_dir("ACQ3-SMOKE-USEDA")
+    for other in ("W2-FLAT", "_moved_aside", "ACQ-FLAT-A4K"):
+        run_dir(other)
+    ledger, q, man = tmp_path / "ledger.json", tmp_path / "queue_x.json", tmp_path / "manifest.json"
+    ledger.write_text(json.dumps({"evidence": {"S": {"kind": "run", "path": "runs/ACQ3-STAGE-C1-A0ANC/smoke.json", "config": "runs/ACQ3-STAGE-C1-A0ANC/train/config.json"}}}))
+    q.write_text(json.dumps([{"id": "RESUME", "status": "HELD", "command": f"bash t.sh X --resume {runs}/ACQ3-SMOKE-USEDA/train/checkpoint_000002.pt"}, {"id": "DONE", "status": "PASS", "command": f"x {smoke}/checkpoint_000002.pt"}]))
+    args = [str(runs), str(man), str(ledger), str(tmp_path / "queue_*.json")]
+    assert pr.main(args + ["--apply"]) == 4                                           # a HELD entry resumes from a selected checkpoint: nothing is removed
+    assert (used / "checkpoint_000002.pt").exists() and (smoke / "checkpoint_000002.pt").exists() and json.loads(man.read_text())["refusals"]
+    q.write_text(json.dumps([{"id": "DONE", "status": "PASS", "command": f"x {smoke}/checkpoint_000002.pt"}]))       # only a finished entry names a file: not a reason to keep it
+    assert pr.main(args) == 0 and (smoke / "checkpoint_000002.pt").exists()            # without --apply: manifest only
+    assert pr.main(args + ["--apply"]) == 0
+    m = json.loads(man.read_text())
+    assert m["applied"] and {f["run"] for f in m["files"]} == {"ACQ3-STAGE-C1-A0ANC", "ACQ3-CPURESUME-HYB2A", "ACQ3-R5EQ-X-V5", "ACQ3-SMOKE-USEDA"}
+    assert all(f["sha256"] and f["removed"] for f in m["files"]) and any(f["sha256_from"] == "computed before removal" for f in m["files"])
+    for t in (smoke, cpu, noidx, used):
+        assert sorted(p.name for p in t.iterdir() if p.suffix in (".pt", ".tmp")) == [] and (t / "config.json").exists() and (t / "train_telemetry.jsonl").exists() and (t / "results.json").exists()
+    assert (smoke / "checkpoint_000002.json").exists()                                # the index (sha256) stays
+    for t in (science, unfinished, fresh, runs / "W2-FLAT" / "train", runs / "_moved_aside" / "train", runs / "ACQ-FLAT-A4K" / "train"):
+        assert (t / "checkpoint_000002.pt").exists(), t                               # science, unfinished, recent, parents, moved-aside: never touched
+    assert any("not finished" in s for s in m["skipped"]) and any("20 minutes" in s for s in m["skipped"])
+    ledger.write_text(json.dumps({"evidence": {"BAD": {"kind": "run", "path": "runs/X/train/checkpoint_000002.pt"}}}))
+    run_dir("ACQ3-STAGE-C9-X")
+    assert pr.main(args + ["--apply"]) == 4 and (runs / "ACQ3-STAGE-C9-X" / "train" / "checkpoint_000002.pt").exists()   # evidence that names a checkpoint file: refused
