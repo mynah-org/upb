@@ -34,6 +34,7 @@ pairs = [  # (stage, control run, arm run)
  ("EXT", F+"A4K", F+"A4K-VD5"), ("EXT", F+"A4K", F+"A4K-F1"), ("EXT", F+"A4K", F+"A4K-2K"),
  # added 2026-12-10 17:30 (second part of the night, OVERNIGHT_PLAN addendum)
  ("C6ZS", "R10-SHUF-PE", "R10-SHUF-A4K"), ("C6ZS", "R10-SHUF-A4K", "R10-SHUF-XZ"), ("C6ZS", "R10-SHUF-PE", "R10-SHUF-XZ"), ("C6ZS", F+"A4K-S3", F+"XZ-S3"),
+ ("C4D", F+"A4K", F+"A4K-HN"), ("C4D", F+"A0-HN", F+"A4K-HN"),
  ("C5B", F+"A4K", F+"A4K-DVD8"), ("EXT2", F+"A0", F+"A0-2K"), ("EXT2", F+"A0-2K", F+"A4K-2K"), ("EXT2", F+"A0", F+"A0-VD5"), ("EXT2", F+"A0-VD5", F+"A4K-VD5"),
 ]
 ref = next((d for d in (loc(F+"A0") + "/eval",) if os.path.exists(d + "/results.json")), None)
@@ -69,7 +70,7 @@ if systems:
     lines = ["## Split table (SELECT / REPORT / ALL) of every valid system", txt, ""] + lines
 # guidance-1 preservation (C4)
 c4 = []
-for run_name in (F+"A0-HN", F+"A0", "W2-FLAT"):
+for run_name in (F+"A0-HN", F+"A0", "W2-FLAT", F+"A4K-HN", F+"A4K"):
     p = f"{loc(run_name)}/eval_cfg1/recognition.json"
     if os.path.exists(p):
         try:
