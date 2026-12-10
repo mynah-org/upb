@@ -686,14 +686,14 @@ for _name in ("C6S", "C6ZW2", "C5B"):
 for _st in NIGHT2:
     EVIDENCE[f"ARM-COMMANDS-{_st}"] = {"kind": "record", "sources_bound": True, "path": f"runs/AUDIT-EVIDENCE/arm_commands_{_st}.json"}
 # revision 4 (v4/ beside v3) and the queue-managed recovery
-DIGEST5 = "0be2f0396f38b3df95592954e3c5cee5de9a62bc567587c03f56fefd42094c89"    # sha256 of the deployed v5/SOURCES.sha256 (revision 5)
+DIGEST5 = "473ee7de3339333123d818a6fdaf9f694868540ad01028680b4a8adc5edfb5d0"    # sha256 of the deployed v5/SOURCES.sha256 (revision 5)
 REVISIONS = {"r4": {"sources_digest": DIGEST4, "sources_file": "v4/SOURCES.sha256"}, "r5": {"sources_digest": DIGEST5, "sources_file": "v5/SOURCES.sha256"}}
 STAGE_REVISION = {C4D: "r4", C6ZA: "r5"}
 STAGE_INCLUDES[C4D] = [R10, LATER]
 EVIDENCE.update({
     "TESTS-LINUX": {"kind": "tests", "where": "repo", "on_demand": True, "path": "peer/runs/AUDIT-EVIDENCE/tests_linux.json"},
     "TESTS-WORKER-R5": {"kind": "tests", "where": "worker", "revision": "r5", "path": "runs/AUDIT-EVIDENCE/tests_worker_v5.json"},
-    "R5-VALIDATION": {"kind": "record", "sources_bound": True, "revision": "r5", "path": "runs/AUDIT-EVIDENCE/r5_validation_HYB.json"},
+    "R5-VALIDATION": {"kind": "record", "sources_bound": True, "revision": "r5", "path": "runs/AUDIT-EVIDENCE/r5_validation_HYB2.json"},
     "STAGE-SMOKE-C6A": {"kind": "peer_run", "revision": "r5", "path": "runs/AUDIT-EVIDENCE/stage_smoke_C6A.json"},
     "ARM-COMMANDS-C6ZA": {"kind": "record", "sources_bound": True, "revision": "r5", "path": "runs/AUDIT-EVIDENCE/arm_commands_C6ZA.json"},
     "QUEUE-POWERCUT": {"kind": "peer_run", "path": "peer/runs/AUDIT-EVIDENCE/queue_powercut_FLATQ2.json"},
