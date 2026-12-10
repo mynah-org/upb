@@ -23,14 +23,16 @@ def world(tmp_path):
     digest = al.sha256(str(v3 / "SOURCES.sha256"))
     ev = tmp_path / "runs" / "E"; (ev / "train").mkdir(parents=True)
     (ev / "tests_worker.json").write_text(json.dumps({"status": "COMPLETE", "sources_digest": digest, "passed": [T], "mutations": {"m": "DETECTED"}}))
-    (ev / "tests_repo.json").write_text(json.dumps({"status": "COMPLETE", "git_commit": "abc", "passed": ["tests/test_y.py::test_ops"]}))
+    (ev / "tests_repo.json").write_text(json.dumps({"status": "COMPLETE", "git_commit": "abc", "tree_digest": "tree1", "passed": ["tests/test_y.py::test_ops"]}))
+    (ev / "fact.json").write_text(json.dumps({"status": "COMPLETE", "generated_at": "t", "sources_digest": digest}))
     (ev / "smoke.json").write_text(json.dumps({"status": "COMPLETE"}))
     (ev / "train" / "config.json").write_text(json.dumps({"sources": {"upbn/acquire3.py": file_digest}}))
     base = {"source": "review", "source_ref": "D-1", "severity": "HIGH", "class": "trainer", "description": "d", "verification": "v", "patch": "c1"}
-    ledger = {"final_revision": {"sources_digest": digest, "sources_file": "v3/SOURCES.sha256", "repo_commit": "abc"}, "stages": ["R10", "LATER"],
-              "stage_evidence": {"R10": ["TW", "TR", "SMOKE"]},
+    ledger = {"final_revision": {"sources_digest": digest, "sources_file": "v3/SOURCES.sha256", "repo_commit": "abc", "repo_tree_digest": "tree1"}, "stages": ["R10", "LATER"],
+              "stage_evidence": {"R10": ["TW", "TR", "SMOKE", "FACT"]},
               "evidence": {"TW": {"kind": "tests", "where": "worker", "path": "runs/E/tests_worker.json"}, "TR": {"kind": "tests", "where": "repo", "path": "runs/E/tests_repo.json"},
-                           "SMOKE": {"kind": "run", "path": "runs/E/smoke.json", "config": "runs/E/train/config.json"}},
+                           "SMOKE": {"kind": "run", "path": "runs/E/smoke.json", "config": "runs/E/train/config.json"},
+                           "FACT": {"kind": "record", "sources_bound": True, "path": "runs/E/fact.json"}},
               "findings": [{**base, "id": "A", "status": "VERIFIED", "blocks": ["R10"], "regression_tests": [T], "mutation_tests": ["mutation:m"], "execution_evidence": ["SMOKE"], "validated_revision": digest},
                            {**base, "id": "B", "status": "REJECTED", "blocks": ["R10"], "rationale": "not a defect"},
                            {**base, "id": "C", "status": "DEFERRED", "blocks": [], "rationale": "later", "mitigation": "guard"},
@@ -125,6 +127,17 @@ def test_gate_refuses_missing_failing_or_incomplete_evidence(tmp_path):
     ledger, root = world(tmp_path / "e")
     (Path(root) / "runs" / "E" / "tests_repo.json").write_text(json.dumps({"status": "COMPLETE", "git_commit": "other", "passed": []}))
     assert run(ledger, root)["status"] == "FAILED"
+    for body in ({"status": "COMPLETE", "git_commit": "abc", "tree_digest": "other tree", "passed": []},      # LO-13: same commit string, other files
+                 {"status": "COMPLETE", "git_commit": "abc", "passed": []}):
+        ledger, root = world(tmp_path / ("t" + str(len(body))))
+        (Path(root) / "runs" / "E" / "tests_repo.json").write_text(json.dumps(body))
+        assert any("tree" in p for p in run(ledger, root)["evidence_problems"]), body
+    for body in ({"status": "COMPLETE", "sources_digest": ledger["final_revision"]["sources_digest"]},              # a record without a date
+                 {"status": "COMPLETE", "generated_at": "t", "sources_digest": "0" * 64},                            # from another revision
+                 {"status": "COMPLETE", "generated_at": "t"}):
+        ledger, root = world(tmp_path / ("r" + str(len(str(body)))))
+        (Path(root) / "runs" / "E" / "fact.json").write_text(json.dumps(body))
+        assert run(ledger, root)["status"] == "FAILED", body
 
 
 def test_the_real_ledger_is_consistent_and_rendered():

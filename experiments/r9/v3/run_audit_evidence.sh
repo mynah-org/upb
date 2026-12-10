@@ -10,8 +10,8 @@ PYT() { CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=6 nice -n 15 /home/gabriele/myna
 OUT=$R9/runs/AUDIT-EVIDENCE; mkdir -p "$OUT"
 ( cd "$R9/v3" && sha256sum -c SOURCES.sha256 --quiet ) || { echo "deployed sources differ from SOURCES.sha256" >&2; exit 5; }
 DIGEST=$(sha256sum "$R9/v3/SOURCES.sha256" | cut -d' ' -f1)
-W=$(mktemp -d); cp -r "$R9/v3/upbn" "$R9/v3/tests" "$W/"; cp "$R9/v3/smoke_check.py" "$R9/v3/stage_smoke_check.py" "$W/"; rm -rf "$W"/*/__pycache__
-( cd "$W" && PYT -m pytest -q tests/test_objective3.py tests/test_smoke_check.py tests/test_stage_smoke.py -rA -p no:cacheprovider > "$W/pytest.txt" 2>&1 ); RC=$?
+W=$(mktemp -d); cp -r "$R9/v3/upbn" "$R9/v3/tests" "$W/"; cp "$R9/v3/smoke_check.py" "$R9/v3/stage_smoke_check.py" "$R9/v3/payload_compare.py" "$W/"; rm -rf "$W"/*/__pycache__
+( cd "$W" && PYT -m pytest -q tests/test_objective3.py tests/test_smoke_check.py tests/test_stage_smoke.py tests/test_payload_compare.py -rA -p no:cacheprovider > "$W/pytest.txt" 2>&1 ); RC=$?
 PYT - "$W" "$OUT" "$DIGEST" "$RC" <<'PY'
 import json, re, subprocess, sys, shutil
 w, out, digest, rc = sys.argv[1:5]

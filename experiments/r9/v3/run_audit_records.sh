@@ -16,6 +16,8 @@ import json, re, subprocess, sys
 import torch
 r9, out, queue, prefix, vsha, digest = sys.argv[1:7]
 def write(name, obj):
+    import time
+    obj["generated_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()); obj.setdefault("sources_digest", digest)
     json.dump(obj, open(f"{out}/{name}", "w"), indent=1, ensure_ascii=False); print(name, obj["status"])
 # sampler streams
 keys = {}

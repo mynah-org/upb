@@ -42,7 +42,9 @@ def main(argv: list[str]) -> int:
     queue, prefix, stage, digest, out = argv[:5]
     entries = [e for e in json.load(open(queue)) if e["id"].startswith(prefix)]
     trains = {e["id"]: problems_of(e, stage, digest) for e in entries if "run_acq3_train.sh" in e["command"]}
-    res = {"schema": "upb-arm-commands/1", "stage": stage, "prefix": prefix, "entries": len(entries), "training_entries": trains,
+    import time
+    res = {"schema": "upb-arm-commands/2", "stage": stage, "prefix": prefix, "entries": len(entries), "training_entries": trains,
+           "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sources_digest": digest,
            "status": "COMPLETE" if trains and not any(trains.values()) else "FAILED"}
     tmp = out + ".tmp"
     with open(tmp, "w") as f:

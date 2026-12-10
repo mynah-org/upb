@@ -44,6 +44,16 @@ def sha256(path: str) -> str:
     return h.hexdigest()
 
 
+def tree_digest(root: str, paths: list[str]) -> str:
+    """Digest of the git-tracked files under `paths` (names and contents): what the repository-side tests ran on."""
+    import subprocess
+    names = sorted(set(subprocess.run(["git", "ls-files", "--", *paths], cwd=root, capture_output=True, text=True, check=True).stdout.split("\n")) - {""})
+    h = hashlib.sha256()
+    for n in names:
+        h.update(n.encode() + b"\0" + sha256(os.path.join(root, n)).encode() + b"\n")
+    return h.hexdigest()
+
+
 def check(ledger: dict) -> list[str]:
     """Consistency problems of the ledger itself (no file access)."""
     problems, ids = [], set()
@@ -160,8 +170,10 @@ def evidence_problems(ledger: dict, stage: str, root: str) -> list[str]:
         if kind == "tests":
             if spec.get("where") == "worker" and data.get("sources_digest") != final["sources_digest"]:
                 problems.append(f"evidence {eid}: produced on sources {str(data.get('sources_digest'))[:12]}, not the final revision")
-            if spec.get("where") == "repo" and data.get("git_commit") != final.get("repo_commit"):
-                problems.append(f"evidence {eid}: produced on commit {data.get('git_commit')}, not {final.get('repo_commit')}")
+            if spec.get("where") == "repo" and (data.get("git_commit") != final.get("repo_commit") or not data.get("tree_digest")
+                                                or data.get("tree_digest") != final.get("repo_tree_digest")):
+                problems.append(f"evidence {eid}: produced on commit {data.get('git_commit')} / tree {str(data.get('tree_digest'))[:12]}, "
+                                f"not on the ledger's {final.get('repo_commit')} / {str(final.get('repo_tree_digest'))[:12]}")
         elif kind == "run":
             cfg_path = os.path.join(root, spec["config"])
             try:
@@ -171,6 +183,12 @@ def evidence_problems(ledger: dict, stage: str, root: str) -> list[str]:
             for name, digest in sources.items():
                 if listed.get(name) != digest:
                     problems.append(f"evidence {eid}: produced with another {name} than the final revision")
+        elif kind == "record":
+            # a recorded fact: it must say when it was produced, and, when it depends on the code revision, on which
+            if not data.get("generated_at"):
+                problems.append(f"evidence {eid}: no generation time")
+            if spec.get("sources_bound") and data.get("sources_digest") != final["sources_digest"]:
+                problems.append(f"evidence {eid}: produced on sources {str(data.get('sources_digest'))[:12]}, not the final revision")
         elif kind == "peer_run":
             if data.get("sources") is not None:
                 for name, digest in data["sources"].items():

@@ -27,7 +27,11 @@ def main() -> int:
     passed = sorted(set(re.findall(r"^PASSED (\S+)", r.stdout, re.M)))
     failed = sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+)", r.stdout, re.M)))
     ok = r.returncode == 0 and passed and not failed
-    res = {"schema": "upb-audit-test-evidence/1", "status": "COMPLETE" if ok else "FAILED", "where": "repo", "git_commit": git("rev-parse", "--short", "HEAD"),
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("audit_ledger", Path(__file__).resolve().parent / "audit_ledger.py")
+    al = importlib.util.module_from_spec(spec); spec.loader.exec_module(al)
+    res = {"schema": "upb-audit-test-evidence/2", "status": "COMPLETE" if ok else "FAILED", "where": "repo", "git_commit": git("rev-parse", "--short", "HEAD"),
+           "tree_digest": al.tree_digest(str(ROOT), TESTED), "tested_paths": TESTED,
            "passed": passed, "failed": failed, "pytest_rc": r.returncode}
     Path(sys.argv[1]).write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps({k: v for k, v in res.items() if k != "passed"} | {"passed": len(passed)}))

@@ -64,7 +64,8 @@ def judge_case(tel: list[dict], cfg: dict, expect: set[str], steps: int, p_equal
 
 def main(argv: list[str]) -> int:
     out, steps, cases = argv[0], int(argv[1]), argv[2:]
-    res = {"schema": "upb-stage-smoke/1", "steps": steps, "cases": {}}
+    import time
+    res = {"schema": "upb-stage-smoke/2", "steps": steps, "cases": {}, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     sources = None
     for case in cases:
         name, rest = case.split("=", 1)

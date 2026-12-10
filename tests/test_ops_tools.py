@@ -105,8 +105,14 @@ def test_qrelease_releases_only_against_a_passing_gate_for_this_ledger(tmp_path)
     q, gate, ledger = tmp_path / "q.json", tmp_path / "gate.json", tmp_path / "ledger.json"
     ledger.write_text('{"findings": []}')
     sha = hashlib.sha256(ledger.read_bytes()).hexdigest()
-    entries = [{"id": "R10-A", "status": "HELD", "held_reason": "LEDGER: release only through the audit-ledger gate"},
-               {"id": "OTHER", "status": "HELD", "held_reason": "SERIAL"}]
+    hold = "LEDGER: release only through the audit-ledger gate (R10_RELEASE)"
+    pre = "python3 /r/v3/audit_ledger.py gate /r/audit/L.json R10_RELEASE /r/out.json --evidence-root /r"
+    entries = [{"id": "R10-A", "status": "HELD", "held_reason": hold, "command": "bash /r/v3/run_acq3_train.sh A p", "preflight": pre},
+               {"id": "OTHER", "status": "HELD", "held_reason": "SERIAL"},
+               {"id": "OTHER-STAGE", "status": "HELD", "held_reason": hold.replace("R10_RELEASE", "C1"), "command": "x", "preflight": ""},
+               {"id": "LOOSE", "status": "HELD", "held_reason": "LEDGER: something else"},
+               {"id": "NO-GATE", "status": "HELD", "held_reason": hold, "command": "bash /r/v3/run_acq3_train.sh B p", "preflight": "set -e"},
+               {"id": "EVAL", "status": "HELD", "held_reason": hold, "command": "bash /r/acq/run_acq_eval.sh o c l", "preflight": "test -s c"}]
     q.write_text(json.dumps(entries))
 
     def release(*ids):
@@ -120,10 +126,13 @@ def test_qrelease_releases_only_against_a_passing_gate_for_this_ledger(tmp_path)
         gate.write_text(json.dumps(bad))
         assert release("R10-A") != 0 and json.loads(q.read_text()) == entries, bad
     gate.write_text(json.dumps({"status": "COMPLETE", "stage": "R10_RELEASE", "evidence_checked": True, "ledger_sha256": sha, "generated_at": "t"}))
-    assert release("OTHER") != 0 and release("R10-A", "OTHER") != 0 and json.loads(q.read_text()) == entries    # a hold of another kind
-    assert release("R10-A") == 0
+    for other in ("OTHER", "OTHER-STAGE", "LOOSE", "NO-GATE"):                         # LO-08: holds this gate must not release
+        assert release(other) != 0 and release("R10-A", other) != 0, other
+    assert json.loads(q.read_text()) == entries
+    assert release("R10-A", "EVAL") == 0                                              # an evaluation entry follows its training entry
     e = json.loads(q.read_text())
-    assert e[0]["status"] == "PENDING" and "held_reason" not in e[0] and e[0]["releases"][0]["gate"]["stage"] == "R10_RELEASE" and e[1] == entries[1]
+    assert e[0]["status"] == "PENDING" and "held_reason" not in e[0] and e[0]["releases"][0]["gate"]["stage"] == "R10_RELEASE"
+    assert e[5]["status"] == "PENDING" and e[1:5] == entries[1:5]
 
 
 def _eval_dir(d, n=4):                                                                # a complete miniature evaluation
@@ -166,9 +175,46 @@ def test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hol
         hole(d)
         assert rc.check_dir(str(d), sizes), name
     out = tmp_path / "out.json"
-    assert rc.main([str(out), str(tmp_path / "ok"), "--sizes", "kab=4,host=4,kabvoice=4,preserve=4"]) == 0
-    assert rc.main([str(out), str(tmp_path / "ok"), str(tmp_path / "torn_json"), "--sizes", "kab=4,host=4,kabvoice=4,preserve=4"]) == 4
+    ref = _eval_dir(tmp_path / "ref")
+    assert rc.main([str(out), "--reference", str(ref), str(tmp_path / "ok"), "--sizes", "kab=4,host=4,kabvoice=4,preserve=4"]) == 0
+    assert rc.main([str(out), "--reference", str(ref), str(tmp_path / "ok"), str(tmp_path / "torn_json"), "--sizes", "kab=4,host=4,kabvoice=4,preserve=4"]) == 4
     assert rc.main([str(out)]) == 4 and json.loads(out.read_text())["status"] == "FAILED"         # no directory is not a pass
+
+
+def test_readout_check_identity_against_a_checked_reference(tmp_path):                # LO-03
+    spec = importlib.util.spec_from_file_location("readout_check", V3 / "readout_check.py")
+    rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
+    sz = "kab=4,host=4,kabvoice=4,preserve=4"
+    ref, good, out = _eval_dir(tmp_path / "ref"), _eval_dir(tmp_path / "good"), tmp_path / "out.json"
+    assert rc.main([str(out), str(good), "--sizes", sz]) == 4                         # without a reference: never COMPLETE
+    assert json.loads(out.read_text())["status"] == "INCOMPLETE_NO_REFERENCE"
+    assert rc.main([str(out), "--reference", str(ref), str(good), "--sizes", sz]) == 0
+    # the fabricated evaluation of the operations review: right sizes, duplicated dummy records, tokens of nothing
+    fake = _eval_dir(tmp_path / "fake")
+    dup = {"records": [{"filename": "dummy", "frames": 5}] * 4}
+    for rel in ("kab/results.json", "host/results.json", "kabvoice/results.json", "preserve/recognition_input.json"):
+        (fake / rel).write_text(json.dumps(dup))
+    (fake / "kab_tokens.jsonl").write_text("".join(json.dumps({"judged_marked": False}) + "\n" for _ in range(120)))
+    (fake / "h1_host_scores.json").write_text(json.dumps({"records": [{"text_id": "x", "targets": {"1": {"status": "ok"}}}] * 4}))
+    (fake / "preserve" / "recognition.json").write_text(json.dumps({"items": [{"ref": True, "hyp": []}] * 4}))
+    assert rc.main([str(out), "--reference", str(ref), str(fake), "--sizes", sz]) == 4
+    problems = " ".join(json.loads(out.read_text())["directories"][str(fake)])
+    for part in ("kab panel", "host panel", "tokens", "host targets", "recognised items"):
+        assert part in problems, part
+    one = {"other panel": lambda d: (d / "kab" / "results.json").write_text(json.dumps({"records": [{"filename": f"g{i}", "frames": 9} for i in range(4)]})),
+           "duplicate item": lambda d: (d / "host" / "results.json").write_text(json.dumps({"records": [{"filename": "f0", "frames": 9}] * 4})),
+           "other tokens": lambda d: (d / "kab_tokens.jsonl").write_text("".join(json.dumps({"rec": "token", "role": "m", "filename": "zz", "sym": "q", "status": "ok", "scores": {"q|k": 1.0}}) + "\n" for _ in range(120))),
+           "text scores": lambda d: (d / "kab_tokens.jsonl").write_text("".join(json.dumps({"rec": "token", "role": "m", "filename": "f", "sym": "q", "status": "ok", "scores": {"q|k": "high"}}) + "\n" for _ in range(120))),
+           "other references": lambda d: (d / "preserve" / "recognition.json").write_text(json.dumps({"items": [{"filename": f"f{i}", "ref": ["b"], "hyp": ["a"]} for i in range(4)]})),
+           "extra scorer": lambda d: (d / "results.json").write_text(json.dumps({"status": "COMPLETE", "scorer_rc": {"kab_probe": 0, "h1_host": 0, "h1_kabvoice": 0, "x": 0}})),
+           "missing scorer": lambda d: (d / "results.json").write_text(json.dumps({"status": "COMPLETE", "scorer_rc": {"kab_probe": 0}})),
+           "other targets": lambda d: (d / "h1_kabvoice_scores.json").write_text(json.dumps({"records": [{"text_id": f"t{i}", "targets": {"9": {"status": "ok", "scores": {"q|k": 1.0}}}} for i in range(4)]}))}
+    for name, hole in one.items():
+        d = _eval_dir(tmp_path / ("id_" + name.replace(" ", "_")))
+        hole(d)
+        assert rc.main([str(out), "--reference", str(ref), str(d), "--sizes", sz]) == 4, name
+    bad_ref = _eval_dir(tmp_path / "bad_ref"); (bad_ref / "kab_probe.json").write_text("{")
+    assert rc.main([str(out), "--reference", str(bad_ref), str(good), "--sizes", sz]) == 4          # an unchecked reference proves nothing
 
 
 def test_arm_commands_must_state_the_recipe_and_carry_pin_and_gate(tmp_path):         # NA-I13a
