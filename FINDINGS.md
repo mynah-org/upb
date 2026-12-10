@@ -672,3 +672,20 @@ Tamil or Kabyle requires a stable row/schema extension that preserves
 checkpoint, optimizer and inference parity; donor source/license binding and
 speaker/lexical disjointness are also still required. This is a bounded
 implementation gate, not a global research stop.
+
+## 2026-12-10 — corrected trainer (revision 3), bridge stage
+Evidence: `reviews/20261209_r9_recovery/ACQ_READOUT.md` 14:55 and 15:25; audit `reviews/20261210_neon_r3_audit/`.
+One training run per arm; intervals are paired bootstraps over the evaluation panel.
+- MEASURED: with the corrected trainer (fixed loss weight, corrected twin margin) the Kabyle q acquisition of the
+  historical A4K recipe is reproduced: recall .62 / false alarm .00 against .60 / .00 (paired +.03 [−.11, +.16]).
+- MEASURED: the fixed loss weight alone changes no readout of a replay-only continuation at 1,000 steps (every
+  paired interval contains 0); it lowers the share of clipped backbone steps from about 30 % to 4-8 %.
+- OBSERVED, NOT ESTABLISHED: the corrected donor arm has better preservation (−.027 [−.054, −.005]) and fewer frame
+  caps (30 → 5 of 551) than the historical one, and costs no measurable preservation over its own replay-only
+  control. Not attributable to the fixed weight; margin correction or run-to-run variation: second seed running.
+- MEASURED: the EMA readout of the corrected donor arm keeps q on host text with host voices (+.25, n 32) at the
+  parent's preservation; the revision-2 EMA readout did not (+.03).
+- METHOD: resume of the trainer is bit-exact on the CPU, including after real kills (mid-run, step 0, last
+  checkpoint); GPU resume differences are within the spread of identical runs. Consistent with CUDA
+  nondeterminism; a GPU-only restoration defect is not excluded.
+- NEGATIVE (one path, one seed): weight interpolation parent → A4K offers no intermediate point with acquisition.

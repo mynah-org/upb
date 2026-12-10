@@ -4066,3 +4066,18 @@ reclassification (`reviews/20261210_neon_training_review/RECLASSIFICATION.md`), 
 terms of 21 + 24 existing checkpoints), `R9d-INTERP-FLAT-A4K-*`.
 Next: read G0 controls as they finish, then G1 / G2; STIT cases for the two data-contract defects; parent trainer
 wrapper and per-row donor voice dropout before the stages that need them. No R10 arm before G0-G2.
+
+## 2026-12-10 15:45 UTC — autonomous execution after the bridge (owner GO 15:40)
+Order of work, each release through the ledger gate of its stage:
+1. Read the second seed pair when done (acquisition, false alarms, preservation, caps, host text: separate; two
+   runs per arm are not a proof). Then C1 readout: G4 for the anchor on the replay-only arm, acquisition under the
+   anchor for the donor arm; fallback declared (one retry at half anchor weight if q drops by more than .15).
+2. Reuse panels of R10-FLAT-A4K (raw, EMA) on worker 2: paired with the historical A4K and the parent floors.
+3. Worker 2: after the independent review, HOLD the entries `qdryrun.py` lists, re-run it until nothing would
+   start, back up, deploy, restart lane workers by exact PID in a window with nothing RUNNING, verify heartbeats.
+4. Prepare C2 on the CPU while GPUs run: stage smoke cases exist (HEAD / BODY / NOSPK), entries + command check.
+   C2 control is R10-FLAT-A4K-ANC if C1 passes, else R10-FLAT-A4K (decision recorded before C2 is queued).
+5. Fallback GPU work when a stage is blocked: retrospective terms and standard readouts of the new checkpoints,
+   EMA readouts of historical controls, matched listening packs (bridge arms, second seed, C1) on the Kabyle list.
+6. Before C4 / C5: close their ledger findings (execution check of history noise; known-language path through
+   main with the anchor) with tests and a stage smoke.

@@ -1,5 +1,30 @@
 # UPB research handoff state
 
+## Current state — 2026-12-10 15:45 UTC (corrected campaign, autonomous execution)
+
+Start from the audit ledger (`reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`, rules in `AGENTS.md`), then this
+section, then `NEXT.md`. Owner authorisation 2026-12-10 15:40: corrected campaign C1 onward within the 26 GPU-hour
+ceiling, second seed of the bridge arms with a matched control, worker deployment on worker 2 in a safe window;
+both machines keep working without approval at intermediate milestones; ledger gates decide every release.
+
+- **Code revision**: revision-3 acquisition trainer, source digest `3195989e…` (`v3/SOURCES.sha256` on both workers).
+  `train3.py` refuses to run. Any change to a listed source = new revision = full re-validation (AGENTS.md).
+- **Done**: implementation audit (two external reviews + second review, 118 ledger findings); bridge C0:
+  `R10-FLAT-A4K` and `R10-FLAT-A0` against their historical counterparts, raw and EMA; **G3 PASS**
+  (`reviews/20261209_r9_recovery/ACQ_READOUT.md` 14:55, 15:25).
+- **Worker 1** (lane `dgx1r9x`, worker safeguards v2): second seed `R10e-FLAT-A4K-S2` → its control `R10e-FLAT-A0-S2`
+  (raw + EMA readouts each) → `R10g-C1-SMOKE` → `R10g-C1-GATE` (checks the arm commands, computes the C1 gate,
+  releases) → `R10g-FLAT-A0-ANC` → `R10g-FLAT-A4K-ANC` (raw + EMA readouts). The chain runs without the Mac.
+- **Worker 2** (serial gate; worker still safeguards v1): reuse panel of the corrected donor arm, raw then EMA
+  (`R10f-REUSE-FLAT-R10A4K`, `…R10A4KE`; checkpoint copied from worker 1, digest checked in the preflight).
+  Pending there: worker deployment (independent review requested; `qdryrun.py` lists 17 historical entries to HOLD
+  first; lane `dgx2r9y` has a stale RUNNING entry to examine).
+- **GPU budget** (ceiling 26 h for the corrected campaign): bridge 1.3 h; second seed ≈ 1.3 h; reuse panels ≈ 2.8 h;
+  C1 ≈ 1.4 h; smokes ≈ 0.3 h. Committed ≈ 7.1 h.
+- **Open in the ledger** for later stages: C4 (history noise: NA-D03H, NA-I03), C5 (known-language path: NA-D09a,
+  NQ-F12). Deferred with mitigation: 26. Nothing blocks C1-C3 except their own stage smokes and command checks.
+- No push, no client resources, provenance archives untouched.
+
 ## Latest controllability and donor-access milestone — 2026-12-06
 
 The corrected full-checkpoint evaluator loaded complete `flow_lm` plus UPB

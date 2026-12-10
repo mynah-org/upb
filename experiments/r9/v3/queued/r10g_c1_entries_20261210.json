@@ -1,0 +1,178 @@
+[
+    {
+        "id": "R10g-C1-SMOKE",
+        "status": "PENDING",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_stage_smoke.sh C1 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+        "depends": [],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "FAILED"
+        ],
+        "timeout_s": 3600,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C1.json",
+        "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/stage_smoke_C1.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+        "hypothesis": "Corrected campaign stage C1, retention (owner GO 2026-12-10 15:40; CORRECTED_CAMPAIGN.md section 4). R10-FLAT-A0-ANC: the bridge's replay-only control plus the function-space anchor to the frozen parent (conditioning vector weight 0.5, EOS logit weight 0.2, replay rows); control R10-FLAT-A0. Hypothesis: the anchor removes the drift of a replay-only continuation (gate G4: preservation within +-.010 of the parent on the mean and <= +.015 per language); falsified if the drift on sw or xh stays above +.02 with the anchor. R10-FLAT-A4K-ANC: the bridge's donor arm plus the same anchor; control R10-FLAT-A4K. Hypothesis: acquisition survives the anchor (q within .08 of the control, G4's bound); if q drops by more than .15 the anchor is too stiff and ONE retry at half weight is allowed (declared in advance). Same parent, data, seed, steps, batch, multiplier and panels as the bridge arms; one option changed per arm. Raw and EMA readouts. Released only by the ledger gate of stage C1, which requires the stage smoke (the two new option combinations executed on the real parent) and the explicit-recipe check of these entries. One training seed per arm: directions, not established effects."
+    },
+    {
+        "id": "R10g-C1-GATE",
+        "status": "PENDING",
+        "command": "python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/check_arm_commands.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json R10g-FLAT C1 3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a /home/user/fable-upb-staging/regression/upb_native_r9/runs/AUDIT-EVIDENCE/arm_commands_C1.json && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C1 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C1.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 && python3 /home/user/fable-upb-staging/regression/upb_native_r9/qrelease.py /home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C1.json C1 /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json LEDGER R10g-FLAT-A0-ANC-TRAIN R10g-FLAT-A0-ANC-EVAL R10g-FLAT-A0-ANC-EVAL-EMA R10g-FLAT-A4K-ANC-TRAIN R10g-FLAT-A4K-ANC-EVAL R10g-FLAT-A4K-ANC-EVAL-EMA",
+        "depends": [
+            "R10g-C1-SMOKE"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "FAILED"
+        ],
+        "timeout_s": 900,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C1.json",
+        "preflight": "set -e; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+        "hypothesis": "Corrected campaign stage C1, retention (owner GO 2026-12-10 15:40; CORRECTED_CAMPAIGN.md section 4). R10-FLAT-A0-ANC: the bridge's replay-only control plus the function-space anchor to the frozen parent (conditioning vector weight 0.5, EOS logit weight 0.2, replay rows); control R10-FLAT-A0. Hypothesis: the anchor removes the drift of a replay-only continuation (gate G4: preservation within +-.010 of the parent on the mean and <= +.015 per language); falsified if the drift on sw or xh stays above +.02 with the anchor. R10-FLAT-A4K-ANC: the bridge's donor arm plus the same anchor; control R10-FLAT-A4K. Hypothesis: acquisition survives the anchor (q within .08 of the control, G4's bound); if q drops by more than .15 the anchor is too stiff and ONE retry at half weight is allowed (declared in advance). Same parent, data, seed, steps, batch, multiplier and panels as the bridge arms; one option changed per arm. Raw and EMA readouts. Released only by the ledger gate of stage C1, which requires the stage smoke (the two new option combinations executed on the real parent) and the explicit-recipe check of these entries. One training seed per arm: directions, not established effects."
+    },
+    {
+        "id": "R10g-FLAT-A0-ANC-TRAIN",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (C1)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A0-ANC /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --donor-share 0 --batch-size 4 --anchor-z-weight 0.5 --anchor-eos-weight 0.2",
+        "depends": [
+            "R10g-C1-GATE"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "FAILED"
+        ],
+        "timeout_s": 43200,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/train/results.json",
+        "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C1 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C1.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+        "hypothesis": "Corrected campaign stage C1, retention (owner GO 2026-12-10 15:40; CORRECTED_CAMPAIGN.md section 4). R10-FLAT-A0-ANC: the bridge's replay-only control plus the function-space anchor to the frozen parent (conditioning vector weight 0.5, EOS logit weight 0.2, replay rows); control R10-FLAT-A0. Hypothesis: the anchor removes the drift of a replay-only continuation (gate G4: preservation within +-.010 of the parent on the mean and <= +.015 per language); falsified if the drift on sw or xh stays above +.02 with the anchor. R10-FLAT-A4K-ANC: the bridge's donor arm plus the same anchor; control R10-FLAT-A4K. Hypothesis: acquisition survives the anchor (q within .08 of the control, G4's bound); if q drops by more than .15 the anchor is too stiff and ONE retry at half weight is allowed (declared in advance). Same parent, data, seed, steps, batch, multiplier and panels as the bridge arms; one option changed per arm. Raw and EMA readouts. Released only by the ledger gate of stage C1, which requires the stage smoke (the two new option combinations executed on the real parent) and the explicit-recipe check of these entries. One training seed per arm: directions, not established effects."
+    },
+    {
+        "id": "R10g-FLAT-A0-ANC-EVAL",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (C1)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/train/checkpoint_001000.pt R10-FLAT-A0-ANC",
+        "depends": [
+            "R10g-FLAT-A0-ANC-TRAIN"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/eval/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/eval/results.json",
+        "hypothesis": "Corrected campaign stage C1, retention (owner GO 2026-12-10 15:40; CORRECTED_CAMPAIGN.md section 4). R10-FLAT-A0-ANC: the bridge's replay-only control plus the function-space anchor to the frozen parent (conditioning vector weight 0.5, EOS logit weight 0.2, replay rows); control R10-FLAT-A0. Hypothesis: the anchor removes the drift of a replay-only continuation (gate G4: preservation within +-.010 of the parent on the mean and <= +.015 per language); falsified if the drift on sw or xh stays above +.02 with the anchor. R10-FLAT-A4K-ANC: the bridge's donor arm plus the same anchor; control R10-FLAT-A4K. Hypothesis: acquisition survives the anchor (q within .08 of the control, G4's bound); if q drops by more than .15 the anchor is too stiff and ONE retry at half weight is allowed (declared in advance). Same parent, data, seed, steps, batch, multiplier and panels as the bridge arms; one option changed per arm. Raw and EMA readouts. Released only by the ledger gate of stage C1, which requires the stage smoke (the two new option combinations executed on the real parent) and the explicit-recipe check of these entries. One training seed per arm: directions, not established effects."
+    },
+    {
+        "id": "R10g-FLAT-A0-ANC-EVAL-EMA",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (C1)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/train/checkpoint_001000.pt R10-FLAT-A0-ANCE 200 --weights ema",
+        "depends": [
+            "R10g-FLAT-A0-ANC-EVAL"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/eval_ema/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-ANC/eval_ema/results.json",
+        "hypothesis": "Corrected campaign stage C1, retention (owner GO 2026-12-10 15:40; CORRECTED_CAMPAIGN.md section 4). R10-FLAT-A0-ANC: the bridge's replay-only control plus the function-space anchor to the frozen parent (conditioning vector weight 0.5, EOS logit weight 0.2, replay rows); control R10-FLAT-A0. Hypothesis: the anchor removes the drift of a replay-only continuation (gate G4: preservation within +-.010 of the parent on the mean and <= +.015 per language); falsified if the drift on sw or xh stays above +.02 with the anchor. R10-FLAT-A4K-ANC: the bridge's donor arm plus the same anchor; control R10-FLAT-A4K. Hypothesis: acquisition survives the anchor (q within .08 of the control, G4's bound); if q drops by more than .15 the anchor is too stiff and ONE retry at half weight is allowed (declared in advance). Same parent, data, seed, steps, batch, multiplier and panels as the bridge arms; one option changed per arm. Raw and EMA readouts. Released only by the ledger gate of stage C1, which requires the stage smoke (the two new option combinations executed on the real parent) and the explicit-recipe check of these entries. One training seed per arm: directions, not established effects."
+    },
+    {
+        "id": "R10g-FLAT-A4K-ANC-TRAIN",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (C1)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A4K-ANC /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --anchor-z-weight 0.5 --anchor-eos-weight 0.2",
+        "depends": [
+            "R10g-FLAT-A0-ANC-EVAL-EMA"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "FAILED"
+        ],
+        "timeout_s": 43200,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/train/results.json",
+        "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json C1 /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_C1.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+        "hypothesis": "Corrected campaign stage C1, retention (owner GO 2026-12-10 15:40; CORRECTED_CAMPAIGN.md section 4). R10-FLAT-A0-ANC: the bridge's replay-only control plus the function-space anchor to the frozen parent (conditioning vector weight 0.5, EOS logit weight 0.2, replay rows); control R10-FLAT-A0. Hypothesis: the anchor removes the drift of a replay-only continuation (gate G4: preservation within +-.010 of the parent on the mean and <= +.015 per language); falsified if the drift on sw or xh stays above +.02 with the anchor. R10-FLAT-A4K-ANC: the bridge's donor arm plus the same anchor; control R10-FLAT-A4K. Hypothesis: acquisition survives the anchor (q within .08 of the control, G4's bound); if q drops by more than .15 the anchor is too stiff and ONE retry at half weight is allowed (declared in advance). Same parent, data, seed, steps, batch, multiplier and panels as the bridge arms; one option changed per arm. Raw and EMA readouts. Released only by the ledger gate of stage C1, which requires the stage smoke (the two new option combinations executed on the real parent) and the explicit-recipe check of these entries. One training seed per arm: directions, not established effects."
+    },
+    {
+        "id": "R10g-FLAT-A4K-ANC-EVAL",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (C1)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/train/checkpoint_001000.pt R10-FLAT-A4K-ANC",
+        "depends": [
+            "R10g-FLAT-A4K-ANC-TRAIN"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/eval/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/eval/results.json",
+        "hypothesis": "Corrected campaign stage C1, retention (owner GO 2026-12-10 15:40; CORRECTED_CAMPAIGN.md section 4). R10-FLAT-A0-ANC: the bridge's replay-only control plus the function-space anchor to the frozen parent (conditioning vector weight 0.5, EOS logit weight 0.2, replay rows); control R10-FLAT-A0. Hypothesis: the anchor removes the drift of a replay-only continuation (gate G4: preservation within +-.010 of the parent on the mean and <= +.015 per language); falsified if the drift on sw or xh stays above +.02 with the anchor. R10-FLAT-A4K-ANC: the bridge's donor arm plus the same anchor; control R10-FLAT-A4K. Hypothesis: acquisition survives the anchor (q within .08 of the control, G4's bound); if q drops by more than .15 the anchor is too stiff and ONE retry at half weight is allowed (declared in advance). Same parent, data, seed, steps, batch, multiplier and panels as the bridge arms; one option changed per arm. Raw and EMA readouts. Released only by the ledger gate of stage C1, which requires the stage smoke (the two new option combinations executed on the real parent) and the explicit-recipe check of these entries. One training seed per arm: directions, not established effects."
+    },
+    {
+        "id": "R10g-FLAT-A4K-ANC-EVAL-EMA",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (C1)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/train/checkpoint_001000.pt R10-FLAT-A4K-ANCE 200 --weights ema",
+        "depends": [
+            "R10g-FLAT-A4K-ANC-EVAL"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/eval_ema/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-ANC/eval_ema/results.json",
+        "hypothesis": "Corrected campaign stage C1, retention (owner GO 2026-12-10 15:40; CORRECTED_CAMPAIGN.md section 4). R10-FLAT-A0-ANC: the bridge's replay-only control plus the function-space anchor to the frozen parent (conditioning vector weight 0.5, EOS logit weight 0.2, replay rows); control R10-FLAT-A0. Hypothesis: the anchor removes the drift of a replay-only continuation (gate G4: preservation within +-.010 of the parent on the mean and <= +.015 per language); falsified if the drift on sw or xh stays above +.02 with the anchor. R10-FLAT-A4K-ANC: the bridge's donor arm plus the same anchor; control R10-FLAT-A4K. Hypothesis: acquisition survives the anchor (q within .08 of the control, G4's bound); if q drops by more than .15 the anchor is too stiff and ONE retry at half weight is allowed (declared in advance). Same parent, data, seed, steps, batch, multiplier and panels as the bridge arms; one option changed per arm. Raw and EMA readouts. Released only by the ledger gate of stage C1, which requires the stage smoke (the two new option combinations executed on the real parent) and the explicit-recipe check of these entries. One training seed per arm: directions, not established effects."
+    }
+]

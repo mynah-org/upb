@@ -691,3 +691,6 @@ language packs. Reusable outside Pocket TTS and UPB, including for phonetic ASR.
 
 No long infrastructure detour. The GPU research continues in parallel. Changes stay local until the owner approves a
 push.
+
+## 2026-12-10 — corrected campaign
+Plan of record: `CORRECTED_CAMPAIGN.md` (stages C0-C6, gates G0-G5, 26 GPU-hour ceiling). Release and readout eligibility: audit ledger (`reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`). Live state: `STATE.md` top section; order of work: `NEXT.md` last entry.
