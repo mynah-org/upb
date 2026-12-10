@@ -1,0 +1,155 @@
+[
+    {
+        "id": "R10c-FLAT-A4K-TRAIN",
+        "status": "PENDING",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/wait_files.sh 7200 /home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-CPURESUME-HYBRID2A/cpu_resume.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/ACQ3-CPURESUME-FLAT2A/cpu_resume.json /home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-H2A/smoke.json /home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ3-SMOKE-F3A/smoke.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/ACQ3-SMOKE-F3A/smoke.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/ACQ-FLAT-A0C/eval/results.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/REUSE/FLAT-A2K2/results.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/ACQ-FLAT-A4K/eval_ema/results.json /home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/RETRO/flat_terms.json /home/user/fable-upb-staging/regression/upb_native_r9/runs/RETRO/hybrid_terms.json /home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A0K/eval/results.json /home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A4KS/eval/results.json /home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A4KF/eval/results.json && bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A4K /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --twin-weight 1.0",
+        "depends": [
+            "R9e-ACQ3-SMOKE2-HYBRID",
+            "R9f-ACQ3-SMOKE3-FLAT-W1"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "FAILED"
+        ],
+        "timeout_s": 43200,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/train/results.json",
+        "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+        "hypothesis": "R10 bridge stage (owner GO 2026-12-10; released after the R3 implementation audit, reviews/20261210_neon_r3_audit/VERIFICATION.md). Supersedes the entries R10-FLAT-* (left HELD, never run). Exact code revision pinned by the digest of v3/SOURCES.sha256 in the preflight: the revision of the final smokes (R9e-ACQ3-SMOKE2-HYBRID, R9f-ACQ3-SMOKE3-FLAT-W1, R9f-ACQ3-SMOKE3-FLAT) and of the CPU resume experiments. R10-FLAT-A4K: historical A4K recipe (EMA parent, data caps, seed, steps, batch, multiplier 4, unstratified replay, twin weight 1, margin 0.05, default pairs) with the revision-3 trainer: fixed loss weight AND corrected margin (flow_diag only in the main loss's units, shared draws, voice dropout, no host draw). R10-FLAT-A0: historical replay-only control A0K (--donor-share 0 --batch-size 4) with the revision-3 trainer: differs in the fixed loss weight only. Raw and EMA weights of step 1000 are read for both arms and for the historical control (matched readouts). Gates: wait_files passes only on passing statuses of the CPU experiments, smokes and pending controls."
+    },
+    {
+        "id": "R10c-FLAT-A4K-EVAL",
+        "status": "PENDING",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/train/checkpoint_001000.pt R10-FLAT-A4K",
+        "depends": [
+            "R10c-FLAT-A4K-TRAIN"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/eval/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/eval/results.json",
+        "hypothesis": "R10 bridge stage (owner GO 2026-12-10; released after the R3 implementation audit, reviews/20261210_neon_r3_audit/VERIFICATION.md). Supersedes the entries R10-FLAT-* (left HELD, never run). Exact code revision pinned by the digest of v3/SOURCES.sha256 in the preflight: the revision of the final smokes (R9e-ACQ3-SMOKE2-HYBRID, R9f-ACQ3-SMOKE3-FLAT-W1, R9f-ACQ3-SMOKE3-FLAT) and of the CPU resume experiments. R10-FLAT-A4K: historical A4K recipe (EMA parent, data caps, seed, steps, batch, multiplier 4, unstratified replay, twin weight 1, margin 0.05, default pairs) with the revision-3 trainer: fixed loss weight AND corrected margin (flow_diag only in the main loss's units, shared draws, voice dropout, no host draw). R10-FLAT-A0: historical replay-only control A0K (--donor-share 0 --batch-size 4) with the revision-3 trainer: differs in the fixed loss weight only. Raw and EMA weights of step 1000 are read for both arms and for the historical control (matched readouts). Gates: wait_files passes only on passing statuses of the CPU experiments, smokes and pending controls."
+    },
+    {
+        "id": "R10c-FLAT-A4K-EVAL-EMA",
+        "status": "PENDING",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/train/checkpoint_001000.pt R10-FLAT-A4KE 200 --weights ema",
+        "depends": [
+            "R10c-FLAT-A4K-EVAL"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/eval_ema/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K/eval_ema/results.json",
+        "hypothesis": "R10 bridge stage (owner GO 2026-12-10; released after the R3 implementation audit, reviews/20261210_neon_r3_audit/VERIFICATION.md). Supersedes the entries R10-FLAT-* (left HELD, never run). Exact code revision pinned by the digest of v3/SOURCES.sha256 in the preflight: the revision of the final smokes (R9e-ACQ3-SMOKE2-HYBRID, R9f-ACQ3-SMOKE3-FLAT-W1, R9f-ACQ3-SMOKE3-FLAT) and of the CPU resume experiments. R10-FLAT-A4K: historical A4K recipe (EMA parent, data caps, seed, steps, batch, multiplier 4, unstratified replay, twin weight 1, margin 0.05, default pairs) with the revision-3 trainer: fixed loss weight AND corrected margin (flow_diag only in the main loss's units, shared draws, voice dropout, no host draw). R10-FLAT-A0: historical replay-only control A0K (--donor-share 0 --batch-size 4) with the revision-3 trainer: differs in the fixed loss weight only. Raw and EMA weights of step 1000 are read for both arms and for the historical control (matched readouts). Gates: wait_files passes only on passing statuses of the CPU experiments, smokes and pending controls."
+    },
+    {
+        "id": "R10c-FLAT-A0-TRAIN",
+        "status": "PENDING",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A0 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --donor-share 0 --batch-size 4",
+        "depends": [
+            "R10c-FLAT-A4K-EVAL-EMA"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "FAILED"
+        ],
+        "timeout_s": 43200,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/train/results.json",
+        "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet",
+        "hypothesis": "R10 bridge stage (owner GO 2026-12-10; released after the R3 implementation audit, reviews/20261210_neon_r3_audit/VERIFICATION.md). Supersedes the entries R10-FLAT-* (left HELD, never run). Exact code revision pinned by the digest of v3/SOURCES.sha256 in the preflight: the revision of the final smokes (R9e-ACQ3-SMOKE2-HYBRID, R9f-ACQ3-SMOKE3-FLAT-W1, R9f-ACQ3-SMOKE3-FLAT) and of the CPU resume experiments. R10-FLAT-A4K: historical A4K recipe (EMA parent, data caps, seed, steps, batch, multiplier 4, unstratified replay, twin weight 1, margin 0.05, default pairs) with the revision-3 trainer: fixed loss weight AND corrected margin (flow_diag only in the main loss's units, shared draws, voice dropout, no host draw). R10-FLAT-A0: historical replay-only control A0K (--donor-share 0 --batch-size 4) with the revision-3 trainer: differs in the fixed loss weight only. Raw and EMA weights of step 1000 are read for both arms and for the historical control (matched readouts). Gates: wait_files passes only on passing statuses of the CPU experiments, smokes and pending controls."
+    },
+    {
+        "id": "R10c-FLAT-A0-EVAL",
+        "status": "PENDING",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/train/checkpoint_001000.pt R10-FLAT-A0",
+        "depends": [
+            "R10c-FLAT-A0-TRAIN"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/eval/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/eval/results.json",
+        "hypothesis": "R10 bridge stage (owner GO 2026-12-10; released after the R3 implementation audit, reviews/20261210_neon_r3_audit/VERIFICATION.md). Supersedes the entries R10-FLAT-* (left HELD, never run). Exact code revision pinned by the digest of v3/SOURCES.sha256 in the preflight: the revision of the final smokes (R9e-ACQ3-SMOKE2-HYBRID, R9f-ACQ3-SMOKE3-FLAT-W1, R9f-ACQ3-SMOKE3-FLAT) and of the CPU resume experiments. R10-FLAT-A4K: historical A4K recipe (EMA parent, data caps, seed, steps, batch, multiplier 4, unstratified replay, twin weight 1, margin 0.05, default pairs) with the revision-3 trainer: fixed loss weight AND corrected margin (flow_diag only in the main loss's units, shared draws, voice dropout, no host draw). R10-FLAT-A0: historical replay-only control A0K (--donor-share 0 --batch-size 4) with the revision-3 trainer: differs in the fixed loss weight only. Raw and EMA weights of step 1000 are read for both arms and for the historical control (matched readouts). Gates: wait_files passes only on passing statuses of the CPU experiments, smokes and pending controls."
+    },
+    {
+        "id": "R10c-FLAT-A0-EVAL-EMA",
+        "status": "PENDING",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/train/checkpoint_001000.pt R10-FLAT-A0E 200 --weights ema",
+        "depends": [
+            "R10c-FLAT-A0-EVAL"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/eval_ema/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0/eval_ema/results.json",
+        "hypothesis": "R10 bridge stage (owner GO 2026-12-10; released after the R3 implementation audit, reviews/20261210_neon_r3_audit/VERIFICATION.md). Supersedes the entries R10-FLAT-* (left HELD, never run). Exact code revision pinned by the digest of v3/SOURCES.sha256 in the preflight: the revision of the final smokes (R9e-ACQ3-SMOKE2-HYBRID, R9f-ACQ3-SMOKE3-FLAT-W1, R9f-ACQ3-SMOKE3-FLAT) and of the CPU resume experiments. R10-FLAT-A4K: historical A4K recipe (EMA parent, data caps, seed, steps, batch, multiplier 4, unstratified replay, twin weight 1, margin 0.05, default pairs) with the revision-3 trainer: fixed loss weight AND corrected margin (flow_diag only in the main loss's units, shared draws, voice dropout, no host draw). R10-FLAT-A0: historical replay-only control A0K (--donor-share 0 --batch-size 4) with the revision-3 trainer: differs in the fixed loss weight only. Raw and EMA weights of step 1000 are read for both arms and for the historical control (matched readouts). Gates: wait_files passes only on passing statuses of the CPU experiments, smokes and pending controls."
+    },
+    {
+        "id": "R10c-HIST-A0K-EVAL-EMA",
+        "status": "PENDING",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A0K/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A0K/train/checkpoint_001000.pt FLAT-A0KE 200 --weights ema",
+        "depends": [
+            "R10c-FLAT-A0-EVAL-EMA"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A0K/eval_ema/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A0K/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A0K/eval_ema/results.json",
+        "hypothesis": "R10 bridge stage (owner GO 2026-12-10; released after the R3 implementation audit, reviews/20261210_neon_r3_audit/VERIFICATION.md). Supersedes the entries R10-FLAT-* (left HELD, never run). Exact code revision pinned by the digest of v3/SOURCES.sha256 in the preflight: the revision of the final smokes (R9e-ACQ3-SMOKE2-HYBRID, R9f-ACQ3-SMOKE3-FLAT-W1, R9f-ACQ3-SMOKE3-FLAT) and of the CPU resume experiments. R10-FLAT-A4K: historical A4K recipe (EMA parent, data caps, seed, steps, batch, multiplier 4, unstratified replay, twin weight 1, margin 0.05, default pairs) with the revision-3 trainer: fixed loss weight AND corrected margin (flow_diag only in the main loss's units, shared draws, voice dropout, no host draw). R10-FLAT-A0: historical replay-only control A0K (--donor-share 0 --batch-size 4) with the revision-3 trainer: differs in the fixed loss weight only. Raw and EMA weights of step 1000 are read for both arms and for the historical control (matched readouts). Gates: wait_files passes only on passing statuses of the CPU experiments, smokes and pending controls."
+    }
+]

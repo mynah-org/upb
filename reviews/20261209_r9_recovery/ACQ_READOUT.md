@@ -661,3 +661,71 @@ Queue actions: flat smoke retried on worker 2 (2 of 2). Hybrid smoke's last retr
 11:30 check; if it fails, a detached helper on worker 1 (`ops/rewire_smoke_hybrid2_20261210.py`) adds the same
 smoke as `R9d-ACQ3-SMOKE-HYBRID2` and points the dependent entries to it (previous dependency lists kept in
 `depends_history`); the failed entry stays.
+
+## 2026-12-10 13:25 UTC — pending controls reconciled before the bridge (G0, G2)
+
+Implementation audit of the revision-3 trainer and its outcome: `reviews/20261210_neon_r3_audit/VERIFICATION.md`.
+
+**Interpolation, final table (endpoints evaluated under the same contract).** Endpoint identity: alpha 0 against the
+historical parent readout and alpha 1 against the historical A4K readout have identical frame counts on every item
+(kab 200/200, host 168/168, Kabyle-voice host text 89/89, preserve 188/188) and identical metrics. The 11:15 table
+stands unchanged with these endpoints (SELECT q recall / FA .07/.00, .10/.00, .10/.05, .31/.00, .60/.00): **no
+interior alpha is selected**; on REPORT q is .03, .03, .03, .27, .60.
+
+**Retrospective terms at one fixed loss weight** (200 donor dev rows, 142 replay dev rows, common random numbers;
+unweighted per-dimension flow_diag, and flow_distill x 1e3; no intervals: small differences are not results):
+
+| checkpoint | donor flow_diag / distill | replay flow_diag / distill | sw | xh | stored weight |
+|---|---|---|---|---|---|
+| flat parent step 0 | .445 / 5.6 | .463 / 6.3 | .565 | .371 | 0 |
+| flat parent 2K / 4K / 8K raw | .420 / .421 / .426 | .371 / .365 / .362 | .475 / .471 / .468 | .311 / .303 / .296 | .018 / .037 / .075 |
+| flat parent 8K EMA | .421 / 5.1 | .356 / 4.4 | .462 | .291 | .068 |
+| flat A0 / A0M (replay only) | .428 / .427 | .360 / .360 | .467 | .292 | .075 |
+| flat A2 / A2L / A2X (no margin or longer) | .390 / .385 / .391 | .360 / .363 / .360 | .465-.470 | .294-.295 | .075 |
+| flat A4K raw / EMA | .399 / .398 | .363 / .361 | .468 / .466 | .297 / .294 | .077 |
+| flat A2K / A5 (selective, margin) | .432 / .429 | .364 / .363 | .471 / .469 | .300 / .299 | .075 |
+
+The hybrid parent's numbers are within .002 of the flat ones on every row. Readings: on replay almost all of the
+parent's gain is there by 2K steps (.463 → .371, then .362 at 8K); the unseen donor is not helped by more parent
+training (.420 → .426); acquisition arms lower the donor's flow_diag by .03-.04 and move replay by .001-.007. The
+flow_distill term is about 100 times smaller and shows no pattern. The stored-weight column is the verified drift.
+
+**Flat control arms (full panel; no choice is made here). Kabyle voice and text: recall / twin false alarm.**
+
+| arm | q | zˤ | ħ | host text q d (host / Kabyle voice) | preserve mean / sw / xh | caps | encoder cosine z:zˤ, k:q |
+|---|---|---|---|---|---|---|---|
+| parent EMA | .06 / .00 | .32 / .28 | .89 / .46 | +.06 / +.03 | .25 / .31 / .35 | 7/188 | .98, .83 (A0) |
+| A0K: replay only, A4K's recipe | .07 / .03 | .37 / .26 | .81 / .54 | +.03 / +.07 | .26 / .28 / .37 | 2/188 | .97, .85 |
+| A0C: replay only, stratified, multiplier 1 | .10 / .00 | .47 / .20 | .89 / .38 | +.03 / +.03 | .27 / .30 / .38 | 10/188 | — |
+| A4K raw | .60 / .00 | .74 / .02 | .98 / .08 | +.19 / +.37 | .28 / .33 / .41 | 19/188 | .47-.51 |
+| A4K EMA | .49 / .00 | .74 / .00 | 1.00 / .08 | +.03 / +.20 | .25 / .32 / .30 | 22/188 | — |
+| A4KS: + stratified replay | .43 / .00 | .79 / .02 | .98 / .15 | +.03 / +.17 | .26 / .27 / .40 | 47/188 | .57, .42 |
+| A4KF: + multiplier 1 | .71 / .00 | .68 / .07 | .89 / .08 | +.38 / +.30 | .27 / .29 / .36 | 22/188 | .70, .36 |
+| A4KC: + both | .50 / .00 | .58 / .09 | .94 / .08 | +.09 / +.17 | .28 / .35 / .41 | 37/188 | — |
+| A4KC EMA | .49 / .00 | .42 / .00 | .98 / .08 | +.03 / +.17 | .25 / .30 / .37 | 23/188 | — |
+
+On the REPORT half q recall is .03 (parent), .10 (A0K), .07 (A0C), .60 (A4K), .53 (A4K EMA), .47 (A4KS), .73 (A4KF),
+.50 (A4KC), false alarm .00 everywhere. One training seed per arm: differences between twin-margin arms are not
+recipe conclusions.
+
+- **Replay-only drift is small in flat with A4K's own recipe**: A0K .26 against .25 (xh +.02), caps 2/188. A4K raw
+  is .28 (xh .41): about +.02 of A4K's preservation cost is not explained by replay-only continuation. This
+  corrects the hybrid-only reading of 11:15 (where replay-only moved as much as the donor arms).
+- **The EMA readout keeps most of the acquisition at the parent's preservation**: A4K EMA q .49 / .00, zˤ .74 / .00,
+  preserve .25 (xh .30); A4KC EMA .49 / .00, preserve .25. Host-text q under host voices is lost in the EMA
+  readouts (+.03). Caps stay high (22-23). The bridge reads raw and EMA for both arms and for the historical control.
+- **Multiplier 1 (A4KF)** gives the highest q (.71 / .00) and the largest host-text q under host voices
+  (+.38 [.38 / .00, n 32]) at preserve .27; stratified replay (A4KS) the lowest q and the most caps (47). One seed.
+- Twin-margin arms separate the twins in the flat encoder (cosine .36-.70), replay-only does not (.97 / .85),
+  as recorded at 10:20.
+- Frame caps rise in every donor arm (19-47 of 188 against 2-10).
+
+**Reuse panel of the selective twin-margin arm A2K2 (flat), and the parent's host cells now present.** A2K2, Kabyle
+text: q recall / FA .32 / .00 with Kabyle voices and .18 / .00, .13 / .00, .08 / .12 with host voices (kab, null,
+host id; paired interval against the reference cell [−.30, +.02], [−.37, −.02], [−.41, −.08]); zˤ .64-.82 / .00 in
+every cell; ħ .81-.88 / .00. Host text q d +.06 [0, +.16] with host voices, 0 to +.07 with Kabyle voices: at the
+parent's floor (parent: +.06 [0, +.16] host voice; edited .03-.06, control .00-.03). So the selective arm's q is
+voice-dependent like A4K's and does not reach host text; its emphatics hold across voices with no false alarm.
+
+**Bridge released at 13:21** as `R10c-FLAT-*` on worker 1, pinned to the audited code revision; the first entry
+waits (no GPU) for the two CPU resume verdicts on the final code.
