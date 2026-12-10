@@ -689,6 +689,59 @@ add("L3-20", L3, "finding 20 (HIGH)", "HIGH", "check", "The first v3 test file l
     "VERIFIED", [W2], "True, case by case. Each named gap has a test now (see L3-01, LO-04, L3-05, L3-10, L3-17, L3-16, L3-14). Still without a test: malformed queues in the editors (L3-13), a replayed release of an edited entry (L3-11, rejected).", "f560073",
     [QS + "test_launcher_passes_the_machine_gpu_lock_and_the_worker_refuses_to_start_without_a_choice", QS + "test_retry_is_for_technical_failures_only", QS + "test_the_queue_is_read_and_written_through_a_final_symlink"], [], ["TESTS-REPO"])
 
+
+# ---------------------------------------------------------------------------------------------------------------------
+# I. Second round of the infrastructure review (LUNA_INFRA_V3_REVIEW2.md, 2026-12-10 19:30): per-finding judgement of the
+#    corrections (applied here as amendments of L3-xx), new defects (L4-Bnn) and the deployment procedure (L4-Cnn).
+#    Verdict: do not deploy. Nothing of safeguards v3 is deployed.
+L4 = "Luna infrastructure review v3, round 2"
+R2C = "63b882e, ab96e4a"
+amend("L3-01", "VERIFIED", "Round 2: PARTLY (the explicit --no-gpu-lock waiver exists; the worker does not check that every lane uses the same path). The waiver is needed by isolated tests and stays explicit; the path is one constant in start_worker.sh and is shown in every heartbeat (procedure step 10 compares them).")
+amend("L3-03", "PATCHED", "Round 2: PARTLY, with new defects L4-B01..B05. Corrected since: unit and lane names are digests (no collision or truncation), an existing unit is never started into or killed, a silent manager means busy (worker) / alive (recovery tools), a group that cannot be emptied makes the entry a technical failure. Open: termination on timeout still goes through the client's process group first (the group kill follows), leftovers of a command are always killed (L4-B05). A third review is needed before VERIFIED.", R2C)
+amend("L3-04", "PATCHED", "Round 2: PARTLY. Corrected: recovery exits 5 while any RUNNING entry remains, so no worker is started onto a lease it cannot resolve. By design and still true: after a worker crash without a reboot and without a recorded job identity the lane stops until a human states the job dead (fail closed).", R2C)
+amend("L3-05", "PATCHED", "Round 2: PARTLY. Corrected: under supervision the recorded pid is the scope's client, so death needs the lane's control groups to be empty too, and a silent manager is not evidence. Open: 'attempt directory absent' as evidence relies on nobody deleting it (L4-B07).", R2C)
+amend("L3-06", "PATCHED", "Round 2: PARTLY. The attempt id is time + pid + microseconds (not a UUID), a relative result path is stored as given, an external result path can be shared by two entries (the campaign's preflights refuse an existing result).")
+amend("L3-11", "VERIFIED", "Round 2: WRONGLY REJECTED, and the reviewer is right on one path: the tool could be called by hand with an OLD passing gate file for an entry held again. A gate file now releases only within ten minutes of its computation (the gate job computes it and releases in one command); a missing or old time releases nothing.", "ab96e4a",
+      [QS + "test_a_repeated_gate_job_does_not_fail_on_entries_it_already_released"], evidence=["TESTS-REPO"], rationale="")
+amend("L3-15", "VERIFIED", "Round 2: NOT RESOLVED (a requirement pinned to the run id of a producer still RUNNING was treated as unsatisfiable). Corrected and tested.", R2C, [QS + "test_second_round_review_corrections"])
+amend("L3-16", "PATCHED", "Round 2: PARTLY. Open: token positions are not part of the identity (counts are), the reference is not bound to a provenance record, and a model may abstain on files the reference scored (reported, and bounded by the missing-sample sensitivity; an abstention limit is an acceptance criterion for the owner, OWN-32).")
+amend("L3-17", "PATCHED", "Round 2: PARTLY. Open: without the authorisation file an unreadable peer still passes (first-part behaviour; the file is present on both workers), a snapshot without its stamp is not charged, a RUNNING entry without a start time counts zero.")
+amend("L3-18", "DEFERRED", "Round 2: WRONGLY REJECTED (finite bounds do not authenticate the file).", rationale="Binding the authorisation to an owner signature is an owner decision about key handling on the workers; anyone who can write the file can already edit the queues.",
+      mitigation="The file is written once per owner authorisation, its text is in the ledger (OWN-29) and in the plan; the guard's output records the file it used; values are bounded.")
+amend("L3-20", "PATCHED", "Round 2: NOT RESOLVED (more gaps named: scope collisions, a silent manager, result-present startup, empty override, pinned RUNNING producer). Tests added for those; still without a test: launcher quoting executed for real, heartbeat freshness, peer unreadability without authorisation.", R2C, [QS + "test_second_round_review_corrections"])
+for _id, _sev, _st, _desc, _ver in (
+    ("B01", "BLOCKER", "VERIFIED", "Scope names could collide after sanitising / truncation, and a failed start into an existing unit was followed by killing that unit as a leftover.", "Names are digests of lane and attempt; an existing unit is never started into or killed (the command is not run: SCOPE_CONFLICT)."),
+    ("B02", "BLOCKER", "VERIFIED", "A missing user manager or a failing query raised inside the queue lock in the worker, and was read as 'no scopes' (dead) by the recovery tools.", "Worker: unknown = busy, nothing starts, the worker stays up. Recovery tools: a lane recorded as supervised whose manager is silent is alive. Tested with no systemctl reachable."),
+    ("B03", "HIGH", "PATCHED", "Scopes are found by name pattern, not by a stored exact unit.", "The pattern now holds the lane's digest; exact unit names are not persisted per attempt yet."),
+    ("B04", "HIGH", "CONFIRMED", "On a timeout the TERM / KILL goes to the systemd-run client's process group; the control group is killed only by the later leftover check.", "True: the group kill follows in the same function (and its failure now fails the entry), but the grace period applies to the client's group only."),
+    ("B05", "HIGH", "PATCHED", "Leftover processes of a command are always killed (a helper a command starts on purpose dies), and a failed kill could still end PASS.", "A group that cannot be emptied now makes the entry a technical failure. Killing every leftover is the stated contract of a supervised entry (no campaign launcher leaves one); not configurable."),
+    ("B06", "HIGH", "VERIFIED", "Startup recovery could deadlock: exit 0 with a result-present RUNNING entry started a worker that waits for ever on its own lease.", "Recovery exits 5 while a RUNNING entry remains; start_worker.sh starts a worker only on 0. Tested."),
+    ("B07", "HIGH", "CONFIRMED", "'Attempt directory absent' as evidence of death depends on nobody removing it; legacy start times without a zone are ambiguous against the boot time.", "True. Run directories are never deleted by any tool of the campaign; an atomic dispatch record is the complete answer (not written)."),
+    ("B08", "HIGH", "CONFIRMED", "Attempt ids are time + pid + microseconds; a collision raises and the final update would write a null id; a retry leaves the previous resolved result path.", "Partly true: qrecover removes the resolved path, qretry does not. No UUID yet."),
+    ("B09", "HIGH", "VERIFIED", "qretry accepted any FAILED whatever its taxonomy and an empty override reason.", "FAILED needs a technical (or absent) taxonomy; the override needs a non-empty reason. Tested."),
+    ("B10", "HIGH", "VERIFIED", "qdryrun missed a consumer pinned to the run id of a RUNNING producer.", "Corrected and tested (see L3-15)."),
+    ("B11", "HIGH", "PATCHED", "The budget guard can certify incomplete accounting (see L3-17).", "See L3-17."),
+    ("B12", "HIGH", "PATCHED", "Readout identity remains forgeable by a constructed directory (see L3-16).", "See L3-16."),
+    ("B13", "MEDIUM", "VERIFIED", "Auxiliary state of another JSON shape (a list as heartbeat) raised in the recovery tools.", "Ignored as describing nothing. Tested."),
+    ("B14", "MEDIUM", "VERIFIED", "qrecover replaced the queue without fsync of file and directory.", "Both are synced before and after the rename.")):
+    add("L4-" + _id, L4, "task B, item " + _id[1:].lstrip("0"), _sev, "queue / ops", _desc, _st, [W2], _ver, R2C if _st in ("VERIFIED", "PATCHED") else "",
+        [QS + "test_second_round_review_corrections"] if _st == "VERIFIED" else [], [], ["TESTS-REPO"] if _st == "VERIFIED" else [])
+for _id, _sev, _desc in (
+    ("C01", "BLOCKER", "The procedure checks that the machine is idle BEFORE stopping what admits work: a job can start in between."),
+    ("C02", "BLOCKER", "Installation is file by file: an interruption leaves mixed versions. A complete versioned tree switched by one pointer is needed."),
+    ("C03", "HIGH", "The start check can accept a dead start (tmux session exists, heartbeat is an old one)."),
+    ("C04", "HIGH", "Ending the tmux sessions does not end a detached job tree of the old workers."),
+    ("C05", "HIGH", "Lingering alone does not prove a healthy user manager and bus from the cron environment."),
+    ("C06", "HIGH", "The obsolete-work check relied on a dry run that could miss starts (corrected in the tool: L4-B10; the procedure text is unchanged)."),
+    ("C07", "HIGH", "The review of entries declared CPU-only is manual; nothing enforces it (see L3-02)."),
+    ("C08", "HIGH", "'Exactly one matching scope' does not prove the scope holds the intended attempt."),
+    ("C09", "HIGH", "Start / finish times of the first entries do not prove GPU exclusion (external GPU users, misdeclared entries)."),
+    ("C10", "HIGH", "Roll back can leave scopes and v3-only queue fields for the old worker."),
+    ("C11", "MEDIUM", "Backups omit runtime metadata and lock state and have no verification."),
+    ("C12", "MEDIUM", "Tools the procedure uses (qhold, qstat, lanes.env, keeper) are not in the verified set.")):
+    add("L4-" + _id, L4, "task C, item " + _id[1:].lstrip("0"), _sev, "process", _desc, "CONFIRMED", [W2],
+        "True on reading W2_DEPLOY_RUNBOOK.md. The draft is NOT corrected yet: it must be rewritten (stop admission first, one versioned tree, fresh-heartbeat and cgroup checks, a canary with GPU observation, a rollback that drains scopes) and reviewed again before any authorisation.")
+
 STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER, W2, HYB, C6ZF, C6ZH, EXT, EXTW, C4D, C6ZS, C5B, EXT2, C6ZA]
 STAGE_INCLUDES = {st: [R10, LATER] for st in NIGHT + NIGHT2 + [C6ZA]}       # amended 2026-12-10 16:30: stages independent of each other (OVERNIGHT_PLAN)
 EVIDENCE = {
@@ -782,7 +835,7 @@ AL_TOOL = _tool()
 def main() -> int:
     commit = sys.argv[1] if len(sys.argv) > 1 else json.load(open(HERE / "AUDIT_LEDGER.json"))["final_revision"]["repo_commit"]
     ledger = {"schema": "upb-audit-ledger/1", "subject": "revision-3 acquisition trainer, its preflight, launcher, queue tools and readout tools",
-              "sources": {"Luna infrastructure review v3": "LUNA_INFRA_V3_REVIEW.md", "Neon revision-4 review": "NEON_R4_REVIEW.md", "Neon revision-5 review": "NEON_R5_REVIEW.md", "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md", "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
+              "sources": {"Luna infrastructure review v3": "LUNA_INFRA_V3_REVIEW.md", "Luna infrastructure review v3, round 2": "LUNA_INFRA_V3_REVIEW2.md", "Neon revision-4 review": "NEON_R4_REVIEW.md", "Neon revision-5 review": "NEON_R5_REVIEW.md", "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md", "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
                           "Luna second review": "LUNA_SECOND_REVIEW.md", "Luna operations review": "LUNA_OPS_REVIEW.md", "Neon training review (verified R2 defect)": "../20261210_neon_training_review/RECLASSIFICATION.md",
                           "own discovery": "VERIFICATION.md, ../20261209_r9_recovery/ACQ_READOUT.md"},
               "final_revision": {"sources_digest": DIGEST, "sources_file": "v3/SOURCES.sha256", "repo_commit": commit,
