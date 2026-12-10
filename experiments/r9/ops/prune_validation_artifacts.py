@@ -23,7 +23,9 @@ import re
 import sys
 import time
 
-PATTERN = re.compile(r"^(ACQ3-(SMOKE|STAGE|POWERCUT|CPURESUME|QPOWERCUT|R4EQ|R5EQ|R5EQA|R5ATOM)-[A-Za-z0-9_.-]+|ACQ-SMOKE-[A-Za-z0-9_.-]+)$")
+# revision-3+ validation runs only (names ACQ3-...): the smoke tests of the earlier campaign (ACQ-SMOKE-*, 2026-12-09) are left
+# as they are, as historical evidence
+PATTERN = re.compile(r"^ACQ3-(SMOKE|STAGE|POWERCUT|CPURESUME|QPOWERCUT|R4EQ|R5EQ|R5EQA|R5ATOM)-[A-Za-z0-9_.-]+$")
 REASON = {"SMOKE": "A: completed smoke test", "STAGE": "A: completed stage smoke", "POWERCUT": "B: completed CPU power-cut validation", "CPURESUME": "B: completed CPU resume validation",
           "QPOWERCUT": "B: completed queue power-cut validation", "R4EQ": "B: completed revision-equivalence run", "R5EQ": "B: completed revision-equivalence run",
           "R5EQA": "B: completed revision-equivalence run", "R5ATOM": "B: completed CPU resume validation (revision 5)"}
