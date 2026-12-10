@@ -18,7 +18,11 @@ raw_of() { local name=$1 dir=$2 f=$RAW/$1.jsonl
   echo "$f"; }
 test -s "$REAL"; mkdir -p "$OUT"
 BASE=$RUNS/W1-DROP; [[ -d "$BASE/eval_004000_ema" ]] || BASE=$R9/peer_runs/W1-DROP
-cp "$HOME/stit-integration/SOURCE_COMMIT" "$OUT/stit_source_commit.txt"
+# pinned STIT copy: the lab copy when it records its commit, else the pinned snapshot relayed from the peer worker
+STIT_ROOT=${STIT_ROOT:-$HOME/stit-integration}
+[[ -s "$STIT_ROOT/SOURCE_COMMIT" ]] || STIT_ROOT=$(ls -d "$HOME"/stit-integration_pinned_* | head -1)
+test -s "$STIT_ROOT/SOURCE_COMMIT"
+cp "$STIT_ROOT/SOURCE_COMMIT" "$OUT/stit_source_commit.txt"
 sha256sum "$V2/secondary_outcomes.py" "$V2/raw_recognise.py" "$REAL" > "$OUT/source_hashes.sha256"
 n=0
 for step in 002000 004000; do for w in ema raw; do
@@ -29,7 +33,7 @@ for step in 002000 004000; do for w in ema raw; do
     [[ -s "$d/recognition.json" ]] && L+=("$arm=$d@$(raw_of W3R-${arm}_eval_${step}_$w "$d")")
   done
   (( ${#L[@]} >= 2 )) || continue
-  "$STAGE/cpu.sh" "$V2/secondary_outcomes.py" "$OUT/secondary_${step}_$w.json" --stit "$HOME/stit-integration/src" --real "$REAL" \
+  "$STAGE/cpu.sh" "$V2/secondary_outcomes.py" "$OUT/secondary_${step}_$w.json" --stit "$STIT_ROOT/src" --real "$REAL" \
     --train "$STAGE/data/mls23clean/train.jsonl" --flags "$STAGE/data/r9pool7s/heldout_sentence_flags.json" "${L[@]}" > "$OUT/secondary_${step}_$w.brief.json"
   n=$((n+1))
 done; done

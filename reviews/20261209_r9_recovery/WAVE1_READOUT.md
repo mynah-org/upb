@@ -35,3 +35,24 @@ Readings:
 
 Limits: one seed per arm (the same seed in all four); only the `flat_v2` arm was tested; dev panel, 94 rows; hi / rw / yo not decidable; arms were trained with two to three
 GPU jobs sharing the machine, which changes speed, not results (resume and RNG audits passed).
+
+## 2026-12-10 09:00 UTC (machine clock) — REPA (SSL alignment) primary readout, INTERIM
+
+W3R-REPA (first worker) against W1-DROP (baseline, relayed) and W3R-SHUF (shuffled-target control, second
+worker; its 4K readouts are still running). Mean PER over the five calibrated languages, 188 items, cfg 2 / cfg 1.
+
+| step, weights | DROP | REPA | SHUF |
+|---|---|---|---|
+| 2K raw | .235 / .332 | .230 / .341 | .238 / .323 |
+| 2K EMA | .222 / .289 | .231 / .301 | .225 / .294 |
+| 4K raw | .273 / .314 | .250 / .312 | running |
+| 4K EMA | .236 / .309 | .246 / .302 | running |
+
+Pre-registered rule: REPA counts only if it beats the shuffled control by at least .02. At 2K it does not in any
+of the four cells (-.008, +.006 at cfg 2; +.018, +.007 at cfg 1, REPA worse where positive). Against the
+baseline the only difference above .02 is 4K raw cfg 2 (-.023), not present in the EMA weights of the same run
+(+.010). Note that the registered recogniser is the alignment teacher, so this readout is biased IN FAVOUR of
+REPA and still shows nothing. Status: INCOMPLETE until SHUF 4K; the matched-initialisation zero-weight control
+and the secondary outcomes (independent recogniser, unseen sentences) follow. The first start of the secondary
+job on the first worker failed in 4 s: that worker's STIT copy carries no recorded commit; the pinned snapshot
+(b48ea48) was relayed from the peer into a new directory, the runner falls back to it, first retry queued.

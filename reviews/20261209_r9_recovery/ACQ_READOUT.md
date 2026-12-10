@@ -378,3 +378,41 @@ Interim reading (one model, one seed; the parent and A2K2 follow):
   under the same voices argue against a general shift but do not exclude a q-specific one. The same 38 marked
   and 17 plain tokens are scored in every cell.
 - ðˤ, tˤ and ʕ are printed by the tool but their `*|all` probe cells are not validated: not read.
+
+## 2026-12-10 09:00 UTC (machine clock) — matched replay-only control (HYBRID-A0M) and gradient-chosen scope (A6)
+
+**HYBRID-A0M** — replay only, 4 replay rows per step as in the acquisition arms (A0 had 8), selective scope, 1K
+steps, same replay selection (first 3,000 rows by hash: cs 602, en 523, hi 376, it 425, sw 623, xh 145, yo 303).
+
+| | preserve mean | sw | xh | caps |
+|---|---|---|---|---|
+| parent (P) | .234 | .237 | .319 | 34/188 |
+| A0M, replay only, matched | .253 | .291 | .354 | 25/188 |
+| A0, replay only, 8 rows | .262 | .314 | .374 | 25/188 |
+| A2K, Kabyle + replay | .245 | .261 | .293 | 14/188 |
+
+Reading (single seed): with the exposure matched, replay alone moves preservation by +.019 mean (sw +.054, xh
++.035), and the arm that also learns Kabyle is not worse than its control (.245 against .253). On the hybrid
+parent the retention cost of the 1K selective recipe is therefore **drift of the replay recipe itself, not a
+cost attributable to the donor** — the statement withdrawn at 06:55 for lack of a matched control now has one.
+The replay draw is the suspect (145 Xhosa rows of 2,997, unstratified): this is what the stratified arm tests.
+Kabyle probes on A0M stay at the parent's floor (q .14 / .03, zˤ .16 / .24), as they must. FLAT-A0M: readout
+running.
+
+**A6** — A2K recipe (twin margin, 1K, selective) with the trainable layers chosen by the gradient anatomy
+(0, 1, 8, 13, 16-23) instead of the a-priori set (0-3, 8-15), raw fork, fixed trainer.
+
+| | q recall / FA | zˤ | ðˤ final / medial | host q d (host voice; Kabyle voice) | preserve | caps |
+|---|---|---|---|---|---|---|
+| HYBRID-A2K (a-priori layers) | .25 / .00 | .47 / .00 | .53 / .04 ; .53 / .00 | +.03 ; +.03 | .245 | 14/188 |
+| HYBRID-A6 | .25 / .00 | .90 / .02 | .93 / .09 ; .88 / .04 | .00 ; +.10 [.00,.23] | .255 | 20/188 |
+| FLAT-A2K2 (a-priori, EMA fork) | .28 / .00 | .53 / .02 | .67 / .01 ; .59 / .00 | +.06 ; +.07 | .233 | 9/188 |
+| FLAT-A6 (raw fork) | .36 / .12 | .53 / .00 | .90 / .03 ; .82 / .00 | +.06 ; +.23 [.10,.37] | .250 | 8/188 |
+
+Reading (single seed, screening): on the hybrid parent the gradient-chosen set reaches the emphatics at
+real-speech level (zˤ .90, ðˤ .93 / .88, false alarms .02-.09) where the a-priori set reached about half, with
+q unchanged and preservation .01 worse; this pair is like-for-like (same trainer, same raw fork). On the flat
+parent the comparison is CONFOUNDED (A6 raw fork and newer trainer file, A2K2 EMA fork) and q's false alarm
+rises to .12, so its q gain is not counted. Neither A6 reaches A4K on q. The layer set of A6 is a data-driven
+choice of one run; **no claim that any particular group of layers is the bottleneck follows from it** — the
+full-scope arm unlocks everything at once and remains the stronger result.
