@@ -442,3 +442,23 @@ def test_budget_counts_interrupted_attempts_and_rejects_a_senseless_authorisatio
     assert bg.main([str(out), "26", "0", "R10", str(q), str(peer / "p.json")], ceiling_file=str(tmp_path / "none.json")) == 0
     r = json.loads(out.read_text())
     assert abs(r["used_h"] - 9.5) < 0.05 and r["stale_peer_snapshots_charged_h"]
+
+
+def test_order_only_dependencies_can_be_dropped_and_nothing_else(tmp_path):
+    """Own finding 2026-12-10 18:15: on the worker without dependency propagation a stage waiting for 'the previous
+    gate, whatever its outcome' is stranded when that gate never runs. The order comes from the list."""
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([{"id": "R10n-A-SMOKE", "status": "FAILED"}, {"id": "R10n-A-GATE", "status": "PENDING", "depends": ["R10n-A-SMOKE"], "allow_dependency_status": ["PASS"]},
+                             {"id": "R10n-B-SMOKE", "status": "PENDING", "depends": ["R10n-A-GATE"], "allow_dependency_status": ["PASS", "FAILED", "BLOCKED"]},
+                             {"id": "R10n-B-GATE", "status": "PENDING", "depends": ["R10n-B-SMOKE"], "allow_dependency_status": ["PASS"]},
+                             {"id": "R10n-B-TRAIN", "status": "HELD", "depends": ["R10n-B-GATE"]}]))
+    run = lambda *a: subprocess.run([sys.executable, str(R9 / "ops" / "qundepend.py"), str(q), "order only", *a], capture_output=True, text=True)  # noqa: E731
+    v1_admission = lambda: next((e["id"] for e in json.loads(q.read_text()) if e["status"] == "PENDING" and all(  # noqa: E731
+        {x["id"]: x["status"] for x in json.loads(q.read_text())}[d] in e.get("allow_dependency_status", []) for d in e.get("depends", []))), None)
+    assert v1_admission() is None                                                   # stranded: nothing can ever start
+    for refused in ("R10n-B-GATE:R10n-B-SMOKE", "R10n-B-TRAIN:R10n-B-GATE", "R10n-B-SMOKE:R10n-OTHER", "R10n-NONE:R10n-A-GATE"):
+        assert run(refused).returncode == 5, refused
+    assert run("R10n-B-SMOKE:R10n-A-GATE").returncode == 0
+    by = {e["id"]: e for e in json.loads(q.read_text())}
+    assert by["R10n-B-SMOKE"]["depends"] == [] and by["R10n-B-SMOKE"]["depends_history"][0]["depends"] == ["R10n-A-GATE"]
+    assert by["R10n-B-GATE"]["depends"] == ["R10n-B-SMOKE"] and v1_admission() == "R10n-B-SMOKE" and len(list(tmp_path.glob("q.json.before_qundepend_*"))) == 1
