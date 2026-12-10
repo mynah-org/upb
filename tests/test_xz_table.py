@@ -1,0 +1,65 @@
+"""Held-out-segment table and panel builder (pure Python)."""
+import importlib.util
+import json
+from pathlib import Path
+
+XZ = Path(__file__).resolve().parents[1] / "experiments" / "r9" / "acq" / "xz"
+
+
+def mod(name):
+    spec = importlib.util.spec_from_file_location(name, XZ / f"{name}.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def system(tmp, name, marked, plain, calibration="validated"):
+    d = tmp / name; d.mkdir()
+    lines = []
+    for member, phone, vals in (("marked", "zˤ", marked), ("plain", "z", plain)):
+        for i, v in enumerate(vals):
+            lines.append({"model": name, "filename": f"s{i:03d}", "seed": 11, "tok": i, "pair": "zˤ|z", "phone": phone, "member": member, "position": "medial",
+                          "novelty": "all", "score": 1.0 if v else -1.0, "judged_marked": bool(v)})
+    (d / "kab_tokens.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lines), encoding="utf-8")
+    cells = {f"{name}|zˤ|z|{ph}|*|all": {"pair": "zˤ|z", "phone": ph, "position": "*", "novelty": "all", "calibration": calibration} for ph in ("z", "zˤ")}
+    cells[f"{name}|zˤ|z|z|initial|all"] = {"pair": "zˤ|z", "phone": "z", "position": "initial", "novelty": "all", "calibration": "not_tested"}
+    (d / "kab_probe.json").write_text(json.dumps({"cells": cells}, ensure_ascii=False), encoding="utf-8")
+    return f"{name}={d}"
+
+
+def test_recall_and_false_alarm_are_separate_and_paired_differences_use_common_sentences(tmp_path, capsys):
+    xt = mod("xz_table")
+    seen = system(tmp_path, "SEEN", [1] * 30 + [0] * 10, [0] * 40)
+    held = system(tmp_path, "HELD", [1] * 10 + [0] * 30, [1] * 4 + [0] * 36)
+    out = tmp_path / "t.json"
+    assert xt.main(["--pairs", "zˤ|z", "--against", "SEEN", "--json", str(out), seen, held]) == 0
+    r = json.loads(out.read_text())["systems"]
+    assert r["SEEN"]["zˤ|z"]["recall"]["rate"] == 0.75 and r["SEEN"]["zˤ|z"]["false_alarm"]["rate"] == 0.0
+    h = r["HELD"]["zˤ|z"]
+    assert h["recall"]["rate"] == 0.25 and h["false_alarm"]["rate"] == 0.1 and h["recall"]["tokens"] == 40
+    assert abs(h["recall_minus_ref"]["diff"] + 0.5) < 1e-9 and h["recall_minus_ref"]["ci95"][1] < 0 and h["recall_minus_ref"]["items"] == 40
+    assert abs(h["fa_minus_ref"]["diff"] - 0.1) < 1e-9
+    assert "recall" in capsys.readouterr().out
+
+
+def test_an_unvalidated_probe_cell_gives_inconclusive_and_no_rate(tmp_path, capsys):
+    xt = mod("xz_table")
+    s = system(tmp_path, "S", [1] * 5, [0] * 5, calibration="rejected")
+    out = tmp_path / "t.json"
+    assert xt.main(["--pairs", "zˤ|z,ðˤ|ð", "--json", str(out), s]) == 0
+    r = json.loads(out.read_text())["systems"]["S"]
+    assert r["zˤ|z"] == {"verdict": "INCONCLUSIVE", "calibration": "rejected"} and r["ðˤ|ð"]["calibration"] == "absent"
+    assert "0." not in capsys.readouterr().out
+    assert xt.main(["--against", "NOPE", s]) == 2
+
+
+def test_panel_builder_keeps_every_row_with_the_segment_in_order_and_never_overwrites(tmp_path):
+    bp = mod("build_xz_panel")
+    src, out = tmp_path / "kab.jsonl", tmp_path / "p.jsonl"
+    rows = [{"filename": f"f{i}", "ipa": ipa, "speaker": f"sp{i % 2}"} for i, ipa in enumerate(["azˤar", "azar", "zˤ zˤ", "sˤ"])]
+    src.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    assert bp.main([str(src), "zˤ", str(out)]) == 0
+    assert [json.loads(x)["filename"] for x in out.read_text(encoding="utf-8").splitlines()] == ["f0", "f2"]
+    info = json.loads((tmp_path / "p.jsonl.info.json").read_text())
+    assert info["rows"] == 2 and info["tokens"] == 3 and info["speakers"] == 1
+    assert bp.main([str(src), "zˤ", str(out)]) == 6
+    assert bp.main([str(src), "ʕ", str(tmp_path / "q.jsonl")]) == 4

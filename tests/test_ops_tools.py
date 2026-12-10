@@ -258,3 +258,26 @@ def test_budget_guard_counts_finished_running_and_retried_entries_and_refuses_ov
     assert bg.main([str(out), "26", "1.4", "R10", str(q), str(tmp_path / "absent.json")]) == 0                    # peer not synchronised yet: counted as unknown, reported
     assert json.loads(out.read_text())["unreadable"]
     assert bg.main([str(out), "26", "1.4", "R10", str(tmp_path / "absent.json"), str(peer)]) == 4                 # the local queue must be readable
+
+
+def test_budget_guard_authorised_ceiling_file_raises_the_ceiling_with_a_margin_and_needs_every_queue(tmp_path):
+    spec = importlib.util.spec_from_file_location("budget_guard", V3 / "budget_guard.py")
+    bg = importlib.util.module_from_spec(spec); spec.loader.exec_module(bg)
+    import datetime as dt
+    now = dt.datetime.now(dt.timezone.utc)
+    iso = lambda h: (now - dt.timedelta(hours=h)).isoformat()  # noqa: E731
+    q, peer, out, auth = tmp_path / "q.json", tmp_path / "peer.json", tmp_path / "out.json", tmp_path / "ceiling.json"
+    q.write_text(json.dumps([{"id": "R10d-A", "started_at": iso(21), "finished_at": iso(1)}]))                    # 20 h
+    peer.write_text(json.dumps([{"id": "R10f-B", "started_at": iso(6), "finished_at": iso(1)}]))                  # 5 h
+    args = [str(out), "26", "2", "R10", str(q), str(peer)]
+    assert bg.main(args, ceiling_file=str(tmp_path / "none.json")) == 4                                           # 25 + 2 > 26 as queued
+    auth.write_text(json.dumps({"ceiling_h": 36, "authorised": "owner, 2026-12-10"}))
+    assert bg.main(args, ceiling_file=str(auth)) == 0
+    r = json.loads(out.read_text())
+    assert r["ceiling_h"] == 36 and r["ceiling_h_on_command"] == 26 and abs(r["used_h"] - 25.5) < 0.01 and r["authorisation"]["authorised"]
+    assert bg.main([str(out), "26", "9", "R10", str(q), str(peer)], ceiling_file=str(auth)) == 0                 # 25.5 + 9 = 34.5
+    assert bg.main([str(out), "26", "10.6", "R10", str(q), str(peer)], ceiling_file=str(auth)) == 4               # margin counted: 36.1
+    assert bg.main([str(out), "26", "2", "R10", str(q), str(tmp_path / "absent.json")], ceiling_file=str(auth)) == 4   # shared budget: peer must be readable
+    for bad in ('{"ceiling_h": 99}', '{"ceiling_h": 99, "authorised": " "}', "not json"):                        # an invalid authorisation never raises the ceiling
+        auth.write_text(bad)
+        assert bg.main(args, ceiling_file=str(auth)) == 4 and json.loads(out.read_text())["ceiling_h"] == 26

@@ -442,8 +442,24 @@ add("OWN-24", OWN, "overnight preparation 16:10", "MEDIUM", "queue / ops", "The 
 add("OWN-25", OWN, "overnight preparation 16:19", "LOW", "queue / ops", "The keeper's cron line was installed with the development machine's home directory expanded into the path (it pointed at a file that does not exist on the workers).",
     "PATCHED", [], "Seen in the crontab listing right after installing it; replaced within two minutes on both workers with the workers' own path. The keeper's log on each worker shows its runs.", "none: crontab entry corrected on both workers")
 
-STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER, W2, HYB, C6ZF, C6ZH, EXT, EXTW, C4D]
-STAGE_INCLUDES = {st: [R10, LATER] for st in NIGHT}       # amended 2026-12-10 16:30: stages independent of each other (OVERNIGHT_PLAN)
+# ---------------------------------------------------------------------------------------------------------------------
+# G. Second part of the night (owner GO 2026-12-10 17:00 UTC: ceiling 36 GPU-hours, worker 2 must not run out of work)
+C6ZS, C5B, EXT2, C6ZA = "C6ZS", "C5B", "EXT2", "C6ZA"
+NIGHT2 = [C6ZS, C5B, EXT2]
+add("OWN-26", OWN, "second part of the night 17:10", "HIGH", "queue / ops", "The peer-checkpoint reuse jobs of worker 2 wait for a worker-1 checkpoint inside the lane, without GPU, for up to 8 hours: placed before GPU work they can leave the machine idle (the S-NOSPK checkpoint was expected about when worker 2 would reach its job).",
+    "PATCHED", [], "Read in fetch_and_reuse.sh and the queue order. The six pending jobs and the morning job were put on HOLD (reason recorded, entries kept) and re-queued with new ids behind the GPU stages of the second part, with a 4-hour wait.",
+    "see the commit of the second part")
+add("OWN-27", OWN, "second part of the night 17:20", "MEDIUM", "readout", "Shuffled encoder as a composition control: a segment absent from the parent's derangement map keeps its TRUE features (encoder.py, shuffle_map.get(base, base)), so every new donor segment, held out or seen, is true-featured while the parent's segments are deranged. The control is 'the features of the known segments carry no phonetics', not 'no feature structure at all': the held-out zˤ still shares its true features with the seen emphatics.",
+    "CONFIRMED", [], "Read in encoder.py. Not a defect of the trainer: a limit of what the shuffled arm can show, written into the plan before any result (a shuffled held-out recall above its parent is compatible with composition among the donor segments themselves; only shuffled at its parent's level WITH flat / hybrid above theirs supports composition from the parent's feature space).",
+    mitigation="Reading rule in OVERNIGHT_PLAN_20261210.md (addendum, C6ZS). A control without any feature sharing is the atomic arm (OWN-28).")
+add("OWN-28", OWN, "second part of the night 17:20", "MEDIUM", "trainer", "Atomic encoder: every segment absent from the parent's vocabulary is the single <unk> row (encoder.py featurize_texts; only stress is stripped), and the acquisition trainer does not extend the vocabulary. All new donor segments, seen and held out, would share one row and the margin would compare <unk> with the plain twin: an atomic composition control cannot be run on this revision.",
+    "OPEN", [C6ZA], "Read in encoder.py and acquire3.py (add_language only). Needs a vocabulary extension for the seen donor segments (new rows, optimiser state padded) in the next trainer revision, with its own tests and smoke; the held-out segment then stays <unk>.")
+add("OWN-29", OWN, "second part of the night 17:15", "MEDIUM", "queue / ops", "The budget ceiling is written into every queued gate command (26): after the owner's extension to 36 the queued gates of worker 1 would refuse their stages once both machines' hours pass 26, and editing queued commands is queue surgery.",
+    "PATCHED", [], "budget_guard.py reads an authorisation file next to the ledger (audit/budget_ceiling.json: ceiling, who, when); with it a 0.5-hour margin for the peer's unsynchronised time is added and an unreadable peer queue refuses the stage (shared budget). An invalid file never raises the ceiling. Queued entries are not edited.",
+    "see the commit of the second part", [OT + "test_budget_guard_authorised_ceiling_file_raises_the_ceiling_with_a_margin_and_needs_every_queue"], [], ["TESTS-REPO"])
+
+STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER, W2, HYB, C6ZF, C6ZH, EXT, EXTW, C4D, C6ZS, C5B, EXT2, C6ZA]
+STAGE_INCLUDES = {st: [R10, LATER] for st in NIGHT + NIGHT2 + [C6ZA]}       # amended 2026-12-10 16:30: stages independent of each other (OVERNIGHT_PLAN)
 EVIDENCE = {
     "TESTS-WORKER": {"kind": "tests", "where": "worker", "path": "runs/AUDIT-EVIDENCE/tests_worker.json"},
     "TESTS-REPO": {"kind": "tests", "where": "repo", "path": "runs/AUDIT-EVIDENCE/tests_repo.json"},
@@ -478,6 +494,11 @@ STAGE_EVIDENCE = {R10: ["TESTS-WORKER", "TESTS-REPO", "SMOKE-H2", "SMOKE-F3W1", 
 for _st in (C3, C4, C5, C6ZF, C6ZH):
     EVIDENCE[f"STAGE-SMOKE-{_st}"] = {"kind": "peer_run", "path": f"runs/AUDIT-EVIDENCE/stage_smoke_{_st}.json"}
 for _st in (C3, C4, C5, C6ZF, C6ZH, HYB, EXT, EXTW):
+    EVIDENCE[f"ARM-COMMANDS-{_st}"] = {"kind": "record", "sources_bound": True, "path": f"runs/AUDIT-EVIDENCE/arm_commands_{_st}.json"}
+STAGE_EVIDENCE.update({C6ZS: ["STAGE-SMOKE-C6S", "STAGE-SMOKE-C6ZW2", "ARM-COMMANDS-C6ZS"], C5B: ["STAGE-SMOKE-C5B", "ARM-COMMANDS-C5B"], EXT2: ["ARM-COMMANDS-EXT2"]})
+for _name in ("C6S", "C6ZW2", "C5B"):
+    EVIDENCE[f"STAGE-SMOKE-{_name}"] = {"kind": "peer_run", "path": f"runs/AUDIT-EVIDENCE/stage_smoke_{_name}.json"}
+for _st in NIGHT2:
     EVIDENCE[f"ARM-COMMANDS-{_st}"] = {"kind": "record", "sources_bound": True, "path": f"runs/AUDIT-EVIDENCE/arm_commands_{_st}.json"}
 # the same evidence seen from worker 2: its own runs are local there, worker 1's arrive under peer/ (peer_sync)
 _P = "peer/runs/"

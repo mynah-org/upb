@@ -4,6 +4,11 @@ worker: wall time already spent by campaign entries on THIS queue (finished ones
 + the same for the peer worker's queue files as last synchronised + the estimate of the stage about to start must
 not exceed the ceiling. Wall time of a queue entry is used as GPU time (one job per machine): an upper bound.
 
+The ceiling on the command line is the one authorised when the entry was queued. A later owner authorisation is a
+file next to the ledger, `audit/budget_ceiling.json` ({"ceiling_h": H, "authorised": "who, when"}), read by every
+guard on that worker: queued gate jobs are not edited. With that file a margin (`peer_margin_h`, default 0.5) is
+added to the hours used, for the part of the peer's running job that its last synchronised queue file cannot show.
+
 usage: budget_guard.py OUT.json CEILING_H STAGE_ESTIMATE_H ID_PREFIXES(comma) QUEUE.json [PEER_QUEUE.json ...]   exit 0 / 4"""
 import datetime as dt
 import json
@@ -31,10 +36,27 @@ def hours(queue_path, prefixes, now):
     return total, rows
 
 
-def main(argv):
+def authorised_ceiling(path, command_ceiling):
+    """(ceiling, margin, record): the file's ceiling when it is a valid authorisation, else the command's."""
+    try:
+        a = json.load(open(path))
+        ceiling, who = float(a["ceiling_h"]), str(a["authorised"])
+        if not who.strip() or ceiling <= 0:
+            raise ValueError("empty authorisation")
+        return ceiling, float(a.get("peer_margin_h", 0.5)), {"file": path, "ceiling_h": ceiling, "authorised": who}
+    except FileNotFoundError:
+        return command_ceiling, 0.0, None
+    except Exception as exc:                                  # an unreadable authorisation never raises the ceiling
+        return command_ceiling, 0.0, {"file": path, "ignored": f"{type(exc).__name__}: {exc}"}
+
+
+def main(argv, ceiling_file=None):
     out, ceiling, estimate, prefixes, queues = argv[0], float(argv[1]), float(argv[2]), tuple(argv[3].split(",")), argv[4:]
     now = dt.datetime.now(dt.timezone.utc)
-    used, per, unreadable = 0.0, {}, []
+    command_ceiling = ceiling
+    ceiling_file = ceiling_file or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "audit", "budget_ceiling.json")
+    ceiling, margin, authorisation = authorised_ceiling(ceiling_file, ceiling)
+    used, per, unreadable = margin, {}, []
     for qp in queues:
         h, rows = hours(qp, prefixes, now)
         if h is None:
@@ -43,8 +65,10 @@ def main(argv):
         used += h
     ok = not unreadable[:1] or len(unreadable) < len(queues)   # the local queue (first) must be readable
     ok = ok and queues and queues[0] not in unreadable and used + estimate <= ceiling
+    if authorisation and "ceiling_h" in authorisation and unreadable:
+        ok = False                                            # the extended budget is shared: every queue must be readable
     res = {"schema": "upb-budget-guard/1", "status": "COMPLETE" if ok else "FAILED", "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-           "ceiling_h": ceiling, "used_h": round(used, 3), "stage_estimate_h": estimate, "remaining_after_stage_h": round(ceiling - used - estimate, 3),
+           "ceiling_h": ceiling, "ceiling_h_on_command": command_ceiling, "authorisation": authorisation, "peer_margin_h": margin, "used_h": round(used, 3), "stage_estimate_h": estimate, "remaining_after_stage_h": round(ceiling - used - estimate, 3),
            "queues": per, "unreadable": unreadable, "prefixes": list(prefixes)}
     tmp = out + ".tmp"
     with open(tmp, "w") as f:

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-TESTS = ["tests/test_queue_worker_dependencies.py", "tests/test_serial_gate.py", "tests/test_ops_tools.py", "tests/test_reuse_table.py", "tests/test_audit_ledger.py"]
+TESTS = ["tests/test_queue_worker_dependencies.py", "tests/test_serial_gate.py", "tests/test_ops_tools.py", "tests/test_reuse_table.py", "tests/test_audit_ledger.py", "tests/test_xz_table.py"]
 TESTED = ["scripts/queue_worker.py", "experiments/r9", "tests"]
 
 

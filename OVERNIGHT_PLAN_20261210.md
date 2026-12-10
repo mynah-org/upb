@@ -128,3 +128,90 @@ needs no serial gate); atomic / shuffled composition controls (the trainer's mar
 fallback symbols is unverified; the shuffled parent is on the other machine); invariance term, hybrid_v4, voice
 conversion, multi-donor, CFG distillation (gated directions); `train3.py` (blocked); a donor arm with history noise
 (ledger NA-I03).
+
+---
+
+# Addendum, 2026-12-10 17:30 UTC — second part of the night (written before any of its results)
+
+Owner authorisation 17:00 UTC: total ceiling **36 GPU-hours** (all hours already used included); worker 2 must not
+run out of gated work; remaining audit findings resolved on the CPU in parallel (isolated queues, no change to the
+running workers). Entries: `experiments/r9/night/make_overnight2_entries.py`. No result of the first part had been
+read when this was written (the second-seed pair was still being evaluated).
+
+## Budget (shared, conservative)
+
+`budget_guard.py` now reads `audit/budget_ceiling.json` on each worker (ceiling 36, who, when): queued gate commands
+are not edited. With it, 0.5 h is added to the hours used (peer's unsynchronised time) and an unreadable peer queue
+refuses the stage. Planned: first part ≈ 22.6 h (3.6 used before the night + 12 + 7), second part ≈ 9.4 h on
+worker 2 and ≈ 1.3 h on worker 1 → ≈ 33.8 h with the margin. The remainder (≈ 2 h) is for the validation of the next
+trainer revision (donor history noise, ledger NA-I03) and is not committed to any arm yet. A stage that would pass
+the ceiling is refused by its gate and the next entry runs.
+
+## Worker 2 (appended to lane `dgx2r9z`, behind the EXT arms)
+
+**C6ZS: composition control (shuffled encoder) and a second flat held-out seed.** Question: is the held-out zˤ
+realised *from its features*? Arms: `R10-SHUF-A4K` (seen reference) and `R10-SHUF-XZ` (zˤ removed from donor rows
+and margin) on the shuffled parent (hybrid capacity, the parent's segment → feature mapping deranged; matched to
+worker 1's `R10-HYBRID-A4K` / `R10-HYBRID-XZ`); `R10-FLAT-XZ-S3` (third seed; seen reference `R10-FLAT-A4K-S3`;
+first seed `R10-FLAT-XZ` on worker 1). Stage smokes on worker 2: both shuffled combinations (first execution of the
+revision-3 trainer on that encoder) and the flat held-out combination.
+
+*Readout: the held-out panel* (`panels/acq_xz/kab_zx.jsonl`: all 146 sentences of the pre-registered Kabyle
+evaluation manifest that hold zˤ; 151 tokens, 123 speakers, all disjoint from training; nothing selected by a
+model). It replaces the 19 tokens of the standard panel for this question. Per system: zˤ recall AND plain-z false
+alarm with sentence-bootstrap intervals; paired differences against the seen arm (`acq/xz/xz_table.py`). Systems:
+parents (EMA), seen arms, held-out arms of flat (two seeds), hybrid, shuffled. The probe cell zˤ|z must be
+`validated` in each scoring, else INCONCLUSIVE.
+
+*Criteria (fixed now).* Precondition per family: seen arm zˤ recall ≥ .50 with FA ≤ .10 on this panel, and in the
+held-out arm sˤ recall ≥ .50 (the trained emphatics were acquired); else INCONCLUSIVE (dose), not a negative.
+Held-out zˤ "realised" in a family: recall ≥ .40 with FA ≤ .10 AND paired difference to the family's parent with an
+interval above 0. "Not realised": recall within the parent's interval with the precondition met.
+- flat and hybrid realised, shuffled not → **composition from the parent's feature space is supported** (still one
+  held-out segment, one language; atomic control missing: ledger OWN-28).
+- all three realised → the held-out segment is reachable without consistent parent features: composition among
+  the donor's own emphatics (the new segments keep their true features in the shuffled encoder, ledger OWN-27) or a
+  probe / acoustic shortcut; **not** evidence for feature composition from the parent. Next: atomic control with a
+  vocabulary extension (next trainer revision), second held-out segment.
+- none realised → no zero-shot composition at this dose; the seen-arm numbers say whether it is dose (precondition).
+- flat realised, hybrid not (or the reverse) → a direction between encoders (one seed for hybrid), reported as such.
+The two flat seeds are a replication, not a proof; an interval containing 0 is not equivalence.
+
+**C5B: voice-independent access at acquisition time.** `R10-FLAT-A4K-DVD8`: the bridge arm with the donor rows'
+voice dropped (p 0.8) in both passes; replay rows keep their voices. Control `R10-FLAT-A4K` (three seeds for the
+spread). Readouts: standard (raw, EMA) + reuse panel. Success: q on Kabyle text under host voices (cell K_HV) ≥ +.15
+over `R10-FLAT-A4K` with q under Kabyle voices within .08 of it and FA ≤ .06, preservation within +.02. A smaller
+voice gap obtained by a lower Kabyle-voice q is NOT success. Negative with acquisition intact → the voice binding is
+not removed by hiding the donor voice during acquisition (with C5 and VD5: three devices, three answers). Acquisition
+lost (q < .40) → the donor voice carries part of the acquisition signal; dose / lower probability is a morning
+decision, not automatic. Stage smoke: first execution of donor-voice dropout on a parent without the language.
+
+**EXT2: matched controls** (validated paths). `R10-FLAT-A0-2K` (replay-only, 2,000 steps): the control the dose arm
+`R10-FLAT-A4K-2K` lacked — its preservation / caps are read against this, not against the 1,000-step control.
+`R10-FLAT-A0-VD5` (replay-only, voice dropout 0.5): control of `R10-FLAT-A4K-VD5`. Rule as in the bridge: arm
+against its own control, paired interval; a difference between single runs is a direction. Reuse panels of
+`R10-FLAT-A4K-S3` and `R10-FLAT-A4K-2K` (inference).
+
+**Tail**: the six peer-checkpoint reuse panels of the first part, held and re-queued behind the GPU work (they wait
+for a worker-1 checkpoint without GPU: ledger OWN-26), then the morning tables.
+
+## Worker 1 (appended behind the first part)
+
+Held-out panel of `W2-HYBRID` (EMA), `R10-HYBRID-A4K`, `R10-HYBRID-XZ`, `R10-FLAT-XZ`, `R10-FLAT-A4K` (inference,
+each behind the budget guard), then a second run of the morning tables (`tables_w1b.txt`).
+
+## Conditional branches prepared on the CPU (not queued until their gate exists)
+
+- **Donor arm with history noise** (ledger NA-I03, stage `C4_DONOR`): needs the next trainer revision (the contrast
+  pass must see the same noised history as the main pass), deployed beside revision 3 with its own source digest,
+  tests, mutations, CPU resume and smoke, and an independent review. Only then: `A4K-HN` against `R10-FLAT-A4K`,
+  with the criteria of C4.
+- **Atomic composition control** (ledger OWN-28, stage `C6ZA`): same revision (vocabulary extension).
+- **C1 retry at half anchor weight**, **C5 decomposition** (dropout only / anchor only): morning decisions.
+
+## Engineering track (CPU, no production worker touched)
+
+Queue-managed recovery end to end (LO-10), machine-level GPU mutual exclusion (LO-01), worker blockers LO-02 /
+04 / 05 / 06 / 07 / 16 / 17 / 19 / 20, stale RUNNING entries (OWN-15), complete dry-run simulation; on isolated
+queues in temporary directories; independent review before any deployment; deployment only in a window with no
+active job (not tonight unless a lane is empty and the review is clean).

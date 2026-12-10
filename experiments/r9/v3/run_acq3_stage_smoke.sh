@@ -24,6 +24,11 @@ case "$STAGE_ID" in
   C5)  # PARENT here is the acquisition checkpoint to consolidate (raw weights, the donor language already known)
        add CONS   "--scope joint --twin-weight 1.0 --allow-existing-language --donor-voice-dropout 0.8 ${ANC[*]}"  "joint,anchor,twin,knownlang,dvd" ;;
   C6Z) add XZ     "--scope joint --twin-weight 1.0 --exclude-donor-segments zˤ --twin-pairs $NOZ"   "joint,noanchor,twin,excluded" ;;
+  C6S) # composition control on another encoder (PARENT = its parent): the seen reference and the held-out arm
+       add A4K    "--scope joint --twin-weight 1.0"                                                  "joint,noanchor,twin"
+       add XZ     "--scope joint --twin-weight 1.0 --exclude-donor-segments zˤ --twin-pairs $NOZ"   "joint,noanchor,twin,excluded" ;;
+  C5B) # acquisition with the donor rows' voice dropped (no anchor, donor language new to the parent)
+       add DVD    "--scope joint --twin-weight 1.0 --donor-voice-dropout 0.8"                        "joint,noanchor,twin,dvd" ;;
   *) echo "unknown stage $STAGE_ID" >&2; exit 2 ;;
 esac
 WEIGHTS=ema; [[ "$STAGE_ID" == C5 ]] && WEIGHTS=raw
