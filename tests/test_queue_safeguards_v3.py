@@ -626,3 +626,29 @@ def test_second_round_review_corrections():
         run = lambda *a: subprocess.run([sys.executable, str(R9 / "qretry.py"), str(qp), "r", *a], capture_output=True, text=True)  # noqa: E731
         assert run("--override-verdict", " ", "V").returncode != 0 and run("W").returncode != 0      # empty reason; FAILED with a verdict taxonomy
         assert json.loads(qp.read_text())[0]["status"] == "FAIL"
+
+
+def test_final_checkpoint_only_touches_unstarted_trainings_and_nothing_else_in_them(tmp_path):
+    spec = importlib.util.spec_from_file_location("qsfo", R9 / "ops" / "qsave_final_only.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    base = "bash /r/v3/run_acq3_train.sh RUN /p.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --seed 1 --twin-weight 1.0"
+    assert m.rewrite(base) == base.replace("--save-every 500,1000", "--save-every 1000") + " --no-initial-save"
+    assert m.rewrite(base.replace("--steps 1000 --save-every 500,1000", "--steps 2000 --save-every 1000,2000")).count("--save-every 2000 ") == 1
+    assert m.rewrite(m.rewrite(base)) is None                                         # idempotent
+    assert m.rewrite("bash /r/acq/run_acq_eval.sh OUT CK LABEL") is None and m.rewrite(base.replace("--steps 1000", "--steps 1500")) is None   # not a training / last save is not the last step
+    q = tmp_path / "q.json"
+    entries = [{"id": "RUN", "status": "RUNNING", "command": base}, {"id": "HELD", "status": "HELD", "command": base, "held_reason": "LEDGER"}, {"id": "PEND", "status": "PENDING", "command": base},
+               {"id": "DONE", "status": "PASS", "command": base}, {"id": "EVAL", "status": "PENDING", "command": "bash /r/acq/run_acq_eval.sh OUT CK L"}, "junk"]
+    q.write_text(json.dumps(entries))
+    run = lambda *a: subprocess.run([sys.executable, str(R9 / "ops" / "qsave_final_only.py"), str(q), "disk", *a], capture_output=True, text=True)  # noqa: E731
+    assert run("--dry-run").returncode == 0 and json.loads(q.read_text()) == entries
+    assert run().returncode == 0
+    after = json.loads(q.read_text())
+    assert [e["command"] == base for e in after[:5]] == [True, False, False, True, False] and after[4] == entries[4] and after[5] == "junk"
+    assert after[1]["command_history"][0]["command"] == base and after[1]["held_reason"] == "LEDGER" and after[1]["status"] == "HELD"
+    assert len(list(tmp_path.glob("q.json.before_qsave_final_only_*"))) == 1
+    # the explicit-recipe check of the stage gates still accepts the reduced command
+    spec2 = importlib.util.spec_from_file_location("cac", R9 / "v3" / "check_arm_commands.py")
+    cac = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(cac)
+    full = after[1]["command"].replace("--seed 1", "--max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 1")
+    assert cac.problems_of({"command": full, "preflight": "DIGEST audit_ledger.py gate L S x"}, "S", "DIGEST") == []
