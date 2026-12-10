@@ -6,6 +6,7 @@ import os
 import sys
 
 path, reason, ids = sys.argv[1], sys.argv[2], set(sys.argv[3:])
+path = os.path.realpath(path)          # one lock file per queue, whatever spelling of the path is given (the worker resolves it too)
 with open(path + ".lock", "a+") as lock:
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
     q = json.load(open(path))

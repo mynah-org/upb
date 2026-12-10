@@ -71,6 +71,7 @@ def test_current_scorer_schema_is_read_with_real_reference_rates_and_unscored_to
     rec = lambda model, role, f, sym, score, status="ok": {"rec": "token", "model": model, "role": role, "filename": f, "sym": sym, "status": status,   # noqa: E731
                                                             "scores": {"zˤ|z": score} if status == "ok" else {}}
     lines = [{"rec": "file", "model": "M", "role": "upb_true_cfg2", "filename": "a", "status": "ok"}, {"rec": "spans", "model": "M", "role": "upb_true_cfg2", "filename": "a"},
+             {"rec": "file", "model": "M", "role": "upb_true_cfg2", "filename": "d", "status": "abstained_alignment"},
              rec("M", "upb_true_cfg2", "a", "zˤ", 2.0), rec("M", "upb_true_cfg2", "b", "zˤː", -1.0), rec("M", "upb_true_cfg2", "b", "z", -3.0),
              rec("M", "upb_true_cfg2", "c", "zˤ", 0.0, status="flagged_not_scored"), rec("M", "upb_true_cfg2", "c", "s", 5.0),
              rec("real_reference", "reference", "a", "zˤ", 4.0), rec("real_reference", "reference", "b", "z", -4.0)]
@@ -78,6 +79,7 @@ def test_current_scorer_schema_is_read_with_real_reference_rates_and_unscored_to
     (d / "kab_probe.json").write_text(json.dumps({"cells": {"k": {"pair": "zˤ|z", "position": "*", "novelty": "all", "calibration": "validated"}}}), encoding="utf-8")
     out = tmp_path / "t.json"
     assert xt.main(["--pairs", "zˤ|z", "--json", str(out), f"M={d}"]) == 0
+    assert json.loads(out.read_text())["systems"]["M"]["files_not_scored"] == {"abstained_alignment": 1}
     r = json.loads(out.read_text())["systems"]["M"]["zˤ|z"]
     assert r["recall"]["rate"] == 0.5 and r["recall"]["tokens"] == 2 and r["false_alarm"]["rate"] == 0.0 and r["false_alarm"]["tokens"] == 1
     assert r["real_recall"]["rate"] == 1.0 and r["real_false_alarm"]["rate"] == 0.0

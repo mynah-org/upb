@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
-"""What a queue worker of the given source WOULD do with a queue, without touching it (read-only on the queue file):
-the entries the dependency reconciliation would block or re-open, and then every entry that would become admissible
-and START, in order, assuming each started entry ends in a status its dependents do not accept (worst case for
-further blocks) or accept (worst case for further starts).
+"""What a queue worker of the given source WOULD do with a queue, without touching it (read-only on the queue file).
 
-Written after the deployment of safeguards v2 on worker 1 (2026-12-10): the first dry run listed the reconciliation
-only, and a historical entry that ACCEPTS blocked dependencies became admissible once they were blocked, and ran
-(a two-second CPU script that refused to overwrite its output). A dry run must list starts, not only status changes.
+1. `may_start`: every entry that could start under SOME combination of outcomes of the entries before it (an
+   over-approximation computed to a fixed point, not a sample of worlds): a waiting entry may end in any outcome
+   the worker can give it if it may start, stays as it is if it is HELD, and may be BLOCKED if a dependency may end
+   in a status it does not accept. `requires` items are followed with the worker's own rule on every artifact state
+   the simulated producer may end with (READY only with an `expect` spec, else UNVERIFIED; INCOMPLETE / NONE for the
+   failures); a requirement pinned to a run id or result digest of a producer that has not run can only be satisfied
+   by the recorded run. An entry absent from `may_start` cannot be launched by this worker source on this queue
+   without a human or a gate changing the queue; HELD entries are listed apart (`held`) with what releasing each one
+   could start (`may_start_if_released`).
+2. `worlds`: the concrete sequence of starts, blocks and re-opens when EVERY started entry ends the same way, for
+   each outcome the worker can produce (PASS, FAIL, INCONCLUSIVE, FAILED technical, BLOCKED by its preflight).
+3. `would_block` / `would_reopen` / `would_start`: union over the worlds (the fields of the first version).
+
+Written after the deployment of safeguards v2 on worker 1 (2026-12-10: a historical entry that ACCEPTS blocked
+dependencies became admissible once they were blocked, and ran). Version 2 after the operations review (LO-05:
+only two outcomes were simulated; LO-06: requires transitions were not).
 
 usage: qdryrun.py WORKER_SOURCE.py QUEUE.json [QUEUE.json ...]   exit 0; prints one JSON object per queue"""
 import copy
@@ -14,31 +24,102 @@ import importlib.util
 import json
 import sys
 
+OUTCOMES = {  # outcome -> fields the worker writes
+    "PASS": {"status": "PASS", "taxonomy": "PASS"},
+    "FAIL": {"status": "FAIL", "taxonomy": "FAIL"},
+    "INCONCLUSIVE": {"status": "INCONCLUSIVE", "taxonomy": "INCONCLUSIVE"},
+    "FAILED": {"status": "FAILED", "taxonomy": "TECHNICAL_FAILURE", "raw_status": "NO_RESULT"},
+    "BLOCKED": {"status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "PREFLIGHT_FAILED", "artifact_state": "NONE"},
+}
+
+
+def artifact_states(entry, outcome):
+    if outcome == "PASS":
+        return {"READY"} if entry.get("expect") else {"UNVERIFIED"}
+    if outcome == "BLOCKED":
+        return {"NONE"}
+    return {"UNVERIFIED", "INCOMPLETE"} if entry.get("expect") else {"UNVERIFIED"}
+
+
+def world(qw, queue, outcome):
+    q = copy.deepcopy(queue)
+    starts, blocked, reopened = [], [], []
+    for _ in range(2 * len(q) + 2):
+        if hasattr(qw, "quarantine_malformed"):
+            qw.quarantine_malformed(q)
+        b, u = qw.apply_reconciliation(q)
+        blocked += [e["id"] for e in b if e["id"] not in blocked]
+        reopened += [e["id"] for e in u if e["id"] not in reopened]
+        entry, hard = qw.admission(q)
+        for e, _reason in hard:
+            e["status"] = "BLOCKED"
+            blocked += [e["id"]] if e["id"] not in blocked else []
+        if entry is None:
+            if not hard:
+                break
+            continue
+        starts.append(entry["id"])
+        entry.update(OUTCOMES[outcome])
+        entry["run_id"] = f"SIMULATED-{entry['id']}"
+        entry["artifact_state"] = sorted(artifact_states(entry, outcome))[0]
+    return {"starts": starts, "blocks": blocked, "reopens": reopened}
+
+
+def may_start(qw, queue, released=()):
+    """Fixed point: ids that may start, and for every id the set of statuses it may end in."""
+    waiting = set(qw.WAITING)
+    entries = [e for e in queue if isinstance(e, dict) and isinstance(e.get("id"), str) and isinstance(e.get("status"), str)]
+    by_id = {e["id"]: e for e in entries}
+    status = {i: ("PENDING" if i in released and e["status"] == "HELD" else e["status"]) for i, e in by_id.items()}
+    ends = {i: ({s} if s not in ("PENDING", "RUNNING") else set()) for i, s in status.items()}       # HELD stays HELD
+    states = {i: ({e.get("artifact_state") or "UNKNOWN"} if status[i] not in waiting else set()) for i, e in by_id.items()}
+    for i, s in status.items():
+        if s == "RUNNING":
+            ends[i] |= set(OUTCOMES); states[i] |= set().union(*(artifact_states(by_id[i], o) for o in OUTCOMES))
+    can = set()
+
+    def req_ok(r):
+        r = {"id": r} if isinstance(r, str) else r
+        if r.get("queue"):
+            return True                                         # another queue: not simulated here, assumed satisfiable
+        p = r.get("id")
+        if p not in by_id:
+            return False
+        if r.get("run_id") or r.get("result_sha256"):           # only the recorded run can match a pin
+            e = by_id[p]
+            return status[p] not in waiting and (not r.get("run_id") or e.get("run_id") == r["run_id"]) and (not r.get("result_sha256") or e.get("result_sha256") == r["result_sha256"])
+        allow = r.get("artifact_state", "READY")
+        allow = {allow} if isinstance(allow, str) else set(allow)
+        return bool(states[p] & allow & {"READY"})              # a non-READY state is accepted only with a run-id pin
+
+    for _ in range(2 * len(by_id) + 2):
+        changed = False
+        for i, e in by_id.items():
+            if status[i] != "PENDING" and not (status[i] == "BLOCKED" and e.get("blocked_origin") == "dependency"):
+                continue
+            deps = e.get("depends", [])
+            allow = set(e.get("allow_dependency_status", qw.DEFAULT_ALLOW))
+            final = lambda d: ends[d] - waiting                 # noqa: E731
+            if all(d in by_id for d in deps) and all(final(d) & allow for d in deps) and all(req_ok(r) for r in e.get("requires", [])):
+                if i not in can:
+                    can.add(i); changed = True
+                    ends[i] |= set(OUTCOMES); states[i] |= set().union(*(artifact_states(e, o) for o in OUTCOMES))
+            if any(d in by_id and (final(d) - allow) for d in deps) and "BLOCKED" not in ends[i]:
+                ends[i].add("BLOCKED"); changed = True
+        if not changed:
+            break
+    return [e["id"] for e in entries if e["id"] in can]
+
 
 def simulate(qw, queue):
-    queue = copy.deepcopy(queue)
-    blocked, reopened, would_start = [], [], []
-    for outcome in ("FAILED", "PASS"):                      # two worst cases for what a started entry ends with
-        q = copy.deepcopy(queue)
-        starts = []
-        for _ in range(len(q) + 1):
-            b, u = qw.apply_reconciliation(q)
-            if outcome == "FAILED":
-                blocked += [e["id"] for e in b if e["id"] not in blocked]
-                reopened += [e["id"] for e in u if e["id"] not in reopened]
-            entry, hard = qw.admission(q)
-            for e, _reason in hard:
-                e["status"] = "BLOCKED"
-            if entry is None:
-                if not hard:
-                    break
-                continue
-            starts.append(entry["id"])
-            entry["status"] = outcome
-            if outcome == "FAILED":
-                entry["taxonomy"] = "TECHNICAL_FAILURE"
-        would_start += [i for i in starts if i not in would_start]
-    return {"would_block": blocked, "would_reopen": reopened, "would_start": would_start}
+    worlds = {o: world(qw, queue, o) for o in OUTCOMES}
+    union = lambda k: [i for o in OUTCOMES for i in worlds[o][k]]   # noqa: E731
+    dedup = lambda xs: list(dict.fromkeys(xs))                      # noqa: E731
+    base = may_start(qw, queue)
+    held = [e["id"] for e in queue if isinstance(e, dict) and e.get("status") == "HELD"]
+    return {"may_start": base, "held": held, "may_start_if_released": {h: [i for i in may_start(qw, queue, released=(h,)) if i not in base] for h in held},
+            "malformed": [[pos, reason] for pos, _x, reason in qw.malformed_entries(queue)] if hasattr(qw, "malformed_entries") else None,
+            "worlds": worlds, "would_block": dedup(union("blocks")), "would_reopen": dedup(union("reopens")), "would_start": dedup(union("starts"))}
 
 
 def main(argv):
@@ -48,8 +129,9 @@ def main(argv):
     for path in argv[1:]:
         queue = qw.entries_of(json.load(open(path)))
         res = simulate(qw, queue)
-        res.update({"queue": path, "running_now": [e["id"] for e in queue if e.get("status") == "RUNNING"],
-                    "pending_now": sum(e.get("status") == "PENDING" for e in queue)})
+        res.update({"queue": path, "worker_safeguards": getattr(qw, "SAFEGUARDS", None),
+                    "running_now": [e["id"] for e in queue if isinstance(e, dict) and e.get("status") == "RUNNING"],
+                    "pending_now": sum(isinstance(e, dict) and e.get("status") == "PENDING" for e in queue)})
         print(json.dumps(res, ensure_ascii=False))
     return 0
 

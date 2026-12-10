@@ -49,6 +49,21 @@ dead entry; it stalled a serial gate). `reconcile_dependencies` runs under the q
 - HELD is a decision and is never changed here, whatever its dependencies did; RUNNING and final entries are
   never changed; a dependency that is PENDING, RUNNING or HELD makes the dependent wait, not block.
 - the pass is a pure function of the queue: repeating it, or running it after a reboot, changes nothing more.
+
+Safeguards v3 (2026-12-10, operations review LO-01 / 02 / 04 / 07 / 17; not deployed until reviewed):
+- machine-level GPU mutual exclusion (`--gpu-lock FILE`, one file per machine shared by every lane): an entry is a
+  GPU job unless it says `"gpu": false`. Before an entry is marked RUNNING the worker takes a non-blocking flock on
+  the file; if another lane's job holds it the entry stays PENDING and the worker waits. The lock's file descriptor
+  is inherited by the job's processes: it stays held while ANY process of the job is alive, also after the worker
+  itself died, and is released by the kernel when the last one exits (no stale lock file to clean).
+- per-lane job lock (`<runtime>/job.lock`, same inheritance): a worker never starts an entry while a process of a
+  previous job of its lane is still alive (a child that outlived its worker); qrecover.py refuses on the same lock.
+- a dependency must be FINAL and accepted: a waiting status (PENDING / RUNNING / HELD) listed in
+  `allow_dependency_status` no longer admits the dependent (it waits).
+- an entry re-opened by the reconciliation that had been released by a serial gate goes back to HELD behind that
+  gate (as qretry.py does), never to PENDING with a stale gate marker.
+- a malformed entry (not an object, no id, no status, duplicate id) is never run and never crashes the worker: it is
+  reported (`malformed` in the heartbeat and the registry) and, when it is an object, marked BLOCKED / MALFORMED_ENTRY.
 """
 import argparse
 import datetime as dt
@@ -65,7 +80,7 @@ import time
 from pathlib import Path
 
 
-SAFEGUARDS = "upb-queue-safeguards/2 (2026-12-10)"
+SAFEGUARDS = "upb-queue-safeguards/3 (2026-12-10)"
 TERMINAL = {"PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE_HISTORY", "BLOCKED"}
 TAXONOMY = ("TECHNICAL_FAILURE", "BLOCKED", "INCONCLUSIVE", "FAIL", "PASS")
 WAITING = {"PENDING", "RUNNING", "HELD"}
@@ -249,9 +264,34 @@ def terminate_group(proc, grace=TERM_GRACE_S):
     proc.wait()
 
 
-def run_command(command, cwd, env, output, timeout_s, beat, limit_mb=None):
-    """Run one shell command in its own session. -> (returncode, killed) with killed None / TIMEOUT / RESOURCE_LIMIT."""
-    proc = subprocess.Popen(["bash", "-lc", command], cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
+def try_flock(path, note=""):
+    """Non-blocking exclusive flock on `path`. -> the open file (lock held until every copy of its descriptor is
+    closed, including the copies inherited by job processes), or None when someone else holds it. The holder's
+    description is written to `path`.holder (the lock file itself is never rewritten by a non-holder)."""
+    f = open(path, "a+")
+    try:
+        fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        f.close()
+        return None
+    try:
+        Path(str(path) + ".holder").write_text(f"{note} pid {os.getpid()} host {socket.gethostname()} since {now()}\n")
+    except Exception:
+        pass
+    return f
+
+
+def holder_of(path):
+    try:
+        return Path(str(path) + ".holder").read_text().strip()
+    except Exception:
+        return "?"
+
+
+def run_command(command, cwd, env, output, timeout_s, beat, limit_mb=None, pass_fds=()):
+    """Run one shell command in its own session. -> (returncode, killed) with killed None / TIMEOUT / RESOURCE_LIMIT.
+    `pass_fds`: lock descriptors the job's processes inherit (see safeguards v3)."""
+    proc = subprocess.Popen(["bash", "-lc", command], cwd=cwd, env=env, stdout=output, stderr=subprocess.STDOUT, start_new_session=True, pass_fds=tuple(pass_fds))
     deadline = time.monotonic() + float(timeout_s)
     killed, last_beat = None, 0.0
     while proc.poll() is None:
@@ -276,7 +316,7 @@ def run_command(command, cwd, env, output, timeout_s, beat, limit_mb=None):
     return proc.returncode, killed
 
 
-def run_entry(entry, args, beat):
+def run_entry(entry, args, beat, pass_fds=()):
     run_id = f"{entry['id']}-{dt.datetime.now().strftime('%Y%m%dT%H%M%SZ')}"
     run_dir = args.runtime / "runs" / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -303,7 +343,7 @@ def run_entry(entry, args, beat):
             provenance.update({"source_identity_manifest": str(manifest), "source_identity_command": source_identity_cmd})
             with open(run_dir / "preflight.log", "w") as plog:
                 plog.write(f"$ {source_identity_cmd}\n\n"); plog.flush()
-                source_identity_rc, skilled = run_command(source_identity_cmd, str(args.coord), env, plog, entry.get("source_identity_timeout_s", 120), beat)
+                source_identity_rc, skilled = run_command(source_identity_cmd, str(args.coord), env, plog, entry.get("source_identity_timeout_s", 120), beat, pass_fds=pass_fds)
             output.write(f"SOURCE_IDENTITY rc={source_identity_rc} killed={skilled} (preflight.log)\n"); output.flush()
             if source_identity_rc != 0 or skilled:
                 provenance.update({"finished_at": now(), "returncode": None, "timed_out": False, "killed": None,
@@ -321,14 +361,14 @@ def run_entry(entry, args, beat):
                 if source_identity_rc is not None:
                     plog.write("\n")
                 plog.write(f"$ {pre}\n\n"); plog.flush()
-                preflight_rc, pkilled = run_command(pre, str(args.coord), env, plog, entry.get("preflight_timeout_s", 1800), beat)
+                preflight_rc, pkilled = run_command(pre, str(args.coord), env, plog, entry.get("preflight_timeout_s", 1800), beat, pass_fds=pass_fds)
             output.write(f"PREFLIGHT rc={preflight_rc} killed={pkilled} (preflight.log)\n"); output.flush()
             if preflight_rc != 0 or pkilled:
                 provenance.update({"finished_at": now(), "returncode": None, "timed_out": False, "killed": None, "preflight_rc": preflight_rc, "status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "PREFLIGHT_FAILED", "artifact_state": "NONE", "result_file": None, "result_sha256": None, "gpu_after": gpu_snapshot(), "note": "preflight failed: main command not started"})
                 atomic_write(run_dir / "provenance.json", provenance)
                 return "BLOCKED", run_id, None, provenance
         output.write("$ " + command + "\n\n"); output.flush()
-        returncode, killed = run_command(command, str(args.coord), env, output, entry.get("timeout_s", 1800), beat, entry.get("max_gpu_memory_mb"))
+        returncode, killed = run_command(command, str(args.coord), env, output, entry.get("timeout_s", 1800), beat, entry.get("max_gpu_memory_mb"), pass_fds=pass_fds)
     result_path = Path(interpolate(entry.get("result_file", "{run_dir}/results.json"), ctx))
     result = read_result(result_path)
     stale = result_path.exists() and result_path.stat().st_mtime < t_start - 1
@@ -342,7 +382,7 @@ def run_entry(entry, args, beat):
         with open(run_dir / "verify.log", "w") as vlog:
             vcmd = " ".join(shlex.quote(str(x)) for x in (sys.executable, VERIFY, run_dir, spec_path, "--out", verify_report))
             vlog.write(f"$ {vcmd}\n\n"); vlog.flush()
-            vrc, vkilled = run_command(vcmd, str(args.coord), env, vlog, entry.get("expect_timeout_s", 1800), beat)
+            vrc, vkilled = run_command(vcmd, str(args.coord), env, vlog, entry.get("expect_timeout_s", 1800), beat, pass_fds=pass_fds)
         verified = (vrc == 0 and not vkilled)
     status, taxonomy = classify(entry, result, returncode, killed, stale, verified)
     if verified is None:
@@ -362,7 +402,36 @@ def run_entry(entry, args, beat):
 
 
 def _index(entries):
-    return {x.get("id"): x for x in entries if isinstance(x, dict)}
+    return {x.get("id"): x for x in entries if isinstance(x, dict) and isinstance(x.get("id"), str)}
+
+
+def malformed_entries(queue):
+    """[(position, entry, reason)] of entries that must never run: not an object, no string id, no status, or an id
+    already used by an earlier entry (the later one is the malformed one)."""
+    out, seen = [], set()
+    for pos, x in enumerate(queue):
+        if not isinstance(x, dict):
+            out.append((pos, x, "not an object")); continue
+        if not isinstance(x.get("id"), str) or not x["id"]:
+            out.append((pos, x, "no id")); continue
+        if x["id"] in seen:
+            out.append((pos, x, f"duplicate id {x['id']}")); continue
+        seen.add(x["id"])
+        if not isinstance(x.get("status"), str) or not x["status"]:
+            out.append((pos, x, "no status"))
+    return out
+
+
+def quarantine_malformed(queue):
+    """Mark malformed objects BLOCKED / MALFORMED_ENTRY in place (once). -> [(position, id or None, reason)] newly marked
+    or unmarkable. A marked entry is not PENDING for anything; an entry that is not an object is only reported."""
+    out = []
+    for pos, x, reason in malformed_entries(queue):
+        if isinstance(x, dict):
+            x.update({"status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "MALFORMED_ENTRY", "artifact_state": "NONE", "blocked_origin": "malformed",
+                      "blocked_reason": f"malformed entry: {reason}", "blocked_at": now()})
+        out.append((pos, x.get("id") if isinstance(x, dict) else None, reason))
+    return out
 
 
 def requirement_check(req, local, other_cache):
@@ -428,8 +497,9 @@ def reconcile_dependencies(queue):
     """Pure: -> (to_block: [(entry, fields)], to_unblock: [entry]) so that, once applied, no PENDING entry sits behind
     a dependency that can no longer satisfy it and no dependency-blocked entry stays blocked after its dependencies
     recovered. Computed to a fixed point on private copies of the statuses; the queue is not modified."""
-    by_id = _index(queue)
-    status = {i: e.get("status", "PENDING") for i, e in by_id.items()}
+    bad = {id(x) for _, x, _ in malformed_entries(queue)}
+    by_id = _index([x for x in queue if id(x) not in bad])
+    status = {i: e["status"] for i, e in by_id.items()}
     origin = {i: e.get("blocked_origin") for i, e in by_id.items()}
     block, unblock = {}, {}
     for _ in range(2 * len(by_id) + 2):                         # each entry can change at most twice (see tests)
@@ -470,23 +540,31 @@ def apply_reconciliation(queue, host=None):
         entry.setdefault("block_history", []).append({**{k: entry.get(k) for k in BLOCK_FIELDS}, "unblocked_at": now()})
         for k in BLOCK_FIELDS:
             entry.pop(k, None)
-        entry["status"] = "PENDING"
+        gate = entry.pop("gate", None)
+        if isinstance(gate, str) and gate.startswith("released_by_gate:"):
+            # released by a serial gate before it was blocked: back behind that gate, which releases it again when the
+            # machine is free (PENDING with a stale marker could start next to another lane's job)
+            entry["status"], entry["held_reason"] = "HELD", gate.split(":", 1)[1]
+        else:
+            entry["status"] = "PENDING"
     return [e for e, _ in to_block], to_unblock
 
 
 def admission(queue):
     """-> (first admissible PENDING entry or None, [(entry, reason)] entries that can never run -> BLOCKED)."""
-    statuses = {x["id"]: x.get("status", "PENDING") for x in queue}
-    local = _index(queue)
+    bad = {id(x) for _, x, _ in malformed_entries(queue)}
+    local = _index([x for x in queue if id(x) not in bad])
+    statuses = {i: x["status"] for i, x in local.items()}
     other_cache, blocked = {}, []
     for entry in queue:
-        if entry.get("status") != "PENDING":
+        if id(entry) in bad or entry.get("status") != "PENDING":
             continue
         deps = entry.get("depends", [])
         missing = [d for d in deps if d not in statuses]
         if missing:
             blocked.append((entry, f"dependency {missing} does not exist in this queue")); continue
-        if not all(statuses.get(d) in set(entry.get("allow_dependency_status", DEFAULT_ALLOW)) for d in deps):
+        # a dependency must be FINAL and accepted: a waiting status in the allow-list does not admit (safeguards v3)
+        if not all(statuses[d] not in WAITING and statuses[d] in _accepted(entry) for d in deps):
             continue
         verdicts = [requirement_check(r, local, other_cache) for r in entry.get("requires", [])]
         bad = [r for v, r in verdicts if v == "BLOCKED"]
@@ -514,6 +592,7 @@ def main():
     ap.add_argument("--python", default=sys.executable)
     ap.add_argument("--poll-s", type=float, default=10)
     ap.add_argument("--max-runtime-s", type=float, default=43200)
+    ap.add_argument("--gpu-lock", type=Path, default=None, help="machine-wide lock file shared by every lane; an entry is a GPU job unless it says \"gpu\": false")
     args = ap.parse_args()
     args.runtime.mkdir(parents=True, exist_ok=True)
     singleton = acquire_singleton([args.runtime / "worker.lock", str(args.queue.resolve()) + ".worker.lock"])  # noqa: F841 (held for the process lifetime)
@@ -523,27 +602,51 @@ def main():
     def beat(state="IDLE", pid=None, entry_id=None):
         try:
             (args.runtime / "heartbeat").write_text(now() + "\n")
-            atomic_write(args.runtime / "heartbeat.json", {"at": now(), "state": state, "entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "safeguards": SAFEGUARDS})
+            atomic_write(args.runtime / "heartbeat.json", {"at": now(), "state": state, "entry": entry_id or beat.entry, "child_pid": pid, "worker_pid": os.getpid(), "safeguards": SAFEGUARDS,
+                                                           "waiting": beat.waiting})
         except Exception:
             pass
-    beat.entry = None
+    beat.entry, beat.waiting = None, None
     beat()
     print(f"{now()} queue worker {args.worker} pid {os.getpid()} {SAFEGUARDS} queue {args.queue}", flush=True)
+    reported_malformed = set()
     while time.monotonic() - started < args.max_runtime_s:
+        locks, waiting = [], None
         with QueueLock(args.queue):
             container = load_queue(args.queue)
             queue = entries_of(container)
+            malformed = quarantine_malformed(queue)
             dep_blocked, dep_unblocked = apply_reconciliation(queue, socket.gethostname())
             entry, blocked = admission(queue)
             for b, reason in blocked:
                 b.update({"status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "NOT_ADMITTED", "artifact_state": "NONE", "blocked_reason": reason, "blocked_at": now(), "worker_host": socket.gethostname()})
             if entry is not None:
+                # locks first, RUNNING after: an entry is never marked RUNNING while a process of a previous job of this
+                # lane is alive, or (GPU jobs) while another lane's job holds the machine's GPU
+                job = try_flock(args.runtime / "job.lock", f"lane {args.worker} entry {entry['id']}")
+                if job is None:
+                    waiting, entry = f"a process of a previous job of this lane is still alive ({holder_of(args.runtime / 'job.lock')})", None
+                else:
+                    locks.append(job)
+                    if args.gpu_lock is not None and entry.get("gpu", True) is not False:
+                        gpu = try_flock(args.gpu_lock, f"lane {args.worker} entry {entry['id']}")
+                        if gpu is None:
+                            waiting, entry = f"GPU held by {holder_of(args.gpu_lock)}", None
+                            locks.pop().close()
+                        else:
+                            locks.append(gpu)
+            if entry is not None:
                 entry["status"] = "RUNNING"; entry["started_at"] = now(); entry["worker_host"] = socket.gethostname()
                 if not entry.get("expect"):
                     entry["dispatch_warning"] = "no expect spec: artifact completeness not verified (artifact_state UNVERIFIED; cannot satisfy requires READY)"
-            if entry is not None or blocked or dep_blocked or dep_unblocked:
+            new_malformed = [m for m in malformed if (m[0], m[2]) not in reported_malformed]
+            if entry is not None or blocked or dep_blocked or dep_unblocked or new_malformed:
                 save_queue(args.queue, container)
         atomic_write(args.runtime / "queue.json", container)
+        for pos, mid, reason in new_malformed:
+            reported_malformed.add((pos, reason))
+            append_jsonl(ledger, {"experiment": mid, "position": pos, "status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "MALFORMED_ENTRY", "artifact_state": "NONE", "reason": reason, "at": now(), "safeguards": SAFEGUARDS})
+        beat.waiting = waiting
         for b in dep_blocked:
             append_jsonl(ledger, {"experiment": b["id"], "status": "BLOCKED", "taxonomy": "BLOCKED", "raw_status": "DEPENDENCY_NOT_SATISFIED", "artifact_state": "NONE",
                                   "blocked_kind": b.get("blocked_kind"), "blocked_by": b.get("blocked_by"), "reason": b.get("blocked_reason"), "at": now(), "safeguards": SAFEGUARDS})
@@ -557,10 +660,13 @@ def main():
             continue
         beat.entry = entry["id"]
         try:
-            status, run_id, result, provenance = run_entry(entry, args, beat)
+            status, run_id, result, provenance = run_entry(entry, args, beat, pass_fds=[f.fileno() for f in locks])
         except Exception as exc:
             status, run_id, result = "FAILED", None, None
             provenance = {"finished_at": now(), "result_sha256": None, "returncode": None, "taxonomy": "TECHNICAL_FAILURE", "raw_status": "WORKER_EXCEPTION", "artifact_state": "NONE", "error": f"{type(exc).__name__}: {exc}"}
+        finally:
+            for f in locks:                                 # the worker's copies; a surviving job process keeps its own
+                f.close()
         beat.entry = None
         update = {"status": status, "run_id": run_id, "finished_at": provenance["finished_at"], "result_sha256": provenance.get("result_sha256"), "returncode": provenance.get("returncode"),
                   "raw_status": provenance.get("raw_status"), "taxonomy": provenance.get("taxonomy"), "artifact_state": provenance.get("artifact_state")}

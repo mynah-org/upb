@@ -67,8 +67,43 @@ def test_any_final_status_that_the_entry_does_not_accept_is_a_dead_dependency(tm
     for final in ("FAILED", "BLOCKED", "INCONCLUSIVE", "FAIL", "TIMEOUT"):
         q = tmp_path / f"{final}.json"
         q.write_text(json.dumps([{"id": "DEP", "status": final},
-                                 {"id": "WAITS", "status": "PENDING", "gate": "released_by_gate:SERIAL", "depends": ["DEP"]},
+                                 {"id": "WAITS", "status": "PENDING", "gate": "released_by_gate:SERIAL", "depends": ["DEP"], "allow_dependency_status": ["PASS"]},
                                  {"id": "NEXT", "status": "HELD", "held_reason": "SERIAL"}]))
         order = tmp_path / f"order_{final}.json"
         order.write_text(json.dumps([[str(q), "WAITS"], [str(q), "NEXT"]]))
         assert "released NEXT" in run(order), final
+
+
+def test_without_an_allow_list_the_gate_uses_the_workers_default(tmp_path):
+    """Operations review LO-19: the gate assumed [PASS] where the worker accepts FAIL / INCONCLUSIVE / COMPLETE_*: an
+    entry the worker WILL run was counted dead and the next one released beside it. The two lists are the same now."""
+    import re
+    worker = (GATE.parents[3] / "scripts" / "queue_worker.py").read_text()
+    lists = [json.loads(re.search(r"^DEFAULT_ALLOW = (\[.*\])$", src, re.M).group(1)) for src in (worker, GATE.read_text())]
+    assert lists[0] == lists[1] and "INCONCLUSIVE" in lists[0] and "FAILED" not in lists[0]
+    for final, dead in (("FAILED", True), ("BLOCKED", True), ("INCONCLUSIVE", False), ("FAIL", False)):
+        q = tmp_path / f"{final}.json"
+        q.write_text(json.dumps([{"id": "DEP", "status": final},
+                                 {"id": "WAITS", "status": "PENDING", "gate": "released_by_gate:SERIAL", "depends": ["DEP"]},
+                                 {"id": "NEXT", "status": "HELD", "held_reason": "SERIAL"}]))
+        order = tmp_path / f"order_{final}.json"
+        order.write_text(json.dumps([[str(q), "WAITS"], [str(q), "NEXT"]]))
+        assert ("released NEXT" in run(order)) == dead, final      # not dead: the worker will run WAITS, the machine is busy
+
+
+def test_a_second_gate_on_the_same_order_file_refuses(tmp_path):
+    """Audit NA-I12a: two gate instances (cron @reboot beside a hand-started one) could each release an entry."""
+    import time
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([{"id": "RUN", "status": "RUNNING"}, {"id": "X", "status": "HELD", "held_reason": "SERIAL"}]))
+    order = tmp_path / "order.json"
+    order.write_text(json.dumps([[str(q), "X"]]))
+    first = subprocess.Popen([sys.executable, str(GATE), str(order), "--tick", "1"], stdout=subprocess.PIPE, text=True)
+    try:
+        time.sleep(1.0)
+        second = subprocess.run([sys.executable, str(GATE), str(order), "--once"], capture_output=True, text=True)
+        assert second.returncode == 3 and "another serial gate" in second.stdout
+        assert json.loads(q.read_text())[1]["status"] == "HELD"
+    finally:
+        first.kill(); first.wait()
+    assert subprocess.run([sys.executable, str(GATE), str(order), "--once"], capture_output=True, text=True).returncode == 0   # the lock died with the first

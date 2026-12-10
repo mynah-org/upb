@@ -102,18 +102,23 @@ def _panel_ids(d, rel):
 
 
 def _tokens(d):
-    """(inventory, legacy): the model's token records as {(file, symbol)}, whatever their scoring status. The current
-    scorer writes one record per text token (the inventory is the panel's, identical for every model); the earlier
-    one wrote one record per (scored token, pair), so its inventory is a subset. Scored records must carry numeric
-    scores / a boolean verdict."""
-    inv, legacy = set(), None
+    """(inventory, legacy, files): the model's token records as {(file, symbol)}, whatever their scoring status, and
+    for the current schema the scorer's verdict per generated file ({file: status}). The current scorer writes one
+    record per text token of every file it could align; a file whose generated audio it could not align or map
+    (`abstained_*`) has a file record and NO token records. The earlier scorer wrote one record per (scored token,
+    pair), so its inventory is a subset. Scored records must carry numeric scores / a boolean verdict."""
+    inv, legacy, files = set(), None, {}
     with open(os.path.join(d, "kab_tokens.jsonl"), encoding="utf-8") as f:
         for line in f:
             t = json.loads(line)
             if legacy is None:
                 legacy = "rec" not in t
-            if t.get("role") == "reference" or t.get("rec") not in (None, "token"):
-                continue                                   # reference speech and non-token records (file summaries)
+            if t.get("role") == "reference":
+                continue                                   # reference speech
+            if t.get("rec") == "file":
+                files[t["filename"]] = str(t.get("status"))
+            if t.get("rec") not in (None, "token"):
+                continue                                   # non-token records (file summaries, spans)
             if "rec" in t:
                 if t.get("status") == "ok" and (not t.get("scores") or not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in t["scores"].values())):
                     raise ValueError("scored token with non-numeric or missing scores")
@@ -122,7 +127,46 @@ def _tokens(d):
                 if t.get("judged_marked") is not None and not isinstance(t["judged_marked"], bool):
                     raise ValueError("legacy token with a non-boolean verdict")
                 inv.add((t["filename"], str(t.get("phone")).replace("ː", "")))
-    return inv, bool(legacy)
+    return inv, bool(legacy), files
+
+
+def token_identity(inv, legacy, files, rinv, rlegacy, rfiles):
+    """Problems of an evaluation's token inventory against the reference's. Both in the current schema: every panel
+    file has a file record in both; the files the scorer aligned in BOTH carry exactly the same (file, symbol)
+    records; a file without token records must be one the scorer abstained on (its tokens are then missing from every
+    rate: reported, see `abstained`). With an earlier-schema side only inclusion can be checked."""
+    if not inv:
+        return ["tokens: no token record"]
+    if legacy or rlegacy:
+        ok = inv <= rinv if legacy and not rlegacy else rinv <= inv if rlegacy and not legacy else bool(inv & rinv)
+        return [] if ok else [f"tokens: {len(inv - rinv)} (file, symbol) records are not in the reference's inventory ({'earlier' if legacy else 'current'} schema against {'earlier' if rlegacy else 'current'})"]
+    problems = []
+    if set(files) != set(rfiles):
+        problems.append(f"tokens: file records differ from the reference's ({len(set(files) ^ set(rfiles))} files)")
+    silent = sorted(f for f, st in files.items() if st == "ok" and not any(x[0] == f for x in inv))
+    if silent:
+        problems.append(f"tokens: {len(silent)} files marked ok carry no token record")
+    both = {f for f in files if files[f] == "ok" and rfiles.get(f) == "ok"}
+    a, b = {x for x in inv if x[0] in both}, {x for x in rinv if x[0] in both}
+    if a != b:
+        problems.append(f"tokens: {len(a ^ b)} (file, symbol) records differ from the reference's on files both scorings aligned")
+    stray = {x[0] for x in inv} - {f for f, st in files.items() if st == "ok"}
+    if stray:
+        problems.append(f"tokens: token records for {len(stray)} files the scorer did not mark ok")
+    return problems
+
+
+def abstained(d):
+    """{status: count} of generated files the Kabyle scorer did not score (current schema; {} for the earlier one).
+    Their tokens are in no recall / false-alarm rate: a model whose output cannot be aligned loses its worst files."""
+    out = {}
+    try:
+        for st in _tokens(d)[2].values():
+            if st != "ok":
+                out[st] = out.get(st, 0) + 1
+    except Exception:
+        pass
+    return out
 
 
 def _targets(d, rel):
@@ -173,10 +217,7 @@ def identity_problems(d: str, ref: str) -> list[str]:
     for name, rel in (("kab", "kab/results.json"), ("host", "host/results.json"), ("kabvoice", "kabvoice/results.json"), ("preserve", "preserve/recognition_input.json")):
         same(f"{name} panel", lambda x, rel=rel: _panel_ids(x, rel))
     try:
-        (inv, legacy), (rinv, rlegacy) = _tokens(d), _tokens(ref)
-        ok = inv == rinv if legacy == rlegacy and not legacy else (inv <= rinv if legacy and not rlegacy else rinv <= inv if rlegacy and not legacy else bool(inv & rinv))
-        if not inv or not ok:
-            problems.append(f"tokens: {len(inv - rinv)} (file, symbol) records are not in the reference's inventory ({'earlier' if legacy else 'current'} schema against {'earlier' if rlegacy else 'current'})")
+        problems += token_identity(*_tokens(d), *_tokens(ref))
     except Exception as exc:
         problems.append(f"tokens: {type(exc).__name__}: {exc}")
     same("host targets", lambda x: _targets(x, "h1_host_scores.json"))
@@ -205,7 +246,8 @@ def main(argv: list[str]) -> int:
     status = "FAILED" if not dirs or any(per.values()) else ("COMPLETE" if ref is not None else "INCOMPLETE_NO_REFERENCE")
     import time
     res = {"schema": "upb-readout-check/2", "status": status, "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-           "reference": ref, "sizes": sizes, "directories": per}
+           "reference": ref, "sizes": sizes, "directories": per,
+           "kab_files_not_scored": {d: abstained(d) for d in dirs}}       # their tokens are in no rate (survivors only): read beside every recall
     tmp = out + ".tmp"
     with open(tmp, "w") as f:
         json.dump(res, f, indent=1, ensure_ascii=False)

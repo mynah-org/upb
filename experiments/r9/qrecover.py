@@ -8,10 +8,19 @@ Per interrupted entry (the interruption is recorded in the entry's `interruption
   journalled evaluator (r3)      PENDING; unparseable trailing journal lines are cut (original kept beside it)
   plain trainer (upbn/train.py)  PENDING with `--resume` on the newest checkpoint whose file matches the sha256
                                  of its index; config and telemetry of the interrupted part are copied beside them
+  revision-3 acquisition trainer PENDING, output left in place: its launcher (v3/run_acq3_train.sh) continues from
+  (v3/run_acq3_train.sh)         the lexically last checkpoint by itself (bit-exact on the CPU, ledger NA-D07). That
+                                 checkpoint is verified here against the sha256 of its index first; if it does not
+                                 match (or has no index), the whole partial output is moved aside and the entry
+                                 starts again. No checkpoint yet: left in place, the launcher moves it aside.
   anything else under runs/X/Y   the partial output directory is MOVED aside (`_interrupted_<stamp>`), PENDING
   anything else                  PENDING, output untouched
 
-usage: qrecover.py QUEUE.json REASON [--dry-run]"""
+Refused (exit 4, queue untouched) while a job of the lane is alive although its worker is not (qlive.py: the lane's
+job lock, or the process group of the last child in the heartbeat): the entry would be started a second time.
+Exit 3: a worker holds the queue (nothing to recover). The queue path is resolved first (one lock file per queue).
+
+usage: qrecover.py QUEUE.json REASON [--dry-run] [--runtime DIR] [--runs DIR]"""
 import fcntl
 import hashlib
 import json
@@ -21,9 +30,14 @@ import shutil
 import sys
 import time
 
-path, reason, dry = sys.argv[1], sys.argv[2], "--dry-run" in sys.argv[3:]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import qlive  # noqa: E402
+
+path, reason, dry = os.path.realpath(sys.argv[1]), sys.argv[2], "--dry-run" in sys.argv[3:]
+opt = lambda name, default: sys.argv[sys.argv.index(name) + 1] if name in sys.argv[3:] else default  # noqa: E731
 stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
-RUNS = "/home/gabriele/fable-upb-staging/regression/upb_native_r9/runs/"
+RUNS = os.path.join(opt("--runs", "/home/gabriele/fable-upb-staging/regression/upb_native_r9/runs"), "")
+RUNTIME = opt("--runtime", qlive.runtime_of(path))
 
 
 def sha256(p):
@@ -75,7 +89,12 @@ with open(path + ".worker.lock", "a+") as wl:
     try:
         fcntl.flock(wl.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
-        sys.exit(f"a worker holds {path}.worker.lock: queue not touched")
+        print(f"a worker holds {path}.worker.lock: queue not touched", file=sys.stderr)
+        sys.exit(3)
+    alive = qlive.alive_reasons(RUNTIME)
+    if alive:
+        print(f"a job of this lane is alive without its worker ({'; '.join(alive)}): queue not touched", file=sys.stderr)
+        sys.exit(4)
     with open(path + ".lock", "a+") as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
         q = json.load(open(path))
@@ -108,6 +127,22 @@ with open(path + ".worker.lock", "a+") as wl:
                 e.setdefault("command_before_resume", cmd)
                 e["command"] = re.sub(r" --resume \S+", "", cmd) + f" --resume {ck}"
                 action = f"trainer resumes from {os.path.basename(ck)}"
+            elif "/v3/run_acq3_train.sh" in cmd and out and os.path.isdir(out):
+                cks = sorted(n for n in os.listdir(out) if re.fullmatch(r"checkpoint_\d+\.pt", n))
+                if not cks:
+                    action = "revision-3 trainer: no checkpoint yet, output left in place (the launcher moves it aside and starts again)"
+                else:
+                    last = f"{out}/{cks[-1]}"
+                    try:
+                        good = json.load(open(last[:-3] + ".json")).get("full_sha256") == sha256(last)
+                    except Exception:
+                        good = False
+                    if good:
+                        action = f"revision-3 trainer: the launcher continues from {cks[-1]} (digest verified against its index)"
+                    else:
+                        if not dry:
+                            os.rename(out, f"{out}_interrupted_{stamp}")
+                        action = f"revision-3 trainer: {cks[-1]} does not match its index: partial output moved aside ({out}_interrupted_{stamp}), starts again"
             elif out.startswith(RUNS) and out[len(RUNS):].strip("/").count("/") >= 1 and os.path.isdir(out):
                 if not dry:
                     os.rename(out, f"{out}_interrupted_{stamp}")

@@ -8,6 +8,8 @@ When the export holds the real recordings of the panel sentences, the probe's ra
 system (ceiling of recall and floor of false alarm of this probe on these sentences).
 `--against REF`: paired differences (system minus REF) of recall and of false alarm over the sentences both systems
 hold, bootstrap over those sentences. An interval that contains 0 is not equivalence.
+Generated files the scorer could not align or map carry no token: they are counted per system (`files_not_scored`)
+and printed, because every rate is then a rate over the surviving sentences.
 
 usage: xz_table.py [--pairs 'zˤ|z,sˤ|s'] [--against LABEL] [--json OUT.json] LABEL=DIR [LABEL=DIR ...]"""
 from __future__ import annotations
@@ -26,6 +28,7 @@ def load(d: str) -> tuple[dict, dict, dict]:
     of the scorer are read, as in v3/split_table.py: only scored tokens count (status ok / flags present)."""
     new = lambda: defaultdict(lambda: {"marked": defaultdict(list), "plain": defaultdict(list)})  # noqa: E731
     toks, real = new(), new()
+    not_scored: dict = {}
     for line in open(f"{d}/kab_tokens.jsonl", encoding="utf-8"):
         if not line.strip():
             continue
@@ -35,6 +38,8 @@ def load(d: str) -> tuple[dict, dict, dict]:
             if t.get("judged_marked") is not None and t.get("flags", "present") == "present":
                 dst[t["pair"]][t["member"]][t["filename"]].append(1.0 if t["judged_marked"] else 0.0)
             continue
+        if t.get("rec") == "file" and t.get("role") != "reference" and t.get("status") != "ok":
+            not_scored[str(t.get("status"))] = not_scored.get(str(t.get("status")), 0) + 1
         if t.get("rec") != "token" or t.get("status") != "ok":
             continue
         sym = t["sym"].replace("ː", "")
@@ -46,7 +51,11 @@ def load(d: str) -> tuple[dict, dict, dict]:
     for c in json.load(open(f"{d}/kab_probe.json", encoding="utf-8"))["cells"].values():
         if c["position"] == "*" and c["novelty"] == "all":
             cal.setdefault(c["pair"], set()).add(c["calibration"])
+    load.not_scored[d] = not_scored
     return toks, real, {p: ("validated" if s == {"validated"} else "/".join(sorted(s))) for p, s in cal.items()}
+
+
+load.not_scored = {}
 
 
 def rate(by_item: dict, items: list[str]) -> float | None:
@@ -107,7 +116,10 @@ def main(argv: list[str]) -> int:
         return 2
     res: dict = {"schema": "upb-xz-table/1", "pairs": pairs, "against": against, "systems": {}}
     for lab, (toks, real, cal) in data.items():
-        res["systems"][lab] = {}
+        ns = load.not_scored.get(dict(systems)[lab]) or {}
+        res["systems"][lab] = {"files_not_scored": ns}
+        if ns:                                                  # their tokens are in no rate below: the model's worst sentences are missing from it
+            print(f"{lab:22s} files the scorer could not score (their tokens are in NO rate): {ns}")
         for p in pairs:
             status = cal.get(p, "absent")
             if status != "validated":

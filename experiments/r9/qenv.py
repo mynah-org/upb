@@ -9,6 +9,7 @@ import re
 import sys
 
 path, reason, assign, ids = sys.argv[1], sys.argv[2], sys.argv[3], set(sys.argv[4:])
+path = os.path.realpath(path)          # one lock file per queue, whatever spelling of the path is given (the worker resolves it too)
 if not re.fullmatch(r"[A-Z_][A-Z0-9_]*=[A-Za-z0-9_./:-]*", assign):
     sys.exit("assignment must be NAME=VALUE without quotes, spaces or braces")
 with open(path + ".lock", "a+") as lock:

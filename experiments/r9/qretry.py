@@ -7,6 +7,7 @@ import os
 import sys
 
 path, reason, ids = sys.argv[1], sys.argv[2], set(sys.argv[3:])
+path = os.path.realpath(path)          # one lock file per queue, whatever spelling of the path is given (the worker resolves it too)
 with open(path + ".lock", "a+") as lock:
     fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
     q = json.load(open(path))
@@ -21,10 +22,10 @@ with open(path + ".lock", "a+") as lock:
         if len(hist) >= 2:
             sys.exit(f"{e['id']} already retried twice")
         keep = ("status", "run_id", "returncode", "raw_status", "started_at", "finished_at", "taxonomy")
-        hist.append({**{k: e.get(k) for k in keep}, "retry_reason": reason})
-        for k in keep[1:] + ("result_sha256", "artifact_state"):
-            e.pop(k, None)
-        for k in ("blocked_reason", "blocked_origin", "blocked_kind", "blocked_by", "blocked_at", "preflight_rc", "killed"):
+        more = ("result_sha256", "artifact_state", "killed", "verified", "verify_report", "preflight_rc", "source_identity_rc", "error", "note",
+                "blocked_reason", "blocked_origin", "blocked_kind", "blocked_by", "blocked_at")
+        hist.append({**{k: e.get(k) for k in keep}, **{k: e[k] for k in more if k in e}, "retry_reason": reason})   # the whole previous outcome
+        for k in keep[1:] + more:
             e.pop(k, None)
         gate = e.pop("gate", None)
         if gate and gate.startswith("released_by_gate:"):

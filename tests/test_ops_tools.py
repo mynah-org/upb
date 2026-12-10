@@ -142,7 +142,9 @@ def _eval_dir(d, n=4):                                                          
     for rel in ("kab/results.json", "host/results.json", "kabvoice/results.json", "preserve/recognition_input.json"):
         (d / rel).write_text(json.dumps(recs))
     (d / "results.json").write_text(json.dumps({"status": "COMPLETE", "scorer_rc": {"kab_probe": 0, "h1_host": 0, "h1_kabvoice": 0}}))
-    (d / "kab_tokens.jsonl").write_text("".join(json.dumps({"rec": "token", "role": "m", "filename": "f", "sym": "q", "status": "ok", "scores": {"q|k": 1.0}}) + "\n" for _ in range(120)))
+    # as the scorer writes it: one file record per generated file, then its token records
+    (d / "kab_tokens.jsonl").write_text(json.dumps({"rec": "file", "role": "m", "filename": "f", "status": "ok"}) + "\n"
+                                        + "".join(json.dumps({"rec": "token", "role": "m", "filename": "f", "sym": "q", "status": "ok", "scores": {"q|k": 1.0}}) + "\n" for _ in range(120)))
     (d / "kab_probe.json").write_text(json.dumps({"cells": {"c": {}}}))
     sc = {"records": [{"text_id": f"t{i}", "targets": {"3": {"status": "ok", "scores": {"q|k": 1.0}}}} for i in range(n)]}
     (d / "h1_host_scores.json").write_text(json.dumps(sc)); (d / "h1_kabvoice_scores.json").write_text(json.dumps(sc))
@@ -281,3 +283,25 @@ def test_budget_guard_authorised_ceiling_file_raises_the_ceiling_with_a_margin_a
     for bad in ('{"ceiling_h": 99}', '{"ceiling_h": 99, "authorised": " "}', "not json"):                        # an invalid authorisation never raises the ceiling
         auth.write_text(bad)
         assert bg.main(args, ceiling_file=str(auth)) == 4 and json.loads(out.read_text())["ceiling_h"] == 26
+
+
+def test_token_identity_accounts_for_files_the_scorer_abstained_on():
+    """Own finding of 2026-12-10 17:00: the check assumed one token inventory for every model, but the scorer writes
+    no token record for a generated file it cannot align. A valid evaluation of a model with such files was refused.
+    Identity now: same file records; identical tokens on the files both scorings aligned; nothing unaccounted."""
+    spec = importlib.util.spec_from_file_location("readout_check", V3 / "readout_check.py")
+    rc = importlib.util.module_from_spec(spec); spec.loader.exec_module(rc)
+    rfiles = {"a": "ok", "b": "ok", "c": "abstained_unmapped"}
+    rinv = {("a", "q"), ("a", "k"), ("b", "z")}
+    ident = lambda inv, files: rc.token_identity(inv, False, files, rinv, False, rfiles)   # noqa: E731
+    assert ident(set(rinv), dict(rfiles)) == []
+    assert ident({("a", "q"), ("a", "k")}, {**rfiles, "b": "abstained_alignment"}) == []            # b not aligned for this model: accounted
+    assert ident({("b", "z")}, {**rfiles, "a": "abstained_alignment"}) == []
+    assert any("no token record" in p for p in ident(set(), dict(rfiles)))
+    assert any("file records differ" in p for p in ident(set(rinv), {"a": "ok", "b": "ok"}))        # a panel file is missing altogether
+    assert any("marked ok carry no token" in p for p in ident({("a", "q"), ("a", "k")}, dict(rfiles)))   # b ok but its tokens are gone
+    assert any("differ from the reference" in p for p in ident({("a", "q"), ("b", "z")}, dict(rfiles)))  # a token dropped from an aligned file
+    assert any("differ from the reference" in p for p in ident(rinv | {("a", "x")}, dict(rfiles)))        # a token invented
+    assert any("did not mark ok" in p for p in ident(rinv | {("c", "q")}, dict(rfiles)))                  # tokens for an abstained file
+    # an earlier-schema side: inclusion only, as before
+    assert rc.token_identity({("a", "q")}, True, {}, rinv, False, rfiles) == [] and rc.token_identity({("z", "q")}, True, {}, rinv, False, rfiles) != []
