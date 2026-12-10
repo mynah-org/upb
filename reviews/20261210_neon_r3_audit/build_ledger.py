@@ -366,7 +366,7 @@ add("OWN-21", OWN, "stage preparation 15:45", "MEDIUM", "check", "The preflight 
     "stage_smoke_check.py, run_acq3_stage_smoke.sh (76a98f7)", [SS + "test_expected_paths_pass", SS + "test_inactive_or_wrong_paths_fail", AL + "test_a_stage_inherits_the_blocking_findings_and_evidence_of_the_stages_it_includes"], [], ["TESTS-WORKER", "TESTS-REPO"])
 add("OWN-22", OWN, "ledger edit 15:50", "MEDIUM", "process", "While editing the ledger source a finding (OWN-20) was dropped by a text replacement; the ledger still reported itself consistent.",
     "VERIFIED", [], "Caught before any commit by the finding count (116 instead of 117); restored from the committed source. A test now compares the ledger with every committed version of itself: an id that ever existed must still be there.",
-    "PENDING_COMMIT", [AL + "test_no_finding_ever_disappears_from_the_ledger"], [], ["TESTS-REPO"])
+    "c43da85", [AL + "test_no_finding_ever_disappears_from_the_ledger"], [], ["TESTS-REPO"])
 
 STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER]
 STAGE_INCLUDES = {C1: [R10, LATER], C2: [C1], C3: [C2], C4: [R10, LATER], C5: [C3]}

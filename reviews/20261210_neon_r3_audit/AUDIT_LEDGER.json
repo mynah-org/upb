@@ -11,7 +11,7 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "PENDING"
+  "repo_commit": "c43da85"
  },
  "stages": [
   "R10_RELEASE",
@@ -3060,7 +3060,7 @@
    "status": "VERIFIED",
    "blocks": [],
    "verification": "Caught before any commit by the finding count (116 instead of 117); restored from the committed source. A test now compares the ledger with every committed version of itself: an id that ever existed must still be there.",
-   "patch": "PENDING_COMMIT",
+   "patch": "c43da85",
    "regression_tests": [
     "tests/test_audit_ledger.py::test_no_finding_ever_disappears_from_the_ledger"
    ],
