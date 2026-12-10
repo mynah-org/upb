@@ -194,6 +194,36 @@ class UPBEncoder(nn.Module):
         self.cfg.profiles[language] = dict(profile) if profile else dict(v3.NULL_PROFILE)
         return len(self.cfg.languages)
 
+    def atomic_keys_of(self, texts: list[str]) -> list[str]:
+        """Stress-free segment keys of `texts`, in first-seen order, exactly as featurize_texts looks them up."""
+        out: dict[str, None] = {}
+        for t in texts:
+            for tok in v2.segment_utterance(t, self.cfg.segmenter):
+                out.setdefault(_strip_stress(tok.text)[1], None)
+        return list(out)
+
+    def add_segments(self, segments: list[str]) -> list[str]:
+        """Atomic arm only (revision 5, audit ledger OWN-28): append one vocabulary row per segment the vocabulary
+        does not have, in the given order. A new row is a COPY of the <unk> row, i.e. of the row the segment used until
+        now, so the encoder's output for every text is bit-identical right after the extension (the extension changes
+        what CAN be learned, not what the parent computes). Existing rows and ids are untouched. Must be called before
+        the optimiser is built (as add_language without an optimiser). -> the segments actually added."""
+        if self.arm != "atomic_fixed":
+            raise ValueError("add_segments is defined for the atomic arm only")
+        new = [x for x in dict.fromkeys(segments) if x and x not in self.seg_to_id]
+        if not new:
+            return []
+        old = self.atomic.weight.detach()
+        grown = nn.Embedding(old.shape[0] + len(new), old.shape[1], padding_idx=PAD).to(old.device, old.dtype)
+        with torch.no_grad():
+            grown.weight[:old.shape[0]] = old
+            grown.weight[old.shape[0]:] = old[UNK].unsqueeze(0).expand(len(new), -1)
+        self.atomic = grown
+        for x in new:
+            self.seg_to_id[x] = len(self.cfg.atomic_vocab) + 2
+            self.cfg.atomic_vocab.append(x)
+        return new
+
     # ------------------------------------------------------------------ featurisation
 
     def featurize_texts(self, texts: list[str], languages: list[str | None] | None = None,

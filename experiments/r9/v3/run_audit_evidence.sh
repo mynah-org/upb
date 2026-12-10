@@ -39,6 +39,16 @@ MUT = {  # name: (text to replace, replacement, tests that must fail)
 if "c_history" in src:      # revision 4 text: two sites of the revision-3 mutations read differently there (same mutations)
     MUT["history_noise_ignored"] = ("    if history_noise > 0 and model.training:\n        history = normalized", "    if False:\n        history = normalized", "history_noise_touches_inputs_only")
     MUT["contrast_keeps_voice_always"] = ("    keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)\n    c_history, c_rms", "    keep_voice = torch.ones(B, dtype=torch.bool)\n    c_history, c_rms", "contrast_respects_voice_dropout")
+# revision 5: mutations of the encoder's vocabulary extension (file upbn/encoder.py), when the revision has it
+enc_path = f"{w}/upbn/encoder.py"
+enc_src = open(enc_path).read()
+ENC_MUT = {
+ "atomic_new_rows_random": ("            grown.weight[old.shape[0]:] = old[UNK].unsqueeze(0).expand(len(new), -1)", "            pass", "atomic_extension_keeps_the_parent_function"),
+ "atomic_old_rows_lost": ("            grown.weight[:old.shape[0]] = old\n", "            grown.weight[:old.shape[0]] = old * 0.5\n", "atomic_extension_keeps_the_parent_function"),
+ "atomic_ids_shifted": ("            self.seg_to_id[x] = len(self.cfg.atomic_vocab) + 2", "            self.seg_to_id[x] = len(self.cfg.atomic_vocab) + 1", "atomic_extension"),
+ "atomic_vocab_not_recorded": ("            self.cfg.atomic_vocab.append(x)", "            self.cfg.atomic_vocab.append(x) if False else None", "atomic_extension"),
+ "atomic_extension_on_any_arm": ('        if self.arm != "atomic_fixed":\n            raise ValueError("add_segments is defined for the atomic arm only")', "        pass", "atomic_extension_survives_a_checkpoint"),
+}
 mut = {}
 for name, (a, b, k) in MUT.items():
     if name.startswith("contrast_history_noise") and "c_history" not in src:
@@ -49,6 +59,14 @@ for name, (a, b, k) in MUT.items():
     r = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests/test_objective3.py", "-k", k, "-p", "no:cacheprovider"], cwd=w, capture_output=True, text=True)
     mut[name] = "DETECTED" if r.returncode == 1 and " failed" in r.stdout else "NOT_DETECTED"
 open(f"{w}/upbn/objective3.py", "w").write(src)
+if "def add_segments" in enc_src:
+    for name, (a, b, k) in ENC_MUT.items():
+        if enc_src.count(a) != 1:
+            mut[name] = "MUTATION_SITE_NOT_FOUND"; continue
+        open(enc_path, "w").write(enc_src.replace(a, b))
+        r = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests/test_objective3.py", "-k", k, "-p", "no:cacheprovider"], cwd=w, capture_output=True, text=True)
+        mut[name] = "DETECTED" if r.returncode == 1 and " failed" in r.stdout else "NOT_DETECTED"
+    open(enc_path, "w").write(enc_src)
 ok = rc == "0" and not failed and len(passed) > 0 and all(v == "DETECTED" for v in mut.values())
 res = {"schema": "upb-audit-test-evidence/1", "status": "COMPLETE" if ok else "FAILED", "where": "worker", "sources_digest": digest,
        "passed": passed, "failed": failed, "pytest_rc": int(rc), "mutations": mut}

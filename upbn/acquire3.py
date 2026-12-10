@@ -76,6 +76,9 @@ def parse(argv=None) -> argparse.Namespace:
     p.add_argument("--replay-dev-manifest", type=Path, required=True)
     p.add_argument("--replay-languages", default="en,it,hi,xh,yo,sw,cs")
     p.add_argument("--exclude-donor-segments", default="")
+    p.add_argument("--atomic-add-donor-segments", action="store_true",
+                   help="atomic encoder only: give every segment of the donor rows USED for training (after --exclude-donor-segments and the row cap) "
+                        "its own vocabulary row, copied from <unk>; an excluded (held-out) segment stays <unk>")
     p.add_argument("--max-donor-rows", type=int, default=0)
     p.add_argument("--max-replay-rows", type=int, default=0)
     p.add_argument("--max-dev-rows", type=int, default=0, help="0 = the full dev sets (200 donor rows, all replay rows); "
@@ -416,6 +419,26 @@ def main(argv=None) -> int:
             raise SystemExit(f"{a.donor_language} is already a language of the parent (--allow-existing-language to continue it)")
         if not language_known:
             enc.add_language(a.donor_language, init_from=init or None, profile=profile)
+    # revision 5 (ledger OWN-28): the atomic control of the composition stage. Without it every new donor segment is the
+    # one <unk> row and a seen segment cannot be told from a held-out one. Resume: the checkpoint's vocabulary already
+    # holds the rows (nothing is added twice).
+    atomic_added = None
+    if a.atomic_add_donor_segments:
+        if enc.arm != "atomic_fixed":
+            raise SystemExit("--atomic-add-donor-segments is for a parent with the atomic encoder")
+        if a.donor_share <= 0:
+            raise SystemExit("--atomic-add-donor-segments needs donor rows (a replay-only run would add rows that are never trained)")
+        donor_keys = enc.atomic_keys_of([r["ipa"] for r in donor_raw])
+        if any(v2.base_segment_key(k).replace("ː", "") in excl for k in donor_keys):
+            raise SystemExit("an excluded segment is still in the donor rows")
+        if a.resume:
+            atomic_added = ck["config"].get("atomic_segments_added")
+            if not atomic_added or any(k not in enc.seg_to_id for k in atomic_added):
+                raise SystemExit("--resume with --atomic-add-donor-segments: the run being continued did not extend the vocabulary (or not with these rows)")
+        else:
+            atomic_added = enc.add_segments(donor_keys)
+            if not atomic_added:
+                raise SystemExit("--atomic-add-donor-segments: the parent's vocabulary already holds every donor segment; nothing to add")
 
     teacher = None
     if use_anchor:
@@ -426,6 +449,10 @@ def main(argv=None) -> int:
         t_enc = fresh_encoder(pck["cpe_config"], t_cpe_state).to(device)
         if a.donor_language not in t_enc.cfg.languages:
             t_enc.add_language(a.donor_language, init_from=init or None, profile=profile)
+        if a.atomic_add_donor_segments:                        # same ids as the student; rows = the parent's <unk>: the teacher's function is the parent's
+            t_enc.add_segments([k for k in enc.cfg.atomic_vocab if k not in t_enc.seg_to_id])
+            if list(t_enc.cfg.atomic_vocab) != list(enc.cfg.atomic_vocab):
+                raise SystemExit("anchor teacher and student disagree on the atomic vocabulary")
         if list(t_enc.cfg.languages) != list(enc.cfg.languages):
             raise SystemExit("anchor teacher and student disagree on the language list")
         for p in list(t_model.parameters()) + list(t_enc.parameters()):
@@ -516,6 +543,7 @@ def main(argv=None) -> int:
         "feature_version": parent_cfg.get("feature_version"), "kind": "donor_admission",
         "sources": {f"upbn/{n}": T.sha256(HERE / n) for n in ("acquire3.py", "objective3.py", "acquire.py", "train.py",
                                                              "encoder.py", "schema_v3.py", "phonetics_v2.py")},
+        **({"atomic_segments_added": atomic_added, "atomic_vocab_size": len(enc.cfg.atomic_vocab)} if atomic_added else {}),
         "donor_rows": len(donor), "donor_seconds": float(sum(float(r.get("duration") or 0) for r in donor)),
         "donor_speakers": len({str(r["speaker"]) for r in donor}), "donor_rows_removed_excluded": removed,
         "excluded_segments": sorted(excl), "contrast_rows": len(contrast_rows), "replay_rows": len(replay),

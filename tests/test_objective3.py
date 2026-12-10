@@ -559,3 +559,65 @@ def test_torn_last_log_line_is_set_aside_and_a_torn_middle_line_stops(tmp_path):
     bad.write_text('{"step": 1}\n{"step": 2\n{"step": 3}\n')
     with pytest.raises(SystemExit):
         truncate_log(bad, 3)
+
+
+# --- revision 5: atomic vocabulary extension (audit ledger OWN-28) ----------------------------------------------------
+
+def _atomic_world():
+    torch.manual_seed(0)
+    enc = UPBEncoder.build_for_corpus("atomic_fixed", ROWS, seed=7, d_model=D, d_enc=32, lang_rank=4)
+    with torch.no_grad():
+        for p in enc.parameters():
+            p.add_(torch.randn_like(p) * 0.05)
+        enc.atomic.weight[0].zero_()
+    enc.eval()
+    return enc
+
+
+def test_atomic_extension_keeps_the_parent_function_and_separates_seen_from_held_out():
+    """Without the extension every new donor segment is the single <unk> row: a seen segment cannot be told from a
+    held-out one and the margin compares <unk> with the plain twin. With it: each given segment gets its own row, copied
+    from <unk> (the encoder's output for EVERY text is bit-identical right after the extension), old rows and ids are
+    untouched, a segment that was not given stays <unk>, and after training-like changes the rows are independent."""
+    enc = _atomic_world()
+    seen, held, known = "aqsˤa", "azˤa", ROWS[0]["ipa"]
+    lang = ["en"]
+    before = {t: enc.encode_texts([t], lang)[0].clone() for t in (seen, held, known)}
+    old_weight, old_ids, n_old = enc.atomic.weight.detach().clone(), dict(enc.seg_to_id), len(enc.cfg.atomic_vocab)
+    assert "q" not in enc.seg_to_id and "sˤ" not in enc.seg_to_id and "zˤ" not in enc.seg_to_id
+    assert enc.featurize_texts([seen], lang)["stats"]["atomic_unknown"] == 2
+    added = enc.add_segments(enc.atomic_keys_of([seen]))
+    assert added == ["q", "sˤ"] and enc.cfg.atomic_vocab[-2:] == ["q", "sˤ"] and len(enc.cfg.atomic_vocab) == n_old + 2      # "a" was known: not added again
+    assert all(enc.seg_to_id[k] == v for k, v in old_ids.items()) and torch.equal(enc.atomic.weight[:old_weight.shape[0]], old_weight)
+    assert torch.equal(enc.atomic.weight[enc.seg_to_id["q"]], old_weight[1]) and torch.equal(enc.atomic.weight[enc.seg_to_id["sˤ"]], old_weight[1])   # copies of <unk> (id 1)
+    for t in (seen, held, known):
+        assert torch.equal(enc.encode_texts([t], lang)[0], before[t]), t                       # function parity at the moment of the extension
+    st = enc.featurize_texts([seen, held], lang * 2)["stats"]
+    assert st["atomic_unknown"] == 1                                                             # only the held-out zˤ is still <unk>
+    assert enc.add_segments(["q", "sˤ"]) == []                                                    # idempotent
+    with torch.no_grad():                                                                         # what training does: the rows move apart
+        enc.atomic.weight[enc.seg_to_id["q"]] += 1.0
+    assert not torch.equal(enc.encode_texts([seen], lang)[0], before[seen])
+    assert torch.equal(enc.encode_texts([held], lang)[0], before[held]) and torch.equal(enc.encode_texts([known], lang)[0], before[known])
+    # gradient reaches the new rows and not the others' rows through them
+    enc.train(); enc.cfg.unk_dropout = 0.0
+    enc.zero_grad(); enc.encode_texts([seen], lang)[0].sum().backward()
+    g = enc.atomic.weight.grad
+    assert float(g[enc.seg_to_id["q"]].abs().sum()) > 0 and float(g[enc.seg_to_id["sˤ"]].abs().sum()) > 0 and float(g[1].abs().sum()) == 0   # <unk> itself untouched by a text without unknowns
+
+
+def test_atomic_extension_survives_a_checkpoint_and_is_refused_on_other_encoders():
+    enc = _atomic_world()
+    enc.add_segments(["q", "sˤ"])
+    with torch.no_grad():
+        enc.atomic.weight[enc.seg_to_id["q"]] += 0.5
+    again = fresh_encoder(copy.deepcopy(enc.cfg.to_json()), copy.deepcopy(enc.state_dict()))   # what a checkpoint load does
+    again.eval()
+    assert again.seg_to_id == enc.seg_to_id and torch.equal(again.atomic.weight, enc.atomic.weight)
+    assert torch.equal(again.encode_texts(["aqsˤa"], ["en"])[0], enc.encode_texts(["aqsˤa"], ["en"])[0])
+    parent = _atomic_world()                                     # the parent's own configuration is not touched by a student's extension
+    assert "q" not in parent.seg_to_id
+    for arm in ("flat_v2", "hybrid_v3"):
+        other = UPBEncoder.build_for_corpus(arm, ROWS, seed=7, d_model=D, d_enc=32, lang_rank=4)
+        with pytest.raises(ValueError):
+            other.add_segments(["q"])
