@@ -136,6 +136,27 @@ def break_replay_only(d):
         t["donor_passes"] = 1
 
 
+def break_empty_joint_log(d):
+    d["tel_j"] = []
+
+
+def break_empty_replay_only_log(d):
+    d["tel_z"] = []
+
+
+def break_short_log(d):
+    d["tel_a"], d["tel_b"] = d["tel_a"][:5], d["tel_b"][:5]
+
+
+def break_missing_group_norms(d):
+    for t in d["tel_j"]:
+        del t["grad_norm_by_group"]
+
+
+def break_small_term_drift(d):
+    d["tel_b"][4]["eos"] += 5e-7                     # above 3 x the 1e-7 floor (the first v2 floor, 1e-6, let it pass)
+
+
 def break_two_runs_only(d):
     d["c6"], d["tel_c"] = d["c6"][:1], d["tel_c"][:1]
 
@@ -143,7 +164,9 @@ def break_two_runs_only(d):
 @pytest.mark.parametrize("mutation", [break_flow_generator, break_ema, break_adam, break_opt_step, break_cuda_state, break_weight,
                                       break_anchor, break_frames, break_units, break_scope, break_dead_group,
                                       break_post_resume_loss, break_distill_cadence, break_ema_weight_key, break_joint,
-                                      break_replay_only, break_two_runs_only])
+                                      break_replay_only, break_two_runs_only, break_empty_joint_log,
+                                      break_empty_replay_only_log, break_short_log, break_missing_group_norms,
+                                      break_small_term_drift])
 def test_every_silent_failure_is_caught(mutation):
     d = data()
     mutation(d)

@@ -61,3 +61,14 @@ def test_missing_queue_file_is_an_empty_lane(tmp_path):
     order = tmp_path / "order.json"
     order.write_text(json.dumps([[str(tmp_path / "absent.json"), "Y"], [str(q), "X"]]))
     assert "released X" in run(order)
+
+
+def test_any_final_status_that_the_entry_does_not_accept_is_a_dead_dependency(tmp_path):
+    for final in ("FAILED", "BLOCKED", "INCONCLUSIVE", "FAIL", "TIMEOUT"):
+        q = tmp_path / f"{final}.json"
+        q.write_text(json.dumps([{"id": "DEP", "status": final},
+                                 {"id": "WAITS", "status": "PENDING", "gate": "released_by_gate:SERIAL", "depends": ["DEP"]},
+                                 {"id": "NEXT", "status": "HELD", "held_reason": "SERIAL"}]))
+        order = tmp_path / f"order_{final}.json"
+        order.write_text(json.dumps([[str(q), "WAITS"], [str(q), "NEXT"]]))
+        assert "released NEXT" in run(order), final

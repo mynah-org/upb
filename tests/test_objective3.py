@@ -442,3 +442,17 @@ def test_resume_validation_compares_the_options_as_given():
     assert A3.options_diff(stored, A3.parse(argv + ["--stop-at", "3", "--resume", "x.pt"])) == {}     # not experiment-defining
     assert A3.options_diff(stored, A3.parse(argv[:-2] + ["--twin-weight", "0.5"])) == {"twin_weight": (1.0, 0.5)}
     assert "options" in A3.options_diff(None, a)
+
+
+def test_torn_last_log_line_is_set_aside_and_a_torn_middle_line_stops(tmp_path):
+    # second review 2026-12-10: a power cut during an append leaves half a line; the restart must not crash on it
+    log = tmp_path / "progress.jsonl"
+    log.write_text('{"step": 0, "x": 1}\n{"step": 3, "x": 2}\n{"step": 6, "x"')
+    assert truncate_log(log, 3) == 1
+    assert log.read_text() == '{"step": 0, "x": 1}\n{"step": 3, "x": 2}\n'
+    assert (tmp_path / "progress.jsonl.after_step_000003").read_text() == '{"step": 6, "x"\n'
+    assert A3.read_jsonl(log) == ([{"step": 0, "x": 1}, {"step": 3, "x": 2}], [])
+    bad = tmp_path / "bad.jsonl"
+    bad.write_text('{"step": 1}\n{"step": 2\n{"step": 3}\n')
+    with pytest.raises(SystemExit):
+        truncate_log(bad, 3)

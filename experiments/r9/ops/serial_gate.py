@@ -42,7 +42,8 @@ def runnable(entry, queue) -> bool:
 def dead(entry, queue) -> bool:
     """A dependency ended in a status the entry does not accept: it can never run as it stands."""
     by_id = {e["id"]: e["status"] for e in queue}
-    return any(by_id.get(d) in ("FAILED", "BLOCKED", None) and by_id.get(d) not in entry.get("allow_dependency_status", ["PASS"])
+    live = ("PENDING", "RUNNING", "HELD")                    # anything else is an outcome; if not accepted, it is final
+    return any(by_id.get(d) not in live and by_id.get(d) not in entry.get("allow_dependency_status", ["PASS"])
                for d in entry.get("depends", []))
 
 

@@ -62,3 +62,41 @@ preflight, before any experiment. Fix: the checkpoint stores the locked options 
 (`config.options`) and the validation compares those; a checkpoint without the record is refused. Regression test
 added (45 tests pass on the worker CPU). Failed attempts moved aside; smoke retried behind the serial gate (1 of
 2), CPU experiments restarted on both workers.
+
+## 13:10 UTC — second independent review (`LUNA_SECOND_REVIEW.md`, prompt `PROMPT_LUNA.md`) and gates so far
+
+Read-only review of the corrected code by a second external model, asked to judge the fixes and the new code
+without deferring to the first reviewer or to me. Its verdict: **not releasable yet**. Each point checked here.
+
+Gates that had passed before its report, on the code of commit 8237090 (kept as evidence, superseded below):
+CPU resume experiment `RESUME_BIT_EXACT_ON_CPU` on both parents (straight rerun bit-identical at steps 3 and 6;
+stopped + resumed bit-identical in model, encoder, EMA, optimiser, generators, sampler, every logged term,
+evaluations, provenance) and smoke v2 COMPLETE on the flat parent (resume differences 3e-8 / 1.2e-7 against a
+spread of 1e-6 among three straight runs; fixed-weight identity error 5e-8; both joint paths active). So the GPU
+differences seen in the morning are run-to-run arithmetic, not a state that is not restored.
+
+| Second-review point | My verification | Action |
+|---|---|---|
+| Smoke v2: an empty joint / replay-only log satisfies `all(...)` | CONFIRMED (harness). In practice those logs hold 2 records, but the check did not require it | every log must hold exactly its expected steps; an empty log fails the identity and the group checks; `resume_exact` also needs equal step-3 states and equal terms. 5 new mutation tests (22 in all) |
+| Smoke term floor 1e-6 looser than the stated 1e-7 | CONFIRMED | 1e-7 |
+| Resume from `checkpoint_000000.pt` is not equivalent to a straight run: the checkpoint was saved before the post-evaluation seeding | CONFIRMED by reading (trainer; inherited order). Matters for a power cut before the first later checkpoint, which the new launcher would resume from step 0 | step-0 checkpoint written after the seeding |
+| A torn last line in a JSONL log crashes the restart | CONFIRMED (trainer; my `truncate_log` parsed every line) | a torn last line is set aside with the lines beyond the checkpoint; a malformed line elsewhere stops the run; test |
+| CPU experiment does not compare the whole payload | CONFIRMED (harness) | compares step, encoder configuration, clip statistics, provenance, optimiser parameter mapping, the stored configuration except the run-naming fields, every logged field except the wall clock, and fails on any payload key it does not compare. Re-run on both parents. Its other request (single thread) is not adopted: the 12-thread rerun was bit-identical, which is the control the experiment needs |
+| Writes atomic but not durable; `smoke.json` not atomic | CONFIRMED | fsync of file and directory for JSON and checkpoints; atomic smoke report |
+| Dependents of a dependency that ended in any non-accepted status stay PENDING (`queue_worker.py`) | CONFIRMED, and the reviewer judges my decision not to change the worker "not justified" | the serial gate now treats every final non-accepted status as dead (test over five statuses), so no machine stalls behind one. The worker itself is still unchanged: it is the shared coordinator under which jobs are running, and the remaining effect is an entry that stays PENDING and visible, not a wrong result. **Open decision for the owner**: patch the worker at a quiet moment |
+| The control arm has no EMA readout | CONFIRMED (already listed) | added when the arms are re-queued |
+| Historical control command not in its bundle | checked on the worker: A0K = base options + `--donor-share 0 --batch-size 4` with revision-2 defaults (multiplier 4), EMA parent: equal to the bridge control | none |
+| D-03 / F03 / F22 "partial" | agreed, fixed by the first row | — |
+| D-07 "partial" | agreed, fixed by the torn-log row | — |
+| D-11 / F11 "not fixed" (one-off rewire helper) | the helper is a record of a one-off action | it now refuses to run |
+| F02 / F24: with capped recordings excluded, the content column and the unit weighting | CONFIRMED, **still open**: the reuse table's content PER under `--no-capped` includes capped items, and `d` is unit-weighted while edited / control are pair-weighted. Standard-mode tables are unaffected | recorded as an open readout limit; `--no-capped` content columns are not to be cited |
+| F32: interpolation writes its compatibility report before validating alphas | CONFIRMED, harmless (no checkpoint is written) | left as is |
+| F08, F13 rejections | the second reviewer agrees with both | — |
+
+Agreement between the two reviewers and my reading: the loss-weight handling, the corrected contrast and anchor
+mathematics and the history noise are correct in the acquisition trainer; neither found a defect in the forward /
+backward computation after the margin-units fix.
+
+Superseding gates on the final code (commit of this entry): CPU experiments `HYBRID2` / `FLAT2` with the full
+comparison; smokes `R9e-ACQ3-SMOKE2-HYBRID` (worker 1), `R9f-ACQ3-SMOKE3-FLAT-W1` (worker 1, the machine and parent
+of the bridge), `R9f-ACQ3-SMOKE3-FLAT` (worker 2). `R9d-ACQ3-SMOKE-FLAT1` ran across a deployment and is not counted.

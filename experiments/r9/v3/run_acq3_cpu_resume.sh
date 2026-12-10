@@ -41,20 +41,32 @@ def compare(x, y):
     fx, fy = x.get("rng_flow"), y.get("rng_flow")
     out["rng_flow_equal"] = (fx is None) == (fy is None) and (fx is None or torch.equal(fx, fy))
     out["sampler_equal"] = json.dumps(x["acq_sampler"], sort_keys=True, default=str) == json.dumps(y["acq_sampler"], sort_keys=True, default=str)
+    # the rest of the payload (second review 2026-12-10): step, encoder configuration, clip statistics, provenance,
+    # optimiser parameter mapping, and the stored configuration except the fields that name the run or the resume
+    canon = lambda v: json.dumps(v, sort_keys=True, default=str)  # noqa: E731
+    run_only = ("out", "resume", "stop_at", "resumes")
+    cfg = lambda c: {k: v for k, v in c["config"].items() if k not in run_only}  # noqa: E731
+    out["payload_keys_equal"] = set(x) == set(y)
+    out["rest_equal"] = {k: canon(x.get(k)) == canon(y.get(k)) for k in ("step", "schema", "cpe_config", "clip_stats", "parent", "completed_passes", "exposure_rows", "sampler_order", "sampler_pos")}
+    out["config_differences"] = sorted(k for k in set(cfg(x)) | set(cfg(y)) if canon(cfg(x).get(k)) != canon(cfg(y).get(k)))
+    out["optimizer_param_mapping_equal"] = [g["params"] for g in x["optimizer"]["param_groups"]] == [g["params"] for g in y["optimizer"]["param_groups"]]
+    compared = {"model", "cpe", "ema", "optimizer", "rng_cpu", "rng_python", "rng_flow", "rng_cuda", "acq_sampler", "config", *out["rest_equal"]}
+    out["payload_keys_not_compared"] = sorted(set(x) - compared)
     out["bit_identical"] = (all(out[k] == 0.0 for k in ("model", "cpe", "ema", "optimizer_state")) and out["optimizer_groups_equal"]
-                            and out["rng_cpu_equal"] and out["rng_python_equal"] and out["rng_flow_equal"] and out["sampler_equal"])
+                            and out["rng_cpu_equal"] and out["rng_python_equal"] and out["rng_flow_equal"] and out["sampler_equal"]
+                            and out["payload_keys_equal"] and all(out["rest_equal"].values()) and not out["config_differences"]
+                            and out["optimizer_param_mapping_equal"] and not out["payload_keys_not_compared"])
     return out
 
 tel = lambda d: [json.loads(l) for l in open(d + "/train_telemetry.jsonl")]
-terms = ("total", "flow", "flow_diag", "flow_distill", "eos", "twin", "twin_gap", "anchor_z", "anchor_eos", "loss")
+terms = None                                                 # every logged field except the wall clock
 def tel_diff(x, y):
     x, y = {t["step"]: t for t in x}, {t["step"]: t for t in y}
     if set(x) != set(y):
         return {"steps_differ": [sorted(x), sorted(y)]}
     out = {}
-    for k in terms:
-        vals = [(x[s].get(k), y[s].get(k)) for s in x]
-        out[k] = float("inf") if any((u is None) != (v is None) for u, v in vals) else max([abs(u - v) for u, v in vals if u is not None] or [0.0])
+    for k in sorted({k for t in list(x.values()) + list(y.values()) for k in t} - {"elapsed_s", "step"}):
+        out[k] = 0.0 if all(json.dumps(x[s].get(k), sort_keys=True) == json.dumps(y[s].get(k), sort_keys=True) for s in x) else 1.0
     return out
 
 res = {"device": "cpu", "threads": torch.get_num_threads(),

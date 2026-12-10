@@ -10,7 +10,8 @@ bridge arm's path); Z two steps of the joint scope without donor rows (the bridg
 Resume (GPU): equal generator states (byte for byte), sampler, optimiser step counts and groups; tensor differences
 of model, encoder, EMA and optimiser moments within 3 x the largest difference among the straight runs (floor 1e-7)
 AND below a fixed share (5 %) of one learning-rate step; post-resume differences of every logged term within
-3 x the rerun differences (floor 1e-6). There is no absolute "close enough" branch. Bit-exactness is reported
+3 x the rerun differences (floor 1e-7). Every run's log must hold exactly its expected steps: an empty or short log
+is a failure, never a vacuous pass. There is no absolute "close enough" branch. Bit-exactness is reported
 (`resume_exact`) and is decided on the CPU by run_acq3_cpu_resume.sh, which is a separate gate.
 
 Corrected paths really active in A: the logged flow loss equals p_equal * flow_diag (+ flow_distill on the steps
@@ -78,14 +79,21 @@ def term_diff(tx: list[dict], ty: list[dict], after: int = 0) -> float:
 
 def flow_identity_error(tel: list[dict], p_equal: float, distill_weight: float) -> float:
     """max |flow - (p_equal * flow_diag + distill_weight * flow_distill)|: zero only at log-variance exactly 0."""
-    return max(abs(t["flow"] - (p_equal * t["flow_diag"] + (distill_weight * t["flow_distill"] if t["flow_distill"] is not None else 0.0)))
-               for t in tel)
+    return max([abs(t["flow"] - (p_equal * t["flow_diag"] + (distill_weight * t["flow_distill"] if t["flow_distill"] is not None else 0.0)))
+                for t in tel] or [float("inf")])           # an empty log proves nothing
 
 
 def gradient_groups_ok(tel: list[dict], cfg: dict) -> bool:
+    """Every logged step carries the group norms, for exactly the trainable groups, each non-zero. No record, or a
+    record without the norms, is a failure (an empty log satisfied the first version: second review 2026-12-10)."""
     want = set(cfg["trainable_by_group"])
-    return all(set(t["grad_norm_by_group"]) == want and all(v > 0 for v in t["grad_norm_by_group"].values())
-               for t in tel if t.get("grad_norm_by_group") is not None) and "flow_objective" not in want
+    return (bool(tel) and "flow_objective" not in want
+            and all(isinstance(t.get("grad_norm_by_group"), dict) and set(t["grad_norm_by_group"]) == want
+                    and all(v > 0 for v in t["grad_norm_by_group"].values()) for t in tel))
+
+
+def steps_of(tel: list[dict]) -> list[int]:
+    return [t.get("step") for t in tel]
 
 
 def judge(d: dict) -> dict:
@@ -112,16 +120,19 @@ def judge(d: dict) -> dict:
     caps = {"model": LR_SHARE * d["lr_backbone"], "cpe": LR_SHARE * d["lr_encoder"], "ema": LR_SHARE * d["lr_encoder"]}
     c["resume_lr_caps"] = caps
     within = lambda k, noise_key: c[f"resume_{k}_max_abs_diff"] <= 3 * max(c[noise_key], 1e-7)  # noqa: E731
+    c["telemetry_complete"] = (steps_of(d["tel_a"]) == [1, 2, 3, 4, 5, 6] and steps_of(d["tel_b"]) == [1, 2, 3, 4, 5, 6]
+                               and all(steps_of(t) == [1, 2, 3, 4, 5, 6] for t in d["tel_c"])
+                               and steps_of(d["tel_j"]) == [1, 2] and steps_of(d["tel_z"]) == [1, 2])
     c["resume_exact"] = (all(c[f"resume_{k}_max_abs_diff"] == 0 for k in PARTS) and c["resume_optimizer_max_abs_diff"] == 0
-                         and c["resume_states_equal"] and c["resume_optimizer_structure_equal"])
+                         and c["resume_states_equal"] and c["resume_optimizer_structure_equal"]
+                         and c["stopped_step3_states_equal"] and c["post_resume_terms_max_abs_diff"] == 0)
     c["resume_equals_rerun"] = (
         c["resume_states_equal"] and c["rerun_states_equal"] and c["stopped_step3_states_equal"]
         and c["resume_optimizer_structure_equal"] and len(straight) >= 3
         and all(within(k, f"rerun_{k}_max_abs_diff") for k in PARTS)
         and c["resume_optimizer_max_abs_diff"] <= 3 * max(c["rerun_optimizer_max_abs_diff"], 1e-7)
         and all(c[f"resume_{k}_max_abs_diff"] < caps[k] for k in PARTS)
-        and c["post_resume_terms_max_abs_diff"] <= 3 * max(c["rerun_terms_max_abs_diff"], 1e-6)
-        and c["telemetry_steps"]["A"] == c["telemetry_steps"]["B"])
+        and c["post_resume_terms_max_abs_diff"] <= 3 * max(c["rerun_terms_max_abs_diff"], 1e-7))
 
     # corrected paths really active (run A)
     cfg, tel = d["cfg_a"], d["tel_a"]
@@ -147,14 +158,15 @@ def judge(d: dict) -> dict:
     cj, cz = d["cfg_j"], d["cfg_z"]
     layers = {f"layer_{i:02d}" for i in range(24)}
     c["joint_scope_groups"] = sorted(set(cj["trainable_by_group"]) - layers)
-    c["joint_twin_path_ok"] = (layers <= set(cj["trainable_by_group"]) and {"flow_net", "out_eos", "input_linear", "upb_encoder"} <= set(cj["trainable_by_group"])
+    c["joint_twin_path_ok"] = (len(d["tel_j"]) == 2 and layers <= set(cj["trainable_by_group"]) and {"flow_net", "out_eos", "input_linear", "upb_encoder"} <= set(cj["trainable_by_group"])
                                and "flow_objective" not in cj["trainable_by_group"] and gradient_groups_ok(d["tel_j"], cj)
-                               and all(t.get("twin") is not None and t["twin_frames"] == 1.0 for t in d["tel_j"]))
-    c["joint_replay_only_path_ok"] = (cz["donor_rows_per_step"] == 0 and cz["trainable_by_group"] == cj["trainable_by_group"]
+                               and all(t.get("twin") is not None and t.get("twin_frames") == 1.0 and t.get("twin_scale") == d["p_equal"]
+                                       for t in d["tel_j"]))
+    c["joint_replay_only_path_ok"] = (len(d["tel_z"]) == 2 and cz["donor_rows_per_step"] == 0 and cz["trainable_by_group"] == cj["trainable_by_group"]
                                       and gradient_groups_ok(d["tel_z"], cz)
-                                      and all("twin" not in t and "anchor_z" not in t and t["donor_passes"] == 0 for t in d["tel_z"]))
+                                      and all("twin" not in t and "anchor_z" not in t and t.get("donor_passes") == 0 for t in d["tel_z"]))
     c["last_step_terms"] = {k: tel[-1].get(k) for k in TERMS + ("twin_frames", "twin_gap_diag")}
-    ok = ((c["resume_exact"] or c["resume_equals_rerun"])
+    ok = ((c["resume_exact"] or c["resume_equals_rerun"]) and c["telemetry_complete"]
           and not c["loss_weight_in_ema"] and c["loss_weight_changed_vs_loaded_parent"] == 0
           and c["flow_identity_max_abs_err"] < 1e-5 and c["distill_steps_seen"] > 0
           and c["anchor_active"] and c["twin_local_and_voice_dropped"] and c["gradient_groups_exact"]
@@ -183,7 +195,12 @@ def load(a_dir, b_dir, parent, c_dirs, j_dir, z_dir) -> dict:
 def main() -> int:
     a_dir, b_dir, parent, c1, c2, j_dir, z_dir = sys.argv[1:8]
     checks = judge(load(a_dir, b_dir, parent, [c1, c2], j_dir, z_dir))
-    json.dump(checks, open(a_dir + "/../smoke.json", "w"), indent=1, default=str)
+    import os
+    tmp = a_dir + "/../smoke.json.tmp"
+    with open(tmp, "w") as f:
+        json.dump(checks, f, indent=1, default=str)
+        f.flush(); os.fsync(f.fileno())
+    os.replace(tmp, a_dir + "/../smoke.json")
     print(json.dumps(checks, indent=1, default=str))
     return 0 if checks["status"] == "COMPLETE" else 4
 

@@ -196,8 +196,35 @@ class ClipStats:
 def write_json(path: Path, obj) -> None:
     """Atomic: a reader (peer sync, queue, a restart after a power cut) never sees a half-written file."""
     tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2, default=str) + "\n")
+    with tmp.open("w") as f:
+        f.write(json.dumps(obj, ensure_ascii=False, indent=2, default=str) + "\n")
+        f.flush(); os.fsync(f.fileno())
     os.replace(tmp, path)
+    sync_dir(path.parent)
+
+
+def sync_dir(path: Path) -> None:
+    """Make a rename durable: after a power cut the directory entry must be there, not only the file's blocks."""
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def read_jsonl(path: Path) -> tuple[list[dict], list[str]]:
+    """Records of a JSONL log and the lines that are not complete JSON. Only the LAST line may be torn (a power cut
+    during an append); a malformed line anywhere else is corruption and stops the run."""
+    lines = path.read_text().splitlines() if path.exists() else []
+    recs, torn = [], []
+    for i, line in enumerate(lines):
+        try:
+            recs.append(json.loads(line))
+        except json.JSONDecodeError:
+            if i != len(lines) - 1:
+                raise SystemExit(f"{path}: line {i + 1} is not JSON and is not the last line")
+            torn.append(line)
+    return recs, torn
 
 
 def truncate_log(path: Path, step: int) -> int:
@@ -205,14 +232,17 @@ def truncate_log(path: Path, step: int) -> int:
     removed lines are kept next to the log. Returns the number of lines removed."""
     if not path.exists():
         return 0
-    keep, drop = [], []
-    for line in path.read_text().splitlines():
-        (keep if int(json.loads(line).get("step", 0)) <= step else drop).append(line)
+    recs, torn = read_jsonl(path)                              # a torn last line (power cut during the append) goes aside too
+    lines = path.read_text().splitlines()[:len(recs)]          # the original text of the complete records
+    keep = [x for x, r in zip(lines, recs) if int(r.get("step", 0)) <= step]
+    drop = [x for x, r in zip(lines, recs) if int(r.get("step", 0)) > step] + torn
     if drop:
         with path.with_name(f"{path.name}.after_step_{step:06d}").open("a") as f:
             f.write("\n".join(drop) + "\n")
         tmp = path.with_name(path.name + ".tmp")
-        tmp.write_text("".join(x + "\n" for x in keep))
+        with tmp.open("w") as f:
+            f.write("".join(x + "\n" for x in keep))
+            f.flush(); os.fsync(f.fileno())
         os.replace(tmp, path)
     return len(drop)
 
@@ -514,7 +544,10 @@ def main(argv=None) -> int:
                    "parent": parent, "exposure_rows": step_now * a.batch_size}
         tmp = path.with_name(path.name + ".tmp")
         torch.save(payload, tmp)
+        with tmp.open("rb") as f:
+            os.fsync(f.fileno())
         os.replace(tmp, path)
+        sync_dir(path.parent)
         write_json(a.out / f"checkpoint_{step_now:06d}.json",
                    {"step": step_now, "full": str(path), "full_sha256": T.sha256(path), "parent": parent})
 
@@ -532,14 +565,16 @@ def main(argv=None) -> int:
 
     history = []
     if a.resume and (a.out / "progress.jsonl").exists():      # the evaluations of the run so far
-        history = [json.loads(line) for line in (a.out / "progress.jsonl").read_text().splitlines()]
+        history = read_jsonl(a.out / "progress.jsonl")[0]      # truncate_log has already set a torn line aside
     if step == 0 and not a.resume:
-        if not a.no_initial_save:
-            save(0)
         evaluate(0)
         torch.manual_seed(a.seed + 1)
         if device.type == "cuda":
             torch.cuda.manual_seed_all(a.seed + 1)
+        if not a.no_initial_save:
+            save(0)     # AFTER the seeding: the step-0 checkpoint must hold the generator state the first step starts
+                        # from. Saved before it, a resume from step 0 drew other numbers than the straight run
+                        # (second review 2026-12-10; the evaluation restores every generator it uses)
     elif step % a.eval_every == 0 or step == last_step:
         evaluate(step)                                         # a run that died between its checkpoint and its evaluation
     model.train(); enc.train()
