@@ -48,3 +48,47 @@ Four classes, kept apart. Sources: `EOS_INVESTIGATION.md`, `ACQ_READOUT.md`, `WA
   (code-version confound; unmatched replay exposure). Matched replay control A0M queued on both parents.
 - Host reuse "zero in every arm" is narrowed to host text + host language id.
 - W2T Yoruba completeness is not verified by the deletion audit; an independent content check is running.
+
+## Update 08:53 UTC (machine clock) — owner directions after the prompt intervention and the first decomposition
+
+Moved to Confirmed:
+- Prompt level is causal for missing stops (same recording, level changed; paired, two streams, four prompts;
+  EOS §21). Leading silence alone is not. Level is not the whole susceptibility.
+- W2T-FLAT content: no loss from trimmed targets on the independent ASR (EOS §22) and on the eight-stream
+  deletion audit. **W2T-FLAT is kept as a candidate stable parent, pending the owner's listening and a full
+  retention verification** (all languages, both cfg, more than one seed); it is not selected.
+
+Two SEPARATE candidate mitigations, not one: (a) prompt normalisation (level, optionally leading-silence trim)
+at serving time, no training; (b) trimmed training targets (W2T). Their interaction is not tested. Registered
+future test, not launched: 2 x 2 (parent W2-FLAT / W2T-FLAT) x (prompt original / normalised) on the same
+texts, prompts and streams, read on caps, premature stops (duration ratio, deletions), phonetic quality on
+calibrated languages and speaker preservation (no validated tool today: listening plus the best available
+similarity measure, declared as such).
+
+Registered future regression, inference only, not launched: prompt normalisation across the historical
+checkpoints — Mixed21, Mixed23, released UPB23 and the native UPB parents — same panel and streams with
+original and normalised prompts, to learn whether the level sensitivity predates the native recipe.
+
+Reuse decomposition (interim, one model, one seed) — conclusion kept CONTRAST-SPECIFIC: the acquired uvular
+stop q is strongly voice-dependent (recall .66 -> .21, twin false alarm .06 -> .00); zˤ and ħ are much less
+affected (zˤ .82 -> .73, false alarm .00; ħ 1.00, false alarm not readable on five plain tokens and rising to
+.20-.60 under host conditioning, so its transfer is NOT established by recall alone). Nothing here generalises
+to "phonetic capabilities" as a class. Recall is always reported with the twin false alarm and both
+denominators. The q probe is being cross-checked under the speaker change with an acoustic measurement
+calibrated on real speech with split speakers (`experiments/r9/acq/reuse/q_acoustic.py`), matched plain-twin
+controls and a listening pack.
+
+New hypothesis registered, NOT launched (owner: record only) — **H-SEQ, sequential acquisition then
+consolidation**: (1) acquire the capability effectively first (full-scope recipe of the A4K kind, Kabyle voices,
+no invariance pressure, which in every arm so far cost acquisition); (2) starting FROM the acquired checkpoint,
+improve its voice-independent accessibility in a second stage (for example voice-prompt replacement or dropout
+on donor rows with the twin margin kept, at low learning rate) while holding the acquired contrast. Prediction:
+host-voice recall of q on Kabyle text rises towards the Kabyle-voice level with twin false alarms unchanged and
+in-donor recall not lower by more than .10; retention cost not above that of stage 1. Falsified if host-voice
+recall does not move with the in-donor contrast intact, or moves only together with false alarms. Preconditions
+before any launch: decomposition complete on A4K, its parent and A2K2; q probe validated under speaker change;
+owner GO.
+
+Not started, by instruction: hybrid v4, any further invariance training, asymmetric dropout. Training arms
+already queued before this instruction (corrected-recipe screen and its matched replay-only controls) stay;
+nothing new is added until REPA, shuffled REPA, the decomposition and the controls are read.

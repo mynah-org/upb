@@ -4039,3 +4039,14 @@ Reassessed and NOT queued now (reason, and what would reopen it):
   to .29. `ACQ_READOUT.md`.
 - Running without the Mac: trimmed parent (first worker), balanced-exposure control (second worker), factorial
   stages S2 / S3 after it, twin-margin repeats, REPA arms behind the recovery readouts, listening pack loops.
+
+## 2026-12-10 08:53 UTC — consolidation before any new arm (owner)
+
+- Read today: prompt intervention (level causal, EOS §21), W2T content check (EOS §22), first six decomposition
+  cells of FLAT-A4K (q follows the voice, not the language id; ACQ_READOUT 08:45). Status by class and the new
+  registered items (H-SEQ, mitigation interaction test, historical prompt-normalisation regression) are in
+  `reviews/20261209_r9_recovery/RESULT_STATUS.md`.
+- Running / queued, no additions: decomposition on A4K -> EMA parent -> A2K2 (second worker), REPA and shuffled
+  REPA readouts, matched replay-only controls A0M, corrected-recipe screen with its controls, q-probe acoustic
+  cross-check (CPU).
+- Held: wave-2 holdout chains, three-way comparison, factorial stage 3, hybrid A5, A6E, historical readouts.
