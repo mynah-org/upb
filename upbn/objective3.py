@@ -1,0 +1,242 @@
+"""Corrected training objective and instrumentation (recipe revision 3).
+
+The trainers of revision 2 (`train.py`, `acquire.py`) are kept unchanged: every result recorded before 2026-12-10
+was produced by them. This module holds the corrections verified on 2026-12-10
+(`reviews/20261210_neon_training_review/VERIFICATION.md`); revision-3 entry points import from here.
+
+1. Fixed loss weight. The flow objective carries a learned log-variance network (`model.flow.w_s_t`) that is zero
+   in the released base model and was trained inside the backbone group: one scalar drifting linearly, lowering
+   every logged loss and dominating the clipped gradient norm. `fix_flow_weight` replaces it by a constant
+   REFERENCE_LOGVAR = 0.0 (weight exp(0) = 1, i.e. the objective of the base model at its released state). The
+   module keeps its tensors as buffers under the same names, so checkpoints of both revisions load each other
+   strictly; the stored values are inert. It has no parameters: it cannot enter an optimiser, a clipped group or
+   an EMA.
+2. Separate terms. `native_loss3` returns the unweighted per-dimension flow_diag and flow_distill errors and the
+   EOS loss separately (flow_distill is None on the steps where the objective skips it).
+3. Contrast pass. `contrast_terms3` encodes the true and the twin text under the SAME dropout draws (language,
+   interaction, unknown-symbol), the same voice-dropout decision, the same noise and the same flow time, and uses
+   the instantaneous flow_diag error only: no gradient of the margin goes through the self-distillation term.
+   An optional frame selection restricts the margin to the frames where the two texts change the conditioning
+   most (top fraction of ||z_true - z_twin|| per row, detached).
+4. Function-space anchor. `anchor_terms` keeps the student's conditioning vector and EOS logit on selected rows
+   close to those of a frozen copy of the parent under identical inputs and dropout draws.
+5. `grad_report` gives the gradient norm per parameter group and the clipping decision, for telemetry.
+"""
+from __future__ import annotations
+
+import math
+
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+REFERENCE_LOGVAR = 0.0
+RECIPE_REVISION = 3
+
+
+class FixedLogVar(nn.Module):
+    """Constant log-variance in place of the learned network; same state-dict keys, no parameters."""
+
+    def __init__(self, old: nn.Module, value: float = REFERENCE_LOGVAR):
+        super().__init__()
+        self.value = float(value)
+        for name, child in old.named_children():
+            for pname in list(child._parameters):
+                t = child._parameters.pop(pname)
+                if t is not None:
+                    child.register_buffer(pname, t.detach().clone())
+            self.add_module(name, child)
+
+    def forward(self, input: torch.Tensor, *rest: torch.Tensor) -> torch.Tensor:  # noqa: A002
+        return input.new_full((*input.shape[:-1], 1), self.value)
+
+
+def fix_flow_weight(model, value: float = REFERENCE_LOGVAR) -> dict:
+    """Replace the learned loss weight of `model.flow` by a constant. Idempotent. Returns what was found."""
+    flow = model.flow
+    old = getattr(flow, "w_s_t", None)
+    if old is None:
+        return {"present": False, "reference_logvar": value}
+    if isinstance(old, FixedLogVar):
+        old.value = float(value)
+        return {"present": True, "already_fixed": True, "reference_logvar": value}
+    found = {k: float(v.detach().abs().max()) for k, v in old.state_dict().items()}
+    flow.w_s_t = FixedLogVar(old, value)
+    assert not list(flow.w_s_t.parameters())
+    return {"present": True, "already_fixed": False, "reference_logvar": value, "abs_max_before": found}
+
+
+def rng_snapshot(device: torch.device):
+    return torch.random.get_rng_state(), (torch.cuda.get_rng_state_all() if device.type == "cuda" else None)
+
+
+def rng_restore(state) -> None:
+    cpu, cuda = state
+    torch.random.set_rng_state(cpu)
+    if cuda is not None:
+        torch.cuda.set_rng_state_all(cuda)
+
+
+def _backbone_z(fl, x: torch.Tensor, prefix: torch.Tensor, T_audio: int) -> torch.Tensor:
+    out = fl.out_norm(fl.transformer(x, model_state=None))
+    if fl.z_proj is not None:
+        out = fl.z_proj(out)
+    idx = prefix[:, None] + torch.arange(T_audio, device=out.device)[None, :]
+    return out.gather(1, idx[:, :, None].expand(-1, -1, out.shape[-1]))
+
+
+def _eos_loss(fl, z: torch.Tensor, mask: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    shifted = torch.cat([mask[:, :1], mask[:, :-1]], dim=1)
+    is_eos = ~mask
+    is_eos[:, 0] = False
+    logits = fl.out_eos(z).squeeze(-1)
+    loss = ((is_eos * F.softplus(-logits) + (~is_eos) * F.softplus(logits)) * shifted).sum() / shifted.sum().clamp_min(1)
+    return loss, logits
+
+
+def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout=0.0, fbm=1, eos_weight=0.1,
+                 force_null=False, history_noise=0.0, anchor=None):
+    """The revision-2 objective with a fixed loss weight expected on the model, its terms reported separately,
+    optional noise on the teacher-forced audio history (inputs only, targets clean) and an optional function-space
+    anchor: anchor = {"model": frozen, "enc": frozen, "rows": bool (B,), "z_weight": w, "eos_weight": w}."""
+    from functools import partial
+
+    fl = model.flow_lm
+    normalized = (batch["latents"] - fl.emb_mean) / fl.emb_std
+    B, T, _ = normalized.shape
+    enc_rng = rng_snapshot(normalized.device)
+    text_emb = enc(batch["pack"])
+    if force_null:
+        keep_text = keep_voice = torch.zeros(B, dtype=torch.bool)
+    else:
+        keep_text = torch.rand(B) >= text_dropout if text_dropout > 0 else torch.ones(B, dtype=torch.bool)
+        keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)
+    history = normalized
+    if history_noise > 0 and model.training:
+        history = normalized + history_noise * torch.randn_like(normalized) * batch["mask"].unsqueeze(-1)
+    lens, voice, vframes = batch["pack"]["lengths"], batch["voice"], batch["voice_frames"]
+    x, prefix = assemble(fl, history, text_emb, lens, voice, vframes, keep_text, keep_voice)
+    z = _backbone_z(fl, x, prefix, T)
+    mask = batch["mask"]
+    eos_loss, eos_logits = _eos_loss(fl, z, mask)
+    sel_z, target = z[mask].float(), normalized[mask].float()
+    if fbm > 1:
+        sel_z, target = sel_z.repeat(fbm, 1), target.repeat(fbm, 1)
+    vec, metrics, _ = model.flow.loss(partial(fl.flow_net, sel_z), torch.randn_like(target), target)
+    flow_loss = vec.mean()
+    total = flow_loss + eos_weight * eos_loss
+    dim = target.shape[-1]
+    out = {"flow": float(flow_loss.detach()), "eos": float(eos_loss.detach()),
+           "flow_diag": float(metrics["flow_diag"].detach()) / dim,
+           "flow_distill": float(metrics["flow_distill"].detach()) / dim if "flow_distill" in metrics else None,
+           "dropped_text": int((~keep_text).sum()), "dropped_voice": int((~keep_voice).sum())}
+    if anchor is not None and bool(anchor["rows"].any()):
+        after = rng_snapshot(normalized.device)
+        with torch.no_grad():
+            rng_restore(enc_rng)                               # the frozen encoder sees the same dropout draws
+            t_emb = anchor["enc"](batch["pack"])
+            tx, tprefix = assemble(anchor["model"].flow_lm, history, t_emb, lens, voice, vframes, keep_text, keep_voice)
+            tz = _backbone_z(anchor["model"].flow_lm, tx, tprefix, T)
+            t_logits = anchor["model"].flow_lm.out_eos(tz).squeeze(-1)
+        rng_restore(after)
+        a_z, a_eos = anchor_terms(z, tz, eos_logits, t_logits, mask, anchor["rows"].to(mask.device))
+        total = total + anchor["z_weight"] * a_z + anchor["eos_weight"] * a_eos
+        out.update({"anchor_z": float(a_z.detach()), "anchor_eos": float(a_eos.detach())})
+    out["total"] = float(total.detach())
+    return total, out
+
+
+def anchor_terms(z, tz, eos_logits, t_logits, mask, rows):
+    """Mean squared distance to the frozen parent on the valid audio frames of the selected rows: conditioning
+    vector (per dimension, relative to the parent's mean square so the weight is scale-free) and EOS logit
+    (every slot that carries an EOS target, i.e. the valid frames and the terminal slot)."""
+    m = (mask & rows[:, None]).unsqueeze(-1).float()
+    n = m.sum().clamp_min(1)
+    scale = (tz.float().square().mean(-1, keepdim=True) * m).sum() / n
+    a_z = ((z.float() - tz.float()).square().mean(-1, keepdim=True) * m).sum() / n / scale.clamp_min(1e-8)
+    shifted = torch.cat([mask[:, :1], mask[:, :-1]], dim=1)
+    e = (shifted & rows[:, None]).float()
+    a_eos = ((eos_logits.float() - t_logits.float()).square() * e).sum() / e.sum().clamp_min(1)
+    return a_z, a_eos
+
+
+def flow_diag_frames(model, z_sel: torch.Tensor, target: torch.Tensor, noise: torch.Tensor, t: torch.Tensor) -> torch.Tensor:
+    """Instantaneous flow-matching error per frame (mean over latent dimensions), at given noise and time."""
+    x_t = t * target + (1 - t) * noise
+    pred = model.flow_lm.flow_net(z_sel, t, t, x_t)
+    return (pred - (target - noise)).square().mean(-1)
+
+
+def frame_selection(z_true: torch.Tensor, z_twin: torch.Tensor, mask: torch.Tensor, frac: float) -> torch.Tensor:
+    """Bool (B, T): the valid frames kept for the margin. frac <= 0 keeps all valid frames; otherwise, per row, the
+    ceil(frac * valid) frames where the two texts move the conditioning vector most."""
+    if frac <= 0:
+        return mask.clone()
+    d = (z_true.detach().float() - z_twin.detach().float()).norm(dim=-1).masked_fill(~mask, -1.0)
+    keep = torch.zeros_like(mask)
+    for b in range(mask.shape[0]):
+        n = int(mask[b].sum())
+        if n:
+            keep[b, d[b].topk(min(n, max(1, math.ceil(frac * n)))).indices] = True
+    return keep & mask
+
+
+def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margin: float, voice_dropout: float = 0.0,
+                    frame_frac: float = 0.0) -> tuple[torch.Tensor, dict]:
+    """Hinge on (twin error - true error) per row, flow_diag only, everything random shared between the two texts."""
+    fl = model.flow_lm
+    normalized = (batch["latents"] - fl.emb_mean) / fl.emb_std
+    B, Ta, _ = normalized.shape
+    dev = normalized.device
+    keep_text = torch.ones(B, dtype=torch.bool)
+    keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)
+    state = rng_snapshot(dev)
+    true_emb = enc(batch["pack"])
+    rng_restore(state)
+    twin_emb = enc(twin_pack)
+    lens = batch["pack"]["lengths"]
+
+    def run(emb):
+        x, prefix = assemble(fl, normalized, emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
+        return _backbone_z(fl, x, prefix, Ta)
+
+    z_true, z_twin = run(true_emb), run(twin_emb)
+    mask = batch["mask"]
+    sel = frame_selection(z_true, z_twin, mask, frame_frac)
+    target = normalized[sel].float()
+    noise = torch.randn_like(target)
+    t = model.flow.sample_t(target)
+    e_true = flow_diag_frames(model, z_true[sel].float(), target, noise, t)
+    e_twin = flow_diag_frames(model, z_twin[sel].float(), target, noise, t)
+    rows = torch.arange(B, device=dev)[:, None].expand_as(sel)[sel]
+    count = sel.sum(1).clamp_min(1)
+    gap = torch.zeros(B, device=dev, dtype=e_true.dtype).index_add_(0, rows, e_twin - e_true) / count
+    twin = F.relu(margin - gap).mean()
+    return twin, {"twin_gap": float(gap.mean().detach()), "twin": float(twin.detach()),
+                  "twin_active": float((gap.detach() < margin).float().mean()),
+                  "twin_frames": float(sel.sum()) / max(float(mask.sum()), 1.0),
+                  "twin_dropped_voice": int((~keep_voice).sum())}
+
+
+def group_of(name: str) -> str:
+    """Parameter group of a `model.` / `cpe.` qualified name (same grouping as the gradient anatomy)."""
+    if name.startswith("cpe."):
+        return "upb_encoder"
+    name = name.removeprefix("model.")
+    if name.startswith("flow_lm.transformer.layers."):
+        return "layer_%02d" % int(name.split(".")[3])
+    for key in ("flow_lm.flow_net", "flow_lm.out_eos", "flow_lm.input_linear", "flow_lm.speaker_proj_weight",
+                "flow_lm.out_norm", "flow."):
+        if name.startswith(key):
+            return key.split(".", 1)[1].rstrip(".") if key != "flow." else "flow_objective"
+    return "other_backbone"
+
+
+def grad_report(named: dict[str, torch.Tensor]) -> dict[str, float]:
+    """Gradient L2 norm per parameter group, over the parameters that received a gradient."""
+    sq: dict[str, float] = {}
+    for name, p in named.items():
+        if p.grad is not None:
+            g = group_of(name)
+            sq[g] = sq.get(g, 0.0) + float(p.grad.detach().float().square().sum())
+    return {g: math.sqrt(v) for g, v in sorted(sq.items())}

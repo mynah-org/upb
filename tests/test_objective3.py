@@ -1,0 +1,276 @@
+"""Revision-3 objective: regression tests for the trainer defects verified on 2026-12-10 (CPU torch, toy backbone,
+real encoder; run on a lab host). Each test names the defect it guards."""
+import copy
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+torch = pytest.importorskip("torch")
+from torch import nn  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).parents[1]))
+from upbn import objective3 as O  # noqa: E402
+from upbn.acquire3 import ClipStats, module_list, set_scope  # noqa: E402
+from upbn.encoder import UPBEncoder  # noqa: E402
+from upbn.train import assemble, collate  # noqa: E402
+
+C, D = 8, 64
+ROWS = [{"ipa": "hɛlˈoʊ wˈɜːld ɡˈʊd", "language": "en"}, {"ipa": "t͡ʃˈaːo bˈɛlla ɲˈɔkki", "language": "it"},
+        {"ipa": "ᵑǁʰˈaːla kʼˈuɓa", "language": "xh"}, {"ipa": "bá wò ni ɡ͡bɔ̀", "language": "yo"}]
+
+
+class Layer(nn.Module):
+    def __init__(self):
+        super().__init__(); self.lin = nn.Linear(D, D)
+
+    def forward(self, x):
+        ctx = x.cumsum(1) / torch.arange(1, x.shape[1] + 1, device=x.device)[None, :, None]   # causal context
+        return x + torch.tanh(self.lin(ctx))
+
+
+class Transformer(nn.Module):
+    def __init__(self):
+        super().__init__(); self.layers = nn.ModuleList([Layer(), Layer(), Layer()])
+
+    def forward(self, x, model_state=None):
+        for layer in self.layers:
+            x = layer(x)
+        return x
+
+
+class FlowNet(nn.Module):
+    def __init__(self):
+        super().__init__(); self.lin = nn.Linear(D + 2 + C, C)
+
+    def forward(self, c, s, t, x):
+        return self.lin(torch.cat([c, s, t, x], dim=-1))
+
+
+class FlowLM(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.register_buffer("emb_mean", torch.zeros(C)); self.register_buffer("emb_std", torch.ones(C))
+        self.bos_emb = nn.Parameter(torch.randn(C) * 0.1)
+        self.bos_before_voice = nn.Parameter(torch.randn(1, D) * 0.1)
+        self.speaker_proj_weight = nn.Parameter(torch.randn(D, C) * 0.3)
+        self.input_linear = nn.Linear(C, D)
+        self.transformer, self.out_norm, self.out_eos, self.flow_net = Transformer(), nn.LayerNorm(D), nn.Linear(D, 1), FlowNet()
+        self.z_proj = None
+        self.conditioner = nn.Module(); self.conditioner.embed = nn.Embedding(4, D)
+
+
+class Flow(nn.Module):
+    """The parts of the real objective that matter here: zero-initialised learned log-variance, private skip generator."""
+
+    def __init__(self):
+        super().__init__()
+        self.w_s_t = nn.Sequential(nn.Linear(2, 4), nn.ReLU(), nn.Linear(4, 1))
+        for m in self.w_s_t:
+            if isinstance(m, nn.Linear):
+                nn.init.zeros_(m.weight); nn.init.zeros_(m.bias)
+        self._skip_rng = torch.Generator().manual_seed(0)
+        self.calls = 0
+
+    def sample_t(self, x):
+        return torch.sigmoid(torch.randn_like(x[..., :1]) + 0.4)
+
+    def loss(self, v_t, x_0, x_1):
+        self.calls += 1
+        t = self.sample_t(x_1)
+        d = (v_t(t, t, t * x_1 + (1 - t) * x_0) - (x_1 - x_0)).square().sum(-1)
+        metrics = {"flow_diag": d.mean()}
+        lv = self.w_s_t(torch.cat([t, t], -1)).squeeze(-1)
+        loss = 0.75 * (d * lv.exp() / x_0.shape[-1] - lv)
+        if not self.training or float(torch.rand((), generator=self._skip_rng)) < 0.25:
+            metrics["flow_distill"] = d.mean() * 0.5
+            loss = loss + 0.25 * metrics["flow_distill"] / x_0.shape[-1]
+        return loss, metrics, t
+
+
+def world(arm="hybrid_v3", seed=0):
+    torch.manual_seed(seed)
+    enc = UPBEncoder.build_for_corpus(arm, ROWS, seed=7, d_model=D, d_enc=32, lang_rank=4)
+    with torch.no_grad():
+        for p in enc.parameters():
+            p.add_(torch.randn_like(p) * 0.05)                 # make every path live (zero initialisations)
+    model = nn.Module(); model.flow_lm, model.flow = FlowLM(), Flow()
+    items = []
+    for i, r in enumerate(ROWS):
+        pk = enc.featurize_texts([r["ipa"]], [r["language"]], device=torch.device("cpu"), unknown_language="error")
+        n = int(pk["lengths"][0])
+        items.append({"latents": torch.randn(6 + i, C), "voice": torch.randn(3 + i, C),
+                      "pack": {"features": pk["features"][0, :n], "seg_ids": pk["seg_ids"][0, :n], "lang_id": int(pk["lang_ids"][0])}})
+    model.train(); enc.train()
+    return model, enc, collate(items, torch.device("cpu"))
+
+
+# --- loss weight -------------------------------------------------------------------------------------------------
+def test_fixed_weight_has_no_parameters_and_keeps_checkpoint_keys():
+    model, _, _ = world()
+    before = copy.deepcopy(model.state_dict())
+    info = O.fix_flow_weight(model)
+    assert info["present"] and not info["already_fixed"] and info["reference_logvar"] == 0.0
+    assert not [n for n, _ in model.named_parameters() if "w_s_t" in n]      # cannot enter optimiser, clip or EMA
+    assert set(model.state_dict()) == set(before)                              # both revisions load each other
+    model.load_state_dict(before, strict=True)
+    assert O.fix_flow_weight(model)["already_fixed"]
+
+
+def test_fixed_weight_is_constant_whatever_the_stored_values():
+    model, _, _ = world()
+    with torch.no_grad():
+        model.flow.w_s_t[2].bias.fill_(0.0752)                 # the drifted value found in the 8K parent
+    O.fix_flow_weight(model)
+    out = model.flow.w_s_t(torch.rand(5, 1), torch.rand(5, 1))
+    assert out.shape == (5, 1) and torch.all(out == 0.0)
+
+
+def test_flow_loss_gets_no_gradient_from_the_weight_and_logs_unweighted_terms():
+    model, enc, batch = world()
+    O.fix_flow_weight(model)
+    model.eval()                                               # the distillation term is always computed in eval
+    loss, m = O.native_loss3(model, enc, batch, assemble=assemble)
+    assert {"flow", "eos", "flow_diag", "flow_distill", "total"} <= set(m) and m["flow_distill"] is not None
+    assert abs(m["total"] - (m["flow"] + 0.1 * m["eos"])) < 1e-6
+    assert abs(m["flow"] - (0.75 * m["flow_diag"] + 0.25 * m["flow_distill"])) < 1e-5   # weight exactly 1, offset 0
+
+
+# --- contrast pass -----------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("arm", ["hybrid_v3", "flat_v2"])
+def test_contrast_shares_every_random_draw_between_true_and_twin(arm):
+    """Defect: true and twin were encoded with independent language / interaction dropout draws. With the twin text
+    equal to the true text every row's gap must be exactly zero, in train mode with all dropouts active."""
+    model, enc, batch = world(arm)
+    O.fix_flow_weight(model)
+    assert enc.training and enc.cfg.lang_dropout > 0
+    for seed in range(5):
+        torch.manual_seed(seed)
+        _, st = O.contrast_terms3(model, enc, batch, batch["pack"], assemble=assemble, margin=0.05, voice_dropout=0.5)
+        assert st["twin_gap"] == 0.0 and abs(st["twin"] - 0.05) < 1e-7
+
+
+def test_unsynchronised_encoding_is_detected_by_the_same_probe():
+    """Power of the test above: two independent encoder calls (the old behaviour) do differ."""
+    model, enc, batch = world("hybrid_v3")
+    torch.manual_seed(0)
+    assert not torch.equal(enc(batch["pack"]), enc(batch["pack"]))
+
+
+def test_contrast_respects_voice_dropout_and_never_calls_the_full_objective():
+    """Defects: the contrast pass always kept the voice; the margin went through the self-distillation term."""
+    model, enc, batch = world()
+    O.fix_flow_weight(model)
+    calls = model.flow.calls
+    torch.manual_seed(1)
+    twin_pack = {**batch["pack"], "features": batch["pack"]["features"].roll(1, dims=1)}
+    a, st = O.contrast_terms3(model, enc, batch, twin_pack, assemble=assemble, margin=0.05, voice_dropout=1.0)
+    assert st["twin_dropped_voice"] == batch["latents"].shape[0] and model.flow.calls == calls
+    other = {**batch, "voice": torch.randn_like(batch["voice"])}
+    torch.manual_seed(1)
+    b, _ = O.contrast_terms3(model, enc, other, twin_pack, assemble=assemble, margin=0.05, voice_dropout=1.0)
+    assert torch.equal(a, b)                                   # the voice is really absent from the pass
+    torch.manual_seed(1)
+    c, st0 = O.contrast_terms3(model, enc, other, twin_pack, assemble=assemble, margin=0.05, voice_dropout=0.0)
+    assert st0["twin_dropped_voice"] == 0 and not torch.equal(a, c)
+
+
+def test_contrast_gradient_reaches_encoder_and_flow_head():
+    model, enc, batch = world()
+    O.fix_flow_weight(model)
+    twin_pack = {**batch["pack"], "features": batch["pack"]["features"].roll(1, dims=1)}
+    twin, _ = O.contrast_terms3(model, enc, batch, twin_pack, assemble=assemble, margin=10.0)
+    twin.backward()
+    assert model.flow_lm.flow_net.lin.weight.grad.abs().sum() > 0
+    assert any(p.grad is not None and p.grad.abs().sum() > 0 for p in enc.parameters())
+
+
+def test_frame_selection_keeps_the_most_changed_valid_frames():
+    mask = torch.tensor([[1, 1, 1, 1, 0], [1, 1, 0, 0, 0]], dtype=torch.bool)
+    z_true = torch.zeros(2, 5, 3); z_twin = torch.zeros(2, 5, 3)
+    z_twin[0, 2] = 5.0; z_twin[0, 4] = 9.0; z_twin[1, 1] = 1.0       # (0, 4) is padding: must never be chosen
+    sel = O.frame_selection(z_true, z_twin, mask, 0.25)
+    assert sel.tolist() == [[False, False, True, False, False], [False, True, False, False, False]]
+    assert torch.equal(O.frame_selection(z_true, z_twin, mask, 0.0), mask)
+
+
+# --- function-space anchor -----------------------------------------------------------------------------------------
+def test_anchor_is_zero_against_an_identical_parent_and_positive_after_a_change():
+    """The frozen copy must see the student's dropout draws: identical weights give exactly zero in train mode."""
+    model, enc, batch = world()
+    O.fix_flow_weight(model)
+    t_model, t_enc = copy.deepcopy(model), copy.deepcopy(enc)
+    for p in list(t_model.parameters()) + list(t_enc.parameters()):
+        p.requires_grad_(False)
+    rows = torch.tensor([False, False, True, True])
+    anchor = {"model": t_model, "enc": t_enc, "rows": rows, "z_weight": 1.0, "eos_weight": 1.0}
+    torch.manual_seed(3)
+    _, m = O.native_loss3(model, enc, batch, assemble=assemble, text_dropout=0.3, voice_dropout=0.3, anchor=anchor)
+    assert m["anchor_z"] == 0.0 and m["anchor_eos"] == 0.0
+    with torch.no_grad():
+        model.flow_lm.transformer.layers[1].lin.weight.add_(0.05)
+    torch.manual_seed(3)
+    loss, m = O.native_loss3(model, enc, batch, assemble=assemble, text_dropout=0.3, voice_dropout=0.3, anchor=anchor)
+    assert m["anchor_z"] > 0 and m["anchor_eos"] > 0
+    loss.backward()
+    assert all(p.grad is None for p in t_model.parameters())
+
+
+def test_anchor_does_not_shift_the_training_random_stream():
+    model, enc, batch = world()
+    O.fix_flow_weight(model)
+    anchor = {"model": copy.deepcopy(model), "enc": copy.deepcopy(enc), "rows": torch.ones(4, dtype=torch.bool),
+              "z_weight": 1.0, "eos_weight": 1.0}
+    torch.manual_seed(5); O.native_loss3(model, enc, batch, assemble=assemble, voice_dropout=0.3); a = torch.rand(3)
+    model.flow._skip_rng.manual_seed(0)
+    torch.manual_seed(5); O.native_loss3(model, enc, batch, assemble=assemble, voice_dropout=0.3, anchor=anchor); b = torch.rand(3)
+    assert torch.equal(a, b)
+
+
+def test_history_noise_touches_inputs_only_and_only_in_training():
+    model, enc, batch = world()
+    O.fix_flow_weight(model)
+    model.eval(); enc.eval()
+    torch.manual_seed(2); _, a = O.native_loss3(model, enc, batch, assemble=assemble)
+    torch.manual_seed(2); _, b = O.native_loss3(model, enc, batch, assemble=assemble, history_noise=0.5)
+    assert a == b
+    model.train()
+    torch.manual_seed(2); _, c = O.native_loss3(model, enc, batch, assemble=assemble, history_noise=0.5)
+    assert c["total"] != a["total"]
+
+
+# --- scope and telemetry ---------------------------------------------------------------------------------------------
+def test_scopes_isolate_modules_and_never_train_the_loss_weight():
+    model, _, _ = world()
+    O.fix_flow_weight(model)
+    fl = model.flow_lm
+    ids = lambda ps: {id(p) for p in ps}  # noqa: E731
+    sel = set_scope(model, "selective", [2], module_list("flow_net,out_eos"), [])
+    assert ids(sel) == ids(list(fl.transformer.layers[2].parameters()) + list(fl.flow_net.parameters()) + list(fl.out_eos.parameters()))
+    joint = set_scope(model, "joint", [], [], module_list("speaker_proj,flow_net"))
+    assert id(fl.speaker_proj_weight) not in ids(joint) and not ids(fl.flow_net.parameters()) & ids(joint)
+    assert id(fl.conditioner.embed.weight) not in ids(joint) and id(fl.input_linear.weight) in ids(joint)
+    assert set_scope(model, "encoder", [], [], []) == []
+    with pytest.raises(SystemExit):
+        module_list("flow_net,nonsense")
+
+
+def test_gradient_report_groups_and_clip_statistics():
+    assert O.group_of("model.flow_lm.transformer.layers.7.lin.weight") == "layer_07"
+    assert O.group_of("model.flow_lm.flow_net.lin.weight") == "flow_net"
+    assert O.group_of("model.flow_lm.speaker_proj_weight") == "speaker_proj_weight"
+    assert O.group_of("model.flow.w_s_t.6.bias") == "flow_objective" and O.group_of("cpe.additive.weight") == "upb_encoder"
+    assert O.group_of("model.flow_lm.bos_emb") == "other_backbone"
+    model, enc, batch = world()
+    O.fix_flow_weight(model)
+    loss, _ = O.native_loss3(model, enc, batch, assemble=assemble)
+    loss.backward()
+    named = {f"model.{k}": p for k, p in model.named_parameters()} | {f"cpe.{k}": p for k, p in enc.named_parameters()}
+    rep = O.grad_report(named)
+    assert "flow_objective" not in rep and rep["flow_net"] > 0 and rep["upb_encoder"] > 0 and "layer_00" in rep
+    cs = ClipStats(1.0)
+    for g in (0.5, 1.5, 2.0, 0.9):
+        cs.add("backbone", g)
+    r = cs.report()
+    assert r["backbone"] == {"steps": 4, "clipped_share": 0.5, "max_norm": 2.0} and cs.report() == {}

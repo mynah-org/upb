@@ -20,11 +20,17 @@ import random
 import sys
 from collections import defaultdict
 
-args = sys.argv[1:]
-NOCAP = "--no-capped" in args
-args = [a for a in args if a != "--no-capped"]
-pairs_all = json.load(open(args[0], encoding="utf-8"))
-cal = json.load(open(args[1], encoding="utf-8"))["cells"]
+NOCAP, args, pairs_all, cal = False, [], [], {}
+
+
+def load_args(argv):
+    global NOCAP, args, pairs_all, cal
+    NOCAP = "--no-capped" in argv
+    args = [a for a in argv if a != "--no-capped"]
+    pairs_all = json.load(open(args[0], encoding="utf-8"))
+    cal = json.load(open(args[1], encoding="utf-8"))["cells"]
+
+
 K_CELLS = [("K_KV", "true", "kab voice, kab id"), ("K_KV", "null", "kab voice, null id"), ("K_KV_Lhost", "true", "kab voice, host id"),
            ("K_HV", "true", "host voice, kab id"), ("K_HV", "null", "host voice, null id"), ("K_HV_Lhost", "true", "host voice, host id")]
 H_CELLS = [("H_HV", "true", "host voice, own id"), ("H_HV", "null", "host voice, null id"), ("H_HV_Lkab", "true", "host voice, kab id"),
@@ -58,16 +64,27 @@ def content(model, cell, mode):
     if not os.path.exists(p):
         return ""
     d = json.load(open(p, encoding="utf-8"))
+    return content_summary(d["items"], f"upb_{mode}_cfg2")
+
+
+def content_summary(items, condition):
+    """Mean per-utterance phone error rate and deletion rate of one condition. The scorer writes the deletion COUNT
+    ("del") and the reference length ("n"), not a rate. An item without a measured error rate or with an empty
+    reference is a missing value: it is counted and reported, never averaged in as zero."""
     per = dele = 0.0
-    n = 0
-    for it in d["items"]:
-        if it["condition"] != f"upb_{mode}_cfg2":
+    n = missing = 0
+    for it in items:
+        if it["condition"] != condition:
+            continue
+        if it.get("per") is None or not it.get("n") or it.get("del") is None:
+            missing += 1
             continue
         n += 1
-        per += it.get("per") or 0.0
-        # the scorer writes the deletion COUNT ("del") and the reference length ("n"), not a rate
-        dele += (it.get("del") or 0) / it["n"] if it.get("n") else 0.0
-    return f"  zipa PER {per / n:.3f} del {dele / n:.3f} (n={n})" if n else ""
+        per += it["per"]
+        dele += it["del"] / it["n"]
+    if not n:
+        return f"  zipa not measured ({missing} items)" if missing else ""
+    return f"  zipa PER {per / n:.3f} del {dele / n:.3f} (n={n}{f', {missing} not measured' if missing else ''})"
 
 
 def k_tokens(model, cell, mode, drop):
@@ -146,47 +163,49 @@ def boot_mean(units, other=None, n=2000):
     return ci(vals)
 
 
-for model in args[2:]:
-    name = os.path.basename(model.rstrip("/"))
-    print(f"\n===== {name}{'  (recordings at the frame cap excluded)' if NOCAP else ''}")
-    print("-- Kabyle text: recall on the marked phone / false alarm on the plain twin  (tokens marked:plain, sentences); paired CI of recall vs kab voice + kab id")
-    ref = None
-    for cell, mode, label in K_CELLS:
-        cp = capped(model, cell, mode)
-        if cp is None or not os.path.exists(f"{model}/probe_{cell}.{mode}.json"):
-            print(f"{label:22s} not available yet")
-            continue
-        toks = k_tokens(model, cell, mode, cp[0] if NOCAP else set())
-        val = validated(model, cell, mode)
-        if ref is None:
-            ref = toks
-        print(f"{label:22s} caps {len(cp[0])}/{cp[1]}{content(model, cell, mode)}")
-        for pr in PAIRS:
-            if pr not in toks:
-                continue
-            m = [v for s in toks[pr].values() for v in s["marked"]]
-            pl = [v for s in toks[pr].values() for v in s["plain"]]
-            note = "" if pr in val else "  [probe cell not validated: not for conclusions]"
-            d = "" if toks is ref else "  d_recall " + paired_recall(toks[pr], ref.get(pr, {}))
-            print(f"    {pr:6s} recall {fmt(rate(m))}  twin FA {fmt(rate(pl))}  ({len(m)}:{len(pl)} tok, {len(toks[pr])} sent){d}{note}")
-    print("-- Host text (usable calibration cells pooled): edited / control twin, d with CI over pair units; paired CI of d vs host voice + own id")
-    for contrast in sorted({p["contrast"] for p in pairs_all}):
-        href, lines = None, []
-        for cell, mode, label in H_CELLS:
+if __name__ == "__main__":
+    load_args(sys.argv[1:])
+    for model in args[2:]:
+        name = os.path.basename(model.rstrip("/"))
+        print(f"\n===== {name}{'  (recordings at the frame cap excluded)' if NOCAP else ''}")
+        print("-- Kabyle text: recall on the marked phone / false alarm on the plain twin  (tokens marked:plain, sentences); paired CI of recall vs kab voice + kab id")
+        ref = None
+        for cell, mode, label in K_CELLS:
             cp = capped(model, cell, mode)
-            h = h_units(model, cell, mode, contrast, cp[0] if cp and NOCAP else set())
-            if h is None:
-                lines.append(f"    {label:22s} not available yet")
+            if cp is None or not os.path.exists(f"{model}/probe_{cell}.{mode}.json"):
+                print(f"{label:22s} not available yet")
                 continue
-            if not h["tried"]:
-                lines = []
-                break
-            if href is None:
-                href = h
-            d = rate(list(h["units"].values()))
-            vs = "" if h is href else "  vs ref " + boot_mean(h["units"], href["units"])
-            lines.append(f"    {label:22s} edited {fmt(h['ed'])}  control {fmt(h['ct'])}  d {'' if d is None else f'{d:+.2f}'} {boot_mean(h['units'])}"
-                         f"  (n={h['n']}/{h['tried']} pairs, {len(h['units'])} units; caps {h['caps']}/{h['recs']}){vs}{content(model, cell, mode)}")
-        if lines:
-            print(f"  {contrast}")
-            print("\n".join(lines))
+            toks = k_tokens(model, cell, mode, cp[0] if NOCAP else set())
+            val = validated(model, cell, mode)
+            if ref is None:
+                ref = toks
+            print(f"{label:22s} caps {len(cp[0])}/{cp[1]}{content(model, cell, mode)}")
+            for pr in PAIRS:
+                if pr not in toks:
+                    continue
+                m = [v for s in toks[pr].values() for v in s["marked"]]
+                pl = [v for s in toks[pr].values() for v in s["plain"]]
+                note = "" if pr in val else "  [probe cell not validated: not for conclusions]"
+                d = "" if toks is ref else "  d_recall " + paired_recall(toks[pr], ref.get(pr, {}))
+                print(f"    {pr:6s} recall {fmt(rate(m))}  twin FA {fmt(rate(pl))}  ({len(m)}:{len(pl)} tok, {len(toks[pr])} sent){d}{note}")
+        print("-- Host text (usable calibration cells pooled): edited / control twin, d with CI over pair units; paired CI of d vs host voice + own id")
+        for contrast in sorted({p["contrast"] for p in pairs_all}):
+            href, lines = None, []
+            for cell, mode, label in H_CELLS:
+                cp = capped(model, cell, mode)
+                h = h_units(model, cell, mode, contrast, cp[0] if cp and NOCAP else set())
+                if h is None:
+                    lines.append(f"    {label:22s} not available yet")
+                    continue
+                if not h["tried"]:
+                    lines = []
+                    break
+                if href is None:
+                    href = h
+                d = rate(list(h["units"].values()))
+                vs = "" if h is href else "  vs ref " + boot_mean(h["units"], href["units"])
+                lines.append(f"    {label:22s} edited {fmt(h['ed'])}  control {fmt(h['ct'])}  d {'' if d is None else f'{d:+.2f}'} {boot_mean(h['units'])}"
+                             f"  (n={h['n']}/{h['tried']} pairs, {len(h['units'])} units; caps {h['caps']}/{h['recs']}){vs}{content(model, cell, mode)}")
+            if lines:
+                print(f"  {contrast}")
+                print("\n".join(lines))
