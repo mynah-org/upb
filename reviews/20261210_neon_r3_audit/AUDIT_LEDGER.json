@@ -11,15 +11,37 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "840cdc1"
+  "repo_commit": "PENDING"
  },
  "stages": [
   "R10_RELEASE",
   "R10_READOUT",
+  "C1",
+  "C2",
+  "C3",
   "C4",
   "C5",
   "LATER_ARMS"
  ],
+ "stage_includes": {
+  "C1": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "C2": [
+   "C1"
+  ],
+  "C3": [
+   "C2"
+  ],
+  "C4": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "C5": [
+   "C3"
+  ]
+ },
  "stage_evidence": {
   "R10_RELEASE": [
    "TESTS-WORKER",
@@ -36,6 +58,14 @@
   "R10_READOUT": [
    "TESTS-REPO",
    "READOUT-A4K"
+  ],
+  "C1": [
+   "STAGE-SMOKE-C1",
+   "ARM-COMMANDS-C1"
+  ],
+  "C2": [
+   "STAGE-SMOKE-C2",
+   "ARM-COMMANDS-C2"
   ]
  },
  "evidence": {
@@ -107,6 +137,22 @@
   "READOUT-A0": {
    "kind": "record",
    "path": "runs/AUDIT-EVIDENCE/readout_check_r10_a0.json"
+  },
+  "STAGE-SMOKE-C1": {
+   "kind": "peer_run",
+   "path": "runs/AUDIT-EVIDENCE/stage_smoke_C1.json"
+  },
+  "ARM-COMMANDS-C1": {
+   "kind": "record",
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_C1.json"
+  },
+  "STAGE-SMOKE-C2": {
+   "kind": "peer_run",
+   "path": "runs/AUDIT-EVIDENCE/stage_smoke_C2.json"
+  },
+  "ARM-COMMANDS-C2": {
+   "kind": "record",
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_C2.json"
   }
  },
  "findings": [
@@ -1214,19 +1260,24 @@
    "severity": "MEDIUM",
    "class": "trainer",
    "description": "R3 defaults differ from R2 (--flow-batch-multiplier 1 instead of 4, --selective-layers empty, --parent-weights ema): a later arm that omits them silently changes recipe.",
-   "status": "OPEN",
+   "status": "VERIFIED",
    "blocks": [
     "LATER_ARMS"
    ],
-   "verification": "True. The bridge command lines state them explicitly (checked against the stored historical configurations).",
-   "patch": "",
-   "regression_tests": [],
+   "verification": "True. The trainer's defaults are left as they are (pinned revision); every stage's queue entries are checked before release by v3/check_arm_commands.py: scope, steps, checkpoints, data caps, parent weights, multiplier and seed must be stated, none twice, with the source pin and the stage's ledger gate in the preflight. Its report is required evidence of each stage.",
+   "patch": "check_arm_commands.py (76a98f7)",
+   "regression_tests": [
+    "tests/test_ops_tools.py::test_arm_commands_must_state_the_recipe_and_carry_pin_and_gate"
+   ],
    "mutation_tests": [],
-   "execution_evidence": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
-   "mitigation": ""
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
   },
   {
    "id": "NA-I13b",
@@ -2931,10 +2982,8 @@
    "severity": "LOW",
    "class": "telemetry",
    "description": "The fixed-weight dev terms of acquire3 (eval_terms) use common random numbers that depend on the batch size: runs with different --batch-size start from different step-0 values (.4194 against .4211 on the same parent).",
-   "status": "OPEN",
-   "blocks": [
-    "LATER_ARMS"
-   ],
+   "status": "DEFERRED",
+   "blocks": [],
    "verification": "Seen in the two bridge arms (batch 4 against 8). The values of equal-batch runs agree with retro_terms.py to 4 digits.",
    "patch": "",
    "regression_tests": [],
@@ -2942,8 +2991,8 @@
    "execution_evidence": [],
    "overlaps": [],
    "regression_of": [],
-   "rationale": "",
-   "mitigation": ""
+   "rationale": "Changing eval_terms changes the pinned trainer revision and would require the whole preflight again, for a logging convenience.",
+   "mitigation": "Dev terms logged by the trainer are compared only between runs of equal batch size; comparisons across arms use retro_terms.py (one fixed batching for every checkpoint). Stated in ACQ_READOUT 15:25."
   },
   {
    "id": "OWN-20",
@@ -2967,6 +3016,60 @@
    "regression_of": [
     "NA-D05"
    ],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-21",
+   "source": "own discovery",
+   "source_ref": "stage preparation 15:45",
+   "severity": "MEDIUM",
+   "class": "check",
+   "description": "The preflight of the bridge executed the bridge's own option combinations only: a later stage's new combinations (anchor with the joint scope, module freezes, selective flow head) would first run in the experiment itself.",
+   "status": "VERIFIED",
+   "blocks": [
+    "C1",
+    "C2"
+   ],
+   "verification": "Each stage now has a stage smoke (2 steps of every new option combination on the real parent, judged by stage_smoke_check.py: anchor 0 then positive, margin terms and units, exact trainable groups for the scope, fixed-weight identity, no donor pass in controls) whose passing report is required evidence of the stage's gate; the gate refuses a stage whose required evidence is missing.",
+   "patch": "stage_smoke_check.py, run_acq3_stage_smoke.sh (76a98f7)",
+   "regression_tests": [
+    "tests/test_stage_smoke.py::test_expected_paths_pass",
+    "tests/test_stage_smoke.py::test_inactive_or_wrong_paths_fail",
+    "tests/test_audit_ledger.py::test_a_stage_inherits_the_blocking_findings_and_evidence_of_the_stages_it_includes"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-WORKER",
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"
+  },
+  {
+   "id": "OWN-22",
+   "source": "own discovery",
+   "source_ref": "ledger edit 15:50",
+   "severity": "MEDIUM",
+   "class": "process",
+   "description": "While editing the ledger source a finding (OWN-20) was dropped by a text replacement; the ledger still reported itself consistent.",
+   "status": "VERIFIED",
+   "blocks": [],
+   "verification": "Caught before any commit by the finding count (116 instead of 117); restored from the committed source. A test now compares the ledger with every committed version of itself: an id that ever existed must still be there.",
+   "patch": "PENDING_COMMIT",
+   "regression_tests": [
+    "tests/test_audit_ledger.py::test_no_finding_ever_disappears_from_the_ledger"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [
+    "TESTS-REPO"
+   ],
+   "overlaps": [],
+   "regression_of": [],
    "rationale": "",
    "mitigation": "",
    "validated_revision": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a"

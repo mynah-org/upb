@@ -20,6 +20,9 @@ QW = "tests/test_queue_worker_dependencies.py::"
 
 NQ, NA, LU, OWN, RV = ("Neon quick code review", "Neon implementation audit", "Luna second review", "own discovery", "Neon training review (verified R2 defect)")
 R10, READ, C4, C5, LATER = "R10_RELEASE", "R10_READOUT", "C4", "C5", "LATER_ARMS"
+C1, C2, C3 = "C1", "C2", "C3"
+SS = "tests/test_stage_smoke.py::"
+AL = "tests/test_audit_ledger.py::"
 
 F = []
 
@@ -171,7 +174,8 @@ add("NA-I12c", NA, "item 12 (run_acq_eval)", "LOW", "readout", "run_acq_eval.sh 
 add("NA-I12d", NA, "item 12 (auto_retry)", "LOW", "queue / ops", "power_recover.sh starts auto_retry.sh without a guard against a second instance.",
     "OPEN", [], "Not examined (auto_retry.sh was not in the bundle).")
 add("NA-I13a", NA, "item 13 (defaults)", "MEDIUM", "trainer", "R3 defaults differ from R2 (--flow-batch-multiplier 1 instead of 4, --selective-layers empty, --parent-weights ema): a later arm that omits them silently changes recipe.",
-    "OPEN", [LATER], "True. The bridge command lines state them explicitly (checked against the stored historical configurations).")
+    "VERIFIED", [LATER], "True. The trainer's defaults are left as they are (pinned revision); every stage's queue entries are checked before release by v3/check_arm_commands.py: scope, steps, checkpoints, data caps, parent weights, multiplier and seed must be stated, none twice, with the source pin and the stage's ledger gate in the preflight. Its report is required evidence of each stage.",
+    "check_arm_commands.py (76a98f7)", [OT + "test_arm_commands_must_state_the_recipe_and_carry_pin_and_gate"], [], ["TESTS-REPO"])
 add("NA-I13b", NA, "item 13 (skip cadence)", "LOW", "trainer", "The objective's private skip generator advances once per step in R3, twice in R2 with the margin: the steps that compute flow_distill differ.",
     "REJECTED", [], "True and inherent to a flow_diag-only margin.", rationale="Declared design difference of the corrected margin, stated in the bridge entries' hypothesis; not a defect.")
 add("NA-I13c", NA, "item 13 (control readout)", "MEDIUM", "experiment", "The replay-only control has no EMA readout (asymmetric with the twin-margin arm).",
@@ -351,12 +355,21 @@ add("OWN-18", OWN, "readout check, first execution 14:50 (regression of the NA-I
     "VERIFIED", [READ], "Seen on the first run against real directories (all six refused for that reason only). Text and integer codes accepted; a non-zero code in either form is refused.",
     "2f85800", [OT + "test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hole"], [], ["TESTS-REPO", "READOUT-A4K"], regression_of=["NA-I12c"])
 add("OWN-19", OWN, "bridge readout 15:20", "LOW", "telemetry", "The fixed-weight dev terms of acquire3 (eval_terms) use common random numbers that depend on the batch size: runs with different --batch-size start from different step-0 values (.4194 against .4211 on the same parent).",
-    "OPEN", [LATER], "Seen in the two bridge arms (batch 4 against 8). The values of equal-batch runs agree with retro_terms.py to 4 digits.")
+    "DEFERRED", [], "Seen in the two bridge arms (batch 4 against 8). The values of equal-batch runs agree with retro_terms.py to 4 digits.",
+    rationale="Changing eval_terms changes the pinned trainer revision and would require the whole preflight again, for a logging convenience.",
+    mitigation="Dev terms logged by the trainer are compared only between runs of equal batch size; comparisons across arms use retro_terms.py (one fixed batching for every checkpoint). Stated in ACQ_READOUT 15:25.")
 add("OWN-20", OWN, "worker deployment 15:21 (side effect of the NA-D05 correction)", "HIGH", "queue / ops", "The dry run before deploying the worker correction listed only the entries the reconciliation would block. On worker 1 a historical entry that ACCEPTS blocked dependencies (R9-W1-SELECT) became admissible once they were blocked and ran; had it passed, the historical wave-2 trainings behind it would have started.",
     "VERIFIED", [], "Seen at 15:21: the entry ran 2 s on the CPU, refused to overwrite its existing output (rc 1) and modified nothing; its dependents were then blocked; no GPU job started; queue files were backed up before the deployment. qdryrun.py now simulates reconciliation AND admission to a fixed point for both outcomes of every started entry and lists would_start; on worker 2 it lists 17 historical entries, to be put on HOLD before any deployment there.",
     "840cdc1 (qdryrun.py)", [QW + "test_dry_run_lists_entries_that_would_start_after_the_blocks"], [], ["TESTS-REPO"], regression_of=["NA-D05"])
+add("OWN-21", OWN, "stage preparation 15:45", "MEDIUM", "check", "The preflight of the bridge executed the bridge's own option combinations only: a later stage's new combinations (anchor with the joint scope, module freezes, selective flow head) would first run in the experiment itself.",
+    "VERIFIED", [C1, C2], "Each stage now has a stage smoke (2 steps of every new option combination on the real parent, judged by stage_smoke_check.py: anchor 0 then positive, margin terms and units, exact trainable groups for the scope, fixed-weight identity, no donor pass in controls) whose passing report is required evidence of the stage's gate; the gate refuses a stage whose required evidence is missing.",
+    "stage_smoke_check.py, run_acq3_stage_smoke.sh (76a98f7)", [SS + "test_expected_paths_pass", SS + "test_inactive_or_wrong_paths_fail", AL + "test_a_stage_inherits_the_blocking_findings_and_evidence_of_the_stages_it_includes"], [], ["TESTS-WORKER", "TESTS-REPO"])
+add("OWN-22", OWN, "ledger edit 15:50", "MEDIUM", "process", "While editing the ledger source a finding (OWN-20) was dropped by a text replacement; the ledger still reported itself consistent.",
+    "VERIFIED", [], "Caught before any commit by the finding count (116 instead of 117); restored from the committed source. A test now compares the ledger with every committed version of itself: an id that ever existed must still be there.",
+    "PENDING_COMMIT", [AL + "test_no_finding_ever_disappears_from_the_ledger"], [], ["TESTS-REPO"])
 
-STAGES = [R10, READ, C4, C5, LATER]
+STAGES = [R10, READ, C1, C2, C3, C4, C5, LATER]
+STAGE_INCLUDES = {C1: [R10, LATER], C2: [C1], C3: [C2], C4: [R10, LATER], C5: [C3]}
 EVIDENCE = {
     "TESTS-WORKER": {"kind": "tests", "where": "worker", "path": "runs/AUDIT-EVIDENCE/tests_worker.json"},
     "TESTS-REPO": {"kind": "tests", "where": "repo", "path": "runs/AUDIT-EVIDENCE/tests_repo.json"},
@@ -373,10 +386,15 @@ EVIDENCE = {
     "RECORDS": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/records.json"},
     "READOUT-A4K": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/readout_check_r10_a4k.json"},
     "READOUT-A0": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/readout_check_r10_a0.json"},
+    "STAGE-SMOKE-C1": {"kind": "peer_run", "path": "runs/AUDIT-EVIDENCE/stage_smoke_C1.json"},
+    "ARM-COMMANDS-C1": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/arm_commands_C1.json"},
+    "STAGE-SMOKE-C2": {"kind": "peer_run", "path": "runs/AUDIT-EVIDENCE/stage_smoke_C2.json"},
+    "ARM-COMMANDS-C2": {"kind": "record", "path": "runs/AUDIT-EVIDENCE/arm_commands_C2.json"},
 }
 # evidence every release of the stage needs, whatever the findings name
 STAGE_EVIDENCE = {R10: ["TESTS-WORKER", "TESTS-REPO", "SMOKE-H2", "SMOKE-F3W1", "SMOKE-F3W2", "CPU-HYBRID2", "CPU-FLAT2", "POWERCUT-HYBRID", "POWERCUT-LAST", "BRIDGE-ENTRIES"],
-                  READ: ["TESTS-REPO", "READOUT-A4K"]}
+                  READ: ["TESTS-REPO", "READOUT-A4K"],
+                  C1: ["STAGE-SMOKE-C1", "ARM-COMMANDS-C1"], C2: ["STAGE-SMOKE-C2", "ARM-COMMANDS-C2"]}
 
 
 def main() -> int:
@@ -386,7 +404,7 @@ def main() -> int:
                           "Luna second review": "LUNA_SECOND_REVIEW.md", "Neon training review (verified R2 defect)": "../20261210_neon_training_review/RECLASSIFICATION.md",
                           "own discovery": "VERIFICATION.md, ../20261209_r9_recovery/ACQ_READOUT.md"},
               "final_revision": {"sources_digest": DIGEST, "sources_file": "v3/SOURCES.sha256", "repo_commit": commit},
-              "stages": STAGES, "stage_evidence": STAGE_EVIDENCE, "evidence": EVIDENCE, "findings": F}
+              "stages": STAGES, "stage_includes": STAGE_INCLUDES, "stage_evidence": STAGE_EVIDENCE, "evidence": EVIDENCE, "findings": F}
     (HERE / "AUDIT_LEDGER.json").write_text(json.dumps(ledger, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     rc = subprocess.run([sys.executable, str(TOOL), "check", str(HERE / "AUDIT_LEDGER.json")]).returncode
     subprocess.run([sys.executable, str(TOOL), "render", str(HERE / "AUDIT_LEDGER.json"), str(HERE / "AUDIT_LEDGER.md")], check=True)
