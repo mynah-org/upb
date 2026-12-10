@@ -116,7 +116,7 @@ def death_evidence(runtime: str, entry: dict, proc: str = "/proc") -> str | None
             if group_members(pid, proc):
                 return None
             if supervised:                                      # the recorded pid is the scope's client: the control group decides
-                lane = next((r["lane"] for r in recs if isinstance(r.get("lane"), str)), "")
+                lane = next((r["lane"] for r in recs if isinstance(r.get("lane"), str)), os.path.basename(os.path.normpath(runtime)))   # as alive_reasons: never the empty lane, whose pattern matches nothing
                 if lane_scopes(lane, supervised=True):
                     return None
                 return f"process group {pid} and every control group of the lane are empty"

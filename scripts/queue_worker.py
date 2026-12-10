@@ -350,7 +350,13 @@ def run_command(command, cwd, env, output, timeout_s, beat, limit_mb=None, pass_
     if scope is None:
         return _run_command(command, cwd, env, output, timeout_s, beat, limit_mb, pass_fds, ["bash", "-lc", command])[:2]
     env = dict(env); env.setdefault("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
-    if scope in active_scopes(scope):                          # never start into (and later kill) a unit this attempt does not own
+    try:
+        exists = scope in active_scopes(scope)
+    except Exception as exc:                                   # the manager cannot be asked BEFORE the command either: not started, a technical failure
+        output.write(f"\nSCOPE {scope}: state unknown before the command ({type(exc).__name__}: {exc}); command not started\n"); output.flush()
+        run_command.left.append({"scope": scope, "killed": False, "note": "manager silent before the command"})
+        return 125, "SCOPE_UNKNOWN"
+    if exists:                                                 # never start into (and later kill) a unit this attempt does not own
         output.write(f"\nSCOPE {scope} already exists: command not started\n"); output.flush()
         run_command.left.append({"scope": scope, "killed": False, "note": "unit existed before the command"})
         return 125, "SCOPE_CONFLICT"

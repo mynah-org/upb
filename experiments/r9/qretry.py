@@ -8,6 +8,8 @@ import sys
 
 rest, override = sys.argv[3:], None
 if rest[:1] == ["--override-verdict"]:
+    if len(rest) < 3:                                           # the reason AND at least one id: an id is never read as the reason
+        sys.exit("usage: --override-verdict REASON ID [ID ...]")
     override, rest = rest[1], rest[2:]
     if not override.strip():
         sys.exit("--override-verdict needs a reason")

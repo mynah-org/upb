@@ -709,3 +709,29 @@ def test_pruning_removes_only_checkpoint_files_of_finished_validation_runs_and_r
     ledger.write_text(json.dumps({"evidence": {"BAD": {"kind": "run", "path": "runs/X/train/checkpoint_000002.pt"}}}))
     run_dir("ACQ3-STAGE-C9-X")
     assert pr.main(args + ["--apply"]) == 4 and (runs / "ACQ3-STAGE-C9-X" / "train" / "checkpoint_000002.pt").exists()   # evidence that names a checkpoint file: refused
+
+
+def test_third_review_corrections_of_the_undeployed_worker(tmp_path, monkeypatch):
+    """Review of the fixes, 2026-12-10 (findings 11, 12, 17): a silent manager BEFORE the command crashed the worker
+    with the entry RUNNING; death evidence looked up the control groups of the EMPTY lane name when the record held
+    none (nothing matches: a living supervised job was declared dead); an id was read as the override reason."""
+    import io
+    def silent(pattern):
+        raise OSError("manager silent")
+    monkeypatch.setattr(qw, "active_scopes", silent)
+    qw.run_command.left = []
+    out = io.StringIO()
+    assert qw.run_command("true", str(tmp_path), dict(os.environ), out, 5, lambda *a, **k: None, scope="upbjob-x-y-main.scope") == (125, "SCOPE_UNKNOWN")
+    assert "command not started" in out.getvalue() and qw.run_command.left[0]["killed"] is False
+    ql = load(R9 / "qlive.py", "qlive_r3")
+    rt = tmp_path / "lane-name"; rt.mkdir()
+    (rt / "last_job.json").write_text(json.dumps({"job_scope": "systemd", "entry": "E", "child_pid": 999999999}))      # no lane recorded
+    asked = []
+    monkeypatch.setattr(ql, "lane_scopes", lambda lane, supervised=False: asked.append(lane) or ["upbgpu-x.scope"])
+    assert ql.death_evidence(str(rt), {"id": "E", "started_at": "2099-01-01T00:00:00+00:00"}) is None and asked == ["lane-name"]
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([{"id": "A", "status": "FAIL"}]))
+    for args in (["--override-verdict"], ["--override-verdict", "A"]):
+        r = subprocess.run([sys.executable, str(R9 / "qretry.py"), str(q), "why", *args], capture_output=True, text=True)
+        assert r.returncode != 0 and "usage" in r.stderr and "Traceback" not in r.stderr, args
+    assert json.loads(q.read_text()) == [{"id": "A", "status": "FAIL"}]
