@@ -520,3 +520,60 @@ streams: the five loudest prompts never cap in 240 generations whatever the text
 cap in every generation of the two hostile streams, and the text group does not matter. The prompt sets the
 susceptibility and the stream decides whether it is expressed. Level, leading silence, speaker and channel are
 still confounded here; `R9b-EOSPROMPT-FLAT` separates them. Stage 3 is held.
+
+## 21. Voice-prompt intervention read (`R9b-EOSPROMPT-FLAT`, PASS 08:35 UTC machine clock)
+
+W2-FLAT final checkpoint, cfg 2, Yoruba, 5 texts x 2 streams (11, 29) x 28 prompt files = 280 generations.
+Four quiet "difficult" prompts (active speech about -37 dBFS) in five variants, four loud "easy" prompts
+(about -22 dBFS) unchanged and attenuated by 15 dB. Same speaker, channel and samples within a prompt: only the
+level and / or the leading silence change.
+
+| prompts | variant | caps | stream 11 | stream 29 |
+|---|---|---|---|---|
+| difficult | original | 24/40 | 4/20 | 20/20 |
+| difficult | leading silence trimmed | 24/40 | 4/20 | 20/20 |
+| difficult | gain +15 dB | 10/40 | 0/20 | 10/20 |
+| difficult | level-normalised | 6/40 | 0/20 | 6/20 |
+| difficult | trimmed + normalised | 2/40 | 0/20 | 2/20 |
+| easy | original | 0/40 | 0/20 | 0/20 |
+| easy | gain -15 dB | 3/40 | 1/20 | 2/20 |
+
+Paired on the same text, prompt and stream (sign test on discordant pairs): original -> normalised 18 fixed, 0
+broken (p = 1e-5); original -> +15 dB 14 / 0 (p = 1e-4); original -> trimmed + normalised 22 / 0 (p < 1e-6);
+original -> trimmed 2 / 2; normalised -> trimmed + normalised 5 / 1 (p = .22, not separable); easy original ->
+-15 dB 0 fixed, 3 broken (p = .25, not separable).
+
+Readings.
+1. **Prompt level is causal for the missing stop.** Raising the level of the same recording, nothing else
+   changed, removes three quarters or more of the caps; this is an intervention, not the correlation of
+   sections 13 and 20. CONFIRMED on two streams and four prompts.
+2. **Leading silence alone does nothing** (24/40 both ways). Together with the level it may help further
+   (6/40 -> 2/40) but the difference is not separable at this size.
+3. **Level is not the whole susceptibility.** Loud prompts attenuated to the level of the difficult ones cap
+   in 3/40, against 24/40 for the difficult ones at the same level: a property of the recording other than
+   level (speaker, channel, noise floor: still confounded with each other) carries most of the remaining
+   difference. One difficult prompt stays at 4/10 after normalisation while the other three fall to 0-1/10.
+4. **No premature stops among the rescued items**: duration ratio of the rescued generations is at least 1.08
+   (median 1.71 after normalisation, 1.19 after trim + normalisation), so normalisation alone tends to leave a
+   long ending and trimming shortens it. The shortest non-capped outputs of the whole run (ratio .77-.87) are
+   in the original and attenuated variants, not in the rescued ones.
+5. The prompt latent norm barely moves with level (5.63 -> 5.79 for +15 dB on one prompt): the effect is not a
+   simple rescaling of the prompt embedding.
+
+Not measured here: content completeness and phonetic quality (the registered recogniser is INVALID for Yoruba,
+real-speech PER .45 against the .40 floor, so its PER — .39 original, .38 normalised, .37 trim + normalised on
+non-capped items — is listed and not read), and speaker preservation (no validated tool; listening only).
+Status: mechanism finding. Level-normalising and trimming the prompt at serving time is a candidate mitigation
+with no inference cost, NOT yet a validated policy: other languages, more prompts and a content check are
+missing. The three-way comparison (THREEWAY5) stays HELD until the REPA and shuffled readouts exist.
+
+## 22. W2T-FLAT content check with the independent ASR (OmniASR, CPU; done 09:10 local = 08:10 UTC)
+
+Character error rate of the transcript of the generated audio against the transcript of the real recording (en:
+against the text), final EMA checkpoints, same 404 items, cfg 2: W2-FLAT -> W2T-FLAT cs .055 -> .059, en .040 ->
+.047, hi .272 -> .249, rw .172 -> .199 (20 items), sw .086 -> .083, xh .299 -> .291, yo .238 -> .229; empty
+transcripts 0 in both. cfg 1: xh .500 -> .484 (5 -> 4 empty), yo .263 -> .264. No language shows a content loss
+from the trimmed targets beyond what a single seed can separate; Yoruba, the language whose caps fell from
+58/240 to 7/240, is unchanged or slightly better. Italian has no reference transcript (not measured). With the
+eight-stream deletion audit (section 18) this closes the content-completeness check of W2T-FLAT at screening
+level; listening (`listening_packs/latest_w2t`) is still the owner's.

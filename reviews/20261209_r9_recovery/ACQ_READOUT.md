@@ -345,3 +345,36 @@ that produced A4K's reuse. Asymmetric (donor-only) dropout stays deferred until 
 5. **Voice-prompt intervention:** its first start failed at once on my design file (prompt paths relative to the
    staging directory); paths made absolute (original kept), failed start set aside, first retry running since
    07:33.
+
+## 2026-12-10 08:45 UTC (machine clock) — reuse decomposition, FLAT-A4K, first six cells (INTERIM)
+
+`R9c-REUSE-FLAT-A4K` still running (host text under Kabyle voice and Kabyle id not generated yet). 100 held-out
+Kabyle sentences, seed 11, cfg 2, raw weights, prompts level-controlled to -23 dBFS active speech; tool
+`experiments/r9/acq/reuse/reuse_table.py`. Recall on the marked phone / false alarm on the plain twin; bracket =
+paired bootstrap over sentences of the recall difference against the first row.
+
+| Kabyle text | q recall / FA (38:17 tok) | zˤ (11:16) | sˤ (7:79) | ħ (26:5) | caps |
+|---|---|---|---|---|---|
+| Kabyle voice, Kabyle id | .66 / .06 | .82 / .00 | .71 / .03 | 1.00 / .00 | 2/100 |
+| Kabyle voice, null id | .66 / .06 [-.08,+.07] | .82 / .00 | .71 / .03 | 1.00 / .00 | 2/100 |
+| Kabyle voice, host id | .71 / .06 [-.09,+.19] | .64 / .00 [-.47,.00] | .57 / .04 | 1.00 / .20 | 1/100 |
+| host voice, Kabyle id | .21 / .00 [-.62,-.28] | .73 / .00 [-.33,.00] | .43 / .03 | 1.00 / .20 | 4/100 |
+| host voice, null id | .21 / .00 [-.62,-.28] | .73 / .00 | .43 / .03 | 1.00 / .20 | 3/100 |
+| host voice, host id | .26 / .00 [-.55,-.25] | .73 / .00 [-.33,.00] | .71 / .01 | .96 / .60 | 1/100 |
+
+Host text, host voice: q|k d = +.19 [.06,.34] with the own language id and +.19 [.06,.34] with the null id
+(32 pairs; paired difference [-.16,+.16]); zˤ|z d = +.30 [.10,.50] and +.25 [.10,.45] (21 pairs).
+
+Interim reading (one model, one seed; the parent and A2K2 follow):
+- **Access to the acquired uvular stop follows the voice prompt, not the language id.** With Kabyle text the
+  language id changes nothing (three ids, same recall within each voice); replacing the Kabyle voice by a host
+  voice takes q from .66 to .21 with the interval away from zero.
+- **The emphatic z and the pharyngeal are largely voice-independent** in Kabyle text (zˤ .82 -> .73, ħ 1.00 in
+  every cell; ħ|h has only five plain tokens, so its false alarm is not readable).
+- The level control removes most caps of the earlier readout (2-4/100 here; the earlier preservation panel is a
+  different panel, so this is not a like-for-like comparison).
+- EVALUATOR LIMIT: the probes were validated on real Kabyle speakers. No real recording of Kabyle in a host
+  voice exists, so part of the q drop under host voices could be probe domain shift; the unchanged zˤ and ħ
+  under the same voices argue against a general shift but do not exclude a q-specific one. The same 38 marked
+  and 17 plain tokens are scored in every cell.
+- ðˤ, tˤ and ʕ are printed by the tool but their `*|all` probe cells are not validated: not read.
