@@ -173,3 +173,18 @@ tokens: .54 vs .62 is 39 vs 45 tokens). The dose effect on q (flat .07 → .38 �
 the 4K preservation cost on sw/xh are shared by both parents. No encoder advantage for seen-contrast acquisition is
 supported at 2K or 4K; the remaining architectural discriminator is the composition arm (flat A2X floor .10/.12,
 hybrid A2X readout pending). Host q reuse: flat .03 (kab-voice tag .10), i.e. none.
+
+## 2026-12-10 03:30 UTC — flat A4 (joint scope + twin margin + cross-voice invariance, 1K)
+
+FLAT-A4: q|k .11/.06, ðˤ|ð final .17/.12, medial .29/.14, zˤ|z .37/.20, ħ|h .81/.85 (no contrast), ʕ|ħ .85/.28;
+host q d=+0.03 (none); preserve .263 (parent .242; xh .377), caps 13/188 (yo 9/24).
+
+NEGATIVE (one seed): full plasticity with the invariance term acquires nothing — every emphatic cell is at or below
+the untouched parent (ðˤ final .30/.13, medial .35/.04) and plain-twin false alarms rise. Together with FLAT-A3
+(selective scope, same two terms: ðˤ .23/.29) the invariance term, as implemented, removes the acquisition that
+A2 / A2K reach, in both scopes; it does not buy host reuse. Both arms predate nothing relevant: they were trained
+after the twin-margin RNG fix (deployed 21:20 UTC). Preservation loss (+.021) is under the pre-registered harm
+threshold (+.05).
+
+Queue note: `R9b-W2-ATOMIC-EVAL-FINAL-RAW` ended by its 18000 s limit (non-resumable evaluator, four to five jobs
+on the GPU); partial output moved aside (`eval_final_raw_timeout_20261210T0322Z`), limit 28800 s, first retry.
