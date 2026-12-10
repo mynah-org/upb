@@ -112,7 +112,9 @@ def main() -> int:
     ck = torch.load(a.checkpoint, map_location="cpu", weights_only=False)
     state = dict(ck["cpe"])
     if a.weights == "ema":
-        for k, t in (ck.get("ema") or {}).items():
+        if not ck.get("ema"):
+            raise SystemExit("--weights ema: the checkpoint has no EMA")
+        for k, t in ck["ema"].items():
             if k.startswith("cpe."):
                 state[k[4:]] = t.detach().cpu().to(state[k[4:]].dtype)
     lang = a.language or None

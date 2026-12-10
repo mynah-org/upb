@@ -92,11 +92,24 @@ def k_tokens(model, cell, mode, drop):
     if not os.path.exists(p):
         return None
     out = defaultdict(lambda: defaultdict(lambda: {"marked": [], "plain": []}))  # pair -> sentence -> member -> [0/1]
+    lines = used = 0
     for line in open(p, encoding="utf-8"):
         t = json.loads(line)
-        if t.get("flags") != "present" or t["filename"] in drop:
+        lines += 1
+        if "rec" in t:                               # scorer schema of 2026-12-10: one record per token, scores per pair
+            if t["rec"] != "token" or t.get("role") == "reference" or t.get("status") != "ok" or t["filename"] in drop:
+                continue
+            sym = t["sym"].replace("ː", "")
+            for pair, score in (t.get("scores") or {}).items():
+                marked, plain = pair.split("|")
+                if sym in (marked, plain):
+                    out[pair][t["filename"]]["marked" if sym == marked else "plain"].append(float(score > 0)); used += 1
             continue
-        out[t["pair"]][t["filename"]][t["member"]].append(float(t["judged_marked"]))
+        if t.get("flags") != "present" or t.get("judged_marked") is None or t["filename"] in drop:
+            continue
+        out[t["pair"]][t["filename"]][t["member"]].append(float(t["judged_marked"])); used += 1
+    if lines and not used and not drop:
+        raise SystemExit(f"{p}: {lines} records and no usable token: unknown token schema, refusing to print an empty table")
     return out
 
 
@@ -110,8 +123,9 @@ def validated(model, cell, mode):
 
 
 def paired_recall(a, b, n=2000):
-    """recall(a) - recall(b) on marked tokens, resampling the sentences present in either cell."""
-    keys = sorted(set(a) | set(b))
+    """recall(a) - recall(b) on marked tokens, resampling the sentences present in BOTH cells (paired: with capped
+    recordings excluded the two cells can hold different sentences)."""
+    keys = sorted(set(a) & set(b))
     if len(keys) < 5:
         return ""
     rng, vals = random.Random(0), []
@@ -132,8 +146,8 @@ def h_units(model, cell, mode, contrast, drop):
 
     def marked(tid, pr):
         r = recs.get(tid)
-        if r is None or r.get("hit_max_frames") and NOCAP:
-            return None
+        if r is None or (NOCAP and (r.get("hit_max_frames") or tid in drop)):
+            return None                              # `drop`: capped recordings of this cell from the generation records
         t = r.get("targets", {}).get(str(pr["phone_index"]))
         if not t or t.get("status") != "ok" or contrast not in t.get("scores", {}):
             return None
@@ -149,7 +163,7 @@ def h_units(model, cell, mode, contrast, drop):
             continue
         ed.append(e); ct.append(c); units[pr["unit"]].append(e - c)
     return {"units": {k: sum(v) / len(v) for k, v in units.items()}, "ed": rate(ed), "ct": rate(ct), "n": len(ed), "tried": tried,
-            "caps": sum(bool(r.get("hit_max_frames")) for r in recs.values()), "recs": len(recs)}
+            "caps": sum(bool(r.get("hit_max_frames")) or tid in drop for tid, r in recs.items()), "recs": len(recs)}
 
 
 def boot_mean(units, other=None, n=2000):
@@ -176,9 +190,13 @@ if __name__ == "__main__":
                 print(f"{label:22s} not available yet")
                 continue
             toks = k_tokens(model, cell, mode, cp[0] if NOCAP else set())
+            if toks is None:
+                print(f"{label:22s} not available yet")
+                continue
             val = validated(model, cell, mode)
-            if ref is None:
-                ref = toks
+            is_ref = (cell, mode) == K_CELLS[0][:2]
+            if is_ref:
+                ref = toks                           # only the named reference cell; never "the first one available"
             print(f"{label:22s} caps {len(cp[0])}/{cp[1]}{content(model, cell, mode)}")
             for pr in PAIRS:
                 if pr not in toks:
@@ -186,7 +204,7 @@ if __name__ == "__main__":
                 m = [v for s in toks[pr].values() for v in s["marked"]]
                 pl = [v for s in toks[pr].values() for v in s["plain"]]
                 note = "" if pr in val else "  [probe cell not validated: not for conclusions]"
-                d = "" if toks is ref else "  d_recall " + paired_recall(toks[pr], ref.get(pr, {}))
+                d = "" if is_ref else ("  d_recall (reference cell not available)" if ref is None else "  d_recall " + paired_recall(toks[pr], ref.get(pr, {})))
                 print(f"    {pr:6s} recall {fmt(rate(m))}  twin FA {fmt(rate(pl))}  ({len(m)}:{len(pl)} tok, {len(toks[pr])} sent){d}{note}")
         print("-- Host text (usable calibration cells pooled): edited / control twin, d with CI over pair units; paired CI of d vs host voice + own id")
         for contrast in sorted({p["contrast"] for p in pairs_all}):
@@ -200,10 +218,11 @@ if __name__ == "__main__":
                 if not h["tried"]:
                     lines = []
                     break
-                if href is None:
+                is_href = (cell, mode) == H_CELLS[0][:2]
+                if is_href:
                     href = h
                 d = rate(list(h["units"].values()))
-                vs = "" if h is href else "  vs ref " + boot_mean(h["units"], href["units"])
+                vs = "" if is_href else ("  vs ref (reference cell not available)" if href is None else "  vs ref " + boot_mean(h["units"], href["units"]))
                 lines.append(f"    {label:22s} edited {fmt(h['ed'])}  control {fmt(h['ct'])}  d {'' if d is None else f'{d:+.2f}'} {boot_mean(h['units'])}"
                              f"  (n={h['n']}/{h['tried']} pairs, {len(h['units'])} units; caps {h['caps']}/{h['recs']}){vs}{content(model, cell, mode)}")
             if lines:

@@ -82,7 +82,7 @@ def main() -> int:
     ma, ea = states(ca, x.weights_a)
     mb, eb = states(cb, x.weights_b)
     problems += check(ma, mb, "model") + check(ea, eb, "cpe")
-    dist = sum(float((ma[k].double() - mb[k].double()).square().sum()) for k in ma if ma[k].is_floating_point()) ** 0.5
+    dist = None if problems else sum(float((ma[k].double() - mb[k].double()).square().sum()) for k in ma if ma[k].is_floating_point()) ** 0.5
     report = {"a": {"path": str(x.a), "sha256": sha256(x.a), "step": int(ca["step"]), "weights": x.weights_a},
               "b": {"path": str(x.b), "sha256": sha256(x.b), "step": int(cb["step"]), "weights": x.weights_b},
               "schema": ca.get("schema"), "arm": ca["cpe_config"].get("arm"), "languages": ca["cpe_config"].get("languages"),
@@ -95,12 +95,14 @@ def main() -> int:
         return 3
     if x.check_only:
         return 0
-    for alpha in x.alpha:
-        if not 0.0 <= alpha <= 1.0:
-            raise SystemExit("alpha must be in [0, 1]")
-        path = x.out / f"interp_{int(round(alpha * 1000)):04d}.pt"
-        if path.exists():
-            raise SystemExit(f"refusing to overwrite {path}")
+    targets = [x.out / f"interp_{int(round(alpha * 1000)):04d}.pt" for alpha in x.alpha]
+    if any(not 0.0 <= alpha <= 1.0 for alpha in x.alpha):          # everything is validated before the first write
+        raise SystemExit("alpha must be in [0, 1]")
+    if len(set(targets)) != len(targets):
+        raise SystemExit("two alphas map to the same file name")
+    if any(t.exists() for t in targets):
+        raise SystemExit(f"refusing to overwrite {[str(t) for t in targets if t.exists()]}")
+    for alpha, path in zip(x.alpha, targets):
         payload = {"schema": cb["schema"], "step": int(cb["step"]), "model": mix(ma, mb, alpha), "cpe": mix(ea, eb, alpha),
                    "cpe_config": cb["cpe_config"], "ema": None, "config": cb["config"], "parent": cb.get("parent"),
                    "interpolation": {"alpha": alpha, "a": report["a"], "b": report["b"]}}

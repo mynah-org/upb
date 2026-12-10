@@ -29,3 +29,35 @@ def test_releases_in_order_and_waits_for_running(tmp_path):
     assert "released A2" in run(order)                    # A3 is held for another reason: skipped, never released
     a = json.loads(qa.read_text())
     assert a[1]["status"] == "PENDING" and a[2]["status"] == "HELD" and a[2]["held_reason"] == "historical"
+
+
+def test_entry_behind_a_failed_dependency_neither_blocks_the_gate_nor_is_released(tmp_path):
+    # 2026-12-10: a released entry whose dependency had FAILED stayed PENDING for ever and kept the machine idle
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([{"id": "SMOKE", "status": "FAILED"},
+                             {"id": "RETRO", "status": "PENDING", "gate": "released_by_gate:SERIAL", "depends": ["SMOKE"]},
+                             {"id": "DEAD", "status": "HELD", "held_reason": "SERIAL", "depends": ["SMOKE"]},
+                             {"id": "NEXT", "status": "HELD", "held_reason": "SERIAL"}]))
+    order = tmp_path / "order.json"
+    order.write_text(json.dumps([[str(q), "RETRO"], [str(q), "DEAD"], [str(q), "NEXT"]]))
+    assert "released NEXT" in run(order)
+    s = {e["id"]: e["status"] for e in json.loads(q.read_text())}
+    assert s == {"SMOKE": "FAILED", "RETRO": "PENDING", "DEAD": "HELD", "NEXT": "PENDING"}
+
+
+def test_released_entry_waiting_for_a_live_dependency_keeps_the_gate_busy(tmp_path):
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([{"id": "TRAIN", "status": "PENDING", "gate": "released_by_gate:SERIAL"},
+                             {"id": "NEXT", "status": "HELD", "held_reason": "SERIAL"}]))
+    order = tmp_path / "order.json"
+    order.write_text(json.dumps([[str(q), "TRAIN"], [str(q), "NEXT"]]))
+    run(order)
+    assert json.loads(q.read_text())[1]["status"] == "HELD"
+
+
+def test_missing_queue_file_is_an_empty_lane(tmp_path):
+    q = tmp_path / "q.json"
+    q.write_text(json.dumps([{"id": "X", "status": "HELD", "held_reason": "SERIAL"}]))
+    order = tmp_path / "order.json"
+    order.write_text(json.dumps([[str(tmp_path / "absent.json"), "Y"], [str(q), "X"]]))
+    assert "released X" in run(order)

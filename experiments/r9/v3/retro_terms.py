@@ -76,11 +76,15 @@ def main() -> int:
         label, _, rest = spec.partition("=")
         path, _, weights = rest.partition("@")
         weights = weights or "raw"
+        if weights not in ("raw", "ema"):
+            raise SystemExit(f"{label}: weights must be raw or ema, got {weights!r}")
         ck = torch.load(path, map_location="cpu", weights_only=False)
         if ck["config"].get("model_sha256") != base_sha:
             raise SystemExit(f"{label}: different base model")
         model_state, cpe_state = dict(ck["model"]), dict(ck["cpe"])
         if weights == "ema":
+            if not ck.get("ema"):
+                raise SystemExit(f"{label}: the checkpoint has no EMA")
             for k, t in ck["ema"].items():
                 group, name = k.split(".", 1)
                 tgt = model_state if group == "model" else cpe_state

@@ -25,16 +25,37 @@ released_marker = f"released_by_gate:{tag}"
 
 
 def load(path):
-    return json.load(open(path))
+    """A queue file that does not exist (yet) is an empty lane, not a reason for the gate to die at boot."""
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+
+def runnable(entry, queue) -> bool:
+    """Every dependency (same queue file, the worker's rule) is in a status the entry accepts."""
+    by_id = {e["id"]: e["status"] for e in queue}
+    return all(by_id.get(d) in entry.get("allow_dependency_status", ["PASS"]) for d in entry.get("depends", []))
+
+
+def dead(entry, queue) -> bool:
+    """A dependency ended in a status the entry does not accept: it can never run as it stands."""
+    by_id = {e["id"]: e["status"] for e in queue}
+    return any(by_id.get(d) in ("FAILED", "BLOCKED", None) and by_id.get(d) not in entry.get("allow_dependency_status", ["PASS"])
+               for d in entry.get("depends", []))
 
 
 def busy() -> bool:
     for q in queues:
-        for e in load(q):
+        queue = load(q)
+        for e in queue:
             if e["status"] == "RUNNING":
                 return True
-            if e["status"] == "PENDING" and e.get("gate") == released_marker:
-                return True                      # released, the worker has not picked it up yet
+            if e["status"] == "PENDING" and e.get("gate") == released_marker and not dead(e, queue):
+                return True                      # released, the worker has not picked it up yet (or it waits for a
+                                                 # dependency that can still pass). An entry behind a FAILED dependency
+                                                 # can never start: it must not keep the machine idle (2026-12-10)
     return False
 
 
@@ -45,6 +66,8 @@ def release_next() -> str | None:
             q = load(path)
             for e in q:
                 if e["id"] == eid and e["status"] == "HELD" and e.get("held_reason") == tag:
+                    if dead(e, q):
+                        continue                 # stays HELD: releasing it would only park it behind a failed dependency
                     e["status"], e["gate"] = "PENDING", released_marker
                     e.pop("held_reason", None)
                     tmp = path + ".gate.tmp"
@@ -56,8 +79,13 @@ def release_next() -> str | None:
 
 
 def remaining() -> int:
-    held = {(q, e["id"]) for q in queues for e in load(q) if e["status"] == "HELD" and e.get("held_reason") == tag}
-    return sum((q, i) in held for q, i in order)
+    """Listed entries still HELD with the tag that could be released (not behind a failed dependency)."""
+    n = 0
+    for q in queues:
+        queue = load(q)
+        held = {e["id"] for e in queue if e["status"] == "HELD" and e.get("held_reason") == tag and not dead(e, queue)}
+        n += sum(path == q and i in held for path, i in order)
+    return n
 
 
 if __name__ == "__main__":
@@ -66,6 +94,8 @@ if __name__ == "__main__":
         quiet = 0 if busy() else quiet + 1
         if quiet >= 2 or (once and not busy()):  # two quiet ticks: a worker between two entries is not "idle"
             eid = release_next()
+            if eid is None:
+                break
             print(time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "released", eid, flush=True)
             quiet = 0
         if once:

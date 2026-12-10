@@ -23,7 +23,7 @@ import sys
 from collections import defaultdict
 
 CALIBRATED = ("cs", "en", "it", "sw", "xh")
-CONTRASTS = ("q|k", "zˤ|z", "sˤ|s", "ħ|h")
+CONTRASTS = ("q|k", "zˤ|z", "sˤ|s", "ħ|h", "ðˤ|ð")
 
 
 SALT = "upb-select-report-20261210:"
@@ -61,6 +61,8 @@ def kab(d: str, which: str) -> dict:
             if c.get("position") == "*" and c.get("novelty") == "all" and c.get("calibration") == "validated":
                 validated.add(c["pair"])
     acc = defaultdict(lambda: {"marked": [], "plain": []})
+    if not os.path.exists(f"{d}/kab_tokens.jsonl"):
+        return {}
     for line in open(f"{d}/kab_tokens.jsonl", encoding="utf-8"):
         t = json.loads(line)
         # scorer token records: symbol, its probe scores per pair "marked|plain" (> 0 = judged marked). Status "ok"
@@ -68,7 +70,8 @@ def kab(d: str, which: str) -> dict:
         if "rec" not in t and "member" in t:
             # token files written before the scorer's 2026-12-10 schema: one record per (token, pair), no status
             # field (the few tokens the current scorer flags as not scorable are included there)
-            if t.get("role") != "reference" and (which == "ALL" or half(t["filename"]) == which):
+            scored = t.get("judged_marked") is not None and t.get("flags", "present") == "present"
+            if scored and t.get("role") != "reference" and (which == "ALL" or half(t["filename"]) == which):
                 acc[t["pair"]][t["member"]].append(float(bool(t["judged_marked"])))
             continue
         if t.get("rec") != "token" or t.get("role") == "reference" or t.get("status") != "ok":
@@ -107,6 +110,8 @@ def host(d: str, name: str, pairs: list, cal: dict, which: str) -> dict:
 
 
 def preserve(d: str, which: str) -> dict:
+    if not (os.path.exists(f"{d}/preserve/recognition.json") and os.path.exists(f"{d}/preserve/recognition_input.json")):
+        return {"mean": None, "sw": None, "xh": None, "caps": (0, 0)}
     rec = json.load(open(f"{d}/preserve/recognition.json", encoding="utf-8"))
     per = defaultdict(list)
     for it in rec["items"]:
@@ -160,12 +165,14 @@ def main() -> int:
     for a, b in same:
         fa, fb = frames(models[a]), frames(models[b])
         parts = []
-        for name in fa:
-            keys = set(fa[name]) & set(fb.get(name, {}))
-            eq = sum(fa[name][k] == fb[name][k] for k in keys)
-            parts.append(f"{name} {eq}/{len(keys)} identical frame counts ({len(set(fa[name]) ^ set(fb.get(name, {})))} unmatched)")
+        for name in sorted(set(fa) | set(fb)):
+            xa, xb = fa.get(name, {}), fb.get(name, {})
+            keys = set(xa) & set(xb)
+            eq = sum(xa[k] is not None and xa[k] == xb[k] for k in keys)       # a missing frame count is not "identical"
+            parts.append(f"{name} {eq}/{len(keys)} identical frame counts ({len(set(xa) ^ set(xb))} unmatched)")
         ta, tb = table[(a, "ALL")], table[(b, "ALL")]
-        dq = None if "q|k" not in ta["kab"] or "q|k" not in tb["kab"] else ta["kab"]["q|k"]["recall"] - tb["kab"]["q|k"]["recall"]
+        ra, rb = ta["kab"].get("q|k", {}).get("recall"), tb["kab"].get("q|k", {}).get("recall")
+        dq = None if ra is None or rb is None else ra - rb
         dp = None if ta["preserve"]["mean"] is None or tb["preserve"]["mean"] is None else ta["preserve"]["mean"] - tb["preserve"]["mean"]
         print(f"SAME-CONTRACT {a} vs {b}: " + "; ".join(parts) + f"; q recall diff {dq if dq is None else round(dq, 3)}; preserve PER diff {dp if dp is None else round(dp, 4)}")
     return 0

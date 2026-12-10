@@ -23,3 +23,38 @@ def test_missing_values_are_reported_not_averaged_as_zero():
     assert rt.content_summary(items, C) == "  zipa PER 0.400 del 0.400 (n=1, 2 not measured)"
     assert rt.content_summary(items[1:2], C) == "  zipa not measured (1 items)"
     assert rt.content_summary([], C) == ""
+
+
+def _write(path, rows):
+    import json
+    path.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+
+
+def test_tokens_are_read_from_both_scorer_schemas(tmp_path):
+    legacy = [{"filename": "s1", "pair": "q|k", "member": "marked", "judged_marked": True, "flags": "present"},
+              {"filename": "s1", "pair": "q|k", "member": "plain", "judged_marked": False, "flags": "present"},
+              {"filename": "s2", "pair": "q|k", "member": "marked", "judged_marked": None, "flags": "present"},
+              {"filename": "s2", "pair": "q|k", "member": "marked", "judged_marked": True, "flags": "absent"}]
+    current = [{"rec": "file", "filename": "s1"},
+               {"rec": "token", "role": "reference", "filename": "s1", "sym": "q", "status": "ok", "scores": {"q|k": 3.0}},
+               {"rec": "token", "role": "upb_true_cfg2", "filename": "s1", "sym": "qː", "status": "ok", "scores": {"q|k": 3.0}},
+               {"rec": "token", "role": "upb_true_cfg2", "filename": "s1", "sym": "k", "status": "ok", "scores": {"q|k": -1.0}},
+               {"rec": "token", "role": "upb_true_cfg2", "filename": "s2", "sym": "q", "status": "flagged_not_scored", "scores": {"q|k": 9.0}}]
+    for name, rows in (("legacy", legacy), ("current", current)):
+        d = tmp_path / name; d.mkdir()
+        _write(d / "tokens_K_KV.true.jsonl", rows)
+        t = rt.k_tokens(str(d), "K_KV", "true", set())
+        assert {k: dict(v) for k, v in t["q|k"].items()} == {"s1": {"marked": [1.0], "plain": [0.0]}}, name
+
+
+def test_unknown_token_schema_is_an_error_not_an_empty_table(tmp_path):
+    import pytest
+    _write(tmp_path / "tokens_K_KV.true.jsonl", [{"filename": "s1", "something": "else"}])
+    with pytest.raises(SystemExit):
+        rt.k_tokens(str(tmp_path), "K_KV", "true", set())
+
+
+def test_paired_recall_uses_sentences_present_in_both_cells():
+    a = {f"s{i}": {"marked": [1.0]} for i in range(6)}
+    b = {f"s{i}": {"marked": [1.0]} for i in range(6)} | {f"x{i}": {"marked": [0.0]} for i in range(6)}
+    assert rt.paired_recall(a, b) == rt.paired_recall(a, {k: v for k, v in b.items() if k in a})   # the extra sentences do not enter
