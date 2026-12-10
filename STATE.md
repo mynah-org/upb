@@ -15,6 +15,13 @@
   for the morning: the automatic tables are produced by the deployed `xz_table.py`, whose FA sensitivity range is
   printed (for, against) under a label saying (against, for). The report recomputes every coverage / sensitivity line
   with the corrected tool from a scratch copy on the worker (`/tmp/toolstrial/`, reads only).
+- 20:50 UTC, owner GO: the four corrected tools (`v3/budget_guard.py`, `v3/audit_ledger.py`, `v3/readout_check.py`,
+  `acq/xz/xz_table.py`, repository commit 9a4741e) INSTALLED on both workers, previous files kept beside them
+  (`*.before_review3_<stamp>`). Checked after it: pinned trainer sources intact (0 of 19 differ, digest 3195989e),
+  ledger consistent, the installed gate refuses C3 / C5B only for the evidence their own chains produce (as before),
+  the installed budget guard returns COMPLETE on the real queues (12.17 h used). The morning tables therefore print
+  the corrected FA order (against, for); the note above about recomputing applies only to tables written before 20:50.
+  To add to the ledger at its next build (NFQ-01, 02, 04, 05, 07..10: installed; still PATCHED, not VERIFIED).
 - Open after this review: NFQ-12 (two points), NFQ-15, NFQ-16, NFQ-17, NFQ-18; W2_DEPLOY stays blocked.
 - Storage audit of both machines (read-only, owner request 20:50): `reviews/20261210_storage_audit/STORAGE_AUDIT.md`
   when the background audit finishes. Nothing is deleted by it.
