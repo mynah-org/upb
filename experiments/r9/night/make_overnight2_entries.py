@@ -96,7 +96,7 @@ def worker1():
     hyp = H + "Held-out zˤ panel (146 sentences; inference only) of the hybrid family and of the flat held-out arm of worker 1; the flat references are read on worker 2."
     prev = "R10n-MORNING-W1"
     for label, c, ema in (("HYBRID-PE", HYBRID, True), ("HYBRID-A4K", ck("R10-HYBRID-A4K"), False), ("HYBRID-XZ", ck("R10-HYBRID-XZ"), False), ("FLAT-XZ", ck("R10-FLAT-XZ"), False),
-                          ("FLAT-A4K", ck("R10-FLAT-A4K"), False), ("FLAT-PE", FLAT, True)):
+                          ("FLAT-A4K", ck("R10-FLAT-A4K"), False)):
         e = xz(L, label, c, ema)
         L.entries.append({**e, "status": "PENDING", "depends": [prev], "allow_dependency_status": FINAL, "hypothesis": hyp})
         prev = e["id"]
