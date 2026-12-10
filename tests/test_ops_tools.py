@@ -169,3 +169,25 @@ def test_readout_check_accepts_a_complete_evaluation_and_names_every_kind_of_hol
     assert rc.main([str(out), str(tmp_path / "ok"), "--sizes", "kab=4,host=4,kabvoice=4,preserve=4"]) == 0
     assert rc.main([str(out), str(tmp_path / "ok"), str(tmp_path / "torn_json"), "--sizes", "kab=4,host=4,kabvoice=4,preserve=4"]) == 4
     assert rc.main([str(out)]) == 4 and json.loads(out.read_text())["status"] == "FAILED"         # no directory is not a pass
+
+
+def test_arm_commands_must_state_the_recipe_and_carry_pin_and_gate(tmp_path):         # NA-I13a
+    spec = importlib.util.spec_from_file_location("check_arm_commands", V3 / "check_arm_commands.py")
+    ac = importlib.util.module_from_spec(spec); spec.loader.exec_module(ac)
+    good = ("bash /r/v3/run_acq3_train.sh R3-A0-ANC /p.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 "
+            "--parent-weights ema --flow-batch-multiplier 4 --seed 20261209 --donor-share 0 --batch-size 4 --anchor-z-weight 0.5")
+    pre = "set -e; echo 'DIGEST  SOURCES.sha256' | sha256sum -c && python3 /r/v3/audit_ledger.py gate /r/audit/L.json C1 /r/audit/out.json --evidence-root /r"
+    e = {"id": "R10g-X-TRAIN", "command": good, "preflight": pre}
+    assert ac.problems_of(e, "C1", "DIGEST") == []
+    assert ac.problems_of({"id": "R10g-X-EVAL", "command": "bash /r/acq/run_acq_eval.sh a b c", "preflight": ""}, "C1", "DIGEST") == []   # not a training entry
+    for missing in ("--flow-batch-multiplier 4", "--parent-weights ema", "--scope joint", "--seed 20261209"):
+        assert ac.problems_of({**e, "command": good.replace(" " + missing, "")}, "C1", "DIGEST"), missing
+    assert ac.problems_of({**e, "command": good + " --steps 500"}, "C1", "DIGEST") == ["--steps given twice"]
+    assert ac.problems_of({**e, "command": good.replace("--scope joint", "--scope selective")}, "C1", "DIGEST")
+    assert ac.problems_of(e, "C2", "DIGEST") and ac.problems_of(e, "C1", "OTHER")      # another stage's gate, another revision
+    assert ac.problems_of({**e, "command": "bash /r/v3/wait_files.sh 600 /a.json && " + good}, "C1", "DIGEST") == []
+    q, out = tmp_path / "q.json", tmp_path / "out.json"
+    q.write_text(json.dumps([e, {"id": "OTHER-TRAIN", "command": good.replace(" --seed 20261209", ""), "preflight": pre}]))
+    assert ac.main([str(q), "R10g", "C1", "DIGEST", str(out)]) == 0 and json.loads(out.read_text())["status"] == "COMPLETE"
+    assert ac.main([str(q), "OTHER", "C1", "DIGEST", str(out)]) == 4
+    assert ac.main([str(q), "NONE", "C1", "DIGEST", str(out)]) == 4                    # no training entry is not a pass

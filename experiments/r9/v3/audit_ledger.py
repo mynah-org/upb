@@ -86,6 +86,12 @@ def check(ledger: dict) -> list[str]:
         for t in f.get("regression_tests", []) + f.get("mutation_tests", []):
             if "::" not in t and not t.startswith("mutation:"):
                 problems.append(f"{i}: test id {t!r} must be a pytest node id (file::test) or mutation:<name>")
+    for s, inc in (ledger.get("stage_includes") or {}).items():
+        if s not in stages or any(x not in stages for x in inc):
+            problems.append(f"stage_includes of {s} names an unknown stage")
+    for s, ev in (ledger.get("stage_evidence") or {}).items():
+        if s not in stages or any(e not in evidence for e in ev):
+            problems.append(f"stage_evidence of {s} names an unknown stage or evidence id")
     for f in ledger.get("findings", []):
         for k in ("overlaps", "regression_of"):
             refs = f.get(k) or []
@@ -95,9 +101,25 @@ def check(ledger: dict) -> list[str]:
     return problems
 
 
+def stages_of(ledger: dict, stage: str) -> set[str]:
+    """The stage and every stage it includes (`stage_includes`: a later stage inherits the blocking findings and the
+    required evidence of the stages it builds on), transitively."""
+    out, todo = set(), [stage]
+    while todo:
+        s = todo.pop()
+        if s not in out:
+            out.add(s)
+            todo += (ledger.get("stage_includes") or {}).get(s, [])
+    return out
+
+
+def blocks_stage(ledger: dict, finding: dict, stage: str) -> bool:
+    return bool(stages_of(ledger, stage) & set(finding.get("blocks", [])))
+
+
 def unresolved(ledger: dict, stage: str) -> list[dict]:
-    """Findings that block `stage` and are neither VERIFIED nor REJECTED."""
-    return [f for f in ledger["findings"] if stage in f.get("blocks", []) and f["status"] not in ("VERIFIED", "REJECTED")]
+    """Findings that block `stage` (or a stage it includes) and are neither VERIFIED nor REJECTED."""
+    return [f for f in ledger["findings"] if blocks_stage(ledger, f, stage) and f["status"] not in ("VERIFIED", "REJECTED")]
 
 
 def evidence_problems(ledger: dict, stage: str, root: str) -> list[str]:
@@ -116,8 +138,10 @@ def evidence_problems(ledger: dict, stage: str, root: str) -> list[str]:
         p = os.path.join(os.path.dirname(src), name)
         if not os.path.exists(p) or sha256(p) != digest:
             problems.append(f"deployed file {name} differs from the final revision")
-    relevant = [f for f in ledger["findings"] if stage in f.get("blocks", []) and f["status"] == "VERIFIED"]
-    need = {e for f in relevant for e in f.get("execution_evidence", [])} | set((ledger.get("stage_evidence") or {}).get(stage, []))
+    relevant = [f for f in ledger["findings"] if blocks_stage(ledger, f, stage) and f["status"] == "VERIFIED"]
+    need = {e for f in relevant for e in f.get("execution_evidence", [])}
+    for s in stages_of(ledger, stage):
+        need |= set((ledger.get("stage_evidence") or {}).get(s, []))
     tests = {t for f in relevant for t in f.get("regression_tests", []) + f.get("mutation_tests", [])}
     loaded = {}
     for eid in sorted(need | {e for e, spec in ledger["evidence"].items() if spec.get("kind") == "tests"}):
@@ -190,7 +214,8 @@ def render(ledger: dict) -> str:
     out += ["Status counts: " + ", ".join(f"{s} {n}" for s, n in counts.items()) + f" (total {len(ledger['findings'])}).", ""]
     for stage in ledger["stages"]:
         u = unresolved(ledger, stage)
-        out.append(f"- Stage `{stage}`: {len([f for f in ledger['findings'] if stage in f['blocks']])} blocking findings, {len(u)} unresolved" + (": " + ", ".join(f["id"] for f in u) if u else "."))
+        inc = sorted(stages_of(ledger, stage) - {stage})
+        out.append(f"- Stage `{stage}`" + (f" (includes {', '.join(inc)})" if inc else "") + f": {len([f for f in ledger['findings'] if blocks_stage(ledger, f, stage)])} blocking findings, {len(u)} unresolved" + (": " + ", ".join(f["id"] for f in u) if u else "."))
     out += ["", "## Findings", "", "| id | source (severity) | class | description | status | blocks | patch | tests / evidence | notes |", "|---|---|---|---|---|---|---|---|---|"]
     esc = lambda s: str(s or "").replace("|", "\\|").replace("\n", " ")  # noqa: E731
     for f in ledger["findings"]:

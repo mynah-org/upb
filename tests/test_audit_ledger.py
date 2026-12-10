@@ -137,3 +137,18 @@ def test_the_real_ledger_is_consistent_and_rendered():
     for f in ledger["findings"]:                                                                    # a regression carries its origin
         if "regression" in f["source_ref"]:
             assert f["regression_of"], f["id"]
+
+
+def test_a_stage_inherits_the_blocking_findings_and_evidence_of_the_stages_it_includes(tmp_path):
+    ledger, root = world(tmp_path)
+    ledger["stages"].append("C1"); ledger["stage_includes"] = {"C1": ["R10", "LATER"]}
+    assert [f["id"] for f in al.unresolved(ledger, "C1")] == ["D"]                    # the open finding of LATER blocks C1
+    assert run(ledger, root, "C1")["status"] == "FAILED"
+    ledger["findings"][3].update(status="REJECTED", verification="v", rationale="r")
+    assert run(ledger, root, "C1")["status"] == "COMPLETE"
+    (Path(root) / "runs" / "E" / "smoke.json").write_text(json.dumps({"status": "FAILED"}))   # evidence required by R10
+    assert run(ledger, root, "C1")["status"] == "FAILED"
+    bad = copy.deepcopy(ledger); bad["stage_includes"] = {"C1": ["NOPE"]}
+    assert al.check(bad)
+    bad = copy.deepcopy(ledger); bad["stage_evidence"]["C1"] = ["NOPE"]
+    assert al.check(bad)

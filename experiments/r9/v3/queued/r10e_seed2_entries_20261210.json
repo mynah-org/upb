@@ -1,0 +1,136 @@
+[
+    {
+        "id": "R10e-FLAT-A4K-S2-TRAIN",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (R10_RELEASE)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A4K-S2 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261211 --twin-weight 1.0",
+        "depends": [],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "FAILED"
+        ],
+        "timeout_s": 43200,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/train/results.json",
+        "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json R10_RELEASE /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_R10_RELEASE.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+        "hypothesis": "Second training seed of the two bridge arms (owner GO 2026-12-10 15:40): R10-FLAT-A4K-S2 and its matched replay-only control R10-FLAT-A0-S2, identical to R10-FLAT-A4K / R10-FLAT-A0 except --seed 20261211 (prompt assignment, sampling order, dropout and noise draws; data caps and panels are seed-independent). Question: is the better preservation and the lower frame-cap count of the revision-3 donor arm against the historical arm reproduced on a second run, and does the donor arm again cost no preservation over its own control. Two runs per arm are not a proof of a robust training effect; acquisition, false alarms, preservation, caps and host-text transfer are read separately, raw and EMA. Released through the audit ledger gate (pinned source digest)."
+    },
+    {
+        "id": "R10e-FLAT-A4K-S2-EVAL",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (R10_RELEASE)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/train/checkpoint_001000.pt R10-FLAT-A4K-S2",
+        "depends": [
+            "R10e-FLAT-A4K-S2-TRAIN"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/eval/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/eval/results.json",
+        "hypothesis": "Second training seed of the two bridge arms (owner GO 2026-12-10 15:40): R10-FLAT-A4K-S2 and its matched replay-only control R10-FLAT-A0-S2, identical to R10-FLAT-A4K / R10-FLAT-A0 except --seed 20261211 (prompt assignment, sampling order, dropout and noise draws; data caps and panels are seed-independent). Question: is the better preservation and the lower frame-cap count of the revision-3 donor arm against the historical arm reproduced on a second run, and does the donor arm again cost no preservation over its own control. Two runs per arm are not a proof of a robust training effect; acquisition, false alarms, preservation, caps and host-text transfer are read separately, raw and EMA. Released through the audit ledger gate (pinned source digest)."
+    },
+    {
+        "id": "R10e-FLAT-A4K-S2-EVAL-EMA",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (R10_RELEASE)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/train/checkpoint_001000.pt R10-FLAT-A4K-S2E 200 --weights ema",
+        "depends": [
+            "R10e-FLAT-A4K-S2-EVAL"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/eval_ema/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A4K-S2/eval_ema/results.json",
+        "hypothesis": "Second training seed of the two bridge arms (owner GO 2026-12-10 15:40): R10-FLAT-A4K-S2 and its matched replay-only control R10-FLAT-A0-S2, identical to R10-FLAT-A4K / R10-FLAT-A0 except --seed 20261211 (prompt assignment, sampling order, dropout and noise draws; data caps and panels are seed-independent). Question: is the better preservation and the lower frame-cap count of the revision-3 donor arm against the historical arm reproduced on a second run, and does the donor arm again cost no preservation over its own control. Two runs per arm are not a proof of a robust training effect; acquisition, false alarms, preservation, caps and host-text transfer are read separately, raw and EMA. Released through the audit ledger gate (pinned source digest)."
+    },
+    {
+        "id": "R10e-FLAT-A0-S2-TRAIN",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (R10_RELEASE)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/v3/run_acq3_train.sh R10-FLAT-A0-S2 /home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt --scope joint --steps 1000 --save-every 500,1000 --max-donor-rows 3000 --max-replay-rows 3000 --parent-weights ema --flow-batch-multiplier 4 --seed 20261211 --donor-share 0 --batch-size 4",
+        "depends": [
+            "R10e-FLAT-A4K-S2-EVAL-EMA"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "FAILED"
+        ],
+        "timeout_s": 43200,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/train/results.json",
+        "preflight": "set -e; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/train/results.json; cd /home/user/fable-upb-staging/regression/upb_native_r9/v3 && echo '3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a  SOURCES.sha256' | sha256sum -c --quiet && sha256sum -c SOURCES.sha256 --quiet && python3 /home/user/fable-upb-staging/regression/upb_native_r9/v3/audit_ledger.py gate /home/user/fable-upb-staging/regression/upb_native_r9/audit/AUDIT_LEDGER.json R10_RELEASE /home/user/fable-upb-staging/regression/upb_native_r9/audit/release_gate_R10_RELEASE.preflight.json --evidence-root /home/user/fable-upb-staging/regression/upb_native_r9 > /dev/null",
+        "hypothesis": "Second training seed of the two bridge arms (owner GO 2026-12-10 15:40): R10-FLAT-A4K-S2 and its matched replay-only control R10-FLAT-A0-S2, identical to R10-FLAT-A4K / R10-FLAT-A0 except --seed 20261211 (prompt assignment, sampling order, dropout and noise draws; data caps and panels are seed-independent). Question: is the better preservation and the lower frame-cap count of the revision-3 donor arm against the historical arm reproduced on a second run, and does the donor arm again cost no preservation over its own control. Two runs per arm are not a proof of a robust training effect; acquisition, false alarms, preservation, caps and host-text transfer are read separately, raw and EMA. Released through the audit ledger gate (pinned source digest)."
+    },
+    {
+        "id": "R10e-FLAT-A0-S2-EVAL",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (R10_RELEASE)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/eval /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/train/checkpoint_001000.pt R10-FLAT-A0-S2",
+        "depends": [
+            "R10e-FLAT-A0-S2-TRAIN"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/eval/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/eval/results.json",
+        "hypothesis": "Second training seed of the two bridge arms (owner GO 2026-12-10 15:40): R10-FLAT-A4K-S2 and its matched replay-only control R10-FLAT-A0-S2, identical to R10-FLAT-A4K / R10-FLAT-A0 except --seed 20261211 (prompt assignment, sampling order, dropout and noise draws; data caps and panels are seed-independent). Question: is the better preservation and the lower frame-cap count of the revision-3 donor arm against the historical arm reproduced on a second run, and does the donor arm again cost no preservation over its own control. Two runs per arm are not a proof of a robust training effect; acquisition, false alarms, preservation, caps and host-text transfer are read separately, raw and EMA. Released through the audit ledger gate (pinned source digest)."
+    },
+    {
+        "id": "R10e-FLAT-A0-S2-EVAL-EMA",
+        "status": "HELD",
+        "held_reason": "LEDGER: release only through the audit-ledger gate (R10_RELEASE)",
+        "command": "bash /home/user/fable-upb-staging/regression/upb_native_r9/acq/run_acq_eval.sh /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/eval_ema /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/train/checkpoint_001000.pt R10-FLAT-A0-S2E 200 --weights ema",
+        "depends": [
+            "R10e-FLAT-A0-S2-EVAL"
+        ],
+        "allow_dependency_status": [
+            "PASS"
+        ],
+        "pass_statuses": [
+            "COMPLETE"
+        ],
+        "fail_statuses": [
+            "SCORING_FAILED",
+            "FAILED"
+        ],
+        "timeout_s": 18000,
+        "result_file": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/eval_ema/results.json",
+        "preflight": "set -e; test -s /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/train/checkpoint_001000.pt; test ! -e /home/user/fable-upb-staging/regression/upb_native_r9/runs/R10-FLAT-A0-S2/eval_ema/results.json",
+        "hypothesis": "Second training seed of the two bridge arms (owner GO 2026-12-10 15:40): R10-FLAT-A4K-S2 and its matched replay-only control R10-FLAT-A0-S2, identical to R10-FLAT-A4K / R10-FLAT-A0 except --seed 20261211 (prompt assignment, sampling order, dropout and noise draws; data caps and panels are seed-independent). Question: is the better preservation and the lower frame-cap count of the revision-3 donor arm against the historical arm reproduced on a second run, and does the donor arm again cost no preservation over its own control. Two runs per arm are not a proof of a robust training effect; acquisition, false alarms, preservation, caps and host-text transfer are read separately, raw and EMA. Released through the audit ledger gate (pinned source digest)."
+    }
+]
