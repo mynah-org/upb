@@ -103,3 +103,9 @@ result. q|k stays at .10/.03.
    selective arm on every emphatic and pharyngeal cell and loses ħ|h specificity (.76/.69). In this form the
    invariance term works against acquisition; the host-voice readout decides whether it buys anything in return.
 3. q|k is unacquired in every arm so far (.06 - .18).
+
+Hybrid dose arm at 2 000 steps (`ACQ-HYBRID-A2L`, 23:57 UTC; pooled or per-position validated cells, one stream):
+q|k .29/.00 (1K: .17/.03), ðˤ|ð final .83/.07 and medial .82/.04, zˤ|z .58/.07, ʕ|ħ .98/.07, ħ|h .94/.61;
+preservation .244 on the valid languages (parent .234), caps 12/188 (parent 34). More dose moves q slowly and
+keeps the acquired contrasts with low false alarms; q is still far from real speech (.97). The 4K readout is
+running.

@@ -295,3 +295,59 @@ Yoruba 70/240 capped (29 %; per stream 3 to 16), English 10/240 (4 %), duration 
 the same stream-specific stop frames as the flat parent and the wave-1 baseline (83, 92, 110, 113, 151).
 Against the flat parent (58/240 and 2/240) the hybrid parent stops somewhat worse on the same streams; the
 defect is shared by both wave-2 parents and absent from the wave-1 baseline (1/240, 0/240).
+
+## 12. Original English parent on the same rows and streams (`R9b-EOSPARENT-EN`, 23:59 UTC)
+
+30 English rows x 8 streams, cfg 2; the unmodified parent reads the orthographic text, the flat wave-2 parent
+reads the phones, same prompts and seeds.
+
+| | capped | duration ratio p10 / median / p90 | distinct stop frames per stream (of 30) | most frequent stop frame per stream | PER (en) |
+|---|---|---|---|---|---|
+| original parent | 0/240 | .58 / .75 / .88 | 21 - 26 | 2 - 4 items | .172 |
+| W2-FLAT | 2/240 | .86 / 1.15 / 1.54 | 15 - 20 | 4 - 9 items | .175 |
+
+The original parent shows NO stream-locked stop frames (its stops spread over 21 - 26 different frames per
+stream, the largest group is 2 - 4 items) and ends well before the reference duration at the same recognition
+error. Stop frame identical for the same item and seed in both models: 1 of 240. So the seed-locked windows are
+NOT inherited from Pocket: they appear with our training, already in the wave-1 baseline (section 8), and
+become harmful in wave 2. (Caveat: the parent runs through the serving loop, ours through the recording loop;
+both draw one noise vector per frame after the same seeding. The duration ratio is against the target recording
+including its silences.)
+
+## 13. Factorial stage S1 (`R9b-EOSFACT-FLAT-S1`, streams 11 and 29, 12 texts x 16 prompts; 23:57 UTC)
+
+Caps in stream 29 (the hostile one), flat parent EMA cfg 2:
+
+| | prompt from H items | from M | from N | independent yo | English |
+|---|---|---|---|---|---|
+| text from H items | 22/25 | 4/10 | 3/25 | 0/10 | 1/10 |
+| text from M items | 10/10 | 3/4 | 1/10 | 0/4 | 0/4 |
+| text from N items | 23/25 | 4/10 | 1/25 | 1/10 | 0/10 |
+
+By text group: H 30/80, M 14/32, N 29/80: no text effect. By prompt group: H 55/60, M 11/24, N 5/60,
+independent 1/24, English 1/24. In stream 11 the few caps (10/192) are also on H prompts (8) and one English
+prompt (2). THE CAP FOLLOWS THE VOICE PROMPT, not the text: texts that never capped cap 23 times in 25 when
+given the prompt of an item that did, and the capping texts stop with other prompts. "Item" in sections 3 - 4
+meant "prompt": each panel item was prompted with a split of its own recording.
+
+What the capping prompts share (`stit.speech_bounds/0` and frame levels on the 16 prompt recordings):
+
+| prompts | caps in stream 29 (of 12) | RMS level dBFS | peak dBFS |
+|---|---|---|---|
+| H1, H3, H4, H5 | 12 | -38 to -42 | -28 to -34 |
+| H2, M1, M2, N4 | 4 - 7 | -27 to -32 | -18 to -25 |
+| N2, I2, X2 | 1 | -29 to -35 | -19 to -26 |
+| N1, N3, N5, I1, X1 | 0 | -21 to -28 | -12 to -18 |
+
+The cap count orders with the LEVEL of the voice prompt: the four prompts that cap every time are the quietest
+(about 15 dB below the ones that never do); they also start with 0.9 - 1.4 s of silence. Correlational on 16
+prompts; level, leading silence, speaker and recording channel are confounded here. The direct test is cheap and
+inference-only (the same prompts with their gain changed by +15 / -15 dB and with the leading silence trimmed,
+same texts and streams) and is NOT queued: it would be a new arm, and the instruction in force allows only the
+temperature diagnostic. Proposed to the owner.
+
+Consequences already clear: (a) the Yoruba "language effect" on stopping is at least partly a prompt effect
+(the panel's Yoruba prompts); reported cap rates need the prompt level next to them; (b) the voice prefix does
+matter for stopping, so the K/V hypothesis is alive in a broader form (prompt-dependent eligibility), although
+attention mass in layers 6 - 11 did not differ at the stop (section 9); (c) stages S2 / S3 add streams but
+not this question. Recordings so far: 112 MB.
