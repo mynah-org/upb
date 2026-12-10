@@ -152,3 +152,15 @@ def test_a_stage_inherits_the_blocking_findings_and_evidence_of_the_stages_it_in
     assert al.check(bad)
     bad = copy.deepcopy(ledger); bad["stage_evidence"]["C1"] = ["NOPE"]
     assert al.check(bad)
+
+
+def test_no_finding_ever_disappears_from_the_ledger():
+    """Every id that was ever committed must still be there (an edit of the ledger source dropped one on 2026-12-10)."""
+    import subprocess
+    path = "reviews/20261210_neon_r3_audit/AUDIT_LEDGER.json"
+    now = {f["id"] for f in json.load(open(ROOT / path, encoding="utf-8"))["findings"]}
+    revs = subprocess.run(["git", "log", "--format=%h", "--", path], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    for rev in revs:
+        old = subprocess.run(["git", "show", f"{rev}:{path}"], cwd=ROOT, capture_output=True, text=True).stdout
+        lost = {f["id"] for f in json.loads(old)["findings"]} - now
+        assert not lost, (rev, sorted(lost))
