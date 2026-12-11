@@ -15,9 +15,9 @@ without an authorisation file that names the exact proposal; every other command
                                                 different inodes (hardlinks are one file and are not duplicates)
   propose CLASSIFIED DUPLICATES OUT.json        the removals that the policy allows: REBUILDABLE files, and REDUNDANT
                                                 files with a verified copy that stays; nothing else, ever
-  prune PROPOSAL AUTHORISATION.json REFS.json OUT.json
+  prune PROPOSAL AUTHORISATION.json REFS.json POLICY.json OUT.json
                                                 executes a proposal: each item is re-checked just before (same size
-                                                and mtime, not referenced, not open, its retained copy still there
+                                                inode and mtime, not protected, not referenced, not open, its retained copy still there
                                                 with the same hash), then removed; the report lists what was done
   archive DIR OUT.tar.zst                       manifest of every file (sha256), tar + zstd, then `verify`
   verify ARCHIVE.tar.zst                        streams the archive back and compares every member with its manifest
@@ -92,7 +92,7 @@ def walk(root: str, min_bytes: int):
                 if st.st_dev == dev:
                     stack.append(e.path)
             elif e.is_file(follow_symlinks=False) and st.st_size >= min_bytes:
-                yield {"path": e.path, "bytes": st.st_size, "allocated": st.st_blocks * 512, "inode": st.st_ino, "links": st.st_nlink, "mtime": int(st.st_mtime)}
+                yield {"path": e.path, "bytes": st.st_size, "allocated": st.st_blocks * 512, "inode": st.st_ino, "dev": st.st_dev, "links": st.st_nlink, "mtime": int(st.st_mtime), "mtime_ns": st.st_mtime_ns}
 
 
 def inventory(root: str, out: str, min_mb: float = 1.0) -> dict:
@@ -118,39 +118,49 @@ def read_inventory(path: str) -> list[dict]:
     return [r for r in (json.loads(x) for x in open(path, encoding="utf-8") if x.strip()) if "error" not in r]
 
 
-PATH_RE = re.compile(r"(/[A-Za-z0-9_.+@%=-]+(?:/[A-Za-z0-9_.+@%=-]+)+)")
+PATH_RE = re.compile(r"""(?:(?<=[\s"'=:(\[,])|^)(~?/[^\s"'<>;|&()\[\]{},]+)""", re.M)
 
 
 def refs_of_text(text: str) -> set[str]:
-    return set(PATH_RE.findall(text))
+    """Absolute or home-relative paths named in a text, in the forms a file may be found under: as written
+    (normalised), and with symbolic links resolved. Non-ASCII names are kept; trailing punctuation is dropped."""
+    out = set()
+    for x in PATH_RE.findall(text):
+        x = os.path.normpath(os.path.expanduser(x.rstrip(".:")))
+        if x.count("/") >= 2:
+            out.add(x); out.add(os.path.realpath(x))
+    return out
 
 
 def collect_refs(sources: list[str]) -> dict:
-    """{path: "live" | "named"}: live when a queue entry that has not finished names it."""
+    """{path: "live" | "named"}: live when a queue entry that has not finished names it. Every regular file given (or
+    found under a directory given) is read as text, line by line whatever its size; binary files give nothing."""
     out: dict[str, str] = {}
     files = []
     for s in sources:
         if os.path.isdir(s):
             for d, _, names in os.walk(s):
-                files += [os.path.join(d, n) for n in names if n.endswith((".json", ".jsonl", ".sha256", ".txt", ".cfg")) and os.path.getsize(os.path.join(d, n)) < 50e6]
+                files += [os.path.join(d, n) for n in names if not n.endswith((".pt", ".npz", ".wav", ".safetensors", ".bin", ".zst", ".gz"))]
         else:
             files.append(s)
     for p in files:
-        try:
-            text = open(p, encoding="utf-8", errors="replace").read()
-        except OSError:
-            continue
         entries = None
         if p.endswith(".json"):
             try:
-                q = json.loads(text)
-                if isinstance(q, list) and q and all(isinstance(e, dict) and "id" in e and "status" in e for e in q):
-                    entries = q
-            except ValueError:
+                if os.path.getsize(p) < 200e6:
+                    q = json.load(open(p, encoding="utf-8"))
+                    if isinstance(q, list) and q and all(isinstance(e, dict) and "id" in e and "status" in e for e in q):
+                        entries = q
+            except (OSError, ValueError):
                 pass
         if entries is None:
-            for x in refs_of_text(text):
-                out.setdefault(x, "named")
+            try:
+                with open(p, encoding="utf-8", errors="replace") as f:
+                    for line in f:
+                        for x in refs_of_text(line):
+                            out.setdefault(x, "named")
+            except OSError:
+                continue
         else:
             for e in entries:
                 state = "live" if e.get("status") in LIVE_STATES else "named"
@@ -161,13 +171,18 @@ def collect_refs(sources: list[str]) -> dict:
 
 
 def referenced(path: str, refs: dict) -> str | None:
-    """A file is referenced when it, or a directory above it, is named."""
-    p = path
-    while p and p != "/":
-        if p in refs:
-            return refs[p]
-        p = os.path.dirname(p)
-    return None
+    """A file is referenced when it, or a directory above it, is named — under its own path or its resolved one.
+    "live" wins over "named"."""
+    best = None
+    for start in {path, os.path.realpath(path)}:
+        p = start
+        while p and p != "/":
+            if p in refs:
+                if refs[p] == "live":
+                    return "live"
+                best = refs[p]
+            p = os.path.dirname(p)
+    return best
 
 
 def match(path: str, globs: list[str]) -> bool:
@@ -179,10 +194,13 @@ def classify(records: list[dict], policy: dict, refs: dict) -> list[dict]:
     for r in policy.get("rules", []):
         if r["class"] not in CLASSES:
             raise SystemExit(f"unknown class {r['class']!r} in the policy")
+    prot = policy.get("protected") or []
+    if not prot or not any(match(r["path"], prot) for r in records):
+        raise SystemExit("the policy protects nothing in this inventory (empty list, or `~` is another home than the inventory's): refused")
     out = []
     for r in records:
         path, ref = r["path"], referenced(r["path"], refs)
-        if match(path, policy.get("protected", [])):
+        if match(path, prot):
             cls, why = "PROTECTED", "protected path of the policy"
         else:
             rule = next((x for x in policy.get("rules", []) if match(path, x["glob"])), None)
@@ -192,72 +210,109 @@ def classify(records: list[dict], policy: dict, refs: dict) -> list[dict]:
             elif ref and cls in REMOVABLE:
                 cls, why = "UNKNOWN", f"rule said {cls}, but the file is still named by a record: decide by hand"
         out.append({**r, "class": cls, "reason": why, "referenced": ref})
+    # one file, several names: a name is never removable while another name of the same file is protected, live or named
+    by_inode: dict = {}
+    for r in out:
+        by_inode.setdefault((r.get("dev"), r["inode"]), []).append(r)
+    for group in by_inode.values():
+        if len(group) > 1 and any(r["class"] in REMOVABLE for r in group) and any(r["class"] in ("PROTECTED", "ACTIVE") or r["referenced"] for r in group):
+            for r in group:
+                if r["class"] in REMOVABLE:
+                    r["class"], r["reason"] = "UNKNOWN", f"rule said {r['class']}, but another name of the same file is protected or referenced"
     return out
 
 
 def duplicates(records: list[dict], min_bytes: int, hasher=sha256_file) -> list[dict]:
-    by_size: dict[int, dict[int, list[str]]] = {}
+    """Groups of files with equal content on different inodes. A file that changed since the inventory, or while it
+    was hashed, is left out; a file that occupies no blocks (sparse) is not worth a hash."""
+    by_size: dict[int, dict[tuple, list[dict]]] = {}
     for r in records:
-        if r["bytes"] >= min_bytes:
-            by_size.setdefault(r["bytes"], {}).setdefault(r["inode"], []).append(r["path"])
+        if r["bytes"] >= min_bytes and r["allocated"] > 0:
+            by_size.setdefault(r["bytes"], {}).setdefault((r.get("dev"), r["inode"]), []).append(r)
     groups = []
     for size, inodes in sorted(by_size.items(), reverse=True):
         if len(inodes) < 2:
             continue
-        by_hash: dict[str, list[list[str]]] = {}
-        for paths in inodes.values():
+        by_hash: dict[str, list[dict]] = {}
+        for names in inodes.values():
+            first = names[0]
             try:
-                by_hash.setdefault(hasher(paths[0]), []).append(sorted(paths))
+                a = os.stat(first["path"], follow_symlinks=False)
+                h = hasher(first["path"])
+                b = os.stat(first["path"], follow_symlinks=False)
             except OSError:
                 continue
+            same = lambda st: (st.st_ino, st.st_size, st.st_mtime_ns) == (first["inode"], first["bytes"], first.get("mtime_ns", st.st_mtime_ns))   # noqa: E731
+            if not same(a) or not same(b):
+                continue
+            by_hash.setdefault(h, []).append({"paths": sorted(x["path"] for x in names), "allocated": first["allocated"]})
         for h, copies in by_hash.items():
             if len(copies) > 1:
-                groups.append({"sha256": h, "bytes": size, "copies": sorted(copies)})
+                copies = sorted(copies, key=lambda c: c["paths"])
+                groups.append({"sha256": h, "bytes": size, "copies": [c["paths"] for c in copies], "allocated": [c["allocated"] for c in copies]})
     return groups
 
 
 def propose(classified: list[dict], dup_groups: list[dict]) -> list[dict]:
     by_path = {r["path"]: r for r in classified}
-    items = []
-    keeper_of = {}
+    items, keeper_of = [], {}
     for g in dup_groups:
         flat = [p for c in g["copies"] for p in c]
-        keep = [p for p in flat if by_path.get(p, {}).get("class") != "REDUNDANT"]      # a copy that the policy does NOT call redundant stays
+        # the copy that stays must be a classified file that the policy does NOT call removable: never a cache, never
+        # another redundant copy, never a file the classification does not know
+        keep = [p for p in flat if by_path.get(p, {}).get("class") not in (None, *REMOVABLE)]
         for p in flat:
             if keep:
                 keeper_of[p] = (keep[0], g["sha256"])
+    fields = lambda r: {"path": r["path"], "allocated": r["allocated"], "bytes": r["bytes"], "mtime": r["mtime"], "mtime_ns": r.get("mtime_ns"), "inode": r["inode"], "dev": r.get("dev")}   # noqa: E731
     for r in classified:
         if r["class"] == "REBUILDABLE" and not r.get("referenced"):
-            items.append({"path": r["path"], "allocated": r["allocated"], "bytes": r["bytes"], "mtime": r["mtime"], "class": "REBUILDABLE", "reason": r["reason"], "sha256": None, "retained": None,
-                          "restore": "rebuilt by the tool that made it"})
-        elif r["class"] == "REDUNDANT" and not r.get("referenced") and r["path"] in keeper_of and keeper_of[r["path"]][0] != r["path"]:
+            items.append({**fields(r), "class": "REBUILDABLE", "reason": r["reason"], "sha256": None, "retained": None, "restore": "rebuilt by the tool that made it"})
+        elif r["class"] == "REDUNDANT" and not r.get("referenced") and r["path"] in keeper_of:
             keep, h = keeper_of[r["path"]]
-            items.append({"path": r["path"], "allocated": r["allocated"], "bytes": r["bytes"], "mtime": r["mtime"], "class": "REDUNDANT", "reason": r["reason"], "sha256": h, "retained": keep,
-                          "restore": f"copy from {keep}"})
+            k = by_path[keep]
+            if (k.get("dev"), k["inode"]) == (r.get("dev"), r["inode"]):
+                continue                                           # another name of the kept file: nothing to reclaim, nothing to remove
+            items.append({**fields(r), "class": "REDUNDANT", "reason": r["reason"], "sha256": h, "retained": keep, "restore": f"copy from {keep}"})
     return items
 
 
-def open_paths() -> set[str]:
+def open_files() -> set | None:
+    """(device, inode) of every file some process has open, or None when that cannot be known (no /proc)."""
+    if not os.path.isdir("/proc"):
+        return None
     out = set()
-    for pid in os.listdir("/proc") if os.path.isdir("/proc") else []:
+    for pid in os.listdir("/proc"):
         if pid.isdigit():
             try:
                 for fd in os.listdir(f"/proc/{pid}/fd"):
-                    out.add(os.readlink(f"/proc/{pid}/fd/{fd}"))
+                    st = os.stat(f"/proc/{pid}/fd/{fd}")
+                    out.add((st.st_dev, st.st_ino))
             except OSError:
                 continue
     return out
 
 
-def prune(proposal_path: str, auth: dict, refs: dict, policy_protected: list[str], is_open=None, hasher=sha256_file) -> dict:
-    body = json.load(open(proposal_path, encoding="utf-8"))
-    digest = hashlib.sha256(open(proposal_path, "rb").read()).hexdigest()
+def prune(proposal_path: str, auth: dict, refs: dict, policy_protected: list[str], is_open=open_files, hasher=sha256_file) -> dict:
+    """`is_open`: a function returning the set of (device, inode) open now, called before EVERY removal."""
+    import stat
+    raw = open(proposal_path, "rb").read()
+    body, digest = json.loads(raw), hashlib.sha256(raw).hexdigest()
     if auth.get("proposal_sha256") != digest or auth.get("mode") != "delete" or not str(auth.get("authorised") or "").strip():
         raise SystemExit("the authorisation is not for this proposal (sha256), does not say mode delete, or names nobody")
     allowed = set(auth.get("classes") or [])
     if not allowed <= set(REMOVABLE):
         raise SystemExit(f"an authorisation can only name {REMOVABLE}")
-    busy = open_paths() if is_open is None else is_open
+    if not policy_protected:
+        raise SystemExit("no protected list: the prune needs the policy it was proposed under")
+    kept_paths = {os.path.realpath(it["retained"]) for it in body["items"] if it.get("retained")}
+    kept_inodes = set()
+    for k in kept_paths:
+        try:
+            st = os.stat(k)
+            kept_inodes.add((st.st_dev, st.st_ino))
+        except OSError:
+            pass
     done, skipped, freed = [], [], 0
     for it in body["items"]:
         p, why = it["path"], None
@@ -265,21 +320,28 @@ def prune(proposal_path: str, auth: dict, refs: dict, policy_protected: list[str
             st = os.stat(p, follow_symlinks=False)
         except OSError:
             st = None
+        busy = is_open()
         if it["class"] not in allowed:
             why = "class not authorised"
         elif st is None:
             why = "no longer there"
-        elif st.st_size != it["bytes"] or int(st.st_mtime) != it["mtime"]:
+        elif not stat.S_ISREG(st.st_mode):
+            why = "not a regular file"
+        elif st.st_size != it["bytes"] or st.st_ino != it.get("inode") or st.st_mtime_ns != it.get("mtime_ns"):
             why = "changed since the proposal"
-        elif match(p, policy_protected):
+        elif match(p, policy_protected) or match(os.path.realpath(p), policy_protected):
             why = "protected path"
+        elif os.path.realpath(p) in kept_paths or (st.st_dev, st.st_ino) in kept_inodes:
+            why = "it is the retained copy of another item"
         elif referenced(p, refs):
             why = "referenced now"
-        elif p in busy:
+        elif busy is None:
+            why = "open files cannot be listed on this system"
+        elif (st.st_dev, st.st_ino) in busy:
             why = "open by a process"
         elif it["class"] == "REDUNDANT":
             keep = it.get("retained")
-            if not keep or keep == p or not os.path.isfile(keep) or os.path.samefile(keep, p):
+            if not keep or not os.path.isfile(keep) or os.path.islink(keep) or os.path.samefile(keep, p):
                 why = "no separate retained copy"
             elif hasher(keep) != it["sha256"] or hasher(p) != it["sha256"]:
                 why = "hash of the file or of its retained copy is not the proposal's"
@@ -294,61 +356,115 @@ def prune(proposal_path: str, auth: dict, refs: dict, policy_protected: list[str
             "removed": done, "skipped": skipped, "freed_bytes": freed, "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
-def manifest_of(root: str) -> list[dict]:
-    out = []
-    for d, _, names in sorted(os.walk(root)):
-        for n in sorted(names):
+def manifest_of(root: str) -> dict:
+    """Every entry under root: regular files (size, sha256; a hardlinked file under each of its names), symbolic
+    links (their target, never followed) and directories (so that an empty one is not lost)."""
+    files, links, dirs = [], [], []
+    for d, subdirs, names in sorted(os.walk(root)):
+        rel = os.path.relpath(d, root)
+        if rel != ".":
+            dirs.append(rel)
+        for n in sorted(names + [x for x in subdirs if os.path.islink(os.path.join(d, x))]):
             p = os.path.join(d, n)
-            if os.path.isfile(p) and not os.path.islink(p):
-                out.append({"path": os.path.relpath(p, root), "bytes": os.path.getsize(p), "sha256": sha256_file(p)})
-    return out
+            if os.path.islink(p):
+                links.append({"path": os.path.relpath(p, root), "target": os.readlink(p)})
+            elif os.path.isfile(p):
+                files.append({"path": os.path.relpath(p, root), "bytes": os.path.getsize(p), "sha256": sha256_file(p)})
+    return {"files": files, "links": links, "dirs": sorted(dirs)}
 
 
 def archive(root: str, out: str) -> dict:
+    """Manifest, then tar + zstd written by this process (every regular file as a regular member, so a hardlinked
+    file is stored under each name), verified from the .part file BEFORE it gets its final name."""
     if os.path.exists(out) or os.path.exists(out + ".manifest.json"):
         raise SystemExit(f"{out} or its manifest exists")
     root = os.path.abspath(root)
+    top = os.path.basename(root)
     man = manifest_of(root)
-    write_json(out + ".manifest.json", {"schema": "upb-storage-archive/1", "root": root, "files": man})
+    write_json(out + ".manifest.json", {"schema": "upb-storage-archive/2", "root": root, **man})
     with open(out + ".part", "wb") as f:
-        tar = subprocess.Popen(["tar", "-C", os.path.dirname(root), "-cf", "-", os.path.basename(root)], stdout=subprocess.PIPE,
-                               env={**os.environ, "COPYFILE_DISABLE": "1"})        # no resource-fork members on macOS: a member outside the manifest fails the verification
-        z = subprocess.Popen(["zstd", "-q", "-T2", "-10", "-c"], stdin=tar.stdout, stdout=f)
-        tar.stdout.close()
-        if z.wait() != 0 or tar.wait() != 0:
-            raise SystemExit("tar or zstd failed: the partial archive is left as .part")
+        z = subprocess.Popen(["zstd", "-q", "-T2", "-10", "-c"], stdin=subprocess.PIPE, stdout=f)
+        try:
+            with tarfile.open(fileobj=z.stdin, mode="w|") as t:
+                for d in man["dirs"]:
+                    ti = tarfile.TarInfo(os.path.join(top, d)); ti.type = tarfile.DIRTYPE; ti.mode = 0o755
+                    t.addfile(ti)
+                for ln in man["links"]:
+                    ti = tarfile.TarInfo(os.path.join(top, ln["path"])); ti.type = tarfile.SYMTYPE; ti.linkname = ln["target"]
+                    t.addfile(ti)
+                for m in man["files"]:
+                    src = os.path.join(root, m["path"])
+                    ti = t.gettarinfo(src, arcname=os.path.join(top, m["path"]))
+                    ti.type, ti.linkname, ti.size = tarfile.REGTYPE, "", os.path.getsize(src)
+                    with open(src, "rb") as fh:
+                        t.addfile(ti, fh)
+        finally:
+            z.stdin.close()
+            rc = z.wait()
+    if rc != 0:
+        raise SystemExit("zstd failed: the partial archive is left as .part")
+    rep = verify(out + ".part", out + ".manifest.json")
+    if rep["status"] != "COMPLETE":
+        return {**rep, "archive": os.path.abspath(out + ".part"), "note": "verification failed: the file keeps its .part name"}
     os.replace(out + ".part", out)
-    rep = verify(out)
-    return {**rep, "source_bytes": sum(m["bytes"] for m in man), "archive_bytes": os.path.getsize(out)}
+    return {**rep, "archive": os.path.abspath(out), "source_bytes": sum(m["bytes"] for m in man["files"]), "archive_bytes": os.path.getsize(out)}
 
 
-def verify(arch: str) -> dict:
-    """Stream the archive and compare EVERY member with the manifest (names, sizes, sha256); a clean exit of the
-    compressor is not a verification."""
-    man = json.load(open(arch + ".manifest.json", encoding="utf-8"))
-    want = {m["path"]: m for m in man["files"]}
+def verify(arch: str, manifest: str | None = None) -> dict:
+    """Stream the archive and compare EVERY member with the manifest: regular files by name, size and sha256, links
+    by target, directories by name; a member outside the archive's top directory, of another type, or not in the
+    manifest fails; so does a manifest entry that is not in the archive, and a stream that ends early. A clean exit
+    of the compressor is not a verification."""
+    man = json.load(open(manifest or arch + ".manifest.json", encoding="utf-8"))
+    files = {m["path"]: m for m in man["files"]}
+    links = {m["path"]: m["target"] for m in man.get("links", [])}
+    dirs = set(man.get("dirs", []))
     top = os.path.basename(man["root"])
-    z = subprocess.Popen(["zstd", "-q", "-d", "-c", arch], stdout=subprocess.PIPE)
-    seen, bad = set(), []
-    with tarfile.open(fileobj=z.stdout, mode="r|") as t:
-        for m in t:
-            if not m.isfile():
-                continue
-            rel = os.path.relpath(m.name, top)
-            h, f = hashlib.sha256(), t.extractfile(m)
-            for b in iter(lambda: f.read(1 << 22), b""):
-                h.update(b)
-            w = want.get(rel)
-            if w is None or w["bytes"] != m.size or w["sha256"] != h.hexdigest():
-                bad.append(rel)
-            seen.add(rel)
-    rc = z.wait()
-    missing = sorted(set(want) - seen)
-    ok = rc == 0 and not bad and not missing
-    return {"schema": "upb-storage-archive-verify/1", "archive": os.path.abspath(arch), "status": "COMPLETE" if ok else "FAILED", "files": len(want), "differing": bad[:20], "missing": missing[:20]}
+    seen, bad, error = set(), [], None
+    z = subprocess.Popen(["zstd", "-q", "-d", "-c", arch], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    try:
+        with tarfile.open(fileobj=z.stdout, mode="r|") as t:
+            for m in t:
+                name = os.path.normpath(m.name)
+                rel = os.path.relpath(name, top)
+                if name != top and (rel.startswith("..") or os.path.isabs(name)):
+                    bad.append(m.name); continue
+                if name == top and m.isdir():
+                    continue
+                if m.isreg():
+                    h, f = hashlib.sha256(), t.extractfile(m)
+                    for b in iter(lambda: f.read(1 << 22), b""):
+                        h.update(b)
+                    w = files.get(rel)
+                    if w is None or w["bytes"] != m.size or w["sha256"] != h.hexdigest():
+                        bad.append(rel)
+                elif m.issym():
+                    if links.get(rel) != m.linkname:
+                        bad.append(rel)
+                elif m.isdir():
+                    if rel not in dirs:
+                        bad.append(rel)
+                else:
+                    bad.append(rel)
+                seen.add(rel)
+        while z.stdout.read(1 << 20):                              # drain: nothing may follow, and the compressor must end by itself
+            pass
+    except (tarfile.TarError, EOFError, OSError) as e:
+        error = repr(e)[:200]
+    finally:
+        if z.poll() is None and error:
+            z.kill()
+        rc = z.wait()
+    missing = sorted((set(files) | set(links) | dirs) - seen)
+    ok = rc == 0 and error is None and not bad and not missing
+    return {"schema": "upb-storage-archive-verify/2", "archive": os.path.abspath(arch), "status": "COMPLETE" if ok else "FAILED", "files": len(files), "links": len(links), "dirs": len(dirs),
+            "differing": bad[:20], "missing": missing[:20], "error": error}
 
 
 def guard(path: str, need_gb: float, reserve_gb: float, warn_gb: float) -> dict:
+    import math
+    if not all(isinstance(v, (int, float)) and math.isfinite(v) and v >= 0 for v in (need_gb, reserve_gb, warn_gb)):
+        raise SystemExit("need, reserve and warning must be finite numbers that are not negative")
     st = os.statvfs(path)
     free = st.f_bavail * st.f_frsize / 2 ** 30
     after = free - need_gb
@@ -381,17 +497,18 @@ def main(argv: list[str]) -> int:
     elif cmd == "duplicates":
         g = duplicates(read_inventory(a[0]), int(opt(a, "--min-mb", 100.0) * 1e6))
         write_json(a[1], {"schema": "upb-storage-duplicates/1", "groups": g})
-        print(json.dumps({"groups": len(g), "duplicate_gib": round(sum(x["bytes"] * (len(x["copies"]) - 1) for x in g) / 2 ** 30, 1)}))
+        print(json.dumps({"groups": len(g), "reclaimable_gib": round(sum(sum(sorted(x["allocated"])[:-1]) for x in g) / 2 ** 30, 1)}))
     elif cmd == "propose":
         items = propose(json.load(open(a[0]))["files"], json.load(open(a[1]))["groups"])
         write_json(a[2], {"schema": "upb-storage-proposal/1", "items": items, "allocated_gib": round(sum(i["allocated"] for i in items) / 2 ** 30, 1)})
         print(json.dumps({"items": len(items), "allocated_gib": round(sum(i["allocated"] for i in items) / 2 ** 30, 1)}))
     elif cmd == "prune":
-        if os.path.exists(a[3]):
-            raise SystemExit(f"{a[3]} exists")
-        policy = json.load(open(opt(a, "--policy", ""))) if "--policy" in a else {}
-        rep = prune(a[0], json.load(open(a[1])), json.load(open(a[2])), policy.get("protected", []))
-        write_json(a[3], rep)
+        if len(a) != 5:
+            raise SystemExit("usage: prune PROPOSAL AUTHORISATION.json REFS.json POLICY.json OUT.json")
+        if os.path.exists(a[4]):
+            raise SystemExit(f"{a[4]} exists")
+        rep = prune(a[0], json.load(open(a[1])), json.load(open(a[2])), json.load(open(a[3])).get("protected") or [])
+        write_json(a[4], rep)
         print(json.dumps({"removed": len(rep["removed"]), "skipped": len(rep["skipped"]), "freed_gib": round(rep["freed_bytes"] / 2 ** 30, 2)}))
     elif cmd == "archive":
         rep = archive(a[0], a[1]); print(json.dumps(rep)); return 0 if rep["status"] == "COMPLETE" else 4
