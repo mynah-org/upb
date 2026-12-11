@@ -1,0 +1,50 @@
+{
+ "items": 188,
+ "cut": [],
+ "served_capped": 36,
+ "candidate_capped": 10,
+ "served_capped_now_stops": 26,
+ "by_language": {
+  "cs": {
+   "items": 24,
+   "cut": 0,
+   "calibrated": true
+  },
+  "en": {
+   "items": 24,
+   "cut": 0,
+   "calibrated": true
+  },
+  "hi": {
+   "items": 24,
+   "cut": 0,
+   "calibrated": true
+  },
+  "it": {
+   "items": 24,
+   "cut": 0,
+   "calibrated": true
+  },
+  "rw": {
+   "items": 20,
+   "cut": 0,
+   "calibrated": true
+  },
+  "sw": {
+   "items": 24,
+   "cut": 0,
+   "calibrated": true
+  },
+  "xh": {
+   "items": 24,
+   "cut": 0,
+   "calibrated": true
+  },
+  "yo": {
+   "items": 24,
+   "cut": 0,
+   "calibrated": true
+  }
+ },
+ "mean_per_delta": -0.0152
+}

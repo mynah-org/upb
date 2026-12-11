@@ -1,0 +1,38 @@
+{
+ "-1.0": {
+  "items": 95,
+  "truncated": 0,
+  "within_0.5s": 5,
+  "later": 86,
+  "never": 4,
+  "served_capped_now_stops": 0,
+  "served_capped": 4
+ },
+ "-2.0": {
+  "items": 95,
+  "truncated": 0,
+  "within_0.5s": 11,
+  "later": 84,
+  "never": 0,
+  "served_capped_now_stops": 4,
+  "served_capped": 4
+ },
+ "-3.0": {
+  "items": 95,
+  "truncated": 0,
+  "within_0.5s": 18,
+  "later": 77,
+  "never": 0,
+  "served_capped_now_stops": 4,
+  "served_capped": 4
+ },
+ "-4.0": {
+  "items": 95,
+  "truncated": 0,
+  "within_0.5s": 33,
+  "later": 62,
+  "never": 0,
+  "served_capped_now_stops": 4,
+  "served_capped": 4
+ }
+}
