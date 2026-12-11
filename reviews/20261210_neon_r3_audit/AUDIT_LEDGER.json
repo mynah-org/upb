@@ -19,8 +19,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "70fe7b3",
-  "repo_tree_digest": "e5d32adc0e8fbe60105ee93e9f59fd92494d5f082d61375883cd829dba5660d0"
+  "repo_commit": "3e89c34",
+  "repo_tree_digest": "d13c6598c10954a5ae35e5516f7a3283bc3ad93fd6e612b882f9d5246d8b01fa"
  },
  "revisions": {
   "r4": {
@@ -7186,6 +7186,26 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "Each arm's training result records donor_rows_removed_excluded and excluded_segments; the readouts check their contract; a held-out arm that removed no row is invalid by its own record.",
+   "auto_verify": []
+  },
+  {
+   "id": "OWN-44",
+   "source": "own discovery",
+   "source_ref": "pre-disconnect verification 2026-12-11 09:15 UTC",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "night_keeper.sh (cron, every 10 minutes) stopped on worker 1 at 03:40 UTC: when it started the page-cache guard, the lock descriptor was closed on the helper's command only, so the shell that backgrounded it kept the keeper's flock for as long as the helper lived; every later run exited at the flock. For 5.5 hours worker 1 had no queue snapshot for the peer (worker 2's budget guard charged a stale snapshot once, +2.1 h, conservative), no worker restart and no peer-sync restart. The worker itself kept running; no job was affected.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Found by reading the snapshot ages before the owner's disconnection; the lock holder (the keeper's own waiting shell, exact PID) was ended, the helper kept running. The three helper starts now close the descriptor in the subshell itself (exec 7>&-). Installed on both workers (previous file kept); on worker 1 two consecutive runs wrote their log line and a fresh snapshot. Not VERIFIED: no test starts a helper under the lock.",
+   "patch": "see the following commit",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
    "auto_verify": []
   }
  ]
