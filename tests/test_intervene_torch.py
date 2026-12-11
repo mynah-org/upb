@@ -100,3 +100,74 @@ def test_wrong_arm_and_training_mode_are_refused():
 def test_unknown_feature_name_is_refused_at_install():
     with pytest.raises(iv.SpecError):
         iv.install(make("hybrid_v3"), spec(features={"pharyngealized": 0}), [])      # the v2 name is not a v3 feature
+
+
+# ---- regressions from the implementation review (2026-12-11)
+def test_random_vector_has_the_norm_of_the_gated_modifier_and_is_orthogonal_to_it():
+    enc, ref = make("hybrid_v3"), make("hybrid_v3")
+    iv.install(enc, iv.validate({"schema": iv.SCHEMA, "name": "t", "arms": ["hybrid_v3"], "select": {"segments": ["z"]},
+                                 "random_vector": {"seed": 5, "norm_like_feature": "mod_pharyngealized"}}), [])
+    with torch.no_grad():
+        d = enc.front(enc.featurize_texts(["z"], ["kab"])) - ref.front(ref.featurize_texts(["z"], ["kab"]))
+        pack = ref.featurize_texts(["zˤ"], ["kab"]); x = pack["features"]
+        a, b = v3.LANES["modifier"]; col = v3.FEATURE_INDEX["mod_pharyngealized"] - a
+        core = ref.additive(torch.cat([x[..., :a], x[..., b:]], -1))
+        want = (ref.mod_scale * torch.sigmoid(ref.mod_gate(core))[..., col] * ref.modifier[col].norm())
+    assert torch.allclose(d.norm(dim=-1), want.abs(), rtol=1e-4) and float((d[0, 0] @ ref.modifier[col]).abs()) < 1e-4 * float(d.norm() * ref.modifier[col].norm())
+
+
+def out_spec(**kw):
+    return iv.validate({"schema": iv.SCHEMA, "name": "t", "arms": ["hybrid_v3"], "select": {"segments": []},
+                        "out_patch": {"substitute": {"zˤ": "z"}, **kw}})
+
+
+def test_out_patch_target_equals_the_alternative_at_the_token_and_nothing_else_changes():
+    enc, ref = make("hybrid_v3"), make("hybrid_v3")
+    iv.install(enc, out_spec(), [])
+    got, base, alt = run(enc, ["azˤa zˤːi"]), run(ref, ["azˤa zˤːi"]), run(ref, ["aza zːi"])
+    assert torch.equal(got[0, 1], alt[0, 1]) and torch.equal(got[0, 3], alt[0, 3])           # zˤ and its geminate
+    keep = [0, 2, 4]
+    assert torch.equal(got[0, keep], base[0, keep]) and not torch.equal(base[0, 1], alt[0, 1])
+
+
+def test_out_patch_neighbours_leaves_the_token_itself():
+    enc, ref = make("hybrid_v3"), make("hybrid_v3")
+    iv.install(enc, out_spec(positions="neighbours", radius=1), [])
+    got, base, alt = run(enc, ["alazˤala"]), run(ref, ["alazˤala"]), run(ref, ["alazala"])
+    assert torch.equal(got[0, 3], base[0, 3]) and torch.equal(got[0, 2], alt[0, 2]) and torch.equal(got[0, 4], alt[0, 4])
+    assert torch.equal(got[0, [0, 1, 5, 6]], base[0, [0, 1, 5, 6]])
+
+
+def test_out_patch_dose_endpoints_and_norm():
+    ref = make("hybrid_v3")
+    base, alt = run(ref, ["azˤa"]), run(ref, ["aza"])
+    e0 = make("hybrid_v3"); iv.install(e0, out_spec(alpha=0.0), [])
+    assert torch.equal(run(e0, ["azˤa"]), base)
+    eh = make("hybrid_v3"); iv.install(eh, out_spec(alpha=0.5), [])
+    half = run(eh, ["azˤa"])[0, 1]
+    assert torch.isfinite(half).all() and abs(float(half.norm()) - float(base[0, 1].norm())) < 1e-3 * float(base[0, 1].norm())
+    cos = torch.nn.functional.cosine_similarity
+    assert abs(float(cos(half, base[0, 1], dim=0)) - float(cos(half, alt[0, 1], dim=0))) < 1e-3       # half-way on the sphere
+
+
+def test_out_patch_refuses_a_text_whose_substitution_touches_another_segment():
+    enc = make("hybrid_v3")
+    iv.install(enc, iv.validate({"schema": iv.SCHEMA, "name": "t", "arms": ["hybrid_v3"], "select": {"segments": []}, "out_patch": {"substitute": {"z": "s"}}}), [])
+    with pytest.raises(ValueError):
+        run(enc, ["azˤa"])                                                   # z inside zˤ would become sˤ: not the declared change
+
+
+def test_language_override_equals_encoding_with_that_language():
+    enc, ref = make("hybrid_v3"), make("hybrid_v3")
+    iv.install(enc, iv.validate({"schema": iv.SCHEMA, "name": "t", "arms": ["hybrid_v3"], "select": {"segments": []}, "language": None}), [])
+    with torch.no_grad():
+        assert torch.equal(enc.encode_texts(["aza"], languages=["kab"])[0], ref.encode_texts(["aza"], languages=[None])[0])
+    with pytest.raises(iv.SpecError):
+        iv.install(make("hybrid_v3"), iv.validate({"schema": iv.SCHEMA, "name": "t", "arms": ["hybrid_v3"], "select": {"segments": []}, "language": "xx"}), [])
+
+
+def test_batch_of_several_texts_matches_single_texts_under_an_intervention():
+    enc = make("hybrid_v3"); iv.install(enc, out_spec(), [])
+    both = run(enc, ["azˤa", "ala"])
+    one = make("hybrid_v3"); iv.install(one, out_spec(), [])
+    assert torch.allclose(both[0, :3], run(one, ["azˤa"])[0], atol=1e-6) and torch.allclose(both[1, :3], run(one, ["ala"])[0], atol=1e-6)

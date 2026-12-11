@@ -148,10 +148,13 @@ def table(items: list[dict], rule, key=lambda it: "all") -> dict:
     return out
 
 
-def choose_shift(fit_items: list[dict], shifts: list[float], threshold: float, countdown: int, max_early: float = 0.02, rounded: bool = False) -> dict:
+def choose_shift(fit_items: list[dict], shifts: list[float], threshold: float, countdown: int, max_early: float = 0.02, rounded: bool = False,
+                 min_judged: int = 30, max_unjudged_share: float = 0.5) -> dict:
     """The D1 selection rule on a RECORDED grid: among the shifts whose early + empty rate on the fit items is at most
     `max_early`, the one with the lowest late + never rate (ties: the smallest absolute shift). The whole grid is
-    returned; a grid in which no shift qualifies returns chosen = None (nothing is relaxed)."""
+    returned; a grid in which no shift qualifies returns chosen = None (nothing is relaxed). A shift is eligible only
+    if at least `min_judged` fit items could be judged under it and at most `max_unjudged_share` of the fit items
+    could not (rejected, censored or ambiguous): a selection from a handful of items is not a selection."""
     grid = []
     for s in shifts:
         row = table(fit_items, lambda it, s=s: replay(it, threshold, countdown, s, rounded=rounded))["all"] if fit_items else None
@@ -160,18 +163,19 @@ def choose_shift(fit_items: list[dict], shifts: list[float], threshold: float, c
             continue
         grid.append({"shift": s, "judged": row["judged"], "early_or_empty": round((row["early"] + row["empty"]) / row["judged"], 4),
                      "late_or_never": round((row["late"] + row["never"]) / row["judged"], 4), "not_judged": row["n"] - row["judged"]})
-    ok = [g for g in grid if g.get("judged") and g["early_or_empty"] <= max_early]
+    ok = [g for g in grid if g.get("judged", 0) >= min_judged and g["not_judged"] <= max_unjudged_share * (g["judged"] + g["not_judged"])
+          and g["early_or_empty"] <= max_early]
     best = min(ok, key=lambda g: (g["late_or_never"], abs(g["shift"]))) if ok else None
-    return {"grid": grid, "chosen": None if best is None else best["shift"], "max_early": max_early}
+    return {"grid": grid, "chosen": None if best is None else best["shift"], "max_early": max_early, "min_judged": min_judged, "max_unjudged_share": max_unjudged_share}
 
 
-def screen(items: list[dict], threshold: float, countdown: int, shifts: list[float], heads: dict | None = None, rounded: bool = False) -> dict:
+def screen(items: list[dict], threshold: float, countdown: int, shifts: list[float], heads: dict | None = None, rounded: bool = False, **selection) -> dict:
     """Bias-only baseline (shift chosen on the fit split, read on the replay split) next to any refitted head
     (`heads`: name -> {item id: logits under that head}), per language and per group. A candidate is read on the
     replay split only; the fit split is shown for the size of the fit-to-replay gap."""
     fit = [it for it in items if it.get("split") == "fit"]
     rep = [it for it in items if it.get("split") == "replay"]
-    sel = choose_shift(fit, shifts, threshold, countdown, rounded=rounded)
+    sel = choose_shift(fit, shifts, threshold, countdown, rounded=rounded, **selection)
     rules = {"served": lambda it: replay(it, threshold, countdown, rounded=rounded)}
     if sel["chosen"] is not None:
         rules["bias_only"] = lambda it: replay(it, threshold, countdown, sel["chosen"], rounded=rounded)

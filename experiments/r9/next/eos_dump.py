@@ -15,7 +15,7 @@ Output: OUT/dump/NNNNN.npz (z: float32 [frames, d]; logit: float32 [frames]) and
 filename, seed, language, frames, file, plus what the evaluator recorded for the generation).
 NOT YET RUN: written off the worker on 2026-12-11; needs a smoke and the parity check against a served readout
 (the same seeds served at threshold -1 must stop where eos_replay.stop_frame says, with identical audio up to there).
-usage: eos_dump.py EVALUATOR.py [evaluator arguments: --out, --cpe-root, --pocket-root, --phoneme-root, --eos-threshold >= 1e6, one --cfg, ...]"""
+usage: eos_dump.py EVALUATOR.py [evaluator arguments: --out, --cpe-root, --pocket-root, --phoneme-root, --eos-threshold >= 1e6, exactly one --cfg, --seed and --lang-mode, ...]"""
 from __future__ import annotations
 
 import json
@@ -58,8 +58,11 @@ def main(argv: list[str]) -> int:
     if float(_arg(rest, "--eos-threshold")) < SILENCED:
         print(f"--eos-threshold must be >= {SILENCED:g} (head silenced)", file=sys.stderr)
         return 4
-    if rest.count("--cfg") != 1 or rest.count("--seed") > 1:
-        print("a dump is made for ONE guidance value (the served one) and at most one seed per call", file=sys.stderr)
+    if rest.count("--cfg") != 1 or rest.count("--seed") != 1 or rest.count("--lang-mode") != 1:
+        print("a dump is made for exactly ONE guidance value, ONE seed and ONE language mode, all given explicitly (the evaluator's defaults are two guidance values and two seeds)", file=sys.stderr)
+        return 4
+    if "--base-text-control" in rest:
+        print("--base-text-control is not supported in a dump (its generations carry no EOS trace)", file=sys.stderr)
         return 4
     if os.path.exists(out):
         print(f"{out} exists", file=sys.stderr)
@@ -90,11 +93,13 @@ def main(argv: list[str]) -> int:
     serving.PhonemeBatchTTS.load = load_hooked
     import runpy
     sys.argv = [evaluator] + rest
-    rc = 0
+    rc, crash = 0, None
     try:
         runpy.run_path(evaluator, run_name="__main__")
     except SystemExit as e:
         rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
+    except BaseException as e:                              # the output is quarantined below, then the error is re-raised
+        rc, crash = 1, e
     res, status, n = os.path.join(out, "results.json"), "FAILED", 0
     detail = {"evaluator_rc": rc, "hooks": len(hooked), "calls": len(logits)}
     try:
@@ -105,6 +110,11 @@ def main(argv: list[str]) -> int:
             if len(recs) != len(result["records"]) or len(traces) != len(recs):
                 raise ValueError(f"{len(traces)} traces for {len(result['records'])} records")
             cuts = split_log(logits, [t["eos"] for t in traces])
+            # call structure of the pinned evaluator: before the main loop only its parity probe runs (two generations of
+            # at most 60 frames each); anything else means the hook saw calls this file does not understand
+            detail["calls_before_main_loop"] = cuts[0][0] if cuts else len(logits)
+            if not 2 <= detail["calls_before_main_loop"] <= 120:
+                raise ValueError(f"{detail['calls_before_main_loop']} head calls before the main loop (expected the parity probe: 2 to 120)")
             os.makedirs(os.path.join(out, "dump"))
             with open(os.path.join(out, "dump_index.jsonl.tmp"), "w", encoding="utf-8") as f:
                 for i, (t, (a, b)) in enumerate(zip(traces, cuts)):
@@ -128,6 +138,8 @@ def main(argv: list[str]) -> int:
         json.dump({"schema": "upb-eos-dump/1", "status": status, "trajectories": n, **detail}, f, ensure_ascii=False, indent=1); f.flush(); os.fsync(f.fileno())
     os.replace(os.path.join(out, "eos_dump.json.tmp"), os.path.join(out, "eos_dump.json"))
     print(json.dumps({"status": status, "trajectories": n, **{k: detail[k] for k in ("evaluator_rc", "hooks", "calls")}, "error": detail.get("error")}))
+    if crash is not None:
+        raise crash
     return 0 if status == "COMPLETE" else (rc or 4)
 
 

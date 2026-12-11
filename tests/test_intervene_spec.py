@@ -145,3 +145,14 @@ def test_upbn_root_follows_the_evaluators_precedence(tmp_path):
     assert iv.upbn_root(*args) == str(cpe)                               # an import root that holds the package wins over it
     mk(poc)
     assert iv.upbn_root(*args) == str(poc)                               # inserted last by the evaluator: first on the path
+
+
+# ---- regressions from the implementation review (2026-12-11)
+@pytest.mark.parametrize("bad", [
+    {"features": {"mod_pharyngealized": float("nan")}}, {"features": {"mod_pharyngealized": float("inf")}}, {"modifier_scale": float("nan")},
+    {"interaction_scale": float("-inf")}, {"gate": float("nan")}, {"out_patch": {"substitute": {"zˤ": "z"}, "alpha": float("nan")}},
+    {"out_patch": {"substitute": {"zˤː": "zː"}}}, {"out_patch": {"substitute": {"zˤ": "zː"}}},
+])
+def test_non_finite_values_and_length_marks_in_substitutions_are_refused(bad):
+    with pytest.raises(iv.SpecError):
+        iv.validate(spec(**bad))

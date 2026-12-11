@@ -3,17 +3,27 @@
 with an explicit independent prompt chosen by the same rule as the held-out panel (acq/xz/build_xz_panel2.build),
 so that false alarms are read on enough tokens (the held-out panel holds 24 plain z). Each row is tagged with the
 strata that could explain a false alarm: another emphatic in the same WORD as a plain token (emphasis spread), in
-the sentence, or in the prompt text. Nothing is selected by a model output.
+the sentence, or in the prompt text. Nothing is selected by a model output. Segments are the ENCODER's segments
+(stress-free keys, a geminate counted with its singleton), never substrings: the plain z is not the z inside zˤ or d͡z.
 usage: build_twin_panel.py KAB_EVAL.jsonl PLAIN EXCLUDE[,EXCLUDE...] OUT.jsonl [MAX_ROWS]   (refuses to overwrite)"""
 import hashlib
 import json
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "acq", "xz"))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "acq", "xz"))
+sys.path.insert(0, os.path.join(HERE, "..", "..", ".."))                  # the repository root: the `upbn` package (pure Python)
 from build_xz_panel2 import build  # noqa: E402
 
 EMPHASIS = "ˤ"
+
+
+def word_keys(ipa: str) -> list[list[str]]:
+    """Per word, the stress-free segment keys without length marks, by the encoder's segmentation."""
+    from upbn import phonetics_v2 as v2
+    cfg = v2.SegmenterConfig(stress="attach", feature_version=2)
+    return [[v2.base_segment_key(t.text).replace("ː", "") for t in v2.segment_utterance(w, cfg)] for w in str(ipa).split()]
 
 
 def build_twin(rows: list[dict], plain: str, exclude: list[str], max_rows: int = 0) -> tuple[list[dict], dict]:
@@ -23,14 +33,14 @@ def build_twin(rows: list[dict], plain: str, exclude: list[str], max_rows: int =
     out = []
     for r in sel:
         ipa = str(r["ipa"])
-        if any(x in ipa for x in exclude):
-            continue                                                         # holds a marked segment (the marked member contains the plain symbol)
-        words = ipa.split()
+        words = word_keys(ipa)
+        if any(k in exclude for w in words for k in w):
+            continue                                                         # holds a marked segment
         tok = sum(w.count(plain) for w in words)
         if not tok:
-            continue
+            continue                                                         # the symbol occurred only inside another segment
         out.append({**r, "twin_tokens": tok,
-                    "emphatic_in_token_word": any(plain in w and EMPHASIS in w for w in words),
+                    "emphatic_in_token_word": any(plain in w and any(EMPHASIS in k for k in w) for w in words),
                     "emphatic_in_sentence": EMPHASIS in ipa, "emphatic_in_prompt": EMPHASIS in str(r["prompt_ipa"])})
     if max_rows and len(out) > max_rows:                                     # a fixed, model-independent subset: lowest digests
         out = sorted(out, key=lambda r: hashlib.sha256(str(r["filename"]).encode()).hexdigest())[:max_rows]

@@ -18,6 +18,13 @@ Gate conditions (all needed for READY):
   exposure    no held-out segment in the parent's and the kept acquisition rows' text (the audit lists what it read;
               an audit that did not cover a corpus is a reason, and the base model's own data is reported as NOT VERIFIED)
   identity    the base-consonant identity rule is validated for the marked member (identity.calibrate)
+  features    feature-level exposure of the MARKED member against the segments seen in training (parent + kept rows):
+              lane "modifier": every feature of the segment must have been seen in some segment and the exact
+              combination in none; lane "core": the features never seen must be exactly the ones the entry declares
+              (`new_features`), so a holdout that silently tests a new feature value is not read as composition; and
+              every seen segment one feature flip away, the plain twin aside, must be acknowledged in the entry
+              (`acknowledged_neighbours`): a nearest neighbour left in training is an alternative explanation that
+              the reader of the result has to see
   power       minimum detectable difference between two arms <= max_mdd"""
 from __future__ import annotations
 
@@ -82,12 +89,34 @@ def exposure_reasons(audit: dict | None, held_out: list[str], required_corpora=(
     return out
 
 
+def feature_reasons(entry: dict, fx: dict | None) -> list[str]:
+    """`fx`: {"features_never_seen": [...], "combination_seen_in": [...], "neighbours": [[segment, distance], ...]}
+    (feature_exposure and neighbours of the marked member against the seen segments)."""
+    if not fx or any(k not in fx for k in ("features_never_seen", "combination_seen_in", "neighbours")):
+        return ["no feature-level exposure evidence"]
+    out = []
+    if fx["combination_seen_in"]:
+        out.append(f"the feature combination of the marked member was seen as {fx['combination_seen_in']}")
+    declared = sorted(entry.get("new_features") or [])
+    if entry["lane"] == "modifier" and (fx["features_never_seen"] or declared):
+        out.append(f"modifier-lane holdout with features never seen in training: {fx['features_never_seen'] or declared}")
+    if entry["lane"] == "core" and sorted(fx["features_never_seen"]) != declared:
+        out.append(f"features never seen {sorted(fx['features_never_seen'])} differ from the declared new features {declared}")
+    plain = entry["scored_pair"].split("|")[1]
+    near = sorted(s for s, d in fx["neighbours"] if d <= 1 and s != plain and s not in entry["held_out"])
+    missing = [s for s in near if s not in (entry.get("acknowledged_neighbours") or [])]
+    if missing:
+        out.append(f"seen segments one feature away are not acknowledged: {missing}")
+    return out
+
+
 def mdd(tokens_per_speaker: list[int], rate: float, *, draws: int = 2000, seed: int = 0, z_alpha: float = 1.96, z_power: float = 0.84) -> float | None:
     """Minimum detectable difference (two-sided 5 %, power 80 %) between two INDEPENDENT arms' rates on this panel,
     from the speaker-cluster bootstrap standard error of one arm at `rate`, tokens of a speaker fully correlated
     (the conservative end: a speaker's tokens all succeed or all fail). Paired designs detect less than this."""
-    if not tokens_per_speaker or not 0.0 <= rate <= 1.0:
+    if not tokens_per_speaker or not 0.0 <= rate <= 1.0 or draws < 2 or any(not isinstance(c, int) or c <= 0 for c in tokens_per_speaker):
         return None
+    tokens_per_speaker = sorted(tokens_per_speaker, reverse=True)          # the result does not depend on the order the speakers are listed in
     rng = random.Random(seed)
     n = len(tokens_per_speaker)
     flags = [rng.random() < rate for _ in range(n)]                       # one fixed realisation of speaker outcomes
@@ -127,6 +156,7 @@ def gate(entry: dict, calibration: dict) -> dict:
     if (twin.get("plain_tokens") or 0) < e["min_twin_tokens"]:
         reasons.append(f"plain-twin tokens {twin.get('plain_tokens')} < {e['min_twin_tokens']}")
     reasons += exposure_reasons(ev.get("exposure"), e["held_out"])
+    reasons += feature_reasons(e, ev.get("feature_exposure"))
     ident = ev.get("identity") or {}
     if ident.get("status") != "validated":
         reasons.append(f"identity rule {ident.get('status', 'not_tested')}")

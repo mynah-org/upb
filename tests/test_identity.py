@@ -86,23 +86,23 @@ def real(n_t=40, n_d=40, bad_copy=False):
 
 
 def test_calibration_validates_and_reports_per_condition():
-    c = idn.calibrate(real(), "z", CLASSES)
+    c = idn.calibrate(real(), "z", CLASSES, required_distractors=["s"])
     assert c["status"] == "validated" and 0.5 <= c["tau"] <= 0.9
     assert c["per_condition"]["copy_synthesis"]["rejection"]["s"] == {"n": 40, "rejected": 1.0}
     assert c["per_condition"]["original"]["recall"] >= 0.8
 
 
 def test_calibration_fails_closed():
-    assert idn.calibrate(real(n_t=5), "z", CLASSES)["status"] == "not_tested"
-    c = idn.calibrate(real(bad_copy=True), "z", CLASSES)                  # the codec makes s look like z: rejected, and the cells refuse
+    assert idn.calibrate(real(n_t=5), "z", CLASSES, required_distractors=["s"])["status"] == "not_tested"
+    c = idn.calibrate(real(bad_copy=True), "z", CLASSES, required_distractors=["s"])                  # the codec makes s look like z: rejected, and the cells refuse
     assert c["status"] == "rejected" and any("copy_synthesis" in r for r in c["reasons"])
     assert idn.cells([tok(z=0.9, marked=True)], c, "z", CLASSES)["status"] == "INCONCLUSIVE"
     one = [t for t in real() if t["condition"] == "original"]             # the copy-synthesis condition is missing
-    assert idn.calibrate(one, "z", CLASSES)["status"] == "rejected"
+    assert idn.calibrate(one, "z", CLASSES, required_distractors=["s"])["status"] == "rejected"
 
 
 def test_cells_and_both_recalls():
-    c = idn.calibrate(real(), "z", CLASSES)
+    c = idn.calibrate(real(), "z", CLASSES, required_distractors=["s"])
     toks = [tok(z=0.9, marked=True), tok(z=0.9, marked=True), tok(z=0.0, s=0.9, op="sub", sym="s", marked=True), tok(z=0.9, marked=False),
             tok(z=0.0, dh=0.7, op="sub", sym="ð", marked=False), tok(z=0.9, marked=None), {"max_post": None, "decode_op": None, "marked": True}]
     r = idn.cells(toks, c, "z", CLASSES)
@@ -114,3 +114,39 @@ def test_cells_and_both_recalls():
 def test_local_error_window():
     ops = [("match", "a")] * 3 + [("sub", "s"), ("del", None)] + [("match", "b")] * 3
     assert idn.local_error(ops, 3, radius=1) == 2 / 3 and idn.local_error(ops, 0, radius=1) == 0.0 and idn.local_error(ops, 7, radius=3) == 0.25
+
+
+# ---- regressions from the implementation review (2026-12-11)
+def test_a_match_on_a_symbol_outside_the_class_is_not_identity():
+    assert idn.decide(tok(z=0.9, op="match", sym="s"), "z", CLASSES, 0.3)["identity"] is False
+    assert idn.decide(tok(z=0.9, op="match", sym=None), "z", CLASSES, 0.3)["identity"] is False
+
+
+def test_every_required_distractor_class_needs_its_own_read_tokens():
+    r = real()
+    c = idn.calibrate(r, "z", CLASSES, required_distractors=["s", "ð"])           # no ð token at all: not validated on the pooled count
+    assert c["status"] == "rejected" and "ð" in c["reasons"][0]
+    for cond in ("original", "copy_synthesis"):                                   # ð tokens that the rule ACCEPTS as z
+        r += [tok(z=0.9, dh=0.1, truth="ð", condition=cond) for _ in range(20)]
+    c = idn.calibrate(r, "z", CLASSES, required_distractors=["s", "ð"])
+    assert c["status"] == "rejected" and any("not rejected: ['ð']" in x for x in c["reasons"])
+    assert idn.calibrate(real(), "z", CLASSES, required_distractors=[])["status"] == "rejected"
+    assert idn.calibrate(real(), "z", CLASSES, required_distractors=["z"])["status"] == "rejected"
+
+
+def test_unread_distractors_are_not_counted_as_rejected():
+    r = [t for t in real() if t["truth"] == "z"]
+    for cond in ("original", "copy_synthesis"):
+        r += [{"max_post": None, "decode_op": None, "truth": "s", "condition": cond} for _ in range(40)]
+    c = idn.calibrate(r, "z", CLASSES, required_distractors=["s"])
+    assert c["status"] == "rejected" and c["per_condition"]["original"]["unread"] == 40
+
+
+def test_threshold_is_the_largest_that_keeps_the_required_share():
+    r = []
+    for n, cond in enumerate(("original", "copy_synthesis")):
+        r += [tok(z=(2 * i + 1 + n) / 200.0, truth="z", condition=cond) for i in range(50)]    # 100 DISTINCT scores .005 .. .500
+        r += [tok(z=0.0, s=0.9, op="sub", sym="s", truth="s", condition=cond) for _ in range(20)]
+    c = idn.calibrate(r, "z", CLASSES, required_distractors=["s"], min_recall=0.85, min_auc=0.0)
+    kept = sum(t["truth"] == "z" and t["max_post"]["z"] >= c["tau"] for t in r)
+    assert c["tau"] == 0.08 and kept == 85                                                    # exactly ceil(.85 * 100); one step lower would keep 86, one higher 84

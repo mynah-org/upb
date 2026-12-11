@@ -9,6 +9,7 @@
   "Neon evaluation-loader review": "../20261211_morning/NEON_V5_EVAL_REVIEW.md",
   "Neon checks review": "../20261211_morning/NEON_CHECKS_REVIEW.md",
   "Neon design review": "../20261211_gap_cycle/NEON_DESIGN_REVIEW.md",
+  "Luna implementation review (gap cycle)": "../20261211_gap_cycle/LUNA_IMPL_REVIEW.md",
   "Neon revision-5 review": "NEON_R5_REVIEW.md",
   "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md",
   "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
@@ -20,8 +21,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "7cc31c5",
-  "repo_tree_digest": "c5ad8b55be73181872616d8622497a9b41b41903c4f7b9553a4a62c2cd0e263b"
+  "repo_commit": "411da32",
+  "repo_tree_digest": "c00e23abc13f5b48dfd10e1f7ccc3719315aca8d76d139f0ccdf37bf4bce5b7e"
  },
  "revisions": {
   "r4": {
@@ -7430,6 +7431,334 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "An intervention that edits the row text is not used for a token-level comparison with an unedited run.",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-01",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "finding 1",
+   "severity": "LOW",
+   "class": "review harness",
+   "description": "In the review bundle the new files were copied flat, so the twin-panel builder's import and the tests' paths did not resolve there.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "Read: an artefact of the bundle we assembled (files copied without their repository paths), not of the repository, where the tests and the mutation run pass.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Not a defect of the code under review; the final review receives the sources with their repository paths.",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-02",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "findings 2, 7",
+   "severity": "MEDIUM",
+   "class": "intervention",
+   "description": "intervene.py accepted non-finite numbers in a specification, and a substitution keyed on a geminate was applied to the text and then refused by its own check.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. Every number of a specification must be finite; substitution keys and images may not carry a length mark (the geminate of a key is substituted with it, as documented).",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_intervene_spec.py::test_non_finite_values_and_length_marks_in_substitutions_are_refused"
+   ],
+   "mutation_tests": [
+    "mutation:intervene:nan_feature_accepted",
+    "mutation:intervene:length_mark_in_substitution_accepted"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-03",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "finding 3",
+   "severity": "HIGH",
+   "class": "intervention",
+   "description": "random_vector does not scale its norm by the token's own feature value: on a plain token (feature 0) it still adds a vector.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "Read: that is the operation's purpose. It is the control for the INJECTION of the modifier on a plain token: a random direction with the norm the gated modifier contribution has when the feature is 1. The documentation said 'would have' and was ambiguous; it now states the definition, and a tensor test checks the norm and the orthogonality (not yet run on a worker).",
+   "patch": "",
+   "regression_tests": [
+    "tests/test_intervene_torch.py::test_random_vector_has_the_norm_of_the_gated_modifier_and_is_orthogonal_to_it"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Documented behaviour, wording clarified; scaling by the token's feature would make the control vanish exactly where it is needed.",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-04",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "finding 4",
+   "severity": "HIGH",
+   "class": "intervention",
+   "description": "The output-site interpolation clamped sin(theta) and blew up for nearly opposite vectors; alpha 0 did not necessarily return the original.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. Interpolation rewritten: exact at alpha 0 and 1, directions interpolated on the sphere with linearly interpolated norms, nearly parallel vectors linearly, nearly opposite vectors refused with an error at the patched positions.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_intervene_torch.py::test_out_patch_dose_endpoints_and_norm",
+    "tests/test_intervene_torch.py::test_out_patch_target_equals_the_alternative_at_the_token_and_nothing_else_changes"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-05",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "finding 5 and the verdict on NDR-05",
+   "severity": "HIGH",
+   "class": "intervention",
+   "description": "The launcher caught only SystemExit: another exception left the evaluator's results.json next to the marker; no standard consumer enforces the marker; the evaluator's internal parity compares two paths through the same intervened encoder.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Any exception is now caught, the output quarantined (renamed) and the exception re-raised; the same in the dump launcher. The clean-versus-null comparison is a separate validation step (validation/iv_compare.py parity, queue entry V-PARITY). RESIDUAL, stated in the file: a process killed between the evaluator's final write and the rename leaves a standard-looking file; existing consumers (the probe scorer, the readout checks) do not call standard_readout_guard.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_validation_compare.py::test_parity_needs_identical_audio_trace_and_record_set",
+    "tests/test_intervene_spec.py::test_standard_readout_guard"
+   ],
+   "mutation_tests": [
+    "mutation:compare:audio_not_compared"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NDR-05"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Intervened runs are written only under a directory tree no standard consumer reads; a queue entry checks the launcher's own verdict file. Adding the guard to the deployed consumers is a change to the running campaign's tools and waits for it to end.",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-06",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "finding 6",
+   "severity": "HIGH",
+   "class": "panel",
+   "description": "The plain-twin panel counted the plain symbol as a substring: d͡z, or the z inside zˤ, counted as plain z; the word stratum had the same flaw.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Rows are now segmented with the encoder's segmenter and compared by stress-free key (a geminate with its singleton). The held-out panel builder of the running campaign (build_xz_panel2.py) still selects rows by substring of the MARKED segment: unchanged on purpose (panel of record), see NCR-06.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_holdouts.py::test_twin_panel_counts_segments_not_substrings"
+   ],
+   "mutation_tests": [
+    "mutation:twin:substring_counting"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NCR-06"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-07",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "findings 8-11",
+   "severity": "HIGH",
+   "class": "readout",
+   "description": "Identity decision: a decoded 'match' on a symbol outside the class was accepted; calibration could validate with a required distractor class missing or underpowered, counted unread tokens as rejected, took a threshold one rank too low, and the extractor wrote only the eight largest symbols while class scores sum over all symbols.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "All five confirmed by reading. The decoded symbol must belong to the class for both ops; calibration takes the list of distractor classes it MUST reject, each needing its own read tokens per condition, unread tokens are counted apart; the threshold is the largest that keeps ceil(min_recall * n); the extractor writes every symbol above a recorded floor.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_identity.py::test_a_match_on_a_symbol_outside_the_class_is_not_identity",
+    "tests/test_identity.py::test_every_required_distractor_class_needs_its_own_read_tokens",
+    "tests/test_identity.py::test_unread_distractors_are_not_counted_as_rejected",
+    "tests/test_identity.py::test_threshold_is_the_largest_that_keeps_the_required_share"
+   ],
+   "mutation_tests": [
+    "mutation:identity:match_outside_class_accepted",
+    "mutation:identity:distractor_classes_pooled",
+    "mutation:identity:unread_counts_as_rejected",
+    "mutation:identity:threshold_off_by_one"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-08",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "findings 12-14",
+   "severity": "HIGH",
+   "class": "EOS",
+   "description": "Trajectory dump: failed with the parent-text control, allowed the evaluator's two default seeds against its one-seed contract, could accept a wrong tail alignment if the head were called after the main loop, and did not quarantine its output on an exception.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Exactly one guidance value, seed and language mode must be given; the parent-text control is refused; the number of head calls before the main loop must be that of the parity probe; exceptions are quarantined and re-raised. The alignment is additionally checked against a served run in validation (eos_dump_check.py).",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_eos_replay.py::test_split_log_refuses_a_short_log_and_any_mismatch",
+    "tests/test_validation_compare.py::test_dump_parity_checks_prefix_and_stop"
+   ],
+   "mutation_tests": [
+    "mutation:dump:log_cut_from_the_start",
+    "mutation:compare:dump_prefix_not_checked"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-09",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "findings 15, 16",
+   "severity": "HIGH",
+   "class": "checkpoint derivation",
+   "description": "The equality proof of a derived checkpoint covered three state groups and five metadata keys only (no optimiser state, no other keys), a failed proof left a usable checkpoint with its index, and the head's size was checked after reshaping.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. The proof now walks the WHOLE checkpoint recursively (every key, tensors by dtype, shape and value, a key on one side only is a difference); the file gets its name, index and configuration only after the proof passed, otherwise it is kept under .FAILED_PROOF; sizes are checked first. Both derivation tools use it. RESIDUAL: the pinned evaluator cannot refuse a raw-derived directory evaluated with EMA weights; check_weights is provided for wrappers.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_derive_proof.py::test_every_other_difference_is_found",
+    "tests/test_derive_proof.py::test_only_the_allowed_tensors_may_differ",
+    "tests/test_derive_proof.py::test_publish_names_the_file_only_after_a_passed_proof",
+    "tests/test_derive_proof.py::test_check_weights_refuses_the_other_weight_set_and_failed_derivations"
+   ],
+   "mutation_tests": [
+    "mutation:derive:missing_key_ignored",
+    "mutation:derive:allowed_matches_any_key_name",
+    "mutation:derive:failed_proof_published",
+    "mutation:derive:weights_not_checked"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "No derived checkpoint exists yet; the first wrapper that evaluates one must call check_weights (to be written with that wrapper).",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-10",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "finding 17",
+   "severity": "MEDIUM",
+   "class": "EOS",
+   "description": "The bias shift could be selected from a single judged fit item.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. A shift is eligible only with a minimum number of judged fit items and a maximum share of items that could not be judged (parameters recorded in the output).",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_eos_replay.py::test_no_shift_is_selected_from_too_few_judged_items"
+   ],
+   "mutation_tests": [
+    "mutation:eos:selection_from_any_number_of_items",
+    "mutation:eos:unjudged_share_ignored"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-11",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "findings 18, 19",
+   "severity": "HIGH",
+   "class": "experiment design",
+   "description": "The holdout gate did not use feature-level exposure (a segment whose feature was never seen could be READY as a composition test), and the power estimate depended on the order of the speakers and accepted zero counts.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. The gate requires the feature-exposure evidence and reads it by lane (modifier: no unseen feature; core: the unseen features must be the declared ones), refuses a seen exact combination, and requires every seen segment one feature away to be acknowledged; the power estimate sorts its input and refuses non-positive counts.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_holdouts.py::test_feature_level_exposure_is_required_and_read_by_lane",
+    "tests/test_holdouts.py::test_core_lane_holdout_must_declare_its_new_features",
+    "tests/test_holdouts.py::test_mdd_does_not_depend_on_speaker_order_and_refuses_bad_input"
+   ],
+   "mutation_tests": [
+    "mutation:holdouts:feature_exposure_not_required",
+    "mutation:holdouts:core_lane_undeclared_features_pass",
+    "mutation:holdouts:mdd_order_dependent"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LIR-12",
+   "source": "Luna implementation review (gap cycle)",
+   "source_ref": "finding 20",
+   "severity": "HIGH",
+   "class": "experiment",
+   "description": "The shuffled control leaves the acquisition language's new segments with their true features.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "The same defect as NDR-01, found independently from the encoder source. Impact note and corrected maps: reviews/20261211_gap_cycle/NDR01_SHUFFLED_CONTROL.md.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NDR-01"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "See NDR-01.",
+   "auto_verify": []
+  },
+  {
+   "id": "OWN-45",
+   "source": "own discovery",
+   "source_ref": "preparing the validation commands, 2026-12-11",
+   "severity": "HIGH",
+   "class": "intervention",
+   "description": "The intervention launcher required the encoder package to come from --cpe-root; in standard readouts the evaluator imports it from its own directory, so every standard intervened run would have been refused (or, worse, a different copy imported).",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Found while writing the validation commands. The launcher now resolves the package in the evaluator's own precedence (the last inserted root that holds it) and asserts the imported file is that one.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_intervene_spec.py::test_upbn_root_follows_the_evaluators_precedence"
+   ],
+   "mutation_tests": [
+    "mutation:intervene:upbn_precedence_reversed"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
    "auto_verify": []
   }
  ]

@@ -4,10 +4,12 @@
 
 For every file the export aligned, the recogniser runs once; for every probed token that the probe scored or tried to
 score: the inter-spike window (identity.window, centres = middle of each phone's exported span), the maximum
-posterior of every recogniser symbol in the window (the `top` largest are written), the maximum non-blank mass, the
+posterior of every recogniser symbol in the window (every symbol whose maximum is at least `--floor`, default 0.001,
+is written: a missing symbol is below the floor, so a class score read from the file is exact to the floor times the
+class size, whatever the classes are), the maximum non-blank mass, the
 op of the unconstrained greedy decoding at that phone (identity.align against the expected symbols, the pair members
 as their shared symbol, exactly as the probe aligns them) and the local error around it.
-usage: identity_extract.py TOKENS.jsonl AUDIO_ROOT OUT.jsonl [--condition original] [--top 8]
+usage: identity_extract.py TOKENS.jsonl AUDIO_ROOT OUT.jsonl [--condition original] [--floor 0.001]
   AUDIO_ROOT/<file> must exist for every `file` of the export (generated wav directory, or a directory of links to
   the real / copy-synthesised recordings). Refuses to overwrite."""
 from __future__ import annotations
@@ -27,7 +29,7 @@ def main(argv: list[str]) -> int:
         print(__doc__, file=sys.stderr)
         return 2
     tokens_p, root, out_p = argv[0], Path(argv[1]), argv[2]
-    opts = {"--condition": "original", "--top": "8"}
+    opts = {"--condition": "original", "--floor": "0.001"}
     for i in range(3, len(argv), 2):
         if argv[i] not in opts or i + 1 >= len(argv):
             print(f"unknown option {argv[i]}", file=sys.stderr)
@@ -65,7 +67,7 @@ def main(argv: list[str]) -> int:
             spans[key] = {int(j): v for j, v in r["spans"].items()}
         elif r["rec"] == "token":
             toks.setdefault(key, []).append(r)
-    top, n_out = int(opts["--top"]), 0
+    floor, n_out = float(opts["--floor"]), 0
     with open(out_p + ".tmp", "w", encoding="utf-8") as f:
         for key, frec in files.items():
             base = {"model": key[0], "role": key[1], "filename": key[2], "file": key[3], "condition": opts["--condition"]}
@@ -100,8 +102,9 @@ def main(argv: list[str]) -> int:
                     if w is not None:
                         seg = post[w[0]:w[1] + 1]
                         mx = seg.max(0)
-                        order = [int(i) for i in np.argsort(-mx) if int(i) != blank and int(i) in sym][:top]
+                        order = [int(i) for i in np.argsort(-mx) if int(i) != blank and int(i) in sym and float(mx[int(i)]) >= floor]
                         rec["max_post"] = {sym[i]: round(float(mx[i]), 5) for i in order}
+                        rec["max_post_floor"] = floor
                         rec["nonblank_max"] = round(float((1.0 - seg[:, blank]).max()), 5)
                         rec["window"] = [int(w[0]), int(w[1])]
                     if j in first:

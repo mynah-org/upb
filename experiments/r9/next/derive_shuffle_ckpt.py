@@ -12,7 +12,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from derive_eos_ckpt import differing, sha  # noqa: E402
+from derive_eos_ckpt import publish, sha, tree_diff  # noqa: E402
 
 
 def check_extension(old: dict, new: dict) -> list[str]:
@@ -51,16 +51,21 @@ def main(argv):
     ck["cpe_config"] = {**ck["cpe_config"], "shuffle_map": dict(new)}
     os.makedirs(out)
     op = os.path.join(out, name + ".pt")
-    torch.save(ck, op + ".tmp"); os.replace(op + ".tmp", op)
-    a, b = torch.load(sp, map_location="cpu", weights_only=False), torch.load(op, map_location="cpu", weights_only=False)
-    diff = differing(a, b, set())
-    cfg_rest = {k: v for k, v in a["cpe_config"].items() if k != "shuffle_map"} == {k: v for k, v in b["cpe_config"].items() if k != "shuffle_map"}
-    meta = all(a.get(k) == b.get(k) for k in ("schema", "step", "config", "parent"))
-    after, new_sha = sha(sp), sha(op)
+    torch.save(ck, op + ".unverified")
+    a, b = torch.load(sp, map_location="cpu", weights_only=False), torch.load(op + ".unverified", map_location="cpu", weights_only=False)
+    diff = tree_diff(a, b, {("cpe_config", "shuffle_map")})                  # the whole checkpoint, the map aside
+    cfg_rest = meta = not diff
+    after = sha(sp)
+    proven = not diff and after == before and not check_extension(old, b["cpe_config"]["shuffle_map"]) and b["cpe_config"]["shuffle_map"] == new
+    op = publish(op + ".unverified", op, proven)
+    new_sha = sha(op)
     report = {"schema": "upb-shuffle-map-derivation/1", "source": sp, "source_sha256": before, "source_sha256_after": after, "derived": op, "derived_sha256": new_sha,
               "map": map_p, "map_sha256": sha(map_p), "entries_before": len(old), "entries_after": len(new), "added": sorted(set(new) - set(old)),
               "differing_tensors": diff, "encoder_config_otherwise_equal": cfg_rest, "metadata_equal": meta,
-              "status": "COMPLETE" if not diff and cfg_rest and meta and after == before and not check_extension(old, b["cpe_config"]["shuffle_map"]) else "FAILED"}
+              "status": "COMPLETE" if proven else "FAILED"}
+    if not proven:
+        json.dump(report, open(os.path.join(out, "derivation.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(json.dumps(report, ensure_ascii=False, indent=1)); return 4
     for fn in ("config.json", name + ".json"):
         d = json.load(open(os.path.join(src, fn), encoding="utf-8"))
         d["derived_from"] = {"checkpoint": sp, "sha256": before, "tool": "derive_shuffle_ckpt.py", "mode": "shuffle_map_extension"}

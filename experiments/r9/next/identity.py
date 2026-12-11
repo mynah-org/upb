@@ -28,6 +28,7 @@ Reported for generated tokens: the four cells marked x identity, recall under th
 identity, never one number only."""
 from __future__ import annotations
 
+import math
 from collections import Counter
 
 
@@ -94,7 +95,7 @@ def decide(token: dict, target: str, classes: dict, tau: float, max_word_error: 
     sc = class_scores(token["max_post"], classes)
     rival = max((k for k in sc if k != target), key=lambda k: sc[k], default=None)
     w_ok = sc[target] >= tau and (rival is None or sc[target] > sc[rival])
-    d_ok = token["decode_op"] == "match" or (token["decode_op"] == "sub" and token.get("decode_symbol") in classes[target])
+    d_ok = token["decode_op"] in ("match", "sub") and token.get("decode_symbol") in classes[target]      # a "match" on a symbol outside the class is not accepted either
     return {"window_ok": w_ok, "decode_ok": d_ok, "identity": bool(w_ok and d_ok), "rival": rival if not w_ok else None,
             "word_garbled": None if token.get("word_error") is None else token["word_error"] > max_word_error}
 
@@ -113,44 +114,53 @@ def auc(pos: list[float], neg: list[float]) -> float | None:
     return (rank_sum - len(pos) * (len(pos) + 1) / 2.0) / (len(pos) * len(neg))
 
 
-def calibrate(real: list[dict], target: str, classes: dict, *, min_recall: float = 0.85, min_rejection: float = 0.85,
-              min_auc: float = 0.85, min_tokens: int = 20, conditions: tuple = ("original", "copy_synthesis")) -> dict:
+def calibrate(real: list[dict], target: str, classes: dict, *, required_distractors: list[str], min_recall: float = 0.85,
+              min_rejection: float = 0.85, min_auc: float = 0.85, min_tokens: int = 20, conditions: tuple = ("original", "copy_synthesis")) -> dict:
     """`real`: tokens of REAL recordings: the token fields of `decide` plus "truth" (the class the speaker produced:
     a key of `classes`) and "condition". The threshold is the largest value that keeps `min_recall` of the real
     target tokens (window score), chosen on the POOLED conditions; recall, rejection of each distractor class and the
     AUC are then read per condition, and the gate needs every one of them in every required condition.
+    `required_distractors`: the classes the rule MUST be shown to reject (for zˤ: at least the trained emphatics'
+    classes and the voiceless twin); each needs `min_tokens` READ tokens per condition. A token without a reading is
+    neither a recall nor a rejection: it is counted apart, and too few read tokens fail the gate.
     -> {"status": "validated" | "rejected" | "not_tested", "tau", "per_condition", "reasons"}."""
     tgt = [t for t in real if t["truth"] == target and t.get("max_post") is not None]
     if len(tgt) < min_tokens:
         return {"status": "not_tested", "tau": None, "per_condition": {}, "reasons": [f"{len(tgt)} real target tokens < {min_tokens}"]}
-    scores = sorted(class_scores(t["max_post"], classes)[target] for t in tgt)
-    tau = scores[int((1.0 - min_recall) * len(scores))]                    # at least min_recall of the targets score >= tau
+    scores = sorted((class_scores(t["max_post"], classes)[target] for t in tgt), reverse=True)
+    tau = scores[math.ceil(min_recall * len(scores)) - 1]                  # the largest threshold that keeps ceil(min_recall * n) targets (ties keep more)
     per, reasons = {}, []
     for cond in conditions:
-        sub = [t for t in real if t.get("condition") == cond]
+        allc = [t for t in real if t.get("condition") == cond]
+        sub = [t for t in allc if t.get("max_post") is not None and t.get("decode_op") is not None]      # read tokens only
         pos = [t for t in sub if t["truth"] == target]
         neg = [t for t in sub if t["truth"] != target]
-        if len(pos) < min_tokens or len(neg) < min_tokens:
-            reasons.append(f"{cond}: {len(pos)} target / {len(neg)} distractor tokens < {min_tokens}")
-            per[cond] = {"n_target": len(pos), "n_distractor": len(neg)}
+        short = [c for c in required_distractors if sum(t["truth"] == c for t in neg) < min_tokens]
+        if len(pos) < min_tokens or short:
+            reasons.append(f"{cond}: {len(pos)} read target tokens, required distractor classes with fewer than {min_tokens} read tokens: {short}")
+            per[cond] = {"n_target": len(pos), "n_distractor": len(neg), "unread": len(allc) - len(sub)}
             continue
         dec = lambda t: decide(t, target, classes, tau)["identity"]        # noqa: E731
         rec = sum(dec(t) is True for t in pos) / len(pos)
         by = {}
         for cls in sorted({t["truth"] for t in neg}):
             rows = [t for t in neg if t["truth"] == cls]
-            by[cls] = {"n": len(rows), "rejected": round(sum(dec(t) is not True for t in rows) / len(rows), 4)}
+            by[cls] = {"n": len(rows), "rejected": round(sum(dec(t) is False for t in rows) / len(rows), 4)}
         a = auc([class_scores(t["max_post"], classes)[target] for t in pos if t.get("max_post") is not None],
                 [class_scores(t["max_post"], classes)[target] for t in neg if t.get("max_post") is not None])
-        per[cond] = {"n_target": len(pos), "n_distractor": len(neg), "recall": round(rec, 4), "auc_window_score": None if a is None else round(a, 4), "rejection": by}
+        per[cond] = {"n_target": len(pos), "n_distractor": len(neg), "unread": len(allc) - len(sub), "recall": round(rec, 4),
+                     "auc_window_score": None if a is None else round(a, 4), "rejection": by}
         if rec < min_recall - 0.05:                                         # the decode reading may cost a little recall beyond the window threshold
             reasons.append(f"{cond}: recall {rec:.3f}")
         if a is None or a < min_auc:
             reasons.append(f"{cond}: AUC {a}")
-        weak = [c for c, v in by.items() if v["n"] >= min_tokens and v["rejected"] < min_rejection]
+        weak = [c for c in required_distractors if by[c]["rejected"] < min_rejection]
         if weak:
             reasons.append(f"{cond}: distractors not rejected: {weak}")
+    if not required_distractors or target in required_distractors or any(c not in classes for c in required_distractors):
+        reasons.append(f"required_distractors must name classes other than the target: {required_distractors}")
     return {"status": "rejected" if reasons else "validated", "tau": tau, "per_condition": per, "reasons": reasons, "target": target,
+            "required_distractors": list(required_distractors),
             "thresholds": {"min_recall": min_recall, "min_rejection": min_rejection, "min_auc": min_auc, "min_tokens": min_tokens}}
 
 

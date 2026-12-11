@@ -11,6 +11,12 @@ still recognisable), and when the evaluator has finished replaces `results.json`
 schema is `upb-native-eval-intervened/1` and which embeds the intervention record (the specification, its sha256, this
 file's sha256, and how many tokens were selected in every text the encoder was given). A consumer of standard
 readouts finds no `results.json` and fails closed; `standard_readout_guard` is the check such consumers call.
+Residual window, stated: the evaluator writes its `results.json` as its last action; a process KILLED (not an
+exception: those are caught and the file is quarantined) between that write and the rename leaves a standard-looking
+file next to the marker. Hence: an intervened run is only ever written under a directory tree that no standard
+consumer reads, and the launcher's own verdict (`intervention.json`, status COMPLETE) is what a queue entry checks.
+The evaluator's internal parity probe compares two paths through the SAME (intervened) encoder; the proof that the
+launcher adds nothing is the separate null run compared with a clean run (validation/iv_compare.py parity).
 
 Design decision (2026-12-11, external design review asked for a sibling evaluator instead): kept as a launcher,
 because a 560-line copy of the evaluator would need the same bit-parity proof and could drift from the pinned file,
@@ -36,7 +42,9 @@ Specification (JSON, schema upb-intervention/1):
   gate               hybrid only: a number in [0, 1] replacing the selected tokens' modifier gate
   random_vector      hybrid only: {"seed": n, "norm_like_feature": NAME}: adds to the selected tokens a fixed random
                      direction, orthogonal to the modifier vector of NAME, with the norm that modifier's gated
-                     contribution would have on that token (control for "any perturbation of this size")
+                     contribution HAS on that token when its feature is 1, whatever the feature's actual value there
+                     (so it can be added to a plain token: the control for "any perturbation of the size of the
+                     modifier", next to the injection of the modifier itself)
   out_patch          second site, the encoder OUTPUT (after layer norm, language FiLM, context blocks and the final
                      normalisation): {"substitute": {segment: segment}, "positions": "target" | "neighbours",
                      "radius": r, "alpha": a}. The text is re-encoded with the substitution (e.g. zˤ -> z) and the
@@ -53,6 +61,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import os
 import sys
 
@@ -94,15 +103,15 @@ def validate(spec: dict) -> dict:
             raise SpecError("select.match must be exact or ignore_length")
         sel = {"segments": list(segs), "match": match}
     feats = spec.get("features") or {}
-    if not isinstance(feats, dict) or any(not isinstance(v, (int, float)) or isinstance(v, bool) for v in feats.values()):
-        raise SpecError("features must map feature names to numbers")
+    if not isinstance(feats, dict) or any(not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) for v in feats.values()):
+        raise SpecError("features must map feature names to finite numbers")
     out = {"schema": SCHEMA, "name": spec["name"], "arms": list(arms), "select": sel, "features": {k: float(v) for k, v in sorted(feats.items())}}
     for k in ("modifier_scale", "interaction_scale", "gate"):
         v = spec.get(k)
         if v is None:
             continue
-        if not isinstance(v, (int, float)) or isinstance(v, bool):
-            raise SpecError(f"{k} must be a number")
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v):
+            raise SpecError(f"{k} must be a finite number")
         if k == "gate" and not 0.0 <= v <= 1.0:
             raise SpecError("gate must be in [0, 1]")
         if "flat_v2" in arms:
@@ -118,12 +127,12 @@ def validate(spec: dict) -> dict:
     if op is not None:
         sub = op.get("substitute") if isinstance(op, dict) else None
         if not isinstance(op, dict) or set(op) - {"substitute", "positions", "radius", "alpha"} or not isinstance(sub, dict) or not sub \
-                or any(not isinstance(k, str) or not isinstance(v, str) or not k or not v or k == v for k, v in sub.items()):
-            raise SpecError("out_patch.substitute must map segments to different segments")
+                or any(not isinstance(k, str) or not isinstance(v, str) or not k or not v or k == v or "ː" in k or "ː" in v for k, v in sub.items()):
+            raise SpecError("out_patch.substitute must map segments to different segments, without length marks (the geminate of a key is substituted with it)")
         pos, radius, alpha = op.get("positions", "target"), op.get("radius", 0), op.get("alpha", 1.0)
         if pos not in ("target", "neighbours") or not isinstance(radius, int) or isinstance(radius, bool) or radius < 0 or (pos == "neighbours") != (radius > 0):
             raise SpecError("out_patch.positions is target (radius 0) or neighbours (radius >= 1)")
-        if not isinstance(alpha, (int, float)) or isinstance(alpha, bool) or not 0.0 <= alpha <= 1.5:
+        if not isinstance(alpha, (int, float)) or isinstance(alpha, bool) or not math.isfinite(alpha) or not 0.0 <= alpha <= 1.5:
             raise SpecError("out_patch.alpha must be in [0, 1.5]")
         out["out_patch"] = {"substitute": dict(sorted(sub.items())), "positions": pos, "radius": radius, "alpha": float(alpha)}
     if "language" in spec:
@@ -299,17 +308,26 @@ def install(enc, spec: dict, log: list) -> None:
         alt_pack = featurize(alt_texts, pack["iv_languages"], device=pack["features"].device, unknown_language=pack["iv_unknown_language"])
         alt_pack["iv_mask"] = torch.zeros_like(alt_pack["seg_mask"])                     # the alternative is encoded without front operations
         alt = forward(alt_pack)
-        a = op["alpha"]
-        if a == 1.0:
-            mixed = alt
-        else:
-            na, nb = out.norm(dim=-1, keepdim=True).clamp_min(1e-6), alt.norm(dim=-1, keepdim=True).clamp_min(1e-6)
-            cos = ((out / na) * (alt / nb)).sum(-1, keepdim=True).clamp(-1.0, 1.0)
-            th = torch.acos(cos)
-            near = th.abs() < 1e-4
-            s = torch.sin(th).clamp_min(1e-8)
-            mixed = torch.where(near, (1 - a) * out + a * alt, torch.sin((1 - a) * th) / s * out + torch.sin(a * th) / s * alt)
+        mixed = slerp(out, alt, op["alpha"], pos)
         return torch.where(pos.unsqueeze(-1), mixed.to(out.dtype), out)
+
+    def slerp(x, y, a, where):
+        """Spherical interpolation from x (a = 0) to y (a = 1), norms interpolated linearly. Exact at a = 0 and 1.
+        Nearly parallel vectors are interpolated linearly; nearly opposite vectors have no defined path: refused
+        (only the positions in `where` are checked)."""
+        if a == 0.0:
+            return x
+        if a == 1.0:
+            return y
+        nx, ny = x.norm(dim=-1, keepdim=True).clamp_min(1e-6), y.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+        cos = ((x / nx) * (y / ny)).sum(-1, keepdim=True).clamp(-1.0, 1.0)
+        if bool((cos[where] < -0.999).any()):
+            raise RuntimeError("out_patch: an output vector and its alternative are opposite; no interpolation path")
+        th = torch.acos(cos)
+        near = th < 1e-3
+        sn = torch.sin(th).clamp_min(1e-6)
+        d = torch.where(near, (1 - a) * (x / nx) + a * (y / ny), torch.sin((1 - a) * th) / sn * (x / nx) + torch.sin(a * th) / sn * (y / ny))
+        return d * ((1 - a) * nx + a * ny)
 
     if enc.training:
         raise RuntimeError("interventions are defined for an encoder in evaluation mode")
@@ -380,11 +398,13 @@ def main(argv: list[str]) -> int:
     E.build_encoder = build_iv
     import runpy
     sys.argv = [evaluator] + rest
-    rc = 0
+    rc, crash = 0, None
     try:
         runpy.run_path(evaluator, run_name="__main__")
     except SystemExit as e:
         rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
+    except BaseException as e:                              # any other failure: the output is still quarantined below, then the error is re-raised
+        rc, crash = 1, e
     res = os.path.join(out, "results.json")
     moved = os.path.join(out, "results.intervened.json")
     by_text: dict[str, dict] = {}
@@ -396,7 +416,7 @@ def main(argv: list[str]) -> int:
             evaluated = json.load(open(res, encoding="utf-8"))
         except ValueError:
             evaluated = None
-    ok = rc == 0 and len(built) == 1 and isinstance(evaluated, dict) and evaluated.get("status") == "COMPLETE"
+    ok = rc == 0 and crash is None and len(built) == 1 and isinstance(evaluated, dict) and evaluated.get("status") == "COMPLETE"
     body = {"schema": "upb-intervention-run/1", "status": "COMPLETE" if ok else "FAILED",
             "evaluator_rc": rc, "specification": spec, "specification_sha256": spec_sha(spec), "null": is_null(spec),
             "launcher_sha256": sha256_file(os.path.abspath(__file__)), "evaluator": evaluator, "evaluator_sha256": sha256_file(evaluator),
@@ -407,7 +427,7 @@ def main(argv: list[str]) -> int:
         os.replace(path + ".tmp", path)
 
     write(os.path.join(out, "intervention.json"), body)
-    if isinstance(evaluated, dict):
+    if isinstance(evaluated, dict) and ok:
         evaluated["evaluator_schema"] = evaluated.get("schema")
         evaluated["schema"] = RESULT_SCHEMA
         evaluated["intervention"] = {k: body[k] for k in ("specification", "specification_sha256", "null", "launcher_sha256", "evaluator_sha256", "texts")}
@@ -417,6 +437,8 @@ def main(argv: list[str]) -> int:
     if os.path.exists(res):
         os.replace(res, os.path.join(out, "evaluator_output.unlabelled.json"))   # kept as evidence under a name no readout consumer opens
     print(json.dumps({k: body[k] for k in ("status", "evaluator_rc", "specification_sha256", "null", "encoders_built", "tokens_selected_total")}))
+    if crash is not None:
+        raise crash
     return rc if rc else (0 if body["status"] == "COMPLETE" else 4)
 
 

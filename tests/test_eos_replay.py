@@ -95,7 +95,7 @@ def items():
 
 
 def test_screen_selects_on_fit_and_reads_on_replay_with_rejections_counted():
-    s = er.screen(items(), -1.0, 1, [0.0, 0.5, 1.5])
+    s = er.screen(items(), -1.0, 1, [0.0, 0.5, 1.5], min_judged=1)
     assert s["bias_selection"]["chosen"] == 1.5 and [g["shift"] for g in s["bias_selection"]["grid"]] == [0.0, 0.5, 1.5]
     served, bias = s["candidates"]["served"]["replay"]["all"], s["candidates"]["bias_only"]["replay"]["all"]
     assert served["never"] == 2 and served["rejected"] == 1 and served["judged"] == 2
@@ -106,7 +106,7 @@ def test_screen_selects_on_fit_and_reads_on_replay_with_rejections_counted():
 def test_no_qualifying_shift_selects_nothing():
     it = items()[:2]
     it[0]["logits"] = [0.0] + it[0]["logits"]                              # fires at the first frame under every shift >= 0
-    s = er.choose_shift(it, [0.0, 1.5], -1.0, 1)
+    s = er.choose_shift(it, [0.0, 1.5], -1.0, 1, min_judged=1)
     assert s["chosen"] is None and len(s["grid"]) == 2
 
 
@@ -114,7 +114,7 @@ def test_refitted_head_logits_must_cover_every_item():
     with pytest.raises(ValueError):
         er.screen(items(), -1.0, 1, [0.0], heads={"refit": {"a": [0.0]}})
     its = items()
-    s = er.screen(its, -1.0, 1, [0.0], heads={"refit": {it["id"]: [-6] * 26 + [0.0] * 60 for it in its}})
+    s = er.screen(its, -1.0, 1, [0.0], heads={"refit": {it["id"]: [-6] * 26 + [0.0] * 60 for it in its}}, min_judged=1)
     assert s["candidates"]["refit"]["fit"]["all"]["good"] == 1
 
 
@@ -141,3 +141,14 @@ def test_a_logit_equal_to_the_threshold_does_not_fire():
     """The evaluator's rule is strictly greater (found by the mutation run: the random traces never hit equality)."""
     assert er.stop_frame([-1.0, -1.0], -1.0) == (2, False, False) and evaluator_loop([-1.0, -1.0], -1.0, 1, 2) == (2, False)
     assert er.stop_frame([-3.0, -2.0], -1.0, shift=1.0) == (2, False, False)
+
+
+# ---- regressions from the implementation review (2026-12-11)
+def test_no_shift_is_selected_from_too_few_judged_items():
+    fit = [it for it in items() if it["split"] == "fit"]
+    assert er.choose_shift(fit, [1.5], -1.0, 1)["chosen"] is None                              # 2 judged items < 30
+    many = [{**fit[0], "id": f"m{i}"} for i in range(30)]
+    assert er.choose_shift(many, [1.5], -1.0, 1)["chosen"] == 1.5
+    rejected = [{**fit[0], "id": f"r{i}", "reject": "phone_error", "end_min": None, "end_max": None} for i in range(40)]
+    s = er.choose_shift(many + rejected, [1.5], -1.0, 1)                                       # 30 judged, but 57 % of the fit items could not be judged
+    assert s["chosen"] is None and s["grid"][0]["judged"] == 30 and s["grid"][0]["not_judged"] == 40

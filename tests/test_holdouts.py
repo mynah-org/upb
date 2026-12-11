@@ -16,8 +16,9 @@ CAL = {"pairs": {"zˤ|z": {"cells": {"*": {"status": "validated"}, "medial": {"s
 def entry(**kw):
     ev = {"panel": {"marked_tokens": 150, "speakers": 122}, "twin_panel": {"plain_tokens": 140},
           "exposure": {"corpora": {"parent_training": {"rows": 11412, "hits": {"zˤ": 0}}, "acquisition_kept": {"rows": 900, "hits": {"zˤ": 0}}}},
-          "identity": {"status": "validated"}, "mdd": 0.12}
-    e = {"name": "xz", "held_out": ["zˤ"], "scored_pair": "zˤ|z", "lane": "modifier", "probe_positions": ["*"], "evidence": ev}
+          "identity": {"status": "validated"}, "mdd": 0.12,
+          "feature_exposure": {"features_never_seen": [], "combination_seen_in": [], "neighbours": [["z", 1], ["sˤ", 1], ["ðˤ", 3]]}}
+    e = {"name": "xz", "held_out": ["zˤ"], "scored_pair": "zˤ|z", "lane": "modifier", "probe_positions": ["*"], "acknowledged_neighbours": ["sˤ"], "evidence": ev}
     e.update(kw)
     return e
 
@@ -109,3 +110,42 @@ def test_twin_panel_subset_is_model_independent_and_keeps_manifest_order():
     assert [r["filename"] for r in a] == [r["filename"] for r in b] and len(a) == 2
     full = [r["filename"] for r in tw.build_twin(rows(), "z", ["zˤ"])[0]]
     assert [f for f in full if f in {r["filename"] for r in a}] == [r["filename"] for r in a]
+
+
+# ---- regressions from the implementation review (2026-12-11)
+def test_feature_level_exposure_is_required_and_read_by_lane():
+    e = entry(); e["evidence"]["feature_exposure"] = None
+    assert ho.gate(e, CAL)["reasons"] == ["no feature-level exposure evidence"]
+    e = entry(); e["evidence"]["feature_exposure"]["features_never_seen"] = ["mod_pharyngealized"]
+    assert "modifier-lane holdout with features never seen" in ho.gate(e, CAL)["reasons"][0]
+    e = entry(); e["evidence"]["feature_exposure"]["combination_seen_in"] = ["zˤː"]
+    assert "combination of the marked member was seen" in ho.gate(e, CAL)["reasons"][0]
+    e = entry(acknowledged_neighbours=[])
+    assert ho.gate(e, CAL)["reasons"] == ["seen segments one feature away are not acknowledged: ['sˤ']"]
+    e = entry(held_out=["zˤ", "sˤ"], acknowledged_neighbours=[])                 # a held-out neighbour needs no acknowledgement
+    for c in e["evidence"]["exposure"]["corpora"].values():
+        c["hits"]["sˤ"] = 0
+    assert ho.gate(e, CAL)["status"] == "READY"
+
+
+def test_core_lane_holdout_must_declare_its_new_features():
+    cal = {"pairs": {"q|k": {"cells": {"*": {"status": "validated"}}}}}
+    e = entry(name="q", held_out=["q"], scored_pair="q|k", lane="core", acknowledged_neighbours=[])
+    for c in e["evidence"]["exposure"]["corpora"].values():
+        c["hits"] = {"q": 0}
+    e["evidence"]["feature_exposure"] = {"features_never_seen": ["e1_place_uvular", "e2_place_uvular"], "combination_seen_in": [], "neighbours": [["k", 2]]}
+    assert "differ from the declared new features" in ho.gate(e, cal)["reasons"][0]
+    e["new_features"] = ["e2_place_uvular", "e1_place_uvular"]
+    assert ho.gate(e, cal)["status"] == "READY"
+
+
+def test_mdd_does_not_depend_on_speaker_order_and_refuses_bad_input():
+    assert ho.mdd([5, 1, 3, 1, 9, 2] * 6, 0.5, seed=2) == ho.mdd(sorted([5, 1, 3, 1, 9, 2] * 6), 0.5, seed=2)
+    assert ho.mdd([1, 0, 2], 0.5) is None and ho.mdd([1, 2], 0.5, draws=1) is None and ho.mdd([1.5, 2], 0.5) is None
+
+
+def test_twin_panel_counts_segments_not_substrings():
+    mk = lambda i, spk, ipa: {"filename": f"g{i}", "language": "kab", "speaker": spk, "audio": f"/b/{i}.wav", "ipa": ipa}  # noqa: E731
+    rows_ = [mk(0, "A", "ad͡za ula"), mk(1, "A", "iri"), mk(2, "B", "azːa"), mk(3, "B", "ama"), mk(4, "C", "azˤːa za"), mk(5, "C", "olo")]
+    sel, st = tw.build_twin(rows_, "z", ["zˤ"])
+    assert [r["filename"] for r in sel] == ["g2"] and st["plain_tokens"] == 1    # d͡z is not z; the geminate zː is; zˤː excludes its row
