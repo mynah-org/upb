@@ -197,3 +197,28 @@ def test_replacement_panel_takes_prompts_from_the_whole_manifest_and_marks_promp
     assert all(r["prompt_audio"] != r["audio"] and r["prompt_ipa"] != r["ipa"] for r in out) and info["rows_with_segment"] == 7
     src = tmp_path / "m.jsonl"; src.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     assert b.main([str(src), "zˤ", str(tmp_path / "p.jsonl")]) == 0 and b.main([str(src), "zˤ", str(tmp_path / "p.jsonl")]) == 6
+
+
+def test_run_check_refuses_foreign_stale_empty_and_partly_scored_readouts(tmp_path):
+    import hashlib
+    rc = mod("xz_run_check")
+    panel = tmp_path / "p.jsonl"; names = ["a", "b", "c"]
+    panel.write_text("".join(json.dumps({"filename": n}) + "\n" for n in names))
+    sha = hashlib.sha256(panel.read_bytes()).hexdigest()
+
+    def make(d, **kw):
+        out = tmp_path / d; (out / "kab").mkdir(parents=True)
+        gen = {"status": kw.get("status", "COMPLETE"), "contract": {"checks": {k: "PASS" for k in rc.CHECKS}, "rows": {"manifest_sha256": kw.get("man", sha)}, "checkpoint": {"sha256": "CK"}},
+               "records": [{"filename": n, "frames": kw.get("frames", 9), "wav_file": f"{n}.wav"} for n in kw.get("names", names)]}
+        if kw.get("drop_check"):
+            gen["contract"]["checks"].pop("generation_parity")
+        (out / "kab" / "results.json").write_text(json.dumps(gen))
+        (out / "kab_probe.json").write_text(json.dumps({"cells": {"x": 1}}))
+        (out / "kab_tokens.jsonl").write_text("".join(json.dumps({"rec": "file", "role": "upb", "filename": n}) + "\n" for n in kw.get("scored", names))
+                                               + json.dumps({"rec": "file", "role": "reference", "filename": "c"}) + "\n")
+        return rc.problems(str(out), str(panel), kw.get("ck", "CK"), kw.get("go", False), size=lambda p: 5000, exists=lambda p: True)
+    assert make("ok") == []
+    assert len(make("status", status="CONTRACT_VIOLATION")) == 1 and len(make("man", man="other")) == 1 and len(make("ck", ck="other")) == 1
+    assert len(make("rows", names=["a", "b"], scored=["a", "b"])) == 2 and len(make("dup", names=["a", "b", "b"])) == 1 and len(make("frames", frames=0)) == 1
+    assert len(make("chk", drop_check=True)) == 1
+    assert len(make("scored", scored=["a", "b"])) == 1 and make("scored_go", scored=["a"], go=True) == []          # the reference's record of c does not count

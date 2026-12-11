@@ -11,7 +11,7 @@ xz2     the replacement held-out panel (acq/xz/build_xz_panel2.py: the same 146 
         from the whole evaluation manifest) for the parent, seen and held-out system of the hybrid, flat, shuffled and
         atomic encoders and the third flat seed: one machine, one evaluator, one scorer; peer checkpoints are copied
         box to box and verified against their index first (CPU)
-usage: make_morning_entries.py smoke|atom|xz2 OUT.json"""
+usage: make_morning_entries.py smoke|atom|xz2|cross OUT.json"""
 import importlib.util
 import json
 import sys
@@ -50,7 +50,8 @@ def atom():
         o, c, label = f"{R9}/runs/{run}/{d}", n2.ck(run), run + ("" if w == "raw" else "E")
         out.append({**BASE, "id": f"R10q-C6ZA-{run}-{d.upper().replace('_', '-')}", "depends": SMOKES, "allow_dependency_status": ["PASS"], "timeout_s": 18000,
                     "result_file": f"{o}/results.json", "preflight": f"set -e; test -s {c}; test ! -e {o}",
-                    "command": n2.guard(L, f"C6ZA-{run}-{d}", 0.25) + f"bash {R9}/acq/run_acq_eval.sh {o} {c} {label} 200 --cpe-root {ROOT5}" + (" --weights ema" if w == "ema" else ""),
+                    "command": n2.guard(L, f"C6ZA-{run}-{d}", 0.3) + f"bash {R9}/acq/run_acq_eval.sh {o} {c} {label} 200 --cpe-root {ROOT5}" + (" --weights ema" if w == "ema" else "")
+                               + f" && sha256sum {ROOT5}/upbn/*.py > {o}/import_root_hashes.sha256",        # v2/run_eval.sh lists the revision-3 files in preserve/source_hashes.sha256 (review finding)
                     "hypothesis": H + "Standard readout of an atomic arm of stage C6ZA (refused during the night: the evaluator imported the revision-3 encoder source). Same "
                                       "wrapper, panels and options as every other arm; only the import root differs."})
     return out
@@ -74,15 +75,26 @@ def xz2():
     for label, c, ema, v5, deps in systems:
         o = f"{R9}/runs/XZ2/{label}"
         out.append({**BASE, "id": f"R10q-XZ2-{label}", "depends": deps, "allow_dependency_status": ["PASS"], "timeout_s": 9000, "result_file": f"{o}/results.json",
-                    "preflight": f"set -e; test -s {c}; test -s {PANEL2}; test ! -e {o}/results.json",
+                    "preflight": f"set -e; test -s {c}; test -s {PANEL2}; test ! -e {o}",
                     "command": n2.guard(L, f"XZ2-{label}", 0.15) + f"XZ_PANEL={PANEL2} bash {R9}/acq/xz/run_xz_eval.sh {o} {c} {label}" + (" --weights ema" if ema else "") + (f" --cpe-root {ROOT5}" if v5 else ""),
                     "hypothesis": H + "Replacement held-out zˤ panel (146 rows, 151 tokens, explicit independent prompts without the segment): recall AND twin false alarm of the "
                                       "parent, seen and held-out system of each encoder on the SAME recordings, one evaluator and one scorer."})
     return out
 
 
+def cross():
+    """After the full readouts: the vocabulary in use, row by row over the 200 standard rows and the 146 panel rows."""
+    out = []
+    for tag, a, b, deps in (("STD", f"{R9}/runs/R10-ATOM-A4K/eval/kab/results.json", f"{R9}/runs/R10-ATOM-XZ/eval/kab/results.json", ["R10q-C6ZA-R10-ATOM-A4K-EVAL", "R10q-C6ZA-R10-ATOM-XZ-EVAL"]),
+                            ("XZ2", f"{R9}/runs/XZ2/ATOM-A4K/kab/results.json", f"{R9}/runs/XZ2/ATOM-XZ/kab/results.json", ["R10q-XZ2-ATOM-A4K", "R10q-XZ2-ATOM-XZ"])):
+        o = f"{R9}/runs/AUDIT-EVIDENCE/atomeval_cross_{tag}.json"
+        out.append({**BASE, "id": f"R10q-ATOMEVAL-CROSS-{tag}", "depends": deps, "allow_dependency_status": ["PASS"], "timeout_s": 600, "result_file": o, "preflight": f"set -e; test ! -e {o}",
+                    "command": f"python3 {R9}/acq/eval_contract_check.py cross {a} {b} zˤ {o}", "hypothesis": H + "CPU check: unknown-row count of the held-out arm minus the seen arm equals the zˤ tokens, row by row."})
+    return out
+
+
 if __name__ == "__main__":
-    e = {"smoke": smoke, "atom": atom, "xz2": xz2}[sys.argv[1]]()
+    e = {"smoke": smoke, "atom": atom, "xz2": xz2, "cross": cross}[sys.argv[1]]()
     assert len({x["id"] for x in e}) == len(e)
     Path(sys.argv[2]).write_text(json.dumps(e, ensure_ascii=False, indent=1) + "\n")
     print(sys.argv[1], len(e), "entries")

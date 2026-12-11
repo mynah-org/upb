@@ -13,14 +13,14 @@ def case(held=()):
     added = ["ħ", "q"] + ([] if held else ["zˤ"])
     recs = [{"filename": "a", "seed": 11, "condition": "c", "ipa": "aħa", "frames": 9, "wav_file": "a.wav", "unknown_atomic_segments": 0},
             {"filename": "b", "seed": 11, "condition": "c", "ipa": "azˤa", "frames": 9, "wav_file": "b.wav", "unknown_atomic_segments": 1 if held else 0}]
-    gen = {"status": "COMPLETE", "arm": "atomic_fixed", "checkpoint_step": 1000, "effective_config": {"cfg": [2.0], "seed": [11], "out": "x"}, "records": recs,
-           "contract": {"checks": {"parent_identity": "PASS", "training_source_identity": "PASS"}, "sources": dict(H),
-                        "checkpoint": {"sha256": "S", "step": 1000, "arm": "atomic_fixed"}, "rows": {"admissible": 2},
+    gen = {"status": "COMPLETE", "arm": "atomic_fixed", "checkpoint_step": 1000, "effective_config": {"cfg": [2.0], "seeds": [11], "temp": 0.3}, "records": recs,
+           "contract": {"checks": {k: "PASS" for k in ecc.EVALUATOR_CHECKS}, "sources": {**H, "eval_upb_native.py": "E"},
+                        "checkpoint": {"sha256": "S", "step": 1000, "arm": "atomic_fixed", "weights": "raw"}, "rows": {"admissible": 2},
                         "encoder": {"arm": "atomic_fixed", "atomic_vocab": 7, "languages": ["en", "kab"], "feature_version": 2},
                         "backbone": {"tensors": 5, "differing_from_checkpoint": 0}}}
     cfg = {"sources": dict(H), "atomic_vocab_size": 7, "languages": ["en", "kab"], "feature_version": 2, "atomic_segments_added": added, "excluded_segments": list(held)}
     index = {"full_sha256": "S", "step": 1000, "parent": {"arm": "atomic_fixed"}}
-    ref = {"effective_config": {"cfg": [2.0], "seed": [11], "out": "y"}}
+    ref = {"effective_config": {"cfg": [2.0], "seeds": [11], "temp": 0.3}, "contract": {"sources": {"eval_upb_native.py": "E"}}}
     return gen, cfg, index, ref
 
 
@@ -50,5 +50,20 @@ def test_each_departure_from_the_training_record_fails_its_own_check():
     assert broken(lambda g, c, i, r: g["records"].pop()) == ["one_recording_per_admissible_row"]
     assert broken(lambda g, c, i, r: None, wav=lambda r: False) == ["recordings_exist_and_non_empty"]
     assert broken(lambda g, c, i, r: g["records"][1].update(unknown_atomic_segments=0), held=("zˤ",)) == ["held_out_zˤ_on_unknown_row"]
-    assert broken(lambda g, c, i, r: [x.update(unknown_atomic_segments=2) for x in g["records"]]) == ["added_segments_use_their_own_rows"]
+    assert broken(lambda g, c, i, r: g["records"][0].update(unknown_atomic_segments=1)) == ["added_segments_use_their_own_rows"]      # ONE broken row is enough
+    assert broken(lambda g, c, i, r: g["contract"]["checks"].pop("generation_parity")) == ["evaluator_checks_all_pass"]
+    assert broken(lambda g, c, i, r: r["contract"]["sources"].update({"eval_upb_native.py": "other"})) == ["evaluator_file_equals_reference"]
+    assert broken(lambda g, c, i, r: c.pop("atomic_vocab_size")) == ["vocabulary_size"]
+    assert broken(lambda g, c, i, r: g["contract"]["checkpoint"].pop("weights")) == ["weights_recorded"]
+    assert broken(lambda g, c, i, r: g["records"].__setitem__(1, {**g["records"][1], "ipa": "aka"}), held=("zˤ",)) == ["held_out_zˤ_on_unknown_row"]    # no row holds the segment: not vacuous
     assert broken(lambda g, c, i, r: c["atomic_segments_added"].append("zˤ"), held=("zˤ",)) == ["held_out_zˤ_not_in_vocabulary"]
+
+
+def test_cross_arm_unknown_count_equals_the_held_out_tokens_row_by_row():
+    rec = lambda f, ipa, u: {"filename": f, "seed": 11, "condition": "c", "ipa": ipa, "unknown_atomic_segments": u}   # noqa: E731
+    seen = {"records": [rec("a", "azˤa zˤ", 0), rec("b", "aka", 1), rec("c", "izˤ", 0)]}
+    held = {"records": [rec("a", "azˤa zˤ", 2), rec("b", "aka", 1), rec("c", "izˤ", 1)]}
+    assert ecc.cross_arm_unknown(seen, held, "zˤ") == (True, 3, 2, [])
+    held["records"][2]["unknown_atomic_segments"] = 0                      # the held-out arm has a row for the segment after all
+    assert ecc.cross_arm_unknown(seen, held, "zˤ")[0] is False
+    assert ecc.cross_arm_unknown(seen, {"records": [rec("b", "aka", 1)]}, "zˤ")[0] is False   # no common row holds the segment

@@ -15,8 +15,10 @@ export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
 CFG=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1])).get('cfg', 2.0))" "$R9/runs/W1_SELECTION.json" 2>/dev/null || echo 2.0)
 COND="upb_true_cfg$(python3 -c "print(f'{float($CFG):g}')")"
 test -s "$CKPT"; test -s "$PAN"; test ! -e "$OUT/results.json"; mkdir -p "$OUT"
-sha256sum "$PAN" "$V2/eval_upb_native.py" "$ACQ/xz/run_xz_eval.sh" "$STAGE/regression/kab_acq/kab_probe_score.py" "$CKPT" > "$OUT/source_hashes.sha256"
-if [[ ! -s "$OUT/kab/results.json" ]]; then
+sha256sum "$PAN" "$V2/eval_upb_native.py" "$ACQ/xz/run_xz_eval.sh" "$ACQ/xz/xz_run_check.py" "$STAGE/regression/kab_acq/kab_probe_score.py" "$CKPT" > "$OUT/source_hashes.sha256"
+CKSHA=$(grep -F "  $CKPT" "$OUT/source_hashes.sha256" | cut -d' ' -f1)
+# an existing generation is reused only if it is complete and is THIS panel and THIS checkpoint (review 2026-12-11)
+if [[ ! -s "$OUT/kab/results.json" ]] || ! python3 "$ACQ/xz/xz_run_check.py" --generation-only "$OUT" "$PAN" "$CKSHA" > /dev/null; then
   mkdir -p "$R9/runs/_moved_aside"
   [[ -e "$OUT/kab" ]] && mv "$OUT/kab" "$R9/runs/_moved_aside/$(basename "$(dirname "$OUT")").$(basename "$OUT").kab.partial_$(date -u +%Y%m%dT%H%M%SZ)"
   "$PY" "$V2/eval_upb_native.py" --checkpoint "$CKPT" --model-dir "$STAGE/regression/upb_native/english24l" \
@@ -27,14 +29,15 @@ python3 "$ACQ/acq_convert.py" kab "$OUT/kab/results.json" "$OUT/kab/probe_input.
 rc=0
 timeout 5400 "$STAGE/cpu.sh" "$STAGE/regression/kab_acq/kab_probe_score.py" "$OUT/kab/probe_input.json" "$OUT/kab_probe.json" \
   --manifest "$STAGE/run/kab1b/kab_train.jsonl" --manifest "$STAGE/run/kab1b/kab_eval.jsonl" --tokens-out "$OUT/kab_tokens.jsonl" > "$OUT/kab_probe.log" 2>&1 || rc=$?
-python3 - "$OUT" "$LABEL" "$rc" "$PAN" <<'PY'
+chk=0; python3 "$ACQ/xz/xz_run_check.py" "$OUT" "$PAN" "$CKSHA" > "$OUT/run_check.json" || chk=$?
+python3 - "$OUT" "$LABEL" "$rc" "$PAN" "$chk" <<'PY'
 import json, os, sys
-out, label, rc, pan = sys.argv[1:5]
+out, label, rc, pan, chk = sys.argv[1:6]
 rows = sum(1 for x in open(pan, encoding="utf-8") if x.strip())
 gen = json.load(open(f"{out}/kab/results.json"))
 n = len({r["filename"] for r in gen["records"]})
-ok = rc == "0" and os.path.exists(f"{out}/kab_probe.json") and os.path.getsize(f"{out}/kab_tokens.jsonl") > 0 and n == rows
-res = {"status": "COMPLETE" if ok else "SCORING_FAILED", "label": label, "scorer_rc": rc, "panel_rows": rows, "generated_items": n,
+ok = rc == "0" and chk == "0" and n == rows          # chk: acq/xz/xz_run_check.py (identity, exact rows, audio, scoring per row)
+res = {"status": "COMPLETE" if ok else "SCORING_FAILED", "label": label, "scorer_rc": rc, "panel_rows": rows, "generated_items": n, "run_check_rc": chk, "run_check": f"{out}/run_check.json",
        "kab_probe": f"{out}/kab_probe.json", "tokens": f"{out}/kab_tokens.jsonl"}
 tmp = f"{out}/results.json.tmp"
 with open(tmp, "w") as f:
