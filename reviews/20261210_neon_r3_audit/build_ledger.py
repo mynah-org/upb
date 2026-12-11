@@ -1433,6 +1433,11 @@ add("EVR-04", EVR, "Neon A5; Luna 5", "HIGH", "evaluation tooling", "The identit
 add("EVR-05", EVR, "Neon B9; Luna 9", "MEDIUM", "claims", "READOUT.md: coverage statement too wide, the decision rule quoted as met against atomic on three seeds (one atomic seed exists), 'not different from zero' for the parents, the flat recovery ratio without its false-alarm change, the shuffled arm described without its deranged plain twins, XQH still named as a clean holdout.",
     "PATCHED", [], "Wording corrected the same evening; no number changed.", "8f1c733")
 
+add("HW-09", HW, "night chain, worker 1, 21:27 UTC", "HIGH", "operations", "A CPU storage scan (full hashes of large files, idle I/O priority) filled the page cache of the unified-memory machine; the queue entry R10t-IV-ZX-ZX-OUT-TARGET died at model load with a CUDA out-of-memory error between two actions of the page-cache guard, and the fifteen entries behind it were BLOCKED.",
+    "PATCHED", [], "Cause read in cache_guard.log (free 0-1 GB with 100 GB cached at 21:25 and 21:28). The scan was stopped by PID on both workers, the failed output moved aside, the entries retried with the reason recorded (qretry). The hasher now advises each file out of the page cache as it reads; docs/storage.md says when it may run. The hashing itself has not been rerun on a worker.", "see the commit 'Keep bulk hashing out of the page cache'")
+add("HW-10", HW, "night chain, worker 1", "MEDIUM", "queue entries", "A peer-fetch entry appended for the q readout kept its generated dependency on an entry in the middle of the lane: it could have started early and waited hours for a checkpoint that did not exist yet, with the GPU idle.",
+    "PATCHED", [], "Noticed when the entries were listed, before the entry became runnable: held with the reason recorded (qhold) and replaced by a pair that depends on the end of the lane.", "none: queue operation on the worker, recorded in the queue entries")
+
 
 def _tool():
     import importlib.util

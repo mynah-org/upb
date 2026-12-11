@@ -46,10 +46,19 @@ LIVE_STATES = ("PENDING", "RUNNING", "HELD")
 
 
 def sha256_file(path: str, chunk: int = 1 << 22) -> str:
+    """Full hash WITHOUT leaving the file in the page cache: on the unified-memory machines a cache filled by bulk
+    hashing makes GPU allocations fail (a queue entry died of it on 2026-12-11). Every 256 MB read is advised away;
+    where the call does not exist the hash is still right and the caller must not run next to GPU jobs."""
     h = hashlib.sha256()
     with open(path, "rb") as f:
+        fd, done, mark = f.fileno(), 0, 0
         for b in iter(lambda: f.read(chunk), b""):
             h.update(b)
+            done += len(b)
+            if done - mark >= 1 << 28 and hasattr(os, "posix_fadvise"):
+                os.posix_fadvise(fd, mark, done - mark, os.POSIX_FADV_DONTNEED); mark = done
+        if hasattr(os, "posix_fadvise"):
+            os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
     return h.hexdigest()
 
 

@@ -51,6 +51,11 @@ python3 $T classify $O/inventory.jsonl ~/upb/config/storage_policy.json $O/refs.
 ionice -c3 nice -n 19 python3 $T duplicates $O/inventory.jsonl $O/duplicates.json --min-mb 1000
 python3 $T propose $O/classified.json $O/duplicates.json $O/proposal.json
 ```
+Bulk hashing (`duplicates`, `archive`, `verify`) reads hundreds of GB: the tool advises each file out of the page
+cache as it reads, and the page-cache guard of the campaign tree (`cache_guard.sh`) must be running; even so, do not
+start it while a GPU entry is about to load a model if free memory is already low (2026-12-11: a first version
+without this filled the cache and one queue entry failed at model load with a CUDA out-of-memory error).
+
 Read the proposal. Removal needs an authorisation file written by a person for that exact proposal
 (`{"proposal_sha256", "classes", "authorised", "mode": "delete"}`); `prune` then re-checks every item just before
 removing it (unchanged, not referenced, not open, its retained copy present with the same hash) and writes what it
