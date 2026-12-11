@@ -1,5 +1,27 @@
 # UPB research handoff state
 
+## 2026-12-11 afternoon — gap cycle: implemented, reviewed twice, corrected; NOT run on a worker (Mac off the LAN)
+
+RECONNECTION CHECKLIST (in this order):
+1. Reload the ledger (repository: 284 findings; the workers still hold the 260-finding ledger of commit 70fe7b3).
+2. Read both queues and today's science first: `R10n-REPH/XSH/REPS/XSF`, `R10r-*`, `summaries/day_20261211/day_final.json`,
+   `zx2_contrasts_all.*`, `sx2_contrasts_all.*`, budget (`v3/budget_guard.py`), disk. Shuffled results are read with
+   `reviews/20261211_gap_cycle/NDR01_SHUFFLED_CONTROL.md` open (the control is not what it was believed to be).
+3. Validate the new code: `reviews/20261211_gap_cycle/VALIDATION_RUNBOOK.md` (stage to its own directory, CPU runner,
+   then four HELD GPU smokes). Nothing is deployed before that; PATCHED is not VERIFIED.
+4. Report PDF: add replications, sˤ, the analogical atomic control, NDR-01, the 9 December part; copy to `~/Desktop`.
+
+Done on the Mac today (all committed locally, nothing pushed):
+- Reviews stored with prompts in `reviews/20261211_gap_cycle/`: Neon design review (ledger NDR-01..10), Luna
+  implementation review (LIR-01..12, OWN-45), final Neon review (pending when this was written: see the directory).
+- Code in `experiments/r9/next/` (isolated): `intervene.py`, `eos_replay.py`, `eos_dump.py`, `derive_eos_ckpt.py`,
+  `identity.py`, `identity_extract.py`, `holdouts.py`, `build_twin_panel.py`, `access_gate.py`, `shuffle_audit.py`,
+  `derive_shuffle_ckpt.py`, `validation/` (comparison tools, runners, 12 intervention specifications, queue entries).
+- Tests: 144 pure tests pass on the Mac; `tests/test_intervene_torch.py` (18 tensor tests) has NEVER run; mutation run
+  67 of 67 killed (`reviews/20261211_gap_cycle/MUTATIONS.json`), pure parts only.
+- NDR-01 (shuffled control): measured, impact table written, two corrected maps prepared (CONSISTENT / SCRAMBLED),
+  about 3 GPU-hours if the owner wants them; the full per-feature audit runs in the CPU validation.
+
 ## 2026-12-11 10:50 UTC — gap cycle started on the Mac (nothing deployed); owner disconnecting
 
 - Both queues run on their own (gates REPH and REPS released without the Mac; verified 10:33 UTC). Mac-side waiters stopped.
