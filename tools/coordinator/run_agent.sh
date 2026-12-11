@@ -20,19 +20,24 @@ while [[ $# -gt 2 ]]; do
   esac
 done
 TASK=${1:?task file}; OUT=${2:?output directory}
+abs() { case "$1" in /*) echo "$1" ;; *) echo "$PWD/$1" ;; esac; }
+TASK=$(abs "$TASK"); OUT=$(abs "$OUT")                       # the providers run from the repository root
 [[ "$MODE" == read-only || "$MODE" == write ]] || { echo "--mode is read-only or write" >&2; exit 2; }
 ROOT=$(git rev-parse --show-toplevel)
-test -s "$TASK"; test ! -e "$OUT"; mkdir -p "$OUT"
-cp "$TASK" "$OUT/task.md"
+test -s "$TASK"; test ! -e "$OUT"
 TIMEOUT=${UPB_AGENT_TIMEOUT:-3600}
 PREFIX="You are working in the UPB repository at the current directory. Read AGENTS.md and STATE.md first and follow them. Mode: $MODE. Then carry out the task in the file $OUT/task.md. End your answer with a section 'NOT VERIFIED' listing what you could not check."
 LOCK="$ROOT/.git/upb-agent.lock"
 if [[ "$MODE" == write ]]; then
+  if [[ -e "$LOCK" ]] && ! kill -0 "$(cut -d' ' -f1 "$LOCK")" 2>/dev/null; then
+    echo "taking over a lock whose process is gone: $(cat "$LOCK")" >&2; rm -f "$LOCK"
+  fi
   if ! ( set -o noclobber; echo "$$ $(date -u +%FT%TZ) $OUT" > "$LOCK" ) 2>/dev/null; then
-    echo "another agent holds the write lock: $(cat "$LOCK")" >&2; rmdir "$OUT" 2>/dev/null || true; exit 6
+    echo "another agent holds the write lock: $(cat "$LOCK")" >&2; exit 6          # nothing was created
   fi
   trap 'rm -f "$LOCK"' EXIT
 fi
+mkdir -p "$OUT"; cp "$TASK" "$OUT/task.md"
 used=""; rc=1
 for p in $PROVIDERS; do
   command -v "$p" > /dev/null || { echo "$p: not installed" >> "$OUT/log.txt"; continue; }

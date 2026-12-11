@@ -15,8 +15,10 @@ updating the ledger and the state. Until 2026-12-11 this was done from one vendo
   layer only through its tools (`qadd`, `qrelease`, generators), never around them.
 
 ## Minimal coordinator: `tools/coordinator/run_agent.sh`
-One agent turn with a task file, provider fallback (`codex`, then `agy`), a write lock per checkout (one writing
-agent at a time), and a record of task, answer and commit. It schedules nothing. A persistent loop is a cron line
+One agent turn with a task file, a write lock per checkout (one writing agent at a time; a lock whose process is
+gone is taken over) and a record of task, answer and commit. Provider fallback is PARTIAL: `codex` reads the
+repository and may write; `agy` headless cannot use tools, so it only answers from what the task file itself
+contains and is skipped in write mode. It schedules nothing. A persistent loop is a cron line
 or a tmux session that calls it with a standing task ("read STATE.md, read the queues, act within the plan and the
 budget, update STATE.md"); that loop is NOT set up.
 Verified on the development machine only: one read-only turn with a fresh agent that had no earlier context

@@ -17,6 +17,14 @@ Included, with their origin:
   owner's direction; original work, same licence.
 - `reviews/**/evidence/**`: copies of this project's own scripts as they ran on the lab machines, and of G2P code of
   the sibling mynah-s2s project (same owner, see that repository for its licence and the provenance of its tables).
+- `reviews/**/evidence/**/stit/` and STIT observation exports: copies of files of the STIT toolkit (same owner,
+  https://github.com/mynah-org/mynah-stit, see that repository for its licence) as they ran at the time.
+- G2P evidence under `reviews/2026120*_g2p_*`: tables and notes that derive in part from Unicode CLDR data
+  (Unicode licence) and cite external recipes and model cards; those sources keep their own terms, and the notes
+  record where each table came from.
+- `artifacts/campaign_20261130/italian_listening_v1/private_mapping.json`: "private" means hidden from the RATER of a
+  blind listening test (the unblinding key). It holds item ids of a public read-speech corpus, phone strings and the
+  path of generated files on a lab machine; no personal data and no audio.
 - Documents that QUOTE licence notices of other projects (model cards, provenance notes) keep those notices
   unchanged.
 

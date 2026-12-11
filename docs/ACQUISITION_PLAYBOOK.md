@@ -1,7 +1,7 @@
 # Access or acquisition? Playbook for a phonetic capability the system does not produce
 
 Private working guide (lab paths included). It comes from the Tamil retroflex case of 2026-12-01 … 12-03. The
-publication-ready outline is `docs/upb/maintenance/adding-a-capability.md` (branch `docs/upb`); keep the two in step.
+publication-ready outline is `docs/upb/maintenance/adding-a-capability.md (a document of the sibling runtime repository; not in this one)` (branch `docs/upb`); keep the two in step.
 
 ## 0. The question
 

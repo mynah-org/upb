@@ -34,7 +34,8 @@ source-snapshot archives (`*.tar.gz`) and one tool log listing directories of a 
 else is as written, including failed and withdrawn results, machine paths in scripts and logs, and the reviews.
 - `provenance/HISTORY_EXCLUSIONS_20261211.json`: every removed path with its size and git blob id.
 - `provenance/COMMIT_MAP_20261211.tsv`: original commit id → published id. **Records written before the migration
-  (ledger, reviews, state logs) cite ORIGINAL ids**; look them up in the map.
+  (ledger, reviews, state logs) cite ORIGINAL ids**, usually abbreviated to 7 characters; look them up in the map
+  (`grep ^4a88d03 docs/provenance/COMMIT_MAP_20261211.tsv`), which also gives date and subject.
 - The unfiltered history is kept locally by the owner (a git bundle and the former nested checkout).
 - `provenance/LOCAL_ARTIFACTS_20261211.json`: files that were never tracked and stay local.
 Licences: `../LICENSE`, `../THIRD_PARTY.md`.
