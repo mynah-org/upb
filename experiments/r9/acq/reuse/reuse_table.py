@@ -59,22 +59,38 @@ def capped(model, cell, mode):
     return {r["filename"] for r in recs if r["hit_max_frames"]}, len(recs)
 
 
-def content(model, cell, mode):
+def content(model, cell, mode, drop=None):
     p = f"{model}/content/{cell}/results.json"
     if not os.path.exists(p):
         return ""
     d = json.load(open(p, encoding="utf-8"))
-    return content_summary(d["items"], f"upb_{mode}_cfg2")
+    return content_summary(d["items"], f"upb_{mode}_cfg2", drop)
 
 
-def content_summary(items, condition):
+def item_name(it):
+    """The recording an item of the content scorer belongs to (the generation record's filename), or None."""
+    for k in ("filename", "file", "wav_file", "id"):
+        if it.get(k):
+            return os.path.basename(str(it[k]))
+    return None
+
+
+def content_summary(items, condition, drop=None):
     """Mean per-utterance phone error rate and deletion rate of one condition. The scorer writes the deletion COUNT
     ("del") and the reference length ("n"), not a rate. An item without a measured error rate or with an empty
-    reference is a missing value: it is counted and reported, never averaged in as zero."""
+    reference is a missing value: it is counted and reported, never averaged in as zero.
+    `drop` (the --no-capped variant): recordings at the frame cap, by file name; their items are left out and
+    counted. `drop` = None means no exclusion was asked. If an exclusion was asked and the items carry no recording
+    name, nothing can be excluded: the line says so instead of printing an unfiltered mean under the filtered title."""
     per = dele = 0.0
-    n = missing = 0
-    for it in items:
-        if it["condition"] != condition:
+    n = missing = excluded = 0
+    names = {os.path.basename(str(x)) for x in drop} if drop is not None else None
+    own = [it for it in items if it["condition"] == condition]
+    if names is not None and own and all(item_name(it) is None for it in own):
+        return f"  zipa NOT FILTERED: the content items carry no recording name ({len(own)} items, capped ones included: not shown)"
+    for it in own:
+        if names is not None and item_name(it) in names:
+            excluded += 1
             continue
         if it.get("per") is None or not it.get("n") or it.get("del") is None:
             missing += 1
@@ -82,9 +98,10 @@ def content_summary(items, condition):
         n += 1
         per += it["per"]
         dele += it["del"] / it["n"]
+    tail = f", {excluded} at the cap excluded" if names is not None else ""
     if not n:
-        return f"  zipa not measured ({missing} items)" if missing else ""
-    return f"  zipa PER {per / n:.3f} del {dele / n:.3f} (n={n}{f', {missing} not measured' if missing else ''})"
+        return f"  zipa not measured ({missing} items{tail})" if missing or excluded else ""
+    return f"  zipa PER {per / n:.3f} del {dele / n:.3f} (n={n}{f', {missing} not measured' if missing else ''}{tail})"
 
 
 def k_tokens(model, cell, mode, drop):
@@ -197,7 +214,7 @@ if __name__ == "__main__":
             is_ref = (cell, mode) == K_CELLS[0][:2]
             if is_ref:
                 ref = toks                           # only the named reference cell; never "the first one available"
-            print(f"{label:22s} caps {len(cp[0])}/{cp[1]}{content(model, cell, mode)}")
+            print(f"{label:22s} caps {len(cp[0])}/{cp[1]}{content(model, cell, mode, cp[0] if NOCAP else None)}")
             for pr in PAIRS:
                 if pr not in toks:
                     continue
@@ -224,7 +241,7 @@ if __name__ == "__main__":
                 d = rate(list(h["units"].values()))
                 vs = "" if is_href else ("  vs ref (reference cell not available)" if href is None else "  vs ref " + boot_mean(h["units"], href["units"]))
                 lines.append(f"    {label:22s} edited {fmt(h['ed'])}  control {fmt(h['ct'])}  d {'' if d is None else f'{d:+.2f}'} {boot_mean(h['units'])}"
-                             f"  (n={h['n']}/{h['tried']} pairs, {len(h['units'])} units; caps {h['caps']}/{h['recs']}){vs}{content(model, cell, mode)}")
+                             f"  (n={h['n']}/{h['tried']} pairs, {len(h['units'])} units; caps {h['caps']}/{h['recs']}){vs}{content(model, cell, mode, cp[0] if cp and NOCAP else None)}")
             if lines:
                 print(f"  {contrast}")
                 print("\n".join(lines))

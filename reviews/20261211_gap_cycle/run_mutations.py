@@ -18,7 +18,7 @@ M = [
     ("intervene:out_patch_counts_as_null", N + "intervene.py", 'if "out_patch" in spec or "language" in spec:\n        return False', 'if False:\n        return False', "test_intervene_spec.py"),
     ("intervene:other_token_change_accepted", N + "intervene.py", "            if a != k:\n                raise ValueError(f\"segment {k!r} was changed to {a!r} by the substitution\")", "            if False:\n                raise ValueError('x')", "test_intervene_spec.py"),
     ("intervene:neighbours_include_target", N + "intervene.py", "return [not t and any(abs(i - j) <= radius for j in hit) for i, t in enumerate(target)]", "return [any(abs(i - j) <= radius for j in hit) for i, t in enumerate(target)]", "test_intervene_spec.py"),
-    ("intervene:guard_ignores_marker", N + "intervene.py", "if os.path.exists(os.path.join(directory, MARKER)) or", "if", "test_intervene_spec.py"),
+    ("intervene:guard_ignores_marker", N + "intervene.py", 'names = (MARKER, "results.intervened.json", "EOS_DUMP.json", "eos_dump.json", QUARANTINE)', 'names = ("results.intervened.json", "EOS_DUMP.json", "eos_dump.json", QUARANTINE)', "test_intervene_spec.py"),
     ("eos:fires_at_or_above_threshold", N + "eos_replay.py", "if v > threshold and cd < 0:", "if v >= threshold and cd < 0:", "test_eos_replay.py"),
     ("eos:triggering_frame_kept", N + "eos_replay.py", "            return t, True, amb", "            return t + 1, True, amb", "test_eos_replay.py"),
     ("eos:countdown_restarts", N + "eos_replay.py", "if v > threshold and cd < 0:\n            cd = int(countdown)", "if v > threshold:\n            cd = int(countdown)", "test_eos_replay.py"),

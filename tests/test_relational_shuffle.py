@@ -135,3 +135,36 @@ def test_a_map_whose_report_is_not_complete_is_not_loaded(tmp_path):
     (tmp_path / "m.json.report.json").write_text(json.dumps({"status": "COMPLETE", "schema": "upb-shuffle-map/3", "segments": 3, "mode": "full", "seed_used": 1}))
     with pytest.raises(SystemExit):
         tp.load_map(str(p))
+
+
+def test_derange_itself_never_returns_an_image_with_the_same_vector():
+    import random
+    differ = lambda x, y: x != y and {x, y} != {"a", "b"}               # noqa: E731  a and b carry one vector
+    for seed in range(40):
+        m = rs.derange(["a", "b", "c", "d", "e"], random.Random(seed), differ)
+        assert sorted(m.values()) == ["a", "b", "c", "d", "e"] and all(differ(k, v) for k, v in m.items())
+    with pytest.raises(ValueError):
+        rs.derange(["a", "b"], random.Random(1), differ)                 # no admissible derangement: refused, not approximated
+
+
+def test_the_spread_of_the_pair_bases_is_reported_and_can_be_limited():
+    m, rep = rs.build(INV, "relational", 7, CHARS, F, LANE, PAIRS)
+    sp = rep["pair_bases_core_distance"]
+    assert sp["bases"] == ["s", "z", "ð"] and sp["true"] > 0 and sp["stretch"] == round(sp["mapped"] / sp["true"] - 1, 3)
+    tight, rep2 = rs.build(INV, "relational", 7, CHARS, F, LANE, PAIRS, max_base_stretch=0.0, tries=400)
+    assert rep2["status"] == "COMPLETE" and rep2["pair_bases_core_distance"]["stretch"] <= 0.0
+    far = {**tight, "z": "m", "zˤ": "mˤ", "zː": "mː", "zˤː": "mˤː"} if tight["z"] != "m" else tight
+    assert rs.base_spread(far, PAIRS, INV, F, LANE)["mapped"] >= rs.base_spread(tight, PAIRS, INV, F, LANE)["mapped"]
+    _, one = rs.build(INV, "relational", 7, CHARS, F, LANE, PAIRS[:1], max_base_stretch=0.0, tries=2)
+    assert one["status"] == "REFUSED"                                   # a limit with one declared pair is not checkable: refused
+
+
+def test_the_full_map_reports_the_modifier_bits_it_moves_into_pretraining():
+    pre = {k: v for k, v in INV.items() if "ˤ" not in k}                # the parents never see an emphatic
+    m, rep = rs.build(INV, "full", 3, CHARS, F, LANE, PAIRS, pretraining=pre)
+    mp = rep["modifier_features_in_pretraining"]
+    assert mp.get("mod_pharyngealized", {"true_tokens": 0})["true_tokens"] == 0
+    moved = sum(v["mapped_tokens"] for f, v in mp.items()) - sum(v["true_tokens"] for f, v in mp.items())
+    assert isinstance(moved, int) and all(set(v) == {"true_tokens", "mapped_tokens"} for v in mp.values())
+    r, rrep = rs.build(INV, "relational", 3, CHARS, F, LANE, PAIRS, pretraining=pre)
+    assert all(v["true_tokens"] == v["mapped_tokens"] for v in rrep["modifier_features_in_pretraining"].values())   # relational: the lane's history is the true one

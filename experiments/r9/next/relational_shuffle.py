@@ -19,8 +19,12 @@ Readings (held-out marked segment, hybrid H against parents R = relational and F
 Derangements are within major class (consonant / vowel) by default so that an image such as "vowel + pharyngealised"
 is not created by the control itself; keys of neither class (pauses, punctuation) keep their vector and are listed.
 Pure Python. usage:
-  relational_shuffle.py MODE SEED INVENTORY.json[,INVENTORY.json...] OUT_MAP.json [--pair MARKED|PLAIN ...] [--across-classes] [--tries N]
-INVENTORY: {"segment key": count}. Writes OUT_MAP.json and OUT_MAP.json.report.json; exit 3 = REFUSED (nothing usable written)."""
+  relational_shuffle.py MODE SEED PRETRAINING.json[,ACQUISITION.json...] OUT_MAP.json [--pair MARKED|PLAIN ...] [--across-classes] [--tries N] [--max-base-stretch X]
+INVENTORY files: {"segment key": count}; the FIRST is the pretraining corpus (its modifier lane, truly and under the
+map, is reported). Declare EVERY marked | plain pair of the modifier under test with --pair, not only the held-out
+one: the checks apply to declared pairs. --max-base-stretch 0 (relational) keeps the images of the pairs' plain
+bases no farther apart, on average, than the bases are: without it a floor in the relational arm can be a failure
+to generalise across distant cores. Two maps (two seeds) are needed before a relational result is read: one map is one draw. Writes OUT_MAP.json and OUT_MAP.json.report.json; exit 3 = REFUSED (nothing usable written)."""
 import json
 import os
 import random
@@ -123,7 +127,35 @@ def build_once(inventory: list[str], mode: str, seed: int, modifier_chars: set, 
                      "identity_keys": sorted(k for k, (c, m) in parts.items() if c in identity)}
 
 
-def check(mapping: dict, inventory: dict, mode: str, pairs: list[tuple[str, str]], features, lane_of, identity_keys=()) -> dict:
+def pretraining_modifiers(mapping: dict, pretraining: dict, features, lane_of) -> dict:
+    """Modifier features by tokens of the PRETRAINING corpus, truly and under the map. A full derangement moves
+    modifier bits onto pretraining segments that truth never marks (and trains those modifier rows for 8,000 steps),
+    which the hybrid and the relational parents never do: the parents then differ in the modifier lane's history as
+    well as in the map. Reported so that the full control is read with it."""
+    out: dict = {}
+    for k, n in pretraining.items():
+        for which, fs in (("true_tokens", features(k)), ("mapped_tokens", features(mapping.get(k, k)))):
+            for f in lane(fs, lane_of, "modifier"):
+                out.setdefault(f, {"true_tokens": 0, "mapped_tokens": 0})[which] += n
+    return dict(sorted(out.items()))
+
+
+def base_spread(mapping: dict, pairs, inventory: dict, features, lane_of) -> dict | None:
+    """Mean core-lane distance (features that differ) between the plain bases of the declared pairs, truly and
+    between their images. In truth the bases of one modifier's pairs are usually neighbours (the emphatics are
+    coronals): if their images are far apart, a failure of the relational control can be a failure to generalise the
+    modifier across DISTANT cores, not a need for phonetically true cores."""
+    bases = sorted({p for m, p in pairs if m in inventory and p in inventory})
+    if len(bases) < 2:
+        return None
+    core = lambda s: lane(features(s), lane_of, "core")                         # noqa: E731
+    pr = [(a, b) for i, a in enumerate(bases) for b in bases[i + 1:]]
+    true = sum(len(core(a) ^ core(b)) for a, b in pr) / len(pr)
+    mapped = sum(len(core(mapping.get(a, a)) ^ core(mapping.get(b, b))) for a, b in pr) / len(pr)
+    return {"bases": bases, "true": round(true, 3), "mapped": round(mapped, 3), "stretch": round(mapped / true - 1.0, 3) if true else None}
+
+
+def check(mapping: dict, inventory: dict, mode: str, pairs: list[tuple[str, str]], features, lane_of, identity_keys=(), max_base_stretch: float | None = None) -> dict:
     """What the map really does, measured on the feature vectors. `problems` empty = the map is the declared control."""
     eff = {k: features(mapping.get(k, k)) for k in inventory}
     true = {k: features(k) for k in inventory}
@@ -168,13 +200,20 @@ def check(mapping: dict, inventory: dict, mode: str, pairs: list[tuple[str, str]
     else:
         problems += [f"pair {x['marked']}|{x['plain']}: relation survives the derangement" for x in pr if "problem" not in x and x["relation_kept"]]
         problems += [f"pair {x['marked']}|{x['plain']}: the marked member keeps its modifier" for x in pr if "problem" not in x and x["marked_keeps_its_modifier"]]
+    spread = base_spread(mapping, pairs, inventory, features, lane_of)
+    if mode == "relational" and max_base_stretch is not None:
+        if spread is None or spread["stretch"] is None:
+            problems.append("a limit on the spread of the pair bases needs at least two declared pairs")
+        elif spread["stretch"] > max_base_stretch:
+            problems.append(f"the images of the pair bases are {spread['stretch']:+.2f} farther apart than the bases (limit {max_base_stretch:+.2f})")
     share = lambda ks: round(sum(inventory[k] for k in ks) / tot, 4)            # noqa: E731
     return {"segments": len(inventory), "token_share_true_vector": share(true_vector), "token_share_true_core": share(true_core),
             "token_share_modifier_lane_true": round(1 - share(mod_changed), 4), "segments_true_vector": true_vector,
-            "new_collisions": new_collisions, "pairs": pr, "problems": problems}
+            "new_collisions": new_collisions, "pairs": pr, "pair_bases_core_distance": spread, "problems": problems}
 
 
-def build(inventory: dict, mode: str, seed: int, modifier_chars: set, features, lane_of, pairs=(), stratified: bool = True, tries: int = 50) -> tuple[dict | None, dict]:
+def build(inventory: dict, mode: str, seed: int, modifier_chars: set, features, lane_of, pairs=(), stratified: bool = True, tries: int = 50,
+          max_base_stretch: float | None = None, pretraining: dict | None = None) -> tuple[dict | None, dict]:
     """First seed in seed, seed + 1, ... whose map has no problem. The seeds tried and why each was refused are
     recorded: the search is part of the declaration, not a selection on any model output."""
     refused = []
@@ -184,8 +223,10 @@ def build(inventory: dict, mode: str, seed: int, modifier_chars: set, features, 
         except ValueError as e:
             refused.append({"seed": s, "problems": [str(e)]})
             continue
-        rep = check(mapping, inventory, mode, list(pairs), features, lane_of, info["identity_keys"])
+        rep = check(mapping, inventory, mode, list(pairs), features, lane_of, info["identity_keys"], max_base_stretch)
         if not rep["problems"]:
+            if pretraining is not None:
+                rep["modifier_features_in_pretraining"] = pretraining_modifiers(mapping, pretraining, features, lane_of)
             return mapping, {"schema": "upb-shuffle-map/3", "mode": mode, "stratified": stratified, "seed_requested": seed, "seed_used": s,
                              "seeds_refused": refused, "status": "COMPLETE", **info, **rep}
         refused.append({"seed": s, "problems": rep["problems"]})
@@ -193,7 +234,7 @@ def build(inventory: dict, mode: str, seed: int, modifier_chars: set, features, 
 
 
 def main(argv: list[str]) -> int:
-    a, pairs, stratified, tries = list(argv), [], True, 50
+    a, pairs, stratified, tries, stretch = list(argv), [], True, 50, None
     pos = []
     while a:
         x = a.pop(0)
@@ -204,6 +245,8 @@ def main(argv: list[str]) -> int:
             stratified = False
         elif x == "--tries":
             tries = int(a.pop(0))
+        elif x == "--max-base-stretch":
+            stretch = float(a.pop(0))
         else:
             pos.append(x)
     if len(pos) != 4:
@@ -215,8 +258,9 @@ def main(argv: list[str]) -> int:
         return 6
     from shuffle_audit import _schema
     feats, lane_of, chars = _schema()
-    inventory = merge([json.load(open(p, encoding="utf-8")) for p in inv_p.split(",")])
-    mapping, rep = build(inventory, mode, seed, chars, feats, lane_of, pairs, stratified, tries)
+    invs = [json.load(open(p, encoding="utf-8")) for p in inv_p.split(",")]
+    inventory = merge(invs)
+    mapping, rep = build(inventory, mode, seed, chars, feats, lane_of, pairs, stratified, tries, stretch, pretraining=invs[0])
     rep["inventories"] = inv_p.split(",")
 
     def write(path, body):

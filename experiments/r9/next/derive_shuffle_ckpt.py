@@ -5,7 +5,11 @@ old map entry is proved unchanged, the source file is only read (sha256 before a
 must not exist. Also with `export`: write a checkpoint's map and nothing else (input of shuffle_audit.py).
 A derived parent changes what the acquisition arm trained from it sees for the new segments; it does not change the
 parent's output for any text made of covered segments. CPU. NOT YET RUN: written off the worker on 2026-12-11.
+With `from-hybrid`: a hybrid_v3 (true-feature) parent gets the arm label hybrid_v3_shuffled and a PARTIAL map
+(unshared_modifier.py): the two arms have the same modules and weights, the label only switches on the map lookup,
+and a segment absent from the map keeps its true vector. Every tensor is proved equal.
 usage: derive_shuffle_ckpt.py export CHECKPOINT.pt OUT_MAP.json
+       derive_shuffle_ckpt.py from-hybrid SRC_TRAIN_DIR STEP OUT_TRAIN_DIR PARTIAL_MAP.json
        derive_shuffle_ckpt.py derive SRC_TRAIN_DIR STEP OUT_TRAIN_DIR NEW_MAP.json"""
 import json
 import os
@@ -24,6 +28,20 @@ def check_extension(old: dict, new: dict) -> list[str]:
     return out
 
 
+def check_partial(arm, old: dict, new: dict) -> list[str]:
+    """Problems of giving a hybrid (true-feature) parent a PARTIAL map: every segment absent from the map keeps its
+    true vector, so the derived parent is the hybrid parent for every text without a mapped segment."""
+    out = [] if arm == "hybrid_v3" else [f"arm {arm!r}: a partial map is put on a hybrid_v3 parent only"]
+    if old:
+        out.append("the parent already has a segment map")
+    if not isinstance(new, dict) or not new:
+        out.append("empty map")
+    else:
+        out += [f"entry {k!r} is not a string pair" for k, v in new.items() if not isinstance(k, str) or not isinstance(v, str) or not k or not v]
+        out += [f"entry {k!r} maps to itself" for k, v in new.items() if k == v]
+    return out
+
+
 def main(argv):
     import torch
     if argv[0] == "export":
@@ -36,6 +54,9 @@ def main(argv):
         json.dump(cfg["shuffle_map"], open(argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
         print(json.dumps({"entries": len(cfg["shuffle_map"]), "checkpoint_sha256": sha(argv[1])}))
         return 0
+    if argv[0] not in ("derive", "from-hybrid"):
+        print(__doc__, file=sys.stderr); return 2
+    from_hybrid = argv[0] == "from-hybrid"
     src, step, out, map_p = argv[1], int(argv[2]), argv[3], argv[4]
     name = f"checkpoint_{step:06d}"
     sp = os.path.join(src, name + ".pt")
@@ -45,18 +66,23 @@ def main(argv):
     ck = torch.load(sp, map_location="cpu", weights_only=False)
     new = json.load(open(map_p, encoding="utf-8"))
     old = dict(ck["cpe_config"].get("shuffle_map") or {})
-    bad = (["not a shuffled-arm checkpoint"] if ck["cpe_config"].get("arm") != "hybrid_v3_shuffled" else []) + check_extension(old, new)
+    if from_hybrid:
+        bad = check_partial(ck["cpe_config"].get("arm"), old, new)
+    else:
+        bad = (["not a shuffled-arm checkpoint"] if ck["cpe_config"].get("arm") != "hybrid_v3_shuffled" else []) + check_extension(old, new)
     if bad:
         print("; ".join(bad[:5]), file=sys.stderr); return 4
-    ck["cpe_config"] = {**ck["cpe_config"], "shuffle_map": dict(new)}
+    ck["cpe_config"] = {**ck["cpe_config"], "shuffle_map": dict(new), **({"arm": "hybrid_v3_shuffled"} if from_hybrid else {})}
     os.makedirs(out)
     op = os.path.join(out, name + ".pt")
     torch.save(ck, op + ".unverified")
     a, b = torch.load(sp, map_location="cpu", weights_only=False), torch.load(op + ".unverified", map_location="cpu", weights_only=False)
-    diff = tree_diff(a, b, {("cpe_config", "shuffle_map")})                  # the whole checkpoint, the map aside
+    allowed = {("cpe_config", "shuffle_map")} | ({("cpe_config", "arm")} if from_hybrid else set())
+    diff = tree_diff(a, b, allowed)                                          # the whole checkpoint, the map (and, from a hybrid parent, the arm label) aside
     cfg_rest = meta = not diff
     after = sha(sp)
-    proven = not diff and after == before and not check_extension(old, b["cpe_config"]["shuffle_map"]) and b["cpe_config"]["shuffle_map"] == new
+    proven = not diff and after == before and b["cpe_config"]["shuffle_map"] == new and b["cpe_config"]["arm"] == "hybrid_v3_shuffled" and \
+        (not check_partial(a["cpe_config"].get("arm"), old, new) if from_hybrid else not check_extension(old, b["cpe_config"]["shuffle_map"]))
     op = publish(op + ".unverified", op, proven)
     new_sha = sha(op)
     report = {"schema": "upb-shuffle-map-derivation/1", "source": sp, "source_sha256": before, "source_sha256_after": after, "derived": op, "derived_sha256": new_sha,
@@ -68,7 +94,7 @@ def main(argv):
         print(json.dumps(report, ensure_ascii=False, indent=1)); return 4
     for fn in ("config.json", name + ".json"):
         d = json.load(open(os.path.join(src, fn), encoding="utf-8"))
-        d["derived_from"] = {"checkpoint": sp, "sha256": before, "tool": "derive_shuffle_ckpt.py", "mode": "shuffle_map_extension"}
+        d["derived_from"] = {"checkpoint": sp, "sha256": before, "tool": "derive_shuffle_ckpt.py", "mode": "partial_map_on_a_hybrid_parent" if from_hybrid else "shuffle_map_extension"}
         if fn != "config.json":
             d.update({"full": op, "full_sha256": new_sha})
         json.dump(d, open(os.path.join(out, fn), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

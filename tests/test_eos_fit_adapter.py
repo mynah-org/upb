@@ -1,0 +1,55 @@
+"""Adapter between the native dump and the existing D1 head-fit tool (pure parts). Pure Python."""
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments" / "r9" / "next"))
+import eos_fit_adapter as fa  # noqa: E402
+
+IDX = [{"condition": "c", "filename": f"f{i}", "seed": 11, "language": "kab", "ipa": f"text {i}", "file": f"dump/{i}.npz"} for i in range(4)]
+ITEMS = [{"id": f"c|f{i}|11", "split": "fit" if i < 2 else "replay", "language": "kab", "end_min": 1.0, "end_max": 1.2, "reject": None} for i in range(4)]
+
+
+def test_join_pairs_every_trajectory_with_its_item():
+    pairs, problems = fa.join(IDX, ITEMS)
+    assert problems == [] and [it["id"] for _, it in pairs] == [fa.item_id(d) for d, _ in pairs]
+
+
+@pytest.mark.parametrize("change, word", [
+    (lambda idx, items: items.pop(), "no labelled item"),
+    (lambda idx, items: idx.pop(), "not in the dump"),
+    (lambda idx, items: items.append(dict(items[0])), "duplicate"),
+    (lambda idx, items: idx.append(dict(idx[0])), "repeats"),
+    (lambda idx, items: items[0].update(split="eval"), "split"),
+    (lambda idx, items: items[0].update(language="sw"), "language"),
+    (lambda idx, items: idx[3].update(ipa="text 0"), "both the fit and the replay"),
+])
+def test_join_names_what_forbids_a_fit(change, word):
+    idx, items = [dict(r) for r in IDX], [dict(r) for r in ITEMS]
+    change(idx, items)
+    assert any(word in p for p in fa.join(idx, items)[1])
+
+
+def test_the_head_must_reproduce_the_dumped_logits():
+    z = [[1.0, 2.0], [0.5, -1.0]]
+    lg = fa.apply_head(z, [0.5, 0.25], -1.0)
+    assert lg == [0.0, -1.0]
+    assert fa.head_consistency(lg, [0.0, -1.0005]) < fa.TOLERANCE
+    assert fa.head_consistency(fa.apply_head(z, [0.5, 0.25], -0.9), lg) > fa.TOLERANCE        # another bias: not this head
+    assert fa.head_consistency(lg, [0.0]) is None                                              # another length
+
+
+def test_labels_are_written_as_the_fit_tool_reads_them():
+    assert fa.d1_label({"reject": None, "end_min": 1.0, "end_max": 1.2}) == {"ok": True, "end_min": 1.0, "end_max": 1.2}
+    r = fa.d1_label({"reject": "last phone not aligned", "end_min": None, "end_max": None})
+    assert r["ok"] is False and r["why"] == "last phone not aligned"
+
+
+def test_a_head_is_valid_for_one_checkpoint_weight_set_and_guidance_value():
+    meta = {"status": "COMPLETE", "effective_config": {"cfg": [2.0]}, "checkpoint": {"sha256": "ab", "weights": "ema"}}
+    assert fa.valid_for(meta, "ema") == {"checkpoint_sha256": "ab", "weights": "ema", "cfg": 2.0, "never_a_training_parent": True}
+    for bad, head in (({**meta, "status": "FAILED"}, "ema"), ({**meta, "effective_config": {"cfg": [1.0, 2.0]}}, "ema"),
+                      ({**meta, "checkpoint": {"weights": "ema"}}, "ema"), ({**meta, "checkpoint": {"sha256": "ab"}}, "ema"), (meta, "raw")):
+        with pytest.raises(ValueError):
+            fa.valid_for(bad, head)

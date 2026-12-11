@@ -70,6 +70,15 @@ def main() -> int:
     p.add_argument("--weights-b", choices=("raw", "ema"), default="raw")
     p.add_argument("--check-only", action="store_true")
     x = p.parse_args()
+    # the request is validated before ANYTHING is read or written (ledger NQ-F32 / LU-P32: the compatibility report
+    # used to be written first, so a refused request still left a file in the output directory)
+    targets = [x.out / f"interp_{int(round(alpha * 1000)):04d}.pt" for alpha in x.alpha]
+    if any(not (alpha == alpha and 0.0 <= alpha <= 1.0) for alpha in x.alpha):
+        raise SystemExit("alpha must be in [0, 1]")
+    if len(set(targets)) != len(targets):
+        raise SystemExit("two alphas map to the same file name")
+    if not x.check_only and any(t.exists() for t in targets):
+        raise SystemExit(f"refusing to overwrite {[str(t) for t in targets if t.exists()]}")
     ca = torch.load(x.a, map_location="cpu", weights_only=False)
     cb = torch.load(x.b, map_location="cpu", weights_only=False)
     problems = []
@@ -95,13 +104,6 @@ def main() -> int:
         return 3
     if x.check_only:
         return 0
-    targets = [x.out / f"interp_{int(round(alpha * 1000)):04d}.pt" for alpha in x.alpha]
-    if any(not 0.0 <= alpha <= 1.0 for alpha in x.alpha):          # everything is validated before the first write
-        raise SystemExit("alpha must be in [0, 1]")
-    if len(set(targets)) != len(targets):
-        raise SystemExit("two alphas map to the same file name")
-    if any(t.exists() for t in targets):
-        raise SystemExit(f"refusing to overwrite {[str(t) for t in targets if t.exists()]}")
     for alpha, path in zip(x.alpha, targets):
         payload = {"schema": cb["schema"], "step": int(cb["step"]), "model": mix(ma, mb, alpha), "cpe": mix(ea, eb, alpha),
                    "cpe_config": cb["cpe_config"], "ema": None, "config": cb["config"], "parent": cb.get("parent"),

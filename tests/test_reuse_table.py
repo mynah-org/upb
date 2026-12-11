@@ -58,3 +58,17 @@ def test_paired_recall_uses_sentences_present_in_both_cells():
     a = {f"s{i}": {"marked": [1.0]} for i in range(6)}
     b = {f"s{i}": {"marked": [1.0]} for i in range(6)} | {f"x{i}": {"marked": [0.0]} for i in range(6)}
     assert rt.paired_recall(a, b) == rt.paired_recall(a, {k: v for k, v in b.items() if k in a})   # the extra sentences do not enter
+
+
+def test_content_under_no_capped_leaves_out_capped_recordings_by_name_or_says_it_cannot():
+    """Ledger NQ-F02 / LU-P02 / LU-P24: the content column of the --no-capped variant averaged capped items."""
+    C = "upb_true_cfg2"
+    items = [{"condition": C, "filename": "a.wav", "per": 0.2, "del": 1, "n": 10}, {"condition": C, "filename": "wav/b.wav", "per": 0.8, "del": 5, "n": 10},
+             {"condition": "other", "filename": "b.wav", "per": 0.9, "del": 9, "n": 10}]
+    assert rt.content_summary(items, C) == "  zipa PER 0.500 del 0.300 (n=2)"                       # standard table unchanged
+    assert rt.content_summary(items, C, {"b.wav"}) == "  zipa PER 0.200 del 0.100 (n=1, 1 at the cap excluded)"
+    assert rt.content_summary(items, C, set()) == "  zipa PER 0.500 del 0.300 (n=2, 0 at the cap excluded)"
+    assert rt.content_summary(items, C, {"a.wav", "b.wav"}) == "  zipa not measured (0 items, 2 at the cap excluded)"
+    nameless = [{"condition": C, "per": 0.2, "del": 1, "n": 10}]
+    assert "NOT FILTERED" in rt.content_summary(nameless, C, {"b.wav"}) and "PER" not in rt.content_summary(nameless, C, {"b.wav"})
+    assert rt.content_summary(nameless, C) == "  zipa PER 0.200 del 0.100 (n=1)"
