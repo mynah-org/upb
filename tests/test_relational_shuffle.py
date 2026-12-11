@@ -66,9 +66,29 @@ def test_a_precomposed_marked_symbol_keeps_its_modifier_and_follows_its_plain_co
 
 
 def test_an_affricate_is_one_core_and_a_geminate_emphatic_decomposes():
-    assert rs.decompose("d͡z", CHARS, F, LANE) == ("d͡z", "")
-    assert rs.decompose("zˤː", CHARS, F, LANE) == ("z", "ˤː")
-    assert rs.decompose("z", CHARS, F, LANE) == ("z", "")
+    assert rs.decompose("d͡z", CHARS, F, LANE) == ("", "d͡z", "")
+    assert rs.decompose("zˤː", CHARS, F, LANE) == ("", "z", "ˤː")
+    assert rs.decompose("z", CHARS, F, LANE) == ("", "z", "")
+
+
+def test_marks_in_front_tone_marks_and_precomposed_letters_are_carried_not_deranged():
+    """Found on the vectors, not on a character list: the parents hold prenasalised stops, nasal clicks and tones."""
+    assert rs.decompose("ⁿd", CHARS, F, LANE) == ("ⁿ", "d", "")
+    assert rs.decompose("ᵑǀ", CHARS, F, LANE) == ("ᵑ", "ǀ", "")
+    pre, core_, suf = rs.decompose("ã", CHARS, F, LANE)
+    assert core_ == "a" and pre == "" and suf
+    inv = {**INV, "ⁿd": 4, "ᵑǀ": 4, "ǀ": 4, "ǃ": 4, "ã": 4, "a˥": 4, "aː˥": 4, "i˥": 4}
+    for seed in (5, 6, 7):
+        m, rep = rs.build(inv, "relational", seed, CHARS, F, LANE, PAIRS)
+        assert rep["status"] == "COMPLETE" and not rep["seeds_refused"]       # found by matching, not by luck of the seed
+        assert m["ǀ"] == "ǃ" and m["ᵑǀ"] == "ᵑǃ"                             # the nasal-click mark means that only on a click
+    one_click = {k: v for k, v in inv.items() if k != "ǃ"}
+    none, rep1 = rs.build(one_click, "relational", 5, CHARS, F, LANE, PAIRS, tries=2)
+    assert none is None and "admissible image" in rep1["seeds_refused"][0]["problems"][0]      # refused with the reason, never approximated
+    car = lambda s: rs.carried(F(s), LANE)                               # noqa: E731
+    for k in ("ⁿd", "ᵑǀ", "ã", "a˥", "aː˥", "i˥"):
+        assert car(m[k]) == car(k) and core(m[k]) != core(k), k           # the mark stays on the token, the core moves
+    assert core(m["ⁿd"]) == core(m["d"]) and core(m["ᵑǀ"]) == core(m["ǀ"]) and core(m["ã"]) == core(m["a"]) == core(m["a˥"]) == core(m["aː˥"])
 
 
 def test_check_names_what_a_wrong_map_does():
@@ -168,3 +188,15 @@ def test_the_full_map_reports_the_modifier_bits_it_moves_into_pretraining():
     assert isinstance(moved, int) and all(set(v) == {"true_tokens", "mapped_tokens"} for v in mp.values())
     r, rrep = rs.build(INV, "relational", 3, CHARS, F, LANE, PAIRS, pretraining=pre)
     assert all(v["true_tokens"] == v["mapped_tokens"] for v in rrep["modifier_features_in_pretraining"].values())   # relational: the lane's history is the true one
+
+
+def test_match_returns_a_permutation_within_the_admissible_images_or_refuses():
+    import random
+    ok = lambda u, v: u != v and (u in "ab") == (v in "ab")            # noqa: E731  two closed groups
+    for seed in range(20):
+        m = rs.match(list("abcde"), random.Random(seed), ok)
+        assert sorted(m.values()) == list("abcde") and all(ok(u, v) for u, v in m.items()) and m["a"] == "b" and m["b"] == "a"
+    with pytest.raises(ValueError):
+        rs.match(list("abc"), random.Random(0), lambda u, v: u != v and v != "c" and u != "c")
+    with pytest.raises(ValueError):
+        rs.match(list("abc"), random.Random(0), lambda u, v: v == "a" and u != "a")            # two items want one image

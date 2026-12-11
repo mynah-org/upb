@@ -13,7 +13,10 @@ N, A = "experiments/r9/next/", "experiments/r9/acq/"
 RS, TP, EA, IV, FA, UD = N + "relational_shuffle.py", N + "train_parent_map.py", N + "exposure_audit2.py", N + "intervene.py", N + "eos_fit_adapter.py", N + "unk_drift.py"
 T = {"rs": "test_relational_shuffle.py", "ea": "test_exposure_audit2.py", "iv": "test_intervene_spec.py", "vc": "test_validation_compare.py", "fa": "test_eos_fit_adapter.py", "ud": "test_unk_drift.py", "rt": "test_reuse_table.py"}
 M = [
-    ("shuffle:relational_drops_the_modifiers", RS, "mapping = {k: image.get(c, c) + m for k, (c, m) in parts.items()}", "mapping = {k: image.get(c, c) for k, (c, m) in parts.items()}", T["rs"]),
+    ("shuffle:relational_drops_the_modifiers", RS, 'unicodedata.normalize("NFC", pre + image.get(c, c) + suf) for k, (pre, c, suf) in parts.items()}', 'image.get(c, c) for k, (pre, c, suf) in parts.items()}', T["rs"]),
+    ("shuffle:any_image_admissible", RS, "adj = {u: [v for v in items if admissible(u, v)] for u in items}", "adj = {u: [v for v in items if u != v] for u in items}", T["rs"]),
+    ("shuffle:marks_may_change_meaning_on_the_image", RS, '                if carried(fi, lane_of) != car or lane(fi, lane_of, "core") != core_l(v):', "                if False:", T["rs"]),
+    ("shuffle:tone_not_carried", RS, 'CARRIED = ("modifier", "tone")', 'CARRIED = ("modifier",)', T["rs"]),
     ("shuffle:derangement_accepts_same_vector", RS, "if all(differ(items[i], items[j]) for i, j in enumerate(order)):", "if True:", T["rs"]),
     ("shuffle:true_vector_not_a_problem", RS, "    if [k for k in true_vector if k not in excused]:", "    if False:", T["rs"]),
     ("shuffle:merged_segments_not_a_problem", RS, "    if new_collisions:", "    if False:", T["rs"]),

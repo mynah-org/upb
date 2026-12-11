@@ -29,6 +29,7 @@ import json
 import os
 import random
 import sys
+import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -46,39 +47,59 @@ def stratum(fs) -> str:
     return "consonant" if "is_consonant" in fs else "vowel" if "is_vowel" in fs else "other"
 
 
-def decompose(key: str, modifier_chars: set, features, lane_of) -> tuple[str, str]:
-    """(core, mods) when the key really is "core + modifiers" in feature space: the core alone has the key's core
-    lane and no modifier, and the key's other lanes are unchanged. Otherwise the whole key is its own core."""
-    core, mods = split_core(key, modifier_chars)
-    if not mods or not core:
-        return key, ""
-    fk, fc = features(key), features(core)
-    if lane(fk, lane_of, "core") != lane(fc, lane_of, "core") or lane(fc, lane_of, "modifier") or not lane(fk, lane_of, "modifier"):
-        return key, ""
-    return core, mods
+CARRIED = ("modifier", "tone")          # lanes that stay on the token in the relational control; only the core is deranged
+
+
+def carried(fs, lane_of):
+    return frozenset(f for f in fs if lane_of(f) in CARRIED)
+
+
+def decompose(key: str, modifier_chars: set, features, lane_of) -> tuple[str, str, str]:
+    """(prefix, core, suffix) with key = prefix + core + suffix (in NFD): the LONGEST contiguous part whose vector has
+    the key's core lane and nothing in the carried lanes (modifiers, tone). Found on the feature vectors, not on a
+    list of characters: a prenasalised stop or a nasal click carries its mark in FRONT, a toned long vowel carries
+    two marks, a precomposed letter splits only in NFD. A key that carries nothing, or that cannot be split, is its
+    own core. `modifier_chars` is unused here (kept for the callers' signature)."""
+    k = unicodedata.normalize("NFD", key)
+    fk = features(key)
+    if not carried(fk, lane_of):
+        return "", key, ""
+    core_l = lane(fk, lane_of, "core")
+    for size in range(len(k) - 1, 0, -1):
+        for i in range(0, len(k) - size + 1):
+            part = k[i:i + size]
+            fp = features(part)
+            if lane(fp, lane_of, "core") == core_l and not carried(fp, lane_of) and stratum(fp) == stratum(fk) and \
+                    features(k[:i] + part + k[i + size:]) == fk:
+                return k[:i], unicodedata.normalize("NFC", part), k[i + size:]
+    return "", key, ""
 
 
 def precomposed(parts: dict, modifier_chars: set, features, lane_of) -> dict:
-    """A symbol that carries a modifier feature without a modifier character (ɫ = l + velarised) is re-expressed as
-    a plain core of the inventory plus the modifier characters that give exactly its vector; a key built on such a
-    symbol (ɫː) follows. One that cannot be re-expressed stays whole and is refused by the check (its modifier lane
+    """A symbol that carries a modifier feature without any separable mark (ɫ = l + velarised) is re-expressed as a
+    plain core of the inventory plus the one modifier character that gives exactly its vector; a key built on such
+    a symbol (ɫː) follows. One that cannot be re-expressed stays whole and is refused by the check (its modifier
     would move with it): add its plain core to the declared inventory."""
-    plain = sorted({c for c, _ in parts.values() if not lane(features(c), lane_of, "modifier")})
+    plain = sorted({c for _, c, _ in parts.values() if not carried(features(c), lane_of)})
     chars = sorted(modifier_chars)
-    found: dict[str, tuple[str, str]] = {}
+    found: dict[str, tuple[str, str] | None] = {}
 
     def resolve(sym: str):
         if sym not in found:
             found[sym] = next(((c, m) for c in plain for m in chars if features(c + m) == features(sym)), None)
         return found[sym]
     out = {}
-    for k, (c, m) in parts.items():
-        if m or not lane(features(k), lane_of, "modifier"):
-            out[k] = (c, m)
+    for k, (pre, c, suf) in parts.items():
+        if not carried(features(c), lane_of):
+            out[k] = (pre, c, suf)
             continue
-        core, mods = split_core(k, modifier_chars)
-        r = resolve(core) if core else None
-        out[k] = (r[0], r[1] + mods) if r and features(r[0] + r[1] + mods) == features(k) else (k, "")
+        r = resolve(c)                                                        # the core itself still carries something
+        if r is None and not pre and not suf:                                 # ɫː: strip the separable marks by characters first
+            bare, mods = split_core(k, modifier_chars)
+            r2 = resolve(bare) if bare and mods else None
+            out[k] = ("", r2[0], r2[1] + mods) if r2 and features(r2[0] + r2[1] + mods) == features(k) else (pre, c, suf)
+        else:
+            out[k] = (pre, r[0], r[1] + suf) if r and features(pre + r[0] + r[1] + suf) == features(k) else (pre, c, suf)
     return out
 
 
@@ -94,16 +115,45 @@ def derange(items: list[str], rng, differ) -> dict:
     raise ValueError("no derangement found (too many segments share one vector)")
 
 
+def match(items: list[str], rng, admissible) -> dict:
+    """A permutation of `items` in which every image is admissible for its item (admissible(item, image)), by
+    randomised bipartite matching: used where the admissible images of an item are few (a click that occurs with a
+    nasal-click mark must go to a click, or the mark would mean something else on its image)."""
+    adj = {u: [v for v in items if admissible(u, v)] for u in items}
+    stuck = [u for u in items if not adj[u]]
+    if stuck:
+        raise ValueError(f"no admissible image for {stuck[:6]}")
+    for u in items:
+        rng.shuffle(adj[u])
+    order = list(items)
+    rng.shuffle(order)
+    owner: dict[str, str] = {}
+
+    def place(u, seen):
+        for v in adj[u]:
+            if v in seen:
+                continue
+            seen.add(v)
+            if v not in owner or place(owner[v], seen):
+                owner[v] = u
+                return True
+        return False
+    for u in order:
+        if not place(u, set()):
+            raise ValueError(f"no permutation gives {u!r} an admissible image")
+    return {u: v for v, u in owner.items()}
+
+
 def build_once(inventory: list[str], mode: str, seed: int, modifier_chars: set, features, lane_of, stratified: bool = True) -> tuple[dict, dict]:
     if mode not in MODES:
         raise ValueError(f"mode must be one of {MODES}")
     rng = random.Random(seed)
     keys = sorted(set(inventory))
     core_l = lambda s: lane(features(s), lane_of, "core")                       # noqa: E731
-    parts = {k: decompose(k, modifier_chars, features, lane_of) if mode == "relational" else (k, "") for k in keys}
+    parts = {k: decompose(k, modifier_chars, features, lane_of) if mode == "relational" else ("", k, "") for k in keys}
     if mode == "relational":
         parts = precomposed(parts, modifier_chars, features, lane_of)
-    units = sorted({c for c, _ in parts.values()})                               # what is deranged: cores, or whole keys
+    units = sorted({c for _, c, _ in parts.values()})                               # what is deranged: cores, or whole keys
     same: dict[frozenset, list[str]] = {}                                        # units that truth does not distinguish move together:
     for u in units:                                                              # otherwise their two preimages would be merged
         same.setdefault(frozenset(features(u)), []).append(u)
@@ -113,18 +163,34 @@ def build_once(inventory: list[str], mode: str, seed: int, modifier_chars: set, 
         groups.setdefault(st if stratified or st == "other" else "all", []).append(members[0])
     differ = (lambda a, b: core_l(a) != core_l(b)) if mode == "relational" else (lambda a, b: features(a) != features(b))
     image, identity = {}, sorted(groups.pop("other", []))
+    patterns: dict[str, set] = {}                                                # the marks each core occurs with, and what they mean on it
+    for k, (pre, c, suf) in parts.items():
+        if pre or suf:
+            patterns.setdefault(c, set()).add((pre, suf, carried(features(k), lane_of)))
+
+    def fits(u, v):
+        """`v` can stand for `u`: another core vector, and every mark `u` (or a unit truth does not distinguish from
+        it) occurs with means the same on `v` and leaves `v`'s core as it is."""
+        if not differ(u, v):
+            return False
+        for m in same[frozenset(features(u))]:
+            for pre, suf, car in patterns.get(m, ()):
+                fi = features(pre + v + suf)
+                if carried(fi, lane_of) != car or lane(fi, lane_of, "core") != core_l(v):
+                    return False
+        return True
     for st, items in sorted(groups.items()):
         if len(items) < 2:
             raise ValueError(f"class {st!r} holds one unit only ({items}): it cannot be deranged and would keep its true vector")
-        image.update(derange(items, rng, differ))
+        image.update(match(items, rng, fits) if mode == "relational" else derange(items, rng, differ))
     for members in same.values():
         for u in members[1:]:
             if members[0] in image:
                 image[u] = image[members[0]]
-    mapping = {k: image.get(c, c) + m for k, (c, m) in parts.items()}
-    return mapping, {"deranged_units": len(image), "identity_units": identity, "decomposed_keys": sum(1 for c, m in parts.values() if m),
+    mapping = {k: unicodedata.normalize("NFC", pre + image.get(c, c) + suf) for k, (pre, c, suf) in parts.items()}
+    return mapping, {"deranged_units": len(image), "identity_units": identity, "decomposed_keys": sum(1 for pre, c, suf in parts.values() if pre or suf),
                      "units_truth_does_not_distinguish": sorted(sorted(v) for v in same.values() if len(v) > 1),
-                     "identity_keys": sorted(k for k, (c, m) in parts.items() if c in identity)}
+                     "identity_keys": sorted(k for k, (pre, c, suf) in parts.items() if c in identity)}
 
 
 def pretraining_modifiers(mapping: dict, pretraining: dict, features, lane_of) -> dict:
@@ -164,7 +230,7 @@ def check(mapping: dict, inventory: dict, mode: str, pairs: list[tuple[str, str]
     excused = set(identity_keys)                 # keys of neither major class (pauses, punctuation): listed in the report
     true_vector = sorted(k for k in inventory if eff[k] == true[k] and stratum(true[k]) != "other")
     true_core = sorted(k for k in inventory if L(eff[k], "core") == L(true[k], "core") and stratum(true[k]) != "other")
-    mod_changed = sorted(k for k in inventory if L(eff[k], "modifier") != L(true[k], "modifier"))
+    mod_changed = sorted(k for k in inventory if carried(eff[k], lane_of) != carried(true[k], lane_of))
     vec = {}
     for k in inventory:
         vec.setdefault(frozenset(eff[k]), []).append(k)
@@ -193,7 +259,7 @@ def check(mapping: dict, inventory: dict, mode: str, pairs: list[tuple[str, str]
         problems.append(f"the map merges segments that truth distinguishes: {new_collisions[:4]}")
     if mode == "relational":
         if mod_changed:
-            problems.append(f"modifier lane changed on {mod_changed[:8]}")
+            problems.append(f"modifier lane changed on {mod_changed[:8]} (modifier or tone features of the token)")
         if [k for k in true_core if k not in excused]:
             problems.append(f"cores keeping their true features: {[k for k in true_core if k not in excused][:8]}")
         problems += [f"pair {x['marked']}|{x['plain']}: relation not kept" for x in pr if "problem" not in x and not x["relation_kept"]]
