@@ -135,8 +135,13 @@ def label(ref_ids, hyp, duration_s: float, e_end, max_phone_error: float = 0.3, 
         return {**none, "reject": "break_before_last_phone", **extra}
     last_end = round((hyp[a["hyp_index"]][2] + 1) * FRAME_S, 3)
     lab = er.label_item(last_phone_end_s=last_end, last_phone_aligned=True, phone_error_to_end=err, energy_end_s=e_end, duration_s=duration_s, max_phone_error=max_phone_error)
-    if lab.get("non_speech_tail") and lab.get("reject") is None:      # keep an unlabelled band over the acoustic end of the last phone
-        lab = {**lab, "end_max": round(min(duration_s, last_end + TAIL_MARGIN_S), 3)}
+    if lab.get("reject") is None:
+        # the recogniser heard the last phone at last_end: "keep going" must hold at least until just before it, even
+        # when the energy estimate ends earlier (the D1 rule alone would start the unlabelled band up to 0.5 s early)
+        lab = {**lab, "end_min": round(max(lab["end_min"], last_end - 0.1), 3)}
+        if lab.get("non_speech_tail"):                               # and an unlabelled band over the acoustic end of the last phone
+            lab = {**lab, "end_max": round(min(duration_s, last_end + TAIL_MARGIN_S), 3)}
+        lab = {**lab, "end_max": max(lab["end_max"], lab["end_min"])}
     return {**lab, "last_phone_end_s": last_end, "last_phone_exact": True, **extra}
 
 

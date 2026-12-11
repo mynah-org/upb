@@ -25,7 +25,9 @@ without an authorisation file that names the exact proposal; every other command
                                                 free space after NEED_GB against the reserve: exit 0 / 4
 
 Policy (JSON): {"protected": [glob...], "rules": [{"class", "glob": [...], "reason"}...]} — first match wins;
-`protected` is checked first and can never be proposed. Classes: ACTIVE, RECENT, HISTORICAL, PROTECTED,
+`protected` is checked first and can never be proposed. A glob is fnmatch: `*` also crosses `/` (a rule names a
+whole subtree, never one directory level). The references file must be rebuilt just before a prune: a stale one
+does not know an entry queued since. Classes: ACTIVE, RECENT, HISTORICAL, PROTECTED,
 REBUILDABLE, REDUNDANT, UNKNOWN. Age is never a criterion. Authorisation (JSON): {"proposal_sha256", "classes":
 [...], "authorised": "who, when", "mode": "delete"} — written by a person, for one proposal file."""
 from __future__ import annotations
@@ -293,8 +295,9 @@ def open_files() -> set | None:
     return out
 
 
-def prune(proposal_path: str, auth: dict, refs: dict, policy_protected: list[str], is_open=open_files, hasher=sha256_file) -> dict:
-    """`is_open`: a function returning the set of (device, inode) open now, called before EVERY removal."""
+def prune(proposal_path: str, auth: dict, refs: dict, policy_protected: list[str], is_open=open_files, hasher=sha256_file, rules: list | None = None) -> dict:
+    """`is_open`: a function returning the set of (device, inode) open now, called before EVERY removal. `rules`: the
+    policy's rules; when given, an item is removed only if the policy STILL gives its path the class of the proposal."""
     import stat
     raw = open(proposal_path, "rb").read()
     body, digest = json.loads(raw), hashlib.sha256(raw).hexdigest()
@@ -331,6 +334,8 @@ def prune(proposal_path: str, auth: dict, refs: dict, policy_protected: list[str
             why = "changed since the proposal"
         elif match(p, policy_protected) or match(os.path.realpath(p), policy_protected):
             why = "protected path"
+        elif rules is not None and next((x["class"] for x in rules if match(p, x["glob"])), "UNKNOWN") != it["class"]:
+            why = "the policy no longer gives this path the proposal's class"
         elif os.path.realpath(p) in kept_paths or (st.st_dev, st.st_ino) in kept_inodes:
             why = "it is the retained copy of another item"
         elif referenced(p, refs):
@@ -507,7 +512,8 @@ def main(argv: list[str]) -> int:
             raise SystemExit("usage: prune PROPOSAL AUTHORISATION.json REFS.json POLICY.json OUT.json")
         if os.path.exists(a[4]):
             raise SystemExit(f"{a[4]} exists")
-        rep = prune(a[0], json.load(open(a[1])), json.load(open(a[2])), json.load(open(a[3])).get("protected") or [])
+        pol = json.load(open(a[3]))
+        rep = prune(a[0], json.load(open(a[1])), json.load(open(a[2])), pol.get("protected") or [], rules=pol.get("rules") or [])
         write_json(a[4], rep)
         print(json.dumps({"removed": len(rep["removed"]), "skipped": len(rep["skipped"]), "freed_gib": round(rep["freed_bytes"] / 2 ** 30, 2)}))
     elif cmd == "archive":

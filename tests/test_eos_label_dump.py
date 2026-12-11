@@ -32,6 +32,8 @@ def test_complete_content_then_babble_is_labelled_at_the_last_expected_phone_wit
     r = lab(ref, ref + [9, 9, 9])
     assert r["reject"] is None and r["non_speech_tail"] is True
     assert r["end_min"] == r["last_phone_end_s"] == round((10 + 5 * 5 + 2 + 1) * 0.02, 3) and r["end_max"] == round(r["end_min"] + 0.2, 3)
+    early_energy = lab(ref, ref, e_end=0.3)                          # energy ends 0.26 s before the recognised last phone
+    assert early_energy["reject"] is None and early_energy["end_min"] == round(early_energy["last_phone_end_s"] - 0.1, 3) <= early_energy["end_max"]
     quiet = lab(ref, ref, e_end=0.8)                                 # no tail: both estimates agree
     assert quiet["reject"] is None and quiet["non_speech_tail"] is False and quiet["end_min"] <= quiet["end_max"] == 0.8
     one_sub = lab(ref, [1, 9, 3, 4, 5, 6, 9])                        # an error far from the end is tolerated

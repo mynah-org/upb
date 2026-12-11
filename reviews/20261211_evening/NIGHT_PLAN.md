@@ -51,26 +51,40 @@ excluding zero) = it needs a voiced-obstruent emphatic neighbour. Flat XJ gives 
 **XZS, joint holdout {zˤ, sˤ}** (zˤ panel 150 tokens; sˤ panel 57 tokens, low power). hybrid keeps and flat falls
 on BOTH panels = the hybrid advantage does not depend on the nearest sibilant emphatic, and the flat arm's sˤ
 result of the day was interpolation from zˤ. Both fall = nearest-neighbour dependence in both encoders. Both keep =
-any encoder interpolates from the remaining emphatics (tˤ, ðˤ, rˤ): the day's zˤ flat failure then needs another
-explanation. Mixed between the two panels = INCONCLUSIVE on the 57-token panel; read the zˤ panel alone.
+the flat arm's failure on zˤ in the single holdout is not explained by the missing sibilant neighbour; nothing
+further is attributed (which remaining emphatic, or another cause, is not identified by this design). The two
+panels are always reported together; a disagreement between them is reported as such, and the 57-token panel
+alone decides nothing.
 
 **Relational parents (REL1, REL2).** Not compared with the campaign's shuffled arm (NDR-01). Validity gates first:
 the parent does not separate zˤ from z; the SEEN arm acquires zˤ (recall − false alarm at least 0.5) and the
 held-out arm acquires the other emphatics; coverage complete or bounds not crossing the decision. If a gate fails:
 INCONCLUSIVE, not evidence about true cores.
-- relational held-out ≈ hybrid (clearly above flat, paired; hybrid − relational small with an interval spanning
-  zero): modifier-lane relations suffice for the held-out marked rate; true core features are not shown to be
-  needed. Not an equivalence; says nothing about a parent with broken relations (the full map, not run tonight).
+- relational held-out clearly above flat (paired interval excluding zero) and hybrid − relational with an interval
+  spanning zero: NO DETECTABLE DIFFERENCE from hybrid at this sample size; a parent with deranged cores and true
+  modifier relations also yields the held-out marked rate. Not an equivalence, not "true features are unnecessary"
+  (no margin was fixed in advance: none is claimed); says nothing about a parent with broken relations (the full
+  map, not run tonight).
 - relational held-out at the flat / parent level and below hybrid (paired interval excluding zero): true core
   geometry, or another property of the hybrid parent, contributes. Provisional until BOTH maps agree.
 - between the two, or the two maps disagree: INCONCLUSIVE at parent level.
 The relational map also stretches core distances (8.0 against 6.8 on the emphatics' bases): a drop cannot be
 attributed to "phonetic truth" alone.
 
-**Second hybrid parent (P2H).** Its held-out arm inside the first parent's three-seed spread, with the same low
-false alarm and above the day's flat arms = the result holds on two parents (still two). At the flat level = the
+**Second hybrid parent (P2H).** Its held-out arm clearly above the day's flat arms (paired interval on the common
+tokens excluding zero) with a low false alarm = the held-out marked rate is observed on a second parent (two
+parents, one acquisition seed on the second: consistent with replication, not a variance estimate; "inside the
+first parent's spread" is reported, not a criterion). At the flat level = the
 result depended on one parent: every composition statement is withdrawn to "one parent". Its seen arm must acquire
 first; otherwise INCONCLUSIVE.
+
+## Corrections after the second pair of reviews (2026-12-11 21:40 UTC, before any result of the chain)
+- Every block now waits on the previous block's GATE (any final state), not on a ledger-held arm: a failed parent no
+  longer stops the lane (the live queues were repaired with `experiments/r9/qredepend.py`, previous dependencies kept).
+- The relational parents' own panel (validity gate 1) is NOT in the generated entries: the parent checkpoint is
+  copied to worker 1 by hand when it exists and its panel queued then; until it is read the stage is INCONCLUSIVE.
+- A peer fetch waits up to 7 hours for its checkpoint: if a worker-2 run fails, its fetch must be held by hand.
+- Release conditions are checked by the operator, not by the entries: recorded here as a limit of this chain.
 
 ## Fallbacks
 - A relational parent fails its launcher checks → its stage is skipped; the other map still runs.

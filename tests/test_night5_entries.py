@@ -49,3 +49,17 @@ def test_no_block_waits_on_an_entry_that_the_ledger_may_hold_for_ever():
         if not e["held_reason"].startswith("LEDGER"):
             for d in e["depends"]:
                 assert d not in BY or not BY[d]["held_reason"].startswith("LEDGER"), (e["id"], d)
+
+
+def test_held_out_lists_and_margin_lists_agree_exactly():
+    """No arm may keep a margin pair on a segment it holds out (the margin would train the held-out contrast)."""
+    import shlex
+    for e in ALL:
+        if "run_acq3_train.sh" not in e["command"]:
+            continue
+        t = shlex.split(e["command"])
+        held = set(t[t.index("--exclude-donor-segments") + 1].split(",")) if "--exclude-donor-segments" in t else set()
+        pairs = {p.split(":")[0] for p in t[t.index("--twin-pairs") + 1].split(",")} if "--twin-pairs" in t else set()
+        assert not held & pairs, (e["id"], held & pairs)
+        want = {"XZ-TRAIN": {"zˤ"}, "XJ-TRAIN": {"zˤ", "ðˤ"}, "XZS-TRAIN": {"zˤ", "sˤ"}, "A4K-TRAIN": set()}
+        assert held == next(v for k, v in want.items() if e["id"].endswith(k)), e["id"]

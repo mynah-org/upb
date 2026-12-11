@@ -28,7 +28,8 @@ cd "$TOP" || exit 2
 AGENT=${UPB_TICK_AGENT:-$TOP/tools/coordinator/run_agent.sh}
 exec 9> "$S/tick.lock"; flock -n 9 || { say refused "another tick is running"; exit 4; }
 [[ -e "$PAUSE" ]] && { say refused "pause file $PAUSE"; exit 4; }
-[[ -z "$(git status --porcelain)" ]] || { say refused "dirty tree"; exit 4; }
+dirty=$(git status --porcelain) || { say refused "git status failed"; exit 4; }
+[[ -z "$dirty" ]] || { say refused "dirty tree"; exit 4; }
 free=$(df --output=avail -BG "$HOME_DIR" 2>/dev/null | tail -1 | tr -dc 0-9)
 [[ "$free" =~ ^[0-9]+$ ]] && (( free >= RESERVE )) || { say refused "free disk '${free}' GiB under the reserve ${RESERVE} (or unreadable)"; exit 4; }
 turns=$(count "$S/turns_$DAY" "$MAX")
