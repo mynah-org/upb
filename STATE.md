@@ -1,5 +1,19 @@
 # UPB research handoff state
 
+## 2026-12-11 10:50 UTC — gap cycle started on the Mac (nothing deployed); owner disconnecting
+
+- Both queues run on their own (gates REPH and REPS released without the Mac; verified 10:33 UTC). Mac-side waiters stopped.
+- External design / methodology review stored: `reviews/20261211_gap_cycle/NEON_DESIGN_REVIEW.md` (+ prompt). Verified so far:
+  the shuffled arm's map (158 entries, built from the parent languages) does not cover 28 of 67 Kabyle segment types
+  (12.1 % of tokens: every emphatic, ħ ʕ β ç ʝ and all geminates), which therefore keep their TRUE features in the
+  shuffled arm (CPU check on `FROM-PEER/R10-SHUF-XZ`). To record as a ledger finding; it changes how hybrid − shuffled is read.
+- New code, isolated in `experiments/r9/next/` (NOT on the workers, NOT verified): `intervene.py` (interventions through the
+  pinned evaluator), `eos_replay.py`, `identity.py`, `holdouts.py`, `build_twin_panel.py`; pure tests green (84);
+  `tests/test_intervene_torch.py` not yet run (worker CPU, `UPB_MODEL_TESTS=1`).
+- Still to do in this cycle: ledger entries for the review points (accepted / rejected with rationale), recogniser-side
+  extractor for identity, EOS trajectory dump + derived-checkpoint tool, accessibility factorial, mutation tests,
+  Codex review, corrections, final Neon review. Then the evening deliverables (readouts, ledger, report PDF to Desktop).
+
 ## 2026-12-11 09:45 UTC — atomic control read; day queues verified running without outside help
 
 - Atomic control (panel, 150 tokens): seen arm 0.40, held-out arm (zˤ = unknown row) 0.42 [0.34, 0.50], false alarm 0.04:
