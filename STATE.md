@@ -6,7 +6,10 @@
 validation of the morning's package; CPU validation / preparation of this afternoon's code; new experiments, all
 generated HELD; overnight conditional branches). The checklist of the block below still holds for parts 1 and 2.
 
-- Ledger: 338 findings, consistent (`build_ledger.py`). New: NP2-01..13 (completion of the truncated final review on
+- Third review round on the final revision (owner's request): `NEON_CODE_REVIEW3.md`, `LUNA_CODE_REVIEW3.md`; ledger
+  NC3-01..08. Two would have blocked the evening (the preparation refused by a q|k pair; later causal cells detached
+  from the core). 270 pure tests, 75 of 75 mutations.
+- Ledger (`build_ledger.py`). New: NP2-01..13 (completion of the truncated final review on
   a size-checked bundle), NRA-01..08 (decisions on an independent research assessment), NFF-01..12 (focused final
   review of the scientific implementations), LI2-01..06 (independent implementation review; five points rejected with reasons). Triage of every finding not
   closed, by where it can be resolved: `reviews/20261211_afternoon/LEDGER_TRIAGE.md` (regenerate with

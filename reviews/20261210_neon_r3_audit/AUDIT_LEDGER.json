@@ -22,8 +22,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "fda5098878f7fb266babaa0655d8593a2008525d",
-  "repo_tree_digest": "b2e1feee2daf04a1def1b264a91e475dfffa53e75da48954d63151feafe84f85"
+  "repo_commit": "e278ed3256c44649f88b8d55676f7ddad7d509a1",
+  "repo_tree_digest": "c98df34cbed74de03d173d68d24d3c832a60551e9b8a94d702e3f82fb7b51453"
  },
  "revisions": {
   "r4": {
@@ -9162,6 +9162,213 @@
    ],
    "regression_of": [],
    "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NC3-01",
+   "source": "Neon code review 3 (2026-12-11)",
+   "source_ref": "finding 1",
+   "severity": "HIGH",
+   "class": "experiment design",
+   "description": "The CPU preparation declared q|k as a pair for the shuffled-parent maps: a core contrast has no modifier difference, so 'relation kept' was false on every seed, both relational maps would have been REFUSED and the preparation's summary FAILED, blocking every prepared entry.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading check(). The pair is removed from the preparation, and a declared pair without a modifier difference is refused at once with that reason instead of exhausting the seed search.",
+   "patch": "see the commit 'Correct the prepared code after the third review round'",
+   "regression_tests": [
+    "tests/test_relational_shuffle.py::test_a_declared_pair_without_a_modifier_difference_is_refused_at_once"
+   ],
+   "mutation_tests": [
+    "mutation:shuffle:core_pair_not_refused"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NC3-02",
+   "source": "Neon code review 3 (2026-12-11)",
+   "source_ref": "findings 2, 4, 18",
+   "severity": "HIGH",
+   "class": "queue / ops",
+   "description": "Generated entries of worker 1: the later causal cells had lost their dependency on necessity + sufficiency (it was overwritten by the peer readouts), the peer readouts fanned out from one entry, and the optional stage did not require the CPU preparation that builds its parent.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed for the dependency and the preflight. The later cells wait for the core to PASS, the peer readouts are one serial chain, the optional stage's gate and training require the preparation. Not a defect: 'several GPU jobs at once' (a lane runs one entry at a time); the dumps are meant to be independent of the causal chain.",
+   "patch": "see the commit 'Correct the prepared code after the third review round'",
+   "regression_tests": [
+    "tests/test_tonight_entries.py::test_the_lane_is_one_order_and_later_cells_wait_for_necessity_and_sufficiency"
+   ],
+   "mutation_tests": [
+    "mutation:tonight:later_cells_not_waiting_for_the_core"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NFF-10"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NC3-03",
+   "source": "Neon code review 3 (2026-12-11); Luna code review 3 (2026-12-11)",
+   "source_ref": "Neon 3, 8; Luna 1, 2",
+   "severity": "HIGH",
+   "class": "experiment design",
+   "description": "Map search: the feature function was recomputed for every candidate seed (hours at thousands of tries on a real inventory); the decomposition asked for vectors of NFD strings; an inventory key not in NFC would give a map entry the encoder never looks up; the matching recurses once per unit.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed (the cost by the second reviewer's probe: about 87,000 feature calls per attempt on 424 keys). Vectors are cached for the whole search, parts are NFC before their vector is asked for, a key that is not NFC is refused, the recursion limit is raised, the preparation asks for 2,000 tries. The inventory tool already writes NFC keys.",
+   "patch": "see the commit 'Correct the prepared code after the third review round'",
+   "regression_tests": [
+    "tests/test_relational_shuffle.py::test_an_inventory_key_that_is_not_nfc_is_refused",
+    "tests/test_relational_shuffle.py::test_the_search_is_deterministic_for_a_seed"
+   ],
+   "mutation_tests": [
+    "mutation:shuffle:non_nfc_key_accepted"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NC3-04",
+   "source": "Neon code review 3 (2026-12-11); Luna code review 3 (2026-12-11)",
+   "source_ref": "Neon 5, 12; Luna 6, 7, 8, 9",
+   "severity": "HIGH",
+   "class": "data integrity",
+   "description": "Exposure audit: any capital letter in a phone string doubled every hit; a decomposed orthographic letter counted its bare base; no corpus at all was 'complete'; a repeated corpus name or a mistyped --kept name was accepted; the tool exited 0 when rows could not be searched; the gate accepted a record without the count of unsearched rows.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "All confirmed (the double count by a probe: zˤ Zˤ gave 3). Corrected; the tool exits 4 when a corpus could not be searched (a corpus DECLARED not audited is reported, not a failure); the gate wants the second-version record.",
+   "patch": "see the commit 'Correct the prepared code after the third review round'",
+   "regression_tests": [
+    "tests/test_exposure_audit2.py::test_an_unrelated_capital_does_not_double_the_count",
+    "tests/test_exposure_audit2.py::test_a_decomposed_orthographic_letter_is_one_equivalent_and_no_corpus_is_not_complete",
+    "tests/test_exposure_audit2.py::test_cli_refuses_repeated_or_malformed_corpora_and_an_unknown_kept_name",
+    "tests/test_exposure_audit2.py::test_the_gate_wants_a_second_version_record_and_the_cli_fails_on_unsearchable_rows"
+   ],
+   "mutation_tests": [
+    "mutation:exposure:upper_case_counted_twice",
+    "mutation:exposure:old_record_accepted_by_the_gate",
+    "mutation:exposure:cli_passes_unsearchable_rows"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NCR-06",
+    "LI2-04"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NC3-05",
+   "source": "Neon code review 3 (2026-12-11); Luna code review 3 (2026-12-11)",
+   "source_ref": "Neon 6, 13; Luna 10, 11, 12",
+   "severity": "HIGH",
+   "class": "EOS",
+   "description": "Fit adapter: dump rows without a text all counted as one shared text (every fit refused); rows without a speaker made the speaker check empty; the supplied split labels were trusted; an empty trajectory was 'consistent'; a head left by a failed fit kept its usable name; no check of the refitted head's shape and finiteness.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "All confirmed and corrected: a missing text is not a shared text, a missing speaker is a refusal, every supplied split is checked against the speaker rule, the confirm split is also kept disjoint by text. Not done: one failure report for every exception path (a crash still raises; the output directory then has no COMPLETE record, which is fail-closed).",
+   "patch": "see the commit 'Correct the prepared code after the third review round'",
+   "regression_tests": [
+    "tests/test_eos_fit_adapter.py::test_supplied_splits_are_checked_against_the_speaker_rule_when_asked",
+    "tests/test_eos_fit_adapter.py::test_missing_texts_are_not_a_shared_text_and_an_empty_trajectory_is_not_consistent"
+   ],
+   "mutation_tests": [
+    "mutation:refit:split_not_checked_against_the_speaker",
+    "mutation:refit:missing_speaker_accepted"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NFF-06"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NC3-06",
+   "source": "Neon code review 3 (2026-12-11); Luna code review 3 (2026-12-11)",
+   "source_ref": "Neon 9; Luna 4",
+   "severity": "HIGH",
+   "class": "checkpoint derivation",
+   "description": "Parent launcher: the trainer exits 0 also when stopped early, and the launcher then reported success; the marker never said COMPLETE and stayed at STARTED after a crash; the checkpoint to check was the lexically last file; an abbreviated --res option passed the refusal.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed against the trainer (status STOPPED with exit 0). The trainer's own result decides: COMPLETE only when it says so, STOPPED_EARLY for a short run (a test, never a parent), a crash is recorded; the checkpoint checked is the one the result names (numeric order otherwise); option prefixes are refused. Torch path: not run.",
+   "patch": "see the commit 'Correct the prepared code after the third review round'",
+   "regression_tests": [
+    "tests/test_relational_shuffle.py::test_launcher_refuses_what_would_not_be_the_declared_control"
+   ],
+   "mutation_tests": [
+    "mutation:parent:resume_accepted"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "LI2-03"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NC3-07",
+   "source": "Neon code review 3 (2026-12-11); Luna code review 3 (2026-12-11)",
+   "source_ref": "Neon 7, 10, 11, 14, 15, 16, 17; Luna 3, 13, 14, 15, 16, 17",
+   "severity": "MEDIUM",
+   "class": "validation",
+   "description": "Smaller confirmed points: a negative modifier scale gave a negative 'size' and an --also feature outside the modifier lane indexed another row; the unshared map accepted a feature of another lane or marked segments on one core; the derived directory's config kept the source arm; the unknown-row check missed geminate or stressed rows of a held-out segment; the path-size tool did not check that a member is one segment (and its header called the bits word-medial); the panel wrapper lost the converter's exit code, crashed on a cut-short JSON and compared row counts, not rows; an empty dump could be COMPLETE; the preparation exited 0 on failure and took any RUN path; the pretraining report left tone out.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "All confirmed and corrected.",
+   "patch": "see the commit 'Correct the prepared code after the third review round'",
+   "regression_tests": [
+    "tests/test_unshared_modifier.py::test_a_feature_outside_the_modifier_lane_or_one_shared_core_is_refused",
+    "tests/test_unk_drift.py::test_a_geminate_or_stressed_row_of_the_held_out_segment_is_a_row_of_it"
+   ],
+   "mutation_tests": [
+    "mutation:unshared:non_modifier_feature_accepted",
+    "mutation:unk:held_out_row_accepted"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NC3-08",
+   "source": "Luna code review 3 (2026-12-11)",
+   "source_ref": "finding 5",
+   "severity": "LOW",
+   "class": "experiment design",
+   "description": "The unshared-modifier map refuses precomposed marked vowels (one code point: no removable character).",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "True and intended: the tool refuses what it cannot re-code exactly; the control is declared for the emphatics, which are spelled with a separate mark.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "A refusal, not a wrong map; no use of the control on precomposed symbols is planned.",
    "mitigation": "",
    "auto_verify": []
   }
