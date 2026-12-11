@@ -82,10 +82,13 @@ def worker1_causal_and_unsh():
     return out, core, L
 
 
-def stage_xq(L, g):
+HYBRID_W2 = f"{R9}/runs/FROM-PEER/W2-HYBRID/checkpoint_008000.pt"     # the hybrid parent was trained on worker 1: worker 2 trains from its verified copy (sha256 in fetch.json beside it)
+
+
+def stage_xq(L, g, parent=HYBRID):
     return L.stage("XQH", g, H + "Stage XQH, a held-out segment that does not use the modifier lane: q (uvular place + stop manner, both trained on other segments) removed from the donor rows and from the margin, "
                 "hybrid encoder. Read on the q panel (prompts without q): recall on q AND false alarm on k against the parent and the seen arm. Separates 'the modifier lane composes' from 'the factorised core composes'.",
-                [("R10-HYBRID-XQ", HYBRID, S[1] + NOQ, 1000)], 1.3)
+                [("R10-HYBRID-XQ", parent, S[1] + NOQ, 1000)], 1.3)
 
 
 def worker1():
@@ -128,8 +131,8 @@ def worker2():
     L.entries = []
     g = L.stage("XJH", "R10r-MORNING-W2C", H + "Stage XJH, joint holdout: zˤ AND its nearest trained neighbour ðˤ (voiced emphatic fricative, one place feature away) removed from the donor rows and from the margin, "
                 "hybrid encoder. Read on the zˤ panel on worker 1 (R10r-XZ2-HYBRID-XJ): if recall stays near the single holdout's, interpolation from ðˤ does not explain it.",
-                [("R10-HYBRID-XJ", HYBRID, S[1] + NOZD, 1000)], 1.2)
-    g = stage_xq(L, g)
+                [("R10-HYBRID-XJ", HYBRID_W2, S[1] + NOZD, 1000)], 1.2)
+    g = stage_xq(L, g, HYBRID_W2)
     return hold(L.entries)
 
 

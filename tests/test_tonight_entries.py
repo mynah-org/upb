@@ -97,3 +97,12 @@ def test_the_lane_is_one_order_and_later_cells_wait_for_necessity_and_sufficienc
     peers = [e for e in W1 if e["id"].startswith(("R10r-QX2", "R10t-FETCH", "R10r-XZ2-HYBRID"))]
     assert all(b["depends"] == [a["id"]] for a, b in zip(peers, peers[1:]))            # a serial chain, no fan-out
     assert all("SUMMARY.json" in by[i]["preflight"] for i in by if "UNSH" in i and i.endswith(("-TRAIN", "-GATE")))
+
+
+def test_worker_2_trains_the_hybrid_arms_from_its_own_verified_copy_of_the_parent():
+    """The hybrid parent was trained on worker 1; the first generated entries pointed worker 2 at a path that only
+    exists there (found at the reconnection of 2026-12-11, before anything was queued)."""
+    trains = [e for e in W2 if e["id"].endswith("-TRAIN")]
+    assert len(trains) == 2
+    for e in trains:
+        assert "/runs/FROM-PEER/W2-HYBRID/checkpoint_008000.pt " in e["command"] and "/runs/W2-HYBRID/train/" not in e["command"], e["id"]
