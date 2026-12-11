@@ -92,3 +92,42 @@ first; otherwise INCONCLUSIVE.
   PENDING (nothing is lost); they are restarted by `start_worker.sh` in a new session.
 - Disk: each parent keeps five full states (about 25 GB) and each arm one (5 GB); worker 1 is the tight one
   (about 60 GB of new files tonight on 196 GB free). The parent wrapper refuses to start below need + 100 GB.
+
+## Addendum, 22:25 UTC: experiments added after the necessity table (written before their results)
+
+New hypothesis (from `NIGHT_READOUT.md` 1-2): the modifier lane causally controls the pharyngeal marking of held-out
+zˤ, and at its trained strength it may also disturb the BASE consonant (fewer tokens decoded as z than in the seen
+arm; in seed 3, tokens decoded as s). HYPOTHESIS only: the decoding is an uncalibrated reading.
+
+| block (worker 1, inference only, before any further training) | cells | GPU-h | disk |
+|---|---|---|---|
+| ZXSW: modifier strength 0.25, 0.5, 0.75, 1.25, 1.5 on zˤ, hybrid held-out arm seed 1 (0 and 1 exist) | 5 | 0.7 | 0.3 GB |
+| ZXS3: strength 0, 0.5, 0.75 on the seed-3 held-out arm (the seed with tokens decoded as s) | 3 | 0.4 | 0.2 GB |
+| ZXSEEN: strength 0, 0.5, 1.5 on the hybrid SEEN arm | 3 | 0.4 | 0.2 GB |
+| SXH / SXF: feature removed on sˤ in the sˤ-held-out hybrid and flat arms; strength 0.5, 1.5 on the hybrid one | 4 | 0.5 | 0.2 GB |
+| REL1-PE, REL2-PE: the relational parents' own panel (validity gate 1), fetched by a verified copy | 2 | 0.3 | 10 GB |
+
+Order of worker 1's lane now: sufficiency → XJH panel → extended causal cells → sˤ removal cells → strength sweep →
+XZS (training) → second hybrid parent and its arms → peer readouts → q readouts → relational parents' panels.
+Every cell accepts any final state of the previous one. Successor keepers are installed on both machines
+(`~/fable-upb-staging/keeper_next_20261211/`): when tonight's keeper loop ends, the same command starts again.
+
+Reading rules of the sweep. Per strength, on the SAME tokens: marked rate, twin false alarm, share decoded as the
+base (z), share marked AND decoded as the base, decoded as s, deleted, unread; frame caps and duration ratio of the
+recordings. Speakers are split in two halves by a hash fixed here (sha256 of "upb-sweep-split/1|speaker", even =
+selection, odd = report): any "best strength" is chosen on the selection half and quoted on the report half only.
+- **Trade-off supported**: on the report half, some strength below 1 keeps the marked rate within 0.1 of the default
+  while raising "marked and decoded as the base" (paired interval excluding zero). → next: the same strength on
+  seeds 2-3 and on the seen arm; then a training pilot with a bounded modifier (design D), not before.
+- **No trade-off**: "marked and base" is highest at the default or rises monotonically with strength → the base
+  loss is not caused by the lane's size; next: the voicing evidence (B) and the interaction-off cell's decoding.
+- **Inconclusive**: differences inside their intervals, or the decoding reading fails its own check on real
+  recordings (it must give at least 0.8 z on real zˤ and at most 0.1 z-as-s confusion on real z and s).
+- **Invalid**: a strength that changes untouched tokens (the plain-twin cells move), or unread tokens above 5 %.
+sˤ cells: a drop to the twin's false-alarm level in the hybrid arm and NOT in the flat arm = the two encoders mark
+held-out sˤ by different routes (flat not through the feature); a drop in both = the same feature carries it in
+both, and the missing hybrid advantage on sˤ is not a difference of mechanism; no drop in the hybrid arm = the
+zˤ mechanism does not carry sˤ (the claim stays on zˤ). 57 tokens: wide intervals; the rule is the paired interval.
+Not run tonight, by decision: new training variants (D), other modifiers (E: no calibrated probe cell exists for
+length, labialisation, palatalisation, aspiration, nasalisation or retroflexion in these panels — the capability
+matrix is the prerequisite), new data.
