@@ -22,8 +22,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "9a5ef0b92b4da9eb8c2cc34594051b2bd975e7fc",
-  "repo_tree_digest": "f40796c4812afe1ddd88be4f432b81d735d3fb18b2956df9b5288199a32ef26d"
+  "repo_commit": "fda5098878f7fb266babaa0655d8593a2008525d",
+  "repo_tree_digest": "b2e1feee2daf04a1def1b264a91e475dfffa53e75da48954d63151feafe84f85"
  },
  "revisions": {
   "r4": {
@@ -8660,7 +8660,7 @@
    "description": "Two new 8,000-step parents (7-8 GPU-hours) were the only prepared control of the composition claim; a control on the existing hybrid parent that removes the base + modifier link for the acquisition language decides the first question for about a tenth of the cost.",
    "status": "PATCHED",
    "blocks": [],
-   "verification": "Agreed and made precise. The reviewer's derangement of the emphatics would make the held-out floor a tautology (the objection of NFR-04); the control implemented keeps every emphatic's true core and gives each core a modifier no other core uses and no corpus trained, on a derived copy of the hybrid parent (tensors proved equal; arm label and map only). Prepared with its reading rule; NOT run.",
+   "verification": "Agreed and made precise. The reviewer's derangement of the emphatics would make the held-out floor a tautology (the objection of NFR-04); the control implemented keeps every emphatic's true core and gives each core a modifier no other core uses and no corpus trained, on a derived copy of the hybrid parent (tensors proved equal; arm label and map only). Prepared with its reading rule; NOT run. | 2026-12-11 afternoon: superseded in priority by NFF-04: the stage is optional and last.",
    "patch": "9a5ef0b",
    "regression_tests": [
     "tests/test_unshared_modifier.py::test_every_marked_segment_keeps_its_core_and_gets_a_modifier_no_other_core_has",
@@ -8739,6 +8739,430 @@
    "regression_of": [],
    "rationale": "A change of the encoder needs a new parent; nothing measured so far asks for one.",
    "mitigation": "validation/mod_norms.py reports the gate and path sizes on the real checkpoint; freezing the gate / the interaction modules / the context blocks during acquisition are conditional arms named in TONIGHT_PLAN.md.",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-01",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 1",
+   "severity": "HIGH",
+   "class": "EOS",
+   "description": "The dump wrapper writes two dumps per checkpoint (donor rows, preservation panel) and the fit adapter read one directory: given the parent directory it failed, given one sub-dump it fitted without the parents' languages.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading both. The adapter takes several dumps of ONE checkpoint, refuses dumps that differ in checkpoint, weight set or guidance, and resolves each trajectory in its own dump.",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-02",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 2",
+   "severity": "HIGH",
+   "class": "EOS",
+   "description": "The dumps are the standard readout's own items, so a 'confirmation on items in neither split' had no items left; with 12 items per language a per-language early-stop limit of 5 % cannot be certified.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Items are split fit / replay / confirm BY SPEAKER (deterministic), the adapter refuses a speaker or a text in two splits and never reads the confirm split offline; the confirmation is free-running on the confirm speakers only. The dump takes up to 60 items per language and the plan calls a language with fewer than 20 replay items INCONCLUSIVE.",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [
+    "tests/test_eos_fit_adapter.py::test_the_three_way_split_is_by_speaker_and_deterministic",
+    "tests/test_eos_fit_adapter.py::test_join_names_what_forbids_a_fit"
+   ],
+   "mutation_tests": [
+    "mutation:refit:speaker_in_two_splits",
+    "mutation:refit:empty_split_accepted"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-03",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 3",
+   "severity": "HIGH",
+   "class": "intervention",
+   "description": "The panel wrapper called a non-null intervention COMPLETE even when it selected no token (a silent no-op would read as 'the control does nothing').",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed for the wrapper: a non-null specification that touched no token now FAILS. The example given (random controls with the zx_ prefix on the plain-z panel) is not a defect: those specifications select plain z, as their names' text and the specification test say.",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NP2-06"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-04",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 4 and verdict",
+   "severity": "HIGH",
+   "class": "experiment design",
+   "description": "The unshared-modifier control confounds 'no shared modifier' with 'an untrained random row at the token' (which can garble it; the pair probe cannot tell that from a plain z), and once the causal table shows necessity its floor is nearly implied: the pharyngeal row is untrained in the hybrid parent too and only the other emphatics can train it.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Agreed; it was our own doubt, stated in the review prompt. The stage stays prepared but is OPTIONAL and LAST in the generated entries and in the plan; nothing waits for it. NRA-05's 'decides the first question' is withdrawn: the causal table decides it at a third of the cost.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NRA-05"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "If ever run: read with the unread rate and against the hybrid arm's other emphatics; no 'floor' from an interval alone.",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-05",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 5",
+   "severity": "HIGH",
+   "class": "interpretation",
+   "description": "The decision rule of the minimal causal table was ambiguous about the random-vector cell (added to the token, not replacing its modifier) and lacked the guards: unread rate under feature removal, lane against interaction, neighbours.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Agreed. The plan states that the random vector is ADDED with the modifier intact (so the supported pattern is 'stays high'), requires the unread rate not to rise under feature removal, reports lane / interaction and target / neighbours as localisation, and calls the minimal table 'necessity' only: sufficiency on the plain-z panel follows it.",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [
+    "tests/test_tonight_entries.py::test_necessity_then_sufficiency_run_first_as_one_serial_chain_behind_the_validation"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-06",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 6",
+   "severity": "HIGH",
+   "class": "EOS",
+   "description": "Adapter: empty or single-speaker splits accepted, repeated runs with another L2 could select on the replay split, file names derived from ids could collide or confuse the fit tool, and the fit tool's file format beyond 'zc' is unknown.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Empty splits and shared speakers are refused; file names are neutral serial stems with a recorded table; the L2 value is fixed before the run by rule (documented, not enforceable by the tool). The fit tool's exact input is NOT VERIFIED off the worker: its first use is a dry run.",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [
+    "tests/test_eos_fit_adapter.py::test_join_names_what_forbids_a_fit"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-07",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 7",
+   "severity": "HIGH",
+   "class": "experiment design",
+   "description": "Full-derangement check: a plain twin that received the pair's modifier passed; a marked segment outside the declared pairs (a geminate) could keep the modifier; an image the schema does not know passed. The parent launcher promised to check the map's sha256 and did not.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "All confirmed by reading. Each is a problem now; the map's sha256 is written in its report and verified by the launcher.",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [
+    "tests/test_relational_shuffle.py::test_full_mode_refuses_a_plain_twin_or_an_undeclared_geminate_that_carries_the_modifier",
+    "tests/test_relational_shuffle.py::test_the_report_binds_the_map_file_and_the_launcher_refuses_another_file"
+   ],
+   "mutation_tests": [
+    "mutation:shuffle:plain_twin_may_carry_the_modifier",
+    "mutation:shuffle:undeclared_marked_keeps_modifier",
+    "mutation:parent:map_sha_unchecked"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-08",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 8",
+   "severity": "MEDIUM",
+   "class": "experiment design",
+   "description": "A tight bound on the spread of the pair bases sends coronals to coronals (partial phonetic truth in the 'no true core' control) and a mean can hide one outlying image.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Agreed. The preparation builds one unconstrained map and one mildly bounded map (0.25) and both reports are read (distances, images) before either is used; no bound of 0. Not added: per-base overlap metrics (read from the map itself).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Two maps before a relational result is read; the bound is declared before any model output.",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-09",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 9",
+   "severity": "HIGH",
+   "class": "interpretation",
+   "description": "Decision rules lacked branches: no quantitative gate after today's replications and no branch for the sˤ holdout failing or the analogical atomic control succeeding; the joint holdout removes the only two voiced-obstruent emphatics; the q holdout had no rule when the seen arm does not separate q or the parent already realises it.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Agreed; the plan's parts 1 and 4d are rewritten with these branches and scopes.",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-10",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 10",
+   "severity": "MEDIUM",
+   "class": "queue / ops",
+   "description": "Generated entries: the dumps waited for the optional stage's gate, later cells were not chained serially, the q-panel readouts did not require the CPU preparation, and the estimate left out the peer panels.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. One serial chain; the dumps depend on the dump smoke only; the q panels require the preparation; estimates corrected (core 6.65 h). The exclusion of geminates with a held-out segment was read in the trainer (length is stripped before matching).",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [
+    "tests/test_tonight_entries.py::test_the_optional_stage_is_last_and_the_dumps_do_not_wait_for_it",
+    "tests/test_tonight_entries.py::test_peer_fetches_come_after_the_core_gpu_work_of_the_lane"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-11",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 11",
+   "severity": "MEDIUM",
+   "class": "intervention",
+   "description": "Panel wrapper: a failed conversion ended the script before the verdict file; the verdict did not record the checkpoint.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed and corrected (checkpoint path, sha256 and weight set recorded). Not changed: the scorer's manifests (the plain-z panel is drawn from the evaluation manifest it is given) and the weights option (the evaluator's default, as in every standard readout).",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFF-12",
+   "source": "Neon focused final review (2026-12-11)",
+   "source_ref": "finding 12",
+   "severity": "MEDIUM",
+   "class": "experiment design",
+   "description": "Edge cases: admissibility checked on an un-normalised string; symbols of neither class that share a vector were not all listed as identity; the unshared map checked two lanes, not the whole vector.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed and corrected; the whole vector is asserted.",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LI2-01",
+   "source": "Luna implementation review 2 (2026-12-11)",
+   "source_ref": "findings 1, 2, 7, 14, 17",
+   "severity": "MEDIUM",
+   "class": "review",
+   "description": "Five points that are not defects: test files 'missing' from staging (they were not in the review bundle; they exist in the repository); the CPU preparation runs the tensor tests (on the worker, where they are meant to run); the smoke refuses a NOT_RECORDED source check (NP2-02); locality inside a touched recording (tensor tests, NP2-03); the interpolation tool writes its INCOMPATIBLE report (its documented output, NQ-F14).",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "Each read against the repository.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NP2-02",
+    "NP2-03",
+    "LIR-01"
+   ],
+   "regression_of": [],
+   "rationale": "Bundle artefact, intended behaviour, or already decided with its reason (NP2-02, NP2-03, NQ-F14).",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LI2-02",
+   "source": "Luna implementation review 2 (2026-12-11)",
+   "source_ref": "finding 3",
+   "severity": "HIGH",
+   "class": "experiment design",
+   "description": "A relational map reported COMPLETE while moving a tone mark with its vowel (a˥ -> u): the tone lane was not preserved.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed on the reviewed revision; found independently and corrected before the review returned (commit 83ea091): tone is carried like a modifier, the split is found on the feature vectors, the permutation is a constrained matching.",
+   "patch": "83ea091",
+   "regression_tests": [
+    "tests/test_relational_shuffle.py::test_marks_in_front_tone_marks_and_precomposed_letters_are_carried_not_deranged"
+   ],
+   "mutation_tests": [
+    "mutation:shuffle:tone_not_carried",
+    "mutation:shuffle:marks_may_change_meaning_on_the_image"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LI2-03",
+   "source": "Luna implementation review 2 (2026-12-11)",
+   "source_ref": "findings 4, 5",
+   "severity": "HIGH",
+   "class": "checkpoint derivation",
+   "description": "The parent launcher accepted an edited map of the same length and never compared the trained checkpoint's map; the partial-map derivation accepted any map (one that strips the modifier, one naming a segment that does not exist).",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. The map's sha256 is in its report and verified (NFF-07); after the run the launcher reads the map back from the last checkpoint and fails if it differs (torch: not run); a partial map is accepted only with the COMPLETE report of unshared_modifier.py that holds exactly that map.",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [
+    "tests/test_unshared_modifier.py::test_a_partial_map_must_be_the_one_its_report_describes",
+    "tests/test_relational_shuffle.py::test_the_report_binds_the_map_file_and_the_launcher_refuses_another_file"
+   ],
+   "mutation_tests": [
+    "mutation:partial:report_not_required",
+    "mutation:parent:map_sha_unchecked"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NFF-07"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LI2-04",
+   "source": "Luna implementation review 2 (2026-12-11)",
+   "source_ref": "findings 6, 18",
+   "severity": "HIGH",
+   "class": "data integrity",
+   "description": "The CPU preparation audited the whole donor manifest under another name, so the holdout gate (which requires the corpus acquisition_kept) could never be READY, and a required corpus listed as not audited did not block the gate.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. The audit filters a corpus as the trainer filters the donor rows (encoder segments, length ignored) and reads what remains under the required name; a required corpus listed as not audited is a reason.",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [
+    "tests/test_exposure_audit2.py::test_the_donor_corpus_is_read_as_the_trainer_keeps_it"
+   ],
+   "mutation_tests": [
+    "mutation:exposure:donor_rows_not_filtered_as_the_trainer",
+    "mutation:exposure:gate_ignores_an_unaudited_required_corpus"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NCR-06"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LI2-05",
+   "source": "Luna implementation review 2 (2026-12-11)",
+   "source_ref": "findings 9, 10",
+   "severity": "HIGH",
+   "class": "EOS",
+   "description": "A non-finite state or logit passed the head-consistency check (nan > tolerance is False); an input with no replay item could complete.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed; both refused.",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [
+    "tests/test_eos_fit_adapter.py::test_the_head_must_reproduce_the_dumped_logits",
+    "tests/test_eos_fit_adapter.py::test_join_names_what_forbids_a_fit"
+   ],
+   "mutation_tests": [
+    "mutation:refit:non_finite_values_consistent",
+    "mutation:refit:empty_split_accepted"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NFF-06"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "LI2-06",
+   "source": "Luna implementation review 2 (2026-12-11)",
+   "source_ref": "findings 8, 11, 12, 13, 15, 16, 19",
+   "severity": "MEDIUM",
+   "class": "validation",
+   "description": "Smaller points: the causal smoke runs seven interventions against an estimate for five; the unknown-row drift completed without shared rows; an unknown language fell back to the null profile silently; a no-op intervention or a repeated record could complete a panel; one nameless content item was averaged under the filtered title; a repeated served record was overwritten silently.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "All confirmed and corrected (estimate 0.55 h; refusals).",
+   "patch": "see the commit 'Correct the prepared experiments after the two final reviews'",
+   "regression_tests": [
+    "tests/test_unk_drift.py::test_without_shared_rows_there_is_no_typical_move_to_read_against",
+    "tests/test_reuse_table.py::test_content_under_no_capped_leaves_out_capped_recordings_by_name_or_says_it_cannot"
+   ],
+   "mutation_tests": [
+    "mutation:unk:no_typical_row_accepted",
+    "mutation:reuse:unfiltered_mean_under_filtered_title"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "NFF-03"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
    "auto_verify": []
   }
  ]

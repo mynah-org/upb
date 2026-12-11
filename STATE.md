@@ -6,10 +6,14 @@
 validation of the morning's package; CPU validation / preparation of this afternoon's code; new experiments, all
 generated HELD; overnight conditional branches). The checklist of the block below still holds for parts 1 and 2.
 
-- Ledger: 320 findings, consistent (`build_ledger.py`). New: NP2-01..13 (completion of the truncated final review on
-  a size-checked bundle), NRA-01..08 (decisions on an independent research assessment). Triage of every finding not
+- Ledger: 338 findings, consistent (`build_ledger.py`). New: NP2-01..13 (completion of the truncated final review on
+  a size-checked bundle), NRA-01..08 (decisions on an independent research assessment), NFF-01..12 (focused final
+  review of the scientific implementations), LI2-01..06 (independent implementation review; five points rejected with reasons). Triage of every finding not
   closed, by where it can be resolved: `reviews/20261211_afternoon/LEDGER_TRIAGE.md` (regenerate with
   `make_triage.py`). The workers still hold the 260-finding ledger.
+- ORDER FOR TONIGHT after the two final reviews: necessity (minimal causal table), sufficiency (plain-z panel), joint
+  holdout and q holdout, EOS dumps; core about 6.65 GPU-h with the validation. The unshared-modifier stage is
+  OPTIONAL and LAST (nearly implied once necessity is shown; ledger NFF-04).
 - Composition claim, controls PREPARED (none run): the **unshared-modifier** control on the existing hybrid parent
   (`next/unshared_modifier.py`, `derive_shuffle_ckpt.py from-hybrid`; 2.4 GPU-h) — each emphatic keeps its true core
   and gets a modifier no other core uses; full and **relational** shuffled-parent maps over the whole inventory with
@@ -21,7 +25,7 @@ generated HELD; overnight conditional branches). The checklist of the block belo
 - Reading aids: `validation/mod_norms.py` (lane against interaction path), `next/unk_drift.py` (atomic `<unk>` row).
 - Corrected in place, not installed: `acq/reuse/reuse_table.py` (content column of the no-capped variant),
   `acq/interp_ckpt.py` (validation before any write). The workers' copies are the old ones.
-- Tests: 244 pure tests pass on the Mac; mutation runs `reviews/20261211_gap_cycle/MUTATIONS.json` and
+- Tests: 256 pure tests pass on the Mac (66 of 66 afternoon mutations killed); mutation runs `reviews/20261211_gap_cycle/MUTATIONS.json` and
   `reviews/20261211_afternoon/MUTATIONS_PM.json`. Tensor tests and every shell wrapper: NEVER RUN.
 - Reviews of the afternoon, with prompts, in `reviews/20261211_afternoon/`: `NEON_FINAL_PART2.md`,
   `NEON_RESEARCH_ASSESSMENT.md`, `LUNA_IMPL_REVIEW2.md`, `NEON_FOCUSED_FINAL.md` (the last two: see the ledger for
@@ -29,7 +33,7 @@ generated HELD; overnight conditional branches). The checklist of the block belo
 - Reclassified wording (ledger NRA-02, NRA-03; numbers unchanged): the symmetric margin is negative FOR THE TESTED
   FORM; head-only / body-only scopes are negative FOR q.
 - Budget caution: on the morning's estimates about 10-11 GPU-h remain of 60 after today's queue; the generated
-  entries total about 10.2 h. Read the budget guard before releasing anything.
+  entries total about 10.5 h, of which 6.65 h core. Read the budget guard before releasing anything.
 - Still owed tonight: the 9-11 December report PDF rebuilt with the day's results and copied to the Desktop.
 
 ## 2026-12-11 afternoon — gap cycle: implemented, reviewed twice, corrected; NOT run on a worker (Mac off the LAN)
