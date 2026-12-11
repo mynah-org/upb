@@ -1,0 +1,23 @@
+{
+ "schema": "upb-storage-policy/1",
+ "note": "First match wins after `protected`. A file no rule names is UNKNOWN and is never proposed. Age is not a criterion. REBUILDABLE is only for caches a tool refills by itself; failed attempts, smoke evidence and anything inside an evacuation or moved-aside tree are never rebuildable.",
+ "thresholds_gib": {"healthy": 500, "warning": 350, "critical": 150},
+ "protected": [
+  "~/upb-remote-evacuation-20261129/*",
+  "*/moved_aside/*", "*/_moved_aside/*", "*moved_aside*",
+  "~/mynah-s2s-ml-archive/*",
+  "~/fable-upb-staging/regression/upb_native_r9/runs/W2-*",
+  "~/fable-upb-staging/regression/upb_native_r9/runs/FROM-PEER/W2-*",
+  "~/fable-upb-staging/gap_cycle_*/runs/PARENT/*",
+  "~/fable-upb-staging/regression/upb_native/english24l/*",
+  "~/frankenstein-lab/afrique*",
+  "~/fable-upb-staging/data/*", "~/fable-upb-staging/run/*", "~/disk/ft-audio/*",
+  "~/fable-upb-staging/preserved_tmp_evidence_*",
+  "~/fable-upb-staging/gap_cycle_*.failed_*", "~/fable-upb-staging/gap_cycle_*.superseded_*"
+ ],
+ "rules": [
+  {"class": "REBUILDABLE", "glob": ["~/.cache/pip/*", "~/.cache/uv/*", "*/__pycache__/*", "*/.ruff_cache/*", "*/.pytest_cache/*"], "reason": "tool cache, refilled on use"},
+  {"class": "RECENT", "glob": ["~/fable-upb-staging/regression/upb_native_r9/*", "~/fable-upb-staging/gap_cycle_*"], "reason": "current UPB campaign (R9 / R10): last, best and cited checkpoints, evidence"},
+  {"class": "HISTORICAL", "glob": ["~/frankenstein-lab/phon/*", "~/disk/mix/*", "~/fable-upb-staging/regression/*", "~/fable-upb-staging/weekend/*", "~/fable-upb-staging/checkpoints/*"], "reason": "finished campaigns (phoneme TTS mixed / EU / AFR models, UPB before R9): owner decision per family"}
+ ]
+}
