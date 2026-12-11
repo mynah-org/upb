@@ -40,3 +40,12 @@ def test_no_arm_is_trained_on_a_parent_that_did_not_finish_and_holdouts_are_as_d
     assert "map_relational_free.json" in BY["R10u-REL1-PARENT"]["command"] and "map_relational_bounded.json" in BY["R10u-REL2-PARENT"]["command"]
     for k in ("REL1", "REL2"):
         assert f"/runs/PARENT/W2-{k}/train/checkpoint_008000.pt" in BY[f"R10n-{'RELS' if k == 'REL1' else 'RELT'}-R10-{k}-XZ-TRAIN"]["command"]
+
+
+def test_no_block_waits_on_an_entry_that_the_ledger_may_hold_for_ever():
+    """A ledger-held arm stays HELD when its gate never passes; the worker cascades BLOCKED only through PENDING
+    entries. So the first entry of a block may depend on gates, parents and hand-released entries, never on an arm."""
+    for e in ALL:
+        if not e["held_reason"].startswith("LEDGER"):
+            for d in e["depends"]:
+                assert d not in BY or not BY[d]["held_reason"].startswith("LEDGER"), (e["id"], d)

@@ -50,7 +50,7 @@ def worker2():
     L.entries = []
     g = L.stage("XJF", "R10u-RELP-CANARY", H + "Stage XJF: the flat arm of the joint holdout {zˤ, ðˤ}, matched to the hybrid arm R10-HYBRID-XJ (same options, same seed). "
                 "Read on the zˤ panel on worker 1: hybrid − flat on recall − false alarm, paired.", [("R10-FLAT-XJ", FLAT, S[1] + NOZD, 1000)], 1.2)
-    out, prev = list(L.entries), "R10n-XJF-R10-FLAT-XJ-EVAL-EMA"
+    out, prev = list(L.entries), "R10n-XJF-GATE"
     for name, stage in (("REL1", "RELS"), ("REL2", "RELT")):
         p = rel_parent(L, name, prev)
         ck = f"{G}/runs/PARENT/W2-{name}/train/checkpoint_008000.pt"
@@ -62,7 +62,7 @@ def worker2():
             if e["id"].endswith("-GATE"):
                 e["allow_dependency_status"] = ["PASS"]              # no arm of a parent that did not finish
         out += [p] + L.entries
-        prev = f"R10n-{stage}-R10-{name}-XZ-EVAL-EMA"
+        prev = f"R10n-{stage}-GATE"        # the gate reaches a final state whatever happens to the parent; a ledger-held arm may never (review 2, finding 20). List order keeps the blocks serial
     return hold(out)
 
 
@@ -76,7 +76,7 @@ def worker1():
             extra=[day.panel(L, kind, lab, day.ck(run), [f"R10n-XZS-{run}-TRAIN"]) for run, lab in (("R10-HYBRID-XZS", "HYBRID-XZS"), ("R10-FLAT-XZS", "FLAT-XZS")) for kind in ("XZ2", "SX2")])
     out = list(L.entries)
     p2 = f"{R9}/runs/W2-HYBRID-P2/train"
-    parent = {"id": "R10u-P2H-PARENT", "depends": ["R10r-SX2-FLAT-XZS"], "allow_dependency_status": FINAL, "pass_statuses": ["COMPLETE"], "fail_statuses": ["FAILED", "STOPPED"], "timeout_s": 21600,
+    parent = {"id": "R10u-P2H-PARENT", "depends": ["R10n-XZS-GATE"], "allow_dependency_status": FINAL, "pass_statuses": ["COMPLETE"], "fail_statuses": ["FAILED", "STOPPED"], "timeout_s": 21600,
               "result_file": f"{p2}/results.json",
               "preflight": f"set -e; test ! -e {p2}/results.json; test -s {R9}/runs/W1_SELECTION.json; test -s /home/gabriele/fable-upb-staging/data/r9pool7/pool_audit.json; bash -c 'cd {R9}/v2 && sha256sum -c SOURCES.sha256 --quiet'",
               "command": day.guard(L, "P2H-PARENT", 2.4) + f"bash {R9}/v2/run_wave2_train.sh W2-HYBRID-P2 hybrid_v3 64000 --seed 20261212",
@@ -91,7 +91,7 @@ def worker1():
         if e["id"].endswith("-GATE"):
             e["allow_dependency_status"] = ["PASS"]
     out += [parent] + L.entries
-    peer, prev = [], "R10r-XZ2-HYBP2-XZ"
+    peer, prev = [], "R10n-P2H-GATE"
     for run in ("R10-FLAT-XJ", "R10-REL1-A4K", "R10-REL1-XZ", "R10-REL2-A4K", "R10-REL2-XZ"):       # waits without GPU for worker 2's checkpoints: LAST in the lane (ledger OWN-26)
         fid = f"R10u-FETCH-{run}"
         peer.append({"id": fid, "depends": [prev], "allow_dependency_status": FINAL, "pass_statuses": ["COMPLETE"], "fail_statuses": ["FAILED"], "timeout_s": 30000,
