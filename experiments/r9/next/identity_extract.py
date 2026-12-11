@@ -9,7 +9,9 @@ is written: a missing symbol is below the floor, so a class score read from the 
 class size, whatever the classes are), the maximum non-blank mass, the
 op of the unconstrained greedy decoding at that phone (identity.align against the expected symbols, the pair members
 as their shared symbol, exactly as the probe aligns them) and the local error around it.
-usage: identity_extract.py TOKENS.jsonl AUDIO_ROOT OUT.jsonl [--condition original] [--floor 0.001]
+usage: identity_extract.py TOKENS.jsonl AUDIO_ROOT OUT.jsonl [--condition original] [--floor 0.001] [--model NAME]
+  --model NAME keeps only the files of that model: a probe export holds the real references AND a system, whose audio
+  live in different directories (first run on a worker, 2026-12-11: half the files were "missing").
   AUDIO_ROOT/<file> must exist for every `file` of the export (generated wav directory, or a directory of links to
   the real / copy-synthesised recordings). Refuses to overwrite."""
 from __future__ import annotations
@@ -29,7 +31,7 @@ def main(argv: list[str]) -> int:
         print(__doc__, file=sys.stderr)
         return 2
     tokens_p, root, out_p = argv[0], Path(argv[1]), argv[2]
-    opts = {"--condition": "original", "--floor": "0.001"}
+    opts = {"--condition": "original", "--floor": "0.001", "--model": None}
     for i in range(3, len(argv), 2):
         if argv[i] not in opts or i + 1 >= len(argv):
             print(f"unknown option {argv[i]}", file=sys.stderr)
@@ -61,12 +63,17 @@ def main(argv: list[str]) -> int:
     for line in open(tokens_p, encoding="utf-8"):
         r = json.loads(line)
         key = (r.get("model"), r.get("role"), r.get("filename"), r.get("file"))
+        if opts["--model"] is not None and key[0] != opts["--model"]:
+            continue
         if r["rec"] == "file":
             files[key] = r
         elif r["rec"] == "spans":
             spans[key] = {int(j): v for j, v in r["spans"].items()}
         elif r["rec"] == "token":
             toks.setdefault(key, []).append(r)
+    if not files:
+        print(f"no file record{' of model ' + opts['--model'] if opts['--model'] else ''} in {tokens_p}", file=sys.stderr)
+        return 4
     floor, n_out, missing = float(opts["--floor"]), 0, []
     with open(out_p + ".tmp", "w", encoding="utf-8") as f:
         for key, frec in files.items():

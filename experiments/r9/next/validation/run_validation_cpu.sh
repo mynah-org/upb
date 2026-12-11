@@ -48,7 +48,7 @@ step derive_eos_selftest "$STAGE/cpu.sh" "$N/derive_eos_ckpt.py" "$(dirname "$HY
 step derive_eos_bias_changed python3 -c "import json,sys; d=json.load(open(sys.argv[1])); r=d['replaced']; sys.exit(0 if d['status']=='COMPLETE' and d['head_written_as_given'] and abs(r['bias_new']-r['bias_old']-1.0)<1e-4 else 4)" "$O/derive_eos_selftest/train/derivation.json"
 step derive_shuffle_selftest "$STAGE/cpu.sh" "$N/derive_shuffle_ckpt.py" derive "$(dirname "$SHUFP")" 8000 "$O/derive_shuffle_consistent/train" "$O/shuffle_map_consistent.json"
 # 5. recogniser-side identity features on an existing readout (generated tokens; the real-speech calibration is a later step)
-step identity_extract "$STAGE/cpu.sh" "$N/identity_extract.py" "$R9/runs/XZ2/HYBRID-XZ/kab_tokens.jsonl" "$R9/runs/XZ2/HYBRID-XZ/kab/wav" "$O/identity_tokens_hybrid_xz.jsonl" --condition generated
+step identity_extract "$STAGE/cpu.sh" "$N/identity_extract.py" "$R9/runs/XZ2/HYBRID-XZ/kab_tokens.jsonl" "$R9/runs/XZ2/HYBRID-XZ/kab/wav" "$O/identity_tokens_hybrid_xz.jsonl" --condition generated --model HYBRID-XZ
 python3 - "$O" <<'PY'
 import json, sys
 o = sys.argv[1]
