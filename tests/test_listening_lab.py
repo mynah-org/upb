@@ -57,3 +57,28 @@ def test_cache_key_changes_with_identity_weights_prompt_and_settings():
     assert len({k, labcore.cell_key(case, {"identity": "B", "weights": "raw"}, {"seed": 11}), labcore.cell_key(case, {"identity": "A", "weights": "ema"}, {"seed": 11}),
                 labcore.cell_key(case, {"identity": "A", "weights": "raw"}, {"seed": 29}), labcore.cell_key({**case, "prompt": {"audio": "q.wav"}}, {"identity": "A", "weights": "raw"}, {"seed": 11}),
                 labcore.cell_key({**case, "version": 2}, {"identity": "A", "weights": "raw"}, {"seed": 11})}) == 6
+
+
+def test_an_intervened_readout_is_used_only_when_declared_labelled_and_never_shares_a_cell_with_the_model(tmp_path):
+    """An intervened run has the model's checkpoint and the case's text: without the specification in the key its
+    audio would be served as the model's own. It is read only from its quarantined file, only in a column that says so."""
+    spec_p = world(tmp_path)
+    iv = tmp_path / "iv"; (iv / "wav").mkdir(parents=True)
+    (iv / "wav" / "x.wav").write_bytes(b"RIFF" + b"9" * 2000)                                        # other audio than the model's own cell
+    std = json.loads((tmp_path / "gen" / "results.json").read_text())
+    body = {"status": "COMPLETE", "schema": "upb-native-eval-intervened/1", "effective_config": std["effective_config"], "records": std["records"],
+            "intervention": {"specification": {"name": "remove", "select": {"segments": ["zˤ"]}}, "specification_sha256": "S" * 64}, "evaluator_contract_of_unintervened_sources": std["contract"]}
+    (iv / "results.intervened.json").write_text(json.dumps(body))
+    spec = json.loads(spec_p.read_text())
+    spec["columns"] = [{"label": "m", "model": "m", "readouts": {"p": {"gen": str(tmp_path / "gen")}}},
+                       {"label": "m intervened: feature removed", "model": "m", "readouts": {"p": {"gen": str(iv), "intervened": True}}},
+                       {"label": "m again", "model": "m", "readouts": {"p": {"gen": str(iv), "intervened": True}}},            # label does not say it
+                       {"label": "m intervened, wrong directory", "model": "m", "readouts": {"p": {"gen": str(tmp_path / "gen"), "intervened": True}}},
+                       {"label": "plain column on an intervened directory", "model": "m", "readouts": {"p": {"gen": str(iv)}}}]
+    spec_p.write_text(json.dumps(spec))
+    cells = lab.build(str(spec_p), str(tmp_path / "out"))["cases"][0]["_cells"]
+    own, ivc = cells["m"], cells["m intervened: feature removed"]
+    assert own["file"] != ivc["file"] and ivc["meta"]["origin"] == "intervened_readout" and ivc["meta"]["intervention"]["specification_sha256"] == "S" * 64
+    assert (tmp_path / "out" / ivc["file"]).read_bytes() != (tmp_path / "out" / own["file"]).read_bytes()
+    assert "label says" in cells["m again"]["reason"] and "results.intervened.json" in cells["m intervened, wrong directory"]["reason"]
+    assert cells["plain column on an intervened directory"]["reason"] == "no results.json"

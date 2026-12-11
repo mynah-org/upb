@@ -15,11 +15,24 @@ import os
 CHECKS = ("parent_identity", "training_source_identity", "encoder_identity", "prompt_contract", "backbone_identity", "generation_parity")
 
 
-def load_readout(gen_dir: str) -> tuple[dict | None, str]:
-    p = os.path.join(gen_dir, "results.json")
+def load_readout(gen_dir: str, intervened: bool = False) -> tuple[dict | None, str]:
+    """A standard readout (results.json), or, only when the column DECLARES it, the quarantined output of an
+    intervened run (results.intervened.json: the encoder input was edited at inference, so it is not a model's
+    readout). The two never stand in for each other: a standard name in an intervened directory, or the reverse, is
+    'no results'. The contract checked for an intervened run is the evaluator's contract of the unintervened sources."""
+    name = "results.intervened.json" if intervened else "results.json"
+    p = os.path.join(gen_dir, name)
     if not os.path.exists(p):
-        return None, "no results.json"
+        return None, f"no {name}"
     g = json.load(open(p, encoding="utf-8"))
+    if intervened:
+        iv = g.get("intervention") or {}
+        if g.get("schema") != "upb-native-eval-intervened/1" or not iv.get("specification"):
+            return None, "not an intervened evaluator output"
+        if not iv.get("specification_sha256"):
+            import hashlib
+            iv["specification_sha256"] = hashlib.sha256(json.dumps(iv["specification"], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+        g = {**g, "intervention": iv, "contract": g.get("evaluator_contract_of_unintervened_sources") or {}}
     if g.get("status") != "COMPLETE":
         return None, f"readout status {g.get('status')}"
     ch = (g.get("contract") or {}).get("checks") or {}
@@ -29,11 +42,11 @@ def load_readout(gen_dir: str) -> tuple[dict | None, str]:
     return g, ""
 
 
-def ingest_cell(case: dict, model: dict, gen_dir: str, seed: int, condition: str) -> tuple[dict | None, str]:
+def ingest_cell(case: dict, model: dict, gen_dir: str, seed: int, condition: str, intervened: bool = False) -> tuple[dict | None, str]:
     """-> ({wav, meta}, "") or (None, reason)."""
     if model.get("provenance") == "legacy_generation":
-        return ingest_legacy(case, model, gen_dir, seed, condition)
-    g, why = load_readout(gen_dir)
+        return (None, "an intervened readout of a legacy generation is not defined") if intervened else ingest_legacy(case, model, gen_dir, seed, condition)
+    g, why = load_readout(gen_dir, intervened)
     if g is None:
         return None, why
     ck = (g["contract"].get("checkpoint") or {})
@@ -51,7 +64,9 @@ def ingest_cell(case: dict, model: dict, gen_dir: str, seed: int, condition: str
     if not os.path.isfile(wav):
         return None, "audio file missing"
     eff = g.get("effective_config") or {}
-    meta = {"origin": "ingested_readout", "readout": gen_dir, "checkpoint_sha256": ck["sha256"], "weights": ck.get("weights", "raw"), "step": ck.get("step"),
+    meta = {"origin": "intervened_readout" if intervened else "ingested_readout",
+            **({"intervention": {"name": g["intervention"]["specification"].get("name"), "specification_sha256": g["intervention"]["specification_sha256"],
+                                 "note": "the encoder input was edited at inference: not a model's output"}} if intervened else {}), "readout": gen_dir, "checkpoint_sha256": ck["sha256"], "weights": ck.get("weights", "raw"), "step": ck.get("step"),
             "arm": ck.get("arm"), "seed": seed, "condition": condition, "prompt_policy": rec.get("prompt_policy"),
             "settings": {k: eff.get(k) for k in ("cfg", "temp", "eos_threshold", "eos_countdown", "max_frames", "voice_sec")},
             "frames": rec.get("frames"), "duration_s": rec.get("duration_s"), "duration_ratio": rec.get("duration_ratio"), "hit_max_frames": bool(rec.get("hit_max_frames")),

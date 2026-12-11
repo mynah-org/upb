@@ -11,15 +11,15 @@ import json
 import os
 
 
-def probe_index(eval_dir: str) -> dict:
+def probe_index(eval_dir: str, intervened: bool = False) -> dict:
     """{filename: {"file": rec, "tokens": [...]}} of the SYSTEM (not the reference) + cell calibration, from a probe export."""
     out, cal = {}, {}
-    pj = os.path.join(eval_dir, "kab_probe.json")
+    pj = os.path.join(eval_dir, "kab_probe.intervened.json" if intervened else "kab_probe.json")
     if os.path.exists(pj):
         for v in (json.load(open(pj, encoding="utf-8")).get("cells") or {}).values():
             if v.get("position") == "*" and v.get("novelty") == "all":
                 cal[v["pair"]] = v.get("calibration")
-    tj = os.path.join(eval_dir, "kab_tokens.jsonl")
+    tj = os.path.join(eval_dir, "kab_tokens.intervened.jsonl" if intervened else "kab_tokens.jsonl")
     if os.path.exists(tj):
         for line in open(tj, encoding="utf-8"):
             if not line.strip():

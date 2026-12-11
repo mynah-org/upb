@@ -4,7 +4,7 @@
   lab.py plan  SPEC.json OUT.jsonl      evaluator manifest rows for the cells that `build` reported missing
 SPEC: {"title", "note", "cases": [JSONL paths], "models": MODELS.json, "seed": 11, "condition": "upb_true_cfg2",
        "listening_candidate": COLUMN (the ONE model of the simple view, chosen explicitly), "compare_model": COLUMN?, "candidate_note",
-       "columns": [{"label", "model", "description", "readouts": {PANEL: {"gen": DIR, "probe": DIR?, "recognition": FILE?}}}],
+       "columns": [{"label", "model", "description", "readouts": {PANEL: {"gen": DIR, "probe": DIR?, "recognition": FILE?, "intervened": true?}}}],
        "coverage": [{"language", "status", "phenomena", "note"}]}
 A case names its panel (`panel`); a column's readout of that panel is where its cell is looked for. Pure standard library."""
 from __future__ import annotations
@@ -43,12 +43,20 @@ def build(spec_path: str, out: str) -> dict:
             if ro is None:
                 c["_cells"][col["label"]] = {"reason": f"this model has no readout of panel {c.get('panel')}"}; stats["missing"] += 1
                 continue
-            g, why = (None, "") if m.get("provenance") == "legacy_generation" else generate.load_readout(ro["gen"])
-            settings = {"seed": seed, "condition": cond, **({k: (g.get("effective_config") or {}).get(k) for k in ("cfg", "temp", "eos_threshold", "max_frames")} if g else {})}
+            iv = bool(ro.get("intervened"))
+            if iv and "intervened" not in col["label"].lower():
+                c["_cells"][col["label"]] = {"reason": "an intervened readout must sit in a column whose label says 'intervened'"}; stats["missing"] += 1
+                continue
+            g, why = (None, "") if m.get("provenance") == "legacy_generation" else generate.load_readout(ro["gen"], iv)
+            if iv and g is None:                      # without the specification there is no key that tells it from the model's own cell
+                c["_cells"][col["label"]] = {"reason": why or "no intervened readout"}; stats["missing"] += 1
+                continue
+            settings = {"seed": seed, "condition": cond, **({k: (g.get("effective_config") or {}).get(k) for k in ("cfg", "temp", "eos_threshold", "max_frames")} if g else {}),
+                        **({"intervention": g["intervention"]["specification_sha256"]} if iv else {})}
             key = labcore.cell_key(c, m, settings)
             meta = store.get(key)
             if meta is None:
-                got, why = generate.ingest_cell(c, m, ro["gen"], seed, cond)
+                got, why = generate.ingest_cell(c, m, ro["gen"], seed, cond, iv)
                 if got is None:
                     c["_cells"][col["label"]] = {"reason": why}; stats["missing"] += 1
                     continue
@@ -57,7 +65,7 @@ def build(spec_path: str, out: str) -> dict:
                 stats["cached"] += 1
             obs = []
             if ro.get("probe"):
-                pi = idx_cache.setdefault(("p", ro["probe"]), observe.probe_index(ro["probe"]))
+                pi = idx_cache.setdefault(("p", ro["probe"], iv), observe.probe_index(ro["probe"], iv))
                 obs.append({"kind": "probe", **observe.probe_observation(pi, c["source"]["filename"], (c.get("target") or {}).get("pair"))})
             if ro.get("recognition"):
                 ri = idx_cache.setdefault(("r", ro["recognition"]), observe.recognition_index(ro["recognition"]))
