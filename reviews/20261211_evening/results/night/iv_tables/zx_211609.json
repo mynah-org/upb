@@ -1,0 +1,154 @@
+{
+ "schema": "upb-iv-table/1",
+ "pair": "zˤ|z",
+ "panel": "/home/user/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl",
+ "draws": 4000,
+ "unit": "speaker",
+ "recordings_outside_the_panel": 0,
+ "reading": "judged marked at the expected position under the intervention; not consonant identity",
+ "reference": "untouched",
+ "members": {
+  "marked": {
+   "inventory": 150,
+   "speakers": 122,
+   "systems": {
+    "untouched": {
+     "rate": 0.7267,
+     "ci95": [
+      0.656,
+      0.794
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.7267,
+     "rate_if_unread_marked": 0.7267
+    },
+    "zx_modifier_lane_zero": {
+     "rate": 0.0867,
+     "ci95": [
+      0.045,
+      0.132
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0867,
+     "rate_if_unread_marked": 0.0867,
+     "vs_reference": {
+      "common_tokens": 150,
+      "diff": -0.64,
+      "ci95": [
+       -0.715,
+       -0.564
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       -0.64,
+       -0.64
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "zx_remove_feature": {
+     "rate": 0.0733,
+     "ci95": [
+      0.033,
+      0.117
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0733,
+     "rate_if_unread_marked": 0.0733,
+     "vs_reference": {
+      "common_tokens": 150,
+      "diff": -0.6533,
+      "ci95": [
+       -0.729,
+       -0.577
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       -0.6533,
+       -0.6533
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    }
+   }
+  },
+  "plain": {
+   "inventory": 24,
+   "speakers": 22,
+   "systems": {
+    "untouched": {
+     "rate": 0.0417,
+     "ci95": [
+      0.0,
+      0.136
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0417,
+     "rate_if_unread_marked": 0.0417
+    },
+    "zx_modifier_lane_zero": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0,
+     "rate_if_unread_marked": 0.0,
+     "vs_reference": {
+      "common_tokens": 24,
+      "diff": -0.0417,
+      "ci95": [
+       -0.136,
+       0.0
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       -0.0417,
+       -0.0417
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "zx_remove_feature": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0,
+     "rate_if_unread_marked": 0.0,
+     "vs_reference": {
+      "common_tokens": 24,
+      "diff": -0.0417,
+      "ci95": [
+       -0.136,
+       0.0
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       -0.0417,
+       -0.0417
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    }
+   }
+  }
+ }
+}
