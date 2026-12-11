@@ -1,0 +1,10 @@
+{
+ "schema": "upb-pinned-tools/1",
+ "note": "Tools the campaign runs by hash. `repo` names where the same bytes are in this repository (commit:path, or a path at HEAD).",
+ "tools": [
+  {"name": "evaluator", "deployed": "$R9/v2/eval_upb_native.py", "sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f", "repo": "0e369e6:scripts/eval_upb_native.py"},
+  {"name": "kabyle pair probe", "deployed": "~/fable-upb-staging/regression/kab_acq/kab_probe.py", "sha256_prefix": "e121f2332a7a", "repo": "reviews/20261204_audit/evidence/workerA/regression/kab_acq/kab_probe.py"},
+  {"name": "kabyle pair probe scorer", "deployed": "~/fable-upb-staging/regression/kab_acq/kab_probe_score.py", "sha256_prefix": "c9eca6c9de04", "repo": "reviews/20261204_audit/evidence/workerA/regression/kab_acq/kab_probe_score.py"},
+  {"name": "eos head refit (D1)", "deployed": "lab copy, labs/phoneme_tts/eos_head_refit.py", "sha256": "454547edf1602cc0e9b3164d12276d1d3a6a80ec7858a9c821b130d6319633cc", "repo": "tools/eos/eos_head_refit.py"}
+ ]
+}
