@@ -1,5 +1,16 @@
 # UPB cumulative findings
 
+## 2026-12-11 — the shuffled control leaves the acquisition language's new segments underanged (ledger NDR-01)
+
+MEASURED (CPU, read-only): the shuffled arm's segment map is built from the parents' corpus (158 entries); 28 of 67
+Kabyle segment types (12.1 % of tokens) are not in it and keep their TRUE feature vectors: every emphatic, ħ ʕ β ç ʝ
+and many geminates. Plain z s t r, q and k are deranged. Consequence: in the shuffled held-out arm the pharyngeal
+modifier was trained on true emphatics and zˤ had its true vector, but no trained plain z stood behind its core.
+The hybrid − shuffled held-out contrast (+0.51) STANDS and is reinterpreted: it isolates the trained base consonant
+with the modifier lane held equal; it is not a structure-versus-no-structure control. "Shuffled also acquires" holds
+as written only for q | k. Parent-level comparisons are unaffected. Detail, impact table and the two corrected
+controls (CONSISTENT / SCRAMBLED, prepared, not run): `reviews/20261211_gap_cycle/NDR01_SHUFFLED_CONTROL.md`.
+
 ## Executive conclusion
 
 The retrospective campaign audit changes the canonical interpretation. The
