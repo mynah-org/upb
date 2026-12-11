@@ -1,5 +1,22 @@
 # UPB research handoff state
 
+## 2026-12-11 09:45 UTC — atomic control read; day queues verified running without outside help
+
+- Atomic control (panel, 150 tokens): seen arm 0.40, held-out arm (zˤ = unknown row) 0.42 [0.34, 0.50], false alarm 0.04:
+  the floor for a model that cannot know the segment is 0.42, not 0.20. Hybrid held-out 0.73: +0.31 [0.20, 0.40] above it;
+  flat 0.20 and shuffled 0.22 are BELOW the atomic floor. Cross checks COMPLETE (200 standard rows, 146 panel rows).
+  Analogical atomic control (derived row for zˤ): 0.27 [0.20, 0.35], below the unknown-row arm (−0.15 [−0.23, −0.07]).
+  Files: `summaries/morning_20261211/xz2_contrasts_final.{json,txt}` (worker 1), report rebuilt (section 5).
+- `R10n-REPH-GATE` COMPLETE at 09:34 UTC with no intervention; `R10n-REPH-R10-HYBRID-A4K-S2-TRAIN` running. Worker 2:
+  first hybrid reuse panel COMPLETE, second running, `R10n-REPS-GATE` next.
+- Keeper defect found and corrected on both workers (ledger OWN-44): worker 1's cron keeper had been exiting at its own
+  lock since 03:40 UTC. The repository ledger has 261 findings (OWN-44 added after the installation); the workers hold the
+  260-finding ledger of commit 70fe7b3, whose gates are unaffected (OWN-44 blocks no stage).
+- Budget at 09:35 UTC: 33.8 h used of 60. Listening: 42 word cases, second reference-retrieval pass running on worker 1
+  (`listening_lab_packs/listen_v1/words_second_pass.log`); generation and pack build are queued last on worker 1.
+- This evening: read `summaries/day_20261211/day_final.json` and the two contrast tables, both workers' queues, rebuild the
+  PDF (also the 9 December part: R9 recovery and parents), verify OWN-39 / OWN-40 with their execution evidence.
+
 ## 2026-12-11 10:00 UTC — day queues under the 60 GPU-hour authorisation (both workers autonomous; no outside session needed)
 
 - Owner GO (morning of 2026-12-11): total budget 60 GPU-hours inclusive. `audit/budget_ceiling.json` = 60 on both workers
