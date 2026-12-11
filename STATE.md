@@ -1,5 +1,32 @@
 # UPB research handoff state
 
+## 2026-12-11 10:00 UTC — day queues under the 60 GPU-hour authorisation (both workers autonomous; no outside session needed)
+
+- Owner GO (morning of 2026-12-11): total budget 60 GPU-hours inclusive. `audit/budget_ceiling.json` = 60 on both workers
+  (previous file kept beside it). Ledger rebuilt on commit 70fe7b3 (260 findings; stages REPH, XSH, REPS, XSF; decision
+  record OWN-43) and INSTALLED on both workers with its repository tests evidence (previous ledger and evidence kept as
+  `*.before_<stamp>`); the gates of C6ZH, HYB, R10_RELEASE (worker 1) and C6ZS, EXT2 (worker 2) are COMPLETE on it.
+- Generator: `experiments/r9/night/make_day_entries.py`; entries on the workers in `summaries/day_20261211/entries/`.
+- Worker 1 (lane dgx1r9x), in order: rest of `R10q-*` (atomic panel readouts, cross checks, `R10q-XZ2-FINAL`, tables);
+  `R10r-XZ2-ATOM-XZ-ANALOGY` (derived checkpoint `runs/R10-ATOM-XZ-ANALOGY`, record `train/derivation.json`); stage REPH
+  (hybrid seen + zˤ-held-out, seeds 2 and 3, with panel readouts); stage XSH (hybrid with sˤ held out; sˤ panel
+  `panels/acq_xz/kab_sx2.jsonl`, 58 rows, 60 tokens); `R10r-EOSDIAG-HYBRID-XZ-THR-M3`; `R10r-FETCH-*` + panel readouts of
+  worker 2's arms (each fetch waits up to 7 h, without GPU, for the peer's checkpoint index); `R10r-DAY-FINAL`
+  (CPU: `summaries/day_20261211/{zx2,sx2}_contrasts_all.{json,txt}`, EOS checks, listening pack, report HTML);
+  `R10r-LAB-GEN-*` and `R10r-LAB-BUILD` (word list with verified human recordings, Simple listening view).
+- Worker 2 (lane dgx2r9z), in order: `R10r-REUSE-HYBRID-R10A4K`, `-R10XZ` (cross-voice reuse of the hybrid arms); stage
+  REPS (shuffled seen + held-out seeds 2 and 3, flat held-out seed 2); stage XSF (flat and shuffled with sˤ held out);
+  `R10r-MORNING-W2C`.
+- Every training stage is released by its own gate entry (budget guard at 60, arm-command check on the pinned revision 3,
+  ledger gate, release); a failed gate leaves its arms HELD and the later entries still run.
+- NOT queued (not ready, need reviewed code): inference-time feature ablations, consonant-identity analysis, D1-style EOS
+  head refit, /q/ held-out arms, Mixed23 column, recovery of the invariance / REPA hypotheses (RV-06, RV-10 deferred).
+- Listening laboratory: `tools/listening_lab` (Simple view = `index.html`, Research view = `research.html`; `words.py`
+  reference retrieval from Wiktionary / Commons / Lingua Libre; `run_listen_pack.sh refs|build`); packs on worker 1 under
+  `listening_lab_packs/{focus_20261211,listen_v1}`, served on the LAN (tmux `upb-lab`, port 8765).
+- Listening candidate (explicit choice, not "the newest"): `R10-HYBRID-A4K` step 1,000 raw. Owner's listening notes of the
+  morning (Italian and English very good, Swahili promising, EOS problems on African languages) are subjective and exploratory.
+
 ## 2026-12-11 09:30 UTC — night read, failed evaluations recovered, held-out panel complete for hybrid / flat / shuffled
 
 - Start here: `reviews/20261211_morning/report/UPB_REPORT_20261209_11.pdf` (source `build_report.py`, `charts.py`; numbers of

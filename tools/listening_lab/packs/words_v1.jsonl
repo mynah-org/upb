@@ -1,0 +1,46 @@
+{"language": "it", "language_name": "Italian", "word": "accumulazione", "phenomena": ["length", "lexical_stress"], "note": "long word, geminate kk, affricate"}
+{"language": "it", "language_name": "Italian", "word": "casa", "note": "common word"}
+{"language": "it", "language_name": "Italian", "word": "pala", "kind": "minimal_pair", "phenomena": ["length"], "note": "minimal pair with palla (single / geminate l)"}
+{"language": "it", "language_name": "Italian", "word": "palla", "kind": "minimal_pair", "phenomena": ["length"], "note": "minimal pair with pala (single / geminate l)"}
+{"language": "it", "language_name": "Italian", "word": "gnocchi", "note": "palatal nasal, geminate"}
+{"language": "it", "language_name": "Italian", "word": "buongiorno", "note": "greeting"}
+{"language": "en", "language_name": "English", "word": "water", "phenomena": ["rhotic"], "note": "flap and rhotic vowel in US English"}
+{"language": "en", "language_name": "English", "word": "thought", "note": "dental fricative"}
+{"language": "en", "language_name": "English", "word": "record", "phenomena": ["lexical_stress"], "note": "stress distinguishes noun and verb"}
+{"language": "en", "language_name": "English", "word": "squirrel", "phenomena": ["rhotic"], "note": "rhotic cluster"}
+{"language": "fr", "language_name": "French", "word": "bonjour", "phenomena": ["nasal_vowel", "rhotic"], "note": "nasal vowel, uvular r; French is not in the UPB training"}
+{"language": "fr", "language_name": "French", "word": "grenouille", "phenomena": ["rhotic"], "note": "uvular r, glide"}
+{"language": "fr", "language_name": "French", "word": "rue", "phenomena": ["rhotic"], "note": "front rounded vowel"}
+{"language": "es", "language_name": "Spanish", "word": "perro", "kind": "minimal_pair", "phenomena": ["rhotic"], "note": "trill; minimal pair with pero"}
+{"language": "es", "language_name": "Spanish", "word": "pero", "kind": "minimal_pair", "phenomena": ["rhotic"], "note": "tap; minimal pair with perro"}
+{"language": "es", "language_name": "Spanish", "word": "jamón", "phenomena": ["lexical_stress"], "note": "velar fricative, final stress"}
+{"language": "cs", "language_name": "Czech", "word": "čtvrtek", "note": "syllabic r, cluster"}
+{"language": "cs", "language_name": "Czech", "word": "řeka", "phenomena": ["rhotic"], "note": "raised alveolar trill ř"}
+{"language": "cs", "language_name": "Czech", "word": "dlouhý", "phenomena": ["length"], "note": "vowel length"}
+{"language": "hi", "language_name": "Hindi", "word": "नमस्ते", "note": "greeting"}
+{"language": "hi", "language_name": "Hindi", "word": "ठंडा", "phenomena": ["retroflex", "aspiration"], "note": "aspirated retroflex stop"}
+{"language": "hi", "language_name": "Hindi", "word": "खाना", "phenomena": ["aspiration", "length"], "note": "aspirated velar stop, long vowels"}
+{"language": "hi", "language_name": "Hindi", "word": "घर", "phenomena": ["aspiration"], "note": "breathy voiced stop"}
+{"language": "ta", "language_name": "Tamil", "word": "தமிழ்", "phenomena": ["retroflex"], "note": "retroflex approximant; Tamil is not in the UPB training"}
+{"language": "ta", "language_name": "Tamil", "word": "பழம்", "phenomena": ["retroflex"], "note": "retroflex approximant"}
+{"language": "sw", "language_name": "Swahili", "word": "habari", "note": "greeting"}
+{"language": "sw", "language_name": "Swahili", "word": "ndege", "note": "prenasalised stop"}
+{"language": "sw", "language_name": "Swahili", "word": "mbwa", "phenomena": ["labialization"], "note": "prenasalised stop with labial glide"}
+{"language": "sw", "language_name": "Swahili", "word": "rafiki", "note": "common word"}
+{"language": "xh", "language_name": "Xhosa", "word": "iqanda", "phenomena": ["click"], "note": "postalveolar click (q)"}
+{"language": "xh", "language_name": "Xhosa", "word": "ixesha", "phenomena": ["click"], "note": "lateral click (x)"}
+{"language": "xh", "language_name": "Xhosa", "word": "ucingo", "phenomena": ["click"], "note": "dental click (c)"}
+{"language": "xh", "language_name": "Xhosa", "word": "molo", "note": "greeting"}
+{"language": "sn", "language_name": "Shona", "word": "mbira", "note": "prenasalised stop; Shona is not in the UPB training"}
+{"language": "sn", "language_name": "Shona", "word": "baba", "phenomena": ["implosive"], "note": "implosive b in Shona"}
+{"language": "sn", "language_name": "Shona", "word": "svika", "phenomena": ["labialization"], "note": "whistled (labialised) fricative"}
+{"language": "yo", "language_name": "Yoruba", "word": "bàbá", "phenomena": ["tone"], "note": "low-high tone pattern"}
+{"language": "yo", "language_name": "Yoruba", "word": "ọjọ́", "phenomena": ["tone"], "note": "mid-high tone, open o"}
+{"language": "yo", "language_name": "Yoruba", "word": "omi", "phenomena": ["tone"], "note": "mid tones"}
+{"language": "kab", "language_name": "Kabyle", "word": "azul", "note": "greeting"}
+{"language": "kab", "language_name": "Kabyle", "word": "aqcic", "phenomena": ["uvular"], "note": "uvular q acquired from the donor data"}
+{"language": "ar", "language_name": "Arabic", "word": "صباح", "phenomena": ["pharyngealization"], "note": "emphatic s and pharyngeal fricative; Arabic is NOT a UPB language: exploratory access to what was acquired from Kabyle"}
+{"language": "ar", "language_name": "Arabic", "word": "قلب", "phenomena": ["uvular"], "note": "uvular q; exploratory"}
+{"language": "ar", "language_name": "Arabic", "word": "عين", "phenomena": ["pharyngealization"], "note": "pharyngeal ʕ; exploratory"}
+{"language": "ar", "language_name": "Arabic", "word": "ظل", "phenomena": ["pharyngealization"], "note": "emphatic dental fricative; exploratory"}
+{"language": "ar", "language_name": "Arabic", "word": "صديق", "phenomena": ["pharyngealization", "uvular"], "note": "emphatic s and uvular q; exploratory"}
