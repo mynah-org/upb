@@ -40,6 +40,25 @@ Known limits (review `../reviews/20261211_migration/NEON_MIGRATION_REVIEW.md`):
    a dirty tree, low disk or a pause file; cap turns per day; after two failed turns or an authentication failure
    write the pause file and stop.
 
+## Broker and tick wrapper (written and reviewed 2026-12-11; NOT deployed, autonomy NOT demonstrated)
+`tools/coordinator/broker.py` (status / release of entries of an approved plan / hold; one call at a time; budget and
+disk guards; a fresh peer snapshot; every call logged) and `tools/coordinator/tick.sh` (skip when nothing changed
+since the end of the last turn; refuse on a pause file, a dirty tree, low disk, the daily cap; pause after two
+failed turns or an authentication failure). Tests: `tests/test_broker.py` (the tick test runs on Linux only; it
+passes on worker 2). Two reviews of the first version found blockers, all closed (ledger EV2-05).
+Before it may be called unattended: (1) the owner's interactive logins below; (2) a configuration file and an
+approvals file on worker 1; (3) the agent under its own Unix user, with the queues writable only through the broker
+(until then the broker is a checked path, not an access control); (4) a run of several days in read-only mode.
+
+**Interactive steps only the owner can do** (credentials are never copied between machines by an agent):
+1. Codex on a worker: `ssh dgx2`, then `~/agent-cli/codex/codex login --device-auth`; open the address it prints in a
+   browser on any machine, enter the code, then `~/agent-cli/codex/codex login status`. (Alternative without a
+   browser: `printenv OPENAI_API_KEY | ~/agent-cli/codex/codex login --with-api-key`.) The same on worker 1 once
+   the binary is copied there (`~/agent-cli/codex`, release `rust-v0.177.1`, sha256 of the archive `e62e2d16…8186`).
+2. Antigravity: not installed on the workers. Its official installer puts an ARM64 Linux binary in `~/.local/bin`
+   and its sign-in prints an address to open in a browser; neither was run here (read the installer first).
+3. Approvals of plans: one line per plan in the approvals file, `<sha256>  approved by <who> on <YYYY-MM-DD>`.
+
 ## Migration stages
 1. Inventory and preservation — done (this repository; `reproducibility.md`).
 2. Standalone repository validated locally — pure tests and ledger pass here.
