@@ -13,7 +13,7 @@ and eos_replay.label_item (the D1 rule) turns them into end_min / end_max / reje
 into fit / replay / confirm BY SPEAKER (eos_fit_adapter.split_of). Logits are not copied: the adapter reads them from
 the dump. A rejected item stays in the file with its reason (it is in the denominators, never silently dropped).
 
-usage: eos_label_dump.py DUMP_DIR[,DUMP_DIR...] OUT_ITEMS.jsonl [--max-phone-error 0.5]
+usage: eos_label_dump.py DUMP_DIR[,DUMP_DIR...] OUT_ITEMS.jsonl [--max-phone-error 0.3]
   DUMP_DIR  one output directory of eos_dump.py (dump_index.jsonl, wav/, dump/*.npz), e.g. OUT/kab,OUT/preserve"""
 from __future__ import annotations
 
@@ -44,12 +44,16 @@ def collapse(best: list[int], blank: int) -> list[tuple[int, int, int]]:
 
 
 def align_last(ref: list, hyp: list) -> dict:
-    """Edit-distance alignment of the expected symbols to the recognised ones. -> index in `hyp` of the symbol
-    aligned (match or substitution) to the LAST reference symbol, or None when it is deleted; `matched_last` says
-    whether it is an exact match; `errors_to_end` counts substitutions, deletions and insertions up to that point."""
+    """Alignment of ALL the expected symbols to a PREFIX of the recognised ones (what follows in the hypothesis is the
+    tail after the content and costs nothing). -> {"hyp_index": position in `hyp` aligned to the last expected symbol
+    (None when it is deleted), "matched_last": exact match, "errors_to_end", "ops": per expected symbol
+    ("match" | "sub" | "del", hyp position or None), "insertions_before_last": hypothesis symbols between the last two
+    aligned expected symbols, "ambiguous": another end position reaches the same cost with an exact last symbol}.
+    Among the prefixes of equal cost the SHORTEST is taken; `label` rejects an ambiguous end instead of trusting it."""
     n, m = len(ref), len(hyp)
+    empty = {"hyp_index": None, "matched_last": False, "errors_to_end": None, "ops": [], "insertions_before_last": 0, "ambiguous": False}
     if n == 0:
-        return {"hyp_index": None, "matched_last": False, "errors_to_end": None}
+        return empty
     d = [[0] * (m + 1) for _ in range(n + 1)]
     for i in range(1, n + 1):
         d[i][0] = i
@@ -58,47 +62,82 @@ def align_last(ref: list, hyp: list) -> dict:
     for i in range(1, n + 1):
         for k in range(1, m + 1):
             d[i][k] = min(d[i - 1][k - 1] + (ref[i - 1] != hyp[k - 1]), d[i - 1][k] + 1, d[i][k - 1] + 1)
-    # the last reference symbol may be aligned to ANY hypothesis position: what follows it in the hypothesis is the
-    # tail (babble after the content), which must not count as error nor pull the alignment to the end of the audio.
-    # Among the positions with the fewest errors, the EARLIEST exact match (the content end, not a later repetition).
-    best = None
-    for k in range(1, m + 1):
-        cost = d[n - 1][k - 1] + (ref[n - 1] != hyp[k - 1])
-        exact = ref[n - 1] == hyp[k - 1]
-        key = (cost, not exact, k)
-        if best is None or key < best[0]:
-            best = (key, k - 1, exact, cost)
-    deleted = d[n - 1][0] + 1 if m == 0 else min(d[n - 1][k] for k in range(m + 1)) + 1      # the last symbol deleted
-    if best is None or deleted < best[3]:
-        return {"hyp_index": None, "matched_last": False, "errors_to_end": deleted}
-    return {"hyp_index": best[1], "matched_last": best[2], "errors_to_end": best[3]}
+    best = min(d[n])
+    ends = [k for k in range(m + 1) if d[n][k] == best]
+    k = ends[0]
+    exact_ends = [x for x in range(1, m + 1) if d[n][x] == best and hyp[x - 1] == ref[n - 1] and d[n - 1][x - 1] == best]
+    ops, i = [], n
+    while i > 0:                                                    # ties: match, substitution, deletion, insertion
+        if k > 0 and ref[i - 1] == hyp[k - 1] and d[i][k] == d[i - 1][k - 1]:
+            ops.append(("match", k - 1)); i, k = i - 1, k - 1
+        elif k > 0 and d[i][k] == d[i - 1][k - 1] + 1:
+            ops.append(("sub", k - 1)); i, k = i - 1, k - 1
+        elif d[i][k] == d[i - 1][k] + 1:
+            ops.append(("del", None)); i -= 1
+        else:
+            k -= 1
+    ops = ops[::-1]
+    last = ops[-1]
+    prev = next((o[1] for o in reversed(ops[:-1]) if o[1] is not None), None)
+    ins = 0 if last[1] is None or prev is None else last[1] - prev - 1
+    return {"hyp_index": last[1], "matched_last": last[0] == "match", "errors_to_end": best, "ops": ops, "insertions_before_last": ins, "ambiguous": len(exact_ends) > 1}
 
 
-def energy_end(x, sr: int, db: float = 35.0, frame_s: float = FRAME_S):
-    """End (s) of the last frame whose RMS is within `db` of the loudest frame; None for silence."""
+def energy_end(x, sr: int, db: float = 35.0, frame_s: float = FRAME_S, floor_rms: float = 1e-4):
+    """End (s) of the last RUN of at least two consecutive frames whose RMS is within `db` of the loudest frame and
+    above an absolute floor (a single late click is not speech); None for silence, a level below the floor or
+    non-finite samples."""
     import math
     n = max(1, int(sr * frame_s))
     rms = []
     for i in range(0, len(x) - n + 1, n):
         seg = x[i:i + n]
-        rms.append(math.sqrt(sum(float(v) * float(v) for v in seg) / n) if not hasattr(seg, "dot") else math.sqrt(float(seg.dot(seg)) / n))
-    if not rms or max(rms) <= 0:
+        v = float(seg.dot(seg)) if hasattr(seg, "dot") else sum(float(a) * float(a) for a in seg)
+        if not math.isfinite(v):
+            return None
+        rms.append(math.sqrt(v / n))
+    if not rms or max(rms) <= floor_rms:
         return None
-    floor = max(rms) * 10 ** (-db / 20)
-    last = max(i for i, v in enumerate(rms) if v >= floor)
-    return round((last + 1) * n / sr, 3)
+    floor = max(max(rms) * 10 ** (-db / 20), floor_rms)
+    on = [v >= floor for v in rms]
+    runs = [i for i in range(1, len(on)) if on[i] and on[i - 1]]
+    if not runs:
+        return None
+    return round((runs[-1] + 1) * n / sr, 3)
 
 
-def label(ref_ids, hyp, duration_s: float, e_end, max_phone_error: float = 0.5) -> dict:
-    """One item's label from the expected symbol ids, the collapsed hypothesis [(id, first, last)] and the energy end."""
+SUFFIX = 4                                                   # expected phones at the end that must be recognised almost intact
+TAIL_MARGIN_S = 0.2                                          # the recogniser's spike is not the acoustic end of the last phone
+
+
+def label(ref_ids, hyp, duration_s: float, e_end, max_phone_error: float = 0.3, max_gap_s: float = 0.5) -> dict:
+    """One item's label from the expected symbol ids, the collapsed hypothesis [(id, first, last)] and the energy end.
+    A label is given only when the END of the text is recognised: the last expected phone matched exactly, at most
+    one error among the last four, nothing inserted and no long gap before the last phone, one end position only.
+    Anything else is rejected with its reason (a cut or garbled item must never get a confident content end: a label
+    that is too early teaches the stop head to truncate)."""
+    none = {"end_min": None, "end_max": None}
     if ref_ids is None:
-        return {"end_min": None, "end_max": None, "reject": "unmapped_phone"}
+        return {**none, "reject": "unmapped_phone"}
     a = align_last(list(ref_ids), [h[0] for h in hyp])
-    last_end = None if a["hyp_index"] is None else round((hyp[a["hyp_index"]][2] + 1) * FRAME_S, 3)
     err = None if a["errors_to_end"] is None else a["errors_to_end"] / max(1, len(ref_ids))
-    lab = er.label_item(last_phone_end_s=last_end, last_phone_aligned=a["hyp_index"] is not None, phone_error_to_end=err, energy_end_s=e_end, duration_s=duration_s,
-                        max_phone_error=max_phone_error)
-    return {**lab, "last_phone_end_s": last_end, "last_phone_exact": a["matched_last"], "phone_error_to_end": None if err is None else round(err, 4), "energy_end_s": e_end}
+    extra = {"phone_error_to_end": None if err is None else round(err, 4), "energy_end_s": e_end}
+    if a["hyp_index"] is None or not a["matched_last"]:
+        return {**none, "reject": "last_phone_not_matched", **extra}
+    tail_ops = a["ops"][-SUFFIX:]
+    if sum(o[0] != "match" for o in tail_ops) > 1 or (len(a["ops"]) > 1 and a["ops"][-2][0] == "del"):
+        return {**none, "reject": "end_of_text_not_recognised", **extra}
+    if a["ambiguous"]:
+        return {**none, "reject": "ambiguous_end", **extra}
+    prev = next((o[1] for o in reversed(a["ops"][:-1]) if o[1] is not None), None)
+    gap = 0.0 if prev is None else (hyp[a["hyp_index"]][1] - hyp[prev][2]) * FRAME_S
+    if a["insertions_before_last"] or gap > max_gap_s:
+        return {**none, "reject": "break_before_last_phone", **extra}
+    last_end = round((hyp[a["hyp_index"]][2] + 1) * FRAME_S, 3)
+    lab = er.label_item(last_phone_end_s=last_end, last_phone_aligned=True, phone_error_to_end=err, energy_end_s=e_end, duration_s=duration_s, max_phone_error=max_phone_error)
+    if lab.get("non_speech_tail") and lab.get("reject") is None:      # keep an unlabelled band over the acoustic end of the last phone
+        lab = {**lab, "end_max": round(min(duration_s, last_end + TAIL_MARGIN_S), 3)}
+    return {**lab, "last_phone_end_s": last_end, "last_phone_exact": True, **extra}
 
 
 def item(row: dict, lab: dict) -> dict:
@@ -110,7 +149,7 @@ def main(argv: list[str]) -> int:
     if len(argv) < 2:
         print(__doc__, file=sys.stderr); return 2
     dumps, out_p = argv[0].split(","), argv[1]
-    mpe = float(argv[argv.index("--max-phone-error") + 1]) if "--max-phone-error" in argv else 0.5
+    mpe = float(argv[argv.index("--max-phone-error") + 1]) if "--max-phone-error" in argv else 0.3
     if os.path.exists(out_p):
         print(f"{out_p} exists", file=sys.stderr); return 6
     import glob
@@ -121,7 +160,7 @@ def main(argv: list[str]) -> int:
     from stit.ctc_tail import expected_phones                     # STIT's segmentation of an IPA word, as the probe scorer uses it
     import soundfile as sf
     import torch
-    from kab_probe import to_ids
+    from kab_probe import NEUTRAL, to_ids
     from scipy.signal import resample_poly
     from transformers import Wav2Vec2FeatureExtractor, Wav2Vec2ForCTC
     torch.set_grad_enabled(False); torch.set_num_threads(3)
@@ -131,7 +170,9 @@ def main(argv: list[str]) -> int:
     voc = {k: int(v) for k, v in vocab.items() if not k.startswith("<") and k != "|"}
     fx = Wav2Vec2FeatureExtractor.from_pretrained(ctc)
     model = Wav2Vec2ForCTC.from_pretrained(ctc).eval()
+    same = {voc[k]: voc[v] for k, v in NEUTRAL.items() if k in voc and v in voc}      # the expected symbols merge the probe's pair members: the recognised ones must too
     n = rejected = missing = 0
+    seen_ids: set[str] = set()
     reasons: dict[str, int] = {}
     with open(out_p + ".tmp", "w", encoding="utf-8") as f:
         for d in dumps:
@@ -150,8 +191,11 @@ def main(argv: list[str]) -> int:
                     y = x if sr == 16000 else resample_poly(x, 16000, sr).astype("float32")
                     best = model(fx(y, sampling_rate=16000, return_tensors="pt").input_values).logits[0].argmax(-1).tolist()
                     ids, _, _ = to_ids([p for w in str(row["ipa"]).split() for p in expected_phones(w)], voc, neutral=True)       # the probe's own phone sequence
-                    lab = label(ids, collapse(best, blank), len(x) / sr, e_end, mpe)
+                    lab = label(ids, collapse([same.get(int(b), int(b)) for b in best], blank), len(x) / sr, e_end, mpe)
                 it = item(row, lab)
+                if it["id"] in seen_ids:
+                    raise SystemExit(f"item {it['id']} is in more than one dump: nothing is written under the final name")
+                seen_ids.add(it["id"])
                 f.write(json.dumps(it, ensure_ascii=False) + "\n")
                 n += 1
                 if it.get("reject"):
