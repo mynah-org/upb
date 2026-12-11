@@ -16,8 +16,10 @@ updating the ledger and the state. Until 2026-12-11 this was done from one vendo
 
 ## Minimal coordinator: `tools/coordinator/run_agent.sh`
 One agent turn with a task file, a write lock per checkout and a record of task, answer, commit and failure class.
-It schedules nothing. Verified on the development machine only, read-only, with one provider
-(`../reviews/20261211_migration/`). NOT verified: write mode, the second provider, anything on a worker.
+It schedules nothing. Verified: read-only with one provider on the development machine
+(`../reviews/20261211_migration/`); on worker 2 (ARM64 Linux, 2026-12-11) the wrapper itself runs — `flock` and
+`timeout` present, an unauthenticated provider is classified `AUTH_EXPIRED` (exit 5), a missing one is skipped, the
+run record is written. NOT verified: an authenticated turn on a worker, write mode, the second provider.
 Known limits (review `../reviews/20261211_migration/NEON_MIGRATION_REVIEW.md`):
 - Provider fallback is partial: `codex` reads the repository and may write; `agy` headless has no tools, answers only
   from the task file and is skipped in write mode. There is no write-mode fallback today.
@@ -53,8 +55,8 @@ Known limits (review `../reviews/20261211_migration/NEON_MIGRATION_REVIEW.md`):
 ## Unverified assumptions (test each before relying on it)
 | assumption | how to test |
 |---|---|
-| The Codex and Antigravity command-line tools run on the workers (ARM64 Linux) | install in a user directory, `--version`, one read-only turn through `run_agent.sh` |
-| They can authenticate unattended and stay authenticated | log in once on the worker; rerun after a day and after a reboot |
+| The Codex and Antigravity command-line tools run on the workers (ARM64 Linux) | **Codex: yes** — the release binary `codex-aarch64-unknown-linux-musl` 0.177.1 runs on worker 2 from `~/agent-cli/codex` (a user directory, nothing system-wide; no Node needed). **Antigravity: not tested** — an ARM64 Linux build exists (official installer); read the installer before running it, and note the reported start-up crash on kernels with a 39-bit address space |
+| They can authenticate unattended and stay authenticated | Codex on worker 2 is NOT logged in: the owner logs in once on the worker (`~/agent-cli/codex/codex login`, device flow) — credentials are never copied from another machine by an agent; then rerun after a day and after a reboot |
 | Quotas allow a standing loop | measure tokens per turn on the onboarding task; set the loop interval from it |
 | A persistent session survives restarts | tmux + cron `@reboot`, as the queue workers do |
 | Two agents cannot write the same checkout or start duplicate GPU jobs | one coordinator on one machine (design above); the write lock covers one checkout only |
