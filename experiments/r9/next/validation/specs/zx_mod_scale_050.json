@@ -1,0 +1,17 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "zx_mod_scale_050 (modifier-strength sweep: the gated contribution of the pharyngeal modifier in the modifier lane times 0.5 on zˤ; the interaction input untouched)",
+ "select": {
+  "segments": [
+   "zˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "modifier_feature_scale": {
+  "mod_pharyngealized": 0.5
+ },
+ "note": "Factor 0 is the lane-removal cell, factor 1 the untouched arm. Does an intermediate strength keep the base consonant better at a given marked rate?"
+}
