@@ -28,7 +28,8 @@ import json
 import os
 import sys
 
-FRAME_S, HOP_S, HALF_S = 0.03, 0.01, 0.12
+FRAME_S, HOP_S = 0.03, 0.01
+HALF_S = float(os.environ.get("UPB_VOICING_HALF_S", "0.12"))        # half width of the window around the token's centre (recorded by the caller)
 
 
 def frame_features(x, sr: int):
@@ -89,6 +90,25 @@ def youden(pos: list, neg: list) -> float:
     return thr
 
 
+def add_combined(rows: list[dict], voiced: list[str], voiceless: list[str], speaker: dict) -> dict | None:
+    """A two-feature linear score ("combined": Fisher discriminant of periodicity and low_ratio_db), fitted on the FIT
+    half of the speakers only and written into every row. -> the weights, or None when it cannot be fitted."""
+    import numpy as np
+    base = lambda s: str(s).replace("ː", "")       # noqa: E731
+    ok = [r for r in rows if r.get("periodicity") is not None and r.get("low_ratio_db") is not None]
+    fit = [r for r in ok if r.get("filename") in speaker and half(speaker[r["filename"]]) == "fit"]
+    P = np.array([[r["periodicity"], r["low_ratio_db"]] for r in fit if base(r["sym"]) in voiced])
+    N = np.array([[r["periodicity"], r["low_ratio_db"]] for r in fit if base(r["sym"]) in voiceless])
+    if len(P) < 10 or len(N) < 10:
+        return None
+    sw = np.cov(P.T) * (len(P) - 1) + np.cov(N.T) * (len(N) - 1)
+    w = np.linalg.solve(sw + 1e-9 * np.eye(2), P.mean(0) - N.mean(0))
+    w = w / np.abs(w).sum()
+    for r in rows:
+        r["combined"] = None if r.get("periodicity") is None or r.get("low_ratio_db") is None else round(float(w[0] * r["periodicity"] + w[1] * r["low_ratio_db"]), 5)
+    return {"periodicity": float(w[0]), "low_ratio_db": float(w[1])}
+
+
 def calibrate(real: list[dict], voiced: list[str], voiceless: list[str], speaker: dict, min_tokens: int = 20, min_auc: float = 0.90, min_bacc: float = 0.85, feature: str = "periodicity") -> dict:
     """`real`: token records with "sym", "filename", `feature`. The symbols are paired in order (voiced[i] against
     voiceless[i]); the threshold is fitted on ALL pairs' fit halves together and every pair must pass on its report half."""
@@ -117,6 +137,9 @@ def calibrate(real: list[dict], voiced: list[str], voiceless: list[str], speaker
 
 
 def apply(cal: dict, rows: list[dict], symbol: str) -> dict:
+    w = cal.get("combined_weights")
+    if w and cal.get("feature") == "combined":
+        rows = [{**r, "combined": None if r.get("periodicity") is None or r.get("low_ratio_db") is None else w["periodicity"] * r["periodicity"] + w["low_ratio_db"] * r["low_ratio_db"]} for r in rows]
     toks = [r for r in rows if str(r.get("sym", "")).replace("ː", "") == symbol]
     if cal.get("status") != "validated":
         return {"status": "INCONCLUSIVE", "reason": f"voicing rule {cal.get('status')}: {cal.get('reasons')}", "tokens": len(toks)}
@@ -186,9 +209,11 @@ def main(argv: list[str]) -> int:
                 r = json.loads(x)
                 if (r["filename"], r["j"]) not in seen:               # a recording may be in two panels: one token once
                     seen.add((r["filename"], r["j"])); rows.append(r)
-        res = {name: calibrate(rows, voiced, voiceless, speaker, feature=name) for name in ("periodicity", "low_ratio_db")}
-        best = next((res[k] for k in ("periodicity", "low_ratio_db") if res[k]["status"] == "validated"), res["periodicity"])
-        json.dump({**best, "all_features": res, "real_tokens": len(rows)}, open(out_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        weights = add_combined(rows, voiced, voiceless, speaker)
+        names = ("periodicity", "low_ratio_db") + (("combined",) if weights else ())
+        res = {name: calibrate(rows, voiced, voiceless, speaker, feature=name) for name in names}
+        best = next((res[k] for k in names if res[k]["status"] == "validated"), res["periodicity"])
+        json.dump({**best, "all_features": res, "combined_weights": weights, "half_window_s": HALF_S, "real_tokens": len(rows)}, open(out_p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(json.dumps({k: {"status": v["status"], "pairs": v.get("pairs"), "reasons": v.get("reasons")} for k, v in res.items()}, ensure_ascii=False))
         return 0
     cal, out_p, symbol = json.load(open(a[0])), a[1], a[2]
