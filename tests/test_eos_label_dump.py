@@ -73,3 +73,30 @@ def test_items_carry_the_split_of_their_speaker():
     it = E.item(row, {"end_min": 1.0, "end_max": 1.2, "reject": None})
     assert it["id"] == "c|f|11" and it["split"] in ("fit", "replay", "confirm") and it["censored_at"] is None
     assert E.item({**row, "filename": "g"}, {"reject": "x"})["split"] == it["split"]
+
+
+def test_the_prefix_posterior_finds_the_end_of_the_text_and_refuses_a_cut_one():
+    np = __import__("pytest").importorskip("numpy")
+    V, blank = 6, 0
+
+    def logp(seq, tail):
+        """Each symbol: one spike frame then four blank frames; then `tail` frames of babble on symbol 5."""
+        rows = []
+        for s in seq:
+            rows += [s] + [blank] * 4
+        rows += [5 if i % 3 == 0 else blank for i in range(tail)]
+        p = np.full((len(rows), V), 0.02); p[np.arange(len(rows)), rows] = 0.9
+        return np.log(p / p.sum(1, keepdims=True))
+    ref = [1, 2, 3, 4]
+    margin, fit = E.prefix_trace(logp(ref, 60), ref, blank)
+    t, why = E.content_end(margin, fit)
+    assert why is None and t == 15 and margin[14] < 2.0                      # the last symbol's spike is frame 15
+    lab = E.label_ctc(ref, logp(ref, 60), blank, 19.2, 1.6)
+    assert lab["reject"] is None and lab["non_speech_tail"] is True and abs(lab["last_phone_end_s"] - 0.34) < 0.05 and lab["end_max"] == round(lab["last_phone_end_s"] + 0.2, 3)
+    cut = E.label_ctc(ref, logp([1, 2, 3], 60), blank, 19.2, 1.6)           # the last symbol never comes
+    assert cut["reject"] == "text_never_complete"
+    echo = E.label_ctc(ref, logp([1, 2, 3], 10)[:20].tolist() + logp([4], 60).tolist(), blank, 19.2, 1.6)      # the "last symbol" shows up only later, weakly? no: a clear later spike
+    assert echo["reject"] is None or echo["last_phone_end_s"] > 0.4          # if accepted, the end is where that symbol really is, never before it
+    late = E.label_ctc(ref, logp(ref, 5), blank, 19.2, 0.4)                # complete only at the very end of the audio: no room to confirm it
+    assert late["reject"] == "text_complete_only_at_the_cap"
+    assert E.label_ctc(None, logp(ref, 60), blank, 19.2, 1.0)["reject"] == "unmapped_phone"
