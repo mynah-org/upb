@@ -1,0 +1,78 @@
+{
+ "schema": "upb-gap-validation-cpu/1",
+ "status": "COMPLETE",
+ "steps": [
+  {
+   "step": "tests",
+   "rc": 0
+  },
+  {
+   "step": "shuf_export_parent",
+   "rc": 0
+  },
+  {
+   "step": "shuf_export_arm",
+   "rc": 0
+  },
+  {
+   "step": "shuf_maps_equal",
+   "rc": 0
+  },
+  {
+   "step": "inventory_eval",
+   "rc": 0
+  },
+  {
+   "step": "inventory_train",
+   "rc": 0
+  },
+  {
+   "step": "shuf_audit_eval",
+   "rc": 0
+  },
+  {
+   "step": "shuf_audit_train",
+   "rc": 0
+  },
+  {
+   "step": "shuf_extend_consistent",
+   "rc": 0
+  },
+  {
+   "step": "shuf_extend_scrambled",
+   "rc": 0
+  },
+  {
+   "step": "compat_hybrid",
+   "rc": 0
+  },
+  {
+   "step": "compat_flat",
+   "rc": 0
+  },
+  {
+   "step": "compat_shuffled",
+   "rc": 0
+  },
+  {
+   "step": "head_extract",
+   "rc": 0
+  },
+  {
+   "step": "derive_eos_selftest",
+   "rc": 0
+  },
+  {
+   "step": "derive_eos_bias_changed",
+   "rc": 0
+  },
+  {
+   "step": "derive_shuffle_selftest",
+   "rc": 0
+  },
+  {
+   "step": "identity_extract",
+   "rc": 0
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+
+===== all: {'marked_tokens': 57, 'plain_tokens': 45, 'rows': 55, 'speakers': 53, 'plain_speakers': 24}
+  HYBRID:parent      recall +0.140 [0.053, 0.236] scored 57/57 (missing = miss: +0.140)   twin FA +0.133 [0.048, 0.233] scored 45/45 (missing = FA: +0.133)   recall-FA +0.007 [-0.112, 0.121] AUC +0.540 [0.433, 0.647]
+  HYBRID:seen        recall +0.684 [0.55, 0.811] scored 57/57 (missing = miss: +0.684)   twin FA +0.133 [0.029, 0.263] scored 45/45 (missing = FA: +0.133)   recall-FA +0.551 [0.354, 0.721] AUC +0.857 [0.759, 0.927]
+  HYBRID:heldout     recall +0.509 [0.37, 0.648] scored 57/57 (missing = miss: +0.509)   twin FA +0.044 [0.0, 0.118] scored 45/45 (missing = FA: +0.044)   recall-FA +0.464 [0.314, 0.604] AUC +0.880 [0.791, 0.943]
+  FLAT:parent        recall +0.316 [0.2, 0.444] scored 57/57 (missing = miss: +0.316)   twin FA +0.227 [0.094, 0.386] scored 44/45 (missing = FA: +0.244)   recall-FA +0.089 [-0.128, 0.286] AUC +0.663 [0.523, 0.783]
+  FLAT:seen          recall +0.491 [0.364, 0.618] scored 57/57 (missing = miss: +0.491)   twin FA +0.089 [0.02, 0.188] scored 45/45 (missing = FA: +0.089)   recall-FA +0.402 [0.22, 0.558] AUC +0.886 [0.791, 0.95]
+  FLAT:heldout       recall +0.456 [0.333, 0.593] scored 57/57 (missing = miss: +0.456)   twin FA +0.089 [0.021, 0.174] scored 45/45 (missing = FA: +0.089)   recall-FA +0.367 [0.202, 0.524] AUC +0.842 [0.746, 0.917]
+  SHUF:parent        recall +0.158 [0.07, 0.254] scored 57/57 (missing = miss: +0.158)   twin FA +0.133 [0.033, 0.268] scored 45/45 (missing = FA: +0.133)   recall-FA +0.025 [-0.126, 0.161] AUC +0.556 [0.432, 0.673]
+  SHUF:seen          recall +0.509 [0.386, 0.632] scored 57/57 (missing = miss: +0.509)   twin FA +0.044 [0.0, 0.119] scored 45/45 (missing = FA: +0.044)   recall-FA +0.464 [0.342, 0.588] AUC +0.858 [0.767, 0.928]
+  SHUF:heldout       recall +0.474 [0.345, 0.597] scored 57/57 (missing = miss: +0.474)   twin FA +0.089 [0.019, 0.182] scored 45/45 (missing = FA: +0.089)   recall-FA +0.385 [0.233, 0.521] AUC +0.808 [0.718, 0.876]
+  FLAT     heldout_minus_parent   recall +0.140 [0.0, 0.286] (n 57; bounds with missing tokens [0.14035087719298245, 0.14035087719298245])   FA -0.136 [-0.3, 0.0]
+  FLAT     seen_minus_parent      recall +0.175 [0.053, 0.305] (n 57; bounds with missing tokens [0.17543859649122806, 0.17543859649122806])   FA -0.136 [-0.333, 0.044]
+  FLAT     heldout_minus_seen     recall -0.035 [-0.175, 0.103] (n 57; bounds with missing tokens [-0.03508771929824561, -0.03508771929824561])   FA +0.000 [-0.093, 0.083]
+  FLAT     fraction of the supervised gain recovered without the segment: +0.800 [0.0, 1.833] (undefined draws 83/4000)
+  HYBRID   heldout_minus_parent   recall +0.368 [0.211, 0.527] (n 57; bounds with missing tokens [0.368421052631579, 0.368421052631579])   FA -0.089 [-0.208, 0.026]
+  HYBRID   seen_minus_parent      recall +0.544 [0.4, 0.683] (n 57; bounds with missing tokens [0.543859649122807, 0.543859649122807])   FA +0.000 [-0.14, 0.152]
+  HYBRID   heldout_minus_seen     recall -0.175 [-0.364, 0.019] (n 57; bounds with missing tokens [-0.17543859649122806, -0.17543859649122806])   FA -0.089 [-0.233, 0.041]
+  HYBRID   fraction of the supervised gain recovered without the segment: +0.677 [0.391, 1.048] (undefined draws 0/4000)
+  SHUF     heldout_minus_parent   recall +0.316 [0.164, 0.464] (n 57; bounds with missing tokens [0.3157894736842105, 0.3157894736842105])   FA -0.044 [-0.211, 0.1]
+  SHUF     seen_minus_parent      recall +0.351 [0.222, 0.482] (n 57; bounds with missing tokens [0.3508771929824562, 0.3508771929824562])   FA -0.089 [-0.243, 0.041]
+  SHUF     heldout_minus_seen     recall -0.035 [-0.18, 0.107] (n 57; bounds with missing tokens [-0.03508771929824567, -0.03508771929824567])   FA +0.044 [-0.041, 0.136]
+  SHUF     fraction of the supervised gain recovered without the segment: +0.900 [0.524, 1.389] (undefined draws 0/4000)
+  DIRECT FLAT - HYBRID    held-out recall -0.053 [-0.172, 0.055] (bounds with missing tokens [-0.052631578947368474, -0.052631578947368474])  held-out FA +0.044 [-0.038, 0.125]  seen recall -0.193 [-0.339, -0.036]  gain over own parent, difference -0.228 [-0.418, -0.036]  held-out (recall-FA) difference -0.097 [-0.272, 0.063]
+  DIRECT FLAT - SHUF      held-out recall -0.018 [-0.19, 0.161] (bounds with missing tokens [-0.017543859649122806, -0.017543859649122806])  held-out FA +0.000 [-0.111, 0.109]  seen recall -0.018 [-0.155, 0.127]  gain over own parent, difference -0.175 [-0.383, 0.034]  held-out (recall-FA) difference -0.018 [-0.237, 0.212]
+  DIRECT HYBRID - SHUF    held-out recall +0.035 [-0.153, 0.224] (bounds with missing tokens [0.03508771929824567, 0.03508771929824567])  held-out FA -0.044 [-0.154, 0.068]  seen recall +0.175 [0.018, 0.333]  gain over own parent, difference +0.053 [-0.161, 0.268]  held-out (recall-FA) difference +0.080 [-0.147, 0.306]
+
+===== outside_standard_200: {'marked_tokens': 48, 'plain_tokens': 36, 'rows': 46, 'speakers': 44, 'plain_speakers': 18}
+  HYBRID:parent      recall +0.146 [0.058, 0.255] scored 48/48 (missing = miss: +0.146)   twin FA +0.139 [0.044, 0.265] scored 36/36 (missing = FA: +0.139)   recall-FA +0.007 [-0.136, 0.147] AUC +0.547 [0.429, 0.667]
+  HYBRID:seen        recall +0.646 [0.5, 0.792] scored 48/48 (missing = miss: +0.646)   twin FA +0.139 [0.027, 0.29] scored 36/36 (missing = FA: +0.139)   recall-FA +0.507 [0.303, 0.701] AUC +0.835 [0.716, 0.925]
+  HYBRID:heldout     recall +0.500 [0.36, 0.646] scored 48/48 (missing = miss: +0.500)   twin FA +0.028 [0.0, 0.097] scored 36/36 (missing = FA: +0.028)   recall-FA +0.472 [0.318, 0.625] AUC +0.882 [0.78, 0.954]
+  FLAT:parent        recall +0.292 [0.167, 0.432] scored 48/48 (missing = miss: +0.292)   twin FA +0.229 [0.079, 0.444] scored 35/36 (missing = FA: +0.250)   recall-FA +0.063 [-0.188, 0.288] AUC +0.650 [0.484, 0.792]
+  FLAT:seen          recall +0.458 [0.32, 0.6] scored 48/48 (missing = miss: +0.458)   twin FA +0.083 [0.0, 0.188] scored 36/36 (missing = FA: +0.083)   recall-FA +0.375 [0.191, 0.546] AUC +0.874 [0.766, 0.954]
+  FLAT:heldout       recall +0.438 [0.304, 0.578] scored 48/48 (missing = miss: +0.438)   twin FA +0.111 [0.026, 0.217] scored 36/36 (missing = FA: +0.111)   recall-FA +0.326 [0.144, 0.509] AUC +0.836 [0.726, 0.928]
+  SHUF:parent        recall +0.167 [0.067, 0.28] scored 48/48 (missing = miss: +0.167)   twin FA +0.167 [0.045, 0.345] scored 36/36 (missing = FA: +0.167)   recall-FA +0.000 [-0.196, 0.168] AUC +0.506 [0.367, 0.629]
+  SHUF:seen          recall +0.500 [0.378, 0.625] scored 48/48 (missing = miss: +0.500)   twin FA +0.028 [0.0, 0.093] scored 36/36 (missing = FA: +0.028)   recall-FA +0.472 [0.34, 0.596] AUC +0.855 [0.75, 0.935]
+  SHUF:heldout       recall +0.417 [0.286, 0.551] scored 48/48 (missing = miss: +0.417)   twin FA +0.056 [0.0, 0.147] scored 36/36 (missing = FA: +0.056)   recall-FA +0.361 [0.209, 0.506] AUC +0.800 [0.697, 0.884]
+  FLAT     heldout_minus_parent   recall +0.146 [-0.02, 0.312] (n 48; bounds with missing tokens [0.14583333333333331, 0.14583333333333331])   FA -0.114 [-0.312, 0.053]
+  FLAT     seen_minus_parent      recall +0.167 [0.04, 0.304] (n 48; bounds with missing tokens [0.16666666666666663, 0.16666666666666663])   FA -0.143 [-0.385, 0.054]
+  FLAT     heldout_minus_seen     recall -0.021 [-0.156, 0.111] (n 48; bounds with missing tokens [-0.020833333333333315, -0.020833333333333315])   FA +0.028 [-0.071, 0.121]
+  FLAT     fraction of the supervised gain recovered without the segment: +0.875 [0.0, 2.0] (undefined draws 178/4000)
+  HYBRID   heldout_minus_parent   recall +0.354 [0.18, 0.529] (n 48; bounds with missing tokens [0.35416666666666663, 0.35416666666666663])   FA -0.111 [-0.25, 0.0]
+  HYBRID   seen_minus_parent      recall +0.500 [0.354, 0.653] (n 48; bounds with missing tokens [0.5, 0.5])   FA +0.000 [-0.156, 0.167]
+  HYBRID   heldout_minus_seen     recall -0.146 [-0.36, 0.062] (n 48; bounds with missing tokens [-0.14583333333333337, -0.14583333333333337])   FA -0.111 [-0.278, 0.029]
+  HYBRID   fraction of the supervised gain recovered without the segment: +0.708 [0.36, 1.158] (undefined draws 0/4000)
+  SHUF     heldout_minus_parent   recall +0.250 [0.102, 0.396] (n 48; bounds with missing tokens [0.25, 0.25])   FA -0.111 [-0.31, 0.051]
+  SHUF     seen_minus_parent      recall +0.333 [0.208, 0.46] (n 48; bounds with missing tokens [0.33333333333333337, 0.33333333333333337])   FA -0.139 [-0.333, 0.0]
+  SHUF     heldout_minus_seen     recall -0.083 [-0.25, 0.077] (n 48; bounds with missing tokens [-0.08333333333333331, -0.08333333333333331])   FA +0.028 [-0.067, 0.132]
+  SHUF     fraction of the supervised gain recovered without the segment: +0.750 [0.316, 1.286] (undefined draws 0/4000)
+  DIRECT FLAT - HYBRID    held-out recall -0.062 [-0.2, 0.064] (bounds with missing tokens [-0.0625, -0.0625])  held-out FA +0.083 [0.0, 0.182]  seen recall -0.188 [-0.362, -0.02]  gain over own parent, difference -0.208 [-0.417, -0.0]  held-out (recall-FA) difference -0.146 [-0.338, 0.042]
+  DIRECT FLAT - SHUF      held-out recall +0.021 [-0.167, 0.217] (bounds with missing tokens [0.020833333333333315, 0.020833333333333315])  held-out FA +0.056 [-0.051, 0.162]  seen recall -0.042 [-0.191, 0.106]  gain over own parent, difference -0.104 [-0.319, 0.125]  held-out (recall-FA) difference -0.035 [-0.267, 0.208]
+  DIRECT HYBRID - SHUF    held-out recall +0.083 [-0.118, 0.292] (bounds with missing tokens [0.08333333333333331, 0.08333333333333331])  held-out FA -0.028 [-0.129, 0.065]  seen recall +0.146 [-0.02, 0.311]  gain over own parent, difference +0.104 [-0.128, 0.348]  held-out (recall-FA) difference +0.111 [-0.127, 0.343]
+
+===== outside_standard_200_and_new_speaker: {'marked_tokens': 27, 'plain_tokens': 19, 'rows': 26, 'speakers': 24, 'plain_speakers': 10}
+  HYBRID:parent      recall +0.148 [0.034, 0.308] scored 27/27 (missing = miss: +0.148)   twin FA +0.158 [0.045, 0.3] scored 19/19 (missing = FA: +0.158)   recall-FA -0.010 [-0.208, 0.216] AUC +0.532 [0.353, 0.71]
+  HYBRID:seen        recall +0.704 [0.5, 0.885] scored 27/27 (missing = miss: +0.704)   twin FA +0.211 [0.0, 0.444] scored 19/19 (missing = FA: +0.211)   recall-FA +0.493 [0.192, 0.766] AUC +0.791 [0.643, 0.914]
+  HYBRID:heldout     recall +0.444 [0.259, 0.64] scored 27/27 (missing = miss: +0.444)   twin FA +0.053 [0.0, 0.167] scored 19/19 (missing = FA: +0.053)   recall-FA +0.392 [0.185, 0.6] AUC +0.854 [0.717, 0.963]
+  FLAT:parent        recall +0.259 [0.111, 0.429] scored 27/27 (missing = miss: +0.259)   twin FA +0.211 [0.0, 0.4] scored 19/19 (missing = FA: +0.211)   recall-FA +0.049 [-0.213, 0.319] AUC +0.647 [0.524, 0.794]
+  FLAT:seen          recall +0.444 [0.266, 0.64] scored 27/27 (missing = miss: +0.444)   twin FA +0.105 [0.0, 0.235] scored 19/19 (missing = FA: +0.105)   recall-FA +0.339 [0.117, 0.571] AUC +0.858 [0.735, 0.967]
+  FLAT:heldout       recall +0.370 [0.2, 0.56] scored 27/27 (missing = miss: +0.370)   twin FA +0.158 [0.0, 0.3] scored 19/19 (missing = FA: +0.158)   recall-FA +0.212 [-0.022, 0.464] AUC +0.811 [0.688, 0.937]
+  SHUF:parent        recall +0.111 [0.0, 0.24] scored 27/27 (missing = miss: +0.111)   twin FA +0.158 [0.0, 0.375] scored 19/19 (missing = FA: +0.158)   recall-FA -0.047 [-0.304, 0.16] AUC +0.515 [0.301, 0.7]
+  SHUF:seen          recall +0.444 [0.28, 0.615] scored 27/27 (missing = miss: +0.444)   twin FA +0.053 [0.0, 0.15] scored 19/19 (missing = FA: +0.053)   recall-FA +0.392 [0.224, 0.56] AUC +0.774 [0.651, 0.896]
+  SHUF:heldout       recall +0.444 [0.259, 0.621] scored 27/27 (missing = miss: +0.444)   twin FA +0.053 [0.0, 0.176] scored 19/19 (missing = FA: +0.053)   recall-FA +0.392 [0.201, 0.573] AUC +0.788 [0.645, 0.916]
+  FLAT     heldout_minus_parent   recall +0.111 [-0.107, 0.321] (n 27; bounds with missing tokens [0.1111111111111111, 0.1111111111111111])   FA -0.053 [-0.316, 0.2]
+  FLAT     seen_minus_parent      recall +0.185 [0.0, 0.375] (n 27; bounds with missing tokens [0.18518518518518517, 0.18518518518518517])   FA -0.105 [-0.368, 0.167]
+  FLAT     heldout_minus_seen     recall -0.074 [-0.25, 0.1] (n 27; bounds with missing tokens [-0.07407407407407407, -0.07407407407407407])   FA +0.053 [0.0, 0.176]
+  FLAT     fraction of the supervised gain recovered without the segment: +0.600 [-0.667, 1.667] (undefined draws 318/4000)
+  HYBRID   heldout_minus_parent   recall +0.296 [0.071, 0.52] (n 27; bounds with missing tokens [0.2962962962962963, 0.2962962962962963])   FA -0.105 [-0.286, 0.1]
+  HYBRID   seen_minus_parent      recall +0.556 [0.346, 0.75] (n 27; bounds with missing tokens [0.5555555555555556, 0.5555555555555556])   FA +0.053 [-0.2, 0.333]
+  HYBRID   heldout_minus_seen     recall -0.259 [-0.52, 0.0] (n 27; bounds with missing tokens [-0.2592592592592593, -0.2592592592592593])   FA -0.158 [-0.421, 0.077]
+  HYBRID   fraction of the supervised gain recovered without the segment: +0.533 [0.125, 1.0] (undefined draws 0/4000)
+  SHUF     heldout_minus_parent   recall +0.333 [0.125, 0.517] (n 27; bounds with missing tokens [0.3333333333333333, 0.3333333333333333])   FA -0.105 [-0.357, 0.095]
+  SHUF     seen_minus_parent      recall +0.333 [0.16, 0.517] (n 27; bounds with missing tokens [0.3333333333333333, 0.3333333333333333])   FA -0.105 [-0.357, 0.083]
+  SHUF     heldout_minus_seen     recall +0.000 [-0.24, 0.214] (n 27; bounds with missing tokens [0.0, 0.0])   FA +0.000 [-0.136, 0.158]
+  SHUF     fraction of the supervised gain recovered without the segment: +1.000 [0.416, 2.0] (undefined draws 0/4000)
+  DIRECT FLAT - HYBRID    held-out recall -0.074 [-0.25, 0.103] (bounds with missing tokens [-0.07407407407407407, -0.07407407407407407])  held-out FA +0.105 [0.0, 0.235]  seen recall -0.259 [-0.483, 0.0]  gain over own parent, difference -0.185 [-0.462, 0.083]  held-out (recall-FA) difference -0.179 [-0.448, 0.074]
+  DIRECT FLAT - SHUF      held-out recall -0.074 [-0.321, 0.2] (bounds with missing tokens [-0.07407407407407407, -0.07407407407407407])  held-out FA +0.105 [0.0, 0.235]  seen recall +0.000 [-0.2, 0.208]  gain over own parent, difference -0.222 [-0.464, 0.04]  held-out (recall-FA) difference -0.179 [-0.471, 0.12]
+  DIRECT HYBRID - SHUF    held-out recall +0.000 [-0.241, 0.269] (bounds with missing tokens [0.0, 0.0])  held-out FA +0.000 [-0.158, 0.15]  seen recall +0.259 [0.036, 0.464]  gain over own parent, difference -0.037 [-0.276, 0.208]  held-out (recall-FA) difference +0.000 [-0.31, 0.28]
+
+===== no_other_emphatic_in_sentence: {'marked_tokens': 35, 'plain_tokens': 22, 'rows': 35, 'speakers': 35, 'plain_speakers': 14}
+  HYBRID:parent      recall +0.143 [0.029, 0.257] scored 35/35 (missing = miss: +0.143)   twin FA +0.136 [0.0, 0.286] scored 22/22 (missing = FA: +0.136)   recall-FA +0.006 [-0.164, 0.171] AUC +0.575 [0.411, 0.731]
+  HYBRID:seen        recall +0.771 [0.629, 0.886] scored 35/35 (missing = miss: +0.771)   twin FA +0.227 [0.048, 0.429] scored 22/22 (missing = FA: +0.227)   recall-FA +0.544 [0.28, 0.789] AUC +0.834 [0.704, 0.943]
+  HYBRID:heldout     recall +0.457 [0.286, 0.629] scored 35/35 (missing = miss: +0.457)   twin FA +0.000 [0.0, 0.0] scored 22/22 (missing = FA: +0.000)   recall-FA +0.457 [0.286, 0.629] AUC +0.905 [0.809, 0.973]
+  FLAT:parent        recall +0.371 [0.2, 0.543] scored 35/35 (missing = miss: +0.371)   twin FA +0.182 [0.042, 0.364] scored 22/22 (missing = FA: +0.182)   recall-FA +0.190 [-0.063, 0.418] AUC +0.738 [0.6, 0.861]
+  FLAT:seen          recall +0.543 [0.371, 0.714] scored 35/35 (missing = miss: +0.543)   twin FA +0.091 [0.0, 0.217] scored 22/22 (missing = FA: +0.091)   recall-FA +0.452 [0.229, 0.676] AUC +0.875 [0.756, 0.97]
+  FLAT:heldout       recall +0.400 [0.229, 0.571] scored 35/35 (missing = miss: +0.400)   twin FA +0.091 [0.0, 0.2] scored 22/22 (missing = FA: +0.091)   recall-FA +0.309 [0.1, 0.529] AUC +0.842 [0.731, 0.95]
+  SHUF:parent        recall +0.200 [0.086, 0.343] scored 35/35 (missing = miss: +0.200)   twin FA +0.091 [0.0, 0.227] scored 22/22 (missing = FA: +0.091)   recall-FA +0.109 [-0.099, 0.286] AUC +0.582 [0.429, 0.717]
+  SHUF:seen          recall +0.514 [0.343, 0.686] scored 35/35 (missing = miss: +0.514)   twin FA +0.045 [0.0, 0.158] scored 22/22 (missing = FA: +0.045)   recall-FA +0.469 [0.288, 0.636] AUC +0.810 [0.679, 0.917]
+  SHUF:heldout       recall +0.514 [0.343, 0.686] scored 35/35 (missing = miss: +0.514)   twin FA +0.136 [0.0, 0.294] scored 22/22 (missing = FA: +0.136)   recall-FA +0.378 [0.171, 0.574] AUC +0.774 [0.64, 0.9]
+  FLAT     heldout_minus_parent   recall +0.029 [-0.171, 0.229] (n 35; bounds with missing tokens [0.02857142857142858, 0.02857142857142858])   FA -0.091 [-0.3, 0.077]
+  FLAT     seen_minus_parent      recall +0.171 [0.0, 0.371] (n 35; bounds with missing tokens [0.17142857142857137, 0.17142857142857137])   FA -0.091 [-0.32, 0.12]
+  FLAT     heldout_minus_seen     recall -0.143 [-0.343, 0.057] (n 35; bounds with missing tokens [-0.1428571428571428, -0.1428571428571428])   FA +0.000 [-0.15, 0.13]
+  FLAT     fraction of the supervised gain recovered without the segment: +0.167 [-1.55, 1.268] (undefined draws 339/4000)
+  HYBRID   heldout_minus_parent   recall +0.314 [0.114, 0.514] (n 35; bounds with missing tokens [0.3142857142857143, 0.3142857142857143])   FA -0.136 [-0.286, 0.0]
+  HYBRID   seen_minus_parent      recall +0.629 [0.457, 0.771] (n 35; bounds with missing tokens [0.6285714285714286, 0.6285714285714286])   FA +0.091 [-0.15, 0.333]
+  HYBRID   heldout_minus_seen     recall -0.314 [-0.514, -0.114] (n 35; bounds with missing tokens [-0.31428571428571433, -0.31428571428571433])   FA -0.227 [-0.429, -0.048]
+  HYBRID   fraction of the supervised gain recovered without the segment: +0.500 [0.176, 0.812] (undefined draws 0/4000)
+  SHUF     heldout_minus_parent   recall +0.314 [0.114, 0.514] (n 35; bounds with missing tokens [0.3142857142857142, 0.3142857142857142])   FA +0.045 [-0.15, 0.25]
+  SHUF     seen_minus_parent      recall +0.314 [0.143, 0.486] (n 35; bounds with missing tokens [0.3142857142857142, 0.3142857142857142])   FA -0.045 [-0.2, 0.111]
+  SHUF     heldout_minus_seen     recall +0.000 [-0.2, 0.2] (n 35; bounds with missing tokens [0.0, 0.0])   FA +0.091 [0.0, 0.217]
+  SHUF     fraction of the supervised gain recovered without the segment: +1.000 [0.429, 2.0] (undefined draws 4/4000)
+  DIRECT FLAT - HYBRID    held-out recall -0.057 [-0.2, 0.086] (bounds with missing tokens [-0.057142857142857106, -0.057142857142857106])  held-out FA +0.091 [0.0, 0.2]  seen recall -0.229 [-0.4, -0.057]  gain over own parent, difference -0.286 [-0.543, -0.029]  held-out (recall-FA) difference -0.148 [-0.367, 0.057]
+  DIRECT FLAT - SHUF      held-out recall -0.114 [-0.314, 0.086] (bounds with missing tokens [-0.11428571428571421, -0.11428571428571421])  held-out FA -0.045 [-0.217, 0.091]  seen recall +0.029 [-0.143, 0.2]  gain over own parent, difference -0.286 [-0.543, -0.029]  held-out (recall-FA) difference -0.069 [-0.323, 0.211]
+  DIRECT HYBRID - SHUF    held-out recall -0.057 [-0.286, 0.143] (bounds with missing tokens [-0.057142857142857106, -0.057142857142857106])  held-out FA -0.136 [-0.294, 0.0]  seen recall +0.257 [0.057, 0.457]  gain over own parent, difference +0.000 [-0.286, 0.257]  held-out (recall-FA) difference +0.079 [-0.175, 0.34]
+
+===== prompt_without_any_emphatic: {'marked_tokens': 27, 'plain_tokens': 9, 'rows': 26, 'speakers': 25, 'plain_speakers': 6}
+  HYBRID:parent      recall +0.111 [0.0, 0.241] scored 27/27 (missing = miss: +0.111)   twin FA +0.222 [0.0, 0.4] scored 9/9 (missing = FA: +0.222)   recall-FA -0.111 [-0.346, 0.179] AUC +0.638 [0.383, 0.983]
+  HYBRID:seen        recall +0.667 [0.464, 0.84] scored 27/27 (missing = miss: +0.667)   twin FA +0.111 [0.0, 0.3] scored 9/9 (missing = FA: +0.111)   recall-FA +0.556 [0.296, 0.786] AUC +0.852 [0.698, 0.988]
+  HYBRID:heldout     recall +0.370 [0.192, 0.577] scored 27/27 (missing = miss: +0.370)   twin FA +0.000 [0.0, 0.0] scored 9/9 (missing = FA: +0.000)   recall-FA +0.370 [0.185, 0.577] AUC +0.909 [0.784, 1.0]
+  FLAT:parent        recall +0.296 [0.143, 0.465] scored 27/27 (missing = miss: +0.296)   twin FA +0.111 [0.0, 0.3] scored 9/9 (missing = FA: +0.111)   recall-FA +0.185 [-0.087, 0.433] AUC +0.700 [0.556, 0.889]
+  FLAT:seen          recall +0.407 [0.24, 0.593] scored 27/27 (missing = miss: +0.407)   twin FA +0.000 [0.0, 0.0] scored 9/9 (missing = FA: +0.000)   recall-FA +0.407 [0.231, 0.593] AUC +0.823 [0.64, 0.994]
+  FLAT:heldout       recall +0.333 [0.16, 0.519] scored 27/27 (missing = miss: +0.333)   twin FA +0.111 [0.0, 0.3] scored 9/9 (missing = FA: +0.111)   recall-FA +0.222 [-0.074, 0.481] AUC +0.860 [0.701, 0.985]
+  SHUF:parent        recall +0.111 [0.0, 0.24] scored 27/27 (missing = miss: +0.111)   twin FA +0.111 [0.0, 0.3] scored 9/9 (missing = FA: +0.111)   recall-FA +0.000 [-0.25, 0.207] AUC +0.510 [0.245, 0.795]
+  SHUF:seen          recall +0.519 [0.346, 0.692] scored 27/27 (missing = miss: +0.519)   twin FA +0.000 [0.0, 0.0] scored 9/9 (missing = FA: +0.000)   recall-FA +0.519 [0.346, 0.692] AUC +0.844 [0.668, 0.994]
+  SHUF:heldout       recall +0.444 [0.269, 0.63] scored 27/27 (missing = miss: +0.444)   twin FA +0.111 [0.0, 0.3] scored 9/9 (missing = FA: +0.111)   recall-FA +0.333 [0.085, 0.567] AUC +0.844 [0.679, 0.983]
+  FLAT     heldout_minus_parent   recall +0.037 [-0.148, 0.222] (n 27; bounds with missing tokens [0.037037037037037035, 0.037037037037037035])   FA +0.000 [0.0, 0.0]
+  FLAT     seen_minus_parent      recall +0.111 [0.0, 0.24] (n 27; bounds with missing tokens [0.1111111111111111, 0.1111111111111111])   FA -0.111 [-0.3, 0.0]
+  FLAT     heldout_minus_seen     recall -0.074 [-0.259, 0.1] (n 27; bounds with missing tokens [-0.07407407407407407, -0.07407407407407407])   FA +0.111 [0.0, 0.3]
+  FLAT     fraction of the supervised gain recovered without the segment: +0.333 [-1.5, 2.0] (undefined draws 696/4000)
+  HYBRID   heldout_minus_parent   recall +0.259 [0.107, 0.44] (n 27; bounds with missing tokens [0.25925925925925924, 0.25925925925925924])   FA -0.222 [-0.4, 0.0]
+  HYBRID   seen_minus_parent      recall +0.556 [0.346, 0.75] (n 27; bounds with missing tokens [0.5555555555555556, 0.5555555555555556])   FA -0.111 [-0.3, 0.0]
+  HYBRID   heldout_minus_seen     recall -0.296 [-0.516, -0.077] (n 27; bounds with missing tokens [-0.2962962962962963, -0.2962962962962963])   FA -0.111 [-0.3, 0.0]
+  HYBRID   fraction of the supervised gain recovered without the segment: +0.467 [0.2, 0.833] (undefined draws 0/4000)
+  SHUF     heldout_minus_parent   recall +0.333 [0.143, 0.52] (n 27; bounds with missing tokens [0.3333333333333333, 0.3333333333333333])   FA +0.000 [-0.3, 0.3]
+  SHUF     seen_minus_parent      recall +0.407 [0.231, 0.593] (n 27; bounds with missing tokens [0.4074074074074074, 0.4074074074074074])   FA -0.111 [-0.3, 0.0]
+  SHUF     heldout_minus_seen     recall -0.074 [-0.32, 0.179] (n 27; bounds with missing tokens [-0.07407407407407407, -0.07407407407407407])   FA +0.111 [0.0, 0.3]
+  SHUF     fraction of the supervised gain recovered without the segment: +0.818 [0.333, 1.625] (undefined draws 0/4000)
+  DIRECT FLAT - HYBRID    held-out recall -0.037 [-0.2, 0.111] (bounds with missing tokens [-0.037037037037037035, -0.037037037037037035])  held-out FA +0.111 [0.0, 0.3]  seen recall -0.259 [-0.467, -0.037]  gain over own parent, difference -0.222 [-0.464, 0.0]  held-out (recall-FA) difference -0.148 [-0.482, 0.107]
+  DIRECT FLAT - SHUF      held-out recall -0.111 [-0.4, 0.185] (bounds with missing tokens [-0.1111111111111111, -0.1111111111111111])  held-out FA +0.000 [0.0, 0.0]  seen recall -0.111 [-0.269, 0.038]  gain over own parent, difference -0.296 [-0.571, 0.0]  held-out (recall-FA) difference -0.111 [-0.385, 0.185]
+  DIRECT HYBRID - SHUF    held-out recall -0.074 [-0.345, 0.2] (bounds with missing tokens [-0.07407407407407407, -0.07407407407407407])  held-out FA -0.111 [-0.3, 0.0]  seen recall +0.148 [-0.077, 0.355]  gain over own parent, difference -0.074 [-0.333, 0.192]  held-out (recall-FA) difference +0.037 [-0.296, 0.383]

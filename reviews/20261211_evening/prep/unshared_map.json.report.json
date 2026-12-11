@@ -1,0 +1,67 @@
+{
+ "cores": 5,
+ "feature": "mod_pharyngealized",
+ "inventories": [
+  "/home/user/fable-upb-staging/gap_cycle_20261211/runs/PREP/inventory_parent.json",
+  "/home/user/fable-upb-staging/gap_cycle_20261211/runs/PREP/inventory_kab_train.json",
+  "/home/user/fable-upb-staging/gap_cycle_20261211/runs/PREP/inventory_kab_eval.json"
+ ],
+ "map": {
+  "rˤ": "r̯",
+  "rˤː": "r̯ː",
+  "sˤ": "s̻",
+  "sˤː": "s̻ː",
+  "tˤ": "t̚",
+  "tˤː": "t̚ː",
+  "zˤ": "zʷ",
+  "zˤː": "zʷː",
+  "ðˤ": "ð̠",
+  "ðˤː": "ð̠ː"
+ },
+ "marked_segments": [
+  "rˤ",
+  "rˤː",
+  "sˤ",
+  "sˤː",
+  "tˤ",
+  "tˤː",
+  "zˤ",
+  "zˤː",
+  "ðˤ",
+  "ðˤː"
+ ],
+ "problems": [],
+ "replacement_feature": {
+  "rˤ": "mod_nonsyllabic",
+  "rˤː": "mod_nonsyllabic",
+  "sˤ": "mod_laminal",
+  "sˤː": "mod_laminal",
+  "tˤ": "mod_unreleased",
+  "tˤː": "mod_unreleased",
+  "zˤ": "mod_labialized",
+  "zˤː": "mod_labialized",
+  "ðˤ": "mod_retracted",
+  "ðˤː": "mod_retracted"
+ },
+ "schema": "upb-unshared-modifier-map/1",
+ "seed": 0,
+ "status": "COMPLETE",
+ "unused_modifiers_available": {
+  "ʲ": "mod_palatalized",
+  "ʷ": "mod_labialized",
+  "˞": "mod_rhotic",
+  "ˠ": "mod_velarized",
+  "ˡ": "mod_lateral_release",
+  "̚": "mod_unreleased",
+  "̜": "mod_less_rounded",
+  "̞": "mod_lowered",
+  "̟": "mod_advanced",
+  "̠": "mod_retracted",
+  "̯": "mod_nonsyllabic",
+  "̰": "mod_creaky",
+  "̹": "mod_more_rounded",
+  "̺": "mod_apical",
+  "̻": "mod_laminal",
+  "ⁿ": "mod_prenasalized"
+ }
+}

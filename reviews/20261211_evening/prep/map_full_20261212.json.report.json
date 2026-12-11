@@ -1,0 +1,186 @@
+{
+ "decomposed_keys": 0,
+ "deranged_units": 186,
+ "identity_keys": [],
+ "identity_units": [],
+ "inventories": [
+  "/home/user/fable-upb-staging/gap_cycle_20261211/runs/PREP/inventory_parent.json",
+  "/home/user/fable-upb-staging/gap_cycle_20261211/runs/PREP/inventory_kab_train.json",
+  "/home/user/fable-upb-staging/gap_cycle_20261211/runs/PREP/inventory_kab_eval.json"
+ ],
+ "map_sha256": "aa718375164ab8258e92efcbc657f31b1e0c418695b6f4607c6d66c14cab6b35",
+ "mode": "full",
+ "modifier_features_in_pretraining": {
+  "mod_aspirated": {
+   "mapped_tokens": 121284,
+   "true_tokens": 3752
+  },
+  "mod_breathy": {
+   "mapped_tokens": 669,
+   "true_tokens": 102
+  },
+  "mod_centralized": {
+   "mapped_tokens": 36538,
+   "true_tokens": 13380
+  },
+  "mod_click_nasal": {
+   "mapped_tokens": 12269,
+   "true_tokens": 109
+  },
+  "mod_dental_diacritic": {
+   "mapped_tokens": 11425,
+   "true_tokens": 7
+  },
+  "mod_devoiced": {
+   "mapped_tokens": 31880,
+   "true_tokens": 631
+  },
+  "mod_ejective": {
+   "mapped_tokens": 9290,
+   "true_tokens": 73
+  },
+  "mod_long": {
+   "mapped_tokens": 183632,
+   "true_tokens": 41058
+  },
+  "mod_nasalized": {
+   "mapped_tokens": 9617,
+   "true_tokens": 6992
+  },
+  "mod_pharyngealized": {
+   "mapped_tokens": 5730,
+   "true_tokens": 0
+  },
+  "mod_raised": {
+   "mapped_tokens": 36566,
+   "true_tokens": 1078
+  },
+  "mod_syllabic": {
+   "mapped_tokens": 12491,
+   "true_tokens": 558
+  },
+  "mod_voiced_diacritic": {
+   "mapped_tokens": 271,
+   "true_tokens": 22
+  },
+  "tone_end_1": {
+   "mapped_tokens": 70270,
+   "true_tokens": 14161
+  },
+  "tone_end_5": {
+   "mapped_tokens": 18170,
+   "true_tokens": 16470
+  },
+  "tone_start_1": {
+   "mapped_tokens": 70270,
+   "true_tokens": 14161
+  },
+  "tone_start_5": {
+   "mapped_tokens": 18170,
+   "true_tokens": 16470
+  }
+ },
+ "new_collisions": [],
+ "pair_bases_core_distance": {
+  "bases": [
+   "r",
+   "s",
+   "t",
+   "z",
+   "ð"
+  ],
+  "mapped": 9.0,
+  "stretch": 0.324,
+  "true": 6.8
+ },
+ "pairs": [
+  {
+   "core_true_after": false,
+   "image_marked": "tʰ",
+   "image_plain": "t͡ʃʼ",
+   "marked": "zˤ",
+   "marked_keeps_its_modifier": false,
+   "plain": "z",
+   "plain_free_of_it": true,
+   "relation_kept": false,
+   "same_core_after": false
+  },
+  {
+   "core_true_after": false,
+   "image_marked": "bʰ",
+   "image_plain": "ŋ",
+   "marked": "sˤ",
+   "marked_keeps_its_modifier": false,
+   "plain": "s",
+   "plain_free_of_it": true,
+   "relation_kept": false,
+   "same_core_after": false
+  },
+  {
+   "core_true_after": false,
+   "image_marked": "wː",
+   "image_plain": "r̝̊",
+   "marked": "tˤ",
+   "marked_keeps_its_modifier": false,
+   "plain": "t",
+   "plain_free_of_it": true,
+   "relation_kept": false,
+   "same_core_after": false
+  },
+  {
+   "core_true_after": false,
+   "image_marked": "m˥",
+   "image_plain": "ǀʰ",
+   "marked": "ðˤ",
+   "marked_keeps_its_modifier": false,
+   "plain": "ð",
+   "plain_free_of_it": true,
+   "relation_kept": false,
+   "same_core_after": false
+  },
+  {
+   "core_true_after": false,
+   "image_marked": "rː",
+   "image_plain": "dː",
+   "marked": "rˤ",
+   "marked_keeps_its_modifier": false,
+   "plain": "r",
+   "plain_free_of_it": true,
+   "relation_kept": false,
+   "same_core_after": false
+  }
+ ],
+ "problems": [],
+ "schema": "upb-shuffle-map/3",
+ "seed_requested": 20261212,
+ "seed_used": 20261215,
+ "seeds_refused": [
+  {
+   "problems": [
+    "pair sˤ|s: the plain member received the pair's modifier"
+   ],
+   "seed": 20261212
+  },
+  {
+   "problems": [
+    "segments that keep a declared pair's modifier under the full derangement: ['tˤ', 'ðˤ']"
+   ],
+   "seed": 20261213
+  },
+  {
+   "problems": [
+    "pair tˤ|t: the plain member received the pair's modifier",
+    "segments that keep a declared pair's modifier under the full derangement: ['rˤː']"
+   ],
+   "seed": 20261214
+  }
+ ],
+ "segments": 186,
+ "segments_true_vector": [],
+ "status": "COMPLETE",
+ "stratified": true,
+ "token_share_modifier_lane_true": 0.3661,
+ "token_share_true_core": 0.0118,
+ "token_share_true_vector": 0.0,
+ "units_truth_does_not_distinguish": []
+}

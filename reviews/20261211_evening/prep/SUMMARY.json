@@ -1,0 +1,78 @@
+{
+ "schema": "upb-next-prep-cpu/1",
+ "status": "COMPLETE",
+ "steps": [
+  {
+   "step": "inputs",
+   "rc": 0
+  },
+  {
+   "step": "tests_new",
+   "rc": 0
+  },
+  {
+   "step": "inv_parent",
+   "rc": 0
+  },
+  {
+   "step": "inv_kab_train",
+   "rc": 0
+  },
+  {
+   "step": "inv_kab_eval",
+   "rc": 0
+  },
+  {
+   "step": "expo_zx",
+   "rc": 0
+  },
+  {
+   "step": "expo_zx_dx",
+   "rc": 0
+  },
+  {
+   "step": "expo_q",
+   "rc": 0
+  },
+  {
+   "step": "unshared_map",
+   "rc": 0
+  },
+  {
+   "step": "unshared_parent",
+   "rc": 0
+  },
+  {
+   "step": "map_relational_free",
+   "rc": 0
+  },
+  {
+   "step": "map_relational_bounded",
+   "rc": 0
+  },
+  {
+   "step": "map_full_20261211",
+   "rc": 0
+  },
+  {
+   "step": "map_full_20261212",
+   "rc": 0
+  },
+  {
+   "step": "panel_twin_z",
+   "rc": 0
+  },
+  {
+   "step": "panel_q",
+   "rc": 0
+  },
+  {
+   "step": "mod_norms",
+   "rc": 0
+  },
+  {
+   "step": "unk_drift_raw",
+   "rc": 0
+  }
+ ]
+}

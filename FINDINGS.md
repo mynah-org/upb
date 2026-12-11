@@ -13,11 +13,18 @@ A number is cited with where it comes from; nothing here was verified by listeni
 | Prompt level and target trailing silence cause most frame caps of the parents | causal, paired; same file |
 | The corrected trainer resumes bit-exactly on CPU | a GPU-only restoration defect is not excluded (ledger OWN-14) |
 
-## MEASURED once; the interpretation is a HYPOTHESIS
-- **Held-out zˤ marked rate (candidate composition)**: with zˤ held out, hybrid recall 0.73 [0.66, 0.80], false alarm
-  0.04 (150 tokens, 122 speakers); flat 0.20, shuffled 0.22 (defective map: NDR-01), atomic with analogical row 0.27
-  (their false alarms and coverage: the report). One seed when written; replications ran on
-  2026-12-11 and are NOT yet read here. Not shown: consonant identity, mechanism, absence of exposure in the base
+## MEASURED and replicated over acquisition seeds; the interpretation is a HYPOTHESIS
+- **Held-out zˤ marked rate (candidate composition)**: with zˤ absent from acquisition, over three acquisition seeds
+  of ONE parent, hybrid recall 0.73 / 0.71 / 0.81 with twin false alarm 0.04 / 0.00 / 0.08 (150 marked and 24 plain
+  tokens, all scored); flat 0.20 / 0.09 / 0.18; atomic `<unk>` row 0.42, analogical row 0.27 (one seed). Paired
+  hybrid − flat on recall − false alarm: +0.53 [0.39, 0.67], +0.62 [0.54, 0.70], +0.59 [0.47, 0.69]. The shuffled
+  arm reaches 0.22 / 0.45 / 0.50: its emphatics keep true vectors (NDR-01), so it is not a no-structure control and
+  its seed spread is as large as its distance from flat. `reviews/20261211_evening/READOUT.md`.
+- **Held-out sˤ (one seed)**: hybrid 0.51 [0.37, 0.65], false alarm 0.04 (57 marked, 45 plain tokens) against a
+  parent at 0.14; flat 0.46 and shuffled 0.47 reach about the same rate (hybrid − flat on recall − false alarm
+  +0.10 [−0.06, 0.27]: neither a difference nor an equivalence). **The hybrid advantage is therefore measured for
+  zˤ only.** Hypothesis, untested: flat interpolates sˤ from the trained zˤ (131 tokens, same place and manner).
+- Not shown by either: consonant identity, mechanism, parent-to-parent variance, absence of exposure in the base
   model, necessity of true features.
 
 ## Limits that qualify every statement above
@@ -27,10 +34,12 @@ A number is cited with where it comes from; nothing here was verified by listeni
 - **Shuffled control defective**: its map left 28 of 67 Kabyle segment types (12.1 % of tokens, every emphatic) with
   TRUE vectors. hybrid − shuffled on the held-out panel (+0.51) stands as measured with no single-factor reading
   (`reviews/20261211_gap_cycle/NDR01_SHUFFLED_CONTROL.md`). Corrected controls are prepared, not run.
-- **Cross-voice access looks partial** in every arm (q marked recall 0.61-0.79 under donor-language voices,
-  0.26-0.47 under host voices): INCONCLUSIVE, probe validity under voice shift is not bounded on real speech.
+- **Cross-voice access looks partial** in every arm, hybrid included (q marked recall 0.61-0.79 under
+  donor-language voices, 0.26-0.47 under host voices; hybrid held-out arm 0.63 and 0.42): INCONCLUSIVE, probe validity under voice shift is not bounded on real speech.
 - **Stopping** regresses after every tested continuation (up to 114 of 551 items at the frame cap), mostly complete content
   plus a non-speech tail. Head refit is a hypothesis, prepared, not run.
+  A stop threshold of −3 removes about two thirds of the caps of the hybrid held-out arm (preservation set 51 → 16
+  of 188, no item cut, phone error unchanged); emphatic cells are too small (9-19 tokens) to exclude a recall cost.
 - **Survivorship**: tokens of files the scorer cannot align are in no rate (ledger OWN-32); coverage and
   missing-token bounds are reported beside every rate.
 - **GPU-dependent code of 2026-12-11 is unverified**: read by three review rounds, never executed on a worker.

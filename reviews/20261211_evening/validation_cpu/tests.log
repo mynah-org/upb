@@ -1,0 +1,12 @@
+........................................................................ [ 26%]
+........................................................................ [ 53%]
+........................................................................ [ 80%]
+...................................................                      [100%]
+=============================== warnings summary ===============================
+fable-upb-staging/gap_cycle_20261211/tests/test_intervene_torch.py::test_random_vector_has_the_norm_of_the_gated_modifier_and_is_orthogonal_to_it
+  /home/user/fable-upb-staging/gap_cycle_20261211/tests/test_intervene_torch.py:125: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    assert torch.allclose(d.norm(dim=-1), want.abs(), rtol=1e-4) and float((d[0, 0] @ ref.modifier[col]).abs()) < 1e-4 * float(d.norm() * ref.modifier[col].norm())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+267 passed, 1 warning in 1.21s

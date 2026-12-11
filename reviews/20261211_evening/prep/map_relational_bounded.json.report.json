@@ -1,0 +1,162 @@
+{
+ "decomposed_keys": 113,
+ "deranged_units": 75,
+ "identity_keys": [],
+ "identity_units": [],
+ "inventories": [
+  "/home/user/fable-upb-staging/gap_cycle_20261211/runs/PREP/inventory_parent.json",
+  "/home/user/fable-upb-staging/gap_cycle_20261211/runs/PREP/inventory_kab_train.json",
+  "/home/user/fable-upb-staging/gap_cycle_20261211/runs/PREP/inventory_kab_eval.json"
+ ],
+ "map_sha256": "5e3b2fa9cf719a59a7dde2806e545f5107fd216fe085ffb7497d37eb36b906c5",
+ "mode": "relational",
+ "modifier_features_in_pretraining": {
+  "mod_aspirated": {
+   "mapped_tokens": 3752,
+   "true_tokens": 3752
+  },
+  "mod_breathy": {
+   "mapped_tokens": 102,
+   "true_tokens": 102
+  },
+  "mod_centralized": {
+   "mapped_tokens": 13380,
+   "true_tokens": 13380
+  },
+  "mod_click_nasal": {
+   "mapped_tokens": 109,
+   "true_tokens": 109
+  },
+  "mod_dental_diacritic": {
+   "mapped_tokens": 7,
+   "true_tokens": 7
+  },
+  "mod_devoiced": {
+   "mapped_tokens": 631,
+   "true_tokens": 631
+  },
+  "mod_ejective": {
+   "mapped_tokens": 73,
+   "true_tokens": 73
+  },
+  "mod_long": {
+   "mapped_tokens": 41058,
+   "true_tokens": 41058
+  },
+  "mod_nasalized": {
+   "mapped_tokens": 6992,
+   "true_tokens": 6992
+  },
+  "mod_raised": {
+   "mapped_tokens": 1078,
+   "true_tokens": 1078
+  },
+  "mod_syllabic": {
+   "mapped_tokens": 558,
+   "true_tokens": 558
+  },
+  "mod_voiced_diacritic": {
+   "mapped_tokens": 22,
+   "true_tokens": 22
+  },
+  "tone_end_1": {
+   "mapped_tokens": 14161,
+   "true_tokens": 14161
+  },
+  "tone_end_5": {
+   "mapped_tokens": 16470,
+   "true_tokens": 16470
+  },
+  "tone_start_1": {
+   "mapped_tokens": 14161,
+   "true_tokens": 14161
+  },
+  "tone_start_5": {
+   "mapped_tokens": 16470,
+   "true_tokens": 16470
+  }
+ },
+ "new_collisions": [],
+ "pair_bases_core_distance": {
+  "bases": [
+   "r",
+   "s",
+   "t",
+   "z",
+   "ð"
+  ],
+  "mapped": 8.0,
+  "stretch": 0.176,
+  "true": 6.8
+ },
+ "pairs": [
+  {
+   "core_true_after": false,
+   "image_marked": "ʃˤ",
+   "image_plain": "ʃ",
+   "marked": "zˤ",
+   "marked_keeps_its_modifier": true,
+   "plain": "z",
+   "plain_free_of_it": true,
+   "relation_kept": true,
+   "same_core_after": true
+  },
+  {
+   "core_true_after": false,
+   "image_marked": "zˤ",
+   "image_plain": "z",
+   "marked": "sˤ",
+   "marked_keeps_its_modifier": true,
+   "plain": "s",
+   "plain_free_of_it": true,
+   "relation_kept": true,
+   "same_core_after": true
+  },
+  {
+   "core_true_after": false,
+   "image_marked": "dˤ",
+   "image_plain": "d",
+   "marked": "tˤ",
+   "marked_keeps_its_modifier": true,
+   "plain": "t",
+   "plain_free_of_it": true,
+   "relation_kept": true,
+   "same_core_after": true
+  },
+  {
+   "core_true_after": false,
+   "image_marked": "ħˤ",
+   "image_plain": "ħ",
+   "marked": "ðˤ",
+   "marked_keeps_its_modifier": true,
+   "plain": "ð",
+   "plain_free_of_it": true,
+   "relation_kept": true,
+   "same_core_after": true
+  },
+  {
+   "core_true_after": false,
+   "image_marked": "ʑˤ",
+   "image_plain": "ʑ",
+   "marked": "rˤ",
+   "marked_keeps_its_modifier": true,
+   "plain": "r",
+   "plain_free_of_it": true,
+   "relation_kept": true,
+   "same_core_after": true
+  }
+ ],
+ "problems": [],
+ "schema": "upb-shuffle-map/3",
+ "seed_requested": 20261212,
+ "seed_used": 20261212,
+ "seeds_refused": [],
+ "segments": 186,
+ "segments_true_vector": [],
+ "status": "COMPLETE",
+ "stratified": true,
+ "token_share_modifier_lane_true": 1.0,
+ "token_share_true_core": 0.0,
+ "token_share_true_vector": 0.0,
+ "units_truth_does_not_distinguish": []
+}

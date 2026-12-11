@@ -1,0 +1,5 @@
+PASS upbn_sources_equal_training_record {"upbn/encoder.py": ["6e078808fb85", "6e078808fb85"], "upbn/schema_v3.py": ["b671de1bbfb5", "b671de1bbfb5"], "upbn/phonetics_v2.py": ["de73c8d735cd", "de73c8d735cd"]}
+PASS null_bit_identical null
+PASS non_selecting_bit_identical null
+PASS null.json: skipped (arm) ["hybrid_v3"]
+PASS eos_head_in_raw_weights {"model": {"present": true, "weight_shape": [1, 1024], "bias_shape": [1], "dtype": "torch.float32"}, "ema": {"present": true, "weight_shape": [1, 1024], "bias_shape": [1], "dtype": "torch.float32"}}

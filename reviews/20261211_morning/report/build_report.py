@@ -125,6 +125,20 @@ the flat arm {f2(fl['recall']['rate'])} and the capacity-matched shuffled contro
 (5) <span class="m">MEASURED</span>: a stopping regression (up to 21% of generations at the frame cap) that is present in replay-only controls, varies with seed and weights, and is mostly a non-speech tail after complete content.
 (6) Two evaluation harness defects of the night were found by the gates, corrected and independently reviewed; no checkpoint was modified.</div>
 
+<div class="box"><b>Update, evening of 11 December (day queue read; supersedes points 2 and 3 of the summary and the wording of section 5 where they differ).</b>
+Source: <code>reviews/20261211_evening/READOUT.md</code>. Rates are "judged marked at the expected position" by the pair probe: modifier detection, not consonant identity.
+<br>(a) <span class="m">MEASURED, three acquisition seeds of one parent</span>: with zˤ absent from acquisition the hybrid arm marks it at 0.73 / 0.71 / 0.81 (twin false alarm 0.04 / 0.00 / 0.08; 150 marked and 24 plain tokens, all scored); flat 0.20 / 0.09 / 0.18.
+Paired hybrid − flat on recall − false alarm: +0.53 [0.39, 0.67], +0.62 [0.54, 0.70], +0.59 [0.47, 0.69]. The seeds share the parent: this is acquisition noise, not parent-to-parent variance.
+<br>(b) <b>The shuffled arm is not a no-structure control for the emphatics</b> (its map left every emphatic with its true feature vector; ledger NDR-01). Its held-out rate is 0.22 / 0.45 / 0.50 over the three seeds: no single-factor reading of hybrid − shuffled is licensed, and "capacity-matched shuffled control" in the text below must be read with this.
+<br>(c) <span class="m">MEASURED, one seed</span>: second held-out segment sˤ (57 marked, 45 plain tokens): hybrid 0.51 [0.37, 0.65] with false alarm 0.04 against a parent at 0.14; flat 0.46 and shuffled 0.47 reach about the same rate
+(hybrid − flat on recall − false alarm +0.10 [−0.06, 0.27]: neither a difference nor an equivalence). <b>The hybrid advantage is measured for zˤ only.</b>
+<span class="h">HYPOTHESIS</span> (untested): flat interpolates sˤ from the trained zˤ (131 tokens; same place and manner); the joint and uvular holdouts separate this from "a modifier applied to an unseen base".
+<br>(d) Atomic arms: the &lt;unk&gt; row gives 0.42 and the analogical row 0.27 on held-out zˤ; the &lt;unk&gt; rate is above the atomic SEEN arm (0.40), so it is not read as a floor before the drift of that row is measured.
+<br>(e) Cross-voice panels of the two hybrid arms: same pattern as the flat arms (q under the Kabyle voice 0.63, under host voices 0.42; 38 tokens): <b>INCONCLUSIVE</b>, the probe is not validated under a voice change.
+<br>(f) Stop threshold −3 on the hybrid held-out arm: frame caps of the preservation set 51 → 16 of 188, Kabyle 8 → 2 of 200, no item cut, phone error unchanged; emphatic cells (9–19 tokens) too small to exclude a recall cost. A decoding setting, not a repaired head.
+<br>(g) Budget at 20:12 UTC: 44.8 of 60 GPU-hours used. Code written on 11 December for the causal interventions was first executed on a worker that evening; its validation record is <code>reviews/20261211_evening/VALIDATION.md</code>.
+<br>"Realise" in the text below means "the probe judges the token marked"; which consonant is produced is not measured.</div>
+
 <h2>1. Objective</h2>
 <p>One compact shared backbone that can acquire, retain, compose and reuse phonetic capabilities across languages and speakers, with no module added at inference time and no per-language model.
 The campaign of 9–11 December tests four separable properties on one case (Kabyle added to a 7-language parent): <b>acquisition</b> of new segments, <b>preservation</b> of the parent languages,

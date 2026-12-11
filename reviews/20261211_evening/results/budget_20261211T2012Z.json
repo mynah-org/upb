@@ -1,0 +1,32 @@
+{
+ "schema": "upb-budget-guard/1",
+ "status": "COMPLETE",
+ "generated_at": "2026-12-11T20:12:09Z",
+ "ceiling_h": 60.0,
+ "ceiling_h_on_command": 60.0,
+ "authorisation": {
+  "file": "/home/user/fable-upb-staging/regression/upb_native_r9/audit/budget_ceiling.json",
+  "ceiling_h": 60.0,
+  "authorised": "owner, 2026-12-11 (morning): total campaign budget extended from 36 to 60 GPU-hours, inclusive of all hours already consumed"
+ },
+ "peer_margin_h": 0.5,
+ "used_h": 44.817,
+ "stage_estimate_h": 0.0,
+ "remaining_after_stage_h": 15.183,
+ "queues": {
+  "/home/user/upb-remote-evacuation-20261129/coordinator/upb_dual_dgx/queues/campaign_20261209_dgx1r9x.json": {
+   "hours": 23.866,
+   "entries": 200
+  },
+  "/home/user/fable-upb-staging/regression/upb_native_r9/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx2r9z.json": {
+   "hours": 20.451,
+   "entries": 100
+  }
+ },
+ "unreadable": [],
+ "stale_peer_snapshots_charged_h": {},
+ "started_without_finish": {},
+ "prefixes": [
+  "R10"
+ ]
+}

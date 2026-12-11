@@ -1,0 +1,29 @@
+{
+ "status": "COMPLETE",
+ "generated_at": "2026-12-11T15:12:56Z",
+ "zx_panel_systems": [
+  "HYBRID",
+  "HYBRIDs2",
+  "HYBRIDs3",
+  "FLAT",
+  "FLATs2",
+  "FLATs3",
+  "SHUF",
+  "SHUFs2",
+  "SHUFs3",
+  "ATOM",
+  "ATOMana"
+ ],
+ "sx_panel_systems": [
+  "HYBRID",
+  "FLAT",
+  "SHUF"
+ ],
+ "rc": {
+  "zx_contrasts": 0,
+  "sx_contrasts": 0,
+  "eos_checks": 0,
+  "listening_lab": 0,
+  "report": 0
+ }
+}

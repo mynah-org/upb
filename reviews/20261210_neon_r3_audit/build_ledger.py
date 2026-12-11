@@ -1383,6 +1383,34 @@ add("NC3-08", LC3, "finding 5", "LOW", "experiment design", "The unshared-modifi
     "REJECTED", [], "True and intended: the tool refuses what it cannot re-code exactly; the control is declared for the emphatics, which are spelled with a separate mark.", rationale="A refusal, not a wrong map; no use of the control on precomposed symbols is planned.")
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# First execution of the code of 2026-12-11 on a worker (evening of 2026-12-11). Evidence is on worker 1 under
+# fable-upb-staging/gap_cycle_20261211*/runs (three CPU runs: revisions 86ad941 FAILED, 55f4de0 FAILED, 7e7b822
+# COMPLETE; the failed stagings are kept beside the passing one) and copied to reviews/20261211_evening/. None of it
+# is a registered evidence id of this ledger, so nothing below is VERIFIED here: the status says PATCHED and the
+# note says what ran.
+HW = "first execution on a worker (2026-12-11 evening)"
+HWC = "55f4de0"
+add("HW-01", HW, "CPU validation run 1, step tests", "MEDIUM", "tests", "Two tensor tests of the intervention launcher failed on their first execution: one asked the shuffled arm for a feature-named operation with an empty selection, the other called the intervened front on a pack featurised before the installation. Both contradict guards added later the same day (the tests were never run after those guards).",
+    "PATCHED", [], "The guards are the intended behaviour; the tests were wrong. Corrected; a test now also asserts the refusal on the shuffled arm. Worker 1, staging 7e7b822: step tests rc 0 (266 tests with the tensor suite).", HWC,
+    ["tests/test_intervene_torch.py::test_the_shuffled_arm_refuses_an_operation_naming_a_feature_even_with_an_empty_selection"], regression_of=["NP2-11"])
+add("HW-02", HW, "CPU validation run 1, steps compat_*", "MEDIUM", "validation tooling", "The checkpoint compatibility check crashed on the hybrid arm (it read a log field that output-site entries do not carry) and on the shuffled arm (its non-selecting specification named a feature, which that arm refuses).",
+    "PATCHED", [], "Corrected. Worker 1, staging 7e7b822: compat_hybrid, compat_flat, compat_shuffled rc 0 on the real checkpoints (24 specifications; null and non-selecting bit-identical; every active one selects, changes, stays finite and local).", HWC)
+add("HW-03", HW, "CPU validation run 1, steps shuf_*", "LOW", "validation tooling", "The validation named the shuffled parent by its path on worker 2; on worker 1 it exists only as the verified peer copy. Six steps failed on the missing file.",
+    "PATCHED", [], "Path corrected to the peer copy. Worker 1, staging 7e7b822: the parent's and the arm's maps are byte-equal (shuf_maps_equal rc 0); audit and both extensions written.", HWC)
+add("HW-04", HW, "CPU validation run 1, step compat_flat", "LOW", "validation tooling", "The flat arm's necessity specification on a TRAINED emphatic (sˤ) selected no token: none of the sampled texts held sˤ, so the check could not exercise it.",
+    "PATCHED", [], "The sˤ panel is added to the sampled texts. Worker 1, staging 7e7b822: compat_flat rc 0.", HWC)
+add("HW-05", HW, "CPU validation runs 1 and 2, step identity_extract", "MEDIUM", "evaluation tooling", "The identity extractor reported half the aligned files as missing: a probe export holds the real references and a system, whose recordings live in different directories, and the tool took both.",
+    "PATCHED", [], "New option --model keeps one model's files; an export without such a file is refused. Worker 1, staging 7e7b822: 146 files, 738 tokens, none missing. Format and coverage only: identity is still NOT calibrated (NDR-02).", "7e7b822")
+add("HW-06", HW, "generated entries read against worker 2", "HIGH", "queue entries", "The joint and uvular holdout stages generated for worker 2 named the hybrid parent by its path on worker 1; worker 2 had no such file and the training entry's preflight did not test for it.",
+    "PATCHED", [], "Found before anything was queued. The parent was copied box to box and verified against its training index (sha256 0eedf70c…29e5, fetch.json beside it); the generator names that copy for worker 2.", "b4136f8",
+    ["tests/test_tonight_entries.py::test_worker_2_trains_the_hybrid_arms_from_its_own_verified_copy_of_the_parent"])
+add("HW-07", HW, "day table tool", "LOW", "readout tooling", "The morning table tool tabulates only reuse panels named FLAT-R10*: the two hybrid cross-voice panels of 2026-12-11 were generated and scored but appeared in no table.",
+    "CONFIRMED", [], "Read in night/morning_tables.sh (glob). The two tables were produced by hand with the same reuse_table.py (reviews/20261211_evening/results/w2). The glob is not changed on the workers.", mitigation="Tabulate by hand until the tool is next redeployed.")
+add("HW-08", HW, "exposure audit 2, first run", "HIGH", "experiment design", "The uvular holdout is not a held-out segment for the parents: 13 of the 11,412 pretraining rows hold q. The kept donor rows of the zˤ holdout hold 6 sequences z ʕ in 3 rows, those of the joint holdout 24 sequences ð ʕ and 2 z ʕ in 13 rows (a plain consonant followed by the pharyngeal consonant: not another spelling of the emphatic, no ẓ / ḍ in the orthography of those rows).",
+    "CONFIRMED", [], "reviews/20261211_evening/prep/exposure_*.json. By the rule written before the run a hit in the parents' corpus forbids a READY holdout: the uvular holdout stage (XQH) is NOT released. The z ʕ / ð ʕ sequences are the same in every arm and are reported as a coarticulation limit of both emphatic holdouts.", mitigation="XQH stays HELD; a q holdout needs parents without q (owner decision).")
+
+
 def _tool():
     import importlib.util
     spec = importlib.util.spec_from_file_location("audit_ledger", TOOL)
