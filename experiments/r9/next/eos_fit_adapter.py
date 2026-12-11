@@ -8,9 +8,13 @@ and the new head to every trajectory and hands the logits to eos_replay.screen, 
 guidance-combined state). Selection uses the fit split only; the replay split is read, never selected on. An offline
 replay is a screen, not a result: after a different stop the trajectory would differ (free-running confirmation next).
 CPU, worker only for the run (numpy; torch only to read and write the two head files). NOT YET RUN.
-usage: eos_fit_adapter.py DUMP_DIR ITEMS.jsonl HEAD_ORIG.pt OUT_DIR FIT_TOOL.py [--l2 1e-3] [--threshold -1] [--countdown 1]
-  DUMP_DIR    output of eos_dump.py (eos_dump.json COMPLETE, dump_index.jsonl, dump/*.npz)
-  ITEMS.jsonl one labelled item per trajectory: id = "condition|filename|seed", split fit|replay, language, group,
+usage: eos_fit_adapter.py DUMP_DIR[,DUMP_DIR...] ITEMS.jsonl HEAD_ORIG.pt OUT_DIR FIT_TOOL.py [--l2 1e-3] [--threshold -1] [--countdown 1]
+  DUMP_DIR    outputs of eos_dump.py for ONE checkpoint (eos_dump.json COMPLETE, dump_index.jsonl, dump/*.npz), e.g.
+              OUT/kab,OUT/preserve of run_eos_dump.sh. The L2 strength is fixed before the run (default 1e-3, the D1
+              value): running the adapter again with another value and choosing by the replay split is selection on it.
+              Whether the fit tool needs anything beside "zc" in its files is NOT known off the worker: first use is a dry run.
+  ITEMS.jsonl one labelled item per trajectory: id = "condition|filename|seed", split fit|replay|confirm BY SPEAKER
+              (split_of), language, group,
               end_min, end_max, reject (eos_replay.label_item), logits are taken from the dump
   HEAD_ORIG.pt the checkpoint's head for the dumped weight set (validation/extract_head.py)"""
 import json
@@ -44,9 +48,16 @@ def join(index: list[dict], items: list[dict]) -> tuple[list[tuple[dict, dict]],
     unlabelled = sorted(set(by_id) - set(ids))
     if unlabelled:
         problems.append(f"{len(unlabelled)} dumped trajectories have no labelled item, e.g. {unlabelled[:2]}")
-    bad = [it.get("id") for it in items if it.get("split") not in ("fit", "replay")]
+    speakers = lambda split: {(str(by_id[it["id"]].get("language")), str(by_id[it["id"]].get("speaker"))) for it in items   # noqa: E731
+                              if it.get("split") == split and it.get("id") in by_id and by_id[it["id"]].get("speaker") is not None}
+    bad = [it.get("id") for it in items if it.get("split") not in ("fit", "replay", "confirm")]
     if bad:
-        problems.append(f"{len(bad)} items without a fit / replay split")
+        problems.append(f"{len(bad)} items without a fit / replay / confirm split")
+    for split in ("fit", "replay"):
+        if not any(it.get("split") == split and not it.get("reject") for it in items):
+            problems.append(f"no labelled item in the {split} split")
+    if speakers("fit") & (speakers("replay") | speakers("confirm")) or speakers("replay") & speakers("confirm"):
+        problems.append("a speaker is in more than one split")
     for it in items:
         d = by_id.get(it.get("id"))
         if d is not None and str(d.get("language")) != str(it.get("language")):
@@ -57,15 +68,23 @@ def join(index: list[dict], items: list[dict]) -> tuple[list[tuple[dict, dict]],
     return [(by_id[it["id"]], it) for it in items if it.get("id") in by_id], problems
 
 
+def split_of(language: str, speaker: str, salt: str = "upb-eos-split/1") -> str:
+    """fit / replay / confirm by SPEAKER (a third each, deterministic): the confirmation is free-running on items
+    whose speaker was in neither the fit nor the offline replay, although they come from the same panels."""
+    import hashlib
+    h = int(hashlib.sha256(f"{salt}|{language}|{speaker}".encode()).hexdigest(), 16) % 3
+    return ("fit", "replay", "confirm")[h]
+
+
 def apply_head(z, weight, bias: float) -> list[float]:
     """Logits of a head on dumped states (rows = frames)."""
     return [float(sum(a * b for a, b in zip(row, weight)) + bias) for row in z] if not hasattr(z, "dot") else [float(v) for v in (z.dot(weight) + bias)]
 
 
 def head_consistency(recomputed: list[float], dumped: list[float], tolerance: float = TOLERANCE) -> float | None:
-    """Largest absolute difference, or None when the lengths differ."""
-    if len(recomputed) != len(dumped):
-        return None
+    """Largest absolute difference, or None when the lengths differ or a value is not finite."""
+    if len(recomputed) != len(dumped) or any(v != v or abs(v) == float("inf") for v in list(recomputed) + list(dumped)):
+        return None                                  # a non-finite value is never "consistent" (nan > tolerance is False)
     return max((abs(a - b) for a, b in zip(recomputed, dumped)), default=0.0)
 
 
@@ -99,29 +118,34 @@ def main(argv: list[str]) -> int:
             opts[x] = a.pop(0)
         else:
             pos.append(x)
+    dumps = pos[0].split(",") if pos else []
     if len(pos) != 5 or opts["--head-set"] not in ("raw", "ema"):
         print(__doc__ + "\n  --head-set raw|ema is required: the weight set HEAD_ORIG.pt was extracted from", file=sys.stderr)
         return 2
-    dump, items_p, head_p, out, tool = pos
+    _, items_p, head_p, out, tool = pos
     if os.path.exists(out):
         print(f"{out} exists", file=sys.stderr)
         return 6
     import numpy as np
     import torch
-    meta = json.load(open(os.path.join(dump, "eos_dump.json"), encoding="utf-8"))
+    index, vfs = [], []
     try:
-        vf = valid_for(meta, opts["--head-set"])
+        for dump in dumps:                                   # several dumps of ONE checkpoint (e.g. donor rows, preservation panel)
+            vfs.append(valid_for(json.load(open(os.path.join(dump, "eos_dump.json"), encoding="utf-8")), opts["--head-set"]))
+            index += [{**json.loads(x), "dump": dump} for x in open(os.path.join(dump, "dump_index.jsonl"), encoding="utf-8") if x.strip()]
+        if any(v != vfs[0] for v in vfs):
+            raise ValueError("the dumps are not of one checkpoint, weight set and guidance value")
     except ValueError as e:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 4
-    index = [json.loads(x) for x in open(os.path.join(dump, "dump_index.jsonl"), encoding="utf-8") if x.strip()]
+    vf = vfs[0]
     items = [json.loads(x) for x in open(items_p, encoding="utf-8") if x.strip()]
     pairs, problems = join(index, items)
     head = torch.load(head_p, map_location="cpu", weights_only=False)
     w0, b0 = head["weight"].double().numpy().reshape(-1), float(head["bias"].reshape(-1)[0])
     worst = 0.0
     for d, it in pairs:
-        f = np.load(os.path.join(dump, d["file"]))
+        f = np.load(os.path.join(d["dump"], d["file"]))
         c = head_consistency(apply_head(f["z"].astype("float64"), w0, b0), [float(v) for v in f["logit"]])
         if c is None or c > TOLERANCE:
             problems.append(f"{it['id']}: the given head does not reproduce the dumped logits (max difference {c}): wrong head, weight set or state")
@@ -131,16 +155,18 @@ def main(argv: list[str]) -> int:
         print("REFUSED: " + "; ".join(problems[:6]), file=sys.stderr)
         return 4
     os.makedirs(os.path.join(out, "d1", "dump"))
-    labels = {}
-    for d, it in pairs:
+    labels, stems = {}, {}
+    for n_item, (d, it) in enumerate(pairs):
         if it["split"] != "fit":
             continue
-        lang, name = str(d["language"]), it["id"].replace("|", "_").replace("/", "_")
+        lang, name = str(d["language"]), f"item{n_item:06d}"                  # no punctuation of ours in the fit tool's file names
+        stems[name] = it["id"]
         os.makedirs(os.path.join(out, "d1", "dump", lang), exist_ok=True)
-        np.savez(os.path.join(out, "d1", "dump", lang, f"{name}.v.npz"), zc=np.load(os.path.join(dump, d["file"]))["z"])
+        np.savez(os.path.join(out, "d1", "dump", lang, f"{name}.v.npz"), zc=np.load(os.path.join(d["dump"], d["file"]))["z"])
         labels[f"{lang}|{name}|v"] = d1_label(it)
     lab_p = os.path.join(out, "d1", "labels_fit.json")
     json.dump({"items": labels}, open(lab_p, "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(stems, open(os.path.join(out, "d1", "stems.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     new_p = os.path.join(out, "head_refit.pt")
     cmd = [sys.executable, tool, "fit", "--fit", f"{os.path.join(out, 'd1', 'dump')}:{lab_p}", "--head", head_p, "--out", new_p, "--branch", "cfg", "--cfg", "1", "--l2", opts["--l2"]]
     run = subprocess.run(cmd, capture_output=True, text=True)
@@ -152,7 +178,9 @@ def main(argv: list[str]) -> int:
         w1, b1 = new["weight"].double().numpy().reshape(-1), float(new["bias"].reshape(-1)[0])
         full, per_new = [], {}
         for d, it in pairs:
-            f = np.load(os.path.join(dump, d["file"]))
+            if it["split"] == "confirm":
+                continue                                    # never read offline: kept for the free-running confirmation
+            f = np.load(os.path.join(d["dump"], d["file"]))
             full.append({**it, "logits": [float(v) for v in f["logit"]]})
             per_new[it["id"]] = apply_head(f["z"].astype("float64"), w1, b1)
         shifts = [-3, -2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1]

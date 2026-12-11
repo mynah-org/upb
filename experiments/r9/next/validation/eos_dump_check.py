@@ -53,6 +53,8 @@ def main(argv):
         print(f"the served run is {res.get('status')}", file=sys.stderr); return 4
     key = lambda r: (r["condition"], r["filename"], r["seed"])                 # noqa: E731
     served = {key(r): r for r in res["records"]}
+    if len(served) != len(res["records"]):
+        print("the served run repeats a record", file=sys.stderr); return 4
     traces = {key(t): t["eos"] for t in map(json.loads, open(os.path.join(sd, "eos_traces.jsonl"), encoding="utf-8"))}
     index = [json.loads(x) for x in open(os.path.join(dd, "dump_index.jsonl"), encoding="utf-8") if x.strip()]
     eff = res["effective_config"]

@@ -42,6 +42,18 @@ def check_partial(arm, old: dict, new: dict) -> list[str]:
     return out
 
 
+def check_report(new: dict, report_path: str) -> list[str]:
+    """A partial map is accepted only as the product of unshared_modifier.py: its report must be COMPLETE and hold
+    exactly this map (an arbitrary or edited map could strip a modifier or name a segment that does not exist)."""
+    try:
+        rep = json.load(open(report_path, encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [f"no readable report next to the map ({e})"]
+    if rep.get("schema") != "upb-unshared-modifier-map/1" or rep.get("status") != "COMPLETE":
+        return ["the map's report is not a COMPLETE upb-unshared-modifier-map/1"]
+    return [] if rep.get("map") == new else ["the map is not the one its report describes"]
+
+
 def main(argv):
     import torch
     if argv[0] == "export":
@@ -67,7 +79,7 @@ def main(argv):
     new = json.load(open(map_p, encoding="utf-8"))
     old = dict(ck["cpe_config"].get("shuffle_map") or {})
     if from_hybrid:
-        bad = check_partial(ck["cpe_config"].get("arm"), old, new)
+        bad = check_partial(ck["cpe_config"].get("arm"), old, new) + check_report(new, map_p + ".report.json")
     else:
         bad = (["not a shuffled-arm checkpoint"] if ck["cpe_config"].get("arm") != "hybrid_v3_shuffled" else []) + check_extension(old, new)
     if bad:

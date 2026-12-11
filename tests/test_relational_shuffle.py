@@ -148,13 +148,15 @@ def test_checkpoint_check_compares_the_whole_map(tmp_path):
 
 
 def test_a_map_whose_report_is_not_complete_is_not_loaded(tmp_path):
+    import hashlib
     p = tmp_path / "m.json"; p.write_text(json.dumps({"z": "s", "s": "z"}), encoding="utf-8")
-    (tmp_path / "m.json.report.json").write_text(json.dumps({"status": "REFUSED", "schema": "upb-shuffle-map/3", "segments": 2}))
-    with pytest.raises(SystemExit):
-        tp.load_map(str(p))
-    (tmp_path / "m.json.report.json").write_text(json.dumps({"status": "COMPLETE", "schema": "upb-shuffle-map/3", "segments": 3, "mode": "full", "seed_used": 1}))
-    with pytest.raises(SystemExit):
-        tp.load_map(str(p))
+    good = {"status": "COMPLETE", "schema": "upb-shuffle-map/3", "segments": 2, "mode": "full", "seed_used": 1, "map_sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+    rp = tmp_path / "m.json.report.json"
+    rp.write_text(json.dumps(good)); assert tp.load_map(str(p))[0] == {"z": "s", "s": "z"}
+    for bad in ({"status": "REFUSED"}, {"schema": "upb-shuffle-map/2"}, {"segments": 3}, {"map_sha256": "0" * 64}):      # each alone, the rest right
+        rp.write_text(json.dumps({**good, **bad}))
+        with pytest.raises(SystemExit):
+            tp.load_map(str(p))
 
 
 def test_derange_itself_never_returns_an_image_with_the_same_vector():
@@ -200,3 +202,27 @@ def test_match_returns_a_permutation_within_the_admissible_images_or_refuses():
         rs.match(list("abc"), random.Random(0), lambda u, v: u != v and v != "c" and u != "c")
     with pytest.raises(ValueError):
         rs.match(list("abc"), random.Random(0), lambda u, v: v == "a" and u != "a")            # two items want one image
+
+
+def test_full_mode_refuses_a_plain_twin_or_an_undeclared_geminate_that_carries_the_modifier():
+    m, _ = rs.build(INV, "full", 3, CHARS, F, LANE, PAIRS)
+    swap = {**m, "z": m["z"], "s": "tˤ"} if "ˤ" not in m["s"] else m
+    swap = {**m, "s": "tˤ"}
+    assert any("plain member received" in p for p in rs.check(swap, INV, "full", PAIRS, F, LANE)["problems"])
+    kept = {**m, "zˤː": "tˤ"}                                          # the geminate is not a declared pair: checked all the same
+    assert any("keep a declared pair's modifier" in p for p in rs.check(kept, INV, "full", PAIRS, F, LANE)["problems"])
+    odd = {**m, "q": "\u0001"}
+    assert any("does not know" in p for p in rs.check(odd, INV, "full", PAIRS, F, LANE)["problems"]) or "unknown_symbol" not in F("\u0001")
+
+
+def test_the_report_binds_the_map_file_and_the_launcher_refuses_another_file(tmp_path):
+    inv = tmp_path / "inv.json"; inv.write_text(json.dumps(INV, ensure_ascii=False), encoding="utf-8")
+    out = tmp_path / "map.json"
+    assert rs.main(["full", "4", str(inv), str(out), "--pair", "zˤ|z"]) == 0
+    assert tp.load_map(str(out))[0]
+    m = json.loads(out.read_text(encoding="utf-8"))
+    a, b = sorted(m)[:2]
+    m[a], m[b] = m[b], m[a]                                            # same length, other content
+    out.write_text(json.dumps(m, ensure_ascii=False), encoding="utf-8")
+    with pytest.raises(SystemExit):
+        tp.load_map(str(out))

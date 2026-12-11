@@ -26,19 +26,22 @@ rc=0
   --seed 11 --cfg "$CFG" --lang-mode true --unknown-language null --min-seconds 0 --max-seconds 30 --languages kab --per-language 100000 > "$OUT/intervene.log" 2>&1 || rc=$?
 src=0
 if [[ $rc == 0 && -s "$OUT/kab/results.intervened.json" ]]; then
-  python3 "$R9/acq/acq_convert.py" kab "$OUT/kab/results.intervened.json" "$OUT/kab/probe_input.intervened.json" "$LABEL" "$COND"
-  timeout 5400 "$STAGE/cpu.sh" "$STAGE/regression/kab_acq/kab_probe_score.py" "$OUT/kab/probe_input.intervened.json" "$OUT/kab_probe.intervened.json" \
+  python3 "$R9/acq/acq_convert.py" kab "$OUT/kab/results.intervened.json" "$OUT/kab/probe_input.intervened.json" "$LABEL" "$COND" || src=$?
+  [[ $src == 0 ]] && timeout 5400 "$STAGE/cpu.sh" "$STAGE/regression/kab_acq/kab_probe_score.py" "$OUT/kab/probe_input.intervened.json" "$OUT/kab_probe.intervened.json" \
     --manifest "$STAGE/run/kab1b/kab_train.jsonl" --manifest "$STAGE/run/kab1b/kab_eval.jsonl" --tokens-out "$OUT/kab_tokens.intervened.jsonl" > "$OUT/kab_probe.log" 2>&1 || src=$?
 fi
-python3 - "$OUT" "$LABEL" "$rc" "$src" "$PAN" <<'PY'
+python3 - "$OUT" "$LABEL" "$rc" "$src" "$PAN" "$CKPT" "$(grep -F "  $CKPT" "$OUT/source_hashes.sha256" | cut -d' ' -f1)" <<'PY'
 import json, os, sys
-out, label, rc, src, pan = sys.argv[1:6]
+out, label, rc, src, pan, ckpt, cksha = sys.argv[1:8]
 rows = sum(1 for x in open(pan, encoding="utf-8") if x.strip())
 iv = json.load(open(f"{out}/kab/intervention.json")) if os.path.exists(f"{out}/kab/intervention.json") else {}
 gen = json.load(open(f"{out}/kab/results.intervened.json")) if os.path.exists(f"{out}/kab/results.intervened.json") else {"records": []}
 n = len({r["filename"] for r in gen["records"]})
-ok = rc == "0" and src == "0" and iv.get("status") == "COMPLETE" and n == rows and os.path.getsize(f"{out}/kab_tokens.intervened.jsonl") > 0
+touched = bool(iv.get("null")) or bool(iv.get("tokens_selected_unique_texts")) or bool(iv.get("texts_with_patched_positions"))   # a non-null specification that touched nothing is not a result
+tok = f"{out}/kab_tokens.intervened.jsonl"
+ok = rc == "0" and src == "0" and iv.get("status") == "COMPLETE" and n == rows == len(gen["records"]) and touched and os.path.exists(tok) and os.path.getsize(tok) > 0
 res = {"schema": "upb-iv-panel/1", "status": "COMPLETE" if ok else "FAILED", "label": label, "launcher_rc": rc, "scorer_rc": src, "panel_rows": rows, "generated_items": n,
+       "checkpoint": ckpt, "checkpoint_sha256": cksha, "weights": "raw (the evaluator's default)", "touched_a_token": touched,
        "specification_sha256": iv.get("specification_sha256"), "null": iv.get("null"), "tokens_selected_unique_texts": iv.get("tokens_selected_unique_texts"),
        "reading": "judged marked at the expected position UNDER the intervention; not a standard readout"}
 with open(f"{out}/iv_panel.json.tmp", "w") as f:

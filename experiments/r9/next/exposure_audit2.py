@@ -13,7 +13,10 @@ holdouts.exposure_reasons consumes. Differences from acq/xz/exposure_audit.py, w
   result says so (the base model's pretraining data is never on the lab machines).
 
 A hit of ANY kind counts as exposure: over-counting is the conservative direction for a gate that must refuse.
-usage: exposure_audit2.py SEG[,SEG...] OUT.json [--orth SEG=CHARS ...] [--not-audited NAME ...] NAME=MANIFEST.jsonl [...]"""
+--kept NAME: corpus NAME is filtered first as the acquisition trainer filters the donor rows (rows whose phone
+string holds an audited segment are dropped), so that what remains is searched for OTHER spellings, other phone
+fields and the orthography: the corpus name the holdout gate requires is acquisition_kept.
+usage: exposure_audit2.py SEG[,SEG...] OUT.json [--orth SEG=CHARS ...] [--not-audited NAME ...] [--kept NAME ...] NAME=MANIFEST.jsonl [...]"""
 import hashlib
 import json
 import os
@@ -75,6 +78,14 @@ def scan_row(row: dict, segments: list[str], orth: dict[str, str]) -> dict[str, 
     return hits
 
 
+def kept_rows(rows: list[dict], excluded: list[str]) -> tuple[list[dict], int]:
+    """The rows the acquisition trainer keeps when `excluded` segments are held out: a row is dropped when its `ipa`
+    holds one of them by the encoder's segmentation, length ignored (the trainer's own rule, upbn/acquire3.py)."""
+    ex = set(excluded)
+    keep = [r for r in rows if not (set(keys(r.get("ipa") or "")) & ex)]
+    return keep, len(rows) - len(keep)
+
+
 def audit(corpora: dict[str, list[dict]], segments: list[str], orth: dict[str, str] | None = None, not_audited=()) -> dict:
     orth = orth or {}
     if not segments or any(not s for s in segments):
@@ -104,7 +115,7 @@ def audit(corpora: dict[str, list[dict]], segments: list[str], orth: dict[str, s
 
 
 def main(argv: list[str]) -> int:
-    a, orth, na, specs = list(argv), {}, [], []
+    a, orth, na, specs, kept_names = list(argv), {}, [], [], []
     segments, out = [s for s in a.pop(0).split(",") if s], a.pop(0)
     while a:
         x = a.pop(0)
@@ -113,6 +124,8 @@ def main(argv: list[str]) -> int:
             orth[s] = c
         elif x == "--not-audited":
             na.append(a.pop(0))
+        elif x == "--kept":
+            kept_names.append(a.pop(0))
         else:
             specs.append(x)
     if os.path.exists(out):
@@ -124,6 +137,9 @@ def main(argv: list[str]) -> int:
         data = open(path, "rb").read()
         shas[name] = {"manifest": os.path.abspath(path), "sha256": hashlib.sha256(data).hexdigest()}
         corpora[name] = [json.loads(x) for x in data.decode("utf-8").splitlines() if x.strip()]
+        if name in kept_names:                       # this corpus is read as the trainer keeps it with the segments held out
+            corpora[name], dropped = kept_rows(corpora[name], segments)
+            shas[name]["rows_dropped_as_the_trainer_does"] = dropped
     res = audit(corpora, segments, orth, na)
     for name in corpora:
         res["corpora"][name].update(shas[name])

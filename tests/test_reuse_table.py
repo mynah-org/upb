@@ -72,3 +72,4 @@ def test_content_under_no_capped_leaves_out_capped_recordings_by_name_or_says_it
     nameless = [{"condition": C, "per": 0.2, "del": 1, "n": 10}]
     assert "NOT FILTERED" in rt.content_summary(nameless, C, {"b.wav"}) and "PER" not in rt.content_summary(nameless, C, {"b.wav"})
     assert rt.content_summary(nameless, C) == "  zipa PER 0.200 del 0.100 (n=1)"
+    assert "NOT FILTERED" in rt.content_summary(items[:1] + nameless, C, {"b.wav"})                 # one nameless item is enough: it cannot be shown not capped

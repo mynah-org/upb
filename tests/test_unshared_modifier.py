@@ -60,3 +60,19 @@ def test_a_partial_map_goes_on_a_hybrid_parent_only():
     assert cp("hybrid_v3", {}, m) == []
     assert cp("hybrid_v3_shuffled", {}, m) and cp("flat_v2", {}, m)
     assert cp("hybrid_v3", {"z": "s"}, m) and cp("hybrid_v3", {}, {}) and cp("hybrid_v3", {}, {"z": "z"}) and cp("hybrid_v3", {}, {"z": ""})
+
+
+def test_a_partial_map_must_be_the_one_its_report_describes(tmp_path):
+    import json
+    src = open(os.path.join(ROOT, "experiments", "r9", "next", "derive_shuffle_ckpt.py"), encoding="utf-8").read()
+    ns: dict = {"json": json}
+    exec(src[src.index("def check_report"):src.index("def main")], ns)
+    cr = ns["check_report"]
+    m, rep = um.build(P, INV, CHARS, F, LANE)
+    rp = tmp_path / "m.json.report.json"
+    assert cr(m, str(rp))                                               # no report
+    rp.write_text(json.dumps(rep, ensure_ascii=False), encoding="utf-8")
+    assert cr(m, str(rp)) == []
+    assert cr({**m, "zˤ": "s"}, str(rp)) and cr({"not-a-segment": "x"}, str(rp))
+    rp.write_text(json.dumps({**rep, "status": "REFUSED"}, ensure_ascii=False), encoding="utf-8")
+    assert cr(m, str(rp))

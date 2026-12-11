@@ -65,7 +65,7 @@ def main(argv):
     if enc.arm != "hybrid_v3":
         print(f"arm {enc.arm}: the three paths exist in hybrid_v3 only", file=sys.stderr); return 4
     if language is not None and language not in enc.cfg.languages:
-        language = None
+        print(f"language {language!r} is not registered in the encoder ({enc.cfg.languages}): give one of them, or none for the null profile", file=sys.stderr); return 4
     rows = [measure(enc, v3, torch, m, p, also, language) for m, p in pairs]
     body = {"schema": "upb-mod-norms/1", "checkpoint": ck_p, "arm": enc.arm, "language": language, "pairs": rows,
             "status": "FAILED" if any("problem" in r for r in rows) or not rows else "COMPLETE"}

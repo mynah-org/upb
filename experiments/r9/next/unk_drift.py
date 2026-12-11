@@ -40,7 +40,7 @@ def rows(ck: dict, weights: str):
     return vocab, table.double()
 
 
-def report(pv: dict, pt, av: dict, at, held: list[str], pairs: list[tuple[str, str]], cos, norm) -> dict:
+def report(pv: dict, pt, av: dict, at, held: list[str], pairs: list[tuple[str, str]], cos, norm, min_shared: int = 2) -> dict:
     """Pure given the two tables (any objects indexable by row with `-`), a cosine and a norm function."""
     problems = [f"{h} is in the arm's vocabulary: not held out" for h in held if h in av]
     shared = sorted(set(pv) & set(av))
@@ -60,6 +60,8 @@ def report(pv: dict, pt, av: dict, at, held: list[str], pairs: list[tuple[str, s
                              "unk_move_along_marked_minus_plain": (float((d * direction).sum()) / dn) if dn else None,
                              "unk_cosine_marked_before": cos(pt[UNK], at[av[m]]), "unk_cosine_marked_after": cos(at[UNK], at[av[m]]),
                              "unk_cosine_plain_before": cos(pt[UNK], at[av[p]]), "unk_cosine_plain_after": cos(at[UNK], at[av[p]])})
+    if len(shared) < min_shared or not med:
+        problems.append(f"{len(shared)} rows shared by the two vocabularies (median move {med}): no typical row to read the <unk> move against")
     ok = [x for x in out["pairs"] if x["status"] == "ok"]
     if not ok:
         problems.append("no declared pair is in the arm's vocabulary")
@@ -85,7 +87,7 @@ def main(argv):
     except ValueError as e:
         print(f"REFUSED: {e}", file=sys.stderr); return 4
     cos = lambda a, b: float(torch.nn.functional.cosine_similarity(a[None], b[None])[0])      # noqa: E731
-    body = {"schema": "upb-unk-drift/1", "parent": parent, "arm": arm, "weights": weights, **report(pv, pt, av, at, held, pairs, cos, lambda v: float(v.norm()))}
+    body = {"schema": "upb-unk-drift/1", "parent": parent, "arm": arm, "weights": weights, **report(pv, pt, av, at, held, pairs, cos, lambda v: float(v.norm()), min_shared=20)}
     with open(out_p + ".tmp", "w", encoding="utf-8") as f:
         json.dump(body, f, ensure_ascii=False, indent=1)
     os.replace(out_p + ".tmp", out_p)

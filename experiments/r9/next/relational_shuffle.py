@@ -25,6 +25,7 @@ map, is reported). Declare EVERY marked | plain pair of the modifier under test 
 one: the checks apply to declared pairs. --max-base-stretch 0 (relational) keeps the images of the pairs' plain
 bases no farther apart, on average, than the bases are: without it a floor in the relational arm can be a failure
 to generalise across distant cores. Two maps (two seeds) are needed before a relational result is read: one map is one draw. Writes OUT_MAP.json and OUT_MAP.json.report.json; exit 3 = REFUSED (nothing usable written)."""
+import hashlib
 import json
 import os
 import random
@@ -162,7 +163,8 @@ def build_once(inventory: list[str], mode: str, seed: int, modifier_chars: set, 
         st = stratum(features(members[0]))
         groups.setdefault(st if stratified or st == "other" else "all", []).append(members[0])
     differ = (lambda a, b: core_l(a) != core_l(b)) if mode == "relational" else (lambda a, b: features(a) != features(b))
-    image, identity = {}, sorted(groups.pop("other", []))
+    image, identity = {}, sorted(u for members in same.values() for u in members if stratum(features(members[0])) == "other")
+    groups.pop("other", None)
     patterns: dict[str, set] = {}                                                # the marks each core occurs with, and what they mean on it
     for k, (pre, c, suf) in parts.items():
         if pre or suf:
@@ -175,7 +177,7 @@ def build_once(inventory: list[str], mode: str, seed: int, modifier_chars: set, 
             return False
         for m in same[frozenset(features(u))]:
             for pre, suf, car in patterns.get(m, ()):
-                fi = features(pre + v + suf)
+                fi = features(unicodedata.normalize("NFC", pre + v + suf))
                 if carried(fi, lane_of) != car or lane(fi, lane_of, "core") != core_l(v):
                     return False
         return True
@@ -255,6 +257,9 @@ def check(mapping: dict, inventory: dict, mode: str, pairs: list[tuple[str, str]
         problems.append("a declared pair is not in the inventory")
     if [k for k in true_vector if k not in excused]:
         problems.append(f"segments keeping their true vector: {[k for k in true_vector if k not in excused][:8]}")
+    unknown = sorted(k for k in inventory if "unknown_symbol" in eff[k] and "unknown_symbol" not in true[k])
+    if unknown:
+        problems.append(f"images the schema does not know: {unknown[:8]}")
     if new_collisions:
         problems.append(f"the map merges segments that truth distinguishes: {new_collisions[:4]}")
     if mode == "relational":
@@ -264,8 +269,12 @@ def check(mapping: dict, inventory: dict, mode: str, pairs: list[tuple[str, str]
             problems.append(f"cores keeping their true features: {[k for k in true_core if k not in excused][:8]}")
         problems += [f"pair {x['marked']}|{x['plain']}: relation not kept" for x in pr if "problem" not in x and not x["relation_kept"]]
     else:
+        problems += [f"pair {x['marked']}|{x['plain']}: the plain member received the pair's modifier" for x in pr if "problem" not in x and not x["plain_free_of_it"]]
+        watched = set().union(*(L(true[m], "modifier") - L(true[p], "modifier") for m, p in pairs if m in inventory and p in inventory)) if pairs else set()
+        kept = sorted(k for k in inventory if (L(true[k], "modifier") & watched) & L(eff[k], "modifier"))
+        if kept:                                # every segment that truly carries a declared pair's modifier, declared or not (geminates)
+            problems.append(f"segments that keep a declared pair's modifier under the full derangement: {kept[:8]}")
         problems += [f"pair {x['marked']}|{x['plain']}: relation survives the derangement" for x in pr if "problem" not in x and x["relation_kept"]]
-        problems += [f"pair {x['marked']}|{x['plain']}: the marked member keeps its modifier" for x in pr if "problem" not in x and x["marked_keeps_its_modifier"]]
     spread = base_spread(mapping, pairs, inventory, features, lane_of)
     if mode == "relational" and max_base_stretch is not None:
         if spread is None or spread["stretch"] is None:
@@ -278,7 +287,7 @@ def check(mapping: dict, inventory: dict, mode: str, pairs: list[tuple[str, str]
             "new_collisions": new_collisions, "pairs": pr, "pair_bases_core_distance": spread, "problems": problems}
 
 
-def build(inventory: dict, mode: str, seed: int, modifier_chars: set, features, lane_of, pairs=(), stratified: bool = True, tries: int = 50,
+def build(inventory: dict, mode: str, seed: int, modifier_chars: set, features, lane_of, pairs=(), stratified: bool = True, tries: int = 500,
           max_base_stretch: float | None = None, pretraining: dict | None = None) -> tuple[dict | None, dict]:
     """First seed in seed, seed + 1, ... whose map has no problem. The seeds tried and why each was refused are
     recorded: the search is part of the declaration, not a selection on any model output."""
@@ -300,7 +309,7 @@ def build(inventory: dict, mode: str, seed: int, modifier_chars: set, features, 
 
 
 def main(argv: list[str]) -> int:
-    a, pairs, stratified, tries, stretch = list(argv), [], True, 50, None
+    a, pairs, stratified, tries, stretch = list(argv), [], True, 500, None
     pos = []
     while a:
         x = a.pop(0)
@@ -333,11 +342,13 @@ def main(argv: list[str]) -> int:
         with open(path + ".tmp", "w", encoding="utf-8") as f:
             json.dump(body, f, ensure_ascii=False, indent=1, sort_keys=True); f.flush(); os.fsync(f.fileno())
         os.replace(path + ".tmp", path)
-    write(out + ".report.json", rep)
     if mapping is None:
+        write(out + ".report.json", rep)
         print(json.dumps({"status": "REFUSED", "last": rep["seeds_refused"][-1]}, ensure_ascii=False))
         return 3
     write(out, mapping)
+    rep["map_sha256"] = hashlib.sha256(open(out, "rb").read()).hexdigest()
+    write(out + ".report.json", rep)
     print(json.dumps({k: rep[k] for k in ("status", "mode", "seed_used", "segments", "token_share_true_vector", "token_share_true_core", "token_share_modifier_lane_true", "identity_units")}, ensure_ascii=False))
     return 0
 

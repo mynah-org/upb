@@ -21,12 +21,12 @@ PT = [V([0, 0]), V([1, 0]), V([0, 1]), V([0, -1])]
 
 
 def test_a_move_towards_the_marked_member_is_measured_along_the_pair_direction():
-    at = [V([0, 0]), V([1, 2]), V([0, 1]), V([0, -1]), V([0, 3])]       # <unk> moved by (0, 2); sˤ - s = (0, 4)
+    at = [V([0, 0]), V([1, 2]), V([0, 1.5]), V([0, -1]), V([0, 3])]       # <unk> moved by (0, 2); sˤ - s = (0, 4)
     r = ud.report(PV, PT, AV, at, ["zˤ"], [("sˤ", "s")], cos, norm)
     assert r["status"] == "COMPLETE" and r["unk"]["move"] == 2.0 and r["pairs"][0]["unk_move_along_marked_minus_plain"] == 2.0
     assert r["mean_move_towards_marked"] == 2.0 and r["new_rows_in_arm"] == ["sˤ"]
     assert r["pairs"][0]["unk_cosine_marked_after"] > r["pairs"][0]["unk_cosine_marked_before"]
-    away = [V([0, 0]), V([1, -2]), V([0, 1]), V([0, -1]), V([0, 3])]
+    away = [V([0, 0]), V([1, -2]), V([0, 1.5]), V([0, -1]), V([0, 3])]
     assert ud.report(PV, PT, AV, away, ["zˤ"], [("sˤ", "s")], cos, norm)["mean_move_towards_marked"] == -2.0
 
 
@@ -37,7 +37,7 @@ def test_the_move_is_read_against_the_typical_row():
 
 
 def test_a_held_out_segment_with_a_row_or_no_readable_pair_fails():
-    at = [V([0, 0]), V([1, 2]), V([0, 1]), V([0, -1]), V([0, 3])]
+    at = [V([0, 0]), V([1, 2]), V([0, 1.5]), V([0, -1]), V([0, 3])]
     assert ud.report(PV, PT, AV, at, ["sˤ"], [("sˤ", "s")], cos, norm)["status"] == "FAILED"
     r = ud.report(PV, PT, AV, at, ["zˤ"], [("zˤ", "z")], cos, norm)
     assert r["status"] == "FAILED" and r["pairs"][0]["status"] != "ok" and r["mean_move_towards_marked"] is None
@@ -57,3 +57,11 @@ def test_rows_refuses_another_arm_and_a_table_of_the_wrong_size():
         ud.rows({"cpe_config": {"arm": "atomic_fixed", "atomic_vocab": ["z"]}, "cpe": {"atomic.weight": T(3)}, "ema": {}}, "ema")
     v, t = ud.rows({"cpe_config": {"arm": "atomic_fixed", "atomic_vocab": ["z"]}, "cpe": {"atomic.weight": T(3)}}, "raw")
     assert v == {"z": 2}
+
+
+def test_without_shared_rows_there_is_no_typical_move_to_read_against():
+    at = [V([0, 0]), V([1, 2]), V([0, 1]), V([0, 3])]
+    r = ud.report({"a": 2}, [V([0, 0]), V([1, 0]), V([5, 5])], {"s": 2, "sˤ": 3}, at, ["zˤ"], [("sˤ", "s")], cos, norm)
+    assert r["status"] == "FAILED" and any("no typical row" in p for p in r["problems"])
+    same = [V([0, 0]), V([1, 2]), V([0, 1]), V([0, -1]), V([0, 3])]     # shared rows that did not move at all: median 0
+    assert ud.report(PV, PT, AV, same, ["zˤ"], [("sˤ", "s")], cos, norm)["status"] == "FAILED"

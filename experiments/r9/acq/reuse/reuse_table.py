@@ -86,7 +86,7 @@ def content_summary(items, condition, drop=None):
     n = missing = excluded = 0
     names = {os.path.basename(str(x)) for x in drop} if drop is not None else None
     own = [it for it in items if it["condition"] == condition]
-    if names is not None and own and all(item_name(it) is None for it in own):
+    if names is not None and own and any(item_name(it) is None for it in own):
         return f"  zipa NOT FILTERED: the content items carry no recording name ({len(own)} items, capped ones included: not shown)"
     for it in own:
         if names is not None and item_name(it) in names:

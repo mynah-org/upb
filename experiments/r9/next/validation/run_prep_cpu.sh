@@ -33,19 +33,22 @@ step inv_parent P "$V/inventory.py" "$O/inventory_parent.json" "$PARENT_MANIFEST
 step inv_kab_train P "$V/inventory.py" "$O/inventory_kab_train.json" "$KTRAIN" --language kab
 step inv_kab_eval P "$V/inventory.py" "$O/inventory_kab_eval.json" "$KEVAL" --language kab
 INVS="$O/inventory_parent.json,$O/inventory_kab_train.json,$O/inventory_kab_eval.json"
-# exposure: the parents' corpus and the donor rows as the trainer keeps them are both scanned whole; a hit in the
-# donor corpus is expected for a segment that is only EXCLUDED at training time (the audit of the KEPT rows is the
-# trainer's own record); what matters here is the parents' corpus and equivalent spellings / orthography anywhere
-step expo_zx P "$N/exposure_audit2.py" "zˤ" "$O/exposure_zx.json" --orth "zˤ=ẓ" --not-audited "base model pretraining data" "parent_training=$PARENT_MANIFEST" "donor_all=$KTRAIN"
-step expo_zx_dx P "$N/exposure_audit2.py" "zˤ,ðˤ" "$O/exposure_zx_dx.json" --orth "zˤ=ẓ" --orth "ðˤ=ḍ" --not-audited "base model pretraining data" "parent_training=$PARENT_MANIFEST" "donor_all=$KTRAIN"
-step expo_q P "$N/exposure_audit2.py" "q" "$O/exposure_q.json" --orth "q=q" --not-audited "base model pretraining data" "parent_training=$PARENT_MANIFEST" "donor_all=$KTRAIN"
+# exposure: the parents' corpus whole, and the donor rows AS THE TRAINER KEEPS THEM with the segments held out
+# (--kept: rows holding an audited segment are dropped by the trainer's own rule); a hit in what remains is another
+# spelling, another phone field or the orthography
+step expo_zx P "$N/exposure_audit2.py" "zˤ" "$O/exposure_zx.json" --orth "zˤ=ẓ" --not-audited "base model pretraining data" "parent_training=$PARENT_MANIFEST" --kept acquisition_kept "acquisition_kept=$KTRAIN"
+step expo_zx_dx P "$N/exposure_audit2.py" "zˤ,ðˤ" "$O/exposure_zx_dx.json" --orth "zˤ=ẓ" --orth "ðˤ=ḍ" --not-audited "base model pretraining data" "parent_training=$PARENT_MANIFEST" --kept acquisition_kept "acquisition_kept=$KTRAIN"
+step expo_q P "$N/exposure_audit2.py" "q" "$O/exposure_q.json" --orth "q=q" --not-audited "base model pretraining data" "parent_training=$PARENT_MANIFEST" --kept acquisition_kept "acquisition_kept=$KTRAIN"
 # unshared-modifier control: map, then the derived parent (tensors proved equal, arm label and map only)
 step unshared_map P "$N/unshared_modifier.py" mod_pharyngealized "$INVS" "$O/unshared_map.json"
 step unshared_parent "$STAGE/cpu.sh" "$N/derive_shuffle_ckpt.py" from-hybrid "$HYBP_DIR" 8000 "$O/W2-HYBRID-UNSH/train" "$O/unshared_map.json"
 # corrected shuffled-parent maps over the whole inventory (two seeds each: one map is one draw). Refusals are findings.
+# relational: one unconstrained draw and one whose pair bases stay about as close as in truth (a tight bound would
+# send coronals to coronals and leak phonetic truth: read pair_bases_core_distance and the images in both reports)
+step map_relational_free P "$N/relational_shuffle.py" relational 20261211 "$INVS" "$O/map_relational_free.json" $PAIRARGS --pair "q|k"
+step map_relational_bounded P "$N/relational_shuffle.py" relational 20261212 "$INVS" "$O/map_relational_bounded.json" $PAIRARGS --pair "q|k" --max-base-stretch 0.25 --tries 5000
 for s in 20261211 20261212; do
-  step "map_relational_$s" P "$N/relational_shuffle.py" relational $s "$INVS" "$O/map_relational_$s.json" $PAIRARGS --pair "q|k" --max-base-stretch 0.25 --tries 400
-  step "map_full_$s" P "$N/relational_shuffle.py" full $s "$INVS" "$O/map_full_$s.json" $PAIRARGS --pair "q|k"
+  step "map_full_$s" P "$N/relational_shuffle.py" full $s "$INVS" "$O/map_full_$s.json" $PAIRARGS --pair "q|k" --tries 5000
 done
 # panels (model-independent selections; refuse to overwrite)
 step panel_twin_z P "$N/build_twin_panel.py" "$KEVAL" z "zˤ,sˤ,tˤ,ðˤ,rˤ" "$O/kab_ztwin.jsonl" 200

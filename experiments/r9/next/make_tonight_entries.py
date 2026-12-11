@@ -6,9 +6,10 @@ audit-ledger gate like every stage of the campaign (budget guard, arm-command ch
 revision-3 trainer and option combinations already exercised by the stage smokes (a held-out segment with a reduced
 margin list; a shuffled-arm parent), under new values. Nothing here changes a file of the running campaign.
 
-worker 1  CAUSAL    the minimal causal table on the hybrid held-out arm (six interventions on the zˤ panel), then
-                    the extended table (specificity, base swap, dose) and the sufficiency cells on the plain-z panel
-          UNSH      unshared-modifier control: seen and zˤ-held-out arms from the derived parent W2-HYBRID-UNSH
+worker 1  CAUSAL    the minimal causal table on the hybrid held-out arm (necessity: six interventions on the zˤ panel),
+                    then sufficiency on the plain-z panel (untouched, injection with and without the interaction term,
+                    random vector); the extended cells come after the peer readouts
+          UNSH      OPTIONAL and LAST: unshared-modifier control (nearly implied once necessity is shown)
           EOS       head-silenced dumps of two arms for the head refit (fit, derivation and confirmation are CPU /
                     later entries: the confirmation is queued only after the offline screen is read)
           PEER      panel readouts of worker 2's two arms (fetch entries wait without GPU: last in the lane)
@@ -38,8 +39,9 @@ OWNER = "OWNER: prepared entry, release by hand after the validation and the CPU
 READY = f"set -e; grep -q '\"status\": \"COMPLETE\"' {PREP}/SUMMARY.json; "
 CK = day.ck
 MINIMAL = ["zx_remove_feature", "zx_modifier_lane_zero", "zx_interaction_zero", "zx_random_on_marked", "zx_out_target", "zx_out_neighbours"]
+SUFFICIENCY = ["null", "z_inject_pharyngeal", "z_inject_pharyngeal_no_inter", "zx_random_vector"]      # plain-z panel: right after the minimal table
 EXTENDED = ["zx_lane_and_interaction_zero", "zx_whole_lane_zero", "zx_wrong_modifier", "zx_base_swap_voiceless", "zx_out_half", "zx_random_on_marked_s2", "zx_random_on_marked_s3"]
-PLAIN = ["null", "z_inject_pharyngeal", "z_inject_pharyngeal_no_inter", "z_interaction_zero", "zx_random_vector", "zx_random_vector_s2", "zx_random_vector_s3"]
+PLAIN = ["z_interaction_zero", "zx_random_vector_s2", "zx_random_vector_s3"]
 IV_H = 0.15                                                  # one panel generation + scoring, as the held-out panel readouts
 NOZD = TWIN + " --exclude-donor-segments zˤ,ðˤ --twin-pairs q:k,ħ:h,tˤ:t,sˤ:s,rˤ:r"
 NOQ = TWIN + " --exclude-donor-segments q --twin-pairs ħ:h,ðˤ:ð,zˤ:z,tˤ:t,sˤ:s,rˤ:r"
@@ -63,24 +65,21 @@ def worker1_causal_and_unsh():
                         "Read as 'judged marked at the expected position' under each intervention, with the unread rate; decision rule in the generator's header.")
     zx, zt = day.PANEL["XZ2"], f"{PREP}/kab_ztwin.jsonl"
     prev = ["R10v-GAP-CAUSAL"]
-    for group, names, panel, label in (("minimal", MINIMAL, zx, "ZX"), ("extended", EXTENDED, zx, "ZX"), ("plain", PLAIN, zt, "ZT")):
-        ids = []
-        for n in names:
+    for group, names, panel, label in (("minimal (necessity)", MINIMAL, zx, "ZX"), ("sufficiency", SUFFICIENCY, zt, "ZT"), ("extended", EXTENDED, zx, "ZX"), ("plain, further", PLAIN, zt, "ZT")):
+        for n in names:                                            # one serial chain in the declared order
             e = iv(L, n, panel, label, prev)
             e["hypothesis"] = hyp + f" Group: {group}."
-            out.append(e); ids.append(e["id"])
-        prev = [ids[-1]] if group == "minimal" else prev          # the extended and the plain-panel groups wait for the minimal table
-        if group == "minimal":
-            for e in out[1:len(names)]:
-                e["depends"] = [out[out.index(e) - 1]["id"]]       # one GPU job at a time, in the declared order
+            out.append(e)
+            prev = [e["id"]]
+    core = out[len(MINIMAL) + len(SUFFICIENCY) - 1]["id"]          # necessity + sufficiency: what the later stages wait for
     unsh = f"{PREP}/W2-HYBRID-UNSH/train/checkpoint_008000.pt"
     L.entries = []
-    g = L.stage("UNSH", out[len(MINIMAL) - 1]["id"], H + "Stage UNSH, unshared-modifier control of the composition result: the hybrid parent with every Kabyle emphatic re-coded as its true core plus a modifier "
+    g = L.stage("UNSH", out[-1]["id"], H + "OPTIONAL, LAST (the focused review and our own reading: nearly implied once the causal table shows necessity; release only if budget remains). Stage UNSH, unshared-modifier control of the composition result: the hybrid parent with every Kabyle emphatic re-coded as its true core plus a modifier "
                 "that no other core uses and no corpus trained (derived parent, tensors proved equal). Seen arm and zˤ-held-out arm, seed 1, read on the held-out panel: recall AND twin false alarm against "
                 "the hybrid arms of the same seed. Held-out at the floor with the seen arm acquiring supports transfer through the shared modifier; held-out above the floor refutes it.",
                 [("R10-UNSH-A4K", unsh, S[1] + TWIN, 1000), ("R10-UNSH-XZ", unsh, S[1] + day.NOZ, 1000)], 2.4,
                 extra=[day.panel(L, "XZ2", f"UNSH-{k}", CK(f"R10-UNSH-{k}"), [f"R10n-UNSH-R10-UNSH-{k}-TRAIN"]) for k in ("A4K", "XZ")])
-    return out, g, L
+    return out, core, L
 
 
 def stage_xq(L, g):
@@ -91,16 +90,20 @@ def stage_xq(L, g):
 
 def worker1():
     day.PANEL["QX2"] = f"{PREP}/kab_qx2.jsonl"
-    out, g, L = worker1_causal_and_unsh()
-    out += hold(L.entries)
+    iv_entries, core, L = worker1_causal_and_unsh()
+    n_core = len(MINIMAL) + len(SUFFICIENCY)
+    out, later, prev = iv_entries[:n_core], iv_entries[n_core:], ["R10v-GAP-EOSDUMP"]
     for run in ("R10-HYBRID-XZ", "R10-FLAT-A4K"):
         o = f"{G}/runs/EOSDUMP/{run}"
-        out.append({"id": f"R10t-EOSDUMP-{run}", "status": "HELD", "held_reason": OWNER, "depends": [g], "allow_dependency_status": FINAL, "pass_statuses": ["COMPLETE"],
+        out.append({"id": f"R10t-EOSDUMP-{run}", "status": "HELD", "held_reason": OWNER, "depends": prev, "allow_dependency_status": ["PASS"], "pass_statuses": ["COMPLETE"],
                     "fail_statuses": ["FAILED", "CONTRACT_VIOLATION"], "timeout_s": 14400, "result_file": f"{o}/eos_dump.json", "preflight": READY + f"test ! -e {o}",
                     "command": guard(L, f"EOSDUMP-{run}", 0.6) + f"bash {G}/experiments/r9/next/run_eos_dump.sh {o} {CK(run)}",
                     "hypothesis": H + "Head-silenced trajectory dumps (the states the EOS head reads, to the frame cap) of the Kabyle evaluation rows and of the preservation panel, raw weights, one guidance value: "
                                       "input of the D1-style head refit with the existing fit tool. Not a readout. The fit and the offline screen are CPU; a free-running confirmation is queued only after the screen is read."})
-    last = out[-1]["id"]
+        prev = [out[-1]["id"]]
+    peer_at = len(out)
+    last = out[-1]["id"]                                       # the peer readouts follow the dumps; fetches wait without GPU (ledger OWN-26)
+    out += later + hold(L.entries)                             # extended cells, then the optional stage
     peer = [day.panel(L, "QX2", "HYBRID-PE", HYBRID, [last], ema=True, allow=FINAL), day.panel(L, "QX2", "HYBRID-A4K", CK("R10-HYBRID-A4K"), [last], allow=FINAL)]
     for kind, label, run in (("XZ2", "HYBRID-XJ", "R10-HYBRID-XJ"), ("QX2", "HYBRID-XQ", "R10-HYBRID-XQ")):
         fid = f"R10t-FETCH-{run}"                          # waits without GPU for worker 2's checkpoint: placed LAST in the lane (ledger OWN-26)
@@ -109,7 +112,12 @@ def worker1():
         peer.append(day.panel(L, kind, label, day.fp(run), [fid]))
     for e in peer:
         e["hypothesis"] = H + "Panel readouts of the core-lane holdout (q panel: parent, seen arm, held-out arm) and of the joint holdout (zˤ panel), on worker 1 (one evaluator, one scorer)."
-    return out + hold(peer)
+    for e in peer:
+        if "run_xz_eval.sh" in e["command"] and "QX2" in e["id"]:
+            e["preflight"] = READY + e["preflight"].replace("set -e; ", "", 1)
+    out[peer_at]["depends"] = [peer[-1]["id"]]                 # the extended cells start after the peer readouts (one GPU job at a time)
+    out[peer_at]["allow_dependency_status"] = FINAL
+    return out[:peer_at] + hold(peer) + out[peer_at:]          # worker 2's arms are read before the extended cells and the optional stage
 
 
 def worker2():
@@ -128,9 +136,11 @@ def main(argv):
     for name, es in (("tonight_w1.json", w1), ("tonight_w2.json", w2)):
         assert all(e["status"] in ("HELD", "PENDING") for e in es) and len({e["id"] for e in es}) == len(es)
         (out / name).write_text(json.dumps(es, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    est = {"validation (already prepared)": 0.85, "causal minimal": len(MINIMAL) * IV_H, "causal extended": len(EXTENDED) * IV_H, "causal plain-z panel": len(PLAIN) * IV_H,
-           "UNSH (2 arms, readouts, panels)": 2.4, "XQH (1 arm, readouts, 3 q panels)": 1.5, "XJH (1 arm, readouts, panel)": 1.2, "EOS dumps (2 arms)": 1.2}
-    summary = {"entries": {"w1": len(w1), "w2": len(w2)}, "not_held": [e["id"] for e in w1 + w2 if e["status"] != "HELD"], "estimated_gpu_hours": est, "total": round(sum(est.values()), 2)}
+    est = {"validation (already prepared)": 0.85, "causal minimal (necessity)": len(MINIMAL) * IV_H, "sufficiency on the plain-z panel": len(SUFFICIENCY) * IV_H,
+           "XJH (1 arm, readouts, panel on worker 1)": 1.35, "XQH (1 arm, readouts, 3 q panels on worker 1)": 1.75, "EOS dumps (2 arms)": 1.2,
+           "later: causal extended": len(EXTENDED) * IV_H, "later: plain-z further": len(PLAIN) * IV_H, "optional, last: UNSH (2 arms, readouts, panels)": 2.4}
+    core_h = round(sum(v for k, v in est.items() if not k.startswith(("later", "optional"))), 2)
+    summary = {"core_gpu_hours": core_h, "entries": {"w1": len(w1), "w2": len(w2)}, "not_held": [e["id"] for e in w1 + w2 if e["status"] != "HELD"], "estimated_gpu_hours": est, "total": round(sum(est.values()), 2)}
     (out / "tonight_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))
 

@@ -92,6 +92,8 @@ def build(feature: str, inventory: dict, modifier_chars: set, features, lane_of,
             rep["problems"].append(f"{k!r} -> {img!r}: the core changed")
         if lane(fi, lane_of, "modifier") != (lane(fk, lane_of, "modifier") - {feature}) | {assigned[k]}:
             rep["problems"].append(f"{k!r} -> {img!r}: modifier lane is not (true - {feature} + {assigned[k]})")
+        if fi != (fk - {feature}) | {assigned[k]}:
+            rep["problems"].append(f"{k!r} -> {img!r}: the vector is not the true one with {feature} replaced by {assigned[k]}")
         if any(fi == features(o) for o in inventory if o != k):
             rep["problems"].append(f"{k!r} -> {img!r}: the image is the vector of another inventory segment")
     by_feature: dict[str, set] = {}

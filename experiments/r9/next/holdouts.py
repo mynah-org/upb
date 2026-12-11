@@ -73,7 +73,7 @@ def exposure_reasons(audit: dict | None, held_out: list[str], required_corpora=(
     """`audit`: {"corpora": {name: {"rows": n, "hits": {segment: count}}}}."""
     if not audit:
         return ["no exposure audit"]
-    out = []
+    out = [f"exposure audit: required corpus {c} is listed as not audited" for c in required_corpora if c in (audit.get("not_audited") or [])]
     for c in required_corpora:
         rec = (audit.get("corpora") or {}).get(c)
         if rec is None or not rec.get("rows"):

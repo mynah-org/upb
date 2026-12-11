@@ -39,26 +39,37 @@ def test_training_and_its_readouts_wait_for_their_stage_gate():
             assert by[e["depends"][0]]["id"].endswith("-TRAIN")
 
 
-def test_the_minimal_causal_table_runs_first_in_its_declared_order_behind_the_validation():
+def test_necessity_then_sufficiency_run_first_as_one_serial_chain_behind_the_validation():
     iv = [e for e in W1 if e["id"].startswith("R10t-IV-")]
-    mini = iv[:len(T.MINIMAL)]
-    assert [e["id"] for e in mini] == ["R10t-IV-ZX-" + n.upper().replace("_", "-") for n in T.MINIMAL]
-    assert mini[0]["depends"] == ["R10v-GAP-CAUSAL"] and mini[0]["allow_dependency_status"] == ["PASS"]
-    assert all(b["depends"] == [a["id"]] for a, b in zip(mini, mini[1:]))
-    assert all(e["depends"] == [mini[-1]["id"]] for e in iv[len(mini):])               # nothing of the extended table before the minimal one
-    assert next(e for e in W1 if e["id"] == "R10n-UNSH-GATE")["depends"] == [mini[-1]["id"]]
+    n = len(T.MINIMAL) + len(T.SUFFICIENCY)
+    assert [e["id"] for e in iv[:n]] == ["R10t-IV-ZX-" + x.upper().replace("_", "-") for x in T.MINIMAL] + ["R10t-IV-ZT-" + x.upper().replace("_", "-") for x in T.SUFFICIENCY]
+    assert iv[0]["depends"] == ["R10v-GAP-CAUSAL"] and iv[0]["allow_dependency_status"] == ["PASS"]
+    assert all(b["depends"] == [a["id"]] and b["allow_dependency_status"] == ["PASS"] for a, b in zip(iv[:n], iv[1:n]))
+    ids = [e["id"] for e in W1]
+    assert ids.index(iv[n]["id"]) > max(i for i, x in enumerate(ids) if x.startswith(("R10t-FETCH-", "R10r-QX2", "R10r-XZ2-HYBRID")))   # extended cells after the peer readouts
+    assert all(len(e["depends"]) == 1 for e in iv)
+
+
+def test_the_optional_stage_is_last_and_the_dumps_do_not_wait_for_it():
+    ids = [e["id"] for e in W1]
+    assert ids.index("R10n-UNSH-GATE") > max(i for i, x in enumerate(ids) if x.startswith("R10t-IV-"))
+    assert all(x.startswith(("R10n-UNSH", "R10r-XZ2-UNSH")) for x in ids[ids.index("R10n-UNSH-GATE"):])
+    by = {e["id"]: e for e in W1}
+    assert by["R10t-EOSDUMP-R10-HYBRID-XZ"]["depends"] == ["R10v-GAP-EOSDUMP"] and by["R10t-EOSDUMP-R10-FLAT-A4K"]["depends"] == ["R10t-EOSDUMP-R10-HYBRID-XZ"]
+    assert not any("UNSH" in d for e in W1 if "UNSH" not in e["id"] for d in e["depends"])
+    assert all("SUMMARY.json" in by[i]["preflight"] for i in ids if i.startswith("R10r-QX2"))
 
 
 def test_every_specification_named_exists_and_outputs_are_new_directories_outside_standard_names():
     specs = ROOT / "experiments" / "r9" / "next" / "validation" / "specs"
-    for n in T.MINIMAL + T.EXTENDED + T.PLAIN:
+    for n in T.MINIMAL + T.SUFFICIENCY + T.EXTENDED + T.PLAIN:
         assert (specs / f"{n}.json").is_file(), n
         assert json.load(open(specs / f"{n}.json", encoding="utf-8"))["select"]["segments"] in (["zˤ"], ["z"], [])
     for e in ALL:
         if e["id"].startswith("R10t-IV-"):
             assert e["result_file"].endswith("/iv_panel.json") and "test ! -e" in e["preflight"] and "gap_cycle_20261211/runs/IV/" in e["result_file"]
     plain = [e for e in W1 if e["id"].startswith("R10t-IV-ZT-")]
-    assert len(plain) == len(T.PLAIN) and all("kab_ztwin.jsonl" in e["command"] for e in plain)     # injections are read on the plain-z panel
+    assert len(plain) == len(T.PLAIN) + len(T.SUFFICIENCY) and all("kab_ztwin.jsonl" in e["command"] for e in plain)     # injections are read on the plain-z panel
 
 
 def test_held_out_arms_exclude_their_segments_from_the_rows_and_from_the_margin():
@@ -71,7 +82,8 @@ def test_held_out_arms_exclude_their_segments_from_the_rows_and_from_the_margin(
     assert "W2-HYBRID-UNSH" in seen and "W2-HYBRID-UNSH" in held and "--exclude-donor-segments zˤ" in held and "--exclude-donor-segments" not in seen
 
 
-def test_peer_fetches_are_last_in_the_lane():
+def test_peer_fetches_come_after_the_core_gpu_work_of_the_lane():
     ids = [e["id"] for e in W1]
     first_fetch = min(i for i, x in enumerate(ids) if x.startswith("R10t-FETCH-"))
-    assert not any(x.startswith(("R10t-IV-", "R10t-EOSDUMP-", "R10n-")) for x in ids[first_fetch:])
+    core = [x for x in ids if x.startswith("R10t-EOSDUMP-")] + ["R10t-IV-ZX-" + x.upper().replace("_", "-") for x in T.MINIMAL] + ["R10t-IV-ZT-" + x.upper().replace("_", "-") for x in T.SUFFICIENCY]
+    assert all(ids.index(x) < first_fetch for x in core)

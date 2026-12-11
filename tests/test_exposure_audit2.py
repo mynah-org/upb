@@ -68,3 +68,15 @@ def test_output_feeds_the_holdout_gate():
 def test_rows_the_audit_could_not_search_block_the_gate():
     a = ea.audit({"parent_training": [{"ipa": "a z a"}, {"text": "aza"}], "acquisition_kept": [{"ipa": "a s a"}]}, ["zˤ"])
     assert any("without a phone field" in r for r in holdouts.exposure_reasons(a, ["zˤ"]))
+
+
+def test_the_donor_corpus_is_read_as_the_trainer_keeps_it():
+    rows = [{"ipa": "a zˤ a"}, {"ipa": "a zˤː a"}, {"ipa": "a z a", "ipa_g2p": "a zˤ a"}, {"ipa": "a s a"}]
+    keep, dropped = ea.kept_rows(rows, ["zˤ"])
+    assert dropped == 2 and len(keep) == 2                              # the geminate goes with its singleton, as in the trainer
+    a = ea.audit({"parent_training": [{"ipa": "a z a"}], "acquisition_kept": keep}, ["zˤ"])
+    assert a["corpora"]["acquisition_kept"]["hits"]["zˤ"] == 1          # what remains: the segment in ANOTHER phone field of a kept row
+    assert holdouts.exposure_reasons(a, ["zˤ"])
+    clean = ea.audit({"parent_training": [{"ipa": "a z a"}], "acquisition_kept": ea.kept_rows(rows[:2] + rows[3:], ["zˤ"])[0]}, ["zˤ"])
+    assert holdouts.exposure_reasons(clean, ["zˤ"]) == []
+    assert any("not audited" in r for r in holdouts.exposure_reasons({**clean, "not_audited": ["acquisition_kept"]}, ["zˤ"]))

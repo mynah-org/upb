@@ -3,9 +3,13 @@
 # rows and the preservation panel of the parents' languages, raw weights, the selected guidance value, seed 11, true
 # language id. The head is silenced (threshold 1e9), so every item runs to the frame cap and the states after the
 # true end exist. Not a readout: each directory holds EOS_DUMP.json and no standard result. Written 2026-12-11 off
-# the worker; NOT YET RUN. usage: run_eos_dump.sh OUT CHECKPOINT [N_KAB=200] [PER_LANGUAGE=12]
+# the worker; NOT YET RUN. The items are the standard panels: fit, offline replay and free-running confirmation are
+# separated afterwards BY SPEAKER (eos_fit_adapter.split_of), so the confirmation reads speakers the fit never saw.
+# PER_LANGUAGE defaults to 60 (the evaluator takes what the panel holds): a per-language early-stop limit needs
+# about 20 replay items per language, with fewer the language is INCONCLUSIVE, not passed.
+# usage: run_eos_dump.sh OUT CHECKPOINT [N_KAB=200] [PER_LANGUAGE=60]
 set -euo pipefail
-OUT=${1:?}; CKPT=${2:?}; NKAB=${3:-200}; NPER=${4:-12}
+OUT=${1:?}; CKPT=${2:?}; NKAB=${3:-200}; NPER=${4:-60}
 STAGE=/home/gabriele/fable-upb-staging
 G=$STAGE/gap_cycle_20261211; R9=$STAGE/regression/upb_native_r9; N=$G/experiments/r9/next
 REMOTE=/home/gabriele/upb-remote-evacuation-20261129

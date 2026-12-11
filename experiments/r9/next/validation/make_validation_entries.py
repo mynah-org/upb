@@ -16,7 +16,7 @@ HYP = ("Gap-cycle validation (2026-12-11), not an experiment: {what} Code under 
 
 def entry(step, what, deps, base=""):
     out = f"{G}/runs/V-{step.upper()}"
-    est = {"base": 0.1, "parity": 0.25, "causal": 0.4, "eosdump": 0.1}[step]
+    est = {"base": 0.1, "parity": 0.25, "causal": 0.55, "eosdump": 0.1}[step]
     guard = f"python3 {R9}/v3/budget_guard.py {G}/runs/budget_V-{step.upper()}.json 60 {est} R10 {Q} {PEER} > /dev/null && "
     return {"id": f"R10v-GAP-{step.upper()}", "status": "HELD", "depends": deps, "allow_dependency_status": ["PASS"], "timeout_s": 5400,
             "result_file": f"{out}/results.json", "pass_statuses": ["COMPLETE"], "fail_statuses": ["FAILED", "CONTRACT_VIOLATION"],

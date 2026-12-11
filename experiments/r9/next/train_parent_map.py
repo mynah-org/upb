@@ -31,6 +31,8 @@ def load_map(path: str) -> tuple[dict, dict]:
         raise SystemExit(f"{path}: the map's report is not a COMPLETE upb-shuffle-map/3")
     if not isinstance(mapping, dict) or not mapping or not all(isinstance(k, str) and isinstance(v, str) and v for k, v in mapping.items()):
         raise SystemExit(f"{path}: not a segment map")
+    if rep.get("map_sha256") != sha(path):
+        raise SystemExit(f"{path}: not the file its report describes (sha256)")
     if rep.get("segments") != len(mapping):
         raise SystemExit(f"{path}: {len(mapping)} entries, its report describes {rep.get('segments')}")
     return mapping, rep
@@ -143,6 +145,16 @@ def main(argv: list[str]) -> int:
     if rc == 0 and log.get("calls") != 1:
         marker["status"] = "FAILED_MAP_NOT_USED"                      # the trainer never asked for the map: the run is NOT this control
         rc = 4
+    if rc == 0:                                                        # the map the run really trained with, read back from its last checkpoint
+        cks = sorted(n for n in os.listdir(out) if n.startswith("checkpoint_") and n.endswith(".pt"))
+        if not cks:
+            marker["status"], rc = "FAILED_NO_CHECKPOINT", 4
+        else:
+            import torch
+            probs = check_checkpoint(torch.load(os.path.join(out, cks[-1]), map_location="cpu", weights_only=False)["cpe_config"], mapping)
+            marker["checkpoint_checked"], marker["checkpoint_problems"] = cks[-1], probs
+            if probs:
+                marker["status"], rc = "FAILED_MAP_NOT_IN_CHECKPOINT", 4
     with open(os.path.join(out, "PARENT_MAP.json"), "w", encoding="utf-8") as f:
         json.dump(marker, f, ensure_ascii=False, indent=1)
     return rc
