@@ -1,0 +1,871 @@
+== codex 2026-12-11T17:36:48Z
+Reading additional input from stdin...
+OpenAI Codex v0.169.0
+--------
+workdir: /Users/gabrielemastrapasqua/source/personal/upb
+model: gpt-5.6-luna
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2662d-d48e-7151-b3d9-4e4d9a5fdae6
+--------
+user
+You are working in the UPB repository at the current directory. Read AGENTS.md and STATE.md first and follow them. Mode: read-only. Then carry out the task in the file reviews/20261211_migration/onboarding_run1/task.md. End your answer with a section 'NOT VERIFIED' listing what you could not check.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (/Users/gabrielemastrapasqua/.codex/config.toml): `sandbox_workspace_write.approvals_reviewer` is ignored.
+warning: Codex is ignoring 1 unrecognized configuration setting. Check for typos or deprecated settings.
+  user (/Users/gabrielemastrapasqua/.codex/config.toml): `sandbox_workspace_write.approvals_reviewer` is ignored.
+codex
+I’ll inspect the repository state, then read `AGENTS.md`, `STATE.md`, and the onboarding task. I’ll keep all actions read-only and report any required checks that cannot be performed without writing or worker access.
+exec
+/bin/zsh -lc "git status --short && git log -5 --oneline && sed -n '1,240p' AGENTS.md && sed -n '1,260p' STATE.md && sed -n '1,260p' reviews/20261211_migration/onboarding_run1/task.md" in /Users/gabrielemastrapasqua/source/personal/upb
+ succeeded in 0ms:
+?? reviews/20261211_migration/
+7c0979e Restructure the documentation for agent-independent work
+98bb375 Track research notes that existed only as untracked files
+4a88d03 Record the third review round in the ledger and the handoff state
+e278ed3 Correct the prepared code after the third review round
+6e9d270 Rebuild the ledger with the two final reviews and update the handoff state
+# UPB — instructions for coding and research agents
+
+Read this file, then `STATE.md`. Open other documents only when the task needs them (`docs/INDEX.md`).
+
+## Objective (do not reduce it)
+One compact shared phonetic backbone that can ACQUIRE phonetic capabilities from real speech, RETAIN them, COMPOSE
+phonetic identities and modifiers (including combinations never trained), and REUSE them across languages and
+speakers, with no additional inference-time modules and no per-language models. Pocket TTS is the present
+experimental foundation, not the boundary of UPB. Details: `docs/objectives.md`.
+
+## Where things are
+- `STATE.md` current state, blockers, next actions · `PLAN.md` priorities · `FINDINGS.md` what is established.
+- `upbn/` encoder, schema, trainers (`acquire3.py` = corrected acquisition trainer; pinned revisions on the workers).
+- `experiments/r9/` campaign tools: queue tools (`q*.py`), `acq/` readouts, `v3/` audited gate tools, `night/` entry
+  generators, `next/` code written 2026-12-11 and NOT yet run on a worker (`next/validation/` = how to validate it).
+- `tests/` pure tests plus torch tests · `reviews/` every independent review with its prompt, by date.
+- `reviews/20261210_neon_r3_audit/` the audit ledger: `build_ledger.py` (source), `AUDIT_LEDGER.json|md` (generated).
+- `docs/` modular documentation · `docs/history/` earlier long-form state, plans and handoffs (append-only records).
+
+## Rules that decide whether work counts
+1. Evidence classes: MEASURED, NEGATIVE (for the tested form only), INCONCLUSIVE, HYPOTHESIS. An implementation
+   failure does not reject a hypothesis; inconclusive is not negative; an interval containing zero is not equivalence.
+2. Every transferred or acquired contrast is reported with target recall AND twin false alarm, alignment coverage,
+   paired common-sample results and missing-sample bounds. High recall alone is not capability.
+3. A smaller donor-host gap caused by worse donor performance is not voice independence.
+4. Comparisons need matched controls (same parent, recipe, seed, panel). Decision rules are written BEFORE results.
+5. Gates fail closed. Never weaken a gate or an acceptance criterion to make something pass; keep the failed verdict
+   and append the corrected one. A measurement without a validated cell for that language / contrast is INCONCLUSIVE.
+6. Ledger statuses: PATCHED is not VERIFIED. VERIFIED needs evidence on the final revision; GPU-dependent findings
+   need GPU evidence. CPU tests do not establish GPU correctness. Every regression from a patch is a new finding.
+7. Substantive changes to trainer, objective, evaluation contract or recovery code get an independent review by
+   another model, which must read the actual source and tests (not a summary). Agreement is not verification.
+8. Mutation tests must break a real failure mode; a mutation that survives is a missing test.
+9. Reuse existing measurement code (STIT first, then `experiments/r9`, `scripts/`) before writing a new evaluator.
+
+## Safety and authorisation (hard)
+- No push, tag, release or publication without the owner's explicit GO each time. No client resources, data,
+  checkpoints or credentials. No client, company or person names anywhere.
+- Never delete or rewrite evidence, provenance archives, original manifests or checkpoints; never overwrite a parent
+  checkpoint. Under `runs/` nothing is removed: move aside. Derived checkpoints are new files with an equality proof.
+- Datasets, audio, weights and every model run (GPU or CPU, even random weights) live on the DGX machines only.
+  The development machine holds code, notes and pure tests.
+- GPU work goes only through the queues and the budget guard: one GPU job per machine, a total GPU-hour ceiling set
+  by the owner (`docs/dgx.md`). Never bypass a gate to keep a GPU busy; never run a workload only to occupy it.
+- Never kill by pattern (exact PID only). No busy polling: background waiters at intervals of 10 minutes or more.
+- Do not modify files used by a running experiment (the workers' deployed trees are pinned by hash).
+- Disk: keep at least 100 GB free on each worker.
+
+## Session start
+1. `git status`, `git log -5`. 2. Read `STATE.md`. 3. Rebuild and read the ledger summary:
+   `python3 reviews/20261210_neon_r3_audit/build_ledger.py` (must print "ledger consistent").
+4. If the task touches the workers: `date -u` on the worker, queue state, budget, disk (`docs/dgx.md`) BEFORE acting.
+5. Read only the `docs/` file for the task at hand.
+
+## Working
+- Tests: `python3 -m pytest -q tests/<file>` for pure files on the development machine; torch tests and anything
+  touching checkpoints on a worker (`docs/testing.md`).
+- New experiment: hypothesis, matched control, acceptance criterion with recall and false alarm, failure
+  interpretation and GPU-hours written first; entries generated HELD; release only after validation.
+- New or changed finding: edit `build_ledger.py` (stable ids, never renumber), rebuild, commit code and ledger together.
+- Independent review: `docs/agent-workflow.md` (how to call the other reviewer, bundle size limits, sanitising).
+
+## Session end
+1. Update `STATE.md` (compact: what changed, what runs, blockers, next action); append detail to the dated notes under
+   `reviews/<date>_.../`, not to `STATE.md`. 2. Update `FINDINGS.md` only for evidence-backed changes, with pointers.
+3. Rebuild the ledger if findings changed. 4. Commit (English, imperative, body says what and why; the owner's git
+   identity; no agent or vendor attribution). 5. Say plainly what was NOT verified.
+# UPB state (compact; history in `docs/history/STATE_LOG.md`)
+
+Last update: 2026-12-11 evening, on the development machine, lab network NOT reachable at the time of writing.
+
+## Repository
+- This repository is the canonical home of UPB from 2026-12-11. It carries the full history of the former nested
+  checkout (`mynah-s2s/research/upb`, same commit ids up to `4a88d03`), plus the notes that were untracked there.
+- **Not pushed.** The GitHub repository `mynah-org/upb` exists, is EMPTY and is PUBLIC. The history holds machine
+  paths, logs and evidence exports that were never audited for publication: the first push needs the owner's
+  decision on visibility (`docs/reproducibility.md`, "Before the first push").
+- The lab machines still run from their own deployed trees (pinned by hash). No checkout of this repository exists
+  there yet (`docs/coordinator.md`, migration stages).
+
+## Running (as last verified 2026-12-11 10:33 UTC; re-verify before acting)
+- Campaign R10 on both DGX machines, autonomous queues: replications of the held-out result (hybrid seeds 2 and 3;
+  shuffled and flat controls), second held-out segment sˤ, cross-voice reuse panels, EOS at threshold −3, day tables.
+- Budget: 33.8 of 60 GPU-hours consumed at 09:35 UTC; the day's queue was estimated at about 15.5 h more.
+
+## Not yet done (in order)
+1. Read the day's results — `reviews/20261211_afternoon/TONIGHT_PLAN.md` part 1 (what to read, with which caveats).
+2. Validate the code of 2026-12-11 on a worker — `reviews/20261211_gap_cycle/VALIDATION_RUNBOOK.md`, then
+   `experiments/r9/next/validation/run_prep_cpu.sh`. NOTHING under `experiments/r9/next/` has run on a worker; its
+   torch tests and shell wrappers were never executed.
+3. Release the prepared experiments (all generated HELD by `experiments/r9/next/make_tonight_entries.py`): necessity
+   (minimal causal table), sufficiency, joint holdout, q holdout, EOS dumps. Core about 6.65 GPU-h.
+4. Rebuild the 9-11 December report with the day's results (`reviews/20261211_morning/report`).
+5. Workers hold the 260-finding ledger; this repository's has 346. Reinstall with test evidence before any gated stage.
+
+## Blockers and owner decisions
+- First push: visibility of the GitHub repository (see above).
+- Budget beyond 60 GPU-hours: needed for the relational shuffled parent (3.5 h + 2.2 h per map).
+- Abstention limit for readouts with unaligned files (ledger OWN-32); signed authorisation file (L3-18).
+- Agent CLIs on the workers (ARM64, unattended authentication): NOT TESTED (`docs/coordinator.md`).
+
+## Ledger
+346 findings: see `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`; where each open one can be resolved:
+`reviews/20261211_afternoon/LEDGER_TRIAGE.md`.
+Onboarding check, read-only. You have never seen this project. Using ONLY this repository's documentation and files (no outside context), write a report with these numbered sections, each short and with the file paths you took the information from:
+
+1. The scientific objective of UPB in your own words (what it is, and what it is NOT).
+2. The current architecture (backbone, encoder arms, feature schema, how a capability is acquired).
+3. What is demonstrated, what was measured once, and the unresolved scientific questions. Name the limits concerning: modifier detection versus phonetic identity; the shuffled control; cross-voice access; stopping (EOS); GPU-dependent code never run.
+4. The current experiment and lab-machine state, and what you would have to re-verify before trusting it.
+5. The outstanding implementation validation: exactly which steps, in which order, with which files.
+6. The audit ledger: how many findings, how statuses work, how to rebuild it, three findings you consider most important for tonight and why.
+7. The single highest-value next research task and its decision rule.
+8. How you would invoke an independent reviewer on a change (commands, size limits, what must be sanitised).
+9. Documentation defects: anything missing, ambiguous, contradictory, outdated or that sent you to a file that does not exist. Be specific (file, line or heading, what is wrong, what you needed instead). Also say roughly how many files you had to open to answer 1-8 and which were unnecessary.
+
+Do not modify any file. Do not run anything that imports torch. You may run `python3 reviews/20261210_neon_r3_audit/build_ledger.py` ONLY if it writes nothing new (it rewrites generated files: prefer reading AUDIT_LEDGER.md).
+
+codex
+The task is a read-only onboarding audit. The worktree already contains an untracked `reviews/20261211_migration/` directory, which I will not modify. I will not run the ledger rebuild because the task explicitly notes that it rewrites generated files; I’ll read the existing ledger and the minimum relevant documentation instead.
+exec
+/bin/zsh -lc "sed -n '1,260p' docs/INDEX.md && printf '\\n--- objectives ---\\n' && sed -n '1,260p' docs/objectives.md && printf '\\n--- relevant paths ---\\n' && rg --files docs reviews/20261211_afternoon reviews/20261211_gap_cycle reviews/20261210_neon_r3_audit experiments/r9/next upbn tests | sed -n '1,260p'" in /Users/gabrielemastrapasqua/source/personal/upb
+ succeeded in 0ms:
+# Documentation index (read only what the task needs)
+
+| file | read it when |
+|---|---|
+| `objectives.md` | you need the scientific objective, the hypotheses and what would decide each |
+| `architecture.md` | you touch the encoder, the feature schema or the checkpoint format |
+| `training.md` | you prepare or read a training / acquisition run |
+| `evaluation.md` | you read or build a measurement (probes, gates, STIT, calibration) |
+| `testing.md` | you run tests, validate code on real checkpoints or reproduce a readout |
+| `dgx.md` | you touch the lab machines: queues, budget, recovery, storage |
+| `reproducibility.md` | you need checkpoint genealogy, provenance, pinned revisions, what is not in git |
+| `agent-workflow.md` | you start or end a session, call an independent reviewer, or change the ledger |
+| `coordinator.md` | you work on running research without the development machine |
+| `pitfalls.md` | something behaves strangely: known traps, with the incident behind each |
+| `ACQUISITION_PLAYBOOK.md`, `EOS_PLAYBOOK.md`, `DONOR_ATLAS.md` | procedure for an acquisition, a stopping problem, donor choice |
+| `IDEA_INVENTORY.md` | which ideas were tested, rejected, invalidated or never run (with the reason) |
+| `STIT_CAPABILITY_MATRIX.md` | which measurement exists for which contrast and how well it is calibrated |
+| `provenance/` | manifests of what stays outside git |
+| `history/` | earlier long-form state, plans, findings log and handoffs (records; do not rewrite) |
+
+Dated work lives under `reviews/<date>_<topic>/`: reviews with their prompts, readouts, plans. Latest:
+`reviews/20261211_afternoon/` (`TONIGHT_PLAN.md`, `LEDGER_TRIAGE.md`, three review rounds),
+`reviews/20261211_gap_cycle/` (`VALIDATION_RUNBOOK.md`, `NDR01_SHUFFLED_CONTROL.md`),
+`reviews/20261211_morning/` (campaign report sources), `reviews/20261210_neon_r3_audit/` (ledger).
+Historical records keep the paths of the checkout they were written in (`research/upb/...`, worker paths): read
+them relative to this repository's root; they are not rewritten.
+
+--- objectives ---
+# Objective and hypotheses
+
+UPB is not a multilingual fine-tune of a TTS model. The object of study is a **shared phonetic backbone** that can:
+1. acquire a phonetic capability from real speech of a donor language;
+2. reuse it in other languages and with other voices;
+3. compose phonetic identities and modifiers, including combinations never trained;
+4. acquire missing capabilities incrementally, preserving the existing ones;
+5. depend as little as possible on language-specific models and on the voice prompt;
+6. stay efficient at inference (no added modules, one model).
+Pocket TTS (a flow-matching backbone) is the experimental foundation today; UPB's claims are about the phonetic
+interface and the acquisition method, and should survive a change of backbone.
+
+## Hypotheses, status, and the experiment that decides
+| hypothesis | status | decided by |
+|---|---|---|
+| A capability is acquired in a short continuation without losing the parents' languages | acquisition MEASURED and replicated; preservation: no difference shown, underpowered | powered preservation panel over several seeds |
+| The factorised encoder lets the backbone COMPOSE base + modifier for a held-out segment | MEASURED once (zˤ); replication and controls pending | replications; causal table; joint holdout; identity; relational parent |
+| Composition holds beyond the modifier lane (place + manner) | open | q held out |
+| Composition needs phonetically true features, not only a consistent code | open; the historical shuffled control cannot answer | relational shuffled parent against the hybrid one |
+| An acquired capability is accessible from other voices | partial access MEASURED; mechanism open | probe validity under voice shift first; then matched-timbre data |
+| Stopping can be restored by refitting the 1,025-parameter head on the model's own states | hypothesis | head refit with free-running confirmation |
+| Several donors of one feature reduce the binding to one donor's voices | never tested | needs an admitted second donor |
+
+What is demonstrated and what is not: `../FINDINGS.md`. Ideas tested, invalidated or never run: `IDEA_INVENTORY.md`.
+
+--- relevant paths ---
+reviews/20261211_gap_cycle/NEON_FINAL_REVIEW.prompt.md
+reviews/20261210_neon_r3_audit/build_ledger.py
+experiments/r9/next/unk_drift.py
+reviews/20261211_afternoon/NEON_FINAL_PART2.md
+reviews/20261211_afternoon/run_mutations_pm.py
+reviews/20261211_afternoon/make_triage.py
+reviews/20261211_afternoon/NEON_FOCUSED_FINAL.md
+reviews/20261211_afternoon/LUNA_CODE_REVIEW3.prompt.md
+reviews/20261211_afternoon/NEON_CODE_REVIEW3.md
+reviews/20261211_afternoon/LUNA_CODE_REVIEW3.md
+reviews/20261211_afternoon/LEDGER_TRIAGE.md
+reviews/20261211_afternoon/LUNA_IMPL_REVIEW2.md
+reviews/20261211_afternoon/NEON_RESEARCH_ASSESSMENT.md
+reviews/20261211_afternoon/build_inline.py
+reviews/20261211_afternoon/NEON_RESEARCH_ASSESSMENT.prompt.md
+reviews/20261211_afternoon/NEON_FOCUSED_FINAL.prompt.md
+reviews/20261211_afternoon/MUTATIONS_PM.json
+reviews/20261211_afternoon/LUNA_IMPL_REVIEW2.prompt.md
+reviews/20261211_afternoon/NEON_CODE_REVIEW3.prompt.md
+reviews/20261211_afternoon/TONIGHT_PLAN.md
+reviews/20261211_afternoon/NEON_FINAL_PART2.prompt.md
+reviews/20261211_gap_cycle/NDR01_SHUFFLED_CONTROL.md
+reviews/20261211_gap_cycle/LUNA_IMPL_REVIEW.prompt.md
+reviews/20261211_gap_cycle/NEON_DESIGN_REVIEW.md
+reviews/20261211_gap_cycle/MUTATIONS.json
+reviews/20261211_gap_cycle/VALIDATION_RUNBOOK.md
+reviews/20261211_gap_cycle/NEON_FINAL_REVIEW.md
+reviews/20261211_gap_cycle/run_mutations.py
+reviews/20261211_gap_cycle/LUNA_IMPL_REVIEW.md
+reviews/20261211_gap_cycle/NEON_DESIGN_REVIEW.prompt.md
+docs/testing.md
+docs/objectives.md
+docs/ACQUISITION_PLAYBOOK.md
+docs/dgx.md
+docs/DONOR_ATLAS.md
+docs/pitfalls.md
+docs/EOS_PLAYBOOK.md
+docs/architecture.md
+docs/training.md
+docs/IDEA_INVENTORY.md
+tests/test_upbn_encoder.py
+tests/test_eos_replay.py
+tests/test_tonight_entries.py
+tests/test_reuse_table.py
+tests/test_audit_ledger.py
+tests/test_unk_drift.py
+tests/test_holdouts.py
+tests/test_shuffle_audit.py
+tests/test_payload_compare.py
+tests/test_upbn_acquire.py
+tests/test_intervene_torch.py
+tests/test_objective3.py
+tests/test_unshared_modifier.py
+tests/test_xz_table.py
+tests/test_filter_holdout.py
+tests/test_eos_fit_adapter.py
+tests/test_grad_conflict.py
+tests/test_listening_lab.py
+docs/agent-workflow.md
+docs/coordinator.md
+docs/reproducibility.md
+docs/evaluation.md
+reviews/20261210_neon_r3_audit/PROMPT_QUICK.md
+reviews/20261210_neon_r3_audit/LUNA_SECOND_REVIEW.md
+tests/test_queue_worker_dependencies.py
+reviews/20261210_neon_r3_audit/W2_DEPLOY_RUNBOOK.md
+tests/test_access_gate.py
+reviews/20261210_neon_r3_audit/NEON_QUICK_CODE_REVIEW.md
+tests/test_derive_proof.py
+reviews/20261210_neon_r3_audit/PROMPT_AUDIT.md
+tests/test_identity.py
+reviews/20261210_neon_r3_audit/NEON_R4_REVIEW.prompt.md
+tests/test_serial_gate.py
+reviews/20261210_neon_r3_audit/LUNA_INFRA_V3_REVIEW2.md
+tests/test_queue_safeguards_v3.py
+upbn/phonetics_v2.py
+reviews/20261210_neon_r3_audit/VERIFICATION.md
+tests/test_ops_tools.py
+tests/test_stage_smoke.py
+tests/test_pool_audit.py
+reviews/20261210_neon_r3_audit/AUDIT_LEDGER.json
+tests/test_validation_compare.py
+reviews/20261210_neon_r3_audit/PROMPT_LUNA_OPS.md
+reviews/20261210_neon_r3_audit/LUNA_INFRA_V3_REVIEW.prompt.md
+tests/test_eval_upb_native_contract.py
+reviews/20261210_neon_r3_audit/NEON_R5_REVIEW.md
+tests/test_relational_shuffle.py
+tests/test_smoke_check.py
+reviews/20261210_neon_r3_audit/PROMPT_LUNA.md
+reviews/20261210_neon_r3_audit/LUNA_OPS_REVIEW.md
+tests/test_eval_contract_check.py
+reviews/20261210_neon_r3_audit/LUNA_INFRA_V3_REVIEW2.prompt.md
+reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md
+tests/test_exposure_audit2.py
+reviews/20261210_neon_r3_audit/LUNA_INFRA_V3_REVIEW.md
+tests/test_schema_v3.py
+reviews/20261210_neon_r3_audit/NEON_R4_REVIEW.md
+upbn/objective3.py
+tests/test_intervene_spec.py
+upbn/train_repa.py
+upbn/analogy.py
+experiments/r9/next/identity_extract.py
+upbn/train.py
+experiments/r9/next/build_twin_panel.py
+upbn/encoder.py
+experiments/r9/next/exposure_audit2.py
+upbn/__init__.py
+experiments/r9/next/derive_eos_ckpt.py
+experiments/r9/next/make_tonight_entries.py
+upbn/schema_v3.py
+experiments/r9/next/derive_shuffle_ckpt.py
+experiments/r9/next/relational_shuffle.py
+upbn/grad_conflict.py
+experiments/r9/next/eos_dump.py
+upbn/acquire.py
+experiments/r9/next/run_iv_panel.sh
+upbn/train_access.py
+experiments/r9/next/holdouts.py
+upbn/train3.py
+reviews/20261210_neon_r3_audit/NEON_FIX_QUALITY_REVIEW.md
+upbn/acquire3.py
+experiments/r9/next/eos_fit_adapter.py
+experiments/r9/next/run_eos_dump.sh
+experiments/r9/next/unshared_modifier.py
+experiments/r9/next/identity.py
+experiments/r9/next/eos_replay.py
+experiments/r9/next/intervene.py
+experiments/r9/next/shuffle_audit.py
+experiments/r9/next/train_parent_map.py
+experiments/r9/next/access_gate.py
+reviews/20261210_neon_r3_audit/NEON_R3_IMPLEMENTATION_AUDIT.md
+docs/INDEX.md
+docs/STIT_CAPABILITY_MATRIX.md
+docs/provenance/LOCAL_ARTIFACTS_20261211.json
+experiments/r9/next/validation/eos_dump_check.py
+experiments/r9/next/validation/ckpt_compat.py
+reviews/20261210_neon_r3_audit/validation_scripts/r5_verdict.sh
+reviews/20261210_neon_r3_audit/validation_scripts/install_ledger.sh
+reviews/20261210_neon_r3_audit/validation_scripts/validate_v5.sh
+reviews/20261210_neon_r3_audit/validation_scripts/make_v4.sh
+reviews/20261210_neon_r3_audit/validation_scripts/make_v5.sh
+reviews/20261210_neon_r3_audit/validation_scripts/validate_v4.sh
+experiments/r9/next/validation/run_pytest.py
+experiments/r9/next/validation/stage.sh
+experiments/r9/next/validation/run_validation_gpu.sh
+experiments/r9/next/validation/inventory.py
+experiments/r9/next/validation/iv_compare.py
+experiments/r9/next/validation/run_validation_cpu.sh
+experiments/r9/next/validation/run_prep_cpu.sh
+experiments/r9/next/validation/extract_head.py
+experiments/r9/next/validation/make_validation_entries.py
+experiments/r9/next/validation/mod_norms.py
+docs/history/UNIVERSAL_BACKBONE_ROADMAP.md
+docs/history/AGENTS_20261204.md
+docs/history/OVERNIGHT_PLAN_20261210.md
+docs/history/PILOT_COVERAGE_VS_CONVENTIONAL.md
+docs/history/REPORT_20261201.md
+docs/history/CURRENT_STATUS.md
+docs/history/EXECUTION_RECOVERY_20261130.md
+docs/history/CONSOLIDATION_20261205.md
+docs/history/STATE_LOG.md
+docs/history/FINDINGS_LOG.md
+docs/history/SESSION_HANDOFF_20261130_FABLE_TAKEOVER.md
+docs/history/OVERNIGHT_LOG.md
+docs/history/STIT_INTEGRATION_ASSESSMENT.md
+docs/history/HANDOFF_20261204.md
+docs/history/CORRECTED_CAMPAIGN.md
+docs/history/PLAN_20261205.md
+docs/history/README_20261129.md
+docs/history/SESSION_HANDOFF_20261130.md
+docs/history/CODEX_HANDOFF.md
+docs/history/NEXT_LOG.md
+docs/history/DIRECTION_20261203.md
+docs/history/INTEGRATION_PLAN.md
+experiments/r9/next/validation/specs/zx_whole_lane_zero.json
+experiments/r9/next/validation/specs/zx_random_on_marked.json
+experiments/r9/next/validation/specs/zx_out_neighbours.json
+experiments/r9/next/validation/specs/flat_remove_feature_seen.json
+experiments/r9/next/validation/specs/zx_out_half.json
+experiments/r9/next/validation/specs/flat_remove_feature.json
+experiments/r9/next/validation/specs/zx_modifier_lane_zero.json
+experiments/r9/next/validation/specs/zx_random_vector.json
+experiments/r9/next/validation/specs/null.json
+experiments/r9/next/validation/specs/zx_base_swap_voiceless.json
+experiments/r9/next/validation/specs/active_identity_out.json
+experiments/r9/next/validation/specs/zx_wrong_modifier.json
+experiments/r9/next/validation/specs/z_inject_pharyngeal.json
+experiments/r9/next/validation/specs/zx_random_vector_s2.json
+experiments/r9/next/validation/specs/zx_interaction_zero.json
+experiments/r9/next/validation/specs/active_identity_front.json
+experiments/r9/next/validation/specs/zx_remove_feature.json
+experiments/r9/next/validation/specs/zx_random_on_marked_s2.json
+experiments/r9/next/validation/specs/zx_random_on_marked_s3.json
+experiments/r9/next/validation/specs/z_interaction_zero.json
+experiments/r9/next/validation/specs/zx_random_vector_s3.json
+experiments/r9/next/validation/specs/zx_lane_and_interaction_zero.json
+experiments/r9/next/validation/specs/zx_out_target.json
+experiments/r9/next/validation/specs/z_inject_pharyngeal_no_inter.json
+
+exec
+/bin/zsh -lc "printf '%s\\n' '--- architecture ---'; sed -n '1,300p' docs/architecture.md; printf '%s\\n' '--- training ---'; sed -n '1,300p' docs/training.md; printf '%s\\n' '--- evaluation ---'; sed -n '1,340p' docs/evaluation.md; printf '%s\\n' '--- findings ---'; sed -n '1,340p' FINDINGS.md; printf '%s\\n' '--- idea inventory ---'; sed -n '1,280p' docs/IDEA_INVENTORY.md; printf '%s\\n' '--- capability matrix ---'; sed -n '1,260p' docs/STIT_CAPABILITY_MATRIX.md" in /Users/gabrielemastrapasqua/source/personal/upb
+ succeeded in 0ms:
+--- architecture ---
+# Architecture and phonetic representation
+
+- **Backbone**: Pocket TTS FlowLM, 24 layers, flow matching over codec latents at 12.5 frames per second; a linear
+  head `flow_lm.out_eos` (1,025 parameters) on the guidance-combined state decides stopping (threshold −1).
+- **Encoder** (`upbn/encoder.py`, class `UPBEncoder`): IPA text → segments (`upbn/phonetics_v2.py`) → per-segment
+  vector → layer norm → low-rank language FiLM → two context blocks (kernels 3 and 5, receptive field ±3 segments)
+  → projection → L2 norm × gain. It replaces the backbone's text conditioning.
+- **Arms** (`cfg.arm`): `atomic_fixed` (embedding row per segment, `<unk>` row for unseen), `flat_v2` (features → MLP),
+  `hybrid_v3` and `hybrid_v3_shuffled`.
+- **Hybrid front**: `core = additive(x without the modifier lane)`; `gate = sigmoid(mod_gate(core)) * x[modifier lane]`;
+  `h = core + mod_scale * (gate @ modifier)`; plus `inter = inter_out(gelu(inter_in(x)))`, dropped per token in
+  training (30 %). The modifier rows start at random initialisation and are trained only where a modifier occurs.
+- **Schema v3** (`upbn/schema_v3.py`): 129 features in lanes `core`, `modifier`, `tone`, `state`, `unknown`.
+  An emphatic differs from its plain twin by one bit (`mod_pharyngealized`); voicing is privative.
+- **Shuffled arm**: `cfg.shuffle_map` sends a stress-free segment key to the segment whose TRUE vector is used; a key
+  absent from the map keeps its own vector (this is the defect of the historical control: ledger NDR-01).
+- **Checkpoints**: one file with `model`, `cpe` (encoder state), `cpe_config`, `ema`, `config`, optimiser state.
+  Evaluation reads raw or EMA weights explicitly. A derived checkpoint is a new file with a whole-checkpoint
+  equality proof (`experiments/r9/next/derive_*.py`).
+- **Languages**: parents on seven languages (cs, en, hi, it, sw, xh, yo); Kabyle is the acquisition language.
+--- training ---
+# Training and incremental acquisition
+
+- **Parents**: `upbn/train.py`, 8,000 steps, one per arm (`W2-HYBRID`, `W2-FLAT`, `W2-SHUF`, atomic; `W2T-FLAT` with
+  trimmed targets). A parent is immutable.
+- **Acquisition**: `upbn/acquire3.py` (revision 3, the corrected trainer: fixed loss weight, synchronised twin
+  dropout, margin on the flow term only). A 1,000-step continuation from a parent's EMA with donor rows and replay.
+  Options that matter: `--exclude-donor-segments` (a held-out segment list; length is stripped, so geminates go with
+  it), `--twin-pairs` and `--twin-weight` (margin between a marked phone and its plain twin; a held-out segment must
+  also leave this list), `--scope`, `--freeze-modules`, anchors, history noise, voice dropouts.
+- **Matched control**: the same recipe with `--donor-share 0` (replay only), same seed.
+- **Revisions**: the workers run pinned copies (`v3`, `v4`, `v5` under the campaign tree, each with `SOURCES.sha256`).
+  A trainer change is a new revision with its own smoke and ledger stage, never an edit of a pinned one.
+- **Stages**: a training stage is released only by its gate entry (budget guard, arm-command check, ledger gate):
+  `experiments/r9/night/make_*_entries.py` show the pattern.
+- **Reading a run**: never from logged losses alone; free-running readouts with controls (`evaluation.md`).
+- Procedure and past mistakes: `ACQUISITION_PLAYBOOK.md`. What the defects of revision 2 invalidated:
+  `../reviews/20261210_neon_training_review/RECLASSIFICATION.md`.
+--- evaluation ---
+# Evaluation, STIT and calibration
+
+- **Generation**: the hash-pinned evaluator `eval_upb_native.py` on the workers (the repository's
+  `scripts/eval_upb_native.py` differs: it has `--resume`). One guidance value (from the selection file) and seed 11
+  in the standard wrappers. Its contract checks must all PASS for a readout to count.
+- **Pair probe** (`kab_probe_score.py` on the workers): forced alignment independent of the label, then a calibrated
+  score per pair. Validated cells: zˤ|z, sˤ|s (medial), q|k, ħ|h, ħ|χ, ʕ|ħ. Rejected: tˤ|t, and ðˤ|ð, ʕ|ʁ pooled.
+  A pair without a validated cell is INCONCLUSIVE. It measures "judged marked at the expected position", not identity.
+- **Every readout reports**: recall on the marked member AND false alarm on the plain twin, alignment coverage,
+  paired differences on common tokens, bounds with every missing token counted against / for the system
+  (`experiments/r9/acq/xz/xz_table.py`, `xz2_contrasts.py`).
+- **Panels**: built without model outputs, prompts independent of the target (`acq/xz/build_xz_panel2.py`,
+  `next/build_twin_panel.py`).
+- **Holdout gate** (`next/holdouts.py`): READY only with probe validity, token and speaker counts, exposure audit
+  (`next/exposure_audit2.py`), feature-level exposure, identity rule, minimum detectable difference.
+- **Interventions** (`next/intervene.py`): causal edits of the encoder through the pinned evaluator; results carry
+  another schema and never a standard name. **Access verdict**: `next/access_gate.py`. **EOS**: `EOS_PLAYBOOK.md`,
+  `next/eos_*.py`.
+- **STIT** (https://github.com/mynah-org/mynah-stit): check its capabilities before writing an evaluator; what exists
+  for which contrast and how well calibrated: `STIT_CAPABILITY_MATRIX.md`. New measurements are validated on real
+  speech with negative controls before they decide anything.
+--- findings ---
+# UPB findings (consolidated; the dated log with every detail is `docs/history/FINDINGS_LOG.md`)
+
+Classes: MEASURED (with its scope), NEGATIVE (for the tested form), INCONCLUSIVE, HYPOTHESIS, WITHDRAWN.
+A number is cited with where it comes from; nothing here was verified by listening unless it says so.
+
+## Demonstrated (within the stated scope)
+| finding | scope and evidence |
+|---|---|
+| Acquisition of Kabyle q and zˤ in a 1,000-step continuation against matched replay-only controls (q +0.53 [0.41, 0.65] and +0.57 [0.43, 0.71]; zˤ +0.42, +0.58; twin false alarms fall) | corrected trainer, three flat seeds, hybrid, shuffled; `reviews/20261211_morning/report` |
+| Shuffled-feature encoders acquire SEEN segments too | so acquisition alone is not evidence of structure; holds as written for q\|k only (ledger NDR-01) |
+| Encoders tie on seen-language phone error (.250-.254) | any injective code suffices on seen languages; `docs/history/FINDINGS_LOG.md` |
+| The hybrid encoder places an emphatic at plain + shared offset by construction (also untrained) | architecture, not learning: `reviews/20261210_neon_training_review/RECLASSIFICATION.md` |
+| Prompt level and target trailing silence cause most frame caps of the parents | causal, paired; same file |
+| The corrected trainer resumes bit-exactly on CPU | a GPU-only restoration defect is not excluded (ledger OWN-14) |
+
+## Measured once, not yet a claim
+- **Held-out composition**: with zˤ held out, hybrid recall 0.73 [0.66, 0.80], false alarm 0.04 (150 tokens, 122
+  speakers); flat 0.20, shuffled 0.22, atomic with analogical row 0.27. One seed when written; replications ran on
+  2026-12-11 and are NOT yet read here. Not shown: consonant identity, mechanism, absence of exposure in the base
+  model, necessity of true features.
+
+## Limits that qualify every statement above
+- **Modifier detection, not identity**: the pair probe says "judged marked at the expected position"; it aligns zˤ as
+  the recogniser's z and cannot tell which consonant was produced (ledger NDR-02, NFR-14). Identity code exists,
+  uncalibrated.
+- **Shuffled control defective**: its map left 28 of 67 Kabyle segment types (12.1 % of tokens, every emphatic) with
+  TRUE vectors. hybrid − shuffled on the held-out panel (+0.51) stands as measured with no single-factor reading
+  (`reviews/20261211_gap_cycle/NDR01_SHUFFLED_CONTROL.md`). Corrected controls are prepared, not run.
+- **Cross-voice access is partial** in every arm (q 0.61-0.79 under donor-language voices, 0.26-0.47 under host
+  voices); probe validity under voice shift is not bounded on real speech.
+- **Stopping** regresses after any continuation (up to 114 of 551 items at the frame cap), mostly complete content
+  plus a non-speech tail. Head refit is a hypothesis, prepared, not run.
+- **Survivorship**: tokens of files the scorer cannot align are in no rate (ledger OWN-32); coverage and
+  missing-token bounds are reported beside every rate.
+- **GPU-dependent code of 2026-12-11 is unverified**: read by three review rounds, never executed on a worker.
+
+## Negative, for the tested form only
+- Symmetric twin margin (q −0.33 [−0.47, −0.22]): the tested utterance-level hinge; not frame-local contrast.
+- Head-only and body-only scopes: worse than joint FOR q; not measured for the emphatics on the corrected trainer.
+- Cross-voice invariance term A3 / A4: for that implementation (gradient into the encoder, donor audio after a host
+  prompt); the principle is open.
+- Weight interpolation parent → acquired: one path, one seed, one coefficient for encoder and backbone.
+
+## No difference shown (underpowered; not evidence of absence)
+Function-space anchor, history noise, consistency term, voice dropouts, 2,000 steps; preservation deltas
+−0.02 … +0.03 with intervals mostly containing zero.
+
+## Withdrawn
+"The hybrid arm acquires less q" (revision-2 trainer defect); "features give no advantage" (measured where any code
+suffices); every statement resting on a logged loss of the revision-2 trainers (drifting learned weight).
+
+## Open questions and what decides each
+`PLAN.md` (P1-P3) and `docs/objectives.md`.
+--- idea inventory ---
+# UPB — Idea inventory (2026-12-04)
+
+This merges the two independent audits:
+- `reviews/20261204/sol/IDEA_AUDIT.tsv`: 76 rows;
+- `reviews/20261204/opus/IDEA_AUDIT.tsv`: 52 rows.
+
+The coordinator's checks are in `reviews/20261204/CROSS_REVIEW.md`. Where the audits disagree, the stricter category
+is used.
+
+Sources of the ideas:
+- Neon: `~/upb-independent-reviews/NEON_*`, `neon-experiments/`;
+- DeepSeek: `DEEPSEEK_*`, `deepseek-experiments/`;
+- Fable: `FABLE_*`, `fable-*`;
+- the campaign's own notes (C).
+
+Rule: a negative obtained under a defect does not count as a rejection. The defects are:
+- the unguided generic path;
+- window-of-target prompts;
+- the blind Tamil recogniser;
+- EOS supervision off;
+- defective replay rows.
+
+Path prefixes: `EA/` = worker A `regression/night/`; `EB/` = worker B `regression/night/`.
+
+## Validated (for the specific claim named)
+
+| idea | source | evidence |
+|---|---|---|
+| Contextual factorised phonetic encoder on a frozen backbone, with shuffled / atomic controls | Neon H2, Fable E5 | `EA/Rx_summary.txt`; `REPORT_20261201.md` |
+| Acquisition needs backbone capacity: LoRA + table vs table-only vs replay-only | Fable P4 / R1 | `EB/acquisition_costs.txt` |
+| Contrastive margin, true text vs twin-swapped text (KC) — h/ħ only | C (conditional continuation) | `EB/adapt_gate_KC-…txt` |
+| Encoder realignment restores access on an adapted backbone (trained phones only) | C | `EA/KR4_kab_realign.txt` |
+| Voice-prompt speech window + safe gain | C | `REPORT_20261201.md` §6; `run/prompt_test` |
+| Clean-conditioning encoder retrain: no effect on calibrated languages | C | `EA/E4b_clean_vs_ovlctl.txt` |
+| Codec reconstruction as the evaluator ceiling | C | `FINDINGS.md` |
+
+## Partially validated
+
+| idea | source | what is missing |
+|---|---|---|
+| Compositional holdout (phone absent from encoder training) | Fable E8, DeepSeek E10 | held-out *feature never active* (Q5); only existing backbone sounds so far |
+| EOS head refit on free-running states | Fable / C, D1 | post-adaptation evaluation (TAE2 / PX); 3–5 % short empties remain |
+| Two-branch text guidance (tv) / 2×4→3 schedule | Neon U1, C | not on adapted backbones (Q2); echo non-inferiority |
+| Negative / contrastive phonetic CFG | Neon Road A | effect sizes on calibrated cells only |
+| Guidance distillation (G7, ɲ) | Neon Road C | clean training prompts; extension |
+| Causal feature directions at layers 4–6 (P5C3 steering) | DeepSeek E3, C | full table DOCUMENTED-ONLY; free-running confirmation |
+| Prompt = target replay rows as the cause of preservation damage | C | **one cause only**: replay-only still fails completeness / content |
+| Stage-U phoneme-aware exposure weighting (Czech ř) | Fable, DeepSeek E8 | never replicated |
+| Phonetic coverage atlas | C (DIRECTION §6), Neon §9 | only layer 2 (labels) exists; the q label defect |
+| H1 2×2 tag vs voice | C | floor-controlled effect INCONCLUSIVE (H1KV); evaluator on host voices |
+
+## Implemented but not adequately evaluated
+
+| idea | source | next |
+|---|---|---|
+| Kabyle exposure balancing (h rows ×3, K2) | C | LOW_POWER; superseded by KC for the twin |
+| Cumulative acquisition (CUM3 seqR / joint / seqN) | C | queued on worker B, conditional on PX |
+| Per-head attention alignment as localiser / training instrument | Neon, Fable×Neon | validate against forced alignment |
+| Interface re-keying packages (B1 rekey), occupancy contract, pooled feature directions | DeepSeek pkgA / pkgB | packages exist; never run to a decision |
+| Mixed-segmentation migration without a table reset (B37 / B39 / B45) | Fable×Neon | INCONCLUSIVE recovery |
+| Explicit language-realisation embedding with dropout | Neon E_lang (code only) | see the next table; motivation changed after H1 |
+| PX extended power sets | C | running |
+
+## Tested with invalid or insufficient methodology (re-test before citing)
+
+| idea | defect | re-test |
+|---|---|---|
+| **K2 controllability: "the language prior overrides the requested symbol"** | all prompts were windows of the unedited recording | clean prompts + DeepSeek E2 shared-symbol probe |
+| **Cross-lingual reuse of single-donor phones (H1)** | host positives never calibrated; probe biased by voice (H1KV) | calibrate on real native speech of hosts with the phone (Arabic q / ħ); H1KV-x power |
+| Voice-prefix accent disentanglement (Neon H5 / exp3b) | early prompt contract and evaluator | X2 prompt decomposition (scrambled prompt) |
+| Selected-rollout distillation (G2) | biased prompt contract | only after on-policy controls |
+| Tamil retroflex via UPB / steering on unmodified Mixed23 | blind recogniser | void as a negative; probes exist now |
+| Frame timeline / residual controllers for quantity | generic path, no guidance | only with a valid length instrument |
+| Palatal-coverage curriculum for ɲ (B1) | overlapping prompts | low priority |
+| Beja quantity | no valid length instrument | blocked on instrument |
+| Velocity-space guidance / EOS-decoupled guidance | unguided path | low priority |
+| Full-backbone tiny-set overfit ceiling | protocol | low priority |
+| Balanced Kabyle replay (K2) as a twin fix | LOW_POWER | superseded by KC |
+| Clean-conditioning builder (prompt = start, target = rest) | loses hours (rw −74 %) | rebuild with independent same-speaker prompts |
+
+## Tested and genuinely rejected (narrow)
+
+- Feature-analogy loss on the factorised table (P5b).
+- Access-first realignment on unmodified Mixed23 for an absent phone (B7). A phone the backbone lacks cannot be
+  reached by the interface.
+- Static residual / per-frame timeline / norm-penalty gain sweeps (legacy A / C series).
+- Timestamp-free CTC phone localiser.
+
+## Never tested — ranked for the universal-backbone goal (not for language count)
+
+| rank | idea | source | why now |
+|---|---|---|---|
+| 1 | **Speaker vs language disentanglement in acquisition**: X2 prompt decomposition, then cross-speaker margin / prompt dropout | Neon H5 / D4, Fable E6-B, DeepSeek 7.4 | H1 + H1KV put the binding in the voice prompt |
+| 2 | **Held-out untrained feature composition** (Q5 / X6: realign without sˤ, test via the `pharyngealized` column) | DeepSeek E10, Fable E8 | the only test of "compositional interface" vs memorisation; ~45 GPU-min |
+| 3 | **Multi-donor same-feature acquisition** (X4: Kabyle vs Kabyle + Arabic vs Kabyle with many speakers) | Neon D3, DeepSeek E-XFER, C Q1 | the decisive causal test of "variety with redundancy" |
+| 4 | **DeepSeek E2 shared-symbol realisation probe** + clean-prompt K2 | DeepSeek E2 | zero training; does the same symbol sound different per language? |
+| 5 | **Task-vector anatomy, merge of the Tamil + Kabyle deltas** | DeepSeek E7 | CPU + inference; cheapest "teach once, add" test |
+| 6 | **Init × input 2×2** (English 24L vs Mixed23 × pieces vs factorised) | Fable E7 | the matched design behind extend-vs-rebuild |
+| 7 | Shared-noise minimal-pair batching (generalised KC to every twin) | Neon 6.4 | natural acquisition objective |
+| 8 | Activation patching / interchange interventions to localise contrasts | DeepSeek E3a | mechanism of binding (which layers carry the voice gate) |
+| 9 | Donor set-cover over a three-layer atlas | Neon §9, C | needs layers 1 and 3 + one segmenter |
+| 10 | Keep the speaker projection / early voice-sensitive layers frozen during acquisition | C (NEXT) | cheap variant of rank 1 |
+| — | Duration-explicit NAR student, interleaved phone tokens, sub-frame conditioning, latent editor, higher-rate codec, SAE dictionary, meta-training for onboarding, REPA / SSL auxiliary, CFG distillation into one branch | DeepSeek, Fable, Neon | diagnostic only once the cheaper tests locate a bottleneck |
+
+## Superseded
+
+- Articulatory (SPARC) / SSL auxiliary grounding, as first proposed: superseded by feature-encoder distillation.
+- Alignment-gated capability packs: superseded by LoRA + realignment.
+- Encoder transfer to unseen languages (lolo5 / no-Bantu) as evidence of composition: the shuffled control transfers
+  equally.
+
+## Update 2026-12-04 afternoon — what the parked negatives actually reject
+
+Source: the independent review, `reviews/20261204_independent/` (MISSED_OPPORTUNITIES.tsv) and its cross-review.
+
+| idea | rejected scope | status now |
+|---|---|---|
+| Voice-independent access (formerly "accent disentanglement") | the earlier **evaluation** (contaminated prompts) | **reopened**: V-NAT, VI-A / VI-B running |
+| Feature analogies / local contrast margins | the tested table mapping (**implementation**); P4 margin strength in Spanish (**configuration**) | **reopened** via V0 → P-DOSE, then P-COMP |
+| Access-first (table / realign only) | one simple **configuration** for Tamil ɻ | per-contrast ladder (table → realign → adapter → replay-only) |
+| Multilingual EOS refit | one refit **regime** (TAE2 prompt-path mismatch) | ER F / R / RF running; E-POL later |
+| Guided-rollout distillation | **implementation** under contamination and recipe drift | parked until a verified guided win (G7 /ɲ/ pilot) |
+| Interface re-keying / bundled modifiers (B1, P3b, B24/B25) | **implementation / measurement** failures | parked; needs ID parity and an occupancy audit first |
+| Duration-explicit / sub-frame models | bounded legacy **configurations** | parked until a valid quantity / boundary instrument exists (E-ANN) |
+| Strategic curriculum / backbone rebuild | not tested (Czech exposure result unreplicated) | after U7S2 / D-CTRL |
+| Task-vector merge / cumulative acquisition | blocked by production gates, **not refuted** | C-MERGE under the research-only protocol |
+
+## Update 2026-12-09 — reassessment on the UPB-native parents (campaign R9)
+
+The evaluation and training contracts of 2026-12-05 / 06 were defective (encoder-only overlay, target-audio
+prompts, no conditional dropout, inexact resume): every UPB-native negative of those days is void as a
+rejection. Ideas re-entered into the queues, with controls and continuation rules: `NEXT.md`, "R9 update
+2026-12-09 ≈15:00 UTC". Status changes:
+
+| idea | status before | status now |
+|---|---|---|
+| Prompt dropout as voice-independence mechanism (VI-B VD) | inconclusive under contaminated prompts | queued as arm A5 against A2K and A3 |
+| Gradient conflict / PCGrad, selective scope | smoke only (cosines <= .03, previous backbone) | per-layer anatomy with noise reference queued (GC); data-scope arm A6 conditional |
+| Feature analogies | analogy LOSS on the table rejected (P5b) | representation measurement queued; untrained encoder already scores high (inherited geometry) |
+| Donor set-cover | ranked against 23 label languages | re-ranked against the 7-language pool: ar, ta, ru, am after kab |
+| SSL auxiliary (REPA) | superseded as SPARC; XLS-R variant never run | staged behind an alignment gate |
+| Multi-donor same feature | rejected for LoRA mixtures only | blocked on a two-donor trainer and an admitted Arabic manifest |
+| Selected-rollout distillation | invalid (prompt leak) | conditional on the host-voice realisation rate of the acquisition readouts |
+| Episodic compositional meta-training | never implemented | conditional on the held-out-phone readouts |
+
+## Update 2026-12-11 — ideas of the R9 / R10 campaign (corrected trainer), after an independent research assessment
+
+Sources: `FINDINGS.md` (December), `reviews/20261210_neon_training_review/` (hypotheses L1-L6, RECLASSIFICATION),
+`reviews/20261211_morning/NEXT_STAGE_PLAN.md`, `reviews/20261211_gap_cycle/`, and the assessment
+`reviews/20261211_afternoon/NEON_RESEARCH_ASSESSMENT.md` (prompt beside it; bundle 119,919 bytes, end marker
+confirmed by the reviewer). Each point of the assessment was read against the code before it was accepted; ledger
+ids in brackets. Rule unchanged: a negative obtained under a defect, an underpowered arm or a wrong readout does not
+reject the idea.
+
+### Genuine negatives (for what was tested, no wider)
+
+| idea | what was measured | what it does NOT reject |
+|---|---|---|
+| Symmetric twin margin | q −0.33 [−0.47, −0.22] against the one-way margin | frame-local or warmed-up bidirectional contrast: the tested hinge raises the error of the twin text on plain-phone audio [NRA-02]; whether frame selection was on is to be read from the arm's command |
+| Head-only / body-only scopes | worse than joint **for q** | the same scopes for the emphatics (an earlier body-only hybrid arm acquired them, revision 2); encoder + flow head + upper layers with the speaker projection frozen: never run [NRA-03] |
+| Feature-analogy loss on the encoder table (P5b) | no gain | analogy / equivariance in the backbone's state, where nothing enforces it |
+| Access-first realignment for a phone the backbone lacks (B7) | no access | — |
+
+### Negative for one implementation only (the idea is open)
+
+| idea | defect of the tested form | corrected form on record |
+|---|---|---|
+| Cross-voice invariance (A3 / A4) | gradient into the encoder; donor audio teacher-forced after a host prompt; absolute states matched across speakers | same-speaker counterfactual shift: z(host voice, marked text) − detached z(host voice, plain text) matched to the detached donor shift, on selected frames, no encoder gradient [NRA-07]; not implemented (new trainer revision) |
+| Symmetric voice dropout (A5) | dropout never reached the contrast pass (revision 2); dropping the prompt trains unconditional generation, not host-voice access | superseded by matched-timbre consolidation |
+| Representation alignment (REPA) | zero-weight baseline not bit-identical; read on seen-language error, where every encoder ties | an independent speech encoder as target, a bit-identical zero-weight arm, read on held-out composition or cross-voice cells |
+| Weight interpolation parent → acquired | one path, one seed, ONE coefficient for encoder and backbone together | acquired encoder kept, backbone only interpolated: never run |
+| Shuffled-feature control of composition | the map left the acquisition language's new segments with true vectors [NDR-01] | full and relational parents over the whole inventory; unshared-modifier control on the hybrid parent [NRA-05] — prepared |
+
+### No difference shown, underpowered (not evidence of absence)
+
+Function-space anchor on replay (it anchors the backbone state and the EOS logit, not the flow head's velocities),
+history noise, consistency term, donor and symmetric voice dropouts, 2,000 steps. One-stage preservation deltas
+(−0.02 … +0.03) are the size of the raw / EMA measurement difference: these arms cannot be decided on one stage and
+one seed. Not funded now.
+
+### Implemented or prepared, not yet evaluated
+
+| idea | state | cost |
+|---|---|---|
+| Causal table of the held-out result (feature / lane / interaction removal, injection, specificity, base swap, output site) | launcher reviewed three times, 24 specifications, panel wrapper, HELD entries; needs tonight's validation | 0.9 h minimal, 3.0 h all |
+| Unshared-modifier control | map builder, derivation mode, HELD stage UNSH | 2.4 h |
+| Relational / full shuffled parents | map builder, parent launcher, two seeds per mode in the CPU preparation | 3-4 h per parent + 2 h of arms |
+| Joint holdout {zˤ, ðˤ}; core-lane holdout q | HELD stages XJH, XQH; exposure audits in the CPU preparation | 1.2 h, 1.5 h |
+| Base-consonant identity next to the modifier | rule, extractor and calibration code; calibration on real and copy-synthesised speech NOT done | CPU |
+| EOS head refit on free-running states | dump, exact replay, adapter to the existing fit tool, derivation with a whole-checkpoint proof, HELD dumps | 1.2 h + confirmation |
+| Cross-voice accessibility verdict | decision rule; needs probe validity under voice shift and a speaker-similarity readout [NDR-08] | CPU first |
+| Plain-twin panel (false alarms on enough tokens) | builder; panel in the CPU preparation | 0.15 h per readout |
+
+### Never tested (ranked for the objective; the first two are data-side and need no trainer change)
+
+1. **Matched-timbre consolidation**: donor recordings perturbed identically in prompt and target (pitch, formants),
+   pre-screened so that the contrast survives; gives the flow head non-donor-timbre targets of the acquired phone.
+   Blocked on the cross-voice measurement prerequisites.
+2. **Multi-donor acquisition** of one feature (Kabyle + Arabic q, ħ, emphatics). Blocked on an admitted second
+   donor manifest (licence, speaker / lexical disjointness).
+3. **Speaker projection frozen** during acquisition (an existing trainer option, never used).
+4. **Acquisition with the interaction modules, the modifier gate or the context blocks frozen**: only if the causal
+   table shows the corresponding path carrying or blocking the held-out segment.
+5. **Reverse composition**: a donor-acquired core plus a parent-trained modifier (qː, ħː). Blocked on a validated
+   quantity instrument.
+6. **Short matched parents** (hybrid / relational / full at 4,000 steps) if the hybrid parent's 4,000-step checkpoint
+   still exists and reproduces the held-out result: the three-way comparison at half the cost.
+7. **Null-space projection of donor gradients** against a cached covariance of replay activations (retention under
+   the joint scope). SPECULATIVE; after the anchor question is powered.
+8. Guidance distillation into one pass; inference schedules; language-tag-only calibration for a covered-phone
+   language; sub-frame or articulatory supervision: serving or later-stage questions. Not funded now.
+
+### Rejected suggestions of this round (with the reason)
+
+- "The interaction dropout lacks the inverse scaling: a bug" — a description, not a defect: at inference every token
+  is in the state it had in 70 % of its training occurrences; rescaling would change every parent [NRA-01].
+- "Derange the acquisition language's emphatics on the hybrid parent" as the cheap control — the held-out floor
+  would be a tautology (the segment would carry another segment's vector); replaced by the unshared-modifier control,
+  which keeps each true core [NRA-05].
+- "The base-swap specification may not give sˤ" — checked on the schema: it gives exactly sˤ [NP2-01].
+--- capability matrix ---
+# STIT capability matrix (UPB measurement inventory)
+
+Inventory date 2026-12-04, CPU only (no model, GPU or audio run). Maintained under the "Permanent STIT-first
+measurement policy" in `AGENTS.md`. Every number below is copied from the cited file; nothing was re-measured.
+
+Legend
+- **Type**: PROBE = linear probe on wav2vec2-espeak CTC hidden states (L12, centre +-1 frame); REC = CTC phone
+  recogniser symbols; ACOU = DSP acoustic cue; BOUND = timing / boundary; SPK = speaker embedding.
+- **STIT**: IN_STIT (code + registry/case in `mynah-stit` integration/2026-12), PARTIAL_STIT (generic machinery in STIT,
+  the cell / scorer lives in the lab), LAB_ONLY, MISSING.
+- **State**: VALIDATED (real speech, held-out speakers, negative controls passed, STIT-format cell) / PARTIAL (real-speech
+  evidence but a control missing or below the bar) / EXISTS_UNCALIBRATED (tool exists, no valid two-sided real-speech
+  cell) / UNAVAILABLE (nothing exists, or tried and rejected with no alternative).
+- Paths: `W:` = worker runtime `~/fable-upb-staging/regression/`; `EV:` = text mirror
+  `reviews/20261204_independent/evidence/worker{A,B}/regression/`; `ART:` = `research/upb/artifacts/`;
+  `STIT:` = `~/source/personal/mynah-stit-wt-integration/`; `PHON:` = branch `phon-v2` of this repository.
+
+## 1. Segmental contrasts with a validated instrument
+
+| contrast × lang | type | code | STIT | calibration evidence | state | known limits | fixtures / cases |
+|---|---|---|---|---|---|---|---|
+| Kabyle q\|k | PROBE | `W:kab_acq/kab_probe.py`, `kab_probe_score.py` | PARTIAL_STIT (cells via `stit contrast-validate`; scorer lab) | CV17 kab, held-out speakers+sentences: AUC 1.0 pooled, medial 1.0, final .995; null p99 .57; unseen word .983, unseen group .979 (`EV:workerA/regression/kab_acq/probe_L12_neutral/validate/report_q_k.txt`, `kab_calibration_summary.json`) | VALIDATED | initial not tested; generated-audio FA on host voices high-variance (U7S: only 9 plain k) | registry JSON per pair under `probe_L12_neutral/validate/`; no STIT `case:` entry |
+| Kabyle ħ\|h, ħ\|χ, ʕ\|ħ | PROBE | same | PARTIAL_STIT | held-out AUC .974 / 1.0 / .998; medial .982 / 1.0 / .998 (same file) | VALIDATED (medial, some initial) | final < 20 tokens; ħ\|h FA high on host voices (DONOR_ATLAS §4) | same |
+| Kabyle ʕ\|ʁ, ðˤ\|ð | PROBE | same | PARTIAL_STIT | pooled REJECTED (position confound); per-context validated: ʕ\|ʁ initial .99 / medial .995; ðˤ\|ð medial .952 / final .952 | VALIDATED per context only | pooled cell must not be used | same |
+| Kabyle zˤ\|z, sˤ\|s | PROBE | same | PARTIAL_STIT | zˤ .976 (initial .978, medial .975); sˤ .928 (medial .931; only 57 marked eval tokens) | VALIDATED (sˤ count-limited) | sˤ recogniser hit .737 on Arabic CV17 | same |
+| Kabyle tˤ\|t | PROBE | same | PARTIAL_STIT | REJECTED (all cells) | UNAVAILABLE | — | registry_tˤ_t.json |
+| Arabic (U6) q\|k, ħ\|h, ħ\|χ, ʕ\|ħ, ʕ\|ʁ, ðˤ\|ð with the Kabyle probes | PROBE (cross-language transfer) | `W:ar_donor/ar_u6_cells.py`, `ar_probe_score.py` | LAB_ONLY (no stit.calibration/0 cells) | CV17-ar held-out, 51–175 speakers: hit/FA q .913/.010, ħ\|h .985/.121, ħ\|χ .982/.041, ʕ\|ħ .977/.012, ʕ\|ʁ .86/.013, ðˤ .841/.028 → USABLE; sˤ .737/.066 not; FLEURS-eg one speaker: speakers NOT VERIFIED (`EV:workerA/regression/ar_donor/u6/prereg_cells.json`) | VALIDATED (lab rule hit ≥ .80, FA ok), not in STIT format | own-label hit/FA rule, no AUC / permutation null; zˤ no marked tokens | none |
+| Kabyle probes on 10 European languages (H1 false-alarm cells) | PROBE (FA only) | `W:reuse_h1/h1_realcal.py`, `h1_score.py` (+ recogniser PER, voice_cos) | LAB_ONLY | 470 real rows; usable (medial FA ≤ .15, ≥ 20 tokens): q\|k in cs de en es fr it nl pl pt ru; zˤ\|z de fr it nl; ʕ\|ʁ fr; 12 cells not usable (`W:reuse_h1/realcal.json`, records probe sha256) | VALIDATED (FA-only negative control) | measures false alarms on plain phones only, not acquisition | none |
+| Tamil ɖ\|d, ɻ\|r (retroflexion) | PROBE | `W:ssl_probe_calib.py` (worker B), `ssl_probe_score.py`, probes `W:ta_acq/ssl_probe_v2/` | IN_STIT (`case:tamil-retroflex-probe`, runner `examples/runners/hidden_state_probe_runner.py`; registry cells in `W:stit_integration/calibration_cases_registry.json`, worker B) | 11 held-out speakers: ɖ\|d L12 AUC .999 (min speaker .991), ɻ\|r .999 (6 speakers scored); STIT cells pooled + medial validated | VALIDATED | final / initial not tested | case + registry |
+| Tamil ʈ\|t, ɭ\|l | PROBE | same | IN_STIT | ʈ\|t medial validated (pooled REJECTED); ɭ\|l pooled .938 / final validated, medial REJECTED | VALIDATED per context only | — | same |
+| Tamil ɳ\|n | PROBE | same | IN_STIT | REJECTED (pooled and medial) | UNAVAILABLE | — | same |
+| Czech ř\|r | REC + ACOU | STIT `docs/research/phonetic-roundtrip.md` §6; cue = centroid > 1 kHz (`stit.dsp_features.balance_tracks`); lab `PHON:labs/phoneme_tts/contrast_bench.py`, `rp_ana.py` | PARTIAL_STIT (extractor in STIT; cells only in the doc) | recogniser recall/FA .71/.00 (233 tok); centroid AUC .96 class-blind, per vowel .90–.98, shuffled .51 | PARTIAL | speakers unknown (unseen-speaker NOT VERIFIED); acceptance rule changed after seeing tokens (`.work/research-register/REGISTER.md` EVAL-17/18); /o/ not measured | no registry cell, no case |
+| Affricates (cs de en it), German front rounded, French nasal vowels | REC | `stit.phonetics` + `stit.recognition` | PARTIAL_STIT | recall/FA .80–.89/≤ .01; .75/.00; .90/.01 (phonetic-roundtrip §6) | PARTIAL | unseen-speaker NOT VERIFIED; doc-only cells | none |
+| Yoruba tone H vs L | ACOU (late-vowel F0) | phonetic-roundtrip §6 | PARTIAL_STIT | AUC .78, held-out .76, shuffled .50; M vs L .59 not usable | PARTIAL | group-level only | none |
+
+## 2. The four features called "no calibrated instrument" (re-check)
+
+| feature | what exists (forgotten / uncalibrated) | type | code | STIT | evidence | state | verdict on the claim |
+|---|---|---|---|---|---|---|---|
+| **Voicing** t\|d (Beja, natural) | C17 fixed 24-ms centre-window stop-voicing evaluator (log energy, periodicity, low-frequency ratio) | ACOU | `scripts/audit_stop_voicing_endpoint.py`, `run_generated_stop_voicing_endpoint.py`; `ART:campaign_20261130/stop_voicing_endpoint_audit.json` | LAB_ONLY | DoReCo Beja, 1,030 annotated spans, speaker-disjoint (2 speakers) AUC .875 / .948 real, .883 / .955 Mimi codec, no failures | PARTIAL | **Claim false as "unavailable".** Real-speech calibrated, but only 2 speakers, label-placed spans, and C18 shows the strongest feature (energy) is not stop-specific (/a/, /n/ windows higher); ɡ\|k generated control weak (+.117) |
+| Voicing on stops, timestamp-free | C21 frame localizer `voicing_on_stop` head | ACOU | `scripts/calibrate_stop_frame_localizer.py`; `ART:campaign_20261130/stop_frame_localizer.json` | LAB_ONLY | speaker-disjoint frame AUC .858 / .927 real (742 / 761 voiced frames) | PARTIAL | same two-speaker limit |
+| Voicing t→d (es it pt), P5c / P5C3 | positional realised-phone rate with text-rewrite ceiling and random / wrong-position / other-relation controls | REC | `fable-experiments/bin/score_recognition.py` (`real_speech_contrast`, P8 map `fable-experiments/p8_measurement/README.md`) | PARTIAL_STIT (`stit observe-recognition` / `align-phones` do the same, no feature cell) | t→d base .00, rewrite .45–.57, controls ≤ .07 (NEXT.md §P5c, P5C3) | EXISTS_UNCALIBRATED | one-sided real-speech gate (marked recall only); no FA on real plain t; `stit.phonetics.FEATURES` has no `voicing` predicate |
+| Voiced proportion of a prompt window | autocorrelation > .45 frame share | ACOU | `W:reuse_u2/vnat_prompts.py:voiced_prop` | LAB_ONLY | none (matching covariate) | EXISTS_UNCALIBRATED | **not** a voicing-contrast instrument; it is the "inline voicing estimator" of NEXT.md |
+| **Aspiration** | recogniser: hi 0/45, zu 0/46 kept (`stit.phonetics` feature `aspiration`); U5 design of a VOT extractor (burst + autocorr ≥ .45 onset) | REC / ACOU (design) | STIT `phonetics.py`; `W:shared_symbol_u5/DESIGN_U5_20261204.md` (worker A) | REC IN_STIT (rejected); VOT MISSING | recogniser UNRELIABLE measured; VOT design only, not built | UNAVAILABLE | **Claim true.** Only a design exists; recogniser vocabulary has `ʰ` but does not emit it on real speech |
+| **Labialization** zʷ\|z (Shona) | centroid ≥ 1 kHz on class-blind spans | ACOU | `PHON:labs/phoneme_tts/contrast_bench.py`; spec `PHON:labs/phoneme_tts/profiles/dose_contrasts_xhsn_v1.json` | LAB_ONLY | pooled AUC .815; .86 before a / i only; sʷ / t͡sʷ cue rejected (.57–.73) | EXISTS_UNCALIBRATED (development) | **Claim imprecise**: a development cue exists, never re-verified, no held-out-speaker or permutation control; no kʷ\|k anywhere (no labels) |
+| **Vowel length** Czech | recogniser length feature | REC | `stit.phonetics` (`length`) | PARTIAL_STIT | recall/FA .73/.01, 920 tokens (phonetic-roundtrip §6) | PARTIAL | **Claim false for Czech**: a two-sided real-speech cell passes the bar; unseen-speaker NOT VERIFIED; doc-only cell; UNRELIABLE in it .10, lg .09, yo, hi .16, ha, et, nl .38, de .64, en .66 |
+| Vowel length Beja a\|aː | C13 CTC long-minus-short posterior margin | REC (posterior) | `scripts/calibrate_ctc_quantity_margin.py`; `ART:campaign_20261130/ctc_quantity_real_codec_calibration.json` | LAB_ONLY | 1,497 annotated spans; AUC .718 pooled, speaker-disjoint .725 / .720; codec .681 / .680 / .710 | PARTIAL (below the STIT .75 bar) | classifies the token, does not localise duration; generated spans one frame (C11/C12) |
+| Vowel length Beja, localizer | C14 temporal CTC-frame localizer | REC frames | `scripts/calibrate_ctc_frame_localizer.py`; `ART:…/ctc_frame_localizer*.json` | LAB_ONLY | speaker-disjoint frame AUC .780 / .816 real, .765 / .806 codec | PARTIAL | does not transfer to generated target identity (C16 inconclusive) |
+| Vowel length Beja, waveform | C01–C04 window features / ratio normalisation | ACOU | `scripts/relative_acoustic_evaluator.py`, `measure_quantity_real.py` | LAB_ONLY | speaker-disjoint .52–.59 (C01/C03) | UNAVAILABLE (tried, weak) | — |
+| Vowel length Beja, Allosaurus (B09, worker B queue) | recogniser segment durations | REC | `scripts/calibrate_allosaurus_quantity.py`; `ART:dgx2/allosaurus_quantity_calibration/results.json` | LAB_ONLY | 123 valid of 169; duration AUC .523 | UNAVAILABLE (tried, at chance) | recogniser segments fixed ~45 ms |
+| Consonant length / gemination (it, lg, kab) | Stage V gap cue (own labels); B08 Italian CTC spans | ACOU / REC | `PHON:labs/phoneme_tts/contrast_validate.py`, `contrast_bench.py`; `scripts/align_microcorpus_ctc.py` | LAB_ONLY | lg own labels .90 but class-blind .57, label-free .61–.69; B08: all 6 Italian spans one frame | UNAVAILABLE (label-induced) | Kabyle has 972–1,399 labelled geminates on many speakers: the cheapest real-speech calibration set |
+| Vowel length English i:\|ɪ | DoReCo duration d′ .60 | ACOU | legacy phase 5 (FINDINGS.md) | LAB_ONLY | confounded by vowel quality | UNAVAILABLE as a length measure | — |
+
+## 3. Other recogniser, boundary and speaker capabilities
+
+| capability | type | code | STIT | calibration evidence | state | limits |
+|---|---|---|---|---|---|---|
+| Phone-content gates (content_missing, extra_material, first_phone_bad, gross_content, prompt_leak) | REC | `stit calibrate-recognition` / `observe-recognition`; runner `examples/runners/phone_recognizer_runner.py` | IN_STIT | worker B `W:stit_integration/calib/recogniser_registry_real23.json`: 47 validated / 64 rejected cells; content_missing validated only cs de en es fr it; extra_material 22 langs; first_phone_bad de en es fr ha it | VALIDATED per cell | 25 sentences per language; pt not tested |
+| Clicks ǃ ǀ ǁ, ɬ (xh zu) by recogniser | REC | `case:unemittable-phones` | IN_STIT | registry: rejected | UNAVAILABLE | vocabulary blind |
+| Click presence (xh zu) | ACOU | `PHON:contrast_bench.py` | LAB_ONLY | AUC .84 zu / .89 xh (development; sn gives same rate) | EXISTS_UNCALIBRATED | type .53–.70 |
+| Stage U / V contrast bench (lg gem, it gem, lg / cs length, yo tone, it e/ɛ, ru stress, tr F2, cs ř) | ACOU | `PHON:labs/phoneme_tts/contrast_bench.py`, `contrast_validate.py`, `native_gate.py` + `profiles/native_gates_v1.json`; record `.work/PLAN-v3-2026-11-24.md` (Stage U / V) | LAB_ONLY | Stage V "validated" lg gem .90, cs ř .79, tr F2 .74 were pooled and label-aligned (REGISTER EVAL-18: no within-context null) | EXISTS_UNCALIBRATED | route through `stit contrast-validate`; ha / tr / cs ř / it affricate had no bench item |
+| Spanish r\|ɾ (B07) | REC frames | `scripts/calibrate_rhotic_ctc.py` | LAB_ONLY | exact-frame AUC .75, local window .639; 83 % one-frame spans | PARTIAL / not usable for generated speech | forced-alignment labels |
+| Italian quantity audit (B08), Italian listening v1 | REC / listening | `scripts/align_microcorpus_ctc.py`; `ART:campaign_20261130/italian_listening_v1` | LAB_ONLY | all quantity spans one frame | UNAVAILABLE as localizer | — |
+| Speech start / end, effective duration | BOUND | `stit.speech_bounds` (02e3605, 986d853, local unpushed) | IN_STIT (Mac only; on no worker) | cases `quiet-output-counted-as-silence`, `trailing-silence-is-not-length` (synthetic) | EXISTS_UNCALIBRATED | needs per-domain validation vs recogniser end times; E-ANN is the human reference |
+| Energy lead / trail / silence | ACOU | `stit.acoustic`, `vad_runner.py` | IN_STIT | energy estimates, NOT VERIFIED vs VAD | EXISTS_UNCALIBRATED | level-dependent (fixed by speech_bounds) |
+| CTC tail / last-phone check | REC | `stit.ctc_tail` (used by `kab_probe_score.py --tokens-out`) | IN_STIT | frozen confirmation on read speech | development-calibrated | — |
+| EOS calibration dimension | REC + BOUND | `stit regress --adaptation` (`cases/adaptation/eos_calibration.suite.json`) | IN_STIT | deterministic gate | VALIDATED (as accounting) | short stratum mandatory |
+| Speaker similarity | SPK | `PHON:labs/phoneme_tts/spk_sim.py`; STIT `direct_runner.py`, `calibration.pair_cell` | PARTIAL_STIT | MLS de es fr it AUC .988–.999, EER .010–.042 (PLAN-v3 Stage U) | VALIDATED (narrow EU scope) | not a ranking metric among close candidates |
+| Twin confusion after acquisition | PROBE | `regress` `contrast_preservation` (`case:twin-confusion-after-acquisition`) | IN_STIT | uses the probe cells above | VALIDATED (gate logic) | — |
+| Paired / cluster intervals | stats | `stit.paired` (sign test, t interval); lab: `W:voice_inv/pdose_an.py:stat` (two-stage speaker→item), `u7_readout.py:boot` / `s2` (stratified, paired resample), `kab_probe_score.py:boot` (item), `ar_u6_cells.py:boot` | PARTIAL_STIT (four lab bootstraps, none in STIT) | `stit.paired` NOT CALIBRATED on checkpoint pairs | EXISTS_UNCALIBRATED | four inconsistent implementations |
+| Acoustic centroid / F2 on probe spans (P-DOSE A1) | ACOU | `W:voice_inv/pdose_acoustic.py` (worker A) via `stit.dsp_features` | PARTIAL_STIT | none for Kabyle emphatics (descriptive, declared ESTIMATE) | EXISTS_UNCALIBRATED | LPC on generated speech uncalibrated |
+| Repetition / loop / continuation cues (loop score, stationarity, vowel-run excess, phone 4-gram excess; item1_type, continuation) | ACOU + REC | `~/stit-integration/examples/experimental/repetition_check.py` (candidate, outside `src/stit`); used as per-clip triage by worker B `W:weekend_dgx2/wk_triage.py` (2026-12-05); review copy `W:weekend_dgx2/review_repetition_detectors/` | LAB_ONLY (experimental) | alpha pack (`auto_eval/calib.json`, AGGREGATE.md): loop >= .75 51/60 synthetic loops, 2/2 item 1, 0/120 real + codec FP; stationarity >= .30 2/2, 0/120; vowel-run excess >= 4 2/2, 1/120 | EXISTS_UNCALIBRATED | small n, one positive file; PER not valid for Polish; OmniASR CER misses the loop; triage signal only, never a verdict |
+| Per-clip route-integrity triage (empty, <= 3 frames, cap, missing ending, extra repeats, duration ratio, calibrated PER rise; symmetric candidate-only vs reference-only net harm with item-cluster bootstrap) | REC + BOUND | worker B `W:weekend_dgx2/wk_triage.py` (2026-12-05, energy active-speech estimate, not `stit.speech_bounds`) | LAB_ONLY | ER-F smoke: Polish item-1 detected, 6 of 7 continuation pairs flagged; no real-speech negative-control calibration | EXISTS_UNCALIBRATED | candidate to move into `stit regress` (per-clip section); thresholds from the spec, not calibrated |
+| Per-token probe export | PROBE | `kab_probe_score.py --tokens-out` (two incompatible versions: worker A file/token/spans lines for P-DOSE/V-NAT; worker B flat token lines for C-MERGE); `ssl_probe_score.py` env `PROBE_TOKENS_OUT` (worker B only) | LAB_ONLY (STIT has `stit.tokens/0` and the probe runner's tokens JSONL) | — | EXISTS (forked) | schema divergence; Tamil export missing on worker A |
+
+## 4. Worker STIT versions (fingerprint = sha256 of the concatenated `src/stit/*.py`, C locale; matched against git)
+
+| worker | copy | content matches commit | label on disk | used by |
+|---|---|---|---|---|
+| A | `~/stit-integration/src` | **ff68d3d** (exact) | none (no SOURCE_COMMIT, no `stit_cli.py`, no cases/docs) | `pdose_acoustic.py`, `kab_probe_score.py` (sys.path), `kab_validate.sh` calls the missing `stit_cli.py` |
+| A | `W:ar_donor/stit_06ba2d8/src` | **06ba2d8** (exact) | directory name | `u7_common.py`, `stit_arms.sh`, `ar_split.py` |
+| A | `W:voice_inv/stit_06ba2d8/src` | 06ba2d8 + macOS `._*` resource files (no code diff) | directory name | P-DOSE / V0 tooling |
+| A, B | `~/stit-sandbox` | old pre-integration package (Nov 26) | none | nothing found in current jobs |
+| B | `~/stit-integration/src` | **440efd3** (exact) | SOURCE_COMMIT says **b48ea48** (wrong) | `jobs/stit_preflight.sh`, `jobs/stit_regress.sh`, `cpu.sh … stit_cli.py`, most regression scripts |
+| Mac | integration worktree | 986d853 (adds speech_bounds; unpushed, deployed nowhere) | git | — |
+
+Provenance: 0 of 452 (worker A) and 0 of 243 (worker B) `provenance.json` files mention STIT; registry cells from the
+Kabyle validation carry `weights_sha256: null`. The H1 real calibration records probe sha256 values.
+dgx c9eca6c9de04938e  kab_acq/kab_probe_score.py
+dgx 0fc7d71a4bc87f32  ssl_probe_score.py
+dgx 95ff5a3c75979c5d  u7_redundancy/u7_readout.py
+dgx2 51e2df008762e3b1  kab_acq/kab_probe_score.py
+dgx2 091b7283e91d4ce9  ssl_probe_score.py
+dgx2 9aaea93f8c5d1a22  u7_redundancy/u7_readout.py
+
+## 2026-12-10 — training-objective and reporting checks (integration worktree f55997f, local, deployed nowhere)
+
+| Capability | Measures | Calibration / tests | Limits | STIT status |
+|---|---|---|---|---|
+| `stit.loss_audit.trainable_objective_weights` (`case:trainable-loss-weight`) | trainable parameters that belong to the objective | synthetic test; real instance: the learned loss weight of the revision-2 trainers | name- and prefix-based: a weight with an unusual name inside the model prefix is missed | in STIT (integration branch) |
+| `stit.loss_audit.common_linear_drift` (`case:common-loss-drift`) | logged loss series moving linearly with one slope | synthetic test with negative controls (bending, diverging, short series); not yet run on the real W2 telemetry | statistical WARNING only; thresholds not calibrated on real runs | in STIT (integration branch) |
+| `stit.loss_audit.missing_report_keys` (`case:report-missing-key`) | report fields absent from the scorer's records | synthetic test; real instance: reuse table deletion column | caller must list the keys it aggregates | in STIT (integration branch) |
+
+Data-contract defects of the review already had STIT coverage: prompt cut from the target's recording
+(`stit training-contract`, relation class `continuation`, `case:replay-self-prompt`) and EOS-target trailing
+silence (`validate --profile pocket_tts_phonemic`). Twin false alarms after acquisition: `case:twin-confusion-after-acquisition`.
+The trainer-level defects (dropout synchronisation, voice dropout in the contrast pass, scope, anchor) are tested
+in this repository (`tests/test_objective3.py`): they are specific to this trainer, not reusable measurements.
+
+## 2026-12-11 — measurement code written in the UPB tree (lab-only; NONE run on a worker, none calibrated)
+
+Candidates for STIT once validated on real speech (policy: nothing here is a deciding gate before that). All under
+`experiments/r9/next/`; pure tests in `tests/`, mutation runs in `reviews/20261211_gap_cycle/` and `reviews/20261211_afternoon/`.
+
+| Capability | Measures | Calibration / tests | Limits | STIT status |
+|---|---|---|---|---|
+| Base-consonant identity next to the modifier (`identity.py`, `identity_extract.py`) | whether the realised token is the expected base class, independently of the pair probe (inter-spike window + unconstrained decode alignment; four cells) | synthetic tests and mutations; **no real-speech calibration** (needs real + copy-synthesised tokens, required distractor classes, as-if-target alignment, a held-out split) | recogniser spans are emission spikes, not acoustic boundaries; unread tokens counted apart | lab-only; EXISTS_UNCALIBRATED |
+| Exposure audit, second version (`exposure_audit2.py`) | occurrences of a held-out segment by encoder segment, in every phone field, under equivalent spellings and in declared orthography; manifest hashes | synthetic tests and mutations; real manifests tonight | cannot see the base model's pretraining data (stated in every gate result); orthographic equivalents must be declared | lab-only; candidate for `stit validate` (data-side, model-agnostic) |
+| Holdout readiness gate (`holdouts.py`) | READY / INCONCLUSIVE from probe validity, token and speaker counts, exposure, feature-level exposure, identity, minimum detectable difference | pure tests and mutations | a gate over declared evidence, not a measurement | lab-only |
+| Cross-voice accessibility verdict (`access_gate.py`) | verdict over donor and host cells net of twin false alarm; refuses without probe drift on real speech and a speaker-similarity readout | pure tests and mutations | the two prerequisite measurements do not exist for the Kabyle contrasts | lab-only; `spk_sim.py` (validated on MLS) is the instrument to reuse |
+| EOS stop-rule replay and screen (`eos_replay.py`), dump (`eos_dump.py`), adapter to the D1 fit tool (`eos_fit_adapter.py`) | exact replay of the served stop rule with censoring and rounding ambiguity; D1 labels; fit-split selection, replay-split reading | pure tests and mutations; the fit itself is the existing D1 tool, unchanged | an offline replay is a screen, not a result | lab-only; overlaps `stit regress --adaptation` (EOS calibration dimension): to be merged there after a first real run |
+| Shuffled-control audit (`shuffle_audit.py`) and control maps (`relational_shuffle.py`, `unshared_modifier.py`) | what a segment map really does to the feature vectors: true vectors kept, modifier lane retained, pair relations, collisions, spread of pair bases | pure tests and mutations on the real schema; real inventories tonight | describes the encoder's input, not what the model learnt | lab-only (encoder-specific; not a STIT candidate) |
+| Modifier path sizes (`validation/mod_norms.py`), atomic `<unk>` drift (`unk_drift.py`) | size of the lane and interaction paths of one modifier on a real checkpoint; move of the unknown row towards the marked class | arithmetic tested on small vectors; never run on a checkpoint | reading aids, not gates | lab-only |
+| Listening laboratory, human references | — | second retrieval pass recorded this morning: 8 cached, 25 link-only, 8 without, of 41 cases | no human reference is cited as evidence; licences and attribution per file | tool `tools/listening_lab`; unchanged this afternoon |
+

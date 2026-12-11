@@ -19,3 +19,18 @@
 - **STIT** (https://github.com/mynah-org/mynah-stit): check its capabilities before writing an evaluator; what exists
   for which contrast and how well calibrated: `STIT_CAPABILITY_MATRIX.md`. New measurements are validated on real
   speech with negative controls before they decide anything.
+
+## Where the measurement tools live (recovered from session notes; verify on the machine before relying on it)
+- **STIT on the workers**: a copy under `~/stit-integration/`, run as `$STAGE/cpu.sh ~/stit-integration/stit_cli.py ...`;
+  `stit capabilities --format json` lists what exists. The two workers held different STIT revisions on 2026-12-05
+  (`STIT_CAPABILITY_MATRIX.md`, section 4): record the revision in every job's provenance.
+  Helpers: `jobs/stit_preflight.sh RUN_DIR` (exit 1 = do not start), `jobs/stit_regress.sh EVAL_DIR CANDIDATE BASELINE`.
+- **STIT development**: its own repository; an integration branch (`integration/2026-12`) carries the UPB-related
+  additions that are not on its main branch yet.
+- **Listening laboratory**: `tools/listening_lab` (a small local web page over a pack of generated and reference
+  audio). Packs are built and served on worker 1 inside the lab network; the pack of 2026-12-11 is `listen_v1`.
+  No listening judgement is cited as evidence anywhere in `FINDINGS.md`.
+- **Campaign report** (9-11 December): sources in `reviews/20261211_morning/report`; it must be rebuilt after the
+  day's results are read.
+- The probe scorer differed between the two workers on 2026-12-11 (ledger OWN-41): panel readouts are done on
+  worker 1 so that one evaluator and one scorer are used.
