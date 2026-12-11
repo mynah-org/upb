@@ -173,7 +173,7 @@ def main(argv):
             if not ok:
                 for attempt in range(4):                    # the media host limits request rates: wait and retry
                     try:
-                        time.sleep(1.5 + 6 * attempt)
+                        time.sleep(5 + 15 * attempt)
                         with urllib.request.urlopen(urllib.request.Request(ref["url"], headers={"User-Agent": UA}), timeout=60) as r, open(raw, "wb") as f:
                             f.write(r.read())
                         ok = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ac", "1", "-ar", "24000", wav]).returncode == 0
@@ -192,6 +192,10 @@ def main(argv):
                     reference["path"] = wav; reference["license_normalised"] = {"CC0": "CC0-1.0", "CC0 1.0": "CC0-1.0", "Public domain": "PD", "CC BY 4.0": "CC-BY-4.0", "CC BY-SA 4.0": "CC-BY-SA-4.0",
                                                                     "CC BY 3.0": "CC-BY-3.0", "CC BY-SA 3.0": "CC-BY-SA-3.0"}.get(lic, lic)
                 target_audio = wav
+            if not ok:                                      # the recording exists on Commons (verified by its API record) but could not be fetched now: link only
+                reference = {"kind": "commons", "dataset": "Wikimedia Commons: " + ref.get("found_by", ""), "url": ref.get("page") or ref.get("url"), "license": ref.get("license") or "",
+                             "attribution": ref.get("author") or ref.get("credit") or "see the source page", "expected_pronunciation": expected, "source_file": ref["file"],
+                             "note": "not cached locally (download failed): open the source"}
             rec["reference_cached"] = bool(ok)
         prompt = prompts.get(lang) or prompts["*"]
         case = {"schema": "upb-lab-case/1", "id": cid, "version": 1, "language": lang, "language_name": w.get("language_name", lang), "kind": w.get("kind", "word"),
