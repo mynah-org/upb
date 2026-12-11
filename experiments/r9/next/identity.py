@@ -75,13 +75,19 @@ def word_error(ops: list[tuple[str, str | None]], word_index: list[int], j: int)
     return sum(ops[i][0] != "match" for i in idx) / len(idx)
 
 
+def local_error(ops: list[tuple[str, str | None]], j: int, radius: int = 3) -> float:
+    """Share of unmatched reference phones among the phones within `radius` of token j (j included)."""
+    idx = range(max(0, j - radius), min(len(ops), j + radius + 1))
+    return sum(ops[i][0] != "match" for i in idx) / len(idx)
+
+
 def class_scores(max_post: dict, classes: dict) -> dict:
     """Window score of each class = sum over its recogniser symbols of the symbol's maximum posterior in the window."""
     return {name: sum(float(max_post.get(s, 0.0)) for s in syms) for name, syms in classes.items()}
 
 
 def decide(token: dict, target: str, classes: dict, tau: float, max_word_error: float = 0.5) -> dict:
-    """`token`: {"max_post": {symbol: p}, "decode_op": op, "decode_symbol": s, "word_error": e}; `target`: a key of
+    """`token`: {"max_post": {symbol: p}, "decode_op": op, "decode_symbol": s, "word_error": e} (e = word_error or local_error); `target`: a key of
     `classes`. -> {"window_ok", "decode_ok", "identity", "rival", "word_garbled"}; identity None when a reading is missing."""
     if token.get("max_post") is None or token.get("decode_op") is None:
         return {"window_ok": None, "decode_ok": None, "identity": None, "rival": None, "word_garbled": None}

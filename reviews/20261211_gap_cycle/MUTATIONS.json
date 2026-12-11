@@ -1,0 +1,287 @@
+{
+ "schema": "upb-mutation-run/1",
+ "mutations": 35,
+ "killed": 35,
+ "results": [
+  {
+   "mutation": "intervene:ignore_length_selects_everything",
+   "file": "experiments/r9/next/intervene.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_intervene_spec.py::test_selection_exact_and_ignore_length"
+   ]
+  },
+  {
+   "mutation": "intervene:gate_range_unchecked",
+   "file": "experiments/r9/next/intervene.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_intervene_spec.py::test_invalid_specifications_are_refused[bad11]"
+   ]
+  },
+  {
+   "mutation": "intervene:unknown_keys_accepted",
+   "file": "experiments/r9/next/intervene.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_intervene_spec.py::test_invalid_specifications_are_refused[bad14]"
+   ]
+  },
+  {
+   "mutation": "intervene:out_patch_counts_as_null",
+   "file": "experiments/r9/next/intervene.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_intervene_spec.py::test_new_operations_validate_and_are_not_null"
+   ]
+  },
+  {
+   "mutation": "intervene:substitution_resubstitutes",
+   "file": "experiments/r9/next/intervene.py",
+   "result": "KILLED",
+   "by": [
+    "timeout 60 s"
+   ]
+  },
+  {
+   "mutation": "intervene:other_token_change_accepted",
+   "file": "experiments/r9/next/intervene.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_intervene_spec.py::test_check_substitution_accepts_only_the_declared_change"
+   ]
+  },
+  {
+   "mutation": "intervene:neighbours_include_target",
+   "file": "experiments/r9/next/intervene.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_intervene_spec.py::test_patch_positions_target_and_neighbours"
+   ]
+  },
+  {
+   "mutation": "intervene:guard_ignores_marker",
+   "file": "experiments/r9/next/intervene.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_intervene_spec.py::test_standard_readout_guard"
+   ]
+  },
+  {
+   "mutation": "eos:fires_at_or_above_threshold",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_a_logit_equal_to_the_threshold_does_not_fire"
+   ]
+  },
+  {
+   "mutation": "eos:triggering_frame_kept",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_stop_frame_equals_the_evaluator_loop_on_random_traces[0]"
+   ]
+  },
+  {
+   "mutation": "eos:countdown_restarts",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_stop_frame_equals_the_evaluator_loop_on_random_traces[2]"
+   ]
+  },
+  {
+   "mutation": "eos:censored_read_as_never",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_censored_trajectory_cannot_be_replayed_later_than_its_stop"
+   ]
+  },
+  {
+   "mutation": "eos:empty_counted_good",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_first_frame_fire_gives_an_empty_output_and_is_never_good"
+   ]
+  },
+  {
+   "mutation": "eos:rejected_counted_judged",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_screen_selects_on_fit_and_reads_on_replay_with_rejections_counted"
+   ]
+  },
+  {
+   "mutation": "eos:selection_ignores_early_limit",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_no_qualifying_shift_selects_nothing"
+   ]
+  },
+  {
+   "mutation": "eos:selected_on_replay_split",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_screen_selects_on_fit_and_reads_on_replay_with_rejections_counted"
+   ]
+  },
+  {
+   "mutation": "eos:energy_gap_not_checked",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_label_item_rejections_and_band"
+   ]
+  },
+  {
+   "mutation": "eos:stop_frames_uncapped",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_frame_labels_leave_a_band_and_cap_the_stop_frames"
+   ]
+  },
+  {
+   "mutation": "dump:log_cut_from_the_start",
+   "file": "experiments/r9/next/eos_dump.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_split_log_takes_the_tail_in_order_and_verifies_every_frame"
+   ]
+  },
+  {
+   "mutation": "dump:mismatch_not_checked",
+   "file": "experiments/r9/next/eos_dump.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_split_log_refuses_a_short_log_and_any_mismatch"
+   ]
+  },
+  {
+   "mutation": "identity:window_ignores_neighbours",
+   "file": "experiments/r9/next/identity.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_identity.py::test_window_is_inter_spike_clamped_and_always_holds_the_centre"
+   ]
+  },
+  {
+   "mutation": "identity:decode_reading_ignored",
+   "file": "experiments/r9/next/identity.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_identity.py::test_decide_needs_both_readings"
+   ]
+  },
+  {
+   "mutation": "identity:rival_not_compared",
+   "file": "experiments/r9/next/identity.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_identity.py::test_decide_needs_both_readings"
+   ]
+  },
+  {
+   "mutation": "identity:unvalidated_rule_used",
+   "file": "experiments/r9/next/identity.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_identity.py::test_calibration_fails_closed"
+   ]
+  },
+  {
+   "mutation": "identity:missing_condition_ignored",
+   "file": "experiments/r9/next/identity.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_identity.py::test_calibration_fails_closed"
+   ]
+  },
+  {
+   "mutation": "identity:unread_tokens_dropped_from_recall",
+   "file": "experiments/r9/next/identity.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_identity.py::test_cells_and_both_recalls"
+   ]
+  },
+  {
+   "mutation": "identity:substitution_preferred_over_match",
+   "file": "experiments/r9/next/identity.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_identity.py::test_align_ops_and_deterministic_ties"
+   ]
+  },
+  {
+   "mutation": "holdouts:twin_may_be_held_out",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_invalid_entries_are_refused[bad5]"
+   ]
+  },
+  {
+   "mutation": "holdouts:probe_position_assumed",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_probe_cells_are_checked_per_position_and_never_assumed"
+   ]
+  },
+  {
+   "mutation": "holdouts:unsearched_segment_passes",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_exposure_must_have_read_every_corpus_and_searched_every_segment"
+   ]
+  },
+  {
+   "mutation": "holdouts:twin_tokens_not_required",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_each_missing_piece_makes_it_inconclusive[path2-24-plain-twin]"
+   ]
+  },
+  {
+   "mutation": "holdouts:missing_mdd_passes",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_each_missing_piece_makes_it_inconclusive[path5-None-detectable]"
+   ]
+  },
+  {
+   "mutation": "holdouts:identity_not_required",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_each_missing_piece_makes_it_inconclusive[path3-rejected-identity]"
+   ]
+  },
+  {
+   "mutation": "twin:marked_rows_kept",
+   "file": "experiments/r9/next/build_twin_panel.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_twin_panel_excludes_marked_rows_and_tags_strata"
+   ]
+  },
+  {
+   "mutation": "twin:word_stratum_is_sentence",
+   "file": "experiments/r9/next/build_twin_panel.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_twin_panel_excludes_marked_rows_and_tags_strata"
+   ]
+  }
+ ]
+}

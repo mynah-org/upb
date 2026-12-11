@@ -109,3 +109,8 @@ def test_cells_and_both_recalls():
     assert r["cells"] == {"marked_identity": 2, "marked_other": 1, "plain_identity": 1, "plain_other": 1, "unread": 2}
     assert r["recall_probe_only"] == round(3 / 7, 4) and r["recall_probe_and_identity"] == round(2 / 7, 4)
     assert r["identity_given_marked"] == round(2 / 3, 4) and r["rivals_of_marked_other"] == {"s": 1}
+
+
+def test_local_error_window():
+    ops = [("match", "a")] * 3 + [("sub", "s"), ("del", None)] + [("match", "b")] * 3
+    assert idn.local_error(ops, 3, radius=1) == 2 / 3 and idn.local_error(ops, 0, radius=1) == 0.0 and idn.local_error(ops, 7, radius=3) == 0.25

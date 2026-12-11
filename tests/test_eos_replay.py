@@ -116,3 +116,28 @@ def test_refitted_head_logits_must_cover_every_item():
     its = items()
     s = er.screen(its, -1.0, 1, [0.0], heads={"refit": {it["id"]: [-6] * 26 + [0.0] * 60 for it in its}})
     assert s["candidates"]["refit"]["fit"]["all"]["good"] == 1
+
+
+# ------------------------------------------------------------------ eos_dump.split_log (pure part of the dump launcher)
+import eos_dump as ed  # noqa: E402
+
+
+def test_split_log_takes_the_tail_in_order_and_verifies_every_frame():
+    log = [9.0, 9.0, 9.0, -4.12345, -3.00049, -1.5, -2.25, 0.5]            # three calls of the parity probe first
+    assert ed.split_log(log, [[-4.123, -3.0, -1.5], [-2.25, 0.5]]) == [(3, 6), (6, 8)]
+    assert ed.split_log(log, []) == []
+
+
+def test_split_log_refuses_a_short_log_and_any_mismatch():
+    with pytest.raises(ValueError):
+        ed.split_log([-1.0], [[-1.0, -2.0]])
+    with pytest.raises(ValueError):
+        ed.split_log([9.0, -4.0, -3.0], [[-4.0, -3.002]])
+    with pytest.raises(ValueError):                                        # an off-by-one cut (one missing main-loop call) is seen
+        ed.split_log([-4.0, -3.0, -2.0, -1.0], [[-4.0, -3.0], [-1.0]])
+
+
+def test_a_logit_equal_to_the_threshold_does_not_fire():
+    """The evaluator's rule is strictly greater (found by the mutation run: the random traces never hit equality)."""
+    assert er.stop_frame([-1.0, -1.0], -1.0) == (2, False, False) and evaluator_loop([-1.0, -1.0], -1.0, 1, 2) == (2, False)
+    assert er.stop_frame([-3.0, -2.0], -1.0, shift=1.0) == (2, False, False)
