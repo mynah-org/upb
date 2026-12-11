@@ -1,0 +1,10 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "null",
+ "select": {
+  "segments": []
+ }
+}

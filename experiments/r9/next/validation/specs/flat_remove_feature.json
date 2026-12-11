@@ -1,0 +1,16 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "flat_v2"
+ ],
+ "name": "flat_remove_feature",
+ "select": {
+  "segments": [
+   "zˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "features": {
+  "pharyngealized": 0
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "zx_modifier_lane_zero (1a: the gated modifier-lane contribution only)",
+ "select": {
+  "segments": [
+   "zˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "modifier_scale": 0.0
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "zx_base_swap_voiceless (core of s, modifier kept: expected sˤ-like)",
+ "select": {
+  "segments": [
+   "zˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "features": {
+  "e1_voiced": 0,
+  "e2_voiced": 0
+ }
+}

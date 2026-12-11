@@ -1,0 +1,17 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "zx_wrong_modifier (labialisation instead of pharyngealisation)",
+ "select": {
+  "segments": [
+   "zˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "features": {
+  "mod_pharyngealized": 0,
+  "mod_labialized": 1
+ }
+}

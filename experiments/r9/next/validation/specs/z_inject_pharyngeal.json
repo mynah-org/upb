@@ -1,0 +1,16 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "z_inject_pharyngeal (sufficiency: the modifier added to plain z)",
+ "select": {
+  "segments": [
+   "z"
+  ],
+  "match": "ignore_length"
+ },
+ "features": {
+  "mod_pharyngealized": 1
+ }
+}

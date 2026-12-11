@@ -1,0 +1,18 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "zx_out_target (output vector of the token replaced by that of plain z; neighbours untouched)",
+ "select": {
+  "segments": []
+ },
+ "out_patch": {
+  "substitute": {
+   "zˤ": "z"
+  },
+  "positions": "target",
+  "radius": 0,
+  "alpha": 1.0
+ }
+}

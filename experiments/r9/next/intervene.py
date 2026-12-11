@@ -48,7 +48,7 @@ Specification (JSON, schema upb-intervention/1):
 `features` is applied first; the component operations act on the vector computed from the edited features.
 The atomic arm has no features: it is refused (use a derived checkpoint).
 
-usage: intervene.py SPEC.json EVALUATOR.py [evaluator arguments, must include --out, --cpe-root, --pocket-root, --phoneme-root]"""
+usage: intervene.py SPEC.json EVALUATOR.py [evaluator arguments, must include --out, --cpe-root (explicit, also when it is the evaluator's default), --pocket-root, --phoneme-root]"""
 from __future__ import annotations
 
 import hashlib
@@ -322,6 +322,16 @@ def standard_readout_guard(directory: str) -> None:
         raise RuntimeError(f"{directory} holds an intervened run: not a standard readout")
 
 
+def upbn_root(evaluator: str, cpe_root: str, phoneme_root: str, pocket_root: str) -> str | None:
+    """The directory the evaluator will import `upbn` from. It inserts, each at the front of sys.path and in this
+    order: its own directory, --cpe-root, --phoneme-root, --pocket-root; so the LAST inserted that holds the package
+    wins (standard readouts: the copy next to the evaluator; revision-5 atomic readouts: the import root)."""
+    for d in (pocket_root, phoneme_root, cpe_root, os.path.dirname(os.path.abspath(evaluator))):
+        if os.path.isfile(os.path.join(d, "upbn", "encoder.py")):
+            return os.path.abspath(d)
+    return None
+
+
 def _arg(argv: list[str], name: str) -> str:
     if name not in argv or argv.index(name) + 1 >= len(argv):
         raise SystemExit(f"the evaluator arguments must include {name}")
@@ -346,11 +356,9 @@ def main(argv: list[str]) -> int:
     if os.path.exists(out):
         print(f"{out} exists: an intervened run never reuses a directory", file=sys.stderr)
         return 6
-    # the evaluator puts these roots in front of sys.path in this order of precedence; `upbn` must come from --cpe-root
-    ahead = [os.path.abspath(_arg(rest, "--pocket-root")), os.path.abspath(_arg(rest, "--phoneme-root"))]
-    shadow = [p for p in ahead if os.path.exists(os.path.join(p, "upbn"))]
-    if shadow or not os.path.isfile(os.path.join(root, "upbn", "encoder.py")):
-        print(f"`upbn` would not be imported from --cpe-root (shadowed by {shadow})", file=sys.stderr)
+    root = upbn_root(evaluator, root, os.path.abspath(_arg(rest, "--phoneme-root")), os.path.abspath(_arg(rest, "--pocket-root")))
+    if root is None:
+        print("no `upbn` package on the evaluator's import path", file=sys.stderr)
         return 4
     os.makedirs(out)
     with open(os.path.join(out, MARKER), "w", encoding="utf-8") as f:
@@ -359,7 +367,7 @@ def main(argv: list[str]) -> int:
     sys.path.insert(0, root)
     import upbn.encoder as E
     if os.path.realpath(E.__file__) != os.path.realpath(os.path.join(root, "upbn", "encoder.py")):
-        print(f"`upbn` was imported from {E.__file__}", file=sys.stderr)
+        print(f"`upbn` was imported from {E.__file__}, the evaluator would import {root}", file=sys.stderr)
         return 4
     log, built, build = [], [], E.build_encoder
 

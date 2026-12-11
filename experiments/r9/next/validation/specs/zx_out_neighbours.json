@@ -1,0 +1,18 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "zx_out_neighbours (output vectors of the 3 neighbours on each side replaced; token untouched)",
+ "select": {
+  "segments": []
+ },
+ "out_patch": {
+  "substitute": {
+   "zˤ": "z"
+  },
+  "positions": "neighbours",
+  "radius": 3,
+  "alpha": 1.0
+ }
+}

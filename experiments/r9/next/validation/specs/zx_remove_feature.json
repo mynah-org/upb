@@ -1,0 +1,16 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "zx_remove_feature (1b: the modifier feature removed, interaction input included)",
+ "select": {
+  "segments": [
+   "zˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "features": {
+  "mod_pharyngealized": 0
+ }
+}

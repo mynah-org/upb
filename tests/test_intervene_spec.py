@@ -130,3 +130,18 @@ def test_standard_readout_guard(tmp_path):
     (tmp_path / iv.MARKER).write_text("{}")
     with pytest.raises(RuntimeError):
         iv.standard_readout_guard(str(tmp_path))
+
+
+def test_upbn_root_follows_the_evaluators_precedence(tmp_path):
+    mk = lambda d: (os.makedirs(d / "upbn"), (d / "upbn" / "encoder.py").write_text(""))       # noqa: E731
+    ev, cpe, pho, poc = (tmp_path / n for n in ("v2", "cpe", "pho", "poc"))
+    for d in (ev, cpe, pho, poc):
+        os.makedirs(d)
+    args = (str(ev / "eval.py"), str(cpe), str(pho), str(poc))
+    assert iv.upbn_root(*args) is None
+    mk(ev)
+    assert iv.upbn_root(*args) == str(ev)                                # standard readouts: next to the evaluator
+    mk(cpe)
+    assert iv.upbn_root(*args) == str(cpe)                               # an import root that holds the package wins over it
+    mk(poc)
+    assert iv.upbn_root(*args) == str(poc)                               # inserted last by the evaluator: first on the path

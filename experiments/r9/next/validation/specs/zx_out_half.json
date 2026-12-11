@@ -1,0 +1,18 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "zx_out_half (spherical half-way dose at the token)",
+ "select": {
+  "segments": []
+ },
+ "out_patch": {
+  "substitute": {
+   "zˤ": "z"
+  },
+  "positions": "target",
+  "radius": 0,
+  "alpha": 0.5
+ }
+}
