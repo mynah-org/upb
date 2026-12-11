@@ -3,6 +3,7 @@
   lab.py build SPEC.json OUT_DIR        ingest valid existing generations, attach observations, place references, render
   lab.py plan  SPEC.json OUT.jsonl      evaluator manifest rows for the cells that `build` reported missing
 SPEC: {"title", "note", "cases": [JSONL paths], "models": MODELS.json, "seed": 11, "condition": "upb_true_cfg2",
+       "listening_candidate": COLUMN (the ONE model of the simple view, chosen explicitly), "compare_model": COLUMN?, "candidate_note",
        "columns": [{"label", "model", "description", "readouts": {PANEL: {"gen": DIR, "probe": DIR?, "recognition": FILE?}}}],
        "coverage": [{"language", "status", "phenomena", "note"}]}
 A case names its panel (`panel`); a column's readout of that panel is where its cell is looked for. Pure standard library."""
@@ -16,7 +17,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import generate, labcore, observe, references, render  # noqa: E402,E401
+import generate, labcore, observe, references, render, render_simple  # noqa: E402,E401
 
 
 def build(spec_path: str, out: str) -> dict:
@@ -69,8 +70,12 @@ def build(spec_path: str, out: str) -> dict:
             c["_cells"][col["label"]] = {"file": f"audio/{name}", "meta": meta, "observations": obs}
     record = {"schema": "upb-lab-build/1", "title": spec["title"], "note": spec.get("note", ""), "built_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "spec": os.path.abspath(spec_path),
               "spec_sha256": labcore.sha256_file(spec_path), "cases": cases, "columns": cols, "coverage": spec.get("coverage") or [], "stats": stats}
-    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+    record["candidate_note"] = spec.get("candidate_note", "")
+    primary = spec.get("listening_candidate")
+    with open(os.path.join(out, "research.html"), "w", encoding="utf-8") as f:      # the detailed multi-model matrix (Advanced / Research view)
         f.write(render.page(record))
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:         # default: the Simple / Listening view when a candidate is named
+        f.write(render_simple.page(record, primary, spec.get("compare_model")) if primary else render.page(record))
     with open(os.path.join(out, "build.json"), "w", encoding="utf-8") as f:
         json.dump(record, f, ensure_ascii=False, indent=1)
     print(json.dumps(stats))

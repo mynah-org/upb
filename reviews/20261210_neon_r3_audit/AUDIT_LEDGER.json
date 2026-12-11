@@ -19,8 +19,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "856d0d2",
-  "repo_tree_digest": "c3c14254a9f0d2cb9b43d68383f56cf743c005a96a686594a0271c50b27ba60c"
+  "repo_commit": "70fe7b3",
+  "repo_tree_digest": "e5d32adc0e8fbe60105ee93e9f59fd92494d5f082d61375883cd829dba5660d0"
  },
  "revisions": {
   "r4": {
@@ -55,7 +55,11 @@
   "C6ZS",
   "C5B",
   "EXT2",
-  "C6ZA"
+  "C6ZA",
+  "REPH",
+  "XSH",
+  "REPS",
+  "XSF"
  ],
  "stage_includes": {
   "C1": [
@@ -115,6 +119,22 @@
    "LATER_ARMS"
   ],
   "C4_DONOR": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "REPH": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "XSH": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "REPS": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "XSF": [
    "R10_RELEASE",
    "LATER_ARMS"
   ]
@@ -192,6 +212,18 @@
    "R5-VALIDATION",
    "STAGE-SMOKE-C6A",
    "ARM-COMMANDS-C6ZA"
+  ],
+  "REPH": [
+   "ARM-COMMANDS-REPH"
+  ],
+  "XSH": [
+   "ARM-COMMANDS-XSH"
+  ],
+  "REPS": [
+   "ARM-COMMANDS-REPS"
+  ],
+  "XSF": [
+   "ARM-COMMANDS-XSF"
   ],
   "C4_DONOR": [
    "TESTS-WORKER-R4",
@@ -526,6 +558,26 @@
    "sources_bound": true,
    "revision": "r4",
    "path": "runs/AUDIT-EVIDENCE/arm_commands_C4_DONOR.json"
+  },
+  "ARM-COMMANDS-REPH": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_REPH.json"
+  },
+  "ARM-COMMANDS-XSH": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_XSH.json"
+  },
+  "ARM-COMMANDS-REPS": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_REPS.json"
+  },
+  "ARM-COMMANDS-XSF": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_XSF.json"
   }
  },
  "findings": [
@@ -7114,6 +7166,26 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "OWN-43",
+   "source": "own discovery",
+   "source_ref": "day plan 2026-12-11",
+   "severity": "MEDIUM",
+   "class": "process",
+   "description": "The day's training stages (REPH, XSH, REPS, XSF) have no stage smoke of their own: they reuse the option combination of C6ZH / C6ZS / C6ZF (--exclude-donor-segments with a reduced --twin-pairs list, joint scope) with seeds 2 and 3 or with sˤ as the held-out segment, and write the final checkpoint only (--save-every 1000 --no-initial-save, as the night's entries after OWN-38).",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Decision recorded before the entries were queued: a seed is not a new code path; another segment of the same option is the same code path with another value (the exclusion counts rows by substring, sˤ is a segment of the donor inventory). Each stage keeps the budget guard, the arm-command check on the pinned revision-3 sources and the ledger gate.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Each arm's training result records donor_rows_removed_excluded and excluded_segments; the readouts check their contract; a held-out arm that removed no row is invalid by its own record.",
    "auto_verify": []
   }
  ]

@@ -118,6 +118,9 @@ def main(out):
            ("Mixed23 baseline", "not shown", "", "no generation of these panels with complete provenance was found on this worker; the legacy-provenance path of the tool is ready for it")]
     spec = {"title": "UPB Listening Laboratory: focus pack 2026-12-11 (Kabyle acquisition, held-out zˤ, preservation, EOS)", "seed": 11, "condition": "upb_true_cfg2",
             "note": "Private, local. Existing generations only, each checked against its evaluator contract and checkpoint identity. Rows are selected by stated rules, failures included.",
+            "listening_candidate": "hybrid-seen", "compare_model": "hybrid-parent",
+            "candidate_note": "Hybrid encoder, 7 parent languages + Kabyle acquired in 1,000 steps (seed 1, raw weights). Chosen because it has no frame-cap failure in its standard readout (0 of 551) and the highest acquisition "
+                              "among the seed-1 arms; limits: one seed, false alarms on plain z higher than the flat arm, stopping not verified outside the readout panels, languages outside its training are exploratory.",
             "cases": [f"{out}/cases_focus_20261211.jsonl"], "models": f"{out}/models_focus_20261211.json", "columns": columns,
             "coverage": [{"language": a, "status": b, "phenomena": c, "note": d} for a, b, c, d in cov]}
     json.dump(spec, open(f"{out}/spec_focus_20261211.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

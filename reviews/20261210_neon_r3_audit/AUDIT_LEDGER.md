@@ -2,9 +2,9 @@
 
 Generated from `AUDIT_LEDGER.json` by `experiments/r9/v3/audit_ledger.py render`. Do not edit by hand.
 
-Final revision: sources digest `3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a`, repository commit `856d0d2`.
+Final revision: sources digest `3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a`, repository commit `70fe7b3`.
 
-Status counts: OPEN 0, CONFIRMED 35, PATCHED 56, VERIFIED 123, REJECTED 11, DEFERRED 34 (total 259).
+Status counts: OPEN 0, CONFIRMED 36, PATCHED 56, VERIFIED 123, REJECTED 11, DEFERRED 34 (total 260).
 
 - Stage `R10_RELEASE`: 42 blocking findings, 0 unresolved.
 - Stage `R10_READOUT`: 12 blocking findings, 1 unresolved: L3-16
@@ -25,6 +25,10 @@ Status counts: OPEN 0, CONFIRMED 35, PATCHED 56, VERIFIED 123, REJECTED 11, DEFE
 - Stage `C5B` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
 - Stage `EXT2` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
 - Stage `C6ZA` (includes LATER_ARMS, R10_RELEASE): 52 blocking findings, 0 unresolved.
+- Stage `REPH` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
+- Stage `XSH` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
+- Stage `REPS` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
+- Stage `XSF` (includes LATER_ARMS, R10_RELEASE): 43 blocking findings, 0 unresolved.
 
 ## Findings
 
@@ -289,6 +293,7 @@ Status counts: OPEN 0, CONFIRMED 35, PATCHED 56, VERIFIED 123, REJECTED 11, DEFE
 | NCR-05 | Neon checks review findings 10, 11, 14 (MEDIUM) | check | xz_run_check.py does not bind the scoring files to the generation (a token export of another run would pass); eval_contract_check.py accepts either weights, compares with the admissible count, and its cross-arm check passes on a partial overlap. | **CONFIRMED** | — |  |  | Read: confirmed. Not exploitable by today's entries (each output directory is new and written by one wrapper run), not corrected today. Mitigation: Readout directories are created by the wrapper only and refuse to exist beforehand; the wrapper's own verdict requires the panel row count separately. |
 | NCR-06 | Neon checks review findings 12, 13 (MEDIUM) | check | exposure_audit.py: equivalent spellings not covered (zʕ, retracted mark, upper case), only the first non-empty phone field scanned, orthography not scanned, manifest hashes not recorded, the base model's data not audited; the panel builder matches the segment by raw substring. | **CONFIRMED** | — |  |  | Read: confirmed. The orthography (ẓ) and the alternative G2P field of the kept donor rows were checked ad hoc (0 rows); the parents' manifest holds no pharyngeal symbol of any kind. The base model's training data is not on these machines: NOT VERIFIED, stated as such. |
 | NCR-07 | Neon checks review findings 15, 16 (MEDIUM) | readout | cap_anatomy.py classes are estimates (forced alignment over a capped recording, transcript length ratio); threshold_replay.py ignored that below the served threshold the stop frame is exact. | **PATCHED** | — | 856d0d2 |  | Read: confirmed. truncation_check.py adds the exact stop-frame screen against the aligned content end and the paired trailing-deletion check; cap_anatomy's classes stay labelled as estimates. |
+| OWN-43 | own discovery day plan 2026-12-11 (MEDIUM) | process | The day's training stages (REPH, XSH, REPS, XSF) have no stage smoke of their own: they reuse the option combination of C6ZH / C6ZS / C6ZF (--exclude-donor-segments with a reduced --twin-pairs list, joint scope) with seeds 2 and 3 or with sˤ as the held-out segment, and write the final checkpoint only (--save-every 1000 --no-initial-save, as the night's entries after OWN-38). | **CONFIRMED** | — |  |  | Decision recorded before the entries were queued: a seed is not a new code path; another segment of the same option is the same code path with another value (the exclusion counts rows by substring, sˤ is a segment of the donor inventory). Each stage keeps the budget guard, the arm-command check on the pinned revision-3 sources and the ledger gate. Mitigation: Each arm's training result records donor_rows_removed_excluded and excluded_segments; the readouts check their contract; a held-out arm that removed no row is invalid by its own record. |
 
 ## Evidence
 
@@ -347,3 +352,7 @@ Status counts: OPEN 0, CONFIRMED 35, PATCHED 56, VERIFIED 123, REJECTED 11, DEFE
 | SMOKE-R4 | run | `runs/ACQ3-SMOKE-R4FA/smoke.json` |
 | STAGE-SMOKE-C4D | peer_run | `runs/AUDIT-EVIDENCE/stage_smoke_C4D.json` |
 | ARM-COMMANDS-C4_DONOR | record | `runs/AUDIT-EVIDENCE/arm_commands_C4_DONOR.json` |
+| ARM-COMMANDS-REPH | record | `runs/AUDIT-EVIDENCE/arm_commands_REPH.json` |
+| ARM-COMMANDS-XSH | record | `runs/AUDIT-EVIDENCE/arm_commands_XSH.json` |
+| ARM-COMMANDS-REPS | record | `runs/AUDIT-EVIDENCE/arm_commands_REPS.json` |
+| ARM-COMMANDS-XSF | record | `runs/AUDIT-EVIDENCE/arm_commands_XSF.json` |

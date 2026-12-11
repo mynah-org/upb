@@ -815,6 +815,15 @@ EVIDENCE.update({
     "STAGE-SMOKE-C4D": {"kind": "peer_run", "revision": "r4", "path": "runs/AUDIT-EVIDENCE/stage_smoke_C4D.json"},
     "ARM-COMMANDS-C4_DONOR": {"kind": "record", "sources_bound": True, "revision": "r4", "path": "runs/AUDIT-EVIDENCE/arm_commands_C4_DONOR.json"}})
 STAGE_EVIDENCE[C6ZA] = ["TESTS-WORKER-R5", "R5-VALIDATION", "STAGE-SMOKE-C6A", "ARM-COMMANDS-C6ZA"]
+# day of 2026-12-11 (owner GO: 60 GPU-hours): replications and a second held-out segment. Revision 3, option combinations
+# already exercised by the stage smokes of C6ZH / C6ZS / C6ZF (held-out segment + reduced margin list) with another seed
+# or another segment of the same option: as for EXT / EXT2, the stage's own evidence is its arm-command record.
+DAY = ["REPH", "XSH", "REPS", "XSF"]
+STAGES += DAY
+for _st in DAY:
+    STAGE_INCLUDES[_st] = [R10, LATER]
+    EVIDENCE[f"ARM-COMMANDS-{_st}"] = {"kind": "record", "sources_bound": True, "path": f"runs/AUDIT-EVIDENCE/arm_commands_{_st}.json"}
+    STAGE_EVIDENCE[_st] = [f"ARM-COMMANDS-{_st}"]
 STAGE_EVIDENCE[C4D] = ["TESTS-WORKER-R4", "R4-EQUIVALENCE", "CPU-RESUME-R4", "SMOKE-R4", "STAGE-SMOKE-C4D", "ARM-COMMANDS-C4_DONOR"]
 # the same evidence seen from worker 2: its own runs are local there, worker 1's arrive under peer/ (peer_sync)
 _P = "peer/runs/"
@@ -987,6 +996,12 @@ add("NCR-06", NCR, "findings 12, 13", "MEDIUM", "check", "exposure_audit.py: equ
     "CONFIRMED", [], "Read: confirmed. The orthography (ẓ) and the alternative G2P field of the kept donor rows were checked ad hoc (0 rows); the parents' manifest holds no pharyngeal symbol of any kind. The base model's training data is not on these machines: NOT VERIFIED, stated as such.")
 add("NCR-07", NCR, "findings 15, 16", "MEDIUM", "readout", "cap_anatomy.py classes are estimates (forced alignment over a capped recording, transcript length ratio); threshold_replay.py ignored that below the served threshold the stop frame is exact.",
     "PATCHED", [], "Read: confirmed. truncation_check.py adds the exact stop-frame screen against the aligned content end and the paired trailing-deletion check; cap_anatomy's classes stay labelled as estimates.", "856d0d2")
+
+add("OWN-43", OWN, "day plan 2026-12-11", "MEDIUM", "process", "The day's training stages (REPH, XSH, REPS, XSF) have no stage smoke of their own: they reuse the option combination of C6ZH / C6ZS / C6ZF "
+    "(--exclude-donor-segments with a reduced --twin-pairs list, joint scope) with seeds 2 and 3 or with sˤ as the held-out segment, and write the final checkpoint only (--save-every 1000 --no-initial-save, as the night's entries after OWN-38).",
+    "CONFIRMED", [], "Decision recorded before the entries were queued: a seed is not a new code path; another segment of the same option is the same code path with another value (the exclusion counts rows by substring, sˤ is a segment of the donor inventory). "
+    "Each stage keeps the budget guard, the arm-command check on the pinned revision-3 sources and the ledger gate.",
+    mitigation="Each arm's training result records donor_rows_removed_excluded and excluded_segments; the readouts check their contract; a held-out arm that removed no row is invalid by its own record.")
 
 
 def _tool():

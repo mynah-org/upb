@@ -34,6 +34,14 @@ def test_build_ingests_checked_audio_resolves_the_alias_and_reports_missing_cell
     page = (tmp_path / "out" / "index.html").read_text(encoding="utf-8")
     assert "<audio" in page and "http" not in page.replace("https://example.org", "") and b["stats"] == {"cells": 3, "ingested": 1, "cached": 1, "missing": 1}
     assert lab.build(str(tmp_path / "spec.json"), str(tmp_path / "out"))["stats"]["ingested"] == 0          # second build: everything from the store
+    spec = json.loads((tmp_path / "spec.json").read_text()); spec.update(listening_candidate="m", compare_model="latest", candidate_note="n")
+    (tmp_path / "spec.json").write_text(json.dumps(spec))
+    lab.build(str(tmp_path / "spec.json"), str(tmp_path / "out"))
+    simple, research = (tmp_path / "out" / "index.html").read_text(encoding="utf-8"), (tmp_path / "out" / "research.html").read_text(encoding="utf-8")
+    assert "Listening candidate" in simple and "Text to pronounce" in simple and "NOT the text being spoken" in simple and 'href="research.html"' in simple and "<table>" in research
+    import re
+    for src in re.findall(r'src="([^"]+)"', simple):                                                    # every asset the page names exists, relative to the pack
+        assert (tmp_path / "out" / src).is_file(), src
 
 
 def test_a_readout_of_another_checkpoint_weights_or_state_is_never_used(tmp_path):
