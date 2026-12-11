@@ -171,20 +171,25 @@ def main(argv):
             raw = os.path.join(out, "refs", cid + ".source" + ext); wav = os.path.join(out, "refs", cid + ".wav")
             ok = os.path.exists(wav)
             if not ok:
-                try:
-                    with urllib.request.urlopen(urllib.request.Request(ref["url"], headers={"User-Agent": UA}), timeout=60) as r, open(raw, "wb") as f:
-                        f.write(r.read())
-                    ok = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ac", "1", "-ar", "24000", wav]).returncode == 0
-                except Exception:                           # noqa: BLE001
-                    ok = False
+                for attempt in range(4):                    # the media host limits request rates: wait and retry
+                    try:
+                        time.sleep(1.5 + 6 * attempt)
+                        with urllib.request.urlopen(urllib.request.Request(ref["url"], headers={"User-Agent": UA}), timeout=60) as r, open(raw, "wb") as f:
+                            f.write(r.read())
+                        ok = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", raw, "-ac", "1", "-ar", "24000", wav]).returncode == 0
+                        if ok:
+                            break
+                    except Exception as e:                  # noqa: BLE001
+                        rec["download_error"] = f"{type(e).__name__}: {str(e)[:80]}"
             if ok:
                 p = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", wav], capture_output=True, text=True)
                 dur = float(p.stdout.strip() or 0) or None
                 lic = ref.get("license") or ""
-                reference = {"kind": "commons", "dataset": "Wikimedia Commons: " + ref.get("found_by", ""), "url": ref.get("page") or ref.get("url"), "license": lic if lic in REDISTRIBUTABLE else lic + " (not redistributed here)",
+                free = lic in REDISTRIBUTABLE or lic.startswith(("CC BY", "CC0", "Public domain"))   # national ports (e.g. "CC BY 2.0 fr") included; NC / ND licences do not start like this... checked below
+                reference = {"kind": "commons", "dataset": "Wikimedia Commons: " + ref.get("found_by", ""), "url": ref.get("page") or ref.get("url"), "license": lic if (free and "NC" not in lic and "ND" not in lic) else lic + " (not redistributed here)",
                              "attribution": ref.get("author") or ref.get("credit") or "see the source page", "expected_pronunciation": expected, "source_file": ref["file"]}
-                if lic in REDISTRIBUTABLE:
-                    reference["path"] = wav; reference["license"] = {"CC0": "CC0-1.0", "CC0 1.0": "CC0-1.0", "Public domain": "PD", "CC BY 4.0": "CC-BY-4.0", "CC BY-SA 4.0": "CC-BY-SA-4.0",
+                if free and "NC" not in lic and "ND" not in lic:
+                    reference["path"] = wav; reference["license_normalised"] = {"CC0": "CC0-1.0", "CC0 1.0": "CC0-1.0", "Public domain": "PD", "CC BY 4.0": "CC-BY-4.0", "CC BY-SA 4.0": "CC-BY-SA-4.0",
                                                                     "CC BY 3.0": "CC-BY-3.0", "CC BY-SA 3.0": "CC-BY-SA-3.0"}.get(lic, lic)
                 target_audio = wav
             rec["reference_cached"] = bool(ok)

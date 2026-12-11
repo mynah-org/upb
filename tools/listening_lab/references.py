@@ -21,7 +21,8 @@ def place(case: dict, out_dir: str) -> dict:
         return {"present": False, "note": "no human reference recorded for this case"}
     ref["present"] = True
     p = ref.get("path")
-    if p and os.path.isfile(p) and ref.get("license") in REDISTRIBUTABLE:
+    lic = str(ref.get("license") or "")
+    if p and os.path.isfile(p) and (lic in REDISTRIBUTABLE or (lic.startswith(("CC BY", "CC0", "Public domain", "CC-BY", "PD")) and "NC" not in lic and "ND" not in lic)):
         os.makedirs(os.path.join(out_dir, "refs"), exist_ok=True)
         name = f"{case['id']}__ref{os.path.splitext(p)[1] or '.wav'}"
         shutil.copyfile(p, os.path.join(out_dir, "refs", name))
