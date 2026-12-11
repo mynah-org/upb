@@ -1,0 +1,416 @@
+#!/usr/bin/env python3
+"""Declared inference-time interventions on the phonetic encoder, run through the PINNED evaluator file unchanged.
+
+Why a launcher: the evaluator and the checkpoints are hash-pinned. This file never edits them. It imports the `upbn`
+package from the evaluator's own import root, wraps `upbn.encoder.build_encoder` so that the encoder the evaluator
+builds carries ONE declared intervention, and then executes the evaluator file with `runpy` (same process, same
+arguments). The evaluator's contract checks hash the source FILES, which are untouched, so they still pass: for that
+reason a run made here is never a standard readout. It is made unusable as one on purpose: the launcher refuses an
+existing output directory, writes the marker `INTERVENED.json` BEFORE the evaluator starts (a run killed half-way is
+still recognisable), and when the evaluator has finished replaces `results.json` by `results.intervened.json`, whose
+schema is `upb-native-eval-intervened/1` and which embeds the intervention record (the specification, its sha256, this
+file's sha256, and how many tokens were selected in every text the encoder was given). A consumer of standard
+readouts finds no `results.json` and fails closed; `standard_readout_guard` is the check such consumers call.
+
+Design decision (2026-12-11, external design review asked for a sibling evaluator instead): kept as a launcher,
+because a 560-line copy of the evaluator would need the same bit-parity proof and could drift from the pinned file,
+while this path executes the pinned generation loop literally. What the review objected to is answered by the
+marker, the distinct schema and the null-parity gate; the evaluator's own contract block is kept and is explicitly
+re-labelled `evaluator_contract_of_unintervened_sources`.
+
+An intervention changes the `front` of the encoder (the per-segment vector before layer norm, language FiLM and the
+context blocks) at the selected tokens only: everywhere else the value of the original `front` is used unchanged, so
+an intervention that selects nothing, and the null intervention, are bit-identical to no intervention (the gate
+`iv_parity.py` checks that on a real run). `front` is upstream of the context blocks and of the backbone: an effect
+here shows that the information is necessary / sufficient AT THIS SITE, not how the backbone uses it.
+
+Specification (JSON, schema upb-intervention/1):
+  name      free label
+  arms      list of encoder arms the specification is valid for (the run is refused on another arm)
+  select    {"segments": [...], "match": "exact" | "ignore_length"} or {"all": true}; segments are stress-free keys;
+            "ignore_length" also selects the geminate of a listed segment
+  features  {feature name: value} written into the selected tokens' feature vectors (names of the arm's schema:
+            schema v3 for the hybrid arms, schema v2 for the flat arm), e.g. {"mod_pharyngealized": 0}
+  modifier_scale     hybrid only: factor on the selected tokens' modifier-lane contribution
+  interaction_scale  hybrid only: factor on the selected tokens' interaction residual
+  gate               hybrid only: a number in [0, 1] replacing the selected tokens' modifier gate
+  random_vector      hybrid only: {"seed": n, "norm_like_feature": NAME}: adds to the selected tokens a fixed random
+                     direction, orthogonal to the modifier vector of NAME, with the norm that modifier's gated
+                     contribution would have on that token (control for "any perturbation of this size")
+  out_patch          second site, the encoder OUTPUT (after layer norm, language FiLM, context blocks and the final
+                     normalisation): {"substitute": {segment: segment}, "positions": "target" | "neighbours",
+                     "radius": r, "alpha": a}. The text is re-encoded with the substitution (e.g. zˤ -> z) and the
+                     output vectors are moved towards that alternative by spherical interpolation (alpha 1 = replaced)
+                     at the substituted tokens ("target") or at the tokens within r of them, the substituted ones
+                     excluded ("neighbours"). The selection of out_patch is the keys of `substitute`.
+  language           the language tag given to the encoder for every text (a registered language, or null), instead
+                     of the row's own: for cross-language accessibility cells
+`features` is applied first; the component operations act on the vector computed from the edited features.
+The atomic arm has no features: it is refused (use a derived checkpoint).
+
+usage: intervene.py SPEC.json EVALUATOR.py [evaluator arguments, must include --out, --cpe-root, --pocket-root, --phoneme-root]"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+
+SCHEMA = "upb-intervention/1"
+HYBRID = ("hybrid_v3", "hybrid_v3_shuffled")
+KEYS = {"schema", "name", "arms", "select", "features", "modifier_scale", "interaction_scale", "gate", "random_vector", "out_patch", "language", "note"}
+RESULT_SCHEMA = "upb-native-eval-intervened/1"
+MARKER = "INTERVENED.json"
+
+
+class SpecError(ValueError):
+    pass
+
+
+def validate(spec: dict) -> dict:
+    """-> the normalised specification; SpecError on anything not understood (nothing is ignored silently)."""
+    if not isinstance(spec, dict) or spec.get("schema") != SCHEMA:
+        raise SpecError(f"not a {SCHEMA} specification")
+    unknown = sorted(set(spec) - KEYS)
+    if unknown:
+        raise SpecError(f"unknown keys {unknown}")
+    if not spec.get("name") or not isinstance(spec["name"], str):
+        raise SpecError("name is required")
+    arms = spec.get("arms")
+    if not isinstance(arms, list) or not arms or any(a not in HYBRID + ("flat_v2",) for a in arms):
+        raise SpecError("arms must list hybrid_v3 / hybrid_v3_shuffled / flat_v2")
+    sel = spec.get("select")
+    if not isinstance(sel, dict):
+        raise SpecError("select is required")
+    if sel.get("all") is True:
+        if set(sel) != {"all"}:
+            raise SpecError("select.all excludes other selectors")
+        sel = {"all": True}
+    else:
+        segs, match = sel.get("segments"), sel.get("match", "exact")
+        if set(sel) - {"segments", "match"} or not isinstance(segs, list) or any(not isinstance(s, str) or not s for s in segs):
+            raise SpecError("select.segments must be a list of segment keys (an empty list selects nothing: the null intervention)")
+        if match not in ("exact", "ignore_length"):
+            raise SpecError("select.match must be exact or ignore_length")
+        sel = {"segments": list(segs), "match": match}
+    feats = spec.get("features") or {}
+    if not isinstance(feats, dict) or any(not isinstance(v, (int, float)) or isinstance(v, bool) for v in feats.values()):
+        raise SpecError("features must map feature names to numbers")
+    out = {"schema": SCHEMA, "name": spec["name"], "arms": list(arms), "select": sel, "features": {k: float(v) for k, v in sorted(feats.items())}}
+    for k in ("modifier_scale", "interaction_scale", "gate"):
+        v = spec.get(k)
+        if v is None:
+            continue
+        if not isinstance(v, (int, float)) or isinstance(v, bool):
+            raise SpecError(f"{k} must be a number")
+        if k == "gate" and not 0.0 <= v <= 1.0:
+            raise SpecError("gate must be in [0, 1]")
+        if "flat_v2" in arms:
+            raise SpecError(f"{k} exists in the hybrid arms only")
+        out[k] = float(v)
+    rv = spec.get("random_vector")
+    if rv is not None:
+        if "flat_v2" in arms or not isinstance(rv, dict) or set(rv) != {"seed", "norm_like_feature"} or not isinstance(rv["seed"], int) \
+                or isinstance(rv["seed"], bool) or not isinstance(rv["norm_like_feature"], str):
+            raise SpecError("random_vector must be {seed: int, norm_like_feature: name} and exists in the hybrid arms only")
+        out["random_vector"] = {"seed": rv["seed"], "norm_like_feature": rv["norm_like_feature"]}
+    op = spec.get("out_patch")
+    if op is not None:
+        sub = op.get("substitute") if isinstance(op, dict) else None
+        if not isinstance(op, dict) or set(op) - {"substitute", "positions", "radius", "alpha"} or not isinstance(sub, dict) or not sub \
+                or any(not isinstance(k, str) or not isinstance(v, str) or not k or not v or k == v for k, v in sub.items()):
+            raise SpecError("out_patch.substitute must map segments to different segments")
+        pos, radius, alpha = op.get("positions", "target"), op.get("radius", 0), op.get("alpha", 1.0)
+        if pos not in ("target", "neighbours") or not isinstance(radius, int) or isinstance(radius, bool) or radius < 0 or (pos == "neighbours") != (radius > 0):
+            raise SpecError("out_patch.positions is target (radius 0) or neighbours (radius >= 1)")
+        if not isinstance(alpha, (int, float)) or isinstance(alpha, bool) or not 0.0 <= alpha <= 1.5:
+            raise SpecError("out_patch.alpha must be in [0, 1.5]")
+        out["out_patch"] = {"substitute": dict(sorted(sub.items())), "positions": pos, "radius": radius, "alpha": float(alpha)}
+    if "language" in spec:
+        if spec["language"] is not None and (not isinstance(spec["language"], str) or not spec["language"]):
+            raise SpecError("language must be a language name or null")
+        out["language"] = spec["language"]
+    return out
+
+
+def spec_sha(spec: dict) -> str:
+    return hashlib.sha256(json.dumps(spec, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def is_null(spec: dict) -> bool:
+    """True when the specification cannot change any vector (no operation, or nothing selectable)."""
+    if "out_patch" in spec or "language" in spec:
+        return False
+    no_op = not spec["features"] and all(k not in spec for k in ("modifier_scale", "interaction_scale", "gate", "random_vector"))
+    return no_op or spec["select"] == {"segments": [], "match": spec["select"].get("match", "exact")}
+
+
+def selected(key: str, select: dict) -> bool:
+    """Is the stress-free segment key selected?"""
+    if select.get("all"):
+        return True
+    if key in select["segments"]:
+        return True
+    return select["match"] == "ignore_length" and key.replace("ː", "") in select["segments"]
+
+
+def token_mask(texts: list[str], segment, strip, select: dict) -> list[list[bool]]:
+    """Per text, per segment token: selected or not. `segment(text)` -> tokens with `.text`; `strip(seg)` -> (marks, key)."""
+    return [[selected(strip(tok.text)[1], select) for tok in segment(t)] for t in texts]
+
+
+def substitute_text(text: str, substitute: dict) -> str:
+    """The text with every key of `substitute` replaced (longest key first, one pass, no re-substitution)."""
+    keys = sorted(substitute, key=len, reverse=True)
+    out, i = [], 0
+    while i < len(text):
+        for k in keys:
+            if text.startswith(k, i):
+                out.append(substitute[k]); i += len(k)
+                break
+        else:
+            out.append(text[i]); i += 1
+    return "".join(out)
+
+
+def patch_positions(target: list[bool], positions: str, radius: int) -> list[bool]:
+    """Positions to patch in one text: the targets themselves, or the non-target tokens within `radius` of one."""
+    if positions == "target":
+        return list(target)
+    hit = [i for i, t in enumerate(target) if t]
+    return [not t and any(abs(i - j) <= radius for j in hit) for i, t in enumerate(target)]
+
+
+def check_substitution(keys: list[str], alt_keys: list[str], substitute: dict) -> list[bool]:
+    """-> per token: was it substituted. ValueError unless the alternative text has the same tokens except that every
+    token whose key (length mark aside) is a key of `substitute` became its image, and no other token changed."""
+    if len(keys) != len(alt_keys):
+        raise ValueError(f"substitution changed the number of segments ({len(keys)} -> {len(alt_keys)})")
+    out = []
+    for k, a in zip(keys, alt_keys):
+        base = k.replace("ː", "")
+        if base in substitute:
+            if a != k.replace(base, substitute[base], 1):
+                raise ValueError(f"segment {k!r} became {a!r}, expected the image of {base!r}")
+            out.append(True)
+        else:
+            if a != k:
+                raise ValueError(f"segment {k!r} was changed to {a!r} by the substitution")
+            out.append(False)
+    return out
+
+
+def feature_columns(spec: dict, index: dict) -> list[tuple[int, float]]:
+    missing = sorted(set(spec["features"]) - set(index))
+    if missing:
+        raise SpecError(f"features not in the arm's schema: {missing}")
+    return [(index[k], v) for k, v in spec["features"].items()]
+
+
+def install(enc, spec: dict, log: list) -> None:
+    """Make `enc` (a built UPBEncoder) apply `spec`. `log` receives one entry per featurised text."""
+    import torch
+    import torch.nn.functional as F
+    from upbn import encoder as E
+    from upbn import phonetics_v2 as v2
+    from upbn import schema_v3 as v3
+
+    if enc.arm not in spec["arms"]:
+        raise SpecError(f"the specification is for {spec['arms']}, the checkpoint's encoder is {enc.arm}")
+    hybrid = enc.arm in HYBRID
+    cols = feature_columns(spec, v3.FEATURE_INDEX if hybrid else v2.FEATURE_INDEX)
+    comp = {k: spec[k] for k in ("modifier_scale", "interaction_scale", "gate") if k in spec}
+    front_null = not cols and not comp and "random_vector" not in spec
+    featurize, front, forward = enc.featurize_texts, enc.front, enc.forward
+    keys_of = lambda t: [E._strip_stress(tok.text)[1] for tok in v2.segment_utterance(t, enc.cfg.segmenter)]   # noqa: E731
+    rv_dir = rv_col = None
+    if "random_vector" in spec:
+        name = spec["random_vector"]["norm_like_feature"]
+        a0, b0 = v3.LANES["modifier"]
+        if name not in v3.FEATURE_INDEX or not a0 <= v3.FEATURE_INDEX[name] < b0:
+            raise SpecError(f"random_vector.norm_like_feature {name!r} is not a modifier-lane feature")
+        rv_col = v3.FEATURE_INDEX[name] - a0
+        gen = torch.Generator().manual_seed(int(spec["random_vector"]["seed"]))       # its own generator: the run's random stream is untouched
+        m = enc.modifier.detach()[rv_col].float().cpu()
+        r = torch.randn(m.shape, generator=gen)
+        r = r - (r @ m) / (m @ m).clamp_min(1e-12) * m
+        rv_dir = (r / r.norm()).to(enc.modifier.device, enc.modifier.dtype)
+    if "language" in spec and spec["language"] is not None and spec["language"] not in enc.cfg.languages:
+        raise SpecError(f"language {spec['language']!r} is not registered in the encoder ({enc.cfg.languages})")
+
+    def featurize_iv(texts, languages=None, device=None, unknown_language="error"):
+        if "language" in spec:
+            languages = [spec["language"]] * len(texts)
+        pack = featurize(texts, languages, device=device, unknown_language=unknown_language)
+        pack["iv_texts"], pack["iv_languages"], pack["iv_unknown_language"] = list(texts), languages, unknown_language
+        rows = token_mask(list(texts), lambda t: v2.segment_utterance(t, enc.cfg.segmenter), E._strip_stress, spec["select"])
+        mask = torch.zeros_like(pack["seg_mask"])
+        for b, row in enumerate(rows):
+            if len(row) != int(pack["lengths"][b]):
+                raise RuntimeError("segmentation of the intervention differs from the encoder's")
+            for i, hit in enumerate(row):
+                mask[b, i] = bool(hit)
+            log.append({"text_sha256": hashlib.sha256(texts[b].encode()).hexdigest(), "segments": len(row), "selected": int(sum(row))})
+        pack["iv_mask"] = mask & pack["seg_mask"]
+        return pack
+
+    def front_iv(pack):
+        base = front(pack)
+        mask = pack.get("iv_mask")
+        if mask is None:
+            raise RuntimeError("front called on a pack that did not come from the intervened featurize_texts")
+        if front_null or not bool(mask.any()):
+            return base
+        x = pack["features"].clone()
+        for col, val in cols:
+            x[..., col] = torch.where(mask, torch.full_like(x[..., col], val), x[..., col])
+        if not hybrid:
+            new = front({**pack, "features": x})
+        else:
+            a, b = v3.LANES["modifier"]
+            core = enc.additive(torch.cat([x[..., :a], x[..., b:]], dim=-1))
+            g = torch.sigmoid(enc.mod_gate(core))
+            if "gate" in comp:
+                g = torch.full_like(g, comp["gate"])
+            mod = enc.mod_scale * ((g * x[..., a:b]) @ enc.modifier)
+            inter = enc.inter_out(F.gelu(enc.inter_in(x), approximate="tanh"))
+            new = core + comp.get("modifier_scale", 1.0) * mod + comp.get("interaction_scale", 1.0) * inter
+            if rv_dir is not None:
+                size = (enc.mod_scale * g[..., rv_col:rv_col + 1] * enc.modifier[rv_col]).norm(dim=-1, keepdim=True)
+                new = new + size * rv_dir
+        return torch.where(mask.unsqueeze(-1), new.to(base.dtype), base)
+
+    def forward_iv(pack):
+        out = forward(pack)
+        op = spec.get("out_patch")
+        if op is None:
+            return out
+        texts = pack.get("iv_texts")
+        if texts is None:
+            raise RuntimeError("forward called on a pack that did not come from the intervened featurize_texts")
+        alt_texts = [substitute_text(t, op["substitute"]) for t in texts]
+        pos = torch.zeros_like(pack["seg_mask"])
+        for b, (t, at) in enumerate(zip(texts, alt_texts)):
+            sub = check_substitution(keys_of(t), keys_of(at), op["substitute"])
+            for i, hit in enumerate(patch_positions(sub, op["positions"], op["radius"])):
+                pos[b, i] = bool(hit)
+        if not bool(pos.any()):
+            return out
+        alt_pack = featurize(alt_texts, pack["iv_languages"], device=pack["features"].device, unknown_language=pack["iv_unknown_language"])
+        alt_pack["iv_mask"] = torch.zeros_like(alt_pack["seg_mask"])                     # the alternative is encoded without front operations
+        alt = forward(alt_pack)
+        a = op["alpha"]
+        if a == 1.0:
+            mixed = alt
+        else:
+            na, nb = out.norm(dim=-1, keepdim=True).clamp_min(1e-6), alt.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+            cos = ((out / na) * (alt / nb)).sum(-1, keepdim=True).clamp(-1.0, 1.0)
+            th = torch.acos(cos)
+            near = th.abs() < 1e-4
+            s = torch.sin(th).clamp_min(1e-8)
+            mixed = torch.where(near, (1 - a) * out + a * alt, torch.sin((1 - a) * th) / s * out + torch.sin(a * th) / s * alt)
+        return torch.where(pos.unsqueeze(-1), mixed.to(out.dtype), out)
+
+    if enc.training:
+        raise RuntimeError("interventions are defined for an encoder in evaluation mode")
+    enc.featurize_texts, enc.front, enc.forward = featurize_iv, front_iv, forward_iv
+
+
+def standard_readout_guard(directory: str) -> None:
+    """For consumers of STANDARD readouts: raise if the directory was written by an intervened run."""
+    if os.path.exists(os.path.join(directory, MARKER)) or os.path.exists(os.path.join(directory, "results.intervened.json")):
+        raise RuntimeError(f"{directory} holds an intervened run: not a standard readout")
+
+
+def _arg(argv: list[str], name: str) -> str:
+    if name not in argv or argv.index(name) + 1 >= len(argv):
+        raise SystemExit(f"the evaluator arguments must include {name}")
+    return argv[argv.index(name) + 1]
+
+
+def sha256_file(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(1 << 20), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 3:
+        print(__doc__, file=sys.stderr)
+        return 2
+    spec = validate(json.load(open(argv[0], encoding="utf-8")))
+    evaluator, rest = os.path.abspath(argv[1]), argv[2:]
+    out, root = _arg(rest, "--out"), os.path.abspath(_arg(rest, "--cpe-root"))
+    if os.path.exists(out):
+        print(f"{out} exists: an intervened run never reuses a directory", file=sys.stderr)
+        return 6
+    # the evaluator puts these roots in front of sys.path in this order of precedence; `upbn` must come from --cpe-root
+    ahead = [os.path.abspath(_arg(rest, "--pocket-root")), os.path.abspath(_arg(rest, "--phoneme-root"))]
+    shadow = [p for p in ahead if os.path.exists(os.path.join(p, "upbn"))]
+    if shadow or not os.path.isfile(os.path.join(root, "upbn", "encoder.py")):
+        print(f"`upbn` would not be imported from --cpe-root (shadowed by {shadow})", file=sys.stderr)
+        return 4
+    os.makedirs(out)
+    with open(os.path.join(out, MARKER), "w", encoding="utf-8") as f:
+        json.dump({"schema": "upb-intervention-marker/1", "specification": spec, "specification_sha256": spec_sha(spec)}, f, ensure_ascii=False, indent=1)
+        f.flush(); os.fsync(f.fileno())
+    sys.path.insert(0, root)
+    import upbn.encoder as E
+    if os.path.realpath(E.__file__) != os.path.realpath(os.path.join(root, "upbn", "encoder.py")):
+        print(f"`upbn` was imported from {E.__file__}", file=sys.stderr)
+        return 4
+    log, built, build = [], [], E.build_encoder
+
+    def build_iv(cfg_json, state=None):
+        enc = build(cfg_json, state).eval()
+        install(enc, spec, log)
+        built.append(enc.arm)
+        return enc
+
+    E.build_encoder = build_iv
+    import runpy
+    sys.argv = [evaluator] + rest
+    rc = 0
+    try:
+        runpy.run_path(evaluator, run_name="__main__")
+    except SystemExit as e:
+        rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
+    res = os.path.join(out, "results.json")
+    moved = os.path.join(out, "results.intervened.json")
+    by_text: dict[str, dict] = {}
+    for e in log:
+        by_text.setdefault(e["text_sha256"], {"segments": e["segments"], "selected": e["selected"], "calls": 0})["calls"] += 1
+    evaluated = None
+    if os.path.exists(res):
+        try:
+            evaluated = json.load(open(res, encoding="utf-8"))
+        except ValueError:
+            evaluated = None
+    ok = rc == 0 and len(built) == 1 and isinstance(evaluated, dict) and evaluated.get("status") == "COMPLETE"
+    body = {"schema": "upb-intervention-run/1", "status": "COMPLETE" if ok else "FAILED",
+            "evaluator_rc": rc, "specification": spec, "specification_sha256": spec_sha(spec), "null": is_null(spec),
+            "launcher_sha256": sha256_file(os.path.abspath(__file__)), "evaluator": evaluator, "evaluator_sha256": sha256_file(evaluator),
+            "encoders_built": built, "texts": by_text, "tokens_selected_total": sum(e["selected"] for e in log)}
+    def write(path, obj):
+        with open(path + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=1); f.flush(); os.fsync(f.fileno())
+        os.replace(path + ".tmp", path)
+
+    write(os.path.join(out, "intervention.json"), body)
+    if isinstance(evaluated, dict):
+        evaluated["evaluator_schema"] = evaluated.get("schema")
+        evaluated["schema"] = RESULT_SCHEMA
+        evaluated["intervention"] = {k: body[k] for k in ("specification", "specification_sha256", "null", "launcher_sha256", "evaluator_sha256", "texts")}
+        if "contract" in evaluated:
+            evaluated["evaluator_contract_of_unintervened_sources"] = evaluated.pop("contract")
+        write(moved, evaluated)
+    if os.path.exists(res):
+        os.replace(res, os.path.join(out, "evaluator_output.unlabelled.json"))   # kept as evidence under a name no readout consumer opens
+    print(json.dumps({k: body[k] for k in ("status", "evaluator_rc", "specification_sha256", "null", "encoders_built", "tokens_selected_total")}))
+    return rc if rc else (0 if body["status"] == "COMPLETE" else 4)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

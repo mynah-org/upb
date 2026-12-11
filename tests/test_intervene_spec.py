@@ -1,0 +1,132 @@
+"""Pure-Python tests of the intervention specification and token selection (experiments/r9/next/intervene.py).
+The tensor part is tested in tests/test_intervene_torch.py (runs where torch model code may run)."""
+import os
+import sys
+from types import SimpleNamespace
+
+import pytest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "experiments", "r9", "next"))
+import intervene as iv  # noqa: E402
+
+BASE = {"schema": iv.SCHEMA, "name": "t", "arms": ["hybrid_v3"], "select": {"segments": ["zˤ"]}}
+
+
+def spec(**kw):
+    return {**BASE, **kw}
+
+
+def test_minimal_spec_is_normalised_and_null():
+    s = iv.validate(spec())
+    assert s["select"] == {"segments": ["zˤ"], "match": "exact"} and s["features"] == {}
+    assert iv.is_null(s)                                            # no operation
+
+
+def test_operation_makes_it_non_null_and_empty_selection_null_again():
+    assert not iv.is_null(iv.validate(spec(features={"mod_pharyngealized": 0})))
+    assert not iv.is_null(iv.validate(spec(interaction_scale=0)))
+    assert iv.is_null(iv.validate(spec(select={"segments": []}, features={"mod_pharyngealized": 0})))
+    assert not iv.is_null(iv.validate(spec(select={"all": True}, gate=1)))
+
+
+@pytest.mark.parametrize("bad", [
+    {"schema": "x"}, {"name": ""}, {"arms": []}, {"arms": ["atomic_fixed"]}, {"select": None}, {"select": {"all": True, "segments": ["z"]}},
+    {"select": {"segments": "z"}}, {"select": {"segments": ["z"], "match": "prefix"}}, {"select": {"segments": [""]}},
+    {"features": {"mod_pharyngealized": "0"}}, {"features": {"mod_pharyngealized": True}}, {"gate": 1.5}, {"gate": -0.1},
+    {"modifier_scale": "2"}, {"extra": 1}, {"select": {"segments": ["z"], "positions": [0]}},
+])
+def test_invalid_specifications_are_refused(bad):
+    with pytest.raises(iv.SpecError):
+        iv.validate(spec(**bad))
+
+
+def test_component_operations_are_refused_for_the_flat_arm():
+    iv.validate(spec(arms=["flat_v2"], features={"pharyngealized": 0}))
+    for k in ("modifier_scale", "interaction_scale", "gate"):
+        with pytest.raises(iv.SpecError):
+            iv.validate(spec(arms=["flat_v2"], **{k: 0.5}))
+
+
+def test_selection_exact_and_ignore_length():
+    ex, il = {"segments": ["zˤ"], "match": "exact"}, {"segments": ["zˤ"], "match": "ignore_length"}
+    assert iv.selected("zˤ", ex) and not iv.selected("zˤː", ex) and not iv.selected("z", ex)
+    assert iv.selected("zˤː", il) and iv.selected("zˤ", il) and not iv.selected("zː", il) and not iv.selected("sˤ", il)
+    assert iv.selected("anything", {"all": True})
+
+
+def test_token_mask_uses_the_stress_free_key():
+    seg = lambda t: [SimpleNamespace(text=x) for x in t.split()]               # noqa: E731
+    strip = lambda s: ("ˈ" if s.startswith("ˈ") else "", s.lstrip("ˈ"))        # noqa: E731
+    m = iv.token_mask(["a ˈzˤ z zˤː", "z"], seg, strip, {"segments": ["zˤ"], "match": "exact"})
+    assert m == [[False, True, False, False], [False]]
+
+
+def test_feature_columns_refuse_unknown_names():
+    s = iv.validate(spec(features={"mod_pharyngealized": 0, "nope": 1}))
+    with pytest.raises(iv.SpecError):
+        iv.feature_columns(s, {"mod_pharyngealized": 3})
+    assert iv.feature_columns(iv.validate(spec(features={"mod_pharyngealized": 0})), {"mod_pharyngealized": 3}) == [(3, 0.0)]
+
+
+def test_spec_hash_is_stable_under_key_order():
+    a = iv.validate(spec(features={"b": 1, "a": 0}))
+    b = iv.validate({**spec(features={"a": 0, "b": 1})})
+    assert iv.spec_sha(a) == iv.spec_sha(b) and iv.spec_sha(a) != iv.spec_sha(iv.validate(spec(features={"a": 1, "b": 1})))
+
+
+def test_new_operations_validate_and_are_not_null():
+    s = iv.validate(spec(random_vector={"seed": 3, "norm_like_feature": "mod_pharyngealized"}))
+    assert not iv.is_null(s)
+    s = iv.validate(spec(select={"segments": []}, out_patch={"substitute": {"zˤ": "z"}}))
+    assert s["out_patch"] == {"substitute": {"zˤ": "z"}, "positions": "target", "radius": 0, "alpha": 1.0} and not iv.is_null(s)
+    assert not iv.is_null(iv.validate(spec(select={"segments": []}, language=None)))
+    assert iv.validate(spec(language="kab"))["language"] == "kab"
+
+
+@pytest.mark.parametrize("bad", [
+    {"random_vector": {"seed": 1}}, {"random_vector": {"seed": True, "norm_like_feature": "x"}}, {"random_vector": {"seed": 1, "norm_like_feature": "x", "k": 1}},
+    {"out_patch": {"substitute": {}}}, {"out_patch": {"substitute": {"z": "z"}}}, {"out_patch": {"substitute": {"zˤ": "z"}, "positions": "neighbours"}},
+    {"out_patch": {"substitute": {"zˤ": "z"}, "positions": "target", "radius": 2}}, {"out_patch": {"substitute": {"zˤ": "z"}, "alpha": 2}},
+    {"out_patch": {"substitute": {"zˤ": "z"}, "site": "front"}}, {"language": ""}, {"language": 3},
+])
+def test_invalid_new_operations_are_refused(bad):
+    with pytest.raises(iv.SpecError):
+        iv.validate(spec(**bad))
+
+
+def test_random_vector_refused_for_flat():
+    with pytest.raises(iv.SpecError):
+        iv.validate(spec(arms=["flat_v2"], random_vector={"seed": 1, "norm_like_feature": "mod_pharyngealized"}))
+
+
+def test_substitute_text_is_one_pass_and_longest_first():
+    assert iv.substitute_text("azˤa zˤːi z", {"zˤ": "z"}) == "aza zːi z"
+    assert iv.substitute_text("aza zˤ", {"z": "zˤ"}) == "azˤa zˤˤ"                # the caller's check must refuse this
+    assert iv.substitute_text("ab", {"a": "b", "b": "a"}) == "ba"                 # no re-substitution
+    assert iv.substitute_text("zˤ z", {"z": "s", "zˤ": "sˤ"}) == "sˤ s"
+
+
+def test_check_substitution_accepts_only_the_declared_change():
+    sub = {"zˤ": "z"}
+    assert iv.check_substitution(["a", "zˤ", "zˤː", "z"], ["a", "z", "zː", "z"], sub) == [False, True, True, False]
+    with pytest.raises(ValueError):
+        iv.check_substitution(["a", "zˤ"], ["a"], sub)                             # token count changed
+    with pytest.raises(ValueError):
+        iv.check_substitution(["a", "zˤ"], ["a", "zˤ"], sub)                       # not substituted
+    with pytest.raises(ValueError):
+        iv.check_substitution(["a", "zˤ"], ["e", "z"], sub)                        # another token changed
+
+
+def test_patch_positions_target_and_neighbours():
+    t = [False, False, True, False, False, False, True]
+    assert iv.patch_positions(t, "target", 0) == t
+    assert iv.patch_positions(t, "neighbours", 1) == [False, True, False, True, False, True, False]
+    assert iv.patch_positions(t, "neighbours", 2) == [True, True, False, True, True, True, False]
+    assert iv.patch_positions([False] * 3, "neighbours", 3) == [False] * 3
+
+
+def test_standard_readout_guard(tmp_path):
+    iv.standard_readout_guard(str(tmp_path))
+    (tmp_path / iv.MARKER).write_text("{}")
+    with pytest.raises(RuntimeError):
+        iv.standard_readout_guard(str(tmp_path))
