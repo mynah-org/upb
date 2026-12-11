@@ -55,6 +55,16 @@ approvals file on worker 1; (3) the agent under its own Unix user, with the queu
    browser on any machine, enter the code, then `~/agent-cli/codex/codex login status`. (Alternative without a
    browser: `printenv OPENAI_API_KEY | ~/agent-cli/codex/codex login --with-api-key`.) The same on worker 1 once
    the binary is copied there (`~/agent-cli/codex`, release `rust-v0.177.1`, sha256 of the archive `e62e2d16…8186`).
+   **State 2026-12-11 22:00 UTC, worker 2**: logged in ("Logged in using ChatGPT"); the helper binary
+   `codex-code-mode-host` of the same release had to be installed beside `codex`. A read-only turn through
+   `run_agent.sh` then answered, but could not run any command: the sandbox fails with
+   `bwrap: loopback: Failed RTM_NEWADDR: Operation not permitted` (the system restricts unprivileged user
+   namespaces: `kernel.apparmor_restrict_unprivileged_userns = 1`). So Codex CANNOT yet read the repository on a
+   worker. Options, all the owner's: allow user namespaces for this binary with an AppArmor profile (system change,
+   needs sudo); or run the agent without its sandbox under a separate, unprivileged Unix user that can read the
+   checkout and call only the broker (the access control both reviews ask for anyway). Running it unsandboxed as the
+   lab user is not acceptable. The wrapper recorded this turn as COMPLETE because an answer file was written: a
+   known weakness (an agent that says it was blocked is not a failed run for the wrapper).
 2. Antigravity: not installed on the workers. Its official installer puts an ARM64 Linux binary in `~/.local/bin`
    and its sign-in prints an address to open in a browser; neither was run here (read the installer first).
 3. Approvals of plans: one line per plan in the approvals file, `<sha256>  approved by <who> on <YYYY-MM-DD>`.
