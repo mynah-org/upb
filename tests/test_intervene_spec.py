@@ -194,7 +194,7 @@ def test_every_declared_specification_validates_and_only_the_null_ones_are_null(
     import glob
     import json
     names = sorted(glob.glob(os.path.join(SPEC_DIR, "*.json")))
-    assert len(names) == 24
+    assert len(names) == 25
     for n in names:
         s = iv.validate(json.load(open(n, encoding="utf-8")))
         assert iv.is_null(s) == (os.path.basename(n) == "null.json"), n

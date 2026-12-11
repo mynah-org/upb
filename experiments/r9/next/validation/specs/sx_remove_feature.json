@@ -1,0 +1,17 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "sx_remove_feature (the modifier feature removed on sˤ, interaction input included)",
+ "select": {
+  "segments": [
+   "sˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "features": {
+  "mod_pharyngealized": 0
+ },
+ "note": "Second held-out segment: does the hybrid sˤ-held-out arm's marked rate on sˤ depend on the modifier feature, as zˤ's does?"
+}
