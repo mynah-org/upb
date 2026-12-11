@@ -86,3 +86,26 @@ def test_dump_parity_checks_prefix_and_stop():
                      idx + [{"condition": "c", "filename": "f1", "seed": 11, "file": "y"}], lambda r: [-5.0] * 8 if r["file"] == "x" else lg, -1.0, 1, 6)
     assert two["status"] == "COMPLETE" and two["served_stopped_before_cap"] == 1
     assert dc.compare({}, {}, idx, lambda r: lg, -1.0, 1, 240)["status"] == "FAILED"
+
+
+def test_strict_effect_requires_every_touched_recording_to_change(tmp_path):
+    base = ic.load(run(tmp_path, "sa", [("azˤa", b"xx"), ("izˤi", b"yy"), ("ala", b"zz")]))
+    one = ic.load(run(tmp_path, "sb", [("azˤa", b"xz"), ("izˤi", b"yy"), ("ala", b"zz")], result="results.intervened.json"))
+    r = rec({"azˤa": 1, "izˤi": 1, "ala": 0})
+    assert ic.effect(base, one, r)["status"] == "COMPLETE"                                     # the default asks for one change only
+    strict = ic.effect(base, one, r, all_touched_change=True)
+    assert strict["status"] == "FAILED" and "did not change" in strict["problems"][0]
+
+
+def test_dump_parity_checks_the_saved_states_and_the_record_set():
+    k = ("c", "f0", 11)
+    served = {k: {"frames": 3, "hit_max_frames": False}}
+    idx = [{"condition": "c", "filename": "f0", "seed": 11, "file": "x", "frames": 6}]
+    lg = [-5.0, -4.0, -3.0, -0.5, -6.0, -6.0]
+    tr = {k: [-5.0, -4.0, -3.0, -0.5]}
+    go = lambda st, index=idx: dc.compare(served, tr, index, lambda r: lg, -1.0, 1, 240, states_of=lambda r: st)      # noqa: E731
+    assert go((6, 1024, True))["status"] == "COMPLETE"
+    assert go((5, 1024, True))["status"] == "FAILED" and go((6, 1024, False))["status"] == "FAILED" and go((6, 0, True))["status"] == "FAILED"
+    assert go((6, 1024, True), [{**idx[0], "frames": 5}])["status"] == "FAILED"                     # the index disagrees with the file
+    assert go((6, 1024, True), idx + [{**idx[0], "filename": "ghost"}])["status"] == "FAILED"       # a record the served run does not hold
+    assert go((6, 1024, True), idx + idx)["status"] == "FAILED"                                     # repeated index row

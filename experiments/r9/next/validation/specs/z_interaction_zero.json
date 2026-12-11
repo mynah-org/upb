@@ -1,0 +1,14 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "z_interaction_zero (plain z with the interaction term off: the control of z_inject_pharyngeal_no_inter)",
+ "select": {
+  "segments": [
+   "z"
+  ],
+  "match": "ignore_length"
+ },
+ "interaction_scale": 0.0
+}

@@ -1,0 +1,17 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "flat_v2"
+ ],
+ "name": "flat_remove_feature_seen (flat arm, pharyngealisation removed on a TRAINED emphatic)",
+ "select": {
+  "segments": [
+   "sˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "features": {
+  "pharyngealized": 0
+ },
+ "note": "On the zˤ-held-out flat checkpoint sˤ is trained: this is the necessity test the held-out segment cannot give in the flat arm (its recall is at the floor)."
+}

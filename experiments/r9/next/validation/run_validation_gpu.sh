@@ -31,7 +31,7 @@ MIX=$OUT/rows_mixed.jsonl
 python3 - "$PANEL" "$SX" "$MIX" <<'PY'
 import json, sys
 zx = [json.loads(x) for x in open(sys.argv[1], encoding="utf-8") if x.strip()]
-sx = [r for r in (json.loads(x) for x in open(sys.argv[2], encoding="utf-8") if x.strip()) if "zˤ" not in r["ipa"] and "zˤ" not in r["prompt_ipa"]]
+sx = [r for r in (json.loads(x) for x in open(sys.argv[2], encoding="utf-8") if x.strip()) if "zˤ" not in r["ipa"] and "zˤ" not in (r.get("prompt_ipa") or "")]
 rows = zx[:4] + [r for r in sx if r["filename"] not in {x["filename"] for x in zx[:4]}][:4]
 assert len(rows) == 8 and sum("zˤ" in r["ipa"] for r in rows) == 4, "the mixed validation manifest needs 4 rows with and 4 without the segment"
 open(sys.argv[3], "w", encoding="utf-8").write("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
@@ -67,9 +67,9 @@ case "$STEP" in
     verdict "${parts[@]}" ;;
   causal)
     test -s "$BASE/kab/results.json"; cmp "$BASE/rows_mixed.jsonl" "$MIX"; parts=()
-    for s in zx_remove_feature zx_modifier_lane_zero zx_out_target zx_out_neighbours zx_random_on_marked; do
+    for s in zx_remove_feature zx_modifier_lane_zero zx_interaction_zero zx_out_target zx_out_half zx_out_neighbours zx_random_on_marked; do
       "$PY" "$N/intervene.py" "$V/specs/$s.json" "$EVAL" $(args) --out "$OUT/$s" > "$OUT/$s.log" 2>&1 || rc=$?
-      python3 "$V/iv_compare.py" effect "$BASE/kab" "$OUT/$s" "$OUT/effect_$s.json" || true
+      python3 "$V/iv_compare.py" effect "$BASE/kab" "$OUT/$s" "$OUT/effect_$s.json" --all-touched-change || true
       parts+=("$OUT/effect_$s.json")
     done
     verdict "${parts[@]}" ;;

@@ -79,6 +79,8 @@ def exposure_reasons(audit: dict | None, held_out: list[str], required_corpora=(
         if rec is None or not rec.get("rows"):
             out.append(f"exposure audit did not read {c}")
             continue
+        if rec.get("rows_without_phone_field"):
+            out.append(f"exposure audit of {c}: {rec['rows_without_phone_field']} rows without a phone field were not searched")
         for s in held_out:
             if s not in (rec.get("hits") or {}):
                 out.append(f"exposure audit of {c} did not search {s}")

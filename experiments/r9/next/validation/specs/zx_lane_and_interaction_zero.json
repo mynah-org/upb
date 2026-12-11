@@ -1,0 +1,18 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "zx_lane_and_interaction_zero (one modifier's lane contribution removed AND the interaction term off)",
+ "select": {
+  "segments": [
+   "zˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "modifier_feature_scale": {
+  "mod_pharyngealized": 0.0
+ },
+ "interaction_scale": 0.0,
+ "note": "With zx_interaction_zero: lane necessity when the interaction term cannot carry the bit."
+}

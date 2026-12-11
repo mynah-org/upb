@@ -67,6 +67,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import unicodedata
 import os
 import sys
 
@@ -107,7 +108,10 @@ def validate(spec: dict) -> dict:
             raise SpecError("select.segments must be a list of stress-free segment keys (an empty list selects nothing: the null intervention)")
         if match not in ("exact", "ignore_length"):
             raise SpecError("select.match must be exact or ignore_length")
-        sel = {"segments": list(segs), "match": match}
+        segs = [unicodedata.normalize("NFC", x) for x in segs]
+        if match == "ignore_length" and any("ː" in x for x in segs):
+            raise SpecError("with match ignore_length list the singleton: a key with a length mark would never match its singleton")
+        sel = {"segments": segs, "match": match}
     feats = spec.get("features") or {}
     if not isinstance(feats, dict) or any(not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v) for v in feats.values()):
         raise SpecError("features must map feature names to finite numbers")
@@ -238,6 +242,10 @@ def install(enc, spec: dict, log: list) -> None:
     if enc.arm not in spec["arms"]:
         raise SpecError(f"the specification is for {spec['arms']}, the checkpoint's encoder is {enc.arm}")
     hybrid = enc.arm in HYBRID
+    named = [k for k in ("features", "modifier_feature_scale", "random_vector") if spec.get(k)]
+    if enc.arm == "hybrid_v3_shuffled" and named:
+        raise SpecError(f"{named} name features of the SELECTED segment, but in the shuffled arm that segment carries another segment's vector: "
+                        "only whole-lane, interaction, gate, output-site and language operations are defined there")
     cols = feature_columns(spec, v3.FEATURE_INDEX if hybrid else v2.FEATURE_INDEX)
     comp = {k: spec[k] for k in ("modifier_scale", "interaction_scale", "gate") if k in spec}
     mfs_cols = []
@@ -360,17 +368,49 @@ def install(enc, spec: dict, log: list) -> None:
     enc.featurize_texts, enc.front, enc.forward = featurize_iv, front_iv, forward_iv
 
 
+QUARANTINE = "evaluator_output.unlabelled.json"
+
+
+def quarantine(res: str, dest: str) -> None:
+    """Move the evaluator's own result out of its standard name AND out of its standard schema: the kept file wraps
+    the original (with its sha256) under another schema, so a tool pointed at it cannot read it as a readout. An
+    unreadable result is kept byte for byte under a name that is not JSON."""
+    raw = open(res, "rb").read()
+    try:
+        body = {"schema": "upb-quarantined-evaluator-output/1", "sha256_of_original": hashlib.sha256(raw).hexdigest(), "original": json.loads(raw.decode("utf-8"))}
+    except ValueError:
+        os.replace(res, dest + ".unreadable")
+        return
+    with open(dest + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(body, f, ensure_ascii=False); f.flush(); os.fsync(f.fileno())
+    os.replace(dest + ".tmp", dest)
+    os.remove(res)
+
+
+def run_refusals(spec: dict, rest: list[str]) -> list[str]:
+    """Evaluator options an intervened run cannot be read under."""
+    r = []
+    if "--base-text-control" in rest:
+        r.append("--base-text-control generates through the parent's text path, which no intervention reaches, and its records carry no EOS trace")
+    modes = [rest[i + 1] for i, a in enumerate(rest[:-1]) if a == "--lang-mode"] + [a.split("=", 1)[1] for a in rest if a.startswith("--lang-mode=")]
+    if "language" in spec and len(modes) != 1:
+        r.append(f"a language override needs exactly one --lang-mode (got {modes}): every mode would generate the same audio under another label")
+    return r
+
+
 def standard_readout_guard(directory: str) -> None:
     """For consumers of STANDARD readouts: raise if the directory was written by an intervened run."""
-    if os.path.exists(os.path.join(directory, MARKER)) or os.path.exists(os.path.join(directory, "results.intervened.json")):
-        raise RuntimeError(f"{directory} holds an intervened run: not a standard readout")
+    names = (MARKER, "results.intervened.json", "EOS_DUMP.json", "eos_dump.json", QUARANTINE)
+    found = [n for n in names if os.path.exists(os.path.join(directory, n))]
+    if found:
+        raise RuntimeError(f"{directory} holds an intervened or head-silenced run ({found}): not a standard readout")
 
 
 def upbn_root(evaluator: str, cpe_root: str, phoneme_root: str, pocket_root: str) -> str | None:
     """The directory the evaluator will import `upbn` from. It inserts, each at the front of sys.path and in this
     order: its own directory, --cpe-root, --phoneme-root, --pocket-root; so the LAST inserted that holds the package
     wins (standard readouts: the copy next to the evaluator; revision-5 atomic readouts: the import root)."""
-    for d in (pocket_root, phoneme_root, cpe_root, os.path.dirname(os.path.abspath(evaluator))):
+    for d in (pocket_root, phoneme_root, cpe_root, os.path.dirname(os.path.realpath(evaluator))):
         if os.path.isfile(os.path.join(d, "upbn", "encoder.py")):
             return os.path.abspath(d)
     return None
@@ -401,6 +441,10 @@ def main(argv: list[str]) -> int:
     spec = validate(json.load(open(argv[0], encoding="utf-8")))
     evaluator, rest = os.path.abspath(argv[1]), argv[2:]
     out, root = _arg(rest, "--out"), os.path.abspath(_arg(rest, "--cpe-root"))
+    refused = run_refusals(spec, rest)
+    if refused:
+        print("REFUSED: " + "; ".join(refused), file=sys.stderr)
+        return 5
     if os.path.exists(out):
         print(f"{out} exists: an intervened run never reuses a directory", file=sys.stderr)
         return 6
@@ -457,6 +501,8 @@ def main(argv: list[str]) -> int:
             "evaluator_rc": rc, "specification": spec, "specification_sha256": spec_sha(spec), "null": is_null(spec),
             "launcher_sha256": sha256_file(os.path.abspath(__file__)), "evaluator": evaluator, "evaluator_sha256": sha256_file(evaluator),
             "encoders_built": built, "texts": by_text, "tokens_selected_total": sum(e.get("selected", 0) for e in log),
+            "tokens_selected_unique_texts": sum(r["selected"] for r in by_text.values()), "featurize_calls": sum(1 for e in log if "selected" in e),
+            "language_override": "language" in spec, "effective_language": spec.get("language"),
             "texts_with_patched_positions": sum(1 for r in by_text.values() if r.get("patched"))}
     def write(path, obj):
         with open(path + ".tmp", "w", encoding="utf-8") as f:
@@ -464,12 +510,12 @@ def main(argv: list[str]) -> int:
         os.replace(path + ".tmp", path)
 
     if os.path.exists(res):                              # first: no standard-named result stays in the directory, whatever happens next
-        os.replace(res, os.path.join(out, "evaluator_output.unlabelled.json"))   # kept as evidence under a name no readout consumer opens
+        quarantine(res, os.path.join(out, QUARANTINE))  # kept as evidence, under another name AND another schema
     write(os.path.join(out, "intervention.json"), body)
     if isinstance(evaluated, dict) and ok:
         evaluated["evaluator_schema"] = evaluated.get("schema")
         evaluated["schema"] = RESULT_SCHEMA
-        evaluated["intervention"] = {k: body[k] for k in ("specification", "specification_sha256", "null", "launcher_sha256", "evaluator_sha256", "texts")}
+        evaluated["intervention"] = {k: body[k] for k in ("specification", "specification_sha256", "null", "launcher_sha256", "evaluator_sha256", "texts", "language_override", "effective_language", "tokens_selected_unique_texts")}
         if "contract" in evaluated:
             evaluated["evaluator_contract_of_unintervened_sources"] = evaluated.pop("contract")
         write(moved, evaluated)

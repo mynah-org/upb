@@ -67,7 +67,7 @@ def parity(base: dict, other: dict) -> dict:
             "extra": [list(k) for k in extra][:10], "differing": diff[:10], "n_differing": len(diff)}
 
 
-def effect(base: dict, iv: dict, record: dict, min_changed: int = 1, min_untouched: int = 1) -> dict:
+def effect(base: dict, iv: dict, record: dict, min_changed: int = 1, min_untouched: int = 1, all_touched_change: bool = False) -> dict:
     A, B = base["records"], iv["records"]
     spec = record["specification"]
     per_text = "language" not in spec
@@ -95,6 +95,8 @@ def effect(base: dict, iv: dict, record: dict, min_changed: int = 1, min_untouch
         problems.append(f"{len(leaked)} recordings without a selected token changed (first: {leaked[:3]})")
     if changed < min_changed:
         problems.append(f"{changed} recordings changed, at least {min_changed} expected")
+    if all_touched_change and unchanged_selected:
+        problems.append(f"{unchanged_selected} recordings with a selected token did not change")
     if per_text and untouched < min_untouched:
         problems.append(f"{untouched} untouched recordings, at least {min_untouched} needed for the locality check to mean anything")
     ok = base["status"] == iv["status"] == "COMPLETE" and record.get("status") == "COMPLETE" and not record.get("null") and not problems
@@ -106,7 +108,7 @@ def effect(base: dict, iv: dict, record: dict, min_changed: int = 1, min_untouch
 def main(argv: list[str]) -> int:
     mode, a, b, out = argv[:4]
     A, B = load(a), load(b)
-    body = parity(A, B) if mode == "parity" else effect(A, B, json.load(open(os.path.join(b, "intervention.json"), encoding="utf-8")))
+    body = parity(A, B) if mode == "parity" else effect(A, B, json.load(open(os.path.join(b, "intervention.json"), encoding="utf-8")), all_touched_change="--all-touched-change" in argv)
     body.update({"base": a, "other": b})
     with open(out + ".tmp", "w", encoding="utf-8") as f:
         json.dump(body, f, ensure_ascii=False, indent=1); f.flush(); os.fsync(f.fileno())

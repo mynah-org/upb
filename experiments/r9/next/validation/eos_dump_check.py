@@ -13,14 +13,24 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import eos_replay as er  # noqa: E402
 
 
-def compare(served: dict, traces: dict, index: list[dict], logits_of, threshold: float, countdown: int, max_frames: int) -> dict:
-    """`served`: key -> record; `traces`: key -> served trace; `index`: dump index rows; `logits_of(row)` -> list."""
+def compare(served: dict, traces: dict, index: list[dict], logits_of, threshold: float, countdown: int, max_frames: int, states_of=None) -> dict:
+    """`served`: key -> record; `traces`: key -> served trace; `index`: dump index rows; `logits_of(row)` -> list;
+    `states_of(row)` -> (rows, columns, all finite) of the saved head inputs, checked against the logits when given."""
     dump = {(r["condition"], r["filename"], r["seed"]): r for r in index}
     problems, n = [], 0
+    if len(dump) != len(index):
+        problems.append(f"the dump index repeats a record ({len(index)} rows, {len(dump)} keys)")
+    extra = sorted(set(dump) - set(served))
+    if extra:
+        problems.append(f"{len(extra)} dump records the served run does not hold, e.g. {extra[0][1]}")
     for k, rec in served.items():
         if k not in dump:
             problems.append(f"{k[1]}: not in the dump"); continue
         lg = [float(x) for x in logits_of(dump[k])]
+        if states_of is not None:
+            rows, cols, finite = states_of(dump[k])
+            if rows != len(lg) or cols < 1 or not finite or dump[k].get("frames") != len(lg):
+                problems.append(f"{k[1]}: saved head inputs {rows} x {cols} (finite {finite}) for {len(lg)} logits"); continue
         tr = traces.get(k)
         if tr is None or len(tr) > len(lg) or any(round(a, 3) != round(b, 3) for a, b in zip(lg, tr)):
             problems.append(f"{k[1]}: the served trace is not a prefix of the dump"); continue
@@ -46,7 +56,12 @@ def main(argv):
     traces = {key(t): t["eos"] for t in map(json.loads, open(os.path.join(sd, "eos_traces.jsonl"), encoding="utf-8"))}
     index = [json.loads(x) for x in open(os.path.join(dd, "dump_index.jsonl"), encoding="utf-8") if x.strip()]
     eff = res["effective_config"]
-    body = compare(served, traces, index, lambda r: np.load(os.path.join(dd, r["file"]))["logit"].tolist(), float(eff["eos_threshold"]), int(eff["eos_countdown"]), int(eff["max_frames"]))
+
+    def states(r):
+        z = np.load(os.path.join(dd, r["file"]))["z"]
+        return (z.shape[0], z.shape[1] if z.ndim == 2 else 0, bool(np.isfinite(z).all()))
+    body = compare(served, traces, index, lambda r: np.load(os.path.join(dd, r["file"]))["logit"].tolist(), float(eff["eos_threshold"]), int(eff["eos_countdown"]), int(eff["max_frames"]),
+                   states_of=states)
     with open(out + ".tmp", "w", encoding="utf-8") as f:
         json.dump(body, f, ensure_ascii=False, indent=1); f.flush(); os.fsync(f.fileno())
     os.replace(out + ".tmp", out)

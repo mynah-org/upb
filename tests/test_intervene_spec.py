@@ -183,3 +183,80 @@ def test_arg_refuses_repeated_and_equals_forms():
     for bad in (["--out", "x", "--out", "y"], ["--out=x"], ["--cfg", "2"], ["--out"]):
         with pytest.raises(SystemExit):
             iv._arg(bad, "--out")
+
+
+# ---- completion of the final review (the evaluator, the specifications): reviews/20261211_afternoon/NEON_FINAL_PART2.md
+
+SPEC_DIR = os.path.join(os.path.dirname(__file__), "..", "experiments", "r9", "next", "validation", "specs")
+
+
+def test_every_declared_specification_validates_and_only_the_null_ones_are_null():
+    import glob
+    import json
+    names = sorted(glob.glob(os.path.join(SPEC_DIR, "*.json")))
+    assert len(names) == 24
+    for n in names:
+        s = iv.validate(json.load(open(n, encoding="utf-8")))
+        assert iv.is_null(s) == (os.path.basename(n) == "null.json"), n
+        assert os.path.basename(n)[:-5] == s["name"].split(" ")[0], n
+
+
+def test_the_base_swap_specification_gives_exactly_the_vector_of_the_voiceless_emphatic():
+    import json
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+    from upbn import schema_v3 as v3
+    spec = iv.validate(json.load(open(os.path.join(SPEC_DIR, "zx_base_swap_voiceless.json"), encoding="utf-8")))
+    vec = list(v3.segment_feature_vector("zˤ"))
+    for name, value in spec["features"].items():
+        vec[v3.FEATURE_INDEX[name]] = value
+    assert vec == list(v3.segment_feature_vector("sˤ"))             # voicing is privative in the schema: no other bit differs
+    inj = iv.validate(json.load(open(os.path.join(SPEC_DIR, "z_inject_pharyngeal.json"), encoding="utf-8")))
+    vec = list(v3.segment_feature_vector("z"))
+    for name, value in inj["features"].items():
+        vec[v3.FEATURE_INDEX[name]] = value
+    assert vec == list(v3.segment_feature_vector("zˤ"))
+
+
+def test_a_length_mark_under_ignore_length_is_refused_and_keys_are_normalised():
+    import unicodedata
+    base = {"schema": iv.SCHEMA, "name": "n", "arms": ["hybrid_v3"]}
+    with pytest.raises(iv.SpecError):
+        iv.validate({**base, "select": {"segments": ["zˤː"], "match": "ignore_length"}})
+    assert iv.validate({**base, "select": {"segments": ["zˤː"], "match": "exact"}})["select"]["segments"] == ["zˤː"]
+    nfd = unicodedata.normalize("NFD", "ã")
+    assert iv.validate({**base, "select": {"segments": [nfd]}})["select"]["segments"] == [unicodedata.normalize("NFC", nfd)]
+
+
+def test_runs_that_could_not_be_read_are_refused_before_anything_is_written():
+    plain = {"schema": iv.SCHEMA, "name": "n", "arms": ["hybrid_v3"], "select": {"segments": []}}
+    assert iv.run_refusals(plain, ["--lang-mode", "true", "--lang-mode", "null"]) == []
+    assert iv.run_refusals(plain, ["--base-text-control"])
+    for lang in ("sw", None):                                        # an explicit null tag is an override too
+        over = {**plain, "language": lang}
+        assert iv.run_refusals(over, ["--lang-mode", "true"]) == []
+        assert iv.run_refusals(over, ["--lang-mode", "true", "--lang-mode", "null"])
+        assert iv.run_refusals(over, ["--lang-mode=true", "--lang-mode", "null"])
+        assert iv.run_refusals(over, [])
+
+
+def test_the_evaluators_result_is_kept_under_another_schema_and_the_guard_sees_every_marker(tmp_path):
+    import hashlib
+    import json
+    res = tmp_path / "results.json"
+    raw = json.dumps({"schema": "upb-native-eval/2", "status": "COMPLETE", "contract": {"checks": {}}}).encode()
+    res.write_bytes(raw)
+    iv.quarantine(str(res), str(tmp_path / iv.QUARANTINE))
+    kept = json.loads((tmp_path / iv.QUARANTINE).read_text())
+    assert not res.exists() and kept["schema"] == "upb-quarantined-evaluator-output/1" and "status" not in kept
+    assert kept["sha256_of_original"] == hashlib.sha256(raw).hexdigest() and kept["original"]["schema"] == "upb-native-eval/2"
+    with pytest.raises(RuntimeError):
+        iv.standard_readout_guard(str(tmp_path))
+    bad = tmp_path / "b"; bad.mkdir(); (bad / "results.json").write_bytes(b"{not json")
+    iv.quarantine(str(bad / "results.json"), str(bad / iv.QUARANTINE))
+    assert not (bad / "results.json").exists() and (bad / (iv.QUARANTINE + ".unreadable")).read_bytes() == b"{not json"
+    for i, marker in enumerate(("EOS_DUMP.json", "eos_dump.json", "INTERVENED.json", "results.intervened.json")):
+        d = tmp_path / f"m{i}"; d.mkdir(); (d / marker).write_text("{}")
+        with pytest.raises(RuntimeError):
+            iv.standard_readout_guard(str(d))
+    clean = tmp_path / "clean"; clean.mkdir(); (clean / "results.json").write_text("{}")
+    iv.standard_readout_guard(str(clean))

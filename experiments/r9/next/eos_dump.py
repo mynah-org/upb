@@ -59,7 +59,7 @@ def main(argv: list[str]) -> int:
     if len(argv) < 2:
         print(__doc__, file=sys.stderr)
         return 2
-    evaluator, rest = os.path.abspath(argv[0]), argv[1:]
+    evaluator, rest = os.path.realpath(argv[0]), argv[1:]             # the evaluator resolves its own path before putting its directory on sys.path
     out = _arg(rest, "--out")
     if float(_arg(rest, "--eos-threshold")) < SILENCED:
         print(f"--eos-threshold must be >= {SILENCED:g} (head silenced)", file=sys.stderr)

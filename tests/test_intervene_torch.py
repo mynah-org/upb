@@ -210,3 +210,32 @@ def test_out_patch_logs_the_patched_positions_per_text():
     run(enc, ["alazˤala"]); run(enc, ["ala"])
     out = [e for e in log if "patched" in e]
     assert [(e["patched"], e["substituted"]) for e in out] == [(2, 1), (0, 0)]
+
+
+def test_feature_named_operations_are_refused_on_the_shuffled_arm():
+    """There the selected segment carries another segment's vector: a feature name of the selected segment means nothing."""
+    for kw in ({"features": {"mod_pharyngealized": 0}}, {"modifier_feature_scale": {"mod_pharyngealized": 0.0}},
+               {"random_vector": {"seed": 1, "norm_like_feature": "mod_pharyngealized"}}):
+        with pytest.raises(iv.SpecError):
+            iv.install(make("hybrid_v3_shuffled"), spec("hybrid_v3_shuffled", **kw), [])
+    iv.install(make("hybrid_v3_shuffled"), spec("hybrid_v3_shuffled", interaction_scale=0.0), [])
+
+
+def test_injection_without_the_interaction_term_is_core_plus_gated_modifier():
+    """z_inject_pharyngeal_no_inter: on plain z the front becomes core(z) + the gated pharyngeal modifier, nothing else."""
+    enc = make("hybrid_v3")
+    pack = enc.featurize_texts(["a z a"], ["kab"])
+    marked = enc.featurize_texts(["a zˤ a"], ["kab"])
+    with torch.no_grad():
+        ref = enc.front(marked)
+    a, b = v3.LANES["modifier"]
+    x = marked["features"]
+    xc = x.clone(); xc[..., a:b] = 0
+    with torch.no_grad():
+        inter = enc.inter_out(torch.nn.functional.gelu(enc.inter_in(x)))
+    iv.install(enc, iv.validate({"schema": iv.SCHEMA, "name": "t", "arms": ["hybrid_v3"], "select": {"segments": ["z"], "match": "ignore_length"},
+                                 "features": {"mod_pharyngealized": 1}, "interaction_scale": 0.0}), [])
+    with torch.no_grad():
+        got = enc.front(pack)
+    assert torch.allclose(got[0, 1], (ref - inter)[0, 1], atol=1e-5) and not torch.allclose(got[0, 1], ref[0, 1], atol=1e-4)
+    assert torch.equal(got[0, 0], ref[0, 0])

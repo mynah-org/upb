@@ -1,0 +1,18 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "z_inject_pharyngeal_no_inter (plain z gets the modifier through the modifier lane only: interaction term off on the token)",
+ "select": {
+  "segments": [
+   "z"
+  ],
+  "match": "ignore_length"
+ },
+ "features": {
+  "mod_pharyngealized": 1
+ },
+ "interaction_scale": 0.0,
+ "note": "Read on a PLAIN-z panel as a z -> zˤ conversion rate, next to z_inject_pharyngeal (interaction on) and z_interaction_zero (interaction off, no modifier)."
+}
