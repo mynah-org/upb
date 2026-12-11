@@ -15,7 +15,8 @@ def test_everything_is_held_and_unique_and_guarded():
     assert len(BY) == len(ALL) and all(e["status"] == "HELD" and e["held_reason"] for e in ALL)
     for e in ALL:
         if any(k in e["command"] for k in ("run_xz_eval.sh", "run_parent_map.sh", "run_wave2_train.sh")) or e["id"].endswith("-GATE"):
-            assert "budget_guard.py" in e["command"] and " 80 " in e["command"], e["id"]
+            # the ceiling on the command is a fallback: the guard reads the owner's authorisation file (80 h) when it is valid
+            assert "budget_guard.py" in e["command"] and (" 80 " in e["command"] or " 60 " in e["command"]), e["id"]
         if "run_acq3_train.sh" in e["command"]:
             assert e["held_reason"].startswith("LEDGER") and "audit_ledger.py gate" in e["preflight"], e["id"]
 
