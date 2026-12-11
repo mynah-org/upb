@@ -255,3 +255,30 @@ Share judged COMPLETE:
   completion rule passes these controls (complete ≥ 0.9 judged complete, truncated ≤ 0.05, under later speech too).
   Thresholds were not relaxed. The control set and the rules are a candidate STIT capability (generic completion
   assessment); UPB keeps only the EOS-head training and calibration.
+
+### 10b. The same controls on the parent languages (read 00:05 UTC; 12 recordings per language — a first look)
+Share judged complete, tolerant rule (exact rule in brackets); `measured` = recordings whose phones map.
+
+| language | measured | complete | wrong final phone | one phone missing | cut at 70 % | cut at 70 % + other speech |
+|---|---|---|---|---|---|---|
+| it | 12 | 1.00 (1.00) | 0.83 (0.00) | 0.83 (0.00) | 0.00 | 0.08 |
+| en | 12 | 0.83 (0.67) | 0.75 (0.00) | 0.67 (0.00) | 0.00 | 0.33 |
+| cs | 12 | 0.92 (0.83) | 0.75 (0.17) | 0.75 (0.00) | 0.00 | 0.25 |
+| sw | 12 | 0.83 (0.67) | 0.83 (0.00) | 0.83 (0.00) | 0.00 | 0.25 |
+| hi | 6 of 12 | 0.50 (0.17) | 0.50 | 0.50 | 0.00 | 0.00 |
+| yo | 3 of 12 | 0.33 (0.00) | 0.33 | 0.33 | 0.00 | 0.00 |
+| xh | 1 of 12 | — | — | — | — | — |
+
+- With 12 items an observed 12 of 12 still allows a true rate of 0.76; none of this is a calibration. What it shows:
+  on it / en / cs / sw the tolerant rule does what was asked of it — a wrong final phone is not a truncation (0.75-0.83
+  judged complete, against 0.00-0.17 for the exact rule) and a clean 30 % cut is never judged complete — at the
+  price, by construction, of not seeing ONE missing phone (0.67-0.83).
+- Exact final-phone recognition IS an over-restrictive proxy for content completion where the recogniser is good:
+  it rejects 17-33 % of complete recordings in en / cs / sw and every complete recording with a deviant last phone.
+- Two things still block a label: later speech makes 8-33 % of truncated items look complete (the rule must be
+  applied to the audio UP TO the candidate stop, not to the whole dump — which the prefix method of the labelling
+  tool does, and which these controls did not yet test), and hi / xh / yo / kab are not covered (phones that do not
+  map, or a recogniser that does not follow the language).
+- Next (CPU, no release depends on it): the same controls at 100+ recordings per language from the training-side
+  evaluation manifests of it / en / cs / sw; a prefix-evaluated variant of the two "other speech" controls; then, only
+  if complete ≥ 0.9 and truncated ≤ 0.05 hold with intervals, labels for those four languages only.

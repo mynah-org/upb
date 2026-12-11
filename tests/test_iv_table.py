@@ -81,3 +81,18 @@ def test_a_panel_with_only_plain_tokens_gives_the_plain_member_alone(tmp_path):
     assert r["members"]["marked"]["inventory"] == 0 and r["members"]["plain"]["inventory"] == 10
     assert r["members"]["plain"]["systems"]["inject"]["vs_reference"]["diff"] == 0.5
     assert T.main([str(panel), str(out), PAIR, f"null={tmp_path / 'a.jsonl'}"]) in (2, 6)        # refuses to overwrite / too few systems
+
+
+def test_an_export_with_a_smaller_reference_inventory_is_refused_unless_declared(tmp_path):
+    """An unfinished scoring holds fewer reference tokens: it must not shrink every system's inventory silently."""
+    panel = tmp_path / "panel.jsonl"
+    panel.write_text("".join(json.dumps({"filename": f"f{i}", "speaker": f"s{i % 15}"}) + "\n" for i in range(30)))
+    export(tmp_path / "a.jsonl", lambda i, s: 1.0); export(tmp_path / "b.jsonl", lambda i, s: 1.0)
+    rows = [x for x in (tmp_path / "b.jsonl").read_text().splitlines() if json.loads(x)["filename"] not in ("f0", "f1", "f25")]
+    (tmp_path / "b.jsonl").write_text("\n".join(rows) + "\n")
+    args = [str(panel), str(tmp_path / "o.json"), PAIR, f"a={tmp_path / 'a.jsonl'}", f"b={tmp_path / 'b.jsonl'}"]
+    assert T.main(args) == 5 and not (tmp_path / "o.json").exists()
+    assert T.main(args + ["--common-inventory"]) == 0
+    t = json.loads((tmp_path / "o.json").read_text())
+    assert t["tokens_dropped_from_the_inventory"] == 3 and t["reference_inventory_per_export"] == {"a": 30, "b": 27}
+    assert t["members"]["marked"]["inventory"] == 18 and t["members"]["plain"]["inventory"] == 9

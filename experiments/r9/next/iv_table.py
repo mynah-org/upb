@@ -17,7 +17,11 @@ Per system and member (marked, plain), all on the inventory:
 
 The rate is "judged marked at the expected position" under the intervention: modifier detection, not consonant
 identity (ledger NDR-02, NFR-14). An interval containing zero is not evidence of equivalence.
-usage: iv_table.py PANEL.jsonl OUT.json PAIR REFERENCE=TOKENS.jsonl NAME=TOKENS.jsonl [...]"""
+
+An export whose reference inventory differs from the first one's (an unfinished or partly failed scoring) would
+silently shrink the inventory of EVERY system: it is refused (exit 5) unless --common-inventory is given, and then the
+sizes per export and the number of tokens dropped are written in the table.
+usage: iv_table.py PANEL.jsonl OUT.json PAIR REFERENCE=TOKENS.jsonl NAME=TOKENS.jsonl [...] [--common-inventory]"""
 import importlib.util
 import json
 import os
@@ -99,18 +103,25 @@ def table(systems, inv, speaker, reference):
 def main(argv):
     if len(argv) < 5:
         print(__doc__, file=sys.stderr); return 2
+    common = "--common-inventory" in argv
+    argv = [a for a in argv if a != "--common-inventory"]
     panel, out_p, pair = argv[:3]
     if os.path.exists(out_p):
         print(f"{out_p} exists", file=sys.stderr); return 6
     speaker = {r["filename"]: r["speaker"] for r in (json.loads(x) for x in open(panel, encoding="utf-8") if x.strip())}
-    systems, inv, order = {}, None, []
+    systems, inv, order, sizes, union = {}, None, [], {}, {}
     for spec in argv[3:]:
         name, path = spec.split("=", 1)
         if name in systems:
             print(f"system {name} given twice", file=sys.stderr); return 2
         i, got = load(path, pair)
-        if inv is not None and len(i) != len(inv):
-            print(f"NOTE: the reference inventory of {name} has {len(i)} tokens, the common part so far {len(inv)}", file=sys.stderr)
+        sizes[name] = len(i); union.update(i)
+        if inv is not None and i != first:
+            print(f"{'NOTE' if common else 'REFUSED'}: the reference inventory of {name} ({len(i)} tokens) differs from the first export's ({len(first)})", file=sys.stderr)
+            if not common:
+                return 5
+        if inv is None:
+            first = i
         inv = i if inv is None else {k: v for k, v in inv.items() if i.get(k) == v}
         systems[name] = got; order.append(name)
     if not any(k[0] in speaker for k in inv):
@@ -119,6 +130,7 @@ def main(argv):
     if outside:
         print(f"NOTE: {len(outside)} recordings of the exports are not rows of the panel and are in no rate, e.g. {outside[:3]}", file=sys.stderr)
     res = {"schema": "upb-iv-table/1", "pair": pair, "panel": panel, "draws": X.DRAWS, "unit": "speaker", "recordings_outside_the_panel": len(outside),
+           "reference_inventory_per_export": sizes, "tokens_dropped_from_the_inventory": len(union) - len(inv),
            "reading": "judged marked at the expected position under the intervention; not consonant identity", **table(systems, inv, speaker, order[0])}
     with open(out_p, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
