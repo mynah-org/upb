@@ -275,7 +275,17 @@ def main(argv: list[str]) -> int:
                         lab = label(ids, collapse([same.get(int(b), int(b)) for b in logits.argmax(-1).tolist()], blank), len(x) / sr, e_end, mpe)
                     else:
                         mp = map_phones(phones, voc, None)
-                        lab = label_ctc(None if mp["unmapped"] else mp["ids"], torch.log_softmax(logits.float(), -1).numpy(), blank, len(x) / sr, e_end)
+                        lp = torch.log_softmax(logits.float(), -1).numpy()
+                        ids, how = (None, "stit") if mp["unmapped"] else (mp["ids"], "stit")
+                        if ids is None:                           # the probe's own mapping knows the Kabyle symbols STIT's default rules do not:
+                            ids, _, _ = to_ids(phones, voc, neutral=True)      # it merges the pair members, so their columns are merged too
+                            how = "probe_neutral"
+                            if ids is not None:
+                                import numpy as np
+                                lp = lp.copy()
+                                for member, canon in same.items():
+                                    lp[:, canon] = np.logaddexp(lp[:, canon], lp[:, member]); lp[:, member] = -1e9
+                        lab = {**label_ctc(ids, lp, blank, len(x) / sr, e_end), "phone_mapping": how}
                 it = item(row, lab)
                 if it["id"] in seen_ids:
                     raise SystemExit(f"item {it['id']} is in more than one dump: nothing is written under the final name")
