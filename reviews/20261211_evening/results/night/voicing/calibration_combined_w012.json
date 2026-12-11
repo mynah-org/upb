@@ -1,0 +1,140 @@
+{
+ "schema": "upb-voicing-calibration/1",
+ "status": "rejected",
+ "feature": "periodicity",
+ "threshold": 0.3723,
+ "pairs": {
+  "z|s": {
+   "n_voiced": 37,
+   "n_voiceless": 126,
+   "auc": 0.8894,
+   "voiced_judged_voiced": 0.6757,
+   "voiceless_judged_voiceless": 0.8889,
+   "balanced_accuracy": 0.7823
+  },
+  "zˤ|sˤ": {
+   "n_voiced": 75,
+   "n_voiceless": 35,
+   "auc": 0.7676,
+   "voiced_judged_voiced": 0.6,
+   "voiceless_judged_voiceless": 0.9429,
+   "balanced_accuracy": 0.7714
+  }
+ },
+ "reasons": [
+  "z|s: AUC 0.889, balanced accuracy 0.782",
+  "zˤ|sˤ: AUC 0.768, balanced accuracy 0.771"
+ ],
+ "fit_tokens": {
+  "voiced": 114,
+  "voiceless": 176
+ },
+ "limits": "real recordings only: no codec condition; threshold fitted on one half of the speakers, rates read on the other",
+ "all_features": {
+  "periodicity": {
+   "schema": "upb-voicing-calibration/1",
+   "status": "rejected",
+   "feature": "periodicity",
+   "threshold": 0.3723,
+   "pairs": {
+    "z|s": {
+     "n_voiced": 37,
+     "n_voiceless": 126,
+     "auc": 0.8894,
+     "voiced_judged_voiced": 0.6757,
+     "voiceless_judged_voiceless": 0.8889,
+     "balanced_accuracy": 0.7823
+    },
+    "zˤ|sˤ": {
+     "n_voiced": 75,
+     "n_voiceless": 35,
+     "auc": 0.7676,
+     "voiced_judged_voiced": 0.6,
+     "voiceless_judged_voiceless": 0.9429,
+     "balanced_accuracy": 0.7714
+    }
+   },
+   "reasons": [
+    "z|s: AUC 0.889, balanced accuracy 0.782",
+    "zˤ|sˤ: AUC 0.768, balanced accuracy 0.771"
+   ],
+   "fit_tokens": {
+    "voiced": 114,
+    "voiceless": 176
+   },
+   "limits": "real recordings only: no codec condition; threshold fitted on one half of the speakers, rates read on the other"
+  },
+  "low_ratio_db": {
+   "schema": "upb-voicing-calibration/1",
+   "status": "rejected",
+   "feature": "low_ratio_db",
+   "threshold": -8.11,
+   "pairs": {
+    "z|s": {
+     "n_voiced": 37,
+     "n_voiceless": 126,
+     "auc": 0.893,
+     "voiced_judged_voiced": 0.8108,
+     "voiceless_judged_voiceless": 0.7857,
+     "balanced_accuracy": 0.7983
+    },
+    "zˤ|sˤ": {
+     "n_voiced": 75,
+     "n_voiceless": 35,
+     "auc": 0.9211,
+     "voiced_judged_voiced": 0.8133,
+     "voiceless_judged_voiceless": 0.8571,
+     "balanced_accuracy": 0.8352
+    }
+   },
+   "reasons": [
+    "z|s: AUC 0.893, balanced accuracy 0.798",
+    "zˤ|sˤ: AUC 0.921, balanced accuracy 0.835"
+   ],
+   "fit_tokens": {
+    "voiced": 114,
+    "voiceless": 176
+   },
+   "limits": "real recordings only: no codec condition; threshold fitted on one half of the speakers, rates read on the other"
+  },
+  "combined": {
+   "schema": "upb-voicing-calibration/1",
+   "status": "rejected",
+   "feature": "combined",
+   "threshold": 0.24027,
+   "pairs": {
+    "z|s": {
+     "n_voiced": 37,
+     "n_voiceless": 126,
+     "auc": 0.9028,
+     "voiced_judged_voiced": 0.8378,
+     "voiceless_judged_voiceless": 0.8413,
+     "balanced_accuracy": 0.8396
+    },
+    "zˤ|sˤ": {
+     "n_voiced": 75,
+     "n_voiceless": 35,
+     "auc": 0.9036,
+     "voiced_judged_voiced": 0.7733,
+     "voiceless_judged_voiceless": 0.8857,
+     "balanced_accuracy": 0.8295
+    }
+   },
+   "reasons": [
+    "z|s: AUC 0.903, balanced accuracy 0.840",
+    "zˤ|sˤ: AUC 0.904, balanced accuracy 0.830"
+   ],
+   "fit_tokens": {
+    "voiced": 114,
+    "voiceless": 176
+   },
+   "limits": "real recordings only: no codec condition; threshold fitted on one half of the speakers, rates read on the other"
+  }
+ },
+ "combined_weights": {
+  "periodicity": 0.9900081396278857,
+  "low_ratio_db": 0.009991860372114336
+ },
+ "half_window_s": 0.12,
+ "real_tokens": 1801
+}

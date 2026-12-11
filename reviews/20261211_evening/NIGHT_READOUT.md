@@ -60,3 +60,49 @@ Reading (exploratory; every sentence needs the calibrated rule before it is a fi
   that produces another sound.
 - Removing the modifier lane gives the decoding profile of real plain z (0.87 as z, 13 marked): the intervention
   yields a plain z, not a damaged token.
+
+## 3. Sufficiency on plain z — hybrid zˤ-held-out arm, plain-twin panel (read 22:30 UTC)
+111 plain z tokens (84 speakers) in sentences without any emphatic; all scored in every cell.
+
+| intervention on plain z | judged marked | paired difference from the untouched run |
+|---|---|---|
+| none (through the launcher) | 0.036 [0.009, 0.075] | — |
+| pharyngeal feature injected | 0.486 [0.396, 0.584] | +0.451 [0.359, 0.549] |
+| injected, interaction term off | 0.477 [0.392, 0.570] | +0.441 [0.355, 0.533] |
+| norm-matched random vector added | 0.027 [0.000, 0.061] | −0.009 [−0.028, 0.000] |
+
+Recogniser decoding of the same tokens (exploratory): decoded as z 0.955 untouched, 0.84 injected, 0.82 injected
+without interaction, 0.91 with the random vector.
+- **Sufficiency SUPPORTED** by the rule written before: injecting the feature on a plain z, in sentences with no
+  emphatic, makes about half the tokens judged marked; a random vector of the same size does nothing. The interaction
+  term is not needed for it. The rate (0.49) is below the held-out zˤ rate in emphatic sentences (0.73): the feature
+  alone does not give all of it (context, or the scorer's expectation of z at that position, may account for the rest).
+- Together with section 1: on this arm the pharyngeal feature in the modifier lane is necessary and sufficient for
+  the probe's "marked" verdict at the token. This is a statement about one acquisition seed of one parent and about
+  the probe's verdict, not about consonant identity.
+
+## 4. Voicing: an acoustic rule that FAILED its calibration, and what its scores show (exploratory)
+`experiments/r9/next/voicing.py`: periodicity and low-band energy of the consonant window. Calibrated on real
+recordings (z, zˤ voiced; s, sˤ voiceless; threshold on half the speakers, rates on the other half): the best
+variant (two-feature score, window ±0.12 s) reaches AUC 0.90 / 0.90 and balanced accuracy 0.84 / 0.83 on z|s and
+zˤ|sˤ; the gate is 0.90 and 0.85. **Status: rejected** (three window widths were tried on the same report half; no
+further tuning). No voicing statement is licensed tonight.
+The uncalibrated scores, share of tokens above the fitted threshold (real: z 0.78, zˤ 0.81, s 0.20, sˤ 0.15):
+
+| system | zˤ tokens | plain z tokens |
+|---|---|---|
+| hybrid seen | 0.94 | 0.88 |
+| hybrid held-out, seed 1 | 0.87 | 0.88 |
+| hybrid held-out, seed 2 | 0.63 | 0.71 |
+| hybrid held-out, seed 3 | 0.61 | 0.61 |
+| hybrid parent | 0.65 | 0.79 |
+| flat held-out | 0.81 | 0.83 |
+| hybrid held-out seed 1, modifier lane removed | 0.79 | 0.83 |
+| hybrid held-out seed 1, random vector added | 0.69 | 0.88 |
+
+Reading (exploratory, two uncalibrated readings that agree): seeds 2 and 3 score lower on zˤ, where the recogniser
+decodes s for 11 and 22 tokens — but their PLAIN z tokens score lower too (0.71, 0.61 on 24 tokens), and seed 1
+shows no loss with the lane at full strength (0.87, against 0.79 with the lane removed). So what looks like
+devoicing follows the SEED, not the modifier: it does not support "the modifier lane disturbs voicing", and it
+agrees with the science review's reading (`review/NEON_SCIENCE_REVIEW3.md`, point 1): the interference hypothesis
+is not licensed by seed 1. The lane-removal cells on seeds 2 and 3 (queued) are the direct test.

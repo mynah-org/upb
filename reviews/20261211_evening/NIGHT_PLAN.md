@@ -131,3 +131,22 @@ zˤ mechanism does not carry sˤ (the claim stays on zˤ). 57 tokens: wide inter
 Not run tonight, by decision: new training variants (D), other modifiers (E: no calibrated probe cell exists for
 length, labialisation, palatalisation, aspiration, nasalisation or retroflexion in these panels — the capability
 matrix is the prerequisite), new data.
+
+### Corrections to the sweep's reading rules after the science review (22:40 UTC, before any sweep result)
+- The interference hypothesis is NOT licensed by seed 1 (its marked tokens are decoded as z as often as the seen
+  arm's; no token decoded as s). The sweep is therefore read as a description of the dose-response, and
+  **"trade-off supported" cannot be declared from the recogniser's decoding alone**: weakening the pharyngeal lane
+  moves the audio towards a plain z, which a recogniser without pharyngealised symbols decodes as z more often
+  whatever happened to the base consonant. The acoustic voicing rule failed its calibration, so no independent
+  reading exists tonight: the strongest verdict available is "pattern consistent with a trade-off (exploratory)".
+- Selection objective, fixed now: on the selection half, the strength with the highest "marked AND decoded as z";
+  ONE strength is then read on the report half (not "some strength"). The marked-rate loss is read with its paired
+  interval too: "within 0.1" requires the interval's lower end above −0.1, not the point estimate.
+- Scaling changes the share of the core after the front normalisation (the lane is larger than the core: 5.28
+  against 3.51), and strengths other than 0 and 1 were never seen in training (the random vector costs 0.17 on its
+  own): a change of decoding with strength cannot be attributed to "pharyngeal interference" without the untrained-
+  modifier cell (`zx_wrong_modifier`, in the extended block) and is reported next to it.
+- Cells added: lane removal and half strength on seed 2 (every held-out seed now has both). Not added tonight:
+  replacement by a norm-matched random vector at each strength, scaling on plain z, copy-synthesis of real
+  recordings (the ceiling of the decoding on codec audio): listed as the controls a trade-off claim still needs.
+- The split by speaker leaves about 75 tokens per half and sentences may repeat across halves: stated limits.
