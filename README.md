@@ -4,6 +4,8 @@ Research code and records for a shared phonetic backbone for speech synthesis: o
 phonetic capabilities from real speech, keeps them, composes them into combinations it was never trained on, and
 reuses them across languages and voices, without extra inference-time modules or per-language models.
 
+Repository: https://github.com/mynah-org/upb · Licence: MIT for the original code (`LICENSE`, `THIRD_PARTY.md`).
+
 Status: research. Nothing here is a released model. Results are stated with their evidence class in `FINDINGS.md`.
 
 ## Architecture in one paragraph
@@ -33,6 +35,7 @@ Everything that loads weights, audio or data runs on the lab machines through jo
 | `docs/INDEX.md` | all detailed documentation |
 
 ## Related projects
+- No weights, audio or datasets are in this repository (`docs/reproducibility.md`).
 - **mynah-s2s** — composable speech-to-speech runtime (https://github.com/mynah-org/mynah-s2s). It does not contain UPB.
 - **STIT** — speech training integrity and evaluation toolkit (https://github.com/mynah-org/mynah-stit); UPB's
   measurements are built on it or are candidates to move into it (`docs/evaluation.md`).

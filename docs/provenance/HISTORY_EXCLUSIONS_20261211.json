@@ -1,0 +1,2467 @@
+{
+ "schema": "upb-history-exclusions/1",
+ "note": "Paths removed from the PUBLISHED history on 2026-12-11 (generated audio, small checkpoints, source-snapshot archives, one tool log listing directories of a development machine). Nothing else was changed. The unfiltered history is kept locally by the owner (a git bundle and the former nested checkout). Commit ids changed from the first affected commit on: COMMIT_MAP_20261211.tsv maps every original id to its published id; records written before the migration cite the original ids.",
+ "rule": [
+  "*.wav",
+  "*.safetensors",
+  "*.tar.gz",
+  "reviews/20261204_g2p_cleanroom_review/out/codex_run.log"
+ ],
+ "directories": {
+  "artifacts/campaign_20261130": 4,
+  "artifacts/campaign_20261130/generated_mimi_intervention/wav": 128,
+  "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav": 64,
+  "artifacts/campaign_20261130/generated_stop_voicing/wav": 64,
+  "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav": 32,
+  "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav": 120,
+  "artifacts/campaign_20261130/generated_vowel_quality/wav": 32,
+  "artifacts/campaign_20261130/isolated_quantity_ceiling/wav": 32,
+  "artifacts/campaign_20261130/mini_stop_checkpoints_d_seed20261130": 2,
+  "artifacts/campaign_20261130/mini_stop_checkpoints_g_seed20261130": 2,
+  "reviews/20261204_g2p_cleanroom_review/out": 1,
+  "reviews/20261205_consolidation/evidence/source_snapshots": 5,
+  "reviews/20261205_consolidation/evidence/source_snapshots/g2p-code-phon-060": 2
+ },
+ "files": [
+  {
+   "git_blob": "1e47bb83725b157d600ebe451c446e434516a4b9",
+   "bytes": 57440,
+   "path": "artifacts/campaign_20261130/framewise_atomic.safetensors"
+  },
+  {
+   "git_blob": "adcd1e72f7620948214dfa60882e6701201e120d",
+   "bytes": 56136,
+   "path": "artifacts/campaign_20261130/framewise_factorized.safetensors"
+  },
+  {
+   "git_blob": "bbe0d5fb49a3fc098b4c40842ecc30f1f383feb8",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_long_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "fad440137d5c9f76edcebabbf0baafa75d988513",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_long_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "3ee4e83d2cd0f1475b8b758bbc13520d42f0bce9",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_long_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "d9735cdd96bc88611a54e01e47b721c86552a069",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_long_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "71774ec74f0c7a4ba1e152d33e18e087a07d515d",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_long_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "d41e6306e18f2262288865eef7e4de9023c9e1b3",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_long_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "a2ba87153002b681a0a4d9e792a228acef8b666f",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_long_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "be3200e0c63c227ad5824df20734e692f2c2b3af",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_long_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "93f5fba37094708a791cb4604f23191af63a55a3",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_short_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "8da7193369f5f5fdd4918154ef6dda874e90bc1b",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_short_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "c3e6cca0989faa0e7c1f973badcd7d149a187961",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_short_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "3f53adfc30c14eb16383aabfc15f082c70d77858",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_short_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "b66bd10a3287b775bd5292de71a5daa44674f6af",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_short_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "1b10506cc5bd237817c67a5e754f16df160c01ca",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_short_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "6073d3a20d7a905e1970a063fe73214c432f8afa",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_short_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "ca75c98cae4b0c2620e7ead9cead8d7072c55a8e",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_b_short_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "914628c048b3f17cb312f751d85181a83c510281",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_long_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "6ac920df99ab8b09beb4325ed0e73d12704a2ded",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_long_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "ec1c958f1dec4fd0912049aa1e5f7f773a94d466",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_long_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "a861cfc65a5207f92b7261c20f76a1ff194a612c",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_long_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "f84f84f931fac1a69953b8fdd31ae4a06d0dd5c2",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_long_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "68ec7dff09d7cc33e8510384ed1d5e183428ea08",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_long_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "a04716f586361a804b89b517bf68be5689ea1eab",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_long_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "6ed646df130d4b709e39ca489833bbf5026a4905",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_long_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "574b580169b217d9a6d26e2ad1217f38715b3212",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_short_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "fbb939cd0f3499ae7c446c44bd45440500fce07c",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_short_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "f15513f9433006a692cbe5a2f9841d0bd73637d0",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_short_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "e651f906f43f81216acc7fa70e3eced50f5a71d5",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_short_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "1ff2878023a04421ec9254be1801214a54167829",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_short_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "f9fd1e629b326a4cda465c22dccbe8081ff787c9",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_short_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "3b2ce09bf4b34bb8dba02679e1651a2be6382abb",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_short_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "4c3ba2a92fee08d1591a4ea69a7590de697ec485",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_m_short_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "cf0bfada49a0ec3636e1cb24dbf931ed39f216f3",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_long_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "d828a0f397775316cdf69a905d96e837a98a5492",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_long_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "8dbc9c876cd0330e1ab2dc9443a51672a523c09c",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_long_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "df5603873dcc3bb29bd2ae5d849bf4f6f6aeb8c2",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_long_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "f95bd8910b84ff3d5744b0f3616997e505ed6541",
+   "bytes": 99884,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_long_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "0e4bc61ffd9a74f7238de9e5d3403e8dcd1c9329",
+   "bytes": 99884,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_long_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "b6a061c91410b0675b8cdf8b13bcf6a0e8d01810",
+   "bytes": 84524,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_long_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "d6a4cb2b6cb69fda874e4b52c1385f10880fe082",
+   "bytes": 84524,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_long_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "c911033e1f06ae53793fd47194925b7059123c1b",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_short_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "8903e6a95dc6794114da4e88d04cd749e23f3702",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_short_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "85d1b1583916fa52b4a14d151b38ac2b3532d349",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_short_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "6a52dde2c9db383e3a5e820a915d0c5df7fcc9f8",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_short_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "d39757e36090e7f688096569040c14aa98338705",
+   "bytes": 88364,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_short_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "f37ec2625c9b9f85d17d616141c6fd1b3b03955c",
+   "bytes": 88364,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_short_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "faac1c580785ff4b7be873fd8891f8051fb3de3c",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_short_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "d17e47373e2c85d092689a9dcfc5ff1acb50920c",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_s_short_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "b02e8cd367f325385754a2dd774f822d051ce897",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_long_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "1c670500b72828844a95b7cdb34bc1182af264f7",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_long_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "0985d545b89c858ae1eb327eb0e99254003fd22a",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_long_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "75de4bca6a610db6df7622adcdf6044c2e32410c",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_long_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "46f82507b238f49eb232e7ade267f05b497944f8",
+   "bytes": 99884,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_long_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "0fb1e7ff380e6264c583d04afe1e368248fd9c9d",
+   "bytes": 99884,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_long_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "73b4bd410d827f3cf07de9620e55497864b1c2e6",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_long_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "e2e5020eb5ee336c139f1a28ce9ef8b063b222fe",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_long_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "a5dc0a6401d7f17a81185bfae4bdee84f661c8f8",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_short_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "1051fdb03ad26935f254877c38a3e5f585b2a616",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_short_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "31cd2cdcb09634d9a5fca2489ca38b5f9dc308af",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_short_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "24a57771a8ca5908bc6b533b27a57afd7893b7e1",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_short_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "2b700f5ea2dca5b5f1a4ba9610ea06e78bbbde2d",
+   "bytes": 99884,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_short_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "4f1dcb0c988e682e5be603a2c5586413fda47c01",
+   "bytes": 99884,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_short_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "b10cf23d7bea269d726c7724f61c6ab31bea8288",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_short_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "8c205723a2b5bebadaa2eb2234548b7b92f84823",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/alba_t_short_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "0c1383086e9bd1c20602d7a9362761986f19f747",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_long_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "f2c89772f6d9e31d0c5bc64600b555bb2507a256",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_long_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "75e733f68730c8f88031f511703102abadf3e092",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_long_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "57b9768985d3d88dec01f59d4b0fdcc5a9c64e8c",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_long_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "6809b7500da61c6e9b61384b990dfee43e782215",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_long_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "868905a1fb0a07559916937afc2d1fbe7a7cf048",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_long_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "c1da9b8a3786cb2c31f0c64d9f10fd7824424372",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_long_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "e33bf9b450c5fd451764c9f2bd4a5b5697fd6fb6",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_long_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "b0ca4588e1fb1a585ca4577fc88e8909103f0301",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_short_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "ae24cd0164a52c8a74f3919e716ebe781cf33e48",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_short_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "4d759de4ad4244bede3babb8bcb73bbde344e794",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_short_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "288bc183fb901b43428b3b89a051b96e1590994e",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_short_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "d64c136c77ba2e08c7526e39aa346126c033e45c",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_short_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "56239c8ed8257da28102e9be7b16d25946e10605",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_short_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "7be5558dcd5a091ee47719da3cce7e82d1cc7021",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_short_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "9e69508aac0b7e276fa011a1cbadbd73007bd781",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_b_short_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "de5a90b23d1486b662d226104f0c2daef88c6e00",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_long_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "02e7dfd7137f47de855f1b8b93d759749ada96fb",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_long_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "dfb787c61562d9be51f15f50268dc43a422232c1",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_long_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "125d5684c9b8b68b7a62ecd36372e5a8e5ce8f16",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_long_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "fd136f5214a6ea8f7c0a57479c913aeaeafeae0a",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_long_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "ee12c70aca74bd1c2ae117868619dc583833ca05",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_long_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "959ee17eee961221675ee80a76fc33ec9fdbbbe4",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_long_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "ead17dc75b7ee15b37fb17550ad438b33dcd04d9",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_long_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "a7e9fd8fd2200840890248589230085e94e72faf",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_short_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "c5e892bcf552f2bab60b8a440be2e56af270e741",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_short_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "b0360f42fbe115654cd37c3411d44145ff075741",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_short_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "b6f6663d0a9b4642b049df86aadc98b5dab18740",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_short_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "829138ff9dde4b104a9044e893af19eb935e1f09",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_short_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "f85958d86d312f8aef37e7dc876fe422141a0a1a",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_short_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "eb8e5fc0b3772a3c1dc9bcf7c57daa295d24a329",
+   "bytes": 38444,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_short_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "e80dc3ee575541d1c34102ebe6b74859259e1915",
+   "bytes": 38444,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_m_short_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "08d06a8a0341fffd23034a8bfd5b3446bd4e6099",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_long_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "fb56ffd75cbe3d3955359827e85b44051c05f7fa",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_long_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "a39606db9e68653a79240237b3f7035f47c82505",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_long_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "998f1f0d5b9b6313f6ea6608b019b0c74458bd92",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_long_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "69968beb1e857480aa8485f94cfe12939fda533c",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_long_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "3d9f3cb0abc655be81f19cec7a6e19bf32e53a20",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_long_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "3693502aef29a0ba6a137db91609d036a949c542",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_long_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "4ce0c020c94f889df492cc12ab93d22f96bd1472",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_long_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "44850be41c3a4f5a0311c682780d942ee104eaf9",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_short_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "2e696a96079647ed7a72d17d506eb0fb515e46ea",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_short_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "268c73cd4cbccbfdb0faeaf2640c627aaa32f5f6",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_short_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "4f06aab627cec5a53319bd259ef60d6ab3755fdc",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_short_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "90c66fe22d1db96230309c0752e17c4dabcceb99",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_short_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "13abc6b3cdf5db666dace876a88009a5543400c9",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_short_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "c5cac70804783349f66a2290609457d503d6c48f",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_short_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "336d1a8aaa2e14265c1eba3ee18192e87c5f7112",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_s_short_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "ade443cd99f7111e0f7f6c068bf309236c211019",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_long_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "4887b72da95712b7b18c5d1315b47d40795881cb",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_long_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "6ef37d5e6509585d387046279d5144fdd6a7c55d",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_long_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "e9762817ffcfa49a564b30e8fbb06360355543a2",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_long_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "811a29349d46b78190de65de96e67c176afc4465",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_long_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "4971f0654f825e593605508d414d15391b208729",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_long_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "155ed9e0a8cad64e2df3e60f3f53a02fedde16b7",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_long_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "ea5eb1329e79169ebeffb7c45e197e8f4379c101",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_long_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "d495ff7912615cbb1b4dbe50ed73762fb4603861",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_short_s11_control_duplicate.wav"
+  },
+  {
+   "git_blob": "9b1b3b1413641fae95f6d91b5986ebb2157dba6a",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_short_s11_target_duplicate.wav"
+  },
+  {
+   "git_blob": "3025c760f7d892a89b91c6e07f23268d0f35ec59",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_short_s29_control_duplicate.wav"
+  },
+  {
+   "git_blob": "d341dd9444be1a8464c76f36a454c54c0a496906",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_short_s29_target_duplicate.wav"
+  },
+  {
+   "git_blob": "8bbcd8392c0f9a87b262f3b6e1dab42005906896",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_short_s47_control_duplicate.wav"
+  },
+  {
+   "git_blob": "b21b688b9b39bdabac153d087e18bb95cebbd4ed",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_short_s47_target_duplicate.wav"
+  },
+  {
+   "git_blob": "ee805bb2921112dbef8d08b81518091b5cf0cc8f",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_short_s71_control_duplicate.wav"
+  },
+  {
+   "git_blob": "b079b7fd4d05e4ab8aab84c52ff251b843d2d5c0",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_mimi_intervention/wav/vctk_t_short_s71_target_duplicate.wav"
+  },
+  {
+   "git_blob": "7cfb637cae7526aeffb49f8e21da0e4e001fee89",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_b_long_s11.wav"
+  },
+  {
+   "git_blob": "70667301a959fa459bf0b44572b2044801f7114c",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_b_long_s29.wav"
+  },
+  {
+   "git_blob": "6e2deff7d9d28ce7d9230a1dc724e56bcd63e5ae",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_b_long_s47.wav"
+  },
+  {
+   "git_blob": "1f51e44940110588f3d32395176caa0439484411",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_b_long_s71.wav"
+  },
+  {
+   "git_blob": "afeefa6dd7c8f312179db8239e7db9f65aca72f6",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_b_short_s11.wav"
+  },
+  {
+   "git_blob": "9f3d24cdbd7a68407eecf0e609f485378775064a",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_b_short_s29.wav"
+  },
+  {
+   "git_blob": "7e0dae93a19ccfc4cf126ae67d8dab8323b6552f",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_b_short_s47.wav"
+  },
+  {
+   "git_blob": "1fb7cf61c66e6487504c83db1750a7ba60d943e6",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_b_short_s71.wav"
+  },
+  {
+   "git_blob": "99057439366da6cfe874e23d03db0d16b9648319",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_m_long_s11.wav"
+  },
+  {
+   "git_blob": "8ca7e2dd0baaf0b102453a1dec6b183959623486",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_m_long_s29.wav"
+  },
+  {
+   "git_blob": "737a927bf664f7f404adcab1b3c95a0144ffad15",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_m_long_s47.wav"
+  },
+  {
+   "git_blob": "68ba7d0ea8f588d2455b3fdb732470395dabc754",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_m_long_s71.wav"
+  },
+  {
+   "git_blob": "35e7cbccf0bac4ef5cc5b01d77d9beeae4941c25",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_m_short_s11.wav"
+  },
+  {
+   "git_blob": "dbc4ce3affa84a2b2084b3fa9d62f6d342b29e0c",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_m_short_s29.wav"
+  },
+  {
+   "git_blob": "0d808c9a0701b8a2c3a630f1b196a87e87ee81a4",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_m_short_s47.wav"
+  },
+  {
+   "git_blob": "b4b7d183b6ff78506cf5d993ded3864895f139af",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_m_short_s71.wav"
+  },
+  {
+   "git_blob": "0973e43b9dfc525bbc8c7393a171927c74c82120",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_s_long_s11.wav"
+  },
+  {
+   "git_blob": "b6a5f7ae92c7cdd9f3e6d7c0efcb58fe44135d30",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_s_long_s29.wav"
+  },
+  {
+   "git_blob": "944a147c424e7ad8d76471b33f1acc77dbbc9d20",
+   "bytes": 96044,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_s_long_s47.wav"
+  },
+  {
+   "git_blob": "c8972fc3d404fdd8dec30dd781105fe226d873e2",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_s_long_s71.wav"
+  },
+  {
+   "git_blob": "4315973c414560920d5df9f016eec3872d5e4cf5",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_s_short_s11.wav"
+  },
+  {
+   "git_blob": "195879e0b7491a0b81cb7f91b2f2d7a1231861fc",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_s_short_s29.wav"
+  },
+  {
+   "git_blob": "49529863807e634f6bad9ed4ef96b209063ae287",
+   "bytes": 84524,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_s_short_s47.wav"
+  },
+  {
+   "git_blob": "90f264d34910244db59bbc6bc0c934aba2b0f778",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_s_short_s71.wav"
+  },
+  {
+   "git_blob": "bd4d30358255a4a8ba154ba0807884542c2dd804",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_t_long_s11.wav"
+  },
+  {
+   "git_blob": "ace4f6c014d59276708cf1ca0d1892a5b0382990",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_t_long_s29.wav"
+  },
+  {
+   "git_blob": "27943a6380515132ae972eb62b8ac0aa4e456877",
+   "bytes": 96044,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_t_long_s47.wav"
+  },
+  {
+   "git_blob": "a63795f91ff54ede37e517c750b19ee15071d408",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_t_long_s71.wav"
+  },
+  {
+   "git_blob": "f92eb91592285e54f9aad81bea30e4b3b6c3f6b0",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_t_short_s11.wav"
+  },
+  {
+   "git_blob": "24510f672e1d15967582428c44d3c8b23c864518",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_t_short_s29.wav"
+  },
+  {
+   "git_blob": "ce21fc188394af388055baa1b2db6b5c9283d167",
+   "bytes": 96044,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_t_short_s47.wav"
+  },
+  {
+   "git_blob": "86aadd0f423737b9330e4322e1acb6d3110cfe9e",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/alba_t_short_s71.wav"
+  },
+  {
+   "git_blob": "6a8d5de3779e4f8a521bf4f0ed4e32864c2832b0",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_b_long_s11.wav"
+  },
+  {
+   "git_blob": "f3788da8d68691cd415f25d08c1122f0e15d924e",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_b_long_s29.wav"
+  },
+  {
+   "git_blob": "d6e9a6896335527db32ef022d56a4e2da352915e",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_b_long_s47.wav"
+  },
+  {
+   "git_blob": "241b2a3a46d77d0c628183f7d772ad19f1a6717e",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_b_long_s71.wav"
+  },
+  {
+   "git_blob": "b183103aacb81ebbbb0f6e11efa3dce7546668b6",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_b_short_s11.wav"
+  },
+  {
+   "git_blob": "31d39d9b3e01632613b46bb059f062ec3a5ca594",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_b_short_s29.wav"
+  },
+  {
+   "git_blob": "888cc38a119652c95b2f762c01349aeca5c6abf1",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_b_short_s47.wav"
+  },
+  {
+   "git_blob": "5018772fb0a87cf1a6cc96b6d38c7c4efdc8677a",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_b_short_s71.wav"
+  },
+  {
+   "git_blob": "7ef6169478d5cd1ff8dcc4a3fef6eba47d2b1313",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_m_long_s11.wav"
+  },
+  {
+   "git_blob": "09980d5fc6d811b11be88fa73ca2280ecb6647e1",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_m_long_s29.wav"
+  },
+  {
+   "git_blob": "7e508a033eb8a724c2b0118fca2d1a7b44421fd1",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_m_long_s47.wav"
+  },
+  {
+   "git_blob": "66e64ea38866b01e6f3cb4463d9d634ab5786574",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_m_long_s71.wav"
+  },
+  {
+   "git_blob": "f8e112cbdff81c5f610aff7079811a7696e802cc",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_m_short_s11.wav"
+  },
+  {
+   "git_blob": "70618c314d58fdfaa45a922808d3a67c5684cc23",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_m_short_s29.wav"
+  },
+  {
+   "git_blob": "c51630a0b07624a3f51e51b2944e6bcd45b768d6",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_m_short_s47.wav"
+  },
+  {
+   "git_blob": "c9fe32057532b794d613c67792a7f20d2bad3da5",
+   "bytes": 34604,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_m_short_s71.wav"
+  },
+  {
+   "git_blob": "746d4aa6de0c92f0fb119ab9cf40c114ef8defce",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_s_long_s11.wav"
+  },
+  {
+   "git_blob": "77b27e6504d63ef17fa75aff341e54e566a8e35c",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_s_long_s29.wav"
+  },
+  {
+   "git_blob": "44102c7044f574f1eea8de37b062fd4f20fd3e82",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_s_long_s47.wav"
+  },
+  {
+   "git_blob": "aebc59fb48deef1c162bc4e9437747646fe17435",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_s_long_s71.wav"
+  },
+  {
+   "git_blob": "20a0a73508b3d480be7ec195daefbec4f520c3ba",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_s_short_s11.wav"
+  },
+  {
+   "git_blob": "fa005508c93d4d56f6afa2f9b0db41d219675eae",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_s_short_s29.wav"
+  },
+  {
+   "git_blob": "863678ff0a8f17cead57c490c868d05c51d36f1a",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_s_short_s47.wav"
+  },
+  {
+   "git_blob": "22f7d94d76267c71cfc64b77a863efb6b05dd40b",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_s_short_s71.wav"
+  },
+  {
+   "git_blob": "10216e1216ab8f0638aa31e15cb739bb3c7b63a1",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_t_long_s11.wav"
+  },
+  {
+   "git_blob": "50f62915797b7b489b610997bc28ab9af69c45ac",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_t_long_s29.wav"
+  },
+  {
+   "git_blob": "4ac558c91a719f8d66d950b16b9109a97721c890",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_t_long_s47.wav"
+  },
+  {
+   "git_blob": "0acfe734b09ff8f6853d70a77b414ba83837395f",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_t_long_s71.wav"
+  },
+  {
+   "git_blob": "b235ee328eead2d3cbc71930f8475950f21a202f",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_t_short_s11.wav"
+  },
+  {
+   "git_blob": "1862f8763cf9b9d97a51a3bd8a0d781219b57f4d",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_t_short_s29.wav"
+  },
+  {
+   "git_blob": "11249c3ea28e5dc18b32b05b83ca8a6d625cad9a",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_t_short_s47.wav"
+  },
+  {
+   "git_blob": "4a9501b51cd56fcea4a29395f73bb323252a04a7",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_quantity_endpoint_audit/wav/vctk_t_short_s71.wav"
+  },
+  {
+   "git_blob": "46164cc1e3be037b3ed67ac6167de16066e2213a",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_a_d_s11.wav"
+  },
+  {
+   "git_blob": "0bc1de37571e57ce6f7bb45fef2fb11b61e4a309",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_a_d_s29.wav"
+  },
+  {
+   "git_blob": "b0f7d647f675ddcdd01ea16e0e9922cd559f468f",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_a_d_s47.wav"
+  },
+  {
+   "git_blob": "9d08fd919fa3f0b037801d980cb64512333bcd6b",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_a_d_s71.wav"
+  },
+  {
+   "git_blob": "36bb431fdc9e5ddfdad0d7ecc0eaa74a9a1e2326",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_a_t_s11.wav"
+  },
+  {
+   "git_blob": "7d58d575853184ae2b21335fe0c3cf42b7d361ec",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_a_t_s29.wav"
+  },
+  {
+   "git_blob": "be2e9888f314618e29c5de3344dfe2eb1dd8ed22",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_a_t_s47.wav"
+  },
+  {
+   "git_blob": "f9f3d0fb550b8ea39bacaebf6ac77da5d05465c9",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_a_t_s71.wav"
+  },
+  {
+   "git_blob": "49ee95336ab715fe28ac9e12d3963bc354226f32",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_i_d_s11.wav"
+  },
+  {
+   "git_blob": "c53e3c911b5f66ff181adb3b54f54adec4a40703",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_i_d_s29.wav"
+  },
+  {
+   "git_blob": "64c5781c2fef667eb02ec7de0c81c05ae9d1683a",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_i_d_s47.wav"
+  },
+  {
+   "git_blob": "b9ec190c6dcd77923cc6811ac21f618dcbac2e12",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_i_d_s71.wav"
+  },
+  {
+   "git_blob": "29a7d298c86be993a1876cf1ab6b19a3b574cd18",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_i_t_s11.wav"
+  },
+  {
+   "git_blob": "929f1e51f9e7dc7ccb41866377b56e02463d21ff",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_i_t_s29.wav"
+  },
+  {
+   "git_blob": "64bae63183c09eb9677bc7e9fd962e4282b5d50f",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_i_t_s47.wav"
+  },
+  {
+   "git_blob": "42e6e26f9aebc401877bc693a6847aa3141516ef",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_i_t_s71.wav"
+  },
+  {
+   "git_blob": "adb55fc8af027b76b51dc02f864ff31f376b83cd",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_m_d_s11.wav"
+  },
+  {
+   "git_blob": "f890a77ba36ab437dc3699aafc895b415b62f03f",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_m_d_s29.wav"
+  },
+  {
+   "git_blob": "e704674f513a755a02e25c7d67376b8b1ca4a2d8",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_m_d_s47.wav"
+  },
+  {
+   "git_blob": "3d9ec2079b64a79e8e803e770b859cb5d7de4013",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_m_d_s71.wav"
+  },
+  {
+   "git_blob": "393a37abd4f9f4ddd81160f7aa36de18fc631d1d",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_m_t_s11.wav"
+  },
+  {
+   "git_blob": "0f93bf65911a995e57a0af63545b2e56338a4dbc",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_m_t_s29.wav"
+  },
+  {
+   "git_blob": "67ce20ec01d257251ecf09b678cbf9dcc6c8335a",
+   "bytes": 107564,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_m_t_s47.wav"
+  },
+  {
+   "git_blob": "634a31da0ecd1b23b77d980c4814244f4d3e7056",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_m_t_s71.wav"
+  },
+  {
+   "git_blob": "09e8e00aa0883d27a6050ab10254c7af15bd5494",
+   "bytes": 84524,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_n_d_s11.wav"
+  },
+  {
+   "git_blob": "fbef668a3bdbc6ec0b3d5b9d9e905608f7ccae77",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_n_d_s29.wav"
+  },
+  {
+   "git_blob": "104fcc25845c6f7aaf644469ff5ff94272ad42cf",
+   "bytes": 99884,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_n_d_s47.wav"
+  },
+  {
+   "git_blob": "e0939e02300c5ea5febedb2a95dd34ddbb7d6e75",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_n_d_s71.wav"
+  },
+  {
+   "git_blob": "995c8c92bb9e85971503e65853f7034833debf8c",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_n_t_s11.wav"
+  },
+  {
+   "git_blob": "d4adae558a264dda1a23e29fbbe44102a909b616",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_n_t_s29.wav"
+  },
+  {
+   "git_blob": "13f95f4bcb6a44da4cfc6b7fea809e4f172fe437",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_n_t_s47.wav"
+  },
+  {
+   "git_blob": "50f575fde54cb9fb3c854be068ac939d0edc2995",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/alba_n_t_s71.wav"
+  },
+  {
+   "git_blob": "9422b50695a90f29be6769148ffcbf7d5eda5007",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_a_d_s11.wav"
+  },
+  {
+   "git_blob": "4c2491588a4c991b06ccb636ce3a6e4bc752b55e",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_a_d_s29.wav"
+  },
+  {
+   "git_blob": "2e677a8cd17164cf5bc0aaa0485b07aae272459d",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_a_d_s47.wav"
+  },
+  {
+   "git_blob": "f4a5db2fe430233d32a6c7dbe785cba69c482141",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_a_d_s71.wav"
+  },
+  {
+   "git_blob": "a8e9a09ee7af0efe80ed6574bfe932ce6b62f2a4",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_a_t_s11.wav"
+  },
+  {
+   "git_blob": "a4ce1a4bdb203f42144d4141d01a03610e8e346a",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_a_t_s29.wav"
+  },
+  {
+   "git_blob": "425bf73027c595fba58d8fc2361c7eb0ff27720e",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_a_t_s47.wav"
+  },
+  {
+   "git_blob": "ba9677968f6a16db33e26cb1838a610541b7158f",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_a_t_s71.wav"
+  },
+  {
+   "git_blob": "7da1a62ce151aff73083e180e6db5213645609e5",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_i_d_s11.wav"
+  },
+  {
+   "git_blob": "6590fc3b68b1f87a121fb8ea8b82b86ffe68b00c",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_i_d_s29.wav"
+  },
+  {
+   "git_blob": "72d5d7c1be8fe172074d11ff72c4473cf66bef02",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_i_d_s47.wav"
+  },
+  {
+   "git_blob": "364d8535405e3cf0e75857c312ca05e81e5a2fbb",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_i_d_s71.wav"
+  },
+  {
+   "git_blob": "8dd52db86e5cfcad58ced9ce89f8ba9039f88f0f",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_i_t_s11.wav"
+  },
+  {
+   "git_blob": "48cdb05fa8379b5c8208c1faaf174c5c07a83cc5",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_i_t_s29.wav"
+  },
+  {
+   "git_blob": "850e344d1807e1cb03d1086dcc20f958013e07d2",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_i_t_s47.wav"
+  },
+  {
+   "git_blob": "8abe708f523fabd221270ee2c1d8b521a52420b7",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_i_t_s71.wav"
+  },
+  {
+   "git_blob": "b5bd960652ca5e50a2c98ea8be2228e15aa3033d",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_m_d_s11.wav"
+  },
+  {
+   "git_blob": "0b323aae97f50682267979b1364d12df0179c2c5",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_m_d_s29.wav"
+  },
+  {
+   "git_blob": "2227364d9416bbc7642b9370be53768c8f96d25c",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_m_d_s47.wav"
+  },
+  {
+   "git_blob": "487ff000209980115fc4b2eb27c0a4b6b1b8c498",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_m_d_s71.wav"
+  },
+  {
+   "git_blob": "88aefc56d29135f1f09bf89a14965d0f4b0f05f5",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_m_t_s11.wav"
+  },
+  {
+   "git_blob": "ce9ab6f32a081d24e0838d0c68bedb03c0bed1a0",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_m_t_s29.wav"
+  },
+  {
+   "git_blob": "0163fd8f1c024d7313b48dec692add4370004f2b",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_m_t_s47.wav"
+  },
+  {
+   "git_blob": "d0ab1d93464ed930ca59f0badfd6f1c8de51c6f6",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_m_t_s71.wav"
+  },
+  {
+   "git_blob": "6c5eb97f0d159995c6353dcfba5dbab21b52a9a0",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_n_d_s11.wav"
+  },
+  {
+   "git_blob": "1e96d822dd5e4a0e44f5bad5cfb22e7215c45d9f",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_n_d_s29.wav"
+  },
+  {
+   "git_blob": "49b29f3aed9316ffa8e361b30c0871ceeecb92e1",
+   "bytes": 88364,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_n_d_s47.wav"
+  },
+  {
+   "git_blob": "b62ee24dee0112daeea5ced9da13a22537b2fd7f",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_n_d_s71.wav"
+  },
+  {
+   "git_blob": "b16d9817041f9039675d535187c4961d69578ea9",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_n_t_s11.wav"
+  },
+  {
+   "git_blob": "cf14e1509a20c05254ee1f01681999190d2ddf54",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_n_t_s29.wav"
+  },
+  {
+   "git_blob": "f30ac64708ee732d8094608089b4222bc485a51b",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_n_t_s47.wav"
+  },
+  {
+   "git_blob": "6530947672a6c4111a38e046c7c8c26ba71bc632",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing/wav/vctk_n_t_s71.wav"
+  },
+  {
+   "git_blob": "559a780b9dccdd151666fda609b4065da2f9e8b8",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_a_ɡ_s11.wav"
+  },
+  {
+   "git_blob": "6f64a63e0539335a8df7d28022e301c2985b1c81",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_a_ɡ_s29.wav"
+  },
+  {
+   "git_blob": "0dced962d7287eea0fb9af4b8bb2297fb6fc095b",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_a_ɡ_s47.wav"
+  },
+  {
+   "git_blob": "e5699647d39f545b034daee745e67734bd0b68c8",
+   "bytes": 126764,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_a_ɡ_s71.wav"
+  },
+  {
+   "git_blob": "8d335206b31521b3196f6203e6803af110583b19",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_i_ɡ_s11.wav"
+  },
+  {
+   "git_blob": "cab8d53b60f78ec543b0dd9a9cffcd6bc98fb09a",
+   "bytes": 134444,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_i_ɡ_s29.wav"
+  },
+  {
+   "git_blob": "0d934913e0bd773cf93556cc52db35e875e4fe2e",
+   "bytes": 107564,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_i_ɡ_s47.wav"
+  },
+  {
+   "git_blob": "e669f78c90c18b003cad4a02a8b1cdab04770be1",
+   "bytes": 161324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_i_ɡ_s71.wav"
+  },
+  {
+   "git_blob": "05710f3b1c4ece410f3a04fa2167137180b41791",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_m_ɡ_s11.wav"
+  },
+  {
+   "git_blob": "c4e0d83a9f50a16eef8a92ed6c7f1753c70821ab",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_m_ɡ_s29.wav"
+  },
+  {
+   "git_blob": "a3fe66bb9fd664e1f9941a33c62a1566ffa2a809",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_m_ɡ_s47.wav"
+  },
+  {
+   "git_blob": "8241f549c14946d71b525eb13a6d4c6dcaa61077",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_m_ɡ_s71.wav"
+  },
+  {
+   "git_blob": "4f99c968cfc15acff8ed91d95b8fbc95998d3699",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_n_ɡ_s11.wav"
+  },
+  {
+   "git_blob": "0aa78acea9d4630ddecd028b795a99178582dfc8",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_n_ɡ_s29.wav"
+  },
+  {
+   "git_blob": "b51b49ce115c8baea47f85c74415718c37d623aa",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_n_ɡ_s47.wav"
+  },
+  {
+   "git_blob": "36112d6f3f77b44ba8b24607addda30109907bba",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/alba_n_ɡ_s71.wav"
+  },
+  {
+   "git_blob": "9d150a2dce7cf4b66fffcc18dd65daf378f25347",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_a_ɡ_s11.wav"
+  },
+  {
+   "git_blob": "0b9209293dac715a24fffe0c0bf173462e21a807",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_a_ɡ_s29.wav"
+  },
+  {
+   "git_blob": "89f0ef8e048c7b2e50e43e110fb1de7d1693ed1d",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_a_ɡ_s47.wav"
+  },
+  {
+   "git_blob": "141fcf2b7ea40b087521f07ffa640cf53167d551",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_a_ɡ_s71.wav"
+  },
+  {
+   "git_blob": "4ce342d0c4a6cb8025142f6c4faeba6e8a60f6c4",
+   "bytes": 103724,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_i_ɡ_s11.wav"
+  },
+  {
+   "git_blob": "37b78daba9bac4a6f664a31cdcfcc2bffd7b631e",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_i_ɡ_s29.wav"
+  },
+  {
+   "git_blob": "29401c09c872728f51895454baea5678afc5ccb5",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_i_ɡ_s47.wav"
+  },
+  {
+   "git_blob": "1d9b52d971674b504301b983d035df690a66b7cb",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_i_ɡ_s71.wav"
+  },
+  {
+   "git_blob": "120bae418b84e692e060f7403b6f78c9ec71369a",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_m_ɡ_s11.wav"
+  },
+  {
+   "git_blob": "95f8dea3c46ac2cff0d513f6df756bfaa6c7fc49",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_m_ɡ_s29.wav"
+  },
+  {
+   "git_blob": "f5763ccef7146a4a4a21b90747cdb337699e7034",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_m_ɡ_s47.wav"
+  },
+  {
+   "git_blob": "d42ce3ed754ef091323e4cf22af994983afc1711",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_m_ɡ_s71.wav"
+  },
+  {
+   "git_blob": "92a38dc216ab437d824cc51f9d8a873398c13527",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_n_ɡ_s11.wav"
+  },
+  {
+   "git_blob": "7ff863c839eb447956fab132821f37b0548f77a8",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_n_ɡ_s29.wav"
+  },
+  {
+   "git_blob": "b36f1132b7ba3cfa585198b07edb15f54820b447",
+   "bytes": 84524,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_n_ɡ_s47.wav"
+  },
+  {
+   "git_blob": "b974cfdff280bd7d6c651e710d208db83532a9f4",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_g_control/wav/vctk_n_ɡ_s71.wav"
+  },
+  {
+   "git_blob": "4c0447012d4a4655c62782524fe1cb867fe47295",
+   "bytes": 107564,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_a_s11.wav"
+  },
+  {
+   "git_blob": "6c2a6ed4ccee526fecc22e01ced7d9d732816b60",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_a_s29.wav"
+  },
+  {
+   "git_blob": "dd7370036cb1ac937e28519b835284cdea001e5e",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_a_s47.wav"
+  },
+  {
+   "git_blob": "5aa09ff0d21516a8c2287b6c0ad309794f42648b",
+   "bytes": 84524,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_a_s71.wav"
+  },
+  {
+   "git_blob": "6790787455d96b4b2043afee3ec7d54ebd483df5",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_g_s11.wav"
+  },
+  {
+   "git_blob": "aef2822180ae9d29cf33ab43f0b9f238901137c8",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_g_s29.wav"
+  },
+  {
+   "git_blob": "bdcc859d5334e31ba1d531f6cae74430d195c16c",
+   "bytes": 96044,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_g_s47.wav"
+  },
+  {
+   "git_blob": "41a0fc9474161c1827ab7dd3e51787f9a15866c7",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_g_s71.wav"
+  },
+  {
+   "git_blob": "0309f16fa939e8024071534e62e0648f31aee47c",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_k_s11.wav"
+  },
+  {
+   "git_blob": "813db193f8f4e0cc7077dbd534657d4499dce61b",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_k_s29.wav"
+  },
+  {
+   "git_blob": "3644b434e17678eff3032db013b76bb0258085bb",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_k_s47.wav"
+  },
+  {
+   "git_blob": "933d12f036b12814400cf5c2f3fb39abb702102d",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_k_s71.wav"
+  },
+  {
+   "git_blob": "f25ba4eda46dca19e2d850f0189ca7c6db41c36d",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_n_s11.wav"
+  },
+  {
+   "git_blob": "80aa15b95d583647f431f74b84d5f22d93e1efec",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_n_s29.wav"
+  },
+  {
+   "git_blob": "4a7f78b37bcedd635f64dd3664d295ea07a57c01",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_n_s47.wav"
+  },
+  {
+   "git_blob": "cdbdd9787a94cb76741c9ab8ab885486a0c16bc2",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_a_n_s71.wav"
+  },
+  {
+   "git_blob": "fb9e8f2eec0f7af52706a65184f7bd855ad17d3b",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_a_s11.wav"
+  },
+  {
+   "git_blob": "26aa27d2aa79adcc697d72f303a9636fc00969a2",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_a_s29.wav"
+  },
+  {
+   "git_blob": "879f4ea8e84e8966bb8880456f96087ccd092498",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_a_s47.wav"
+  },
+  {
+   "git_blob": "1ffdc48b1cd04c5c4ce9da2b48e765085d445947",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_a_s71.wav"
+  },
+  {
+   "git_blob": "a4c87a3c12a2eeb7bfa89a18797d0d31cbcb6cc8",
+   "bytes": 176684,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_g_s11.wav"
+  },
+  {
+   "git_blob": "bf933b7ef5e015e704e9b468fef8ef491c4a043b",
+   "bytes": 119084,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_g_s29.wav"
+  },
+  {
+   "git_blob": "f43383849f713b558cd3d040e1058cdd5fc93573",
+   "bytes": 84524,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_g_s47.wav"
+  },
+  {
+   "git_blob": "15516cff5a8929ed1954384c7e0f38ccc38f15a0",
+   "bytes": 169004,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_g_s71.wav"
+  },
+  {
+   "git_blob": "a94487bf784c19204d43693994d1faf518b0e124",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_k_s11.wav"
+  },
+  {
+   "git_blob": "cf548169c99589e9882834ddcbebf490f716a9d4",
+   "bytes": 92204,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_k_s29.wav"
+  },
+  {
+   "git_blob": "99180fa3ffbf4ad4a5b1679b7c33b6b761ebe5cb",
+   "bytes": 88364,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_k_s47.wav"
+  },
+  {
+   "git_blob": "34292433ac3204598f9c1c56683ef696b8e34604",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_k_s71.wav"
+  },
+  {
+   "git_blob": "ddd63c911eb51c48aedf76b1ee86eb99345af667",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_n_s11.wav"
+  },
+  {
+   "git_blob": "91e03971a66c8a6c48de813d5d4a8251f9ada5d2",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_n_s29.wav"
+  },
+  {
+   "git_blob": "1dfc8004909aff031cf64ad305871de4598b632b",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_n_s47.wav"
+  },
+  {
+   "git_blob": "c64db08ffbb7136c474bb4916260cd84be112938",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_i_n_s71.wav"
+  },
+  {
+   "git_blob": "8330c408139b3e982107f85cf61345a6f0da1036",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_g_s11.wav"
+  },
+  {
+   "git_blob": "8110f353c6adfc2bdcb406154ead27cfe06b56ab",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_g_s29.wav"
+  },
+  {
+   "git_blob": "cd041026d0bba357400ea15261161e384aa688a4",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_g_s47.wav"
+  },
+  {
+   "git_blob": "1c4549e500c33cf91e62073b9d5d34f77c57a10d",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_g_s71.wav"
+  },
+  {
+   "git_blob": "eac3c7c713142736e8246c16c7467aca78b61812",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_k_s11.wav"
+  },
+  {
+   "git_blob": "5e619e7ca871d0e186964a671d96ad81f54c5da9",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_k_s29.wav"
+  },
+  {
+   "git_blob": "888c3a237d5d3fa9684b7497f234125f2ba94e9f",
+   "bytes": 84524,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_k_s47.wav"
+  },
+  {
+   "git_blob": "8122bc9cae3d6db1ece2b1329fdc5f4e272dfb14",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_k_s71.wav"
+  },
+  {
+   "git_blob": "6cfb2b089d3a6a13049197a64fde34904ca570b6",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_n_s11.wav"
+  },
+  {
+   "git_blob": "91dc5614ef68dc971406e94630bcb8ec3abc4b9d",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_n_s29.wav"
+  },
+  {
+   "git_blob": "2607e6ba1e2e51ebea03e13804a4f6a97603f367",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_n_s47.wav"
+  },
+  {
+   "git_blob": "60eeb3c5db7644d1489bfc36e8a419c13d199277",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_m_n_s71.wav"
+  },
+  {
+   "git_blob": "ae8f000f8f1d8668e0ca6cb08f57c3c045ba51e9",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_a_s11.wav"
+  },
+  {
+   "git_blob": "e6d21ca3d6424004e49dce48b969ebe214602dba",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_a_s29.wav"
+  },
+  {
+   "git_blob": "19cfb10e91f590462e9be2fb4c9ab93792a4f756",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_a_s47.wav"
+  },
+  {
+   "git_blob": "d5426af410ad3ce902e9f3170b3c63f1fdbf79de",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_a_s71.wav"
+  },
+  {
+   "git_blob": "e7a38c9198e5475ef6ba789ef0499ae8a0ee7e32",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_g_s11.wav"
+  },
+  {
+   "git_blob": "7a9315ffa2b84eea69d56229705bf908217da9a1",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_g_s29.wav"
+  },
+  {
+   "git_blob": "d7fd11ec9a7fe46d444c0ca9acb4588f37460141",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_g_s47.wav"
+  },
+  {
+   "git_blob": "7eb41234c46af6e71ab6a3b129d75c3c7da5c0ba",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_g_s71.wav"
+  },
+  {
+   "git_blob": "7465661a73c7fd1cf4b25258f67b6bbc2eca73ad",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_k_s11.wav"
+  },
+  {
+   "git_blob": "978b6195a4440939ec0a2bdeddd1cf0be1994c7c",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_k_s29.wav"
+  },
+  {
+   "git_blob": "a521fe5d71c21734df6b72ac18e656cc1ed34230",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_k_s47.wav"
+  },
+  {
+   "git_blob": "bea1c878a0b9364fae764b24578a8ee87ffff478",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_k_s71.wav"
+  },
+  {
+   "git_blob": "dbfc6bcfc693ebceafb3ecaaacb213d0c8c57362",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_n_s11.wav"
+  },
+  {
+   "git_blob": "0aee937d4a9869e59957175f62f2dde31f88e9f8",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_n_s29.wav"
+  },
+  {
+   "git_blob": "e91e65b4d47a57bb2d3c012e714be956ef8c3843",
+   "bytes": 99884,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_n_s47.wav"
+  },
+  {
+   "git_blob": "657965697da797f1e188c161d4bd9abed45fd9d9",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/alba_n_n_s71.wav"
+  },
+  {
+   "git_blob": "6e507ef8a6136a9e44e6489233bc346fb189a512",
+   "bytes": 134444,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_a_s11.wav"
+  },
+  {
+   "git_blob": "0255d8625d2ed28345d5562af02a3309143f4231",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_a_s29.wav"
+  },
+  {
+   "git_blob": "509df70918d4c1b4967baf38fb029ccbdeee24a0",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_a_s47.wav"
+  },
+  {
+   "git_blob": "3fdc168d202de5bbd7753b59a77c960cfbb5c4de",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_a_s71.wav"
+  },
+  {
+   "git_blob": "1c613f7d19755bc800d6446b10ac4ee4f57eba00",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_g_s11.wav"
+  },
+  {
+   "git_blob": "32309a2771968da5570d8829e80574415e6fe671",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_g_s29.wav"
+  },
+  {
+   "git_blob": "05b5c6c062f309c4e51706cf1adb7348360eff62",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_g_s47.wav"
+  },
+  {
+   "git_blob": "37698fb9f8450874cbb640a3dec043b013f21ee9",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_g_s71.wav"
+  },
+  {
+   "git_blob": "0143916b872328c4f649412c808617066c6dc135",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_k_s11.wav"
+  },
+  {
+   "git_blob": "288d7f08539a80f61a67600ab235c27deb8a814c",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_k_s29.wav"
+  },
+  {
+   "git_blob": "12e7523a7e096ed66b2a569a00b7f27bd986fd0e",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_k_s47.wav"
+  },
+  {
+   "git_blob": "765bfb70bf86a2e001658f999f0f30ec69c6d0fc",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_k_s71.wav"
+  },
+  {
+   "git_blob": "d978e79739fa47a4a8b97702f2aababbf053d2d0",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_n_s11.wav"
+  },
+  {
+   "git_blob": "12aefb34114917ac3838d0a7ff3cdc2348d1c76d",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_n_s29.wav"
+  },
+  {
+   "git_blob": "a10839f2d81d68c6e00034d75eb9867c705a5684",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_n_s47.wav"
+  },
+  {
+   "git_blob": "09c1b788fb46ff94ad687c3e3ecbefd42e23aba8",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_a_n_s71.wav"
+  },
+  {
+   "git_blob": "ee1c757191b2e505325c4e1e51c667d89e291a63",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_a_s11.wav"
+  },
+  {
+   "git_blob": "d0e952889457a19cf941755a6086eb0bfc01123f",
+   "bytes": 161324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_a_s29.wav"
+  },
+  {
+   "git_blob": "7d1939552571fc0ec0c1e778a17711bc33cbb2b9",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_a_s47.wav"
+  },
+  {
+   "git_blob": "d26c1d7cfffc813de98ae9f8d855d9404efef30f",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_a_s71.wav"
+  },
+  {
+   "git_blob": "685e8ee27ee6cddf4c4de51c2663c8fb75b7a8ed",
+   "bytes": 145964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_g_s11.wav"
+  },
+  {
+   "git_blob": "b4d3e3875c7089f8300cfaa70e7256f3eab3ff2c",
+   "bytes": 145964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_g_s29.wav"
+  },
+  {
+   "git_blob": "501ab03e6ce3afdf1128a59f9adb8ba421527059",
+   "bytes": 88364,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_g_s47.wav"
+  },
+  {
+   "git_blob": "27d0ff515b576108dfb04c4a1dee1b608566102c",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_g_s71.wav"
+  },
+  {
+   "git_blob": "da7c2ee5a56b837d16a02fe75f4d03157b92ad04",
+   "bytes": 103724,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_k_s11.wav"
+  },
+  {
+   "git_blob": "c975e086ec25338005c8cbff0bcc9a2f4020581d",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_k_s29.wav"
+  },
+  {
+   "git_blob": "49e6340467519945c329e3d9aac4f30eed415c79",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_k_s47.wav"
+  },
+  {
+   "git_blob": "b8904e0dbb37e37590245223bf169ab134fe8ce5",
+   "bytes": 80684,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_k_s71.wav"
+  },
+  {
+   "git_blob": "6e80e364f6f3d3878885ec74fe8ef8a74fd64093",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_n_s11.wav"
+  },
+  {
+   "git_blob": "bd15f630bd41d5fc1b244f6693cdab07c4651807",
+   "bytes": 99884,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_n_s29.wav"
+  },
+  {
+   "git_blob": "6d178480e76fc78d581116676a0af3261cf26d83",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_n_s47.wav"
+  },
+  {
+   "git_blob": "b6892360c9296f45e9fcb84f3354278f157253c7",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_i_n_s71.wav"
+  },
+  {
+   "git_blob": "e9f86c6527d48f723aa8aee40b8a55741228e372",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_g_s11.wav"
+  },
+  {
+   "git_blob": "d53fe440c67798049936d7fab0f31374bfa6eea2",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_g_s29.wav"
+  },
+  {
+   "git_blob": "a72b8e6c91f253eff03ac70ed07f8750a0cb8a5f",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_g_s47.wav"
+  },
+  {
+   "git_blob": "846ea6133dda83435ff361f3b3319b9bb7be7611",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_g_s71.wav"
+  },
+  {
+   "git_blob": "89b003d55fce4ca2c480bc282ef3f9b822ebfb50",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_k_s11.wav"
+  },
+  {
+   "git_blob": "6e697934c75a98b3ce07253953bda444daebd695",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_k_s29.wav"
+  },
+  {
+   "git_blob": "a66f610ce1ddf7d007dd8f27c05c8ac6f68ea59c",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_k_s47.wav"
+  },
+  {
+   "git_blob": "a2d40448b3eaa4620c6aa45781fa8f8f14112ba1",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_k_s71.wav"
+  },
+  {
+   "git_blob": "e7da75eea28954e41bfa00bc15d5121af07a765a",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_n_s11.wav"
+  },
+  {
+   "git_blob": "ddc6850e4dea250d4591209bfde8c12fc6f8a95c",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_n_s29.wav"
+  },
+  {
+   "git_blob": "37f24ab80a079701ea6309e85e456cd19493070a",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_n_s47.wav"
+  },
+  {
+   "git_blob": "cfa1f59d2b8f4db70318fed75d267223ce115123",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_m_n_s71.wav"
+  },
+  {
+   "git_blob": "4bf9fd6530da7b28ee75dde376544bc5a6f3dc45",
+   "bytes": 96044,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_a_s11.wav"
+  },
+  {
+   "git_blob": "f3f0d82a90f1c91ffc5a29e6cd483c4fc9a8e527",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_a_s29.wav"
+  },
+  {
+   "git_blob": "7e73c2efa064ddd7ec4406c767d2086b75bdf89f",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_a_s47.wav"
+  },
+  {
+   "git_blob": "ed1f8ffdf48d0cdbb898935a428954ea64278777",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_a_s71.wav"
+  },
+  {
+   "git_blob": "057074c8ccb8ca32e8245e1a363273974f69139b",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_g_s11.wav"
+  },
+  {
+   "git_blob": "01cd43a22a00efdf15b211eaef1959acc2de60cf",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_g_s29.wav"
+  },
+  {
+   "git_blob": "3343606f77d21fe17a13e7936af4c9628014340d",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_g_s47.wav"
+  },
+  {
+   "git_blob": "b59a438c0fbc6898cca548c6cfa5ba3b85937df2",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_g_s71.wav"
+  },
+  {
+   "git_blob": "c07f77d5d25db9a1995bb6a1fb4dc9f0fefc5bd6",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_k_s11.wav"
+  },
+  {
+   "git_blob": "8c522c972bcc08a3d6c46e6106f54e113bcd691c",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_k_s29.wav"
+  },
+  {
+   "git_blob": "9f67a1f0108fccb42e04f12134c26361ac8cb786",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_k_s47.wav"
+  },
+  {
+   "git_blob": "83b06b8e0b66814aef7e02cfea2382165608b88a",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_k_s71.wav"
+  },
+  {
+   "git_blob": "a3433f02ba513248f21572202d382e7a4e3dcee5",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_n_s11.wav"
+  },
+  {
+   "git_blob": "9b8682636c7b7bece60020d9e2db637a9a405d90",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_n_s29.wav"
+  },
+  {
+   "git_blob": "0a9638f564df30e04a020d9af5a278f22d8e41ec",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_n_s47.wav"
+  },
+  {
+   "git_blob": "105cb6d2d1a5046bc65754c9175598140ce91dab",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_stop_voicing_negative_controls/wav/vctk_n_n_s71.wav"
+  },
+  {
+   "git_blob": "1164ca63d97ee219745f7b53e7c065c991795835",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_b_i_s11.wav"
+  },
+  {
+   "git_blob": "128ae35059de2dca8c092ad46e000997c7ef0a97",
+   "bytes": 88364,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_b_i_s29.wav"
+  },
+  {
+   "git_blob": "eee56f991c9669336dc336c115b0375d5ca3549a",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_b_i_s47.wav"
+  },
+  {
+   "git_blob": "558138841f0330388c0f300a5cd702a7d68d0cd4",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_b_i_s71.wav"
+  },
+  {
+   "git_blob": "23641d9f946e61f64431b1b94c54850000e8b131",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_m_i_s11.wav"
+  },
+  {
+   "git_blob": "152f2d22bf4b332353ded477296c9955cb1c5572",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_m_i_s29.wav"
+  },
+  {
+   "git_blob": "8358b8294f268094a93a2498545ee839b2e16ec2",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_m_i_s47.wav"
+  },
+  {
+   "git_blob": "cfa054f2c56fa620524ac1aafaba0a68bc96242c",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_m_i_s71.wav"
+  },
+  {
+   "git_blob": "eba164e4d2ba132775310d2528b3ae8299cd18c4",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_s_i_s11.wav"
+  },
+  {
+   "git_blob": "93f3be1a6a2d0476f4b7640be41fdcce2306bc89",
+   "bytes": 92204,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_s_i_s29.wav"
+  },
+  {
+   "git_blob": "e8b612d586841fa7ed5e70e9a1116a4b9d88ffe2",
+   "bytes": 103724,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_s_i_s47.wav"
+  },
+  {
+   "git_blob": "931e615d1dae708e9e358b5c0642619966d0da08",
+   "bytes": 119084,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_s_i_s71.wav"
+  },
+  {
+   "git_blob": "12dbf9f17916914acef918c3f9feea0f4568af49",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_t_i_s11.wav"
+  },
+  {
+   "git_blob": "f4e2905a6e2fe4a515974c5c1dc8d218a102b6fa",
+   "bytes": 126764,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_t_i_s29.wav"
+  },
+  {
+   "git_blob": "72d74b6a52a7989cc8eecfa019df52cd4b78a83a",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_t_i_s47.wav"
+  },
+  {
+   "git_blob": "28afba7319c198d45d54c26a78c247e68d350b0f",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/alba_t_i_s71.wav"
+  },
+  {
+   "git_blob": "72157e874666b21bf19d68885a408b9ec212715b",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_b_i_s11.wav"
+  },
+  {
+   "git_blob": "36a9220805ffd0c605fab688b0bb7e52467b8baa",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_b_i_s29.wav"
+  },
+  {
+   "git_blob": "fe5ab41213d0726d11ef0106cfd8b4def06f0e11",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_b_i_s47.wav"
+  },
+  {
+   "git_blob": "f2214ca695328ee2417834bc8236da681b1c25ec",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_b_i_s71.wav"
+  },
+  {
+   "git_blob": "09862442e7ba6f984e2f6c2c26de553b8c1c009d",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_m_i_s11.wav"
+  },
+  {
+   "git_blob": "8f1e51abe9d2336d68f86a6c23b7ad7f6efcbd78",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_m_i_s29.wav"
+  },
+  {
+   "git_blob": "5d759a5effbc0a4090afce8138f82f194e23b68f",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_m_i_s47.wav"
+  },
+  {
+   "git_blob": "b6023298bfffa284ef2801ec16a82b8a7455099f",
+   "bytes": 34604,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_m_i_s71.wav"
+  },
+  {
+   "git_blob": "194a0c9d5b56b2ca6447201d6c38524e6eedb411",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_s_i_s11.wav"
+  },
+  {
+   "git_blob": "c62bfb63d3ecdc7e4e53c422e861a6a2b898ad0a",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_s_i_s29.wav"
+  },
+  {
+   "git_blob": "d3932666c30fb52ee5c96d48237bccd5afd4e21c",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_s_i_s47.wav"
+  },
+  {
+   "git_blob": "44063d402879eb773a2ee6779c7587f24127d1d2",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_s_i_s71.wav"
+  },
+  {
+   "git_blob": "13abbbcf657b84d2ab6748a594cb84c8c095e00c",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_t_i_s11.wav"
+  },
+  {
+   "git_blob": "ebaf7e11fffb4b751f1a83b65d465f44f084e3ae",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_t_i_s29.wav"
+  },
+  {
+   "git_blob": "715b457b9e077a6d932ac7a8ef9660c53ea73f6e",
+   "bytes": 46124,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_t_i_s47.wav"
+  },
+  {
+   "git_blob": "bbcf3dbd6d98732f4e87bb22a4a9e655743c2d40",
+   "bytes": 53804,
+   "path": "artifacts/campaign_20261130/generated_vowel_quality/wav/vctk_t_i_s71.wav"
+  },
+  {
+   "git_blob": "fba59517b374a43dfcc2d8747d334665cd9e3fa8",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_long_s101.wav"
+  },
+  {
+   "git_blob": "d349938a5a6e286b47017247e8504e8d9a26c891",
+   "bytes": 145964,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_long_s11.wav"
+  },
+  {
+   "git_blob": "4069384ef4595fb6c37f6f883a4bdfb16bd0c094",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_long_s131.wav"
+  },
+  {
+   "git_blob": "7786b36b953ffda2ffd7c06da96506d6be3fed93",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_long_s163.wav"
+  },
+  {
+   "git_blob": "4287d294ab823953ddac504365199f5472f364d8",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_long_s197.wav"
+  },
+  {
+   "git_blob": "3bb1dec556a826ab59bace76e3aa3c9085c4d6f1",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_long_s29.wav"
+  },
+  {
+   "git_blob": "7842d190f7f03f157a2dc32f5298de76b3f1b458",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_long_s47.wav"
+  },
+  {
+   "git_blob": "b6d0be89ca38a47c1cf619d6460303bbd924b7f9",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_long_s71.wav"
+  },
+  {
+   "git_blob": "efcd961a4b0ff2b828dd64c42c7df8da050d3d20",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_short_s101.wav"
+  },
+  {
+   "git_blob": "a5d2483fc2cbf9ac22f2ddccf61723ac89e895cf",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_short_s11.wav"
+  },
+  {
+   "git_blob": "5a665450bd8d868c8f7af6572d2a26263de1b402",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_short_s131.wav"
+  },
+  {
+   "git_blob": "f06cb212b417c12a89a827a4fe7a33ffdd307566",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_short_s163.wav"
+  },
+  {
+   "git_blob": "580babacfc48d71b88ef20387cd50ca654de297e",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_short_s197.wav"
+  },
+  {
+   "git_blob": "77900df3f47db1ed545f6679c583c74b4350f2dc",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_short_s29.wav"
+  },
+  {
+   "git_blob": "c62a2c756ee9ff3b67d31b59b861ce008688c369",
+   "bytes": 76844,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_short_s47.wav"
+  },
+  {
+   "git_blob": "f08cc8fc0b5cbdd86de2e4bf966ea9cc770a6076",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/alba_isolated_short_s71.wav"
+  },
+  {
+   "git_blob": "6d6f5ed43db625c131255ad535bfb69ddc2bdef0",
+   "bytes": 57644,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_long_s101.wav"
+  },
+  {
+   "git_blob": "b340817d3cd1b8493c0bef1ec4313b05c366c999",
+   "bytes": 99884,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_long_s11.wav"
+  },
+  {
+   "git_blob": "034f786145476418badb1fb3ac46577198f639a9",
+   "bytes": 38444,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_long_s131.wav"
+  },
+  {
+   "git_blob": "94090c3febab896403860909bdbd6f17e323900d",
+   "bytes": 38444,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_long_s163.wav"
+  },
+  {
+   "git_blob": "c4fb27d2de123f6533fd921b070509db1960b129",
+   "bytes": 49964,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_long_s197.wav"
+  },
+  {
+   "git_blob": "902234a27b071a4ad8eab11b86138e6796e076d0",
+   "bytes": 38444,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_long_s29.wav"
+  },
+  {
+   "git_blob": "0d7dfda6b0a3235df5cfa3a856f06b0b2ff9af54",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_long_s47.wav"
+  },
+  {
+   "git_blob": "430a733be1fc8269d0b55c5637d3e2f28a5edbc4",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_long_s71.wav"
+  },
+  {
+   "git_blob": "71fd78bcdd37fd02c12750ff090622c4ff25a3f6",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_short_s101.wav"
+  },
+  {
+   "git_blob": "2e7da6f604c06a167c63d4c82029361c5191f899",
+   "bytes": 73004,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_short_s11.wav"
+  },
+  {
+   "git_blob": "ef18635576b7d46a9930ee4e7ba18b79e0253c2d",
+   "bytes": 38444,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_short_s131.wav"
+  },
+  {
+   "git_blob": "595b9c2bb713a04b03455a60077a4cbfe1c515ab",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_short_s163.wav"
+  },
+  {
+   "git_blob": "8f2f02d4664a1642792e656d153c367c626c37de",
+   "bytes": 65324,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_short_s197.wav"
+  },
+  {
+   "git_blob": "5b82a15ca1544fffd04627bc012760713208d93a",
+   "bytes": 61484,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_short_s29.wav"
+  },
+  {
+   "git_blob": "d9144abe6b29709f49fa383c9a20150c311fbd95",
+   "bytes": 42284,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_short_s47.wav"
+  },
+  {
+   "git_blob": "a4458b6b5834b462639bfa177641cda55e7f7af8",
+   "bytes": 69164,
+   "path": "artifacts/campaign_20261130/isolated_quantity_ceiling/wav/vctk_isolated_short_s71.wav"
+  },
+  {
+   "git_blob": "b1ef0b6f7dd25ca5f17f36dc3cbafe38b0f6a7a6",
+   "bytes": 390788,
+   "path": "artifacts/campaign_20261130/mini_free_running_duration_d_seed31.safetensors"
+  },
+  {
+   "git_blob": "74d60b01a6051a1f751313157ec8b4e9c9d9cc9d",
+   "bytes": 390788,
+   "path": "artifacts/campaign_20261130/mini_free_running_duration_g_seed31.safetensors"
+  },
+  {
+   "git_blob": "3885ae63b241778ef48af463975747eda2a09fee",
+   "bytes": 1506400,
+   "path": "artifacts/campaign_20261130/mini_stop_checkpoints_d_seed20261130/atomic.safetensors"
+  },
+  {
+   "git_blob": "408caf84d40ef4679b852badff58f3e1c484468f",
+   "bytes": 1506888,
+   "path": "artifacts/campaign_20261130/mini_stop_checkpoints_d_seed20261130/factorized.safetensors"
+  },
+  {
+   "git_blob": "bff725494b83dc23305afb1bc30d26ce0d7de914",
+   "bytes": 1506400,
+   "path": "artifacts/campaign_20261130/mini_stop_checkpoints_g_seed20261130/atomic.safetensors"
+  },
+  {
+   "git_blob": "e1ba6eb8c97a1bad82539efa88897bc97bf5c9c7",
+   "bytes": 1506888,
+   "path": "artifacts/campaign_20261130/mini_stop_checkpoints_g_seed20261130/factorized.safetensors"
+  },
+  {
+   "git_blob": "38f2bf551ce1e55668698a2707206347b88bbc83",
+   "bytes": 375056,
+   "path": "reviews/20261204_g2p_cleanroom_review/out/codex_run.log"
+  },
+  {
+   "git_blob": "a60877eb440a5262f990e09da8c197e2442075c3",
+   "bytes": 351701,
+   "path": "reviews/20261205_consolidation/evidence/source_snapshots/coordinator-dgx1-20261205.tar.gz"
+  },
+  {
+   "git_blob": "d4f98ad5f462847d6f6887730aadabe8dc7a96b6",
+   "bytes": 263038,
+   "path": "reviews/20261205_consolidation/evidence/source_snapshots/coordinator-dgx2-20261205.tar.gz"
+  },
+  {
+   "git_blob": "fd6664e44c85f04d8144875abcc7d3225ed787ab",
+   "bytes": 307424,
+   "path": "reviews/20261205_consolidation/evidence/source_snapshots/g2p-code-phon-060/code-phon-060-dgx1-labs-phoneme_tts.tar.gz"
+  },
+  {
+   "git_blob": "a824fd4810fcc754b7a1d890ab68b3bb821c86eb",
+   "bytes": 313422,
+   "path": "reviews/20261205_consolidation/evidence/source_snapshots/g2p-code-phon-060/code-phon-060-dgx2-labs-phoneme_tts.tar.gz"
+  },
+  {
+   "git_blob": "8d4397995a820ce28e927b05bec7fde617e89886",
+   "bytes": 505064,
+   "path": "reviews/20261205_consolidation/evidence/source_snapshots/stit-986d853.tar.gz"
+  },
+  {
+   "git_blob": "8079243f6eba01b32c6f58ccf4b42e3f0b865c1b",
+   "bytes": 226365,
+   "path": "reviews/20261205_consolidation/evidence/source_snapshots/stit-integration-dgx1-20261205.tar.gz"
+  },
+  {
+   "git_blob": "ba5a029885a9d35f0615be66d41f038e0fc3cad7",
+   "bytes": 2419411,
+   "path": "reviews/20261205_consolidation/evidence/source_snapshots/stit-integration-dgx2-20261205.tar.gz"
+  }
+ ]
+}

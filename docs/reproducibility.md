@@ -26,12 +26,15 @@ Earlier generations (Mixed23, A-series, the November campaigns): `history/` and 
 - Every readout records the hashes of its sources; the evaluator's contract is authoritative for what was imported.
 - Historical records keep their original paths (`research/upb/...`, worker paths). They are not rewritten.
 
-## Before the first push (owner decision; nothing has been pushed)
-Audit of the whole history, 11,844 unique blobs (2026-12-11): no access token, no private key. Present: machine home
-paths in about 3,300 files, four files with LAN addresses, one tool log that lists directories of the development
-machine (`reviews/20261204_g2p_cleanroom_review/out/codex_run.log`), evidence exports with dataset transcripts,
-~92 MB of history. The GitHub repository is PUBLIC and empty. Options: (a) make it private and push the full history
-(recommended: keeps every commit id that the records cite); (b) keep it public and push a curated tree without
-history, keeping the full history in a private remote. Rewriting history in place is not recommended: the ledger and
-the reviews cite commit ids. Licences of third-party code and data in `integration/` and in evidence exports have
-not been audited for redistribution.
+## Publication (2026-12-11)
+The repository is public (https://github.com/mynah-org/upb) with its history. Before the first push the whole
+history was checked for credentials (none), client material (none found), and files that do not belong on a public
+host. Removed from the PUBLISHED history only: generated audio (`*.wav`), small checkpoints (`*.safetensors`),
+source-snapshot archives (`*.tar.gz`) and one tool log listing directories of a development machine. Everything
+else is as written, including failed and withdrawn results, machine paths in scripts and logs, and the reviews.
+- `provenance/HISTORY_EXCLUSIONS_20261211.json`: every removed path with its size and git blob id.
+- `provenance/COMMIT_MAP_20261211.tsv`: original commit id → published id. **Records written before the migration
+  (ledger, reviews, state logs) cite ORIGINAL ids**; look them up in the map.
+- The unfiltered history is kept locally by the owner (a git bundle and the former nested checkout).
+- `provenance/LOCAL_ARTIFACTS_20261211.json`: files that were never tracked and stay local.
+Licences: `../LICENSE`, `../THIRD_PARTY.md`.

@@ -5,9 +5,9 @@ Last update: 2026-12-11 evening, on the development machine, lab network NOT rea
 ## Repository
 - This repository is the canonical home of UPB from 2026-12-11. It carries the full history of the former nested
   checkout (`mynah-s2s/research/upb`, same commit ids up to `4a88d03`), plus the notes that were untracked there.
-- **Not pushed.** The GitHub repository `mynah-org/upb` exists, is EMPTY and is PUBLIC. The history holds machine
-  paths, logs and evidence exports that were never audited for publication: the first push needs the owner's
-  decision on visibility (`docs/reproducibility.md`, "Before the first push").
+- Public at https://github.com/mynah-org/upb (owner's GO 2026-12-11). Commit ids differ from the nested checkout's
+  from the first commit that held a removed file: `docs/provenance/COMMIT_MAP_20261211.tsv`. Older records cite the
+  original ids (e.g. `4a88d03`).
 - The lab machines still run from their own deployed trees (pinned by hash). No checkout of this repository exists
   there yet (`docs/coordinator.md`, migration stages).
 
@@ -27,7 +27,6 @@ Last update: 2026-12-11 evening, on the development machine, lab network NOT rea
 5. Workers hold the 260-finding ledger; this repository's has 346. Reinstall with test evidence before any gated stage.
 
 ## Blockers and owner decisions
-- First push: visibility of the GitHub repository (see above).
 - Budget beyond 60 GPU-hours: needed for the relational shuffled parent (3.5 h + 2.2 h per map).
 - Abstention limit for readouts with unaligned files (ledger OWN-32); signed authorisation file (L3-18).
 - Agent CLIs on the workers (ARM64, unattended authentication): NOT TESTED (`docs/coordinator.md`).
