@@ -142,3 +142,79 @@ rejection. Ideas re-entered into the queues, with controls and continuation rule
 | Multi-donor same feature | rejected for LoRA mixtures only | blocked on a two-donor trainer and an admitted Arabic manifest |
 | Selected-rollout distillation | invalid (prompt leak) | conditional on the host-voice realisation rate of the acquisition readouts |
 | Episodic compositional meta-training | never implemented | conditional on the held-out-phone readouts |
+
+## Update 2026-12-11 — ideas of the R9 / R10 campaign (corrected trainer), after an independent research assessment
+
+Sources: `FINDINGS.md` (December), `reviews/20261210_neon_training_review/` (hypotheses L1-L6, RECLASSIFICATION),
+`reviews/20261211_morning/NEXT_STAGE_PLAN.md`, `reviews/20261211_gap_cycle/`, and the assessment
+`reviews/20261211_afternoon/NEON_RESEARCH_ASSESSMENT.md` (prompt beside it; bundle 119,919 bytes, end marker
+confirmed by the reviewer). Each point of the assessment was read against the code before it was accepted; ledger
+ids in brackets. Rule unchanged: a negative obtained under a defect, an underpowered arm or a wrong readout does not
+reject the idea.
+
+### Genuine negatives (for what was tested, no wider)
+
+| idea | what was measured | what it does NOT reject |
+|---|---|---|
+| Symmetric twin margin | q −0.33 [−0.47, −0.22] against the one-way margin | frame-local or warmed-up bidirectional contrast: the tested hinge raises the error of the twin text on plain-phone audio [NRA-02]; whether frame selection was on is to be read from the arm's command |
+| Head-only / body-only scopes | worse than joint **for q** | the same scopes for the emphatics (an earlier body-only hybrid arm acquired them, revision 2); encoder + flow head + upper layers with the speaker projection frozen: never run [NRA-03] |
+| Feature-analogy loss on the encoder table (P5b) | no gain | analogy / equivariance in the backbone's state, where nothing enforces it |
+| Access-first realignment for a phone the backbone lacks (B7) | no access | — |
+
+### Negative for one implementation only (the idea is open)
+
+| idea | defect of the tested form | corrected form on record |
+|---|---|---|
+| Cross-voice invariance (A3 / A4) | gradient into the encoder; donor audio teacher-forced after a host prompt; absolute states matched across speakers | same-speaker counterfactual shift: z(host voice, marked text) − detached z(host voice, plain text) matched to the detached donor shift, on selected frames, no encoder gradient [NRA-07]; not implemented (new trainer revision) |
+| Symmetric voice dropout (A5) | dropout never reached the contrast pass (revision 2); dropping the prompt trains unconditional generation, not host-voice access | superseded by matched-timbre consolidation |
+| Representation alignment (REPA) | zero-weight baseline not bit-identical; read on seen-language error, where every encoder ties | an independent speech encoder as target, a bit-identical zero-weight arm, read on held-out composition or cross-voice cells |
+| Weight interpolation parent → acquired | one path, one seed, ONE coefficient for encoder and backbone together | acquired encoder kept, backbone only interpolated: never run |
+| Shuffled-feature control of composition | the map left the acquisition language's new segments with true vectors [NDR-01] | full and relational parents over the whole inventory; unshared-modifier control on the hybrid parent [NRA-05] — prepared |
+
+### No difference shown, underpowered (not evidence of absence)
+
+Function-space anchor on replay (it anchors the backbone state and the EOS logit, not the flow head's velocities),
+history noise, consistency term, donor and symmetric voice dropouts, 2,000 steps. One-stage preservation deltas
+(−0.02 … +0.03) are the size of the raw / EMA measurement difference: these arms cannot be decided on one stage and
+one seed. Not funded now.
+
+### Implemented or prepared, not yet evaluated
+
+| idea | state | cost |
+|---|---|---|
+| Causal table of the held-out result (feature / lane / interaction removal, injection, specificity, base swap, output site) | launcher reviewed three times, 24 specifications, panel wrapper, HELD entries; needs tonight's validation | 0.9 h minimal, 3.0 h all |
+| Unshared-modifier control | map builder, derivation mode, HELD stage UNSH | 2.4 h |
+| Relational / full shuffled parents | map builder, parent launcher, two seeds per mode in the CPU preparation | 3-4 h per parent + 2 h of arms |
+| Joint holdout {zˤ, ðˤ}; core-lane holdout q | HELD stages XJH, XQH; exposure audits in the CPU preparation | 1.2 h, 1.5 h |
+| Base-consonant identity next to the modifier | rule, extractor and calibration code; calibration on real and copy-synthesised speech NOT done | CPU |
+| EOS head refit on free-running states | dump, exact replay, adapter to the existing fit tool, derivation with a whole-checkpoint proof, HELD dumps | 1.2 h + confirmation |
+| Cross-voice accessibility verdict | decision rule; needs probe validity under voice shift and a speaker-similarity readout [NDR-08] | CPU first |
+| Plain-twin panel (false alarms on enough tokens) | builder; panel in the CPU preparation | 0.15 h per readout |
+
+### Never tested (ranked for the objective; the first two are data-side and need no trainer change)
+
+1. **Matched-timbre consolidation**: donor recordings perturbed identically in prompt and target (pitch, formants),
+   pre-screened so that the contrast survives; gives the flow head non-donor-timbre targets of the acquired phone.
+   Blocked on the cross-voice measurement prerequisites.
+2. **Multi-donor acquisition** of one feature (Kabyle + Arabic q, ħ, emphatics). Blocked on an admitted second
+   donor manifest (licence, speaker / lexical disjointness).
+3. **Speaker projection frozen** during acquisition (an existing trainer option, never used).
+4. **Acquisition with the interaction modules, the modifier gate or the context blocks frozen**: only if the causal
+   table shows the corresponding path carrying or blocking the held-out segment.
+5. **Reverse composition**: a donor-acquired core plus a parent-trained modifier (qː, ħː). Blocked on a validated
+   quantity instrument.
+6. **Short matched parents** (hybrid / relational / full at 4,000 steps) if the hybrid parent's 4,000-step checkpoint
+   still exists and reproduces the held-out result: the three-way comparison at half the cost.
+7. **Null-space projection of donor gradients** against a cached covariance of replay activations (retention under
+   the joint scope). SPECULATIVE; after the anchor question is powered.
+8. Guidance distillation into one pass; inference schedules; language-tag-only calibration for a covered-phone
+   language; sub-frame or articulatory supervision: serving or later-stage questions. Not funded now.
+
+### Rejected suggestions of this round (with the reason)
+
+- "The interaction dropout lacks the inverse scaling: a bug" — a description, not a defect: at inference every token
+  is in the state it had in 70 % of its training occurrences; rescaling would change every parent [NRA-01].
+- "Derange the acquisition language's emphatics on the hybrid parent" as the cheap control — the held-out floor
+  would be a tautology (the segment would carry another segment's vector); replaced by the unshared-modifier control,
+  which keeps each true core [NRA-05].
+- "The base-swap specification may not give sˤ" — checked on the schema: it gives exactly sˤ [NP2-01].

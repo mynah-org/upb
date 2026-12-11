@@ -1,5 +1,18 @@
 # UPB cumulative findings
 
+## 2026-12-11 afternoon — scope of two negatives, and what would decide composition (no new measurement)
+
+After an independent research assessment read against the code (ledger NRA-01..08; `IDEA_INVENTORY.md`, section
+2026-12-11). Numbers are unchanged; classes are narrowed to what was tested.
+- NEGATIVE FOR THE TESTED FORM (was "genuine"): symmetric margin (q −0.33): the tested hinge raises the error of the
+  twin text on plain-phone audio; frame-local or warmed-up bidirectional contrast is not rejected by it.
+- NEGATIVE FOR q (was general): head-only and body-only scopes. Not measured for the emphatics on the corrected
+  trainer; an earlier body-only hybrid arm (revision 2) acquired them.
+- OPEN, with the deciding experiments prepared and not run: is the held-out emphatic carried by the SHARED modifier
+  (unshared-modifier control on the existing hybrid parent; minimal causal table), by interpolation from the
+  nearest trained emphatic (joint holdout), by the modifier lane only (core-lane holdout q), and does the base need
+  to be phonetically true (relational parent). None of these is answered by today's replications.
+
 ## 2026-12-11 — the shuffled control leaves the acquisition language's new segments underanged (ledger NDR-01)
 
 MEASURED (CPU, read-only): the shuffled arm's segment map is built from the parents' corpus (158 entries); 28 of 67

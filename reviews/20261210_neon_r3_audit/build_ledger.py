@@ -1164,6 +1164,128 @@ add("NFR-15", NFR, "section 5 (the two rejections) and scope note", "LOW", "revi
     mitigation="The parts the reviewer could not see (launcher against the pinned evaluator) are exactly what the worker validation exercises: V-PARITY, V-CAUSAL, V-EOSDUMP.", overlaps=["NDR-05", "LIR-03"])
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Afternoon of 2026-12-11 (Mac off the LAN; nothing run on a worker, nothing deployed). Three review inputs, each
+# read against the code before anything was changed: the completion of the truncated final review on a size-checked
+# bundle (reviews/20261211_afternoon/NEON_FINAL_PART2.md), an independent research-level assessment
+# (NEON_RESEARCH_ASSESSMENT.md) and our own work on findings that can be advanced without a worker (LEDGER_TRIAGE.md).
+def amend_pm(fid, status, note, patch=None, tests=(), mutations=(), rationale=None, mitigation=None):
+    f = next(x for x in F if x["id"] == fid)
+    if f["status"] != status:
+        f["status_history"] = f.get("status_history", []) + [f["status"]]
+        f["status"] = status
+    f["verification"] = (f["verification"] + " | 2026-12-11 afternoon: " + note).strip(" |")
+    if patch:
+        f["patch"] = (f["patch"] + ", " + patch).strip(", ")
+    f["regression_tests"] += list(tests); f["mutation_tests"] += list(mutations)
+    if rationale:
+        f["rationale"] = rationale
+    if mitigation:
+        f["mitigation"] = mitigation
+    f.pop("validated_revision", None)
+
+
+NP2 = "Neon final review, completion (gap cycle)"
+PM1, PM2 = "0ad8afc", "9a5ef0b"
+IS, VC = NX + "intervene_spec.py::", NX + "validation_compare.py::"
+add("NP2-01", NP2, "finding 1", "HIGH", "intervention", "The base-swap specification (voicing bits of zˤ set to 0, 'expected sˤ-like') was not verified against the schema: an explicit voiceless bit or any other differing feature would make it an unattested core; and the standard readout cannot tell a swap to sˤ from a loss of the modifier.",
+    "REJECTED", [], "Checked against the schema: features(zˤ) minus the two voicing bits IS features(sˤ), element for element (voicing is privative); likewise z plus the pharyngeal bit is zˤ. A test now asserts both. The reading-rule half of the finding is real and is NFR-14.", PM1,
+    [IS + "test_the_base_swap_specification_gives_exactly_the_vector_of_the_voiceless_emphatic"], rationale="The specification gives exactly the vector of sˤ; verified on the schema and pinned by a test.", overlaps=["NFR-14"])
+add("NP2-02", NP2, "finding 2", "HIGH", "validation", "The reference step of the GPU smoke requires every contract check to be PASS; a checkpoint without recorded training sources gives NOT_RECORDED and would fail the smoke falsely.",
+    "REJECTED", [], "The smoke's checkpoint is a revision-3 acquisition checkpoint, which records its sources; the campaign's own run check (acq/xz/xz_run_check.py) requires the same six checks to be PASS and passes on it. Accepting NOT_RECORDED would weaken the check.",
+    rationale="Not applicable to the checkpoints the smoke reads; the stricter rule is the campaign's own.")
+add("NP2-03", NP2, "finding 3", "HIGH", "validation", "The GPU smoke never ran the spherical interpolation (doses 0 and 1 return early), the interaction path, the flat arm or a language override; the effect comparison passed with one changed recording of four touched ones; locality inside a touched utterance is not visible to a comparison of recordings.",
+    "PATCHED", [], "Confirmed by reading. The causal smoke adds the half-dose output patch and the interaction removal and requires every touched recording to change; token-level locality inside an utterance is covered by the tensor tests, which run in the CPU validation step. Still not in the GPU smoke: the flat arm and the language override (CPU compatibility step and tensor tests only).", PM1,
+    [VC + "test_strict_effect_requires_every_touched_recording_to_change"], ["mutation:compare:touched_may_stay_identical"])
+add("NP2-04", NP2, "finding 4", "HIGH", "intervention", "A language override leaves the evaluator's record labels at the manifest language, and with two language modes the same intervened audio is generated twice under two condition names.",
+    "PATCHED", [], "Confirmed against the pinned evaluator. An override (an explicit null tag included) is refused unless exactly one language mode is given; the run record and the relabelled result carry language_override and effective_language.", PM1,
+    [IS + "test_runs_that_could_not_be_read_are_refused_before_anything_is_written"], ["mutation:intervene:override_under_several_modes", "mutation:intervene:null_tag_not_an_override", "mutation:intervene:equals_form_of_lang_mode_missed"])
+add("NP2-05", NP2, "finding 5", "MEDIUM", "intervention", "The launchers took the evaluator's directory with abspath; the evaluator resolves symbolic links before putting its directory on the import path.",
+    "PATCHED", [], "Confirmed (Path(__file__).resolve() in the evaluator). Both launchers use the resolved path. No symbolic link is involved on the workers today; no dedicated test.", PM1)
+add("NP2-06", NP2, "finding 6", "MEDIUM", "intervention", "tokens_selected_total counted every featurisation call (the evaluator featurises a text several times): not a number of tokens.",
+    "PATCHED", [], "Confirmed. tokens_selected_unique_texts and featurize_calls are recorded beside it; the comparison tools read the per-text record, not the total.", PM1)
+add("NP2-07", NP2, "finding 7", "MEDIUM", "intervention", "The evaluator's own result was kept as evaluator_output.unlabelled.json with its standard schema and a passing contract; the guard for standard readouts did not know the dump's markers.",
+    "PATCHED", [], "Confirmed. The kept copy is wrapped under another schema with the sha256 of the original (an unreadable result is kept byte for byte under a non-JSON name); the guard refuses every marker of an intervened or head-silenced run.", PM1,
+    [IS + "test_the_evaluators_result_is_kept_under_another_schema_and_the_guard_sees_every_marker"],
+    ["mutation:intervene:quarantine_keeps_the_schema", "mutation:intervene:quarantine_leaves_the_result", "mutation:intervene:guard_ignores_the_dump"], overlaps=["LIR-05"])
+add("NP2-08", NP2, "finding 8", "MEDIUM", "intervention", "The parent-text control generates through a path no intervention reaches and its records have no EOS trace: the comparison tools fail on it.",
+    "PATCHED", [], "Confirmed. The launcher refuses the option before anything is written.", PM1, [IS + "test_runs_that_could_not_be_read_are_refused_before_anything_is_written"], ["mutation:intervene:parent_text_control_accepted"])
+add("NP2-09", NP2, "finding 9", "MEDIUM", "experiment design", "Injection on plain z switches on the modifier lane AND the interaction term while its random control matches the lane only; no specification injected through the lane alone; the wrong-modifier control may be gated to nothing on this core; one random direction per control.",
+    "PATCHED", [], "Agreed. Added: injection with the interaction term off and its control, lane removal with the interaction term off, two more random seeds for each random control; validation/mod_norms.py reports on the real checkpoint the size of the lane path, of the interaction path and of the wrong modifier's lane contribution (CPU, tonight). The wrong-modifier cell is not read before that file exists.", PM1 + ", " + PM2,
+    [IS + "test_every_declared_specification_validates_and_only_the_null_ones_are_null", NX + "intervene_torch.py::test_injection_without_the_interaction_term_is_core_plus_gated_modifier"], overlaps=["NDR-06"])
+add("NP2-10", NP2, "finding 10", "MEDIUM", "experiment design", "Removing the feature in the flat arm on the HELD-OUT segment cannot test necessity: its recall is already at the floor.",
+    "PATCHED", [], "Agreed. A specification on a TRAINED emphatic (sˤ) of the flat arm is added; the held-out one stays as a sensitivity check only.", PM1)
+add("NP2-11", NP2, "finding 11", "LOW", "intervention", "A selector with a length mark under ignore_length never matched its singleton; keys were not NFC-normalised; feature-named operations were accepted on the shuffled arm, where the selected segment carries another segment's vector.",
+    "PATCHED", [], "All three confirmed and refused or normalised at validation / installation. The fourth point (a non-canonical modifier order skipped by the substitution) is caught by the existing substitution check: no change.", PM1,
+    [IS + "test_a_length_mark_under_ignore_length_is_refused_and_keys_are_normalised", NX + "intervene_torch.py::test_feature_named_operations_are_refused_on_the_shuffled_arm"],
+    ["mutation:intervene:length_mark_under_ignore_length", "mutation:intervene:keys_not_normalised"])
+add("NP2-12", NP2, "finding 12", "LOW", "EOS", "The dump check never opened the saved head inputs and ignored dump records the served run does not hold.",
+    "PATCHED", [], "Confirmed. Shape, finiteness and the index's frame count are checked per trajectory; extra or repeated index rows fail. That the saved state is what the head read is proved where a head is available: eos_fit_adapter.py refuses a head that does not reproduce the dumped logits.", PM1 + ", " + PM2,
+    [VC + "test_dump_parity_checks_the_saved_states_and_the_record_set", NX + "eos_fit_adapter.py::test_the_head_must_reproduce_the_dumped_logits"],
+    ["mutation:compare:saved_states_unchecked", "mutation:compare:extra_dump_records", "mutation:compare:repeated_index_rows"])
+add("NP2-13", NP2, "finding 13", "LOW", "validation", "Smoke script robustness: a panel row without prompt_ipa raised; unquoted argument expansion; a result written non-atomically.",
+    "PATCHED", [], "The missing field is handled. The other two are left: the arguments hold no spaces on the workers and the result is read only after the script ends.", PM1)
+
+NRA = "Neon research assessment (2026-12-11)"
+RS, TS = NX + "relational_shuffle.py::", "tests/test_tonight_entries.py::"
+add("NRA-01", NRA, "section 3, point 1", "MEDIUM", "feature representation", "The interaction term is dropped per token in training (30 %) without the inverse scaling: read as a train / inference mismatch that enlarges the non-compositional residual at inference.",
+    "REJECTED", [], "Read in the encoder: true as a description, not a defect. The whole residual of a token is on or off; at inference every token is in the 'on' state it had in 70 % of its training occurrences, with the same scale. Rescaling would change every existing parent's function. What follows from it is an experiment, not a correction: an acquisition arm with the interaction modules frozen, only if the causal table shows the interaction term carrying the held-out segment.",
+    rationale="Per-token stochastic depth without rescaling is in-distribution at inference; no parent is changed for it.", mitigation="zx_interaction_zero and mod_norms.py measure the interaction path before any recipe change.")
+add("NRA-02", NRA, "section 1.B.1", "MEDIUM", "documentation", "'Symmetric margin: genuine negative' is too wide: the measured arm rejects the tested form (a hinge that raises the error of the twin text on plain-phone audio, over whole utterances unless frame selection was on), not frame-local or warmed-up bidirectional contrast.",
+    "CONFIRMED", [], "Agreed on the wording. FINDINGS keeps the measured number; the class becomes NEGATIVE FOR THE TESTED FORM. To read on the worker: whether the arm ran with frame selection (its recorded command).",
+    mitigation="No claim that bidirectional contrast cannot work; no budget on it now.")
+add("NRA-03", NRA, "section 1.B.2", "MEDIUM", "documentation", "'Head-only and body-only scopes worse than joint' was measured on q; an earlier body-only hybrid arm (revision 2) acquired the emphatics and not q: the negative is contrast-specific, and the natural surgical scope (encoder + flow head + upper layers, speaker projection frozen) was never run.",
+    "CONFIRMED", [], "Agreed on the wording: NEGATIVE for q, not measured for the emphatics on the corrected trainer. --freeze-modules speaker_proj exists in the trainer and was never used: recorded as an untested option, gated behind the cross-voice measurement prerequisites (NDR-08).")
+add("NRA-04", NRA, "section 2.A", "HIGH", "experiment design", "The reading table of the relational / full parent controls had four holes: a relational image of the held-out base far from the images of the trained emphatic bases (a floor would not show that true cores are needed); no identity requirement (two arms can score the same 'marked' rate on different consonants); a full derangement moves modifier bits onto pretraining segments, so the parents differ in the modifier lane's history; one map is one draw.",
+    "PATCHED", [], "All four confirmed by reading our own builder. The report gives the spread of the declared pairs' bases truly and under the map and the search can bound it; every emphatic pair is declared so the checks cover all of them; the modifier lane's token counts in the pretraining corpus are reported truly and under the map; two seeds are prepared for each mode; the plan requires the identity cells for every arm of the table.", PM2,
+    [RS + "test_the_spread_of_the_pair_bases_is_reported_and_can_be_limited", RS + "test_the_full_map_reports_the_modifier_bits_it_moves_into_pretraining"], overlaps=["NDR-01", "NFR-04"])
+add("NRA-05", NRA, "section 2.B", "HIGH", "experiment design", "Two new 8,000-step parents (7-8 GPU-hours) were the only prepared control of the composition claim; a control on the existing hybrid parent that removes the base + modifier link for the acquisition language decides the first question for about a tenth of the cost.",
+    "PATCHED", [], "Agreed and made precise. The reviewer's derangement of the emphatics would make the held-out floor a tautology (the objection of NFR-04); the control implemented keeps every emphatic's true core and gives each core a modifier no other core uses and no corpus trained, on a derived copy of the hybrid parent (tensors proved equal; arm label and map only). Prepared with its reading rule; NOT run.", PM2,
+    [NX + "unshared_modifier.py::test_every_marked_segment_keeps_its_core_and_gets_a_modifier_no_other_core_has", NX + "unshared_modifier.py::test_a_partial_map_goes_on_a_hybrid_parent_only", TS + "test_held_out_arms_exclude_their_segments_from_the_rows_and_from_the_margin"])
+add("NRA-06", NRA, "section 2.C", "MEDIUM", "experiment design", "sˤ is a weak second holdout (one voicing bit from zˤ, 42 medial tokens); more diagnostic: a core-lane holdout (q, ʕ) and a cross-manner modifier holdout (tˤ, rˤ).",
+    "CONFIRMED", [], "Agreed. Prepared: q held out (probe validated, 444 tokens) and the joint holdout {zˤ, ðˤ}. Not prepared: tˤ (its probe was REJECTED in calibration) and rˤ, ʕ (no validated cell as a holdout pair): a holdout whose probe is not validated is INCONCLUSIVE by rule, so they wait for calibration.",
+    mitigation="Today's sˤ result is reported as a same-neighbourhood replication, not as generality.", overlaps=["NDR-03"])
+add("NRA-07", NRA, "sections 4 and 6", "HIGH", "experiment design", "Cross-voice training variants should stop until the probe's shift under host voices is measured on real speech and a speaker-similarity readout exists; the corrected invariance objective proposed is a same-speaker counterfactual shift (marked minus plain text under one voice, matched to the detached donor shift), and the first experiment a timbre-perturbed donor set applied identically to prompt and target.",
+    "CONFIRMED", [], "Agreed with the order; consistent with NDR-08 and with access_gate.py, which refuses a verdict without both measurements. Neither the objective nor the perturbation tool is implemented: no real host-language recordings of the contrast are on the workers as far as recorded (NOT VERIFIED from here), and a new objective in the trainer is a new trainer revision.",
+    mitigation="No cross-voice arm is in tonight's entries.", overlaps=["NDR-08", "NDR-09", "RV-06"])
+add("NRA-08", NRA, "section 3, points 2-4", "MEDIUM", "feature representation", "Design observations on the hybrid encoder: modifier rows start at about twice the core's scale before the layer norm, one scalar scales every modifier, the modifier gate is trained only on the cores that carry a modifier, the context blocks can carry phonotactic cues.",
+    "DEFERRED", [], "Read in the encoder: accurate as descriptions (initial std 0.5 for modifier rows, scalar mod_scale, gate bias 2 with zero weights, two context blocks). None is a defect of a measured result.",
+    rationale="A change of the encoder needs a new parent; nothing measured so far asks for one.", mitigation="validation/mod_norms.py reports the gate and path sizes on the real checkpoint; freezing the gate / the interaction modules / the context blocks during acquisition are conditional arms named in TONIGHT_PLAN.md.")
+
+EA2 = NX + "exposure_audit2.py::"
+amend_pm("NCR-06", "PATCHED", "second version written (next/exposure_audit2.py; the first stays): encoder segments instead of substrings, every phone field, equivalent spellings each under its own name, declared orthography, manifest hashes, corpora that could not be read listed; rows without a phone field block the holdout gate. Real manifests: tonight (CPU). The base model's data is not auditable on the workers: stated in every gate result.", PM1,
+         [EA2 + "test_every_phone_field_is_scanned_not_the_first", EA2 + "test_equivalent_spellings_are_exposure_each_under_its_name", EA2 + "test_orthography_is_scanned_for_declared_equivalents", EA2 + "test_rows_the_audit_could_not_search_block_the_gate"],
+         ["mutation:exposure:first_field_only", "mutation:exposure:spellings_ignored", "mutation:exposure:orthography_ignored", "mutation:exposure:substring_counting", "mutation:exposure:gate_ignores_unsearched_rows"])
+for _f in ("NQ-F02", "LU-P02", "LU-P24"):
+    amend_pm(_f, "PATCHED", "the content column of the --no-capped variant now leaves the capped recordings out by file name and counts them, or prints NOT FILTERED when the content items carry no recording name (no unfiltered mean under the filtered title). The standard table is unchanged. The workers' copy is the old one until the next installation.", PM2,
+             [RT + "test_content_under_no_capped_leaves_out_capped_recordings_by_name_or_says_it_cannot"], ["mutation:reuse:capped_items_averaged", "mutation:reuse:unfiltered_mean_under_filtered_title"])
+for _f in ("NQ-F32", "LU-P32"):
+    amend_pm(_f, "PATCHED", "the request (alphas, target names, existing targets) is validated before anything is read or written. No pure test (the file imports torch): to run on the worker.", PM2)
+amend_pm("NDR-01", "PATCHED", "corrected controls PREPARED, none run: maps over the whole declared inventory before pretraining (full; relational = cores deranged, modifier lane true) with a launcher that gives the unmodified parent trainer a declared map, and the unshared-modifier control on the existing hybrid parent (NRA-05). The historical arms keep the reading of NDR01_SHUFFLED_CONTROL.md.", PM1 + ", " + PM2,
+         [RS + "test_relational_keeps_the_modifier_lane_and_every_relation_and_no_true_core", RS + "test_full_leaves_no_true_vector_and_breaks_every_declared_pair", RS + "test_the_replacement_returns_the_whole_declared_map_and_refuses_an_uncovered_corpus_key"],
+         ["mutation:shuffle:relational_drops_the_modifiers", "mutation:shuffle:true_vector_not_a_problem", "mutation:parent:uncovered_corpus_key_accepted", "mutation:parent:map_restricted_to_the_corpus"])
+amend_pm("NDR-03", "PATCHED", "the joint holdout {zˤ, ðˤ} is prepared as a HELD stage (XJH) with its exposure audit in the CPU preparation; not run.", PM2, [TS + "test_held_out_arms_exclude_their_segments_from_the_rows_and_from_the_margin"])
+amend_pm("NDR-06", "PATCHED", "the specification set now separates feature removal, lane removal with and without the interaction term, injection with and without it, specificity and three random seeds (NP2-09); panel-level wrapper and HELD entries prepared; not run.", PM1 + ", " + PM2,
+         [IS + "test_every_declared_specification_validates_and_only_the_null_ones_are_null", TS + "test_the_minimal_causal_table_runs_first_in_its_declared_order_behind_the_validation"])
+amend_pm("NDR-07", "PATCHED", "the fit reuses the existing D1 tool through an adapter that refuses a head for another weight set or several guidance values, refuses a head that does not reproduce the dumped logits, never fits on the replay split and records what the head is valid for; derive_eos_ckpt.py writes it into one weight set. Not run.", PM2,
+         [NX + "eos_fit_adapter.py::test_a_head_is_valid_for_one_checkpoint_weight_set_and_guidance_value", NX + "eos_fit_adapter.py::test_join_names_what_forbids_a_fit"],
+         ["mutation:refit:head_of_the_other_weight_set", "mutation:refit:several_guidance_values", "mutation:refit:fit_and_replay_share_texts"])
+amend_pm("NR5-04", "CONFIRMED", "reading aid written (next/unk_drift.py): the <unk> row's move against the parent, relative to the typical row, and its component along marked - plain for the trained emphatics; a held-out segment with a row fails. To run on the two atomic arms tonight (CPU).", PM2,
+         [NX + "unk_drift.py::test_a_move_towards_the_marked_member_is_measured_along_the_pair_direction"], ["mutation:unk:direction_reversed", "mutation:unk:held_out_row_accepted"])
+amend_pm("NFR-15", "CONFIRMED", "the part of the final review that the tool had cut was completed on a bundle that states its own size and ends with a marker the reviewer must confirm (build_inline.py; 131,737 bytes, 25 files, marker confirmed): findings NP2-01..13.", PM1)
+amend_pm("NFR-04", "PATCHED", "superseded as controls by maps built over the whole inventory before pretraining (NDR-01) and by the unshared-modifier control (NRA-05); the two extensions stay diagnostics.", PM2)
+
+# stages prepared for the evening: revision 3, option combinations exercised by the stage smokes of C6ZH / C6ZS
+# (a held-out segment list with a reduced margin list; a shuffled-arm parent) under new values. As for the day's
+# stages, each stage's own evidence is its arm-command record.
+NIGHT3 = ["UNSH", "XQH", "XJH"]
+STAGES += NIGHT3
+for _st in NIGHT3:
+    STAGE_INCLUDES[_st] = [R10, LATER]
+    EVIDENCE[f"ARM-COMMANDS-{_st}"] = {"kind": "record", "sources_bound": True, "path": f"runs/AUDIT-EVIDENCE/arm_commands_{_st}.json"}
+    STAGE_EVIDENCE[_st] = [f"ARM-COMMANDS-{_st}"]
+
+
 def _tool():
     import importlib.util
     spec = importlib.util.spec_from_file_location("audit_ledger", TOOL)

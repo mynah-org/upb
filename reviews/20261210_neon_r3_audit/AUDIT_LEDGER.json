@@ -22,8 +22,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "9648b47",
-  "repo_tree_digest": "4276991dfcebd95e93f616bdf85670fcf047b378d93bd0f2c3fc97017c8e45af"
+  "repo_commit": "9a5ef0b92b4da9eb8c2cc34594051b2bd975e7fc",
+  "repo_tree_digest": "f40796c4812afe1ddd88be4f432b81d735d3fb18b2956df9b5288199a32ef26d"
  },
  "revisions": {
   "r4": {
@@ -62,7 +62,10 @@
   "REPH",
   "XSH",
   "REPS",
-  "XSF"
+  "XSF",
+  "UNSH",
+  "XQH",
+  "XJH"
  ],
  "stage_includes": {
   "C1": [
@@ -138,6 +141,18 @@
    "LATER_ARMS"
   ],
   "XSF": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "UNSH": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "XQH": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "XJH": [
    "R10_RELEASE",
    "LATER_ARMS"
   ]
@@ -235,6 +250,15 @@
    "SMOKE-R4",
    "STAGE-SMOKE-C4D",
    "ARM-COMMANDS-C4_DONOR"
+  ],
+  "UNSH": [
+   "ARM-COMMANDS-UNSH"
+  ],
+  "XQH": [
+   "ARM-COMMANDS-XQH"
+  ],
+  "XJH": [
+   "ARM-COMMANDS-XJH"
   ]
  },
  "evidence_by_worker": {
@@ -581,6 +605,21 @@
    "kind": "record",
    "sources_bound": true,
    "path": "runs/AUDIT-EVIDENCE/arm_commands_XSF.json"
+  },
+  "ARM-COMMANDS-UNSH": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_UNSH.json"
+  },
+  "ARM-COMMANDS-XQH": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_XQH.json"
+  },
+  "ARM-COMMANDS-XJH": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_XJH.json"
   }
  },
  "findings": [
@@ -1873,12 +1912,17 @@
    "severity": "BLOCKER",
    "class": "readout",
    "description": "reuse_table.py --no-capped: capped host recordings not excluded by id; the content column never excludes them.",
-   "status": "DEFERRED",
+   "status": "PATCHED",
    "blocks": [],
-   "verification": "Host units now excluded by id (patched 3435b28). The content PER / deletion column under --no-capped still averages capped items (second review: PARTIAL).",
-   "patch": "3435b28 (partial)",
-   "regression_tests": [],
-   "mutation_tests": [],
+   "verification": "Host units now excluded by id (patched 3435b28). The content PER / deletion column under --no-capped still averages capped items (second review: PARTIAL). | 2026-12-11 afternoon: the content column of the --no-capped variant now leaves the capped recordings out by file name and counts them, or prints NOT FILTERED when the content items carry no recording name (no unfiltered mean under the filtered title). The standard table is unchanged. The workers' copy is the old one until the next installation.",
+   "patch": "3435b28 (partial), 9a5ef0b",
+   "regression_tests": [
+    "tests/test_reuse_table.py::test_content_under_no_capped_leaves_out_capped_recordings_by_name_or_says_it_cannot"
+   ],
+   "mutation_tests": [
+    "mutation:reuse:capped_items_averaged",
+    "mutation:reuse:unfiltered_mean_under_filtered_title"
+   ],
    "execution_evidence": [],
    "overlaps": [
     "LU-P02"
@@ -1886,7 +1930,10 @@
    "regression_of": [],
    "rationale": "The standard-mode tables are unaffected and are the ones cited.",
    "mitigation": "Content columns of the --no-capped variant are not to be cited (recorded in VERIFICATION.md and ACQ_READOUT).",
-   "auto_verify": []
+   "auto_verify": [],
+   "status_history": [
+    "DEFERRED"
+   ]
   },
   {
    "id": "NQ-F03",
@@ -2677,10 +2724,10 @@
    "severity": "LOW",
    "class": "readout",
    "description": "interp_ckpt.py validates alphas inside the write loop (partial outputs).",
-   "status": "DEFERRED",
+   "status": "PATCHED",
    "blocks": [],
-   "verification": "Alphas and targets are validated before the first checkpoint is written (patched 3435b28); the compatibility report is still written before that validation (second review: PARTIAL).",
-   "patch": "3435b28 (partial)",
+   "verification": "Alphas and targets are validated before the first checkpoint is written (patched 3435b28); the compatibility report is still written before that validation (second review: PARTIAL). | 2026-12-11 afternoon: the request (alphas, target names, existing targets) is validated before anything is read or written. No pure test (the file imports torch): to run on the worker.",
+   "patch": "3435b28 (partial), 9a5ef0b",
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [],
@@ -2690,7 +2737,10 @@
    "regression_of": [],
    "rationale": "No checkpoint can be written partially any more; the report is harmless.",
    "mitigation": "None needed.",
-   "auto_verify": []
+   "auto_verify": [],
+   "status_history": [
+    "DEFERRED"
+   ]
   },
   {
    "id": "NQ-F33",
@@ -2984,12 +3034,17 @@
    "severity": "LOW",
    "class": "readout",
    "description": "reuse_table.py content units not filtered under --no-capped.",
-   "status": "DEFERRED",
+   "status": "PATCHED",
    "blocks": [],
-   "verification": "See NQ-F02.",
-   "patch": "",
-   "regression_tests": [],
-   "mutation_tests": [],
+   "verification": "See NQ-F02. | 2026-12-11 afternoon: the content column of the --no-capped variant now leaves the capped recordings out by file name and counts them, or prints NOT FILTERED when the content items carry no recording name (no unfiltered mean under the filtered title). The standard table is unchanged. The workers' copy is the old one until the next installation.",
+   "patch": "9a5ef0b",
+   "regression_tests": [
+    "tests/test_reuse_table.py::test_content_under_no_capped_leaves_out_capped_recordings_by_name_or_says_it_cannot"
+   ],
+   "mutation_tests": [
+    "mutation:reuse:capped_items_averaged",
+    "mutation:reuse:unfiltered_mean_under_filtered_title"
+   ],
    "execution_evidence": [],
    "overlaps": [
     "NQ-F02"
@@ -2997,7 +3052,10 @@
    "regression_of": [],
    "rationale": "Standard-mode tables are the ones cited.",
    "mitigation": "--no-capped content columns are not cited.",
-   "auto_verify": []
+   "auto_verify": [],
+   "status_history": [
+    "DEFERRED"
+   ]
   },
   {
    "id": "LU-P10",
@@ -3028,12 +3086,17 @@
    "severity": "LOW",
    "class": "readout",
    "description": "reuse_table.py unit weighting / content filtering incomplete.",
-   "status": "DEFERRED",
+   "status": "PATCHED",
    "blocks": [],
-   "verification": "See NQ-F24b, NQ-F02.",
-   "patch": "",
-   "regression_tests": [],
-   "mutation_tests": [],
+   "verification": "See NQ-F24b, NQ-F02. | 2026-12-11 afternoon: the content column of the --no-capped variant now leaves the capped recordings out by file name and counts them, or prints NOT FILTERED when the content items carry no recording name (no unfiltered mean under the filtered title). The standard table is unchanged. The workers' copy is the old one until the next installation.",
+   "patch": "9a5ef0b",
+   "regression_tests": [
+    "tests/test_reuse_table.py::test_content_under_no_capped_leaves_out_capped_recordings_by_name_or_says_it_cannot"
+   ],
+   "mutation_tests": [
+    "mutation:reuse:capped_items_averaged",
+    "mutation:reuse:unfiltered_mean_under_filtered_title"
+   ],
    "execution_evidence": [],
    "overlaps": [
     "NQ-F24b",
@@ -3042,7 +3105,10 @@
    "regression_of": [],
    "rationale": "See NQ-F24b.",
    "mitigation": "See NQ-F24b.",
-   "auto_verify": []
+   "auto_verify": [],
+   "status_history": [
+    "DEFERRED"
+   ]
   },
   {
    "id": "LU-P32",
@@ -3051,10 +3117,10 @@
    "severity": "LOW",
    "class": "readout",
    "description": "interp_ckpt.py writes its report before validating alphas.",
-   "status": "DEFERRED",
+   "status": "PATCHED",
    "blocks": [],
-   "verification": "See NQ-F32.",
-   "patch": "",
+   "verification": "See NQ-F32. | 2026-12-11 afternoon: the request (alphas, target names, existing targets) is validated before anything is read or written. No pure test (the file imports torch): to run on the worker.",
+   "patch": "9a5ef0b",
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [],
@@ -3064,7 +3130,10 @@
    "regression_of": [],
    "rationale": "Harmless.",
    "mitigation": "None needed.",
-   "auto_verify": []
+   "auto_verify": [],
+   "status_history": [
+    "DEFERRED"
+   ]
   },
   {
    "id": "LU-D4",
@@ -5010,10 +5079,15 @@
    "description": "The <unk> row, which is what the held-out segment IS in the atomic control, is trained on donor rows by unk_dropout (1 %), also inside the margin pass (where an emphatic dropped to <unk> is pushed away from its plain twin): the floor is not frozen and can drift towards the emphatics.",
    "status": "CONFIRMED",
    "blocks": [],
-   "verification": "True by construction (the dropout is the parent's recipe, shared between true and twin text). Not changed in the trainer: the atomic arms keep the parent's recipe, matched to the other encoders. Stated in the plan before any result.",
-   "patch": "",
-   "regression_tests": [],
-   "mutation_tests": [],
+   "verification": "True by construction (the dropout is the parent's recipe, shared between true and twin text). Not changed in the trainer: the atomic arms keep the parent's recipe, matched to the other encoders. Stated in the plan before any result. | 2026-12-11 afternoon: reading aid written (next/unk_drift.py): the <unk> row's move against the parent, relative to the typical row, and its component along marked - plain for the trained emphatics; a held-out segment with a row fails. To run on the two atomic arms tonight (CPU).",
+   "patch": "9a5ef0b",
+   "regression_tests": [
+    "tests/test_unk_drift.py::test_a_move_towards_the_marked_member_is_measured_along_the_pair_direction"
+   ],
+   "mutation_tests": [
+    "mutation:unk:direction_reversed",
+    "mutation:unk:held_out_row_accepted"
+   ],
    "execution_evidence": [],
    "overlaps": [],
    "regression_of": [],
@@ -7138,18 +7212,32 @@
    "severity": "MEDIUM",
    "class": "check",
    "description": "exposure_audit.py: equivalent spellings not covered (zʕ, retracted mark, upper case), only the first non-empty phone field scanned, orthography not scanned, manifest hashes not recorded, the base model's data not audited; the panel builder matches the segment by raw substring.",
-   "status": "CONFIRMED",
+   "status": "PATCHED",
    "blocks": [],
-   "verification": "Read: confirmed. The orthography (ẓ) and the alternative G2P field of the kept donor rows were checked ad hoc (0 rows); the parents' manifest holds no pharyngeal symbol of any kind. The base model's training data is not on these machines: NOT VERIFIED, stated as such.",
-   "patch": "",
-   "regression_tests": [],
-   "mutation_tests": [],
+   "verification": "Read: confirmed. The orthography (ẓ) and the alternative G2P field of the kept donor rows were checked ad hoc (0 rows); the parents' manifest holds no pharyngeal symbol of any kind. The base model's training data is not on these machines: NOT VERIFIED, stated as such. | 2026-12-11 afternoon: second version written (next/exposure_audit2.py; the first stays): encoder segments instead of substrings, every phone field, equivalent spellings each under its own name, declared orthography, manifest hashes, corpora that could not be read listed; rows without a phone field block the holdout gate. Real manifests: tonight (CPU). The base model's data is not auditable on the workers: stated in every gate result.",
+   "patch": "0ad8afc",
+   "regression_tests": [
+    "tests/test_exposure_audit2.py::test_every_phone_field_is_scanned_not_the_first",
+    "tests/test_exposure_audit2.py::test_equivalent_spellings_are_exposure_each_under_its_name",
+    "tests/test_exposure_audit2.py::test_orthography_is_scanned_for_declared_equivalents",
+    "tests/test_exposure_audit2.py::test_rows_the_audit_could_not_search_block_the_gate"
+   ],
+   "mutation_tests": [
+    "mutation:exposure:first_field_only",
+    "mutation:exposure:spellings_ignored",
+    "mutation:exposure:orthography_ignored",
+    "mutation:exposure:substring_counting",
+    "mutation:exposure:gate_ignores_unsearched_rows"
+   ],
    "execution_evidence": [],
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
-   "auto_verify": []
+   "auto_verify": [],
+   "status_history": [
+    "CONFIRMED"
+   ]
   },
   {
    "id": "NCR-07",
@@ -7218,18 +7306,30 @@
    "severity": "HIGH",
    "class": "experiment",
    "description": "The shuffled control does not derange the segments that are new in the acquisition language: its map is built from the parents' corpus and an unmapped segment keeps its true features.",
-   "status": "CONFIRMED",
+   "status": "PATCHED",
    "blocks": [],
-   "verification": "Measured on CPU (checkpoint R10-SHUF-XZ, read only): the map has 158 entries, none an identity; 28 of the 67 Kabyle segment types of the evaluation manifest are not in it (12.1 % of tokens): every emphatic (zˤ sˤ tˤ ðˤ rˤ and their geminates), ħ ʕ β ç ʝ and all geminates; plain z is mapped to ʁ. So in the shuffled arm the emphatics keep true cores and the true modifier bit, while their plain twins are deranged.",
-   "patch": "",
-   "regression_tests": [],
-   "mutation_tests": [],
+   "verification": "Measured on CPU (checkpoint R10-SHUF-XZ, read only): the map has 158 entries, none an identity; 28 of the 67 Kabyle segment types of the evaluation manifest are not in it (12.1 % of tokens): every emphatic (zˤ sˤ tˤ ðˤ rˤ and their geminates), ħ ʕ β ç ʝ and all geminates; plain z is mapped to ʁ. So in the shuffled arm the emphatics keep true cores and the true modifier bit, while their plain twins are deranged. | 2026-12-11 afternoon: corrected controls PREPARED, none run: maps over the whole declared inventory before pretraining (full; relational = cores deranged, modifier lane true) with a launcher that gives the unmodified parent trainer a declared map, and the unshared-modifier control on the existing hybrid parent (NRA-05). The historical arms keep the reading of NDR01_SHUFFLED_CONTROL.md.",
+   "patch": "0ad8afc, 9a5ef0b",
+   "regression_tests": [
+    "tests/test_relational_shuffle.py::test_relational_keeps_the_modifier_lane_and_every_relation_and_no_true_core",
+    "tests/test_relational_shuffle.py::test_full_leaves_no_true_vector_and_breaks_every_declared_pair",
+    "tests/test_relational_shuffle.py::test_the_replacement_returns_the_whole_declared_map_and_refuses_an_uncovered_corpus_key"
+   ],
+   "mutation_tests": [
+    "mutation:shuffle:relational_drops_the_modifiers",
+    "mutation:shuffle:true_vector_not_a_problem",
+    "mutation:parent:uncovered_corpus_key_accepted",
+    "mutation:parent:map_restricted_to_the_corpus"
+   ],
    "execution_evidence": [],
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
    "mitigation": "No retraining. The hybrid - shuffled contrast is reworded: the shuffled held-out arm had an intact emphatic sub-system and a deranged plain z, i.e. it controls for the availability of the trained BASE consonant, not for feature structure as a whole. The report and FINDINGS carry this; a fully deranged control needs a new map and a new arm (a decision for the owner).",
-   "auto_verify": []
+   "auto_verify": [],
+   "status_history": [
+    "CONFIRMED"
+   ]
   },
   {
    "id": "NDR-02",
@@ -7262,13 +7362,14 @@
    "severity": "HIGH",
    "class": "experiment",
    "description": "Holding out zˤ alone leaves ðˤ (voiced, fricative, emphatic: one place feature away) in training: the held-out result could be interpolation from the nearest trained neighbour; q ħ ʕ test the additive core, not the modifier lane, and need a feature-level exposure audit.",
-   "status": "CONFIRMED",
+   "status": "PATCHED",
    "blocks": [],
-   "verification": "Feature vectors read: zˤ and z differ by the single bit mod_pharyngealized; ðˤ shares voicing, manner and the modifier. experiments/r9/next/holdouts.py accepts several held-out segments per entry, lists the seen neighbours by feature distance and refuses a holdout whose evidence is incomplete.",
-   "patch": "",
+   "verification": "Feature vectors read: zˤ and z differ by the single bit mod_pharyngealized; ðˤ shares voicing, manner and the modifier. experiments/r9/next/holdouts.py accepts several held-out segments per entry, lists the seen neighbours by feature distance and refuses a holdout whose evidence is incomplete. | 2026-12-11 afternoon: the joint holdout {zˤ, ðˤ} is prepared as a HELD stage (XJH) with its exposure audit in the CPU preparation; not run.",
+   "patch": "9a5ef0b",
    "regression_tests": [
     "tests/test_holdouts.py::test_neighbours_and_feature_exposure",
-    "tests/test_holdouts.py::test_exposure_must_have_read_every_corpus_and_searched_every_segment"
+    "tests/test_holdouts.py::test_exposure_must_have_read_every_corpus_and_searched_every_segment",
+    "tests/test_tonight_entries.py::test_held_out_arms_exclude_their_segments_from_the_rows_and_from_the_margin"
    ],
    "mutation_tests": [],
    "execution_evidence": [],
@@ -7276,7 +7377,10 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "The joint holdout {zˤ, ðˤ} is the next compositional arm proposed (scored on the validated zˤ|z probe); the sˤ arm running today is read as a second single-segment holdout, with its medial-only probe and 60 tokens stated.",
-   "auto_verify": []
+   "auto_verify": [],
+   "status_history": [
+    "CONFIRMED"
+   ]
   },
   {
    "id": "NDR-04",
@@ -7330,14 +7434,16 @@
    "severity": "HIGH",
    "class": "experiment",
    "description": "The planned ablations lacked: the split between removing the modifier-lane contribution and removing the modifier feature (the interaction term reads the full feature vector), a positive injection on plain z, a norm-matched random control, a base swap, and a second site after the context blocks (target position versus neighbours).",
-   "status": "CONFIRMED",
+   "status": "PATCHED",
    "blocks": [],
-   "verification": "Read in upbn/encoder.py (inter_in takes all features; two context blocks, kernels 3 and 5; final normalisation). experiments/r9/next/intervene.py declares all of them (features, modifier_scale, interaction_scale, gate, random_vector, out_patch with target / neighbours and spherical interpolation, language). Pure tests pass; the tensor tests and the null-parity run on a worker have NOT run.",
-   "patch": "",
+   "verification": "Read in upbn/encoder.py (inter_in takes all features; two context blocks, kernels 3 and 5; final normalisation). experiments/r9/next/intervene.py declares all of them (features, modifier_scale, interaction_scale, gate, random_vector, out_patch with target / neighbours and spherical interpolation, language). Pure tests pass; the tensor tests and the null-parity run on a worker have NOT run. | 2026-12-11 afternoon: the specification set now separates feature removal, lane removal with and without the interaction term, injection with and without it, specificity and three random seeds (NP2-09); panel-level wrapper and HELD entries prepared; not run.",
+   "patch": "0ad8afc, 9a5ef0b",
    "regression_tests": [
     "tests/test_intervene_spec.py::test_new_operations_validate_and_are_not_null",
     "tests/test_intervene_spec.py::test_check_substitution_accepts_only_the_declared_change",
-    "tests/test_intervene_spec.py::test_patch_positions_target_and_neighbours"
+    "tests/test_intervene_spec.py::test_patch_positions_target_and_neighbours",
+    "tests/test_intervene_spec.py::test_every_declared_specification_validates_and_only_the_null_ones_are_null",
+    "tests/test_tonight_entries.py::test_the_minimal_causal_table_runs_first_in_its_declared_order_behind_the_validation"
    ],
    "mutation_tests": [],
    "execution_evidence": [],
@@ -7345,7 +7451,10 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "No intervened run is queued before tests/test_intervene_torch.py passes on a worker and a null intervention reproduces a pinned readout bit for bit.",
-   "auto_verify": []
+   "auto_verify": [],
+   "status_history": [
+    "CONFIRMED"
+   ]
   },
   {
    "id": "NDR-07",
@@ -7354,22 +7463,31 @@
    "severity": "HIGH",
    "class": "EOS",
    "description": "Head refit hazards: the head reads the guidance-combined state (a fit at one guidance value does not hold at another); a raw-fitted head must not be copied into the EMA weights; a labeller that rejects high-error items can drop the capped items it is meant to cure; a one-parameter bias shift must be the baseline; replacing out_eos by a wrapper module would rename state keys; the stop rule breaks before keeping the triggering frame.",
-   "status": "CONFIRMED",
+   "status": "PATCHED",
    "blocks": [],
-   "verification": "Read in the pinned evaluator (z = uncond + cfg * (cond - uncond); EMA keys 'model.<name>'; countdown order). The standard readouts use one guidance value (the wrapper passes the selected one). experiments/r9/next/eos_replay.py replays the rule in the evaluator's order (tested against a copy of the loop on random traces), treats stopped trajectories as censored, records the bias grid, audits rejections by group and compares candidates on a replay split. The trajectory dump (forward hook, not a wrapper) and the derived-checkpoint tool do not exist yet.",
-   "patch": "",
+   "verification": "Read in the pinned evaluator (z = uncond + cfg * (cond - uncond); EMA keys 'model.<name>'; countdown order). The standard readouts use one guidance value (the wrapper passes the selected one). experiments/r9/next/eos_replay.py replays the rule in the evaluator's order (tested against a copy of the loop on random traces), treats stopped trajectories as censored, records the bias grid, audits rejections by group and compares candidates on a replay split. The trajectory dump (forward hook, not a wrapper) and the derived-checkpoint tool do not exist yet. | 2026-12-11 afternoon: the fit reuses the existing D1 tool through an adapter that refuses a head for another weight set or several guidance values, refuses a head that does not reproduce the dumped logits, never fits on the replay split and records what the head is valid for; derive_eos_ckpt.py writes it into one weight set. Not run.",
+   "patch": "9a5ef0b",
    "regression_tests": [
     "tests/test_eos_replay.py::test_stop_frame_equals_the_evaluator_loop_on_random_traces",
     "tests/test_eos_replay.py::test_censored_trajectory_cannot_be_replayed_later_than_its_stop",
-    "tests/test_eos_replay.py::test_screen_selects_on_fit_and_reads_on_replay_with_rejections_counted"
+    "tests/test_eos_replay.py::test_screen_selects_on_fit_and_reads_on_replay_with_rejections_counted",
+    "tests/test_eos_fit_adapter.py::test_a_head_is_valid_for_one_checkpoint_weight_set_and_guidance_value",
+    "tests/test_eos_fit_adapter.py::test_join_names_what_forbids_a_fit"
    ],
-   "mutation_tests": [],
+   "mutation_tests": [
+    "mutation:refit:head_of_the_other_weight_set",
+    "mutation:refit:several_guidance_values",
+    "mutation:refit:fit_and_replay_share_texts"
+   ],
    "execution_evidence": [],
    "overlaps": [],
    "regression_of": [],
    "rationale": "",
    "mitigation": "No head is refitted or derived until the dump exists and the bias-only baseline has been read on the 7 parent languages as well as Kabyle.",
-   "auto_verify": []
+   "auto_verify": [],
+   "status_history": [
+    "CONFIRMED"
+   ]
   },
   {
    "id": "NDR-08",
@@ -7841,10 +7959,10 @@
    "severity": "HIGH",
    "class": "experiment design",
    "description": "The two corrected shuffled maps do not deliver the control they were presented as: SCRAMBLED may map the held-out emphatic onto another emphatic or strip its modifier by the luck of the seed; CONSISTENT collides a geminate with its singleton where the image already carries length and sends consonants to vowels; and both extend a parent that was pretrained without any modifier relation, so a low CONSISTENT result would not show that phonetic truth is needed.",
-   "status": "CONFIRMED",
+   "status": "PATCHED",
    "blocks": [],
-   "verification": "Agreed after reading the map facts (t -> a long aspirated vowel in the measured map). The extension tool now reports per added segment the modifiers its image loses, refuses a map with collisions unless told to, and takes the union of the inventories; the note presents both maps as diagnostics and names the decisive control (a new parent pretrained with a structure-preserving derangement). No arm is proposed as decisive on the extensions.",
-   "patch": "",
+   "verification": "Agreed after reading the map facts (t -> a long aspirated vowel in the measured map). The extension tool now reports per added segment the modifiers its image loses, refuses a map with collisions unless told to, and takes the union of the inventories; the note presents both maps as diagnostics and names the decisive control (a new parent pretrained with a structure-preserving derangement). No arm is proposed as decisive on the extensions. | 2026-12-11 afternoon: superseded as controls by maps built over the whole inventory before pretraining (NDR-01) and by the unshared-modifier control (NRA-05); the two extensions stay diagnostics.",
+   "patch": "9a5ef0b",
    "regression_tests": [
     "tests/test_shuffle_audit.py::test_extension_reports_what_each_image_loses_and_geminate_collisions",
     "tests/test_shuffle_audit.py::test_merge_sums_inventories_and_the_command_refuses_collisions"
@@ -7857,7 +7975,10 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "Nothing is queued; the claim 'the hybrid advantage needs phonetically true features' is listed as not supported in FINDINGS and in the note.",
-   "auto_verify": []
+   "auto_verify": [],
+   "status_history": [
+    "CONFIRMED"
+   ]
   },
   {
    "id": "NFR-05",
@@ -8126,8 +8247,8 @@
    "description": "The final review judged the two earlier rejections sound (launcher kept instead of a sibling evaluator; norm of the random control), with residual risks: the kill window of the launcher, the norm match ignoring the interaction term's share of an injected feature, one random direction only. Its own input was truncated: it did not see the evaluator, the specifications or the ledger decisions.",
    "status": "CONFIRMED",
    "blocks": [],
-   "verification": "Recorded. The residual risks are stated in intervene.py (kill window) and here (norm match): the random control should be run with two or three seeds and the cosine to the interaction difference logged when the causal table is produced.",
-   "patch": "",
+   "verification": "Recorded. The residual risks are stated in intervene.py (kill window) and here (norm match): the random control should be run with two or three seeds and the cosine to the interaction difference logged when the causal table is produced. | 2026-12-11 afternoon: the part of the final review that the tool had cut was completed on a bundle that states its own size and ends with a marker the reviewer must confirm (build_inline.py; 131,737 bytes, 25 files, marker confirmed): findings NP2-01..13.",
+   "patch": "0ad8afc",
    "regression_tests": [],
    "mutation_tests": [],
    "execution_evidence": [],
@@ -8138,6 +8259,486 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "The parts the reviewer could not see (launcher against the pinned evaluator) are exactly what the worker validation exercises: V-PARITY, V-CAUSAL, V-EOSDUMP.",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-01",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 1",
+   "severity": "HIGH",
+   "class": "intervention",
+   "description": "The base-swap specification (voicing bits of zˤ set to 0, 'expected sˤ-like') was not verified against the schema: an explicit voiceless bit or any other differing feature would make it an unattested core; and the standard readout cannot tell a swap to sˤ from a loss of the modifier.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "Checked against the schema: features(zˤ) minus the two voicing bits IS features(sˤ), element for element (voicing is privative); likewise z plus the pharyngeal bit is zˤ. A test now asserts both. The reading-rule half of the finding is real and is NFR-14.",
+   "patch": "0ad8afc",
+   "regression_tests": [
+    "tests/test_intervene_spec.py::test_the_base_swap_specification_gives_exactly_the_vector_of_the_voiceless_emphatic"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NFR-14"
+   ],
+   "regression_of": [],
+   "rationale": "The specification gives exactly the vector of sˤ; verified on the schema and pinned by a test.",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-02",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 2",
+   "severity": "HIGH",
+   "class": "validation",
+   "description": "The reference step of the GPU smoke requires every contract check to be PASS; a checkpoint without recorded training sources gives NOT_RECORDED and would fail the smoke falsely.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "The smoke's checkpoint is a revision-3 acquisition checkpoint, which records its sources; the campaign's own run check (acq/xz/xz_run_check.py) requires the same six checks to be PASS and passes on it. Accepting NOT_RECORDED would weaken the check.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Not applicable to the checkpoints the smoke reads; the stricter rule is the campaign's own.",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-03",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 3",
+   "severity": "HIGH",
+   "class": "validation",
+   "description": "The GPU smoke never ran the spherical interpolation (doses 0 and 1 return early), the interaction path, the flat arm or a language override; the effect comparison passed with one changed recording of four touched ones; locality inside a touched utterance is not visible to a comparison of recordings.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. The causal smoke adds the half-dose output patch and the interaction removal and requires every touched recording to change; token-level locality inside an utterance is covered by the tensor tests, which run in the CPU validation step. Still not in the GPU smoke: the flat arm and the language override (CPU compatibility step and tensor tests only).",
+   "patch": "0ad8afc",
+   "regression_tests": [
+    "tests/test_validation_compare.py::test_strict_effect_requires_every_touched_recording_to_change"
+   ],
+   "mutation_tests": [
+    "mutation:compare:touched_may_stay_identical"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-04",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 4",
+   "severity": "HIGH",
+   "class": "intervention",
+   "description": "A language override leaves the evaluator's record labels at the manifest language, and with two language modes the same intervened audio is generated twice under two condition names.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed against the pinned evaluator. An override (an explicit null tag included) is refused unless exactly one language mode is given; the run record and the relabelled result carry language_override and effective_language.",
+   "patch": "0ad8afc",
+   "regression_tests": [
+    "tests/test_intervene_spec.py::test_runs_that_could_not_be_read_are_refused_before_anything_is_written"
+   ],
+   "mutation_tests": [
+    "mutation:intervene:override_under_several_modes",
+    "mutation:intervene:null_tag_not_an_override",
+    "mutation:intervene:equals_form_of_lang_mode_missed"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-05",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 5",
+   "severity": "MEDIUM",
+   "class": "intervention",
+   "description": "The launchers took the evaluator's directory with abspath; the evaluator resolves symbolic links before putting its directory on the import path.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed (Path(__file__).resolve() in the evaluator). Both launchers use the resolved path. No symbolic link is involved on the workers today; no dedicated test.",
+   "patch": "0ad8afc",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-06",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 6",
+   "severity": "MEDIUM",
+   "class": "intervention",
+   "description": "tokens_selected_total counted every featurisation call (the evaluator featurises a text several times): not a number of tokens.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. tokens_selected_unique_texts and featurize_calls are recorded beside it; the comparison tools read the per-text record, not the total.",
+   "patch": "0ad8afc",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-07",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 7",
+   "severity": "MEDIUM",
+   "class": "intervention",
+   "description": "The evaluator's own result was kept as evaluator_output.unlabelled.json with its standard schema and a passing contract; the guard for standard readouts did not know the dump's markers.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. The kept copy is wrapped under another schema with the sha256 of the original (an unreadable result is kept byte for byte under a non-JSON name); the guard refuses every marker of an intervened or head-silenced run.",
+   "patch": "0ad8afc",
+   "regression_tests": [
+    "tests/test_intervene_spec.py::test_the_evaluators_result_is_kept_under_another_schema_and_the_guard_sees_every_marker"
+   ],
+   "mutation_tests": [
+    "mutation:intervene:quarantine_keeps_the_schema",
+    "mutation:intervene:quarantine_leaves_the_result",
+    "mutation:intervene:guard_ignores_the_dump"
+   ],
+   "execution_evidence": [],
+   "overlaps": [
+    "LIR-05"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-08",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 8",
+   "severity": "MEDIUM",
+   "class": "intervention",
+   "description": "The parent-text control generates through a path no intervention reaches and its records have no EOS trace: the comparison tools fail on it.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. The launcher refuses the option before anything is written.",
+   "patch": "0ad8afc",
+   "regression_tests": [
+    "tests/test_intervene_spec.py::test_runs_that_could_not_be_read_are_refused_before_anything_is_written"
+   ],
+   "mutation_tests": [
+    "mutation:intervene:parent_text_control_accepted"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-09",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 9",
+   "severity": "MEDIUM",
+   "class": "experiment design",
+   "description": "Injection on plain z switches on the modifier lane AND the interaction term while its random control matches the lane only; no specification injected through the lane alone; the wrong-modifier control may be gated to nothing on this core; one random direction per control.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Agreed. Added: injection with the interaction term off and its control, lane removal with the interaction term off, two more random seeds for each random control; validation/mod_norms.py reports on the real checkpoint the size of the lane path, of the interaction path and of the wrong modifier's lane contribution (CPU, tonight). The wrong-modifier cell is not read before that file exists.",
+   "patch": "0ad8afc, 9a5ef0b",
+   "regression_tests": [
+    "tests/test_intervene_spec.py::test_every_declared_specification_validates_and_only_the_null_ones_are_null",
+    "tests/test_intervene_torch.py::test_injection_without_the_interaction_term_is_core_plus_gated_modifier"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NDR-06"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-10",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 10",
+   "severity": "MEDIUM",
+   "class": "experiment design",
+   "description": "Removing the feature in the flat arm on the HELD-OUT segment cannot test necessity: its recall is already at the floor.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Agreed. A specification on a TRAINED emphatic (sˤ) of the flat arm is added; the held-out one stays as a sensitivity check only.",
+   "patch": "0ad8afc",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-11",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 11",
+   "severity": "LOW",
+   "class": "intervention",
+   "description": "A selector with a length mark under ignore_length never matched its singleton; keys were not NFC-normalised; feature-named operations were accepted on the shuffled arm, where the selected segment carries another segment's vector.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "All three confirmed and refused or normalised at validation / installation. The fourth point (a non-canonical modifier order skipped by the substitution) is caught by the existing substitution check: no change.",
+   "patch": "0ad8afc",
+   "regression_tests": [
+    "tests/test_intervene_spec.py::test_a_length_mark_under_ignore_length_is_refused_and_keys_are_normalised",
+    "tests/test_intervene_torch.py::test_feature_named_operations_are_refused_on_the_shuffled_arm"
+   ],
+   "mutation_tests": [
+    "mutation:intervene:length_mark_under_ignore_length",
+    "mutation:intervene:keys_not_normalised"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-12",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 12",
+   "severity": "LOW",
+   "class": "EOS",
+   "description": "The dump check never opened the saved head inputs and ignored dump records the served run does not hold.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Shape, finiteness and the index's frame count are checked per trajectory; extra or repeated index rows fail. That the saved state is what the head read is proved where a head is available: eos_fit_adapter.py refuses a head that does not reproduce the dumped logits.",
+   "patch": "0ad8afc, 9a5ef0b",
+   "regression_tests": [
+    "tests/test_validation_compare.py::test_dump_parity_checks_the_saved_states_and_the_record_set",
+    "tests/test_eos_fit_adapter.py::test_the_head_must_reproduce_the_dumped_logits"
+   ],
+   "mutation_tests": [
+    "mutation:compare:saved_states_unchecked",
+    "mutation:compare:extra_dump_records",
+    "mutation:compare:repeated_index_rows"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NP2-13",
+   "source": "Neon final review, completion (gap cycle)",
+   "source_ref": "finding 13",
+   "severity": "LOW",
+   "class": "validation",
+   "description": "Smoke script robustness: a panel row without prompt_ipa raised; unquoted argument expansion; a result written non-atomically.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "The missing field is handled. The other two are left: the arguments hold no spaces on the workers and the result is read only after the script ends.",
+   "patch": "0ad8afc",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NRA-01",
+   "source": "Neon research assessment (2026-12-11)",
+   "source_ref": "section 3, point 1",
+   "severity": "MEDIUM",
+   "class": "feature representation",
+   "description": "The interaction term is dropped per token in training (30 %) without the inverse scaling: read as a train / inference mismatch that enlarges the non-compositional residual at inference.",
+   "status": "REJECTED",
+   "blocks": [],
+   "verification": "Read in the encoder: true as a description, not a defect. The whole residual of a token is on or off; at inference every token is in the 'on' state it had in 70 % of its training occurrences, with the same scale. Rescaling would change every existing parent's function. What follows from it is an experiment, not a correction: an acquisition arm with the interaction modules frozen, only if the causal table shows the interaction term carrying the held-out segment.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "Per-token stochastic depth without rescaling is in-distribution at inference; no parent is changed for it.",
+   "mitigation": "zx_interaction_zero and mod_norms.py measure the interaction path before any recipe change.",
+   "auto_verify": []
+  },
+  {
+   "id": "NRA-02",
+   "source": "Neon research assessment (2026-12-11)",
+   "source_ref": "section 1.B.1",
+   "severity": "MEDIUM",
+   "class": "documentation",
+   "description": "'Symmetric margin: genuine negative' is too wide: the measured arm rejects the tested form (a hinge that raises the error of the twin text on plain-phone audio, over whole utterances unless frame selection was on), not frame-local or warmed-up bidirectional contrast.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Agreed on the wording. FINDINGS keeps the measured number; the class becomes NEGATIVE FOR THE TESTED FORM. To read on the worker: whether the arm ran with frame selection (its recorded command).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "No claim that bidirectional contrast cannot work; no budget on it now.",
+   "auto_verify": []
+  },
+  {
+   "id": "NRA-03",
+   "source": "Neon research assessment (2026-12-11)",
+   "source_ref": "section 1.B.2",
+   "severity": "MEDIUM",
+   "class": "documentation",
+   "description": "'Head-only and body-only scopes worse than joint' was measured on q; an earlier body-only hybrid arm (revision 2) acquired the emphatics and not q: the negative is contrast-specific, and the natural surgical scope (encoder + flow head + upper layers, speaker projection frozen) was never run.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Agreed on the wording: NEGATIVE for q, not measured for the emphatics on the corrected trainer. --freeze-modules speaker_proj exists in the trainer and was never used: recorded as an untested option, gated behind the cross-voice measurement prerequisites (NDR-08).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NRA-04",
+   "source": "Neon research assessment (2026-12-11)",
+   "source_ref": "section 2.A",
+   "severity": "HIGH",
+   "class": "experiment design",
+   "description": "The reading table of the relational / full parent controls had four holes: a relational image of the held-out base far from the images of the trained emphatic bases (a floor would not show that true cores are needed); no identity requirement (two arms can score the same 'marked' rate on different consonants); a full derangement moves modifier bits onto pretraining segments, so the parents differ in the modifier lane's history; one map is one draw.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "All four confirmed by reading our own builder. The report gives the spread of the declared pairs' bases truly and under the map and the search can bound it; every emphatic pair is declared so the checks cover all of them; the modifier lane's token counts in the pretraining corpus are reported truly and under the map; two seeds are prepared for each mode; the plan requires the identity cells for every arm of the table.",
+   "patch": "9a5ef0b",
+   "regression_tests": [
+    "tests/test_relational_shuffle.py::test_the_spread_of_the_pair_bases_is_reported_and_can_be_limited",
+    "tests/test_relational_shuffle.py::test_the_full_map_reports_the_modifier_bits_it_moves_into_pretraining"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NDR-01",
+    "NFR-04"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NRA-05",
+   "source": "Neon research assessment (2026-12-11)",
+   "source_ref": "section 2.B",
+   "severity": "HIGH",
+   "class": "experiment design",
+   "description": "Two new 8,000-step parents (7-8 GPU-hours) were the only prepared control of the composition claim; a control on the existing hybrid parent that removes the base + modifier link for the acquisition language decides the first question for about a tenth of the cost.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Agreed and made precise. The reviewer's derangement of the emphatics would make the held-out floor a tautology (the objection of NFR-04); the control implemented keeps every emphatic's true core and gives each core a modifier no other core uses and no corpus trained, on a derived copy of the hybrid parent (tensors proved equal; arm label and map only). Prepared with its reading rule; NOT run.",
+   "patch": "9a5ef0b",
+   "regression_tests": [
+    "tests/test_unshared_modifier.py::test_every_marked_segment_keeps_its_core_and_gets_a_modifier_no_other_core_has",
+    "tests/test_unshared_modifier.py::test_a_partial_map_goes_on_a_hybrid_parent_only",
+    "tests/test_tonight_entries.py::test_held_out_arms_exclude_their_segments_from_the_rows_and_from_the_margin"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NRA-06",
+   "source": "Neon research assessment (2026-12-11)",
+   "source_ref": "section 2.C",
+   "severity": "MEDIUM",
+   "class": "experiment design",
+   "description": "sˤ is a weak second holdout (one voicing bit from zˤ, 42 medial tokens); more diagnostic: a core-lane holdout (q, ʕ) and a cross-manner modifier holdout (tˤ, rˤ).",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Agreed. Prepared: q held out (probe validated, 444 tokens) and the joint holdout {zˤ, ðˤ}. Not prepared: tˤ (its probe was REJECTED in calibration) and rˤ, ʕ (no validated cell as a holdout pair): a holdout whose probe is not validated is INCONCLUSIVE by rule, so they wait for calibration.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NDR-03"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Today's sˤ result is reported as a same-neighbourhood replication, not as generality.",
+   "auto_verify": []
+  },
+  {
+   "id": "NRA-07",
+   "source": "Neon research assessment (2026-12-11)",
+   "source_ref": "sections 4 and 6",
+   "severity": "HIGH",
+   "class": "experiment design",
+   "description": "Cross-voice training variants should stop until the probe's shift under host voices is measured on real speech and a speaker-similarity readout exists; the corrected invariance objective proposed is a same-speaker counterfactual shift (marked minus plain text under one voice, matched to the detached donor shift), and the first experiment a timbre-perturbed donor set applied identically to prompt and target.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Agreed with the order; consistent with NDR-08 and with access_gate.py, which refuses a verdict without both measurements. Neither the objective nor the perturbation tool is implemented: no real host-language recordings of the contrast are on the workers as far as recorded (NOT VERIFIED from here), and a new objective in the trainer is a new trainer revision.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NDR-08",
+    "NDR-09",
+    "RV-06"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "No cross-voice arm is in tonight's entries.",
+   "auto_verify": []
+  },
+  {
+   "id": "NRA-08",
+   "source": "Neon research assessment (2026-12-11)",
+   "source_ref": "section 3, points 2-4",
+   "severity": "MEDIUM",
+   "class": "feature representation",
+   "description": "Design observations on the hybrid encoder: modifier rows start at about twice the core's scale before the layer norm, one scalar scales every modifier, the modifier gate is trained only on the cores that carry a modifier, the context blocks can carry phonotactic cues.",
+   "status": "DEFERRED",
+   "blocks": [],
+   "verification": "Read in the encoder: accurate as descriptions (initial std 0.5 for modifier rows, scalar mod_scale, gate bias 2 with zero weights, two context blocks). None is a defect of a measured result.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "A change of the encoder needs a new parent; nothing measured so far asks for one.",
+   "mitigation": "validation/mod_norms.py reports the gate and path sizes on the real checkpoint; freezing the gate / the interaction modules / the context blocks during acquisition are conditional arms named in TONIGHT_PLAN.md.",
    "auto_verify": []
   }
  ]
