@@ -1,0 +1,204 @@
+{
+  "status": "PRIVATE_UNBLINDING_MAP",
+  "seed": 20261130,
+  "items": [
+    {
+      "clip_id": "it-01-ba-05d10c",
+      "pair_id": 1,
+      "condition": "base_original",
+      "filename": "12428_11418_000078",
+      "speaker": "it-12428",
+      "seed": 11,
+      "ipa": "maj pˈur ˌʊna paɾˈɔla non ʎɪ kaskˈɔ dˌalla bˈokːa se non ke passˈando per t͡ʃˈɛrta ˈakːwa ke ˌɛra pˈel vjˈad͡ʒːo s intratˈɛnne il kavˈallo per ˈɛsserlɪ venˈuta volontˈa dɪ stalˈare e stˈalo ˈivɪ ad͡ʒːʊnd͡ʒˈɛndo ˈakːwa",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/base_original__12428_11418_000078__s11.wav",
+      "duration_s": 13.2
+    },
+    {
+      "clip_id": "it-01-in-bab57d",
+      "pair_id": 1,
+      "condition": "init_compact",
+      "filename": "12428_11418_000078",
+      "speaker": "it-12428",
+      "seed": 11,
+      "ipa": "maj pˈur ˌʊna paɾˈɔla non ʎɪ kaskˈɔ dˌalla bˈokːa se non ke passˈando per t͡ʃˈɛrta ˈakːwa ke ˌɛra pˈel vjˈad͡ʒːo s intratˈɛnne il kavˈallo per ˈɛsserlɪ venˈuta volontˈa dɪ stalˈare e stˈalo ˈivɪ ad͡ʒːʊnd͡ʒˈɛndo ˈakːwa",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/init_compact__12428_11418_000078__s11.wav",
+      "duration_s": 12.56
+    },
+    {
+      "clip_id": "it-01-st-eabeaa",
+      "pair_id": 1,
+      "condition": "student_compact",
+      "filename": "12428_11418_000078",
+      "speaker": "it-12428",
+      "seed": 11,
+      "ipa": "maj pˈur ˌʊna paɾˈɔla non ʎɪ kaskˈɔ dˌalla bˈokːa se non ke passˈando per t͡ʃˈɛrta ˈakːwa ke ˌɛra pˈel vjˈad͡ʒːo s intratˈɛnne il kavˈallo per ˈɛsserlɪ venˈuta volontˈa dɪ stalˈare e stˈalo ˈivɪ ad͡ʒːʊnd͡ʒˈɛndo ˈakːwa",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/student_compact__12428_11418_000078__s11.wav",
+      "duration_s": 12.16
+    },
+    {
+      "clip_id": "it-02-ba-4b35f3",
+      "pair_id": 2,
+      "condition": "base_original",
+      "filename": "12428_11418_000103",
+      "speaker": "it-12428",
+      "seed": 11,
+      "ipa": "il kwˈale pˈɔi ke ˈɛbːe konsiderˈato kwˌeste paɾˈɔle fˈet͡ʃe ritornˈar il korɾiˈɛre indjˈɛtro skrivˈɛndo al dˈetːo d͡ʒerolˈɔmo ke sˈotːo pˈena dɪ skomˈunika dovˈɛsse venˈir ˌalla prezˈent͡sia sˌʊa",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/base_original__12428_11418_000103__s11.wav",
+      "duration_s": 11.36
+    },
+    {
+      "clip_id": "it-02-in-9bc896",
+      "pair_id": 2,
+      "condition": "init_compact",
+      "filename": "12428_11418_000103",
+      "speaker": "it-12428",
+      "seed": 11,
+      "ipa": "il kwˈale pˈɔi ke ˈɛbːe konsiderˈato kwˌeste paɾˈɔle fˈet͡ʃe ritornˈar il korɾiˈɛre indjˈɛtro skrivˈɛndo al dˈetːo d͡ʒerolˈɔmo ke sˈotːo pˈena dɪ skomˈunika dovˈɛsse venˈir ˌalla prezˈent͡sia sˌʊa",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/init_compact__12428_11418_000103__s11.wav",
+      "duration_s": 12.0
+    },
+    {
+      "clip_id": "it-02-st-4a34fe",
+      "pair_id": 2,
+      "condition": "student_compact",
+      "filename": "12428_11418_000103",
+      "speaker": "it-12428",
+      "seed": 11,
+      "ipa": "il kwˈale pˈɔi ke ˈɛbːe konsiderˈato kwˌeste paɾˈɔle fˈet͡ʃe ritornˈar il korɾiˈɛre indjˈɛtro skrivˈɛndo al dˈetːo d͡ʒerolˈɔmo ke sˈotːo pˈena dɪ skomˈunika dovˈɛsse venˈir ˌalla prezˈent͡sia sˌʊa",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/student_compact__12428_11418_000103__s11.wav",
+      "duration_s": 10.88
+    },
+    {
+      "clip_id": "it-03-ba-dab416",
+      "pair_id": 3,
+      "condition": "base_original",
+      "filename": "4971_4125_000029",
+      "speaker": "it-4971",
+      "seed": 11,
+      "ipa": "ˌʊna sˈera in fˈine sˈɛra akːˈɔrta ke kwel raɡat͡sːˈone privˈato kozˈi dˈun trˈatːo dellajˈuto dɪ lˌɛi dˌella kompaɲˈia t͡ʃˌiˈakːaˈɛlla ʎɪ kont͡ʃedˈɛva e dˌeʎɪ skˈert͡sɪ ke sɪ permetːˈeva kon lˌʊi sapːostˈava per spjˈarla per sentˈirla kantˈare o sonˈare",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/base_original__4971_4125_000029__s11.wav",
+      "duration_s": 12.96
+    },
+    {
+      "clip_id": "it-03-in-e0bf3e",
+      "pair_id": 3,
+      "condition": "init_compact",
+      "filename": "4971_4125_000029",
+      "speaker": "it-4971",
+      "seed": 11,
+      "ipa": "ˌʊna sˈera in fˈine sˈɛra akːˈɔrta ke kwel raɡat͡sːˈone privˈato kozˈi dˈun trˈatːo dellajˈuto dɪ lˌɛi dˌella kompaɲˈia t͡ʃˌiˈakːaˈɛlla ʎɪ kont͡ʃedˈɛva e dˌeʎɪ skˈert͡sɪ ke sɪ permetːˈeva kon lˌʊi sapːostˈava per spjˈarla per sentˈirla kantˈare o sonˈare",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/init_compact__4971_4125_000029__s11.wav",
+      "duration_s": 14.08
+    },
+    {
+      "clip_id": "it-03-st-328473",
+      "pair_id": 3,
+      "condition": "student_compact",
+      "filename": "4971_4125_000029",
+      "speaker": "it-4971",
+      "seed": 11,
+      "ipa": "ˌʊna sˈera in fˈine sˈɛra akːˈɔrta ke kwel raɡat͡sːˈone privˈato kozˈi dˈun trˈatːo dellajˈuto dɪ lˌɛi dˌella kompaɲˈia t͡ʃˌiˈakːaˈɛlla ʎɪ kont͡ʃedˈɛva e dˌeʎɪ skˈert͡sɪ ke sɪ permetːˈeva kon lˌʊi sapːostˈava per spjˈarla per sentˈirla kantˈare o sonˈare",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/student_compact__4971_4125_000029__s11.wav",
+      "duration_s": 13.52
+    },
+    {
+      "clip_id": "it-04-ba-bef651",
+      "pair_id": 4,
+      "condition": "base_original",
+      "filename": "4971_4125_000053",
+      "speaker": "it-4971",
+      "seed": 11,
+      "ipa": "e lo zɡwˈardo dˌeɪ bˈeʎɪ ˈɔkːɪ nˈerɪ ke le lˈuŋɡe t͡ʃˈiʎa kwˈazɪ vellʊtˈavano e il sʊˈɔno dˌella vˈot͡ʃe armonjˈɔza parˈɛva volˈessero ankˈɛssɪ atːenʊˈare kon un t͡ʃˈɛrto stˈudio ke le dˈava pˈena limpressjˈone dalterˈiːd͡ʒa ke kwel sˌʊo kˈɔrpo kozˈi ɡrˈande potˈɛva destˈare sˈulle prˈime e ne sorɾidˈɛva mestamˈente",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/base_original__4971_4125_000053__s11.wav",
+      "duration_s": 15.2
+    },
+    {
+      "clip_id": "it-04-in-771762",
+      "pair_id": 4,
+      "condition": "init_compact",
+      "filename": "4971_4125_000053",
+      "speaker": "it-4971",
+      "seed": 11,
+      "ipa": "e lo zɡwˈardo dˌeɪ bˈeʎɪ ˈɔkːɪ nˈerɪ ke le lˈuŋɡe t͡ʃˈiʎa kwˈazɪ vellʊtˈavano e il sʊˈɔno dˌella vˈot͡ʃe armonjˈɔza parˈɛva volˈessero ankˈɛssɪ atːenʊˈare kon un t͡ʃˈɛrto stˈudio ke le dˈava pˈena limpressjˈone dalterˈiːd͡ʒa ke kwel sˌʊo kˈɔrpo kozˈi ɡrˈande potˈɛva destˈare sˈulle prˈime e ne sorɾidˈɛva mestamˈente",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/init_compact__4971_4125_000053__s11.wav",
+      "duration_s": 14.88
+    },
+    {
+      "clip_id": "it-04-st-8f30f6",
+      "pair_id": 4,
+      "condition": "student_compact",
+      "filename": "4971_4125_000053",
+      "speaker": "it-4971",
+      "seed": 11,
+      "ipa": "e lo zɡwˈardo dˌeɪ bˈeʎɪ ˈɔkːɪ nˈerɪ ke le lˈuŋɡe t͡ʃˈiʎa kwˈazɪ vellʊtˈavano e il sʊˈɔno dˌella vˈot͡ʃe armonjˈɔza parˈɛva volˈessero ankˈɛssɪ atːenʊˈare kon un t͡ʃˈɛrto stˈudio ke le dˈava pˈena limpressjˈone dalterˈiːd͡ʒa ke kwel sˌʊo kˈɔrpo kozˈi ɡrˈande potˈɛva destˈare sˈulle prˈime e ne sorɾidˈɛva mestamˈente",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/student_compact__4971_4125_000053__s11.wav",
+      "duration_s": 15.52
+    },
+    {
+      "clip_id": "it-05-ba-f9b5ae",
+      "pair_id": 5,
+      "condition": "base_original",
+      "filename": "4971_4125_000213",
+      "speaker": "it-4971",
+      "seed": 11,
+      "ipa": "nˈɔ kwˈa tʊ rimˈanɪ kwˈa ˌalla katˈena kon me ˈio per te mɪ sˈon prˈeze le bˈɛffe ˈora bˈasta vjˈɛnɪ vˈia ˈeʃɪ da kodˈɛsto tˈuo kˈovo non vˈoʎo stˈar pjʊ sˈolo a pjˈand͡ʒere la mˌia pˈena fwˈɔrɪ fwˈɔrɪ e la spˈinse fwˈɔrɪ dˌella kˈamera",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/base_original__4971_4125_000213__s11.wav",
+      "duration_s": 12.0
+    },
+    {
+      "clip_id": "it-05-in-cb5038",
+      "pair_id": 5,
+      "condition": "init_compact",
+      "filename": "4971_4125_000213",
+      "speaker": "it-4971",
+      "seed": 11,
+      "ipa": "nˈɔ kwˈa tʊ rimˈanɪ kwˈa ˌalla katˈena kon me ˈio per te mɪ sˈon prˈeze le bˈɛffe ˈora bˈasta vjˈɛnɪ vˈia ˈeʃɪ da kodˈɛsto tˈuo kˈovo non vˈoʎo stˈar pjʊ sˈolo a pjˈand͡ʒere la mˌia pˈena fwˈɔrɪ fwˈɔrɪ e la spˈinse fwˈɔrɪ dˌella kˈamera",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/init_compact__4971_4125_000213__s11.wav",
+      "duration_s": 11.68
+    },
+    {
+      "clip_id": "it-05-st-2b407d",
+      "pair_id": 5,
+      "condition": "student_compact",
+      "filename": "4971_4125_000213",
+      "speaker": "it-4971",
+      "seed": 11,
+      "ipa": "nˈɔ kwˈa tʊ rimˈanɪ kwˈa ˌalla katˈena kon me ˈio per te mɪ sˈon prˈeze le bˈɛffe ˈora bˈasta vjˈɛnɪ vˈia ˈeʃɪ da kodˈɛsto tˈuo kˈovo non vˈoʎo stˈar pjʊ sˈolo a pjˈand͡ʒere la mˌia pˈena fwˈɔrɪ fwˈɔrɪ e la spˈinse fwˈɔrɪ dˌella kˈamera",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/student_compact__4971_4125_000213__s11.wav",
+      "duration_s": 11.68
+    },
+    {
+      "clip_id": "it-06-ba-7c1505",
+      "pair_id": 6,
+      "condition": "base_original",
+      "filename": "8842_7720_000079",
+      "speaker": "it-8842",
+      "seed": 11,
+      "ipa": "lo strombetːˈio e le ɡrankassˈate fʊriˈɔze dˌella bˈanda tra il frastʊˈɔno konfˈuzo dˌelle ɡrˈida e dˌeʎɪ apːlˈaʊzɪ assordˈava e invˈano dɪ kwˈa dɪ lˈa kwalkˈuno sɪ levˈava intˈɛrprete dˌella kosternat͡siˈone del vit͡ʃinˈato a fˈar t͡ʃˈennɪ dɪ tat͡ʃˈɛre daspetːˈare ke il vˈɛkːio aprˈisse e dˈɛsse sˈeɲɲo dɪ vˈita",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/base_original__8842_7720_000079__s11.wav",
+      "duration_s": 15.84
+    },
+    {
+      "clip_id": "it-06-in-50a604",
+      "pair_id": 6,
+      "condition": "init_compact",
+      "filename": "8842_7720_000079",
+      "speaker": "it-8842",
+      "seed": 11,
+      "ipa": "lo strombetːˈio e le ɡrankassˈate fʊriˈɔze dˌella bˈanda tra il frastʊˈɔno konfˈuzo dˌelle ɡrˈida e dˌeʎɪ apːlˈaʊzɪ assordˈava e invˈano dɪ kwˈa dɪ lˈa kwalkˈuno sɪ levˈava intˈɛrprete dˌella kosternat͡siˈone del vit͡ʃinˈato a fˈar t͡ʃˈennɪ dɪ tat͡ʃˈɛre daspetːˈare ke il vˈɛkːio aprˈisse e dˈɛsse sˈeɲɲo dɪ vˈita",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/init_compact__8842_7720_000079__s11.wav",
+      "duration_s": 16.64
+    },
+    {
+      "clip_id": "it-06-st-a7c109",
+      "pair_id": 6,
+      "condition": "student_compact",
+      "filename": "8842_7720_000079",
+      "speaker": "it-8842",
+      "seed": 11,
+      "ipa": "lo strombetːˈio e le ɡrankassˈate fʊriˈɔze dˌella bˈanda tra il frastʊˈɔno konfˈuzo dˌelle ɡrˈida e dˌeʎɪ apːlˈaʊzɪ assordˈava e invˈano dɪ kwˈa dɪ lˈa kwalkˈuno sɪ levˈava intˈɛrprete dˌella kosternat͡siˈone del vit͡ʃinˈato a fˈar t͡ʃˈennɪ dɪ tat͡ʃˈɛre daspetːˈare ke il vˈɛkːio aprˈisse e dˈɛsse sˈeɲɲo dɪ vˈita",
+      "source_wav": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/wav/student_compact__8842_7720_000079__s11.wav",
+      "duration_s": 16.08
+    }
+  ]
+}\n

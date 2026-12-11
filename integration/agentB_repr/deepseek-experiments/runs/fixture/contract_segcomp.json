@@ -1,0 +1,643 @@
+{
+ "scheme": "seg_comp",
+ "base_size": 4006,
+ "pad_id": 4006,
+ "word_start_symbol": "▁",
+ "rows": {
+  "▁": 260,
+  "a": 262,
+  "n": 263,
+  "i": 265,
+  "t": 270,
+  "u": 271,
+  "ɔ": 275,
+  "e": 277,
+  "ɛ": 278,
+  "k": 281,
+  "m": 282,
+  "s": 284,
+  "o": 289,
+  "l": 290,
+  "β": 292,
+  "ɹ": 295,
+  "ŋ": 307,
+  "z": 310,
+  "w": 332,
+  "j": 335,
+  "r": 339,
+  "ɡ": 343,
+  "b": 350,
+  "p": 372,
+  "ɾ": 374,
+  "ʊ": 385,
+  "ɪ": 406,
+  "ɐ": 427,
+  "f": 433,
+  "v": 442,
+  "t͡ʃ": 460,
+  "h": 466,
+  "ʔ": 477,
+  "ə": 486,
+  "θ": 542,
+  "d͡ʒ": 550,
+  "x": 559,
+  "ʌ": 622,
+  "t͡s": 626,
+  "ʃ": 666,
+  "ɲ": 667,
+  "ǃ": 748,
+  "ð": 810,
+  "y": 1086,
+  "ʒ": 1507,
+  "ʁ": 2027,
+  "ç": 3889,
+  "ʎ": 3964,
+  "ɮ": 3979,
+  "ˈ": 4000,
+  "rː": 4007,
+  "n̪": 4008,
+  "aː": 4009,
+  "tː": 4010,
+  "ɛː": 4011,
+  "iː": 4012,
+  "ɔː": 4013,
+  "ɑː": 4014,
+  "yː": 4015,
+  "ʏ": 4016,
+  "ɔ̃": 4017,
+  "ɥ": 4018,
+  "r̝": 4019,
+  "r̩": 4020,
+  "á": 4021,
+  "à": 4022,
+  "ā": 4023,
+  "ɔ́": 4024,
+  "ɔ̀": 4025,
+  "k͡x": 4026
+ },
+ "specs": {
+  "▁": {
+   "id": 260,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 0
+  },
+  "a": {
+   "id": 262,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 2
+  },
+  "n": {
+   "id": 263,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 8
+  },
+  "i": {
+   "id": 265,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 4
+  },
+  "t": {
+   "id": 270,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 4
+  },
+  "u": {
+   "id": 271,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 43
+  },
+  "ɔ": {
+   "id": 275,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 18
+  },
+  "e": {
+   "id": 277,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 0
+  },
+  "ɛ": {
+   "id": 278,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 21
+  },
+  "k": {
+   "id": 281,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 2
+  },
+  "m": {
+   "id": 282,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 9
+  },
+  "s": {
+   "id": 284,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 11
+  },
+  "o": {
+   "id": 289,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 0
+  },
+  "l": {
+   "id": 290,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 18
+  },
+  "β": {
+   "id": 292,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 8
+  },
+  "ɹ": {
+   "id": 295,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 30
+  },
+  "ŋ": {
+   "id": 307,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 28
+  },
+  "z": {
+   "id": 310,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 60
+  },
+  "w": {
+   "id": 332,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 8
+  },
+  "j": {
+   "id": 335,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 11
+  },
+  "r": {
+   "id": 339,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 0
+  },
+  "ɡ": {
+   "id": 343,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 4
+  },
+  "b": {
+   "id": 350,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 19
+  },
+  "p": {
+   "id": 372,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 0
+  },
+  "ɾ": {
+   "id": 374,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 2
+  },
+  "ʊ": {
+   "id": 385,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 37
+  },
+  "ɪ": {
+   "id": 406,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 24
+  },
+  "ɐ": {
+   "id": 427,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 36
+  },
+  "f": {
+   "id": 433,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 16
+  },
+  "v": {
+   "id": 442,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 23
+  },
+  "t͡ʃ": {
+   "id": 460,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 5
+  },
+  "h": {
+   "id": 466,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 38
+  },
+  "ʔ": {
+   "id": 477,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 39
+  },
+  "ə": {
+   "id": 486,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 31
+  },
+  "θ": {
+   "id": 542,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 28
+  },
+  "d͡ʒ": {
+   "id": 550,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 15
+  },
+  "x": {
+   "id": 559,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 37
+  },
+  "ʌ": {
+   "id": 622,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 30
+  },
+  "t͡s": {
+   "id": 626,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 40
+  },
+  "ʃ": {
+   "id": 666,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 26
+  },
+  "ɲ": {
+   "id": 667,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 57
+  },
+  "ǃ": {
+   "id": 748,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 58
+  },
+  "ð": {
+   "id": 810,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 29
+  },
+  "y": {
+   "id": 1086,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 45
+  },
+  "ʒ": {
+   "id": 1507,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 44
+  },
+  "ʁ": {
+   "id": 2027,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 45
+  },
+  "ç": {
+   "id": 3889,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 36
+  },
+  "ʎ": {
+   "id": 3964,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 23
+  },
+  "ɮ": {
+   "id": 3979,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 59
+  },
+  "ˈ": {
+   "id": 4000,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 0
+  },
+  "rː": {
+   "id": 4007,
+   "native": false,
+   "init_sources": [
+    260,
+    339,
+    261
+   ],
+   "init_mode": "mean",
+   "first_seen": 1
+  },
+  "n̪": {
+   "id": 4008,
+   "native": false,
+   "init_sources": [
+    312,
+    3989
+   ],
+   "init_mode": "mean",
+   "first_seen": 11
+  },
+  "aː": {
+   "id": 4009,
+   "native": false,
+   "init_sources": [
+    264,
+    261
+   ],
+   "init_mode": "mean",
+   "first_seen": 12
+  },
+  "tː": {
+   "id": 4010,
+   "native": false,
+   "init_sources": [
+    399,
+    261
+   ],
+   "init_mode": "mean",
+   "first_seen": 16
+  },
+  "ɛː": {
+   "id": 4011,
+   "native": false,
+   "init_sources": [
+    346,
+    261
+   ],
+   "init_mode": "mean",
+   "first_seen": 19
+  },
+  "iː": {
+   "id": 4012,
+   "native": false,
+   "init_sources": [
+    276,
+    261
+   ],
+   "init_mode": "mean",
+   "first_seen": 25
+  },
+  "ɔː": {
+   "id": 4013,
+   "native": false,
+   "init_sources": [
+    300,
+    261
+   ],
+   "init_mode": "mean",
+   "first_seen": 31
+  },
+  "ɑː": {
+   "id": 4014,
+   "native": false,
+   "init_sources": [
+    409,
+    261
+   ],
+   "init_mode": "mean",
+   "first_seen": 32
+  },
+  "yː": {
+   "id": 4015,
+   "native": false,
+   "init_sources": [
+    260,
+    1086,
+    261
+   ],
+   "init_mode": "mean",
+   "first_seen": 36
+  },
+  "ʏ": {
+   "id": 4016,
+   "native": false,
+   "init_sources": [
+    260,
+    206,
+    147
+   ],
+   "init_mode": "mean",
+   "first_seen": 40
+  },
+  "ɔ̃": {
+   "id": 4017,
+   "native": false,
+   "init_sources": [
+    300,
+    3997
+   ],
+   "init_mode": "mean",
+   "first_seen": 42
+  },
+  "ɥ": {
+   "id": 4018,
+   "native": false,
+   "init_sources": [
+    260,
+    205,
+    169
+   ],
+   "init_mode": "mean",
+   "first_seen": 46
+  },
+  "r̝": {
+   "id": 4019,
+   "native": false,
+   "init_sources": [
+    260,
+    339,
+    4004
+   ],
+   "init_mode": "mean",
+   "first_seen": 49
+  },
+  "r̩": {
+   "id": 4020,
+   "native": false,
+   "init_sources": [
+    260,
+    339,
+    3973
+   ],
+   "init_mode": "mean",
+   "first_seen": 51
+  },
+  "á": {
+   "id": 4021,
+   "native": false,
+   "init_sources": [
+    260,
+    199,
+    165
+   ],
+   "init_mode": "mean",
+   "first_seen": 53
+  },
+  "à": {
+   "id": 4022,
+   "native": false,
+   "init_sources": [
+    260,
+    199,
+    164
+   ],
+   "init_mode": "mean",
+   "first_seen": 54
+  },
+  "ā": {
+   "id": 4023,
+   "native": false,
+   "init_sources": [
+    260,
+    200,
+    133
+   ],
+   "init_mode": "mean",
+   "first_seen": 55
+  },
+  "ɔ́": {
+   "id": 4024,
+   "native": false,
+   "init_sources": [
+    300,
+    208,
+    133
+   ],
+   "init_mode": "mean",
+   "first_seen": 56
+  },
+  "ɔ̀": {
+   "id": 4025,
+   "native": false,
+   "init_sources": [
+    300,
+    208,
+    132
+   ],
+   "init_mode": "mean",
+   "first_seen": 56
+  },
+  "k͡x": {
+   "id": 4026,
+   "native": false,
+   "init_sources": [
+    315,
+    902,
+    559
+   ],
+   "init_mode": "mean",
+   "first_seen": 60
+  }
+ },
+ "digest": "533fbea348feef836b5910fed31e6f3d5d9c30b91ef0e0591d139ffd6c1f004d"
+}

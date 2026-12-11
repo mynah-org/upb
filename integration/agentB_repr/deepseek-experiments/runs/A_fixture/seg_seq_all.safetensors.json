@@ -1,0 +1,40 @@
+{
+ "checkpoint": "runs/A_fixture/seg_seq_all.safetensors",
+ "sha256": "58620d428e2a674d6d6772f25e7cf8c493e3b6a292eb7d9ca8861a6469a50003",
+ "vocabulary_digest": "abdc81234f98785b0efa538e49d7faa75f0aa96e2812d0ca63c4abd838adad37",
+ "tensors": [
+  "conditioner.embed.weight"
+ ],
+ "meta": {
+  "arm": "seg_seq_all",
+  "spec": {
+   "steps": 400,
+   "batch_size": 8,
+   "lr": 5e-05,
+   "weight_decay": 0.0,
+   "grad_clip": 1.0,
+   "seed": 20261201,
+   "max_seconds": 20.0,
+   "prompt_seconds": 5.0,
+   "eval_rows": 64,
+   "weights": {
+    "distill": 1.0,
+    "flow": 0.1,
+    "eos": 0.1
+   },
+   "name": "seg_seq_all",
+   "scheme": "seg_seq",
+   "control": "none",
+   "table": "all",
+   "layers": []
+  },
+  "steps": 3,
+  "seed": 20261201,
+  "model_dir": "/private/tmp/upb-hf-cache/models--gabrione--pocket-tts-phonemes-multilang/snapshots/56a57cfc707316a641550f18e7074142bd9dcf97",
+  "weights": {
+   "distill": 1.0,
+   "flow": 0.1,
+   "eos": 0.1
+  }
+ }
+}

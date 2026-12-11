@@ -1,0 +1,30 @@
+{
+  "schema": "upb-serving-reference/1",
+  "status": "VERIFIED_FROM_HISTORICAL_KNOWN_GOOD_RUN",
+  "decoder": "hybrid.tts.phonemes.batch.PhonemeBatchTTS",
+  "model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+  "tokenizer_sha256": "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66f",
+  "configuration": {
+    "temp": 0.3,
+    "cfg": 2.0,
+    "eos_threshold": -1.0,
+    "eos_countdown": 1,
+    "n_steps": 1,
+    "max_frames": 375,
+    "voice_sec": 5.0,
+    "text_normalization": "bare IPA; no terminal punctuation"
+  },
+  "historical_run": "FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z",
+  "historical_result": "/home/gabriele/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs/FABLE-P1-MLS-GPU-free-running-retention-20261130T164430Z/compact/results.json",
+  "verification": {
+    "effective_config_equals_serving_defaults": true,
+    "generation_status": "COMPLETE",
+    "rows": 60,
+    "conditions": ["base_original", "init_compact", "student_compact", "student_original"],
+    "seeds": [11, 29],
+    "dropped_no_prompt": [],
+    "cap_rate": 0.0,
+    "verified_by": "compact/results.json effective_config, serving_defaults, matches_serving_defaults"
+  },
+  "rule": "Every new free-running arm must record this configuration or an explicit, justified override; cfg/EOS values must never be inferred from model.yaml alone."
+}

@@ -1,3 +1,21 @@
 __pycache__/
 *.pyc
 config/local.env
+.pytest_cache/
+.DS_Store
+# weights, audio, datasets and archives never enter the repository (see docs/provenance)
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.wav
+*.flac
+*.mp3
+*.tar.gz
+*.zip
+# local agent state
+.claude/
+.work/
+CLAUDE.local.md

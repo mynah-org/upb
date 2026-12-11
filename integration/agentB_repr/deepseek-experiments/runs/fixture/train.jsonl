@@ -1,0 +1,12 @@
+{"audio": "runs/fixture/wav/spk0_0.wav", "ipa": "a\u02c8\u027ea", "language": "es", "speaker": "s0", "transcript": "a\u02c8\u027ea", "synthetic": true, "duration": 1.6}
+{"audio": "runs/fixture/wav/spk0_1.wav", "ipa": "\u02c8per\u02d0o", "language": "es", "speaker": "s0", "transcript": "\u02c8per\u02d0o", "synthetic": true, "duration": 1.6}
+{"audio": "runs/fixture/wav/spk0_2.wav", "ipa": "\u02c8ka\u027ea", "language": "es", "speaker": "s0", "transcript": "\u02c8ka\u027ea", "synthetic": true, "duration": 1.6}
+{"audio": "runs/fixture/wav/spk0_3.wav", "ipa": "\u02c8t\u0361\u0283iko", "language": "es", "speaker": "s0", "transcript": "\u02c8t\u0361\u0283iko", "synthetic": true, "duration": 1.6}
+{"audio": "runs/fixture/wav/spk1_0.wav", "ipa": "\u02c8ka\u027ea", "language": "es", "speaker": "s1", "transcript": "\u02c8ka\u027ea", "synthetic": true, "duration": 1.6}
+{"audio": "runs/fixture/wav/spk1_1.wav", "ipa": "\u02c8t\u0361\u0283iko", "language": "es", "speaker": "s1", "transcript": "\u02c8t\u0361\u0283iko", "synthetic": true, "duration": 1.6}
+{"audio": "runs/fixture/wav/spk1_2.wav", "ipa": "\u02c8ka\u02d0ro", "language": "it", "speaker": "s1", "transcript": "\u02c8ka\u02d0ro", "synthetic": true, "duration": 1.6}
+{"audio": "runs/fixture/wav/spk1_3.wav", "ipa": "\u02c8kar\u02d0o", "language": "it", "speaker": "s1", "transcript": "\u02c8kar\u02d0o", "synthetic": true, "duration": 1.6}
+{"audio": "runs/fixture/wav/spk2_0.wav", "ipa": "\u02c8ka\u02d0ro", "language": "it", "speaker": "s2", "transcript": "\u02c8ka\u02d0ro", "synthetic": true, "duration": 1.6}
+{"audio": "runs/fixture/wav/spk2_1.wav", "ipa": "\u02c8kar\u02d0o", "language": "it", "speaker": "s2", "transcript": "\u02c8kar\u02d0o", "synthetic": true, "duration": 1.6}
+{"audio": "runs/fixture/wav/spk2_2.wav", "ipa": "a\u02c8\u027ea", "language": "es", "speaker": "s2", "transcript": "a\u02c8\u027ea", "synthetic": true, "duration": 1.6}
+{"audio": "runs/fixture/wav/spk2_3.wav", "ipa": "\u02c8per\u02d0o", "language": "es", "speaker": "s2", "transcript": "\u02c8per\u02d0o", "synthetic": true, "duration": 1.6}

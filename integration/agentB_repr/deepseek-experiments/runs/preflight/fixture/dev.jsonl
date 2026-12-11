@@ -1,0 +1,4 @@
+{"audio": "runs/preflight/fixture/wav/spk3_0.wav", "ipa": "a\u02c8\u027ea", "language": "es", "speaker": "s3", "transcript": "a\u02c8\u027ea", "synthetic": true, "duration": 1.6}
+{"audio": "runs/preflight/fixture/wav/spk3_1.wav", "ipa": "\u02c8per\u02d0o", "language": "es", "speaker": "s3", "transcript": "\u02c8per\u02d0o", "synthetic": true, "duration": 1.6}
+{"audio": "runs/preflight/fixture/wav/spk3_2.wav", "ipa": "\u02c8ka\u027ea", "language": "es", "speaker": "s3", "transcript": "\u02c8ka\u027ea", "synthetic": true, "duration": 1.6}
+{"audio": "runs/preflight/fixture/wav/spk3_3.wav", "ipa": "\u02c8t\u0361\u0283iko", "language": "es", "speaker": "s3", "transcript": "\u02c8t\u0361\u0283iko", "synthetic": true, "duration": 1.6}

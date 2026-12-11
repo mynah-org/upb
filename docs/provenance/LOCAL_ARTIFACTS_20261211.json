@@ -1,0 +1,1296 @@
+{
+ "schema": "upb-local-artifacts/1",
+ "note": "Files of the pre-migration working tree that are NOT in this repository (binaries, large artefacts, a stray nested copy). They stay on the development machine at their original relative paths under the former nested checkout (mynah-s2s/research/upb). Recorded so that nothing is lost by being untracked.",
+ "excluded": [
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/01fee5b606168dfecca805f1a887a2413e6930b58561fe967e47b2c6b0bafe30.pt",
+   "bytes": 4792,
+   "sha256": "8ec1c0bc1607bb00ed276b34730f78fa39353fb67ce0713cc0130a989aa8387a",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/0f0a66b41c392d6ddc29fb483090cf07eecd82682cdaf53c3151bbec86766d7a.pt",
+   "bytes": 4792,
+   "sha256": "e6bdf5f1d604daad24692fcd7585a2a319d5c2b3b6c96a9964ea146ac9633ec7",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/10a2421a5c29e435cf935e595b38c8d79fca9b4548e2ee1b61219be7b195bd5c.pt",
+   "bytes": 4792,
+   "sha256": "98d621da692bd28a7aa59f65df7aa4b35efc04aebcfa15a6a378b06ad954d5e3",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/1344a30923944530b76872b81f78d627673f5b1705ddd8d2e734d78128cdd180.pt",
+   "bytes": 4792,
+   "sha256": "7922ec7663a53fe21420e971c954c73a6a5e2656b2b99f808b5fc1926d0e6498",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/1532ac4d6286e974df835c02a77261f8e0b8d09e57aa491e34a0dc4b281d5be2.pt",
+   "bytes": 4792,
+   "sha256": "6128a74d83bc3fc3f9ac31875f0fec459de6e1e55d32e50b72df9403ef1eba00",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/1b1c1e26c6a204f85ef0816b02f7b5adc6617a10fed2ba14305f2814cc965dd2.pt",
+   "bytes": 4792,
+   "sha256": "587bca14500870d8ac1f9150522b0e357fb7cd8bed72842e614f88935eb986ec",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/22f90e21baa35f6c76525133217dc6f11385bfcf2ac701800a4dcd0a3c609749.pt",
+   "bytes": 4792,
+   "sha256": "4c0639a37f641c4191ab1fb8a8f45c2df3780312e8fe5053a5058b87e3e132e5",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/3122b6944f71a050230a050314f753e7a8bb6342572d11d953c3ea48f0454ab1.pt",
+   "bytes": 4792,
+   "sha256": "7b2070ff9d3f3be34e8a1523a5a87e0a29464c304bfd87027ef47af9af55d303",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/3858800c2dc2028666eb263eb6bae66bd2e32e152b9b0e9f605fa759d77553e9.pt",
+   "bytes": 4792,
+   "sha256": "c041e3fb443facb1ae01069b328ed2ccf1d82de521ed88ccd3eb595d48ee8858",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/4544ab432523f2391ad3fc9e550b0fbbc3acb5bb95042e58713fa51fa10c0ac4.pt",
+   "bytes": 4792,
+   "sha256": "5518206f328f48157edd90ee1300c6acb1faacc4803a4cc5b0863ec3f03db9f6",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/499b9aff717ebb70bacfc696e814243ec093672589ad40885e07031aa1b75b03.pt",
+   "bytes": 4792,
+   "sha256": "6236737fc8aa4a452c8147b09fc48a791b9591b2b9a5af8559d02fa2d6930bb8",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/4a8e8f18e679ec0ecf911280ad85f7a65953ea48b1b69f5274fd91403851a57b.pt",
+   "bytes": 4792,
+   "sha256": "42a5474e66022ec8e902a7d92e68824118c820e4e3fce52419988ef47159cd9b",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/4cf684205357461fdc7ffe7a4ed86a126e431150be0acc0455cdf4b1c93c46f8.pt",
+   "bytes": 4792,
+   "sha256": "1c0b65383a397d7aecd86df14d1ac1a8091cb2c892815bc7529157f7f0cd3d9e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/5534a35e645f6d51c8ab1baf9ee726a0eceaca2be7314937c428edd450795e72.pt",
+   "bytes": 4792,
+   "sha256": "1d895c9a2c5037729076e4abce0141de8568f0febedce3de2be9dd1f6fba43c2",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/6b1e457167e4611a057c36e8f6e43f471f59a394d070b4ebc81eb64ce0a158ab.pt",
+   "bytes": 4792,
+   "sha256": "819ada81c7b9ceb0b0b76133b7d3d99fd4a0bdec729d82c2ac181b3e0c6e4015",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/6db77636ea2ddd33b6c4494a39d5a053b006f27cf335b44e0535c73ccc426cca.pt",
+   "bytes": 4792,
+   "sha256": "71028def71ab6cb8facacdaeb489c006aba069af512a81ef0cbf5a0a958afc2c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/6e425806db4fb5411c82b9249b2c43e0897a56ac36e1d997cfe2e6ebc135e672.pt",
+   "bytes": 4792,
+   "sha256": "80917606bb9f57f196eacafb5dcd3459788498747bacd970d0125b2c0c0ff89d",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/783a9d014f7f1e69e51519df27b042d890c0c1d0d3b5ac1bca6f188d32586c6b.pt",
+   "bytes": 4792,
+   "sha256": "6de10ea77c60e54a746fdb8bde0726481ef4f7d456256ac77573a34e3a89d921",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/7986e91c328c0cee5c7ad68db7f17f52f08d099bd722cfd85089979686908930.pt",
+   "bytes": 4792,
+   "sha256": "60886353c5c73357872a792d8f2f79897415be91f800a9e5831a8e2d16a86b70",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/89c69aedd29f9f8aae1021290e249fe46fcd6237aca796b5ef4d0113b872cd91.pt",
+   "bytes": 4792,
+   "sha256": "bbce7eea0f0103af452218080f616a95a1385e27b1b9a1280b5d629cedd6d834",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/8f5e74e27a71a68ee5c165ee3375f950cc2214a461c6956608efd81678cb2203.pt",
+   "bytes": 4792,
+   "sha256": "95ef42952b94e056889389fa21f9ece55bff14613fe6954a5dca195e23501c9b",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/90e0ac35aa8c64ea905a600f7cb90661185b9268526af3ee0ab60790d24123b4.pt",
+   "bytes": 4792,
+   "sha256": "861404b81cc82bcdf272e722bb8481b792d4798e54f2b2cd21c6b7f9c50f5968",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/914d3db1469cba5c43b1d49a9e23a74413fa48d1b1ab64db35f6964105648fd0.pt",
+   "bytes": 4792,
+   "sha256": "dacc43f8e4e340f58b74d811b3bf1edeabbe3e99851a80225b9cfd79a04f587e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/923e064a814bd4ce37a84e4ce1c064d82a723845d2a7573ba94f580695561945.pt",
+   "bytes": 4792,
+   "sha256": "f8d3ff5c753f6d77902f78a981ce058684b9d1d1c3de17bc06ab568743eafca7",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/96e80fc922a422de31718fce3fac11780fc17b95fb01c2583ad98fa75026d4e1.pt",
+   "bytes": 4792,
+   "sha256": "20f597b28034813860e7e06e77517a505c624efdd6c435a88a82dbe7be6ef652",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/9b84f8aed25701f7bbd39c4bb2d133ee09fb18a7a535f42f4d260cc83b82e608.pt",
+   "bytes": 4792,
+   "sha256": "e2dcafc2bc41b90a850863bd97f469b3652ca5ec530011299541c3fafcfcbd7c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/9e00d0fd93038425519d5d7edbec0153f2331b60bf042248d50386f8c0dcafa3.pt",
+   "bytes": 4792,
+   "sha256": "15beec3847670c2751673871d46959b05f9ec7fb4b4e524d24ed6bb7b95ed400",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/9f76a36ebf6c373fadfe116d86fc59efbc31619fd8e0cec2779f95497dc71f1f.pt",
+   "bytes": 4792,
+   "sha256": "2e02b986cc0294f89df975c09f9eb813f05ad73c13db0a0646c07546cf582f4c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/a0ae2fc1f84cd5651c503e6d4c001d661c103df1afebe2c7b42258b610c854ec.pt",
+   "bytes": 4792,
+   "sha256": "2096bece48495a5375af0041a5eec25b68cb575fec55a93cb853eea56059726f",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/a336f6cef97e6adbdd07c2e8105480d2214b07d6023a11f251af842eaa73b766.pt",
+   "bytes": 4792,
+   "sha256": "e568cf5349610780caff95aae61732cd1a83c7650e65ac958219de0e59a044f9",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/a4d3ce360345bfec70076147b8bbe617cf832965faffd8fcf87cd1831ea081f8.pt",
+   "bytes": 4792,
+   "sha256": "74a423a606638f772dad382ee6737fbba681338a8c4684011f6bea7163600ed9",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/adfdab25b8f4d2feba99ee8c9423b8f62adf8a4acad1ec372bcb0b43beb7a4b6.pt",
+   "bytes": 4792,
+   "sha256": "7ef83aa815fd5f798c42c29c040948b6d4913ed62d15159165ec34b5e12f03cc",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/af3b7fdb9407aff8008d5d2e84c2e7ec9f294bba944c12a926c13d26b5c8cd69.pt",
+   "bytes": 4792,
+   "sha256": "ef902c60149caaaf7a5ab1346fdbfc74e323fed1191f21fffc981fed98f39f38",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/b4b3fc94e21f83594805ae2c3cf8817ea6b3e07bcc6e8e691f667f59a572fb49.pt",
+   "bytes": 4792,
+   "sha256": "44dce07c9ed128c006a2a47664fd498031b301c0b70c78afe28f21d8d4562a97",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/b82f53c65ee8a12e7abf5eabdd77c83275b6aea58b391432ad9bcdccaeb479b8.pt",
+   "bytes": 4792,
+   "sha256": "9ef605b56ec21655cdcc85919e57f2eb1fcfbdb9cb0de63cb8e3da0440066233",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/c81000252eec8f71245227c12b750d0f8e86a31425881f4adaa692d6c130d8b1.pt",
+   "bytes": 4792,
+   "sha256": "b91925bd5daccc713bf76f8734a077b581483d53a313051705e53cfd26d9fecc",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/c889bce76f07e0be703d8911851e065ce351d61386eb6a41dd3916db75b775f4.pt",
+   "bytes": 4792,
+   "sha256": "84747d8e29dc66e263f1c2c5036f691d8aba834e23833cad88a2be33ed7a9192",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/caf1a7d3e0e219f4da1197aa72aaeec4d46eb2efd3cdf41a561754788367c045.pt",
+   "bytes": 4792,
+   "sha256": "3f58c4070ddeb552f68409164c9456954e1908f295e9dabf3d272eab72d85b2d",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/d780a8350a483af978b593f2570659d2711e73c67fa6df353187748b854f32d4.pt",
+   "bytes": 4792,
+   "sha256": "b537cb3db2dca4ebdc4b9bd0a9ca0e71a3acf2deee8cc06b9a0b7a5e5621d97e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/d8d8277681be84767d8147abbb2c1600f0fd398e19fd903624ec8514bb1c0bcc.pt",
+   "bytes": 4792,
+   "sha256": "ead7aaa8222e941617b29ef3f51d73a01c382ba03a67ce252d3496fee68c45b6",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/d994c5f1be33d2dac37c0bde03d6c45cb7856035f9145bde426d28864ed940ee.pt",
+   "bytes": 4792,
+   "sha256": "2f0256f5bfdcdff90544be3c9280bfd915e7ef5dc46a3eec50493db2f78f6e40",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/dac7f29a2d66a3ebefe24b15ffb36e8b71b35fe508e23d3141f57d0fc217489a.pt",
+   "bytes": 4792,
+   "sha256": "c0ae093697f6f06c8ea5ecb1bf33de96b5a9b3a851baf8c6ab220dd870364f4e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/e5e9cda0fb5f3eea1d30d0c90c8699d70e57adc35085623a82746810d8f1cc08.pt",
+   "bytes": 4792,
+   "sha256": "f394d91420a367163260189211bf0be76160ded7fe4a04c84f57b1d4ac8ab314",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/e8909ae3eb3cc5eebef17c257441e96577bbb42057acfbd529a8cd735168e3ac.pt",
+   "bytes": 4792,
+   "sha256": "fa0efdfb16781b84ee93860a8a6f815d91cbe3dd38792808900f83ad257eff75",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/ea7c0a82560cf92de7ce67afb94a8bb3ebc51ddf1e4c7a2b04e3c00d8741a4c4.pt",
+   "bytes": 4792,
+   "sha256": "fdff7041e84efba8fc0c7507d14ff9a25badb08155a51b1567953b583967dce5",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/ebd1ce5ec559e11695d67e07c7f7e5fe2813e3ee01c605d2bdd5bd4af14549d4.pt",
+   "bytes": 4792,
+   "sha256": "30a06e08f38de03ba469f174d188b11048b922d3d0b449b875b3935207602c3a",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/f7501fd361c5c85f7f4cfaec64fcdfaa805d713975b0676d3308da62ab571544.pt",
+   "bytes": 4792,
+   "sha256": "37d114a055da1edcbc0b872f7a7aca50840668b2272dd939e7162df666d9de47",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/fb4823a7f5a2275b307a49aa211f8e241b720889b22bc79764f790f01367c22a.pt",
+   "bytes": 4792,
+   "sha256": "cf71871e77301065885b9898bc37ec8ca1021cded0d4fd8000bb13e25957de42",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/fbb323aaf873712cc73114ded50946f5a75c5bb7da5f8fbb08bc6bda7b873aba.pt",
+   "bytes": 4792,
+   "sha256": "06efd89eb4cf8f1fd16b04b60320b8d7218b353bbd070a586cb7565bbb5826c8",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/fee3b45347c2ca253b600299d6b0265a71913c03b6be5497e5d1ac7f7559a7ff.pt",
+   "bytes": 4792,
+   "sha256": "e159b77c0b36efc4ed426d5f3160dce50390cd59d0ceb2823392d7a92c9f66b5",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_dry/latents/feefc88ebf0f0772d54fbd37a811cd8e03a4b133b00700c22b5eba92c1651510.pt",
+   "bytes": 4792,
+   "sha256": "a9384292183720e29aa8b1e4ad904cccc4abc87d6aeccb335af34e972bec688e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_eval_fixture/wav/spk3_0_student_s11.wav",
+   "bytes": 115244,
+   "sha256": "dd577803e2da3ee800709322179158157ac7647fd17c71b15722fae33baad417",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_eval_fixture/wav/spk3_0_teacher_cfg1_s11.wav",
+   "bytes": 38444,
+   "sha256": "9b0525da6d95abc6a8f815f799500f904171a8fd1289d1c078b358c4ffc7b890",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_eval_fixture/wav/spk3_0_teacher_cfg2_s11.wav",
+   "bytes": 80684,
+   "sha256": "e4af0d088c054e0ecf3e3fafd42f85fede3afb3f20a76fbf70845b2bca3ef99c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_eval_fixture/wav/spk3_1_student_s11.wav",
+   "bytes": 115244,
+   "sha256": "5168acb84620ca87987b603df8ccda5fd873f8e924f2274101ddd8b47699c3ed",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_eval_fixture/wav/spk3_1_teacher_cfg1_s11.wav",
+   "bytes": 115244,
+   "sha256": "601178b48e9f33e1d328eabe5ab627bb607dfd6c387f3167057456cb17113823",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_eval_fixture/wav/spk3_1_teacher_cfg2_s11.wav",
+   "bytes": 115244,
+   "sha256": "de2de8d697646eb16c6b6b3fd56d9f2285cf7700f4d116838807dde96f4d7fd7",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/01fee5b606168dfecca805f1a887a2413e6930b58561fe967e47b2c6b0bafe30.pt",
+   "bytes": 4792,
+   "sha256": "8ec1c0bc1607bb00ed276b34730f78fa39353fb67ce0713cc0130a989aa8387a",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/1344a30923944530b76872b81f78d627673f5b1705ddd8d2e734d78128cdd180.pt",
+   "bytes": 4792,
+   "sha256": "7922ec7663a53fe21420e971c954c73a6a5e2656b2b99f808b5fc1926d0e6498",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/22f90e21baa35f6c76525133217dc6f11385bfcf2ac701800a4dcd0a3c609749.pt",
+   "bytes": 4792,
+   "sha256": "4c0639a37f641c4191ab1fb8a8f45c2df3780312e8fe5053a5058b87e3e132e5",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/3122b6944f71a050230a050314f753e7a8bb6342572d11d953c3ea48f0454ab1.pt",
+   "bytes": 4792,
+   "sha256": "7b2070ff9d3f3be34e8a1523a5a87e0a29464c304bfd87027ef47af9af55d303",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/4544ab432523f2391ad3fc9e550b0fbbc3acb5bb95042e58713fa51fa10c0ac4.pt",
+   "bytes": 4792,
+   "sha256": "5518206f328f48157edd90ee1300c6acb1faacc4803a4cc5b0863ec3f03db9f6",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/499b9aff717ebb70bacfc696e814243ec093672589ad40885e07031aa1b75b03.pt",
+   "bytes": 4792,
+   "sha256": "6236737fc8aa4a452c8147b09fc48a791b9591b2b9a5af8559d02fa2d6930bb8",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/4cf684205357461fdc7ffe7a4ed86a126e431150be0acc0455cdf4b1c93c46f8.pt",
+   "bytes": 4792,
+   "sha256": "1c0b65383a397d7aecd86df14d1ac1a8091cb2c892815bc7529157f7f0cd3d9e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/6e425806db4fb5411c82b9249b2c43e0897a56ac36e1d997cfe2e6ebc135e672.pt",
+   "bytes": 4792,
+   "sha256": "80917606bb9f57f196eacafb5dcd3459788498747bacd970d0125b2c0c0ff89d",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/89c69aedd29f9f8aae1021290e249fe46fcd6237aca796b5ef4d0113b872cd91.pt",
+   "bytes": 4792,
+   "sha256": "bbce7eea0f0103af452218080f616a95a1385e27b1b9a1280b5d629cedd6d834",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/8f5e74e27a71a68ee5c165ee3375f950cc2214a461c6956608efd81678cb2203.pt",
+   "bytes": 4792,
+   "sha256": "95ef42952b94e056889389fa21f9ece55bff14613fe6954a5dca195e23501c9b",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/90e0ac35aa8c64ea905a600f7cb90661185b9268526af3ee0ab60790d24123b4.pt",
+   "bytes": 4792,
+   "sha256": "861404b81cc82bcdf272e722bb8481b792d4798e54f2b2cd21c6b7f9c50f5968",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/914d3db1469cba5c43b1d49a9e23a74413fa48d1b1ab64db35f6964105648fd0.pt",
+   "bytes": 4792,
+   "sha256": "dacc43f8e4e340f58b74d811b3bf1edeabbe3e99851a80225b9cfd79a04f587e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/923e064a814bd4ce37a84e4ce1c064d82a723845d2a7573ba94f580695561945.pt",
+   "bytes": 4792,
+   "sha256": "f8d3ff5c753f6d77902f78a981ce058684b9d1d1c3de17bc06ab568743eafca7",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/96e80fc922a422de31718fce3fac11780fc17b95fb01c2583ad98fa75026d4e1.pt",
+   "bytes": 4792,
+   "sha256": "20f597b28034813860e7e06e77517a505c624efdd6c435a88a82dbe7be6ef652",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/9b84f8aed25701f7bbd39c4bb2d133ee09fb18a7a535f42f4d260cc83b82e608.pt",
+   "bytes": 4792,
+   "sha256": "e2dcafc2bc41b90a850863bd97f469b3652ca5ec530011299541c3fafcfcbd7c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/a0ae2fc1f84cd5651c503e6d4c001d661c103df1afebe2c7b42258b610c854ec.pt",
+   "bytes": 4792,
+   "sha256": "2096bece48495a5375af0041a5eec25b68cb575fec55a93cb853eea56059726f",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/a336f6cef97e6adbdd07c2e8105480d2214b07d6023a11f251af842eaa73b766.pt",
+   "bytes": 4792,
+   "sha256": "e568cf5349610780caff95aae61732cd1a83c7650e65ac958219de0e59a044f9",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/a4d3ce360345bfec70076147b8bbe617cf832965faffd8fcf87cd1831ea081f8.pt",
+   "bytes": 4792,
+   "sha256": "74a423a606638f772dad382ee6737fbba681338a8c4684011f6bea7163600ed9",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/b4b3fc94e21f83594805ae2c3cf8817ea6b3e07bcc6e8e691f667f59a572fb49.pt",
+   "bytes": 4792,
+   "sha256": "44dce07c9ed128c006a2a47664fd498031b301c0b70c78afe28f21d8d4562a97",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/b82f53c65ee8a12e7abf5eabdd77c83275b6aea58b391432ad9bcdccaeb479b8.pt",
+   "bytes": 4792,
+   "sha256": "9ef605b56ec21655cdcc85919e57f2eb1fcfbdb9cb0de63cb8e3da0440066233",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/c889bce76f07e0be703d8911851e065ce351d61386eb6a41dd3916db75b775f4.pt",
+   "bytes": 4792,
+   "sha256": "84747d8e29dc66e263f1c2c5036f691d8aba834e23833cad88a2be33ed7a9192",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/d8d8277681be84767d8147abbb2c1600f0fd398e19fd903624ec8514bb1c0bcc.pt",
+   "bytes": 4792,
+   "sha256": "ead7aaa8222e941617b29ef3f51d73a01c382ba03a67ce252d3496fee68c45b6",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/d994c5f1be33d2dac37c0bde03d6c45cb7856035f9145bde426d28864ed940ee.pt",
+   "bytes": 4792,
+   "sha256": "2f0256f5bfdcdff90544be3c9280bfd915e7ef5dc46a3eec50493db2f78f6e40",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/e5e9cda0fb5f3eea1d30d0c90c8699d70e57adc35085623a82746810d8f1cc08.pt",
+   "bytes": 4792,
+   "sha256": "f394d91420a367163260189211bf0be76160ded7fe4a04c84f57b1d4ac8ab314",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/e8909ae3eb3cc5eebef17c257441e96577bbb42057acfbd529a8cd735168e3ac.pt",
+   "bytes": 4792,
+   "sha256": "fa0efdfb16781b84ee93860a8a6f815d91cbe3dd38792808900f83ad257eff75",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/ea7c0a82560cf92de7ce67afb94a8bb3ebc51ddf1e4c7a2b04e3c00d8741a4c4.pt",
+   "bytes": 4792,
+   "sha256": "fdff7041e84efba8fc0c7507d14ff9a25badb08155a51b1567953b583967dce5",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/f7501fd361c5c85f7f4cfaec64fcdfaa805d713975b0676d3308da62ab571544.pt",
+   "bytes": 4792,
+   "sha256": "37d114a055da1edcbc0b872f7a7aca50840668b2272dd939e7162df666d9de47",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/fb4823a7f5a2275b307a49aa211f8e241b720889b22bc79764f790f01367c22a.pt",
+   "bytes": 4792,
+   "sha256": "cf71871e77301065885b9898bc37ec8ca1021cded0d4fd8000bb13e25957de42",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/latents/feefc88ebf0f0772d54fbd37a811cd8e03a4b133b00700c22b5eba92c1651510.pt",
+   "bytes": 4792,
+   "sha256": "a9384292183720e29aa8b1e4ad904cccc4abc87d6aeccb335af34e972bec688e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/A_fixture/seg_seq_all.safetensors",
+   "bytes": 16416872,
+   "sha256": "58620d428e2a674d6d6772f25e7cf8c493e3b6a292eb7d9ca8861a6469a50003",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_dry/latents/89c69aedd29f9f8aae1021290e249fe46fcd6237aca796b5ef4d0113b872cd91.pt",
+   "bytes": 4792,
+   "sha256": "bbce7eea0f0103af452218080f616a95a1385e27b1b9a1280b5d629cedd6d834",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_dry/latents/8f5e74e27a71a68ee5c165ee3375f950cc2214a461c6956608efd81678cb2203.pt",
+   "bytes": 4792,
+   "sha256": "95ef42952b94e056889389fa21f9ece55bff14613fe6954a5dca195e23501c9b",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_dry/latents/a0ae2fc1f84cd5651c503e6d4c001d661c103df1afebe2c7b42258b610c854ec.pt",
+   "bytes": 4792,
+   "sha256": "2096bece48495a5375af0041a5eec25b68cb575fec55a93cb853eea56059726f",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_dry/latents/b09d617c1240311f45a5f5eb7eca91ca391dc894e81a85487454a0f47f9c49ef.pt",
+   "bytes": 4792,
+   "sha256": "c7c8277c45c4420aaa638bd852fb65e96e6e78457f4bf3efe437f5d5ffe4027a",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_dry/latents/c889bce76f07e0be703d8911851e065ce351d61386eb6a41dd3916db75b775f4.pt",
+   "bytes": 4792,
+   "sha256": "84747d8e29dc66e263f1c2c5036f691d8aba834e23833cad88a2be33ed7a9192",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_dry/latents/e5e9cda0fb5f3eea1d30d0c90c8699d70e57adc35085623a82746810d8f1cc08.pt",
+   "bytes": 4792,
+   "sha256": "f394d91420a367163260189211bf0be76160ded7fe4a04c84f57b1d4ac8ab314",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_dry/latents/feefc88ebf0f0772d54fbd37a811cd8e03a4b133b00700c22b5eba92c1651510.pt",
+   "bytes": 4792,
+   "sha256": "a9384292183720e29aa8b1e4ad904cccc4abc87d6aeccb335af34e972bec688e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_order/latents/89c69aedd29f9f8aae1021290e249fe46fcd6237aca796b5ef4d0113b872cd91.pt",
+   "bytes": 4792,
+   "sha256": "bbce7eea0f0103af452218080f616a95a1385e27b1b9a1280b5d629cedd6d834",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_order/latents/8f5e74e27a71a68ee5c165ee3375f950cc2214a461c6956608efd81678cb2203.pt",
+   "bytes": 4792,
+   "sha256": "95ef42952b94e056889389fa21f9ece55bff14613fe6954a5dca195e23501c9b",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_order/latents/a0ae2fc1f84cd5651c503e6d4c001d661c103df1afebe2c7b42258b610c854ec.pt",
+   "bytes": 4792,
+   "sha256": "2096bece48495a5375af0041a5eec25b68cb575fec55a93cb853eea56059726f",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_order/latents/b09d617c1240311f45a5f5eb7eca91ca391dc894e81a85487454a0f47f9c49ef.pt",
+   "bytes": 4792,
+   "sha256": "c7c8277c45c4420aaa638bd852fb65e96e6e78457f4bf3efe437f5d5ffe4027a",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_order/latents/c889bce76f07e0be703d8911851e065ce351d61386eb6a41dd3916db75b775f4.pt",
+   "bytes": 4792,
+   "sha256": "84747d8e29dc66e263f1c2c5036f691d8aba834e23833cad88a2be33ed7a9192",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_order/latents/e5e9cda0fb5f3eea1d30d0c90c8699d70e57adc35085623a82746810d8f1cc08.pt",
+   "bytes": 4792,
+   "sha256": "f394d91420a367163260189211bf0be76160ded7fe4a04c84f57b1d4ac8ab314",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B1_order/latents/feefc88ebf0f0772d54fbd37a811cd8e03a4b133b00700c22b5eba92c1651510.pt",
+   "bytes": 4792,
+   "sha256": "a9384292183720e29aa8b1e4ad904cccc4abc87d6aeccb335af34e972bec688e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B2_dry/latents/274a12a4ff52fb126334a14b35652388449c8fe78e8d538afe18395e79ccf488.pt",
+   "bytes": 4792,
+   "sha256": "b6d52d284ee244eccda0383b68a11f75ae629e18429d9a5993becb05fa681534",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B2_dry/latents/b7f61b70ae0dba74985fa215fbe316eae4c8fc118a90b2aae5d8788eaa7cd8eb.pt",
+   "bytes": 4792,
+   "sha256": "d2a11a37c2582d6ef5c631ecd074f0c0a46bcf4151db019fcfc060819b185012",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B2_dry/latents/d30e0251de0282f7e9f7bc8254d0e77de31116e382b07ac09129fda3730a5456.pt",
+   "bytes": 4792,
+   "sha256": "a967a1b7659f294e5a8555028b13bb3964717cbb1b6df9de50771339b3947e61",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/B2_dry/latents/ef9d409ecacda1ce5a2a6aec79687e1e4feccd228a2ffcb2520121c4954137f2.pt",
+   "bytes": 4792,
+   "sha256": "dede093838cd1bcf3fbd8756927ca9d3721aa05c1e588ddadeae8db8eb7eb5cd",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk0_0.wav",
+   "bytes": 51244,
+   "sha256": "4e136cc431dfc4a5c96d5791eeda93d4d7ea6c2a97432acee2830acbc14b6521",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk0_1.wav",
+   "bytes": 51244,
+   "sha256": "f13bdc4b38e7060c4f98d5b1ae8b17839da7d7c55d9783b0b894754625a4ddb3",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk0_2.wav",
+   "bytes": 51244,
+   "sha256": "6455401afc37c543b624b7ca2e3c54ccfe7bb046414023f9afd4074c42f287db",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk0_3.wav",
+   "bytes": 51244,
+   "sha256": "94542e2ca96bc687d6095a8154837adaed0670495184be175136f53083675642",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk1_0.wav",
+   "bytes": 51244,
+   "sha256": "45de1703bda3027addfc997b644c934e0438af90cfcb0ffe56b76453f3dce5b8",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk1_1.wav",
+   "bytes": 51244,
+   "sha256": "0ccdcc197cc3e26e301f5e344075bfa677d74870d896e70f548da07b4155b7cd",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk1_2.wav",
+   "bytes": 51244,
+   "sha256": "f46814dbcb3b5e2645a558ae6837e09e31a5312c18bde30b695381b3be16a8e0",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk1_3.wav",
+   "bytes": 51244,
+   "sha256": "5e79f5b18a666acf5f6731085f4573485c6fbed1e3d2a9850f04db861f974864",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk2_0.wav",
+   "bytes": 51244,
+   "sha256": "9012b138d17ca10caa755750a1eb7399b54346e85c94b3f61c9a6460f353630f",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk2_1.wav",
+   "bytes": 51244,
+   "sha256": "dff02c070f268422d5a5e966e6793cae142dc345aadde3e3dce533f4f5eb0295",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk2_2.wav",
+   "bytes": 51244,
+   "sha256": "9dd12c5e73ec72b11d92402aa89fb03c2f8bb1e8f99eeec5003f73cf8ccc88b9",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk2_3.wav",
+   "bytes": 51244,
+   "sha256": "57da1f56f97d7f1cf1685fb012fcd9669410ac499d59532401a580c5ee3b5585",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk3_0.wav",
+   "bytes": 51244,
+   "sha256": "d1bf2544385d38299d5976918ad0b4a5cfa150ceb3f34ec0122b2e41c6d1716d",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk3_1.wav",
+   "bytes": 51244,
+   "sha256": "19127d27c052e66ccf9f57e995b54b8d11f3450e86a9c22da3a9718d614a1c88",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk3_2.wav",
+   "bytes": 51244,
+   "sha256": "67be9903efd447bf0b8e6d0a8103ebaa009bde4beff2831c8a420fc278b10dac",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/fixture/wav/spk3_3.wav",
+   "bytes": 51244,
+   "sha256": "feaf016f2c590d22168230a2f8a16cc8310a4f8b455376127670ed0b04370c0a",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/04d3df905c560b65ebaeeaa11e650b677c4b853914cfc4423937899b781bbb69.pt",
+   "bytes": 4792,
+   "sha256": "77ba8c0cef0cfe2881b89bc67384aee88b53f356caf43ca68ada97cebce1a7bf",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/05e8ba6d8f2f68d9b07aaf1072f0a7d69b3ba57aa7ce79d222dd6966a75a47bb.pt",
+   "bytes": 4792,
+   "sha256": "de0678790f958adea7435afb7ab5d7bf1c3b6d577decb9eca5e186ab2a6d1031",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/07ef9e7d2ce195ba26c68dac1ef3489c836cd79869864f876c515551ff623699.pt",
+   "bytes": 4792,
+   "sha256": "9f991666cbf443e798163444d06ece3353497ff5fbc8ad1145b6d52543c6f30d",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/0e0c379deb3eac5b3b25e01d9efcaec660ffcaabc5a80ed09b09b1e510248374.pt",
+   "bytes": 4792,
+   "sha256": "61b01686618bfb5cf4017a05b72c9ba3c624405ea6ca97f2d0c34a51bfd4ddcf",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/136afa0e085c31b663a0b9f57c00b6a365f734b372ce8f789719e1ee73a92a76.pt",
+   "bytes": 4792,
+   "sha256": "05e1c0ee2ab62aeab8481967bee2f94897bfe552d9469be26b0fed34475bd683",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/1760f1cef2a401b12c24ffcbd85f46fa5b0a660148c6a0e3dd5bc60c45b6835d.pt",
+   "bytes": 4792,
+   "sha256": "66ecd0e75690b990b7d7a9d6939ae66135f011cbf7b97e551fa4dc6f0b57a374",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/1aaf7a4c28620f76178042fb8f6788c5d6882748795cff9ac80d3645471a3fdd.pt",
+   "bytes": 4792,
+   "sha256": "34fd43d447293e6b11722513a81a5502f4bdee1c767f22b8cebb789165c4ebb1",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/1dcf1ff3216e822135b57d404e7622553d0f1fcff26917ba5a72db679711baa3.pt",
+   "bytes": 4792,
+   "sha256": "c37ffc47e3a569cc009439c7761f4db1e44aa652bfbdd143a89e1656259dc61e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/1e0f2e7e9ad4960e22c63ed58da627004b43561d91bc920557b2a124bb1af875.pt",
+   "bytes": 4792,
+   "sha256": "898fb5dc4758a9f292510ae3ba2479ec002d8155b43f05867c1550604bf0113a",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/1ec28bc88655a86e55d39da74264d9a5b230345d2de21b2f2f5dc8854fe2709e.pt",
+   "bytes": 4792,
+   "sha256": "eabf42a62c5151c200eba4fb592da07aa2473e0611769f4131f2fa4baef193ff",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/217ab16938a09c4e3d370d9cdb8f5d3d6b858430630b6bf616339ec3b201d649.pt",
+   "bytes": 4792,
+   "sha256": "cd5bc8f4109aff48c300fe9138e507e6c408c908992288df80d6332ed8cec20c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/274ddd06bd0d95da8795eb7f00881ed425e04fe2f6374b68eb4f02ecf923b4bf.pt",
+   "bytes": 4792,
+   "sha256": "03bc3205336193a6c57ac0bd2b231211de62a4738e9cdf95536d4da0b4c3a4ad",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/2b1061b76dc35ece1950249be5383b8f965a1aa0bce471d7f21f4b4b1e043f22.pt",
+   "bytes": 4792,
+   "sha256": "8e10e43ff65d6ba04d6435ef22409c24cb56c41e5fdb9dc29315af22d1e576cd",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/2bd2c5f1f9305a3dc833c625660a66d7921fecc36c4dc0b5bf2c44fc70a9c566.pt",
+   "bytes": 4792,
+   "sha256": "c2e8995735d9fa88af0491c74769ade38c16dccb4f2356a98bf8dfddf652e201",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/2e91abbaa4de4074c52dc991be8714060485a060aa2b71a7462a3348f483f0d0.pt",
+   "bytes": 4792,
+   "sha256": "2787765620f21bd554b5675bad19cc4d1b043d9657f8f7ebddbeccce4267bd6c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/36ef40980517ab350558759622a376eba724e69773ac10a5b90cdf7ac34de321.pt",
+   "bytes": 4792,
+   "sha256": "1036827c980f8c46bbcb74538a7e014032c79a6265337eccff2fa74ff637751c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/3a5ca0c4d01b308b52596412d263f3eef2b7ba1f7af80b2e68724b5137b069cc.pt",
+   "bytes": 4792,
+   "sha256": "7698ce57cabc17db343fff1e9711ca9563f7f7b992df6af0015064e1b93714ba",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/43b0b047298827c05580644c36ab365ba5f3d91161178aa3b64c1b4cf11a9897.pt",
+   "bytes": 4792,
+   "sha256": "271194357ebb88fea262f49fd5094a424877300d72a00e3fec011d9252fd4bec",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/4a72e1beb808a349ff1432dbc00b8dda0cab3d9e706bf7ce6faad59f511bfcab.pt",
+   "bytes": 4792,
+   "sha256": "e8779a063afe4d04c87e3eb1737fd6ae9752bd23f20677128b973bf9d6af895b",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/50c2c49557fdede9cd2aa978276926396e4935b302297b777ade87b1cb8f15df.pt",
+   "bytes": 4792,
+   "sha256": "0d5845919d607f58bcaeafa8b608936487722327695b86a82b93fd4fbd828bb6",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/595549694e006892e41c347070ef133eb7f54d394fc255e9d174ef4c51ea229f.pt",
+   "bytes": 4792,
+   "sha256": "0dd323a46d362955cf0ca4e014bc11a3870ee2c9775125d62b24593438779d4c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/5d194e38dcfe25c2e25ca3edcc0e06bcaf4521a8a4832096caf9df74a2def3b2.pt",
+   "bytes": 4792,
+   "sha256": "3d3cbf54c189180d925786f09b79e26047d037e8b4be8bbee96046ada14b9c81",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/5f9d8e5661ad00305af164728d00078b20f871d583a2ebffe54b9265dc20267d.pt",
+   "bytes": 4792,
+   "sha256": "52eeeab0cdecc3c564ce026fb72006fe7dd7cca27ab6e8e9be34deb296c1bef3",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/5fff5a723ae810a0e721c11df62856efda976156e88bc7e2fdff6a65040410ea.pt",
+   "bytes": 4792,
+   "sha256": "59ffd3d156e0ef18efe51c761560db0ada8670184f8d217ca565bce166a7816b",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/63c6a73ddb658b1024cf464e79d0f3095b0cb4cf008d99014d406a9460d3451b.pt",
+   "bytes": 4792,
+   "sha256": "819b434c906dc29da1ea7794f2d994be8d34b5f0aa1744f794dd17e7e6cf7917",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/65c4d26072a0fbec9574dfee807336b9116f08ed381b554bd527f0d1d1e2fb9d.pt",
+   "bytes": 4792,
+   "sha256": "426845fd591a064d01c5c3a351be95cd3adc9cf7f7a3b88a86fd7efa1f8746f3",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/68f8ab52e0d1bdbc9d170387ee80e600d10213dad992d94e9223fa5845b8bce1.pt",
+   "bytes": 4792,
+   "sha256": "816c2c807d5191495dd345872a65da3f28ff22b76e88909d1170d3eec6bf6aea",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/6ade0d3c3aaced8232f19ef464820cd9224bb80c78a398a9dc8e5bb70c43dd53.pt",
+   "bytes": 4792,
+   "sha256": "496922b8ac810a601721991b6ca9fd6fc8dda131c179bf7250849a5551156486",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/6c3e239541eefded12a93289d2d0cb8ca1d4b2429903373c7ede45f41b7e3a1d.pt",
+   "bytes": 4792,
+   "sha256": "8627cb413a5588e9094c92c4165b311a2ae35fb2b94262c577457e56d54f7872",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/72024c45a1ba98917bcca04333893a22526bcfa9fb0be320d8630cdfbe079447.pt",
+   "bytes": 4792,
+   "sha256": "2c049ea692f4aa29ad3e02ec51b44c921f3582f204171848fe16b1ea8ed31cf0",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/779e834c63e658ea941fa35b47b9c0b32f3db9ed2810a5cbdcf2c414cf0cbfc6.pt",
+   "bytes": 4792,
+   "sha256": "b2c6331aabea5aec1c5e9c02f22989fb9d9b5e70739ab25af87a98be1b1f3f25",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/789f57006e23fc1c55f2e73616e78f5ad4f5a71ccdbfafb2d3f10c4b0daab3ef.pt",
+   "bytes": 4792,
+   "sha256": "c11a64c01b1b60004ef3e6aed076df23fdd5329ff87bee5effce315b5c3d87cc",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/853a28491590c61b46d91ea9fc0fa59f4234d5a62501c0d63d9afac04d27e38e.pt",
+   "bytes": 4792,
+   "sha256": "297470e46a9d74ce06aed846b57ced25c6d9ea99e69e2b244b2dc6677cdcbb00",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/8935478966278e7bf401a7e9fa726c649bec0e381953830ea39284927e183804.pt",
+   "bytes": 4792,
+   "sha256": "5404eb734f7cd71852cd2ad26066319c1fc13b88efa3d93c7be5f4760e541c7f",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/8bb51adda21351c244b198d51181726299a71f191dd5d98cd5400e9f99df3ac8.pt",
+   "bytes": 4792,
+   "sha256": "44446e80894694dad090f79fc931afa860c9ce98b8d583ce3a992ac7ccf29dae",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/91c40e94b62cf710f1a4183345f286ef105a62f237e0f3df4d194b107780cb5e.pt",
+   "bytes": 4792,
+   "sha256": "449366e79f701db641f9372746e1dafbe9a25d8f912d3239d9ead7c98c405d47",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/942c699387856d19ca8077acd294bd7a2f90e6c52d287dc4891fdad7ed43d4bd.pt",
+   "bytes": 4792,
+   "sha256": "7793e2ac0493ef1776414f92e38439ac1a7c901fd7571bba5ce667b71876c3b5",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/954a188fc59d398804ba72dbedcc4125f120e2af6fd9458954a36243bc2be9bb.pt",
+   "bytes": 4792,
+   "sha256": "2fcfbf753c90b32645f899fc400dabf9d808e78ab0bab388a4313358d5717cbf",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/96b3f0275bd5ef9863bacb8ede13cd4805e7c136d7372e7e7dc502bf4de11282.pt",
+   "bytes": 4792,
+   "sha256": "5aa64f3c6194b8221ecc368ae97a57989edff2ebe27288081d3c013ecee8944d",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/a326925f150b731a127849cd2130ebc384d05478b3a0063e4fca435d9ed762bf.pt",
+   "bytes": 4792,
+   "sha256": "985f5badf815e580c6ccf899aece64f91710cb17a41eba88238fb36136cb55ff",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/b14fbc6b6d697c26568294ed03abbe9cd054c2cd6e4fb9768c4b6a8934a86e62.pt",
+   "bytes": 4792,
+   "sha256": "5db7bf7b57f02a68273fd48b1fc1a9d53d7b6d2c978c8e73be2cf54053a24f95",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/b52e3cf05a0923f3c8851c30708922b83cce5de70717c28a5f1daf097efb3023.pt",
+   "bytes": 4792,
+   "sha256": "5855be123a2532939ca8d543f3c9a87d6436a061384f30cbb967a56dedcbd582",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/bf051dd38d341584339b77be4e38384372ea07bbee29808cbe8a7d496d9c4a67.pt",
+   "bytes": 4792,
+   "sha256": "be5b28c0fdcacf0e2c2519e31d49a6143a210db37854cde47e4e2dc0e0f5e124",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/c16c679b8ec401f98e7c87063933e2985bd339395cb2108579095cd6fb597a19.pt",
+   "bytes": 4792,
+   "sha256": "0c63ce731cebebebea9ccad972121f96017f5d68029a48598530027213e02ea0",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/c343330985b74acad3adb22df4a10c0915382cc5233234438585ddcec841d17e.pt",
+   "bytes": 4792,
+   "sha256": "e207f23c467b71b832f49e939f092ccc2b16d87f048fe283f117b6ce1d455196",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/c8bd46ae5b215b42389b2a7e07855bd82d0a9eed6bbf6075425490e7ea6e63c5.pt",
+   "bytes": 4792,
+   "sha256": "34f5ead575a0e723bf8a951d3c989d9912153abfa7651b011cad5941f6554652",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/ca8318853e2e853839bd80181f761959808a92fc02d22f5b872a63f48d6a3c96.pt",
+   "bytes": 4792,
+   "sha256": "3f2dcd29991100f083fa64f4277d790948ba4d569c3a0a19ab6f67f96ef5aba6",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/cfddbcf42bf243a844a76780aeec7950dc3ddbcf9ec8caf9c672d5a8b6fbc9b5.pt",
+   "bytes": 4792,
+   "sha256": "3aeb9176e9f1f1845b15556cc1f5f67e6ec6f32fd6c7d902445e09b1b012bae2",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/d85bc62ff82f8e7158fae846a7b0e28cc60503a57334767c15b15cd4b5283535.pt",
+   "bytes": 4792,
+   "sha256": "0bbdebebe02bc206738a807e79337c6ec0177985ed6f35341065d8c3dec75444",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/da742f628fa7b0b893a9962236aec8421f606674372f30208be23afd6827e028.pt",
+   "bytes": 4792,
+   "sha256": "ae78396e1e434c4622d9a9dedbc1992171bfb8c8c8805a283c88028d6707df81",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/e2e1479f2631bd37570e0d729a972e5f5f98a0e0f51df00c3283b75ae25e7a47.pt",
+   "bytes": 4792,
+   "sha256": "52baafdec480b47d10a4b6b571335fb1ada6b8cb15b1c42cd1d56190fb178d47",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/e4a02043e8f806e569e0ea0067f70d7c47b8f6c5844491fae3f50e8e5d360799.pt",
+   "bytes": 4792,
+   "sha256": "2cce92821d1ab1d0b68dfc29ba04d238d96f082028ea0c355301d9c798438448",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/e83ce493c8e52e44e42e9c47198d2968d46d017a39974858c7674fea3e52db63.pt",
+   "bytes": 4792,
+   "sha256": "cddd66f98e04d1921441f5680d666652be6edffed9e2223465cc9d7b602d7123",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/e919b0393fbc1118e4155119e601cb2bd346f286ed5744653eefedd0d09aa1e0.pt",
+   "bytes": 4792,
+   "sha256": "67ca827f7e40819f447451befabf8089cf7cee8c70c3bd60652810c8034e97f9",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/ec26f3b736815a8e91e48e534f9b805f28a18d73a8c8f629798c3c4866a6c485.pt",
+   "bytes": 4792,
+   "sha256": "cecd44d89f423ce5fcd3c76023e43f2494d61501b945eef3fa73b08f752182b2",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/f6d2e6bbf424a46125c78b9a8dae9a833163f0c29f4cb1537ef963fae9b09a8f.pt",
+   "bytes": 4792,
+   "sha256": "b9c48b42b383ddd0e165df3762cb9bdc139e7280629688412f4bdb580978eb3c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/fa068a27a409922d9033def4bbd1b1339f8f02c9161fd083de4521722e4df690.pt",
+   "bytes": 4792,
+   "sha256": "12a8818c86b84a16296113ec2f8b0d83ea4f16065bbed7ee5cd3e8d8050b076e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/A_dry/latents/fb7d1ff31381e05dc5c8490aca1e2ffd82c35425c4acf8e097f4cca3a32fd5f1.pt",
+   "bytes": 4792,
+   "sha256": "f30b72361489cb6f66cf98e5ef51b24361452490a6af72ae3eb8c5ad1fccfc01",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/04d3df905c560b65ebaeeaa11e650b677c4b853914cfc4423937899b781bbb69.pt",
+   "bytes": 4792,
+   "sha256": "77ba8c0cef0cfe2881b89bc67384aee88b53f356caf43ca68ada97cebce1a7bf",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/21164d52bb22f2d00f0fae438c0950528704318e1b90d22f08b5780eabf10932.pt",
+   "bytes": 4792,
+   "sha256": "eeb8b8f0e981b6678899722b4f4e23795b1f4a832b6d83b57d47b0a0497bba04",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/217ab16938a09c4e3d370d9cdb8f5d3d6b858430630b6bf616339ec3b201d649.pt",
+   "bytes": 4792,
+   "sha256": "cd5bc8f4109aff48c300fe9138e507e6c408c908992288df80d6332ed8cec20c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/2bd2c5f1f9305a3dc833c625660a66d7921fecc36c4dc0b5bf2c44fc70a9c566.pt",
+   "bytes": 4792,
+   "sha256": "c2e8995735d9fa88af0491c74769ade38c16dccb4f2356a98bf8dfddf652e201",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/36ef40980517ab350558759622a376eba724e69773ac10a5b90cdf7ac34de321.pt",
+   "bytes": 4792,
+   "sha256": "1036827c980f8c46bbcb74538a7e014032c79a6265337eccff2fa74ff637751c",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/4a72e1beb808a349ff1432dbc00b8dda0cab3d9e706bf7ce6faad59f511bfcab.pt",
+   "bytes": 4792,
+   "sha256": "e8779a063afe4d04c87e3eb1737fd6ae9752bd23f20677128b973bf9d6af895b",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/5fff5a723ae810a0e721c11df62856efda976156e88bc7e2fdff6a65040410ea.pt",
+   "bytes": 4792,
+   "sha256": "59ffd3d156e0ef18efe51c761560db0ada8670184f8d217ca565bce166a7816b",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/789f57006e23fc1c55f2e73616e78f5ad4f5a71ccdbfafb2d3f10c4b0daab3ef.pt",
+   "bytes": 4792,
+   "sha256": "c11a64c01b1b60004ef3e6aed076df23fdd5329ff87bee5effce315b5c3d87cc",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/8935478966278e7bf401a7e9fa726c649bec0e381953830ea39284927e183804.pt",
+   "bytes": 4792,
+   "sha256": "5404eb734f7cd71852cd2ad26066319c1fc13b88efa3d93c7be5f4760e541c7f",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/942c699387856d19ca8077acd294bd7a2f90e6c52d287dc4891fdad7ed43d4bd.pt",
+   "bytes": 4792,
+   "sha256": "7793e2ac0493ef1776414f92e38439ac1a7c901fd7571bba5ce667b71876c3b5",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/bd5b4a854d987ed0910c6a15f319349b2908462af5c6b41637db9b7cad63ac27.pt",
+   "bytes": 4792,
+   "sha256": "de4d92ed952ff4904574cd322c3517a0bca6578408daaceaeadac73635f3ac76",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/c8bd46ae5b215b42389b2a7e07855bd82d0a9eed6bbf6075425490e7ea6e63c5.pt",
+   "bytes": 4792,
+   "sha256": "34f5ead575a0e723bf8a951d3c989d9912153abfa7651b011cad5941f6554652",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/e83ce493c8e52e44e42e9c47198d2968d46d017a39974858c7674fea3e52db63.pt",
+   "bytes": 4792,
+   "sha256": "cddd66f98e04d1921441f5680d666652be6edffed9e2223465cc9d7b602d7123",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/B1_dry/latents/fa068a27a409922d9033def4bbd1b1339f8f02c9161fd083de4521722e4df690.pt",
+   "bytes": 4792,
+   "sha256": "12a8818c86b84a16296113ec2f8b0d83ea4f16065bbed7ee5cd3e8d8050b076e",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk0_0.wav",
+   "bytes": 51244,
+   "sha256": "4e136cc431dfc4a5c96d5791eeda93d4d7ea6c2a97432acee2830acbc14b6521",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk0_1.wav",
+   "bytes": 51244,
+   "sha256": "f13bdc4b38e7060c4f98d5b1ae8b17839da7d7c55d9783b0b894754625a4ddb3",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk0_2.wav",
+   "bytes": 51244,
+   "sha256": "6455401afc37c543b624b7ca2e3c54ccfe7bb046414023f9afd4074c42f287db",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk0_3.wav",
+   "bytes": 51244,
+   "sha256": "94542e2ca96bc687d6095a8154837adaed0670495184be175136f53083675642",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk1_0.wav",
+   "bytes": 51244,
+   "sha256": "45de1703bda3027addfc997b644c934e0438af90cfcb0ffe56b76453f3dce5b8",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk1_1.wav",
+   "bytes": 51244,
+   "sha256": "0ccdcc197cc3e26e301f5e344075bfa677d74870d896e70f548da07b4155b7cd",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk1_2.wav",
+   "bytes": 51244,
+   "sha256": "f46814dbcb3b5e2645a558ae6837e09e31a5312c18bde30b695381b3be16a8e0",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk1_3.wav",
+   "bytes": 51244,
+   "sha256": "5e79f5b18a666acf5f6731085f4573485c6fbed1e3d2a9850f04db861f974864",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk2_0.wav",
+   "bytes": 51244,
+   "sha256": "9012b138d17ca10caa755750a1eb7399b54346e85c94b3f61c9a6460f353630f",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk2_1.wav",
+   "bytes": 51244,
+   "sha256": "dff02c070f268422d5a5e966e6793cae142dc345aadde3e3dce533f4f5eb0295",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk2_2.wav",
+   "bytes": 51244,
+   "sha256": "9dd12c5e73ec72b11d92402aa89fb03c2f8bb1e8f99eeec5003f73cf8ccc88b9",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk2_3.wav",
+   "bytes": 51244,
+   "sha256": "57da1f56f97d7f1cf1685fb012fcd9669410ac499d59532401a580c5ee3b5585",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk3_0.wav",
+   "bytes": 51244,
+   "sha256": "d1bf2544385d38299d5976918ad0b4a5cfa150ceb3f34ec0122b2e41c6d1716d",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk3_1.wav",
+   "bytes": 51244,
+   "sha256": "19127d27c052e66ccf9f57e995b54b8d11f3450e86a9c22da3a9718d614a1c88",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk3_2.wav",
+   "bytes": 51244,
+   "sha256": "67be9903efd447bf0b8e6d0a8103ebaa009bde4beff2831c8a420fc278b10dac",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "integration/agentB_repr/deepseek-experiments/runs/preflight/fixture/wav/spk3_3.wav",
+   "bytes": 51244,
+   "sha256": "feaf016f2c590d22168230a2f8a16cc8310a4f8b455376127670ed0b04370c0a",
+   "reason": "binary or large artefact"
+  },
+  {
+   "path": "research/upb/reviews/20261205_consolidation/evidence/source_manifests/source_identity_dgx1_stit_986d853.json",
+   "bytes": 14138,
+   "sha256": "8b34c9cfa9a91ecc18537a31bccce7007b5950dd4b83a5f609037dbff4247692",
+   "reason": "stray nested copy with source snapshots (provenance: left where it is)"
+  },
+  {
+   "path": "research/upb/reviews/20261205_consolidation/evidence/source_manifests/source_identity_dgx2_stit_986d853.json",
+   "bytes": 14139,
+   "sha256": "6bea651a61bca5851e6e38664e4add19d8fd4eb17e1fa7c627a16534084b9309",
+   "reason": "stray nested copy with source snapshots (provenance: left where it is)"
+  },
+  {
+   "path": "research/upb/reviews/20261205_consolidation/evidence/source_snapshots/coordinator-dgx1-20261205.tar.gz",
+   "bytes": 351701,
+   "sha256": "bcbfeae9fe7ad15cd92abbd170c7e2585f7530adb5a622732962e66058ec9cb0",
+   "reason": "stray nested copy with source snapshots (provenance: left where it is)"
+  },
+  {
+   "path": "research/upb/reviews/20261205_consolidation/evidence/source_snapshots/coordinator-dgx2-20261205.tar.gz",
+   "bytes": 263038,
+   "sha256": "a5819e82c1c65e0fe527ebd2b6a86d63e9aa5508f9922d139a18ee7d7f793eb5",
+   "reason": "stray nested copy with source snapshots (provenance: left where it is)"
+  },
+  {
+   "path": "research/upb/reviews/20261205_consolidation/evidence/source_snapshots/stit-integration-dgx1-20261205.tar.gz",
+   "bytes": 226365,
+   "sha256": "24125a8e38550730d3ce9e75495576be2428aacbabcb98bc555225329982fa2c",
+   "reason": "stray nested copy with source snapshots (provenance: left where it is)"
+  },
+  {
+   "path": "research/upb/reviews/20261205_consolidation/evidence/source_snapshots/stit-integration-dgx2-20261205.tar.gz",
+   "bytes": 2419411,
+   "sha256": "17c12b06c6a6d89ef95b19aad4d873dda2c8b757b7ef6c8c5199a87cd37870b3",
+   "reason": "stray nested copy with source snapshots (provenance: left where it is)"
+  }
+ ]
+}

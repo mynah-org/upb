@@ -1,0 +1,488 @@
+{
+ "status": "COMPLETE",
+ "hypothesis": "H-R: the pretrained reader is close to segmentation-invariant",
+ "manifest": {
+  "path": "runs/preflight/fixture/dev.jsonl",
+  "fingerprint": "247cc275729dacbd910b65a537ac7588595816d7cc5e3ad7d2a6b0ad972311af",
+  "vocab_manifest": "runs/preflight/fixture/train.jsonl",
+  "rows_used": 4
+ },
+ "source_model_sha256": "08d0698a0efceeceef8d2563b42d1f01b7c16438d358624cb2de9e7550840d7e",
+ "vocabulary": {
+  "digest": "abdc81234f98785b0efa538e49d7faa75f0aa96e2812d0ca63c4abd838adad37",
+  "symbols": 12,
+  "native": 12,
+  "invented": 0,
+  "native_share": 1.0,
+  "compile_digest": "e46e2c592471ce4a15cb19e941337cf0f3adbf1846a0b9f19fb6fafed8673868"
+ },
+ "embedding_groups": {
+  "pretrained_rows": 4007,
+  "invented_rows": 0,
+  "n_rows": 4008,
+  "pad_row": 4006,
+  "fill_row": 4007,
+  "fill_row_is_symbol": false
+ },
+ "cache": {
+  "rows": 4,
+  "cached": 0,
+  "encoded": 4,
+  "dropped": {},
+  "dropped_total": 0
+ },
+ "heldout_oov": {
+  "dropped": 0,
+  "examples": []
+ },
+ "checks": {
+  "static": {
+   "PASS": 7,
+   "FAIL": 0,
+   "SKIP": 0
+  },
+  "eos": "PASS",
+  "table_copy": "PASS"
+ },
+ "summary": {
+  "orig": {
+   "mean_rel_gap": 0.0,
+   "mean_cosine": 1.0,
+   "mean_flow_loss": 0.1903049498796463,
+   "mean_eos_logit_last": -6.157196283340454,
+   "ratio": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "numerator": 0.0,
+   "denominator": 0.023987400345504284
+  },
+  "voice_pad": {
+   "mean_rel_gap": 0.0004076131954207085,
+   "mean_cosine": 0.9997884035110474,
+   "mean_flow_loss": 0.18524721264839172,
+   "mean_eos_logit_last": -6.148582696914673,
+   "ratio": 0.016992804120063945,
+   "ci95": [
+    0.014101793050946478,
+    0.022673922292101245
+   ],
+   "numerator": 0.0004076131954207085,
+   "denominator": 0.023987400345504284
+  },
+  "seg_seq": {
+   "mean_rel_gap": 0.004703870799858123,
+   "mean_cosine": 0.9975595027208328,
+   "mean_flow_loss": 0.17596487700939178,
+   "mean_eos_logit_last": -6.1029579639434814,
+   "ratio": 0.19609756505938844,
+   "ci95": [
+    0.09115584815786344,
+    0.3233962983062451
+   ],
+   "numerator": 0.004703870799858123,
+   "denominator": 0.023987400345504284
+  },
+  "seg_comp": {
+   "mean_rel_gap": 0.006280327797867358,
+   "mean_cosine": 0.9967354387044907,
+   "mean_flow_loss": 0.20805180072784424,
+   "mean_eos_logit_last": -6.134380102157593,
+   "ratio": 0.26181777547413204,
+   "ci95": [
+    0.12645939135459627,
+    0.3773701280972407
+   ],
+   "numerator": 0.006280327797867358,
+   "denominator": 0.023987400345504284
+  },
+  "seg_base": {
+   "mean_rel_gap": 0.005000286269932985,
+   "mean_cosine": 0.9974064826965332,
+   "mean_flow_loss": 0.20318341255187988,
+   "mean_eos_logit_last": -6.103848218917847,
+   "ratio": 0.2084546969621966,
+   "ci95": [
+    0.11369987355744028,
+    0.3233962983062451
+   ],
+   "numerator": 0.005000286269932985,
+   "denominator": 0.023987400345504284
+  },
+  "scramble": {
+   "mean_rel_gap": 0.010472341673448682,
+   "mean_cosine": 0.9944799095392227,
+   "mean_flow_loss": 0.1919996291399002,
+   "mean_eos_logit_last": -6.276314973831177,
+   "ratio": 0.4365767662443424,
+   "ci95": [
+    0.23141138915681192,
+    0.6993619144561668
+   ],
+   "numerator": 0.010472341673448682,
+   "denominator": 0.023987400345504284
+  },
+  "wrong": {
+   "mean_rel_gap": 0.023987400345504284,
+   "mean_cosine": 0.9874052256345749,
+   "mean_flow_loss": 0.1958121359348297,
+   "mean_eos_logit_last": -6.197479724884033,
+   "ratio": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "numerator": 0.023987400345504284,
+   "denominator": 0.023987400345504284
+  }
+ },
+ "n_rows": 4,
+ "elapsed_s": 4.331789016723633,
+ "verdict": "INCONCLUSIVE_ORDER_INSENSITIVE",
+ "verdict_reasons": [
+  "order-sensitivity control failed (scramble/wrong = 0.437 < 0.8): the per-frame z barely reacts to permuting the symbols, so H-R (segmentation invariance) cannot be separated from H-O (the reader is nearly order-invariant). H-O is itself a decisive finding and needs its own experiment before any interface migration is interpreted: see README section 'What a failed scramble control means'."
+ ],
+ "per_row": [
+  {
+   "key": "s3/spk3_0.wav",
+   "language": "es",
+   "condition": "orig",
+   "frames": 20,
+   "rel_gap": 0.0,
+   "cosine": 1.0,
+   "eos_logit_last": -6.577775955200195,
+   "flow_loss": 0.1903049498796463,
+   "tokens": 3,
+   "teacher_tokens": 3
+  },
+  {
+   "key": "s3/spk3_1.wav",
+   "language": "es",
+   "condition": "orig",
+   "frames": 20,
+   "rel_gap": 0.0,
+   "cosine": 1.0,
+   "eos_logit_last": -5.783700942993164,
+   "flow_loss": 0.1903049498796463,
+   "tokens": 6,
+   "teacher_tokens": 6
+  },
+  {
+   "key": "s3/spk3_2.wav",
+   "language": "es",
+   "condition": "orig",
+   "frames": 20,
+   "rel_gap": 0.0,
+   "cosine": 1.0,
+   "eos_logit_last": -6.645305633544922,
+   "flow_loss": 0.1903049498796463,
+   "tokens": 4,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_3.wav",
+   "language": "es",
+   "condition": "orig",
+   "frames": 20,
+   "rel_gap": 0.0,
+   "cosine": 1.0,
+   "eos_logit_last": -5.622002601623535,
+   "flow_loss": 0.1903049498796463,
+   "tokens": 4,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_0.wav",
+   "language": "es",
+   "condition": "voice_pad",
+   "frames": 20,
+   "rel_gap": 0.0003041104646399617,
+   "cosine": 0.999845027923584,
+   "eos_logit_last": -6.548402786254883,
+   "flow_loss": 0.18524721264839172,
+   "tokens": 3,
+   "pad": 2,
+   "teacher_tokens": 3
+  },
+  {
+   "key": "s3/spk3_1.wav",
+   "language": "es",
+   "condition": "voice_pad",
+   "frames": 20,
+   "rel_gap": 0.0005306544480845332,
+   "cosine": 0.9997237324714661,
+   "eos_logit_last": -5.828995704650879,
+   "flow_loss": 0.18524721264839172,
+   "tokens": 6,
+   "pad": 2,
+   "teacher_tokens": 6
+  },
+  {
+   "key": "s3/spk3_2.wav",
+   "language": "es",
+   "condition": "voice_pad",
+   "frames": 20,
+   "rel_gap": 0.00034110998967662454,
+   "cosine": 0.9998267889022827,
+   "eos_logit_last": -6.5729079246521,
+   "flow_loss": 0.18524721264839172,
+   "tokens": 4,
+   "pad": 2,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_3.wav",
+   "language": "es",
+   "condition": "voice_pad",
+   "frames": 20,
+   "rel_gap": 0.00045457787928171456,
+   "cosine": 0.9997580647468567,
+   "eos_logit_last": -5.64402437210083,
+   "flow_loss": 0.18524721264839172,
+   "tokens": 4,
+   "pad": 2,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_0.wav",
+   "language": "es",
+   "condition": "seg_seq",
+   "frames": 20,
+   "rel_gap": 0.006531017832458019,
+   "cosine": 0.996616005897522,
+   "eos_logit_last": -6.473067283630371,
+   "flow_loss": 0.17596487700939178,
+   "tokens": 5,
+   "teacher_tokens": 3
+  },
+  {
+   "key": "s3/spk3_1.wav",
+   "language": "es",
+   "condition": "seg_seq",
+   "frames": 20,
+   "rel_gap": 0.001985655864700675,
+   "cosine": 0.9989492297172546,
+   "eos_logit_last": -5.703197479248047,
+   "flow_loss": 0.17596487700939178,
+   "tokens": 7,
+   "teacher_tokens": 6
+  },
+  {
+   "key": "s3/spk3_2.wav",
+   "language": "es",
+   "condition": "seg_seq",
+   "frames": 20,
+   "rel_gap": 0.007490289863198996,
+   "cosine": 0.9961327314376831,
+   "eos_logit_last": -6.423866271972656,
+   "flow_loss": 0.17596487700939178,
+   "tokens": 6,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_3.wav",
+   "language": "es",
+   "condition": "seg_seq",
+   "frames": 20,
+   "rel_gap": 0.0028085196390748024,
+   "cosine": 0.9985400438308716,
+   "eos_logit_last": -5.811700820922852,
+   "flow_loss": 0.17596487700939178,
+   "tokens": 6,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_0.wav",
+   "language": "es",
+   "condition": "seg_comp",
+   "frames": 20,
+   "rel_gap": 0.006531017832458019,
+   "cosine": 0.996616005897522,
+   "eos_logit_last": -6.473067283630371,
+   "flow_loss": 0.20805180072784424,
+   "tokens": 5,
+   "teacher_tokens": 3
+  },
+  {
+   "key": "s3/spk3_1.wav",
+   "language": "es",
+   "condition": "seg_comp",
+   "frames": 20,
+   "rel_gap": 0.008291483856737614,
+   "cosine": 0.995652973651886,
+   "eos_logit_last": -5.828886032104492,
+   "flow_loss": 0.20805180072784424,
+   "tokens": 6,
+   "teacher_tokens": 6
+  },
+  {
+   "key": "s3/spk3_2.wav",
+   "language": "es",
+   "condition": "seg_comp",
+   "frames": 20,
+   "rel_gap": 0.007490289863198996,
+   "cosine": 0.9961327314376831,
+   "eos_logit_last": -6.423866271972656,
+   "flow_loss": 0.20805180072784424,
+   "tokens": 6,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_3.wav",
+   "language": "es",
+   "condition": "seg_comp",
+   "frames": 20,
+   "rel_gap": 0.0028085196390748024,
+   "cosine": 0.9985400438308716,
+   "eos_logit_last": -5.811700820922852,
+   "flow_loss": 0.20805180072784424,
+   "tokens": 6,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_0.wav",
+   "language": "es",
+   "condition": "seg_base",
+   "frames": 20,
+   "rel_gap": 0.006531017832458019,
+   "cosine": 0.996616005897522,
+   "eos_logit_last": -6.473067283630371,
+   "flow_loss": 0.20318341255187988,
+   "tokens": 5,
+   "teacher_tokens": 3
+  },
+  {
+   "key": "s3/spk3_1.wav",
+   "language": "es",
+   "condition": "seg_base",
+   "frames": 20,
+   "rel_gap": 0.003171317745000124,
+   "cosine": 0.9983371496200562,
+   "eos_logit_last": -5.706758499145508,
+   "flow_loss": 0.20318341255187988,
+   "tokens": 6,
+   "teacher_tokens": 6
+  },
+  {
+   "key": "s3/spk3_2.wav",
+   "language": "es",
+   "condition": "seg_base",
+   "frames": 20,
+   "rel_gap": 0.007490289863198996,
+   "cosine": 0.9961327314376831,
+   "eos_logit_last": -6.423866271972656,
+   "flow_loss": 0.20318341255187988,
+   "tokens": 6,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_3.wav",
+   "language": "es",
+   "condition": "seg_base",
+   "frames": 20,
+   "rel_gap": 0.0028085196390748024,
+   "cosine": 0.9985400438308716,
+   "eos_logit_last": -5.811700820922852,
+   "flow_loss": 0.20318341255187988,
+   "tokens": 6,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_0.wav",
+   "language": "es",
+   "condition": "scramble",
+   "frames": 20,
+   "rel_gap": 0.005277928430587053,
+   "cosine": 0.9972408413887024,
+   "eos_logit_last": -6.435479640960693,
+   "flow_loss": 0.1919996291399002,
+   "tokens": 5,
+   "teacher_tokens": 3
+  },
+  {
+   "key": "s3/spk3_1.wav",
+   "language": "es",
+   "condition": "scramble",
+   "frames": 20,
+   "rel_gap": 0.015131537802517414,
+   "cosine": 0.9919735193252563,
+   "eos_logit_last": -6.028453826904297,
+   "flow_loss": 0.1919996291399002,
+   "tokens": 7,
+   "teacher_tokens": 6
+  },
+  {
+   "key": "s3/spk3_2.wav",
+   "language": "es",
+   "condition": "scramble",
+   "frames": 20,
+   "rel_gap": 0.01411606464534998,
+   "cosine": 0.9925845265388489,
+   "eos_logit_last": -6.612825393676758,
+   "flow_loss": 0.1919996291399002,
+   "tokens": 6,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_3.wav",
+   "language": "es",
+   "condition": "scramble",
+   "frames": 20,
+   "rel_gap": 0.0073638358153402805,
+   "cosine": 0.9961207509040833,
+   "eos_logit_last": -6.028501033782959,
+   "flow_loss": 0.1919996291399002,
+   "tokens": 6,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_0.wav",
+   "language": "es",
+   "condition": "wrong",
+   "frames": 20,
+   "rel_gap": 0.022057898342609406,
+   "cosine": 0.9884616136550903,
+   "eos_logit_last": -6.320605754852295,
+   "flow_loss": 0.1958121359348297,
+   "tokens": 6,
+   "teacher_tokens": 3
+  },
+  {
+   "key": "s3/spk3_1.wav",
+   "language": "es",
+   "condition": "wrong",
+   "frames": 20,
+   "rel_gap": 0.02052188292145729,
+   "cosine": 0.9893352389335632,
+   "eos_logit_last": -5.988347053527832,
+   "flow_loss": 0.1958121359348297,
+   "tokens": 4,
+   "teacher_tokens": 6
+  },
+  {
+   "key": "s3/spk3_2.wav",
+   "language": "es",
+   "condition": "wrong",
+   "frames": 20,
+   "rel_gap": 0.021298527717590332,
+   "cosine": 0.9889571070671082,
+   "eos_logit_last": -6.648212432861328,
+   "flow_loss": 0.1958121359348297,
+   "tokens": 4,
+   "teacher_tokens": 4
+  },
+  {
+   "key": "s3/spk3_3.wav",
+   "language": "es",
+   "condition": "wrong",
+   "frames": 20,
+   "rel_gap": 0.03207129240036011,
+   "cosine": 0.9828669428825378,
+   "eos_logit_last": -5.832753658294678,
+   "flow_loss": 0.1958121359348297,
+   "tokens": 3,
+   "teacher_tokens": 4
+  }
+ ]
+}

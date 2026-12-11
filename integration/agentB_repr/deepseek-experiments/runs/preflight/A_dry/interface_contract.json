@@ -1,0 +1,107 @@
+{
+ "scheme": "seg_seq",
+ "base_size": 4006,
+ "pad_id": 4006,
+ "word_start_symbol": "▁",
+ "rows": {
+  "▁": 260,
+  "ː": 261,
+  "a": 262,
+  "i": 265,
+  "e": 277,
+  "k": 281,
+  "o": 289,
+  "r": 339,
+  "p": 372,
+  "ɾ": 374,
+  "t͡ʃ": 460,
+  "ˈ": 4000
+ },
+ "specs": {
+  "▁": {
+   "id": 260,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 0
+  },
+  "ː": {
+   "id": 261,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 1
+  },
+  "a": {
+   "id": 262,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 0
+  },
+  "i": {
+   "id": 265,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 3
+  },
+  "e": {
+   "id": 277,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 1
+  },
+  "k": {
+   "id": 281,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 2
+  },
+  "o": {
+   "id": 289,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 1
+  },
+  "r": {
+   "id": 339,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 1
+  },
+  "p": {
+   "id": 372,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 1
+  },
+  "ɾ": {
+   "id": 374,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 0
+  },
+  "t͡ʃ": {
+   "id": 460,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 3
+  },
+  "ˈ": {
+   "id": 4000,
+   "native": true,
+   "init_sources": [],
+   "init_mode": "native",
+   "first_seen": 0
+  }
+ },
+ "digest": "abdc81234f98785b0efa538e49d7faa75f0aa96e2812d0ca63c4abd838adad37"
+}

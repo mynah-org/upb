@@ -1,0 +1,36 @@
+{
+ "source": "illustrative_sample (NOT corpus statistics)",
+ "rows": 61,
+ "schemes": {
+  "seg_seq": {
+   "native_share": 0.875,
+   "invented": 8,
+   "p50_len": 6,
+   "max_len": 9
+  },
+  "seg_comp": {
+   "native_share": 0.714,
+   "invented": 20,
+   "p50_len": 6,
+   "max_len": 8
+  },
+  "seg_base": {
+   "native_share": 0.895,
+   "invented": 6,
+   "p50_len": 6,
+   "max_len": 8
+  },
+  "seg_seq_fused": {
+   "native_share": 0.864,
+   "invented": 9,
+   "p50_len": 5,
+   "max_len": 8
+  },
+  "seg_comp_fused": {
+   "native_share": 0.704,
+   "invented": 21,
+   "p50_len": 5,
+   "max_len": 7
+  }
+ }
+}
