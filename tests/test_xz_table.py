@@ -251,3 +251,9 @@ def test_direct_contrasts_are_paired_by_token_and_the_recovered_fraction_is_rela
     r2 = c.analyse({"H:parent": pe, "H:seen": seen, "H:heldout": miss}, inv, spk, set(spk), "zˤ|z")
     a = r2["absolute"]["H:heldout"]["recall"]
     assert a["rate"] == 1.0 and a["scored"] == 12 and a["missing_conservative"] == 0.6                              # scored-only against the conservative bound
+    b = r2["parent"]["H"]["heldout_minus_parent"]["recall"]
+    assert b["missing_first"] == 8 and abs(b["missing_bounds"][0] - 0.4) < 1e-9 and abs(b["missing_bounds"][1] - 0.8) < 1e-9   # two-sided: all 8 missing as misses, or as hits
+    d0 = r["absolute"]["H:heldout"]["discrimination"]
+    assert abs(d0["recall_minus_fa"] - 0.6) < 1e-9 and d0["auc"] == 0.8 and r["absolute"]["H:parent"]["discrimination"]["recall_minus_fa"] < 0
+    r3 = c.analyse({"A:parent": pe, "A:seen": seen, "A:heldout": pe, "H:parent": pe, "H:seen": seen, "H:heldout": held}, inv, spk, set(spk), "zˤ|z")
+    assert r3["parent"]["H"] == r["parent"]["H"] and r3["recovered"]["H"] == r["recovered"]["H"]                          # intervals do not depend on which other systems are given
