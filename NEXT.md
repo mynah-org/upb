@@ -4081,3 +4081,10 @@ Order of work, each release through the ledger gate of its stage:
    EMA readouts of historical controls, matched listening packs (bridge arms, second seed, C1) on the Kabyle list.
 6. Before C4 / C5: close their ledger findings (execution check of history noise; known-language path through
    main with the anchor) with tests and a stage smoke.
+
+## 2026-12-11 — next stage (needs a new GPU authorisation; nothing queued)
+
+See `reviews/20261211_morning/NEXT_STAGE_PLAN.md`. Order: (1) inference-only causal checks on the hybrid held-out checkpoint,
+(2) analogical atomic control, (3) seed replications of hybrid / flat / shuffled held-out arms, (4) second held-out segment
+(sˤ, then q), (5) D1-style EOS head refit, (6) CPU checks (acoustic exposure, consonant identity, plain-z false alarm).
+About 13.5 GPU-hours; the current authorisation (36 h) is about 34 h consumed when the morning queue ends.

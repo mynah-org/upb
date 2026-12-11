@@ -225,3 +225,15 @@ paths are recorded in `STATE.md`; use the exact command shown by `ps` before
 restarting. The queue worker writes `provenance.json`, `process.log`, result
 hashes, GPU snapshots, timeout/return code and `runtime_registry.jsonl` per
 run. The collector merges the two ledgers into `worker-runtime/shared/`.
+
+## 2026-12-11 — morning entries (lane dgx1r9x `R10q-*`, lane dgx2r9z `R10q-EOSDIAG-*`; evaluation only)
+
+| entry | what | state |
+|---|---|---|
+| R10n-C6ZA-* evaluations, R10p-XZ-* | atomic evaluations; first held-out panel | FAILED (kept): OWN-39, OWN-40 |
+| R10q-ATOMEVAL-SMOKE-{A4K,XZ} | end-to-end loader smoke + contract check | PASS |
+| R10q-FETCH-* | five peer checkpoints copied box to box, verified | PASS |
+| R10q-XZ2-{HYBRID,FLAT,SHUF}-{PE,A4K,XZ}, ATOM-PE, FLAT-{A4K,XZ}-S3 | replacement panel | PASS (see STATE for the atomic arms) |
+| R10q-C6ZA-R10-ATOM-{A4K,XZ}-EVAL{,-EMA}, R10q-XZ2-ATOM-{A4K,XZ}, R10q-ATOMEVAL-CROSS-* | atomic readouts and cross checks | queued behind the panel |
+| R10q-XZ2-FINAL, R10q-MORNING-W1E | CPU: final contrasts, listening pack, report HTML, tables | queued |
+| R10q-EOSDIAG-FLAT-A4K-S3-THR-M3 | free running at stop threshold −3 (exploratory) | PASS |

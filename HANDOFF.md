@@ -1,5 +1,9 @@
 # UPB research handoff (written 2026-12-04 ≈07:30 UTC by the coordinator; for the next coordinator session)
 
+> **2026-12-11 — read first:** `STATE.md` (top entry), the report `reviews/20261211_morning/report/UPB_REPORT_20261209_11.pdf`,
+> `reviews/20261211_morning/LEDGER_RECONCILIATION.md` and `NEXT_STAGE_PLAN.md`. The single-seed hybrid held-out result is a
+> hypothesis to replicate, not an established finding. No training is queued; a new GPU authorisation is needed.
+
 > **2026-12-10 — audited code: reload the audit ledger before anything else.** The revision-3 trainer, its
 > preflight, launcher, queue and readout tools are governed by `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`
 > (machine-readable `AUDIT_LEDGER.json`, source `build_ledger.py`). The bridge (`R10d-*` on worker 1) is queued

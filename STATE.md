@@ -1,5 +1,33 @@
 # UPB research handoff state
 
+## 2026-12-11 09:30 UTC — night read, failed evaluations recovered, held-out panel complete for hybrid / flat / shuffled
+
+- Start here: `reviews/20261211_morning/report/UPB_REPORT_20261209_11.pdf` (source `build_report.py`, `charts.py`; numbers of
+  the held-out panel from `xz2_contrasts.json`), `reviews/20261211_morning/LEDGER_RECONCILIATION.md` (all 259 findings),
+  `reviews/20261211_morning/NEXT_STAGE_PLAN.md`. Ledger first, as always: `python3 experiments/r9/v3/audit_ledger.py check
+  reviews/20261210_neon_r3_audit/AUDIT_LEDGER.json` (259 findings, consistent).
+- Night: both lanes finished (worker 1 05:46, worker 2 06:07 UTC). Two groups FAILED and stay failed in the queues: six atomic
+  evaluations (revision-5 checkpoints queued on the revision-3 import path: evaluator refusal, OWN-39) and 13 held-out
+  panel readouts (46 of 146 rows had a prompt inside the panel, OWN-40).
+- Recovery (no checkpoint and no evaluator byte changed): import root `evalroots/v5` on worker 1 passed with `--cpe-root`;
+  smokes `runs/AUDIT-EVIDENCE/atomeval_smoke_{A4K,XZ}` COMPLETE; replacement panel `panels/acq_xz/kab_zx2.jsonl` (146 rows,
+  151 tokens, prompts without zˤ); every system read on worker 1 with one scorer into `runs/XZ2/<SYSTEM>`; peer checkpoints
+  under `runs/FROM-PEER/` (verified against their index). Two independent reviews (`NEON_V5_EVAL_REVIEW.md`,
+  `NEON_CHECKS_REVIEW.md`), each finding verified; ledger OWN-39..42, NEL-01..10, NCR-01..07.
+- Queue of worker 1 (lane dgx1r9x, entries `R10q-*`) runs without any outside session: four standard atomic readouts, two
+  atomic panel readouts, cross checks, then `R10q-XZ2-FINAL` (CPU: `summaries/morning_20261211/xz2_contrasts_final.{json,txt}`,
+  listening pack rebuilt and packed, report HTML rebuilt in `report_20261211/`) and `R10q-MORNING-W1E` (tables with the atomic
+  pairs). Worker 2: `R10q-EOSDIAG-FLAT-A4K-S3-THR-M3` done; nothing pending. No training is queued.
+- Result so far (panel, 150 zˤ tokens, 122 speakers, coverage complete): held-out recall hybrid 0.73 [0.66, 0.80] (FA 0.04),
+  flat 0.20, shuffled 0.22; hybrid − shuffled +0.51 [0.42, 0.59]. One seed. Atomic control pending at the time of writing.
+- EOS: caps are mostly non-speech tails after complete content, present in replay-only controls, seed- and weights-dependent;
+  threshold −3 in free running removes about 70 % of the caps with no measured truncation (`summaries/morning_20261211/eos_*`).
+- Listening laboratory: tool `tools/listening_lab` (repository and worker 1 `tools/`), pack
+  `listening_lab_packs/focus_20261211/pack/index.html` on worker 1, served on the LAN by tmux session `upb-lab` (port 8765).
+- Budget: 31.6 h used at 07:55 UTC, about 34 of 36 when the queue ends. The next stage needs a new authorisation (plan).
+- Not done: Mixed23 column of the pack (no generation with complete provenance found), free-text cases (the evaluator path
+  for rows without a recording is not validated), human references other than the evaluation recordings, RTF.
+
 ## 2026-12-10 20:45 UTC — third review (quality of the fixes) reconciled; nothing installed on the workers
 
 - Neon's review of tonight's fixes: `reviews/20261210_neon_r3_audit/NEON_FIX_QUALITY_REVIEW.md` (20 findings). Each

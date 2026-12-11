@@ -689,3 +689,24 @@ One training run per arm; intervals are paired bootstraps over the evaluation pa
   checkpoint); GPU resume differences are within the spread of identical runs. Consistent with CUDA
   nondeterminism; a GPU-only restoration defect is not excluded.
 - NEGATIVE (one path, one seed): weight interpolation parent → A4K offers no intermediate point with acquisition.
+
+## 2026-12-11 — campaign R10, night of 2026-12-10 (report: reviews/20261211_morning/report)
+
+- MEASURED, REPLICATED (3 seeds flat; hybrid; shuffled): acquisition of Kabyle q and zˤ in 1,000 steps against matched
+  replay-only controls (q +0.53 [0.41, 0.65] and +0.57 [0.43, 0.71]; zˤ +0.42, +0.58; twin false alarms fall).
+- MEASURED: the shuffled-feature encoder acquires seen segments too. Acquisition alone is not evidence of structure.
+- MEASURED, ONE SEED (hypothesis: composition): with zˤ held out of acquisition, the hybrid arm realises it on the
+  replacement panel (150 tokens, 122 speakers): recall 0.73 [0.66, 0.80], false alarm 0.04, AUC 0.95; flat 0.20, shuffled
+  0.22 (hybrid − shuffled +0.51 [0.42, 0.59]); holds in sentences with no other emphatic. Not shown: consonant identity,
+  absence of acoustic exposure, replication, mechanism. Atomic control: see STATE (pending at the time of writing).
+- MEASURED: parents do not discriminate zˤ from z (recall ≈ false alarm): parent "recall" is probe bias, not knowledge.
+- MEASURED: cross-voice reuse of q is partial (0.61–0.79 under Kabyle voices, 0.26–0.47 under host voices) in every arm,
+  including donor voice dropout and consistency.
+- MEASURED: preservation deltas −0.02 … +0.03 with intervals mostly containing zero: no equivalence claim.
+- MEASURED: stopping regression (up to 114 of 551 at the frame cap) is in replay-only controls too, varies with seed and
+  raw / EMA, and is mostly complete content + non-speech tail; EOS logit peaks below threshold. Threshold −3: caps 36 → 10 of
+  188 without measured truncation. HYPOTHESIS: head calibration after backbone training (D1-style refit indicated).
+- NEGATIVE (genuine): symmetric margin (q −0.33 [−0.47, −0.22]); head-only and body-only scopes worse than joint.
+- NO DIFFERENCE SHOWN (insufficient power, not absence): anchor, history noise, consistency, voice dropouts, 2,000 steps.
+- WITHDRAWN: "the hybrid arm acquires less q (0.38–0.42)" was measured on the revision-2 trainer (unsynchronised twin
+  dropout); on revision 3 the hybrid arm reaches 0.73.
