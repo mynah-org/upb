@@ -1392,7 +1392,7 @@ add("NC3-08", LC3, "finding 5", "LOW", "experiment design", "The unshared-modifi
 HW = "first execution on a worker (2026-12-11 evening)"
 HWC = "55f4de0"
 add("HW-01", HW, "CPU validation run 1, step tests", "MEDIUM", "tests", "Two tensor tests of the intervention launcher failed on their first execution: one asked the shuffled arm for a feature-named operation with an empty selection, the other called the intervened front on a pack featurised before the installation. Both contradict guards added later the same day (the tests were never run after those guards).",
-    "PATCHED", [], "The guards are the intended behaviour; the tests were wrong. Corrected; a test now also asserts the refusal on the shuffled arm. Worker 1, staging 7e7b822: step tests rc 0 (266 tests with the tensor suite).", HWC,
+    "PATCHED", [], "The guards are the intended behaviour; the tests were wrong. Corrected; a test now also asserts the refusal on the shuffled arm. Worker 1, staging 7e7b822: step tests rc 0 (267 tests with the tensor suite).", HWC,
     ["tests/test_intervene_torch.py::test_the_shuffled_arm_refuses_an_operation_naming_a_feature_even_with_an_empty_selection"], regression_of=["NP2-11"])
 add("HW-02", HW, "CPU validation run 1, steps compat_*", "MEDIUM", "validation tooling", "The checkpoint compatibility check crashed on the hybrid arm (it read a log field that output-site entries do not carry) and on the shuffled arm (its non-selecting specification named a feature, which that arm refuses).",
     "PATCHED", [], "Corrected. Worker 1, staging 7e7b822: compat_hybrid, compat_flat, compat_shuffled rc 0 on the real checkpoints (24 specifications; null and non-selecting bit-identical; every active one selects, changes, stays finite and local).", HWC)
