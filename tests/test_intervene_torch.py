@@ -40,9 +40,18 @@ def run(enc, texts=TEXTS):
 @pytest.mark.parametrize("arm", ["hybrid_v3", "hybrid_v3_shuffled", "flat_v2"])
 def test_null_intervention_is_bit_identical(arm):
     ref = run(make(arm))
-    for s in (spec(arm), spec(arm, select={"segments": []}, features={("mod_pharyngealized" if arm != "flat_v2" else "pharyngealized"): 0})):
+    # the shuffled arm refuses operations that name a feature of the selected segment: its non-selecting variant
+    # switches the interaction term off instead
+    second = {"interaction_scale": 0} if arm == "hybrid_v3_shuffled" else {"features": {("mod_pharyngealized" if arm != "flat_v2" else "pharyngealized"): 0}}
+    for s in (spec(arm), spec(arm, select={"segments": []}, **second)):
         enc = make(arm); iv.install(enc, s, [])
         assert torch.equal(run(enc), ref)
+
+
+def test_the_shuffled_arm_refuses_an_operation_naming_a_feature_even_with_an_empty_selection():
+    enc = make("hybrid_v3_shuffled")
+    with pytest.raises(iv.SpecError):
+        iv.install(enc, spec("hybrid_v3_shuffled", select={"segments": []}, features={"mod_pharyngealized": 0}), [])
 
 
 def test_selecting_an_absent_segment_is_bit_identical():
@@ -224,7 +233,6 @@ def test_feature_named_operations_are_refused_on_the_shuffled_arm():
 def test_injection_without_the_interaction_term_is_core_plus_gated_modifier():
     """z_inject_pharyngeal_no_inter: on plain z the front becomes core(z) + the gated pharyngeal modifier, nothing else."""
     enc = make("hybrid_v3")
-    pack = enc.featurize_texts(["a z a"], ["kab"])
     marked = enc.featurize_texts(["a zˤ a"], ["kab"])
     with torch.no_grad():
         ref = enc.front(marked)
@@ -236,6 +244,6 @@ def test_injection_without_the_interaction_term_is_core_plus_gated_modifier():
     iv.install(enc, iv.validate({"schema": iv.SCHEMA, "name": "t", "arms": ["hybrid_v3"], "select": {"segments": ["z"], "match": "ignore_length"},
                                  "features": {"mod_pharyngealized": 1}, "interaction_scale": 0.0}), [])
     with torch.no_grad():
-        got = enc.front(pack)
+        got = enc.front(enc.featurize_texts(["a z a"], ["kab"]))       # featurised AFTER the installation: the intervened front refuses any other pack
     assert torch.allclose(got[0, 1], (ref - inter)[0, 1], atol=1e-5) and not torch.allclose(got[0, 1], ref[0, 1], atol=1e-4)
     assert torch.equal(got[0, 0], ref[0, 0])

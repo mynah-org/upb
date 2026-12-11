@@ -14,7 +14,7 @@ test ! -e "$O" || { echo "$O exists"; exit 6; }
 mkdir -p "$O"
 HYB=$R9/runs/R10-HYBRID-XZ/train/checkpoint_001000.pt
 FLAT=$R9/runs/R10-FLAT-A4K/train/checkpoint_001000.pt
-SHUFP=$R9/runs/W2-SHUF/train/checkpoint_008000.pt
+SHUFP=$R9/runs/FROM-PEER/W2-SHUF/checkpoint_008000.pt          # the shuffled parent was trained on worker 2; this is its verified copy
 SHUFA=$R9/runs/FROM-PEER/R10-SHUF-XZ/checkpoint_001000.pt
 PANEL=$R9/panels/acq_xz/kab_zx2.jsonl
 step() { local name=$1; shift; echo "== $name"; ( "$@" ) > "$O/$name.log" 2>&1; local rc=$?; echo "{\"step\": \"$name\", \"rc\": $rc}" >> "$O/steps.jsonl"; echo "   rc=$rc"; }
@@ -37,7 +37,7 @@ step shuf_extend_consistent env PYTHONPATH="$G" python3 "$N/shuffle_audit.py" ex
 step shuf_extend_scrambled env PYTHONPATH="$G" python3 "$N/shuffle_audit.py" extend "$O/shuffle_map_parent.json" "$INVS" scrambled 20261211 "$O/shuffle_map_scrambled.json" --allow-collisions
 # 3. real checkpoints: the interventions install, select and stay local (encoder only)
 SPECS=$(ls "$V"/specs/*.json)
-TEXTS="$PANEL,$R9/panels/acq/kab_eval.jsonl"                             # zˤ rows and ordinary rows (plain z among them)
+TEXTS="$PANEL,$R9/panels/acq/kab_eval.jsonl,$R9/panels/acq_xz/kab_sx2.jsonl"                             # zˤ rows and ordinary rows (plain z among them)
 step compat_hybrid "$STAGE/cpu.sh" "$V/ckpt_compat.py" "$R9/v2" "$HYB" "$TEXTS" "$O/compat_hybrid.json" $SPECS
 step compat_flat "$STAGE/cpu.sh" "$V/ckpt_compat.py" "$R9/v2" "$FLAT" "$TEXTS" "$O/compat_flat.json" $SPECS
 step compat_shuffled "$STAGE/cpu.sh" "$V/ckpt_compat.py" "$R9/v2" "$SHUFA" "$TEXTS" "$O/compat_shuffled.json" "$V/specs/null.json"

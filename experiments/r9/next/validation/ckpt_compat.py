@@ -46,7 +46,8 @@ def main(argv):
     if arm != "atomic_fixed":
         for label, spec in (("null", {"schema": iv.SCHEMA, "name": "null", "arms": [arm], "select": {"segments": []}}),
                             ("non_selecting", {"schema": iv.SCHEMA, "name": "absent", "arms": [arm], "select": {"segments": ["ʘ"]},
-                                               "features": {("mod_pharyngealized" if arm != "flat_v2" else "pharyngealized"): 1}})):
+                                               **({"interaction_scale": 0} if arm == "hybrid_v3_shuffled" else    # the shuffled arm refuses feature-named operations
+                                                  {"features": {("mod_pharyngealized" if arm != "flat_v2" else "pharyngealized"): 1}})})):
             enc = build(); iv.install(enc, iv.validate(spec), [])
             add(f"{label}_bit_identical", all(torch.equal(a, b) for a, b in zip(enc_out(enc), ref)), None)
     for sp in spec_ps:
@@ -57,7 +58,7 @@ def main(argv):
         enc, log = build(), []
         iv.install(enc, spec, log)
         out = enc_out(enc)
-        sel = sum(e["selected"] for e in log)
+        sel = sum(e.get("selected", 0) for e in log)                         # output-site entries carry "patched" instead
         changed = sum(not torch.equal(a, b) for a, b in zip(out, ref))
         finite = all(bool(torch.isfinite(o).all()) for o in out)
         local = None
