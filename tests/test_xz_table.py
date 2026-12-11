@@ -222,3 +222,32 @@ def test_run_check_refuses_foreign_stale_empty_and_partly_scored_readouts(tmp_pa
     assert len(make("rows", names=["a", "b"], scored=["a", "b"])) == 2 and len(make("dup", names=["a", "b", "b"])) == 1 and len(make("frames", frames=0)) == 1
     assert len(make("chk", drop_check=True)) == 1
     assert len(make("scored", scored=["a", "b"])) == 1 and make("scored_go", scored=["a"], go=True) == []          # the reference's record of c does not count
+
+
+def test_direct_contrasts_are_paired_by_token_and_the_recovered_fraction_is_relative_to_the_parent(tmp_path):
+    c = mod("xz2_contrasts")
+
+    def system(name, marked, plain):
+        d = tmp_path / name; d.mkdir()
+        lines = []
+        for role, mk, pl in (("reference", [1] * 20, [0] * 20), ("upb", marked, plain)):
+            for sym, vals, off in (("zˤ", mk, 0), ("z", pl, 100)):
+                for i, v in enumerate(vals):
+                    if v is None:
+                        continue
+                    lines.append({"rec": "token", "role": role, "filename": f"f{i % 10}", "j": off + i, "sym": sym, "status": "ok", "scores": {"zˤ|z": 1.0 if v else -1.0}})
+        (d / "kab_tokens.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lines), encoding="utf-8")
+        return c.load(str(d), "zˤ|z")
+    inv, pe = system("pe", [1] * 4 + [0] * 16, [1] * 5 + [0] * 15)
+    _, seen = system("seen", [1] * 20, [0] * 20)
+    _, held = system("held", [1] * 12 + [0] * 8, [0] * 20)
+    _, miss = system("miss", [1] * 12 + [None] * 8, [0] * 20)
+    spk = {f"f{i}": f"s{i}" for i in range(10)}
+    r = c.analyse({"H:parent": pe, "H:seen": seen, "H:heldout": held, "F:parent": pe, "F:seen": seen, "F:heldout": pe}, inv, spk, set(spk), "zˤ|z")
+    assert r["inventory"]["marked_tokens"] == 20 and r["absolute"]["H:heldout"]["recall"]["rate"] == 0.6 and r["absolute"]["H:parent"]["false_alarm"]["rate"] == 0.25
+    assert abs(r["recovered"]["H"]["fraction"] - 0.5) < 1e-9 and r["recovered"]["F"]["fraction"] == 0.0          # (0.6 - 0.2) / (1.0 - 0.2)
+    d = r["direct"]["F - H"]
+    assert abs(d["heldout_recall"]["diff"] + 0.4) < 1e-9 and d["heldout_recall"]["ci95"][1] < 0 and abs(d["parent_relative_gain_difference"]["diff"] + 0.4) < 1e-9
+    r2 = c.analyse({"H:parent": pe, "H:seen": seen, "H:heldout": miss}, inv, spk, set(spk), "zˤ|z")
+    a = r2["absolute"]["H:heldout"]["recall"]
+    assert a["rate"] == 1.0 and a["scored"] == 12 and a["missing_conservative"] == 0.6                              # scored-only against the conservative bound
