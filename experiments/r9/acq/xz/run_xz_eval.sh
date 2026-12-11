@@ -3,10 +3,12 @@
 # 146 Kabyle evaluation rows) with the pinned evaluator and the inference contract of run_acq_eval.sh (seed 11,
 # selected guidance, true language id), then the calibrated Kabyle probes with the per-token export. One GPU stage
 # (about 11 minutes), then CPU scoring. usage: run_xz_eval.sh OUT CHECKPOINT LABEL [extra evaluator options]
+# XZ_PANEL=FILE in the environment selects another panel (2026-12-11: the replacement panel of build_xz_panel2.py, whose
+# rows carry explicit independent prompts); the completeness check (one recording per panel row) is the same.
 set -euo pipefail
 OUT=${1:?}; CKPT=${2:?}; LABEL=${3:?}; shift 3
 STAGE=/home/gabriele/fable-upb-staging
-R9=$STAGE/regression/upb_native_r9; V2=$R9/v2; ACQ=$R9/acq; PAN=$R9/panels/acq_xz/kab_zx.jsonl
+R9=$STAGE/regression/upb_native_r9; V2=$R9/v2; ACQ=$R9/acq; PAN=${XZ_PANEL:-$R9/panels/acq_xz/kab_zx.jsonl}
 REMOTE=/home/gabriele/upb-remote-evacuation-20261129
 PY=/home/gabriele/mynah-s2s/.venv-v2/bin/python
 export HF_HOME=/home/gabriele/mynah-s2s/hf-v3

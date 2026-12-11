@@ -179,3 +179,21 @@ def test_paired_sensitivity_uses_one_inventory_and_reports_unscored_real_recordi
     assert abs(against - 0.2) < 1e-9 and abs(for_ - 0.0) < 1e-9
     assert r["ARM"]["reference_not_scored"] == {"abstained_unmapped": 1, "token:unlocated": 1}
     assert "real recordings the probe could not score" in capsys.readouterr().out
+
+
+def test_replacement_panel_takes_prompts_from_the_whole_manifest_and_marks_prompts_holding_the_segment(tmp_path):
+    b = mod("build_xz_panel2")
+    row = lambda f, spk, ipa: {"filename": f, "speaker": spk, "language": "kab", "ipa": ipa, "audio": str(tmp_path / f"{f}.wav")}   # noqa: E731
+    rows = [row("a1", "A", "azˤa"), row("a2", "A", "aka"), row("a3", "A", "izˤi"),       # A: a prompt without the segment exists
+            row("b1", "B", "uzˤu"), row("b2", "B", "ezˤe"),                               # B: only a prompt holding the segment
+            row("c1", "C", "azˤ"),                                                         # C: no other recording
+            row("d1", "D", "ozˤo"), row("d2", "D", "ozˤo"),                               # D: the other recording has the same text
+            row("e1", "E", "aka")]
+    out, info = b.build(rows, "zˤ")
+    got = {r["filename"]: r for r in out}
+    assert set(got) == {"a1", "a3", "b1", "b2"} and sorted(info["left_out_no_independent_prompt"]) == ["c1", "d1", "d2"]
+    assert got["a1"]["prompt_filename"] == "a2" and got["a3"]["prompt_filename"] == "a2" and not got["a1"]["prompt_holds_segment"]
+    assert got["b1"]["prompt_filename"] == "b2" and got["b1"]["prompt_holds_segment"] and info["rows_prompt_holds_segment"] == 2
+    assert all(r["prompt_audio"] != r["audio"] and r["prompt_ipa"] != r["ipa"] for r in out) and info["rows_with_segment"] == 7
+    src = tmp_path / "m.jsonl"; src.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    assert b.main([str(src), "zˤ", str(tmp_path / "p.jsonl")]) == 0 and b.main([str(src), "zˤ", str(tmp_path / "p.jsonl")]) == 6
