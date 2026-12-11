@@ -1003,6 +1003,12 @@ add("OWN-43", OWN, "day plan 2026-12-11", "MEDIUM", "process", "The day's traini
     "Each stage keeps the budget guard, the arm-command check on the pinned revision-3 sources and the ledger gate.",
     mitigation="Each arm's training result records donor_rows_removed_excluded and excluded_segments; the readouts check their contract; a held-out arm that removed no row is invalid by its own record.")
 
+add("OWN-44", OWN, "pre-disconnect verification 2026-12-11 09:15 UTC", "HIGH", "queue / ops", "night_keeper.sh (cron, every 10 minutes) stopped on worker 1 at 03:40 UTC: when it started the page-cache guard, the lock descriptor was closed "
+    "on the helper's command only, so the shell that backgrounded it kept the keeper's flock for as long as the helper lived; every later run exited at the flock. For 5.5 hours worker 1 had no queue snapshot for the peer "
+    "(worker 2's budget guard charged a stale snapshot once, +2.1 h, conservative), no worker restart and no peer-sync restart. The worker itself kept running; no job was affected.",
+    "PATCHED", [], "Found by reading the snapshot ages before the owner's disconnection; the lock holder (the keeper's own waiting shell, exact PID) was ended, the helper kept running. The three helper starts now close the descriptor "
+    "in the subshell itself (exec 7>&-). Installed on both workers (previous file kept); on worker 1 two consecutive runs wrote their log line and a fresh snapshot. Not VERIFIED: no test starts a helper under the lock.", "see the following commit")
+
 
 def _tool():
     import importlib.util
