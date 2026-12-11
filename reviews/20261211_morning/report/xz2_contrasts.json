@@ -312,9 +312,209 @@
        0.934
       ]
      }
+    },
+    "ATOM:parent": {
+     "recall": {
+      "rate": 0.32,
+      "ci95": [
+       0.25,
+       0.391
+      ],
+      "scored": 150,
+      "inventory": 150,
+      "missing_conservative": 0.32
+     },
+     "false_alarm": {
+      "rate": 0.16666666666666666,
+      "ci95": [
+       0.038,
+       0.333
+      ],
+      "scored": 24,
+      "inventory": 24,
+      "missing_conservative": 0.16666666666666666
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.15333333333333335,
+      "ci95": [
+       -0.023,
+       0.304
+      ],
+      "auc": 0.5597222222222222,
+      "auc_ci95": [
+       0.438,
+       0.669
+      ]
+     }
+    },
+    "ATOM:seen": {
+     "recall": {
+      "rate": 0.40268456375838924,
+      "ci95": [
+       0.324,
+       0.479
+      ],
+      "scored": 149,
+      "inventory": 150,
+      "missing_conservative": 0.4
+     },
+     "false_alarm": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scored": 23,
+      "inventory": 24,
+      "missing_conservative": 0.041666666666666664
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.40268456375838924,
+      "ci95": [
+       0.327,
+       0.482
+      ],
+      "auc": 0.9124598774438284,
+      "auc_ci95": [
+       0.863,
+       0.955
+      ]
+     }
+    },
+    "ATOM:heldout": {
+     "recall": {
+      "rate": 0.42,
+      "ci95": [
+       0.338,
+       0.503
+      ],
+      "scored": 150,
+      "inventory": 150,
+      "missing_conservative": 0.42
+     },
+     "false_alarm": {
+      "rate": 0.041666666666666664,
+      "ci95": [
+       0.0,
+       0.136
+      ],
+      "scored": 24,
+      "inventory": 24,
+      "missing_conservative": 0.041666666666666664
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.3783333333333333,
+      "ci95": [
+       0.253,
+       0.483
+      ],
+      "auc": 0.8005555555555556,
+      "auc_ci95": [
+       0.691,
+       0.885
+      ]
+     }
     }
    },
    "parent": {
+    "ATOM": {
+     "heldout_minus_parent": {
+      "recall": {
+       "diff": 0.09999999999999998,
+       "ci95": [
+        -0.0,
+        0.211
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 150,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.09999999999999998,
+        0.09999999999999998
+       ]
+      },
+      "false_alarm": {
+       "diff": -0.125,
+       "ci95": [
+        -0.318,
+        0.045
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 24,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        -0.125,
+        -0.125
+       ]
+      }
+     },
+     "seen_minus_parent": {
+      "recall": {
+       "diff": 0.08724832214765099,
+       "ci95": [
+        -0.007,
+        0.181
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 149,
+       "missing_first": 1,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.08000000000000002,
+        0.08666666666666667
+       ]
+      },
+      "false_alarm": {
+       "diff": -0.17391304347826086,
+       "ci95": [
+        -0.35,
+        -0.04
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 23,
+       "missing_first": 1,
+       "missing_second": 0,
+       "missing_bounds": [
+        -0.16666666666666666,
+        -0.125
+       ]
+      }
+     },
+     "heldout_minus_seen": {
+      "recall": {
+       "diff": 0.02013422818791949,
+       "ci95": [
+        -0.085,
+        0.128
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 149,
+       "missing_first": 0,
+       "missing_second": 1,
+       "missing_bounds": [
+        0.013333333333333308,
+        0.019999999999999962
+       ]
+      },
+      "false_alarm": {
+       "diff": 0.043478260869565216,
+       "ci95": [
+        0.0,
+        0.143
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 23,
+       "missing_first": 0,
+       "missing_second": 1,
+       "missing_bounds": [
+        0.0,
+        0.041666666666666664
+       ]
+      }
+     }
+    },
     "FLAT": {
      "heldout_minus_parent": {
       "recall": {
@@ -611,6 +811,15 @@
     }
    },
    "recovered": {
+    "ATOM": {
+     "fraction": 1.230769230769231,
+     "ci95": [
+      0.2,
+      2.545
+     ],
+     "undefined_draws": 861,
+     "common_tokens": 149
+    },
     "FLAT": {
      "fraction": -0.3492063492063492,
      "ci95": [
@@ -640,6 +849,189 @@
     }
    },
    "direct": {
+    "ATOM - FLAT": {
+     "heldout_recall": {
+      "diff": 0.21999999999999997,
+      "ci95": [
+       0.123,
+       0.315
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 150,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.21999999999999997,
+       0.21999999999999997
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.0,
+      "ci95": [
+       -0.125,
+       0.125
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 24,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.0,
+       0.0
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.36241610738255037,
+      "ci95": [
+       -0.452,
+       -0.274
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 149,
+      "missing_first": 1,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.3666666666666667,
+       -0.36000000000000004
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": 0.24666666666666665,
+      "ci95": [
+       0.11,
+       0.385
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": 0.21999999999999995,
+      "ci95": [
+       0.055,
+       0.374
+      ]
+     }
+    },
+    "ATOM - HYBRID": {
+     "heldout_recall": {
+      "diff": -0.3066666666666667,
+      "ci95": [
+       -0.404,
+       -0.204
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 150,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.3066666666666667,
+       -0.3066666666666667
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.0,
+      "ci95": [
+       -0.125,
+       0.125
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 24,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.0,
+       0.0
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.5436241610738255,
+      "ci95": [
+       -0.627,
+       -0.461
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 149,
+      "missing_first": 1,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.5466666666666666,
+       -0.54
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": -0.37333333333333335,
+      "ci95": [
+       -0.503,
+       -0.234
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": -0.30666666666666675,
+      "ci95": [
+       -0.464,
+       -0.146
+      ]
+     }
+    },
+    "ATOM - SHUF": {
+     "heldout_recall": {
+      "diff": 0.19999999999999998,
+      "ci95": [
+       0.115,
+       0.288
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 150,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.19999999999999998,
+       0.19999999999999998
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.041666666666666664,
+      "ci95": [
+       0.0,
+       0.136
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 24,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.041666666666666664,
+       0.041666666666666664
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.3691275167785235,
+      "ci95": [
+       -0.463,
+       -0.279
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 149,
+      "missing_first": 1,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.3733333333333333,
+       -0.36666666666666664
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": 0.10666666666666663,
+      "ci95": [
+       -0.014,
+       0.228
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": 0.1583333333333333,
+      "ci95": [
+       0.034,
+       0.263
+      ]
+     }
+    },
     "FLAT - HYBRID": {
      "heldout_recall": {
       "diff": -0.5266666666666666,
@@ -1139,9 +1531,209 @@
        0.927
       ]
      }
+    },
+    "ATOM:parent": {
+     "recall": {
+      "rate": 0.29770992366412213,
+      "ci95": [
+       0.223,
+       0.379
+      ],
+      "scored": 131,
+      "inventory": 131,
+      "missing_conservative": 0.29770992366412213
+     },
+     "false_alarm": {
+      "rate": 0.16666666666666666,
+      "ci95": [
+       0.038,
+       0.333
+      ],
+      "scored": 24,
+      "inventory": 24,
+      "missing_conservative": 0.16666666666666666
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.13104325699745548,
+      "ci95": [
+       -0.061,
+       0.282
+      ],
+      "auc": 0.544529262086514,
+      "auc_ci95": [
+       0.419,
+       0.661
+      ]
+     }
+    },
+    "ATOM:seen": {
+     "recall": {
+      "rate": 0.3769230769230769,
+      "ci95": [
+       0.297,
+       0.462
+      ],
+      "scored": 130,
+      "inventory": 131,
+      "missing_conservative": 0.37404580152671757
+     },
+     "false_alarm": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scored": 23,
+      "inventory": 24,
+      "missing_conservative": 0.041666666666666664
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.3769230769230769,
+      "ci95": [
+       0.297,
+       0.46
+      ],
+      "auc": 0.9063545150501672,
+      "auc_ci95": [
+       0.854,
+       0.951
+      ]
+     }
+    },
+    "ATOM:heldout": {
+     "recall": {
+      "rate": 0.40458015267175573,
+      "ci95": [
+       0.32,
+       0.492
+      ],
+      "scored": 131,
+      "inventory": 131,
+      "missing_conservative": 0.40458015267175573
+     },
+     "false_alarm": {
+      "rate": 0.041666666666666664,
+      "ci95": [
+       0.0,
+       0.136
+      ],
+      "scored": 24,
+      "inventory": 24,
+      "missing_conservative": 0.041666666666666664
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.36291348600508905,
+      "ci95": [
+       0.24,
+       0.47
+      ],
+      "auc": 0.7923027989821882,
+      "auc_ci95": [
+       0.687,
+       0.878
+      ]
+     }
     }
    },
    "parent": {
+    "ATOM": {
+     "heldout_minus_parent": {
+      "recall": {
+       "diff": 0.1068702290076336,
+       "ci95": [
+        -0.007,
+        0.213
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 131,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.1068702290076336,
+        0.1068702290076336
+       ]
+      },
+      "false_alarm": {
+       "diff": -0.125,
+       "ci95": [
+        -0.318,
+        0.042
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 24,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        -0.125,
+        -0.125
+       ]
+      }
+     },
+     "seen_minus_parent": {
+      "recall": {
+       "diff": 0.08461538461538459,
+       "ci95": [
+        -0.015,
+        0.186
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 130,
+       "missing_first": 1,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.07633587786259544,
+        0.08396946564885499
+       ]
+      },
+      "false_alarm": {
+       "diff": -0.17391304347826086,
+       "ci95": [
+        -0.35,
+        -0.04
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 23,
+       "missing_first": 1,
+       "missing_second": 0,
+       "missing_bounds": [
+        -0.16666666666666666,
+        -0.125
+       ]
+      }
+     },
+     "heldout_minus_seen": {
+      "recall": {
+       "diff": 0.03076923076923077,
+       "ci95": [
+        -0.081,
+        0.141
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 130,
+       "missing_first": 0,
+       "missing_second": 1,
+       "missing_bounds": [
+        0.02290076335877861,
+        0.030534351145038163
+       ]
+      },
+      "false_alarm": {
+       "diff": 0.043478260869565216,
+       "ci95": [
+        0.0,
+        0.136
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 23,
+       "missing_first": 0,
+       "missing_second": 1,
+       "missing_bounds": [
+        0.0,
+        0.041666666666666664
+       ]
+      }
+     }
+    },
     "FLAT": {
      "heldout_minus_parent": {
       "recall": {
@@ -1438,6 +2030,15 @@
     }
    },
    "recovered": {
+    "ATOM": {
+     "fraction": 1.3636363636363638,
+     "ci95": [
+      0.267,
+      2.778
+     ],
+     "undefined_draws": 1032,
+     "common_tokens": 130
+    },
     "FLAT": {
      "fraction": -0.3392857142857142,
      "ci95": [
@@ -1467,6 +2068,189 @@
     }
    },
    "direct": {
+    "ATOM - FLAT": {
+     "heldout_recall": {
+      "diff": 0.1984732824427481,
+      "ci95": [
+       0.098,
+       0.297
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 131,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.1984732824427481,
+       0.1984732824427481
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.0,
+      "ci95": [
+       -0.125,
+       0.125
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 24,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.0,
+       0.0
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.4,
+      "ci95": [
+       -0.492,
+       -0.305
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 130,
+      "missing_first": 1,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.4045801526717557,
+       -0.3969465648854961
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": 0.25190839694656486,
+      "ci95": [
+       0.111,
+       0.391
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": 0.19847328244274806,
+      "ci95": [
+       0.04,
+       0.352
+      ]
+     }
+    },
+    "ATOM - HYBRID": {
+     "heldout_recall": {
+      "diff": -0.3129770992366412,
+      "ci95": [
+       -0.419,
+       -0.205
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 131,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.3129770992366412,
+       -0.3129770992366412
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.0,
+      "ci95": [
+       -0.125,
+       0.125
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 24,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.0,
+       0.0
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.5692307692307692,
+      "ci95": [
+       -0.656,
+       -0.48
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 130,
+      "missing_first": 1,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.5725190839694656,
+       -0.5648854961832062
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": -0.3358778625954198,
+      "ci95": [
+       -0.477,
+       -0.194
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": -0.31297709923664124,
+      "ci95": [
+       -0.473,
+       -0.146
+      ]
+     }
+    },
+    "ATOM - SHUF": {
+     "heldout_recall": {
+      "diff": 0.19083969465648856,
+      "ci95": [
+       0.1,
+       0.285
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 131,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.19083969465648856,
+       0.19083969465648856
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.041666666666666664,
+      "ci95": [
+       0.0,
+       0.136
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 24,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.041666666666666664,
+       0.041666666666666664
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.4,
+      "ci95": [
+       -0.493,
+       -0.304
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 130,
+      "missing_first": 1,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.4045801526717557,
+       -0.3969465648854961
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": 0.12213740458015268,
+      "ci95": [
+       -0.015,
+       0.254
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": 0.14917302798982188,
+      "ci95": [
+       0.022,
+       0.258
+      ]
+     }
+    },
     "FLAT - HYBRID": {
      "heldout_recall": {
       "diff": -0.5114503816793893,
@@ -1966,9 +2750,209 @@
        0.942
       ]
      }
+    },
+    "ATOM:parent": {
+     "recall": {
+      "rate": 0.22727272727272727,
+      "ci95": [
+       0.134,
+       0.333
+      ],
+      "scored": 66,
+      "inventory": 66,
+      "missing_conservative": 0.22727272727272727
+     },
+     "false_alarm": {
+      "rate": 0.1111111111111111,
+      "ci95": [
+       0.0,
+       0.333
+      ],
+      "scored": 9,
+      "inventory": 9,
+      "missing_conservative": 0.1111111111111111
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.11616161616161616,
+      "ci95": [
+       -0.159,
+       0.292
+      ],
+      "auc": 0.4444444444444444,
+      "auc_ci95": [
+       0.263,
+       0.638
+      ]
+     }
+    },
+    "ATOM:seen": {
+     "recall": {
+      "rate": 0.36363636363636365,
+      "ci95": [
+       0.25,
+       0.485
+      ],
+      "scored": 66,
+      "inventory": 66,
+      "missing_conservative": 0.36363636363636365
+     },
+     "false_alarm": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scored": 9,
+      "inventory": 9,
+      "missing_conservative": 0.0
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.36363636363636365,
+      "ci95": [
+       0.25,
+       0.478
+      ],
+      "auc": 0.936026936026936,
+      "auc_ci95": [
+       0.867,
+       0.982
+      ]
+     }
+    },
+    "ATOM:heldout": {
+     "recall": {
+      "rate": 0.3787878787878788,
+      "ci95": [
+       0.261,
+       0.5
+      ],
+      "scored": 66,
+      "inventory": 66,
+      "missing_conservative": 0.3787878787878788
+     },
+     "false_alarm": {
+      "rate": 0.1111111111111111,
+      "ci95": [
+       0.0,
+       0.333
+      ],
+      "scored": 9,
+      "inventory": 9,
+      "missing_conservative": 0.1111111111111111
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.2676767676767677,
+      "ci95": [
+       0.015,
+       0.463
+      ],
+      "auc": 0.7744107744107744,
+      "auc_ci95": [
+       0.608,
+       0.912
+      ]
+     }
     }
    },
    "parent": {
+    "ATOM": {
+     "heldout_minus_parent": {
+      "recall": {
+       "diff": 0.15151515151515152,
+       "ci95": [
+        0.0,
+        0.299
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 66,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.15151515151515152,
+        0.15151515151515152
+       ]
+      },
+      "false_alarm": {
+       "diff": 0.0,
+       "ci95": [
+        -0.333,
+        0.333
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 9,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "seen_minus_parent": {
+      "recall": {
+       "diff": 0.13636363636363638,
+       "ci95": [
+        0.015,
+        0.262
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 66,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.13636363636363638,
+        0.13636363636363638
+       ]
+      },
+      "false_alarm": {
+       "diff": -0.1111111111111111,
+       "ci95": [
+        -0.333,
+        0.0
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 9,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        -0.1111111111111111,
+        -0.1111111111111111
+       ]
+      }
+     },
+     "heldout_minus_seen": {
+      "recall": {
+       "diff": 0.015151515151515138,
+       "ci95": [
+        -0.145,
+        0.169
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 66,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.015151515151515138,
+        0.015151515151515138
+       ]
+      },
+      "false_alarm": {
+       "diff": 0.1111111111111111,
+       "ci95": [
+        0.0,
+        0.333
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 9,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.1111111111111111,
+        0.1111111111111111
+       ]
+      }
+     }
+    },
     "FLAT": {
      "heldout_minus_parent": {
       "recall": {
@@ -2265,6 +3249,15 @@
     }
    },
    "recovered": {
+    "ATOM": {
+     "fraction": 1.111111111111111,
+     "ci95": [
+      0.02,
+      2.75
+     ],
+     "undefined_draws": 386,
+     "common_tokens": 66
+    },
     "FLAT": {
      "fraction": -0.2727272727272727,
      "ci95": [
@@ -2294,6 +3287,189 @@
     }
    },
    "direct": {
+    "ATOM - FLAT": {
+     "heldout_recall": {
+      "diff": 0.19696969696969696,
+      "ci95": [
+       0.044,
+       0.344
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 66,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.19696969696969696,
+       0.19696969696969696
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.0,
+      "ci95": [
+       -0.333,
+       0.333
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 9,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.0,
+       0.0
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.4545454545454546,
+      "ci95": [
+       -0.582,
+       -0.323
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 66,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.4545454545454546,
+       -0.4545454545454546
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": 0.28787878787878785,
+      "ci95": [
+       0.075,
+       0.492
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": 0.19696969696969696,
+      "ci95": [
+       -0.155,
+       0.553
+      ]
+     }
+    },
+    "ATOM - HYBRID": {
+     "heldout_recall": {
+      "diff": -0.28787878787878785,
+      "ci95": [
+       -0.446,
+       -0.121
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 66,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.28787878787878785,
+       -0.28787878787878785
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.1111111111111111,
+      "ci95": [
+       0.0,
+       0.333
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 9,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.1111111111111111,
+       0.1111111111111111
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.5757575757575758,
+      "ci95": [
+       -0.705,
+       -0.438
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 66,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.5757575757575758,
+       -0.5757575757575758
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": -0.25757575757575757,
+      "ci95": [
+       -0.453,
+       -0.061
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": -0.39898989898989895,
+      "ci95": [
+       -0.676,
+       -0.167
+      ]
+     }
+    },
+    "ATOM - SHUF": {
+     "heldout_recall": {
+      "diff": 0.15151515151515152,
+      "ci95": [
+       0.016,
+       0.288
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 66,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.15151515151515152,
+       0.15151515151515152
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.1111111111111111,
+      "ci95": [
+       0.0,
+       0.333
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 9,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.1111111111111111,
+       0.1111111111111111
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.40909090909090906,
+      "ci95": [
+       -0.557,
+       -0.25
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 66,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.40909090909090906,
+       -0.40909090909090906
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": 0.16666666666666669,
+      "ci95": [
+       -0.017,
+       0.361
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": 0.040404040404040414,
+      "ci95": [
+       -0.215,
+       0.239
+      ]
+     }
+    },
     "FLAT - HYBRID": {
      "heldout_recall": {
       "diff": -0.4848484848484848,
@@ -2793,9 +3969,209 @@
        0.888
       ]
      }
+    },
+    "ATOM:parent": {
+     "recall": {
+      "rate": 0.2916666666666667,
+      "ci95": [
+       0.206,
+       0.385
+      ],
+      "scored": 96,
+      "inventory": 96,
+      "missing_conservative": 0.2916666666666667
+     },
+     "false_alarm": {
+      "rate": 0.3076923076923077,
+      "ci95": [
+       0.077,
+       0.538
+      ],
+      "scored": 13,
+      "inventory": 13,
+      "missing_conservative": 0.3076923076923077
+     },
+     "discrimination": {
+      "recall_minus_fa": -0.016025641025641024,
+      "ci95": [
+       -0.302,
+       0.24
+      ],
+      "auc": 0.4150641025641026,
+      "auc_ci95": [
+       0.279,
+       0.567
+      ]
+     }
+    },
+    "ATOM:seen": {
+     "recall": {
+      "rate": 0.4,
+      "ci95": [
+       0.303,
+       0.5
+      ],
+      "scored": 95,
+      "inventory": 96,
+      "missing_conservative": 0.3958333333333333
+     },
+     "false_alarm": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scored": 13,
+      "inventory": 13,
+      "missing_conservative": 0.0
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.4,
+      "ci95": [
+       0.3,
+       0.5
+      ],
+      "auc": 0.8850202429149797,
+      "auc_ci95": [
+       0.813,
+       0.945
+      ]
+     }
+    },
+    "ATOM:heldout": {
+     "recall": {
+      "rate": 0.375,
+      "ci95": [
+       0.28,
+       0.469
+      ],
+      "scored": 96,
+      "inventory": 96,
+      "missing_conservative": 0.375
+     },
+     "false_alarm": {
+      "rate": 0.07692307692307693,
+      "ci95": [
+       0.0,
+       0.231
+      ],
+      "scored": 13,
+      "inventory": 13,
+      "missing_conservative": 0.07692307692307693
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.2980769230769231,
+      "ci95": [
+       0.105,
+       0.442
+      ],
+      "auc": 0.7395833333333334,
+      "auc_ci95": [
+       0.602,
+       0.859
+      ]
+     }
     }
    },
    "parent": {
+    "ATOM": {
+     "heldout_minus_parent": {
+      "recall": {
+       "diff": 0.08333333333333331,
+       "ci95": [
+        -0.043,
+        0.208
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 96,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.08333333333333331,
+        0.08333333333333331
+       ]
+      },
+      "false_alarm": {
+       "diff": -0.23076923076923078,
+       "ci95": [
+        -0.538,
+        0.077
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 13,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        -0.23076923076923078,
+        -0.23076923076923078
+       ]
+      }
+     },
+     "seen_minus_parent": {
+      "recall": {
+       "diff": 0.11578947368421055,
+       "ci95": [
+        0.0,
+        0.224
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 95,
+       "missing_first": 1,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.10416666666666663,
+        0.11458333333333331
+       ]
+      },
+      "false_alarm": {
+       "diff": -0.3076923076923077,
+       "ci95": [
+        -0.538,
+        -0.077
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 13,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        -0.3076923076923077,
+        -0.3076923076923077
+       ]
+      }
+     },
+     "heldout_minus_seen": {
+      "recall": {
+       "diff": -0.02105263157894738,
+       "ci95": [
+        -0.141,
+        0.101
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 95,
+       "missing_first": 0,
+       "missing_second": 1,
+       "missing_bounds": [
+        -0.03125,
+        -0.020833333333333315
+       ]
+      },
+      "false_alarm": {
+       "diff": 0.07692307692307693,
+       "ci95": [
+        0.0,
+        0.231
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 13,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.07692307692307693,
+        0.07692307692307693
+       ]
+      }
+     }
+    },
     "FLAT": {
      "heldout_minus_parent": {
       "recall": {
@@ -3092,6 +4468,15 @@
     }
    },
    "recovered": {
+    "ATOM": {
+     "fraction": 0.8181818181818181,
+     "ci95": [
+      -0.2,
+      2.143
+     ],
+     "undefined_draws": 484,
+     "common_tokens": 95
+    },
     "FLAT": {
      "fraction": -0.33333333333333337,
      "ci95": [
@@ -3121,6 +4506,189 @@
     }
    },
    "direct": {
+    "ATOM - FLAT": {
+     "heldout_recall": {
+      "diff": 0.20833333333333334,
+      "ci95": [
+       0.094,
+       0.315
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 96,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.20833333333333334,
+       0.20833333333333334
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.07692307692307693,
+      "ci95": [
+       0.0,
+       0.231
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 13,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.07692307692307693,
+       0.07692307692307693
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.34736842105263155,
+      "ci95": [
+       -0.455,
+       -0.24
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 95,
+      "missing_first": 1,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.3541666666666667,
+       -0.34375
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": 0.22916666666666666,
+      "ci95": [
+       0.053,
+       0.391
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": 0.13141025641025642,
+      "ci95": [
+       -0.076,
+       0.296
+      ]
+     }
+    },
+    "ATOM - HYBRID": {
+     "heldout_recall": {
+      "diff": -0.28125,
+      "ci95": [
+       -0.408,
+       -0.162
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 96,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.28125,
+       -0.28125
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.0,
+      "ci95": [
+       -0.231,
+       0.231
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 13,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.0,
+       0.0
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.5368421052631579,
+      "ci95": [
+       -0.636,
+       -0.436
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 95,
+      "missing_first": 1,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.5416666666666667,
+       -0.53125
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": -0.37500000000000006,
+      "ci95": [
+       -0.546,
+       -0.213
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": -0.28125000000000006,
+      "ci95": [
+       -0.537,
+       -0.025
+      ]
+     }
+    },
+    "ATOM - SHUF": {
+     "heldout_recall": {
+      "diff": 0.25,
+      "ci95": [
+       0.151,
+       0.354
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 96,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.25,
+       0.25
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.07692307692307693,
+      "ci95": [
+       0.0,
+       0.231
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 13,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.07692307692307693,
+       0.07692307692307693
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.3263157894736842,
+      "ci95": [
+       -0.444,
+       -0.212
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 95,
+      "missing_first": 1,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.3333333333333333,
+       -0.32291666666666663
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": 0.16666666666666666,
+      "ci95": [
+       0.021,
+       0.317
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": 0.17307692307692307,
+      "ci95": [
+       -0.014,
+       0.316
+      ]
+     }
+    },
     "FLAT - HYBRID": {
      "heldout_recall": {
       "diff": -0.48958333333333337,
@@ -3620,9 +5188,209 @@
        0.988
       ]
      }
+    },
+    "ATOM:parent": {
+     "recall": {
+      "rate": 0.345679012345679,
+      "ci95": [
+       0.247,
+       0.446
+      ],
+      "scored": 81,
+      "inventory": 81,
+      "missing_conservative": 0.345679012345679
+     },
+     "false_alarm": {
+      "rate": 0.09090909090909091,
+      "ci95": [
+       0.0,
+       0.333
+      ],
+      "scored": 11,
+      "inventory": 11,
+      "missing_conservative": 0.09090909090909091
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.25476992143658805,
+      "ci95": [
+       -0.016,
+       0.418
+      ],
+      "auc": 0.5892255892255892,
+      "auc_ci95": [
+       0.427,
+       0.718
+      ]
+     }
+    },
+    "ATOM:seen": {
+     "recall": {
+      "rate": 0.41975308641975306,
+      "ci95": [
+       0.312,
+       0.526
+      ],
+      "scored": 81,
+      "inventory": 81,
+      "missing_conservative": 0.41975308641975306
+     },
+     "false_alarm": {
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "scored": 11,
+      "inventory": 11,
+      "missing_conservative": 0.0
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.41975308641975306,
+      "ci95": [
+       0.31,
+       0.532
+      ],
+      "auc": 0.9506172839506173,
+      "auc_ci95": [
+       0.896,
+       0.989
+      ]
+     }
+    },
+    "ATOM:heldout": {
+     "recall": {
+      "rate": 0.3950617283950617,
+      "ci95": [
+       0.284,
+       0.5
+      ],
+      "scored": 81,
+      "inventory": 81,
+      "missing_conservative": 0.3950617283950617
+     },
+     "false_alarm": {
+      "rate": 0.09090909090909091,
+      "ci95": [
+       0.0,
+       0.333
+      ],
+      "scored": 11,
+      "inventory": 11,
+      "missing_conservative": 0.09090909090909091
+     },
+     "discrimination": {
+      "recall_minus_fa": 0.30415263748597077,
+      "ci95": [
+       0.049,
+       0.473
+      ],
+      "auc": 0.8226711560044894,
+      "auc_ci95": [
+       0.635,
+       0.939
+      ]
+     }
     }
    },
    "parent": {
+    "ATOM": {
+     "heldout_minus_parent": {
+      "recall": {
+       "diff": 0.04938271604938271,
+       "ci95": [
+        -0.092,
+        0.19
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 81,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.04938271604938271,
+        0.04938271604938271
+       ]
+      },
+      "false_alarm": {
+       "diff": 0.0,
+       "ci95": [
+        -0.273,
+        0.273
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 11,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "seen_minus_parent": {
+      "recall": {
+       "diff": 0.07407407407407407,
+       "ci95": [
+        -0.059,
+        0.203
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 81,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.07407407407407407,
+        0.07407407407407407
+       ]
+      },
+      "false_alarm": {
+       "diff": -0.09090909090909091,
+       "ci95": [
+        -0.333,
+        0.0
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 11,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        -0.09090909090909091,
+        -0.09090909090909091
+       ]
+      }
+     },
+     "heldout_minus_seen": {
+      "recall": {
+       "diff": -0.024691358024691357,
+       "ci95": [
+        -0.176,
+        0.122
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 81,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        -0.024691358024691357,
+        -0.024691358024691357
+       ]
+      },
+      "false_alarm": {
+       "diff": 0.09090909090909091,
+       "ci95": [
+        0.0,
+        0.333
+       ],
+       "undefined_draws": 0,
+       "common_tokens": 11,
+       "missing_first": 0,
+       "missing_second": 0,
+       "missing_bounds": [
+        0.09090909090909091,
+        0.09090909090909091
+       ]
+      }
+     }
+    },
     "FLAT": {
      "heldout_minus_parent": {
       "recall": {
@@ -3919,6 +5687,15 @@
     }
    },
    "recovered": {
+    "ATOM": {
+     "fraction": 0.6666666666666666,
+     "ci95": [
+      -0.833,
+      2.2
+     ],
+     "undefined_draws": 1515,
+     "common_tokens": 81
+    },
     "FLAT": {
      "fraction": -0.22857142857142854,
      "ci95": [
@@ -3948,6 +5725,189 @@
     }
    },
    "direct": {
+    "ATOM - FLAT": {
+     "heldout_recall": {
+      "diff": 0.1728395061728395,
+      "ci95": [
+       0.061,
+       0.286
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 81,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.1728395061728395,
+       0.1728395061728395
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.0,
+      "ci95": [
+       -0.273,
+       0.273
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 11,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.0,
+       0.0
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.33333333333333337,
+      "ci95": [
+       -0.46,
+       -0.205
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 81,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.33333333333333337,
+       -0.33333333333333337
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": 0.14814814814814814,
+      "ci95": [
+       -0.024,
+       0.317
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": 0.17283950617283947,
+      "ci95": [
+       -0.144,
+       0.48
+      ]
+     }
+    },
+    "ATOM - HYBRID": {
+     "heldout_recall": {
+      "diff": -0.308641975308642,
+      "ci95": [
+       -0.451,
+       -0.163
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 81,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.308641975308642,
+       -0.308641975308642
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.09090909090909091,
+      "ci95": [
+       0.0,
+       0.333
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 11,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.09090909090909091,
+       0.09090909090909091
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.5432098765432098,
+      "ci95": [
+       -0.655,
+       -0.427
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 81,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.5432098765432098,
+       -0.5432098765432098
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": -0.4320987654320988,
+      "ci95": [
+       -0.62,
+       -0.237
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": -0.39955106621773295,
+      "ci95": [
+       -0.675,
+       -0.2
+      ]
+     }
+    },
+    "ATOM - SHUF": {
+     "heldout_recall": {
+      "diff": 0.2345679012345679,
+      "ci95": [
+       0.119,
+       0.35
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 81,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.2345679012345679,
+       0.2345679012345679
+      ]
+     },
+     "heldout_false_alarm": {
+      "diff": 0.09090909090909091,
+      "ci95": [
+       0.0,
+       0.333
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 11,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       0.09090909090909091,
+       0.09090909090909091
+      ]
+     },
+     "seen_recall": {
+      "diff": -0.37037037037037035,
+      "ci95": [
+       -0.494,
+       -0.247
+      ],
+      "undefined_draws": 0,
+      "common_tokens": 81,
+      "missing_first": 0,
+      "missing_second": 0,
+      "missing_bounds": [
+       -0.37037037037037035,
+       -0.37037037037037035
+      ]
+     },
+     "parent_relative_gain_difference": {
+      "diff": 0.12345679012345678,
+      "ci95": [
+       -0.049,
+       0.293
+      ]
+     },
+     "heldout_discrimination": {
+      "diff": 0.14365881032547695,
+      "ci95": [
+       -0.099,
+       0.316
+      ]
+     }
+    },
     "FLAT - HYBRID": {
      "heldout_recall": {
       "diff": -0.4814814814814815,
