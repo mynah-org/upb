@@ -48,6 +48,8 @@ def load(path, pair):
         if sc != sc:
             raise ValueError(f"{path}: NaN score for {key}")
         if t.get("role") == "reference":
+            if key in inv:
+                raise ValueError(f"{path}: two reference records for token {key}")
             inv[key] = "marked" if sym in msyms else "plain"
         elif key in got:
             raise ValueError(f"{path}: two system records for token {key}")
@@ -113,7 +115,10 @@ def main(argv):
         systems[name] = got; order.append(name)
     if not any(k[0] in speaker for k in inv):
         print("no token of the pair is common to every export and the panel", file=sys.stderr); return 4
-    res = {"schema": "upb-iv-table/1", "pair": pair, "panel": panel, "draws": X.DRAWS, "unit": "speaker",
+    outside = sorted({k[0] for k in inv if k[0] not in speaker})
+    if outside:
+        print(f"NOTE: {len(outside)} recordings of the exports are not rows of the panel and are in no rate, e.g. {outside[:3]}", file=sys.stderr)
+    res = {"schema": "upb-iv-table/1", "pair": pair, "panel": panel, "draws": X.DRAWS, "unit": "speaker", "recordings_outside_the_panel": len(outside),
            "reading": "judged marked at the expected position under the intervention; not consonant identity", **table(systems, inv, speaker, order[0])}
     with open(out_p, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)

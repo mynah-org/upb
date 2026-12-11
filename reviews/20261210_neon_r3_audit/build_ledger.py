@@ -1285,6 +1285,15 @@ for _st in NIGHT3:
     EVIDENCE[f"ARM-COMMANDS-{_st}"] = {"kind": "record", "sources_bound": True, "path": f"runs/AUDIT-EVIDENCE/arm_commands_{_st}.json"}
     STAGE_EVIDENCE[_st] = [f"ARM-COMMANDS-{_st}"]
 
+# stages of the night of 2026-12-11/12 (owner GO in the evening: 80 GPU-hours): revision 3 again, the option
+# combinations of the day's stages (a held-out list, a parent given by path) under new values and new parents.
+NIGHT5 = ["XJF", "XZS", "RELS", "RELT", "P2H"]
+STAGES += NIGHT5
+for _st in NIGHT5:
+    STAGE_INCLUDES[_st] = [R10, LATER]
+    EVIDENCE[f"ARM-COMMANDS-{_st}"] = {"kind": "record", "sources_bound": True, "path": f"runs/AUDIT-EVIDENCE/arm_commands_{_st}.json"}
+    STAGE_EVIDENCE[_st] = [f"ARM-COMMANDS-{_st}"]
+
 
 # Focused final review of the scientific implementations (reviews/20261211_afternoon/NEON_FOCUSED_FINAL.md; bundle
 # 133,815 bytes, 13 files, end marker confirmed). Read against the code before anything was changed.
@@ -1409,6 +1418,20 @@ add("HW-07", HW, "day table tool", "LOW", "readout tooling", "The morning table 
     "CONFIRMED", [], "Read in night/morning_tables.sh (glob). The two tables were produced by hand with the same reuse_table.py (reviews/20261211_evening/results/w2). The glob is not changed on the workers.", mitigation="Tabulate by hand until the tool is next redeployed.")
 add("HW-08", HW, "exposure audit 2, first run", "HIGH", "experiment design", "The uvular holdout is not a held-out segment for the parents: 13 of the 11,412 pretraining rows hold q. The kept donor rows of the zˤ holdout hold 6 sequences z ʕ in 3 rows, those of the joint holdout 24 sequences ð ʕ and 2 z ʕ in 13 rows (a plain consonant followed by the pharyngeal consonant: not another spelling of the emphatic, no ẓ / ḍ in the orthography of those rows).",
     "CONFIRMED", [], "reviews/20261211_evening/prep/exposure_*.json. By the rule written before the run a hit in the parents' corpus forbids a READY holdout: the uvular holdout stage (XQH) is NOT released. The z ʕ / ð ʕ sequences are the same in every arm and are reported as a coarticulation limit of both emphatic holdouts.", mitigation="XQH stays HELD; a q holdout needs parents without q (owner decision).")
+
+EVR = "evening reviews of 2026-12-11 (Neon High, Codex Luna Max: reviews/20261211_evening/review)"
+add("EVR-01", EVR, "Neon A2, A3; Luna 2, 3", "HIGH", "checkpoint derivation", "The parent launcher trusted the trainer's status without the step count (a short run could be recorded COMPLETE), wrote an open status vocabulary (TRAINER_EXIT_n) that the queue entries did not list, verified whichever checkpoint sorted last, and left its marker at STARTED when the verification crashed.",
+    "PATCHED", [], "Confirmed in the code (the deployed trainer does write STOPPED for --stop-at, so the canary as queued was not affected). COMPLETE now needs a run asked to go to the end whose record is at the planned step; closed vocabulary; the checkpoint the trainer names, at the planned step; FAILED_CHECKPOINT_READ on a crash.", "d74ac09",
+    [NX + "relational_shuffle.py::test_a_short_run_is_never_recorded_as_a_parent", "tests/test_relational_entries.py::test_every_status_the_launcher_can_write_is_known_to_the_entries"])
+add("EVR-02", EVR, "Neon A1; Luna 1", "HIGH", "launch wrapper", "The parent wrapper passed any trailing option to the trainer (another --out, --steps, --seed, a holdout) and ignored the environment overrides the matched parents' wrapper honours; it accepted any COMPLETE map.",
+    "PATCHED", [], "Only '--stop-at N' may follow; POOL_OVERRIDE / TRAIN_MANIFEST / DEV_MANIFEST / LANGS set = refused; the map report must be a full derangement (no identity unit, no true vector; a relational map with no true core and a true modifier lane). Shell: syntax checked; first execution is the canary.")
+add("EVR-03", EVR, "Neon A4; Luna 4", "MEDIUM", "readout tooling", "The intervention table gave no bounds of a paired difference when tokens are unread, netted unread tokens of the two sides, accepted duplicate reference records and an empty common inventory.",
+    "PATCHED", [], "Bounds of the difference, unread counts on each side, refusal of duplicates and of an empty inventory, count of recordings outside the panel.", "d74ac09",
+    ["tests/test_iv_table.py::test_unread_tokens_on_different_sides_do_not_cancel", "tests/test_iv_table.py::test_exports_with_no_common_token_are_refused"])
+add("EVR-04", EVR, "Neon A5; Luna 5", "HIGH", "evaluation tooling", "The identity extractor published its output under the final name before returning a failure for missing audio, and succeeded with zero tokens.",
+    "PATCHED", [], "A partial or empty output is kept as OUT.incomplete and the exit code is 4. Token records without a file or spans record are still not counted as failures: to be closed with the identity calibration.", "d74ac09")
+add("EVR-05", EVR, "Neon B9; Luna 9", "MEDIUM", "claims", "READOUT.md: coverage statement too wide, the decision rule quoted as met against atomic on three seeds (one atomic seed exists), 'not different from zero' for the parents, the flat recovery ratio without its false-alarm change, the shuffled arm described without its deranged plain twins, XQH still named as a clean holdout.",
+    "PATCHED", [], "Wording corrected the same evening; no number changed.")
 
 
 def _tool():

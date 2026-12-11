@@ -4,7 +4,10 @@ Sources: `results/w1/` (worker 1 `summaries/day_20261211/`), `results/w2/` (reus
 existing panel outputs), `results/budget_20261211T2012Z.json`. Nothing was re-run. Rates are "judged marked at the
 expected position" by the pinned pair probe: modifier detection, NOT consonant identity (ledger NDR-02).
 Intervals: 95 % bootstrap over speakers/sentences as written by the day tools; a paired difference is over common
-tokens. Coverage was complete unless stated (missing-token bounds equal the point estimate).
+tokens. In sections 1 and 2 coverage was complete unless stated (missing-token bounds equal the point estimate);
+sections 3 and 4 quote cells of the standard tables, whose coverage is in the source files.
+
+Corrected on 2026-12-11 21:10 UTC after two independent reviews (`review/`): wording only, no number changed.
 
 ## Queue and budget state
 - Worker 1 lane `dgx1r9x`: 254 entries, 223 PASS, 13 FAILED, 18 HELD. Worker 2 lane `dgx2r9z`: 116 entries, 101 PASS,
@@ -36,25 +39,31 @@ for the shuffled arm, the same map): the three seeds measure acquisition noise, 
 
 Seen arms (zˤ in training), recall / FA: hybrid 0.947 / 0.333, 0.840 / 0.042, 0.907 / 0.042; flat 0.767, 0.620,
 0.873 (FA 0); shuffled 0.773, 0.793, 0.920; atomic 0.403 (FA 0). Parents: hybrid 0.253 / 0.208, flat 0.347 / 0.292,
-shuffled 0.227 / 0.250, atomic 0.320 / 0.167 (recall − FA not different from zero in any parent).
+shuffled 0.227 / 0.250, atomic 0.320 / 0.167 (the interval of recall − FA contains zero in all four parents, on 24
+plain tokens: low power, not a demonstration that the parents do not separate the pair).
 
 Paired differences of held-out (recall − FA), same seed: hybrid − flat +0.527 [0.387, 0.669], +0.620
 [0.535, 0.703], +0.592 [0.472, 0.691]; hybrid − shuffled +0.465 [0.339, 0.570], +0.295 [0.185, 0.412], +0.272
 [0.141, 0.381]; hybrid − atomic (seed 1 atomic) +0.307 [0.146, 0.464], +0.328 [0.208, 0.471], +0.352
 [0.220, 0.468]. Fraction of the supervised gain recovered without the segment: hybrid 0.68, 0.77, 0.86; flat
-negative on all three seeds (held-out below the flat parent's recall).
+negative on all three seeds (held-out RECALL below the flat parent's; the flat parent's false alarm is 0.29 and
+falls to 0.00-0.04, so flat's recall − FA rises from +0.06 to +0.09 … +0.16: both must be read).
 
 Reading:
 - **MEASURED, replicated over 3 acquisition seeds of one parent**: with zˤ absent from acquisition, the hybrid arm
   marks it at 0.71-0.81 with a twin false alarm of 0.00-0.08; flat stays at 0.09-0.20. The decision rule written
-  before the results ("3 of 3 hybrid held-out seeds above flat and atomic") is met.
+  before the results ("3 of 3 hybrid held-out seeds above flat and atomic", same-seed pairing) is met against flat
+  on 3 of 3 seeds; against atomic only seed 1 exists (seeds 2-3 of hybrid are compared with it), and the atomic
+  arm is not a clean floor (below).
 - **Shuffled arm, under NDR-01**: the map leaves every emphatic with its TRUE vector, so this arm is not a
   no-structure control for zˤ. Its held-out rate moves from 0.22 to 0.45-0.50 across seeds: acquisition noise in
   this arm is as large as its distance from flat, and no single-factor reading of hybrid − shuffled is licensed.
-  What can be said: an arm whose emphatics keep true vectors on a deranged parent reaches an intermediate rate.
+  What can be said: an arm whose emphatics keep true vectors while their plain twins are deranged (z has the
+  vector of ʁ: the minimal pair is broken), on a deranged parent, reaches an intermediate rate.
 - **Atomic arm**: the plain `<unk>` row scores 0.42 on held-out zˤ, above its own SEEN arm (0.40) and above the
-  analogical row (0.27). An untrained row cannot carry the segment; this is either probe behaviour on a degraded
-  token or drift of the `<unk>` row during acquisition. No statement about an "atomic floor" before `unk_drift`
+  analogical row (0.27). This does not show that an atomic row carries the segment: measured the same evening (`VALIDATION.md`), the rows
+  the atomic arm adds for Kabyle start as copies of `<unk>` and stay at cosine 0.99 with it, so zˤ read through
+  `<unk>` is read through a generic new-Kabyle row. Other explanations are not excluded. No statement about an "atomic floor" before `unk_drift`
   (ledger NR5-04).
 - Seed 1 of the hybrid SEEN arm has a twin false alarm of 0.33 (8 of 24), seeds 2-3 have 0.04: the seen arm's
   specificity is seed-dependent on 24 plain tokens.
@@ -78,7 +87,8 @@ Reading:
 - **The hybrid advantage over flat is NOT replicated on sˤ**: flat and shuffled reach about the same held-out rate.
   The interval contains zero and is wide (57 tokens): this is neither a difference nor an equivalence.
 - By the rule written before the results, the composition claim does not generalise from this evidence: it stays
-  "zˤ, one parent". The joint and uvular holdouts (XJH, XQH) gain priority.
+  "zˤ, one parent". The joint holdout (XJH) gains priority; the uvular one (XQH) is not a held-out segment for the parents (q is
+  in 13 pretraining rows, `VALIDATION.md`) and must be designed as rare-capability acquisition.
 - HYPOTHESIS for the asymmetry (not tested): when sˤ is held out, acquisition still contains zˤ (131 tokens), the
   nearest emphatic (same place and manner, voicing differs), and any encoder with a shared pharyngeal dimension can
   interpolate; when zˤ is held out, the only sibilant emphatic left is sˤ (42 tokens). The joint holdout

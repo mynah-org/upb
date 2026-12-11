@@ -15,9 +15,23 @@ export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
 # The only option a caller may add is the canary's early stop: anything else (another --out, --steps, --seed, a
 # holdout) would make a run that is not the matched parent, or write outside the staging.
 if (( $# )); then [[ $# == 2 && "$1" == "--stop-at" && "$2" =~ ^[0-9]+$ ]] || { echo "only '--stop-at N' may follow the exposure" >&2; exit 2; }; fi
+# The matched parents' wrapper honours these overrides; a parent trained under one of them is not the matched parent.
+for v in POOL_OVERRIDE TRAIN_MANIFEST DEV_MANIFEST LANGS; do [[ -z "${!v:-}" ]] || { echo "$v is set: refused" >&2; exit 2; }; done
 RUN=$G/runs/PARENT/$NAME
 SEL=$R9/runs/W1_SELECTION.json
 test -s "$SEL"; test -s "$MAP"; test -s "$MAP.report.json"; test ! -e "$RUN"
+# The map must be a derangement of everything: no segment with its true vector, no unit left in place, and, for a
+# relational map, no token with a true core and every token with its true modifier lane.
+python3 - "$MAP.report.json" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1]))
+bad = []
+if r.get("status") != "COMPLETE" or r.get("mode") not in ("relational", "full"): bad.append(f"status {r.get('status')} mode {r.get('mode')}")
+if r.get("identity_units") or r.get("identity_keys") or r.get("segments_true_vector") or r.get("problems") or r.get("new_collisions"): bad.append("identity units, true vectors, collisions or problems")
+if r.get("token_share_true_vector") != 0.0: bad.append(f"token share with a true vector {r.get('token_share_true_vector')}")
+if r.get("mode") == "relational" and (r.get("token_share_true_core") != 0.0 or r.get("token_share_modifier_lane_true") != 1.0): bad.append("not a relational map (true cores, or a modifier lane that is not true)")
+if bad: sys.exit("map report refused: " + "; ".join(bad))
+PY
 read -r BATCH RECIPE < <(python3 -c "import json,sys; s=json.load(open(sys.argv[1])); print(s['batch_size'], s['recipe_args'])" "$SEL")
 STEPS=$((EXPOSURE / BATCH))
 SAVES=$(python3 -c "import sys; n=int(sys.argv[1]); print(','.join(str(x) for x in sorted({x for x in (2000,4000,6000,8000) if x < n} | {n//2, n})))" "$STEPS")

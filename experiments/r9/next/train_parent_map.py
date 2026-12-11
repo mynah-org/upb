@@ -140,6 +140,11 @@ def verify_run(out: str, targs: dict, mapping: dict, marker: dict) -> int:
     import torch
     probs = check_checkpoint(torch.load(path, map_location="cpu", weights_only=False)["cpe_config"], mapping)
     marker["checkpoint_checked"], marker["checkpoint_problems"] = os.path.basename(path), probs
+    want = stop_at if marker["status"] == "STOPPED_EARLY" else steps
+    m = re.fullmatch(r"checkpoint_(\d+)\.pt", os.path.basename(path))
+    if want is not None and (res.get("steps") != want or not m or int(m.group(1)) != want):        # the state checked is the run's LAST one, at the planned step
+        marker["status"] = "FAILED_UNEXPECTED_STATUS"
+        return 4
     if probs:
         marker["status"] = "FAILED_MAP_NOT_IN_CHECKPOINT"
         return 4
