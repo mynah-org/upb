@@ -121,3 +121,19 @@ By the rule written before: the joint arm is below the single holdout's three se
 seed 1 excludes zero → **part of the held-out zˤ rate depends on a voiced-obstruent emphatic (ðˤ) being trained**;
 most of it does not: 0.59 with no false alarm is still far above the flat arm and the parent. One seed; the claim
 "hybrid advantage without ðˤ" waits for the flat joint arm's panel (trained; readout at the end of worker 1's lane).
+
+## 6. Extended causal cells on zˤ (hybrid held-out arm, seed 1; read 23:05 UTC)
+| intervention | marked rate | decoded as z (exploratory) |
+|---|---|---|
+| none | 0.727 | 0.75 |
+| modifier lane and interaction both removed | 0.073 | — |
+| whole modifier lane removed (every modifier) | 0.087 | — |
+| **another modifier instead (labialised: an untrained row of the same size, 5.38 against 5.28)** | **0.060 [0.026, 0.099]** | **0.90** (no token decoded as s) |
+
+- The marking is specific to the pharyngeal DIRECTION: an untrained modifier of the same size at the same place
+  gives the false-alarm level. Size alone does nothing.
+- The same cell answers the science review's "norm swamping" alternative for the base consonant: a modifier of that
+  size that is NOT pharyngeal leaves z decoded as z in 0.90 of the tokens (plain z: 0.87-0.96). So the lower z rate
+  of pharyngealised tokens (0.75 here, 0.78 in the seen arms, 0.87 on real zˤ) goes with pharyngealisation itself —
+  the recogniser on pharyngealised audio, or a real effect of the pharyngeal direction — not with the lane's size.
+  Exploratory reading; the calibrated identity rule is still missing.
