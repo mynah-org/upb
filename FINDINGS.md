@@ -6,10 +6,14 @@ MEASURED (CPU, read-only): the shuffled arm's segment map is built from the pare
 Kabyle segment types (12.1 % of tokens) are not in it and keep their TRUE feature vectors: every emphatic, ħ ʕ β ç ʝ
 and many geminates. Plain z s t r, q and k are deranged. Consequence: in the shuffled held-out arm the pharyngeal
 modifier was trained on true emphatics and zˤ had its true vector, but no trained plain z stood behind its core.
-The hybrid − shuffled held-out contrast (+0.51) STANDS and is reinterpreted: it isolates the trained base consonant
-with the modifier lane held equal; it is not a structure-versus-no-structure control. "Shuffled also acquires" holds
-as written only for q | k. Parent-level comparisons are unaffected. Detail, impact table and the two corrected
-controls (CONSISTENT / SCRAMBLED, prepared, not run): `reviews/20261211_gap_cycle/NDR01_SHUFFLED_CONTROL.md`.
+The hybrid − shuffled held-out difference (+0.51) STANDS as measured but has NO single-factor reading: the arms differ
+in parent pretraining (compositional versus deranged), in whether a trained plain z stands behind zˤ's core, and in
+whether emphatic / plain minimal pairs were trained. It is not a structure-versus-no-structure control. The shuffled
+0.22 is "judged marked at the expected position", not a rate of zˤ. Seeds 2 and 3 of the shuffled arms share one
+parent and one map: they replicate acquisition noise. "Shuffled also acquires" holds as written only for q | k.
+Parent-level comparisons are unaffected. NOT supported today: "the hybrid advantage needs phonetically true
+features"; the control that would decide it is a parent pretrained with a structure-preserving derangement (not
+run, owner's decision). Detail: `reviews/20261211_gap_cycle/NDR01_SHUFFLED_CONTROL.md`.
 
 ## Executive conclusion
 

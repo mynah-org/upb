@@ -1,7 +1,7 @@
 {
  "schema": "upb-mutation-run/1",
- "mutations": 67,
- "killed": 67,
+ "mutations": 91,
+ "killed": 91,
  "results": [
   {
    "mutation": "intervene:ignore_length_selects_everything",
@@ -33,14 +33,6 @@
    "result": "KILLED",
    "by": [
     "tests/test_intervene_spec.py::test_new_operations_validate_and_are_not_null"
-   ]
-  },
-  {
-   "mutation": "intervene:substitution_resubstitutes",
-   "file": "experiments/r9/next/intervene.py",
-   "result": "KILLED",
-   "by": [
-    "timeout 60 s"
    ]
   },
   {
@@ -121,6 +113,38 @@
    "result": "KILLED",
    "by": [
     "tests/test_eos_replay.py::test_no_qualifying_shift_selects_nothing"
+   ]
+  },
+  {
+   "mutation": "eos:per_language_limit_ignored",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_selection_refuses_stopped_trajectories_and_checks_every_language"
+   ]
+  },
+  {
+   "mutation": "eos:censored_fit_accepted",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_selection_refuses_stopped_trajectories_and_checks_every_language"
+   ]
+  },
+  {
+   "mutation": "eos:tail_gap_ignored",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_a_long_tail_after_the_last_phone_is_not_the_content_end"
+   ]
+  },
+  {
+   "mutation": "eos:energy_beyond_audio_accepted",
+   "file": "experiments/r9/next/eos_replay.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_replay.py::test_a_long_tail_after_the_last_phone_is_not_the_content_end"
    ]
   },
   {
@@ -208,15 +232,15 @@
    "file": "experiments/r9/next/identity.py",
    "result": "KILLED",
    "by": [
-    "tests/test_identity.py::test_calibration_fails_closed"
+    "tests/test_identity.py::test_a_rejected_rule_is_never_used_even_when_the_alignment_is_recorded"
    ]
   },
   {
-   "mutation": "identity:missing_condition_ignored",
+   "mutation": "identity:too_few_targets_in_a_condition_accepted",
    "file": "experiments/r9/next/identity.py",
    "result": "KILLED",
    "by": [
-    "tests/test_identity.py::test_calibration_fails_closed"
+    "tests/test_identity.py::test_every_condition_needs_its_own_target_tokens"
    ]
   },
   {
@@ -380,11 +404,179 @@
    ]
   },
   {
-   "mutation": "holdouts:mdd_order_dependent",
+   "mutation": "holdouts:mdd_ignores_cluster_sizes",
    "file": "experiments/r9/next/holdouts.py",
    "result": "KILLED",
    "by": [
-    "tests/test_holdouts.py::test_mdd_does_not_depend_on_speaker_order_and_refuses_bad_input"
+    "tests/test_holdouts.py::test_mdd_is_the_closed_form_and_never_zero"
+   ]
+  },
+  {
+   "mutation": "holdouts:single_speaker_mdd",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_mdd_is_the_closed_form_and_never_zero"
+   ]
+  },
+  {
+   "mutation": "holdouts:twin_speakers_not_required",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_gate_needs_twin_speakers_the_right_identity_rule_and_a_positive_mdd"
+   ]
+  },
+  {
+   "mutation": "holdouts:identity_of_another_segment_accepted",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_gate_needs_twin_speakers_the_right_identity_rule_and_a_positive_mdd"
+   ]
+  },
+  {
+   "mutation": "holdouts:non_numeric_hits_pass",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_gate_needs_twin_speakers_the_right_identity_rule_and_a_positive_mdd"
+   ]
+  },
+  {
+   "mutation": "holdouts:zero_mdd_passes",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_holdouts.py::test_gate_needs_twin_speakers_the_right_identity_rule_and_a_positive_mdd"
+   ]
+  },
+  {
+   "mutation": "identity:class_score_is_a_sum",
+   "file": "experiments/r9/next/identity.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_identity.py::test_class_score_is_bounded_whatever_the_size_of_the_class"
+   ]
+  },
+  {
+   "mutation": "identity:unread_share_unlimited",
+   "file": "experiments/r9/next/identity.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_identity.py::test_too_many_unread_tokens_fail_the_calibration"
+   ]
+  },
+  {
+   "mutation": "identity:as_if_alignment_not_required",
+   "file": "experiments/r9/next/identity.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_identity.py::test_cells_refuse_a_calibration_without_as_if_target_alignment"
+   ]
+  },
+  {
+   "mutation": "access:unacquired_contrast_is_accessible",
+   "file": "experiments/r9/next/access_gate.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_access_gate.py::test_no_access_verdict_without_an_acquired_contrast_or_with_marked_plain_twins"
+   ]
+  },
+  {
+   "mutation": "access:high_false_alarm_cell_read",
+   "file": "experiments/r9/next/access_gate.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_access_gate.py::test_no_access_verdict_without_an_acquired_contrast_or_with_marked_plain_twins"
+   ]
+  },
+  {
+   "mutation": "access:reversed_interval_accepted",
+   "file": "experiments/r9/next/access_gate.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_access_gate.py::test_intervals_and_numbers_are_validated"
+   ]
+  },
+  {
+   "mutation": "access:host_similarity_floor_ignored",
+   "file": "experiments/r9/next/access_gate.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_access_gate.py::test_intervals_and_numbers_are_validated"
+   ]
+  },
+  {
+   "mutation": "intervene:stress_mark_in_selection_accepted",
+   "file": "experiments/r9/next/intervene.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_intervene_spec.py::test_stress_marks_and_bad_feature_scales_are_refused[bad0]"
+   ]
+  },
+  {
+   "mutation": "intervene:repeated_option_accepted",
+   "file": "experiments/r9/next/intervene.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_intervene_spec.py::test_arg_refuses_repeated_and_equals_forms"
+   ]
+  },
+  {
+   "mutation": "intervene:substring_substitution",
+   "file": "experiments/r9/next/intervene.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_intervene_spec.py::test_substitute_text_replaces_segments_not_substrings"
+   ]
+  },
+  {
+   "mutation": "compare:untouched_not_required",
+   "file": "experiments/r9/next/validation/iv_compare.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_validation_compare.py::test_effect_needs_untouched_recordings_and_never_counts_a_missing_file_as_a_change"
+   ]
+  },
+  {
+   "mutation": "compare:missing_file_counts_as_change",
+   "file": "experiments/r9/next/validation/iv_compare.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_validation_compare.py::test_effect_needs_untouched_recordings_and_never_counts_a_missing_file_as_a_change"
+   ]
+  },
+  {
+   "mutation": "compare:vacuous_dump_parity",
+   "file": "experiments/r9/next/validation/eos_dump_check.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_validation_compare.py::test_dump_parity_checks_prefix_and_stop"
+   ]
+  },
+  {
+   "mutation": "shuffle:collisions_written_silently",
+   "file": "experiments/r9/next/shuffle_audit.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_shuffle_audit.py::test_merge_sums_inventories_and_the_command_refuses_collisions"
+   ]
+  },
+  {
+   "mutation": "shuffle:lost_modifiers_not_reported",
+   "file": "experiments/r9/next/shuffle_audit.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_shuffle_audit.py::test_extension_reports_what_each_image_loses_and_geminate_collisions"
+   ]
+  },
+  {
+   "mutation": "derive:numpy_array_given_to_tensor_comparison",
+   "file": "experiments/r9/next/derive_eos_ckpt.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_derive_proof.py::test_numpy_arrays_are_compared_by_numpy_not_handed_to_the_tensor_comparison"
    ]
   },
   {

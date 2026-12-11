@@ -14,7 +14,10 @@ the marker `EOS_DUMP.json` is written before the evaluator starts, and its `resu
 Output: OUT/dump/NNNNN.npz (z: float32 [frames, d]; logit: float32 [frames]) and OUT/dump_index.jsonl (condition,
 filename, seed, language, frames, file, plus what the evaluator recorded for the generation).
 NOT YET RUN: written off the worker on 2026-12-11; needs a smoke and the parity check against a served readout
-(the same seeds served at threshold -1 must stop where eos_replay.stop_frame says, with identical audio up to there).
+(validation/eos_dump_check.py: the served EOS trace must be a prefix of the dump's logits and the served rule replayed
+on the dump must stop at the served frame). The audio itself is not compared: the codec decodes a whole latent
+sequence at once, so a prefix of the decoded dump need not equal the decoded prefix sample by sample; what is exact
+is the latent prefix, which the trace prefix and the unchanged random stream imply.
 usage: eos_dump.py EVALUATOR.py [evaluator arguments: --out, --cpe-root, --pocket-root, --phoneme-root, --eos-threshold >= 1e6, exactly one --cfg, --seed and --lang-mode, ...]"""
 from __future__ import annotations
 
@@ -44,6 +47,9 @@ def split_log(logits: list[float], traces: list[list[float]], decimals: int = 3)
 
 
 def _arg(argv, name):
+    """Given exactly once, as two arguments (see intervene._arg)."""
+    if any(a.startswith(name + "=") for a in argv) or argv.count(name) > 1:
+        raise SystemExit(f"{name} must be given once, as `{name} VALUE`")
     if name not in argv or argv.index(name) + 1 >= len(argv):
         raise SystemExit(f"the evaluator arguments must include {name}")
     return argv[argv.index(name) + 1]
@@ -58,7 +64,7 @@ def main(argv: list[str]) -> int:
     if float(_arg(rest, "--eos-threshold")) < SILENCED:
         print(f"--eos-threshold must be >= {SILENCED:g} (head silenced)", file=sys.stderr)
         return 4
-    if rest.count("--cfg") != 1 or rest.count("--seed") != 1 or rest.count("--lang-mode") != 1:
+    if any(a.startswith(("--cfg=", "--seed=", "--lang-mode=")) for a in rest) or rest.count("--cfg") != 1 or rest.count("--seed") != 1 or rest.count("--lang-mode") != 1:
         print("a dump is made for exactly ONE guidance value, ONE seed and ONE language mode, all given explicitly (the evaluator's defaults are two guidance values and two seeds)", file=sys.stderr)
         return 4
     if "--base-text-control" in rest:
@@ -90,7 +96,7 @@ def main(argv: list[str]) -> int:
         hooked.append(1)
         return tts
 
-    serving.PhonemeBatchTTS.load = load_hooked
+    serving.PhonemeBatchTTS.load = staticmethod(load_hooked)      # called on the class by the evaluator; never bound to an instance
     import runpy
     sys.argv = [evaluator] + rest
     rc, crash = 0, None

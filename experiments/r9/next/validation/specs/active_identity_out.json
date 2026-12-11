@@ -1,0 +1,18 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "active_identity_out (the output-site path with dose 0: must be bit-identical to no intervention)",
+ "select": {
+  "segments": []
+ },
+ "out_patch": {
+  "substitute": {
+   "zˤ": "z"
+  },
+  "positions": "target",
+  "radius": 0,
+  "alpha": 0.0
+ }
+}

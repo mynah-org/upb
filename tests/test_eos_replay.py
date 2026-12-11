@@ -76,7 +76,7 @@ def test_frame_labels_leave_a_band_and_cap_the_stop_frames():
 
 def test_label_item_rejections_and_band():
     ok = dict(last_phone_end_s=2.0, last_phone_aligned=True, phone_error_to_end=0.1, energy_end_s=2.3, duration_s=5.0)
-    assert er.label_item(**ok) == {"end_min": 2.0, "end_max": 2.3, "reject": None}
+    assert er.label_item(**ok) == {"end_min": 2.0, "end_max": 2.3, "reject": None, "non_speech_tail": False}
     assert er.label_item(**{**ok, "last_phone_aligned": False})["reject"] == "last_phone_not_aligned"
     assert er.label_item(**{**ok, "phone_error_to_end": 0.5})["reject"] == "phone_error"
     assert er.label_item(**{**ok, "phone_error_to_end": None})["reject"] == "phone_error"
@@ -146,9 +146,32 @@ def test_a_logit_equal_to_the_threshold_does_not_fire():
 # ---- regressions from the implementation review (2026-12-11)
 def test_no_shift_is_selected_from_too_few_judged_items():
     fit = [it for it in items() if it["split"] == "fit"]
-    assert er.choose_shift(fit, [1.5], -1.0, 1)["chosen"] is None                              # 2 judged items < 30
+    assert er.choose_shift(fit, [1.5], -1.0, 1, min_judged=30)["chosen"] is None               # 2 judged items < 30
     many = [{**fit[0], "id": f"m{i}"} for i in range(30)]
-    assert er.choose_shift(many, [1.5], -1.0, 1)["chosen"] == 1.5
+    assert er.choose_shift(many, [1.5], -1.0, 1, min_judged=30)["chosen"] == 1.5
+    assert er.choose_shift(many, [1.5], -1.0, 1)["chosen"] is None                             # the default needs 100
     rejected = [{**fit[0], "id": f"r{i}", "reject": "phone_error", "end_min": None, "end_max": None} for i in range(40)]
-    s = er.choose_shift(many + rejected, [1.5], -1.0, 1)                                       # 30 judged, but 57 % of the fit items could not be judged
+    s = er.choose_shift(many + rejected, [1.5], -1.0, 1, min_judged=30)                        # 30 judged, but 57 % of the fit items could not be judged
     assert s["chosen"] is None and s["grid"][0]["judged"] == 30 and s["grid"][0]["not_judged"] == 40
+
+
+# ---- regressions from the final review (2026-12-11)
+def test_a_long_tail_after_the_last_phone_is_not_the_content_end():
+    capped = dict(last_phone_end_s=3.0, last_phone_aligned=True, phone_error_to_end=0.1, energy_end_s=19.2, duration_s=19.2)
+    lab = er.label_item(**capped)
+    assert lab == {"end_min": 3.0, "end_max": 3.0, "reject": None, "non_speech_tail": True}
+    assert er.classify(int(10.0 * er.FPS), True, lab["end_min"], lab["end_max"]) == "late"      # a stop inside the babble is late, not good
+    assert er.frame_labels(240, lab["end_min"], lab["end_max"]).count(1) == 25                   # and the tail supplies "stop" frames
+    assert er.label_item(**{**capped, "energy_end_s": 19.5})["reject"] == "end_beyond_audio"
+
+
+def test_selection_refuses_stopped_trajectories_and_checks_every_language():
+    base = [it for it in items() if it["split"] == "fit"][0]
+    many = [{**base, "id": f"m{i}", "language": "it"} for i in range(40)]
+    assert "censored" in er.choose_shift(many + [{**base, "id": "c", "censored_at": 30}], [1.5], -1.0, 1, min_judged=30)["refused"]
+    cut = [{**base, "id": f"k{i}", "language": "kab", "logits": [0.0] + base["logits"]} for i in range(2)]      # 2 of 12 Kabyle items empty: 17 % there, 1.6 % pooled
+    kab = [{**base, "id": f"g{i}", "language": "kab"} for i in range(10)] + cut
+    lots = [{**base, "id": f"p{i}", "language": "it"} for i in range(110)]
+    s = er.choose_shift(lots + kab, [1.5], -1.0, 1, min_judged=30)
+    assert s["grid"][0]["early_or_empty"] <= 0.02 and s["grid"][0]["early_or_empty_by_language"]["kab"] > 0.05 and s["chosen"] is None
+    assert er.choose_shift(lots + kab[:10], [1.5], -1.0, 1, min_judged=30)["chosen"] == 1.5

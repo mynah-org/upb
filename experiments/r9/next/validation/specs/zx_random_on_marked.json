@@ -1,0 +1,17 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "zx_random_on_marked (norm-matched random direction added to zˤ itself: any perturbation of this size at the token)",
+ "select": {
+  "segments": [
+   "zˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "random_vector": {
+  "seed": 20261212,
+  "norm_like_feature": "mod_pharyngealized"
+ }
+}

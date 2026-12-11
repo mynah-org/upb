@@ -8,7 +8,9 @@ checkpoint's own configuration and raw weights), then
                finite outputs, and (front site) leaves `front` bit-identical at unselected tokens while changing it
                at selected ones
   eos_head     which weight sets hold the EOS head and with which shapes (input of derive_eos_ckpt.py)
-usage: ckpt_compat.py UPBN_ROOT CHECKPOINT.pt TEXTS.jsonl OUT.json SPEC.json [SPEC.json ...]   (TEXTS: rows with ipa, language)"""
+A specification that touches no token of the given texts FAILS (it was not exercised): give panels that hold both
+members of the pair.
+usage: ckpt_compat.py UPBN_ROOT CHECKPOINT.pt TEXTS.jsonl[,TEXTS.jsonl...] OUT.json SPEC.json [SPEC.json ...]   (TEXTS: rows with ipa, language)"""
 import copy
 import json
 import os
@@ -26,7 +28,7 @@ def main(argv):
     import upbn.encoder as E
     torch.set_grad_enabled(False)
     ck = torch.load(ck_p, map_location="cpu", weights_only=False)
-    rows = [json.loads(x) for x in open(texts_p, encoding="utf-8") if x.strip()][:40]
+    rows = [r for p in texts_p.split(",") for r in [json.loads(x) for x in open(p, encoding="utf-8") if x.strip()][:30]]      # several panels: up to 30 rows of each
     texts = [r["ipa"] for r in rows]
     build = lambda: E.build_encoder(copy.deepcopy(ck["cpe_config"]), ck["cpe"]).eval()       # noqa: E731
     ref_enc = build()
@@ -65,9 +67,17 @@ def main(argv):
                 p1, p0 = enc.featurize_texts([t], [lg]), ref_enc.featurize_texts([t], [lg])
                 d = (enc.front(p1) != ref_enc.front(p0)).any(-1)
                 local = local and bool((d & ~p1["iv_mask"]).sum() == 0)
-        expect_change = iv.is_null(spec) is False and (sel > 0 or "out_patch" in spec or "language" in spec)
-        add(name, finite and (local is not False) and (changed > 0) == expect_change if "out_patch" not in spec else finite,
-            {"tokens_selected": sel, "texts_changed": changed, "finite": finite, "front_local": local})
+        patched = sum(e.get("patched", 0) for e in log)
+        identity_spec = name.startswith("active_identity")                       # factors 1 / dose 0: must change nothing
+        if "language" in spec:
+            expect_change = any(lg != spec["language"] for lg in langs)
+        elif "out_patch" in spec:
+            expect_change = patched > 0 and spec["out_patch"]["alpha"] != 0.0
+        else:
+            expect_change = not iv.is_null(spec) and sel > 0 and not identity_spec
+        touched = sel > 0 or patched > 0 or "language" in spec
+        add(name, finite and (local is not False) and (changed > 0) == expect_change and (touched or iv.is_null(spec)),
+            {"tokens_selected": sel, "positions_patched": patched, "texts_changed": changed, "expected_change": expect_change, "finite": finite, "front_local": local})
     head = {}
     for group, kw in (("model", "flow_lm.out_eos.weight"), ("ema", "model.flow_lm.out_eos.weight")):
         st = ck.get(group) or {}

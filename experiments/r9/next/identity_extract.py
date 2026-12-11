@@ -67,7 +67,7 @@ def main(argv: list[str]) -> int:
             spans[key] = {int(j): v for j, v in r["spans"].items()}
         elif r["rec"] == "token":
             toks.setdefault(key, []).append(r)
-    floor, n_out = float(opts["--floor"]), 0
+    floor, n_out, missing = float(opts["--floor"]), 0, []
     with open(out_p + ".tmp", "w", encoding="utf-8") as f:
         for key, frec in files.items():
             base = {"model": key[0], "role": key[1], "filename": key[2], "file": key[3], "condition": opts["--condition"]}
@@ -76,6 +76,8 @@ def main(argv: list[str]) -> int:
                        "max_post": None, "decode_op": None, "decode_symbol": None, "word_error": None}
                 t["_rec"] = rec
             path = root / key[3]
+            if frec.get("status") == "ok" and key in spans and not path.exists():
+                missing.append(str(key[3]))
             if frec.get("status") == "ok" and key in spans and path.exists():
                 x, sr = sf.read(str(path), dtype="float32", always_2d=True)
                 x = x.mean(1)
@@ -115,8 +117,8 @@ def main(argv: list[str]) -> int:
                 n_out += 1
         f.flush(); os.fsync(f.fileno())
     os.replace(out_p + ".tmp", out_p)
-    print(json.dumps({"files": len(files), "tokens": n_out, "out": out_p}))
-    return 0
+    print(json.dumps({"files": len(files), "tokens": n_out, "out": out_p, "aligned_files_without_audio": len(missing), "first_missing": missing[:3]}))
+    return 4 if missing else 0                                # a wrong AUDIO_ROOT must not look like a finished extraction
 
 
 if __name__ == "__main__":

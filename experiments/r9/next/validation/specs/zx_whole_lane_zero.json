@@ -1,0 +1,14 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "zx_whole_lane_zero (every modifier of the token in the modifier lane: on geminates also length; read with the singleton / geminate split)",
+ "select": {
+  "segments": [
+   "zˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "modifier_scale": 0.0
+}

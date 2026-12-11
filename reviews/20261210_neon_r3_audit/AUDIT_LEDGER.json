@@ -10,6 +10,7 @@
   "Neon checks review": "../20261211_morning/NEON_CHECKS_REVIEW.md",
   "Neon design review": "../20261211_gap_cycle/NEON_DESIGN_REVIEW.md",
   "Luna implementation review (gap cycle)": "../20261211_gap_cycle/LUNA_IMPL_REVIEW.md",
+  "Neon final review (gap cycle)": "../20261211_gap_cycle/NEON_FINAL_REVIEW.md",
   "Neon revision-5 review": "NEON_R5_REVIEW.md",
   "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md",
   "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
@@ -21,8 +22,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "411da32",
-  "repo_tree_digest": "c00e23abc13f5b48dfd10e1f7ccc3719315aca8d76d139f0ccdf37bf4bce5b7e"
+  "repo_commit": "9648b47",
+  "repo_tree_digest": "4276991dfcebd95e93f616bdf85670fcf047b378d93bd0f2c3fc97017c8e45af"
  },
  "revisions": {
   "r4": {
@@ -7759,6 +7760,384 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-01",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-01",
+   "severity": "HIGH",
+   "class": "intervention",
+   "description": "The random direction of random_vector was created on the CPU when the intervention is installed; the evaluator moves the encoder to the GPU afterwards, so the first generation would fail with a device error. No test or smoke exercised it.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading the evaluator (build_encoder(...).to(device)). The direction is moved to the device and dtype of the vector it is added to at use; the launcher refuses an encoder built without its weights; a tensor test changes the dtype after installation; the GPU smoke V-CAUSAL now includes a random_vector specification.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_intervene_torch.py::test_random_vector_survives_a_dtype_change_after_installation"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-02",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-02",
+   "severity": "HIGH",
+   "class": "checkpoint derivation",
+   "description": "The whole-checkpoint proof treated a numpy array as a tensor and would hand it to torch.equal (a checkpoint that stores a numpy random state makes the proof crash).",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed by reading. Arrays are compared by numpy (dtype, shape, values); an array on one side and a tensor on the other is a difference.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_derive_proof.py::test_numpy_arrays_are_compared_by_numpy_not_handed_to_the_tensor_comparison"
+   ],
+   "mutation_tests": [
+    "mutation:derive:numpy_array_given_to_tensor_comparison"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-03",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-03, section 4",
+   "severity": "HIGH",
+   "class": "validation",
+   "description": "The GPU smoke's locality check was empty: every row of the held-out panel holds the segment, so no untouched recording existed; the output-site patch logged no positions, so its locality was not checked at all; a missing recording counted as a change; the null parity executed none of the intervention arithmetic.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "All confirmed. The smokes run on 4 rows with and 4 rows without the segment; the launcher logs patched positions per text; the comparison fails on a missing file, counts untouched recordings and requires at least one; parity is run three times (null, the front recomputed with factors 1, the output site with dose 0).",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_validation_compare.py::test_effect_needs_untouched_recordings_and_never_counts_a_missing_file_as_a_change",
+    "tests/test_intervene_torch.py::test_out_patch_logs_the_patched_positions_per_text"
+   ],
+   "mutation_tests": [
+    "mutation:compare:untouched_not_required",
+    "mutation:compare:missing_file_counts_as_change"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-04",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-04, section 2",
+   "severity": "HIGH",
+   "class": "experiment design",
+   "description": "The two corrected shuffled maps do not deliver the control they were presented as: SCRAMBLED may map the held-out emphatic onto another emphatic or strip its modifier by the luck of the seed; CONSISTENT collides a geminate with its singleton where the image already carries length and sends consonants to vowels; and both extend a parent that was pretrained without any modifier relation, so a low CONSISTENT result would not show that phonetic truth is needed.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Agreed after reading the map facts (t -> a long aspirated vowel in the measured map). The extension tool now reports per added segment the modifiers its image loses, refuses a map with collisions unless told to, and takes the union of the inventories; the note presents both maps as diagnostics and names the decisive control (a new parent pretrained with a structure-preserving derangement). No arm is proposed as decisive on the extensions.",
+   "patch": "",
+   "regression_tests": [
+    "tests/test_shuffle_audit.py::test_extension_reports_what_each_image_loses_and_geminate_collisions",
+    "tests/test_shuffle_audit.py::test_merge_sums_inventories_and_the_command_refuses_collisions"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NDR-01"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Nothing is queued; the claim 'the hybrid advantage needs phonetically true features' is listed as not supported in FINDINGS and in the note.",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-05",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "section 2 (impact table)",
+   "severity": "HIGH",
+   "class": "interpretation",
+   "description": "Our own note read the hybrid - shuffled held-out difference as isolating the trained base consonant with the modifier lane held equal. That is not licensed: the shuffled parent was pretrained without modifier relations, the trained emphatics had no minimal pairs and sat on cores learned as other sounds; and the shuffled 0.22 is not a rate of the segment.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Agreed (it follows from the derangement by construction). The note and FINDINGS are corrected the same day: the difference stands as measured with no single-factor reading; 0.22 is 'judged marked at the expected position'; seeds 2 and 3 of the shuffled arms share one parent and one map and replicate acquisition noise only. The first wording is kept in the git history.",
+   "patch": "see the following commit",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [
+    "NDR-01"
+   ],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-06",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-05",
+   "severity": "HIGH",
+   "class": "intervention",
+   "description": "modifier_scale removes the WHOLE modifier lane of a token: on a geminate emphatic also length, so it was not the 'pharyngeal modifier lane only' intervention it was used as.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed in encoder.front (one product over all modifier bits). New operation modifier_feature_scale scales ONE modifier's gated contribution and leaves the feature for the interaction input; the specification of the 1a intervention uses it; the whole-lane operation stays under its own name.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_intervene_torch.py::test_one_modifier_of_the_lane_can_be_removed_leaving_length_and_the_interaction_input",
+    "tests/test_intervene_spec.py::test_modifier_feature_scale_is_an_operation_and_hybrid_only"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-07",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-06",
+   "severity": "HIGH",
+   "class": "intervention",
+   "description": "The output-site substitution replaced substrings of the text: substituting a plain segment in a sentence that also holds its emphatic or an affricate changed those too and the run was refused.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed (the refusal was fail-closed, but it made the plain-segment patch unusable on real sentences). Substitution is now made segment by segment with the encoder's segmentation, stress and length kept. The neighbours specification already used radius 3 (kernels 3 and 5).",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_intervene_spec.py::test_substitute_text_replaces_segments_not_substrings",
+    "tests/test_intervene_torch.py::test_out_patch_on_a_plain_segment_leaves_segments_that_contain_its_symbol"
+   ],
+   "mutation_tests": [
+    "mutation:intervene:substring_substitution"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-08",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-07",
+   "severity": "HIGH",
+   "class": "EOS",
+   "description": "The content-end label took the later of the recogniser's and the energy-based end with no upper limit: on a capped item (content, then seconds of babble) every stop in the tail counted as good and no frame was labelled 'stop', i.e. the labeller neutralised exactly the items a refit must cure.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. When the energy continues more than a set gap after the last aligned phone, the label is the recogniser's end alone and the item is flagged non_speech_tail; an energy end beyond the audio is rejected.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_eos_replay.py::test_a_long_tail_after_the_last_phone_is_not_the_content_end"
+   ],
+   "mutation_tests": [
+    "mutation:eos:tail_gap_ignored",
+    "mutation:eos:energy_beyond_audio_accepted"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-09",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-08",
+   "severity": "HIGH",
+   "class": "EOS",
+   "description": "Bias selection: on stopped trajectories different shifts were judged on different items; a pooled early rate hid a language whose speech is cut; 30 items is too few for a 2 % limit; the command always treated logits as rounded.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Selection refuses a fit split with stopped trajectories, checks the early rate per language as well, needs 100 judged items by default, and the command takes --logits rounded|exact. The screen remains a screen: the rate is established by the free-running confirmation.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_eos_replay.py::test_selection_refuses_stopped_trajectories_and_checks_every_language",
+    "tests/test_eos_replay.py::test_no_shift_is_selected_from_too_few_judged_items"
+   ],
+   "mutation_tests": [
+    "mutation:eos:per_language_limit_ignored",
+    "mutation:eos:censored_fit_accepted"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-10",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-09",
+   "severity": "HIGH",
+   "class": "experiment design",
+   "description": "The power estimate bootstrapped ONE random realisation of speaker outcomes and could return 0 (a READY gate from luck); the gate accepted a non-numeric exposure count, did not require speakers on the plain-twin panel nor that the identity rule was the marked segment's.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. The estimate is now the closed form for fully correlated tokens within a speaker (worst-case rate 0.5 by default, at least two speakers, never zero); the gate requires twin-panel speakers, the identity rule of the marked segment, a positive finite power value and integer exposure counts.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_holdouts.py::test_mdd_is_the_closed_form_and_never_zero",
+    "tests/test_holdouts.py::test_gate_needs_twin_speakers_the_right_identity_rule_and_a_positive_mdd"
+   ],
+   "mutation_tests": [
+    "mutation:holdouts:mdd_ignores_cluster_sizes",
+    "mutation:holdouts:twin_speakers_not_required",
+    "mutation:holdouts:identity_of_another_segment_accepted",
+    "mutation:holdouts:non_numeric_hits_pass",
+    "mutation:holdouts:zero_mdd_passes"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [
+    "LIR-11"
+   ],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-11",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-10",
+   "severity": "HIGH",
+   "class": "readout",
+   "description": "Identity rule: no limit on unread tokens; class scores summed per-symbol maxima taken at different frames (larger classes favoured, values above 1); the decoded symbol was not reported when the window passed and the decoding failed; the extractor finished with rc 0 when the audio directory was wrong; the threshold is fitted and read on the same tokens; real distractors are aligned with their true transcript, not as the target.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "The first four are corrected (maximum over a class's symbols; a ceiling on the unread share per condition; the decoded symbol or 'deleted' reported; the extractor exits 4 when an aligned file has no audio). The last two are limits of the calibration PROTOCOL, not yet removed: they are stated in the file, the calibration output is marked threshold_fitted_in_sample, and the four-cell table refuses a calibration that does not record as-if-target alignment.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_identity.py::test_class_score_is_bounded_whatever_the_size_of_the_class",
+    "tests/test_identity.py::test_too_many_unread_tokens_fail_the_calibration",
+    "tests/test_identity.py::test_cells_refuse_a_calibration_without_as_if_target_alignment"
+   ],
+   "mutation_tests": [
+    "mutation:identity:class_score_is_a_sum",
+    "mutation:identity:unread_share_unlimited",
+    "mutation:identity:as_if_alignment_not_required"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [
+    "LIR-07"
+   ],
+   "rationale": "",
+   "mitigation": "No identity number exists yet; the calibration run must produce the as-if-target export and a held-out split before any is quoted.",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-12",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-11",
+   "severity": "HIGH",
+   "class": "readout",
+   "description": "The accessibility verdict could return ACCESSIBLE for a contrast the donor cell does not show, for a host cell with a high twin false alarm, for a reversed interval or with non-finite numbers, and treated a missing reference false alarm as zero.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed. Every number must be finite; cells need a minimum of marked and plain tokens; a donor without a net contrast is NOT_ACQUIRED; a cell that marks its plain twins is INCONCLUSIVE; the interval must be ordered and contain the point gap; no false alarm means no net value; the similarity to the host prompt has an absolute floor.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_access_gate.py::test_no_access_verdict_without_an_acquired_contrast_or_with_marked_plain_twins",
+    "tests/test_access_gate.py::test_intervals_and_numbers_are_validated"
+   ],
+   "mutation_tests": [
+    "mutation:access:unacquired_contrast_is_accessible",
+    "mutation:access:high_false_alarm_cell_read",
+    "mutation:access:reversed_interval_accepted",
+    "mutation:access:host_similarity_floor_ignored"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-13",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "F-12, F-13, F-14, F-15",
+   "severity": "MEDIUM",
+   "class": "validation",
+   "description": "Validation and hygiene: the compatibility check passed an output-site specification that changed nothing; the dump launcher patched a class method with a plain function and both launchers read the first of repeated options; the dump check did not require a recording that really stopped; the derivation self-test used an identical head; the checkpoint hash was compared after the verdict was written and a missing selection file fell back to a default guidance; stress marks were accepted in a selection.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed and corrected: a specification that touches no token of the given texts fails the compatibility check; options must be given once in two-argument form; the patched loader is a static method; the dump parity needs at least one stopped recording; the self-test uses a head with bias + 1 and checks the difference; the hash is compared before the verdict; the guidance must be read from the selection file; stress marks are refused. Not done (low): atomic writes of the derivation's side files.",
+   "patch": "see the following commit",
+   "regression_tests": [
+    "tests/test_intervene_spec.py::test_arg_refuses_repeated_and_equals_forms",
+    "tests/test_intervene_spec.py::test_stress_marks_and_bad_feature_scales_are_refused",
+    "tests/test_validation_compare.py::test_dump_parity_checks_prefix_and_stop"
+   ],
+   "mutation_tests": [
+    "mutation:intervene:repeated_option_accepted",
+    "mutation:intervene:stress_mark_in_selection_accepted",
+    "mutation:compare:vacuous_dump_parity"
+   ],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-14",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "section 3",
+   "severity": "HIGH",
+   "class": "interpretation",
+   "description": "Reading interventions through the pair probe: the row text stays the manifest's, so a removal that garbles the token is not distinguishable from one that yields plain z; an injection on plain z is reported by the scorer as a FALSE ALARM rate and must be read on the plain-twin panel; a base swap cannot be read from the marked rate at all; the wrong-modifier and random controls are outside the probe's calibration.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Agreed; nothing in the code is wrong, the reading rules are. They are written into the validation runbook's 'after validation' list: every intervention is read with the unread rate and the identity cells next to the marked rate, injections on the plain-twin panel, the base swap by identity only.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "No intervened readout exists; the causal table is not produced before the identity rule is calibrated.",
+   "auto_verify": []
+  },
+  {
+   "id": "NFR-15",
+   "source": "Neon final review (gap cycle)",
+   "source_ref": "section 5 (the two rejections) and scope note",
+   "severity": "LOW",
+   "class": "review",
+   "description": "The final review judged the two earlier rejections sound (launcher kept instead of a sibling evaluator; norm of the random control), with residual risks: the kill window of the launcher, the norm match ignoring the interaction term's share of an injected feature, one random direction only. Its own input was truncated: it did not see the evaluator, the specifications or the ledger decisions.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Recorded. The residual risks are stated in intervene.py (kill window) and here (norm match): the random control should be run with two or three seeds and the cosine to the interaction difference logged when the causal table is produced.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [
+    "NDR-05",
+    "LIR-03"
+   ],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "The parts the reviewer could not see (launcher against the pinned evaluator) are exactly what the worker validation exercises: V-PARITY, V-CAUSAL, V-EOSDUMP.",
    "auto_verify": []
   }
  ]

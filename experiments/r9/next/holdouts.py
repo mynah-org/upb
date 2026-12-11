@@ -28,10 +28,8 @@ Gate conditions (all needed for READY):
   power       minimum detectable difference between two arms <= max_mdd"""
 from __future__ import annotations
 
-import random
-
 REQUIRED = ("name", "held_out", "scored_pair", "lane", "probe_positions")
-DEFAULTS = {"min_marked_tokens": 100, "min_twin_tokens": 100, "min_speakers": 30, "max_mdd": 0.15}
+DEFAULTS = {"min_marked_tokens": 100, "min_twin_tokens": 100, "min_speakers": 30, "min_twin_speakers": 20, "max_mdd": 0.15}
 
 
 class RegistryError(ValueError):
@@ -84,6 +82,8 @@ def exposure_reasons(audit: dict | None, held_out: list[str], required_corpora=(
         for s in held_out:
             if s not in (rec.get("hits") or {}):
                 out.append(f"exposure audit of {c} did not search {s}")
+            elif not isinstance(rec["hits"][s], int) or isinstance(rec["hits"][s], bool):
+                out.append(f"exposure audit of {c}: the count for {s} is not a number ({rec['hits'][s]!r})")
             elif rec["hits"][s]:
                 out.append(f"{rec['hits'][s]} occurrences of {s} in {c}")
     return out
@@ -110,23 +110,16 @@ def feature_reasons(entry: dict, fx: dict | None) -> list[str]:
     return out
 
 
-def mdd(tokens_per_speaker: list[int], rate: float, *, draws: int = 2000, seed: int = 0, z_alpha: float = 1.96, z_power: float = 0.84) -> float | None:
+def mdd(tokens_per_speaker: list[int], rate: float = 0.5, *, z_alpha: float = 1.96, z_power: float = 0.84) -> float | None:
     """Minimum detectable difference (two-sided 5 %, power 80 %) between two INDEPENDENT arms' rates on this panel,
-    from the speaker-cluster bootstrap standard error of one arm at `rate`, tokens of a speaker fully correlated
-    (the conservative end: a speaker's tokens all succeed or all fail). Paired designs detect less than this."""
-    if not tokens_per_speaker or not 0.0 <= rate <= 1.0 or draws < 2 or any(not isinstance(c, int) or c <= 0 for c in tokens_per_speaker):
+    with a speaker's tokens fully correlated (the conservative end: all of a speaker's tokens succeed or fail
+    together). Closed form, no simulation: the variance of the token-weighted mean of independent speaker outcomes is
+    rate (1 - rate) sum(c^2) / (sum c)^2. `rate` 0.5 is the worst case and the default for gating; a paired design
+    detects less than this. None for fewer than two speakers or invalid input."""
+    cs = list(tokens_per_speaker or [])
+    if len(cs) < 2 or not 0.0 < rate < 1.0 or any(not isinstance(c, int) or isinstance(c, bool) or c <= 0 for c in cs):
         return None
-    tokens_per_speaker = sorted(tokens_per_speaker, reverse=True)          # the result does not depend on the order the speakers are listed in
-    rng = random.Random(seed)
-    n = len(tokens_per_speaker)
-    flags = [rng.random() < rate for _ in range(n)]                       # one fixed realisation of speaker outcomes
-    vals = []
-    for _ in range(draws):
-        pick = [rng.randrange(n) for _ in range(n)]
-        den = sum(tokens_per_speaker[i] for i in pick)
-        vals.append(sum(tokens_per_speaker[i] for i in pick if flags[i]) / den)
-    m = sum(vals) / len(vals)
-    se = (sum((v - m) ** 2 for v in vals) / (len(vals) - 1)) ** 0.5
+    se = (rate * (1.0 - rate) * sum(c * c for c in cs)) ** 0.5 / sum(cs)
     return round((z_alpha + z_power) * (2 ** 0.5) * se, 4)
 
 
@@ -155,13 +148,19 @@ def gate(entry: dict, calibration: dict) -> dict:
         reasons.append(f"speakers {panel.get('speakers')} < {e['min_speakers']}")
     if (twin.get("plain_tokens") or 0) < e["min_twin_tokens"]:
         reasons.append(f"plain-twin tokens {twin.get('plain_tokens')} < {e['min_twin_tokens']}")
+    if (twin.get("speakers") or 0) < e["min_twin_speakers"]:
+        reasons.append(f"plain-twin speakers {twin.get('speakers')} < {e['min_twin_speakers']}")
     reasons += exposure_reasons(ev.get("exposure"), e["held_out"])
     reasons += feature_reasons(e, ev.get("feature_exposure"))
     ident = ev.get("identity") or {}
+    marked = e["scored_pair"].split("|")[0]
     if ident.get("status") != "validated":
         reasons.append(f"identity rule {ident.get('status', 'not_tested')}")
+    elif ident.get("segment") != marked:
+        reasons.append(f"the identity rule was validated for {ident.get('segment')!r}, not for {marked!r}")
     m = ev.get("mdd")
-    if m is None or m > e["max_mdd"]:
+    if m is None or isinstance(m, bool) or not isinstance(m, (int, float)) or not 0.0 < m <= e["max_mdd"]:
         reasons.append(f"minimum detectable difference {m} > {e['max_mdd']}")
     return {"name": e["name"], "status": "INCONCLUSIVE" if reasons else "READY", "reasons": reasons,
-            "base_model_exposure": "NOT VERIFIED", "held_out": e["held_out"], "scored_pair": e["scored_pair"], "lane": e["lane"]}
+            "base_model_exposure": "NOT VERIFIED", "held_out": e["held_out"], "scored_pair": e["scored_pair"], "lane": e["lane"],
+            "acknowledged_neighbours": list(e.get("acknowledged_neighbours") or [])}

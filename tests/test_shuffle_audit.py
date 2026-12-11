@@ -92,3 +92,29 @@ def test_check_extension_refuses_changed_or_empty_extensions():
     assert ce({"z": "ʁ"}, {"z": "s", "zˤ": "ʁˤ"}) == ["entry 'z' changed"]
     assert ce({"z": "ʁ"}, {"zˤ": "ʁˤ"}) == ["entry 'z' changed", "nothing added"]
     assert "nothing added" in ce({"z": "ʁ"}, {"z": "ʁ"}) and ce({}, {"z": ""}) == ["entry 'z' is not a string pair"]
+
+
+# ---- regressions from the final review (2026-12-11)
+def test_extension_reports_what_each_image_loses_and_geminate_collisions():
+    m = {"t": "aː", "aː": "t", "a": "s", "s": "a"}                             # the image of t already carries length
+    _, rep = sa.extend(m, {"t": 5, "tː": 2, "ħ": 1, "β": 1}, "consistent", 1, CHARS, FEATS)
+    assert rep["added"]["tː"] == "aːː" and any(set(c) >= {"t", "tː"} for c in rep["collisions_involving_new_segments"])   # the geminate has its singleton's vector
+    _, rep = sa.extend(MAP, INV, "scrambled", 3, CHARS, FEATS)
+    lost = rep["modifiers_lost_by_the_image"]
+    assert all("mod_pharyngealized" in lost[k] for k in ("zˤ", "sˤ", "tˤ", "zˤː") if "ˤ" not in rep["added"][k])
+    assert all(k not in lost or "mod_pharyngealized" not in lost[k] for k in ("zˤ", "sˤ", "tˤ", "zˤː") if "ˤ" in rep["added"][k])
+    _, rep = sa.extend(MAP, INV, "consistent", 7, CHARS, FEATS)
+    assert rep["modifiers_lost_by_the_image"] == {}                              # the relation-preserving map keeps every modifier
+
+
+def test_merge_sums_inventories_and_the_command_refuses_collisions(tmp_path):
+    import json
+    assert sa.merge([{"z": 1, "a": 2}, {"z": 3, "ħ": 1}]) == {"z": 4, "a": 2, "ħ": 1}
+    (tmp_path / "m.json").write_text(json.dumps({"t": "aː", "aː": "t", "a": "s", "s": "a"}))
+    (tmp_path / "i1.json").write_text(json.dumps({"t": 5, "tː": 2}))
+    (tmp_path / "i2.json").write_text(json.dumps({"ħ": 1, "β": 1}))
+    inv = f"{tmp_path / 'i1.json'},{tmp_path / 'i2.json'}"
+    assert sa.main(["extend", str(tmp_path / "m.json"), inv, "consistent", "1", str(tmp_path / "out.json")]) == 3
+    assert not (tmp_path / "out.json").exists() and json.loads((tmp_path / "out.json.report.json").read_text())["status"] == "REFUSED"
+    assert sa.main(["extend", str(tmp_path / "m.json"), inv, "consistent", "1", str(tmp_path / "out2.json"), "--allow-collisions"]) == 0
+    assert json.loads((tmp_path / "out2.json.report.json").read_text())["status"] == "WRITTEN_WITH_COLLISIONS"

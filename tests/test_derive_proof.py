@@ -86,3 +86,14 @@ def test_check_weights_refuses_the_other_weight_set_and_failed_derivations(tmp_p
 def test_an_allowed_path_is_the_whole_path_not_the_key_name():
     a, b = {"model": {"k": T([1])}, "ema": {"k": T([1])}}, {"model": {"k": T([2])}, "ema": {"k": T([2])}}
     assert de.tree_diff(a, b, {("model", "k")}, tensor_equal=EQ) == ["ema.k"]
+
+
+def test_numpy_arrays_are_compared_by_numpy_not_handed_to_the_tensor_comparison():
+    np = pytest.importorskip("numpy")
+    boom = lambda x, y: (_ for _ in ()).throw(TypeError("a tensor comparison was called on a numpy array"))     # noqa: E731
+    a, b = {"rng": ("MT19937", np.arange(4, dtype="uint32"), 3)}, {"rng": ("MT19937", np.arange(4, dtype="uint32"), 3)}
+    assert de.tree_diff(a, b, set(), tensor_equal=boom) == []
+    b["rng"][1][2] = 9
+    assert de.tree_diff(a, b, set(), tensor_equal=boom) == ["rng.1"]
+    assert de.tree_diff({"x": np.zeros(2, "float32")}, {"x": np.zeros(2, "float64")}, set(), tensor_equal=boom) == ["x"]
+    assert de.tree_diff({"x": np.zeros(2)}, {"x": T([0, 0])}, set(), tensor_equal=EQ) == ["x"]                  # an array on one side, a tensor on the other

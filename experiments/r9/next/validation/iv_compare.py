@@ -5,12 +5,12 @@
       Every recording of the standard run must exist in the other with the same frames, cap flag, EOS trace and
       audio bytes (sha256 of the wav), and nothing else may exist. Used for the null intervention (bit parity).
   effect BASE_DIR IV_DIR OUT.json
-      Reads IV_DIR/intervention.json. Recordings whose text had NO selected token must be bit-identical to the
-      standard run (locality at the level of the whole output); recordings with selected tokens are compared and
-      the number that differ is reported; at least `min_changed` of them (default 1) must differ, or the
-      intervention did not reach the generation. Selection counts must equal the occurrences reported by the
-      launcher for every text. An output-site or language intervention has no per-text selection: every recording
-      may change and only the counts are reported.
+      Reads IV_DIR/intervention.json. Recordings whose text had NO selected token (front site) and NO patched
+      position (output site) must be bit-identical to the standard run (locality at the level of the whole output),
+      and at least `min_untouched` such recordings must exist (default 1: on a panel where every row is touched the
+      check would be empty); touched recordings are compared and at least `min_changed` (default 1) must differ, or
+      the intervention did not reach the generation. A recording whose audio or trace is missing on either side is
+      a failure, never a "change". A language override touches every recording: only the counts are reported.
 BASE_DIR holds results.json; the other holds results.json or results.intervened.json. Exit 0 / 4."""
 from __future__ import annotations
 
@@ -67,12 +67,12 @@ def parity(base: dict, other: dict) -> dict:
             "extra": [list(k) for k in extra][:10], "differing": diff[:10], "n_differing": len(diff)}
 
 
-def effect(base: dict, iv: dict, record: dict, min_changed: int = 1) -> dict:
+def effect(base: dict, iv: dict, record: dict, min_changed: int = 1, min_untouched: int = 1) -> dict:
     A, B = base["records"], iv["records"]
     spec = record["specification"]
-    per_text = "out_patch" not in spec and "language" not in spec
+    per_text = "language" not in spec
     texts = record.get("texts") or {}
-    problems, changed, unchanged_selected, leaked = [], 0, 0, []
+    problems, changed, unchanged_selected, leaked, untouched = [], 0, 0, [], 0
     if set(A) != set(B):
         problems.append(f"record sets differ ({len(set(A) ^ set(B))} keys)")
     for k in sorted(set(A) & set(B)):
@@ -80,8 +80,12 @@ def effect(base: dict, iv: dict, record: dict, min_changed: int = 1) -> dict:
         if t is None:
             problems.append(f"{k[1]}: the launcher logged no encoding of this text")
             continue
+        if any(x[f] is None for x in (A[k], B[k]) for f in ("wav_sha256", "trace")):
+            problems.append(f"{k[1]}: audio or EOS trace missing")
+            continue
         differs = not same(A[k], B[k])
-        if per_text and t["selected"] == 0:
+        if per_text and not t.get("selected") and not t.get("patched"):
+            untouched += 1
             if differs:
                 leaked.append(k[1])
         else:
@@ -91,9 +95,12 @@ def effect(base: dict, iv: dict, record: dict, min_changed: int = 1) -> dict:
         problems.append(f"{len(leaked)} recordings without a selected token changed (first: {leaked[:3]})")
     if changed < min_changed:
         problems.append(f"{changed} recordings changed, at least {min_changed} expected")
+    if per_text and untouched < min_untouched:
+        problems.append(f"{untouched} untouched recordings, at least {min_untouched} needed for the locality check to mean anything")
     ok = base["status"] == iv["status"] == "COMPLETE" and record.get("status") == "COMPLETE" and not record.get("null") and not problems
     return {"schema": "upb-iv-effect/1", "status": "COMPLETE" if ok else "FAILED", "records": len(A), "per_text_selection": per_text,
-            "tokens_selected_total": record.get("tokens_selected_total"), "changed": changed, "selected_but_identical": unchanged_selected, "problems": problems}
+            "tokens_selected_total": record.get("tokens_selected_total"), "changed": changed, "selected_but_identical": unchanged_selected,
+            "untouched_verified_identical": untouched - len(leaked), "problems": problems}
 
 
 def main(argv: list[str]) -> int:

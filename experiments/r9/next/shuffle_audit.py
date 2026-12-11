@@ -22,10 +22,22 @@ own behaviour is untouched:
                not phonetic truth"); cores without an image are deranged among themselves
   scrambled    the uncovered segments are deranged among themselves as wholes: no systematic relation survives
                (the control the original design intended for them)
-Both are deterministic in the seed and report collisions (two segments with one effective vector).
-usage: shuffle_audit.py audit MAP.json INVENTORY.json OUT.json [PAIR ...]       (PAIR = marked|plain)
-       shuffle_audit.py extend MAP.json INVENTORY.json MODE SEED OUT_MAP.json   (refuse to overwrite)
-MAP.json: {segment: segment}; INVENTORY.json: {segment key: tokens}. `python3 shuffle_audit.py` needs the repository's
+Both are deterministic in the seed and report collisions (two segments with one effective vector); the command
+refuses to write a map with collisions unless told to (a geminate whose image already carries length has the vector
+of its own singleton), and reports for every added segment whether its image keeps each of the segment's modifiers.
+
+LIMITS of both corrected maps, stated by the final review and accepted (2026-12-11): they are extensions of a parent
+that was PRETRAINED with a map in which no segment relates systematically to its plain base, so a CONSISTENT arm
+starts from an encoder that never learned modifier mechanics on its own languages, and its images can be of another
+class (an emphatic stop mapped to a modified vowel). A low CONSISTENT result therefore does NOT show that phonetic
+truth is needed. In SCRAMBLED the held-out segment's image may or may not carry the modifier, by the luck of the
+seed: the report says which, and a floor result with an image that lacks the modifier is true by construction.
+The control that separates "systematic structure" from "phonetic truth" is a parent pretrained from the start with
+a structure-preserving derangement (deranged cores, true modifier relations): a new parent, not an extension.
+usage: shuffle_audit.py audit MAP.json INVENTORY.json[,INVENTORY.json...] OUT.json [PAIR ...]       (PAIR = marked|plain)
+       shuffle_audit.py extend MAP.json INVENTORY.json[,...] MODE SEED OUT_MAP.json [--allow-collisions]   (refuses to overwrite)
+MAP.json: {segment: segment}; INVENTORY.json: {segment key: tokens}; several inventories are summed (an extension must
+cover every corpus the arm will see: training, evaluation and panels). `python3 shuffle_audit.py` needs the repository's
 `upbn` package (pure Python) importable: run from research/upb or set PYTHONPATH."""
 from __future__ import annotations
 
@@ -42,6 +54,14 @@ def effective(key: str, mapping: dict) -> str:
 def split_core(key: str, modifier_chars: set) -> tuple[str, str]:
     """(core, modifiers): the modifier characters of a segment key, in their order, and the rest."""
     return "".join(c for c in key if c not in modifier_chars), "".join(c for c in key if c in modifier_chars)
+
+
+def merge(inventories: list[dict]) -> dict:
+    out: dict = {}
+    for inv in inventories:
+        for k, n in inv.items():
+            out[k] = out.get(k, 0) + int(n)
+    return out
 
 
 def coverage(mapping: dict, inventory: dict) -> dict:
@@ -123,7 +143,9 @@ def extend(mapping: dict, inventory: dict, mode: str, seed: int, modifier_chars:
         vec.setdefault(frozenset(features(effective(k, out))), []).append(k)
     collisions = [v for v in vec.values() if len(v) > 1 and any(k in add for k in v)]
     fixed = sorted(k for k in add if features(add[k]) == features(k))
-    report = {"schema": "upb-shuffle-map-extension/1", "mode": mode, "seed": seed, "entries_before": len(mapping), "entries_added": len(add), "added": add,
+    lost = {k: sorted(f for f in features(k) if f.startswith("mod_") and f not in features(add[k])) for k in add}
+    report = {"schema": "upb-shuffle-map-extension/2", "mode": mode, "seed": seed, "entries_before": len(mapping), "entries_added": len(add), "added": add,
+              "modifiers_lost_by_the_image": {k: v for k, v in lost.items() if v},
               "old_entries_unchanged": all(out[k] == v for k, v in mapping.items()), "collisions_involving_new_segments": collisions,
               "new_segments_with_their_true_vector": fixed}
     return out, report
@@ -144,7 +166,9 @@ def main(argv: list[str]) -> int:
     if len(argv) < 4 or argv[0] not in ("audit", "extend"):
         print(__doc__, file=sys.stderr)
         return 2
-    mapping, inventory = json.load(open(argv[1], encoding="utf-8")), json.load(open(argv[2], encoding="utf-8"))
+    allow = "--allow-collisions" in argv
+    argv = [a for a in argv if a != "--allow-collisions"]
+    mapping, inventory = json.load(open(argv[1], encoding="utf-8")), merge([json.load(open(p, encoding="utf-8")) for p in argv[2].split(",")])
     feats, lane_of, chars = _schema()
     out_p = argv[3] if argv[0] == "audit" else argv[5]
     if os.path.exists(out_p):
@@ -159,7 +183,11 @@ def main(argv: list[str]) -> int:
                 "core_donors": [core_donors(mapping, m, inventory, feats, lane_of) for m, _ in pairs]}
     else:
         body, rep = extend(mapping, inventory, argv[3], int(argv[4]), chars, feats)
+        rep["status"] = "COMPLETE" if not rep["collisions_involving_new_segments"] and not rep["new_segments_with_their_true_vector"] else ("WRITTEN_WITH_COLLISIONS" if allow else "REFUSED")
         json.dump(rep, open(out_p + ".report.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if rep["status"] == "REFUSED":
+            print(json.dumps({k: rep[k] for k in ("status", "mode", "collisions_involving_new_segments", "new_segments_with_their_true_vector")}, ensure_ascii=False))
+            return 3
         print(json.dumps({k: rep[k] for k in ("mode", "entries_added", "old_entries_unchanged", "collisions_involving_new_segments", "new_segments_with_their_true_vector")}, ensure_ascii=False))
     with open(out_p + ".tmp", "w", encoding="utf-8") as f:
         json.dump(body, f, ensure_ascii=False, indent=1); f.flush(); os.fsync(f.fileno())

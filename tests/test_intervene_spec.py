@@ -99,11 +99,15 @@ def test_random_vector_refused_for_flat():
         iv.validate(spec(arms=["flat_v2"], random_vector={"seed": 1, "norm_like_feature": "mod_pharyngealized"}))
 
 
-def test_substitute_text_is_one_pass_and_longest_first():
-    assert iv.substitute_text("azˤa zˤːi z", {"zˤ": "z"}) == "aza zːi z"
-    assert iv.substitute_text("aza zˤ", {"z": "zˤ"}) == "azˤa zˤˤ"                # the caller's check must refuse this
-    assert iv.substitute_text("ab", {"a": "b", "b": "a"}) == "ba"                 # no re-substitution
-    assert iv.substitute_text("zˤ z", {"z": "s", "zˤ": "sˤ"}) == "sˤ s"
+SEG = lambda w: __import__("re").findall(r"[ˈˌ]?(?:d͡z|.)[ˤː]*", w)                        # noqa: E731  a toy segmenter: optional stress, one base, modifiers
+STRIP = lambda s: ("ˈ" if s.startswith("ˈ") else "", s.lstrip("ˈˌ"))                        # noqa: E731
+
+
+def test_substitute_text_replaces_segments_not_substrings():
+    sub = lambda t, m: iv.substitute_text(t, m, SEG, STRIP)                                  # noqa: E731
+    assert sub("azˤa ˈzˤːi z", {"zˤ": "z"}) == "aza ˈzːi z"                                  # stress and length kept
+    assert sub("aza zˤ d͡za", {"z": "zˤ"}) == "azˤa zˤ d͡za"                                  # the z of zˤ and of d͡z is not a z
+    assert sub("ab", {"a": "b", "b": "a"}) == "ba" and sub("zˤ z", {"z": "s", "zˤ": "sˤ"}) == "sˤ s"
 
 
 def test_check_substitution_accepts_only_the_declared_change():
@@ -156,3 +160,26 @@ def test_upbn_root_follows_the_evaluators_precedence(tmp_path):
 def test_non_finite_values_and_length_marks_in_substitutions_are_refused(bad):
     with pytest.raises(iv.SpecError):
         iv.validate(spec(**bad))
+
+
+# ---- regressions from the final review (2026-12-11)
+@pytest.mark.parametrize("bad", [
+    {"select": {"segments": ["ˈzˤ"]}}, {"out_patch": {"substitute": {"ˈzˤ": "z"}}}, {"modifier_feature_scale": {}}, {"modifier_feature_scale": {"mod_pharyngealized": float("nan")}},
+    {"modifier_feature_scale": {"mod_pharyngealized": "0"}},
+])
+def test_stress_marks_and_bad_feature_scales_are_refused(bad):
+    with pytest.raises(iv.SpecError):
+        iv.validate(spec(**bad))
+
+
+def test_modifier_feature_scale_is_an_operation_and_hybrid_only():
+    assert not iv.is_null(iv.validate(spec(modifier_feature_scale={"mod_pharyngealized": 0})))
+    with pytest.raises(iv.SpecError):
+        iv.validate(spec(arms=["flat_v2"], modifier_feature_scale={"mod_pharyngealized": 0}))
+
+
+def test_arg_refuses_repeated_and_equals_forms():
+    assert iv._arg(["--out", "x", "--cfg", "2"], "--out") == "x"
+    for bad in (["--out", "x", "--out", "y"], ["--out=x"], ["--cfg", "2"], ["--out"]):
+        with pytest.raises(SystemExit):
+            iv._arg(bad, "--out")

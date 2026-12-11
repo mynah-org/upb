@@ -14,9 +14,9 @@ CAL = {"pairs": {"zˤ|z": {"cells": {"*": {"status": "validated"}, "medial": {"s
 
 
 def entry(**kw):
-    ev = {"panel": {"marked_tokens": 150, "speakers": 122}, "twin_panel": {"plain_tokens": 140},
+    ev = {"panel": {"marked_tokens": 150, "speakers": 122}, "twin_panel": {"plain_tokens": 140, "speakers": 60},
           "exposure": {"corpora": {"parent_training": {"rows": 11412, "hits": {"zˤ": 0}}, "acquisition_kept": {"rows": 900, "hits": {"zˤ": 0}}}},
-          "identity": {"status": "validated"}, "mdd": 0.12,
+          "identity": {"status": "validated", "segment": "zˤ"}, "mdd": 0.12,
           "feature_exposure": {"features_never_seen": [], "combination_seen_in": [], "neighbours": [["z", 1], ["sˤ", 1], ["ðˤ", 3]]}}
     e = {"name": "xz", "held_out": ["zˤ"], "scored_pair": "zˤ|z", "lane": "modifier", "probe_positions": ["*"], "acknowledged_neighbours": ["sˤ"], "evidence": ev}
     e.update(kw)
@@ -43,7 +43,8 @@ def test_each_missing_piece_makes_it_inconclusive(path, value, word):
 
 
 def test_probe_cells_are_checked_per_position_and_never_assumed():
-    assert ho.gate(entry(scored_pair="sˤ|s", held_out=["sˤ"], probe_positions=["*", "initial"]), CAL)["status"] == "INCONCLUSIVE"
+    g = ho.gate(entry(scored_pair="sˤ|s", held_out=["sˤ"], probe_positions=["*", "initial"]), CAL)
+    assert g["status"] == "INCONCLUSIVE" and "probe sˤ|s position initial: not_tested" in g["reasons"]
     assert ho.probe_status(CAL, "tˤ|t", ["*"]) == ["probe tˤ|t position *: rejected"]
     assert ho.probe_status(CAL, "q|k", ["*"]) == ["no calibrated probe for q|k"]
     assert ho.probe_status(CAL, "zˤ|z", ["final"]) == ["probe zˤ|z position final: not_tested"]
@@ -71,11 +72,12 @@ def test_invalid_entries_are_refused(bad):
         ho.gate(entry(**bad), CAL)
 
 
-def test_mdd_shrinks_with_speakers_and_is_deterministic():
-    small, large = ho.mdd([1] * 20, 0.5), ho.mdd([1] * 320, 0.5)
-    assert small == ho.mdd([1] * 20, 0.5) and large < small / 3 and 0.03 < large < 0.15
-    assert ho.mdd([], 0.5) is None and ho.mdd([1], 1.5) is None
-    assert ho.mdd([30] + [1] * 30, 0.5, seed=3) > ho.mdd([2] * 30, 0.5, seed=3)       # one dominant speaker costs power
+def test_mdd_is_the_closed_form_and_never_zero():
+    assert ho.mdd([1] * 100) == round(2.8 * (2 ** 0.5) * 0.05, 4)                # se = sqrt(.25 * 100) / 100 = .05
+    assert ho.mdd([1] * 400) == round(ho.mdd([1] * 100) / 2, 4)
+    assert ho.mdd([30] + [1] * 30) > ho.mdd([2] * 30)                             # one dominant speaker costs power
+    assert ho.mdd([1] * 30, 0.05) > 0                                             # a rare rate does not collapse to zero
+    assert ho.mdd([], 0.5) is None and ho.mdd([5], 0.5) is None and ho.mdd([1, 2], 1.0) is None and ho.mdd([1, 2], 0.0) is None
 
 
 def test_neighbours_and_feature_exposure():
@@ -134,14 +136,15 @@ def test_core_lane_holdout_must_declare_its_new_features():
     for c in e["evidence"]["exposure"]["corpora"].values():
         c["hits"] = {"q": 0}
     e["evidence"]["feature_exposure"] = {"features_never_seen": ["e1_place_uvular", "e2_place_uvular"], "combination_seen_in": [], "neighbours": [["k", 2]]}
+    e["evidence"]["identity"]["segment"] = "q"
     assert "differ from the declared new features" in ho.gate(e, cal)["reasons"][0]
     e["new_features"] = ["e2_place_uvular", "e1_place_uvular"]
     assert ho.gate(e, cal)["status"] == "READY"
 
 
 def test_mdd_does_not_depend_on_speaker_order_and_refuses_bad_input():
-    assert ho.mdd([5, 1, 3, 1, 9, 2] * 6, 0.5, seed=2) == ho.mdd(sorted([5, 1, 3, 1, 9, 2] * 6), 0.5, seed=2)
-    assert ho.mdd([1, 0, 2], 0.5) is None and ho.mdd([1, 2], 0.5, draws=1) is None and ho.mdd([1.5, 2], 0.5) is None
+    assert ho.mdd([5, 1, 3, 1, 9, 2] * 6) == ho.mdd(sorted([5, 1, 3, 1, 9, 2] * 6))
+    assert ho.mdd([1, 0, 2]) is None and ho.mdd([1.5, 2]) is None and ho.mdd([True, 2]) is None
 
 
 def test_twin_panel_counts_segments_not_substrings():
@@ -149,3 +152,17 @@ def test_twin_panel_counts_segments_not_substrings():
     rows_ = [mk(0, "A", "ad͡za ula"), mk(1, "A", "iri"), mk(2, "B", "azːa"), mk(3, "B", "ama"), mk(4, "C", "azˤːa za"), mk(5, "C", "olo")]
     sel, st = tw.build_twin(rows_, "z", ["zˤ"])
     assert [r["filename"] for r in sel] == ["g2"] and st["plain_tokens"] == 1    # d͡z is not z; the geminate zː is; zˤː excludes its row
+
+
+# ---- regressions from the final review (2026-12-11)
+def test_gate_needs_twin_speakers_the_right_identity_rule_and_a_positive_mdd():
+    e = entry(); e["evidence"]["twin_panel"]["speakers"] = 1
+    assert ho.gate(e, CAL)["reasons"] == ["plain-twin speakers 1 < 20"]
+    e = entry(); e["evidence"]["identity"]["segment"] = "sˤ"
+    assert "not for 'zˤ'" in ho.gate(e, CAL)["reasons"][0]
+    for bad in (0.0, -0.1, True, "0.1"):
+        e = entry(); e["evidence"]["mdd"] = bad
+        assert ho.gate(e, CAL)["status"] == "INCONCLUSIVE"
+    e = entry(); e["evidence"]["exposure"]["corpora"]["parent_training"]["hits"]["zˤ"] = None
+    assert "is not a number" in ho.gate(e, CAL)["reasons"][0]
+    assert ho.gate(entry(), CAL)["acknowledged_neighbours"] == ["sˤ"]

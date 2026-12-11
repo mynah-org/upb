@@ -18,12 +18,23 @@ every reason listed:
   no equivalence from an interval containing zero: ACCESSIBLE needs the upper bound of the paired gap interval to be
                 below `max_gap`; an interval that merely contains zero gives NOT_ESTABLISHED.
 
-Statuses: INCONCLUSIVE (measurement) | DONOR_DEGRADED | ACCESSIBLE | REDUCED (lower bound of the gap above
-`max_gap`) | NOT_ESTABLISHED."""
+  something to access: a contrast the donor cell itself does not show (recall minus false alarm below `min_donor_net`)
+                cannot be "accessible": NOT_ACQUIRED; a cell that marks its plain twins (false alarm above
+                `max_cell_false_alarm`) is INCONCLUSIVE; every number must be finite, every cell must have at least
+                `min_cell_tokens` marked and plain tokens, and the interval must be ordered and contain the point gap.
+
+Statuses: INCONCLUSIVE (measurement) | DONOR_DEGRADED | NOT_ACQUIRED | ACCESSIBLE | REDUCED (lower bound of the gap
+above `max_gap`) | NOT_ESTABLISHED."""
 from __future__ import annotations
 
+import math
+
 DEFAULTS = {"max_gap": 0.10, "max_donor_drop": 0.10, "min_drift_tokens": 30, "max_drift_false_alarm": 0.10, "min_drift_recall": 0.80,
-            "min_similarity_margin": 0.05}
+            "min_similarity_margin": 0.05, "min_host_similarity": 0.25, "min_cell_tokens": 30, "min_donor_net": 0.30, "max_cell_false_alarm": 0.20}
+
+
+def _num(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
 def measurement_reasons(drift: dict | None, similarity: dict | None, p: dict) -> list[str]:
@@ -32,14 +43,16 @@ def measurement_reasons(drift: dict | None, similarity: dict | None, p: dict) ->
         out.append("probe validity under the voice / language shift not bounded on real speech")
     else:
         for k, n in (("false_alarm", "n_plain"), ("recall", "n_marked")):
-            if drift.get(k) is None or (drift.get(n) or 0) < p["min_drift_tokens"]:
+            if not _num(drift.get(k)) or not _num(drift.get(n)) or drift[n] < p["min_drift_tokens"]:
                 out.append(f"probe drift: {k} not measured on at least {p['min_drift_tokens']} real tokens")
-        if drift.get("false_alarm") is not None and drift["false_alarm"] > p["max_drift_false_alarm"]:
+        if _num(drift.get("false_alarm")) and drift["false_alarm"] > p["max_drift_false_alarm"]:
             out.append(f"probe false alarm on real host-condition speech {drift['false_alarm']} > {p['max_drift_false_alarm']}")
-        if drift.get("recall") is not None and drift["recall"] < p["min_drift_recall"]:
+        if _num(drift.get("recall")) and drift["recall"] < p["min_drift_recall"]:
             out.append(f"probe recall on real host-condition speech {drift['recall']} < {p['min_drift_recall']}")
-    if not similarity or similarity.get("to_host_prompt") is None or similarity.get("to_donor_speakers") is None:
+    if not similarity or not _num(similarity.get("to_host_prompt")) or not _num(similarity.get("to_donor_speakers")):
         out.append("speaker similarity to the host prompt not measured")
+    elif similarity["to_host_prompt"] < p["min_host_similarity"]:
+        out.append(f"similarity to the host prompt {similarity['to_host_prompt']} below {p['min_host_similarity']}: the host voice is not kept")
     elif similarity["to_host_prompt"] - similarity["to_donor_speakers"] < p["min_similarity_margin"]:
         out.append(f"the host voice is not kept (similarity to the host prompt {similarity['to_host_prompt']}, to donor speakers {similarity['to_donor_speakers']})")
     return out
@@ -50,13 +63,13 @@ def verdict(donor: dict, host: dict, *, gap_ci: list | None, reference_donor: di
     """`donor`, `host`, `reference_donor`: {"recall", "false_alarm", "n_marked", "n_plain"}; `gap_ci`: [low, high] of the
     PAIRED difference donor - host of (recall - false alarm), or of recall when the cells have no plain tokens."""
     p = {**DEFAULTS, **params}
-    net = lambda c: None if c is None or c.get("recall") is None else c["recall"] - (c.get("false_alarm") or 0.0)   # noqa: E731
+    net = lambda c: None if c is None or not _num(c.get("recall")) or not _num(c.get("false_alarm")) else c["recall"] - c["false_alarm"]   # noqa: E731  no false alarm, no net
     out = {"donor": donor, "host": host, "donor_net": net(donor), "host_net": net(host), "gap_ci": gap_ci, "reasons": []}
     for name, c in (("donor", donor), ("host", host)):
-        if c.get("recall") is None or not c.get("n_marked"):
-            out["reasons"].append(f"{name} cell has no scored marked tokens")
-        if c.get("false_alarm") is None or not c.get("n_plain"):
-            out["reasons"].append(f"{name} cell has no twin false alarm")
+        if not _num(c.get("recall")) or not _num(c.get("n_marked")) or c["n_marked"] < p["min_cell_tokens"]:
+            out["reasons"].append(f"{name} cell: recall not measured on at least {p['min_cell_tokens']} marked tokens")
+        if not _num(c.get("false_alarm")) or not _num(c.get("n_plain")) or c["n_plain"] < p["min_cell_tokens"]:
+            out["reasons"].append(f"{name} cell: twin false alarm not measured on at least {p['min_cell_tokens']} plain tokens")
     out["reasons"] += measurement_reasons(drift, similarity, p)
     if out["reasons"]:
         return {**out, "status": "INCONCLUSIVE"}
@@ -66,8 +79,13 @@ def verdict(donor: dict, host: dict, *, gap_ci: list | None, reference_donor: di
     out["donor_drop_vs_reference"] = round(drop, 4)
     if drop > p["max_donor_drop"]:
         return {**out, "status": "DONOR_DEGRADED", "reasons": [f"donor recall minus false alarm fell by {drop:.3f} against its reference: the gap is not read"]}
-    if not gap_ci or len(gap_ci) != 2 or gap_ci[0] is None or gap_ci[1] is None:
-        return {**out, "status": "INCONCLUSIVE", "reasons": ["no paired interval for the donor-host gap"]}
+    if net(donor) < p["min_donor_net"]:
+        return {**out, "status": "NOT_ACQUIRED", "reasons": [f"donor recall minus false alarm {net(donor):.3f} < {p['min_donor_net']}: there is no acquired contrast whose access could be read"]}
+    if host["false_alarm"] > p["max_cell_false_alarm"] or donor["false_alarm"] > p["max_cell_false_alarm"]:
+        return {**out, "status": "INCONCLUSIVE", "reasons": [f"twin false alarm above {p['max_cell_false_alarm']} (donor {donor['false_alarm']}, host {host['false_alarm']}): the cell marks plain tokens too"]}
+    point = net(donor) - net(host)
+    if not gap_ci or len(gap_ci) != 2 or not _num(gap_ci[0]) or not _num(gap_ci[1]) or gap_ci[0] > gap_ci[1] or not gap_ci[0] - 1e-6 <= point <= gap_ci[1] + 1e-6:
+        return {**out, "status": "INCONCLUSIVE", "reasons": [f"no valid paired interval for the donor-host gap (interval {gap_ci}, point {point:.3f})"]}
     if gap_ci[1] < p["max_gap"]:
         return {**out, "status": "ACCESSIBLE"}
     if gap_ci[0] > p["max_gap"]:

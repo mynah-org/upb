@@ -46,3 +46,21 @@ def test_unvalidated_measurement_is_inconclusive_whatever_the_recall(drift, sim,
 def test_missing_interval_is_inconclusive_and_margins_are_parameters():
     assert v(gap_ci=None)["status"] == "INCONCLUSIVE"
     assert v(gap_ci=(-0.05, 0.12), max_gap=0.15)["status"] == "ACCESSIBLE"
+
+
+# ---- regressions from the final review (2026-12-11)
+def test_no_access_verdict_without_an_acquired_contrast_or_with_marked_plain_twins():
+    flat = C(0.06, 0.05)
+    assert v(donor=flat, host=flat, ref=flat, gap_ci=(-0.03, 0.03))["status"] == "NOT_ACQUIRED"
+    r = v(donor=C(0.65, 0.05), host=C(0.98, 0.45), ref=C(0.66, 0.05), gap_ci=(0.04, 0.095))
+    assert r["status"] == "INCONCLUSIVE" and "false alarm above" in r["reasons"][0]
+
+
+def test_intervals_and_numbers_are_validated():
+    assert v(gap_ci=(0.25, 0.05))["status"] == "INCONCLUSIVE"                      # reversed
+    assert v(gap_ci=(0.05, 0.08))["status"] == "INCONCLUSIVE"                      # does not contain the point gap (0.03)
+    assert v(gap_ci=(float("nan"), 0.05))["status"] == "INCONCLUSIVE"
+    assert v(ref={"recall": 0.76, "n_marked": 100})["status"] == "INCONCLUSIVE"    # a reference without a false alarm has no net value
+    assert v(donor={**C(0.75, 0.05), "n_plain": 1})["status"] == "INCONCLUSIVE"
+    assert v(drift={**DRIFT, "recall": float("nan")})["status"] == "INCONCLUSIVE"
+    assert v(sim={"to_host_prompt": 0.15, "to_donor_speakers": 0.05})["status"] == "INCONCLUSIVE"   # a margin over noise is not a kept voice

@@ -150,11 +150,12 @@ def test_out_patch_dose_endpoints_and_norm():
     assert abs(float(cos(half, base[0, 1], dim=0)) - float(cos(half, alt[0, 1], dim=0))) < 1e-3       # half-way on the sphere
 
 
-def test_out_patch_refuses_a_text_whose_substitution_touches_another_segment():
-    enc = make("hybrid_v3")
+def test_out_patch_on_a_plain_segment_leaves_segments_that_contain_its_symbol():
+    enc, ref = make("hybrid_v3"), make("hybrid_v3")
     iv.install(enc, iv.validate({"schema": iv.SCHEMA, "name": "t", "arms": ["hybrid_v3"], "select": {"segments": []}, "out_patch": {"substitute": {"z": "s"}}}), [])
-    with pytest.raises(ValueError):
-        run(enc, ["azˤa"])                                                   # z inside zˤ would become sˤ: not the declared change
+    assert torch.equal(run(enc, ["azˤa"]), run(ref, ["azˤa"]))               # zˤ is not z: nothing substituted, nothing patched
+    got, alt, base = run(enc, ["azˤa za"]), run(ref, ["azˤa sa"]), run(ref, ["azˤa za"])
+    assert torch.equal(got[0, 3], alt[0, 3]) and torch.equal(got[0, :3], base[0, :3])
 
 
 def test_language_override_equals_encoding_with_that_language():
@@ -171,3 +172,41 @@ def test_batch_of_several_texts_matches_single_texts_under_an_intervention():
     both = run(enc, ["azˤa", "ala"])
     one = make("hybrid_v3"); iv.install(one, out_spec(), [])
     assert torch.allclose(both[0, :3], run(one, ["azˤa"])[0], atol=1e-6) and torch.allclose(both[1, :3], run(one, ["ala"])[0], atol=1e-6)
+
+
+# ---- regressions from the final review (2026-12-11)
+def test_one_modifier_of_the_lane_can_be_removed_leaving_length_and_the_interaction_input():
+    enc, ref = make("hybrid_v3"), make("hybrid_v3")
+    iv.install(enc, spec(modifier_feature_scale={"mod_pharyngealized": 0.0}), [])
+    with torch.no_grad():
+        pack = ref.featurize_texts(["zˤː"], ["kab"]); x = pack["features"]
+        a, b = v3.LANES["modifier"]; col = v3.FEATURE_INDEX["mod_pharyngealized"] - a
+        core = ref.additive(torch.cat([x[..., :a], x[..., b:]], -1))
+        lane = torch.sigmoid(ref.mod_gate(core)) * x[..., a:b]
+        lane[..., col] = 0                                                  # only this modifier; mod_long stays
+        inter = ref.inter_out(torch.nn.functional.gelu(ref.inter_in(x), approximate="tanh"))      # reads the UNCHANGED features
+        want = core + ref.mod_scale * (lane @ ref.modifier) + inter
+        got = enc.front(enc.featurize_texts(["zˤː"], ["kab"]))
+        whole = make("hybrid_v3"); iv.install(whole, spec(modifier_scale=0.0), [])
+        assert torch.allclose(got, want, atol=1e-6)
+        assert not torch.allclose(got, whole.front(whole.featurize_texts(["zˤː"], ["kab"])), atol=1e-4)   # the whole-lane operation also removes length
+    with pytest.raises(iv.SpecError):
+        iv.install(make("hybrid_v3"), spec(modifier_feature_scale={"e1_voiced": 0.0}), [])
+
+
+def test_random_vector_survives_a_dtype_change_after_installation():
+    enc = make("hybrid_v3")
+    iv.install(enc, iv.validate({"schema": iv.SCHEMA, "name": "t", "arms": ["hybrid_v3"], "select": {"segments": ["z"]},
+                                 "random_vector": {"seed": 5, "norm_like_feature": "mod_pharyngealized"}}), [])
+    enc = enc.to(torch.float64)                                              # the evaluator moves the encoder after it is built
+    with torch.no_grad():
+        pack = enc.featurize_texts(["aza"], ["kab"]); pack["features"] = pack["features"].double()
+        assert torch.isfinite(enc.front(pack)).all()
+
+
+def test_out_patch_logs_the_patched_positions_per_text():
+    enc, log = make("hybrid_v3"), []
+    iv.install(enc, out_spec(positions="neighbours", radius=1), log)
+    run(enc, ["alazˤala"]); run(enc, ["ala"])
+    out = [e for e in log if "patched" in e]
+    assert [(e["patched"], e["substituted"]) for e in out] == [(2, 1), (0, 0)]

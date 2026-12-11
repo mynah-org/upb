@@ -1,0 +1,15 @@
+{
+ "schema": "upb-intervention/1",
+ "arms": [
+  "hybrid_v3"
+ ],
+ "name": "active_identity_front (the front is recomputed through the intervention arithmetic with factors 1: must be bit-identical to no intervention)",
+ "select": {
+  "segments": [
+   "zˤ"
+  ],
+  "match": "ignore_length"
+ },
+ "modifier_scale": 1.0,
+ "interaction_scale": 1.0
+}

@@ -30,16 +30,22 @@ step inventory_train env PYTHONPATH="$G" python3 "$V/inventory.py" "$O/inventory
 PAIRS="zˤ|z sˤ|s tˤ|t ðˤ|ð rˤ|r q|k ħ|h ħ|χ ʕ|ħ ʕ|ʁ"
 step shuf_audit_eval env PYTHONPATH="$G" python3 "$N/shuffle_audit.py" audit "$O/shuffle_map_parent.json" "$O/inventory_kab_eval.json" "$O/shuffle_audit_eval.json" $PAIRS
 step shuf_audit_train env PYTHONPATH="$G" python3 "$N/shuffle_audit.py" audit "$O/shuffle_map_parent.json" "$O/inventory_kab_train.json" "$O/shuffle_audit_train.json" $PAIRS
-step shuf_extend_consistent env PYTHONPATH="$G" python3 "$N/shuffle_audit.py" extend "$O/shuffle_map_parent.json" "$O/inventory_kab_train.json" consistent 20261211 "$O/shuffle_map_consistent.json"
-step shuf_extend_scrambled env PYTHONPATH="$G" python3 "$N/shuffle_audit.py" extend "$O/shuffle_map_parent.json" "$O/inventory_kab_train.json" scrambled 20261211 "$O/shuffle_map_scrambled.json"
+# the extension covers every corpus an arm would see (training AND evaluation); a map with collisions is written
+# only with the explicit flag and its report says so (rc 3 without the flag is a finding to read, not a tool failure)
+INVS="$O/inventory_kab_train.json,$O/inventory_kab_eval.json"
+step shuf_extend_consistent env PYTHONPATH="$G" python3 "$N/shuffle_audit.py" extend "$O/shuffle_map_parent.json" "$INVS" consistent 20261211 "$O/shuffle_map_consistent.json" --allow-collisions
+step shuf_extend_scrambled env PYTHONPATH="$G" python3 "$N/shuffle_audit.py" extend "$O/shuffle_map_parent.json" "$INVS" scrambled 20261211 "$O/shuffle_map_scrambled.json" --allow-collisions
 # 3. real checkpoints: the interventions install, select and stay local (encoder only)
 SPECS=$(ls "$V"/specs/*.json)
-step compat_hybrid "$STAGE/cpu.sh" "$V/ckpt_compat.py" "$R9/v2" "$HYB" "$PANEL" "$O/compat_hybrid.json" $SPECS
-step compat_flat "$STAGE/cpu.sh" "$V/ckpt_compat.py" "$R9/v2" "$FLAT" "$PANEL" "$O/compat_flat.json" $SPECS
-step compat_shuffled "$STAGE/cpu.sh" "$V/ckpt_compat.py" "$R9/v2" "$SHUFA" "$PANEL" "$O/compat_shuffled.json" "$V/specs/null.json"
-# 4. derivation tools on a real checkpoint: a head equal to the checkpoint's own must give a COMPLETE proof
-step head_extract "$STAGE/cpu.sh" "$V/extract_head.py" "$HYB" raw "$O/head_own_raw.pt"
-step derive_eos_selftest "$STAGE/cpu.sh" "$N/derive_eos_ckpt.py" "$(dirname "$HYB")" 1000 "$O/derive_eos_selftest/train" "$O/head_own_raw.pt" raw
+TEXTS="$PANEL,$R9/panels/acq/kab_eval.jsonl"                             # zˤ rows and ordinary rows (plain z among them)
+step compat_hybrid "$STAGE/cpu.sh" "$V/ckpt_compat.py" "$R9/v2" "$HYB" "$TEXTS" "$O/compat_hybrid.json" $SPECS
+step compat_flat "$STAGE/cpu.sh" "$V/ckpt_compat.py" "$R9/v2" "$FLAT" "$TEXTS" "$O/compat_flat.json" $SPECS
+step compat_shuffled "$STAGE/cpu.sh" "$V/ckpt_compat.py" "$R9/v2" "$SHUFA" "$TEXTS" "$O/compat_shuffled.json" "$V/specs/null.json"
+# 4. derivation tools on a real checkpoint: a head that DIFFERS from the checkpoint's (bias + 1) must be written as
+#    given, with every other entry of the checkpoint proved equal
+step head_extract "$STAGE/cpu.sh" "$V/extract_head.py" "$HYB" raw "$O/head_raw_bias_plus1.pt" 1.0
+step derive_eos_selftest "$STAGE/cpu.sh" "$N/derive_eos_ckpt.py" "$(dirname "$HYB")" 1000 "$O/derive_eos_selftest/train" "$O/head_raw_bias_plus1.pt" raw
+step derive_eos_bias_changed python3 -c "import json,sys; d=json.load(open(sys.argv[1])); r=d['replaced']; sys.exit(0 if d['status']=='COMPLETE' and d['head_written_as_given'] and abs(r['bias_new']-r['bias_old']-1.0)<1e-4 else 4)" "$O/derive_eos_selftest/train/derivation.json"
 step derive_shuffle_selftest "$STAGE/cpu.sh" "$N/derive_shuffle_ckpt.py" derive "$(dirname "$SHUFP")" 8000 "$O/derive_shuffle_consistent/train" "$O/shuffle_map_consistent.json"
 # 5. recogniser-side identity features on an existing readout (generated tokens; the real-speech calibration is a later step)
 step identity_extract "$STAGE/cpu.sh" "$N/identity_extract.py" "$R9/runs/XZ2/HYBRID-XZ/kab_tokens.jsonl" "$R9/runs/XZ2/HYBRID-XZ/kab/wav" "$O/identity_tokens_hybrid_xz.jsonl" --condition generated

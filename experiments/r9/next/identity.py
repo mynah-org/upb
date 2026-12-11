@@ -24,6 +24,14 @@ audio is codec output): `calibrate` returns the threshold, the recall on real ta
 distractors scored AS IF they were the target, and a gate. A gate that does not pass makes every identity statement
 INCONCLUSIVE; nothing is judged with an unvalidated rule.
 
+Two limits of the calibration as it stands (final review, 2026-12-11), to be removed before any identity number is
+quoted: (1) the threshold is fitted and read on the same real tokens (one parameter; the per-condition gates are
+in-sample, so a held-out split of the real tokens is needed for the quoted rates); (2) a real distractor token must be
+scored AS IF it were the target, i.e. from an export in which the scorer aligned the recording against a transcript
+with the distractor replaced by the target at that position, because that is what happens to a generated token whose
+consonant is wrong. An export aligned with the true transcript overestimates rejection. `calibrate` cannot see which
+export it was given: the caller records it (`as_if_target_alignment`) and `cells` refuses a calibration without it.
+
 Reported for generated tokens: the four cells marked x identity, recall under the probe alone and under probe AND
 identity, never one number only."""
 from __future__ import annotations
@@ -83,8 +91,10 @@ def local_error(ops: list[tuple[str, str | None]], j: int, radius: int = 3) -> f
 
 
 def class_scores(max_post: dict, classes: dict) -> dict:
-    """Window score of each class = sum over its recogniser symbols of the symbol's maximum posterior in the window."""
-    return {name: sum(float(max_post.get(s, 0.0)) for s in syms) for name, syms in classes.items()}
+    """Window score of each class = the LARGEST of its recogniser symbols' maximum posteriors in the window (in [0, 1]
+    whatever the size of the class; a sum of per-symbol maxima taken at different frames could exceed 1 and favour
+    classes with more symbols)."""
+    return {name: max((float(max_post.get(s, 0.0)) for s in syms), default=0.0) for name, syms in classes.items()}
 
 
 def decide(token: dict, target: str, classes: dict, tau: float, max_word_error: float = 0.5) -> dict:
@@ -96,7 +106,8 @@ def decide(token: dict, target: str, classes: dict, tau: float, max_word_error: 
     rival = max((k for k in sc if k != target), key=lambda k: sc[k], default=None)
     w_ok = sc[target] >= tau and (rival is None or sc[target] > sc[rival])
     d_ok = token["decode_op"] in ("match", "sub") and token.get("decode_symbol") in classes[target]      # a "match" on a symbol outside the class is not accepted either
-    return {"window_ok": w_ok, "decode_ok": d_ok, "identity": bool(w_ok and d_ok), "rival": rival if not w_ok else None,
+    heard = None if (w_ok and d_ok) else (rival if not w_ok else ("deleted" if token["decode_op"] == "del" else f"decoded:{token.get('decode_symbol')}"))
+    return {"window_ok": w_ok, "decode_ok": d_ok, "identity": bool(w_ok and d_ok), "rival": heard,
             "word_garbled": None if token.get("word_error") is None else token["word_error"] > max_word_error}
 
 
@@ -115,7 +126,8 @@ def auc(pos: list[float], neg: list[float]) -> float | None:
 
 
 def calibrate(real: list[dict], target: str, classes: dict, *, required_distractors: list[str], min_recall: float = 0.85,
-              min_rejection: float = 0.85, min_auc: float = 0.85, min_tokens: int = 20, conditions: tuple = ("original", "copy_synthesis")) -> dict:
+              min_rejection: float = 0.85, min_auc: float = 0.85, min_tokens: int = 20, max_unread_share: float = 0.15,
+              decode_recall_tolerance: float = 0.05, conditions: tuple = ("original", "copy_synthesis")) -> dict:
     """`real`: tokens of REAL recordings: the token fields of `decide` plus "truth" (the class the speaker produced:
     a key of `classes`) and "condition". The threshold is the largest value that keeps `min_recall` of the real
     target tokens (window score), chosen on the POOLED conditions; recall, rejection of each distractor class and the
@@ -124,7 +136,7 @@ def calibrate(real: list[dict], target: str, classes: dict, *, required_distract
     classes and the voiceless twin); each needs `min_tokens` READ tokens per condition. A token without a reading is
     neither a recall nor a rejection: it is counted apart, and too few read tokens fail the gate.
     -> {"status": "validated" | "rejected" | "not_tested", "tau", "per_condition", "reasons"}."""
-    tgt = [t for t in real if t["truth"] == target and t.get("max_post") is not None]
+    tgt = [t for t in real if t["truth"] == target and t.get("condition") in conditions and t.get("max_post") is not None and t.get("decode_op") is not None]
     if len(tgt) < min_tokens:
         return {"status": "not_tested", "tau": None, "per_condition": {}, "reasons": [f"{len(tgt)} real target tokens < {min_tokens}"]}
     scores = sorted((class_scores(t["max_post"], classes)[target] for t in tgt), reverse=True)
@@ -136,8 +148,9 @@ def calibrate(real: list[dict], target: str, classes: dict, *, required_distract
         pos = [t for t in sub if t["truth"] == target]
         neg = [t for t in sub if t["truth"] != target]
         short = [c for c in required_distractors if sum(t["truth"] == c for t in neg) < min_tokens]
-        if len(pos) < min_tokens or short:
-            reasons.append(f"{cond}: {len(pos)} read target tokens, required distractor classes with fewer than {min_tokens} read tokens: {short}")
+        unread_share = (len(allc) - len(sub)) / len(allc) if allc else 1.0
+        if len(pos) < min_tokens or short or unread_share > max_unread_share:
+            reasons.append(f"{cond}: {len(pos)} read target tokens, required distractor classes with fewer than {min_tokens} read tokens: {short}, unread share {unread_share:.3f} (limit {max_unread_share})")
             per[cond] = {"n_target": len(pos), "n_distractor": len(neg), "unread": len(allc) - len(sub)}
             continue
         dec = lambda t: decide(t, target, classes, tau)["identity"]        # noqa: E731
@@ -150,7 +163,7 @@ def calibrate(real: list[dict], target: str, classes: dict, *, required_distract
                 [class_scores(t["max_post"], classes)[target] for t in neg if t.get("max_post") is not None])
         per[cond] = {"n_target": len(pos), "n_distractor": len(neg), "unread": len(allc) - len(sub), "recall": round(rec, 4),
                      "auc_window_score": None if a is None else round(a, 4), "rejection": by}
-        if rec < min_recall - 0.05:                                         # the decode reading may cost a little recall beyond the window threshold
+        if rec < min_recall - decode_recall_tolerance:                      # the threshold keeps min_recall on the WINDOW score; the decode reading may cost up to the stated tolerance more
             reasons.append(f"{cond}: recall {rec:.3f}")
         if a is None or a < min_auc:
             reasons.append(f"{cond}: AUC {a}")
@@ -160,7 +173,7 @@ def calibrate(real: list[dict], target: str, classes: dict, *, required_distract
     if not required_distractors or target in required_distractors or any(c not in classes for c in required_distractors):
         reasons.append(f"required_distractors must name classes other than the target: {required_distractors}")
     return {"status": "rejected" if reasons else "validated", "tau": tau, "per_condition": per, "reasons": reasons, "target": target,
-            "required_distractors": list(required_distractors),
+            "required_distractors": list(required_distractors), "threshold_fitted_in_sample": True,
             "thresholds": {"min_recall": min_recall, "min_rejection": min_rejection, "min_auc": min_auc, "min_tokens": min_tokens}}
 
 
@@ -170,6 +183,8 @@ def cells(tokens: list[dict], calibration: dict, target: str, classes: dict) -> 
     (over all expected tokens: an unscored token is not a realised one) and the rivals of the marked-but-other cell."""
     if calibration.get("status") != "validated":
         return {"status": "INCONCLUSIVE", "reason": f"identity rule {calibration.get('status')}: {calibration.get('reasons')}", "n": len(tokens)}
+    if calibration.get("as_if_target_alignment") is not True:
+        return {"status": "INCONCLUSIVE", "reason": "the calibration does not record that distractors were aligned as the target", "n": len(tokens)}
     out = Counter()
     rivals = Counter()
     garbled = 0

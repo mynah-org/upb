@@ -3,12 +3,14 @@
  "arms": [
   "hybrid_v3"
  ],
- "name": "zx_modifier_lane_zero (1a: the gated modifier-lane contribution only)",
+ "name": "zx_modifier_lane_zero (1a: the gated contribution of the pharyngeal modifier in the modifier lane only; length and the interaction input untouched)",
  "select": {
   "segments": [
    "zˤ"
   ],
   "match": "ignore_length"
  },
- "modifier_scale": 0.0
+ "modifier_feature_scale": {
+  "mod_pharyngealized": 0.0
+ }
 }

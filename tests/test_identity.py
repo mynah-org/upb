@@ -61,6 +61,7 @@ def test_decide_needs_both_readings():
     assert d(tok(z=0.8))["identity"] is True
     assert d(tok(z=0.2))["identity"] is False                             # below the threshold
     assert d(tok(z=0.5, s=0.6)) == {"window_ok": False, "decode_ok": True, "identity": False, "rival": "s", "word_garbled": False}
+    assert d(tok(z=0.8, op="sub", sym="s"))["rival"] == "decoded:s" and d(tok(z=0.8, op="del", sym=None))["rival"] == "deleted"
     assert d(tok(z=0.8, op="sub", sym="s"))["identity"] is False          # the decoder heard another consonant
     assert d(tok(z=0.8, op="del", sym=None))["identity"] is False
     assert d(tok(z=0.8, we=0.75))["word_garbled"] is True
@@ -102,7 +103,7 @@ def test_calibration_fails_closed():
 
 
 def test_cells_and_both_recalls():
-    c = idn.calibrate(real(), "z", CLASSES, required_distractors=["s"])
+    c = {**idn.calibrate(real(), "z", CLASSES, required_distractors=["s"]), "as_if_target_alignment": True}
     toks = [tok(z=0.9, marked=True), tok(z=0.9, marked=True), tok(z=0.0, s=0.9, op="sub", sym="s", marked=True), tok(z=0.9, marked=False),
             tok(z=0.0, dh=0.7, op="sub", sym="ð", marked=False), tok(z=0.9, marked=None), {"max_post": None, "decode_op": None, "marked": True}]
     r = idn.cells(toks, c, "z", CLASSES)
@@ -150,3 +151,36 @@ def test_threshold_is_the_largest_that_keeps_the_required_share():
     c = idn.calibrate(r, "z", CLASSES, required_distractors=["s"], min_recall=0.85, min_auc=0.0)
     kept = sum(t["truth"] == "z" and t["max_post"]["z"] >= c["tau"] for t in r)
     assert c["tau"] == 0.08 and kept == 85                                                    # exactly ceil(.85 * 100); one step lower would keep 86, one higher 84
+
+
+# ---- regressions from the final review (2026-12-11)
+def test_class_score_is_bounded_whatever_the_size_of_the_class():
+    sc = idn.class_scores({"ð": 0.6, "d": 0.6, "z": 0.9}, CLASSES)
+    assert sc["ð"] == 0.6 and sc["z"] == 0.9 and sc["vowel"] == 0.0                # two symbols at 0.6 do not beat one at 0.9
+    assert idn.decide({"max_post": {"ð": 0.6, "d": 0.6, "z": 0.9}, "decode_op": "match", "decode_symbol": "z", "word_error": 0}, "z", CLASSES, 0.3)["identity"] is True
+
+
+def test_too_many_unread_tokens_fail_the_calibration():
+    r = real()
+    r += [{"max_post": None, "decode_op": None, "truth": "z", "condition": "copy_synthesis"} for _ in range(40)]   # a third of the condition could not be read
+    c = idn.calibrate(r, "z", CLASSES, required_distractors=["s"])
+    assert c["status"] == "rejected" and "unread share" in c["reasons"][0]
+    assert idn.calibrate(r, "z", CLASSES, required_distractors=["s"], max_unread_share=0.5)["status"] == "validated"
+
+
+def test_cells_refuse_a_calibration_without_as_if_target_alignment():
+    c = idn.calibrate(real(), "z", CLASSES, required_distractors=["s"])
+    assert c["status"] == "validated" and c["threshold_fitted_in_sample"] is True
+    assert idn.cells([tok(z=0.9, marked=True)], c, "z", CLASSES)["status"] == "INCONCLUSIVE"
+
+
+def test_a_rejected_rule_is_never_used_even_when_the_alignment_is_recorded():
+    c = {**idn.calibrate(real(bad_copy=True), "z", CLASSES, required_distractors=["s"]), "as_if_target_alignment": True}
+    assert c["status"] == "rejected" and idn.cells([tok(z=0.9, marked=True)], c, "z", CLASSES)["status"] == "INCONCLUSIVE"
+
+
+def test_every_condition_needs_its_own_target_tokens():
+    r = [t for t in real() if not (t["condition"] == "copy_synthesis" and t["truth"] == "z")]
+    r += [tok(z=0.8, truth="z", condition="copy_synthesis") for _ in range(5)]            # 5 targets in one condition, distractors plentiful
+    c = idn.calibrate(r, "z", CLASSES, required_distractors=["s"])
+    assert c["status"] == "rejected" and c["reasons"][0].startswith("copy_synthesis: 5 read target tokens")

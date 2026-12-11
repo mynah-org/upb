@@ -28,13 +28,19 @@ def compare(served: dict, traces: dict, index: list[dict], logits_of, threshold:
         if frames != rec["frames"] or fired == rec["hit_max_frames"]:
             problems.append(f"{k[1]}: replay stops at {frames} (fired {fired}), served {rec['frames']} (cap {rec['hit_max_frames']})"); continue
         n += 1
-    return {"schema": "upb-eos-dump-parity/1", "status": "COMPLETE" if served and not problems else "FAILED", "served_records": len(served), "matching": n, "problems": problems[:20]}
+    stopped = sum(not r["hit_max_frames"] for r in served.values())
+    if served and not stopped:
+        problems.append("no served recording stopped before the frame cap: the replay of a real stop was not exercised")
+    return {"schema": "upb-eos-dump-parity/1", "status": "COMPLETE" if served and not problems else "FAILED", "served_records": len(served), "matching": n,
+            "served_stopped_before_cap": stopped, "problems": problems[:20]}
 
 
 def main(argv):
     import numpy as np
     sd, dd, out = argv[:3]
     res = json.load(open(os.path.join(sd, "results.json"), encoding="utf-8"))
+    if res.get("status") != "COMPLETE":
+        print(f"the served run is {res.get('status')}", file=sys.stderr); return 4
     key = lambda r: (r["condition"], r["filename"], r["seed"])                 # noqa: E731
     served = {key(r): r for r in res["records"]}
     traces = {key(t): t["eos"] for t in map(json.loads, open(os.path.join(sd, "eos_traces.jsonl"), encoding="utf-8"))}

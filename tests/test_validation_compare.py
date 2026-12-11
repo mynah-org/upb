@@ -49,7 +49,23 @@ def test_effect_requires_locality_and_a_real_change(tmp_path):
     assert ic.effect(base, none, rec({"azˤa": 1, "ala": 0}))["status"] == "FAILED"            # the intervention did not reach the output
     assert ic.effect(base, good, rec({"azˤa": 1}))["status"] == "FAILED"                       # a text the launcher never encoded
     assert ic.effect(base, good, rec({"azˤa": 1, "ala": 0}, null=True))["status"] == "FAILED"
-    assert ic.effect(base, leak, rec({"azˤa": 1, "ala": 0}, spec={"out_patch": {}}))["status"] == "COMPLETE"   # no per-text selection for the output site
+    assert ic.effect(base, leak, rec({"azˤa": 1, "ala": 0}, spec={"out_patch": {}}))["status"] == "FAILED"     # the output site is local too: "ala" has no patched position
+    assert ic.effect(base, leak, rec({"azˤa": 1, "ala": 0}, spec={"language": None}))["status"] == "COMPLETE"   # a language override touches every recording
+    patched = rec({"azˤa": 0, "ala": 0}, spec={"out_patch": {}}); patched["texts"][hashlib.sha256("azˤa".encode()).hexdigest()]["patched"] = 2
+    r = ic.effect(base, good, patched)
+    assert r["status"] == "COMPLETE" and r["changed"] == 1 and r["untouched_verified_identical"] == 1
+
+
+def test_effect_needs_untouched_recordings_and_never_counts_a_missing_file_as_a_change(tmp_path):
+    base = ic.load(run(tmp_path, "a", [("azˤa", b"xx"), ("izˤi", b"yy")]))
+    both = ic.load(run(tmp_path, "b", [("azˤa", b"xz"), ("izˤi", b"yz")], result="results.intervened.json"))
+    r = ic.effect(base, both, rec({"azˤa": 1, "izˤi": 1}))
+    assert r["status"] == "FAILED" and "untouched recordings" in r["problems"][0]              # every row touched: locality was not tested
+    d = run(tmp_path, "c", [("azˤa", b"xz"), ("ala", b"yy")], result="results.intervened.json")
+    os.remove(os.path.join(d, "wav", "0.wav"))
+    base2 = ic.load(run(tmp_path, "a2", [("azˤa", b"xx"), ("ala", b"yy")]))
+    r = ic.effect(base2, ic.load(d), rec({"azˤa": 1, "ala": 0}))
+    assert r["status"] == "FAILED" and r["changed"] == 0 and "missing" in r["problems"][0]
 
 
 def test_dump_parity_checks_prefix_and_stop():
@@ -63,5 +79,10 @@ def test_dump_parity_checks_prefix_and_stop():
     assert dc.compare({k: {"frames": 2, "hit_max_frames": False}}, {k: [-5.0, -4.0, -3.0]}, idx, lambda r: lg, -1.0, 1, 240)["status"] == "FAILED"
     assert dc.compare(served, {k: [-5.0]}, [], lambda r: lg, -1.0, 1, 240)["problems"] == ["f0: not in the dump"]
     capped = {k: {"frames": 3, "hit_max_frames": True}}
-    assert dc.compare(capped, {k: [-5.0, -4.0, -3.0]}, idx, lambda r: [-5.0, -4.0, -3.0, -6.0], -1.0, 1, 3)["status"] == "COMPLETE"   # served cap = replay never fires within the cap
+    only_capped = dc.compare(capped, {k: [-5.0, -4.0, -3.0]}, idx, lambda r: [-5.0, -4.0, -3.0, -6.0], -1.0, 1, 3)
+    assert only_capped["matching"] == 1 and only_capped["status"] == "FAILED" and "no served recording stopped" in only_capped["problems"][0]
+    k2 = ("c", "f1", 11)                                                     # a capped and a stopped recording: both replayed
+    two = dc.compare({k: {"frames": 6, "hit_max_frames": True}, k2: {"frames": 3, "hit_max_frames": False}}, {k: [-5.0] * 6, k2: [-5.0, -4.0, -3.0, -0.5]},
+                     idx + [{"condition": "c", "filename": "f1", "seed": 11, "file": "y"}], lambda r: [-5.0] * 8 if r["file"] == "x" else lg, -1.0, 1, 6)
+    assert two["status"] == "COMPLETE" and two["served_stopped_before_cap"] == 1
     assert dc.compare({}, {}, idx, lambda r: lg, -1.0, 1, 240)["status"] == "FAILED"

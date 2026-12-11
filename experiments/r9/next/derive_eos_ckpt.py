@@ -60,9 +60,14 @@ def tree_diff(a, b, allowed: set, path: tuple = (), tensor_equal=None) -> list[s
     if tensor_equal is None:
         import torch
         tensor_equal = lambda x, y: x.dtype == y.dtype and x.shape == y.shape and bool(torch.equal(x, y))      # noqa: E731
-    is_tensor = lambda x: hasattr(x, "shape") and hasattr(x, "dtype")       # noqa: E731
+    is_tensor = lambda x: hasattr(x, "shape") and hasattr(x, "dtype")       # noqa: E731  torch tensors AND numpy arrays (random-generator states)
     if is_tensor(a) or is_tensor(b):
-        return [] if is_tensor(a) and is_tensor(b) and tensor_equal(a, b) else [name]
+        if not (is_tensor(a) and is_tensor(b)) or type(a) is not type(b):
+            return [name]
+        if type(a).__module__.split(".")[0] == "numpy":                     # not a torch tensor: compared by numpy, never handed to torch.equal
+            import numpy as np
+            return [] if a.dtype == b.dtype and a.shape == b.shape and bool(np.array_equal(a, b)) else [name]
+        return [] if tensor_equal(a, b) else [name]
     if type(a) is not type(b):
         return [name + " (type)"]
     if isinstance(a, dict):
