@@ -892,6 +892,82 @@ add("NFQ-18", NFQ, "section 3 (cross-tool)", "LOW", "queue / ops", "Cross-tool i
     "CONFIRMED", [W2], "Read: confirmed. The two live queue editors now fsync the directory (" + "9a4741e" + "); the cutover point is covered by the deployment procedure's stop-the-world (no job runs across the installation); the heartbeat field is open.", "9a4741e")
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# Morning of 2026-12-11: failed evaluations of the night, their recovery, and the independent review of the recovery
+NEL = "Neon evaluation-loader review"
+TX, TE = "tests/test_xz_table.py::", "tests/test_eval_contract_check.py::"
+add("OWN-39", OWN, "queue dgx1r9x, 05:15-05:46 UTC", "HIGH", "readout", "Stage C6ZA: the six evaluations of the two revision-5 atomic checkpoints (four standard readouts, two held-out panels) were refused by the evaluator "
+    "(CONTRACT_VIOLATION: it imports the revision-3 upbn package next to itself; the training record holds the revision-5 encoder hash). The refusal is correct; the entry generator "
+    "(make_overnight4_entries.py) queued revision-5 checkpoints on the revision-3 import path and no smoke exercised the EVALUATION of a revision-5 checkpoint. Harness defect, not a trainer defect; "
+    "both trainings completed and their checkpoints are unchanged.",
+    "PATCHED", [], "Read from the runs' process logs. Recovery without touching the evaluator or the checkpoints: an import root (evalroots/v5: neon_cpe -> the default root's package, upbn -> v5/upbn) "
+    "passed with the evaluator's own --cpe-root; the evaluator's source-identity check then compares the imported files with the training record. End-to-end smokes on both checkpoints "
+    "(runs/AUDIT-EVIDENCE/atomeval_smoke_{A4K,XZ}, 8 rows, real generation): every evaluator check PASS, sources = training record = v5 package, checkpoint hash identical before / after / index, "
+    "vocabulary 257 / 255 rows, language schema, inference configuration equal to the reference readout; rechecked with the stricter check after the review (atomeval_smoke_*_recheck_r2.json) and with the "
+    "cross-arm check (atomeval_cross_SMOKE.json: unknown-row count of the held-out arm minus the seen arm = zˤ tokens on each of 8 rows, 2 of them holding zˤ). The six failed entries stay FAILED in the queue; "
+    "their partial directories were moved to runs/_moved_aside/*.contract_violation_20261211T0616Z. Not VERIFIED until the full readouts and their cross checks have run.",
+    "aa925e6, 4a8a57b", [TE + "test_a_consistent_run_passes_for_a_seen_and_for_a_held_out_arm", TE + "test_each_departure_from_the_training_record_fails_its_own_check",
+                          TE + "test_cross_arm_unknown_count_equals_the_held_out_tokens_row_by_row"])
+add("OWN-40", OWN, "queues dgx1r9x / dgx2r9z, R10p-XZ-*", "HIGH", "readout", "Held-out zˤ panel: 13 readouts ended SCORING_FAILED with 46 of 146 rows generated. The panel file was passed as the evaluator's whole manifest and "
+    "the evaluator takes a row's prompt from a same-speaker row of the manifest with another recording and text: 100 rows (123 speakers in 146 rows) had none inside the panel. The wrapper's completeness "
+    "check (one recording per panel row) failed the runs, as designed. Harness defect (panel construction), found by the gate; no number of the 46 rows was reported as the panel's result.",
+    "PATCHED", [], "Read from the runs' contracts (rows.skipped.no_independent_mate = 100). In the whole evaluation manifest every one of the 146 rows has an independent same-speaker recording, and one whose text "
+    "does not hold zˤ. Replacement panel, declared as such (build_xz_panel2.py -> panels/acq_xz/kab_zx2.jsonl: 146 rows, 151 tokens, 0 left out, 0 prompts holding the segment; the first panel and its 13 "
+    "failed entries are kept). Completeness is not relaxed (and is stricter since 4a8a57b). The 46 generated rows are read separately as a partial, declared readout (summaries/morning_20261211/"
+    "xz46_table.*): their prompts are other panel rows, i.e. they HOLD zˤ spoken by the same speaker, so the 46-row numbers are not comparable with the replacement panel's.",
+    "aa925e6, 4a8a57b", [TX + "test_replacement_panel_takes_prompts_from_the_whole_manifest_and_marks_prompts_holding_the_segment"])
+add("OWN-41", OWN, "comparison of the two workers, 2026-12-11", "MEDIUM", "readout", "The Kabyle probe scorer differs between the workers (kab_probe_score.py: sha c9eca6c9 on worker 1, 51e2df00 on worker 2). Same scoring core "
+    "(score, judged = score > 0); worker 2's token export is the older one (no file / spans / position records), so readouts scored there have no coverage and no tail verdict, and the held-out table prints "
+    "'coverage: not available' for them.",
+    "CONFIRMED", [], "Diff of the two files read: the differences are in the export only. Not installed on worker 2 (a readout tool is not replaced without its own evidence).",
+    mitigation="Every system of the replacement held-out panel is generated and scored on worker 1 (peer checkpoints copied box to box and verified against their index). Standard readouts scored on worker 2 "
+               "are read for rates only; coverage statements are restricted to worker 1's exports.")
+add("OWN-42", OWN, "own analysis, 2026-12-11", "LOW", "readout", "threshold_replay.py (new, EOS screening): its 'early' column compared the first crossing with the reference recording's length; the references carry "
+    "leading / trailing silence, so the served rule itself scored 100-160 of 551 items as early.", "PATCHED", [], "Seen in the first output, before any use: the column is now documented as NOT a truncation "
+    "estimate; only 'never' (exact) and 'late' are read.", "aa925e6")
+add("NEL-01", NEL, "finding 1", "HIGH", "check", "The loader smoke takes 8 rows of the standard panel: a slice without zˤ would fail the held-out arm's smoke falsely and would pass the seen arm's without exercising zˤ.",
+    "PATCHED", [], "Verified on the smokes that had already run: the fixed slice holds 2 rows with zˤ (the selection is deterministic), both smokes ran on the same 8 rows. The scenario is real for another "
+    "slice; the cross-arm check now requires rows holding the segment and is run on the smokes and, as queue entries, on the 200 standard rows and the 146 panel rows.", "4a8a57b",
+    [TE + "test_cross_arm_unknown_count_equals_the_held_out_tokens_row_by_row"])
+add("NEL-02", NEL, "finding 2", "HIGH", "check", "eval_contract_check.py: a self-comparison (held-out segment against the same configuration file), any() over rows for the added segments, checks skipped when a "
+    "configuration key is missing, the six evaluator checks not required to be present, evaluator file and weights not checked, unit tests on a drifted fixture.",
+    "PATCHED", [], "Read: confirmed. Corrected: six checks required, evaluator file equal to the reference's, vocabulary keys required for the atomic arm, ALL rows of the smoke slice on their own rows, "
+    "weights recorded, cross-arm check; fixture aligned with the real schema and six new negative cases. The self-comparison stays as a consistency line; the discriminating evidence is the cross-arm check. "
+    "Not read from the checkpoint file itself (that needs the 4.7 GiB load): the evaluator's recorded row count and per-recording unknown counts are used.", "4a8a57b",
+    [TE + "test_each_departure_from_the_training_record_fails_its_own_check"])
+add("NEL-03", NEL, "finding 3", "MEDIUM", "readout", "v2/run_eval.sh lists the revision-3 upbn files in preserve/source_hashes.sha256 also when the evaluator ran through another import root.",
+    "CONFIRMED", [], "Read: confirmed. The wrapper is shared by every readout and is not changed today.",
+    mitigation="Each atomic readout records the import root's files in import_root_hashes.sha256; the authoritative record is the evaluator's own contract (gen/results.json: contract.sources), which holds the "
+               "hashes of the files actually imported.")
+add("NEL-04", NEL, "finding 4", "HIGH", "readout", "run_xz_eval.sh reused any existing kab/results.json: a retry after a refusal skipped generation, and a retry with another panel / checkpoint / weights could "
+    "score the old audio under new provenance.", "PATCHED", [], "Read: confirmed (no such retry had happened: every output directory of the replacement panel is new). A generation is reused only if it is "
+    "complete and is this panel and this checkpoint by hash; otherwise it is moved aside and regenerated; new entries refuse an existing output directory.", "4a8a57b",
+    [TX + "test_run_check_refuses_foreign_stale_empty_and_partly_scored_readouts"])
+add("NEL-05", NEL, "finding 5", "HIGH", "readout", "run_xz_eval.sh called a readout complete on the row count and a non-empty token file: empty recordings, an empty probe summary, a foreign manifest or a partly scored "
+    "panel would pass.", "PATCHED", [], "Read: confirmed. xz_run_check.py (evaluator status, six checks, panel and checkpoint by hash, exactly the panel's rows, frames and audio per row, a scored file record "
+    "per row) is part of the wrapper's verdict and is run on the readout that had started under the previous wrapper.", "4a8a57b",
+    [TX + "test_run_check_refuses_foreign_stale_empty_and_partly_scored_readouts"])
+add("NEL-06", NEL, "finding 6", "MEDIUM", "readout", "Import precedence: a upbn / neon_cpe package under the pocket or phoneme roots would shadow the import root; the evaluator's identity check covers three upbn files; "
+    "serving and pocket_tts sources are recorded or not, never compared with training.", "CONFIRMED", [], "Preconditions verified on worker 1: neither root holds such a package; the import root's upbn has an "
+    "(empty) __init__.py, so nothing falls through to the revision-3 package; revision 5's pinned source list is intact. The three checked files are every upbn file the atomic inference path imports "
+    "(encoder, phonetics_v2, schema_v3). The wider coverage gap of the evaluator is older than today and applies to every arm equally.",
+    mitigation="Smoke preflight checks the import root and the revision's pinned sources; the smoke compares the imported hashes with the training record and with the package.")
+add("NEL-07", NEL, "finding 7", "MEDIUM", "queue / ops", "Budget estimates of the entries (0.25 h standard readout, 0.15 h held-out panel) said to be 3-6 times too low.",
+    "REJECTED", [], "Measured on the night's 100+ readouts: standard readout 0.15-0.30 h of job wall time, held-out panel 0.04 h for 46 rows. The standard estimate was raised to 0.3 h anyway.",
+    rationale="The reviewer estimated from the wrapper's text, not from the recorded durations.")
+add("NEL-08", NEL, "finding 8", "MEDIUM", "readout", "Replacement panel: self_prompt / split keys carried over, durations outside the evaluator's window, guard concatenation, unverified row counts in the entry text.",
+    "REJECTED", [], "Checked on the built panel and the generated entries: no row has those keys, durations 2.1-10.0 s, the guard ends with '&& ', the panel's info file says 146 rows, 0 left out, 0 prompts "
+    "holding the segment. The evaluator's explicit-prompt branch does not check the speaker: by design the builder does, and its test covers it.",
+    rationale="None of the scenarios applies to the files in use.")
+add("NEL-09", NEL, "finding 9", "LOW", "readout", "A refusal of the evaluator leaves the queue's result file unwritten (classified NO_RESULT) and can leave the background scorers of run_acq_eval.sh running.",
+    "CONFIRMED", [], "Read: confirmed; older than today (the night's refusals were classified NO_RESULT, FAILED). Not changed: the standard wrapper is shared by every readout.")
+add("NEL-10", NEL, "finding 10", "LOW", "queue / ops", "fetch_peer_ckpt.sh: configuration file not in the preflight, non-atomic fetch record, EMA path not in the smoke.",
+    "CONFIRMED", [], "Read: confirmed, no effect on the five fetches (all verified against their index). The EMA path is the evaluator's common path, exercised by every parent readout.")
+amend("OWN-38", "PATCHED", "2026-12-10 21:30 UTC, owner GO for worker 2: categories A / B (prune_manifest_w2.json: 54 files, 29 runs, 104.8 GiB) and the returned smoke tree (--tree mode, "
+      "prune_manifest_w2_returned_smokes.json: 39 files, 18 sub-runs, 152.1 GiB), manifests first, no refusal; free space 267 -> 512 GB; pinned sources and the C5B gate verdict identical before and after. "
+      "The 12 GiB of takeover evidence in /tmp archived with verified hashes (originals kept). Lifecycle proposal written (reviews/20261210_storage_audit), nothing of it implemented.", "d434111")
+
+
 def _tool():
     import importlib.util
     spec = importlib.util.spec_from_file_location("audit_ledger", TOOL)
@@ -905,7 +981,7 @@ AL_TOOL = _tool()
 def main() -> int:
     commit = sys.argv[1] if len(sys.argv) > 1 else json.load(open(HERE / "AUDIT_LEDGER.json"))["final_revision"]["repo_commit"]
     ledger = {"schema": "upb-audit-ledger/1", "subject": "revision-3 acquisition trainer, its preflight, launcher, queue tools and readout tools",
-              "sources": {"Luna infrastructure review v3": "LUNA_INFRA_V3_REVIEW.md", "Luna infrastructure review v3, round 2": "LUNA_INFRA_V3_REVIEW2.md", "Neon revision-4 review": "NEON_R4_REVIEW.md", "Neon fix-quality review": "NEON_FIX_QUALITY_REVIEW.md", "Neon revision-5 review": "NEON_R5_REVIEW.md", "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md", "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
+              "sources": {"Luna infrastructure review v3": "LUNA_INFRA_V3_REVIEW.md", "Luna infrastructure review v3, round 2": "LUNA_INFRA_V3_REVIEW2.md", "Neon revision-4 review": "NEON_R4_REVIEW.md", "Neon fix-quality review": "NEON_FIX_QUALITY_REVIEW.md", "Neon evaluation-loader review": "../20261211_morning/NEON_V5_EVAL_REVIEW.md", "Neon revision-5 review": "NEON_R5_REVIEW.md", "Neon quick code review": "NEON_QUICK_CODE_REVIEW.md", "Neon implementation audit": "NEON_R3_IMPLEMENTATION_AUDIT.md",
                           "Luna second review": "LUNA_SECOND_REVIEW.md", "Luna operations review": "LUNA_OPS_REVIEW.md", "Neon training review (verified R2 defect)": "../20261210_neon_training_review/RECLASSIFICATION.md",
                           "own discovery": "VERIFICATION.md, ../20261209_r9_recovery/ACQ_READOUT.md"},
               "final_revision": {"sources_digest": DIGEST, "sources_file": "v3/SOURCES.sha256", "repo_commit": commit,
