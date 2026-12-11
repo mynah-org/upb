@@ -106,3 +106,18 @@ shows no loss with the lane at full strength (0.87, against 0.79 with the lane r
 devoicing follows the SEED, not the modifier: it does not support "the modifier lane disturbs voicing", and it
 agrees with the science review's reading (`review/NEON_SCIENCE_REVIEW3.md`, point 1): the interference hypothesis
 is not licensed by seed 1. The lane-removal cells on seeds 2 and 3 (queued) are the direct test.
+
+## 5. Joint holdout {zˤ, ðˤ}, hybrid arm (XJH; read 22:40 UTC; the matched flat arm's panel is still queued)
+zˤ panel, 150 marked and 24 plain tokens, all scored. Hybrid arm trained without zˤ AND ðˤ, seed 1.
+
+| arm | marked rate on zˤ | false alarm on z | paired difference from the single holdout, seed 1 |
+|---|---|---|---|
+| single holdout (no zˤ), seeds 1 / 2 / 3 | 0.727 / 0.707 / 0.813 | 0.04 / 0.00 / 0.08 | — / −0.02 [−0.10, 0.06] / +0.09 [0.01, 0.17] |
+| **joint holdout (no zˤ, no ðˤ)** | **0.593 [0.513, 0.671]** | 0.00 | **−0.133 [−0.221, −0.046]** |
+| flat, single holdout | 0.200 | 0.04 | −0.527 |
+| hybrid parent | 0.253 | 0.21 | −0.473 |
+
+By the rule written before: the joint arm is below the single holdout's three seeds and the paired interval against
+seed 1 excludes zero → **part of the held-out zˤ rate depends on a voiced-obstruent emphatic (ðˤ) being trained**;
+most of it does not: 0.59 with no false alarm is still far above the flat arm and the parent. One seed; the claim
+"hybrid advantage without ðˤ" waits for the flat joint arm's panel (trained; readout at the end of worker 1's lane).
