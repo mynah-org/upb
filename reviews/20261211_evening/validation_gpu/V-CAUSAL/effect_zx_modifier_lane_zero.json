@@ -1,0 +1,13 @@
+{
+ "schema": "upb-iv-effect/1",
+ "status": "COMPLETE",
+ "records": 8,
+ "per_text_selection": true,
+ "tokens_selected_total": 10,
+ "changed": 4,
+ "selected_but_identical": 0,
+ "untouched_verified_identical": 4,
+ "problems": [],
+ "base": "/home/user/fable-upb-staging/gap_cycle_20261211/runs/V-BASE/kab",
+ "other": "/home/user/fable-upb-staging/gap_cycle_20261211/runs/V-CAUSAL/zx_modifier_lane_zero"
+}

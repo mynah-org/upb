@@ -1,0 +1,8 @@
+{
+ "schema": "upb-eos-dump-parity/1",
+ "status": "COMPLETE",
+ "served_records": 8,
+ "matching": 8,
+ "served_stopped_before_cap": 8,
+ "problems": []
+}
