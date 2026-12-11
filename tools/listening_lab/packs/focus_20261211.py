@@ -103,7 +103,7 @@ def main(out):
     def std(run, peer=False):
         e = f"{RUNS}/{run}/eval"
         return {"kab": {"gen": f"{e}/kab", "probe": e}, "preserve": {"gen": f"{e}/preserve/gen", "recognition": f"{e}/preserve/recognition.json"}}
-    cols = [("flat-parent", {"xz2": "FLAT-PE"}, None), ("hybrid-parent", {"xz2": "HYBRID-PE"}, None), ("flat-seen", {"xz2": "FLAT-A4K"}, "R10-FLAT-A4K"), ("hybrid-seen", {"xz2": "HYBRID-A4K"}, "R10-HYBRID-A4K"),
+    cols = [("flat-parent", {"xz2": "FLAT-PE"}, "PEER-AUDIO/ACQ-FLAT-PE"), ("hybrid-parent", {"xz2": "HYBRID-PE"}, "ACQ-HYBRID-PE"), ("flat-seen", {"xz2": "FLAT-A4K"}, "R10-FLAT-A4K"), ("hybrid-seen", {"xz2": "HYBRID-A4K"}, "R10-HYBRID-A4K"),
             ("flat-heldout", {"xz2": "FLAT-XZ"}, "R10-FLAT-XZ"), ("hybrid-heldout", {"xz2": "HYBRID-XZ"}, "R10-HYBRID-XZ"), ("shuffled-heldout", {"xz2": "SHUF-XZ"}, None), ("atomic-heldout", {"xz2": "ATOM-XZ"}, "R10-ATOM-XZ")]
     columns = []
     for label, x, run in cols:
