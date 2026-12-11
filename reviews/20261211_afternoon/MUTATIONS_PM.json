@@ -1,7 +1,7 @@
 {
  "schema": "upb-mutation-run/1",
- "mutations": 54,
- "killed": 53,
+ "mutations": 57,
+ "killed": 57,
  "results": [
   {
    "mutation": "shuffle:relational_drops_the_modifiers",
@@ -12,10 +12,36 @@
    ]
   },
   {
+   "mutation": "shuffle:any_image_admissible",
+   "file": "experiments/r9/next/relational_shuffle.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_relational_shuffle.py::test_marks_in_front_tone_marks_and_precomposed_letters_are_carried_not_deranged"
+   ]
+  },
+  {
+   "mutation": "shuffle:marks_may_change_meaning_on_the_image",
+   "file": "experiments/r9/next/relational_shuffle.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_relational_shuffle.py::test_marks_in_front_tone_marks_and_precomposed_letters_are_carried_not_deranged"
+   ]
+  },
+  {
+   "mutation": "shuffle:tone_not_carried",
+   "file": "experiments/r9/next/relational_shuffle.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_relational_shuffle.py::test_marks_in_front_tone_marks_and_precomposed_letters_are_carried_not_deranged"
+   ]
+  },
+  {
    "mutation": "shuffle:derangement_accepts_same_vector",
    "file": "experiments/r9/next/relational_shuffle.py",
-   "result": "SURVIVED",
-   "by": []
+   "result": "KILLED",
+   "by": [
+    "tests/test_relational_shuffle.py::test_derange_itself_never_returns_an_image_with_the_same_vector"
+   ]
   },
   {
    "mutation": "shuffle:true_vector_not_a_problem",
