@@ -15,15 +15,28 @@ updating the ledger and the state. Until 2026-12-11 this was done from one vendo
   layer only through its tools (`qadd`, `qrelease`, generators), never around them.
 
 ## Minimal coordinator: `tools/coordinator/run_agent.sh`
-One agent turn with a task file, a write lock per checkout (one writing agent at a time; a lock whose process is
-gone is taken over) and a record of task, answer and commit. Provider fallback is PARTIAL: `codex` reads the
-repository and may write; `agy` headless cannot use tools, so it only answers from what the task file itself
-contains and is skipped in write mode. It schedules nothing. A persistent loop is a cron line
-or a tmux session that calls it with a standing task ("read STATE.md, read the queues, act within the plan and the
-budget, update STATE.md"); that loop is NOT set up.
-Verified on the development machine only: one read-only turn with a fresh agent that had no earlier context
-(`../reviews/20261211_migration/onboarding_run1/`: task, answer, log, run record). The write mode, the fallback to
-the second provider and any run on a worker are NOT verified.
+One agent turn with a task file, a write lock per checkout and a record of task, answer, commit and failure class.
+It schedules nothing. Verified on the development machine only, read-only, with one provider
+(`../reviews/20261211_migration/`). NOT verified: write mode, the second provider, anything on a worker.
+Known limits (review `../reviews/20261211_migration/NEON_MIGRATION_REVIEW.md`):
+- Provider fallback is partial: `codex` reads the repository and may write; `agy` headless has no tools, answers only
+  from the task file and is skipped in write mode. There is no write-mode fallback today.
+- A sandboxed write-mode agent can change the checkout but CANNOT reach the queue tools, the staging directory or the
+  other machine; an unsandboxed one can reach everything, including what it must not. Neither is acceptable for an
+  unattended loop: see the design below.
+
+## Design for unattended work on two machines (NOT built; smallest version that is safe)
+1. **One coordinator, on worker 1 only**, against one checkout. Worker 2 runs its queue worker and nothing else; its
+   queue is read and fed from worker 1. Two writing agents on two checkouts would diverge state, race on the shared
+   budget and queue duplicates. Moving the coordinator to worker 2 is a manual, owner-made switch.
+2. **A broker command for everything outside the checkout** (add HELD entries, release, stage, CPU preparation): a
+   small deterministic script, not an agent, that fetches the peer's live queue (refusing if it cannot), runs the
+   budget guard and the ledger gate, and releases only entries of a plan file the owner approved. The agent calls the
+   broker; it has no other write path to queues, runs or the budget file (enforced by file permissions, not by
+   instruction).
+3. **A tick wrapper** around `run_agent.sh`: skip the turn when queues, `STATE.md` and `HEAD` are unchanged; refuse on
+   a dirty tree, low disk or a pause file; cap turns per day; after two failed turns or an authentication failure
+   write the pause file and stop.
 
 ## Migration stages
 1. Inventory and preservation — done (this repository; `reproducibility.md`).
@@ -44,8 +57,8 @@ the second provider and any run on a worker are NOT verified.
 | They can authenticate unattended and stay authenticated | log in once on the worker; rerun after a day and after a reboot |
 | Quotas allow a standing loop | measure tokens per turn on the onboarding task; set the loop interval from it |
 | A persistent session survives restarts | tmux + cron `@reboot`, as the queue workers do |
-| Two agents cannot write the same checkout or start duplicate GPU jobs | the write lock (per checkout) and the queue's one-job rule; a second worker's agent uses its own checkout and its own lane |
-| An agent cannot exceed the budget or release a gated stage | budget guard and ledger gate are in every generated entry; an agent has no other path to the GPU |
+| Two agents cannot write the same checkout or start duplicate GPU jobs | one coordinator on one machine (design above); the write lock covers one checkout only |
+| An agent cannot exceed the budget or release a gated stage | TRUE only for generated entries (guard and gate are in their commands); an agent with a shell on the worker can bypass them: needs the broker and file permissions |
 | Secrets for the providers are not exposed | provider credentials stay in the worker's user configuration, outside the repository and outside task files |
 Authorisation boundary for an unattended agent (proposal, owner to confirm): may read everything, run CPU checks,
 add HELD entries, update `STATE.md` and dated notes; may release only entries of a plan the owner approved, within

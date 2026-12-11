@@ -1,8 +1,9 @@
 # UPB — Universal Phonetic Backbone
 
-Research code and records for a shared phonetic backbone for speech synthesis: one compact model that acquires
-phonetic capabilities from real speech, keeps them, composes them into combinations it was never trained on, and
-reuses them across languages and voices, without extra inference-time modules or per-language models.
+Research code and records for a shared phonetic backbone for speech synthesis: one compact model INTENDED to acquire
+phonetic capabilities from real speech, retain them, compose them into combinations it was never trained on, and
+reuse them across languages and voices, without extra inference-time modules or per-language models. Which of
+these is shown so far, and which is not: `FINDINGS.md`.
 
 Repository: https://github.com/mynah-org/upb · Licence: MIT for the original code (`LICENSE`, `THIRD_PARTY.md`).
 
@@ -13,9 +14,10 @@ A pretrained flow-matching TTS backbone (Pocket TTS FlowLM, the present experime
 our phonetic text encoder (`upbn/encoder.py`) instead of text pieces. The encoder maps each IPA segment to a
 feature vector (schema `upbn/schema_v3.py`: core articulatory lane, modifier lane, tone, state) and has four arms
 that are each other's controls: `atomic_fixed` (one row per segment), `flat_v2` (features through an MLP),
-`hybrid_v3` (additive core + gated modifier lane + low-rank interaction) and `hybrid_v3_shuffled` (features assigned
-to the wrong segments). Parents are pretrained on seven languages; a capability is then ACQUIRED from a donor
-language in a short continuation with replay (`upbn/acquire3.py`) and read with calibrated phonetic probes.
+`hybrid_v3` (additive core + gated modifier lane + low-rank interaction) and `hybrid_v3_shuffled` (features meant to
+be assigned to the wrong segments; the historical map was defective for the acquisition language, see `FINDINGS.md`). Parents are pretrained on seven languages; a capability is then ACQUIRED from a donor
+language in a short continuation with replay (`upbn/acquire3.py`) and read with pair-specific phonetic probes
+(marked-versus-plain detection on validated pairs only: `docs/evaluation.md`).
 More: `docs/architecture.md`.
 
 ## Quickstart

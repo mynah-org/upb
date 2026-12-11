@@ -3,11 +3,12 @@
 Last update: 2026-12-11 evening, on the development machine, lab network NOT reachable at the time of writing.
 
 ## Repository
-- This repository is the canonical home of UPB from 2026-12-11. It carries the full history of the former nested
-  checkout (`mynah-s2s/research/upb`, same commit ids up to `4a88d03`), plus the notes that were untracked there.
-- Public at https://github.com/mynah-org/upb (owner's GO 2026-12-11). Commit ids differ from the nested checkout's
-  from the first commit that held a removed file: `docs/provenance/COMMIT_MAP_20261211.tsv`. Older records cite the
-  original ids (e.g. `4a88d03`).
+- This repository is the canonical home of UPB from 2026-12-11, public at https://github.com/mynah-org/upb. Generated
+  audio, small checkpoints, snapshot archives and one local log were left out of the published history, so commit
+  ids from the first affected commit on DIFFER from the ids cited in older records (e.g. original `4a88d03` is
+  `dae5a12` here): resolve them with `docs/provenance/COMMIT_MAP_20261211.tsv`.
+- The former nested checkout (`mynah-s2s/research/upb`, frozen at original commit `4a88d03`) is an archive: never
+  edit or commit there; read historical `research/upb/...` paths from this repository's root.
 - The lab machines still run from their own deployed trees (pinned by hash). No checkout of this repository exists
   there yet (`docs/coordinator.md`, migration stages).
 

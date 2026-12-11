@@ -4,6 +4,12 @@ Two DGX machines of equal standing (ssh aliases `dgx` = worker 1, `dgx2` = worke
 each). Addresses and the home path are machine-local configuration, not repository content. Paths below are
 relative to the worker's home.
 
+The git repository is never executed in place by the workers: the live queues are the files in the table below (not
+the repository's top-level `queues/`), the live code is the hash-pinned tree under `$R9` (never edited in place; the
+repository's `scripts/eval_upb_native.py` is NOT the pinned evaluator), and unvalidated code is staged to its own
+directory with `stage.sh`. Until the probe scorer and the STIT revision are shown identical on both machines
+(ledger OWN-41), every panel readout runs on worker 1, with scorer and STIT hashes in the job's provenance.
+
 | what | where |
 |---|---|
 | staging root (`$STAGE`) | `~/fable-upb-staging` |
@@ -18,10 +24,14 @@ relative to the worker's home.
   `qstat.py`, `qrelease.py`, `qhold.py`, `qretry.py`, `qrecover.py`, `qdryrun.py` (dry run before adding).
 - **Budget**: `python3 $R9/v3/budget_guard.py OUT.json CEILING EST R10 QUEUE PEER_QUEUE_SNAPSHOT`. The ceiling
   (60 GPU-hours for campaign R10, everything consumed included) is in `$R9/audit/budget_ceiling.json` and is changed
-  only by the owner. Every GPU command of a generated entry starts with the guard.
+  only by the owner. Every GPU command of a generated entry starts with the guard. The peer snapshot is a copy of
+  the OTHER worker's live queue (`$R9/peer/runs/QUEUE-SNAPSHOT/`, refreshed by `peer_sync.sh`): before releasing
+  anything by hand, refresh it and treat an unreachable peer or an old snapshot as a refusal.
 - **Ledger gate**: `python3 $R9/v3/audit_ledger.py gate $R9/audit/AUDIT_LEDGER.json STAGE OUT.json --evidence-root $R9`.
-  The workers' ledger is installed from this repository together with test evidence; it is older than the
-  repository's until reinstalled (see `STATE.md`).
+  The workers' ledger is installed from this repository TOGETHER with the matching test evidence under
+  `$R9/runs/AUDIT-EVIDENCE/` (procedure used so far: `reviews/20261210_neon_r3_audit/validation_scripts/`); never
+  edit the deployed JSON in place, and check that the gate passes before releasing a gated stage. It is older
+  than the repository's until reinstalled (see `STATE.md`).
 - **Time and state**: read `date -u` on the worker; verify the queue before saying something runs.
 - **Waiting**: no polling loops. One background waiter with checks at least 10 minutes apart; a waiter that exits
   when ssh fails must not report "finished".

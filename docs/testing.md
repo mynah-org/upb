@@ -1,5 +1,9 @@
 # Tests, validation on real checkpoints, reproducing a readout
 
+Never run bare `pytest` on the development machine (name the pure files: `importorskip` does not skip where torch
+is installed). On a worker, never release several entries of a wrapper that has not run before: one first, then read
+its output files.
+
 - **Pure tests** (development machine): every `tests/test_*.py` that does not import torch, e.g.
   `python3 -m pytest -q tests/test_relational_shuffle.py tests/test_exposure_audit2.py tests/test_holdouts.py`.
   The pure set of 2026-12-11 (270 tests): `test_intervene_spec`, `test_eos_replay`, `test_identity`, `test_holdouts`,

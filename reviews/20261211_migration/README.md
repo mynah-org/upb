@@ -12,3 +12,13 @@
   `private_mapping.json` is the unblinding key of a blind listening test over public corpus item ids (explained in
   `THIRD_PARTY.md`). Kept by the owner's decision: machine paths and run metadata in historical records. By design:
   worker-side wrappers hard-code the workers' layout.
+- `NEON_MIGRATION_REVIEW.md` (+ prompt): focused review of documentation and coordinator on a complete bundle
+  (74 KB, 20 files, end marker confirmed). Corrected: overstated wording in README, PLAN, FINDINGS and the
+  hypothesis table (a marked rate is not "composition", cross-voice access is INCONCLUSIVE, the shuffled arm is not a
+  valid control for emphatics); AGENTS.md (public repository, read-only sessions, unified-memory and pytest traps,
+  one-entry canary, no second reviewer = HELD); a self-contradictory sentence on commit ids; what in the tree is a
+  historical record and what the workers execute; peer snapshot, ledger reinstall and worker-1-only readouts; the
+  two-agents-two-checkouts plan (replaced by one coordinator plus a broker, not built); the wrapper (kernel lock
+  where available, no takeover race, timeout with kill, clean tree and outside output in write mode, argument-size
+  limit, failure class). Not done: the broker and the tick wrapper (design only); per-arm false alarms and
+  intervals in FINDINGS (pointer to the report instead of copying numbers by hand).
