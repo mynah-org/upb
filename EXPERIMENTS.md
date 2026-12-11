@@ -237,3 +237,27 @@ run. The collector merges the two ledgers into `worker-runtime/shared/`.
 | R10q-C6ZA-R10-ATOM-{A4K,XZ}-EVAL{,-EMA}, R10q-XZ2-ATOM-{A4K,XZ}, R10q-ATOMEVAL-CROSS-* | atomic readouts and cross checks | queued behind the panel |
 | R10q-XZ2-FINAL, R10q-MORNING-W1E | CPU: final contrasts, listening pack, report HTML, tables | queued |
 | R10q-EOSDIAG-FLAT-A4K-S3-THR-M3 | free running at stop threshold −3 (exploratory) | PASS |
+
+## 2026-12-11 — day queue (`R10n-REPH/REPS/XSH/XSF-*`, `R10r-*`): read in `reviews/20261211_evening/READOUT.md`
+
+| entry | what | state |
+|---|---|---|
+| R10n-REPH-R10-HYBRID-{A4K,XZ}-S{2,3}-* ; R10r-XZ2-HYBRID-*-S{2,3} | hybrid seen / zˤ-held-out arms, acquisition seeds 2 and 3, standard and panel readouts | PASS (held-out recall 0.71, 0.81; false alarm 0.00, 0.08) |
+| R10n-REPS-R10-{SHUF-A4K,SHUF-XZ}-S{2,3}-*, R10-FLAT-XZ-S2-* ; R10r-XZ2-{SHUF,FLAT}-* | shuffled and flat controls, seeds 2 and 3 | PASS (flat 0.09, 0.18; shuffled 0.45, 0.50 — NDR-01 applies) |
+| R10n-XSH-* (worker 1), R10n-XSF-* (worker 2) ; R10r-SX2-* | second held-out segment sˤ: hybrid, flat, shuffled | PASS (hybrid 0.51, flat 0.46, shuffled 0.47: no hybrid advantage shown) |
+| R10r-REUSE-HYBRID-{R10A4K,R10XZ} | cross-voice reuse panels of the hybrid arms | PASS; tabulated by hand (HW-07); INCONCLUSIVE |
+| R10r-EOSDIAG-HYBRID-XZ-THR-M3 | free running at stop threshold −3 | PASS (caps 51 → 16 of 188 on the preservation set, no item cut) |
+| R10r-DAY-FINAL, R10r-LAB-GEN-*, R10r-LAB-BUILD | CPU tables, listening pack, report | PASS |
+
+## 2026-12-11 — evening (released after the validation of the day's code: `reviews/20261211_evening/VALIDATION.md`)
+
+| entry | what | state at 20:50 UTC |
+|---|---|---|
+| R10v-GAP-{BASE,PARITY,CAUSAL,EOSDUMP} (worker 1) | GPU validation smokes of the intervention launcher and the EOS dump | PASS, content read |
+| R10t-IV-ZX-ZX-REMOVE-FEATURE | necessity, cell 1 (canary): pharyngeal feature removed on zˤ, hybrid held-out arm, whole panel | PASS: marked rate 0.727 → 0.073 [0.033, 0.119], 150 / 150 scored |
+| R10t-IV-ZX-* (5 cells), R10t-IV-ZT-* (4 cells) | rest of the necessity table; sufficiency on the plain-z panel | queued |
+| R10t-EOSDUMP-R10-HYBRID-XZ (canary), R10t-EOSDUMP-R10-FLAT-A4K | head-silenced dumps for the head refit | running / queued |
+| R10n-XJH-* (worker 2) ; R10t-FETCH-R10-HYBRID-XJ, R10r-XZ2-HYBRID-XJ (worker 1) | joint holdout {zˤ, ðˤ}, hybrid arm; panel readout | training / queued |
+| R10u-RELP-CANARY (worker 2) | relational shuffled parent, 20-step canary of the launcher | queued |
+| R10u-RELP-TRAIN | relational shuffled parent (2.2 GPU-h) | NOT queued: after the canary and the necessity table are read |
+| R10n-XQH-* | uvular holdout | NOT released: q is in 13 pretraining rows of the parents (HW-08) |
