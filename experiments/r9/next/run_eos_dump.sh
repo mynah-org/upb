@@ -32,7 +32,7 @@ python3 - "$OUT" "$rc1" "$rc2" "$BEFORE" "$(sha256sum "$CKPT" | cut -d' ' -f1)" 
 import json, os, sys
 out, rc1, rc2, before, after = sys.argv[1:6]
 parts = {n: (json.load(open(f"{out}/{n}/eos_dump.json")) if os.path.exists(f"{out}/{n}/eos_dump.json") else {"status": "MISSING"}) for n in ("kab", "preserve")}
-ok = rc1 == "0" and rc2 == "0" and all(p.get("status") == "COMPLETE" for p in parts.values()) and before == after
+ok = rc1 == "0" and rc2 == "0" and all(p.get("status") == "COMPLETE" and (p.get("trajectories") or 0) > 0 for p in parts.values()) and before == after
 res = {"schema": "upb-eos-dumps/1", "status": "COMPLETE" if ok else "FAILED", "rc": [rc1, rc2], "checkpoint_unchanged": before == after,
        "parts": {n: {"status": p.get("status"), "trajectories": p.get("trajectories")} for n, p in parts.items()}}
 with open(f"{out}/eos_dump.json.tmp", "w") as f:

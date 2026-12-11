@@ -125,7 +125,7 @@ def test_launcher_refuses_what_would_not_be_the_declared_control(tmp_path):
     none = lambda p: False                                           # noqa: E731
     assert tp.refusals(ok, none) == []
     assert tp.refusals({**ok, "--arm": "hybrid_v3"}, none)
-    assert tp.refusals({**ok, "--resume": "c.pt"}, none) and tp.refusals({**ok, "--init-from": "c.pt"}, none)
+    assert tp.refusals({**ok, "--resume": "c.pt"}, none) and tp.refusals({**ok, "--init-from": "c.pt"}, none) and tp.refusals({**ok, "--res": "c.pt"}, none)
     assert tp.refusals(ok, lambda p: True) and tp.refusals({"--arm": "hybrid_v3_shuffled"}, none)
     assert tp.trainer_args(["--arm=hybrid_v3_shuffled", "--out", "o", "--flag", "--steps", "8000"]) == {"--arm": "hybrid_v3_shuffled", "--out": "o", "--flag": True, "--steps": "8000"}
 
@@ -226,3 +226,22 @@ def test_the_report_binds_the_map_file_and_the_launcher_refuses_another_file(tmp
     out.write_text(json.dumps(m, ensure_ascii=False), encoding="utf-8")
     with pytest.raises(SystemExit):
         tp.load_map(str(out))
+
+
+def test_a_declared_pair_without_a_modifier_difference_is_refused_at_once():
+    """q | k is a core contrast: there is no modifier relation to keep or to break (it made every relational seed fail)."""
+    inv = {**INV}
+    for mode in rs.MODES:
+        m, rep = rs.build(inv, mode, 1, CHARS, F, LANE, PAIRS + [("q", "k")], tries=3)
+        assert m is None and rep["status"] == "REFUSED" and len(rep["seeds_refused"]) == 1 and "do not differ by a modifier" in rep["seeds_refused"][0]["problems"][0]
+
+
+def test_the_search_is_deterministic_for_a_seed():
+    a = rs.build(INV, "relational", 11, CHARS, F, LANE, PAIRS)[0]
+    assert all(rs.build(INV, "relational", 11, CHARS, F, LANE, PAIRS)[0] == a for _ in range(3))
+
+
+def test_an_inventory_key_that_is_not_nfc_is_refused():
+    import unicodedata
+    m, rep = rs.build({**INV, unicodedata.normalize("NFD", "ã"): 2}, "full", 1, CHARS, F, LANE, PAIRS, tries=2)
+    assert m is None and "not NFC" in rep["seeds_refused"][0]["problems"][0]

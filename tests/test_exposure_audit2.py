@@ -80,3 +80,34 @@ def test_the_donor_corpus_is_read_as_the_trainer_keeps_it():
     clean = ea.audit({"parent_training": [{"ipa": "a z a"}], "acquisition_kept": ea.kept_rows(rows[:2] + rows[3:], ["zˤ"])[0]}, ["zˤ"])
     assert holdouts.exposure_reasons(clean, ["zˤ"]) == []
     assert any("not audited" in r for r in holdouts.exposure_reasons({**clean, "not_audited": ["acquisition_kept"]}, ["zˤ"]))
+
+
+def test_an_unrelated_capital_does_not_double_the_count():
+    r = one([{"ipa": "A zˤ a"}])
+    assert r["hits"]["zˤ"] == 1 and r["hits_by_kind"] == {"zˤ": 1}
+    r = one([{"ipa": "zˤ Zˤ"}])
+    assert r["hits"]["zˤ"] == 2 and r["hits_by_kind"] == {"zˤ": 1, "zˤ (upper case)": 1}
+
+
+def test_a_decomposed_orthographic_letter_is_one_equivalent_and_no_corpus_is_not_complete():
+    import unicodedata
+    r = one([{"ipa": "a z a", "text": "zaza"}], orth={"zˤ": unicodedata.normalize("NFD", "ẓ")})
+    assert r["hits"]["zˤ"] == 0                                         # the bare z of the decomposed letter is not an equivalent
+    assert ea.audit({}, ["zˤ"])["complete"] is False
+
+
+def test_cli_refuses_repeated_or_malformed_corpora_and_an_unknown_kept_name(tmp_path):
+    m = tmp_path / "m.jsonl"; m.write_text('{"ipa": "a"}\n', encoding="utf-8")
+    assert ea.main(["zˤ", str(tmp_path / "o1.json"), f"a={m}", f"a={m}"]) == 2
+    assert ea.main(["zˤ", str(tmp_path / "o2.json"), "--kept", "b", f"a={m}"]) == 2
+    assert ea.main(["zˤ", str(tmp_path / "o3.json"), str(m)]) == 2
+    assert ea.main(["zˤ", str(tmp_path / "o4.json"), "--kept", "a", f"a={m}"]) == 0
+
+
+def test_the_gate_wants_a_second_version_record_and_the_cli_fails_on_unsearchable_rows(tmp_path):
+    old = {"corpora": {"parent_training": {"rows": 5, "hits": {"zˤ": 0}}, "acquisition_kept": {"rows": 5, "rows_without_phone_field": 0, "hits": {"zˤ": 0}}}}
+    assert any("second-version" in r for r in holdouts.exposure_reasons(old, ["zˤ"]))
+    m = tmp_path / "m.jsonl"; m.write_text('{"text": "aza"}\n', encoding="utf-8")
+    assert ea.main(["zˤ", str(tmp_path / "o.json"), f"a={m}"]) == 4
+    ok = tmp_path / "k.jsonl"; ok.write_text('{"ipa": "a z a"}\n', encoding="utf-8")
+    assert ea.main(["zˤ", str(tmp_path / "o2.json"), "--not-audited", "base model", f"a={ok}"]) == 0      # declared, reported, not a tool failure

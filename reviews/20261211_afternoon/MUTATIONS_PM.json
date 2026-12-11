@@ -1,7 +1,7 @@
 {
  "schema": "upb-mutation-run/1",
- "mutations": 66,
- "killed": 66,
+ "mutations": 75,
+ "killed": 75,
  "results": [
   {
    "mutation": "shuffle:relational_drops_the_modifiers",
@@ -474,6 +474,76 @@
    "by": [
     "tests/test_unshared_modifier.py::test_a_partial_map_must_be_the_one_its_report_describes"
    ]
+  },
+  {
+   "mutation": "shuffle:core_pair_not_refused",
+   "file": "experiments/r9/next/relational_shuffle.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_relational_shuffle.py::test_a_declared_pair_without_a_modifier_difference_is_refused_at_once"
+   ]
+  },
+  {
+   "mutation": "shuffle:non_nfc_key_accepted",
+   "file": "experiments/r9/next/relational_shuffle.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_relational_shuffle.py::test_an_inventory_key_that_is_not_nfc_is_refused"
+   ]
+  },
+  {
+   "mutation": "exposure:upper_case_counted_twice",
+   "file": "experiments/r9/next/exposure_audit2.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_exposure_audit2.py::test_an_unrelated_capital_does_not_double_the_count"
+   ]
+  },
+  {
+   "mutation": "exposure:old_record_accepted_by_the_gate",
+   "file": "experiments/r9/next/holdouts.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_exposure_audit2.py::test_the_gate_wants_a_second_version_record_and_the_cli_fails_on_unsearchable_rows"
+   ]
+  },
+  {
+   "mutation": "exposure:cli_passes_unsearchable_rows",
+   "file": "experiments/r9/next/exposure_audit2.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_exposure_audit2.py::test_the_gate_wants_a_second_version_record_and_the_cli_fails_on_unsearchable_rows"
+   ]
+  },
+  {
+   "mutation": "refit:split_not_checked_against_the_speaker",
+   "file": "experiments/r9/next/eos_fit_adapter.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_fit_adapter.py::test_supplied_splits_are_checked_against_the_speaker_rule_when_asked"
+   ]
+  },
+  {
+   "mutation": "refit:missing_speaker_accepted",
+   "file": "experiments/r9/next/eos_fit_adapter.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_eos_fit_adapter.py::test_join_names_what_forbids_a_fit[<lambda>-without"
+   ]
+  },
+  {
+   "mutation": "unshared:non_modifier_feature_accepted",
+   "file": "experiments/r9/next/unshared_modifier.py",
+   "result": "KILLED",
+   "by": [
+    "tests/test_unshared_modifier.py::test_a_feature_outside_the_modifier_lane_or_one_shared_core_is_refused"
+   ]
+  },
+  {
+   "mutation": "tonight:later_cells_not_waiting_for_the_core",
+   "file": "experiments/r9/next/make_tonight_entries.py",
+   "result": "KILLED",
+   "by": []
   },
   {
    "mutation": "unk:held_out_row_accepted",

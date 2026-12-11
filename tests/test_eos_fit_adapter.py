@@ -25,6 +25,8 @@ def test_join_pairs_every_trajectory_with_its_item():
     (lambda idx, items: items[0].update(language="sw"), "language"),
     (lambda idx, items: idx[3].update(ipa="text 0"), "both the fit and the replay"),
     (lambda idx, items: idx[3].update(speaker="s0"), "speaker is in more than one split"),
+    (lambda idx, items: idx[3].pop("speaker"), "without a speaker"),
+    (lambda idx, items: items[0].pop("id"), "without an id"),
     (lambda idx, items: [it.update(split="fit") for it in items], "no labelled item in the replay split"),
     (lambda idx, items: [it.update(reject="x") for it in items if it["split"] == "fit"], "no labelled item in the fit split"),
 ])
@@ -68,3 +70,18 @@ def test_the_three_way_split_is_by_speaker_and_deterministic():
     assert fa.join(idx, items)[1] == []                                 # a confirm split is accepted, and kept disjoint by speaker
     idx[-1]["speaker"] = "s2"
     assert any("speaker" in p for p in fa.join(idx, items)[1])
+
+
+def test_missing_texts_are_not_a_shared_text_and_an_empty_trajectory_is_not_consistent():
+    idx = [{k: v for k, v in r.items() if k != "ipa"} for r in IDX]
+    assert fa.join(idx, [dict(r) for r in ITEMS])[1] == []
+    assert fa.head_consistency([], []) is None
+
+
+def test_supplied_splits_are_checked_against_the_speaker_rule_when_asked():
+    idx = [dict(r) for r in IDX]
+    right = [{**it, "split": fa.split_of("kab", idx[i]["speaker"])} for i, it in enumerate(ITEMS)]
+    assert not any("split their speaker gives" in p for p in fa.join(idx, right, verify_split=True)[1])
+    moved = [dict(r) for r in right]
+    moved[0]["split"] = next(s for s in ("fit", "replay", "confirm") if s != right[0]["split"])
+    assert any("split their speaker gives" in p for p in fa.join(idx, moved, verify_split=True)[1])

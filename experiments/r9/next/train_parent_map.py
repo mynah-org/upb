@@ -14,6 +14,7 @@ usage: train_parent_map.py --map MAP.json --trainer-root DIR [--check-only CHECK
 import hashlib
 import json
 import os
+import re
 import runpy
 import sys
 
@@ -59,9 +60,9 @@ def refusals(targs: dict, out_exists) -> list[str]:
     r = []
     if targs.get("--arm") != "hybrid_v3_shuffled":
         r.append(f"--arm is {targs.get('--arm')!r}: a declared map only makes sense for hybrid_v3_shuffled")
-    if "--resume" in targs or "--init-from" in targs:
+    if any(k.startswith(("--res", "--init")) for k in targs):          # the trainer's parser accepts abbreviations
         r.append("--resume / --init-from take the map from the checkpoint: run the trainer itself")
-    if not isinstance(targs.get("--out"), str):
+    if not isinstance(targs.get("--out"), str) or not targs["--out"]:
         r.append("no --out")
     elif out_exists(targs["--out"]):
         r.append(f"output directory {targs['--out']} exists")
@@ -141,12 +142,27 @@ def main(argv: list[str]) -> int:
         rc = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
         if rc:
             print(e.code, file=sys.stderr)
-    marker.update(status="TRAINER_EXIT_%d" % rc, derangement=log)
+    except BaseException as e:                                          # the marker must not stay at STARTED after a crash
+        marker.update(status="TRAINER_CRASHED", error=repr(e)[:500], derangement=log)
+        with open(os.path.join(out, "PARENT_MAP.json"), "w", encoding="utf-8") as f:
+            json.dump(marker, f, ensure_ascii=False, indent=1)
+        raise
+    marker.update(status="COMPLETE" if rc == 0 else "TRAINER_EXIT_%d" % rc, derangement=log)
     if rc == 0 and log.get("calls") != 1:
         marker["status"] = "FAILED_MAP_NOT_USED"                      # the trainer never asked for the map: the run is NOT this control
         rc = 4
     if rc == 0:                                                        # the map the run really trained with, read back from its last checkpoint
-        cks = sorted(n for n in os.listdir(out) if n.startswith("checkpoint_") and n.endswith(".pt"))
+        cks = sorted((n for n in os.listdir(out) if re.fullmatch(r"checkpoint_\d+\.pt", n)), key=lambda n: int(n[11:-3]))
+        try:                                                           # the trainer's own record: it exits 0 also when stopped early
+            res = json.load(open(os.path.join(out, "results.json"), encoding="utf-8"))
+        except (OSError, ValueError):
+            res = {}
+        marker["trainer_status"] = res.get("status")
+        if res.get("status") != "COMPLETE":
+            marker["status"] = "STOPPED_EARLY" if res.get("status") == "STOPPED" else "FAILED_NO_TRAINER_RESULT"    # a short run is a test, never a parent
+            rc = rc if res.get("status") == "STOPPED" else 4
+        if os.path.basename(str(res.get("last_checkpoint") or "")) in cks:
+            cks = [os.path.basename(res["last_checkpoint"])]
         if not cks:
             marker["status"], rc = "FAILED_NO_CHECKPOINT", 4
         else:

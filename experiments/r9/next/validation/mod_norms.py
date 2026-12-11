@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sizes of the three paths a modifier can take in the hybrid encoder's `front`, on a real checkpoint (CPU, worker
 only, read-only). For each pair MARKED|PLAIN and each extra modifier feature named with --also, on the isolated
-segments (word-medial flags as featurised for a one-segment text):
+segments (each featurised as a one-segment text: word-initial AND word-final, recorded in the output):
 
   core            |additive(x without the modifier lane)| of the plain member
   lane            mod_scale * gate(core)[f] * |modifier[f]|   for the pair's modifier feature f, gate value beside it
@@ -20,6 +20,8 @@ import sys
 def measure(enc, v3, torch, marked: str, plain: str, also: list[str], language):
     a, b = v3.LANES["modifier"]
     pm, pp = enc.featurize_texts([marked], [language]), enc.featurize_texts([plain], [language])
+    if int(pm["lengths"][0]) != 1 or int(pp["lengths"][0]) != 1:
+        return {"marked": marked, "plain": plain, "problem": "a member is not ONE segment for the encoder"}
     xm, xp = pm["features"][0, 0], pp["features"][0, 0]
     diff = [v3.FEATURE_NAMES[i] for i in range(len(xm)) if float(xm[i]) != float(xp[i])]
     out = {"marked": marked, "plain": plain, "features_that_differ": diff}
@@ -31,9 +33,13 @@ def measure(enc, v3, torch, marked: str, plain: str, also: list[str], language):
     core = enc.additive(core_in(xp))
     gate = torch.sigmoid(enc.mod_gate(core))
     inter = lambda x: enc.inter_out(torch.nn.functional.gelu(enc.inter_in(x), approximate="tanh"))   # noqa: E731
-    size = lambda f: float(enc.mod_scale * gate[v3.FEATURE_INDEX[f] - a] * enc.modifier[v3.FEATURE_INDEX[f] - a].norm())   # noqa: E731
+    wrong = [g for g in also if g not in v3.FEATURE_INDEX or not a <= v3.FEATURE_INDEX[g] < b]
+    if wrong:
+        out["problem"] = f"--also features that are not modifier-lane features: {wrong}"
+        return out
+    size = lambda f: float(enc.mod_scale.abs() * gate[v3.FEATURE_INDEX[f] - a] * enc.modifier[v3.FEATURE_INDEX[f] - a].norm())   # noqa: E731  a size: the scale's sign is reported apart
     f = lane_diff[0]
-    out.update({"feature": f, "core": float(core.norm()), "gate": float(gate[v3.FEATURE_INDEX[f] - a]), "lane": size(f),
+    out.update({"feature": f, "mod_scale": float(enc.mod_scale), "word_position_bits": "word-initial and word-final (a one-segment text)", "core": float(core.norm()), "gate": float(gate[v3.FEATURE_INDEX[f] - a]), "lane": size(f),
                 "interaction": float((inter(xm) - inter(xp)).norm()), "interaction_plain": float(inter(xp).norm()),
                 "front_marked_minus_plain": float((enc.front(pm)[0, 0] - enc.front(pp)[0, 0]).norm()),
                 "also": {g: {"gate": float(gate[v3.FEATURE_INDEX[g] - a]), "lane": size(g)} for g in also}})

@@ -13,12 +13,13 @@
 set -uo pipefail
 STAGE=/home/gabriele/fable-upb-staging
 G=$STAGE/gap_cycle_20261211; R9=$STAGE/regression/upb_native_r9; N=$G/experiments/r9/next; V=$N/validation
-O=$G/runs/${RUN:-PREP}
+RUN=${RUN:-PREP}; [[ "$RUN" =~ ^[A-Za-z0-9._-]+$ && "$RUN" != .* ]] || { echo "RUN must be a plain directory name"; exit 2; }
+O=$G/runs/$RUN
 test -d "$N" || { echo "stage the code first (stage.sh)"; exit 2; }
 test ! -e "$O" || { echo "$O exists"; exit 6; }
 mkdir -p "$O"
 HYBP_DIR=${HYBP_DIR:-$R9/runs/W2-HYBRID/train}
-HYB=$R9/runs/R10-HYBRID-XZ/train/checkpoint_001000.pt
+HYB=${HYB:-$R9/runs/R10-HYBRID-XZ/train/checkpoint_001000.pt}
 KTRAIN=${KTRAIN:-$STAGE/run/kab1b/kab_train.jsonl}; KEVAL=${KEVAL:-$R9/panels/acq/kab_eval.jsonl}
 PARENT_MANIFEST=${PARENT_MANIFEST:-$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['train_manifest'])" "$HYBP_DIR/config.json" 2>/dev/null || true)}
 ATOMP=${ATOMP:-$R9/runs/W2-ATOMIC/train/checkpoint_008000.pt}; ATOMA=${ATOMA:-$R9/runs/R10-ATOM-XZ/train/checkpoint_001000.pt}
@@ -45,10 +46,10 @@ step unshared_parent "$STAGE/cpu.sh" "$N/derive_shuffle_ckpt.py" from-hybrid "$H
 # corrected shuffled-parent maps over the whole inventory (two seeds each: one map is one draw). Refusals are findings.
 # relational: one unconstrained draw and one whose pair bases stay about as close as in truth (a tight bound would
 # send coronals to coronals and leak phonetic truth: read pair_bases_core_distance and the images in both reports)
-step map_relational_free P "$N/relational_shuffle.py" relational 20261211 "$INVS" "$O/map_relational_free.json" $PAIRARGS --pair "q|k"
-step map_relational_bounded P "$N/relational_shuffle.py" relational 20261212 "$INVS" "$O/map_relational_bounded.json" $PAIRARGS --pair "q|k" --max-base-stretch 0.25 --tries 5000
+step map_relational_free P "$N/relational_shuffle.py" relational 20261211 "$INVS" "$O/map_relational_free.json" $PAIRARGS
+step map_relational_bounded P "$N/relational_shuffle.py" relational 20261212 "$INVS" "$O/map_relational_bounded.json" $PAIRARGS --max-base-stretch 0.25 --tries 2000
 for s in 20261211 20261212; do
-  step "map_full_$s" P "$N/relational_shuffle.py" full $s "$INVS" "$O/map_full_$s.json" $PAIRARGS --pair "q|k" --tries 5000
+  step "map_full_$s" P "$N/relational_shuffle.py" full $s "$INVS" "$O/map_full_$s.json" $PAIRARGS --tries 2000
 done
 # panels (model-independent selections; refuse to overwrite)
 step panel_twin_z P "$N/build_twin_panel.py" "$KEVAL" z "zˤ,sˤ,tˤ,ðˤ,rˤ" "$O/kab_ztwin.jsonl" 200
@@ -61,6 +62,9 @@ import json, sys
 o = sys.argv[1]
 steps = [json.loads(x) for x in open(f"{o}/steps.jsonl")]
 body = {"schema": "upb-next-prep-cpu/1", "status": "COMPLETE" if all(s["rc"] == 0 for s in steps) else "FAILED", "steps": steps}
-json.dump(body, open(f"{o}/SUMMARY.json", "w"), indent=1)
+import os
+json.dump(body, open(f"{o}/SUMMARY.json.tmp", "w"), indent=1)
+os.replace(f"{o}/SUMMARY.json.tmp", f"{o}/SUMMARY.json")
 print(json.dumps(body))
+sys.exit(0 if body["status"] == "COMPLETE" else 4)
 PY

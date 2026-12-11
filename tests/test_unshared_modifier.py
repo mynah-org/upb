@@ -76,3 +76,11 @@ def test_a_partial_map_must_be_the_one_its_report_describes(tmp_path):
     assert cr({**m, "zˤ": "s"}, str(rp)) and cr({"not-a-segment": "x"}, str(rp))
     rp.write_text(json.dumps({**rep, "status": "REFUSED"}, ensure_ascii=False), encoding="utf-8")
     assert cr(m, str(rp))
+
+
+def test_a_feature_outside_the_modifier_lane_or_one_shared_core_is_refused():
+    tone = next(f for f in F("a˥") if LANE(f) == "tone")
+    m0, rep0 = um.build(tone, {**INV, "a˥": 2, "i˥": 2}, CHARS, F, LANE)
+    assert m0 is None and any("not a modifier-lane feature" in p for p in rep0["problems"])
+    m, rep = um.build(P, {"s": 1, "sˤ": 1, "sˤː": 1, "z": 1, "t": 1}, CHARS, F, LANE)
+    assert m is None and any("one core" in p for p in rep["problems"])

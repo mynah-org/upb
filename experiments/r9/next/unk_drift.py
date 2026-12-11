@@ -42,7 +42,8 @@ def rows(ck: dict, weights: str):
 
 def report(pv: dict, pt, av: dict, at, held: list[str], pairs: list[tuple[str, str]], cos, norm, min_shared: int = 2) -> dict:
     """Pure given the two tables (any objects indexable by row with `-`), a cosine and a norm function."""
-    problems = [f"{h} is in the arm's vocabulary: not held out" for h in held if h in av]
+    bare = lambda k: k.replace("ˈ", "").replace("ˌ", "").replace("ː", "")       # noqa: E731  a geminate or stressed row of the segment is a row of it
+    problems = [f"{h} is in the arm's vocabulary (as {k!r}): not held out" for h in held for k in sorted(av) if bare(k) == bare(h)]
     shared = sorted(set(pv) & set(av))
     moves = sorted(norm(at[av[s]] - pt[pv[s]]) for s in shared)
     med = moves[len(moves) // 2] if moves else None
@@ -65,6 +66,7 @@ def report(pv: dict, pt, av: dict, at, held: list[str], pairs: list[tuple[str, s
     ok = [x for x in out["pairs"] if x["status"] == "ok"]
     if not ok:
         problems.append("no declared pair is in the arm's vocabulary")
+    ok = [x for x in ok if x["unk_move_along_marked_minus_plain"] is not None]
     out["mean_move_towards_marked"] = (sum(x["unk_move_along_marked_minus_plain"] for x in ok) / len(ok)) if ok else None
     out["problems"] = problems
     out["status"] = "FAILED" if problems else "COMPLETE"

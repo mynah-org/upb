@@ -58,6 +58,9 @@ def shared_position(key: str, feature: str, features) -> int | None:
 def build(feature: str, inventory: dict, modifier_chars: set, features, lane_of, seed: int = 0) -> tuple[dict | None, dict]:
     marked = sorted(k for k in inventory if feature in features(k))
     rep = {"schema": "upb-unshared-modifier-map/1", "feature": feature, "seed": seed, "marked_segments": marked, "status": "REFUSED", "problems": []}
+    if lane_of(feature) != "modifier" if feature in {f for k in inventory for f in features(k)} else True:
+        rep["problems"].append(f"{feature} is not a modifier-lane feature of this inventory")
+        return None, rep
     if len(marked) < 2:
         rep["problems"].append(f"{len(marked)} segments carry {feature}: nothing is shared")
         return None, rep
@@ -75,6 +78,8 @@ def build(feature: str, inventory: dict, modifier_chars: set, features, lane_of,
         cores.setdefault(frozenset(lane(features(k), lane_of, "core")), []).append(k)     # a geminate goes with its singleton
     cand = candidates(feature, inventory, modifier_chars, features, lane_of, plain_probe)
     rep["unused_modifiers_available"] = dict(sorted(cand.items()))
+    if len(cores) < 2:
+        rep["problems"].append("the marked segments share one core: nothing is shared between cores")
     if len(cand) < len(cores):
         rep["problems"].append(f"{len(cores)} marked cores need {len(cores)} unused modifiers, {len(cand)} exist")
     if rep["problems"]:

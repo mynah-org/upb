@@ -61,20 +61,24 @@ def scan_row(row: dict, segments: list[str], orth: dict[str, str]) -> dict[str, 
         if not row.get(f):
             continue
         raw = unicodedata.normalize("NFD", str(row[f]))
-        for variant, label in ((raw, ""), (raw.lower(), " (upper case)")):
-            if label and variant == raw:
-                continue
-            ks = keys(unicodedata.normalize("NFC", variant))
-            for s in segments:
-                add(s + label, ks.count(s))
-                for sp, name in spellings(s).items():
-                    add(name + label, variant.count(unicodedata.normalize("NFD", sp)))
+        low = raw.lower()
+        ks, kl = keys(unicodedata.normalize("NFC", raw)), keys(unicodedata.normalize("NFC", low)) if low != raw else None
+        for s in segments:
+            n = ks.count(s)
+            add(s, n)
+            if kl is not None:
+                add(s + " (upper case)", max(0, kl.count(s) - n))        # only what the lower-cased string adds
+            for sp, name in spellings(s).items():
+                sp = unicodedata.normalize("NFD", sp)
+                add(name, raw.count(sp))
+                if kl is not None:
+                    add(name + " (upper case)", max(0, low.count(sp) - raw.count(sp)))
     for f in TEXT_FIELDS:
         if not row.get(f):
             continue
         txt = unicodedata.normalize("NFC", str(row[f])).lower()
-        for s, chars in orth.items():
-            add(f"{s} in orthography", sum(txt.count(unicodedata.normalize("NFC", c).lower()) for c in chars))
+        for s, chars in orth.items():                    # `chars`: one equivalent per NFC character (a decomposed letter is ONE equivalent)
+            add(f"{s} in orthography", sum(txt.count(c.lower()) for c in unicodedata.normalize("NFC", chars) if not unicodedata.combining(c)))
     return hits
 
 
@@ -111,7 +115,7 @@ def audit(corpora: dict[str, list[dict]], segments: list[str], orth: dict[str, s
                      "fields_present": dict(sorted(fields.items())), "rows_without_phone_field": sum(1 for r in rows if not any(r.get(f) for f in PHONE_FIELDS))}
     return {"schema": "upb-exposure-audit/2", "segments": segments, "orthography": orth, "corpora": out,
             "not_audited": sorted(not_audited),
-            "complete": not not_audited and all(v["rows"] > 0 and v["rows_without_phone_field"] == 0 for v in out.values())}
+            "complete": bool(out) and not not_audited and all(v["rows"] > 0 and v["rows_without_phone_field"] == 0 for v in out.values())}
 
 
 def main(argv: list[str]) -> int:
@@ -121,7 +125,7 @@ def main(argv: list[str]) -> int:
         x = a.pop(0)
         if x == "--orth":
             s, _, c = a.pop(0).partition("=")
-            orth[s] = c
+            orth[s] = orth.get(s, "") + c
         elif x == "--not-audited":
             na.append(a.pop(0))
         elif x == "--kept":
@@ -132,6 +136,10 @@ def main(argv: list[str]) -> int:
         print(f"{out} exists", file=sys.stderr)
         return 6
     corpora, shas = {}, {}
+    names = [x.partition("=")[0] for x in specs]
+    if not specs or any("=" not in x for x in specs) or len(set(names)) != len(names) or set(kept_names) - set(names):
+        print("give NAME=MANIFEST corpora with distinct names; --kept must name one of them", file=sys.stderr)
+        return 2
     for spec in specs:
         name, _, path = spec.partition("=")
         data = open(path, "rb").read()
@@ -150,7 +158,8 @@ def main(argv: list[str]) -> int:
     for name, v in res["corpora"].items():
         print(name, v["rows"], "rows;", v["hits"], "; kinds", v["hits_by_kind"])
     print("complete" if res["complete"] else f"INCOMPLETE: not audited {res['not_audited']}")
-    return 0
+    readable = all(v["rows"] > 0 and v["rows_without_phone_field"] == 0 for v in res["corpora"].values())
+    return 0 if readable else 4                   # a corpus DECLARED not audited is reported, one that could not be searched fails
 
 
 if __name__ == "__main__":

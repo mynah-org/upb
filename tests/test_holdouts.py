@@ -15,7 +15,7 @@ CAL = {"pairs": {"zˤ|z": {"cells": {"*": {"status": "validated"}, "medial": {"s
 
 def entry(**kw):
     ev = {"panel": {"marked_tokens": 150, "speakers": 122}, "twin_panel": {"plain_tokens": 140, "speakers": 60},
-          "exposure": {"corpora": {"parent_training": {"rows": 11412, "hits": {"zˤ": 0}}, "acquisition_kept": {"rows": 900, "hits": {"zˤ": 0}}}},
+          "exposure": {"corpora": {"parent_training": {"rows": 11412, "rows_without_phone_field": 0, "hits": {"zˤ": 0}}, "acquisition_kept": {"rows": 900, "rows_without_phone_field": 0, "hits": {"zˤ": 0}}}},
           "identity": {"status": "validated", "segment": "zˤ"}, "mdd": 0.12,
           "feature_exposure": {"features_never_seen": [], "combination_seen_in": [], "neighbours": [["z", 1], ["sˤ", 1], ["ðˤ", 3]]}}
     e = {"name": "xz", "held_out": ["zˤ"], "scored_pair": "zˤ|z", "lane": "modifier", "probe_positions": ["*"], "acknowledged_neighbours": ["sˤ"], "evidence": ev}

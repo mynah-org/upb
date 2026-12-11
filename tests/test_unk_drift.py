@@ -65,3 +65,10 @@ def test_without_shared_rows_there_is_no_typical_move_to_read_against():
     assert r["status"] == "FAILED" and any("no typical row" in p for p in r["problems"])
     same = [V([0, 0]), V([1, 2]), V([0, 1]), V([0, -1]), V([0, 3])]     # shared rows that did not move at all: median 0
     assert ud.report(PV, PT, AV, same, ["zˤ"], [("sˤ", "s")], cos, norm)["status"] == "FAILED"
+
+
+def test_a_geminate_or_stressed_row_of_the_held_out_segment_is_a_row_of_it():
+    at = [V([0, 0]), V([1, 2]), V([0, 1.5]), V([0, -1]), V([0, 3]), V([1, 1])]
+    for extra in ("zˤː", "ˈzˤ"):
+        r = ud.report(PV, PT, {**AV, extra: 5}, at, ["zˤ"], [("sˤ", "s")], cos, norm)
+        assert r["status"] == "FAILED" and any("not held out" in p for p in r["problems"])

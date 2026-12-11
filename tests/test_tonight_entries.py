@@ -87,3 +87,13 @@ def test_peer_fetches_come_after_the_core_gpu_work_of_the_lane():
     first_fetch = min(i for i, x in enumerate(ids) if x.startswith("R10t-FETCH-"))
     core = [x for x in ids if x.startswith("R10t-EOSDUMP-")] + ["R10t-IV-ZX-" + x.upper().replace("_", "-") for x in T.MINIMAL] + ["R10t-IV-ZT-" + x.upper().replace("_", "-") for x in T.SUFFICIENCY]
     assert all(ids.index(x) < first_fetch for x in core)
+
+
+def test_the_lane_is_one_order_and_later_cells_wait_for_necessity_and_sufficiency():
+    by = {e["id"]: e for e in W1}
+    core = "R10t-IV-ZT-" + T.SUFFICIENCY[-1].upper().replace("_", "-")
+    first_later = "R10t-IV-ZX-" + T.EXTENDED[0].upper().replace("_", "-")
+    assert by[first_later]["depends"] == [core] and by[first_later]["allow_dependency_status"] == ["PASS"]
+    peers = [e for e in W1 if e["id"].startswith(("R10r-QX2", "R10t-FETCH", "R10r-XZ2-HYBRID"))]
+    assert all(b["depends"] == [a["id"]] for a, b in zip(peers, peers[1:]))            # a serial chain, no fan-out
+    assert all("SUMMARY.json" in by[i]["preflight"] for i in by if "UNSH" in i and i.endswith(("-TRAIN", "-GATE")))

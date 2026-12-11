@@ -56,7 +56,7 @@ def check_report(new: dict, report_path: str) -> list[str]:
 
 def main(argv):
     import torch
-    if argv[0] == "export":
+    if len(argv) >= 3 and argv[0] == "export":
         if os.path.exists(argv[2]):
             print(f"{argv[2]} exists", file=sys.stderr); return 6
         ck = torch.load(argv[1], map_location="cpu", weights_only=False)
@@ -66,7 +66,7 @@ def main(argv):
         json.dump(cfg["shuffle_map"], open(argv[2], "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
         print(json.dumps({"entries": len(cfg["shuffle_map"]), "checkpoint_sha256": sha(argv[1])}))
         return 0
-    if argv[0] not in ("derive", "from-hybrid"):
+    if len(argv) < 5 or argv[0] not in ("derive", "from-hybrid"):
         print(__doc__, file=sys.stderr); return 2
     from_hybrid = argv[0] == "from-hybrid"
     src, step, out, map_p = argv[1], int(argv[2]), argv[3], argv[4]
@@ -109,6 +109,8 @@ def main(argv):
         d["derived_from"] = {"checkpoint": sp, "sha256": before, "tool": "derive_shuffle_ckpt.py", "mode": "partial_map_on_a_hybrid_parent" if from_hybrid else "shuffle_map_extension"}
         if fn != "config.json":
             d.update({"full": op, "full_sha256": new_sha})
+        elif from_hybrid and "arm" in d:
+            d["arm_of_the_source_run"], d["arm"] = d["arm"], "hybrid_v3_shuffled"      # the file must not contradict the checkpoint
         json.dump(d, open(os.path.join(out, fn), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump(report, open(os.path.join(out, "derivation.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps(report, ensure_ascii=False, indent=1))

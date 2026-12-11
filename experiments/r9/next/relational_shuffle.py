@@ -69,10 +69,13 @@ def decompose(key: str, modifier_chars: set, features, lane_of) -> tuple[str, st
     for size in range(len(k) - 1, 0, -1):
         for i in range(0, len(k) - size + 1):
             part = k[i:i + size]
+            if unicodedata.combining(part[0]):
+                continue                                     # a core never starts with a combining mark
+            part = unicodedata.normalize("NFC", part)
             fp = features(part)
             if lane(fp, lane_of, "core") == core_l and not carried(fp, lane_of) and stratum(fp) == stratum(fk) and \
-                    features(k[:i] + part + k[i + size:]) == fk:
-                return k[:i], unicodedata.normalize("NFC", part), k[i + size:]
+                    features(unicodedata.normalize("NFC", k[:i] + part + k[i + size:])) == fk:
+                return k[:i], part, k[i + size:]
     return "", key, ""
 
 
@@ -203,7 +206,7 @@ def pretraining_modifiers(mapping: dict, pretraining: dict, features, lane_of) -
     out: dict = {}
     for k, n in pretraining.items():
         for which, fs in (("true_tokens", features(k)), ("mapped_tokens", features(mapping.get(k, k)))):
-            for f in lane(fs, lane_of, "modifier"):
+            for f in carried(fs, lane_of):               # modifiers and tone: every lane that stays on the token
                 out.setdefault(f, {"true_tokens": 0, "mapped_tokens": 0})[which] += n
     return dict(sorted(out.items()))
 
@@ -291,6 +294,22 @@ def build(inventory: dict, mode: str, seed: int, modifier_chars: set, features, 
           max_base_stretch: float | None = None, pretraining: dict | None = None) -> tuple[dict | None, dict]:
     """First seed in seed, seed + 1, ... whose map has no problem. The seeds tried and why each was refused are
     recorded: the search is part of the declaration, not a selection on any model output."""
+    raw_features, cache = features, {}
+
+    def features(s):                                         # the same strings are asked for very many times in the search
+        if s not in cache:
+            cache[s] = frozenset(raw_features(s))
+        return cache[s]
+    sys.setrecursionlimit(max(sys.getrecursionlimit(), 20000))            # the matching recurses once per unit of a class
+    odd = sorted(k for k in inventory if unicodedata.normalize("NFC", k) != k)
+    if odd:                                                  # the encoder looks keys up in NFC: another form would never be found
+        return None, {"schema": "upb-shuffle-map/3", "mode": mode, "stratified": stratified, "seed_requested": seed, "seed_used": None, "status": "REFUSED",
+                      "seeds_refused": [{"seed": None, "problems": [f"inventory keys that are not NFC: {odd[:8]}"]}]}
+    bad = [f"{m}|{p}" for m, p in pairs if m in inventory and p in inventory
+           and not (lane(features(m), lane_of, "modifier") - lane(features(p), lane_of, "modifier"))]
+    if bad:                                                  # e.g. q|k: a core contrast has no modifier relation to keep or to break
+        return None, {"schema": "upb-shuffle-map/3", "mode": mode, "stratified": stratified, "seed_requested": seed, "seed_used": None, "status": "REFUSED",
+                      "seeds_refused": [{"seed": None, "problems": [f"declared pairs that do not differ by a modifier: {bad}"]}]}
     refused = []
     for s in range(seed, seed + max(1, tries)):
         try:

@@ -33,13 +33,15 @@ def item_id(row: dict) -> str:
     return f"{row['condition']}|{row['filename']}|{row['seed']}"
 
 
-def join(index: list[dict], items: list[dict]) -> tuple[list[tuple[dict, dict]], list[str]]:
+def join(index: list[dict], items: list[dict], verify_split: bool = False) -> tuple[list[tuple[dict, dict]], list[str]]:
     """Pairs (dump row, labelled item) and the problems that forbid a fit."""
     by_id = {item_id(r): r for r in index}
     problems = []
     if len(by_id) != len(index):
         problems.append("the dump index repeats a trajectory")
     ids = [it.get("id") for it in items]
+    if any(not isinstance(i, str) or not i for i in ids):
+        return [], ["an item without an id"]
     if len(set(ids)) != len(ids):
         problems.append("duplicate item ids")
     missing = sorted(set(ids) - set(by_id))
@@ -63,8 +65,16 @@ def join(index: list[dict], items: list[dict]) -> tuple[list[tuple[dict, dict]],
         if d is not None and str(d.get("language")) != str(it.get("language")):
             problems.append(f"{it['id']}: language {it.get('language')} in the items, {d.get('language')} in the dump"); break
     texts = lambda split: {by_id[it["id"]].get("ipa") for it in items if it.get("split") == split and it.get("id") in by_id}                 # noqa: E731
-    if texts("fit") & texts("replay"):
-        problems.append(f"{len(texts('fit') & texts('replay'))} texts are in both the fit and the replay split")
+    shared = (texts("fit") & (texts("replay") | texts("confirm")) | texts("replay") & texts("confirm")) - {None, ""}
+    if shared:
+        problems.append(f"{len(shared)} texts are in both the fit and the replay split (or in the confirm split too)")
+    if verify_split:
+        wrong = [it["id"] for it in items if it["id"] in by_id and by_id[it["id"]].get("speaker") is not None
+                 and it.get("split") != split_of(str(by_id[it["id"]].get("language")), str(by_id[it["id"]]["speaker"]))]
+        if wrong:
+            problems.append(f"{len(wrong)} items are not in the split their speaker gives (split_of), e.g. {wrong[:2]}")
+    if any(by_id[i].get("speaker") is None for i in ids if i in by_id):
+        problems.append("dump rows without a speaker: the splits cannot be shown disjoint by speaker")
     return [(by_id[it["id"]], it) for it in items if it.get("id") in by_id], problems
 
 
@@ -83,7 +93,7 @@ def apply_head(z, weight, bias: float) -> list[float]:
 
 def head_consistency(recomputed: list[float], dumped: list[float], tolerance: float = TOLERANCE) -> float | None:
     """Largest absolute difference, or None when the lengths differ or a value is not finite."""
-    if len(recomputed) != len(dumped) or any(v != v or abs(v) == float("inf") for v in list(recomputed) + list(dumped)):
+    if not recomputed or len(recomputed) != len(dumped) or any(v != v or abs(v) == float("inf") for v in list(recomputed) + list(dumped)):
         return None                                  # a non-finite value is never "consistent" (nan > tolerance is False)
     return max((abs(a - b) for a, b in zip(recomputed, dumped)), default=0.0)
 
@@ -140,12 +150,15 @@ def main(argv: list[str]) -> int:
         return 4
     vf = vfs[0]
     items = [json.loads(x) for x in open(items_p, encoding="utf-8") if x.strip()]
-    pairs, problems = join(index, items)
+    pairs, problems = join(index, items, verify_split=True)
     head = torch.load(head_p, map_location="cpu", weights_only=False)
     w0, b0 = head["weight"].double().numpy().reshape(-1), float(head["bias"].reshape(-1)[0])
     worst = 0.0
     for d, it in pairs:
         f = np.load(os.path.join(d["dump"], d["file"]))
+        if f["z"].ndim != 2 or f["z"].shape[1] != w0.shape[0]:
+            problems.append(f"{it['id']}: saved states of shape {f['z'].shape} for a head of {w0.shape[0]} weights")
+            break
         c = head_consistency(apply_head(f["z"].astype("float64"), w0, b0), [float(v) for v in f["logit"]])
         if c is None or c > TOLERANCE:
             problems.append(f"{it['id']}: the given head does not reproduce the dumped logits (max difference {c}): wrong head, weight set or state")
@@ -173,9 +186,15 @@ def main(argv: list[str]) -> int:
     open(os.path.join(out, "fit_tool.log"), "w", encoding="utf-8").write(run.stdout + "\n--- stderr ---\n" + run.stderr)
     body = {"schema": "upb-eos-refit/1", "status": "FAILED", "fit_tool": tool, "fit_tool_rc": run.returncode, "command": cmd, "l2": opts["--l2"],
             "head_reproduces_dumped_logits_max_abs_difference": worst, "fit_items": len(labels), "valid_for": vf}
-    if run.returncode == 0 and os.path.exists(new_p):
-        new = torch.load(new_p, map_location="cpu", weights_only=False)
+    if run.returncode != 0 and os.path.exists(new_p):
+        os.replace(new_p, new_p + ".from_failed_fit")       # never leave a usable head name after a failed fit
+    new = torch.load(new_p, map_location="cpu", weights_only=False) if run.returncode == 0 and os.path.exists(new_p) else None
+    if new is not None:
         w1, b1 = new["weight"].double().numpy().reshape(-1), float(new["bias"].reshape(-1)[0])
+        if w1.shape != w0.shape or not np.isfinite(w1).all() or not np.isfinite(b1) or not float(w1.dot(w1)) > 0:
+            body["fit_problem"] = "the refitted head is not a finite, non-zero vector of the original size"
+            new = None
+    if new is not None:
         full, per_new = [], {}
         for d, it in pairs:
             if it["split"] == "confirm":

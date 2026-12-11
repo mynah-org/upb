@@ -104,10 +104,11 @@ def worker1():
     peer_at = len(out)
     last = out[-1]["id"]                                       # the peer readouts follow the dumps; fetches wait without GPU (ledger OWN-26)
     out += later + hold(L.entries)                             # extended cells, then the optional stage
-    peer = [day.panel(L, "QX2", "HYBRID-PE", HYBRID, [last], ema=True, allow=FINAL), day.panel(L, "QX2", "HYBRID-A4K", CK("R10-HYBRID-A4K"), [last], allow=FINAL)]
+    peer = [day.panel(L, "QX2", "HYBRID-PE", HYBRID, [last], ema=True, allow=FINAL)]
+    peer.append(day.panel(L, "QX2", "HYBRID-A4K", CK("R10-HYBRID-A4K"), [peer[-1]["id"]], allow=FINAL))            # one serial chain
     for kind, label, run in (("XZ2", "HYBRID-XJ", "R10-HYBRID-XJ"), ("QX2", "HYBRID-XQ", "R10-HYBRID-XQ")):
         fid = f"R10t-FETCH-{run}"                          # waits without GPU for worker 2's checkpoint: placed LAST in the lane (ledger OWN-26)
-        peer.append({"id": fid, "depends": [last], "allow_dependency_status": FINAL, "pass_statuses": ["COMPLETE"], "fail_statuses": ["FAILED"], "timeout_s": 30000,
+        peer.append({"id": fid, "depends": [peer[-1]["id"]], "allow_dependency_status": FINAL, "pass_statuses": ["COMPLETE"], "fail_statuses": ["FAILED"], "timeout_s": 30000,
                      "result_file": f"{R9}/runs/FROM-PEER/{run}/fetch.json", "command": f"bash {R9}/acq/fetch_peer_ckpt.sh {run} 1000 25200", "preflight": "set -e; true"})
         peer.append(day.panel(L, kind, label, day.fp(run), [fid]))
     for e in peer:
@@ -115,8 +116,10 @@ def worker1():
     for e in peer:
         if "run_xz_eval.sh" in e["command"] and "QX2" in e["id"]:
             e["preflight"] = READY + e["preflight"].replace("set -e; ", "", 1)
-    out[peer_at]["depends"] = [peer[-1]["id"]]                 # the extended cells start after the peer readouts (one GPU job at a time)
-    out[peer_at]["allow_dependency_status"] = FINAL
+    assert out[peer_at]["depends"] == [core]                   # the extended cells wait for necessity + sufficiency to PASS; they sit after the peer readouts in the lane
+    for e in out:
+        if "UNSH" in e["id"] and e["id"].endswith(("-TRAIN", "-GATE")):
+            e["preflight"] = READY + e["preflight"].replace("set -e; ", "", 1)      # the derived parent comes from the CPU preparation
     return out[:peer_at] + hold(peer) + out[peer_at:]          # worker 2's arms are read before the extended cells and the optional stage
 
 
