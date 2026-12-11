@@ -137,3 +137,51 @@ most of it does not: 0.59 with no false alarm is still far above the flat arm an
   of pharyngealised tokens (0.75 here, 0.78 in the seen arms, 0.87 on real zˤ) goes with pharyngealisation itself —
   the recogniser on pharyngealised audio, or a real effect of the pharyngeal direction — not with the lane's size.
   Exploratory reading; the calibrated identity rule is still missing.
+
+## 7. Joint holdout: marking transfers, the BASE does not (read 23:15 UTC; exploratory readings, large effect)
+The modifier probe gave the joint-holdout hybrid arm (no zˤ, no ðˤ in acquisition) 0.59 on zˤ (section 5). The two
+readings that look at the consonant itself say those tokens are not z:
+
+| arm (150 zˤ tokens) | decoded as z | marked AND decoded as z | decoded s | deleted | acoustic voicing score above threshold |
+|---|---|---|---|---|---|
+| real recordings | 0.87 | 121 | 2 | 1 | 0.81 (real sˤ: 0.15, real s: 0.20) |
+| hybrid seen, seeds 1 / 2 / 3 | 0.78 / 0.79 / 0.86 | 112 / 100 / 118 | 0 / 3 / 4 | 4 / 5 / 2 | 0.94 (seed 1) |
+| hybrid, zˤ held out, seeds 1 / 2 / 3 | 0.75 / 0.67 / 0.53 | 78 / 69 / 66 | 0 / 11 / 22 | 10 / 6 / 8 | 0.87 / 0.63 / 0.61 |
+| **hybrid, zˤ AND ðˤ held out** | **0.07** | **3** | **54** | 25 | **0.27** |
+| flat, zˤ held out, seeds 1 / 2 / 3 | 0.77 / 0.85 / 0.87 | 22 / 9 / 21 | 4 / 2 / 4 | 0 / 0 / 3 | 0.81 (seed 1) |
+
+In the same joint-holdout arm PLAIN z is intact: 22 of 24 tokens decoded as z, voicing score above threshold for
+0.70. Of its zˤ tokens judged marked, 29 are decoded s, 21 a, 15 deleted. Both readings are uncalibrated (the
+decoding has no pharyngealised symbols; the voicing rule failed its gate at balanced accuracy 0.83), but they are
+independent of each other and agree, and the effect is not marginal.
+
+Donor exposure in acquisition (tokens in the rows the trainer keeps; at most 3,000 donor rows are drawn per run):
+
+| holdout | ðˤ (voiced fricative) | rˤ (sonorant) | tˤ (voiceless stop) | sˤ (voiceless sibilant) |
+|---|---|---|---|---|
+| zˤ | 3,056 | 910 | 1,075 | 330 |
+| zˤ and ðˤ | 0 | 622 | 872 | 280 |
+| zˤ and sˤ (XZS, queued) | 2,999 | 856 | 1,042 | 0 |
+
+Reading:
+- **What transfers to an unseen segment is the pharyngeal marking; the base consonant's voicing comes with the
+  donors.** With the voiced emphatic ðˤ trained (3,056 tokens) the held-out zˤ is mostly a voiced z-like sibilant;
+  with only sˤ and tˤ as obstruent donors it is mostly a voiceless, s-like one — the model then realises "sibilant
+  + pharyngeal" as the emphatic sibilant it knows, sˤ. HYPOTHESIS (strongly suggested, not established): the
+  modifier lane's pharyngeal direction is not independent of voicing; it carries what its donors have in common.
+- This replaces the evening's "the modifier interferes with identity at its trained strength" with a sharper claim:
+  the interference depends on DONOR COMPOSITION, not on the lane's size (the size control, section 6, is clean;
+  seed 1 with ðˤ trained is clean).
+- Consequence for every earlier number: "held-out zˤ marked at 0.71-0.81" is a statement about pharyngeal marking.
+  As a statement about the segment, the single holdout gives 0.44-0.52 (marked and decoded as z) and the joint
+  holdout about 0.02. The flat arms keep z (0.77-0.87) because they do not mark it.
+- Prediction written before the XZS result (zˤ and sˤ held out; donors ðˤ 2,999, tˤ, rˤ): held-out zˤ stays
+  voiced and z-like (as in the single holdout), and held-out sˤ is pulled towards a VOICED sibilant (more tokens
+  decoded z than in the day's sˤ-held-out arm). If instead sˤ stays voiceless there, the base's own voicing wins
+  when the donors disagree, and the joint-holdout result needs another explanation.
+
+Next experiment this designs (not queued: it needs filtered donor manifests and their audit): **graded donor
+exclusion**. Hold zˤ out and give the acquisition 0, 10 %, 30 %, 100 % of the ðˤ rows (same rows otherwise, same
+seed), hybrid and flat; read marked rate, decoded-as-z and the acoustic voicing score per dose. A monotone rise of
+"marked and z" with the ðˤ dose, flat staying at its floor, would establish the donor dependence; a step at any
+non-zero dose would say a few examples of a voiced emphatic are enough. About 0.9 GPU-h per arm.
