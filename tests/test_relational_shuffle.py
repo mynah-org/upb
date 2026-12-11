@@ -245,3 +245,16 @@ def test_an_inventory_key_that_is_not_nfc_is_refused():
     import unicodedata
     m, rep = rs.build({**INV, unicodedata.normalize("NFD", "ã"): 2}, "full", 1, CHARS, F, LANE, PAIRS, tries=2)
     assert m is None and "not NFC" in rep["seeds_refused"][0]["problems"][0]
+
+
+def test_a_short_run_is_never_recorded_as_a_parent():
+    """The launcher's verdict (pure): COMPLETE only when the run was asked to go to the end and its record says it did."""
+    full = tp.trainer_args(["--steps", "8000", "--save-every", "4000,8000"])
+    canary = tp.trainer_args(["--steps", "8000", "--stop-at", "20"])
+    assert tp.planned_steps(full) == (8000, None) and tp.planned_steps(canary) == (8000, 20) and tp.planned_steps(tp.trainer_args(["--steps=20", "--stop=5"])) == (20, 5)
+    assert tp.verdict("COMPLETE", 8000, 8000, None) == "COMPLETE"
+    assert tp.verdict("STOPPED", 20, 8000, 20) == "STOPPED_EARLY"
+    assert tp.verdict("COMPLETE", 20, 8000, 20) == "FAILED_UNEXPECTED_STATUS"          # a trainer that called a stopped run complete
+    assert tp.verdict("COMPLETE", 4000, 8000, None) == "FAILED_UNEXPECTED_STATUS"      # the record's step is not the planned one
+    assert tp.verdict("COMPLETE", 8000, None, None) == "FAILED_UNEXPECTED_STATUS"      # the planned length is unknown
+    assert tp.verdict(None, None, 8000, None) == "FAILED_NO_TRAINER_RESULT"

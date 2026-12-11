@@ -3,7 +3,7 @@
 # from wave 1, the same pool, exposure, seed, save and evaluation schedule: v2/run_wave2_train.sh), the only
 # difference being the map: the launcher train_parent_map.py replaces the trainer's own derangement in memory.
 # Written 2026-12-11; first use is a canary with `--stop-at 20` (result status STOPPED_EARLY), never a parent.
-# Writes only under the gap-cycle staging: $G/runs/PARENT/NAME. usage: run_parent_map.sh NAME MAP.json EXPOSURE_ROWS [trainer options...]
+# Writes only under the gap-cycle staging: $G/runs/PARENT/NAME. usage: run_parent_map.sh NAME MAP.json EXPOSURE_ROWS [--stop-at N]
 set -euo pipefail
 NAME=${1:?}; MAP=${2:?}; EXPOSURE=${3:?}; shift 3
 STAGE=/home/gabriele/fable-upb-staging
@@ -12,6 +12,9 @@ V2=$R9/v2; DATA=$STAGE/data/mls23clean; MODEL=$STAGE/regression/upb_native/engli
 PY=/home/gabriele/mynah-s2s/.venv-v2/bin/python
 export HF_HOME=/home/gabriele/mynah-s2s/hf-v3
 [[ "$NAME" =~ ^[A-Za-z0-9._-]+$ && "$NAME" != .* ]] || { echo "NAME must be a plain directory name" >&2; exit 2; }
+# The only option a caller may add is the canary's early stop: anything else (another --out, --steps, --seed, a
+# holdout) would make a run that is not the matched parent, or write outside the staging.
+if (( $# )); then [[ $# == 2 && "$1" == "--stop-at" && "$2" =~ ^[0-9]+$ ]] || { echo "only '--stop-at N' may follow the exposure" >&2; exit 2; }; fi
 RUN=$G/runs/PARENT/$NAME
 SEL=$R9/runs/W1_SELECTION.json
 test -s "$SEL"; test -s "$MAP"; test -s "$MAP.report.json"; test ! -e "$RUN"

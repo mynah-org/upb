@@ -27,6 +27,10 @@ H = ("Relational shuffled parent (2026-12-11 evening): corrected control of the 
      "with its true vector (ledger NDR-01); this parent uses a declared map that deranges every core and keeps modifier relations. ")
 
 
+STATUSES = ["COMPLETE", "STOPPED_EARLY", "STARTED", "FAILED", "TRAINER_CRASHED", "TRAINER_FAILED", "FAILED_MAP_NOT_USED", "FAILED_NO_TRAINER_RESULT", "FAILED_UNEXPECTED_STATUS",
+            "FAILED_NO_CHECKPOINT", "FAILED_CHECKPOINT_READ", "FAILED_MAP_NOT_IN_CHECKPOINT"]        # every status train_parent_map.py can write
+
+
 def entries():
     L = n1.Lane("w2", f"{QDIR}/campaign_20261209_dgx2r9z.json", f"{R9}/peer/runs/QUEUE-SNAPSHOT/campaign_20261209_dgx1r9x.json", " --worker w2")
     out = []
@@ -36,7 +40,7 @@ def entries():
         run = "W2-REL1" + ("-CANARY" if name == "CANARY" else "")
         o = f"{G}/runs/PARENT/{run}"
         out.append({"id": f"R10u-RELP-{name}", "status": "HELD", "held_reason": OWNER, "depends": [] if name == "CANARY" else ["R10u-RELP-CANARY"], "allow_dependency_status": ["PASS"],
-                    "pass_statuses": passes, "fail_statuses": ["FAILED", "TRAINER_CRASHED", "FAILED_MAP_NOT_USED", "FAILED_NO_TRAINER_RESULT", "FAILED_NO_CHECKPOINT", "FAILED_MAP_NOT_IN_CHECKPOINT", "STARTED"],
+                    "pass_statuses": passes, "fail_statuses": [x for x in STATUSES if x not in passes],
                     "timeout_s": timeout, "result_file": f"{o}/train/PARENT_MAP.json",
                     "preflight": f"set -e; test -s {MAP}; test -s {MAP}.report.json; test ! -e {o}; test -s {G}/experiments/r9/next/run_parent_map.sh",
                     "command": day.guard(L, f"RELP-{name}", est) + f"bash {G}/experiments/r9/next/run_parent_map.sh {run} {MAP} 64000{extra}", "hypothesis": H + what})

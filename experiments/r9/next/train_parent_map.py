@@ -95,6 +95,57 @@ def check_checkpoint(ckpt_config: dict, mapping: dict) -> list[str]:
     return p
 
 
+def planned_steps(targs: dict):
+    """(steps, stop_at) as the trainer will read them (its parser accepts unambiguous abbreviations); None when absent."""
+    def one(prefixes):
+        v = [targs[k] for k in targs if any(k == p or (len(k) > 3 and p.startswith(k)) for p in prefixes)]
+        return int(v[-1]) if v and isinstance(v[-1], str) and v[-1].lstrip("-").isdigit() else None
+    return one(["--steps"]), one(["--stop-at"])
+
+
+def verdict(trainer_status, result_step, steps, stop_at) -> str:
+    """The marker's status from the trainer's own record (pure). COMPLETE only for a run that was asked to go to the
+    end and whose record says it did: a short run is a test, never a parent."""
+    short = stop_at is not None and steps is not None and 0 < stop_at < steps
+    if trainer_status == "STOPPED":
+        return "STOPPED_EARLY"
+    if trainer_status != "COMPLETE":
+        return "FAILED_NO_TRAINER_RESULT"
+    if short or steps is None or result_step != steps:
+        return "FAILED_UNEXPECTED_STATUS"
+    return "COMPLETE"
+
+
+def verify_run(out: str, targs: dict, mapping: dict, marker: dict) -> int:
+    try:                                                               # the trainer's own record: it exits 0 also when stopped early
+        res = json.load(open(os.path.join(out, "results.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        res = {}
+    steps, stop_at = planned_steps(targs)
+    marker["trainer_status"], marker["trainer_steps"], marker["planned"] = res.get("status"), res.get("steps"), {"steps": steps, "stop_at": stop_at}
+    marker["status"] = verdict(res.get("status"), res.get("steps"), steps, stop_at)
+    rc = 0 if marker["status"] in ("COMPLETE", "STOPPED_EARLY") else 4
+    last = str(res.get("last_checkpoint") or "")
+    if last:                                                           # the file the trainer names, nothing else
+        path = last if os.path.isabs(last) else os.path.join(out, last)
+        if os.path.dirname(os.path.abspath(path)) != os.path.abspath(out) or not os.path.isfile(path):
+            marker["status"] = "FAILED_NO_CHECKPOINT"
+            return 4
+    else:
+        cks = sorted((n for n in os.listdir(out) if re.fullmatch(r"checkpoint_\d+\.pt", n)), key=lambda n: int(n[11:-3]))
+        if not cks:
+            marker["status"] = "FAILED_NO_CHECKPOINT"
+            return 4
+        path = os.path.join(out, cks[-1])
+    import torch
+    probs = check_checkpoint(torch.load(path, map_location="cpu", weights_only=False)["cpe_config"], mapping)
+    marker["checkpoint_checked"], marker["checkpoint_problems"] = os.path.basename(path), probs
+    if probs:
+        marker["status"] = "FAILED_MAP_NOT_IN_CHECKPOINT"
+        return 4
+    return rc
+
+
 def main(argv: list[str]) -> int:
     if "--" not in argv:
         print(__doc__, file=sys.stderr)
@@ -147,30 +198,16 @@ def main(argv: list[str]) -> int:
         with open(os.path.join(out, "PARENT_MAP.json"), "w", encoding="utf-8") as f:
             json.dump(marker, f, ensure_ascii=False, indent=1)
         raise
-    marker.update(status="COMPLETE" if rc == 0 else "TRAINER_EXIT_%d" % rc, derangement=log)
+    marker.update(status="COMPLETE" if rc == 0 else "TRAINER_FAILED", trainer_rc=rc, derangement=log)       # a closed status vocabulary: the queue lists them
     if rc == 0 and log.get("calls") != 1:
         marker["status"] = "FAILED_MAP_NOT_USED"                      # the trainer never asked for the map: the run is NOT this control
         rc = 4
     if rc == 0:                                                        # the map the run really trained with, read back from its last checkpoint
-        cks = sorted((n for n in os.listdir(out) if re.fullmatch(r"checkpoint_\d+\.pt", n)), key=lambda n: int(n[11:-3]))
-        try:                                                           # the trainer's own record: it exits 0 also when stopped early
-            res = json.load(open(os.path.join(out, "results.json"), encoding="utf-8"))
-        except (OSError, ValueError):
-            res = {}
-        marker["trainer_status"] = res.get("status")
-        if res.get("status") != "COMPLETE":
-            marker["status"] = "STOPPED_EARLY" if res.get("status") == "STOPPED" else "FAILED_NO_TRAINER_RESULT"    # a short run is a test, never a parent
-            rc = rc if res.get("status") == "STOPPED" else 4
-        if os.path.basename(str(res.get("last_checkpoint") or "")) in cks:
-            cks = [os.path.basename(res["last_checkpoint"])]
-        if not cks:
-            marker["status"], rc = "FAILED_NO_CHECKPOINT", 4
-        else:
-            import torch
-            probs = check_checkpoint(torch.load(os.path.join(out, cks[-1]), map_location="cpu", weights_only=False)["cpe_config"], mapping)
-            marker["checkpoint_checked"], marker["checkpoint_problems"] = cks[-1], probs
-            if probs:
-                marker["status"], rc = "FAILED_MAP_NOT_IN_CHECKPOINT", 4
+        try:
+            rc = verify_run(out, targs, mapping, marker)
+        except BaseException as e:                                     # an unreadable checkpoint must not leave the verdict of the trainer alone
+            marker.update(status="FAILED_CHECKPOINT_READ", error=repr(e)[:500])
+            rc = 4
     with open(os.path.join(out, "PARENT_MAP.json"), "w", encoding="utf-8") as f:
         json.dump(marker, f, ensure_ascii=False, indent=1)
     return rc

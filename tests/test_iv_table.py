@@ -49,7 +49,25 @@ def test_unread_tokens_are_counted_and_bound_the_rate_on_both_sides(tmp_path):
     g = r["members"]["marked"]["systems"]["garbled"]
     assert g["scored"] == 10 and g["unread"] == 10 and g["rate"] == 1.0
     assert g["rate_if_unread_not_marked"] == 0.5 and g["rate_if_unread_marked"] == 1.0
-    assert g["vs_reference"]["common_tokens"] == 10 and g["vs_reference"]["diff"] == 0.0 and g["vs_reference"]["unread_change"] == 10
+    v = g["vs_reference"]
+    assert v["common_tokens"] == 10 and v["diff"] == 0.0 and v["unread_change"] == 10 and v["unread_here_only"] == 10 and v["unread_in_reference_only"] == 0
+    assert v["diff_bounds_with_unread"] == [-0.5, 0.0]                      # the ten unread tokens could all be "not marked"
+
+
+def test_unread_tokens_on_different_sides_do_not_cancel(tmp_path):
+    """The reference misses five tokens, the intervened system five others: the net change of the unread count is
+    zero, and both sides are still reported."""
+    r = run(tmp_path, untouched=lambda i, s: None if i < 5 else 3.0, iv=lambda i, s: None if 5 <= i < 10 else -3.0)
+    v = r["members"]["marked"]["systems"]["iv"]["vs_reference"]
+    assert v["unread_change"] == 0 and v["unread_here_only"] == 5 and v["unread_in_reference_only"] == 5 and v["common_tokens"] == 10 and v["diff"] == -1.0
+    assert v["diff_bounds_with_unread"] == [-1.0, -0.5]
+
+
+def test_exports_with_no_common_token_are_refused(tmp_path):
+    panel = tmp_path / "panel.jsonl"
+    panel.write_text(json.dumps({"filename": "other", "speaker": "s"}) + "\n")
+    export(tmp_path / "a.jsonl", lambda i, s: 1.0); export(tmp_path / "b.jsonl", lambda i, s: 1.0)
+    assert T.main([str(panel), str(tmp_path / "o.json"), PAIR, f"a={tmp_path / 'a.jsonl'}", f"b={tmp_path / 'b.jsonl'}"]) == 4
 
 
 def test_a_panel_with_only_plain_tokens_gives_the_plain_member_alone(tmp_path):

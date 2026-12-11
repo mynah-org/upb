@@ -123,9 +123,11 @@ def main(argv: list[str]) -> int:
                 f.write(json.dumps(t["_rec"], ensure_ascii=False) + "\n")
                 n_out += 1
         f.flush(); os.fsync(f.fileno())
-    os.replace(out_p + ".tmp", out_p)
-    print(json.dumps({"files": len(files), "tokens": n_out, "out": out_p, "aligned_files_without_audio": len(missing), "first_missing": missing[:3]}))
-    return 4 if missing else 0                                # a wrong AUDIO_ROOT must not look like a finished extraction
+    bad = bool(missing) or n_out == 0                         # a wrong AUDIO_ROOT or an export without tokens must not look like a finished extraction:
+    final = out_p + ".incomplete" if bad else out_p           # what was written is kept under another name, never as OUT
+    os.replace(out_p + ".tmp", final)
+    print(json.dumps({"files": len(files), "tokens": n_out, "out": final, "aligned_files_without_audio": len(missing), "first_missing": missing[:3]}))
+    return 4 if bad else 0
 
 
 if __name__ == "__main__":
