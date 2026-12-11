@@ -22,8 +22,8 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "fb42ea4",
-  "repo_tree_digest": "35ad595766f1863e59f8733597b21aa3d61f67359d6ca8805a4b5d30e4cc99da"
+  "repo_commit": "0d1b543",
+  "repo_tree_digest": "405e1b554bbb23cc3bf3306dcb67ae919faa9dd6e2c40656504458f5cb737533"
  },
  "revisions": {
   "r4": {
@@ -65,7 +65,12 @@
   "XSF",
   "UNSH",
   "XQH",
-  "XJH"
+  "XJH",
+  "XJF",
+  "XZS",
+  "RELS",
+  "RELT",
+  "P2H"
  ],
  "stage_includes": {
   "C1": [
@@ -153,6 +158,26 @@
    "LATER_ARMS"
   ],
   "XJH": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "XJF": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "XZS": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "RELS": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "RELT": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "P2H": [
    "R10_RELEASE",
    "LATER_ARMS"
   ]
@@ -259,6 +284,21 @@
   ],
   "XJH": [
    "ARM-COMMANDS-XJH"
+  ],
+  "XJF": [
+   "ARM-COMMANDS-XJF"
+  ],
+  "XZS": [
+   "ARM-COMMANDS-XZS"
+  ],
+  "RELS": [
+   "ARM-COMMANDS-RELS"
+  ],
+  "RELT": [
+   "ARM-COMMANDS-RELT"
+  ],
+  "P2H": [
+   "ARM-COMMANDS-P2H"
   ]
  },
  "evidence_by_worker": {
@@ -620,6 +660,31 @@
    "kind": "record",
    "sources_bound": true,
    "path": "runs/AUDIT-EVIDENCE/arm_commands_XJH.json"
+  },
+  "ARM-COMMANDS-XJF": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_XJF.json"
+  },
+  "ARM-COMMANDS-XZS": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_XZS.json"
+  },
+  "ARM-COMMANDS-RELS": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_RELS.json"
+  },
+  "ARM-COMMANDS-RELT": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_RELT.json"
+  },
+  "ARM-COMMANDS-P2H": {
+   "kind": "record",
+   "sources_bound": true,
+   "path": "runs/AUDIT-EVIDENCE/arm_commands_P2H.json"
   }
  },
  "findings": [
@@ -9381,7 +9446,7 @@
    "description": "Two tensor tests of the intervention launcher failed on their first execution: one asked the shuffled arm for a feature-named operation with an empty selection, the other called the intervened front on a pack featurised before the installation. Both contradict guards added later the same day (the tests were never run after those guards).",
    "status": "PATCHED",
    "blocks": [],
-   "verification": "The guards are the intended behaviour; the tests were wrong. Corrected; a test now also asserts the refusal on the shuffled arm. Worker 1, staging 7e7b822: step tests rc 0 (266 tests with the tensor suite).",
+   "verification": "The guards are the intended behaviour; the tests were wrong. Corrected; a test now also asserts the refusal on the shuffled arm. Worker 1, staging 7e7b822: step tests rc 0 (267 tests with the tensor suite).",
    "patch": "55f4de0",
    "regression_tests": [
     "tests/test_intervene_torch.py::test_the_shuffled_arm_refuses_an_operation_naming_a_feature_even_with_an_empty_selection"
@@ -9536,6 +9601,112 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "XQH stays HELD; a q holdout needs parents without q (owner decision).",
+   "auto_verify": []
+  },
+  {
+   "id": "EVR-01",
+   "source": "evening reviews of 2026-12-11 (Neon High, Codex Luna Max: reviews/20261211_evening/review)",
+   "source_ref": "Neon A2, A3; Luna 2, 3",
+   "severity": "HIGH",
+   "class": "checkpoint derivation",
+   "description": "The parent launcher trusted the trainer's status without the step count (a short run could be recorded COMPLETE), wrote an open status vocabulary (TRAINER_EXIT_n) that the queue entries did not list, verified whichever checkpoint sorted last, and left its marker at STARTED when the verification crashed.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed in the code (the deployed trainer does write STOPPED for --stop-at, so the canary as queued was not affected). COMPLETE now needs a run asked to go to the end whose record is at the planned step; closed vocabulary; the checkpoint the trainer names, at the planned step; FAILED_CHECKPOINT_READ on a crash.",
+   "patch": "d74ac09",
+   "regression_tests": [
+    "tests/test_relational_shuffle.py::test_a_short_run_is_never_recorded_as_a_parent",
+    "tests/test_relational_entries.py::test_every_status_the_launcher_can_write_is_known_to_the_entries"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "EVR-02",
+   "source": "evening reviews of 2026-12-11 (Neon High, Codex Luna Max: reviews/20261211_evening/review)",
+   "source_ref": "Neon A1; Luna 1",
+   "severity": "HIGH",
+   "class": "launch wrapper",
+   "description": "The parent wrapper passed any trailing option to the trainer (another --out, --steps, --seed, a holdout) and ignored the environment overrides the matched parents' wrapper honours; it accepted any COMPLETE map.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Only '--stop-at N' may follow; POOL_OVERRIDE / TRAIN_MANIFEST / DEV_MANIFEST / LANGS set = refused; the map report must be a full derangement (no identity unit, no true vector; a relational map with no true core and a true modifier lane). Shell: syntax checked; first execution is the canary.",
+   "patch": "8f1c733",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "EVR-03",
+   "source": "evening reviews of 2026-12-11 (Neon High, Codex Luna Max: reviews/20261211_evening/review)",
+   "source_ref": "Neon A4; Luna 4",
+   "severity": "MEDIUM",
+   "class": "readout tooling",
+   "description": "The intervention table gave no bounds of a paired difference when tokens are unread, netted unread tokens of the two sides, accepted duplicate reference records and an empty common inventory.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Bounds of the difference, unread counts on each side, refusal of duplicates and of an empty inventory, count of recordings outside the panel.",
+   "patch": "d74ac09",
+   "regression_tests": [
+    "tests/test_iv_table.py::test_unread_tokens_on_different_sides_do_not_cancel",
+    "tests/test_iv_table.py::test_exports_with_no_common_token_are_refused"
+   ],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "EVR-04",
+   "source": "evening reviews of 2026-12-11 (Neon High, Codex Luna Max: reviews/20261211_evening/review)",
+   "source_ref": "Neon A5; Luna 5",
+   "severity": "HIGH",
+   "class": "evaluation tooling",
+   "description": "The identity extractor published its output under the final name before returning a failure for missing audio, and succeeded with zero tokens.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "A partial or empty output is kept as OUT.incomplete and the exit code is 4. Token records without a file or spans record are still not counted as failures: to be closed with the identity calibration.",
+   "patch": "d74ac09",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "EVR-05",
+   "source": "evening reviews of 2026-12-11 (Neon High, Codex Luna Max: reviews/20261211_evening/review)",
+   "source_ref": "Neon B9; Luna 9",
+   "severity": "MEDIUM",
+   "class": "claims",
+   "description": "READOUT.md: coverage statement too wide, the decision rule quoted as met against atomic on three seeds (one atomic seed exists), 'not different from zero' for the parents, the flat recovery ratio without its false-alarm change, the shuffled arm described without its deranged plain twins, XQH still named as a clean holdout.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Wording corrected the same evening; no number changed.",
+   "patch": "8f1c733",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
    "auto_verify": []
   }
  ]

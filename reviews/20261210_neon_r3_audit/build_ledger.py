@@ -1424,14 +1424,14 @@ add("EVR-01", EVR, "Neon A2, A3; Luna 2, 3", "HIGH", "checkpoint derivation", "T
     "PATCHED", [], "Confirmed in the code (the deployed trainer does write STOPPED for --stop-at, so the canary as queued was not affected). COMPLETE now needs a run asked to go to the end whose record is at the planned step; closed vocabulary; the checkpoint the trainer names, at the planned step; FAILED_CHECKPOINT_READ on a crash.", "d74ac09",
     [NX + "relational_shuffle.py::test_a_short_run_is_never_recorded_as_a_parent", "tests/test_relational_entries.py::test_every_status_the_launcher_can_write_is_known_to_the_entries"])
 add("EVR-02", EVR, "Neon A1; Luna 1", "HIGH", "launch wrapper", "The parent wrapper passed any trailing option to the trainer (another --out, --steps, --seed, a holdout) and ignored the environment overrides the matched parents' wrapper honours; it accepted any COMPLETE map.",
-    "PATCHED", [], "Only '--stop-at N' may follow; POOL_OVERRIDE / TRAIN_MANIFEST / DEV_MANIFEST / LANGS set = refused; the map report must be a full derangement (no identity unit, no true vector; a relational map with no true core and a true modifier lane). Shell: syntax checked; first execution is the canary.")
+    "PATCHED", [], "Only '--stop-at N' may follow; POOL_OVERRIDE / TRAIN_MANIFEST / DEV_MANIFEST / LANGS set = refused; the map report must be a full derangement (no identity unit, no true vector; a relational map with no true core and a true modifier lane). Shell: syntax checked; first execution is the canary.", "8f1c733")
 add("EVR-03", EVR, "Neon A4; Luna 4", "MEDIUM", "readout tooling", "The intervention table gave no bounds of a paired difference when tokens are unread, netted unread tokens of the two sides, accepted duplicate reference records and an empty common inventory.",
     "PATCHED", [], "Bounds of the difference, unread counts on each side, refusal of duplicates and of an empty inventory, count of recordings outside the panel.", "d74ac09",
     ["tests/test_iv_table.py::test_unread_tokens_on_different_sides_do_not_cancel", "tests/test_iv_table.py::test_exports_with_no_common_token_are_refused"])
 add("EVR-04", EVR, "Neon A5; Luna 5", "HIGH", "evaluation tooling", "The identity extractor published its output under the final name before returning a failure for missing audio, and succeeded with zero tokens.",
     "PATCHED", [], "A partial or empty output is kept as OUT.incomplete and the exit code is 4. Token records without a file or spans record are still not counted as failures: to be closed with the identity calibration.", "d74ac09")
 add("EVR-05", EVR, "Neon B9; Luna 9", "MEDIUM", "claims", "READOUT.md: coverage statement too wide, the decision rule quoted as met against atomic on three seeds (one atomic seed exists), 'not different from zero' for the parents, the flat recovery ratio without its false-alarm change, the shuffled arm described without its deranged plain twins, XQH still named as a clean holdout.",
-    "PATCHED", [], "Wording corrected the same evening; no number changed.")
+    "PATCHED", [], "Wording corrected the same evening; no number changed.", "8f1c733")
 
 
 def _tool():
