@@ -1,7 +1,8 @@
 # Architecture and phonetic representation
 
 - **Backbone**: Pocket TTS FlowLM, 24 layers, flow matching over codec latents at 12.5 frames per second; a linear
-  head `flow_lm.out_eos` (1,025 parameters) on the guidance-combined state decides stopping (threshold −1).
+  head `flow_lm.out_eos` (1,025 parameters) on the guidance-combined state decides stopping (served threshold −1;
+  a readout at −3 on 2026-12-11 is an exploratory diagnosis, not a new default).
 - **Encoder** (`upbn/encoder.py`, class `UPBEncoder`): IPA text → segments (`upbn/phonetics_v2.py`) → per-segment
   vector → layer norm → low-rank language FiLM → two context blocks (kernels 3 and 5, receptive field ±3 segments)
   → projection → L2 norm × gain. It replaces the backbone's text conditioning.

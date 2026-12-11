@@ -19,7 +19,9 @@ One agent turn with a task file, provider fallback (`codex`, then `agy`), a writ
 agent at a time), and a record of task, answer and commit. It schedules nothing. A persistent loop is a cron line
 or a tmux session that calls it with a standing task ("read STATE.md, read the queues, act within the plan and the
 budget, update STATE.md"); that loop is NOT set up.
-Verified on the development machine: see `../reviews/20261211_migration/` (fresh-agent onboarding run).
+Verified on the development machine only: one read-only turn with a fresh agent that had no earlier context
+(`../reviews/20261211_migration/onboarding_run1/`: task, answer, log, run record). The write mode, the fallback to
+the second provider and any run on a worker are NOT verified.
 
 ## Migration stages
 1. Inventory and preservation — done (this repository; `reproducibility.md`).

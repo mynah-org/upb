@@ -8,7 +8,7 @@ bypassed to keep a GPU busy.
 
 ## 0. First five minutes
 
-1. Reload the ledger (`reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`, 320 findings; the workers still hold the
+1. Reload the ledger (`reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`, 346 findings after the third review round; the workers still hold the
    260-finding one). 2. `date -u` on each worker, both queues (`qstat`), `budget_guard.py`, disk (≥ 100 GB reserve).
 3. Nothing else is started before part 1 is read.
 
