@@ -13,7 +13,10 @@ HERE = Path(__file__).resolve().parent
 X = json.load(open(sys.argv[1] if len(sys.argv) > 1 else HERE / "xz2_contrasts.json", encoding="utf-8"))
 ALL = X["subsets"]["all"]
 ENC = [e for e in ("HYBRID", "FLAT", "SHUF", "ATOM") if f"{e}:heldout" in ALL["absolute"]]
+EXTRA = sorted({k.split(":")[0] for k in ALL["absolute"]} - set(ENC))
 NAME = {"HYBRID": "hybrid", "FLAT": "flat", "SHUF": "shuffled", "ATOM": "atomic"}
+for _e in EXTRA:
+    NAME[_e] = (_e.replace("HYBRID", "hybrid").replace("FLAT", "flat").replace("SHUF", "shuffled").replace("ATOMana", "atomic, analogical row").replace("s2", ", seed 2").replace("s3", ", seed 3"))
 f2 = lambda v: "n/a" if v is None else f"{v:.2f}"            # noqa: E731
 ci = lambda c: "" if not c else f" [{c[0]:.2f}, {c[1]:.2f}]"   # noqa: E731
 sg = lambda v: "n/a" if v is None else f"{v:+.2f}"           # noqa: E731
@@ -50,6 +53,8 @@ def xz_direct(sub):
     rows = []
     for k, v in sub["direct"].items():
         a, b = k.split(" - ")
+        if a not in ENC or b not in ENC:
+            continue
         rows.append([f"{NAME[a]} − {NAME[b]}", f"{sg(v['heldout_recall']['diff'])}{ci(v['heldout_recall']['ci95'])}", str(v["heldout_recall"]["common_tokens"]),
                      f"{sg(v['heldout_false_alarm']['diff'])}{ci(v['heldout_false_alarm']['ci95'])}", f"{sg(v['heldout_discrimination']['diff'])}{ci(v['heldout_discrimination']['ci95'])}",
                      f"{sg(v['parent_relative_gain_difference']['diff'])}{ci(v['parent_relative_gain_difference']['ci95'])}", f"{sg(v['seen_recall']['diff'])}{ci(v['seen_recall']['ci95'])}"])
@@ -178,6 +183,10 @@ Voice prompts: another recording of the same speaker whose text does not hold z�
 <p class="small">The parents do not discriminate zˤ from z (recall about equal to false alarm, AUC about 0.5): their "recall" is a bias of the probe on out-of-domain speech, not partial knowledge. The recovered fraction therefore mixes a bias shift with acquisition and must be read together with recall − FA and the AUC (table above).</p>
 <h3>Direct matched contrasts between held-out arms (token-paired, speaker bootstrap)</h3>
 {xz_direct(ALL)}
+{("<h3>Further seeds and controls on the same panel (added by the day's queue)</h3>" + table(["system", "seen-arm recall", "held-out recall", "held-out false alarm", "held-out recall − FA", "held-out − parent"],
+    [[NAME[e], f"{f2(ALL['absolute'][e + ':seen']['recall']['rate'])}", f"{f2(ALL['absolute'][e + ':heldout']['recall']['rate'])}{ci(ALL['absolute'][e + ':heldout']['recall']['ci95'])}",
+      f2(ALL['absolute'][e + ':heldout']['false_alarm']['rate']), f"{sg(ALL['absolute'][e + ':heldout']['discrimination']['recall_minus_fa'])}{ci(ALL['absolute'][e + ':heldout']['discrimination']['ci95'])}",
+      f"{sg(ALL['parent'][e]['heldout_minus_parent']['recall']['diff'])}{ci(ALL['parent'][e]['heldout_minus_parent']['recall']['ci95'])}"] for e in EXTRA])) if EXTRA else ""}
 <h3>Robustness strata</h3>
 {xz_strata()}
 <p><span class="m">MEASURED.</span> The hybrid held-out arm realises zˤ on about seven tokens in ten with a low false alarm, and separates zˤ from z as well as its seen arm (AUC {f2(hy['discrimination']['auc'])} against {f2(ALL['absolute']['HYBRID:seen']['discrimination']['auc'])}).
