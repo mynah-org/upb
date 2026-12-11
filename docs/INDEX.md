@@ -1,0 +1,26 @@
+# Documentation index (read only what the task needs)
+
+| file | read it when |
+|---|---|
+| `objectives.md` | you need the scientific objective, the hypotheses and what would decide each |
+| `architecture.md` | you touch the encoder, the feature schema or the checkpoint format |
+| `training.md` | you prepare or read a training / acquisition run |
+| `evaluation.md` | you read or build a measurement (probes, gates, STIT, calibration) |
+| `testing.md` | you run tests, validate code on real checkpoints or reproduce a readout |
+| `dgx.md` | you touch the lab machines: queues, budget, recovery, storage |
+| `reproducibility.md` | you need checkpoint genealogy, provenance, pinned revisions, what is not in git |
+| `agent-workflow.md` | you start or end a session, call an independent reviewer, or change the ledger |
+| `coordinator.md` | you work on running research without the development machine |
+| `pitfalls.md` | something behaves strangely: known traps, with the incident behind each |
+| `ACQUISITION_PLAYBOOK.md`, `EOS_PLAYBOOK.md`, `DONOR_ATLAS.md` | procedure for an acquisition, a stopping problem, donor choice |
+| `IDEA_INVENTORY.md` | which ideas were tested, rejected, invalidated or never run (with the reason) |
+| `STIT_CAPABILITY_MATRIX.md` | which measurement exists for which contrast and how well it is calibrated |
+| `provenance/` | manifests of what stays outside git |
+| `history/` | earlier long-form state, plans, findings log and handoffs (records; do not rewrite) |
+
+Dated work lives under `reviews/<date>_<topic>/`: reviews with their prompts, readouts, plans. Latest:
+`reviews/20261211_afternoon/` (`TONIGHT_PLAN.md`, `LEDGER_TRIAGE.md`, three review rounds),
+`reviews/20261211_gap_cycle/` (`VALIDATION_RUNBOOK.md`, `NDR01_SHUFFLED_CONTROL.md`),
+`reviews/20261211_morning/` (campaign report sources), `reviews/20261210_neon_r3_audit/` (ledger).
+Historical records keep the paths of the checkout they were written in (`research/upb/...`, worker paths): read
+them relative to this repository's root; they are not rewritten.

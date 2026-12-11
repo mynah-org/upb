@@ -1,25 +1,39 @@
-# Universal Phonetic Backbone research workspace
+# UPB — Universal Phonetic Backbone
 
-This is the canonical local research repository for the Universal Phonetic
-Backbone (UPB) campaign. DGX machines are optional current compute resources,
-not the project identity. The workspace is deliberately separate from release
-repository history.
+Research code and records for a shared phonetic backbone for speech synthesis: one compact model that acquires
+phonetic capabilities from real speech, keeps them, composes them into combinations it was never trained on, and
+reuses them across languages and voices, without extra inference-time modules or per-language models.
 
-- `PLAN.md` is the single campaign plan.
-- `AGENTS.md`, `STATE.md`, `FINDINGS.md` and `EXPERIMENTS.md` are the fresh
-  session handoff and cumulative evidence index.
-- `EXPERIMENTS.jsonl` is the cumulative machine-readable registry.
-- `OVERNIGHT_LOG.md` and `NEXT.md` are continuation notes; `PLAN.md` remains
-  the only authoritative TODO list.
-- `scripts/` contains every new experiment source needed to reproduce the
-  worker runs; no unique source is kept only on a DGX.
+Status: research. Nothing here is a released model. Results are stated with their evidence class in `FINDINGS.md`.
 
-The immutable Mixed23 parent and tokenizer are referenced by SHA in
-`EVIDENCE.json`. Checkpoints and large datasets remain on configured external
-evacuation trees, with relative paths and hashes recorded in the registry.
+## Architecture in one paragraph
+A pretrained flow-matching TTS backbone (Pocket TTS FlowLM, the present experimental foundation) is conditioned by
+our phonetic text encoder (`upbn/encoder.py`) instead of text pieces. The encoder maps each IPA segment to a
+feature vector (schema `upbn/schema_v3.py`: core articulatory lane, modifier lane, tone, state) and has four arms
+that are each other's controls: `atomic_fixed` (one row per segment), `flat_v2` (features through an MLP),
+`hybrid_v3` (additive core + gated modifier lane + low-rank interaction) and `hybrid_v3_shuffled` (features assigned
+to the wrong segments). Parents are pretrained on seven languages; a capability is then ACQUIRED from a donor
+language in a short continuation with replay (`upbn/acquire3.py`) and read with calibrated phonetic probes.
+More: `docs/architecture.md`.
 
-For local or distributed execution, copy `config/local.env.example` to the
-ignored `config/local.env` and set paths/hosts for the current environment.
+## Quickstart
+```
+python3 -m pytest -q tests/test_relational_shuffle.py tests/test_holdouts.py      # pure tests, no model needed
+python3 reviews/20261210_neon_r3_audit/build_ledger.py                            # rebuild and check the audit ledger
+```
+Everything that loads weights, audio or data runs on the lab machines through job queues: `docs/dgx.md`.
 
-The parent repository's release branches are not modified or merged by this
-workspace.
+## Map
+| read | for |
+|---|---|
+| `AGENTS.md` | rules and session procedure for agents (start here) |
+| `STATE.md` | what is running, blocked, next |
+| `PLAN.md` | prioritised research milestones |
+| `FINDINGS.md` | established results, limits, open questions |
+| `docs/INDEX.md` | all detailed documentation |
+
+## Related projects
+- **mynah-s2s** — composable speech-to-speech runtime (https://github.com/mynah-org/mynah-s2s). It does not contain UPB.
+- **STIT** — speech training integrity and evaluation toolkit (https://github.com/mynah-org/mynah-stit); UPB's
+  measurements are built on it or are candidates to move into it (`docs/evaluation.md`).
+- Model and checkpoint releases, when any, go to Hugging Face under the owner's explicit decision; none exists for UPB.
