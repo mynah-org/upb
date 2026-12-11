@@ -1,0 +1,317 @@
+{
+ "schema": "upb-identity-summary/1",
+ "segment": "sˤ",
+ "base": "s",
+ "reading": "EXPLORATORY: recogniser decode at the position; ceiling = the row of real recordings",
+ "systems": {
+  "sx_real": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 52,
+    "share_decoded_as_base": 0.9123,
+    "other_decodings": {
+     "ɔ": 1,
+     "ts": 1,
+     "t": 1,
+     "iː": 1,
+     "deleted": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 39,
+     "plain_base": 13,
+     "marked_other": 5
+    },
+    "marked_and_base_over_all_tokens": 0.6842
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 40,
+    "share_decoded_as_base": 0.8889,
+    "other_decodings": {
+     "deleted": 2,
+     "i": 1,
+     "ʃ": 1,
+     "ħ": 1
+    },
+    "probe_by_decoding": {
+     "plain_base": 39,
+     "plain_other": 5,
+     "marked_base": 1
+    },
+    "marked_and_base_over_all_tokens": 0.0222
+   }
+  },
+  "sx_HYBRID-PE": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 45,
+    "share_decoded_as_base": 0.7895,
+    "other_decodings": {
+     "deleted": 2,
+     "ts": 2,
+     "ʃ": 2,
+     "e": 1,
+     "m": 1,
+     "tʃ": 1,
+     "dʒ": 1,
+     "z": 1
+    },
+    "probe_by_decoding": {
+     "plain_base": 37,
+     "marked_base": 8,
+     "plain_other": 12
+    },
+    "marked_and_base_over_all_tokens": 0.1404
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 35,
+    "share_decoded_as_base": 0.7778,
+    "other_decodings": {
+     "deleted": 4,
+     "ts": 1,
+     "ɡ": 1,
+     "θ": 1,
+     "iː": 1,
+     "ʃ": 1,
+     "uː": 1
+    },
+    "probe_by_decoding": {
+     "plain_base": 29,
+     "marked_base": 6,
+     "plain_other": 10
+    },
+    "marked_and_base_over_all_tokens": 0.1333
+   }
+  },
+  "sx_HYBRID-A4K": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 39,
+    "share_decoded_as_base": 0.6842,
+    "other_decodings": {
+     "deleted": 3,
+     "z": 2,
+     "oː": 2,
+     "x": 1,
+     "q": 1,
+     "n": 1,
+     "k": 1,
+     "l": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 29,
+     "marked_other": 10,
+     "plain_base": 10,
+     "plain_other": 8
+    },
+    "marked_and_base_over_all_tokens": 0.5088
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 39,
+    "share_decoded_as_base": 0.8667,
+    "other_decodings": {
+     "a": 2,
+     "ts": 2,
+     "deleted": 1,
+     "k": 1
+    },
+    "probe_by_decoding": {
+     "plain_base": 33,
+     "plain_other": 6,
+     "marked_base": 6
+    },
+    "marked_and_base_over_all_tokens": 0.1333
+   }
+  },
+  "sx_HYBRID-XS": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 51,
+    "share_decoded_as_base": 0.8947,
+    "other_decodings": {
+     "a": 2,
+     "o": 1,
+     "l": 1,
+     "h": 1,
+     "t": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 26,
+     "plain_base": 25,
+     "marked_other": 3,
+     "plain_other": 3
+    },
+    "marked_and_base_over_all_tokens": 0.4561
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 38,
+    "share_decoded_as_base": 0.8444,
+    "other_decodings": {
+     "z": 2,
+     "a": 1,
+     "ə": 1,
+     "deleted": 1,
+     "d": 1,
+     "ɛ": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 1,
+     "plain_base": 37,
+     "plain_other": 6,
+     "marked_other": 1
+    },
+    "marked_and_base_over_all_tokens": 0.0222
+   }
+  },
+  "sx_FLAT-A4K": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 45,
+    "share_decoded_as_base": 0.7895,
+    "other_decodings": {
+     "f": 3,
+     "deleted": 2,
+     "r": 2,
+     "h": 1,
+     "ts": 1,
+     "ʌ": 1,
+     "a": 1,
+     "b": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 24,
+     "plain_other": 8,
+     "plain_base": 21,
+     "marked_other": 4
+    },
+    "marked_and_base_over_all_tokens": 0.4211
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 37,
+    "share_decoded_as_base": 0.8222,
+    "other_decodings": {
+     "ts": 2,
+     "deleted": 2,
+     "z": 1,
+     "i": 1,
+     "t": 1,
+     "ə": 1
+    },
+    "probe_by_decoding": {
+     "plain_base": 33,
+     "plain_other": 8,
+     "marked_base": 4
+    },
+    "marked_and_base_over_all_tokens": 0.0889
+   }
+  },
+  "sx_FLAT-XS": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 31,
+    "share_decoded_as_base": 0.5439,
+    "other_decodings": {
+     "f": 15,
+     "deleted": 3,
+     "ʊ": 2,
+     "q": 1,
+     "v": 1,
+     "ɪ": 1,
+     "iː": 1,
+     "a": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 14,
+     "plain_base": 17,
+     "plain_other": 14,
+     "marked_other": 12
+    },
+    "marked_and_base_over_all_tokens": 0.2456
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 37,
+    "share_decoded_as_base": 0.8222,
+    "other_decodings": {
+     "i": 2,
+     "ɔ": 1,
+     "deleted": 1,
+     "d": 1,
+     "ɪ": 1,
+     "p": 1,
+     "ts": 1
+    },
+    "probe_by_decoding": {
+     "plain_base": 33,
+     "plain_other": 8,
+     "marked_base": 4
+    },
+    "marked_and_base_over_all_tokens": 0.0889
+   }
+  },
+  "sx_SHUF-XS": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 10,
+    "share_decoded_as_base": 0.1754,
+    "other_decodings": {
+     "deleted": 10,
+     "a": 4,
+     "l": 2,
+     "ɛ": 2,
+     "z": 2,
+     "n": 2,
+     "ð": 2,
+     "t": 2
+    },
+    "probe_by_decoding": {
+     "marked_base": 5,
+     "plain_base": 5,
+     "plain_other": 25,
+     "marked_other": 22
+    },
+    "marked_and_base_over_all_tokens": 0.0877
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 32,
+    "share_decoded_as_base": 0.7111,
+    "other_decodings": {
+     "ɔ": 2,
+     "z": 2,
+     "deleted": 2,
+     "t": 2,
+     "d": 1,
+     "a": 1,
+     "aɪ": 1,
+     "iː": 1
+    },
+    "probe_by_decoding": {
+     "plain_base": 29,
+     "marked_base": 3,
+     "plain_other": 12,
+     "marked_other": 1
+    },
+    "marked_and_base_over_all_tokens": 0.0667
+   }
+  }
+ }
+}

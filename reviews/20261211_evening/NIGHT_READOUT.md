@@ -185,3 +185,73 @@ exclusion**. Hold zˤ out and give the acquisition 0, 10 %, 30 %, 100 % of the �
 seed), hybrid and flat; read marked rate, decoded-as-z and the acoustic voicing score per dose. A monotone rise of
 "marked and z" with the ðˤ dose, flat staying at its floor, would establish the donor dependence; a step at any
 non-zero dose would say a few examples of a voiced emphatic are enough. About 0.9 GPU-h per arm.
+
+## 8. Further causal cells on zˤ (hybrid held-out arm, seed 1; read 23:30 UTC)
+Whole held-out panel, 150 zˤ tokens of 122 speakers, no unread token; difference against the untouched arm on the
+same tokens, speaker bootstrap. Table: `results/night/iv_tables/` (zx_ext4).
+
+| intervention | marked rate | difference | plain z judged marked (24) |
+|---|---|---|---|
+| none | 0.727 [0.656, 0.794] | — | 0.04 |
+| core made voiceless at the token, modifier kept (zˤ → the core of s + pharyngeal) | 0.573 [0.493, 0.650] | −0.153 [−0.231, −0.077] | 0.04 |
+| encoder OUTPUT at the token moved half-way to plain z's | 0.060 [0.026, 0.099] | −0.667 [−0.738, −0.593] | 0.00 |
+| encoder output at the token replaced by plain z's (read earlier) | 0.067 | −0.660 | 0.00 |
+| encoder output of the neighbours replaced (read earlier) | 0.667 | −0.060 [−0.103, −0.021] | 0.04 |
+
+- The marking survives a change of the BASE (0.57 with a voiceless core): it is carried by the modifier, on a base
+  it was never paired with in training either. What that token then sounds like (an sˤ?) is the identity reading,
+  pending.
+- Half the dose at the encoder output already removes the marking completely (0.06, the plain level). The response
+  to the output is not linear in the spherical dose: the strength sweep on the modifier lane (0 … 1.5) is the
+  measurement of the curve; this cell only says the half-way point is already below threshold.
+- Seeds 2 and 3 of the random-vector control and the remaining plain-z cells are scored but not yet tabulated.
+
+## 9. sˤ held out: what the recogniser decodes at the sˤ position (EXPLORATORY, same limits as section 2)
+57 sˤ tokens, all read. "marked and s" = judged marked by the probe AND decoded as s.
+
+| arm | decoded as s | marked and s (of 57) | marked, not s | most frequent other decoding |
+|---|---|---|---|---|
+| real speech | 0.91 | 39 | 5 | — |
+| hybrid parent (no Kabyle) | 0.79 | 8 | 0 | — |
+| hybrid, all segments seen | 0.68 | 29 | 10 | deleted 3 |
+| **hybrid, sˤ held out** | **0.89** | **26** | 3 | — |
+| flat, all segments seen | 0.79 | 24 | 4 | f 3 |
+| **flat, sˤ held out** | **0.54** | **14** | 12 | **f 15** |
+| shuffled, sˤ held out (defective control, NDR-01) | 0.18 | 5 | 22 | deleted 10 |
+
+- On the marking alone the two held-out arms were not separated (hybrid 0.51, flat 0.46, difference +0.10
+  [−0.06, 0.27]). Read as a SEGMENT (marked and still an s) the hybrid held-out arm gives 26 of 57 and the flat one
+  14 of 57; the flat arm turns 15 tokens into f. Exploratory: one seed, uncalibrated decoding, no interval yet
+  (paired speaker bootstrap of the joint outcome to be computed with the calibrated rule).
+- This is the opposite side of section 7: for sˤ the remaining donors (tˤ, the voiceless emphatic, and ðˤ, zˤ) leave
+  the hybrid's base intact (0.89 against 0.91 on real speech); for zˤ without ðˤ the base moved to the voiceless
+  donors. Consistent with "the base follows what the donors share", not a test of it; XZS is the test.
+
+## 10. Content completion: the first calibration of a completion rule FAILS on Kabyle (read 23:45 UTC)
+Controls with a known answer, 192 real Kabyle recordings (8 skipped), STIT's tail verifier, three candidate rules.
+Share judged COMPLETE:
+
+| control (truth) | exact (every phone) | tolerant (P(≥2 missing) < 0.5) | coverage ≥ 0.9 |
+|---|---|---|---|
+| complete recording (complete) | 0.45 | 0.51 | 0.57 |
+| complete, last reference phone wrong (complete) | 0.02 | 0.36 | 0.47 |
+| cut before the last phone (one phone missing) | 0.01 | 0.37 | 0.48 |
+| cut at 70 % of the phones (truncated) | 0.00 | 0.00 | 0.00 |
+| complete + 4 s of other speech (complete) | 0.51 | 0.54 | 0.63 |
+| cut at 70 % + 4 s of other speech (truncated) | 0.14 | 0.20 | 0.24 |
+
+- No rule is usable as a completion label on Kabyle: half of the COMPLETE real recordings are judged incomplete by
+  every rule (0.45-0.57). The verifier is specific on clean truncation (0 of 192) and loses that under later speech
+  (0.14-0.24 of truncated items judged complete), which is exactly what a head-silenced dump contains.
+- What the owner's hypothesis predicted is visible and measured: the exact rule calls "complete with a wrong final
+  phone" incomplete (0.02), the tolerant rules do not separate it from one missing phone (0.36 against 0.37) — a
+  single doubtful phone is not evidence of truncation — but they also miss half of the complete items, so
+  tolerance alone does not give a label.
+- Cause not established. Candidates: the phone recogniser on Kabyle (it has no Kabyle training; 8 of 200 texts do
+  not even map), references that are cuts of longer sentences, the neutralisation table. The same controls are now
+  running on the seven parent languages of the preservation panel (12 recordings each — a first look, small), where
+  the stop failures were measured and the recogniser is on firmer ground.
+- Decision: NO EOS refit is released. The labels of the dump-labelling tool stay unvalidated supervision until a
+  completion rule passes these controls (complete ≥ 0.9 judged complete, truncated ≤ 0.05, under later speech too).
+  Thresholds were not relaxed. The control set and the rules are a candidate STIT capability (generic completion
+  assessment); UPB keeps only the EOS-head training and calibration.
