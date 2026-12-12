@@ -255,3 +255,34 @@ Expectation recorded before the readouts: on the overall error rate the selected
 iii stands); a gain, if any, should show on RARE phones and contexts, which the overall rate hides. The readout
 therefore reports the error rate on the tokens of rare phones (fewer than 20 tokens in `R1`) beside the overall one.
 Dataset properties and outcomes are recorded together in `docs/DATA_OUTCOMES.md` (one row per trained subset).
+
+### 11.2 Selection profiles compared on CPU (next iteration; the running round is NOT changed)
+STIT `2c0efc7` adds selection PROFILES — a few settings each, not a quality score: `breadth` (context types, the
+selector used for `P1`), `depth` (a target of five examples per context, twenty per phone, then almost nothing),
+`balanced` (targets with distinct speakers inside each), `rare_floor` (every phone to twenty examples first),
+`retention` (protect named units). On the whole French training pool (125 readers, 150 s cap per reader, rows of
+2-20 s, evaluation readers excluded), random = mean of five seeds (`reviews/20261212_track_s/selection_curves_fr.json`):
+| budget | method | context types | contexts ≥ 2 | ≥ 5 | ≥ 10 | phones | phones ≥ 20 | readers |
+|---|---|---|---|---|---|---|---|---|
+| 20 min | random | 841 | 624 | 418 | 269 | 58 | 33 | 50 |
+| | breadth | 1,247 | 794 | 461 | 283 | 78 | 35 | 42 |
+| | depth | 1,159 | 825 | **548** | 309 | 65 | 37 | 32 |
+| | rare_floor | 1,224 | 873 | 470 | 291 | 68 | 37 | 39 |
+| 60 min | random | 1,141 | 867 | 630 | 486 | 69 | 37 | 80 |
+| | breadth | **1,703** | 1,134 | 693 | 504 | 80 | 49 | 78 |
+| | depth | 1,525 | 1,182 | **813** | 530 | 75 | 52 | 70 |
+| | rare_floor | 1,620 | **1,267** | 712 | 517 | 77 | 52 | 77 |
+| 180 min | random | 1,455 | 1,157 | 859 | 695 | 74 | 47 | 109 |
+| | breadth | 1,980 | 1,556 | 1,002 | 754 | 80 | 61 | 104 |
+| | depth | 1,850 | 1,487 | **1,126** | 757 | 77 | 62 | 102 |
+What the statistics say (and only the statistics): breadth and depth are different objectives — at one hour
+breadth holds 49 % more context types than random and 10 % more contexts with five examples; depth holds 34 % more
+types and **29 % more contexts with five examples, close to three random hours (813 against 859)**. At ten examples
+every profile is within 9 % of random: frequent contexts cannot be bought by selection. Selected subsets use
+fewer readers at 20 minutes (32-42 against 50): a diversity cost to watch. The extra phones of the breadth profile
+(80 against 69) include very rare symbols that may be transcription artefacts — a quality pre-filter belongs
+before a breadth selection (the review's point).
+**Next selection arm, proposed, not queued**: `FD1` = one hour by the `depth` profile on the SAME 24 readers, cap
+and seconds as `R1` / `P1`, trained and read exactly as they are. It tests whether exposure depth, rather than
+type breadth, is the property that predicts acquisition; it is added only after `FR1` / `FP1` are read, so that
+the first comparison stays as pre-registered. A retention-profile replay bank is a separate experiment (section 5).
