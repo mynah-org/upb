@@ -197,3 +197,43 @@ Accepted changes to this document:
 Not accepted as written: none rejected; two are deferred with reasons in the reconciliation (a benchmark of the
 feature encoder against the legacy tokenizer under supervised expansion; a versioned G2P contract across
 languages) — both are real gaps, neither fits the remaining budget of this authorisation.
+
+## 11. French, first round: `FS0`, `FR1`, `FP1` (pre-registered 2026-12-12, before any of the three runs)
+Built on CPU by `experiments/s1/build_dose.py` with STIT `04d042e` (`stit.select`): 125 training readers, 16 held-out
+readers; evaluation panel 100 sentences of the held-out readers (no reader, row or text of it in any training
+subset: checked by the builder). Subsets, each 24 readers × at most 150 s, rows of 2-20 s:
+| subset | rows | hours | phones covered (of the pool's) | phones with fewer than 5 tokens | contexts (ordered phone pairs) |
+|---|---|---|---|---|---|
+| `R1` random (one seeded draw per reader) | 238 | 0.97 | 66, 7 missing | 13 | 1,145 |
+| `P1` coverage-selected, same readers, cap and seconds | 235 | 0.97 | 73, none missing | 9 | **1,433** |
+| `R3` random, 72 readers (contains `R1`) | 722 | 2.92 | 72, 7 missing | 10 | 1,437 |
+CPU finding before any training: at equal hours, readers and duration profile the selected hour covers 25 % more
+contexts than the random hour — as many as three random hours. Selection therefore HAS headroom at 1 h on this
+corpus (the review expected it might not); whether that helps a model is what `FP1` against `FR1` tests.
+Arms, all from W2-HYBRID (EMA), plain objective (`--twin-weight 0`), joint scope, 1,000 steps, seed 20261209,
+checkpoints at 500 and 1,000, trainer revision 6 with its options off (bit-identical to revision 5), stage `R6P`,
+each donor manifest with its licence receipt (Multilingual LibriSpeech French, CC BY 4.0, recorded):
+`FS0` = no new speech in the batch (replay only; the French row exists and stays untrained) — the zero of the
+curve and the recipe's own drift; `FR1` = half of each batch from `R1`; `FP1` = half from `P1`.
+1,000 steps draw 4,000 new-speech rows: about 17 passes over one hour.
+Readouts: French panel (100 sentences × seeds 11 and 29) at 500 and 1,000 steps, phone error rate against the
+recogniser's real-speech floor on the same 100 recordings; the parent-language preservation panel at 1,000 steps
+with generations at the cap per language. About 1.35 GPU-hours for the three arms.
+Rules:
+1. **Calibration first**: if the recogniser's real-speech floor on the French panel exceeds 0.30, French is
+   UNCALIBRATED and rules 2 and 4 give no verdict.
+2. **Acquired**: `FR1` (or `FP1`) within 0.05 of the floor at 1,000 steps, AND better than `FS0` by at least 0.05
+   (otherwise the model already read French without French speech and nothing was acquired by the data).
+3. **Retained / stopping**: against `FS0` and against the anchor — no calibrated parent language (cs, en, it, sw)
+   worse by more than 0.05; generations at the cap per language not more than 2 above `FS0`'s. French's own cap
+   rate is reported.
+4. **Selection**: paired bootstrap over the 100 sentences of the error-rate difference `FP1` − `FR1`; "selection
+   helps" only if the 95 % interval excludes zero AND the difference is at least 0.02, and then only after a
+   second seed of BOTH arms; otherwise "no advantage shown at 1 h" (which is not "no effect").
+5. **Next arm by the sequential rule**: `FR1` fails rule 2 → `R3`; passes at 500 steps already → a smaller dose
+   (20 min) or a distant language, not more French.
+Not measured in this round (stated): the sounds new to the model one by one (needs a calibrated rule per sound),
+speaker similarity and cross-lingual cloning, listening.
+Predictions: (i) `FS0` reads French far above the floor (by 0.15 or more); (ii) `FR1` meets rule 2 at 1,000 steps;
+(iii) `FP1` is not worse than `FR1` and the difference stays under the margin of rule 4; (iv) stopping is worse in
+`FR1` / `FP1` than in `FS0` (the French rows are long: median 14.7 s against the parent pool's 4-6 s).
