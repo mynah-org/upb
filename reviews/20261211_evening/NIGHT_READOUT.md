@@ -1072,8 +1072,8 @@ development machine; the numbers below are read from its tables, unchanged.
 | real speech | 22 | 47 / 2 | 0.965 | 0.982 | 4 | — |
 | parent | 17 | 60 / 0 | 0.030 | 0.018 | 3 | — |
 | B-only, revision 5 | 0 | 17 / 25 | 0.415 | 0.418 | 2 | 0 / 0 / 0 |
-| `B6d` (twin detached, local frames) | **20** | **39** / 0 | **0.724** | 0.327 (36 decoded q) | **29** | 0 / 0 / 0 |
-| `B6` (`B6d` + twin anchor) | **23** | **58** / 0 | **0.316** | 0.109 decoded q (12 of 110) | 7 | 0 / 0 / 2 |
+| `B6d` (twin detached, local frames) | **20** | **39** / 0 | **0.724** | 0.700 | **29** | 0 / 0 / 0 |
+| `B6` (`B6d` + twin anchor) | **23** | **58** / 0 | **0.316** | 0.309 | 7 | 0 / 0 / 2 |
 By the rules written before the run:
 1. Plain h preserved (≥ 12): **`B6d` PRESERVED (20), `B6` PRESERVED (23)**; revision 5 had 0.
 2. Plain k preserved (k ≥ 45, ɡ ≤ 8): `B6d` **NOT met** (k 39; ɡ 0 — the loss is not the old k→ɡ shift: 5 of the
