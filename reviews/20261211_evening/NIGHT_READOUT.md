@@ -320,3 +320,18 @@ different reference inventories. No published table was affected (each was read 
   account of section 7 predicts it (the voiceless donors tˤ and — for zˤ's arm — sˤ itself carry "sibilant /
   voiceless + pharyngeal"; nothing voiced and sibilant does), and XZS and the graded donor exclusion test it.
 - The flat arm keeps 0.14 after removal (hybrid 0.05): intervals overlap; not a difference.
+
+### 10c. Larger run on it / cs / en: INVALID as a calibration (kept; read 00:35 UTC), and the labels of the two dumps
+- The only larger parent-language panel on the worker (67 / 52 / 49 recordings) is the cross-voice panel: its rows
+  are PAIRS of the same sentence, one of them with an edited reference (k written as q). The "other speech" appended
+  to a truncated item was therefore often the same sentence, and half of the references do not match their audio.
+  Its numbers (truncated + other speech judged complete 0.50-0.70; Italian clean cuts 0.21) measure that confound,
+  not the rule, and are not used. Files kept under `COMPLETION/` on the worker; summaries not copied as evidence.
+- Valid so far: Kabyle at 192 recordings (no rule usable) and the 12-per-language first look (section 10b).
+- A proper control set needs: ≥ 100 recordings per language with unique texts, the appended speech taken from a
+  different text (and, as a second control, a different language), and the prefix-evaluated variant. That is a STIT
+  capability with fixtures, not an experiment script; proposed for the day, CPU only.
+- Dump labels with the mapping fallback (v5, thresholds unchanged): 131 of 402 items labelled for the hybrid
+  held-out arm, 134 of 402 for the flat seen arm; 240-242 rejected as "text never complete", 28 with phones that do
+  not map. One third labelled, by a rule that has not passed its controls: NOT sufficient reliable supervision.
+  **No EOS refit released.**
