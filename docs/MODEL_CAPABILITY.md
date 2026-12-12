@@ -61,8 +61,34 @@ on worker 1.
 | Held-out composition, sequential acquisition | RESEARCH (question B) | `FINDINGS.md`, `docs/NEXT_CYCLE.md` |
 
 ## 4. Against the earlier models (EU14, AFR7, Mixed23, G0)
-**No matched comparison exists**: the legacy models were evaluated on other panels, with another frontend and other
-scorers. What can be said from existing evidence:
+### 4.1 Matched panel, MEASURED 2026-12-12 (`tools/release/matched_panel.py`; evidence `reviews/20261212_release_validation/`)
+The same 94 items (12 per language, the campaign's preservation panel), IPA strings, voice prompts, seeds 11 and
+29, guidance 2 and a 240-frame cap through three systems; one recogniser and one scorer for all. G1 = the release
+candidate through the standalone loader (EMA weights). Phone error rate; in brackets generations at the cap of 24
+(20 for rw). The recogniser's real-speech floor is beside each language; **a floor above 0.30 means the language is
+UNCALIBRATED on this recogniser** and its row decides nothing.
+| language | real floor | G1 | Mixed23 | G0 (`upb-23` over Mixed23) | reading |
+|---|---|---|---|---|---|
+| it | 0.178 | **0.173** (0) | 0.195 (0) | 0.205 (0) | G1 at the floor, lowest |
+| cs | 0.211 | **0.211** (0) | 0.246 (2) | 0.215 (0) | G1 at the floor, equal to G0 |
+| en | 0.239 | **0.206** (1) | 0.217 (0) | 0.230 (0) | all three at the floor |
+| sw | 0.298 | **0.261** (0) | 0.374 (0) | 0.307 (0) | G1 lowest; Mixed23 0.08 above the floor |
+| xh | 0.348 (uncalibrated) | 0.330 (1) | 0.474 (3) | 0.445 (0) | not decided |
+| hi | 0.531 (uncalibrated) | 0.515 (1) | 0.508 (0) | 0.515 (2) | not decided |
+| yo | 0.454 (uncalibrated) | 0.479 (**7**) | 0.486 (2) | 0.479 (0) | not decided for content; G1 stops worst |
+| rw (not trained in G1) | 0.484 (uncalibrated) | 0.351 (0) | 0.461 (0) | 0.469 (0) | not decided |
+| generations at the cap, all | — | 10 of 188 | 7 of 188 | 2 of 188 | G0 stops best |
+| wall time per second of audio (with voice encoding) | — | 0.173 | 0.185 | 0.178 | equal |
+What this supports: on the four languages the recogniser can judge (it, cs, en, sw), **G1 is at the real-speech
+floor and not worse than Mixed23 or G0 on any of them** (lower by 0.02-0.11 than Mixed23; intervals per language
+are about ±0.03-0.05 at 24 utterances, so "not worse" is the claim, not "better"). What it does not support: any
+statement on hi, xh, yo, rw; naturalness; cloned-voice similarity; long utterances. **Stopping is G1's measured
+weakness** (yo 7 of 24 at the cap against 0-2 for the released models).
+Limits: 12 items per language; one recogniser (the legacy line's word-error recogniser is not run here); G1 was
+trained on a pool that shares corpora with this panel's languages (held-out sentences, same corpora).
+
+### 4.2 Before the matched panel (kept: what was said from non-matched evidence)
+The legacy models were evaluated on other panels, with another frontend and other scorers:
 - G0 (`upb-23` over Mixed23) reports phone error 0.345 over 23 languages against Mixed23's own 0.349 on its panel,
   and 0.2 % of generations that never end: G0 inherits Mixed23's 23 languages and its stopping. It is the broader and
   the only RELEASED UPB model today.
@@ -77,8 +103,8 @@ Supported today by evidence: intelligible synthesis at the evaluator's floor on 
 with a weak evaluator, three more; reliable stopping on six of seven with EMA weights.
 **Not ready**, in order of weight:
 1. ~~No inference export and no loader outside the research tree~~ — closed on 2026-12-12: export verified against the anchor (12 of 12 identical), standalone loader verified against the evaluator (12 of 12 identical).
-2. No listening evidence, no speaker-similarity score, no matched comparison with G0 / Mixed23: a card could not say
-   whether a user should prefer G1 to the released G0 on any language.
+2. No listening evidence and no speaker-similarity score. The matched comparison now exists (section 4.1): on it,
+   cs, en, sw G1 is not worse than G0 / Mixed23 by the recogniser; G0 covers 23 languages and stops better.
 3. yo stopping fails; hi / xh / yo intelligibility rests on a weak evaluator.
 4. No speed / memory figure, no long-utterance check.
 Assessment: **G1 is a credible experimental-preview CANDIDATE, not yet a release candidate.** The honest product
@@ -92,4 +118,4 @@ today is G0 (public, 23 languages); G1 is the research anchor of the line that c
 | 3 | Listening pack "G1 as a TTS": per language real recording / Mixed23 / G0 / G1 on the same sentences and voices, plus failures (yo caps) | generation as in 1; owner's listening | naturalness, section 4 |
 | 4 | Long utterances and speed: 20 items of 25-40 s per language with a raised cap; wall time and peak memory, GPU and CPU | about 0.2 GPU-hours | runtime figures |
 | 5 | Export + minimal loader (EMA weights, encoder, configuration; a script like G0's `upb_tts.py`) with a byte-identical check against the evaluator | CPU | point 1 of section 5 |
-State on 2026-12-12: item 5 DONE; the speed and memory part of item 4 DONE (GPU, short items); item 1 RUNNING on the preservation panel (94 items, two seeds: `tools/release/matched_panel.py`); items 2, 3 and the long-utterance part of 4 not run.
+State on 2026-12-12: item 5 DONE; the speed and memory part of item 4 DONE (GPU, short items); item 1 DONE on the preservation panel (94 items, two seeds: section 4.1; the 808-item panel is not run); items 2, 3 and the long-utterance part of 4 not run.

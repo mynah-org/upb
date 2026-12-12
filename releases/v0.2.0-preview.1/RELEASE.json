@@ -90,11 +90,10 @@
   "stit": "historical readouts ff68d3d; new work main @ 986d853"
  },
  "capability_matrix": "docs/MODEL_CAPABILITY.md",
- "regression_results": "docs/MODEL_CAPABILITY.md section 2 (against the real-speech floor); no previous UPB-native generation; matched comparison with G0 / Mixed23 NOT RUN",
+ "regression_results": "docs/MODEL_CAPABILITY.md section 2 (against the real-speech floor) and section 4.1 (matched panel against Mixed23 and generation 0, 2026-12-12: not worse on it, cs, en, sw; hi, xh, yo, rw uncalibrated; stopping worse on yo)",
  "blocking_before_publication": [
   "listening by the owner (real / Mixed23 / G0 / G1)",
   "speaker similarity",
-  "matched comparison with G0 and Mixed23 on the overlapping languages",
   "yo stopping: fixed without truncation or the language listed as unsupported",
   "data and voice licences: corpora identified and recorded (DATA_LICENCES.md); OPEN: the xh source, the weights' licence, consented example voices",
   "the owner's explicit approval of the exact files (hashes above)"
