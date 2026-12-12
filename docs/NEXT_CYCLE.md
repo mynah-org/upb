@@ -83,3 +83,67 @@ voices, listening) is proposed to the owner only after 1, 2 and 4 are read, with
 ## Not in this cycle
 More holdout arms of the kinds already read; relational parents; new donor languages; anything that produces
 another disconnected arm without answering one of the four questions.
+
+---
+
+# Cycle NC1, LAUNCHED 2026-12-12 12:31 UTC (owner's GO of that day; rules below written BEFORE any readout)
+
+Budget at launch: 68.99 of 80 GPU-hours by the guard (measured 36.75 + 31.57 + 0.17, plus the 0.5 h margin); 11.0
+available. Planned use of this cycle: about 4.5 h (seven trainings of about 0.25 h, about 21 panel generations of
+0.07-0.15 h, smokes). Runner: `experiments/nc1/run.sh` through the standalone launchers (stage `NC1`, trainer
+revision 5 on both workers); queue entries `SA-nc1-*`.
+
+## Why the capabilities were changed from the plan above (documented choice)
+The plan above made the consolidation test depend on q. The joint reading shows that the seen arm's q is NOT an
+established q (probe-marked 338 of 433, decoded q 27), so q is not used as a capability here.
+Evidence read before the launch (`reviews/20261212_nc1/baselines/`, existing arms, exploratory decode):
+- **A = pharyngealised consonants** (the modifier lane): the only capability supported by BOTH readings. zˤ "marked
+  AND decoded z" of 150: real 121, parent 31, seen arm 112 / 100 / 118 over three seeds; sˤ of 57: real 39, parent
+  8, seen 29. ðˤ and tˤ are reported beside them (ðˤ: real 13 of 27, parent 0, seen 10).
+- **B = the pharyngeal fricative ħ** (core lane; ʕ excluded with it): supported by the calibrated pair probe only —
+  real recordings 47 of 47 marked with 0 of 12 twin false alarms; parent 45 of 72 with 13 of 31 false alarms; seen
+  arm 66 of 72 with 3 of 31. **Identity of B is NOT verified**: the recogniser decodes real ħ as ħ in 19 of 47 and
+  as h in 17; the seen arm's ħ is decoded h in 50 of 72, and the seen arm's PLAIN h is decoded h in 0 of 31 (parent
+  17 of 31, real 10 of 12) — a new observation, recorded: acquisition may shift ħ toward h and weaken h. Every
+  statement about B below is therefore "probe-marked contrast, identity unverified". No better second capability
+  exists in the evidence: the emphatic stops share A's modifier (a held-out one is composed, so it is not a separate
+  capability), the uvulars are where the recogniser is weakest (real ʁ decoded q in 36 of 122).
+
+## Arms (hybrid anchor W2-HYBRID, one acquisition seed, recipe of the seen arm: joint scope, 1,000 steps)
+Exclusion drops every donor ROW that holds the segment (9,793 Kabyle rows: 4,591 hold ħ or ʕ, 5,081 an emphatic).
+| arm | start | donor rows | status |
+|---|---|---|---|
+| P | — | — | anchor, read before |
+| J (joint A+B) | anchor | all | existing seen arm, three seeds |
+| A-only | anchor | no ħ, ʕ | new (machine 1) |
+| B-only | anchor | no emphatic (ðˤ, tˤ, rˤ, zˤ, sˤ) | new (machine 2) |
+| A→B | A-only, raw weights | no emphatic | new |
+| B→A | B-only, raw weights | no ħ, ʕ | new |
+| C_A (matched control) | A-only, raw weights | no ħ, ʕ (same as A-only, 1,000 more steps) | new |
+| C_B (matched control) | B-only, raw weights | no emphatic | new |
+| A→J (rehearsal) | A-only, raw weights | all | new, if budget permits |
+Panels per arm: zˤ panel (150 / 24 twins), sˤ panel (57 / 45), ħ sub-panel of the q panel (100 rows: 72 ħ, 31 h;
+sha256 `a96ed7f0…0977`). Generation on the machine that trained, probe scoring and decoding on machine 1 only.
+
+## Decision rules (fixed here)
+Capability A is judged on the JOINT count of zˤ (marked AND decoded z, of 150); marking alone and sˤ, ðˤ, tˤ are
+reported beside it and never decide. Capability B is judged on ħ|h recall minus twin false alarm on the ħ sub-panel
+(parent 0.21, seen arm 0.82), labelled probe-only.
+1. A acquired (A-only): joint zˤ ≥ 100 (the lowest of the three seen seeds).
+2. B absent without its rows (A-only): ħ|h recall − false alarm ≤ 0.40; B acquired (B-only): ≥ 0.60.
+3. A absent without its rows (B-only): joint zˤ within 18 of the parent's 31 (18 = spread of the seen seeds). If
+   B-only is above that, the "never saw A" level is B-only's own count and rule 4 uses it.
+4. **Retention of A after B (A→B)**: RETAINED if joint zˤ ≥ 100; FORGOTTEN if within 18 of the B-only arm's count;
+   PARTIAL otherwise. C_A states what 1,000 more steps WITH A's rows hold; A→B is also reported against C_A.
+5. **Retention of B after A (B→A)**: RETAINED if ħ|h recall − false alarm ≥ 0.60; FORGOTTEN if ≤ 0.40; PARTIAL
+   otherwise; against C_B.
+6. Order: A→B and B→A are compared on both capabilities with J as the reference of a single joint acquisition.
+7. Beside every verdict: twin false alarms (z, s, h), plain h decoded as h, frames at the cap per generation
+   (stopping), the trainer's replay-dev losses per parent language (multilingual regression: a proxy; the standard
+   preservation readout is not part of this cycle and that is a stated limit).
+Predictions recorded before the readouts: (i) A→B without A's rows loses A (FORGOTTEN or PARTIAL), because the
+acquisition trains the whole model and nothing holds the modifier's use; (ii) C_A stays ≥ 100; (iii) B→A keeps the
+ħ contrast less than C_B. A failed prediction is recorded as such.
+Limits known before the run: one acquisition seed per new arm (the seed spread is known for the seen arm only; a
+held-out arm's joint count varied 25-80 across seeds); B's identity unverified; exploratory decode without a
+calibrated threshold; one parent.

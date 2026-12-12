@@ -376,6 +376,9 @@
    },
    "TESTS-LINUX": {
     "path": "runs/AUDIT-EVIDENCE/tests_linux.json"
+   },
+   "R5-VALIDATION": {
+    "path": "peer/runs/AUDIT-EVIDENCE/r5_validation_HYB2.json"
    }
   }
  },
@@ -10258,6 +10261,26 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "Entry ids of standalone work start with SA- (STATE.md, handover steps).",
+   "auto_verify": []
+  },
+  {
+   "id": "D12-13",
+   "source": "day of 2026-12-12: readout sections 21-23, storage recovery, standalone validation (reviews/20261212_storage/, reviews/20261212_standalone/)",
+   "source_ref": "owner's instruction (enable both workers)",
+   "severity": "MEDIUM",
+   "class": "deployment",
+   "description": "Worker 2 held no trainer revision 4 or 5, so no gate of a revision-5 stage could pass there and gated standalone trainings were confined to worker 1.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "v4/ and v5/ copied from worker 1 and verified file by file (source digests b007b630 and 473ee7de, equal to the ledger's); the revision-5 worker suite ran on worker 2 (91 passed, every mutation detected); the option-off equivalence of revisions 4 and 5 was run on worker 2's CPU; the atomic-option part of the validation was NOT repeated there (no atomic parent on that machine; the option is not used by stage NC1) and the ledger reads worker 1's validation record for it.",
+   "patch": "none: deployment of pinned bytes, no code change",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Stage NC1 does not use the atomic option; a stage that does must repeat that part on worker 2.",
    "auto_verify": []
   }
  ]

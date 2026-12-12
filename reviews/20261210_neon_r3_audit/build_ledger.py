@@ -841,6 +841,10 @@ EVIDENCE_BY_WORKER = {"w2": {
     "BRIDGE-ENTRIES": {"path": _P + "AUDIT-EVIDENCE/bridge_entries.json"}, "RECORDS": {"path": _P + "AUDIT-EVIDENCE/records.json"},
     "READOUT-ALL": {"path": _P + "AUDIT-EVIDENCE/readout_check_all.json"},
     "ARM-COMMANDS-EXT": {"path": "runs/AUDIT-EVIDENCE/arm_commands_EXT.json"}, "QUEUE-POWERCUT": {"path": "runs/AUDIT-EVIDENCE/queue_powercut_FLATQ2.json"}, "TESTS-LINUX": {"path": "runs/AUDIT-EVIDENCE/tests_linux.json"}}}
+# 2026-12-12: revision 5 deployed on worker 2 as a byte copy of worker 1's v4/ and v5/ (same source digests). Its
+# worker tests ran on worker 2 itself (local path, no override); the revision-5 validation record is worker 1's and is
+# bound to the source digest, so worker 2 reads it where peer_sync put it.
+EVIDENCE_BY_WORKER["w2"]["R5-VALIDATION"] = {"path": _P + "AUDIT-EVIDENCE/r5_validation_HYB2.json"}
 
 
 # Neon's review of the QUALITY of the fixes of 2026-12-10 (NEON_FIX_QUALITY_REVIEW.md, read at 20:35 UTC). Every
@@ -1512,6 +1516,8 @@ add("D12-11", D12, "own discovery (gate acceptance path)", "HIGH", "safeguards",
     "PATCHED", [], "The launcher's gate check now reads the stage's trainer revision from the ledger and compares the pinned source list with the checkout's trainer files; a gate of a stage bound to another revision is refused. Stage NC1 (next cycle, bound to revision 5) added. Validation: queue entries of the gated set on the workers (docs/STANDALONE.md).", "06beb6c", mitigation="New arms are trained by revision 5 with the added options off; R5-VALIDATION states that this reproduces revision 3, on one parent.")
 add("D12-12", D12, "own discovery (handover check)", "HIGH", "safeguards", "The standalone budget guard counts queue entries by id prefix (R10, SA): a standalone entry with another id would have used GPU time that no later guard reading counts.",
     "PATCHED", [], "The guard refuses when the local or the peer's standalone queue holds an entry whose id does not start with SA-. Checked by direct calls (three malformed queues refused, a well-formed one accepted) and by a guard reading on a worker; no queue ever held such an entry.", "61b1133", mitigation="Entry ids of standalone work start with SA- (STATE.md, handover steps).")
+add("D12-13", D12, "owner's instruction (enable both workers)", "MEDIUM", "deployment", "Worker 2 held no trainer revision 4 or 5, so no gate of a revision-5 stage could pass there and gated standalone trainings were confined to worker 1.",
+    "PATCHED", [], "v4/ and v5/ copied from worker 1 and verified file by file (source digests b007b630 and 473ee7de, equal to the ledger's); the revision-5 worker suite ran on worker 2 (91 passed, every mutation detected); the option-off equivalence of revisions 4 and 5 was run on worker 2's CPU; the atomic-option part of the validation was NOT repeated there (no atomic parent on that machine; the option is not used by stage NC1) and the ledger reads worker 1's validation record for it.", "none: deployment of pinned bytes, no code change", mitigation="Stage NC1 does not use the atomic option; a stage that does must repeat that part on worker 2.")
 
 
 def _tool():
