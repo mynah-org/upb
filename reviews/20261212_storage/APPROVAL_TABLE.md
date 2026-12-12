@@ -50,3 +50,13 @@ duplicates across the disk (the hash scan must run at a boundary with no model l
 1 now (no deletion). 2 on machine 1 today — it alone takes machine 1 from 148 to about 550 GiB and removes the
 bottleneck for the next campaign. 3 as the permanent rule once its tooling is reviewed. 4 if 1 TiB on machine 1 is
 wanted. 6 on machine 2 if 1 TiB is wanted there. 7, 8, 9 not recommended.
+
+## Trial of operation 3 on one real checkpoint (machine 2, isolated directory, source untouched; 05:37 UTC)
+`tools/storage/make_snapshot.py` on the final checkpoint of a finished arm of last night (`R10-REL1-XZ`, step 1000):
+5.02 GB → **2.52 GB** (50.2 %), 16 s on the CPU at idle priority, 8.7 GB peak memory. Proof: 279 raw, 302 EMA and 36
+encoder tensors equal by digest, every other field equal, the snapshot names the source's sha256 (which equals the
+sha256 in the arm's index file). The snapshot holds no optimizer state (measured from its archive). Its tests (4, on
+a synthetic checkpoint: kept tensor for tensor, seven kinds of wrong snapshot detected, refusals write nothing) pass
+on a worker. NOT done yet, and required before any source is removed: the evaluator and the trainer's parent path
+must accept a snapshot's identity (their contract compares the file hash with the index), an evaluation of the
+snapshot must equal the recorded one record for record, and the change needs its independent review.
