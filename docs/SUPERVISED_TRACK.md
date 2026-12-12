@@ -237,3 +237,21 @@ speaker similarity and cross-lingual cloning, listening.
 Predictions: (i) `FS0` reads French far above the floor (by 0.15 or more); (ii) `FR1` meets rule 2 at 1,000 steps;
 (iii) `FP1` is not worse than `FR1` and the difference stays under the margin of rule 4; (iv) stopping is worse in
 `FR1` / `FP1` than in `FS0` (the French rows are long: median 14.7 s against the parent pool's 4-6 s).
+
+### 11.1 Exposure, not only presence (computed on CPU with STIT `5883062`, before any French readout)
+The owner asked that sufficient exposure be measured beside unique contexts. Contexts by number of examples in each
+subset, and the share of the pool's context TOKENS whose type the subset holds:
+| subset | hours | contexts ≥ 1 | ≥ 2 | ≥ 5 | ≥ 10 | token share | phones with ≥ 5 / ≥ 20 tokens |
+|---|---|---|---|---|---|---|---|
+| `R1` random | 0.97 | 1,145 | 865 | 629 | 473 | 0.986 | 53 / 38 |
+| `P1` selected | 0.97 | 1,433 | 1,018 | 659 | 481 | 0.994 | 64 / 43 |
+| `R3` random | 2.92 | 1,437 | 1,127 | 849 | 685 | 0.995 | 62 / 47 |
+| `P3` selected | 2.92 | 1,904 | 1,482 | 976 | 740 | 1.000 | 73 / 58 |
+Reading: the selected hour equals three random hours in context TYPES (1,433 against 1,437) but not in exposure —
+at five examples or more it has 659 contexts against the random hour's 629 (+5 %) and the three hours' 849. What
+selection adds at one hour is mostly contexts seen once or twice and rare phones brought above five tokens
+(64 against 53); the frequent contexts, which carry 98.6 % of what is spoken, are already in the random hour.
+Expectation recorded before the readouts: on the overall error rate the selected hour gains little (prediction
+iii stands); a gain, if any, should show on RARE phones and contexts, which the overall rate hides. The readout
+therefore reports the error rate on the tokens of rare phones (fewer than 20 tokens in `R1`) beside the overall one.
+Dataset properties and outcomes are recorded together in `docs/DATA_OUTCOMES.md` (one row per trained subset).
