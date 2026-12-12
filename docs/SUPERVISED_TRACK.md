@@ -286,3 +286,19 @@ before a breadth selection (the review's point).
 and seconds as `R1` / `P1`, trained and read exactly as they are. It tests whether exposure depth, rather than
 type breadth, is the property that predicts acquisition; it is added only after `FR1` / `FP1` are read, so that
 the first comparison stays as pre-registered. A retention-profile replay bank is a separate experiment (section 5).
+
+## 12. `K0s`: the stabilised recipe as a bundle, on Kabyle (pre-registered 2026-12-12 17:45 UTC, before `K0`'s preservation panel is read)
+Every continuation read so far regressed stopping, and the review named four recipe facts that favour drift
+(section 10.2). `K0s` = `K0` (all Kabyle rows, no twin term, seed 20261209, 1,000 steps) with three general
+continual-learning changes at once: learning-rate cool-down to a tenth (`--lr-min-ratio 0.1`), the encoder at
+5e-5 instead of 2e-4 (`--lr-encoder 5e-5`), and the function-space anchor of the replay rows to the parent
+(`--anchor-z-weight 0.5 --anchor-eos-weight 0.2`). It is a BUNDLE on purpose: if it changes nothing there is nothing
+to ablate; if it helps, the three parts are separated afterwards. Trainer revision 6, options of revision 6 off.
+Rules against `K0` (same panels):
+1. **Stopping**: generations at the cap on the preservation panel, per language, not above the anchor's by more
+   than 2 in any calibrated language and lower than `K0`'s in total → the bundle helps stopping.
+2. **Acquisition kept**: joint zˤ ≥ 100 (as `K0` must show first); if `K0s` loses the acquisition (< 100 while `K0`
+   ≥ 100) the bundle is too conservative at 1,000 steps (the lower encoder rate is the first suspect).
+3. **Parent languages**: no calibrated language worse than the anchor by more than 0.05.
+Predictions: (i) stopping improves against `K0`; (ii) the emphatics are still acquired but with a lower joint count
+than `K0` (slower encoder); (iii) parent error rates equal to the anchor's within 0.02.
