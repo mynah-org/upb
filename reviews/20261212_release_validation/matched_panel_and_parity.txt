@@ -1,0 +1,70 @@
+                                cs              en              hi              it              rw              sw              xh              yo   (phone error rate, generations at the cap / items)
+real floor                   0.211           0.239           0.531           0.178           0.484           0.298           0.348           0.454
+parent                0.217  0/24     0.214  0/24     0.516  0/24     0.180  0/24     0.372  0/20     0.298  0/24     0.316  0/24     0.482  0/24    cap total 0/188
+joint                 0.238  0/24     0.222  0/24     0.529  0/24     0.194  0/24     0.414  0/20     0.310  0/24     0.314  0/24     0.501  9/24    cap total 9/188
+A                     0.213  0/24     0.221  1/24     0.506  1/24     0.184  2/24     0.352  0/20     0.259  0/24     0.387  3/24     0.513 10/24    cap total 17/188
+AB                    0.220  0/24     0.190  1/24     0.511  1/24     0.183  0/24     0.305  0/20     0.277  1/24     0.361  2/24     0.435  6/24    cap total 11/188
+mixed23               0.246  2/24     0.217  0/24     0.508  0/24     0.195  0/24     0.461  0/20     0.374  0/24     0.474  3/24     0.486  2/24    cap total 7/188
+g0                    0.215  0/24     0.230  0/24     0.515  2/24     0.205  0/24     0.469  0/20     0.307  0/24     0.445  0/24     0.479  0/24    cap total 2/188
+g1                    0.211  0/24     0.206  1/24     0.515  1/24     0.173  0/24     0.351  0/20     0.261  0/24     0.330  1/24     0.479  7/24    cap total 10/188
+--- matched generation reports
+{
+ "schema": "upb-matched-panel/1",
+ "items": 94,
+ "seeds": [
+  11,
+  29
+ ],
+ "cfg": 2.0,
+ "max_frames": 240,
+ "systems": {
+  "g1": {
+   "generations": 188,
+   "at_the_cap": 10,
+   "audio_seconds": 1191.1200000000008,
+   "wall_seconds": 206.65163598698564,
+   "real_time_factor_incl_voice_encoding": 0.17349354891781307,
+   "peak_gpu_memory_gib": 2.0132384300231934
+  }
+ },
+ "status": "COMPLETE"
+}
+--- inference parity
+{
+ "schema": "upb-inference-parity/1",
+ "release": "/home/user/upb-runtime/releases/v0.2.0-preview.1",
+ "evaluator_generation": "/home/user/upb-runtime/exp/nc1/EXPORT-PARITY/gen_export",
+ "items": 12,
+ "torch": "2.10.0+cu130",
+ "device": "NVIDIA GB10",
+ "pocket_tts": {
+  "file": "/home/user/upb-runtime/infer-deps/pocket_tts/__init__.py",
+  "version": null
+ },
+ "by_dtype": {
+  "float32": {
+   "status": "COMPLETE",
+   "load_seconds": 1.100005788000999,
+   "peak_gpu_memory_gib": 1.5611872673034668,
+   "identical_pcm16": 12,
+   "same_frame_count": 12,
+   "same_stop_decision": 12,
+   "median_real_time_factor": 0.1659553195979144,
+   "median_seconds_to_first_frame": 0.024010168999666348,
+   "audio_seconds": 43.68
+  },
+  "bfloat16": {
+   "status": "COMPLETE",
+   "load_seconds": 0.9151014060189482,
+   "peak_gpu_memory_gib": 1.275815486907959,
+   "identical_pcm16": 0,
+   "same_frame_count": 5,
+   "same_stop_decision": 12,
+   "median_real_time_factor": 0.14077386191014998,
+   "median_seconds_to_first_frame": 0.018235235009342432,
+   "audio_seconds": 42.56
+  }
+ },
+ "status": "COMPLETE",
+ "parity_with_evaluator": "PASS"
+}

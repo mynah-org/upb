@@ -1526,6 +1526,53 @@ add("D12-16", D12, "independent deep review (Neon, part A, section 3)", "HIGH", 
     "CONFIRMED", [], "Confirmed by reading objective3 (both branches carry gradients; the anchor term covers replay rows only). Not corrected: a change of the objective is a new trainer revision with its own smoke, review and stage.", mitigation="Plain twins (decoded identity and false alarms) are reported for every arm; the corrected term is the first proposed experiment of the next session.")
 
 
+# 2026-12-12, afternoon: trainer revision 6 (v6/ beside v5; ledger D12-16), its independent review, cycle NC1's
+# evaluator finding, the supervised track's review. Revision 6 is deployed on both workers as the same bytes
+# (one source digest); each worker ran its own test evidence and its own validation.
+DIGEST6 = "922655d92027d8f817bb64d2a6fec28482a7f99f484047742120afb06cdf4055"    # sha256 of the deployed v6/SOURCES.sha256
+REVISIONS["r6"] = {"sources_digest": DIGEST6, "sources_file": "v6/SOURCES.sha256"}
+EVIDENCE.update({
+    "TESTS-WORKER-R6": {"kind": "tests", "where": "worker", "revision": "r6", "path": "runs/AUDIT-EVIDENCE/tests_worker_v6.json"},
+    "R6-VALIDATION": {"kind": "record", "sources_bound": True, "revision": "r6", "path": "runs/AUDIT-EVIDENCE/r6_validation_M1.json"}})
+EVIDENCE_BY_WORKER["w2"]["R6-VALIDATION"] = {"path": "runs/AUDIT-EVIDENCE/r6_validation_M2b.json"}      # each worker ran its own validation
+R6P = "R6P"
+STAGES += [R6P]
+STAGE_INCLUDES[R6P] = [R10, LATER]
+STAGE_REVISION[R6P] = "r6"
+STAGE_EVIDENCE[R6P] = ["TESTS-WORKER-R6", "R6-VALIDATION"]
+T6 = "tests/test_objective6.py::"
+NR6 = "Neon revision-6 review (reviews/20261212_r6_objective/NEON_REVIEW.md)"
+NTS = "Neon review of the supervised track (reviews/20261212_track_s/NEON_REVIEW.md)"
+R6C = "f78ed83, eeddb19, 0dd8312"
+amend("D12-16", "PATCHED", "2026-12-12 afternoon: trainer revision 6 implements the correction behind options that are off by default (hinge with the twin detached; local anchor of the twin text to the stage-start model under the null language; retention by edited text). Evidence on worker 2: option-off runs bit-identical to revision 5 at steps 3 and 6; the terms run end to end (both anchors exactly zero at step 1, positive after training steps); mutations detected. Cycle NC1 adds the outcome evidence for the defect: plain h decoded h in 0, 0 and 1 of 31 in the three arms whose last stage trains the pair, 20 of 31 in the three arms that never train it. NOT VERIFIED: no GPU arm of revision 6 has been read; the pilot (docs/OBJECTIVE_R6.md) decides.",
+      R6C, [T6 + "test_detached_twin_cannot_be_met_by_changing_the_twin_branch", T6 + "test_keep_anchors_the_twin_text_under_the_null_language_on_the_hinge_frames", T6 + "test_retention_anchors_the_edited_text_on_the_frames_the_teacher_separates"],
+      ["mutation:r6_twin_error_differentiated", "mutation:r6_keep_on_true_text", "mutation:r6_keep_under_donor_language", "mutation:r6_retention_target_true_text"], ["TESTS-WORKER-R6", "R6-VALIDATION"],
+      mitigation="Plain twins are read in every arm; revision 5 stays the trainer of every arm until the pilot's rules are met.")
+add("D12-17", NR6, "section 5, finding 1 (HIGH)", "HIGH", "trainer", "A checkpoint trained with revision-6 terms could be resumed without the flags: the resume contract did not know the new options, so the run would have continued silently as revision 5 (repulsive gradient back, anchors gone).",
+    "VERIFIED", [R6P], "Both directions are refused (asking for the terms on a resume; resuming a checkpoint whose stored configuration has them). Shown end to end on worker 2: both attempts stop with their message.", R6C,
+    [T6 + "test_resume_is_refused_in_both_directions"], ["mutation:r6_checkpoint_resumed_as_revision5", "mutation:r6_resume_with_terms_allowed"], ["TESTS-WORKER-R6", "R6-VALIDATION"])
+F[-1]["validated_revision"] = DIGEST6
+add("D12-18", NR6, "sections 5 and 6 (MEDIUM)", "MEDIUM", "trainer", "Review of the first revision-6 implementation: the anchor term travelled as a tensor inside the metrics dictionary; an empty frame selection wrote NaN; pair options were not validated (malformed, self-mapping, reversed direction, no donor rows); the anchor read the twin text under the donor language (it would hold the new language's own row at its untrained value); four tests survived mutations (wrong branch anchored, wrong text retained, selection by the student, missing scale).",
+    "VERIFIED", [R6P], "Each corrected; the tests compare against independent computations; eleven objective mutations and five trainer mutations of revision 6 are detected on the worker.", R6C,
+    [T6 + "test_revision6_options_leave_the_value_and_the_random_stream_unchanged", T6 + "test_retention_is_zero_at_the_stage_start_keeps_the_stream_and_survives_an_empty_selection", T6 + "test_pairs_are_validated", T6 + "test_local_anchor_is_scale_free_and_acts_only_on_the_selected_frames"],
+    ["mutation:r6_tensor_in_the_metrics", "mutation:r6_empty_selection_writes_nan", "mutation:r6_self_mapping_pair_accepted", "mutation:r6_reversed_pairs_accepted", "mutation:r6_retention_without_donor_rows", "mutation:r6_keep_on_all_frames", "mutation:r6_retention_selected_by_student", "mutation:r6_anchor_not_scale_free", "mutation:r6_anchor_shifts_the_random_stream"], ["TESTS-WORKER-R6"],
+    mitigation="Known limits kept and stated in docs/OBJECTIVE_R6.md section 6 (the hinge is a gated extra weight; no anchor on the flow head or the stop head; student-chosen frames).")
+F[-1]["validated_revision"] = DIGEST6
+add("D12-19", D12, "own discovery (revision-6 deployment, attempt 1)", "LOW", "check", "The first worker test evidence of revision 6 FAILED: the retention pass repeated two lines of the main pass word for word, so two mutation checks of revisions 3-5 found two sites instead of one and reported MUTATION_SITE_NOT_FOUND. A regression of the corrective patch on the checking apparatus, not on behaviour.",
+    "PATCHED", [], "The retention pass uses its own names; second evidence run: every mutation detected. The first deployment and its evidence are kept (v6.attempt1_two_mutation_sites_ambiguous, tests_worker_v6.attempt1_FAILED_two_sites_not_found.json).", "0dd8312", evidence=["TESTS-WORKER-R6"])
+add("D12-20", NTS, "section 3, finding 2 (verified in upbn/train.py)", "MEDIUM", "trainer", "The EMA restarts when an arm is forked: the decay is min(0.999, (1 + step) / (10 + step)), so at step 1 of an acquisition it is 2/11 and the arm's EMA forgets the parent's EMA at once (decay 0.965 at step 250, 0.991 at step 1,000). The EMA weights of every acquisition arm average only its own last steps.",
+    "CONFIRMED", [], "Read in the code. Not corrected in the pinned revisions. Readouts of cycle NC1 use raw weights and are not affected; EMA readouts of arms (the report's EMA columns) and any export made from an ARM are.", mitigation="No arm is exported or released; an EMA warm-up that continues the parent's is a change for the next trainer revision of the supervised track.")
+add("D12-21", NTS, "sections 3 and 4 (verified in upbn/acquire3.py)", "LOW", "trainer", "Acquisition recipe facts that were not stated: constant learning rate by default (no cool-down), the encoder's shared parameters at 20 times the backbone's rate, and one random stream for donor and replay draws (arms with different donor pools draw different replay rows, so 'identical replay exposure' across dose arms is false).",
+    "CONFIRMED", [], "Read in the code; the claim of identical replay draws is withdrawn in docs/SUPERVISED_TRACK.md. Not changed: the supervised track's first arm is matched to the existing seen arm on purpose.", mitigation="A stabilised recipe is its own arm; per-stream generators are a change for the next revision.")
+add("D12-22", D12, "cycle NC1, rule 2 (readout section 28.2)", "HIGH", "evaluation", "The pre-registered control of the second capability failed: the arm that never saw the pharyngeal fricative reaches a probe margin of 0.70 (ceiling for 'absent': 0.40) while its ħ is decoded f in 42 of 72 tokens. The ħ|h pair probe does not separate 'has the sound' from 'has not'.",
+    "CONFIRMED", [], "From the tables of the cycle. Every statement about that capability (acquisition, retention, order) is labelled UNSUPPORTED in the readout and decides nothing.", mitigation="Reusable replacement in STIT (stit.identity: absolute identity with deletion accounting, negative controls); an h / ħ rule needs more real plain-h speech before it can be calibrated.")
+add("D12-23", D12, "own discovery (release validation and merge harness)", "LOW", "harness", "Four defects of new harness code found by its first runs: the inference parity check rounded floats itself and differed by one 16-bit step on every item; the reduced-precision path of the loader stopped on a type error; the matched panel imported generation 0's script instead of the loader of the same file name; the merge tool refused every real pair of arms (an appended language changes the encoder configuration), twice, the second time after a queue entry that a CPU check would have caught.",
+    "PATCHED", [], "Each corrected and rerun (parity: 12 of 12 identical through the evaluator's writer; bfloat16 measured; third system generated; merge derivation checked on CPU with the real checkpoints before the third queue entry). The failed attempts stay in the queues' records.", "5cdc458, ffaaad8",
+    mitigation="A derivation or loader step is run once on CPU with real inputs before it is queued.")
+add("D12-24", NTS, "section 10 (documentation)", "LOW", "documentation", "The first text of the supervised track overstated or miscounted: exposure per hour of French wrong by a factor of three (rows average 14.9 s), rules underpowered for their thresholds, a cross-recogniser efficiency comparison, a legacy row cited without a metric.",
+    "PATCHED", [], "Corrected in the document with the review's dispositions (reviews/20261212_track_s/RECONCILIATION.md).", "e744773")
+
+
 def _tool():
     import importlib.util
     spec = importlib.util.spec_from_file_location("audit_ledger", TOOL)
