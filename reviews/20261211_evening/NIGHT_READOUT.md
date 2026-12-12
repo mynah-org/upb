@@ -1011,7 +1011,7 @@ observation, not an estimate of its size.
   backbone alone either. INCONCLUSIVE at one seed.
 - **CORRECTION of section 28.3.** "The plain twin is damaged exactly where its pair is in the twin term" was too
   strong. Two arms train the pair ħ:h in their last stage and keep plain h (22 of 31): `A→J`, whose margin is
-  already met when the stage starts (the term is inactive from the first logged step), and `ABE0`, whose encoder
+  already met on average when the stage starts (mean gap 0.15 at the first step, three times the margin; no row active at the last logged step), and `ABE0`, whose encoder
   does not move. What the eleven arms support: plain h is destroyed (0, 0, 1, 0 of 31) when the pair is trained
   from a model in which the margin is NOT yet met AND the encoder is trained; it is kept when either condition is
   absent. The damage goes through the encoder, as the revision-5 recipe trains it at twenty times the backbone's
