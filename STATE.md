@@ -1,6 +1,6 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-12 21:55 UTC. **Both workers are running queued work** (standalone queues, entries `SA-nc1-*`).
+Last update: 2026-12-12 22:10 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-nc1-*`).
 
 ## START HERE (any agent: Codex, Neon, another model — the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks), this file, `FINDINGS.md` (what is established, corrected, rejected).
@@ -23,36 +23,46 @@ Last update: 2026-12-12 21:55 UTC. **Both workers are running queued work** (sta
 
 ## Running (verify before acting: `python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json` on each worker)
 The development machine rebooted at about 18:39 UTC on 12 December; both queues were intact (record:
-`reviews/20261213_coordinator_outage/RESILIENCE.md`). Queue workers restarted 21:07 / 21:10 UTC: they end at their
-8-hour limit about 05:07 / 05:10 UTC on 13 December, and NOTHING restarts them yet (keeper not installed).
+`reviews/20261213_coordinator_outage/RESILIENCE.md`; independent review of the recovery and what it found:
+`NEON_RECOVERY_REVIEW.md` there, ledger D13-11 / D13-12). Queue workers restarted 21:07 / 21:10 UTC: they end at
+their 8-hour limit about 05:07 / 05:10 UTC on 13 December. **The keeper is installed in cron on both workers in
+DRY-RUN only** (it records what it would do and starts nothing): if work is still pending at that hour, a person
+restarts the worker (`bash standalone/start_worker.sh standalone`). Status and the conditions for the switch to
+live: `reviews/20261213_keeper/RECONCILIATION.md`.
 | worker | chain (in order) | rules |
 |---|---|---|
-| 1 | Track S: `FP1b` (French second seed, last entries), then `K0Lb` — second seed of plain Kabyle at 2,000 steps (training, zˤ / sˤ / ħ / full q panels scored here, preservation) | `docs/SUPERVISED_TRACK.md` sections 11, 13.1 |
-| 2 | Track R: revision-6 pilot stage 2 — `AB6n`, `AB6` (trainings, four panels each, preservation); then the full q panel of `K0L` | `docs/OBJECTIVE_R6.md` section 5; readout 30.2, 30.4 item 7; section 13.1 |
+| 1 | Track S: `K0Lb` — second seed of plain Kabyle at 2,000 steps (training, zˤ / sˤ / ħ / full q panels scored here, preservation) | `docs/SUPERVISED_TRACK.md` section 13.1 with its amendment |
+| 2 | Track R: last entries of revision-6 stage 2 (`AB6n`, `AB6` preservation), then the full q panel of `K0L`; then idle → cold-start phase 2 | `docs/OBJECTIVE_R6.md` section 5; readout 30.2, 30.4 |
+Specifications of these chains: `reviews/20261212_nc1/specs/`.
 CPU readouts on worker 1, without the development machine (tmux, scripts under `$UPB_RUNTIME/exp/nc1/logs/`):
-`upb-nc1-c7` (`wait_c7.sh`): French panels → `fr_r1.log`, preservation → `preserve_pv3.log`, `c7a.DONE`; after
-`FP1b`: `fr_r2.log`, `preserve_pv4.log`, `c7b.DONE`; after the peer's `AB6` chain: collection `c7`,
-`preserve_pv5.log`, `c7c.DONE`. `upb-nc1-c8` (`wait_c8.sh`), after c7 and both chains: collection `c8` (`K0`,
-`K0b`, `K0L`, `K0Lb`), `preserve_pv6.log`, `c8.DONE`.
-**READ and written**: readout sections 30 (revision-6 stage 1, `K0b`), 30.4 (corrections after an independent
-scientific review: neither revision-6 arm separates q from plain k better than revision 5; stage 2 is a test of
-the retention term, not a candidate recipe) and 31 (**`K0L`: plain supervision at 2,000 steps ACQUIRES the
-emphatics in one seed — joint zˤ 108, twins preserved, q 0.53, nothing at the cap on the Kabyle panels; `K0s`:
-the stabilised bundle loses the acquisition**).
-**Not yet read** (in order): (1) the French round by `docs/SUPERVISED_TRACK.md` section 11 (`fr_r1.log`; floor
-0.178: French is CALIBRATED; `FS0` at 1,000 steps 0.367), then `docs/DATA_OUTCOMES.md` and S3 / S4 of `PLAN.md`;
-(2) preservation panels of `K0b`, `K0s`, `K0L` (`preserve_pv3.log`) — they complete sections 30.3 and 31;
-(3) stage 2 by section 5, with plain k judged q beside q (30.4 item 7); (4) `K0Lb` and `K0L`'s full q panel by
-section 13.1; (5) the stage-1 telemetry of revision 6 still owed (30.4 item 8); (6) retention of finished arms;
-(7) cold-start phase 2 (`reviews/20261213_cold_start/PROMPT_PHASE2.md`) on a worker whose queue is idle.
-**Code written after the outage, NOT deployed on the workers** (each waits for its review to be reconciled):
-`standalone/keeper.py` (first review NO-GO, rewritten, second review requested; 26 tests pass on worker 2 in an
-isolated copy `~/upb-keeper-validation/`), `experiments/nc1/fetch.sh` (rewritten: per-file SHA-256), the launcher
-guard corrections (`standalone/guards.sh`, `run_train.sh`). STIT: selector version 5 on a local branch
-(`fix/third-review-select-identity`, not pushed; a copy on worker 2 as `stit/868c3cd`, NOT the pin).
-Reviews requested and their status: `docs/REVIEW_STATUS.md`; open answers land in `reviews/20261213_keeper/`,
-`reviews/20261213_code_review/NEON_FOURTH.md`, `reviews/20261213_coordinator_outage/`, `reviews/20261213_prepublish/`.
-Not committed: `tools/release/prepublish_check.py` with its tests (under review; used as an ADVISORY check only).
+`upb-nc1-c7` (`wait_c7.sh`, first version: it writes its DONE markers whatever its steps returned and can wait for
+ever on an entry that ends INCONCLUSIVE — READ ITS LOGS FOR ERRORS before using a table): French panels →
+`fr_r1.log`, preservation → `preserve_pv3.log`, `c7a.DONE`; then `fr_r2.log`, `preserve_pv4.log`, `c7b.DONE`; then
+collection `c7` (stage 2), `preserve_pv5.log`, `c7c.DONE`. `upb-nc1-c8b` (`wait_c8b.sh`: bounded waits, FAILED
+marker): collection `c8` (`K0`, `K0b`, `K0L`, `K0Lb`), `preserve_pv6_*.log`, `c8.DONE` or `c8.FAILED`.
+**READ and written**: readout sections 30, 30.4, 31, 31.3, 31.4. In one line each: neither revision-6 arm
+separates q from plain k better than revision 5 (stage 2 is a retention diagnostic, not a recipe); plain
+supervision at 2,000 steps (`K0L`, ONE seed, raw weights) meets the joint zˤ rule with the twins preserved — that
+exposure explains the gap to the twin term is a HYPOTHESIS (31.4), not a finding; the stabilised bundle lost the
+acquisition, which says it was too conservative.
+**Not yet read** (in order; all CPU): (1) the French round by `docs/SUPERVISED_TRACK.md` section 11 (`fr_r1.log`,
+`fr_r2.log`), then `docs/DATA_OUTCOMES.md`; (2) preservation panels of `K0b`, `K0s`, `K0L` (`preserve_pv3.log`);
+(3) stage 2 by section 5, with plain k judged q and d' beside q; (4) `K0Lb` and `K0L`'s full q panel by section
+13.1 and its amendment (verdicts as written AND beside real speech); (5) the stage-1 telemetry of revision 6
+(30.4 item 8); (6) alignment coverage and common-sample comparisons owed for sections 30-31 (31.4 item 5);
+(7) retention of finished arms — AFTER the EMA readouts the proposal asks for, which need the checkpoints.
+**Next GPU work is NOT decided**: `PLAN.md`, "PROPOSAL after `K0L`" (owner's decision). Nothing new is queued.
+**Code written after the outage, NOT deployed in the workers' live checkouts** (status per component:
+`docs/REVIEW_STATUS.md`): keeper (three reviews; dry-run only), `experiments/nc1/fetch.sh` (rewritten, two
+reviews), launcher guard corrections (reviewed: GO), dose builder with reproducibility receipt (one review,
+corrections applied, second review owed). STIT, local branches not pushed: selector version 5
+(`fix/third-review-select-identity`; NOT the pin, one finding open), `stit.receipt` (`feature/dataset-receipt`).
+Reviews of 12-13 December and their dispositions: `reviews/20261213_keeper/`, `reviews/20261213_code_review/`
+(third and fourth round), `reviews/20261213_coordinator_outage/`, `reviews/20261213_r6_tradeoff/`,
+`reviews/20261213_track_allocation/`, `reviews/20261213_dataset_receipt/`; received and NOT yet reconciled:
+`reviews/20261213_eos/` (stopping and promotion gates), `reviews/20261213_architecture/` (handover, worker-side
+decision rules), `reviews/20261213_prepublish/` (the checker: advisory use only).
+Not committed: `tools/release/prepublish_check.py` with its tests (reviewed, corrections not applied).
 
 ## What is established today (details and numbers: `FINDINGS.md`, readout sections 28-29, the documents above)
 - **G1 as a TTS** (matched panel, same items, prompts, seeds and recogniser): at the real-speech floor on it, cs,
@@ -68,9 +78,12 @@ Not committed: `tools/release/prepublish_check.py` with its tests (under review;
 - **The twin term damages the plain twin** (plain h: 0, 0, 1, 0 of 31 against 20-22) when its pair is trained from
   a model where the margin is not yet met AND the encoder is trained; not otherwise (correction in section 29.2).
   Trainer revision 6 (options off by default; bit-identical to revision 5 when off) holds the corrected objective;
-  its pilot stage 1 has run, its readout is NOT yet read.
-- **Plain supervised Kabyle (`K0`, one seed)**: base of the new sounds acquired, plain twins PRESERVED, marking lower
-  than with the twin term (joint 85 against 112: PARTIAL), parent languages not degraded, stopping much worse.
+  its pilot stage 1 is read (readout 30.1, 30.4): plain h survives, plain k does not without the anchor, and
+  neither arm separates q from k better than revision 5.
+- **Plain supervised Kabyle**: at 1,000 steps (`K0`, `K0b`, two seeds) the emphatics are PARTIAL (joint 85, 72
+  against 100-118 with the twin term), the plain twins preserved, parent languages not degraded (`K0`); at 2,000
+  steps (`K0L`, one seed) the joint rule is met (108). Stopping differs strongly between seeds and is read on raw
+  weights only: not characterised (readout 31.4).
 - **Weight merge of two arms** (diagnostic): not a consolidation; the full sum destroys both plain twins and degrades
   the parent languages.
 - **Stopping regresses in every continuation**, with or without the twin term (6-22 of 188 at the cap against 0).
@@ -86,7 +99,7 @@ Not committed: `tools/release/prepublish_check.py` with its tests (under review;
   both workers, digest `922655d9…4055`). A gated training asks for stage **`R6P`** (`UPB_GATE_STAGE=R6P` in the
   queue entry; default `NC1` is bound to revision 5 and is refused from this checkout — by design).
 - A donor set other than the Kabyle default needs a licence receipt (`UPB_DONOR_RECEIPT`), or the launcher refuses.
-- Ledger: the checkout's ledger has 407 findings (D13-01 to D13-10: code reviews of 13 December, the outage, the
+- Ledger: the checkout's ledger has 409 findings (D13-01 to D13-12: code reviews of 13 December, the outage, the
   STIT trees on the workers); the one INSTALLED on both workers is the earlier 397-finding file (sha256
   `9b5a4a29…97b4`) and stays so while chains run: installing the new one changes the hash every gate checks. PATCHED is
   not VERIFIED; review status per component: `docs/REVIEW_STATUS.md` (launchers: patched twice, re-review pending —
