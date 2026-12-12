@@ -1117,3 +1117,48 @@ twins — **PRESERVED in both seeds**; (3) q — 0.227 and 0.264 (one seed each 
 (4) stopping — the first seed's heavy regression on the Kabyle panels (33 of 146) is NOT replicated (3 of 146): it
 is seed-dependent, not a property of plain supervision. sˤ is short in both seeds (joint 14 and 16 of 57; the seen
 arm 29, real speech 39). Parent-language preservation of `K0b`: generated, not yet scored.
+
+### 30.4 CORRECTIONS to sections 30.1-30.3 after an independent scientific review (12 December, 22:00 UTC)
+Review: `reviews/20261213_r6_tradeoff/` (prompt with the objective document, the objective's code and sections
+28-30; answer `NEON.md`). The counts of 30.1-30.3 stand; the following READINGS were stronger than the evidence or
+wrong, and are withdrawn or restated. The reviewer's figures below were recomputed from the tables.
+1. **"B6d acquires q more than revision 5" is WITHDRAWN.** Recall alone is not capability (`AGENTS.md`, rule 2).
+   Read jointly with the false alarm on plain k (d' = z(q judged q) − z(k judged q); difference J):
+   | | q judged q | plain k judged q | J | d' |
+   |---|---|---|---|---|
+   | real speech | 0.965 | 0.055 | 0.911 | 3.42 |
+   | B-only, revision 5 | 0.415 | 0.027 | 0.387 | 1.71 |
+   | `B6d` | 0.724 | 0.397 | 0.326 | 0.85 |
+   | `B6` | 0.316 | 0.096 | 0.220 | 0.83 |
+   `B6d` separates q from k LESS than revision 5 did (which separated them partly by turning k into ɡ), and `B6d`
+   and `B6` have the same discriminability at two operating points: the anchor moved the criterion, not the
+   separation. "The local anchor trades leak against acquisition" is one seed and two points: a HYPOTHESIS.
+2. **"Removing the repulsive gradient ends the collapse of the plain twin"**: (a) `B6d` differs from B-only in the
+   detached twin AND the local frames together (stated in the pre-registration, dropped in 30.1); (b) it holds for
+   plain h only — plain k is damaged in `B6d` (decoded k 60 → 39 of 73).
+3. **Predictions are conjunctions**: (i) "`B6d` preserves plain h and k" — FAILED; (ii) "q lower than B-only in both
+   arms but above 0.15" — FAILED; (iii) HELD.
+4. **The leak is not "the absence of repulsion"**: plain supervision has none and keeps its twins. What `B6d` adds is
+   a positive-only contrast on a quarter of the frames with nothing holding k. Plain k of `K0` / `K0b` on the full
+   panel: `K0b` decoded k 43 of 72, judged q 4 of 72 (parent 60 and 3 of 73); `K0` was not generated on that panel.
+5. **`K0b`, rule 3 — an error of 30.3**: "about at the twin-term arm's level" is WRONG. The twin-term arm reads
+   0.364 on the sub-panel (40 of 110); `K0b` 0.264, `K0` 0.227. The 0.26 bar was set 0.10 UNDER that arm. By the
+   rule: `K0b` meets "q did not need the twin term" (≥ 0.26), `K0` is between the bars; both are about 0.10-0.14
+   under the twin-term arm.
+6. **`K0b`, stopping — overstated**: one seed of two at 33 of 146 is not "seed-dependent, not a property of plain
+   supervision"; it is "not replicated in the second seed", and `K0b`'s preservation panel was not scored when 30.3
+   was written. Prediction (iv) of section 9 (stopping regresses) FAILED on `K0b`'s Kabyle panels; (i) FAILED
+   again (PARTIAL), (ii) HELD, (iii) HELD.
+7. **Stage 2 and the written gate**: the release condition ("rules 1 and 3 in at least one arm") was written before
+   rules 2 and 4 were added and was not updated; taken literally it released stage 2 on an arm that fails both
+   plain-k rules. The choice of `B6d` therefore stands as a test of the retention term under strong interference
+   (`AB6` against `AB6n`: one factor, no anchor confound) and NOT as a candidate recipe: whatever stage 2 shows,
+   no checkpoint trained with the `B6d` recipe is a consolidation result, and its acquisition gate (q ≥ 0.32)
+   can be met by unselective k → q drift — the stage-2 readout must report plain k judged q beside it.
+8. **Stage-1 readouts required by the pre-registration and NOT yet read**: the trainer's replay-dev losses per
+   parent language, the per-step twin telemetry, the norm of the new language's FiLM row. (zˤ panel, joint of 150:
+   `B6d` 9, `B6` 8, B-only 5 — the first capability is absent in all three, as it must be.) These are CPU
+   readouts of existing files and come before any new objective arm.
+Next objective arm, by the review's ranking of information per GPU-hour (none is queued; `K0L` is read first):
+plain supervision with targeted oversampling of the new segments and their twins (no contrast term); then a
+two-sided detached local margin; then the pre-registered teacher-capped contrast.
