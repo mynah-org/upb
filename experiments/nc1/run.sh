@@ -10,6 +10,9 @@
 #   retain  ARM                                  snapshot + removal of the full checkpoint, generated audio to FLAC
 #   chimera ARM BACKBONE_CKPT ENCODER_CKPT       diagnostic file ARM/chimera.pt (experiments/r9/next/derive_chimera.py)
 #   modscale ARM CKPT ROW SCALE                  diagnostic file ARM/chimera.pt with one modifier vector scaled
+#   merge   ARM PARENT A_CKPT B_CKPT LAMBDA    diagnostic file ARM/chimera.pt = P + LAMBDA*((A-P)+(B-P)) (derive_merge.py)
+#   preserve ARM CHECKPOINT [REV]                generation of the parent-language preservation panel (campaign's
+#                                                panel_test8, 12 rows per language, seeds 11 and 29) into ARM/gen_pv
 #   cleanup ARM                                  remove the weight files under ARM (their names and sizes are recorded)
 # Everything is written under $UPB_RUNTIME/exp/nc1/ARM. RESULT.json gets status COMPLETE or FAILED.
 set -uo pipefail
@@ -40,6 +43,11 @@ step() {
             CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_chimera.py" "$BB" "$ENC" "$X/$ARM/chimera.pt" ;;
     modscale) ARM=$1; CK=$2; ROW=$3; SC=$4; mkdir -p "$X/$ARM"   # diagnostic: one modifier vector scaled (CPU)
             CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_modscale.py" "$CK" "$X/$ARM/chimera.pt" "$ROW" "$SC" ;;
+    merge)  ARM=$1; P=$2; A=$3; B=$4; LAM=$5; mkdir -p "$X/$ARM"    # diagnostic weight merge of two arms of one parent (CPU)
+            CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_merge.py" "$P" "$A" "$B" "$X/$ARM/chimera.pt" "$LAM" ;;
+    preserve) ARM=$1; CK=$2; REV=${3:-$(upb_commit)}; D="$X/$ARM/gen_pv"; PAN="$UPB_STAGE/regression/upb_native_r9/panels/panel_test8.jsonl"
+            echo "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711  $PAN" | sha256sum -c --quiet
+            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.15} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG" --languages= --per-language 12 --seed 29 --min-seconds 1.5 --max-seconds 14 ;;
     export-parity) ARM=$1; ANCHOR=$2; EXPORT=$3; PAN=$4; D="$X/$ARM"; mkdir -p "$D"   # the inference export must generate what the anchor's EMA generates
             head -n 12 "$PAN" > "$D/panel12.jsonl"
             UPB_STAGE_ESTIMATE_H=0.05 UPB_EVAL_UPBN_REV=16ceef2 bash "$S/run_generate.sh" "$D/gen_anchor_ema" "$ANCHOR" "$D/panel12.jsonl" "$CFG" --weights ema

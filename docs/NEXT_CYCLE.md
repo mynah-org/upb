@@ -179,3 +179,24 @@ Rules (the same thresholds, fixed here):
 - Capability B is NOT judged by these arms: rule 2 failed in the first seed (A-only, which never saw ħ, reaches
   recall − false alarm 0.70 against the 0.40 ceiling), so the ħ|h probe margin does not separate "has B" from "has
   not". B's numbers are reported, labelled UNSUPPORTED.
+
+## Amendment of 15:40 UTC: diagnostic weight merge of A-only and B-only (owner's GO of 2026-12-12)
+One isolated experiment, NOT a consolidation method; the sources are only read and the merged files are diagnostic
+(`experiments/r9/next/derive_merge.py`: never continued, never released). Written before the merged files exist.
+- **Files**: `MERGE100` = P + (A − P) + (B − P) and `MERGE050` = P + 0.5 · ((A − P) + (B − P)), raw and EMA
+  weights, P = the anchor's EMA (what both arms started from), A = A-only, B = B-only (seed 20261209).
+- **Measured on the weights** (CPU, stored beside each file): norm of each arm's change per group (encoder, each
+  transformer layer, flow net), relative to the parent, and the cosine between the two changes.
+- **Read**: the three Kabyle panels as every arm of the cycle, plus the parent-language preservation panel of the
+  campaign (`panel_test8`, 12 rows per language, seeds 11 and 29, 188 generations; recognition on machine 1) for the
+  two merges, A→B, B→A and the parent's and joint arm's existing readouts. About 0.4 GPU-hours.
+- **Rules**: capability A by the thresholds of rule 4 (joint zˤ ≥ 100 present; within 18 of B-only's 5 absent;
+  PARTIAL otherwise). Capability B is UNSUPPORTED (its probe margin failed rule 2): reported, never a verdict, so
+  **no outcome of this experiment is a successful dual-capability consolidation**. Beside them: plain z decoded z
+  (of 24), plain h decoded h (of 31), generations at the frame cap, phone error rate per calibrated parent language
+  against the parent (a merge is DEGRADED on a language if its error rate exceeds the parent's by more than 0.05,
+  the order of the parent's own confidence half-width at 24 utterances).
+- **Predictions** (recorded before the readout): (i) the two arms' changes are strongly aligned (cosine above 0.5
+  in most groups) because both learn the same new language from overlapping rows, so (ii) `MERGE100` overshoots the
+  shared part and stops worse than either arm (more generations at the cap than A→B and B→A), and (iii)
+  `MERGE050` halves A's own part and holds A only PARTIALLY. A failed prediction is recorded as such.
