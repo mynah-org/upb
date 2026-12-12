@@ -1,0 +1,124 @@
+# Track S: supervised continual learning and generational consolidation (owner's direction, 2026-12-12)
+
+Status: **STRATEGY, written before any run of this track.** Independent review: `reviews/20261212_track_s/`.
+This document is the canonical description of the track; `PLAN.md` and `STATE.md` point here.
+
+## 1. Two primary tracks, judged apart
+| | Track S — supervised model evolution (this document) | Track C — compositionality and mechanisms |
+|---|---|---|
+| question | does a small amount of real, well-chosen speech teach the shared backbone a new language or sound, cheaply, without losing what it had? | can a sound never heard be produced from its features; what in the model carries that |
+| method | ordinary flow-matching training on real new speech + balanced replay; no twin term, no new loss or module unless a matched comparison shows it is needed | held-out segments, sequential acquisition, causal interventions (`docs/NEXT_CYCLE.md`, `docs/OBJECTIVE_R6.md`) |
+| output | promoted GENERATIONS of one shared checkpoint, each releasable | findings; objectives and encoders that Track S may adopt after a matched test |
+| success does not depend on | Track C | Track S |
+Zero-shot composition is NOT a prerequisite for promoting or releasing a supervised improvement. Track C is kept
+and is re-tested on each promoted generation (does broader supervised coverage improve unseen combinations?).
+One consolidated backbone: no per-language models, no mandatory inference adapters.
+
+## 2. What the history says (recovered from the records, not from memory)
+Source: the training record of the phoneme line (`docs/phoneme-tts-training.md` of the runtime repository, sections
+1.1-1.6, 3.2-3.10: VERIFIED / MEASURED entries) and this repository's registry. Steps alone say nothing: the legacy
+trainer used batch 32, the UPB-native one batch 8.
+| model | start | languages | unique audio | optimizer steps × batch = rows drawn | passes over the data | text input | result (its own evaluation) |
+|---|---|---|---|---|---|---|---|
+| EU14 (`s9@15000`) | Kyutai English 24-layer | 14, added in 9 stages of 1-3 languages | about 170 h (it 21, es 17.5, fr 20, de 20, en 5.4, nl 13, pt 3.9, pl 9, cs 11, ru 15, tr 12, et 11, hi 5, ko 5.6) | 15,000 × 32 = 480 k | about 8 on average (it 155 k draws on 5.8 k rows: 27; pt 6.4 k on 0.9 k: 7) | Unigram tokenizer on IPA, table reset at the first stage | WER native macro .145 against real .09: usable in all 14; ko, hi weakest |
+| AFR7 (`a6@11000`) | `s3@5000` (it es fr de) | 7 African, in 6 stages | about 100 h (sw 28, lg 20, rw 20, ha 9, zu 8, yo 7.5, am 7) | 6,000 × 32 = 192 k after the fork | sw 73 k draws / 15 k rows: 5; am 35 k / 2 k: 17 | same | WER clone macro .395 against real .29; yo weakest |
+| Mixed21 best (`R2@13000`) | EU14-type parent, AFR at 70 % of samples, then deficit-aware sampling | 21 in one model | 269 h union | 13,000 × 32 = 416 k (+ ancestry) | — | frontend 2 | EU native .144 (= EU14), AFR .371 (better than AFR7): a single model matched both specialists |
+| Mixed23 (`N@14250`) | `R2@13000` + xh, sn at 15 % each | 23 | + about 1 h each of xh, sn in the clean pool | 1,250 × 32 = 40 k | — | frontend 2, table 4,006 | published (`v3-mixed23-n-14250`); G0's backbone |
+| UPB G1 (W2-HYBRID) | Kyutai English 24-layer | 7 (cs en hi it sw xh yo) | **22.3 h**, 11,412 rows | 8,000 × 8 = **64 k** | 5.6 | UPB feature encoder (0.86 M parameters), no tokenizer | at the recogniser's real-speech floor on cs en it sw; hi xh yo weakly evaluated; yo stopping fails |
+| Kabyle arms on G1 | W2-HYBRID | + 1 | 3,000 rows (about 3 h, not measured here) of 9,793 | 1,000 × 8, half donor = 4 k donor rows | 1.3 | same, + twin term | emphatics marked and identified at the real-speech level (zˤ 110-129 of 150, real 132) in 16 GPU-minutes; q partial; plain twins damaged by the twin term; stopping regressed |
+Readings (E = from the records, H = hypothesis):
+- (E) The practical multilingual models of this project were all built by SUPERVISED, staged expansion with replay
+  of earlier languages by mixing; it worked for 23 languages, with known costs (stopping, weakest languages).
+- (E) G1 reached the evaluator's floor on four languages with 22 h and 64 k rows drawn — 7.5 times fewer draws than
+  EU14 used for 14 languages (34 k per language against 9 k per language): the same order per language, not a
+  proof of better data efficiency (different evaluators, different language sets).
+- (E) A new language's marked consonants were acquired on G1 from about 3 h in 1,000 steps. That arm used the twin
+  term; **no arm without it exists**: whether plain supervised training acquires them as well is the first
+  question of this track, and it is cheap.
+- (H) The English foundation already holds most acoustic primitives; a few hours of diverse speech per new
+  language may suffice. Testable by the dose curve of section 4.
+- (E) What the history does NOT give: unique-hours dose curves (every stage used all the data it had), retention
+  measured with power, speaker preservation, a matched comparison across generations.
+
+## 3. Baseline recipe of Track S (deliberately plain)
+From the immutable anchor W2-HYBRID (EMA weights), with the existing trainer and NO new code:
+`acquire3` joint scope, flow-matching objective + stop loss, `--twin-weight 0` (no contrast pass at all), new
+speech at half of each batch and parent-language replay stratified over the seven languages at the other half,
+learning rates and warm-up of the acquisition recipe, checkpoints at 250 / 500 / 1,000 (and 2,000 where the curve
+has not flattened). The new language gets a language row in the encoder; nothing else changes.
+A corrected experimental objective (revision 6) enters Track S only through a matched comparison against this
+baseline (same data, steps, seed): section 4, arm X.
+
+## 4. First pilot: data dose and selection on one new language (prepared; runs after cycle NC1, within the budget)
+**Language**: French — not one of the seven, with sounds G1 never trained (nasal vowels, front rounded vowels,
+uvular fricative), Multilingual LibriSpeech (CC BY 4.0, 141 readers, about 20 h with IPA on the workers), the
+recogniser's real-speech floor measurable. Held out first: a calibration / evaluation split by READER (no reader
+of the evaluation panel is in any training subset).
+| arm | new speech (unique) | selection | what it answers |
+|---|---|---|---|
+| S0 | none (replay only) | — | drift of the anchor by continuation alone; the zero of every curve |
+| R1 | 1 h | random rows, reader-balanced | the plain baseline at the smallest dose |
+| P1 | 1 h | phonetic-coverage selection (section 5) | does selection help at equal hours? (the only selection contrast of the first round) |
+| R3 | 3 h | random | dose |
+| R10 | 10 h | random | dose (run only if R3 is clearly better than R1 at 1,000 steps: sequential rule) |
+| X | as the best of the above | + revision-6 terms or the old twin term | is the extra objective needed? (only after its own pilot passed) |
+Matched: seed, steps, learning-rate schedule, batch composition (replay exposure is IDENTICAL across arms: same
+replay rows drawn), evaluation panels. Unique hours and repeated exposure are reported separately: 1,000 steps draw
+4,000 new-speech rows, i.e. about 5.5 passes over 1 h, 1.8 over 3 h, 0.55 over 10 h.
+Readouts at 250 / 500 / 1,000 steps: French phone error rate against the real-speech floor of the same recogniser
+(60 held-out sentences, two seeds); the seven parent languages on the preservation panel (188 generations) with
+generations at the cap; plain-twin and Kabyle panels are not relevant here. After the best arm is known: speaker
+similarity and a short listening pack.
+Rules (fixed before any run):
+1. **Acquired**: French error rate within 0.05 of the real-speech floor (as cs en it sw are in G1).
+2. **Retained**: no calibrated parent language worse than the anchor by more than 0.05, and S0 says how much of
+   any loss is continuation drift.
+3. **Stopping**: generations at the cap not above the anchor's by more than 5 of 188.
+4. **Selection helps** only if P1 beats R1 by more than the difference between two seeds of R1 (a second R1 seed is
+   run before the claim); otherwise "no advantage shown".
+5. **Sequential stopping**: if R1 already meets rule 1 at 500 steps, R10 is not run and the next question is a
+   second language or a smaller dose (20 min), not more of the same.
+Cost: S0, R1, P1, R3 = four trainings of about 0.25 GPU-hours with three short readouts each: about 1.6 GPU-hours.
+
+## 5. Replay bank and coverage engine (responsibilities)
+- **STIT** (model-agnostic toolkit; reusable for any corpus and model) owns the ANALYSIS: phone and feature
+  coverage of a manifest, rare contrasts, context (neighbour) diversity, speaker and duration spread, alignment
+  confidence and recording quality where measured, redundancy, and **objective-driven selection under an audio-hour
+  budget** (`stit select`: greedy coverage per second with speaker caps; the same corpus gives different subsets
+  for different objectives). Calibration and held-out evaluation rows are excluded from selection by construction.
+  Existing pieces to extend, not replace: `stit phonemes`, `stit.inventory`, `stit.coverage_loss`, `stit.atlas`,
+  `stit.partitions`. Built incrementally, driven by the pilot's needs; no new framework.
+- **UPB** owns the BANKS as versioned manifests with hashes: the *acquisition bank* (candidate new speech per
+  language with its licence record) and the *Phonetic Replay Bank* (a compact, fixed set per promoted generation
+  that covers every supported language's inventory, its validated contrasts, plain twins, long and short
+  utterances, and the items of past regressions). First version: the current stratified parent pool; the
+  phonetic-aware version is compared with it under matched compute before it replaces it.
+- **mynah-s2s** consumes promoted generations only as published releases (`docs/ECOSYSTEM.md`).
+
+## 6. Generational promotion gates (a generation is promoted only if all are met or the gap is stated on its card)
+| gate | measured by |
+|---|---|
+| acquisition of the new capabilities | error rate against the real-speech floor per new language; calibrated identity rules for new sounds where a rule exists (else UNSUPPORTED, stated) |
+| retention of earlier capabilities | the same panels as the previous generation, paired; acquired contrasts by the joint identity reading |
+| existing languages and plain twins | preservation panel per language; plain-twin identity where calibrated |
+| naturalness and speaker preservation | listening pack with human references; speaker similarity (STIT direct runner) |
+| stopping and long utterances | generations at the cap per language; a long-utterance set |
+| inference and deployment | inference export equal to the anchor's EMA; standalone loader parity; speed and memory not worse than the previous generation |
+Each promoted generation has: an immutable full resumable anchor, an inference export, its training manifests and
+hashes, an updated capability matrix (`docs/MODEL_CAPABILITY.md`) and a registry row (`docs/MODEL_REGISTRY.md`,
+`docs/RELEASE_REGISTRY.md`). It becomes the parent of the next cycle. A public release still needs the owner's
+approval of the exact files.
+
+## 7. Data candidates beyond the seven languages (licence checked at dataset AND subset level before use)
+On the workers today, with IPA: Multilingual LibriSpeech fr, es, de (about 20 h each, CC BY 4.0), the 23-language
+clean pool (0.2-1.2 h per language; FLEURS CC BY 4.0, Common Voice 17 CC0). Candidates to verify, not yet used:
+other FLEURS languages (CC BY 4.0), other Common Voice languages (CC0), MLS nl pt pl. Not usable without a
+licence review: anything non-commercial or share-alike. A candidate enters the acquisition bank only with its
+licence record (as `releases/v0.2.0-preview.1/DATA_LICENCES.md`).
+
+## 8. Open questions this track must answer first
+1. Does plain supervised training acquire a new language's sounds on G1 as the twin-term arms did (French pilot;
+   and a Kabyle arm without the twin term, read on the existing panels)?
+2. How many unique hours are needed, and does repeated exposure of 1 h substitute for more hours?
+3. Does phonetic selection beat reader-balanced random selection at equal hours?
+4. What does one expansion cost in retention and stopping, and does a compact replay bank hold it?
