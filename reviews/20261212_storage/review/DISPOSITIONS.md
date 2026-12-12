@@ -93,3 +93,13 @@ reviewers on the current code follows.
 
 Neon's four minor points (all conservative or about an untested exit code) are recorded as accepted for the first
 execution. A last round by both reviewers on this code follows.
+
+## Concluding round on the code with those two changes: Neon high GO (both majors CLOSED; five minor, all fail-closed); Codex Luna max NO-GO (both "not closed")
+
+| Luna point | checked | disposition |
+|---|---|---|
+| the ordinary rename can overwrite a file created at the private name, and the restore can overwrite a file that took the original name | correct | PATCHED: both moves use the kernel's NO-REPLACE rename (`renameat2 RENAME_NOREPLACE`); an existing private name moves nothing; a restore that finds the name taken leaves the file under its private name and records it. Tests |
+| the private inode can be replaced between its check and the unlink | correct in principle; POSIX has no compare-and-unlink | NARROWED and made VISIBLE: the inode is opened and compared, unlinked, and its link count checked to be zero; if it is not, the run stops and reports that a wrong file went. The private name contains the process id and the file's hash and exists for microseconds |
+| a dependency written AFTER the recomputation and before a later unlink | correct | NOT ENFORCEABLE on these machines (it would need every process that can write a record to honour a lock). What is done: the recomputation runs immediately before the removal loop; queue changes are excluded by the queue locks around every file; hardlinks, open files and edits are re-checked per file; and after the run the records, links and milestones are read again and any REMOVED file they now name is reported with its hash (`named_during_the_run`). Test |
+
+State of the owner's condition ("both independent reviewers must approve"): NOT MET while Codex's verdict stands.

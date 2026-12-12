@@ -467,6 +467,13 @@ def _decisions_now(body: dict, families: list[str]) -> dict:
     return m.current_decisions(body, families)
 
 
+def _named_now(body: dict, entries: list[dict]) -> list[str]:
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("family_manifest", os.path.join(os.path.dirname(os.path.abspath(__file__)), "family_manifest.py"))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m.named_now(body, entries)
+
+
 class _QueueLocks:
     """The queue files' own locks (`<queue>.lock`, the convention of the queue tools and of the workers), held together
     for the final check and the removal of ONE file: no entry can be added, released or change state in between."""
@@ -500,13 +507,32 @@ class _QueueLocks:
         return False
 
 
+def _move_noreplace(dfd: int, src: str, dst: str) -> None:
+    """Rename src to dst inside the directory `dfd` ATOMICALLY and ONLY IF dst does not exist (FileExistsError
+    otherwise): the kernel's no-replace rename (Linux renameat2 RENAME_NOREPLACE; macOS renameatx_np RENAME_EXCL).
+    Where neither exists, NotImplementedError: the caller removes nothing."""
+    import ctypes
+    import ctypes.util
+    libc = ctypes.CDLL(ctypes.util.find_library("c") or None, use_errno=True)
+    a, b = os.fsencode(src), os.fsencode(dst)
+    if hasattr(libc, "renameat2"):
+        rc = libc.renameat2(ctypes.c_int(dfd), ctypes.c_char_p(a), ctypes.c_int(dfd), ctypes.c_char_p(b), ctypes.c_uint(1))
+    elif hasattr(libc, "renameatx_np"):
+        rc = libc.renameatx_np(ctypes.c_int(dfd), ctypes.c_char_p(a), ctypes.c_int(dfd), ctypes.c_char_p(b), ctypes.c_uint(4))
+    else:
+        raise NotImplementedError("no no-replace rename on this system")
+    if rc != 0:
+        e = ctypes.get_errno()
+        raise FileExistsError(e, os.strerror(e), dst) if e == 17 else OSError(e, os.strerror(e), dst)
+
+
 def _state(path: str):
     st = os.stat(path, follow_symlinks=False)
     return (st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_nlink), st
 
 
 def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], queue_files: list[str], execute: bool = False, is_open=open_files, hasher=sha256_file,
-                   journal: str | None = None, max_age_h: float = 24.0, decisions_now=_decisions_now) -> dict:
+                   journal: str | None = None, max_age_h: float = 24.0, decisions_now=_decisions_now, named_now=_named_now) -> dict:
     """Remove the files an owner approved from a family manifest (tools/storage/family_manifest.py). Dry run unless
     `execute`. The authorisation:
       {"manifest_sha256": "...", "mode": "delete", "authorised": "who, when", "families": [...], "reasons": [...],
@@ -521,8 +547,12 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
     kept last checkpoint of the manifest, unchanged. A manifest older than `max_age_h` is refused for execution.
     Before anything is removed the decisions are RECOMPUTED from the manifest's own inputs (records, links, milestones
     as they are now): if any file of the approved set is no longer removable, the whole run is refused. Each file is
-    removed under the queue files' own locks, by an atomic rename to a private name, a check that the renamed file is
-    the inode that was hashed, and then the unlink. It is hashed, everything is checked AGAIN, the hash is written to the
+    removed under the queue files' own locks: a NO-REPLACE rename to a private name (the kernel refuses if the name
+    exists), a check that the renamed file is the inode that was hashed (else it goes back, again without replacing
+    anything), the inode held open, the unlink, and a check that the held inode has no name left. After the run the
+    decisions are computed once more and any removed file that was named DURING the run is reported.
+    NOT enforceable here, stated: a process that does not honour the queue locks and writes a record naming a file of
+    the approved set between the recomputation and that file's removal. It is hashed, everything is checked AGAIN, the hash is written to the
     journal and synced, and only then it is unlinked. An error on one file is recorded and the others go on.
     Nothing is ever moved, overwritten or truncated."""
     import platform
@@ -670,16 +700,32 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
                         if (dst.st_dev, dst.st_ino) != (want.st_dev, want.st_ino) or os.path.realpath(p) != os.path.normpath(p):
                             skipped.append({"path": p, "why": "its directory changed at the last check"}); log({"event": "skipped", "path": p, "why": "its directory changed at the last check"}); continue
                         private = f".upb-prune-{os.getpid()}-{h[:16]}.removing"
-                        if os.path.lexists(os.path.join(os.path.dirname(p), private)):
-                            skipped.append({"path": p, "why": "a private name of an earlier, interrupted removal is in the way"}); log({"event": "skipped", "path": p, "why": "private name in the way"}); continue
                         log({"event": "removing", **rec, "private_name": private})    # the tombstone is on disk BEFORE anything is touched
-                        os.rename(base, private, src_dir_fd=dfd, dst_dir_fd=dfd)
+                        try:
+                            _move_noreplace(dfd, base, private)                       # never onto an existing name
+                        except FileExistsError:
+                            skipped.append({"path": p, "why": "its private name exists already: nothing moved"}); log({"event": "skipped", "path": p, "why": "private name exists"}); continue
                         got = os.stat(private, dir_fd=dfd, follow_symlinks=False)
                         if (got.st_dev, got.st_ino, got.st_size, got.st_mtime_ns, got.st_nlink) != before:
-                            os.rename(private, base, src_dir_fd=dfd, dst_dir_fd=dfd)   # not the file that was hashed: put it back under its name
-                            skipped.append({"path": p, "why": "another file was under this name at the last instant: restored"}); log({"event": "restored", "path": p}); continue
-                        rec["allocated"] = got.st_blocks * 512
-                        os.unlink(private, dir_fd=dfd)
+                            try:                                                      # not the file that was hashed: back under its name, unless a file has taken that name meanwhile
+                                _move_noreplace(dfd, private, base)
+                                w = "another file was under this name at the last instant: restored"
+                            except FileExistsError:
+                                w = f"another file was under this name at the last instant and the name was taken again: it is left as {private}, nothing overwritten"
+                            skipped.append({"path": p, "why": w}); log({"event": "restored", "path": p, "why": w}); continue
+                        held = os.open(private, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0), dir_fd=dfd)   # the inode itself, whatever happens to the name
+                        try:
+                            hs = os.fstat(held)
+                            if (hs.st_dev, hs.st_ino, hs.st_size, hs.st_mtime_ns, hs.st_nlink) != before:
+                                skipped.append({"path": p, "why": f"the private name no longer holds the hashed file: left as {private}"}); log({"event": "skipped", "path": p, "why": "private name changed"}); continue
+                            rec["allocated"] = hs.st_blocks * 512
+                            os.unlink(private, dir_fd=dfd)
+                            if os.fstat(held).st_nlink != 0:                          # the name was swapped in the last microseconds: the hashed file still exists, something else went
+                                report["wrong_file_removed"] = {"path": p, "private_name": private}
+                                log({"event": "WRONG-FILE-REMOVED", "path": p, "private_name": private})
+                                raise JournalError("the private name was replaced between its check and the unlink: stopped")
+                        finally:
+                            os.close(held)
                         gone = True
                         report["removed"].append(rec); report["freed_bytes"] += rec["allocated"]      # it is gone: recorded whatever happens to the journal next
                         try:
@@ -695,7 +741,13 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
                 if not gone:
                     skipped.append({"path": p, "why": f"error: {type(exc).__name__}: {exc}"})
                 log({"event": "error", "path": p, "error": f"{type(exc).__name__}: {exc}"})
-        log({"event": "end", "removed": len(report["removed"]), "freed_bytes": report["freed_bytes"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        # what cannot be PREVENTED without every writer honouring a lock is at least SEEN: the decisions are computed
+        # once more after the run; a removed file that a record, link or milestone written DURING the run now names is
+        # reported (the journal holds its hash)
+        if report["removed"]:
+            run_of = {f["path"]: f["run"] for _, f, _, _ in eligible}
+            report["named_during_the_run"] = named_now(body, [{"path": r["path"], "run": run_of[r["path"]]} for r in report["removed"]])
+        log({"event": "end", "removed": len(report["removed"]), "freed_bytes": report["freed_bytes"], "named_during_the_run": report.get("named_during_the_run", []), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
     except JournalError as exc:                              # stop at once; the report still says what was removed
         report["journal_failed"] = str(exc)
     finally:

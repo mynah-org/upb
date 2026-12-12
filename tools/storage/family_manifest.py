@@ -272,6 +272,28 @@ def current_decisions(manifest: dict, families: list[str]) -> dict:
     return {f["path"]: (f["decision"], f["reason"]) for n in families for f in body["families"][n]["files"]}
 
 
+def named_now(manifest: dict, paths: list[dict]) -> list[str]:
+    """Which of the given files (manifest entries: path, run) do the records, links and milestones name NOW — also
+    files that no longer exist (the check after a removal run: a dependency written DURING it is at least seen)."""
+    refs, notes = references(list(manifest["reference_roots"]))
+    targets = set(notes["link_targets"])
+    keep = list(manifest.get("milestones") or [])
+    mf = manifest.get("milestones_file")
+    if mf and os.path.exists(mf):
+        keep = sorted(set(keep) | {m["path"] for m in json.load(open(mf, encoding="utf-8"))["milestones"]})
+    by_tail: dict[str, list[str]] = {}
+    for m, recs in refs.items():
+        if tail_key(m):
+            by_tail.setdefault(tail_key(m), []).extend(recs)
+    out = []
+    for f in paths:
+        p, d = f["path"], f["run"]
+        recs = [r for r in refs.get(p, []) + by_tail.get(tail_key(p) or "", []) if not own_record(r, d)]
+        if recs or p in targets or any(p.startswith(t + os.sep) for t in targets) or any(p.endswith("/" + m.strip("/")) for m in keep):
+            out.append(p)
+    return sorted(out)
+
+
 def main(argv: list[str]) -> int:
     if len(argv) < 3:
         print(__doc__, file=sys.stderr); return 2

@@ -275,24 +275,81 @@ def test_a_dependency_that_appears_after_the_dry_run_refuses_the_whole_execution
     assert names(fam) == before and not os.path.exists(tmp / "j.jsonl")
 
 
+def _swap_before_move(monkeypatch, target, then=None):
+    """Just before the tool moves `target` aside, another process puts a different file under its name."""
+    real, done = L._move_noreplace, {"n": 0}
+
+    def move(dfd, src, dst):
+        if src == target.name and not done["n"]:
+            done["n"] = 1
+            target.unlink(); target.write_bytes(b"a new, precious file under the old name")
+            real(dfd, src, dst)
+            if then:
+                then()
+            return
+        return real(dfd, src, dst)
+    monkeypatch.setattr(L, "_move_noreplace", move)
+
+
 def test_a_file_put_under_the_name_at_the_last_instant_is_restored_not_removed(tmp_path, monkeypatch):
-    """Final review: between the last check and the removal another process replaces the file under the same name."""
     fam, man, q, auth, tmp = setup(tmp_path)
     target = fam / "a" / "run" / "checkpoint_00000500.pt"
     _, signed = approve(man, auth, q)
-    real_rename, done = os.rename, {"n": 0}
-
-    def rename(src, dst, *a, **k):
-        if str(src) == target.name and not done["n"]:           # just before OUR rename: the name now holds another file (a published model, say)
-            done["n"] = 1
-            target.unlink(); target.write_bytes(b"a new, precious file under the old name")
-        return real_rename(src, dst, *a, **k)
-    monkeypatch.setattr(L.os, "rename", rename)
+    _swap_before_move(monkeypatch, target)
     rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
-    monkeypatch.undo()
     assert target.read_bytes() == b"a new, precious file under the old name"
     assert str(target) not in [r["path"] for r in rep["removed"]] and any(s["path"] == str(target) and "restored" in s["why"] for s in rep["skipped"])
     assert not list(fam.rglob("*.removing")) and len(rep["removed"]) == 5
+
+
+def test_a_restore_never_overwrites_a_file_that_took_the_name_again(tmp_path, monkeypatch):
+    """Final review: after the wrong file was moved aside, yet another file appears under the name: nothing is overwritten."""
+    fam, man, q, auth, tmp = setup(tmp_path)
+    target = fam / "a" / "run" / "checkpoint_00000500.pt"
+    _, signed = approve(man, auth, q)
+    _swap_before_move(monkeypatch, target, then=lambda: target.write_bytes(b"a third file"))
+    rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    left = list((fam / "a" / "run").glob("*.removing"))
+    assert target.read_bytes() == b"a third file" and len(left) == 1 and left[0].read_bytes() == b"a new, precious file under the old name"
+    assert any(s["path"] == str(target) and "nothing overwritten" in s["why"] for s in rep["skipped"]) and str(target) not in [r["path"] for r in rep["removed"]]
+
+
+def test_an_existing_private_name_is_never_replaced(tmp_path, monkeypatch):
+    fam, man, q, auth, tmp = setup(tmp_path)
+    target = fam / "a" / "run" / "checkpoint_00000500.pt"
+    _, signed = approve(man, auth, q)
+    private = target.parent / f".upb-prune-{os.getpid()}-{'7' * 16}.removing"
+    private.write_bytes(b"somebody else's file")
+    rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, hasher=lambda p: "7" * 64, journal=str(tmp / "j.jsonl"))
+    assert private.read_bytes() == b"somebody else's file" and target.exists()
+    assert any(s["path"] == str(target) and "private name exists" in s["why"] for s in rep["skipped"])
+
+
+def test_the_no_replace_rename_refuses_an_existing_destination(tmp_path):
+    (tmp_path / "a").write_text("A"); (tmp_path / "b").write_text("B")
+    dfd = os.open(tmp_path, os.O_RDONLY)
+    try:
+        with pytest.raises(FileExistsError):
+            L._move_noreplace(dfd, "a", "b")
+        L._move_noreplace(dfd, "a", "c")
+    finally:
+        os.close(dfd)
+    assert (tmp_path / "b").read_text() == "B" and (tmp_path / "c").read_text() == "A" and not (tmp_path / "a").exists()
+
+
+def test_a_dependency_written_during_the_run_is_reported_after_it(tmp_path):
+    """What cannot be prevented without every writer honouring a lock is at least seen."""
+    fam, man, q, auth, tmp = setup(tmp_path)
+    target = fam / "a" / "run" / "checkpoint_00000500.pt"
+    _, signed = approve(man, auth, q)
+
+    def hasher(p):
+        if p == str(fam / "b" / "run" / "checkpoint_00001000.pt"):     # while a LATER file is hashed, a record naming an already removed one is written
+            (tmp / "records" / "late.yaml").write_text(f"init: {target}\n")
+        return "3" * 64
+    rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, hasher=hasher, journal=str(tmp / "j.jsonl"))
+    assert not target.exists() and rep["named_during_the_run"] == [str(target)]
+    assert json.loads((tmp / "j.jsonl").read_text().splitlines()[-1])["named_during_the_run"] == [str(target)]
 
 
 def test_the_queue_locks_are_held_for_each_removal_and_a_busy_lock_skips_the_file(tmp_path):
