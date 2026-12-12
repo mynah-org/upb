@@ -1,0 +1,380 @@
+{
+ "schema": "stit.selection/0",
+ "pool_rows": 4085,
+ "budgets_s": [
+  1200.0,
+  3600.0,
+  10800.0
+ ],
+ "methods": {
+  "random": {
+   "1200.0": {
+    "rows": 81.0,
+    "seconds": 1194.791,
+    "speakers": 49.8,
+    "phones": 59.6,
+    "contexts": 863.4,
+    "token_share": 0.976,
+    "median_row_s": 14.608,
+    "phones_at_least": {
+     "5": 40.8,
+     "20": 33.0,
+     "50": 32.0
+    },
+    "contexts_at_least": {
+     "2": 632.8,
+     "3": 532.8,
+     "5": 414.4,
+     "10": 264.2
+    },
+    "contexts_min_max": [
+     834,
+     892
+    ],
+    "contexts_at_least_5_min_max": [
+     412,
+     418
+    ]
+   },
+   "3600.0": {
+    "rows": 243.6,
+    "seconds": 3597.926,
+    "speakers": 81.6,
+    "phones": 68.4,
+    "contexts": 1143.0,
+    "token_share": 0.991,
+    "median_row_s": 14.724,
+    "phones_at_least": {
+     "5": 51.6,
+     "20": 37.8,
+     "50": 33.0
+    },
+    "contexts_at_least": {
+     "2": 874.0,
+     "3": 757.8,
+     "5": 637.0,
+     "10": 485.8
+    },
+    "contexts_min_max": [
+     1125,
+     1167
+    ],
+    "contexts_at_least_5_min_max": [
+     625,
+     649
+    ]
+   },
+   "10800.0": {
+    "rows": 731.8,
+    "seconds": 10793.128,
+    "speakers": 107.0,
+    "phones": 74.6,
+    "contexts": 1450.2,
+    "token_share": 0.997,
+    "median_row_s": 14.648,
+    "phones_at_least": {
+     "5": 62.8,
+     "20": 47.0,
+     "50": 38.4
+    },
+    "contexts_at_least": {
+     "2": 1141.6,
+     "3": 1002.4,
+     "5": 865.0,
+     "10": 694.8
+    },
+    "contexts_min_max": [
+     1426,
+     1468
+    ],
+    "contexts_at_least_5_min_max": [
+     861,
+     870
+    ]
+   }
+  },
+  "breadth": {
+   "1200.0": {
+    "rows": 85,
+    "seconds": 1198.63,
+    "speakers": 42,
+    "phones": 79,
+    "phones_at_least": {
+     "5": 62,
+     "20": 35,
+     "50": 34
+    },
+    "contexts": 1248,
+    "contexts_at_least": {
+     "2": 786,
+     "3": 620,
+     "5": 462,
+     "10": 287
+    },
+    "token_share": 0.984,
+    "median_row_s": 13.85
+   },
+   "3600.0": {
+    "rows": 248,
+    "seconds": 3597.35,
+    "speakers": 76,
+    "phones": 80,
+    "phones_at_least": {
+     "5": 72,
+     "20": 49,
+     "50": 35
+    },
+    "contexts": 1703,
+    "contexts_at_least": {
+     "2": 1125,
+     "3": 911,
+     "5": 696,
+     "10": 509
+    },
+    "token_share": 0.9967,
+    "median_row_s": 14.11
+   },
+   "10800.0": {
+    "rows": 735,
+    "seconds": 10798.265,
+    "speakers": 104,
+    "phones": 80,
+    "phones_at_least": {
+     "5": 73,
+     "20": 61,
+     "50": 45
+    },
+    "contexts": 1980,
+    "contexts_at_least": {
+     "2": 1559,
+     "3": 1259,
+     "5": 1000,
+     "10": 752
+    },
+    "token_share": 0.9999,
+    "median_row_s": 14.35
+   }
+  },
+  "depth": {
+   "1200.0": {
+    "rows": 84,
+    "seconds": 1191.74,
+    "speakers": 31,
+    "phones": 66,
+    "phones_at_least": {
+     "5": 61,
+     "20": 36,
+     "50": 33
+    },
+    "contexts": 1163,
+    "contexts_at_least": {
+     "2": 827,
+     "3": 698,
+     "5": 538,
+     "10": 307
+    },
+    "token_share": 0.9883,
+    "median_row_s": 13.93
+   },
+   "3600.0": {
+    "rows": 251,
+    "seconds": 3594.3,
+    "speakers": 67,
+    "phones": 73,
+    "phones_at_least": {
+     "5": 67,
+     "20": 53,
+     "50": 36
+    },
+    "contexts": 1531,
+    "contexts_at_least": {
+     "2": 1175,
+     "3": 1018,
+     "5": 828,
+     "10": 533
+    },
+    "token_share": 0.9969,
+    "median_row_s": 14.11
+   },
+   "10800.0": {
+    "rows": 744,
+    "seconds": 10799.16,
+    "speakers": 104,
+    "phones": 77,
+    "phones_at_least": {
+     "5": 73,
+     "20": 62,
+     "50": 46
+    },
+    "contexts": 1842,
+    "contexts_at_least": {
+     "2": 1486,
+     "3": 1311,
+     "5": 1131,
+     "10": 754
+    },
+    "token_share": 0.9994,
+    "median_row_s": 14.24
+   }
+  },
+  "balanced": {
+   "1200.0": {
+    "rows": 86,
+    "seconds": 1190.05,
+    "speakers": 38,
+    "phones": 68,
+    "phones_at_least": {
+     "5": 63,
+     "20": 38,
+     "50": 33
+    },
+    "contexts": 1216,
+    "contexts_at_least": {
+     "2": 852,
+     "3": 699,
+     "5": 464,
+     "10": 293
+    },
+    "token_share": 0.9891,
+    "median_row_s": 13.68
+   },
+   "3600.0": {
+    "rows": 254,
+    "seconds": 3590.73,
+    "speakers": 75,
+    "phones": 77,
+    "phones_at_least": {
+     "5": 68,
+     "20": 47,
+     "50": 36
+    },
+    "contexts": 1612,
+    "contexts_at_least": {
+     "2": 1220,
+     "3": 1019,
+     "5": 713,
+     "10": 525
+    },
+    "token_share": 0.9977,
+    "median_row_s": 13.74
+   },
+   "10800.0": {
+    "rows": 748,
+    "seconds": 10793.446,
+    "speakers": 104,
+    "phones": 78,
+    "phones_at_least": {
+     "5": 73,
+     "20": 60,
+     "50": 45
+    },
+    "contexts": 1904,
+    "contexts_at_least": {
+     "2": 1550,
+     "3": 1363,
+     "5": 979,
+     "10": 737
+    },
+    "token_share": 0.9997,
+    "median_row_s": 14.06
+   }
+  },
+  "rare_floor": {
+   "1200.0": {
+    "rows": 86,
+    "seconds": 1192.76,
+    "speakers": 39,
+    "phones": 70,
+    "phones_at_least": {
+     "5": 65,
+     "20": 38,
+     "50": 33
+    },
+    "contexts": 1237,
+    "contexts_at_least": {
+     "2": 873,
+     "3": 633,
+     "5": 471,
+     "10": 291
+    },
+    "token_share": 0.9884,
+    "median_row_s": 13.72
+   },
+   "3600.0": {
+    "rows": 254,
+    "seconds": 3592.59,
+    "speakers": 77,
+    "phones": 77,
+    "phones_at_least": {
+     "5": 70,
+     "20": 54,
+     "50": 35
+    },
+    "contexts": 1632,
+    "contexts_at_least": {
+     "2": 1258,
+     "3": 938,
+     "5": 708,
+     "10": 518
+    },
+    "token_share": 0.9978,
+    "median_row_s": 13.71
+   },
+   "10800.0": {
+    "rows": 744,
+    "seconds": 10799.025,
+    "speakers": 104,
+    "phones": 77,
+    "phones_at_least": {
+     "5": 73,
+     "20": 62,
+     "50": 45
+    },
+    "contexts": 1928,
+    "contexts_at_least": {
+     "2": 1591,
+     "3": 1268,
+     "5": 990,
+     "10": 736
+    },
+    "token_share": 0.9998,
+    "median_row_s": 14.15
+   }
+  }
+ },
+ "source": "/home/user/frankenstein-lab/phon/v3_060/v3a_train_ipa.jsonl",
+ "substring": "mls_frv",
+ "eval_readers_excluded": 16,
+ "speaker_cap_s": 150.0,
+ "selector": {
+  "name": "select",
+  "version": "2"
+ },
+ "profiles": {
+  "breadth": {
+   "utility": "log",
+   "weights": "rare"
+  },
+  "depth": {
+   "utility": "target",
+   "target": 20,
+   "context_target": 5,
+   "weights": "uniform"
+  },
+  "balanced": {
+   "utility": "target",
+   "target": 20,
+   "context_target": 3,
+   "weights": "uniform",
+   "speaker_bonus": 0.5,
+   "speaker_target": 3
+  },
+  "rare_floor": {
+   "utility": "target",
+   "target": 20,
+   "context_target": 2,
+   "weights": "uniform",
+   "context_weight": 0.2
+  }
+ }
+}

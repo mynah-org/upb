@@ -1,0 +1,15 @@
+        """Defect: a token without the positive symbol got the floor on both sides (log-ratio 0) and passed any
+        """Defect: "q rather than k" passed a q realised as p. One against the rest sees it; the pair mode is kept only
+FAILED tests/test_identity.py::test_case_deleted_token_never_satisfies_identity
+FAILED tests/test_identity.py::test_evidence_refuses_malformed_inputs - Faile...
+FAILED tests/test_identity.py::test_case_pair_rule_is_blind_to_a_third_sound
+FAILED tests/test_identity.py::test_case_pair_probe_marking_is_not_identity
+FAILED tests/test_identity.py::test_joint_refuses_wrong_cells_and_empty_targets
+FAILED tests/test_identity.py::test_case_a_rule_without_negative_controls_is_not_validated
+FAILED tests/test_identity.py::test_case_missing_evidence_counts_as_a_miss_in_the_fit_the_rates_and_the_decision
+FAILED tests/test_select.py::test_case_repeats_inside_a_row_are_counted_as_repeats
+FAILED tests/test_select.py::test_case_held_out_texts_are_matched_after_normalisation_and_exclude_keys_are_checked
+FAILED tests/test_select.py::test_ties_go_to_the_smaller_id_even_after_a_requeue
+FAILED tests/test_select.py::test_invalid_profiles_are_refused_and_edge_budgets_do_not_crash
+FAILED tests/test_select.py::test_quality_scales_the_gain_and_a_missing_score_is_neutral
+12 failed, 23 passed in 1.92s
