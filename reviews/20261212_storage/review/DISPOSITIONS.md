@@ -53,3 +53,12 @@ an active campaign tree (now enforced by `tree_in_use`).
 | policy and tree matching: protect the current campaign tree; match a tree and a run directory through `$STAGE`, `$HOME`, a working directory, without a trailing slash, `runs/<name>` | PATCHED: `upb_native_r9` and `gap_cycle_*` are protected as a whole in the policy while the campaign runs; boundary matching of the root, its resolved and `~` forms and its last two components; run directories by their identifying end. Tests |
 | a journal that cannot be written: stop, do not hit the end line, always return the report; no re-reading per file in the pre-pass | PATCHED: nothing is removed without its tombstone; the run stops and the report says what went. Test with a failing sync |
 | listing names: no generic names; print everything; name linked directories that were not walked | PATCHED: listings are this audit's own file names or anything under a `storage_audit_<date>` directory; all printed; linked directories recorded and printed. Tests |
+
+## Fourth round (Neon high): four of the five round-3 changes CLOSED; NO-GO on two points of the live-queue matching — applied
+
+| change asked | disposition |
+|---|---|
+| a run directory is identified by its last two components (`a6/run`, `runs/W2-x`), three only when both are generic | PATCHED. Tests (`$AFR/a6/run`, `a6/run` relative, a similar name does not match) |
+| a tree one level under a shell variable or a working directory (`$STAGE/weekend`, `weekend/r2/run`, `/…/weekend`) is in use | PATCHED: variable form always; the tree's own name as a path piece when the name is not generic. Tests, including names that must NOT match |
+| the command line hides a journal failure | PATCHED: printed, exit code 5 |
+| a bare file name in a record beside the checkpoints (`best.json`: "checkpoint_…pt") | PATCHED: a bare name means the file beside the record, and only that. Test |

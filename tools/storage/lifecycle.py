@@ -415,9 +415,9 @@ def _mentioned(token: str, text: str) -> bool:
 
 
 def _dir_tail(parts: list[str]) -> str:
-    """The end of a DIRECTORY path that identifies it: its last two components, three when its own name says nothing
-    (`…/<name>/run`), so that `$STAGE/runs/<name>` and `…/<name>/run` are both recognised."""
-    return "/".join(parts[-3:] if len(parts) >= 3 and parts[-1] in _GENERIC else parts[-2:])
+    """The end of a DIRECTORY path that identifies it: its last two components (`a6/run`, `runs/W2-x`), three only when
+    both say nothing (`…/<name>/train/run`)."""
+    return "/".join(parts[-3:] if len(parts) >= 3 and parts[-1] in _GENERIC and parts[-2] in _GENERIC else parts[-2:])
 
 
 def named_live(path: str, live: str) -> bool:
@@ -435,16 +435,25 @@ def named_live(path: str, live: str) -> bool:
 
 
 def tree_in_use(root: str, live: str) -> bool:
-    """Is the family's tree the one live entries work in — named in full, resolved, with `~`, or by its last two
-    components after any prefix (`$STAGE/…`, `$HOME/…`, a working directory), with or without a trailing slash? Then
-    nothing of it is removed: a campaign that is still running is pruned when its lanes are empty."""
+    """Is the family's tree the one live entries work in? Recognised when named in full, resolved, with `~`, by its last
+    two components, after a shell variable (`$STAGE/<tree>`, `${STAGE}/<tree>`), and — when the tree's name says
+    something — as a path piece of its own (`<tree>/r2/run` relative to a working directory, `/…/<tree>`). Then nothing
+    of it is removed: a tree that is still worked in is pruned when its lanes are empty."""
+    import re
     home = os.path.expanduser("~")
     r = os.path.normpath(root)
     parts = [x for x in r.split("/") if x]
     forms = {r, os.path.realpath(r), "/".join(parts[-2:])}
     if r.startswith(home + os.sep):
         forms.add("~" + r[len(home):])
-    return any(_mentioned(f, live) for f in forms)
+    if any(_mentioned(f, live) for f in forms):
+        return True
+    last = re.escape(parts[-1]) if parts else ""
+    if not last:
+        return False
+    if re.search(r"\$\{?[A-Za-z_][A-Za-z0-9_]*\}?/" + last + r"(?![A-Za-z0-9_.\-])", live):
+        return True
+    return parts[-1] not in _GENERIC and re.search(r"(?:(?<![A-Za-z0-9_.\-])" + last + r"/|/" + last + r"(?![A-Za-z0-9_.\-]))", live) is not None
 
 
 _UNSET = object()
@@ -808,8 +817,10 @@ def main(argv: list[str]) -> int:
             raise SystemExit("usage: prune-manifest MANIFEST AUTHORISATION.json POLICY.json OUT.json QUEUE.json [QUEUE.json ...] [--execute]   (OUT and OUT.journal.jsonl must not exist; without --execute nothing is removed)")
         rep = prune_manifest(a[0], json.load(open(a[1])), json.load(open(a[2])).get("protected") or [], a[4:], execute=ex, journal=(a[3] + ".journal.jsonl") if ex else None)
         write_json(a[3], rep)
-        print(json.dumps({"executed": rep["executed"], "would_remove_files": rep["would_remove_files"], "would_free_bytes": rep["would_free_bytes"], "would_free_gib": round(rep["would_free_bytes"] / 2 ** 30, 2), "would_remove_set_sha256": rep["would_remove_set_sha256"],
+        print(json.dumps({"executed": rep["executed"], "journal_failed": rep.get("journal_failed"), "would_remove_files": rep["would_remove_files"], "would_free_bytes": rep["would_free_bytes"], "would_free_gib": round(rep["would_free_bytes"] / 2 ** 30, 2), "would_remove_set_sha256": rep["would_remove_set_sha256"],
                           "removed": len(rep["removed"]), "freed_gib": round(rep["freed_bytes"] / 2 ** 30, 2), "skipped": len(rep["skipped"])}))
+        if rep.get("journal_failed"):
+            return 5                                          # a halted run is not a clean one
     elif cmd == "manifest":                                   # manifest ROOT OUT.json: every file with size and sha256 (cache-neutral read)
         if len(a) != 2 or os.path.exists(a[1]):
             raise SystemExit("usage: manifest ROOT OUT.json (OUT must not exist)")

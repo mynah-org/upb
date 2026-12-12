@@ -133,9 +133,9 @@ def test_a_partly_written_checkpoint_and_several_stubs_do_not_define_the_end(tmp
 
 def test_records_in_the_run_directory_that_are_not_the_trainers_bookkeeping_are_references(tmp_path):
     """Review round 3: best.json, results.json and an evaluation log under logs/ name checkpoints that must stay."""
-    for name, text in (("best.json", '{"best": "FAM/a/run/checkpoint_00001000.pt"}'), ("results.json", '{"evaluated": "FAM/a/run/checkpoint_00001000.pt"}'), ("logs/eval_1000.log", "evaluated FAM/a/run/checkpoint_00001000.pt"),
+    for name, text in (("best.json", '{"best": "checkpoint_00001000.pt"}'), ("best.json", '{"best": "FAM/a/run/checkpoint_00001000.pt"}'), ("results.json", '{"evaluated": "FAM/a/run/checkpoint_00001000.pt"}'), ("logs/eval_1000.log", "evaluated FAM/a/run/checkpoint_00001000.pt"),
                        ("logs/eval.json", '{"ckpt": "FAM/a/run/checkpoint_00001000.pt"}')):
-        fam = tmp_path / name.replace("/", "_") / "fam"
+        fam = tmp_path / (name.replace("/", "_") + str(len(text))) / "fam"
         for s in (1000, 2000, 3000):
             put(fam / "a" / "run" / f"checkpoint_{s:08d}.pt")
         rec = fam / "a" / "run" / name; rec.parent.mkdir(exist_ok=True); rec.write_text(text.replace("FAM", str(fam)))

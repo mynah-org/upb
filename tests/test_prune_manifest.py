@@ -100,11 +100,11 @@ def test_every_stop_condition_stops_the_removal(tmp_path, case, monkeypatch):
     elif case == "live_tilde":
         monkeypatch.setenv("HOME", str(tmp)); q.write_text(json.dumps([{"id": "x", "status": "HELD", "command": "eval ~/fam/a/run/checkpoint_00000500.pt"}])); why = "the family's tree is in use by queue entries that have not passed"
     elif case == "live_run_dir":
-        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": "train --run-dir $STAGE/fam/a/run/ --step 500"}])); why = "named by a live queue entry (the file or its run)"
+        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": "train --run-dir a/run/ --step 500"}])); why = "named by a live queue entry (the file or its run)"
     elif case == "live_run_dir_no_slash":
-        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": "python eval.py --run-dir $STAGE/fam/a/run --step 500"}])); why = "named by a live queue entry (the file or its run)"
+        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": "python eval.py --run-dir a/run --step 500"}])); why = "named by a live queue entry (the file or its run)"
     elif case == "live_two_components":
-        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "cwd": "$STAGE/fam/a/run"}])); why = "named by a live queue entry (the file or its run)"
+        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "cwd": "x/a/run"}])); why = "named by a live queue entry (the file or its run)"
     elif case == "live_failed_entry":
         q.write_text(json.dumps([{"id": "x", "status": "FAILED", "command": f"eval {target}"}])); why = "the family's tree is in use by queue entries that have not passed"       # a failed entry can be retried
     elif case == "live_unknown_status":
@@ -186,7 +186,7 @@ def test_a_different_set_of_the_same_count_and_size_is_not_the_approved_set(tmp_
             for s in (100, 200):
                 x = fam / run / "run" / f"checkpoint_{s:08d}.pt"; x.parent.mkdir(parents=True, exist_ok=True); x.write_bytes(b"z" * 777)
     fam, man, q, auth, tmp = setup(tmp_path, extra, reasons=("intermediate",))
-    busy = lambda run: json.dumps([{"id": "x", "status": "RUNNING", "command": f"eval --run-dir $S/fam/{run}/run"}] + [{"id": n, "status": "RUNNING", "command": f"x $S/fam/{n}/run"} for n in ("a", "b")])   # noqa: E731
+    busy = lambda run: json.dumps([{"id": "x", "status": "RUNNING", "command": f"eval --run-dir {run}/run"}] + [{"id": n, "status": "RUNNING", "command": f"x {n}/run"} for n in ("a", "b")])   # noqa: E731
     q.write_text(busy("p"))
     dry, signed = approve(man, auth, q)
     assert [os.path.relpath(r["path"], fam) for r in dry["would_remove"]] == ["r/run/checkpoint_00000100.pt"]
@@ -205,6 +205,21 @@ def test_a_tree_named_through_a_variable_a_working_directory_or_without_a_slash_
     assert dry["would_remove_files"] == 0 and {s["why"] for s in dry["skipped"]} == {"the family's tree is in use by queue entries that have not passed"}
     q.write_text(json.dumps([{"id": "x", "status": "HELD", "command": f"bash $STAGE/{tree}_old/run.sh; ls {fam}2"}]))          # a longer name is another tree
     assert approve(man, auth, q)[0]["would_remove_files"] == 6
+
+
+@pytest.mark.parametrize("name,entry,hit", [("weekend", "python eval.py --run-dir $STAGE/weekend/r2/run", True), ("weekend", '{"cwd": "/somewhere", "command": "python eval.py weekend/r2/run"}', True),
+                                             ("weekend", "ls /data/weekend", True), ("weekend", "python x.py ${STAGE}/weekend", True), ("checkpoints", "cp $STAGE/checkpoints/a.pt /tmp", True),
+                                             ("weekend", "bash $STAGE/weekend_old/run.sh; echo weekend2; echo the weekend run", False), ("checkpoints", "python train.py --out other/checkpoints/x", False)])
+def test_a_tree_one_level_under_a_variable_is_recognised_by_its_name(name, entry, hit):
+    assert L.tree_in_use(f"/home/u/stage/{name}", entry) is hit
+
+
+def test_a_run_named_by_two_components_is_live(tmp_path):
+    """Review round 4: `$AFR/a6/run` names the run .../recipe_africa/a6/run."""
+    p = "/home/u/lab/phon/recipe_africa/a6/run/checkpoint_00001000.pt"
+    assert L.named_live(p, 'python eval.py --run-dir $AFR/a6/run') and L.named_live(p, '{"run_dir": "a6/run"}') and L.named_live(p, "x $R/a6/run/checkpoint_00001000.pt")
+    assert not L.named_live(p, "python eval.py --run-dir $AFR/a60/run") and not L.named_live(p, "x $AFR/b6/run")
+    assert L.named_live("/home/u/stage/r9/runs/W2-foo/checkpoint_000500.pt", "bash go.sh $STAGE/runs/W2-foo") and not L.named_live("/home/u/stage/r9/runs/W2-foo/checkpoint_000500.pt", "bash go.sh $STAGE/runs/W2-foo2")
 
 
 def test_a_journal_that_cannot_be_written_stops_the_run_and_the_report_still_says_what_went(tmp_path, monkeypatch):

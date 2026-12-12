@@ -119,13 +119,17 @@ def references(roots: list[str], max_bytes: int = MAX_RECORD_BYTES) -> tuple[dic
                 except OSError:
                     notes["too_large"].append(p); continue
                 is_log = f.endswith((".log", ".out"))
-                mine = set()
+                mine, bare = set(), set()
                 for line in text.splitlines():
                     if "." not in line or (is_log and OWN_LINE.search(line)):
                         continue
                     for m in NAME.findall(line):
                         if "/" in m:
                             mine.add(os.path.normpath(os.path.expanduser(m)))
+                        elif m:
+                            bare.add(m)
+                for m in bare:                                   # a bare file name means a file beside the record, and nothing else
+                    found.setdefault(os.path.join(d, m), []).append(p)
                 for m in mine:
                     found.setdefault(m, []).append(p)
                     if os.path.isabs(m):
@@ -140,6 +144,8 @@ def references(roots: list[str], max_bytes: int = MAX_RECORD_BYTES) -> tuple[dic
 
 
 def tail_key(path: str):
+    # (a bare name resolved beside its record is an exact path: decide() matches it exactly, and by ending only when
+    # the ending has a directory — a bare name never matches another run)
     """Key for matching a mention by its END (any mention: a path written with another home, a mount prefix or a
     `${VAR}/…` template still ends the same): two components, three when the directory name says nothing (every
     phoneme run lives in `<name>/run/`); None when even that is not available."""
