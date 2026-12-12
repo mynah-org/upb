@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Explicit allowlist for the manual cleanup of 2026-12-12 (owner's authorisation of that day). Read-only.
 
-usage: build_allowlist.py FAMILY_MANIFEST.json QUEUES_DIR OUT_DIR [--smoke-root DIR ...] [--family NAME ...]
+usage: build_allowlist.py FAMILY_MANIFEST.json QUEUES_DIR OUT_DIR [--smoke-root DIR ...] [--family NAME ...] [--exclude-glob GLOB ...]
 
 Historical group: the files a family manifest decided REMOVE (not last, not best, not exported, not hardlinked, not a
 documented milestone, named by no record outside their run), re-verified NOW, one by one. Smoke group: weight files
@@ -27,6 +27,9 @@ def main(a):
     man_p, qdir, out = a[0], a[1], a[2]
     smoke_roots = [a[i + 1] for i, x in enumerate(a) if x == "--smoke-root"]
     only = {a[i + 1] for i, x in enumerate(a) if x == "--family"}
+    step0 = "--step0-runs" in a
+    import fnmatch
+    excl = [os.path.expanduser(a[i + 1]) for i, x in enumerate(a) if x == "--exclude-glob"]      # parents and other trees kept whole
     os.makedirs(out, exist_ok=False)
     man = json.load(open(man_p))
     waiting = []
@@ -43,6 +46,28 @@ def main(a):
         for f in fam["files"]:
             if f["decision"] == "REMOVE":
                 cand.append((name, f["reason"], f, last.get(f["run"])))
+        if step0:
+            # runs the manifest left whole as "unknown" ONLY because their step-0 checkpoint is smaller than the others
+            # (it is written before the optimizer exists): verified here run by run, then their unnamed intermediates
+            # are candidates like any other
+            runs = {}
+            for f in fam["files"]:
+                runs.setdefault(f["run"], []).append(f)
+            ck = re.compile(r"checkpoint_(\d+)\.pt")
+            for run, fs in runs.items():
+                cks = [(int(ck.fullmatch(os.path.basename(f["path"])).group(1)), f) for f in fs if ck.fullmatch(os.path.basename(f["path"]))]
+                if len(cks) < 2 or not any(f["reason"] == "unknown" for _, f in cks):
+                    continue
+                big = max(f["bytes"] for _, f in cks)
+                short = [st for st, f in cks if f["bytes"] < 0.9 * big]
+                top, topf = max(cks, key=lambda x: x[0])
+                if short != [0] or topf["bytes"] < 0.9 * big or topf["mtime_ns"] != max(f["mtime_ns"] for _, f in cks):
+                    continue                                     # anything else than "only step 0 is short and the highest step is whole and newest": left whole
+                if not os.path.isfile(topf["path"][:-3] + ".json"):
+                    continue                                     # the last checkpoint has no index beside it: its save is not confirmed
+                for st, f in cks:
+                    if st < top and f["decision"] == "KEEP" and f["reason"] == "unknown" and not f["named_by"] and f["links"] == 1:
+                        cand.append((name, "intermediate_of_a_finished_run", f, topf))
     for root in smoke_roots:
         for d, dirs, files in os.walk(root):
             dirs[:] = [x for x in dirs if not os.path.islink(os.path.join(d, x))]
@@ -73,8 +98,10 @@ def main(a):
             why = "not a checkpoint / optimizer payload by name"
         elif open(p, "rb").read(2) != b"PK":
             why = "not a torch archive"
-        elif "/moved_aside" in p or "/milestones/" in p or "/frozen/" in p or "/candidates" in p:
+        elif "moved_aside" in p or "/milestones/" in p or "/frozen/" in p or "/candidates" in p:
             why = "under a moved_aside, milestones, frozen or candidates directory: left alone"
+        elif any(fnmatch.fnmatch(p, g) for g in excl):
+            why = "under an excluded tree (parent or kept whole)"
         elif group == "SMOKE" and not (SMOKE.fullmatch(base) and re.search(r"/runs?/R9-V2-SMOKE[^/]*/|/R9-V2-SMOKE[^/]*/", p)):
             why = "not a step <= 6 file of an R9-V2-SMOKE run"
         elif group != "SMOKE" and (anchor is None or not os.path.isfile(anchor["path"]) or os.path.getsize(anchor["path"]) != anchor["bytes"]):
