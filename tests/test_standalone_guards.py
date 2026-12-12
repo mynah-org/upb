@@ -1,0 +1,93 @@
+"""Fail-closed guards of the standalone launchers (standalone/guards.sh, standalone/budget.py): pure checks, no GPU.
+Each case is a way a training could have started without what the rules require (ledger D12-07, D12-11, D12-12)."""
+import calendar
+import hashlib
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import time
+
+import pytest
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+
+
+def load_budget():
+    spec = importlib.util.spec_from_file_location("sa_budget", os.path.join(ROOT, "standalone", "budget.py"))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def test_case_a_standalone_entry_the_budget_guard_would_not_count_is_refused():
+    b = load_budget()
+    b.uncounted([{"id": "SA-nc1-A-TRAIN"}, {"id": "SA-x"}], "queue")                 # counted ids: accepted
+    for bad in ([{"id": "R10-arm"}], [{"id": "nc1-A-TRAIN"}], [{"name": "no id"}], ["not an entry"], [{"id": "SA-ok"}, {"id": "mytest"}]):
+        with pytest.raises(SystemExit, match="would not be counted"):
+            b.uncounted(bad, "queue")
+
+
+def world(tmp_path, trainer=b"print('trainer r6')\n", listed=None, stage="R6P", stage_rev="r6", age_s=60, status="COMPLETE", checked=True, tamper_ledger=False):
+    """A checkout with one trainer file, a campaign root with the pinned source list, a ledger and a gate result."""
+    repo, r9 = tmp_path / "repo", tmp_path / "r9"
+    (repo / "upbn").mkdir(parents=True); (r9 / "audit").mkdir(parents=True); (r9 / "v6").mkdir(); (r9 / "v5").mkdir()
+    (repo / "upbn" / "acquire3.py").write_bytes(trainer)
+    h = hashlib.sha256(listed if listed is not None else trainer).hexdigest()
+    (r9 / "v6" / "SOURCES.sha256").write_text(f"{h}  upbn/acquire3.py\n{'0' * 64}  run_acq3_train.sh\n")
+    (r9 / "v5" / "SOURCES.sha256").write_text(f"{hashlib.sha256(b'revision 5').hexdigest()}  upbn/acquire3.py\n")
+    ledger = r9 / "audit" / "AUDIT_LEDGER.json"
+    ledger.write_text(json.dumps({"stages": ["NC1", "R6P"], "stage_revision": {"NC1": "r5", "R6P": "r6"},
+                                  "revisions": {"r5": {"sources_file": "v5/SOURCES.sha256"}, "r6": {"sources_file": "v6/SOURCES.sha256"}},
+                                  "final_revision": {"sources_file": "v5/SOURCES.sha256"}}))
+    sha = hashlib.sha256(ledger.read_bytes()).hexdigest()
+    gate = tmp_path / "gate.json"
+    gate.write_text(json.dumps({"status": status, "evidence_checked": checked, "ledger_sha256": sha, "stage": stage,
+                                "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - age_s))}))
+    if tamper_ledger:
+        ledger.write_text(ledger.read_text() + " ")
+    return repo, ledger, gate
+
+
+def run_gate(tmp_path, steps, repo=None, ledger=None, gate=None):
+    env = {**os.environ, "UPB_PY": sys.executable, "UPB_REPO": str(repo or tmp_path), "UPB_GATE_RESULT": str(gate or ""), "UPB_LEDGER": str(ledger or "")}
+    d = tmp_path / f"guards_{steps}_{time.time_ns()}"
+    r = subprocess.run(["bash", "-c", f'. "{ROOT}/standalone/guards.sh"; upb_guard_gate "{d}" {steps}'], env=env, capture_output=True, text=True)
+    return r.returncode, r.stderr, (d / "gate.txt").read_text() if (d / "gate.txt").exists() else ""
+
+
+def test_a_bounded_smoke_needs_no_gate_and_a_training_without_one_is_refused(tmp_path):
+    rc, _, txt = run_gate(tmp_path, 6)
+    assert rc == 0 and "bounded smoke" in txt
+    rc, err, txt = run_gate(tmp_path, 1000)
+    assert rc != 0 and "needs a passing ledger gate" in err and not txt
+
+
+def test_a_valid_gate_of_the_checkouts_revision_is_accepted(tmp_path):
+    repo, ledger, gate = world(tmp_path)
+    rc, err, txt = run_gate(tmp_path, 1000, repo, ledger, gate)
+    assert rc == 0, err
+    assert "stage R6P, trainer revision r6" in txt
+
+
+@pytest.mark.parametrize("kw,why", [
+    ({"stage": "NC1"}, "is not revision r5"),                       # a gate of a stage bound to ANOTHER trainer revision (D12-11)
+    ({"listed": b"other bytes"}, "is not revision r6"),             # the checkout's trainer differs from the pinned list
+    ({"age_s": 90000}, "gate result refused"),                      # older than 24 hours
+    ({"age_s": -3600}, "gate result refused"),                      # dated in the future
+    ({"status": "BLOCKED"}, "gate result refused"),
+    ({"checked": False}, "gate result refused"),                    # a gate computed without reading its evidence
+    ({"tamper_ledger": True}, "gate result refused"),               # the installed ledger is not the one the gate was made from
+    ({"stage": "UNKNOWN"}, "not in the ledger")])
+def test_case_gate_bypasses_are_refused(tmp_path, kw, why):
+    repo, ledger, gate = world(tmp_path, **kw)
+    rc, err, txt = run_gate(tmp_path, 1000, repo, ledger, gate)
+    assert rc != 0 and why in err and not txt
+
+
+def test_a_gate_file_that_is_not_json_or_is_missing_is_refused(tmp_path):
+    repo, ledger, gate = world(tmp_path)
+    gate.write_text("{not json")
+    assert run_gate(tmp_path, 1000, repo, ledger, gate)[0] != 0
+    assert run_gate(tmp_path, 1000, repo, ledger, tmp_path / "absent.json")[0] != 0
+    assert calendar.timegm(time.gmtime()) > 0

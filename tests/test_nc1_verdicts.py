@@ -1,0 +1,92 @@
+"""Cycle verdicts from joint tables (experiments/nc1/verdicts.py): the fail-closed rules, on synthetic tables and on
+the stored tables of cycle NC1."""
+import json
+import os
+import sys
+
+import pytest
+
+HERE = os.path.dirname(__file__)
+sys.path.insert(0, os.path.join(HERE, "..", "experiments", "nc1"))
+import verdicts as V  # noqa: E402
+
+
+def row(n=150, marked=0, ident=0, both=0, twin=24, twin_marked=0):
+    return {"target_read": n, "target_scored": n, "marked": marked, "decoded_identity": ident, "marked_and_identity": both,
+            "twin_read": twin, "twin_scored": twin, "twin_marked": twin_marked, "twin_decoded_twin": twin}
+
+
+def plan(control="A"):
+    return {"capabilities": {"A": {"table": "zx", "contrast": "zˤ|z", "kind": "joint", "acquired_min": 100, "spread": 18, "absent_arm": "B"},
+                             "B": {"table": "hx", "contrast": "ħ|h|ħ", "kind": "margin", "acquired_min": 0.60, "absent_max": 0.40, "control_arm": control}},
+            "arms": {"A": {"has": ["A"]}, "B": {"has": ["B"]}, "AB": {"has": ["A", "B"], "retains": "A"}, "BA": {"has": ["A", "B"], "retains": "B"}}}
+
+
+def tables(a_margin_marked=10):
+    zx = {"systems": {"A": {"zˤ|z": row(marked=135, ident=122, both=110)}, "B": {"zˤ|z": row(marked=5, ident=121, both=5)},
+                      "AB": {"zˤ|z": row(marked=112, ident=123, both=89)}, "BA": {"zˤ|z": row(marked=136, ident=129, both=116)}}}
+    hx = {"systems": {"A": {"ħ|h|ħ": row(n=72, marked=a_margin_marked, twin=31, twin_marked=2)}, "B": {"ħ|h|ħ": row(n=72, marked=70, twin=31)},
+                      "AB": {"ħ|h|ħ": row(n=72, marked=70, twin=31, twin_marked=5)}, "BA": {"ħ|h|ħ": row(n=72, marked=63, twin=31, twin_marked=7)}}}
+    return {"zx": zx, "hx": hx}
+
+
+def test_rules_give_the_expected_verdicts_when_both_evaluators_pass_their_controls():
+    out = V.judge(plan(), tables(a_margin_marked=10))          # A-only reads "absent" for B: 10/72 - 2/31 = 0.07
+    assert out["evaluators"]["B"]["status"] == "SUPPORTED" and out["evaluators"]["A"]["absent_level"] == 5
+    arms = out["arms"]
+    assert arms["A"]["A"]["verdict"] == "ACQUIRED" and arms["A"]["B"]["verdict"] == "ABSENT"
+    assert arms["B"]["A"]["verdict"] == "ABSENT" and arms["B"]["B"]["verdict"] == "ACQUIRED"
+    assert arms["AB"]["A"]["verdict"] == "PARTIAL" and arms["BA"]["B"]["verdict"] == "RETAINED"
+    assert arms["BA"]["A"]["verdict"] == "ACQUIRED"
+
+
+def test_case_evaluator_that_fails_its_control_gives_no_verdict_for_that_capability():
+    """Cycle NC1, rule 2: the arm that never saw the capability read 0.70. Every statement about it is UNSUPPORTED,
+    including the ones whose numbers look like a success."""
+    out = V.judge(plan(), tables(a_margin_marked=67))          # 67/72 - 2/31 = 0.87 > 0.40
+    assert out["evaluators"]["B"]["status"] == V.UNSUPPORTED and "never trained" in out["evaluators"]["B"]["reason"]
+    assert {arm: v["B"]["verdict"] for arm, v in out["arms"].items()} == {a: V.UNSUPPORTED for a in ("A", "B", "AB", "BA")}
+    assert out["arms"]["AB"]["A"]["verdict"] == "PARTIAL"      # the other capability is still judged
+
+
+def test_no_control_arm_means_unsupported_not_assumed_valid():
+    p = plan(control=None)
+    assert V.judge(p, tables())["evaluators"]["B"]["status"] == V.UNSUPPORTED
+    p2 = plan(); p2["capabilities"]["A"].pop("absent_arm")
+    assert V.judge(p2, tables())["evaluators"]["A"]["status"] == V.UNSUPPORTED
+
+
+def test_case_marking_alone_is_never_a_verdict():
+    t = tables()
+    t["zx"]["systems"]["AB"]["zˤ|z"]["marked_and_identity"] = None          # a table that holds only the marking
+    out = V.judge(plan(), t)
+    assert out["arms"]["AB"]["A"]["verdict"] == V.INCONCLUSIVE and "marking alone" in out["arms"]["AB"]["A"]["reason"]
+    assert out["arms"]["AB"]["A"]["marked"] == 112
+
+
+def test_impossible_counts_are_refused():
+    for field, bad in (("marked", 151), ("marked_and_identity", 151), ("decoded_identity", 151)):
+        t = tables(); t["zx"]["systems"]["A"]["zˤ|z"][field] = bad
+        with pytest.raises(ValueError):
+            V.judge(plan(), t)
+    t = tables(); t["zx"]["systems"]["A"]["zˤ|z"].update({"marked": 50, "marked_and_identity": 60})
+    with pytest.raises(ValueError):
+        V.judge(plan(), t)
+
+
+def test_margin_needs_both_denominators():
+    assert V.margin(row(n=72, marked=70, twin=0)) is None and V.margin({}) is None
+    assert V.margin(row(n=72, marked=36, twin=31, twin_marked=0)) == pytest.approx(0.5)
+
+
+def test_stored_tables_of_cycle_nc1_reproduce_the_readout():
+    d = os.path.join(HERE, "..", "reviews", "20261212_nc1", "tables")
+    zx, hx = (os.path.join(d, f"c2_{n}_20261212T155657Z.json") for n in ("zx", "hx"))
+    if not (os.path.exists(zx) and os.path.exists(hx)):
+        pytest.skip("stored tables not present")
+    p = json.load(open(os.path.join(HERE, "..", "experiments", "nc1", "plan_nc1.json"), encoding="utf-8"))
+    out = V.judge(p, {"zx": json.load(open(zx, encoding="utf-8")), "hx": json.load(open(hx, encoding="utf-8"))})
+    assert out["evaluators"]["B"]["status"] == V.UNSUPPORTED and out["evaluators"]["B"]["control_margin"] == pytest.approx(0.7047, abs=1e-3)
+    a = {arm: (v["A"]["verdict"], v["A"]["value"]) for arm, v in out["arms"].items() if v["A"]["value"] is not None}
+    assert a["A"] == ("ACQUIRED", 110) and a["B"] == ("ABSENT", 5) and a["AB"] == ("PARTIAL", 89)
+    assert a["CA"] == ("RETAINED", 130) and a["AR"] == ("RETAINED", 107) and a["BA"] == ("ACQUIRED", 116)

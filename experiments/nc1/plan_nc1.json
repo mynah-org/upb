@@ -1,0 +1,11 @@
+{"note": "Rules of cycle NC1 as written in docs/NEXT_CYCLE.md before the readouts. A = pharyngealised consonants (joint z-emphatic count of 150), B = pharyngeal fricative (probe margin on the sub-panel).",
+ "capabilities": {
+  "A": {"table": "zx", "contrast": "zˤ|z", "kind": "joint", "acquired_min": 100, "spread": 18, "absent_arm": "B"},
+  "B": {"table": "hx", "contrast": "ħ|h|ħ", "kind": "margin", "acquired_min": 0.60, "absent_max": 0.40, "control_arm": "A"}},
+ "arms": {
+  "A": {"has": ["A"]}, "B": {"has": ["B"]},
+  "CA": {"has": ["A"], "retains": "A"}, "CB": {"has": ["B"], "retains": "B"},
+  "AB": {"has": ["A", "B"], "retains": "A"}, "BA": {"has": ["A", "B"], "retains": "B"},
+  "AR": {"has": ["A"], "retains": "A"}, "AJ": {"has": ["A", "B"], "retains": "A"}, "ABE0": {"has": ["A", "B"], "retains": "A"},
+  "A2": {"has": ["A"]}, "B2": {"has": ["B"]}, "A2B2": {"has": ["A", "B"], "retains": "A"}, "B2A2": {"has": ["A", "B"], "retains": "B"},
+  "K0": {"has": ["A", "B"]}, "MERGE100": {"has": ["A", "B"], "retains": "A"}, "MERGE050": {"has": ["A", "B"], "retains": "A"}}}
