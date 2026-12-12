@@ -26,7 +26,8 @@ directory and — to stay on the safe side — against every weight file whose p
 `<directory>/<file name>` (three components when the directory is a generic `run`, `train`, …); a bare file name
 never matches. A record inside the run itself is not a reference.
 
-usage: family_manifest.py OUT.json --family NAME=DIR [--family ...] --refs DIR [--refs ...] [--min-mb 20]
+          milestone      named in the milestone file (published models and lineage boundaries of a training record)
+usage: family_manifest.py OUT.json --family NAME=DIR [--family ...] --refs DIR [--refs ...] [--milestones FILE.json] [--min-mb 20]
 The output is the input of an owner decision and of the prune step; this tool removes nothing."""
 from __future__ import annotations
 
@@ -116,8 +117,11 @@ def tail_key(path: str):
     return "/".join(parts[-3:]) if len(parts) >= 3 else None
 
 
-def decide(files: list[dict], refs: dict) -> list[dict]:
-    """Adds run, decision, reason, named_by to every weight file (pure, given the reference map)."""
+def decide(files: list[dict], refs: dict, milestones: list[str] | None = None) -> list[dict]:
+    """Adds run, decision, reason, named_by to every weight file (pure, given the reference map).
+    `milestones`: path endings (e.g. "recipe_africa/a6/run/checkpoint_00011000.pt") of checkpoints a training record
+    documents — published models, lineage boundaries: always KEEP, whatever the other rules say."""
+    milestones = [m.strip("/") for m in (milestones or []) if m.strip("/")]
     by_tail: dict[str, list[str]] = {}
     for m, recs in refs.items():
         if not os.path.isabs(m) and tail_key(m):               # an absolute mention names exactly one file
@@ -136,7 +140,9 @@ def decide(files: list[dict], refs: dict) -> list[dict]:
             recs = sorted({r for r in refs.get(f["path"], []) + refs.get(os.path.realpath(f["path"]), []) + by_tail.get(tail_key(f["path"]), []) if os.path.dirname(r) != d and not r.startswith(d + os.sep)})
             f["run"], f["run_last_step"], f["named_by"] = d, last, recs[:8]
             c, o = CKPT.search(n), OPTIM.search(n)
-            if last is None:
+            if any(f["path"].endswith("/" + m) for m in milestones):
+                f["decision"], f["reason"] = "KEEP", "milestone"
+            elif last is None:
                 f["decision"], f["reason"] = "KEEP", ("export" if n in ("model.safetensors", "best_model.safetensors") else "unknown")
             elif f["links"] > 1:
                 f["decision"], f["reason"] = "KEEP", "hardlinked"
@@ -173,12 +179,14 @@ def summarise(files: list[dict]) -> dict:
 def main(argv: list[str]) -> int:
     if len(argv) < 3:
         print(__doc__, file=sys.stderr); return 2
-    out_p, fams, roots, min_mb, i = argv[0], [], [], 20.0, 1
+    out_p, fams, roots, min_mb, i, keep = argv[0], [], [], 20.0, 1, []
     while i < len(argv):
         if argv[i] == "--family":
             name, d = argv[i + 1].split("=", 1); fams.append((name, os.path.abspath(os.path.expanduser(d))))
         elif argv[i] == "--refs":
             roots.append(os.path.abspath(os.path.expanduser(argv[i + 1])))
+        elif argv[i] == "--milestones":                     # JSON {"milestones": [{"path": ENDING, "why": TEXT}, ...]}
+            keep = [m["path"] for m in json.load(open(argv[i + 1], encoding="utf-8"))["milestones"]]
         elif argv[i] == "--min-mb":
             min_mb = float(argv[i + 1])
         else:
@@ -188,9 +196,9 @@ def main(argv: list[str]) -> int:
         print("the output exists, or no family / reference root given", file=sys.stderr); return 2
     refs, inventories = references(roots)
     body = {"schema": "upb-family-manifest/2", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "reference_roots": roots, "mentions": len(refs),
-            "records_treated_as_inventories": inventories, "families": {}}
+            "records_treated_as_inventories": inventories, "milestones": keep, "families": {}}
     for name, d in fams:
-        files = decide(weights_under(d, int(min_mb * 2**20)), refs)
+        files = decide(weights_under(d, int(min_mb * 2**20)), refs, keep)
         body["families"][name] = {"root": d, "summary": summarise(files), "files": files}
     with open(out_p + ".tmp", "w", encoding="utf-8") as f:
         json.dump(body, f, indent=1)

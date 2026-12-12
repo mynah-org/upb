@@ -1,0 +1,78 @@
+{
+ "schema": "upb-storage-milestones/1",
+ "note": "Checkpoints a training record documents: always kept by tools/storage/family_manifest.py. Source: the phoneme TTS training record, section 1.2 (verified lineage of the published models). Mixed21 / Mixed23 milestones are hardlinked into milestones/ and candidates_20261126/ and are kept as hardlinked.",
+ "milestones": [
+  {
+   "path": "recipe_eu/s1/run/checkpoint_00002000.pt",
+   "why": "EU14 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_eu/s2/run/checkpoint_00004000.pt",
+   "why": "EU14 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_eu/s3/run/checkpoint_00005000.pt",
+   "why": "EU14 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_eu/s4/run/checkpoint_00007000.pt",
+   "why": "EU14 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_eu/s5/run/checkpoint_00008000.pt",
+   "why": "EU14 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_eu/s6/run/checkpoint_00011000.pt",
+   "why": "EU14 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_eu/s7/run/checkpoint_00012000.pt",
+   "why": "EU14 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_eu/s8/run/checkpoint_00013500.pt",
+   "why": "EU14 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_eu/s9/run/checkpoint_00015000.pt",
+   "why": "EU14 lineage boundary (training record 1.2); PUBLISHED EU14"
+  },
+  {
+   "path": "recipe_africa/a1/run/checkpoint_00005500.pt",
+   "why": "AFR7 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_africa/a2/run/checkpoint_00006500.pt",
+   "why": "AFR7 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_africa/a3/run/checkpoint_00008000.pt",
+   "why": "AFR7 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_africa/a4/run/checkpoint_00008500.pt",
+   "why": "AFR7 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_africa/a5/run/checkpoint_00010000.pt",
+   "why": "AFR7 lineage boundary (training record 1.2)"
+  },
+  {
+   "path": "recipe_africa/a6/run/checkpoint_00011000.pt",
+   "why": "AFR7 lineage boundary (training record 1.2); PUBLISHED AFR7"
+  },
+  {
+   "path": "recipe_eu/euB_054/run/checkpoint_00001000.pt",
+   "why": "euB@1000: parent of the Mixed21 arm B2 (training record 1.2)"
+  },
+  {
+   "path": "recipe_eu/s9/run/optim_00015000.pt",
+   "why": "optimizer state of the PUBLISHED EU14 checkpoint: the one place where continuing a historical run is plausible"
+  },
+  {
+   "path": "recipe_africa/a6/run/optim_00011000.pt",
+   "why": "optimizer state of the PUBLISHED AFR7 checkpoint, same reason"
+  }
+ ]
+}

@@ -72,3 +72,17 @@ def test_generic_run_directories_do_not_make_every_run_depend_on_every_log(tmp_p
     (tmp_path / "fam" / "b" / "recipe.sh").write_text("cp ../a/run/checkpoint_00000500.pt run/start.pt\n")
     d = {"/".join(f["path"].split("/")[-3:]): (f["decision"], f["reason"]) for f in M.decide(M.weights_under(str(tmp_path / "fam"), 1), M.references([str(tmp_path)])[0])}
     assert d["b/run/checkpoint_00000500.pt"] == ("REMOVE", "intermediate") and d["a/run/checkpoint_00000500.pt"] == ("KEEP", "referenced")
+
+
+def test_a_documented_milestone_is_kept_even_when_it_looks_intermediate(tmp_path):
+    """The published checkpoint of a run whose training went on after it (a6@11000, last step 11500) must not be offered."""
+    fam = tmp_path / "recipe_africa"
+    for s in (10500, 11000, 11500):
+        put(fam / "a6" / "run" / f"checkpoint_{s:08d}.pt"); put(fam / "a6" / "run" / f"optim_{s:08d}.pt")
+    d = by3 = {"/".join(f["path"].split("/")[-2:]): (f["decision"], f["reason"]) for f in M.decide(M.weights_under(str(fam), 1), {}, ["recipe_africa/a6/run/checkpoint_00011000.pt"])}
+    assert d["run/checkpoint_00011000.pt"] == ("KEEP", "milestone") and d["run/checkpoint_00010500.pt"] == ("REMOVE", "intermediate") and d["run/checkpoint_00011500.pt"] == ("KEEP", "last")
+    assert d["run/optim_00011000.pt"] == ("REMOVE", "optimizer_intermediate")
+    ms = tmp_path / "ms.json"; ms.write_text(json.dumps({"milestones": [{"path": "recipe_africa/a6/run/checkpoint_00011000.pt", "why": "published"}]}))
+    out = tmp_path / "o.json"
+    assert M.main([str(out), "--family", f"f={fam}", "--refs", str(tmp_path), "--milestones", str(ms), "--min-mb", "0"]) == 0
+    assert json.loads(out.read_text())["families"]["f"]["summary"]["by_decision"]["KEEP:milestone"]["files"] == 1
