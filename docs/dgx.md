@@ -23,7 +23,7 @@ directory with `stage.sh`. Until the probe scorer and the STIT revision are show
   their gate entry, prepared entries by hand (`qrelease`). Tools (deployed copies under `$R9`): `qadd.py`,
   `qstat.py`, `qrelease.py`, `qhold.py`, `qretry.py`, `qrecover.py`, `qdryrun.py` (dry run before adding).
 - **Budget**: `python3 $R9/v3/budget_guard.py OUT.json CEILING EST R10 QUEUE PEER_QUEUE_SNAPSHOT`. The ceiling
-  (80 GPU-hours for campaign R10 since 2026-12-11 evening, everything consumed included; 68.66 used on 2026-12-12)
+  (80 GPU-hours for campaign R10 since 2026-12-11 evening, everything consumed included; 68.97 by the guard on 2026-12-12 12:07 UTC, margin included)
   is in `$R9/audit/budget_ceiling.json` and is changed
   only by the owner. Every GPU command of a generated entry starts with the guard. The peer snapshot is a copy of
   the OTHER worker's live queue (`$R9/peer/runs/QUEUE-SNAPSHOT/`, refreshed by `peer_sync.sh`): before releasing
@@ -31,8 +31,8 @@ directory with `stage.sh`. Until the probe scorer and the STIT revision are show
 - **Ledger gate**: `python3 $R9/v3/audit_ledger.py gate $R9/audit/AUDIT_LEDGER.json STAGE OUT.json --evidence-root $R9`.
   The workers' ledger is installed from this repository TOGETHER with the matching test evidence under
   `$R9/runs/AUDIT-EVIDENCE/` (procedure used so far: `reviews/20261210_neon_r3_audit/validation_scripts/`); never
-  edit the deployed JSON in place, and check that the gate passes before releasing a gated stage. It is older
-  than the repository's until reinstalled (see `STATE.md`).
+  edit the deployed JSON in place, and check that the gate passes before releasing a gated stage. Installed
+  on both workers on 2026-12-12 (385 findings, sha256 `18b8ee8b…d387`).
 - **Time and state**: read `date -u` on the worker; verify the queue before saying something runs.
 - **Waiting**: no polling loops. One background waiter with checks at least 10 minutes apart; a waiter that exits
   when ssh fails must not report "finished".

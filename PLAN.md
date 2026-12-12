@@ -19,15 +19,15 @@ Decided (details: `FINDINGS.md`, `reviews/20261211_evening/NIGHT_READOUT.md` sec
    a calibrated identity measure is still missing.
 6. Phonetically true cores (relational parents): DONE, INCONCLUSIVE at parent level (the two maps disagree).
 7. Second hybrid parent: DONE — reproduces held-out zˤ.
-Anchors (candidates, not releases): **W2-HYBRID** research-anchor candidate, **W2-HYBRID-P2** independent
-alternative, **W2-FLAT** control (`docs/GENEALOGY_AND_RELEASE_ROADMAP.md`, `docs/MODEL_REGISTRY.md`).
+Anchors (owner's designation of 2026-12-12; research anchors, NOT releases): **W2-HYBRID** primary, **W2-HYBRID-P2**
+independent alternative, **W2-FLAT** scientific control (`docs/GENEALOGY_AND_RELEASE_ROADMAP.md`, `docs/MODEL_REGISTRY.md`).
 Open blockers before any consolidated candidate: identity-preserving composition; retention after a second
 acquisition; core-lane composition; stopping; cross-speaker access.
-Next (roadmap section 9; nothing large without the owner's approval): sequential-acquisition retention diagnostic
-(about 1 GPU-hour), then joint versus sequential acquisition, then stopping inside the acquisition.
-Budget: 68.66 of 80 GPU-hours used (budget guard, 2026-12-12 10:13 UTC); 11.3 remain, the guard's 0.5 h peer margin
-included. The standalone validation of 2026-12-12 ran in its own queue (about 0.5 GPU-hours on both machines
-together) and is NOT counted by the guard: count it by hand until the guard reads the standalone queues.
+Joint reading (marking AND base, 2026-12-12): the seed replication does not hold for zˤ once the base is required;
+the seen q arm's q is unverified (FINDINGS, ledger D12-09 / D12-10).
+Next: `docs/NEXT_CYCLE.md` (four stages, prepared, nothing launched; nothing large without the owner's approval).
+Budget: 68.97 of 80 GPU-hours by the guard (2026-12-12 12:07 UTC: measured use of the campaign lanes and the
+standalone queues of both machines, plus the guard's 0.5 h peer margin); **11.0 remain**.
 
 ## P2 — stopping (EOS) after any continuation
 Frame caps rise after every tested continuation, replay-only included. Head refit on free-running states with the existing fit

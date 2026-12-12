@@ -10239,6 +10239,26 @@
    "rationale": "",
    "mitigation": "New arms are trained by revision 5 with the added options off; R5-VALIDATION states that this reproduces revision 3, on one parent.",
    "auto_verify": []
+  },
+  {
+   "id": "D12-12",
+   "source": "day of 2026-12-12: readout sections 21-23, storage recovery, standalone validation (reviews/20261212_storage/, reviews/20261212_standalone/)",
+   "source_ref": "own discovery (handover check)",
+   "severity": "HIGH",
+   "class": "safeguards",
+   "description": "The standalone budget guard counts queue entries by id prefix (R10, SA): a standalone entry with another id would have used GPU time that no later guard reading counts.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "The guard refuses when the local or the peer's standalone queue holds an entry whose id does not start with SA-. Checked by direct calls (three malformed queues refused, a well-formed one accepted) and by a guard reading on a worker; no queue ever held such an entry.",
+   "patch": "61b1133",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Entry ids of standalone work start with SA- (STATE.md, handover steps).",
+   "auto_verify": []
   }
  ]
 }

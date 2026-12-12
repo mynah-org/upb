@@ -58,10 +58,8 @@ resume a stopped run (launcher defect, fixed); the evaluator refused the checkou
 checkpoint and the campaign's encoder for the checkout-trained smoke (correct refusals: the launcher now selects the
 revision explicitly); a failed attempt's output directory blocked the repeat (now moved aside).
 
-What this does NOT show: a full-length acquisition from the checkout; the probe scoring stage from the checkout (the
-scorer's bytes and STIT pin are in place, the stage was not part of this validation); power-cut recovery of the
-standalone lane; the budget guard and the ledger gate wired into standalone entries (campaign entries have them in
-their commands; a standalone experiment entry must add them the same way).
+What this first set did not show was covered later the same day (probe scoring, budget guard and ledger gate inside
+the launchers: "Execution contract" below); what is still open is listed at the end of that section.
 
 ## Agents on the workers
 - Codex CLI 0.177.1 on the login PATH of both workers (`~/.local/bin/codex` → `~/agent-cli/codex/`, official release
@@ -80,17 +78,36 @@ their commands; a standalone experiment entry must add them the same way).
   of THIS machine, the peer's lane snapshot and the peer's standalone queue fetched at that moment, and the owner's
   authorisation file; its command-line ceiling is 0, so without that file nothing runs. Reading of 2026-12-12 11:08
   UTC, identical on both machines: **68.39 GPU-hours measured** (campaign lanes 36.75 + 31.41, standalone 0.23) plus
-  the 0.5 h margin = 68.89 of 80; 11.1 remain.
+  the 0.5 h margin = 68.89 of 80; 11.1 remain. Reading of 12:07 UTC (after the contract and gated validations): 68.97 with
+  the margin; **11.0 remain**. Read it again before planning: `standalone/budget.py EST OUT.json`.
 - **Ledger gate**: a training of more than `UPB_SMOKE_MAX_STEPS` (10) steps needs `UPB_GATE_RESULT`, the output of
   `experiments/r9/v3/audit_ledger.py gate` — status COMPLETE, evidence checked, made from the ledger file configured
-  as `UPB_LEDGER` (same sha256), at most 24 hours old. A new experiment therefore needs its stage in the ledger and
-  the ledger installed on the worker with its test evidence (`docs/dgx.md`) before it can train.
+  as `UPB_LEDGER` (same sha256), at most 24 hours old — AND for a stage whose trainer revision is the checkout's:
+  the launcher compares the checkout's `upbn` files with the pinned source list of the stage's revision and refuses
+  another one (ledger D12-11). The checkout's acquisition trainer is **revision 5** (reproduces revision 3 with its
+  added options off: evidence R5-VALIDATION); the stage for the next cycle is **`NC1`**, bound to revision 5. Make
+  the gate result with
+  `python3 experiments/r9/v3/audit_ledger.py gate $UPB_LEDGER NC1 OUT.json --evidence-root $R9` (on machine 2 add
+  `--worker w2`) and pass it as `UPB_GATE_RESULT`. The ledger of this repository (385 findings, sha256
+  `18b8ee8b…d387`) is installed on both workers since 2026-12-12 with its repository test evidence (backups beside
+  it; no stage that passed before fails after). A NEW stage needs: its entry in `build_ledger.py`, a rebuild on the
+  commit of the repository test evidence, and the same installation.
+  **Machine 2 cannot pass a gate for revision 5**: its campaign tree holds no `v5/` (revision 5 was deployed and
+  validated on machine 1 only), so `NC1` FAILS there — correctly. Until revision 5 is deployed there with its worker
+  tests and validation (`reviews/20261210_neon_r3_audit/validation_scripts/make_v5.sh`, `validate_v5.sh`), machine 2
+  runs generations and bounded smokes, and gated trainings run on machine 1.
 - **Checkpoints**: without `--save-every` the training launcher keeps ONE full checkpoint, the final one. After the
   arm's evaluations: `standalone/retain.py RUN/train QUEUE... --remove-full` writes a snapshot, verifies it against
   the original, records both identities in `retention.json` (the original's hash is never replaced by the
   snapshot's) and only then removes the full checkpoint. It refuses anything outside the standalone runtime root:
   anchors, parents and campaign trees are never reduced. Smokes and validations end with `validation/cleanup.py`.
 - **Scoring**: `standalone/run_score.sh GEN_DIR LABEL CFG` (conversion + the pinned probe scorer, CPU).
+- **Generated audio is retained as FLAC**: after scoring (and after a listening pack, if one is built from the
+  directory) `standalone/audio_to_flac.py GEN_DIR --remove-wav` — lossless, per-file verification of every integer
+  sample, WAV and FLAC hashes in `flac_manifest.json`, WAV removed only after its verification; floating-point files
+  are never converted. The pinned evaluator and scorer are unchanged (they write and read WAV). Checked on machine 1
+  on a copy of a 12-file generation: 12 of 12 sample-identical to the untouched originals, the WAV restored from the
+  FLAC is byte-identical, 2.28 → 0.72 MB; a second call and a directory outside the runtime root are refused.
 - **Integrity of the hard-linked environment**: `standalone/verify_env.sh check` (48,894 files and the foundation
   hashed against the record made on 2026-12-12). A package upgrade in the environment the links came from replaces
   files and does not reach UPB's; an in-place write through the other name would, and this check shows it. Run it
@@ -105,10 +122,12 @@ their commands; a standalone experiment entry must add them the same way).
 | existing checkpoint: audio against the previous path | 12 of 12 byte-identical | 12 of 12 byte-identical |
 | **probe scoring from the checkout against the previous path's token export** | **52 of 52 tokens identical (score difference 0)** | scoring ran; comparison NOT APPLICABLE: this machine's previous export holds no per-token records and was made by another scorer revision (sha256 `51e2df00…`; ledger OWN-41). Panel readouts stay on machine 1 |
 | cleanup | no weight left | no weight left |
+| **training beyond the smoke bound with a REAL gate** (entries `SA-m1c-*`, evidence `reviews/20261212_standalone/gated_machine1/`): a passing gate of a revision-3 stage is refused; the gate of `NC1` is accepted (13 trainer files equal to the pinned revision-5 list); 12 steps, one checkpoint; cleanup | PASS | NOT RUN: the gate for revision 5 fails there (no deployed revision 5) |
 
-Still not covered: a full-length acquisition from the checkout; power-cut recovery of the standalone lane; a ledger
-gate PASS for a new stage (the refusal path is tested, the acceptance path needs a real stage); rolling checkpoints
-INSIDE the acquisition trainer (it saves at listed steps; a long run lists them and `retain.py` prunes afterwards).
+Still not covered: a full-length (1,000-step) acquisition from the checkout — the first arm of the next cycle is that
+test and is read against an existing arm of the same recipe before anything else is launched; power-cut recovery of
+the standalone lane; gated training on machine 2 (see above); rolling checkpoints INSIDE the acquisition trainer (it
+saves at listed steps; a long run lists them and `retain.py` prunes afterwards).
 
 ## Coordinator and provider fallback (read-only check, development machine, 2026-12-12)
 `tools/coordinator/run_agent.sh --mode read-only` with a self-contained handover task (registry, the "what is
