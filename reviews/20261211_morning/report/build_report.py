@@ -345,6 +345,50 @@ Either the q|k probe accepts a non-uvular stop (evaluator weakness) or the arm p
     ["Tables and decodes", "<code>reviews/20261211_evening/results/night/iv_tables/</code>, <code>results/night/identity/summary_d12_*.json</code>"],
     ["Listening", "<code>listening_lab_packs/day_20261212/pack</code> on worker 1 (29 cases, 13 columns)"],
     ["Ledger", "384 findings; <code>reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md</code>"]])}
+
+<h3>14.7 Corrections of the afternoon of 12 December (evaluator calibrated on real speech; readout sections 25–27)</h3>
+<p>Identity rules were calibrated on real recordings with speakers split between fitting and testing; the first, two-class form had a defect found by the independent review (deleted tokens counted as positive; a third sound invisible) and was replaced by a one-against-the-rest rule (q: AUC 0.98; z: 0.995). With it:
+the seen arm's q is judged q in <b>0.35</b> of the tokens (real recordings 0.97, parent and held-out arm 0.03) — a partial acquisition, not the 0.78 the pair probe marks;
+held-out zˤ with its base, three seeds: hybrid <b>94 / 30 / 67</b> against flat 8 / 31 / 18 (real 132) — one seed at the flat level, and in that seed the sibilant frication is acoustically gone while plain z is intact.
+Every purely acoustic rule failed its calibration and is used only descriptively. Code reading: the twin-margin term of the objective can be met by damaging the plain twin (plain k and h change in the seen arm); a corrected term is the first proposed experiment.
+A cycle on sequential against joint acquisition (A = pharyngealised consonants, B = the pharyngeal fricative) is running with rules fixed beforehand; first result: the arm trained without B acquires A (110 of 150 marked and decoded z).</p>
+
+<h2>15. UPB as a usable model (kept apart from the composition research)</h2>
+<p class="small">Two objectives are judged separately: (A) a usable multilingual phonetic TTS model; (B) composition and incremental acquisition of phonetic capabilities. A negative result on (B) does not make a model unusable on its supported languages, and a preview never claims (B). Sources: <code>docs/MODEL_CAPABILITY.md</code>, <code>docs/RELEASE_POLICY.md</code>, <code>docs/RELEASE_REGISTRY.md</code>.</p>
+<h3>15.1 Genealogy and candidates</h3>
+{table(["", "Generation 0 — public preview <code>v0.1.0</code>", "<b>Generation 1 — W2-HYBRID (research anchor)</b>"], [
+    ["what", "UPB encoder (0.89 M parameters) driving the FROZEN Mixed23 phoneme backbone", "backbone TRAINED with the UPB hybrid encoder from the open English 24-layer foundation (<code>kyutai/pocket-tts</code> <code>db04f0e</code>)"],
+    ["languages", "23", "<b>7: cs en hi it sw xh yo</b>"],
+    ["size", "encoder 3.6 MB + Mixed23", "316.0 M backbone parameters (24-layer transformer 302.1 M, flow net 9.8 M) + 0.86 M encoder; 1.27 GB float32"],
+    ["new sounds", "cannot acquire (its card: no new sounds)", "can acquire (separate Kabyle arms; limits in section 14)"],
+    ["inference", "public script, runs on CPU", "research evaluator only; export made today, no standalone loader"],
+    ["status", "PUBLISHED 2026-12-02", "candidate <code>v0.2.0-preview.1</code> prepared, NOT published"]])}
+<p>No checkpoint holds the seven languages plus an acquired capability that passed its gates: Kabyle is not a supported language of any candidate. "Universal10" does not exist.</p>
+<h3>15.2 Exact candidate</h3>
+<p>Research anchor W2-HYBRID, step 8,000, sha256 <code>0eedf70c…29e5</code> (full resumable checkpoint, worker 1). Inference export (EMA weights): <code>model.safetensors</code>, 1,267,527,004 bytes, sha256 <code>0cb301cc…be06</code>, every tensor verified equal to the anchor's EMA; generation parity with the anchor queued. Manifest and draft card: <code>releases/v0.2.0-preview.1/</code>.</p>
+<h3>15.3 Verified language coverage, quality and reliability (EMA weights, guidance 2, two seeds; 2026-12-10)</h3>
+{table(["language", "phone error [95 % CI]", "real-speech floor of the recogniser", "generations at the length cap", "reading"], [
+    ["it", "0.191 [0.178, 0.202]", "0.191", "0 of 56", "at the floor"], ["en", "0.171 [0.153, 0.203]", "0.202", "1 of 60", "at the floor"],
+    ["cs", "0.224 [0.204, 0.268]", "0.207", "0 of 46", "at the floor"], ["sw", "0.271 [0.244, 0.345]", "0.263", "0 of 42", "at the floor"],
+    ["hi", "0.524 [0.507, 0.544]", "0.547", "1 of 60", "evaluator too weak to certify"], ["xh", "0.416 [0.355, 0.473]", "0.366", "2 of 60", "near the floor; weak evaluator"],
+    ["yo", "0.441 [0.407, 0.460]", "0.446", "<b>19 of 60</b>", "stopping fails; tone not evaluated"]])}
+<p>The non-EMA weights of the same step stop far less reliably (en 20 of 60 at the cap): only the EMA weights are exported. After a Kabyle acquisition the seven languages keep their error rates on 24 items each (not an equivalence) and stopping regresses.</p>
+<h3>15.4 Capabilities</h3>
+{table(["capability", "status"], [
+    ["Intelligible synthesis of cs, en, it, sw from IPA", "<span class='m'>MEASURED</span> at the evaluator's real-speech floor"],
+    ["hi, xh, yo", "measured with an evaluator that errs 0.37–0.55 on real speech: not certified"],
+    ["Stopping", "reliable on six languages (0–2 of 42–60 at the cap); <b>fails on yo</b>"],
+    ["Naturalness, listening quality", "NOT MEASURED (no listening test of this model on its languages)"],
+    ["Voice cloning / speaker preservation", "NOT MEASURED (5-second prompts are used; no similarity score)"],
+    ["Utterances longer than about 19 s", "NOT MEASURED"],
+    ["Speed and memory", "incidental only: 0.20–0.44 × real time on the lab GPU with the research evaluator, model load included; no memory figure"],
+    ["Comparison with EU14, AFR7, Mixed23, generation 0", "NO MATCHED EVIDENCE (other panels, frontends and scorers)"],
+    ["Kabyle; held-out composition; sequential acquisition", "EXPERIMENTAL, separate checkpoints (section 14)"]])}
+<h3>15.5 Release-readiness</h3>
+<p><b>Generation 1 is a credible experimental-preview CANDIDATE, not a release candidate.</b> Blocking, in order: no loader outside the research tree; no listening, speaker-similarity or matched comparison with the released models; yo stopping; licence confirmation of the seven training sets; the owner's approval of the exact files. The honest product today is generation 0 (public, 23 languages); generation 1 is the anchor of the line that can learn new sounds.
+Planned evaluations (about 1 GPU-hour, after the running cycle): the same 808-item panel through Mixed23 and generation 0; speaker similarity; a listening pack with human references, Mixed23, generation 0 and generation 1; long utterances and speed; a self-contained inference script.</p>
+<h3>15.6 Release policy in one paragraph</h3>
+<p>Artifact classes: public release (stable or experimental preview, immutable tag), research anchor (full resumable), scientific control, experimental arm (snapshot after its readouts), rolling recovery checkpoint. Versioning continues the public UPB repository: generation 0 = <code>v0.1.x</code>, generation 1 = <code>v0.2.x</code>, <code>-preview.k</code> for experimental previews, <code>v1.0.0</code> reserved for the first stable release. Every generation keeps its export, its anchor, exact revisions and hashes, provenance, capability matrix, regression results, limitations and a card. Independently trained weights are not merged; a new generation is trained and must pass regression gates before the previous one's experimental weights are retired. Nothing is uploaded without the owner's approval of the exact artifact.</p>
 </body></html>"""
 (HERE / "UPB_REPORT_20261209_12.html").write_text(doc, encoding="utf-8")
 print("written", len(doc), "bytes; encoders", ENC)
