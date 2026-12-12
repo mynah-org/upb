@@ -194,9 +194,30 @@ def frame_selection(z_true: torch.Tensor, z_twin: torch.Tensor, mask: torch.Tens
     return keep & mask
 
 
+def local_anchor(z: torch.Tensor, tz: torch.Tensor, sel: torch.Tensor) -> torch.Tensor:
+    """Mean squared distance between the student's and a frozen teacher's conditioning vectors on the selected
+    frames, per dimension, relative to the teacher's mean square there (scale-free, as `anchor_terms`)."""
+    m = sel.unsqueeze(-1).float()
+    n = m.sum().clamp_min(1)
+    scale = (tz.float().square().mean(-1, keepdim=True) * m).sum() / n
+    return ((z.float() - tz.float()).square().mean(-1, keepdim=True) * m).sum() / n / scale.clamp_min(1e-8)
+
+
 def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margin: float, voice_dropout: float = 0.0,
-                    frame_frac: float = 0.0, history_noise: float = 0.0) -> tuple[torch.Tensor, dict]:
+                    frame_frac: float = 0.0, history_noise: float = 0.0, detach_twin: bool = False,
+                    keep: dict | None = None) -> tuple[torch.Tensor, dict]:
     """Hinge on (twin error - true error) per row, flow_diag only, everything random shared between the two texts.
+
+    Revision 6 (audit ledger D12-16; both off by default, and then no extra random number is drawn and the pass is
+    bit-identical to revision 5):
+    `detach_twin`  the twin text's error enters the hinge as a constant. Before, the hinge could be met by RAISING
+                   the error of the plain twin's text on the marked segment's audio — by any change to the plain
+                   segment, damage included. Detached, the only way to meet it is to lower the true text's error.
+    `keep`         {"model": frozen, "enc": frozen}: the stage-start model. The student's conditioning vectors under
+                   the TWIN text are pulled to the teacher's under the same twin text, same inputs and same random
+                   draws, on the frames the hinge uses: the plain twin keeps the function it had before the stage,
+                   in the very contexts where the marked segment is learned. Returned in the metrics as a tensor
+                   under "keep_term" (the caller weights it); "twin_keep" is its value.
 
     `history_noise` (revision 4, audit ledger NA-I03): the teacher-forced audio history of the contrast pass gets
     the same kind of noise as the main pass (inputs only, targets clean, training mode only), ONE draw shared by the
@@ -247,17 +268,90 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
     head = rng_snapshot(dev)
     e_true = flow_diag_frames(model, z_true[sel].float(), target, noise, t)
     rng_restore(head)
-    e_twin = flow_diag_frames(model, z_twin[sel].float(), target, noise, t)
+    if detach_twin:
+        with torch.no_grad():
+            e_twin = flow_diag_frames(model, z_twin[sel].float(), target, noise, t)
+    else:
+        e_twin = flow_diag_frames(model, z_twin[sel].float(), target, noise, t)
+    keep_term = None
+    if keep is not None:
+        after = rng_snapshot(dev)
+        with torch.no_grad():
+            rng_restore(state)                                 # the frozen encoder takes the twin text's dropout draws
+            t_emb = keep["enc"](twin_pack)
+            rng_restore(body)
+            tx, tprefix = assemble(keep["model"].flow_lm, c_history, t_emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
+            tz = _backbone_z(keep["model"].flow_lm, tx, tprefix, Ta)
+        rng_restore(after)
+        keep_term = local_anchor(z_twin, tz, sel)
     scale = float(getattr(model.flow, "p_equal", 1.0))
     rows = torch.arange(B, device=dev)[:, None].expand_as(sel)[sel]
     count = sel.sum(1).clamp_min(1)
     gap = scale * torch.zeros(B, device=dev, dtype=e_true.dtype).index_add_(0, rows, e_twin - e_true) / count
     twin = F.relu(margin - gap).mean()
-    return twin, {"twin_gap": float(gap.mean().detach()), "twin_gap_diag": float(gap.mean().detach()) / scale,
-                  "twin_scale": scale, "twin": float(twin.detach()),
-                  "twin_active": float((gap.detach() < margin).float().mean()),
-                  "twin_frames": float(sel.sum()) / max(float(mask.sum()), 1.0),
-                  "twin_dropped_voice": int((~keep_voice).sum()), "twin_history_rms": c_rms}
+    out = {"twin_gap": float(gap.mean().detach()), "twin_gap_diag": float(gap.mean().detach()) / scale,
+           "twin_scale": scale, "twin": float(twin.detach()),
+           "twin_active": float((gap.detach() < margin).float().mean()),
+           "twin_frames": float(sel.sum()) / max(float(mask.sum()), 1.0),
+           "twin_dropped_voice": int((~keep_voice).sum()), "twin_history_rms": c_rms}
+    if detach_twin or keep is not None:                        # revision-6 telemetry only when a revision-6 option is on
+        scale_rows = torch.zeros(B, device=dev, dtype=e_true.dtype)
+        out["twin_err_true"] = float((scale * scale_rows.index_add(0, rows, e_true.detach()) / count).mean())
+        out["twin_err_twin"] = float((scale * scale_rows.index_add(0, rows, e_twin.detach()) / count).mean())
+    if keep_term is not None:
+        out["twin_keep"] = float(keep_term.detach())
+        out["keep_term"] = keep_term
+    return twin, out
+
+
+def retain_terms(model, enc, batch: dict, edit_pack: dict, teacher: dict, *, assemble, voice_dropout: float = 0.0,
+                 frame_frac: float = 0.0, history_noise: float = 0.0) -> tuple[torch.Tensor, dict]:
+    """Retention of a capability acquired BEFORE this stage, without its audio (revision 6).
+
+    The rows are rows of the current stage whose text holds the PLAIN counterpart of an earlier acquired segment;
+    `edit_pack` is the same text with that plain segment replaced by the acquired one (same segment count). The
+    stage-start model (`teacher`, frozen, it holds the capability) and the student both read the EDITED text over
+    the same audio history with the same random draws; the student's conditioning vectors are pulled to the
+    teacher's on the frames where the TEACHER separates the edited text from the true one most (`frame_frac` of the
+    valid frames per row; <= 0: all valid frames). What is kept is the function "this text makes these vectors",
+    which is what generation uses; no audio of the earlier capability is needed.
+    Limits: the audio history is that of the plain segment, not of the acquired one; and nothing here is positive
+    supervision of the earlier capability, it only resists drift away from the stage-start function."""
+    fl = model.flow_lm
+    normalized = (batch["latents"] - fl.emb_mean) / fl.emb_std
+    B, Ta, _ = normalized.shape
+    dev = normalized.device
+    keep_text = torch.ones(B, dtype=torch.bool)
+    keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)
+    history = normalized
+    if history_noise > 0 and model.training:
+        history = normalized + history_noise * torch.randn_like(normalized) * batch["mask"].unsqueeze(-1)
+    lens = batch["pack"]["lengths"]
+    if not torch.equal(lens, edit_pack["lengths"]):
+        raise ValueError("true and edited texts must have the same segment counts")
+    state = rng_snapshot(dev)
+    s_emb = enc(edit_pack)
+    body = rng_snapshot(dev)
+    x, prefix = assemble(fl, history, s_emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
+    z = _backbone_z(fl, x, prefix, Ta)
+    after = rng_snapshot(dev)
+    tfl = teacher["model"].flow_lm
+
+    def t_run(pack):
+        rng_restore(state)
+        emb = teacher["enc"](pack)
+        rng_restore(body)
+        tx, tprefix = assemble(tfl, history, emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
+        return _backbone_z(tfl, tx, tprefix, Ta)
+
+    with torch.no_grad():
+        tz_edit, tz_true = t_run(edit_pack), t_run(batch["pack"])
+    rng_restore(after)
+    sel = frame_selection(tz_edit, tz_true, batch["mask"], frame_frac)
+    term = local_anchor(z, tz_edit, sel)
+    moved = (tz_edit.float() - tz_true.float()).norm(dim=-1)[sel].mean() / tz_true.float().norm(dim=-1)[sel].mean().clamp_min(1e-8)
+    return term, {"retain": float(term.detach()), "retain_frames": float(sel.sum()) / max(float(batch["mask"].sum()), 1.0),
+                  "retain_teacher_separation": float(moved)}
 
 
 def group_of(name: str) -> str:

@@ -98,6 +98,15 @@ def parse(argv=None) -> argparse.Namespace:
     p.add_argument("--twin-weight", type=float, default=0.0)
     p.add_argument("--twin-margin", type=float, default=0.05)
     p.add_argument("--twin-frame-frac", type=float, default=0.0, help="0 = every frame; else the top share per row")
+    p.add_argument("--twin-detach", action="store_true",
+                   help="revision 6: the twin text's error is a constant of the hinge (it cannot be met by degrading the plain twin)")
+    p.add_argument("--twin-keep-weight", type=float, default=0.0,
+                   help="revision 6: weight of the local anchor of the twin text's conditioning vectors to the stage-start model")
+    p.add_argument("--retain-pairs", default="",
+                   help="revision 6: PLAIN:ACQUIRED pairs of capabilities acquired before this stage (z:zˤ,...); rows holding the plain "
+                        "segment are read with it replaced and anchored to the stage-start model")
+    p.add_argument("--retain-weight", type=float, default=0.0)
+    p.add_argument("--retain-frame-frac", type=float, default=0.25)
     p.add_argument("--anchor-z-weight", type=float, default=0.0)
     p.add_argument("--anchor-eos-weight", type=float, default=0.0)
     p.add_argument("--history-noise", type=float, default=0.0, help="std of noise on the teacher-forced history (normalised latents)")
@@ -350,6 +359,15 @@ def main(argv=None) -> int:
     use_anchor = a.anchor_z_weight > 0 or a.anchor_eos_weight > 0
     if use_anchor and int(round(a.batch_size * a.donor_share)) >= a.batch_size:
         raise SystemExit("the anchor acts on replay rows: --donor-share leaves none in the batch")
+    if a.twin_keep_weight < 0 or a.retain_weight < 0:
+        raise SystemExit("--twin-keep-weight and --retain-weight must be >= 0")
+    if (a.retain_weight > 0) != bool(a.retain_pairs.strip()):
+        raise SystemExit("--retain-weight and --retain-pairs go together")
+    if (a.twin_detach or a.twin_keep_weight > 0) and not (a.twin_weight > 0 and a.donor_share > 0):
+        raise SystemExit("--twin-detach / --twin-keep-weight act in the margin pass: it is off (--twin-weight, --donor-share)")
+    if a.resume and (a.twin_detach or a.twin_keep_weight > 0 or a.retain_weight > 0):
+        raise SystemExit("revision-6 terms cannot be resumed: their options are not part of the resume contract (run them in one piece)")
+    use_teacher = use_anchor or a.twin_keep_weight > 0 or a.retain_weight > 0
     last_step = min(a.steps, a.stop_at) if a.stop_at else a.steps
     save_steps = {int(x) for x in a.save_every.split(",") if x.strip()} | {last_step}
     random.seed(a.seed); torch.manual_seed(a.seed)
@@ -463,7 +481,7 @@ def main(argv=None) -> int:
             raise SystemExit("atomic vocabulary: " + "; ".join(bad))
 
     teacher = None
-    if use_anchor:
+    if use_teacher:
         pck = ck if not a.resume else torch.load(a.parent, map_location="cpu", weights_only=False)
         t_model_state, t_cpe_state = weights_of(pck, a.parent_weights)
         t_model = copy.deepcopy(model)
@@ -510,6 +528,17 @@ def main(argv=None) -> int:
             it["twin_pack"] = pack_of(text, it.get("language"))
             assert it["twin_pack"]["features"].shape[0] == it["pack"]["features"].shape[0], "twin changed the segment count"
             contrast_rows.append(i)
+    retain_rows = []
+    if a.retain_weight > 0:
+        retain_pairs = dict(x.split(":") for x in a.retain_pairs.split(",") if x.strip())
+        for i, it in enumerate(donor):
+            text, n = twin_text(it["ipa"], retain_pairs, seg_cfg)
+            if n:
+                it["retain_pack"] = pack_of(text, it.get("language"))
+                assert it["retain_pack"]["features"].shape[0] == it["pack"]["features"].shape[0], "the retention edit changed the segment count"
+                retain_rows.append(i)
+        if len(retain_rows) < a.contrast_batch:
+            raise RuntimeError("not enough donor rows carry the plain counterpart of a retained segment")
     use_contrast = a.twin_weight > 0 and a.donor_share > 0
     if use_contrast and len(contrast_rows) < a.contrast_batch:
         raise RuntimeError("not enough donor rows carry a target phone")
@@ -675,16 +704,29 @@ def main(argv=None) -> int:
         loss, m = O.native_loss3(model, enc, T.collate(rows, device), assemble=T.assemble, text_dropout=a.text_dropout,
                                  voice_dropout=a.voice_dropout, fbm=a.flow_batch_multiplier, eos_weight=a.eos_weight,
                                  history_noise=a.history_noise, voice_dropout_rows=vd_rows,
-                                 anchor=({**teacher, "rows": anchor_rows} if teacher is not None else None))
+                                 anchor=({**teacher, "rows": anchor_rows} if use_anchor else None))
         rec = dict(m)
         if use_contrast:
             crow = [donor[i] for i in draw("contrast", contrast_rows, a.contrast_batch)]
             cb = T.collate(crow, device)
             twin_pack = T.collate([{**it, "pack": it["twin_pack"]} for it in crow], device)["pack"]
             twin, cs = O.contrast_terms3(model, enc, cb, twin_pack, assemble=T.assemble, margin=a.twin_margin,
-                                         voice_dropout=contrast_vd, frame_frac=a.twin_frame_frac, history_noise=a.history_noise)
+                                         voice_dropout=contrast_vd, frame_frac=a.twin_frame_frac, history_noise=a.history_noise,
+                                         **({"detach_twin": a.twin_detach, "keep": teacher if a.twin_keep_weight > 0 else None}
+                                            if (a.twin_detach or a.twin_keep_weight > 0) else {}))
             loss = loss + a.twin_weight * twin
+            keep_term = cs.pop("keep_term", None)
+            if keep_term is not None:
+                loss = loss + a.twin_keep_weight * keep_term
             rec.update(cs)
+        if a.retain_weight > 0:
+            rrow = [donor[i] for i in draw("retain", retain_rows, a.contrast_batch)]
+            rb = T.collate(rrow, device)
+            edit_pack = T.collate([{**it, "pack": it["retain_pack"]} for it in rrow], device)["pack"]
+            ret, rs = O.retain_terms(model, enc, rb, edit_pack, teacher, assemble=T.assemble, voice_dropout=contrast_vd,
+                                     frame_frac=a.retain_frame_frac, history_noise=a.history_noise)
+            loss = loss + a.retain_weight * ret
+            rec.update(rs)
         if not torch.isfinite(loss):
             raise RuntimeError(f"non-finite loss at step {step}")
         loss.backward()
