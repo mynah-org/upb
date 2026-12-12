@@ -25,6 +25,7 @@ usage: build_dose.py SOURCE.jsonl PATH_SUBSTRING LANG OUT_DIR [--hours 1,3,10] [
 import argparse
 import hashlib
 import json
+import math
 import os
 import random
 import subprocess
@@ -44,25 +45,39 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("source"); ap.add_argument("substring"); ap.add_argument("lang"); ap.add_argument("out")
     ap.add_argument("--hours", default="1,3,10"); ap.add_argument("--seed", type=int, default=20261212)
+    ap.add_argument("--sources-root", default=None, help="directory the source is named relative to in REPORT.json and RECEIPT.json (default: its own directory), so that a rebuild from another place gives the same files")
     ap.add_argument("--source-name", default="", help="the corpus, for the licence record of the receipt")
     ap.add_argument("--licence", default="", help="its licence, for the receipt (the donor receipt of a training run is a separate file)")
     a = ap.parse_args()
     if os.path.exists(a.out):
         print(f"{a.out} exists", file=sys.stderr); return 6
-    rows, missing = [], 0
-    for x in open(a.source, encoding="utf-8"):
-        if a.substring not in x:                               # fast pre-filter on the line; the PATH is what is tested
+    hours = [float(h) for h in a.hours.split(",")]
+    if any(h <= 0 for h in hours) or any(y <= x for x, y in zip(hours, hours[1:])) or any(int(round(h * 3600 / CAP_S)) < 1 for h in hours):
+        print("--hours must be positive, strictly increasing, and each at least one reader's cap", file=sys.stderr); return 2
+    sroot = os.path.abspath(a.sources_root or os.path.dirname(os.path.abspath(a.source)))
+    source_rel = os.path.relpath(os.path.abspath(a.source), sroot)
+    if source_rel.startswith(".."):
+        print("the source is not under --sources-root", file=sys.stderr); return 2
+    with open(a.source, "rb") as f:                            # read ONCE: what is hashed is what is parsed
+        raw = f.read()
+    source_sha = hashlib.sha256(raw).hexdigest()
+    rows, missing_ids = [], []
+    for x in raw.decode("utf-8").splitlines():
+        if not x.strip():
             continue
         r = json.loads(x)
         p = r["path"]
-        if a.substring not in p:
+        if a.substring not in p:                               # the PATH is what is tested (after parsing: escapes in the line do not matter)
             continue
-        if not os.path.exists(p):
-            missing += 1; continue
         name = os.path.splitext(os.path.basename(p))[0]
+        if not os.path.isfile(p):
+            missing_ids.append(name); continue
         rows.append({"id": name, "audio": p, "ipa": r["transcript"], "duration": float(r["duration"]), "speaker": name.split("_")[0]})
+    missing = len(missing_ids)
+    if len({r["id"] for r in rows}) != len(rows):
+        print("two source rows have the same file name: ids would collide", file=sys.stderr); return 2
     by = {}
-    for r in rows:
+    for r in sorted(rows, key=lambda r: (r["id"], r["audio"])):   # the order of the source file decides nothing
         by.setdefault(r["speaker"], []).append(r)
     rng = random.Random(a.seed)
     usable = lambda v: [r for r in v if MIN_S <= r["duration"] <= EVAL_MAX_S]  # noqa: E731
@@ -82,9 +97,8 @@ def main() -> int:
         n_dev[r["speaker"]] = n_dev.get(r["speaker"], 0) + 1
     dev_rows = [r for r in dev_rows if n_dev[r["speaker"]] >= 2]              # a row needs a prompt mate inside its own manifest
     exclude = {"speakers": ev_readers, "texts": [" ".join(r["ipa"].lower().split()) for r in ev]}
-    hours = [float(h) for h in a.hours.split(",")]
     order = list(tr_readers)                                                   # one reader order: R1's readers are R3's first readers
-    subsets, report = {}, {"schema": "upb-dose-build/1", "source": a.source, "source_sha256": sha(a.source), "language": a.lang, "seed": a.seed,
+    subsets, report = {}, {"schema": "upb-dose-build/2", "source": source_rel, "source_sha256": source_sha, "language": a.lang, "seed": a.seed,
                            "rows_found": len(rows), "audio_missing": missing, "readers": len(by), "eval_readers": ev_readers, "training_readers_available": len(tr_readers),
                            "limits": {"cap_s_per_reader": CAP_S, "min_s": MIN_S, "max_s": MAX_S, "eval_max_s": EVAL_MAX_S}, "subsets": {}}
     for h in hours:
@@ -100,7 +114,7 @@ def main() -> int:
             picked += S.random_matched(by[k], CAP_S, int(hashlib.sha256(f"{a.seed}:{k}".encode()).hexdigest(), 16) % (2 ** 31), **kw)["rows"]
         rnd = {"method": "random_per_reader", "rows": picked, "removed_before_selection": S.admissible(pool, exclude, MIN_S, MAX_S)[1], "pool_rows": len(pool),
                "coverage": S.describe(picked, S.admissible(pool, exclude, MIN_S, MAX_S)[0])}
-        cov = S.greedy(pool, sum(r["duration"] for r in picked), weights="rare", **kw)
+        cov = S.greedy(pool, math.fsum(r["duration"] for r in picked), weights="rare", **kw)   # fsum: the same budget on every Python version
         for tag, sel in ((f"R{h:g}", rnd), (f"P{h:g}", cov)):
             subsets[tag] = sel["rows"]
             report["subsets"][tag] = {"method": sel["method"], "removed_before_selection": sel["removed_before_selection"], "pool_rows": sel["pool_rows"], "coverage": sel["coverage"]}
@@ -144,7 +158,8 @@ def main() -> int:
     report["selector"] = {"name": S.NAME, "version": S.VERSION, "schema": S.SCHEMA}      # which STIT selector made the subsets
     report["problems"] = problems
     report["status"] = "COMPLETE" if not any(report["leakage_check"].values()) and not problems else "FAILED"
-    json.dump(report, open(os.path.join(a.out, "REPORT.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(os.path.join(a.out, "REPORT.json"), "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=1)
     here = os.path.abspath(__file__)
     try:
         commit = subprocess.run(["git", "-C", os.path.dirname(here), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=20).stdout.strip() or None
@@ -152,23 +167,31 @@ def main() -> int:
         commit = None
     receipt = RCP.make(
         tool={"name": "experiments/s1/build_dose.py", "version": report["schema"], "sha256": sha(here), "repository_commit": commit},
-        sources=[RCP.file_record(a.source)],
+        sources=[{**RCP.file_record(a.source, root=sroot), "role": "rows (path, duration, transcript) of the corpus"}],
         config={"language": a.lang, "path_substring": a.substring, "hours": hours, "cap_s_per_reader": CAP_S, "min_s": MIN_S, "max_s": MAX_S, "eval_max_s": EVAL_MAX_S,
                 "n_eval": N_EVAL, "eval_readers": EVAL_READERS, "dev_rows_requested": 24, "min_usable_rows_per_reader": 12,
+                "eval_rows_per_reader_cap": N_EVAL // EVAL_READERS + 2, "min_dev_rows_per_reader": 2, "min_dev_rows": 12, "min_rows_per_reader_in_a_subset": 2,
+                "id_and_reader": "id = file name without extension; reader = its first field before '_'",
+                "audio_paths": "absolute, as in the source rows: a rebuild is byte-identical only where the corpus is at the same path (stated limit)",
                 "coverage_arm": {"selector_call": "greedy", "weights": "rare", "budget": "the seconds of the random arm at the same hours"},
                 "random_arm": {"selector_call": "random_matched", "per_reader": True}},
-        seeds={"split_and_order": a.seed, "random_arm_per_reader": "sha256('<seed>:<reader>') mod 2**31"},
-        ordering=["source rows in file order", "readers with at least 12 rows of usable length, sorted by id, then shuffled once with the seed",
+        seeds={"split_and_order": a.seed, "random_arm_per_reader": "int(sha256('<seed>:<reader>' as UTF-8).hexdigest(), 16) mod 2**31"},
+        ordering=["source rows sorted by (id, audio path): the order of the source file decides nothing", "readers with at least 12 rows of 2 s to eval_max_s, sorted by id, then shuffled once with the seed",
+                  "evaluation rows: at most n_eval // eval_readers + 2 per reader, taken in the shuffled pool's order, the first n_eval are the panel and the next up to 24 the development rows (readers left with one development row are dropped from it)",
+                  "random arm: readers in the training order, one seeded draw per reader up to the cap",
                   "the first eval_readers of that order are the evaluation readers, the rest the training readers in that order",
                   "evaluation pool shuffled with the same generator after the reader shuffle", "a subset of h hours uses the first round(h * 3600 / cap) training readers",
                   "ties in the coverage selection: the selector's rule (gain, then id)"],
-        splits={"eval_readers": ev_readers, "training_readers_in_order": order, "training_readers_per_subset": {k: sorted({r["speaker"] for r in v}) for k, v in subsets.items()}},
+        splits={"eval_readers": ev_readers, "dev_readers": sorted({r["speaker"] for r in dev_rows}), "training_readers_in_order": order, "training_readers_per_subset": {k: sorted({r["speaker"] for r in v}) for k, v in subsets.items()}},
         exclusions={"speakers": ev_readers, "texts": "IPA of every evaluation and development candidate row, lower-cased, whitespace-normalised",
-                    "texts_sha256": hashlib.sha256("\n".join(sorted(exclude["texts"])).encode()).hexdigest(), "rows_with_missing_audio": missing},
+                    "texts_sha256": hashlib.sha256("\n".join(sorted(set(exclude["texts"]))).encode()).hexdigest(), "rows_with_missing_audio": missing,
+                    "missing_audio_ids_sha256": hashlib.sha256("\n".join(sorted(missing_ids)).encode()).hexdigest(),
+                    "present_rows_sha256": hashlib.sha256("\n".join(sorted(r["id"] for r in rows)).encode()).hexdigest()},
         objective={"random": "seeded draw per reader up to the cap", "coverage": "greedy phone and context coverage, rarity weights, speaker cap, duration limits",
                    "constraints": {"speaker_cap_s": CAP_S, "min_s": MIN_S, "max_s": MAX_S, "no_evaluation_reader_or_text": True}},
         outputs=[RCP.file_record(os.path.join(a.out, f["file"]), root=a.out, rows=True) for f in report["files"]] + [RCP.file_record(os.path.join(a.out, "REPORT.json"), root=a.out)],
         licences=[{"source": a.source_name, "licence": a.licence}] if a.source_name and a.licence else [],
+        invocation=[os.path.relpath(x, sroot) if x == a.source else ("<OUT>" if x == a.out else x) for x in sys.argv[1:]],
         selector=S, notes="" if a.source_name and a.licence else "no licence given on the command line: the donor receipt of each training run carries it",
     )
     receipt["status"] = report["status"]

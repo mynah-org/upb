@@ -26,24 +26,26 @@ def source(tmp, n_readers=40, rows=16, salt=0):
     return src
 
 
-def build(src, out, *extra):
-    r = subprocess.run([sys.executable, str(BUILD), str(src), "corpus_fr", "fr", str(out), "--hours", "0.1,0.2", *extra], capture_output=True, text=True,
-                       env={**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)})
-    assert r.returncode == 0, r.stderr[-2000:]
-    return json.loads((out / "RECEIPT.json").read_text(encoding="utf-8"))
+def build(src, out, *extra, hashseed="0", cwd=None, rc=0):
+    r = subprocess.run([sys.executable, str(BUILD), str(src), "corpus_fr", "fr", str(out), "--hours", "0.1,0.2", *extra], capture_output=True, text=True, cwd=cwd,
+                       env={**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p), "PYTHONHASHSEED": hashseed})
+    assert r.returncode == rc, r.stderr[-2000:]
+    return json.loads((out / "RECEIPT.json").read_text(encoding="utf-8")) if rc == 0 else r.stderr
 
 
 def test_the_same_command_rebuilds_the_same_subsets_and_the_same_receipt(tmp_path):
     src = source(tmp_path)
     a = build(src, tmp_path / "a", "--source-name", "synthetic", "--licence", "none (test rows)")
-    b = build(src, tmp_path / "b", "--source-name", "synthetic", "--licence", "none (test rows)")
+    b = build(src, tmp_path / "b", "--source-name", "synthetic", "--licence", "none (test rows)", hashseed="12345", cwd=str(tmp_path))   # another hash seed, another directory
     names = sorted(f["path"] for f in a["outputs"])
     assert names == ["P0.1.jsonl", "P0.2.jsonl", "R0.1.jsonl", "R0.2.jsonl", "REPORT.json", "dev.jsonl", "eval.jsonl"], names
     assert receipt.same_build(a, b) == []
     for n in names:
         assert (tmp_path / "a" / n).read_bytes() == (tmp_path / "b" / n).read_bytes(), n
-    assert receipt.check(tmp_path / "a" / "RECEIPT.json")["status"] == "MATCH"
-    assert a["status"] == "COMPLETE" and a["invocation"]["argv"][1:5] == [str(src), "corpus_fr", "fr", str(tmp_path / "a")]
+    assert receipt.check(tmp_path / "a" / "RECEIPT.json")["problems"] == ["sources: source.jsonl is relative and no root was given"]
+    assert a["status"] == "COMPLETE" and a["invocation"]["argv"][:4] == ["source.jsonl", "corpus_fr", "fr", "<OUT>"]      # no machine path in the receipt's command line
+    assert a["sources"][0]["path"] == "source.jsonl" and json.loads((tmp_path / "a" / "REPORT.json").read_text())["source"] == "source.jsonl"
+    assert receipt.check(tmp_path / "a" / "RECEIPT.json", sources_root=tmp_path)["status"] == "MATCH"
     assert a["tool"]["name"] == "experiments/s1/build_dose.py" and len(a["tool"]["sha256"]) == 64
     assert a["config"]["hours"] == [0.1, 0.2] and a["seeds"]["split_and_order"] == 20261212
     assert len(a["splits"]["eval_readers"]) == 16 and not set(a["splits"]["eval_readers"]) & set(a["splits"]["training_readers_in_order"])
@@ -68,5 +70,34 @@ def test_a_changed_output_is_found_by_the_receipt(tmp_path):
     p = tmp_path / "a" / "P0.1.jsonl"
     rows = p.read_text(encoding="utf-8").splitlines()
     p.write_text("\n".join(rows[1:] + rows[:1]) + "\n", encoding="utf-8")        # the same rows in another order
-    out = receipt.check(tmp_path / "a" / "RECEIPT.json")
+    out = receipt.check(tmp_path / "a" / "RECEIPT.json", sources_root=tmp_path)
     assert out["status"] == "MISMATCH" and out["problems"] == ["outputs: P0.1.jsonl differs from the receipt"]
+
+
+def test_the_order_of_the_source_file_decides_nothing_and_missing_audio_is_named(tmp_path):
+    src = source(tmp_path)
+    a = build(src, tmp_path / "a")
+    lines = src.read_text(encoding="utf-8").splitlines()
+    shuffled = tmp_path / "shuffled"; shuffled.mkdir(); (shuffled / "source.jsonl").write_text("\n".join(reversed(lines)) + "\n", encoding="utf-8")
+    b = build(shuffled / "source.jsonl", tmp_path / "b")
+    d = receipt.same_build(a, b)
+    assert d == ["sources", "outputs:REPORT.json"], d                           # another file by hash, the SAME subsets
+    victims = sorted((tmp_path / "corpus_fr" / "audio").iterdir())
+    victims[3].unlink()
+    c = build(src, tmp_path / "c")
+    victims[3].write_bytes(b""); victims[40].unlink()
+    e = build(src, tmp_path / "e")
+    assert c["exclusions"]["rows_with_missing_audio"] == e["exclusions"]["rows_with_missing_audio"] == 1
+    assert c["exclusions"]["missing_audio_ids_sha256"] != e["exclusions"]["missing_audio_ids_sha256"] and "exclusions" in receipt.same_build(c, e)
+
+
+def test_hours_that_build_nothing_and_colliding_ids_are_refused(tmp_path):
+    src = source(tmp_path)
+    for hours in ("0.2,0.1", "0.001", "0,1"):
+        r = subprocess.run([sys.executable, str(BUILD), str(src), "corpus_fr", "fr", str(tmp_path / "x"), "--hours", hours], capture_output=True, text=True,
+                           env={**os.environ, "PYTHONPATH": os.pathsep.join(p for p in sys.path if p)})
+        assert r.returncode == 2 and not (tmp_path / "x").exists(), hours
+    lines = src.read_text(encoding="utf-8").splitlines()
+    dup = json.loads(lines[0]); other = tmp_path / "corpus_fr" / "audio2"; other.mkdir(); q = other / os.path.basename(dup["path"]); q.write_bytes(b"")
+    src.write_text("\n".join(lines + [json.dumps({**dup, "path": str(q)})]) + "\n", encoding="utf-8")
+    assert "collide" in build(src, tmp_path / "y", rc=2)
