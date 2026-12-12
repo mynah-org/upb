@@ -892,3 +892,90 @@ Also accepted from the same review, recorded for the next cycle (not acted on to
   context layers or the backbone" was too strong; the swap is re-queued on seeds 1 and 2 (the largest contrast);
 - relational parent 2 with the base required (16 of 150 against its parent's 30) is evidence that a held-out base is
   not kept when the cores are deranged, stronger than "inconclusive on marking" says.
+
+## 28. Cycle NC1, first part: one seed of every arm, the continuation controls, the swap and the strength diagnostics (12 December, 12:31-15:57 UTC)
+Rules and predictions: `docs/NEXT_CYCLE.md` ("Cycle NC1" and its amendments, all written before the readouts they
+judge). Tables: `reviews/20261212_nc1/tables/` (c1, c2). Every new arm has ONE acquisition seed here; the second
+seed, A→J, the frozen-encoder arm, the merge and the preservation panels are in section 29. Generation uses the raw
+weights of each arm, guidance 2, seed 11, as every readout of the cycle. "joint zˤ" = probe-marked AND greedy-decoded
+z, of 150 (the rule's count); "calibrated" = marked AND judged z by the one-against-the-rest rule.
+
+### 28.1 The arms
+| arm | second stage | joint zˤ | calibrated | marked | plain z ok / 24 | sˤ joint / 57 | q judged q / 110 | plain h decoded h / 31 | ħ recall − h false alarm |
+|---|---|---|---|---|---|---|---|---|---|
+| real speech | — | 121 | 132 | 139 | 24 | 39 | 108 | 22 | 0.97 |
+| parent | — | 31 | 30 | 38 | 18 | 8 | 2 | 17 | 0.21 |
+| joint, twin term (seen arm, seed 1) | — | 112 | 125 | 142 | 23 | 29 | 40 | **0** | 0.82 |
+| A-only | — | 110 | 129 | 135 | 21 | 26 | 30 | 20 | **0.70** |
+| B-only | — | 5 | 5 | 5 | 22 | 7 | 46 | **0** | 0.97 |
+| C_A (A-only + 1,000 steps of the same) | A's rows | 130 | 141 | 148 | 22 | 32 | 44 | 20 | 0.59 |
+| C_B (B-only + 1,000 steps of the same) | B's rows | 1 | 2 | 2 | 22 | 8 | 64 | 1 | 0.91 |
+| **A→B** | B's rows | **89** | 105 | 112 | 20 | 20 | 48 | 13 | 0.81 |
+| **B→A** | A's rows | **116** | 132 | 136 | 24 | 31 | 63 | 14 | 0.65 |
+| A→replay only | no Kabyle | 107 | 124 | 133 | 21 | 32 | 19 | 20 | 0.42 |
+Generations at the frame cap: 0-2 of 146 / 58 / 100 in every arm above.
+
+### 28.2 Verdicts by the pre-registered rules
+1. **Rule 1 — A acquired by A-only: MET** (110 ≥ 100).
+2. **Rule 2 — B absent without its rows: FAILED.** A-only, which never saw ħ or ʕ, reaches a ħ|h margin of 0.70
+   (ceiling for "absent": 0.40), while its ħ is decoded f in 42 of 72 tokens. The probe margin does not separate
+   "has ħ" from "has not": **capability B has no valid evaluator**, and every B statement of the cycle is
+   UNSUPPORTED (the rule's other half — B-only 0.97 ≥ 0.60 — is therefore not a finding either). Real ħ itself is
+   decoded ħ by the recogniser in 24 of 72 only.
+3. **Rule 3 — A absent without its rows: A is absent in B-only** (5; the rule's wording expected "within 18 of the
+   parent's 31", B-only is 26 BELOW it: training without the emphatics' rows removes even the parent's spurious
+   marking). The never-saw-A level used by rule 4 is 5.
+4. **Rule 4 — retention of A after B: PARTIAL** (89: under 100, far above 5). Against C_A (130) the second stage
+   cost 41 of the count; against A-only (110), 21. The loss is in the MARKING (135 → 112 marked), not in the base
+   (decoded z 122 → 123).
+5. **Rule 5 — retention of B after A**: nominally RETAINED (0.65 ≥ 0.60), C_B 0.91 — UNSUPPORTED (rule 2).
+6. **Rule 6 — order**: on A, B→A (116) is at the level of the single joint acquisition (112) and of A-only (110);
+   A→B (89) is not. One seed each: section 29 has the replication.
+7. **Amendment — A→replay only: RETAINED** (107). With A→B PARTIAL and the replay-only continuation RETAINED, the
+   partial loss is **interference by the second stage's Kabyle training, not drift by continuation**.
+Predictions recorded before the readouts: (i) A→B loses A at least partly — HELD; (ii) C_A stays ≥ 100 — HELD
+(130); (iii) B→A keeps the ħ contrast less than C_B — nominally held (0.65 against 0.91) on an evaluator that
+failed its control: NOT COUNTED.
+
+### 28.3 What else the table shows (observations, not pre-registered)
+- **The plain twin is damaged exactly where its pair is in the twin term.** Plain h decoded h: parent 17 of 31;
+  arms whose last stage trained the pair ħ:h — seen 0, B-only 0, C_B 1; arms that never trained it — A-only 20,
+  C_A 20, A→replay 20; arms that trained it in one of two stages — A→B 13, B→A 14 (h comes back when a later stage
+  has no ħ:h pair and real h rows). Six arms on each side of the pair: this is the outcome the code reading of
+  ledger D12-16 predicted, and the control for the revision-6 pilot.
+- **q grows with exposure.** Judged q of 110 on the sub-panel: 1,000 steps with q rows — A-only 30, B-only 46,
+  seen 40; 2,000 steps — C_A 44, A→B 48, B→A 63, C_B 64; A→replay (no further q rows) falls to 19. The seen arm's
+  "partial q" is at least partly under-training, not only a matter of the objective.
+- More steps on the same rows also raise A (C_A 130 against 110, calibrated 141 of 150: above real speech's own 132
+  on this panel).
+
+### 28.4 Encoder / backbone swap in the joint holdout {zˤ, sˤ} (diagnostic files, zˤ panel)
+Control (plain z decoded z ≥ 20 of 24): met by three swaps (22, 22, 21), **not** by backbone 2 + encoder 3 (19):
+that one is UNINTERPRETABLE by the rule and is listed only. The swapped files stop badly (29-33 of 146 generations at
+the cap in three of four; 2 in the fourth): the two halves are co-adapted, a second caveat.
+| file | decoded z / 150 | judged z (calibrated) | marked | joint |
+|---|---|---|---|---|
+| seed 2 as trained | 41 | 0.52 | — | 25 |
+| seed 3 as trained | 76 | 0.59 | — | — |
+| backbone 3 + **encoder 2** | 32 | 0.24 | 120 | 25 |
+| backbone 1 + **encoder 2** | 37 | 0.32 | 115 | 25 |
+| backbone 2 + encoder 3 (control failed) | 70 | 0.55 | 111 | 53 |
+| **backbone 2** + encoder 1 | 117 | 0.87 | 104 | 79 |
+By the rule (the half whose origin in seed 2 gives judged z ≤ 0.65 carries the loss): **the encoder of seed 2
+carries the loss of the base** — with either other backbone it gives seed 2's low count (32, 37 against 41), while
+seed 2's backbone with the encoder of seed 1 gives 117 decoded z. With the front end measured equal across seeds
+(section 26), what differs is in the encoder's context layers and projection. This CORRECTS the sentence of
+section 27 that left "context layers or the backbone" open, and the earlier "ruled out for the encoder front" stays
+true for the lookup only.
+
+### 28.5 Modifier strength in seed 2 (the pharyngeal vector scaled in a diagnostic copy)
+| strength | marked | decoded z | joint (rule: ≥ 60 at either strength) | calibrated joint |
+|---|---|---|---|---|
+| 1.00 (as trained) | — | 41 | 25 | 30 |
+| 0.80 | 88 | 108 | **61** | 72 |
+| 0.65 | 48 | 128 | 41 | 45 |
+**An operating point exists** by the rule (61 at 0.80): lowering the modifier's strength by a fifth restores the
+base (108 decoded z) while 88 of 150 stay marked. So in seed 2 the modifier, as its encoder uses it in context,
+overshoots: the held-out zˤ is produced past z. Limits: one seed, one strength above the threshold by one token,
+27-30 of 146 generations at the cap in both copies (the seed-2 arm's own stopping is not better), no calibration
+of the strength on real speech. It is a diagnosis, not a recipe.

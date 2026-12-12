@@ -1,0 +1,88 @@
+{
+ "schema": "upb-identity-apply/1",
+ "calibration": "z_vs_s",
+ "calibration_status": "validated",
+ "systems": {
+  "real": {
+   "zˤ": {
+    "tokens": 150,
+    "read": 150,
+    "judged_positive": 145,
+    "share": 0.9667,
+    "probe_scored": 150,
+    "probe_marked": 139,
+    "marked_and_judged_positive": 135
+   },
+   "z": {
+    "tokens": 24,
+    "read": 24,
+    "judged_positive": 24,
+    "share": 1.0,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "parent": {
+   "zˤ": {
+    "tokens": 150,
+    "read": 150,
+    "judged_positive": 122,
+    "share": 0.8133,
+    "probe_scored": 150,
+    "probe_marked": 38,
+    "marked_and_judged_positive": 32
+   },
+   "z": {
+    "tokens": 24,
+    "read": 24,
+    "judged_positive": 19,
+    "share": 0.7917,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "seen-s1": {
+   "zˤ": {
+    "tokens": 150,
+    "read": 150,
+    "judged_positive": 133,
+    "share": 0.8867,
+    "probe_scored": 150,
+    "probe_marked": 142,
+    "marked_and_judged_positive": 128
+   },
+   "z": {
+    "tokens": 24,
+    "read": 24,
+    "judged_positive": 23,
+    "share": 0.9583,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "A": {
+   "zˤ": {
+    "tokens": 150,
+    "read": 150,
+    "judged_positive": 144,
+    "share": 0.96,
+    "probe_scored": 150,
+    "probe_marked": 135,
+    "marked_and_judged_positive": 131
+   },
+   "z": {
+    "tokens": 24,
+    "read": 24,
+    "judged_positive": 23,
+    "share": 0.9583,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  }
+ },
+ "status": "COMPLETE"
+}

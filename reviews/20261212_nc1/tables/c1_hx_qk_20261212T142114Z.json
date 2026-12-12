@@ -1,0 +1,168 @@
+{
+ "schema": "upb-identity-apply/1",
+ "calibration": "q_vs_rest",
+ "calibration_status": "validated",
+ "systems": {
+  "real": {
+   "q": {
+    "tokens": 110,
+    "read": 110,
+    "judged_positive": 108,
+    "share": 0.9818,
+    "probe_scored": 109,
+    "probe_marked": 108,
+    "marked_and_judged_positive": 107
+   },
+   "k": {
+    "tokens": 16,
+    "read": 16,
+    "judged_positive": 0,
+    "share": 0.0,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "parent": {
+   "q": {
+    "tokens": 110,
+    "read": 110,
+    "judged_positive": 2,
+    "share": 0.0182,
+    "probe_scored": 109,
+    "probe_marked": 10,
+    "marked_and_judged_positive": 2
+   },
+   "k": {
+    "tokens": 16,
+    "read": 16,
+    "judged_positive": 0,
+    "share": 0.0,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "seen-s1": {
+   "q": {
+    "tokens": 110,
+    "read": 110,
+    "judged_positive": 40,
+    "share": 0.3636,
+    "probe_scored": 109,
+    "probe_marked": 79,
+    "marked_and_judged_positive": 38
+   },
+   "k": {
+    "tokens": 16,
+    "read": 16,
+    "judged_positive": 1,
+    "share": 0.0625,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "A": {
+   "q": {
+    "tokens": 110,
+    "read": 110,
+    "judged_positive": 30,
+    "share": 0.2727,
+    "probe_scored": 109,
+    "probe_marked": 78,
+    "marked_and_judged_positive": 29
+   },
+   "k": {
+    "tokens": 16,
+    "read": 16,
+    "judged_positive": 3,
+    "share": 0.1875,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "AB": {
+   "q": {
+    "tokens": 110,
+    "read": 110,
+    "judged_positive": 48,
+    "share": 0.4364,
+    "probe_scored": 109,
+    "probe_marked": 87,
+    "marked_and_judged_positive": 46
+   },
+   "k": {
+    "tokens": 16,
+    "read": 16,
+    "judged_positive": 2,
+    "share": 0.125,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "B": {
+   "q": {
+    "tokens": 110,
+    "read": 110,
+    "judged_positive": 46,
+    "share": 0.4182,
+    "probe_scored": 109,
+    "probe_marked": 71,
+    "marked_and_judged_positive": 40
+   },
+   "k": {
+    "tokens": 16,
+    "read": 16,
+    "judged_positive": 0,
+    "share": 0.0,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "BA": {
+   "q": {
+    "tokens": 110,
+    "read": 110,
+    "judged_positive": 63,
+    "share": 0.5727,
+    "probe_scored": 109,
+    "probe_marked": 89,
+    "marked_and_judged_positive": 59
+   },
+   "k": {
+    "tokens": 16,
+    "read": 16,
+    "judged_positive": 0,
+    "share": 0.0,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "B-ONLY-XZS-S1": {
+   "q": {
+    "tokens": 110,
+    "read": 110,
+    "judged_positive": 36,
+    "share": 0.3273,
+    "probe_scored": 109,
+    "probe_marked": 77,
+    "marked_and_judged_positive": 34
+   },
+   "k": {
+    "tokens": 16,
+    "read": 16,
+    "judged_positive": 0,
+    "share": 0.0,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  }
+ },
+ "status": "COMPLETE"
+}
