@@ -408,11 +408,22 @@ def _tail(parts: list[str]) -> str:
     return "/".join(parts[-3:] if len(parts) >= 3 and parts[-2] in _GENERIC else parts[-2:])
 
 
+def _mentioned(token: str, text: str) -> bool:
+    """`token` in `text` as a whole path piece (not inside a longer name)."""
+    import re
+    return bool(token) and re.search(r"(?<![A-Za-z0-9_.\-])" + re.escape(token) + r"(?![A-Za-z0-9_.\-])", text) is not None
+
+
+def _dir_tail(parts: list[str]) -> str:
+    """The end of a DIRECTORY path that identifies it: its last two components, three when its own name says nothing
+    (`…/<name>/run`), so that `$STAGE/runs/<name>` and `…/<name>/run` are both recognised."""
+    return "/".join(parts[-3:] if len(parts) >= 3 and parts[-1] in _GENERIC else parts[-2:])
+
+
 def named_live(path: str, live: str) -> bool:
     """Does a live entry name the file — as written, resolved, with `~`, by its identifying end (another prefix, a
     `$VAR/…` template) — or its RUN DIRECTORY, with or without a trailing slash (any file of a run that a live entry
     works on is left alone)?"""
-    import re
     home = os.path.expanduser("~")
     parts = [x for x in path.split("/") if x]
     forms = {path, os.path.realpath(path), _tail(parts)}
@@ -420,19 +431,23 @@ def named_live(path: str, live: str) -> bool:
         forms.add("~" + path[len(home):])
     if any(f and f in live for f in forms):
         return True
-    run = _tail(parts[:-1]) if len(parts) >= 3 else ""
-    return bool(run) and re.search(r"(?<![A-Za-z0-9_.\-])" + re.escape(run) + r"(?![A-Za-z0-9_.\-])", live) is not None
+    return len(parts) >= 3 and _mentioned(_dir_tail(parts[:-1]), live)
 
 
 def tree_in_use(root: str, live: str) -> bool:
-    """Is the family's tree the one live entries work in (their commands name paths under it)? Then nothing of it is
-    removed: a campaign that is still running is pruned when its lanes are empty."""
+    """Is the family's tree the one live entries work in — named in full, resolved, with `~`, or by its last two
+    components after any prefix (`$STAGE/…`, `$HOME/…`, a working directory), with or without a trailing slash? Then
+    nothing of it is removed: a campaign that is still running is pruned when its lanes are empty."""
     home = os.path.expanduser("~")
     r = os.path.normpath(root)
-    forms = {r + "/", os.path.realpath(r) + "/"}
+    parts = [x for x in r.split("/") if x]
+    forms = {r, os.path.realpath(r), "/".join(parts[-2:])}
     if r.startswith(home + os.sep):
-        forms.add("~" + r[len(home):] + "/")
-    return any(f in live for f in forms)
+        forms.add("~" + r[len(home):])
+    return any(_mentioned(f, live) for f in forms)
+
+
+_UNSET = object()
 
 
 def _state(path: str):
@@ -484,7 +499,7 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
     if execute and not journal:
         raise SystemExit("executing needs a journal file")
 
-    def check(f, root, anchors, live=None, busy=None):
+    def check(f, root, anchors, live=_UNSET, busy=_UNSET):
         """-> (why the file may not be removed now or None, its state). `live` / `busy`: values read once for the
         pre-pass; when absent they are read now (before and after every hash)."""
         p = f["path"]
@@ -497,9 +512,9 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
             a_state = _state(a["path"])[0] if a else None
         except OSError:
             a_state = None
-        if live is None:
+        if live is _UNSET:
             live = live_text(queue_files)
-        if busy is None:
+        if busy is _UNSET:
             busy = is_open()
         if not stat.S_ISREG(st.st_mode):
             return "not a regular file", state
@@ -543,7 +558,7 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
         if tuple(f["inode"]) in seen:
             continue                                         # overlapping families: one inode, one decision
         seen.add(tuple(f["inode"]))
-        why, _ = check(f, root, anchors, live0, busy0) if live0 is not None and busy0 is not None else check(f, root, anchors)
+        why, _ = check(f, root, anchors, live0, busy0)       # one reading for the whole pre-pass, also when it failed (then every file is skipped)
         (skipped if why else eligible).append({"path": f["path"], "why": why} if why else (name, f, root, anchors))
     would_files, would_bytes = len(eligible), sum(f["allocated"] for _, f, _, _ in eligible)
     # the identity of the SET the owner sees: two different sets of equal count and size do not share it
@@ -558,12 +573,14 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
     if auth.get("expected_files") != would_files or auth.get("expected_bytes") != would_bytes or auth.get("expected_set_sha256") != set_sha:
         raise SystemExit(f"the removable set is {would_files} files / {would_bytes} bytes / set {set_sha[:12]}, the authorisation expects {auth.get('expected_files')} / {auth.get('expected_bytes')} / "
                          f"{str(auth.get('expected_set_sha256'))[:12]}: run the dry run again and have THAT approved")
-    with open(journal, "a", encoding="utf-8") as jf:
-        def log(rec):
-            jf.write(json.dumps(rec, ensure_ascii=False) + "\n"); jf.flush(); os.fsync(jf.fileno())
-        log({"event": "start", "manifest_sha256": digest, "authorised": auth["authorised"], "files": would_files, "bytes": would_bytes, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    jf = open(journal, "a", encoding="utf-8")
+
+    def log(rec):
+        jf.write(json.dumps(rec, ensure_ascii=False) + "\n"); jf.flush(); os.fsync(jf.fileno())
+    try:
+        log({"event": "start", "manifest_sha256": digest, "authorised": auth["authorised"], "files": would_files, "bytes": would_bytes, "set_sha256": set_sha, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
         for name, f, root, anchors in eligible:
-            p = f["path"]
+            p, gone = f["path"], False
             try:
                 why, before = check(f, root, anchors)
                 if why:
@@ -583,21 +600,30 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
                     if (dst.st_dev, dst.st_ino) != (want.st_dev, want.st_ino) or (here.st_dev, here.st_ino, here.st_size, here.st_mtime_ns, here.st_nlink) != before or os.path.realpath(p) != os.path.normpath(p):
                         skipped.append({"path": p, "why": "its directory or the file changed at the last check"}); log({"event": "skipped", "path": p, "why": "its directory or the file changed at the last check"}); continue
                     rec["allocated"] = here.st_blocks * 512
-                    log({"event": "removing", **rec})            # the tombstone is on disk BEFORE the file goes
+                    log({"event": "removing", **rec})            # the tombstone is on disk BEFORE the file goes; if it cannot be written, nothing is removed
                     os.unlink(os.path.basename(p), dir_fd=dfd)
+                    gone = True
                     report["removed"].append(rec); report["freed_bytes"] += rec["allocated"]      # it is gone: recorded whatever happens to the journal next
                 finally:
                     os.close(dfd)
                 log({"event": "removed", "path": p})
             except OSError as exc:
-                if not any(r["path"] == p for r in report["removed"]):
+                if not gone:
                     skipped.append({"path": p, "why": f"error: {type(exc).__name__}: {exc}"})
                 try:
                     log({"event": "error", "path": p, "error": f"{type(exc).__name__}: {exc}"})
                 except OSError as exc2:
                     report["journal_failed"] = f"{type(exc2).__name__}: {exc2}"
-                    break                                    # the journal cannot be written: stop; the report still says what was removed
-        log({"event": "end", "removed": len(report["removed"]), "freed_bytes": report["freed_bytes"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+                    break                                    # the journal cannot be written: stop at once; the report still says what was removed
+        if "journal_failed" not in report:
+            log({"event": "end", "removed": len(report["removed"]), "freed_bytes": report["freed_bytes"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    except OSError as exc:
+        report["journal_failed"] = f"{type(exc).__name__}: {exc}"
+    finally:
+        try:
+            jf.close()
+        except OSError:
+            pass
     report["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     return report
 

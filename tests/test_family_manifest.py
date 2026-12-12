@@ -119,6 +119,48 @@ def test_prefixed_names_symbolic_links_and_restarted_runs_are_kept(tmp_path):
     assert d["r/checkpoint_00005000.pt"] == ("KEEP", "last") and d["r/checkpoint_00002000.pt"] == ("KEEP", "newest") and d["r/checkpoint_00001000.pt"] == ("REMOVE", "intermediate")
 
 
+def test_a_partly_written_checkpoint_and_several_stubs_do_not_define_the_end(tmp_path):
+    """Review round 3: a 60 % partial write, and one good checkpoint beside two tiny stubs."""
+    fam = tmp_path / "fam"
+    put(fam / "r" / "checkpoint_00001000.pt", 1_000_000); put(fam / "r" / "checkpoint_00002000.pt", 1_000_000); put(fam / "r" / "optim_00002000.pt", 1_000_000)
+    put(fam / "r" / "checkpoint_00003000.pt", 600_000)
+    put(fam / "q" / "checkpoint_00000500.pt", 500_000); put(fam / "q" / "checkpoint_00001000.pt", 0); put(fam / "q" / "checkpoint_00001500.pt", 4096)
+    files, _ = M.weights_under(str(fam), 1)
+    d = {"/".join(f["path"].split("/")[-2:]): (f["decision"], f["reason"]) for f in M.decide(files, {})}
+    assert d["r/checkpoint_00003000.pt"] == ("KEEP", "unknown") and d["r/checkpoint_00002000.pt"] == ("KEEP", "last") and d["r/optim_00002000.pt"] == ("REMOVE", "optimizer_last")
+    assert d["q/checkpoint_00000500.pt"] == ("KEEP", "last") and d["q/checkpoint_00001000.pt"] == ("KEEP", "unknown") and d["q/checkpoint_00001500.pt"] == ("KEEP", "unknown")
+
+
+def test_records_in_the_run_directory_that_are_not_the_trainers_bookkeeping_are_references(tmp_path):
+    """Review round 3: best.json, results.json and an evaluation log under logs/ name checkpoints that must stay."""
+    for name, text in (("best.json", '{"best": "FAM/a/run/checkpoint_00001000.pt"}'), ("results.json", '{"evaluated": "FAM/a/run/checkpoint_00001000.pt"}'), ("logs/eval_1000.log", "evaluated FAM/a/run/checkpoint_00001000.pt"),
+                       ("logs/eval.json", '{"ckpt": "FAM/a/run/checkpoint_00001000.pt"}')):
+        fam = tmp_path / name.replace("/", "_") / "fam"
+        for s in (1000, 2000, 3000):
+            put(fam / "a" / "run" / f"checkpoint_{s:08d}.pt")
+        rec = fam / "a" / "run" / name; rec.parent.mkdir(exist_ok=True); rec.write_text(text.replace("FAM", str(fam)))
+        (fam / "a" / "run" / "logs").mkdir(exist_ok=True)
+        (fam / "a" / "run" / "logs" / "train_1.log").write_text(f"[x INFO training.checkpointing] saved {fam}/a/run/checkpoint_00002000.pt\nstep 2000 loss 1 {fam}/a/run/checkpoint_00002000.pt\n")
+        (fam / "a" / "run" / "progress.jsonl").write_text(json.dumps({"ckpt": f"{fam}/a/run/checkpoint_00002000.pt"}))
+        d = decide(fam, fam)
+        assert d["run/checkpoint_00001000.pt"] == ("KEEP", "referenced"), name
+        assert d["run/checkpoint_00002000.pt"] == ("REMOVE", "intermediate"), name            # the trainer's own log and progress file keep nothing
+
+
+def test_a_linked_directory_of_records_is_named_as_not_walked_and_ordinary_names_are_not_listings(tmp_path):
+    fam = tree(tmp_path)
+    (tmp_path / "reports").mkdir(); (tmp_path / "recs").mkdir(); os.symlink(tmp_path / "reports", tmp_path / "recs" / "eval_reports")
+    for n in ("weights.json", "refs.json", "groups.json", "group_afr.tsv", "classified.json"):
+        (tmp_path / "recs" / n).write_text(f"{fam}/s4/checkpoint_001000.pt\n")
+        refs, notes = M.references([str(tmp_path / "recs")])
+        assert not notes["inventories"] and any(k.endswith("s4/checkpoint_001000.pt") for k in refs), n
+        (tmp_path / "recs" / n).unlink()
+    assert notes["linked_directories_not_walked"] == [str(tmp_path / "recs" / "eval_reports")]
+    (tmp_path / "storage_audit_20261212").mkdir(); (tmp_path / "storage_audit_20261212" / "weights.json").write_text(f"{fam}/s4/checkpoint_001000.pt\n")
+    refs, notes = M.references([str(tmp_path / "storage_audit_20261212")])
+    assert len(notes["inventories"]) == 1 and not refs
+
+
 def test_a_stub_left_by_a_crash_does_not_make_the_last_good_checkpoint_removable(tmp_path):
     """Review round 2: an empty or short highest-step file is not the run's end."""
     fam = tmp_path / "fam"

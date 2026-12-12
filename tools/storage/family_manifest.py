@@ -51,10 +51,12 @@ OPTIM = re.compile(r"optim_(\d+)\.pt")
 # loss=… at step N: saved PATH"); honoured ONLY in log files. Nothing else is ignored: "resumed from X", "loaded X",
 # "evaluated X; saved report" are references.
 OWN_LINE = re.compile(r"training\.checkpointing\]\s+(?:saved|new best[^:]*:\s*saved)\s")
-OWN_FILES = re.compile(r"progress\.jsonl|best\.json|args\.yaml|config\.json|results\.json|telemetry\.jsonl|checkpoint_\d+\.json|train[A-Za-z0-9_.\-]*\.log")
+OWN_FILES = re.compile(r"progress\.jsonl|args\.yaml|config\.json|telemetry\.jsonl|checkpoint_\d+\.json|train[A-Za-z0-9_.\-]*\.log")
+TRAIN_LOG = re.compile(r"train[A-Za-z0-9_.\-]*\.log")
 # listings made by storage audits themselves: naming a file there is not a dependency. By NAME, never by size.
-INVENTORY_NAME = re.compile(r"(audit_inventory.*|prune_manifest.*|family_manifest_.*|r9_manifest_.*|manifest_all_.*|raw_.*_(largest_files|run_inventory|du_depth\d).*|weights|classified|levers|groups|group_.*"
-                            r"|manifest_m\d.*|compare_m\d.*|du_d\d.*|dryrun_all|inventory_50mb|refs)\.(json|jsonl|tsv|txt)")      # fullmatch on the file name
+INVENTORY_NAME = re.compile(r"(audit_inventory.*|prune_manifest.*|family_manifest_.*|r9_manifest_.*|manifest_all_.*|raw_.*_(largest_files|run_inventory|du_depth\d).*"
+                            r"|manifest_m\d.*|compare_m\d.*|du_d\d.*|dryrun_all|inventory_50mb)\.(json|jsonl|tsv|txt)")      # fullmatch on the file name
+INVENTORY_DIR = re.compile(r"/storage_audit_\d+(/|$)")                # everything a storage audit wrote in its own directory
 GENERIC = {"run", "runs", "train", "ckpt", "ckpts", "checkpoints", "checkpoint", "out", "output", "model", "models"}
 MAX_RECORD_BYTES = 64 << 20
 
@@ -91,13 +93,14 @@ def references(roots: list[str], max_bytes: int = MAX_RECORD_BYTES) -> tuple[dic
     notes: {"inventories": [...], "too_large": [...], "link_targets": [...]} — everything left out is named, and the
     real paths of symbolic links found under the roots (a link to a checkpoint keeps it)."""
     found: dict[str, list[str]] = {}
-    notes = {"inventories": [], "too_large": [], "link_targets": []}
+    notes = {"inventories": [], "too_large": [], "link_targets": [], "linked_directories_not_walked": []}
     targets = set()
     for root in roots:
         for d, dirs, files in os.walk(root):
             for x in dirs:
                 if os.path.islink(os.path.join(d, x)):
                     targets.add(os.path.realpath(os.path.join(d, x)))
+                    notes["linked_directories_not_walked"].append(os.path.join(d, x))     # its records are NOT read: named, so that the omission is visible
             dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not os.path.islink(os.path.join(d, x))]
             for f in files:
                 p = os.path.join(d, f)
@@ -107,7 +110,7 @@ def references(roots: list[str], max_bytes: int = MAX_RECORD_BYTES) -> tuple[dic
                         continue
                 if not f.endswith(TEXT_EXT):
                     continue
-                if INVENTORY_NAME.fullmatch(f):
+                if INVENTORY_NAME.fullmatch(f) or INVENTORY_DIR.search(d):
                     notes["inventories"].append(p); continue
                 try:
                     if os.path.getsize(p) > max_bytes:
@@ -148,9 +151,9 @@ def tail_key(path: str):
 
 def own_record(record: str, run_dir: str) -> bool:
     """A record that is the run's own bookkeeping: one of the trainer's known files directly in the run directory, or
-    anything in its `logs/`. An evaluation or a selection file that somebody put in the run directory is NOT."""
-    d = os.path.dirname(record)
-    return (d == run_dir and bool(OWN_FILES.fullmatch(os.path.basename(record)))) or d == os.path.join(run_dir, "logs")
+    a trainer log in its `logs/`. An evaluation, a selection or a best / results file that sits there is NOT."""
+    d, n = os.path.dirname(record), os.path.basename(record)
+    return (d == run_dir and bool(OWN_FILES.fullmatch(n))) or (d == os.path.join(run_dir, "logs") and bool(TRAIN_LOG.fullmatch(n)))
 
 
 def decide(files: list[dict], refs: dict, milestones: list[str] | None = None, link_targets: set | None = None) -> list[dict]:
@@ -172,8 +175,7 @@ def decide(files: list[dict], refs: dict, milestones: list[str] | None = None, l
         cks = [f for f in fs if CKPT.fullmatch(os.path.basename(f["path"]))]
         # a checkpoint counts only if it is not a stub: a crash in the middle of a save leaves an empty or short file
         # with the highest step, and it must not make the last GOOD checkpoint look intermediate
-        sizes = sorted(f["bytes"] for f in cks)
-        floor = 0.5 * sizes[len(sizes) // 2] if sizes else 0
+        floor = 0.9 * max((f["bytes"] for f in cks), default=0)        # the checkpoints of one run have one size: a file under 90 % of the largest is not whole
         full = [f for f in cks if f["bytes"] > 0 and f["bytes"] >= floor]
         stubs = {f["path"] for f in cks} - {f["path"] for f in full}
         step_of = lambda f: int(CKPT.fullmatch(os.path.basename(f["path"])).group(1))   # noqa: E731
@@ -254,7 +256,8 @@ def main(argv: list[str]) -> int:
         scanned[name], t = weights_under(d, int(min_mb * 2**20))
         targets |= t
     body = {"schema": "upb-family-manifest/3", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "host": platform.node(), "reference_roots": roots, "mentions": len(refs),
-            "records_left_out_as_storage_listings": notes["inventories"], "records_too_large_or_unreadable": notes["too_large"], "symlink_targets": len(targets), "milestones": keep, "families": {}}
+            "records_left_out_as_storage_listings": notes["inventories"], "records_too_large_or_unreadable": notes["too_large"],
+            "linked_directories_not_walked": notes["linked_directories_not_walked"], "symlink_targets": len(targets), "milestones": keep, "families": {}}
     matched = set()
     for name, d in fams:
         files = decide(scanned[name], refs, keep, targets)
@@ -267,8 +270,10 @@ def main(argv: list[str]) -> int:
     print(f"records left out as storage listings: {len(notes['inventories'])}; too large or unreadable: {len(notes['too_large'])}; milestones without a file here: {len(body['milestones_without_a_file'])}")
     for p in notes["too_large"]:
         print("  NOT READ:", p)
-    for p in notes["inventories"][:40]:
+    for p in notes["inventories"]:
         print("  left out as a storage listing:", p)
+    for p in notes["linked_directories_not_walked"]:
+        print("  LINKED DIRECTORY NOT WALKED (its records were not read):", p)
     for m in body["milestones_without_a_file"]:
         print("  milestone without a file here:", m)
     for name, fam in body["families"].items():

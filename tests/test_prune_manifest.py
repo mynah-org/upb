@@ -104,7 +104,7 @@ def test_every_stop_condition_stops_the_removal(tmp_path, case, monkeypatch):
     elif case == "live_run_dir_no_slash":
         q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": "python eval.py --run-dir $STAGE/fam/a/run --step 500"}])); why = "named by a live queue entry (the file or its run)"
     elif case == "live_two_components":
-        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "run_dir": "/elsewhere/a/run"}])); why = "named by a live queue entry (the file or its run)"
+        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "cwd": "$STAGE/fam/a/run"}])); why = "named by a live queue entry (the file or its run)"
     elif case == "live_failed_entry":
         q.write_text(json.dumps([{"id": "x", "status": "FAILED", "command": f"eval {target}"}])); why = "the family's tree is in use by queue entries that have not passed"       # a failed entry can be retried
     elif case == "live_unknown_status":
@@ -186,7 +186,7 @@ def test_a_different_set_of_the_same_count_and_size_is_not_the_approved_set(tmp_
             for s in (100, 200):
                 x = fam / run / "run" / f"checkpoint_{s:08d}.pt"; x.parent.mkdir(parents=True, exist_ok=True); x.write_bytes(b"z" * 777)
     fam, man, q, auth, tmp = setup(tmp_path, extra, reasons=("intermediate",))
-    busy = lambda run: json.dumps([{"id": "x", "status": "RUNNING", "command": f"eval --run-dir /s/{run}/run"}] + [{"id": n, "status": "RUNNING", "command": f"x /s/{n}/run"} for n in ("a", "b")])   # noqa: E731
+    busy = lambda run: json.dumps([{"id": "x", "status": "RUNNING", "command": f"eval --run-dir $S/fam/{run}/run"}] + [{"id": n, "status": "RUNNING", "command": f"x $S/fam/{n}/run"} for n in ("a", "b")])   # noqa: E731
     q.write_text(busy("p"))
     dry, signed = approve(man, auth, q)
     assert [os.path.relpath(r["path"], fam) for r in dry["would_remove"]] == ["r/run/checkpoint_00000100.pt"]
@@ -194,6 +194,34 @@ def test_a_different_set_of_the_same_count_and_size_is_not_the_approved_set(tmp_
     with pytest.raises(SystemExit):
         L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
     assert (fam / "p" / "run" / "checkpoint_00000100.pt").exists() and (fam / "r" / "run" / "checkpoint_00000100.pt").exists()
+
+
+@pytest.mark.parametrize("entry", ["cd $STAGE/TREE && python train.py", '{"cwd": "$HOME/x/TREE"}', "bash $STAGE/TREE/v3/run.sh R10-X", "python eval.py ROOT/c/run/checkpoint_1.pt", "eval ROOT"])
+def test_a_tree_named_through_a_variable_a_working_directory_or_without_a_slash_is_in_use(tmp_path, entry):
+    fam, man, q, auth, tmp = setup(tmp_path)
+    tree = "/".join(str(fam).split("/")[-2:])
+    q.write_text(json.dumps([{"id": "x", "status": "HELD", "command": entry.replace("TREE", tree).replace("ROOT", str(fam))}]))
+    dry, _ = approve(man, auth, q)
+    assert dry["would_remove_files"] == 0 and {s["why"] for s in dry["skipped"]} == {"the family's tree is in use by queue entries that have not passed"}
+    q.write_text(json.dumps([{"id": "x", "status": "HELD", "command": f"bash $STAGE/{tree}_old/run.sh; ls {fam}2"}]))          # a longer name is another tree
+    assert approve(man, auth, q)[0]["would_remove_files"] == 6
+
+
+def test_a_journal_that_cannot_be_written_stops_the_run_and_the_report_still_says_what_went(tmp_path, monkeypatch):
+    fam, man, q, auth, tmp = setup(tmp_path)
+    _, signed = approve(man, auth, q)
+    real_fsync, n = os.fsync, {"calls": 0}
+
+    def fsync(fd):
+        n["calls"] += 1
+        if n["calls"] >= 6:                                   # start, then (removing, removed) twice; the third file's tombstone cannot be written
+            raise OSError(28, "No space left on device")
+        return real_fsync(fd)
+    monkeypatch.setattr(L.os, "fsync", fsync)
+    rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    monkeypatch.undo()
+    assert rep["journal_failed"] and len(rep["removed"]) == 2 and len(names(fam)) == 11 - 2          # nothing is removed without its tombstone, and the run stopped
+    assert all(not os.path.exists(r["path"]) for r in rep["removed"])
 
 
 def test_an_error_on_one_file_is_recorded_and_the_journal_keeps_what_was_removed_before_it(tmp_path):

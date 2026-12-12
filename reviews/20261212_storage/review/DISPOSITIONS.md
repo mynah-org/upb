@@ -43,3 +43,13 @@ and the owner's approval of the dry-run output per machine.
 
 Reviewer's operational advice adopted: execute only when the queue runner is idle for the tree concerned; never on
 an active campaign tree (now enforced by `tree_in_use`).
+
+## Third round (Neon high): NO-GO with an exact list of five changes — all applied
+
+| change asked | disposition |
+|---|---|
+| stub rule from the LARGEST checkpoint of the run (a 60 % partial write, one good file beside two stubs) | PATCHED: a checkpoint under 90 % of the run's largest is not whole — kept as unknown, never the end. Tests |
+| `best.json` / `results.json` and non-trainer files under `logs/` are references | PATCHED: the run's own records are only the trainer's bookkeeping files and its `train*.log`. Tests |
+| policy and tree matching: protect the current campaign tree; match a tree and a run directory through `$STAGE`, `$HOME`, a working directory, without a trailing slash, `runs/<name>` | PATCHED: `upb_native_r9` and `gap_cycle_*` are protected as a whole in the policy while the campaign runs; boundary matching of the root, its resolved and `~` forms and its last two components; run directories by their identifying end. Tests |
+| a journal that cannot be written: stop, do not hit the end line, always return the report; no re-reading per file in the pre-pass | PATCHED: nothing is removed without its tombstone; the run stops and the report says what went. Test with a failing sync |
+| listing names: no generic names; print everything; name linked directories that were not walked | PATCHED: listings are this audit's own file names or anything under a `storage_audit_<date>` directory; all printed; linked directories recorded and printed. Tests |
