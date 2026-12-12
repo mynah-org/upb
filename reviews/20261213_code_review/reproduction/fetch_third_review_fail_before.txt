@@ -1,0 +1,15 @@
+tests/test_nc1_fetch.py run against experiments/nc1/fetch.sh as it was at commit 759c203 (development machine,
+BSD userland): 8 failed, 9 passed. With the rewritten helper: 17 passed.
+Failing on the old helper:
+  test_a_complete_transfer_is_published_with_its_manifest[plain|errexit]        (no manifest existed; and the old
+      byte count needs GNU `find -printf`, absent here: the old helper refuses every transfer on this userland)
+  test_a_bad_transfer_publishes_nothing_and_is_set_aside[truncate-plain|errexit] (quarantine name without the pid /
+      platform artefact of the same `find -printf`; NOT evidence of the awk rounding, which needs a non-GNU awk and
+      a total above its exact range)
+  test_a_bad_transfer_publishes_nothing_and_is_set_aside[flip-plain|errexit]     (same files and sizes, one byte
+      differs: the old count-and-bytes comparison cannot see it BY DESIGN on any platform)
+  test_a_bad_transfer_publishes_nothing_and_is_set_aside[nosums-plain|errexit]
+Read with care: only the `flip` case is a platform-independent demonstration. The errexit abort described by the
+reviewer (a failed `ssh | tar` ending the caller before the quarantine) did not reproduce in these tests because
+the test caller invokes the function on the left of `||`, where bash suspends errexit; the rewritten helper no
+longer depends on that.
