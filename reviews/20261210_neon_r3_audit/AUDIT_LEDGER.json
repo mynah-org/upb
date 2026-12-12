@@ -23,7 +23,7 @@
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
   "repo_commit": "06beb6c",
-  "repo_tree_digest": "343b5d2c4a18e17b5f7077bc704fde2b31592bd386498e2437b190d4bb26d001"
+  "repo_tree_digest": "b4a0e617917d6a9791dee569fb163972f678c2e0e275b96175197027d7cd41be"
  },
  "revisions": {
   "r4": {
@@ -10301,6 +10301,46 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "docs/RELEASE_REGISTRY.md is the list of what is public; it is checked against the hub before any new tag is proposed.",
+   "auto_verify": []
+  },
+  {
+   "id": "D12-15",
+   "source": "day of 2026-12-12: readout sections 21-23, storage recovery, standalone validation (reviews/20261212_storage/, reviews/20261212_standalone/)",
+   "source_ref": "independent deep review (Neon, part A, section 5)",
+   "severity": "HIGH",
+   "class": "evaluation tooling",
+   "description": "The calibrated two-class identity rule gave the value 0 to a token whose two symbols were both below the extraction floor, so it passed any threshold below zero, and a two-class rule cannot see a third sound: the seen arm's q was reported judged q in 0.70 of the tokens and the joint holdout's seed 2 above the flat arm.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Confirmed in the code and the numbers. A token without the positive symbol is never positive; a one-against-the-rest rule is calibrated the same way (validated for q and z). Corrected readings: seen q 0.35; seed 2 of the joint holdout at the flat level (30 against 31). Readout section 27 withdraws the earlier correction.",
+   "patch": "ea484dd",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Identity statements use the one-against-the-rest rule; a codec (copy-synthesis) condition is still missing.",
+   "auto_verify": []
+  },
+  {
+   "id": "D12-16",
+   "source": "day of 2026-12-12: readout sections 21-23, storage recovery, standalone validation (reviews/20261212_storage/, reviews/20261212_standalone/)",
+   "source_ref": "independent deep review (Neon, part A, section 3)",
+   "severity": "HIGH",
+   "class": "training objective",
+   "description": "The twin-margin term of the acquisition objective backpropagates through the plain twin's branch without a detach or an anchor: the margin can be met by raising the plain twin's error. Observed with it: plain k decoded as a voiced stop (26 of 73) and plain h no longer decoded h (0 of 31) in the seen arm.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Confirmed by reading objective3 (both branches carry gradients; the anchor term covers replay rows only). Not corrected: a change of the objective is a new trainer revision with its own smoke, review and stage.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Plain twins (decoded identity and false alarms) are reported for every arm; the corrected term is the first proposed experiment of the next session.",
    "auto_verify": []
   }
  ]
