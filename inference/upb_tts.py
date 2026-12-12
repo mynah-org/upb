@@ -130,6 +130,8 @@ class UPBTTS:
                 z_all = out[:, -1].float()
                 z = (z_all[1:2] + cfg * (z_all[0:1] - z_all[1:2])) if use_cfg else z_all[0:1]
                 noise = (temp ** 0.5) * torch.randn(1, fl.ldim, device=dev, dtype=z.dtype)
+                if dtype != z.dtype:                             # reduced-precision backbone: guidance in float32, heads in the backbone's type
+                    z, noise = z.to(dtype), noise.to(dtype)
                 latent = decode(partial(fl.flow_net, z), noise, n_steps)
                 eos_val = float(fl.out_eos(z).squeeze().item())
                 if eos_val > eos_threshold and countdown < 0:

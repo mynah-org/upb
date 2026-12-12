@@ -42,6 +42,13 @@ def main(a):
         tts = UPBTTS.load(release, foundation, device="cuda", dtype=dtype)
         load_s = time.perf_counter() - t0
         rows_out = []
+        try:
+            probe = rows[recs[0]["filename"]]
+            tts.synthesize(recs[0]["ipa"], tts.voice(probe["prompt_audio"]), recs[0].get("requested_lang"), max_frames=8)
+        except Exception as e:                                   # a precision that does not run is a result, not a crash of the whole check
+            per[dtype] = {"status": "FAILED", "error": f"{type(e).__name__}: {e}"[:400]}
+            del tts
+            continue
         for i, r in enumerate(recs):
             row = rows[r["filename"]]
             voice = tts.voice(row["prompt_audio"], seconds=float(eff.get("voice_sec", 5.0)))
@@ -57,7 +64,7 @@ def main(a):
                              "seconds_total": info["seconds_total"], "seconds_to_first_frame": info["seconds_to_first_frame"], "real_time_factor": info["real_time_factor"],
                              "warmup": i == 0})
         timed = [x for x in rows_out if not x["warmup"] and x["real_time_factor"]]
-        per[dtype] = {"load_seconds": load_s, "peak_gpu_memory_gib": torch.cuda.max_memory_allocated() / 2 ** 30,
+        per[dtype] = {"status": "COMPLETE", "load_seconds": load_s, "peak_gpu_memory_gib": torch.cuda.max_memory_allocated() / 2 ** 30,
                       "identical_pcm16": sum(x["identical_pcm16"] for x in rows_out), "same_frame_count": sum(x["frames"] == x["evaluator_frames"] for x in rows_out),
                       "same_stop_decision": sum(x["hit_max_frames"] == x["evaluator_hit_max_frames"] for x in rows_out),
                       "median_real_time_factor": float(np.median([x["real_time_factor"] for x in timed])) if timed else None,
