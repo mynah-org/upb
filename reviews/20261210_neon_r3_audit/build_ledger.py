@@ -1294,6 +1294,18 @@ for _st in NIGHT5:
     EVIDENCE[f"ARM-COMMANDS-{_st}"] = {"kind": "record", "sources_bound": True, "path": f"runs/AUDIT-EVIDENCE/arm_commands_{_st}.json"}
     STAGE_EVIDENCE[_st] = [f"ARM-COMMANDS-{_st}"]
 
+# Next research cycle, stage 1 (docs/NEXT_CYCLE.md; PREPARED on 2026-12-12, nothing launched): arms launched from the
+# standalone checkout, whose acquisition trainer is revision 5 (the same bytes as the deployed v5/). The stage is
+# therefore bound to r5 and requires r5's worker tests and validation record (with the added options off, r5
+# reproduces r3: R5-VALIDATION). It has no arm-command record: the checks that record stood for (budget guard and
+# gate in every training command) are made by the standalone launchers themselves (D12-07), which also refuse a gate
+# whose stage is bound to another trainer revision than the checkout's (D12-11).
+NC1 = "NC1"
+STAGES += [NC1]
+STAGE_INCLUDES[NC1] = [R10, LATER]
+STAGE_REVISION[NC1] = "r5"
+STAGE_EVIDENCE[NC1] = ["TESTS-WORKER-R5", "R5-VALIDATION"]
+
 
 # Focused final review of the scientific implementations (reviews/20261211_afternoon/NEON_FOCUSED_FINAL.md; bundle
 # 133,815 bytes, 13 files, end marker confirmed). Read against the code before anything was changed.
@@ -1492,6 +1504,12 @@ add("D12-07", D12, "owner's instruction and own implementation", "HIGH", "safegu
     "PATCHED", [], "The standalone GPU launchers run the campaign's guard themselves over campaign and standalone queues of both machines with the owner's authorisation file (ceiling 0 on the command), and a training beyond a bounded smoke needs a passing gate result from the configured ledger. Validated on both workers: five refusals of five, nothing created. Not covered: the acceptance path of a gate for a new stage; an agent with a shell can still call the trainer directly (the launchers are a checked path, not an access control).", "ece6d34")
 add("D12-08", D12, "own discovery (contract validation)", "MEDIUM", "evaluation tooling", "The two workers hold different revisions of the Kabyle probe scorer and machine 2's earlier token exports hold no per-token records, so scoring parity with the previous path can be shown on machine 1 only (52 of 52 tokens identical there).",
     "CONFIRMED", [], "Recorded; the standalone scorer is machine 1's pinned revision on both workers.", mitigation="Panel readouts stay on machine 1 until a scorer identity check passes on machine 2 (OWN-41).")
+add("D12-09", D12, "own discovery (joint identity reading)", "HIGH", "scientific claim", "Marking alone overstated two results of the day: read jointly with the decoded base, the joint-holdout hybrid's held-out z-emphatic is at the flat arm's level in one of three acquisition seeds (25 against 26 of 150), and relational parent 2's marking gain comes with the base lost (15 marked and decoded as z against its parent's 32).",
+    "CONFIRMED", [], "Recorded as failed predictions in the readout (section 24); the marking verdicts are kept as written and the joint counts appended. Exploratory decode, no intervals.", mitigation="Every arm is reported as marking AND base identity jointly; a calibrated identity rule is still missing.")
+add("D12-10", D12, "own discovery (joint identity reading)", "HIGH", "evaluation tooling", "The q|k probe marks 338 of 433 q tokens of the seen arm, but the phone recogniser decodes q in 27 of them (p in 121, k in 113; real recordings 33 of 54) and the arm's plain k twins are decoded as a voiced stop as often as k: the probe's q marking is not an established q.",
+    "CONFIRMED", [], "Recorded (section 24). The seen arm's q capability is UNVERIFIED and the held-out comparison is against an unverified reference.", mitigation="Listening check and a place measurement on the seen arm; a calibration case for the q|k cell before it decides anything.")
+add("D12-11", D12, "own discovery (gate acceptance path)", "HIGH", "safeguards", "The standalone launcher trains with the checkout's acquisition trainer, which is revision 5, while its header said revision 3 and its gate check accepted a passing gate of ANY stage: a gate that vouches for the revision-3 sources could release a training by other sources.",
+    "PATCHED", [], "The launcher's gate check now reads the stage's trainer revision from the ledger and compares the pinned source list with the checkout's trainer files; a gate of a stage bound to another revision is refused. Stage NC1 (next cycle, bound to revision 5) added. Validation: queue entries of the gated set on the workers (docs/STANDALONE.md).", "06beb6c", mitigation="New arms are trained by revision 5 with the added options off; R5-VALIDATION states that this reproduces revision 3, on one parent.")
 
 
 def _tool():

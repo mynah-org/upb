@@ -22,7 +22,7 @@
  "final_revision": {
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
-  "repo_commit": "53fbaae",
+  "repo_commit": "06beb6c",
   "repo_tree_digest": "fe6a08151722ac77b6cd89af0bcd490ad2d4f05cb72d902daa063bb13f7c3d70"
  },
  "revisions": {
@@ -37,7 +37,8 @@
  },
  "stage_revision": {
   "C4_DONOR": "r4",
-  "C6ZA": "r5"
+  "C6ZA": "r5",
+  "NC1": "r5"
  },
  "stages": [
   "R10_RELEASE",
@@ -70,7 +71,8 @@
   "XZS",
   "RELS",
   "RELT",
-  "P2H"
+  "P2H",
+  "NC1"
  ],
  "stage_includes": {
   "C1": [
@@ -178,6 +180,10 @@
    "LATER_ARMS"
   ],
   "P2H": [
+   "R10_RELEASE",
+   "LATER_ARMS"
+  ],
+  "NC1": [
    "R10_RELEASE",
    "LATER_ARMS"
   ]
@@ -299,6 +305,10 @@
   ],
   "P2H": [
    "ARM-COMMANDS-P2H"
+  ],
+  "NC1": [
+   "TESTS-WORKER-R5",
+   "R5-VALIDATION"
   ]
  },
  "evidence_by_worker": {
@@ -10168,6 +10178,66 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "Panel readouts stay on machine 1 until a scorer identity check passes on machine 2 (OWN-41).",
+   "auto_verify": []
+  },
+  {
+   "id": "D12-09",
+   "source": "day of 2026-12-12: readout sections 21-23, storage recovery, standalone validation (reviews/20261212_storage/, reviews/20261212_standalone/)",
+   "source_ref": "own discovery (joint identity reading)",
+   "severity": "HIGH",
+   "class": "scientific claim",
+   "description": "Marking alone overstated two results of the day: read jointly with the decoded base, the joint-holdout hybrid's held-out z-emphatic is at the flat arm's level in one of three acquisition seeds (25 against 26 of 150), and relational parent 2's marking gain comes with the base lost (15 marked and decoded as z against its parent's 32).",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Recorded as failed predictions in the readout (section 24); the marking verdicts are kept as written and the joint counts appended. Exploratory decode, no intervals.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Every arm is reported as marking AND base identity jointly; a calibrated identity rule is still missing.",
+   "auto_verify": []
+  },
+  {
+   "id": "D12-10",
+   "source": "day of 2026-12-12: readout sections 21-23, storage recovery, standalone validation (reviews/20261212_storage/, reviews/20261212_standalone/)",
+   "source_ref": "own discovery (joint identity reading)",
+   "severity": "HIGH",
+   "class": "evaluation tooling",
+   "description": "The q|k probe marks 338 of 433 q tokens of the seen arm, but the phone recogniser decodes q in 27 of them (p in 121, k in 113; real recordings 33 of 54) and the arm's plain k twins are decoded as a voiced stop as often as k: the probe's q marking is not an established q.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Recorded (section 24). The seen arm's q capability is UNVERIFIED and the held-out comparison is against an unverified reference.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Listening check and a place measurement on the seen arm; a calibration case for the q|k cell before it decides anything.",
+   "auto_verify": []
+  },
+  {
+   "id": "D12-11",
+   "source": "day of 2026-12-12: readout sections 21-23, storage recovery, standalone validation (reviews/20261212_storage/, reviews/20261212_standalone/)",
+   "source_ref": "own discovery (gate acceptance path)",
+   "severity": "HIGH",
+   "class": "safeguards",
+   "description": "The standalone launcher trains with the checkout's acquisition trainer, which is revision 5, while its header said revision 3 and its gate check accepted a passing gate of ANY stage: a gate that vouches for the revision-3 sources could release a training by other sources.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "The launcher's gate check now reads the stage's trainer revision from the ledger and compares the pinned source list with the checkout's trainer files; a gate of a stage bound to another revision is refused. Stage NC1 (next cycle, bound to revision 5) added. Validation: queue entries of the gated set on the workers (docs/STANDALONE.md).",
+   "patch": "06beb6c",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "New arms are trained by revision 5 with the added options off; R5-VALIDATION states that this reproduces revision 3, on one parent.",
    "auto_verify": []
   }
  ]
