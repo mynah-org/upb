@@ -104,8 +104,11 @@ Not committed: `tools/release/prepublish_check.py` with its tests (reviewed, cor
   `9b5a4a29…97b4`) and stays so while chains run: installing the new one changes the hash every gate checks. PATCHED is
   not VERIFIED; review status per component: `docs/REVIEW_STATUS.md` (launchers: patched twice, re-review pending —
   results launched through them are valid as runs, PROVISIONAL as far as the guards' guarantees go).
-- STIT used by UPB today: `main` @ `66eb14b` (selector 4, identity 3), installed on worker 2 as
-  `~/upb-runtime/stit/current`; historical readouts `ff68d3d`.
+- STIT: the code of this checkout needs STIT `main` @ `fac6630` (selector 5, identity 3, `stit.receipt` 1 —
+  `experiments/s1/build_dose.py` imports the receipt; checked from fresh clones of both repositories on
+  2026-12-12). INSTALLED on the workers and used by every result so far: worker 2 `~/upb-runtime/stit/current` =
+  `66eb14b` (selector 4; all selections ran there), worker 1 = `986d853` (no consumer); historical readouts
+  `ff68d3d`. The workers' pin is NOT moved while chains run; `fac6630` is installed with the next deployment.
 - **Budget: ceiling 140 GPU-hours** (owner, 2026-12-12 evening; indicative 30 Track S / 24 Track R / 6 reserve).
   Guard at 21:06 UTC: 81.1 used, 58.9 remain. Read it on a worker with
   `cd ~/upb && . standalone/env.sh && python3 standalone/budget.py 0 /tmp/b.json`.
