@@ -1,30 +1,38 @@
 #!/usr/bin/env python3
 """Keeper of one standalone queue worker (cron, every 10 minutes; runs on the worker, needs no other machine).
 
-It starts the queue worker when, and only when, all of this holds; otherwise it does nothing and says why:
+It starts the queue worker when, and only when, ALL of this holds; otherwise it does nothing and says why:
   1. no other keeper is running (non-blocking flock on <runtime>/keeper.lock);
-  2. no stop file exists: <runtime>/KEEPER_STOP (this queue) or <upb-runtime>/KEEPER_STOP (the machine) — a manual
-     stop, pause or maintenance state is a file somebody created, and only that person removes it;
-  3. no queue worker holds <queue>.worker.lock (the worker's own singleton lock: a healthy worker is never touched);
-  4. no tmux session of the worker exists (a session without the lock is a worker starting or stopping: wait);
-  5. the queue file parses and no entry is RUNNING. An entry left RUNNING by a dead worker is an ORPHAN: this tool
-     never decides what happened to it (experiments/r9/qrecover.py and qstale.py do, by a person or a reviewed
-     rule) and never starts a worker beside it — whether its job is still alive or not;
-  6. the queue holds an entry the worker would admit now (queue_worker.admission on a copy, after the dependency
-     pass; HELD is never admissible; nothing is written to the queue);
-  7. the disk has the free space the launchers require (UPB_MIN_FREE_GB);
-  8. the start budget is not used up: at most MAX_STARTS starts within WINDOW_S while no entry reached a final
-     status in between (a worker that dies at once is not restarted for ever).
+  2. no stop file exists: <runtime>/KEEPER_STOP (this queue) or the machine-wide one (--machine-stop, default
+     <runtime>/../../KEEPER_STOP). A manual stop, pause or maintenance state is a file somebody created, and only
+     that person removes it. It is looked at again immediately before the start;
+  3. nobody holds the worker's singleton locks (<runtime>/worker.lock, <queue>.worker.lock). The locks are READ in
+     /proc/locks, never taken: a probe that takes the lock can make a worker that is just starting refuse itself;
+  4. no tmux session of the worker exists (a session without the lock is a worker starting or stopping: wait; after
+     WAIT_LIMIT_S of that it is reported, not acted on);
+  5. no job of the lane is alive without its worker (experiments/r9/qlive.py: job lock, control group, process group
+     of the last child) and the worker's last heartbeat does not say RUNNING;
+  6. the queue file parses and no entry is RUNNING. An entry left RUNNING by a dead worker is an ORPHAN: this tool
+     never decides what happened to it (experiments/r9/qrecover.py and qstale.py do) and never starts beside it;
+  7. the queue holds an entry the worker would admit now (queue_worker's own dependency pass and admission, on a
+     copy, from the repository's directory as the worker runs; HELD is never admissible; the queue is not written);
+  8. the disk has the free space the launchers require (the smaller of the runtime's and the queue's file systems);
+  9. the start budget is not used up: at most MAX_STARTS starts while no entry COMPLETED A RUN in between (the
+     set of (id, run_id) of entries that ran; a BLOCKED entry, a removed entry or a retry is not progress). There
+     is no time window: after the third start without progress the keeper stays in attention until an entry
+     completes a run or a person removes keeper_state.json.
 The keeper never edits the queue, never kills, never runs an entry and never accounts GPU time: the worker and the
-launchers' own guards (gate, budget, disk, dependencies) stay the only path to a job. Any doubt = no start.
-Every decision other than "healthy" / "nothing to do" is appended to <runtime>/keeper_decisions.jsonl; a decision
-that needs a person also writes <runtime>/KEEPER_ATTENTION (removed at the next healthy or started round).
-Disable: touch <runtime>/KEEPER_STOP. Uninstall: remove the cron line (docs/STANDALONE.md, "Keeper").
-usage: keeper.py --queue Q.json --runtime DIR --name NAME [--start-cmd CMD] [--min-free-gb N] [--dry-run]
-exit 0 always when the decision was taken (the decision is the output); 2 on a usage error."""
+launchers' own guards (gate, budget, disk, dependencies) stay the only path to a job. Any doubt, any error and any
+unreadable state = no start, and a record. Decisions other than "healthy" / "idle" are appended to
+<runtime>/keeper_decisions.jsonl; "attention" also writes <runtime>/KEEPER_ATTENTION, which only a "healthy" round
+removes (a start is not yet a healthy worker).
+Disable: touch <runtime>/KEEPER_STOP. Uninstall and cron line: docs/STANDALONE.md, "Keeper".
+usage: keeper.py --queue Q.json --runtime DIR --name NAME [--machine-stop FILE] [--start-cmd CMD] [--min-free-gb N] [--dry-run]
+exit 0 when a decision was taken (the decision is the output), 2 on a usage error."""
 import argparse
 import copy
 import fcntl
+import hashlib
 import json
 import os
 import shlex
@@ -34,104 +42,210 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "experiments" / "r9"))
+import qlive  # noqa: E402
 import queue_worker as QW  # noqa: E402
 
 MAX_STARTS = 3
-WINDOW_S = 3600.0
-FINAL = QW.TERMINAL | {"COMPLETE", "COMPLETE_EXPLORATORY", "COMPLETE_EXPLORATORY_NEGATIVE", "COMPLETE_NEGATIVE"}
+WAIT_LIMIT_S = 1200.0
+QUEUE_LOCK_WAIT_S = 10.0
+RAN = {"PASS", "FAIL", "INCONCLUSIVE", "FAILED", "SKIPPED", "COMPLETE", "COMPLETE_EXPLORATORY", "COMPLETE_EXPLORATORY_NEGATIVE", "COMPLETE_NEGATIVE"}
 
 
-def lock_free(path):
-    """True when nobody holds an exclusive flock on `path` (the lock is taken and released at once)."""
-    with open(path, "a+") as f:
-        try:
-            fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError:
-            return False
-        fcntl.flock(f.fileno(), fcntl.LOCK_UN)
-        return True
+def lock_held(path, proc_locks="/proc/locks"):
+    """True / False: does any process hold a flock on `path`; None when that cannot be known (the caller refuses).
+    Read-only: the lock itself is never requested."""
+    try:
+        st = os.stat(path)
+    except FileNotFoundError:
+        return False                                          # a lock file that does not exist is held by nobody
+    except OSError:
+        return None
+    try:
+        lines = open(proc_locks).read().splitlines()
+    except OSError:
+        return None
+    want = f"{os.major(st.st_dev):02x}:{os.minor(st.st_dev):02x}:{st.st_ino}"
+    for line in lines:
+        f = line.split()                                      # "1: FLOCK ADVISORY WRITE 1234 103:02:5678 0 EOF" ("->" marks a waiter)
+        if "FLOCK" in f and want in f:
+            return True
+    return False
 
 
 def session_exists(name):
     try:
         return subprocess.run(["tmux", "has-session", "-t", f"=upb-{name}"], capture_output=True, timeout=20).returncode == 0
     except (OSError, subprocess.SubprocessError):
-        return None                                           # unknown: the caller fails closed
+        return None                                           # unknown: the caller refuses
 
 
-def read_queue(path):
-    """-> (entries, None) or (None, reason). Read under the queue editors' lock, never written."""
+def read_queue(path, wait_s=QUEUE_LOCK_WAIT_S):
+    """-> (entries, None) or (None, reason). Read under the queue editors' lock (bounded wait), never written."""
     try:
-        with QW.QueueLock(path):
+        with open(str(Path(path).resolve()) + ".lock", "a+") as lf:
+            end = time.monotonic() + wait_s
+            while True:
+                try:
+                    fcntl.flock(lf.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB); break
+                except BlockingIOError:
+                    if time.monotonic() >= end:
+                        return None, f"the queue lock was not free within {wait_s:g} s"
+                    time.sleep(0.2)
             entries = QW.entries_of(QW.load_queue(path))
     except (OSError, ValueError, KeyError, TypeError) as e:
         return None, f"queue unreadable: {type(e).__name__}: {e}"
     if not isinstance(entries, list) or any(not isinstance(x, dict) or not isinstance(x.get("id"), str) for x in entries):
         return None, "queue malformed: entries must be objects with a string id"
-    ids = [x["id"] for x in entries]
-    if len(set(ids)) != len(ids):
+    if len({x["id"] for x in entries}) != len(entries):
         return None, "queue malformed: duplicate entry ids"
     return entries, None
 
 
 def admissible(entries):
-    """Id of the entry a worker would start now, or None. Works on a copy: the queue is not changed."""
+    """Id of the entry a worker would start now, or None. Works on a copy: neither the list nor the file changes."""
     q = copy.deepcopy(entries)
     QW.apply_reconciliation(q, None)
     entry, _ = QW.admission(q)
     return None if entry is None else entry["id"]
 
 
-def decide(args, now=None, session=session_exists, free_gb=None):
-    """-> (decision, detail). Pure apart from reading files; `start` is the only decision that leads to an action."""
-    now = time.time() if now is None else now
-    rt = Path(args.runtime)
-    for stop in (rt / "KEEPER_STOP", rt.parent.parent / "KEEPER_STOP"):
-        if stop.exists():
-            return "stopped", f"stop file {stop}"
-    if not lock_free(str(Path(args.queue).resolve()) + ".worker.lock") or not lock_free(rt / "worker.lock"):
-        return "healthy", "a queue worker holds the worker lock"
-    s = session(args.name)
-    if s is None:
-        return "attention", "tmux could not be asked whether the worker's session exists"
-    if s:
-        return "wait", f"session upb-{args.name} exists without the worker lock (starting or stopping)"
-    entries, err = read_queue(args.queue)
-    if err:
-        return "attention", err
-    orphans = [x["id"] for x in entries if x.get("status") == "RUNNING"]
-    if orphans:
-        return "attention", f"entries left RUNNING with no worker (orphans; resolve with qrecover.py / qstale.py): {orphans[:5]}"
-    try:
-        nxt = admissible(entries)
-    except Exception as e:                                    # an entry the admission code cannot read: no start
-        return "attention", f"admission failed: {type(e).__name__}: {e}"
-    if nxt is None:
-        return "idle", "no admissible entry"
-    free = shutil.disk_usage(rt).free / 2**30 if free_gb is None else free_gb
-    if free < args.min_free_gb:
-        return "attention", f"free space {free:.0f} GiB under the {args.min_free_gb:g} GiB line"
-    state = load_state(rt)
-    done = sum(1 for x in entries if x.get("status") in FINAL)
-    recent = [t for t, d in state.get("starts", []) if now - t < WINDOW_S and d == done]
-    if len(recent) >= MAX_STARTS:
-        return "attention", f"{len(recent)} starts in the last {WINDOW_S / 60:.0f} minutes and no entry finished: not started again"
-    return "start", nxt
+def progress(entries):
+    """Fingerprint of the runs that completed: changes only when an entry finishes a run (not on BLOCKED, HELD,
+    a removal that leaves the others, or a status edited by hand without a run)."""
+    ran = sorted((x["id"], str(x.get("run_id"))) for x in entries if x.get("status") in RAN and x.get("run_id"))
+    return hashlib.sha256(json.dumps(ran).encode()).hexdigest()[:16], len(ran)
 
 
 def load_state(rt):
+    """-> (state, None) or (None, reason). A missing file is an empty state; an unreadable or malformed one is NOT."""
+    p = Path(rt) / "keeper_state.json"
     try:
-        s = json.loads((Path(rt) / "keeper_state.json").read_text())
-        return s if isinstance(s, dict) and isinstance(s.get("starts", []), list) else {}
-    except (OSError, ValueError):
-        return {}
+        s = json.loads(p.read_text())
+    except FileNotFoundError:
+        return {"starts": []}, None
+    except (OSError, ValueError) as e:
+        return None, f"keeper_state.json unreadable ({type(e).__name__}): remove it by hand after looking at the worker"
+    ok = isinstance(s, dict) and isinstance(s.get("starts", []), list) and all(
+        isinstance(x, list) and len(x) == 3 and isinstance(x[0], (int, float)) and not isinstance(x[0], bool) and isinstance(x[1], str) and isinstance(x[2], int) for x in s.get("starts", []))
+    if not ok or not isinstance(s.get("wait_since", 0), (int, float)):
+        return None, "keeper_state.json malformed: remove it by hand after looking at the worker"
+    s.setdefault("starts", [])
+    return s, None
+
+
+def stop_file(args):
+    rt = Path(args.runtime).resolve()
+    for stop in (rt / "KEEPER_STOP", Path(args.machine_stop) if args.machine_stop else rt.parent.parent / "KEEPER_STOP"):
+        if stop.exists() or stop.is_symlink():                # a broken link is still somebody's stop
+            return str(stop)
+    return None
+
+
+def decide(args, now=None, session=session_exists, held=None, free_gb=None, alive=qlive.alive_reasons):
+    """-> (decision, detail, state, fingerprint). `start` is the only decision that leads to an action."""
+    now = time.time() if now is None else now
+    rt = Path(args.runtime).resolve()
+    if held is None:
+        def held(p):
+            return lock_held(p, getattr(args, "proc_locks", None) or "/proc/locks")
+    stop = stop_file(args)
+    if stop:
+        return "stopped", f"stop file {stop}", None, None
+    locks = [held(str(Path(args.queue).resolve()) + ".worker.lock"), held(str(rt / "worker.lock"))]
+    if any(h is None for h in locks):
+        return "attention", "the worker's locks could not be read (/proc/locks)", None, None
+    state, err = load_state(rt)
+    if any(locks):
+        if state is not None and state.get("wait_since"):
+            state["wait_since"] = 0; state["_dirty"] = True
+        return "healthy", "a queue worker holds the worker lock", state, None
+    if err:
+        return "attention", err, None, None
+    s = session(args.name)
+    if s is None:
+        return "attention", "tmux could not be asked whether the worker's session exists", state, None
+    if s:
+        since = state.get("wait_since") or now
+        if state.get("wait_since") != since:
+            state["wait_since"] = since; state["_dirty"] = True
+        if abs(now - since) >= WAIT_LIMIT_S:
+            return "attention", f"session upb-{args.name} has existed without the worker lock for {abs(now - since) / 60:.0f} minutes: look at it (nothing was started)", state, None
+        return "wait", f"session upb-{args.name} exists without the worker lock (starting or stopping)", state, None
+    if state.get("wait_since"):
+        state["wait_since"] = 0; state["_dirty"] = True
+    try:
+        living = alive(str(rt))
+    except Exception as e:
+        return "attention", f"the lane's jobs could not be checked: {type(e).__name__}: {e}", state, None
+    if living:
+        return "attention", f"a job of this lane is alive without its worker: {'; '.join(living)[:300]}", state, None
+    try:
+        hb = json.loads((rt / "heartbeat.json").read_text())
+        if not isinstance(hb, dict):
+            raise ValueError("not an object")
+    except FileNotFoundError:
+        hb = {}
+    except (OSError, ValueError) as e:
+        return "attention", f"heartbeat.json unreadable: {type(e).__name__}", state, None
+    if hb.get("state") == "RUNNING":
+        return "attention", f"the last heartbeat says a job was RUNNING ({hb.get('entry')}) when the worker went away: resolve it first", state, None
+    entries, err = read_queue(args.queue)
+    if err:
+        return "attention", err, state, None
+    orphans = [x["id"] for x in entries if x.get("status") == "RUNNING"]
+    if orphans:
+        return "attention", f"entries left RUNNING with no worker (orphans; resolve with qrecover.py / qstale.py): {orphans[:5]}", state, None
+    try:
+        nxt = admissible(entries)
+    except Exception as e:                                    # an entry the admission code cannot read: no start
+        return "attention", f"admission failed: {type(e).__name__}: {e}", state, None
+    if nxt is None:
+        return "idle", "no admissible entry", state, None
+    if free_gb is None:
+        try:
+            free_gb = min(shutil.disk_usage(p).free for p in (rt, Path(args.queue).resolve().parent)) / 2**30
+        except OSError as e:
+            return "attention", f"free space could not be read: {type(e).__name__}", state, None
+    if not free_gb >= args.min_free_gb:
+        return "attention", f"free space {free_gb:.0f} GiB under the {args.min_free_gb:g} GiB line", state, None
+    fp, _ = progress(entries)
+    same = [x for x in state["starts"] if x[1] == fp]
+    if len(same) >= MAX_STARTS:
+        return "attention", f"{len(same)} starts and no entry completed a run since: not started again (remove keeper_state.json to reset, after looking at the worker)", state, fp
+    return "start", nxt, state, fp
 
 
 def record(rt, decision, detail, now):
-    rt = Path(rt)
-    with open(rt / "keeper_decisions.jsonl", "a") as f:
+    with open(Path(rt) / "keeper_decisions.jsonl", "a") as f:
         f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "decision": decision, "detail": detail}, ensure_ascii=False) + "\n")
+
+
+def act(args, rt, now):
+    decision, detail, state, fp = decide(args, now)
+    dirty = state.pop("_dirty", False) if state is not None else False
+    if dirty and not args.dry_run and decision != "start":
+        QW.atomic_write(rt / "keeper_state.json", state)      # since when a session without a worker has been seen
+    if decision == "start" and not args.dry_run:
+        cmd = shlex.split(args.start_cmd) if args.start_cmd else ["bash", str(HERE / "start_worker.sh"), args.name]
+        state["starts"] = state["starts"][-50:] + [[now, fp, len(state["starts"])]]
+        QW.atomic_write(rt / "keeper_state.json", state)      # recorded BEFORE the start: a start that hangs or fails still counts
+        stop = stop_file(args)                                # a stop created while this round was deciding
+        if stop:
+            return "stopped", f"stop file {stop} appeared before the start (the attempt is counted)"
+        out = rt / "keeper_start.out"                         # a file, not a pipe: a worker that inherits a pipe would hold this round until it ends
+        try:
+            with open(out, "w") as o:
+                r = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=o, stderr=subprocess.STDOUT, timeout=120)
+            tail = out.read_text(errors="replace").strip()[-200:]
+        except (OSError, subprocess.SubprocessError) as e:
+            return "attention", f"start command failed: {type(e).__name__}: {e}"
+        if r.returncode != 0:
+            return "attention", f"start command exit {r.returncode}: {tail}"
+        return "start", f"next {detail}; {tail}"
+    return decision, detail
 
 
 def main(argv=None):
@@ -139,40 +253,39 @@ def main(argv=None):
     ap.add_argument("--queue", required=True)
     ap.add_argument("--runtime", required=True)
     ap.add_argument("--name", required=True)
+    ap.add_argument("--machine-stop", default=None, help="machine-wide stop file (default <runtime>/../../KEEPER_STOP)")
     ap.add_argument("--start-cmd", default=None, help="default: bash standalone/start_worker.sh NAME")
-    ap.add_argument("--min-free-gb", type=float, default=float(os.environ.get("UPB_MIN_FREE_GB", "100")))
+    ap.add_argument("--min-free-gb", default=os.environ.get("UPB_MIN_FREE_GB", "100"))
+    ap.add_argument("--proc-locks", default="/proc/locks", help="the kernel's lock table (tests give a file)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
-    rt = Path(args.runtime)
+    rt = Path(args.runtime).resolve()
     if not rt.is_dir() or not os.path.isfile(args.queue):
         print(f"keeper: {args.runtime} or {args.queue} does not exist: nothing is created here", file=sys.stderr)
         return 2
-    kl = open(rt / "keeper.lock", "a+")
-    try:
-        fcntl.flock(kl.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        return 0                                              # another keeper is deciding
     now = time.time()
-    decision, detail = decide(args, now)
-    att = rt / "KEEPER_ATTENTION"
-    if decision == "start" and not args.dry_run:
-        entries, _ = read_queue(args.queue)
-        done = sum(1 for x in entries or [] if x.get("status") in FINAL)
-        state = load_state(rt)
-        state["starts"] = [[t, d] for t, d in state.get("starts", []) if now - t < 24 * 3600][-50:] + [[now, done]]
-        QW.atomic_write(rt / "keeper_state.json", state)      # recorded BEFORE the start: a start that hangs still counts
-        cmd = shlex.split(args.start_cmd) if args.start_cmd else ["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "start_worker.sh"), args.name]
+    try:
+        kl = open(rt / "keeper.lock", "a+")
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=120, pass_fds=())
-            detail = f"next {detail}; start rc {r.returncode}: {(r.stdout + r.stderr).strip()[-200:]}"
-        except (OSError, subprocess.SubprocessError) as e:
-            decision, detail = "attention", f"start command failed: {type(e).__name__}: {e}"
-    if decision not in ("healthy", "idle"):
-        record(rt, decision + ("(dry-run)" if args.dry_run else ""), detail, now)
-    if decision == "attention":
-        att.write_text(detail + "\n")
-    elif decision in ("healthy", "start") and att.exists() and not args.dry_run:
-        att.unlink()
+            fcntl.flock(kl.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return 0                                          # another keeper is deciding
+        args.min_free_gb = float(args.min_free_gb)
+        os.chdir(HERE.parent)                                 # the worker's own directory: relative paths in entries mean the same
+        decision, detail = act(args, rt, now)
+    except Exception as e:                                    # nothing above may end in a start, or in a silent crash
+        decision, detail = "attention", f"keeper error: {type(e).__name__}: {e}"
+    try:
+        if decision not in ("healthy", "idle"):
+            record(rt, decision + ("(dry-run)" if args.dry_run else ""), detail, now)
+        att = rt / "KEEPER_ATTENTION"
+        if not args.dry_run:
+            if decision == "attention":
+                att.write_text(detail + "\n")
+            elif decision == "healthy":
+                att.unlink(missing_ok=True)
+    except OSError as e:
+        print(f"keeper: the decision could not be recorded: {type(e).__name__}: {e}", file=sys.stderr)
     print(f"{decision}: {detail}")
     return 0
 
