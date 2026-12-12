@@ -75,3 +75,16 @@ their commands; a standalone experiment entry must add them the same way).
   sha256 `62966c07…5042`), NOT run: the owner runs `bash ~/agent-cli/antigravity/install.sh` and signs in. Until then
   the supported route is the development machine: `agy -p "$(cat PROMPT.md)" --effort high` from a checkout there
   (`docs/agent-workflow.md`), with the review bundle sanitised.
+
+## Coordinator and provider fallback (read-only check, development machine, 2026-12-12)
+`tools/coordinator/run_agent.sh --mode read-only` with a self-contained handover task (registry, the "what is
+validated" section, this file): with the default providers Codex answered; with the first provider unavailable the
+wrapper fell through to Antigravity (Neon), which answered. Both named the anchor candidate, its alternative and
+control, the validated and unvalidated capabilities, the launch commands and an uncovered point correctly. Records:
+`reviews/20261212_standalone/coordinator/`. Not shown: write mode, an unattended loop, a turn on a worker (Codex's
+sandbox cannot start there; Antigravity is not installed there).
+
+## Listening pack of the day
+`tools/listening_lab/packs/day_20261212.py` → on worker 1 `$R9/listening_lab_packs/day_20261212/pack/` (same local
+server as the earlier packs): 29 cases × 13 columns, 175 cells of existing audio, selected by probe class with the
+failures included (rows marked by both arms, by one, by neither) on the zˤ, sˤ and q panels.

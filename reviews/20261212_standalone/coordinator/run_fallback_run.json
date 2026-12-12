@@ -1,0 +1,9 @@
+{
+ "schema": "upb-agent-run/2",
+ "status": "COMPLETE",
+ "failure_class": "OK",
+ "provider": "agy",
+ "mode": "read-only",
+ "repository_commit_after": "8c1bd3605e8f9506ae9b09ce182745656487b4a8",
+ "finished_utc": "2026-12-12T10:37:06Z"
+}

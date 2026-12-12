@@ -45,8 +45,8 @@ removal: `reviews/20261212_storage/operations/`. Legacy final checkpoints were r
 published finals, the Mixed references and every exported model are kept.
 
 ## Not yet done (in order)
-1. Listening pack with the night's successes and failures; regenerated report (PDF); base-consonant decoding of the
-   flat-XJ, relational and seed arms.
+1. Regenerated report (PDF) with sections 17-23; base-consonant decoding of the flat-XJ, relational and seed arms.
+   (The day listening pack is built: `docs/STANDALONE.md`, last section.)
 2. Standalone gaps: a full-length acquisition and the probe scoring stage from the checkout; budget guard and ledger
    gate inside standalone experiment entries; power-cut recovery of the standalone lane; guard counting the standalone
    queue.
