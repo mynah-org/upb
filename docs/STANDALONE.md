@@ -158,6 +158,12 @@ PATH, so the crontab's other jobs are untouched):
 */10 * * * * /bin/bash /ABSOLUTE/PATH/TO/CHECKOUT/standalone/keeper_cron.sh # upb-keeper-standalone
 ```
 With `--dry-run` after the script name it only records what it would do. Status of the installation: `STATE.md`.
+- Every command below assumes `. standalone/env.sh` was sourced in that shell (it sets `UPB_RUNTIME`).
+- **If the wrapper itself cannot run** (a bad argument, `env.sh` failing, no runtime directory) it writes the reason
+  to `${TMPDIR:-/tmp}/upb-keeper-cron.<user>.<name>.log` and exits 1: that file exists only after such an error.
+  The output of the last start command is `$UPB_RUNTIME/worker/standalone/keeper_start.out`.
+- `KEEPER_ATTENTION` stays through `start`, `wait` and `idle` rounds: only a round that finds a healthy worker
+  removes it. If the queue is simply empty afterwards, remove it by hand once the cause is understood.
 - **Read it**: `$UPB_RUNTIME/worker/standalone/keeper_cron.log` (one dated line per round), `keeper_decisions.jsonl`
   (every decision other than healthy / idle), `KEEPER_ATTENTION` (exists = a person must look; only a healthy
   round removes it).
@@ -166,10 +172,10 @@ With `--dry-run` after the script name it only records what it would do. Status 
   Resume: remove the file.
 - **After a worker died with a job**: the keeper reports attention and starts nothing. Confirm the job is dead
   (`python3 experiments/r9/qlive.py $UPB_RUNTIME/worker/standalone`), resolve the RUNNING entry
-  (`experiments/r9/qrecover.py` or `qstale.py`), THEN move `heartbeat.json` aside: the keeper does not clear a
+  (`experiments/r9/qrecover.py` or `qstale.py`), THEN `mv $UPB_RUNTIME/worker/standalone/heartbeat.json{,.aside_$(date -u +%Y%m%dT%H%M%SZ)}`: the keeper does not clear a
   heartbeat that says RUNNING.
 - **After three starts with no new completed run** it stops starting: look at `keeper.log` and the last run
-  directory, fix the cause, then move `keeper_state.json` aside.
+  directory, fix the cause, then `mv $UPB_RUNTIME/worker/standalone/keeper_state.json{,.aside_$(date -u +%Y%m%dT%H%M%SZ)}`.
 - **Uninstall**: `touch $UPB_RUNTIME/worker/standalone/KEEPER_STOP`; then
   `(crontab -l 2>/dev/null | grep -v '# upb-keeper-standalone' || true) | crontab -`; check `crontab -l`; keep
   `keeper_decisions.jsonl` and `keeper_cron.log` (they are records); remove the stop file last.

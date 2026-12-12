@@ -189,6 +189,10 @@ def test_low_or_unknown_disk_is_not_a_start(tmp_path, monkeypatch):
     monkeypatch.setattr(K.shutil, "disk_usage", usage)
     d = K.decide(a, session=lambda n: False, held=lambda p: False, alive=lambda r: [])
     assert d[0] == "attention" and "5 GiB" in d[1]
+    rtdir = str(Path(a.runtime).resolve())                                   # ... and the other way round: the runtime's is the short one
+    monkeypatch.setattr(K.shutil, "disk_usage", lambda p: SimpleNamespace(free=(7 if str(p) == rtdir else 500) * 2**30))
+    d = K.decide(a, session=lambda n: False, held=lambda p: False, alive=lambda r: [])
+    assert d[0] == "attention" and "7 GiB" in d[1]
 
 
 def test_the_start_budget_counts_new_completed_runs_only_and_has_no_window(tmp_path):
@@ -348,8 +352,20 @@ def test_a_session_without_a_worker_is_remembered_across_rounds_and_escalates(tm
     st["wait_since"] -= K.WAIT_LIMIT_S + 5; (rt / "keeper_state.json").write_text(json.dumps(st))   # as if the first round were 20 minutes ago
     r, marker = run(a, tmux_rc=0)
     assert dec(r).startswith("attention:") and (rt / "KEEPER_ATTENTION").exists() and not marker.exists()
+    r, marker = run(a, "--dry-run", tmux_rc=0)                               # a dry run of the same state records it and changes nothing
+    assert dec(r).startswith("attention:") and decisions(rt)[-1] == "attention(dry-run)"
+    assert json.loads((rt / "keeper_state.json").read_text()) == st
     r, marker = run(a, tmux_rc=1)                                            # the session is gone: the clock is reset and the work starts
     assert dec(r).startswith("start:") and json.loads((rt / "keeper_state.json").read_text())["wait_since"] == 0
+
+
+def test_a_healthy_round_resets_the_wait_clock_and_the_seen_runs_only_grow(tmp_path):
+    a, rt, qf = setup(tmp_path, [ran("a"), E("b")])
+    (rt / "keeper_state.json").write_text(json.dumps({"starts": [1.0], "seen": ["old-digest"], "wait_since": 5.0}))
+    d, _, st, _ = K.decide(a, now=100.0, session=lambda n: False, held=lambda p: True, free_gb=500, alive=lambda r: [])
+    assert d == "healthy" and st["wait_since"] == 0 and st["_dirty"]
+    d, _, st, _ = K.decide(a, now=100.0, session=lambda n: False, held=lambda p: False, free_gb=500, alive=lambda r: [])
+    assert d == "start" and st["starts"] == [] and set(st["seen"]) == {"old-digest", *K.completed([ran("a")])}   # union, nothing forgotten
 
 
 def test_relative_paths_keep_their_meaning_after_the_change_of_directory(tmp_path):
@@ -357,11 +373,15 @@ def test_relative_paths_keep_their_meaning_after_the_change_of_directory(tmp_pat
     (tmp_path / "upb-runtime" / "KEEPER_STOP").write_text("x")
     base = tmp_path / "upb-runtime"
     fake = rt.parent / "bin"; fake.mkdir(exist_ok=True); (fake / "tmux").write_text("#!/bin/sh\nexit 1\n"); (fake / "tmux").chmod(0o755)
-    (base / "table").write_text("")
+    lock = Path(str(qf.resolve()) + ".worker.lock"); lock.write_text(""); st = os.stat(lock)
+    (base / "table").write_text(f"1: FLOCK  ADVISORY  WRITE 77 {os.major(st.st_dev):02x}:{os.minor(st.st_dev):02x}:{st.st_ino} 0 EOF\n")
     cmd = [sys.executable, KEEPER, "--queue", "queues/standalone.json", "--runtime", "worker/standalone", "--name", "kt", "--min-free-gb", "0", "--proc-locks", "table", "--start-cmd", "true"]
     env = {**os.environ, "PATH": f"{fake}{os.pathsep}{os.environ['PATH']}"}
     r = subprocess.run(cmd + ["--machine-stop", "KEEPER_STOP"], capture_output=True, text=True, cwd=str(base), env=env)
     assert dec(r).startswith("stopped:"), r.stdout + r.stderr                # the relative stop file was found
+    r = subprocess.run(cmd + ["--machine-stop", "no_such_stop"], capture_output=True, text=True, cwd=str(base), env=env)
+    assert dec(r).startswith("healthy:"), r.stdout + r.stderr                # the relative lock table was read (it says the lock is held)
+    (base / "table").write_text("")
     r = subprocess.run(cmd + ["--machine-stop", "no_such_stop"], capture_output=True, text=True, cwd=str(base), env=env)
     assert dec(r).startswith("start:"), r.stdout + r.stderr
 
@@ -482,3 +502,54 @@ def test_linux_a_killed_worker_with_a_living_job_is_never_restarted_beside_it(tm
             os.killpg(hb["child_pid"], 9)
         except OSError:
             pass
+
+
+# --- the cron wrapper (third review of 2026-12-13) --------------------------------------------------------------------
+def cron(tmp, *args, break_env=False, queue=None):
+    """keeper_cron.sh in a copy of the checkout's standalone/ with a configuration pointing at a temporary runtime, a
+    python that records its arguments instead of running the keeper, and its own TMPDIR for the fallback log."""
+    co = tmp / "checkout"
+    if not co.exists():
+        (co / "standalone").mkdir(parents=True); (co / "config").mkdir()
+        for f in ("keeper_cron.sh", "env.sh"):
+            (co / "standalone" / f).write_text((ROOT / "standalone" / f).read_text())
+        rt = tmp / "rt"; (rt / "worker" / "standalone").mkdir(parents=True); (rt / "worker" / "other").mkdir()
+        fakepy = tmp / "fakepy"; fakepy.write_text('#!/bin/sh\necho "$(date -u +%FT%TZ) healthy: ARGS $*"\n'); fakepy.chmod(0o755)
+        (co / "config" / "local.env").write_text("\n".join(f"{k}={v}" for k, v in {
+            "UPB_PY": fakepy, "UPB_RUNTIME": rt, "UPB_FOUNDATION": rt, "UPB_HF_HOME": rt, "UPB_POCKET_ROOT": rt, "UPB_PHONEME_ROOT": rt,
+            "UPB_STAGE": rt, "UPB_STIT_HISTORICAL": rt, "UPB_MIN_FREE_GB": 0}.items()) + "\n")
+    if break_env:
+        (co / "config" / "local.env").unlink()
+    fb = tmp / "fallback"; fb.mkdir(exist_ok=True)
+    before = sorted(p.name for p in co.rglob("*"))
+    r = subprocess.run(["/bin/bash", str(co / "standalone" / "keeper_cron.sh"), *args], capture_output=True, text=True, cwd=str(tmp),
+                       env={"HOME": str(tmp), "TMPDIR": str(fb), "PATH": "/usr/bin:/bin"})
+    assert sorted(p.name for p in co.rglob("*")) == before, "the wrapper wrote inside the checkout"
+    log = tmp / "rt" / "worker"
+    return r, log, list(fb.iterdir())
+
+
+def test_cron_wrapper_runs_the_keeper_with_the_runtime_paths_and_writes_nothing_else(tmp_path):
+    r, log, fb = cron(tmp_path)
+    assert r.returncode == 0 and r.stdout == "" and r.stderr == "" and fb == []
+    line = (log / "standalone" / "keeper_cron.log").read_text()
+    assert "--queue" in line and "/queues/standalone.json" in line and "--name standalone" in line and "--machine-stop" in line and "--dry-run" not in line
+
+
+def test_cron_wrapper_takes_dry_run_in_any_position_and_one_name(tmp_path):
+    for args in (("--dry-run",), ("--dry-run", "other"), ("other", "--dry-run")):
+        r, log, fb = cron(tmp_path, *args)
+        name = "other" if "other" in args else "standalone"
+        assert r.returncode == 0 and fb == [], (args, r.stderr)
+        assert (log / name / "keeper_cron.log").read_text().splitlines()[-1].endswith("--dry-run"), args
+
+
+def test_cron_wrapper_refuses_what_it_does_not_understand_and_says_so_outside_the_checkout(tmp_path):
+    for args in (("--dryrun",), ("a", "b"), ("--dry-run", "x/y"), ("missing_queue",)):
+        r, log, fb = cron(tmp_path, *args)
+        assert r.returncode == 1 and len(fb) == 1 and "attention:" in fb[0].read_text(), (args, r.stdout, r.stderr)
+        assert not (log / "standalone" / "keeper_cron.log").exists()
+        for f in fb:
+            f.unlink()
+    r, log, fb = cron(tmp_path, break_env=True)
+    assert r.returncode == 1 and len(fb) == 1 and "env.sh failed" in fb[0].read_text() and "local.env" in fb[0].read_text()
