@@ -2,31 +2,35 @@
 """Retention manifest of a historical model family, file by file (read-only; standard library; metadata and small
 text files only — no weight, audio or dataset content is opened).
 
-A RUN is a directory that holds at least one `checkpoint_<step>.pt`. Every weight file of a run gets one decision:
+A RUN is a directory that holds at least one `checkpoint_<step>.pt` (exact name). Every weight file gets one decision:
 
-  KEEP    last           the checkpoint of the run's last step
-          best           best_checkpoint / best_model
-          export         model.safetensors and other exported inference weights
-          hardlinked     the inode has another name (a frozen model, a milestone, a candidate): removing this name
-                         would free nothing, and the other name shows that somebody selected it
-          referenced     a record OUTSIDE the run names the file (a child's configuration, a copy or resume step of a
-                         recipe, a queue entry, a script, a report, an evaluation): a parent or an evaluated checkpoint.
-                         The records are listed. Not counted: a trainer's own "saved / resumed" lines, and listings
-                         that name more than 60 weight files (audit inventories), which are reported apart.
-          unknown        any weight file whose name no rule knows — never proposed
-  REMOVE  optimizer_intermediate   optim_<step>.pt of a step that is not the last (useless without its checkpoint's
-                                   continuation; the run has moved on)
+  KEEP    milestone      named in the milestone file (published models and lineage boundaries of a training record)
+          symlink_target a symbolic link (anywhere under the family or the reference roots) points to it or to a
+                         directory above it
+          hardlinked     the inode has another name (a frozen model, a milestone, a candidate)
+          referenced     a record that is not the run's own names the file: a child's copy or resume step, a queue
+                         entry, a script, a report, an evaluation — the records are listed
+          last           the checkpoint of the run's highest step
+          newest         the most recently written checkpoint of the run when that is not the highest step
+          best / export  best_* and exported inference weights
+          unknown        any weight file whose name no rule knows (also best_checkpoint_<step>.pt and the like)
+  REMOVE  optimizer_intermediate   optim_<step>.pt of a step that is not the last
           optimizer_last           optim_<last>.pt / optimizer_last.pt: needed ONLY to resume this run exactly
-                                   (its own class: the owner decides per family whether continuation is plausible)
-          intermediate             checkpoint_<step>.pt that is not last, best, hardlinked or referenced
+          intermediate             checkpoint_<step>.pt that is none of the above
 
-References: every text file (configuration, script, log, report, manifest; at most 8 MB) under the reference roots is
-searched for names of weight files. An absolute name is one file. A relative name is resolved against the record's
-directory and — to stay on the safe side — against every weight file whose path ends with the same
-`<directory>/<file name>` (three components when the directory is a generic `run`, `train`, …); a bare file name
-never matches. A record inside the run itself is not a reference.
+References: every text record of at most 64 MB under the reference roots is searched for names of weight files with
+at least one directory. A name matches a file exactly (also through symbolic links), or by its END — two path
+components, three when the directory is a generic `run`, `train`, … — so that another home, a mount prefix, a
+`${VAR}/…` template or a relative path still match; a relative name is also resolved against the record's directory
+and three levels above it. Not a reference: a record directly in the run's directory or its `logs/` (the run's own
+progress), a line of a LOG file that says a file was just written ("saved …", "new best …"), and the listings of
+storage audits (by file name). "resumed from X" IS a reference. Records that could not be read are printed and
+stored in the manifest; so are milestones that matched no file.
 
-          milestone      named in the milestone file (published models and lineage boundaries of a training record)
+Limits, stated: a dependency recorded only on another machine, in a file type that is not searched, or by run name
+and step without a path ("s4@7000") is NOT seen — the milestone file and the reading of each family's manifest
+against its training record are the defence there.
+
 usage: family_manifest.py OUT.json --family NAME=DIR [--family ...] --refs DIR [--refs ...] [--milestones FILE.json] [--min-mb 20]
 The output is the input of an owner decision and of the prune step; this tool removes nothing."""
 from __future__ import annotations
@@ -38,110 +42,141 @@ import sys
 import time
 
 WEIGHT_EXT = (".pt", ".safetensors", ".ckpt", ".pth", ".bin")
-TEXT_EXT = (".json", ".yaml", ".yml", ".sh", ".py", ".txt", ".log", ".md", ".jsonl", ".cfg", ".toml", ".tsv", ".csv", ".out")
-SKIP_DIRS = {".git", "__pycache__", "node_modules", "site-packages", ".venv", "envs", "wav", "audio", "latents", "blobs", "snapshots"}
+TEXT_EXT = (".json", ".yaml", ".yml", ".sh", ".py", ".txt", ".log", ".md", ".jsonl", ".cfg", ".toml", ".tsv", ".csv", ".out", ".ipynb", ".slurm")
+SKIP_DIRS = {".git", "__pycache__", "node_modules", "site-packages", ".venv", "envs", "wav", "audio", "latents", "blobs"}
 NAME = re.compile(r"[A-Za-z0-9_.~/+\-]*?(?:checkpoint_\d+|optim_\d+|optimizer_last|best_checkpoint|best_model|model|delta_[A-Za-z0-9_]+|inference_\d+|step_\d+)\.(?:pt|safetensors)")
-CKPT = re.compile(r"checkpoint_(\d+)\.pt$")
-OPTIM = re.compile(r"optim_(\d+)\.pt$")
+CKPT = re.compile(r"checkpoint_(\d+)\.pt")                   # used with fullmatch on the FILE NAME: best_checkpoint_7000.pt is not one
+OPTIM = re.compile(r"optim_(\d+)\.pt")
+# a trainer's message about a file it has just written; honoured ONLY in log files (.log / .out). "resumed from X" is NOT
+# here: it is how a child states its parent.
+OWN_LINE = re.compile(r"\bsaved\b|\bnew best\b|no optimizer state for")
+# listings made by storage audits themselves: naming a file there is not a dependency. By NAME, never by size.
+INVENTORY_NAME = re.compile(r"inventory|prune_manifest|family_manifest|r9_manifest|largest_files|run_inventory|weights\.json|classified\.json|levers\.json|groups\.json|group_.*\.tsv|manifest_m\d|compare_m\d|du_d\d")
+GENERIC = {"run", "runs", "train", "ckpt", "ckpts", "checkpoints", "checkpoint", "out", "output", "model", "models"}
+MAX_RECORD_BYTES = 64 << 20
 
 
-def weights_under(root: str, min_bytes: int) -> list[dict]:
-    out = []
+def weights_under(root: str, min_bytes: int) -> tuple[list[dict], set]:
+    """(weight files, real paths that a symbolic link under the root points to). A checkpoint-named file is listed
+    whatever its size, so that a small last checkpoint still defines its run's last step."""
+    out, targets = [], set()
     for d, dirs, files in os.walk(root):
+        for x in dirs:
+            if os.path.islink(os.path.join(d, x)):
+                targets.add(os.path.realpath(os.path.join(d, x)))
         dirs[:] = sorted(x for x in dirs if not os.path.islink(os.path.join(d, x)))
         for f in sorted(files):
+            p = os.path.join(d, f)
+            if os.path.islink(p):
+                targets.add(os.path.realpath(p)); continue
             if not f.endswith(WEIGHT_EXT):
                 continue
-            p = os.path.join(d, f)
             try:
                 st = os.lstat(p)
             except OSError:
                 continue
-            if os.path.islink(p) or st.st_size < min_bytes:
+            if st.st_size < min_bytes and not (CKPT.fullmatch(f) or OPTIM.fullmatch(f)):
                 continue
-            out.append({"path": p, "bytes": st.st_size, "allocated": st.st_blocks * 512, "inode": [st.st_dev, st.st_ino], "links": st.st_nlink, "mtime": int(st.st_mtime)})
-    return out
+            out.append({"path": p, "bytes": st.st_size, "allocated": st.st_blocks * 512, "inode": [st.st_dev, st.st_ino], "links": st.st_nlink, "mtime": int(st.st_mtime), "mtime_ns": st.st_mtime_ns})
+    return out, targets
 
 
-OWN_LINE = re.compile(r"\bsaved\b|\bnew best\b|\bresumed from\b|no optimizer state|\bwrote\b|\bwriting\b")
-INVENTORY_AT = 60
-
-
-def references(roots: list[str], max_bytes: int = 8 << 20) -> tuple[dict, dict]:
-    """({mention: [record, ...]}, {record: mentions} for the records left out as inventories).
-    A mention is a path-like string with at least one directory, found on a line that is not a trainer's own message
-    about a file it has just written or resumed ("saved …", "new best …", "resumed from …": these describe the run,
-    they do not make another run depend on the file). A record that names more than INVENTORY_AT different weight
-    files is a listing (an audit inventory, a manifest), not a dependency, and is reported apart."""
+def references(roots: list[str], max_bytes: int = MAX_RECORD_BYTES) -> tuple[dict, dict]:
+    """({mention: [record, ...]}, notes). A mention is a path-like string with at least one directory. Every text record
+    counts, of any size up to `max_bytes`, EXCEPT: a line of a LOG file (.log / .out) that is a trainer's own message
+    about a file it has just written ("saved …", "new best …"), and the listings of storage audits (by file name).
+    notes: {"inventories": [...], "too_large": [...], "link_targets": [...]} — everything left out is named, and the
+    real paths of symbolic links found under the roots (a link to a checkpoint keeps it)."""
     found: dict[str, list[str]] = {}
-    inventories: dict[str, int] = {}
+    notes = {"inventories": [], "too_large": [], "link_targets": []}
+    targets = set()
     for root in roots:
         for d, dirs, files in os.walk(root):
+            for x in dirs:
+                if os.path.islink(os.path.join(d, x)):
+                    targets.add(os.path.realpath(os.path.join(d, x)))
             dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not os.path.islink(os.path.join(d, x))]
             for f in files:
+                p = os.path.join(d, f)
+                if os.path.islink(p):
+                    targets.add(os.path.realpath(p)); continue
                 if not f.endswith(TEXT_EXT):
                     continue
-                p = os.path.join(d, f)
+                if INVENTORY_NAME.search(f):
+                    notes["inventories"].append(p); continue
                 try:
                     if os.path.getsize(p) > max_bytes:
-                        continue
+                        notes["too_large"].append(p); continue
                     text = open(p, encoding="utf-8", errors="ignore").read()
                 except OSError:
-                    continue
+                    notes["too_large"].append(p); continue
+                is_log = f.endswith((".log", ".out"))
                 mine = set()
                 for line in text.splitlines():
-                    if "." not in line or OWN_LINE.search(line):
+                    if "." not in line or (is_log and OWN_LINE.search(line)):
                         continue
                     for m in NAME.findall(line):
-                        m = os.path.normpath(os.path.expanduser(m))
                         if "/" in m:
-                            mine.add(m)
-                if len(mine) > INVENTORY_AT:
-                    inventories[p] = len(mine); continue
+                            mine.add(os.path.normpath(os.path.expanduser(m)))
                 for m in mine:
                     found.setdefault(m, []).append(p)
-                    if not os.path.isabs(m):
-                        found.setdefault(os.path.normpath(os.path.join(d, m)), []).append(p)
-    return found, inventories
-
-
-GENERIC = {"run", "runs", "train", "ckpt", "ckpts", "checkpoints", "checkpoint", "out", "output", "model", "models"}
+                    if os.path.isabs(m):
+                        found.setdefault(os.path.realpath(m), []).append(p)
+                    else:
+                        up = d
+                        for _ in range(4):                       # the record's directory and three levels above it (`cd run_dir && eval run/…`)
+                            found.setdefault(os.path.normpath(os.path.join(up, m)), []).append(p)
+                            up = os.path.dirname(up)
+    notes["link_targets"] = sorted(targets)
+    return found, notes
 
 
 def tail_key(path: str):
-    """Key for matching a RELATIVE mention by its end: two components, three when the directory name says nothing
-    (every phoneme run lives in `<name>/run/`); None when even that is not available."""
-    parts = path.split("/")
+    """Key for matching a mention by its END (any mention: a path written with another home, a mount prefix or a
+    `${VAR}/…` template still ends the same): two components, three when the directory name says nothing (every
+    phoneme run lives in `<name>/run/`); None when even that is not available."""
+    parts = [x for x in path.split("/") if x]
     if len(parts) >= 2 and parts[-2] not in GENERIC:
         return "/".join(parts[-2:])
     return "/".join(parts[-3:]) if len(parts) >= 3 else None
 
 
-def decide(files: list[dict], refs: dict, milestones: list[str] | None = None) -> list[dict]:
+def own_record(record: str, run_dir: str) -> bool:
+    """A record that belongs to the run itself: directly in the run directory, or in its `logs/`."""
+    d = os.path.dirname(record)
+    return d == run_dir or d == os.path.join(run_dir, "logs")
+
+
+def decide(files: list[dict], refs: dict, milestones: list[str] | None = None, link_targets: set | None = None) -> list[dict]:
     """Adds run, decision, reason, named_by to every weight file (pure, given the reference map).
     `milestones`: path endings (e.g. "recipe_africa/a6/run/checkpoint_00011000.pt") of checkpoints a training record
-    documents — published models, lineage boundaries: always KEEP, whatever the other rules say."""
+    documents — published models, lineage boundaries: always KEEP, whatever the other rules say.
+    `link_targets`: real paths that symbolic links point to (a file, or a directory: everything under it)."""
     milestones = [m.strip("/") for m in (milestones or []) if m.strip("/")]
+    link_targets = set(link_targets or ())
     by_tail: dict[str, list[str]] = {}
     for m, recs in refs.items():
-        if not os.path.isabs(m) and tail_key(m):               # an absolute mention names exactly one file
-            by_tail.setdefault(tail_key(m), []).extend(recs)
+        k = tail_key(m)
+        if k:
+            by_tail.setdefault(k, []).extend(recs)
     by_dir: dict[str, list[dict]] = {}
     for f in files:
         by_dir.setdefault(os.path.dirname(f["path"]), []).append(f)
-    names_of_inode: dict[tuple, int] = {}
-    for f in files:
-        names_of_inode[tuple(f["inode"])] = names_of_inode.get(tuple(f["inode"]), 0) + 1
     for d, fs in by_dir.items():
-        steps = [int(CKPT.search(f["path"]).group(1)) for f in fs if CKPT.search(f["path"])]
-        last = max(steps) if steps else None
+        cks = [f for f in fs if CKPT.fullmatch(os.path.basename(f["path"]))]
+        last = max((int(CKPT.fullmatch(os.path.basename(f["path"])).group(1)) for f in cks), default=None)
+        newest = max(cks, key=lambda f: f["mtime_ns"])["path"] if cks else None       # a restarted, shorter run: its newest file is not the highest step
         for f in fs:
             n = os.path.basename(f["path"])
-            recs = sorted({r for r in refs.get(f["path"], []) + refs.get(os.path.realpath(f["path"]), []) + by_tail.get(tail_key(f["path"]), []) if os.path.dirname(r) != d and not r.startswith(d + os.sep)})
+            real = os.path.realpath(f["path"])
+            recs = sorted({r for r in refs.get(f["path"], []) + refs.get(real, []) + by_tail.get(tail_key(f["path"]) or "", []) if not own_record(r, d)})
             f["run"], f["run_last_step"], f["named_by"] = d, last, recs[:8]
-            c, o = CKPT.search(n), OPTIM.search(n)
+            c, o = CKPT.fullmatch(n), OPTIM.fullmatch(n)
+            linked = real in link_targets or any(real.startswith(t + os.sep) for t in link_targets)
             if any(f["path"].endswith("/" + m) for m in milestones):
                 f["decision"], f["reason"] = "KEEP", "milestone"
+            elif linked:
+                f["decision"], f["reason"] = "KEEP", "symlink_target"
             elif last is None:
                 f["decision"], f["reason"] = "KEEP", ("export" if n in ("model.safetensors", "best_model.safetensors") else "unknown")
             elif f["links"] > 1:
@@ -149,12 +184,13 @@ def decide(files: list[dict], refs: dict, milestones: list[str] | None = None) -
             elif recs:
                 f["decision"], f["reason"] = "KEEP", "referenced"
             elif c:
-                f["decision"], f["reason"] = ("KEEP", "last") if int(c.group(1)) == last else ("REMOVE", "intermediate")
+                step = int(c.group(1))
+                f["decision"], f["reason"] = ("KEEP", "last") if step == last else (("KEEP", "newest") if f["path"] == newest else ("REMOVE", "intermediate"))
             elif o or n == "optimizer_last.pt":
                 f["decision"], f["reason"] = "REMOVE", ("optimizer_last" if (n == "optimizer_last.pt" or int(o.group(1)) == last) else "optimizer_intermediate")
             elif n.startswith("best"):
                 f["decision"], f["reason"] = "KEEP", "best"
-            elif n in ("model.safetensors",) or n.startswith(("inference_", "model")):
+            elif n == "model.safetensors" or n.startswith(("inference_", "model")):
                 f["decision"], f["reason"] = "KEEP", "export"
             else:
                 f["decision"], f["reason"] = "KEEP", "unknown"
@@ -194,15 +230,27 @@ def main(argv: list[str]) -> int:
         i += 2
     if os.path.exists(out_p) or not fams or not roots:
         print("the output exists, or no family / reference root given", file=sys.stderr); return 2
-    refs, inventories = references(roots)
-    body = {"schema": "upb-family-manifest/2", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "reference_roots": roots, "mentions": len(refs),
-            "records_treated_as_inventories": inventories, "milestones": keep, "families": {}}
+    import platform
+    refs, notes = references(roots)
+    targets = set(notes["link_targets"])
+    scanned = {}
     for name, d in fams:
-        files = decide(weights_under(d, int(min_mb * 2**20)), refs, keep)
+        scanned[name], t = weights_under(d, int(min_mb * 2**20))
+        targets |= t
+    body = {"schema": "upb-family-manifest/3", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "host": platform.node(), "reference_roots": roots, "mentions": len(refs),
+            "records_left_out_as_storage_listings": notes["inventories"], "records_too_large_or_unreadable": notes["too_large"], "symlink_targets": len(targets), "milestones": keep, "families": {}}
+    matched = set()
+    for name, d in fams:
+        files = decide(scanned[name], refs, keep, targets)
+        matched |= {m for m in keep for f in files if f["path"].endswith("/" + m.strip("/"))}
         body["families"][name] = {"root": d, "summary": summarise(files), "files": files}
+    body["milestones_without_a_file"] = sorted(set(keep) - matched)
     with open(out_p + ".tmp", "w", encoding="utf-8") as f:
         json.dump(body, f, indent=1)
     os.replace(out_p + ".tmp", out_p)
+    print(f"records left out as storage listings: {len(notes['inventories'])}; too large or unreadable: {len(notes['too_large'])}; milestones without a file here: {len(body['milestones_without_a_file'])}")
+    for p in notes["too_large"]:
+        print("  NOT READ:", p)
     for name, fam in body["families"].items():
         s = fam["summary"]
         print(f"{name}: {s['allocated_gib']} GiB in {s['files']} weight files, {s['runs']} runs")

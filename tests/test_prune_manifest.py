@@ -1,5 +1,6 @@
 """Destructive step of the storage lifecycle on an isolated tree: an approved group is removed file by file, and every
-condition that must stop a removal does (pure; nothing outside tmp_path is touched)."""
+condition that must stop a removal does — before the hash, and again after it (pure; nothing outside tmp_path is
+touched). The cases follow the independent review of 2026-12-12."""
 import hashlib
 import importlib.util
 import json
@@ -22,7 +23,9 @@ PROT = ["*/protected/*"]
 NOT_OPEN = lambda: set()   # noqa: E731
 
 
-def setup(tmp_path, extra=None):
+def setup(tmp_path, extra=None, reasons=("intermediate", "optimizer_intermediate")):
+    tmp_path = Path(os.path.realpath(tmp_path))
+    (tmp_path / "records").mkdir(exist_ok=True)
     fam = tmp_path / "fam"
     for run, steps in (("a", (500, 1000, 1500)), ("b", (1000, 2000))):
         for s in steps:
@@ -30,53 +33,76 @@ def setup(tmp_path, extra=None):
                 p = fam / run / "run" / f"{kind}_{s:08d}.pt"; p.parent.mkdir(parents=True, exist_ok=True); p.write_bytes(f"{run}{kind}{s}".encode() * 50)
     (fam / "a" / "run" / "best_checkpoint.pt").write_bytes(b"best" * 50)
     if extra:
-        extra(fam)
+        extra(fam, tmp_path)
     man = tmp_path / "manifest.json"
     assert M.main([str(man), "--family", f"fam={fam}", "--refs", str(tmp_path / "records"), "--min-mb", "0"]) == 0
     q = tmp_path / "queue.json"; q.write_text("[]")
-    auth = {"manifest_sha256": hashlib.sha256(man.read_bytes()).hexdigest(), "mode": "delete", "authorised": "owner, test", "families": ["fam"], "reasons": ["intermediate", "optimizer_intermediate"]}
-    return fam, man, q, auth
+    auth = {"manifest_sha256": hashlib.sha256(man.read_bytes()).hexdigest(), "mode": "delete", "authorised": "owner, test", "families": ["fam"], "reasons": list(reasons)}
+    return fam, man, q, auth, tmp_path
+
+
+def approve(man, auth, q, prot=PROT, is_open=NOT_OPEN):
+    """The dry run, and the authorisation completed with what it reported (what an owner would sign)."""
+    dry = L.prune_manifest(str(man), auth, prot, [str(q)], execute=False, is_open=is_open)
+    return dry, {**auth, "expected_files": dry["would_remove_files"], "expected_bytes": dry["would_free_bytes"]}
 
 
 def names(fam):
     return sorted(str(p.relative_to(fam)) for p in fam.rglob("*.pt"))
 
 
-def test_dry_run_removes_nothing_and_execute_removes_exactly_the_authorised_classes(tmp_path):
-    (tmp_path / "records").mkdir()
-    fam, man, q, auth = setup(tmp_path)
+def test_dry_run_removes_nothing_and_execute_removes_exactly_what_the_dry_run_showed(tmp_path):
+    fam, man, q, auth, tmp = setup(tmp_path)
     before = names(fam)
-    rep = L.prune_manifest(str(man), auth, PROT, [str(q)], execute=False, is_open=NOT_OPEN)
-    assert names(fam) == before and not rep["executed"] and rep["freed_bytes"] == 0 and len(rep["would_remove"]) == 6 and rep["would_free_bytes"] > 0
-    rep = L.prune_manifest(str(man), auth, PROT, [str(q)], execute=True, is_open=NOT_OPEN)
+    dry, signed = approve(man, auth, q)
+    assert names(fam) == before and not dry["executed"] and dry["freed_bytes"] == 0 and dry["would_remove_files"] == 6 and len(dry["would_remove"]) == 6
+    j = tmp / "journal.jsonl"
+    rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(j))
     left = names(fam)
     assert left == ["a/run/best_checkpoint.pt", "a/run/checkpoint_00001500.pt", "a/run/optim_00001500.pt", "b/run/checkpoint_00002000.pt", "b/run/optim_00002000.pt"]
     assert len(rep["removed"]) == 6 and all(len(r["sha256"]) == 64 and r["run_kept_checkpoint"].endswith(("checkpoint_00001500.pt", "checkpoint_00002000.pt")) for r in rep["removed"])
-    again = L.prune_manifest(str(man), auth, PROT, [str(q)], execute=True, is_open=NOT_OPEN)          # a second run finds nothing left to remove
-    assert not again["removed"] and {s["why"] for s in again["skipped"]} == {"no longer there"} and names(fam) == left
+    events = [json.loads(x) for x in j.read_text().splitlines()]
+    assert [e["event"] for e in events] == ["start"] + ["removing", "removed"] * 6 + ["end"] and all(len(e["sha256"]) == 64 for e in events if e["event"] == "removing")
+    with pytest.raises(SystemExit):                                           # the same signature no longer fits: nothing is left of that set
+        L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j2.jsonl"))
+    assert names(fam) == left
 
 
 def test_the_optimizer_of_the_last_step_needs_its_own_authorisation(tmp_path):
-    (tmp_path / "records").mkdir()
-    fam, man, q, auth = setup(tmp_path)
-    L.prune_manifest(str(man), {**auth, "reasons": ["optimizer_last"]}, PROT, [str(q)], execute=True, is_open=NOT_OPEN)
+    fam, man, q, auth, tmp = setup(tmp_path, reasons=("optimizer_last",))
+    _, signed = approve(man, auth, q)
+    L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
     assert "a/run/optim_00001500.pt" not in names(fam) and "a/run/optim_00000500.pt" in names(fam) and "a/run/checkpoint_00000500.pt" in names(fam)
 
 
-@pytest.mark.parametrize("case", ["changed", "relinked", "protected", "live", "open", "anchor_gone", "anchor_replaced", "queue_unreadable", "open_unknown"])
-def test_every_stop_condition_stops_the_removal(tmp_path, case):
-    (tmp_path / "records").mkdir()
-    fam, man, q, auth = setup(tmp_path)
+CASES = ["same_size_rewrite", "other_size", "relinked", "protected", "protected_home", "live", "live_tilde", "live_run_dir", "live_running", "open", "anchor_gone", "anchor_replaced",
+         "queue_unreadable", "queue_is_a_dict", "open_unknown", "symlink_instead", "symlinked_parent"]
+
+
+@pytest.mark.parametrize("case", CASES)
+def test_every_stop_condition_stops_the_removal(tmp_path, case, monkeypatch):
+    fam, man, q, auth, tmp = setup(tmp_path)
     target = fam / "a" / "run" / "checkpoint_00000500.pt"
-    prot, is_open, queues, why = PROT, NOT_OPEN, [str(q)], None
-    if case == "changed":
-        target.write_bytes(b"other content of another size"); why = "changed since the manifest"
+    content = target.read_bytes()
+    prot, is_open, why = PROT, NOT_OPEN, None
+    if case == "same_size_rewrite":
+        target.write_bytes(bytes(len(content))); why = "changed since the manifest"                        # same size, same inode: only the time tells
+    elif case == "other_size":
+        target.write_bytes(b"short"); why = "changed since the manifest"
     elif case == "relinked":
-        os.link(target, tmp_path / "milestone.pt"); why = "has another name now"
+        os.link(target, tmp / "milestone.pt"); why = "has another name now"
     elif case == "protected":
         prot = [str(fam / "a") + "/*"]; why = "protected path"
+    elif case == "protected_home":
+        monkeypatch.setenv("HOME", str(tmp)); prot = ["~/fam/a/*"]; why = "protected path"
     elif case == "live":
-        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": f"eval {target}"}, {"id": "y", "status": "PASS", "command": "old"}])); why = "named by a live queue entry"
+        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": f"eval {target}"}, {"id": "y", "status": "PASS", "command": "old"}])); why = "named by a live queue entry (the file or its run)"
+    elif case == "live_tilde":
+        monkeypatch.setenv("HOME", str(tmp)); q.write_text(json.dumps([{"id": "x", "status": "HELD", "command": "eval ~/fam/a/run/checkpoint_00000500.pt"}])); why = "named by a live queue entry (the file or its run)"
+    elif case == "live_run_dir":
+        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": "train --run-dir $STAGE/fam/a/run/ --step 500"}])); why = "named by a live queue entry (the file or its run)"
+    elif case == "live_running":
+        q.write_text(json.dumps([{"id": "x", "status": "RUNNING", "command": f"eval {fam}/a/run/checkpoint_00001500.pt"}])); why = "named by a live queue entry (the file or its run)"
     elif case == "open":
         st = target.stat(); is_open = lambda: {(st.st_dev, st.st_ino)}; why = "open by a process"   # noqa: E731
     elif case == "anchor_gone":
@@ -84,41 +110,133 @@ def test_every_stop_condition_stops_the_removal(tmp_path, case):
     elif case == "anchor_replaced":
         a = fam / "a" / "run" / "checkpoint_00001500.pt"; a.unlink(); a.write_bytes(b"rewritten"); why = "the run's kept last checkpoint is missing or changed"
     elif case == "queue_unreadable":
-        q.write_text("{not json"); why = "a queue file cannot be read"
+        q.write_text("{not json"); why = "a queue file cannot be read, or is not a list of entries"
+    elif case == "queue_is_a_dict":
+        q.write_text(json.dumps({"schema": "x", "entries": [{"id": "x", "status": "PENDING", "command": f"eval {target}"}]})); why = "a queue file cannot be read, or is not a list of entries"
     elif case == "open_unknown":
         is_open = lambda: None; why = "open files cannot be listed on this system"   # noqa: E731
-    rep = L.prune_manifest(str(man), auth, prot, queues, execute=True, is_open=is_open)
-    assert target.exists() or case == "changed"
-    assert any(s["path"] == str(target) and s["why"] == why for s in rep["skipped"]), rep["skipped"][:3]
-    if case in ("anchor_gone", "anchor_replaced", "protected"):                                # the whole run a is left alone, run b is still pruned
+    elif case == "symlink_instead":
+        target.unlink(); os.symlink(fam / "a" / "run" / "checkpoint_00001500.pt", target); why = "not a regular file"
+    elif case == "symlinked_parent":
+        os.rename(fam / "a", tmp / "elsewhere"); os.symlink(tmp / "elsewhere", fam / "a"); why = "a symbolic link in its path"
+    dry, signed = approve(man, auth, q, prot, is_open)
+    assert any(s["path"] == str(target) and s["why"] == why for s in dry["skipped"]), dry["skipped"][:3]
+    rep = L.prune_manifest(str(man), signed, prot, [str(q)], execute=True, is_open=is_open, journal=str(tmp / "j.jsonl"))
+    assert os.path.lexists(target) and str(target) not in [r["path"] for r in rep["removed"]]
+    if case in ("same_size_rewrite", "other_size"):
+        assert target.read_bytes() != content                                 # the rewritten file is what stayed
+    if case in ("anchor_gone", "anchor_replaced", "protected", "live_run_dir", "live_running"):   # the whole run a is left alone, run b is still pruned
         assert (fam / "a" / "run" / "optim_00000500.pt").exists() and not (fam / "b" / "run" / "checkpoint_00001000.pt").exists()
-    if case in ("queue_unreadable", "open_unknown"):
+    if case in ("queue_unreadable", "queue_is_a_dict", "open_unknown"):
         assert not rep["removed"]
 
 
-def test_authorisations_that_do_not_fit_are_refused_before_anything_is_touched(tmp_path):
-    (tmp_path / "records").mkdir()
-    fam, man, q, auth = setup(tmp_path)
+@pytest.mark.parametrize("during", ["modified", "opened", "hardlinked", "anchor_removed", "queued", "vanished"])
+def test_whatever_happens_while_a_file_is_hashed_is_seen_before_it_is_removed(tmp_path, during):
+    fam, man, q, auth, tmp = setup(tmp_path)
+    target = fam / "a" / "run" / "checkpoint_00000500.pt"
+    _, signed = approve(man, auth, q)
+    opened = set()
+
+    def hasher(p):
+        if p == str(target):
+            if during == "modified":
+                target.write_bytes(bytes(target.stat().st_size))
+            elif during == "opened":
+                st = target.stat(); opened.add((st.st_dev, st.st_ino))
+            elif during == "hardlinked":
+                os.link(target, tmp / "frozen.pt")
+            elif during == "anchor_removed":
+                (fam / "a" / "run" / "checkpoint_00001500.pt").unlink()
+            elif during == "queued":
+                q.write_text(json.dumps([{"id": "n", "status": "PENDING", "command": f"eval {target}"}]))
+            elif during == "vanished":
+                target.unlink()
+        return "0" * 64
+    rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=lambda: set(opened), hasher=hasher, journal=str(tmp / "j.jsonl"))
+    assert str(target) not in [r["path"] for r in rep["removed"]] and any(s["path"] == str(target) for s in rep["skipped"])
+    assert target.exists() or during == "vanished"
+    assert not (fam / "b" / "run" / "checkpoint_00001000.pt").exists()        # the other files of the approved set went on
+
+
+def test_an_error_on_one_file_is_recorded_and_the_journal_keeps_what_was_removed_before_it(tmp_path):
+    fam, man, q, auth, tmp = setup(tmp_path)
+    _, signed = approve(man, auth, q)
+    calls = []
+
+    def hasher(p):
+        calls.append(p)
+        if len(calls) == 3:
+            raise PermissionError("no read access")
+        return "1" * 64
+    j = tmp / "j.jsonl"
+    rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, hasher=hasher, journal=str(j))
+    events = [json.loads(x) for x in j.read_text().splitlines()]
+    assert len(rep["removed"]) == 5 and sum(e["event"] == "error" for e in events) == 1 and sum(e["event"] == "removed" for e in events) == 5 and events[-1]["event"] == "end"
+    assert os.path.exists(calls[2]) and any(s["why"].startswith("error: PermissionError") for s in rep["skipped"])
+
+
+def test_authorisations_that_do_not_fit_are_refused_before_anything_is_touched(tmp_path, monkeypatch):
+    fam, man, q, auth, tmp = setup(tmp_path)
     before = names(fam)
-    for bad in ({**auth, "manifest_sha256": "0" * 64}, {**auth, "mode": "dry"}, {**auth, "authorised": " "}, {**auth, "families": ["other"]}, {**auth, "families": []},
-                {**auth, "reasons": ["last"]}, {**auth, "reasons": []}):
+    _, signed = approve(man, auth, q)
+    j = str(tmp / "j.jsonl")
+    for bad in ({**signed, "manifest_sha256": "0" * 64}, {**signed, "mode": "dry"}, {**signed, "authorised": " "}, {**signed, "families": ["other"]}, {**signed, "families": []},
+                {**signed, "reasons": ["last"]}, {**signed, "reasons": []}, {**signed, "expected_files": signed["expected_files"] + 1}, {**signed, "expected_bytes": 1},
+                {k: v for k, v in signed.items() if k != "expected_files"}):
         with pytest.raises(SystemExit):
-            L.prune_manifest(str(man), bad, PROT, [str(q)], execute=True, is_open=NOT_OPEN)
+            L.prune_manifest(str(man), bad, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=j)
+    for kwargs in ({"policy_protected": [], "queue_files": [str(q)]}, {"policy_protected": PROT, "queue_files": []}):
+        with pytest.raises(SystemExit):
+            L.prune_manifest(str(man), signed, kwargs["policy_protected"], kwargs["queue_files"], execute=True, is_open=NOT_OPEN, journal=j)
+    with pytest.raises(SystemExit):                                           # executing without a journal
+        L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN)
+    monkeypatch.setattr(L.os, "geteuid", lambda: 0, raising=False)
+    with pytest.raises(SystemExit):                                           # as root
+        L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=j)
+    monkeypatch.undo()
+    other = json.loads(man.read_text()); other["host"] = "another-machine"; (tmp / "other.json").write_text(json.dumps(other))
+    with pytest.raises(SystemExit):                                           # a manifest made on another machine
+        L.prune_manifest(str(tmp / "other.json"), {**signed, "manifest_sha256": hashlib.sha256((tmp / "other.json").read_bytes()).hexdigest()}, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=j)
+    man.write_text(man.read_text() + " ")                                     # the manifest was edited after the approval
     with pytest.raises(SystemExit):
-        L.prune_manifest(str(man), auth, [], [str(q)], execute=True, is_open=NOT_OPEN)
-    man.write_text(man.read_text() + " ")                                                       # the manifest was edited after the approval
-    with pytest.raises(SystemExit):
-        L.prune_manifest(str(man), auth, PROT, [str(q)], execute=True, is_open=NOT_OPEN)
-    assert names(fam) == before
+        L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=j)
+    assert names(fam) == before and not os.path.exists(j)
 
 
 def test_kept_files_are_never_removed_whatever_the_authorisation_says(tmp_path):
-    """References, hardlinks, best and last stay even with every reason authorised."""
-    (tmp_path / "records").mkdir()
+    """References, hardlinks, symbolic-link targets, best and last stay even with every reason authorised."""
+    def extra(fam, tmp):
+        (tmp / "records" / "child.sh").write_text(f"cp {fam}/a/run/checkpoint_00000500.pt somewhere\n")
+        os.link(fam / "b" / "run" / "checkpoint_00001000.pt", tmp / "frozen.pt")
+        os.symlink(fam / "a" / "run" / "checkpoint_00001000.pt", fam / "a" / "run" / "selected.pt")
+    fam, man, q, auth, tmp = setup(tmp_path, extra, reasons=L.GROUP_REASONS)
+    _, signed = approve(man, auth, q)
+    L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    assert names(fam) == ["a/run/best_checkpoint.pt", "a/run/checkpoint_00000500.pt", "a/run/checkpoint_00001000.pt", "a/run/checkpoint_00001500.pt", "a/run/selected.pt",
+                          "b/run/checkpoint_00001000.pt", "b/run/checkpoint_00002000.pt"]
 
-    def extra(fam):
-        (tmp_path / "records" / "child.sh").write_text(f"cp {fam}/a/run/checkpoint_00000500.pt somewhere\n")
-        os.link(fam / "b" / "run" / "checkpoint_00001000.pt", tmp_path / "frozen.pt")
-    fam, man, q, auth = setup(tmp_path, extra)
-    L.prune_manifest(str(man), {**auth, "reasons": list(L.GROUP_REASONS)}, PROT, [str(q)], execute=True, is_open=NOT_OPEN)
-    assert names(fam) == ["a/run/best_checkpoint.pt", "a/run/checkpoint_00000500.pt", "a/run/checkpoint_00001500.pt", "b/run/checkpoint_00001000.pt", "b/run/checkpoint_00002000.pt"]
+
+def test_the_real_open_file_listing_sees_a_file_this_process_holds_open(tmp_path):
+    if not os.path.isdir("/proc"):
+        pytest.skip("no /proc on this system (the prune refuses to remove anything there)")
+    p = tmp_path / "held.pt"; p.write_bytes(b"x")
+    with open(p, "rb"):
+        st = p.stat()
+        assert (st.st_dev, st.st_ino) in L.open_files()
+
+
+def test_command_line_dry_run_then_execute(tmp_path):
+    if not os.path.isdir("/proc"):
+        pytest.skip("no /proc on this system: the command line uses the real open-file listing and refuses everything")
+    fam, man, q, auth, tmp = setup(tmp_path)
+    pol = tmp / "policy.json"; pol.write_text(json.dumps({"protected": PROT}))
+    a = tmp / "auth.json"; a.write_text(json.dumps(auth))
+    assert L.main(["prune-manifest", str(man), str(a), str(pol), str(tmp / "dry.json"), str(q)]) == 0
+    dry = json.loads((tmp / "dry.json").read_text())
+    assert not dry["executed"] and len(names(fam)) == 11 and not os.path.exists(str(tmp / "dry.json") + ".journal.jsonl")
+    a.write_text(json.dumps({**auth, "expected_files": dry["would_remove_files"], "expected_bytes": dry["would_free_bytes"]}))
+    with pytest.raises(SystemExit):
+        L.main(["prune-manifest", str(man), str(a), str(pol), str(tmp / "dry.json"), str(q), "--execute"])       # the output exists
+    assert L.main(["prune-manifest", str(man), str(a), str(pol), str(tmp / "run.json"), str(q), "--execute"]) == 0
+    assert len(names(fam)) == 5 and os.path.exists(str(tmp / "run.json") + ".journal.jsonl") and json.loads((tmp / "run.json").read_text())["executed"]
