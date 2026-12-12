@@ -1,6 +1,6 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-12 about 10:00 UTC. Both lanes EMPTY; nothing queued.
+Last update: 2026-12-12 about 10:40 UTC. Campaign lanes EMPTY; standalone queue idle after its validation.
 
 ## Repository
 - This repository is the canonical home of UPB from 2026-12-11, public at https://github.com/mynah-org/upb. Generated
@@ -25,33 +25,45 @@ Last update: 2026-12-12 about 10:00 UTC. Both lanes EMPTY; nothing queued.
    confirms held-out zˤ (0.78); relational parents: verdict INCONCLUSIVE (maps disagree; sections 19-21).
 3. Held-out q (core lane) is NOT composed: 0.05 against 0.78 when seen (section 23) — failed prediction, recorded.
 4. Stopping: no completion rule passes the controls; no head refit released.
-5. Storage (measured free space, machine 1 / machine 2): 118.6 / 290.1 GiB at the start of the day → **776.7 /
-   848.9 GiB**. Root reserve 5 % → 1 % (+152.6 each); manual allowlist cleanups: historical intermediates and
+5. Storage (measured free space, machine 1 / machine 2): 118.6 / 290.1 GiB at the start of the day → 776.7 /
+   848.9 GiB before the legacy finals (now 986.5 / 1,130.9: see below). Root reserve 5 % → 1 % (+152.6 each); manual allowlist cleanups: historical intermediates and
    optimizers, smoke payloads, unreferenced campaign intermediates, rebuildable install-test caches and verified
    staging copies (`reviews/20261212_storage/operations/`). The automated pruning tool is PARKED (round-9 fixes
    applied, not verified; not used).
 6. Strategy recorded: artifact classes, genealogy, release gates, legacy retention proposal
    (`docs/GENEALOGY_AND_RELEASE_ROADMAP.md`).
 
+## Standalone execution (validated 2026-12-12; `docs/STANDALONE.md`)
+New work is launched from `~/upb` on a worker: own environment (`~/upb-env`), own foundation directory, configured
+paths, the standalone queue (`~/upb-runtime/queues/standalone.json`). Validation passed as queue entries on both
+machines (tests, GPU smoke with stop and resume, audio parity with the previous path 12 / 12 byte-identical,
+snapshot generation 4 / 4 byte-identical, cleanup). The campaign lanes are empty; their tree is the record.
+
+## Storage (measured 2026-12-12 10:35 UTC)
+Free: machine 1 **986.5 GiB**, machine 2 **1,130.9 GiB** (118.6 / 290.1 at the start of the day). Evidence of every
+removal: `reviews/20261212_storage/operations/`. Legacy final checkpoints were retired with the owner's approval; the
+published finals, the Mixed references and every exported model are kept.
+
 ## Not yet done (in order)
-1. Owner decision on the legacy retention proposal (roadmap section 7: retiring legacy FINAL checkpoints; about
-   380 / 520 GiB) — the route to 1 TiB and beyond on both machines.
-2. Base-consonant decoding of the flat-XJ, relational and seed arms; listening pack with the night's successes and
-   failures; regenerated report; FINDINGS / PLAN / EXPERIMENTS / ledger updated with sections 21-23.
-3. Snapshot route (evaluator and trainer accept a snapshot's identity without replacing the original hash; parity),
-   native FLAC for new generated audio, conversion of existing generated audio outside the archive
-   (`reviews/20261212_storage/FLAC_PILOT.md`).
-4. Consolidation design (roadmap section 9): diagnostics first; evidence, design and cost to the owner before any
-   larger run.
-5. Standalone transition: pinned versioned STIT on both workers (existing copies preserved first), trainer
-   migration, coordinator; agent CLIs on the workers.
+1. Listening pack with the night's successes and failures; regenerated report (PDF); base-consonant decoding of the
+   flat-XJ, relational and seed arms.
+2. Standalone gaps: a full-length acquisition and the probe scoring stage from the checkout; budget guard and ledger
+   gate inside standalone experiment entries; power-cut recovery of the standalone lane; guard counting the standalone
+   queue.
+3. Agents: owner's Codex login on worker 1; Antigravity installer on the workers (owner); coordinator read-only run.
+4. Snapshot route as the default for finished arms; native FLAC for new generated audio and conversion of existing
+   generated audio outside the archive (`reviews/20261212_storage/FLAC_PILOT.md`); the automated lifecycle tool
+   (parked, PATCHED not verified).
+5. Consolidation design (roadmap section 9): retention diagnostic first; evidence, design and cost to the owner
+   before any larger run. No large campaign before that.
 
 ## Blockers and owner decisions
-- Legacy retention proposal (above).
-- `~/itsnap` (27 GiB per machine): the only copy on each machine of an Italian training mix of 30 October, part of
-  it not rebuildable from public sources: kept; retire only by the owner's word.
-- Budget beyond 80 GPU-hours for any consolidation campaign.
+- Confirm W2-HYBRID as the research anchor (candidate; `docs/MODEL_REGISTRY.md`).
+- Budget: 11.3 GPU-hours remain of 80; any consolidation campaign needs a new authorisation.
+- `~/itsnap` (27 GiB per machine): kept; retire only by the owner's word.
+- Interactive: `codex login --device-auth` on worker 1; `bash ~/agent-cli/antigravity/install.sh` and sign-in on the
+  workers.
 
 ## Ledger
-354 findings: see `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`; where each open one can be resolved:
+379 findings (rebuilt 2026-12-12; the workers still hold an older ledger): see `reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`; where each open one can be resolved:
 `reviews/20261211_afternoon/LEDGER_TRIAGE.md`.
