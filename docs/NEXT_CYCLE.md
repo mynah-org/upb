@@ -206,3 +206,30 @@ One isolated experiment, NOT a consolidation method; the sources are only read a
   in most groups) because both learn the same new language from overlapping rows, so (ii) `MERGE100` overshoots the
   shared part and stops worse than either arm (more generations at the cap than A→B and B→A), and (iii)
   `MERGE050` halves A's own part and holds A only PARTIALLY. A failed prediction is recorded as such.
+
+## Variant V1 — pre-normalised core with a residual modifier (pre-registration SKETCH, 2026-12-12; not implemented, not funded yet)
+**Why**: in every trained hybrid checkpoint read (anchor, second parent, seen arm, three holdout seeds, the joint
+holdout, A-only, two plain arms) the modifier term is about 1.75 times the core's norm and a pharyngealised segment
+keeps 0.42-0.50 of its plain base's direction when it enters the context blocks; the share falls steadily with
+modifier strength (readout section 33; `reviews/20261212_nc1/tables/front_norm_probe_all.json`). That is the
+direction of the trade-off measured on audio between marking and base identity. The same probe does NOT explain why
+one acquisition seed lost the base and two did not, and nothing in it is acoustic.
+**Variant** (a new encoder ARCHITECTURE VERSION — `hybrid_v4` — never a migration of an existing checkpoint; the
+current architecture and every anchor stay as they are):
+`h = front_norm(core + interaction) + mod_scale · (gate ⊙ modifier)`, the modifier initialised small (a standard
+deviation to be chosen so that the modifier term starts at a stated fraction of the normalised core's norm, e.g.
+0.25) and `mod_scale` learned. To be checked on CPU BEFORE any GPU run, with the probe above on an initialised and a
+briefly trained `hybrid_v4`: (a) the base share at strength 1 and its curve over strength; (b) what the language
+FiLM, the two context blocks and the output normalisation do to a vector that is no longer normalised after the
+modifier is added — the variant must change the geometry that reaches the backbone, not only the front; (c) the
+interaction term's contribution, which today is small (norm 0.13-0.24 against a core of 3).
+**Comparison**: `hybrid_v4` against `hybrid_v3`, matched parents (same pool, steps, seed), then the joint holdout
+{zˤ, sˤ} on three acquisition seeds each. **Measures**: JOINT identity with its gates (coverage, twin false alarm,
+twin preservation), decoded base, marking, and the strength sweep on audio — not marking alone.
+**Predictions to be written with numbers before the run**: (i) the decoded base of held-out zˤ at the trained
+strength is higher in `hybrid_v4` in at least two seeds of three; (ii) the base no longer falls between strength
+1.0 and 1.5; (iii) marking at strength 1 is not lower by more than a stated margin (a modifier that starts small
+may simply mark less: that is the failure mode). **What would reject it**: no gain in decoded base at equal
+marking, or a gain bought by lower marking only.
+**Cost**: matched parents are the expensive part (the 8,000-step parents of the campaign); a cheaper first test
+re-initialises only the encoder front on the existing anchor — to be decided with the budget, after the CPU checks.

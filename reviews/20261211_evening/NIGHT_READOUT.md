@@ -1262,3 +1262,86 @@ exposure must not be claimed as the explanation before the comparisons exist.
    G2 design": before any such run the anchor and the plain arms are read on EMA weights through the same path,
    and the unmeasured promotion gates (speaker similarity, stopping beyond the frame cap, the uncalibrated
    languages) are addressed (`PLAN.md`, proposal of 12 December).
+
+## 32. French round 1, first seed, and the preservation panels of the plain Kabyle arms (worker-side readout c7a; RAW weights)
+Tables: `reviews/20261212_nc1/tables/c7a_french_r1_and_preserve_pv3.txt` (the readout's own output). Rules:
+`docs/SUPERVISED_TRACK.md` section 11 (French), 9 / 12 / 13 (Kabyle arms). Everything here is on raw weights at a
+constant learning rate (31.4 item 3); the "parent" row is a campaign readout made through another path, so the
+size of a stopping change against the anchor is not established — comparisons between ARMS are.
+### 32.1 French panel (100 held-out sentences × 2 seeds; phone error rate; real-speech floor 0.178)
+| arm | 500 steps | 1,000 steps | at the cap of 200, 500 / 1,000 |
+|---|---|---|---|
+| `FS0` (replay only, no French speech) | 0.373 | 0.367 | 2 / 1 |
+| `FR1` (1 h random) | 0.135 | 0.177 | 3 / 1 |
+| `FP1` (1 h coverage-selected) | 0.135 | 0.157 | 1 / 0 |
+| `FR3` (3 h random) | 0.105 | 0.101 | 0 / 8 |
+| `FR1b` (1 h random, seed 2) | — (pending) | 0.195 | — / 1 |
+Rule 1 (calibration): floor 0.178 ≤ 0.30 — French is CALIBRATED on this recogniser. Rule 2 (acquired: within 0.05
+of the floor AND better than `FS0` by 0.05): **MET by `FR1`, `FP1`, `FR3`, at 500 steps already**, and by `FR1b`
+at 1,000 (0.195). Several arms read BELOW the real-speech floor: the recogniser finds the generated speech easier
+than the recordings, so "at the floor" here means "intelligible to this recogniser", not "as good as speech".
+Rule 4 (selection): `FP1` − `FR1` = 0.000 at 500 steps, −0.020 at 1,000; the paired bootstrap over sentences and
+the second seed of both arms are NOT computed yet (`fr_r2`): no verdict. Rule 5: an arm that passes at 500 steps
+sends the next arm to a SMALLER dose or a more distant language, not to more French.
+Not predicted: the 1-hour random arm is worse at 1,000 steps than at 500 (0.135 → 0.177; the selected hour
+0.135 → 0.157; three hours flat) — about 17 passes over one hour against 5.5 over three. One seed, raw weights:
+recorded as an observation (over-passing a small subset), not a finding.
+Predictions: (i) `FS0` far above the floor — HELD (+0.19); (ii) `FR1` meets rule 2 at 1,000 — HELD; (iii) `FP1` not
+worse than `FR1`, difference under the margin — HELD so far (−0.020 is AT the 0.02 margin; the interval is owed);
+(iv) stopping worse in `FR1` / `FP1` than in `FS0` — see 32.2.
+### 32.2 Parent languages after each arm (188 generations; calibrated: cs, en, it, sw)
+| arm | cs | en | it | sw | at the cap: total (by language where above 1) |
+|---|---|---|---|---|---|
+| real floor | 0.211 | 0.239 | 0.178 | 0.298 | — |
+| parent (campaign readout) | 0.217 | 0.214 | 0.180 | 0.298 | 0 |
+| `K0` | 0.209 | 0.204 | 0.175 | 0.271 | 22 (en 4, it 2, rw 6, sw 6) |
+| `K0b` | 0.233 | 0.210 | 0.180 | 0.277 | 6 (yo 4) |
+| `K0s` | 0.204 | 0.211 | 0.175 | 0.250 | 14 (en 4, yo 8) |
+| `K0L` | 0.217 | 0.203 | 0.186 | 0.322 | 9 (yo 7) |
+| `FS0` | 0.246 | 0.213 | 0.167 | 0.306 | 4 (sw 2) |
+| `FR1` | 0.231 | 0.216 | 0.204 | 0.315 | 13 (en 2, rw 3, xh 2, yo 5) |
+| `FP1` | 0.220 | 0.190 | 0.191 | 0.291 | 5 (en 2) |
+| `FR3` | 0.211 | 0.225 | 0.190 | 0.282 | **32 (cs 2, en 9, rw 4, sw 9, yo 7)** |
+- **Error rates**: no calibrated parent language is worse than the parent row by more than 0.05 in any arm (largest:
+  cs +0.029 in `FS0`, sw +0.024 in `K0L`, it +0.024 in `FR1`). 24 utterances per language: a coarse bar.
+- **French, rule 3 (at the cap per calibrated language not more than 2 above `FS0`)**: `FR1` and `FP1` MEET it;
+  **`FR3` FAILS it** (en 9 against 1, sw 9 against 2) and has 8 of 200 French generations at the cap at 1,000 steps:
+  the arm that reads French best stops worst. Prediction (iv) HELD for `FR1` (13 against 4) and `FR3`, not for `FP1` (5).
+- **Kabyle plain arms**: `K0L` 9 of 188 (7 of them in yo, uncalibrated) and `K0b` 6: under `K0`'s 22, above the
+  parent row's 0. The stabilised bundle `K0s` (14) does not stop better than the plain arms on this panel either.
+  Section 13's rule 4 for `K0L`: no calibrated language DEGRADED; calibrated languages at the cap: it 1 — within 2.
+- What this does NOT establish: whether any of these arms regresses stopping on EMA weights, and by how much
+  against the anchor read through the same path.
+
+## 33. The modifier and the front normalisation in TRAINED checkpoints (CPU probe; hypothesis N-1 of the adversarial review)
+Tool `experiments/r9/next/front_norm_probe.py`; table `reviews/20261212_nc1/tables/front_norm_probe_all.json`
+(eleven checkpoints, raw and EMA weights, six base / pharyngealised pairs, null language, one segment). Scope:
+encoder GEOMETRY. Nothing here is acoustic, and nothing is causal.
+| checkpoint | modifier norm / core norm (z) | gate | scale | cos(marked, base) before = after the front normalisation | share of the base direction kept | cos after the whole encoder |
+|---|---|---|---|---|---|---|
+| initialised encoder (parent at step 0) | 2.13 | 0.88 | 1.00 | 0.33 | 0.33 | 0.38 |
+| anchor W2-HYBRID, 8,000 steps | 1.70 | 0.88 | 0.79 | 0.50 | 0.50 | 0.75 |
+| second parent | 1.77 | 0.88 | 0.77 | 0.50 | 0.50 | 0.79 |
+| seen arm (twin term) | 1.82 | 0.90 | 0.78 | 0.45 | 0.45 | 0.54 |
+| held-out zˤ, seed 1 / 2 / 3 | 1.75 / 1.82 / 1.77 | 0.89 / 0.89 / 0.90 | 0.78 | 0.46 / 0.45 / 0.47 | 0.46 / 0.45 / 0.47 | 0.60 / 0.57 / 0.55 |
+| joint holdout {zˤ, sˤ} | 1.77 | 0.90 | 0.78 | 0.46 | 0.46 | 0.59 |
+| A-only (cycle NC1) | 1.89 | 0.91 | 0.78 | 0.42 | 0.42 | 0.48 |
+| `K0` (plain, 1,000) / `K0Lb` (plain, 2,000) | 1.76 / 1.74 | 0.89 / 0.88 | 0.78 | 0.47 / 0.46 | 0.47 / 0.46 | 0.69 / 0.65 |
+Raw and EMA weights agree to the second decimal in every checkpoint. Scaling the trained modifier term by
+0.5 / 0.75 / 1 / 1.25 / 1.5 / 2 leaves the base 0.74 / 0.58 / 0.46 / 0.37 / 0.31 / 0.22 of its direction (seed 1).
+**What the trained checkpoints support (MEASURED):** the structural fact. After training the modifier term is still
+about 1.75 times the core's norm (training brought it down from 2.1 mostly through one learned scale, 1.00 → 0.78;
+the gate did not close), so a pharyngealised segment shares less than half of its direction with its plain base
+when it enters the context blocks, and that share falls steadily with modifier strength — the direction of the
+strength trade-off measured on audio (base identity lost above the trained strength, restored below it).
+**What they do NOT support:** (a) the front normalisation as the operative step — the cosine is the same before and
+after it; the share is fixed by the ADDITION of a large modifier, the normalisation only removes the absolute
+amplitude that could have told the base apart; (b) a seed- or parent-specific mechanism — the seed whose held-out
+zˤ lost its base (seed 2) is not distinguishable here from the two that kept it (ratio 1.82 against 1.75 / 1.77,
+share 0.45 against 0.46 / 0.47, output cosine 0.57 between 0.60 and 0.55); (c) a correlation with base identity
+across arms — A-only has the SMALLEST base share (0.42) and one of the best decoded bases; the plain arms, which
+mark less, have the largest output cosine (0.65-0.69). What separates the arms is downstream of the front.
+**Status of N-1:** the geometry is CONFIRMED on trained weights; "it explains the base loss of seed 2" is NOT
+supported by this probe; acoustic causality is UNTESTED. An architecture variant that fixes the core's amplitude
+and adds the modifier as a bounded residual is a legitimate experiment on the strength trade-off; it is
+pre-registered in `docs/NEXT_CYCLE.md` ("Variant V1") with these expectations, not as the repair of a known cause.

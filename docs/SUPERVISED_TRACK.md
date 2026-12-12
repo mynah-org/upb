@@ -356,3 +356,65 @@ decoded k, 4 of 73 judged q): each verdict is reported as written and beside rea
 (b) the verdicts are on raw weights — an EMA readout through the same path is owed before they are used for a
 recipe decision; (c) "exposure explains the gap to the twin term" is NOT concluded from rules 1-3: it needs the
 matched comparisons of readout section 31.4; (d) passing is necessary, not sufficient, for a consolidated run.
+
+## 14. Direction after the reviews of 12-13 December (owner's decisions, 2026-12-12 night; what must exist before a consolidated run)
+**Provisional default of the track: plain supervised flow training with replay.** No further contrastive-loss
+development here unless evidence shows a specific need (the conditions are written in
+`reviews/20261213_track_allocation/NEON.md`, section 2: plain supervision fails or plateaus, targeted exposure does
+not close the gap, and a matched two-seed comparison on EMA weights shows a win with the plain twins intact).
+"Provisional": `K0L` is one seed on raw weights (readout 31, 31.4); `K0Lb` and the full q panel are being read.
+**Order of work — CPU and existing artifacts before any new training:**
+1. *Raw against EMA on existing checkpoints*, through ONE generation path: the anchor, `K0`, `K0b`, `K0L`, `K0Lb`,
+   one French arm, on the Kabyle panels and the parent-language panel. Until then no statement about stopping or
+   about promotion uses the numbers of readout sections 29-32 (all raw).
+2. *EMA semantics, to be WRITTEN before any consolidated run and reviewed*: (a) fork — the EMA of an arm restarts
+   at a fork (`min(decay, (1 + step) / (10 + step))`: 0.18 at step 1, ledger D12-20), so a 1,000-step arm's EMA
+   averages roughly its last hundred steps and forgets the parent's; (b) continuation — whether a fork continues the
+   parent's EMA, and with which decay; a FIXED decay is not adopted blindly: at 0.999 a 1,000-step arm's EMA would
+   still be about 37 % parent (0.999^1000), which changes what "the arm" is — the choice is made from a measured
+   comparison on existing checkpoints or a short calibrated run, not by default; (c) evaluation — which weights
+   every readout uses, stated in its table; (d) export — the weights a promoted generation ships, equal to the
+   weights its gates were measured on.
+3. *Stopping, measured before it is treated* (ledger D13-20; `reviews/20261213_eos/`): the stop loss averages over
+   all frames (about 50 non-stop frames to one stop frame for 4-second rows, about 186 to one for 15-second French
+   rows) and long donor rows shift the stop prior. First: log the positive and the negative part of the stop loss
+   apart (trainer revision 7, no change of training), and measure with STIT — premature termination, excessive
+   duration, truncation, trailing silence — on real speech first, then on the arms. NO positive-class weight is
+   introduced without a calibrated experiment (one factor, matched control, stated prediction).
+4. *Promotion gates rewritten* (ledger D13-18): no pass by "the gap is stated on its card"; an uncalibrated
+   language is UNSUPPORTED — it blocks a claim about that language, it is never a silent pass; identity by a rule
+   with the three gates of the verdict tool (coverage, twin false alarm, twin preservation), never a count alone;
+   stopping by the calibrated metric set, on the export weights.
+**G2**, when the above exists: a practical STAGED JOINT EXPANSION from the immutable G1 anchor — verified French
+and Kabyle data with their receipts, replay of the parent languages, plain objective, one run, reviewed before it
+starts, promoted only if every gate passes. It is NOT described as rehearsal-free continual learning: sequential
+acquisition loses the earlier capability partially in two seeds and rehearsal keeps it (readout 29.1-29.2).
+
+## 15. What the structured encoder is worth: a three-arm matched comparison (DESIGNED and recorded; NOT launched)
+The track so far shows that supervised training with replay works — which the earlier tokenizer-based generations
+already showed. Whether the structured phonetic encoder gives data efficiency, retention or an advantage on new
+phonemes beyond ordinary fine-tuning of the foundation is NOT established (adversarial review, finding U-28).
+**Arms** (same foundation weights, same parent data, same trainer revision, batch, prompts, seeds):
+- **U** — the structured hybrid encoder (articulatory features, modifier lane, context blocks, language FiLM);
+- **A** — an atomic segment encoder: one learned vector per segment, with the SAME context blocks and language
+  conditioning (separates featural structure from segment granularity and from the conditioning);
+- **T** — the legacy IPA Unigram tokenizer with its embedding table (the lineage of the earlier generations).
+**Fairness conditions**: each arm trains its own parent on the same pool; a two-point learning-rate check of the
+front end per arm before the comparison is locked (a sparse table and a dense projection do not want the same
+rate); expansions from each arm's own parent with the plain objective, two seeds.
+**Probes**: (i) a close language at low dose — French 1 h and 3 h from the LOCKED manifests of round 1, read at
+250 / 500 / 1,000 steps (equal compute and equal passes); (ii) a distant language with new phonemes — Kabyle 3 h,
+2,000 steps, the emphatics, q and their plain twins by the gated identity rule.
+**Evaluation**: export (EMA) weights; phone error rate and calibrated identity; a word-error recogniser on every
+parent language including the ones the phone recogniser cannot calibrate; speaker similarity; the stopping metric
+set; latency and memory.
+**Decision rule (to be fixed with numbers before the run)**: the structured encoder justifies itself in this track
+only if it beats T (and A) in two seeds by a paired-bootstrap margin on at least one of — French error at 1 h,
+identity of the new Kabyle contrasts at equal steps, steps or data needed to reach a fixed level, parent retention
+and stopping — without regressing speaker similarity or latency. A tie is a result: the track then keeps the
+simplest front end that serves the runtime.
+**Before its budget is fixed**: recover from the records the actual data exposure and compute of the historical
+parents (hours, steps, passes per language; `docs/GENEALOGY_AND_RELEASE_ROADMAP.md`, the campaign's run records) —
+write NOT RECOVERABLE where they cannot be. **Not launched** until the trainer and evaluation contracts above are
+stable (trainer revision 7 pinned, EMA semantics written, the stopping metrics calibrated): three parents trained on
+a moving trainer would have to be trained again.
