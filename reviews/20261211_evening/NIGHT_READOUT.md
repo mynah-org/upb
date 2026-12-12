@@ -557,3 +557,42 @@ Rules written beforehand: NIGHT_PLAN.md, "Relational parents". Same panel, every
   one acquisition seed each, core distances not matched between maps: nothing more can be said.
 - For the record of predictions: no prediction was written for the ORDER of the two maps; the plan only said both
   had to agree for a parent-level reading. They did not.
+
+## 21. Relational parents before the acquisition, and each arm against its OWN parent (2026-12-12, 08:40 UTC)
+
+Panel `kab_zx2` (150 held-out zˤ, 122 speakers; 24 plain z twins, 22 speakers); all tokens scored, none unread;
+speaker bootstrap. Tables: `results/night/iv_tables/RELPE_084023.json`, `REL1OWN_084033.json`, `REL2OWN_084034.json`,
+`HYBP2OWN_084034.json`. Reading: judged marked at the expected position — modifier marking, not base identity.
+
+| parent (no acquisition) | zˤ marked | twin z judged marked | vs hybrid parent 1 (zˤ) |
+|---|---|---|---|
+| hybrid parent 1 | 0.253 [0.19, 0.33] | 0.208 [0.07, 0.41] | — |
+| hybrid parent 2 | 0.233 [0.17, 0.30] | 0.167 [0.04, 0.33] | −0.020 [−0.09, 0.05] |
+| flat parent | 0.347 [0.28, 0.43] | 0.292 [0.14, 0.46] | +0.093 [0.01, 0.17] |
+| relational 1 (free map) | 0.253 [0.19, 0.32] | 0.292 [0.12, 0.50] | 0.000 [−0.06, 0.06] |
+| relational 2 (bounded map) | 0.233 [0.17, 0.30] | 0.417 [0.23, 0.62] | −0.020 [−0.10, 0.06] |
+
+Before any acquisition every parent judges about a quarter of the held-out zˤ tokens "marked" and a similar or
+larger share of the plain twins: the parents do not separate the pair (the relational 2 parent marks MORE twins than
+targets). The intervals of the differences between parents contain zero for the hybrid and relational ones; that is
+not evidence that the parents are equal.
+
+| arm vs its own parent (paired, 150 zˤ) | held-out zˤ | gain over own parent | twin false alarm (24) | twin change vs parent |
+|---|---|---|---|---|
+| hybrid parent 2, held-out arm | 0.780 | **+0.547 [0.47, 0.62]** | 0.042 | −0.125 [−0.32, 0.05] |
+| hybrid parent 2, seen arm | 0.920 | +0.687 [0.62, 0.76] | 0.083 | −0.083 [−0.27, 0.08] |
+| relational 1, held-out arm | 0.333 | **+0.080 [−0.01, 0.17]** | 0.000 | −0.292 [−0.50, −0.12] |
+| relational 1, seen arm | 0.660 | +0.407 [0.32, 0.49] | 0.042 | −0.250 [−0.50, −0.04] |
+| relational 2, held-out arm | 0.607 | **+0.373 [0.28, 0.47]** | 0.000 | −0.417 [−0.62, −0.23] |
+| relational 2, seen arm | 0.967 | +0.733 [0.66, 0.80] | 0.042 | −0.375 [−0.59, −0.14] |
+
+What this adds to section 20:
+- The validity gate of the relational arms is met in the sense that the parents were scored on the same panel with
+  no unread token and start at the hybrid parents' level; the low held-out rate of relational 1 is therefore a small
+  GAIN (+0.08, interval containing zero — not evidence of no gain), not a low starting point.
+- Relational 2's held-out gain (+0.37) is real against its own parent and smaller than either hybrid parent's
+  (+0.55 for parent 2). The two relational maps still disagree, so the parent-level verdict of section 20
+  (INCONCLUSIVE by the pre-written rule) stands unchanged.
+- In every arm the acquisition REMOVES twin false alarms that the parent had (to 0-2 of 24): the acquired behaviour
+  separates the pair, the parents' quarter of "marked" judgements does not.
+- Not measured here: base identity of the relational arms' outputs (decoding queued separately); only 24 twins.
