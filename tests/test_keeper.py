@@ -65,9 +65,18 @@ def test_the_lock_table_is_read_never_taken(tmp_path):
     assert K.lock_held(str(tmp_path / "absent.lock"), str(table)) is False   # no file, no holder; and nothing is created
     assert not (tmp_path / "absent.lock").exists()
     assert K.lock_held(str(f), str(tmp_path / "no_table")) is None
-    with open(f, "a+") as h:                                                 # the probe must not need, nor disturb, the lock
-        fcntl.flock(h.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        assert K.lock_held(str(f), str(table)) is True
+    table.write_text(f"1: -> FLOCK  ADVISORY  WRITE 4242 {key} 0 EOF\n")     # a process WAITING for the lock does not hold it
+    assert K.lock_held(str(f), str(table)) is False
+    table.write_text(f"1: FLOCK  ADVISORY  WRITE 4242 00:00:{st.st_ino} 0 EOF\n2: FLOCK ADVISORY WRITE {key} 9:9:9 0 EOF\n")   # same inode elsewhere; the key in the pid column
+    assert K.lock_held(str(f), str(table)) is False
+    table.write_text("")
+    with open(f, "a+") as h:                                                 # the answer comes from the table alone: really locked, empty table -> False,
+        fcntl.flock(h.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)               # and a second handle can still take the lock at once after the probe ran
+        assert K.lock_held(str(f), str(table)) is False
+        fcntl.flock(h.fileno(), fcntl.LOCK_UN)
+        assert K.lock_held(str(f), str(table)) is False
+        with open(f, "a+") as h2:
+            fcntl.flock(h2.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
 def test_nothing_admissible_means_no_start(tmp_path):
@@ -140,7 +149,7 @@ def test_a_session_without_the_lock_waits_then_asks_for_attention_and_never_star
     now = 1_000_000.0
     d, detail, state, _ = K.decide(a, now=now, session=lambda n: True, held=lambda p: False, free_gb=500, alive=lambda r: [])
     assert d == "wait" and state["wait_since"] == now
-    (rt / "keeper_state.json").write_text(json.dumps({"starts": [], "wait_since": now}))
+    (rt / "keeper_state.json").write_text(json.dumps({"starts": [], "seen": [], "wait_since": now}))
     assert D(a, now=now + K.WAIT_LIMIT_S - 1, session=lambda n: True)[0] == "wait"
     assert D(a, now=now + K.WAIT_LIMIT_S, session=lambda n: True)[0] == "attention"
     assert D(a, session=lambda n: None)[0] == "attention"                    # tmux cannot be asked
@@ -164,7 +173,7 @@ def test_a_queue_lock_that_is_never_released_is_a_bounded_wait_not_a_hang(tmp_pa
     assert K.read_queue(a.queue, wait_s=0.5)[1] is None
 
 
-def test_low_or_unknown_disk_is_not_a_start(tmp_path):
+def test_low_or_unknown_disk_is_not_a_start(tmp_path, monkeypatch):
     a, _, _ = setup(tmp_path, [E("a")]); a.min_free_gb = 100.0
     assert D(a, free_gb=99.0)[0] == "attention" and D(a, free_gb=float("nan"))[0] == "attention"
     assert D(a, free_gb=100.0)[0] == "start"
@@ -172,32 +181,46 @@ def test_low_or_unknown_disk_is_not_a_start(tmp_path):
     assert K.decide(a, session=lambda n: False, held=lambda p: False, alive=lambda r: [])[0] == "attention"
     a.min_free_gb = 0.0
     assert K.decide(a, session=lambda n: False, held=lambda p: False, alive=lambda r: [])[0] == "start"
+    qdir = str(Path(a.queue).resolve().parent)                               # the queue's file system is the short one
+
+    def usage(p):
+        return SimpleNamespace(free=(5 if str(p) == qdir else 500) * 2**30)
+    a.min_free_gb = 100.0
+    monkeypatch.setattr(K.shutil, "disk_usage", usage)
+    d = K.decide(a, session=lambda n: False, held=lambda p: False, alive=lambda r: [])
+    assert d[0] == "attention" and "5 GiB" in d[1]
 
 
-def test_the_start_budget_counts_completed_runs_only_and_has_no_window(tmp_path):
+def test_the_start_budget_counts_new_completed_runs_only_and_has_no_window(tmp_path):
     a, rt, qf = setup(tmp_path, [ran("a"), E("b")])
     now = 2_000_000.0
-    fp = K.progress(json.loads(Path(qf).read_text()))[0]
-    starts = [[now - 90000, fp, 0], [now - 5000, fp, 1], [now + 50, fp, 2]]  # old, recent, and one stamped in the future
-    (rt / "keeper_state.json").write_text(json.dumps({"starts": starts}))
+    seen = K.completed([ran("a")])
+
+    def state(starts=3):
+        (rt / "keeper_state.json").write_text(json.dumps({"starts": [now - 90000, now - 5000, now + 50][:starts], "seen": seen}))
+    state()
     d = D(a, now=now)
     assert d[0] == "attention" and "3 starts" in d[1]
     assert D(a, now=now + 10 * 86400)[0] == "attention"                      # waiting does not reset it
+    state(2); assert D(a, now=now) == ("start", "b")                         # two starts: one more is allowed
     for not_progress in ([ran("a"), E("b"), E("x", "BLOCKED")], [ran("a"), E("b"), E("x", "HELD")], [ran("a"), E("b"), E("y", "PASS")],   # a status without a run
-                         [ran("a"), E("b", "PENDING", run_id="b-old")]):
-        Path(qf).write_text(json.dumps(not_progress)); assert D(a, now=now)[0] == "attention", not_progress
-    for status in sorted(K.RAN):                                             # any completed run of another entry is progress
-        Path(qf).write_text(json.dumps([ran("a"), ran("b", status), E("c")]))
-        assert D(a, now=now) == ("start", "c"), status
-    Path(qf).write_text(json.dumps([E("b")]))                                # the finished entry was removed: a new fingerprint, but
-    (rt / "keeper_state.json").write_text(json.dumps({"starts": [[now, K.progress([E("b")])[0], i] for i in range(3)]}))
-    assert D(a, now=now)[0] == "attention"                                   # three starts at THAT fingerprint still stop it
-    assert "BLOCKED" not in K.RAN and "HELD" not in K.RAN and "PENDING" not in K.RAN
+                         [ran("a"), E("b", "PENDING", run_id="b-old")], [ran("a"), E("b"), E("x", "BLOCKED", run_id="x-1")],
+                         [E("b")],                                                                   # the finished entry was removed
+                         [E("a", "PENDING"), E("b")]):                                               # ... or sent back for a retry that has not run
+        state(); Path(qf).write_text(json.dumps(not_progress)); assert D(a, now=now)[0] == "attention", not_progress
+    for status in sorted(K.RAN):                                             # a NEW completed run of any kind is progress
+        state(); Path(qf).write_text(json.dumps([ran("a"), ran("b", status), E("c")]))
+        d, detail, st, _ = K.decide(a, now=now, session=lambda n: False, held=lambda p: False, free_gb=500, alive=lambda r: [])
+        assert (d, detail) == ("start", "c") and st["starts"] == [] and set(K.completed([ran("b", status)])) <= set(st["seen"]), status
+    state(); Path(qf).write_text(json.dumps([E("a", "PASS", run_id="a-second-run"), E("b")]))        # the retry ran: a new pair
+    assert D(a, now=now) == ("start", "b")
+    assert K.RAN.isdisjoint({"BLOCKED", "HELD", "PENDING", "RUNNING"}) and len(K.RAN) == 9
 
 
 def test_a_state_file_that_cannot_be_trusted_is_not_an_empty_history(tmp_path):
-    for n, text in enumerate(("{broken", json.dumps([]), json.dumps({"starts": ["x"]}), json.dumps({"starts": [["a", "f", 1]]}), json.dumps({"starts": [[1.0, "f"]]}),
-                              json.dumps({"starts": [], "wait_since": "x"}), json.dumps({"starts": {}}))):
+    for n, text in enumerate(("{broken", json.dumps([]), json.dumps({"starts": ["x"]}), json.dumps({"starts": [[1.0]]}), json.dumps({"starts": [True]}),
+                              json.dumps({"starts": [], "wait_since": "x"}), json.dumps({"starts": {}}), json.dumps({"starts": [], "seen": [1]}),
+                              '{"starts": [], "wait_since": NaN}', json.dumps({"starts": [], "wait_since": True}), '{"starts": [Infinity]}')):
         a, rt, _ = setup(tmp_path / str(n), [E("a")])
         (rt / "keeper_state.json").write_text(text)
         d = D(a)
@@ -219,6 +242,14 @@ def run(a, *extra, start=None, env=None, tmux_rc=1):
     return subprocess.run(cmd, capture_output=True, text=True, timeout=120, env=e, cwd=str(a.cwd) if getattr(a, "cwd", None) else None), marker
 
 
+def dec(r):
+    """The decision line without its UTC timestamp (which must be there: the cron log is read by it)."""
+    out = r if isinstance(r, str) else r.stdout
+    stamp, _, rest = out.partition(" ")
+    assert out == "" or (len(stamp) == 20 and stamp.endswith("Z") and stamp[10] == "T"), out
+    return rest
+
+
 def decisions(rt):
     p = Path(rt) / "keeper_decisions.jsonl"
     return [json.loads(x)["decision"] for x in p.read_text().splitlines()] if p.exists() else []
@@ -228,15 +259,15 @@ def test_a_start_is_recorded_before_it_runs_counted_and_stops_at_three(tmp_path)
     a, rt, _ = setup(tmp_path, [E("a")])
     for n in (1, 2, 3):
         r, marker = run(a)
-        assert r.returncode == 0 and r.stdout.startswith("start:"), r.stdout + r.stderr
+        assert r.returncode == 0 and dec(r).startswith("start:"), r.stdout + r.stderr
         assert marker.read_text() == "x" * n                                 # the state file existed when the start command ran
         assert len(json.loads((rt / "keeper_state.json").read_text())["starts"]) == n
     assert "has-session -t =upb-kt" in (rt / "tmux_calls.txt").read_text()   # the exact-match form: no prefix collision
     r, marker = run(a)
-    assert r.stdout.startswith("attention:") and marker.read_text() == "xxx" and (rt / "KEEPER_ATTENTION").exists()
+    assert dec(r).startswith("attention:") and marker.read_text() == "xxx" and (rt / "KEEPER_ATTENTION").exists()
     assert decisions(rt) == ["start"] * 3 + ["attention"]
     r, _ = run(a)                                                            # and it stays there: a later round does not clear the flag
-    assert r.stdout.startswith("attention:") and (rt / "KEEPER_ATTENTION").exists()
+    assert dec(r).startswith("attention:") and (rt / "KEEPER_ATTENTION").exists()
 
 
 def test_a_start_command_that_fails_is_attention_is_counted_and_does_not_clear_the_flag(tmp_path):
@@ -244,47 +275,95 @@ def test_a_start_command_that_fails_is_attention_is_counted_and_does_not_clear_t
     (rt / "KEEPER_ATTENTION").write_text("earlier\n")
     for start in ("false", "/no/such/command", "'unbalanced"):
         r, _ = run(a, start=start)
-        assert r.returncode == 0 and r.stdout.startswith("attention:"), (start, r.stdout, r.stderr)
+        assert r.returncode == 0 and dec(r).startswith("attention:"), (start, r.stdout, r.stderr)
         assert (rt / "KEEPER_ATTENTION").exists() and "Traceback" not in r.stderr
-    assert len(json.loads((rt / "keeper_state.json").read_text())["starts"]) >= 2   # failed starts use the budget
+    assert len(json.loads((rt / "keeper_state.json").read_text())["starts"]) == 2   # the two that ran count; the one that could not be parsed never ran
 
 
 def test_attention_is_cleared_only_by_a_healthy_round(tmp_path):
     a, rt, qf = setup(tmp_path, [E("a")])
     (rt / "KEEPER_ATTENTION").write_text("earlier\n")
     r, _ = run(a)
-    assert r.stdout.startswith("start:") and (rt / "KEEPER_ATTENTION").exists()          # a start is not yet a healthy worker
+    assert dec(r).startswith("start:") and (rt / "KEEPER_ATTENTION").exists()          # a start is not yet a healthy worker
     lock = Path(str(qf.resolve()) + ".worker.lock"); lock.write_text("")
     st = os.stat(lock)
     (rt.parent / "locks_table").write_text(f"1: FLOCK  ADVISORY  WRITE 77 {os.major(st.st_dev):02x}:{os.minor(st.st_dev):02x}:{st.st_ino} 0 EOF\n")
     n = len(decisions(rt))
     r, _ = run(a, "--dry-run")
-    assert r.stdout.startswith("healthy:") and (rt / "KEEPER_ATTENTION").exists()        # a dry run changes nothing
+    assert dec(r).startswith("healthy:") and (rt / "KEEPER_ATTENTION").exists()        # a dry run changes nothing
     r, _ = run(a)
-    assert r.stdout.startswith("healthy:") and not (rt / "KEEPER_ATTENTION").exists()
+    assert dec(r).startswith("healthy:") and not (rt / "KEEPER_ATTENTION").exists()
     assert len(decisions(rt)) == n                                                       # healthy rounds are not logged
+
+
+def test_a_start_command_that_leaves_a_child_holding_its_output_does_not_hold_the_keeper(tmp_path):
+    a, rt, _ = setup(tmp_path, [E("a")])
+    t = time.monotonic()
+    r, _ = run(a, start="bash -c 'sleep 20 &'")                              # PENDING work, no worker: the start command really runs
+    assert dec(r).startswith("start:") and time.monotonic() - t < 8, r.stdout + r.stderr
 
 
 def test_idle_rounds_are_not_logged_and_dry_run_starts_nothing(tmp_path):
     a, rt, _ = setup(tmp_path, [ran("a")])
     r, marker = run(a)
-    assert r.stdout.startswith("idle:") and decisions(rt) == [] and not marker.exists()
+    assert dec(r).startswith("idle:") and decisions(rt) == [] and not marker.exists()
     a, rt, _ = setup(tmp_path / "2", [E("a")])
     r, marker = run(a, "--dry-run")
-    assert r.stdout.startswith("start:") and not marker.exists() and not (rt / "keeper_state.json").exists() and decisions(rt) == ["start(dry-run)"]
+    assert dec(r).startswith("start:") and not marker.exists() and not (rt / "keeper_state.json").exists() and decisions(rt) == ["start(dry-run)"]
 
 
 def test_stop_files_stop_the_command_too(tmp_path):
     a, rt, _ = setup(tmp_path, [E("a")])
     (rt / "KEEPER_STOP").write_text("x")
     r, marker = run(a)
-    assert r.stdout.startswith("stopped:") and not marker.exists()
+    assert dec(r).startswith("stopped:") and not marker.exists()
     (rt / "KEEPER_STOP").unlink(); stop = tmp_path / "machine_stop"; stop.write_text("x")
     r, marker = run(a, "--machine-stop", str(stop))
-    assert r.stdout.startswith("stopped:") and not marker.exists()
-    stop.unlink()                                                            # a stop that appears while the round is deciding
-    r, marker = run(a, start="true", env={})                                 # (baseline: starts)
-    assert r.stdout.startswith("start:")
+    assert dec(r).startswith("stopped:") and not marker.exists()
+    stop.unlink()
+
+
+def test_a_stop_created_while_the_round_decides_stops_it_and_costs_no_start(tmp_path, monkeypatch):
+    a, rt, _ = setup(tmp_path, [E("a")]); a.start_cmd = f"{sys.executable} -c \"open(r'{rt}/started.txt','w').write('x')\""
+
+    real_decide = K.decide
+
+    def decide_then_stop(args, now):
+        out = real_decide(args, now, session=lambda n: False, held=lambda p: False, free_gb=500, alive=lambda r: [])
+        (rt / "KEEPER_STOP").write_text("now")
+        return out
+    monkeypatch.setattr(K, "decide", decide_then_stop)
+    d = K.act(a, rt, 1000.0)
+    assert d[0] == "stopped" and not (rt / "started.txt").exists() and not (rt / "keeper_state.json").exists()
+    monkeypatch.setattr(K, "decide", lambda args, now: real_decide(args, now, session=lambda n: False, held=lambda p: False, free_gb=500, alive=lambda r: []))
+    (rt / "KEEPER_STOP").unlink()
+    assert K.act(a, rt, 1000.0)[0] == "start" and (rt / "started.txt").exists()       # the same call without the stop does start
+
+
+def test_a_session_without_a_worker_is_remembered_across_rounds_and_escalates(tmp_path):
+    a, rt, _ = setup(tmp_path, [E("a")])
+    r, marker = run(a, tmux_rc=0)                                            # tmux says the session exists; nobody holds the lock
+    assert dec(r).startswith("wait:") and not marker.exists()
+    st = json.loads((rt / "keeper_state.json").read_text()); assert st["wait_since"] > 0
+    st["wait_since"] -= K.WAIT_LIMIT_S + 5; (rt / "keeper_state.json").write_text(json.dumps(st))   # as if the first round were 20 minutes ago
+    r, marker = run(a, tmux_rc=0)
+    assert dec(r).startswith("attention:") and (rt / "KEEPER_ATTENTION").exists() and not marker.exists()
+    r, marker = run(a, tmux_rc=1)                                            # the session is gone: the clock is reset and the work starts
+    assert dec(r).startswith("start:") and json.loads((rt / "keeper_state.json").read_text())["wait_since"] == 0
+
+
+def test_relative_paths_keep_their_meaning_after_the_change_of_directory(tmp_path):
+    a, rt, qf = setup(tmp_path, [E("a")])
+    (tmp_path / "upb-runtime" / "KEEPER_STOP").write_text("x")
+    base = tmp_path / "upb-runtime"
+    fake = rt.parent / "bin"; fake.mkdir(exist_ok=True); (fake / "tmux").write_text("#!/bin/sh\nexit 1\n"); (fake / "tmux").chmod(0o755)
+    (base / "table").write_text("")
+    cmd = [sys.executable, KEEPER, "--queue", "queues/standalone.json", "--runtime", "worker/standalone", "--name", "kt", "--min-free-gb", "0", "--proc-locks", "table", "--start-cmd", "true"]
+    env = {**os.environ, "PATH": f"{fake}{os.pathsep}{os.environ['PATH']}"}
+    r = subprocess.run(cmd + ["--machine-stop", "KEEPER_STOP"], capture_output=True, text=True, cwd=str(base), env=env)
+    assert dec(r).startswith("stopped:"), r.stdout + r.stderr                # the relative stop file was found
+    r = subprocess.run(cmd + ["--machine-stop", "no_such_stop"], capture_output=True, text=True, cwd=str(base), env=env)
+    assert dec(r).startswith("start:"), r.stdout + r.stderr
 
 
 def test_concurrent_keepers_only_one_decides(tmp_path):
@@ -297,16 +376,16 @@ def test_concurrent_keepers_only_one_decides(tmp_path):
     procs = [subprocess.Popen([sys.executable, KEEPER, "--queue", a.queue, "--runtime", a.runtime, "--name", "kt", "--min-free-gb", "0", "--proc-locks", str(rt.parent / "locks_table"), "--start-cmd", slow],
                               stdout=subprocess.PIPE, text=True, env={**os.environ, "PATH": f"{rt.parent / 'bin'}{os.pathsep}{os.environ['PATH']}"}) for _ in range(5)]
     outs = [p.communicate(timeout=60)[0] for p in procs]
-    assert sum(o.startswith("start:") for o in outs) == 1 and (rt / "started.txt").read_text() == "x", outs
+    assert sum(o.split(' ', 1)[-1].startswith("start:") for o in outs) == 1 and (rt / "started.txt").read_text() == "x", outs
 
 
 def test_errors_are_a_recorded_attention_never_a_crash_or_a_start(tmp_path):
     a, rt, _ = setup(tmp_path, [E("a")])
     r, marker = run(a, "--min-free-gb", "not-a-number")
-    assert r.returncode == 0 and r.stdout.startswith("attention: keeper error") and not marker.exists() and "Traceback" not in r.stderr
+    assert r.returncode == 0 and dec(r).startswith("attention: keeper error") and not marker.exists() and "Traceback" not in r.stderr
     Path(a.queue + ".worker.lock").write_text("")                           # a lock file exists and the lock table cannot be read
     r, marker = run(a, "--proc-locks", str(tmp_path / "no_table"))
-    assert r.stdout.startswith("attention:") and not marker.exists()
+    assert dec(r).startswith("attention:") and not marker.exists()
     assert decisions(rt) == ["attention", "attention"] and (rt / "KEEPER_ATTENTION").exists()
 
 
@@ -328,7 +407,7 @@ def test_the_keeper_decides_from_the_repository_directory_whatever_cron_gives_it
         a, rt, _ = setup(tmp_path, [E("a", requires=[{"id": "p", "queue": str(rel), "artifact_state": "READY"}])])
         a.cwd = tmp_path
         r, marker = run(a)
-        assert r.stdout.startswith("start:"), r.stdout + r.stderr
+        assert dec(r).startswith("start:"), r.stdout + r.stderr
     finally:
         other.unlink()
 
@@ -341,7 +420,7 @@ def worker_cmd(a, max_s):
 
 def real(a, start):
     return subprocess.run([sys.executable, KEEPER, "--queue", a.queue, "--runtime", a.runtime, "--name", f"keeper-test-{os.getpid()}", "--min-free-gb", "0", "--start-cmd", start],
-                          capture_output=True, text=True, timeout=120).stdout
+                          capture_output=True, text=True, timeout=120).stdout.partition(" ")[2]
 
 
 def status(a):
@@ -377,7 +456,6 @@ def test_linux_normal_expiry_then_restart_runs_each_entry_once(tmp_path):
     assert status(a)["e2"] == "PENDING"
     assert real(a, worker_cmd(a, 30)).startswith("start:")                  # normal expiry with pending work: restarted
     assert wait_for(lambda: status(a)["e2"] not in ("PENDING", "RUNNING"))
-    t = time.monotonic(); assert real(a, "bash -c 'sleep 20 &'").startswith(("healthy:", "idle:", "start:")) and time.monotonic() - t < 10   # a start command that leaves a child does not hold the keeper
     runs = sorted(p.name.rsplit("-", 1)[0] for p in (rt / "runs").iterdir())
     assert runs == ["e1", "e2"], runs                                        # each entry ran exactly once
     assert "REFUSED" not in (rt / "worker.out").read_text()

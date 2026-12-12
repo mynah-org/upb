@@ -17,10 +17,10 @@ It starts the queue worker when, and only when, ALL of this holds; otherwise it 
   7. the queue holds an entry the worker would admit now (queue_worker's own dependency pass and admission, on a
      copy, from the repository's directory as the worker runs; HELD is never admissible; the queue is not written);
   8. the disk has the free space the launchers require (the smaller of the runtime's and the queue's file systems);
-  9. the start budget is not used up: at most MAX_STARTS starts while no entry COMPLETED A RUN in between (the
-     set of (id, run_id) of entries that ran; a BLOCKED entry, a removed entry or a retry is not progress). There
-     is no time window: after the third start without progress the keeper stays in attention until an entry
-     completes a run or a person removes keeper_state.json.
+  9. the start budget is not used up: at most MAX_STARTS starts while no entry COMPLETED A NEW RUN in between (an
+     (id, run_id) pair never seen before in a completed status; a BLOCKED entry, a removed entry or a retry that
+     has not run yet is not progress). There is no time window: after the third start without progress the keeper
+     stays in attention until an entry completes a new run or a person removes keeper_state.json.
 The keeper never edits the queue, never kills, never runs an entry and never accounts GPU time: the worker and the
 launchers' own guards (gate, budget, disk, dependencies) stay the only path to a job. Any doubt, any error and any
 unreadable state = no start, and a record. Decisions other than "healthy" / "idle" are appended to
@@ -34,6 +34,7 @@ import copy
 import fcntl
 import hashlib
 import json
+import math
 import os
 import shlex
 import shutil
@@ -69,8 +70,8 @@ def lock_held(path, proc_locks="/proc/locks"):
         return None
     want = f"{os.major(st.st_dev):02x}:{os.minor(st.st_dev):02x}:{st.st_ino}"
     for line in lines:
-        f = line.split()                                      # "1: FLOCK ADVISORY WRITE 1234 103:02:5678 0 EOF" ("->" marks a waiter)
-        if "FLOCK" in f and want in f:
+        f = line.split()                                      # "1: FLOCK ADVISORY WRITE 1234 103:02:5678 0 EOF"; a waiter is "1: -> FLOCK ..."
+        if len(f) >= 6 and f[1] == "FLOCK" and f[5] == want:  # a HELD flock on exactly this file (not a waiter, not a POSIX lock)
             return True
     return False
 
@@ -112,11 +113,11 @@ def admissible(entries):
     return None if entry is None else entry["id"]
 
 
-def progress(entries):
-    """Fingerprint of the runs that completed: changes only when an entry finishes a run (not on BLOCKED, HELD,
-    a removal that leaves the others, or a status edited by hand without a run)."""
-    ran = sorted((x["id"], str(x.get("run_id"))) for x in entries if x.get("status") in RAN and x.get("run_id"))
-    return hashlib.sha256(json.dumps(ran).encode()).hexdigest()[:16], len(ran)
+def completed(entries):
+    """The runs that completed, as short digests of (id, run_id): BLOCKED, HELD, PENDING and a status without a run
+    are not in it."""
+    return sorted({hashlib.sha256(json.dumps([x["id"], str(x.get("run_id"))]).encode()).hexdigest()[:16]
+                   for x in entries if x.get("status") in RAN and x.get("run_id")})
 
 
 def load_state(rt):
@@ -125,14 +126,16 @@ def load_state(rt):
     try:
         s = json.loads(p.read_text())
     except FileNotFoundError:
-        return {"starts": []}, None
+        return {"starts": [], "seen": []}, None
     except (OSError, ValueError) as e:
         return None, f"keeper_state.json unreadable ({type(e).__name__}): remove it by hand after looking at the worker"
-    ok = isinstance(s, dict) and isinstance(s.get("starts", []), list) and all(
-        isinstance(x, list) and len(x) == 3 and isinstance(x[0], (int, float)) and not isinstance(x[0], bool) and isinstance(x[1], str) and isinstance(x[2], int) for x in s.get("starts", []))
-    if not ok or not isinstance(s.get("wait_since", 0), (int, float)):
+    def num(v):
+        return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    ok = (isinstance(s, dict) and isinstance(s.get("starts", []), list) and all(num(x) for x in s.get("starts", []))
+          and isinstance(s.get("seen", []), list) and all(isinstance(x, str) for x in s.get("seen", [])) and num(s.get("wait_since", 0)))
+    if not ok:
         return None, "keeper_state.json malformed: remove it by hand after looking at the worker"
-    s.setdefault("starts", [])
+    s.setdefault("starts", []); s.setdefault("seen", [])
     return s, None
 
 
@@ -191,7 +194,8 @@ def decide(args, now=None, session=session_exists, held=None, free_gb=None, aliv
     except (OSError, ValueError) as e:
         return "attention", f"heartbeat.json unreadable: {type(e).__name__}", state, None
     if hb.get("state") == "RUNNING":
-        return "attention", f"the last heartbeat says a job was RUNNING ({hb.get('entry')}) when the worker went away: resolve it first", state, None
+        return "attention", (f"the last heartbeat says a job was RUNNING ({hb.get('entry')}) when the worker went away. Confirm the job is dead and resolve its "
+                             f"queue entry (qrecover.py / qstale.py); THEN move {rt / 'heartbeat.json'} aside: the keeper does not clear it by itself"), state, None
     entries, err = read_queue(args.queue)
     if err:
         return "attention", err, state, None
@@ -211,11 +215,12 @@ def decide(args, now=None, session=session_exists, held=None, free_gb=None, aliv
             return "attention", f"free space could not be read: {type(e).__name__}", state, None
     if not free_gb >= args.min_free_gb:
         return "attention", f"free space {free_gb:.0f} GiB under the {args.min_free_gb:g} GiB line", state, None
-    fp, _ = progress(entries)
-    same = [x for x in state["starts"] if x[1] == fp]
-    if len(same) >= MAX_STARTS:
-        return "attention", f"{len(same)} starts and no entry completed a run since: not started again (remove keeper_state.json to reset, after looking at the worker)", state, fp
-    return "start", nxt, state, fp
+    done = completed(entries)
+    if set(done) - set(state["seen"]):                        # a run never seen before completed: progress, the budget starts again
+        state["starts"] = []; state["seen"] = sorted(set(state["seen"]) | set(done)); state["_dirty"] = True
+    if len(state["starts"]) >= MAX_STARTS:
+        return "attention", f"{len(state['starts'])} starts and no entry completed a new run since: not started again (move keeper_state.json aside to reset, after looking at the worker)", state, None
+    return "start", nxt, state, None
 
 
 def record(rt, decision, detail, now):
@@ -230,11 +235,11 @@ def act(args, rt, now):
         QW.atomic_write(rt / "keeper_state.json", state)      # since when a session without a worker has been seen
     if decision == "start" and not args.dry_run:
         cmd = shlex.split(args.start_cmd) if args.start_cmd else ["bash", str(HERE / "start_worker.sh"), args.name]
-        state["starts"] = state["starts"][-50:] + [[now, fp, len(state["starts"])]]
-        QW.atomic_write(rt / "keeper_state.json", state)      # recorded BEFORE the start: a start that hangs or fails still counts
         stop = stop_file(args)                                # a stop created while this round was deciding
         if stop:
-            return "stopped", f"stop file {stop} appeared before the start (the attempt is counted)"
+            return "stopped", f"stop file {stop} appeared before the start (nothing started, nothing counted)"
+        state["starts"] = state["starts"] + [now]
+        QW.atomic_write(rt / "keeper_state.json", state)      # recorded BEFORE the start: a start that hangs or fails still counts
         out = rt / "keeper_start.out"                         # a file, not a pipe: a worker that inherits a pipe would hold this round until it ends
         try:
             with open(out, "w") as o:
@@ -263,6 +268,9 @@ def main(argv=None):
     if not rt.is_dir() or not os.path.isfile(args.queue):
         print(f"keeper: {args.runtime} or {args.queue} does not exist: nothing is created here", file=sys.stderr)
         return 2
+    # every path is made absolute HERE, before the change of directory below gives relative ones another meaning
+    args.runtime, args.queue, args.proc_locks = str(rt), str(Path(args.queue).resolve()), os.path.abspath(args.proc_locks)
+    args.machine_stop = os.path.abspath(args.machine_stop) if args.machine_stop else None
     now = time.time()
     try:
         kl = open(rt / "keeper.lock", "a+")
@@ -286,7 +294,7 @@ def main(argv=None):
                 att.unlink(missing_ok=True)
     except OSError as e:
         print(f"keeper: the decision could not be recorded: {type(e).__name__}: {e}", file=sys.stderr)
-    print(f"{decision}: {detail}")
+    print(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(now))} {decision}: {detail}")     # dated: the cron log shows every round
     return 0
 
 

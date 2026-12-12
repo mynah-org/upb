@@ -148,3 +148,30 @@ The guards catch an honest caller's mistakes (a wrong stage, a changed trainer, 
 finished run, an overridden option). They are **not an access control**: a caller who chooses the environment
 chooses the stage name, the stage estimate and the configured paths, and a shell can call the trainer directly.
 The stage and the estimate are fixed where they are reviewed — in the queue specification kept in the repository.
+
+## Keeper (restart of the queue worker without the development machine)
+`standalone/keeper.py` (rules in its header; reviews `reviews/20261213_keeper/`) starts the queue worker again when
+it ended and admissible work is pending, and does nothing on any doubt. It never edits the queue, never kills and
+never runs an entry. Installed per worker as ONE cron line through `standalone/keeper_cron.sh` (which sets its own
+PATH, so the crontab's other jobs are untouched):
+```
+*/10 * * * * /bin/bash /ABSOLUTE/PATH/TO/CHECKOUT/standalone/keeper_cron.sh # upb-keeper-standalone
+```
+With `--dry-run` after the script name it only records what it would do. Status of the installation: `STATE.md`.
+- **Read it**: `$UPB_RUNTIME/worker/standalone/keeper_cron.log` (one dated line per round), `keeper_decisions.jsonl`
+  (every decision other than healthy / idle), `KEEPER_ATTENTION` (exists = a person must look; only a healthy
+  round removes it).
+- **Pause** (maintenance, a manual stop): `touch $UPB_RUNTIME/worker/standalone/KEEPER_STOP` (one queue) or
+  `touch $UPB_RUNTIME/KEEPER_STOP` (the machine). It stops future STARTS only; a running worker is not touched.
+  Resume: remove the file.
+- **After a worker died with a job**: the keeper reports attention and starts nothing. Confirm the job is dead
+  (`python3 experiments/r9/qlive.py $UPB_RUNTIME/worker/standalone`), resolve the RUNNING entry
+  (`experiments/r9/qrecover.py` or `qstale.py`), THEN move `heartbeat.json` aside: the keeper does not clear a
+  heartbeat that says RUNNING.
+- **After three starts with no new completed run** it stops starting: look at `keeper.log` and the last run
+  directory, fix the cause, then move `keeper_state.json` aside.
+- **Uninstall**: `touch $UPB_RUNTIME/worker/standalone/KEEPER_STOP`; then
+  `(crontab -l 2>/dev/null | grep -v '# upb-keeper-standalone' || true) | crontab -`; check `crontab -l`; keep
+  `keeper_decisions.jsonl` and `keeper_cron.log` (they are records); remove the stop file last.
+- Requirements checked on both workers: the runtime is on a local ext file system (the kernel lock table names it
+  by device and inode); tmux's `remain-on-exit` is off.
