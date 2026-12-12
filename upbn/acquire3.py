@@ -114,7 +114,7 @@ def parse(argv=None) -> argparse.Namespace:
     p.add_argument("--text-dropout", type=float, default=0.2)
     p.add_argument("--voice-dropout", type=float, default=0.2)
     p.add_argument("--donor-voice-dropout", type=float, default=-1.0,
-                   help="voice dropout of donor rows, in the main batch and in the contrast pass; "
+                   help="voice dropout of donor rows, in the main batch, in the contrast pass and in the retention pass; "
                         "negative = same as --voice-dropout (replay rows always use --voice-dropout)")
     p.add_argument("--lr-backbone", type=float, default=1e-5)
     p.add_argument("--lr-encoder", type=float, default=2e-4)
@@ -316,6 +316,41 @@ def contrast_history_problem(stored_config: dict | None, a) -> str | None:
     return None
 
 
+REVISION6 = ("twin_detach", "twin_keep_weight", "retain_pairs", "retain_weight")
+
+
+def revision6_on(cfg) -> list[str]:
+    """Names of the revision-6 terms that are switched on in a stored configuration or an argument namespace."""
+    get = cfg.get if isinstance(cfg, dict) else (lambda k, d=None: getattr(cfg, k, d))
+    return [k for k in REVISION6 if get(k) not in (None, False, 0, 0.0, "")]
+
+
+def revision6_resume_problem(stored_config: dict | None, a) -> str | None:
+    """Revision-6 terms are not part of the resume contract. Both directions are refused: asking for them on a
+    resume, and resuming a checkpoint that was trained with them (it would silently continue as revision 5, with
+    the repulsive gradient back and the anchors gone: independent review 2026-12-12)."""
+    if revision6_on(a):
+        return f"--resume with revision-6 terms {revision6_on(a)}: not part of the resume contract (run them in one piece)"
+    if stored_config is not None and revision6_on(stored_config):
+        return f"--resume: the checkpoint was trained with revision-6 terms {revision6_on(stored_config)}; it cannot be continued"
+    return None
+
+
+def parse_pairs(spec: str, what: str) -> dict:
+    """FROM:TO pairs of one option; malformed, repeated or self-mapping entries are refused."""
+    out: dict = {}
+    for x in (y.strip() for y in spec.split(",")):
+        if not x:
+            continue
+        parts = x.split(":")
+        if len(parts) != 2 or not parts[0] or not parts[1] or parts[0] == parts[1] or parts[0] in out:
+            raise SystemExit(f"{what}: malformed, repeated or self-mapping pair {x!r}")
+        out[parts[0]] = parts[1]
+    if not out:
+        raise SystemExit(f"{what}: no pair given")
+    return out
+
+
 def locked_options(a) -> dict:
     """The experiment-defining options exactly as given on the command line (the stored `config` replaces some of
     them by derived values, e.g. the parsed twin pairs: comparing against those refused every resume, 2026-12-10)."""
@@ -365,8 +400,17 @@ def main(argv=None) -> int:
         raise SystemExit("--retain-weight and --retain-pairs go together")
     if (a.twin_detach or a.twin_keep_weight > 0) and not (a.twin_weight > 0 and a.donor_share > 0):
         raise SystemExit("--twin-detach / --twin-keep-weight act in the margin pass: it is off (--twin-weight, --donor-share)")
-    if a.resume and (a.twin_detach or a.twin_keep_weight > 0 or a.retain_weight > 0):
-        raise SystemExit("revision-6 terms cannot be resumed: their options are not part of the resume contract (run them in one piece)")
+    if a.retain_weight > 0 and not a.donor_share > 0:
+        raise SystemExit("--retain-weight acts on donor rows: --donor-share leaves none")
+    if not 0.0 <= a.retain_frame_frac <= 1.0 or not 0.0 <= a.twin_frame_frac <= 1.0:
+        raise SystemExit("--retain-frame-frac and --twin-frame-frac must be in [0, 1]")
+    if a.retain_weight > 0:
+        marked = set(parse_pairs(a.twin_pairs, "--twin-pairs")) if a.twin_pairs.strip() else set()
+        wrong = sorted(set(parse_pairs(a.retain_pairs, "--retain-pairs")) & marked)
+        if wrong:                                              # --twin-pairs is MARKED:PLAIN, --retain-pairs is PLAIN:ACQUIRED
+            raise SystemExit(f"--retain-pairs is PLAIN:ACQUIRED; {wrong} are marked segments of --twin-pairs (direction reversed?)")
+    if a.resume and revision6_on(a):
+        raise SystemExit(revision6_resume_problem(None, a))
     use_teacher = use_anchor or a.twin_keep_weight > 0 or a.retain_weight > 0
     last_step = min(a.steps, a.stop_at) if a.stop_at else a.steps
     save_steps = {int(x) for x in a.save_every.split(",") if x.strip()} | {last_step}
@@ -398,6 +442,9 @@ def main(argv=None) -> int:
         if was.get("sha256") != parent_sha or was.get("weights") != a.parent_weights:
             raise SystemExit(f"--resume: --parent / --parent-weights differ from the run being continued "
                              f"({was.get('path')}, {was.get('weights')})")
+        r6 = revision6_resume_problem(ck["config"], a)
+        if r6:
+            raise SystemExit(r6)
         diff = options_diff(ck["config"].get("options"), a)
         if diff:
             raise SystemExit(f"--resume: options differ from the run being continued (stored, given): {diff}")
@@ -530,12 +577,13 @@ def main(argv=None) -> int:
             contrast_rows.append(i)
     retain_rows = []
     if a.retain_weight > 0:
-        retain_pairs = dict(x.split(":") for x in a.retain_pairs.split(",") if x.strip())
+        retain_pairs = parse_pairs(a.retain_pairs, "--retain-pairs")
         for i, it in enumerate(donor):
             text, n = twin_text(it["ipa"], retain_pairs, seg_cfg)
             if n:
                 it["retain_pack"] = pack_of(text, it.get("language"))
-                assert it["retain_pack"]["features"].shape[0] == it["pack"]["features"].shape[0], "the retention edit changed the segment count"
+                if it["retain_pack"]["features"].shape[0] != it["pack"]["features"].shape[0]:
+                    raise ValueError("the retention edit changed the segment count")
                 retain_rows.append(i)
         if len(retain_rows) < a.contrast_batch:
             raise RuntimeError("not enough donor rows carry the plain counterpart of a retained segment")
@@ -609,6 +657,7 @@ def main(argv=None) -> int:
                                for g in sorted({O.group_of(k) for k in named})},
         "trainable_encoder_parameters": sum(p.numel() for p in encoder_params), "featurization": feat,
         "languages": list(enc.cfg.languages), "twin_pairs": pairs,
+        **({"retain_pairs_parsed": retain_pairs, "retain_rows": len(retain_rows)} if a.retain_weight > 0 else {}),
         "manifests_sha256": {str(p): T.sha256(p) for p in (a.donor_manifest, a.donor_dev_manifest, a.replay_manifest, a.replay_dev_manifest)},
     })
     write_json(a.out / "config.json", config)
@@ -706,18 +755,18 @@ def main(argv=None) -> int:
                                  history_noise=a.history_noise, voice_dropout_rows=vd_rows,
                                  anchor=({**teacher, "rows": anchor_rows} if use_anchor else None))
         rec = dict(m)
+        r6_terms: dict = {}
         if use_contrast:
             crow = [donor[i] for i in draw("contrast", contrast_rows, a.contrast_batch)]
             cb = T.collate(crow, device)
             twin_pack = T.collate([{**it, "pack": it["twin_pack"]} for it in crow], device)["pack"]
             twin, cs = O.contrast_terms3(model, enc, cb, twin_pack, assemble=T.assemble, margin=a.twin_margin,
                                          voice_dropout=contrast_vd, frame_frac=a.twin_frame_frac, history_noise=a.history_noise,
-                                         **({"detach_twin": a.twin_detach, "keep": teacher if a.twin_keep_weight > 0 else None}
+                                         **({"detach_twin": a.twin_detach, "keep": teacher if a.twin_keep_weight > 0 else None, "terms": r6_terms}
                                             if (a.twin_detach or a.twin_keep_weight > 0) else {}))
             loss = loss + a.twin_weight * twin
-            keep_term = cs.pop("keep_term", None)
-            if keep_term is not None:
-                loss = loss + a.twin_keep_weight * keep_term
+            if a.twin_keep_weight > 0:
+                loss = loss + a.twin_keep_weight * r6_terms.pop("keep")
             rec.update(cs)
         if a.retain_weight > 0:
             rrow = [donor[i] for i in draw("retain", retain_rows, a.contrast_batch)]
@@ -744,6 +793,7 @@ def main(argv=None) -> int:
             rec.update({"step": step, "loss": float(loss.detach()), "grad_norm_backbone": gn_b, "grad_norm_encoder": gn_e,
                         "grad_norm_by_group": by_group, "clipping": clip_stats.report(),
                         "elapsed_s": time.time() - t0, "donor_passes": sampler["donor"][2],
+                        **({"retain_passes": sampler["retain"][2]} if "retain" in sampler else {}),
                         "replay_passes": {k: v[2] for k, v in sampler.items() if k.startswith("replay")}})
             with (a.out / "train_telemetry.jsonl").open("a") as f:
                 f.write(json.dumps(rec) + "\n")

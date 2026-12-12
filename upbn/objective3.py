@@ -205,7 +205,7 @@ def local_anchor(z: torch.Tensor, tz: torch.Tensor, sel: torch.Tensor) -> torch.
 
 def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margin: float, voice_dropout: float = 0.0,
                     frame_frac: float = 0.0, history_noise: float = 0.0, detach_twin: bool = False,
-                    keep: dict | None = None) -> tuple[torch.Tensor, dict]:
+                    keep: dict | None = None, terms: dict | None = None) -> tuple[torch.Tensor, dict]:
     """Hinge on (twin error - true error) per row, flow_diag only, everything random shared between the two texts.
 
     Revision 6 (audit ledger D12-16; both off by default, and then no extra random number is drawn and the pass is
@@ -216,8 +216,11 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
     `keep`         {"model": frozen, "enc": frozen}: the stage-start model. The student's conditioning vectors under
                    the TWIN text are pulled to the teacher's under the same twin text, same inputs and same random
                    draws, on the frames the hinge uses: the plain twin keeps the function it had before the stage,
-                   in the very contexts where the marked segment is learned. Returned in the metrics as a tensor
-                   under "keep_term" (the caller weights it); "twin_keep" is its value.
+                   in the very contexts where the marked segment is learned. Both read the twin text under the NULL
+                   language (independent review 2026-12-12): under the donor language the anchor would hold the new
+                   language's own FiLM row at its untrained value on every segment. This is one more student pass.
+                   The term is returned as a tensor in `terms["keep"]` (the caller weights it; the metrics stay
+                   plain numbers, "twin_keep" is its value). `keep` without `terms` is an error.
 
     `history_noise` (revision 4, audit ledger NA-I03): the teacher-forced audio history of the contrast pass gets
     the same kind of noise as the main pass (inputs only, targets clean, training mode only), ONE draw shared by the
@@ -244,10 +247,14 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
         c_history = normalized + c_delta
         # measured on what the backbone will really get (history minus clean history), valid frames only
         c_rms = float((c_history - normalized)[batch["mask"]].float().square().mean().sqrt()) if bool(batch["mask"].any()) else 0.0
+    if keep is not None and terms is None:
+        raise ValueError("keep needs terms: the anchor term is returned through it")
+    twin_free = detach_twin                                    # revision 6: nothing differentiates through the twin branch of the hinge
     state = rng_snapshot(dev)
     true_emb = enc(batch["pack"])
     rng_restore(state)
-    twin_emb = enc(twin_pack)
+    with torch.set_grad_enabled(not twin_free):
+        twin_emb = enc(twin_pack)
     lens = batch["pack"]["lengths"]
     if not torch.equal(lens, twin_pack["lengths"]):
         raise ValueError("true and twin texts must have the same segment counts")
@@ -259,7 +266,8 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
     body = rng_snapshot(dev)
     z_true = run(true_emb)
     rng_restore(body)                                          # same draws in the backbone for the twin, if it has any
-    z_twin = run(twin_emb)
+    with torch.set_grad_enabled(not twin_free):
+        z_twin = run(twin_emb)
     mask = batch["mask"]
     sel = frame_selection(z_true, z_twin, mask, frame_frac)
     target = normalized[sel].float()
@@ -276,14 +284,19 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
     keep_term = None
     if keep is not None:
         after = rng_snapshot(dev)
+        null_pack = {**twin_pack, "lang_ids": torch.zeros_like(twin_pack["lang_ids"])}      # id 0 = the null language
+        rng_restore(state)
+        s_emb = enc(null_pack)                                 # the student's twin text under the null language
+        rng_restore(body)
+        z_keep = run(s_emb)
         with torch.no_grad():
-            rng_restore(state)                                 # the frozen encoder takes the twin text's dropout draws
-            t_emb = keep["enc"](twin_pack)
+            rng_restore(state)                                 # the frozen encoder takes the same dropout draws
+            t_emb = keep["enc"](null_pack)
             rng_restore(body)
             tx, tprefix = assemble(keep["model"].flow_lm, c_history, t_emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
             tz = _backbone_z(keep["model"].flow_lm, tx, tprefix, Ta)
         rng_restore(after)
-        keep_term = local_anchor(z_twin, tz, sel)
+        keep_term = local_anchor(z_keep, tz, sel)
     scale = float(getattr(model.flow, "p_equal", 1.0))
     rows = torch.arange(B, device=dev)[:, None].expand_as(sel)[sel]
     count = sel.sum(1).clamp_min(1)
@@ -300,7 +313,7 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
         out["twin_err_twin"] = float((scale * scale_rows.index_add(0, rows, e_twin.detach()) / count).mean())
     if keep_term is not None:
         out["twin_keep"] = float(keep_term.detach())
-        out["keep_term"] = keep_term
+        terms["keep"] = keep_term
     return twin, out
 
 
@@ -349,9 +362,11 @@ def retain_terms(model, enc, batch: dict, edit_pack: dict, teacher: dict, *, ass
     rng_restore(after)
     sel = frame_selection(tz_edit, tz_true, batch["mask"], frame_frac)
     term = local_anchor(z, tz_edit, sel)
-    moved = (tz_edit.float() - tz_true.float()).norm(dim=-1)[sel].mean() / tz_true.float().norm(dim=-1)[sel].mean().clamp_min(1e-8)
+    moved = 0.0
+    if bool(sel.any()):                                        # an empty selection (no valid frame) must not write NaN
+        moved = float((tz_edit.float() - tz_true.float()).norm(dim=-1)[sel].mean() / tz_true.float().norm(dim=-1)[sel].mean().clamp_min(1e-8))
     return term, {"retain": float(term.detach()), "retain_frames": float(sel.sum()) / max(float(batch["mask"].sum()), 1.0),
-                  "retain_teacher_separation": float(moved)}
+                  "retain_teacher_separation": moved}
 
 
 def group_of(name: str) -> str:

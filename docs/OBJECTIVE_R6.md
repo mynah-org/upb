@@ -1,7 +1,7 @@
 # Trainer revision 6: a contrast that cannot be met by damaging the plain twin (proposal, 2026-12-12)
 
-Status: **PROPOSED, implemented behind options that are off by default, unit-tested on CPU, NOT yet reviewed, NOT
-yet run on a GPU.** Ledger finding: D12-16. Revision 5 and its evidence are unchanged: with the new options off the
+Status: **PROPOSED, implemented behind options that are off by default, unit-tested on CPU, independently reviewed
+(GO WITH CHANGES; the changes are applied, section 6), NOT yet run on a GPU.** Ledger finding: D12-16. Revision 5 and its evidence are unchanged: with the new options off the
 code draws the same random numbers and returns the same values (test
 `test_options_off_draw_and_return_exactly_what_revision5_did`); the pinned revision-5 source list stays the record
 of every arm trained so far.
@@ -50,8 +50,8 @@ cannot be reduced by changing what the twin text produces (test `test_detached_t
 
     L_keep = mean_{frames in S} ‖z_θ(twin) − z_θ₀(twin)‖² / mean_{frames in S} ‖z_θ₀(twin)‖²
 
-same audio history, same voice, same random draws for student and teacher. The text with p keeps, in the contexts
-where m is being learned, the function it had before the stage. It is exactly zero at step 0 (test), it needs no
+same audio history, same voice, same random draws for student and teacher, both under the NULL language (section 6).
+The text with p keeps, in the contexts where m is being learned, the function it had before the stage. It is exactly zero at step 0 (test), it needs no
 audio of p, and it is the piece the old term lacked: the "negative" of the contrast is ANCHORED instead of repelled.
 
 **(c) Local contrast** — (a) and (b) act on the same selected frames S of the same rows. Together they define the
@@ -82,29 +82,70 @@ been produced partly by the damage itself.
 `--retain-frame-frac`; the teacher is the existing frozen copy of the stage parent (same construction as the
 replay anchor: the donor language added with the same initialisation). Revision-6 terms refuse `--resume` (their
 options are not in the resume contract yet; runs of the pilot are single pieces of about 15 minutes). Tests:
-`tests/test_objective6.py` (8 cases) and the unchanged `tests/test_objective3.py`.
+`tests/test_objective6.py` (22 cases) and the unchanged `tests/test_objective3.py`.
 Cost per step: one frozen forward of the contrast batch for (b), two frozen and one student forward of a second
 small batch for (d); one more copy of the model in memory.
 
-## 5. Matched pilot (small; to run only after the independent review and a stage gate for revision 6)
-All arms: hybrid anchor W2-HYBRID, seed 20261209, 1,000 steps, the recipe of cycle NC1. Controls already exist.
-| arm | recipe | control (exists) | question |
+## 5. Matched pilot (small; staged; runs only after a stage gate for revision 6)
+All arms: hybrid anchor W2-HYBRID, seed 20261209, 1,000 steps, the recipe of cycle NC1. Revision-5 B-only used
+`--twin-frame-frac 0` (every valid frame); both revision-6 arms of the screen use 0.25, so the two differ in the
+anchor ONLY, and their difference from B-only is "detached twin + local frames" together (stated, not separated).
+
+**Stage 1 — screen (about 1.0 GPU-hour with its readouts)**
+| arm | recipe | control | question |
 |---|---|---|---|
-| `B6` | B-only + `--twin-detach --twin-keep-weight 1 --twin-frame-frac 0.25` | B-only (revision 5), parent | is plain h kept while q is still acquired? |
-| `B6d` | B-only + `--twin-detach` only | B-only, `B6` | is the anchor needed, or is removing the repulsive gradient enough? |
-| `AB6` | A→B (from A-only) + the three options + `--retain-pairs z:zˤ,s:sˤ,t:tˤ,ð:ðˤ,r:rˤ --retain-weight 1` | A→B (89), C_A, A-only (110) | does the edited-text anchor retain A through the second stage? |
-Readouts: ħ sub-panel (plain h decoded h of 31; q judged by the calibrated one-against-the-rest rule of 110; plain
-k judged q of 16), zˤ panel (joint zˤ, plain z decoded z), frames at the cap. About 1.0 GPU-hour.
+| `B6d` | B-only + `--twin-detach --twin-frame-frac 0.25` | B-only (revision 5, exists), parent | without the repulsive gradient: is plain h kept, is q still acquired? |
+| `B6` | `B6d` + `--twin-keep-weight 1` | `B6d` | does the anchor add preservation, and at what cost for q? |
+Readouts for `B6d`, `B6` and B-only: ħ sub-panel and the FULL q panel (plain k: 73 tokens), zˤ panel; frames at
+the cap; the trainer's replay-dev losses per parent language; per-step `twin_active`, `twin_err_true`,
+`twin_err_twin`, `twin_keep`; norm of the new language's FiLM row at the end (does the anchor hold it back?).
 Rules, fixed before any run:
-1. **Plain twin preserved**: plain h decoded h ≥ 12 of 31 in `B6` (parent 17, real 22, revision 5: 0). Below 6:
-   NOT preserved. Between: PARTIAL.
-2. **Acquisition not lost**: q judged q in `B6` ≥ 0.32 (B-only 0.42 minus 0.10; real 0.97). Below 0.15 (the parent
-   is 0.02): the positive-only contrast does not acquire q — recorded as the cost of removing the repulsion.
-3. **Twin false alarm**: plain k judged q ≤ 1 of 16 in `B6`.
-4. `B6d` against `B6` on the three counts says whether the anchor adds anything.
-5. **Retention** (`AB6`): rule 4 of cycle NC1 as it stands (joint zˤ ≥ 100 RETAINED; within 18 of B-only's 5
-   FORGOTTEN; PARTIAL otherwise), against A→B's 89.
-Capability B (ħ) stays UNSUPPORTED by its evaluator and decides nothing here.
-Predictions: (i) `B6` preserves plain h (rule 1 met); (ii) q in `B6` is lower than in B-only but above 0.15;
-(iii) `B6d` already preserves most of h — the damage came from the repulsive gradient; (iv) `AB6` is RETAINED.
-A larger campaign (seeds, the A side, the joint recipe) only if rules 1 and 2 are both met.
+1. **Plain h preserved**: decoded h ≥ 12 of 31 (parent 17, real 22, revision 5: 0). Below 6: NOT preserved.
+   Between: PARTIAL. This is a bar against collapse, not proof of full preservation (12 of 31 and 17 of 31 have
+   overlapping intervals).
+2. **Plain k preserved**: decoded k ≥ 45 of 73 and decoded ɡ ≤ 8 of 73 on the q panel (parent: k 60, ɡ 0; seen
+   arm of revision 5: k 26, ɡ 26).
+3. **Acquisition not lost**: q judged q by the calibrated one-against-the-rest rule ≥ 0.32 of the q tokens (B-only
+   0.42 on the sub-panel, minus 0.10; real 0.97; parent 0.02-0.03). Below 0.15: the positive-only contrast does
+   not acquire q — recorded as the cost of removing the repulsion.
+4. **Twin false alarm**: plain k judged q ≤ 4 of 73 (parent 0 of 16 on the sub-panel; the 16-token count is too
+   small to decide and is only reported).
+5. `B6` against `B6d` on rules 1-3 says what the anchor adds.
+Capability B (ħ) stays UNSUPPORTED by its evaluator and decides nothing.
+Predictions: (i) `B6d` already preserves plain h and k — the damage came from the repulsive gradient; (ii) q is
+lower than in B-only in both arms but above 0.15; (iii) `B6` preserves at least as much as `B6d` and acquires q no
+better. A failed prediction is recorded as such.
+**Pre-registered fallback** if a twin is preserved (rules 1, 2) but q is lost (rule 3 below 0.32): the next form
+to test is the reviewer's teacher-capped contrast — the twin's error enters the hinge as
+min(e_θ(twin), e_θ₀(twin)), so a repulsive gradient exists only while the twin text predicts the marked audio
+BETTER than the stage-start model did, and is exactly zero beyond that — not a return to the unbounded repulsion.
+
+**Stage 2 — retention (about 0.8 GPU-hour; only if stage 1 meets rules 1 and 3 in at least one arm)**
+| arm | recipe (from A-only, B's rows) | control | question |
+|---|---|---|---|
+| `AB6n` | the better stage-1 recipe, no retention term | A→B of revision 5 (89), C_A, A-only (110) | how much of A's loss was caused by the old twin term itself? |
+| `AB6` | `AB6n` + `--retain-pairs z:zˤ,s:sˤ --retain-weight 1` | `AB6n` | does the edited-text anchor add retention? |
+Only the two sibilants are edited (five simultaneous edits put the teacher on an all-pharyngealised text and let
+the frequent segments take the selected frames from zˤ, the readout). Rules: rule 4 of cycle NC1 on joint zˤ (of
+150: ≥ 100 RETAINED; within 18 of B-only's 5 FORGOTTEN; PARTIAL otherwise) AND, for the verdict to count, the
+second stage must have happened: q judged q ≥ 0.32 and plain h ≥ 12 of 31 in the same arm (an arm frozen near
+A-only would otherwise pass). One seed: a difference under 18 between `AB6` and `AB6n` decides nothing.
+If `AB6` fails retention: read it with A-only's flow head swapped in (no training) to see whether the flow head,
+which no anchor touches, carried the loss.
+
+## 6. Independent review (Neon, high effort, 2026-12-12) and what was changed
+Full text: `reviews/20261212_r6_objective/NEON_REVIEW.md`; dispositions: `RECONCILIATION.md` beside it. Verdict GO
+WITH CHANGES. Reviewer agreement is not validation: nothing here has run on a GPU.
+Accepted and applied before any run: both directions of `--resume` are refused; the anchor term no longer travels
+in the metrics dictionary; an empty selection cannot write NaN; `--retain-weight` needs donor rows; pairs are
+validated (malformed, self-mapping, reversed direction); the retention rows and passes are logged; the twin branch
+builds no graph when nothing differentiates through it; **the anchor reads the twin text under the NULL language**
+(under the donor language it would hold the new language's own FiLM row at its untrained value on every segment);
+the tests were rewritten so that the six behaviour mutations the reviewer named are detected (run: all detected);
+the pilot is staged, its arms are matched on the frame share, plain k has a rule with 73 tokens, the retention
+verdict requires that the second stage was acquired, and a control without the retention term is added.
+Known limits kept (stated, measured in the pilot where possible): L_pos is a gated extra weight on the true
+text's flow loss, not a contrast by itself, and can stay active on every row; the frame selection is the
+student's and can drift or, when the two texts give the same vectors, fall on the first frames; no anchor acts on
+the flow head or the stop head; the history under an edited text is the plain segment's audio; the anchor pools
+frames over the batch while the hinge averages rows.
