@@ -335,3 +335,28 @@ different reference inventories. No published table was affected (each was read 
   held-out arm, 134 of 402 for the flat seen arm; 240-242 rejected as "text never complete", 28 with phones that do
   not map. One third labelled, by a rule that has not passed its controls: NOT sufficient reliable supervision.
   **No EOS refit released.**
+
+## 13. Modifier strength sweep on held-out zˤ (hybrid held-out arm, seed 1; read 00:45 UTC)
+The modifier lane of the zˤ tokens multiplied by a factor at inference (1.00 = the model as trained; 0 = lane
+removed). Speakers split once, before reading, by `sha256("upb-sweep-split/1|speaker")` (even = selection). Every
+token scored in every cell. Judged marked:
+
+| factor | selection (77 tokens, 63 speakers) | report (73 tokens, 59 speakers) | whole panel (150) | plain z, whole panel (24) |
+|---|---|---|---|---|
+| 0 | 0.09 | 0.08 [0.03, 0.15] | 0.09 | 0.00 |
+| 0.25 | 0.05 | 0.08 [0.03, 0.15] | 0.07 | 0.00 |
+| 0.50 | 0.05 | 0.08 [0.03, 0.15] | 0.07 | 0.00 |
+| 0.75 | 0.64 | 0.58 [0.46, 0.69] | 0.61 | 0.04 |
+| **1.00** | **0.79** | 0.66 [0.55, 0.76] | 0.73 | 0.04 |
+| 1.25 | 0.70 | 0.70 [0.59, 0.81] | 0.70 | 0.04 |
+| 1.50 | 0.60 | 0.67 [0.56, 0.78] | 0.63 | 0.04 |
+
+- The response is a THRESHOLD, not a slope: nothing up to half strength (the level of the removed lane), most of the
+  effect at 0.75. This agrees with the half-dose cell at the encoder output (section 8).
+- The selection half picks the trained strength (1.00). On the report half the trained strength gives 0.66 and
+  stronger factors 0.70 and 0.67: no gain shown from amplifying (intervals overlap widely; not evidence that there
+  is none). The trained modifier sits on the plateau, about a quarter above the threshold.
+- Plain z is not made marked by any factor (the factor is applied to zˤ tokens only; this column is a check of
+  side effects on neighbours).
+- Pending for the same cells: the base-consonant decoding per factor (does a stronger modifier cost the z?), the
+  seen arm and seeds 2 / 3, and sˤ.
