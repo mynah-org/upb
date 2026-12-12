@@ -36,8 +36,6 @@ python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json
   launcher refuses to start under `UPB_MIN_FREE_GB` (350) plus its own need.
 - One GPU job per machine: do not run the standalone worker and a campaign lane with pending GPU entries at the
   same time (the campaign lanes are empty since 2026-12-12).
-- The budget guard counts the campaign queues, NOT the standalone queue: until it does, add the standalone GPU time
-  by hand (validation: about 0.06 GPU-hours per machine).
 
 ## Validation of 2026-12-12 (queue entries `SA-m1a-*`, `SA-m2a-*`; evidence `reviews/20261212_standalone/`)
 Every step ran as a queue entry of the standalone worker, from the checkout, on BOTH machines.
@@ -75,6 +73,42 @@ their commands; a standalone experiment entry must add them the same way).
   sha256 `62966c07…5042`), NOT run: the owner runs `bash ~/agent-cli/antigravity/install.sh` and signs in. Until then
   the supported route is the development machine: `agy -p "$(cat PROMPT.md)" --effort high` from a checkout there
   (`docs/agent-workflow.md`), with the review bundle sanitised.
+
+## Execution contract (enforced in the launchers; validated 2026-12-12, queue entries `SA-m1b-*`, `SA-m2b-*`)
+- **Budget**: `standalone/run_train.sh` and `run_generate.sh` run `standalone/budget.py` themselves and stop without
+  `UPB_STAGE_ESTIMATE_H`. The guard is the campaign's (unchanged), fed with the campaign lane and the standalone queue
+  of THIS machine, the peer's lane snapshot and the peer's standalone queue fetched at that moment, and the owner's
+  authorisation file; its command-line ceiling is 0, so without that file nothing runs. Reading of 2026-12-12 11:08
+  UTC, identical on both machines: **68.39 GPU-hours measured** (campaign lanes 36.75 + 31.41, standalone 0.23) plus
+  the 0.5 h margin = 68.89 of 80; 11.1 remain.
+- **Ledger gate**: a training of more than `UPB_SMOKE_MAX_STEPS` (10) steps needs `UPB_GATE_RESULT`, the output of
+  `experiments/r9/v3/audit_ledger.py gate` — status COMPLETE, evidence checked, made from the ledger file configured
+  as `UPB_LEDGER` (same sha256), at most 24 hours old. A new experiment therefore needs its stage in the ledger and
+  the ledger installed on the worker with its test evidence (`docs/dgx.md`) before it can train.
+- **Checkpoints**: without `--save-every` the training launcher keeps ONE full checkpoint, the final one. After the
+  arm's evaluations: `standalone/retain.py RUN/train QUEUE... --remove-full` writes a snapshot, verifies it against
+  the original, records both identities in `retention.json` (the original's hash is never replaced by the
+  snapshot's) and only then removes the full checkpoint. It refuses anything outside the standalone runtime root:
+  anchors, parents and campaign trees are never reduced. Smokes and validations end with `validation/cleanup.py`.
+- **Scoring**: `standalone/run_score.sh GEN_DIR LABEL CFG` (conversion + the pinned probe scorer, CPU).
+- **Integrity of the hard-linked environment**: `standalone/verify_env.sh check` (48,894 files and the foundation
+  hashed against the record made on 2026-12-12). A package upgrade in the environment the links came from replaces
+  files and does not reach UPB's; an in-place write through the other name would, and this check shows it. Run it
+  before a campaign.
+
+| contract step | machine 1 | machine 2 |
+|---|---|---|
+| launchers refuse: no stage estimate (training and generation), an estimate over the ceiling, more than 10 steps without a gate, a gate result from another ledger | 5 of 5 refused, nothing created | 5 of 5 refused |
+| default retention: 6-step run without a schedule | one checkpoint, the final one | same |
+| `retain.py`: snapshot, proof, record, removal of the full checkpoint | equal; index hash = file hash; 1.72 → 1.36 GiB | same |
+| generation from the RETAINED snapshot (the full checkpoint no longer exists) | PASS | PASS |
+| existing checkpoint: audio against the previous path | 12 of 12 byte-identical | 12 of 12 byte-identical |
+| **probe scoring from the checkout against the previous path's token export** | **52 of 52 tokens identical (score difference 0)** | scoring ran; comparison NOT APPLICABLE: this machine's previous export holds no per-token records and was made by another scorer revision (sha256 `51e2df00…`; ledger OWN-41). Panel readouts stay on machine 1 |
+| cleanup | no weight left | no weight left |
+
+Still not covered: a full-length acquisition from the checkout; power-cut recovery of the standalone lane; a ledger
+gate PASS for a new stage (the refusal path is tested, the acceptance path needs a real stage); rolling checkpoints
+INSIDE the acquisition trainer (it saves at listed steps; a long run lists them and `retain.py` prunes afterwards).
 
 ## Coordinator and provider fallback (read-only check, development machine, 2026-12-12)
 `tools/coordinator/run_agent.sh --mode read-only` with a self-contained handover task (registry, the "what is

@@ -1488,6 +1488,11 @@ add("D12-05", D12, "own discovery (standalone validation)", "MEDIUM", "evaluatio
 add("D12-06", D12, "owner's correction and own verification", "MEDIUM", "records", "Records of 2026-12-12 said 'nothing published from the Mixed line' and gave the GPU budget as 62-66 hours; an AFR7 optimizer file was listed as kept although it never existed on the machine.",
     "PATCHED", [], "Mixed23 N@14250 inference weights are published (branch v3-wip, tag v3-mixed23-n-14250; hash equal to the local file); the budget guard reads 68.66 of 80 hours; the AFR7 record is corrected in the removal evidence.", "7494411")
 
+add("D12-07", D12, "owner's instruction and own implementation", "HIGH", "safeguards", "Standalone entries could reach the GPU without the budget guard or a ledger gate: the guards lived only in the commands of generated campaign entries, and the guard did not count the standalone queue.",
+    "PATCHED", [], "The standalone GPU launchers run the campaign's guard themselves over campaign and standalone queues of both machines with the owner's authorisation file (ceiling 0 on the command), and a training beyond a bounded smoke needs a passing gate result from the configured ledger. Validated on both workers: five refusals of five, nothing created. Not covered: the acceptance path of a gate for a new stage; an agent with a shell can still call the trainer directly (the launchers are a checked path, not an access control).", "ece6d34")
+add("D12-08", D12, "own discovery (contract validation)", "MEDIUM", "evaluation tooling", "The two workers hold different revisions of the Kabyle probe scorer and machine 2's earlier token exports hold no per-token records, so scoring parity with the previous path can be shown on machine 1 only (52 of 52 tokens identical there).",
+    "CONFIRMED", [], "Recorded; the standalone scorer is machine 1's pinned revision on both workers.", mitigation="Panel readouts stay on machine 1 until a scorer identity check passes on machine 2 (OWN-41).")
+
 
 def _tool():
     import importlib.util

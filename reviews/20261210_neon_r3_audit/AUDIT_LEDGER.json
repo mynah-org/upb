@@ -10129,6 +10129,46 @@
    "rationale": "",
    "mitigation": "",
    "auto_verify": []
+  },
+  {
+   "id": "D12-07",
+   "source": "day of 2026-12-12: readout sections 21-23, storage recovery, standalone validation (reviews/20261212_storage/, reviews/20261212_standalone/)",
+   "source_ref": "owner's instruction and own implementation",
+   "severity": "HIGH",
+   "class": "safeguards",
+   "description": "Standalone entries could reach the GPU without the budget guard or a ledger gate: the guards lived only in the commands of generated campaign entries, and the guard did not count the standalone queue.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "The standalone GPU launchers run the campaign's guard themselves over campaign and standalone queues of both machines with the owner's authorisation file (ceiling 0 on the command), and a training beyond a bounded smoke needs a passing gate result from the configured ledger. Validated on both workers: five refusals of five, nothing created. Not covered: the acceptance path of a gate for a new stage; an agent with a shell can still call the trainer directly (the launchers are a checked path, not an access control).",
+   "patch": "ece6d34",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "",
+   "auto_verify": []
+  },
+  {
+   "id": "D12-08",
+   "source": "day of 2026-12-12: readout sections 21-23, storage recovery, standalone validation (reviews/20261212_storage/, reviews/20261212_standalone/)",
+   "source_ref": "own discovery (contract validation)",
+   "severity": "MEDIUM",
+   "class": "evaluation tooling",
+   "description": "The two workers hold different revisions of the Kabyle probe scorer and machine 2's earlier token exports hold no per-token records, so scoring parity with the previous path can be shown on machine 1 only (52 of 52 tokens identical there).",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Recorded; the standalone scorer is machine 1's pinned revision on both workers.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "Panel readouts stay on machine 1 until a scorer identity check passes on machine 2 (OWN-41).",
+   "auto_verify": []
   }
  ]
 }

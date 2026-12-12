@@ -1,0 +1,43 @@
+{
+ "status": "COMPLETE",
+ "removed": [
+  {
+   "path": "/home/user/upb-runtime/validation/m2b/default/train/snapshot_000006.pt",
+   "bytes": 1461473163,
+   "index": {
+    "schema": "upb-snapshot-index/1",
+    "snapshot": "/home/user/upb-runtime/validation/m2b/default/train/snapshot_000006.pt",
+    "snapshot_sha256": "1a399921a8f02850fba470c739f6394947488386e60c0925a1d9bf05dfdd03ff",
+    "snapshot_bytes": 1461473163,
+    "source": "/home/user/upb-runtime/validation/m2b/default/train/checkpoint_000006.pt",
+    "source_sha256": "e533dd350bc9e75c725a6d6d922b567686c3961d4a9b7337220c57abaad25dad",
+    "source_bytes": 1848887113,
+    "step": 6,
+    "payload_schema": "upb-native-full-checkpoint/2",
+    "dropped": [
+     "optimizer"
+    ],
+    "digests": {
+     "model": {
+      "tensors": 279,
+      "sha256": "44dade8546c8e9aa39e11285716aa3647485d05d4ed13a1eb0f25609c726e945",
+      "shared": 0
+     },
+     "ema": {
+      "tensors": 126,
+      "sha256": "6b9058da173c59255b73ef638679bd8ec452d479cf69058bfb8bf73da67a9369",
+      "shared": 0
+     },
+     "cpe": {
+      "tensors": 34,
+      "sha256": "6e53f72c6f7c96df3ad0efd9c1789b4fccac6dbaa1c891cbcd707618a3efd532",
+      "shared": 0
+     }
+    },
+    "has_ema": true,
+    "resume": "refused by design: no optimizer state"
+   }
+  }
+ ],
+ "bytes": 1461473163
+}

@@ -9,15 +9,30 @@ index file beside it (`checkpoint_N.json`).
 |---|---|---|
 | OSS English Pocket TTS, 24 layers | `upb-runtime/foundation/english24l/` on both workers (hard links to the hub cache files) | `kyutai/pocket-tts` revision `db04f0e`, `languages/english_2026-09_24l`; `model.safetensors` sha256 `778b53db…9f9a`, `tokenizer.json` `f498428e…6687` |
 
-## Current UPB (UPB-native, seven languages cs en hi it sw xh yo)
-| model | class | status | where (final checkpoint) | evidence |
+## Research anchors (designated by the owner on 2026-12-12; a research designation, NOT a release)
+| role | model | final checkpoint (worker's home relative) | sha256 recorded in its index | configuration (sha256 of `train/config.json`) |
 |---|---|---|---|---|
-| **W2-HYBRID** (hybrid parent 1, 8,000 steps) | RESEARCH_ANCHOR **candidate** | not a release; not yet confirmed as anchor by the owner | worker 1: `$R9/runs/W2-HYBRID/train/checkpoint_008000.pt` | held-out zˤ and sˤ marking replicated on three acquisition seeds; causal table; `FINDINGS.md` |
-| **W2-HYBRID-P2** (hybrid parent 2) | alternative anchor candidate | independent parent | worker 1: `$R9/runs/W2-HYBRID-P2/` | held-out zˤ 0.78 (one seed) |
-| **W2-FLAT** (flat parent) | control anchor | control | worker 2: `$R9/runs/W2-FLAT/train/checkpoint_008000.pt` (copies on worker 1 under `FROM-PEER`) | held-out zˤ 0.06 / 0.23 / 0.12 |
-| REL1, REL2 (relational parents) | EXPERIMENTAL | verdict INCONCLUSIVE | gap-cycle `runs/PARENT/` | readout sections 19-21 |
+| **primary research anchor** | **W2-HYBRID** (hybrid parent 1, `hybrid_v3`, 8,000 steps) | worker 1: `$R9/runs/W2-HYBRID/train/checkpoint_008000.pt` | `0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5` | `3df57abd4c699d9e4bb21cbce75548f7e93eeaa0c19bec11c918bbab048c1b8f` |
+| independent alternative | **W2-HYBRID-P2** (hybrid parent 2, `hybrid_v3`) | worker 1: `$R9/runs/W2-HYBRID-P2/train/checkpoint_008000.pt` | `d6dd111cb20a2064ec4ab52d35b658f09f0a8ca775cfc247eead2adf547b3f51` | `74ca6fa6fb4e2fbe92c4235a9505aecb1d489fc2160fc9b2650984938c2b1d64` |
+| scientific control | **W2-FLAT** (flat parent, `flat_v2`) | worker 2 and worker 1: `$R9/runs/W2-FLAT/train/checkpoint_008000.pt` | `43d2872375e1b62207e79c444453b6e6bb0d0cb758b65de4e774e038d5e19c26` (same on both workers) | `210d79c10b04b730bcda348eed4e1c9bb1692cf63a08b8f4c522f22a62d47354` |
+
+All three start from the foundation above, are trained on seven languages (cs en hi it sw xh yo) and are kept as
+FULL resumable checkpoints with their trajectories (never reduced to snapshots, never touched by cleanups). The
+hashes are the ones written by the trainer at save time; re-hash the file before a campaign that starts from it.
+What the anchor is validated for: modifier MARKING of held-out emphatic sibilants (three acquisition seeds; second
+parent for zˤ) with a causal account. What it is NOT validated for: complete phoneme realisation (base identity),
+core-lane composition (held-out q fails), retention after a second acquisition, stopping after a continuation,
+access from other voices (`FINDINGS.md`, `NEXT_CYCLE.md`).
+
+## Other current models (UPB-native)
+| model | class | status | where | evidence |
+|---|---|---|---|---|
+| REL1, REL2 (relational parents) | EXPERIMENTAL | verdict INCONCLUSIVE | `$R9/runs/W2-REL1`, `W2-REL2` (worker 1) | readout sections 19-21 |
 | W2-ATOMIC, W2T-FLAT, W2-SHUF, W2B-FLAT, W2H-FLAT | EXPERIMENTAL | baselines and historical controls | `$R9/runs/` | reports of 9-11 December |
-| acquisition arms (`ACQ-*`, `R10-*`: seen, held-out XZ / XJ / XZS / XQ, seeds 2-3, controls) | EXPERIMENTAL | each holds ONE acquisition; stop head regressed | `$R9/runs/<ARM>/train/checkpoint_001000.pt` (final only; intermediates named by a record are kept, the others were removed on 2026-12-12) | `reviews/20261211_evening/NIGHT_READOUT.md` |
+| acquisition arms (`ACQ-*`, `R10-*`: seen, held-out XZ / XJ / XZS / XQ, seeds 2-3, controls) | EXPERIMENTAL | each holds ONE acquisition; stop head regressed | `$R9/runs/<ARM>/train/checkpoint_001000.pt` (final only; intermediates named by a record are kept) | `reviews/20261211_evening/NIGHT_READOUT.md` |
+
+Retained artifact of a NEW finished arm (from 2026-12-12): a verified snapshot with `retention.json` beside it
+(original sha256, snapshot sha256, identity proof): `STANDALONE.md`.
 
 No STABLE_RELEASE exists for current UPB. "Universal10" is a goal, not an artifact.
 
