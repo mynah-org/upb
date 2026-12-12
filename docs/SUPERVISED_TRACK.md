@@ -122,3 +122,29 @@ licence record (as `releases/v0.2.0-preview.1/DATA_LICENCES.md`).
 2. How many unique hours are needed, and does repeated exposure of 1 h substitute for more hours?
 3. Does phonetic selection beat reader-balanced random selection at equal hours?
 4. What does one expansion cost in retention and stopping, and does a compact replay bank hold it?
+
+## 9. First run of the track: `K0`, Kabyle without the twin term (pre-registered 2026-12-12, before the run)
+The independent review (`reviews/20261212_track_s/NEON_REVIEW.md`) named this as the cheapest decisive experiment:
+Kabyle has a twin-term arm to be matched with and calibrated evaluators; French has neither. `K0` = the seen arm's
+recipe from W2-HYBRID with EVERY Kabyle row and `--twin-weight 0` (no contrast pass): joint scope, 1,000 steps,
+3,000 donor rows, 3,000 replay rows, flow-batch multiplier 4, seed 20261209, the acquisition learning rates as
+they are (constant: the review's recipe changes are NOT applied here, so that the only difference from the seen
+arm is the twin term). Trainer revision 5, stage `NC1` gate. Controls that exist: the parent, the seen arm
+(three seeds on the zˤ panel), A-only / B-only of cycle NC1. About 0.4 GPU-hours with its readouts.
+Readouts: zˤ and sˤ panels, the ħ sub-panel (q by the calibrated rule, plain h and k), the parent-language
+preservation panel with generations at the cap per language.
+Rules:
+1. **Emphatics without the twin term**: joint zˤ (marked AND decoded z, of 150) ≥ 100 → ACQUIRED, the twin term is
+   not needed for them; ≤ 49 (parent 31 + 18) → NOT acquired; PARTIAL between. Seen arm: 112 / 100 / 118.
+2. **Plain twins**: plain h decoded h ≥ 12 of 31 (parent 17; seen arm 0) and plain z decoded z ≥ 20 of 24.
+3. **q**: share judged q by the one-against-the-rest rule on the sub-panel's 110 tokens, against the seen arm's
+   0.36 and the parent's 0.02; ≥ 0.26 → q did not need the twin term either; ≤ 0.12 → q needs more than plain
+   supervision at this dose (reported, with what the recogniser decodes instead).
+4. **Stopping and parent languages**: generations at the cap per panel and per parent language against the anchor
+   and the twin-term arms; phone error rate per calibrated parent language against the anchor (worse by more than
+   0.05 = DEGRADED; 24 utterances per language: a coarse bar, stated).
+Predictions (recorded before the run): (i) the emphatics are ACQUIRED without the twin term — the encoder gives
+them their own modifier and the audio is real; (ii) plain h and plain z are preserved; (iii) q is lower than in
+the seen arm; (iv) stopping regresses as in every continuation — it is not the twin term's doing.
+Whatever the outcome it is the baseline every objective of Track C must beat in a matched run before it enters
+Track S.
