@@ -360,3 +360,28 @@ token scored in every cell. Judged marked:
   side effects on neighbours).
 - Pending for the same cells: the base-consonant decoding per factor (does a stronger modifier cost the z?), the
   seen arm and seeds 2 / 3, and sˤ.
+
+## 14. Strength sweep: other seeds, the seen arm, and sˤ (read 01:50 UTC; whole panels, every token scored)
+| arm | factor 0 | 0.50 | 0.75 | 1.00 (trained) | 1.50 |
+|---|---|---|---|---|---|
+| hybrid, zˤ held out, seed 1 | 0.09 | 0.07 | 0.61 | 0.73 | 0.63 |
+| hybrid, zˤ held out, seed 2 | 0.09 | 0.15 | — | 0.71 | — |
+| hybrid, zˤ held out, seed 3 | 0.15 | 0.17 | 0.70 | 0.81 | — |
+| hybrid, zˤ SEEN in training | 0.16 | 0.55 | — | 0.95 | 0.96 |
+| hybrid, sˤ held out (57 tokens) | 0.05 (feature removed) | 0.14 | — | 0.51 | 0.67 |
+
+- **The threshold replicates over the three acquisition seeds** of the held-out arm: half strength is at the level
+  of the removed lane (0.07-0.17), three quarters gives most of the effect (0.61, 0.70).
+- **The seen arm is graded instead**: half strength keeps 0.55 [0.47, 0.63] of 0.95. A model that has heard zˤ needs
+  less of the modifier; a model that composes it needs nearly all of it. The lane is necessary in the seen arm too
+  (0.16 [0.11, 0.22] without it): having seen zˤ did not move the marking into the core.
+- **sˤ held out gains from amplification**: 0.67 [0.53, 0.79] at 1.5 against 0.51, +0.158 [0.017, 0.304] on the
+  same 57 tokens; plain s unchanged (0.04). One comparison on one seed, no selection / report split (the panel is
+  too small to halve), one of several cells read tonight: a HYPOTHESIS that the trained strength is below the
+  plateau for sˤ, to be confirmed on other seeds and with the base-consonant reading before it is used.
+- **Side observation, seen arm**: plain z in the same sentences is judged marked in 0.33 of 24 tokens when zˤ is
+  untouched and in 0.00 when the lane of the zˤ tokens is removed (−0.33 [−0.55, −0.16]); 0.08 at half strength.
+  The false alarms on plain z of the seen arm follow the neighbouring zˤ: the model spreads the marking over the
+  word or sentence (as Kabyle does: emphasis spreads), it does not confuse z with zˤ in isolation. 24 tokens; a
+  panel of plain z WITHOUT any emphatic nearby already exists (the plain-twin panel) and reads 0.04 for the
+  held-out arm — the seen arm's reading on it is the check, queued for the day.
