@@ -56,7 +56,8 @@ def main(a):
     if cfg(A) != cfg(B):
         print("refused: the two arms have different encoder configurations", file=sys.stderr); return 3
     pl, al = list(P["cpe_config"].get("languages") or []), list(A["cpe_config"].get("languages") or [])
-    if cfg(P, ("languages",)) != cfg(A, ("languages",)) or al[:len(pl)] != pl:
+    pp, ap = P["cpe_config"].get("profiles") or {}, A["cpe_config"].get("profiles") or {}
+    if cfg(P, ("languages", "profiles")) != cfg(A, ("languages", "profiles")) or al[:len(pl)] != pl or any(ap.get(k) != v for k, v in pp.items()):
         print("refused: the arms' encoder is not the parent's with languages appended", file=sys.stderr); return 3
     added_languages = al[len(pl):]            # an acquisition appends its language: its FiLM row starts at zero (= null) by construction
     psha = sha256(p_path)
