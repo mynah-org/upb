@@ -28,25 +28,48 @@ DROPPED = ("optimizer",)
 
 
 def sha256_file(path: str, chunk: int = 1 << 22) -> str:
+    """Full hash without leaving the file in the page cache (unified-memory machines: a cache filled by hashing makes
+    GPU allocations fail)."""
     h = hashlib.sha256()
     with open(path, "rb") as f:
-        while True:
-            b = f.read(chunk)
-            if not b:
-                return h.hexdigest()
-            h.update(b)
+        fd, done, mark = f.fileno(), 0, 0
+        for b in iter(lambda: f.read(chunk), b""):
+            h.update(b); done += len(b)
+            if done - mark >= 1 << 28 and hasattr(os, "posix_fadvise"):
+                os.posix_fadvise(fd, mark, done - mark, os.POSIX_FADV_DONTNEED); mark = done
+        if hasattr(os, "posix_fadvise"):
+            os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED)
+    return h.hexdigest()
+
+
+def _field(h, data: bytes) -> None:
+    h.update(len(data).to_bytes(8, "little")); h.update(data)          # length-prefixed: two fields can never run into each other
 
 
 def group_digest(state) -> dict:
-    """{"tensors": n, "sha256": digest over (name, dtype, shape, bytes) in sorted name order}; None for a missing group."""
+    """{"tensors": n, "sha256": …, "shared": k} over (name, dtype, shape, RAW BYTES) in sorted name order — raw bytes of
+    any dtype (half, bfloat16, integer, bool, complex), so that no value conversion can hide a difference — plus the
+    pattern of tensors that share one storage (tied weights stay tied). A non-tensor entry is hashed by type and
+    repr. None for a missing group."""
+    import torch
     if state is None:
         return None
-    h, n = hashlib.sha256(), 0
+    h, n, owner, shared = hashlib.sha256(), 0, {}, 0
     for k in sorted(state):
-        t = state[k].detach().cpu().contiguous()
-        h.update(k.encode()); h.update(str(t.dtype).encode()); h.update(str(tuple(t.shape)).encode()); h.update(t.numpy().tobytes() if t.dtype.is_floating_point or not t.dtype.is_complex else t.view_as_real().numpy().tobytes())
-        n += 1
-    return {"tensors": n, "sha256": h.hexdigest()}
+        v = state[k]
+        _field(h, k.encode())
+        if isinstance(v, torch.Tensor):
+            t = v.detach().cpu()
+            if t.is_sparse or t.is_quantized:
+                raise ValueError(f"{k}: sparse or quantized tensors are not supported by the proof")
+            first = owner.setdefault((t.untyped_storage().data_ptr(), t.storage_offset(), tuple(t.shape)) if t.numel() else ("empty", k), k)
+            shared += first != k
+            _field(h, str(t.dtype).encode()); _field(h, str(tuple(t.shape)).encode()); _field(h, first.encode())
+            _field(h, t.contiguous().reshape(-1).view(torch.uint8).numpy().tobytes() if t.numel() else b"")
+            n += 1
+        else:
+            _field(h, type(v).__name__.encode()); _field(h, repr(v).encode())
+    return {"tensors": n, "sha256": h.hexdigest(), "shared": shared}
 
 
 def digests(ck: dict) -> dict:
@@ -74,6 +97,8 @@ def make(src: str, out: str) -> tuple[int, dict]:
         return 3, {"refused": "the source is not a checkpoint payload, or is already a snapshot"}
     if not ck.get("model") or not ck.get("cpe"):
         return 3, {"refused": "the source has no raw weights or no encoder"}
+    if any(ck.get(k) is None for k in DROPPED):
+        return 3, {"refused": "the source has no optimizer state: there is nothing to drop, and it may already be a reduced file"}
     d = digests(ck)
     snap = {k: v for k, v in ck.items() if k not in DROPPED}
     for k in DROPPED:
@@ -81,7 +106,7 @@ def make(src: str, out: str) -> tuple[int, dict]:
     snap["snapshot"] = {"schema": SCHEMA, "of_sha256": src_sha, "dropped": list(DROPPED), "digests": d}
     torch.save(snap, out + ".tmp")
     after = os.stat(src)
-    if (after.st_size, after.st_mtime_ns) != (before.st_size, before.st_mtime_ns):
+    if (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns) != (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns):
         os.remove(out + ".tmp")
         return 3, {"refused": "the source changed while it was read"}
     back = load(out + ".tmp")
@@ -101,24 +126,35 @@ def make(src: str, out: str) -> tuple[int, dict]:
 
 
 def _same(a, b) -> bool:
+    """Equality of non-weight fields: same types (a list is not a tuple), tensors and arrays bit for bit (NaN equals
+    NaN, as in a copy), floats likewise."""
+    import math
     import torch
     if isinstance(a, torch.Tensor) or isinstance(b, torch.Tensor):
-        return isinstance(a, torch.Tensor) and isinstance(b, torch.Tensor) and a.dtype == b.dtype and a.shape == b.shape and bool(torch.equal(a, b))
-    if isinstance(a, dict) and isinstance(b, dict):
-        return a.keys() == b.keys() and all(_same(a[k], b[k]) for k in a)
-    if isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)):
+        return (isinstance(a, torch.Tensor) and isinstance(b, torch.Tensor) and a.dtype == b.dtype and a.shape == b.shape
+                and a.detach().cpu().contiguous().reshape(-1).view(torch.uint8).equal(b.detach().cpu().contiguous().reshape(-1).view(torch.uint8)))
+    if type(a) is not type(b):
+        return False
+    if type(a).__module__ == "numpy":
+        return getattr(a, "dtype", None) == getattr(b, "dtype", None) and getattr(a, "shape", None) == getattr(b, "shape", None) and a.tobytes() == b.tobytes()
+    if isinstance(a, dict):
+        return list(a.keys()) == list(b.keys()) and all(_same(a[k], b[k]) for k in a)
+    if isinstance(a, (list, tuple)):
         return len(a) == len(b) and all(_same(x, y) for x, y in zip(a, b))
-    return type(a) is type(b) and a == b
+    if isinstance(a, float):
+        return a == b or (math.isnan(a) and math.isnan(b))
+    return a == b
 
 
 def verify(src: str, snap: str) -> tuple[int, dict]:
+    src_sha = sha256_file(src)
     a, b = load(src), load(snap)
     da, db = digests(a), digests(b)
     meta = b.get("snapshot") or {}
     other = all(_same(a.get(k), b.get(k)) for k in a if k not in GROUPS + DROPPED)
-    ok = (da == db and other and meta.get("of_sha256") == sha256_file(src) and meta.get("digests") == da and all(b.get(k) is None for k in DROPPED)
-          and set(b) == set(a) | {"snapshot"})
-    return (0 if ok else 4), {"equal": ok, "groups": {g: da[g] == db[g] for g in GROUPS}, "other_fields_equal": other, "names_the_source": meta.get("of_sha256") == sha256_file(src)}
+    ok = (da == db and other and meta.get("of_sha256") == src_sha and meta.get("digests") == da and all(b.get(k) is None for k in DROPPED)
+          and set(b) == set(a) | {"snapshot"} and bool(a.get("model")) and bool(a.get("cpe")))
+    return (0 if ok else 4), {"equal": ok, "groups": {g: da[g] == db[g] for g in GROUPS}, "other_fields_equal": other, "names_the_source": meta.get("of_sha256") == src_sha}
 
 
 def check(snap: str) -> tuple[int, dict]:

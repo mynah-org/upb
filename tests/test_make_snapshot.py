@@ -73,6 +73,32 @@ def test_refusals_write_nothing(tmp_path):
     assert S.main(["make", str(src)]) == 2 and S.main(["nothing"]) == 2
 
 
+def test_unusual_dtypes_tied_weights_nan_and_array_state_are_handled(tmp_path):
+    """Review of 2026-12-12: bfloat16 and half weights, weights that share storage, NaN values and a numpy RNG state."""
+    import numpy as np
+    w = torch.randn(6, 3)
+    tied = {"emb.weight": w, "head.weight": w, "h.weight": torch.randn(4, 3).half(), "b.weight": torch.randn(4, 3).to(torch.bfloat16), "nan.weight": torch.tensor([float("nan"), 1.0]),
+            "flag": torch.tensor(True), "meta": {"decay": 0.999}}
+    src, ck = source(tmp_path, model=tied, rng_numpy=np.random.RandomState(3).get_state(), loss=float("nan"), order=(1, 2))
+    out = tmp_path / "s.pt"
+    rc, index = S.make(str(src), str(out))
+    assert rc == 0 and index["digests"]["model"]["shared"] == 1 and S.verify(str(src), str(out))[0] == 0
+    snap = torch.load(out, map_location="cpu", weights_only=False)
+    assert snap["model"]["emb.weight"].data_ptr() == snap["model"]["head.weight"].data_ptr()        # still tied
+    for mutate in (lambda s: s["model"].__setitem__("head.weight", s["model"]["head.weight"].clone()),          # untied copy with equal values
+                   lambda s: s["model"]["b.weight"].view(torch.int16).add_(1), lambda s: s.__setitem__("order", [1, 2]), lambda s: s["model"]["meta"].__setitem__("decay", 0.99),
+                   lambda s: s["rng_numpy"][1].__setitem__(0, 7)):
+        snap = torch.load(out, map_location="cpu", weights_only=False); mutate(snap)
+        bad = tmp_path / "bad.pt"; torch.save(snap, bad)
+        assert S.verify(str(src), str(bad))[0] == 4
+        bad.unlink()
+
+
+def test_a_source_without_optimizer_state_is_refused(tmp_path):
+    src, _ = source(tmp_path, optimizer=None)
+    assert S.make(str(src), str(tmp_path / "s.pt"))[0] == 3 and not (tmp_path / "s.pt").exists()
+
+
 def test_a_checkpoint_without_ema_is_snapshotted_and_says_so(tmp_path):
     src, _ = source(tmp_path, ema=None)
     out = tmp_path / "s.pt"
