@@ -383,8 +383,9 @@ def protected_match(path: str, globs: list[str]) -> bool:
 
 
 def live_text(queue_files: list[str]) -> str | None:
-    """Every entry of the given queue files that is not final, as text. None — fail closed — when no queue is given, a
-    queue cannot be read, or its top level is not a list of entries."""
+    """Every entry of the given queue files that has not PASSED, as text: a failed or blocked entry can be retried, a
+    status this tool does not know is not assumed to be final. None — fail closed — when no queue is given, a queue
+    cannot be read, or its top level is not a list of entries."""
     if not queue_files:
         return None
     out = []
@@ -395,19 +396,43 @@ def live_text(queue_files: list[str]) -> str | None:
             return None
         if not isinstance(body, list) or not all(isinstance(e, dict) for e in body):
             return None
-        out += [json.dumps(e, ensure_ascii=False) for e in body if e.get("status") in LIVE_STATES]
+        out += [json.dumps(e, ensure_ascii=False) for e in body if e.get("status") != "PASS"]
     return "\n".join(out)
 
 
+_GENERIC = {"run", "runs", "train", "ckpt", "ckpts", "checkpoints", "checkpoint", "out", "output", "model", "models"}
+
+
+def _tail(parts: list[str]) -> str:
+    """The end of a path that still identifies it: two components, three when the last directory name says nothing."""
+    return "/".join(parts[-3:] if len(parts) >= 3 and parts[-2] in _GENERIC else parts[-2:])
+
+
 def named_live(path: str, live: str) -> bool:
-    """Does a live entry name the file — as written, resolved, with `~`, by its last three path components, or by its
-    run directory (any file of a run that a live entry works on is left alone)?"""
+    """Does a live entry name the file — as written, resolved, with `~`, by its identifying end (another prefix, a
+    `$VAR/…` template) — or its RUN DIRECTORY, with or without a trailing slash (any file of a run that a live entry
+    works on is left alone)?"""
+    import re
     home = os.path.expanduser("~")
     parts = [x for x in path.split("/") if x]
-    forms = {path, os.path.realpath(path), "/".join(parts[-3:]), "/".join(parts[-3:-1]) + "/"}
+    forms = {path, os.path.realpath(path), _tail(parts)}
     if path.startswith(home + os.sep):
         forms.add("~" + path[len(home):])
-    return any(f and f in live for f in forms)
+    if any(f and f in live for f in forms):
+        return True
+    run = _tail(parts[:-1]) if len(parts) >= 3 else ""
+    return bool(run) and re.search(r"(?<![A-Za-z0-9_.\-])" + re.escape(run) + r"(?![A-Za-z0-9_.\-])", live) is not None
+
+
+def tree_in_use(root: str, live: str) -> bool:
+    """Is the family's tree the one live entries work in (their commands name paths under it)? Then nothing of it is
+    removed: a campaign that is still running is pruned when its lanes are empty."""
+    home = os.path.expanduser("~")
+    r = os.path.normpath(root)
+    forms = {r + "/", os.path.realpath(r) + "/"}
+    if r.startswith(home + os.sep):
+        forms.add("~" + r[len(home):] + "/")
+    return any(f in live for f in forms)
 
 
 def _state(path: str):
@@ -420,7 +445,7 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
     """Remove the files an owner approved from a family manifest (tools/storage/family_manifest.py). Dry run unless
     `execute`. The authorisation:
       {"manifest_sha256": "...", "mode": "delete", "authorised": "who, when", "families": [...], "reasons": [...],
-       "expected_files": N, "expected_bytes": B}        (N and B: what the DRY RUN of the same scope reported)
+       "expected_files": N, "expected_bytes": B, "expected_set_sha256": S}     (what the DRY RUN of the same scope reported)
     Refused as a whole: an authorisation for another manifest, without a name, with unknown families or reasons; a
     manifest made on another host; running as root; no protected list; no queue file; and, when executing, a set of
     removable files that is not exactly the one the owner saw (expected_files / expected_bytes) or no journal.
@@ -459,8 +484,9 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
     if execute and not journal:
         raise SystemExit("executing needs a journal file")
 
-    def check(f, root, anchors):
-        """None when the file may be removed now, else the reason it may not. -> (why, state)"""
+    def check(f, root, anchors, live=None, busy=None):
+        """-> (why the file may not be removed now or None, its state). `live` / `busy`: values read once for the
+        pre-pass; when absent they are read now (before and after every hash)."""
         p = f["path"]
         try:
             state, st = _state(p)
@@ -471,7 +497,10 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
             a_state = _state(a["path"])[0] if a else None
         except OSError:
             a_state = None
-        live, busy = live_text(queue_files), is_open()
+        if live is None:
+            live = live_text(queue_files)
+        if busy is None:
+            busy = is_open()
         if not stat.S_ISREG(st.st_mode):
             return "not a regular file", state
         if state[:3] != (f["inode"][0], f["inode"][1], f["bytes"]) or state[3] != f.get("mtime_ns"):
@@ -486,6 +515,8 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
             return "protected path", state
         if live is None:
             return "a queue file cannot be read, or is not a list of entries", state
+        if tree_in_use(root, live):
+            return "the family's tree is in use by queue entries that have not passed", state
         if named_live(p, live):
             return "named by a live queue entry (the file or its run)", state
         if a is None or a_state is None or a_state[:3] != (a["inode"][0], a["inode"][1], a["bytes"]) or a_state[3] != a.get("mtime_ns"):
@@ -507,22 +538,26 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
                 anchors[f["run"]] = f
         plan += [(name, f, root, anchors) for f in fam["files"] if f["decision"] == "REMOVE" and f["reason"] in reasons]
     seen, eligible, skipped = set(), [], []
+    live0, busy0 = live_text(queue_files), is_open()         # read once for the pre-pass; read again around every hash when executing
     for name, f, root, anchors in plan:
         if tuple(f["inode"]) in seen:
             continue                                         # overlapping families: one inode, one decision
         seen.add(tuple(f["inode"]))
-        why, _ = check(f, root, anchors)
+        why, _ = check(f, root, anchors, live0, busy0) if live0 is not None and busy0 is not None else check(f, root, anchors)
         (skipped if why else eligible).append({"path": f["path"], "why": why} if why else (name, f, root, anchors))
     would_files, would_bytes = len(eligible), sum(f["allocated"] for _, f, _, _ in eligible)
+    # the identity of the SET the owner sees: two different sets of equal count and size do not share it
+    set_sha = hashlib.sha256("\n".join(sorted(f"{f['path']}\t{f['inode'][0]}\t{f['inode'][1]}\t{f['bytes']}" for _, f, _, _ in eligible)).encode()).hexdigest()
     report = {"schema": "upb-storage-prune-manifest/2", "manifest": os.path.abspath(manifest_path), "manifest_sha256": digest, "host": platform.node(), "authorised": auth["authorised"],
-              "families": sorted(fams), "reasons": sorted(reasons), "executed": bool(execute), "would_remove_files": would_files, "would_free_bytes": would_bytes, "skipped": skipped,
+              "families": sorted(fams), "reasons": sorted(reasons), "executed": bool(execute), "would_remove_files": would_files, "would_free_bytes": would_bytes, "would_remove_set_sha256": set_sha, "skipped": skipped,
               "removed": [], "freed_bytes": 0, "journal": journal}
     if not execute:
         report["would_remove"] = [{"path": f["path"], "allocated": f["allocated"], "family": name, "reason": f["reason"], "run_kept_checkpoint": anchors[f["run"]]["path"]} for name, f, _, anchors in eligible]
         report["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         return report
-    if auth.get("expected_files") != would_files or auth.get("expected_bytes") != would_bytes:
-        raise SystemExit(f"the removable set is {would_files} files / {would_bytes} bytes, the authorisation expects {auth.get('expected_files')} / {auth.get('expected_bytes')}: run the dry run again and have THAT approved")
+    if auth.get("expected_files") != would_files or auth.get("expected_bytes") != would_bytes or auth.get("expected_set_sha256") != set_sha:
+        raise SystemExit(f"the removable set is {would_files} files / {would_bytes} bytes / set {set_sha[:12]}, the authorisation expects {auth.get('expected_files')} / {auth.get('expected_bytes')} / "
+                         f"{str(auth.get('expected_set_sha256'))[:12]}: run the dry run again and have THAT approved")
     with open(journal, "a", encoding="utf-8") as jf:
         def log(rec):
             jf.write(json.dumps(rec, ensure_ascii=False) + "\n"); jf.flush(); os.fsync(jf.fileno())
@@ -550,12 +585,18 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
                     rec["allocated"] = here.st_blocks * 512
                     log({"event": "removing", **rec})            # the tombstone is on disk BEFORE the file goes
                     os.unlink(os.path.basename(p), dir_fd=dfd)
+                    report["removed"].append(rec); report["freed_bytes"] += rec["allocated"]      # it is gone: recorded whatever happens to the journal next
                 finally:
                     os.close(dfd)
                 log({"event": "removed", "path": p})
-                report["removed"].append(rec); report["freed_bytes"] += rec["allocated"]
             except OSError as exc:
-                skipped.append({"path": p, "why": f"error: {type(exc).__name__}: {exc}"}); log({"event": "error", "path": p, "error": f"{type(exc).__name__}: {exc}"})
+                if not any(r["path"] == p for r in report["removed"]):
+                    skipped.append({"path": p, "why": f"error: {type(exc).__name__}: {exc}"})
+                try:
+                    log({"event": "error", "path": p, "error": f"{type(exc).__name__}: {exc}"})
+                except OSError as exc2:
+                    report["journal_failed"] = f"{type(exc2).__name__}: {exc2}"
+                    break                                    # the journal cannot be written: stop; the report still says what was removed
         log({"event": "end", "removed": len(report["removed"]), "freed_bytes": report["freed_bytes"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
     report["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     return report
@@ -741,7 +782,7 @@ def main(argv: list[str]) -> int:
             raise SystemExit("usage: prune-manifest MANIFEST AUTHORISATION.json POLICY.json OUT.json QUEUE.json [QUEUE.json ...] [--execute]   (OUT and OUT.journal.jsonl must not exist; without --execute nothing is removed)")
         rep = prune_manifest(a[0], json.load(open(a[1])), json.load(open(a[2])).get("protected") or [], a[4:], execute=ex, journal=(a[3] + ".journal.jsonl") if ex else None)
         write_json(a[3], rep)
-        print(json.dumps({"executed": rep["executed"], "would_remove_files": rep["would_remove_files"], "would_free_bytes": rep["would_free_bytes"], "would_free_gib": round(rep["would_free_bytes"] / 2 ** 30, 2),
+        print(json.dumps({"executed": rep["executed"], "would_remove_files": rep["would_remove_files"], "would_free_bytes": rep["would_free_bytes"], "would_free_gib": round(rep["would_free_bytes"] / 2 ** 30, 2), "would_remove_set_sha256": rep["would_remove_set_sha256"],
                           "removed": len(rep["removed"]), "freed_gib": round(rep["freed_bytes"] / 2 ** 30, 2), "skipped": len(rep["skipped"])}))
     elif cmd == "manifest":                                   # manifest ROOT OUT.json: every file with size and sha256 (cache-neutral read)
         if len(a) != 2 or os.path.exists(a[1]):

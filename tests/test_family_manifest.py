@@ -30,7 +30,7 @@ def tree(tmp_path):
     for s in (500, 1000):
         put(fam / "s5" / f"checkpoint_{s:06d}.pt"); put(fam / "s5" / f"optim_{s:06d}.pt")
     (fam / "s5" / "config.yaml").write_text("init: ../s4/checkpoint_002000.pt\nnote: own file checkpoint_000500.pt\n")
-    (fam / "s4" / "progress.log").write_text("saved s4/checkpoint_001000.pt\n")                 # the run's own record: not a reference
+    (fam / "s4" / "train.log").write_text(f"[20-11 15:12:58 INFO training.checkpointing] saved {fam}/s4/checkpoint_001000.pt\n")   # the run's own log: not a reference
     os.makedirs(tmp_path / "frozen"); os.link(fam / "s5" / "checkpoint_000500.pt", tmp_path / "frozen" / "m.pt")
     put(fam / "exports" / "model.safetensors")
     return fam
@@ -50,7 +50,8 @@ def test_decisions_per_file(tmp_path):
 def test_what_is_not_a_reference_and_what_is(tmp_path):
     fam = tree(tmp_path)
     (tmp_path / "note.md").write_text("we looked at checkpoint_001000.pt once\n")                                   # a bare name
-    (tmp_path / "other.log").write_text(f"[INFO] saved {fam}/s4/checkpoint_001000.pt\n[INFO] new best: saved {fam}/s4/checkpoint_001000.pt\n")
+    (tmp_path / "other.log").write_text(f"[20-11 15:12:53 INFO training.checkpointing] saved {fam}/s4/checkpoint_001000.pt\n"
+                                        f"[20-11 15:12:53 INFO training.checkpointing] new best loss=0.37 at step 500: saved {fam}/s4/checkpoint_001000.pt\n")
     (tmp_path / "audit_inventory_m1.json").write_text(f"{fam}/s4/checkpoint_001000.pt\n")                          # a storage listing, by name
     assert decide(fam, tmp_path)["s4/checkpoint_001000.pt"] == ("REMOVE", "intermediate")
     (tmp_path / "child.log").write_text(f"[INFO] resumed from {fam}/s4/checkpoint_001000.pt (step 1000)\n")        # a child states its parent in its log
@@ -59,6 +60,20 @@ def test_what_is_not_a_reference_and_what_is(tmp_path):
     (tmp_path / "ledger.jsonl").write_text(json.dumps({"note": "saved raw+ema eval", "ckpt": f"{fam}/s4/checkpoint_001000.pt"}) + "\n")   # "saved" outside a log file
     assert decide(fam, tmp_path)["s4/checkpoint_001000.pt"] == ("KEEP", "referenced")
     (tmp_path / "ledger.jsonl").unlink()
+    (tmp_path / "eval.log").write_text(f"evaluated {fam}/s4/checkpoint_001000.pt; saved report to out.json\n")      # "saved" in a log line that is not the trainer's
+    assert decide(fam, tmp_path)["s4/checkpoint_001000.pt"] == ("KEEP", "referenced")
+    (tmp_path / "eval.log").unlink()
+    (fam / "s4" / "eval_1000.json").write_text(json.dumps({"checkpoint": f"{fam}/s4/checkpoint_001000.pt"}))        # an evaluation file put in the run directory
+    assert decide(fam, tmp_path)["s4/checkpoint_001000.pt"] == ("KEEP", "referenced")
+    (fam / "s4" / "eval_1000.json").unlink()
+    (tmp_path / "elsewhere").mkdir(); (tmp_path / "elsewhere" / "eval.json").write_text(json.dumps({"checkpoint": f"{fam}/s4/checkpoint_001000.pt"}))
+    (tmp_path / "records2").mkdir(); os.symlink(tmp_path / "elsewhere" / "eval.json", tmp_path / "records2" / "current_eval.json")   # a record reached through a link
+    files, t1 = M.weights_under(str(fam), 1); refs, notes = M.references([str(tmp_path / "records2")])
+    assert {os.path.basename(f["path"]): f["reason"] for f in M.decide(files, refs, None, t1) if "s4" in f["path"]}["checkpoint_001000.pt"] == "referenced"
+    (tmp_path / "elsewhere" / "eval.json").unlink()
+    (tmp_path / "model_inventory.md").write_text(f"selected: {fam}/s4/checkpoint_001000.pt\n")                      # not a storage listing despite its name
+    assert decide(fam, tmp_path)["s4/checkpoint_001000.pt"] == ("KEEP", "referenced")
+    (tmp_path / "model_inventory.md").unlink()
     (tmp_path / "queue.json").write_text(json.dumps([{"id": i, "command": f"eval /other/r{i}/train/checkpoint_000001.pt"} for i in range(90)] + [{"id": "x", "command": f"eval {fam}/s4/checkpoint_001000.pt"}]))
     assert decide(fam, tmp_path)["s4/checkpoint_001000.pt"] == ("KEEP", "referenced")                               # a long queue file is not an inventory
 
@@ -104,12 +119,27 @@ def test_prefixed_names_symbolic_links_and_restarted_runs_are_kept(tmp_path):
     assert d["r/checkpoint_00005000.pt"] == ("KEEP", "last") and d["r/checkpoint_00002000.pt"] == ("KEEP", "newest") and d["r/checkpoint_00001000.pt"] == ("REMOVE", "intermediate")
 
 
-def test_a_small_last_checkpoint_still_defines_the_last_step(tmp_path):
+def test_a_stub_left_by_a_crash_does_not_make_the_last_good_checkpoint_removable(tmp_path):
+    """Review round 2: an empty or short highest-step file is not the run's end."""
     fam = tmp_path / "fam"
-    put(fam / "r" / "checkpoint_00001000.pt", 5_000_000); put(fam / "r" / "optim_00002000.pt", 5_000_000); put(fam / "r" / "checkpoint_00002000.pt", 100)
-    files, _ = M.weights_under(str(fam), 1_000_000)
-    d = {os.path.basename(f["path"]): (f["decision"], f["reason"]) for f in M.decide(files, {})}
-    assert d["checkpoint_00002000.pt"] == ("KEEP", "last") and d["optim_00002000.pt"] == ("REMOVE", "optimizer_last") and d["checkpoint_00001000.pt"] == ("REMOVE", "intermediate")
+    put(fam / "r" / "checkpoint_00001000.pt", 500_000); put(fam / "r" / "checkpoint_00002000.pt", 500_000); put(fam / "r" / "optim_00002000.pt", 500_000)
+    put(fam / "r" / "checkpoint_00003000.pt", 0); put(fam / "q" / "checkpoint_00000500.pt", 400_000); put(fam / "q" / "checkpoint_00001000.pt", 4_000)
+    files, _ = M.weights_under(str(fam), 100_000)
+    d = {"/".join(f["path"].split("/")[-2:]): (f["decision"], f["reason"]) for f in M.decide(files, {})}
+    assert d["r/checkpoint_00003000.pt"] == ("KEEP", "unknown") and d["r/checkpoint_00002000.pt"] == ("KEEP", "last") and d["r/checkpoint_00001000.pt"] == ("REMOVE", "intermediate")
+    assert d["r/optim_00002000.pt"] == ("REMOVE", "optimizer_last")
+    assert d["q/checkpoint_00001000.pt"] == ("KEEP", "unknown") and d["q/checkpoint_00000500.pt"] == ("KEEP", "last")
+
+
+def test_the_optimizer_of_a_restarted_runs_newest_checkpoint_is_not_an_intermediate_one(tmp_path):
+    fam = tmp_path / "fam"
+    for s in (5000, 2000, 1000):
+        put(fam / "r" / f"checkpoint_{s:08d}.pt"); put(fam / "r" / f"optim_{s:08d}.pt")
+    now = time.time()
+    for s, age in ((5000, 500), (1000, 100), (2000, 0)):
+        os.utime(fam / "r" / f"checkpoint_{s:08d}.pt", (now - age, now - age))
+    d = decide(fam, fam)
+    assert d["r/optim_00002000.pt"] == ("REMOVE", "optimizer_last") and d["r/optim_00005000.pt"] == ("REMOVE", "optimizer_last") and d["r/optim_00001000.pt"] == ("REMOVE", "optimizer_intermediate")
 
 
 def test_a_documented_milestone_is_kept_and_an_unmatched_one_is_reported(tmp_path):

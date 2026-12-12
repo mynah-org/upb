@@ -44,7 +44,7 @@ def setup(tmp_path, extra=None, reasons=("intermediate", "optimizer_intermediate
 def approve(man, auth, q, prot=PROT, is_open=NOT_OPEN):
     """The dry run, and the authorisation completed with what it reported (what an owner would sign)."""
     dry = L.prune_manifest(str(man), auth, prot, [str(q)], execute=False, is_open=is_open)
-    return dry, {**auth, "expected_files": dry["would_remove_files"], "expected_bytes": dry["would_free_bytes"]}
+    return dry, {**auth, "expected_files": dry["would_remove_files"], "expected_bytes": dry["would_free_bytes"], "expected_set_sha256": dry["would_remove_set_sha256"]}
 
 
 def names(fam):
@@ -75,7 +75,7 @@ def test_the_optimizer_of_the_last_step_needs_its_own_authorisation(tmp_path):
     assert "a/run/optim_00001500.pt" not in names(fam) and "a/run/optim_00000500.pt" in names(fam) and "a/run/checkpoint_00000500.pt" in names(fam)
 
 
-CASES = ["same_size_rewrite", "other_size", "relinked", "protected", "protected_home", "live", "live_tilde", "live_run_dir", "live_running", "open", "anchor_gone", "anchor_replaced",
+CASES = ["live_run_dir_no_slash", "live_two_components", "live_failed_entry", "live_unknown_status", "same_size_rewrite", "other_size", "relinked", "protected", "protected_home", "live", "live_tilde", "live_run_dir", "live_running", "open", "anchor_gone", "anchor_replaced",
          "queue_unreadable", "queue_is_a_dict", "open_unknown", "symlink_instead", "symlinked_parent"]
 
 
@@ -96,13 +96,21 @@ def test_every_stop_condition_stops_the_removal(tmp_path, case, monkeypatch):
     elif case == "protected_home":
         monkeypatch.setenv("HOME", str(tmp)); prot = ["~/fam/a/*"]; why = "protected path"
     elif case == "live":
-        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": f"eval {target}"}, {"id": "y", "status": "PASS", "command": "old"}])); why = "named by a live queue entry (the file or its run)"
+        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": f"eval {target}"}, {"id": "y", "status": "PASS", "command": "old"}])); why = "the family's tree is in use by queue entries that have not passed"
     elif case == "live_tilde":
-        monkeypatch.setenv("HOME", str(tmp)); q.write_text(json.dumps([{"id": "x", "status": "HELD", "command": "eval ~/fam/a/run/checkpoint_00000500.pt"}])); why = "named by a live queue entry (the file or its run)"
+        monkeypatch.setenv("HOME", str(tmp)); q.write_text(json.dumps([{"id": "x", "status": "HELD", "command": "eval ~/fam/a/run/checkpoint_00000500.pt"}])); why = "the family's tree is in use by queue entries that have not passed"
     elif case == "live_run_dir":
         q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": "train --run-dir $STAGE/fam/a/run/ --step 500"}])); why = "named by a live queue entry (the file or its run)"
+    elif case == "live_run_dir_no_slash":
+        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": "python eval.py --run-dir $STAGE/fam/a/run --step 500"}])); why = "named by a live queue entry (the file or its run)"
+    elif case == "live_two_components":
+        q.write_text(json.dumps([{"id": "x", "status": "PENDING", "run_dir": "/elsewhere/a/run"}])); why = "named by a live queue entry (the file or its run)"
+    elif case == "live_failed_entry":
+        q.write_text(json.dumps([{"id": "x", "status": "FAILED", "command": f"eval {target}"}])); why = "the family's tree is in use by queue entries that have not passed"       # a failed entry can be retried
+    elif case == "live_unknown_status":
+        q.write_text(json.dumps([{"id": "x", "status": "queued", "command": f"eval {target}"}])); why = "the family's tree is in use by queue entries that have not passed"
     elif case == "live_running":
-        q.write_text(json.dumps([{"id": "x", "status": "RUNNING", "command": f"eval {fam}/a/run/checkpoint_00001500.pt"}])); why = "named by a live queue entry (the file or its run)"
+        q.write_text(json.dumps([{"id": "x", "status": "RUNNING", "command": f"eval {fam}/a/run/checkpoint_00001500.pt"}])); why = "the family's tree is in use by queue entries that have not passed"
     elif case == "open":
         st = target.stat(); is_open = lambda: {(st.st_dev, st.st_ino)}; why = "open by a process"   # noqa: E731
     elif case == "anchor_gone":
@@ -125,10 +133,10 @@ def test_every_stop_condition_stops_the_removal(tmp_path, case, monkeypatch):
     assert os.path.lexists(target) and str(target) not in [r["path"] for r in rep["removed"]]
     if case in ("same_size_rewrite", "other_size"):
         assert target.read_bytes() != content                                 # the rewritten file is what stayed
-    if case in ("anchor_gone", "anchor_replaced", "protected", "live_run_dir", "live_running"):   # the whole run a is left alone, run b is still pruned
+    if case in ("anchor_gone", "anchor_replaced", "protected", "live_run_dir", "live_run_dir_no_slash", "live_two_components"):   # the whole run a is left alone, run b is still pruned
         assert (fam / "a" / "run" / "optim_00000500.pt").exists() and not (fam / "b" / "run" / "checkpoint_00001000.pt").exists()
-    if case in ("queue_unreadable", "queue_is_a_dict", "open_unknown"):
-        assert not rep["removed"]
+    if case in ("queue_unreadable", "queue_is_a_dict", "open_unknown", "live", "live_tilde", "live_failed_entry", "live_unknown_status", "live_running"):
+        assert not rep["removed"]                                             # fail closed, or the whole tree is in use
 
 
 @pytest.mark.parametrize("during", ["modified", "opened", "hardlinked", "anchor_removed", "anchor_touched", "queued", "vanished"])
@@ -158,7 +166,34 @@ def test_whatever_happens_while_a_file_is_hashed_is_seen_before_it_is_removed(tm
     rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=lambda: set(opened), hasher=hasher, journal=str(tmp / "j.jsonl"))
     assert str(target) not in [r["path"] for r in rep["removed"]] and any(s["path"] == str(target) for s in rep["skipped"])
     assert target.exists() or during == "vanished"
-    assert not (fam / "b" / "run" / "checkpoint_00001000.pt").exists()        # the other files of the approved set went on
+    if during != "queued":                                                    # a new live entry in the tree stops the rest of the tree too
+        assert not (fam / "b" / "run" / "checkpoint_00001000.pt").exists()    # otherwise the other files of the approved set went on
+
+
+def test_a_campaign_tree_that_queue_entries_still_work_in_is_left_whole(tmp_path):
+    fam, man, q, auth, tmp = setup(tmp_path)
+    q.write_text(json.dumps([{"id": "x", "status": "PENDING", "command": f"train --out {fam}/c/run"}, {"id": "y", "status": "PASS", "command": "old"}]))
+    dry, signed = approve(man, auth, q)
+    assert dry["would_remove_files"] == 0 and {s["why"] for s in dry["skipped"]} == {"the family's tree is in use by queue entries that have not passed"}
+    q.write_text(json.dumps([{"id": "x", "status": "PASS", "command": f"train --out {fam}/c/run"}]))
+    assert approve(man, auth, q)[0]["would_remove_files"] == 6                 # once everything has passed the tree is prunable
+
+
+def test_a_different_set_of_the_same_count_and_size_is_not_the_approved_set(tmp_path):
+    """Review round 2: run a is busy at the dry run and free at the execution, run b the other way round — equal sizes."""
+    def extra(fam, tmp):
+        for run in ("p", "r"):
+            for s in (100, 200):
+                x = fam / run / "run" / f"checkpoint_{s:08d}.pt"; x.parent.mkdir(parents=True, exist_ok=True); x.write_bytes(b"z" * 777)
+    fam, man, q, auth, tmp = setup(tmp_path, extra, reasons=("intermediate",))
+    busy = lambda run: json.dumps([{"id": "x", "status": "RUNNING", "command": f"eval --run-dir /s/{run}/run"}] + [{"id": n, "status": "RUNNING", "command": f"x /s/{n}/run"} for n in ("a", "b")])   # noqa: E731
+    q.write_text(busy("p"))
+    dry, signed = approve(man, auth, q)
+    assert [os.path.relpath(r["path"], fam) for r in dry["would_remove"]] == ["r/run/checkpoint_00000100.pt"]
+    q.write_text(busy("r"))
+    with pytest.raises(SystemExit):
+        L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    assert (fam / "p" / "run" / "checkpoint_00000100.pt").exists() and (fam / "r" / "run" / "checkpoint_00000100.pt").exists()
 
 
 def test_an_error_on_one_file_is_recorded_and_the_journal_keeps_what_was_removed_before_it(tmp_path):
@@ -185,7 +220,7 @@ def test_authorisations_that_do_not_fit_are_refused_before_anything_is_touched(t
     j = str(tmp / "j.jsonl")
     for bad in ({**signed, "manifest_sha256": "0" * 64}, {**signed, "mode": "dry"}, {**signed, "authorised": " "}, {**signed, "families": ["other"]}, {**signed, "families": []},
                 {**signed, "reasons": ["last"]}, {**signed, "reasons": []}, {**signed, "expected_files": signed["expected_files"] + 1}, {**signed, "expected_bytes": 1},
-                {k: v for k, v in signed.items() if k != "expected_files"}):
+                {k: v for k, v in signed.items() if k != "expected_files"}, {**signed, "expected_set_sha256": "0" * 64}, {k: v for k, v in signed.items() if k != "expected_set_sha256"}):
         with pytest.raises(SystemExit):
             L.prune_manifest(str(man), bad, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=j)
     for kwargs in ({"policy_protected": [], "queue_files": [str(q)]}, {"policy_protected": PROT, "queue_files": []}):
@@ -240,7 +275,7 @@ def test_command_line_dry_run_then_execute(tmp_path):
     assert L.main(["prune-manifest", str(man), str(a), str(pol), str(tmp / "dry.json"), str(q)]) == 0
     dry = json.loads((tmp / "dry.json").read_text())
     assert not dry["executed"] and len(names(fam)) == 11 and not os.path.exists(str(tmp / "dry.json") + ".journal.jsonl")
-    a.write_text(json.dumps({**auth, "expected_files": dry["would_remove_files"], "expected_bytes": dry["would_free_bytes"]}))
+    a.write_text(json.dumps({**auth, "expected_files": dry["would_remove_files"], "expected_bytes": dry["would_free_bytes"], "expected_set_sha256": dry["would_remove_set_sha256"]}))
     with pytest.raises(SystemExit):
         L.main(["prune-manifest", str(man), str(a), str(pol), str(tmp / "dry.json"), str(q), "--execute"])       # the output exists
     assert L.main(["prune-manifest", str(man), str(a), str(pol), str(tmp / "run.json"), str(q), "--execute"]) == 0

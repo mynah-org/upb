@@ -25,3 +25,21 @@ Every finding was checked against the code; the table groups the two reviews' ov
 
 Still required before the first real removal: a second look by a reviewer at the corrected code (re-review requested),
 and the owner's approval of the dry-run output per machine.
+
+## Second round (Neon high, on the corrected code): still NO-GO; ten findings, dispositions
+
+| # | finding | checked | disposition |
+|---|---|---|---|
+| 1 | an empty or short highest-step file left by a crash became `last` and made the last good checkpoint removable (introduced by round 1's size rule) | correct | PATCHED: a checkpoint under half the run's median size, or empty, is a stub — kept as unknown, never the run's end or its anchor. Test |
+| 2 | live match missed a run directory without a trailing slash and two-component names | correct | PATCHED: run directory matched with a boundary; ending of two or three components as in the manifest. Tests |
+| 3 | every file in the run directory and every "saved" line of any log were dropped | correct | PATCHED: only the trainer's known bookkeeping files are the run's own; only the trainer's checkpointing message is ignored. Tests (evaluation file in the run directory, "saved report" in an evaluation log) |
+| 4 | count + bytes do not identify a set | correct | PATCHED: the dry run reports the sha256 of the eligible set; the authorisation must carry it. Test with two equal-sized runs swapping |
+| 5 | the active campaign tree is prunable through the policy's gap | correct in substance | PATCHED differently: a family whose tree is named by any queue entry that has not PASSED is left whole (`tree_in_use`); the current campaign is pruned only when its lanes are empty. Test |
+| 6 | optimizer of a restarted run's newest checkpoint read as intermediate | correct | PATCHED. Test |
+| 7 | text records reached through a symbolic link not read | correct | PATCHED. Test |
+| 8 | live statuses as an allow-list | correct | PATCHED: everything that has not PASSED is live (failed and blocked entries can be retried). Tests |
+| 9 | listing names over-matched; paths not printed | correct | PATCHED: exact names of this audit's files; paths printed |
+| 10 | journal error after the unlink misreported; pre-pass re-read everything per file | correct | PATCHED: the removal is recorded before the journal line; a journal that cannot be written stops the run; pre-pass reads queues and open files once |
+
+Reviewer's operational advice adopted: execute only when the queue runner is idle for the tree concerned; never on
+an active campaign tree (now enforced by `tree_in_use`).

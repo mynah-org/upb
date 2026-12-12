@@ -47,11 +47,14 @@ SKIP_DIRS = {".git", "__pycache__", "node_modules", "site-packages", ".venv", "e
 NAME = re.compile(r"[A-Za-z0-9_.~/+\-]*?(?:checkpoint_\d+|optim_\d+|optimizer_last|best_checkpoint|best_model|model|delta_[A-Za-z0-9_]+|inference_\d+|step_\d+)\.(?:pt|safetensors)")
 CKPT = re.compile(r"checkpoint_(\d+)\.pt")                   # used with fullmatch on the FILE NAME: best_checkpoint_7000.pt is not one
 OPTIM = re.compile(r"optim_(\d+)\.pt")
-# a trainer's message about a file it has just written; honoured ONLY in log files (.log / .out). "resumed from X" is NOT
-# here: it is how a child states its parent.
-OWN_LINE = re.compile(r"\bsaved\b|\bnew best\b|no optimizer state for")
+# the lab trainer's own message about a file it has just written ("… training.checkpointing] saved PATH", "… new best
+# loss=… at step N: saved PATH"); honoured ONLY in log files. Nothing else is ignored: "resumed from X", "loaded X",
+# "evaluated X; saved report" are references.
+OWN_LINE = re.compile(r"training\.checkpointing\]\s+(?:saved|new best[^:]*:\s*saved)\s")
+OWN_FILES = re.compile(r"progress\.jsonl|best\.json|args\.yaml|config\.json|results\.json|telemetry\.jsonl|checkpoint_\d+\.json|train[A-Za-z0-9_.\-]*\.log")
 # listings made by storage audits themselves: naming a file there is not a dependency. By NAME, never by size.
-INVENTORY_NAME = re.compile(r"inventory|prune_manifest|family_manifest|r9_manifest|largest_files|run_inventory|weights\.json|classified\.json|levers\.json|groups\.json|group_.*\.tsv|manifest_m\d|compare_m\d|du_d\d")
+INVENTORY_NAME = re.compile(r"(audit_inventory.*|prune_manifest.*|family_manifest_.*|r9_manifest_.*|manifest_all_.*|raw_.*_(largest_files|run_inventory|du_depth\d).*|weights|classified|levers|groups|group_.*"
+                            r"|manifest_m\d.*|compare_m\d.*|du_d\d.*|dryrun_all|inventory_50mb|refs)\.(json|jsonl|tsv|txt)")      # fullmatch on the file name
 GENERIC = {"run", "runs", "train", "ckpt", "ckpts", "checkpoints", "checkpoint", "out", "output", "model", "models"}
 MAX_RECORD_BYTES = 64 << 20
 
@@ -99,10 +102,12 @@ def references(roots: list[str], max_bytes: int = MAX_RECORD_BYTES) -> tuple[dic
             for f in files:
                 p = os.path.join(d, f)
                 if os.path.islink(p):
-                    targets.add(os.path.realpath(p)); continue
+                    targets.add(os.path.realpath(p))               # and, if it is a text record, it is still read below (through the link)
+                    if not os.path.isfile(p):
+                        continue
                 if not f.endswith(TEXT_EXT):
                     continue
-                if INVENTORY_NAME.search(f):
+                if INVENTORY_NAME.fullmatch(f):
                     notes["inventories"].append(p); continue
                 try:
                     if os.path.getsize(p) > max_bytes:
@@ -142,9 +147,10 @@ def tail_key(path: str):
 
 
 def own_record(record: str, run_dir: str) -> bool:
-    """A record that belongs to the run itself: directly in the run directory, or in its `logs/`."""
+    """A record that is the run's own bookkeeping: one of the trainer's known files directly in the run directory, or
+    anything in its `logs/`. An evaluation or a selection file that somebody put in the run directory is NOT."""
     d = os.path.dirname(record)
-    return d == run_dir or d == os.path.join(run_dir, "logs")
+    return (d == run_dir and bool(OWN_FILES.fullmatch(os.path.basename(record)))) or d == os.path.join(run_dir, "logs")
 
 
 def decide(files: list[dict], refs: dict, milestones: list[str] | None = None, link_targets: set | None = None) -> list[dict]:
@@ -164,8 +170,16 @@ def decide(files: list[dict], refs: dict, milestones: list[str] | None = None, l
         by_dir.setdefault(os.path.dirname(f["path"]), []).append(f)
     for d, fs in by_dir.items():
         cks = [f for f in fs if CKPT.fullmatch(os.path.basename(f["path"]))]
-        last = max((int(CKPT.fullmatch(os.path.basename(f["path"])).group(1)) for f in cks), default=None)
-        newest = max(cks, key=lambda f: f["mtime_ns"])["path"] if cks else None       # a restarted, shorter run: its newest file is not the highest step
+        # a checkpoint counts only if it is not a stub: a crash in the middle of a save leaves an empty or short file
+        # with the highest step, and it must not make the last GOOD checkpoint look intermediate
+        sizes = sorted(f["bytes"] for f in cks)
+        floor = 0.5 * sizes[len(sizes) // 2] if sizes else 0
+        full = [f for f in cks if f["bytes"] > 0 and f["bytes"] >= floor]
+        stubs = {f["path"] for f in cks} - {f["path"] for f in full}
+        step_of = lambda f: int(CKPT.fullmatch(os.path.basename(f["path"])).group(1))   # noqa: E731
+        last = max((step_of(f) for f in full), default=None)
+        newest_f = max(full, key=lambda f: f["mtime_ns"]) if full else None             # a restarted, shorter run: its newest file is not the highest step
+        newest, newest_step = (newest_f["path"], step_of(newest_f)) if newest_f else (None, None)
         for f in fs:
             n = os.path.basename(f["path"])
             real = os.path.realpath(f["path"])
@@ -183,11 +197,13 @@ def decide(files: list[dict], refs: dict, milestones: list[str] | None = None, l
                 f["decision"], f["reason"] = "KEEP", "hardlinked"
             elif recs:
                 f["decision"], f["reason"] = "KEEP", "referenced"
+            elif f["path"] in stubs:
+                f["decision"], f["reason"] = "KEEP", "unknown"               # an empty or short checkpoint: evidence of a crash, never proposed
             elif c:
                 step = int(c.group(1))
                 f["decision"], f["reason"] = ("KEEP", "last") if step == last else (("KEEP", "newest") if f["path"] == newest else ("REMOVE", "intermediate"))
             elif o or n == "optimizer_last.pt":
-                f["decision"], f["reason"] = "REMOVE", ("optimizer_last" if (n == "optimizer_last.pt" or int(o.group(1)) == last) else "optimizer_intermediate")
+                f["decision"], f["reason"] = "REMOVE", ("optimizer_last" if (n == "optimizer_last.pt" or int(o.group(1)) in (last, newest_step)) else "optimizer_intermediate")
             elif n.startswith("best"):
                 f["decision"], f["reason"] = "KEEP", "best"
             elif n == "model.safetensors" or n.startswith(("inference_", "model")):
@@ -251,6 +267,10 @@ def main(argv: list[str]) -> int:
     print(f"records left out as storage listings: {len(notes['inventories'])}; too large or unreadable: {len(notes['too_large'])}; milestones without a file here: {len(body['milestones_without_a_file'])}")
     for p in notes["too_large"]:
         print("  NOT READ:", p)
+    for p in notes["inventories"][:40]:
+        print("  left out as a storage listing:", p)
+    for m in body["milestones_without_a_file"]:
+        print("  milestone without a file here:", m)
     for name, fam in body["families"].items():
         s = fam["summary"]
         print(f"{name}: {s['allocated_gib']} GiB in {s['files']} weight files, {s['runs']} runs")
