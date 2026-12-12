@@ -1,0 +1,47 @@
+R9R10-gap_cycle_20261211_runs	/home/user/fable-upb-staging/gap_cycle_20261211/runs/PARENT/W2-REL1/train/checkpoint_000000.pt	under an excluded tree (parent or kept whole)
+R9R10-gap_cycle_20261211_runs	/home/user/fable-upb-staging/gap_cycle_20261211/runs/PARENT/W2-REL1/train/checkpoint_002000.pt	under an excluded tree (parent or kept whole)
+R9R10-gap_cycle_20261211_runs	/home/user/fable-upb-staging/gap_cycle_20261211/runs/PARENT/W2-REL1/train/checkpoint_004000.pt	under an excluded tree (parent or kept whole)
+R9R10-gap_cycle_20261211_runs	/home/user/fable-upb-staging/gap_cycle_20261211/runs/PARENT/W2-REL1/train/checkpoint_006000.pt	under an excluded tree (parent or kept whole)
+R9R10-gap_cycle_20261211_runs	/home/user/fable-upb-staging/gap_cycle_20261211/runs/PARENT/W2-REL1-CANARY/train/checkpoint_000000.pt	under an excluded tree (parent or kept whole)
+R9R10-gap_cycle_20261211_runs	/home/user/fable-upb-staging/gap_cycle_20261211/runs/PARENT/W2-REL2/train/checkpoint_000000.pt	under an excluded tree (parent or kept whole)
+R9R10-gap_cycle_20261211_runs	/home/user/fable-upb-staging/gap_cycle_20261211/runs/PARENT/W2-REL2/train/checkpoint_002000.pt	under an excluded tree (parent or kept whole)
+R9R10-gap_cycle_20261211_runs	/home/user/fable-upb-staging/gap_cycle_20261211/runs/PARENT/W2-REL2/train/checkpoint_004000.pt	under an excluded tree (parent or kept whole)
+R9R10-gap_cycle_20261211_runs	/home/user/fable-upb-staging/gap_cycle_20261211/runs/PARENT/W2-REL2/train/checkpoint_006000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/_moved_aside/ACQ3-CPURESUME-FLATA.failed_20261210T1238/train/checkpoint_000003.pt	under a moved_aside, milestones, frozen or candidates directory: left alone
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/_moved_aside/ACQ3-SMOKE-F2A.failed_20261210T1228/train/checkpoint_000003.pt	under a moved_aside, milestones, frozen or candidates directory: left alone
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/_moved_aside/ACQ3-SMOKE-FLATA.failed_20261210T1125/train/checkpoint_000003.pt	under a moved_aside, milestones, frozen or candidates directory: left alone
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/_moved_aside/ACQ3-SMOKE-FLATA.failed_20261210T1131/train/checkpoint_000003.pt	under a moved_aside, milestones, frozen or candidates directory: left alone
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/_moved_aside/ACQ3-SMOKE-FLATB.failed_20261210T1125/train/checkpoint_000003.pt	under a moved_aside, milestones, frozen or candidates directory: left alone
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/_moved_aside/ACQ3-SMOKE-FLATB.failed_20261210T1131/train/checkpoint_000003.pt	under a moved_aside, milestones, frozen or candidates directory: left alone
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/_moved_aside/ACQ3-SMOKE-FLATC.failed_20261210T1131/train/checkpoint_000003.pt	under a moved_aside, milestones, frozen or candidates directory: left alone
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A0/train/checkpoint_000000.pt	named by a pending, running or held queue entry
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A0/train/checkpoint_000250.pt	named by a pending, running or held queue entry
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A2/train/checkpoint_000000.pt	named by a pending, running or held queue entry
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A2/train/checkpoint_000250.pt	named by a pending, running or held queue entry
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/ACQ-FLAT-A3/train/checkpoint_000000.pt	named by a pending, running or held queue entry
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W1-DROP/train/checkpoint_000500.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W1-DROP/train/checkpoint_001000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W1-DROP/train/checkpoint_003000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_000500.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_001000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-SHUF/train/checkpoint_000000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-SHUF/train/checkpoint_000250.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-SHUF/train/checkpoint_000500.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-SHUF/train/checkpoint_001000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-SHUF/train/checkpoint_002000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-SHUF/train/checkpoint_006000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2B-FLAT/train/checkpoint_000000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2B-FLAT/train/checkpoint_002000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2B-FLAT/train/checkpoint_004000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2B-FLAT/train/checkpoint_006000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W3R-SHUF/train/checkpoint_000000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W3R-SHUF/train/checkpoint_000250.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W3R-SHUF/train/checkpoint_000500.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W3R-SHUF/train/checkpoint_001000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W3R-SHUF/train/checkpoint_003000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W3R-ZERO/train/checkpoint_000000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W3R-ZERO/train/checkpoint_000250.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W3R-ZERO/train/checkpoint_000500.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W3R-ZERO/train/checkpoint_001000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W3R-ZERO/train/checkpoint_003000.pt	under an excluded tree (parent or kept whole)
+R9R10-runs	/home/user/fable-upb-staging/regression/upb_native_r9/runs/W3R-ZEROCHECK/train/checkpoint_000000.pt	under an excluded tree (parent or kept whole)
