@@ -26,5 +26,6 @@ No STABLE_RELEASE exists for current UPB. "Universal10" is a goal, not an artifa
 |---|---|---|---|
 | EU14 (`recipe_eu` s9@15000) | `pocket-tts-phonemes-multilang` revision `7066fc3` | `frankenstein-lab/phon/frozen/eu14-s9-15000/` | published `model.safetensors` sha256 `1049b3ed…2061` = local file (verified 2026-12-12) |
 | AFR7 (`recipe_africa` a6@11000) | `pocket-tts-phonemes-africa` revision `8169de4` | `frankenstein-lab/phon/frozen/africa-a6-11000/` | sha256 `d938c4d1…c9bd` = local file (verified 2026-12-12) |
-| Mixed23 incumbent R2@13000, candidate B2@10000 (`v3_060`) | NOT published | `frankenstein-lab/phon/v3_060/` (hard-linked milestones, `candidates_20261126/`) | unique unpublished models; backbone of the pre-R9 experiments in the protected archive |
+| Mixed23 N@14250 (inference weights) | `pocket-tts-phonemes-multilang` branch `v3-wip` @ `56a57cf`, tag `v3-mixed23-n-14250` @ `ebb705d` | `frankenstein-lab/phon/hf_upload_v3_wip_20261129/model.safetensors`; training state: the step-14250 files kept under `langemb_exp` and `g2p_microtrain` | sha256 `08d0698a…0d7e` = local file (verified 2026-12-12) |
+| Mixed references R2@13000, B2@10000 (`v3_060`) | NOT published | `frankenstein-lab/phon/v3_060/` (hard-linked milestones, `candidates_20261126/`) | unique unpublished models; backbone of the pre-R9 experiments in the protected archive |
 | per-language deltas | `pocket-tts-deltas` revision `d831bfd` | — | published |

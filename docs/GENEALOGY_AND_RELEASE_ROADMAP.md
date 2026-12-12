@@ -23,7 +23,9 @@ OSS English Pocket TTS (kyutai/pocket-tts, revision db04f0e, english_2026-09_24l
  ├─ LEGACY generations (multilingual fine-tunes with per-language text tables; November 2026)
  │    EU14  (recipe_eu  s1 … s9@15000)        published: pocket-tts-phonemes-multilang @ 7066fc3
  │    AFR7  (recipe_africa a1 … a6@11000)     published: pocket-tts-phonemes-africa   @ 8169de4
- │    Mixed21 / Mixed23 (v3_060; incumbent R2@13000, candidate B2@10000)   NOT published
+ │    Mixed21 / Mixed23 (v3_060)   Mixed23 N@14250 inference weights published: pocket-tts-phonemes-multilang,
+ │                                 branch v3-wip @ 56a57cf and tag v3-mixed23-n-14250 @ ebb705d;
+ │                                 the R2@13000 / B2@10000 references and all training checkpoints are not published
  │    pilots of 20 November, language-embedding experiments, Xhosa/Shona pilot, G2P micro-training
  │    pre-R9 UPB on Mixed23 (30 November - 6 December: deltas, adapters)   inside the protected archive
  └─ CURRENT UPB (UPB-native; from 9 December) — starts again from the English foundation
@@ -43,8 +45,12 @@ VERIFIED today:
   `pocket-tts-phonemes-multilang` (revision `7066fc3`, sha256 `1049b3ed…2061`) equals the local
   `phon/frozen/eu14-s9-15000/model.safetensors`; `pocket-tts-phonemes-africa` (revision `8169de4`, sha256
   `d938c4d1…c9bd`) equals `phon/frozen/africa-a6-11000/model.safetensors`. Both revisions are served.
-- Mixed21 / Mixed23: nothing published. The only consumers are the pre-R9 experiments of the protected archive
-  (finished) and the historical playbook tables.
+- **Mixed23 (correction, 2026-12-12: an earlier version of this file said "nothing published")**: the exported
+  inference weights of Mixed23 N@14250 ARE published in `pocket-tts-phonemes-multilang` — branch `v3-wip` (commit
+  `56a57cf`) and tag `v3-mixed23-n-14250` (commit `ebb705d`, also branch `v3`); `model.safetensors` sha256
+  `08d0698a…0d7e` in both, equal to the local `phon/hf_upload_v3_wip_20261129/model.safetensors`. NOT published: the
+  raw / EMA training checkpoints, the R2@13000 and B2@10000 references and the other Mixed runs. The only consumers
+  of the Mixed line are the pre-R9 experiments of the protected archive (finished) and the historical tables.
 
 ## 3. Current foundation candidates
 
@@ -112,7 +118,7 @@ Local weight files still held after today's cleanup (allocated GiB, machine 1 / 
 |---|---|---|---|---|
 | EU14 line (`recipe_eu`) | 95.5 | 2.4 | published inference weights recoverable from the hub (verified); lineage boundaries; final checkpoints with optimizers | keep ONE local copy of the published file and the final full checkpoint s9@15000 on one machine as cold storage; retire every other final, boundary checkpoint and optimizer |
 | AFR7 line (`recipe_africa`) | — | 93.2 | as EU14 | as EU14 (a6@11000) |
-| Mixed21 / Mixed23 (`v3_060`) | 225.1 | 177.8 | UNPUBLISHED; incumbent R2@13000 and candidate B2@10000 are unique models of demonstrated value (the pre-R9 findings rest on them) | keep, on one machine each plus one copy on the other: R2@13000 and B2@10000 as inference weights + ONE full checkpoint of R2@13000; retire all other runs' finals, milestones' optimizers and candidates |
+| Mixed21 / Mixed23 (`v3_060`) | 225.1 | 177.8 | N@14250 inference weights published (see section 2); R2@13000 and B2@10000 are unpublished references of demonstrated value (the pre-R9 findings rest on them) | keep, on one machine each plus one copy on the other: R2@13000 and B2@10000 as inference weights + ONE full checkpoint of R2@13000; retire all other runs' finals, milestones' optimizers and candidates |
 | language-embedding experiments | 36.7 | 132.7 | unpublished experiments, concluded | keep results; retire all weights except one exported model per arm that a finding cites |
 | pilots of 20 November | 43 | — | superseded by EU14 | retire all weights; keep results |
 | Xhosa / Shona pilot, diagnostics | — | 97 | unpublished pilot | keep the best exported model per arm; retire the rest |
