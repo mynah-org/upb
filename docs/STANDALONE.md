@@ -141,3 +141,9 @@ sandbox cannot start there; Antigravity is not installed there).
 `tools/listening_lab/packs/day_20261212.py` → on worker 1 `$R9/listening_lab_packs/day_20261212/pack/` (same local
 server as the earlier packs): 29 cases × 13 columns, 175 cells of existing audio, selected by probe class with the
 failures included (rows marked by both arms, by one, by neither) on the zˤ, sˤ and q panels.
+
+## What the launchers are not
+The guards catch an honest caller's mistakes (a wrong stage, a changed trainer, a manifest without a receipt, a
+finished run, an overridden option). They are **not an access control**: a caller who chooses the environment
+chooses the stage name, the stage estimate and the configured paths, and a shell can call the trainer directly.
+The stage and the estimate are fixed where they are reviewed — in the queue specification kept in the repository.

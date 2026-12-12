@@ -1,0 +1,259 @@
+{
+ "schema": "upb-joint-table/1",
+ "reading": "EXPLORATORY decode; probe = judged marked at the expected position",
+ "only_files": null,
+ "systems": {
+  "real": {
+   "q|k|q": {
+    "target_read": 434,
+    "target_scored": 433,
+    "marked": 426,
+    "decoded_identity": 262,
+    "marked_and_identity": 261,
+    "target_decodes": {
+     "q": 262,
+     "deleted": 79,
+     "k": 19,
+     "a": 14,
+     "p": 8,
+     "t": 8,
+     "i": 4,
+     "o": 4
+    },
+    "twin_read": 73,
+    "twin_scored": 73,
+    "twin_marked": 0,
+    "twin_decoded_twin": 47,
+    "twin_decodes": {
+     "k": 47,
+     "deleted": 14,
+     "ɡ": 2,
+     "j": 2,
+     "l": 1,
+     "x": 1,
+     "a": 1,
+     "u": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 72,
+    "target_scored": 72,
+    "marked": 72,
+    "decoded_identity": 24,
+    "marked_and_identity": 24,
+    "target_decodes": {
+     "ħ": 24,
+     "h": 17,
+     "deleted": 16,
+     "a": 3,
+     "ɹ": 2,
+     "x": 2,
+     "ɛ": 1,
+     "r": 1
+    },
+    "twin_read": 31,
+    "twin_scored": 31,
+    "twin_marked": 1,
+    "twin_decoded_twin": 22,
+    "twin_decodes": {
+     "h": 22,
+     "deleted": 5,
+     "ɾ": 1,
+     "uː": 1,
+     "a": 1,
+     "dʒ": 1
+    }
+   }
+  },
+  "parent": {
+   "q|k|q": {
+    "target_read": 434,
+    "target_scored": 433,
+    "marked": 39,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "k": 369,
+     "deleted": 17,
+     "t": 13,
+     "p": 8,
+     "ɡ": 5,
+     "a": 4,
+     "f": 3,
+     "d": 3
+    },
+    "twin_read": 73,
+    "twin_scored": 73,
+    "twin_marked": 3,
+    "twin_decoded_twin": 60,
+    "twin_decodes": {
+     "k": 60,
+     "deleted": 8,
+     "t": 2,
+     "s": 1,
+     "z": 1,
+     "e": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 72,
+    "target_scored": 72,
+    "marked": 45,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "h": 20,
+     "s": 18,
+     "f": 8,
+     "ʃ": 8,
+     "deleted": 6,
+     "x": 2,
+     "a": 2,
+     "e": 2
+    },
+    "twin_read": 31,
+    "twin_scored": 31,
+    "twin_marked": 13,
+    "twin_decoded_twin": 17,
+    "twin_decodes": {
+     "h": 17,
+     "deleted": 5,
+     "æ": 1,
+     "o": 1,
+     "eː": 1,
+     "uː": 1,
+     "iː": 1,
+     "ɾ": 1
+    }
+   }
+  },
+  "seen-s1": {
+   "q|k|q": {
+    "target_read": 434,
+    "target_scored": 433,
+    "marked": 338,
+    "decoded_identity": 27,
+    "marked_and_identity": 27,
+    "target_decodes": {
+     "p": 121,
+     "k": 113,
+     "deleted": 40,
+     "a": 32,
+     "q": 27,
+     "ɔ": 22,
+     "t": 15,
+     "b": 10
+    },
+    "twin_read": 73,
+    "twin_scored": 73,
+    "twin_marked": 3,
+    "twin_decoded_twin": 26,
+    "twin_decodes": {
+     "ɡ": 26,
+     "k": 26,
+     "deleted": 9,
+     "ɛ": 2,
+     "z": 1,
+     "a": 1,
+     "ŋ": 1,
+     "t": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 72,
+    "target_scored": 72,
+    "marked": 66,
+    "decoded_identity": 1,
+    "marked_and_identity": 1,
+    "target_decodes": {
+     "h": 50,
+     "a": 7,
+     "deleted": 3,
+     "ð": 2,
+     "θ": 1,
+     "ə": 1,
+     "f": 1,
+     "v": 1
+    },
+    "twin_read": 31,
+    "twin_scored": 31,
+    "twin_marked": 3,
+    "twin_decoded_twin": 0,
+    "twin_decodes": {
+     "deleted": 6,
+     "a": 3,
+     "iː": 2,
+     "uː": 2,
+     "ɑː": 2,
+     "r": 2,
+     "z": 2,
+     "ð": 2
+    }
+   }
+  },
+  "B": {
+   "q|k|q": {
+    "target_read": 434,
+    "target_scored": 433,
+    "marked": 297,
+    "decoded_identity": 42,
+    "marked_and_identity": 41,
+    "target_decodes": {
+     "k": 141,
+     "p": 131,
+     "deleted": 44,
+     "q": 42,
+     "t": 15,
+     "a": 11,
+     "b": 7,
+     "s": 6
+    },
+    "twin_read": 73,
+    "twin_scored": 73,
+    "twin_marked": 2,
+    "twin_decoded_twin": 17,
+    "twin_decodes": {
+     "ɡ": 25,
+     "k": 17,
+     "deleted": 14,
+     "n": 5,
+     "uː": 3,
+     "i": 2,
+     "v": 1,
+     "iː": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 72,
+    "target_scored": 72,
+    "marked": 70,
+    "decoded_identity": 7,
+    "marked_and_identity": 7,
+    "target_decodes": {
+     "h": 46,
+     "deleted": 8,
+     "ħ": 7,
+     "ɛ": 4,
+     "e": 2,
+     "f": 1,
+     "x": 1,
+     "a": 1
+    },
+    "twin_read": 31,
+    "twin_scored": 31,
+    "twin_marked": 0,
+    "twin_decoded_twin": 0,
+    "twin_decodes": {
+     "deleted": 8,
+     "uː": 7,
+     "n": 5,
+     "m": 3,
+     "u": 2,
+     "a": 2,
+     "s": 1,
+     "i": 1
+    }
+   }
+  }
+ }
+}

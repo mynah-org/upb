@@ -979,3 +979,84 @@ base (108 decoded z) while 88 of 150 stay marked. So in seed 2 the modifier, as 
 overshoots: the held-out zˤ is produced past z. Limits: one seed, one strength above the threshold by one token,
 27-30 of 146 generations at the cap in both copies (the seed-2 arm's own stopping is not better), no calibration
 of the strength on real speech. It is a diagnosis, not a recipe.
+
+## 29. Cycle NC1, second part: second seed, rehearsal, frozen encoder, diagnostic merge, preservation; `K0` (12 December, 15:57-17:50 UTC)
+Tables: `reviews/20261212_nc1/tables/` (c3, c4, `preserve_pv2.txt`). Rules: `docs/NEXT_CYCLE.md` (amendments of
+14:22 and 15:10 UTC), `docs/SUPERVISED_TRACK.md` section 9. The analysis scripts were corrected after an independent
+code review on 13 December (`reviews/20261213_code_review/`); a re-run of an analysed arm gives the same numbers.
+
+### 29.1 Second seed (20261210) and the order effect
+| arm | joint zˤ seed 1 | seed 2 | calibrated seed 2 | plain h decoded h, seed 2 |
+|---|---|---|---|---|
+| A-only | 110 | 111 | 121 | 21 |
+| B-only | 5 | 13 | 14 | 0 |
+| A→B | 89 | 85 | 99 | 13 |
+| B→A | 116 | 111 | 126 | 21 |
+By the rule written before these arms: **the order effect is REPLICATED** (B→A exceeds A→B by 26 in the second
+seed; threshold 18; first seed 27). Rule 1 (A acquired alone): met again. Rule 3 (A absent without its rows): met.
+Rule 4 (retention of A after B): **PARTIAL in both seeds** (89, 85). Two seeds in one direction make it a supported
+observation, not an estimate of its size.
+
+### 29.2 What retains A through a second stage
+| second stage from A-only | joint zˤ | verdict (rule 4) | plain h decoded h |
+|---|---|---|---|
+| B's rows (A→B) | 89 | PARTIAL | 13 |
+| B's rows, encoder frozen (`ABE0`) | 98 | PARTIAL, two tokens under the threshold | 22 |
+| all rows, A's included (`A→J`) | 121 | **RETAINED** | 22 |
+| A's rows again (C_A) | 130 | RETAINED | 20 |
+| no Kabyle (A→replay) | 107 | RETAINED | 20 |
+- **Rehearsal works**: with A's rows in the second stage A is kept and improved (121; calibrated 139).
+- **Frozen encoder**: 98 against A→B's 89 — nine tokens, inside the spread of the seeds. By the amendment's rule the
+  arm is not RETAINED, so the loss is not carried by the encoder alone; it is not shown to be carried by the
+  backbone alone either. INCONCLUSIVE at one seed.
+- **CORRECTION of section 28.3.** "The plain twin is damaged exactly where its pair is in the twin term" was too
+  strong. Two arms train the pair ħ:h in their last stage and keep plain h (22 of 31): `A→J`, whose margin is
+  already met when the stage starts (the term is inactive from the first logged step), and `ABE0`, whose encoder
+  does not move. What the eleven arms support: plain h is destroyed (0, 0, 1, 0 of 31) when the pair is trained
+  from a model in which the margin is NOT yet met AND the encoder is trained; it is kept when either condition is
+  absent. The damage goes through the encoder, as the revision-5 recipe trains it at twenty times the backbone's
+  rate.
+
+### 29.3 Diagnostic weight merge of A-only and B-only (not a consolidation method)
+Weights: the two arms' changes from the parent are weakly aligned — cosine 0.25-0.38 per group, 0.27 overall
+(encoder 0.25, transformer layers 0.28-0.38, flow head 0.33); norms about equal (7.4 and 7.6).
+| file | joint zˤ | q judged q / 110 | plain h decoded h / 31 | plain k decoded k / 16 | at the cap (three panels) | parent languages |
+|---|---|---|---|---|---|---|
+| P + (A−P) + (B−P) | **105** (rule: present) | **91** | 0 | 0 | 0 | DEGRADED: en 0.272 against 0.214; cs, it, sw worse by 0.03-0.04 |
+| P + ½ of the sum | 76 (PARTIAL) | 26 | 5 | 4 | 1 | as the parent |
+Reading: the full sum keeps A and pushes q far above either arm (0.83; A-only 0.27, B-only 0.42) but destroys both
+plain twins and degrades the parent languages; the half sum damages less and holds neither capability. **No outcome
+is a dual-capability consolidation** (B has no valid evaluator, and the plain twins are gone where A and q are
+high). Predictions: (i) cosine above 0.5 — FAILED; (ii) the full sum stops worse than either arm — FAILED (no
+generation at the cap); (iii) the half sum holds A partially — HELD.
+
+### 29.4 Parent languages and stopping after an acquisition (preservation panel, 188 generations)
+| arm | cs | en | it | sw | at the cap: total (worst language) |
+|---|---|---|---|---|---|
+| real floor | 0.211 | 0.239 | 0.178 | 0.298 | — |
+| parent (campaign readout) | 0.217 | 0.214 | 0.180 | 0.298 | 0 |
+| joint with the twin term (campaign readout) | 0.238 | 0.222 | 0.194 | 0.310 | 9 (yo 9) |
+| A-only | 0.213 | 0.221 | 0.184 | 0.259 | 17 (yo 10) |
+| A→B | 0.220 | 0.190 | 0.183 | 0.277 | 11 (yo 6) |
+| B→A | 0.221 | 0.217 | 0.190 | 0.286 | 6 (yo 5) |
+| `K0` (no twin term) | 0.209 | 0.204 | 0.175 | 0.271 | 22 (en 4, sw 6, rw 6) |
+No calibrated parent language is degraded by any trained arm (all within 0.03 of the parent; 24 utterances per
+language: a coarse bar). **Stopping regresses in every arm** (6-22 of 188 against 0), with or without the twin
+term. hi, xh, yo, rw are uncalibrated on this recogniser and decide nothing.
+
+### 29.5 `K0`: Kabyle by plain supervised training, no twin term (first run of Track S; one seed, the second is being read)
+| | joint zˤ | calibrated | marked | decoded z | q judged q | plain h decoded h | plain z | at the cap, zˤ / sˤ / ħ panels |
+|---|---|---|---|---|---|---|---|---|
+| `K0` | **85** | 103 | 105 | 120 | 25 (0.23) | 21 | 21 | 33 / 4 / 15 |
+| joint with the twin term (seed 1) | 112 | 125 | 142 | 117 | 40 (0.36) | 0 | 23 | 0-2 in the arms of this cycle |
+By the rules of `docs/SUPERVISED_TRACK.md` section 9: (1) emphatics without the twin term — **PARTIAL** (85; not
+100, far above 49): the base is as good as with the term (decoded z 120 against 117), the MARKING is lower (105
+against 142); (2) plain twins — **PRESERVED** (h 21 of 31, z 21 of 24), where the twin-term arm has h at 0;
+(3) q — 0.23, between the two thresholds: lower than with the term, far above the parent's 0.02; (4) parent
+languages — not degraded; stopping — REGRESSED, and on the Kabyle panels far more than in the twin-term arms of this
+cycle (33 of 146 at the cap). Predictions: (i) emphatics ACQUIRED without the term — FAILED (PARTIAL);
+(ii) plain twins preserved — HELD; (iii) q lower — HELD; (iv) stopping regresses — HELD.
+What it means for Track S: plain supervised training acquires the BASE of the new sounds and keeps the plain twins,
+but in 1,000 steps it separates the marked from the plain segment less than the twin term does, and it stops worse
+on the new language. The twin term buys marking at the price of the plain twin. Whether the corrected objective
+(revision 6) keeps both, and whether the stabilised recipe (`K0s`) repairs stopping, are the two runs in progress.
