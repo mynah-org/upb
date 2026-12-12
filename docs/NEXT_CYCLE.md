@@ -147,3 +147,21 @@ acquisition trains the whole model and nothing holds the modifier's use; (ii) C_
 Limits known before the run: one acquisition seed per new arm (the seed spread is known for the seen arm only; a
 held-out arm's joint count varied 25-80 across seeds); B's identity unverified; exploratory decode without a
 calibrated threshold; one parent.
+
+## Amendment of 12:50 UTC (after the independent review; still BEFORE any readout of the cycle)
+Added arms and diagnostics, with their rules:
+| arm / diagnostic | what | rule |
+|---|---|---|
+| A→B, encoder frozen (`ABE0`) | as A→B with the phonetic encoder's learning rate at 0 in the second stage | if A→B is FORGOTTEN / PARTIAL and ABE0 is RETAINED (rule 4): the loss is carried by the encoder; if ABE0 loses A as well: by the backbone. B's contrast in ABE0 is reported (the encoder already holds ħ's features). |
+| A→replay only (`AR`) | 1,000 steps from A-only on parent-language replay, no donor rows, no twin term (only if the trainer's smoke accepts a donor share of 0) | A→B FORGOTTEN and AR RETAINED: interference by the second stage's Kabyle; both FORGOTTEN: drift by continuation; A→B RETAINED and AR FORGOTTEN: the second stage's pharyngeals propped A up (the reviewer's overlap confound). |
+| encoder / backbone swap, seeds 2 and 3 of the {zˤ, sˤ} holdout | diagnostic files (`derive_chimera.py`), zˤ panel | control first: plain z decoded z ≥ 20 of 24 and plain ð, s not degraded against the two source arms, otherwise the swap is UNINTERPRETABLE (co-adapted halves). Then: the half whose origin in seed 2 gives judged-z ≤ 0.65 (seed 2: 0.52, seed 3: 0.59 — the two seeds are close by the calibrated rule and far by the greedy decode, 41 against 76 decoded z, so the greedy count is the one read here) carries the loss. |
+| modifier strength 0.65 and 0.80 in seed 2 | pharyngeal vector scaled in a diagnostic copy (`derive_modscale.py`), zˤ panel | an operating point exists if "marked AND z" (greedy) reaches ≥ 60 of 150 at either strength (seed 1 at full strength: 80; seed 2: 25); otherwise the loss is not a matter of strength. |
+Measured before the amendment (CPU, `reviews/20261212_nc1/`): the front-end of the encoder is the SAME in the three
+seeds of the joint holdout — gate of the pharyngeal modifier on z 0.896 / 0.898 / 0.902, norm of the applied modifier
+5.375 / 5.380 / 5.410, interaction change 0.05-0.06 (1 % of the modifier), one shared modifier direction for every
+base. A norm overshoot or an interaction artefact at the lookup is therefore ruled out for seed 2; what remains is
+the encoder's context layers or the backbone (the swap decides). In every hybrid arm the applied modifier (norm 5.3-
+5.5) is LARGER than the base's core vector (2.6-3.6): a pharyngealised segment's vector is dominated by the shared
+modifier, which puts a held-out zˤ close to the trained ðˤ — consistent with the reviewer's "absorbed features"
+hypothesis and a candidate cause of base fragility (HYPOTHESIS).
+Budget at 12:50 UTC: planned total of the cycle about 6.3 GPU-hours of the 11.0 available.
