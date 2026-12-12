@@ -52,15 +52,27 @@ def main(a):
     if os.path.exists(out):
         print(f"{out} exists", file=sys.stderr); return 6
     P, A, B = (torch.load(x, map_location="cpu", weights_only=False) for x in (p_path, a_path, b_path))
-    cfg = lambda c: json.dumps(c["cpe_config"], sort_keys=True, default=str)
-    if not cfg(P) == cfg(A) == cfg(B):
-        print("refused: encoder configurations differ", file=sys.stderr); return 3
+    cfg = lambda c, drop=(): json.dumps({k: v for k, v in c["cpe_config"].items() if k not in drop}, sort_keys=True, default=str)
+    if cfg(A) != cfg(B):
+        print("refused: the two arms have different encoder configurations", file=sys.stderr); return 3
+    pl, al = list(P["cpe_config"].get("languages") or []), list(A["cpe_config"].get("languages") or [])
+    if cfg(P, ("languages",)) != cfg(A, ("languages",)) or al[:len(pl)] != pl:
+        print("refused: the arms' encoder is not the parent's with languages appended", file=sys.stderr); return 3
+    added_languages = al[len(pl):]            # an acquisition appends its language: its FiLM row starts at zero (= null) by construction
     psha = sha256(p_path)
     for name, arm in (("A", A), ("B", B)):
         par = arm.get("parent") or {}
         if par.get("sha256") != psha or par.get("weights") != "ema":
             print(f"refused: arm {name} does not record this parent with EMA weights ({par.get('sha256', '')[:12]}, {par.get('weights')})", file=sys.stderr); return 3
     p = flat(P, "ema")
+    ref = flat(A, "raw")
+    grown = []
+    for k in list(p):                         # rows appended for the added languages: the parent's tensor is extended by zero rows
+        if k in ref and p[k].shape != ref[k].shape:
+            if not added_languages or p[k].shape[1:] != ref[k].shape[1:] or ref[k].shape[0] - p[k].shape[0] != len(added_languages):
+                print(f"refused: {k} has another shape in the arms ({tuple(p[k].shape)} / {tuple(ref[k].shape)})", file=sys.stderr); return 3
+            p[k] = torch.cat([p[k], torch.zeros(len(added_languages), *p[k].shape[1:], dtype=p[k].dtype)], dim=0)
+            grown.append(k)
     stats, groups, kept = [], {}, []
     for which in ("raw", "ema"):
         fa, fb = flat(A, which), flat(B, which)
@@ -104,7 +116,8 @@ def main(a):
                     "parent": {"path": p_path, "sha256": psha}, "a": {"path": a_path, "sha256": sha256(a_path)}, "b": {"path": b_path, "sha256": sha256(b_path)}}
     tmp = out + ".tmp"
     torch.save(A, tmp); os.replace(tmp, out)
-    rep = {"schema": "upb-merge/1", "file": out, "sha256": sha256(out), **A["chimera"], "unchanged_in_both_arms": len(kept), "groups": table, "tensors": stats}
+    rep = {"schema": "upb-merge/1", "file": out, "sha256": sha256(out), **A["chimera"], "unchanged_in_both_arms": len(kept), "languages_added_by_the_arms": added_languages,
+           "parent_tensors_extended_by_zero_rows": grown, "groups": table, "tensors": stats}
     json.dump(rep, open(out[:-3] + ".json", "w"), indent=1)
     for r in table:
         if r["group"] in ("ALL", "encoder", "flow_net", "other") or r["group"].endswith(("00", "11", "23")):
