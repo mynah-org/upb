@@ -1,6 +1,6 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-12 21:40 UTC. **Both workers are running queued work** (standalone queues, entries `SA-nc1-*`).
+Last update: 2026-12-12 21:15 UTC. **Both workers are running queued work** (standalone queues, entries `SA-nc1-*`).
 
 ## START HERE (any agent: Codex, Neon, another model — the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks), this file, `FINDINGS.md` (what is established, corrected, rejected).
