@@ -16,6 +16,35 @@ pool; (S5) first promoted generation by the gates. **Track C — compositionalit
 (`docs/NEXT_CYCLE.md`) and the corrected objective (`docs/OBJECTIVE_R6.md`, pilot staged).
 Neither track waits for the other; a release needs Track S's gates, not Track C's success.
 
+## Execution plan: night of 12 December and Sunday 13 December (written 2026-12-12 16:40 UTC)
+Budget: the owner raised the cumulative ceiling to **140 GPU-hours** (indicative: 30 Track S, 24 Track R, 6 shared
+reserve; a maximum, not a target). Guard at 16:35 UTC: 76.5 used, 63.5 remain. One GPU job per worker; every arm
+has its rules written before it runs; a branch that fails its gate is stopped, not extended. "Track R" is the
+research track (compositionality, mechanisms, corrected objectives; called Track C in documents of this morning).
+| order | worker | what | GPU-h | gate that decides the next step | value |
+|---|---|---|---|---|---|
+| S1 (running) | 1 | French round 1: `FS0` replay-only, `FR1` 1 h random, `FP1` 1 h coverage-selected; then `FR3` 3 h random, `FR1b` / `FP1b` second seed (`docs/SUPERVISED_TRACK.md` section 11) | 2.7 | rule 1 (is French calibrated on the recogniser), rule 2 (acquired), rule 4 (selection, two seeds) | does 1 h of plain supervised speech add a language; does coverage selection buy learning |
+| S2 | 1 | `K0` verdict (Kabyle without the twin term; readouts running) | 0 (done) | section 9 rules | is plain supervision the default baseline of Track S |
+| S3 | 1 | if French is acquired: dose and exposure — `FP3` (3 h selected), 20-minute arms `FR20m` / `FP20m`, and one arm at 2,000 steps on `R1` (passes against unique hours) | 2.5 | acquisition at each dose; selection gain as a function of dose | the dose curve; where selection matters |
+| S4 | 1 | if S1 shows a stopping or retention cost: the stabilised recipe on `FR1` (cool-down, lower encoder rate, replay anchor on z and stop) against `FR1` | 1.0 | stopping per language and parent error rates against `FS0` | a recipe that can be repeated generation after generation |
+| S5 | 1 or 2 | a second, more distant language at the best recipe and dose (candidates on the workers with IPA: German, Spanish 20 h each; Korean, Turkish, Amharic about 0.3-0.6 h in the clean pool — distant but small) | 1.5 | same rules | does the result hold beyond a Romance language |
+| S6 | 1 | G2 candidate: French (+ the second language if it passed) + Kabyle rows in ONE run from G1 with the stabilised recipe, 2,000-4,000 steps, checkpoints kept as rolling recovery; then the promotion gates (matched panel, preservation, stopping, export + loader parity) | 4-6 | `docs/SUPERVISED_TRACK.md` section 6 gates | the first consolidated generation beyond G1, if and only if it keeps G1 |
+| R1 (running) | 2 | revision-6 pilot, stage 1: `B6d` (twin detached), `B6` (+ local anchor), full q panel for both and for B-only (`docs/OBJECTIVE_R6.md` section 5) | 1.0 | plain h / plain k preserved; q not lost | is the corrected objective safe for the plain twin |
+| R2 | 2 | stage 2 if R1 passes in one arm: `AB6n`, `AB6` (retention by edited text) | 0.8 | rule 4 of cycle NC1 with the acquisition gate | retention of an earlier capability without its audio |
+| R3 | 2 | if q is lost in R1: the teacher-capped contrast (pre-registered fallback; needs a small trainer change, tests, a focused review) | 1.0 | same rules | a contrast bounded by the stage-start model |
+| R4 | 2 | second seed of the R1 arm that passed, and of `K0` | 1.0 | replication by the written thresholds | one seed is not a finding |
+| R5 | 2 | the weak holdout seed with the modifier's context use corrected (follow-up of the swap and strength diagnostics: section 28.4-28.5); design first, reviewed | 1.5 | joint zˤ of the holdout against the flat control | why composition fails in one seed of three |
+| X1 | either, CPU | promotion measurements still missing: speaker similarity (STIT direct runner), per-phone confusion of new French sounds (a calibrated rule per sound), trailing-silence metric | CPU | — | gates 2-5 of a generation |
+| X2 | Mac + workers | cold-start handover: a fresh Codex session from the canonical checkout, read-only first, then one bounded end-to-end run (smoke + gated 12-step training + readout + retention) | 0.1 | the session completes each step without help; gaps are fixed and re-tested | provider independence |
+Conditional branches: French UNCALIBRATED on the recogniser → S1 is read on the legacy word-error recogniser
+before any S3 arm; French not acquired at 1 h and 3 h → no S5 / S6, the recipe is examined (S4 first); selection
+gives no advantage at two seeds → random selection stays the default and STIT's selector is kept for replay-bank
+construction only; R1 damages the twin as revision 5 did → Track R's objective work stops and plain supervision is
+the only acquisition recipe.
+Reviews by the independent reviewer (high effort) before: the G2 run (S6 design and gates), any new trainer
+option (R3), and the first promotion decision. Storage: every finished arm is reduced to a snapshot + FLAC after
+its readouts are in the repository; full checkpoints are kept only for anchors and for the G2 run's recovery.
+
 ## P0 — keep the evidence chain intact (always)
 Ledger consistent; every result with its controls, coverage and evidence class; nothing VERIFIED without evidence.
 
