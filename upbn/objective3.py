@@ -337,16 +337,16 @@ def retain_terms(model, enc, batch: dict, edit_pack: dict, teacher: dict, *, ass
     dev = normalized.device
     keep_text = torch.ones(B, dtype=torch.bool)
     keep_voice = torch.rand(B) >= voice_dropout if voice_dropout > 0 else torch.ones(B, dtype=torch.bool)
-    history = normalized
-    if history_noise > 0 and model.training:
-        history = normalized + history_noise * torch.randn_like(normalized) * batch["mask"].unsqueeze(-1)
+    r_history = normalized                                     # (own names: the pinned mutation checks of the main pass locate its lines by text)
+    if model.training and history_noise > 0:
+        r_history = normalized + history_noise * torch.randn_like(normalized) * batch["mask"].unsqueeze(-1).to(normalized.dtype)
     lens = batch["pack"]["lengths"]
     if not torch.equal(lens, edit_pack["lengths"]):
         raise ValueError("true and edited texts must have the same segment counts")
     state = rng_snapshot(dev)
     s_emb = enc(edit_pack)
     body = rng_snapshot(dev)
-    x, prefix = assemble(fl, history, s_emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
+    x, prefix = assemble(fl, r_history, s_emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
     z = _backbone_z(fl, x, prefix, Ta)
     after = rng_snapshot(dev)
     tfl = teacher["model"].flow_lm
@@ -355,7 +355,7 @@ def retain_terms(model, enc, batch: dict, edit_pack: dict, teacher: dict, *, ass
         rng_restore(state)
         emb = teacher["enc"](pack)
         rng_restore(body)
-        tx, tprefix = assemble(tfl, history, emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
+        tx, tprefix = assemble(tfl, r_history, emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
         return _backbone_z(tfl, tx, tprefix, Ta)
 
     with torch.no_grad():
