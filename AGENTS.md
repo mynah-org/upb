@@ -21,6 +21,13 @@ Both use both workers (flexible allocation, one GPU job per machine), one ledger
 registries. Measurement tooling that is not specific to one experiment goes to STIT (a general, model-agnostic
 speech analysis toolkit: `docs/ECOSYSTEM.md`), and UPB pins the STIT commit it uses.
 
+## Independent verification (binding: `docs/REVIEW_POLICY.md`)
+A new or materially changed component that can affect conclusions, model quality, data selection, validity or
+execution safety is independently reviewed before its results are authoritative — whoever wrote it. Until then
+results are PROVISIONAL (`docs/REVIEW_STATUS.md` lists each component). Tests passing is not correctness: show
+regression tests failing on the defective code, state the retrospective impact of every defect found, and mark
+affected results VALID / SUPERSEDED / INVALID / REQUIRES RE-EVALUATION.
+
 ## Where things are
 - **New work is launched from this checkout on a worker**: `docs/STANDALONE.md` (configuration, environment,
   launchers, queue, what was validated). Models and their status: `docs/MODEL_REGISTRY.md`; strategy and release

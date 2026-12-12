@@ -302,3 +302,14 @@ Rules against `K0` (same panels):
 3. **Parent languages**: no calibrated language worse than the anchor by more than 0.05.
 Predictions: (i) stopping improves against `K0`; (ii) the emphatics are still acquired but with a lower joint count
 than `K0` (slower encoder); (iii) parent error rates equal to the anchor's within 0.02.
+
+### 11.3 After the code review of 2026-12-13 (retrospective impact on this round; the running arms are unchanged)
+The selector that chose `P1` scored repeated units inside a row as first examples (fixed in STIT `65d8864`,
+selector version 2). Measured on CPU: the corrected selector, with the same readers, cap, seconds and exclusions,
+shares **223 of `P1`'s 235 rows** and gives the same coverage (1,438 context types against 1,433; 654 against 659
+with five examples). `P1` therefore stands as "one hour selected for coverage (selector version 1)": VALID for the
+comparison, with its measured properties as tabled. No training row of `R1`, `P1`, `R3` has the text of an
+evaluation or development sentence (checked). The curves of section 11.2 are SUPERSEDED by
+`reviews/20261212_track_s/selection_curves_fr_v2.json` (corrected selector, held-out texts excluded as well as
+readers): same conclusions — at one hour, context types random 1,143 / breadth 1,703 / depth 1,531; contexts with
+five examples 637 / 696 / 828; three random hours 865.
