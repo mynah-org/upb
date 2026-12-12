@@ -1,0 +1,112 @@
+PHON-frozen	/home/user/frankenstein-lab/phon/frozen/eu14-s7-12000/model.safetensors	an exported model or a weight file of another kind
+PHON-frozen	/home/user/frankenstein-lab/phon/frozen/eu14-s9-15000/checkpoint_00015000.pt	a kept reference: published final pair, candidate, export or reference directory
+PHON-frozen	/home/user/frankenstein-lab/phon/frozen/eu14-s9-15000/model.safetensors	an exported model or a weight file of another kind
+PHON-frozen	/home/user/frankenstein-lab/phon/frozen/eu8-s5-8000/model.safetensors	an exported model or a weight file of another kind
+PHON-frozen	/home/user/frankenstein-lab/phon/frozen/euB-054-1000/model.safetensors	an exported model or a weight file of another kind
+PHON-frozen	/home/user/frankenstein-lab/phon/frozen/mixed21-r2h-13000/checkpoint_00013000.pt	a kept reference: published final pair, candidate, export or reference directory
+PHON-frozen	/home/user/frankenstein-lab/phon/frozen/mixed21-r2h-13000/model.safetensors	an exported model or a weight file of another kind
+PHON-frozen	/home/user/frankenstein-lab/phon/frozen/mixed21-r2h-13000-rel/checkpoint_00013000.pt	a kept reference: published final pair, candidate, export or reference directory
+PHON-frozen	/home/user/frankenstein-lab/phon/frozen/mixed21-r2h-13000-rel/model.safetensors	an exported model or a weight file of another kind
+PHON-langemb_exp	/home/user/frankenstein-lab/phon/langemb_exp/arms/Bp/run/model.safetensors	an exported model or a weight file of another kind
+PHON-langemb_exp	/home/user/frankenstein-lab/phon/langemb_exp/arms/Bp3/milestones/checkpoint_00013500.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-langemb_exp	/home/user/frankenstein-lab/phon/langemb_exp/arms/Bp3/milestones/checkpoint_00013750.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-langemb_exp	/home/user/frankenstein-lab/phon/langemb_exp/arms/Bp3/milestones/checkpoint_00014000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-langemb_exp	/home/user/frankenstein-lab/phon/langemb_exp/arms/Bp3/milestones/checkpoint_00014250.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-langemb_exp	/home/user/frankenstein-lab/phon/langemb_exp/arms/Bp3/milestones/optim_00014250.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-langemb_exp	/home/user/frankenstein-lab/phon/langemb_exp/arms/Bp3/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-langemb_exp	/home/user/frankenstein-lab/phon/langemb_exp/arms/Bp3/run/model.safetensors	an exported model or a weight file of another kind
+PHON-pilot_4l_008	/home/user/frankenstein-lab/phon/pilot_4l_008/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-pilot_4l_008	/home/user/frankenstein-lab/phon/pilot_4l_008/run/model.safetensors	an exported model or a weight file of another kind
+PHON-pilot_it_004	/home/user/frankenstein-lab/phon/pilot_it_004/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-pilot_it_004	/home/user/frankenstein-lab/phon/pilot_it_004/run/model.safetensors	an exported model or a weight file of another kind
+PHON-pilot_ites_007	/home/user/frankenstein-lab/phon/pilot_ites_007/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-pilot_ites_007	/home/user/frankenstein-lab/phon/pilot_ites_007/run/model.safetensors	an exported model or a weight file of another kind
+PHON-pilot_itv_006	/home/user/frankenstein-lab/phon/pilot_itv_006/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-pilot_itv_006	/home/user/frankenstein-lab/phon/pilot_itv_006/run/model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/euA_052/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/euA_052/run/model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/euB_054/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/euB_054/run/model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s10/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s10/run/model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s4/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s4/run/model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s5/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s5/run/model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s6/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s6/run/model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s7/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s7/run/model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s8/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s8/run/model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s9/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s9/run/checkpoint_00015000.pt	a kept reference: published final pair, candidate, export or reference directory
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s9/run/model.safetensors	an exported model or a weight file of another kind
+PHON-recipe_eu	/home/user/frankenstein-lab/phon/recipe_eu/s9/run/optim_00015000.pt	a kept reference: published final pair, candidate, export or reference directory
+PHON-smoke_it_003	/home/user/frankenstein-lab/phon/smoke_it_003/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-smoke_it_003	/home/user/frankenstein-lab/phon/smoke_it_003/run/model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/candidates_20261126/B2_10000/checkpoint_00010000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/candidates_20261126/B2_10000/optim_00010000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/candidates_20261126/B2h_10000_ema_d1/checkpoint_00010000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/candidates_20261126/R2_13000/checkpoint_00013000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/candidates_20261126/R2_13000/optim_00013000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/candidates_20261126/R2h_13000_d1/checkpoint_00013000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/moved_aside/v3RC_eos03_prepared_on_dgx1/run/checkpoint_00013000.pt	under a moved_aside directory
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/moved_aside/v3RC_eos03_prepared_on_dgx1/run/optim_00013000.pt	under a moved_aside directory
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/moved_aside/v3WB_eosfix2_prepared_on_dgx1/run/checkpoint_00013000.pt	under a moved_aside directory
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/moved_aside/v3WB_eosfix2_prepared_on_dgx1/run/optim_00013000.pt	under a moved_aside directory
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/moved_aside/v3WB_eosfix_prepared_on_dgx1/run/checkpoint_00013000.pt	under a moved_aside directory
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/moved_aside/v3WB_eosfix_prepared_on_dgx1/run/optim_00013000.pt	under a moved_aside directory
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/smoke/branch_run/model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/smoke/milestones/checkpoint_00000040.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/smoke/milestones/optim_00000040.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/smoke/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/smoke/run/model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3A_a70/run/checkpoint_00015000.pt	has 4 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3A_a70/run/optim_00015000.pt	has 3 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3E4a/milestones/checkpoint_00013250.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3E4a/milestones/checkpoint_00013500.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3E4a/milestones/checkpoint_00014000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3E4a/milestones/optim_00014000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3E4a/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3E4a/run/model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3P_lr5e5/milestones/checkpoint_00016000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3P_lr5e5/milestones/optim_00016000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3P_lr5e5/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3P_lr5e5/run/model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3R1_lr5e5/milestones/checkpoint_00011000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3R1_lr5e5/milestones/checkpoint_00012000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3R1_lr5e5/milestones/optim_00012000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3R1_lr5e5/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3R1_lr5e5/run/model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3RA2_ctrl/milestones/checkpoint_00013250.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3RA2_ctrl/milestones/checkpoint_00013500.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3RA2_ctrl/milestones/checkpoint_00014000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3RA2_ctrl/milestones/optim_00014000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3RA2_ctrl/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3RA2_ctrl/run/model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3UA_ctrl/milestones/checkpoint_00014000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3UA_ctrl/milestones/checkpoint_00015000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3UA_ctrl/milestones/optim_00015000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3UA_ctrl/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3UA_ctrl/run/model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3WA_ctrl/milestones/checkpoint_00013500.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3WA_ctrl/milestones/checkpoint_00014000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3WA_ctrl/milestones/optim_00014000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3WA_ctrl/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3WA_ctrl/run/model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a/milestones/checkpoint_00007500.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a/milestones/checkpoint_00010000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a/milestones/checkpoint_00012500.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a/run/model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a2/milestones/checkpoint_00002000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a2/milestones/checkpoint_00003000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a2/milestones/checkpoint_00004000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a2/milestones/checkpoint_00006000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a2/milestones/checkpoint_00007000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a2/milestones/checkpoint_00008000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a2/milestones/checkpoint_00010000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a2/milestones/optim_00010000.pt	has 2 names (a hardlinked milestone or candidate)
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a2/run/best_model.safetensors	an exported model or a weight file of another kind
+PHON-v3_060	/home/user/frankenstein-lab/phon/v3_060/v3a2/run/model.safetensors	an exported model or a weight file of another kind
