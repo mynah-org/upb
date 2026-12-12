@@ -45,6 +45,27 @@ Reviews by the independent reviewer (high effort) before: the G2 run (S6 design 
 option (R3), and the first promotion decision. Storage: every finished arm is reduced to a snapshot + FLAC after
 its readouts are in the repository; full checkpoints are kept only for anchors and for the G2 run's recovery.
 
+## PROPOSAL after `K0L` (independent review `reviews/20261213_track_allocation/NEON.md`, 12 December; NOT adopted: the allocation between the tracks is the owner's)
+Recommendation recorded for the owner's decision; nothing of it is queued beyond what already runs.
+1. **First, read everything that has run** (CPU): the French round, the preservation panels, `K0Lb`, `K0L`'s full
+   q panel, stage 2 of revision 6, the stage-1 telemetry still owed. Then an **EMA-against-raw readout** of the
+   anchor and of `K0`, `K0L`, one French arm through the same generation step (about 0.4 GPU-hours): every number
+   of this cycle is on raw weights, the export contract is EMA.
+2. **Test "exposure" before saying it** (about 2-3 GPU-hours, shared by both tracks): the twin-term arm at 2,000
+   steps against `K0L` / `K0Lb`; plain supervision at 1,000 steps with the twin-term arm's targeted draws and no
+   contrast loss; 4,000 steps on the same rows; all Kabyle rows at 2,000 steps (unique hours against passes).
+3. **Track S**: suspend every contrast term in it (each tested variant is net-negative for a usable model, and the
+   track's own rule asks for a matched win over plain supervision first); French dose and selection by the round's
+   result; a second, more distant language; the replay bank against the stratified pool; then ONE consolidated
+   plain run from the anchor, reviewed before it starts, with the promotion measurements in place first.
+4. **Track R, refocused on what plain supervision cannot answer**: held-out composition from a plainly trained
+   model; cross-speaker access with a validated probe; hybrid against flat encoder at equal plain data; plain
+   sequential retention (A then B, 2,000 steps each). NOT funded unless a written trigger fires: a fourth contrast
+   objective, ablation of the stabilised bundle, further ħ work without a valid evaluator, core-lane composition
+   retries, weight merging, a chained (sequential) consolidated generation.
+5. Reserve: about 20 GPU-hours unallocated, released only by a written trigger (e.g. `K0Lb` not replicating).
+The review's full ordered schedule with entry gates and stopping rules is in its section 4.
+
 ## P0 — keep the evidence chain intact (always)
 Ledger consistent; every result with its controls, coverage and evidence class; nothing VERIFIED without evidence.
 

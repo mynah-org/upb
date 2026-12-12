@@ -350,3 +350,9 @@ plain k judged q ≤ 4; (iv) no parent language degraded; stopping on the preser
 anchor's (as in every continuation so far) but under `K0`'s 22 of 188.
 If rules 1-3 hold in both seeds, the next step of Track S is the G2 design (`PLAN.md`, S6) with plain supervision,
 reviewed before it runs; no contrast term enters Track S without the matched comparison of section 9.
+**Amendment of 12 December, after an independent review and BEFORE any readout of `K0Lb` or of `K0L`'s full q
+panel (the rules above are not changed):** (a) rule 2's bars on plain k sit at the level of real speech (47 of 73
+decoded k, 4 of 73 judged q): each verdict is reported as written and beside real speech with its interval;
+(b) the verdicts are on raw weights — an EMA readout through the same path is owed before they are used for a
+recipe decision; (c) "exposure explains the gap to the twin term" is NOT concluded from rules 1-3: it needs the
+matched comparisons of readout section 31.4; (d) passing is necessary, not sufficient, for a consolidated run.

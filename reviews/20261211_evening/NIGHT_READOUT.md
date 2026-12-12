@@ -1220,3 +1220,45 @@ problem again.
 - **Provenance of the probe scorer.** `standalone/run_score.sh` records the hash of the repository's copy of
   `kab_probe.py`, while the scorer imports the copy under the staging tree. The two files are identical on both
   workers (sha256 `e121f233…`), so no score is affected; the provenance line named the wrong file (ledger D13-11).
+
+### 31.4 CORRECTIONS to sections 31.1-31.2 after a second independent scientific review (`reviews/20261213_track_allocation/`; committed after 22:05 UTC: see the commit)
+The counts of section 31 stand. These READINGS are withdrawn or restated; the owner's instruction is explicit that
+exposure must not be claimed as the explanation before the comparisons exist.
+1. **WITHDRAWN: "the gap of `K0` to the twin-term arm was exposure" and "q is exposure-limited too".** What is
+   measured: one seed of plain supervision at 2,000 steps meets the joint zˤ bar (108 of 150; 95 % interval about
+   97-118). What is NOT shown: (a) the twin-term arm was never run at 2,000 steps on these panels; (b) `K0L` is
+   still BEHIND the twin-term arm on marking (121 against 142 of 150) and reaches the joint bar through a better
+   base (decoded z 134 against 117); (c) with the twin term on, the trainer also draws a contrast batch of rows
+   that contain the target segments at every step (`upbn/acquire3.py`: `contrast_rows`, `contrast_batch`), so the
+   twin-term arm at 1,000 steps had more exposure to the target rows than `K0` — steps, passes over the same rows,
+   targeted draws and the repulsive gradient are confounded; (d) all of it is raw weights at a constant learning
+   rate. "Exposure" is a HYPOTHESIS with three matched comparisons that would test it (the review's M1: the
+   twin-term arm at 2,000 steps; M2: plain supervision with the same targeted draws at 1,000 steps; M3: 4,000
+   steps on the same rows, and all Kabyle rows at 2,000 steps). None is queued.
+2. **`K0L` "ACQUIRED" is the verdict of rule 1 only.** sˤ (joint 23 of 57 against 39 for real speech) and q (0.527
+   against 0.982) stay far under real speech; plain k judged q 0 of 16 has a 95 % interval of 0 to 0.19 and cannot
+   exclude a leak of the size seen in `B6d`: the 73-token panel decides.
+3. **WITHDRAWN: "the stopping regression is not reproduced by the two later plain arms" and "no ablation of the
+   bundle is funded".** (a) The regression was measured on the PARENT-LANGUAGE panel (6-22 of 188) also in arms
+   with 0-2 at the cap on the Kabyle panels; the parent-language panels of `K0b`, `K0s`, `K0L` were not scored
+   when 31.2 was written. (b) Every arm of this cycle is read on RAW weights at a constant learning rate; the
+   anchor's own raw weights stop far worse than its EMA, and the EMA of no arm of this cycle has been read. (c) The
+   "0 of 188" of the parent in section 29.4 comes from a campaign readout, while `docs/MODEL_CAPABILITY.md` gives
+   the anchor 10 of 188 on the same panel through another path: the size of the regression is UNKNOWN until the
+   anchor is generated through the same step as the arms. (d) `K0s` lowered the encoder's rate AND cooled it down
+   (together about a seventh of `K0`'s encoder learning-rate integral, by the review's computation — not
+   re-derived here) and added an anchor: its failure says the bundle was too conservative, not that stabilisation
+   costs acquisition. Whether a single factor helps is open and is tested only if the EMA readout shows a problem.
+4. **Rule 2 of section 13.1 sits at the level of real speech.** Real Kabyle speech reads plain k decoded k 47 of
+   73 and judged q 4 of 73; the bars are 45 and 4. By the review's binomial computation a system identical to real
+   speech would fail the first about one time in four and the second about one time in three. `K0b` (43 of 72)
+   already fails the first as written. The rule is NOT changed (it was written before the runs); its verdicts on
+   `K0L` / `K0Lb` are reported as written AND beside real speech with intervals, and a failure within the interval
+   of real speech is read as "not distinguishable from real speech on this panel", not as damage.
+5. **Not reported and owed** (`AGENTS.md`, rule 2): alignment coverage and common-sample comparisons. `K0` had 33
+   of 146 utterances at the frame cap on the zˤ panel against 0 for `K0L`: part of `K0L` − `K0` may be tokens that
+   `K0`'s capped utterances lost. To be recomputed on the common non-capped utterances.
+6. **`K0Lb` passing is not a licence for a consolidated generation.** Section 13.1 ended with "the next step is the
+   G2 design": before any such run the anchor and the plain arms are read on EMA weights through the same path,
+   and the unmeasured promotion gates (speaker similarity, stopping beyond the frame cap, the uncalibrated
+   languages) are addressed (`PLAN.md`, proposal of 12 December).
