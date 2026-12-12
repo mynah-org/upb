@@ -2,7 +2,7 @@
 # One queue step of the cycle of 2026-12-12 (docs/NEXT_CYCLE.md, "Cycle NC1"), through the standalone launchers only.
 # usage: run.sh STEP RESULT.json ARGS...
 #   smoke   ARM PARENT [acquire3 options]        6-step bounded smoke of a recipe (no gate), then its weights are removed
-#   train   ARM PARENT [acquire3 options]        gated training: a fresh gate of stage NC1 from the installed ledger
+#   train   ARM PARENT [acquire3 options]        gated training: a fresh gate of stage $UPB_GATE_STAGE (default NC1) from the installed ledger
 #   read    ARM CHECKPOINT PANEL_NAME PANEL.jsonl [REV]   generation + probe scoring (REV: upbn revision of the evaluator
 #                                                bundle; default = this commit, for arms trained from this checkout)
 #   gen     ARM CHECKPOINT PANEL_NAME PANEL.jsonl [REV]   generation only (machine 2: scoring is done on machine 1)
@@ -31,8 +31,8 @@ step() {
     smoke)  ARM=$1; PARENT=$2; shift 2; D="$X/_smoke/$ARM.$(date -u +%Y%m%dT%H%M%SZ)"
             UPB_STAGE_ESTIMATE_H=0.05 bash "$S/run_train.sh" "$D" "$PARENT" "$@" --steps 6 --eval-every 3 --warmup 2 --max-donor-rows 200 --max-replay-rows 70
             test -s "$D/train/checkpoint_000006.pt"; "$UPB_PY" "$S/validation/cleanup.py" "$D" "$D/cleanup.json" ;;
-    train)  ARM=$1; PARENT=$2; shift 2; D="$X/$ARM"; mkdir -p "$D"; G="$D/gate_NC1.$(date -u +%Y%m%dT%H%M%SZ).json"
-            "$UPB_PY" "$UPB_REPO/experiments/r9/v3/audit_ledger.py" gate "$UPB_LEDGER" NC1 "$G" --evidence-root "$R9ROOT" ${UPB_GATE_WORKER:+--worker "$UPB_GATE_WORKER"} > /dev/null
+    train)  ARM=$1; PARENT=$2; shift 2; D="$X/$ARM"; mkdir -p "$D"; STAGE=${UPB_GATE_STAGE:-NC1}; G="$D/gate_$STAGE.$(date -u +%Y%m%dT%H%M%SZ).json"
+            "$UPB_PY" "$UPB_REPO/experiments/r9/v3/audit_ledger.py" gate "$UPB_LEDGER" "$STAGE" "$G" --evidence-root "$R9ROOT" ${UPB_GATE_WORKER:+--worker "$UPB_GATE_WORKER"} > /dev/null
             UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.35} UPB_GATE_RESULT="$G" bash "$S/run_train.sh" "$D" "$PARENT" "$@"
             "$UPB_PY" -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get('status')=='COMPLETE' else 1)" "$D/train/results.json" ;;
     read|gen) ARM=$1; CK=$2; PN=$3; PAN=$4; REV=${5:-$(upb_commit)}; D="$X/$ARM/gen_$PN"

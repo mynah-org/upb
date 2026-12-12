@@ -12,7 +12,8 @@ spec = json.load(open(sys.argv[1], encoding="utf-8"))
 tag = spec["tag"]
 out = []
 for s in spec["entries"]:
-    e = {"id": f"SA-{tag}-{s['id']}", "command": (f"UPB_STAGE_ESTIMATE_H={s['gpu_h']} " if s.get("gpu_h") else "") + f"bash {run} {s['step']} {{run_dir}}/results.json " + " ".join(shlex.quote(str(a)) for a in s["args"]),
+    env = "".join(f"{k}={shlex.quote(str(v))} " for k, v in (s.get("env") or {}).items())     # e.g. {"UPB_GATE_STAGE": "R6P"}
+    e = {"id": f"SA-{tag}-{s['id']}", "command": env + (f"UPB_STAGE_ESTIMATE_H={s['gpu_h']} " if s.get("gpu_h") else "") + f"bash {run} {s['step']} {{run_dir}}/results.json " + " ".join(shlex.quote(str(a)) for a in s["args"]),
          "result_file": "{run_dir}/results.json", "pass_statuses": ["COMPLETE"], "fail_statuses": ["FAILED"], "timeout_s": s.get("timeout_s", 5400), "status": "PENDING",
          "hypothesis": s.get("hypothesis", spec.get("hypothesis", ""))}
     if s.get("depends"):
