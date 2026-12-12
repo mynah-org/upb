@@ -1,0 +1,456 @@
+{
+ "OTHER:mynah-s2s-ml-archive/dgx1": {
+  "model_other": 20.0,
+  "TOTAL": 20.0,
+  "n_runs": 11
+ },
+ "OTHER:backup/from-dgx1": {
+  "model_other": 6.4,
+  "TOTAL": 6.4,
+  "n_runs": 5
+ },
+ "OTHER:mynah-asr-ft/models": {
+  "model_other": 2.8,
+  "TOTAL": 2.8,
+  "n_runs": 2
+ },
+ "OTHER:upb-remote-evacuation-20261129/upb-remote": {
+  "model_other": 6.0,
+  "TOTAL": 6.0,
+  "n_runs": 3
+ },
+ "EVAC:dgx2": {
+  "delta_or_inference": 230.7,
+  "TOTAL": 283.5,
+  "n_runs": 89,
+  "optimizer_file": 4.7,
+  "ckpt_intermediate": 41.0,
+  "ckpt_last": 7.0,
+  "model_other": 0.1
+ },
+ "EVAC:dgx2r9t": {
+  "ckpt_intermediate": 11.7,
+  "TOTAL": 63.2,
+  "n_runs": 8,
+  "ckpt_last_full": 28.1,
+  "ckpt_intermediate_full": 14.0,
+  "copy_or_rolling": 9.4
+ },
+ "OTHER:upb-remote-evacuation-20261129/external-cache": {
+  "model_other": 0.1,
+  "TOTAL": 0.1,
+  "n_runs": 1
+ },
+ "STAGING:run/kab1": {
+  "delta_or_inference": 1.1,
+  "TOTAL": 1.2,
+  "n_runs": 1,
+  "optimizer_file": 0.1
+ },
+ "STAGING:run/p1_smoke": {
+  "delta_or_inference": 0.2,
+  "TOTAL": 0.4,
+  "n_runs": 1,
+  "optimizer_file": 0.2
+ },
+ "STAGING:run/release_smoke_published": {
+  "model_other": 1.3,
+  "TOTAL": 1.3,
+  "n_runs": 1
+ },
+ "STAGING:run/release_smoke_124225": {
+  "model_other": 1.3,
+  "TOTAL": 1.3,
+  "n_runs": 1
+ },
+ "STAGING:run/cum_tk2": {
+  "delta_or_inference": 3.4,
+  "TOTAL": 3.7,
+  "n_runs": 3,
+  "optimizer_file": 0.2
+ },
+ "STAGING:run/cum_tk3": {
+  "model_other": 1.3,
+  "TOTAL": 6.1,
+  "n_runs": 5,
+  "delta_or_inference": 4.6,
+  "optimizer_file": 0.3
+ },
+ "STAGING:run/release_smoke_124135": {
+  "model_other": 1.3,
+  "TOTAL": 1.3,
+  "n_runs": 1
+ },
+ "STAGING:run/p4": {
+  "delta_or_inference": 0.3,
+  "TOTAL": 0.5,
+  "n_runs": 1,
+  "optimizer_file": 0.2
+ },
+ "STAGING:run/ta_cpu_dry": {
+  "delta_or_inference": 1.1,
+  "TOTAL": 1.2,
+  "n_runs": 1,
+  "optimizer_file": 0.1
+ },
+ "STAGING:run/p5": {
+  "delta_or_inference": 0.3,
+  "TOTAL": 0.3,
+  "n_runs": 1
+ },
+ "STAGING:run/kab1b": {
+  "delta_or_inference": 2.3,
+  "TOTAL": 2.4,
+  "n_runs": 2,
+  "optimizer_file": 0.2
+ },
+ "STAGING:run/cum_tk": {
+  "model_other": 1.3,
+  "TOTAL": 4.9,
+  "n_runs": 4,
+  "delta_or_inference": 3.4,
+  "optimizer_file": 0.2
+ },
+ "STAGING:campaign-audit/r1_preflight": {
+  "delta_or_inference": 3.4,
+  "TOTAL": 3.7,
+  "n_runs": 3,
+  "optimizer_file": 0.2
+ },
+ "STAGING:campaign-audit/beja_preflight": {
+  "delta_or_inference": 1.1,
+  "TOTAL": 1.2,
+  "n_runs": 1,
+  "optimizer_file": 0.1
+ },
+ "STAGING:gap_cycle_20261211/runs": {
+  "ckpt_intermediate": 7.0,
+  "TOTAL": 58.5,
+  "n_runs": 3,
+  "ckpt_last_full": 14.0,
+  "copy_or_rolling": 9.4,
+  "ckpt_intermediate_full": 28.1
+ },
+ "STAGING:preserved_tmp_evidence_20261210/upb_takeover_cpu_20261128": {
+  "model_other": 2.5,
+  "TOTAL": 11.9,
+  "n_runs": 2,
+  "optimizer_file_of_last": 4.7,
+  "ckpt_last": 4.7
+ },
+ "STAGING:weekend/shared": {
+  "delta_or_inference": 8.0,
+  "TOTAL": 16.6,
+  "n_runs": 8,
+  "delta_or_inference_hardlinked": 1.1,
+  "model_other": 7.5
+ },
+ "STAGING:regression/weekend2_dgx2": {
+  "delta_or_inference": 14.8,
+  "TOTAL": 16.5,
+  "n_runs": 9,
+  "optimizer_file": 0.5,
+  "model_other": 1.3
+ },
+ "STAGING:regression/cumulative3": {
+  "delta_or_inference": 4.6,
+  "TOTAL": 4.6,
+  "n_runs": 4
+ },
+ "STAGING:regression/ta_eos": {
+  "delta_or_inference": 1.1,
+  "TOTAL": 1.1,
+  "n_runs": 1
+ },
+ "STAGING:regression/u7_redundancy": {
+  "delta_or_inference": 4.6,
+  "TOTAL": 4.9,
+  "n_runs": 4,
+  "optimizer_file": 0.3
+ },
+ "STAGING:regression/kab_twin": {
+  "delta_or_inference": 2.3,
+  "TOTAL": 2.4,
+  "n_runs": 2,
+  "optimizer_file": 0.2
+ },
+ "STAGING:regression/upb_native": {
+  "delta_or_inference": 3.5,
+  "TOTAL": 9.4,
+  "n_runs": 2,
+  "ckpt_intermediate": 1.2,
+  "ckpt_last": 4.7
+ },
+ "STAGING:regression/weekend_dgx2": {
+  "model_other": 1.3,
+  "TOTAL": 2.4,
+  "n_runs": 2,
+  "delta_or_inference": 1.1
+ },
+ "STAGING:regression/power_x": {
+  "delta_or_inference": 9.1,
+  "TOTAL": 9.1,
+  "n_runs": 3
+ },
+ "STAGING:regression/kab_contrast": {
+  "delta_or_inference": 3.4,
+  "TOTAL": 3.7,
+  "n_runs": 3,
+  "optimizer_file": 0.2
+ },
+ "STAGING:regression/short_utterance_20261202": {
+  "model_other": 1.3,
+  "TOTAL": 3.6,
+  "n_runs": 1,
+  "ckpt_last": 2.4
+ },
+ "STAGING:regression/g2p_microtrain": {
+  "ckpt_intermediate_hardlinked": 21.2,
+  "TOTAL": 104.2,
+  "n_runs": 7,
+  "best": 14.4,
+  "model_other": 5.0,
+  "ckpt_last_hardlinked": 7.1,
+  "optimizer_file_of_last_hardlinked": 7.1,
+  "ckpt_intermediate": 25.9,
+  "optimizer_file_hardlinked": 2.4,
+  "ckpt_last": 2.4,
+  "optimizer_file": 18.8
+ },
+ "R9R10:smokes_20261209_returned": {
+  "copy_or_rolling": 23.4,
+  "TOTAL": 23.4,
+  "n_runs": 5
+ },
+ "R9R10:runs": {
+  "ckpt_intermediate": 159.9,
+  "TOTAL": 717.3,
+  "n_runs": 91,
+  "ckpt_last": 65.1,
+  "ckpt_intermediate_full": 187.1,
+  "ckpt_last_full": 285.3,
+  "copy_or_rolling": 19.9
+ },
+ "OTHER:omni/models": {
+  "model_other": 11.5,
+  "TOTAL": 11.5,
+  "n_runs": 1
+ },
+ "OTHER:mynah-tts/models": {
+  "model_other": 1.7,
+  "TOTAL": 1.7,
+  "n_runs": 1
+ },
+ "OTHER:omni-cache/0a31b71a234e317bd6f84e33": {
+  "model_other": 11.5,
+  "TOTAL": 11.5,
+  "n_runs": 1
+ },
+ "OTHER:mynah-s2s/caramel": {
+  "model_other": 0.8,
+  "TOTAL": 0.8,
+  "n_runs": 1
+ },
+ "OTHER:mynah-s2s-ml-m4/out2": {
+  "model_other": 0.1,
+  "TOTAL": 0.1,
+  "n_runs": 2
+ },
+ "OTHER:mynah-s2s-ml-m4/csn": {
+  "model_other": 1.4,
+  "TOTAL": 1.4,
+  "n_runs": 5
+ },
+ "OTHER:mynah-s2s-ml-m4/promo": {
+  "model_other": 0.3,
+  "TOTAL": 0.3,
+  "n_runs": 4
+ },
+ "OTHER:frankenstein-lab/pocket-pkgs": {
+  "delta_or_inference": 5.4,
+  "TOTAL": 5.9,
+  "n_runs": 37,
+  "model_other": 0.6
+ },
+ "OTHER:frankenstein-lab/cache": {
+  "model_other": 2.4,
+  "TOTAL": 2.4,
+  "n_runs": 1
+ },
+ "OTHER:frankenstein-lab/afrique_tools_lora7_ins": {
+  "model_other": 7.8,
+  "TOTAL": 7.8,
+  "n_runs": 1
+ },
+ "PHON:v3_060": {
+  "optimizer_file_of_last_hardlinked": 18.8,
+  "TOTAL": 208.4,
+  "n_runs": 22,
+  "ckpt_last_hardlinked": 21.2,
+  "ckpt_last": 14.1,
+  "best": 28.9,
+  "ckpt_intermediate_hardlinked": 28.3,
+  "ckpt_intermediate": 47.1,
+  "model_other": 10.0,
+  "optimizer_file": 35.3,
+  "optimizer_file_of_last": 4.7
+ },
+ "PHON:hf_pocket_phonemes_africa": {
+  "model_other": 1.3,
+  "TOTAL": 1.3,
+  "n_runs": 1
+ },
+ "PHON:hf_upload_v3_wip_20261129": {
+  "model_other": 1.3,
+  "TOTAL": 1.3,
+  "n_runs": 1
+ },
+ "PHON:allophant": {
+  "model_other": 1.2,
+  "TOTAL": 1.2,
+  "n_runs": 1
+ },
+ "PHON:release_v2": {
+  "model_other": 3.8,
+  "TOTAL": 3.8,
+  "n_runs": 3
+ },
+ "PHON:langemb_exp": {
+  "model_other": 9.9,
+  "TOTAL": 168.0,
+  "n_runs": 22,
+  "ckpt_last": 35.3,
+  "optimizer_file_of_last": 35.3,
+  "ckpt_intermediate_hardlinked": 9.4,
+  "best": 14.4,
+  "ckpt_last_hardlinked": 4.7,
+  "ckpt_intermediate": 35.3,
+  "optimizer_file_of_last_hardlinked": 4.7,
+  "optimizer_file": 18.8
+ },
+ "PHON:recipe_eu": {
+  "ckpt_last": 2.4,
+  "TOTAL": 2.4,
+  "n_runs": 1
+ },
+ "PHON:versa_proto": {
+  "model_other": 0.8,
+  "TOTAL": 0.8,
+  "n_runs": 2
+ },
+ "PHON:g2_closure_20261128": {
+  "model_other_hardlinked": 1.3,
+  "TOTAL": 1.3,
+  "n_runs": 1
+ },
+ "PHON:xlsr": {
+  "model_other": 1.2,
+  "TOTAL": 1.2,
+  "n_runs": 1
+ },
+ "PHON:recipe_africa": {
+  "best": 32.5,
+  "TOTAL": 147.3,
+  "n_runs": 9,
+  "ckpt_intermediate": 61.2,
+  "optimizer_file_of_last": 21.2,
+  "model_other": 11.3,
+  "ckpt_last": 21.2
+ },
+ "PHON:diag_t123": {
+  "model_other": 2.5,
+  "TOTAL": 11.9,
+  "n_runs": 2,
+  "optimizer_file_of_last": 4.7,
+  "ckpt_last": 4.7
+ },
+ "PHON:hf": {
+  "model_other": 2.4,
+  "TOTAL": 2.4,
+  "n_runs": 2
+ },
+ "PHON:pilot_xhsn": {
+  "ckpt_intermediate_hardlinked": 28.3,
+  "TOTAL": 97.1,
+  "n_runs": 11,
+  "best": 10.8,
+  "ckpt_last_hardlinked": 9.4,
+  "model_other": 6.3,
+  "optimizer_file_of_last_hardlinked": 9.4,
+  "optimizer_file": 28.3,
+  "ckpt_last": 2.4,
+  "ckpt_intermediate": 2.4
+ },
+ "PHON:frozen": {
+  "model_other": 6.3,
+  "TOTAL": 15.7,
+  "n_runs": 5,
+  "ckpt_last": 9.4
+ },
+ "PHON:ext_models_w": {
+  "model_other": 1.7,
+  "TOTAL": 1.7,
+  "n_runs": 2
+ },
+ "OTHER:frankenstein-lab/afrique_tools_lora8_ins": {
+  "model_other": 7.8,
+  "TOTAL": 7.8,
+  "n_runs": 1
+ },
+ "OTHER:frankenstein-lab/afrique_tools_lora4": {
+  "model_other": 7.8,
+  "TOTAL": 7.8,
+  "n_runs": 1
+ },
+ "OTHER:frankenstein-lab/pocket-tts-deltas": {
+  "delta_or_inference": 12.4,
+  "TOTAL": 13.7,
+  "n_runs": 60,
+  "model_other": 1.3
+ },
+ "OTHER:frankenstein-lab/afrique_tools_lora10_ins": {
+  "model_other": 7.8,
+  "TOTAL": 7.8,
+  "n_runs": 1
+ },
+ "OTHER:frankenstein-lab/afrique_tools_lora6_ins": {
+  "model_other": 7.8,
+  "TOTAL": 7.8,
+  "n_runs": 1
+ },
+ "OTHER:frankenstein-lab/omni_torch": {
+  "model_other": 5.5,
+  "TOTAL": 5.5,
+  "n_runs": 1
+ },
+ "OTHER:frankenstein-lab/afrique_tools_lora8b_ins": {
+  "model_other": 7.8,
+  "TOTAL": 7.8,
+  "n_runs": 1
+ },
+ "OTHER:frankenstein-lab/hf-upload": {
+  "model_other_hardlinked": 22.4,
+  "TOTAL": 22.4,
+  "n_runs": 2
+ },
+ "OTHER:frankenstein-lab/moved_aside": {
+  "model_other": 34.9,
+  "TOTAL": 34.9,
+  "n_runs": 4
+ },
+ "OTHER:frankenstein-lab/afrique_tools_lora9_ins": {
+  "model_other": 7.8,
+  "TOTAL": 7.8,
+  "n_runs": 1
+ },
+ "OTHER:frankenstein-lab/student100m": {
+  "best": 0.3,
+  "TOTAL": 0.3,
+  "n_runs": 1
+ },
+ "OTHER:frankenstein-lab/omni_v2": {
+  "model_other": 26.8,
+  "TOTAL": 26.8,
+  "n_runs": 2
+ }
+}
