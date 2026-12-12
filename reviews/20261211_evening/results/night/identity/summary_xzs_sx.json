@@ -1,0 +1,222 @@
+{
+ "schema": "upb-identity-summary/1",
+ "segment": "sˤ",
+ "base": "s",
+ "reading": "EXPLORATORY: recogniser decode at the position; ceiling = the row of real recordings",
+ "systems": {
+  "sx_real": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 52,
+    "share_decoded_as_base": 0.9123,
+    "other_decodings": {
+     "ɔ": 1,
+     "ts": 1,
+     "t": 1,
+     "iː": 1,
+     "deleted": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 39,
+     "plain_base": 13,
+     "marked_other": 5
+    },
+    "marked_and_base_over_all_tokens": 0.6842
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 40,
+    "share_decoded_as_base": 0.8889,
+    "other_decodings": {
+     "deleted": 2,
+     "i": 1,
+     "ʃ": 1,
+     "ħ": 1
+    },
+    "probe_by_decoding": {
+     "plain_base": 39,
+     "plain_other": 5,
+     "marked_base": 1
+    },
+    "marked_and_base_over_all_tokens": 0.0222
+   }
+  },
+  "sx_HYBRID-XS": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 51,
+    "share_decoded_as_base": 0.8947,
+    "other_decodings": {
+     "a": 2,
+     "o": 1,
+     "l": 1,
+     "h": 1,
+     "t": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 26,
+     "plain_base": 25,
+     "marked_other": 3,
+     "plain_other": 3
+    },
+    "marked_and_base_over_all_tokens": 0.4561
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 38,
+    "share_decoded_as_base": 0.8444,
+    "other_decodings": {
+     "z": 2,
+     "a": 1,
+     "ə": 1,
+     "deleted": 1,
+     "d": 1,
+     "ɛ": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 1,
+     "plain_base": 37,
+     "plain_other": 6,
+     "marked_other": 1
+    },
+    "marked_and_base_over_all_tokens": 0.0222
+   }
+  },
+  "sx_HYBRID-XZS": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 49,
+    "share_decoded_as_base": 0.8596,
+    "other_decodings": {
+     "deleted": 2,
+     "z": 1,
+     "iː": 1,
+     "ts": 1,
+     "h": 1,
+     "ʌ": 1,
+     "ʃ": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 18,
+     "plain_base": 31,
+     "plain_other": 7,
+     "marked_other": 1
+    },
+    "marked_and_base_over_all_tokens": 0.3158
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 38,
+    "share_decoded_as_base": 0.8444,
+    "other_decodings": {
+     "deleted": 2,
+     "eɪ": 1,
+     "ɪ": 1,
+     "k": 1,
+     "ts": 1,
+     "d": 1
+    },
+    "probe_by_decoding": {
+     "plain_base": 38,
+     "plain_other": 7
+    },
+    "marked_and_base_over_all_tokens": 0.0
+   }
+  },
+  "sx_FLAT-XS": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 31,
+    "share_decoded_as_base": 0.5439,
+    "other_decodings": {
+     "f": 15,
+     "deleted": 3,
+     "ʊ": 2,
+     "q": 1,
+     "v": 1,
+     "ɪ": 1,
+     "iː": 1,
+     "a": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 14,
+     "plain_base": 17,
+     "plain_other": 14,
+     "marked_other": 12
+    },
+    "marked_and_base_over_all_tokens": 0.2456
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 37,
+    "share_decoded_as_base": 0.8222,
+    "other_decodings": {
+     "i": 2,
+     "ɔ": 1,
+     "deleted": 1,
+     "d": 1,
+     "ɪ": 1,
+     "p": 1,
+     "ts": 1
+    },
+    "probe_by_decoding": {
+     "plain_base": 33,
+     "plain_other": 8,
+     "marked_base": 4
+    },
+    "marked_and_base_over_all_tokens": 0.0889
+   }
+  },
+  "sx_FLAT-XZS": {
+   "marked_segment": {
+    "tokens": 57,
+    "read": 57,
+    "decoded_as_base": 51,
+    "share_decoded_as_base": 0.8947,
+    "other_decodings": {
+     "b": 2,
+     "r": 1,
+     "ts": 1,
+     "iː": 1,
+     "ʃ": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 7,
+     "plain_base": 44,
+     "marked_other": 1,
+     "plain_other": 5
+    },
+    "marked_and_base_over_all_tokens": 0.1228
+   },
+   "plain_twin": {
+    "tokens": 45,
+    "read": 45,
+    "decoded_as_base": 39,
+    "share_decoded_as_base": 0.8667,
+    "other_decodings": {
+     "z": 1,
+     "ə": 1,
+     "deleted": 1,
+     "d": 1,
+     "v": 1,
+     "k": 1
+    },
+    "probe_by_decoding": {
+     "marked_base": 1,
+     "plain_other": 5,
+     "plain_base": 38,
+     "probe_unscored": 1
+    },
+    "marked_and_base_over_all_tokens": 0.0222
+   }
+  }
+ }
+}

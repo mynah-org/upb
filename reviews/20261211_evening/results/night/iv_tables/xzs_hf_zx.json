@@ -1,0 +1,105 @@
+{
+ "schema": "upb-iv-table/1",
+ "pair": "zˤ|z",
+ "panel": "/home/user/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl",
+ "draws": 4000,
+ "unit": "speaker",
+ "recordings_outside_the_panel": 0,
+ "reference_inventory_per_export": {
+  "flat_joint": 174,
+  "hybrid_joint": 174
+ },
+ "tokens_dropped_from_the_inventory": 0,
+ "reading": "judged marked at the expected position under the intervention; not consonant identity",
+ "reference": "flat_joint",
+ "members": {
+  "marked": {
+   "inventory": 150,
+   "speakers": 122,
+   "systems": {
+    "flat_joint": {
+     "rate": 0.06,
+     "ci95": [
+      0.026,
+      0.099
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.06,
+     "rate_if_unread_marked": 0.06
+    },
+    "hybrid_joint": {
+     "rate": 0.6933,
+     "ci95": [
+      0.623,
+      0.76
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.6933,
+     "rate_if_unread_marked": 0.6933,
+     "vs_reference": {
+      "common_tokens": 150,
+      "diff": 0.6333,
+      "ci95": [
+       0.56,
+       0.705
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.6333,
+       0.6333
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    }
+   }
+  },
+  "plain": {
+   "inventory": 24,
+   "speakers": 22,
+   "systems": {
+    "flat_joint": {
+     "rate": 0.0417,
+     "ci95": [
+      0.0,
+      0.136
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0417,
+     "rate_if_unread_marked": 0.0417
+    },
+    "hybrid_joint": {
+     "rate": 0.0417,
+     "ci95": [
+      0.0,
+      0.136
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0417,
+     "rate_if_unread_marked": 0.0417,
+     "vs_reference": {
+      "common_tokens": 24,
+      "diff": 0.0,
+      "ci95": [
+       -0.125,
+       0.125
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.0,
+       0.0
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    }
+   }
+  }
+ }
+}

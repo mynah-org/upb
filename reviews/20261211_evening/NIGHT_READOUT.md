@@ -423,3 +423,42 @@ Same 150 zˤ tokens; "decoded as z" is the uncalibrated recogniser reading of se
   better than one global scale; (b) keeping the modifier orthogonal to the directions that carry manner and voicing
   of the core would widen the window; (c) the flat encoder's failure mode is base destruction, the hybrid's is
   under-marking. Each has a cheap test on existing checkpoints before any training.
+
+## 16. Joint holdout {zˤ, sˤ}: both arms, both panels (XZS; read 03:45 UTC)
+Neither sibilant emphatic in training (ðˤ 2,999, tˤ 1,042, rˤ 856 tokens remain). One seed per arm. Marking by the
+calibrated probe with speaker bootstrap; "decoded" is the exploratory recogniser reading.
+
+| | zˤ judged marked (150) | plain z marked (24) | zˤ decoded z | zˤ marked AND z | sˤ judged marked (57) | plain s marked (45) | sˤ decoded s | sˤ marked AND s |
+|---|---|---|---|---|---|---|---|---|
+| real speech | — | — | 0.87 | 121 | — | — | 0.91 | 39 |
+| hybrid, single holdout | 0.727 | 0.04 | 0.75 | 78 | 0.509 | 0.04 | 0.89 | 26 |
+| **hybrid, {zˤ, sˤ} out** | **0.693** [0.623, 0.760] | 0.04 | **0.78** | **80** | **0.333** [0.214, 0.458] | 0.00 | 0.86 | 18 |
+| hybrid, {zˤ, ðˤ} out | 0.593 | 0.00 | 0.07 | 3 | — | — | — | — |
+| flat, single holdout | 0.200 | 0.04 | 0.77 | 22 | 0.456 | 0.09 | 0.54 | 14 |
+| **flat, {zˤ, sˤ} out** | **0.060** [0.026, 0.099] | 0.04 | 0.83 | 7 | **0.140** [0.053, 0.236] | 0.02 (1 unread) | 0.89 | 7 |
+
+Paired differences on the same tokens:
+- hybrid − flat, both with {zˤ, sˤ} out: zˤ **+0.633 [0.560, 0.705]**; sˤ **+0.193 [0.088, 0.305]**; plain twins 0.00
+  and −0.02.
+- hybrid, {zˤ, sˤ} out − single holdout: zˤ −0.033 [−0.122, 0.052] (no loss shown; not equivalence);
+  sˤ −0.175 [−0.304, −0.051].
+- flat, {zˤ, sˤ} out − single holdout: zˤ −0.140 [−0.207, −0.073]; sˤ −0.316 [−0.436, −0.200].
+
+Reading:
+- **The flat encoder's composition of a sibilant emphatic rested on the OTHER sibilant emphatic.** With both out it
+  is at the false-alarm level on zˤ (0.06) and near it on sˤ (0.14). What looked like feature composition in the flat
+  arm on sˤ (sections 9 of the day and 12 here) was largely transfer from the nearest seen neighbour (zˤ).
+- **The hybrid encoder keeps zˤ whole without any sibilant emphatic**: marking 0.69, base 0.78, 80 tokens marked and
+  z against 78 in the single holdout and 121 on real speech. Its sˤ drops (0.33; 18 marked and s) but stays above
+  the flat arm. With this holdout the two architectures ARE separated on sˤ, which the single holdout could not
+  show.
+- **Prediction written before the result (section 7): half right.** "zˤ stays voiced while ðˤ is in training":
+  confirmed (0.78 decoded z, no s). "sˤ is pulled toward a voiced sibilant": NOT confirmed — sˤ stays s (0.86; one
+  token decoded z). The donor account must be narrower than stated: a held-out emphatic loses its base when NO
+  remaining emphatic obstruent shares its voicing (zˤ without ðˤ: the donors were tˤ and sˤ, both voiceless), and
+  keeps it when one does (sˤ here still has tˤ; zˤ here still has ðˤ). Two holdouts, one seed each: a hypothesis
+  with one confirming and one disconfirming detail on record; the graded exclusion of ðˤ is the direct test.
+- Why the hybrid's sˤ MARKING falls without zˤ while its zˤ marking does not fall without sˤ is open (ðˤ, six times
+  more frequent than any voiceless emphatic, may carry most of the modifier's training; the strength result of
+  section 15 — sˤ below its optimum at the trained strength — points the same way).
+- Limits: one seed per arm; the flat joint-holdout arm {zˤ, ðˤ} is still to be read; decodings uncalibrated.
