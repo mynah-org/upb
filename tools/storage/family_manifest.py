@@ -59,7 +59,6 @@ INVENTORY_NAME = re.compile(r"(audit_inventory.*|prune_manifest.*|family_manifes
                             r"|manifest_m\d.*|compare_m\d.*|du_d\d.*|dryrun_all|inventory_50mb)\.(json|jsonl|tsv|txt)")      # fullmatch on the file name
 INVENTORY_DIR = re.compile(r"/storage_audit_\d+(/|$)")                # everything a storage audit wrote in its own directory
 GENERIC = {"run", "runs", "train", "ckpt", "ckpts", "checkpoints", "checkpoint", "out", "output", "model", "models"}
-MAX_RECORD_BYTES = 64 << 20
 
 
 def weights_under(root: str, min_bytes: int) -> tuple[list[dict], set]:
@@ -97,6 +96,24 @@ def _covered(rp: str, walked: list[str]) -> bool:
     return False
 
 
+def skipped_signature(d: str) -> str:
+    """The state of the text records under a directory that is skipped by name, WITHOUT reading them: relative path,
+    size and modification time (nanoseconds) of each, links not followed. A record added, removed or rewritten under
+    an accepted skipped directory changes this value, and with it the identity an execution must match."""
+    import hashlib
+    rows, errors = [], []
+    for sub, dirs, files in os.walk(d, onerror=lambda e: errors.append(getattr(e, "filename", None) or str(e))):
+        dirs.sort()
+        for f in sorted(files):
+            if f.endswith(TEXT_EXT):
+                try:
+                    st = os.lstat(os.path.join(sub, f))
+                    rows.append(f"{os.path.relpath(os.path.join(sub, f), d)}\t{st.st_size}\t{st.st_mtime_ns}")
+                except OSError:
+                    errors.append(os.path.join(sub, f))
+    return hashlib.sha256("\n".join(rows + ["E " + e for e in sorted(errors)]).encode("utf-8", "surrogateescape")).hexdigest()
+
+
 def references(roots: list[str], max_bytes: int | None = None) -> tuple[dict, dict]:
     """({mention: [record, ...]}, notes). A mention is a path-like string with at least one directory. Every text record
     counts, of ANY size (read line by line; `max_bytes` only for tests), EXCEPT: a line of a LOG file (.log / .out) that
@@ -107,7 +124,7 @@ def references(roots: list[str], max_bytes: int | None = None) -> tuple[dict, di
     "linked_directories_not_walked" (links whose target is not a directory that can be walked), and "link_targets",
     the real paths of symbolic links found (a link to a checkpoint keeps it)."""
     found: dict[str, list[str]] = {}
-    notes = {"inventories": [], "too_large": [], "link_targets": [], "linked_directories_not_walked": [], "skipped_directories": [], "unreadable_directories": []}
+    notes = {"inventories": [], "too_large": [], "link_targets": [], "linked_directories_not_walked": [], "skipped_directories": [], "unreadable_directories": [], "broken_links": [], "skipped_signatures": {}}
     targets = set()
     todo, walked, i = [os.path.abspath(r) for r in roots], [], 0
     while i < len(todo):
@@ -125,6 +142,10 @@ def references(roots: list[str], max_bytes: int | None = None) -> tuple[dict, di
                 if x in SKIP_DIRS:
                     notes["skipped_directories"].append(px)       # NOT read: named, and part of what an owner accepts
                     if os.path.islink(px):
+                        notes["skipped_signatures"][px] = "link:" + os.path.realpath(px)
+                    else:
+                        notes["skipped_signatures"][px] = skipped_signature(px)
+                    if os.path.islink(px):
                         targets.add(os.path.realpath(px))
                 elif os.path.islink(px):
                     targets.add(os.path.realpath(px))
@@ -137,6 +158,12 @@ def references(roots: list[str], max_bytes: int | None = None) -> tuple[dict, di
                 if os.path.islink(p):
                     targets.add(os.path.realpath(p))               # and, if it is a text record, it is still read below (through the link)
                     if not os.path.isfile(p):
+                        try:                                       # os.walk lists here every link it could not follow as a directory
+                            os.stat(p)
+                        except FileNotFoundError:
+                            notes["broken_links"].append(p)        # points at nothing: there is nothing to read, and it is named
+                        except OSError:
+                            notes["linked_directories_not_walked"].append(p)      # a loop, or a target behind a directory that cannot be entered: a SCAN ERROR
                         continue
                 if not f.endswith(TEXT_EXT) and not (os.path.islink(p) and os.path.realpath(p).endswith(TEXT_EXT)):      # a link named `current` to evaluation.json
                     continue
@@ -173,11 +200,19 @@ def references(roots: list[str], max_bytes: int | None = None) -> tuple[dict, di
     return found, notes
 
 
+def scan_errors(notes: dict) -> list[str]:
+    """What the scan SHOULD have read and could not: records and directories that cannot be read, links that cannot be
+    followed. Never acceptable for an execution — unlike the data / package directories skipped by name."""
+    return sorted(set(notes.get("too_large") or []) | set(notes.get("unreadable_directories") or []) | set(notes.get("linked_directories_not_walked") or []))
+
+
 def omissions_sha256(notes: dict) -> str:
-    """The identity of what the reference scan did NOT read (storage listings apart: those are left out by name and
-    change with every audit). An execution needs this exact value accepted in its authorisation."""
+    """The identity of what the reference scan did NOT read by rule (data / package directories by name, links that
+    point at nothing) and of its errors. Storage listings apart: those are left out by file name and change with every
+    audit. An execution needs this exact value accepted in its authorisation, AND no scan error at all."""
     import hashlib
-    body = {k: sorted(set(notes.get(k) or [])) for k in ("too_large", "unreadable_directories", "linked_directories_not_walked", "skipped_directories")}
+    body = {k: sorted(set(notes.get(k) or [])) for k in ("too_large", "unreadable_directories", "linked_directories_not_walked", "skipped_directories", "broken_links")}
+    body["skipped_signatures"] = dict(notes.get("skipped_signatures") or {})        # the STATE of the text records under each skipped directory
     return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
@@ -286,7 +321,7 @@ def build(fams: list[tuple[str, str]], roots: list[str], keep: list[str], min_mb
     body = {"schema": "upb-family-manifest/5", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "host": platform.node(), "reference_roots": roots, "min_mb": min_mb, "mentions": len(refs),
             "records_left_out_as_storage_listings": notes["inventories"], "records_too_large_or_unreadable": notes["too_large"],
             "linked_directories_not_walked": notes["linked_directories_not_walked"], "unreadable_directories": notes["unreadable_directories"],
-            "skipped_directories": sorted(set(notes["skipped_directories"])), "omissions_sha256": omissions_sha256(notes), "symlink_targets": len(targets), "milestones": keep, "milestones_file": milestones_file, "families": {}}
+            "skipped_directories": sorted(set(notes["skipped_directories"])), "skipped_directory_signatures": notes["skipped_signatures"], "broken_links": sorted(set(notes["broken_links"])), "scan_errors": scan_errors(notes), "omissions_sha256": omissions_sha256(notes), "symlink_targets": len(targets), "milestones": keep, "milestones_file": milestones_file, "families": {}}
     matched = set()
     for name, d in fams:
         files = decide(scanned[name], refs, keep, targets)
@@ -307,6 +342,7 @@ def current_decisions(manifest: dict, families: list[str]) -> dict:
         keep = sorted(set(keep) | {m["path"] for m in json.load(open(mf, encoding="utf-8"))["milestones"]})
     body = build(fams, list(manifest["reference_roots"]), keep, float(manifest.get("min_mb", 20.0)), mf)
     out = {f["path"]: (f["decision"], f["reason"]) for n in families for f in body["families"][n]["files"]}
+    out["__scan_errors__"] = body["scan_errors"]
     out["__omissions_sha256__"] = body["omissions_sha256"]    # what the scan leaves out NOW: must be what was accepted
     return out
 
@@ -359,7 +395,11 @@ def main(argv: list[str]) -> int:
     with open(tmp, "x", encoding="utf-8") as f:              # never onto an existing file
         json.dump(body, f, indent=1)
     os.link(tmp, out_p); os.unlink(tmp)                      # a link refuses an existing name
-    print(f"omissions {body['omissions_sha256']}: skipped data / package directories {len(body['skipped_directories'])}")
+    print(f"omissions {body['omissions_sha256']}: skipped data / package directories {len(body['skipped_directories'])}, links that point at nothing {len(body['broken_links'])}, SCAN ERRORS {len(body['scan_errors'])}")
+    for x in body["skipped_directories"]:
+        print("  skipped by name (not read):", x)
+    for x in body["broken_links"]:
+        print("  link that points at nothing:", x)
     print(f"records left out as storage listings: {len(notes['inventories'])}; unreadable: {len(notes['too_large'])}; milestones without a file here: {len(body['milestones_without_a_file'])}")
     for p in notes["too_large"]:
         print("  NOT READ:", p)

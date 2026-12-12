@@ -122,3 +122,18 @@ Consequence for the schedule: a machine is pruned only while its lane is empty. 
 the tests (96 pass on the pure-Python side); the per-file "busy lock skips the file" behaviour is REPLACED by a
 whole-run refusal (test rewritten, not weakened: the refusal removes nothing).
 State of the owner's condition: NOT MET until both reviewers approve this code (round 9).
+
+## Round 9 (both reviewers on the quiet-machine code): Neon high NO-GO, Codex Luna max NO-GO — same three changes; applied; the framework is PARKED by the owner's decision
+
+| point (both reviewers) | checked | disposition |
+|---|---|---|
+| links that cannot be followed (dangling, looping, behind an unreadable directory) vanish from the scan | correct | PATCHED: a dangling link is named (`broken_links`: nothing to read); any other is a scan error. Test |
+| scan errors could be waived by the accepted omissions hash; skipped directories not shown | correct | PATCHED: `scan_errors` (unreadable records and directories, links not followed) refuse an execution unconditionally, in the manifest and in the recomputation; the skipped directories are printed and are in the dry-run report. Tests |
+| (Codex) the omissions identity covers paths, not state: a record written under an accepted skipped directory stays unseen | correct | PATCHED: each skipped directory carries the state of its text records (path, size, modification time, not read) and that state is part of the identity. Test |
+| queue lock aliases, lock order, leak on a partial acquisition, retry of permanent errors | correct | PATCHED. Tests |
+
+Status: PATCHED, NOT VERIFIED — no reviewer has seen this code (100 tests pass on the pure-Python side). On
+2026-12-12 the owner separated the immediate cleanup from this framework: the framework is finished later, with all
+findings kept, and is NOT used for a removal until both reviewers approve it. The cleanup of that day used the
+narrow manual procedure in `../manual/` (an explicit list of individual files; no known defect of the framework is
+bypassed, because the framework is not used).

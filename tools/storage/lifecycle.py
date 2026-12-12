@@ -496,22 +496,26 @@ class _QueueLocks:
     change state in between (a worker marks an entry RUNNING under this lock)."""
 
     def __init__(self, queue_files: list[str], wait_s: float = 30.0):
-        self.paths, self.wait_s, self.fds = [os.path.realpath(q) + ".lock" for q in sorted(queue_files)], wait_s, []    # the workers lock the resolved path
+        # the workers lock the RESOLVED path; one lock per real queue file, always in the same order
+        self.paths, self.wait_s, self.fds = sorted({os.path.realpath(q) + ".lock" for q in queue_files}), wait_s, []
 
     def __enter__(self):
         import fcntl
         deadline = time.time() + self.wait_s
-        for p in self.paths:
-            fd = os.open(p, os.O_RDWR | os.O_CREAT, 0o644)
-            self.fds.append(fd)
-            while True:
-                try:
-                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB); break
-                except OSError:
-                    if time.time() > deadline:
-                        self.__exit__(None, None, None)
-                        raise TimeoutError(f"queue lock busy: {p}")
-                    time.sleep(0.2)
+        try:
+            for p in self.paths:
+                fd = os.open(p, os.O_RDWR | os.O_CREAT, 0o644)
+                self.fds.append(fd)
+                while True:
+                    try:
+                        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB); break
+                    except BlockingIOError:                  # held by somebody else: wait; any other error is not retried
+                        if time.time() > deadline:
+                            raise TimeoutError(f"queue lock busy: {p}")
+                        time.sleep(0.2)
+        except BaseException:                                # nothing stays locked or open when the set is not complete
+            self.__exit__(None, None, None)
+            raise
         return self
 
     def __exit__(self, *a):
@@ -672,16 +676,20 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
               "families": sorted(fams), "reasons": sorted(reasons), "executed": bool(execute), "would_remove_files": would_files, "would_free_bytes": would_bytes, "would_remove_set_sha256": set_sha, "omissions_sha256": body.get("omissions_sha256"), "skipped": skipped,
               "removed": [], "freed_bytes": 0, "journal": journal}
     if not execute:
+        report["not_read_by_the_reference_scan"] = {k: body.get(k) for k in ("skipped_directories", "broken_links", "scan_errors")}    # what accepted_omissions_sha256 accepts
         report["would_remove"] = [{"path": f["path"], "allocated": f["allocated"], "family": name, "reason": f["reason"], "run_kept_checkpoint": anchors[f["run"]]["path"]} for name, f, _, anchors in eligible]
         report["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         return report
     if not body.get("omissions_sha256") or auth.get("accepted_omissions_sha256") != body["omissions_sha256"]:
         raise SystemExit(f"the authorisation must accept what the reference scan did not read (accepted_omissions_sha256 = {body.get('omissions_sha256')}): "
                          "the unreadable records and directories, the links not walked and the skipped data / package directories listed in the manifest")
+    if body.get("scan_errors") is None or body["scan_errors"]:
+        raise SystemExit(f"the manifest's reference scan could not read {len(body.get('scan_errors') or [])} record(s), directories or links (scan_errors): "
+                         "no authorisation waives that — make them readable or take their root out deliberately, and make a new manifest")
     locks = _QueueLocks(queue_files, 60.0)
     try:
         locks.__enter__()                                    # held to the end: nothing can be queued, released or STARTED during the execution
-    except TimeoutError as exc:
+    except (TimeoutError, OSError) as exc:
         raise SystemExit(f"{exc}: nothing removed")
     try:
         running = running_entries(queue_files)
@@ -693,6 +701,8 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
         # the dependency picture is recomputed NOW from the manifest's own inputs: a record, a link or a milestone written
         # since the dry run may keep a file that was removable then. Any difference refuses the whole run.
         now = decisions_now(body, sorted(fams))
+        if now.get("__scan_errors__") is None or now["__scan_errors__"]:
+            raise SystemExit(f"the reference scan cannot read some records, directories or links NOW ({(now.get('__scan_errors__') or ['unknown'])[:3]}): nothing removed")
         if now.get("__omissions_sha256__") != body["omissions_sha256"]:
             raise SystemExit("the reference scan leaves out other records or directories now than when the manifest was made: make a new manifest and have its dry run approved")
         stale = sorted(f["path"] for _, f, _, _ in eligible if now.get(f["path"]) != ("REMOVE", f["reason"]))

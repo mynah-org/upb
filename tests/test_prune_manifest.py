@@ -404,6 +404,54 @@ def test_an_execution_needs_the_omissions_accepted_and_refuses_when_they_change(
     assert L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))["removed"]
 
 
+def test_a_record_written_under_an_accepted_skipped_directory_refuses_the_execution(tmp_path):
+    def extra(fam, tmp):
+        (tmp / "records" / "audio").mkdir(); (tmp / "records" / "audio" / "notes.txt").write_text("x")
+    fam, man, q, auth, tmp = setup(tmp_path, extra)
+    _, signed = approve(man, auth, q)
+    (tmp / "records" / "audio" / "late.json").write_text(f"{fam}/a/run/checkpoint_00000500.pt")       # the path list is unchanged; the state is not
+    with pytest.raises(SystemExit, match="leaves out other"):
+        L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    (tmp / "records" / "audio" / "late.json").unlink()
+    (tmp / "records" / "audio" / "notes.txt").write_text("rewritten, longer")
+    with pytest.raises(SystemExit, match="leaves out other"):
+        L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    assert len(names(fam)) == 11
+
+
+def test_a_scan_error_is_never_waived_by_an_authorisation(tmp_path):
+    def extra(fam, tmp):
+        os.symlink(tmp / "records" / "loop", tmp / "records" / "loop")        # a link that cannot be followed: its records are unknown
+    fam, man, q, auth, tmp = setup(tmp_path, extra)
+    body = json.loads(man.read_text())
+    assert body["scan_errors"] == [str(tmp / "records" / "loop")]
+    dry, signed = approve(man, auth, q)
+    assert dry["not_read_by_the_reference_scan"]["scan_errors"] == body["scan_errors"]
+    with pytest.raises(SystemExit, match="no authorisation waives"):
+        L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    assert len(names(fam)) == 11
+
+
+def test_a_scan_error_that_appears_after_the_approval_refuses_and_two_names_of_a_queue_are_one_lock(tmp_path):
+    fam, man, q, auth, tmp = setup(tmp_path)
+    _, signed = approve(man, auth, q)
+    os.symlink(tmp / "records" / "loop", tmp / "records" / "loop")
+    with pytest.raises(SystemExit, match="cannot read"):
+        L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    os.unlink(tmp / "records" / "loop")
+    os.symlink(q, tmp / "alias.json")
+    assert L._QueueLocks([str(q), str(tmp / "alias.json")]).paths == [str(q) + ".lock"]
+    assert L.prune_manifest(str(man), signed, PROT, [str(q), str(tmp / "alias.json")], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))["removed"]
+
+
+def test_a_lock_set_that_cannot_be_completed_leaves_nothing_locked(tmp_path):
+    import fcntl
+    a, b = tmp_path / "a.json", tmp_path / "nodir" / "b.json"
+    with pytest.raises(OSError):
+        L._QueueLocks([str(a), str(b)], 0.2).__enter__()
+    fd = os.open(str(a) + ".lock", os.O_RDWR); fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB); os.close(fd)
+
+
 def test_writing_a_report_never_overwrites_a_file(tmp_path):
     out = tmp_path / "o.json"; stale = tmp_path / "o.json.tmp"; stale.write_text("evidence")
     L.write_json(str(out), {"a": 1})

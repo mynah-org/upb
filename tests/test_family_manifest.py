@@ -161,7 +161,11 @@ def test_a_linked_directory_of_records_is_named_as_not_walked_and_ordinary_names
     assert any(k.endswith("s4/checkpoint_000500.pt") for k in refs) and not any(k.endswith("s4/checkpoint_000250.pt") for k in refs)
     assert notes["skipped_directories"] == [str(tmp_path / "recs" / "audio")] and M.omissions_sha256(notes) != M.omissions_sha256({})
     os.symlink(tmp_path / "recs", tmp_path / "reports" / "loop")              # a loop of links ends
-    assert M.references([str(tmp_path / "recs")])[1]["linked_directories_not_walked"] == []
+    os.symlink(tmp_path / "nowhere", tmp_path / "recs" / "dangling"); os.symlink(tmp_path / "recs" / "self", tmp_path / "recs" / "self")
+    notes = M.references([str(tmp_path / "recs")])[1]
+    assert notes["linked_directories_not_walked"] == [str(tmp_path / "recs" / "self")] and notes["broken_links"] == [str(tmp_path / "recs" / "dangling")]
+    assert M.scan_errors(notes) == [str(tmp_path / "recs" / "self")] and M.scan_errors({"broken_links": ["x"], "skipped_directories": ["y"]}) == []
+    os.unlink(tmp_path / "recs" / "dangling"); os.unlink(tmp_path / "recs" / "self")
     (tmp_path / "reports" / "late.json").unlink(); os.unlink(tmp_path / "reports" / "loop"); (tmp_path / "recs" / "audio" / "x.json").unlink(); (tmp_path / "recs" / "audio").rmdir()
     (tmp_path / "reports" / "evaluation.json").write_text(f"{fam}/s4/checkpoint_001000.pt\n"); os.symlink(tmp_path / "reports" / "evaluation.json", tmp_path / "recs" / "current")
     assert any(k.endswith("s4/checkpoint_001000.pt") for k in M.references([str(tmp_path / "recs")])[0])          # a link without an extension to a text record is read
