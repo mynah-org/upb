@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# One queue step of the cycle of 2026-12-12 (docs/NEXT_CYCLE.md, "Cycle NC1"), through the standalone launchers only.
+# usage: run.sh STEP RESULT.json ARGS...
+#   smoke   ARM PARENT [acquire3 options]        6-step bounded smoke of a recipe (no gate), then its weights are removed
+#   train   ARM PARENT [acquire3 options]        gated training: a fresh gate of stage NC1 from the installed ledger
+#   read    ARM CHECKPOINT PANEL_NAME PANEL.jsonl [REV]   generation + probe scoring (REV: upbn revision of the evaluator
+#                                                bundle; default = this commit, for arms trained from this checkout)
+#   gen     ARM CHECKPOINT PANEL_NAME PANEL.jsonl [REV]   generation only (machine 2: scoring is done on machine 1)
+#   score   ARM PANEL_NAME                       probe scoring of a generation directory already under ARM
+#   retain  ARM                                  snapshot + removal of the full checkpoint, generated audio to FLAC
+# Everything is written under $UPB_RUNTIME/exp/nc1/ARM. RESULT.json gets status COMPLETE or FAILED.
+set -uo pipefail
+STEP=${1:?}; RES=${2:?}; shift 2
+S=$(cd "$(dirname "$0")/../../standalone" && pwd)
+. "$S/env.sh" || exit 2
+X="$UPB_RUNTIME/exp/nc1"; mkdir -p "$X" "$(dirname "$RES")"; LOG="${RES%.json}.log"; CFG=2
+R9ROOT=$(dirname "$(dirname "$UPB_LEDGER")")
+step() {
+  set -e
+  case "$STEP" in
+    smoke)  ARM=$1; PARENT=$2; shift 2; D="$X/_smoke/$ARM.$(date -u +%Y%m%dT%H%M%SZ)"
+            UPB_STAGE_ESTIMATE_H=0.05 bash "$S/run_train.sh" "$D" "$PARENT" "$@" --steps 6 --eval-every 3 --warmup 2 --max-donor-rows 200 --max-replay-rows 70
+            test -s "$D/train/checkpoint_000006.pt"; "$UPB_PY" "$S/validation/cleanup.py" "$D" "$D/cleanup.json" ;;
+    train)  ARM=$1; PARENT=$2; shift 2; D="$X/$ARM"; mkdir -p "$D"; G="$D/gate_NC1.$(date -u +%Y%m%dT%H%M%SZ).json"
+            "$UPB_PY" "$UPB_REPO/experiments/r9/v3/audit_ledger.py" gate "$UPB_LEDGER" NC1 "$G" --evidence-root "$R9ROOT" ${UPB_GATE_WORKER:+--worker "$UPB_GATE_WORKER"} > /dev/null
+            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.35} UPB_GATE_RESULT="$G" bash "$S/run_train.sh" "$D" "$PARENT" "$@"
+            "$UPB_PY" -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get('status')=='COMPLETE' else 1)" "$D/train/results.json" ;;
+    read|gen) ARM=$1; CK=$2; PN=$3; PAN=$4; REV=${5:-$(upb_commit)}; D="$X/$ARM/gen_$PN"
+            if [[ ! -s "$D/results.json" ]]; then [[ -e "$D" ]] && mv "$D" "$D.failed_$(date -u +%Y%m%dT%H%M%SZ)"
+              UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.2} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG"; fi
+            [[ "$STEP" == gen ]] || bash "$S/run_score.sh" "$D" "$ARM" "$CFG" ;;
+    score)  ARM=$1; PN=$2; bash "$S/run_score.sh" "$X/$ARM/gen_$PN" "$ARM" "$CFG" ;;
+    retain) ARM=$1; D="$X/$ARM"
+            CUDA_VISIBLE_DEVICES="" "$UPB_PY" "$S/retain.py" "$D/train" "$UPB_RUNTIME/queues/standalone.json" "$UPB_CAMPAIGN_QUEUE" --remove-full
+            for g in "$D"/gen_*; do [[ -d "$g" && ! -e "$g/flac_manifest.json" ]] && "$UPB_PY" "$S/audio_to_flac.py" "$g" --remove-wav; done ;;
+    *) echo "unknown step $STEP" >&2; return 2 ;;
+  esac
+}
+( step "$@" ) > "$LOG" 2>&1; rc=$?
+python3 - "$RES" "$rc" "$LOG" "$STEP" "$(upb_commit)" "$*" <<'PY'
+import json, sys
+res, rc, log, step, commit, args = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6]
+json.dump({"status": "COMPLETE" if rc == 0 else "FAILED", "step": step, "args": args, "rc": rc, "commit": commit, "log": log, "log_tail": open(log, errors="ignore").read()[-1500:]}, open(res, "w"), indent=1, ensure_ascii=False)
+PY
+exit $rc
