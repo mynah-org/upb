@@ -361,6 +361,116 @@ def prune(proposal_path: str, auth: dict, refs: dict, policy_protected: list[str
             "removed": done, "skipped": skipped, "freed_bytes": freed, "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
+GROUP_REASONS = ("intermediate", "optimizer_intermediate", "optimizer_last")
+
+
+def live_text(queue_files: list[str]) -> str | None:
+    """Every entry of the given queue files that is not final, as text; None when a queue cannot be read (fail closed)."""
+    out = []
+    for q in queue_files:
+        try:
+            for e in json.load(open(q, encoding="utf-8")):
+                if isinstance(e, dict) and e.get("status") in LIVE_STATES:
+                    out.append(json.dumps(e, ensure_ascii=False))
+        except (OSError, ValueError):
+            return None
+    return "\n".join(out)
+
+
+def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], queue_files: list[str], execute: bool = False, is_open=open_files, hasher=sha256_file) -> dict:
+    """Remove the files an owner approved from a family manifest (tools/storage/family_manifest.py). Dry run unless
+    `execute`. The authorisation names the manifest by sha256, the families and the reasons it covers, and who gave it:
+      {"manifest_sha256": "...", "mode": "delete", "authorised": "who, when", "families": [...], "reasons": [...]}
+    A file is removed only if ALL hold at the moment of removal: the manifest says REMOVE with an authorised reason in
+    an authorised family; it is a regular file with the manifest's size, inode and modification time and ONE name;
+    it is under the family's root and under no protected path; no live queue entry names it; no process has it open;
+    its run still holds the kept last checkpoint of the manifest (same inode), so a run never loses its end; the queues
+    and the open files can be read. Its sha256 is computed before the removal and written in the report (tombstone).
+    Anything else is skipped with its reason; nothing is ever moved, overwritten or truncated."""
+    import stat
+    raw = open(manifest_path, "rb").read()
+    body, digest = json.loads(raw), hashlib.sha256(raw).hexdigest()
+    if auth.get("manifest_sha256") != digest or auth.get("mode") != "delete" or not str(auth.get("authorised") or "").strip():
+        raise SystemExit("the authorisation is not for this manifest (sha256), does not say mode delete, or names nobody")
+    fams, reasons = set(auth.get("families") or []), set(auth.get("reasons") or [])
+    if not fams or not reasons or not reasons <= set(GROUP_REASONS) or not fams <= set(body["families"]):
+        raise SystemExit(f"the authorisation must name families of the manifest and reasons among {GROUP_REASONS}")
+    if not policy_protected:
+        raise SystemExit("no protected list: the prune needs the storage policy")
+    live = live_text(queue_files)
+    done, skipped, freed, would = [], [], 0, 0
+    for name in sorted(fams):
+        fam = body["families"][name]
+        root = os.path.realpath(fam["root"]) + os.sep
+        anchors = {}
+        for f in fam["files"]:
+            if f["decision"] == "KEEP" and f["reason"] in ("last", "milestone", "hardlinked", "referenced") and f.get("run_last_step") is not None \
+                    and os.path.basename(f["path"]) == _last_name(fam["files"], f["run"]):
+                anchors[f["run"]] = f
+        for f in fam["files"]:
+            if f["decision"] != "REMOVE" or f["reason"] not in reasons:
+                continue
+            p, why = f["path"], None
+            try:
+                st = os.stat(p, follow_symlinks=False)
+            except OSError:
+                st = None
+            a = anchors.get(f["run"])
+            try:
+                a_st = os.stat(a["path"], follow_symlinks=False) if a else None
+            except OSError:
+                a_st = None
+            busy = is_open()
+            if st is None:
+                why = "no longer there"
+            elif not stat.S_ISREG(st.st_mode):
+                why = "not a regular file"
+            elif st.st_size != f["bytes"] or [st.st_dev, st.st_ino] != list(f["inode"]) or int(st.st_mtime) != f["mtime"]:
+                why = "changed since the manifest"
+            elif st.st_nlink != 1:
+                why = "has another name now"
+            elif not os.path.realpath(p).startswith(root):
+                why = "outside the family's root"
+            elif match(p, policy_protected) or match(os.path.realpath(p), policy_protected):
+                why = "protected path"
+            elif live is None:
+                why = "a queue file cannot be read"
+            elif p in live or os.path.realpath(p) in live:
+                why = "named by a live queue entry"
+            elif a is None or a_st is None or [a_st.st_dev, a_st.st_ino] != list(a["inode"]) or a_st.st_size != a["bytes"]:
+                why = "the run's kept last checkpoint is missing or changed"
+            elif busy is None:
+                why = "open files cannot be listed on this system"
+            elif (st.st_dev, st.st_ino) in busy:
+                why = "open by a process"
+            if why:
+                skipped.append({"path": p, "why": why}); continue
+            would += f["allocated"]
+            if not execute:
+                done.append({"path": p, "allocated": f["allocated"], "family": name, "reason": f["reason"], "dry_run": True}); continue
+            h = hasher(p)
+            st2 = os.stat(p, follow_symlinks=False)
+            if (st2.st_size, st2.st_ino, st2.st_mtime_ns) != (st.st_size, st.st_ino, st.st_mtime_ns):
+                skipped.append({"path": p, "why": "changed while it was hashed"}); continue
+            os.unlink(p)
+            done.append({"path": p, "allocated": f["allocated"], "bytes": f["bytes"], "sha256": h, "family": name, "reason": f["reason"], "run_kept_checkpoint": a["path"]})
+            freed += f["allocated"]
+    return {"schema": "upb-storage-prune-manifest/1", "manifest": os.path.abspath(manifest_path), "manifest_sha256": digest, "authorised": auth["authorised"], "families": sorted(fams),
+            "reasons": sorted(reasons), "executed": bool(execute), "removed" if execute else "would_remove": done, "skipped": skipped,
+            "freed_bytes": freed, "would_free_bytes": would, "finished_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+
+
+def _last_name(files: list[dict], run: str) -> str | None:
+    """File name of the run's last-step checkpoint in a family manifest (the file whose loss a prune must never cause)."""
+    import re
+    best = None
+    for f in files:
+        m = re.search(r"checkpoint_(\d+)\.pt$", f["path"])
+        if f["run"] == run and m and int(m.group(1)) == f.get("run_last_step"):
+            best = os.path.basename(f["path"])
+    return best
+
+
 def manifest_of(root: str) -> dict:
     """Every entry under root: regular files (size, sha256; a hardlinked file under each of its names), symbolic
     links (their target, never followed) and directories (so that an empty one is not lost)."""
@@ -534,6 +644,14 @@ def main(argv: list[str]) -> int:
         rep = archive(a[0], a[1]); print(json.dumps(rep)); return 0 if rep["status"] == "COMPLETE" else 4
     elif cmd == "verify":
         rep = verify(a[0]); print(json.dumps(rep)); return 0 if rep["status"] == "COMPLETE" else 4
+    elif cmd == "prune-manifest":       # prune-manifest MANIFEST AUTHORISATION.json POLICY.json OUT.json QUEUE.json [...] [--execute]
+        ex = "--execute" in a
+        a = [x for x in a if x != "--execute"]
+        if len(a) < 5 or os.path.exists(a[3]):
+            raise SystemExit("usage: prune-manifest MANIFEST AUTHORISATION.json POLICY.json OUT.json QUEUE.json [QUEUE.json ...] [--execute]   (OUT must not exist; without --execute nothing is removed)")
+        rep = prune_manifest(a[0], json.load(open(a[1])), json.load(open(a[2])).get("protected") or [], a[4:], execute=ex)
+        write_json(a[3], rep)
+        print(json.dumps({"executed": rep["executed"], "files": len(rep.get("removed") or rep.get("would_remove") or []), "skipped": len(rep["skipped"]), "freed_gib": round(rep["freed_bytes"] / 2 ** 30, 2), "would_free_gib": round(rep["would_free_bytes"] / 2 ** 30, 2)}))
     elif cmd == "manifest":                                   # manifest ROOT OUT.json: every file with size and sha256 (cache-neutral read)
         if len(a) != 2 or os.path.exists(a[1]):
             raise SystemExit("usage: manifest ROOT OUT.json (OUT must not exist)")
