@@ -2,18 +2,25 @@
 # upb_fetch ARM NAME   bring $X/ARM/NAME (a finished generation directory: it holds results.json) from the peer.
 #   returns 0 = present here (already, or fetched now), 1 = the peer does not have it (yet), 2 = error
 # The transfer goes into a temporary directory beside the destination and is moved into place only when (a) both
-# ends of the pipe succeeded and (b) the list of files with the SHA-256 of each one equals the list computed on the
-# peer. The verified list is kept beside the directory (NAME.fetch_manifest.sha256). Anything else is an error: the
-# partial directory is set aside as .fetch_failed_NAME.<time>.<pid> and nothing is published. A peer that cannot be
-# reached is an error, not "not ready". Third independent review (2026-12-13): the earlier byte total went through
-# awk's default number format (six significant digits on some awks), and under `set -e` a failed pipe ended the
-# caller before the partial directory was set aside. No step below can end a caller that runs with errexit or
-# pipefail: every command that may fail is the condition of an `if` or the left side of `||`.
+# ends of the pipe succeeded, (b) the tree holds regular files and directories only, and (c) the list of files with
+# the SHA-256 of each one equals the list computed on the peer. The verified list is kept beside the directory
+# (NAME.fetch_manifest.sha256). Anything else is an error: the partial directory is set aside as
+# .fetch_failed_NAME.<time>.<pid>.<id> and nothing is published. A peer that cannot be reached is an error, not
+# "not ready".
+# Third review (2026-12-13): the earlier byte total went through awk's default number format, and under `set -e` a
+# failed pipe ended the caller before the partial directory was set aside. Fourth review: two calls for the same
+# directory could nest one copy inside the other (the move is now a rename(2), which fails on an existing
+# non-empty directory; the copy that lost is kept as .fetch_duplicate_*); links and special files were neither
+# compared nor safe (refused); a file name sha256sum has to escape (backslash, newline) is refused, not skipped.
+# No step can end a caller that runs with errexit, nounset or pipefail: every command that may fail is the
+# condition of an `if` or the left side of `||`, and no variable is read unset.
 upb_fetch_sums() {            # DIR -> sorted "sha256  ./path" lines of every file under DIR, then a marker line
   ( cd "$1" && bash -o pipefail -c 'find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum' && echo UPBSUM-END )
 }
 upb_fetch() {
-  local arm=$1 name=$2 dst tmp rc ps sums_r sums_l why so
+  local arm=${1:-} name=${2:-} dst tmp rc ps sums_r sums_l why so odd esc nl nr stamp
+  if [[ -z "${X:-}" || -z "${UPB_PEER_SSH:-}" ]]; then echo "fetch error: X and UPB_PEER_SSH must be set" >&2; return 2; fi
+  local LC_ALL=C
   so=(-o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=4)
   # names start with a letter or a digit: "..", "." and a leading "-" (an option for tar) are not names
   if ! [[ "$arm" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && "$name" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then echo "refused: '$arm' / '$name' is not a plain name" >&2; return 2; fi
@@ -23,30 +30,47 @@ upb_fetch() {
   if [[ "$rc" == 1 ]]; then return 1; fi
   if [[ "$rc" != 0 ]]; then echo "fetch error: the peer could not be asked about $arm/$name (ssh exit $rc)" >&2; return 2; fi
   if ! mkdir -p "$X/$arm" || ! tmp=$(mktemp -d "$X/$arm/.fetch_$name.XXXXXX"); then echo "fetch error: no temporary directory under $X/$arm" >&2; return 2; fi
-  why=""
+  stamp="$(date -u +%Y%m%dT%H%M%SZ).$$.${tmp##*.}"; why=""; nl="?"; nr="?"
   if ssh "${so[@]}" "$UPB_PEER_SSH" "cd ~/upb-runtime/exp/nc1/$arm && tar cf - -- $name" | tar xf - -C "$tmp"; then ps=("${PIPESTATUS[@]}"); else ps=("${PIPESTATUS[@]}"); fi
+  odd=$(find "$tmp" -mindepth 1 ! -type f ! -type d -print 2> /dev/null | head -3 | tr '\n' ' ') || odd="(the transferred tree could not be listed)"
+  esc=$(find "$tmp" -mindepth 1 \( -name '*\\*' -o -name '*
+*' \) -print 2> /dev/null | head -c 200) || esc="(the transferred tree could not be listed)"
   if [[ "${ps[0]}" != 0 || "${ps[1]}" != 0 ]]; then why="the transfer did not complete (ssh exit ${ps[0]}, tar exit ${ps[1]})"
+  elif [[ -n "$odd" ]]; then why="links or special files are not transferable: $odd"
+  elif [[ -n "$esc" ]]; then why="a file name with a backslash or a newline is not transferable"
   elif [[ ! -s "$tmp/$name/results.json" ]]; then why="the transferred directory has no results.json"
   else
     sums_r=$(ssh "${so[@]}" "$UPB_PEER_SSH" "cd ~/upb-runtime/exp/nc1/$arm/$name && bash -o pipefail -c 'find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum' && echo UPBSUM-END") || sums_r=""
     sums_l=$(upb_fetch_sums "$tmp/$name") || sums_l=""
     # only checksum lines and the marker count (a login banner is not part of the list); the marker proves the list is whole
-    sums_r=$(printf '%s\n' "$sums_r" | grep -E '^([0-9a-f]{64}  \./.+|UPBSUM-END)$') || sums_r=""
+    sums_r=$(printf '%s\n' "$sums_r" | grep -aE '^(.?[0-9a-f]{64}  .+|UPBSUM-END)$') || sums_r=""
+    nl=$(printf '%s\n' "$sums_l" | grep -ac '^[0-9a-f]') || true
+    nr=$(printf '%s\n' "$sums_r" | grep -ac '^[0-9a-f]') || true
     if [[ "$sums_r" != *$'\n'UPBSUM-END || "$sums_l" != *$'\n'UPBSUM-END ]]; then why="the list of checksums could not be computed on one side"
-    elif [[ "$sums_r" != "$sums_l" ]]; then why="files or checksums differ from the peer's ($(printf '%s\n' "$sums_l" | grep -c '^[0-9a-f]') files here, $(printf '%s\n' "$sums_r" | grep -c '^[0-9a-f]') on the peer)"
+    elif printf '%s\n' "$sums_l" "$sums_r" | grep -aqv -e '^[0-9a-f]' -e '^UPBSUM-END$'; then why="a file name that sha256sum has to escape (backslash, newline) is not transferable"
+    elif [[ "$sums_r" != "$sums_l" ]]; then why="files or checksums differ from the peer's (${nl:-?} files here, ${nr:-?} on the peer)"
     fi
   fi
   if [[ -z "$why" ]]; then
-    if [[ -e "$dst" ]] && ! mv "$dst" "$dst.partial_$(date -u +%Y%m%dT%H%M%SZ).$$"; then why="an unfinished $dst could not be set aside"
-    elif ! printf '%s\n' "$sums_l" | grep -v '^UPBSUM-END$' > "$tmp/manifest.sha256"; then why="the manifest could not be written"
-    elif ! mv "$tmp/$name" "$dst"; then why="the verified directory could not be moved into place"
+    if [[ -s "$dst/results.json" ]]; then                     # another call published it meanwhile: this copy is kept aside, never merged
+      mv "$tmp" "$X/$arm/.fetch_duplicate_$name.$stamp" || true; return 0
+    fi
+    if [[ -e "$dst" || -L "$dst" ]] && ! mv "$dst" "$dst.partial_$stamp"; then why="an unfinished $dst could not be set aside"
+    elif ! printf '%s\n' "$sums_l" | grep -av '^UPBSUM-END$' > "$X/$arm/$name.fetch_manifest.sha256.pending.$stamp"; then why="the manifest could not be written"
+    # rename(2) fails when the destination exists and is not empty: a concurrent call is never nested inside it
+    elif ! "${UPB_PY:-python3}" -c 'import os, sys; os.rename(sys.argv[1], sys.argv[2])' "$tmp/$name" "$dst" 2> /dev/null; then
+      rm -f "$X/$arm/$name.fetch_manifest.sha256.pending.$stamp" || true
+      if [[ -s "$dst/results.json" ]]; then mv "$tmp" "$X/$arm/.fetch_duplicate_$name.$stamp" || true; return 0; fi
+      why="the verified directory could not be moved into place"
+    elif ! mv "$X/$arm/$name.fetch_manifest.sha256.pending.$stamp" "$X/$arm/$name.fetch_manifest.sha256"; then
+      echo "fetch error: $arm/$name is in place but its manifest could not be written" >&2; rmdir "$tmp" || true; return 2
     else
-      mv "$tmp/manifest.sha256" "$X/$arm/$name.fetch_manifest.sha256" || true
       rmdir "$tmp" || true
-      echo "fetched $arm $name ($(grep -c . "$X/$arm/$name.fetch_manifest.sha256" || true) files, checksums equal to the peer's)"; return 0
+      echo "fetched $arm $name (${nl:-?} files, checksums equal to the peer's)" || true
+      return 0
     fi
   fi
-  echo "fetch error: $arm/$name: $why" >&2
-  mv "$tmp" "$X/$arm/.fetch_failed_$name.$(date -u +%Y%m%dT%H%M%SZ).$$" || true
+  echo "fetch error: $arm/$name: $why" >&2 || true
+  mv "$tmp" "$X/$arm/.fetch_failed_$name.$stamp" || true
   return 2
 }

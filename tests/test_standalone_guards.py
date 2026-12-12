@@ -256,6 +256,8 @@ def test_case_the_launcher_calls_the_donor_guard_before_gate_and_budget_and_read
     assert rc == 4 and "no valid receipt" in err and "language" in err                                          # a smoke: only the donor guard can refuse it
     guards = tmp_path / "run" / "guards"
     assert not guards.exists() or not [f for f in os.listdir(guards) if f.startswith(("gate", "budget"))]       # refused before gate and budget wrote anything
+    rc, err = launcher(tmp_path, "--steps", "6", "--steps=1000")                                             # the LAST one counts, as for the trainer: without the equals form this would pass as a smoke
+    assert "UPB_STAGE_ESTIMATE_H" not in err
     rc, err = launcher(tmp_path, "--steps=1000")                                                                 # the equals form is a real training too
     assert rc == 4 and ("must name its stage" in err or "needs a passing ledger gate" in err)
     if subprocess.run(["df", "--output=avail", "-BG", "/"], capture_output=True).returncode == 0:               # the free-space check before it needs GNU df (the workers have it)
