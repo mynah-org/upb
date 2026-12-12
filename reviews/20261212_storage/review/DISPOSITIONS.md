@@ -76,3 +76,10 @@ an active campaign tree (now enforced by `tree_in_use`).
 | 13 open files of other users' processes cannot be listed | ACCEPTED LIMIT on single-user machines (root-owned processes cannot be inspected without privileges); stated to the owner |
 | 14 allocated blocks not in the set hash | ACCEPTED (minor): freed bytes are measured at removal |
 | journal: a failure after the unlink let the run continue | PATCHED: ANY journal failure ends the run. Tests at four failure points |
+
+## Fifth round (Neon high): GO for a first execution on the historical families, reasons `intermediate` and `optimizer_intermediate`
+All four round-4 changes CLOSED; two MINOR findings (a bare name can over-KEEP a same-named run elsewhere — conservative;
+the command line's journal-failure exit code has no test). Residual risks stated by the reviewer are carried to the
+owner. The review saw the code BEFORE the last four changes made for Codex's points (a run with an incomplete
+checkpoint kept whole, linked records, unreadable directories, any journal failure fatal): a final round by both
+reviewers on the current code follows.
