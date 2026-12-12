@@ -1456,6 +1456,23 @@ add("EV2-05", EV2, "Neon 9-14; Luna 10-17", "HIGH", "coordination", "Broker and 
 add("EV2-06", EV2, "Neon 24; Luna 24", "MEDIUM", "claims", "NIGHT_PLAN.md let an interval spanning zero read as 'suffices', a position inside a three-seed spread as replication across parents, and one outcome of the joint sibilant holdout as attribution to the remaining emphatics.",
     "PATCHED", [], "Reworded before any result of the chain: 'no detectable difference', 'observed on a second parent', no attribution.", "see the commit that records these findings")
 
+NT = "own discoveries and the review of the night of 2026-12-11/12 (reviews/20261211_evening/NIGHT_READOUT.md, reviews/20261212_night6/)"
+add("NT-01", NT, "own discovery, readout section 11", "HIGH", "evaluation tooling", "Intervention table: an export whose scoring had not finished holds fewer reference tokens and silently shrank the inventory of EVERY system in the table (111 plain tokens read as 66); the JSON did not record it.",
+    "PATCHED", [], "No published table was affected (each was read after its scoring ended; inventories 150 and 111). The table now exits 5 on differing reference inventories unless --common-inventory is given, and then records the size per export and the tokens dropped.", "b9ae981",
+    ["tests/test_iv_table.py::test_an_export_with_a_smaller_reference_inventory_is_refused_unless_declared"])
+add("NT-02", NT, "own discovery, readout section 10c", "MEDIUM", "evaluation tooling", "Completion controls: the larger parent-language run used the cross-voice panel, whose rows are pairs of one sentence with an edited reference, so the appended 'other speech' was often the same sentence and half of the references did not match their audio.",
+    "CONFIRMED", [], "The run is recorded as invalid and none of its numbers is used. No completion rule has passed its controls; no stop-head refit was released.", mitigation="A control set with unique texts, appended speech from another text and another language, at 100+ recordings per language, as a STIT capability with fixtures.")
+add("NT-03", NT, "Neon 2 (night-6 review)", "MEDIUM", "claims", "Seed replication of the joint sibilant holdout: the reading rule had no twin false-alarm condition, narrowed the endpoint to zˤ after seed 1 without saying so, and left the interval, a floor on the hybrid rate and the mixed outcome undefined.",
+    "PATCHED", [], "Rewritten before any result: raw rates, 95 % speaker bootstrap, false-alarm condition, floor, sˤ as its own statement, one of two seeds = NOT REPLICATED.", "f36ee03")
+add("NT-04", NT, "Neon 3, 5 (night-6 review)", "MEDIUM", "queue entries", "Seed replication: the worker-1 fetches could have waited four times seven hours had worker 2's gate refused the stage; the next fetch depended on only one of the two panels of the previous arm.",
+    "PATCHED", [], "Worker-1 entries were made PENDING only after worker 2's gate had passed (04:45 UTC); each fetch now depends on both panels.", "f36ee03",
+    ["tests/test_night6_entries.py::test_worker_1_reads_every_arm_on_both_panels_in_one_serial_chain_that_survives_failures"])
+add("NT-05", NT, "Neon 1, 4 (night-6 review)", "LOW", "queue entries", "Claimed: panel entries enforce a stale 60-hour ceiling; the two workers share a gate id and evidence file names for stage XZS.",
+    "REJECTED", [], "Checked against budget_guard.py and the budget files of the night (ceiling_h 80 with 60 on the command).",
+    rationale="The ceiling on the command is a fallback: a valid audit/budget_ceiling.json (80 h on both workers) replaces it. Evidence files are per machine and the budget guard sums each queue file separately.")
+add("NT-06", NT, "own discovery, readout section 16", "MEDIUM", "claims", "A prediction written before the joint sibilant holdout (sˤ pulled toward a voiced sibilant) failed; the donor account of the base consonant was stated more broadly than the evidence allows.",
+    "PATCHED", [], "Recorded as failed in the readout; the account is narrowed to a hypothesis (a held-out emphatic keeps its base only if a trained emphatic obstruent shares its voicing) with its direct test named.", "f04df07")
+
 
 def _tool():
     import importlib.util
