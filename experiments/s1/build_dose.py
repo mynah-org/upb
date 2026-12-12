@@ -66,6 +66,10 @@ def main() -> int:
         if per.get(r["speaker"], 0) < N_EVAL // EVAL_READERS + 2 and len(ev) < N_EVAL + 24:
             ev.append(r); per[r["speaker"]] = per.get(r["speaker"], 0) + 1
     eval_rows, dev_rows = ev[:N_EVAL], ev[N_EVAL:N_EVAL + 24]
+    n_dev = {}
+    for r in dev_rows:
+        n_dev[r["speaker"]] = n_dev.get(r["speaker"], 0) + 1
+    dev_rows = [r for r in dev_rows if n_dev[r["speaker"]] >= 2]              # a row needs a prompt mate inside its own manifest
     exclude = {"speakers": ev_readers, "texts": [" ".join(r["ipa"].lower().split()) for r in ev]}
     hours = [float(h) for h in a.hours.split(",")]
     order = list(tr_readers)                                                   # one reader order: R1's readers are R3's first readers
@@ -126,6 +130,7 @@ def main() -> int:
             nested[f"R{hours[i]:g} within R{hours[i + 1]:g}"] = round(len({r["id"] for r in a_} & {r["id"] for r in b_}) / max(len(a_), 1), 3)
     report["random_subsets_overlap"] = nested
     report["eval_texts"] = sorted(exclude["texts"])           # for tools that select from the same pool later
+    report["selector"] = {"name": S.NAME, "version": S.VERSION, "schema": S.SCHEMA}      # which STIT selector made the subsets
     report["problems"] = problems
     report["status"] = "COMPLETE" if not any(report["leakage_check"].values()) and not problems else "FAILED"
     json.dump(report, open(os.path.join(a.out, "REPORT.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
