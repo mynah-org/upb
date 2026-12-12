@@ -26,6 +26,19 @@ upb_fetch_missing() {         # LIST_FILE SUMS_TEXT -> 0 every line of the list 
   if [[ "$rc" == 0 ]]; then printf '%s\n' "$out" | head -3 | tr '\n' ' '; return 1; fi
   return 2
 }
+upb_fetch_list_ok() {         # LIST_TEXT -> 0 when it is a usable checksum list: only "sha256  ./path" lines, results.json among them
+  local t=$1
+  [[ -n "$t" ]] || return 1
+  if printf '%s\n' "$t" | grep -aqvE '^[0-9a-f]{64}  \./.+$'; then return 1; fi
+  printf '%s\n' "$t" | grep -aqE '^[0-9a-f]{64}  \./results\.json$'
+}
+upb_fetch_tree_problem() {    # DIR -> prints why a tree is not transferable (links, special files, escaped names), nothing when fine
+  local odd esc
+  odd=$(find "$1" -mindepth 1 ! -type f ! -type d -print 2> /dev/null | head -3 | tr '\n' ' ') || odd="(the tree could not be listed)"
+  esc=$(find "$1" -mindepth 1 \( -name '*\\*' -o -name '*
+*' \) -print 2> /dev/null | head -c 200) || esc="(the tree could not be listed)"
+  if [[ -n "$odd" ]]; then printf '%s' "links or special files: $odd"; elif [[ -n "$esc" ]]; then printf '%s' "a file name with a backslash or a newline"; fi
+}
 upb_fetch() {
   local arm=${1:-} name=${2:-} dst tmp rc ps sums_r sums_l why so odd esc nl nr stamp
   if [[ -z "${X:-}" || -z "${UPB_PEER_SSH:-}" ]]; then echo "fetch error: X and UPB_PEER_SSH must be set" >&2; return 2; fi
@@ -40,8 +53,12 @@ upb_fetch() {
     # fetched and verified before: every file of its list must still be here with the same checksum (files added
     # here later, e.g. by the scorer, are not part of the transfer)
     sums_l=$(upb_fetch_sums "$dst") || sums_l=""
+    if [[ "$sums_l" != *$'\n'UPBSUM-END ]] || ! upb_fetch_list_ok "$(cat "$man")"; then
+      echo "fetch error: $arm/$name: its verified list $man is not a usable list, or the directory could not be read" >&2; return 2
+    fi
+    sums_l=${sums_l%$'\n'UPBSUM-END}                      # the marker is not a file: it must never match a line of the list
     rc=0; miss=$(upb_fetch_missing "$man" "$sums_l") || rc=$?
-    if [[ "$sums_l" == *$'\n'UPBSUM-END && "$rc" == 0 ]]; then return 0; fi
+    if [[ "$rc" == 0 ]]; then return 0; fi
     echo "fetch error: $arm/$name no longer equals its verified list $man (first differences: $miss)" >&2; return 2
   fi
   rc=0; ssh "${so[@]}" "$UPB_PEER_SSH" "test -s ~/upb-runtime/exp/nc1/$arm/$name/results.json" || rc=$?
@@ -54,10 +71,15 @@ upb_fetch() {
     sums_r=$(printf '%s\n' "$sums_r" | grep -aE '^(.?[0-9a-f]{64}  .+|UPBSUM-END)$') || sums_r=""
     sums_l=$(upb_fetch_sums "$dst") || sums_l=""
     if [[ "$sums_r" != *$'\n'UPBSUM-END || "$sums_l" != *$'\n'UPBSUM-END ]]; then echo "fetch error: $arm/$name: the list of checksums could not be computed on one side" >&2; return 2; fi
-    if ! printf '%s\n' "$sums_r" | grep -av '^UPBSUM-END$' > "$man.pending.$$"; then echo "fetch error: $arm/$name: its list could not be written" >&2; return 2; fi
-    rc=0; miss=$(upb_fetch_missing "$man.pending.$$" "$sums_l") || rc=$?
-    if [[ "$rc" != 0 ]]; then rm -f "$man.pending.$$"; echo "fetch error: $arm/$name is here but differs from the peer's (first differences: $(printf '%s' "$miss" | tr '\n' ' ')); it is left in place: set it aside by hand and fetch again" >&2; return 2; fi
-    if ! mv "$man.pending.$$" "$man"; then echo "fetch error: $arm/$name equals the peer's but its list could not be written" >&2; return 2; fi
+    sums_r=${sums_r%$'\n'UPBSUM-END}; sums_l=${sums_l%$'\n'UPBSUM-END}
+    why=$(upb_fetch_tree_problem "$dst") || true          # the same refusals as for a fresh transfer
+    if [[ -n "$why" ]] || ! upb_fetch_list_ok "$sums_r"; then
+      echo "fetch error: $arm/$name is here without a verified list and cannot get one (${why:-the list of the peer has a line that is not a plain checksum of a file})" >&2; return 2
+    fi
+    local pend; if ! pend=$(mktemp "$man.pending.XXXXXX") || ! printf '%s\n' "$sums_r" > "$pend"; then rm -f "${pend:-}"; echo "fetch error: $arm/$name: its list could not be written" >&2; return 2; fi
+    rc=0; miss=$(upb_fetch_missing "$pend" "$sums_l") || rc=$?
+    if [[ "$rc" != 0 ]]; then rm -f "$pend"; echo "fetch error: $arm/$name is here but differs from the peer's (first differences: $(printf '%s' "$miss" | tr '\n' ' ')); it is left in place: set it aside by hand and fetch again" >&2; return 2; fi
+    if ! mv "$pend" "$man"; then rm -f "$pend"; echo "fetch error: $arm/$name equals the peer's but its list could not be written" >&2; return 2; fi
     return 0
   fi
   if [[ "$rc" == 1 ]]; then return 1; fi

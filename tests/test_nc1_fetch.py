@@ -207,3 +207,49 @@ def test_a_fetched_directory_that_changed_afterwards_is_refused(tmp_path):
     assert "RC=2" in r.stdout and "no longer equals its verified list" in r.stderr
     (x / "A/g/a.wav").unlink()
     assert "RC=2" in fetch(tmp_path)[0].stdout
+
+
+# --- verification review of the fixes above (2026-12-13) -----------------------------------------------------------------
+def test_case_a_list_that_holds_only_the_end_marker_or_is_not_a_list_verifies_nothing(tmp_path):
+    """A list holding the marker line alone matched the marker of the local sums: a corrupted file passed."""
+    r, x = fetch(tmp_path)
+    assert "RC=0" in r.stdout
+    (x / "A/g/a.wav").write_bytes(b"corrupted")
+    good = (x / "A/g.fetch_manifest.sha256").read_text()
+    for bad in ("UPBSUM-END\n", "", "not a list\n", good.splitlines()[0] + "\n" if "results.json" not in good.splitlines()[0] else good.splitlines()[1] + "\n", good + "UPBSUM-END\n"):
+        (x / "A/g.fetch_manifest.sha256").write_text(bad)
+        r, _ = fetch(tmp_path, mode="unreachable")
+        assert "RC=2" in r.stdout, (bad[:40], r.stdout, r.stderr)
+    (x / "A/g.fetch_manifest.sha256").write_text(good)
+    assert "RC=2" in fetch(tmp_path, mode="unreachable")[0].stdout          # the right list still sees the corrupted file
+
+
+def test_case_a_directory_here_that_holds_only_part_of_the_peers_files_is_refused(tmp_path):
+    peer, x, _ = world(tmp_path)
+    (x / "A/g").mkdir(parents=True)
+    (x / "A/g/results.json").write_text((peer / "upb-runtime/exp/nc1/A/g/results.json").read_text())   # the same results file, the audio missing
+    r, x = fetch(tmp_path)
+    assert "RC=2" in r.stdout and "differs from the peer" in r.stderr and not (x / "A/g.fetch_manifest.sha256").exists()
+    assert not [p for p in (x / "A").iterdir() if ".pending." in p.name]
+
+
+def test_file_names_with_pattern_characters_are_compared_literally(tmp_path):
+    import shutil
+    peer, x, _ = world(tmp_path)
+    g = peer / "upb-runtime/exp/nc1/A/g"
+    (g / "a+b[0].wav").write_bytes(b"one"); (g / "a.b.wav").write_bytes(b"two")
+    shutil.copytree(g, x / "A/g")
+    assert "RC=0" in fetch(tmp_path)[0].stdout                              # a legacy copy equal to the peer's gets its list
+    (x / "A/g/a+b[0].wav").write_bytes(b"ONE")
+    assert "RC=2" in fetch(tmp_path, mode="unreachable")[0].stdout
+    (x / "A/g/a+b[0].wav").write_bytes(b"one"); (x / "A/g/axb.wav").write_bytes(b"two"); (x / "A/g/a.b.wav").unlink()   # "a.b" must not match "axb"
+    assert "RC=2" in fetch(tmp_path, mode="unreachable")[0].stdout
+
+
+def test_case_a_directory_here_without_a_list_is_refused_when_it_holds_a_link(tmp_path):
+    import shutil
+    peer, x, _ = world(tmp_path)
+    shutil.copytree(peer / "upb-runtime/exp/nc1/A/g", x / "A/g")
+    os.symlink("/nonexistent", x / "A/g/extra")
+    r, x = fetch(tmp_path)
+    assert "RC=2" in r.stdout and "links or special files" in r.stderr and not (x / "A/g.fetch_manifest.sha256").exists()
