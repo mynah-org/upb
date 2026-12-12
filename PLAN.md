@@ -66,6 +66,37 @@ Recommendation recorded for the owner's decision; nothing of it is queued beyond
 5. Reserve: about 20 GPU-hours unallocated, released only by a written trigger (e.g. `K0Lb` not replicating).
 The review's full ordered schedule with entry gates and stopping rules is in its section 4.
 
+## Engineering and measurement backlog from the independent reviews of 12-13 December (ordered; none started unless said)
+Sources: `reviews/20261213_architecture/`, `reviews/20261213_eos/`, `reviews/20261213_coordinator_outage/`,
+`reviews/20261213_prepublish/`, `reviews/20261213_dataset_receipt/`, `reviews/20261213_keeper/`.
+1. **Keeper to live** after one clean dry-run night and a focused look at the corrected cron wrapper (conditions in
+   `reviews/20261213_keeper/RECONCILIATION.md`). Then a worker-side alert for "pending work and no worker".
+2. **Deploy at an idle boundary, both workers**: the corrected `fetch.sh`, launcher guards, the 409-finding ledger
+   (changes the hash every gate checks: install, then a gate dry run). One 12-step smoke per worker after it.
+3. **Readouts as queue entries** (a CPU queue with dependencies) instead of side scripts in tmux; every readout
+   step writes a table for what it prints (the counts at the frame cap are in logs only today) and a FAILED marker
+   on any failed step; tables mirrored to the peer.
+4. **Stopping, measured properly BEFORE any intervention** (CPU and inference only): the anchor and the arms through
+   the same generation path on raw AND EMA weights; a metric set beyond "at the frame cap" (trailing non-speech,
+   duration ratio, truncation), calibrated on real speech with negative controls, in STIT. Then, in the review's
+   order of information per GPU-hour: stop-threshold calibration at inference; a cool-down at the end only;
+   continuing the parent's EMA (trainer change, review); an EOS anchor alone.
+5. **One pin and provenance record** per scoring and selection run: the files actually imported with their hashes,
+   one digest of the STIT tree used, the same on both workers (ledger D13-10, D13-11); no `current` link read at
+   run time.
+6. **Worker-side pre-registered branching** (`upb-branch-rule/1` as sketched by the architecture review): a
+   high-risk component — tests, mutation tests, independent review and a replay on finished collections before it
+   may release anything. Mechanical enough today: "replication by a joint count ≥ N with twins preserved" and
+   "stage 2 only if rules A and B are met in one arm"; NOT mechanical: the choice of the recipe a stage uses,
+   anything resting on an evaluator whose control failed.
+7. **Shell guards, launchers and the transfer helper as tested Python entry points** with thin shell shims: four
+   review rounds each found defects of the shell around the trainer, some introduced by the fixes.
+8. **Dose builder with receipt**: second review of its corrections, then the next real subset; a training run names
+   the receipt of its subset beside its donor receipt.
+9. **Pre-publication checker** (`tools/release/prepublish_check.py`): reviewed, findings not applied; advisory use
+   only until they are and a second look is done.
+10. **Selector tie band** (STIT, version 6) with its own review; version 5 is not the pin.
+
 ## P0 — keep the evidence chain intact (always)
 Ledger consistent; every result with its controls, coverage and evidence class; nothing VERIFIED without evidence.
 
