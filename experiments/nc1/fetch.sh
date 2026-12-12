@@ -12,10 +12,19 @@
 # directory could nest one copy inside the other (the move is now a rename(2), which fails on an existing
 # non-empty directory; the copy that lost is kept as .fetch_duplicate_*); links and special files were neither
 # compared nor safe (refused); a file name sha256sum has to escape (backslash, newline) is refused, not skipped.
+# Adversarial review of 2026-12-13: a directory already here with a results.json was taken as verified. It now is
+# only if it still equals its verified list; without a list the peer is asked (generated here = the peer lacks it).
 # No step can end a caller that runs with errexit, nounset or pipefail: every command that may fail is the
 # condition of an `if` or the left side of `||`, and no variable is read unset.
 upb_fetch_sums() {            # DIR -> sorted "sha256  ./path" lines of every file under DIR, then a marker line
   ( cd "$1" && bash -o pipefail -c 'find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum' && echo UPBSUM-END )
+}
+upb_fetch_missing() {         # LIST_FILE SUMS_TEXT -> 0 every line of the list is among the sums; 1 some are not (first three printed); 2 error
+  local out rc=0
+  out=$(grep -aFxv -f <(printf '%s\n' "$2") "$1") || rc=$?      # grep: 0 = lines selected (missing ones), 1 = none, 2 = error
+  if [[ "$rc" == 1 ]]; then return 0; fi
+  if [[ "$rc" == 0 ]]; then printf '%s\n' "$out" | head -3 | tr '\n' ' '; return 1; fi
+  return 2
 }
 upb_fetch() {
   local arm=${1:-} name=${2:-} dst tmp rc ps sums_r sums_l why so odd esc nl nr stamp
@@ -25,8 +34,32 @@ upb_fetch() {
   # names start with a letter or a digit: "..", "." and a leading "-" (an option for tar) are not names
   if ! [[ "$arm" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ && "$name" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then echo "refused: '$arm' / '$name' is not a plain name" >&2; return 2; fi
   dst="$X/$arm/$name"
-  if [[ -s "$dst/results.json" ]]; then return 0; fi
+  local man="$X/$arm/$name.fetch_manifest.sha256" here=0 miss
+  if [[ -s "$dst/results.json" ]]; then here=1; fi
+  if (( here )) && [[ -s "$man" ]]; then
+    # fetched and verified before: every file of its list must still be here with the same checksum (files added
+    # here later, e.g. by the scorer, are not part of the transfer)
+    sums_l=$(upb_fetch_sums "$dst") || sums_l=""
+    rc=0; miss=$(upb_fetch_missing "$man" "$sums_l") || rc=$?
+    if [[ "$sums_l" == *$'\n'UPBSUM-END && "$rc" == 0 ]]; then return 0; fi
+    echo "fetch error: $arm/$name no longer equals its verified list $man (first differences: $miss)" >&2; return 2
+  fi
   rc=0; ssh "${so[@]}" "$UPB_PEER_SSH" "test -s ~/upb-runtime/exp/nc1/$arm/$name/results.json" || rc=$?
+  if (( here )); then
+    # here without a verified list: generated here (the peer does not have it), or a transfer from before the lists
+    # existed, or an interrupted one. Only the peer can tell; an unreachable peer is not a yes.
+    if [[ "$rc" == 1 ]]; then return 0; fi
+    if [[ "$rc" != 0 ]]; then echo "fetch error: $arm/$name is here without a verified list and the peer cannot be asked (ssh exit $rc)" >&2; return 2; fi
+    sums_r=$(ssh "${so[@]}" "$UPB_PEER_SSH" "cd ~/upb-runtime/exp/nc1/$arm/$name && bash -o pipefail -c 'find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum' && echo UPBSUM-END") || sums_r=""
+    sums_r=$(printf '%s\n' "$sums_r" | grep -aE '^(.?[0-9a-f]{64}  .+|UPBSUM-END)$') || sums_r=""
+    sums_l=$(upb_fetch_sums "$dst") || sums_l=""
+    if [[ "$sums_r" != *$'\n'UPBSUM-END || "$sums_l" != *$'\n'UPBSUM-END ]]; then echo "fetch error: $arm/$name: the list of checksums could not be computed on one side" >&2; return 2; fi
+    if ! printf '%s\n' "$sums_r" | grep -av '^UPBSUM-END$' > "$man.pending.$$"; then echo "fetch error: $arm/$name: its list could not be written" >&2; return 2; fi
+    rc=0; miss=$(upb_fetch_missing "$man.pending.$$" "$sums_l") || rc=$?
+    if [[ "$rc" != 0 ]]; then rm -f "$man.pending.$$"; echo "fetch error: $arm/$name is here but differs from the peer's (first differences: $(printf '%s' "$miss" | tr '\n' ' ')); it is left in place: set it aside by hand and fetch again" >&2; return 2; fi
+    if ! mv "$man.pending.$$" "$man"; then echo "fetch error: $arm/$name equals the peer's but its list could not be written" >&2; return 2; fi
+    return 0
+  fi
   if [[ "$rc" == 1 ]]; then return 1; fi
   if [[ "$rc" != 0 ]]; then echo "fetch error: the peer could not be asked about $arm/$name (ssh exit $rc)" >&2; return 2; fi
   if ! mkdir -p "$X/$arm" || ! tmp=$(mktemp -d "$X/$arm/.fetch_$name.XXXXXX"); then echo "fetch error: no temporary directory under $X/$arm" >&2; return 2; fi

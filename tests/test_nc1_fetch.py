@@ -169,3 +169,41 @@ def test_a_dangling_link_in_place_of_the_destination_is_set_aside(tmp_path):
     (x / "A").mkdir(); os.symlink(str(tmp_path / "nowhere"), x / "A/g")
     r, x = fetch(tmp_path)
     assert "RC=0" in r.stdout and (x / "A/g/results.json").is_file() and not (x / "A/g").is_symlink(), r.stdout + r.stderr
+
+
+# --- independent adversarial review of 2026-12-13 (U-22) ---------------------------------------------------------------
+def test_case_a_directory_already_here_is_not_verified_by_its_results_file_alone(tmp_path):
+    """The reviewer's probe: a directory holding only an INCOMPLETE results.json, no list, peer unreachable -> 0."""
+    peer, x, _ = world(tmp_path)
+    (x / "A/g").mkdir(parents=True); (x / "A/g/results.json").write_text('{"status": "INCOMPLETE"}')
+    r, x = fetch(tmp_path, mode="unreachable")
+    assert "RC=2" in r.stdout and "without a verified list" in r.stderr, r.stdout + r.stderr
+    r, x = fetch(tmp_path)                                                   # the peer answers: this is not its directory
+    assert "RC=2" in r.stdout and "differs from the peer" in r.stderr and (x / "A/g/results.json").read_text() == '{"status": "INCOMPLETE"}'
+    assert not (x / "A/g.fetch_manifest.sha256").exists()
+
+
+def test_a_directory_generated_here_or_equal_to_the_peer_is_accepted_and_a_legacy_one_gets_its_list(tmp_path):
+    peer, x, _ = world(tmp_path)
+    (x / "A/local_gen").mkdir(parents=True); (x / "A/local_gen/results.json").write_text("{}")
+    r, x = fetch(tmp_path, name="local_gen")                                 # the peer does not have it: generated here
+    assert "RC=0" in r.stdout and not (x / "A/local_gen.fetch_manifest.sha256").exists()
+    import shutil
+    shutil.copytree(peer / "upb-runtime/exp/nc1/A/g", x / "A/g")             # a transfer from before the lists existed
+    (x / "A/g/probe_input.json").write_text("{}")                            # plus a file the scorer added here
+    r, x = fetch(tmp_path)
+    assert "RC=0" in r.stdout and len((x / "A/g.fetch_manifest.sha256").read_text().splitlines()) == 3, r.stdout + r.stderr
+    r, x = fetch(tmp_path, mode="unreachable")                               # with its list it needs the peer no more
+    assert "RC=0" in r.stdout
+
+
+def test_a_fetched_directory_that_changed_afterwards_is_refused(tmp_path):
+    r, x = fetch(tmp_path)
+    assert "RC=0" in r.stdout
+    (x / "A/g/extra_from_the_scorer.json").write_text("{}")
+    assert "RC=0" in fetch(tmp_path, mode="unreachable")[0].stdout          # added files are not part of the transfer
+    (x / "A/g/a.wav").write_bytes(b"\xff" + (x / "A/g/a.wav").read_bytes()[1:])
+    r, x = fetch(tmp_path, mode="unreachable")
+    assert "RC=2" in r.stdout and "no longer equals its verified list" in r.stderr
+    (x / "A/g/a.wav").unlink()
+    assert "RC=2" in fetch(tmp_path)[0].stdout
