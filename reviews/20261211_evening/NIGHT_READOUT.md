@@ -1162,3 +1162,44 @@ wrong, and are withdrawn or restated. The reviewer's figures below were recomput
 Next objective arm, by the review's ranking of information per GPU-hour (none is queued; `K0L` is read first):
 plain supervision with targeted oversampling of the new segments and their twins (no contrast term); then a
 two-sided detached local margin; then the pre-registered teacher-capped contrast.
+
+## 31. `K0s` and `K0L`: the stabilised bundle and plain supervision at 2,000 steps (collection c6, 21:23 UTC; one seed each)
+Tables: `reviews/20261212_nc1/tables/c6_*`. Rules: `docs/SUPERVISED_TRACK.md` sections 12 and 13. Preservation
+panels of both arms: generated, scoring in progress (the rules that need them are marked PENDING).
+| | joint zˤ (150) | calibrated | marked | decoded z | plain z (24) | plain h decoded h (31) | q judged q (110) | plain k judged q (16) | joint sˤ (57) | at the cap zˤ / sˤ / ħ panels |
+|---|---|---|---|---|---|---|---|---|---|---|
+| real speech | 121 | 132 | 139 | 130 | 24 | 22 | 108 (0.982) | 0 | 39 | — |
+| parent | 31 | 30 | 38 | 116 | 18 | 17 | 2 (0.018) | 0 | 8 | — |
+| twin-term arm, seed 1 | 112 | 125 | 142 | 117 | 23 | 0 | 40 (0.364) | 1 | 29 | 0-2 |
+| `K0` (1,000 steps) | 85 | 103 | 105 | 120 | 21 | 21 | 25 (0.227) | 0 | 14 | 33 / 4 / 15 |
+| `K0b` (1,000 steps, seed 2) | 72 | 87 | 89 | 129 | 24 | 20 | 29 (0.264) | 2 | 16 | 3 / 0 / 0 |
+| `K0s` (stabilised bundle) | **40** | 45 | 47 | 130 | 24 | 22 | 6 (0.055) | 2 | 12 | 10 / 3 / 2 |
+| **`K0L` (2,000 steps)** | **108** | 117 | 121 | 134 | 23 | 21 | **58 (0.527)** | 0 | 23 | **0 / 0 / 0** |
+
+### 31.1 `K0L` by the rules of section 13
+1. Joint zˤ ≥ 100 at 2,000 steps: **MET (108)** — in this seed plain supervision ACQUIRES the emphatics given the
+   exposure; the gap of `K0` to the twin-term arm was exposure. sˤ follows (joint 23 of 57 against 14; the
+   twin-term arm 29, real speech 39): still under the twin-term arm.
+2. Plain twins: **PRESERVED** (h 21 of 31, z 23 of 24).
+3. q judged q: **0.527** of 110 (`K0` 0.227; the twin-term arm 0.364) with plain k judged q 0 of 16 — q is
+   exposure-limited too. The 16-token twin count is too small to decide a false alarm: the full q panel (73 plain
+   k) was not generated for `K0L` and is queued.
+4. Stopping on the Kabyle panels: **0 of 304** (`K0` 52) — the opposite of the prediction. Preservation panel: PENDING.
+Predictions: (i) joint zˤ reaches 100 — HELD; (ii) twins preserved — HELD; (iii) q above 0.30 — HELD;
+(iv) stopping worse than `K0`'s — FAILED on the Kabyle panels (better), PENDING on the preservation panel.
+One seed. By section 13 the default recipe of Track S is then plain supervision; that statement waits for the
+second seed (`K0Lb`, pre-registered in section 13.1) and for the preservation panel.
+
+### 31.2 `K0s` by the rules of section 12
+1. Stopping (preservation panel): PENDING. On the Kabyle panels 15 of 304 at the cap (`K0` 52, `K0b` 3, `K0L` 0).
+2. Acquisition kept (joint zˤ ≥ 100): **NOT met (40; the parent reads 31)** — but the rule's premise ("as `K0` must
+   show first") did not hold either (`K0` 85). The bundle loses even the partial acquisition of `K0` and q
+   entirely (0.055): at 1,000 steps it is too conservative. Which of its three parts does it (the lower encoder
+   rate is the first suspect) is NOT separated.
+3. Parent languages: PENDING.
+Predictions: (i) stopping improves against `K0` — on the Kabyle panels yes against `K0`, no against `K0b` / `K0L`,
+which stop better without the bundle; (ii) emphatics acquired with a lower joint count — FAILED (not acquired);
+(iii) PENDING.
+Reading: the stopping regression that motivated the bundle is not reproduced by the two later plain arms, and the
+bundle's cost is the acquisition itself. No ablation of the bundle is funded until a plain arm shows a stopping
+problem again.

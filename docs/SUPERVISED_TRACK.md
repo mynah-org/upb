@@ -327,3 +327,26 @@ against `K0`'s 0.23 (reported; ≥ 0.36, the twin-term arm's level, would say q 
 reported — more steps are expected to make stopping WORSE, which is the cost to weigh.
 Predictions: (i) joint zˤ reaches 100; (ii) twins preserved; (iii) q rises above 0.30; (iv) stopping is worse than
 `K0`'s.
+
+### 13.1 `K0Lb`: second seed of `K0L`, and the full q panel of `K0L` (pre-registered 2026-12-12 21:50 UTC, after `K0L`'s Kabyle panels were read, before its preservation panel)
+`K0L` met rule 1 in one seed (joint zˤ 108; readout section 31). One seed is not a finding. `K0Lb` = `K0L` with
+seed 20261210 and nothing else changed (plain objective, 2,000 steps, the same rows; trainer revision 6 with its
+options off, stage `R6P`). Readouts: zˤ, sˤ, ħ panels, the FULL q panel (73 plain k), the preservation panel; and
+the full q panel of `K0L` itself (generation only, no training). About 0.9 GPU-hours together.
+Rules (the thresholds of section 13, unchanged):
+1. **Replication**: joint zˤ ≥ 100 in `K0Lb` → plain supervision at 2,000 steps ACQUIRES the emphatics in two
+   seeds and is the default recipe of Track S; 86-99 → PARTIAL in one seed of two, the statement of section 31
+   stays "one seed"; ≤ 85 → NOT replicated.
+2. **Twins**: plain h ≥ 12 of 31, plain z ≥ 20 of 24; on the full q panel plain k decoded k ≥ 45 of 73 and plain k
+   judged q ≤ 4 of 73 (the bars of `docs/OBJECTIVE_R6.md` section 5, so that plain supervision is read by the
+   same rule as the contrast arms), in both `K0L` and `K0Lb`.
+3. **q**: judged q on the full panel (434) with the false alarm beside it, d' reported; ≥ 0.32 with rule 2 met →
+   plain supervision meets the acquisition bar that neither revision-6 arm met together with its twin rules.
+4. **Stopping and parent languages**: at the cap per panel and per parent language; a calibrated parent language
+   worse than the anchor by more than 0.05 = DEGRADED; more than 2 at the cap above the anchor in a calibrated
+   language = stopping regressed.
+Predictions: (i) joint zˤ ≥ 100 again; (ii) twins preserved on every panel; (iii) q ≥ 0.32 on the full panel with
+plain k judged q ≤ 4; (iv) no parent language degraded; stopping on the preservation panel worse than the
+anchor's (as in every continuation so far) but under `K0`'s 22 of 188.
+If rules 1-3 hold in both seeds, the next step of Track S is the G2 design (`PLAN.md`, S6) with plain supervision,
+reviewed before it runs; no contrast term enters Track S without the matched comparison of section 9.
