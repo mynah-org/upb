@@ -1,0 +1,228 @@
+{
+ "schema": "upb-flac-pilot/1",
+ "made_at": "2026-12-12T09:26:09Z",
+ "soundfile": "0.14.0",
+ "libsndfile": "1.2.2",
+ "trees": {
+  "~/disk/mix/nl_yg2": {
+   "wav_files_seen": 394322,
+   "sampled": 300,
+   "subtypes": {
+    "PCM_16": 300
+   },
+   "rates": {
+    "16000": 300
+   },
+   "channels": {
+    "1": 300
+   },
+   "converted": 300,
+   "identical": 300,
+   "not_identical": [],
+   "not_convertible": 0,
+   "unreadable": 0,
+   "header_inconsistent": 0,
+   "wav_bytes": 37426962,
+   "flac_bytes": 21549004,
+   "encode_cpu_s": 0.21196375999999872,
+   "decode_cpu_s": 0.15326395199999965,
+   "audio_seconds": 1169.1800624999994,
+   "flac_over_wav": 0.5758,
+   "encode_cpu_s_per_gib_wav": 6.1,
+   "decode_cpu_s_per_gib_wav": 4.4
+  },
+  "~/disk/mix/es_d2": {
+   "wav_files_seen": 107698,
+   "sampled": 300,
+   "subtypes": {
+    "PCM_16": 300
+   },
+   "rates": {
+    "16000": 300
+   },
+   "channels": {
+    "1": 300
+   },
+   "converted": 300,
+   "identical": 300,
+   "not_identical": [],
+   "not_convertible": 0,
+   "unreadable": 0,
+   "header_inconsistent": 0,
+   "wav_bytes": 81785138,
+   "flac_bytes": 45089227,
+   "encode_cpu_s": 0.44745115200000307,
+   "decode_cpu_s": 0.3313104639999953,
+   "audio_seconds": 2555.373062499999,
+   "flac_over_wav": 0.5513,
+   "encode_cpu_s_per_gib_wav": 5.9,
+   "decode_cpu_s_per_gib_wav": 4.3
+  },
+  "~/disk/ft-audio/ar_a2": {
+   "wav_files_seen": 236974,
+   "sampled": 300,
+   "subtypes": {
+    "FLOAT": 300
+   },
+   "rates": {
+    "16000": 300
+   },
+   "channels": {
+    "1": 300
+   },
+   "converted": 0,
+   "identical": 0,
+   "not_identical": [],
+   "not_convertible": 300,
+   "unreadable": 0,
+   "header_inconsistent": 0,
+   "wav_bytes": 0,
+   "flac_bytes": 0,
+   "encode_cpu_s": 0.0,
+   "decode_cpu_s": 0.0,
+   "audio_seconds": 0.0
+  },
+  "~/itsnap/dev/shm/mix": {
+   "wav_files_seen": 69033,
+   "sampled": 300,
+   "subtypes": {
+    "PCM_16": 300
+   },
+   "rates": {
+    "16000": 300
+   },
+   "channels": {
+    "1": 300
+   },
+   "converted": 300,
+   "identical": 300,
+   "not_identical": [],
+   "not_convertible": 0,
+   "unreadable": 0,
+   "header_inconsistent": 0,
+   "wav_bytes": 89534590,
+   "flac_bytes": 53038156,
+   "encode_cpu_s": 0.4789378400000017,
+   "decode_cpu_s": 0.3562375199999952,
+   "audio_seconds": 2797.5434374999986,
+   "flac_over_wav": 0.5924,
+   "encode_cpu_s_per_gib_wav": 5.7,
+   "decode_cpu_s_per_gib_wav": 4.3
+  },
+  "~/fable-upb-staging/regression/upb_native_r9/runs": {
+   "wav_files_seen": 103208,
+   "sampled": 300,
+   "subtypes": {
+    "PCM_16": 300
+   },
+   "rates": {
+    "24000": 300
+   },
+   "channels": {
+    "1": 300
+   },
+   "converted": 300,
+   "identical": 300,
+   "not_identical": [],
+   "not_convertible": 0,
+   "unreadable": 0,
+   "header_inconsistent": 0,
+   "wav_bytes": 83940240,
+   "flac_bytes": 26791082,
+   "encode_cpu_s": 0.42566752000000196,
+   "decode_cpu_s": 0.32664643199999865,
+   "audio_seconds": 1748.4800000000014,
+   "flac_over_wav": 0.3192,
+   "encode_cpu_s_per_gib_wav": 5.4,
+   "decode_cpu_s_per_gib_wav": 4.2
+  },
+  "~/upb-remote-evacuation-20261129/worker-runtime/dgx2/runs": {
+   "wav_files_seen": 180422,
+   "sampled": 300,
+   "subtypes": {
+    "PCM_16": 300
+   },
+   "rates": {
+    "24000": 300
+   },
+   "channels": {
+    "1": 300
+   },
+   "converted": 300,
+   "identical": 300,
+   "not_identical": [],
+   "not_convertible": 0,
+   "unreadable": 0,
+   "header_inconsistent": 0,
+   "wav_bytes": 69613200,
+   "flac_bytes": 27120987,
+   "encode_cpu_s": 0.36436884800000424,
+   "decode_cpu_s": 0.2706761120000003,
+   "audio_seconds": 1450.0,
+   "flac_over_wav": 0.3896,
+   "encode_cpu_s_per_gib_wav": 5.6,
+   "decode_cpu_s_per_gib_wav": 4.2
+  },
+  "~/frankenstein-lab/phon/recipe_africa": {
+   "wav_files_seen": 49180,
+   "sampled": 300,
+   "subtypes": {
+    "PCM_16": 236,
+    "FLOAT": 64
+   },
+   "rates": {
+    "24000": 1,
+    "16000": 66,
+    "44100": 1,
+    "48000": 11,
+    "32000": 221
+   },
+   "channels": {
+    "1": 300
+   },
+   "converted": 236,
+   "identical": 236,
+   "not_identical": [],
+   "not_convertible": 64,
+   "unreadable": 0,
+   "header_inconsistent": 0,
+   "wav_bytes": 89449360,
+   "flac_bytes": 28426192,
+   "encode_cpu_s": 0.4505543360000024,
+   "decode_cpu_s": 0.33586387200000534,
+   "audio_seconds": 1382.5050612244897,
+   "flac_over_wav": 0.3178,
+   "encode_cpu_s_per_gib_wav": 5.4,
+   "decode_cpu_s_per_gib_wav": 4.0
+  },
+  "~/frankenstein-lab/phon/v3_060": {
+   "wav_files_seen": 46289,
+   "sampled": 300,
+   "subtypes": {
+    "PCM_16": 297,
+    "FLOAT": 3
+   },
+   "rates": {
+    "24000": 297,
+    "16000": 3
+   },
+   "channels": {
+    "1": 300
+   },
+   "converted": 297,
+   "identical": 297,
+   "not_identical": [],
+   "not_convertible": 3,
+   "unreadable": 0,
+   "header_inconsistent": 0,
+   "wav_bytes": 131177868,
+   "flac_bytes": 41286971,
+   "encode_cpu_s": 0.6591807839999966,
+   "decode_cpu_s": 0.4945125440000089,
+   "audio_seconds": 2732.599999999997,
+   "flac_over_wav": 0.3147,
+   "encode_cpu_s_per_gib_wav": 5.4,
+   "decode_cpu_s_per_gib_wav": 4.0
+  }
+ }
+}
