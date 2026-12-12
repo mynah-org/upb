@@ -62,9 +62,11 @@ of the evaluation panel is in any training subset).
 | R3 | 3 h | random | dose |
 | R10 | 10 h | random | dose (run only if R3 is clearly better than R1 at 1,000 steps: sequential rule) |
 | X | as the best of the above | + revision-6 terms or the old twin term | is the extra objective needed? (only after its own pilot passed) |
-Matched: seed, steps, learning-rate schedule, batch composition (replay exposure is IDENTICAL across arms: same
-replay rows drawn), evaluation panels. Unique hours and repeated exposure are reported separately: 1,000 steps draw
-4,000 new-speech rows, i.e. about 5.5 passes over 1 h, 1.8 over 3 h, 0.55 over 10 h.
+Matched: seed, steps, learning-rate schedule, evaluation panels. **CORRECTED after the review (section 10)**: the
+replay rows drawn are NOT identical across arms with the trainer as it is (donor and replay draws share one random
+stream), and the exposure figures first written here were wrong by a factor of three — the French recordings
+average 14.9 s (242 rows per hour), so 4,000 new-speech draws are about 16.5 passes over 1 h, 5.5 over 3 h and
+1.65 over 10 h.
 Readouts at 250 / 500 / 1,000 steps: French phone error rate against the real-speech floor of the same recogniser
 (60 held-out sentences, two seeds); the seven parent languages on the preservation panel (188 generations) with
 generations at the cap; plain-twin and Kabyle panels are not relevant here. After the best arm is known: speaker
@@ -148,3 +150,50 @@ them their own modifier and the audio is real; (ii) plain h and plain z are pres
 the seen arm; (iv) stopping regresses as in every continuation — it is not the twin term's doing.
 Whatever the outcome it is the baseline every objective of Track C must beat in a matched run before it enters
 Track S.
+
+## 10. Independent review (Neon, high effort, 2026-12-12) and what changes
+Full text and prompt: `reviews/20261212_track_s/`; every finding with its disposition: `RECONCILIATION.md` there.
+The reviewer read the trainer and the records; it ran nothing. Agreement is not validation.
+**Its verdict on the diagnosis**: yes — no plain supervised acquisition run existed on the UPB-native anchor while
+weeks went into held-out composition; and the anchor itself was never validated as an ordinary TTS beyond a weak
+recogniser. **Its limit on the hypothesis**: the legacy record supports "1-3 h may suffice for languages close to
+those already in the model", not for distant ones — every legacy language with 4-8 h except English kept a large
+gap to its real-speech floor (pt +0.08, ko +0.20, am +0.17, zu +0.15 in word error rate), and cloned voices were
+much worse than native ones even at 10-20 h.
+Accepted changes to this document:
+1. **Order of experiments** (replaces the order of section 4): `K0` (section 9, running) → `S0` replay-only
+   (does the recipe itself drift or break stopping?) → French `R1` → one conditional arm (a stabilised recipe if
+   stopping regressed; `R3` if `R1` fails; a smaller dose or a distant language if `R1` already passes). Coverage
+   selection (`P1`) is tested only where a CPU check shows headroom (random 1 h may already cover the diphones).
+2. **Recipe facts verified in the code** (they hold for every acquisition arm so far, twin term or not):
+   the EMA restarts on a fork — the decay at step 1 is 2/11, so the arm's EMA forgets the parent's EMA at once and
+   averages only its own last steps (decay 0.965 at step 250, 0.991 at step 1,000); the learning rate is constant
+   (no cool-down) by default; the encoder's shared parameters train at 20 times the backbone's rate; donor and
+   replay draws share one random stream. `K0` keeps all of this on purpose (matched to the seen arm). A
+   **stabilised recipe** — cool-down (`--lr-min-ratio 0.1`), lower encoder rate, the replay anchor
+   (`--anchor-z-weight`, `--anchor-eos-weight`), history noise — is a general continual-learning tool, belongs to
+   Track S, and is tested as its own arm against `K0` / `S0`, not mixed into them. The EMA restart needs a trainer
+   change (a new revision) and is recorded in the ledger.
+3. **French pilot design**: a reader cap (20-25 readers with about 10 utterances each, so every row has a prompt
+   from another utterance of its reader), rows longer than 20 s counted before launch, checkpoints at 250 / 333 /
+   500 / 750 / 1,000 so that equal PASSES can be compared (R1 at 333 against R3 at 1,000) beside equal compute.
+4. **Rules**: at least 100 held-out sentences and a paired bootstrap; a per-phone reading of the sounds new to the
+   model (front rounded vowels, uvular fricative, nasal vowels), not only the overall error rate; stopping judged
+   PER LANGUAGE; retention compared with the previous generation AND with G1 (no ratchet); a language whose
+   real-speech floor on the recogniser exceeds 0.30 is UNCALIBRATED, never "at the floor" (hi, xh, yo today);
+   selection is claimed only on a paired interval plus a practical margin, confirmed on a second seed of both arms.
+5. **Gates added to section 6**: cross-lingual voice cloning in both directions; per-phone confusion of new
+   sounds; cumulative drift against G1; trailing silence and duration ratio below the cap; a fail-closed evaluator
+   calibration gate; automated leakage and licence checks per manifest; a null-language sanity check. Retention is
+   tested in two tiers: teacher-forced dev losses and a small canary panel for every arm, the full paired panel
+   once per promoted generation.
+6. **Before a generation is built on G1**: the anchor audit the review asks for — the legacy line's word-error
+   recogniser on the seven languages (the present phone recogniser is blind on three), speaker similarity, trailing
+   silence, a short listening pack — and the open defect of yo stopping. The matched panel against Mixed23 and
+   generation 0 is the first part of it (running).
+7. **Track C's corrected objective stays in Track C** until plain supervision is shown to fail on a real contrast
+   AND the corrected objective beats it on target recall and twin false alarms without costs. A composition probe
+   (inference only) is run once on every promoted generation.
+Not accepted as written: none rejected; two are deferred with reasons in the reconciliation (a benchmark of the
+feature encoder against the legacy tokenizer under supervised expansion; a versioned G2P contract across
+languages) — both are real gaps, neither fits the remaining budget of this authorisation.
