@@ -313,3 +313,17 @@ evaluation or development sentence (checked). The curves of section 11.2 are SUP
 `reviews/20261212_track_s/selection_curves_fr_v2.json` (corrected selector, held-out texts excluded as well as
 readers): same conclusions — at one hour, context types random 1,143 / breadth 1,703 / depth 1,531; contexts with
 five examples 637 / 696 / 828; three random hours 865.
+
+## 13. `K0L`: plain supervision with twice the steps (pre-registered 2026-12-12 18:10 UTC, after `K0`, before `K0b` / `K0s` are read)
+`K0` acquired the emphatics PARTIALLY in 1,000 steps (joint zˤ 85: the base as good as with the twin term, the
+marking lower), and cycle NC1 showed that q and the emphatics both grow with exposure (C_A: 110 → 130 with 1,000
+more steps). `K0L` = `K0` with `--steps 2000` (same rows, seed, rates; no twin term): is the gap to the twin-term
+arm a matter of exposure? About 0.5 GPU-hours with its readouts.
+Rules: (1) joint zˤ ≥ 100 at 2,000 steps → plain supervision ACQUIRES the emphatics given the exposure, and the twin
+term is not needed for them (the default recipe of Track S is then plain); 86-99 → still PARTIAL; ≤ 85 → more
+steps do not help. (2) plain h decoded h ≥ 12 of 31 and plain z ≥ 20 of 24 (twins stay preserved). (3) q judged q
+against `K0`'s 0.23 (reported; ≥ 0.36, the twin-term arm's level, would say q is exposure-limited too).
+(4) generations at the cap on the Kabyle panels and the preservation panel against `K0`'s (33 of 146; 22 of 188):
+reported — more steps are expected to make stopping WORSE, which is the cost to weigh.
+Predictions: (i) joint zˤ reaches 100; (ii) twins preserved; (iii) q rises above 0.30; (iv) stopping is worse than
+`K0`'s.
