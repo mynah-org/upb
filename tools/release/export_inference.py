@@ -35,13 +35,17 @@ def main(a):
     ema = ck.get("ema") or {}
     model = {k[len("model."):]: v for k, v in ema.items() if k.startswith("model.")}
     cpe = {k[len("cpe."):]: v for k, v in ema.items() if k.startswith("cpe.")}
-    if set(model) != set(ck["model"]) or set(cpe) != set(ck["cpe"]) or len(model) + len(cpe) != len(ema):
-        print(f"refused: the EMA entries do not cover the model and the encoder exactly ({len(model)}/{len(ck['model'])}, {len(cpe)}/{len(ck['cpe'])}, {len(ema)})", file=sys.stderr); return 3
+    # the EMA holds the trained tensors; what it does not hold (fixed buffers) is taken from the raw state, as the
+    # reference evaluator does with --weights ema, and is named in EXPORT.json
+    not_in_ema = sorted(set(ck["model"]) - set(model))
+    if set(model) - set(ck["model"]) or set(cpe) != set(ck["cpe"]) or len(model) + len(cpe) != len(ema) or len(not_in_ema) > 16:
+        print(f"refused: unexpected EMA layout ({len(model)}/{len(ck['model'])}, {len(cpe)}/{len(ck['cpe'])}, {len(ema)})", file=sys.stderr); return 3
+    model = {k: (model[k] if k in model else ck["model"][k]) for k in ck["model"]}
     os.makedirs(out)
     flat = {f"model.{k}": v.contiguous() for k, v in model.items()} | {f"cpe.{k}": v.contiguous() for k, v in cpe.items()}
     save_file(flat, os.path.join(out, "model.safetensors"), metadata={"format": "upb-native-inference/1", "weights": "ema"})
     back = load_file(os.path.join(out, "model.safetensors"))
-    bad = [k for k in flat if not torch.equal(back[k], ema[k])]
+    bad = [k for k in flat if not torch.equal(back[k], ema[k] if k in ema else ck["model"][k[len("model."):]])]
     if bad or set(back) != set(flat):
         print(f"export differs from the anchor's EMA: {bad[:5]}", file=sys.stderr); return 4
     json.dump(ck["cpe_config"], open(os.path.join(out, "cpe_config.json"), "w"), indent=1, ensure_ascii=False, default=str)
@@ -54,7 +58,7 @@ def main(a):
     rep = {"schema": "upb-inference-export/1", "source": {"path": src, "sha256": src_sha, "step": int(ck["step"])}, "arm": ck["cpe_config"].get("arm"),
            "languages": ck["cpe_config"].get("languages"), "weights": "ema", "tensors": {"backbone": len(model), "encoder": len(cpe)},
            "parameters": {"backbone": sum(v.numel() for v in model.values()), "encoder": sum(v.numel() for v in cpe.values())},
-           "verified_equal_to_anchor_ema": True, "training": {k: cfg.get(k) for k in ("steps", "batch_size", "seed", "train_rows", "rows_by_language", "model_sha256", "tokenizer_sha256", "train_manifest_sha256", "feature_version", "contract_revision", "recipe")},
+           "verified_equal_to_anchor_ema": True, "tensors_without_ema_taken_from_raw": not_in_ema, "training": {k: cfg.get(k) for k in ("steps", "batch_size", "seed", "train_rows", "rows_by_language", "model_sha256", "tokenizer_sha256", "train_manifest_sha256", "feature_version", "contract_revision", "recipe")},
            "sources": cfg.get("sources"),
            "files": {f: {"bytes": os.path.getsize(os.path.join(out, f)), "sha256": sha256(os.path.join(out, f))} for f in ("model.safetensors", "cpe_config.json", "inference.pt")}}
     json.dump(rep, open(os.path.join(out, "EXPORT.json"), "w"), indent=1, ensure_ascii=False, default=str)

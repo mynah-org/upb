@@ -40,6 +40,11 @@ step() {
             CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_chimera.py" "$BB" "$ENC" "$X/$ARM/chimera.pt" ;;
     modscale) ARM=$1; CK=$2; ROW=$3; SC=$4; mkdir -p "$X/$ARM"   # diagnostic: one modifier vector scaled (CPU)
             CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_modscale.py" "$CK" "$X/$ARM/chimera.pt" "$ROW" "$SC" ;;
+    export-parity) ARM=$1; ANCHOR=$2; EXPORT=$3; PAN=$4; D="$X/$ARM"; mkdir -p "$D"   # the inference export must generate what the anchor's EMA generates
+            head -n 12 "$PAN" > "$D/panel12.jsonl"
+            UPB_STAGE_ESTIMATE_H=0.05 UPB_EVAL_UPBN_REV=16ceef2 bash "$S/run_generate.sh" "$D/gen_anchor_ema" "$ANCHOR" "$D/panel12.jsonl" "$CFG" --weights ema
+            UPB_STAGE_ESTIMATE_H=0.05 UPB_EVAL_UPBN_REV=16ceef2 bash "$S/run_generate.sh" "$D/gen_export" "$EXPORT" "$D/panel12.jsonl" "$CFG"
+            "$UPB_PY" "$S/validation/compare_audio.py" "$D/gen_export" "$D/gen_anchor_ema" "$D/parity.json" --require-identical ;;
     cleanup) ARM=$1; "$UPB_PY" "$S/validation/cleanup.py" "$X/$ARM" "$X/$ARM/cleanup.json" ;;
     *) echo "unknown step $STEP" >&2; return 2 ;;
   esac
