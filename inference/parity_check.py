@@ -20,8 +20,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from upb_tts import UPBTTS  # noqa: E402
 
 
-def pcm16(x):
-    return np.clip(np.round(np.asarray(x, dtype=np.float64) * 32768.0), -32768, 32767).astype(np.int16)
+def pcm16(x, sr=24000):
+    """The 16-bit samples the evaluator's writer produces for this float waveform (same library call, read back)."""
+    import io
+    buf = io.BytesIO()
+    sf.write(buf, np.asarray(x, dtype="float32"), sr, format="WAV")
+    buf.seek(0)
+    return sf.read(buf, dtype="int16")[0]
 
 
 def main(a):
@@ -55,7 +60,7 @@ def main(a):
             wav, info = tts.synthesize(r["ipa"], voice, r.get("requested_lang"), cfg=float(r["condition"].rsplit("cfg", 1)[1]), temp=float(eff["temp"]),
                                        seed=int(r["seed"]), max_frames=int(eff["max_frames"]), eos_threshold=float(eff["eos_threshold"]), eos_countdown=int(eff["eos_countdown"]))
             ref, sr = sf.read(str(gen / r["wav_file"]), dtype="int16")
-            mine = pcm16(wav)
+            mine = pcm16(wav, tts.sr)
             same_len = len(ref) == len(mine)
             rows_out.append({"file": r["wav_file"], "frames": info["frames"], "evaluator_frames": r["frames"], "same_length": same_len,
                              "identical_pcm16": bool(same_len and np.array_equal(ref, mine)),
