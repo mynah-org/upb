@@ -149,4 +149,4 @@ Measured unit sizes: full acquisition checkpoint 4.7 GiB (optimizer 2.3, raw 1.2
 3. Stopping: refit or joint training of the stop head inside the acquisition, judged by the completion control set.
 4. Only then a consolidation candidate: one model, all panels, retention, identity, voices, listening.
 The evidence, the proposed design and its GPU and storage cost are presented to the owner before item 2 or any
-larger run; the cumulative authorisation stands at 80 GPU-hours (about 62-66 used).
+larger run; the cumulative authorisation stands at 80 GPU-hours (68.66 used by the budget guard's count on 2026-12-12).

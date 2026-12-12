@@ -46,9 +46,39 @@ unless stated.
 - **Neither sibilant emphatic trained (zˤ and sˤ both held out)**: hybrid zˤ 0.69 [0.62, 0.76] and sˤ 0.33
   [0.21, 0.46]; flat zˤ 0.06 [0.03, 0.10] and sˤ 0.14 [0.05, 0.24]; paired hybrid − flat +0.63 [0.56, 0.71] on zˤ and
   +0.19 [0.09, 0.31] on sˤ, twin false alarms equal. The flat arm's held-out marking in the single holdouts rested on
-  the other sibilant emphatic. One seed per arm; seeds 2 and 3 are running with a reading rule fixed beforehand.
+  the other sibilant emphatic. Seeds 2 and 3: see the next section.
 - **Joint holdout {zˤ, ðˤ}, hybrid**: marked rate 0.59 [0.51, 0.67] (−0.13 [−0.22, −0.05] against the single
   holdout). The matched flat arm is trained, its readout pending.
+
+## MEASURED on 2026-12-12 (readout sections 17-23; same scope: marking at the expected position, not identity)
+- **Held-out {zˤ, sˤ} REPLICATED over three acquisition seeds** by a reading rule fixed before the results: hybrid zˤ
+  0.69 / 0.72 / 0.81 against flat 0.06 / 0.23 / 0.12 (hybrid − flat +0.63, +0.49 [0.40, 0.59], +0.69 [0.62, 0.75]);
+  hybrid sˤ 0.33 / 0.53 / 0.60 against flat 0.14 / 0.18 / 0.19 (+0.19, +0.35 [0.20, 0.50], +0.40 [0.28, 0.53]). Twin
+  false alarms: hybrid 1 of 24 on z, 4 of 45 on s; the differences from flat have intervals containing zero, which
+  with so few twins is not evidence of equal rates. One hybrid and one flat PARENT: acquisition-seed replication.
+- **A second, independently trained hybrid parent** reproduces held-out zˤ: 0.78 [0.72, 0.84], +0.55 [0.47, 0.62]
+  over its own parent, twin false alarm 1 of 24 (one acquisition seed).
+- **Every parent before acquisition** judges about a quarter of the held-out zˤ tokens marked and as many or more of
+  the plain twins (hybrid 0.25 / 0.23, flat 0.35, relational 0.25 / 0.23): parents do not separate the pair; every
+  acquisition removes the twin false alarms.
+- **Relational parents** (cores deranged, modifier relations kept): held-out gain over own parent +0.08 [−0.01, 0.17]
+  (free map) and +0.37 [0.28, 0.47] (bounded map). The maps disagree: the parent-level verdict on "phonetically true
+  cores are needed" is INCONCLUSIVE by the rule written beforehand.
+- **Matched flat arm of the joint holdout {zˤ, ðˤ}**: 0.07 against the hybrid's 0.59 (+0.52 [0.43, 0.60]) — but the
+  hybrid arm's base at that position is not z (decoded z 3 of 150, exploratory).
+
+## NEGATIVE on 2026-12-12 (a failed prediction, recorded)
+- **A held-out q is not composed** (core-lane holdout, hybrid parent 1, one seed): 0.05 [0.03, 0.07] against 0.09 for
+  the parent and 0.78 when q is among the donor rows. The factorised encoder composes a trained modifier onto a base
+  the model has; it did not build a new place of articulation from features. Limits: one parent, one seed; 13
+  pretraining rows carry the symbol q; no flat arm with q held out.
+
+## What "validated" means today (do not overstate)
+VALIDATED: modifier MARKING of held-out emphatic sibilants by the hybrid design (three seeds, two parents for zˤ),
+with a causal account of the mark. NOT validated: complete phoneme realisation (the base consonant degrades above
+the trained modifier strength and is not z in the joint holdout), composition in the core lane, retention after a
+second acquisition, stopping after a continuation, access from other voices. No checkpoint holds two acquired
+capabilities; nothing is a release candidate (`docs/GENEALOGY_AND_RELEASE_ROADMAP.md`).
 
 ### EXPLORATORY the same night (uncalibrated recogniser decoding of the base consonant; large effects, no intervals)
 - Marking and base trade against each other above the threshold: held-out zˤ decoded as z 0.87 / 0.85 / 0.75 / 0.47 /

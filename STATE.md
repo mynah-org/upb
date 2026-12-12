@@ -15,7 +15,8 @@ Last update: 2026-12-12 about 10:00 UTC. Both lanes EMPTY; nothing queued.
 
 ## Running (verified 2026-12-12 09:50 UTC; re-verify before acting)
 - Nothing. Both campaign lanes are empty; every released entry of the night chain passed or is recorded.
-- Budget: about 62-66 of the 80 GPU-hours authorised (last guard reading 61.08 at 04:45 UTC, then panels only).
+- Budget: **68.66 of 80 GPU-hours used** (budget guard on worker 1 with a fresh peer snapshot, 2026-12-12 10:13 UTC);
+  11.3 remain. The standalone validation (own queue, about 0.5 h) is not counted by the guard.
 
 ## Done on 2026-12-11 night and 2026-12-12 (details: `reviews/20261211_evening/NIGHT_READOUT.md`, sections 8-23)
 1. Causal table: the pharyngeal feature is necessary and sufficient for the held-out zˤ mark; strength response is a

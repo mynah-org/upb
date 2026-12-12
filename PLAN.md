@@ -8,20 +8,26 @@ Earlier plans: `docs/history/PLAN_20261205.md`, `reviews/20261211_morning/NEXT_S
 ## P0 — keep the evidence chain intact (always)
 Ledger consistent; every result with its controls, coverage and evidence class; nothing VERIFIED without evidence.
 
-## P1 — is the held-out result composition? (the central open claim)
-Measured, one seed at the time of writing: with zˤ held out of acquisition the hybrid arm scores recall 0.73 with
-twin false alarm 0.04 on the zˤ marked-versus-plain probe (flat 0.20, shuffled with its defective map 0.22, atomic
-with an analogical row 0.27; their false alarms and coverage are in the report). Consonant identity is not calibrated.
-Milestones, each with a written decision rule (`reviews/20261211_afternoon/TONIGHT_PLAN.md`):
-1. Replication on seeds 2 and 3 (running 2026-12-11).
-2. Necessity and sufficiency of the modifier at inference (causal table; prepared, 1.5 GPU-h).
-3. Not interpolation from the nearest trained emphatic: joint holdout {zˤ, ðˤ} (prepared, 1.35 h).
-4. Beyond the modifier lane: core-lane holdout q (prepared, 1.75 h).
-5. Base-consonant identity of what is produced: calibration on real and copy-synthesised speech (CPU; not done).
-6. Does the base need phonetically true features: relational shuffled parent (prepared; needs budget).
-Stop rule: if necessity fails (the marked rate stays above the false-alarm level after feature removal, or falls only
-with a rise of unread tokens or under any perturbation), stop sufficiency and the composition training stages
-(3, 4, 6); full rules in `reviews/20261211_afternoon/TONIGHT_PLAN.md`.
+## P1 — is the held-out result composition? (the central open claim) — STATUS 2026-12-12
+Decided (details: `FINDINGS.md`, `reviews/20261211_evening/NIGHT_READOUT.md` sections 8-23):
+1. Replication on seeds: DONE — held-out zˤ and sˤ replicated on three acquisition seeds by the pre-written rule.
+2. Necessity and sufficiency of the modifier: DONE — necessary and sufficient; threshold response to strength.
+3. Not interpolation from the nearest emphatic: joint holdouts DONE — the hybrid marks with neither sibilant
+   emphatic trained; with {zˤ, ðˤ} out it still marks but the base is not z.
+4. Beyond the modifier lane (held-out q): DONE, NEGATIVE — not composed.
+5. Base-consonant identity: exploratory decoding only (marking / identity trade-off above the trained strength);
+   a calibrated identity measure is still missing.
+6. Phonetically true cores (relational parents): DONE, INCONCLUSIVE at parent level (the two maps disagree).
+7. Second hybrid parent: DONE — reproduces held-out zˤ.
+Anchors (candidates, not releases): **W2-HYBRID** research-anchor candidate, **W2-HYBRID-P2** independent
+alternative, **W2-FLAT** control (`docs/GENEALOGY_AND_RELEASE_ROADMAP.md`, `docs/MODEL_REGISTRY.md`).
+Open blockers before any consolidated candidate: identity-preserving composition; retention after a second
+acquisition; core-lane composition; stopping; cross-speaker access.
+Next (roadmap section 9; nothing large without the owner's approval): sequential-acquisition retention diagnostic
+(about 1 GPU-hour), then joint versus sequential acquisition, then stopping inside the acquisition.
+Budget: 68.66 of 80 GPU-hours used (budget guard, 2026-12-12 10:13 UTC); 11.3 remain, the guard's 0.5 h peer margin
+included. The standalone validation of 2026-12-12 ran in its own queue (about 0.5 GPU-hours on both machines
+together) and is NOT counted by the guard: count it by hand until the guard reads the standalone queues.
 
 ## P2 — stopping (EOS) after any continuation
 Frame caps rise after every tested continuation, replay-only included. Head refit on free-running states with the existing fit
