@@ -110,7 +110,9 @@ upb_guard_args() {
     for f in "${forbidden[@]}"; do
       if [[ "$f" == "$name"* ]]; then echo "refused: the option $name is set by the launcher (or abbreviates $f)" >&2; return 4; fi
     done
-    if [[ "--steps" == "$name"* && "$name" != --steps ]]; then echo "refused: $name abbreviates --steps (write it in full: the gate reads it)" >&2; return 4; fi
+    for full in --steps --save-every --resume; do      # options the LAUNCHER reads: an abbreviation the trainer accepts would be invisible to it
+      if [[ "$full" == "$name"* && "$name" != "$full" ]]; then echo "refused: $name abbreviates $full (write it in full: the launcher reads it)" >&2; return 4; fi
+    done
   done
 }
 

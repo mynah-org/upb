@@ -26,6 +26,9 @@ if (( ! RESUME )) && [[ -e "$RUN/train/results.json" ]]; then echo "$RUN/train h
 # independent review: a missing or wrong receipt must not depend on machine state, nor leave gate and budget records)
 if [[ -n "${UPB_DONOR_MANIFEST:-}" ]]; then
   upb_guard_donor "$UPB_DONOR_MANIFEST" "$UPB_DONOR_RECEIPT" "$RUN/guards" "$UPB_DONOR_DEV_MANIFEST" "$UPB_DONOR_LANGUAGE" || exit 4
+else      # the DEFAULT donor set has a receipt too, and it is verified like any other (adversarial review of 2026-12-13:
+  # the default path copied a record without a manifest hash and verified nothing)
+  upb_guard_donor "$UPB_STAGE/run/kab1b/kab_train.jsonl" "$UPB_REPO/standalone/receipts/kab_default.json" "$RUN/guards" "$UPB_STAGE/run/kab1b/kab_eval.jsonl" kab || exit 4
 fi
 upb_guard_gate "$RUN/guards" "$STEPS" || exit 4          # more than a bounded smoke needs a passing ledger gate
 test -s "$PARENT"; upb_need_free 25
@@ -46,7 +49,7 @@ sha256sum "$UPB_REPO"/upbn/*.py "$UPB_CPE_ROOT"/neon_cpe/*.py "$UPB_CPE_ROOT"/bi
   "$DONOR_DEV" "$REPLAY" "$UPB_STAGE/data/mls23clean/dev.jsonl" "$UPB_FOUNDATION/model.safetensors" > "$H"
 PV="$RUN/standalone_provenance.txt"; [[ -e "$PV" ]] && PV="$RUN/standalone_provenance.resume_$(date -u +%Y%m%dT%H%M%SZ).txt"      # a resume never rewrites the first record
 { echo "commit $(upb_commit)"; echo "clean $(upb_clean && echo yes || echo NO)"; echo "python $UPB_PY"; } > "$PV"
-[[ -e "$RUN/DONOR_RECEIPT.json" ]] || cp "${UPB_DONOR_RECEIPT:-$UPB_REPO/experiments/r9/v3/DONOR_RECEIPT.json}" "$RUN/DONOR_RECEIPT.json"
+[[ -e "$RUN/DONOR_RECEIPT.json" ]] || cp "${UPB_DONOR_RECEIPT:-$UPB_REPO/standalone/receipts/kab_default.json}" "$RUN/DONOR_RECEIPT.json"
 exec "$UPB_PY" "$UPB_REPO/upbn/acquire3.py" --parent "$PARENT" --model-dir "$UPB_FOUNDATION" --pocket-root "$UPB_POCKET_ROOT" \
   --donor-manifest "$DONOR" --donor-dev-manifest "$DONOR_DEV" --donor-language "$DONOR_LANG" \
   --replay-manifest "$REPLAY" --replay-dev-manifest "$UPB_STAGE/data/mls23clean/dev.jsonl" --out "$RUN/train" "$@"

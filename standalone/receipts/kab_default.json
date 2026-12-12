@@ -1,0 +1,11 @@
+{"manifest_sha256": "856925b3c9565dce729891c2b7e574988caa65c7fc8e4d2b67261c6b1252bc0f",
+ "dev_manifest_sha256": "181f2da228537a893af6b6a1300dc0db86824a206b4af20272cf518ce27ee9cd",
+ "language": "kab",
+ "source": "Mozilla Common Voice 17.0 Kabyle (field source=cv17-train / cv17 splits in the manifests)",
+ "licence": "CC0-1.0 (Common Voice audio and text)",
+ "licence_status": "RECORDED",
+ "use": "research training only; no checkpoint or audio release",
+ "speaker_disjoint_train_eval": "enforced by the trainer (train / dev speaker overlap is a hard error)",
+ "labels": "regression/kab_acq/kab_g2p.py rule G2P (own code); spirantisation-flagged tokens are not scored by the probes",
+ "not_verified_here": "the Common Voice release tarball hash (audio was fetched 2026-12-03, see data/kab_raw/fetch_audio.log)",
+ "note": "Receipt of the DEFAULT donor set of the standalone launcher (the campaign's Kabyle manifests, identical on both workers on 2026-12-12 by these hashes). It replaces, for new runs, experiments/r9/v3/DONOR_RECEIPT.json, which has no manifest hash and is kept as the record copied into earlier runs."}

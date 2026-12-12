@@ -186,7 +186,13 @@ def launcher(tmp_path, *args, env=None):
         (cfg_root / "standalone").mkdir(parents=True); (cfg_root / "config").mkdir()
         for f in ("run_train.sh", "guards.sh", "env.sh"):
             (cfg_root / "standalone" / f).write_text(open(os.path.join(ROOT, "standalone", f)).read())
-        rt = tmp_path / "rt"; rt.mkdir()
+        rt = tmp_path / "rt"; (rt / "run" / "kab1b").mkdir(parents=True)
+        (rt / "run" / "kab1b" / "kab_train.jsonl").write_text('{"filename": "kab__t"}\n'); (rt / "run" / "kab1b" / "kab_eval.jsonl").write_text('{"filename": "kab__e"}\n')
+        (cfg_root / "standalone" / "receipts").mkdir()                        # the default donor set's receipt, for THESE two files
+        (cfg_root / "standalone" / "receipts" / "kab_default.json").write_text(json.dumps({
+            "manifest_sha256": hashlib.sha256((rt / "run" / "kab1b" / "kab_train.jsonl").read_bytes()).hexdigest(),
+            "dev_manifest_sha256": hashlib.sha256((rt / "run" / "kab1b" / "kab_eval.jsonl").read_bytes()).hexdigest(),
+            "language": "kab", "source": "S", "licence": "CC0-1.0", "licence_status": "RECORDED"}))
         (cfg_root / "config" / "local.env").write_text("\n".join(f"{k}={v}" for k, v in {
             "UPB_PY": sys.executable, "UPB_RUNTIME": rt, "UPB_FOUNDATION": rt, "UPB_HF_HOME": rt, "UPB_POCKET_ROOT": rt, "UPB_PHONEME_ROOT": rt,
             "UPB_STAGE": rt, "UPB_STIT_HISTORICAL": rt, "UPB_MIN_FREE_GB": 0}.items()) + "\n")
@@ -269,3 +275,33 @@ def test_case_every_option_the_launcher_sets_is_forbidden_to_the_caller(tmp_path
     for opt in ("--pocket-root", "--donor-dev-manifest", "--replay-dev-manifest"):
         rc, err = launcher(tmp_path, "--steps", "6", opt, "/elsewhere")
         assert rc == 4 and "set by the launcher" in err, opt
+
+
+# --- independent adversarial review of 2026-12-13 (U-23, U-25) ---------------------------------------------------------
+def test_case_the_default_donor_set_is_verified_against_its_receipt_too(tmp_path):
+    """The default (Kabyle) path copied a record without a manifest hash and checked nothing."""
+    rc, err = launcher(tmp_path, "--steps", "1000")                           # baseline: the default set passes its receipt, the gate refuses
+    assert rc == 4 and "no valid receipt" not in err and ("must name its stage" in err or "needs a passing ledger gate" in err)
+    (tmp_path / "rt" / "run" / "kab1b" / "kab_train.jsonl").write_text('{"filename": "kab__changed"}\n')
+    rc, err = launcher(tmp_path, "--steps", "6", env={"UPB_STAGE_ESTIMATE_H": "0.05"})
+    assert rc == 4 and "no valid receipt" in err and "another file" in err
+    (tmp_path / "rt" / "run" / "kab1b" / "kab_train.jsonl").write_text('{"filename": "kab__t"}\n')
+    (tmp_path / "rt" / "run" / "kab1b" / "kab_eval.jsonl").write_text('{"filename": "kab__other_dev"}\n')
+    rc, err = launcher(tmp_path, "--steps", "6", env={"UPB_STAGE_ESTIMATE_H": "0.05"})
+    assert rc == 4 and "dev_manifest_sha256" in err
+
+
+def test_the_repository_receipt_of_the_default_donor_set_has_the_full_schema():
+    r = json.load(open(os.path.join(ROOT, "standalone", "receipts", "kab_default.json"), encoding="utf-8"))
+    for k in ("manifest_sha256", "dev_manifest_sha256"):
+        assert len(r[k]) == 64 and set(r[k]) <= set("0123456789abcdef")
+    assert r["language"] == "kab" and r["licence_status"] in ("RECORDED", "VERIFIED") and r["source"].strip() and r["licence"].strip()
+
+
+def test_case_abbreviations_of_options_the_launcher_reads_are_refused(tmp_path):
+    """argparse accepts --save for --save-every and --resu for --resume; the launcher read only the full spellings."""
+    for args, full in ((("--save", "7"), "--save-every"), (("--save-e=7",), "--save-every"), (("--resu", "c.pt"), "--resume"), (("--res=c.pt",), "--resume"), (("--ste", "5"), "--steps")):
+        rc, err = launcher(tmp_path, "--steps", "6", *args)
+        assert rc == 4 and f"abbreviates {full}" in err, (args, err)
+    rc, err = launcher(tmp_path, "--steps", "6", "--save-every", "3", env={"UPB_STAGE_ESTIMATE_H": "0.05"})   # the full spelling is not refused by this guard
+    assert "abbreviates" not in err
