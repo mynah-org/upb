@@ -165,3 +165,17 @@ the encoder's context layers or the backbone (the swap decides). In every hybrid
 modifier, which puts a held-out zˤ close to the trained ðˤ — consistent with the reviewer's "absorbed features"
 hypothesis and a candidate cause of base fragility (HYPOTHESIS).
 Budget at 12:50 UTC: planned total of the cycle about 6.3 GPU-hours of the 11.0 available.
+
+## Amendment of 14:35 UTC: second acquisition seed (written after the readouts of A, B, A→B, B→A; before any of the new arms)
+First readouts (seed 20261209; joint zˤ = marked AND decoded z, of 150): A-only 110, B-only 5, A→B 89 (rule 4:
+PARTIAL), B→A 116. The order difference (27) is larger than the spread of the seen seeds (18), but every new arm
+has ONE seed — the limit stated above. Machine 2 finished its chain, so the four arms are repeated there with seed
+20261210 (`A2`, `B2`, `A2B2`, `B2A2`; same recipe, same exclusions, same panels, stage `NC1`), about 1.4 GPU-hours.
+Rules (the same thresholds, fixed here):
+- Rules 1, 3, 4 are applied to the second seed as they stand.
+- The ORDER EFFECT is REPLICATED if, in the second seed too, joint zˤ of B→A exceeds A→B by at least 18; NOT
+  REPLICATED if the difference is below 18 or reversed. One seed against one is not a distribution: two seeds in the
+  same direction make the effect a supported observation, not an estimate of its size.
+- Capability B is NOT judged by these arms: rule 2 failed in the first seed (A-only, which never saw ħ, reaches
+  recall − false alarm 0.70 against the 0.40 ceiling), so the ħ|h probe margin does not separate "has B" from "has
+  not". B's numbers are reported, labelled UNSUPPORTED.
