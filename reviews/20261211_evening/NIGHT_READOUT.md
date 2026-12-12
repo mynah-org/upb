@@ -385,3 +385,41 @@ token scored in every cell. Judged marked:
   word or sentence (as Kabyle does: emphasis spreads), it does not confuse z with zˤ in isolation. 24 tokens; a
   panel of plain z WITHOUT any emphatic nearby already exists (the plain-twin panel) and reads 0.04 for the
   held-out arm — the seen arm's reading on it is the check, queued for the day.
+
+## 15. Joint reading per strength: the modifier costs the base consonant (EXPLORATORY decoding, read 02:00 UTC)
+Same 150 zˤ tokens; "decoded as z" is the uncalibrated recogniser reading of sections 2 and 9 (real zˤ: 0.87,
+121 marked and z). Hybrid arm with zˤ held out, seed 1:
+
+| factor | judged marked | decoded as z | marked AND z (of 150) | deleted |
+|---|---|---|---|---|
+| 0 | 0.09 | 0.87 | 10 | 1 |
+| 0.25 | 0.07 | 0.87 | 8 | 1 |
+| 0.50 | 0.07 | 0.89 | 8 | 1 |
+| **0.75** | 0.61 | **0.85** | **76** | 8 |
+| **1.00 (trained)** | 0.73 | 0.75 | **78** | 10 |
+| 1.25 | 0.70 | 0.47 | 54 | 20 |
+| 1.50 | 0.63 | 0.20 | 14 | 34 |
+
+- **The marking and the base trade against each other above the threshold.** Up to half strength the token is a
+  plain z (0.87-0.89, the real-speech level). At 0.75 the marking is there and the base is still intact (0.85); at
+  the trained strength the base starts to go (0.75); beyond it the token is destroyed (deletions and back vowels:
+  0.47, then 0.20). The joint outcome is flat between 0.75 and 1.00 (76 and 78 of 150) and collapses after.
+- So amplifying is not a way to more zˤ: the marked-rate plateau of section 13 hides a falling base. The trained
+  strength is at the upper edge of the usable window, not below it. This is the measured form of the identity
+  interference: the modifier direction, scaled up, overwrites what makes the token a z.
+- Seed 3 at 0.75: marked 0.70, z 0.65, 70 marked and z (trained strength, section 2: 66): the same flat joint
+  outcome; 21 tokens decoded as s at 0.75 in that seed.
+- Seen arm: 0.50 → z 0.85, 74 marked and z; 1.00 → 0.78, 112; 1.50 → 0.65, 95. The same trade, later and milder.
+- **sˤ held out**: 0.50 → s 0.96, 8 marked and s; 1.00 → 0.89, 26; 1.50 → 0.84, **34** (real speech 39 of 57). For sˤ
+  the joint outcome still RISES at 1.5: the base tolerates the stronger modifier (0.84) and the marking gains. The
+  trained strength is below the usable optimum for sˤ and at its edge for zˤ — one seed each for the high factors.
+- **Base swap** (the voiceless core with the pharyngeal modifier, section 8): decoded as z 0.02, as s 62 of 150,
+  judged marked 86 of 150. The core decides the base, the modifier decides the marking: the two inputs act on two
+  separable properties of the output — until the modifier is strong enough to damage the base.
+- Flat arm, sˤ held out: removing the pharyngeal feature brings "decoded as s" from 0.54 back to 0.84 (the 15 f
+  disappear). In the flat encoder the feature that marks is also what breaks the base.
+- Limits: recogniser decoding, not the calibrated identity rule; one seed for most cells; no interval on the joint
+  outcome yet. Hypotheses that follow (not claims): (a) a per-segment or learned strength would serve sˤ and zˤ
+  better than one global scale; (b) keeping the modifier orthogonal to the directions that carry manner and voicing
+  of the core would widen the window; (c) the flat encoder's failure mode is base destruction, the hybrid's is
+  under-marking. Each has a cheap test on existing checkpoints before any training.
