@@ -483,3 +483,33 @@ zˤ-held-out arm with acquisition seed 1. Same panel (150 zˤ and 24 plain z tok
 - Two parents are two: this is an observation on a second parent, not an estimate of parent-to-parent variance.
 - The seen arm of parent 2 has 0.08 false alarms on plain z where parent 1's has 0.33 (24 tokens; intervals overlap).
 - Base consonant of parent 2's arms: decoding running (reported when read).
+
+## 18. The matched flat arm of the joint holdout {zˤ, ðˤ}, and the base consonant on parent 2 (read 07:05 UTC)
+**Joint holdout {zˤ, ðˤ}, both arms** (one seed each; 150 zˤ, 24 plain z, every token scored):
+
+| arm | zˤ judged marked | plain z judged marked | decoded as z (exploratory) | marked AND z |
+|---|---|---|---|---|
+| hybrid, {zˤ, ðˤ} out | 0.593 [0.513, 0.671] | 0.00 | 0.07 (54 tokens decoded s) | 3 |
+| flat, {zˤ, ðˤ} out | 0.073 [0.034, 0.116] | 0.08 | pending | pending |
+| flat, zˤ out only | 0.200 | 0.04 | 0.77 | 22 |
+
+- hybrid − flat on the MARKING, same tokens: +0.520 [0.434, 0.600]; the flat arm loses what it had (0.20 → 0.07,
+  −0.127 [−0.189, −0.066]) when ðˤ is removed too.
+- With the matched control read, the architecture-level statement that the evidence supports is about the marking
+  only: **in three holdouts (zˤ; zˤ + sˤ; zˤ + ðˤ) the hybrid encoder produces the pharyngeal marking on a zˤ it never
+  saw and the flat encoder does not** (0.73 / 0.69 / 0.59 against 0.20 / 0.06 / 0.07; one flat parent, one seed in
+  the joint holdouts). It does NOT extend to "the hybrid composes the segment": in the {zˤ, ðˤ} holdout the hybrid's
+  marked tokens are not z (3 of 150 marked and z). Marking transfer and segment composition are two findings.
+
+**Base consonant on the second hybrid parent** (exploratory decoding, same 150 tokens):
+
+| | decoded as z | marked AND z |
+|---|---|---|
+| real speech | 0.87 | 121 |
+| parent 1, zˤ held out (acquisition seeds 1 / 2 / 3) | 0.75 / 0.67 / 0.53 | 78 / 69 / 66 |
+| **parent 2, zˤ held out** | **0.76** | **90** |
+| parent 1 / parent 2, zˤ seen | 0.78 / 0.79 | 112 / 110 |
+| parent 2 without Kabyle | 0.85 | 33 |
+
+The joint outcome on parent 2 (90 of 150) is at or above parent 1's three acquisition seeds (66-78); the seen arms of
+the two parents agree (112 and 110).
