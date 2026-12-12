@@ -1,0 +1,23 @@
+{
+ "status": "COMPLETE",
+ "removed": [
+  {
+   "path": "/home/user/upb-runtime/validation/m1c/gated/train/checkpoint_000012.pt",
+   "bytes": 1848330487,
+   "index": {
+    "step": 12,
+    "full": "/home/user/upb-runtime/validation/m1c/gated/train/checkpoint_000012.pt",
+    "full_sha256": "bd962283979a192b4fddff45e4ae0a2bd5b530dbc5dd074f72f20927c4c1f460",
+    "parent": {
+     "path": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+     "sha256": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+     "step": 8000,
+     "weights": "ema",
+     "mode": "donor_admission_fork",
+     "arm": "hybrid_v3"
+    }
+   }
+  }
+ ],
+ "bytes": 1848330487
+}

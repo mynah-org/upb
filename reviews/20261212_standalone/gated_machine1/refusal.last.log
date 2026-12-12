@@ -1,0 +1,2 @@
+gate result refused: ValueError: the checkout's trainer is not revision final of stage XZS: ['upbn/encoder.py', 'upbn/objective3.py', 'upbn/acquire3.py']
+refused: a training of more than 10 steps needs a passing ledger gate (UPB_GATE_RESULT, UPB_LEDGER)

@@ -3,10 +3,12 @@
 Goal of the cycle: move from separate 1,000-step arms toward ONE consolidated model, by answering the four questions
 that block it. Anchor: **W2-HYBRID** (confirmed by the owner on 2026-12-12 as the primary research anchor — a
 research designation, not a release); independent alternative **W2-HYBRID-P2**; control **W2-FLAT**
-(`MODEL_REGISTRY.md`). Every experiment below starts from the anchor's EMA with acquisition trainer revision 3,
-runs from the checkout (`STANDALONE.md`) and is read on existing panels with the pinned evaluator and probe.
+(`MODEL_REGISTRY.md`). Every experiment below starts from the anchor's EMA with the acquisition trainer of the checkout (revision 5),
+runs from the checkout (`STANDALONE.md`: ledger stage `NC1`, trainer revision 5 with its added options off, machine 1
+until revision 5 is deployed on machine 2) and is read on existing panels with the pinned evaluator and probe.
 
-Budget: 11.1 GPU-hours remain of 80 by the guard (68.39 measured + 0.5 margin). Stages 1-2 below fit; the whole
+Budget: about 11 GPU-hours remain of 80 by the guard (measured use + 0.5 margin; read it with `standalone/budget.py`
+before planning). Stages 1-2 below fit; the whole
 cycle does not: it needs a new authorisation, stated per stage. Costs are estimates from measured runs (a 1,000-step
 acquisition about 0.25 h, a panel generation about 0.2 h, scoring on CPU).
 
@@ -25,7 +27,9 @@ Question: does a second acquisition keep the first capability?
 | J | anchor → Kabyle with all segments, emphatics and q together (the existing seen arm reused) | same |
 | C | S1's EMA → replay only, same steps (matched control for forgetting by continuation alone) | same |
 Rule (to fix before launch): retention = emphatic marking in S2 / S3 not lower than S1 by more than the seed spread
-measured on 2026-12-12 (0.69-0.81 on held-out zˤ), with twin false alarms not higher; S3 − S2 measures what donor
+measured on 2026-12-12 (0.69-0.81 on held-out zˤ), with twin false alarms not higher; the JOINT count (marked AND
+base) is reported beside it and decides when the two disagree; because stage 1's q reference is unverified, the q
+side of S2 / S3 is read as "probe-marked" only until stage 3's check is done; S3 − S2 measures what donor
 replay buys; J against S3 says whether order matters. New training: 3 arms; cost about 0.75 h training + 9 panel
 readouts about 1.8 h = **about 2.6 GPU-hours**. Storage: 3 arms × 4.7 GiB during the run, 2.5 GiB each as snapshots.
 
@@ -39,13 +43,18 @@ holdout the hybrid marks but the base is not z. Question: can the modifier be ap
   twin margin kept, plus a penalty when the marked token's base-class posterior drops relative to its plain twin
   (uses the trainer's existing twin pairing; a trainer change: NEW REVISION with smoke and independent review before
   any arm). Arms: held-out zˤ with and without the term, same seed.
-Rule: success = "marked AND base" count on held-out zˤ higher than the current arm's (78 of 150 at the trained
-strength) with marking not lower by more than the seed spread.
+Rule: success = "marked AND base" count on held-out zˤ higher than the current arms' with marking not lower by more
+than the seed spread. Baseline measured on 2026-12-12 (readout section 24): single holdout 78 (parent 1) and 90
+(parent 2) of 150; joint holdout over three seeds 80 / 25 / 65 — the seed spread of the JOINT count is as large as the
+effect, so 2b needs three seeds per arm (cost × 3) or it cannot be read; real recordings 121.
 
 ## 3. Core-lane composition failure analysis (q)
 Evidence: held-out q 0.05 against 0.78 seen. Before any new training (about 0.5 GPU-hours, mostly CPU):
-- what IS produced at the q position in the held-out arm (decoding: k, χ, deletion?) — exploratory decoding is being
-  run on 2026-12-12;
+- what IS produced at the q position in the held-out arm: ANSWERED on 2026-12-12 — k (376 of 434 decoded k, as in
+  the parent);
+- **first, verify the reference**: the SEEN arm's q is probe-marked (0.78) but decoded q in 27 of 434 tokens (p 121,
+  k 113) and its plain k is decoded ɡ half of the time. Listening (day pack) and a place measurement on the seen arm,
+  and a calibration case for the q|k probe cell, before any q result is used (ledger D12-10). CPU;
 - intervention table on the q token as for zˤ: replace the encoder output by k's, by the seen arm's q output
   (cross-model patch at the encoder output: does the BACKBONE of the held-out arm know how to realise a q vector it
   never trained on?), zero the core features that differ from k;

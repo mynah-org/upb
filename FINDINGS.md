@@ -73,9 +73,23 @@ unless stated.
   the model has; it did not build a new place of articulation from features. Limits: one parent, one seed; 13
   pretraining rows carry the symbol q; no flat arm with q held out.
 
+## JOINT READING on 2026-12-12: marking AND decoded base (EXPLORATORY decode; readout section 24)
+Counts of tokens judged marked AND decoded as the expected base by a phone recogniser; real recordings are the ceiling
+(zˤ 121 of 150, sˤ 39 of 57, q 32 of 54). No intervals. The acoustic voicing rule failed its calibration: not applied.
+- **zˤ held out**: hybrid parent 1 78, hybrid parent 2 90, relational parents 45 and 15 (their own parents: 31-36).
+  The bounded relational parent's marking gain (+0.37) LOSES the base (decoded z in 36 of 150).
+- **zˤ and sˤ held out, three acquisition seeds**: hybrid 80 / 25 / 65 against flat 7 / 26 / 17 on zˤ; hybrid 18 /
+  21 / 24 against flat 7 / 8 / 11 on sˤ. **Failed prediction, recorded: read jointly, the zˤ result is NOT replicated
+  across seeds** (seed 2: marked 108, decoded z 41). The marking verdict of the section above stands as written.
+- **q held out is realised as k** (376 of 434; parent 369).
+- **The seen q arm is not an established q**: probe-marked 338 of 433, decoded q 27, p 121, k 113; its plain k twins
+  decoded ɡ 26 / k 26. The q|k probe cell needs a calibration case and the arm a listening and place check (ledger
+  D12-10); the held-out comparison is against an unverified reference.
+
 ## What "validated" means today (do not overstate)
 VALIDATED: modifier MARKING of held-out emphatic sibilants by the hybrid design (three seeds, two parents for zˤ),
-with a causal account of the mark. NOT validated: complete phoneme realisation (the base consonant degrades above
+with a causal account of the mark. Marking is NOT a realised phoneme: with the base required, one seed of three is
+at the flat arm's level. NOT validated: complete phoneme realisation (the base consonant degrades above
 the trained modifier strength and is not z in the joint holdout), composition in the core lane, retention after a
 second acquisition, stopping after a continuation, access from other voices. No checkpoint holds two acquired
 capabilities; nothing is a release candidate (`docs/GENEALOGY_AND_RELEASE_ROADMAP.md`).

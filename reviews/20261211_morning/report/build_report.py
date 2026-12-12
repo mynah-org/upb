@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""UPB research report, 9-11 December 2026: editable source. Numbers typed here are copied from the files named in
+"""UPB research report, 9-12 December 2026: editable source (the 9-11 December edition, HTML and PDF, is kept beside it). Numbers typed here are copied from the files named in
 section 12; the held-out panel table and chart are read from xz2_contrasts.json (output of acq/xz/xz2_contrasts.py).
-usage: build_report.py [XZ2_CONTRASTS.json] -> UPB_REPORT_20261209_11.html (print to PDF with a browser)"""
+usage: build_report.py [XZ2_CONTRASTS.json] -> UPB_REPORT_20261209_12.html (print to PDF with a browser)"""
 import html
 import json
 import sys
@@ -101,6 +101,12 @@ chart_voice = charts.grouped_bars([(a, {"Kabyle voice": (k, None, None), "host-l
     ("seed 1", .68, .47), ("seed 2", .66, .26), ("seed 3", .79, .39), ("2,000 st.", .66, .37), ("anchor", .66, .45), ("consist.", .55, .32), ("donor v.drop .8", .61, .37), ("v.drop .5", .63, .39), ("no speaker", .53, .34))],
     [("Kabyle voice", charts.C["seen"]), ("host-language voice", charts.C["heldout"])], "Figure 5. Recall on q in Kabyle text: Kabyle voice against host-language voices (38 tokens; flat arms)", h=250)
 
+_J = [("real", 139, 121), ("parent", 38, 31), ("H1", 109, 78), ("H2", 117, 90), ("R1", 50, 45), ("R2", 91, 15),
+      ("J-hyb 1", 104, 80), ("J-hyb 2", 108, 25), ("J-hyb 3", 121, 65), ("J-flat 1", 9, 7), ("J-flat 2", 34, 26), ("J-flat 3", 18, 17)]
+chart_joint = charts.grouped_bars([(n, {"judged marked": (m / 150, None, None), "marked AND decoded as z": (b / 150, None, None)}) for n, m, b in _J],
+    [("judged marked", charts.C["seen"]), ("marked AND decoded as z", charts.C["heldout"])],
+    "Figure 6. Held-out zˤ (150 tokens): marked, and marked with the base decoded as z", h=270)
+
 CSS = """@page{size:A4;margin:16mm 14mm}body{font-family:Helvetica,Arial,sans-serif;font-size:10.5pt;line-height:1.38;color:#111;max-width:185mm;margin:auto}
 h1{font-size:19pt;margin-bottom:2px}h2{font-size:13.5pt;margin-top:20px;border-bottom:1px solid #999;padding-bottom:2px;page-break-after:avoid}h3{font-size:11pt;margin-bottom:3px;page-break-after:avoid}
 table{border-collapse:collapse;font-size:8.6pt;margin:6px 0 10px;width:100%}td,th{border:1px solid #aaa;padding:3px 5px;vertical-align:top;text-align:left}th{background:#eee}
@@ -110,8 +116,8 @@ svg{max-width:100%;height:auto;margin:6px 0;page-break-inside:avoid}code{font-si
 inv = ALL["inventory"]
 hy, fl = ALL["absolute"]["HYBRID:heldout"], ALL["absolute"]["FLAT:heldout"]
 atom_done = "ATOM" in ENC
-doc = f"""<!doctype html><html><head><meta charset="utf-8"><title>UPB research report, 9–11 December 2026</title><style>{CSS}</style></head><body>
-<h1>Universal Phonetic Backbone: research report, 9–11 December 2026</h1>
+doc = f"""<!doctype html><html><head><meta charset="utf-8"><title>UPB research report, 9–12 December 2026</title><style>{CSS}</style></head><body>
+<h1>Universal Phonetic Backbone: research report, 9–12 December 2026</h1>
 <div class="small">Private and local. Campaign R10 (corrected acquisition trainer, revisions 3–5) on two DGX workers. Status labels used throughout:
 <span class="m">MEASURED</span> a number read from a completed, provenance-checked readout; <span class="h">HYPOTHESIS</span> an interpretation that the measurements support but do not establish;
 <span class="p">PROPOSED</span> future work. A confidence interval that contains zero is not evidence of equivalence.</div>
@@ -138,6 +144,16 @@ Paired hybrid − flat on recall − false alarm: +0.53 [0.39, 0.67], +0.62 [0.5
 <br>(f) Stop threshold −3 on the hybrid held-out arm: frame caps of the preservation set 51 → 16 of 188, Kabyle 8 → 2 of 200, no item cut, phone error unchanged; emphatic cells (9–19 tokens) too small to exclude a recall cost. A decoding setting, not a repaired head.
 <br>(g) Budget at 20:12 UTC: 44.8 of 60 GPU-hours used. Code written on 11 December for the causal interventions was first executed on a worker that evening; its validation record is <code>reviews/20261211_evening/VALIDATION.md</code>.
 <br>"Realise" in the text below means "the probe judges the token marked"; which consonant is produced is not measured.</div>
+
+<div class="box"><b>Update, 12 December (night of 11 December and day of 12 December; details in section 14; where it differs it supersedes the text above and sections 5, 9, 11).</b>
+Sources: <code>reviews/20261211_evening/NIGHT_READOUT.md</code> sections 8–24, <code>FINDINGS.md</code>.
+<br>(a) <span class="m">MEASURED</span>: the pharyngeal feature of the input is necessary and sufficient for the MARK of held-out zˤ (0.73 untouched, 0.07 with the feature removed; injected on plain z 0.49 against 0.04), local to the token.
+<br>(b) <span class="m">MEASURED</span>: with zˤ and sˤ both held out the hybrid marks zˤ at 0.69 / 0.72 / 0.81 over three acquisition seeds against flat 0.06 / 0.23 / 0.12 (rule fixed beforehand: REPLICATED for marking); a second hybrid parent gives 0.78.
+<br>(c) <b>Read jointly with the base consonant (exploratory decode), that replication does not hold</b>: tokens marked AND decoded as z are 80 / 25 / 65 of 150 for the hybrid against 7 / 26 / 17 for flat (real recordings 121). Marking is not a realised phoneme.
+<br>(d) <span class="m">MEASURED, negative</span>: a held-out q (core lane: place) is not composed — 0.05 against 0.78 when seen; it is realised as k (376 of 434). The seen arm's q is marked by the probe but decoded as q in 27 of 434 tokens: its q is UNVERIFIED.
+<br>(e) Relational parents: verdict INCONCLUSIVE by the rule written beforehand; the larger marking gain (+0.37) loses the base (15 of 150 marked and z).
+<br>(f) No completion rule passed its controls; no stop-head refit was released. No checkpoint holds two acquired capabilities; nothing is a release candidate.
+<br>(g) Research anchor (owner's designation of 12 December, not a release): W2-HYBRID; alternative W2-HYBRID-P2; control W2-FLAT. Budget: 68.9 of 80 GPU-hours by the guard (measured use plus its margin).</div>
 
 <h2>1. Objective</h2>
 <p>One compact shared backbone that can acquire, retain, compose and reuse phonetic capabilities across languages and speakers, with no module added at inference time and no per-language model.
@@ -287,6 +303,48 @@ The stopping regression affects all arm readouts: capped recordings are in every
     ["Compute", "GPU-hours of job wall time: worker 1 15.5 + worker 2 14.5 overnight; about 34 of 36 authorised when the morning queue ends"],
     ["Listening", "<code>listening_lab_packs/focus_20261211/pack/index.html</code> on worker 1 (tool: <code>tools/listening_lab</code>)"],
     ["Reviews", "<code>reviews/20261211_morning/NEON_V5_EVAL_REVIEW.md</code>, <code>NEON_CHECKS_REVIEW.md</code>; ledger <code>reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md</code>"]])}
+
+<h2>14. Night of 11 December and 12 December: causal account, joint holdouts, identity, core lane</h2>
+<p class="small">Scope of every number: Kabyle; the pair probe ("judged marked at the expected position"); whole panels, every token scored; speaker bootstrap intervals where given; one acquisition seed unless stated.
+The base consonant is read with a phone recogniser's decode at the token (EXPLORATORY: no threshold, no pharyngealised symbols; the ceiling is the row of real recordings; no intervals). An acoustic voicing rule failed its calibration gate and is not used.</p>
+<h3>14.1 What produces the mark (hybrid arm, zˤ held out)</h3>
+{table(["intervention at inference", "zˤ judged marked"], [
+    ["none", "0.73"], ["pharyngeal feature removed at the token", "0.07"], ["modifier lane zeroed", "0.09"], ["token's encoder output replaced by plain z's", "0.07"],
+    ["only the neighbours' outputs replaced", "0.67"], ["interaction term removed", "0.69"], ["an untrained modifier of the same norm", "0.06"],
+    ["modifier injected on plain z (111 tokens, no emphatic in the sentence)", "0.49 against 0.04 for the null edit (+0.45 [0.36, 0.55])"]])}
+<p>Strength response: a threshold between 0.5 and 0.75 of the trained strength (three seeds). Above the trained strength the mark rises and the base degrades: decoded as z 0.87 / 0.85 / 0.75 / 0.47 / 0.20 at strengths 0.5 / 0.75 / 1 / 1.25 / 1.5; marked AND z 8 / 76 / 78 / 54 / 14 of 150.</p>
+<h3>14.2 Held-out zˤ: marking and marking with the base</h3>
+{chart_joint}
+<p class="small">parent: hybrid parent 1 before acquisition. H1, H2: zˤ held out, hybrid parents 1 and 2. R1, R2: zˤ held out, relational parents 1 and 2. J: zˤ and sˤ both held out, hybrid and flat, acquisition seeds 1–3. Exploratory decode.</p>
+{table(["system (150 zˤ tokens)", "judged marked", "decoded as z", "marked AND z"], [
+    ["real recordings (ceiling)", "139", "130", "<b>121</b>"], ["hybrid parent 1 (no acquisition)", "38", "116", "31"], ["hybrid parent 1, zˤ held out", "109", "112", "<b>78</b>"],
+    ["hybrid parent 2, zˤ held out", "117", "114", "<b>90</b>"], ["relational parent 1, zˤ held out", "50", "134", "45"], ["relational parent 2, zˤ held out", "91", "36", "<b>15</b>"],
+    ["zˤ and sˤ held out, hybrid seeds 1 / 2 / 3", "104 / 108 / 121", "117 / 41 / 76", "<b>80 / 25 / 65</b>"], ["zˤ and sˤ held out, flat seeds 1 / 2 / 3", "9 / 34 / 18", "125 / 133 / 129", "<b>7 / 26 / 17</b>"]])}
+<p>sˤ (57 tokens, same arms): marked AND decoded as s — hybrid 18 / 21 / 24, flat 7 / 8 / 11, real recordings 39. <b>Failed prediction, recorded</b>: the seed replication holds for marking (rule fixed beforehand, verdict kept as written) and not for the joint count on zˤ (two seeds of three).
+In seed 2 the consonant at the position is decoded as v, a vowel, ð or nothing in 109 of 150 tokens.</p>
+<h3>14.3 Core lane: q held out</h3>
+{table(["system (434 q tokens, 73 k twins)", "q judged marked", "q decoded q / k / p", "marked AND decoded q", "twin k decoded k / ɡ"], [
+    ["real recordings (54 q tokens of the emphatic panels)", "53 of 53", "33 / 2 / 1", "32 of 54", "34 / 1 of 53"], ["hybrid parent 1", "0.09", "0 / 369 / 8", "0", "60 / 0"],
+    ["seen arm (q among the donor rows)", "0.78 [0.74, 0.82]", "27 / 113 / 121", "27", "26 / 26"], ["held-out arm", "0.05 [0.03, 0.07]", "0 / 376 / 5", "0", "52 / 1"]])}
+<p><b>Not supported</b>: composition beyond the modifier lane. The held-out arm produces k. The seen arm's 0.78 is marking by the probe: the recogniser, which decodes q in 33 of 54 real tokens, decodes it in 27 of 434 there, and that arm's plain k is decoded as ɡ as often as k.
+Either the q|k probe accepts a non-uvular stop (evaluator weakness) or the arm produces something the recogniser places elsewhere: unresolved; listening and a place measurement decide.</p>
+<h3>14.4 What is and is not established</h3>
+<p><span class="m">Established</span>: modifier MARKING of held-out emphatic sibilants by the hybrid design (three seeds, two parents for zˤ), with a causal account of the mark.
+<b>Not established</b>: a complete held-out phoneme (base identity varies with the seed and degrades with strength); composition in the core lane; that phonetically true cores are needed (relational parents inconclusive); retention after a second acquisition; stopping after a continuation; reuse under other voices.</p>
+<h3>14.5 Next cycle (prepared, nothing launched; <code>docs/NEXT_CYCLE.md</code>)</h3>
+{table(["#", "question", "first step", "GPU-hours (estimate)"], [
+    ["1", "Does a second acquisition keep the first capability (sequential against joint)?", "three arms from the q-held-out arm's weights, read on the three panels", "2.6"],
+    ["2", "Can the modifier be applied without overwriting the base?", "per-segment strength at inference, then an identity term in the acquisition (new trainer revision, reviewed)", "0.6, then 1.8"],
+    ["3", "Why is q not composed?", "cross-model patch of the q vector; exposure of the 13 pretraining rows; no training", "0.5"],
+    ["4", "Reliable stopping", "a completion control set (CPU), then a head refit judged by it", "CPU, then 0.75"]])}
+<p>Every arm is reported as marking AND base identity jointly, with target recall and twin false alarms. About 11 GPU-hours remain of the 80 authorised; stages 1–2 fit, the whole cycle needs a new authorisation.</p>
+<h3>14.6 Identities added on 12 December</h3>
+{table(["item", "identity"], [
+    ["Research anchor W2-HYBRID (step 8,000)", "index sha256 <code>0eedf70c…29e5</code>, configuration <code>3df57abd…1b8f</code>"], ["Alternative W2-HYBRID-P2", "<code>d6dd111c…3f51</code>, configuration <code>74ca6fa6…1d64</code>"],
+    ["Control W2-FLAT", "<code>43d28723…9c26</code>, configuration <code>210d79c1…7354</code>"],
+    ["Tables and decodes", "<code>reviews/20261211_evening/results/night/iv_tables/</code>, <code>results/night/identity/summary_d12_*.json</code>"],
+    ["Listening", "<code>listening_lab_packs/day_20261212/pack</code> on worker 1 (29 cases, 13 columns)"],
+    ["Ledger", "384 findings; <code>reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md</code>"]])}
 </body></html>"""
-(HERE / "UPB_REPORT_20261209_11.html").write_text(doc, encoding="utf-8")
+(HERE / "UPB_REPORT_20261209_12.html").write_text(doc, encoding="utf-8")
 print("written", len(doc), "bytes; encoders", ENC)
