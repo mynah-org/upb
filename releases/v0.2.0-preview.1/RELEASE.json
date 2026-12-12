@@ -1,0 +1,104 @@
+{
+ "schema": "upb-release/1",
+ "tag": "v0.2.0-preview.1",
+ "generation": "G1",
+ "class": "experimental preview",
+ "status": "CANDIDATE IN PREPARATION — NOT PUBLISHED, NOT APPROVED BY THE OWNER",
+ "prepared": "2026-12-12",
+ "hub_repository": "pocket-tts-upb (proposed: own directory; default branch not moved)",
+ "research_anchor": {
+  "name": "W2-HYBRID",
+  "checkpoint_sha256": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+  "step": 8000,
+  "configuration_sha256": "3df57abd4c699d9e4bb21cbce75548f7e93eeaa0c19bec11c918bbab048c1b8f",
+  "where": "worker 1, campaign tree runs/W2-HYBRID/train/checkpoint_008000.pt (full resumable checkpoint, never reduced)"
+ },
+ "inference_export": {
+  "procedure": "tools/release/export_inference.py ANCHOR OUT_DIR (EMA weights; tensors without an EMA copy taken from the raw state, as the reference evaluator does)",
+  "files": {
+   "model.safetensors": {
+    "bytes": 1267527004,
+    "sha256": "0cb301cc3dc027a613ceac1c5b4d4f9f7d80f4fff9f1e9a398a8c7fbea4ebe06"
+   },
+   "cpe_config.json": {
+    "bytes": 3196,
+    "sha256": "b6a2b03dc8627f2ef826f9240989eb6eeecfa8f50ab08a16e8b7a090e48f04b9"
+   }
+  },
+  "evaluator_layout_file": {
+   "bytes": 1267617355,
+   "sha256": "b317536c39083146a434e93eb3bcaf4540f0bf023f3a827116b2bff40e90e27d"
+  },
+  "verified_equal_to_anchor_ema": true,
+  "tensors_without_ema_taken_from_raw": [
+   "flow_lm.conditioner.embed.weight",
+   "flow_lm.emb_mean",
+   "flow_lm.emb_std",
+   "flow_lm.flow_net.time_embed.0.freqs",
+   "flow_lm.flow_net.time_embed.1.freqs"
+  ],
+  "generation_parity_with_anchor": "PENDING (queue entry SA-nc1-EXPORT-PARITY)",
+  "where": "worker 1, upb-runtime/releases/v0.2.0-preview.1/"
+ },
+ "parameters": {
+  "backbone": 316016194,
+  "encoder": 856291
+ },
+ "languages_trained": [
+  "cs",
+  "en",
+  "hi",
+  "it",
+  "sw",
+  "xh",
+  "yo"
+ ],
+ "training": {
+  "steps": 8000,
+  "batch_size": 8,
+  "seed": 20261209,
+  "train_rows": 11412,
+  "rows_by_language": {
+   "cs": 1991,
+   "en": 1816,
+   "hi": 1518,
+   "it": 2000,
+   "sw": 2000,
+   "xh": 348,
+   "yo": 1739
+  },
+  "model_sha256": "778b53dbb241068107362d9fc73e53751f5f1176ac4b690a7f96b4ad7d8b9f9a",
+  "tokenizer_sha256": "f498428e1eafee50492f7be13dc9bfafcfc12e508cd0eb1b01c92ecd5d8c6687",
+  "train_manifest_sha256": "44005561dfa26b2499104ba1debf17d3dd7bcfa3acb89827cdb945002e86bd09",
+  "feature_version": 3,
+  "contract_revision": 2,
+  "recipe": "old_drop"
+ },
+ "revisions": {
+  "foundation": "kyutai/pocket-tts db04f0e languages/english_2026-09_24l (model.safetensors 778b53db…9f9a)",
+  "encoder": "hybrid_v3, upbn/encoder.py sha256 6e078808… (commit 16ceef2)",
+  "feature_schema": "upbn/schema_v3.py, feature_version 3",
+  "trainer_sources": {
+   "upbn/train.py": "2ea5e9534a42afbab418203976272aa51c8fcf2375f242d9ee22fa9be19ffd7a",
+   "upbn/encoder.py": "6e078808fb85e95c0b158a19aaceab89cda8ecae88e721e785ffb199de2d7761",
+   "upbn/schema_v3.py": "b671de1bbfb57d68346d8980d1dddad079916b2e2bb7e9efaea68e5f8b98d24e",
+   "upbn/phonetics_v2.py": "de73c8d735cd0e071d5bbae8a4172901b9bfd846ad5e29844db3b3f8ba0acb9f",
+   "train_cpe_distill.py": "0766ec88ba9b4714326cc44ce2d1b3799f9579ed26ac951152a51170b7dd3def"
+  },
+  "evaluator": "scripts/eval_upb_native.py of commit 0e369e6, sha256 e1108354…",
+  "recogniser": "facebook/wav2vec2-xlsr-53-espeak-cv-ft @ 2c73378",
+  "stit": "historical readouts ff68d3d; new work main @ 986d853"
+ },
+ "capability_matrix": "docs/MODEL_CAPABILITY.md",
+ "regression_results": "docs/MODEL_CAPABILITY.md section 2 (against the real-speech floor); no previous UPB-native generation; matched comparison with G0 / Mixed23 NOT RUN",
+ "blocking_before_publication": [
+  "a loader and inference script that run outside the research tree (reproducible inference example)",
+  "generation parity of the export with the anchor",
+  "listening by the owner (real / Mixed23 / G0 / G1)",
+  "speaker similarity",
+  "matched comparison with G0 and Mixed23 on the overlapping languages",
+  "yo stopping: fixed without truncation or the language listed as unsupported",
+  "data and voice licences of the seven training sets confirmed for redistribution of weights",
+  "the owner's explicit approval of the exact files (hashes above)"
+ ]
+}

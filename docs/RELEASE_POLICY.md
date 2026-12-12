@@ -62,3 +62,15 @@ sequentially with rehearsal once `docs/NEXT_CYCLE.md` shows retention) and judge
 ## Publication
 Commits and documentation: ordinary. **Weights, cards on the hub, tags: only after the owner approves the exact
 artifact.** A prepared candidate lives under `releases/<tag>/` (manifest and card in git; weights on the workers).
+
+## Open items of this policy (from the independent review of 2026-12-12; not yet decided)
+- A version contract for the IPA → feature mapping (`upbn/schema_v3.py`, the segmenter): fixtures that fail when an
+  index or a parse changes, and the schema version in every release manifest.
+- The foundation files are hard links into a hub cache: copy them to a read-only directory of their own.
+- A GPU resume check for anchors (ledger OWN-14 is open: only CPU resume is shown).
+- The legacy models' frontends and inference scripts must stay runnable for matched comparisons, not only the weights.
+- A deprecation / takedown procedure for a published file (licence problem, corrupted export, safety).
+- Redistribution terms of the seven training sets and a voice-consent statement, before any weights are public.
+- W2-HYBRID was designated research anchor by the owner while two of the roadmap's own anchor gates are unmet
+  (parent-language retention measured with power; replication on two parents for every claimed capability): the
+  designation stands as a research decision, the unmet gates are stated in `docs/MODEL_REGISTRY.md`.
