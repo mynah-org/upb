@@ -90,3 +90,44 @@ def test_stored_tables_of_cycle_nc1_reproduce_the_readout():
     a = {arm: (v["A"]["verdict"], v["A"]["value"]) for arm, v in out["arms"].items() if v["A"]["value"] is not None}
     assert a["A"] == ("ACQUIRED", 110) and a["B"] == ("ABSENT", 5) and a["AB"] == ("PARTIAL", 89)
     assert a["CA"] == ("RETAINED", 130) and a["AR"] == ("RETAINED", 107) and a["BA"] == ("ACQUIRED", 116)
+
+
+# --- regression cases from the independent code review of 2026-12-13 ------------------------------------------------
+def test_case_a_count_below_the_never_trained_arm_is_absent_not_partial():
+    """The rule was two-sided: with the never-trained arm at 25, an arm at 0 was 'PARTIAL' or 'present without its rows'."""
+    t = tables()
+    t["zx"]["systems"]["B"]["zˤ|z"].update({"marked": 30, "marked_and_identity": 25})      # the absent level is 25
+    t["zx"]["systems"]["AB"]["zˤ|z"].update({"marked": 2, "marked_and_identity": 0})
+    t["zx"]["systems"]["X"] = {"zˤ|z": row(marked=1, ident=100, both=0)}
+    p = plan(); p["arms"]["X"] = {"has": []}
+    out = V.judge(p, t)
+    assert out["arms"]["AB"]["A"]["verdict"] == "FORGOTTEN" and out["arms"]["X"]["A"]["verdict"] == "ABSENT"
+
+
+def test_case_a_joint_measure_whose_control_arm_reads_present_is_unsupported():
+    t = tables()
+    t["zx"]["systems"]["B"]["zˤ|z"].update({"marked": 120, "marked_and_identity": 95})     # the never-trained arm reads 95 of a 100 threshold
+    out = V.judge(plan(), t)
+    assert out["evaluators"]["A"]["status"] == V.UNSUPPORTED
+    assert {v["A"]["verdict"] for v in out["arms"].values()} == {V.UNSUPPORTED}
+
+
+def test_nothing_read_is_no_measurement_and_unknown_kinds_are_refused():
+    t = tables()
+    t["zx"]["systems"]["AB"]["zˤ|z"] = row(n=0, marked=0, ident=0, both=0)                 # scoring failed: zero tokens
+    out = V.judge(plan(), t)
+    assert out["arms"]["AB"]["A"]["verdict"] == V.INCONCLUSIVE and out["arms"]["AB"]["A"]["value"] is None
+    t["zx"]["systems"]["B"]["zˤ|z"] = row(n=0)                                              # ... and for the control arm
+    assert V.judge(plan(), t)["evaluators"]["A"]["status"] == V.UNSUPPORTED
+    p = plan(); p["capabilities"]["A"]["kind"] = "Joint"
+    with pytest.raises(ValueError):
+        V.judge(p, tables())
+
+
+def test_more_impossible_counts_are_refused_and_a_margin_without_counts_is_none():
+    for change in ({"twin_marked": 30}, {"marked": -1}, {"target_scored": 151}, {"marked": 100, "decoded_identity": 50, "marked_and_identity": 60}):
+        t = tables(); t["zx"]["systems"]["A"]["zˤ|z"].update(change)
+        with pytest.raises(ValueError):
+            V.judge(plan(), t)
+    r = row(n=72, marked=36, twin=31); r["twin_marked"] = None
+    assert V.margin(r) is None

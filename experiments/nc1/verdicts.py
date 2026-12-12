@@ -30,20 +30,27 @@ def counts(table: dict, arm: str, contrast: str):
     row = ((table.get("systems") or {}).get(arm) or {}).get(contrast)
     if row is None:
         return None
-    n, scored = row.get("target_read"), row.get("target_scored")
-    for k in ("marked", "marked_and_identity"):
-        if row.get(k) is not None and scored is not None and row[k] > scored:
-            raise ValueError(f"{arm} {contrast}: {k} = {row[k]} exceeds the {scored} tokens the probe scored")
-    if row.get("decoded_identity") is not None and n is not None and row["decoded_identity"] > n:
-        raise ValueError(f"{arm} {contrast}: decoded_identity exceeds the tokens read")
-    if row.get("marked_and_identity") is not None and row.get("marked") is not None and row["marked_and_identity"] > row["marked"]:
-        raise ValueError(f"{arm} {contrast}: joint count above the marked count")
+    def above(a, b, what):
+        if row.get(a) is not None and row.get(b) is not None and row[a] > row[b]:
+            raise ValueError(f"{arm} {contrast}: {a} = {row[a]} exceeds {b} = {row[b]} ({what})")
+
+    for k, v in row.items():
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v < 0:
+            raise ValueError(f"{arm} {contrast}: negative count {k} = {v}")
+    above("target_scored", "target_read", "the probe cannot score more tokens than were read")
+    above("marked", "target_scored", "marked tokens are scored tokens")
+    above("marked_and_identity", "target_scored", "joint tokens are scored tokens")
+    above("marked_and_identity", "marked", "joint tokens are marked tokens")
+    above("marked_and_identity", "decoded_identity", "joint tokens are identified tokens")
+    above("decoded_identity", "target_read", "identified tokens are read tokens")
+    above("twin_scored", "twin_read", "the probe cannot score more twin tokens than were read")
+    above("twin_marked", "twin_scored", "marked twin tokens are scored twin tokens")
     return row
 
 
 def margin(row: dict):
     """Marked recall minus the twin's false-alarm rate, or None when either denominator is empty (pure)."""
-    if not row or not row.get("target_scored") or not row.get("twin_scored"):
+    if not row or not row.get("target_scored") or not row.get("twin_scored") or row.get("marked") is None or row.get("twin_marked") is None:
         return None
     return row["marked"] / row["target_scored"] - row["twin_marked"] / row["twin_scored"]
 
@@ -51,6 +58,8 @@ def margin(row: dict):
 def evaluator_status(cap: dict, tables: dict) -> dict:
     """Is the capability's measure usable? A 'margin' capability must show its control arm (never trained on it)
     BELOW the absence ceiling; a 'joint' capability must have joint counts in the table for its absent arm."""
+    if cap.get("kind") not in ("joint", "margin"):
+        raise ValueError(f"unknown capability kind {cap.get('kind')!r} (joint, margin)")
     t = tables.get(cap["table"])
     if t is None:
         return {"status": UNSUPPORTED, "reason": f"table {cap['table']} not given"}
@@ -64,9 +73,13 @@ def evaluator_status(cap: dict, tables: dict) -> dict:
                     "reason": f"the control arm, which never trained the capability, reads {m:.2f} (ceiling for 'absent': {cap['absent_max']})"}
         return {"status": "SUPPORTED", "control_arm": ctrl, "control_margin": round(m, 4)}
     row = counts(t, cap.get("absent_arm"), cap["contrast"]) if cap.get("absent_arm") else None
-    if row is None or row.get("marked_and_identity") is None:
-        return {"status": UNSUPPORTED, "reason": "no joint count for the arm that never trained the capability"}
-    return {"status": "SUPPORTED", "absent_arm": cap["absent_arm"], "absent_level": row["marked_and_identity"]}
+    v = value(cap, row)
+    if v is None:
+        return {"status": UNSUPPORTED, "reason": "no joint count (or no scored token) for the arm that never trained the capability"}
+    if v + cap["spread"] >= cap["acquired_min"]:      # the control must read ABSENT, as for a margin capability
+        return {"status": UNSUPPORTED, "absent_arm": cap["absent_arm"], "absent_level": v,
+                "reason": f"the arm that never trained the capability reads {v}, within {cap['spread']} of the acquisition threshold {cap['acquired_min']}"}
+    return {"status": "SUPPORTED", "absent_arm": cap["absent_arm"], "absent_level": v}
 
 
 def value(cap: dict, row: dict):
@@ -74,6 +87,8 @@ def value(cap: dict, row: dict):
         return None
     if cap["kind"] == "margin":
         return margin(row)
+    if not row.get("target_read") or not row.get("target_scored"):
+        return None                                # nothing read or scored: no measurement, never a zero
     return row.get("marked_and_identity")          # joint only: marking alone is not a value of this capability
 
 
@@ -95,15 +110,16 @@ def judge(plan: dict, tables: dict) -> dict:
                 entry["verdict"] = UNSUPPORTED
             elif v is None:
                 entry["verdict"] = INCONCLUSIVE
-                entry["reason"] = "no joint count (marking alone is not a verdict)" if row is not None else "arm not in the table"
+                entry["reason"] = "arm not in the table" if row is None else \
+                    ("no token scored on one side of the pair" if cap["kind"] == "margin" else "no joint count or no scored token (marking alone is not a verdict)")
             elif cap["kind"] == "joint":
                 absent = ev["absent_level"]
                 if spec.get("retains") == name:
-                    entry["verdict"] = "RETAINED" if v >= cap["acquired_min"] else "FORGOTTEN" if abs(v - absent) <= cap["spread"] else "PARTIAL"
+                    entry["verdict"] = "RETAINED" if v >= cap["acquired_min"] else "FORGOTTEN" if v <= absent + cap["spread"] else "PARTIAL"
                 elif name in spec.get("has", ()):
-                    entry["verdict"] = "ACQUIRED" if v >= cap["acquired_min"] else "NOT_ACQUIRED" if abs(v - absent) <= cap["spread"] else "PARTIAL"
+                    entry["verdict"] = "ACQUIRED" if v >= cap["acquired_min"] else "NOT_ACQUIRED" if v <= absent + cap["spread"] else "PARTIAL"
                 else:
-                    entry["verdict"] = "ABSENT" if v < cap["acquired_min"] and abs(v - absent) <= cap["spread"] else "PRESENT_WITHOUT_ITS_ROWS"
+                    entry["verdict"] = "ABSENT" if v <= absent + cap["spread"] else "PRESENT_WITHOUT_ITS_ROWS"
             else:
                 if name in spec.get("has", ()) or spec.get("retains") == name:
                     entry["verdict"] = ("RETAINED" if spec.get("retains") == name else "ACQUIRED") if v >= cap["acquired_min"] else \

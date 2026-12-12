@@ -52,11 +52,11 @@ step() {
                     R9ROOT=$(dirname "$(dirname "$UPB_LEDGER")"); TS=$(date -u +%Y%m%dT%H%M%SZ); A="$UPB_REPO/experiments/r9/v3/audit_ledger.py"
                     D=(); skip=0; for x in "${OPTS[@]}"; do if (( skip )); then skip=0; continue; fi; if [[ "$x" == --save-every ]]; then skip=1; continue; fi; D+=("$x"); done
                     "$UPB_PY" "$A" gate "$UPB_LEDGER" "${UPB_GATE_OTHER_STAGE:-XZS}" "$V/gate_other.$TS.json" --evidence-root "$R9ROOT" ${UPB_GATE_WORKER:+--worker "$UPB_GATE_WORKER"} > /dev/null
-                    refused "$V/g_other" env UPB_GATE_RESULT="$V/gate_other.$TS.json" bash "$S/run_train.sh" "$V/g_other" "$PARENT" "${D[@]}" --steps 12
+                    refused "$V/g_other" env UPB_GATE_RESULT="$V/gate_other.$TS.json" UPB_GATE_STAGE="${UPB_GATE_OTHER_STAGE:-XZS}" bash "$S/run_train.sh" "$V/g_other" "$PARENT" "${D[@]}" --steps 12
                     grep -q "is not revision" "$V/refusal.last.log"
                     "$UPB_PY" "$A" gate "$UPB_LEDGER" "${UPB_GATE_STAGE:-NC1}" "$V/gate_stage.$TS.json" --evidence-root "$R9ROOT" ${UPB_GATE_WORKER:+--worker "$UPB_GATE_WORKER"} > /dev/null
                     aside "$V/gated"
-                    UPB_GATE_RESULT="$V/gate_stage.$TS.json" bash "$S/run_train.sh" "$V/gated" "$PARENT" "${D[@]}" --steps 12
+                    UPB_GATE_RESULT="$V/gate_stage.$TS.json" UPB_GATE_STAGE="${UPB_GATE_STAGE:-NC1}" bash "$S/run_train.sh" "$V/gated" "$PARENT" "${D[@]}" --steps 12
                     [[ "$(ls "$V/gated/train"/checkpoint_*.pt | wc -l)" == 1 && -s "$V/gated/train/checkpoint_000012.pt" ]]
                     grep -q "stage ${UPB_GATE_STAGE:-NC1}, trainer revision r5" "$V/gated/guards/gate.txt"; cat "$V/gated/guards/gate.txt" ;;
     cpu-tests)      cd "$UPB_REPO"; CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" -m pytest tests -q -p no:cacheprovider ;;

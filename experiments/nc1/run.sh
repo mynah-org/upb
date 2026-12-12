@@ -34,7 +34,7 @@ step() {
             test -s "$D/train/checkpoint_000006.pt"; "$UPB_PY" "$S/validation/cleanup.py" "$D" "$D/cleanup.json" ;;
     train)  ARM=$1; PARENT=$2; shift 2; D="$X/$ARM"; mkdir -p "$D"; STAGE=${UPB_GATE_STAGE:-NC1}; G="$D/gate_$STAGE.$(date -u +%Y%m%dT%H%M%SZ).json"
             "$UPB_PY" "$UPB_REPO/experiments/r9/v3/audit_ledger.py" gate "$UPB_LEDGER" "$STAGE" "$G" --evidence-root "$R9ROOT" ${UPB_GATE_WORKER:+--worker "$UPB_GATE_WORKER"} > /dev/null
-            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.35} UPB_GATE_RESULT="$G" bash "$S/run_train.sh" "$D" "$PARENT" "$@"
+            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.35} UPB_GATE_RESULT="$G" UPB_GATE_STAGE="$STAGE" bash "$S/run_train.sh" "$D" "$PARENT" "$@"
             "$UPB_PY" -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get('status')=='COMPLETE' else 1)" "$D/train/results.json" ;;
     read|gen) ARM=$1; CK=$2; PN=$3; PAN=$4; REV=${5:-$(upb_commit)}; D="$X/$ARM/gen_$PN"
             if [[ ! -s "$D/results.json" ]]; then [[ -e "$D" ]] && mv "$D" "$D.failed_$(date -u +%Y%m%dT%H%M%SZ)"
@@ -43,7 +43,9 @@ step() {
     score)  ARM=$1; PN=$2; bash "$S/run_score.sh" "$X/$ARM/gen_$PN" "$ARM" "$CFG" ;;
     retain) ARM=$1; D="$X/$ARM"
             CUDA_VISIBLE_DEVICES="" "$UPB_PY" "$S/retain.py" "$D/train" "$UPB_RUNTIME/queues/standalone.json" "$UPB_CAMPAIGN_QUEUE" --remove-full
-            for g in "$D"/gen_*; do [[ -d "$g" && ! -e "$g/flac_manifest.json" ]] && "$UPB_PY" "$S/audio_to_flac.py" "$g" --remove-wav; done ;;
+            for g in "$D"/gen_*; do      # finished generations only (a directory set aside as .failed_* keeps its files); an `if`, so the loop's status is not a skipped directory's
+              if [[ -d "$g" && "$g" != *.failed_* && -s "$g/results.json" && ! -e "$g/flac_manifest.json" ]]; then "$UPB_PY" "$S/audio_to_flac.py" "$g" --remove-wav; fi
+            done ;;
     chimera) ARM=$1; BB=$2; ENC=$3; mkdir -p "$X/$ARM"    # diagnostic: backbone of one arm, encoder of another (CPU)
             CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_chimera.py" "$BB" "$ENC" "$X/$ARM/chimera.pt" ;;
     modscale) ARM=$1; CK=$2; ROW=$3; SC=$4; mkdir -p "$X/$ARM"   # diagnostic: one modifier vector scaled (CPU)

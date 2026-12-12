@@ -43,6 +43,8 @@ class UPBTTS:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from upbn.encoder import build_encoder
         release, foundation = Path(release), Path(foundation)
+        if dtype not in ("float32", "bfloat16"):
+            raise ValueError(f"dtype {dtype!r}: float32 (the validated precision) or bfloat16 (changes the generation)")
         weights = load_file(str(release / "model.safetensors"))
         flow_state = {k[len("model.flow_lm."):]: v for k, v in weights.items() if k.startswith("model.flow_lm.")}
         cpe_state = {k[len("cpe."):]: v for k, v in weights.items() if k.startswith("cpe.")}
@@ -55,9 +57,10 @@ class UPBTTS:
         lt["tokenizer_path"], lt["tokenizer"] = str(foundation / "tokenizer.json"), "tokenizers"
         lt["n_bins"] = int(flow_state["conditioner.embed.weight"].shape[0]) - 1
         cfg["capitalize_first_letter"] = False
-        tmp = Path(tempfile.mkdtemp(prefix="upb_tts_")) / "model.yaml"
-        tmp.write_text(yaml.safe_dump(cfg, sort_keys=False))
-        model = TTSModel.load_model(config=str(tmp))
+        with tempfile.TemporaryDirectory(prefix="upb_tts_") as d:      # the configuration file is only needed while loading
+            tmp = Path(d) / "model.yaml"
+            tmp.write_text(yaml.safe_dump(cfg, sort_keys=False))
+            model = TTSModel.load_model(config=str(tmp))
         model.flow_lm.load_state_dict(flow_state, strict=True)          # every backbone tensor comes from the release
         encoder = build_encoder(json.loads((release / "cpe_config.json").read_text()), cpe_state)
         dev = torch.device(device)
@@ -88,6 +91,8 @@ class UPBTTS:
         import torch.nn.functional as Fn
         from pocket_tts.models import flow_lm as F
         from pocket_tts.modules.stateful_module import increment_steps, init_states
+        if eos_countdown < 0 or max_frames < 1:
+            raise ValueError("eos_countdown must be >= 0 (0 and 1 both stop at the first frame over the threshold, as the reference evaluator does) and max_frames >= 1")
         if language is not None and language not in self.languages:
             raise ValueError(f"language {language!r} is not one of {self.languages}; pass None for the null language")
         fl, mimi = self.flow, self.mimi

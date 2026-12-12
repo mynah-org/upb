@@ -49,10 +49,11 @@ def world(tmp_path, trainer=b"print('trainer r6')\n", listed=None, stage="R6P", 
     return repo, ledger, gate
 
 
-def run_gate(tmp_path, steps, repo=None, ledger=None, gate=None):
-    env = {**os.environ, "UPB_PY": sys.executable, "UPB_REPO": str(repo or tmp_path), "UPB_GATE_RESULT": str(gate or ""), "UPB_LEDGER": str(ledger or "")}
-    d = tmp_path / f"guards_{steps}_{time.time_ns()}"
-    r = subprocess.run(["bash", "-c", f'. "{ROOT}/standalone/guards.sh"; upb_guard_gate "{d}" {steps}'], env=env, capture_output=True, text=True)
+def run_gate(tmp_path, steps, repo=None, ledger=None, gate=None, want="R6P", extra_env=None):
+    env = {**os.environ, "UPB_PY": sys.executable, "UPB_REPO": str(repo or tmp_path), "UPB_GATE_RESULT": str(gate or ""), "UPB_LEDGER": str(ledger or ""),
+           "UPB_GATE_STAGE": want, **(extra_env or {})}
+    d = tmp_path / f"guards_{time.time_ns()}"
+    r = subprocess.run(["bash", "-c", f'. "{ROOT}/standalone/guards.sh"; upb_guard_gate "{d}" "{steps}"'], env=env, capture_output=True, text=True)
     return r.returncode, r.stderr, (d / "gate.txt").read_text() if (d / "gate.txt").exists() else ""
 
 
@@ -71,7 +72,7 @@ def test_a_valid_gate_of_the_checkouts_revision_is_accepted(tmp_path):
 
 
 @pytest.mark.parametrize("kw,why", [
-    ({"stage": "NC1"}, "is not revision r5"),                       # a gate of a stage bound to ANOTHER trainer revision (D12-11)
+    ({"stage": "NC1"}, "asks for stage R6P"),                       # a gate of ANOTHER stage, whatever its revision
     ({"listed": b"other bytes"}, "is not revision r6"),             # the checkout's trainer differs from the pinned list
     ({"age_s": 90000}, "gate result refused"),                      # older than 24 hours
     ({"age_s": -3600}, "gate result refused"),                      # dated in the future
@@ -117,3 +118,42 @@ def test_case_new_speech_without_a_licence_receipt_is_refused(tmp_path):
     man.write_text('{"filename": "fr__y"}\n')                                 # the manifest changed after the receipt was written
     rec.write_text(json.dumps(good))
     assert run_donor(tmp_path, man, rec)[0] != 0
+
+
+# --- regression cases from the independent code review of 2026-12-13 ------------------------------------------------
+def test_case_a_gate_of_another_stage_is_refused_even_with_the_same_trainer(tmp_path):
+    repo, ledger, gate = world(tmp_path)                       # a valid R6P gate
+    rc, err, _ = run_gate(tmp_path, 1000, repo, ledger, gate, want="NC1")
+    assert rc != 0 and "asks for stage NC1" in err
+    rc, err, _ = run_gate(tmp_path, 1000, repo, ledger, gate, want="")
+    assert rc != 0 and "must name its stage" in err
+
+
+def test_case_step_counts_that_bash_and_the_trainer_read_differently_are_refused(tmp_path):
+    """012 is ten in shell arithmetic and twelve for the trainer; an empty or non-numeric value was zero."""
+    for bad in ("012", "008", "", "foo", "1e3", "-5", "0"):
+        rc, err, txt = run_gate(tmp_path, bad)
+        assert rc != 0 and "not a plain positive integer" in err and not txt, bad
+    rc, _, txt = run_gate(tmp_path, 1000, extra_env={"UPB_SMOKE_MAX_STEPS": "100000"})      # the cap is not the caller's to raise
+    assert rc != 0 and not txt
+    assert run_gate(tmp_path, 10)[0] == 0 and run_gate(tmp_path, 11)[0] != 0
+
+
+def test_case_a_trainer_file_unknown_to_the_pinned_list_is_refused(tmp_path):
+    repo, ledger, gate = world(tmp_path)
+    (repo / "upbn" / "extra_objective.py").write_text("x = 1\n")
+    rc, err, _ = run_gate(tmp_path, 1000, repo, ledger, gate)
+    assert rc != 0 and "extra_objective.py" in err
+
+
+def run_args(*args):
+    r = subprocess.run(["bash", "-c", f'. "{ROOT}/standalone/guards.sh"; upb_guard_args "$@"', "x", *args], capture_output=True, text=True)
+    return r.returncode, r.stderr
+
+
+def test_case_options_the_launcher_sets_cannot_be_overridden_or_abbreviated():
+    assert run_args("--scope", "joint", "--steps", "1000", "--parent-weights", "ema", "--stop-at", "3", "--seed", "1")[0] == 0
+    for bad in (["--donor-manifest", "/x.jsonl"], ["--donor-manifest=/x.jsonl"], ["--out", "/elsewhere"], ["--o=/elsewhere"], ["--replay-manifest", "/r"],
+                ["--parent", "/p.pt"], ["--paren", "/p.pt"], ["--donor-lang", "de"], ["--step", "1000"], ["--ste=1000"], ["--model-dir", "/m"]):
+        rc, err = run_args("--scope", "joint", *bad)
+        assert rc != 0 and "refused" in err, bad

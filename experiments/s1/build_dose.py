@@ -40,10 +40,12 @@ def main() -> int:
         print(f"{a.out} exists", file=sys.stderr); return 6
     rows, missing = [], 0
     for x in open(a.source, encoding="utf-8"):
-        if a.substring not in x:
+        if a.substring not in x:                               # fast pre-filter on the line; the PATH is what is tested
             continue
         r = json.loads(x)
         p = r["path"]
+        if a.substring not in p:
+            continue
         if not os.path.exists(p):
             missing += 1; continue
         name = os.path.splitext(os.path.basename(p))[0]
@@ -52,7 +54,8 @@ def main() -> int:
     for r in rows:
         by.setdefault(r["speaker"], []).append(r)
     rng = random.Random(a.seed)
-    readers = sorted(k for k, v in by.items() if len(v) >= 12)                # readers with enough rows to serve either side
+    usable = lambda v: [r for r in v if MIN_S <= r["duration"] <= EVAL_MAX_S]  # noqa: E731
+    readers = sorted(k for k, v in by.items() if len(usable(v)) >= 12)        # enough rows of usable length to serve either side
     rng.shuffle(readers)
     ev_readers, tr_readers = readers[:EVAL_READERS], readers[EVAL_READERS:]
     ev_pool = [r for k in ev_readers for r in by[k] if MIN_S <= r["duration"] <= EVAL_MAX_S]
@@ -86,20 +89,26 @@ def main() -> int:
         for tag, sel in ((f"R{h:g}", rnd), (f"P{h:g}", cov)):
             subsets[tag] = sel["rows"]
             report["subsets"][tag] = {"method": sel["method"], "removed_before_selection": sel["removed_before_selection"], "pool_rows": sel["pool_rows"], "coverage": sel["coverage"]}
+    built = [k for k in subsets]
+    problems = []
+    if len(eval_rows) != N_EVAL or len(dev_rows) < 12:
+        problems.append(f"evaluation panel {len(eval_rows)} of {N_EVAL} rows, development set {len(dev_rows)} rows")
+    if not built:
+        problems.append("no training subset could be built at the requested hours")
     os.makedirs(a.out)
 
     def write(name, rs, split):
-        mates = {}
-        for r in rows:
-            mates.setdefault(r["speaker"], []).append(r)
-        out = []
+        """Rows as the trainer and the evaluator read them. NO prompt is written: both assign a row's voice prompt
+        from another row of the same reader INSIDE the manifest they are given, so a subset is never exposed to
+        recordings outside itself. A reader with a single row in a subset would lose it there: refused here."""
+        per = {}
         for r in rs:
-            others = sorted((m for m in mates[r["speaker"]] if m["id"] != r["id"]), key=lambda m: m["id"])
-            if not others:
-                continue
-            m = others[random.Random(f"{a.seed}:{r['id']}").randrange(len(others))]
-            out.append({"filename": f"{a.lang}__{r['id']}", "audio": r["audio"], "ipa": r["ipa"], "language": a.lang, "duration": r["duration"],
-                        "speaker": f"{a.lang}-{r['speaker']}", "split": split, "prompt_audio": m["audio"]})
+            per[r["speaker"]] = per.get(r["speaker"], 0) + 1
+        lone = sorted(k for k, n in per.items() if n < 2)
+        if lone:
+            problems.append(f"{name}: readers with a single row (no prompt mate inside the subset): {lone[:5]}")
+        out = [{"filename": f"{a.lang}__{r['id']}", "audio": r["audio"], "ipa": r["ipa"], "language": a.lang, "duration": r["duration"],
+                "speaker": f"{a.lang}-{r['speaker']}", "split": split} for r in rs]
         p = os.path.join(a.out, name)
         with open(p, "w", encoding="utf-8") as f:
             f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in out)
@@ -116,7 +125,9 @@ def main() -> int:
         if a_ is not None and b_ is not None:
             nested[f"R{hours[i]:g} within R{hours[i + 1]:g}"] = round(len({r["id"] for r in a_} & {r["id"] for r in b_}) / max(len(a_), 1), 3)
     report["random_subsets_overlap"] = nested
-    report["status"] = "COMPLETE" if not any(report["leakage_check"].values()) else "FAILED"
+    report["eval_texts"] = sorted(exclude["texts"])           # for tools that select from the same pool later
+    report["problems"] = problems
+    report["status"] = "COMPLETE" if not any(report["leakage_check"].values()) and not problems else "FAILED"
     json.dump(report, open(os.path.join(a.out, "REPORT.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps({"status": report["status"], "files": report["files"], "leakage_check": report["leakage_check"], "overlap": nested,
                       "coverage": {k: {"phones": v["coverage"]["phones"]["covered"], "missing": len(v["coverage"]["phones"]["missing"]), "thin": len(v["coverage"]["phones"]["with_fewer_than_5"]),

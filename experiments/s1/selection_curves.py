@@ -23,9 +23,13 @@ def main() -> int:
     for x in open(a.source, encoding="utf-8"):
         if a.substring in x:
             r = json.loads(x)
+            if a.substring not in r["path"] or not os.path.exists(r["path"]):      # the PATH is tested; rows without audio are not candidates
+                continue
             name = os.path.splitext(os.path.basename(r["path"]))[0]
             rows.append({"id": name, "ipa": r["transcript"], "duration": float(r["duration"]), "speaker": name.split("_")[0]})
-    exclude = {"speakers": rep["eval_readers"]}
+    if "eval_texts" not in rep:
+        raise SystemExit("the dose report holds no eval_texts: rebuild it with the current build_dose.py (held-out texts must be excluded here too)")
+    exclude = {"speakers": rep["eval_readers"], "texts": rep["eval_texts"]}
     budgets = [float(m) * 60 for m in a.budgets_min.split(",")]
     lim = rep["limits"]
     out = S.curves(rows, budgets, profiles=("breadth", "depth", "balanced", "rare_floor"), seeds=(1, 2, 3, 4, 5), speaker_cap_s=a.cap_s,

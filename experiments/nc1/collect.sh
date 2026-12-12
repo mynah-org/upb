@@ -4,14 +4,14 @@
 set -uo pipefail
 TAG=${1:?}; shift
 S=$(cd "$(dirname "$0")/../../standalone" && pwd); . "$S/env.sh" || exit 2
-X="$UPB_RUNTIME/exp/nc1"
+X="$UPB_RUNTIME/exp/nc1"; . "$(dirname "$0")/fetch.sh"
+ERR=0
 for ARM in "$@"; do
   for PN in zx sx hx qx; do
-    [[ -s "$X/$ARM/gen_$PN/results.json" ]] && continue
-    if ssh -o BatchMode=yes "$UPB_PEER_SSH" "test -s ~/upb-runtime/exp/nc1/$ARM/gen_$PN/results.json" 2>/dev/null; then
-      mkdir -p "$X/$ARM"
-      ssh -o BatchMode=yes "$UPB_PEER_SSH" "cd ~/upb-runtime/exp/nc1/$ARM && tar cf - gen_$PN" | tar xf - -C "$X/$ARM" && echo "fetched $ARM gen_$PN"
-    fi
+    upb_fetch "$ARM" "gen_$PN"; (( $? == 2 )) && ERR=1
   done
 done
-exec bash "$(dirname "$0")/analyze.sh" "$TAG" "$@"
+(( ERR )) && echo "WARNING: at least one transfer failed: the tables below are made without it (see the messages above)"
+bash "$(dirname "$0")/analyze.sh" "$TAG" "$@"; RC=$?
+(( ERR )) && exit 3
+exit $RC

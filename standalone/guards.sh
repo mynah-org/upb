@@ -12,12 +12,17 @@ upb_guard_budget() {
   "$UPB_PY" "$UPB_REPO/standalone/budget.py" "$UPB_STAGE_ESTIMATE_H" "$d/budget_guard.$(date -u +%Y%m%dT%H%M%SZ).json" > "$d/budget_guard.last.log" 2>&1 \
     || { echo "refused by the budget guard (see $d/budget_guard.last.log)" >&2; tail -5 "$d/budget_guard.last.log" >&2; return 4; }
 }
+# The step count of a bounded smoke is FIXED here (10): it is not read from the environment, so a caller cannot
+# raise it to skip the gate (independent review, 2026-12-13).
+UPB_SMOKE_CAP=10
 upb_guard_gate() {
-  local d="$1" steps="$2"; mkdir -p "$d"
-  if (( steps <= ${UPB_SMOKE_MAX_STEPS:-10} )); then echo "bounded smoke of $steps steps: no ledger gate required" > "$d/gate.txt"; return 0; fi
-  "$UPB_PY" - "${UPB_GATE_RESULT:-}" "${UPB_LEDGER:-}" "$d/gate.txt" "$UPB_REPO" <<'PY' || { echo "refused: a training of more than ${UPB_SMOKE_MAX_STEPS:-10} steps needs a passing ledger gate (UPB_GATE_RESULT, UPB_LEDGER)" >&2; return 4; }
-import calendar, hashlib, json, os, sys, time
-res, ledger, out, repo = sys.argv[1:5]
+  local d="$1" steps="$2" want="${3:-${UPB_GATE_STAGE:-}}"; mkdir -p "$d"
+  if ! [[ "$steps" =~ ^[1-9][0-9]*$ ]]; then echo "refused: the step count '$steps' is not a plain positive integer" >&2; return 4; fi
+  if (( 10#$steps <= UPB_SMOKE_CAP )); then echo "bounded smoke of $steps steps: no ledger gate required" > "$d/gate.txt"; return 0; fi
+  if [[ -z "$want" ]]; then echo "refused: a gated training must name its stage (UPB_GATE_STAGE): a gate of another stage is not accepted" >&2; return 4; fi
+  "$UPB_PY" - "${UPB_GATE_RESULT:-}" "${UPB_LEDGER:-}" "$d/gate.txt" "$UPB_REPO" "$want" <<'PY' || { echo "refused: a training of more than $UPB_SMOKE_CAP steps needs a passing ledger gate of its stage (UPB_GATE_RESULT, UPB_LEDGER, UPB_GATE_STAGE)" >&2; return 4; }
+import calendar, glob, hashlib, json, os, sys, time
+res, ledger, out, repo, want = sys.argv[1:6]
 try:
     r = json.load(open(res)); sha = hashlib.sha256(open(ledger, "rb").read()).hexdigest()
     age = time.time() - calendar.timegm(time.strptime(r["generated_at"], "%Y-%m-%dT%H:%M:%SZ"))
@@ -31,6 +36,8 @@ try:
     L = json.load(open(ledger)); stage = r.get("stage")
     if stage not in (L.get("stages") or []):
         raise ValueError(f"stage {stage} is not in the ledger")
+    if stage != want:
+        raise ValueError(f"the gate result is for stage {stage}, this training asks for stage {want}")
     rev = (L.get("stage_revision") or {}).get(stage)
     listed = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(ledger))), (L["revisions"][rev] if rev else L["final_revision"])["sources_file"])
     names, bad = 0, []
@@ -40,8 +47,10 @@ try:
             names += 1; f = os.path.join(repo, name)
             if not os.path.exists(f) or hashlib.sha256(open(f, "rb").read()).hexdigest() != h:
                 bad.append(name)
-    if not names or bad:
-        raise ValueError(f"the checkout's trainer is not revision {rev or 'final'} of stage {stage}: {bad or 'no trainer file listed'}")
+    listed_names = {line.split(None, 1)[1].strip().lstrip("*") for line in open(listed) if line.split(None, 1)[1].strip().lstrip("*").startswith("upbn/")}
+    extra = sorted({"upbn/" + os.path.basename(f) for f in glob.glob(os.path.join(repo, "upbn", "*.py"))} - listed_names)
+    if not names or bad or extra:      # a trainer file that the pinned list does not know is not that revision either
+        raise ValueError(f"the checkout's trainer is not revision {rev or 'final'} of stage {stage}: {bad or extra or 'no trainer file listed'}")
 except Exception as exc:
     print(f"gate result refused: {type(exc).__name__}: {exc}", file=sys.stderr); sys.exit(4)
 open(out, "w").write(f"ledger gate {res}: stage {stage}, trainer revision {rev or 'final'} ({names} files equal to {listed}), ledger {sha}, generated {r['generated_at']}\n")
@@ -69,4 +78,19 @@ if bad:
     print(f"donor receipt refused: {bad}", file=sys.stderr); sys.exit(4)
 open(out, "w").write(f"donor manifest {man} sha256 {sha}: {r['source']} | {r['licence']} | {r['licence_status']}\n")
 PY
+}
+
+# Options the launcher sets itself must not come again from the caller: the trainer takes the LAST occurrence (and
+# accepts unambiguous abbreviations), so a trailing --donor-manifest, --out or --step 1000 would pass every guard and
+# then train something else (independent review, 2026-12-13). usage: upb_guard_args "$@"   (the trainer options)
+upb_guard_args() {
+  local a name f; local forbidden=(--parent --model-dir --pocket-root --donor-manifest --donor-dev-manifest --donor-language --replay-manifest --replay-dev-manifest --out)
+  for a in "$@"; do
+    [[ "$a" == --* ]] || continue
+    name=${a%%=*}
+    for f in "${forbidden[@]}"; do
+      if [[ "$f" == "$name"* ]]; then echo "refused: the option $name is set by the launcher (or abbreviates $f)" >&2; return 4; fi
+    done
+    if [[ "--steps" == "$name"* && "$name" != --steps ]]; then echo "refused: $name abbreviates --steps (write it in full: the gate reads it)" >&2; return 4; fi
+  done
 }
