@@ -75,3 +75,9 @@ experimental foundation, not the boundary of UPB. Details: `docs/objectives.md`.
    `reviews/<date>_.../`, not to `STATE.md`. 2. Update `FINDINGS.md` only for evidence-backed changes, with pointers.
 3. Rebuild the ledger if findings changed. 4. Commit (English, imperative, body says what and why; the configured
    git identity; no agent or vendor attribution, no co-author lines). 5. Always: say plainly what was NOT verified.
+
+## Model family and neighbouring projects
+Product readiness and composition research are judged apart: `docs/RELEASE_POLICY.md`, `docs/MODEL_CAPABILITY.md`,
+`docs/RELEASE_REGISTRY.md`. What belongs in UPB, in STIT and in mynah-s2s: `docs/ECOSYSTEM.md`. No weights or cards
+are published without the owner's approval of the exact files. The repository, not a conversation, is the memory:
+leave `STATE.md` so that another agent can continue from it.

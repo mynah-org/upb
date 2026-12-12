@@ -1,30 +1,43 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-12 12:20 UTC. Nothing runs. Campaign lanes EMPTY; standalone queues idle.
+Last update: 2026-12-12 13:10 UTC. **Cycle NC1 is RUNNING on both workers** (standalone queues, entries `SA-nc1-*`).
 
-## START HERE (handover entry point for the next session)
-1. `AGENTS.md` (rules), this file, then `FINDINGS.md` from "MEASURED on 2026-12-12" to "What 'validated' means".
-2. What to do next: `docs/NEXT_CYCLE.md` (four stages, prepared, NOTHING launched). How to run it:
-   `docs/STANDALONE.md` ("Launching work", "Execution contract"). Which weights: `docs/MODEL_REGISTRY.md`.
-3. Before acting on a worker: `date -u`, `python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json`,
-   `df -h /`, and the budget: `. standalone/env.sh && $UPB_PY standalone/budget.py 0.3 ~/upb-runtime/guard/read.json`.
-4. One bounded experiment, end to end (machine 1, from `~/upb` after `git pull --ff-only`):
-   - prepare: one queue entry per step, pattern `standalone/validation/make_entries.py` / `run.sh`; **entry ids
-     start with `SA-`** (the budget guard counts by that prefix and refuses a standalone queue holding any other
-     id); decision rule written in the plan BEFORE the run; `UPB_STAGE_ESTIMATE_H` set per GPU step;
-   - review: the entry list and any code change go to an independent reviewer before the queue (Neon: `agy -p
-     "$(cat PROMPT.md)" --effort high` on the development machine; Codex there);
-   - launch: gate `python3 experiments/r9/v3/audit_ledger.py gate $UPB_LEDGER NC1 OUT.json --evidence-root
-     ~/fable-upb-staging/regression/upb_native_r9`, then `UPB_GATE_RESULT=OUT.json standalone/run_train.sh RUN
-     PARENT [options]` inside the entry; add with `python3 experiments/r9/qadd.py QUEUE < entries.json`;
-   - monitor: `qstat.py`; one background waiter, no polling;
-   - score: `standalone/run_generate.sh` (set `UPB_EVAL_UPBN_REV` to the training commit for a checkout-trained
-     arm), `standalone/run_score.sh`, tables with `experiments/r9/next/iv_table.py`, base identity with
-     `identity_extract.py` + `identity_summary.py` — report marking AND base jointly, recall AND twin false alarms;
-   - retain: `standalone/retain.py RUN/train QUEUES --remove-full`, `standalone/audio_to_flac.py GEN --remove-wav`;
-   - document: readout section, `FINDINGS.md`, ledger (`build_ledger.py`), this file; sanitised evidence only.
-5. The first full-length arm from the checkout is itself a test (never run at 1,000 steps from there): read it
-   against an existing arm of the same recipe before launching the rest.
+## START HERE (any agent: Codex Luna, Neon, Fable — the repository is the memory, not a conversation)
+1. `AGENTS.md` (rules), this file, `FINDINGS.md` (what is established, corrected, rejected).
+2. The two objectives are judged apart (`docs/RELEASE_POLICY.md`): **A — a usable model** (`docs/MODEL_CAPABILITY.md`,
+   `docs/RELEASE_REGISTRY.md`, candidate `releases/v0.2.0-preview.1/`) and **B — composition and incremental
+   acquisition** (`docs/NEXT_CYCLE.md`, readout `reviews/20261211_evening/NIGHT_READOUT.md` sections 22-27).
+3. Canonical documents: scientific state = this file + `FINDINGS.md`; active experiments = "Running" below +
+   `docs/NEXT_CYCLE.md` (cycle NC1, rules fixed before the readouts); ledger = `reviews/20261210_neon_r3_audit/`;
+   anchors and genealogy = `docs/MODEL_REGISTRY.md`, `docs/GENEALOGY_AND_RELEASE_ROADMAP.md`; releases =
+   `docs/RELEASE_REGISTRY.md`; storage = `docs/storage.md`; budget = "Budget" below (read it with
+   `standalone/budget.py`); the three repositories = `docs/ECOSYSTEM.md`; how to run = `docs/STANDALONE.md`;
+   independent reviews and their dispositions = `reviews/20261212_nc1/review/RECONCILIATION.md`.
+4. Workflow: Codex Remote on the development machine, Neon through `agy` locally, SSH to both workers. No agent runs
+   on the workers.
+
+## Running (verify before acting: `python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json` on each worker)
+| worker | chain (in order) | expected end |
+|---|---|---|
+| 1 | A-only (DONE: A acquired, 110 of 150) → its readouts → A→B → C_A → A→J → A→B with the encoder frozen → export parity of the release candidate | about 15:45 UTC |
+| 2 | B-only (trained) → B→A → generations → C_B → swap seeds 2 / 3 → modifier strength 0.65 / 0.80 on seed 2 → swap seeds 1 / 2 → A→replay only | about 16:15 UTC |
+Generations made on worker 2 are scored and decoded on worker 1: copy `~/upb-runtime/exp/nc1/<ARM>/gen_*` there, then
+`bash experiments/nc1/analyze.sh TAG ARM...` in tmux (CPU). Tables land in `~/upb-runtime/exp/nc1/tables/`.
+When an arm's readouts are in the repository: `experiments/nc1/run.sh retain ARM` (snapshot + FLAC).
+**To do when the chains end**: analysis of every arm by the rules of `docs/NEXT_CYCLE.md` (identity by the
+one-against-the-rest rule, `~/upb-runtime/exp/nc1/calib2/`), readout section 28, `FINDINGS.md`, retain the arms,
+install the ledger (389 findings) on both workers, remove the two CPU equivalence runs on worker 2
+(`runs/ACQ3-R5EQ-M2-V4`, `-V5`: 7 GiB, by the manual allowlist procedure).
+
+## Next experimental decisions (proposed, in order; nothing here is launched)
+1. Corrected twin term (detach the plain twin's branch, anchor it to the parent): new trainer revision, smoke,
+   review, stage; then one seen arm read on the q panel (ledger D12-16; 0.43 GPU-hours).
+2. Codec (copy-synthesis) condition for the identity rules; direction of the modifier across seeds (CPU).
+3. Retention recipe chosen from NC1's outcome: small rehearsal / function-space anchoring to the first stage.
+4. The product evaluations of `docs/MODEL_CAPABILITY.md` section 6 (matched panel with Mixed23 and generation 0,
+   speaker similarity, listening pack, speed and long utterances, loader).
+5. Owner decisions: the weight-merging diagnostic (not run: standing instruction); pushing the documentation
+   branches `docs/ecosystem` of STIT and mynah-s2s (committed locally, not pushed); approval of any release.
 
 ## Repository
 - Canonical home of UPB since 2026-12-11, public at https://github.com/mynah-org/upb. Commit ids from the first
@@ -39,16 +52,18 @@ Last update: 2026-12-12 12:20 UTC. Nothing runs. Campaign lanes EMPTY; standalon
 configurations and paths are in the registry. Never overwritten; `retain.py` refuses anything outside the standalone
 runtime root.
 
-## Science (details: `reviews/20261211_evening/NIGHT_READOUT.md` sections 8-24; report
-`reviews/20261211_morning/report/UPB_REPORT_20261209_12.pdf`)
-- ESTABLISHED: modifier MARKING of held-out emphatic sibilants by the hybrid design (three acquisition seeds, two
-  parents for zˤ), with a causal account (the pharyngeal feature is necessary and sufficient for the mark).
-- NOT a realised phoneme: read jointly with the decoded base (exploratory), held-out zˤ is marked AND z in 80 / 25 /
-  65 of 150 over three seeds against flat 7 / 26 / 17 (real recordings 121). Failed prediction, recorded.
-- NEGATIVE: a held-out q (core lane) is not composed; it is realised as k. The SEEN arm's q is probe-marked but
-  decoded q in 27 of 434: unverified reference (ledger D12-10).
-- INCONCLUSIVE: relational parents. OPEN: retention after a second acquisition, stopping, other voices.
-- No checkpoint holds two acquired capabilities; nothing is a release candidate.
+## Science (details: readout sections 8-27; report `reviews/20261211_morning/report/`)
+- ESTABLISHED: modifier MARKING of held-out emphatic sibilants by the hybrid design (three seeds, two parents for
+  zˤ), with a causal account. Evaluator: identity rules calibrated on real speech, speaker-disjoint, one against the
+  rest (q, z).
+- NOT a realised phoneme: with the base required, held-out zˤ is 94 / 30 / 67 of 150 over three seeds against flat
+  8 / 31 / 18 (real 132): one seed of three at the flat level; that seed's zˤ has lost its sibilant frication.
+- q: the held-out arm is k; the SEEN arm's q is a partial acquisition (judged q in 0.35 of the tokens; real 0.97).
+- The twin-margin term can be met by damaging the plain twin (code reading; plain k and h change in the seen arm).
+- INCONCLUSIVE: relational parents on marking; with the base required the bounded one loses it. OPEN: retention
+  after a second acquisition (cycle NC1 running), stopping, other voices.
+- As a TTS model: the anchor is at the recogniser's real-speech floor on cs en it sw, weakly evaluated on hi xh yo,
+  yo stopping fails; nothing is released from generation 1 (`docs/MODEL_CAPABILITY.md`).
 
 ## Safeguards (validated 2026-12-12; `docs/STANDALONE.md`)
 - Every standalone GPU launcher runs the budget guard itself (campaign lanes + standalone queues of both machines,
@@ -62,8 +77,9 @@ runtime root.
 - The launchers are a checked path, not an access control: a shell can still call the trainer directly. Do not.
 
 ## Budget
-68.97 of 80 GPU-hours by the guard (12:07 UTC: measured use + its 0.5 h margin); **11.0 remain**. Stages 1-2 of the
-next cycle fit; the whole cycle needs a new authorisation. No public model upload without the owner's approval.
+68.99 of 80 GPU-hours by the guard at the launch of cycle NC1 (12:26 UTC: measured use + its 0.5 h margin). The
+cycle as queued uses about 7 more; **about 4 will remain**. Read the current figure with `standalone/budget.py`.
+No public model upload without the owner's approval of the exact files.
 
 ## Storage (measured 12:11 UTC)
 Free: machine 1 **991.5 GiB**, machine 2 **1,136.1 GiB** (118.6 / 290.1 at the start of 2026-12-12). Thresholds:
@@ -71,10 +87,8 @@ healthy ≥ 1 TiB, preferred 1.5 TiB — machine 1 is 32.5 GiB under the healthy
 `reviews/20261212_storage/operations/`.
 
 ## Blockers and open points (in order of weight)
-1. **Machine 2 cannot run a gated training**: revision 5 of the trainer is not deployed there, so the gate of `NC1`
-   fails (correctly). Deploy and validate it there (`reviews/20261210_neon_r3_audit/validation_scripts/make_v5.sh`,
-   `validate_v5.sh`; a few GPU minutes) or keep trainings on machine 1. Panel readouts stay on machine 1 anyway
-   (scorer identity, ledger OWN-41).
+1. Machine 2 now runs gated trainings (revision 5 deployed and checked there on 2026-12-12, ledger D12-13). Panel
+   scoring and decoding stay on machine 1 (scorer identity, ledger OWN-41).
 2. **The q reference is unverified** (D12-10): listen to the seen q arm in the day pack and measure place before
    any q result is used; calibration case for the q|k probe cell in STIT.
 3. **No calibrated identity rule**: the base-consonant decode is exploratory; the voicing rule failed calibration.
@@ -87,6 +101,6 @@ healthy ≥ 1 TiB, preferred 1.5 TiB — machine 1 is 32.5 GiB under the healthy
    Codex Remote on the development machine with SSH to both workers and Neon through `agy` locally.
 
 ## Ledger
-385 findings (rebuilt and installed on both workers on 2026-12-12, sha256 `18b8ee8b…d387`):
-`reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`; where each open one can be resolved:
-`reviews/20261211_afternoon/LEDGER_TRIAGE.md`. Findings of the day: series D12-01 … D12-12.
+389 findings in the repository (series D12-01 … D12-16 are today's); the workers hold the 386-finding build until
+the chains end (installing a ledger changes its hash; running entries make their own gate at start).
+`reviews/20261210_neon_r3_audit/AUDIT_LEDGER.md`; triage of open ones: `reviews/20261211_afternoon/LEDGER_TRIAGE.md`.

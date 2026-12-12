@@ -30,3 +30,9 @@ Dated work lives under `reviews/<date>_<topic>/`: reviews with their prompts, re
 `reviews/20261211_morning/` (campaign report sources), `reviews/20261210_neon_r3_audit/` (ledger).
 Historical records keep the paths of the checkout they were written in (`research/upb/...`, worker paths): read
 them relative to this repository's root; they are not rewritten.
+
+## Model family, releases and the three projects (2026-12-12)
+- `MODEL_CAPABILITY.md` — what the current models can do as TTS models (kept apart from the composition research).
+- `RELEASE_POLICY.md`, `RELEASE_REGISTRY.md` — artifact classes, versioning, gates; what is public and what is prepared.
+- `ECOSYSTEM.md` — what UPB, STIT and mynah-s2s own and their interfaces.
+- `NEXT_CYCLE.md` — the running cycle (NC1) with its rules.
