@@ -90,7 +90,7 @@ def test_stored_tables_of_cycle_nc1_reproduce_the_readout():
     with pytest.raises(ValueError):                              # the historical plan has no gates: refused for a new readout
         V.judge(p, t)
     out = V.judge(p, t, legacy_count_only=True)
-    assert out["scope"].startswith("COUNT ONLY") and out["schema"] == "upb-cycle-verdicts/2"
+    assert out["scope"].startswith("COUNT ONLY") and out["schema"] == "upb-cycle-verdicts/2-legacy-count-only"
     assert out["evaluators"]["B"]["status"] == V.UNSUPPORTED and out["evaluators"]["B"]["control_margin"] == pytest.approx(0.7047, abs=1e-3)
     a = {arm: (v["A"]["verdict"], v["A"]["value"]) for arm, v in out["arms"].items() if v["A"]["value"] is not None}
     assert a["A"] == ("ACQUIRED", 110) and a["B"] == ("ABSENT", 5) and a["AB"] == ("PARTIAL", 89)
@@ -202,7 +202,7 @@ def test_case_each_gate_decides_at_its_threshold_and_missing_twin_counts_are_inc
         assert verdict(**{missing: None}) == V.INCONCLUSIVE, missing
     assert verdict(twin_read=0, twin_scored=0, twin_marked=0, twin_decoded_twin=0) == V.INCONCLUSIVE
     assert verdict(marked_and_identity=60, marked=60, twin_marked=40) == V.TWIN_DAMAGED     # a PARTIAL count with a damaged twin
-    assert verdict(marked_and_identity=5, marked=5, twin_marked=40) == "NOT_ACQUIRED"       # nothing acquired: the twin gate does not rename a failure
+    assert verdict(marked_and_identity=5, marked=5, twin_marked=40) == "NOT_ACQUIRED"       # nothing acquired: the name stays, the twin's state is beside it
     assert verdict(marked_and_identity=5, marked=5, target_scored=100) == V.INCONCLUSIVE    # but too little measured is never ABSENT / NOT_ACQUIRED
 
 
@@ -220,3 +220,59 @@ def test_case_a_plan_without_gates_or_with_unusable_thresholds_is_refused():
     p = plan(); p["capabilities"]["B"].update(absent_max=0.6, acquired_min=0.6)
     with pytest.raises(ValueError):
         V.judge(p, tables())
+
+
+# --- verification review of the fixes above (2026-12-13) -----------------------------------------------------------------
+def gated(**change):
+    r = {"target_read": 150, "target_scored": 150, "marked": 120, "decoded_identity": 130, "marked_and_identity": 110,
+         "twin_read": 100, "twin_scored": 100, "twin_marked": 5, "twin_decoded_twin": 90}
+    r.update(change)
+    return r
+
+
+def test_case_the_control_arm_must_be_measured_or_the_evaluator_is_unsupported():
+    t = tables(); t["zx"]["systems"]["B"]["zˤ|z"] = gated(target_scored=1, marked=0, decoded_identity=0, marked_and_identity=0, twin_scored=1, twin_marked=0, twin_decoded_twin=1)
+    out = V.judge(plan(), t)
+    assert out["evaluators"]["A"]["status"] == V.UNSUPPORTED and "not measured enough" in out["evaluators"]["A"]["reason"]
+    assert all(v["A"]["verdict"] == V.UNSUPPORTED for v in out["arms"].values())
+    t["zx"]["systems"]["B"]["zˤ|z"] = gated(marked=5, decoded_identity=121, marked_and_identity=5, twin_scored=None)   # the control's twin not measured
+    assert V.judge(plan(), t)["evaluators"]["A"]["status"] == V.UNSUPPORTED
+
+
+def test_case_gates_that_cannot_refuse_are_refused_and_count_only_mode_is_its_own_schema():
+    for key, bad in (("coverage_min", 0), ("coverage_min", 0.0), ("twin_preserved_min", 0), ("twin_false_alarm_max", 1), ("twin_false_alarm_max", 1.0), ("coverage_min", -0.1)):
+        p = plan(); p["capabilities"]["A"][key] = bad
+        with pytest.raises(ValueError):
+            V.judge(p, tables())
+    with pytest.raises(ValueError):                                # a plan WITH gates is never judged count-only
+        V.judge(plan(), tables(), legacy_count_only=True)
+    assert V.judge(plan(), tables())["schema"] == "upb-cycle-verdicts/2"
+
+
+def test_case_a_damaged_twin_shows_under_every_verdict_name_and_a_leak_stays_a_leak():
+    t = tables()
+    t["zx"]["systems"]["B"]["zˤ|z"] = gated(marked=5, decoded_identity=121, marked_and_identity=5)                    # the control: absent, twin fine
+    t["zx"]["systems"]["A"]["zˤ|z"] = gated(marked=5, decoded_identity=100, marked_and_identity=5, twin_marked=100, twin_decoded_twin=0)
+    t["zx"]["systems"]["BA"]["zˤ|z"] = gated(twin_marked=60)
+    p = plan(); p["arms"]["X"] = {"has": ["B"]}                                                                     # an arm that should NOT have capability A
+    t["zx"]["systems"]["X"] = {"zˤ|z": gated(marked=90, decoded_identity=120, marked_and_identity=80, twin_marked=60)}
+    t["hx"]["systems"]["X"] = t["hx"]["systems"]["B"]
+    a = V.judge(p, t)["arms"]
+    assert (a["A"]["A"]["verdict"], a["A"]["A"]["twin"]) == ("NOT_ACQUIRED", "DAMAGED")                              # nothing acquired AND the twin destroyed: both visible
+    assert (a["X"]["A"]["verdict"], a["X"]["A"]["twin"]) == ("PRESENT_WITHOUT_ITS_ROWS", "DAMAGED")                  # a leak is not renamed
+    assert (a["BA"]["A"]["verdict"], a["BA"]["A"]["count_verdict"], a["BA"]["A"]["twin"]) == (V.TWIN_DAMAGED, "ACQUIRED", "DAMAGED")
+    assert a["B"]["A"]["verdict"] == "ABSENT" and a["B"]["A"]["twin"] == "OK"
+
+
+def test_case_twin_rates_use_their_own_denominators():
+    """twin false alarm over SCORED twins, twin preservation over READ twins, twin coverage scored / read."""
+    def v(**c):
+        t = tables(); t["zx"]["systems"]["A"]["zˤ|z"] = gated(**c)
+        e = V.judge(plan(), t)["arms"]["A"]["A"]
+        return e["verdict"], e["gates"]
+    verdict, g = v(twin_read=100, twin_scored=90, twin_marked=13, twin_decoded_twin=75)
+    assert verdict == "ACQUIRED" and g["twin_coverage"] == 0.9 and g["twin_false_alarm"] == pytest.approx(13 / 90, abs=1e-4) and g["twin_preserved"] == 0.75
+    assert v(twin_read=100, twin_scored=90, twin_marked=14, twin_decoded_twin=75)[0] == V.TWIN_DAMAGED       # 14 / 90 > 0.15 although 14 / 100 is not
+    assert v(twin_read=100, twin_scored=89, twin_marked=5, twin_decoded_twin=80)[0] == V.INCONCLUSIVE
+    with pytest.raises(ValueError):
+        v(twin_read=24, twin_scored=24, twin_decoded_twin=25)
