@@ -40,6 +40,7 @@ import torch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
+from upbn import argcheck as AC  # noqa: E402
 from upbn import objective3 as O  # noqa: E402
 from upbn import phonetics_v2 as v2  # noqa: E402
 from upbn import schema_v3 as v3  # noqa: E402
@@ -377,8 +378,13 @@ def fresh_encoder(cfg_json: dict, state: dict | None = None):
 def main(argv=None) -> int:
     a = parse(argv)
     device = torch.device(a.device)
+    bad = AC.non_finite(a)
+    if bad:                                                    # NaN passes `< 0` and `> 0` alike: it switched a term off without a word
+        raise SystemExit(f"arguments that are not finite numbers: {bad}")
     if a.history_noise < 0:
         raise SystemExit("--history-noise must be >= 0")
+    if a.twin_pairs.strip():
+        parse_pairs(a.twin_pairs, "--twin-pairs")              # always, not only with a retention term
     if not a.resume and a.out.exists() and any(a.out.iterdir()):
         # a finished run, or the partial output of a run that died: a fresh start there would append to its logs and
         # keep its checkpoints next to the new ones. Continue it with --resume or use a new directory.
@@ -437,6 +443,7 @@ def main(argv=None) -> int:
     if ck.get("schema") != T.CHECKPOINT_SCHEMA:
         raise SystemExit(f"{src} is not a {T.CHECKPOINT_SCHEMA} checkpoint")
     parent_sha = T.sha256(a.parent)
+    manifests_now = {r: (getattr(a, r), T.sha256(getattr(a, r))) for r in AC.MANIFEST_ROLES}
     if a.resume:
         was = ck.get("parent") or {}
         if was.get("sha256") != parent_sha or was.get("weights") != a.parent_weights:
@@ -450,6 +457,9 @@ def main(argv=None) -> int:
             raise SystemExit(f"--resume: options differ from the run being continued (stored, given): {diff}")
         if contrast_history_problem(ck["config"], a):
             raise SystemExit(contrast_history_problem(ck["config"], a))
+        mp = AC.manifest_problem(ck["config"].get("manifests_sha256"), manifests_now)
+        if mp:                                                 # the data of a resumed run is the data it started with
+            raise SystemExit(mp)
         if int(ck["step"]) > last_step:
             raise SystemExit(f"--resume: the checkpoint is at step {ck['step']}, beyond the last step {last_step}")
     model, mimi = T.make_model(a.model_dir, a.pocket_root, a.batch_size, device)
@@ -464,11 +474,14 @@ def main(argv=None) -> int:
 
     donor_raw = [r for r in read_manifest(a.donor_manifest, 0, []) if str(r.get("language")) == a.donor_language]
     donor_dev_raw = [r for r in read_manifest(a.donor_dev_manifest, 0, []) if str(r.get("language")) == a.donor_language]
-    excl = {v2.base_segment_key(v2.normalize_ipa(s.strip(), seg_cfg)) for s in a.exclude_donor_segments.split(",") if s.strip()}
+    try:
+        excl_sets = AC.exclusion_sets(a.exclude_donor_segments, lambda item: v2.base_segment_key(v2.normalize_ipa(item, seg_cfg)))
+    except ValueError as exc:
+        raise SystemExit(str(exc))
+    excl = sorted(excl_sets[0] | excl_sets[1])
     removed = 0
     if excl:
-        keep_rows = [r for r in donor_raw if not any(v2.base_segment_key(t.text).replace("ː", "") in excl
-                                                    for t in v2.segment_utterance(r["ipa"], seg_cfg))]
+        keep_rows = [r for r in donor_raw if not AC.is_excluded([v2.base_segment_key(t.text) for t in v2.segment_utterance(r["ipa"], seg_cfg)], excl_sets)]
         removed, donor_raw = len(donor_raw) - len(keep_rows), keep_rows
     order_key = lambda r: hashlib.sha256(str(r["filename"]).encode()).hexdigest()  # noqa: E731
     if a.max_donor_rows:
@@ -523,7 +536,7 @@ def main(argv=None) -> int:
             if not atomic_added:
                 raise SystemExit("--atomic-add-donor-segments: the parent's vocabulary already holds every donor segment; nothing to add")
     if enc.arm == "atomic_fixed":
-        bad = atomic_extension_problems(a.atomic_add_donor_segments, bool(a.resume), ck["config"] if a.resume else None, set(enc.seg_to_id), donor_keys, excl, v2.base_segment_key)
+        bad = atomic_extension_problems(a.atomic_add_donor_segments, bool(a.resume), ck["config"] if a.resume else None, set(enc.seg_to_id), donor_keys, set(excl), v2.base_segment_key)
         if bad:
             raise SystemExit("atomic vocabulary: " + "; ".join(bad))
 
@@ -556,7 +569,7 @@ def main(argv=None) -> int:
     donor_dev, _ = cache(donor_dev_raw[:a.max_dev_rows or 200])
     replay, _ = cache(replay_raw)
     replay_dev, _ = cache(replay_dev_raw[:a.max_dev_rows] if a.max_dev_rows else replay_dev_raw)
-    pairs = dict(x.split(":") for x in a.twin_pairs.split(",") if x.strip())
+    pairs = parse_pairs(a.twin_pairs, "--twin-pairs") if a.twin_pairs.strip() else {}
     feat = {"segments": 0, "unknown_symbol": 0, "atomic_unknown": 0, "atomic_fallback_base": 0, "unknown_language_rows": 0}
 
     def pack_of(ipa: str, lang: str | None) -> dict:
@@ -658,7 +671,7 @@ def main(argv=None) -> int:
         "trainable_encoder_parameters": sum(p.numel() for p in encoder_params), "featurization": feat,
         "languages": list(enc.cfg.languages), "twin_pairs": pairs,
         **({"retain_pairs_parsed": retain_pairs, "retain_rows": len(retain_rows)} if a.retain_weight > 0 else {}),
-        "manifests_sha256": {str(p): T.sha256(p) for p in (a.donor_manifest, a.donor_dev_manifest, a.replay_manifest, a.replay_dev_manifest)},
+        "manifests_sha256": {**{str(p): sha for p, sha in manifests_now.values()}, "by_role": {r: sha for r, (p, sha) in manifests_now.items()}},
     })
     write_json(a.out / "config.json", config)
     t0 = time.time()
