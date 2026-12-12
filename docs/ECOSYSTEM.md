@@ -20,8 +20,10 @@ incrementally from concrete experimental needs — no new framework.
 UPB consumes it for Track S (supervised continual learning: `docs/SUPERVISED_TRACK.md`) and Track C
 (compositionality: `docs/NEXT_CYCLE.md`) and for the promotion gates of a generation. Every evaluation limitation
 UPB finds is a candidate STIT improvement; every validated STIT improvement reaches UPB and mynah-s2s at a pinned
-commit. STIT `main` @ `04d042e` adds `stit.identity` (absolute identity with deletion accounting; the UPB
-identity tools' successor) and `stit.select` (budgeted coverage selection).
+commit. STIT `main` holds `stit.identity` (absolute identity with deletion accounting; the UPB identity tools'
+successor) and `stit.select` (budgeted coverage selection with profiles) since 2026-12-12; both were corrected after
+independent reviews on 2026-12-13. **The commit UPB uses today is named in `STATE.md`** (one place; a document
+that quotes another commit describes the run it reports).
 
 ## Interfaces (explicit and versioned; no implicit cross-repository execution)
 | from → to | interface | version today |

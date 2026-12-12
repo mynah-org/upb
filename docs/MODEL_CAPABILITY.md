@@ -12,7 +12,7 @@ languages in the UPB-native line.
 | languages trained | 23 (am cs de en es et fr ha hi it ko lg nl pl pt ru rw sn sw tr xh yo zu) | **7: cs en hi it sw xh yo** |
 | size | encoder 3.6 MB + Mixed23 backbone | backbone 316.0 M parameters (transformer 302.1 M, flow net 9.8 M, conditioner 4.1 M) + encoder 0.86 M; float32, about 1.27 GB of weights |
 | input | IPA segments → articulatory features; text through espeak-ng G2P in its script | IPA segments → feature schema v3 (`upbn/schema_v3.py`); no text tokenizer |
-| inference path | public script + the runtime's phoneme serving code; runs on CPU | research evaluator only (`standalone/run_generate.sh`); no standalone loader, no export |
+| inference path | public script + the runtime's phoneme serving code; runs on CPU | inference export + standalone loader `inference/upb_tts.py`, verified against the reference evaluator on 2026-12-12 (section 3); no loader in the public runtime |
 | status | PUBLISHED research preview | not released; candidate `v0.2.0-preview.1` in preparation |
 The acquisition arms (Kabyle; 1,000 steps from G1) are SEPARATE checkpoints: each holds one acquisition and a
 regressed stop head. **No checkpoint holds the seven languages plus an acquired capability that passed its gates**;

@@ -22,6 +22,9 @@ Raw and EMA weight sets are both kept wherever a comparison used them. A hardlin
 size" is not identity: only a full hash is.
 
 ## Thresholds (free space per machine, `config/storage_policy.json`)
+(The owner's working target since 2026-12-12 is higher than the policy file's guard thresholds: keep at least
+1 TiB free, 1.5 TiB preferred, so that a family of arms never meets the guard. `STATE.md` reports against that
+target; the launchers refuse by the thresholds below.)
 Healthy at least 500 GiB; warning below 350 GiB; critical below 150 GiB or when the projected peak of the released
 work does not fit. A stage is refused by the guard, never made to fit by deleting; a running job is never stopped
 for a storage target. (On 2026-12-11 evening the machines were at 196 and 402 GiB: both below the warning line,

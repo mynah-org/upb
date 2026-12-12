@@ -23,7 +23,7 @@ directory with `stage.sh`. Until the probe scorer and the STIT revision are show
   their gate entry, prepared entries by hand (`qrelease`). Tools (deployed copies under `$R9`): `qadd.py`,
   `qstat.py`, `qrelease.py`, `qhold.py`, `qretry.py`, `qrecover.py`, `qdryrun.py` (dry run before adding).
 - **Budget**: `python3 $R9/v3/budget_guard.py OUT.json CEILING EST R10 QUEUE PEER_QUEUE_SNAPSHOT`. The ceiling
-  (80 GPU-hours for campaign R10 since 2026-12-11 evening, everything consumed included; 68.97 by the guard on 2026-12-12 12:07 UTC, margin included)
+  (cumulative, everything consumed included; the current ceiling and the last reading are in `STATE.md`; for standalone work read it with `standalone/budget.py` after sourcing `standalone/env.sh`)
   is in `$R9/audit/budget_ceiling.json` and is changed
   only by the owner. Every GPU command of a generated entry starts with the guard. The peer snapshot is a copy of
   the OTHER worker's live queue (`$R9/peer/runs/QUEUE-SNAPSHOT/`, refreshed by `peer_sync.sh`): before releasing

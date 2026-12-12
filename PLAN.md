@@ -66,8 +66,8 @@ acquisition; core-lane composition; stopping; cross-speaker access.
 Joint reading (marking AND base, 2026-12-12): the seed replication does not hold for zˤ once the base is required;
 the seen q arm's q is unverified (FINDINGS, ledger D12-09 / D12-10).
 Next: `docs/NEXT_CYCLE.md` (four stages, prepared, nothing launched; nothing large without the owner's approval).
-Budget: 68.97 of 80 GPU-hours by the guard (2026-12-12 12:07 UTC: measured use of the campaign lanes and the
-standalone queues of both machines, plus the guard's 0.5 h peer margin); **11.0 remain**.
+Budget: see the execution plan above and `STATE.md` (the figure that stood here, 68.97 of 80 on 2026-12-12 12:07
+UTC, is superseded: the ceiling is 140 since that evening).
 
 ## P2 — stopping (EOS) after any continuation
 Frame caps rise after every tested continuation, replay-only included. Head refit on free-running states with the existing fit

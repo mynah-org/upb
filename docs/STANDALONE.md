@@ -13,7 +13,7 @@ From 2026-12-12 new UPB work is launched from the checkout `~/upb` on a worker. 
 | runtime (queues, worker state, runs, validation) | `~/upb-runtime/` | queue `queues/standalone.json`, worker runs under `worker/standalone/runs/` |
 | Pocket TTS training tree, phoneme serving tree | paths in `local.env` (pinned copies kept in place) | imported by path; third-party / lab code, not vendored here |
 | data, manifests, probes | `UPB_STAGE` (kept in place) | nothing is copied |
-| STIT | historical: `~/stit-integration/src` (commit `ff68d3d`; every R9 / R10 readout); canonical for new work: `~/upb-runtime/stit/current` = public `main` @ `986d853` | the historical tree is untouched; the probe scorer still reads it (its paths are part of the pinned bytes) |
+| STIT | historical: `~/stit-integration/src` (commit `ff68d3d`; every R9 / R10 readout); canonical for new work: `~/upb-runtime/stit/current` = the commit installed by `standalone/install_stit.sh COMMIT` (the current pin is named in `STATE.md`; each run that uses STIT records the commit) | the historical tree is untouched; the probe scorer still reads it (its paths are part of the pinned bytes) |
 
 ## Launching work
 ```
@@ -76,26 +76,27 @@ the launchers: "Execution contract" below); what is still open is listed at the 
 - **Budget**: `standalone/run_train.sh` and `run_generate.sh` run `standalone/budget.py` themselves and stop without
   `UPB_STAGE_ESTIMATE_H`. The guard is the campaign's (unchanged), fed with the campaign lane and the standalone queue
   of THIS machine, the peer's lane snapshot and the peer's standalone queue fetched at that moment, and the owner's
-  authorisation file; its command-line ceiling is 0, so without that file nothing runs. Reading of 2026-12-12 11:08
-  UTC, identical on both machines: **68.39 GPU-hours measured** (campaign lanes 36.75 + 31.41, standalone 0.23) plus
-  the 0.5 h margin = 68.89 of 80; 11.1 remain. Reading of 12:07 UTC (after the contract and gated validations): 68.97 with
-  the margin; **11.0 remain**. Read it again before planning: `standalone/budget.py EST OUT.json`.
-- **Ledger gate**: a training of more than `UPB_SMOKE_MAX_STEPS` (10) steps needs `UPB_GATE_RESULT`, the output of
+  authorisation file; its command-line ceiling is 0, so without that file nothing runs. The ceiling and the last
+  reading are in `STATE.md` ("Trainer, gates, budget"); read the live figure on a worker with
+  `cd ~/upb && . standalone/env.sh && python3 standalone/budget.py 0 /tmp/b.json` (the environment file must be
+  sourced first: without it the tool stops on a missing variable).
+- **Ledger gate**: a training of more than 10 steps (a fixed cap, not read from the environment) needs `UPB_GATE_STAGE`
+  (the stage it is for) and `UPB_GATE_RESULT`, the output of
   `experiments/r9/v3/audit_ledger.py gate` — status COMPLETE, evidence checked, made from the ledger file configured
   as `UPB_LEDGER` (same sha256), at most 24 hours old — AND for a stage whose trainer revision is the checkout's:
   the launcher compares the checkout's `upbn` files with the pinned source list of the stage's revision and refuses
-  another one (ledger D12-11). The checkout's acquisition trainer is **revision 5** (reproduces revision 3 with its
-  added options off: evidence R5-VALIDATION); the stage for the next cycle is **`NC1`**, bound to revision 5. Make
-  the gate result with
-  `python3 experiments/r9/v3/audit_ledger.py gate $UPB_LEDGER NC1 OUT.json --evidence-root $R9` (on machine 2 add
-  `--worker w2`) and pass it as `UPB_GATE_RESULT`. The ledger of this repository (385 findings, sha256
-  `18b8ee8b…d387`) is installed on both workers since 2026-12-12 with its repository test evidence (backups beside
-  it; no stage that passed before fails after). A NEW stage needs: its entry in `build_ledger.py`, a rebuild on the
-  commit of the repository test evidence, and the same installation.
-  **Machine 2 cannot pass a gate for revision 5**: its campaign tree holds no `v5/` (revision 5 was deployed and
-  validated on machine 1 only), so `NC1` FAILS there — correctly. Until revision 5 is deployed there with its worker
-  tests and validation (`reviews/20261210_neon_r3_audit/validation_scripts/make_v5.sh`, `validate_v5.sh`), machine 2
-  runs generations and bounded smokes, and gated trainings run on machine 1.
+  another one (ledger D12-11). **Which revision the checkout's trainer is, and which stage a gated training must
+  ask for, is stated in `STATE.md`** (since 2026-12-12: revision 6, stage `R6P`, on both workers; revision 5's stage
+  `NC1` is refused from this checkout by design). The cycle runner makes the gate itself (`experiments/nc1/run.sh
+  train`, with `UPB_GATE_STAGE` in the queue entry's `env`); by hand:
+  `python3 experiments/r9/v3/audit_ledger.py gate $UPB_LEDGER STAGE OUT.json --evidence-root $R9` (on machine 2 add
+  `--worker w2`). The installed ledger (count and hash: `STATE.md`) is BUILT ON A NAMED COMMIT with the repository
+  test evidence of that commit: later commits that do not change the tested paths do not invalidate it, so the
+  ledger's commit is normally older than the checkout's HEAD. A NEW stage or finding needs: its entry in
+  `build_ledger.py`, a rebuild on a commit with fresh repository test evidence
+  (`experiments/r9/v3/make_repo_test_evidence.py`), and the installation on both workers
+  (`~/upb-runtime/ledger_install/install.sh`, `--worker w2` on machine 2). History: revision 5 reached machine 2 on
+  2026-12-12 (ledger D12-13), revision 6 was deployed on both the same day.
 - **Checkpoints**: without `--save-every` the training launcher keeps ONE full checkpoint, the final one. After the
   arm's evaluations: `standalone/retain.py RUN/train QUEUE... --remove-full` writes a snapshot, verifies it against
   the original, records both identities in `retention.json` (the original's hash is never replaced by the

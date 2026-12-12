@@ -86,7 +86,10 @@ affected results VALID / SUPERSEDED / INVALID / REQUIRES RE-EVALUATION.
 - Tests: `python3 -m pytest -q tests/<file>` for pure files on the development machine; torch tests and anything
   touching checkpoints on a worker (`docs/testing.md`).
 - New experiment: hypothesis, matched control, acceptance criterion with recall and false alarm, failure
-  interpretation and GPU-hours written first; entries generated HELD; release only after validation.
+  interpretation and GPU-hours written first (in the track's document, committed BEFORE the run). Campaign-lane
+  entries were generated HELD; the standalone cycle runner (`experiments/nc1/entries.py`) generates `PENDING`
+  entries with dependencies — the validation is what the specification's first entries do (a 6-step smoke of each new
+  recipe, then the gated training), so add a chain only when its specification was reviewed.
 - New or changed finding: edit `build_ledger.py` (stable ids, never renumber), rebuild, commit code and ledger together.
 - Independent review: `docs/agent-workflow.md` (how to call the other reviewer, bundle size limits, sanitising).
 

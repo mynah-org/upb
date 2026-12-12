@@ -1,4 +1,10 @@
-# Next research cycle (prepared 2026-12-12; NOTHING here is launched or authorised)
+# Research cycle NC1 (Track R): plan, rules and amendments in the order they were written
+
+> **Reading note (2026-12-13).** The first part below is the plan as PREPARED on 2026-12-12 morning and is kept as
+> written: its statements about the budget (80 GPU-hours), the trainer (revision 5, stage `NC1`) and machine 2 are
+> HISTORICAL. The cycle was then launched (section "Cycle NC1, LAUNCHED") and amended; its results are in the night
+> readout, sections 28-29. Current trainer revision, stage, budget and what runs: `STATE.md`.
+
 
 Goal of the cycle: move from separate 1,000-step arms toward ONE consolidated model, by answering the four questions
 that block it. Anchor: **W2-HYBRID** (confirmed by the owner on 2026-12-12 as the primary research anchor — a

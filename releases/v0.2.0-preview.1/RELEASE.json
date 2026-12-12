@@ -87,7 +87,7 @@
   },
   "evaluator": "scripts/eval_upb_native.py of commit 0e369e6, sha256 e1108354…",
   "recogniser": "facebook/wav2vec2-xlsr-53-espeak-cv-ft @ 2c73378",
-  "stit": "historical readouts ff68d3d; new work main @ 986d853"
+  "stit": "historical readouts of the anchor: ff68d3d. The release's evaluations of 2026-12-12 used the campaign's recognition stage, not a STIT measurement; the STIT commit of later work is named in STATE.md"
  },
  "capability_matrix": "docs/MODEL_CAPABILITY.md",
  "regression_results": "docs/MODEL_CAPABILITY.md section 2 (against the real-speech floor) and section 4.1 (matched panel against Mixed23 and generation 0, 2026-12-12: not worse on it, cs, en, sw; hi, xh, yo, rw uncalibrated; stopping worse on yo)",

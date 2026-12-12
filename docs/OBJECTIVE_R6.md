@@ -1,7 +1,10 @@
 # Trainer revision 6: a contrast that cannot be met by damaging the plain twin (proposal, 2026-12-12)
 
-Status: **PROPOSED, implemented behind options that are off by default, unit-tested on CPU, independently reviewed
-(GO WITH CHANGES; the changes are applied, section 6), NOT yet run on a GPU.** Ledger finding: D12-16. Revision 5 and its evidence are unchanged: with the new options off the
+Status (2026-12-13): **IMPLEMENTED as trainer revision 6 (merged; options off by default), independently reviewed
+(GO WITH CHANGES, applied: section 6), validated on both workers' CPUs (bit-identical to revision 5 with the options
+off), stage `R6P` in the ledger. Pilot stage 1 (`B6d`, `B6`) has RUN on worker 2; its readout is in the night
+readout (`reviews/20261211_evening/NIGHT_READOUT.md`, section 30) once written — until then the scientific result
+is NOT READ. Current operational state: `STATE.md`.** Ledger finding: D12-16. Revision 5 and its evidence are unchanged: with the new options off the
 code draws the same random numbers and returns the same values (test
 `test_options_off_draw_and_return_exactly_what_revision5_did`); the pinned revision-5 source list stays the record
 of every arm trained so far.
