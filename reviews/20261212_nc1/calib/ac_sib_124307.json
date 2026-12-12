@@ -1,0 +1,78 @@
+{
+ "schema": "upb-identity-calibration/1",
+ "name": "sibilant_vs_dental_hf",
+ "feature": "hf_share_db",
+ "positive_symbols": [
+  "sib"
+ ],
+ "negative_symbols": [
+  "nonsib"
+ ],
+ "positive_tokens": [
+  "z",
+  "zˤ"
+ ],
+ "negative_tokens": [
+  "ð",
+  "ðˤ"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 126,
+   "neg": 371
+  },
+  "report": {
+   "pos": 122,
+   "neg": 320
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "threshold": -9.876,
+ "auc": 0.8649,
+ "positive_judged_positive": 0.7049,
+ "negative_judged_negative": 0.8594,
+ "balanced_accuracy": 0.7821,
+ "per_token_report_half": {
+  "z": {
+   "n": 48,
+   "judged_positive": 0.75
+  },
+  "zˤ": {
+   "n": 74,
+   "judged_positive": 0.6757
+  },
+  "ð": {
+   "n": 276,
+   "judged_positive": 0.1449
+  },
+  "ðˤ": {
+   "n": 44,
+   "judged_positive": 0.1136
+  }
+ },
+ "pairs": {
+  "z|ð": {
+   "auc": 0.8827,
+   "balanced_accuracy": 0.8025,
+   "n": [
+    48,
+    276
+   ]
+  },
+  "zˤ|ðˤ": {
+   "auc": 0.8566,
+   "balanced_accuracy": 0.781,
+   "n": [
+    74,
+    44
+   ]
+  }
+ },
+ "status": "rejected",
+ "reasons": [
+  "AUC 0.865, balanced accuracy 0.782",
+  "z|ð: AUC 0.883, balanced accuracy 0.803",
+  "zˤ|ðˤ: AUC 0.857, balanced accuracy 0.781"
+ ]
+}

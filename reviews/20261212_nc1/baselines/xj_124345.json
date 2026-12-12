@@ -1,0 +1,62 @@
+{
+ "schema": "upb-joint-table/1",
+ "reading": "EXPLORATORY decode; probe = judged marked at the expected position",
+ "only_files": null,
+ "systems": {
+  "XJ": {
+   "zˤ|z": {
+    "target_read": 150,
+    "target_scored": 150,
+    "marked": 89,
+    "decoded_identity": 10,
+    "marked_and_identity": 3,
+    "target_decodes": {
+     "s": 54,
+     "a": 30,
+     "deleted": 25,
+     "z": 10,
+     "aː": 8,
+     "ɔ": 5,
+     "o": 3,
+     "ɑ": 3
+    },
+    "twin_read": 24,
+    "twin_scored": 24,
+    "twin_marked": 0,
+    "twin_decoded_twin": 22,
+    "twin_decodes": {
+     "z": 22,
+     "d": 1,
+     "f": 1
+    }
+   }
+  },
+  "flatXJ": {
+   "zˤ|z": {
+    "target_read": 150,
+    "target_scored": 150,
+    "marked": 11,
+    "decoded_identity": 126,
+    "marked_and_identity": 11,
+    "target_decodes": {
+     "z": 126,
+     "s": 10,
+     "i": 2,
+     "e": 2,
+     "ə": 2,
+     "a": 2,
+     "ʃ": 1,
+     "ɑ": 1
+    },
+    "twin_read": 24,
+    "twin_scored": 24,
+    "twin_marked": 2,
+    "twin_decoded_twin": 23,
+    "twin_decodes": {
+     "z": 23,
+     "s": 1
+    }
+   }
+  }
+ }
+}

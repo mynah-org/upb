@@ -725,7 +725,7 @@ unvalidated; no voicing statement is made for these arms.
 Limits: one recogniser, exploratory decode, no intervals; the real-recording ceiling is itself 0.81 (zˤ), 0.68 (sˤ)
 and 0.59 (q) for the joint count, so absolute joint rates are compared with those, not with 1.
 
-## 25. Evaluator calibration on real speech, matched real recordings of the q panel, and what they change (12 December, 12:40-13:10 UTC; CPU)
+## 25. Evaluator calibration on real speech, matched real recordings of the q panel, and what they change (12 December, about 12:35-12:45 UTC; CPU)
 
 Sections 23 and 24 are kept as written. This section adds measurements and CORRECTS two of section 24's readings
 where a calibrated rule disagrees with the greedy decode; both readings are reported.
@@ -805,3 +805,45 @@ what both show is that the base is degraded in seeds 2 and 3 (judged z 0.52 and 
   real 22) while ħ is decoded h in 50 of 72 — the ħ|h probe reports a clean contrast (66 of 72, false alarms 3 of
   31) on audio where the recogniser finds ħ realised like h and h weakened. ħ identity is unverified and has no
   calibrated rule (too few h tokens).
+
+## 26. Recogniser-independent spectral audit, the independent review, and corrections (12 December, 12:45-12:55 UTC; CPU)
+
+### 26.1 Spectral audit at the token position (`experiments/r9/next/acoustic_audit.py`)
+Position from the recogniser's window, label not used. **Every acoustic rule FAILED its speaker-disjoint calibration
+on real speech and is NOT used as a rule** (sibilant against dental by high-frequency share: AUC 0.865, balanced
+accuracy 0.78; by centre of gravity 0.835 / 0.78; q against k by grave / acute ratio 0.67 / 0.65, by centre of gravity
+0.70 / 0.70; ħ against h not testable). The MEDIANS below are therefore descriptive only (exploratory, no intervals).
+| system (zˤ panel) | zˤ: energy at 4-8 kHz, dB | zˤ: centre of gravity, Hz | plain z: 4-8 kHz, dB | plain ð |
+|---|---|---|---|---|
+| real recordings | −5.1 | 4,573 | −5.5 | −24.4 |
+| parent | −3.6 | 5,146 | −2.6 | −21.8 |
+| seen arm, seeds 1 / 2 | −12.3 / −6.3 | 2,347 / 4,204 | −9.5 / −8.4 | −28.0 / −30.3 |
+| zˤ and sˤ held out, hybrid seeds 1 / 2 / 3 | −6.2 / **−28.6** / −8.6 | 4,373 / **880** / 3,408 | −4.8 / −9.1 / −6.2 | −24.7 / −27.4 / −26.2 |
+| same, flat seed 2 | −3.5 | 4,896 | −6.8 | −26.7 |
+| relational parent 2, zˤ held out | **−31.7** | **878** | −6.3 | −23.9 |
+| zˤ and ðˤ held out | −2.2 | 4,605 | −7.7 | −28.8 |
+Reading: in seed 2 of the joint holdout (and in relational parent 2) the held-out zˤ has LOST its high-frequency
+frication — its spectrum is that of a non-sibilant (plain ð: −24 to −30 dB) — while plain z in the same audio keeps
+it. The loss of the base in those arms is an acoustic fact, not a recogniser artefact. In the {zˤ, ðˤ} holdout the
+frication is kept (the base there is decoded s: voicing, not sibilance, is what changed).
+| system (q panel) | q: grave / acute, dB | q: centre of gravity, Hz | k: grave / acute | k: centre of gravity |
+|---|---|---|---|---|
+| real recordings | 14.0 | 1,306 | 6.3 | 2,508 |
+| parent | 13.8 | 1,637 | 14.1 | 1,550 |
+| seen arm | 19.9 | 988 | 14.8 | 1,751 |
+| q held out | 10.6 | 2,156 | 11.1 | 1,929 |
+Reading: the seen arm creates a spectral difference between q and k in the direction of real speech (graver q); the
+parent and the held-out arm have none. Generated k is graver than real k in every system, so absolute values are not
+comparable across real and generated audio. Consistent with 25.3: a q-like contrast against k exists in the seen arm.
+
+### 26.2 Independent review (Neon, high effort; `reviews/20261212_nc1/review/`) — read against the evidence
+| point | disposition |
+|---|---|
+| "Every acquisition removes the twin false alarms" is false (seen seed 1: 8 of 24 on z; ðˤ\|ð false alarms RISE in the three seen seeds) | **ACCEPTED: the sentence in FINDINGS is corrected.** |
+| Held-out q recorded as NEGATIVE against an unverified reference | **ACCEPTED in part**: the held-out arm is k by every reading and does not reproduce the seen arm's contrast (stands); "composition of a true q failed" is INCONCLUSIVE because the seen arm's q is itself only q-like against k (25.3). |
+| ħ\|h "identity unverified" understates it: plain h is destroyed while ħ becomes h (push-pull on the twins, also k → ɡ with q) | **ACCEPTED as a hypothesis with evidence**: the twin-margin term may be satisfied by moving the PLAIN twin. Cycle NC1's capability B is read with this in mind; plain h and plain k are reported in every arm. |
+| The voicing-matched hypothesis of section 16 is contradicted; simpler: the modifier absorbs the average non-modifier features of the emphatics it was trained on (without {zˤ, ðˤ}: voiceless ones → zˤ → s; without {zˤ, sˤ}: a non-sibilant one → zˤ → v / ð, sˤ → f) | **ACCEPTED as the working hypothesis** (replaces the earlier one; both joint holdouts and 26.1 fit it; not yet tested by an intervention). |
+| The marking probe probably responds to vowel backing next to the consonant | Consistent with 25.5; not measured directly (no formant measurement was made). |
+| NC1 confounds: A and B share pharyngeal vowel backing; no replay-only control; exclusion skews length and speakers; raw against EMA; one seed with an under-estimated noise band; machines | Row skew MEASURED and small (median duration 3.35 s against 3.42 s; 143 of 144 speakers). Readouts and second stages both use raw weights. The others stand as limits; a replay-only arm is added if the trainer allows a donor share of zero (smoke first). |
+| "decoded z 3 of 150" against "0.07" for the {zˤ, ðˤ} holdout | **ACCEPTED: a mislabel.** Decoded z is 10 of 150 (0.07); 3 is "marked AND z". FINDINGS corrected. |
+| Proposed: scale / interaction interventions inside seed 2; encoder / backbone swap with a plain-segment control; encoder-protected second stage; small rehearsal | Swap queued before the review (seeds 2 and 3, plain twins in the same panel). Encoder-protected second stage: added to the cycle (learning rate of the encoder set to zero in stage B, no code change). |

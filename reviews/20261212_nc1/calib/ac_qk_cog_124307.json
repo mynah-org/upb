@@ -1,0 +1,59 @@
+{
+ "schema": "upb-identity-calibration/1",
+ "name": "q_vs_k_cog",
+ "feature": "-cog_hz",
+ "positive_symbols": [
+  "q"
+ ],
+ "negative_symbols": [
+  "k"
+ ],
+ "positive_tokens": [
+  "q"
+ ],
+ "negative_tokens": [
+  "k"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 234,
+   "neg": 55
+  },
+  "report": {
+   "pos": 200,
+   "neg": 51
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "threshold": -2163.4,
+ "auc": 0.7,
+ "positive_judged_positive": 0.775,
+ "negative_judged_negative": 0.6275,
+ "balanced_accuracy": 0.7012,
+ "per_token_report_half": {
+  "k": {
+   "n": 51,
+   "judged_positive": 0.3725
+  },
+  "q": {
+   "n": 200,
+   "judged_positive": 0.775
+  }
+ },
+ "pairs": {
+  "q|k": {
+   "auc": 0.7,
+   "balanced_accuracy": 0.7012,
+   "n": [
+    200,
+    51
+   ]
+  }
+ },
+ "status": "rejected",
+ "reasons": [
+  "AUC 0.700, balanced accuracy 0.701",
+  "q|k: AUC 0.700, balanced accuracy 0.701"
+ ]
+}

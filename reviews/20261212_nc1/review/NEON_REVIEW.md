@@ -162,4 +162,28 @@ Ranked within the ~6 GPU-h budget (no new infrastructure):
    - *Decides:* Separates scalar modifier-norm overshoot (sweet spot at `0.65–0.80`), interaction-term OOD corruption (recovery when interaction is zeroed), and directional/backbone attractor failure (neither recovers `both`).
    - *Cost:* **0.25–0.35 GPU-h**.
 
-3. **
+3. **Cross-seed `Bonly-s1` ↔ `Bonly-s2` Encoder/Backbone Swap (or Token-Level Encoder Output Patch if plain segments drift)** *(`zˤ` panel + plain-segment sanity check, 2 gens)*
+   - *Decides:* Cleanly attributes seed-2 base-identity collapse to encoder geometry (`Enc2+BB1` fails) vs backbone OOD attractor capture (`Enc1+BB2` fails).
+   - *Cost:* **0.20–0.30 GPU-h**.
+
+4. **Cross-model `q`-Token Encoder Patch (`e_seen(q) → qheldout BB` and reverse, with `k` control)** *(`q` panel, 2 gens; interpret for true `q` only if Exp 1 verifies `seen-s1` acoustics)*
+   - *Decides:* Whether `qheldout → k` is an encoder representation failure (core lane never moves `e(q)` off `e(k)`) or a backbone limitation (backbone cannot realise an unseen stop place even given a shifted vector).
+   - *Cost:* **0.20–0.30 GPU-h**.
+
+5. **NC1 Missing Controls: `A-only` Raw-vs-EMA Check + `A→Replay` Arm (1,000 steps parent replay only, zero Kabyle rows)** *(1 training + 3–4 panel gens)*
+   - *Decides:* Eliminates raw-vs-EMA handoff confound; separates Stage-B donor interference from generic parent-replay drift; detects whether Stage B's `ħ/ʕ` covertly propped up pharyngealisation.
+   - *Cost:* **0.65–0.85 GPU-h**.
+
+6. **Encoder-Protected `A→B` (modifier lane frozen + `0.1×` core-encoder LR, or full encoder frozen if Exp 1 confirms `e(ħ)` is already separated)** *(1 training + 3 panels)*
+   - *Decides:* Separates encoder-drift vs backbone-drift forgetting of A, and tests whether constraining core-encoder updates stops plain-`h` destruction during Stage B.
+   - *Cost:* **0.55–0.65 GPU-h**.
+
+7. **Minimal A-Rehearsal `A→B` (10% emphatic Kabyle rows mixed into Stage B)** *(1 training + 3 panels; skip if NC1's `A→B` already retains A cleanly)*
+   - *Decides:* Whether sequential forgetting is prevented by a tiny episodic buffer (10% vs 0% `A→B` and ~52% `A→J`).
+   - *Cost:* **0.55–0.65 GPU-h**.
+
+8. **Conditional Multi-Seed Verification / Audio-Free Self-Rehearsal Branch** *(2–3 trainings + panels, selected ONLY after Exps 1–7)*
+   - *Branch A (if Exp 6 or 7 recovers retention, or NC1 `A→B` lands near the noise band):* 2 additional seeds of the winning consolidation arm (confirms result above the `18–55` seed spread).
+   - *Branch B (if Exp 7 succeeds and audio-free retention is needed):* 10% self-rehearsal `A→B` using `A-only`-generated audio (tests retention without storing real A audio, zero trainer changes).
+   - *Branch C (if Exps 2–3 isolate encoder norm/interaction leak as cause of identity loss):* 3-seed `Bonly` with bounded modifier norm / no interaction term.
+   - *Cost:* **1.10–1.60 GPU-h** (total across Exps 1–8: **~3.5–4.7 GPU-h**, leaving ~1.3–2.5 GPU-h margin).

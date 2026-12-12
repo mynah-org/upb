@@ -60,12 +60,15 @@ unless stated.
   over its own parent, twin false alarm 1 of 24 (one acquisition seed).
 - **Every parent before acquisition** judges about a quarter of the held-out zˤ tokens marked and as many or more of
   the plain twins (hybrid 0.25 / 0.23, flat 0.35, relational 0.25 / 0.23): parents do not separate the pair; every
-  acquisition removes the twin false alarms.
+  acquisition lowers the twin false alarms of the HELD-OUT pair. (Corrected 2026-12-12 after the independent review:
+  not true of seen pairs — the seen arm's seed 1 has 8 of 24 false alarms on z, and ðˤ|ð false alarms rise in the three
+  seen seeds, 14-20 of 164 against the parent's 7.)
 - **Relational parents** (cores deranged, modifier relations kept): held-out gain over own parent +0.08 [−0.01, 0.17]
   (free map) and +0.37 [0.28, 0.47] (bounded map). The maps disagree: the parent-level verdict on "phonetically true
   cores are needed" is INCONCLUSIVE by the rule written beforehand.
 - **Matched flat arm of the joint holdout {zˤ, ðˤ}**: 0.07 against the hybrid's 0.59 (+0.52 [0.43, 0.60]) — but the
-  hybrid arm's base at that position is not z (decoded z 3 of 150, exploratory).
+  hybrid arm's base at that position is not z (decoded z 10 of 150, marked AND z 3; exploratory. An earlier wording
+  gave "decoded z 3": corrected 2026-12-12).
 
 ## NEGATIVE on 2026-12-12 (a failed prediction, recorded)
 - **A held-out q is not composed** (core-lane holdout, hybrid parent 1, one seed): 0.05 [0.03, 0.07] against 0.09 for
@@ -85,6 +88,23 @@ Counts of tokens judged marked AND decoded as the expected base by a phone recog
 - **The seen q arm is not an established q**: probe-marked 338 of 433, decoded q 27, p 121, k 113; its plain k twins
   decoded ɡ 26 / k 26. The q|k probe cell needs a calibration case and the arm a listening and place check (ledger
   D12-10); the held-out comparison is against an unverified reference.
+
+## CALIBRATED on 2026-12-12 (readout sections 25-26; the joint reading above is kept, these refine it)
+- **Identity rules calibrated on real speech, speaker-disjoint** (`experiments/r9/next/identity_calib.py`): q against k
+  AUC 0.985 / balanced accuracy 0.93; z against s 0.998 / 0.98 (also on the emphatic pair). Two-class rules: "q rather
+  than k", not "a q". ħ against h is not testable (too few h). Every purely acoustic rule failed calibration.
+- **Seen q: a partial acquisition.** Judged q rather than k in 0.70 of the tokens (real 0.97, parent and held-out
+  0.06), with a spectral shift in the right direction; the greedy decode still calls it p or k where it calls the real
+  one q (matched sentences: 22 q, 78 p, 72 k of 262). Not a canonical uvular; the pair probe (0.78) is more permissive
+  than either reading. The held-out arm is k by every reading.
+- **Joint holdout by the calibrated rule**: marked AND judged z — hybrid 94 / 59 / 74 against flat 8 / 31 / 18 (real
+  135, seen arm 128 / 115 / 130). The hybrid is above flat in three seeds; the base is degraded in seeds 2 and 3, and
+  in seed 2 the held-out zˤ has lost its high-frequency frication (spectral audit), with plain z intact.
+- **Working hypothesis (replaces the voicing-matched one)**: the modifier absorbs the average non-modifier features of
+  the emphatics it is trained on; a held-out base then drifts toward them (non-sibilant when only ðˤ is trained,
+  voiceless when only tˤ and sˤ are). Untested by intervention.
+- **Twin damage, new**: with q or ħ trained, the PLAIN twins change — k decoded ɡ 26 of 73, h decoded h 0 of 31
+  (parent 60 and 17). The twin-margin term may be satisfied by moving the plain twin. Unverified by acoustics.
 
 ## What "validated" means today (do not overstate)
 VALIDATED: modifier MARKING of held-out emphatic sibilants by the hybrid design (three seeds, two parents for zˤ),
