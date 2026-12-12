@@ -13,6 +13,7 @@
 | `coordinator.md` | you work on running research without the development machine |
 | `boundaries.md` | you wonder which repository owns a piece of code, or what UPB still takes from outside |
 | `storage.md` | a disk is filling, or you are about to release work that writes checkpoints |
+| `GENEALOGY_AND_RELEASE_ROADMAP.md` | which model is an anchor, a release or an experiment; what a release needs; what legacy weights may be retired |
 | `pitfalls.md` | something behaves strangely: known traps, with the incident behind each |
 | `ACQUISITION_PLAYBOOK.md`, `EOS_PLAYBOOK.md`, `DONOR_ATLAS.md` | procedure for an acquisition, a stopping problem, donor choice |
 | `IDEA_INVENTORY.md` | which ideas were tested, rejected, invalidated or never run (with the reason) |

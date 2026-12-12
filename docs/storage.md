@@ -115,3 +115,12 @@ temporary files that machine 2 does not.
   not read (`skipped_directories`, unreadable records and directories, links that could not be walked). Read those
   lists before accepting them.
 - `optimizer_last` is a reason of its own: it is removed only when the authorisation names it.
+
+## Artifact classes (owner's direction of 2026-12-12)
+Retention follows three classes, defined in `GENEALOGY_AND_RELEASE_ROADMAP.md`: STABLE_RELEASE (inference weights;
+one local copy once the published revision is verified by hash), RESEARCH_ANCHOR (full resumable checkpoint, until
+superseded), EXPERIMENTAL (final checkpoint during its campaign; after the campaign's consolidation an evaluation
+snapshot only where a named comparison needs it, otherwise evidence only). Legacy generations (EU14, AFR7, Mixed21 /
+Mixed23, earlier pilots) are not resumed: their final checkpoints are not kept by default. Evidence is kept for every
+class. Cleanups are done with the manual allowlist procedure of `reviews/20261212_storage/manual/` (individual
+files, per-file checks, hashes in a removal manifest, idle machine) until the automated lifecycle tool is approved.
