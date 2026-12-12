@@ -282,3 +282,41 @@ Share judged complete, tolerant rule (exact rule in brackets); `measured` = reco
 - Next (CPU, no release depends on it): the same controls at 100+ recordings per language from the training-side
   evaluation manifests of it / en / cs / sw; a prefix-evaluated variant of the two "other speech" controls; then, only
   if complete ≥ 0.9 and truncated ≤ 0.05 hold with intervals, labels for those four languages only.
+
+## 11. Controls completed (read 00:05 UTC)
+**Random vector added to the modifier lane at the zˤ tokens, three seeds** (hybrid held-out arm, 150 tokens):
+0.553 / 0.653 / 0.653 against 0.727 untouched (−0.173 [−0.240, −0.113], −0.073 [−0.141, −0.007], −0.073
+[−0.134, −0.014]). A disturbance of that size costs 7-17 points; the removals cost 64-66.
+
+**Plain z, final table** (111 tokens, 84 speakers, every token scored in every cell; `zt_final`):
+
+| cell | judged marked | difference against the null edit |
+|---|---|---|
+| null edit | 0.036 [0.009, 0.075] | — |
+| pharyngeal modifier injected | 0.486 [0.396, 0.584] | +0.450 [0.359, 0.549] |
+| injected, interaction term off | 0.477 [0.392, 0.570] | +0.441 [0.355, 0.533] |
+| interaction term off, nothing injected | 0.036 | 0.000 |
+| random vector, seeds 1 / 2 / 3 | 0.027 / 0.036 / 0.036 | −0.009 / 0.000 / 0.000 |
+
+Tool defect found on the way and fixed (to be entered in the ledger): a cell whose scoring had not finished shrank
+the inventory of EVERY system in the table (111 tokens read as 66). The table tool now refuses exports with
+different reference inventories. No published table was affected (each was read after its scoring ended; inventories
+150 and 111 as stated).
+
+## 12. sˤ held out: removing the pharyngeal feature, hybrid AND flat (read 00:05 UTC)
+57 sˤ tokens and 45 plain s, all scored. Each arm against its own untouched output on the same tokens.
+
+| arm (sˤ never in training) | untouched | pharyngeal feature removed at the token | difference | plain s judged marked |
+|---|---|---|---|---|
+| hybrid | 0.509 [0.375, 0.643] | 0.053 [0.000, 0.113] | −0.456 [−0.589, −0.327] | 0.04 → 0.02 |
+| flat | 0.456 [0.328, 0.582] | 0.140 [0.055, 0.236] | −0.316 [−0.441, −0.182] | 0.09 → 0.09 |
+
+- In BOTH arms the marking of a segment never seen in training depends on the pharyngeal feature of its input: the
+  flat encoder also composes sˤ from its features. Feature-driven composition is therefore not specific to the
+  modifier lane; on sˤ the two architectures are not separated on marking (section 9 of the day readout) and both
+  are causally feature-driven here.
+- What still separates them is on zˤ (flat held-out 0.09-0.20 against 0.71-0.81, three seeds) and, exploratory, on
+  the base consonant of sˤ (section 9 above). Why the flat encoder composes sˤ and not zˤ is open; the donor
+  account of section 7 predicts it (the voiceless donors tˤ and — for zˤ's arm — sˤ itself carry "sibilant /
+  voiceless + pharyngeal"; nothing voiced and sibilant does), and XZS and the graded donor exclusion test it.
+- The flat arm keeps 0.14 after removal (hybrid 0.05): intervals overlap; not a difference.
