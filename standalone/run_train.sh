@@ -5,7 +5,19 @@
 set -euo pipefail
 . "$(dirname "$0")/env.sh"
 RUN=${1:?}; PARENT=${2:?}; shift 2
+. "$UPB_REPO/standalone/guards.sh"
 test -s "$PARENT"; upb_need_free 25
+# number of steps and checkpoint schedule of this call (the trainer's defaults: 1,000 steps, saves at 250, 500, 1000)
+STEPS=1000; HAS_SAVE=0; args=("$@")
+for ((i = 0; i < ${#args[@]}; i++)); do
+  case "${args[i]}" in --steps) STEPS=${args[i+1]} ;; --steps=*) STEPS=${args[i]#--steps=} ;; --save-every|--save-every=*) HAS_SAVE=1 ;; esac
+done
+upb_guard_gate "$RUN/guards" "$STEPS" || exit 4          # more than a bounded smoke needs a passing ledger gate
+upb_guard_budget "$RUN/guards" || exit 4                 # every GPU stage goes through the budget guard
+# bounded retention by default: ONE full checkpoint, the final one, and none at step 0, unless the caller asks for
+# a schedule (a long run that needs recovery points); after its evaluations the arm is reduced to a snapshot with
+# standalone/retain.py
+(( HAS_SAVE )) || set -- "$@" --save-every "$STEPS" --no-initial-save
 RESUME=0; for x in "$@"; do [[ "$x" == --resume || "$x" == --resume=* ]] && RESUME=1; done
 # without --resume a directory that already holds a result is never written again (a stopped run also writes one)
 if (( ! RESUME )) && [[ -e "$RUN/train/results.json" ]]; then echo "$RUN/train holds a finished or stopped run (use --resume to continue it)" >&2; exit 6; fi

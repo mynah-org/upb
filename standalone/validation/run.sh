@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # One step of the standalone validation. usage: run.sh STEP TAG RESULT.json PARENT EXISTING_CKPT PREVIOUS_GEN_DIR CFG
+# Second set (the execution contract): guards-refuse, train-default, retain, score, cleanup.
 # The step's output goes to RESULT's log; RESULT.json gets status COMPLETE or FAILED (what the queue worker reads).
 set -uo pipefail
 STEP=${1:?}; TAG=${2:?}; RES=${3:?}; PARENT=${4:?}; EXISTING=${5:?}; PREV=${6:?}; CFG=${7:?}
@@ -15,9 +16,37 @@ aside() {   # an output directory left by a FAILED earlier attempt is moved asid
   if [[ "$("$UPB_PY" -c "import json,sys; print(json.load(open(sys.argv[1])).get('status'))" "$d/results.json" 2>/dev/null)" == "COMPLETE" ]]; then return 0; fi
   mkdir -p "$V/_moved_aside"; mv "$d" "$V/_moved_aside/$(basename "$d").failed_$(date -u +%Y%m%dT%H%M%SZ)"
 }
+export UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.05}       # each validation GPU step is a few minutes
+refused() {   # the command must FAIL and must not create its run directory
+  local dir="$1"; shift
+  if "$@" > "$V/refusal.last.log" 2>&1; then echo "NOT REFUSED: $*"; return 1; fi
+  if [[ -e "$dir/train" ]]; then echo "a refused call created $dir/train"; return 1; fi
+  echo "refused as required: $(tail -1 "$V/refusal.last.log")"
+}
 step() {
   set -e
   case "$STEP" in
+    guards-refuse)  # a GPU launcher cannot run without its safeguards
+                    refused "$V/r1" env -u UPB_STAGE_ESTIMATE_H bash "$S/run_train.sh" "$V/r1" "$PARENT" "${OPTS[@]}"
+                    refused "$V/r2" env UPB_STAGE_ESTIMATE_H=500 bash "$S/run_train.sh" "$V/r2" "$PARENT" "${OPTS[@]}"
+                    refused "$V/r3" env -u UPB_GATE_RESULT bash "$S/run_train.sh" "$V/r3" "$PARENT" "${OPTS[@]}" --steps 50
+                    echo '{"status": "COMPLETE", "evidence_checked": true, "ledger_sha256": "0000", "generated_at": "'"$(date -u +%FT%TZ)"'", "stage": "X"}' > "$V/foreign_gate.json"
+                    refused "$V/r4" env UPB_GATE_RESULT="$V/foreign_gate.json" bash "$S/run_train.sh" "$V/r4" "$PARENT" "${OPTS[@]}" --steps 50
+                    refused "$V/r5" env -u UPB_STAGE_ESTIMATE_H bash "$S/run_generate.sh" "$V/r5" "$EXISTING" "$PREV/eval_manifest.jsonl" "$CFG" ;;
+    train-default)  # no checkpoint schedule given: the launcher keeps ONE full checkpoint, the final one
+                    D=(); skip=0; for x in "${OPTS[@]}"; do if (( skip )); then skip=0; continue; fi; if [[ "$x" == --save-every ]]; then skip=1; continue; fi; D+=("$x"); done
+                    bash "$S/run_train.sh" "$V/default" "$PARENT" "${D[@]}"
+                    [[ "$(ls "$V/default/train"/checkpoint_*.pt | wc -l)" == 1 && -s "$V/default/train/checkpoint_000006.pt" ]] ;;
+    retain)         CUDA_VISIBLE_DEVICES="" "$UPB_PY" "$S/retain.py" "$V/default/train" "$UPB_RUNTIME/queues/standalone.json" "$UPB_CAMPAIGN_QUEUE" --remove-full
+                    [[ ! -e "$V/default/train/checkpoint_000006.pt" && -s "$V/default/train/snapshot_000006.pt" && -s "$V/default/train/retention.json" ]]
+                    CUDA_VISIBLE_DEVICES="" "$UPB_PY" "$UPB_REPO/tools/storage/make_snapshot.py" check "$V/default/train/snapshot_000006.pt" > "$V/snapshot_check.json"
+                    head -n 4 "$PREV/eval_manifest.jsonl" > "$V/panel4.jsonl"; aside "$V/gen_retained"
+                    UPB_EVAL_UPBN_REV=$(upb_commit) bash "$S/run_generate.sh" "$V/gen_retained" "$V/default/train/snapshot_000006.pt" "$V/panel4.jsonl" "$CFG" ;;
+    score)          head -n 12 "$PREV/eval_manifest.jsonl" > "$V/panel12.jsonl"; aside "$V/gen_existing"
+                    bash "$S/run_generate.sh" "$V/gen_existing" "$EXISTING" "$V/panel12.jsonl" "$CFG"
+                    "$UPB_PY" "$HERE/compare_audio.py" "$V/gen_existing" "$PREV" "$V/parity_previous.json" --require-identical
+                    bash "$S/run_score.sh" "$V/gen_existing" VALIDATION "$CFG"
+                    "$UPB_PY" "$HERE/compare_tokens.py" "$V/gen_existing_tokens.jsonl" "$(dirname "$PREV")/kab_tokens.jsonl" "$V/parity_tokens.json" ;;
     cpu-tests)      cd "$UPB_REPO"; CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" -m pytest tests -q -p no:cacheprovider ;;
     train-straight) bash "$S/run_train.sh" "$V/straight" "$PARENT" "${OPTS[@]}" ;;
     train-resume)   [[ -s "$V/resumed/train/checkpoint_000003.pt" ]] || bash "$S/run_train.sh" "$V/resumed" "$PARENT" "${OPTS[@]}" --stop-at 3

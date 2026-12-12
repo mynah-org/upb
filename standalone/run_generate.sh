@@ -7,7 +7,9 @@
 set -euo pipefail
 . "$(dirname "$0")/env.sh"
 OUT=${1:?}; CKPT=${2:?}; PAN=${3:?}; CFG=${4:?}; shift 4
+. "$UPB_REPO/standalone/guards.sh"
 test -s "$CKPT"; test -s "$PAN"; test ! -e "$OUT/results.json"; mkdir -p "$(dirname "$OUT")"
+upb_guard_budget "$(dirname "$OUT")/guards_$(basename "$OUT")" || exit 4      # generation is a GPU stage: budget guard first
 # The evaluator refuses a checkpoint whose recorded encoder source differs from the `upbn` package beside it. The
 # campaign's deployed evaluator sat beside the encoder of commit 16ceef2 (the encoder every R9 / R10 parent and arm
 # records); HEAD's encoder adds methods for the atomic arm. The bundle below reproduces the deployed layout from git:

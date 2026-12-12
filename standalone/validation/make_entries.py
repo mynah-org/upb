@@ -16,6 +16,8 @@ start, suffix = (int(sys.argv[6]), sys.argv[7]) if len(sys.argv) > 7 else (1, ""
 run = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run.sh")
 steps = [("cpu-tests", 5400, False), ("train-straight", 3600, True), ("train-resume", 3600, True), ("check-smoke", 1800, False),
          ("eval-existing", 3600, True), ("parity", 900, False), ("snapshot", 3600, True), ("cleanup", 600, False)]
+if suffix.startswith("contract"):                      # the execution-contract set: FROM_STEP 1, ID_SUFFIX contract[...]
+    steps = [("guards-refuse", 1800, False), ("train-default", 3600, True), ("retain", 3600, True), ("score", 5400, True), ("cleanup", 600, False)]
 out, prev_id = [], None
 for i, (name, timeout, gpu) in enumerate(steps, 1):
     if i < start:
