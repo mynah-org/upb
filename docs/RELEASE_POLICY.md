@@ -63,6 +63,16 @@ sequentially with rehearsal once `docs/NEXT_CYCLE.md` shows retention) and judge
 Commits and documentation: ordinary. **Weights, cards on the hub, tags: only after the owner approves the exact
 artifact.** A prepared candidate lives under `releases/<tag>/` (manifest and card in git; weights on the workers).
 
+## Decided by the owner on 2026-12-12
+- Hub repository: `pocket-tts-upb` stays the home of UPB releases. `v0.1.0`, its files, their compatibility and the
+  default branch are preserved; `v0.2.0-preview.1` (first UPB-native generation) goes into its own versioned
+  directory with its own tag. No weights are uploaded before the owner approves the exact files.
+- W2-HYBRID is the immutable G1 research anchor: research continues from DERIVED checkpoints, never by changing it.
+- A language present in training is not a validated language: a card lists as supported only what an evaluation
+  supports, and names the others as trained-but-not-validated.
+- Weight merging of independently trained checkpoints is a diagnostic experiment only (one was approved and is in
+  cycle NC1); it is not a consolidation method of this policy.
+
 ## Open items of this policy (from the independent review of 2026-12-12; not yet decided)
 - A version contract for the IPA → feature mapping (`upbn/schema_v3.py`, the segmenter): fixtures that fail when an
   index or a parse changes, and the schema version in every release manifest.

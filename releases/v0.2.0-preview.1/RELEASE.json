@@ -92,12 +92,29 @@
  "capability_matrix": "docs/MODEL_CAPABILITY.md",
  "regression_results": "docs/MODEL_CAPABILITY.md section 2 (against the real-speech floor); no previous UPB-native generation; matched comparison with G0 / Mixed23 NOT RUN",
  "blocking_before_publication": [
-  "a loader and inference script that run outside the research tree (reproducible inference example)",
   "listening by the owner (real / Mixed23 / G0 / G1)",
   "speaker similarity",
   "matched comparison with G0 and Mixed23 on the overlapping languages",
   "yo stopping: fixed without truncation or the language listed as unsupported",
   "data and voice licences of the seven training sets confirmed for redistribution of weights",
   "the owner's explicit approval of the exact files (hashes above)"
- ]
+ ],
+ "standalone_inference": {
+  "loader": "inference/upb_tts.py (this repository): torch, numpy, soundfile, pyyaml, safetensors, pocket-tts==4.0.1 from PyPI and the three encoder modules of upbn/; no evaluator, no training tree, no code of another project",
+  "needs": "this directory's model.safetensors, cpe_config.json, model.yaml + the Kyutai English 24-layer foundation files (codec weights, tokenizer file) from kyutai/pocket-tts",
+  "parity_with_reference_evaluator": "PASS 2026-12-12 (queue entry SA-nc1-INFER-PARITY-r2): 12 of 12 items give the evaluator's 16-bit samples exactly (guidance 2, seed 11); a first comparison that rounded the floats itself differed by one step on every item and is kept as parity.attempt1_rounding_in_comparison.json",
+  "measured_on": "one GB10 GPU, float32, single utterance, 12 items of 2-5.4 s",
+  "real_time_factor_median": 0.166,
+  "seconds_to_first_frame_median": 0.024,
+  "peak_gpu_memory_gib": 1.56,
+  "load_seconds": 1.1,
+  "bfloat16_backbone": "INVESTIGATED, NOT OFFERED: faster (real-time factor 0.141) and smaller in memory (1.28 GiB), but it changes the generation — 7 of 12 items end at another frame count than float32 (the stop decision at the cap is the same on 12 of 12). It needs its own intelligibility and stopping regression before it can be a deployment artifact",
+  "not_measured": "CPU speed, batch throughput, utterances longer than the 240-frame cap"
+ },
+ "hub": {
+  "repository": "gabrione/pocket-tts-upb (owner's decision 2026-12-12)",
+  "placement": "its own versioned directory and tag v0.2.0-preview.1; v0.1.0, the existing files and the default branch are not changed",
+  "upload": "NOT DONE: needs the owner's approval of the exact files"
+ },
+ "languages_note": "seven languages were in the training data; that is not seven validated languages. Supported by the evaluator today: cs, en, it, sw (at its real-speech floor); hi, xh, yo are weakly evaluated and yo stopping fails (docs/MODEL_CAPABILITY.md)"
 }

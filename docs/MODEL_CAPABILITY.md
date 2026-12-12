@@ -53,8 +53,9 @@ on worker 1.
 | Naturalness, listening quality | NOT MEASURED | no listening test of G1 on its languages; the packs made so far are about the Kabyle experiments |
 | Voice cloning / speaker preservation | NOT MEASURED | the evaluation prompts each item with 5 s of the same speaker; no speaker-similarity score was computed (STIT's direct runner can, in its own environment) |
 | Long utterances (> 19 s) | NOT MEASURED | evaluator cap 240 frames |
-| Speed, memory | incidental speed only | see above |
-| Inference outside the research tree | **MISSING** | no export, no loader; the public runtime cannot load G1 |
+| Speed, memory (GPU) | **MEASURED** (one GB10, float32, single utterance, 12 items) | real-time factor 0.166, 24 ms to the first frame, 1.56 GiB peak GPU memory, 1.1 s load; model file 1.27 GB (316.0 M + 0.86 M parameters). CPU speed and batching NOT MEASURED |
+| Reduced precision (bfloat16 backbone) | INVESTIGATED, NOT OFFERED | real-time factor 0.141, 1.28 GiB, but 7 of 12 items end at another frame count than float32: a different generation that needs its own regression |
+| Inference outside the research tree | **DONE and VERIFIED** | `inference/upb_tts.py` with the upstream `pocket-tts` package: 12 of 12 items give the reference evaluator's samples exactly (`releases/v0.2.0-preview.1/RELEASE.json`). The public runtime (mynah-s2s) has no loader for G1 |
 | IPA frontend | PARTIAL | the model takes IPA; text → IPA is the user's (espeak-ng for European languages; the African G2P tables of the runtime project); G1's schema v3 parser has no public wrapper |
 | Kabyle (acquired in a separate arm) | EXPERIMENTAL, separate checkpoints | marking of emphatics established; q partial; stopping regressed; not in G1 |
 | Held-out composition, sequential acquisition | RESEARCH (question B) | `FINDINGS.md`, `docs/NEXT_CYCLE.md` |
@@ -75,7 +76,7 @@ scorers. What can be said from existing evidence:
 Supported today by evidence: intelligible synthesis at the evaluator's floor on four languages (cs en it sw) and,
 with a weak evaluator, three more; reliable stopping on six of seven with EMA weights.
 **Not ready**, in order of weight:
-1. No inference export and no loader outside the research tree (a preview nobody can run is not a release).
+1. ~~No inference export and no loader outside the research tree~~ — closed on 2026-12-12: export verified against the anchor (12 of 12 identical), standalone loader verified against the evaluator (12 of 12 identical).
 2. No listening evidence, no speaker-similarity score, no matched comparison with G0 / Mixed23: a card could not say
    whether a user should prefer G1 to the released G0 on any language.
 3. yo stopping fails; hi / xh / yo intelligibility rests on a weak evaluator.
@@ -91,4 +92,4 @@ today is G0 (public, 23 languages); G1 is the research anchor of the line that c
 | 3 | Listening pack "G1 as a TTS": per language real recording / Mixed23 / G0 / G1 on the same sentences and voices, plus failures (yo caps) | generation as in 1; owner's listening | naturalness, section 4 |
 | 4 | Long utterances and speed: 20 items of 25-40 s per language with a raised cap; wall time and peak memory, GPU and CPU | about 0.2 GPU-hours | runtime figures |
 | 5 | Export + minimal loader (EMA weights, encoder, configuration; a script like G0's `upb_tts.py`) with a byte-identical check against the evaluator | CPU | point 1 of section 5 |
-None of these is run yet. Items 1-4 change nothing in the model; item 5 is the only engineering.
+State on 2026-12-12: item 5 DONE; the speed and memory part of item 4 DONE (GPU, short items); item 1 RUNNING on the preservation panel (94 items, two seeds: `tools/release/matched_panel.py`); items 2, 3 and the long-utterance part of 4 not run.
