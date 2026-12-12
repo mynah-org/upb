@@ -1,0 +1,490 @@
+{
+ "schema": "upb-iv-table/1",
+ "pair": "zˤ|z",
+ "panel": "/home/user/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl",
+ "draws": 4000,
+ "unit": "speaker",
+ "recordings_outside_the_panel": 0,
+ "reference_inventory_per_export": {
+  "parent1_heldout_s1": 174,
+  "parent2_heldout": 174,
+  "parent2_seen": 174,
+  "parent2_no_kabyle": 174,
+  "parent1_seen": 174,
+  "parent1_no_kabyle": 174,
+  "parent1_heldout_s2": 174,
+  "parent1_heldout_s3": 174,
+  "flat_heldout_s1": 174
+ },
+ "tokens_dropped_from_the_inventory": 0,
+ "reading": "judged marked at the expected position under the intervention; not consonant identity",
+ "reference": "parent1_heldout_s1",
+ "members": {
+  "marked": {
+   "inventory": 150,
+   "speakers": 122,
+   "systems": {
+    "parent1_heldout_s1": {
+     "rate": 0.7267,
+     "ci95": [
+      0.656,
+      0.794
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.7267,
+     "rate_if_unread_marked": 0.7267
+    },
+    "parent2_heldout": {
+     "rate": 0.78,
+     "ci95": [
+      0.715,
+      0.841
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.78,
+     "rate_if_unread_marked": 0.78,
+     "vs_reference": {
+      "common_tokens": 150,
+      "diff": 0.0533,
+      "ci95": [
+       -0.021,
+       0.13
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.0533,
+       0.0533
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent2_seen": {
+     "rate": 0.92,
+     "ci95": [
+      0.873,
+      0.96
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.92,
+     "rate_if_unread_marked": 0.92,
+     "vs_reference": {
+      "common_tokens": 150,
+      "diff": 0.1933,
+      "ci95": [
+       0.122,
+       0.266
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.1933,
+       0.1933
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent2_no_kabyle": {
+     "rate": 0.2333,
+     "ci95": [
+      0.169,
+      0.3
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.2333,
+     "rate_if_unread_marked": 0.2333,
+     "vs_reference": {
+      "common_tokens": 150,
+      "diff": -0.4933,
+      "ci95": [
+       -0.58,
+       -0.408
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       -0.4933,
+       -0.4933
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent1_seen": {
+     "rate": 0.9467,
+     "ci95": [
+      0.909,
+      0.98
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.9467,
+     "rate_if_unread_marked": 0.9467,
+     "vs_reference": {
+      "common_tokens": 150,
+      "diff": 0.22,
+      "ci95": [
+       0.152,
+       0.291
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.22,
+       0.22
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent1_no_kabyle": {
+     "rate": 0.2533,
+     "ci95": [
+      0.188,
+      0.327
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.2533,
+     "rate_if_unread_marked": 0.2533,
+     "vs_reference": {
+      "common_tokens": 150,
+      "diff": -0.4733,
+      "ci95": [
+       -0.562,
+       -0.384
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       -0.4733,
+       -0.4733
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent1_heldout_s2": {
+     "rate": 0.7067,
+     "ci95": [
+      0.631,
+      0.778
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.7067,
+     "rate_if_unread_marked": 0.7067,
+     "vs_reference": {
+      "common_tokens": 150,
+      "diff": -0.02,
+      "ci95": [
+       -0.099,
+       0.055
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       -0.02,
+       -0.02
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent1_heldout_s3": {
+     "rate": 0.8133,
+     "ci95": [
+      0.753,
+      0.871
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.8133,
+     "rate_if_unread_marked": 0.8133,
+     "vs_reference": {
+      "common_tokens": 150,
+      "diff": 0.0867,
+      "ci95": [
+       0.007,
+       0.167
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.0867,
+       0.0867
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "flat_heldout_s1": {
+     "rate": 0.2,
+     "ci95": [
+      0.137,
+      0.263
+     ],
+     "scored": 150,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.2,
+     "rate_if_unread_marked": 0.2,
+     "vs_reference": {
+      "common_tokens": 150,
+      "diff": -0.5267,
+      "ci95": [
+       -0.609,
+       -0.447
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       -0.5267,
+       -0.5267
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    }
+   }
+  },
+  "plain": {
+   "inventory": 24,
+   "speakers": 22,
+   "systems": {
+    "parent1_heldout_s1": {
+     "rate": 0.0417,
+     "ci95": [
+      0.0,
+      0.136
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0417,
+     "rate_if_unread_marked": 0.0417
+    },
+    "parent2_heldout": {
+     "rate": 0.0417,
+     "ci95": [
+      0.0,
+      0.136
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0417,
+     "rate_if_unread_marked": 0.0417,
+     "vs_reference": {
+      "common_tokens": 24,
+      "diff": 0.0,
+      "ci95": [
+       -0.125,
+       0.125
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.0,
+       0.0
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent2_seen": {
+     "rate": 0.0833,
+     "ci95": [
+      0.0,
+      0.208
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0833,
+     "rate_if_unread_marked": 0.0833,
+     "vs_reference": {
+      "common_tokens": 24,
+      "diff": 0.0417,
+      "ci95": [
+       0.0,
+       0.136
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.0417,
+       0.0417
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent2_no_kabyle": {
+     "rate": 0.1667,
+     "ci95": [
+      0.038,
+      0.333
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.1667,
+     "rate_if_unread_marked": 0.1667,
+     "vs_reference": {
+      "common_tokens": 24,
+      "diff": 0.125,
+      "ci95": [
+       -0.045,
+       0.318
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.125,
+       0.125
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent1_seen": {
+     "rate": 0.3333,
+     "ci95": [
+      0.156,
+      0.545
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.3333,
+     "rate_if_unread_marked": 0.3333,
+     "vs_reference": {
+      "common_tokens": 24,
+      "diff": 0.2917,
+      "ci95": [
+       0.125,
+       0.5
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.2917,
+       0.2917
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent1_no_kabyle": {
+     "rate": 0.2083,
+     "ci95": [
+      0.067,
+      0.409
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.2083,
+     "rate_if_unread_marked": 0.2083,
+     "vs_reference": {
+      "common_tokens": 24,
+      "diff": 0.1667,
+      "ci95": [
+       0.0,
+       0.364
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.1667,
+       0.1667
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent1_heldout_s2": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0,
+     "rate_if_unread_marked": 0.0,
+     "vs_reference": {
+      "common_tokens": 24,
+      "diff": -0.0417,
+      "ci95": [
+       -0.136,
+       0.0
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       -0.0417,
+       -0.0417
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "parent1_heldout_s3": {
+     "rate": 0.0833,
+     "ci95": [
+      0.0,
+      0.215
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0833,
+     "rate_if_unread_marked": 0.0833,
+     "vs_reference": {
+      "common_tokens": 24,
+      "diff": 0.0417,
+      "ci95": [
+       0.0,
+       0.136
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.0417,
+       0.0417
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    },
+    "flat_heldout_s1": {
+     "rate": 0.0417,
+     "ci95": [
+      0.0,
+      0.136
+     ],
+     "scored": 24,
+     "unread": 0,
+     "rate_if_unread_not_marked": 0.0417,
+     "rate_if_unread_marked": 0.0417,
+     "vs_reference": {
+      "common_tokens": 24,
+      "diff": 0.0,
+      "ci95": [
+       -0.125,
+       0.125
+      ],
+      "undefined_draws": 0,
+      "diff_bounds_with_unread": [
+       0.0,
+       0.0
+      ],
+      "unread_here_only": 0,
+      "unread_in_reference_only": 0,
+      "unread_change": 0
+     }
+    }
+   }
+  }
+ }
+}

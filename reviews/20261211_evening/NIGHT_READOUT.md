@@ -462,3 +462,24 @@ Reading:
   more frequent than any voiceless emphatic, may carry most of the modifier's training; the strength result of
   section 15 — sˤ below its optimum at the trained strength — points the same way).
 - Limits: one seed per arm; the flat joint-holdout arm {zˤ, ðˤ} is still to be read; decodings uncalibrated.
+
+## 17. A second, independently trained hybrid parent (P2H; read 06:55 UTC)
+Parent 2: the matched parents' recipe with another seed (20261212), 8,000 steps; then the seen arm and the
+zˤ-held-out arm with acquisition seed 1. Same panel (150 zˤ and 24 plain z tokens, every token scored).
+
+| | parent without Kabyle | Kabyle acquired, zˤ SEEN | Kabyle acquired, zˤ HELD OUT | plain z judged marked (held-out arm) |
+|---|---|---|---|---|
+| hybrid parent 1 | 0.253 [0.188, 0.327] | 0.947 [0.909, 0.980] | 0.727 / 0.707 / 0.813 (acquisition seeds 1 / 2 / 3) | 0.04 / 0.00 / 0.08 |
+| **hybrid parent 2** | 0.233 [0.169, 0.300] | 0.920 [0.873, 0.960] | **0.780 [0.715, 0.841]** (acquisition seed 1) | 0.04 |
+| flat parent (one parent) | — | — | 0.200 / 0.09 / 0.18 | 0.04 |
+
+- Parent 2 against parent 1 on the same tokens, held-out arms of acquisition seed 1: +0.053 [−0.021, 0.130]. Against
+  the flat held-out arm: +0.580 [0.493, 0.662], false alarms equal.
+- **Parent-level replication, stated separately from acquisition-seed replication**: the held-out marking is now
+  observed on TWO independently trained hybrid parents (0.73 and 0.78 with the same acquisition seed), each starting
+  from the same level without Kabyle (0.25 and 0.23). Acquisition-seed replication (three seeds) exists for parent 1
+  only. The FLAT side still rests on ONE parent: "hybrid above flat" is replicated over hybrid parents, not over
+  flat parents — a flat parent 2 is the missing cell.
+- Two parents are two: this is an observation on a second parent, not an estimate of parent-to-parent variance.
+- The seen arm of parent 2 has 0.08 false alarms on plain z where parent 1's has 0.33 (24 tokens; intervals overlap).
+- Base consonant of parent 2's arms: decoding running (reported when read).
