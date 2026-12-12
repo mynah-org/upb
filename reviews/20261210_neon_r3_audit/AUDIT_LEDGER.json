@@ -23,7 +23,7 @@
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
   "repo_commit": "06beb6c",
-  "repo_tree_digest": "fe6a08151722ac77b6cd89af0bcd490ad2d4f05cb72d902daa063bb13f7c3d70"
+  "repo_tree_digest": "343b5d2c4a18e17b5f7077bc704fde2b31592bd386498e2437b190d4bb26d001"
  },
  "revisions": {
   "r4": {
@@ -10281,6 +10281,26 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "Stage NC1 does not use the atomic option; a stage that does must repeat that part on worker 2.",
+   "auto_verify": []
+  },
+  {
+   "id": "D12-14",
+   "source": "day of 2026-12-12: readout sections 21-23, storage recovery, standalone validation (reviews/20261212_storage/, reviews/20261212_standalone/)",
+   "source_ref": "own discovery (release reconciliation)",
+   "severity": "MEDIUM",
+   "class": "documentation",
+   "description": "The README and the model registry stated that no UPB release exists, while a UPB research preview is public since 2026-12-02 (hub repository pocket-tts-upb, tag v0.1.0: phonetic encoders over the frozen Mixed23 backbone). A release numbering proposed without it would have collided with the public line.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Found on the worker's staged release and in the historical log. README, registry, release registry and policy corrected in the same change; the numbering of UPB-native previews continues that repository's line (v0.2.x).",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "docs/RELEASE_REGISTRY.md is the list of what is public; it is checked against the hub before any new tag is proposed.",
    "auto_verify": []
   }
  ]

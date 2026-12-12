@@ -7,7 +7,7 @@ these is shown so far, and which is not: `FINDINGS.md`.
 
 Repository: https://github.com/mynah-org/upb · Licence: MIT for the original code (`LICENSE`, `THIRD_PARTY.md`).
 
-Status: research. Nothing here is a released model. Results are stated with their evidence class in `FINDINGS.md`.
+Status: research. No UPB-native model is released (an earlier encoder-only preview is public: `docs/RELEASE_REGISTRY.md`). Results are stated with their evidence class in `FINDINGS.md`.
 
 ## Architecture in one paragraph
 A pretrained flow-matching TTS backbone (Pocket TTS FlowLM, the present experimental foundation) is conditioned by
@@ -41,4 +41,7 @@ Everything that loads weights, audio or data runs on the lab machines through jo
 - **mynah-s2s** — composable speech-to-speech runtime (https://github.com/mynah-org/mynah-s2s). It does not contain UPB.
 - **STIT** — speech training integrity and evaluation toolkit (https://github.com/mynah-org/mynah-stit); UPB's
   measurements are built on it or are candidates to move into it (`docs/evaluation.md`).
-- Model and checkpoint releases, when any, go to Hugging Face under the owner's explicit decision; none exists for UPB.
+- Releases go to Hugging Face under the owner's explicit decision. Public today: the UPB research preview `v0.1.0`
+  (phonetic encoders over the frozen Mixed23 backbone, hub repository `pocket-tts-upb`). No UPB-native model (trained
+  backbone, this repository's current work) is released. Policy and registry: `docs/RELEASE_POLICY.md`,
+  `docs/RELEASE_REGISTRY.md`; boundaries between the three projects: `docs/ECOSYSTEM.md`.

@@ -1,0 +1,94 @@
+# UPB as a usable model: capability snapshot (2026-12-12; existing evidence first, gaps named)
+
+Two questions are kept apart (`docs/RELEASE_POLICY.md`): **A — is there a usable multilingual phonetic TTS model?**
+and **B — does it compose and accumulate phonetic capabilities?** This file answers A. The research results of B
+(`FINDINGS.md`) are quoted only where they limit A. "Universal10" does not exist: no checkpoint covers ten validated
+languages in the UPB-native line.
+
+## 1. The candidates
+| | G0 — public preview `v0.1.0` | **G1 — W2-HYBRID (research anchor)** |
+|---|---|---|
+| what | UPB encoder (0.89 M parameters) over the FROZEN Mixed23 backbone | backbone TRAINED with the UPB hybrid encoder from the open English 24-layer foundation |
+| languages trained | 23 (am cs de en es et fr ha hi it ko lg nl pl pt ru rw sn sw tr xh yo zu) | **7: cs en hi it sw xh yo** |
+| size | encoder 3.6 MB + Mixed23 backbone | backbone 316.0 M parameters (transformer 302.1 M, flow net 9.8 M, conditioner 4.1 M) + encoder 0.86 M; float32, about 1.27 GB of weights |
+| input | IPA segments → articulatory features; text through espeak-ng G2P in its script | IPA segments → feature schema v3 (`upbn/schema_v3.py`); no text tokenizer |
+| inference path | public script + the runtime's phoneme serving code; runs on CPU | research evaluator only (`standalone/run_generate.sh`); no standalone loader, no export |
+| status | PUBLISHED research preview | not released; candidate `v0.2.0-preview.1` in preparation |
+The acquisition arms (Kabyle; 1,000 steps from G1) are SEPARATE checkpoints: each holds one acquisition and a
+regressed stop head. **No checkpoint holds the seven languages plus an acquired capability that passed its gates**;
+Kabyle is therefore not a supported language of any candidate.
+
+## 2. G1 on its seven languages (standard evaluation of 2026-12-10; EMA weights, guidance 2, two seeds)
+Phone error rate by free phone recognition; the "real-speech floor" is the same recogniser on real recordings of
+the language (the best a perfect synthesiser can score here). Source: `runs/W2-HYBRID/eval_final_ema/recognition.json`
+on worker 1.
+| language | phone error [95 % CI over utterances] | real-speech floor | utterances | generations at the frame cap | duration against the reference (median ratio) | reading |
+|---|---|---|---|---|---|---|
+| it | 0.191 [0.178, 0.202] | 0.191 | 56 | 0 | 0.83 | at the floor |
+| en | 0.171 [0.153, 0.203] | 0.202 | 60 | 1 | 1.16 | at the floor |
+| cs | 0.224 [0.204, 0.268] | 0.207 | 46 | 0 | 0.96 | at the floor (interval contains it) |
+| sw | 0.271 [0.244, 0.345] | 0.263 | 42 | 0 | 0.91 | at the floor |
+| hi | 0.524 [0.507, 0.544] | 0.547 | 60 | 1 | 1.02 | at the floor — but the floor is so high that the recogniser says little for Hindi |
+| xh | 0.416 [0.355, 0.473] | 0.366 | 60 | 2 | 0.93 | near the floor; weak evaluator |
+| yo | 0.441 [0.407, 0.460] | 0.446 | 60 | **19 (0.32)** | 1.23 | intelligibility at the floor; **stopping unreliable** |
+| rw (NOT trained) | 0.351 [0.298, 0.391] | 0.484 (10 real utterances) | 20 | 0 | 1.02 | zero-shot row; not a supported language, floor poorly estimated |
+- Raw (non-EMA) weights of the same step: same error rates, many more generations at the cap (en 20 of 60, yo 25,
+  xh 8): **the EMA weights are the ones to export.**
+- After a Kabyle acquisition the seven languages keep their error rates (seen arm, EMA: cs 0.216, en 0.213, hi 0.516,
+  it 0.185, sw 0.277, xh 0.335, yo 0.479 on 24 utterances each: intervals mostly contain the parent's — not an
+  equivalence) and stopping regresses (yo 9 of 24 at the cap).
+- Utterance length: the panel's items are up to about 19 s (the 240-frame cap); nothing longer was generated.
+- Speed (incidental, research evaluator, one item at a time, model load included, GB10 GPU): 6,203 s of audio in
+  2,729 s of wall time (0.44 × real time); a Kabyle run 711 s of audio in 141 s (0.20). Not a benchmark: no streaming
+  path, no memory measurement, no CPU figure.
+
+## 3. Capability matrix (G1 = W2-HYBRID unless stated)
+| capability | status | evidence / what is missing |
+|---|---|---|
+| Intelligible synthesis of cs, en, it, sw from IPA | **MEASURED: at the evaluator's real-speech floor** | table above; no listening score |
+| hi, xh, yo intelligibility | MEASURED-WEAK | at the floor, but the floor is 0.37-0.55: the recogniser cannot certify these languages |
+| Stopping (EOS) on cs, en, hi, it, sw, xh | MEASURED: 0-2 generations of 42-60 at the cap (EMA) | free-running, items ≤ 19 s |
+| Stopping on yo | **FAILED**: 19 of 60 at the cap | a stop-head refit was studied, none passed its controls (`docs/EOS_PLAYBOOK.md`) |
+| Language-specific contrasts of the seven languages | NOT MEASURED in G1 | pair probes exist for Kabyle only; earlier probes (voicing, Czech ř, Xhosa clicks, tone) were built for the legacy line and are not run on G1 |
+| Naturalness, listening quality | NOT MEASURED | no listening test of G1 on its languages; the packs made so far are about the Kabyle experiments |
+| Voice cloning / speaker preservation | NOT MEASURED | the evaluation prompts each item with 5 s of the same speaker; no speaker-similarity score was computed (STIT's direct runner can, in its own environment) |
+| Long utterances (> 19 s) | NOT MEASURED | evaluator cap 240 frames |
+| Speed, memory | incidental speed only | see above |
+| Inference outside the research tree | **MISSING** | no export, no loader; the public runtime cannot load G1 |
+| IPA frontend | PARTIAL | the model takes IPA; text → IPA is the user's (espeak-ng for European languages; the African G2P tables of the runtime project); G1's schema v3 parser has no public wrapper |
+| Kabyle (acquired in a separate arm) | EXPERIMENTAL, separate checkpoints | marking of emphatics established; q partial; stopping regressed; not in G1 |
+| Held-out composition, sequential acquisition | RESEARCH (question B) | `FINDINGS.md`, `docs/NEXT_CYCLE.md` |
+
+## 4. Against the earlier models (EU14, AFR7, Mixed23, G0)
+**No matched comparison exists**: the legacy models were evaluated on other panels, with another frontend and other
+scorers. What can be said from existing evidence:
+- G0 (`upb-23` over Mixed23) reports phone error 0.345 over 23 languages against Mixed23's own 0.349 on its panel,
+  and 0.2 % of generations that never end: G0 inherits Mixed23's 23 languages and its stopping. It is the broader and
+  the only RELEASED UPB model today.
+- G1 covers 7 languages, 6 of them also in Mixed23 (cs en hi it sw yo; xh as well: 7 of 7 overlap). Whether G1 is
+  better or worse than Mixed23 / G0 on those is unknown. The decisive measurement is the same 808-item panel, the same
+  recogniser and the same prompts through Mixed23 and `upb-23` (planned below).
+- G1's advantage is structural, not yet a quality claim: its backbone is trained WITH the feature encoder from an
+  open foundation, so new sounds can be acquired (Kabyle arms), which G0 cannot do (its card: "no new sounds").
+
+## 5. Release-readiness of G1 as an experimental preview
+Supported today by evidence: intelligible synthesis at the evaluator's floor on four languages (cs en it sw) and,
+with a weak evaluator, three more; reliable stopping on six of seven with EMA weights.
+**Not ready**, in order of weight:
+1. No inference export and no loader outside the research tree (a preview nobody can run is not a release).
+2. No listening evidence, no speaker-similarity score, no matched comparison with G0 / Mixed23: a card could not say
+   whether a user should prefer G1 to the released G0 on any language.
+3. yo stopping fails; hi / xh / yo intelligibility rests on a weak evaluator.
+4. No speed / memory figure, no long-utterance check.
+Assessment: **G1 is a credible experimental-preview CANDIDATE, not yet a release candidate.** The honest product
+today is G0 (public, 23 languages); G1 is the research anchor of the line that can learn new sounds.
+
+## 6. Evaluations that close the gaps (planned; GPU within the remaining authorisation, after cycle NC1)
+| # | evaluation | cost | closes |
+|---|---|---|---|
+| 1 | Matched panel: the 808 standard items through Mixed23 and `upb-23` (public files, same prompts and recogniser) | about 0.3 GPU-hours + CPU scoring; needs the G0 inference script on the worker | section 4 |
+| 2 | Speaker similarity of G1's existing 808 generations against their prompts and against other speakers (STIT direct runner) | CPU; needs its environment on a worker | cloning |
+| 3 | Listening pack "G1 as a TTS": per language real recording / Mixed23 / G0 / G1 on the same sentences and voices, plus failures (yo caps) | generation as in 1; owner's listening | naturalness, section 4 |
+| 4 | Long utterances and speed: 20 items of 25-40 s per language with a raised cap; wall time and peak memory, GPU and CPU | about 0.2 GPU-hours | runtime figures |
+| 5 | Export + minimal loader (EMA weights, encoder, configuration; a script like G0's `upb_tts.py`) with a byte-identical check against the evaluator | CPU | point 1 of section 5 |
+None of these is run yet. Items 1-4 change nothing in the model; item 5 is the only engineering.

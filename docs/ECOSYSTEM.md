@@ -1,0 +1,36 @@
+# UPB, STIT and mynah-s2s: responsibilities and interfaces (owner's decision, 2026-12-12)
+
+Three independent repositories. One implementation per function; a second copy is a defect. A fresh agent starting in
+any of them finds the other two here. The same table is in STIT (`docs/related-projects.md`) and in mynah-s2s
+(`docs/related-projects.md`).
+
+| repository | owns | canonical entry points |
+|---|---|---|
+| **UPB** — https://github.com/mynah-org/upb | phonetic representation learning; training and acquisition; the phonetic encoder's architecture; research checkpoints; model consolidation and releases | `AGENTS.md`, `STATE.md`, `FINDINGS.md`, `docs/INDEX.md`, `docs/RELEASE_POLICY.md` |
+| **STIT** — https://github.com/mynah-org/mynah-stit | reusable phonetic and acoustic analysis; evaluator calibration; identity and modifier measurements; dataset and supervision integrity; completion and EOS diagnostics; regression and evaluation tooling | its `AGENTS.md`, `docs/capabilities.md`, `stit capabilities` |
+| **mynah-s2s** — https://github.com/mynah-org/mynah-s2s | runtime integration; streaming inference; serving and performance; duplex speech-to-speech | its `README.md`, `docs/architecture.md`, `docs/running.md` |
+
+## Interfaces (explicit and versioned; no implicit cross-repository execution)
+| from → to | interface | version today |
+|---|---|---|
+| STIT → UPB | STIT is installed as a package at a recorded commit (`standalone/install_stit.sh`; never imported from a sibling checkout); every job records the commit | new work: `main` @ `986d853`; historical R9 / R10 readouts: `ff68d3d` (kept, pinned, never updated in place) |
+| UPB → STIT | a measurement that is not specific to one UPB experiment moves to STIT as a capability with fixtures, a calibration record and a regression case; UPB then calls STIT | candidates listed below |
+| UPB → mynah-s2s | ONLY a published release (`docs/RELEASE_POLICY.md`): inference export + model card + reproducible inference example + the IPA input contract. The runtime never reads UPB's training tree | G0 (`pocket-tts-upb` `v0.1.0`): its minimal script uses the runtime's phoneme serving code with the Mixed23 backbone. G1 (UPB-native): no release; a loader for a backbone trained with the UPB encoder is not built in the runtime |
+| mynah-s2s → UPB | nothing at run time. The phonetic feature schema (`upbn/schema_v3.py`) is the reference the runtime's G2P tables are checked against | schema v3 |
+
+## When UPB exposes an evaluator limitation
+Ask: is the fix reusable for another model or language? If yes it belongs in STIT. State of 2026-12-12:
+| UPB-side tool or finding | reusable? | action |
+|---|---|---|
+| two-class identity rule on recogniser posteriors, speaker-disjoint calibration (`experiments/r9/next/identity_calib.py`) | yes | candidate STIT capability: calibrated pair identity with a per-pair gate |
+| joint reading "marked AND identity" with twin false alarms (`joint_table.py`) | yes | candidate STIT report form for any marked / plain pair |
+| spectral audit at token positions (`acoustic_audit.py`); every rule failed calibration | partly | STIT calibration case "acoustic place / sibilance rules rejected on Kabyle" (a recorded negative) |
+| the q\|k pair probe marks tokens the calibrated rule does not judge q | yes | STIT regression case for the q\|k cell |
+| completion rule that fails its controls on Kabyle | yes | the completion control set as a STIT capability (`docs/NEXT_CYCLE.md`, stage 4) |
+| ħ\|h: too few plain h tokens to calibrate | data | a larger real-speech h set before any ħ statement |
+The capability matrix: `docs/STIT_CAPABILITY_MATRIX.md`.
+
+## Historical pins (never rewritten)
+The evaluator bytes (`e1108354…`), the Kabyle probe scorer (`c9eca6c9…`), trainer revisions 3 / 4 / 5 (source lists
+`3195989e…`, `b007b630…`, `473ee7de…`), STIT `ff68d3d` for the R9 / R10 readouts. Details: `docs/boundaries.md`,
+`docs/reproducibility.md`, `docs/STANDALONE.md`.

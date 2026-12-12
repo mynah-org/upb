@@ -36,6 +36,11 @@ Retained artifact of a NEW finished arm (from 2026-12-12): a verified snapshot w
 
 No STABLE_RELEASE exists for current UPB. "Universal10" is a goal, not an artifact.
 
+## UPB generation 0 (published research preview; added to this registry on 2026-12-12 — it had been left out)
+| model | published | local | identity |
+|---|---|---|---|
+| UPB encoders over frozen Mixed23: `upb-23` (23 languages, recommended), `upb-23-seed2`, `upb-7`, strict-holdout factorised and shuffled | hub repository `pocket-tts-upb`, tag `v0.1.0` (`155e5a7c`) | staged copy `fable-upb-staging/release/pocket-tts-upb` (machine 1) with `manifest.json`, `SHA256SUMS` | `upb-23` encoder sha256 `3ee5890f…f0b7`; backbone = Mixed23 `08d0698a…0d7e`; phone error over 23 languages 0.345 against the backbone's own 0.349 (its card) |
+
 ## Legacy generations (not resumed; retention proposal in the roadmap, section 7)
 | model | published | local | identity |
 |---|---|---|---|
