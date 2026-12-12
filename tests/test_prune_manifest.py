@@ -222,20 +222,21 @@ def test_a_run_named_by_two_components_is_live(tmp_path):
     assert L.named_live("/home/u/stage/r9/runs/W2-foo/checkpoint_000500.pt", "bash go.sh $STAGE/runs/W2-foo") and not L.named_live("/home/u/stage/r9/runs/W2-foo/checkpoint_000500.pt", "bash go.sh $STAGE/runs/W2-foo2")
 
 
-def test_a_journal_that_cannot_be_written_stops_the_run_and_the_report_still_says_what_went(tmp_path, monkeypatch):
+@pytest.mark.parametrize("fail_at,removed", [(6, 2), (5, 2), (2, 0), (1, 0)])     # 6: the third file's tombstone; 5: the "removed" line of the second; 2: the first tombstone; 1: the start line
+def test_a_journal_that_cannot_be_written_stops_the_run_and_the_report_still_says_what_went(tmp_path, monkeypatch, fail_at, removed):
     fam, man, q, auth, tmp = setup(tmp_path)
     _, signed = approve(man, auth, q)
     real_fsync, n = os.fsync, {"calls": 0}
 
     def fsync(fd):
         n["calls"] += 1
-        if n["calls"] >= 6:                                   # start, then (removing, removed) twice; the third file's tombstone cannot be written
+        if n["calls"] >= fail_at:
             raise OSError(28, "No space left on device")
         return real_fsync(fd)
     monkeypatch.setattr(L.os, "fsync", fsync)
     rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
     monkeypatch.undo()
-    assert rep["journal_failed"] and len(rep["removed"]) == 2 and len(names(fam)) == 11 - 2          # nothing is removed without its tombstone, and the run stopped
+    assert rep["journal_failed"] and len(rep["removed"]) == removed and len(names(fam)) == 11 - removed   # nothing is removed without its tombstone, and the run stopped at once
     assert all(not os.path.exists(r["path"]) for r in rep["removed"])
 
 

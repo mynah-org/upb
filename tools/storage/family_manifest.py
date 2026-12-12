@@ -13,7 +13,8 @@ A RUN is a directory that holds at least one `checkpoint_<step>.pt` (exact name)
           last           the checkpoint of the run's highest step
           newest         the most recently written checkpoint of the run when that is not the highest step
           best / export  best_* and exported inference weights
-          unknown        any weight file whose name no rule knows (also best_checkpoint_<step>.pt and the like)
+          unknown        any weight file whose name no rule knows (also best_checkpoint_<step>.pt and the like), and
+                         EVERY file of a run that holds an empty or short checkpoint (under 90 % of its largest)
   REMOVE  optimizer_intermediate   optim_<step>.pt of a step that is not the last
           optimizer_last           optim_<last>.pt / optimizer_last.pt: needed ONLY to resume this run exactly
           intermediate             checkpoint_<step>.pt that is none of the above
@@ -95,8 +96,9 @@ def references(roots: list[str], max_bytes: int = MAX_RECORD_BYTES) -> tuple[dic
     found: dict[str, list[str]] = {}
     notes = {"inventories": [], "too_large": [], "link_targets": [], "linked_directories_not_walked": []}
     targets = set()
+    notes["unreadable_directories"] = []
     for root in roots:
-        for d, dirs, files in os.walk(root):
+        for d, dirs, files in os.walk(root, onerror=lambda e: notes["unreadable_directories"].append(getattr(e, "filename", None) or str(e))):
             for x in dirs:
                 if os.path.islink(os.path.join(d, x)):
                     targets.add(os.path.realpath(os.path.join(d, x)))
@@ -108,7 +110,7 @@ def references(roots: list[str], max_bytes: int = MAX_RECORD_BYTES) -> tuple[dic
                     targets.add(os.path.realpath(p))               # and, if it is a text record, it is still read below (through the link)
                     if not os.path.isfile(p):
                         continue
-                if not f.endswith(TEXT_EXT):
+                if not f.endswith(TEXT_EXT) and not (os.path.islink(p) and os.path.realpath(p).endswith(TEXT_EXT)):      # a link named `current` to evaluation.json
                     continue
                 if INVENTORY_NAME.fullmatch(f) or INVENTORY_DIR.search(d):
                     notes["inventories"].append(p); continue
@@ -205,8 +207,8 @@ def decide(files: list[dict], refs: dict, milestones: list[str] | None = None, l
                 f["decision"], f["reason"] = "KEEP", "hardlinked"
             elif recs:
                 f["decision"], f["reason"] = "KEEP", "referenced"
-            elif f["path"] in stubs:
-                f["decision"], f["reason"] = "KEEP", "unknown"               # an empty or short checkpoint: evidence of a crash, never proposed
+            elif stubs:
+                f["decision"], f["reason"] = "KEEP", "unknown"               # a run that holds an empty or short checkpoint (a crash in a save) is left WHOLE: what its end is cannot be told from sizes
             elif c:
                 step = int(c.group(1))
                 f["decision"], f["reason"] = ("KEEP", "last") if step == last else (("KEEP", "newest") if f["path"] == newest else ("REMOVE", "intermediate"))
@@ -263,7 +265,7 @@ def main(argv: list[str]) -> int:
         targets |= t
     body = {"schema": "upb-family-manifest/3", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "host": platform.node(), "reference_roots": roots, "mentions": len(refs),
             "records_left_out_as_storage_listings": notes["inventories"], "records_too_large_or_unreadable": notes["too_large"],
-            "linked_directories_not_walked": notes["linked_directories_not_walked"], "symlink_targets": len(targets), "milestones": keep, "families": {}}
+            "linked_directories_not_walked": notes["linked_directories_not_walked"], "unreadable_directories": notes["unreadable_directories"], "symlink_targets": len(targets), "milestones": keep, "families": {}}
     matched = set()
     for name, d in fams:
         files = decide(scanned[name], refs, keep, targets)
@@ -278,6 +280,8 @@ def main(argv: list[str]) -> int:
         print("  NOT READ:", p)
     for p in notes["inventories"]:
         print("  left out as a storage listing:", p)
+    for p in notes["unreadable_directories"]:
+        print("  UNREADABLE DIRECTORY (its records were not read):", p)
     for p in notes["linked_directories_not_walked"]:
         print("  LINKED DIRECTORY NOT WALKED (its records were not read):", p)
     for m in body["milestones_without_a_file"]:

@@ -584,8 +584,14 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
                          f"{str(auth.get('expected_set_sha256'))[:12]}: run the dry run again and have THAT approved")
     jf = open(journal, "a", encoding="utf-8")
 
+    class JournalError(Exception):
+        pass
+
     def log(rec):
-        jf.write(json.dumps(rec, ensure_ascii=False) + "\n"); jf.flush(); os.fsync(jf.fileno())
+        try:
+            jf.write(json.dumps(rec, ensure_ascii=False) + "\n"); jf.flush(); os.fsync(jf.fileno())
+        except OSError as exc:                               # ANY journal failure ends the run: nothing more is removed
+            raise JournalError(f"{type(exc).__name__}: {exc}") from exc
     try:
         log({"event": "start", "manifest_sha256": digest, "authorised": auth["authorised"], "files": would_files, "bytes": would_bytes, "set_sha256": set_sha, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
         for name, f, root, anchors in eligible:
@@ -619,15 +625,10 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
             except OSError as exc:
                 if not gone:
                     skipped.append({"path": p, "why": f"error: {type(exc).__name__}: {exc}"})
-                try:
-                    log({"event": "error", "path": p, "error": f"{type(exc).__name__}: {exc}"})
-                except OSError as exc2:
-                    report["journal_failed"] = f"{type(exc2).__name__}: {exc2}"
-                    break                                    # the journal cannot be written: stop at once; the report still says what was removed
-        if "journal_failed" not in report:
-            log({"event": "end", "removed": len(report["removed"]), "freed_bytes": report["freed_bytes"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
-    except OSError as exc:
-        report["journal_failed"] = f"{type(exc).__name__}: {exc}"
+                log({"event": "error", "path": p, "error": f"{type(exc).__name__}: {exc}"})
+        log({"event": "end", "removed": len(report["removed"]), "freed_bytes": report["freed_bytes"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    except JournalError as exc:                              # stop at once; the report still says what was removed
+        report["journal_failed"] = str(exc)
     finally:
         try:
             jf.close()

@@ -62,3 +62,17 @@ an active campaign tree (now enforced by `tree_in_use`).
 | a tree one level under a shell variable or a working directory (`$STAGE/weekend`, `weekend/r2/run`, `/…/weekend`) is in use | PATCHED: variable form always; the tree's own name as a path piece when the name is not generic. Tests, including names that must NOT match |
 | the command line hides a journal failure | PATCHED: printed, exit code 5 |
 | a bare file name in a record beside the checkpoints (`best.json`: "checkpoint_…pt") | PATCHED: a bare name means the file beside the record, and only that. Test |
+
+## Codex Luna max on the round-2 code (arrived after rounds 3 and 4): NO-GO; its points against the current code
+
+| Luna point | state in the current code |
+|---|---|
+| 1 stub rule; 2 run-directory tail; 5 tree root without slash or after a variable; 9 generic listing names; 10 journal | already changed in rounds 3 and 4 (above) |
+| 3 a child's `config.json` / `args.yaml` naming a parent is discarded | NOT A DEFECT: a record is "own" only for files of ITS OWN run directory; a child's configuration naming a parent in another directory counts (test `test_decisions_per_file`: `s5/config.yaml` keeps `s4/checkpoint_002000.pt`) |
+| 6 the optimizer beside a stub | PATCHED: a run that holds an incomplete checkpoint is left WHOLE (every file kept). Tests |
+| 7 a link without a text extension to a text record | PATCHED. Test |
+| 11 an ancestor replaced by a link after the check | CHECKED, closed by round 1's design: the directory is opened first, then compared and `realpath(p) == normpath(p)` re-checked; a swap before the open is seen by that check, a swap after it cannot redirect an unlink through the held descriptor |
+| 12 unreadable directories in the reference walk ignored | PATCHED: recorded and printed. Test |
+| 13 open files of other users' processes cannot be listed | ACCEPTED LIMIT on single-user machines (root-owned processes cannot be inspected without privileges); stated to the owner |
+| 14 allocated blocks not in the set hash | ACCEPTED (minor): freed bytes are measured at removal |
+| journal: a failure after the unlink let the run continue | PATCHED: ANY journal failure ends the run. Tests at four failure points |

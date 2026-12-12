@@ -1,0 +1,19 @@
+{
+ "schema": "upb-storage-operation/1",
+ "operation": "root reservation 5 % -> 1 % (tune2fs -m 1)",
+ "authorised": "owner, 2026-12-12 (operation 1)",
+ "at": "2026-12-12T07:37:51Z",
+ "device": "/dev/nvme0n1p2",
+ "filesystem": "ext4",
+ "block_size": 4096,
+ "block_count": 1000065024,
+ "reserved_blocks_before": 50003251,
+ "reserved_blocks_after": 10000650,
+ "reserved_percent_before": 5.0,
+ "reserved_percent_after": 1.0,
+ "available_gib_before": 290.1,
+ "available_gib_after": 442.7,
+ "gained_gib": 152.6,
+ "files_removed": 0,
+ "reverse": "tune2fs -m 5 /dev/nvme0n1p2"
+}

@@ -127,8 +127,7 @@ def test_a_partly_written_checkpoint_and_several_stubs_do_not_define_the_end(tmp
     put(fam / "q" / "checkpoint_00000500.pt", 500_000); put(fam / "q" / "checkpoint_00001000.pt", 0); put(fam / "q" / "checkpoint_00001500.pt", 4096)
     files, _ = M.weights_under(str(fam), 1)
     d = {"/".join(f["path"].split("/")[-2:]): (f["decision"], f["reason"]) for f in M.decide(files, {})}
-    assert d["r/checkpoint_00003000.pt"] == ("KEEP", "unknown") and d["r/checkpoint_00002000.pt"] == ("KEEP", "last") and d["r/optim_00002000.pt"] == ("REMOVE", "optimizer_last")
-    assert d["q/checkpoint_00000500.pt"] == ("KEEP", "last") and d["q/checkpoint_00001000.pt"] == ("KEEP", "unknown") and d["q/checkpoint_00001500.pt"] == ("KEEP", "unknown")
+    assert all(v == ("KEEP", "unknown") for v in d.values()), d                # a run with an incomplete checkpoint is left whole, optimizers included
 
 
 def test_records_in_the_run_directory_that_are_not_the_trainers_bookkeeping_are_references(tmp_path):
@@ -156,6 +155,14 @@ def test_a_linked_directory_of_records_is_named_as_not_walked_and_ordinary_names
         assert not notes["inventories"] and any(k.endswith("s4/checkpoint_001000.pt") for k in refs), n
         (tmp_path / "recs" / n).unlink()
     assert notes["linked_directories_not_walked"] == [str(tmp_path / "recs" / "eval_reports")]
+    (tmp_path / "reports" / "evaluation.json").write_text(f"{fam}/s4/checkpoint_001000.pt\n"); os.symlink(tmp_path / "reports" / "evaluation.json", tmp_path / "recs" / "current")
+    assert any(k.endswith("s4/checkpoint_001000.pt") for k in M.references([str(tmp_path / "recs")])[0])          # a link without an extension to a text record is read
+    locked = tmp_path / "recs" / "locked"; locked.mkdir(); (locked / "x.json").write_text("y"); os.chmod(locked, 0)
+    try:
+        if os.geteuid() != 0:
+            assert M.references([str(tmp_path / "recs")])[1]["unreadable_directories"] == [str(locked)]
+    finally:
+        os.chmod(locked, 0o700)
     (tmp_path / "storage_audit_20261212").mkdir(); (tmp_path / "storage_audit_20261212" / "weights.json").write_text(f"{fam}/s4/checkpoint_001000.pt\n")
     refs, notes = M.references([str(tmp_path / "storage_audit_20261212")])
     assert len(notes["inventories"]) == 1 and not refs
@@ -168,9 +175,7 @@ def test_a_stub_left_by_a_crash_does_not_make_the_last_good_checkpoint_removable
     put(fam / "r" / "checkpoint_00003000.pt", 0); put(fam / "q" / "checkpoint_00000500.pt", 400_000); put(fam / "q" / "checkpoint_00001000.pt", 4_000)
     files, _ = M.weights_under(str(fam), 100_000)
     d = {"/".join(f["path"].split("/")[-2:]): (f["decision"], f["reason"]) for f in M.decide(files, {})}
-    assert d["r/checkpoint_00003000.pt"] == ("KEEP", "unknown") and d["r/checkpoint_00002000.pt"] == ("KEEP", "last") and d["r/checkpoint_00001000.pt"] == ("REMOVE", "intermediate")
-    assert d["r/optim_00002000.pt"] == ("REMOVE", "optimizer_last")
-    assert d["q/checkpoint_00001000.pt"] == ("KEEP", "unknown") and d["q/checkpoint_00000500.pt"] == ("KEEP", "last")
+    assert all(v == ("KEEP", "unknown") for v in d.values()), d
 
 
 def test_the_optimizer_of_a_restarted_runs_newest_checkpoint_is_not_an_intermediate_one(tmp_path):

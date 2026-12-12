@@ -2,9 +2,12 @@
  "schema": "upb-storage-policy/1",
  "note": "First match wins after `protected`. A file no rule names is UNKNOWN and is never proposed. Age is not a criterion. REBUILDABLE is only for caches a tool refills by itself; failed attempts, smoke evidence and anything inside an evacuation or moved-aside tree are never rebuildable. The current campaign tree (upb_native_r9, gap_cycle_*) is protected as a whole while the campaign runs: pruning it is a separate, explicit change of this file when its lanes are empty.",
  "thresholds_gib": {
-  "healthy": 500,
-  "warning": 350,
-  "critical": 150
+  "preferred_after_cleanup": 1500,
+  "healthy": 1000,
+  "warning": 750,
+  "restrict_storage_heavy_jobs": 350,
+  "critical": 150,
+  "emergency_reserve": 100
  },
  "protected": [
   "~/upb-remote-evacuation-20261129/*",
@@ -57,5 +60,6 @@
    ],
    "reason": "finished campaigns (phoneme TTS mixed / EU / AFR models, UPB before R9): owner decision per family"
   }
- ]
+ ],
+ "thresholds_note": "Owner, 2026-12-12. Free space available to the user per machine. Admission of a job compares the FORECAST free space at the job's peak (current free minus the bytes of everything released and not finished minus the job's own peak) with these lines, not the current free space."
 }
