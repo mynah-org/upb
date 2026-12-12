@@ -154,7 +154,15 @@ def test_a_linked_directory_of_records_is_named_as_not_walked_and_ordinary_names
         refs, notes = M.references([str(tmp_path / "recs")])
         assert not notes["inventories"] and any(k.endswith("s4/checkpoint_001000.pt") for k in refs), n
         (tmp_path / "recs" / n).unlink()
-    assert notes["linked_directories_not_walked"] == [str(tmp_path / "recs" / "eval_reports")]
+    assert notes["linked_directories_not_walked"] == []
+    # a linked directory of records is READ at its real place; a data directory is skipped and NAMED
+    (tmp_path / "reports" / "late.json").write_text(f"{fam}/s4/checkpoint_000500.pt\n"); (tmp_path / "recs" / "audio").mkdir(); (tmp_path / "recs" / "audio" / "x.json").write_text(f"{fam}/s4/checkpoint_000250.pt\n")
+    refs, notes = M.references([str(tmp_path / "recs")])
+    assert any(k.endswith("s4/checkpoint_000500.pt") for k in refs) and not any(k.endswith("s4/checkpoint_000250.pt") for k in refs)
+    assert notes["skipped_directories"] == [str(tmp_path / "recs" / "audio")] and M.omissions_sha256(notes) != M.omissions_sha256({})
+    os.symlink(tmp_path / "recs", tmp_path / "reports" / "loop")              # a loop of links ends
+    assert M.references([str(tmp_path / "recs")])[1]["linked_directories_not_walked"] == []
+    (tmp_path / "reports" / "late.json").unlink(); os.unlink(tmp_path / "reports" / "loop"); (tmp_path / "recs" / "audio" / "x.json").unlink(); (tmp_path / "recs" / "audio").rmdir()
     (tmp_path / "reports" / "evaluation.json").write_text(f"{fam}/s4/checkpoint_001000.pt\n"); os.symlink(tmp_path / "reports" / "evaluation.json", tmp_path / "recs" / "current")
     assert any(k.endswith("s4/checkpoint_001000.pt") for k in M.references([str(tmp_path / "recs")])[0])          # a link without an extension to a text record is read
     locked = tmp_path / "recs" / "locked"; locked.mkdir(); (locked / "x.json").write_text("y"); os.chmod(locked, 0)
@@ -204,8 +212,19 @@ def test_a_documented_milestone_is_kept_and_an_unmatched_one_is_reported(tmp_pat
     assert M.main(args) == 0 and M.main(args) == 2                                           # the output is never overwritten
     body = json.loads(out.read_text())
     assert body["families"]["f"]["summary"]["by_decision"]["KEEP:milestone"]["files"] == 1 and body["milestones_without_a_file"] == ["recipe_eu/s9/run/checkpoint_00015000.pt"]
-    assert body["schema"] == "upb-family-manifest/4" and body["milestones_file"] == str(ms) and body["host"] and all("mtime_ns" in f for f in body["families"]["f"]["files"])
+    assert body["schema"] == "upb-family-manifest/5" and body["milestones_file"] == str(ms) and body["host"] and all("mtime_ns" in f for f in body["families"]["f"]["files"])
     assert M.main([str(tmp_path / "x.json")]) == 2
+
+
+def test_a_record_of_any_size_is_read(tmp_path):
+    fam = tree(tmp_path)
+    big = tmp_path / "big.jsonl"
+    with open(big, "w") as f:
+        for i in range(200000):
+            f.write('{"audio": "/data/x/%d.flac", "latent": "/data/l/%d.pt"}\n' % (i, i))
+        f.write(f'{{"parent": "{fam}/s4/checkpoint_001000.pt"}}\n')
+    refs, notes = M.references([str(tmp_path)])
+    assert big.stat().st_size > 10 << 20 and not notes["too_large"] and any(k.endswith("s4/checkpoint_001000.pt") for k in refs)
 
 
 def test_records_that_were_not_read_are_named(tmp_path):

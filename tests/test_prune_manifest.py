@@ -44,7 +44,7 @@ def setup(tmp_path, extra=None, reasons=("intermediate", "optimizer_intermediate
 def approve(man, auth, q, prot=PROT, is_open=NOT_OPEN):
     """The dry run, and the authorisation completed with what it reported (what an owner would sign)."""
     dry = L.prune_manifest(str(man), auth, prot, [str(q)], execute=False, is_open=is_open)
-    return dry, {**auth, "expected_files": dry["would_remove_files"], "expected_bytes": dry["would_free_bytes"], "expected_set_sha256": dry["would_remove_set_sha256"]}
+    return dry, {**auth, "expected_files": dry["would_remove_files"], "expected_bytes": dry["would_free_bytes"], "expected_set_sha256": dry["would_remove_set_sha256"], "accepted_omissions_sha256": dry["omissions_sha256"]}
 
 
 def names(fam):
@@ -135,6 +135,12 @@ def test_every_stop_condition_stops_the_removal(tmp_path, case, monkeypatch):
         with pytest.raises(SystemExit):
             L.prune_manifest(str(man), signed, prot, [str(q)], execute=True, is_open=is_open, journal=str(tmp / "j.jsonl"))
         assert target.read_bytes() != content and len(names(fam)) == 11
+        return
+    if case in ("queue_unreadable", "queue_is_a_dict", "live_running"):
+        # an execution needs a QUIET machine and readable queues: refused as a whole, nothing touched
+        with pytest.raises(SystemExit):
+            L.prune_manifest(str(man), signed, prot, [str(q)], execute=True, is_open=is_open, journal=str(tmp / "j.jsonl"))
+        assert len(names(fam)) == 11
         return
     rep = L.prune_manifest(str(man), signed, prot, [str(q)], execute=True, is_open=is_open, journal=str(tmp / "j.jsonl"))
     assert os.path.lexists(target) and str(target) not in [r["path"] for r in rep["removed"]]
@@ -352,7 +358,7 @@ def test_a_dependency_written_during_the_run_is_reported_after_it(tmp_path):
     assert json.loads((tmp / "j.jsonl").read_text().splitlines()[-1])["named_during_the_run"] == [str(target)]
 
 
-def test_the_queue_locks_are_held_for_each_removal_and_a_busy_lock_skips_the_file(tmp_path):
+def test_the_queue_locks_are_held_for_the_whole_execution_and_a_busy_lock_refuses_it(tmp_path):
     import fcntl
     fam, man, q, auth, tmp = setup(tmp_path)
     _, signed = approve(man, auth, q)
@@ -361,10 +367,49 @@ def test_the_queue_locks_are_held_for_each_removal_and_a_busy_lock_skips_the_fil
     orig = L._QueueLocks.__init__
     L._QueueLocks.__init__ = lambda self, qf, wait_s=30.0: orig(self, qf, 0.3)
     try:
-        rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+        with pytest.raises(SystemExit, match="queue lock busy"):
+            L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
     finally:
         L._QueueLocks.__init__ = orig; os.close(held)
-    assert not rep["removed"] and len(names(fam)) == 11 and all("queue lock busy" in s["why"] for s in rep["skipped"])
+    assert len(names(fam)) == 11
+    # and while an execution runs, nobody else gets the lock: a worker cannot start an entry in the middle
+    seen = []
+
+    def hasher(p):
+        fd = os.open(str(q) + ".lock", os.O_RDWR)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB); seen.append("free")
+        except OSError:
+            seen.append("held")
+        finally:
+            os.close(fd)
+        return "0" * 64
+    rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, hasher=hasher, journal=str(tmp / "j2.jsonl"))
+    assert rep["removed"] and set(seen) == {"held"}
+    fd = os.open(str(q) + ".lock", os.O_RDWR); fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB); os.close(fd)      # released at the end
+
+
+def test_an_execution_needs_the_omissions_accepted_and_refuses_when_they_change(tmp_path):
+    fam, man, q, auth, tmp = setup(tmp_path)
+    dry, signed = approve(man, auth, q)
+    assert dry["omissions_sha256"] == json.loads(man.read_text())["omissions_sha256"]
+    for bad in ({k: v for k, v in signed.items() if k != "accepted_omissions_sha256"}, {**signed, "accepted_omissions_sha256": "0" * 64}):
+        with pytest.raises(SystemExit, match="did not read"):
+            L.prune_manifest(str(man), bad, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    (tmp / "records" / "audio").mkdir()                                       # a directory the scan skips appears after the approval
+    with pytest.raises(SystemExit, match="leaves out other"):
+        L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    assert len(names(fam)) == 11
+    (tmp / "records" / "audio").rmdir()
+    assert L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))["removed"]
+
+
+def test_writing_a_report_never_overwrites_a_file(tmp_path):
+    out = tmp_path / "o.json"; stale = tmp_path / "o.json.tmp"; stale.write_text("evidence")
+    L.write_json(str(out), {"a": 1})
+    assert stale.read_text() == "evidence" and json.loads(out.read_text()) == {"a": 1} and sorted(p.name for p in tmp_path.iterdir()) == ["o.json", "o.json.tmp"]
+    with pytest.raises(SystemExit):
+        L.write_json(str(out), {"a": 2})
 
 
 def test_an_error_on_one_file_is_recorded_and_the_journal_keeps_what_was_removed_before_it(tmp_path):
@@ -446,7 +491,7 @@ def test_command_line_dry_run_then_execute(tmp_path):
     assert L.main(["prune-manifest", str(man), str(a), str(pol), str(tmp / "dry.json"), str(q)]) == 0
     dry = json.loads((tmp / "dry.json").read_text())
     assert not dry["executed"] and len(names(fam)) == 11 and not os.path.exists(str(tmp / "dry.json") + ".journal.jsonl")
-    a.write_text(json.dumps({**auth, "expected_files": dry["would_remove_files"], "expected_bytes": dry["would_free_bytes"], "expected_set_sha256": dry["would_remove_set_sha256"]}))
+    a.write_text(json.dumps({**auth, "expected_files": dry["would_remove_files"], "expected_bytes": dry["would_free_bytes"], "expected_set_sha256": dry["would_remove_set_sha256"], "accepted_omissions_sha256": dry["omissions_sha256"]}))
     with pytest.raises(SystemExit):
         L.main(["prune-manifest", str(man), str(a), str(pol), str(tmp / "dry.json"), str(q), "--execute"])       # the output exists
     assert L.main(["prune-manifest", str(man), str(a), str(pol), str(tmp / "run.json"), str(q), "--execute"]) == 0

@@ -87,23 +87,51 @@ def weights_under(root: str, min_bytes: int) -> tuple[list[dict], set]:
     return out, targets
 
 
-def references(roots: list[str], max_bytes: int = MAX_RECORD_BYTES) -> tuple[dict, dict]:
+def _covered(rp: str, walked: list[str]) -> bool:
+    """Is the real path inside a tree that was walked AND read (no skipped directory name on the way down)?"""
+    for w in walked:
+        if rp == w:
+            return True
+        if rp.startswith(w + os.sep) and not (set(rp[len(w) + 1:].split(os.sep)) & SKIP_DIRS):
+            return True
+    return False
+
+
+def references(roots: list[str], max_bytes: int | None = None) -> tuple[dict, dict]:
     """({mention: [record, ...]}, notes). A mention is a path-like string with at least one directory. Every text record
-    counts, of any size up to `max_bytes`, EXCEPT: a line of a LOG file (.log / .out) that is a trainer's own message
-    about a file it has just written ("saved …", "new best …"), and the listings of storage audits (by file name).
-    notes: {"inventories": [...], "too_large": [...], "link_targets": [...]} — everything left out is named, and the
-    real paths of symbolic links found under the roots (a link to a checkpoint keeps it)."""
+    counts, of ANY size (read line by line; `max_bytes` only for tests), EXCEPT: a line of a LOG file (.log / .out) that
+    is a trainer's own message about a file it has just written ("saved …", "new best …"), and the listings of storage
+    audits (by file name). A linked directory is walked at its real place, once, unless that place is read anyway.
+    notes — EVERYTHING left out is named: "inventories", "too_large" (records that could not be read),
+    "unreadable_directories", "skipped_directories" (data and package directories, by name: SKIP_DIRS),
+    "linked_directories_not_walked" (links whose target is not a directory that can be walked), and "link_targets",
+    the real paths of symbolic links found (a link to a checkpoint keeps it)."""
     found: dict[str, list[str]] = {}
-    notes = {"inventories": [], "too_large": [], "link_targets": [], "linked_directories_not_walked": []}
+    notes = {"inventories": [], "too_large": [], "link_targets": [], "linked_directories_not_walked": [], "skipped_directories": [], "unreadable_directories": []}
     targets = set()
-    notes["unreadable_directories"] = []
-    for root in roots:
+    todo, walked, i = [os.path.abspath(r) for r in roots], [], 0
+    while i < len(todo):
+        root = todo[i]; i += 1
+        rr = os.path.realpath(root)
+        if _covered(rr, walked):
+            continue
+        if not os.path.isdir(rr):
+            notes["linked_directories_not_walked"].append(root); continue
+        walked.append(rr)
         for d, dirs, files in os.walk(root, onerror=lambda e: notes["unreadable_directories"].append(getattr(e, "filename", None) or str(e))):
+            keep_dirs = []
             for x in dirs:
-                if os.path.islink(os.path.join(d, x)):
-                    targets.add(os.path.realpath(os.path.join(d, x)))
-                    notes["linked_directories_not_walked"].append(os.path.join(d, x))     # its records are NOT read: named, so that the omission is visible
-            dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not os.path.islink(os.path.join(d, x))]
+                px = os.path.join(d, x)
+                if x in SKIP_DIRS:
+                    notes["skipped_directories"].append(px)       # NOT read: named, and part of what an owner accepts
+                    if os.path.islink(px):
+                        targets.add(os.path.realpath(px))
+                elif os.path.islink(px):
+                    targets.add(os.path.realpath(px))
+                    todo.append(os.path.realpath(px))             # its records are read at their real place
+                else:
+                    keep_dirs.append(x)
+            dirs[:] = keep_dirs
             for f in files:
                 p = os.path.join(d, f)
                 if os.path.islink(p):
@@ -114,22 +142,22 @@ def references(roots: list[str], max_bytes: int = MAX_RECORD_BYTES) -> tuple[dic
                     continue
                 if INVENTORY_NAME.fullmatch(f) or INVENTORY_DIR.search(d):
                     notes["inventories"].append(p); continue
-                try:
-                    if os.path.getsize(p) > max_bytes:
-                        notes["too_large"].append(p); continue
-                    text = open(p, encoding="utf-8", errors="ignore").read()
-                except OSError:
-                    notes["too_large"].append(p); continue
                 is_log = f.endswith((".log", ".out"))
                 mine, bare = set(), set()
-                for line in text.splitlines():
-                    if "." not in line or (is_log and OWN_LINE.search(line)):
-                        continue
-                    for m in NAME.findall(line):
-                        if "/" in m:
-                            mine.add(os.path.normpath(os.path.expanduser(m)))
-                        elif m:
-                            bare.add(m)
+                try:
+                    if max_bytes is not None and os.path.getsize(p) > max_bytes:
+                        notes["too_large"].append(p); continue
+                    with open(p, encoding="utf-8", errors="ignore") as fh:
+                        for line in fh:                           # line by line: a record of any size is read
+                            if (".pt" not in line and ".safetensors" not in line) or (is_log and OWN_LINE.search(line)):
+                                continue
+                            for m in NAME.findall(line):
+                                if "/" in m:
+                                    mine.add(os.path.normpath(os.path.expanduser(m)))
+                                elif m:
+                                    bare.add(m)
+                except OSError:
+                    notes["too_large"].append(p); continue
                 for m in bare:                                   # a bare file name means a file beside the record, and nothing else
                     found.setdefault(os.path.join(d, m), []).append(p)
                 for m in mine:
@@ -143,6 +171,14 @@ def references(roots: list[str], max_bytes: int = MAX_RECORD_BYTES) -> tuple[dic
                             up = os.path.dirname(up)
     notes["link_targets"] = sorted(targets)
     return found, notes
+
+
+def omissions_sha256(notes: dict) -> str:
+    """The identity of what the reference scan did NOT read (storage listings apart: those are left out by name and
+    change with every audit). An execution needs this exact value accepted in its authorisation."""
+    import hashlib
+    body = {k: sorted(set(notes.get(k) or [])) for k in ("too_large", "unreadable_directories", "linked_directories_not_walked", "skipped_directories")}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
 def tail_key(path: str):
@@ -247,9 +283,10 @@ def build(fams: list[tuple[str, str]], roots: list[str], keep: list[str], min_mb
     for name, d in fams:
         scanned[name], t = weights_under(d, int(min_mb * 2**20))
         targets |= t
-    body = {"schema": "upb-family-manifest/4", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "host": platform.node(), "reference_roots": roots, "min_mb": min_mb, "mentions": len(refs),
+    body = {"schema": "upb-family-manifest/5", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "host": platform.node(), "reference_roots": roots, "min_mb": min_mb, "mentions": len(refs),
             "records_left_out_as_storage_listings": notes["inventories"], "records_too_large_or_unreadable": notes["too_large"],
-            "linked_directories_not_walked": notes["linked_directories_not_walked"], "unreadable_directories": notes["unreadable_directories"], "symlink_targets": len(targets), "milestones": keep, "milestones_file": milestones_file, "families": {}}
+            "linked_directories_not_walked": notes["linked_directories_not_walked"], "unreadable_directories": notes["unreadable_directories"],
+            "skipped_directories": sorted(set(notes["skipped_directories"])), "omissions_sha256": omissions_sha256(notes), "symlink_targets": len(targets), "milestones": keep, "milestones_file": milestones_file, "families": {}}
     matched = set()
     for name, d in fams:
         files = decide(scanned[name], refs, keep, targets)
@@ -269,7 +306,9 @@ def current_decisions(manifest: dict, families: list[str]) -> dict:
     if mf and os.path.exists(mf):                            # milestones added to the file since the manifest count too
         keep = sorted(set(keep) | {m["path"] for m in json.load(open(mf, encoding="utf-8"))["milestones"]})
     body = build(fams, list(manifest["reference_roots"]), keep, float(manifest.get("min_mb", 20.0)), mf)
-    return {f["path"]: (f["decision"], f["reason"]) for n in families for f in body["families"][n]["files"]}
+    out = {f["path"]: (f["decision"], f["reason"]) for n in families for f in body["families"][n]["files"]}
+    out["__omissions_sha256__"] = body["omissions_sha256"]    # what the scan leaves out NOW: must be what was accepted
+    return out
 
 
 def named_now(manifest: dict, paths: list[dict]) -> list[str]:
@@ -316,10 +355,12 @@ def main(argv: list[str]) -> int:
     body = build(fams, roots, keep, min_mb, mfile)
     notes = {"inventories": body["records_left_out_as_storage_listings"], "too_large": body["records_too_large_or_unreadable"],
              "linked_directories_not_walked": body["linked_directories_not_walked"], "unreadable_directories": body["unreadable_directories"]}
-    with open(out_p + ".tmp", "w", encoding="utf-8") as f:
+    tmp = f"{out_p}.tmp.{os.getpid()}"
+    with open(tmp, "x", encoding="utf-8") as f:              # never onto an existing file
         json.dump(body, f, indent=1)
-    os.replace(out_p + ".tmp", out_p)
-    print(f"records left out as storage listings: {len(notes['inventories'])}; too large or unreadable: {len(notes['too_large'])}; milestones without a file here: {len(body['milestones_without_a_file'])}")
+    os.link(tmp, out_p); os.unlink(tmp)                      # a link refuses an existing name
+    print(f"omissions {body['omissions_sha256']}: skipped data / package directories {len(body['skipped_directories'])}")
+    print(f"records left out as storage listings: {len(notes['inventories'])}; unreadable: {len(notes['too_large'])}; milestones without a file here: {len(body['milestones_without_a_file'])}")
     for p in notes["too_large"]:
         print("  NOT READ:", p)
     for p in notes["inventories"]:

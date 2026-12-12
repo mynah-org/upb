@@ -103,3 +103,22 @@ execution. A last round by both reviewers on this code follows.
 | a dependency written AFTER the recomputation and before a later unlink | correct | NOT ENFORCEABLE on these machines (it would need every process that can write a record to honour a lock). What is done: the recomputation runs immediately before the removal loop; queue changes are excluded by the queue locks around every file; hardlinks, open files and edits are re-checked per file; and after the run the records, links and milestones are read again and any REMOVED file they now name is reported with its hash (`named_during_the_run`). Test |
 
 State of the owner's condition ("both independent reviewers must approve"): NOT MET while Codex's verdict stands.
+
+## Round 8 (Codex Luna max, on the code with no-replace renames): unconditional NO-GO, CONDITIONAL GO stated — the conditions are now enforced by the tool
+
+Codex's conditions for a GO: no queue worker or tool writes under the family or reference roots during the run; the
+workers are idle; every reference root is complete (nothing relevant skipped, linked, oversized or unreadable); the
+owner separately authorises the optimizer of a run's last step.
+
+| Luna point | checked | disposition |
+|---|---|---|
+| a queue job can write a record between the recomputation and a removal; another worker can touch the private name | correct | PATCHED: an execution takes the queue files' locks FIRST and holds them to the end (recomputation, every removal, the check after), and is refused if any entry is RUNNING. The workers mark an entry RUNNING under that lock (`queue_worker.py`, blocking lock on the resolved path — the tool now locks the resolved path too), so no queue job runs or starts during an execution. Tests: a busy lock refuses the run; the lock is held during every hash; a RUNNING entry refuses the run |
+| reference discovery is not fail-closed: skipped directories, linked directories, oversized records | correct | PATCHED: records of ANY size are read (line by line); a linked directory is read at its real place (loops end); what is still left out — data / package directories by name, unreadable records and directories — is LISTED in the manifest and has an identity (`omissions_sha256`). An execution needs that exact value in the authorisation (`accepted_omissions_sha256`) and is refused if the scan leaves out anything else at execution time. Tests added |
+| `OUT.json.tmp` could be truncated | correct | PATCHED: temporary files are created exclusively under a per-process name and put in place with a link (which refuses an existing name), in the manifest tool and in the lifecycle tool. Test |
+| the optimizer of a last step needs its own authorisation | already so in the tool (`optimizer_last` is a reason of its own) | to be stated explicitly in the manifest shown to the owner |
+| a process outside the queues (a manual command, another session) | correct | NOT ENFORCEABLE; stated in the tool's text. Operational rule for the first execution: no other session works on the machine during it |
+
+Consequence for the schedule: a machine is pruned only while its lane is empty. Regression recorded: none found by
+the tests (96 pass on the pure-Python side); the per-file "busy lock skips the file" behaviour is REPLACED by a
+whole-run refusal (test rewritten, not weakened: the refusal removes nothing).
+State of the owner's condition: NOT MET until both reviewers approve this code (round 9).

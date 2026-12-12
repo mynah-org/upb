@@ -106,3 +106,12 @@ temporary files that machine 2 does not.
 - At completion every artifact of the run gets a retention class with a period; unknown artifacts stay protected.
 - Removal runs as a dry run that writes a manifest; classes the owner has approved once are then pruned without a
   daily question; everything else waits for a decision.
+
+## Executing an approved family manifest (rules added 2026-12-12, after the eighth review round)
+- Only on a quiet machine: `prune-manifest … --execute` takes the queue locks, holds them to the end and refuses if
+  any entry is RUNNING. Prune a machine when its lane is empty; do not work on it from another session meanwhile.
+- The authorisation carries, besides the manifest's sha256 and the dry run's `expected_*` values,
+  `accepted_omissions_sha256`: the manifest's `omissions_sha256`, the identity of everything the reference scan did
+  not read (`skipped_directories`, unreadable records and directories, links that could not be walked). Read those
+  lists before accepting them.
+- `optimizer_last` is a reason of its own: it is removed only when the authorisation names it.

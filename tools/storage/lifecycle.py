@@ -67,10 +67,11 @@ def sha256_file(path: str, chunk: int = 1 << 22) -> str:
 def write_json(path: str, body) -> None:
     if os.path.exists(path):
         raise SystemExit(f"{path} exists")
-    with open(path + ".tmp", "w", encoding="utf-8") as f:
+    tmp = f"{path}.tmp.{os.getpid()}"
+    with open(tmp, "x", encoding="utf-8") as f:              # never onto an existing file
         json.dump(body, f, ensure_ascii=False, indent=1)
         f.flush(); os.fsync(f.fileno())
-    os.replace(path + ".tmp", path)
+    os.link(tmp, path); os.unlink(tmp)                       # a link refuses an existing name
 
 
 def walk(root: str, min_bytes: int):
@@ -103,7 +104,8 @@ def inventory(root: str, out: str, min_mb: float = 1.0) -> dict:
     root = os.path.abspath(root)
     n = alloc = errors = 0
     seen = set()
-    with open(out + ".tmp", "w", encoding="utf-8") as f:
+    tmp = f"{out}.tmp.{os.getpid()}"
+    with open(tmp, "x", encoding="utf-8") as f:
         for r in walk(root, int(min_mb * 1e6)):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
             if "error" in r:
@@ -112,7 +114,7 @@ def inventory(root: str, out: str, min_mb: float = 1.0) -> dict:
             n += 1
             if r["inode"] not in seen:                    # a hardlinked file occupies its blocks once
                 seen.add(r["inode"]); alloc += r["allocated"]
-    os.replace(out + ".tmp", out)
+    os.link(tmp, out); os.unlink(tmp)
     return {"root": root, "files": n, "allocated_bytes": alloc, "unreadable": errors}
 
 
@@ -400,6 +402,20 @@ def live_text(queue_files: list[str]) -> str | None:
     return "\n".join(out)
 
 
+def running_entries(queue_files: list[str]) -> list[str] | None:
+    """The ids of the entries that are RUNNING in the given queue files; None — fail closed — if one cannot be read."""
+    out = []
+    for q in queue_files:
+        try:
+            body = json.load(open(q, encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+        if not isinstance(body, list) or not all(isinstance(e, dict) for e in body):
+            return None
+        out += [str(e.get("id")) for e in body if e.get("status") == "RUNNING"]
+    return out
+
+
 _GENERIC = {"run", "runs", "train", "ckpt", "ckpts", "checkpoints", "checkpoint", "out", "output", "model", "models"}
 
 
@@ -476,10 +492,11 @@ def _named_now(body: dict, entries: list[dict]) -> list[str]:
 
 class _QueueLocks:
     """The queue files' own locks (`<queue>.lock`, the convention of the queue tools and of the workers), held together
-    for the final check and the removal of ONE file: no entry can be added, released or change state in between."""
+    for a WHOLE execution — recomputation, every removal, the check after: no entry can be added, released, started or
+    change state in between (a worker marks an entry RUNNING under this lock)."""
 
     def __init__(self, queue_files: list[str], wait_s: float = 30.0):
-        self.paths, self.wait_s, self.fds = [q + ".lock" for q in sorted(queue_files)], wait_s, []
+        self.paths, self.wait_s, self.fds = [os.path.realpath(q) + ".lock" for q in sorted(queue_files)], wait_s, []    # the workers lock the resolved path
 
     def __enter__(self):
         import fcntl
@@ -551,8 +568,12 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
     exists), a check that the renamed file is the inode that was hashed (else it goes back, again without replacing
     anything), the inode held open, the unlink, and a check that the held inode has no name left. After the run the
     decisions are computed once more and any removed file that was named DURING the run is reported.
-    NOT enforceable here, stated: a process that does not honour the queue locks and writes a record naming a file of
-    the approved set between the recomputation and that file's removal. It is hashed, everything is checked AGAIN, the hash is written to the
+    An execution runs only on a QUIET machine: the queue locks are taken first and held to the end, and it is refused
+    if any entry is RUNNING — so no queue job writes records, links or files while the dependencies are recomputed and
+    the files removed. It also needs `accepted_omissions_sha256`: the manifest's identity of everything the reference
+    scan did not read, and refuses if the scan leaves out something else now.
+    NOT enforceable here, stated: a process outside the queues (another session, a manual command) that writes a
+    record naming a file of the approved set, or renames inside the family tree, during the execution. Each file is hashed, everything is checked AGAIN, the hash is written to the
     journal and synced, and only then it is unlinked. An error on one file is recorded and the others go on.
     Nothing is ever moved, overwritten or truncated."""
     import platform
@@ -648,113 +669,129 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
     # the identity of the SET the owner sees: two different sets of equal count and size do not share it
     set_sha = hashlib.sha256("\n".join(sorted(f"{f['path']}\t{f['inode'][0]}\t{f['inode'][1]}\t{f['bytes']}" for _, f, _, _ in eligible)).encode()).hexdigest()
     report = {"schema": "upb-storage-prune-manifest/2", "manifest": os.path.abspath(manifest_path), "manifest_sha256": digest, "host": platform.node(), "authorised": auth["authorised"],
-              "families": sorted(fams), "reasons": sorted(reasons), "executed": bool(execute), "would_remove_files": would_files, "would_free_bytes": would_bytes, "would_remove_set_sha256": set_sha, "skipped": skipped,
+              "families": sorted(fams), "reasons": sorted(reasons), "executed": bool(execute), "would_remove_files": would_files, "would_free_bytes": would_bytes, "would_remove_set_sha256": set_sha, "omissions_sha256": body.get("omissions_sha256"), "skipped": skipped,
               "removed": [], "freed_bytes": 0, "journal": journal}
     if not execute:
         report["would_remove"] = [{"path": f["path"], "allocated": f["allocated"], "family": name, "reason": f["reason"], "run_kept_checkpoint": anchors[f["run"]]["path"]} for name, f, _, anchors in eligible]
         report["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         return report
-    if auth.get("expected_files") != would_files or auth.get("expected_bytes") != would_bytes or auth.get("expected_set_sha256") != set_sha:
-        raise SystemExit(f"the removable set is {would_files} files / {would_bytes} bytes / set {set_sha[:12]}, the authorisation expects {auth.get('expected_files')} / {auth.get('expected_bytes')} / "
-                         f"{str(auth.get('expected_set_sha256'))[:12]}: run the dry run again and have THAT approved")
-    # the dependency picture is recomputed NOW from the manifest's own inputs: a record, a link or a milestone written
-    # since the dry run may keep a file that was removable then. Any difference refuses the whole run.
-    now = decisions_now(body, sorted(fams))
-    stale = sorted(f["path"] for _, f, _, _ in eligible if now.get(f["path"]) != ("REMOVE", f["reason"]))
-    if stale:
-        raise SystemExit(f"{len(stale)} file(s) of the approved set are no longer removable by the current records, links and milestones (e.g. {stale[:3]}): make a new manifest and have its dry run approved")
-    jf = open(journal, "a", encoding="utf-8")
-
-    class JournalError(Exception):
-        pass
-
-    def log(rec):
-        try:
-            jf.write(json.dumps(rec, ensure_ascii=False) + "\n"); jf.flush(); os.fsync(jf.fileno())
-        except OSError as exc:                               # ANY journal failure ends the run: nothing more is removed
-            raise JournalError(f"{type(exc).__name__}: {exc}") from exc
+    if not body.get("omissions_sha256") or auth.get("accepted_omissions_sha256") != body["omissions_sha256"]:
+        raise SystemExit(f"the authorisation must accept what the reference scan did not read (accepted_omissions_sha256 = {body.get('omissions_sha256')}): "
+                         "the unreadable records and directories, the links not walked and the skipped data / package directories listed in the manifest")
+    locks = _QueueLocks(queue_files, 60.0)
     try:
-        log({"event": "start", "manifest_sha256": digest, "authorised": auth["authorised"], "files": would_files, "bytes": would_bytes, "set_sha256": set_sha, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
-        for name, f, root, anchors in eligible:
-            p, gone = f["path"], False
-            try:
-                why, before = check(f, root, anchors)
-                if why:
-                    skipped.append({"path": p, "why": why}); log({"event": "skipped", "path": p, "why": why}); continue
-                h = hasher(p)
-                with _QueueLocks(queue_files):                   # from the final checks to the removal no queue entry can appear or change
-                    why, after = check(f, root, anchors)         # everything again: the hash took time
-                    if why or after != before:
-                        w = why or "changed while it was hashed"
-                        skipped.append({"path": p, "why": w}); log({"event": "skipped", "path": p, "why": w}); continue
-                    rec = {"path": p, "allocated": f["allocated"], "bytes": f["bytes"], "sha256": h, "family": name, "reason": f["reason"], "run_kept_checkpoint": anchors[f["run"]]["path"]}
-                    # the directory is held open and compared; the file is first RENAMED inside it to a private name
-                    # (atomic), the renamed file is checked to be the very inode that was hashed, and only then is it
-                    # unlinked. A parent swapped for a link cannot redirect this, and a file put under the old name in
-                    # the last instant is never the one removed: if the renamed file is not ours it is renamed back.
-                    base = os.path.basename(p)
-                    dfd = os.open(os.path.dirname(p), os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0))
-                    try:
-                        dst = os.fstat(dfd)
-                        want = os.stat(os.path.dirname(os.path.normpath(p)), follow_symlinks=False)
-                        if (dst.st_dev, dst.st_ino) != (want.st_dev, want.st_ino) or os.path.realpath(p) != os.path.normpath(p):
-                            skipped.append({"path": p, "why": "its directory changed at the last check"}); log({"event": "skipped", "path": p, "why": "its directory changed at the last check"}); continue
-                        private = f".upb-prune-{os.getpid()}-{h[:16]}.removing"
-                        log({"event": "removing", **rec, "private_name": private})    # the tombstone is on disk BEFORE anything is touched
-                        try:
-                            _move_noreplace(dfd, base, private)                       # never onto an existing name
-                        except FileExistsError:
-                            skipped.append({"path": p, "why": "its private name exists already: nothing moved"}); log({"event": "skipped", "path": p, "why": "private name exists"}); continue
-                        got = os.stat(private, dir_fd=dfd, follow_symlinks=False)
-                        if (got.st_dev, got.st_ino, got.st_size, got.st_mtime_ns, got.st_nlink) != before:
-                            try:                                                      # not the file that was hashed: back under its name, unless a file has taken that name meanwhile
-                                _move_noreplace(dfd, private, base)
-                                w = "another file was under this name at the last instant: restored"
-                            except FileExistsError:
-                                w = f"another file was under this name at the last instant and the name was taken again: it is left as {private}, nothing overwritten"
-                            skipped.append({"path": p, "why": w}); log({"event": "restored", "path": p, "why": w}); continue
-                        held = os.open(private, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0), dir_fd=dfd)   # the inode itself, whatever happens to the name
-                        try:
-                            hs = os.fstat(held)
-                            if (hs.st_dev, hs.st_ino, hs.st_size, hs.st_mtime_ns, hs.st_nlink) != before:
-                                skipped.append({"path": p, "why": f"the private name no longer holds the hashed file: left as {private}"}); log({"event": "skipped", "path": p, "why": "private name changed"}); continue
-                            rec["allocated"] = hs.st_blocks * 512
-                            os.unlink(private, dir_fd=dfd)
-                            if os.fstat(held).st_nlink != 0:                          # the name was swapped in the last microseconds: the hashed file still exists, something else went
-                                report["wrong_file_removed"] = {"path": p, "private_name": private}
-                                log({"event": "WRONG-FILE-REMOVED", "path": p, "private_name": private})
-                                raise JournalError("the private name was replaced between its check and the unlink: stopped")
-                        finally:
-                            os.close(held)
-                        gone = True
-                        report["removed"].append(rec); report["freed_bytes"] += rec["allocated"]      # it is gone: recorded whatever happens to the journal next
-                        try:
-                            os.fsync(dfd)                        # the directory entry's removal is on disk
-                        except OSError:
-                            rec["directory_sync_failed"] = True  # removed, but its durability across a power cut is not confirmed
-                    finally:
-                        os.close(dfd)
-                log({"event": "removed", "path": p})
-            except TimeoutError as exc:
-                skipped.append({"path": p, "why": str(exc)}); log({"event": "skipped", "path": p, "why": str(exc)})
-            except OSError as exc:
-                if not gone:
-                    skipped.append({"path": p, "why": f"error: {type(exc).__name__}: {exc}"})
-                log({"event": "error", "path": p, "error": f"{type(exc).__name__}: {exc}"})
-        # what cannot be PREVENTED without every writer honouring a lock is at least SEEN: the decisions are computed
-        # once more after the run; a removed file that a record, link or milestone written DURING the run now names is
-        # reported (the journal holds its hash)
-        if report["removed"]:
-            run_of = {f["path"]: f["run"] for _, f, _, _ in eligible}
-            report["named_during_the_run"] = named_now(body, [{"path": r["path"], "run": run_of[r["path"]]} for r in report["removed"]])
-        log({"event": "end", "removed": len(report["removed"]), "freed_bytes": report["freed_bytes"], "named_during_the_run": report.get("named_during_the_run", []), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
-    except JournalError as exc:                              # stop at once; the report still says what was removed
-        report["journal_failed"] = str(exc)
-    finally:
-        try:
-            jf.close()
-        except OSError:
+        locks.__enter__()                                    # held to the end: nothing can be queued, released or STARTED during the execution
+    except TimeoutError as exc:
+        raise SystemExit(f"{exc}: nothing removed")
+    try:
+        running = running_entries(queue_files)
+        if running is None or running:
+            raise SystemExit(f"queue entries are RUNNING ({running}): the removal runs only on a quiet machine — a running job may write records that this run cannot see")
+        if auth.get("expected_files") != would_files or auth.get("expected_bytes") != would_bytes or auth.get("expected_set_sha256") != set_sha:
+            raise SystemExit(f"the removable set is {would_files} files / {would_bytes} bytes / set {set_sha[:12]}, the authorisation expects {auth.get('expected_files')} / {auth.get('expected_bytes')} / "
+                             f"{str(auth.get('expected_set_sha256'))[:12]}: run the dry run again and have THAT approved")
+        # the dependency picture is recomputed NOW from the manifest's own inputs: a record, a link or a milestone written
+        # since the dry run may keep a file that was removable then. Any difference refuses the whole run.
+        now = decisions_now(body, sorted(fams))
+        if now.get("__omissions_sha256__") != body["omissions_sha256"]:
+            raise SystemExit("the reference scan leaves out other records or directories now than when the manifest was made: make a new manifest and have its dry run approved")
+        stale = sorted(f["path"] for _, f, _, _ in eligible if now.get(f["path"]) != ("REMOVE", f["reason"]))
+        if stale:
+            raise SystemExit(f"{len(stale)} file(s) of the approved set are no longer removable by the current records, links and milestones (e.g. {stale[:3]}): make a new manifest and have its dry run approved")
+        jf = open(journal, "a", encoding="utf-8")
+
+        class JournalError(Exception):
             pass
+
+        def log(rec):
+            try:
+                jf.write(json.dumps(rec, ensure_ascii=False) + "\n"); jf.flush(); os.fsync(jf.fileno())
+            except OSError as exc:                               # ANY journal failure ends the run: nothing more is removed
+                raise JournalError(f"{type(exc).__name__}: {exc}") from exc
+        try:
+            log({"event": "start", "manifest_sha256": digest, "authorised": auth["authorised"], "files": would_files, "bytes": would_bytes, "set_sha256": set_sha, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+            for name, f, root, anchors in eligible:
+                p, gone = f["path"], False
+                try:
+                    why, before = check(f, root, anchors)
+                    if why:
+                        skipped.append({"path": p, "why": why}); log({"event": "skipped", "path": p, "why": why}); continue
+                    h = hasher(p)
+                    if True:                                         # (the queue locks are held for the whole execution, above)
+                        why, after = check(f, root, anchors)         # everything again: the hash took time
+                        if why or after != before:
+                            w = why or "changed while it was hashed"
+                            skipped.append({"path": p, "why": w}); log({"event": "skipped", "path": p, "why": w}); continue
+                        rec = {"path": p, "allocated": f["allocated"], "bytes": f["bytes"], "sha256": h, "family": name, "reason": f["reason"], "run_kept_checkpoint": anchors[f["run"]]["path"]}
+                        # the directory is held open and compared; the file is first RENAMED inside it to a private name
+                        # (atomic), the renamed file is checked to be the very inode that was hashed, and only then is it
+                        # unlinked. A parent swapped for a link cannot redirect this, and a file put under the old name in
+                        # the last instant is never the one removed: if the renamed file is not ours it is renamed back.
+                        base = os.path.basename(p)
+                        dfd = os.open(os.path.dirname(p), os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0))
+                        try:
+                            dst = os.fstat(dfd)
+                            want = os.stat(os.path.dirname(os.path.normpath(p)), follow_symlinks=False)
+                            if (dst.st_dev, dst.st_ino) != (want.st_dev, want.st_ino) or os.path.realpath(p) != os.path.normpath(p):
+                                skipped.append({"path": p, "why": "its directory changed at the last check"}); log({"event": "skipped", "path": p, "why": "its directory changed at the last check"}); continue
+                            private = f".upb-prune-{os.getpid()}-{h[:16]}.removing"
+                            log({"event": "removing", **rec, "private_name": private})    # the tombstone is on disk BEFORE anything is touched
+                            try:
+                                _move_noreplace(dfd, base, private)                       # never onto an existing name
+                            except FileExistsError:
+                                skipped.append({"path": p, "why": "its private name exists already: nothing moved"}); log({"event": "skipped", "path": p, "why": "private name exists"}); continue
+                            got = os.stat(private, dir_fd=dfd, follow_symlinks=False)
+                            if (got.st_dev, got.st_ino, got.st_size, got.st_mtime_ns, got.st_nlink) != before:
+                                try:                                                      # not the file that was hashed: back under its name, unless a file has taken that name meanwhile
+                                    _move_noreplace(dfd, private, base)
+                                    w = "another file was under this name at the last instant: restored"
+                                except FileExistsError:
+                                    w = f"another file was under this name at the last instant and the name was taken again: it is left as {private}, nothing overwritten"
+                                skipped.append({"path": p, "why": w}); log({"event": "restored", "path": p, "why": w}); continue
+                            held = os.open(private, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0), dir_fd=dfd)   # the inode itself, whatever happens to the name
+                            try:
+                                hs = os.fstat(held)
+                                if (hs.st_dev, hs.st_ino, hs.st_size, hs.st_mtime_ns, hs.st_nlink) != before:
+                                    skipped.append({"path": p, "why": f"the private name no longer holds the hashed file: left as {private}"}); log({"event": "skipped", "path": p, "why": "private name changed"}); continue
+                                rec["allocated"] = hs.st_blocks * 512
+                                os.unlink(private, dir_fd=dfd)
+                                if os.fstat(held).st_nlink != 0:                          # the name was swapped in the last microseconds: the hashed file still exists, something else went
+                                    report["wrong_file_removed"] = {"path": p, "private_name": private}
+                                    log({"event": "WRONG-FILE-REMOVED", "path": p, "private_name": private})
+                                    raise JournalError("the private name was replaced between its check and the unlink: stopped")
+                            finally:
+                                os.close(held)
+                            gone = True
+                            report["removed"].append(rec); report["freed_bytes"] += rec["allocated"]      # it is gone: recorded whatever happens to the journal next
+                            try:
+                                os.fsync(dfd)                        # the directory entry's removal is on disk
+                            except OSError:
+                                rec["directory_sync_failed"] = True  # removed, but its durability across a power cut is not confirmed
+                        finally:
+                            os.close(dfd)
+                    log({"event": "removed", "path": p})
+                except TimeoutError as exc:
+                    skipped.append({"path": p, "why": str(exc)}); log({"event": "skipped", "path": p, "why": str(exc)})
+                except OSError as exc:
+                    if not gone:
+                        skipped.append({"path": p, "why": f"error: {type(exc).__name__}: {exc}"})
+                    log({"event": "error", "path": p, "error": f"{type(exc).__name__}: {exc}"})
+            # what cannot be PREVENTED without every writer honouring a lock is at least SEEN: the decisions are computed
+            # once more after the run; a removed file that a record, link or milestone written DURING the run now names is
+            # reported (the journal holds its hash)
+            if report["removed"]:
+                run_of = {f["path"]: f["run"] for _, f, _, _ in eligible}
+                report["named_during_the_run"] = named_now(body, [{"path": r["path"], "run": run_of[r["path"]]} for r in report["removed"]])
+            log({"event": "end", "removed": len(report["removed"]), "freed_bytes": report["freed_bytes"], "named_during_the_run": report.get("named_during_the_run", []), "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        except JournalError as exc:                              # stop at once; the report still says what was removed
+            report["journal_failed"] = str(exc)
+        finally:
+            try:
+                jf.close()
+            except OSError:
+                pass
+    finally:
+        locks.__exit__(None, None, None)
     report["finished_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     return report
 
