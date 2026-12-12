@@ -13,6 +13,8 @@
 #   merge   ARM PARENT A_CKPT B_CKPT LAMBDA    diagnostic file ARM/chimera.pt = P + LAMBDA*((A-P)+(B-P)) (derive_merge.py)
 #   preserve ARM CHECKPOINT [REV]                generation of the parent-language preservation panel (campaign's
 #                                                panel_test8, 12 rows per language, seeds 11 and 29) into ARM/gen_pv
+#   infer-parity ARM RELEASE_DIR EVAL_GEN_DIR    standalone loader (inference/upb_tts.py, PyPI pocket-tts under
+#                                                $UPB_RUNTIME/infer-deps) against an evaluator generation; timing, memory, bfloat16
 #   cleanup ARM                                  remove the weight files under ARM (their names and sizes are recorded)
 # Everything is written under $UPB_RUNTIME/exp/nc1/ARM. RESULT.json gets status COMPLETE or FAILED.
 set -uo pipefail
@@ -48,6 +50,10 @@ step() {
     preserve) ARM=$1; CK=$2; REV=${3:-$(upb_commit)}; D="$X/$ARM/gen_pv"; PAN="$UPB_STAGE/regression/upb_native_r9/panels/panel_test8.jsonl"
             echo "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711  $PAN" | sha256sum -c --quiet
             UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.15} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG" --languages= --per-language 12 --seed 29 --min-seconds 1.5 --max-seconds 14 ;;
+    infer-parity) ARM=$1; REL=$2; GEN=$3; D="$X/$ARM"; mkdir -p "$D"; . "$UPB_REPO/standalone/guards.sh"
+            UPB_STAGE_ESTIMATE_H=0.1 upb_guard_budget "$D/guards" || exit 4
+            test -d "$UPB_RUNTIME/infer-deps/pocket_tts"; test ! -e "$D/parity.json"
+            PYTHONPATH="$UPB_RUNTIME/infer-deps" "$UPB_PY" "$UPB_REPO/inference/parity_check.py" "$REL" "$UPB_FOUNDATION" "$GEN" "$D/parity.json" ;;
     export-parity) ARM=$1; ANCHOR=$2; EXPORT=$3; PAN=$4; D="$X/$ARM"; mkdir -p "$D"   # the inference export must generate what the anchor's EMA generates
             head -n 12 "$PAN" > "$D/panel12.jsonl"
             UPB_STAGE_ESTIMATE_H=0.05 UPB_EVAL_UPBN_REV=16ceef2 bash "$S/run_generate.sh" "$D/gen_anchor_ema" "$ANCHOR" "$D/panel12.jsonl" "$CFG" --weights ema
