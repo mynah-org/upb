@@ -253,21 +253,22 @@ def contrast_terms3(model, enc, batch: dict, twin_pack: dict, *, assemble, margi
     state = rng_snapshot(dev)
     true_emb = enc(batch["pack"])
     rng_restore(state)
-    with torch.set_grad_enabled(not twin_free):
-        twin_emb = enc(twin_pack)
+    twin_emb = enc(twin_pack)
+    if twin_free:
+        twin_emb = twin_emb.detach()
     lens = batch["pack"]["lengths"]
     if not torch.equal(lens, twin_pack["lengths"]):
         raise ValueError("true and twin texts must have the same segment counts")
 
     def run(emb):
-        x, prefix = assemble(fl, c_history, emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
-        return _backbone_z(fl, x, prefix, Ta)
+        with torch.set_grad_enabled(torch.is_grad_enabled() and not (twin_free and emb is twin_emb)):   # no graph for a detached twin
+            x, prefix = assemble(fl, c_history, emb, lens, batch["voice"], batch["voice_frames"], keep_text, keep_voice)
+            return _backbone_z(fl, x, prefix, Ta)
 
     body = rng_snapshot(dev)
     z_true = run(true_emb)
     rng_restore(body)                                          # same draws in the backbone for the twin, if it has any
-    with torch.set_grad_enabled(not twin_free):
-        z_twin = run(twin_emb)
+    z_twin = run(twin_emb)
     mask = batch["mask"]
     sel = frame_selection(z_true, z_twin, mask, frame_frac)
     target = normalized[sel].float()
