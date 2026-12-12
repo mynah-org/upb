@@ -8,7 +8,7 @@ session was replayed.
 ## Timeline (UTC; from the workers' queue files and logs)
 | time | event |
 |---|---|
-| 18:15 | last `STATE.md` update, committed and pushed |
+| 18:11 | last commit before the outage, pushed (its `STATE.md` says 18:15) |
 | 18:33 | third independent review started locally (prompt stored, answer empty) |
 | ~18:39 | coordinator reboot |
 | 18:40 | worker 2 finishes its whole queue (`K0L` with panels): idle from here |
@@ -25,7 +25,9 @@ session was replayed.
 - **Everything committed and pushed**: plan of the night and of Sunday, review policy, handover reading order,
   cold-start report and disposition. The repository was sufficient to resume: no fact had to be asked.
 - **Files on disk but not committed**: the third review's prompt, a release pre-publication check with its tests.
-- Pins: ledger hash identical on both workers and in the checkout; trainer revision and evaluator bundles in place.
+- Pins at 21:06 UTC: ledger hash identical on both workers and in the checkout (the checkout's ledger gained ten
+  entries later that evening; the installed one is unchanged); trainer revision and evaluator bundles in place.
+  The two workers do NOT hold the same STIT trees (ledger D13-10; shown not to affect any score or selection).
 
 ## What needed manual recovery
 | item | cause | cost |

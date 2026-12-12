@@ -1,0 +1,178 @@
+[
+ {
+  "id": "SA-nc1-SMOKE-AB6n",
+  "command": "UPB_STAGE_ESTIMATE_H=0.05 bash $HOME/upb/experiments/nc1/run.sh smoke {run_dir}/results.json AB6n $HOME/upb-runtime/exp/nc1/FROM-PEER/A/train/checkpoint_001000.pt --scope joint --max-donor-rows 3000 --max-replay-rows 3000 --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --exclude-donor-segments 'ðˤ,tˤ,rˤ,zˤ,sˤ' --twin-pairs 'q:k,ħ:h' --parent-weights raw --allow-existing-language --twin-detach --twin-frame-frac 0.25",
+  "depends": null,
+  "timeout_s": 1800,
+  "status": "PASS",
+  "started_at": "2026-12-12T21:10:13.848882+00:00",
+  "finished_at": "2026-12-12T21:11:05.928275+00:00",
+  "run_id": "SA-nc1-SMOKE-AB6n-20261212T221013Z"
+ },
+ {
+  "id": "SA-nc1-SMOKE-AB6",
+  "command": "UPB_STAGE_ESTIMATE_H=0.05 bash $HOME/upb/experiments/nc1/run.sh smoke {run_dir}/results.json AB6 $HOME/upb-runtime/exp/nc1/FROM-PEER/A/train/checkpoint_001000.pt --scope joint --max-donor-rows 3000 --max-replay-rows 3000 --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --exclude-donor-segments 'ðˤ,tˤ,rˤ,zˤ,sˤ' --twin-pairs 'q:k,ħ:h' --parent-weights raw --allow-existing-language --twin-detach --twin-frame-frac 0.25 --retain-pairs 'z:zˤ,s:sˤ' --retain-weight 1",
+  "depends": [
+   "SA-nc1-SMOKE-AB6n"
+  ],
+  "timeout_s": 1800,
+  "status": "PASS",
+  "started_at": "2026-12-12T21:11:06.987537+00:00",
+  "finished_at": "2026-12-12T21:11:59.071964+00:00",
+  "run_id": "SA-nc1-SMOKE-AB6-20261212T221107Z"
+ },
+ {
+  "id": "SA-nc1-AB6n-TRAIN",
+  "command": "UPB_GATE_STAGE=R6P UPB_STAGE_ESTIMATE_H=0.35 bash $HOME/upb/experiments/nc1/run.sh train {run_dir}/results.json AB6n $HOME/upb-runtime/exp/nc1/FROM-PEER/A/train/checkpoint_001000.pt --scope joint --max-donor-rows 3000 --max-replay-rows 3000 --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --exclude-donor-segments 'ðˤ,tˤ,rˤ,zˤ,sˤ' --twin-pairs 'q:k,ħ:h' --parent-weights raw --allow-existing-language --twin-detach --twin-frame-frac 0.25",
+  "depends": [
+   "SA-nc1-SMOKE-AB6"
+  ],
+  "timeout_s": 5400,
+  "status": "PASS",
+  "started_at": "2026-12-12T21:12:00.134343+00:00",
+  "finished_at": "2026-12-12T21:27:06.790808+00:00",
+  "run_id": "SA-nc1-AB6n-TRAIN-20261212T221200Z"
+ },
+ {
+  "id": "SA-nc1-AB6-TRAIN",
+  "command": "UPB_GATE_STAGE=R6P UPB_STAGE_ESTIMATE_H=0.35 bash $HOME/upb/experiments/nc1/run.sh train {run_dir}/results.json AB6 $HOME/upb-runtime/exp/nc1/FROM-PEER/A/train/checkpoint_001000.pt --scope joint --max-donor-rows 3000 --max-replay-rows 3000 --flow-batch-multiplier 4 --seed 20261209 --twin-weight 1.0 --exclude-donor-segments 'ðˤ,tˤ,rˤ,zˤ,sˤ' --twin-pairs 'q:k,ħ:h' --parent-weights raw --allow-existing-language --twin-detach --twin-frame-frac 0.25 --retain-pairs 'z:zˤ,s:sˤ' --retain-weight 1",
+  "depends": [
+   "SA-nc1-AB6n-TRAIN"
+  ],
+  "timeout_s": 5400,
+  "status": "PASS",
+  "started_at": "2026-12-12T21:27:07.851018+00:00",
+  "finished_at": "2026-12-12T21:45:36.633906+00:00",
+  "run_id": "SA-nc1-AB6-TRAIN-20261212T222707Z"
+ },
+ {
+  "id": "SA-nc1-AB6n-GEN-ZX",
+  "command": "UPB_STAGE_ESTIMATE_H=0.2 bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json AB6n $HOME/upb-runtime/exp/nc1/AB6n/train/checkpoint_001000.pt zx $HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+  "depends": [
+   "SA-nc1-AB6-TRAIN"
+  ],
+  "timeout_s": 5400,
+  "status": "PASS",
+  "started_at": "2026-12-12T21:45:37.699334+00:00",
+  "finished_at": "2026-12-12T21:47:21.848496+00:00",
+  "run_id": "SA-nc1-AB6n-GEN-ZX-20261212T224537Z"
+ },
+ {
+  "id": "SA-nc1-AB6n-GEN-SX",
+  "command": "UPB_STAGE_ESTIMATE_H=0.1 bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json AB6n $HOME/upb-runtime/exp/nc1/AB6n/train/checkpoint_001000.pt sx $HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+  "depends": [
+   "SA-nc1-AB6n-GEN-ZX"
+  ],
+  "timeout_s": 5400,
+  "status": "PASS",
+  "started_at": "2026-12-12T21:47:22.914840+00:00",
+  "finished_at": "2026-12-12T21:48:13.013080+00:00",
+  "run_id": "SA-nc1-AB6n-GEN-SX-20261212T224722Z"
+ },
+ {
+  "id": "SA-nc1-AB6n-GEN-HX",
+  "command": "UPB_STAGE_ESTIMATE_H=0.12 bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json AB6n $HOME/upb-runtime/exp/nc1/AB6n/train/checkpoint_001000.pt hx $HOME/upb-runtime/exp/nc1/panels/kab_hx.jsonl",
+  "depends": [
+   "SA-nc1-AB6n-GEN-SX"
+  ],
+  "timeout_s": 5400,
+  "status": "PASS",
+  "started_at": "2026-12-12T21:48:14.075607+00:00",
+  "finished_at": "2026-12-12T21:49:32.169480+00:00",
+  "run_id": "SA-nc1-AB6n-GEN-HX-20261212T224814Z"
+ },
+ {
+  "id": "SA-nc1-AB6n-GEN-QX",
+  "command": "UPB_STAGE_ESTIMATE_H=0.25 bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json AB6n $HOME/upb-runtime/exp/nc1/AB6n/train/checkpoint_001000.pt qx $HOME/upb-runtime/exp/nc1/panels/kab_qx2.jsonl",
+  "depends": [
+   "SA-nc1-AB6n-GEN-HX"
+  ],
+  "timeout_s": 5400,
+  "status": "PASS",
+  "started_at": "2026-12-12T21:49:33.230354+00:00",
+  "finished_at": "2026-12-12T21:53:47.430396+00:00",
+  "run_id": "SA-nc1-AB6n-GEN-QX-20261212T224933Z"
+ },
+ {
+  "id": "SA-nc1-AB6-GEN-ZX",
+  "command": "UPB_STAGE_ESTIMATE_H=0.2 bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json AB6 $HOME/upb-runtime/exp/nc1/AB6/train/checkpoint_001000.pt zx $HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+  "depends": [
+   "SA-nc1-AB6n-GEN-QX"
+  ],
+  "timeout_s": 5400,
+  "status": "PASS",
+  "started_at": "2026-12-12T21:53:48.493394+00:00",
+  "finished_at": "2026-12-12T21:55:52.659631+00:00",
+  "run_id": "SA-nc1-AB6-GEN-ZX-20261212T225348Z"
+ },
+ {
+  "id": "SA-nc1-AB6-GEN-SX",
+  "command": "UPB_STAGE_ESTIMATE_H=0.1 bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json AB6 $HOME/upb-runtime/exp/nc1/AB6/train/checkpoint_001000.pt sx $HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+  "depends": [
+   "SA-nc1-AB6-GEN-ZX"
+  ],
+  "timeout_s": 5400,
+  "status": "PASS",
+  "started_at": "2026-12-12T21:55:53.725454+00:00",
+  "finished_at": "2026-12-12T21:56:49.822106+00:00",
+  "run_id": "SA-nc1-AB6-GEN-SX-20261212T225553Z"
+ },
+ {
+  "id": "SA-nc1-AB6-GEN-HX",
+  "command": "UPB_STAGE_ESTIMATE_H=0.12 bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json AB6 $HOME/upb-runtime/exp/nc1/AB6/train/checkpoint_001000.pt hx $HOME/upb-runtime/exp/nc1/panels/kab_hx.jsonl",
+  "depends": [
+   "SA-nc1-AB6-GEN-SX"
+  ],
+  "timeout_s": 5400,
+  "status": "PASS",
+  "started_at": "2026-12-12T21:56:50.890913+00:00",
+  "finished_at": "2026-12-12T21:58:19.012914+00:00",
+  "run_id": "SA-nc1-AB6-GEN-HX-20261212T225650Z"
+ },
+ {
+  "id": "SA-nc1-AB6-GEN-QX",
+  "command": "UPB_STAGE_ESTIMATE_H=0.25 bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json AB6 $HOME/upb-runtime/exp/nc1/AB6/train/checkpoint_001000.pt qx $HOME/upb-runtime/exp/nc1/panels/kab_qx2.jsonl",
+  "depends": [
+   "SA-nc1-AB6-GEN-HX"
+  ],
+  "timeout_s": 5400,
+  "status": "RUNNING",
+  "started_at": "2026-12-12T21:58:20.071325+00:00",
+  "finished_at": null,
+  "run_id": null
+ },
+ {
+  "id": "SA-nc1-AB6n-PRESERVE",
+  "command": "UPB_STAGE_ESTIMATE_H=0.15 bash $HOME/upb/experiments/nc1/run.sh preserve {run_dir}/results.json AB6n $HOME/upb-runtime/exp/nc1/AB6n/train/checkpoint_001000.pt",
+  "depends": [
+   "SA-nc1-AB6-GEN-QX"
+  ],
+  "timeout_s": 5400,
+  "status": "PENDING",
+  "started_at": null,
+  "finished_at": null,
+  "run_id": null
+ },
+ {
+  "id": "SA-nc1-AB6-PRESERVE",
+  "command": "UPB_STAGE_ESTIMATE_H=0.15 bash $HOME/upb/experiments/nc1/run.sh preserve {run_dir}/results.json AB6 $HOME/upb-runtime/exp/nc1/AB6/train/checkpoint_001000.pt",
+  "depends": [
+   "SA-nc1-AB6n-PRESERVE"
+  ],
+  "timeout_s": 5400,
+  "status": "PENDING",
+  "started_at": null,
+  "finished_at": null,
+  "run_id": null
+ },
+ {
+  "id": "SA-nc1-K0L-GEN-QX",
+  "command": "UPB_STAGE_ESTIMATE_H=0.25 bash $HOME/upb/experiments/nc1/run.sh gen {run_dir}/results.json K0L $HOME/upb-runtime/exp/nc1/K0L/train/checkpoint_002000.pt qx $HOME/upb-runtime/exp/nc1/panels/kab_qx2.jsonl",
+  "depends": null,
+  "timeout_s": 5400,
+  "status": "PENDING",
+  "started_at": null,
+  "finished_at": null,
+  "run_id": null
+ }
+]

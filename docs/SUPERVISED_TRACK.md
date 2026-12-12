@@ -328,7 +328,7 @@ reported — more steps are expected to make stopping WORSE, which is the cost t
 Predictions: (i) joint zˤ reaches 100; (ii) twins preserved; (iii) q rises above 0.30; (iv) stopping is worse than
 `K0`'s.
 
-### 13.1 `K0Lb`: second seed of `K0L`, and the full q panel of `K0L` (pre-registered 2026-12-12 21:50 UTC, after `K0L`'s Kabyle panels were read, before its preservation panel)
+### 13.1 `K0Lb`: second seed of `K0L`, and the full q panel of `K0L` (pre-registered 2026-12-12, committed 21:42 UTC, after `K0L`'s Kabyle panels were read, before its preservation panel)
 `K0L` met rule 1 in one seed (joint zˤ 108; readout section 31). One seed is not a finding. `K0Lb` = `K0L` with
 seed 20261210 and nothing else changed (plain objective, 2,000 steps, the same rows; trainer revision 6 with its
 options off, stage `R6P`). Readouts: zˤ, sˤ, ħ panels, the FULL q panel (73 plain k), the preservation panel; and

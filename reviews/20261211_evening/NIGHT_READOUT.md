@@ -1061,7 +1061,7 @@ but in 1,000 steps it separates the marked from the plain segment less than the 
 on the new language. The twin term buys marking at the price of the plain twin. Whether the corrected objective
 (revision 6) keeps both, and whether the stabilised recipe (`K0s`) repairs stopping, are the two runs in progress.
 
-## 30. Revision-6 pilot, stage 1 (`B6d`, `B6`), and the second seed of `K0` (`K0b`) (collection c5, 18:45 UTC; read 21:20 UTC after a coordinator outage)
+## 30. Revision-6 pilot, stage 1 (`B6d`, `B6`), and the second seed of `K0` (`K0b`) (collection c5, 18:45 UTC; read and committed 21:09 UTC after a coordinator outage)
 Tables: `reviews/20261212_nc1/tables/c5_*`. Rules: `docs/OBJECTIVE_R6.md` section 5 (stage 1),
 `docs/SUPERVISED_TRACK.md` section 9 (`K0`). One seed per pilot arm. The collection ran on worker 1 without the
 development machine; the numbers below are read from its tables, unchanged.
@@ -1118,7 +1118,7 @@ twins — **PRESERVED in both seeds**; (3) q — 0.227 and 0.264 (one seed each 
 is seed-dependent, not a property of plain supervision. sˤ is short in both seeds (joint 14 and 16 of 57; the seen
 arm 29, real speech 39). Parent-language preservation of `K0b`: generated, not yet scored.
 
-### 30.4 CORRECTIONS to sections 30.1-30.3 after an independent scientific review (12 December, 22:00 UTC)
+### 30.4 CORRECTIONS to sections 30.1-30.3 after an independent scientific review (12 December; committed 21:41 UTC)
 Review: `reviews/20261213_r6_tradeoff/` (prompt with the objective document, the objective's code and sections
 28-30; answer `NEON.md`). The counts of 30.1-30.3 stand; the following READINGS were stronger than the evidence or
 wrong, and are withdrawn or restated. The reviewer's figures below were recomputed from the tables.
@@ -1203,3 +1203,20 @@ which stop better without the bundle; (ii) emphatics acquired with a lower joint
 Reading: the stopping regression that motivated the bundle is not reproduced by the two later plain arms, and the
 bundle's cost is the acquisition itself. No ablation of the bundle is funded until a plain arm shows a stopping
 problem again.
+
+### 31.3 Notes on the records of sections 30-31 (after the independent review of the recovery, `reviews/20261213_coordinator_outage/`)
+- **Times.** Three headings of sections 30, 30.4 and of the pre-registration 13.1 carried times estimated by hand
+  that were LATER than their own commits (by 8 to 19 minutes). They now carry the commit times (UTC): section 30
+  21:09:35, section 30.4 21:41:13, section 31 and the rules of `K0Lb` 21:42:22. Stage 2's first entry started
+  at 21:10:13; `K0Lb`'s training at 21:51. Both decisions were committed before their runs and PUSHED after them
+  (21:22 and 22:00): a record, not a tamper-evident one (`reviews/20261212_nc1/specs/README.md`).
+- **Specifications.** The three chains queued in the recovery were specified on the workers; their specifications
+  and queue entries are now in `reviews/20261212_nc1/specs/`.
+- **Counts at the frame cap** in 30.1, 30.3 and 31 come from the collection logs on worker 1 (`collect_c5.log`,
+  `collect_c6.log`: one line per arm and panel with items and items at the cap), NOT from a committed table: the
+  analysis prints them and stores no JSON. They are MEASURED but not yet reproducible from the repository alone.
+- **Not reported for these arms** (`AGENTS.md`, rule 2): alignment coverage, paired common-sample results and
+  missing-sample bounds. The tables hold `target_read` / `target_scored` per cell (e.g. 434 read, 433 scored).
+- **Provenance of the probe scorer.** `standalone/run_score.sh` records the hash of the repository's copy of
+  `kab_probe.py`, while the scorer imports the copy under the staging tree. The two files are identical on both
+  workers (sha256 `e121f233…`), so no score is affected; the provenance line named the wrong file (ledger D13-11).

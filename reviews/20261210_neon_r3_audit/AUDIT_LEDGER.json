@@ -23,7 +23,7 @@
   "sources_digest": "3195989e11f3edda7460087407a36d975a436b72821ed16d22d114ae9e47057a",
   "sources_file": "v3/SOURCES.sha256",
   "repo_commit": "ce731b2",
-  "repo_tree_digest": "8ee3f019ffc322d5ca11556c8d97835ca0d394dd3c5bca3bcb77c7eaebb56019"
+  "repo_tree_digest": "31eeb656dd9b2a5cc447e2e23d551a012488f09625df1db40a0ea1809cf6fb5a"
  },
  "revisions": {
   "r4": {
@@ -10787,6 +10787,46 @@
    "regression_of": [],
    "rationale": "",
    "mitigation": "Align the installed pin and record one digest of the historical tree per worker in the score provenance at the next safe boundary; no active environment is changed while chains run.",
+   "auto_verify": []
+  },
+  {
+   "id": "D13-11",
+   "source": "Neon review of the recovery (reviews/20261213_coordinator_outage/NEON_RECOVERY_REVIEW.md)",
+   "source_ref": "item 3",
+   "severity": "MEDIUM",
+   "class": "provenance",
+   "description": "standalone/run_score.sh records the sha256 of the repository's runtime/probe/kab_probe.py, but kab_probe_score.py puts the staging tree first on its import path and imports kab_probe from there, and takes the historical STIT tree from a fixed home-relative path: the score provenance names a file that was not the one imported.",
+   "status": "CONFIRMED",
+   "blocks": [],
+   "verification": "Reproduced by reading the scorer. Operationally unaffected, shown on both workers on 2026-12-12: the repository copy and the imported copy of kab_probe.py have the same sha256 (e121f233...). Not patched: the scorer is pinned by hash.",
+   "patch": "",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "At the next scorer revision: record the files actually imported (module __file__ and their hashes) and one digest of the STIT tree used.",
+   "auto_verify": []
+  },
+  {
+   "id": "D13-12",
+   "source": "Neon review of the recovery (reviews/20261213_coordinator_outage/NEON_RECOVERY_REVIEW.md)",
+   "source_ref": "items 1b, 1c, 2b",
+   "severity": "HIGH",
+   "class": "operations",
+   "description": "Recovery practice: three chains were queued from specifications written on a worker and absent from the repository; the first worker-side readout scripts wrote their DONE marker whatever the exit status of their steps, waited without bound and recognised only three of the six final statuses; pre-registrations were committed before their runs but pushed after them; prose timestamps were estimated by hand and ran ahead of the commits.",
+   "status": "PATCHED",
+   "blocks": [],
+   "verification": "Specifications and queue entries copied to reviews/20261212_nc1/specs/; the second readout script replaced before it did anything (bounded waits, every final status, FAILED marker); timestamps replaced by commit times (readout section 31.3). The first readout script (c7) was left running as it was: its logs are read for errors before any of its tables is used, and it can hang if an entry it waits for ends INCONCLUSIVE.",
+   "patch": "this commit",
+   "regression_tests": [],
+   "mutation_tests": [],
+   "execution_evidence": [],
+   "overlaps": [],
+   "regression_of": [],
+   "rationale": "",
+   "mitigation": "From now on a pre-registration is pushed before its chain is queued and its commit id goes into the specification.",
    "auto_verify": []
   }
  ]
