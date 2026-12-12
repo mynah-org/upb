@@ -66,3 +66,43 @@ removed because the archive command exited 0 — only after `verify` says COMPLE
 Historical scientific checkpoints, unique experiment artifacts, whole experiment directories, anything inside an
 evacuation or moved-aside tree, the 5 % root reserve of the filesystems. The list with sizes, hashes and what would
 remain is prepared per family in `reviews/<date>_storage*/` and executed only on a written GO.
+
+## Historical model families: the retention manifest (`tools/storage/family_manifest.py`)
+One decision per weight file of a finished family, written to a manifest that the owner approves group by group.
+- KEEP: the last checkpoint of each run, best, exported models, every inode with a second name (frozen models,
+  milestones, candidates), every file that a record OUTSIDE its run names (a child's copy or resume step, a script, an
+  evaluation), every documented milestone (`config/storage_milestones.json`: published checkpoints and lineage
+  boundaries of a training record), and every weight file whose name no rule knows.
+- Offered for removal, in separate classes: optimizer files of intermediate steps, the optimizer file of the last
+  step (resume only), intermediate checkpoints.
+- Never offered by this tool: anything under a protected glob of the policy, anything a live queue entry names.
+- A manifest is CHECKED AGAINST THE FAMILY'S TRAINING RECORD before it is shown: the first draft of 2026-12-12 offered
+  the training checkpoint of a published model (its run continued 500 steps past it). Reproducing inference and
+  evaluation needs the weights that were evaluated or published, not every step; exact training resumption needs
+  the optimizer state and is kept only where continuing is plausible.
+
+## Verifying a copy (another machine, an external disk)
+A copy is verified when EVERY file of the source is present with the same size and the same sha256 — not by names,
+sizes or a sample.
+1. On the machine that holds the source: `lifecycle.py manifest SOURCE_DIR source.manifest.json` (reads without
+   filling the page cache; run at idle priority: `nice -n 19 ionice -c3`).
+2. Where the copy is mounted (the external disk on a workstation): the same command on the copy's directory. The tool
+   is standard-library Python; no data leaves the disk.
+3. `lifecycle.py compare source.manifest.json copy.manifest.json report.json`: exit 0 and `status COMPLETE` only if no
+   file is missing or different; the report lists both.
+4. The two manifests and the report are kept with the provenance records. Only then does the copy count as one of the
+   independent verified copies. Protected provenance evidence keeps at least TWO verified copies; a source is never
+   removed on the strength of an unverified copy, and never when it would leave fewer than two.
+Measured on 2026-12-12: the copy on machine 1 of machine 2's pre-R9 run tree is NOT a verified copy — 188,682 of
+188,695 files are equal (330 GiB), 13 generated audio files of equal size differ in content, and machine 1 holds 9
+temporary files that machine 2 does not.
+
+## Default for new experiments (to be implemented in the next trainer revision; not active yet)
+- During a run: ONE rolling resumable checkpoint (raw + EMA + optimizer), replaced after the new one is verified.
+- At the end of a run: a snapshot (raw + EMA + encoder, `tools/storage/make_snapshot.py`) of the final step and of
+  each declared milestone; the resumable file is kept only for parents and for runs declared as to be continued.
+- A snapshot NEVER takes over the identity of its source: the index records the source's sha256, the snapshot's
+  sha256, the per-group tensor digests and the relation ("derived from, optimizer dropped, verified equal").
+- At completion every artifact of the run gets a retention class with a period; unknown artifacts stay protected.
+- Removal runs as a dry run that writes a manifest; classes the owner has approved once are then pruned without a
+  daily question; everything else waits for a decision.
