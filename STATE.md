@@ -1,6 +1,6 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-12 21:15 UTC. **Both workers are running queued work** (standalone queues, entries `SA-nc1-*`).
+Last update: 2026-12-12 21:55 UTC. **Both workers are running queued work** (standalone queues, entries `SA-nc1-*`).
 
 ## START HERE (any agent: Codex, Neon, another model — the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks), this file, `FINDINGS.md` (what is established, corrected, rejected).
@@ -22,26 +22,37 @@ Last update: 2026-12-12 21:15 UTC. **Both workers are running queued work** (sta
    independent reviewer through `agy -p "$(cat PROMPT.md)" --effort high` locally. No agent runs on the workers.
 
 ## Running (verify before acting: `python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json` on each worker)
-The development machine rebooted at about 18:39 UTC; recovery at 21:06 UTC found both queues intact (record and
-remaining dependencies: `reviews/20261213_coordinator_outage/RESILIENCE.md`).
+The development machine rebooted at about 18:39 UTC on 12 December; both queues were intact (record:
+`reviews/20261213_coordinator_outage/RESILIENCE.md`). Queue workers restarted 21:07 / 21:10 UTC: they end at their
+8-hour limit about 05:07 / 05:10 UTC on 13 December, and NOTHING restarts them yet (keeper not installed).
 | worker | chain (in order) | rules |
 |---|---|---|
-| 1 | Track S: French second seed — `FR1b` (French panel at 500 steps, preservation), then `FP1b` (training, both panels, preservation). The queue worker had stopped at its 8-hour limit at 19:15 UTC and was restarted at 21:07 | `docs/SUPERVISED_TRACK.md` section 11 |
-| 2 | Track R: revision-6 pilot stage 2 — `AB6n`, `AB6` (smokes, two gated trainings, zˤ / sˤ / ħ / full q panels, preservation); queued 21:10 UTC | `docs/OBJECTIVE_R6.md` section 5, readout section 30.2 |
-CPU readouts run on worker 1 without the development machine: tmux `upb-nc1-c6` (collection `c6`: `K0s`, `K0L`),
-then tmux `upb-nc1-c7` (`$UPB_RUNTIME/exp/nc1/logs/wait_c7.sh`): French panels → `logs/fr_r1.log`, preservation →
-`logs/preserve_pv3.log`, marker `c7a.DONE`; after `FP1b`: `fr_r2.log`, `preserve_pv4.log`, `c7b.DONE`; after the
-peer's `AB6` chain: collection `c7` (A, B, AB, `B6d`, `AB6n`, `AB6`), `preserve_pv5.log`, `c7c.DONE`.
-**READ and written**: everything up to readout section 29, and section 30 (revision-6 stage 1: plain h preserved
-in both arms, q acquired in `B6d` only, plain k judged q in both arms above the bar; `K0b`: PARTIAL replicated,
-twins preserved, the heavy stopping regression of `K0` not replicated).
-**Not yet read** (in order): (1) `c6` → `K0s`, `K0L` by `docs/SUPERVISED_TRACK.md` sections 12-13; (2) the French
-round by section 11 (floor 0.178: French is CALIBRATED; `FS0` at 1,000 steps 0.367), then `docs/DATA_OUTCOMES.md`
-and the decision on S3 / S4 of `PLAN.md`; (3) stage 2 by the rules of section 5; (4) `FINDINGS.md` for sections
-29-30; (5) ledger entries for the code-review findings of 13 December, rebuild and install; (6) the third
-independent review of the launchers (`reviews/20261213_code_review/NEON_THIRD.md`, re-run after the outage) and
-its reconciliation; (7) retention of finished arms; (8) cold-start phase 2 on a worker whose queue is idle.
-Not committed in the checkout: `tools/release/prepublish_check.py` with its tests (41 pass; not reviewed, not used).
+| 1 | Track S: `FP1b` (French second seed, last entries), then `K0Lb` — second seed of plain Kabyle at 2,000 steps (training, zˤ / sˤ / ħ / full q panels scored here, preservation) | `docs/SUPERVISED_TRACK.md` sections 11, 13.1 |
+| 2 | Track R: revision-6 pilot stage 2 — `AB6n`, `AB6` (trainings, four panels each, preservation); then the full q panel of `K0L` | `docs/OBJECTIVE_R6.md` section 5; readout 30.2, 30.4 item 7; section 13.1 |
+CPU readouts on worker 1, without the development machine (tmux, scripts under `$UPB_RUNTIME/exp/nc1/logs/`):
+`upb-nc1-c7` (`wait_c7.sh`): French panels → `fr_r1.log`, preservation → `preserve_pv3.log`, `c7a.DONE`; after
+`FP1b`: `fr_r2.log`, `preserve_pv4.log`, `c7b.DONE`; after the peer's `AB6` chain: collection `c7`,
+`preserve_pv5.log`, `c7c.DONE`. `upb-nc1-c8` (`wait_c8.sh`), after c7 and both chains: collection `c8` (`K0`,
+`K0b`, `K0L`, `K0Lb`), `preserve_pv6.log`, `c8.DONE`.
+**READ and written**: readout sections 30 (revision-6 stage 1, `K0b`), 30.4 (corrections after an independent
+scientific review: neither revision-6 arm separates q from plain k better than revision 5; stage 2 is a test of
+the retention term, not a candidate recipe) and 31 (**`K0L`: plain supervision at 2,000 steps ACQUIRES the
+emphatics in one seed — joint zˤ 108, twins preserved, q 0.53, nothing at the cap on the Kabyle panels; `K0s`:
+the stabilised bundle loses the acquisition**).
+**Not yet read** (in order): (1) the French round by `docs/SUPERVISED_TRACK.md` section 11 (`fr_r1.log`; floor
+0.178: French is CALIBRATED; `FS0` at 1,000 steps 0.367), then `docs/DATA_OUTCOMES.md` and S3 / S4 of `PLAN.md`;
+(2) preservation panels of `K0b`, `K0s`, `K0L` (`preserve_pv3.log`) — they complete sections 30.3 and 31;
+(3) stage 2 by section 5, with plain k judged q beside q (30.4 item 7); (4) `K0Lb` and `K0L`'s full q panel by
+section 13.1; (5) the stage-1 telemetry of revision 6 still owed (30.4 item 8); (6) retention of finished arms;
+(7) cold-start phase 2 (`reviews/20261213_cold_start/PROMPT_PHASE2.md`) on a worker whose queue is idle.
+**Code written after the outage, NOT deployed on the workers** (each waits for its review to be reconciled):
+`standalone/keeper.py` (first review NO-GO, rewritten, second review requested; 26 tests pass on worker 2 in an
+isolated copy `~/upb-keeper-validation/`), `experiments/nc1/fetch.sh` (rewritten: per-file SHA-256), the launcher
+guard corrections (`standalone/guards.sh`, `run_train.sh`). STIT: selector version 5 on a local branch
+(`fix/third-review-select-identity`, not pushed; a copy on worker 2 as `stit/868c3cd`, NOT the pin).
+Reviews requested and their status: `docs/REVIEW_STATUS.md`; open answers land in `reviews/20261213_keeper/`,
+`reviews/20261213_code_review/NEON_FOURTH.md`, `reviews/20261213_coordinator_outage/`, `reviews/20261213_prepublish/`.
+Not committed: `tools/release/prepublish_check.py` with its tests (under review; used as an ADVISORY check only).
 
 ## What is established today (details and numbers: `FINDINGS.md`, readout sections 28-29, the documents above)
 - **G1 as a TTS** (matched panel, same items, prompts, seeds and recogniser): at the real-speech floor on it, cs,
@@ -75,8 +86,9 @@ Not committed in the checkout: `tools/release/prepublish_check.py` with its test
   both workers, digest `922655d9…4055`). A gated training asks for stage **`R6P`** (`UPB_GATE_STAGE=R6P` in the
   queue entry; default `NC1` is bound to revision 5 and is refused from this checkout — by design).
 - A donor set other than the Kabyle default needs a licence receipt (`UPB_DONOR_RECEIPT`), or the launcher refuses.
-- Ledger: 397 findings, installed on both workers (sha256 `9b5a4a29…97b4`), built on commit `ce731b2` (older than
-  HEAD by design: `docs/STANDALONE.md`). It does NOT yet hold the code-review findings of 13 December. PATCHED is
+- Ledger: the checkout's ledger has 407 findings (D13-01 to D13-10: code reviews of 13 December, the outage, the
+  STIT trees on the workers); the one INSTALLED on both workers is the earlier 397-finding file (sha256
+  `9b5a4a29…97b4`) and stays so while chains run: installing the new one changes the hash every gate checks. PATCHED is
   not VERIFIED; review status per component: `docs/REVIEW_STATUS.md` (launchers: patched twice, re-review pending —
   results launched through them are valid as runs, PROVISIONAL as far as the guards' guarantees go).
 - STIT used by UPB today: `main` @ `66eb14b` (selector 4, identity 3), installed on worker 2 as
