@@ -596,3 +596,40 @@ What this adds to section 20:
 - In every arm the acquisition REMOVES twin false alarms that the parent had (to 0-2 of 24): the acquired behaviour
   separates the pair, the parents' quarter of "marked" judgements does not.
 - Not measured here: base identity of the relational arms' outputs (decoding queued separately); only 24 twins.
+
+## 22. Seed replication of the joint holdout {zˤ, sˤ} (stage XZS, seeds 2 and 3; read 09:06 and 09:32 UTC)
+
+Reading rule written before any result (`experiments/r9/next/make_night6_entries.py`): a claim is replicated in a
+seed when hybrid − flat is positive with an interval excluding zero, the hybrid rate reaches its floor (zˤ 0.50, sˤ
+0.25) and the difference of the twin false alarms is not positive with an interval excluding zero; it stands over
+seeds only if BOTH new seeds satisfy it. Same panels, prompts and scorer as seed 1; every token scored, none unread;
+speaker bootstrap; paired on tokens. Tables: `results/night/iv_tables/XZSS2_*.json`, `XZSS3_*.json`.
+
+| held-out zˤ (150 tokens, 122 speakers; 24 plain z twins) | hybrid | flat | hybrid − flat | twin false alarm hybrid / flat | twin difference |
+|---|---|---|---|---|---|
+| seed 1 (section 16) | 0.69 | 0.06 | +0.63 [0.56, 0.71] | — | — |
+| seed 2 | 0.720 [0.65, 0.79] | 0.227 [0.16, 0.30] | **+0.493 [0.40, 0.59]** | 0.042 / 0.000 | +0.042 [0.00, 0.14] |
+| seed 3 | 0.807 [0.75, 0.87] | 0.120 [0.07, 0.18] | **+0.687 [0.62, 0.75]** | 0.042 / 0.000 | +0.042 [0.00, 0.14] |
+
+| held-out sˤ (57 tokens, 53 speakers; 45 plain s twins, 24 speakers) | hybrid | flat | hybrid − flat | twin false alarm hybrid / flat | twin difference |
+|---|---|---|---|---|---|
+| seed 1 (section 16) | 0.33 | 0.14 | +0.19 [0.09, 0.31] | — | — |
+| seed 2 | 0.526 [0.39, 0.66] | 0.175 [0.09, 0.28] | **+0.351 [0.20, 0.50]** | 0.089 / 0.089 | 0.000 [−0.12, 0.13] |
+| seed 3 | 0.597 [0.47, 0.72] | 0.193 [0.10, 0.30] | **+0.404 [0.28, 0.53]** | 0.089 / 0.044 | +0.044 [−0.05, 0.17] |
+
+**Verdict by the rule: both claims REPLICATED over acquisition seeds** (zˤ: both new seeds satisfy the three
+conditions; sˤ: both new seeds satisfy them with the 0.25 floor).
+
+What the numbers say beyond the rule:
+- The hybrid advantage on the held-out voiced emphatic is stable across three acquisition seeds (+0.49 to +0.69).
+  The flat arm is not constant: 0.06, 0.23, 0.12 — the flat encoder's held-out marking varies with the seed more
+  than the hybrid's does (0.69, 0.72, 0.81).
+- Held-out sˤ is HIGHER in the new seeds (0.53, 0.60) than in seed 1 (0.33): the seed-1 value was the low one of
+  three. The failed prediction of section 16 about sˤ (recorded there) is not revised by this; what changes is the
+  size of the effect to explain.
+- Twin false alarms: hybrid 1 of 24 on z in both seeds (flat 0); on s 4 of 45 in both seeds (flat 4 and 2). The
+  intervals of the differences contain zero — with 24 and 45 twins that is not evidence of equal false-alarm rates.
+
+Scope: one hybrid parent and one flat parent (seeds vary the ACQUISITION only: this is acquisition-seed replication,
+not parent-level replication — for parents see sections 17, 19-21). Marking at the expected position, not base
+identity: the base consonant of these arms was not decoded.
