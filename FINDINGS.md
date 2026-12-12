@@ -133,6 +133,30 @@ claimed about it.
 - **Parent languages**: no calibrated language (cs, en, it, sw) degraded by any arm read so far; **stopping
   regresses in every continuation** (6-22 of 188 at the cap against 0), with or without the twin term (29.4).
 
+## MEASURED on 2026-12-12 night, RAW weights (readout sections 32-35; read by hand beside real speech)
+Everything in this block is on raw weights at a constant learning rate; nothing is on the export (EMA) weights, and
+the anchor has not been read through the same generation path. No promotion rests on it.
+- **Plain supervised Kabyle at 2,000 steps, two seeds** (`K0L`, `K0Lb`; section 34): joint zˤ 108 and 92 of 150
+  (bar 100: met in one seed) — each seed about twenty tokens above its 1,000-step run (85, 72), the base at the
+  level of real speech, the marking still short; plain twins kept (h 21 / 21 of 31, z 23 / 22 of 24, plain k judged
+  q 2 and 3 of about 73, real speech 4); q judged q 0.49 and 0.48 of 434 — a better separation of q from plain k
+  (d' 1.89, 1.69) than every contrast arm trained from the anchor (1.53, 1.71, 0.85, 0.83), without their twin
+  damage; no calibrated parent language degraded. NOT established: that exposure explains the gap to the twin term
+  (HYPOTHESIS; the matched comparisons are not run); full acquisition (q recall is half of real speech's).
+- **French, one hour, two seeds** (sections 32, 32.3): acquired by the round's rule at 500 steps (error 0.135-0.146
+  against a floor of 0.178 and 0.37 without French speech); WORSE at 1,000 steps in all four one-hour arms
+  (0.157-0.196); three hours read best (0.101) and stop worst (32 of 188 parent-language generations at the cap,
+  en 9, sw 9). Coverage selection: no advantage shown at one hour (−0.020 and +0.001 in the two seeds).
+- **Retention through a second stage without the repulsive twin gradient** (revision-6 stage 2, ONE seed; section
+  35): A is retained (joint 104 with the detached twin, 122 with the retention term, against 89 under revision 5)
+  and plain k is not judged q (1 of 73 in both), although the same recipe judged 29 of 73 plain k as q when trained
+  from the anchor. A diagnostic: the two changes are not separated, the recipe fails the plain-k rules from the
+  anchor, and the difference between the two arms (18) is at the limit of what one seed shows.
+- **Encoder geometry** (section 33): in every trained hybrid checkpoint read the modifier term is about 1.75 times
+  the core's norm and a pharyngealised segment keeps 0.42-0.50 of its base's direction, falling with strength — the
+  direction of the strength trade-off; the front normalisation is not the operative step (same cosine before and
+  after), and the seed that lost its base is not distinguishable from the two that kept it. Not acoustics.
+
 ## What "validated" means today (do not overstate)
 VALIDATED: modifier MARKING of held-out emphatic sibilants by the hybrid design (three seeds, two parents for zˤ),
 with a causal account of the mark. Marking is NOT a realised phoneme: with the base required, one seed of three is

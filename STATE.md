@@ -1,6 +1,6 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-12 22:35 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-nc1-*`).
+Last update: 2026-12-12 23:55 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-nc1-*`).
 
 ## START HERE (any agent: Codex, Neon, another model — the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks), this file, `FINDINGS.md` (what is established, corrected, rejected).
@@ -31,43 +31,39 @@ restarts the worker (`bash standalone/start_worker.sh standalone`). Status and t
 live: `reviews/20261213_keeper/RECONCILIATION.md`.
 | worker | chain (in order) | rules |
 |---|---|---|
-| 1 | Track S: `K0Lb` — last entries (full q panel, preservation); then IDLE | `docs/SUPERVISED_TRACK.md` section 13.1 with its amendment |
-| 2 | IDLE: stage 2 of revision 6 (`AB6n`, `AB6`), the full q panel of `K0L` and the cold-start chain `SA-CS2-*` are complete | — |
-Specifications of these chains: `reviews/20261212_nc1/specs/`.
-CPU readouts on worker 1, without the development machine (tmux, scripts under `$UPB_RUNTIME/exp/nc1/logs/`):
-`upb-nc1-c7` (`wait_c7.sh`, first version: it writes its DONE markers whatever its steps returned and can wait for
-ever on an entry that ends INCONCLUSIVE — READ ITS LOGS FOR ERRORS before using a table): French panels →
-`fr_r1.log`, preservation → `preserve_pv3.log`, `c7a.DONE`; then `fr_r2.log`, `preserve_pv4.log`, `c7b.DONE`; then
-collection `c7` (stage 2), `preserve_pv5.log`, `c7c.DONE`. `upb-nc1-c8b` (`wait_c8b.sh`: bounded waits, FAILED
-marker): collection `c8` (`K0`, `K0b`, `K0L`, `K0Lb`), `preserve_pv6_*.log`, `c8.DONE` or `c8.FAILED`.
-**READ and written**: readout sections 30-33. In one line each: neither revision-6 arm separates q from plain k
-better than revision 5 (stage 2 is a retention diagnostic, not a recipe); plain supervision at 2,000 steps (`K0L`,
-ONE seed, raw weights) meets the joint zˤ rule with the twins preserved — "exposure explains the gap" is a
-HYPOTHESIS (31.4); French (section 32, first seed, raw weights): one hour is ACQUIRED at 500 steps by the round's
-rule, three hours read best and STOP WORST (32 of 188 parent-language generations at the cap), selection has no
-verdict yet; the modifier is about 1.75 times the core in every trained checkpoint (section 33): it fits the
-strength trade-off and does not explain the seed that lost its base.
+| 1 | IDLE: the queue is complete (`K0Lb` with its panels and preservation) | — |
+| 2 | IDLE: stage 2 of revision 6, the full q panel of `K0L` and the cold-start chain `SA-CS2-*` are complete | — |
+Specifications of the last chains: `reviews/20261212_nc1/specs/`. Every worker-side readout finished
+(`c7a` / `c7b` / `c7c` / `c8`: DONE markers, logs read for errors); their tables are in
+`reviews/20261212_nc1/tables/`. Budget at 22:36 UTC: 83.8 of 140 GPU-hours used.
+**READ and written — everything that has run**: readout sections 30-35 (`FINDINGS.md`, block "night, RAW
+weights"). In short: plain supervision at 2,000 steps, two seeds — joint zˤ 108 and 92 (bar 100 met in one), q
+separated from plain k better than every contrast arm, twins kept; French one hour acquired at 500 steps and worse
+at 1,000, three hours best and stopping worst, no advantage of coverage selection at one hour; stage 2 of revision
+6 (one seed) retains A in both arms without the stage-1 leak — a diagnostic; the modifier is about 1.75 times the
+core in every trained checkpoint. ALL on raw weights.
+**Still owed on these readouts (CPU)**: the paired bootstrap of the French selection rule; the stage-1 telemetry
+of revision 6 (30.4 item 8); alignment coverage and common-sample comparisons (31.4 item 5).
 **Direction (owner, 2026-12-12 night)**: plain supervised training with replay is the PROVISIONAL default of Track
 S; contrastive-loss work is suspended there; CPU and existing-artifact diagnostics come before any new training
 (`docs/SUPERVISED_TRACK.md` section 14: raw against EMA, EMA semantics, stopping measured before it is treated,
 promotion gates rewritten); the three-arm encoder comparison (section 15) and the residual-modifier variant
 (`docs/NEXT_CYCLE.md`, "Variant V1") are designed, not launched. `PLAN.md` holds the allocation proposal and the
 backlog. **No new GPU chain is queued.**
-**Not yet read** (in order; all CPU): (1) French second seeds (`fr_r2.log`, `preserve_pv4.log`) and the paired
-bootstrap of rule 4, then `docs/DATA_OUTCOMES.md`; (2) stage 2 of revision 6 (collection `c7`) — BY HAND beside
-real speech with plain k judged q and d', never through an automatic joint verdict without its gates; (3) `K0Lb`
-and `K0L`'s full q panel (collection `c8`) by section 13.1 and its amendment; (4) the stage-1 telemetry of revision
-6 (30.4 item 8); (5) alignment coverage and common-sample comparisons owed for sections 30-32 (31.4 item 5);
-(6) raw against EMA on existing checkpoints (needs a short GPU generation chain; checkpoints are NOT retained
-before it). Cold-start phase 2: its chain `SA-CS2-*` completed on worker 2 (smoke, gated 12-step training, readout,
-retention: all PASS in the queue); the fresh session's own report is `reviews/20261213_cold_start/REPORT_PHASE2.md`
-when written — read it before calling the handover verified for execution.
+**Next, in order (nothing is queued; every GPU step needs its specification pushed first)**: (1) DEPLOY at this
+idle boundary the code judged GO — verdict tool, transfer helper, launcher guards, the 419-finding ledger, STIT
+`fac6630` — on both workers, with the test suite and one 6-step smoke on each; NOT done yet. (2) Raw against EMA on
+existing checkpoints through one generation path (anchor, `K0`, `K0b`, `K0L`, `K0Lb`, one French arm): needs a
+small reviewed step in the cycle runner (the pinned evaluator already takes `--weights ema`); checkpoints are NOT
+retained before it. (3) Plain sequential retention (A then B, no twin term) before any further revision-6 work
+(readout 35). (4) The matched comparisons of the exposure hypothesis (31.4). Cold-start phase 2 is DONE:
+`reviews/20261213_cold_start/DISPOSITION_PHASE2.md` (verified for execution of one bounded chain).
 **Adversarial reviews of 12 December** (Muse, audited by Neon): `reviews/20261213_adversarial/RECONCILIATION.md`
 (finding by finding), ledger D13-13 to D13-22. FIXED on `main`: gated joint verdicts, transfer of a directory
 already present, the default donor receipt, abbreviated launcher options, the STIT dependency. On the branch
 `trainer-rev7` (pinned to NO stage, nothing runs it): finite arguments, exact segment exclusion with length,
 resume manifest integrity. OPEN: the source pin of the data-preparation code, the promotion gates, the stop-loss
-imbalance, the identity threshold's left-end bias. Verification of these corrections by the reviewer: requested.
+imbalance, the identity threshold's left-end bias. Two verification rounds by the reviewer: the verdict tool, the transfer helper, the launcher and the runtime-repository changes (published, mynah-s2s `f50d10b`) are GO with their changes applied; the trainer branch is NO-GO (its exclusion must be proven against the real segmenter: `reviews/20261213_adversarial/RECONCILIATION.md`).
 **Code NOT deployed in the workers' live checkouts** (status per component: `docs/REVIEW_STATUS.md`): everything
 written since the outage — keeper (dry-run only, from an isolated copy), `fetch.sh`, launcher guards, verdict
 tool, dose builder with receipt. Reviews and dispositions: `reviews/20261213_*`; received and not reconciled point
