@@ -1,0 +1,7 @@
+class	allocated_gib	path	run_last_step
+intermediate	2.355	~/frankenstein-lab/phon/pilot_it_004/run/checkpoint_00000500.pt	3000
+intermediate	2.355	~/frankenstein-lab/phon/pilot_it_004/run/checkpoint_00001000.pt	3000
+intermediate	2.355	~/frankenstein-lab/phon/pilot_it_004/run/checkpoint_00001500.pt	3000
+intermediate	2.355	~/frankenstein-lab/phon/pilot_it_004/run/checkpoint_00002000.pt	3000
+intermediate	2.355	~/frankenstein-lab/phon/pilot_it_004/run/checkpoint_00002500.pt	3000
+optimizer_last	2.355	~/frankenstein-lab/phon/pilot_it_004/run/optim_00003000.pt	3000

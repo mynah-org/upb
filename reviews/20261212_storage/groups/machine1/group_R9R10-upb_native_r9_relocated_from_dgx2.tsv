@@ -1,0 +1,6 @@
+class	allocated_gib	path	run_last_step
+intermediate	2.346	~/fable-upb-staging/regression/upb_native_r9/relocated_from_dgx2/runs/W1-R9/train/checkpoint_000000.pt	2000
+intermediate	4.677	~/fable-upb-staging/regression/upb_native_r9/relocated_from_dgx2/runs/W1-R9/train/checkpoint_000250.pt	2000
+intermediate	4.677	~/fable-upb-staging/regression/upb_native_r9/relocated_from_dgx2/runs/W1-R9/train/checkpoint_000500.pt	2000
+intermediate	4.677	~/fable-upb-staging/regression/upb_native_r9/relocated_from_dgx2/runs/W1-R9/train/checkpoint_001000.pt	2000
+intermediate	4.677	~/fable-upb-staging/regression/upb_native_r9/relocated_from_dgx2/runs/W1-R9/train/checkpoint_001500.pt	2000

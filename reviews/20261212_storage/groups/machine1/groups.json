@@ -1,0 +1,374 @@
+{
+ "PHON-ext_models_w": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {},
+  "kept_gib": 5.4,
+  "kept": {
+   "export": 8
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "PHON-frozen": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {},
+  "kept_gib": 21.6,
+  "kept": {
+   "referenced": 6,
+   "export": 2,
+   "last": 2,
+   "hardlinked": 2
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "PHON-hf_pocket_phonemes_multilang": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {},
+  "kept_gib": 1.3,
+  "kept": {
+   "export": 1
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "PHON-langemb_exp": {
+  "removable_gib": 18.8,
+  "files": 8,
+  "runs": 4,
+  "by_class_gib": {
+   "intermediate": 7.1,
+   "optimizer_last": 4.7,
+   "optimizer_intermediate": 7.1
+  },
+  "kept_gib": 25.0,
+  "kept": {
+   "last": 2,
+   "referenced": 4,
+   "hardlinked": 5,
+   "best": 1
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "PHON-pilot_4l_008": {
+  "removable_gib": 18.8,
+  "files": 8,
+  "runs": 1,
+  "by_class_gib": {
+   "intermediate": 16.5,
+   "optimizer_last": 2.4
+  },
+  "kept_gib": 9.6,
+  "kept": {
+   "best": 1,
+   "referenced": 3,
+   "last": 1
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "PHON-pilot_it_004": {
+  "removable_gib": 14.1,
+  "files": 6,
+  "runs": 1,
+  "by_class_gib": {
+   "intermediate": 11.8,
+   "optimizer_last": 2.4
+  },
+  "kept_gib": 7.2,
+  "kept": {
+   "best": 1,
+   "referenced": 2,
+   "last": 1
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "PHON-pilot_ites_007": {
+  "removable_gib": 16.5,
+  "files": 7,
+  "runs": 1,
+  "by_class_gib": {
+   "intermediate": 14.1,
+   "optimizer_last": 2.4
+  },
+  "kept_gib": 7.2,
+  "kept": {
+   "best": 1,
+   "referenced": 2,
+   "last": 1
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "PHON-pilot_itv_006": {
+  "removable_gib": 14.1,
+  "files": 6,
+  "runs": 1,
+  "by_class_gib": {
+   "intermediate": 11.8,
+   "optimizer_last": 2.4
+  },
+  "kept_gib": 7.2,
+  "kept": {
+   "best": 1,
+   "referenced": 2,
+   "last": 1
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "PHON-recipe_eu": {
+  "removable_gib": 65.9,
+  "files": 28,
+  "runs": 9,
+  "by_class_gib": {
+   "intermediate": 47.1,
+   "optimizer_last": 18.8
+  },
+  "kept_gib": 95.5,
+  "kept": {
+   "best": 9,
+   "referenced": 27,
+   "last": 5,
+   "milestone": 8
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "PHON-release_v2": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {},
+  "kept_gib": 1.3,
+  "kept": {
+   "export": 1
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "PHON-smoke_it_003": {
+  "removable_gib": 4.7,
+  "files": 2,
+  "runs": 1,
+  "by_class_gib": {
+   "intermediate": 2.4,
+   "optimizer_last": 2.4
+  },
+  "kept_gib": 7.2,
+  "kept": {
+   "best": 1,
+   "referenced": 2,
+   "last": 1
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "PHON-v3_060": {
+  "removable_gib": 96.5,
+  "files": 41,
+  "runs": 16,
+  "by_class_gib": {
+   "optimizer_last|PROTECTED": 7.1,
+   "optimizer_last": 2.4,
+   "intermediate": 49.5,
+   "optimizer_intermediate": 44.7
+  },
+  "kept_gib": 154.5,
+  "kept": {
+   "hardlinked": 40,
+   "last": 6,
+   "referenced": 20,
+   "best": 9
+  },
+  "live_excluded": 0,
+  "protected_gib": 7.1
+ },
+ "fable-upb-staging_regression_upb_native": {
+  "removable_gib": 4.7,
+  "files": 2,
+  "runs": 2,
+  "by_class_gib": {
+   "intermediate": 4.7
+  },
+  "kept_gib": 14.1,
+  "kept": {
+   "last": 2,
+   "export": 5,
+   "referenced": 1
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "fable-upb-staging_checkpoints": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {},
+  "kept_gib": 13.3,
+  "kept": {
+   "unknown": 4,
+   "export": 7
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "frankenstein-lab_omni_v2": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {},
+  "kept_gib": 7.6,
+  "kept": {
+   "unknown": 2
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "mynah-s2s_ml": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {},
+  "kept_gib": 20.6,
+  "kept": {
+   "unknown": 49
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "mynah-s2s_artifacts": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {},
+  "kept_gib": 9.6,
+  "kept": {
+   "unknown": 2
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "qwen-ft": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {},
+  "kept_gib": 0.3,
+  "kept": {
+   "unknown": 6
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "EVAC-dgx1": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {
+   "intermediate|PROTECTED": 23.4
+  },
+  "kept_gib": 150.3,
+  "kept": {
+   "unknown": 200,
+   "referenced": 7,
+   "export": 15
+  },
+  "live_excluded": 0,
+  "protected_gib": 23.4
+ },
+ "EVAC-dgx1b": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {},
+  "kept_gib": 20.1,
+  "kept": {
+   "unknown": 29
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "EVAC-dgx1r9t": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {
+   "intermediate|PROTECTED": 84.3
+  },
+  "kept_gib": 130.9,
+  "kept": {
+   "referenced": 22,
+   "unknown": 6
+  },
+  "live_excluded": 0,
+  "protected_gib": 84.3
+ },
+ "EVAC-shared": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {
+   "intermediate|PROTECTED": 41.0
+  },
+  "kept_gib": 245.3,
+  "kept": {
+   "unknown": 332,
+   "last": 2,
+   "export": 15
+  },
+  "live_excluded": 0,
+  "protected_gib": 41.0
+ },
+ "R9R10-runs": {
+  "removable_gib": 296.0,
+  "files": 99,
+  "runs": 53,
+  "by_class_gib": {
+   "intermediate": 296.0,
+   "intermediate|PROTECTED": 51.9
+  },
+  "kept_gib": 557.2,
+  "kept": {
+   "referenced": 110,
+   "last": 24,
+   "unknown": 11
+  },
+  "live_excluded": 0,
+  "protected_gib": 51.9
+ },
+ "R9R10-upb_native_r9_relocated_from_dgx2": {
+  "removable_gib": 21.1,
+  "files": 5,
+  "runs": 1,
+  "by_class_gib": {
+   "intermediate": 21.1
+  },
+  "kept_gib": 4.7,
+  "kept": {
+   "last": 1
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ },
+ "R9R10-gap_cycle_20261211_runs": {
+  "removable_gib": 0.0,
+  "files": 0,
+  "runs": 0,
+  "by_class_gib": {},
+  "kept_gib": 14.0,
+  "kept": {
+   "referenced": 3
+  },
+  "live_excluded": 0,
+  "protected_gib": 0.0
+ }
+}
