@@ -1,0 +1,56 @@
+{
+ "schema": "upb-identity-calibration/2",
+ "name": "q_vs_rest",
+ "feature": "log posterior, one against the rest",
+ "positive_symbols": [
+  "q"
+ ],
+ "negative_symbols": [
+  "k"
+ ],
+ "positive_tokens": [
+  "q"
+ ],
+ "negative_tokens": [
+  "k"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 234,
+   "neg": 55
+  },
+  "report": {
+   "pos": 200,
+   "neg": 51
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "threshold": -4.683735375870595,
+ "auc": 0.9806,
+ "positive_judged_positive": 0.96,
+ "negative_judged_negative": 0.902,
+ "balanced_accuracy": 0.931,
+ "per_token_report_half": {
+  "k": {
+   "n": 51,
+   "judged_positive": 0.098
+  },
+  "q": {
+   "n": 200,
+   "judged_positive": 0.96
+  }
+ },
+ "pairs": {
+  "q|k": {
+   "auc": 0.9806,
+   "balanced_accuracy": 0.931,
+   "n": [
+    200,
+    51
+   ]
+  }
+ },
+ "status": "validated",
+ "reasons": []
+}

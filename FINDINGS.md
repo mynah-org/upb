@@ -93,16 +93,19 @@ Counts of tokens judged marked AND decoded as the expected base by a phone recog
 - **Identity rules calibrated on real speech, speaker-disjoint** (`experiments/r9/next/identity_calib.py`): q against k
   AUC 0.985 / balanced accuracy 0.93; z against s 0.998 / 0.98 (also on the emphatic pair). Two-class rules: "q rather
   than k", not "a q". ħ against h is not testable (too few h). Every purely acoustic rule failed calibration.
-- **Seen q: a partial acquisition.** Judged q rather than k in 0.70 of the tokens (real 0.97, parent and held-out
-  0.06), with a spectral shift in the right direction; the greedy decode still calls it p or k where it calls the real
-  one q (matched sentences: 22 q, 78 p, 72 k of 262). Not a canonical uvular; the pair probe (0.78) is more permissive
-  than either reading. The held-out arm is k by every reading.
-- **Joint holdout by the calibrated rule**: marked AND judged z — hybrid 94 / 59 / 74 against flat 8 / 31 / 18 (real
-  135, seen arm 128 / 115 / 130). The hybrid is above flat in three seeds; the base is degraded in seeds 2 and 3, and
-  in seed 2 the held-out zˤ has lost its high-frequency frication (spectral audit), with plain z intact.
+- **CORRECTED the same day (readout section 27)**: the first two-class rule counted deleted and third-sound tokens;
+  the numbers below use the corrected ONE-AGAINST-THE-REST rule (q: AUC 0.981 / 0.93; z: 0.995 / 0.97).
+- **Seen q: a partial acquisition.** Judged q in 0.35 of the tokens (real 0.97, parent and held-out 0.03); the greedy
+  decode calls most of the others p or k (matched sentences: 22 q, 78 p, 72 k of the 262 the real recording gives as
+  q). Not a canonical uvular; the pair probe (0.78) is far more permissive. The held-out arm is k by every reading.
+- **Joint holdout with the base required**: marked AND judged z — hybrid 94 / 30 / 67 against flat 8 / 31 / 18 (real
+  132, seen arm 125 / 113 / 130). **Seed 2 is at the flat arm's level: held-out zˤ is not replicated in one of three
+  seeds**; there the held-out zˤ has lost its high-frequency frication (spectral audit) while plain z is intact.
 - **Working hypothesis (replaces the voicing-matched one)**: the modifier absorbs the average non-modifier features of
   the emphatics it is trained on; a held-out base then drifts toward them (non-sibilant when only ðˤ is trained,
   voiceless when only tˤ and sˤ are). Untested by intervention.
+- **Objective defect (code reading, independent review)**: the twin-margin term can be satisfied by RAISING the plain
+  twin's error (no detach, no anchor on the plain twin). Not yet tested by a corrected run.
 - **Twin damage, new**: with q or ħ trained, the PLAIN twins change — k decoded ɡ 26 of 73, h decoded h 0 of 31
   (parent 60 and 17). The twin-margin term may be satisfied by moving the plain twin. Unverified by acoustics.
 

@@ -16,6 +16,8 @@ Status validated | rejected | not_tested. A rejected rule is never applied.
       PANEL                      panel manifests giving filename -> speaker
   apply OUT.json CAL.json SEGMENT[,SEGMENT...] NAME=FILE[+FILE] [...] [--only-files LIST]
       share of each SEGMENT's tokens judged POSITIVE, per system (and the real rows if given as a system).
+  --one-vs-rest    (both commands) the positive symbol's posterior against the best of every other symbol in the window
+                   (a two-class rule cannot see a third sound: a q realised as p passed "q rather than k").
   --feature NAME   (both commands) use the scalar field NAME of the rows (e.g. hf_share_db written by acoustic_audit.py;
                    -NAME for the opposite sign) instead of the posterior ratio; POS / NEG symbols are then only labels.
 A token present in several REAL files (the same recording in two panels) is used once."""
@@ -34,6 +36,9 @@ def sym(r):
     return str(r.get("sym", "")).replace("ː", "")
 
 
+NO_EVIDENCE = -1e9      # feature of a token whose positive symbol is below the extraction floor (corrected 2026-12-12:
+                        # such a token used to get 0.0 and passed any threshold below zero)
+ONE_VS_REST = False     # --one-vs-rest: the positive symbol against every other symbol of the window
 FEATURE = None          # --feature NAME (or -NAME for the opposite sign): a scalar field of the rows instead of the posterior ratio
 
 
@@ -45,8 +50,13 @@ def feature(r, pos, neg):
     if not isinstance(mp, dict):
         return None
     floor = float(r.get("max_post_floor") or 0.001)
-    p = max([float(mp.get(s, 0.0)) for s in pos] + [floor])
-    n = max([float(mp.get(s, 0.0)) for s in neg] + [floor])
+    p = max([float(mp.get(s, 0.0)) for s in pos] + [0.0])
+    if p < floor:
+        return NO_EVIDENCE                 # the positive symbol is absent from the window (deleted, or another sound): never positive
+    if ONE_VS_REST:                        # against the best of EVERY other symbol in the window, not only the named twin
+        n = max([float(v) for k, v in mp.items() if k not in pos] + [floor])
+    else:
+        n = max([float(mp.get(s, 0.0)) for s in neg] + [floor])
     return math.log(p) - math.log(n)
 
 
@@ -114,7 +124,7 @@ def calibrate(a):
         h = half(sp)
         data[h][cls].append(v); per.setdefault(s, {0: [], 1: []})[h].append(v)
     fit, rep = data[0], data[1]
-    res = {"schema": "upb-identity-calibration/1", "name": name, "feature": FEATURE or "log posterior ratio", "positive_symbols": pos, "negative_symbols": neg, "positive_tokens": ptok, "negative_tokens": ntok,
+    res = {"schema": "upb-identity-calibration/2", "name": name, "feature": FEATURE or ("log posterior, one against the rest" if ONE_VS_REST else "log posterior ratio"), "positive_symbols": pos, "negative_symbols": neg, "positive_tokens": ptok, "negative_tokens": ntok,
            "tokens": {"fit": {k: len(v) for k, v in fit.items()}, "report": {k: len(v) for k, v in rep.items()}}, "tokens_without_speaker": unknown,
            "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other"}
     reasons = []
@@ -151,7 +161,7 @@ def apply(a):
     if os.path.exists(out):
         print(f"{out} exists", file=sys.stderr); return 6
     res = {"schema": "upb-identity-apply/1", "calibration": cal["name"], "calibration_status": cal["status"], "systems": {}}
-    if (cal.get("feature") or "log posterior ratio") != (FEATURE or "log posterior ratio"):
+    if (cal.get("feature") or "log posterior ratio") != (FEATURE or ("log posterior, one against the rest" if ONE_VS_REST else "log posterior ratio")) or cal.get("schema") != "upb-identity-calibration/2":
         print("the calibration was made with another feature", file=sys.stderr); return 3
     if cal["status"] != "validated":
         res["status"] = "INCONCLUSIVE"; json.dump(res, open(out, "w"), indent=1); print("calibration not validated: INCONCLUSIVE"); return 4
@@ -178,6 +188,9 @@ def apply(a):
 
 def main(argv):
     global FEATURE
+    global ONE_VS_REST
+    if "--one-vs-rest" in argv:
+        ONE_VS_REST = True; argv = [x for x in argv if x != "--one-vs-rest"]
     if "--feature" in argv:
         i = argv.index("--feature"); FEATURE = argv[i + 1]; argv = argv[:i] + argv[i + 2:]
     if len(argv) < 2 or argv[0] not in ("calibrate", "apply"):

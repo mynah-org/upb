@@ -1,0 +1,88 @@
+{
+ "schema": "upb-identity-apply/1",
+ "calibration": "q_vs_rest",
+ "calibration_status": "validated",
+ "systems": {
+  "real": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 419,
+    "share": 0.9654,
+    "probe_scored": 433,
+    "probe_marked": 426,
+    "marked_and_judged_positive": 417
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 4,
+    "share": 0.0548,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "parent": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 13,
+    "share": 0.03,
+    "probe_scored": 433,
+    "probe_marked": 39,
+    "marked_and_judged_positive": 7
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 3,
+    "share": 0.0411,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "seen": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 151,
+    "share": 0.3479,
+    "probe_scored": 433,
+    "probe_marked": 338,
+    "marked_and_judged_positive": 144
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 2,
+    "share": 0.0274,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "qheldout": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 13,
+    "share": 0.03,
+    "probe_scored": 433,
+    "probe_marked": 20,
+    "marked_and_judged_positive": 5
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 6,
+    "share": 0.0822,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  }
+ },
+ "status": "COMPLETE"
+}

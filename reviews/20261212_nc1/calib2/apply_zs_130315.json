@@ -1,0 +1,52 @@
+{
+ "schema": "upb-identity-apply/1",
+ "calibration": "z_vs_s",
+ "calibration_status": "validated",
+ "systems": {
+  "XZS-s1": {
+   "zˤ": {
+    "tokens": 150,
+    "read": 150,
+    "judged_positive": 134,
+    "share": 0.8933,
+    "probe_scored": 150,
+    "probe_marked": 104,
+    "marked_and_judged_positive": 94
+   }
+  },
+  "XZS-s2": {
+   "zˤ": {
+    "tokens": 150,
+    "read": 150,
+    "judged_positive": 78,
+    "share": 0.52,
+    "probe_scored": 150,
+    "probe_marked": 108,
+    "marked_and_judged_positive": 59
+   }
+  },
+  "XZS-s3": {
+   "zˤ": {
+    "tokens": 150,
+    "read": 150,
+    "judged_positive": 88,
+    "share": 0.5867,
+    "probe_scored": 150,
+    "probe_marked": 121,
+    "marked_and_judged_positive": 74
+   }
+  },
+  "flatXZS-s2": {
+   "zˤ": {
+    "tokens": 150,
+    "read": 150,
+    "judged_positive": 146,
+    "share": 0.9733,
+    "probe_scored": 150,
+    "probe_marked": 34,
+    "marked_and_judged_positive": 31
+   }
+  }
+ },
+ "status": "COMPLETE"
+}

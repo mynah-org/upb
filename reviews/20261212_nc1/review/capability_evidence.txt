@@ -1,0 +1,16 @@
+EXISTING EVIDENCE ON THE ANCHOR AS AN ORDINARY TTS MODEL (W2-HYBRID, step 8,000, EMA weights; standard evaluation of 2026-12-10)
+Architecture: Pocket-TTS-style flow language model backbone (24-layer transformer 302.1 M parameters, flow net 9.8 M, conditioner 4.1 M; total backbone 316.0 M) + UPB hybrid phonetic encoder 0.86 M parameters; float32; input = IPA segments -> feature vectors (no text tokenizer at inference); voice prompt 5 s; 12.5 Hz latent frames, cap 240 frames.
+Training of the anchor: 8,000 steps, batch 8, 11,412 rows, languages cs, en, hi, it, sw, xh, yo (7), from the open English 24-layer foundation. Kabyle exists only in separate 1,000-step acquisition arms. rw (Kinyarwanda) is NOT a training language (zero-shot row of the evaluation).
+Phone error rate by free phone recognition (wav2vec2-xlsr-53-espeak-cv-ft), guidance 2, two seeds; "real floor" = the same recogniser on real recordings of the language:
+ language | model PER [95% CI over utterances] | real-speech floor | utterances | generations at the frame cap
+ cs | 0.224 [0.204, 0.268] | 0.207 | 46 | 0
+ en | 0.171 [0.153, 0.203] | 0.202 | 60 | 1
+ hi | 0.524 [0.507, 0.544] | 0.547 | 60 | 1
+ it | 0.191 [0.178, 0.202] | 0.191 | 56 | 0
+ sw | 0.271 [0.244, 0.345] | 0.263 | 42 | 0
+ xh | 0.416 [0.355, 0.473] | 0.366 | 60 | 2
+ yo | 0.441 [0.407, 0.460] | 0.446 | 60 | 19 (0.32)
+ rw (untrained) | 0.351 [0.298, 0.391] | 0.484 (10 utterances) | 20 | 0
+Raw (non-EMA) weights of the same step: similar PER, many more generations at the cap (en 20 of 60, yo 25, xh 8).
+After a 1,000-step Kabyle acquisition every arm's stopping regresses (up to 21 % of generations at the cap), mostly a non-speech tail after complete content.
+NOT MEASURED for this model: naturalness / listening scores, speaker similarity of cloned voices, real-time factor and memory, utterances longer than about 19 s, a matched comparison with the earlier EU14 / AFR7 / Mixed23 phoneme models (different inference stack; no common panel was run).

@@ -1,0 +1,74 @@
+{
+ "schema": "upb-identity-calibration/2",
+ "name": "z_vs_s",
+ "feature": "log posterior ratio",
+ "positive_symbols": [
+  "z"
+ ],
+ "negative_symbols": [
+  "s"
+ ],
+ "positive_tokens": [
+  "z",
+  "zˤ"
+ ],
+ "negative_tokens": [
+  "s",
+  "sˤ"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 126,
+   "neg": 268
+  },
+  "report": {
+   "pos": 122,
+   "neg": 255
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "threshold": 0.8064130419310082,
+ "auc": 0.9983,
+ "positive_judged_positive": 0.9836,
+ "negative_judged_negative": 0.9804,
+ "balanced_accuracy": 0.982,
+ "per_token_report_half": {
+  "s": {
+   "n": 232,
+   "judged_positive": 0.0216
+  },
+  "sˤ": {
+   "n": 23,
+   "judged_positive": 0.0
+  },
+  "z": {
+   "n": 48,
+   "judged_positive": 1.0
+  },
+  "zˤ": {
+   "n": 74,
+   "judged_positive": 0.973
+  }
+ },
+ "pairs": {
+  "z|s": {
+   "auc": 0.9986,
+   "balanced_accuracy": 0.9892,
+   "n": [
+    48,
+    232
+   ]
+  },
+  "zˤ|sˤ": {
+   "auc": 0.9994,
+   "balanced_accuracy": 0.9865,
+   "n": [
+    74,
+    23
+   ]
+  }
+ },
+ "status": "validated",
+ "reasons": []
+}

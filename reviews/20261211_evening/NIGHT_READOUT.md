@@ -847,3 +847,48 @@ comparable across real and generated audio. Consistent with 25.3: a q-like contr
 | NC1 confounds: A and B share pharyngeal vowel backing; no replay-only control; exclusion skews length and speakers; raw against EMA; one seed with an under-estimated noise band; machines | Row skew MEASURED and small (median duration 3.35 s against 3.42 s; 143 of 144 speakers). Readouts and second stages both use raw weights. The others stand as limits; a replay-only arm is added if the trainer allows a donor share of zero (smoke first). |
 | "decoded z 3 of 150" against "0.07" for the {zˤ, ðˤ} holdout | **ACCEPTED: a mislabel.** Decoded z is 10 of 150 (0.07); 3 is "marked AND z". FINDINGS corrected. |
 | Proposed: scale / interaction interventions inside seed 2; encoder / backbone swap with a plain-segment control; encoder-protected second stage; small rehearsal | Swap queued before the review (seeds 2 and 3, plain twins in the same panel). Encoder-protected second stage: added to the cycle (learning rate of the encoder set to zero in stage B, no code change). |
+
+## 27. CORRECTION of sections 25.3 and 25.4: a defect in the calibrated rule (found by the independent deep review; 13:10 UTC)
+
+The two-class rule of section 25.2 had two defects (`reviews/20261212_nc1/review/NEON_DEEP_A.md`, section 5; both
+confirmed in the code and the numbers): (1) a token whose positive AND negative symbols were both below the
+extraction floor got the value 0 and PASSED any threshold below zero — the q rule's threshold was −2.57, so deleted
+and third-sound tokens counted as "q"; (2) a two-class rule cannot see a third sound (a q realised as p passes "q
+rather than k"; a zˤ realised as a voiced non-sibilant passes "z rather than s"). Corrected tool: a token whose
+positive symbol is below the floor is never positive, and a ONE-AGAINST-THE-REST rule (the positive symbol against
+the best of every other symbol in the window) is calibrated the same way. Both validate on real speech,
+speaker-disjoint (q: AUC 0.981, balanced accuracy 0.93; z: 0.995 / 0.97; `reviews/20261212_nc1/calib2/`).
+Sections 25.3 and 25.4 are kept as written; these numbers replace their readings.
+| q panel (434 q, 73 k) | judged q, section 25.3 (defective) | two-class, corrected | **one against the rest** | probe-marked AND judged q (one against the rest) |
+|---|---|---|---|---|
+| real recordings | 419 | 419 | **419 (0.97)** | 417 |
+| parent | 28 | 14 | 13 (0.03) | 7 |
+| **seen arm** | 302 (0.70) | 213 (0.49) | **151 (0.35)** | 144 |
+| q held out | 24 | 9 | 13 (0.03) | 5 |
+| zˤ panel (150): marked AND judged z | two-class (section 25.4) | **one against the rest** | greedy (section 24) |
+|---|---|---|---|
+| real recordings | 135 | **132** | 121 |
+| seen arm, seeds 1 / 2 / 3 | 128 / 115 / 130 | **125 / 113 / 130** | 112 / 100 / 118 |
+| zˤ and sˤ held out, hybrid seeds 1 / 2 / 3 | 94 / 59 / 74 | **94 / 30 / 67** | 80 / 25 / 65 |
+| zˤ and sˤ held out, flat seeds 1 / 2 / 3 | 8 / 31 / 18 | **8 / 31 / 18** | 7 / 26 / 17 |
+| second hybrid parent / relational parent 2, zˤ held out | 100 / 27 | **98 / 16** | 90 / 15 |
+Readings that change:
+- **q in the seen arm**: judged q in 0.35 of the tokens (not 0.70) by the validated one-against-the-rest rule, against
+  0.97 for real speech and 0.03 for the parent and the held-out arm. A partial acquisition: about a third of the
+  tokens are q to the recogniser's posteriors, most of the rest are another sound (greedy p, k, vowels, deletion).
+  Whether the codec limits a generated q is not known (a copy-synthesis control of real q is the missing condition).
+- **Seed replication of the joint holdout**: section 25.4 said the hybrid stays above the flat arm in three seeds.
+  With the rule that can see a third sound, seed 2 is at the flat arm's level (30 against 31), as the greedy decode of
+  section 24 said (25 against 26) and as the spectral audit shows (no sibilant frication). **Section 24's reading
+  stands: read with the base, held-out zˤ is NOT replicated in one of three seeds.** Section 25.4's "correction" was
+  itself wrong and is withdrawn.
+Also accepted from the same review, recorded for the next cycle (not acted on today):
+- the twin-margin term of the objective lets the gradient RAISE the plain twin's error (neither branch is detached;
+  no anchor on the Kabyle plain twin): a code-level cause for k → ɡ and for the weakened h, and for a contrast the
+  pair probe accepts without the target being produced. A corrected term is a new trainer revision (smoke, review,
+  its own stage) — proposed as the first experiment of the next session, not launched;
+- equal norms of the modifier across seeds do not rule out a different DIRECTION of the modifier, of the core or of
+  the language conditioning: the amendment's sentence "a norm overshoot ... is ruled out" stands, "what remains is the
+  context layers or the backbone" was too strong; the swap is re-queued on seeds 1 and 2 (the largest contrast);
+- relational parent 2 with the base required (16 of 150 against its parent's 30) is evidence that a held-out base is
+  not kept when the cores are deranged, stronger than "inconclusive on marking" says.

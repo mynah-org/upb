@@ -16,14 +16,14 @@ done; done
 T=$(date -u +%Y%m%dT%H%M%SZ)
 sys() { local pn=$1 out=""; shift; for ARM in "$@"; do [[ -s "$X/$ARM/id_$pn.jsonl" ]] && out="$out $ARM=$X/$ARM/id_$pn.jsonl"; done; echo "$out"; }
 echo "== zˤ panel: greedy joint"; python3 "$N/joint_table.py" "$O/${TAG}_zx_$T.json" 'zˤ|z,ħ|h|ħ,ðˤ|ð,tˤ|t' real=$I/real.jsonl parent=$I/gen_HYBRID-PE.jsonl seen-s1=$I/gen_HYBRID-A4K.jsonl $(sys zx "$@")
-echo "== zˤ panel: calibrated z against s"; python3 "$N/identity_calib.py" apply "$O/${TAG}_zx_cal_$T.json" "$X/calib/z_s.json" zˤ,z real=$I/real.jsonl parent=$I/gen_HYBRID-PE.jsonl seen-s1=$I/gen_HYBRID-A4K.jsonl $(sys zx "$@")
+echo "== zˤ panel: calibrated z, one against the rest"; python3 "$N/identity_calib.py" apply "$O/${TAG}_zx_cal_$T.json" "$X/calib2/z_rest.json" zˤ,z real=$I/real.jsonl parent=$I/gen_HYBRID-PE.jsonl seen-s1=$I/gen_HYBRID-A4K.jsonl $(sys zx "$@") --one-vs-rest
 echo "== sˤ panel: greedy joint"; python3 "$N/joint_table.py" "$O/${TAG}_sx_$T.json" 'sˤ|s,ħ|h|ħ' real=$I/sx_real.jsonl parent=$I/sx_HYBRID-PE.jsonl seen-s1=$I/sx_HYBRID-A4K.jsonl $(sys sx "$@")
 ls "$X/panels/hx_files.txt" > /dev/null 2>&1 || python3 -c "
 import json,sys
 for x in open(sys.argv[1], encoding='utf-8'):
     if x.strip(): print(json.loads(x)['filename'])" "$X/panels/kab_hx.jsonl" > "$X/panels/hx_files.txt"
 echo "== ħ sub-panel: greedy joint (references restricted to the sub-panel's files)"; python3 "$N/joint_table.py" "$O/${TAG}_hx_$T.json" 'ħ|h|ħ,q|k|q,zˤ|z,ðˤ|ð' real=$I/qx_real.jsonl parent=$I/qx_HYBRID-PE.jsonl seen-s1=$I/qx_HYBRID-A4K.jsonl $(sys hx "$@") --only-files "$X/panels/hx_files.txt"
-echo "== ħ sub-panel: calibrated q against k"; python3 "$N/identity_calib.py" apply "$O/${TAG}_hx_qk_$T.json" "$X/calib/q_k.json" q,k real=$I/qx_real.jsonl parent=$I/qx_HYBRID-PE.jsonl seen-s1=$I/qx_HYBRID-A4K.jsonl $(sys hx "$@") --only-files "$X/panels/hx_files.txt"
+echo "== ħ sub-panel: calibrated q, one against the rest"; python3 "$N/identity_calib.py" apply "$O/${TAG}_hx_qk_$T.json" "$X/calib2/q_rest.json" q,k real=$I/qx_real.jsonl parent=$I/qx_HYBRID-PE.jsonl seen-s1=$I/qx_HYBRID-A4K.jsonl $(sys hx "$@") --one-vs-rest --only-files "$X/panels/hx_files.txt"
 echo "== frames at the cap / items, per generation"
 for ARM in "$@"; do for PN in zx sx hx; do R="$X/$ARM/gen_$PN/results.json"; [[ -s "$R" ]] && python3 - "$R" "$ARM" "$PN" <<'PY'
 import json, sys
