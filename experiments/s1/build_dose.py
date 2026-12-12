@@ -75,8 +75,14 @@ def main() -> int:
             report["subsets"][f"{h:g}h"] = {"status": "NOT_BUILT", "reason": f"needs {n_readers} readers, {len(order)} available"}; continue
         pool = [r for k in order[:n_readers] for r in by[k]]
         kw = dict(speaker_cap_s=CAP_S, exclude=exclude, min_s=MIN_S, max_s=MAX_S)
-        rnd = S.random_matched(pool, h * 3600, a.seed, **kw)
-        cov = S.greedy(pool, h * 3600, weights="rare", **kw)
+        # random arm: one draw PER READER (its own seed), so a reader's rows are the same at every dose and the
+        # subsets are nested by construction; the coverage arm gets the random arm's actual seconds as its budget
+        picked = []
+        for k in order[:n_readers]:
+            picked += S.random_matched(by[k], CAP_S, int(hashlib.sha256(f"{a.seed}:{k}".encode()).hexdigest(), 16) % (2 ** 31), **kw)["rows"]
+        rnd = {"method": "random_per_reader", "rows": picked, "removed_before_selection": S.admissible(pool, exclude, MIN_S, MAX_S)[1], "pool_rows": len(pool),
+               "coverage": S.describe(picked, S.admissible(pool, exclude, MIN_S, MAX_S)[0])}
+        cov = S.greedy(pool, sum(r["duration"] for r in picked), weights="rare", **kw)
         for tag, sel in ((f"R{h:g}", rnd), (f"P{h:g}", cov)):
             subsets[tag] = sel["rows"]
             report["subsets"][tag] = {"method": sel["method"], "removed_before_selection": sel["removed_before_selection"], "pool_rows": sel["pool_rows"], "coverage": sel["coverage"]}
