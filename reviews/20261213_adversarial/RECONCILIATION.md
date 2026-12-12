@@ -74,3 +74,26 @@ and support neither a promotion nor "exposure explains the gap"; the French roun
 The verdicts of cycle NC1 were computed by counts and READ beside the twin and coverage numbers: they are not
 recomputed with the gated tool (no gates were pre-registered for them); from now on no automatic joint verdict is
 used without its gates, and stage 2 of revision 6 and `K0Lb` are read by hand beside real speech (readout 31.4).
+
+## After two verification rounds by the same reviewer (`NEON_VERIFY_FIXES.md`, `NEON_VERIFY_FIXES_2.md`)
+The first verification refused three of five parts; each of its findings was reproduced and applied. One of them
+was a regression of my own first correction: the talker reports an EMPTY list for a folder that declares no
+languages, so the stricter check would have refused every legacy model folder (caught before it was merged).
+| part | second verdict | state now |
+|---|---|---|
+| A — verdict tool | GO WITH CHANGES | changes applied (`1b8a39b`): PATCHED on `main`, not yet used on a real readout |
+| B — transfer helper | GO WITH CHANGES | changes applied (`1b8a39b`): PATCHED on `main`, not deployed |
+| C — launcher | GO WITH CHANGES | changes applied (`1b8a39b`); the default receipt's hashes equal the manifests on both workers (checked 2026-12-12): PATCHED on `main`, not deployed |
+| E — runtime repository | GO WITH CHANGES | changes applied; merged and published: mynah-s2s `main` = `f50d10b` (M-01 in part, M-08, M-09, M-10, M-15, N-6) |
+| D — trainer branch `trainer-rev7` | **NO-GO** | stays a branch that nothing runs |
+**What D still needs before it can be a pinned trainer revision** (the reviewer's list, accepted): (1) quantity
+marks handled after Unicode decomposition (a precomposed short vowel hides its breve) and the pure tests rewritten
+against the REAL segmenter, not a stand-in; (2) exact-length matching on a canonical form, so that a length mark
+before or after a tie bar or a secondary articulation is the same segment; (3) gemination written as a doubled
+segment, within a word or across a boundary: either a corpus-level invariant that is checked, or matching on token
+sequences; (4) an item must parse as a real segment (no punctuation, unknown symbol, dangling tie, lone mark,
+stress); (5) the short-only form recorded as written, a non-object role record refused, tests for the pair parser;
+(6) the torch tests and a 6-step smoke on a worker, the new module in the pinned source list — together with the
+separate logging of the positive and negative stop loss and the pin of the data-preparation code.
+Until then the exclusion of revision 6 is what runs: an unmarked item excludes every length, an item with a length
+mark excludes nothing (ledger D13-14) — no holdout so far used a length-marked item.
