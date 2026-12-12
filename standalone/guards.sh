@@ -103,7 +103,7 @@ PY
 # accepts unambiguous abbreviations), so a trailing --donor-manifest, --out or --step 1000 would pass every guard and
 # then train something else (independent review, 2026-12-13). usage: upb_guard_args "$@"   (the trainer options)
 upb_guard_args() {
-  local a name f; local forbidden=(--parent --model-dir --pocket-root --donor-manifest --donor-dev-manifest --donor-language --replay-manifest --replay-dev-manifest --out)
+  local a name f full; local forbidden=(--parent --model-dir --pocket-root --donor-manifest --donor-dev-manifest --donor-language --replay-manifest --replay-dev-manifest --out)
   for a in "$@"; do
     [[ "$a" == --* ]] || continue
     name=${a%%=*}

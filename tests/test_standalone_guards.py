@@ -305,3 +305,18 @@ def test_case_abbreviations_of_options_the_launcher_reads_are_refused(tmp_path):
         assert rc == 4 and f"abbreviates {full}" in err, (args, err)
     rc, err = launcher(tmp_path, "--steps", "6", "--save-every", "3", env={"UPB_STAGE_ESTIMATE_H": "0.05"})   # the full spelling is not refused by this guard
     assert "abbreviates" not in err
+
+
+# --- verification review of the fixes above (2026-12-13) -----------------------------------------------------------------
+def test_case_the_default_receipt_must_be_for_kabyle_and_is_the_record_copied_into_the_run(tmp_path):
+    rc, err = launcher(tmp_path, "--steps", "1000")                           # builds the fixture
+    rec = tmp_path / "checkout" / "standalone" / "receipts" / "kab_default.json"
+    good = json.loads(rec.read_text())
+    rec.write_text(json.dumps({**good, "language": "ar"}))
+    rc, err = launcher(tmp_path, "--steps", "6", env={"UPB_STAGE_ESTIMATE_H": "0.05"})
+    assert rc == 4 and "language" in err
+    rec.write_text(json.dumps(good))
+    rc, err = launcher(tmp_path, "--steps", "6", "--resume=")
+    assert rc == 4 and "has no checkpoint" in err
+    src = open(os.path.join(ROOT, "standalone", "run_train.sh")).read()       # the copied record is the verified receipt, not the legacy one
+    assert 'cp "${UPB_DONOR_RECEIPT:-$UPB_REPO/standalone/receipts/kab_default.json}" "$RUN/DONOR_RECEIPT.json"' in src
