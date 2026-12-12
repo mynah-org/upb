@@ -6,7 +6,9 @@ set -euo pipefail
 . "$(dirname "$0")/env.sh"
 RUN=${1:?}; PARENT=${2:?}; shift 2
 test -s "$PARENT"; upb_need_free 25
-if [[ -e "$RUN/train/results.json" ]]; then echo "$RUN/train holds a finished run" >&2; exit 6; fi
+RESUME=0; for x in "$@"; do [[ "$x" == --resume || "$x" == --resume=* ]] && RESUME=1; done
+# without --resume a directory that already holds a result is never written again (a stopped run also writes one)
+if (( ! RESUME )) && [[ -e "$RUN/train/results.json" ]]; then echo "$RUN/train holds a finished or stopped run (use --resume to continue it)" >&2; exit 6; fi
 REPLAY=$UPB_STAGE/data/r9pool7s/train.jsonl
 "$UPB_PY" -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))['status']=='ADMITTED' else 1)" "$UPB_STAGE/data/r9pool7s/POOL_ADMISSION.json"
 mkdir -p "$RUN"

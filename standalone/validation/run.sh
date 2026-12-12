@@ -15,7 +15,7 @@ step() {
   case "$STEP" in
     cpu-tests)      cd "$UPB_REPO"; CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" -m pytest tests -q -p no:cacheprovider ;;
     train-straight) bash "$S/run_train.sh" "$V/straight" "$PARENT" "${OPTS[@]}" ;;
-    train-resume)   bash "$S/run_train.sh" "$V/resumed" "$PARENT" "${OPTS[@]}" --stop-at 3
+    train-resume)   [[ -s "$V/resumed/train/checkpoint_000003.pt" ]] || bash "$S/run_train.sh" "$V/resumed" "$PARENT" "${OPTS[@]}" --stop-at 3
                     bash "$S/run_train.sh" "$V/resumed" "$PARENT" "${OPTS[@]}" --resume "$V/resumed/train/checkpoint_000003.pt" ;;
     check-smoke)    CUDA_VISIBLE_DEVICES="" "$UPB_PY" "$HERE/check_smoke.py" "$V/straight/train" "$V/resumed/train" "$PARENT" "$V/check_smoke.json" ;;
     eval-existing)  head -n 12 "$PREV/eval_manifest.jsonl" > "$V/panel12.jsonl"
