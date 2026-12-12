@@ -9,6 +9,7 @@
 #   score   ARM PANEL_NAME                       probe scoring of a generation directory already under ARM
 #   retain  ARM                                  snapshot + removal of the full checkpoint, generated audio to FLAC
 #   chimera ARM BACKBONE_CKPT ENCODER_CKPT       diagnostic file ARM/chimera.pt (experiments/r9/next/derive_chimera.py)
+#   modscale ARM CKPT ROW SCALE                  diagnostic file ARM/chimera.pt with one modifier vector scaled
 #   cleanup ARM                                  remove the weight files under ARM (their names and sizes are recorded)
 # Everything is written under $UPB_RUNTIME/exp/nc1/ARM. RESULT.json gets status COMPLETE or FAILED.
 set -uo pipefail
@@ -37,6 +38,8 @@ step() {
             for g in "$D"/gen_*; do [[ -d "$g" && ! -e "$g/flac_manifest.json" ]] && "$UPB_PY" "$S/audio_to_flac.py" "$g" --remove-wav; done ;;
     chimera) ARM=$1; BB=$2; ENC=$3; mkdir -p "$X/$ARM"    # diagnostic: backbone of one arm, encoder of another (CPU)
             CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_chimera.py" "$BB" "$ENC" "$X/$ARM/chimera.pt" ;;
+    modscale) ARM=$1; CK=$2; ROW=$3; SC=$4; mkdir -p "$X/$ARM"   # diagnostic: one modifier vector scaled (CPU)
+            CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_modscale.py" "$CK" "$X/$ARM/chimera.pt" "$ROW" "$SC" ;;
     cleanup) ARM=$1; "$UPB_PY" "$S/validation/cleanup.py" "$X/$ARM" "$X/$ARM/cleanup.json" ;;
     *) echo "unknown step $STEP" >&2; return 2 ;;
   esac
