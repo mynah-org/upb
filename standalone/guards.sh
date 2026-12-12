@@ -1,7 +1,7 @@
 # Sourced by every standalone GPU launcher AFTER env.sh. A launcher cannot run without them:
 #   upb_guard_budget RECORD_DIR   needs UPB_STAGE_ESTIMATE_H (GPU-hours of the stage about to start); runs
 #                                 standalone/budget.py; a refusal stops the launcher (exit 4)
-#   upb_guard_gate RECORD_DIR STEPS   a training of more than UPB_SMOKE_MAX_STEPS (10) steps needs UPB_GATE_RESULT:
+#   upb_guard_gate RECORD_DIR STEPS   a training of more than 10 steps (UPB_SMOKE_CAP, fixed below) needs UPB_GATE_RESULT:
 #                                 the output of `audit_ledger.py gate` for its stage — status COMPLETE, made from the
 #                                 ledger file configured as UPB_LEDGER (same sha256), with evidence checked, at most
 #                                 24 hours old, and for a stage whose trainer revision (pinned source list) equals
@@ -9,7 +9,7 @@
 upb_guard_budget() {
   local d="$1"; mkdir -p "$d"
   if [[ -z "${UPB_STAGE_ESTIMATE_H:-}" ]]; then echo "refused: UPB_STAGE_ESTIMATE_H is not set (GPU-hours of this stage, for the budget guard)" >&2; return 4; fi
-  "$UPB_PY" "$UPB_REPO/standalone/budget.py" "$UPB_STAGE_ESTIMATE_H" "$d/budget_guard.$(date -u +%Y%m%dT%H%M%SZ).json" > "$d/budget_guard.last.log" 2>&1 \
+  "$UPB_PY" "$UPB_REPO/standalone/budget.py" "$UPB_STAGE_ESTIMATE_H" "$d/budget_guard.$(date -u +%Y%m%dT%H%M%SZ).$$.json" > "$d/budget_guard.last.log" 2>&1 \
     || { echo "refused by the budget guard (see $d/budget_guard.last.log)" >&2; tail -5 "$d/budget_guard.last.log" >&2; return 4; }
 }
 # The step count of a bounded smoke is FIXED here (10): it is not read from the environment, so a caller cannot
@@ -70,7 +70,7 @@ PY
 # usage: upb_guard_donor MANIFEST RECEIPT.json OUT_DIR
 upb_guard_donor() {      # MANIFEST RECEIPT OUT_DIR [DEV_MANIFEST LANGUAGE]
   local man="$1" rec="$2" d="$3"; mkdir -p "$d"
-  UPB_GUARD_DONOR_DEV="${4:-}" UPB_GUARD_DONOR_LANG="${5:-}" "${UPB_PY:-python3}" - "$man" "$rec" "$d/donor_receipt.$(date -u +%Y%m%dT%H%M%SZ).txt" <<'PY' || { echo "refused: the donor manifest has no valid receipt (UPB_DONOR_RECEIPT: manifest_sha256, source, licence)" >&2; return 4; }
+  UPB_GUARD_DONOR_DEV="${4:-}" UPB_GUARD_DONOR_LANG="${5:-}" "${UPB_PY:-python3}" - "$man" "$rec" "$d/donor_receipt.$(date -u +%Y%m%dT%H%M%SZ).$$.txt" <<'PY' || { echo "refused: the donor manifest has no valid receipt (UPB_DONOR_RECEIPT: manifest_sha256, source, licence)" >&2; return 4; }
 import hashlib, json, os, sys
 man, rec, out = sys.argv[1:4]
 try:
@@ -81,16 +81,21 @@ bad = [k for k in ("source", "licence") if not str(r.get(k) or "").strip()]
 if r.get("manifest_sha256") != sha:
     bad.append("manifest_sha256 (the receipt is for another file)")
 dev, lang = os.environ.get("UPB_GUARD_DONOR_DEV", ""), os.environ.get("UPB_GUARD_DONOR_LANG", "")
-if dev:                                            # the development manifest and the language belong to the receipt too
-    if r.get("dev_manifest_sha256") != hashlib.sha256(open(dev, "rb").read()).hexdigest():
+dev_sha = None
+if dev:                                            # the development manifest belongs to the receipt too
+    try:
+        dev_sha = hashlib.sha256(open(dev, "rb").read()).hexdigest()
+    except OSError as exc:
+        bad.append(f"dev manifest not readable ({type(exc).__name__})")
+    if dev_sha is not None and r.get("dev_manifest_sha256") != dev_sha:
         bad.append("dev_manifest_sha256 (the receipt does not cover this development manifest)")
-    if r.get("language") != lang:
-        bad.append(f"language (the receipt is for {r.get('language')!r}, the run asks for {lang!r})")
+if lang and r.get("language") != lang:             # checked on its own: a call without a development manifest still names a language
+    bad.append(f"language (the receipt is for {r.get('language')!r}, the run asks for {lang!r})")
 if str(r.get("licence_status", "")).upper() not in ("VERIFIED", "RECORDED"):
     bad.append("licence_status (VERIFIED or RECORDED)")
 if bad:
     print(f"donor receipt refused: {bad}", file=sys.stderr); sys.exit(4)
-open(out, "w").write(f"donor manifest {man} sha256 {sha}: {r['source']} | {r['licence']} | {r['licence_status']}\n")
+open(out, "w").write(f"donor manifest {man} sha256 {sha}: {r['source']} | {r['licence']} | {r['licence_status']} | dev manifest sha256 {dev_sha} | language {lang or None}\n")
 PY
 }
 

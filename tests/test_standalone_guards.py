@@ -212,3 +212,58 @@ def test_case_the_launcher_itself_refuses_overrides_overflow_and_partial_donor_s
     before = sorted(os.listdir(tmp_path / "run"))
     rc, err = launcher(tmp_path, "--steps", "6")
     assert rc == 6 and "finished or stopped run" in err and sorted(os.listdir(tmp_path / "run")) == before      # nothing written into a finished run
+
+
+# --- third independent review of 2026-12-13 -------------------------------------------------------------------------
+def test_case_the_language_of_the_receipt_is_checked_without_a_development_manifest(tmp_path):
+    """The language check was nested under the development-manifest check: a call without one skipped it."""
+    man = tmp_path / "R1.jsonl"; man.write_text('{"filename": "fr__x"}\n')
+    rec = tmp_path / "receipt.json"
+    rec.write_text(json.dumps({"manifest_sha256": hashlib.sha256(man.read_bytes()).hexdigest(), "language": "fr", "source": "S", "licence": "CC BY 4.0", "licence_status": "VERIFIED"}))
+    assert run_donor(tmp_path, man, rec, "", "fr")[0] == 0                                    # VERIFIED is an accepted status too
+    rc, err = run_donor(tmp_path, man, rec, "", "xx")
+    assert rc != 0 and "language" in err
+    rc, err = run_donor(tmp_path, man, rec, tmp_path / "absent_dev.jsonl", "fr")              # a development manifest that is not there
+    assert rc != 0 and "dev manifest not readable" in err and "Traceback" not in err
+
+
+def test_case_the_donor_record_names_what_was_checked(tmp_path):
+    man = tmp_path / "R1.jsonl"; man.write_text('{"filename": "fr__x"}\n')
+    dev = tmp_path / "dev.jsonl"; dev.write_text('{"filename": "fr__d"}\n')
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+    rec = tmp_path / "receipt.json"
+    rec.write_text(json.dumps({"manifest_sha256": sha(man), "dev_manifest_sha256": sha(dev), "language": "fr", "source": "S", "licence": "CC BY 4.0", "licence_status": "RECORDED"}))
+    d = tmp_path / "records"
+    r = subprocess.run(["bash", "-c", f'. "{ROOT}/standalone/guards.sh"; upb_guard_donor "{man}" "{rec}" "{d}" "{dev}" fr'], env={**os.environ, "UPB_PY": sys.executable}, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    (out,) = list(d.iterdir())
+    text = out.read_text()
+    assert sha(man) in text and sha(dev) in text and "language fr" in text and "CC BY 4.0" in text
+
+
+def test_case_the_launcher_calls_the_donor_guard_before_gate_and_budget_and_reads_steps_with_an_equals_sign(tmp_path):
+    """Mutations the earlier tests let live: removing the donor guard call, the budget guard call, or the
+    `--steps=N` form from run_train.sh."""
+    man = tmp_path / "R1.jsonl"; man.write_text('{"filename": "fr__x"}\n')
+    dev = tmp_path / "dev.jsonl"; dev.write_text('{"filename": "fr__d"}\n')
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+    rec = tmp_path / "receipt.json"
+    donor = {"UPB_DONOR_MANIFEST": str(man), "UPB_DONOR_DEV_MANIFEST": str(dev), "UPB_DONOR_LANGUAGE": "fr"}
+    rc, err = launcher(tmp_path, "--steps", "6", env={**donor, "UPB_STAGE_ESTIMATE_H": "0.05"})                   # no receipt variable at all
+    assert rc == 4 and "go together" in err
+    rec.write_text(json.dumps({"manifest_sha256": sha(man), "dev_manifest_sha256": sha(dev), "language": "de", "source": "S", "licence": "CC BY 4.0", "licence_status": "RECORDED"}))
+    rc, err = launcher(tmp_path, "--steps", "6", env={**donor, "UPB_DONOR_RECEIPT": str(rec), "UPB_STAGE_ESTIMATE_H": "0.05"})
+    assert rc == 4 and "no valid receipt" in err and "language" in err                                          # a smoke: only the donor guard can refuse it
+    guards = tmp_path / "run" / "guards"
+    assert not guards.exists() or not [f for f in os.listdir(guards) if f.startswith(("gate", "budget"))]       # refused before gate and budget wrote anything
+    rc, err = launcher(tmp_path, "--steps=1000")                                                                 # the equals form is a real training too
+    assert rc == 4 and ("must name its stage" in err or "needs a passing ledger gate" in err)
+    if subprocess.run(["df", "--output=avail", "-BG", "/"], capture_output=True).returncode == 0:               # the free-space check before it needs GNU df (the workers have it)
+        rc, err = launcher(tmp_path, "--steps", "6")                                                             # a smoke with no stage estimate: the budget guard refuses
+        assert rc == 4 and "UPB_STAGE_ESTIMATE_H is not set" in err
+
+
+def test_case_every_option_the_launcher_sets_is_forbidden_to_the_caller(tmp_path):
+    for opt in ("--pocket-root", "--donor-dev-manifest", "--replay-dev-manifest"):
+        rc, err = launcher(tmp_path, "--steps", "6", opt, "/elsewhere")
+        assert rc == 4 and "set by the launcher" in err, opt
