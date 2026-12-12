@@ -80,3 +80,17 @@ The lifecycle tool's prune step on the group's manifest: it refuses a file that 
 live queue entry or a new record names, a protected path; it writes what it removed, with sizes, and the sha256 of
 every file that has an index. Destructive-operation tests run in isolated directories; the prune step and this
 manifest tool still need their independent review before the first real removal.
+
+## Operation 6 (held): the 13 differing audio files, explained (2026-12-12 07:50 UTC)
+Both variants of each file were put side by side (machine 2's 13 files copied to
+`~/storage_audit_20261212/variants_m2/` on machine 1; nothing overwritten). In ALL 13 the two files have the same
+size and modification time and differ in exactly 5 bytes, at the same offsets: bytes 4-6 and 40-41 of the file — the
+two length fields of the WAV header (RIFF chunk size, data chunk size). On machine 1 those fields are ZERO; on
+machine 2 they hold the lengths. Every audio sample is identical.
+Reading: the copy to machine 1 took these 13 files while their writer had not yet gone back to fill in the header
+(a streaming WAV writer finalises the lengths at close). **Machine 2 holds the complete files; machine 1's copies are
+the same audio with an unfinalised header.** No evidence is lost on either side; the copy on machine 1 is a faithful
+copy of everything except those 65 header bytes, plus 9 temporary files that machine 2 never had.
+Still held, as decided: the copy is not removed. For it to count as a verified second copy the 13 headers would have
+to be taken from machine 2 (a change inside the protected archive: not done without a decision), or the external
+disk verified against machine 2's manifest (`docs/storage.md`, "Verifying a copy").
