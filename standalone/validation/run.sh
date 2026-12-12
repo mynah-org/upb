@@ -32,8 +32,9 @@ step() {
                     CUDA_VISIBLE_DEVICES="" "$UPB_PY" "$UPB_REPO/tools/storage/make_snapshot.py" verify "$C" "$V/snapshot.pt"
                     head -n 4 "$V/panel12.jsonl" > "$V/panel4.jsonl"
                     aside "$V/gen_full"; aside "$V/gen_snapshot"
-                    bash "$S/run_generate.sh" "$V/gen_full" "$C" "$V/panel4.jsonl" "$CFG"
-                    bash "$S/run_generate.sh" "$V/gen_snapshot" "$V/snapshot.pt" "$V/panel4.jsonl" "$CFG"
+                    # the smoke was trained by THIS checkout: its checkpoint records this commit's encoder
+                    UPB_EVAL_UPBN_REV=$(upb_commit) bash "$S/run_generate.sh" "$V/gen_full" "$C" "$V/panel4.jsonl" "$CFG"
+                    UPB_EVAL_UPBN_REV=$(upb_commit) bash "$S/run_generate.sh" "$V/gen_snapshot" "$V/snapshot.pt" "$V/panel4.jsonl" "$CFG"
                     "$UPB_PY" "$HERE/compare_audio.py" "$V/gen_snapshot" "$V/gen_full" "$V/parity_snapshot.json" --require-identical ;;
     cleanup)        "$UPB_PY" "$HERE/cleanup.py" "$V" "$V/cleanup.json" ;;
     *) echo "unknown step $STEP" >&2; return 2 ;;
