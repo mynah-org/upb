@@ -238,24 +238,8 @@ def summarise(files: list[dict]) -> dict:
     return out
 
 
-def main(argv: list[str]) -> int:
-    if len(argv) < 3:
-        print(__doc__, file=sys.stderr); return 2
-    out_p, fams, roots, min_mb, i, keep = argv[0], [], [], 20.0, 1, []
-    while i < len(argv):
-        if argv[i] == "--family":
-            name, d = argv[i + 1].split("=", 1); fams.append((name, os.path.abspath(os.path.expanduser(d))))
-        elif argv[i] == "--refs":
-            roots.append(os.path.abspath(os.path.expanduser(argv[i + 1])))
-        elif argv[i] == "--milestones":                     # JSON {"milestones": [{"path": ENDING, "why": TEXT}, ...]}
-            keep = [m["path"] for m in json.load(open(argv[i + 1], encoding="utf-8"))["milestones"]]
-        elif argv[i] == "--min-mb":
-            min_mb = float(argv[i + 1])
-        else:
-            print(__doc__, file=sys.stderr); return 2
-        i += 2
-    if os.path.exists(out_p) or not fams or not roots:
-        print("the output exists, or no family / reference root given", file=sys.stderr); return 2
+def build(fams: list[tuple[str, str]], roots: list[str], keep: list[str], min_mb: float, milestones_file: str | None = None) -> dict:
+    """The manifest body for the given families, reference roots, milestone endings and size floor."""
     import platform
     refs, notes = references(roots)
     targets = set(notes["link_targets"])
@@ -263,15 +247,53 @@ def main(argv: list[str]) -> int:
     for name, d in fams:
         scanned[name], t = weights_under(d, int(min_mb * 2**20))
         targets |= t
-    body = {"schema": "upb-family-manifest/3", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "host": platform.node(), "reference_roots": roots, "mentions": len(refs),
+    body = {"schema": "upb-family-manifest/4", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "host": platform.node(), "reference_roots": roots, "min_mb": min_mb, "mentions": len(refs),
             "records_left_out_as_storage_listings": notes["inventories"], "records_too_large_or_unreadable": notes["too_large"],
-            "linked_directories_not_walked": notes["linked_directories_not_walked"], "unreadable_directories": notes["unreadable_directories"], "symlink_targets": len(targets), "milestones": keep, "families": {}}
+            "linked_directories_not_walked": notes["linked_directories_not_walked"], "unreadable_directories": notes["unreadable_directories"], "symlink_targets": len(targets), "milestones": keep, "milestones_file": milestones_file, "families": {}}
     matched = set()
     for name, d in fams:
         files = decide(scanned[name], refs, keep, targets)
         matched |= {m for m in keep for f in files if f["path"].endswith("/" + m.strip("/"))}
         body["families"][name] = {"root": d, "summary": summarise(files), "files": files}
     body["milestones_without_a_file"] = sorted(set(keep) - matched)
+    return body
+
+
+def current_decisions(manifest: dict, families: list[str]) -> dict:
+    """{path: (decision, reason)} recomputed NOW from the manifest's own inputs (same families, reference roots,
+    milestone endings, size floor) — for the removal step, which must not act on a dependency picture that a record,
+    a link or a milestone written since has changed."""
+    fams = [(n, manifest["families"][n]["root"]) for n in families]
+    keep = list(manifest.get("milestones") or [])
+    mf = manifest.get("milestones_file")
+    if mf and os.path.exists(mf):                            # milestones added to the file since the manifest count too
+        keep = sorted(set(keep) | {m["path"] for m in json.load(open(mf, encoding="utf-8"))["milestones"]})
+    body = build(fams, list(manifest["reference_roots"]), keep, float(manifest.get("min_mb", 20.0)), mf)
+    return {f["path"]: (f["decision"], f["reason"]) for n in families for f in body["families"][n]["files"]}
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) < 3:
+        print(__doc__, file=sys.stderr); return 2
+    out_p, fams, roots, min_mb, i, keep, mfile = argv[0], [], [], 20.0, 1, [], None
+    while i < len(argv):
+        if argv[i] == "--family":
+            name, d = argv[i + 1].split("=", 1); fams.append((name, os.path.abspath(os.path.expanduser(d))))
+        elif argv[i] == "--refs":
+            roots.append(os.path.abspath(os.path.expanduser(argv[i + 1])))
+        elif argv[i] == "--milestones":                     # JSON {"milestones": [{"path": ENDING, "why": TEXT}, ...]}
+            mfile = os.path.abspath(os.path.expanduser(argv[i + 1]))
+            keep = [m["path"] for m in json.load(open(mfile, encoding="utf-8"))["milestones"]]
+        elif argv[i] == "--min-mb":
+            min_mb = float(argv[i + 1])
+        else:
+            print(__doc__, file=sys.stderr); return 2
+        i += 2
+    if os.path.exists(out_p) or not fams or not roots:
+        print("the output exists, or no family / reference root given", file=sys.stderr); return 2
+    body = build(fams, roots, keep, min_mb, mfile)
+    notes = {"inventories": body["records_left_out_as_storage_listings"], "too_large": body["records_too_large_or_unreadable"],
+             "linked_directories_not_walked": body["linked_directories_not_walked"], "unreadable_directories": body["unreadable_directories"]}
     with open(out_p + ".tmp", "w", encoding="utf-8") as f:
         json.dump(body, f, indent=1)
     os.replace(out_p + ".tmp", out_p)

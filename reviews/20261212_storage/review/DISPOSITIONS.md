@@ -83,3 +83,13 @@ the command line's journal-failure exit code has no test). Residual risks stated
 owner. The review saw the code BEFORE the last four changes made for Codex's points (a run with an incomplete
 checkpoint kept whole, linked records, unreadable directories, any journal failure fatal): a final round by both
 reviewers on the current code follows.
+
+## Final round on the same code: Neon high GO (no blocker, no major; four minor); Codex Luna max NO-GO (two majors) — both majors closed
+
+| Luna major | checked | disposition |
+|---|---|---|
+| the retention picture can be stale: a record, a link or a milestone written after the dry run keeps a file that the approved set still holds | correct | PATCHED: at execution the decisions are RECOMPUTED from the manifest's own inputs (families, reference roots, the milestone file as it is now); if any file of the approved set is no longer removable the WHOLE run is refused before anything is touched. Tests: a late record, link, milestone and hardlink |
+| between the last check and the unlink another process can put a different file under the name | correct | PATCHED: the file is renamed atomically to a private name inside its held directory, the renamed inode is compared with the one that was hashed, and only then unlinked; otherwise it is renamed back. The final checks and the removal of each file run under the queue files' own locks; a busy lock skips the file. The directory is synced after the unlink. Tests: a replacement at the last instant is restored; a held queue lock removes nothing |
+
+Neon's four minor points (all conservative or about an untested exit code) are recorded as accepted for the first
+execution. A last round by both reviewers on this code follows.

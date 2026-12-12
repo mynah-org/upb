@@ -204,7 +204,7 @@ def test_a_documented_milestone_is_kept_and_an_unmatched_one_is_reported(tmp_pat
     assert M.main(args) == 0 and M.main(args) == 2                                           # the output is never overwritten
     body = json.loads(out.read_text())
     assert body["families"]["f"]["summary"]["by_decision"]["KEEP:milestone"]["files"] == 1 and body["milestones_without_a_file"] == ["recipe_eu/s9/run/checkpoint_00015000.pt"]
-    assert body["schema"] == "upb-family-manifest/3" and body["host"] and all("mtime_ns" in f for f in body["families"]["f"]["files"])
+    assert body["schema"] == "upb-family-manifest/4" and body["milestones_file"] == str(ms) and body["host"] and all("mtime_ns" in f for f in body["families"]["f"]["files"])
     assert M.main([str(tmp_path / "x.json")]) == 2
 
 

@@ -129,6 +129,13 @@ def test_every_stop_condition_stops_the_removal(tmp_path, case, monkeypatch):
         os.rename(fam / "a", tmp / "elsewhere"); os.symlink(tmp / "elsewhere", fam / "a"); why = "a symbolic link in its path"
     dry, signed = approve(man, auth, q, prot, is_open)
     assert any(s["path"] == str(target) and s["why"] == why for s in dry["skipped"]), dry["skipped"][:3]
+    if case in ("same_size_rewrite", "other_size"):
+        # a rewritten checkpoint changes what its run's end is (it is now the newest, or a stub): the recomputed
+        # decisions differ from the approved ones and the WHOLE run is refused — a new manifest is needed
+        with pytest.raises(SystemExit):
+            L.prune_manifest(str(man), signed, prot, [str(q)], execute=True, is_open=is_open, journal=str(tmp / "j.jsonl"))
+        assert target.read_bytes() != content and len(names(fam)) == 11
+        return
     rep = L.prune_manifest(str(man), signed, prot, [str(q)], execute=True, is_open=is_open, journal=str(tmp / "j.jsonl"))
     assert os.path.lexists(target) and str(target) not in [r["path"] for r in rep["removed"]]
     if case in ("same_size_rewrite", "other_size"):
@@ -222,7 +229,8 @@ def test_a_run_named_by_two_components_is_live(tmp_path):
     assert L.named_live("/home/u/stage/r9/runs/W2-foo/checkpoint_000500.pt", "bash go.sh $STAGE/runs/W2-foo") and not L.named_live("/home/u/stage/r9/runs/W2-foo/checkpoint_000500.pt", "bash go.sh $STAGE/runs/W2-foo2")
 
 
-@pytest.mark.parametrize("fail_at,removed", [(6, 2), (5, 2), (2, 0), (1, 0)])     # 6: the third file's tombstone; 5: the "removed" line of the second; 2: the first tombstone; 1: the start line
+# sync calls: 1 start; then per file: tombstone, directory, "removed" line. 2 = the first tombstone, 4 = the first "removed" line, 5 = the second tombstone, 6 = the second directory sync
+@pytest.mark.parametrize("fail_at,removed", [(1, 0), (2, 0), (4, 1), (5, 1), (6, 2)])
 def test_a_journal_that_cannot_be_written_stops_the_run_and_the_report_still_says_what_went(tmp_path, monkeypatch, fail_at, removed):
     fam, man, q, auth, tmp = setup(tmp_path)
     _, signed = approve(man, auth, q)
@@ -238,6 +246,68 @@ def test_a_journal_that_cannot_be_written_stops_the_run_and_the_report_still_say
     monkeypatch.undo()
     assert rep["journal_failed"] and len(rep["removed"]) == removed and len(names(fam)) == 11 - removed   # nothing is removed without its tombstone, and the run stopped at once
     assert all(not os.path.exists(r["path"]) for r in rep["removed"])
+
+
+@pytest.mark.parametrize("late", ["record", "symlink", "milestone", "hardlink_elsewhere"])
+def test_a_dependency_that_appears_after_the_dry_run_refuses_the_whole_execution(tmp_path, late):
+    """Final review: the approved set is checked against the records, links and milestones AS THEY ARE at execution."""
+    ms = None
+
+    def extra(fam, tmp):
+        nonlocal ms
+        ms = tmp / "milestones.json"; ms.write_text(json.dumps({"milestones": []}))
+    fam, man, q, auth, tmp = setup(tmp_path, extra)
+    body = json.loads(man.read_text()); body["milestones_file"] = str(ms); man.write_text(json.dumps(body))
+    auth = {**auth, "manifest_sha256": hashlib.sha256(man.read_bytes()).hexdigest()}
+    target = fam / "a" / "run" / "checkpoint_00000500.pt"
+    _, signed = approve(man, auth, q)
+    if late == "record":
+        (tmp / "records" / "child.yaml").write_text(f"init: {target}\n")
+    elif late == "symlink":
+        os.symlink(target, tmp / "records" / "selected.pt")
+    elif late == "milestone":
+        ms.write_text(json.dumps({"milestones": [{"path": "a/run/checkpoint_00000500.pt", "why": "found in the training record"}]}))
+    elif late == "hardlink_elsewhere":
+        os.link(target, tmp / "frozen.pt")
+    before = names(fam)
+    with pytest.raises(SystemExit):
+        L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    assert names(fam) == before and not os.path.exists(tmp / "j.jsonl")
+
+
+def test_a_file_put_under_the_name_at_the_last_instant_is_restored_not_removed(tmp_path, monkeypatch):
+    """Final review: between the last check and the removal another process replaces the file under the same name."""
+    fam, man, q, auth, tmp = setup(tmp_path)
+    target = fam / "a" / "run" / "checkpoint_00000500.pt"
+    _, signed = approve(man, auth, q)
+    real_rename, done = os.rename, {"n": 0}
+
+    def rename(src, dst, *a, **k):
+        if str(src) == target.name and not done["n"]:           # just before OUR rename: the name now holds another file (a published model, say)
+            done["n"] = 1
+            target.unlink(); target.write_bytes(b"a new, precious file under the old name")
+        return real_rename(src, dst, *a, **k)
+    monkeypatch.setattr(L.os, "rename", rename)
+    rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    monkeypatch.undo()
+    assert target.read_bytes() == b"a new, precious file under the old name"
+    assert str(target) not in [r["path"] for r in rep["removed"]] and any(s["path"] == str(target) and "restored" in s["why"] for s in rep["skipped"])
+    assert not list(fam.rglob("*.removing")) and len(rep["removed"]) == 5
+
+
+def test_the_queue_locks_are_held_for_each_removal_and_a_busy_lock_skips_the_file(tmp_path):
+    import fcntl
+    fam, man, q, auth, tmp = setup(tmp_path)
+    _, signed = approve(man, auth, q)
+    held = os.open(str(q) + ".lock", os.O_RDWR | os.O_CREAT)
+    fcntl.flock(held, fcntl.LOCK_EX)
+    orig = L._QueueLocks.__init__
+    L._QueueLocks.__init__ = lambda self, qf, wait_s=30.0: orig(self, qf, 0.3)
+    try:
+        rep = L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=str(tmp / "j.jsonl"))
+    finally:
+        L._QueueLocks.__init__ = orig; os.close(held)
+    assert not rep["removed"] and len(names(fam)) == 11 and all("queue lock busy" in s["why"] for s in rep["skipped"])
 
 
 def test_an_error_on_one_file_is_recorded_and_the_journal_keeps_what_was_removed_before_it(tmp_path):
