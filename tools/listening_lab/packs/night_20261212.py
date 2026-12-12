@@ -85,7 +85,7 @@ def main(out):
     cases = []
 
     def case(r, panel, pair, note, why):
-        return {"schema": "upb-lab-case/1", "id": f"kab-{panel}-{r['filename']}", "version": 1, "language": "kab", "kind": "contrast", "category": "held_out_segment" if panel == "xz2" else "intervention",
+        return {"schema": "upb-lab-case/1", "id": f"kab-{panel}-{r['filename']}", "version": 1, "language": "kab", "kind": "contrast", "category": "held_out_segment" if panel == "xz2" else "acquired",
                 "panel": panel, "text": r.get("text", ""), "ipa": r["ipa"], "source": {"filename": r["filename"], "audio": r["audio"]},
                 "prompt": {"audio": r["prompt_audio"], **({"ipa": r["prompt_ipa"]} if r.get("prompt_ipa") else {})},
                 "reference": {**CV, "path": r["audio"], "dialect": "Kabyle (Common Voice)", "expected_pronunciation": r["ipa"], "note_fragment": "the target recording may be a cut of a longer sentence"},
