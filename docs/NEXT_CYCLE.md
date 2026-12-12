@@ -166,7 +166,7 @@ modifier, which puts a held-out zˤ close to the trained ðˤ — consistent wit
 hypothesis and a candidate cause of base fragility (HYPOTHESIS).
 Budget at 12:50 UTC: planned total of the cycle about 6.3 GPU-hours of the 11.0 available.
 
-## Amendment of 14:35 UTC: second acquisition seed (written after the readouts of A, B, A→B, B→A; before any of the new arms)
+## Amendment of 14:22 UTC: second acquisition seed (written after the readouts of A, B, A→B, B→A; before any of the new arms)
 First readouts (seed 20261209; joint zˤ = marked AND decoded z, of 150): A-only 110, B-only 5, A→B 89 (rule 4:
 PARTIAL), B→A 116. The order difference (27) is larger than the spread of the seen seeds (18), but every new arm
 has ONE seed — the limit stated above. Machine 2 finished its chain, so the four arms are repeated there with seed
@@ -180,7 +180,7 @@ Rules (the same thresholds, fixed here):
   recall − false alarm 0.70 against the 0.40 ceiling), so the ħ|h probe margin does not separate "has B" from "has
   not". B's numbers are reported, labelled UNSUPPORTED.
 
-## Amendment of 15:40 UTC: diagnostic weight merge of A-only and B-only (owner's GO of 2026-12-12)
+## Amendment of 15:10 UTC: diagnostic weight merge of A-only and B-only (owner's GO of 2026-12-12)
 One isolated experiment, NOT a consolidation method; the sources are only read and the merged files are diagnostic
 (`experiments/r9/next/derive_merge.py`: never continued, never released). Written before the merged files exist.
 - **Files**: `MERGE100` = P + (A − P) + (B − P) and `MERGE050` = P + 0.5 · ((A − P) + (B − P)), raw and EMA
