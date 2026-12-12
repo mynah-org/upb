@@ -119,15 +119,15 @@ claimed about it.
 - **The revision-5 twin term destroys the plain twin** when the pair is trained from a model where the margin is
   not met and the encoder is trained: plain h decoded h 0-1 of 31 against 17 (parent) and 22 (real) (section 29.2;
   ledger D12-16).
-- **Without the repulsive gradient the plain twin survives** (revision 6, one seed, section 30.1): plain h 20 and
-  23 of 31. With the twin only detached, q is acquired MORE than with the old term (0.72 against 0.41 of 434) and
-  leaks onto plain k (29 of 73 judged q; bar 4, real speech 4); with the local anchor added, plain k is kept (58 of
-  73 decoded k) and the leak is 7 of 73, at the cost of acquisition (0.316, 2 tokens under the bar). No arm meets
-  all four pre-written rules. Mechanism: HYPOTHESIS.
+- **Revision 6, stage 1 (one seed; sections 30.1 and 30.4)**: with the twin detached and local frames, plain h
+  survives (20 and 23 of 31 against 0) — the two changes are not separated. Plain k does NOT survive in the
+  detached arm (decoded k 39 of 73, judged q 29 of 73); with the local anchor it does (58, 7). Counting the false
+  alarm, neither arm separates q from k better than revision 5 (d' 0.85 and 0.83 against 1.71): the anchor moves
+  the operating point, not the separation. No arm meets the four pre-written rules. Mechanism: HYPOTHESIS.
 - **Plain supervised Kabyle, no twin term, two seeds** (`K0`, `K0b`; sections 29.5, 30.3): the emphatics are
   PARTIAL in both (joint zˤ 85, 72 against 100-118 with the term): the base is as good, the marking is short; plain
-  twins PRESERVED in both; q 0.23 and 0.26 of 110 (parent 0.02). The heavy stopping regression of the first seed
-  on the Kabyle panels (33 of 146 at the cap) is NOT replicated (3 of 146).
+  twins PRESERVED in both; q 0.23 and 0.26 of 110 (parent 0.02; the twin-term arm 0.36). The heavy stopping
+  regression of the first seed on the Kabyle panels (33 of 146 at the cap) is not replicated in the second (3).
 - **A weight merge of two single-capability arms is not a consolidation** (diagnostic; section 29.3): the full sum
   loses both plain twins and degrades the parent languages.
 - **Parent languages**: no calibrated language (cs, en, it, sw) degraded by any arm read so far; **stopping
