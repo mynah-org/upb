@@ -378,6 +378,20 @@ def manifest_of(root: str) -> dict:
     return {"files": files, "links": links, "dirs": sorted(dirs)}
 
 
+def compare_manifests(a: dict, b: dict) -> dict:
+    """Does copy B hold everything of tree A? Files are matched by relative path; equal = same size AND same sha256.
+    COMPLETE only when no file of A is missing or different in B (files only B has are reported, not an error).
+    A manifest without hashes proves nothing: an entry without sha256 on either side counts as different."""
+    fa, fb = {f["path"]: f for f in a["files"]}, {f["path"]: f for f in b["files"]}
+    missing = sorted(p for p in fa if p not in fb)
+    different = sorted(p for p in fa if p in fb and not (fa[p].get("sha256") and fa[p].get("sha256") == fb[p].get("sha256") and fa[p]["bytes"] == fb[p]["bytes"]))
+    la, lb = {x["path"]: x["target"] for x in a.get("links", [])}, {x["path"]: x["target"] for x in b.get("links", [])}
+    links = sorted(p for p in la if lb.get(p) != la[p])
+    return {"schema": "upb-storage-compare/1", "status": "COMPLETE" if fa and not missing and not different and not links else "FAILED", "files_in_a": len(fa), "equal": len(fa) - len(missing) - len(different),
+            "bytes_equal": sum(fa[p]["bytes"] for p in fa if p not in missing and p not in different), "missing_in_b": missing[:200], "missing_count": len(missing),
+            "different": different[:200], "different_count": len(different), "links_missing_or_different": links[:200], "only_in_b": len([p for p in fb if p not in fa])}
+
+
 def archive(root: str, out: str) -> dict:
     """Manifest, then tar + zstd written by this process (every regular file as a regular member, so a hardlinked
     file is stored under each name), verified from the .part file BEFORE it gets its final name."""
@@ -520,6 +534,18 @@ def main(argv: list[str]) -> int:
         rep = archive(a[0], a[1]); print(json.dumps(rep)); return 0 if rep["status"] == "COMPLETE" else 4
     elif cmd == "verify":
         rep = verify(a[0]); print(json.dumps(rep)); return 0 if rep["status"] == "COMPLETE" else 4
+    elif cmd == "manifest":                                   # manifest ROOT OUT.json: every file with size and sha256 (cache-neutral read)
+        if len(a) != 2 or os.path.exists(a[1]):
+            raise SystemExit("usage: manifest ROOT OUT.json (OUT must not exist)")
+        m = manifest_of(a[0])
+        write_json(a[1], {"schema": "upb-storage-manifest/1", "root": os.path.abspath(a[0]), "made_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), **m})
+        print(json.dumps({"files": len(m["files"]), "bytes": sum(f["bytes"] for f in m["files"]), "links": len(m["links"])}))
+    elif cmd == "compare":                                    # compare A.json B.json OUT.json: does B hold everything of A?
+        if len(a) != 3 or os.path.exists(a[2]):
+            raise SystemExit("usage: compare A.json B.json OUT.json (OUT must not exist)")
+        rep = compare_manifests(json.load(open(a[0])), json.load(open(a[1])))
+        write_json(a[2], rep); print(json.dumps({k: rep[k] for k in ("status", "files_in_a", "equal", "missing_count", "different_count", "only_in_b")}))
+        return 0 if rep["status"] == "COMPLETE" else 4
     elif cmd == "guard":
         rep = guard(opt(a, "--path", os.path.expanduser("~")), float(a[1]), opt(a, "--reserve", 150.0), opt(a, "--warn", 350.0))
         write_json(a[0], rep); print(json.dumps(rep)); return 4 if rep["status"] == "FAILED" else 0

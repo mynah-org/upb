@@ -195,3 +195,23 @@ def test_the_disk_guard_refuses_below_the_reserve(tmp_path):
     for bad in (float("nan"), -5.0, float("inf")):
         with pytest.raises(SystemExit):
             L.guard(str(tmp_path), bad, 0, 0)
+
+
+def test_a_copy_is_proved_only_by_size_and_hash_of_every_file(tmp_path):
+    """compare: B holds everything of A only if no file is missing, different, or without a hash."""
+    a, b = tmp_path / "a", tmp_path / "b"
+    for root in (a, b):
+        (root / "d").mkdir(parents=True); (root / "d" / "x.bin").write_bytes(b"1" * 100); (root / "y.txt").write_text("same")
+    (b / "extra").write_text("only here")
+    ma, mb = L.manifest_of(str(a)), L.manifest_of(str(b))
+    ok = L.compare_manifests(ma, mb)
+    assert ok["status"] == "COMPLETE" and ok["equal"] == 2 and ok["only_in_b"] == 1
+    (b / "d" / "x.bin").write_bytes(b"2" * 100)                                   # same size, other content
+    assert L.compare_manifests(ma, L.manifest_of(str(b)))["different"] == ["d/x.bin"]
+    (b / "y.txt").unlink()
+    bad = L.compare_manifests(ma, L.manifest_of(str(b)))
+    assert bad["status"] == "FAILED" and bad["missing_in_b"] == ["y.txt"]
+    no_hash = {"files": [{k: v for k, v in f.items() if k != "sha256"} for f in ma["files"]], "links": []}
+    assert L.compare_manifests(ma, no_hash)["status"] == "FAILED" and L.compare_manifests({"files": [], "links": []}, mb)["status"] == "FAILED"
+    out = tmp_path / "m.json"
+    assert L.main(["manifest", str(a), str(out)]) == 0 and json.loads(out.read_text())["schema"] == "upb-storage-manifest/1"
