@@ -6,7 +6,7 @@ TAG=${1:?}; shift
 S=$(cd "$(dirname "$0")/../../standalone" && pwd); . "$S/env.sh" || exit 2
 X="$UPB_RUNTIME/exp/nc1"
 for ARM in "$@"; do
-  for PN in zx sx hx; do
+  for PN in zx sx hx qx; do
     [[ -s "$X/$ARM/gen_$PN/results.json" ]] && continue
     if ssh -o BatchMode=yes "$UPB_PEER_SSH" "test -s ~/upb-runtime/exp/nc1/$ARM/gen_$PN/results.json" 2>/dev/null; then
       mkdir -p "$X/$ARM"
