@@ -10,22 +10,89 @@ written before the readouts (docs/NEXT_CYCLE.md); encoding them makes three mist
 - a deleted or unread token is never counted as marked or identified: the counts are taken from the table's own
   fields and must not exceed the tokens read.
 
+Since 2026-12-13 (schema upb-cycle-verdicts/2; independent adversarial review, finding U-06) a JOINT capability
+also needs three gates, given in the plan and checked for every arm — a count alone was a verdict before, so an arm
+that marked every plain twin, or one whose probe scored two thirds of its tokens, could read ACQUIRED:
+- "coverage_min": target_scored / target_read AND twin_scored / twin_read must reach it, else INCONCLUSIVE
+  (whatever the count says, absent included: too little was measured);
+- "twin_false_alarm_max": twin_marked / twin_scored must not exceed it;
+- "twin_preserved_min": twin_decoded_twin / twin_read must reach it;
+  a count that would read ACQUIRED, RETAINED, PARTIAL or PRESENT_WITHOUT_ITS_ROWS with a twin gate failed reads
+  TWIN_DAMAGED (the count verdict is kept beside it as "count_verdict"); twin counts missing = INCONCLUSIVE.
+A plan without the three gates is refused. The verdicts of cycle NC1 were computed before the gates existed: they
+are reproduced only with legacy_count_only=True (command line: --legacy-count-only), and the output then says
+"scope": "COUNT ONLY" — it must not be used for a new readout.
+Every threshold of a plan must be a finite number (not a boolean); margins lie in [-1, 1], shares in [0, 1].
+
 Tables are the JSON files written by experiments/r9/next/joint_table.py (systems -> contrast -> counts).
 Plan (JSON):
   {"capabilities": {
      "A": {"table": "zx", "contrast": "zˤ|z", "kind": "joint", "acquired_min": 100, "spread": 18,
+           "coverage_min": 0.9, "twin_false_alarm_max": 0.15, "twin_preserved_min": 0.75,
            "absent_arm": "B", "parent": "parent"},
      "B": {"table": "hx", "contrast": "ħ|h|ħ", "kind": "margin", "acquired_min": 0.60, "absent_max": 0.40,
            "control_arm": "A"}},
    "arms": {"A": {"has": ["A"]}, "B": {"has": ["B"]}, "AB": {"has": ["A", "B"], "retains": "A"}, ...}}
-usage: verdicts.py PLAN.json OUT.json NAME=TABLE.json [NAME=TABLE.json ...]"""
+usage: verdicts.py [--legacy-count-only] PLAN.json OUT.json NAME=TABLE.json [NAME=TABLE.json ...]"""
 import json
 import math
 import sys
 
 COUNT_KEYS = ("target_read", "target_scored", "marked", "decoded_identity", "marked_and_identity", "twin_read", "twin_scored", "twin_marked", "twin_decoded_twin")
 
-UNSUPPORTED, INCONCLUSIVE = "UNSUPPORTED", "INCONCLUSIVE"
+UNSUPPORTED, INCONCLUSIVE, TWIN_DAMAGED = "UNSUPPORTED", "INCONCLUSIVE", "TWIN_DAMAGED"
+GATES = ("coverage_min", "twin_false_alarm_max", "twin_preserved_min")
+
+
+def _num(cap: dict, key: str, lo=None, hi=None, strict_lo=False):
+    """A plan threshold: present, a finite number that is not a boolean, inside its range. Else ValueError."""
+    v = cap.get(key)
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+        raise ValueError(f"plan threshold {key} = {v!r} is not a finite number")
+    if (lo is not None and (v <= lo if strict_lo else v < lo)) or (hi is not None and v > hi):
+        raise ValueError(f"plan threshold {key} = {v!r} is outside its range")
+    return v
+
+
+def check_capability(cap: dict, legacy_count_only: bool = False) -> None:
+    """Refuse a capability whose rules are not usable numbers (pure)."""
+    if cap.get("kind") not in ("joint", "margin"):
+        raise ValueError(f"unknown capability kind {cap.get('kind')!r} (joint, margin)")
+    if cap["kind"] == "joint":
+        _num(cap, "spread", lo=0)
+        _num(cap, "acquired_min", lo=0, strict_lo=True)
+        missing = [g for g in GATES if g not in cap]
+        if missing and not legacy_count_only:
+            raise ValueError(f"a joint capability needs {missing}: a joint count alone is not a verdict")
+        for g in GATES:
+            if g in cap:
+                _num(cap, g, lo=0, hi=1)
+    else:
+        a, b = _num(cap, "absent_max", lo=-1, hi=1), _num(cap, "acquired_min", lo=-1, hi=1)
+        if not a < b:
+            raise ValueError("a margin capability needs absent_max < acquired_min")
+
+
+def twin_gates(cap: dict, row: dict):
+    """-> (state, detail) for a joint capability's row: "ok", "inconclusive" (too little measured, or the twin not
+    measured) or "damaged" (false alarm above the ceiling, or the plain twin not preserved). Pure."""
+    def share(a, b):
+        return None if not row.get(b) or row.get(a) is None else row[a] / row[b]
+    cov_t, cov_w = share("target_scored", "target_read"), share("twin_scored", "twin_read")
+    fa, kept = share("twin_marked", "twin_scored"), share("twin_decoded_twin", "twin_read")
+    detail = {"target_coverage": cov_t, "twin_coverage": cov_w, "twin_false_alarm": fa, "twin_preserved": kept}
+    detail = {k: (None if v is None else round(v, 4)) for k, v in detail.items()}
+    if cov_t is None or cov_t < cap["coverage_min"]:
+        return "inconclusive", {**detail, "reason": "alignment coverage of the target under the floor"}
+    if cov_w is None or fa is None or kept is None:
+        return "inconclusive", {**detail, "reason": "the plain twin was not measured"}
+    if cov_w < cap["coverage_min"]:
+        return "inconclusive", {**detail, "reason": "alignment coverage of the twin under the floor"}
+    if fa > cap["twin_false_alarm_max"]:
+        return "damaged", {**detail, "reason": "the plain twin is judged marked above the ceiling"}
+    if kept < cap["twin_preserved_min"]:
+        return "damaged", {**detail, "reason": "the plain twin is not decoded as itself often enough"}
+    return "ok", detail
 
 
 def counts(table: dict, arm: str, contrast: str):
@@ -64,12 +131,6 @@ def margin(row: dict):
 def evaluator_status(cap: dict, tables: dict) -> dict:
     """Is the capability's measure usable? A 'margin' capability must show its control arm (never trained on it)
     BELOW the absence ceiling; a 'joint' capability must have joint counts in the table for its absent arm."""
-    if cap.get("kind") not in ("joint", "margin"):
-        raise ValueError(f"unknown capability kind {cap.get('kind')!r} (joint, margin)")
-    if cap["kind"] == "joint" and not (cap.get("spread", -1) >= 0 and cap.get("acquired_min", 0) > 0):
-        raise ValueError("a joint capability needs spread >= 0 and acquired_min > 0")
-    if cap["kind"] == "margin" and not cap.get("absent_max", 1) < cap.get("acquired_min", 0):
-        raise ValueError("a margin capability needs absent_max < acquired_min")
     t = tables.get(cap["table"])
     if t is None:
         return {"status": UNSUPPORTED, "reason": f"table {cap['table']} not given"}
@@ -102,9 +163,12 @@ def value(cap: dict, row: dict):
     return row.get("marked_and_identity")          # joint only: marking alone is not a value of this capability
 
 
-def judge(plan: dict, tables: dict) -> dict:
-    out = {"schema": "upb-cycle-verdicts/1", "evaluators": {}, "arms": {}}
+def judge(plan: dict, tables: dict, legacy_count_only: bool = False) -> dict:
+    out = {"schema": "upb-cycle-verdicts/2", "evaluators": {}, "arms": {},
+           "scope": "COUNT ONLY: twin false alarm, twin preservation and coverage are NOT gated (historical plan)" if legacy_count_only
+           else "joint verdicts gated on coverage, twin false alarm and twin preservation"}
     for name, cap in plan["capabilities"].items():
+        check_capability(cap, legacy_count_only)
         out["evaluators"][name] = evaluator_status(cap, tables)
     for arm, spec in plan["arms"].items():
         res = {}
@@ -130,6 +194,13 @@ def judge(plan: dict, tables: dict) -> dict:
                     entry["verdict"] = "ACQUIRED" if v >= cap["acquired_min"] else "NOT_ACQUIRED" if v <= absent + cap["spread"] else "PARTIAL"
                 else:
                     entry["verdict"] = "ABSENT" if v <= absent + cap["spread"] else "PRESENT_WITHOUT_ITS_ROWS"
+                if all(g in cap for g in GATES):                # absent only under legacy_count_only (checked above)
+                    state, detail = twin_gates(cap, row)
+                    entry["gates"] = detail
+                    if state == "inconclusive":
+                        entry["count_verdict"], entry["verdict"] = entry["verdict"], INCONCLUSIVE
+                    elif state == "damaged" and entry["verdict"] in ("ACQUIRED", "RETAINED", "PARTIAL", "PRESENT_WITHOUT_ITS_ROWS"):
+                        entry["count_verdict"], entry["verdict"] = entry["verdict"], TWIN_DAMAGED
             else:
                 if name in spec.get("has", ()) or spec.get("retains") == name:
                     entry["verdict"] = ("RETAINED" if spec.get("retains") == name else "ACQUIRED") if v >= cap["acquired_min"] else \
@@ -142,11 +213,14 @@ def judge(plan: dict, tables: dict) -> dict:
 
 
 def main(argv):
+    legacy = "--legacy-count-only" in argv
+    argv = [x for x in argv if x != "--legacy-count-only"]
     if len(argv) < 3:
         print(__doc__, file=sys.stderr); return 2
     plan = json.load(open(argv[0], encoding="utf-8"))
     tables = {x.split("=", 1)[0]: json.load(open(x.split("=", 1)[1], encoding="utf-8")) for x in argv[2:]}
-    out = judge(plan, tables)
+    out = judge(plan, tables, legacy_count_only=legacy)
+    print(f"scope: {out['scope']}")
     json.dump(out, open(argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for name, ev in out["evaluators"].items():
         print(f"evaluator of {name}: {ev['status']}" + (f" — {ev['reason']}" if ev.get("reason") else ""))
