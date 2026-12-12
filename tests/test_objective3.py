@@ -657,7 +657,7 @@ def test_atomic_extension_is_checked_before_training_and_on_resume():
     """Neon review of revision 5, findings 1 and 2: a resume without the option left the teacher with the parent's
     vocabulary; a resume with it compared the checkpoint with itself."""
     key = lambda k: k                                             # noqa: E731
-    P = lambda **k: A3.atomic_extension_problems(k.get("flag", True), k.get("resume", False), k.get("stored"), k.get("vocab", {"a", "q", "sˤ"}), k.get("donor", ["a", "q", "sˤ"]), k.get("excl", {"zˤ"}), key)  # noqa: E731
+    P = lambda **k: A3.atomic_extension_problems(k.get("flag", True), k.get("resume", False), k.get("stored"), k.get("vocab", {"a", "q", "sˤ"}), k.get("donor", ["a", "q", "sˤ"]), k.get("excl", ({"zˤ"}, set())), key)  # noqa: E731   (the two sets of argcheck.exclusion_sets: zˤ at every length)
     assert P() == []
     assert P(vocab={"a", "q"}) != []                              # a donor segment without a row
     assert P(vocab={"a", "q", "sˤ", "zˤ"}) != [] and P(vocab={"a", "q", "sˤ", "zˤː"}) != []     # the held-out segment (or its geminate) has a row
@@ -667,3 +667,5 @@ def test_atomic_extension_is_checked_before_training_and_on_resume():
     assert P(resume=True, stored={}, flag=True) != []             # the option on a run that never extended
     assert P(resume=True, stored=stored, donor=["a", "q"]) != []  # finding 2: the recorded rows are not this command's donor segments
     assert P(flag=False, vocab={"a"}, donor=["a", "q"]) == []     # without the option nothing is required (revision 4 behaviour)
+    long_only = (set(), {"zˤː"})                                  # revision 7: exactly the long segment is held out
+    assert P(vocab={"a", "q", "sˤ", "zˤː"}, excl=long_only) != [] and P(vocab={"a", "q", "sˤ", "zˤ"}, excl=long_only) == []

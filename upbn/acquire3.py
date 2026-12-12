@@ -296,7 +296,7 @@ def atomic_extension_problems(flag: bool, resume: bool, stored_config: dict | No
     missing = [k for k in donor_keys if k not in vocab_keys]
     if missing:
         problems.append(f"donor segments without a vocabulary row: {missing[:5]}")
-    held = sorted(k for k in vocab_keys if base_key(k).replace("ː", "") in excluded)
+    held = sorted(k for k in vocab_keys if AC.is_excluded([base_key(k)], excluded))    # `excluded` = the two sets of argcheck.exclusion_sets
     if held:
         problems.append(f"an excluded segment has a vocabulary row: {held[:5]}")
     if resume and stored and not set(stored) <= set(donor_keys):
@@ -344,6 +344,7 @@ def parse_pairs(spec: str, what: str) -> dict:
         if not x:
             continue
         parts = x.split(":")
+        parts = [q.strip() for q in parts]                     # " : " is not a pair
         if len(parts) != 2 or not parts[0] or not parts[1] or parts[0] == parts[1] or parts[0] in out:
             raise SystemExit(f"{what}: malformed, repeated or self-mapping pair {x!r}")
         out[parts[0]] = parts[1]
@@ -475,10 +476,10 @@ def main(argv=None) -> int:
     donor_raw = [r for r in read_manifest(a.donor_manifest, 0, []) if str(r.get("language")) == a.donor_language]
     donor_dev_raw = [r for r in read_manifest(a.donor_dev_manifest, 0, []) if str(r.get("language")) == a.donor_language]
     try:
-        excl_sets = AC.exclusion_sets(a.exclude_donor_segments, lambda item: v2.base_segment_key(v2.normalize_ipa(item, seg_cfg)))
+        excl_sets = AC.exclusion_sets(a.exclude_donor_segments, lambda body: [v2.base_segment_key(t.text) for t in v2.segment_utterance(body, seg_cfg)])
     except ValueError as exc:
         raise SystemExit(str(exc))
-    excl = sorted(excl_sets[0] | excl_sets[1])
+    excl = sorted({k + "*" for k in excl_sets[0]} | excl_sets[1])     # as recorded: X* = every length, a full key = exactly it
     removed = 0
     if excl:
         keep_rows = [r for r in donor_raw if not AC.is_excluded([v2.base_segment_key(t.text) for t in v2.segment_utterance(r["ipa"], seg_cfg)], excl_sets)]
@@ -536,7 +537,7 @@ def main(argv=None) -> int:
             if not atomic_added:
                 raise SystemExit("--atomic-add-donor-segments: the parent's vocabulary already holds every donor segment; nothing to add")
     if enc.arm == "atomic_fixed":
-        bad = atomic_extension_problems(a.atomic_add_donor_segments, bool(a.resume), ck["config"] if a.resume else None, set(enc.seg_to_id), donor_keys, set(excl), v2.base_segment_key)
+        bad = atomic_extension_problems(a.atomic_add_donor_segments, bool(a.resume), ck["config"] if a.resume else None, set(enc.seg_to_id), donor_keys, excl_sets, v2.base_segment_key)
         if bad:
             raise SystemExit("atomic vocabulary: " + "; ".join(bad))
 
@@ -653,7 +654,7 @@ def main(argv=None) -> int:
         "options": locked_options(a), "parent": parent, "model_sha256": model_sha, "tokenizer_sha256": tok_sha, "contract_revision": 2,
         "recipe_revision": O.RECIPE_REVISION, "contrast_history": CONTRAST_HISTORY, "flow_weight": flow_weight, "donor_voice_dropout_effective": contrast_vd,
         "feature_version": parent_cfg.get("feature_version"), "kind": "donor_admission",
-        "sources": {f"upbn/{n}": T.sha256(HERE / n) for n in ("acquire3.py", "objective3.py", "acquire.py", "train.py",
+        "sources": {f"upbn/{n}": T.sha256(HERE / n) for n in ("acquire3.py", "argcheck.py", "objective3.py", "acquire.py", "train.py",
                                                              "encoder.py", "schema_v3.py", "phonetics_v2.py")},
         **({"atomic_segments_added": atomic_added, "atomic_vocab_size": len(enc.cfg.atomic_vocab)} if atomic_added else {}),
         "donor_rows": len(donor), "donor_seconds": float(sum(float(r.get("duration") or 0) for r in donor)),
