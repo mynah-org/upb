@@ -1345,3 +1345,103 @@ mark less, have the largest output cosine (0.65-0.69). What separates the arms i
 supported by this probe; acoustic causality is UNTESTED. An architecture variant that fixes the core's amplitude
 and adds the modifier as a bounded residual is a legitimate experiment on the strength trade-off; it is
 pre-registered in `docs/NEXT_CYCLE.md` ("Variant V1") with these expectations, not as the repair of a known cause.
+
+### 32.3 French, second seeds (readout c7b; raw weights)
+| arm | French error at 500 / 1,000 steps | parent languages at the cap (of 188) |
+|---|---|---|
+| `FR1` / `FR1b` (1 h random, seeds 1 / 2) | 0.135 / 0.177 · 0.146 / 0.195 | 13 · 4 |
+| `FP1` / `FP1b` (1 h selected) | 0.135 / 0.157 · 0.135 / 0.196 | 5 · 9 |
+- **Rule 4 (selection)**: `FP1` − `FR1` at 1,000 steps is −0.020 in the first seed and +0.001 in the second (at 500
+  steps 0.000 and −0.011). The paired bootstrap over sentences is still OWED (it needs the per-sentence errors on
+  worker 1), but two seeds with opposite signs cannot meet "the interval excludes zero AND at least 0.02 in both":
+  **no advantage of coverage selection shown at one hour** — which is not "no effect" (the rule's words), and says
+  nothing about the rare phones the selection was aimed at (not measured: no calibrated rule per sound).
+- **The 1-hour arms are worse at 1,000 steps than at 500 in all four** (0.135 → 0.177, 0.135 → 0.157,
+  0.146 → 0.195, 0.135 → 0.196; the 3-hour arm 0.105 → 0.101). Two seeds, two selections, raw weights: a supported
+  observation that about 17 passes over one hour over-fit it for this recogniser; whether EMA weights show it is open.
+- Parent languages: no calibrated language worse than the parent row by more than 0.05 (largest cs +0.029 in
+  `FP1b`); at the cap 4 to 13 of 188 with no pattern by selection (13 / 5 in the first seed, 4 / 9 in the second).
+
+## 34. `K0Lb` and the full q panel of `K0L`: plain supervision at 2,000 steps, second seed (collection c8; RAW weights; read by hand)
+Tables: `reviews/20261212_nc1/tables/c8_*`, `c7b_c7c_c8_readout_output.txt`. Rules: `docs/SUPERVISED_TRACK.md`
+section 13.1 WITH its amendment (verdicts as written and beside real speech; raw weights; no claim about exposure).
+No automatic verdict was used. Intervals: Wilson 95 %.
+| | joint zˤ (150) | marked | decoded z | plain z (24) | plain h (31) | joint sˤ (57) | q judged q, full panel | plain k judged q | plain k decoded k | d' q against k | parent languages at the cap |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| real speech | 121 | 139 | 130 | 24 | 22 | 39 | 419 / 434 = 0.965 | 4 / 73 | 47 / 73 | 3.42 | — |
+| parent | 31 | 38 | 116 | 18 | 17 | 8 | 0.030 | 3 / 73 | 60 / 73 | — | 0 (other path) |
+| twin-term arm (1,000 steps) | 112 | 142 | 117 | 23 | **0** | 29 | 0.348 | 2 / 73 | **26 / 73** | 1.53 | — |
+| `K0` / `K0b` (plain, 1,000) | 85 / 72 | 105 / 89 | 120 / 129 | 21 / 24 | 21 / 20 | 14 / 16 | — / 0.297 | — / 4 of 72 | — / 43 of 72 | — / 1.06 | 22 / 6 |
+| **`K0L`** (plain, 2,000, seed 1) | **108** [0.64, 0.79] | 121 | 134 | 23 | 21 | 23 | 213 / 433 = **0.492** | **2 / 72** | **51 / 72** | 1.89 | 9 |
+| **`K0Lb`** (plain, 2,000, seed 2) | **92** [0.53, 0.69] | 111 | 128 | 22 | 21 | 22 | 208 / 434 = **0.479** | **3 / 73** | **44 / 73** | 1.69 | 6 |
+By the rules of section 13.1:
+1. **Replication of joint zˤ ≥ 100: NOT met — 92.** By the rule's own middle case (86-99) the emphatics are PARTIAL
+   in one seed of two and the statement of section 31 stays "one seed". What both seeds DO show: the same seed goes
+   from 85 to 108 and from 72 to 92 with twice the steps (+23, +20), with the base as good as real speech (decoded
+   z 134, 128 against 130) and the MARKING still short (121, 111 against 139 for real speech, 142 for the
+   twin-term arm). Prediction (i) FAILED.
+2. **Twins**: plain h 21 and 21 of 31, plain z 23 and 22 of 24 — MET in both. On the full q panel plain k judged q
+   2 of 72 and 3 of 73 (bar 4; real speech 4) — MET in both; plain k decoded k 51 of 72 — MET — and **44 of 73 in
+   `K0Lb` — NOT met as written (bar 45)**, one token under a bar that real speech itself passes by two (47 of 73):
+   by the amendment, not distinguishable from real speech on this panel, and reported as a miss of the rule as
+   written. Prediction (ii) "preserved on every panel": FAILED by that one token.
+3. **q on the full panel with its false alarm**: 0.492 and 0.479 with 2 and 3 false alarms — the bar of 0.32 MET in
+   both seeds with the twin rules of the contrast arms (4 false alarms at most) met too: **plain supervision at
+   2,000 steps separates q from plain k better than any contrast arm trained from the anchor** (d' 1.89 and 1.69
+   against 1.53 for the twin-term arm, 1.71 for revision-5 B-only, 0.85 and 0.83 for the two revision-6 stage-1
+   arms), and it does so WITHOUT the damage to plain h (0 of 31) and plain k (26 of 73 decoded k) of the twin-term
+   arm. Prediction (iii) HELD. It remains half of real speech's recall (0.97) — acquisition is partial.
+4. **Parent languages and stopping (raw weights)**: no calibrated language worse than the parent row by more than
+   0.05 in either (largest sw +0.024 / +0.022); at the cap 9 and 6 of 188, of which 7 and 4 in yo (uncalibrated),
+   calibrated languages 1 each — within 2 of the parent row; on the Kabyle panels 0 and 0 of 304 (zˤ, sˤ, ħ), 5 and
+   0 of 407 on the q panel. Under `K0`'s 22 of 188 in both seeds: prediction (iv) HELD in the direction stated.
+**What is established (two seeds, raw weights):** twice the steps raise the emphatics' joint count by about twenty
+tokens in each seed and bring q to about 0.48 with real-speech-level false alarms, the plain twins kept, the parent
+languages' error rates unchanged. **What is not:** the joint bar of 100 in two seeds (108, 92); that exposure is
+the explanation of the gap to the twin term (31.4: the twin-term arm at 2,000 steps was never run and still marks
+more); anything on EMA weights; stopping against the anchor through one path. The provisional default of Track S
+(plain supervision with replay) stands on this as a PRACTICAL baseline — better q separation than every contrast
+arm, no twin damage — not as a demonstration that the emphatics are fully acquired.
+
+## 35. Revision-6 pilot, stage 2: retention of A through B with the detached twin (`AB6n`) and with the retention term (`AB6`) (collection c7; one seed; RAW weights; read by hand)
+Tables: `reviews/20261212_nc1/tables/c7_*`. Rules: `docs/OBJECTIVE_R6.md` section 5, stage 2, read as readout 30.4
+item 7 requires: a retention DIAGNOSTIC under the `B6d` recipe, not a candidate recipe; plain k judged q and d'
+beside q; no automatic joint verdict.
+| | joint zˤ (150) | marked | decoded z | plain z (24) | plain h (31) | joint sˤ (57) | q judged q, full panel | plain k judged q (73) | plain k decoded k / ɡ | d' | parent languages at the cap |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| A-only (start of stage 2) | 110 | 135 | 122 | 21 | 20 | 26 | sub-panel 30 / 110 | sub-panel 3 / 16 | — | — | 17 |
+| A→B, revision 5 | 89 | 112 | 123 | 20 | 13 | 20 | sub-panel 48 / 110 | sub-panel 2 / 16 | — | — | 11 |
+| B-only, revision 5 (from the anchor) | 5 | 5 | 121 | 22 | 0 | 7 | 0.415 | 2 | 17 / 25 | 1.71 | — |
+| `B6d` (stage 1, from the anchor) | 9 | 11 | 119 | 22 | 20 | — | 0.724 | **29** | 39 / 0 | 0.85 | — |
+| **`AB6n`** (B6d recipe from A-only) | **104** [0.62, 0.76] | 135 | 118 | 23 | 17 | 29 | 313 / 434 = **0.721** | **1** | 51 / 0 | **2.79** | 8 (yo 8) |
+| **`AB6`** (`AB6n` + retention term) | **122** [0.74, 0.87] | 141 | 130 | 21 | 21 | 25 | 178 / 434 = **0.410** | **1** | 49 / 6 | 1.98 | 8 (yo 6) |
+By the rules:
+- **The second stage happened in both arms** (the condition for a verdict to count): q judged q 0.721 and 0.410
+  (≥ 0.32), plain h 17 and 21 (≥ 12).
+- **Retention of A (joint zˤ ≥ 100 RETAINED; ≤ 23 FORGOTTEN)**: `AB6n` **104 — RETAINED**; `AB6` **122 — RETAINED**.
+  Against 89 for the same sequence under revision 5 (PARTIAL in two seeds).
+- **`AB6` against `AB6n`**: +18 joint tokens, exactly the difference under which the rule says nothing can be
+  decided at one seed: AT the threshold, not beyond it. The intervals overlap (0.62-0.76, 0.74-0.87). The
+  retention term's arm has the higher count on every zˤ column (marked 141, decoded z 130 — real speech 139, 130)
+  and the LOWER q (0.410 against 0.721): it holds A better and acquires B less. One seed.
+- **Plain twins**: plain k judged q 1 of 73 in both; decoded k 51 and 49 of 73 (real speech 47); plain z 23, 21 of
+  24; plain h 17, 21 of 31. **The leak of stage 1 is NOT there**: the same recipe that judged 29 of 73 plain k as q
+  when trained from the anchor judges 1 of 73 when trained from A-only.
+- Parent languages: no calibrated language worse than the parent row by more than 0.05; at the cap 8 of 188 in
+  both, all or nearly all in yo (uncalibrated).
+**Reading — what the diagnostic says and what it does not (one seed, raw weights):**
+1. In this seed the loss of A through B under revision 5 (110 → 89) does not occur without the repulsive twin
+   gradient (110 → 104 with the detached twin on local frames; the two changes are not separated). That is
+   consistent with the old twin term having caused part of the forgetting. It is NOT a retention result for a
+   usable recipe: the same recipe fails the plain-k rules when it starts from the anchor (stage 1).
+2. The plain-k leak depends on the starting model: absent from A-only, which had already trained Kabyle rows and
+   the language's conditioning for 1,000 steps (and already read q at 0.27). HYPOTHESIS: the leak of `B6d` belongs
+   to the first exposure to the language, when nothing yet separates q from k. One seed each; untested.
+3. `AB6n`'s q against k (0.721 with 1 false alarm of 73; d' 2.79) is the best separation read in this campaign
+   and must not be read as "B acquired in stage 2": A-only already had q in its rows.
+4. The retention term adds retention at the threshold of what one seed can show and costs acquisition of B.
+**Consequence for the allocation**: nothing here changes Track S (plain supervision; no contrast term). For Track
+R it is a reason to test PLAIN sequential retention next (A then B without any twin term, 2,000 steps each) before
+any further work on the revision-6 terms: if plain A→B retains A, the terms are not needed; if it does not, `AB6n`
+and `AB6` say which of the two ideas to pursue. No further GPU time goes to revision 6 before that comparison is
+pre-registered and reviewed.
