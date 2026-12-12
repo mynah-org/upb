@@ -1,0 +1,1130 @@
+{
+ "schema": "upb-joint-table/1",
+ "reading": "EXPLORATORY decode; probe = judged marked at the expected position",
+ "only_files": null,
+ "systems": {
+  "real": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 44,
+    "decoded_identity": 52,
+    "marked_and_identity": 39,
+    "target_decodes": {
+     "s": 52,
+     "ɔ": 1,
+     "ts": 1,
+     "t": 1,
+     "iː": 1,
+     "deleted": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 1,
+    "twin_decoded_twin": 40,
+    "twin_decodes": {
+     "s": 40,
+     "deleted": 2,
+     "i": 1,
+     "ʃ": 1,
+     "ħ": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 23,
+    "decoded_identity": 10,
+    "marked_and_identity": 10,
+    "target_decodes": {
+     "ħ": 10,
+     "h": 7,
+     "deleted": 2,
+     "a": 2,
+     "x": 1,
+     "j": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 0,
+    "twin_decoded_twin": 5,
+    "twin_decodes": {
+     "h": 5
+    }
+   }
+  },
+  "parent": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 8,
+    "decoded_identity": 45,
+    "marked_and_identity": 8,
+    "target_decodes": {
+     "s": 45,
+     "deleted": 2,
+     "ts": 2,
+     "ʃ": 2,
+     "e": 1,
+     "m": 1,
+     "tʃ": 1,
+     "dʒ": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 6,
+    "twin_decoded_twin": 35,
+    "twin_decodes": {
+     "s": 35,
+     "deleted": 4,
+     "ts": 1,
+     "ɡ": 1,
+     "θ": 1,
+     "iː": 1,
+     "ʃ": 1,
+     "uː": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 14,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "s": 7,
+     "h": 5,
+     "f": 3,
+     "deleted": 2,
+     "ʃ": 2,
+     "v": 1,
+     "i": 1,
+     "ç": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 4,
+    "twin_decoded_twin": 3,
+    "twin_decodes": {
+     "h": 3,
+     "s": 1,
+     "deleted": 1
+    }
+   }
+  },
+  "seen-s1": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 39,
+    "decoded_identity": 39,
+    "marked_and_identity": 29,
+    "target_decodes": {
+     "s": 39,
+     "deleted": 3,
+     "z": 2,
+     "oː": 2,
+     "x": 1,
+     "q": 1,
+     "n": 1,
+     "k": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 6,
+    "twin_decoded_twin": 39,
+    "twin_decodes": {
+     "s": 39,
+     "a": 2,
+     "ts": 2,
+     "deleted": 1,
+     "k": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 21,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "h": 16,
+     "x": 2,
+     "aː": 1,
+     "deleted": 1,
+     "a": 1,
+     "ə": 1,
+     "ts": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 0,
+    "twin_decoded_twin": 0,
+    "twin_decodes": {
+     "r": 1,
+     "oː": 1,
+     "iː": 1,
+     "x": 1,
+     "uː": 1
+    }
+   }
+  },
+  "A": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 35,
+    "decoded_identity": 45,
+    "marked_and_identity": 26,
+    "target_decodes": {
+     "s": 45,
+     "z": 4,
+     "ɔ": 2,
+     "l": 1,
+     "ʊ": 1,
+     "t": 1,
+     "ʌ": 1,
+     "o": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 1,
+    "twin_decoded_twin": 38,
+    "twin_decodes": {
+     "s": 38,
+     "ʃ": 1,
+     "deleted": 1,
+     "t": 1,
+     "a": 1,
+     "ɪ": 1,
+     "k": 1,
+     "ts": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 19,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "f": 13,
+     "deleted": 4,
+     "a": 1,
+     "h": 1,
+     "ɔ": 1,
+     "ɛ": 1,
+     "s": 1,
+     "ə": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 2,
+    "twin_decoded_twin": 1,
+    "twin_decodes": {
+     "deleted": 1,
+     "a": 1,
+     "h": 1,
+     "ə": 1,
+     "ɹ": 1
+    }
+   }
+  },
+  "B": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 8,
+    "decoded_identity": 49,
+    "marked_and_identity": 7,
+    "target_decodes": {
+     "s": 49,
+     "n": 2,
+     "ə": 2,
+     "ts": 1,
+     "ʃ": 1,
+     "m": 1,
+     "uː": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 0,
+    "twin_decoded_twin": 40,
+    "twin_decodes": {
+     "s": 40,
+     "t": 2,
+     "z": 1,
+     "deleted": 1,
+     "uː": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 23,
+    "decoded_identity": 2,
+    "marked_and_identity": 2,
+    "target_decodes": {
+     "h": 16,
+     "deleted": 2,
+     "ɛ": 2,
+     "ħ": 2,
+     "a": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 0,
+    "twin_decoded_twin": 0,
+    "twin_decodes": {
+     "uː": 2,
+     "deleted": 2,
+     "ɔ": 1
+    }
+   }
+  },
+  "AB": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 24,
+    "decoded_identity": 49,
+    "marked_and_identity": 20,
+    "target_decodes": {
+     "s": 49,
+     "ɔ": 2,
+     "deleted": 2,
+     "v": 1,
+     "o": 1,
+     "f": 1,
+     "ts": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 2,
+    "twin_decoded_twin": 39,
+    "twin_decodes": {
+     "s": 39,
+     "ɛ": 1,
+     "z": 1,
+     "d": 1,
+     "k": 1,
+     "uː": 1,
+     "deleted": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 23,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "h": 13,
+     "deleted": 3,
+     "x": 3,
+     "f": 2,
+     "ɛ": 1,
+     "s": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 0,
+    "twin_decoded_twin": 1,
+    "twin_decodes": {
+     "aɪ": 1,
+     "eː": 1,
+     "h": 1,
+     "æ": 1,
+     "i": 1
+    }
+   }
+  },
+  "BA": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 41,
+    "decoded_identity": 44,
+    "marked_and_identity": 31,
+    "target_decodes": {
+     "s": 44,
+     "deleted": 4,
+     "a": 2,
+     "ɔ": 1,
+     "ʌ": 1,
+     "h": 1,
+     "ts": 1,
+     "z": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 0,
+    "twin_decoded_twin": 39,
+    "twin_decodes": {
+     "s": 39,
+     "t": 2,
+     "ɛ": 1,
+     "e": 1,
+     "deleted": 1,
+     "z": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 20,
+    "decoded_identity": 1,
+    "marked_and_identity": 1,
+    "target_decodes": {
+     "h": 9,
+     "x": 4,
+     "a": 3,
+     "deleted": 2,
+     "ɔ": 1,
+     "l": 1,
+     "f": 1,
+     "ħ": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 1,
+    "twin_decoded_twin": 2,
+    "twin_decodes": {
+     "h": 2,
+     "aɪ": 1,
+     "deleted": 1,
+     "ɑː": 1
+    }
+   }
+  },
+  "CA": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 39,
+    "decoded_identity": 44,
+    "marked_and_identity": 32,
+    "target_decodes": {
+     "s": 44,
+     "z": 3,
+     "deleted": 3,
+     "ʌ": 1,
+     "o": 1,
+     "ɔ": 1,
+     "oː": 1,
+     "v": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 1,
+    "twin_decoded_twin": 34,
+    "twin_decodes": {
+     "s": 34,
+     "deleted": 3,
+     "ɪ": 2,
+     "ʃ": 1,
+     "t": 1,
+     "z": 1,
+     "d": 1,
+     "v": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 20,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "f": 7,
+     "deleted": 3,
+     "h": 2,
+     "a": 1,
+     "ɔ": 1,
+     "r": 1,
+     "o": 1,
+     "i": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 1,
+    "twin_decoded_twin": 3,
+    "twin_decodes": {
+     "h": 3,
+     "aɪ": 1,
+     "x": 1
+    }
+   }
+  },
+  "CB": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 10,
+    "decoded_identity": 53,
+    "marked_and_identity": 8,
+    "target_decodes": {
+     "s": 53,
+     "a": 1,
+     "ʃ": 1,
+     "z": 1,
+     "deleted": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 0,
+    "twin_decoded_twin": 37,
+    "twin_decodes": {
+     "s": 37,
+     "deleted": 2,
+     "ts": 2,
+     "ɪ": 1,
+     "iː": 1,
+     "d": 1,
+     "z": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 23,
+    "decoded_identity": 2,
+    "marked_and_identity": 2,
+    "target_decodes": {
+     "h": 15,
+     "deleted": 4,
+     "ħ": 2,
+     "ɑː": 1,
+     "ɛ": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 0,
+    "twin_decoded_twin": 0,
+    "twin_decodes": {
+     "deleted": 1,
+     "ɡ": 1,
+     "iː": 1,
+     "p": 1,
+     "v": 1
+    }
+   }
+  },
+  "AR": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 39,
+    "decoded_identity": 49,
+    "marked_and_identity": 32,
+    "target_decodes": {
+     "s": 49,
+     "f": 2,
+     "z": 1,
+     "ɔ": 1,
+     "deleted": 1,
+     "d": 1,
+     "h": 1,
+     "t": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 6,
+    "twin_decoded_twin": 40,
+    "twin_decodes": {
+     "s": 40,
+     "deleted": 3,
+     "t": 1,
+     "uː": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 17,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "f": 11,
+     "h": 4,
+     "deleted": 2,
+     "ɔ": 2,
+     "x": 2,
+     "ʃ": 1,
+     "s": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 2,
+    "twin_decoded_twin": 2,
+    "twin_decodes": {
+     "x": 2,
+     "h": 2,
+     "deleted": 1
+    }
+   }
+  },
+  "AJ": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 39,
+    "decoded_identity": 48,
+    "marked_and_identity": 33,
+    "target_decodes": {
+     "s": 48,
+     "z": 2,
+     "ə": 1,
+     "t": 1,
+     "l": 1,
+     "ɪ": 1,
+     "ts": 1,
+     "e": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 1,
+    "twin_decoded_twin": 37,
+    "twin_decodes": {
+     "s": 37,
+     "ʃ": 2,
+     "deleted": 2,
+     "a": 1,
+     "t": 1,
+     "z": 1,
+     "ts": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 23,
+    "decoded_identity": 4,
+    "marked_and_identity": 4,
+    "target_decodes": {
+     "h": 8,
+     "ħ": 4,
+     "x": 4,
+     "deleted": 3,
+     "a": 2,
+     "f": 1,
+     "s": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 0,
+    "twin_decoded_twin": 3,
+    "twin_decodes": {
+     "h": 3,
+     "p": 1,
+     "eː": 1
+    }
+   }
+  },
+  "ABE0": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 25,
+    "decoded_identity": 46,
+    "marked_and_identity": 18,
+    "target_decodes": {
+     "s": 46,
+     "o": 2,
+     "z": 2,
+     "deleted": 2,
+     "v": 1,
+     "ɔ": 1,
+     "a": 1,
+     "ɛ": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 2,
+    "twin_decoded_twin": 41,
+    "twin_decodes": {
+     "s": 41,
+     "ʃ": 1,
+     "k": 1,
+     "ts": 1,
+     "deleted": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 22,
+    "decoded_identity": 3,
+    "marked_and_identity": 3,
+    "target_decodes": {
+     "h": 14,
+     "x": 3,
+     "ħ": 3,
+     "f": 1,
+     "s": 1,
+     "z": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 1,
+    "twin_decoded_twin": 1,
+    "twin_decodes": {
+     "aɪ": 1,
+     "eː": 1,
+     "h": 1,
+     "aʊ": 1,
+     "iː": 1
+    }
+   }
+  },
+  "A2": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 29,
+    "decoded_identity": 49,
+    "marked_and_identity": 24,
+    "target_decodes": {
+     "s": 49,
+     "z": 2,
+     "a": 2,
+     "ɛ": 1,
+     "k": 1,
+     "ts": 1,
+     "d": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 1,
+    "twin_decoded_twin": 37,
+    "twin_decodes": {
+     "s": 37,
+     "ɪ": 2,
+     "deleted": 1,
+     "ʃ": 1,
+     "d": 1,
+     "z": 1,
+     "k": 1,
+     "ts": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 19,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "f": 12,
+     "θ": 3,
+     "s": 2,
+     "deleted": 2,
+     "ɪ": 1,
+     "uː": 1,
+     "h": 1,
+     "x": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 2,
+    "twin_decoded_twin": 2,
+    "twin_decodes": {
+     "h": 2,
+     "a": 1,
+     "ɑː": 1,
+     "deleted": 1
+    }
+   }
+  },
+  "B2": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 13,
+    "decoded_identity": 52,
+    "marked_and_identity": 12,
+    "target_decodes": {
+     "s": 52,
+     "z": 2,
+     "deleted": 2,
+     "ɪ": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 2,
+    "twin_decoded_twin": 38,
+    "twin_decodes": {
+     "s": 38,
+     "z": 2,
+     "t": 2,
+     "deleted": 1,
+     "k": 1,
+     "uː": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 23,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "h": 15,
+     "x": 3,
+     "ɛ": 1,
+     "ɔ": 1,
+     "a": 1,
+     "f": 1,
+     "ts": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 0,
+    "twin_decoded_twin": 0,
+    "twin_decodes": {
+     "a": 2,
+     "deleted": 1,
+     "uː": 1,
+     "l": 1
+    }
+   }
+  },
+  "A2B2": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 18,
+    "decoded_identity": 51,
+    "marked_and_identity": 16,
+    "target_decodes": {
+     "s": 51,
+     "ɔ": 2,
+     "d": 1,
+     "z": 1,
+     "ʃ": 1,
+     "ʌ": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 1,
+    "twin_decoded_twin": 39,
+    "twin_decodes": {
+     "s": 39,
+     "d": 2,
+     "z": 2,
+     "y": 1,
+     "k": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 23,
+    "decoded_identity": 3,
+    "marked_and_identity": 3,
+    "target_decodes": {
+     "h": 8,
+     "x": 5,
+     "deleted": 3,
+     "a": 3,
+     "ħ": 3,
+     "e": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 0,
+    "twin_decoded_twin": 1,
+    "twin_decodes": {
+     "deleted": 2,
+     "aː": 1,
+     "iː": 1,
+     "h": 1
+    }
+   }
+  },
+  "B2A2": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 30,
+    "decoded_identity": 52,
+    "marked_and_identity": 28,
+    "target_decodes": {
+     "s": 52,
+     "u": 1,
+     "ɔ": 1,
+     "t": 1,
+     "f": 1,
+     "q": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 1,
+    "twin_decoded_twin": 40,
+    "twin_decodes": {
+     "s": 40,
+     "deleted": 2,
+     "ə": 1,
+     "a": 1,
+     "ʃ": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 21,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "h": 13,
+     "x": 3,
+     "a": 2,
+     "aː": 1,
+     "deleted": 1,
+     "ɹ": 1,
+     "ə": 1,
+     "s": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 4,
+    "twin_decoded_twin": 1,
+    "twin_decodes": {
+     "ɑː": 1,
+     "aɪ": 1,
+     "h": 1,
+     "p": 1,
+     "deleted": 1
+    }
+   }
+  },
+  "K0": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 17,
+    "decoded_identity": 50,
+    "marked_and_identity": 14,
+    "target_decodes": {
+     "s": 50,
+     "ə": 1,
+     "f": 1,
+     "a": 1,
+     "ts": 1,
+     "uː": 1,
+     "v": 1,
+     "l": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 0,
+    "twin_decoded_twin": 39,
+    "twin_decodes": {
+     "s": 39,
+     "ʃ": 1,
+     "deleted": 1,
+     "d": 1,
+     "z": 1,
+     "k": 1,
+     "t": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 23,
+    "decoded_identity": 4,
+    "marked_and_identity": 4,
+    "target_decodes": {
+     "h": 11,
+     "ħ": 4,
+     "x": 2,
+     "f": 2,
+     "deleted": 2,
+     "eɪ": 1,
+     "a": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 3,
+    "twin_decoded_twin": 3,
+    "twin_decodes": {
+     "h": 3,
+     "aɪ": 1,
+     "deleted": 1
+    }
+   }
+  },
+  "K0b": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 18,
+    "decoded_identity": 50,
+    "marked_and_identity": 16,
+    "target_decodes": {
+     "s": 50,
+     "ʃ": 2,
+     "a": 1,
+     "ts": 1,
+     "v": 1,
+     "ɔ": 1,
+     "deleted": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 0,
+    "twin_decoded_twin": 39,
+    "twin_decodes": {
+     "s": 39,
+     "t": 3,
+     "deleted": 1,
+     "aː": 1,
+     "ɡ": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 22,
+    "decoded_identity": 4,
+    "marked_and_identity": 4,
+    "target_decodes": {
+     "h": 12,
+     "ħ": 4,
+     "ɛ": 2,
+     "deleted": 2,
+     "a": 1,
+     "v": 1,
+     "x": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 4,
+    "twin_decoded_twin": 3,
+    "twin_decodes": {
+     "h": 3,
+     "ɛ": 1,
+     "deleted": 1
+    }
+   }
+  },
+  "MERGE100": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 31,
+    "decoded_identity": 42,
+    "marked_and_identity": 20,
+    "target_decodes": {
+     "s": 42,
+     "ɔ": 3,
+     "deleted": 2,
+     "z": 2,
+     "x": 1,
+     "l": 1,
+     "ɑ": 1,
+     "w": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 2,
+    "twin_decoded_twin": 35,
+    "twin_decodes": {
+     "s": 35,
+     "ts": 2,
+     "ɪ": 2,
+     "q": 1,
+     "ʌ": 1,
+     "z": 1,
+     "n": 1,
+     "l": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 23,
+    "decoded_identity": 3,
+    "marked_and_identity": 3,
+    "target_decodes": {
+     "x": 8,
+     "h": 4,
+     "ħ": 3,
+     "a": 2,
+     "deleted": 2,
+     "ɑː": 1,
+     "f": 1,
+     "ɔ": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 0,
+    "twin_decoded_twin": 0,
+    "twin_decodes": {
+     "v": 2,
+     "j": 1,
+     "iː": 1,
+     "aɪ": 1
+    }
+   }
+  },
+  "MERGE050": {
+   "sˤ|s": {
+    "target_read": 57,
+    "target_scored": 57,
+    "marked": 20,
+    "decoded_identity": 48,
+    "marked_and_identity": 20,
+    "target_decodes": {
+     "s": 48,
+     "ɪ": 2,
+     "o": 1,
+     "j": 1,
+     "r": 1,
+     "l": 1,
+     "deleted": 1,
+     "oː": 1
+    },
+    "twin_read": 45,
+    "twin_scored": 45,
+    "twin_marked": 1,
+    "twin_decoded_twin": 41,
+    "twin_decodes": {
+     "s": 41,
+     "tʃ": 1,
+     "i": 1,
+     "ɹ": 1,
+     "uː": 1
+    }
+   },
+   "ħ|h|ħ": {
+    "target_read": 23,
+    "target_scored": 23,
+    "marked": 22,
+    "decoded_identity": 0,
+    "marked_and_identity": 0,
+    "target_decodes": {
+     "h": 9,
+     "f": 3,
+     "ɛ": 2,
+     "a": 2,
+     "deleted": 2,
+     "ɔ": 1,
+     "o": 1,
+     "x": 1
+    },
+    "twin_read": 5,
+    "twin_scored": 5,
+    "twin_marked": 0,
+    "twin_decoded_twin": 1,
+    "twin_decodes": {
+     "p": 2,
+     "iː": 1,
+     "h": 1,
+     "l": 1
+    }
+   }
+  }
+ }
+}

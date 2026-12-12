@@ -1060,3 +1060,60 @@ What it means for Track S: plain supervised training acquires the BASE of the ne
 but in 1,000 steps it separates the marked from the plain segment less than the twin term does, and it stops worse
 on the new language. The twin term buys marking at the price of the plain twin. Whether the corrected objective
 (revision 6) keeps both, and whether the stabilised recipe (`K0s`) repairs stopping, are the two runs in progress.
+
+## 30. Revision-6 pilot, stage 1 (`B6d`, `B6`), and the second seed of `K0` (`K0b`) (collection c5, 18:45 UTC; read 21:20 UTC after a coordinator outage)
+Tables: `reviews/20261212_nc1/tables/c5_*`. Rules: `docs/OBJECTIVE_R6.md` section 5 (stage 1),
+`docs/SUPERVISED_TRACK.md` section 9 (`K0`). One seed per pilot arm. The collection ran on worker 1 without the
+development machine; the numbers below are read from its tables, unchanged.
+
+### 30.1 Stage 1 of the pilot (full q panel: 434 q tokens, 73 plain k; ħ sub-panel: 31 plain h)
+| | plain h decoded h (of 31) | plain k decoded k / ɡ (of 73) | q judged q, full panel | q judged q, sub-panel (110) | plain k judged q (of 73) | at the cap zˤ / ħ / q panels |
+|---|---|---|---|---|---|---|
+| real speech | 22 | 47 / 2 | 0.965 | 0.982 | 4 | — |
+| parent | 17 | 60 / 0 | 0.030 | 0.018 | 3 | — |
+| B-only, revision 5 | 0 | 17 / 25 | 0.415 | 0.418 | 2 | 0 / 0 / 0 |
+| `B6d` (twin detached, local frames) | **20** | **39** / 0 | **0.724** | 0.327 (36 decoded q) | **29** | 0 / 0 / 0 |
+| `B6` (`B6d` + twin anchor) | **23** | **58** / 0 | **0.316** | 0.109 decoded q (12 of 110) | 7 | 0 / 0 / 2 |
+By the rules written before the run:
+1. Plain h preserved (≥ 12): **`B6d` PRESERVED (20), `B6` PRESERVED (23)**; revision 5 had 0.
+2. Plain k preserved (k ≥ 45, ɡ ≤ 8): `B6d` **NOT met** (k 39; ɡ 0 — the loss is not the old k→ɡ shift: 5 of the
+   73 decode as q, 5 as t, 12 deleted); `B6` **PRESERVED** (58 / 0).
+3. Acquisition not lost (q judged q ≥ 0.32): `B6d` **MET, 0.724** — above B-only (0.415); `B6` **NOT met, 0.316**
+   (137 of 434; the bar is 139) and above the 0.15 floor: lower acquisition, not none.
+4. Twin false alarm (plain k judged q ≤ 4): **FAILED in both arms** — `B6d` 29 of 73, `B6` 7 of 73 (real speech
+   itself reads 4, the parent 3: the bar sits at the real-speech level and is kept as written).
+5. `B6` against `B6d`: the anchor restores plain k (58 against 39) and removes most of the false alarm (7 against
+   29), and costs more than half of the acquisition (0.316 against 0.724).
+Predictions: (i) `B6d` already preserves plain h and k — HELD for h, FAILED for k; (ii) q lower than B-only in both
+arms but above 0.15 — FAILED for `B6d` (higher), HELD for `B6`; (iii) `B6` preserves at least as much and acquires
+no better — HELD.
+Reading (one seed; MEASURED for the counts, HYPOTHESIS for the mechanism): removing the repulsive gradient ends the
+collapse of the plain twin (h 0 → 20) and does not cost acquisition; without any repulsion the new segment
+generalises onto its plain twin instead (k judged q 29 of 73), the mirror image of the revision-5 defect. The local
+anchor trades that leak against acquisition. Neither arm meets all four rules.
+The pre-registered fallback (teacher-capped contrast) has its trigger written for "twin preserved but q lost":
+that is `B6`'s case by 2 tokens, and not `B6d`'s. It is NOT started tonight: it needs a trainer change, tests and a
+focused independent review first (`PLAN.md`, R3).
+
+### 30.2 Stage 2 is released, on the `B6d` recipe (decision recorded before the run)
+Condition written in section 5: stage 1 meets rules 1 and 3 in at least one arm — met by `B6d` only. "The better
+stage-1 recipe" is therefore `B6d`'s (`--twin-detach --twin-frame-frac 0.25`, no anchor): it is the only arm in
+which the second stage demonstrably happens (the stage-2 verdict needs q ≥ 0.32 and plain h ≥ 12 in the same arm,
+and `B6`'s recipe sits under that bar alone). Stated cost of the choice: `B6d` fails rules 2 and 4, so stage 2
+measures retention of A under a recipe whose own acquisition leaks onto plain k; the leak is read again in both
+stage-2 arms (full q panel) and decides nothing about retention.
+Arms (from A-only seed 1, B's rows, 1,000 steps, seed 20261209, stage `R6P`): `AB6n` (no retention term), `AB6`
+(`--retain-pairs z:zˤ,s:sˤ --retain-weight 1`). Rules unchanged: `docs/OBJECTIVE_R6.md` section 5, stage 2.
+
+### 30.3 `K0b`: second seed of plain supervised Kabyle (seed 20261210)
+| | joint zˤ | calibrated | marked | decoded z | q judged q (sub-panel) | plain h decoded h | plain z | at the cap zˤ / sˤ / ħ / q panels |
+|---|---|---|---|---|---|---|---|---|
+| `K0` | 85 | 103 | 105 | 120 | 25 (0.227) | 21 | 21 | 33 / 4 / 15 / — |
+| `K0b` | 72 | 87 | 89 | 129 | 29 (0.264) | 20 | 24 | 3 / 0 / 0 / 6 |
+By section 9: (1) emphatics without the twin term — **PARTIAL in both seeds** (85, 72; the seen arm 112 / 100 /
+118): REPLICATED as partial, the base is good (decoded z 120, 129) and the marking is what is short; (2) plain
+twins — **PRESERVED in both seeds**; (3) q — 0.227 and 0.264 (one seed each side of the 0.26 bar; on the full panel
+`K0b` reads 0.297): above the parent by an order of magnitude, about at the twin-term arm's level in one seed;
+(4) stopping — the first seed's heavy regression on the Kabyle panels (33 of 146) is NOT replicated (3 of 146): it
+is seed-dependent, not a property of plain supervision. sˤ is short in both seeds (joint 14 and 16 of 57; the seen
+arm 29, real speech 39). Parent-language preservation of `K0b`: generated, not yet scored.
