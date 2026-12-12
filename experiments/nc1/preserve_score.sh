@@ -4,7 +4,7 @@
 # read from the campaign tree, hashes recorded; device cpu), then one table: phone error rate per language beside the
 # real-speech floor and the generations at the frame cap. References: any "NAME=DIR" argument (a directory holding
 # recognition.json and recognition_input.json, e.g. the parent's campaign readout).
-# usage: preserve_score.sh ARM|NAME=DIR ...        (run inside tmux)
+# usage: preserve_score.sh ARM|NAME=DIR|NAME@GEN_DIR ...        (run inside tmux)
 set -uo pipefail
 S=$(cd "$(dirname "$0")/../../standalone" && pwd); . "$S/env.sh" || exit 2
 X="$UPB_RUNTIME/exp/nc1"; PREP="$UPB_STAGE/regression/upb_native/prepare_recognition_input.py"; SCORE="$UPB_STAGE/fable-experiments/bin/score_recognition.py"
@@ -12,8 +12,9 @@ CTC=$(ls -d "$HOME"/upb-remote-evacuation-20261129/upb-remote/hf_models/hub/mode
 DIRS=()
 for ARG in "$@"; do
   if [[ "$ARG" == *=* ]]; then DIRS+=("$ARG"); continue; fi
-  ARM=$ARG; G="$X/$ARM/gen_pv"; O="$X/$ARM/preserve"
-  if [[ ! -s "$G/results.json" ]] && ssh -o BatchMode=yes "$UPB_PEER_SSH" "test -s ~/upb-runtime/exp/nc1/$ARM/gen_pv/results.json" 2>/dev/null; then
+  if [[ "$ARG" == *@* ]]; then ARM=${ARG%%@*}; G=${ARG#*@}; O="$(dirname "$G")/${ARM}_preserve"      # NAME@GEN_DIR: any generation in the evaluator's layout
+  else ARM=$ARG; G="$X/$ARM/gen_pv"; O="$X/$ARM/preserve"; fi
+  if [[ "$ARG" != *@* && ! -s "$G/results.json" ]] && ssh -o BatchMode=yes "$UPB_PEER_SSH" "test -s ~/upb-runtime/exp/nc1/$ARM/gen_pv/results.json" 2>/dev/null; then
     mkdir -p "$X/$ARM"; ssh -o BatchMode=yes "$UPB_PEER_SSH" "cd ~/upb-runtime/exp/nc1/$ARM && tar cf - gen_pv" | tar xf - -C "$X/$ARM" && echo "fetched $ARM gen_pv"
   fi
   [[ -s "$G/results.json" ]] || { echo "no preservation generation for $ARM"; continue; }
