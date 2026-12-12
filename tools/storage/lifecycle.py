@@ -416,7 +416,7 @@ def _state(path: str):
 
 
 def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], queue_files: list[str], execute: bool = False, is_open=open_files, hasher=sha256_file,
-                   journal: str | None = None) -> dict:
+                   journal: str | None = None, max_age_h: float = 24.0) -> dict:
     """Remove the files an owner approved from a family manifest (tools/storage/family_manifest.py). Dry run unless
     `execute`. The authorisation:
       {"manifest_sha256": "...", "mode": "delete", "authorised": "who, when", "families": [...], "reasons": [...],
@@ -428,7 +428,7 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
     family; a regular file with the manifest's device, inode, size and modification time (nanoseconds) and ONE name;
     no symbolic link anywhere in its path; under the family's root; under no protected path; no live queue entry
     names it or its run (queues are read again before every file); no process has it open; its run still holds the
-    kept last checkpoint of the manifest. It is hashed, everything is checked AGAIN, the hash is written to the
+    kept last checkpoint of the manifest, unchanged. A manifest older than `max_age_h` is refused for execution. It is hashed, everything is checked AGAIN, the hash is written to the
     journal and synced, and only then it is unlinked. An error on one file is recorded and the others go on.
     Nothing is ever moved, overwritten or truncated."""
     import platform
@@ -449,6 +449,13 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
         raise SystemExit(f"the manifest was made on {body.get('host')!r}, this is {platform.node()!r}")
     if hasattr(os, "geteuid") and os.geteuid() == 0:
         raise SystemExit("not as root: the protected paths are written relative to the owner's home")
+    try:
+        import calendar
+        age_h = (time.time() - calendar.timegm(time.strptime(body["generated_at"], "%Y-%m-%dT%H:%M:%SZ"))) / 3600
+    except (KeyError, ValueError):
+        raise SystemExit("the manifest does not say when it was made")
+    if execute and not 0 <= age_h <= max_age_h:
+        raise SystemExit(f"the manifest is {age_h:.1f} hours old (limit {max_age_h}): records written since are not in it — make a new one")
     if execute and not journal:
         raise SystemExit("executing needs a journal file")
 
@@ -481,7 +488,7 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
             return "a queue file cannot be read, or is not a list of entries", state
         if named_live(p, live):
             return "named by a live queue entry (the file or its run)", state
-        if a is None or a_state is None or a_state[:3] != (a["inode"][0], a["inode"][1], a["bytes"]):
+        if a is None or a_state is None or a_state[:3] != (a["inode"][0], a["inode"][1], a["bytes"]) or a_state[3] != a.get("mtime_ns"):
             return "the run's kept last checkpoint is missing or changed", state
         if busy is None:
             return "open files cannot be listed on this system", state
@@ -532,10 +539,21 @@ def prune_manifest(manifest_path: str, auth: dict, policy_protected: list[str], 
                     w = why or "changed while it was hashed"
                     skipped.append({"path": p, "why": w}); log({"event": "skipped", "path": p, "why": w}); continue
                 rec = {"path": p, "allocated": f["allocated"], "bytes": f["bytes"], "sha256": h, "family": name, "reason": f["reason"], "run_kept_checkpoint": anchors[f["run"]]["path"]}
-                log({"event": "removing", **rec})                # the tombstone is on disk BEFORE the file goes
-                os.unlink(p)
+                # the directory is held open and checked, and the file is unlinked THROUGH it: a parent replaced by a
+                # symbolic link or a mount between the check and the removal cannot redirect the unlink
+                dfd = os.open(os.path.dirname(p), os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | getattr(os, "O_NOFOLLOW", 0))
+                try:
+                    dst, here = os.fstat(dfd), os.stat(os.path.basename(p), dir_fd=dfd, follow_symlinks=False)
+                    want = os.stat(os.path.dirname(os.path.normpath(p)), follow_symlinks=False)
+                    if (dst.st_dev, dst.st_ino) != (want.st_dev, want.st_ino) or (here.st_dev, here.st_ino, here.st_size, here.st_mtime_ns, here.st_nlink) != before or os.path.realpath(p) != os.path.normpath(p):
+                        skipped.append({"path": p, "why": "its directory or the file changed at the last check"}); log({"event": "skipped", "path": p, "why": "its directory or the file changed at the last check"}); continue
+                    rec["allocated"] = here.st_blocks * 512
+                    log({"event": "removing", **rec})            # the tombstone is on disk BEFORE the file goes
+                    os.unlink(os.path.basename(p), dir_fd=dfd)
+                finally:
+                    os.close(dfd)
                 log({"event": "removed", "path": p})
-                report["removed"].append(rec); report["freed_bytes"] += f["allocated"]
+                report["removed"].append(rec); report["freed_bytes"] += rec["allocated"]
             except OSError as exc:
                 skipped.append({"path": p, "why": f"error: {type(exc).__name__}: {exc}"}); log({"event": "error", "path": p, "error": f"{type(exc).__name__}: {exc}"})
         log({"event": "end", "removed": len(report["removed"]), "freed_bytes": report["freed_bytes"], "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})

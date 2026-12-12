@@ -1,0 +1,27 @@
+# Independent reviews of the storage tooling (Neon high, Codex Luna max; 2026-12-12) — dispositions
+
+Both reviewed the first version of `family_manifest.py`, `lifecycle.py prune_manifest` and `make_snapshot.py` (prompt
+and answers beside this file). Both verdicts: NO-GO for a first `--execute` on that code. Nothing had been removed.
+Every finding was checked against the code; the table groups the two reviews' overlapping points.
+
+| finding (Neon # / Luna #) | checked | disposition |
+|---|---|---|
+| unanchored checkpoint names; best_/ema_ prefixed files and shared directories read as intermediates (N1 / L4) | correct | PATCHED: exact file names; prefixed names are unknown = kept; the newest checkpoint of a directory is kept besides the highest step; a small last checkpoint still defines the last step. Tests |
+| symbolic links to checkpoints invisible (N2 / L5) | correct | PATCHED: targets of every link under the family and reference roots are kept (a link to a directory keeps all of it). Tests |
+| the own-line filter dropped real dependencies; "resumed from" of another run (N3 / L1) | correct | PATCHED: only "saved / new best" lines of LOG files are ignored; "resumed from" is a reference; other file types are never filtered. Tests |
+| the 60-mention threshold hid queue files and ledgers; files over 8 MB skipped silently (N4 / L3) | correct (queue files with 91 entries were excluded) | PATCHED: storage listings are excluded by NAME only; limit 64 MB; every record not read is printed and stored. Tests |
+| references missed: other home or mount prefix, `${VAR}` templates, relative to a working directory, records under the run (N5 / L2) | correct | PATCHED: every mention is also matched by its ending (2 or 3 components) and resolved against the record's directory and three levels above; records under the run count, except its own progress files and logs. Run-and-step notation without a path and records on another machine remain UNSEEN: stated in the tool, covered by the milestone file and the reading against the training record |
+| unmatched milestones silent (N6) | correct | PATCHED: reported in the manifest and on the terminal |
+| reference scope: file types, other machines (N7) | correct, inherent | ACCEPTED LIMIT, stated in the tool's text; `.ipynb` and `.slurm` added |
+| protected globs through a symlinked or different home; root (N9) | correct | PATCHED: globs matched with the home as written and resolved; refusal as root. Test |
+| live-queue check: path forms, dict-shaped queue fails open, stale (N10 / L9) | correct | PATCHED: queues read again before every file; fail closed on anything but a list of entries or no queue; matched as written, resolved, with `~`, by ending and by RUN DIRECTORY. Tests. Not solved: coordination with the worker's lock (a job queued in the instant between the last read and the unlink) — the run-directory match and the open-file check narrow it; stated |
+| a crash loses the tombstones (N11 / L11) | correct | PATCHED: journal synced BEFORE each unlink; per-file errors recorded and the run goes on; freed bytes from the file at removal. Tests |
+| no re-check after the hash; open-file listing dropped descriptors (N12 / L7, L9) | correct | PATCHED: every condition checked again after the hash; no symbolic link in the path; unlink through the held directory descriptor after comparing it; listing fixed. Tests for seven things happening during the hash |
+| anchor logic, 1-second times (N13, N14 / L8, L10) | correct | PATCHED: nanosecond times for file and anchor; anchor by exact name |
+| authorisation scope (N14 / L6) | correct | PATCHED: bound to the dry run's file count and bytes, the manifest's host, a manifest age of at most 24 h; executing refuses a different set. Not adopted: a signed list of paths (the manifest hash plus the exact count and bytes of the eligible set serve) |
+| the ad-hoc group script as approval input (N15 / L12) | correct | REPLACED: approval numbers come from `prune-manifest` without `--execute` (the same code path that removes) |
+| snapshot: dtypes, non-tensor entries, tied weights, NaN, arrays, sources without optimizer, hashing and races (N17-N20 / L13, L14) | correct except the dtype branch (Luna: sound for dense tensors; Neon: fails on bfloat16 — verified: `numpy()` does fail on bfloat16) | PATCHED: raw bytes of any dtype, length-prefixed fields, storage sharing recorded, strict containers, bit-equal NaN and arrays, refusal without optimizer, source re-hashed after reading, cache-neutral hashing. Tests. `check` proves self-consistency only: stated |
+| tests (N21 / L15) | correct (one assertion was vacuous) | PATCHED: 30 destructive tests, 7 manifest tests, 6 snapshot tests; they pass on a Linux worker |
+
+Still required before the first real removal: a second look by a reviewer at the corrected code (re-review requested),
+and the owner's approval of the dry-run output per machine.

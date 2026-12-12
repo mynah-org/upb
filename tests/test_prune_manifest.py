@@ -131,7 +131,7 @@ def test_every_stop_condition_stops_the_removal(tmp_path, case, monkeypatch):
         assert not rep["removed"]
 
 
-@pytest.mark.parametrize("during", ["modified", "opened", "hardlinked", "anchor_removed", "queued", "vanished"])
+@pytest.mark.parametrize("during", ["modified", "opened", "hardlinked", "anchor_removed", "anchor_touched", "queued", "vanished"])
 def test_whatever_happens_while_a_file_is_hashed_is_seen_before_it_is_removed(tmp_path, during):
     fam, man, q, auth, tmp = setup(tmp_path)
     target = fam / "a" / "run" / "checkpoint_00000500.pt"
@@ -148,6 +148,8 @@ def test_whatever_happens_while_a_file_is_hashed_is_seen_before_it_is_removed(tm
                 os.link(target, tmp / "frozen.pt")
             elif during == "anchor_removed":
                 (fam / "a" / "run" / "checkpoint_00001500.pt").unlink()
+            elif during == "anchor_touched":
+                os.utime(fam / "a" / "run" / "checkpoint_00001500.pt", ns=(1, 1))
             elif during == "queued":
                 q.write_text(json.dumps([{"id": "n", "status": "PENDING", "command": f"eval {target}"}]))
             elif during == "vanished":
@@ -198,6 +200,9 @@ def test_authorisations_that_do_not_fit_are_refused_before_anything_is_touched(t
     other = json.loads(man.read_text()); other["host"] = "another-machine"; (tmp / "other.json").write_text(json.dumps(other))
     with pytest.raises(SystemExit):                                           # a manifest made on another machine
         L.prune_manifest(str(tmp / "other.json"), {**signed, "manifest_sha256": hashlib.sha256((tmp / "other.json").read_bytes()).hexdigest()}, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=j)
+    old = json.loads(man.read_text()); old["generated_at"] = "2026-01-01T00:00:00Z"; (tmp / "old.json").write_text(json.dumps(old))
+    with pytest.raises(SystemExit):                                           # a manifest made long ago: records written since are not in it
+        L.prune_manifest(str(tmp / "old.json"), {**signed, "manifest_sha256": hashlib.sha256((tmp / "old.json").read_bytes()).hexdigest()}, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=j)
     man.write_text(man.read_text() + " ")                                     # the manifest was edited after the approval
     with pytest.raises(SystemExit):
         L.prune_manifest(str(man), signed, PROT, [str(q)], execute=True, is_open=NOT_OPEN, journal=j)

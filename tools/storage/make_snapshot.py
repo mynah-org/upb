@@ -93,6 +93,8 @@ def make(src: str, out: str) -> tuple[int, dict]:
         if recorded and recorded != src_sha:
             return 3, {"refused": f"the source's sha256 differs from its index file ({idx})"}
     ck = load(src)
+    if sha256_file(src) != src_sha:
+        return 3, {"refused": "the source changed between its hash and its reading"}
     if not isinstance(ck, dict) or ck.get("snapshot"):
         return 3, {"refused": "the source is not a checkpoint payload, or is already a snapshot"}
     if not ck.get("model") or not ck.get("cpe"):
