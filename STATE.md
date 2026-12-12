@@ -1,6 +1,6 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-12 22:10 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-nc1-*`).
+Last update: 2026-12-12 22:35 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-nc1-*`).
 
 ## START HERE (any agent: Codex, Neon, another model — the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks), this file, `FINDINGS.md` (what is established, corrected, rejected).
@@ -31,8 +31,8 @@ restarts the worker (`bash standalone/start_worker.sh standalone`). Status and t
 live: `reviews/20261213_keeper/RECONCILIATION.md`.
 | worker | chain (in order) | rules |
 |---|---|---|
-| 1 | Track S: `K0Lb` — second seed of plain Kabyle at 2,000 steps (training, zˤ / sˤ / ħ / full q panels scored here, preservation) | `docs/SUPERVISED_TRACK.md` section 13.1 with its amendment |
-| 2 | Track R: last entries of revision-6 stage 2 (`AB6n`, `AB6` preservation), then the full q panel of `K0L`; then idle → cold-start phase 2 | `docs/OBJECTIVE_R6.md` section 5; readout 30.2, 30.4 |
+| 1 | Track S: `K0Lb` — last entries (full q panel, preservation); then IDLE | `docs/SUPERVISED_TRACK.md` section 13.1 with its amendment |
+| 2 | IDLE: stage 2 of revision 6 (`AB6n`, `AB6`), the full q panel of `K0L` and the cold-start chain `SA-CS2-*` are complete | — |
 Specifications of these chains: `reviews/20261212_nc1/specs/`.
 CPU readouts on worker 1, without the development machine (tmux, scripts under `$UPB_RUNTIME/exp/nc1/logs/`):
 `upb-nc1-c7` (`wait_c7.sh`, first version: it writes its DONE markers whatever its steps returned and can wait for
@@ -40,29 +40,39 @@ ever on an entry that ends INCONCLUSIVE — READ ITS LOGS FOR ERRORS before usin
 `fr_r1.log`, preservation → `preserve_pv3.log`, `c7a.DONE`; then `fr_r2.log`, `preserve_pv4.log`, `c7b.DONE`; then
 collection `c7` (stage 2), `preserve_pv5.log`, `c7c.DONE`. `upb-nc1-c8b` (`wait_c8b.sh`: bounded waits, FAILED
 marker): collection `c8` (`K0`, `K0b`, `K0L`, `K0Lb`), `preserve_pv6_*.log`, `c8.DONE` or `c8.FAILED`.
-**READ and written**: readout sections 30, 30.4, 31, 31.3, 31.4. In one line each: neither revision-6 arm
-separates q from plain k better than revision 5 (stage 2 is a retention diagnostic, not a recipe); plain
-supervision at 2,000 steps (`K0L`, ONE seed, raw weights) meets the joint zˤ rule with the twins preserved — that
-exposure explains the gap to the twin term is a HYPOTHESIS (31.4), not a finding; the stabilised bundle lost the
-acquisition, which says it was too conservative.
-**Not yet read** (in order; all CPU): (1) the French round by `docs/SUPERVISED_TRACK.md` section 11 (`fr_r1.log`,
-`fr_r2.log`), then `docs/DATA_OUTCOMES.md`; (2) preservation panels of `K0b`, `K0s`, `K0L` (`preserve_pv3.log`);
-(3) stage 2 by section 5, with plain k judged q and d' beside q; (4) `K0Lb` and `K0L`'s full q panel by section
-13.1 and its amendment (verdicts as written AND beside real speech); (5) the stage-1 telemetry of revision 6
-(30.4 item 8); (6) alignment coverage and common-sample comparisons owed for sections 30-31 (31.4 item 5);
-(7) retention of finished arms — AFTER the EMA readouts the proposal asks for, which need the checkpoints.
-**Next GPU work is NOT decided**: `PLAN.md`, "PROPOSAL after `K0L`" (owner's decision). Nothing new is queued.
-**Code written after the outage, NOT deployed in the workers' live checkouts** (status per component:
-`docs/REVIEW_STATUS.md`): keeper (three reviews; dry-run only), `experiments/nc1/fetch.sh` (rewritten, two
-reviews), launcher guard corrections (reviewed: GO), dose builder with reproducibility receipt (one review,
-corrections applied, second review owed). STIT, local branches not pushed: selector version 5
-(`fix/third-review-select-identity`; NOT the pin, one finding open), `stit.receipt` (`feature/dataset-receipt`).
-Reviews of 12-13 December and their dispositions: `reviews/20261213_keeper/`, `reviews/20261213_code_review/`
-(third and fourth round), `reviews/20261213_coordinator_outage/`, `reviews/20261213_r6_tradeoff/`,
-`reviews/20261213_track_allocation/`, `reviews/20261213_dataset_receipt/`; received and NOT yet reconciled:
-`reviews/20261213_eos/` (stopping and promotion gates), `reviews/20261213_architecture/` (handover, worker-side
-decision rules), `reviews/20261213_prepublish/` (the checker: advisory use only).
-Not committed: `tools/release/prepublish_check.py` with its tests (reviewed, corrections not applied).
+**READ and written**: readout sections 30-33. In one line each: neither revision-6 arm separates q from plain k
+better than revision 5 (stage 2 is a retention diagnostic, not a recipe); plain supervision at 2,000 steps (`K0L`,
+ONE seed, raw weights) meets the joint zˤ rule with the twins preserved — "exposure explains the gap" is a
+HYPOTHESIS (31.4); French (section 32, first seed, raw weights): one hour is ACQUIRED at 500 steps by the round's
+rule, three hours read best and STOP WORST (32 of 188 parent-language generations at the cap), selection has no
+verdict yet; the modifier is about 1.75 times the core in every trained checkpoint (section 33): it fits the
+strength trade-off and does not explain the seed that lost its base.
+**Direction (owner, 2026-12-12 night)**: plain supervised training with replay is the PROVISIONAL default of Track
+S; contrastive-loss work is suspended there; CPU and existing-artifact diagnostics come before any new training
+(`docs/SUPERVISED_TRACK.md` section 14: raw against EMA, EMA semantics, stopping measured before it is treated,
+promotion gates rewritten); the three-arm encoder comparison (section 15) and the residual-modifier variant
+(`docs/NEXT_CYCLE.md`, "Variant V1") are designed, not launched. `PLAN.md` holds the allocation proposal and the
+backlog. **No new GPU chain is queued.**
+**Not yet read** (in order; all CPU): (1) French second seeds (`fr_r2.log`, `preserve_pv4.log`) and the paired
+bootstrap of rule 4, then `docs/DATA_OUTCOMES.md`; (2) stage 2 of revision 6 (collection `c7`) — BY HAND beside
+real speech with plain k judged q and d', never through an automatic joint verdict without its gates; (3) `K0Lb`
+and `K0L`'s full q panel (collection `c8`) by section 13.1 and its amendment; (4) the stage-1 telemetry of revision
+6 (30.4 item 8); (5) alignment coverage and common-sample comparisons owed for sections 30-32 (31.4 item 5);
+(6) raw against EMA on existing checkpoints (needs a short GPU generation chain; checkpoints are NOT retained
+before it). Cold-start phase 2: its chain `SA-CS2-*` completed on worker 2 (smoke, gated 12-step training, readout,
+retention: all PASS in the queue); the fresh session's own report is `reviews/20261213_cold_start/REPORT_PHASE2.md`
+when written — read it before calling the handover verified for execution.
+**Adversarial reviews of 12 December** (Muse, audited by Neon): `reviews/20261213_adversarial/RECONCILIATION.md`
+(finding by finding), ledger D13-13 to D13-22. FIXED on `main`: gated joint verdicts, transfer of a directory
+already present, the default donor receipt, abbreviated launcher options, the STIT dependency. On the branch
+`trainer-rev7` (pinned to NO stage, nothing runs it): finite arguments, exact segment exclusion with length,
+resume manifest integrity. OPEN: the source pin of the data-preparation code, the promotion gates, the stop-loss
+imbalance, the identity threshold's left-end bias. Verification of these corrections by the reviewer: requested.
+**Code NOT deployed in the workers' live checkouts** (status per component: `docs/REVIEW_STATUS.md`): everything
+written since the outage — keeper (dry-run only, from an isolated copy), `fetch.sh`, launcher guards, verdict
+tool, dose builder with receipt. Reviews and dispositions: `reviews/20261213_*`; received and not reconciled point
+by point: `reviews/20261213_eos/`, `reviews/20261213_architecture/` (summarised in `PLAN.md`),
+`reviews/20261213_prepublish/` (the checker stays uncommitted and advisory).
 
 ## What is established today (details and numbers: `FINDINGS.md`, readout sections 28-29, the documents above)
 - **G1 as a TTS** (matched panel, same items, prompts, seeds and recogniser): at the real-speech floor on it, cs,
@@ -99,7 +109,7 @@ Not committed: `tools/release/prepublish_check.py` with its tests (reviewed, cor
   both workers, digest `922655d9…4055`). A gated training asks for stage **`R6P`** (`UPB_GATE_STAGE=R6P` in the
   queue entry; default `NC1` is bound to revision 5 and is refused from this checkout — by design).
 - A donor set other than the Kabyle default needs a licence receipt (`UPB_DONOR_RECEIPT`), or the launcher refuses.
-- Ledger: the checkout's ledger has 409 findings (D13-01 to D13-12: code reviews of 13 December, the outage, the
+- Ledger: the checkout's ledger has 419 findings (D13-01 to D13-22: code reviews of 13 December, the outage, the
   STIT trees on the workers); the one INSTALLED on both workers is the earlier 397-finding file (sha256
   `9b5a4a29…97b4`) and stays so while chains run: installing the new one changes the hash every gate checks. PATCHED is
   not VERIFIED; review status per component: `docs/REVIEW_STATUS.md` (launchers: patched twice, re-review pending —
