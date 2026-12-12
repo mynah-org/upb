@@ -1,0 +1,34 @@
+# Training data and licences of `v0.2.0-preview.1` (verification record, 2026-12-12)
+
+What was checked: the training manifest of the anchor (11,412 rows, 22.3 h, sha256 `44005561…bd09`) was read row by
+row on the worker; each row's corpus was taken from its audio path and file-name convention, and the corpora were
+matched with the data record of the phoneme line (`docs/phoneme-tts-training.md` of the runtime repository, which
+the pool was built from). Licence TEXTS were not re-downloaded today: the licences below are the ones recorded
+there and published by the corpora; "VERIFIED" means "the rows are from this corpus by path and name", not a legal
+review.
+
+| language | rows | corpus (by path / file name) | licence of the corpus | status |
+|---|---|---|---|---|
+| it | 2,000 | 400 Multilingual LibriSpeech (reader-id file names), 1,600 from the pool built on MLS + FLEURS | MLS: CC BY 4.0; FLEURS: CC BY 4.0 | VERIFIED for the 400 MLS rows; pool rows: corpus by build record, per-row source id NOT kept in the manifest |
+| en | 1,816 | FLEURS (numeric ids) | CC BY 4.0 | corpus by build record |
+| hi | 1,518 | FLEURS | CC BY 4.0 | corpus by build record |
+| cs | 1,991 | Common Voice 17 (file names `common_voice_cs_*`) + FLEURS | CV: CC0; FLEURS: CC BY 4.0 | VERIFIED for the Common Voice rows by name |
+| sw | 2,000 | Common Voice 17 (`common_voice_sw_*`) + FLEURS | CC0; CC BY 4.0 | VERIFIED for the Common Voice rows by name |
+| yo | 1,739 | FLEURS | CC BY 4.0 | corpus by build record |
+| xh | 348 | numeric ids, added with the Mixed23 pilot | **TO CONFIRM** (believed FLEURS `xh_za`, CC BY 4.0; the source is not stated in the records read today) | OPEN |
+| foundation | — | `kyutai/pocket-tts`, `languages/english_2026-09_24l` | CC BY 4.0 (gated download: its terms must be accepted) | recorded in every training configuration |
+
+Consequences for a release:
+- CC BY 4.0 corpora and foundation require ATTRIBUTION in the card (Multilingual LibriSpeech, FLEURS, Kyutai Pocket
+  TTS) and a statement of changes; CC0 (Common Voice) requires none, and Mozilla asks not to try to identify
+  speakers.
+- The weights are a derivative of a CC BY 4.0 foundation: the weights' own licence must be compatible (the earlier
+  releases of this line used CC BY 4.0).
+- **Voices**: the corpora license the recordings, not a consent to publish cloned voices of their speakers. The
+  card's audio examples and default voices must use consented voices only (the rule of the earlier releases); no
+  clone of a FLEURS / Common Voice / MLS speaker is published as a sample.
+- Speakers per recording are not identified in FLEURS / Common Voice rows (the pool records "per recording"): no
+  per-speaker cap can be stated for them.
+
+OPEN before publication: the xh source and licence; a per-row source id for the pool rows (the build record states
+the corpus per language, the manifest does not carry it); the owner's choice of the weights' licence.

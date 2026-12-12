@@ -96,7 +96,7 @@
   "speaker similarity",
   "matched comparison with G0 and Mixed23 on the overlapping languages",
   "yo stopping: fixed without truncation or the language listed as unsupported",
-  "data and voice licences of the seven training sets confirmed for redistribution of weights",
+  "data and voice licences: corpora identified and recorded (DATA_LICENCES.md); OPEN: the xh source, the weights' licence, consented example voices",
   "the owner's explicit approval of the exact files (hashes above)"
  ],
  "standalone_inference": {
