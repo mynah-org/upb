@@ -534,3 +534,26 @@ Rules written beforehand: NIGHT_PLAN.md, "Relational parents". Same panel, every
   well below the true-core hybrid. If REL2 agrees, the provisional reading is that true core geometry (or another
   property that the derangement also changes: the map stretches core distances, 8.0 against 6.8) contributes about
   0.4 of the 0.5 hybrid-over-flat difference, and the modifier relation alone about 0.13. Not a claim yet.
+
+## 20. Second relational parent (REL2, the bounded map) and the parent-level verdict (read 07:40 UTC)
+| arm | zˤ judged marked | plain z | against hybrid held-out | against flat held-out |
+|---|---|---|---|---|
+| REL2 (bounded derangement), zˤ seen | 0.967 [0.935, 0.993] | 0.04 | — | — |
+| **REL2, zˤ held out** | **0.607 [0.527, 0.685]** | 0.00 | −0.120 [−0.217, −0.026] | +0.407 [0.304, 0.506] |
+| REL1 (free derangement), zˤ held out | 0.333 [0.260, 0.409] | 0.00 | −0.393 | +0.133 |
+| REL1, zˤ seen | 0.660 | 0.04 | | |
+| hybrid, true cores, held out / flat held out | 0.727 / 0.200 | 0.04 / 0.04 | | |
+
+- **Verdict by the rule fixed beforehand: INCONCLUSIVE at parent level** — the two maps disagree (0.33 and 0.61), and
+  neither falls in the "no detectable difference from hybrid" case (both intervals against hybrid exclude zero) nor
+  in the "at the flat level" case (both are above flat with intervals excluding zero). Recorded as such; the
+  validity gate on the relational parents' own panels is still queued.
+- What the two maps show together, as an observation and not a claim: with the modifier relations kept and the
+  cores deranged, the held-out marking is still acquired above the flat encoder, and how much of it survives
+  follows how the cores were deranged — the bounded map keeps 0.61 of the hybrid's 0.73 and a seen arm equal to the
+  hybrid's (0.97), the free map 0.33 and a weaker seen arm (0.66). HYPOTHESIS for the next cycle: the marking needs
+  the modifier relation AND a core geometry in which the base of the held-out segment still lies near where its
+  trained neighbours' bases lie; a graded series of derangements (distance moved as the dose) tests it. Two maps,
+  one acquisition seed each, core distances not matched between maps: nothing more can be said.
+- For the record of predictions: no prediction was written for the ORDER of the two maps; the plan only said both
+  had to agree for a parent-level reading. They did not.
