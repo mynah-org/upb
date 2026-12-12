@@ -33,7 +33,7 @@ def by_name(files):
 
 def test_decisions_per_file(tmp_path):
     fam = tree(tmp_path)
-    d = by_name(M.decide(M.weights_under(str(fam), 1), M.references([str(tmp_path)])))
+    d = by_name(M.decide(M.weights_under(str(fam), 1), M.references([str(tmp_path)])[0]))
     assert d["s4/checkpoint_003000.pt"] == ("KEEP", "last") and d["s4/checkpoint_001000.pt"] == ("REMOVE", "intermediate")
     assert d["s4/checkpoint_002000.pt"] == ("KEEP", "referenced")                       # the parent of s5
     assert d["s4/optim_001000.pt"] == ("REMOVE", "optimizer_intermediate") and d["s4/optim_002000.pt"] == ("REMOVE", "optimizer_intermediate")
@@ -46,7 +46,9 @@ def test_decisions_per_file(tmp_path):
 def test_a_bare_file_name_is_not_a_reference_and_the_output_is_never_overwritten(tmp_path):
     fam = tree(tmp_path)
     (tmp_path / "note.md").write_text("we looked at checkpoint_001000.pt once\n")
-    d = by_name(M.decide(M.weights_under(str(fam), 1), M.references([str(tmp_path)])))
+    (tmp_path / "other.log").write_text(f"[INFO] saved {fam}/s4/checkpoint_001000.pt\n[INFO] resumed from {fam}/s4/checkpoint_001000.pt (step 1000)\n")     # a trainer's own lines
+    (tmp_path / "inventory.json").write_text("\n".join(f"{fam}/s4/checkpoint_001000.pt and /x/r{i}/checkpoint_000001.pt" for i in range(70)))
+    d = by_name(M.decide(M.weights_under(str(fam), 1), M.references([str(tmp_path)])[0]))
     assert d["s4/checkpoint_001000.pt"] == ("REMOVE", "intermediate")
     out = tmp_path / "m.json"
     args = [str(out), "--family", f"fam={fam}", "--refs", str(tmp_path), "--min-mb", "0"]
@@ -54,4 +56,19 @@ def test_a_bare_file_name_is_not_a_reference_and_the_output_is_never_overwritten
     body = json.loads(out.read_text())
     s = body["families"]["fam"]["summary"]
     assert s["runs"] == 2 and s["by_decision"]["REMOVE:optimizer_intermediate"]["files"] == 3 and s["by_decision"]["KEEP:referenced"]["files"] == 1
+    assert str(tmp_path / "inventory.json") in body["records_treated_as_inventories"]
     assert M.main([str(tmp_path / "x.json")]) == 2
+
+
+def test_generic_run_directories_do_not_make_every_run_depend_on_every_log(tmp_path):
+    """Phoneme runs all live in <name>/run/: a relative mention `run/checkpoint_…` in one run's recipe must not keep the others."""
+    for name in ("a", "b"):
+        for s in (500, 1000):
+            put(tmp_path / "fam" / name / "run" / f"checkpoint_{s:08d}.pt")
+    (tmp_path / "fam" / "b" / "recipe.sh").write_text("cp ../a/run/checkpoint_00000500.pt run/start.pt\npython eval.py run/checkpoint_00000500.pt\n")
+    d = {"/".join(f["path"].split("/")[-3:]): (f["decision"], f["reason"]) for f in M.decide(M.weights_under(str(tmp_path / "fam"), 1), M.references([str(tmp_path)])[0])}
+    assert d["a/run/checkpoint_00000500.pt"] == ("KEEP", "referenced")              # the parent that b copies
+    assert d["b/run/checkpoint_00000500.pt"] == ("KEEP", "referenced")              # b's own recipe evaluates it (the recipe sits outside b/run)
+    (tmp_path / "fam" / "b" / "recipe.sh").write_text("cp ../a/run/checkpoint_00000500.pt run/start.pt\n")
+    d = {"/".join(f["path"].split("/")[-3:]): (f["decision"], f["reason"]) for f in M.decide(M.weights_under(str(tmp_path / "fam"), 1), M.references([str(tmp_path)])[0])}
+    assert d["b/run/checkpoint_00000500.pt"] == ("REMOVE", "intermediate") and d["a/run/checkpoint_00000500.pt"] == ("KEEP", "referenced")

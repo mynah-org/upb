@@ -9,8 +9,10 @@ A RUN is a directory that holds at least one `checkpoint_<step>.pt`. Every weigh
           export         model.safetensors and other exported inference weights
           hardlinked     the inode has another name (a frozen model, a milestone, a candidate): removing this name
                          would free nothing, and the other name shows that somebody selected it
-          referenced     a record OUTSIDE the run names the file (a child's configuration, a queue entry, a script, a
-                         report, an evaluation): a parent or an evaluated checkpoint. The records are listed.
+          referenced     a record OUTSIDE the run names the file (a child's configuration, a copy or resume step of a
+                         recipe, a queue entry, a script, a report, an evaluation): a parent or an evaluated checkpoint.
+                         The records are listed. Not counted: a trainer's own "saved / resumed" lines, and listings
+                         that name more than 60 weight files (audit inventories), which are reported apart.
           unknown        any weight file whose name no rule knows — never proposed
   REMOVE  optimizer_intermediate   optim_<step>.pt of a step that is not the last (useless without its checkpoint's
                                    continuation; the run has moved on)
@@ -19,10 +21,10 @@ A RUN is a directory that holds at least one `checkpoint_<step>.pt`. Every weigh
           intermediate             checkpoint_<step>.pt that is not last, best, hardlinked or referenced
 
 References: every text file (configuration, script, log, report, manifest; at most 8 MB) under the reference roots is
-searched for names of weight files. A name is resolved against the file's directory, the home directory, and — to
-stay on the safe side — against EVERY weight file whose path ends with the same `<directory>/<file name>`; a bare
-file name with no directory never matches (it would match every run). A record inside the run itself (its own
-progress log) is not a reference.
+searched for names of weight files. An absolute name is one file. A relative name is resolved against the record's
+directory and — to stay on the safe side — against every weight file whose path ends with the same
+`<directory>/<file name>` (three components when the directory is a generic `run`, `train`, …); a bare file name
+never matches. A record inside the run itself is not a reference.
 
 usage: family_manifest.py OUT.json --family NAME=DIR [--family ...] --refs DIR [--refs ...] [--min-mb 20]
 The output is the input of an owner decision and of the prune step; this tool removes nothing."""
@@ -60,9 +62,18 @@ def weights_under(root: str, min_bytes: int) -> list[dict]:
     return out
 
 
-def references(roots: list[str], max_bytes: int = 8 << 20) -> dict:
-    """{mention: [record, ...]} where a mention is the path-like string found (normalised, at least one directory)."""
+OWN_LINE = re.compile(r"\bsaved\b|\bnew best\b|\bresumed from\b|no optimizer state|\bwrote\b|\bwriting\b")
+INVENTORY_AT = 60
+
+
+def references(roots: list[str], max_bytes: int = 8 << 20) -> tuple[dict, dict]:
+    """({mention: [record, ...]}, {record: mentions} for the records left out as inventories).
+    A mention is a path-like string with at least one directory, found on a line that is not a trainer's own message
+    about a file it has just written or resumed ("saved …", "new best …", "resumed from …": these describe the run,
+    they do not make another run depend on the file). A record that names more than INVENTORY_AT different weight
+    files is a listing (an audit inventory, a manifest), not a dependency, and is reported apart."""
     found: dict[str, list[str]] = {}
+    inventories: dict[str, int] = {}
     for root in roots:
         for d, dirs, files in os.walk(root):
             dirs[:] = [x for x in dirs if x not in SKIP_DIRS and not os.path.islink(os.path.join(d, x))]
@@ -76,24 +87,41 @@ def references(roots: list[str], max_bytes: int = 8 << 20) -> dict:
                     text = open(p, encoding="utf-8", errors="ignore").read()
                 except OSError:
                     continue
-                for m in set(NAME.findall(text)):
-                    m = os.path.normpath(os.path.expanduser(m))
-                    if "/" in m:
-                        found.setdefault(m, []).append(p)
-                        if not os.path.isabs(m):
-                            found.setdefault(os.path.normpath(os.path.join(d, m)), []).append(p)
-    return found
+                mine = set()
+                for line in text.splitlines():
+                    if "." not in line or OWN_LINE.search(line):
+                        continue
+                    for m in NAME.findall(line):
+                        m = os.path.normpath(os.path.expanduser(m))
+                        if "/" in m:
+                            mine.add(m)
+                if len(mine) > INVENTORY_AT:
+                    inventories[p] = len(mine); continue
+                for m in mine:
+                    found.setdefault(m, []).append(p)
+                    if not os.path.isabs(m):
+                        found.setdefault(os.path.normpath(os.path.join(d, m)), []).append(p)
+    return found, inventories
 
 
-def tail2(path: str) -> str:
-    return "/".join(path.split("/")[-2:])
+GENERIC = {"run", "runs", "train", "ckpt", "ckpts", "checkpoints", "checkpoint", "out", "output", "model", "models"}
+
+
+def tail_key(path: str):
+    """Key for matching a RELATIVE mention by its end: two components, three when the directory name says nothing
+    (every phoneme run lives in `<name>/run/`); None when even that is not available."""
+    parts = path.split("/")
+    if len(parts) >= 2 and parts[-2] not in GENERIC:
+        return "/".join(parts[-2:])
+    return "/".join(parts[-3:]) if len(parts) >= 3 else None
 
 
 def decide(files: list[dict], refs: dict) -> list[dict]:
     """Adds run, decision, reason, named_by to every weight file (pure, given the reference map)."""
     by_tail: dict[str, list[str]] = {}
     for m, recs in refs.items():
-        by_tail.setdefault(tail2(m), []).extend(recs)
+        if not os.path.isabs(m) and tail_key(m):               # an absolute mention names exactly one file
+            by_tail.setdefault(tail_key(m), []).extend(recs)
     by_dir: dict[str, list[dict]] = {}
     for f in files:
         by_dir.setdefault(os.path.dirname(f["path"]), []).append(f)
@@ -105,7 +133,7 @@ def decide(files: list[dict], refs: dict) -> list[dict]:
         last = max(steps) if steps else None
         for f in fs:
             n = os.path.basename(f["path"])
-            recs = sorted({r for r in refs.get(f["path"], []) + by_tail.get(tail2(f["path"]), []) if os.path.dirname(r) != d and not r.startswith(d + os.sep)})
+            recs = sorted({r for r in refs.get(f["path"], []) + refs.get(os.path.realpath(f["path"]), []) + by_tail.get(tail_key(f["path"]), []) if os.path.dirname(r) != d and not r.startswith(d + os.sep)})
             f["run"], f["run_last_step"], f["named_by"] = d, last, recs[:8]
             c, o = CKPT.search(n), OPTIM.search(n)
             if last is None:
@@ -128,11 +156,15 @@ def decide(files: list[dict], refs: dict) -> list[dict]:
 
 
 def summarise(files: list[dict]) -> dict:
-    g = lambda fs: round(sum(f["allocated"] for f in fs) / 2**30, 1)   # noqa: E731
-    out = {"files": len(files), "allocated_gib": g(files), "runs": len({f["run"] for f in files if f.get("run_last_step") is not None}), "by_decision": {}}
-    for f in files:
+    seen, total = set(), 0
+    out = {"files": len(files), "allocated_gib": 0.0, "runs": len({f["run"] for f in files if f.get("run_last_step") is not None}), "by_decision": {}}
+    for f in sorted(files, key=lambda x: x["decision"]):                 # KEEP first: an inode with a kept name is counted as kept
         k = f"{f['decision']}:{f['reason']}"
-        e = out["by_decision"].setdefault(k, {"files": 0, "allocated_gib": 0.0}); e["files"] += 1; e["allocated_gib"] += f["allocated"] / 2**30
+        e = out["by_decision"].setdefault(k, {"files": 0, "allocated_gib": 0.0}); e["files"] += 1
+        if tuple(f["inode"]) in seen:
+            continue                                                     # another name of an inode already counted: no further space
+        seen.add(tuple(f["inode"])); total += f["allocated"]; e["allocated_gib"] += f["allocated"] / 2**30
+    out["allocated_gib"] = round(total / 2**30, 1)
     for e in out["by_decision"].values():
         e["allocated_gib"] = round(e["allocated_gib"], 1)
     return out
@@ -154,8 +186,9 @@ def main(argv: list[str]) -> int:
         i += 2
     if os.path.exists(out_p) or not fams or not roots:
         print("the output exists, or no family / reference root given", file=sys.stderr); return 2
-    refs = references(roots)
-    body = {"schema": "upb-family-manifest/1", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "reference_roots": roots, "mentions": len(refs), "families": {}}
+    refs, inventories = references(roots)
+    body = {"schema": "upb-family-manifest/2", "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "reference_roots": roots, "mentions": len(refs),
+            "records_treated_as_inventories": inventories, "families": {}}
     for name, d in fams:
         files = decide(weights_under(d, int(min_mb * 2**20)), refs)
         body["families"][name] = {"root": d, "summary": summarise(files), "files": files}
