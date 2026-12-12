@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One step of the standalone validation. usage: run.sh STEP TAG RESULT.json PARENT EXISTING_CKPT PREVIOUS_GEN_DIR CFG
-# Second set (the execution contract): guards-refuse, train-default, retain, score, cleanup.
+# Second set (the execution contract): guards-refuse, train-default, retain, score, cleanup. Third: train-gated, cleanup.
 # The step's output goes to RESULT's log; RESULT.json gets status COMPLETE or FAILED (what the queue worker reads).
 set -uo pipefail
 STEP=${1:?}; TAG=${2:?}; RES=${3:?}; PARENT=${4:?}; EXISTING=${5:?}; PREV=${6:?}; CFG=${7:?}
@@ -47,6 +47,18 @@ step() {
                     "$UPB_PY" "$HERE/compare_audio.py" "$V/gen_existing" "$PREV" "$V/parity_previous.json" --require-identical
                     bash "$S/run_score.sh" "$V/gen_existing" VALIDATION "$CFG"
                     "$UPB_PY" "$HERE/compare_tokens.py" "$V/gen_existing_tokens.jsonl" "$(dirname "$PREV")/kab_tokens.jsonl" "$V/parity_tokens.json" ;;
+    train-gated)    # beyond a bounded smoke: a REAL gate of the stage, made from the installed ledger; a passing gate of a
+                    # stage bound to another trainer revision must be refused
+                    R9ROOT=$(dirname "$(dirname "$UPB_LEDGER")"); TS=$(date -u +%Y%m%dT%H%M%SZ); A="$UPB_REPO/experiments/r9/v3/audit_ledger.py"
+                    D=(); skip=0; for x in "${OPTS[@]}"; do if (( skip )); then skip=0; continue; fi; if [[ "$x" == --save-every ]]; then skip=1; continue; fi; D+=("$x"); done
+                    "$UPB_PY" "$A" gate "$UPB_LEDGER" "${UPB_GATE_OTHER_STAGE:-XZS}" "$V/gate_other.$TS.json" --evidence-root "$R9ROOT" ${UPB_GATE_WORKER:+--worker "$UPB_GATE_WORKER"} > /dev/null
+                    refused "$V/g_other" env UPB_GATE_RESULT="$V/gate_other.$TS.json" bash "$S/run_train.sh" "$V/g_other" "$PARENT" "${D[@]}" --steps 12
+                    grep -q "is not revision" "$V/refusal.last.log"
+                    "$UPB_PY" "$A" gate "$UPB_LEDGER" "${UPB_GATE_STAGE:-NC1}" "$V/gate_stage.$TS.json" --evidence-root "$R9ROOT" ${UPB_GATE_WORKER:+--worker "$UPB_GATE_WORKER"} > /dev/null
+                    aside "$V/gated"
+                    UPB_GATE_RESULT="$V/gate_stage.$TS.json" bash "$S/run_train.sh" "$V/gated" "$PARENT" "${D[@]}" --steps 12
+                    [[ "$(ls "$V/gated/train"/checkpoint_*.pt | wc -l)" == 1 && -s "$V/gated/train/checkpoint_000012.pt" ]]
+                    grep -q "stage ${UPB_GATE_STAGE:-NC1}, trainer revision r5" "$V/gated/guards/gate.txt"; cat "$V/gated/guards/gate.txt" ;;
     cpu-tests)      cd "$UPB_REPO"; CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" -m pytest tests -q -p no:cacheprovider ;;
     train-straight) bash "$S/run_train.sh" "$V/straight" "$PARENT" "${OPTS[@]}" ;;
     train-resume)   [[ -s "$V/resumed/train/checkpoint_000003.pt" ]] || bash "$S/run_train.sh" "$V/resumed" "$PARENT" "${OPTS[@]}" --stop-at 3

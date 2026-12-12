@@ -654,3 +654,73 @@ a failed prediction for the hybrid design, with these limits: one parent, one se
 parents' 11,412 pretraining rows carry the symbol q, realisation unverified — it could only have helped); the probe
 separates q from k and says nothing else about what was produced at the position (not decoded); no flat arm with q
 held out was run, so nothing is said about hybrid versus flat here.
+
+## 24. Joint reading of the day's arms: modifier marking × decoded base (EXPLORATORY; read 12:00 UTC)
+
+Owner's instruction: report identity and marking jointly, not marking alone. Method and limits as in section 12:
+the phone recogniser's decode at the token's position (`identity_extract.py`, `identity_summary.py`); it has no
+pharyngealised symbols, so it says whether the consonant is decoded as the expected BASE; no threshold, no
+copy-synthesis condition; the ceiling of the reading is the row of REAL recordings. Counts over all tokens, no
+intervals (exploratory). Summaries: `results/night/identity/summary_d12_{zx,sx,q}*.json`.
+**Acoustic voicing check: NOT applied** — the voicing rule failed its calibration gate (section 4) and stays
+unvalidated; no voicing statement is made for these arms.
+
+### zˤ panel (150 tokens): "marked AND decoded as z"
+| system | marked | decoded z | **marked AND z** | main other decodings |
+|---|---|---|---|---|
+| real recordings (ceiling) | 139 | 130 | **121** | a 7, o 4 |
+| hybrid parent 1 | 38 | 116 | 31 | s 19 |
+| hybrid parent 1, zˤ held out | 109 | 112 | **78** | deleted 10, ɔ 6 |
+| hybrid parent 2 (HYBP2) | 35 | 128 | 33 | deleted 8 |
+| HYBP2, zˤ held out | 117 | 114 | **90** | ɔ 14, o 6 |
+| relational parent 1 | 38 | 126 | 36 | deleted 8, s 6 |
+| relational parent 1, zˤ held out | 50 | 134 | 45 | — |
+| relational parent 2 | 35 | 117 | 32 | dʒ 9, s 9 |
+| relational parent 2, zˤ held out | 91 | 36 | **15** | deleted 29, v 19, a 11, ɔ 10 |
+| relational parent 2, seen arm | 145 | 129 | 126 | ɔ 9 |
+| joint holdout (zˤ + sˤ), hybrid seed 1 | 104 | 117 | **80** | v 8 |
+| joint holdout, hybrid seed 2 | 108 | 41 | **25** | v 21, ɔ 17, deleted 16, ð 13 |
+| joint holdout, hybrid seed 3 | 121 | 76 | **65** | deleted 14, v 10 |
+| joint holdout, flat seed 1 / 2 / 3 | 9 / 34 / 18 | 125 / 133 / 129 | **7 / 26 / 17** | — |
+
+### sˤ panel (57 tokens): "marked AND decoded as s"
+| system | marked | decoded s | **marked AND s** | main other decodings |
+|---|---|---|---|---|
+| real recordings (ceiling) | 44 | 52 | **39** | — |
+| hybrid parent 1 | 8 | 45 | 8 | — |
+| joint holdout, hybrid seed 1 / 2 / 3 | 19 / 30 / 34 | 49 / 35 / 42 | **18 / 21 / 24** | f 10 (seed 2), f 6 (seed 3) |
+| joint holdout, flat seed 1 / 2 / 3 | 8 / 10 / 11 | 51 / 48 / 51 | **7 / 8 / 11** | — |
+
+### q panel (434 q tokens, 73 k twins); the recogniser HAS a q symbol
+| system | q: marked by the probe | q: decoded q | q: decoded k | q: decoded p | **marked AND decoded q** | twin k decoded k / ɡ |
+|---|---|---|---|---|---|---|
+| real recordings (q tokens of the two emphatic panels, 54) | 53 of 53 | 33 | 2 | 1 | **32 of 54** | 34 / 1 of 53 |
+| hybrid parent 1 | 39 | 0 | 369 | 8 | 0 | 60 / 0 |
+| seen arm (q among the donor rows) | 338 | 27 | 113 | 121 | **27 of 434** | 26 / 26 |
+| held-out arm | 20 | 0 | 376 | 5 | 0 | 52 / 1 |
+
+### What this changes (failed predictions recorded explicitly)
+1. **The seed replication of section 22 holds for MARKING, not for the joint reading on zˤ.** By "marked AND z"
+   the hybrid's three seeds are 80, 25, 65 of 150 against flat 7, 26, 17: in seed 2 the hybrid is at the flat
+   arm's level (25 against 26) because the base is no longer decoded as z in 109 of 150 tokens (v, ɔ, deleted, ð).
+   The verdict REPLICATED of section 22 stands as written (its pre-written rule was on marking and is not edited);
+   **read jointly, zˤ composition is NOT replicated across acquisition seeds (2 of 3)**. On sˤ the joint counts are
+   18 / 21 / 24 against 7 / 8 / 11: same direction in the three seeds, at less than two thirds of the real
+   recordings' 39, with an f decoding appearing in seeds 2 and 3.
+2. **The gain of relational parent 2 (+0.37 marking, section 21) is not a zˤ**: 91 tokens marked, 15 marked and
+   decoded as z — BELOW its own parent's 32. Marking was bought by losing the base. Relational parent 1: 45 against
+   36. With identity, the parent-level picture is: hybrid parent 1 78, hybrid parent 2 90, relational 45 and 15.
+   The parent-level verdict stays INCONCLUSIVE; what the joint reading adds is that only the two hybrid parents show
+   a held-out zˤ with its base, and that one of three acquisition seeds of parent 1 does not.
+3. **Held-out q is realised as k** (376 of 434 decoded k, as in the parent: 369): substitution by the nearest
+   segment the model has, not deletion and not an intermediate. This answers the first question of stage 3 of
+   `docs/NEXT_CYCLE.md`.
+4. **New negative on the SEEN q arm**: the probe marks 338 of 433 q tokens, but the recogniser decodes q in 27,
+   p in 121 and k in 113 (real recordings: 33 of 54 decoded q), and the arm's plain k twins are decoded ɡ as often
+   as k (26 / 26; parent 60 / 0). The 0.78 of section 23 is therefore **marking by the probe, not an established
+   q**: either the probe's q|k direction accepts a non-uvular realisation (evaluator weakness: a calibration case
+   for STIT) or the arm produces a stop the recogniser places elsewhere. Not resolved here; the q capability of the
+   seen arm is UNVERIFIED until a listening check and a place measurement decide, and the held-out comparison of
+   section 23 is against an unverified reference.
+Limits: one recogniser, exploratory decode, no intervals; the real-recording ceiling is itself 0.81 (zˤ), 0.68 (sˤ)
+and 0.59 (q) for the joint count, so absolute joint rates are compared with those, not with 1.

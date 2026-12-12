@@ -1,0 +1,170 @@
+{
+ "schema": "upb-identity-q/1",
+ "reading": "EXPLORATORY: recogniser decode at the position of q and of its twin k; the recogniser has a q symbol; ceiling = real recordings (q tokens of the two emphatic panels)",
+ "systems": {
+  "real_zx_panel": {
+   "q": {
+    "read": 33,
+    "decoded": {
+     "q": 19,
+     "deleted": 7,
+     "o": 1,
+     "k": 1,
+     "a": 1,
+     "d": 1,
+     "ʁ": 1,
+     "p": 1
+    },
+    "probe_scored": 33,
+    "probe_marked_q": 33,
+    "marked_and_decoded_q": 19
+   },
+   "k": {
+    "read": 41,
+    "decoded": {
+     "k": 28,
+     "deleted": 5,
+     "a": 2,
+     "u": 2,
+     "d": 1,
+     "ð": 1,
+     "e": 1,
+     "r": 1
+    },
+    "probe_scored": 41,
+    "probe_marked_q": 0,
+    "marked_and_decoded_q": 0
+   }
+  },
+  "real_sx_panel": {
+   "q": {
+    "read": 21,
+    "decoded": {
+     "q": 14,
+     "deleted": 3,
+     "ð": 1,
+     "r": 1,
+     "t": 1,
+     "k": 1
+    },
+    "probe_scored": 20,
+    "probe_marked_q": 20,
+    "marked_and_decoded_q": 13
+   },
+   "k": {
+    "read": 12,
+    "decoded": {
+     "k": 6,
+     "deleted": 2,
+     "tʃ": 1,
+     "ɡ": 1,
+     "a": 1,
+     "aː": 1
+    },
+    "probe_scored": 12,
+    "probe_marked_q": 0,
+    "marked_and_decoded_q": 0
+   }
+  },
+  "HYBRID-PE": {
+   "q": {
+    "read": 434,
+    "decoded": {
+     "k": 369,
+     "deleted": 17,
+     "t": 13,
+     "p": 8,
+     "ɡ": 5,
+     "a": 4,
+     "f": 3,
+     "d": 3
+    },
+    "probe_scored": 433,
+    "probe_marked_q": 39,
+    "marked_and_decoded_q": 0
+   },
+   "k": {
+    "read": 73,
+    "decoded": {
+     "k": 60,
+     "deleted": 8,
+     "t": 2,
+     "s": 1,
+     "z": 1,
+     "e": 1
+    },
+    "probe_scored": 73,
+    "probe_marked_q": 3,
+    "marked_and_decoded_q": 0
+   }
+  },
+  "HYBRID-A4K": {
+   "q": {
+    "read": 434,
+    "decoded": {
+     "p": 121,
+     "k": 113,
+     "deleted": 40,
+     "a": 32,
+     "q": 27,
+     "ɔ": 22,
+     "t": 15,
+     "b": 10
+    },
+    "probe_scored": 433,
+    "probe_marked_q": 338,
+    "marked_and_decoded_q": 27
+   },
+   "k": {
+    "read": 73,
+    "decoded": {
+     "ɡ": 26,
+     "k": 26,
+     "deleted": 9,
+     "ɛ": 2,
+     "z": 1,
+     "a": 1,
+     "ŋ": 1,
+     "t": 1
+    },
+    "probe_scored": 73,
+    "probe_marked_q": 3,
+    "marked_and_decoded_q": 0
+   }
+  },
+  "HYBRID-XQ": {
+   "q": {
+    "read": 434,
+    "decoded": {
+     "k": 376,
+     "t": 9,
+     "deleted": 7,
+     "ɡ": 6,
+     "iː": 5,
+     "p": 5,
+     "b": 3,
+     "e": 3
+    },
+    "probe_scored": 433,
+    "probe_marked_q": 20,
+    "marked_and_decoded_q": 0
+   },
+   "k": {
+    "read": 73,
+    "decoded": {
+     "k": 52,
+     "deleted": 9,
+     "t": 5,
+     "a": 2,
+     "e": 1,
+     "x": 1,
+     "ɡ": 1,
+     "j": 1
+    },
+    "probe_scored": 73,
+    "probe_marked_q": 1,
+    "marked_and_decoded_q": 0
+   }
+  }
+ }
+}

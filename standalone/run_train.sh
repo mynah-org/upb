@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Acquisition training (revision-3 trainer, upbn/acquire3.py) from THIS checkout with the configured paths.
+# Acquisition training (acquisition trainer upbn/acquire3.py as it is in THIS checkout: revision 5, which reproduces
+# revision 3 when its added options are off) with the configured paths.
 # The same data, receipt and options contract as the campaign's run_acq3_train.sh; code and commit are recorded.
 # usage: run_train.sh RUN_DIR PARENT_CHECKPOINT [acquire3 options...]     (RUN_DIR must not hold a finished run)
 set -euo pipefail
