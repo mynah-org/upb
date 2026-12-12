@@ -320,3 +320,13 @@ def test_case_the_default_receipt_must_be_for_kabyle_and_is_the_record_copied_in
     assert rc == 4 and "has no checkpoint" in err
     src = open(os.path.join(ROOT, "standalone", "run_train.sh")).read()       # the copied record is the verified receipt, not the legacy one
     assert 'cp "${UPB_DONOR_RECEIPT:-$UPB_REPO/standalone/receipts/kab_default.json}" "$RUN/DONOR_RECEIPT.json"' in src
+
+
+def test_case_resume_needs_a_checkpoint_and_a_real_resume_passes_the_finished_run_check(tmp_path):
+    rc, err = launcher(tmp_path, "--steps", "6", "--resume")                  # nothing after it
+    assert rc == 4 and "has no checkpoint" in err
+    done = tmp_path / "run" / "train"; done.mkdir(parents=True); (done / "results.json").write_text("{}")
+    rc, err = launcher(tmp_path, "--steps", "6")
+    assert rc == 6                                                           # a finished run is not restarted ...
+    rc, err = launcher(tmp_path, "--steps", "6", "--resume", "c.pt")
+    assert rc != 6 and "finished or stopped run" not in err and "abbreviates" not in err    # ... but it may be resumed (later guards decide)

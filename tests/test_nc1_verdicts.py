@@ -276,3 +276,23 @@ def test_case_twin_rates_use_their_own_denominators():
     assert v(twin_read=100, twin_scored=89, twin_marked=5, twin_decoded_twin=80)[0] == V.INCONCLUSIVE
     with pytest.raises(ValueError):
         v(twin_read=24, twin_scored=24, twin_decoded_twin=25)
+
+
+# --- second verification (2026-12-13) ------------------------------------------------------------------------------------
+def test_case_count_only_mode_refuses_a_plan_with_any_gate_and_gates_stay_in_range():
+    for keep in V.GATES:                                          # a plan with ONE gate is neither gated nor historical
+        p = plan(); [p["capabilities"]["A"].pop(g) for g in V.GATES if g != keep]
+        with pytest.raises(ValueError):
+            V.judge(p, tables(), legacy_count_only=True)
+        with pytest.raises(ValueError):
+            V.judge(p, tables())
+    for key, bad in (("twin_preserved_min", 1.5), ("twin_false_alarm_max", -0.1), ("coverage_min", 1.01)):
+        p = plan(); p["capabilities"]["A"][key] = bad
+        with pytest.raises(ValueError):
+            V.judge(p, tables())
+    p = plan(); p["capabilities"]["A"].update(coverage_min=1.0, twin_preserved_min=1.0, twin_false_alarm_max=0.0)   # the strictest usable gates
+    t = tables(); t["zx"]["systems"]["A"]["zˤ|z"] = gated(twin_marked=0, twin_decoded_twin=100)
+    t["zx"]["systems"]["B"]["zˤ|z"] = gated(marked=5, decoded_identity=121, marked_and_identity=5, twin_marked=0, twin_decoded_twin=100)
+    assert V.judge(p, t)["arms"]["A"]["A"]["verdict"] == "ACQUIRED"
+    t["zx"]["systems"]["A"]["zˤ|z"] = gated(twin_marked=1, twin_decoded_twin=100)
+    assert V.judge(p, t)["arms"]["A"]["A"]["verdict"] == V.TWIN_DAMAGED

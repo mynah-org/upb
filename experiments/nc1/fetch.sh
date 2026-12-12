@@ -34,6 +34,7 @@ upb_fetch_list_ok() {         # LIST_TEXT -> 0 when it is a usable checksum list
 }
 upb_fetch_tree_problem() {    # DIR -> prints why a tree is not transferable (links, special files, escaped names), nothing when fine
   local odd esc
+  if [[ -L "$1" ]]; then printf '%s' "the directory itself is a link"; return 0; fi      # find would not look inside it
   odd=$(find "$1" -mindepth 1 ! -type f ! -type d -print 2> /dev/null | head -3 | tr '\n' ' ') || odd="(the tree could not be listed)"
   esc=$(find "$1" -mindepth 1 \( -name '*\\*' -o -name '*
 *' \) -print 2> /dev/null | head -c 200) || esc="(the tree could not be listed)"
@@ -78,8 +79,8 @@ upb_fetch() {
     fi
     local pend; if ! pend=$(mktemp "$man.pending.XXXXXX") || ! printf '%s\n' "$sums_r" > "$pend"; then rm -f "${pend:-}"; echo "fetch error: $arm/$name: its list could not be written" >&2; return 2; fi
     rc=0; miss=$(upb_fetch_missing "$pend" "$sums_l") || rc=$?
-    if [[ "$rc" != 0 ]]; then rm -f "$pend"; echo "fetch error: $arm/$name is here but differs from the peer's (first differences: $(printf '%s' "$miss" | tr '\n' ' ')); it is left in place: set it aside by hand and fetch again" >&2; return 2; fi
-    if ! mv "$pend" "$man"; then rm -f "$pend"; echo "fetch error: $arm/$name equals the peer's but its list could not be written" >&2; return 2; fi
+    if [[ "$rc" != 0 ]]; then rm -f "$pend" || true; echo "fetch error: $arm/$name is here but differs from the peer's (first differences: $(printf '%s' "$miss" | tr '\n' ' ')); it is left in place: set it aside by hand and fetch again" >&2; return 2; fi
+    if ! mv "$pend" "$man"; then rm -f "$pend" || true; echo "fetch error: $arm/$name equals the peer's but its list could not be written" >&2; return 2; fi
     return 0
   fi
   if [[ "$rc" == 1 ]]; then return 1; fi

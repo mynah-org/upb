@@ -20,6 +20,7 @@ for ((i = 0; i < ${#args[@]}; i++)); do
 done
 RESUME=0; for x in "$@"; do [[ "$x" == --resume || "$x" == --resume=* ]] && RESUME=1; done
 for x in "$@"; do if [[ "$x" == --resume= ]]; then echo "refused: --resume= has no checkpoint" >&2; exit 4; fi; done
+if [[ "${!#}" == --resume ]]; then echo "refused: --resume has no checkpoint" >&2; exit 4; fi      # the last word: nothing follows it
 # without --resume a directory that already holds a result is never written again (a stopped run also writes one):
 # checked BEFORE the guards, which write their records into the run directory
 if (( ! RESUME )) && [[ -e "$RUN/train/results.json" ]]; then echo "$RUN/train holds a finished or stopped run (use --resume to continue it)" >&2; exit 6; fi

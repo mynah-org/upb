@@ -17,7 +17,7 @@ that marked every plain twin, or one whose probe scored two thirds of its tokens
   (whatever the count says, absent included: too little was measured);
 - "twin_false_alarm_max": twin_marked / twin_scored must not exceed it;
 - "twin_preserved_min": twin_decoded_twin / twin_read must reach it;
-  a count that would read ACQUIRED, RETAINED, PARTIAL or PRESENT_WITHOUT_ITS_ROWS with a twin gate failed reads
+  a count that would read ACQUIRED, RETAINED or PARTIAL with a twin gate failed reads
   TWIN_DAMAGED (the count verdict is kept beside it as "count_verdict"); twin counts missing = INCONCLUSIVE.
   Every joint entry also carries "twin": OK / DAMAGED / NOT_MEASURED, printed beside the verdict, so that an arm
   that is ABSENT, NOT_ACQUIRED, FORGOTTEN or PRESENT_WITHOUT_ITS_ROWS with a damaged twin shows it under its own name.
@@ -69,8 +69,8 @@ def check_capability(cap: dict, legacy_count_only: bool = False) -> None:
         missing = [g for g in GATES if g not in cap]
         if missing and not legacy_count_only:
             raise ValueError(f"a joint capability needs {missing}: a joint count alone is not a verdict")
-        if legacy_count_only and not missing:
-            raise ValueError("count-only mode is for the historical plan WITHOUT gates: a plan that has them is judged with them")
+        if legacy_count_only and len(missing) != len(GATES):       # ANY gate present, also a plan that has only some of them
+            raise ValueError("count-only mode is for the historical plan WITHOUT gates: a plan that has any is judged with all of them")
         if not missing:                                 # a gate that cannot refuse anything is not a gate
             _num(cap, "coverage_min", lo=0, hi=1, strict_lo=True)
             _num(cap, "twin_preserved_min", lo=0, hi=1, strict_lo=True)

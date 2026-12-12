@@ -253,3 +253,28 @@ def test_case_a_directory_here_without_a_list_is_refused_when_it_holds_a_link(tm
     os.symlink("/nonexistent", x / "A/g/extra")
     r, x = fetch(tmp_path)
     assert "RC=2" in r.stdout and "links or special files" in r.stderr and not (x / "A/g.fetch_manifest.sha256").exists()
+
+
+# --- second verification (2026-12-13) ------------------------------------------------------------------------------------
+def test_case_a_file_replaced_by_one_whose_name_only_starts_the_same_is_seen(tmp_path):
+    """The list is compared by WHOLE lines: a.wav missing and a.wav.bak present with the same bytes is not a.wav."""
+    r, x = fetch(tmp_path)
+    assert "RC=0" in r.stdout
+    (x / "A/g/a.wav").rename(x / "A/g/a.wav.bak")
+    r, _ = fetch(tmp_path, mode="unreachable")
+    assert "RC=2" in r.stdout and "no longer equals its verified list" in r.stderr
+
+
+def test_case_a_directory_here_without_a_list_is_refused_for_an_escaped_name_or_when_it_is_itself_a_link(tmp_path):
+    import shutil
+    peer, x, _ = world(tmp_path)
+    g = peer / "upb-runtime/exp/nc1/A/g"
+    (g / "a\\b.wav").write_bytes(b"zz")
+    shutil.copytree(g, x / "A/g")
+    r, x = fetch(tmp_path)
+    assert "RC=2" in r.stdout and not (x / "A/g.fetch_manifest.sha256").exists(), r.stdout + r.stderr
+    (g / "a\\b.wav").unlink(); shutil.rmtree(x / "A/g")
+    real = tmp_path / "elsewhere"; shutil.copytree(g, real); os.symlink("/nonexistent", real / "extra")
+    os.symlink(str(real), x / "A/g")                                         # the directory is a link to a tree that holds a link
+    r, x = fetch(tmp_path)
+    assert "RC=2" in r.stdout and "is a link" in r.stderr and not (x / "A/g.fetch_manifest.sha256").exists(), r.stdout + r.stderr
