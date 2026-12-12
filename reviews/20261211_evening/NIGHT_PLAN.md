@@ -150,3 +150,14 @@ matrix is the prerequisite), new data.
   replacement by a norm-matched random vector at each strength, scaling on plain z, copy-synthesis of real
   recordings (the ceiling of the decoding on codec audio): listed as the controls a trade-off claim still needs.
 - The split by speaker leaves about 75 tokens per half and sentences may repeat across halves: stated limits.
+
+## Addendum 3 (04:45 UTC): seed replication of the joint sibilant holdout on worker 2
+Worker 2's lane ended at about 04:40 UTC with 19 authorised hours left and nothing admissible to run (the relational
+readouts need the scorer that exists only on worker 1; the graded donor exclusion has no audited manifests). The
+strongest result of the night (section 16 of the readout: hybrid − flat with neither sibilant emphatic trained) rests
+on one seed per arm, so its replication was released there: hybrid and flat arms, acquisition seeds 2 and 3, the
+seed-1 commands with only the seed, the run name and the copy of the hybrid parent changed (checked by test);
+readouts on both panels on worker 1 at the end of its lane. Generator `experiments/r9/next/make_night6_entries.py`
+(reading rule inside, fixed before any result), independent review and dispositions in `reviews/20261212_night6/`.
+Released by the ledger gate of stage XZS on worker 2 at 04:45 UTC: budget 61.08 h used, 14.12 h left after the
+stage's 4.8 h estimate; no blocking finding, no evidence problem. Worker-1 entries added after the gate passed.
