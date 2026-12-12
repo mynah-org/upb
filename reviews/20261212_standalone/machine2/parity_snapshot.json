@@ -1,0 +1,25 @@
+{
+ "status": "COMPLETE",
+ "files": 4,
+ "byte_identical": 4,
+ "missing_in_old": 0,
+ "largest_sample_difference": 0.0,
+ "rows": [
+  {
+   "file": "wav/upb_true_cfg2__common_voice_kab_19430386__s11.wav",
+   "identical": true
+  },
+  {
+   "file": "wav/upb_true_cfg2__common_voice_kab_19382471__s11.wav",
+   "identical": true
+  },
+  {
+   "file": "wav/upb_true_cfg2__common_voice_kab_19183673__s11.wav",
+   "identical": true
+  },
+  {
+   "file": "wav/upb_true_cfg2__common_voice_kab_22934363__s11.wav",
+   "identical": true
+  }
+ ]
+}

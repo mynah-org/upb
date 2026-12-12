@@ -1,0 +1,111 @@
+{
+ "status": "COMPLETE",
+ "removed": [
+  {
+   "path": "/home/user/upb-runtime/validation/m2a/snapshot.pt",
+   "bytes": 1461470027,
+   "index": {
+    "schema": "upb-snapshot-index/1",
+    "snapshot": "/home/user/upb-runtime/validation/m2a/snapshot.pt",
+    "snapshot_sha256": "9c84532598b8da52f66c71668059f39e37dbf25698509cec061ff834ad1e5198",
+    "snapshot_bytes": 1461470027,
+    "source": "/home/user/upb-runtime/validation/m2a/straight/train/checkpoint_000006.pt",
+    "source_sha256": "491798669fc2961a1ab60966f3ebcf8f2480d7c7a2a41358de4b41ad3a1b28d5",
+    "source_bytes": 1848887113,
+    "step": 6,
+    "payload_schema": "upb-native-full-checkpoint/2",
+    "dropped": [
+     "optimizer"
+    ],
+    "digests": {
+     "model": {
+      "tensors": 279,
+      "sha256": "7489557b9878bf77db52e13534a682a7eec82fd047b647feff73a148269a2a21",
+      "shared": 0
+     },
+     "ema": {
+      "tensors": 126,
+      "sha256": "12442aa3b36ecf2b056a17fa825e0236acf126cbc0ec760562d5319c17a27af4",
+      "shared": 0
+     },
+     "cpe": {
+      "tensors": 34,
+      "sha256": "8b164e8f0afd49a07c2a138b10be6b6529a5bdab7ed2270eabf84dabe507bc8d",
+      "shared": 0
+     }
+    },
+    "has_ema": true,
+    "resume": "refused by design: no optimizer state"
+   }
+  },
+  {
+   "path": "/home/user/upb-runtime/validation/m2a/straight/train/checkpoint_000003.pt",
+   "bytes": 1848887113,
+   "index": {
+    "step": 3,
+    "full": "/home/user/upb-runtime/validation/m2a/straight/train/checkpoint_000003.pt",
+    "full_sha256": "b451c97901bc6115ed730c503dd696426400bec9840a5c1da3ba2446a72129d6",
+    "parent": {
+     "path": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+     "sha256": "43d2872375e1b62207e79c444453b6e6bb0d0cb758b65de4e774e038d5e19c26",
+     "step": 8000,
+     "weights": "ema",
+     "mode": "donor_admission_fork",
+     "arm": "flat_v2"
+    }
+   }
+  },
+  {
+   "path": "/home/user/upb-runtime/validation/m2a/straight/train/checkpoint_000006.pt",
+   "bytes": 1848887113,
+   "index": {
+    "step": 6,
+    "full": "/home/user/upb-runtime/validation/m2a/straight/train/checkpoint_000006.pt",
+    "full_sha256": "491798669fc2961a1ab60966f3ebcf8f2480d7c7a2a41358de4b41ad3a1b28d5",
+    "parent": {
+     "path": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+     "sha256": "43d2872375e1b62207e79c444453b6e6bb0d0cb758b65de4e774e038d5e19c26",
+     "step": 8000,
+     "weights": "ema",
+     "mode": "donor_admission_fork",
+     "arm": "flat_v2"
+    }
+   }
+  },
+  {
+   "path": "/home/user/upb-runtime/validation/m2a/resumed/train/checkpoint_000003.pt",
+   "bytes": 1848887113,
+   "index": {
+    "step": 3,
+    "full": "/home/user/upb-runtime/validation/m2a/resumed/train/checkpoint_000003.pt",
+    "full_sha256": "e44d9cfd4816446c87cbdd08a0f336571d668faaf65974fa946dff996d7dc60d",
+    "parent": {
+     "path": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+     "sha256": "43d2872375e1b62207e79c444453b6e6bb0d0cb758b65de4e774e038d5e19c26",
+     "step": 8000,
+     "weights": "ema",
+     "mode": "donor_admission_fork",
+     "arm": "flat_v2"
+    }
+   }
+  },
+  {
+   "path": "/home/user/upb-runtime/validation/m2a/resumed/train/checkpoint_000006.pt",
+   "bytes": 1848887945,
+   "index": {
+    "step": 6,
+    "full": "/home/user/upb-runtime/validation/m2a/resumed/train/checkpoint_000006.pt",
+    "full_sha256": "af1987f3ac1b1f2ae01802fb9cab551b1b373693c94511e0148ba85df633f875",
+    "parent": {
+     "path": "/home/user/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+     "sha256": "43d2872375e1b62207e79c444453b6e6bb0d0cb758b65de4e774e038d5e19c26",
+     "step": 8000,
+     "weights": "ema",
+     "mode": "donor_admission_fork",
+     "arm": "flat_v2"
+    }
+   }
+  }
+ ],
+ "bytes": 8857019311
+}

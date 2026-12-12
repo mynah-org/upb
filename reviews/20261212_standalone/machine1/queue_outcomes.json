@@ -1,0 +1,227 @@
+[
+ {
+  "id": "SA-m1a-01-CPU-TESTS",
+  "status": "PASS",
+  "started_at": "2026-12-12T10:11:39.337677+00:00",
+  "finished_at": "2026-12-12T10:14:55.521729+00:00",
+  "taxonomy": "PASS",
+  "returncode": 0
+ },
+ {
+  "id": "SA-m1a-02-TRAIN-STRAIGHT",
+  "status": "PASS",
+  "started_at": "2026-12-12T10:14:56.581878+00:00",
+  "finished_at": "2026-12-12T10:15:46.671062+00:00",
+  "taxonomy": "PASS",
+  "returncode": 0,
+  "depends": [
+   "SA-m1a-01-CPU-TESTS"
+  ]
+ },
+ {
+  "id": "SA-m1a-03-TRAIN-RESUME",
+  "status": "FAILED",
+  "started_at": "2026-12-12T10:15:47.723093+00:00",
+  "finished_at": "2026-12-12T10:16:27.798711+00:00",
+  "taxonomy": "TECHNICAL_FAILURE",
+  "returncode": 6,
+  "depends": [
+   "SA-m1a-02-TRAIN-STRAIGHT"
+  ]
+ },
+ {
+  "id": "SA-m1a-04-CHECK-SMOKE",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_DEFINITIVE",
+  "depends": [
+   "SA-m1a-03-TRAIN-RESUME"
+  ]
+ },
+ {
+  "id": "SA-m1a-05-EVAL-EXISTING",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_TRANSITIVE",
+  "depends": [
+   "SA-m1a-04-CHECK-SMOKE"
+  ]
+ },
+ {
+  "id": "SA-m1a-06-PARITY",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_TRANSITIVE",
+  "depends": [
+   "SA-m1a-05-EVAL-EXISTING"
+  ]
+ },
+ {
+  "id": "SA-m1a-07-SNAPSHOT",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_TRANSITIVE",
+  "depends": [
+   "SA-m1a-06-PARITY"
+  ]
+ },
+ {
+  "id": "SA-m1a-08-CLEANUP",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_TRANSITIVE",
+  "depends": [
+   "SA-m1a-07-SNAPSHOT"
+  ]
+ },
+ {
+  "id": "SA-m1a-03-TRAIN-RESUME-r1",
+  "status": "PASS",
+  "started_at": "2026-12-12T10:28:03.670765+00:00",
+  "finished_at": "2026-12-12T10:28:37.757011+00:00",
+  "taxonomy": "PASS",
+  "returncode": 0
+ },
+ {
+  "id": "SA-m1a-04-CHECK-SMOKE-r1",
+  "status": "PASS",
+  "started_at": "2026-12-12T10:28:38.810756+00:00",
+  "finished_at": "2026-12-12T10:28:42.870093+00:00",
+  "taxonomy": "PASS",
+  "returncode": 0,
+  "depends": [
+   "SA-m1a-03-TRAIN-RESUME-r1"
+  ]
+ },
+ {
+  "id": "SA-m1a-05-EVAL-EXISTING-r1",
+  "status": "FAILED",
+  "started_at": "2026-12-12T10:28:43.925209+00:00",
+  "finished_at": "2026-12-12T10:28:49.985224+00:00",
+  "taxonomy": "TECHNICAL_FAILURE",
+  "returncode": 2,
+  "depends": [
+   "SA-m1a-04-CHECK-SMOKE-r1"
+  ]
+ },
+ {
+  "id": "SA-m1a-06-PARITY-r1",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_DEFINITIVE",
+  "depends": [
+   "SA-m1a-05-EVAL-EXISTING-r1"
+  ]
+ },
+ {
+  "id": "SA-m1a-07-SNAPSHOT-r1",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_TRANSITIVE",
+  "depends": [
+   "SA-m1a-06-PARITY-r1"
+  ]
+ },
+ {
+  "id": "SA-m1a-08-CLEANUP-r1",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_TRANSITIVE",
+  "depends": [
+   "SA-m1a-07-SNAPSHOT-r1"
+  ]
+ },
+ {
+  "id": "SA-m1a-05-EVAL-EXISTING-r2",
+  "status": "FAILED",
+  "started_at": "2026-12-12T10:30:01.208821+00:00",
+  "finished_at": "2026-12-12T10:30:03.271494+00:00",
+  "taxonomy": "TECHNICAL_FAILURE",
+  "returncode": 1
+ },
+ {
+  "id": "SA-m1a-06-PARITY-r2",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_DEFINITIVE",
+  "depends": [
+   "SA-m1a-05-EVAL-EXISTING-r2"
+  ]
+ },
+ {
+  "id": "SA-m1a-07-SNAPSHOT-r2",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_TRANSITIVE",
+  "depends": [
+   "SA-m1a-06-PARITY-r2"
+  ]
+ },
+ {
+  "id": "SA-m1a-08-CLEANUP-r2",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_TRANSITIVE",
+  "depends": [
+   "SA-m1a-07-SNAPSHOT-r2"
+  ]
+ },
+ {
+  "id": "SA-m1a-05-EVAL-EXISTING-r3",
+  "status": "PASS",
+  "started_at": "2026-12-12T10:31:04.466853+00:00",
+  "finished_at": "2026-12-12T10:31:28.531797+00:00",
+  "taxonomy": "PASS",
+  "returncode": 0
+ },
+ {
+  "id": "SA-m1a-06-PARITY-r3",
+  "status": "PASS",
+  "started_at": "2026-12-12T10:31:29.588766+00:00",
+  "finished_at": "2026-12-12T10:31:31.648218+00:00",
+  "taxonomy": "PASS",
+  "returncode": 0,
+  "depends": [
+   "SA-m1a-05-EVAL-EXISTING-r3"
+  ]
+ },
+ {
+  "id": "SA-m1a-07-SNAPSHOT-r3",
+  "status": "FAILED",
+  "started_at": "2026-12-12T10:31:32.705697+00:00",
+  "finished_at": "2026-12-12T10:31:50.768778+00:00",
+  "taxonomy": "TECHNICAL_FAILURE",
+  "returncode": 2,
+  "depends": [
+   "SA-m1a-06-PARITY-r3"
+  ]
+ },
+ {
+  "id": "SA-m1a-08-CLEANUP-r3",
+  "status": "BLOCKED",
+  "taxonomy": "BLOCKED",
+  "blocked_kind": "DEPENDENCY_DEFINITIVE",
+  "depends": [
+   "SA-m1a-07-SNAPSHOT-r3"
+  ]
+ },
+ {
+  "id": "SA-m1a-07-SNAPSHOT-r4",
+  "status": "PASS",
+  "started_at": "2026-12-12T10:32:31.919945+00:00",
+  "finished_at": "2026-12-12T10:33:14.006954+00:00",
+  "taxonomy": "PASS",
+  "returncode": 0
+ },
+ {
+  "id": "SA-m1a-08-CLEANUP-r4",
+  "status": "PASS",
+  "started_at": "2026-12-12T10:33:15.054119+00:00",
+  "finished_at": "2026-12-12T10:33:17.101180+00:00",
+  "taxonomy": "PASS",
+  "returncode": 0,
+  "depends": [
+   "SA-m1a-07-SNAPSHOT-r4"
+  ]
+ }
+]

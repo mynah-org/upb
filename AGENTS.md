@@ -9,6 +9,9 @@ speakers, with no additional inference-time modules and no per-language models. 
 experimental foundation, not the boundary of UPB. Details: `docs/objectives.md`.
 
 ## Where things are
+- **New work is launched from this checkout on a worker**: `docs/STANDALONE.md` (configuration, environment,
+  launchers, queue, what was validated). Models and their status: `docs/MODEL_REGISTRY.md`; strategy and release
+  gates: `docs/GENEALOGY_AND_RELEASE_ROADMAP.md`.
 - `STATE.md` live state, blockers, next · `PLAN.md` priorities · `FINDINGS.md` established claims · `docs/INDEX.md` guide.
 - `upbn/` encoder, schema, trainers (`acquire3.py` = current acquisition trainer).
 - `experiments/r9/` queue tools (`q*.py`), `acq/` readouts, `v3/` gate tools, `night/` entry generators, `next/` code
