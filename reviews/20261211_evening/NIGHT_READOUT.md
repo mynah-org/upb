@@ -513,3 +513,24 @@ zˤ-held-out arm with acquisition seed 1. Same panel (150 zˤ and 24 plain z tok
 
 The joint outcome on parent 2 (90 of 150) is at or above parent 1's three acquisition seeds (66-78); the seen arms of
 the two parents agree (112 and 110).
+
+## 19. First relational parent (REL1: every core deranged, modifier relations kept; read 07:20 UTC)
+Rules written beforehand: NIGHT_PLAN.md, "Relational parents". Same panel, every token scored, acquisition seed 1.
+
+| arm | zˤ judged marked | plain z judged marked | against hybrid held-out | against flat held-out |
+|---|---|---|---|---|
+| REL1, zˤ seen | 0.660 [0.582, 0.737] | 0.04 | — | — |
+| **REL1, zˤ held out** | **0.333 [0.260, 0.409]** | 0.00 | −0.393 [−0.483, −0.305] | +0.133 [0.045, 0.224] |
+| hybrid, zˤ held out (true cores) | 0.727 | 0.04 | — | +0.527 |
+| flat, zˤ held out | 0.200 | 0.04 | −0.527 | — |
+| hybrid, zˤ seen | 0.947 | 0.33 | | |
+
+- Validity gate "the seen arm acquires zˤ": passed (0.66 − 0.04 = 0.62 ≥ 0.5), though the seen arm itself is lower
+  than the true-core hybrid's (0.66 against 0.95). Gates still open: the relational parent's own panel (queued last
+  in the lane) and the other emphatics of the held-out arm.
+- By the rule fixed beforehand the held-out result falls in the THIRD case — between flat and hybrid, both intervals
+  excluding zero — which reads **INCONCLUSIVE at parent level** until the second map is read: a parent whose cores
+  are deranged but whose modifier relations are true gives a third of the held-out tokens, above the flat encoder and
+  well below the true-core hybrid. If REL2 agrees, the provisional reading is that true core geometry (or another
+  property that the derangement also changes: the map stretches core distances, 8.0 against 6.8) contributes about
+  0.4 of the 0.5 hybrid-over-flat difference, and the modifier relation alone about 0.13. Not a claim yet.
