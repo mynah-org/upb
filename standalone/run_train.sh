@@ -7,29 +7,34 @@ set -euo pipefail
 . "$(dirname "$0")/env.sh"
 RUN=${1:?}; PARENT=${2:?}; shift 2
 . "$UPB_REPO/standalone/guards.sh"
-test -s "$PARENT"; upb_need_free 25
-# number of steps and checkpoint schedule of this call (the trainer's defaults: 1,000 steps, saves at 250, 500, 1000)
+# ORDER: every check that needs no machine state comes first (arguments, step count, donor settings, finished run,
+# gate), then free space and the budget guard. A refusal therefore never depends on the disk or the peer.
 upb_guard_args "$@" || exit 4                             # nothing the launcher sets may be overridden by the caller
+if [[ -n "${UPB_DONOR_MANIFEST:-}${UPB_DONOR_DEV_MANIFEST:-}${UPB_DONOR_LANGUAGE:-}${UPB_DONOR_RECEIPT:-}" ]]; then      # all of them or none
+  [[ -n "${UPB_DONOR_MANIFEST:-}" && -n "${UPB_DONOR_DEV_MANIFEST:-}" && -n "${UPB_DONOR_LANGUAGE:-}" ]] || { echo "refused: UPB_DONOR_MANIFEST, UPB_DONOR_DEV_MANIFEST and UPB_DONOR_LANGUAGE go together (with UPB_DONOR_RECEIPT)" >&2; exit 4; }
+fi
+# number of steps and checkpoint schedule of this call (the trainer's defaults: 1,000 steps, saves at 250, 500, 1000)
 STEPS=1000; HAS_SAVE=0; args=("$@")
 for ((i = 0; i < ${#args[@]}; i++)); do
   case "${args[i]}" in --steps) STEPS=${args[i+1]:-} ;; --steps=*) STEPS=${args[i]#--steps=} ;; --save-every|--save-every=*) HAS_SAVE=1 ;; esac
 done
+RESUME=0; for x in "$@"; do [[ "$x" == --resume || "$x" == --resume=* ]] && RESUME=1; done
+# without --resume a directory that already holds a result is never written again (a stopped run also writes one):
+# checked BEFORE the guards, which write their records into the run directory
+if (( ! RESUME )) && [[ -e "$RUN/train/results.json" ]]; then echo "$RUN/train holds a finished or stopped run (use --resume to continue it)" >&2; exit 6; fi
 upb_guard_gate "$RUN/guards" "$STEPS" || exit 4          # more than a bounded smoke needs a passing ledger gate
+test -s "$PARENT"; upb_need_free 25
 upb_guard_budget "$RUN/guards" || exit 4                 # every GPU stage goes through the budget guard
 # bounded retention by default: ONE full checkpoint, the final one, and none at step 0, unless the caller asks for
 # a schedule (a long run that needs recovery points); after its evaluations the arm is reduced to a snapshot with
 # standalone/retain.py
 (( HAS_SAVE )) || set -- "$@" --save-every "$STEPS" --no-initial-save
-RESUME=0; for x in "$@"; do [[ "$x" == --resume || "$x" == --resume=* ]] && RESUME=1; done
-# without --resume a directory that already holds a result is never written again (a stopped run also writes one)
-if (( ! RESUME )) && [[ -e "$RUN/train/results.json" ]]; then echo "$RUN/train holds a finished or stopped run (use --resume to continue it)" >&2; exit 6; fi
 REPLAY=$UPB_STAGE/data/r9pool7s/train.jsonl
 # donor data: the Kabyle set of the campaign by default; another donor set (supervised track) through
 # UPB_DONOR_MANIFEST / UPB_DONOR_DEV_MANIFEST / UPB_DONOR_LANGUAGE, and then ONLY with its receipt (UPB_DONOR_RECEIPT)
 DONOR=${UPB_DONOR_MANIFEST:-$UPB_STAGE/run/kab1b/kab_train.jsonl}; DONOR_DEV=${UPB_DONOR_DEV_MANIFEST:-$UPB_STAGE/run/kab1b/kab_eval.jsonl}; DONOR_LANG=${UPB_DONOR_LANGUAGE:-kab}
-if [[ -n "${UPB_DONOR_MANIFEST:-}${UPB_DONOR_DEV_MANIFEST:-}${UPB_DONOR_LANGUAGE:-}${UPB_DONOR_RECEIPT:-}" ]]; then      # all of them or none
-  [[ -n "${UPB_DONOR_MANIFEST:-}" && -n "${UPB_DONOR_DEV_MANIFEST:-}" && -n "${UPB_DONOR_LANGUAGE:-}" ]] || { echo "refused: UPB_DONOR_MANIFEST, UPB_DONOR_DEV_MANIFEST and UPB_DONOR_LANGUAGE go together (with UPB_DONOR_RECEIPT)" >&2; exit 4; }
-  upb_guard_donor "$DONOR" "${UPB_DONOR_RECEIPT:-}" "$RUN/guards" || exit 4
+if [[ -n "${UPB_DONOR_MANIFEST:-}" ]]; then
+  upb_guard_donor "$DONOR" "${UPB_DONOR_RECEIPT:-}" "$RUN/guards" "$DONOR_DEV" "$DONOR_LANG" || exit 4
 fi
 test -s "$DONOR"; test -s "$DONOR_DEV"
 "$UPB_PY" -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))['status']=='ADMITTED' else 1)" "$UPB_STAGE/data/r9pool7s/POOL_ADMISSION.json"

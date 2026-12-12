@@ -55,3 +55,31 @@ where one is named; it is not VERIFIED until the corrected code has run in its r
 | 8-10 | malformed evidence inputs; joint reading on empty targets or a wrong cell; overlapping target sets | PATCHED, tests |
 | 14-19 | tests that passed with a wrong implementation | REPLACED by tests that cannot (asymmetric fixtures, independent expectations) |
 | suspicion: ties among tokens without evidence inflate the AUC | KEPT AS IS: the gate also requires balanced accuracy, which counts every miss |
+
+## Follow-up review of the fixes (`NEON_FOLLOWUP.md`, 2026-12-13) — per the verification policy
+Reproduction of the first round: the regression tests run against the sources BEFORE the fixes fail in 12 cases
+(toolkit) and 9 (this repository) and pass after (`reproduction/`). The follow-up then reviewed the fixes and their
+tests. It found one CRITICAL bypass left open, three defects INTRODUCED by the fixes, and tests that let named
+mutations live. Each was reproduced (the failing input given by the reviewer was run) before it was closed.
+| finding | class | disposition |
+|---|---|---|
+| a step count beyond 64 bits wraps negative in shell arithmetic and skips the gate (`--steps 9223372036854775808`) | CRITICAL, left open by the first fix | FIXED: at most nine digits; tested through the launcher itself |
+| the stage a gate must be for is taken from the caller's environment | HIGH | STATED LIMIT, not closed: the launchers check an honest caller's mistakes, they are not an access control (written into `guards.sh` and `docs/STANDALONE.md`); the stage is fixed by the reviewed queue specification |
+| trainer files in sub-directories were not compared with the pinned list | MEDIUM | FIXED (recursive), test |
+| the launcher's guard CALLS were untested (deleting a call passed the suite) | test gap | FIXED: `run_train.sh` is executed in the tests for overrides, overflow, abbreviations, missing gate, partial donor settings, finished run |
+| development manifest and language not covered by the licence receipt | HIGH | FIXED: the receipt names both; test. The receipts of the running French round were extended before the stricter guard was deployed |
+| guard records rewritten by a refused re-run or a resume | MEDIUM | FIXED: the finished-run check comes first; each gate and receipt check writes its own dated record |
+| stage estimate self-declared | HIGH as an adversary's path | STATED LIMIT (same as the stage): the budget guard charges MEASURED time afterwards; the estimate only decides whether a stage may start |
+| fetch: names like `..` or `-x`, abort under `set -e`, file count only, no timeout | HIGH / MEDIUM, in the new file | FIXED: plain names, `--` before the name, files AND bytes compared, timeouts, `mktemp` |
+| verdicts: NaN counts accepted; any negative field refused; negative spread accepted; three boundary mutations alive | MEDIUM | FIXED with boundary tests (exactly at the threshold, a HAS arm below the absent level, read-but-not-scored) |
+| selector: guard refused valid dense selections (INTRODUCED); three-way near-tie to a larger id (INTRODUCED); retention profile copy (INTRODUCED) | HIGH / MEDIUM | FIXED in the toolkit, selector version 4, tests |
+| identity: `is True` against truth values in the joint count (INTRODUCED); deleted / account disagreement; infinite threshold; old pair cells accepted | MEDIUM-HIGH | FIXED, identity version 3, tests |
+| test gaps in the toolkit (controls named but untested; misses dropped from the fit; repeats deduplicated; step cap) | — | CLOSED for the first three (mutations run: detected); the step cap is NOT observable through the lazy loop and the test says so |
+Retrospective impact of the follow-up findings: none on published numbers — no launch used a step count beyond
+nine digits, an abbreviated option or a foreign gate (all queue entries are generated from specifications in the
+repository); the selections made so far completed and were re-described independently; `stit.identity` has not
+been used for a verdict. Environment-level trust (a caller who sets `BASH_ENV`, `PATH` or the `UPB_*` paths) is
+outside what these scripts can defend and is stated as such.
+**Status after two rounds: PATCHED, not VERIFIED.** A third independent look at the launcher is warranted before it
+is called closed; until then `docs/REVIEW_STATUS.md` keeps the launcher row at "follow-up fixes applied, re-review
+pending".

@@ -94,10 +94,10 @@ def test_a_gate_file_that_is_not_json_or_is_missing_is_refused(tmp_path):
     assert calendar.timegm(time.gmtime()) > 0
 
 
-def run_donor(tmp_path, manifest, receipt):
+def run_donor(tmp_path, manifest, receipt, dev="", lang=""):
     env = {**os.environ, "UPB_PY": sys.executable}
     d = tmp_path / f"g_{time.time_ns()}"
-    r = subprocess.run(["bash", "-c", f'. "{ROOT}/standalone/guards.sh"; upb_guard_donor "{manifest}" "{receipt}" "{d}"'], env=env, capture_output=True, text=True)
+    r = subprocess.run(["bash", "-c", f'. "{ROOT}/standalone/guards.sh"; upb_guard_donor "{manifest}" "{receipt}" "{d}" "{dev}" "{lang}"'], env=env, capture_output=True, text=True)
     return r.returncode, r.stderr
 
 
@@ -131,8 +131,8 @@ def test_case_a_gate_of_another_stage_is_refused_even_with_the_same_trainer(tmp_
 
 def test_case_step_counts_that_bash_and_the_trainer_read_differently_are_refused(tmp_path):
     """012 is ten in shell arithmetic and twelve for the trainer; an empty or non-numeric value was zero."""
-    for bad in ("012", "008", "", "foo", "1e3", "-5", "0"):
-        rc, err, txt = run_gate(tmp_path, bad)
+    for bad in ("012", "008", "", "foo", "1e3", "-5", "0", "9223372036854775808", "18446744073709551616", "1000000000"):
+        rc, err, txt = run_gate(tmp_path, bad)                 # the two huge ones overflow shell arithmetic to a negative number
         assert rc != 0 and "not a plain positive integer" in err and not txt, bad
     rc, _, txt = run_gate(tmp_path, 1000, extra_env={"UPB_SMOKE_MAX_STEPS": "100000"})      # the cap is not the caller's to raise
     assert rc != 0 and not txt
@@ -144,6 +144,10 @@ def test_case_a_trainer_file_unknown_to_the_pinned_list_is_refused(tmp_path):
     (repo / "upbn" / "extra_objective.py").write_text("x = 1\n")
     rc, err, _ = run_gate(tmp_path, 1000, repo, ledger, gate)
     assert rc != 0 and "extra_objective.py" in err
+    (repo / "upbn" / "extra_objective.py").unlink()
+    (repo / "upbn" / "sub").mkdir(); (repo / "upbn" / "sub" / "loss.py").write_text("x = 1\n")      # a sub-package counts too
+    rc, err, _ = run_gate(tmp_path, 1000, repo, ledger, gate)
+    assert rc != 0 and "upbn/sub/loss.py" in err
 
 
 def run_args(*args):
@@ -157,3 +161,54 @@ def test_case_options_the_launcher_sets_cannot_be_overridden_or_abbreviated():
                 ["--parent", "/p.pt"], ["--paren", "/p.pt"], ["--donor-lang", "de"], ["--step", "1000"], ["--ste=1000"], ["--model-dir", "/m"]):
         rc, err = run_args("--scope", "joint", *bad)
         assert rc != 0 and "refused" in err, bad
+
+
+# --- follow-up review of 2026-12-13 ---------------------------------------------------------------------------------
+def test_case_the_receipt_covers_the_development_manifest_and_the_language(tmp_path):
+    man = tmp_path / "R1.jsonl"; man.write_text('{"filename": "fr__x"}\n')
+    dev = tmp_path / "dev.jsonl"; dev.write_text('{"filename": "fr__d"}\n')
+    other = tmp_path / "other_dev.jsonl"; other.write_text('{"filename": "unlicensed"}\n')
+    sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+    rec = tmp_path / "receipt.json"
+    rec.write_text(json.dumps({"manifest_sha256": sha(man), "dev_manifest_sha256": sha(dev), "language": "fr", "source": "S", "licence": "CC BY 4.0", "licence_status": "RECORDED"}))
+    assert run_donor(tmp_path, man, rec, dev, "fr")[0] == 0
+    rc, err = run_donor(tmp_path, man, rec, other, "fr")
+    assert rc != 0 and "dev_manifest_sha256" in err
+    rc, err = run_donor(tmp_path, man, rec, dev, "xx")
+    assert rc != 0 and "language" in err
+
+
+def launcher(tmp_path, *args, env=None):
+    """run_train.sh itself, with a configuration that points nowhere real: every case here must be refused BEFORE the
+    trainer could start, so nothing heavy is ever executed."""
+    cfg_root = tmp_path / "checkout"
+    if not cfg_root.exists():
+        (cfg_root / "standalone").mkdir(parents=True); (cfg_root / "config").mkdir()
+        for f in ("run_train.sh", "guards.sh", "env.sh"):
+            (cfg_root / "standalone" / f).write_text(open(os.path.join(ROOT, "standalone", f)).read())
+        rt = tmp_path / "rt"; rt.mkdir()
+        (cfg_root / "config" / "local.env").write_text("\n".join(f"{k}={v}" for k, v in {
+            "UPB_PY": sys.executable, "UPB_RUNTIME": rt, "UPB_FOUNDATION": rt, "UPB_HF_HOME": rt, "UPB_POCKET_ROOT": rt, "UPB_PHONEME_ROOT": rt,
+            "UPB_STAGE": rt, "UPB_STIT_HISTORICAL": rt, "UPB_MIN_FREE_GB": 0}.items()) + "\n")
+    parent = tmp_path / "parent.pt"; parent.write_bytes(b"x")
+    e = {k: v for k, v in os.environ.items() if not k.startswith("UPB_")}
+    r = subprocess.run(["bash", str(cfg_root / "standalone" / "run_train.sh"), str(tmp_path / "run"), str(parent), *args], env={**e, **(env or {})}, capture_output=True, text=True)
+    return r.returncode, r.stderr
+
+
+def test_case_the_launcher_itself_refuses_overrides_overflow_and_partial_donor_settings(tmp_path):
+    """The guard functions are tested above; this runs run_train.sh, so removing a guard CALL from the launcher fails here."""
+    rc, err = launcher(tmp_path, "--scope", "joint", "--donor-manifest", "/unlicensed.jsonl")
+    assert rc == 4 and "set by the launcher" in err
+    rc, err = launcher(tmp_path, "--steps", "9223372036854775808", "--stop-at", "1000")
+    assert rc == 4 and "not a plain positive integer" in err
+    rc, err = launcher(tmp_path, "--step", "1000")
+    assert rc == 4 and "abbreviates --steps" in err
+    rc, err = launcher(tmp_path, "--steps", "1000")                                         # a real training without any gate
+    assert rc == 4 and ("must name its stage" in err or "needs a passing ledger gate" in err)
+    rc, err = launcher(tmp_path, "--steps", "6", env={"UPB_STAGE_ESTIMATE_H": "0.05", "UPB_DONOR_LANGUAGE": "de"})    # a language alone
+    assert rc == 4 and "go together" in err
+    done = tmp_path / "run" / "train"; done.mkdir(parents=True); (done / "results.json").write_text("{}")
+    before = sorted(os.listdir(tmp_path / "run"))
+    rc, err = launcher(tmp_path, "--steps", "6")
+    assert rc == 6 and "finished or stopped run" in err and sorted(os.listdir(tmp_path / "run")) == before      # nothing written into a finished run

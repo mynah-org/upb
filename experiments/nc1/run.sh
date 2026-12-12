@@ -44,7 +44,7 @@ step() {
     retain) ARM=$1; D="$X/$ARM"
             CUDA_VISIBLE_DEVICES="" "$UPB_PY" "$S/retain.py" "$D/train" "$UPB_RUNTIME/queues/standalone.json" "$UPB_CAMPAIGN_QUEUE" --remove-full
             for g in "$D"/gen_*; do      # finished generations only (a directory set aside as .failed_* keeps its files); an `if`, so the loop's status is not a skipped directory's
-              if [[ -d "$g" && "$g" != *.failed_* && -s "$g/results.json" && ! -e "$g/flac_manifest.json" ]]; then "$UPB_PY" "$S/audio_to_flac.py" "$g" --remove-wav; fi
+              if [[ -d "$g" && "$g" != *.failed_* && "$g" != *.partial_* && -s "$g/results.json" && ! -e "$g/flac_manifest.json" ]]; then "$UPB_PY" "$S/audio_to_flac.py" "$g" --remove-wav; fi
             done ;;
     chimera) ARM=$1; BB=$2; ENC=$3; mkdir -p "$X/$ARM"    # diagnostic: backbone of one arm, encoder of another (CPU)
             CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_chimera.py" "$BB" "$ENC" "$X/$ARM/chimera.pt" ;;

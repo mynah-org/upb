@@ -131,3 +131,34 @@ def test_more_impossible_counts_are_refused_and_a_margin_without_counts_is_none(
             V.judge(plan(), t)
     r = row(n=72, marked=36, twin=31); r["twin_marked"] = None
     assert V.margin(r) is None
+
+
+# --- boundary cases named by the follow-up review (each kills a mutation that the tests above let live) --------------
+def test_boundaries_of_the_absence_rule_the_control_check_and_the_denominators():
+    t = tables()
+    t["zx"]["systems"]["B"]["zˤ|z"].update({"marked": 30, "marked_and_identity": 25})      # absent level 25, spread 18
+    t["zx"]["systems"]["A"]["zˤ|z"].update({"marked": 2, "marked_and_identity": 0})        # a HAS arm far below the absent level
+    assert V.judge(plan(), t)["arms"]["A"]["A"]["verdict"] == "NOT_ACQUIRED"               # (two-sided rule: PARTIAL)
+    t = tables()
+    t["zx"]["systems"]["B"]["zˤ|z"].update({"marked": 90, "marked_and_identity": 82})      # 82 + 18 == 100: exactly at the threshold
+    assert V.judge(plan(), t)["evaluators"]["A"]["status"] == V.UNSUPPORTED
+    t["zx"]["systems"]["B"]["zˤ|z"].update({"marked": 90, "marked_and_identity": 81})      # 81 + 18 < 100
+    assert V.judge(plan(), t)["evaluators"]["A"]["status"] == "SUPPORTED"
+    t = tables()
+    t["zx"]["systems"]["AB"]["zˤ|z"].update({"target_scored": 0, "marked": 0, "marked_and_identity": 0})    # read, but nothing scored
+    assert V.judge(plan(), t)["arms"]["AB"]["A"]["verdict"] == V.INCONCLUSIVE
+    r = row(n=72, twin=31); r["marked"] = None
+    assert V.margin(r) is None
+    for bad in ({"twin_scored": 30, "twin_read": 24}, {"marked": float("nan")}, {"marked_and_identity": True}):
+        t = tables(); t["zx"]["systems"]["A"]["zˤ|z"].update(bad)
+        with pytest.raises(ValueError):
+            V.judge(plan(), t)
+    t = tables(); t["zx"]["systems"]["A"]["zˤ|z"]["some_summary"] = -0.05                 # not a count: allowed
+    V.judge(plan(), t)
+    for change in ({"spread": -30}, {"acquired_min": 0}):
+        p = plan(); p["capabilities"]["A"].update(change)
+        with pytest.raises(ValueError):
+            V.judge(p, tables())
+    p = plan(); p["capabilities"]["B"]["absent_max"] = 0.7
+    with pytest.raises(ValueError):
+        V.judge(p, tables())

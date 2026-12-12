@@ -20,7 +20,10 @@ Plan (JSON):
    "arms": {"A": {"has": ["A"]}, "B": {"has": ["B"]}, "AB": {"has": ["A", "B"], "retains": "A"}, ...}}
 usage: verdicts.py PLAN.json OUT.json NAME=TABLE.json [NAME=TABLE.json ...]"""
 import json
+import math
 import sys
+
+COUNT_KEYS = ("target_read", "target_scored", "marked", "decoded_identity", "marked_and_identity", "twin_read", "twin_scored", "twin_marked", "twin_decoded_twin")
 
 UNSUPPORTED, INCONCLUSIVE = "UNSUPPORTED", "INCONCLUSIVE"
 
@@ -34,9 +37,12 @@ def counts(table: dict, arm: str, contrast: str):
         if row.get(a) is not None and row.get(b) is not None and row[a] > row[b]:
             raise ValueError(f"{arm} {contrast}: {a} = {row[a]} exceeds {b} = {row[b]} ({what})")
 
-    for k, v in row.items():
-        if isinstance(v, (int, float)) and not isinstance(v, bool) and v < 0:
-            raise ValueError(f"{arm} {contrast}: negative count {k} = {v}")
+    for k in COUNT_KEYS:                           # the COUNTS only: other fields of a row may be any number
+        v = row.get(k)
+        if v is None:
+            continue
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0:
+            raise ValueError(f"{arm} {contrast}: {k} = {v!r} is not a count")
     above("target_scored", "target_read", "the probe cannot score more tokens than were read")
     above("marked", "target_scored", "marked tokens are scored tokens")
     above("marked_and_identity", "target_scored", "joint tokens are scored tokens")
@@ -60,6 +66,10 @@ def evaluator_status(cap: dict, tables: dict) -> dict:
     BELOW the absence ceiling; a 'joint' capability must have joint counts in the table for its absent arm."""
     if cap.get("kind") not in ("joint", "margin"):
         raise ValueError(f"unknown capability kind {cap.get('kind')!r} (joint, margin)")
+    if cap["kind"] == "joint" and not (cap.get("spread", -1) >= 0 and cap.get("acquired_min", 0) > 0):
+        raise ValueError("a joint capability needs spread >= 0 and acquired_min > 0")
+    if cap["kind"] == "margin" and not cap.get("absent_max", 1) < cap.get("acquired_min", 0):
+        raise ValueError("a margin capability needs absent_max < acquired_min")
     t = tables.get(cap["table"])
     if t is None:
         return {"status": UNSUPPORTED, "reason": f"table {cap['table']} not given"}
