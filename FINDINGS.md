@@ -109,6 +109,30 @@ Counts of tokens judged marked AND decoded as the expected base by a phone recog
 - **Twin damage, new**: with q or ħ trained, the PLAIN twins change — k decoded ɡ 26 of 73, h decoded h 0 of 31
   (parent 60 and 17). The twin-margin term may be satisfied by moving the plain twin. Unverified by acoustics.
 
+## MEASURED on 2026-12-12, afternoon and evening: sequential acquisition and plain supervision (readout sections 28-30)
+Scope: Kabyle on W2-HYBRID, 1,000 steps per stage, joint zˤ = marked AND decoded z of 150 tokens; one or two seeds
+as stated. Capability B (ħ) has NO valid evaluator (its control reads 0.70 where "absent" needs ≤ 0.4): nothing is
+claimed about it.
+- **Retention after a second stage is PARTIAL, in two seeds** (A alone 110 / 111; A→B 89 / 85); the reverse order
+  keeps A (116 / 111): the order effect is REPLICATED by the written threshold (section 29.1). Rehearsal of A's rows
+  keeps it (121), a replay-only continuation keeps it (107) (sections 28, 29.2).
+- **The revision-5 twin term destroys the plain twin** when the pair is trained from a model where the margin is
+  not met and the encoder is trained: plain h decoded h 0-1 of 31 against 17 (parent) and 22 (real) (section 29.2;
+  ledger D12-16).
+- **Without the repulsive gradient the plain twin survives** (revision 6, one seed, section 30.1): plain h 20 and
+  23 of 31. With the twin only detached, q is acquired MORE than with the old term (0.72 against 0.41 of 434) and
+  leaks onto plain k (29 of 73 judged q; bar 4, real speech 4); with the local anchor added, plain k is kept (58 of
+  73 decoded k) and the leak is 7 of 73, at the cost of acquisition (0.316, 2 tokens under the bar). No arm meets
+  all four pre-written rules. Mechanism: HYPOTHESIS.
+- **Plain supervised Kabyle, no twin term, two seeds** (`K0`, `K0b`; sections 29.5, 30.3): the emphatics are
+  PARTIAL in both (joint zˤ 85, 72 against 100-118 with the term): the base is as good, the marking is short; plain
+  twins PRESERVED in both; q 0.23 and 0.26 of 110 (parent 0.02). The heavy stopping regression of the first seed
+  on the Kabyle panels (33 of 146 at the cap) is NOT replicated (3 of 146).
+- **A weight merge of two single-capability arms is not a consolidation** (diagnostic; section 29.3): the full sum
+  loses both plain twins and degrades the parent languages.
+- **Parent languages**: no calibrated language (cs, en, it, sw) degraded by any arm read so far; **stopping
+  regresses in every continuation** (6-22 of 188 at the cap against 0), with or without the twin term (29.4).
+
 ## What "validated" means today (do not overstate)
 VALIDATED: modifier MARKING of held-out emphatic sibilants by the hybrid design (three seeds, two parents for zˤ),
 with a causal account of the mark. Marking is NOT a realised phoneme: with the base required, one seed of three is
