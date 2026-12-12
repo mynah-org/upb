@@ -10,6 +10,13 @@ the reader id is the first field of the file name (Multilingual LibriSpeech layo
   P<h>.jsonl        coverage-selected subsets under the SAME readers, cap, duration limits and hours
   REPORT.json       hashes, counts, seconds, readers, and the coverage of every subset (phones, contexts, thin
                     phones): the CPU check of whether selection has headroom before any GPU run
+  RECEIPT.json      the reproducibility receipt (STIT `stit.receipt`, schema stit.dataset-receipt/1): this script
+                    and the toolkit by hash, the source by hash, every setting, the seed, the ordering rules, the
+                    reader splits and exclusions, the selection objective, the exact command line, the hash of
+                    every output. A build without a receipt does not exist: the first French subsets (12 December
+                    2026) could not be rebuilt because none of this was recorded (docs/DATA_OUTCOMES.md).
+                    Rebuilding with the same command and the same code must give the same receipt
+                    (tests/test_build_dose_rebuild.py; `stit.receipt.same_build`).
 Rules enforced here, not left to the caller: no evaluation reader or text in a training subset; rows longer than
 the trainer's limit are removed before selection and counted; a reader with fewer than two rows is not used (a row
 needs another row of its reader as a voice prompt); the subsets are nested for the random arm (R1 ⊂ R3 ⊂ R10) so
@@ -20,8 +27,10 @@ import hashlib
 import json
 import os
 import random
+import subprocess
 import sys
 
+from stit import receipt as RCP
 from stit import select as S
 
 CAP_S, MIN_S, MAX_S, EVAL_MAX_S, N_EVAL, EVAL_READERS = 150.0, 2.0, 20.0, 14.0, 100, 16
@@ -35,6 +44,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("source"); ap.add_argument("substring"); ap.add_argument("lang"); ap.add_argument("out")
     ap.add_argument("--hours", default="1,3,10"); ap.add_argument("--seed", type=int, default=20261212)
+    ap.add_argument("--source-name", default="", help="the corpus, for the licence record of the receipt")
+    ap.add_argument("--licence", default="", help="its licence, for the receipt (the donor receipt of a training run is a separate file)")
     a = ap.parse_args()
     if os.path.exists(a.out):
         print(f"{a.out} exists", file=sys.stderr); return 6
@@ -134,6 +145,34 @@ def main() -> int:
     report["problems"] = problems
     report["status"] = "COMPLETE" if not any(report["leakage_check"].values()) and not problems else "FAILED"
     json.dump(report, open(os.path.join(a.out, "REPORT.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    here = os.path.abspath(__file__)
+    try:
+        commit = subprocess.run(["git", "-C", os.path.dirname(here), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=20).stdout.strip() or None
+    except (OSError, subprocess.SubprocessError):
+        commit = None
+    receipt = RCP.make(
+        tool={"name": "experiments/s1/build_dose.py", "version": report["schema"], "sha256": sha(here), "repository_commit": commit},
+        sources=[RCP.file_record(a.source)],
+        config={"language": a.lang, "path_substring": a.substring, "hours": hours, "cap_s_per_reader": CAP_S, "min_s": MIN_S, "max_s": MAX_S, "eval_max_s": EVAL_MAX_S,
+                "n_eval": N_EVAL, "eval_readers": EVAL_READERS, "dev_rows_requested": 24, "min_usable_rows_per_reader": 12,
+                "coverage_arm": {"selector_call": "greedy", "weights": "rare", "budget": "the seconds of the random arm at the same hours"},
+                "random_arm": {"selector_call": "random_matched", "per_reader": True}},
+        seeds={"split_and_order": a.seed, "random_arm_per_reader": "sha256('<seed>:<reader>') mod 2**31"},
+        ordering=["source rows in file order", "readers with at least 12 rows of usable length, sorted by id, then shuffled once with the seed",
+                  "the first eval_readers of that order are the evaluation readers, the rest the training readers in that order",
+                  "evaluation pool shuffled with the same generator after the reader shuffle", "a subset of h hours uses the first round(h * 3600 / cap) training readers",
+                  "ties in the coverage selection: the selector's rule (gain, then id)"],
+        splits={"eval_readers": ev_readers, "training_readers_in_order": order, "training_readers_per_subset": {k: sorted({r["speaker"] for r in v}) for k, v in subsets.items()}},
+        exclusions={"speakers": ev_readers, "texts": "IPA of every evaluation and development candidate row, lower-cased, whitespace-normalised",
+                    "texts_sha256": hashlib.sha256("\n".join(sorted(exclude["texts"])).encode()).hexdigest(), "rows_with_missing_audio": missing},
+        objective={"random": "seeded draw per reader up to the cap", "coverage": "greedy phone and context coverage, rarity weights, speaker cap, duration limits",
+                   "constraints": {"speaker_cap_s": CAP_S, "min_s": MIN_S, "max_s": MAX_S, "no_evaluation_reader_or_text": True}},
+        outputs=[RCP.file_record(os.path.join(a.out, f["file"]), root=a.out, rows=True) for f in report["files"]] + [RCP.file_record(os.path.join(a.out, "REPORT.json"), root=a.out)],
+        licences=[{"source": a.source_name, "licence": a.licence}] if a.source_name and a.licence else [],
+        selector=S, notes="" if a.source_name and a.licence else "no licence given on the command line: the donor receipt of each training run carries it",
+    )
+    receipt["status"] = report["status"]
+    RCP.write(os.path.join(a.out, "RECEIPT.json"), receipt)
     print(json.dumps({"status": report["status"], "files": report["files"], "leakage_check": report["leakage_check"], "overlap": nested,
                       "coverage": {k: {"phones": v["coverage"]["phones"]["covered"], "missing": len(v["coverage"]["phones"]["missing"]), "thin": len(v["coverage"]["phones"]["with_fewer_than_5"]),
                                        "contexts": v["coverage"]["contexts"]["covered"], "rows": v["coverage"]["rows"], "q50": v["coverage"]["duration_s"]["q50"]}

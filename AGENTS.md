@@ -28,6 +28,13 @@ results are PROVISIONAL (`docs/REVIEW_STATUS.md` lists each component). Tests pa
 regression tests failing on the defective code, state the retrospective impact of every defect found, and mark
 affected results VALID / SUPERSEDED / INVALID / REQUIRES RE-EVALUATION.
 
+## Dataset reproducibility (binding since 2026-12-12)
+A training or evaluation subset exists only with its reproducibility receipt (STIT `stit.receipt`: builder and
+toolkit code by hash, sources by hash, complete configuration, seeds, ordering rules, splits and exclusions,
+objective, exact command line, output hashes, licence record). A builder is accepted with a deterministic-rebuild
+test (two builds compare equal). A subset that cannot be rebuilt is kept and named as such, never silently replaced
+by a reconstruction (`docs/DATA_OUTCOMES.md`, "Reproducibility of the subsets").
+
 ## Where things are
 - **New work is launched from this checkout on a worker**: `docs/STANDALONE.md` (configuration, environment,
   launchers, queue, what was validated). Models and their status: `docs/MODEL_REGISTRY.md`; strategy and release
