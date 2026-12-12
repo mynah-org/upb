@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Acquisition training (acquisition trainer upbn/acquire3.py as it is in THIS checkout: revision 5, which reproduces
-# revision 3 when its added options are off) with the configured paths.
+# Acquisition training (acquisition trainer upbn/acquire3.py as it is in THIS checkout: revision 6 since 2026-12-12,
+# which reproduces revision 5 bit for bit when its added options are off) with the configured paths.
 # The same data, receipt and options contract as the campaign's run_acq3_train.sh; code and commit are recorded.
 # usage: run_train.sh RUN_DIR PARENT_CHECKPOINT [acquire3 options...]     (RUN_DIR must not hold a finished run)
 set -euo pipefail
@@ -23,13 +23,21 @@ RESUME=0; for x in "$@"; do [[ "$x" == --resume || "$x" == --resume=* ]] && RESU
 # without --resume a directory that already holds a result is never written again (a stopped run also writes one)
 if (( ! RESUME )) && [[ -e "$RUN/train/results.json" ]]; then echo "$RUN/train holds a finished or stopped run (use --resume to continue it)" >&2; exit 6; fi
 REPLAY=$UPB_STAGE/data/r9pool7s/train.jsonl
+# donor data: the Kabyle set of the campaign by default; another donor set (supervised track) through
+# UPB_DONOR_MANIFEST / UPB_DONOR_DEV_MANIFEST / UPB_DONOR_LANGUAGE, and then ONLY with its receipt (UPB_DONOR_RECEIPT)
+DONOR=${UPB_DONOR_MANIFEST:-$UPB_STAGE/run/kab1b/kab_train.jsonl}; DONOR_DEV=${UPB_DONOR_DEV_MANIFEST:-$UPB_STAGE/run/kab1b/kab_eval.jsonl}; DONOR_LANG=${UPB_DONOR_LANGUAGE:-kab}
+if [[ -n "${UPB_DONOR_MANIFEST:-}" ]]; then
+  [[ -n "${UPB_DONOR_DEV_MANIFEST:-}" && -n "${UPB_DONOR_LANGUAGE:-}" ]] || { echo "refused: UPB_DONOR_MANIFEST needs UPB_DONOR_DEV_MANIFEST and UPB_DONOR_LANGUAGE" >&2; exit 4; }
+  upb_guard_donor "$DONOR" "${UPB_DONOR_RECEIPT:-}" "$RUN/guards" || exit 4
+fi
+test -s "$DONOR"; test -s "$DONOR_DEV"
 "$UPB_PY" -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))['status']=='ADMITTED' else 1)" "$UPB_STAGE/data/r9pool7s/POOL_ADMISSION.json"
 mkdir -p "$RUN"
 H="$RUN/source_hashes.sha256"; [[ -e "$H" ]] && H="$RUN/source_hashes.resume_$(date -u +%Y%m%dT%H%M%SZ).sha256"
-sha256sum "$UPB_REPO"/upbn/*.py "$UPB_CPE_ROOT"/neon_cpe/*.py "$UPB_CPE_ROOT"/bin/train_cpe_distill.py "$PARENT" "$UPB_STAGE/run/kab1b/kab_train.jsonl" \
-  "$UPB_STAGE/run/kab1b/kab_eval.jsonl" "$REPLAY" "$UPB_STAGE/data/mls23clean/dev.jsonl" "$UPB_FOUNDATION/model.safetensors" > "$H"
+sha256sum "$UPB_REPO"/upbn/*.py "$UPB_CPE_ROOT"/neon_cpe/*.py "$UPB_CPE_ROOT"/bin/train_cpe_distill.py "$PARENT" "$DONOR" \
+  "$DONOR_DEV" "$REPLAY" "$UPB_STAGE/data/mls23clean/dev.jsonl" "$UPB_FOUNDATION/model.safetensors" > "$H"
 { echo "commit $(upb_commit)"; echo "clean $(upb_clean && echo yes || echo NO)"; echo "python $UPB_PY"; } > "$RUN/standalone_provenance.txt"
-[[ -e "$RUN/DONOR_RECEIPT.json" ]] || cp "$UPB_REPO/experiments/r9/v3/DONOR_RECEIPT.json" "$RUN/DONOR_RECEIPT.json"
+[[ -e "$RUN/DONOR_RECEIPT.json" ]] || cp "${UPB_DONOR_RECEIPT:-$UPB_REPO/experiments/r9/v3/DONOR_RECEIPT.json}" "$RUN/DONOR_RECEIPT.json"
 exec "$UPB_PY" "$UPB_REPO/upbn/acquire3.py" --parent "$PARENT" --model-dir "$UPB_FOUNDATION" --pocket-root "$UPB_POCKET_ROOT" \
-  --donor-manifest "$UPB_STAGE/run/kab1b/kab_train.jsonl" --donor-dev-manifest "$UPB_STAGE/run/kab1b/kab_eval.jsonl" --donor-language kab \
+  --donor-manifest "$DONOR" --donor-dev-manifest "$DONOR_DEV" --donor-language "$DONOR_LANG" \
   --replay-manifest "$REPLAY" --replay-dev-manifest "$UPB_STAGE/data/mls23clean/dev.jsonl" --out "$RUN/train" "$@"

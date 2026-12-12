@@ -47,3 +47,26 @@ except Exception as exc:
 open(out, "w").write(f"ledger gate {res}: stage {stage}, trainer revision {rev or 'final'} ({names} files equal to {listed}), ledger {sha}, generated {r['generated_at']}\n")
 PY
 }
+
+# A donor set other than the default one needs its RECEIPT: a JSON file that names the manifest by sha256 and states
+# its source and licence (supervised track: no speech enters a shared checkpoint without a licence record).
+# usage: upb_guard_donor MANIFEST RECEIPT.json OUT_DIR
+upb_guard_donor() {
+  local man="$1" rec="$2" d="$3"; mkdir -p "$d"
+  "${UPB_PY:-python3}" - "$man" "$rec" "$d/donor_receipt.txt" <<'PY' || { echo "refused: the donor manifest has no valid receipt (UPB_DONOR_RECEIPT: manifest_sha256, source, licence)" >&2; return 4; }
+import hashlib, json, sys
+man, rec, out = sys.argv[1:4]
+try:
+    r = json.load(open(rec, encoding="utf-8")); sha = hashlib.sha256(open(man, "rb").read()).hexdigest()
+except Exception as exc:
+    print(f"donor receipt not usable: {type(exc).__name__}: {exc}", file=sys.stderr); sys.exit(4)
+bad = [k for k in ("source", "licence") if not str(r.get(k) or "").strip()]
+if r.get("manifest_sha256") != sha:
+    bad.append("manifest_sha256 (the receipt is for another file)")
+if str(r.get("licence_status", "")).upper() not in ("VERIFIED", "RECORDED"):
+    bad.append("licence_status (VERIFIED or RECORDED)")
+if bad:
+    print(f"donor receipt refused: {bad}", file=sys.stderr); sys.exit(4)
+open(out, "w").write(f"donor manifest {man} sha256 {sha}: {r['source']} | {r['licence']} | {r['licence_status']}\n")
+PY
+}

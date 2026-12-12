@@ -91,3 +91,29 @@ def test_a_gate_file_that_is_not_json_or_is_missing_is_refused(tmp_path):
     assert run_gate(tmp_path, 1000, repo, ledger, gate)[0] != 0
     assert run_gate(tmp_path, 1000, repo, ledger, tmp_path / "absent.json")[0] != 0
     assert calendar.timegm(time.gmtime()) > 0
+
+
+def run_donor(tmp_path, manifest, receipt):
+    env = {**os.environ, "UPB_PY": sys.executable}
+    d = tmp_path / f"g_{time.time_ns()}"
+    r = subprocess.run(["bash", "-c", f'. "{ROOT}/standalone/guards.sh"; upb_guard_donor "{manifest}" "{receipt}" "{d}"'], env=env, capture_output=True, text=True)
+    return r.returncode, r.stderr
+
+
+def test_case_new_speech_without_a_licence_receipt_is_refused(tmp_path):
+    """Supervised track: no donor set other than the default enters a training without a record that names the
+    manifest by hash and states its source and licence."""
+    man = tmp_path / "R1.jsonl"; man.write_text('{"filename": "fr__x"}\n')
+    sha = hashlib.sha256(man.read_bytes()).hexdigest()
+    good = {"manifest_sha256": sha, "source": "Multilingual LibriSpeech, French", "licence": "CC BY 4.0", "licence_status": "RECORDED"}
+    rec = tmp_path / "receipt.json"; rec.write_text(json.dumps(good))
+    assert run_donor(tmp_path, man, rec)[0] == 0
+    for change, why in (({"manifest_sha256": "0" * 64}, "another file"), ({"licence": ""}, "licence"), ({"source": None}, "source"),
+                        ({"licence_status": "TO CONFIRM"}, "licence_status")):
+        rec.write_text(json.dumps({**good, **change}))
+        rc, err = run_donor(tmp_path, man, rec)
+        assert rc != 0 and why in err
+    assert run_donor(tmp_path, man, tmp_path / "absent.json")[0] != 0 and run_donor(tmp_path, man, "")[0] != 0
+    man.write_text('{"filename": "fr__y"}\n')                                 # the manifest changed after the receipt was written
+    rec.write_text(json.dumps(good))
+    assert run_donor(tmp_path, man, rec)[0] != 0
