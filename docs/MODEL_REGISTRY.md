@@ -15,6 +15,7 @@ index file beside it (`checkpoint_N.json`).
 | **primary research anchor** | **W2-HYBRID** (hybrid parent 1, `hybrid_v3`, 8,000 steps) | worker 1: `$R9/runs/W2-HYBRID/train/checkpoint_008000.pt` | `0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5` | `3df57abd4c699d9e4bb21cbce75548f7e93eeaa0c19bec11c918bbab048c1b8f` |
 | independent alternative | **W2-HYBRID-P2** (hybrid parent 2, `hybrid_v3`) | worker 1: `$R9/runs/W2-HYBRID-P2/train/checkpoint_008000.pt` | `d6dd111cb20a2064ec4ab52d35b658f09f0a8ca775cfc247eead2adf547b3f51` | `74ca6fa6fb4e2fbe92c4235a9505aecb1d489fc2160fc9b2650984938c2b1d64` |
 | scientific control | **W2-FLAT** (flat parent, `flat_v2`) | worker 2 and worker 1: `$R9/runs/W2-FLAT/train/checkpoint_008000.pt` | `43d2872375e1b62207e79c444453b6e6bb0d0cb758b65de4e774e038d5e19c26` (same on both workers) | `210d79c10b04b730bcda348eed4e1c9bb1692cf63a08b8f4c522f22a62d47354` |
+On worker 2 the primary anchor is a verified peer copy at `$R9/runs/FROM-PEER/W2-HYBRID/checkpoint_008000.pt` (companion `checkpoint_008000.json`; no `train/` level): a specification written for one worker does not run unchanged on the other (cold-start phase 2, gap 1).
 
 All three start from the foundation above, are trained on seven languages (cs en hi it sw xh yo) and are kept as
 FULL resumable checkpoints with their trajectories (never reduced to snapshots, never touched by cleanups). The

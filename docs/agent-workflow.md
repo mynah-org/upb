@@ -32,3 +32,8 @@ Do not repeat a broad review when neither code nor science changed.
 ## Session procedure
 Start and end: `../AGENTS.md`. After any interruption, context loss or handoff: reload the ledger and `STATE.md`
 before deciding anything. Dated detail goes under `reviews/<date>_<topic>/`; `STATE.md` stays compact.
+
+## Two agents, two clones
+A second agent (a cold-start test, a reviewer with tools, another provider) works in ITS OWN clone of the
+repository, never in the checkout a coordinator is writing to: files changing under a session and generated outputs
+(the ledger) that no longer match the commit make its observations unreliable (cold-start phase 2, gap 7).

@@ -149,6 +149,14 @@ finished run, an overridden option). They are **not an access control**: a calle
 chooses the stage name, the stage estimate and the configured paths, and a shell can call the trainer directly.
 The stage and the estimate are fixed where they are reviewed — in the queue specification kept in the repository.
 
+## Notes from the cold-start sessions (things a fresh agent tripped on)
+- The workers have `grep` and `find`, not `rg`; no patch tool: write a specification locally and copy it.
+- `experiments/nc1/entries.py` generates PENDING entries with dependencies (they run as soon as a worker admits
+  them); the older campaign generators produced HELD entries. Queue only what was specified and reviewed.
+- Paths of anchors differ between the workers (`docs/MODEL_REGISTRY.md`); hash a parent before queueing.
+- Queue records of cycle-runner entries say `artifact_state: UNVERIFIED`: they carry no `expect` specification.
+  Read the result files; a PASS in the queue is not the evidence.
+
 ## Keeper (restart of the queue worker without the development machine)
 `standalone/keeper.py` (rules in its header; reviews `reviews/20261213_keeper/`) starts the queue worker again when
 it ended and admissible work is pending, and does nothing on any doubt. It never edits the queue, never kills and
