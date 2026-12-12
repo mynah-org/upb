@@ -8,6 +8,19 @@ phonetic identities and modifiers (including combinations never trained), and RE
 speakers, with no additional inference-time modules and no per-language models. Pocket TTS is the present
 experimental foundation, not the boundary of UPB. Details: `docs/objectives.md`.
 
+## Two primary tracks (owner's direction, 2026-12-12; judged apart, one does not wait for the other)
+- **Track S — supervised model evolution** (`docs/SUPERVISED_TRACK.md`): new languages and sounds from real speech
+  with balanced replay and the ordinary flow-matching objective, measured data budgets, promotion gates, one shared
+  checkpoint promoted generation by generation (each with a resumable anchor, an inference export, a capability
+  matrix). This is the line that produces usable models. Do not add a loss, a module or an adapter to it unless a
+  matched comparison against the plain baseline shows it is needed.
+- **Track C — compositionality and mechanisms** (`docs/NEXT_CYCLE.md`, `docs/OBJECTIVE_R6.md`): held-out
+  composition, sequential acquisition, causal interventions. Zero-shot success is NOT a prerequisite for promoting
+  a supervised improvement; Track C is re-tested on each promoted generation.
+Both use both workers (flexible allocation, one GPU job per machine), one ledger, one budget, and the same
+registries. Measurement tooling that is not specific to one experiment goes to STIT (a general, model-agnostic
+speech analysis toolkit: `docs/ECOSYSTEM.md`), and UPB pins the STIT commit it uses.
+
 ## Where things are
 - **New work is launched from this checkout on a worker**: `docs/STANDALONE.md` (configuration, environment,
   launchers, queue, what was validated). Models and their status: `docs/MODEL_REGISTRY.md`; strategy and release

@@ -10,6 +10,19 @@ any of them finds the other two here. The same table is in STIT (`docs/related-p
 | **STIT** — https://github.com/mynah-org/mynah-stit | reusable phonetic and acoustic analysis; evaluator calibration; identity and modifier measurements; dataset and supervision integrity; completion and EOS diagnostics; regression and evaluation tooling | its `AGENTS.md`, `docs/capabilities.md`, `stit capabilities` |
 | **mynah-s2s** — https://github.com/mynah-org/mynah-s2s | runtime integration; streaming inference; serving and performance; duplex speech-to-speech | its `README.md`, `docs/architecture.md`, `docs/running.md` |
 
+## STIT is a general toolkit; UPB runs two tracks on it (owner's direction, 2026-12-12)
+STIT is model-agnostic speech analysis for real datasets AND generated audio: provenance, integrity, quality and
+redundancy; phonetic and articulatory coverage; speaker, context, acoustic and prosodic diversity; silence,
+segmentation, alignment and completion; objective-driven selection under an audio-hour budget (acquisition sets,
+replay sets, matched random baselines); calibrated measurements and regression testing. External recognisers,
+aligners and DSP tools stay behind its versioned runner interfaces with their calibration limits. It grows
+incrementally from concrete experimental needs — no new framework.
+UPB consumes it for Track S (supervised continual learning: `docs/SUPERVISED_TRACK.md`) and Track C
+(compositionality: `docs/NEXT_CYCLE.md`) and for the promotion gates of a generation. Every evaluation limitation
+UPB finds is a candidate STIT improvement; every validated STIT improvement reaches UPB and mynah-s2s at a pinned
+commit. STIT `main` @ `04d042e` adds `stit.identity` (absolute identity with deletion accounting; the UPB
+identity tools' successor) and `stit.select` (budgeted coverage selection).
+
 ## Interfaces (explicit and versioned; no implicit cross-repository execution)
 | from → to | interface | version today |
 |---|---|---|
@@ -22,8 +35,8 @@ any of them finds the other two here. The same table is in STIT (`docs/related-p
 Ask: is the fix reusable for another model or language? If yes it belongs in STIT. State of 2026-12-12:
 | UPB-side tool or finding | reusable? | action |
 |---|---|---|
-| two-class identity rule on recogniser posteriors, speaker-disjoint calibration (`experiments/r9/next/identity_calib.py`) | yes | candidate STIT capability: calibrated pair identity with a per-pair gate |
-| joint reading "marked AND identity" with twin false alarms (`joint_table.py`) | yes | candidate STIT report form for any marked / plain pair |
+| identity rule on recogniser posteriors, speaker-disjoint calibration (`experiments/r9/next/identity_calib.py`) | yes | **IN STIT** since `04d042e` (`stit.identity`: one against the rest, deletion accounting, negative controls, joint reading); UPB's script stays for the readouts made with it until the STIT pin is raised and the readouts are re-run |
+| joint reading "marked AND identity" with twin false alarms (`joint_table.py`) | yes | **IN STIT** (`stit.identity.joint`) |
 | spectral audit at token positions (`acoustic_audit.py`); every rule failed calibration | partly | STIT calibration case "acoustic place / sibilance rules rejected on Kabyle" (a recorded negative) |
 | the q\|k pair probe marks tokens the calibrated rule does not judge q | yes | STIT regression case for the q\|k cell |
 | completion rule that fails its controls on Kabyle | yes | the completion control set as a STIT capability (`docs/NEXT_CYCLE.md`, stage 4) |

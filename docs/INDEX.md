@@ -16,7 +16,9 @@
 | `GENEALOGY_AND_RELEASE_ROADMAP.md` | which model is an anchor, a release or an experiment; what a release needs; what legacy weights may be retired |
 | `MODEL_REGISTRY.md` | you need a checkpoint: which one, where it is, what class and status it has |
 | `STANDALONE.md` | you are about to launch anything on a worker from this checkout |
-| `NEXT_CYCLE.md` | you are planning the next experiments (prepared plan, nothing launched) |
+| `SUPERVISED_TRACK.md` | you work on Track S: supervised expansion with replay, data budgets, replay bank, promotion gates (the line that produces usable models) |
+| `NEXT_CYCLE.md` | you work on Track C: compositionality experiments (cycle NC1 and its rules) |
+| `OBJECTIVE_R6.md` | you touch the twin / contrast objective (revision 6 proposal, review, staged pilot) |
 | `pitfalls.md` | something behaves strangely: known traps, with the incident behind each |
 | `ACQUISITION_PLAYBOOK.md`, `EOS_PLAYBOOK.md`, `DONOR_ATLAS.md` | procedure for an acquisition, a stopping problem, donor choice |
 | `IDEA_INVENTORY.md` | which ideas were tested, rejected, invalidated or never run (with the reason) |

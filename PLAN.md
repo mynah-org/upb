@@ -5,6 +5,17 @@ worker or a GPU (`STATE.md`).
 
 Earlier plans: `docs/history/PLAN_20261205.md`, `reviews/20261211_morning/NEXT_STAGE_PLAN.md`.
 
+## The two tracks (owner's direction, 2026-12-12)
+**Track S — supervised continual learning and generational consolidation**: `docs/SUPERVISED_TRACK.md` (history
+recovered from the records, plain baseline recipe, first dose-and-selection pilot on French with its rules, replay
+bank and coverage engine, promotion gates). Independent review and its dispositions: `reviews/20261212_track_s/`.
+Next actions of Track S, in order: (S1) the French pilot S0 / R1 / P1 / R3 from the anchor, no twin term;
+(S2) a Kabyle arm without the twin term, read on the existing panels (is the twin term needed at all?);
+(S3) dose and exposure separated (R10 only by the sequential rule); (S4) replay bank v1 against the stratified
+pool; (S5) first promoted generation by the gates. **Track C — compositionality**: P1-P3 below, cycle NC1
+(`docs/NEXT_CYCLE.md`) and the corrected objective (`docs/OBJECTIVE_R6.md`, pilot staged).
+Neither track waits for the other; a release needs Track S's gates, not Track C's success.
+
 ## P0 — keep the evidence chain intact (always)
 Ledger consistent; every result with its controls, coverage and evidence class; nothing VERIFIED without evidence.
 
