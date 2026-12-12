@@ -27,6 +27,42 @@ A number is cited with where it comes from; nothing here was verified by listeni
 - Not shown by either: consonant identity, mechanism, parent-to-parent variance, absence of exposure in the base
   model, necessity of true features.
 
+## MEASURED on the night of 2026-12-11/12 (causal cells and joint holdouts; `reviews/20261211_evening/NIGHT_READOUT.md`)
+Scope of every line: Kabyle, one parent, the calibrated probe ("judged marked at the expected position": modifier
+detection, not consonant identity), whole panels with every token scored, speaker bootstrap; one acquisition seed
+unless stated.
+- **The pharyngeal feature of the input is necessary for the marking of held-out zˤ** (hybrid arm): 0.73 untouched;
+  0.07 with the feature removed at the token, 0.09 with the modifier lane zeroed, 0.07 with the encoder output of the
+  token replaced by plain z's; 0.67 when only the neighbours' outputs are replaced; 0.69 without the interaction
+  term. An untrained modifier of the same norm (labialisation) gives 0.06; a random vector added on top costs
+  0.07-0.17 (three seeds). The effect is local to the token and specific to the pharyngeal direction.
+- **It is sufficient on a plain z**: injecting the modifier on 111 plain z tokens in sentences without emphatics
+  gives 0.49 against 0.04 for the null edit (+0.45 [0.36, 0.55]); a random vector gives 0.03-0.04 (three seeds).
+- **The response to modifier strength is a threshold** between 0.5 and 0.75 of the trained strength, replicated on
+  three acquisition seeds of the held-out arm; the arm that saw zˤ responds gradually (0.55 at half strength) and
+  still needs the lane (0.16 without it).
+- **Flat encoder, sˤ held out**: removing the pharyngeal feature also removes its marking (0.46 → 0.14; hybrid
+  0.51 → 0.05). Feature-driven marking is not specific to the modifier lane.
+- **Neither sibilant emphatic trained (zˤ and sˤ both held out)**: hybrid zˤ 0.69 [0.62, 0.76] and sˤ 0.33
+  [0.21, 0.46]; flat zˤ 0.06 [0.03, 0.10] and sˤ 0.14 [0.05, 0.24]; paired hybrid − flat +0.63 [0.56, 0.71] on zˤ and
+  +0.19 [0.09, 0.31] on sˤ, twin false alarms equal. The flat arm's held-out marking in the single holdouts rested on
+  the other sibilant emphatic. One seed per arm; seeds 2 and 3 are running with a reading rule fixed beforehand.
+- **Joint holdout {zˤ, ðˤ}, hybrid**: marked rate 0.59 [0.51, 0.67] (−0.13 [−0.22, −0.05] against the single
+  holdout). The matched flat arm is trained, its readout pending.
+
+### EXPLORATORY the same night (uncalibrated recogniser decoding of the base consonant; large effects, no intervals)
+- Marking and base trade against each other above the threshold: held-out zˤ decoded as z 0.87 / 0.85 / 0.75 / 0.47 /
+  0.20 at strengths 0.5 / 0.75 / 1 / 1.25 / 1.5; tokens both marked and z: 8 / 76 / 78 / 54 / 14 of 150 (real speech
+  121). Held-out sˤ still gains at 1.5 (26 → 34 of 57 marked and s; real speech 39).
+- Swapping the core to a voiceless one keeps the marking (0.57) and changes the base (decoded s in 62 of 150, z in 3).
+- Without ðˤ in training the hybrid's zˤ is marked but is no longer a z (decoded z 0.07, s in 54 of 150); without sˤ
+  instead it stays a z (0.78; 80 marked and z). HYPOTHESIS: a held-out emphatic keeps its base only if a trained
+  emphatic obstruent shares its voicing. One prediction made beforehand failed (sˤ was not pulled toward a voiced
+  sibilant when zˤ and sˤ were both out).
+- An acoustic voicing rule FAILED its calibration (balanced accuracy 0.83-0.84 against a gate of 0.85): not used.
+- No completion rule passed its controls (Kabyle: half of the complete recordings judged incomplete; later speech
+  makes 14-24 % of truncated items look complete): no stop-head refit was released.
+
 ## Limits that qualify every statement above
 - **Modifier detection, not identity**: the pair probe says "judged marked at the expected position"; it aligns zˤ as
   the recogniser's z and cannot tell which consonant was produced (ledger NDR-02, NFR-14). Identity code exists,
