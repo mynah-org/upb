@@ -30,23 +30,27 @@ def main() -> int:
     ap.add_argument("--systems", default="mixed23,g0,g1"); ap.add_argument("--max-frames", type=int, default=240)
     ap.add_argument("--cfg", type=float, default=2.0); ap.add_argument("--limit", type=int, default=0)
     a = ap.parse_args()
-    if a.out.exists():
-        print(f"{a.out} exists", file=sys.stderr); return 6
+    a.out.mkdir(parents=True, exist_ok=True)                    # a system whose results exist is kept, never regenerated
     rows = [json.loads(x) for x in (a.items / "eval_manifest.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     src = json.loads((a.items / "results.json").read_text())
     seeds = sorted({int(r["seed"]) for r in src["records"]})
     if a.limit:
         rows = rows[:a.limit]
-    sys.path[:0] = [str(a.pocket_deps), str(Path(__file__).resolve().parents[2] / "inference")]
+    sys.path[:0] = [str(a.pocket_deps)]
+    import importlib.util                                       # by path: generation 0's release holds a script of the same name
+    _spec = importlib.util.spec_from_file_location("upb_g1_loader", str(Path(__file__).resolve().parents[2] / "inference" / "upb_tts.py"))
+    _loader = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_loader)
     torch.set_grad_enabled(False)
     report = {"schema": "upb-matched-panel/1", "items": len(rows), "seeds": seeds, "cfg": a.cfg, "max_frames": a.max_frames, "systems": {}}
     kw = dict(temp=0.3, cfg=a.cfg, eos_threshold=-1.0, eos_countdown=1, n_steps=1, max_frames=a.max_frames, voice_sec=5.0)
     for name in a.systems.split(","):
-        d = a.out / name; (d / "wav").mkdir(parents=True)
+        d = a.out / name
+        if (d / "results.json").exists():
+            print(json.dumps({name: "kept (results exist)"}), flush=True); continue
+        (d / "wav").mkdir(parents=True, exist_ok=True)
         torch.cuda.empty_cache(); torch.cuda.reset_peak_memory_stats()
         if name == "g1":
-            from upb_tts import UPBTTS
-            tts = UPBTTS.load(a.release, a.foundation, device="cuda")
+            tts = _loader.UPBTTS.load(a.release, a.foundation, device="cuda")
             known = set(tts.languages)
 
             def gen(row, seed):
@@ -99,7 +103,7 @@ def main() -> int:
         for v in ("tts", "base", "cpe"):
             locals().pop(v, None)
     report["status"] = "COMPLETE"
-    (a.out / "matched.json").write_text(json.dumps(report, indent=1))
+    (a.out / f"matched_{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}.json").write_text(json.dumps(report, indent=1))
     return 0
 
 
