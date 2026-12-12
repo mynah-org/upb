@@ -633,3 +633,24 @@ What the numbers say beyond the rule:
 Scope: one hybrid parent and one flat parent (seeds vary the ACQUISITION only: this is acquisition-seed replication,
 not parent-level replication — for parents see sections 17, 19-21). Marking at the expected position, not base
 identity: the base consonant of these arms was not decoded.
+
+## 23. Core-lane holdout: q held out of the acquisition (stage XQH; read 09:55 UTC)
+
+Panel `kab_qx2` (433 q tokens, 235 speakers; 73 plain k twins, 58 speakers), pair q|k, hybrid parent 1, one
+acquisition seed; every token scored, none unread. Table: `results/night/iv_tables/XQH_094952_qk.json`.
+
+| system | q judged marked | twin k judged marked | vs parent (q) |
+|---|---|---|---|
+| hybrid parent (no acquisition) | 0.090 [0.06, 0.12] | 0.041 | — |
+| seen arm (q among the donor rows) | 0.781 [0.74, 0.82] | 0.041 | +0.691 [0.65, 0.74] |
+| **held-out arm (every q donor segment excluded)** | **0.046 [0.03, 0.07]** | 0.014 | **−0.044 [−0.08, −0.01]** |
+
+Reading: with q excluded from the donor rows the model does NOT produce a q that the probe marks — the held-out
+rate is at (slightly below) the parent's level, against 0.78 when q is seen. Unlike the emphatics, whose mark is one
+modifier bit added to a base the model already has, q differs from k in the CORE lane (place); the hybrid encoder's
+factorisation did not let the backbone build that place from its features in this arm.
+**Hypothesis "composition holds beyond the modifier lane (place + manner)": NOT SUPPORTED by this arm** — recorded as
+a failed prediction for the hybrid design, with these limits: one parent, one seed; exposure condition (13 of the
+parents' 11,412 pretraining rows carry the symbol q, realisation unverified — it could only have helped); the probe
+separates q from k and says nothing else about what was produced at the position (not decoded); no flat arm with q
+held out was run, so nothing is said about hybrid versus flat here.
