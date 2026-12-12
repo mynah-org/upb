@@ -724,3 +724,84 @@ unvalidated; no voicing statement is made for these arms.
    section 23 is against an unverified reference.
 Limits: one recogniser, exploratory decode, no intervals; the real-recording ceiling is itself 0.81 (zˤ), 0.68 (sˤ)
 and 0.59 (q) for the joint count, so absolute joint rates are compared with those, not with 1.
+
+## 25. Evaluator calibration on real speech, matched real recordings of the q panel, and what they change (12 December, 12:40-13:10 UTC; CPU)
+
+Sections 23 and 24 are kept as written. This section adds measurements and CORRECTS two of section 24's readings
+where a calibrated rule disagrees with the greedy decode; both readings are reported.
+
+### 25.1 Recogniser on REAL Kabyle (greedy decode at the token; q panel recordings decoded today, 407 files)
+| expected | n | decoded as (top) |
+|---|---|---|
+| q | 434 | q 262, deleted 79, k 19, a 14, p 8, t 8 |
+| k | 73 | k 47, deleted 14, ɡ 2 |
+| z / zˤ | 76 / 29 | z 73 / z 27 |
+| s / sˤ | 363 / 19 | s 322 (ʃ 8, z 4) / s 17 |
+| t / tˤ | 73 / 38 | t 62 / t 35 |
+| ð / ðˤ | 426 / 68 | ð 204, deleted 75, d 60 / ð 43, v 7 |
+| ħ | 72 | ħ 24, h 17, deleted 16 |
+| h | 31 | h 22, deleted 5 |
+| ʁ | 209 | ʁ 43, q 42, deleted 37, a 23, r 17 |
+| χ | 32 | x 17, deleted 8 |
+| ʕ | 95 | deleted 27, aː 18, ʕ 14 |
+The greedy decode is reliable for the sibilants and the coronal stops (0.85-0.96), usable for q (0.60, almost never
+p or k: 0.02 / 0.04) and unreliable for ħ, ʁ, χ, ʕ, ð.
+
+### 25.2 Calibrated two-class rules (`experiments/r9/next/identity_calib.py`; `reviews/20261212_nc1/calib/`)
+Feature: log posterior ratio of the two symbols in the token's window; threshold chosen on one half of the SPEAKERS
+(fixed hash), rates read on the other half; gate AUC ≥ 0.90 and balanced accuracy ≥ 0.85, per pair.
+| rule | tokens (fit / report) | AUC | balanced accuracy | status |
+|---|---|---|---|---|
+| q against k | 234 + 55 / 200 + 51 | 0.985 | 0.926 (q judged q 0.95, k judged q 0.10) | **validated** |
+| z against s (z, zˤ / s, sˤ) | 126 + 268 / 122 + 255 | 0.998 | 0.982; z\|s 0.989, zˤ\|sˤ 0.987 | **validated** |
+| ð against t | 371 + 81 / 320 + 53 | 0.965 | 0.904; ðˤ\|tˤ not tested (14 tˤ) | validated for ð\|t only |
+| ħ against h | 54 + 24 / 51 + 14 | — | — | **not tested** (fewer than 20 h in a half) |
+Limits: real recordings only (no codec condition); two classes — a rule says "q rather than k", "z rather than s",
+not "nothing else"; context-disjoint calibration was not done (the panels' sentences are unique, speakers are split).
+
+### 25.3 q: evaluator failure, wrong realisation, or both? BOTH, in measured parts
+| system (q panel: 434 q, 73 k) | q judged q by the calibrated rule | probe-marked AND judged q | greedy decode of q: q / p / k | k judged q |
+|---|---|---|---|---|
+| real recordings | 419 (0.97) | 416 | 262 / 8 / 19 | 6 of 73 |
+| parent | 28 (0.06) | 10 | 0 / 8 / 369 | 3 |
+| **seen arm** | **302 (0.70)** | **276** | 27 / 121 / 113 | 13 |
+| q held out | 24 (0.06) | 9 | 0 / 5 / 376 | 4 |
+Token by token on the same sentences: of the 262 q tokens the recogniser decodes q in the REAL recording, the seen
+arm's are decoded q in 22, p in 78, k in 72, deleted in 17.
+Reading: (a) the seen arm does move q away from k — 0.70 by a validated speaker-disjoint rule against 0.06 for the
+parent: the acquisition is real relative to k; (b) it is not the q of real speech — the greedy decode calls it p or k
+where it calls the real one q, so the realisation is a back / labial-like stop short of a uvular; (c) the pair probe is
+more permissive than the calibrated rule (338 marked, 276 also judged q) and neither sees a p-like error, because both
+are two-class against k. **Section 24's "not an established q" stands; its implication that the arm produced no q-like
+contrast is corrected: there is one, measured against k only.** The held-out arm's q is k by every reading. A
+q-against-p calibration is not possible from the exports (p is not a probed segment); an acoustic place measurement
+is the missing independent evidence. The seen arm also shifts plain k (judged q 13 of 73 against 6 real; greedy ɡ 26).
+
+### 25.4 Held-out zˤ with the calibrated z-against-s rule (150 tokens): marked AND judged z
+| system | judged z | marked AND judged z | (greedy "marked AND z", section 24) |
+|---|---|---|---|
+| real recordings | 145 | 135 | 121 |
+| parent | 122 | 32 | 31 |
+| seen arm, seeds 1 / 2 / 3 | 133 / 134 / 140 | 128 / 115 / 130 | 112 / 100 / 118 |
+| zˤ held out, hybrid seeds 1 / 2 / 3 | 129 / 111 / 85 | 93 / 80 / 72 | 78 / — / — |
+| zˤ and sˤ held out, hybrid seeds 1 / 2 / 3 | 134 / 78 / 88 | **94 / 59 / 74** | 80 / 25 / 65 |
+| zˤ and sˤ held out, flat seeds 1 / 2 / 3 | 141 / 146 / 140 | **8 / 31 / 18** | 7 / 26 / 17 |
+| second hybrid parent, zˤ held out | 128 | 100 | 90 |
+| relational parents 1 / 2, zˤ held out | 145 / 53 | 49 / 27 | 45 / 15 |
+| zˤ and ðˤ held out (hybrid) | 9 | 3 | — |
+Reading: with the calibrated rule the hybrid is above the flat arm in all three seeds (94 / 59 / 74 against 8 / 31 /
+18); with the greedy decode seed 2 was at the flat level (25 against 26). The two readings differ on the tokens whose
+top decode is v, a vowel, ð or nothing but whose z posterior still exceeds s. **Correction of section 24, point 1**:
+"not replicated" holds for the strict reading (z is the decoded consonant) and not for the calibrated two-class one;
+what both show is that the base is degraded in seeds 2 and 3 (judged z 0.52 and 0.59 against 0.89 in seed 1 and
+0.97 in real speech) while the plain twin z stays intact (21-24 of 24). The seen arm keeps the base (0.89-0.93).
+
+### 25.5 Is the marking probe responding to something else?
+- On REAL zˤ the probe marks 18 of the 20 tokens the recogniser does not decode as z: the probe detects the modifier
+  whatever the base is — by construction it cannot certify the consonant. Marked tokens of seed 2 of the joint
+  holdout: 108, of which 59 are also judged z; marking without a sibilant base is what the probe counts there.
+- q|k: 62 of the seen arm's 338 marked tokens are not judged q by the calibrated rule (real: 10 of 426).
+- New observation, recorded (not explained): in the seen arm plain h is decoded h in 0 of 31 tokens (parent 17,
+  real 22) while ħ is decoded h in 50 of 72 — the ħ|h probe reports a clean contrast (66 of 72, false alarms 3 of
+  31) on audio where the recogniser finds ħ realised like h and h weakened. ħ identity is unverified and has no
+  calibrated rule (too few h tokens).

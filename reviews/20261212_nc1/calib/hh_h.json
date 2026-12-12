@@ -1,0 +1,32 @@
+{
+ "schema": "upb-identity-calibration/1",
+ "name": "hh_vs_h",
+ "positive_symbols": [
+  "ħ"
+ ],
+ "negative_symbols": [
+  "h"
+ ],
+ "positive_tokens": [
+  "ħ"
+ ],
+ "negative_tokens": [
+  "h"
+ ],
+ "tokens": {
+  "fit": {
+   "pos": 54,
+   "neg": 24
+  },
+  "report": {
+   "pos": 51,
+   "neg": 14
+  }
+ },
+ "tokens_without_speaker": 0,
+ "limits": "real recordings only (no codec condition); greedy posteriors of one recogniser; threshold fitted on one half of the speakers, rates read on the other",
+ "status": "not_tested",
+ "reasons": [
+  "fewer than 20 tokens of a class in a half"
+ ]
+}
