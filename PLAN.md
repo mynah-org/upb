@@ -1,140 +1,116 @@
-# UPB plan (priorities; detail and decision rules in the files named)
+# UPB scientific plan — hypotheses, pending readouts, decision trees (single source; rewritten 13 December 2026)
 
-Everything called "prepared" below lives under `experiments/r9/next/`, is tested on CPU only and has never run on a
-worker or a GPU (`STATE.md`).
+What this file is: the ONE place that says what is believed, what would change it, and what to do after each
+result. What it is not: the live state and the checklist of open work (`STATE.md`), the ledger of established
+results with their numbers (`FINDINGS.md`), or the rules of an experiment (each block's pre-registration in
+`docs/SUPERVISED_TRACK.md` — Track S — and `docs/NEXT_CYCLE.md` — Track C: thresholds are THERE and are not
+repeated here, so that they cannot drift). The plan of 12 December is kept in `docs/history/PLAN_20261212.md`.
 
-Earlier plans: `docs/history/PLAN_20261205.md`, `reviews/20261211_morning/NEXT_STAGE_PLAN.md`.
+Rules that every step below obeys: a block is pre-registered and reviewed before it is queued; a result is read only
+from entries the execution audit says are VERIFIED; a failed gate is never weakened (a re-based criterion is a
+second, labelled verdict); budget — hard cap 180 GPU-hours, soft cap 140 (`STATE.md`, "Budget rule"); G1 is an
+immutable anchor; nothing is uploaded without the owner's approval.
 
-## The two tracks (owner's direction, 2026-12-12)
-**Track S — supervised continual learning and generational consolidation**: `docs/SUPERVISED_TRACK.md` (history
-recovered from the records, plain baseline recipe, first dose-and-selection pilot on French with its rules, replay
-bank and coverage engine, promotion gates). Independent review and its dispositions: `reviews/20261212_track_s/`.
-Next actions of Track S, in order: (S1) the French pilot S0 / R1 / P1 / R3 from the anchor, no twin term;
-(S2) a Kabyle arm without the twin term, read on the existing panels (is the twin term needed at all?);
-(S3) dose and exposure separated (R10 only by the sequential rule); (S4) replay bank v1 against the stratified
-pool; (S5) first promoted generation by the gates. **Track C — compositionality**: P1-P3 below, cycle NC1
-(`docs/NEXT_CYCLE.md`) and the corrected objective (`docs/OBJECTIVE_R6.md`, pilot staged).
-Neither track waits for the other; a release needs Track S's gates, not Track C's success.
+## 1. Where the two tracks stand (13 December, evening)
+**Track S — supervised evolution.** From the anchor G1 (seven languages), plain supervised continuation with a fixed
+replay pool acquires Kabyle sounds that are in the data: the emphatic zˤ reaches the level of real recordings at
+3,000-4,000 steps in two seeds on the averaged weights, sˤ too at 4,000, the new place of articulation q keeps
+rising and is under half of real speech at 4,000. The cost appears with steps: Swahili loses 0.08 phone error at
+4,000 (paired, both seeds), not at 3,000. One hour of French is acquired in 500 steps and is worse at 1,000. The
+stop behaviour is the generation's weakness and is not fixed by a threshold. Raw and averaged weights disagree in
+direction across arms. No consolidated generation (G2) has been trained.
+**Track C — composition.** A held-out emphatic is MARKED by the hybrid encoder whatever the objective; with the base
+consonant required, the twin-term arms split by seed. New on 13 December: with PLAIN supervision and both emphatic
+sibilants held out, two seeds of the hybrid parent produce the held-out zˤ with its base in 70 and 81 of 150
+tokens (parent 31), and switching the modifier vector off removes it — by counts the "composes" outcome, by the
+registered rules NOT READABLE (one twin gate, set above the parent's own level). A held-out new place (q) was not
+composed. Whether this needs the hybrid encoder, and whether it is a property of one parent, is being run.
+**Measurement.** Every identity count rests on an exploratory greedy decode; the calibrated rule has known gaps
+(third sounds, deletions); coverage is computed over what was scored, not over an expected roster.
 
-## Execution plan: night of 12 December and Sunday 13 December (written 2026-12-12 16:40 UTC)
-Budget: the owner raised the cumulative ceiling to **140 GPU-hours** (indicative: 30 Track S, 24 Track R, 6 shared
-reserve; a maximum, not a target). Guard at 16:35 UTC: 76.5 used, 63.5 remain. One GPU job per worker; every arm
-has its rules written before it runs; a branch that fails its gate is stopped, not extended. "Track R" is the
-research track (compositionality, mechanisms, corrected objectives; called Track C in documents of this morning).
-| order | worker | what | GPU-h | gate that decides the next step | value |
-|---|---|---|---|---|---|
-| S1 (running) | 1 | French round 1: `FS0` replay-only, `FR1` 1 h random, `FP1` 1 h coverage-selected; then `FR3` 3 h random, `FR1b` / `FP1b` second seed (`docs/SUPERVISED_TRACK.md` section 11) | 2.7 | rule 1 (is French calibrated on the recogniser), rule 2 (acquired), rule 4 (selection, two seeds) | does 1 h of plain supervised speech add a language; does coverage selection buy learning |
-| S2 | 1 | `K0` verdict (Kabyle without the twin term; readouts running) | 0 (done) | section 9 rules | is plain supervision the default baseline of Track S |
-| S3 | 1 | if French is acquired: dose and exposure — `FP3` (3 h selected), 20-minute arms `FR20m` / `FP20m`, and one arm at 2,000 steps on `R1` (passes against unique hours) | 2.5 | acquisition at each dose; selection gain as a function of dose | the dose curve; where selection matters |
-| S4 | 1 | if S1 shows a stopping or retention cost: the stabilised recipe on `FR1` (cool-down, lower encoder rate, replay anchor on z and stop) against `FR1` | 1.0 | stopping per language and parent error rates against `FS0` | a recipe that can be repeated generation after generation |
-| S5 | 1 or 2 | a second, more distant language at the best recipe and dose (candidates on the workers with IPA: German, Spanish 20 h each; Korean, Turkish, Amharic about 0.3-0.6 h in the clean pool — distant but small) | 1.5 | same rules | does the result hold beyond a Romance language |
-| S6 | 1 | G2 candidate: French (+ the second language if it passed) + Kabyle rows in ONE run from G1 with the stabilised recipe, 2,000-4,000 steps, checkpoints kept as rolling recovery; then the promotion gates (matched panel, preservation, stopping, export + loader parity) | 4-6 | `docs/SUPERVISED_TRACK.md` section 6 gates | the first consolidated generation beyond G1, if and only if it keeps G1 |
-| R1 (running) | 2 | revision-6 pilot, stage 1: `B6d` (twin detached), `B6` (+ local anchor), full q panel for both and for B-only (`docs/OBJECTIVE_R6.md` section 5) | 1.0 | plain h / plain k preserved; q not lost | is the corrected objective safe for the plain twin |
-| R2 | 2 | stage 2 if R1 passes in one arm: `AB6n`, `AB6` (retention by edited text) | 0.8 | rule 4 of cycle NC1 with the acquisition gate | retention of an earlier capability without its audio |
-| R3 | 2 | if q is lost in R1: the teacher-capped contrast (pre-registered fallback; needs a small trainer change, tests, a focused review) | 1.0 | same rules | a contrast bounded by the stage-start model |
-| R4 | 2 | second seed of the R1 arm that passed, and of `K0` | 1.0 | replication by the written thresholds | one seed is not a finding |
-| R5 | 2 | the weak holdout seed with the modifier's context use corrected (follow-up of the swap and strength diagnostics: section 28.4-28.5); design first, reviewed | 1.5 | joint zˤ of the holdout against the flat control | why composition fails in one seed of three |
-| X1 | either, CPU | promotion measurements still missing: speaker similarity (STIT direct runner), per-phone confusion of new French sounds (a calibrated rule per sound), trailing-silence metric | CPU | — | gates 2-5 of a generation |
-| X2 | Mac + workers | cold-start handover: a fresh Codex session from the canonical checkout, read-only first, then one bounded end-to-end run (smoke + gated 12-step training + readout + retention) | 0.1 | the session completes each step without help; gaps are fixed and re-tested | provider independence |
-Conditional branches: French UNCALIBRATED on the recogniser → S1 is read on the legacy word-error recogniser
-before any S3 arm; French not acquired at 1 h and 3 h → no S5 / S6, the recipe is examined (S4 first); selection
-gives no advantage at two seeds → random selection stays the default and STIT's selector is kept for replay-bank
-construction only; R1 damages the twin as revision 5 did → Track R's objective work stops and plain supervision is
-the only acquisition recipe.
-Reviews by the independent reviewer (high effort) before: the G2 run (S6 design and gates), any new trainer
-option (R3), and the first promotion decision. Storage: every finished arm is reduced to a snapshot + FLAC after
-its readouts are in the repository; full checkpoints are kept only for anchors and for the G2 run's recovery.
+## 2. Open hypotheses — evidence, counter-evidence, what decides
+| id | hypothesis | for | against / limits | decided by |
+|---|---|---|---|---|
+| S1 | Plain supervision with enough steps acquires a seen new sound fully (no extra loss needed) | zˤ and sˤ at the level of real speech at 3,000-4,000 steps, intact twins, two seeds (16.1) | q at 120 of 434 against 261 for real speech; 2,000 steps split by seed and by weights (86 / 101 EMA; 108 / 92 raw); one parent | block N2's paired rules with the 2,000-step panels; third seed `K0Xc` (16.2); rule 2 on q |
+| S2 | The retention cost of a longer run comes from re-reading a fixed replay pool, not from the donor language | Swahili's loss grows with steps (+0.03 at 2,000-3,000, +0.08 at 4,000) in both seeds; other languages nearly flat | Swahili has the LARGEST share of the pool and loses most (so "too little Swahili" is rejected); Kabyle and Swahili both come from Common Voice (interference not excluded); 12 sentences | block R1 (whole pool); Swahili under the FRENCH donor at 2,000 / 3,000 / 4,000 (17.1); phone-level confusions of the Swahili recognitions (CPU, owed) |
+| S3 | A new language has an exposure optimum: too many passes over little data hurt | one French hour: acquired at 500 steps, worse at 1,000 in four arms | three hours at 1,000 steps reached 0.101 (better than one hour) but stopped badly on parents; dose and readers changed together | block F2 (three hours to 4,000 steps, two seeds; steps 500 … 4,000) |
+| S4 | The averaged weights are the right ones to fork from and to ship | in the anchor: same error, far better stopping (10 against 34 of 188) | in 2,000-step continuations the direction reverses and differs between seeds (`K0L` loses 22 joint tokens and plain-k twins, `K0Lb` gains 9; stopping 20 against 9) | raw panels of the curve at 3,000 / 4,000 (14.2d); module mixes and interpolation (14.2, 14.2b); if still mixed: a fork ablation (not designed) |
+| S5 | The late stop is a property of the stop head's training, not of the decoding threshold | the stop logit stays far under the threshold after speech ends; the stop frame follows the noise seed (32 % shared frames; earlier models 5-13 %); every lower threshold trades caps for cuts | the end-of-speech estimate is uncalibrated; the offline screen saw only two seeds | block ST1 version 2 (calibration with an independent end-of-speech reference, new seeds); then a training-side block if it fails |
+| S6 | A capability acquired in one plain stage survives a second plain stage that teaches another | with the twin term: partial (110 → 89 / 85); corrected objective, one seed: better | nothing with the fully plain objective yet | `A0B0`, `A0bB0` (rule 5 of section 16) |
+| C1 | Plain supervision composes a held-out modifier + base pair on the hybrid parent | two seeds: zˤ joint 70 / 81 of 150 with the base kept and unmarked twins, lane effect 91 / 104, sˤ joint 19 / 22 | registered verdict NOT READABLE (twin gate); exploratory decode; the probe marks a quarter of the tokens on the parent; above strength 1 the base is lost | seeds 3-4 (tables exist, unopened) under the registered and the amended gate; calibrated identity re-scoring |
+| C2 | That composition needs the hybrid encoder | twin-term evidence: flat 7 / 26 / 17 joint against hybrid 80 / 25 / 65 | never tested with plain supervision; one parent per architecture; recipe tuned on the hybrid parent | block C1-F, four flat seeds |
+| C3 | It is a property of the architecture, not of one parent | parent 2 marked and kept the base once with the twin term (90 of 150) | one parent in every plain result | block C1-P2 (two seeds from the second hybrid parent) |
+| C4 | Composition is limited to the modifier lane: a new PLACE is not composed | held-out q: 0.05 against 0.78 when seen, realised as k (one parent, one seed, twin term) | no plain-supervision test; no flat control | not scheduled; design after C1 is settled |
+| C5 | The twin term is not needed, and harms plain twins | plain arms keep the base in both seeds where twin seed 2 lost it; the term can be satisfied by damaging the twin | unmatched steps (1,000 against 2,000), no paired comparison | a matched 2,000-step twin arm ONLY if the C1 matrix below asks for it |
+| M1 | The identity counts are right enough for the verdicts they feed | real recordings score high; plain twins behave | calibrated rule judges a p-dominant token q; deletions can count; no expected roster | identity fixtures at the real thresholds; calibrated re-scoring of C1 audio; rosters (STIT) |
 
-## PROPOSAL after `K0L` (independent review `reviews/20261213_track_allocation/NEON.md`, 12 December; NOT adopted: the allocation between the tracks is the owner's)
-Recommendation recorded for the owner's decision; nothing of it is queued beyond what already runs.
-1. **First, read everything that has run** (CPU): the French round, the preservation panels, `K0Lb`, `K0L`'s full
-   q panel, stage 2 of revision 6, the stage-1 telemetry still owed. Then an **EMA-against-raw readout** of the
-   anchor and of `K0`, `K0L`, one French arm through the same generation step (about 0.4 GPU-hours): every number
-   of this cycle is on raw weights, the export contract is EMA.
-2. **Test "exposure" before saying it** (about 2-3 GPU-hours, shared by both tracks): the twin-term arm at 2,000
-   steps against `K0L` / `K0Lb`; plain supervision at 1,000 steps with the twin-term arm's targeted draws and no
-   contrast loss; 4,000 steps on the same rows; all Kabyle rows at 2,000 steps (unique hours against passes).
-3. **Track S**: suspend every contrast term in it (each tested variant is net-negative for a usable model, and the
-   track's own rule asks for a matched win over plain supervision first); French dose and selection by the round's
-   result; a second, more distant language; the replay bank against the stratified pool; then ONE consolidated
-   plain run from the anchor, reviewed before it starts, with the promotion measurements in place first.
-4. **Track R, refocused on what plain supervision cannot answer**: held-out composition from a plainly trained
-   model; cross-speaker access with a validated probe; hybrid against flat encoder at equal plain data; plain
-   sequential retention (A then B, 2,000 steps each). NOT funded unless a written trigger fires: a fourth contrast
-   objective, ablation of the stabilised bundle, further ħ work without a valid evaluator, core-lane composition
-   retries, weight merging, a chained (sequential) consolidated generation.
-5. Reserve: about 20 GPU-hours unallocated, released only by a written trigger (e.g. `K0Lb` not replicating).
-The review's full ordered schedule with entry gates and stopping rules is in its section 4.
+## 3. Decision trees for the readouts that are pending (rules: the block's section; here: what follows)
+**3.1 Kabyle curve (N2, + third seed `K0Xc`)** — rules: `SUPERVISED_TRACK` 16, 16.2.
+- zˤ ACQUIRED at 3,000 and 4,000 in all three seeds → S1 holds for the emphatics on this parent; the step count is
+  then decided by retention (3.2), not by acquisition.
+- `K0Xc` not acquired at 3,000 or 4,000 → the two-seed pass was seed luck in part: report 2 of 3, do NOT fix a step
+  count from it; the next Track S block is a fourth and fifth seed, not a new recipe.
+- q CLIMBING to 4,000 and under 0.80 → rule 2 says "not met"; q needs more than steps on this data: the contrast
+  term's first condition stays unmet; do not lengthen runs for q alone (it costs Swahili).
+- Unexpected: twins damaged at 4,000 in the new seed → treat 4,000 as inadmissible whatever R1 says.
+**3.2 Larger replay pool (R1)** — rules: section 18.
+- PASS → a consolidated run may use the whole pool and up to 4,000 steps; S2 supported (pool size or shares: not
+  separated); no targeted-replay block.
+- FAIL on Swahili with acquisition intact → pool size is not the cause: run the CPU audits first (Swahili
+  confusions; per-sentence deltas), then design the targeted pool; G2 stays at 3,000 steps.
+- FAIL on acquisition (q lower) → more replay costs acquisition at equal steps: keep the capped pool and 3,000.
+- Unexpected: Swahili fixed but another language lost → shares, not size: a stratified pool is the next arm.
+**3.3 French curve (F2, + step 3,000)** — rules: section 17, 17.1; the five rows give the admissible step count.
+- Rows 3 or 4 AND Swahili stable under the French donor → the Swahili loss is Kabyle-specific (S2 weakened): G2's
+  step count follows the Kabyle curve and R1.
+- Swahili ALSO loses under French → donor-independent (S2 strengthened): R1's verdict decides the pool for G2.
+- Row 1 (French not sustained at 2,000) → the two languages need different exposure: G2 needs a schedule (French
+  rows capped or added late): design that block before any joint run.
+- Row 2 (retention or stopping fails at 2,000) → no joint run on this recipe; replay and stop first.
+**3.4 Plain sequential chain (`A0B0`, `A0bB0`)** — rule 5 of section 16.
+- RETAINED in both seeds with q acquired → sequential plain stages are a viable way to add capabilities; a joint
+  run is still preferred for G2 (one run, one anchor), the chain is the fallback.
+- PARTLY FORGOTTEN or q not acquired in stage 2 → consolidation must be JOINT (multi-language donor admission is
+  then a hard prerequisite, see 4).
+**3.5 Composition matrix (C1 four seeds × C1-F × C1-P2)** — rules: `NEXT_CYCLE`, block C1, its amendments, C1-F,
+extensions. The registered C1 verdict is NOT READABLE and stays so; the cells below use the amended, labelled gate,
+and NO follow-up is decided from greedy tables before the calibrated re-scoring is done.
+| hybrid, four seeds (amended) | flat, four seeds | second hybrid parent | reading | next |
+|---|---|---|---|---|
+| A (composes) | does not | replicates | composition under plain supervision is tied to the hybrid parents, on two of them | the place question (C4) with plain supervision; write the claim with its limits |
+| A | composes too | any | not a property of the hybrid encoder: the backbone and the plain recipe do it | drop the encoder comparison as the track's object; study what the flat parent uses (probe) |
+| A | does not | does not replicate | parent-specific | a third hybrid parent before any architectural statement |
+| C2 (in between / seed-split) | any | any | not decided | by cause: matched 2,000-step twin arm, or reciprocal encoder swaps, or a single holdout (the block's written follow-ups) |
+| B (does not compose) | any | any | the two-seed counts did not hold | the twin term stays the track's object; matched 2,000-step twin holdout |
+| NOT READABLE under the amended gate too | — | — | a twin is really damaged | read which twin and in which seeds; no composition statement |
+Unexpected: calibrated identity disagrees with the greedy counts by more than the seed spread → every cell is
+re-read on the calibrated measure and the greedy tables become secondary.
+**3.6 Raw panels of the curve (14.2d)**: raw and EMA agree at 3,000-4,000 → the 2,000-step reversal was an early
+transient: default EMA for fork and export, stated. They disagree in the same direction in both seeds → a real
+difference: evaluate both sets on the full gate suite for G2. Opposite directions again → a fork ablation is
+needed before G2's weights are chosen.
+**3.7 Stop calibration (ST1 version 2, to be written)**: a setting that passes on NEW seeds → documented as an
+option in the next card; none → the stop head is a training-side block (to be designed with the evidence of S5).
 
-## Engineering and measurement backlog from the independent reviews of 12-13 December (ordered; none started unless said)
-Sources: `reviews/20261213_architecture/`, `reviews/20261213_eos/`, `reviews/20261213_coordinator_outage/`,
-`reviews/20261213_prepublish/`, `reviews/20261213_dataset_receipt/`, `reviews/20261213_keeper/`.
-1. **Keeper to live** after one clean dry-run night and a focused look at the corrected cron wrapper (conditions in
-   `reviews/20261213_keeper/RECONCILIATION.md`). Then a worker-side alert for "pending work and no worker".
-2. **Deploy at an idle boundary, both workers**: the corrected `fetch.sh`, launcher guards, the 409-finding ledger
-   (changes the hash every gate checks: install, then a gate dry run). One 12-step smoke per worker after it.
-3. **Readouts as queue entries** (a CPU queue with dependencies) instead of side scripts in tmux; every readout
-   step writes a table for what it prints (the counts at the frame cap are in logs only today) and a FAILED marker
-   on any failed step; tables mirrored to the peer.
-4. **Stopping, measured properly BEFORE any intervention** (CPU and inference only): the anchor and the arms through
-   the same generation path on raw AND EMA weights; a metric set beyond "at the frame cap" (trailing non-speech,
-   duration ratio, truncation), calibrated on real speech with negative controls, in STIT. Then, in the review's
-   order of information per GPU-hour: stop-threshold calibration at inference; a cool-down at the end only;
-   continuing the parent's EMA (trainer change, review); an EOS anchor alone.
-5. **One pin and provenance record** per scoring and selection run: the files actually imported with their hashes,
-   one digest of the STIT tree used, the same on both workers (ledger D13-10, D13-11); no `current` link read at
-   run time.
-6. **Worker-side pre-registered branching** (`upb-branch-rule/1` as sketched by the architecture review): a
-   high-risk component — tests, mutation tests, independent review and a replay on finished collections before it
-   may release anything. Mechanical enough today: "replication by a joint count ≥ N with twins preserved" and
-   "stage 2 only if rules A and B are met in one arm"; NOT mechanical: the choice of the recipe a stage uses,
-   anything resting on an evaluator whose control failed.
-7. **Shell guards, launchers and the transfer helper as tested Python entry points** with thin shell shims: four
-   review rounds each found defects of the shell around the trainer, some introduced by the fixes.
-8. **Dose builder with receipt**: second review of its corrections, then the next real subset; a training run names
-   the receipt of its subset beside its donor receipt.
-9. **Pre-publication checker** (`tools/release/prepublish_check.py`): reviewed, findings not applied; advisory use
-   only until they are and a second look is done.
-10. **Selector tie band** (STIT, version 6) with its own review; version 5 is not the pin.
+## 4. Path to a consolidated generation (G2) — what each prerequisite waits for
+1. Step count and replay pool: 3.1 + 3.2 + 3.3. 2. Fork and export weights: 3.6. 3. A stop gate with three numbers
+per seed (at the cap, trailing non-speech, seed-shared frames): written when ST1 v2 is read. 4. Joint or
+sequential: 3.4. 5. Multi-language donor admission in the launcher and a smoke that both languages enter the
+updates (engineering; `reviews/20261213_astra_63_upb_review/`). 6. The trainer revision with resume invariants
+(branch `trainer-rev8a`, `docs/RECOVERY_CHECKPOINTS.md` 8.5) — required before any run longer than about an hour.
+7. Promotion gates written before the run (`SUPERVISED_TRACK` section 14 item 4). G2 is NOT started by any single
+readout: it needs 1-7.
 
-## P0 — keep the evidence chain intact (always)
-Ledger consistent; every result with its controls, coverage and evidence class; nothing VERIFIED without evidence.
-
-## P1 — is the held-out result composition? (the central open claim) — STATUS 2026-12-12
-Decided (details: `FINDINGS.md`, `reviews/20261211_evening/NIGHT_READOUT.md` sections 8-23):
-1. Replication on seeds: DONE — held-out zˤ and sˤ replicated on three acquisition seeds by the pre-written rule.
-2. Necessity and sufficiency of the modifier: DONE — necessary and sufficient; threshold response to strength.
-3. Not interpolation from the nearest emphatic: joint holdouts DONE — the hybrid marks with neither sibilant
-   emphatic trained; with {zˤ, ðˤ} out it still marks but the base is not z.
-4. Beyond the modifier lane (held-out q): DONE, NEGATIVE — not composed.
-5. Base-consonant identity: exploratory decoding only (marking / identity trade-off above the trained strength);
-   a calibrated identity measure is still missing.
-6. Phonetically true cores (relational parents): DONE, INCONCLUSIVE at parent level (the two maps disagree).
-7. Second hybrid parent: DONE — reproduces held-out zˤ.
-Anchors (owner's designation of 2026-12-12; research anchors, NOT releases): **W2-HYBRID** primary, **W2-HYBRID-P2**
-independent alternative, **W2-FLAT** scientific control (`docs/GENEALOGY_AND_RELEASE_ROADMAP.md`, `docs/MODEL_REGISTRY.md`).
-Open blockers before any consolidated candidate: identity-preserving composition; retention after a second
-acquisition; core-lane composition; stopping; cross-speaker access.
-Joint reading (marking AND base, 2026-12-12): the seed replication does not hold for zˤ once the base is required;
-the seen q arm's q is unverified (FINDINGS, ledger D12-09 / D12-10).
-Next: `docs/NEXT_CYCLE.md` (four stages, prepared, nothing launched; nothing large without the owner's approval).
-Budget: see the execution plan above and `STATE.md` (the figure that stood here, 68.97 of 80 on 2026-12-12 12:07
-UTC, is superseded: the ceiling is 140 since that evening).
-
-## P2 — stopping (EOS) after any continuation
-Frame caps rise after every tested continuation, replay-only included. Head refit on free-running states with the existing fit
-tool (prepared: dumps, adapter, derivation with proof). Confirmation free-running on speakers held out of the fit.
-
-## P3 — access to an acquired capability from other voices and languages
-Apparent partial access (q marked recall 0.61-0.79 with donor-language voices, 0.26-0.47 with host voices; false
-alarms and coverage in the report): INCONCLUSIVE until the probe's validity under voice shift is bounded. Before any training variant:
-probe validity under voice shift on real speech and a speaker-similarity readout (`experiments/r9/next/access_gate.py`
-refuses a verdict without them). Then, in order: timbre-perturbed donor data; speaker projection frozen; the
-same-speaker counterfactual-shift objective (`docs/IDEA_INVENTORY.md`, section 2026-12-11).
-
-## P4 — research without the development machine
-Stages and what is untested: `docs/coordinator.md`.
-
-## Not funded now (reasons in `docs/IDEA_INVENTORY.md`)
-Representation alignment on seen-language error, one-stage anchor variants, guidance distillation, inference
-schedules, language-tag-only calibration on Kabyle, multi-donor acquisition (blocked on an admitted second donor).
+## 5. Division of work after 13 December
+- **Implementing agent** (mechanical and implementation work; every item has its specification): the checklist of
+  `STATE.md` — readouts by the blocks' rules, the trainer revision (`TRAINER_PATCH_SPEC.md`, branch
+  `trainer-rev8a`), recovery checkpoints (`docs/RECOVERY_CHECKPOINTS.md` section 8.5), rosters and identity
+  fixtures (`reviews/20261213_astra_63_upb_review/RECONCILIATION.md`), ST1 version 2
+  (`reviews/20261213_st1/RECONCILIATION.md`), deployment at idle boundaries, the release upload after approval.
+- **Scientific reviewer** (`docs/agent-workflow.md`): every pre-registration before queueing, every verdict that
+  changes a belief of section 2, every gate amendment. **Implementation reviewer** (read-only, enforced): every
+  code change before deployment.
+- **Owner**: listening and release approval; releasing held legacy entries; any use of the budget reserve above
+  the soft cap is stated to the owner in the pre-registration.
+After each readout: update the row of section 2 it touches (for / against), follow the tree of section 3, record
+the result in `FINDINGS.md`, and only then write the next pre-registration.
