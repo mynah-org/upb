@@ -72,12 +72,74 @@ def resume_input_problems(stored_config: dict, manifests_by_role_now: dict, toke
 
 
 _CK = re.compile(r"^checkpoint_(\d+)\.pt$")
+_CK_TMP = re.compile(r"^checkpoint_(\d+)\.pt\.tmp$")
+_IDX = re.compile(r"^checkpoint_(\d+)\.json$")
+_IDX_TMP = re.compile(r"^checkpoint_(\d+)\.json\.tmp$")
+
+
+def checkpoint_leftovers(out_dir) -> dict[str, list[Path]]:
+    """Classify incomplete scientific-save artifacts without treating them as checkpoints.
+
+    The lists are informational and deliberately include only exact scientific
+    names.  Temporary files, a published checkpoint without its index, and an
+    index without its checkpoint are all incomplete artifacts: they are never
+    selected as a resume source and never count as a later checkpoint.
+    """
+    out_dir = Path(out_dir)
+    found = {"temporary": [], "checkpoint_without_index": [], "index_without_checkpoint": []}
+    if not out_dir.is_dir():
+        return found
+    for p in out_dir.iterdir():
+        if _CK_TMP.match(p.name) or _IDX_TMP.match(p.name):
+            found["temporary"].append(p)
+        elif _CK.match(p.name) and not (p.with_suffix(".json").exists() or p.with_suffix(".json").is_symlink()):
+            found["checkpoint_without_index"].append(p)
+        elif _IDX.match(p.name) and not (p.with_suffix(".pt").exists() or p.with_suffix(".pt").is_symlink()):
+            found["index_without_checkpoint"].append(p)
+    for value in found.values():
+        value.sort(key=lambda p: p.name)
+    return found
+
+
+def incomplete_checkpoint_artifacts(path) -> list[Path]:
+    """Return artifacts that a retry of this exact save may quarantine.
+
+    A complete checkpoint/index pair is intentionally absent from this list;
+    callers must continue to refuse it as an existing target.  The artifacts
+    here are only the names that can be left by an interrupted publication.
+    """
+    path = Path(path)
+    index = path.with_suffix(".json")
+    candidates = [path.with_name(path.name + ".tmp"), index.with_name(index.name + ".tmp")]
+    if path.exists() or path.is_symlink():
+        if not index.exists() and not index.is_symlink():
+            candidates.append(path)
+    if index.exists() or index.is_symlink():
+        if not path.exists() and not path.is_symlink():
+            candidates.append(index)
+    return [p for p in candidates if p.exists() or p.is_symlink()]
+
+
+def quarantine_incomplete_checkpoint_artifacts(path) -> list[Path]:
+    """Move retryable interrupted-save artifacts aside, preserving their bytes."""
+    moved = []
+    for source in incomplete_checkpoint_artifacts(path):
+        target = source.with_name(source.name + ".interrupted")
+        serial = 1
+        while target.exists() or target.is_symlink():
+            target = source.with_name(source.name + f".interrupted.{serial}")
+            serial += 1
+        source.replace(target)
+        moved.append(target)
+    return moved
 
 
 def _read_checkpoint_index(resume_path):
     resume_path = Path(resume_path)
     if not resume_path.is_file():
         return None, None, [f"--resume: {resume_path} does not exist"]
+    if _CK.fullmatch(resume_path.name) is None:
+        return None, None, [f"--resume: {resume_path.name} is not a published checkpoint; temporary or quarantined files are not resume sources"]
     index = resume_path.with_name(resume_path.stem + ".json")
     try:
         rec = json.loads(index.read_text(encoding="utf-8"))
@@ -99,6 +161,24 @@ def _checkpoint_file_hash_problem(resume_path) -> tuple[object | None, str | Non
     return actual, None
 
 
+def _is_valid_checkpoint_file(path: Path) -> bool:
+    """Whether an exact scientific checkpoint is complete and hash-valid."""
+    path = Path(path)
+    match = _CK.match(path.name)
+    if not match or not path.is_file():
+        return False
+    index = path.with_suffix(".json")
+    try:
+        rec = json.loads(index.read_text(encoding="utf-8"))
+        if not isinstance(rec, dict) or type(rec.get("step")) is not int:
+            return False
+        if rec["step"] != int(match.group(1)) or not isinstance(rec.get("full_sha256"), str):
+            return False
+        return rec["full_sha256"] == sha256_file(path)
+    except (OSError, ValueError, TypeError):
+        return False
+
+
 def _checkpoint_directory_problems(out_dir, resume_path, resume_step: int) -> list[str]:
     out_dir, resume_path = Path(out_dir), Path(resume_path)
     later = []
@@ -106,6 +186,11 @@ def _checkpoint_directory_problems(out_dir, resume_path, resume_step: int) -> li
     for p in (out_dir.iterdir() if out_dir.is_dir() else []):
         m = _CK.match(p.name)
         if not m:
+            continue
+        # A file reached before its index publication is an interrupted-save
+        # leftover.  It is refused when named as the source, but it must not
+        # deadlock a resume from the previous valid checkpoint (section 9/F9).
+        if not _is_valid_checkpoint_file(p):
             continue
         step = int(m.group(1))
         if step > resume_step:

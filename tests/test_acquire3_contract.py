@@ -3,6 +3,7 @@ from pathlib import Path
 
 
 SOURCE = (Path(__file__).resolve().parents[1] / "upbn" / "acquire3.py").read_text(encoding="utf-8")
+PUBLICATION_SOURCE = (Path(__file__).resolve().parents[1] / "upbn" / "checkpoint_publication.py").read_text(encoding="utf-8")
 
 
 def test_resume_index_and_state_checks_are_ordered_around_model_load():
@@ -17,8 +18,9 @@ def test_resume_index_and_state_checks_are_ordered_around_model_load():
 
 
 def test_save_hashes_the_temporary_checkpoint_before_publishing_it():
-    assert SOURCE.index("checkpoint_sha256 = T.sha256(tmp)") < SOURCE.rindex("os.replace(tmp, path)")
-    assert "checkpoint_sha256 = T.sha256(path)" not in SOURCE
+    assert PUBLICATION_SOURCE.index("digest = _hash_file(checkpoint_tmp") < PUBLICATION_SOURCE.index("os.replace(checkpoint_tmp, final)")
+    assert PUBLICATION_SOURCE.index("os.replace(checkpoint_tmp, final)") < PUBLICATION_SOURCE.index("os.replace(index_tmp, index)")
+    assert PUBLICATION_SOURCE.index("os.replace(index_tmp, index)") < PUBLICATION_SOURCE.index("_fsync_directory(final.parent)")
 
 
 def test_resume_truncates_checkpoint_save_telemetry_and_logs_training_before_save():
@@ -39,9 +41,12 @@ def test_results_keep_the_actual_last_checkpoint_path():
     assert "def save(step_now: int) -> dict" in SOURCE
 
 
-def test_checkpoint_serialization_does_not_change_main_tensor_devices_or_mapping_types():
-    assert "def host_copy" not in SOURCE
-    assert "payload = host_copy(payload)" not in SOURCE
+def test_checkpoint_serialization_uses_one_host_snapshot_and_records_nonbinary_identity():
+    assert "def host_snapshot" in SOURCE
+    assert "serialized_payload = host_snapshot(payload)" in SOURCE
+    assert ".cpu().clone()" not in SOURCE
+    assert '"binary_identity_required": False' in SOURCE
+    assert '"numerical_identity_required": True' in SOURCE
 
 
 def test_fresh_runs_refuse_nonempty_output_before_configuration_write():

@@ -46,10 +46,19 @@ from upbn import schema_v3 as v3  # noqa: E402
 from upbn import train as T  # noqa: E402
 from upbn import resume_checks as RC  # noqa: E402
 from upbn.acquire import parse_layers, twin_text  # noqa: E402
+from upbn.checkpoint_publication import publish_checkpoint  # noqa: E402
 from upbn.encoder import build_encoder  # noqa: E402
 
 MODULES = {"flow_net": ("flow_net",), "input_linear": ("input_linear",), "out_norm": ("out_norm",), "out_eos": ("out_eos",),
            "speaker_proj": ("speaker_proj_weight",), "bos": ("bos_emb", "bos_before_voice")}
+CHECKPOINT_SERIALIZATION = {
+    "one_host_copy": True,
+    "tensor_storage": "detached CPU tensors",
+    "container_normalization": "plain mappings/lists; tuple structure required by RNG state is retained",
+    "binary_identity_required": False,
+    "numerical_identity_required": True,
+    "changed_fields": ["model", "cpe", "ema", "optimizer", "rng_cpu", "rng_cuda", "rng_flow"],
+}
 # arguments that define the experiment: a resume must carry the same values as the checkpoint it continues
 RESUME_LOCKED = ("parent_weights", "donor_language", "init_language_from", "replay_languages", "exclude_donor_segments",
                  "max_donor_rows", "max_replay_rows", "max_dev_rows", "replay_stratified", "scope", "selective_layers", "selective_modules",
@@ -380,6 +389,19 @@ def fresh_encoder(cfg_json: dict, state: dict | None = None):
     return build_encoder(copy.deepcopy(cfg_json), state)
 
 
+def host_snapshot(value):
+    """Take one recursive host snapshot for serialization; do not clone it twice."""
+    if torch.is_tensor(value):
+        return value.detach().cpu()
+    if isinstance(value, dict):
+        return {k: host_snapshot(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [host_snapshot(v) for v in value]
+    if isinstance(value, tuple):
+        return tuple(host_snapshot(v) for v in value)
+    return value
+
+
 def main(argv=None) -> int:
     a = parse(argv)
     device = torch.device(a.device)
@@ -685,10 +707,12 @@ def main(argv=None) -> int:
         config["resumes"][-1]["log_lines_beyond_checkpoint_set_aside"] = removed_lines
     config.update({
         "options": locked_options(a), "parent": parent, "model_sha256": model_sha, "tokenizer_sha256": tok_sha, "contract_revision": 2,
+        "checkpoint_serialization": CHECKPOINT_SERIALIZATION,
         "recipe_revision": O.RECIPE_REVISION, "contrast_history": CONTRAST_HISTORY, "flow_weight": flow_weight, "donor_voice_dropout_effective": contrast_vd,
         "feature_version": parent_cfg.get("feature_version"), "kind": "donor_admission",
         "sources": {f"upbn/{n}": T.sha256(HERE / n) for n in ("acquire3.py", "objective3.py", "acquire.py", "train.py",
-                                                             "encoder.py", "schema_v3.py", "phonetics_v2.py", "resume_checks.py")},
+                                                             "encoder.py", "schema_v3.py", "phonetics_v2.py", "resume_checks.py",
+                                                             "checkpoint_publication.py")},
         **({"atomic_segments_added": atomic_added, "atomic_vocab_size": len(enc.cfg.atomic_vocab)} if atomic_added else {}),
         "donor_rows": len(donor), "donor_seconds": float(sum(float(r.get("duration") or 0) for r in donor)),
         "donor_speakers": len({str(r["speaker"]) for r in donor}), "donor_rows_removed_excluded": removed,
@@ -738,6 +762,10 @@ def main(argv=None) -> int:
     def save(step_now: int) -> dict:
         nonlocal last_checkpoint_sha256, last_checkpoint_path
         path = a.out / f"checkpoint_{step_now:06d}.pt"
+        # A previous process may have published only one half of this save.
+        # Preserve those bytes under an ignored name so a retry can republish
+        # the same step; a complete checkpoint/index pair remains refused.
+        RC.quarantine_incomplete_checkpoint_artifacts(path)
         problem = RC.existing_checkpoint_problem(path, step_now)
         if problem:
             raise RuntimeError(problem)
@@ -748,30 +776,30 @@ def main(argv=None) -> int:
                    "completed_passes": sampler["donor"][2], "rng_python": random.getstate(), "rng_cpu": torch.get_rng_state(),
                    "rng_cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
                    "rng_flow": T.flow_rng_state(model), "config": config, "clip_stats": clip_stats.state(),
-                   "parent": parent, "exposure_rows": step_now * a.batch_size}
-        tmp = path.with_name(path.name + ".tmp")
-        t_serialize_write = time.perf_counter()
-        torch.save(payload, tmp)
-        serialize_write_s = time.perf_counter() - t_serialize_write
-        t_fsync = time.perf_counter()
-        with tmp.open("rb") as f:
-            os.fsync(f.fileno())
-        fsync_s = time.perf_counter() - t_fsync
-        bytes_written = tmp.stat().st_size
-        t_hash = time.perf_counter()
-        checkpoint_sha256 = T.sha256(tmp)
-        hash_s = time.perf_counter() - t_hash
-        os.replace(tmp, path)
-        sync_dir(path.parent)
-        timing = {"step": step_now, "serialize_write_s": serialize_write_s,
-                  "fsync_s": fsync_s, "hash_s": hash_s, "bytes_written": bytes_written}
+                   "parent": parent, "exposure_rows": step_now * a.batch_size,
+                   "checkpoint_serialization": CHECKPOINT_SERIALIZATION}
+        t_copy = time.perf_counter()
+        serialized_payload = host_snapshot(payload)
+        copy_to_host_s = time.perf_counter() - t_copy
+        publication = publish_checkpoint(
+            path,
+            lambda stream: torch.save(serialized_payload, stream),
+            {"schema": "upb-native-checkpoint-index/2", "step": step_now, "full": str(path),
+             "parent": parent, "exposure_rows": step_now * a.batch_size},
+        )
+        timing = {"step": step_now, "copy_to_host_s": copy_to_host_s,
+                  "serialize_write_s": publication.timings["serialize_write_s"],
+                  "fsync_s": publication.timings["fsync_s"], "hash_s": publication.timings["hash_s"],
+                  "index_write_s": publication.timings["index_write_s"],
+                  "index_fsync_s": publication.timings["index_fsync_s"],
+                  "directory_fsync_s": publication.timings["directory_fsync_s"],
+                  "bytes_written": publication.bytes_written}
         checkpoint_save_timings.append(timing)
-        last_checkpoint_sha256 = checkpoint_sha256
+        last_checkpoint_sha256 = publication.sha256
         last_checkpoint_path = str(path)
-        write_json(a.out / f"checkpoint_{step_now:06d}.json",
-                   {"step": step_now, "full": str(path), "full_sha256": checkpoint_sha256, "parent": parent})
         with (a.out / "checkpoint_save_telemetry.jsonl").open("a") as f:
             f.write(json.dumps({"step": step_now, "checkpoint_save": timing}) + "\n")
+            f.flush(); os.fsync(f.fileno())
         return timing
 
     def evaluate(step_now: int) -> dict:

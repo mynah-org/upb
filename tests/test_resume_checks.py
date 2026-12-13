@@ -58,8 +58,10 @@ def ckpt(d, step, body=b"weights", index=True, index_step=None, sha=None):
 def test_resume_behind_a_later_checkpoint_in_the_tree_is_refused(tmp_path):
     p = ckpt(tmp_path, 250)
     assert rc.checkpoint_index_problems(tmp_path, p, 250) == []
-    ckpt(tmp_path, 500, index=False)                                                           # even an unindexed later file refuses
-    assert any("beyond resume step 250" in x and "checkpoint_000500.pt" in x for x in rc.checkpoint_index_problems(tmp_path, p, 250))
+    ckpt(tmp_path, 500, index=False)                                                           # F9-style leftover is ignored
+    assert rc.checkpoint_index_problems(tmp_path, p, 250) == []
+    ckpt(tmp_path, 600)                                                                         # a complete later checkpoint still blocks
+    assert any("beyond resume step 250" in x and "checkpoint_000600.pt" in x for x in rc.checkpoint_index_problems(tmp_path, p, 250))
 
 
 def test_checkpoint_index_step_is_read_before_a_checkpoint_is_deserialized(tmp_path):
@@ -111,12 +113,47 @@ def test_an_unindexed_torn_or_misnamed_checkpoint_is_not_a_verified_state(tmp_pa
     assert any("does not exist" in x for x in rc.checkpoint_index_problems(tmp_path, tmp_path / "checkpoint_000999.pt", 999))
 
 
+def test_incomplete_save_artifacts_are_classified_but_do_not_block_previous_resume(tmp_path):
+    p = ckpt(tmp_path, 250)
+    temporary_checkpoint = tmp_path / "checkpoint_000500.pt.tmp"
+    temporary_checkpoint.write_bytes(b"partial")
+    temporary_checkpoint.with_name(temporary_checkpoint.name + ".json").write_text(
+        json.dumps({"step": 500, "full_sha256": rc.sha256_file(temporary_checkpoint)}))
+    (tmp_path / "checkpoint_000500.json.tmp").write_text("partial")
+    (tmp_path / "checkpoint_000600.pt").write_bytes(b"published without index")
+    (tmp_path / "checkpoint_000700.json").write_text(json.dumps({"step": 700, "full_sha256": "0" * 64}))
+    leftovers = rc.checkpoint_leftovers(tmp_path)
+    assert [p.name for p in leftovers["temporary"]] == ["checkpoint_000500.json.tmp", "checkpoint_000500.pt.tmp"]
+    assert [p.name for p in leftovers["checkpoint_without_index"]] == ["checkpoint_000600.pt"]
+    assert [p.name for p in leftovers["index_without_checkpoint"]] == ["checkpoint_000700.json"]
+    assert rc.checkpoint_index_problems(tmp_path, p, 250) == []
+    for source, step in ((temporary_checkpoint, 500),
+                         (tmp_path / "checkpoint_000500.json.tmp", 500),
+                         (tmp_path / "checkpoint_000600.pt", 600),
+                         (tmp_path / "checkpoint_000700.json", 700)):
+        assert rc.checkpoint_index_problems(tmp_path, source, step)
+
+
+def test_retry_quarantines_incomplete_save_bytes_but_still_refuses_a_complete_target(tmp_path):
+    p = ckpt(tmp_path, 250)
+    orphan = tmp_path / "checkpoint_000500.pt"
+    orphan.write_bytes(b"orphan")
+    (tmp_path / "checkpoint_000500.pt.tmp").write_bytes(b"partial")
+    moved = rc.quarantine_incomplete_checkpoint_artifacts(orphan)
+    assert {x.name for x in moved} == {"checkpoint_000500.pt.interrupted", "checkpoint_000500.pt.tmp.interrupted"}
+    assert orphan not in rc.incomplete_checkpoint_artifacts(orphan)
+    assert not orphan.exists() and {x.read_bytes() for x in moved} == {b"orphan", b"partial"}
+    complete = ckpt(tmp_path, 600)
+    assert rc.incomplete_checkpoint_artifacts(complete) == []
+    assert rc.existing_checkpoint_problem(complete, 600)
+
+
 def test_resume_filename_step_must_match_index_and_internal_step(tmp_path):
     p = ckpt(tmp_path, 250, index_step=500)
     problems = rc.checkpoint_index_problems(tmp_path, p, 500)
     assert any("filename" in problem and "250" in problem and "500" in problem for problem in problems)
     ckpt(tmp_path, 1_000_000, index=False)
-    assert any("checkpoint_1000000.pt" in problem for problem in rc.checkpoint_index_problems(tmp_path, p, 500))
+    assert not any("checkpoint_1000000.pt" in problem for problem in rc.checkpoint_index_problems(tmp_path, p, 500))
 
 
 def test_existing_checkpoint_problem_refuses_reuse(tmp_path):
