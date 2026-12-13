@@ -716,23 +716,34 @@ paired interval); per calibrated parent language (cs, en, it, sw) the error agai
 numbers of section 14.2c per panel and seed (generations at the cap, trailing non-speech after a normal stop,
 share at a seed-shared frame). Every generation enters a table only if its entry is VERIFIED by the execution
 audit.
-**Rules** (both seeds must agree for a verdict; otherwise "seed-split", reported as such):
-1. **Rerun check first**: `FX3` at 500 and 1,000 steps against `FR3` at the same steps (same seed, same recipe).
-   They are NOT expected to be bitwise equal (a same-seed rerun differed for Kabyle); if the French error differs
-   by more than 0.03 at either step, the run-to-run spread is that large and rules 2-3 use 0.05 instead of 0.03.
-2. **French across steps.** SUSTAINED: the error at 2,000 AND at 4,000 is within 0.05 of the floor. DEGRADES: the
-   error at 4,000 is above the arm's own lowest earlier value by at least 0.03 with a paired interval excluding
-   zero. Both can hold (degrading but still at the floor): then both are stated.
-3. **Parents across steps.** RETAINED at a step: no calibrated parent language worse than the anchor's EMA panel
-   of 13 December by more than 0.05, and at most 4 more generations at the cap than the anchor's raw panel (34 of
-   188) on raw weights. The EMA line is reported beside it and decides nothing here (section 14.2 is open).
-4. **What it decides for G2** (written now): SUSTAINED and RETAINED at 2,000 → a consolidated run of 2,000 steps
-   with three French hours is admissible on these two counts. SUSTAINED at 2,000 but not at 4,000, or parents
-   lost at 4,000 → G2 stays at 2,000 and the 4,000-step Kabyle result is not a reason to go further. NOT
-   SUSTAINED at 2,000 → the languages need different exposure: the next block designs a schedule (French rows
-   capped per step or added late), not a longer joint run.
+**Rules** (amended after the pre-queue review, `reviews/20261213_night/`, BEFORE anything was queued; the two
+training seeds must agree for a verdict, otherwise rule 4's row 5 applies):
+0. **Definitions.** PER(t) of an arm = French phone error over the 200 generations of step t (100 sentences ×
+   evaluation seeds 11 and 29). Intervals: 95 %, paired bootstrap over the **100 sentences** (the two evaluation
+   seeds averaged per sentence). SUSTAINED(t): PER(t) ≤ floor + 0.05. DEGRADES: PER(4,000) − min(PER(500),
+   PER(1,000), PER(2,000)) ≥ 0.03 with an interval excluding zero. Step 3,000 is saved, not generated; a later
+   generation of it is exploratory.
+1. **`FX3` against `FR3` at 500 and 1,000 steps: descriptive only.** Same seed and recipe, but `FR3` was a
+   1,000-step run and a save inside a longer run is not a matched run; the difference is reported and changes no
+   threshold.
+2. **French guard on stopping**: a step with more than 20 of 200 French generations at the frame cap is not
+   admissible whatever its error (`FR3` at 1,000 steps: 8; the replay-only control: 1).
+3. **RETAINED(t)**, on RAW weights against the anchor's EMA panel of 13 December (the run starts from those
+   weights, so this is the change from step 0): no calibrated parent language (cs, en, it, sw) worse by more than
+   0.05 in error, and per calibrated language at most 2 more generations at the cap than the anchor's EMA (cs 0,
+   en 1, it 0, sw 0 of 24). The anchor's raw counts, the uncalibrated languages and the three stop numbers of
+   14.2c are reported beside it and decide nothing.
+4. **What it decides for G2** (the first row that holds; ADMISSIBLE(t) = SUSTAINED(t) and RETAINED(t) and rule 2
+   at t):
+   | row | condition | consequence |
+   |---|---|---|
+   | 1 | not SUSTAINED(2,000) | the languages need different exposure: the next block designs a schedule (French rows capped per step or added late), not a longer joint run |
+   | 2 | SUSTAINED(2,000) but not ADMISSIBLE(2,000) | retention or stopping fails at 2,000: a 2,000-step consolidated run is NOT admissible on this recipe; replay and stop are revisited first |
+   | 3 | ADMISSIBLE(2,000), and at 4,000 not ADMISSIBLE or DEGRADES | a consolidated run is admissible at 2,000 steps, not beyond |
+   | 4 | ADMISSIBLE at 2,000 and at 4,000, no DEGRADES | admissible up to 4,000 steps on these counts |
+   | 5 | the two training seeds fall in different rows | the row with the SMALLER admissible step count is taken, and the split is stated; no third seed is queued automatically |
 **What it is not**: one language, one data draw, two seeds, one recogniser; no listening; French trained ALONE
-with replay — the joint run with Kabyle can differ. It promotes nothing and no French checkpoint becomes a
+with replay — the joint run with Kabyle can differ: here every step draws French rows and the schedule is 4,000 steps long, so the block measures French under MORE exposure than a consolidated run would give it (an upper bound of the stress, not a simulation of G2). It promotes nothing and no French checkpoint becomes a
 release candidate (`docs/RELEASE_PROCESS.md`).
 **Predictions, before any file exists**: (i) `FX3` reproduces `FR3` within 0.03; (ii) with three hours the error
 at 1,000 is NOT worse than at 500 by 0.03 (the one-hour arms were), and French is SUSTAINED at 2,000; (iii) at

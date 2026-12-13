@@ -292,13 +292,25 @@ and fourth seed are queued now, before `PXZS1` / `PXZS2` are read, on worker 2: 
 `PXZS4` (seed 20261212) — the specification of `PXZS2` with only the seed and the arm name changed (same anchor,
 rows, exclusion, steps, panels, sweep, evaluator pin; `reviews/20261213_night/specs/spec_w2_c1b.json`, 48 entries,
 5.2 GPU-hours as estimated).
-**How they are read (fixed now).** (1) The two-seed outcome of `PXZS1` / `PXZS2` is stated first, exactly by the
-rules above, and is not revised. (2) The four-seed reading uses the SAME gates and thresholds on the four-seed
-mean, with "neither seed" read as "no seed"; it is reported beside the two-seed outcome. If the two disagree, the
-four-seed reading decides which follow-up is run and the disagreement is stated as the block's seed sensitivity.
-(3) A gate failing in `PXZS3` or `PXZS4` makes the four-seed reading "not readable" for that outcome and leaves
-the two-seed outcome standing. No rule is added and no threshold moves. Prediction: the four seeds agree within
-25 tokens on held-out zˤ joint, and none loses the base (decoded z ≥ 100 of 150 in all four).
+**How they are read** (amended after the pre-queue review, `reviews/20261213_night/`, BEFORE anything was
+queued). The four seeds are exchangeable draws of one block.
+1. The two-seed outcome of `PXZS1` / `PXZS2` is REPORTED exactly by the rules above, as registered. It is not the
+   block's standing verdict once four seeds exist.
+2. **The four-seed reading is the block's verdict.** Same gates and thresholds; means are four-seed means; "both
+   seeds" and "neither seed" read as "all four seeds" and "no seed" (a stricter bar for A and C1, accepted);
+   outcome C1 must hold at ONE strength (1.25 or 1.5) in all four seeds.
+3. An entry that the execution audit does not VERIFY (an infrastructure failure) is re-run and decides nothing. A
+   VERIFIED run that fails a gate G0-G3 makes the four-seed reading NOT READABLE, stated with the gate and the
+   seed — whichever seed it is; there is no fallback to a passing subset.
+4. **Follow-up of a four-seed C2** ("a third seed" no longer applies), by its cause: (a) zˤ joint 30-59 with the
+   four seeds within 25 tokens → the matched partner the block lacks, a twin-term joint holdout trained to 2,000
+   steps on these rows, then the flat encoder under plain supervision; (b) seed spread (a seed under 45 and a
+   seed over 60) → no more seeds: the encoder / backbone swap between the highest and the lowest seed (the
+   diagnostic of readout 28.4, existing tool) to locate the difference; (c) zˤ and sˤ disagreeing → a plain
+   zˤ-only holdout. Outcomes A, B, C1 keep the follow-ups written above.
+Prediction: the four seeds agree within 25 tokens on held-out zˤ joint, and none loses the base (decoded z ≥ 100
+of 150 in all four). Workers: `PXZS1` ran on worker 1, the other three on worker 2 (same machine model and
+software stack; anchor, manifests and panels hash-equal) — stated as a limit, not corrected for.
 
 ## Probe P2 — is the base linearly recoverable inside the encoder, and does the seed that lost it differ? (CPU; expectations written 2026-12-13 before the first run)
 Tool `experiments/r9/next/encoder_context_probe.py` (readout section 33.1 says why the first probe measured the

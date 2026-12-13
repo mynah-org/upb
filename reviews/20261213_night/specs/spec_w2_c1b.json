@@ -392,7 +392,7 @@
    },
    "timeout_s": 7200,
    "depends": [
-    "PXZS3-EMA-ZX"
+    "PXZS3-TRAIN"
    ]
   },
   {
