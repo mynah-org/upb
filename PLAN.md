@@ -38,12 +38,13 @@ with as little data, compute and language-specific fine-tuning as possible.
 6. **Preserving the objective does not protect any hypothesis from falsification.** The lanes, the hybrid
    encoder, feature composition as currently implemented, the selection idea and every claim in this plan stand
    or fall by their tests; a refuted hypothesis is recorded as refuted.
-**First scientific priority (owner, 13 December): is the per-symbol embedding a shortcut around the articulatory
-features?** If the model can identify a phone by its own row it need not use the features at all, and nothing
-compositional or controllable follows. The test is CAUSAL CONTROL OF SINGLE FEATURES (G-ctl; 11.4): flip one
-feature value of one segment at the input, with the symbol row held fixed and with it removed, and measure
-acoustically whether that property — and only that — changes. This is a central verification of UPB, applied to
-G1 and the flat parent first (generation only) and to every later representation variant.
+**First scientific priority (owner, 13 December; wording CORRECTED the same night after the encoder's code was read —
+section 13.1): do the articulatory features act CAUSALLY, or is each phone an opaque code?** Neither encoder has a
+per-symbol row; both are nearly additive maps of the features (MEASURED). The shortcut, if there is one, is in
+the BACKBONE, which receives one vector per phone and may treat it as an identifier. The test is CAUSAL CONTROL OF
+SINGLE FEATURES (G-ctl; 11.4, 13.3): change one feature value of one segment at the input and measure
+acoustically whether that property — and only that — changes, in a graded way. This is a central verification of
+UPB, applied to G1 and the flat parent first (generation only) and to every later variant.
 **The measures that count (held-out by construction; each reported separately, never aggregated — see 9.4):**
 (G-lang) unseen language from seen phones, another speaker's prompt; (G-phone) phones held out of training whose
 feature values are all seen; (G-feat) a held-out feature value, where a claim is made at all; (G-ctx) seen phones
@@ -682,3 +683,103 @@ PROPOSAL to the owner with the two tables above attached; it is not started by a
 | 20 | a result that improves a panel number with no held-out measure improving | — | report it as "local gain, no held-out benefit": not an advance towards section 0, not a regression either unless a held-out measure, retention or one of the four verdicts gets worse |
 | 21 | G-ctl on G1 and the flat parent (generation only; pre-registration owed; FIRST among the new generation-only blocks) | single-feature interventions change the targeted property only with the symbol row present, or not at all | the per-symbol row is a shortcut: the representation variants of 11.2 without a free symbol row move first (training: ASK) |
 | 22 | G-ctl | interventions work with the symbol row removed | features are used causally: record as MEASURED, extend to held-out cells |
+
+## 13. Research synthesis of 13 December (night): diagnosis, ideas, the experiments that discriminate (two investigators, independently: the coordinator and the scientific reviewer — `reviews/20261213_research/NEON_PROPOSALS.md` holds the reviewer's full proposals with formulas; this section is the agenda the next agent works from; it supersedes the ORDER lists of 6.9 and 11.6, not their content)
+### 13.1 What was measured tonight (weights and text only; scripts in `reviews/20261213_research/`; MEASURED, one checkpoint each)
+1. **The encoders are additive feature maps.** Hybrid parent: interaction residual 4 % of the additive core (norms
+   0.15 against 3.67); each trained phone's vector is predicted from the others' features with cosine 1.000
+   (median; 0.992 after the context blocks). Flat parent (an MLP of the same features): 0.976. The two arms are
+   nearly the same function at the encoder — which is why losses on the encoder changed nothing and why "hybrid
+   against flat" has shown no difference on trained phones. **Composition is decided in the backbone.**
+2. **The modifier is larger than its base, and the output is renormalised.** In a block-C1 encoder the vector of the
+   held-out zˤ at the trained strength is closer to ANOTHER pharyngealised consonant (cosine 0.80 to dˤ) than to
+   its own base z (0.74); the modifier term outweighs the core (norm before normalisation 3.4 → 6.0), and the
+   final projection to a fixed norm makes the base's share fall as the modifier grows (0.65 at 1.25, 0.56 at 1.5,
+   0.44 at 2). This is the mechanism of "above strength 1 the base is lost" — a property of the encoder's
+   geometry, not of the backbone — and it means the input for zˤ says "pharyngealised" louder than "z".
+3. **Design support of unseen phones** (how many trained phones carry each of its feature values; leverage in the
+   training design): under block C1's design the held-out pair had 5 hosts (leverage about 500); ZS1's vowels y,
+   ø, ɯ, ɑ have 10-18 hosts (about 105-120); kʼ has 2 (about 5,000); ɫ and palatalised consonants carry a value
+   NEVER active (unsupported). q: under the seven languages the uvular place is unsupported; in the Kabyle arms q
+   was SUPERVISED — q has never been a composition test (rows S1 / C4 of section 2 are to be read so).
+   **PREDICTIONS REGISTERED BEFORE ZS1 IS SCORED**: (P-design) exact realisation of y, ø, ɯ, ɑ exceeds that of kʼ
+   and ɕ; (P-snap, the rival) unseen types are realised as their nearest trained neighbour in encoder space
+   (ɨ → ᵻ, ɜ → ə, ʊ̃ → ũ, kʼ → k, ɫ → l), whatever their support.
+### 13.2 Diagnosis shared by both investigators (HYPOTHESES; each has a test in 13.4)
+- **D1 — nothing in the objective rewards a compositional use of the features.** About a hundred distinct phone
+  vectors occur in training; the flow-matching loss is indifferent to whether the backbone computes with
+  feature directions or stores one template per vector. An additive encoder guarantees a well-formed INPUT for an
+  unseen phone; it does not make the backbone's response to that input compositional. Expected symptom: an
+  unseen vector is realised as the nearest trained template (P-snap).
+- **D2 — the encoder's geometry fights its own additivity** (13.1.2): one vector per phone on a fixed-norm sphere,
+  with local context blocks that mix neighbours before the backbone. Features compete for norm; scaling one
+  shrinks the rest.
+- **D3 — time.** Phones enter as an unaligned prefix; the same attention must find alignment, rate, coarticulation
+  and realisation. Nothing binds a frame to a segment's features, so there is no local place where a single
+  feature can act — and at 12.5 frames per second a stop's closure, burst and onset share one or two latent
+  frames: slow, spreading features (pharyngealisation, nasality, vowel quality) are nearly additive in that
+  latent space, fast obstruent contrasts probably are not. This would explain why the one success is a spreading
+  modifier, and it links composition to the stop problem (both are alignment problems).
+- **D4 — the prompt carries language and channel.** Prompts come from the same speaker, language and corpus (often
+  the same recording): the backbone can read the language from the prompt whatever the language input does, and
+  can partition itself by corpus. Consequences predicted: poor realisation with another speaker's prompt; the
+  Swahili loss when another Common Voice language is added.
+### 13.3 Ideas — concretely implementable, each aimed at a named diagnosis (details and formulas: the reviewer's file; ✔ = proposed independently by both investigators)
+| id | mechanism (what to build) | removes | external model? |
+|---|---|---|---|
+| **I1 ✔ feature-group guidance** | in training, drop each feature GROUP (place, manner, laryngeal, secondary, vowel quality) on a random subset of segments; the one network then knows partial specifications; at sampling, a feature's effect is the difference between "with" and "without" it, added with a weight — composition and graded control of ONE feature in the output space, the others held fixed | D1, D2 (control without norm competition) | none |
+| **I2 factored tokens** | no fixed-norm projection, no context blocks; each segment enters as four tokens (manner, place, laryngeal, secondary; for vowels height, backness, rounding, tone / length) sharing one position; an unseen phone is then four tokens each seen before | D1, D2 | none |
+| **I3 ✔ frame-level grounding** | linear heads on the backbone's frame states predict the articulatory features of the phone being spoken (alignment from an aligner trained on the same data only) and a handful of signal measures of the target (voicing, pitch, spectral centre, formants) — features become directions where sound is computed | D1, D3 | none (the aligner is fitted on the training data) |
+| **I4 ✔ prompt decoupling** | prompts from OTHER utterances (other language where possible) with channel perturbation; no language input, or a penalty for language being readable from the prompt pathway; loss balanced across languages | D4 | none |
+| **I5 transcribed prompt** | the prompt's own phones are given with its audio, so the prompt becomes an aligned example of how this speaker and language realise features — language as CONTEXT, usable for an unseen language at inference | D4, D1 | none |
+| **I6 episodic hold-out training** | each step holds out one interior phone (or one language): update on batches without it so that the batch containing it improves (first-order meta-learning) — optimises directly for "an unseen combination works" | D1 | none |
+| **I7 gestural phases + monotonic progress** | stops and affricates enter as closure + release tokens (an unseen affricate = seen phases); a few attention heads are supervised to be monotonic; their progress and an end-of-text flag feed the stop head — streaming-safe | D3, the stop | none |
+| **I8 feature-indexed components in every layer** | low-rank, feature-indexed additions to what the phone tokens contribute at each layer, kept orthogonal across feature groups (8.1's F-components, made streaming-safe) | D1 | none |
+Selection of languages: the reviewer's transferability score T (design leverage × codec discriminability ×
+additivity of the feature's shift across hosts in the codec's latent space × phonotactic divergence) replaces
+symbol coverage as the criterion of 12.1 — and is itself FALSIFIABLE on ZS1 before any training (13.4, step 2).
+Evaluation: three families, each admitted only through a real-speech AND codec-round-trip validity gate (the sˤ
+lesson): signal measures per feature (voicing, burst spectrum, formant shifts on the consonant and on the vowel
+separately, pitch, duration); machine ABX on self-supervised speech representations (two model families — used
+as INSTRUMENTS, they do not touch the training claim); interventions (G-ctl). Results as a ratio to what the
+codec round trip of real speech achieves.
+### 13.4 Order of work, with what would falsify what (stages 0 and 1 need no training; EVERY training block: pre-registration, scientific review, then the OWNER'S GO)
+**Stage 0 — CPU on existing audio and weights (implementing agent, now).**
+1. *Instruments*: the signal measures and the machine-ABX evaluator with their validity gates on real and
+   round-tripped speech; re-read block C1's zˤ audio with them (is the mark on the consonant or on the vowels?).
+2. *Is the latent space additive at all?* (D3) On REAL speech through the codec: per feature, the agreement of
+   its latent shift across hosts (leave one host out). If fast obstruent features (voicing, place of stops) are
+   not additive in the codec's latents while spreading ones are, then composition of those contrasts is not
+   available to ANY model on this codec at this frame rate — a limit to report to the owner, and a reason to
+   prefer I7 and I3 over I1 / I2 for them.
+3. *The transferability score* T for every unseen type and language of ZS1, BEFORE ZS1 is scored; then its rank
+   correlation with the measured outcome. Falsified if below 0.55 or not better than plain symbol coverage by
+   0.15.
+4. *ZS1's scoring* (M5) with the exact / nearest-neighbour / other / deleted outcome: P-design against P-snap.
+**Stage 1 — generation only on existing checkpoints (pre-registration and review; about 1-2 GPU-hours in all).**
+5. *Does the backbone respond to a feature direction in a graded way or by snapping?* (D1) Move the INPUT vector
+   of one segment along a single feature between two trained phones (s → z, t → d, i → u, plain → emphatic) in
+   steps, keeping its norm; measure the targeted property and the others. Graded and specific → features are
+   causal directions and composition is plausible with today's backbone (then the weak point is D2 / D3);
+   step-like → templates (D1): I1, I3, I6 move first. Also with the block-C1 checkpoints: the held-out pair with
+   the modifier's share reduced so that the base dominates (13.1.2) — does identity recover?
+6. *Does the prompt set the phonetics?* (D4) The same texts with prompts of another speaker, another language,
+   another corpus; and trained languages with the null language. Realisation moves with the prompt → I4 / I5
+   first.
+**Stage 2 — training, only with the owner's GO; one shared design so that arms are comparable**: the anchor recipe
+on the seven languages with two or three INTERIOR phones removed from all training rows (chosen by the spanning
+table: every feature value on at least three other hosts; the implementing agent proposes candidates and the
+rows lost), a decaying learning rate, trimmed targets once M7 clears the margins; control = the present encoder
+under the same recipe. Arms in the order the stage-0/1 evidence gives them; by cost: I1 (1.6 h), I3 (1.6 h),
+I7 (1.9 h), I6 (2.2 h), I2 (1.9 h + control 1.5 h), I4 (about 1.6 h), I8 (2.0 h), I5 (needs prompt
+transcripts: data work first). Reading for all: realisation of the held-out phones as a ratio to the codec
+round trip (signal measures + machine ABX, another speaker's prompt), single-feature control (specificity and
+gradedness), unseen languages of ZS1, caps. An idea is SUPPORTED if it exceeds the control by 0.15 with an
+interval excluding zero on the held-out phones and does not lose on trained ones; REFUTED if it does not beat
+the control; two seeds before anything is adopted. **If no arm beats the control on held-out phones**, the finding
+is that composition of those contrasts is not learnable in this latent space at this data scale — to be reported
+to the owner with stage 0's additivity table; it narrows the mechanism (frame rate, codec, alignment), it does not
+retire section 0.
+**Default recommendation if the owner asks for one first training block** (about 5 GPU-hours): control + I1 + I3 on
+the shared design — the two ideas both investigators reached independently, with no architectural surgery, no
+external model, and a direct reading on composition AND control.
