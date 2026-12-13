@@ -1346,6 +1346,37 @@ supported by this probe; acoustic causality is UNTESTED. An architecture variant
 and adds the modifier as a bounded residual is a legitimate experiment on the strength trade-off; it is
 pre-registered in `docs/NEXT_CYCLE.md` ("Variant V1") with these expectations, not as the repair of a known cause.
 
+### 33.1 CORRECTIONS to section 33 after an independent review (`reviews/20261213_trackc/NEON.md`, 13 December; the table stands)
+1. **WITHDRAWN: "(a) the front normalisation is not the operative step — the cosine is the same before and after
+   it".** A cosine is blind to exactly what a normalisation changes. Before the normalisation the marked
+   segment's projection on its base is about 0.9 of the base (the modifier is nearly orthogonal to the core:
+   adding it leaves the core's amplitude almost untouched, and a linear readout orthogonal to the modifier would
+   recover the base at any strength); after it, both vectors have the same norm, so the projection falls to the
+   cosine (0.46 at the trained strength, 0.31 at 1.5). The normalisation DOES attenuate the core's amplitude. It
+   is not the only place: each context block, the output normalisation and the final projection to a fixed radius
+   re-impose it. That the cosine is equal before and after is an empirical fact about these weights (small mean,
+   gains near one), not an identity.
+2. **"Share of the base direction kept" is not a measure of what the model can recover.** One modifier shifts
+   every base by the same vector: the differences BETWEEN bases are untouched in the complement of that vector,
+   so base identity stays linearly separable whatever the ratio; and on a sphere stronger marking lowers the
+   cosine by construction, also under perfect separation — which is why the arm with the smallest share (A-only)
+   decodes its bases well. The right measurement, on CPU with the same checkpoints: linear decodability of the
+   base for marked against plain tokens, layer by layer, on the panel's real sentences, with the language set.
+3. **Two blind spots of the probe**: it ran with the null language (the language-specific modulation, re-learned
+   in every acquisition run, is switched off there) and on one-segment sequences (the context blocks' neighbours
+   are empty). "Seed 2 is not distinguishable" holds for the FRONT only; the layers after it were not probed in
+   the conditions where seeds can differ.
+4. **Variant V1 as sketched changes little of what reaches the backbone** (the blocks and normalisations after
+   the front restore a fixed radius), reads the modifier bits also through the interaction term (which could
+   absorb the marking of seen combinations and destroy the held-out one), and changes two things at once. It is
+   NOT pursued as written; whether any encoder change is warranted waits for the measurement of item 2 and for
+   the inference-time tests the review lists (the modifier swept at the encoder OUTPUT; the encoder of one seed
+   on the backbone of another). The review's ranking puts the backbone's conditioning first and the front
+   geometry third as the place of the threshold.
+**Status of N-1 after the correction:** the modifier is about 1.75 times the core in every trained checkpoint
+(MEASURED); the normalisation attenuates the core's amplitude (TRUE, restated); that this causes the loss of the
+base in one seed, or the strength trade-off on audio, is UNTESTED — and the probe as built could not test it.
+
 ### 32.3 French, second seeds (readout c7b; raw weights)
 | arm | French error at 500 / 1,000 steps | parent languages at the cap (of 188) |
 |---|---|---|

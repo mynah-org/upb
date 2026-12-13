@@ -264,6 +264,10 @@ rises by at least 15 tokens in both seeds and decoded z stays ≥ 95 (the twin a
 (vi) L ≥ 40 in both seeds: the marking comes through the modifier lane, not from the context.
 
 ## Variant V1 — pre-normalised core with a residual modifier (pre-registration SKETCH, 2026-12-12; not implemented, not funded yet)
+**13 December: NOT pursued as written** — readout section 33.1 (independent review: the layers after the front
+restore a fixed radius, the interaction term reads the modifier bits, two changes at once; the probe behind the
+sketch measured the wrong quantity). Kept as a record. An encoder change is reconsidered only after the
+measurements listed there.
 **Why**: in every trained hybrid checkpoint read (anchor, second parent, seen arm, three holdout seeds, the joint
 holdout, A-only, two plain arms) the modifier term is about 1.75 times the core's norm and a pharyngealised segment
 keeps 0.42-0.50 of its plain base's direction when it enters the context blocks; the share falls steadily with
