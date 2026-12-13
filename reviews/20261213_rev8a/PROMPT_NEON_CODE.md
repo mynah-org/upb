@@ -1,0 +1,13 @@
+INDEPENDENT CODE REVIEW (read-only; no tools). Find BUGS in new code of a training script; be concrete (file, function, quoted line), no general advice, no style remarks.
+Context: `upbn/acquire3.py` is the trainer of a flow-matching TTS model (fine-tuning with donor + replay pools, EMA shadow weights, periodic checkpoints, `--resume`). Branch trainer-rev8a adds `upbn/resume_checks.py` (pure-Python refusal checks) and wires it into the trainer, adds in-process save timing/telemetry and result hashes, and binds a data receipt to the parsed source bytes in `experiments/s1/build_dose.py`. HARD REQUIREMENT: a run that does NOT resume and uses no new option must stay bit-identical to the trainer before the change (same RNG consumption, batch order, checkpoint contents apart from added provenance fields). A resume must refuse rather than continue from an incomplete or mismatched state, but must NOT refuse a legitimate resume of a checkpoint written by this same code.
+Known facts about saved checkpoints: keys include model, cpe, ema, optimizer, acq_sampler, sampler_order, sampler_pos, completed_passes, rng_python, rng_cpu, rng_cuda (a list of tensors), rng_flow (a tensor; may be None when the model has no private generator), config, clip_stats, parent, exposure_rows, step.
+Report, most severe first: (1) correctness bugs (wrong condition, wrong order of checks vs writes, exceptions on valid input, false refusals of legitimate resumes, missed refusals); (2) anything that breaks bit-identity of non-resuming runs; (3) atomicity / crash-safety problems in the save path (partial files, index written before or after the checkpoint, existing-file handling); (4) hashing / receipt binding errors in build_dose.py; (5) tests that pass while the wired behaviour is broken. For each: severity (BLOCKER / SHOULD FIX / NIT), the exact line, a failing scenario, the minimal fix. End with a verdict: READY FOR WORKER VALIDATION / FIX FIRST.
+
+===== upbn/resume_checks.py (complete, new file) =====
+"""Checks that make a resume and a save refuse what they cannot vouch for (trainer revision 8a, wired into
+`upbn/acquire3.py`).
+
+Source of the rules: the independent review of 13 December 2026 (findings 03 and 04) and the patch specification
+`reviews/20261213_astra_63_upb_review/TRAINER_PATCH_SPEC.md`; the recovery cadence is section 8.1 of
+`docs/RECOVERY_CHECKPOINTS.md`. Every function is pure (no model, no audio); `finite_state_problem` imports torch
+(followed by upbn/resume_checks.py, the diffs of upbn/acquire3.py and experiments/s1/build_dose.py against main at branch commit 1ed7b26, the module's tests and the trainer's EMA / RNG helpers)
