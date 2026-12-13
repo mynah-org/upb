@@ -936,6 +936,12 @@ languages".
    its base in 110-117 → 24-96 → 4-36 of 150, while the TRAINED emphatic ðˤ, scaled in the same sentences with the
    same norm share, keeps its base in 14-20 → 15-21 → 12-19 of 27, flat, in all four seeds (plain z, s and ð are
    unaffected, as they should be).
+4. The same, WITHOUT the recogniser (signal measures on the trained host ðˤ, 27 paired tokens per seed,
+   `dose_host.py`): its consonant centre falls smoothly and SATURATES — about −330 to −550 Hz at 0.5, −720 to
+   −1,080 at 1, −880 to −1,060 at 1.25, −870 to −1,270 at 1.5 — with no cliff, where the held-out zˤ goes from
+   −427…−954 at 1 to −1,223…−3,077 at 1.25. And the size of the emphatic's effect on the TRAINED host's consonant
+   (about −700 to −1,000 Hz) is what the high-gain seeds apply to the sibilant, although a REAL emphatic sibilant
+   moves by only −178 Hz: the backbone transfers the consonant-side effect it learned on non-sibilants.
 **Conclusion (both investigators, independently).** The imbalance is an AMPLIFIER, not the cause. A pure effect of
 input geometry would erode the trained host as well, and could not differ between seeds that receive the same
 vector. The cause is an IDENTIFIABILITY failure in the backbone under a confounded training design with an
