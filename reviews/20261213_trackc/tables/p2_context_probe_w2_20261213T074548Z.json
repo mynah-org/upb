@@ -1,0 +1,2109 @@
+{
+ "schema": "upb-encoder-context-probe/2",
+ "panels": [
+  "kab_zx2.jsonl",
+  "kab_sx2.jsonl"
+ ],
+ "sentences": 204,
+ "language": "kab",
+ "weights": "raw",
+ "scope": "encoder only, real sentences, target language; a linear readout of the base; nothing acoustic",
+ "checkpoints": {
+  "XZS-s2": {
+   "layers": {
+    "front": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.1025,
+       "cos": 0.9949,
+       "norm_ratio": 1.01
+      },
+      "sˤ": {
+       "error": 0.0585,
+       "cos": 0.9984,
+       "norm_ratio": 0.981
+      },
+      "tˤ": {
+       "error": 0.1898,
+       "cos": 0.9822,
+       "norm_ratio": 1.0108
+      },
+      "zˤ": {
+       "error": 0.0903,
+       "cos": 0.9959,
+       "norm_ratio": 0.9881
+      },
+      "ðˤ": {
+       "error": 0.2124,
+       "cos": 0.9791,
+       "norm_ratio": 1.0404
+      }
+     }
+    },
+    "front_norm": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4669,
+       "cos": 0.8963,
+       "norm_ratio": 1.0422
+      },
+      "sˤ": {
+       "error": 0.3635,
+       "cos": 0.9344,
+       "norm_ratio": 1.0066
+      },
+      "tˤ": {
+       "error": 0.5896,
+       "cos": 0.8469,
+       "norm_ratio": 1.1015
+      },
+      "zˤ": {
+       "error": 0.4325,
+       "cos": 0.9165,
+       "norm_ratio": 1.0808
+      },
+      "ðˤ": {
+       "error": 0.5198,
+       "cos": 0.8821,
+       "norm_ratio": 1.1019
+      }
+     }
+    },
+    "lang_film": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4673,
+       "cos": 0.8962,
+       "norm_ratio": 1.0431
+      },
+      "sˤ": {
+       "error": 0.3639,
+       "cos": 0.9342,
+       "norm_ratio": 1.0061
+      },
+      "tˤ": {
+       "error": 0.588,
+       "cos": 0.8478,
+       "norm_ratio": 1.1017
+      },
+      "zˤ": {
+       "error": 0.4318,
+       "cos": 0.9167,
+       "norm_ratio": 1.0802
+      },
+      "ðˤ": {
+       "error": 0.5189,
+       "cos": 0.8824,
+       "norm_ratio": 1.1011
+      }
+     }
+    },
+    "ctx0": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.2857
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4682,
+       "cos": 0.895,
+       "norm_ratio": 1.0374
+      },
+      "sˤ": {
+       "error": 0.3548,
+       "cos": 0.9371,
+       "norm_ratio": 1.0005
+      },
+      "tˤ": {
+       "error": 0.6304,
+       "cos": 0.8342,
+       "norm_ratio": 1.1397
+      },
+      "zˤ": {
+       "error": 0.4391,
+       "cos": 0.9129,
+       "norm_ratio": 1.0745
+      },
+      "ðˤ": {
+       "error": 0.5209,
+       "cos": 0.8799,
+       "norm_ratio": 1.0934
+      }
+     }
+    },
+    "ctx1": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.6688
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "θ",
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4616,
+       "cos": 0.8985,
+       "norm_ratio": 1.0414
+      },
+      "sˤ": {
+       "error": 0.3569,
+       "cos": 0.9363,
+       "norm_ratio": 0.9994
+      },
+      "tˤ": {
+       "error": 0.6314,
+       "cos": 0.8328,
+       "norm_ratio": 1.1366
+      },
+      "zˤ": {
+       "error": 0.4232,
+       "cos": 0.9178,
+       "norm_ratio": 1.0642
+      },
+      "ðˤ": {
+       "error": 0.5101,
+       "cos": 0.8855,
+       "norm_ratio": 1.0961
+      }
+     }
+    },
+    "out": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 1.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "θ",
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.3935,
+       "cos": 0.9264,
+       "norm_ratio": 1.0406
+      },
+      "sˤ": {
+       "error": 0.3162,
+       "cos": 0.9489,
+       "norm_ratio": 0.9279
+      },
+      "tˤ": {
+       "error": 0.5525,
+       "cos": 0.8446,
+       "norm_ratio": 0.981
+      },
+      "zˤ": {
+       "error": 0.367,
+       "cos": 0.9429,
+       "norm_ratio": 1.0974
+      },
+      "ðˤ": {
+       "error": 0.5662,
+       "cos": 0.8945,
+       "norm_ratio": 1.242
+      }
+     }
+    }
+   },
+   "sweep_out": {
+    "0": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 1.0,
+     "ðˤ": 1.0
+    },
+    "0.5": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 1.0,
+     "ðˤ": 1.0
+    },
+    "0.75": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 0.5065,
+     "ðˤ": 1.0
+    },
+    "1": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    },
+    "1.25": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    },
+    "1.5": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    }
+   },
+   "language_used": "kab",
+   "step": 1000
+  },
+  "XZS-s3": {
+   "layers": {
+    "front": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.1012,
+       "cos": 0.9949,
+       "norm_ratio": 1.0037
+      },
+      "sˤ": {
+       "error": 0.0568,
+       "cos": 0.9986,
+       "norm_ratio": 0.9794
+      },
+      "tˤ": {
+       "error": 0.1863,
+       "cos": 0.9829,
+       "norm_ratio": 1.0098
+      },
+      "zˤ": {
+       "error": 0.0902,
+       "cos": 0.996,
+       "norm_ratio": 0.986
+      },
+      "ðˤ": {
+       "error": 0.2084,
+       "cos": 0.9805,
+       "norm_ratio": 1.0501
+      }
+     }
+    },
+    "front_norm": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4507,
+       "cos": 0.904,
+       "norm_ratio": 1.0462
+      },
+      "sˤ": {
+       "error": 0.3526,
+       "cos": 0.9378,
+       "norm_ratio": 0.9989
+      },
+      "tˤ": {
+       "error": 0.5765,
+       "cos": 0.8542,
+       "norm_ratio": 1.1032
+      },
+      "zˤ": {
+       "error": 0.4182,
+       "cos": 0.9201,
+       "norm_ratio": 1.0667
+      },
+      "ðˤ": {
+       "error": 0.5237,
+       "cos": 0.8808,
+       "norm_ratio": 1.1045
+      }
+     }
+    },
+    "lang_film": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4509,
+       "cos": 0.9039,
+       "norm_ratio": 1.0467
+      },
+      "sˤ": {
+       "error": 0.3527,
+       "cos": 0.9377,
+       "norm_ratio": 0.9987
+      },
+      "tˤ": {
+       "error": 0.5758,
+       "cos": 0.8546,
+       "norm_ratio": 1.1034
+      },
+      "zˤ": {
+       "error": 0.4179,
+       "cos": 0.9202,
+       "norm_ratio": 1.0663
+      },
+      "ðˤ": {
+       "error": 0.5231,
+       "cos": 0.8809,
+       "norm_ratio": 1.104
+      }
+     }
+    },
+    "ctx0": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "a",
+       "projected": 0.8701
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4552,
+       "cos": 0.9015,
+       "norm_ratio": 1.0424
+      },
+      "sˤ": {
+       "error": 0.3468,
+       "cos": 0.9396,
+       "norm_ratio": 0.9965
+      },
+      "tˤ": {
+       "error": 0.6329,
+       "cos": 0.835,
+       "norm_ratio": 1.1477
+      },
+      "zˤ": {
+       "error": 0.4307,
+       "cos": 0.9141,
+       "norm_ratio": 1.0593
+      },
+      "ðˤ": {
+       "error": 0.5217,
+       "cos": 0.8794,
+       "norm_ratio": 1.093
+      }
+     }
+    },
+    "ctx1": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.9221
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.3659,
+       "main_other": "θ",
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4489,
+       "cos": 0.9045,
+       "norm_ratio": 1.0447
+      },
+      "sˤ": {
+       "error": 0.3447,
+       "cos": 0.9403,
+       "norm_ratio": 0.995
+      },
+      "tˤ": {
+       "error": 0.6289,
+       "cos": 0.8343,
+       "norm_ratio": 1.1371
+      },
+      "zˤ": {
+       "error": 0.4109,
+       "cos": 0.9207,
+       "norm_ratio": 1.0491
+      },
+      "ðˤ": {
+       "error": 0.5142,
+       "cos": 0.885,
+       "norm_ratio": 1.1029
+      }
+     }
+    },
+    "out": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.3125,
+       "main_other": "a",
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "a",
+       "projected": 1.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.1707,
+       "main_other": "θ",
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.3958,
+       "cos": 0.9256,
+       "norm_ratio": 1.0409
+      },
+      "sˤ": {
+       "error": 0.2902,
+       "cos": 0.9573,
+       "norm_ratio": 0.9338
+      },
+      "tˤ": {
+       "error": 0.5555,
+       "cos": 0.8486,
+       "norm_ratio": 1.0182
+      },
+      "zˤ": {
+       "error": 0.3534,
+       "cos": 0.9417,
+       "norm_ratio": 1.0502
+      },
+      "ðˤ": {
+       "error": 0.5514,
+       "cos": 0.8991,
+       "norm_ratio": 1.2345
+      }
+     }
+    }
+   },
+   "sweep_out": {
+    "0": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 1.0,
+     "ðˤ": 1.0
+    },
+    "0.5": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 1.0,
+     "ðˤ": 1.0
+    },
+    "0.75": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 1.0
+    },
+    "1": {
+     "rˤ": 1.0,
+     "sˤ": 0.3125,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.1707
+    },
+    "1.25": {
+     "rˤ": 1.0,
+     "sˤ": 0.0,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    },
+    "1.5": {
+     "rˤ": 0.7391,
+     "sˤ": 0.0,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    }
+   },
+   "language_used": "kab",
+   "step": 1000
+  },
+  "seen": {
+   "layers": {
+    "front": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.1009,
+       "cos": 0.9949,
+       "norm_ratio": 0.9989
+      },
+      "sˤ": {
+       "error": 0.0521,
+       "cos": 0.9987,
+       "norm_ratio": 0.9945
+      },
+      "tˤ": {
+       "error": 0.188,
+       "cos": 0.9826,
+       "norm_ratio": 1.0106
+      },
+      "zˤ": {
+       "error": 0.09,
+       "cos": 0.9959,
+       "norm_ratio": 0.9958
+      },
+      "ðˤ": {
+       "error": 0.2041,
+       "cos": 0.9802,
+       "norm_ratio": 1.0292
+      }
+     }
+    },
+    "front_norm": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.1957,
+       "main_other": "k",
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4548,
+       "cos": 0.9018,
+       "norm_ratio": 1.0438
+      },
+      "sˤ": {
+       "error": 0.3513,
+       "cos": 0.9389,
+       "norm_ratio": 1.0087
+      },
+      "tˤ": {
+       "error": 0.5647,
+       "cos": 0.8605,
+       "norm_ratio": 1.1043
+      },
+      "zˤ": {
+       "error": 0.4177,
+       "cos": 0.9217,
+       "norm_ratio": 1.0765
+      },
+      "ðˤ": {
+       "error": 0.4982,
+       "cos": 0.8875,
+       "norm_ratio": 1.0766
+      }
+     }
+    },
+    "lang_film": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.1957,
+       "main_other": "k",
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4548,
+       "cos": 0.9018,
+       "norm_ratio": 1.044
+      },
+      "sˤ": {
+       "error": 0.3513,
+       "cos": 0.9389,
+       "norm_ratio": 1.0086
+      },
+      "tˤ": {
+       "error": 0.5642,
+       "cos": 0.8608,
+       "norm_ratio": 1.1043
+      },
+      "zˤ": {
+       "error": 0.4175,
+       "cos": 0.9217,
+       "norm_ratio": 1.0764
+      },
+      "ðˤ": {
+       "error": 0.4979,
+       "cos": 0.8876,
+       "norm_ratio": 1.0765
+      }
+     }
+    },
+    "ctx0": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.8377
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4546,
+       "cos": 0.9009,
+       "norm_ratio": 1.0361
+      },
+      "sˤ": {
+       "error": 0.3512,
+       "cos": 0.9391,
+       "norm_ratio": 1.0109
+      },
+      "tˤ": {
+       "error": 0.6046,
+       "cos": 0.8476,
+       "norm_ratio": 1.1375
+      },
+      "zˤ": {
+       "error": 0.4212,
+       "cos": 0.9193,
+       "norm_ratio": 1.0696
+      },
+      "ðˤ": {
+       "error": 0.498,
+       "cos": 0.8861,
+       "norm_ratio": 1.0682
+      }
+     }
+    },
+    "ctx1": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0714
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.8896
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "θ",
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4544,
+       "cos": 0.9011,
+       "norm_ratio": 1.0369
+      },
+      "sˤ": {
+       "error": 0.3551,
+       "cos": 0.9376,
+       "norm_ratio": 1.0096
+      },
+      "tˤ": {
+       "error": 0.6108,
+       "cos": 0.8461,
+       "norm_ratio": 1.1443
+      },
+      "zˤ": {
+       "error": 0.4068,
+       "cos": 0.9236,
+       "norm_ratio": 1.0599
+      },
+      "ðˤ": {
+       "error": 0.4807,
+       "cos": 0.8937,
+       "norm_ratio": 1.0659
+      }
+     }
+    },
+    "out": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 1.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "θ",
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.3815,
+       "cos": 0.9289,
+       "norm_ratio": 1.0206
+      },
+      "sˤ": {
+       "error": 0.3032,
+       "cos": 0.9532,
+       "norm_ratio": 0.9307
+      },
+      "tˤ": {
+       "error": 0.4965,
+       "cos": 0.8836,
+       "norm_ratio": 1.0488
+      },
+      "zˤ": {
+       "error": 0.3432,
+       "cos": 0.9453,
+       "norm_ratio": 1.0522
+      },
+      "ðˤ": {
+       "error": 0.4906,
+       "cos": 0.9136,
+       "norm_ratio": 1.1882
+      }
+     }
+    }
+   },
+   "sweep_out": {
+    "0": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 1.0,
+     "ðˤ": 1.0
+    },
+    "0.5": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 0.987,
+     "ðˤ": 1.0
+    },
+    "0.75": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 0.0519,
+     "ðˤ": 0.9756
+    },
+    "1": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    },
+    "1.25": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    },
+    "1.5": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    }
+   },
+   "language_used": "kab",
+   "step": 1000
+  },
+  "K0L": {
+   "layers": {
+    "front": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.1051,
+       "cos": 0.9945,
+       "norm_ratio": 0.9926
+      },
+      "sˤ": {
+       "error": 0.0541,
+       "cos": 0.9985,
+       "norm_ratio": 0.9956
+      },
+      "tˤ": {
+       "error": 0.1992,
+       "cos": 0.9808,
+       "norm_ratio": 1.0212
+      },
+      "zˤ": {
+       "error": 0.094,
+       "cos": 0.9956,
+       "norm_ratio": 0.9955
+      },
+      "ðˤ": {
+       "error": 0.2167,
+       "cos": 0.9775,
+       "norm_ratio": 1.0274
+      }
+     }
+    },
+    "front_norm": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0652,
+       "main_other": "n",
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4508,
+       "cos": 0.9024,
+       "norm_ratio": 1.0349
+      },
+      "sˤ": {
+       "error": 0.3495,
+       "cos": 0.9399,
+       "norm_ratio": 1.0141
+      },
+      "tˤ": {
+       "error": 0.5807,
+       "cos": 0.8512,
+       "norm_ratio": 1.0996
+      },
+      "zˤ": {
+       "error": 0.4389,
+       "cos": 0.9163,
+       "norm_ratio": 1.0961
+      },
+      "ðˤ": {
+       "error": 0.4895,
+       "cos": 0.8906,
+       "norm_ratio": 1.072
+      }
+     }
+    },
+    "lang_film": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0652,
+       "main_other": "n",
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4511,
+       "cos": 0.9024,
+       "norm_ratio": 1.0357
+      },
+      "sˤ": {
+       "error": 0.3497,
+       "cos": 0.9398,
+       "norm_ratio": 1.014
+      },
+      "tˤ": {
+       "error": 0.5797,
+       "cos": 0.8519,
+       "norm_ratio": 1.1002
+      },
+      "zˤ": {
+       "error": 0.4384,
+       "cos": 0.9164,
+       "norm_ratio": 1.0954
+      },
+      "ðˤ": {
+       "error": 0.4885,
+       "cos": 0.8909,
+       "norm_ratio": 1.0708
+      }
+     }
+    },
+    "ctx0": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "θ",
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4529,
+       "cos": 0.9007,
+       "norm_ratio": 1.0288
+      },
+      "sˤ": {
+       "error": 0.3504,
+       "cos": 0.9402,
+       "norm_ratio": 1.022
+      },
+      "tˤ": {
+       "error": 0.6141,
+       "cos": 0.8403,
+       "norm_ratio": 1.1287
+      },
+      "zˤ": {
+       "error": 0.4493,
+       "cos": 0.912,
+       "norm_ratio": 1.0949
+      },
+      "ðˤ": {
+       "error": 0.4882,
+       "cos": 0.8886,
+       "norm_ratio": 1.0554
+      }
+     }
+    },
+    "ctx1": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 0.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "s",
+       "projected": 0.3312
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "θ",
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4522,
+       "cos": 0.9007,
+       "norm_ratio": 1.0267
+      },
+      "sˤ": {
+       "error": 0.3517,
+       "cos": 0.9399,
+       "norm_ratio": 1.0238
+      },
+      "tˤ": {
+       "error": 0.6404,
+       "cos": 0.83,
+       "norm_ratio": 1.1445
+      },
+      "zˤ": {
+       "error": 0.4402,
+       "cos": 0.9153,
+       "norm_ratio": 1.0927
+      },
+      "ðˤ": {
+       "error": 0.4792,
+       "cos": 0.8912,
+       "norm_ratio": 1.0459
+      }
+     }
+    },
+    "out": {
+     "classes": 29,
+     "plain_tokens": 4789,
+     "plain_cv": 1.0,
+     "base_recovered": {
+      "rˤ": {
+       "tokens": 46,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 302,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.2826,
+       "main_other": "q",
+       "projected": 1.0
+      },
+      "sˤ": {
+       "tokens": 64,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 150,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0938,
+       "main_other": "χ",
+       "projected": 1.0
+      },
+      "tˤ": {
+       "tokens": 14,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 31,
+       "plain_cv_of_base": 1.0,
+       "raw": 1.0,
+       "main_other": null,
+       "projected": 1.0
+      },
+      "zˤ": {
+       "tokens": 154,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 32,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "χ",
+       "projected": 1.0
+      },
+      "ðˤ": {
+       "tokens": 41,
+       "base_is_a_class": true,
+       "plain_tokens_of_base": 230,
+       "plain_cv_of_base": 1.0,
+       "raw": 0.0,
+       "main_other": "θ",
+       "projected": 1.0
+      }
+     },
+     "parallelogram": {
+      "rˤ": {
+       "error": 0.4242,
+       "cos": 0.9068,
+       "norm_ratio": 0.9548
+      },
+      "sˤ": {
+       "error": 0.2767,
+       "cos": 0.9618,
+       "norm_ratio": 1.0018
+      },
+      "tˤ": {
+       "error": 0.5932,
+       "cos": 0.8596,
+       "norm_ratio": 1.1612
+      },
+      "zˤ": {
+       "error": 0.4078,
+       "cos": 0.9281,
+       "norm_ratio": 1.0944
+      },
+      "ðˤ": {
+       "error": 0.5145,
+       "cos": 0.8812,
+       "norm_ratio": 1.0842
+      }
+     }
+    }
+   },
+   "sweep_out": {
+    "0": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 1.0,
+     "ðˤ": 1.0
+    },
+    "0.5": {
+     "rˤ": 1.0,
+     "sˤ": 1.0,
+     "tˤ": 1.0,
+     "zˤ": 0.1039,
+     "ðˤ": 1.0
+    },
+    "0.75": {
+     "rˤ": 1.0,
+     "sˤ": 0.9688,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    },
+    "1": {
+     "rˤ": 0.2826,
+     "sˤ": 0.0938,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    },
+    "1.25": {
+     "rˤ": 0.0,
+     "sˤ": 0.0,
+     "tˤ": 1.0,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    },
+    "1.5": {
+     "rˤ": 0.0,
+     "sˤ": 0.0,
+     "tˤ": 0.7143,
+     "zˤ": 0.0,
+     "ðˤ": 0.0
+    }
+   },
+   "language_used": "kab",
+   "step": 2000
+  }
+ }
+}

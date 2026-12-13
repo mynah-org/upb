@@ -1476,3 +1476,49 @@ R it is a reason to test PLAIN sequential retention next (A then B without any t
 any further work on the revision-6 terms: if plain A→B retains A, the terms are not needed; if it does not, `AB6n`
 and `AB6` say which of the two ideas to pursue. No further GPU time goes to revision 6 before that comparison is
 pre-registered and reviewed.
+
+## 36. Probe P2: the base of a pharyngealised segment inside the encoder, on real sentences (CPU; 13 December; expectations in `docs/NEXT_CYCLE.md` written before the run)
+Tool `experiments/r9/next/encoder_context_probe.py`; tables `reviews/20261213_trackc/tables/p2_context_probe_w*.json`
+(204 sentences of the zˤ and sˤ panels, Kabyle language set, raw weights, ten checkpoints on the two workers). A
+linear reader of the base with equal class priors, trained on PLAIN tokens (29 bases; cross-validated accuracy on
+plain tokens 1.00 at every layer, also for plain z with 32 tokens), applied to the pharyngealised tokens.
+**A first run is NOT used**: its least-squares reader carried the class frequencies and never read a rare base —
+also at strength 0, where the token IS its plain base. Found by that check, replaced, and a test added.
+| checkpoint | held-out? | zˤ read as z at the output: as it is / with the shared modifier direction removed | shift of zˤ against the other pharyngealised segments: cosine, error | sˤ: as it is / direction removed | zˤ read as z at strength 0, 0.5, 0.75, 1 |
+|---|---|---|---|---|---|
+| anchor (never trained on Kabyle; null language) | — | 0.00 / 1.00 | 0.91, 0.44 | 1.00 / 1.00 | 0.99, 0.86, 0.02, 0.00 |
+| seen arm (twin term) | no | 0.00 / 1.00 | 0.95, 0.34 | 1.00 / 1.00 | 1.00, 0.99, 0.05, 0.00 |
+| single holdout zˤ, seeds 1 / 2 | zˤ | 0.00 / 1.00 · 0.00 / 1.00 | 0.95, 0.33 · 0.93, 0.39 | 1.00 / 1.00 both | 1.00, 0.86, 0.00, 0.00 (both) |
+| joint holdout {zˤ, sˤ}, seed 1 | both | 0.00 / 1.00 | 0.95, 0.32 | 0.95 / 1.00 | 1.00, 0.75, 0.00, 0.00 |
+| joint holdout, **seed 2 (lost the base on audio)** | both | 0.00 / 1.00 | 0.94, 0.37 | 1.00 / 1.00 | 1.00, 1.00, 0.51, 0.00 |
+| joint holdout, seed 3 | both | 0.00 / 1.00 | 0.94, 0.35 | 0.31 / 1.00 | 1.00, 1.00, 0.00, 0.00 |
+| A-only (cycle NC1) | no | 0.00 / 1.00 | 0.94, 0.38 | 0.00 / 1.00 | 1.00, 0.10, 0.00, 0.00 |
+| `K0L` / `K0Lb` (plain, 2,000 steps) | no | 0.00 / 1.00 both | 0.93, 0.41 · 0.93, 0.39 | 0.09 / 1.00 · 0.27 / 1.00 | 1.00, 0.10, 0.00, 0.00 · 1.00, 0.84, 0.00, 0.00 |
+
+What this shows, and only this (encoder, linear reader, nothing acoustic):
+- **The base is fully present at the encoder's output in every checkpoint — in the complement of the modifier
+  direction.** With the shared pharyngealisation direction removed (estimated from the OTHER pharyngealised
+  segments, never from the segment read), every pharyngealised token is read as its base, 1.00, held-out or
+  seen, twin-trained or plain, the anchor that never heard Kabyle included.
+- **The seed that lost the base on audio (joint holdout, seed 2: decoded z 41 of 150 against 117 and 76) is not
+  different in the encoder.** Same projected reading, same shift (cosine 0.94, error 0.37, between seeds 1 and 3).
+  With the language set and real neighbours — the two conditions the first probe lacked (33.1 item 3).
+- **A held-out segment is shifted like a seen one.** The shift of the never-trained zˤ has cosine 0.93-0.95 with
+  the mean shift of the other pharyngealised segments in the holdout arms, as in the seen arm and in the anchor
+  (0.91): inside the encoder the modifier is close to one vector added to any base — composition by construction,
+  before and after training.
+- **Read as it is, by a reader that knows only plain tokens, zˤ is never z at the trained strength, in any
+  checkpoint — the seen arm and the plain arms, whose audio decodes z well, included.** So this reading does not
+  predict the base on audio either. Along the strength sweep it flips between 0.5 and 0.75 in most checkpoints:
+  the token crosses the reader's z boundary there. The audio response had its step in the same interval (readout
+  13), but a boundary crossing of a linear reader along an added direction is expected geometry, not evidence
+  that the encoder causes the step.
+**By the expectations written before the run:** (a) HELD (the encoder delivers the base in all three seeds; the
+loss in seed 2 is downstream); (b) NOT found (no seed-2 signal at the language modulation or in the context
+blocks); (c) NOT found (held-out as seen); (d) a step in the reader exists in every checkpoint, the anchor
+included — recorded, not assigned. **Consequence**: nothing in the encoder distinguishes the cases that differ
+on audio. The base loss of seed 2 and the strength trade-off are to be looked for in how the BACKBONE uses the
+conditioning — the tests the review lists (the encoder of one seed on the backbone of another: four such arms
+already exist, `CHIM-bb*-enc*`, readout 26; the modifier swept at the encoder output). No encoder variant is
+motivated by these phenomena as things stand. Limits: one linear reader, about 200 sentences, mean shifts; an
+upper bound on linear recoverability, not what the backbone uses; raw weights.
