@@ -1,0 +1,42 @@
+{
+ "tag": "mix",
+ "hypothesis": "Where the raw-against-EMA difference sits (docs/SUPERVISED_TRACK.md section 14.2): raw weights of K0L with the EMA values of one part. Diagnostic files, zˤ panel.",
+ "entries": [
+  {
+   "id": "K0L-MIXenc-ZX",
+   "step": "gen",
+   "args": [
+    "K0L-MIXenc",
+    "$HOME/upb-runtime/exp/nc1/K0L-MIXenc/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2
+  },
+  {
+   "id": "K0L-MIXbb-ZX",
+   "step": "gen",
+   "args": [
+    "K0L-MIXbb",
+    "$HOME/upb-runtime/exp/nc1/K0L-MIXbb/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2
+  },
+  {
+   "id": "K0L-MIXeos-ZX",
+   "step": "gen",
+   "args": [
+    "K0L-MIXeos",
+    "$HOME/upb-runtime/exp/nc1/K0L-MIXeos/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2
+  }
+ ]
+}

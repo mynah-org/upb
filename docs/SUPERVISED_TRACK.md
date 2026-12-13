@@ -451,6 +451,34 @@ from this diagnostic. (h) A failed or refused generation is reported as missing,
 partner; rows missing from one side are dropped from the paired test and counted in the table.
 Review before queueing: two independent reviewers (reports and reconciliation: `reviews/20261213_ema/`).
 
+### 14.2 Where the raw-against-EMA difference sits (PRE-REGISTERED 2026-12-13, after the first PARTIAL look at 14.1's generations and before its formal readout; diagnostic only)
+**What was seen, and how** (descriptive, two arms, not the reading of 14.1): the EMA generations of `K0L` and
+`K0b` are longer on every panel and stop at the frame cap more often. STIT's audio observations on the zˤ panel
+of `K0L` (146 sentences, `stit regress`, exploratory; manifest by `experiments/nc1/stit_manifest.py`): active
+speech 1.93 s against 1.98 s, seconds per phone 0.072 against 0.074, leading silence 0.69 s on both — and trailing
+non-speech 1.10 s on raw against 2.69 s on EMA (1.05 against 1.66 s on the 135 sentences where neither stopped at
+the cap). The EMA weights say the same thing at the same rate and STOP LATER. Raw to EMA distance per group of
+tensors (`experiments/r9/next/derive_weights_mix.py --report`, same checkpoint): the phonetic encoder's tensors
+1.6-6.4 % (context blocks 2.5-2.7 %, output projection 2.5 %), the backbone 0.2-0.4 %, the stop head 0.04 %.
+**Question.** Which part carries the later stop: the encoder (trained at 2e-4, twenty times the backbone's rate,
+constant), the backbone, or the stop head?
+**What runs** (worker 2, checkpoint `K0L` step 2,000; three diagnostic files written on CPU by
+`derive_weights_mix.py`, each = the RAW weights with the EMA values of one part; evaluated on RAW weights — the
+mix is in the file — on the zˤ panel, evaluator revision pinned; specification
+`reviews/20261213_ema/specs/spec_w2_mix.json`): `K0L-MIXenc` (encoder from EMA), `K0L-MIXbb` (trainable backbone
+from EMA, stop head included), `K0L-MIXeos` (stop head only). About 0.6 GPU-hours as estimated, 25 minutes as measured.
+**Measure and rule.** Per mix, on the 146 sentences paired with `K0L` raw and `K0L-EMA`: mean trailing non-speech
+(STIT `trail_s_est`) and generations at the cap. A part CARRIES the effect if its mix's mean trailing time is nearer
+to the EMA's than to the raw's AND the paired sign test of trailing time against raw has p < 0.01; it DOES NOT if
+nearer to raw with p ≥ 0.01; otherwise PARTLY. If no single part carries it and the encoder and backbone mixes are
+both PARTLY, the effect is reported as an interaction, not assigned.
+**Predictions.** `K0L-MIXenc` CARRIES (mean trailing ≥ 2.0 s, at least 6 at the cap); `K0L-MIXbb` DOES NOT or
+PARTLY (≤ 1.5 s); `K0L-MIXeos` DOES NOT (within 0.1 s of raw, 0 at the cap).
+**What does not follow.** One checkpoint, one panel, one seed. A localisation is not a mechanism: "the averaged
+encoder" could be a lag, the average of a noisy constant-rate path, or both; the choice of fork and export
+weights (section 14, item 2) needs the formal readout of 14.1 and a matched test of the candidate fix (a lower or
+decaying encoder rate, a longer or continued average), not this diagnostic.
+
 ## 15. What the structured encoder is worth: a three-arm matched comparison (DESIGNED and recorded; NOT launched)
 The track so far shows that supervised training with replay works — which the earlier tokenizer-based generations
 already showed. Whether the structured phonetic encoder gives data efficiency, retention or an advantage on new

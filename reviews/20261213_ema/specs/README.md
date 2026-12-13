@@ -23,3 +23,11 @@ Scoring (CPU, worker 1, after both queues are final):
 - French (`gen_fr0500`, `gen_fr1000`): the scorer of the French round (readout 32), with the `*-EMA` arm names.
 - `retain` is NOT run on a `*-EMA` arm (it has no training directory) and not on a raw partner before the paired
   table exists.
+
+## Localisation of the raw-against-EMA difference (section 14.2), worker 2
+`spec_w2_mix.json` (3 generations, 0.6 GPU-hours estimated). The three diagnostic files are derived on CPU first,
+by hand, each with its JSON record beside it:
+`python3 experiments/r9/next/derive_weights_mix.py ~/upb-runtime/exp/nc1/K0L/train/checkpoint_002000.pt
+~/upb-runtime/exp/nc1/K0L-MIXenc/chimera.pt cpe.` — and `K0L-MIXbb` with `model.`, `K0L-MIXeos` with
+`model.flow_lm.out_eos`. Reading: `experiments/nc1/stit_manifest.py` with the five systems (`K0L`, `K0L-EMA`, the
+three mixes) on `gen_zx`, then `stit regress --exploratory` per mix against `K0L`.
