@@ -2,7 +2,25 @@
 
 Last update: 2026-12-13 12:20 UTC (clock of the workers). **Both workers run queued work; read "UPDATE 12:20" then "RESUME HERE".**
 
-## INCIDENT, 13 December 14:34 UTC — worker 1 restarted without a logged shutdown (read this first; written 14:52 UTC)
+## INCIDENT of 14:34 UTC — RESOLVED at 15:00 UTC; both keepers LIVE and both first restarts OBSERVED (written 15:12 UTC)
+- With the owner's authorisation (14:54 UTC) the legacy evaluation and the legacy retry daemon on worker 1 were
+  stopped by verified process id; the legacy entry `R9-RECOVER-C-ORIG-6K` is HELD with the reason in its queue; the
+  keeper's pause was lifted at 14:55 UTC.
+- **Worker 1, restart after the incident**: keeper round 15:00:01 `start: next SA-n2c-K0Xc-TRAIN`; new queue worker
+  pid in `keeper.log`; entry RUNNING with a live heartbeat; session `upb-standalone` alive; round 15:10 `healthy`,
+  attention file gone; at 15:11 the training was at step 750 with the GPU at 95 %. `K0Xc` restarted from step 0
+  (fresh, as the rule requires: nothing is resumed).
+- **Worker 2, normal handoff at the time limit**: the old worker left after `SA-n2-A0B0-TRAIN` finished (2,000
+  steps); keeper round 15:10:01 `start: next SA-n2-A0B0-EMA-ZX`; new pid; entry RUNNING, heartbeat live, session
+  alive, GPU busy at 15:11. Its following `healthy` round (15:20) is still to be read.
+- GPU idle time caused: worker 1 about 14:34-15:00 UTC (the legacy job ran 14:36-14:55 on it); worker 2 about five
+  minutes around 15:05-15:10.
+- STILL OPEN (owner's decision): the old campaign's `@reboot … power_recover.sh` and `night_keeper.sh` cron lines on
+  both workers restart legacy lanes at every reboot; with `auto_retry.sh` stopped and the entry held, nothing of
+  them can take the GPU today, but a reboot starts `auto_retry.sh` again (it retries only entries FAILED by time
+  limit: none is left in that state). The cause of the reboot is unknown.
+
+### The incident as first recorded (14:52 UTC)
 - **What happened.** Worker 1 rebooted at 14:34 UTC (`who -b`; the previous boot's kernel log ends at 14:33:04 with
   nothing about memory, temperature or a panic: an abrupt stop — a power cut or a hard reset; **cause NOT
   DETERMINED**). Lost: the training `SA-n2c-K0Xc-TRAIN` at step 500 of 4,000 (no checkpoint had been saved), the
@@ -44,8 +62,8 @@ budget (worker 1): `cd ~/upb && . standalone/env.sh && python3 standalone/budget
 | STIT | `fac6630` at `~/upb-runtime/stit/current` (two newer local commits on the development machine are NOT installed) | `fac6630` |
 | trainer | revision 6, stage gate `R6P`, ledger installed on 12 December (the 419-finding rebuild is not installed); revision 7 held on branch `trainer-rev7`, undeployed | same |
 | evaluator / generation pin | pinned evaluator of commit `0e369e6` (sha `e1108354…`), encoder package pin `c89b99e` in every generation entry | same |
-| queue worker | started 06:53 UTC, ends after the entry running at 14:53 UTC | same |
-| keeper | cron every 10 min, **DRY RUN at 13:40 UTC** — see checklist E for the live switch and its observation | same |
+| queue worker | started by the keeper at 15:00 UTC (ends after the entry running at 23:00 UTC; the keeper restarts it) | started by the keeper at 15:10 UTC |
+| keeper | LIVE since 13:52 UTC; restart observed 15:00 UTC | LIVE since 14:38 UTC; restart observed 15:10 UTC |
 | running / pending at 13:40 UTC | French curve seed 1 (`SA-f2r1-FX3-*`: training done, panels running), then `K0Xb2k` panels, `K0Xc` (third curve seed) | `SA-f2w2-FX3b-TRAIN` (French seed 2), then its panels, `A0B0` (chain stage 2), `PFZS1/2` (flat-encoder holdout) |
 | budget (owner, 13 December afternoon) | **HARD cap 180 GPU-hours, SOFT cap 140** (authorisation file updated on both workers at 14:27 UTC, previous file kept beside it). At 14:27 UTC: **consumed 99.2 h** (the guard's figure, its 0.5 h peer margin included); **committed 24.9 h** by the queued entries' own estimates (worker 1: 44 entries, 11.3 h; worker 2: 74 entries, 13.6 h) — about 19 h by today's measured durations; **consumed + committed 124.1 h** (about 118 measured): under the soft cap. See "Budget rule" below | — |
 | free disk | 833 GB | 968 GB |
@@ -155,7 +173,7 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
 - [x] Muse review of today's fixes reconciled (`RECONCILIATION.md`, last section): six findings accepted, each tied to the event it must precede (deploy, STIT push, calibration, French readout)
 
 **E. Operations**
-- [~] keeper: round-5 review of the installed revision done (GO WITH CONDITIONS, checked; `reviews/20261213_keeper/RECONCILIATION.md`). **Worker 1 is LIVE since 13:52 UTC** (crontab copy kept in `/tmp/crontab.before_keeper_live.*`); its first live round at 14:00 UTC logged `healthy`, no attention file, no fallback log. **Still to observe**: the first RESTART after the queue worker ends (after the entry running at 14:53 UTC) through the review's success sequence (`ROUND5_LIVE_SWITCH.md` section 3); then worker 2 goes live. Installed revisions: worker 1 `3068d54`, worker 2 `ef1cb71`
+- [x] keeper: LIVE on both workers (worker 1 since 13:52 UTC, worker 2 since 14:38 UTC); **both first restarts observed** through the round-5 review's success sequence — worker 2 at its normal time limit (15:10 UTC), worker 1 after an unexplained reboot (15:00 UTC) — see the incident section. Next workers end about 23:00 UTC (worker 1) and 23:10 UTC (worker 2): the keeper restarts them unattended. Open: worker 2's `healthy` round after its restart to be read once; installed revisions unchanged (`3068d54`, `ef1cb71`)
 - [ ] runner's reuse path closed (idle boundary) · [ ] GPU sampler and readout chains checked alive after the restart
 - [~] overnight work — every block pre-registered, reviewed before queueing (`reviews/20261213_night/RECONCILIATION.md`, four parts), rendered on its worker, checked for literal variables / missing inputs / existing output directories, budget read live (97.8 of 140 h at 13:46 UTC):
   - **worker 1 (Track S), in queue order**: French seed 1 panels (`f2r1`), `K0Xb2k` panels, `K0Xc` (third curve seed, `n2c`), French step 3,000 (`f2c`), **block R1** (`r1`: `RM1`, `RM2`, the whole replay pool; section 18), raw curve panels (`n2r`) → about 21:00 UTC. NOT yet watched starting: `K0Xc-TRAIN`, `RM1-TRAIN` (the first training with the whole replay pool: watch memory and the first progress line)

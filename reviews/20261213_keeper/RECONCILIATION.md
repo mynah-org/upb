@@ -48,3 +48,16 @@ Verdict: GO WITH CONDITIONS, for a supervised handoff only. Conditions checked o
 | F3: a job leaving a detached descendant is invisible after a clean exit | ACCEPTED as a limit: the cycle runner's steps run in the foreground and wait for their children; not tested for every step |
 | F4-F6: latches that need a person (stale RUNNING heartbeat, a session without the lock, three starts) | by design; `docs/STANDALONE.md` says how to clear each; the post-restart checklist of the review (its section 3) is the procedure |
 | freeze manual queue edits and pulls during the window; one worker first | ADOPTED: worker 1 goes live first and is observed through the review's success sequence; worker 2 follows after it |
+
+## Live switch — what was observed (13 December)
+- Worker 1: live at 13:52 UTC; rounds `healthy` until an unexplained reboot of the machine at 14:34 UTC; round 14:40
+  `attention` (a heartbeat said RUNNING, the worker was gone): nothing started, as designed. After the recovery by
+  hand (`qrecover.py`, heartbeat moved aside, a pause while a legacy job held the GPU, the pause lifted), round
+  15:00:01 `start`, new worker pid in `keeper.log`, the next entry RUNNING, session alive more than two minutes
+  after the cron round, round 15:10 `healthy`, attention file removed, training progressing (step 750 at 15:11).
+- Worker 2: live at 14:38 UTC; the old worker left at its time limit after its running entry; round 15:10:01
+  `start`, new pid, next entry RUNNING, heartbeat live.
+- Not covered by this observation: a restart of the tmux server itself; a job leaving a detached child (finding F3).
+- A reboot also restarts the OLD campaign's lanes through that campaign's own `@reboot` script: on worker 1 its
+  retry daemon released an old evaluation onto the GPU. The standalone keeper cannot know about it; it was paused
+  by hand until the owner authorised stopping that job.
