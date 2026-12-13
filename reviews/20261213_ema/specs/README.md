@@ -38,3 +38,9 @@ minutes per panel while the probe scorer ran (seen on `G1-RAW-QX`). The 19 entri
 that were still PENDING on worker 1 had their step changed from `read` to `gen` (same ids, arms, checkpoints,
 panels; the generation is identical): scoring is done by the readout chain (`collect.sh` scores what is not
 scored). The four `G1-RAW` Kabyle panels had already run as `read`. The specification files show the steps as run.
+
+## Block E1 (section 14.3): NOT queued until reviewed
+`spec_w1_e1.json` (`K0Lcb`, `K0Le`: 14 entries, 3.3 GPU-hours estimated), `spec_w2_e1.json` (`K0Lc`: 7 entries,
+1.65). Each arm: gated training, then the zˤ and full q panels and the parent-language panel on raw AND EMA
+weights (step `gen`; scoring by `experiments/nc1/readout_arms.sh e1 …`; the stop table by
+`experiments/nc1/stit_manifest.py`, `stit regress`, `experiments/nc1/stit_stop_summary.py`).
