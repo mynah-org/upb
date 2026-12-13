@@ -1228,3 +1228,34 @@ every arm of every recipe): with 13.10-13.11 this points at the INSTRUMENT, not 
 3. The mission-level lesson: composition onto an unseen host appeared where the architecture FORCED a feature to
    be a large, host-independent displacement, and did not appear where the network was free to learn its size.
    "Shared, controllable, compositional" may need to be built into the interface, not hoped for from training.
+
+### 13.14 Should the INTERFACE make composition structurally possible? (owner's direction, 13 December, night; three notions kept apart; the next training is fixed only after the independent readings of C1-F, R1 and ZS1 are compared)
+**Three different things that the C1 / C1-F evidence could mean, and what tells them apart.**
+| notion | what it says | evidence so far | what would show it |
+|---|---|---|---|
+| **Salience** | the backbone follows a feature onto an unseen host only if the input change is large | flat: small change, no transfer; hybrid: large change, transfer — but the two also differ in host-consistency | the dose sweep in the flat arms: transfer appears as the flat's OWN effect is enlarged |
+| **Identifiability** | the data must show the feature varying independently of the others (balanced hosts, pairs covered), or its effect is not defined on a new host | emphatic seen only on non-sibilants, 65 % on one host; the cliff strikes the held-out host only | balanced hosts alone (`I9-bal`) change the held-out host's outcome at matched marking |
+| **Learned factorisation** | the backbone represents the feature as a separate factor it applies to any base | NOT shown by anything yet: transfer with erosion is compatible with "displaced towards the trained emphatics" | feature realised at the real value WITH the base intact, on a held-out host, and a second feature edited independently on the same segment |
+Salience can be supplied by the interface; identifiability by the data design; factorisation is the property the
+mission asks for and must be demonstrated, not inferred from the first two.
+**The flat dose sweep reads BOTH axes, jointly (binding for its pre-registration).** For every dose: the feature
+(following-vowel spectral centre against the real emphatic's 870-900 Hz; consonant-side shift against real) AND
+the base (energy share above 4 kHz against real zˤ's 0.354; voicing share; decoded base), on the strength-0
+alignment. The result is a CURVE of base preservation against feature realisation, compared with the hybrid's
+curve from 13.6. Outcomes: (i) the flat reaches the real feature value with the base intact where the hybrid
+erodes → salience without a fixed-norm competitor composes: the interface, not the objective, is the lever;
+(ii) the flat traces the SAME trade-off curve as the hybrid → more marking only buys the same erosion: salience
+is not enough, identifiability or the backbone's objective is the limit (`I9-bal` / `I9` first); (iii) no
+transfer at any dose → host-consistency of the direction matters as well. "More marking" alone is not success.
+**Interface designs to compare (each guarantees something by construction and leaves something to learn).**
+| design | guaranteed by construction | still to be learned | cost / risk |
+|---|---|---|---|
+| A. per-group normalisation inside one vector (each feature group has its own fixed share of the norm) | no group can dilute another; salience of every group is set | that the backbone reads the groups as factors | minimal change; groups still superposed in one vector |
+| B. independent channels: one token per feature group at the same position (I2 / I2′) | no competition at all; an unseen phone is a set of tokens each seen before | binding the tokens of one segment; alignment with a longer prefix | 4× prefix length; departs from the foundation's one-token habit |
+| C. conditioning inside the backbone: feature-indexed, low-rank additions at intermediate layers (I8) or FiLM-like gating by feature group | the feature enters where realisation is computed, the same way on every host | that later layers keep it factorised | new parameters in every layer; harder to analyse |
+| D. present hybrid (additive vector + large modifier, one fixed norm) | host-invariant direction | everything else; pays with the base | the reference |
+A fair comparison holds the data, steps and seeds fixed, uses a held-out cell whose pairs are covered by BALANCED
+hosts (13.12), and reads the joint curve above plus a two-feature edit. Proposal to prepare, NOT to run: D
+against A against B on the 2,000-step block-C1 recipe (three seeds each, about 25 minutes per run: under 4
+GPU-hours), with `I9-bal`'s balanced sampling as a second factor if the budget allows — to be fixed after the
+readings are compared and reviewed, and put to the owner.
