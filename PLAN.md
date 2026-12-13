@@ -872,3 +872,16 @@ languages".
   only on the neighbouring vowels — the signal measures of stage 0) and whether a listener hears zˤ. C1's status:
   composition of a SPREADING modifier with an unseen host, supported under one recogniser and one probe; not yet
   shown for a feature realised inside the segment.
+- **First recogniser-independent reading of causal control (signal measures on existing audio; `reviews/20261213_research/locus.py`;
+  EXPLORATORY: crude spectral centroids, windows from the recogniser's alignment, no calibration on real speech
+  yet).** Same sentences, same noise seed, the modifier of the held-out zˤ switched from 0 to 1 (150 paired tokens
+  per seed, four seeds): the spectral centre of the CONSONANT's own window falls by 427, 773, 503 and 954 Hz
+  (every 95 % interval excludes zero) and that of the 80 ms that follow (0.5-3 kHz band) by 158, 198, 187 and
+  206 Hz. The models' own TRAINED emphatic pair moves the same way (ðˤ against ð: about −550 to −750 Hz on the
+  consonant, −200 to −310 Hz after it). So the modifier acts on the consonant itself as well as on the following
+  vowel, in the direction of a trained emphatic, on a host it was never trained with — the first evidence of
+  CAUSAL, feature-specific control that does not pass through the phone recogniser or the probe. The seed with
+  the largest shift (`PXZS4`) is the one that loses the base first above strength 1, as the norm geometry of
+  13.1.2 predicts. Owed before this is more than exploratory: the validity gate of 13.3 (the same measures on
+  real zˤ against z, raw and through the codec), specificity (voicing and frication of the base unchanged), the
+  intermediate strengths (is the shift graded?), and a second host.
