@@ -1012,3 +1012,63 @@ exactly the cases on which composition is claimed or lost. The selection problem
 the smallest set of languages whose inventories show every attested pair of feature values together on at least
 two hosts and in at least two languages, at the lowest data cost — and a held-out phone for a composition test
 is VALID only if all its pairs are covered by the rest (zˤ in block C1 was not: emphatic + sibilant).
+
+### 13.9 Final validation round (`reviews/20261213_research/NEON_ROUND4.md`) — ACCEPTED; where 13.7 / 13.8 differ, THIS holds
+**13.7's inference, restated at its true strength.** ESTABLISHED by the data: the backbone, not the input, decides
+(identical encoder vectors, acoustics differing two- to fourfold between seeds). NOT established: that the cause
+is the specific confound "emphatic = non-sibilant". An alternative the data do not exclude: ðˤ supplies 65 % of
+the emphatic tokens, so the pure emphatic direction's default realisation IS ðˤ — raising the strength pushes
+every host towards it; z crosses a boundary and collapses, ð "collapses into itself", and nothing about
+sibilance need have been learned ("prior-mode collapse", helped by dilution). The checks it asked for, as far as
+existing audio allows: the trained host's acoustics ARE smooth and saturating (13.7, point 4 — done); the other
+trained hosts: only tˤ is in the panel, 8 tokens per seed, decoded as t in 5-8 of 8 at strength 0 and 4-5 of 8 at
+1.5 in every seed — a mild erosion on far too few tokens: INCONCLUSIVE, and it leaves the alternative open.
+Both accounts put the failure in what the backbone learned from an unbalanced, confounded set of hosts; they
+differ in the remedy's emphasis (balance of hosts against an invariance term), which is exactly what the control
+arm below separates.
+**The geodesic test — amendments, binding before it is run (they replace the rule frozen in 13.7).** (A1) the
+intervention is made at the per-phone encoder output BEFORE the context blocks, with a fourth arm (d): five to
+eight directions INSIDE the trained feature subspace (orthogonal to the base's sibilance and voicing axes and to
+the emphatic direction), same norm and angle — random directions outside the subspace perturb the backbone less
+and would inflate the entanglement fraction; the perturbation's norm and angle AFTER the context blocks are
+logged for every arm; a small arm injects after the context blocks with the neighbours held at strength 0.
+(A2) the negated direction enters the rule: entanglement requires the loss along the emphatic direction to be
+at least twice that along its negation at strengths 1 and 1.25, no collapse to ð on the negation, and the vowel
+cue moving oppositely or not at all there; a symmetric collapse means out-of-distribution failure, not
+directional entanglement. (A3) the fraction is computed at strength 1 AND 1.25, against both (c) and (d), only
+where the loss along the emphatic direction is at least 0.08 of energy share; per seed and averaged. (A4) eight
+to ten directions in (c); variance between seeds per direction first; the variance ratio is a diagnostic, not a
+gate. (A5) acoustic windows come from the strength-0 alignment of the same utterance and noise seed, never from
+each arm's own alignment; "ð almost only on the emphatic direction" becomes: at least three times the highest
+rate of the other arms and at least 10 % in three of four seeds. (A6) the same arms on the trained hosts tˤ
+(about 50 tokens: a panel must be built) and ðˤ, as the calibration of what dilution alone does to a trained
+host. Also from this round, minutes of GPU: feed the pure emphatic direction with no base — is its default
+realisation ðˤ? — and put ðˤ in zˤ's carrier sentences (context rescue).
+**13.8, corrected.** Pair coverage is a NECESSARY condition against pairwise confounds, not a sufficient one:
+three-way confounds survive it (ɯ: every pair is covered, yet every trained close vowel is either front and
+unrounded or back and rounded); a pair on one host, or on hosts as unbalanced as 960 : 220 : 286, is still
+confounded — require an EFFECTIVE number of hosts of at least two and a token floor per host; two hosts and two
+languages are separate requirements; pairs ACROSS neighbouring segments (the feature and its context) are
+missing and matter for phonotactics; and which member is lost is not symmetric (the rarer, the shorter, the
+higher-frequency cue goes first). Phonetic corrections to the registered predictions: ɯ leaves the "should
+compose" row (a three-way probe of its own); ʊ̃ and ɜ carry caveats (nasality shifts height; ə's short, unstressed
+habit); y and ø may centralise rather than lose one feature — read F2 and F3; "central" is a point on a
+continuum and may be interpolated; β is excluded from recogniser scoring (a correct β is heard as v or w); ɕ's
+neighbours are ʃ and s, ç's are x, h, ʃ — not the stop c; for ejectives check what the anchor's ejective hosts
+are (if affricates, the predicted error is affrication) and score with burst and lag measures. **The 0.25 rule
+is WITHDRAWN as a falsifier**: all "covered" types are vowels, five against five types is one phone's noise, and
+exact-match rates of rare symbols measure the recogniser. ZS1's per-type outcomes are read descriptively against
+these predictions with calibrated instruments; the criterion itself is tested where it can be: by the choice of
+held-out phones in stage 2 (matched pairs of obstruents, one with all pairs and triples covered, one without).
+**The first training proposal, in its final form (to the OWNER; nothing queued).** Loss, batches, masks, stop-
+gradients, weights and schedule: the review's section 4, precise enough to implement (three forward passes on a
+quarter of the batch — plain, emphatic toggled on one phone, another plain host swapped in; agreement of the
+post-consonant velocity shift with a running mean over balanced trained hosts; the shift on the consonant kept
+out of the direction that separates hosts and within the trained hosts' size; plain sibilants included as
+unlabeled hosts; ramped in after 250 steps; about +33 % time per step). **Arms**: `I9` (balanced hosts + the
+term), and the control that makes it interpretable, `I9-bal` (balanced hosts only) — three seeds each, the four
+existing seeds as the unbalanced reference; about 2.0-2.7 GPU-hours for `I9` and 1.5 for `I9-bal`. REFUTED if the
+amended geodesic test gives a fraction of 0.30 or less; or `I9` does not beat `I9-bal` at matched vowel marking
+(870-900 Hz); or it keeps sibilance only by under-marking; or it harms the trained emphatics. If `I9-bal` alone
+repairs the held-out phone, the lesson is BALANCE OF HOSTS IN THE DESIGN — a data principle for the selection of
+12.1 / 13.8, cheaper than any objective.
