@@ -44,6 +44,7 @@ from upbn import objective3 as O  # noqa: E402
 from upbn import phonetics_v2 as v2  # noqa: E402
 from upbn import schema_v3 as v3  # noqa: E402
 from upbn import train as T  # noqa: E402
+from upbn import resume_checks as RC  # noqa: E402
 from upbn.acquire import parse_layers, twin_text  # noqa: E402
 from upbn.encoder import build_encoder  # noqa: E402
 
@@ -436,6 +437,10 @@ def main(argv=None) -> int:
     ck = torch.load(src, map_location="cpu", weights_only=False)
     if ck.get("schema") != T.CHECKPOINT_SCHEMA:
         raise SystemExit(f"{src} is not a {T.CHECKPOINT_SCHEMA} checkpoint")
+    manifest_paths = {"donor": a.donor_manifest, "donor_dev": a.donor_dev_manifest,
+                      "replay": a.replay_manifest, "replay_dev": a.replay_dev_manifest}
+    manifests_sha256_by_role = {role: T.sha256(path) for role, path in manifest_paths.items()}
+    tok_sha = T.sha256(a.model_dir / "tokenizer.json")
     parent_sha = T.sha256(a.parent)
     if a.resume:
         was = ck.get("parent") or {}
@@ -452,8 +457,13 @@ def main(argv=None) -> int:
             raise SystemExit(contrast_history_problem(ck["config"], a))
         if int(ck["step"]) > last_step:
             raise SystemExit(f"--resume: the checkpoint is at step {ck['step']}, beyond the last step {last_step}")
+        resume_problems = RC.resume_input_problems(ck["config"], manifests_sha256_by_role, tok_sha, None, digest_known=False)
+        resume_problems += RC.checkpoint_index_problems(a.out, src, int(ck["step"]))
+        resume_problems += RC.checkpoint_state_problems(ck, device.type, a.ema_decay > 0)
+        if resume_problems:
+            raise SystemExit("\n".join(resume_problems))
     model, mimi = T.make_model(a.model_dir, a.pocket_root, a.batch_size, device)
-    model_sha, tok_sha = T.sha256(a.model_dir / "model.safetensors"), T.sha256(a.model_dir / "tokenizer.json")
+    model_sha = T.sha256(a.model_dir / "model.safetensors")
     if model_sha != ck["config"]["model_sha256"]:
         raise SystemExit("the base model is not the parent checkpoint's base model")
     model_state, cpe_state = weights_of(ck, "raw" if a.resume else a.parent_weights)
@@ -556,6 +566,12 @@ def main(argv=None) -> int:
     donor_dev, _ = cache(donor_dev_raw[:a.max_dev_rows or 200])
     replay, _ = cache(replay_raw)
     replay_dev, _ = cache(replay_dev_raw[:a.max_dev_rows] if a.max_dev_rows else replay_dev_raw)
+    effective_pools_sha = RC.effective_pools_digest({"donor": donor, "donor_dev": donor_dev,
+                                                     "replay": replay, "replay_dev": replay_dev})
+    if a.resume:
+        resume_problems = RC.resume_input_problems(ck["config"], manifests_sha256_by_role, tok_sha, effective_pools_sha)
+        if resume_problems:
+            raise SystemExit("\n".join(resume_problems))
     pairs = dict(x.split(":") for x in a.twin_pairs.split(",") if x.strip())
     feat = {"segments": 0, "unknown_symbol": 0, "atomic_unknown": 0, "atomic_fallback_base": 0, "unknown_language_rows": 0}
 
@@ -590,6 +606,14 @@ def main(argv=None) -> int:
     use_contrast = a.twin_weight > 0 and a.donor_share > 0
     if use_contrast and len(contrast_rows) < a.contrast_batch:
         raise RuntimeError("not enough donor rows carry a target phone")
+    n_donor = int(round(a.batch_size * a.donor_share))
+    empty_pools = RC.empty_pool_problems(
+        {"donor": len(donor), "replay": len(replay), "contrast": len(contrast_rows), "retain": len(retain_rows)},
+        {"donor": n_donor, "replay": a.batch_size - n_donor,
+         "contrast": a.contrast_batch if use_contrast else 0,
+         "retain": a.contrast_batch if a.retain_weight > 0 else 0})
+    if empty_pools:
+        raise RuntimeError("; ".join(empty_pools))
 
     for p in mimi.parameters():
         p.requires_grad_(False)
@@ -614,7 +638,7 @@ def main(argv=None) -> int:
         if device.type == "cuda" and ck.get("rng_cuda") is not None:
             torch.cuda.set_rng_state_all(ck["rng_cuda"])
         T.set_flow_rng_state(model, ck.get("rng_flow"))
-        if ema is not None and ck.get("ema"):
+        if ema is not None:
             ema.shadow = {k: t.to(device).float() for k, t in ck["ema"].items()}
     if a.resume:                                              # the run keeps the provenance of its fork
         parent = dict(ck["parent"])
@@ -628,7 +652,6 @@ def main(argv=None) -> int:
     parent_cfg = ck["config"]
     del ck
 
-    n_donor = int(round(a.batch_size * a.donor_share))
     contrast_vd = a.voice_dropout if a.donor_voice_dropout < 0 else a.donor_voice_dropout
     config = {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}
     if a.resume:
@@ -658,7 +681,8 @@ def main(argv=None) -> int:
         "trainable_encoder_parameters": sum(p.numel() for p in encoder_params), "featurization": feat,
         "languages": list(enc.cfg.languages), "twin_pairs": pairs,
         **({"retain_pairs_parsed": retain_pairs, "retain_rows": len(retain_rows)} if a.retain_weight > 0 else {}),
-        "manifests_sha256": {str(p): T.sha256(p) for p in (a.donor_manifest, a.donor_dev_manifest, a.replay_manifest, a.replay_dev_manifest)},
+        "manifests_sha256": {str(manifest_paths[role]): digest for role, digest in manifests_sha256_by_role.items()},
+        "manifests_sha256_by_role": manifests_sha256_by_role, "effective_pools_sha256": effective_pools_sha,
     })
     write_json(a.out / "config.json", config)
     t0 = time.time()
@@ -666,6 +690,8 @@ def main(argv=None) -> int:
     clip_stats = ClipStats(a.clip)
 
     def draw(name: str, pool: list[int], n: int) -> list[int]:
+        if n > 0 and not pool:
+            raise RuntimeError(f"draw {name}: empty pool")
         st = sampler.setdefault(name, [[], 0, 0])
         out: list[int] = []
         while len(out) < n:
@@ -676,10 +702,32 @@ def main(argv=None) -> int:
             out.extend(take)
         return out
 
+    checkpoint_save_timings = []
+    last_checkpoint_sha256 = None
+
+    def host_copy(value):
+        if torch.is_tensor(value):
+            return value.detach().cpu().clone()
+        if isinstance(value, dict):
+            return {k: host_copy(v) for k, v in value.items()}
+        if isinstance(value, list):
+            return [host_copy(v) for v in value]
+        if isinstance(value, tuple):
+            return tuple(host_copy(v) for v in value)
+        return value
+
+    def finite_state_or_raise(step_now: int) -> None:
+        problem = RC.finite_state_problem(named.items(), ema.shadow if ema is not None else None, step_now)
+        if problem:
+            raise RuntimeError(problem)
+
     def save(step_now: int) -> None:
+        nonlocal last_checkpoint_sha256
         path = a.out / f"checkpoint_{step_now:06d}.pt"
-        if path.exists():
-            return
+        problem = RC.existing_checkpoint_problem(path, step_now)
+        if problem:
+            raise RuntimeError(problem)
+        finite_state_or_raise(step_now)
         payload = {"schema": T.CHECKPOINT_SCHEMA, "step": step_now, "model": model.state_dict(), "cpe": enc.state_dict(),
                    "cpe_config": enc.cfg.to_json(), "ema": ema.shadow if ema is not None else None,
                    "optimizer": opt.state_dict(), "acq_sampler": sampler, "sampler_order": [], "sampler_pos": 0,
@@ -687,14 +735,31 @@ def main(argv=None) -> int:
                    "rng_cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
                    "rng_flow": T.flow_rng_state(model), "config": config, "clip_stats": clip_stats.state(),
                    "parent": parent, "exposure_rows": step_now * a.batch_size}
+        t_copy = time.perf_counter()
+        payload = host_copy(payload)
+        copy_to_host_s = time.perf_counter() - t_copy
         tmp = path.with_name(path.name + ".tmp")
+        t_serialize_write = time.perf_counter()
         torch.save(payload, tmp)
+        serialize_write_s = time.perf_counter() - t_serialize_write
+        t_fsync = time.perf_counter()
         with tmp.open("rb") as f:
             os.fsync(f.fileno())
         os.replace(tmp, path)
         sync_dir(path.parent)
+        fsync_s = time.perf_counter() - t_fsync
+        t_hash = time.perf_counter()
+        checkpoint_sha256 = T.sha256(path)
+        hash_s = time.perf_counter() - t_hash
+        timing = {"step": step_now, "copy_to_host_s": copy_to_host_s, "serialize_write_s": serialize_write_s,
+                  "fsync_s": fsync_s, "hash_s": hash_s, "bytes_written": path.stat().st_size}
+        checkpoint_save_timings.append(timing)
+        last_checkpoint_sha256 = checkpoint_sha256
         write_json(a.out / f"checkpoint_{step_now:06d}.json",
-                   {"step": step_now, "full": str(path), "full_sha256": T.sha256(path), "parent": parent})
+                   {"step": step_now, "full": str(path), "full_sha256": checkpoint_sha256, "parent": parent})
+        with (a.out / "checkpoint_save_telemetry.jsonl").open("a") as f:
+            f.write(json.dumps({"step": step_now, "checkpoint_save": timing}) + "\n")
+        return timing
 
     def evaluate(step_now: int) -> dict:
         done = next((h for h in history if h["step"] == step_now), None)
@@ -783,28 +848,37 @@ def main(argv=None) -> int:
         by_group = O.grad_report(named) if logging else None      # before clipping
         gn_b = float(torch.nn.utils.clip_grad_norm_(backbone, a.clip)) if backbone else 0.0
         gn_e = float(torch.nn.utils.clip_grad_norm_(encoder_params, a.clip))
+        problem = RC.nonfinite_grad_problem(step, gn_b, gn_e)
+        if problem:
+            raise RuntimeError(problem)
         if backbone:
             clip_stats.add("backbone", gn_b)
         clip_stats.add("upb_encoder", gn_e)
         opt.step()
         if ema is not None:
             ema.update(step)
+        save_timing = None
         if logging:
             rec.update({"step": step, "loss": float(loss.detach()), "grad_norm_backbone": gn_b, "grad_norm_encoder": gn_e,
                         "grad_norm_by_group": by_group, "clipping": clip_stats.report(),
                         "elapsed_s": time.time() - t0, "donor_passes": sampler["donor"][2],
                         **({"retain_passes": sampler["retain"][2]} if "retain" in sampler else {}),
                         "replay_passes": {k: v[2] for k, v in sampler.items() if k.startswith("replay")}})
+            if step in save_steps:
+                save_timing = save(step)
+                rec["checkpoint_save"] = save_timing
             with (a.out / "train_telemetry.jsonl").open("a") as f:
                 f.write(json.dumps(rec) + "\n")
-        if step in save_steps:
+        elif step in save_steps:
             save(step)
         if step % a.eval_every == 0 or step == last_step:
             evaluate(step)
 
+    finite_state_or_raise(step)
     result = {"schema": "upb-native-acquisition-result/3", "status": "COMPLETE" if step == a.steps else "STOPPED",
               "steps": step, "scope": a.scope, "elapsed_s": time.time() - t0, "parent": parent, "history": history,
-              "config": config, "last_checkpoint": str(a.out / f"checkpoint_{step:06d}.pt")}
+              "config": config, "last_checkpoint": str(a.out / f"checkpoint_{step:06d}.pt"),
+              "last_checkpoint_sha256": last_checkpoint_sha256, "checkpoint_save_timings": checkpoint_save_timings}
     write_json(a.out / "results.json", result)
     print(json.dumps({"status": result["status"], "scope": a.scope, "steps": step, "last": history[-1] if history else None}, indent=2))
     return 0
