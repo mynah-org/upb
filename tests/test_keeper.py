@@ -505,7 +505,7 @@ def test_linux_a_killed_worker_with_a_living_job_is_never_restarted_beside_it(tm
 
 
 # --- the cron wrapper (third review of 2026-12-13) --------------------------------------------------------------------
-def cron(tmp, *args, break_env=False, queue=None):
+def cron(tmp, *args, break_env=False, py_exit=0):
     """keeper_cron.sh in a copy of the checkout's standalone/ with a configuration pointing at a temporary runtime, a
     python that records its arguments instead of running the keeper, and its own TMPDIR for the fallback log."""
     co = tmp / "checkout"
@@ -514,12 +514,13 @@ def cron(tmp, *args, break_env=False, queue=None):
         for f in ("keeper_cron.sh", "env.sh"):
             (co / "standalone" / f).write_text((ROOT / "standalone" / f).read_text())
         rt = tmp / "rt"; (rt / "worker" / "standalone").mkdir(parents=True); (rt / "worker" / "other").mkdir()
-        fakepy = tmp / "fakepy"; fakepy.write_text('#!/bin/sh\necho "$(date -u +%FT%TZ) healthy: ARGS $*"\n'); fakepy.chmod(0o755)
+        fakepy = tmp / "fakepy"; fakepy.write_text('#!/bin/sh\necho "$(date -u +%FT%TZ) healthy: ARGS $* CWD $(pwd)"\nexit $(cat "$0.exit" 2>/dev/null || echo 0)\n'); fakepy.chmod(0o755)
         (co / "config" / "local.env").write_text("\n".join(f"{k}={v}" for k, v in {
             "UPB_PY": fakepy, "UPB_RUNTIME": rt, "UPB_FOUNDATION": rt, "UPB_HF_HOME": rt, "UPB_POCKET_ROOT": rt, "UPB_PHONEME_ROOT": rt,
             "UPB_STAGE": rt, "UPB_STIT_HISTORICAL": rt, "UPB_MIN_FREE_GB": 0}.items()) + "\n")
     if break_env:
         (co / "config" / "local.env").unlink()
+    (tmp / "fakepy.exit").write_text(str(py_exit))
     fb = tmp / "fallback"; fb.mkdir(exist_ok=True)
     before = sorted(p.name for p in co.rglob("*"))
     r = subprocess.run(["/bin/bash", str(co / "standalone" / "keeper_cron.sh"), *args], capture_output=True, text=True, cwd=str(tmp),
@@ -534,6 +535,19 @@ def test_cron_wrapper_runs_the_keeper_with_the_runtime_paths_and_writes_nothing_
     assert r.returncode == 0 and r.stdout == "" and r.stderr == "" and fb == []
     line = (log / "standalone" / "keeper_cron.log").read_text()
     assert "--queue" in line and "/queues/standalone.json" in line and "--name standalone" in line and "--machine-stop" in line and "--dry-run" not in line
+    assert line.rstrip().endswith("CWD " + str((tmp_path / "checkout").resolve()))          # the keeper runs from the checkout
+
+
+@pytest.mark.parametrize("rc", [1, 2, 127])
+def test_cron_wrapper_is_not_silent_when_the_keeper_cannot_run(tmp_path, rc):
+    """The keeper exits 0 whenever it reaches a decision. Any other exit (no python, an import error after a bad pull,
+    no queue file) used to leave an undated line in the round log and nothing else: nobody learned the keeper was dead."""
+    r, log, fb = cron(tmp_path, py_exit=rc)
+    assert r.returncode == 1 and len(fb) == 1
+    text = fb[0].read_text()
+    assert "attention:" in text and f"exit {rc}" in text and "keeper_cron.log" in text
+    r, log, fb = cron(tmp_path, py_exit=0)                      # and a later good round does not add to the fallback log
+    assert r.returncode == 0 and fb[0].read_text() == text
 
 
 def test_cron_wrapper_takes_dry_run_in_any_position_and_one_name(tmp_path):
@@ -541,11 +555,11 @@ def test_cron_wrapper_takes_dry_run_in_any_position_and_one_name(tmp_path):
         r, log, fb = cron(tmp_path, *args)
         name = "other" if "other" in args else "standalone"
         assert r.returncode == 0 and fb == [], (args, r.stderr)
-        assert (log / name / "keeper_cron.log").read_text().splitlines()[-1].endswith("--dry-run"), args
+        assert " --dry-run CWD " in (log / name / "keeper_cron.log").read_text().splitlines()[-1], args
 
 
 def test_cron_wrapper_refuses_what_it_does_not_understand_and_says_so_outside_the_checkout(tmp_path):
-    for args in (("--dryrun",), ("a", "b"), ("--dry-run", "x/y"), ("missing_queue",)):
+    for args in (("--dryrun",), ("a", "b"), ("--dry-run", "x/y"), ("missing_queue",), ("",), (".",), ("..",), ("a.b",)):
         r, log, fb = cron(tmp_path, *args)
         assert r.returncode == 1 and len(fb) == 1 and "attention:" in fb[0].read_text(), (args, r.stdout, r.stderr)
         assert not (log / "standalone" / "keeper_cron.log").exists()

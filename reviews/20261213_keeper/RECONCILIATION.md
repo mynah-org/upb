@@ -16,3 +16,24 @@ no gap between rounds, no undated line or traceback, no fallback log, no `attent
 worker ran and no `healthy` while none ran, no two consecutive `wait`, no `idle` with an admissible entry pending,
 no `keeper_state.json` or `KEEPER_ATTENTION` written during the dry run. The round-3 corrections of the wrapper
 have NOT been reviewed in turn: a focused look at `keeper_cron.sh` and its three tests is owed before the switch.
+
+## Round 4 (13 December, morning): the corrected cron wrapper and the dry-run night, before live use
+`PROMPT_FOURTH.md`, `NEON_FOURTH.md` (Neon, effort high). Dry-run night on both workers: 57 rounds each without a
+gap, `healthy` while the worker ran, `idle` after its 8-hour limit with an empty queue; no undated line, no
+traceback, no fallback log, no `attention`, no state file. Verdict: **GO LIVE WITH CONDITIONS**.
+| finding | class | what was done |
+|---|---|---|
+| the wrapper ignored the keeper's exit status: a keeper that could not run (no python, import error after a pull, no queue file, unwritable log) was silent | CONFIRMED NEW | any non-zero exit writes the fallback log and exits 1; test with exits 1, 2, 127 (fails on the old wrapper, 3 of 3) |
+| the worker's pane did not load `env.sh`: under an existing tmux server, or one started by cron, it would not have the launcher's exports and might not run bash | CONFIRMED NEW (not exercised by any run so far: every worker was started by hand from a login shell) | the pane command loads `env.sh` itself under `/bin/bash` |
+| a dot in the queue name (tmux reads `window.pane`) | CONFIRMED NEW (no such queue exists) | refused; tests |
+| wrapper tests never asserted the working directory, had an unused parameter | CONFIRMED NEW | asserted; removed |
+| `env.sh` does not check the status of sourcing `local.env` | ALREADY KNOWN, low | unchanged |
+| the dry run did not exercise the START path (the queue was empty when the workers expired) | CONFIRMED | closed only by the supervised handoff below |
+| live must run from the live checkout, not from the validation copy (it would restart the worker on frozen code) | CONFIRMED NEW | the crontab line moves to the live checkout |
+**Conditions for dropping `--dry-run`, in order:** (1) this commit on both workers, `tests/test_keeper.py` there
+(the three Linux tests not skipped); (2) the crontab line points at the live checkout, still `--dry-run`, one clean
+round; lingering / `KillUserProcesses` checked; (3) `--dry-run` dropped before the natural expiry of the workers
+started by hand at 06:53 UTC (about 14:53 UTC), with entries pending past it; (4) watched: the round after expiry
+logs `start`, the state files are written, the session and the GPU job are alive two minutes after cron exits, the
+next round logs `healthy`, no `KEEPER_ATTENTION`, no fallback log, checkout unchanged. Until (4) has passed on a
+worker the keeper is not left unattended there. Stop at any time: `touch <runtime>/KEEPER_STOP`.
