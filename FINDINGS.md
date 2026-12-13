@@ -161,6 +161,30 @@ the anchor has not been read through the same generation path. No promotion rest
   direction of the strength trade-off; the front normalisation is not the operative step (same cosine before and
   after), and the seed that lost its base is not distinguishable from the two that kept it. Not acoustics.
 
+## Identifiability, feature interactions and host diversity (13 December 2026, night; details, tables and scripts: `PLAN.md` 13.1-13.12, `reviews/20261213_research/`)
+Everything here comes from existing weights, texts and audio; no training was run. Signal measures are crude
+(spectral centres and band shares in fixed windows); "four seeds" = the block-C1 arms `PXZS1-4`.
+**RESULTS**
+| finding | class and scope |
+|---|---|
+| Both encoders are near-additive maps of the articulatory features (hybrid: interaction residual 4 % of the core; a left-out phone predicted from the others with cosine 0.992; flat: 0.976) and one-feature neighbours are well apart (cosine 0.79 / 0.73) | MEASURED on the two parents' weights |
+| The encoder input is the same in the four seeds to two decimals, while the acoustics of the held-out phone differ two- to fourfold: what differs is the backbone's response | MEASURED (weights + signal measures) |
+| Held-out zˤ: decoded as its base z (110-117 of 150), not as the trained neighbour ðˤ; switching the modifier on moves the following vowel's spectral centre by −158 to −206 Hz, to the value of real emphatics (874 Hz real; 870-897 generated), smoothly with strength, saturating at the trained strength; voicing unchanged | MEASURED on existing audio, four seeds; EXPLORATORY as a claim (no codec round trip of the instruments, no listener) |
+| Above the trained strength the held-out host loses its base (sibilance collapses; 4-36 of 150 decoded as z at 1.5) while the trained host ðˤ changes smoothly and keeps its base | MEASURED (recogniser and signal measures); ðˤ: 27 tokens per seed |
+| On the consonant the model moves a sibilant more than real speech does (−427 to −954 Hz against −178 Hz real), by about what it applies to the trained non-sibilant host | MEASURED, between-sentence comparison for the real value |
+| In the anchor's design every pair of consonant feature values is carried mostly by ONE dominant phone (effective number of hosts 1.0-1.8); by the strict criterion no consonant is a valid held-out cell, 20 vowels are | VERIFIED count on the training texts |
+| The emphatic + sibilant pair was absent from block C1's training; for the zero-shot panel's unseen phones the absent pairs are listed per phone | VERIFIED count; its use as a predictor is a hypothesis |
+| Trained consonant contrasts (voicing, manner, sibilance, velar / uvular) are separated in generated speech at least as well as in the panel's real recordings; no tested contrast loses separability through the codec round trip | MEASURED with crude measures; NOT informative for stops, which these measures barely separate on raw speech |
+**HYPOTHESES (each with its test in `PLAN.md` 13.9)**
+- A feature is learned as a host-independent causal effect only if the training design shows it varying independently of the other features (several hosts of comparable weight, several languages) and the objective or the interface penalises the confounded solution. Selection of languages, choice of held-out phones, encoder format and loss are four handles on this one condition.
+- The collapse of the held-out host is due to (a) a confound learned by the backbone (emphatic seen only on non-sibilants) or (b) a pull towards the dominant trained emphatic host, with (c) dilution of the base by the fixed-norm format as an amplifier. The amended geodesic test separates (a, b) from (c); the arms `I9` and `I9-bal` separate "an invariance term is needed" from "balanced hosts suffice". Both arms are PROPOSALS awaiting the owner's decision.
+- Coverage of feature-value pairs (and triples), with balanced hosts, predicts which unseen phones compose: a NECESSARY condition at most.
+**LIMITS**
+- One feature (emphasis), one language (Kabyle), one recipe, four seeds; the feature spreads onto the vowel — nothing here concerns a feature realised inside a fast segment (stop voicing, place), which is the mission's hard case.
+- The recogniser and the probe are fragile on generated and codec audio (the sˤ probe fails on real speech; q's recall collapses on round-tripped audio although the signal measures do not move): every count from them is EXPLORATORY until an instrument passes a real-speech and codec validity gate.
+- No listener has heard any of it.
+**CORRECTED OR WITHDRAWN the same night**: "the averaged weights lag by 1,000 steps" (the decay is ramped: `upbn/train.py`); "q tested composition" (q was supervised; its low acquisition count is itself doubtful); "block C1's sˤ counts" (invalid probe); "the cliff proves the non-sibilant confound" (the dominant-host alternative is open); symbol coverage and a single leverage number as selection criteria; the first stop-forensics verdict (`reviews/20261214_measures/EVALUATION.md`).
+
 ## What "validated" means today (do not overstate)
 VALIDATED: modifier MARKING of held-out emphatic sibilants by the hybrid design (three seeds, two parents for zˤ),
 with a causal account of the mark. Marking is NOT a realised phoneme: with the base required, one seed of three is
