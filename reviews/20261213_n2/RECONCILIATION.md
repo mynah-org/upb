@@ -22,3 +22,18 @@ inlined (`NEON.md`, verdict NO-GO as written); Muse through OpenCode in the enfo
 | M, N: predictions (ii), (iii) of version 1 could not fail | CONFIRMED NEW | rewritten with disjoint bands |
 | N6: hold every generation until 14.1 is read | PARTIALLY CORRECT | both outcomes of 14.1 prescribe EMA readouts, and the entries sit behind the diagnostic's own generations in the same queues; the generation entries are queued with their training (so that no GPU waits for the coordinator), the first EMA results of 14.1 are checked before the first of them starts, and they are removed if the EMA path is found broken |
 | M: targeted-draw control (M2), plain held-out composition | ALREADY KNOWN | owed; M2 with trainer revision 7 |
+
+## Verification of version 2 (Muse, fresh session, commit `12875a8`; `PROMPT_VERIFY_V2.md`, `MUSE_VERIFY_V2.md`): GO WITH FIXES
+Every blocker of the two reviews found resolved or honestly recorded; the specifications checked against the
+trainer and the runner (no option differs from the partners except steps and saves; saving and the step count
+touch neither the random stream nor the schedules; the exclusion parses as three segments and removes long forms).
+| fix asked | what was done |
+|---|---|
+| F1 a formal hold of the generations on the verdict of 14.1 | NOT added, with the reason: a dependency on the diagnostic's entries would block the GPUs on any single failed panel, both outcomes of 14.1 prescribe EMA readouts, and each generation step fails by itself if the evaluator does not record EMA weights; raw additions follow the readout |
+| F2 the control row `B` has no source | stated in section 16: the existing raw readout of `B` (joint 5), an evaluator control |
+| F3 `retains` in the plan contradicts rule 5 | removed: only `TWIN_DAMAGED` / `INCONCLUSIVE` bind `A0B0` |
+| F4 step 2,000 needs the sˤ panel; arm names only in the plan | stated in section 16 |
+| F5 rule 2 undefined in one branch; the plateau clause named no tool | UNDECIDED branch written; the plateau clause removed (the block states no plateau) |
+| F6 `A0B0` without seed and worker; prediction (viii) mixed a label and a count | seed, worker and parent written; prediction by rule 5 |
+| F7 scored denominator; anchor rows as arms | wording aligned; anchor rows are table references |
+| F8 the EMA window grows with the step | stated under "what does not follow", with the raw readout at 4,000 if the curve moves |

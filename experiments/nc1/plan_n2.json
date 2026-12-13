@@ -1,5 +1,5 @@
 {
- "note": "Block N2 (docs/SUPERVISED_TRACK.md section 16, version 2). One joint capability: the pharyngealised z. Gates: coverage 0.9; plain z judged marked at most 5 of 24 (the anchor's own level on this panel); plain z decoded z at least 20 of 24 (the bar of section 13.1). Control arm: B (trained Kabyle rows without the pharyngealised consonants).",
+ "note": "Block N2 (docs/SUPERVISED_TRACK.md section 16, version 2). One joint capability: the pharyngealised z. Gates: coverage 0.9; plain z judged marked at most 5 of 24 (the anchor's own level on this panel); plain z decoded z at least 20 of 24 (the bar of section 13.1). Control arm: B (trained Kabyle rows without the pharyngealised consonants). The anchor's rows are table references, not arms. A0B0's retention label is rule 5 of section 16 (against its own start, paired); the tool binds it only through TWIN_DAMAGED / INCONCLUSIVE.",
  "capabilities": {
   "A": {
    "table": "zx",
@@ -14,8 +14,6 @@
   }
  },
  "arms": {
-  "G1-RAW": {},
-  "G1-EMA": {},
   "K0-EMA": {
    "has": [
     "A"
@@ -74,14 +72,12 @@
   "A0B01k-EMA": {
    "has": [
     "A"
-   ],
-   "retains": "A"
+   ]
   },
   "A0B0-EMA": {
    "has": [
     "A"
-   ],
-   "retains": "A"
+   ]
   }
  }
 }

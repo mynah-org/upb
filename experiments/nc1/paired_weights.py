@@ -4,20 +4,26 @@ per-token identity exports (experiments/r9/next/identity_extract.py). docs/SUPER
 
 usage: paired_weights.py OUT.json CONTRAST[,CONTRAST...] ARM=RAW.jsonl:EMA.jsonl [...] [--only-files LIST.txt]
   CONTRAST  target|twin[|identity]   as experiments/r9/next/joint_table.py (the outcomes are that tool's).
-Tokens are paired by (filename, position j, symbol). Per arm and contrast, three binary outcomes:
+Tokens are paired by (filename, position j, symbol). Per arm and contrast, five binary outcomes:
   joint         target token judged marked by the probe AND decoded as the identity symbol
+  marked        target token judged marked by the probe (the probe alone: "judged as the marked segment")
+  identity      target token decoded as the identity symbol (the decode alone; read on every decoded target token)
   twin_marked   twin token judged marked (the false alarm)
   twin_kept     twin token decoded as the twin
 For each: the count on both sides over the PAIRED tokens, the discordant counts (first only / second only), the
-exact two-sided McNemar p; tokens present on one side only are counted, not tested. Across arms, per contrast and
-outcome: pooled discordant counts with their p, and the sign pattern of the arms. Nothing is decided here: the
-reading rules are in the pre-registration."""
+exact two-sided McNemar p; tokens present on one side only are counted, not tested (a token that one side failed
+to decode or score is therefore NOT counted as a failure of that side: the unpaired counts are part of the
+reading). Across arms, per contrast and outcome: pooled discordant counts with their p, and the sign pattern of
+the arms (tokens of one utterance, and the arms of one panel, are not independent: the pooled p is as the
+pre-registration defines it, not a corrected one). Nothing is decided here: the rules are in the pre-registration.
+Exit status: 0; 4 when an arm has NO paired token for a contrast (the pair is unusable: wrong files or an empty
+side) — the output is still written; 6 when the output exists; a duplicated token or arm name is an error."""
 import json
 import os
 import sys
 from math import comb
 
-OUTCOMES = ("joint", "twin_marked", "twin_kept")
+OUTCOMES = ("joint", "marked", "identity", "twin_marked", "twin_kept")
 
 
 def _mcnemar_local(b, c):
@@ -53,15 +59,23 @@ def outcomes(rows, target, twin, ident):
         if r.get("decode_op") is None:
             continue
         s = str(r.get("sym", "")).replace("ː", "")
-        key = (str(r.get("filename")), r.get("j"), s)
+        if s not in (target, twin):
+            continue
+        if r.get("filename") is None or r.get("j") is None:
+            raise SystemExit(f"a token of {s!r} has no filename or position: {r}")
+        key = (str(r["filename"]), r["j"], s)
+        if key in out:
+            raise SystemExit(f"token {key} occurs twice in one export (several seeds or conditions in one file?)")
         score = (r.get("scores") or {}).get(pair)
-        if s == target and score is not None:
-            out[key] = {"joint": score > 0 and dec(r) == ident}
-        elif s == twin:
+        if s == target:
+            o = {"identity": dec(r) == ident}
+            if score is not None:
+                o.update(marked=score > 0, joint=score > 0 and dec(r) == ident)
+        else:
             o = {"twin_kept": dec(r) == twin}
             if score is not None:
                 o["twin_marked"] = score > 0
-            out[key] = o
+        out[key] = o
     return out
 
 
@@ -93,10 +107,13 @@ def main(argv):
     out, contrasts = argv[0], [c.split("|") for c in argv[1].split(",")]
     if os.path.exists(out):
         print(f"{out} exists", file=sys.stderr); return 6
-    res = {"schema": "upb-paired-weights/1", "mcnemar": MCNEMAR, "only_files": None if only is None else len(only), "arms": {}, "across_arms": {}}
+    res = {"schema": "upb-paired-weights/2", "mcnemar": MCNEMAR, "only_files": None if only is None else len(only), "arms": {}, "across_arms": {}}
+    unusable = []
     for spec in argv[2:]:
         name, files = spec.split("=", 1)
         first, second = files.split(":", 1)
+        if name in res["arms"]:
+            raise SystemExit(f"arm {name} given twice")
         ra, rb = load(first, only), load(second, only)
         res["arms"][name] = {}
         for c in contrasts:
@@ -104,6 +121,9 @@ def main(argv):
             r = res["arms"][name]["|".join(c)] = compare(outcomes(ra, target, twin, ident), outcomes(rb, target, twin, ident))
             for o in OUTCOMES:
                 v = r[o]
+                if o in ("joint", "twin_kept") and not v["paired"]:
+                    unusable.append(f"{name} {target}|{twin} {o}")
+                    print(f"{name:12} {target}|{twin:3} {o:12} NO PAIRED TOKEN (first side {v['unpaired_first']}, second side {v['unpaired_second']})")
                 if v["paired"]:
                     print(f"{name:12} {target}|{twin:3} {o:12} paired {v['paired']:4}  first {v['first']:4}  second {v['second']:4}  discordant {v['first_only']:3} / {v['second_only']:3}  p {v['p']:.4f}"
                           + (f"  unpaired {v['unpaired_first']} / {v['unpaired_second']}" if v["unpaired_first"] or v["unpaired_second"] else ""))
@@ -115,11 +135,12 @@ def main(argv):
                 continue
             b, cc = sum(v["first_only"] for v in vs), sum(v["second_only"] for v in vs)
             up, down = sum(v["second"] > v["first"] for v in vs), sum(v["second"] < v["first"] for v in vs)
-            res["across_arms"][cn][o] = {"arms": len(vs), "pooled_first_only": b, "pooled_second_only": cc, "pooled_p": mcnemar_exact(b, cc), "arms_second_higher": up, "arms_second_lower": down, "sign_p": sign_p(up, down)}
+            res["across_arms"][cn][o] = {"arms": len(vs), "all_arms_second_higher": up == len(vs), "all_arms_second_lower": down == len(vs), "pooled_first_only": b, "pooled_second_only": cc, "pooled_p": mcnemar_exact(b, cc), "arms_second_higher": up, "arms_second_lower": down, "sign_p": sign_p(up, down)}
             print(f"ACROSS {len(vs)} arms {cn:8} {o:12} pooled discordant {b} / {cc}  p {mcnemar_exact(b, cc):.4f}  second higher in {up}, lower in {down}  sign p {sign_p(up, down):.4f}")
+    res["unusable_pairs"] = unusable
     with open(out, "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
-    return 0
+    return 4 if unusable else 0
 
 
 if __name__ == "__main__":
