@@ -1,0 +1,15 @@
+UPB G1 experimental preview v0.2.0-preview.1 — model weights (model.safetensors, cpe_config.json, model.yaml)
+
+Licence: Creative Commons Attribution 4.0 International (SPDX: CC-BY-4.0).
+Legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+These weights are a derivative of the Kyutai Pocket TTS English 24-layer foundation
+(https://huggingface.co/kyutai/pocket-tts, CC BY 4.0), trained further on Multilingual LibriSpeech (CC BY 4.0),
+FLEURS (CC BY 4.0) and Common Voice 17 (CC0). Attribution and the changes made: README.md, DATA_LICENCES.md.
+
+The foundation's prohibited-use terms apply to this derivative: no voice impersonation or cloning without explicit
+and lawful consent; no misinformation or deception, including presenting generated audio as a genuine recording of
+a real person or event; no unlawful, harmful, harassing, hateful or privacy-invasive content.
+
+The source code in this directory (inference/, upbn/) is under the MIT licence of the UPB repository.
+The sample voices (samples/voices/) are CC0 voice donations of kyutai/tts-voices.

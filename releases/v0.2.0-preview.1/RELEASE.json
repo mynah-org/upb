@@ -92,8 +92,8 @@
  "capability_matrix": "docs/MODEL_CAPABILITY.md",
  "regression_results": "docs/MODEL_CAPABILITY.md section 2 (against the real-speech floor) and section 4.1 (matched panel against Mixed23 and generation 0, 2026-12-12: not worse on it, cs, en, sw; hi, xh, yo, rw uncalibrated; stopping worse on yo)",
  "blocking_before_publication": [
-  "the owner's listening of the 22 samples (no human has listened yet)",
-  "the owner's choice of the weights' licence, and the LICENSE file",
+  "the owner's listening of the samples and of the five suspected incomplete generations (listening pack)",
+  "clean-environment install and inference smoke recorded",
   "the owner's explicit approval of the exact files (SHA256SUMS of the last staging run)"
  ],
  "standalone_inference": {
@@ -171,7 +171,7 @@
   "note": "12 held-out sentences x 2 seeds per language, one recogniser, no human listening; yo: 7 of 24 generations at the length cap"
  },
  "license": {
-  "weights": "OWNER'S DECISION BEFORE UPLOAD (proposed: cc-by-4.0)",
+  "weights": "cc-by-4.0 (owner's decision 2026-12-13; LICENSE)",
   "foundation": "cc-by-4.0, kyutai/pocket-tts, with its prohibited-use terms (repeated in the card)",
   "code": "MIT",
   "data": "DATA_LICENCES.md"
@@ -182,5 +182,7 @@
   "common_voice_17_by_file_name": 2583,
   "multilingual_librispeech_by_file_name": 1208,
   "unidentified": 0
- }
+ },
+ "eos_default": "threshold -1, countdown 1, cap 240 frames: the original configuration, unchanged",
+ "anchor_policy": "G1 (W2-HYBRID step 8,000, sha256 0eedf70c…29e5) is an immutable release and evolution anchor: never reduced, never overwritten; later generations fork from it or from a promoted successor"
 }

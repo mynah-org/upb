@@ -1,4 +1,11 @@
-# UPB G1 — experimental preview `v0.2.0-preview.1` (CANDIDATE CARD — NOT PUBLISHED until the owner approves the exact files)
+---
+license: cc-by-4.0
+language: [cs, en, it, sw]
+pipeline_tag: text-to-speech
+base_model: kyutai/pocket-tts
+tags: [ipa, phonetic, experimental]
+---
+# UPB G1 — experimental preview `v0.2.0-preview.1` (release candidate; not published until the owner approves the exact files)
 
 > Prepared 2026-12-12, revised 2026-12-13 after two independent reviews. Each number below says which file and
 > which code it was measured with; they are not all the same run. What was not measured is listed.
@@ -9,6 +16,14 @@
   and a new place of articulation is not composed. Those experiments use separate checkpoints, not this one.
 - **No human listening score exists.** Every quality statement here is an automatic phone recogniser's. Listen to
   `samples/` before relying on anything.
+- **What the automatic evaluation cannot tell.** A phone recogniser's error rate does not measure naturalness,
+  prosody, voice similarity or artefacts; it was trained on real speech and can read synthetic speech more easily
+  than real speech (an error below the floor is not "better than human"); it is one model, on 12 sentences per
+  language from the same corpora as the training data; for three of the seven languages its own error on real
+  speech is too high to judge anything. Trailing-silence and completeness figures are level-based estimates.
+- **Data provenance, what was and was not checked**: 7,621 FLEURS rows were looked up one by one in the corpus's
+  metadata; the 2,583 Common Voice and 1,208 Multilingual LibriSpeech rows were identified by their file-name
+  convention only, not looked up in those corpora's metadata (`DATA_LICENCES.md`).
 - **Input is IPA**, in the segment inventory of the UPB feature schema v3 (NFC, `ɡ` not `g`, tie bars and length
   marks as in the examples). There is no text front end. A symbol the parser does not know is generated from an
   "unknown" feature and COUNTED in the generation's record (`unknown_symbols`, a warning on the command line;
@@ -138,8 +153,8 @@ generated audio as a genuine recording of a real person or event), or unlawful, 
 privacy-invasive content.
 
 ## Licences and attribution
-- **Weights: [OWNER'S DECISION before upload — proposed CC BY 4.0, as the foundation and the earlier releases of
-  this line].**
+- **Weights: CC BY 4.0** (`LICENSE`; owner's decision of 2026-12-13), as the foundation and the earlier releases
+  of this line; every training corpus is CC BY 4.0 or CC0.
 - Foundation: Kyutai, `kyutai/pocket-tts` (https://huggingface.co/kyutai/pocket-tts), CC BY 4.0, with the
   prohibited-use terms above. Changes made: the backbone was trained further, together with a new phonetic
   encoder, on the data below; the codec is unchanged and is not redistributed here.
@@ -147,5 +162,5 @@ privacy-invasive content.
   https://huggingface.co/datasets/google/fleurs, CC BY 4.0) — 7,621 rows, each checked against the corpus's
   metadata; Multilingual LibriSpeech (Pratap et al. 2020, https://www.openslr.org/94, CC BY 4.0) — 1,208 Italian
   rows, by file name; Common Voice 17 (Mozilla, CC0) — 2,583 rows, by file name.
-- Sample voices: `kyutai/tts-voices`, voice donations (CC0). Code in this directory: MIT.
+- Sample voices: `kyutai/tts-voices`, voice donations (CC0). Code in this directory: MIT (the UPB repository's licence).
 - CC BY 4.0: https://creativecommons.org/licenses/by/4.0/ . None of the parties above endorses this model.
