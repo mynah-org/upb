@@ -761,6 +761,26 @@ from the block's table: `A0`'s EMA at step 2,000 — checkpoint hash equal to it
 block lists them). The second seed `A0b` is being scored (chain `upb-n2b-readout`, worker 1); its second stage
 is admitted by the same rule and is not queued yet.
 
+**Second reading (13:00 UTC; the chain ended `n2.DONE`: every entry passed, every table exists; EMA weights; counts
+from the tables, the block's PAIRED rules 1-3 still need the 2,000-step panels — chain `upb-n2k-readout`).**
+| measure (EMA) | `K0X` 3,000 / 4,000 | `K0Xb` 3,000 / 4,000 | reference |
+|---|---|---|---|
+| q marked AND decoded q (of 434; 433 scored) | 81 / **120** | 93 / **121** | real 261, parent 0; 2,000 steps (`K0L` / `K0Lb`, EMA, 14.1): 61 / 55 |
+| q judged marked | 290 / 327 | 290 / 330 | real 426 |
+| plain k judged q / decoded k (of 73) | 2, 1 / 43, 45 | 0, 0 / 44, 46 | real 0 / 47 |
+| sˤ joint at 4,000 (of 57) | 37 | 39 | **real 39**; parent 8 |
+| parent languages at the cap (of 188) | 16 / 12 | 12 / 10 | anchor EMA 10; `K0L` / `K0Lb` EMA at 2,000: 20 / 9 |
+| Swahili phone error | 0.293 / **0.340** | 0.306 / **0.331** | anchor EMA 0.261 (floor 0.298) |
+| Czech, English, Italian phone error at 4,000 | 0.252, 0.209, 0.190 | 0.220, 0.214, 0.193 | anchor 0.211, 0.206, 0.173 |
+What the counts show (PRELIMINARY, unpaired): q keeps rising from 3,000 to 4,000 steps in both seeds (about +30 to
++40 tokens) and is still under half of real speech; sˤ reaches the level of real recordings at 4,000; stopping on
+the parent languages is not worse at 4,000 than the anchor's on these weights. **A retention cost appears with
+steps: Swahili's error rises by 0.07-0.08 over the anchor at 4,000 steps in BOTH seeds (above the 0.05 margin used
+elsewhere), about 0.03-0.045 at 3,000; Czech +0.04 in one seed.** The replay pool is fixed at 3,000 rows while
+the steps double: a longer run re-reads the same replay. For a consolidated generation this argues for 3,000
+rather than 4,000 steps OR a larger replay share — to be decided on the paired tables and on the French curve, not
+on this reading. The paired parent-language table against the anchor (`paired_recognition.py`) is OWED.
+
 ### 16.2 Block N2, amendment: a third seed of the curve (PRE-REGISTERED 13 December, after the first reading 16.1 of the zˤ panel on EMA and before q, stopping, sˤ and the paired rules are read; nothing of it exists)
 **Why.** 16.1 is the first two-seed pass of plain supervision on the emphatic (both seeds ACQUIRED at 3,000 and
 4,000 steps on EMA), and the 2,000-step reading changed with the weights and split by seed (86 / 101, section
