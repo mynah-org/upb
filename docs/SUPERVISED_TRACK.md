@@ -692,3 +692,50 @@ step (about 220 steps at 2,000, 450 at 4,000: the decay depends on the step only
 weights mixes exposure with the length of the average — a raw readout at 4,000 is added if the curve moves.
 **Stopping rule of the block:** a failed gate, launcher refusal or budget refusal stops that arm only; nothing is
 re-queued with changed options without a new entry in this section.
+
+## 17. Block F2: the French learning curve at three hours, 4,000 steps, two seeds (PRE-REGISTERED 2026-12-13, before any of its entries is queued; no French readout at more than 1,000 steps exists)
+**Why this, now.** A consolidated generation (G2) trains Kabyle and French in ONE run. Kabyle needs steps: plain
+supervision marks the emphatics far better at 2,000 than at 1,000 (`K0L` against `K0`). French, with ONE hour, was
+acquired at 500 steps and was WORSE at 1,000 in all four one-hour arms (`FINDINGS.md`). Nothing says what French
+does at 2,000-4,000 steps, nor whether three hours behave like one. The step count of G2 cannot be chosen without
+it. This block is the French counterpart of block N2 (section 16), with the same structure.
+**Arms** (no new code; `FR3`'s recipe exactly — anchor W2-HYBRID EMA, `--scope joint --max-donor-rows 100000
+--max-replay-rows 3000 --flow-batch-multiplier 4 --twin-weight 0 --parent-weights ema`, stage `R6P`, donor `R3`
+= 722 rows, 2.92 h, 72 readers, licence receipt recorded — with `--steps 4000 --save-every
+500,1000,2000,3000,4000`): `FX3` (seed 20261209: the seed of `FR3`, so its first 1,000 steps repeat `FR3`) and
+`FX3b` (seed 20261210). 4,000 steps draw 16,000 French rows: about 22 passes over the three hours (one hour at
+1,000 steps: 17 passes — the same order of exposure per row is reached near step 3,000).
+**Generations** (pinned evaluator; RAW weights primary, as in the French round): the French panel (100 held-out
+sentences × seeds 11 and 29) at 500, 1,000, 2,000 and 4,000 steps; on EMA at 2,000 and 4,000; the parent-language
+panel at 2,000 and 4,000 (raw) and at 4,000 (EMA). Step 3,000 is kept for a later reading and is not generated
+now. Specification `reviews/20261213_night/specs/spec_w1_f2.json` (20 entries, 5.3 GPU-hours as estimated;
+generations have taken a third to a half of their estimates today).
+**Measurements**: French phone error rate against the recogniser's real-speech floor on the same 100 recordings
+(0.178; calibrated: rule 1 of section 11 holds); differences between steps PAIRED by sentence and seed (STIT
+paired interval); per calibrated parent language (cs, en, it, sw) the error against the anchor's; the three stop
+numbers of section 14.2c per panel and seed (generations at the cap, trailing non-speech after a normal stop,
+share at a seed-shared frame). Every generation enters a table only if its entry is VERIFIED by the execution
+audit.
+**Rules** (both seeds must agree for a verdict; otherwise "seed-split", reported as such):
+1. **Rerun check first**: `FX3` at 500 and 1,000 steps against `FR3` at the same steps (same seed, same recipe).
+   They are NOT expected to be bitwise equal (a same-seed rerun differed for Kabyle); if the French error differs
+   by more than 0.03 at either step, the run-to-run spread is that large and rules 2-3 use 0.05 instead of 0.03.
+2. **French across steps.** SUSTAINED: the error at 2,000 AND at 4,000 is within 0.05 of the floor. DEGRADES: the
+   error at 4,000 is above the arm's own lowest earlier value by at least 0.03 with a paired interval excluding
+   zero. Both can hold (degrading but still at the floor): then both are stated.
+3. **Parents across steps.** RETAINED at a step: no calibrated parent language worse than the anchor's EMA panel
+   of 13 December by more than 0.05, and at most 4 more generations at the cap than the anchor's raw panel (34 of
+   188) on raw weights. The EMA line is reported beside it and decides nothing here (section 14.2 is open).
+4. **What it decides for G2** (written now): SUSTAINED and RETAINED at 2,000 → a consolidated run of 2,000 steps
+   with three French hours is admissible on these two counts. SUSTAINED at 2,000 but not at 4,000, or parents
+   lost at 4,000 → G2 stays at 2,000 and the 4,000-step Kabyle result is not a reason to go further. NOT
+   SUSTAINED at 2,000 → the languages need different exposure: the next block designs a schedule (French rows
+   capped per step or added late), not a longer joint run.
+**What it is not**: one language, one data draw, two seeds, one recogniser; no listening; French trained ALONE
+with replay — the joint run with Kabyle can differ. It promotes nothing and no French checkpoint becomes a
+release candidate (`docs/RELEASE_PROCESS.md`).
+**Predictions, before any file exists**: (i) `FX3` reproduces `FR3` within 0.03; (ii) with three hours the error
+at 1,000 is NOT worse than at 500 by 0.03 (the one-hour arms were), and French is SUSTAINED at 2,000; (iii) at
+4,000 French degrades slightly (0.01-0.04) and stays within 0.05 of the floor; (iv) parents are retained on
+error at both steps, and stopping on raw weights is worse at 4,000 than at 2,000; (v) the share of generations at
+a seed-shared frame does not fall below the anchor's 0.32.

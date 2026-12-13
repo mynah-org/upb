@@ -285,6 +285,21 @@ and keeps the base BETTER (decoded z ≥ 110 in both seeds — no seed loses the
 rises by at least 15 tokens in both seeds and decoded z stays ≥ 95 (the twin arms lost the base there);
 (vi) L ≥ 40 in both seeds: the marking comes through the modifier lane, not from the context.
 
+### Block C1, amendment of 13 December: third and fourth seed queued before any C1 outcome is read
+The outcome rules above name "a third seed before anything else" for outcome C2, which is also the outcome
+predicted. Every earlier holdout result of this track turned on ONE seed (twin seed 2 lost the base). So the third
+and fourth seed are queued now, before `PXZS1` / `PXZS2` are read, on worker 2: `PXZS3` (seed 20261211) and
+`PXZS4` (seed 20261212) — the specification of `PXZS2` with only the seed and the arm name changed (same anchor,
+rows, exclusion, steps, panels, sweep, evaluator pin; `reviews/20261213_night/specs/spec_w2_c1b.json`, 48 entries,
+5.2 GPU-hours as estimated).
+**How they are read (fixed now).** (1) The two-seed outcome of `PXZS1` / `PXZS2` is stated first, exactly by the
+rules above, and is not revised. (2) The four-seed reading uses the SAME gates and thresholds on the four-seed
+mean, with "neither seed" read as "no seed"; it is reported beside the two-seed outcome. If the two disagree, the
+four-seed reading decides which follow-up is run and the disagreement is stated as the block's seed sensitivity.
+(3) A gate failing in `PXZS3` or `PXZS4` makes the four-seed reading "not readable" for that outcome and leaves
+the two-seed outcome standing. No rule is added and no threshold moves. Prediction: the four seeds agree within
+25 tokens on held-out zˤ joint, and none loses the base (decoded z ≥ 100 of 150 in all four).
+
 ## Probe P2 — is the base linearly recoverable inside the encoder, and does the seed that lost it differ? (CPU; expectations written 2026-12-13 before the first run)
 Tool `experiments/r9/next/encoder_context_probe.py` (readout section 33.1 says why the first probe measured the
 wrong quantity). On the zˤ and sˤ panels' real sentences, with the Kabyle language set, per layer of the encoder:
