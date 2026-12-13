@@ -1,6 +1,6 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-13 07:25 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-ema-*`, then `SA-n2-*`).
+Last update: 2026-12-13 08:00 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-ema-*`, `SA-n2-*`, `SA-mix-*`, `SA-c1-*`).
 
 ## START HERE (any agent: Codex, Neon, another model — the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks), this file, `FINDINGS.md` (what is established, corrected, rejected).
@@ -23,16 +23,23 @@ Last update: 2026-12-13 07:25 UTC (clock of the workers). **Both workers are run
    agent runs on the workers.
 
 ## Running (verify before acting: `python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json` on each worker)
-**13 December, 07:25 UTC: both workers run queued work.** Queue workers were started by hand at 06:53 UTC (they
-end at their 8-hour limit about 14:53 UTC). Budget at 07:21 UTC: 85.1 of 140 GPU-hours used.
-| worker | chain, in queue order | specification, rules |
+**13 December, 08:00 UTC: both workers run queued work** (about 45 entries pending on each). Queue workers were
+started by hand at 06:53 UTC (they end at their 8-hour limit about 14:53 UTC). Budget at 07:21 UTC: 85.1 of 140
+GPU-hours used; the queued chains are estimated at about 19 more (measured times run at about 60 % of the estimates).
+| worker | chains, in queue order | specification, rules |
 |---|---|---|
-| 1 | `SA-ema-*` (25 generations: anchor raw and EMA, `K0Lb`, `K0`, French `FR3` / `FS0` on EMA), then `SA-n2-*`: `K0Xb` (plain, 4,000 steps, seed 2) with its EMA panels | `reviews/20261213_ema/specs/`, `docs/SUPERVISED_TRACK.md` 14.1; `reviews/20261213_n2/specs/`, section 16 (version 2) |
-| 2 | `SA-ema-*` (22 generations: `K0L`, `K0b`, `AB6n`, `K0s`, `B6d` on EMA), then `SA-n2-*`: `K0X` (plain, 4,000 steps, seed 1), `A0` (stage 1 of a fully plain chain) with their EMA panels | the same |
+| 1 | `SA-ema-*` (anchor raw and EMA, `K0Lb`, `K0`, French on EMA) → `SA-n2-*`: `K0Xb` (plain, 4,000 steps, seed 2) + EMA panels → `SA-c1-*`: `PXZS1` (plain joint holdout {zˤ, sˤ}, seed 1) + panels + strength sweep | `reviews/20261213_ema/specs/`, `docs/SUPERVISED_TRACK.md` 14.1 · `reviews/20261213_n2/specs/`, section 16 · `reviews/20261213_trackc/specs/`, `docs/NEXT_CYCLE.md` "Block C1" |
+| 2 | `SA-ema-*` (`K0L`, `K0b`, `AB6n`, `K0s`, `B6d` on EMA) → `SA-n2-*`: `K0X` (4,000 steps, seed 1), `A0` (stage 1 of a plain chain) + EMA panels → `SA-mix-*` (three raw / EMA mixes of `K0L`: section 14.2) → `SA-c1-*`: `PXZS2` (seed 2) | the same |
 
-Worker-side readout, no development machine needed: tmux session `upb-ema-readout` on worker 1
-(`experiments/nc1/readout_ema.sh`) waits for both `SA-ema` chains, scores, and writes the paired tables under
-`~/upb-runtime/exp/nc1/tables/ema_*`; it ends with `logs/ema.DONE` or `logs/ema.FAILED` (reasons inside).
+Worker-side readouts, no development machine needed (tmux sessions on worker 1; each ends with a marker under
+`~/upb-runtime/exp/nc1/logs/`, `<tag>.DONE` or `<tag>.FAILED` with the reasons inside; tables under
+`~/upb-runtime/exp/nc1/tables/`): `upb-ema-readout` (`experiments/nc1/readout_ema.sh`: scoring and the paired
+raw / EMA tables), `upb-n2-readout` and `upb-c1-readout` (`experiments/nc1/readout_arms.sh`: joint tables and
+parent-language recognition of the block's arms). They decide and queue nothing: the verdicts are read from their
+tables by the rules of each block. **Not automated, to be done by whoever reads them:** the CPU weight comparison
+of `K0X` / `K0Xb` at step 2,000 with `K0L` / `K0Lb` and the step-2,000 panels if they differ; the admission of
+`A0B0` (section 16, rule 4); raw panels for block N2 where 14.1 flags a partner; the STIT stop readout of the
+mixes (section 14.2: `experiments/nc1/stit_manifest.py`, then `stit regress`).
 **What happened in the night of 12-13 December, stated plainly:** after the readouts were committed (23:46 UTC)
 NOTHING was queued; both workers reached their 8-hour limit about 05:07 UTC with empty queues and both GPUs were
 idle until 06:53 UTC. No blocker existed: the deployment and the raw-against-EMA step were authorised and were
@@ -57,20 +64,31 @@ to the repository with the EMA readout):** the four one-hour arms are worse at 1
 intervals excluding zero (+0.020 to +0.059 per sentence); three hours are flat (−0.003) but stop worse (8 against
 0 of 200 at the cap); selection against random: no advantage at 500 steps in either seed, an advantage at 1,000
 in the first seed (−0.019) that the second does not repeat (+0.003).
-**Reviews of 13 December** (each with its reconciliation): EMA step and rules `reviews/20261213_ema/`; block N2
-`reviews/20261213_n2/` (version 1 refused by both reviewers and never run; version 2 verified); readout tools
-`reviews/20261213_readout_tools/`; keeper round 4. In progress: the trainer branch (third pass), Track C and the
-front-normalisation hypothesis. A third reviewer channel (an OpenCode model in an enforced read-only workspace) is
-documented in `docs/agent-workflow.md`.
-**Branch `trainer-rev7`** (commit `5aa780c`, pinned to NO stage, nothing runs it): exclusion rewritten on the
-segmenter's canonical form (decomposition, quantity in any position, doubled segments), stop loss logged by class;
-torch tests on a worker and a third review are running. Still owed there: the pin of the data-preparation code,
-the pair-parser tests, a worker smoke.
-**Next, in order**: (1) read the EMA diagnostic by its rules (worker-side tables), add raw panels to block N2 where
-it flags a partner, and get the EMA semantics (fork, continuation, evaluation, export: section 14 item 2) reviewed
-with the result; (2) CPU weight comparison of `K0X` / `K0Xb` at step 2,000 with `K0L` / `K0Lb`, then the
-step-2,000 panels if they differ; (3) `A0` by rule 4 of section 16, then `A0B0` if admitted; (4) the keeper's
-watched handoff; (5) the Track C experiment chosen with the review now running, pre-registered before it is queued.
+**Track C, 13 December (CPU):** the reading of the front-normalisation probe is corrected (readout 33.1) and
+variant V1 is not pursued as written. Probe P2 (readout 36, 36.1): on ten checkpoints the base of every
+pharyngealised segment is linearly recoverable at the encoder's output once the shared modifier direction is
+removed, held-out or seen, and the three joint-holdout encoders are equal on every mean and linear measure — yet
+the swaps of readout 28.4 show that seed 2's ENCODER carries the base loss: the operative difference is not
+captured by those measures. Block C1 (plain joint holdout, two seeds) is queued.
+**Reviews of 13 December** (each with its reconciliation in its directory): EMA step and rules
+`reviews/20261213_ema/`; block N2 `reviews/20261213_n2/` (version 1 refused by both reviewers and never run);
+readout tools `reviews/20261213_readout_tools/` (two rounds); keeper round 4 `reviews/20261213_keeper/`; Track C
+`reviews/20261213_trackc/` (extra high; its ranking of the backbone is rejected with the evidence of 28.4);
+trainer branch `reviews/20261213_rev7/` (third pass and a verification). Three reviewer channels are in use and
+interchangeable (`docs/agent-workflow.md`); the OpenCode one runs in an enforced read-only workspace.
+**Branch `trainer-rev7`** (commit `bc35d41`, pinned to NO stage, nothing runs it): exclusion on the segmenter's
+canonical form, unreadable rows removed instead of repaired, stop loss logged by class, pair parser and the
+data-preparation module pinned; 54 pure tests, 115 torch tests on a worker's CPU; on the real Kabyle manifest no
+token is unreadable and the exclusions in use remove exactly the rows of revision 6. Owed: a final independent
+pass (running), a 6-step smoke at an idle boundary, the definition of a stage.
+**Open on the runner** (not changed while both queues run on it): the reuse of a complete generation directory
+checks the recorded weights but not the checkpoint (`reviews/20261213_readout_tools/RECONCILIATION.md`).
+**Next, in order**: (1) read the EMA diagnostic by its rules when `ema.DONE` / `ema.FAILED` appears; add raw
+panels to block N2 where it flags a partner; write the EMA semantics (fork, continuation, evaluation, export:
+section 14 item 2) with the result and the localisation of 14.2, and have them reviewed; (2) the two manual steps
+of block N2 above; (3) the keeper's watched handoff at the workers' expiry (about 14:53 UTC) — the queues must
+hold work past it; (4) read block C1 by its ordered outcomes and queue what its section says follows; (5) queue
+the next reviewed chain BEFORE the session ends (`AGENTS.md`, session end, item 6).
 **Still owed (CPU)**: stage-1 telemetry of revision 6 (30.4 item 8); alignment coverage and common-sample
 comparisons (31.4 item 5); the 419-finding ledger installation; the EOS and architecture reviews reconciled point
 by point (`reviews/20261213_eos/`, `reviews/20261213_architecture/`).
