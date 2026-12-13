@@ -1,5 +1,7 @@
 # Running UPB from this checkout (standalone execution; validated 2026-12-12 on both workers)
 
+> **Pins and installed revisions: `docs/PINS.md` is the canonical record (13 December 2026). Where a revision, pin or "installed" statement below differs from it, this file is historical.**
+
 From 2026-12-12 new UPB work is launched from the checkout `~/upb` on a worker. The campaign tree of R9 / R10
 (`$R9`, hash-pinned) stays as the record of what ran; it is not edited and not needed to launch new work.
 

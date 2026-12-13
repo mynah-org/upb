@@ -63,6 +63,21 @@ capability was measured on the EXACT released file.
 9. **Owner's approval of the exact files** (tag, directory listing with hashes, card text). Then upload into the
    tag's own directory of the hub repository, tag it, verify the hub's file hashes against `SHA256SUMS`, record it
    in `docs/RELEASE_REGISTRY.md`. The default branch and every earlier tag stay untouched.
+   Commands of step 9 (written 13 December; NOT run; check each with `--help` in the installed hub client first;
+   the write token is the owner's — on worker 2 in the owner's home, never in a repository or a command line):
+   ```
+   D=<staging directory>/v0.2.0-preview.1                      # exactly the approved directory
+   ( cd "$D" && sha256sum -c --quiet SHA256SUMS ) && sha256sum "$D/SHA256SUMS"   # must equal the approved hash
+   huggingface-cli upload gabrione/pocket-tts-upb "$D" v0.2.0-preview.1 --commit-message "Add v0.2.0-preview.1 (UPB G1 experimental preview)"
+   huggingface-cli tag gabrione/pocket-tts-upb v0.2.0-preview.1
+   python3 - <<'PY'                                             # the hub's file hashes against SHA256SUMS
+   from huggingface_hub import HfApi
+   info = HfApi().model_info("gabrione/pocket-tts-upb", revision="v0.2.0-preview.1", files_metadata=True)
+   print({s.rfilename: (s.lfs.sha256 if s.lfs else s.blob_id) for s in info.siblings if s.rfilename.startswith("v0.2.0-preview.1/")})
+   PY
+   ```
+   (large files report their SHA-256; small text files a git blob id — compare those by downloading them.) The
+   default branch's existing files and the tag `v0.2.0` of the earlier release are not touched by these commands.
 10. **After publication**: the anchor is never reduced; the generation's manifest (`RELEASE.json`) keeps lineage,
     revisions, data hashes, configurations, raw and EMA identities, capabilities, limitations, panels.
 

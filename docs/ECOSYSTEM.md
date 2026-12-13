@@ -1,5 +1,7 @@
 # UPB, STIT and mynah-s2s: responsibilities and interfaces (owner's decision, 2026-12-12)
 
+> **Pins and installed revisions: `docs/PINS.md` is the canonical record (13 December 2026). Where a revision, pin or "installed" statement below differs from it, this file is historical.**
+
 Three independent repositories. One implementation per function; a second copy is a defect. A fresh agent starting in
 any of them finds the other two here. The same table is in STIT (`docs/related-projects.md`) and in mynah-s2s
 (`docs/related-projects.md`).

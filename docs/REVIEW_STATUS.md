@@ -1,5 +1,7 @@
 # Review status of high-risk components (policy: `docs/REVIEW_POLICY.md`; updated 2026-12-13)
 
+> **Pins and installed revisions: `docs/PINS.md` is the canonical record (13 December 2026). Where a revision, pin or "installed" statement below differs from it, this file is historical.**
+
 AUTHORITATIVE = independently reviewed, findings reconciled, fixes shown to fail-before / pass-after or stated as
 limits. PROVISIONAL = review pending or critical findings open: numbers that depend on it carry that label.
 
