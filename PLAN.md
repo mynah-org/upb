@@ -885,3 +885,25 @@ languages".
   13.1.2 predicts. Owed before this is more than exploratory: the validity gate of 13.3 (the same measures on
   real zˤ against z, raw and through the codec), specificity (voicing and frication of the base unchanged), the
   intermediate strengths (is the shift graded?), and a second host.
+- **Dose-response of the modifier on the held-out host — stage 1's "graded or snapping" question answered for ONE
+  feature from EXISTING audio (`reviews/20261213_research/dose.py`; strengths 0, 0.5, 0.75, 1, 1.25, 1.5; 150 paired
+  tokens × four seeds; EXPLORATORY for the same reasons as above).**
+  | read-out (change against strength 0, range over the four seeds) | 0.5 | 0.75 | 1.0 | 1.25 | 1.5 |
+  |---|---|---|---|---|---|
+  | following vowel, spectral centre 0.5-3 kHz (TARGET cue) | −56…−111 Hz | −112…−169 | −158…−206 | −175…−254 | −184…−266 |
+  | consonant, spectral centre 1-10 kHz (TARGET cue) | −49…−121 Hz | −166…−327 | −427…−954 | −1,223…−3,077 | −2,558…−3,671 |
+  | consonant, energy share above 4 kHz (BASE: sibilance; 0.36-0.41 at 0) | −0.01…−0.02 | −0.05…−0.06 | −0.10…−0.18 | −0.23…−0.34 | −0.33…−0.38 |
+  | consonant, energy share below 400 Hz (BASE: voicing; 0.50-0.55 at 0) | no change | no change | no change (one seed +0.07) | no consistent change | no consistent change |
+  | tokens decoded as z (of 150) | 130-138 | 120-135 | 110-117 | 24-96 | 4-36 |
+  Reading: (1) the vowel-side cue is GRADED and saturates at the trained strength — a smooth causal dose-response;
+  (2) the consonant-side cue is graded up to 1 and then falls off a CLIFF between 1 and 1.25, where sibilance
+  collapses and the tokens are decoded as ð (the trained emphatic neighbour: 18-24 of 150 in three seeds at
+  1.25-1.5), as vowels, or are deleted: above the trained norm the input leaves the sibilant's region for the
+  emphatic cluster and beyond, as the geometry of 13.1.2 predicts; (3) voicing does not move at any strength:
+  the intervention is SPECIFIC with respect to voicing; (4) sibilance is NOT fully preserved even at 1 (a loss of
+  a quarter to a half of the high-frequency share) — whether a real zˤ shows the same loss against z is the
+  first thing the real-speech calibration must say: if it does, this is the feature; if not, it is the beginning
+  of the base's erosion. In the terms of 13.5's rules: graded and specific within the trained range for a
+  spreading modifier, with an encoder-norm cliff beyond it — the pattern of rule 3 (norm-balanced encoder first)
+  for THIS feature; nothing yet for a feature realised inside a fast segment (stop voicing, place), which is
+  what stage 1 step 5 must still generate.
