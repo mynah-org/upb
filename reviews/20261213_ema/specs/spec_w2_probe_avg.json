@@ -1,0 +1,18 @@
+{
+ "tag": "probe",
+ "hypothesis": "Section 14.2b: the plain mean of the raw weights of K0X at 2,000, 3,000 and 4,000 steps, zˤ panel (derived on CPU after the training ended; its record sits beside the file).",
+ "entries": [
+  {
+   "id": "K0X-AVG-ZX",
+   "step": "gen",
+   "args": [
+    "K0X-AVG",
+    "$HOME/upb-runtime/exp/nc1/K0X-AVG/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2
+  }
+ ]
+}

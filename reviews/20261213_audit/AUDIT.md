@@ -139,3 +139,13 @@ self-reported checks.
 | section 5 wider than its evidence | CONFIRMED | restated with scope; no artefact |
 | trainings "audited by the same tool" although the tool asserted little | CONFIRMED | assertions added before any training ended |
 | not done: audio hash against a generation journal (the evaluator records none), foundation-model re-hash, an independent recomputation of the evaluator's contract | GAP, open | listed in section 6 |
+
+## 8. Addendum, 08:41 UTC: the first training that completed
+`SA-n2-K0X-TRAIN` (worker 2), audited from its artefacts by the same tool after it ended: VERIFIED. Window
+07:58:20-08:40:02 UTC (2,502 s; trainer's own time 2,359 s; estimate 2,880 s); status COMPLETE, 4,000 of 4,000
+steps; the recorded options equal the command's; the parent's hash equals the anchor file's; progress log 17
+lines to step 4,000 and telemetry 90 lines to step 4,000 with no non-finite value; loss 0.289 at step 1, 0.240
+at the last logged step; the three checkpoints asked (2,000 / 3,000 / 4,000) present, each written inside the
+window and equal to its index file's hash; gate file of stage `R6P`, COMPLETE, written inside the window. At
+the same pass: 48 completed entries VERIFIED on the two workers, 39 raw / EMA pairs VERIFIED, nothing failed or
+reused. GPU samples since 08:21: worker 1 mean 70 % (1 of 43 samples under 10 %), worker 2 mean 90.5 % (0 of 44).
