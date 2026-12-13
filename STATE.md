@@ -2,6 +2,37 @@
 
 Last update: 2026-12-13 12:20 UTC (clock of the workers). **Both workers run queued work; read "UPDATE 12:20" then "RESUME HERE".**
 
+## INCIDENT, 13 December 14:34 UTC — worker 1 restarted without a logged shutdown (read this first; written 14:52 UTC)
+- **What happened.** Worker 1 rebooted at 14:34 UTC (`who -b`; the previous boot's kernel log ends at 14:33:04 with
+  nothing about memory, temperature or a panic: an abrupt stop — a power cut or a hard reset; **cause NOT
+  DETERMINED**). Lost: the training `SA-n2c-K0Xc-TRAIN` at step 500 of 4,000 (no checkpoint had been saved), the
+  standalone queue worker, every tmux session (eleven readout chains, the GPU sampler). Worker 2 was not affected.
+- **The standalone keeper behaved as designed**: at 14:40 UTC it logged `attention` (a heartbeat said RUNNING and
+  the worker was gone) and started nothing.
+- **A LEGACY job took the GPU.** The reboot script of the old campaign (`@reboot … power_recover.sh` in worker 1's
+  crontab) restarted the five legacy campaign lanes and the legacy retry daemon (`auto_retry.sh`), which released
+  the old entry `R9-RECOVER-C-ORIG-6K` of lane `dgx1r9` (an evaluation of a checkpoint of 5 December, time limit
+  4 hours, failed by time limit on 10 December). It has been running on worker 1's GPU since 14:36 UTC. It is not
+  part of the current plan and its id is not counted by the budget guard (prefixes `R10`, `SA`).
+  **Stopping it was attempted and REFUSED by the session's permission system (ending processes): it is the
+  owner's decision.** Until decided, worker 1's standalone keeper is PAUSED (`~/upb-runtime/worker/standalone/KEEPER_STOP`)
+  so that a second GPU job is not started beside it.
+- **Done (non-destructive)**: `qrecover.py` put `SA-n2c-K0Xc-TRAIN` back to PENDING with the interruption recorded;
+  the partial training directory was moved aside (`K0Xc.interrupted_20261213T145053Z`); the stale heartbeat was
+  moved aside; the GPU sampler and the eleven readout chains were started again; three token files that were
+  being written at the crash were moved aside (`*.partial_at_crash_20261213T1434Z`) so that they are scored again.
+- **To resume Track S on worker 1** (after the owner's decision on the legacy job, or when it ends by itself):
+  `rm ~/upb-runtime/worker/standalone/KEEPER_STOP` is NOT needed — remove the pause with
+  `mv ~/upb-runtime/worker/standalone/KEEPER_STOP{,.lifted_$(date -u +%Y%m%dT%H%M%SZ)}`; the keeper's next round
+  (every 10 minutes) starts the worker; observe it with the checklist of `reviews/20261213_keeper/ROUND5_LIVE_SWITCH.md`
+  section 3. If the legacy job is to be stopped: its processes are `run_eval.sh` and `eval_upb_native.py` of the run
+  directory `…/worker-runtime/dgx1r9/runs/R9-RECOVER-C-ORIG-6K-20261213T153609Z`; then set the entry to HELD in
+  `…/queues/campaign_20261209_dgx1r9.json` (under its `.lock`) and stop `auto_retry.sh`, or it is retried.
+- **To prevent a repeat**: the `@reboot` line of the old campaign and its `night_keeper.sh` cron line on worker 1
+  (and their twins on worker 2) restart legacy lanes on every reboot. Removing them is the owner's decision too.
+- **Anything scored on worker 1 between about 14:30 and 14:34 UTC is suspect** (partial files). Before reading
+  `n2k`: check that its token files are newer than 14:50 UTC.
+
 ## LIVE STATE — the one table to trust (written 13 December 13:40 UTC from commands run on the workers; everything below it in this file is HISTORY unless the checklist points to it)
 Verify before acting — on each worker: `date -u`; `python3 ~/upb/experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json`;
 `tail -3 ~/upb-runtime/worker/standalone/keeper_cron.log`; `nvidia-smi`; `crontab -l | grep upb-keeper`;
