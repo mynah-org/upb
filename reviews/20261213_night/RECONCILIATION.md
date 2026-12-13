@@ -40,3 +40,17 @@ Verdict: both GO WITH FIXES; every fix applied before queueing.
 | the second seed's parent-language generations are fetched by the scoring step, returns unchecked | ACCEPTED: a missing one leaves no recognition and the chain fails on it |
 | the rendered second-seed queue with absolute donor paths should be verified and recorded | DONE at queueing time (every donor path and the anchor checked to exist, no literal variable; `docs/SUPERVISED_TRACK.md` section 17, execution record) |
 No finding on the three other specifications required a change.
+
+## Fourth part: the larger-replay block, the French step-3,000 generations, and three overnight extensions
+- **Specifications of block R1 and of the French additions** — read-only implementation review (`MUSE_R1_SPECS.md`):
+  no defect; its one request (confirm that the dependency id `SA-f2r1-FX3-TRAIN` exists in the queue) was checked
+  before queueing (PASS in worker 1's queue). Block R1's design is the scientific review's own
+  (`reviews/20261213_tracks/NEON.md`, question 3), adopted in part (the larger pool first).
+- **Three extensions** — scientific pre-queue review (`PROMPT_FOURTH.md`, `NEON_FOURTH.md`): all GO WITH FIXES,
+  applied before queueing:
+| finding | done |
+|---|---|
+| "make sure the audio exists" is sound only if every checkpoint and audio file is kept and no follow-up is decided from the greedy tables before the calibrated re-scoring | written into the block |
+| flat seeds: the four-seed wording of FLAT DOES NOT; precedence among two-seed / four-seed and registered / amended readings; no fallback to two seeds; depend on the flat smoke | written; dependency added |
+| parent 2: NOT READABLE checked first; amended gate primary, per seed, without the four-seed mean clause; parent 2's levels logged before opening; replication labels conditional on block C1's outcome A; pretraining parity and vetted-parent note | written |
+| raw panels: one primary paired outcome per panel; a cross-cell summary; the Swahili threshold in the reading | written |

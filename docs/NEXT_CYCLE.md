@@ -436,6 +436,24 @@ held-out zˤ joint at strength 1, 2,000 steps, RAW, gates first:
 - **IN BETWEEN / NOT READABLE**: anything else / a failed gate in a VERIFIED run; stated with the numbers.
 sˤ joint is reported beside each, descriptive. Earlier evidence on parent 2 (twin term, zˤ only held out, one
 seed): marked 0.78, joint 90 of 150.
+**Amended after the pre-queue review (`reviews/20261213_night/RECONCILIATION.md`, fourth part), before queueing:**
+- (a) four flat seeds: FLAT DOES NOT = zˤ joint < 30 in ALL FOUR seeds; the four-seed reading under the amended
+  gate is the one used for the hybrid − flat contrast (the two-seed registered reading is stated first); a seed
+  that fails a gate makes the four-seed reading NOT READABLE — no falling back to two seeds; the amended gate's
+  four-seed mean clause applies with the flat parent's levels; the un-referenced leakage bars stay (if the flat
+  parent itself is above them, that is written when its levels are logged). `PFZS3` / `PFZS4` depend on the flat
+  smoke of block C1-F.
+- (b) parent 2: NOT READABLE (a failed gate in either VERIFIED seed) is checked first, then the three readings.
+  The amended, parent-referenced gate is PRIMARY here (it is prospective for this block), per seed only — the
+  four-seed mean clause does not apply to two seeds; the fixed bars are reported beside it. Parent 2's own levels
+  on these panels are logged before its arms' tables are opened, with a check that it is not degraded against
+  parent 1. **REPLICATES / DOES NOT REPLICATE are statements at strength 1 and hold only if block C1's own outcome
+  is A**; if C1's outcome is C1 (composition only above strength 1) a sweep on the saved `PYZS` checkpoints is
+  required before any non-replication is claimed; if it is B, block C1-P2 is a second-parent negative reference.
+  Parent 2 was trained with parent 1's recipe and data (another seed; `docs/MODEL_REGISTRY.md`) and already did
+  well on a twin-term holdout: a vetted parent, not a blind draw.
+- Both: every checkpoint and audio file is kept; **no follow-up decision is taken from the greedy tables of (a) or
+  (b) before the calibrated re-scoring of the existing generations is done and its thresholds are written.**
 **Order of work stays as the scientific review set it**: the calibrated identity re-scoring of the existing
 generations comes first on the CPU; these GPU runs only make sure the audio exists when it is done.
 **Predictions**: (a) the two extra flat seeds fall in the same reading as the first two; (b) parent 2 REPLICATES

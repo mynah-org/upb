@@ -563,8 +563,18 @@ nothing alone but is the measurement missing for the fork / export rule. Generat
 `spec_w1_n2r.json`, `spec_w2_n2r.json`). Reading: block 14.1's rules, per arm and panel, raw against the EMA
 panels that exist — "EMA CHANGES THE READING" when the gated verdict differs or the paired p < 0.01; the Swahili
 change against the anchor is also read on raw weights (the EMA-window check of 16.1's third reading). No promotion
-or recipe decision follows from it. Prediction: at 3,000 and 4,000 steps raw and EMA agree on the gated verdict
-(both ACQUIRED) and Swahili's loss is the same on raw weights within 0.02.
+or recipe decision follows from it.
+Amended after the pre-queue review, before queueing: (1) ONE primary paired outcome per panel — zˤ panel: joint
+(marked AND decoded z); q panel: joint; parent languages: generations at the cap summed over the languages (sign
+test over sentences) — the other outcomes of the tables are reported and trigger nothing. (2) Summary over the
+eight primary Kabyle cells (2 seeds × 2 steps × 2 panels): the number of gated-verdict flips, the number of
+within-verdict shifts at p < 0.01, and whether the two seeds move in the SAME direction (at 2,000 steps they
+moved in opposite directions). (3) Swahili: the change against the anchor on RAW weights (raw arm against the
+anchor's RAW panel) beside the EMA value; "the EMA window is not the cause" if the two differ by at most 0.02 in
+both seeds. Same evaluator pin, panels and worker as the EMA panels of each arm (the specifications reuse their
+paths).
+Prediction: at 3,000 and 4,000 steps raw and EMA agree on the gated verdict (both ACQUIRED) and Swahili's loss is
+the same on raw weights within 0.02.
 
 ### 14.3 Block E1: does a learning-rate cool-down make the averaged weights stop like the raw ones? (PRE-REGISTERED 2026-12-13, before the formal readout of 14.1 and before any arm exists; NOT queued until reviewed)
 **REFUSED AS WRITTEN by the independent review (`reviews/20261213_e1/NEON.md`, 13 December; nothing of it was

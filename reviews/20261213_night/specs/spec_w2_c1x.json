@@ -34,7 +34,10 @@
    "env": {
     "UPB_GATE_STAGE": "R6P"
    },
-   "timeout_s": 7200
+   "timeout_s": 7200,
+   "depends": [
+    "SA-c1f-SMOKE-PFZS"
+   ]
   },
   {
    "id": "PFZS3-ZX",
@@ -174,7 +177,10 @@
    "env": {
     "UPB_GATE_STAGE": "R6P"
    },
-   "timeout_s": 7200
+   "timeout_s": 7200,
+   "depends": [
+    "SA-c1f-SMOKE-PFZS"
+   ]
   },
   {
    "id": "PFZS4-ZX",
