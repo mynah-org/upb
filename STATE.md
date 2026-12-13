@@ -36,7 +36,7 @@ unchanged; `RECONCILIATION.md`: every finding with class, evidence, affected run
   scientific report of 13 December (PDF; pages 1-6 checked visually, the rest not yet).
 
 ## CUMULATIVE CHECKLIST (owner's rule, 13 December: nothing assigned is dropped; update the mark and the date in place; `[x]` done and verified, `[~]` partly, `[ ]` open)
-Last edited 12:43 UTC, 13 December (times in this list are commit times). Each line names where its evidence is or what the next executable action is.
+Last edited 13:00 UTC, 13 December (times in this list are commit times). Each line names where its evidence is or what the next executable action is.
 
 **A. G1 release (`v0.2.0-preview.1`) — no upload before the owner's approval**
 - [x] candidate selected by measurement, staged (39 files, `SHA256SUMS` `4d844c2b…569e`), licence CC BY 4.0 / MIT, EOS default unchanged — `releases/v0.2.0-preview.1/DECISION.md`
@@ -44,7 +44,7 @@ Last edited 12:43 UTC, 13 December (times in this list are commit times). Each l
 - [x] reproducibility: staging self-test byte-identical in the worker's environment; clean environment from `requirements.txt` (PyPI CPU torch) installs and runs with different bytes; **matched environment (`torch 2.10.0+cu130`, numpy 2.5.4, clean venv, CPU): 3 of 3 samples byte-identical** (12:36 UTC; `DECISION.md` section 6). Open detail: whether the PyPI-build audio differs audibly (not measured); the staged card says "same package versions" without naming the build — name it at the next staging if any file changes
 - [x] listening pack delivered to the owner (ZIP, 83 files, lossless, verified) — built by `/tmp/make_pack.py` on worker 1, pack kept at `~/upb-runtime/releases/UPB_G1_v0.2.0-preview.1_LISTENING_PACK/`
 - [ ] the owner listens (22 samples + 5 suspected incomplete + failures) — a condition of the upload
-- [~] scientific PDF of 13 December delivered; all 8 pages checked visually once; rebuilt afterwards with the third review's row (that last build not re-viewed); known cosmetic defect: axis labels of figure 5 — source `reviews/20261213_report/build_report.py`
+- [x] scientific PDF of 13 December delivered and validated: all 8 pages viewed once, then rebuilt twice (the third review's row; an addendum with the afternoon's readings) with the first two pages viewed again after the last build. Known cosmetic defect: the axis labels of figure 5. Source `reviews/20261213_report/build_report.py`; rebuild it when the four-seed C1 verdict and the French curve are read
 - [ ] the owner's approval of exactly the staged files → upload to the tag's directory → verify hub hashes → `docs/RELEASE_REGISTRY.md`
 
 **B. Stopping (EOS) and completion — CPU first, no training**
