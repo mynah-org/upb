@@ -1,0 +1,76 @@
+{
+ "tag": "n2",
+ "hypothesis": "Block N2 (section 16): step 2,000 of the curve arm, generated because its weights are not bitwise equal to the same-seed partner's (CPU comparison recorded in reviews/20261213_n2/tables).",
+ "entries": [
+  {
+   "id": "K0X2k-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "K0X2k-EMA",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "SA-n2-K0X-TRAIN"
+   ]
+  },
+  {
+   "id": "K0X2k-EMA-QX",
+   "step": "gen",
+   "args": [
+    "K0X2k-EMA",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_002000.pt",
+    "qx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_qx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.25,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "SA-n2-K0X-TRAIN"
+   ]
+  },
+  {
+   "id": "K0X2k-EMA-SX",
+   "step": "gen",
+   "args": [
+    "K0X2k-EMA",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_002000.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "SA-n2-K0X-TRAIN"
+   ]
+  },
+  {
+   "id": "K0X2k-EMA-PV",
+   "step": "preserve",
+   "args": [
+    "K0X2k-EMA",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_002000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "SA-n2-K0X-TRAIN"
+   ]
+  }
+ ]
+}
