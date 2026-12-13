@@ -45,7 +45,8 @@ def test_the_short_segment_alone_can_be_held_out_and_long_and_short_do_not_colla
     assert out("t!", "ata") == "segment" and out("t!", "atːa") is None
     assert out("t!", "atta") == "segment"                                    # a doubled form is two short tokens: it goes too
     s = sets("t!,dː")
-    assert s["exact"] == {(AC.canonical("t")[0], ()), (AC.canonical("d")[0], ("ː",))} and s["any"] == set()
+    assert s["any"] == (set(), set()) and len(s["exact"][0]) == len(s["exact"][1]) == 2 and len(s["long"][1]) == 1
+    assert AC.same_segment("t", "tː") and not AC.same_segment("t", "tː", quantity=True) and AC.same_segment("ˈtː", "tː", quantity=True)
 
 
 def test_a_precomposed_short_vowel_is_read_after_decomposition():
@@ -53,7 +54,7 @@ def test_a_precomposed_short_vowel_is_read_after_decomposition():
     saw no length mark — 'a*' let it through and the item 'ă' was refused."""
     composed = unicodedata.normalize("NFC", "a" + BREVE)
     assert len(composed) == 1 and seg("m" + composed) == ["m", composed]
-    assert AC.canonical(composed) == AC.canonical("a" + BREVE) == ((("a",), (), ()), (BREVE,))
+    assert AC.identity(composed) == AC.identity("a" + BREVE) and AC.same_segment(composed, "a") and not AC.same_segment(composed, "a", quantity=True)
     assert out("a*", "m" + composed) == "segment" and out("a*", "ma" + BREVE) == "segment"
     assert out(composed, "m" + composed) == "segment" and out("a" + BREVE, "m" + composed) == "segment"
     assert out(composed, "ma") is None and out("a!", "m" + composed) is None and out("a!", "ma") == "segment"
@@ -78,10 +79,9 @@ def test_a_length_mark_is_the_same_before_or_after_a_tie_or_a_secondary_articula
     for item, row in (("t" + TIE + "sː", "at" + "ː" + TIE + "sa"), ("t" + "ː" + TIE + "s", "at" + TIE + "sːa"), ("zˤː", "azːˤa"), ("zːˤ", "azˤːa"), ("tʰː", "atːʰa")):
         assert out(item, row) == "segment", (item, row)
     assert out("zˤː", "azˤa") is None and out("zˤː", "azːa") is None        # the short one, and the long PLAIN one, stay
-    assert AC.canonical("tʷˤ")[0] == AC.canonical("tˤʷ")[0] == AC.canonical("tˤʷˤ")[0] and AC.canonical("zˤ")[0] == AC.canonical("zˁ")[0]   # order, repetition, two spellings
-    assert AC.canonical("zˤ")[0] != AC.canonical("z")[0] and AC.canonical("t" + TIE + "s")[0] != AC.canonical("t")[0]
-    assert AC.canonical("t" + TIE + "s")[0] != AC.canonical("s" + TIE + "t")[0]                # the ORDER of the bases is kept
-    assert AC.canonical("tːː")[1] == ("ː", "ː") and out("tː", "atːːa") is None and out("t*", "atːːa") == "segment"   # overlong is its own quantity
+    assert AC.same_segment("tʷˤ", "tˤʷ") and AC.same_segment("tˤʷ", "tˤʷˤ") and AC.same_segment("zˤ", "zˁ")       # order, repetition, two spellings
+    assert not AC.same_segment("zˤ", "z") and not AC.same_segment("t" + TIE + "s", "t") and not AC.same_segment("t" + TIE + "s", "s")
+    assert out("tː", "atːːa") == "segment" and out("t*", "atːːa") == "segment"          # the encoders hold "long" once: a repeated mark is the long segment
 
 
 def test_a_row_with_a_token_that_is_not_one_well_formed_segment_is_removed_not_repaired():
@@ -121,21 +121,20 @@ def test_stress_as_its_own_token_and_punctuation_do_not_hide_a_doubled_segment()
     assert out("tː", "at.da") is None and out("tː", "ata.ta") is None
     for row in ("at. ta", "at? ta", "at; ta", "a(t) (t)a"):                    # also across a sentence end: deliberate over-removal, stated in the rule
         assert out("tː", row) == "doubled", row
-    assert not AC._is_filler(".˥") and out("q*", "at.˥ta") == "unreadable" and out("tː", "at.˥ta") is not None     # a tone letter on punctuation is not a filler: the row goes
+    assert not AC._is_filler(".˥") and out("q*", "at.˥ta") == "unreadable" and out("tː", "at.˥ta") == "unreadable"   # a tone letter on punctuation is not a filler; nothing is doubled ACROSS an unreadable token
 
 
 def test_tone_notations_of_one_tone_are_one_segment_and_another_tone_is_another():
     high_mark, high_letter = "a\u0301", "a˥"
-    assert AC.canonical(high_mark)[0] == AC.canonical(high_letter)[0] == AC.canonical("a˥˥")[0]
-    assert AC.canonical("a˥")[0] != AC.canonical("a˩")[0] != AC.canonical("a")[0] and AC.canonical("a˥˩")[0] != AC.canonical("a˩˥")[0]
-    assert AC.canonical("a\u0302")[0] == AC.canonical("a˥˩")[0] and AC.canonical("a\u030c")[0] == AC.canonical("a˩˥")[0]     # falling, rising
-    assert AC.canonical("a\u0302")[0] != AC.canonical("a\u030c")[0]
+    assert AC.same_segment(high_mark, high_letter) and AC.same_segment(high_letter, "a˥˥")
+    assert not AC.same_segment("a˥", "a˩") and not AC.same_segment("a˥", "a") and not AC.same_segment("a˥˩", "a˩˥")
+    assert AC.same_segment("a\u0302", "a˥˩") and AC.same_segment("a\u030c", "a˩˥") and not AC.same_segment("a\u0302", "a\u030c")     # falling, rising
     assert out(high_mark + "*", "ma˥") == "segment" and out("a˥*", "ma˥˥") == "segment" and out("a˥*", "ma") is None and out("a˥*", "ma˩") is None
     assert out("a\u0302*", "ma˥˩") == "segment" and out("a\u0302*", "ma˩˥") is None
     for ambiguous in ("a\u0301˩*", "a\u0300\u0301*"):                        # a mark AND a letter, or two marks: which tone is meant is not decidable
         with pytest.raises(ValueError, match="tone"):
             sets(ambiguous)
-    assert AC.canonical("tːˑ")[1] == AC.canonical("tˑː")[1] == ("ː", "ˑ")
+    assert AC.same_segment("tːˑ", "tˑː", quantity=True)
 
 
 @pytest.mark.parametrize("item", ["t", "zˤ", "a"])
@@ -159,7 +158,7 @@ def test_items_that_are_not_exactly_one_real_segment_or_contradict_their_suffix_
 def test_a_segmenter_configuration_the_exclusion_is_not_defined_for_is_refused(cfg):
     with pytest.raises(ValueError, match="not supported"):
         sets("t*", cfg)
-    assert sets("", cfg) == {"any": set(), "exact": set(), "as_written": []}       # no exclusion asked: nothing to refuse
+    assert not AC.active(sets("", cfg)) and sets("", cfg)["as_written"] == []       # no exclusion asked: nothing to refuse
 
 
 def test_real_segments_are_accepted_recorded_as_written_and_the_record_reads_back_the_same():
@@ -169,14 +168,42 @@ def test_real_segments_are_accepted_recorded_as_written_and_the_record_reads_bac
     again = sets(",".join(s["as_written"]))
     assert AC.same_exclusion(again, s) and again["as_written"] == s["as_written"]
     assert sets("g" + BREVE)["as_written"] == sets("ɡ" + BREVE)["as_written"] and sets("t*,t*, t* ,")["as_written"] == ["t*"]     # g out of a precomposed letter; repeats and empty items
-    for spelling_a, spelling_b in (("zˤ*", "zˁ*"), ("tʷˤ*", "tˤʷ*"), ("tː" + TIE + "s", "t" + TIE + "sː"), ("a\u0301*", "a˥*"), ("g*", "ɡ*")):
+    for spelling_a, spelling_b in (("zˤ*", "zˁ*"), ("tʷˤ*", "tˤʷ*"), ("tː" + TIE + "s", "t" + TIE + "sː"), ("g*", "ɡ*")):
         assert AC.same_exclusion(sets(spelling_a), sets(spelling_b)), (spelling_a, spelling_b)
+    assert not AC.same_exclusion(sets("a\u0301*"), sets("a˥*"))       # one segment for the structured featuriser, two notations for the flat one: a resume gives the item as recorded (a refusal, never a wrong acceptance)
     assert not AC.same_exclusion(sets("t*"), sets("t!")) and not AC.same_exclusion(sets("t*"), sets("t*,d*"))
     for nothing in (",", " , ,"):
         with pytest.raises(ValueError, match="names no segment"):
             sets(nothing)
     assert out("ç*", "iç") == "segment" and out("ç*", "ic") is None and out("ᵻ*", "tᵻ") == "segment" and out("ᵑǁ*", "aᵑǁa") == "segment" and out("ᵑǁ*", "aǁa") is None
     assert out("", "atta") is None and out("q*,ħ*", "aqːa") == "segment" and out("q*,ħ*", "aka") is None
+
+
+def test_each_featuriser_alone_ignores_position_stress_state_and_keeps_quantity_apart():
+    """The match is an OR over the two featurisers, which would hide a bit wrongly kept in one of them: each is
+    checked by itself here (flat = index 0, structured = index 1)."""
+    for k in (0, 1):
+        t = AC.identity("t")[k]
+        for variant in ("ˈt", "ˌt"):
+            assert AC.identity(variant)[k] == t, (k, variant)                   # stress
+        for variant in ("tː", "tˑ", "t" + BREVE):
+            v = AC.identity(variant)[k]
+            assert v[0] == t[0] and v[1] != t[1], (k, variant)                  # same core (annotation-state bits included), another quantity
+        assert AC.identity("tˤ")[k][0] != t[0] and AC.identity("d")[k][0] != t[0]
+    a_first = [x.text for x in v2.segment_utterance("ta at", CFG)]
+    assert a_first == ["t", "a", "a", "t"]                                      # position in the word is not in the identity (computed without it)
+
+
+def test_whatever_the_encoders_read_as_one_segment_is_one_segment_here():
+    """The classes a hand-written canonical form missed (final independent pass on the branch): each pair below has
+    the same feature vector under the flat or the structured featuriser, so an item written one way removes a row
+    written the other way."""
+    for item, row in (("a*", "ma" + TIE + "a"), ("p" + TIE + "k*", "ak" + TIE + "pa"), ("ɫ*", "alˠa"), ("ɫ*", "al\u0334a"), ("tː", "atːːa"), ("pⁿ*", "aᵑpa"),
+                      ("k" + TIE + "p*", "ak" + TIE + "ba"), ("p" + TIE + "f*", "at" + TIE + "fa")):
+        assert out(item, row) == "segment", (item, row)
+    assert out("ɫː", "alˠlˠa") == "doubled" and out("tː", "at" + TIE + "ta") == "doubled" and out("tː", "at\u200dta") == "doubled"   # doubled by the same identity; one tied token of the two
+    assert out("tː", "at" + TIE + "sa") is None and out("t*", "at" + TIE + "sa") is None and out("dː", "at" + TIE + "ta") is None
+    assert AC.token_excluded("t" + TIE + "t", sets("tː")) and AC.token_excluded("a" + TIE + "a", sets("a*")) and not AC.token_excluded("t" + TIE + "s", sets("tː"))
 
 
 def test_one_segment_alone_for_the_vocabulary_rows():
