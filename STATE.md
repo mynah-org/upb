@@ -39,19 +39,29 @@ and probe arms of N2 / 14.2b, `A0b`, block F2 (`FX3*`), and `PXZS3` / `PXZS4`** 
 the French round). Before quoting ANY table: re-run `experiments/nc1/audit_entries.py` and `audit_pairs.py` on
 the worker; a result is used only if its entry is VERIFIED (`reviews/20261213_audit/AUDIT.md` section 9).
 
-### Release candidate `v0.2.0-preview.1` — STAGED, NOT UPLOADED, NOT READY (three owner decisions)
-G1 = W2-HYBRID step 8,000, EMA weights (`model.safetensors` sha256 `0cb301cc…be06`). Staged on worker 1:
-`~/upb-runtime/releases/v0.2.0-preview.1-staging.20261213T091807Z/v0.2.0-preview.1/` (38 files, `SHA256SUMS`
-sha256 `1f9f770c…5b09`, from commit `3c79df1`). The proposal for approval is
-`releases/v0.2.0-preview.1/DECISION.md` (alternatives, evidence per requirement, the four evidence levels, both
-reviews, every file hash). Pending, all the owner's: **(1) listen to the 22 samples** (`samples/audio/` of the
-staging directory; no human has listened); **(2) the weights' licence** (proposed CC BY 4.0) — then add
-`releases/v0.2.0-preview.1/LICENSE`, fill the card's licence line and `RELEASE.json` → `license.weights`,
-re-export the committed tree and re-run `tools/release/stage_release.sh v0.2.0-preview.1` (procedure:
-`docs/RELEASE_PROCESS.md` step 7), update section 6 of the report; **(3) approval of exactly those files.**
+### Release candidate `v0.2.0-preview.1` — final candidate being built on worker 1; NOT UPLOADED (updated 09:25 UTC)
+G1 = W2-HYBRID step 8,000, EMA weights (`model.safetensors` sha256 `0cb301cc…be06`). **G1 is an immutable release
+and evolution anchor** (never reduced or overwritten). It is released without waiting for G2 or for composition.
+**Owner's decisions of 13 December: weights CC BY 4.0, code MIT, original stop configuration stays the default
+(threshold −1), no upload before the approval of the exact files.** Licence compatibility checked: foundation
+CC BY 4.0 with a prohibited-use statement (carried in card and `LICENSE`), corpora CC BY 4.0 or CC0.
+**Running detached on worker 1 since 09:24 UTC** (commit `eb5df98`; script `~/upb-runtime/releases/final_rc_eb5df98.sh`,
+log `~/upb-runtime/releases/final_rc_eb5df98.log`; CPU only, about 10-20 min): (a) the final staging with the
+`LICENSE` (expect "READY FOR THE OWNER'S APPROVAL" and a new `SHA256SUMS` hash); (b) a CLEAN environment
+(`cleanenv.eb5df98`, built from the staged `requirements.txt`; freeze in `cleanenv_eb5df98.freeze.txt`) running
+the shipped command line on one sample; (c) the listening pack `~/upb-runtime/releases/v0.2.0-preview.1-listening/`
+(22 release samples + the five suspected incomplete generations in `suspected_incomplete/` + `INDEX.tsv`; the
+five use corpus-speaker prompts: for listening only, never published).
+**After the reset, to finish the release:** 1. read that log — NOT YET READ, nothing of it is verified; if the
+clean-environment install failed (for example no `torch==2.10.0` wheel for the machine), record it as it is and
+fix `requirements.txt`, do not hide it; 2. copy the final file list and hashes into section 6 of
+`releases/v0.2.0-preview.1/DECISION.md` and record the smoke result in section 3; 3. make the listening pack
+reachable for the owner (the listening lab, `research/upb/tools/listening_lab` of the runtime project, served on
+the LAN — reuse it, write nothing new); 4. ask the owner's approval of exactly that list; 5. only then upload to
+the tag's own directory of `pocket-tts-upb`, verify the hub hashes, update `docs/RELEASE_REGISTRY.md`.
 Claimed: automatic phone error at the recogniser's real-speech floor on cs, en, it, sw. Not claimed: hi, xh, yo
-(not judged), French, Kabyle, reliable stopping, naturalness. Not done, stated: fresh-environment install test,
-GPU reproduction of the CPU samples, raw-against-EMA phone error table (needs `ema.DONE`).
+(not judged), French, Kabyle, reliable stopping, naturalness. The card states what automatic evaluation cannot
+tell and which data rows were checked by metadata (7,621 FLEURS) or by file name only (3,791).
 
 ### Stopping investigation — where it stands, and the next steps (CPU first, no training)
 Established today (`reviews/20261213_release/STOP_FRAMES.md`, `docs/SUPERVISED_TRACK.md` 14.1-14.2c): G1-EMA
@@ -77,8 +87,8 @@ shows the rows removed by revision 6 and by revision 7 (expected for the joint h
 the functions are in `upbn/argcheck.py` on the branch (`identity`, `same_segment`, `exclusion_sets`,
 `row_exclusion`). Until it exists the feature-equality contract is asserted, not evidenced.
 
-### Next actions, in order
-1. Before 14:53 UTC: the manual dependency above.
+### Next actions, in order (owner, 13 December: keeper activation VERIFIED first, then release completion, then productive overnight work; no infrastructure)
+1. Before 14:53 UTC: the manual dependency above — switch the keeper to live and watch its first restart on both workers, or restart the queue workers by hand.
 2. Owner's three release decisions → final staging → upload ONLY after the approval.
 3. `ema.DONE` → 14.1 formal reading; stop-calibration pre-registration + Neon review.
 4. Readouts as arms finish: C1 two-seed outcome then four seeds (amended rules), N2 curve, F2 (five-row table).
