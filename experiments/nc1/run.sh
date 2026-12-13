@@ -17,8 +17,12 @@
 #                                                $UPB_RUNTIME/infer-deps) against an evaluator generation; timing, memory, bfloat16
 #   matched ARM ITEMS_GEN_DIR MIXED23_DIR G0_RELEASE_DIR RELEASE_DIR   the release candidate (standalone loader), Mixed23
 #                                                and generation 0 on the same items, prompts and seeds (tools/release/matched_panel.py)
-#   gen-lang ARM CHECKPOINT PANEL_NAME PANEL.jsonl LANGS   generation of a panel of the named languages (seeds 11 and 29) into ARM/gen_PANEL_NAME
+#   gen-lang ARM CHECKPOINT PANEL_NAME PANEL.jsonl LANGS [REV]   generation of a panel of the named languages (seeds 11 and 29) into ARM/gen_PANEL_NAME
 #   cleanup ARM                                  remove the weight files under ARM (their names and sizes are recorded)
+# Weights: the generation steps (read, gen, preserve, gen-lang) evaluate the RAW weights unless UPB_GEN_WEIGHTS=ema is
+# set; an EMA generation goes into an arm directory of its own, named *-EMA (ARM names the output directory, the
+# checkpoint is given by path), so raw and EMA files of one checkpoint never share a directory. Each side refuses
+# the other: UPB_GEN_WEIGHTS=ema with another arm name, an arm named *-EMA without it, any other step with it.
 # Everything is written under $UPB_RUNTIME/exp/nc1/ARM. RESULT.json gets status COMPLETE or FAILED.
 set -uo pipefail
 STEP=${1:?}; RES=${2:?}; shift 2
@@ -28,6 +32,16 @@ X="$UPB_RUNTIME/exp/nc1"; mkdir -p "$X" "$(dirname "$RES")"; LOG="${RES%.json}.l
 R9ROOT=$(dirname "$(dirname "$UPB_LEDGER")")
 step() {
   set -e
+  [[ "${1:-}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "ARM must be a plain name (letters, digits, . _ -), got '${1:-}'" >&2; return 2; }
+  W=(); WEXP=raw
+  case "$STEP" in read|gen|preserve|gen-lang)
+      if [[ "${UPB_GEN_WEIGHTS:-}" == ema && "$1" == *-EMA ]]; then W=(--weights ema); WEXP=ema
+      elif [[ -n "${UPB_GEN_WEIGHTS:-}" || "$1" == *-[Ee][Mm][Aa] ]]; then echo "weights: UPB_GEN_WEIGHTS=ema and an arm named *-EMA go together (got '${UPB_GEN_WEIGHTS:-}', arm '$1')" >&2; return 2; fi ;;
+    *) if [[ -n "${UPB_GEN_WEIGHTS:-}" ]]; then echo "UPB_GEN_WEIGHTS applies to the generation steps only, not to $STEP" >&2; return 2; fi ;;
+  esac
+  # the evaluator records the weights it used: a generation directory is accepted only with the expected record
+  # (also one found already complete, which the read / gen steps do not generate again)
+  recorded() { "$UPB_PY" -c "import json,sys; w=json.load(open(sys.argv[1]))['contract']['checkpoint'].get('weights'); sys.exit(0 if w==sys.argv[2] else 'weights: %s records %r, this step expects %r' % (sys.argv[1], w, sys.argv[2]))" "$1/results.json" "$WEXP"; }
   case "$STEP" in
     smoke)  ARM=$1; PARENT=$2; shift 2; D="$X/_smoke/$ARM.$(date -u +%Y%m%dT%H%M%SZ)"
             UPB_STAGE_ESTIMATE_H=0.05 bash "$S/run_train.sh" "$D" "$PARENT" "$@" --steps 6 --eval-every 3 --warmup 2 --max-donor-rows 200 --max-replay-rows 70
@@ -38,7 +52,8 @@ step() {
             "$UPB_PY" -c "import json,sys; sys.exit(0 if json.load(open(sys.argv[1])).get('status')=='COMPLETE' else 1)" "$D/train/results.json" ;;
     read|gen) ARM=$1; CK=$2; PN=$3; PAN=$4; REV=${5:-$(upb_commit)}; D="$X/$ARM/gen_$PN"
             if [[ ! -s "$D/results.json" ]]; then [[ -e "$D" ]] && mv "$D" "$D.failed_$(date -u +%Y%m%dT%H%M%SZ)"
-              UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.2} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG"; fi
+              UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.2} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG" ${W[@]+"${W[@]}"}; fi
+            recorded "$D"
             [[ "$STEP" == gen ]] || bash "$S/run_score.sh" "$D" "$ARM" "$CFG" ;;
     score)  ARM=$1; PN=$2; bash "$S/run_score.sh" "$X/$ARM/gen_$PN" "$ARM" "$CFG" ;;
     retain) ARM=$1; D="$X/$ARM"
@@ -54,7 +69,7 @@ step() {
             CUDA_VISIBLE_DEVICES="" nice -n 10 "$UPB_PY" "$UPB_REPO/experiments/r9/next/derive_merge.py" "$P" "$A" "$B" "$X/$ARM/chimera.pt" "$LAM" ;;
     preserve) ARM=$1; CK=$2; REV=${3:-$(upb_commit)}; D="$X/$ARM/gen_pv"; PAN="$UPB_STAGE/regression/upb_native_r9/panels/panel_test8.jsonl"
             echo "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711  $PAN" | sha256sum -c --quiet
-            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.15} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG" --languages= --per-language 12 --seed 29 --min-seconds 1.5 --max-seconds 14 ;;
+            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.15} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG" --languages= --per-language 12 --seed 29 --min-seconds 1.5 --max-seconds 14 ${W[@]+"${W[@]}"}; recorded "$D" ;;
     infer-parity) ARM=$1; REL=$2; GEN=$3; D="$X/$ARM"; mkdir -p "$D"; . "$UPB_REPO/standalone/guards.sh"
             UPB_STAGE_ESTIMATE_H=0.1 upb_guard_budget "$D/guards" || exit 4
             test -d "$UPB_RUNTIME/infer-deps/pocket_tts"; test ! -e "$D/parity.json"
@@ -63,8 +78,8 @@ step() {
             UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.4} upb_guard_budget "$D/guards" || exit 4
             PYTHONPATH="$UPB_RUNTIME/infer-deps" "$UPB_PY" "$UPB_REPO/tools/release/matched_panel.py" "$ITEMS" "$M23" "$G0" "$REL" "$UPB_FOUNDATION" "$D/gen" \
               --phoneme-root "$UPB_PHONEME_ROOT" --pocket-deps "$UPB_RUNTIME/infer-deps" ;;
-    gen-lang) ARM=$1; CK=$2; PN=$3; PAN=$4; LANGS=$5; D="$X/$ARM/gen_$PN"      # a panel of other languages (supervised track): generation only
-            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.15} UPB_EVAL_UPBN_REV=$(upb_commit) bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG" --languages "$LANGS" --seed 29 --min-seconds 1.5 --max-seconds 14 ;;
+    gen-lang) ARM=$1; CK=$2; PN=$3; PAN=$4; LANGS=$5; REV=${6:-$(upb_commit)}; D="$X/$ARM/gen_$PN"      # a panel of other languages (supervised track): generation only
+            UPB_STAGE_ESTIMATE_H=${UPB_STAGE_ESTIMATE_H:-0.15} UPB_EVAL_UPBN_REV=$REV bash "$S/run_generate.sh" "$D" "$CK" "$PAN" "$CFG" --languages "$LANGS" --seed 29 --min-seconds 1.5 --max-seconds 14 ${W[@]+"${W[@]}"}; recorded "$D" ;;
     export-parity) ARM=$1; ANCHOR=$2; EXPORT=$3; PAN=$4; D="$X/$ARM"; mkdir -p "$D"   # the inference export must generate what the anchor's EMA generates
             head -n 12 "$PAN" > "$D/panel12.jsonl"
             UPB_STAGE_ESTIMATE_H=0.05 UPB_EVAL_UPBN_REV=16ceef2 bash "$S/run_generate.sh" "$D/gen_anchor_ema" "$ANCHOR" "$D/panel12.jsonl" "$CFG" --weights ema
@@ -75,9 +90,9 @@ step() {
   esac
 }
 ( step "$@" ) > "$LOG" 2>&1; rc=$?
-python3 - "$RES" "$rc" "$LOG" "$STEP" "$(upb_commit)" "$*" <<'PY'
+python3 - "$RES" "$rc" "$LOG" "$STEP" "$(upb_commit)" "$*" "${UPB_GEN_WEIGHTS:-}" <<'PY'
 import json, sys
-res, rc, log, step, commit, args = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6]
-json.dump({"status": "COMPLETE" if rc == 0 else "FAILED", "step": step, "args": args, "rc": rc, "commit": commit, "log": log, "log_tail": open(log, errors="ignore").read()[-1500:]}, open(res, "w"), indent=1, ensure_ascii=False)
+res, rc, log, step, commit, args, gw = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], sys.argv[7]
+json.dump({"status": "COMPLETE" if rc == 0 else "FAILED", "step": step, "args": args, "gen_weights_requested": gw or None, "rc": rc, "commit": commit, "log": log, "log_tail": open(log, errors="ignore").read()[-1500:]}, open(res, "w"), indent=1, ensure_ascii=False)
 PY
 exit $rc

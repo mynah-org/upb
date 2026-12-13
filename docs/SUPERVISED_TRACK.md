@@ -390,6 +390,67 @@ and Kabyle data with their receipts, replay of the parent languages, plain objec
 starts, promoted only if every gate passes. It is NOT described as rehearsal-free continual learning: sequential
 acquisition loses the earlier capability partially in two seeds and rehearsal keeps it (readout 29.1-29.2).
 
+### 14.1 Raw against EMA on existing checkpoints (PRE-REGISTERED 2026-12-13, before any generation; diagnostic only)
+**Question.** Every readout of sections 29-35 used the RAW weights. Does any conclusion change on the EMA weights —
+the weights an arm hands to a fork (`--parent-weights ema`) and the weights an export would ship?
+**What runs** (no training; specifications `reviews/20261213_ema/specs/`; step `read` / `gen` / `preserve` /
+`gen-lang` of `experiments/nc1/run.sh` with `UPB_GEN_WEIGHTS=ema`, which only adds the pinned evaluator's own
+`--weights ema` and requires an output arm named `*-EMA`): same checkpoints, panels, seeds, guidance and scorer as
+the raw readouts.
+| checkpoints | panels | worker |
+|---|---|---|
+| anchor `W2-HYBRID` step 8,000, RAW (`G1-RAW`) and EMA (`G1-EMA`), evaluator encoder `16ceef2` | z, s, h, q, parent languages | 1 |
+| `K0Lb` (2,000 steps), `K0` (1,000) | z, s, h, q, parent languages | 1 |
+| `FR3` (500, 1,000 steps), `FS0` (1,000) | French panel; parent languages for `FR3` | 1 |
+| `K0L` (2,000), `K0b` (1,000), `AB6n` (1,000, revision 6 stage 2) | z, s, h, q, parent languages | 2 |
+| `K0s` (1,000) | z, s, h, parent languages | 2 |
+| `B6d` (1,000, revision 6 stage 1) | z, h, q | 2 |
+
+The anchor is read on BOTH weights through this path because every arm forked from its EMA and the parent row of
+readout 32 came from another path. `K0` had no raw q panel: it is generated here as the raw partner (`K0-RAW-QX`,
+into `K0/gen_qx`). Every non-anchor entry pins the evaluator bundle's encoder revision (`c89b99e`; the `upbn`
+package is byte-identical at every revision the raw partners recorded — checked with `git diff` — and the
+evaluator's own source-identity check decides). The four Kabyle panels have the same SHA-256 on both workers
+(checked before queueing); each step fails unless the evaluator's record names the weights the step asked for.
+**What the EMA of an arm is here** (ledger D12-20; decay `min(0.999, (1 + step) / (10 + step))`; at a fork the
+shadow STARTS from the weights loaded from the parent — its EMA for every arm here — and is then averaged from
+step 0, it does not continue the parent's own EMA): the decay is 0.982 at step 500, 0.991 at 1,000, 0.9955 at
+2,000 — a window of roughly 55 / 110 / 220 steps; the starting weights' share is below 1e-15 by step 500. The
+anchor's own EMA at step 8,000 runs at 0.9989 (about 900 steps) under a decaying learning rate, the arms' under a
+constant one. The EMA covers every trainable tensor, the phonetic encoder included (the evaluator overlays
+`model.*` and `cpe.*` and refuses a tensor without a counterpart): an "EMA readout" is the joint EMA of encoder
+and trainable backbone; the two are not separated by this design.
+**Limits fixed before the files exist.** One checkpoint per recipe and seed. The Kabyle panels have ONE generation
+seed (11): a raw-against-EMA difference on them mixes a weight effect with the sampling path, so only PAIRED
+tests on the same items are used (below) and no size of an EMA effect is stated from one panel. The raw partners
+of the arms were generated earlier from the same checkpoints, panels (hashes above), evaluator bytes and seed;
+`G1-RAW` / `G1-EMA` are both generated now. Windows of 55-220 steps restarted at a constant rate say nothing about
+a consolidated run of thousands of steps or about a continued parent EMA.
+**Predictions.** (i) No joint verdict of the gated tool changes between raw and EMA for any arm and panel.
+(ii) Paired, per arm and panel, on the binary outcome of each panel's rule (zˤ / sˤ joint token; ħ, q judged as
+the marked segment; plain twin kept): no exact McNemar test reaches p < 0.01. (iii) Stopping: summed over the
+arms, generations at the frame cap on EMA are not more than on raw by more than 5 on the parent-language panels
+(188 per arm) — whether they are FEWER is open. (iv) French, `FR3` only: 1,000 steps stays worse than 500 on EMA,
+and `FR3` stays better than `FS0` at 1,000. (v) Anchor: raw and EMA agree on the parent-language panel within 2
+generations at the cap per language.
+**Reading rules.** (a) The table gives, per arm and panel: raw, EMA, the gated verdict on each, the paired
+discordant counts (raw only / EMA only) and the exact two-sided McNemar p. (b) **"EMA CHANGES THE READING"** for
+an arm and panel when the gated verdict differs, OR when p < 0.01; and for a panel across arms when the
+discordant counts pooled over the arms give p < 0.01 or every arm moves in the same direction with at least six
+arms (sign test p = 0.031 — reported as a TREND, not as a change, below six). The affected statements of readouts
+29-35 are then re-stated on EMA weights before they are used anywhere. (c) French: phone error rate per sentence
+is paired (same sentence, same seed); the paired bootstrap interval of the difference (10,000 resamples of
+sentences) excluding zero = a change. (d) Parent languages: per language, generations at the cap and the
+recogniser error, paired by item and seed; 12 rows per language decide nothing alone — only the sum over
+languages is read against prediction (iii), and a language is named only if it moves by more than 2 at the cap.
+(e) If nothing is flagged: "no verdict change and no paired difference detected on these checkpoints and panels"
+— NOT equivalence; later readouts use EMA (the fork and export weights) with the weights named in each table,
+and the raw readouts remain provisional as they are. (f) Joint verdicts use the gated tool
+(`experiments/nc1/verdicts.py`), never a count alone. (g) No promotion, stopping claim or recipe decision follows
+from this diagnostic. (h) A failed or refused generation is reported as missing, never replaced by its raw
+partner; rows missing from one side are dropped from the paired test and counted in the table.
+Review before queueing: two independent reviewers (reports and reconciliation: `reviews/20261213_ema/`).
+
 ## 15. What the structured encoder is worth: a three-arm matched comparison (DESIGNED and recorded; NOT launched)
 The track so far shows that supervised training with replay works — which the earlier tokenizer-based generations
 already showed. Whether the structured phonetic encoder gives data efficiency, retention or an advantage on new
@@ -418,3 +479,45 @@ parents (hours, steps, passes per language; `docs/GENEALOGY_AND_RELEASE_ROADMAP.
 write NOT RECOVERABLE where they cannot be. **Not launched** until the trainer and evaluation contracts above are
 stable (trainer revision 7 pinned, EMA semantics written, the stopping metrics calibrated): three parents trained on
 a moving trainer would have to be trained again.
+## 16. Block N2: exposure and plain sequential retention (PRE-REGISTERED 2026-12-13, before any of it is queued; NOT queued until reviewed)
+Why: readout 31.4 withdrew "the gap to the twin term was exposure" until matched comparisons exist; the review of
+the track allocation asks for plain sequential retention before more work on the revision-6 objective. All four
+arms use the trainer of revision 6 as pinned (stage `R6P`), the admitted replay pool, the default Kabyle receipt,
+`--scope joint --max-replay-rows 3000 --flow-batch-multiplier 4 --seed 20261209`. Readouts on EMA AND raw weights
+only if section 14.1 reports "EMA CHANGES THE READING" for an arm of the same length; otherwise on raw weights
+(the weights of every partner below), with the weights named in each table.
+| arm | worker | recipe (difference from its partner) | partner (existing) | question |
+|---|---|---|---|---|
+| `AB0` | 1 | second stage from A-only (`A`, step 1,000, raw), B's rows (`--exclude-donor-segments ðˤ,tˤ,rˤ,zˤ,sˤ`), 1,000 steps, **`--twin-weight 0`** | `AB` (revision 5, 89), `AB6n` (104), `AB6` (122); start 110 | does a PLAIN second stage forget A, and how much against the contrast arms? |
+| `K0X` | 1 | `K0L`'s recipe (3,000 Kabyle rows, plain) to **4,000 steps**, saved at 1,000 / 2,000 / 3,000 / 4,000 | `K0` (1,000), `K0L` (2,000), same seed | learning curve on the same rows: still rising, flat, or falling; stopping against steps |
+| `K0W` | 2 | `K0L`'s recipe with **every admitted Kabyle row** (`--max-donor-rows 100000`), 2,000 steps | `K0L`, `K0Lb` | unique hours against passes over the same rows |
+| `T6L` | 2 | `K0L`'s rows and 2,000 steps **with the detached twin term** (`--twin-weight 1 --twin-detach --twin-frame-frac 0.25`, default pairs) | `K0L`, `K0Lb` | at equal exposure and rows, does the twin term add acquisition, and at what cost to the plain twins? |
+
+Panels: zˤ, sˤ, ħ, full q, parent languages for the final checkpoint of each arm; zˤ and full q at each saved step
+of `K0X`. Estimate 9 GPU-hours (training 3.2, generation 5.8) under the ceiling of 140.
+**Rules** (thresholds of sections 13 and 13.1 and of `docs/OBJECTIVE_R6.md` section 5, unchanged; joint verdicts by
+the gated tool; one seed each, so every statement is "one seed"):
+1. `AB0`, retention: joint zˤ ≥ 100 RETAINED, 24-99 PARTIAL, ≤ 23 FORGOTTEN — counted only if the second stage
+   happened (q judged q ≥ 0.32 on the full panel, plain h ≥ 12 of 31). A difference under 18 joint tokens to a
+   partner decides nothing at one seed.
+2. `K0X`, curve: the 2,000-step save is the same recipe and seed as `K0L` — joint zˤ within 18 of 108, or the
+   run-to-run noise of ONE recipe is larger than assumed and every 18-token rule of this cycle is restated.
+   "Still rising" = step 4,000 above step 2,000 by more than 18; "falling" = below by more than 18; else FLAT.
+3. `K0W`: above `K0L` and `K0Lb` BOTH by more than 18 → unique rows matter at this step count; within 18 of
+   either → not shown.
+4. `T6L` against `K0L` / `K0Lb` (the exposure question): the twin term ADDS acquisition only if joint zˤ exceeds
+   both by more than 18 OR d' on the full q panel exceeds both (1.89, 1.69) by more than 0.5, WITH plain k judged
+   q ≤ 4 of 73 and plain k decoded k ≥ 45; if the twin rules fail, the arm is reported as acquiring at the twins'
+   cost, as `B6d`. Inside those margins: "at equal exposure the twin term adds nothing measurable (one seed)" —
+   which supports, and does not prove, the exposure reading.
+5. Stopping and parent languages as section 13.1 rule 4, reported for every arm; a regression is reported, it does
+   not stop the block.
+**Predictions.** (i) `AB0` PARTIAL: 70-99 joint zˤ, below `AB6n`; second stage happens with q under 0.5.
+(ii) `K0X`: step 2,000 within 18 of `K0L`; step 4,000 FLAT or rising by less than 25; generations at the cap do
+not fall with steps. (iii) `K0W` within 18 of `K0L`. (iv) `T6L`: joint zˤ within 18 of `K0L`; q judged q higher
+(above 0.6) with plain k judged q above 4 — acquisition at the twins' cost, d' not above 2.4.
+**What does not follow.** No recipe decision, no promotion; `AB0` says nothing about a chained generation; the
+targeted-draw arm of readout 31.4 (the twin arm's draws without its loss) needs a trainer option and is not here.
+**Stopping rule of the block:** a failed gate, launcher refusal or budget refusal stops that arm only; nothing is
+re-queued with changed options without a new entry in this section.
+

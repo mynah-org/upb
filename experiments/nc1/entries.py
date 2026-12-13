@@ -19,7 +19,10 @@ for s in spec["entries"]:
         raise SystemExit(f"entry {s['id']}: invalid environment names {bad} or the stage estimate given twice")
     env = "".join(f"{k}={shlex.quote(str(v))} " for k, v in envd.items())
     est = f"UPB_STAGE_ESTIMATE_H={shlex.quote(str(s['gpu_h']))} " if s.get("gpu_h") is not None else ""      # 0 is an estimate too
-    e = {"id": f"SA-{tag}-{s['id']}", "command": env + est + f"bash {shlex.quote(run)} {shlex.quote(str(s['step']))} {{run_dir}}/results.json " + " ".join(shlex.quote(str(a)) for a in s["args"]),
+    args = [os.path.expanduser("~") + a[5:] if isinstance(a, str) and a.startswith("$HOME/") else str(a) for a in s["args"]]     # the specifications kept in the repository write $HOME
+    if any("$" in a for a in args):
+        raise SystemExit(f"entry {s['id']}: an argument still holds an unexpanded variable: {[a for a in args if '$' in a]}")
+    e = {"id": f"SA-{tag}-{s['id']}", "command": env + est + f"bash {shlex.quote(run)} {shlex.quote(str(s['step']))} {{run_dir}}/results.json " + " ".join(shlex.quote(a) for a in args),
          "result_file": "{run_dir}/results.json", "pass_statuses": ["COMPLETE"], "fail_statuses": ["FAILED"], "timeout_s": s.get("timeout_s", 5400), "status": "PENDING",
          "hypothesis": s.get("hypothesis", spec.get("hypothesis", ""))}
     if s.get("depends"):
