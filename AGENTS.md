@@ -1,5 +1,7 @@
 # UPB — instructions for coding and research agents
 
+
+> **Objective (owner, 13 December 2026; `PLAN.md` section 0 is binding on every agent):** one universal backbone with shared, controllable, compositional phonetic representations learned from few, phonetically representative languages. Implementation, recipe, representations and architecture may be questioned; the problem may not be replaced by an easier one (more languages, per-language fine-tuning, inventory coverage).
 Read this file, then `STATE.md`. Open other documents only when the task needs them (`docs/INDEX.md`).
 
 ## Objective (do not reduce it)

@@ -183,3 +183,55 @@ which "the job is dead" needs no person); every other attention case stays manua
 6. Deployment at an idle boundary with the stage gate; turned on per block in its pre-registration.
 The scientific plan and the budget are unchanged by any of this: no queued entry is modified, and the validation
 runs of steps 2 and 4 are small, pre-registered as engineering validation and counted in the budget like any job.
+
+## 9. Atomicity under interruption: the invariant, the fault-injection matrix, and what "identical" means (owner, 13 December 2026; binding on trainer revision A and on the recovery writer)
+**The invariant.** An interruption at ANY instant of a save never makes the last previously valid checkpoint
+unusable: after the interruption, a resume from that earlier checkpoint is accepted without manual repair, and
+nothing that the interrupted save left behind is ever taken for a valid state. A save is valid only when its
+checkpoint file, its index entry and its recorded hash all exist and agree.
+**Fault-injection matrix (to implement as tests; one test per row, each run for a scientific checkpoint and — once
+the writer exists — for a recovery checkpoint).** Interrupt (raise from an injected hook, and for rows marked K also
+by killing a child process) at each boundary, then assert the three post-conditions below.
+| # | interruption point | K |
+|---|---|---|
+| F1 | before anything is written | |
+| F2 | during the write of the temporary checkpoint file (partial bytes) | K |
+| F3 | after the write, before the file's fsync | K |
+| F4 | after fsync, before hashing | |
+| F5 | during hashing | K |
+| F6 | after hashing, before the temporary index is written | |
+| F7 | during / after the temporary index write, before its fsync | K |
+| F8 | after both temporaries are durable, before the checkpoint is published (rename) | K |
+| F9 | between the two publications (checkpoint renamed, index not yet) | K |
+| F10 | after both publications, before the directory fsync | K |
+| F11 | after publication, before the save telemetry / results are written | |
+| F12 | during cleanup of an older recovery checkpoint (before, during and after the removal, and before the retention record is updated) | K |
+| F13 | a disk-full error at each write above | |
+**Post-conditions, asserted after every row.** (P1) the previous valid checkpoint is still accepted by the resume
+checks, unchanged in bytes; (P2) whatever the interrupted save left (temporary files, a published checkpoint
+without index, an index without checkpoint) is either absent or REFUSED as a resume source, and does NOT cause the
+resume from the previous checkpoint to be refused — leftovers of an incomplete save are recognised as such
+(by name or by the missing counterpart) and are quarantined or ignored by rule, never counted as "a later
+checkpoint"; (P3) a save repeated after the interruption succeeds and yields a valid checkpoint. For F12 also:
+never fewer valid recovery points after the interruption than the policy guarantees (the older one is removed
+only after the newer is valid and durable).
+**Design consequence to verify, not assume**: the order is write temporary checkpoint → fsync → hash the temporary
+→ write and fsync the temporary index → publish checkpoint → publish index → fsync the directory; the "later
+checkpoint exists" refusal must not fire on an unindexed leftover of an interrupted save (row F9 is today's
+deadlock, found by the code review).
+**Two different identities, never conflated.**
+- *Numerical identity* (REQUIRED for a run that does not resume and uses no new option, and for a resumed run
+  against an uninterrupted one): the same random-number consumption, batch order, loss values, tensor VALUES of
+  model, encoder, EMA and optimiser state at every saved step — compared tensor by tensor after loading, with
+  dtype and shape, exact equality.
+- *Binary identity of the serialised file* (NOT a requirement): the bytes and the sha256 of a checkpoint file may
+  differ between trainer revisions (storage device recorded in the file, container type, added provenance
+  fields). The serialisation is not to be changed, kept or contorted merely to make hashes equal. Where an
+  equivalence between revisions is claimed, it is shown by the tensor-by-tensor comparison and recorded as such;
+  a file hash identifies one file, it is not an equivalence test.
+- Consequence for the save path: choose the serialisation that is right for memory and safety (one host copy, no
+  double copy); state in the revision's record which fields of a checkpoint changed and that file hashes are not
+  comparable across the revision boundary.
+**No deployment** of the branch before: the fixes, a new independent review, the fault-injection tests green, and
+runtime validation on a worker (torch tests, resume smoke, numerical identity against the deployed trainer on a
+short recipe, save-cost measurement).
