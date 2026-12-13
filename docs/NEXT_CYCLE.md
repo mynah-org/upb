@@ -394,21 +394,38 @@ Rows removed by the exclusion: 1,218 in every seed. Coverage complete in every s
 **1. Registered four-seed verdict: NOT READABLE** — unchanged and not revised: `PXZS2` fails the registered gate G2
 (plain s kept 33 against 36). `PXZS3` and `PXZS4` pass EVERY registered gate, plain s included (41 and 40).
 **2. Verdict under the amended, parent-referenced gate (labelled: post hoc for seeds 1-2, fixed in advance for
-seeds 3-4): OUTCOME A — plain supervision composes the held-out pair.** Gate: plain s kept 37 / 33 / 41 / 40
+seeds 3-4): the thresholds of OUTCOME A are met UNDER THE EXPLORATORY GREEDY DECODE — PROVISIONAL until three
+things the amendment or the audit require exist (scientific review `reviews/20261213_c1_four_seed/`): the paired
+token table of each seed's plain twins against the parent on verified identical tokens; the parent's own
+plain-k-judged-q count; an auditable strength-0 run (the lane effect L rests on generations whose derived weights
+were deleted).** Gate: plain s kept 37 / 33 / 41 / 40
 (each ≥ 30; mean 37.75 ≥ 32.5), plain z kept 23 / 24 / 24 / 22 (each ≥ 15; mean ≥ 16.5), leakage 1 / 1 / 2 / 2 of
 45 and 0 of 24; the one-sided test of a degradation against the parent cannot reject for any seed (the only seed
 under the parent is `PXZS2`, by two tokens of 45: the smallest attainable p is 0.25) — the paired token table
 against the parent is still to be written out. Outcome thresholds: zˤ joint mean 77.0 (≥ 60), no seed under 45
 (minimum 70), L ≥ 60 in all four, sˤ joint mean 21.25 (≥ 20).
-**3. The prospective pair alone** (`PXZS3`, `PXZS4`: specified, gated and amended before their tables were opened):
-every REGISTERED gate passes and outcome A's thresholds hold on the pair by the registered rules themselves —
-zˤ joint 71 and 86 (mean 78.5), L 88 and 113, sˤ joint 24 and 20 (mean 22). This is the cleanest statement the
-block gives: two seeds read under untouched rules compose the held-out pair.
+**3. A prospective replication check on the remaining queued pair** (`PXZS3`, `PXZS4`: queued before seeds 1-2 were
+read, unopened when the gate was amended): every REGISTERED gate passes and outcome A's thresholds hold on the pair
+— zˤ joint 71 and 86 (mean 78.5), L 88 and 113, sˤ joint 24 and 20 (mean 22). **It is SUBORDINATE to the four-seed
+reading and is not a confirmatory verdict**: the block's own amendment says the four-seed reading is the verdict
+and forbids falling back to a passing subset, and the pair was singled out only after seed 2 had failed a gate
+(CORRECTED after the scientific review: the first version of this paragraph called it "the cleanest statement"
+and "untouched rules" — an overreach). It inherits the exploratory decode and the unaudited L.
 **What the four seeds add**: the result does not turn on a seed (zˤ joint 70-86; the twin-term arms ranged 25-80);
 no seed loses the base (decoded z 110-117 of 150; parent 116); switching the modifier vector off removes the mark
 in every seed (5-8 of 150); above strength 1 the base is lost in every seed — the working point is narrow; at
 1,000 steps the joint count is already 61-92. Predictions of the amendment: the four seeds agree within 25 tokens
 (16: right); none loses the base (right).
+**Mechanistic reading of the strength sweep (from the review; HYPOTHESIS)**: at strength 0 the mark falls BELOW the
+untrained parent (5-8 against 38 of 150): training removed the mark the parent gave from context, and routes it
+through the modifier vector; the response is graded up to strength 1; above it the seeds fall off in the order of
+their strength-1 marking (the seed that marks most, `PXZS4`, loses the base first): the modifier direction is not
+orthogonal to the base's identity and the working point is a narrow maximum whose position differs by seed.
+**The one reading that separates "the vector carries the feature" from "a context-conditioned variant of z"**:
+write the modifier on the plain z of sentences that have no emphatic (the block's 24 plain-z twins, or the
+injection panel of readout 15) and generate with the EXISTING `PXZS1-4` checkpoints and the parent: if the mark
+appears at about the held-out rate with z kept, the vector is sufficient outside the emphatic's own contexts.
+Generation only; to be pre-registered with its thresholds before it is run.
 **What it does not show** (unchanged limits): an exploratory decode (calibrated re-scoring is the next step and no
 follow-up is decided before it); one parent; one language and one pair; a probe that marks a quarter of the
 held-out tokens on the untrained parent; the sweep's entries are unverifiable by design. Whether the hybrid
