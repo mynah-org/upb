@@ -1,24 +1,21 @@
 #!/usr/bin/env bash
 # Assemble the files of a UPB-native release into ONE staging directory on a worker, exactly as they would be
-# uploaded, and test them from there: hashes of every file, then a load and one generation in a fresh process that
-# sees ONLY the staging directory and the upstream package (no research tree on its path). Nothing is uploaded.
+# uploaded, and test them from there. Fails closed: every file the card promises must exist. Nothing is uploaded.
 # usage: stage_release.sh TAG          (reads releases/TAG in this checkout and $UPB_RUNTIME/releases/TAG[-samples])
+# Run it from an export of a COMMITTED tree (git archive), with the worker's config/local.env copied in.
 set -euo pipefail
 TAG=${1:?tag}; HERE=$(cd "$(dirname "$0")/../.." && pwd); . "$HERE/standalone/env.sh"
 SRC="$UPB_RUNTIME/releases/$TAG"; SAMPLES="$UPB_RUNTIME/releases/$TAG-samples"; OUT="$UPB_RUNTIME/releases/$TAG-staging.$(date -u +%Y%m%dT%H%M%SZ)"
-test -s "$SRC/model.safetensors"; test -s "$HERE/releases/$TAG/RELEASE.json"; test ! -e "$OUT"
-mkdir -p "$OUT/$TAG/inference" "$OUT/$TAG/upbn" "$OUT/$TAG/samples"
-D="$OUT/$TAG"
+test -s "$SRC/model.safetensors"; test -s "$HERE/releases/$TAG/RELEASE.json"; test -s "$SAMPLES/SAMPLES.json"; test ! -e "$OUT"
+D="$OUT/$TAG"; mkdir -p "$D/inference" "$D/upbn" "$D/samples/audio" "$D/samples/voices"
 cp "$SRC/model.safetensors" "$SRC/cpe_config.json" "$SRC/model.yaml" "$D/"
 cp "$HERE/inference/upb_tts.py" "$D/inference/"
 for f in __init__.py encoder.py schema_v3.py phonetics_v2.py; do cp "$HERE/upbn/$f" "$D/upbn/"; done
 cp "$HERE/releases/$TAG/MODEL_CARD.md" "$D/README.md"
-cp "$HERE/releases/$TAG/RELEASE.json" "$HERE/releases/$TAG/DATA_LICENCES.md" "$D/"
-[[ -f "$HERE/releases/$TAG/requirements.txt" ]] && cp "$HERE/releases/$TAG/requirements.txt" "$D/"
-if [[ -s "$SAMPLES/SAMPLES.json" ]]; then       # audio, its record and the (consented) voice prompts it was made with
-  mkdir -p "$D/samples/audio" "$D/samples/voices"; cp "$SAMPLES/SAMPLES.json" "$D/samples/"; cp "$SAMPLES"/audio/*.wav "$D/samples/audio/"; cp "$SAMPLES"/voices/*.wav "$D/samples/voices/"
-fi
-( cd "$D" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+cp "$HERE/releases/$TAG/RELEASE.json" "$HERE/releases/$TAG/DATA_LICENCES.md" "$HERE/releases/$TAG/requirements.txt" "$D/"
+cp "$SAMPLES/SAMPLES.json" "$D/samples/"; cp "$SAMPLES"/audio/*.wav "$D/samples/audio/"; cp "$SAMPLES"/voices/*.wav "$D/samples/voices/"
+NOTREADY=""
+if [[ -f "$HERE/releases/$TAG/LICENSE" ]]; then cp "$HERE/releases/$TAG/LICENSE" "$D/"; else NOTREADY="no LICENSE file for the weights (the owner's choice)"; fi
 # the manifest's hashes must be the staged files'
 python3 - "$D" <<'PY'
 import hashlib, json, sys
@@ -28,26 +25,34 @@ for name, meta in r["inference_export"]["files"].items():
     assert h == meta["sha256"], f"{name}: staged {h[:12]} is not the manifest's {meta['sha256'][:12]}"
 print("manifest hashes equal the staged files'")
 PY
-# load and generate from the staging directory alone (CPU; the path holds the staged files and the upstream package only)
-if [[ -s "$D/samples/SAMPLES.json" ]]; then
-  env -i HOME="$HOME" PATH="$PATH" CUDA_VISIBLE_DEVICES="" PYTHONNOUSERSITE=1 PYTHONPATH="$UPB_RUNTIME/infer-deps" "$UPB_PY" - "$D" "$UPB_FOUNDATION" <<'PY'
-import hashlib, json, sys, tempfile, os
-d, foundation = sys.argv[1:3]
-sys.path.insert(0, d + "/inference")
-import soundfile as sf, torch
-from upb_tts import UPBTTS
-torch.set_num_threads(8)
-man = json.load(open(d + "/samples/SAMPLES.json")); item = man["items"][0]
-tts = UPBTTS.load(d, foundation, device="cpu")
-import upbn.encoder as E
-assert os.path.realpath(E.__file__).startswith(os.path.realpath(d)), f"the encoder package was not loaded from the staging directory: {E.__file__}"
-wav, info = tts.synthesize(item["ipa"], language=item["language"], voice=tts.voice(f"{d}/samples/voices/{item['voice']}"), seed=11)
-t = tempfile.mktemp(suffix=".wav"); sf.write(t, wav, tts.sr, subtype="PCM_16")
-h = hashlib.sha256(open(t, "rb").read()).hexdigest(); os.remove(t)
-for it in man["items"]:                                          # every staged sample is the file its record names
-    assert hashlib.sha256(open(f"{d}/samples/{it['file']}", "rb").read()).hexdigest() == it["sha256"], it["file"]
-print(json.dumps({"staging_load": "PASS", "encoder_from": "staging", "regenerated": item["file"], "identical_to_the_published_sample": h == item["sha256"], "frames": info.get("frames")}))
-assert h == item["sha256"], "the sample regenerated from the staging directory differs from the staged sample"
+# the shipped command line, from the staging directory alone (CPU; the path holds the upstream package only; no
+# bytecode is written into the staged tree): every staged sample and voice is the file its record names, no file
+# is unlisted, the first sample is regenerated and must be byte-identical; the loader's own file check runs
+# against the staged manifest and the foundation
+T=$(mktemp -d)
+env -i HOME="$HOME" PATH="$PATH" CUDA_VISIBLE_DEVICES="" PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=8 PYTHONPATH="$UPB_RUNTIME/infer-deps" "$UPB_PY" - "$D" "$UPB_FOUNDATION" "$T" <<'PY'
+import hashlib, json, os, subprocess, sys
+d, foundation, tmp = sys.argv[1:4]
+man = json.load(open(d + "/samples/SAMPLES.json")); sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
+listed = sorted(it["file"] for it in man["items"]); present = sorted("audio/" + f for f in os.listdir(d + "/samples/audio"))
+assert listed == present, f"samples listed and present differ: {set(listed) ^ set(present)}"
+assert sorted(man["voices"]) == sorted(os.listdir(d + "/samples/voices")), "voice prompts listed and present differ"
+for it in man["items"]:
+    assert sha(f"{d}/samples/{it['file']}") == it["sha256"], it["file"]
+for v, meta in man["voices"].items():
+    assert sha(f"{d}/samples/voices/{v}") == meta["sha256"], v
+item = man["items"][0]; out = tmp + "/regenerated.wav"
+r = subprocess.run([sys.executable, d + "/inference/upb_tts.py", "--release", d, "--foundation", foundation, "--device", "cpu", "--ipa", item["ipa"], "--language", item["language"],
+                    "--voice", f"{d}/samples/voices/{item['voice']}", "--out", out, "--seed", "11"], capture_output=True, text=True)
+assert r.returncode == 0, r.stderr[-1200:]
+rec = json.loads(r.stdout.strip().splitlines()[-1])
+same = sha(out) == item["sha256"]
+print(json.dumps({"staging_cli": "PASS" if same else "FAIL", "samples_checked": len(listed), "regenerated": item["file"], "identical_to_the_shipped_sample": same, "frames": rec.get("frames"),
+                  "unknown_symbols": rec.get("unknown_symbols"), "warnings": rec.get("warnings")}))
+assert same, "the sample regenerated by the staged command line differs from the staged sample"
 PY
-fi
-( cd "$D" && sha256sum -c --quiet SHA256SUMS ) && echo "staged: $D ($(find "$D" -type f | wc -l) files, $(du -sh "$D" | cut -f1))"
+rm -rf "$T"
+test -z "$(find "$D" -name __pycache__ -o -name '*.pyc')"       # nothing but the release's files
+( cd "$D" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && sha256sum -c --quiet SHA256SUMS )
+echo "staged: $D ($(find "$D" -type f | wc -l) files, $(du -sh "$D" | cut -f1)); SHA256SUMS sha256 $(sha256sum "$D/SHA256SUMS" | cut -c1-64)"
+if [[ -n "$NOTREADY" ]]; then echo "STAGED, NOT READY FOR UPLOAD: $NOTREADY"; else echo "READY FOR THE OWNER'S APPROVAL"; fi

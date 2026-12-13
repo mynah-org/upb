@@ -1,0 +1,55 @@
+{
+ "hub_dataset": "google/fleurs",
+ "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+ "matched_on": "file name column of the split metadata",
+ "metadata_sha256": {
+  "en_us/train.tsv": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852",
+  "en_us/dev.tsv": "9d57ee7e91e9d4c92edb39f6bbea668ef8dc2a3ff96eb510d5580b2ad05d17ec",
+  "en_us/test.tsv": "74c046239374deeb60fa63f258f907388093a32bcaa3140965f70ef05c79f7ca",
+  "hi_in/train.tsv": "fa15b11ca73fd4e8ccb6403f58cde3ac5bbdf27d9654799b3c85c26375489c78",
+  "hi_in/dev.tsv": "cea87c57a37a0d38ed0afce30e68a35ad7b3945414648430fee09a54ca7b72ba",
+  "hi_in/test.tsv": "889e82e2875490f9533ff59ab67326fcfa01cf828fc4412758aaaa1f442a729f",
+  "yo_ng/train.tsv": "804ca1be29fd855f8e17121f5f0e2389a207569ba464d3bd659941a5740ac9cc",
+  "yo_ng/dev.tsv": "04e2411c889be96101e9048dd5cc9fb5c7fc8fe1215d689b0ef3143a98ce741e",
+  "yo_ng/test.tsv": "544a9de2feebdc9af543d856c23ae6788530d2c46b715c6bf04dc23a649473ef",
+  "cs_cz/train.tsv": "18e1acb0e72a3bc3af85c9cef3a466d0a50039b630cd904af0cb01d36cfd6b31",
+  "cs_cz/dev.tsv": "0f49f3fadd4e4d44ef2b36fee059b48424a83bfb2f4f37d9774ac057b100e806",
+  "cs_cz/test.tsv": "51f38f46c8149f98ee8c491c3e90dac092e4f3148612b1381ba0935456d4f6c4",
+  "sw_ke/train.tsv": "4652daed5376e233b274fca6bdd3f28416bb2d619b01a58da2045583663f5e80",
+  "sw_ke/dev.tsv": "97db8ed1e1df72a5bca34ea2b3dd1174cd45b7b57978ce6691851915b1f2cc4a",
+  "sw_ke/test.tsv": "74218f52a1f930dcf92cba7367e87cba753b47bc0661c05e22b5e631b4c9cf6c",
+  "it_it/train.tsv": "8e5a952f1e1f8ced90a38424bfb8c71125fb3d08bbcf1e1ef32c4b242440dfc7",
+  "it_it/dev.tsv": "88c805acbbfee426f80164abdd5b696076d09188f6fe7a7c9a69a21c9e8349df",
+  "it_it/test.tsv": "af1a6d7295547d283441e2ea2e6f24f41d9b26098b47fe3d588930cd053c7b08",
+  "xh_za/train.tsv": "b23a6b376dc2281218b2ad02155c447e22c7c8b7224ab0cecf4c6b0f220de01d",
+  "xh_za/dev.tsv": "0ee100c8eb4e39017e1443392a54af817475256f6c0554843365eb62179eca91",
+  "xh_za/test.tsv": "e3b6ef1b2ab23abb1b74881fbf1a66507d8fb58d4e832dafdddce7be941c65a0"
+ },
+ "rows_by_language": {
+  "en": {
+   "fleurs_train": 1816
+  },
+  "hi": {
+   "fleurs_train": 1518
+  },
+  "yo": {
+   "fleurs_train": 1739
+  },
+  "cs": {
+   "common_voice_by_name": 945,
+   "fleurs_train": 1046
+  },
+  "sw": {
+   "common_voice_by_name": 1638,
+   "fleurs_train": 362
+  },
+  "it": {
+   "mls_by_name": 1208,
+   "fleurs_train": 792
+  },
+  "xh": {
+   "fleurs_train": 348
+  }
+ },
+ "manifest_sha256": "44005561dfa26b2499104ba1debf17d3dd7bcfa3acb89827cdb945002e86bd09"
+}

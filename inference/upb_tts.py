@@ -35,7 +35,7 @@ class UPBTTS:
         self.sr = int(model.config.mimi.sample_rate) if hasattr(model, "config") else 24000
 
     @classmethod
-    def load(cls, release, foundation, device: str = "cuda", dtype: str = "float32"):
+    def load(cls, release, foundation, device: str = "auto", dtype: str = "float32", verify: bool = True):
         import torch
         import yaml
         from pocket_tts import TTSModel
@@ -43,6 +43,10 @@ class UPBTTS:
         sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
         from upbn.encoder import build_encoder
         release, foundation = Path(release), Path(foundation)
+        if device in (None, "auto"):
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+        if verify:                                                      # the files are the release's and the foundation's, by hash
+            verify_files(release, foundation)
         if dtype not in ("float32", "bfloat16"):
             raise ValueError(f"dtype {dtype!r}: float32 (the validated precision) or bfloat16 (changes the generation)")
         weights = load_file(str(release / "model.safetensors"))
@@ -79,12 +83,18 @@ class UPBTTS:
         x, sr = sf.read(str(path), dtype="float32", always_2d=True)
         wav = torch.from_numpy(x.T.copy()).mean(0, keepdim=True)
         wav = convert_audio(wav, sr, self.sr, 1)[..., : int(seconds * self.sr)]
+        have = wav.shape[-1] / self.sr
+        if have < 1.0 or not bool(torch.isfinite(wav).all()) or float(wav.abs().max()) == 0.0:
+            raise ValueError(f"voice prompt {path}: {have:.2f} s of usable audio (at least 1 s of finite, non-silent audio is needed; {seconds:g} s are used when present)")
+        if have < seconds - 0.05:
+            import warnings
+            warnings.warn(f"voice prompt {path} is {have:.2f} s long: the release was evaluated with {seconds:g}-second prompts")
         with torch.no_grad():
             return self.mimi.encode_to_latent(wav[None].to(self.flow.bos_emb.device).float())[0]
 
     def synthesize(self, ipa: str, voice, language: str | None = None, *, cfg: float = DEFAULTS["cfg"], temp: float = DEFAULTS["temp"],
                    seed: int | None = DEFAULTS["seed"], max_frames: int = DEFAULTS["max_frames"], eos_threshold: float = DEFAULTS["eos_threshold"],
-                   eos_countdown: int = DEFAULTS["eos_countdown"], n_steps: int = 1):
+                   eos_countdown: int = DEFAULTS["eos_countdown"], n_steps: int = 1, strict_ipa: bool = False):
         """-> (float32 waveform at self.sr, info). `language` must be one of self.languages or None (null language)."""
         import numpy as np
         import torch
@@ -104,8 +114,13 @@ class UPBTTS:
                 torch.cuda.manual_seed_all(int(seed))
         t0 = time.perf_counter(); first_at = None
         with torch.no_grad():
-            emb, lens = self.encoder.encode_texts([ipa], languages=[language])
-            n_seg = int(lens[0])
+            pack = self.encoder.featurize_texts([ipa], [language])        # the two calls encode_texts makes, kept apart for the parser's counts
+            emb, lens = self.encoder.forward(pack), pack["lengths"]
+            n_seg = int(lens[0]); unknown = int(pack["stats"].get("unknown_symbol", 0))
+            if n_seg == 0:
+                raise ValueError("the IPA string holds no segment (empty, or only spaces, stress marks or punctuation)")
+            if unknown and strict_ipa:
+                raise ValueError(f"{unknown} of {n_seg} segments hold a symbol the parser does not know (strict_ipa)")
             t_emb = emb[0, :n_seg].to(dev, dtype)
             v_emb = Fn.linear(voice[None].to(dev, fl.speaker_proj_weight.dtype), fl.speaker_proj_weight)[0]
             row_cond = torch.cat([fl.bos_before_voice[0], v_emb, t_emb], dim=0)
@@ -161,9 +176,46 @@ class UPBTTS:
                 wav = np.zeros(0, dtype=np.float32)
         total = time.perf_counter() - t0
         dur = len(wav) / self.sr
-        return wav, {"frames": len(kept), "segments": n_seg, "stopped_by_eos": ended, "hit_max_frames": not ended, "duration_s": dur,
+        return wav, {"frames": len(kept), "segments": n_seg, "unknown_symbols": unknown, "stopped_by_eos": ended, "hit_max_frames": not ended, "duration_s": dur,
                      "seconds_total": total, "seconds_backbone": t_lm, "seconds_to_first_frame": first_at,
                      "real_time_factor": (total / dur) if dur else None}
+
+
+def expected_hashes(manifest: dict) -> dict:
+    """{file: sha256} that a release manifest (RELEASE.json) states for the release's and the foundation's files."""
+    out = {"release/" + k: v["sha256"] for k, v in manifest.get("inference_export", {}).get("files", {}).items()}
+    t = manifest.get("training", {})
+    if t.get("model_sha256"):
+        out["foundation/model.safetensors"] = t["model_sha256"]
+    if t.get("tokenizer_sha256"):
+        out["foundation/tokenizer.json"] = t["tokenizer_sha256"]
+    return out
+
+
+def verify_files(release, foundation) -> dict:
+    """Compare the release's and the foundation's files with the hashes of RELEASE.json beside the weights.
+    Raises on a difference; a directory without RELEASE.json is not checked (returns {})."""
+    import hashlib
+    release, foundation = Path(release), Path(foundation)
+    if not (release / "RELEASE.json").is_file():
+        return {}
+    want = expected_hashes(json.loads((release / "RELEASE.json").read_text(encoding="utf-8")))
+    got = {}
+    for name, sha in want.items():
+        root, rel = name.split("/", 1)
+        f = (release if root == "release" else foundation) / rel
+        if not f.is_file():
+            if root == "release" and rel not in ("model.safetensors", "cpe_config.json"):
+                continue                                                 # a file of the manifest that this directory does not carry
+            raise FileNotFoundError(f"{f} is missing")
+        h = hashlib.sha256()
+        with open(f, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 22), b""):
+                h.update(chunk)
+        got[name] = h.hexdigest()
+        if got[name] != sha:
+            raise ValueError(f"{f}: sha256 {got[name][:16]}… is not the release manifest's {sha[:16]}… (wrong file or wrong foundation revision; verify=False loads it anyway)")
+    return got
 
 
 def trim_end(wav, sr: int, keep_s: float = 0.3, below_peak_db: float = 40.0, window_s: float = 0.02):
@@ -184,21 +236,39 @@ def trim_end(wav, sr: int, keep_s: float = 0.3, below_peak_db: float = 40.0, win
     return wav[:min(len(wav), end)]
 
 
+def warnings_of(info: dict, language) -> list:
+    """What a caller should not miss in a generation's record (the audio is written all the same)."""
+    w = []
+    if info.get("unknown_symbols"):
+        w.append(f"{info['unknown_symbols']} of {info['segments']} segments hold a symbol the parser does not know: they were generated from an 'unknown' feature, not guessed")
+    if info.get("hit_max_frames"):
+        w.append("the generation reached the frame cap without a stop: the audio may be cut or end in non-speech")
+    if not info.get("frames"):
+        w.append("no audio frame was generated")
+    if language is None:
+        w.append("no language given: the null language row was used (not evaluated for this release)")
+    return w
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--release", required=True); ap.add_argument("--foundation", required=True)
     ap.add_argument("--ipa", required=True); ap.add_argument("--language", default=None)
     ap.add_argument("--voice", required=True, help="reference recording (first 5 s are used)")
     ap.add_argument("--out", required=True)
-    ap.add_argument("--device", default="cuda"); ap.add_argument("--dtype", default="float32", choices=("float32", "bfloat16"))
+    ap.add_argument("--device", default="auto", help="auto = cuda when available, else cpu"); ap.add_argument("--strict-ipa", action="store_true", help="refuse an IPA string with a symbol the parser does not know (default: generate and report the count)"); ap.add_argument("--dtype", default="float32", choices=("float32", "bfloat16"))
     for k in ("cfg", "temp", "eos_threshold"):
         ap.add_argument("--" + k.replace("_", "-"), type=float, default=DEFAULTS[k])
     ap.add_argument("--seed", type=int, default=DEFAULTS["seed"]); ap.add_argument("--max-frames", type=int, default=DEFAULTS["max_frames"])
+    ap.add_argument("--no-verify", action="store_true", help="do not compare the files with the hashes of RELEASE.json")
     ap.add_argument("--trim-end", action="store_true", help="cut the non-speech after the last audible sound, keeping 0.3 s (post-processing; off by default)")
     a = ap.parse_args(argv)
     import soundfile as sf
-    tts = UPBTTS.load(a.release, a.foundation, device=a.device, dtype=a.dtype)
-    wav, info = tts.synthesize(a.ipa, tts.voice(a.voice), a.language, cfg=a.cfg, temp=a.temp, seed=a.seed, max_frames=a.max_frames, eos_threshold=a.eos_threshold)
+    tts = UPBTTS.load(a.release, a.foundation, device=a.device, dtype=a.dtype, verify=not a.no_verify)
+    wav, info = tts.synthesize(a.ipa, tts.voice(a.voice), a.language, cfg=a.cfg, temp=a.temp, seed=a.seed, max_frames=a.max_frames, eos_threshold=a.eos_threshold, strict_ipa=a.strict_ipa)
+    info["warnings"] = warnings_of(info, a.language)
+    for w in info["warnings"]:
+        print("warning: " + w, file=sys.stderr)
     if a.trim_end:
         info["seconds_cut_at_the_end"] = round((len(wav) - len(trim_end(wav, tts.sr))) / tts.sr, 3); wav = trim_end(wav, tts.sr)
     sf.write(a.out, wav, tts.sr, subtype="PCM_16")

@@ -3,7 +3,7 @@
  "tag": "v0.2.0-preview.1",
  "generation": "G1",
  "class": "experimental preview",
- "status": "CANDIDATE COMPLETE — NOT PUBLISHED: waits for the owner's approval of the exact files (DECISION.md)",
+ "status": "CANDIDATE — NOT PUBLISHED: reviewed twice on 2026-12-13 (reviews/20261213_release/); waits for the owner's listening, licence choice and approval of the exact files (DECISION.md)",
  "prepared": "2026-12-12, completed 2026-12-13",
  "hub_repository": "pocket-tts-upb (proposed: own directory; default branch not moved)",
  "research_anchor": {
@@ -92,9 +92,9 @@
  "capability_matrix": "docs/MODEL_CAPABILITY.md",
  "regression_results": "docs/MODEL_CAPABILITY.md section 2 (against the real-speech floor) and section 4.1 (matched panel against Mixed23 and generation 0, 2026-12-12: not worse on it, cs, en, sw; hi, xh, yo, rw uncalibrated; stopping worse on yo)",
  "blocking_before_publication": [
-  "the owner's listening of the samples",
-  "the owner's choice of the weights' licence",
-  "the owner's explicit approval of the exact files (SHA256SUMS of the staging directory)"
+  "the owner's listening of the 22 samples (no human has listened yet)",
+  "the owner's choice of the weights' licence, and the LICENSE file",
+  "the owner's explicit approval of the exact files (SHA256SUMS of the last staging run)"
  ],
  "standalone_inference": {
   "loader": "inference/upb_tts.py (this repository): torch, numpy, soundfile, pyyaml, safetensors, pocket-tts==4.0.1 from PyPI and the three encoder modules of upbn/; no evaluator, no training tree, no code of another project",
@@ -106,7 +106,8 @@
   "peak_gpu_memory_gib": 1.56,
   "load_seconds": 1.1,
   "bfloat16_backbone": "INVESTIGATED, NOT OFFERED: faster (real-time factor 0.141) and smaller in memory (1.28 GiB), but it changes the generation — 7 of 12 items end at another frame count than float32 (the stop decision at the cap is the same on 12 of 12). It needs its own intelligibility and stopping regression before it can be a deployment artifact",
-  "not_measured": "CPU speed, batch throughput, utterances longer than the 240-frame cap"
+  "not_measured": "CPU speed, batch throughput, utterances longer than the 240-frame cap",
+  "loader_changes_2026_12_13": "input checks and reporting added after the packaging review (unknown IPA symbols counted and reportable as an error, empty text refused, voice prompt under 1 s refused, device chosen automatically, files checked against this manifest, optional end trim); the generation path is unchanged: the staging self-test regenerates a sample made by the earlier loader byte-identically (CPU). The 12-item GPU parity with the research evaluator was run with the earlier loader."
  },
  "hub": {
   "repository": "gabrione/pocket-tts-upb (owner's decision 2026-12-12)",
@@ -114,32 +115,21 @@
   "upload": "NOT DONE: needs the owner's approval of the exact files"
  },
  "languages_note": "seven languages were in the training data; that is not seven validated languages. Supported by the evaluator today: cs, en, it, sw (at its real-speech floor); hi, xh, yo are weakly evaluated and yo stopping fails (docs/MODEL_CAPABILITY.md)",
- "languages_supported": {
-  "certified_by_the_evaluator": [
-   "cs",
-   "en",
-   "it",
-   "sw"
-  ],
-  "trained_not_certified": [
-   "hi",
-   "xh",
-   "yo"
-  ],
-  "not_supported": "yo stopping is unreliable (7 of 24 generations at the length cap); fr and kab are NOT in this file (they exist only in experimental checkpoints)"
- },
  "weights_choice": {
   "shipped": "EMA",
   "measured": "2026-12-13, one generation path, parent-language panel of 94 sentences x 2 seeds: generations at the 240-frame cap raw 34 of 188, EMA 10 of 188 (cs 0, it 0, sw 0, rw 0, en 1, hi 1, xh 1, yo 7); Kabyle test panels raw 15 of 146 and 37 of 407, EMA 0 and 0",
   "stit_stop_table": "mean trailing non-speech raw 3.86 s, EMA 2.26 s (paired difference -1.60 s, interval -2.21 to -0.99); among the 152 pairs where neither is at the cap, EMA 1.33 s against raw 1.75 s",
-  "execution_audit": "reviews/20261213_audit/ (the generations are VERIFIED entries of its last pass)"
+  "execution_audit": "reviews/20261213_audit/ (the generations are VERIFIED entries of its last pass)",
+  "note": "the two other panels (146 and 407 generations) are KABYLE test panels: a language this file was not trained on, quoted only as stop counts of the same weights; raw-against-EMA phone error is not tabulated (the records of 2026-12-10 say 'same error rates'; the recognition of the 13 December generations was still running when this was written)"
  },
  "known_weaknesses": [
-  "trailing non-speech after a normal stop: 1.3 s on average against about 0.65 s in real recordings",
-  "the stop frame partly follows the seed: 32 % of the generations stop at a frame shared by >= 5 sentences of the same seed (earlier models on the same sentences: 5-13 %); those carry a median 1.7 s of trailing non-speech",
+  "trailing non-speech after a normal stop: mean 1.59 s, median 1.08 s over the 178 normal stops of the 94-sentence panel (real recordings: about 0.65 s); 26 % above 2 s",
+  "the stop frame partly follows the seed: 32 % of the generations stop at a frame shared by >= 5 sentences of the same seed (earlier models on the same sentences: 5-13 %)",
+  "5 of 178 normal stops (3 sentences) have much less audible speech than the text implies (STIT premature-end flag): probably incomplete; not listened to",
   "yo: 7 of 24 generations at the cap",
-  "hi, xh, yo not certified by the recogniser (real-speech floor above 0.30)",
-  "no listening score, no speaker-similarity score, nothing longer than 19 s"
+  "hi, xh, yo not judged by the recogniser (real-speech floor above 0.30)",
+  "no listening score, no speaker-similarity score, nothing longer than 19 s",
+  "the optional end trim of the loader is a level rule that was not validated"
  ],
  "samples": {
   "where": "samples/ (22 files, SAMPLES.json)",
@@ -147,9 +137,50 @@
   "generated_by": "inference/upb_tts.py from the export, CPU float32, seed 11, default settings"
  },
  "closed_2026_12_13": [
-  "xh source and licence (FLEURS xh_za, CC BY 4.0, verified by row)",
-  "consented example voices (CC0 donations)",
-  "yo stopping: not fixed — yo is listed as trained, not supported",
-  "speaker similarity: stated as not measured in the card"
- ]
+  "row check of every FLEURS language (7,621 rows, train split) and identification of all 11,412 rows",
+  "foundation's published terms read; prohibited-use statement carried in the card",
+  "consented example voices (CC0 donations); sample texts identified by corpus",
+  "yo stopping: not fixed — yo is trained, not an evaluated preview language",
+  "speaker similarity: stated as not measured"
+ ],
+ "languages": {
+  "trained": [
+   "cs",
+   "en",
+   "hi",
+   "it",
+   "sw",
+   "xh",
+   "yo"
+  ],
+  "evaluated_preview_languages_automatic_phone_recognition_only": [
+   "cs",
+   "en",
+   "it",
+   "sw"
+  ],
+  "trained_not_judged_by_the_recogniser": [
+   "hi",
+   "xh",
+   "yo"
+  ],
+  "not_in_this_file": [
+   "fr",
+   "kab"
+  ],
+  "note": "12 held-out sentences x 2 seeds per language, one recogniser, no human listening; yo: 7 of 24 generations at the length cap"
+ },
+ "license": {
+  "weights": "OWNER'S DECISION BEFORE UPLOAD (proposed: cc-by-4.0)",
+  "foundation": "cc-by-4.0, kyutai/pocket-tts, with its prohibited-use terms (repeated in the card)",
+  "code": "MIT",
+  "data": "DATA_LICENCES.md"
+ },
+ "data_rows": {
+  "check": "reviews/20261213_release/data_rows_check.json",
+  "fleurs_train_checked_by_row": 7621,
+  "common_voice_17_by_file_name": 2583,
+  "multilingual_librispeech_by_file_name": 1208,
+  "unidentified": 0
+ }
 }

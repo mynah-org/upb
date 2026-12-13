@@ -1,4 +1,8 @@
-"""The loader's optional end trim (pure numpy: no model is loaded)."""
+"""The loader's helpers that need no model: the optional end trim, the file check, the warnings (pure Python + numpy)."""
+import hashlib
+import json
+
+import pytest
 import importlib.util
 import pathlib
 
@@ -35,3 +39,40 @@ def test_audio_without_sound_or_shorter_than_a_window_is_returned_unchanged():
     assert len(tts.trim_end(np.ones(10, np.float32), SR)) == 10
     assert len(tts.trim_end(tone(1.0), SR)) == SR                                 # nothing to cut
     assert len(tts.trim_end(np.zeros(0, np.float32), SR)) == 0
+
+
+def release(tmp_path, tamper=None):
+    rel = tmp_path / "rel"; fnd = tmp_path / "fnd"; rel.mkdir(parents=True); fnd.mkdir(parents=True)
+    files = {rel / "model.safetensors": b"weights", rel / "cpe_config.json": b"{}", fnd / "model.safetensors": b"codec", fnd / "tokenizer.json": b"tok"}
+    for f, b in files.items():
+        f.write_bytes(b)
+    sha = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()
+    man = {"inference_export": {"files": {"model.safetensors": {"sha256": sha(rel / "model.safetensors")}, "cpe_config.json": {"sha256": sha(rel / "cpe_config.json")}, "model.yaml": {"sha256": "0" * 64}}},
+           "training": {"model_sha256": sha(fnd / "model.safetensors"), "tokenizer_sha256": sha(fnd / "tokenizer.json")}}
+    (rel / "RELEASE.json").write_text(json.dumps(man))
+    return rel, fnd
+
+
+def test_the_file_check_accepts_the_manifests_files_and_rejects_others(tmp_path):
+    rel, fnd = release(tmp_path)
+    assert set(tts.verify_files(rel, fnd)) == {"release/model.safetensors", "release/cpe_config.json", "foundation/model.safetensors", "foundation/tokenizer.json"}
+    (fnd / "tokenizer.json").write_bytes(b"another revision")
+    with pytest.raises(ValueError, match="tokenizer.json"):
+        tts.verify_files(rel, fnd)
+    rel, fnd = release(tmp_path / "b"); (rel / "model.safetensors").write_bytes(b"other weights")
+    with pytest.raises(ValueError, match="model.safetensors"):
+        tts.verify_files(rel, fnd)
+    rel, fnd = release(tmp_path / "c"); (fnd / "model.safetensors").unlink()
+    with pytest.raises(FileNotFoundError):
+        tts.verify_files(rel, fnd)
+    rel, fnd = release(tmp_path / "d"); (rel / "RELEASE.json").unlink()
+    assert tts.verify_files(rel, fnd) == {}                                       # nothing to compare with: stated by the empty answer
+
+
+def test_warnings_name_what_a_caller_must_not_miss():
+    ok = {"frames": 60, "segments": 20, "unknown_symbols": 0, "hit_max_frames": False}
+    assert tts.warnings_of(ok, "it") == []
+    assert any("null language" in w for w in tts.warnings_of(ok, None))
+    assert any("does not know" in w for w in tts.warnings_of({**ok, "unknown_symbols": 2}, "it"))
+    assert any("frame cap" in w for w in tts.warnings_of({**ok, "hit_max_frames": True}, "it"))
+    assert any("no audio frame" in w for w in tts.warnings_of({**ok, "frames": 0}, "it"))
