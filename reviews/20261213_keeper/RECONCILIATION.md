@@ -37,3 +37,14 @@ started by hand at 06:53 UTC (about 14:53 UTC), with entries pending past it; (4
 logs `start`, the state files are written, the session and the GPU job are alive two minutes after cron exits, the
 next round logs `healthy`, no `KEEPER_ATTENTION`, no fallback log, checkout unchanged. Until (4) has passed on a
 worker the keeper is not left unattended there. Stop at any time: `touch <runtime>/KEEPER_STOP`.
+
+## Round 5 — review of the INSTALLED revision before the live switch (13 December, 13:35 UTC; `PROMPT_ROUND5.md`, `ROUND5_LIVE_SWITCH.md`; read-only enforced, nothing run by the reviewer)
+Verdict: GO WITH CONDITIONS, for a supervised handoff only. Conditions checked on both workers at 13:36 UTC:
+| condition | state |
+|---|---|
+| F1: a tmux server created by cron may not survive the cron session (linger, `KillUserProcesses`) | `Linger=no` on both; `KillUserProcesses` is not set in the logind configuration (the system default: user processes are not killed at logout); a tmux server on the default socket already runs on both, started from a login weeks ago, with sessions that outlived their logins — the session the keeper creates joins that server. Residual risk: a restart of the tmux server itself. The post-restart check includes "still alive two minutes after the cron round" |
+| F2: the cron line must point at the live checkout | yes on both (`~/upb/standalone/keeper_cron.sh`), one line each, dry rounds log `healthy`, checkouts clean. **Worker 1's checkout is `3068d54`; worker 2's is `ef1cb71`** (six commits later, fast-forwarded at 08:42 UTC to bring specification files; no difference under `standalone/`, `experiments/r9`, the cycle runner, the trainer or the probe — checked with `git diff --stat`; trainings and gates have passed on it since) |
+| pre-switch checks | no stop file, no attention file, no keeper state on either; free disk 833 / 968 GB; the python of `env.sh` is the running worker's |
+| F3: a job leaving a detached descendant is invisible after a clean exit | ACCEPTED as a limit: the cycle runner's steps run in the foreground and wait for their children; not tested for every step |
+| F4-F6: latches that need a person (stale RUNNING heartbeat, a session without the lock, three starts) | by design; `docs/STANDALONE.md` says how to clear each; the post-restart checklist of the review (its section 3) is the procedure |
+| freeze manual queue edits and pulls during the window; one worker first | ADOPTED: worker 1 goes live first and is observed through the review's success sequence; worker 2 follows after it |
