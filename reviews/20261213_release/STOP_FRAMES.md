@@ -38,3 +38,21 @@ would remove nearly all cap cases with at most 3 early stops of 146). The earlie
   (seed 11: frames 83, 59, 124; seed 29: frames 34, 75, 72, 125). What it does not show is why G1 does it more
   than the earlier models (candidates: the stop head's training under the joint objective; the trailing silence
   of the training targets — both are questions of section 14 item 3, not of this release).
+
+## Would a lower stop threshold fix it? (offline replay of the stop-logit traces, 13 December, CPU)
+`experiments/nc1/eos_trace_summary.py` on the same VERIFIED generations (parent-language panel, 188 per system):
+the threshold can only be lowered offline (nothing exists after the actual stop). "Early" = the stop would come
+more than two frames before the end of speech as STIT's level-based estimate places it — an estimate.
+| G1, EMA weights | at the cap | would stop early | trailing after a normal stop |
+|---|---|---|---|
+| threshold −1 (the default, as generated) | 10 | — | 1.59 s |
+| −2 | 4 | 3 of 188 | 1.44 s |
+| −4 | 0 | 13 of 188 | 0.93 s |
+| −6 | 0 | 19 of 188 | 0.57 s |
+(raw weights: −2: cap 13, early 7; −4: cap 1, early 25.) Mean stop logit while speech lasts −11.2; in the half
+second after its end, mean −6.6, maximum −4.3: after the speech the logit sits well below the threshold.
+**Reading**: on the supported languages no single threshold removes the trailing silence without cutting speech
+(−4 would cut about 7 % of the generations). The default stays −1 for the preview; −2 is the only lower value
+whose predicted cost is small (3 of 188), and it removes little. A fix belongs to training (the stop head), not
+to the threshold — an input to section 14 item 3. On the Kabyle panel of an acquisition arm the same replay had
+looked better (at most 3 of 146 early at −4): the trade-off depends on the language set.

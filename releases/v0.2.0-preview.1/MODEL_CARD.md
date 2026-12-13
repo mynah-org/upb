@@ -91,8 +91,9 @@ the first frame, 1.56 GiB peak GPU memory, 1.1 s to load.
 Generations at the 240-frame cap, EMA weights, 24 generations per language (12 sentences × 2 seeds), measured
 2026-12-13 through the same code as every other number here: cs 0, it 0, sw 0, en 1, hi 1, xh 1, **yo 7**.
 The stop rule is a threshold on the model's stop logit (`--eos-threshold`, default −1, the value every number of
-this card was measured with). A lower threshold stops earlier; it is NOT evaluated for this release and is not
-the default.
+this card was measured with). A lower threshold stops earlier and can cut speech: replayed offline on the
+same generations, −2 would leave 4 at the cap with 3 of 188 predicted early stops, −4 none at the cap but about
+7 % cut short. The default stays −1.
 
 ## Samples
 `samples/`: 22 files — 2 sentences each for cs, en, it, sw and 1 each for hi, xh, yo (the three languages this
