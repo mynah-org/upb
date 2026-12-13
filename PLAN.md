@@ -907,3 +907,20 @@ languages".
   spreading modifier, with an encoder-norm cliff beyond it — the pattern of rule 3 (norm-balanced encoder first)
   for THIS feature; nothing yet for a feature realised inside a fast segment (stop voicing, place), which is
   what stage 1 step 5 must still generate.
+- **The calibration on real speech that the row above asked for (`reviews/20261213_research/realcal.py`; the panel's own
+  REAL recordings, 150 zˤ and 24 plain-z tokens from different sentences, fixed 100 ms window on the consonant and
+  the 80 ms after it; EXPLORATORY: between-sentence comparison, one panel, no codec round trip yet).** In real
+  speech the emphatic differs from the plain sibilant mainly AFTER the consonant: following-vowel centre 874
+  against 1,117 Hz (−243 Hz, −0.60 standard deviations); on the consonant itself the difference is small (centre
+  −178 Hz, −0.17 sd; share above 4 kHz 0.354 against 0.401; voicing unchanged). Generated tokens at the trained
+  strength: following-vowel centre 897 Hz (`PXZS1`) and 870 Hz (`PXZS4`) — AT THE REAL EMPHATIC'S VALUE, and the
+  model's change from strength 0 to 1 (−158 to −206 Hz) is of the real contrast's size. On the consonant the
+  model moves MORE than real speech does (centre −427 to −954 Hz; share above 4 kHz down to 0.336 in `PXZS1`, close
+  to real, but 0.223 in `PXZS4`, well below real): the partial loss of sibilance at strength 1 is, in the
+  high-gain seeds, the START OF THE BASE'S EROSION, not part of the feature. Conclusions to carry: (i) the valid
+  acoustic correlate of this contrast is on the following vowel, and on it the held-out phone is realised like a
+  real one, in a graded, causal and voicing-specific way; (ii) the seeds differ in how far the modifier
+  overshoots on the consonant, which is the norm imbalance of D2, and the working strength is seed-dependent
+  (about 0.75-1); (iii) the block shows composition of a SPREADING feature with an unseen host by two independent
+  instruments (recogniser + probe; signal measures) — and still nothing about features realised inside a fast
+  segment.
