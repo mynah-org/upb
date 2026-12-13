@@ -196,6 +196,10 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
 - [ ] **Replay line FROZEN** by the owner (`PLAN.md` 8): R1 and queued blocks are read; nothing new extends it.
 - [ ] Block ST2 is REFUSED AS WRITTEN and must not be queued; block ST1 version 2 is superseded by the from-scratch test unless the owner asks for it.
 
+## Found by the owner while listening (13 December, night)
+- [ ] **The release samples speak half sentences.** Every corpus row is one recording cut in two: the first words are the voice prompt, the rest is the target (`self_prompt: true`, with `words_prompt` / `words_target` and the full transcription in `split.ipa_full` — VERIFIED on the training manifest). The 22 release samples reuse those TARGET halves as input, so each starts in the middle of a sentence. Not a synthesis bug (the audio says exactly the IPA given), but wrong for a public demo: before any upload, regenerate the release samples from COMPLETE sentences (`split.ipa_full` or new text) with the donated voices — inference only, on a worker, then a new listening pack with an `index.html` in English that shows the exact IPA spoken beside the full text.
+- [ ] The same fact matters scientifically (`PLAN.md` 13.2, D4): in training, every prompt is the FIRST HALF OF THE SAME RECORDING as its target — same speaker, language, channel, and the sentence's own beginning. The model has only ever learned to CONTINUE a recording; a donated voice with unrelated content, as in the release samples, is outside that regime. The prompt test of stage 1 and idea I4 (prompts from other utterances) address exactly this.
+
 ## Decisions that are the owner's (pending on 13 December, 16:20 UTC)
 1. **G1 preview**: listen to the pack delivered on 13 December (22 samples + suspected incomplete generations),
    then approve — or not — the upload of exactly the 39 staged files (`releases/v0.2.0-preview.1/DECISION.md` 6-7).
