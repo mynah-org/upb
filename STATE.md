@@ -35,6 +35,62 @@ unchanged; `RECONCILIATION.md`: every finding with class, evidence, affected run
   Owner deliverables in the owner's download folder: the listening pack (ZIP, 83 files, verified) and the
   scientific report of 13 December (PDF; pages 1-6 checked visually, the rest not yet).
 
+## CUMULATIVE CHECKLIST (owner's rule, 13 December: nothing assigned is dropped; update the mark and the date in place; `[x]` done and verified, `[~]` partly, `[ ]` open)
+Last edited 12:25 UTC, 13 December. Each line names where its evidence is or what the next executable action is.
+
+**A. G1 release (`v0.2.0-preview.1`) — no upload before the owner's approval**
+- [x] candidate selected by measurement, staged (39 files, `SHA256SUMS` `4d844c2b…569e`), licence CC BY 4.0 / MIT, EOS default unchanged — `releases/v0.2.0-preview.1/DECISION.md`
+- [x] two release reviews reconciled — `reviews/20261213_release/RECONCILIATION.md`
+- [~] reproducibility: staging self-test byte-identical in the worker's environment; a clean environment from `requirements.txt` installs and runs but its audio is NOT byte-identical (PyPI CPU build of torch). **Open: a MATCHED PyTorch environment** — record the exact torch build of the samples (`pip freeze` of the worker's environment beside the staging), regenerate one sample in a clean environment with that build, and state in the card which build reproduces the bytes; measure whether the PyPI-build audio differs audibly (STIT observe + recogniser on both)
+- [x] listening pack delivered to the owner (ZIP, 83 files, lossless, verified) — built by `/tmp/make_pack.py` on worker 1, pack kept at `~/upb-runtime/releases/UPB_G1_v0.2.0-preview.1_LISTENING_PACK/`
+- [ ] the owner listens (22 samples + 5 suspected incomplete + failures) — a condition of the upload
+- [~] scientific PDF of 13 December delivered; all 8 pages checked visually once; rebuilt afterwards with the third review's row (that last build not re-viewed); known cosmetic defect: axis labels of figure 5 — source `reviews/20261213_report/build_report.py`
+- [ ] the owner's approval of exactly the staged files → upload to the tag's directory → verify hub hashes → `docs/RELEASE_REGISTRY.md`
+
+**B. Stopping (EOS) and completion — CPU first, no training**
+- [x] offline threshold replay on G1 with per-item trace accounting (numbers unchanged) — `reviews/20261213_astra_63_upb_review/eos_replay_g1_pv.json`
+- [ ] formal reading of block 14.1 (raw against EMA; needs `logs/ema.DONE` on worker 1 — chain still scoring at 12:20 UTC), then 14.2 (mixes) and 14.2b (interpolation / averaged checkpoints); raw-against-EMA phone error table for the release report
+- [ ] re-run the five-arm Kabyle replay (`reviews/20261213_ema/tables`) with the accounting tool
+- [ ] pre-registration of the inference-time stop calibration (thresholds; patience rule needs a generation run) with STIT completion and truncation checks, then a Neon review
+- [ ] calibrated completion check per language in STIT (intact / clipped / silent-tail / repeated controls); the five suspected incomplete generations inspected against it
+
+**C. Scientific readouts (a table is quoted only after `audit_entries.py` + `audit_pairs.py` say VERIFIED)**
+- [ ] N2: Kabyle curve `K0X` / `K0Xb` (2k, 3k, 4k) — chain `upb-n2-readout`; `K0Xb2k` panels queued 12:17 UTC (not in that chain's arm list)
+- [ ] plain chain `A0` / `A0b` → admission of `A0B0` by rule 4 (the plan now holds `A0b-EMA`; needs the corrected plan on the worker or a run from an export)
+- [ ] C1 two-seed outcome (`upb-c1-readout`), then the four-seed verdict (`upb-c1b-readout`, waits for `PXZS4`) by the amended rules; follow-up block by outcome
+- [ ] F2 French curve: `FX3` (worker 1, running) and `FX3b` (worker 2, queued); **the French readout is not covered by any chain** — pattern of `experiments/nc1/readout_ema.sh` lines 59-69 + `paired_recognition.py`; five-row table of section 17
+- [ ] probes of 14.2b (`K0L-A025/050/075`, `K0X2k/3k/4k`, `K0X-AVG`) with `stit_stop_summary.py`
+
+**D. Independent review of 13 December (Astra) — `reviews/20261213_astra_63_upb_review/RECONCILIATION.md`**
+- [x] 02 literal paths (fixed, re-run watched) · [x] 01 budget fail-open (fixed on `main`) · [x] 09 trace accounting · [x] 10 findings text · [x] 08 STIT paired bound (local commit) · [x] `A0b-EMA` in the plan
+- [ ] deploy `main` on both workers with the test suite (budget fix, plan) — at the keeper boundary
+- [ ] 01: scan the guard records for a past admission with an empty peer history; concurrent admission near the ceiling (rule only)
+- [ ] 06 expected rosters and missingness bounds (STIT `universe` → `joint_table.py`, `verdicts.py`)
+- [ ] 07 identity fixtures (third sounds, deletions) at the real thresholds; STIT identity v3 for new verdicts
+- [ ] 03 / 04 trainer invariants (resume, empty pool, non-finite gradients) as one reviewed revision; resumes of experimental arms forbidden meanwhile
+- [ ] 05 receipt built from the parsed buffer (STIT + `build_dose.py`)
+- [ ] 12 access gate bounds · [ ] 13 ledger rebuilt and installed (419 findings) · [ ] multi-language donor admission (before G2)
+- [ ] Muse review of today's fixes — launched 12:22 UTC, `.work` review directory `20261213_fixes`; reconcile once into `reviews/20261213_astra_63_upb_review/`
+
+**E. Operations**
+- [ ] keeper: switch to live at the 14:53 UTC boundary on both workers and OBSERVE the first restart and a job actually continuing (timer set for 14:38 UTC)
+- [ ] runner's reuse path closed (idle boundary) · [ ] GPU sampler and readout chains checked alive after the restart
+- [ ] overnight work: both workers must hold reviewed, rendered, budget-checked work and their scoring chains — worker 1 has none after about 14:15 UTC, worker 2 none after about 15:15 UTC (see "UPDATE 12:20")
+
+**F. Trainer revision 7 — NOT deployed**
+- [ ] reproducible CPU command for the feature-equivalence evidence (rows removed by revision 6 and 7 on the manifests in use; expected 1,218 for the joint holdout), committed with its output
+- [ ] remaining review findings (mixed quantity marks, tied geminates, contradictory items)
+
+**G. STIT**
+- [~] paired bound: local commit `33b7816` on the pinned branch — **open**: Muse review, push after the owner's review, install on both workers, record the new pin
+- [ ] rosters / attempted-population accounting; receipts; completion calibration (items B, D)
+- [ ] capability matrix updated for the day's additions
+
+**H. Handover to Codex**
+- [~] this file (resume sections), `docs/RELEASE_PROCESS.md`, the reconciliations — kept current at every milestone
+- [ ] cold-start phase 2: a fresh agent resumes from the repositories only and reports gaps (phase 1: `reviews/20261213_cold_start/`)
+- [ ] cross-repository agent documentation (UPB, STIT, the runtime project): one consistent statement of deployed revisions, pins and the reviewer channels
+
 ## RESUME HERE — state persisted at 09:25 UTC on 13 December, before a session limit (verified on the workers, not from memory)
 **Owner's priorities for the rest of Sunday and the night (restated 13 December):** (1) finish the raw / EMA
 stopping investigation, inference-time stop calibration with STIT completion and truncation checks BEFORE any new
