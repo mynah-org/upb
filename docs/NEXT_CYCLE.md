@@ -414,6 +414,34 @@ best flat against best hybrid: a flat parent may need other steps to generalise 
 **Prediction**: flat passes the gates and the seen q; held-out zˤ joint 10-35 (FLAT DOES NOT or IN BETWEEN); the
 flat arm marks the held-out pair in under 40 of 150.
 
+## Block C1 extensions for the night of 13 December (PRE-REGISTERED before the tables of `PXZS3` / `PXZS4`, of block C1-F and of anything below are opened; nothing below exists)
+Both extensions reuse block C1's recipe, panels, evaluator pin and the AMENDED parent-referenced gate G2 (each
+parent's own levels on these panels are read and written here before its arms' tables are opened); the registered
+gates are reported beside the amended ones wherever both exist. No strength sweep in either (the flat encoder has
+no modifier vector; for parent 2 the sweep is not needed to answer the question asked).
+**(a) Flat encoder, seeds 3 and 4** — `PFZS3` (seed 20261211), `PFZS4` (seed 20261212), worker 2, block C1-F's
+specification with only the seed changed. Why: the hybrid block has four seeds and the flat comparator two; the
+hybrid − flat reading would compare a four-seed mean with a two-seed mean. Reading: block C1-F's three readings on
+the FOUR-seed flat mean, "neither seed" read as "no seed"; the two-seed reading of C1-F is stated first, as
+registered.
+**(b) Block C1-P2: a second hybrid parent** — `PYZS1` (seed 20261209), `PYZS2` (seed 20261210), worker 2, block
+C1's recipe from the independent hybrid parent **W2-HYBRID-P2** step 8,000 (sha256 `d6dd111c…`, copied from worker 1
+and hash-checked before queueing) after a 6-step smoke. Why: every C1 result is seeds of ONE parent; this is the
+only inexpensive estimate of parent-to-parent variation for the hybrid architecture. Reading (fixed now), on
+held-out zˤ joint at strength 1, 2,000 steps, RAW, gates first:
+- **REPLICATES ON A SECOND PARENT**: gates pass in both seeds, zˤ joint two-seed mean ≥ 60 with neither seed
+  under 45, lane evidence not required (no sweep) — then "plain supervision produces the held-out pair" is a
+  property of two independently trained hybrid parents (still one architecture, one language, one decode).
+- **DOES NOT REPLICATE**: zˤ joint < 30 in both seeds with gates passed — the parent-1 result is parent-specific.
+- **IN BETWEEN / NOT READABLE**: anything else / a failed gate in a VERIFIED run; stated with the numbers.
+sˤ joint is reported beside each, descriptive. Earlier evidence on parent 2 (twin term, zˤ only held out, one
+seed): marked 0.78, joint 90 of 150.
+**Order of work stays as the scientific review set it**: the calibrated identity re-scoring of the existing
+generations comes first on the CPU; these GPU runs only make sure the audio exists when it is done.
+**Predictions**: (a) the two extra flat seeds fall in the same reading as the first two; (b) parent 2 REPLICATES
+(joint 60-90 in both seeds).
+`reviews/20261213_night/specs/spec_w2_c1x.json` (33 entries, about 4.5 h measured).
+
 ## Probe P2 — is the base linearly recoverable inside the encoder, and does the seed that lost it differ? (CPU; expectations written 2026-12-13 before the first run)
 Tool `experiments/r9/next/encoder_context_probe.py` (readout section 33.1 says why the first probe measured the
 wrong quantity). On the zˤ and sˤ panels' real sentences, with the Kabyle language set, per layer of the encoder:

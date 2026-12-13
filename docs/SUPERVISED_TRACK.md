@@ -555,6 +555,17 @@ alone did not see this. **Consequence for item 3 (stopping) and item 4 (gates): 
 per seed — generations at the cap, trailing non-speech after a normal stop against real recordings, and the share
 of generations at a seed-shared frame.** The threshold calibration (pre-registration owed) is read on all three.
 
+### 14.2d RAW panels of the curve at 3,000 and 4,000 steps (PRE-REGISTERED 13 December; evaluation only; from the scientific review `reviews/20261213_tracks/`, question 4)
+Section 14.1 found that the averaged weights change the reading at 2,000 steps, in opposite directions in the two
+seeds. The curve of section 16 was read on EMA only. Whether that reversal persists at the operating regime decides
+nothing alone but is the measurement missing for the fork / export rule. Generations: `K0X` (worker 2) and `K0Xb`
+(worker 1), RAW weights, steps 3,000 and 4,000: zˤ panel, full q panel, parent languages (12 generations;
+`spec_w1_n2r.json`, `spec_w2_n2r.json`). Reading: block 14.1's rules, per arm and panel, raw against the EMA
+panels that exist — "EMA CHANGES THE READING" when the gated verdict differs or the paired p < 0.01; the Swahili
+change against the anchor is also read on raw weights (the EMA-window check of 16.1's third reading). No promotion
+or recipe decision follows from it. Prediction: at 3,000 and 4,000 steps raw and EMA agree on the gated verdict
+(both ACQUIRED) and Swahili's loss is the same on raw weights within 0.02.
+
 ### 14.3 Block E1: does a learning-rate cool-down make the averaged weights stop like the raw ones? (PRE-REGISTERED 2026-12-13, before the formal readout of 14.1 and before any arm exists; NOT queued until reviewed)
 **REFUSED AS WRITTEN by the independent review (`reviews/20261213_e1/NEON.md`, 13 December; nothing of it was
 queued):** the cosine to a tenth lowers the learning-rate integral by about 45 % and cools both parameter groups,
