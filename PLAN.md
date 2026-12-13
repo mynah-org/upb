@@ -301,3 +301,125 @@ keep both properties. Order of tests: (1) cap forensics (CPU; do caps happen aft
 it removes and whether it truncates speech: a candidate default for the NEXT preview, never for the immutable
 G1); (3) only if the from-scratch stop test (6.9 step 2) leaves caps: progress conditioning. An utterance-level
 predictor is a fallback for non-streaming use only.
+
+## 9. Three further directions (owner's request, 13 December evening) — evidence, competing hypotheses, cheapest tests, decision rules, costs. No budget is added by this section.
+
+### 9.1 One common cause? Constant learning rate, raw / EMA, forgetting and the unstable stop
+**Evidence.** VERIFIED: every run, anchor included, has a constant learning rate after warm-up (`lr_min_ratio` 1.0;
+the trainer has the decay option `--lr-min-ratio`, never used). MEASURED (6.10): raw weights move like a
+noise-driven walk; the average stays at 0.91-0.93 of the displacement and mostly OFF the path; the same geometry
+in anchor and continuations and in two seeds. MEASURED earlier: the anchor's raw weights reach the cap 34 times
+against 10 for its average; two seeds of one recipe differ by 20 against 9 caps and flip the sign of raw against
+EMA on acquisition; Swahili loses 0.08 although it has the largest replay share.
+**Hypothesis N (noise shell).** At a constant rate the raw weights never settle: they sit at a noise radius around
+a smoother centre. Consequences that would then share ONE cause: (a) raw against EMA differences of random sign;
+(b) the stop decision, a low-margin, once-per-utterance event trained with weight 0.1, is the output most
+sensitive to weight noise → seed-dependent stop frames and caps; (c) part of "forgetting" is diffusion along
+directions that replay constrains weakly, not displacement by the new language.
+**Competing accounts and what each predicts differently.**
+| observation to make | N: noise shell | D: untrimmed tails | X: exposure bias of the stop head | I: interference |
+|---|---|---|---|---|
+| caps of a POST-HOC average of raw checkpoints (no training) | fall to the EMA's level | unchanged | unchanged | — |
+| caps along the line raw → EMA (weights interpolated at 0, 0.5, 1) | monotone decrease | flat | flat | — |
+| Swahili loss on RAW against EMA weights of the same checkpoint | larger on raw | equal | equal | equal |
+| Swahili loss when the anchor is merely continued without Kabyle (`JT-0`) | present | absent | absent | absent |
+| a continuation with a DECAYING rate, same seed and worker | raw ≈ EMA; fewer caps; smaller Swahili loss | no change in caps | no change in caps | Swahili loss unchanged |
+| trimmed targets, from scratch | little | caps fall | little | — |
+**Tests, cheapest first.**
+- *L0, existing tables only (CPU, implementing agent)*: for every arm that has BOTH raw and EMA panels (anchor,
+  `K0`, `K0L`, `K0Lb`, `K0s`, `FR3`, `FX3`, `PXZS1-4`, the curve arms once `n2r` is scored): caps, trailing
+  non-speech, Swahili and other calibrated languages' error, acquisition counts — raw minus EMA, per arm. Rule:
+  N is SUPPORTED AT THIS LEVEL if raw has more caps than EMA in at least 80 % of arms AND the Swahili loss is
+  larger on raw in at least 80 %; REFUTED AT THIS LEVEL if neither holds in 60 %; else open.
+- *L1, generation only (about 0.6 GPU-hours; needs a small "derive" step that writes an averaged or interpolated
+  checkpoint — the modifier-scale step is the model for it; pre-registration owed)*: anchor raw at 6,000 and
+  8,000 averaged; anchor raw → EMA at 0.5; `K0Xb` raw at 2,000 / 3,000 / 4,000 averaged; parent panel, caps and
+  tails. Rule: N SUPPORTED if the averaged-raw checkpoints' caps are within 3 of the EMA's and at least 10 below
+  raw's (anchor: 34 raw, 10 EMA); REFUTED if within 3 of raw's.
+- *L2, the only new training (about 1.3 GPU-hours; DESIGN, review owed before pre-registration)*: the 2,000-step
+  plain Kabyle recipe with `--lr-min-ratio 0.05` (cosine decay), seed 20261210 on worker 1 (partner `K0Lb`, same
+  seed, same worker, constant rate) and seed 20261209 on worker 2 (partner `K0L`). Raw and EMA parent and zˤ
+  panels. Rule: N SUPPORTED if in both seeds |raw − EMA| in caps is at most 3, caps on raw fall by at least half
+  against the partner's raw, and zˤ joint is not lower than the partner's by a paired p < 0.05; then the decaying
+  rate enters every later recipe (JT1, the from-scratch stop test — where it is already arm C). REFUTED if caps on
+  raw do not fall in either seed.
+- Run L0 first; L1 only if L0 does not refute; L2 only if L1 supports or is ambiguous. If N is supported at L1
+  the from-scratch stop test keeps its three arms but its PRIOR moves to arm C, and ST-type trim work waits.
+
+### 9.2 Training languages as a weighted set cover (EXPLORATORY computation done; world-level study owed)
+**Computed today** (text only; 23-language pool + Kabyle, up to 1,200 rows per language; a segment type counts as
+trainable in a language with at least 30 tokens; `reviews/20261213_direction/tools/set_cover.py`): for the
+languages NOT selected, the share of tokens whose type is seen.
+| selection | seen (mean) | seen (worst language) | new feature values | within-word bigrams seen |
+|---|---|---|---|---|
+| current seven (cs en hi it sw xh yo) | 0.909 | 0.763 (ru) | 0.033 | 0.756 |
+| greedy 5: pt hi yo kab ru | 0.964 | 0.911 (tr) | 0.009 | 0.778 |
+| greedy 7: + tr sn | 0.980 | 0.945 (am) | 0.007 | 0.840 |
+| greedy 10: + am de fr | 0.987 | 0.968 (xh) | 0.005 | 0.880 |
+| greedy 12: + xh nl | 0.994 | 0.975 (en) | 0.003 | 0.904 |
+Reading (EXPLORATORY): five well-chosen languages cover the others' phones better than the present seven; the
+present seven are redundant (cs, it, sw, en add little to each other); after about ten languages the returns are
+small. LIMITS, each a reason not to act on the table alone: the universe is 24 languages transcribed by one
+convention (a symbol shared by two languages is counted as the same sound — exactly the assumption M3 tests);
+clicks, tones, length, phonation beyond these languages are absent; bigrams are a weak proxy for phonotactics;
+nothing acoustic is in it; hours and corpus quality per language are ignored.
+**The fuller formulation for the implementing agent (CPU; about a day of work, no GPU).** Universe elements, each
+with a weight: (1) segment types, weighted by the number of world languages that have them (a public inventory
+database) and by token frequency where texts exist; (2) feature VALUES and (3) feature-value PAIRS within a
+segment (the combinations composition would need); (4) phonotactic classes — syllable shapes and cluster types
+over broad classes rather than raw bigrams; (5) prosodic types: tone (none / register / contour), contrastive
+length, stress type, from a typological database; (6) acoustic realisation classes where one symbol hides
+several (aspiration and voice-onset classes of stops, rhotic types) — from measurements on real speech of the
+pool (STIT), not from symbols. A language covers an element only with enough CLEAN tokens (M4's counts). Cost of a
+language: hours available under a usable licence, corpus quality, speakers. Objective: maximise weighted coverage
+of the world inventory under a budget of total hours; report the curve and the marginal language at each step,
+and the stability of the selection under bootstrap of the weights.
+**Decision use.** The set-cover result is a HYPOTHESIS about which anchor would transfer best, to be tested once:
+an anchor of the greedy seven against the present seven, same recipe, hours and steps (about 1.5 GPU-hours per
+anchor), read on the languages held out from BOTH (ZS1's method). Rule: the coverage hypothesis is SUPPORTED if
+the greedy anchor's median gap on doubly held-out languages is lower by at least 0.05 and its class-C error is not
+higher; it is run only after ZS1 shows that seen types transfer at all (T reading GOOD or PARTIAL) — if transfer
+is POOR even for seen types, coverage of types is not the bottleneck and this block is not run.
+
+### 9.3 The earlier line as an architectural baseline: `upb-23` over frozen Mixed23 (not assumed inferior)
+**What exists (VERIFIED in the registry and the genealogy record).** A phoneme backbone trained on 23 languages
+(Mixed23, published inference weights) and, over it FROZEN, feature encoders trained alone (`upb-23`, `upb-7`,
+strict-holdout variants; release v0.1.0). The present parents do not depend on it: they restart from the English
+foundation with seven languages and full fine-tuning. NOT RECOVERED in today's reading: a head-to-head of the two
+lines under one evaluator — the claim "G1 is better" has no measurement behind it in the current documents.
+**Competing hypotheses.** (B1) a frozen multilingual backbone already contains the acoustic realisations, and a
+feature encoder only has to ADDRESS them: cheaper, no forgetting, more languages — but it cannot produce a sound
+the backbone never made. (B2) full training from features lets the backbone learn feature-conditioned realisation,
+which is what composition needs — at the price of everything measured today. They differ on NEW sounds and on
+languages outside the 23, and agree elsewhere.
+**Test R23 (generation and scoring only; about 1 GPU-hour; pre-registration owed).** `upb-23` and Mixed23 itself
+(symbol input) against G1 and the flat parent, with today's evaluators, on: (1) ZS1's 23-language panel — trained
+languages of that line, so its numbers are a SUPERVISED CEILING for G1's zero-shot ones, and on G1's seven a direct
+comparison at 23 against 7 languages; (2) the Kabyle panels (q, zˤ, sˤ): zero-shot for both lines; (3) the stop
+measures of M2 (does a line trained on trimmed, contract-checked data stop cleanly?); (4) a cross-speaker prompt.
+The strict-holdout encoders of that release give a ready-made composition test on the frozen backbone.
+**Decision rules.** FROZEN LINE AHEAD if `upb-23` is at least as good as G1 on G1's own seven languages (gap within
+0.03), better on the sixteen others, and stops cleanly → the default anchor question reopens: the next anchor is
+either that backbone with a controllable encoder, or a native retrain on a set-cover selection — to be decided by
+9.2's test and the licence of the 23-language data. G1 AHEAD ON CONTROL if the frozen line cannot realise held-out
+or acquired sounds (Kabyle panels at the plain-twin level) while G1's line can → the two are complementary and
+the hybrids below are the candidates. Otherwise report the per-dimension table of 9.4 for both.
+**Hybrids worth one test each, in order of cost (HYPOTHESES).** (H1) F-adapters (8.1) on the FROZEN multilingual
+backbone: phonetic control added where realisation is computed, the backbone's coverage kept; new sound = new
+component (4-6 h). (H2) the multilingual backbone as the INITIALISATION of the present recipe in place of the
+English foundation (one anchor run, 1.5 h): tests assumption A6 directly. (H3) frozen lower layers, trainable
+upper layers plus encoder: a cheap midpoint if H2 forgets. Each is read on the same four dimensions; none is run
+before R23.
+
+### 9.4 "Supported language": four separate verdicts, never one score (PROPOSAL replacing the single definition of section 7)
+| dimension | question | measure | PASS | evidence class required |
+|---|---|---|---|---|
+| I — intelligible | is what was asked said? | phone-error gap to real speech on a recogniser VALID for the language (second recogniser family agrees), 50 sentences, another speaker's prompt | gap ≤ 0.05 and no sentence above 0.5 | automatic; UNSUPPORTED if no valid recogniser |
+| Q — natural quality | does it sound like a speaker of the language? | blinded listeners (native where possible): naturalness and accent against real recordings; an automatic quality predictor only as a regression alarm | set with the owner at the first listening round | human; never automatic alone |
+| S — stop reliability | does it end when the text ends? | over 200 generations, two seeds: at the cap; cut before the last phone; trailing non-speech (median, 95th percentile) | 0 at the cap, 0 truncated, 95th percentile of the tail ≤ 1.0 s | automatic (STIT) |
+| P — phonetic control | are the language's contrasts realised on request? | per contrast of the language (minimal pairs, tone and length included): calibrated probe valid on real speech with negative controls, plus listener ABX on a sample | each contrast ≥ 0.8 of the real-speech rate; a contrast without a valid probe is UNSUPPORTED, not passed | automatic + human sample |
+A release note states the four verdicts per language (PASS / FAIL / UNSUPPORTED / NOT MEASURED). A change that
+improves one and regresses another is a REGRESSION on that dimension and is reported as such; no weighted sum
+exists. G1 today, by this table (from existing measurements): I — PASS on cs en it sw (own-voice prompt only: so
+NOT MEASURED as defined), UNSUPPORTED on hi xh yo; Q — NOT MEASURED; S — FAIL (yo at the cap; tails); P — NOT
+MEASURED except the Kabyle probes of derived arms.

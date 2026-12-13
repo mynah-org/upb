@@ -180,6 +180,12 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
 - [ ] **Block JT1** (section 21): DESIGN only. Owed: the launcher proof, manifests, review, then pre-registration and queueing (about 6 h).
 - [ ] **EMA**: weight-space result recorded (`PLAN.md` 6.10); owed: the function-space check on the `n2r` raw panels by the rule written there.
 - [ ] **Coverage study** (`PLAN.md` A1; CPU, text only): coverage of a public inventory database by the 7 and the 23 languages and by a greedy selection.
+- [ ] **Measures without training** (`reviews/20261213_direction/MEASURES_SPEC.md`, M1-M9, frozen rules): NOT STARTED — the implementing agent's run needs worker access that the owner has not yet granted to it from the development machine (work order written, worktree `measures-20261213` created).
+- [ ] **Learning rate as a common cause** (`PLAN.md` 9.1): L0 on existing tables (CPU) → L1 averaged-checkpoint generations (0.6 h, derive step + pre-registration owed) → L2 decaying-rate continuation (1.3 h, review owed). Each only if the previous does not refute.
+- [ ] **Set cover** (9.2): exploratory table recorded; world-level study (CPU) owed; the anchor comparison only after ZS1's transfer reading.
+- [ ] **Earlier line as baseline** (9.3): test R23 (generation only, about 1 h) to pre-register; hybrids only after it.
+- [ ] **Supported language** (9.4): four separate verdicts — the owner's acceptance of the thresholds is pending.
+- [ ] **Replay line FROZEN** by the owner (`PLAN.md` 8): R1 and queued blocks are read; nothing new extends it.
 - [ ] Block ST2 is REFUSED AS WRITTEN and must not be queued; block ST1 version 2 is superseded by the from-scratch test unless the owner asks for it.
 
 ## Decisions that are the owner's (pending on 13 December, 16:20 UTC)
