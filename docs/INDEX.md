@@ -33,6 +33,10 @@ Dated work lives under `reviews/<date>_<topic>/`: reviews with their prompts, re
 Historical records keep the paths of the checkout they were written in (`research/upb/...`, worker paths): read
 them relative to this repository's root; they are not rewritten.
 
+The cross-repository consolidation audit is `reviews/20261213_mynah_s2s_audit/REPORT.md`. It records the frozen
+legacy UPB checkout, the adjacent runtime boundary, completed work recovered from local worktrees, and the
+unfinished work orders that must not be mistaken for findings.
+
 ## Model family, releases and the three projects (2026-12-12)
 - `MODEL_CAPABILITY.md` — what the current models can do as TTS models (kept apart from the composition research).
 - `RELEASE_POLICY.md`, `RELEASE_REGISTRY.md` — artifact classes, versioning, gates; what is public and what is prepared.

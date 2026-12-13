@@ -33,6 +33,9 @@ local) and the release samples (work order in `reviews/20261213_handover/`). Bot
    on an exported copy). Every review is stored with its prompt and a reconciliation under `reviews/<date>_<topic>/`.
 5. Release: `docs/RELEASE_PROCESS.md`; the candidate's one status is the last row of the live table and
    `releases/v0.2.0-preview.1/DECISION.md` sections 6-7.
+6. Cross-repository continuity: `reviews/20261213_mynah_s2s_audit/REPORT.md` records what was recovered from the
+   adjacent legacy/runtime workspace, what is already canonical here, and which unfinished worktrees remain
+   provisional. It does not replace the live worker checks above.
 
 ## READOUT HANDOVER — 2026-12-13 21:42 UTC
 
