@@ -479,6 +479,56 @@ encoder" could be a lag, the average of a noisy constant-rate path, or both; the
 weights (section 14, item 2) needs the formal readout of 14.1 and a matched test of the candidate fix (a lower or
 decaying encoder rate, a longer or continued average), not this diagnostic.
 
+### 14.3 Block E1: does a learning-rate cool-down make the averaged weights stop like the raw ones? (PRE-REGISTERED 2026-12-13, before the formal readout of 14.1 and before any arm exists; NOT queued until reviewed)
+**What is known when this is written** (STIT stop tables on the zˤ panel, 146 sentences, raw against EMA of one
+checkpoint each; `reviews/20261213_ema/tables/stop_*`; descriptive, five arms of worker 2):
+| arm | learning rate | trailing non-speech, raw → EMA (s) | at the cap, raw → EMA | active speech raw → EMA (s) |
+|---|---|---|---|---|
+| `K0L` (plain, 2,000) | constant | 1.10 → 2.69 (+1.58, p 3e-20) | 0 → 11 | 1.93 → 1.98 |
+| `K0b` (plain, 1,000) | constant | 1.47 → 2.50 (+1.03, p 2e-18) | 3 → 9 | 2.06 → 1.98 |
+| `AB6n` (detached twin, stage 2) | constant | 0.80 → 1.69 (+0.89, p 4e-29) | 0 → 4 | 1.98 → 1.92 |
+| `B6d` (detached twin, stage 1) | constant | 1.10 → 2.07 (+0.97, p 5e-18) | 0 → 4 | 1.90 → 1.99 |
+| `K0s` (cosine to 0.1, encoder rate 5e-5, anchors on conditioning and stop) | decaying | 2.80 → 2.33 (−0.47, p 0.013) | 10 → 5 | 2.01 → 2.02 |
+| REAL recordings of the same sentences | — | 0.65 (leading 0.66; active 2.38) | — | — |
+
+Four constant-rate arms: the EMA speaks the same amount and stops about a second later than the raw weights, and
+further from real speech (0.65 s). In the one arm with a decaying rate the difference is gone — but its RAW
+weights stop as late as the others' EMA, and that arm also anchored its stop logits to the parent's (which stops
+late on Kabyle), so it cannot say whether the cool-down or the anchor did it.
+**Question.** With the cool-down ALONE: do raw and EMA weights stop alike, and where — near the constant-rate raw
+weights (about 1.1 s, close to real speech) or near their EMA (about 2.5 s)? And what does the cool-down cost in
+acquisition? The answer chooses between two readings: (a) the EMA of a constant-rate run is a poor average (the
+encoder, trained twenty times faster, moves too much inside the window) and a cool-down repairs it; (b) stopping
+close to real speech is a property of the un-averaged constant-rate endpoint only, and every smoother set of
+weights stops late — then the stop head needs its own treatment (section 14 item 3) and the cool-down is no fix.
+**Arms** (plain; `K0L`'s recipe, rows, 2,000 steps, from the anchor's EMA; trainer revision 6, stage `R6P`; ONE
+option added each): `K0Lc` (seed 20261209) and `K0Lcb` (seed 20261210): `--lr-min-ratio 0.1` (both rates follow a
+cosine from full to a tenth over the run); `K0Le` (seed 20261209): `--lr-encoder 5e-5` (the encoder's rate a
+quarter of the default, constant). Partners: `K0L`, `K0Lb` (raw and EMA readouts exist).
+**Readouts**, raw AND EMA of the 2,000-step checkpoint: zˤ panel, full q panel, parent languages; the STIT stop
+table on the zˤ panel (`experiments/nc1/stit_manifest.py`, `stit regress`, `stit_stop_summary.py`). About 4.7
+GPU-hours as estimated.
+**Rules.** (1) GAP: per arm, EMA against raw trailing time on the zˤ panel, paired by sentence — CLOSED if the
+mean change is under 0.25 s in absolute value AND at the cap differs by at most 2; OPEN if the change is 0.5 s
+or more with p < 0.01; else PARTLY. The cool-down "closes the gap" only if CLOSED in both seeds. (2) LEVEL, where
+the gap is closed: NEAR RAW if both weights have mean trailing time ≤ 1.5 s and at most 3 of 146 at the cap;
+LATE if both are ≥ 2.0 s; else BETWEEN. (3) COST, each arm against its same-seed partner, raw against raw and EMA
+against EMA, paired on tokens (McNemar): joint zˤ and q judged q — a LOSS is p < 0.05 downwards; plain k judged
+q ≤ 4 of 73 reported. (4) Parent languages: at the cap summed over 188, raw and EMA, beside the partners'.
+**What each outcome means for section 14 item 2** (written now): CLOSED + NEAR RAW with no LOSS in both seeds →
+the consolidated recipe uses the cool-down and reads, forks and exports EMA; CLOSED + LATE → reading (b): the
+averaged or cooled weights stop late whatever the schedule, the cool-down is not adopted for stopping, and the
+next step is the stop head (class-split loss, threshold calibration at inference on these checkpoints); OPEN →
+the encoder's rate is not the lever, see `K0Le` and the mixes of 14.2; a LOSS with the gap closed → the cost is
+stated and the choice goes to the owner. `K0Le` alone decides nothing (one seed): it says whether the encoder's
+rate by itself moves the gap.
+**Predictions.** (i) `K0Lc` and `K0Lcb`: gap CLOSED or PARTLY (change under 0.5 s); (ii) level BETWEEN or LATE —
+the raw weights of the cooled arms stop later than `K0L`'s raw (≥ 1.5 s); (iii) no LOSS on joint zˤ, q judged q
+lower by less than 0.05; (iv) `K0Le`: gap smaller than `K0L`'s (+1.58 s) by at least half.
+**What does not follow.** One panel for stopping (the parent-language panel is 12 sentences a language); two
+seeds for one arm, one for the other; the frame cap and an energy estimate of trailing time, not a listening
+test; nothing about a consolidated run of thousands of steps or a continued parent EMA.
+
 ## 15. What the structured encoder is worth: a three-arm matched comparison (DESIGNED and recorded; NOT launched)
 The track so far shows that supervised training with replay works — which the earlier tokenizer-based generations
 already showed. Whether the structured phonetic encoder gives data efficiency, retention or an advantage on new
