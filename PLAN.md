@@ -1153,3 +1153,16 @@ readings, both needed:
   rows (it occurs in most utterances) — its frames are MASKED from the loss instead, which needs the alignment
   that M7 and the instruments also need; the vowel candidates (nasal ã; the Yoruba tone-marked vowels, which
   hold out a vowel × tone cell) are the cheap first cases because their pairs are genuinely balanced.
+- **Unseen phones the anchor could compose WITHOUT training (`reviews/20261213_research/cells.py`; text only; a count, VERIFIED as
+  such).** Of the base phones absent from training whose every feature value is trained (36), only FIVE have every
+  pair of their values on at least two other trained phones — ɑ, ɒ, ɤ, ɯ, ɜ, all vowels (and ɯ, ɤ carry the
+  three-way confound of 13.9); four have a pair on one host only (ʐ, ɰ, ɘ, ɝ); the other 27, among them EVERY
+  remaining unseen consonant (ɸ, β, ç, ʝ, ɕ, ʑ, ɦ, ʔ, ɱ …) and the front rounded vowels, have a pair never seen
+  together. **So no valid zero-shot composition cell exists for a consonant in the present seven languages**: on
+  G1 as it is, composition of a fast-segment feature cannot be tested by asking for an unseen phone. What CAN be
+  done without training is a test of CONTROL — the cross-host transplant of stop voicing proposed in the final
+  cold start (`STATE.md`): since every trained stop's voiced or voiceless partner is itself trained, moving p
+  towards b is a path between two TRAINED phones, and the question it answers is whether the backbone's response
+  along one feature is graded, specific and the same whichever pair the direction was taken from — control, not
+  composition. Composition of a consonant cell needs either a hold-out with retraining (ɡ, b or d, with balanced
+  hosts and masked frames; the owner's GO) or a language set chosen so that such cells exist (12.1, 13.8-13.9).
