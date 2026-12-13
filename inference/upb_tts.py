@@ -166,6 +166,24 @@ class UPBTTS:
                      "real_time_factor": (total / dur) if dur else None}
 
 
+def trim_end(wav, sr: int, keep_s: float = 0.3, below_peak_db: float = 40.0, window_s: float = 0.02):
+    """Cut the non-speech after the last audible window, keeping `keep_s` of it. OPTIONAL post-processing (off by
+    default: the release's measurements are of the untrimmed output). A window is audible when its RMS is within
+    `below_peak_db` of the loudest window. Audio with no audible window is returned unchanged."""
+    import numpy as np
+    wav = np.asarray(wav); n = max(1, int(round(window_s * sr)))
+    if len(wav) < n:
+        return wav
+    k = len(wav) // n
+    rms = np.sqrt((wav[:k * n].astype(np.float64).reshape(k, n) ** 2).mean(axis=1))
+    peak = float(rms.max())
+    if not np.isfinite(peak) or peak <= 0.0:
+        return wav
+    audible = np.nonzero(rms >= peak * 10.0 ** (-below_peak_db / 20.0))[0]
+    end = (int(audible[-1]) + 1) * n + int(round(keep_s * sr))
+    return wav[:min(len(wav), end)]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--release", required=True); ap.add_argument("--foundation", required=True)
@@ -176,10 +194,13 @@ def main(argv=None) -> int:
     for k in ("cfg", "temp", "eos_threshold"):
         ap.add_argument("--" + k.replace("_", "-"), type=float, default=DEFAULTS[k])
     ap.add_argument("--seed", type=int, default=DEFAULTS["seed"]); ap.add_argument("--max-frames", type=int, default=DEFAULTS["max_frames"])
+    ap.add_argument("--trim-end", action="store_true", help="cut the non-speech after the last audible sound, keeping 0.3 s (post-processing; off by default)")
     a = ap.parse_args(argv)
     import soundfile as sf
     tts = UPBTTS.load(a.release, a.foundation, device=a.device, dtype=a.dtype)
     wav, info = tts.synthesize(a.ipa, tts.voice(a.voice), a.language, cfg=a.cfg, temp=a.temp, seed=a.seed, max_frames=a.max_frames, eos_threshold=a.eos_threshold)
+    if a.trim_end:
+        info["seconds_cut_at_the_end"] = round((len(wav) - len(trim_end(wav, tts.sr))) / tts.sr, 3); wav = trim_end(wav, tts.sr)
     sf.write(a.out, wav, tts.sr, subtype="PCM_16")
     print(json.dumps({"out": a.out, "languages": tts.languages, **info}))
     return 0

@@ -21,7 +21,9 @@
   some end with several seconds of it. With one seed, different sentences often stop at the same frame: 32 % of
   the panel's generations stop at a frame shared by five or more other sentences of the same seed (5-13 % for
   the two earlier models on the same sentences), and those wait in silence for it (median 1.7 s against 0.9 s).
-  The speech itself is complete; trim the end of the audio. This is this generation's main measured weakness.
+  The speech itself is complete; trim the end of the audio (`--trim-end` of the loader, or `trim_end(wav, sr)`:
+  optional, off by default, a plain level rule). This is this generation's main measured weakness. The 22
+  samples are NOT trimmed: they end with 0.9-3.4 s of non-speech (mean 2.1 s).
 - Utterances longer than about 19 s were never generated (240-frame cap).
 - **Not measured**: naturalness (no listening test — judge the samples), speaker similarity of cloned voices,
   language-specific contrasts (tone, clicks, Czech ř, voicing), CPU speed beyond the samples' run (about 3.7 ×
