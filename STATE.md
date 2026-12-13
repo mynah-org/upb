@@ -173,6 +173,11 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
 - [~] cold-start phase 2 RUN (`reviews/20261213_cold_start/PHASE2_REPORT.md`). Done from it: the LIVE STATE table; one canonical pin record `docs/PINS.md` with pointers from the documents that carried older pins; the upload / tag / verify COMMANDS in `docs/RELEASE_PROCESS.md` step 9 (written, not run). **Open**: owner-blocked items split from agent items in this checklist (owner's: A listening, A approval; everything else is the coordinator's); the reviewer runbook's install and authentication steps are the user's own setup and are not in the repository by rule
 - [x] cross-repository agent documentation: UPB `docs/PINS.md` + `docs/agent-workflow.md` (both reviewer channels with their exact commands); STIT `AGENTS.md` section "Coordination with UPB" (local commit on `feature/dataset-receipt`: what is pinned, what is local, what is owed); the runtime project's private notes point here
 
+## Direction review of 13 December — work it opens (specification: `PLAN.md` 6.9; none of it is queued)
+- [ ] CPU / generation only, mechanical (implementing agent), each through STIT: codec round trip on real q / zˤ / sˤ / Yoruba; forensics of every cap and of the seed-shared stop frames (absolute index or offset after speech end; did the text finish); dry run of `UPB_TRIM_SILENCE` on 50 donor + 50 replay clips with the final phone checked; Swahili per-phone confusions by "shared with Kabyle"; corpus audit (speakers, signal-to-noise, hard-sound token counts); trainer: record the trim variable in the configuration and log trimmed seconds per role and edge.
+- [ ] Scientific, to pre-register and review before queueing: panel version 2; the from-scratch stop test (three arms, two seeds); union retrain against continuation against adapters; a true core-lane held-out cell; zero-shot languages with a human spot check.
+- [ ] Block ST2 is REFUSED AS WRITTEN and must not be queued; block ST1 version 2 is superseded by the from-scratch test unless the owner asks for it.
+
 ## Decisions that are the owner's (pending on 13 December, 16:20 UTC)
 1. **G1 preview**: listen to the pack delivered on 13 December (22 samples + suspected incomplete generations),
    then approve — or not — the upload of exactly the 39 staged files (`releases/v0.2.0-preview.1/DECISION.md` 6-7).
@@ -180,7 +185,8 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
    agent notes), then their installation on the workers (`docs/PINS.md`).
 3. **Old campaign**: whether its held entries (worker 1: `R9-RECOVER-C-ORIG-6K`; worker 2: 28 entries held on 13
    December) are ever released; whether its idle lane workers and worker 2's retry daemon are stopped for good.
-4. **Budget reserve**: any block that takes consumed + committed above 140 hours is stated to the owner in its
+4. **Direction**: whether to stop extending the replay line (R1 follow-ups, further sequential chains) in favour of the four deciding experiments of `PLAN.md` 6.9 (about 40 GPU-hours).
+4b. **Budget reserve**: any block that takes consumed + committed above 140 hours is stated to the owner in its
    pre-registration (rule above).
 5. The cause of worker 1's reboot is unknown; no UPS is installed: the recovery-checkpoint work (`docs/RECOVERY_CHECKPOINTS.md`
    section 8) is the mitigation chosen.

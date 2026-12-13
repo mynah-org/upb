@@ -1003,6 +1003,9 @@ say which of the two did it.
 other); zˤ stays ACQUIRED; q is not lower.
 
 ## 19. Block ST2: do trimmed training targets repair the stop? (PRE-REGISTERED 13 December, before any of its entries exists; from `PLAN.md` 6.1)
+> **STATUS: REFUSED AS WRITTEN by the scientific review, 13 December — NOT QUEUED, no entry exists.** Reasons and the
+> successor design (forensics first, then a from-scratch test whose null refutes): `PLAN.md` 6.9 and
+> `reviews/20261213_direction/`. The text below is kept as written.
 **Why.** The anchor and every arm were trained on targets whose trailing non-speech was not trimmed (measured on a
 sample: mean 0.3-1.2 s per language, up to 8 s; `PLAN.md` 6.1), although the earlier model line's playbook names
 exactly this as the cause of long tails and gives the remedy. The trim exists in the trainer's caching

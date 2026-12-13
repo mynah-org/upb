@@ -1,6 +1,6 @@
 {
  "tag": "st2",
- "hypothesis": "Block ST2 (docs/SUPERVISED_TRACK.md section 19): the 2,000-step plain Kabyle recipe with trimmed training targets (UPB_TRIM_SILENCE=0.10,0.15), two seeds, against its untrimmed partners K0L / K0Lb.",
+ "hypothesis": "REFUSED AS WRITTEN - DO NOT QUEUE (PLAN.md 6.9). Block ST2 (docs/SUPERVISED_TRACK.md section 19): the 2,000-step plain Kabyle recipe with trimmed training targets (UPB_TRIM_SILENCE=0.10,0.15), two seeds, against its untrimmed partners K0L / K0Lb.",
  "entries": [
   {
    "id": "KT1-TRAIN",
