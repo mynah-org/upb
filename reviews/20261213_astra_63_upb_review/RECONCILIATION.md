@@ -49,3 +49,14 @@ historical results that depend on the defect, found by evidence — a static def
 3. Roster and missingness bounds (STIT) before the N2 / C1 verdicts are quoted; identity fixtures.
 4. Trainer invariants (03, 04) as one reviewed revision, with rev7's remaining items; receipt fix (05).
 Implementation reviews of 1-4: Muse; any disagreement on a scientific reading: Neon.
+
+## Implementation review of the fixes (Muse, read-only enforced; `PROMPT_MUSE_FIXES.md`, `MUSE_FIXES_REVIEW.md`; 12:35 UTC) — one reconciliation, no second round
+The reviewer ran nothing; its fail-before statements are static. Dispositions:
+| # | finding | disposition | what must happen, and before what |
+|---|---|---|---|
+| 1 | the guard itself (`budget_guard.hours`) should refuse non-list queues and entries with a start and no finish; estimate validated in the guard too | PARTLY ACCEPTED | a non-list queue already raises inside `hours` and is counted unreadable (refused); a started-without-finish entry is reported (`started_without_finish`) and not refused: add the refusal and direct-guard tests **before the budget fix is deployed** |
+| 2-3 | STIT: `attempted_population_upper` mixes a unit-based bound with an item ratio; numeric kinds need an explicit bound; `missing="attempted"` should be the default for margins; `regress` should honour it | ACCEPTED, OPEN | the STIT commit `33b7816` stays local: redefine the bound on one population, require a finite bound for numeric values, decide the default with a version note, check `regress` — **before the commit is pushed or installed**. No UPB verdict uses it meanwhile |
+| 4 | stop-trace tool: traces shorter than the end-of-speech frame are clamped silently, empty traces, duplicate manifest or observation keys, ambiguous items still in the sweep | ACCEPTED, OPEN | flag and exclude; **before the calibration pre-registration uses the tool**. The G1 re-run is not affected by the cases it could check there (0 ambiguous, complete join, every stop reproduced) |
+| 5 | readout chain: expected files not bound to this chain (a stale local token file would satisfy it), a failing `--expected` inside the process substitution yields an empty list, unmapped steps omitted, no French panels | ACCEPTED, OPEN | the chain started at 12:15 for the holdout's seeds 3-4 is checked BY HAND when it ends (token files newer than the peer entries, one per expected generation); code change with the French readout, **before the French curve is read** |
+| 6 | simultaneous admission near the ceiling; future snapshot times; one snapshot time file for two peer histories | ACCEPTED as a rule, code OPEN | rule in force (one worker at a time under 5 h of headroom; headroom today 45 h) |
+| — | `entries.py`: duplicate ids, dependency existence, EMA arm ⇔ variable, finite estimates; plan / specification equality on capabilities | ACCEPTED, OPEN | with the next specification written |
