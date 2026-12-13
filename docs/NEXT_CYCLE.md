@@ -373,6 +373,47 @@ generations that exist (`PXZS1-4`, then `PFZS1-2`, both parents, real speech) �
 exploratory greedy decode, including the 33 of 45 that failed the gate. A second hybrid parent or a 2,000-step
 twin partner comes after that, by what the flat comparator shows.
 
+### Block C1 — FOUR-SEED READING (13 December, 16:10 UTC; tables `c1b_*_20261213T145126Z.json` on worker 1, chain `c1b.DONE`; RAW weights, exploratory greedy decode)
+Audit (worker 2, run with the block's prefix — the tool's default prefixes do NOT include `SA-c1b-`): the two
+trainings and every strength-1 generation of `PXZS3` / `PXZS4` are VERIFIED (36 entries); the twelve generations of
+the strength sweep are UNVERIFIED BY DESIGN (their derived weight files are removed after generation, so their
+hash cannot be re-checked): the lane effect L and the sweep rest on those and are labelled so.
+| at strength 1, 2,000 steps | `PXZS1` | `PXZS2` | `PXZS3` | `PXZS4` | parent | real |
+|---|---|---|---|---|---|---|
+| held-out zˤ JOINT (of 150) | 70 | 81 | 71 | 86 | 31 | 121 |
+| held-out zˤ marked / decoded z | 96 / 115 | 109 / 112 | 96 / 117 | 119 / 110 | 38 / 116 | 139 / 130 |
+| plain z marked / kept (of 24) | 0 / 23 | 0 / 24 | 0 / 24 | 0 / 22 | 5 / 18 | 1 / 24 |
+| held-out sˤ JOINT (of 57) | 19 | 22 | 24 | 20 | 8 | 39 |
+| plain s marked / kept (of 45) | 1 / 37 | 1 / **33** | 2 / 41 | 2 / 40 | 6 / 35 | 1 / 40 |
+| seen q marked (of 109) · plain k judged q (of 16) | 64 · 0 | 78 · 0 | 57 · 0 | 70 · 0 | — | — |
+| zˤ-panel generations at the cap (of 146) | 0 | 5 | 2 | 0 | — | — |
+| lane effect L (marked at strength 1 − at 0) | 91 | 104 | 88 | 113 | — | — |
+| zˤ joint at strength 1.25 / 1.5 | 77 / 30 | 36 / 10 | 52 / 10 | 16 / 3 | — | — |
+| zˤ joint at 1,000 steps · on EMA at 2,000 | 63 · 78 | 71 · 83 | 61 · 81 | 92 · 82 | — | — |
+Rows removed by the exclusion: 1,218 in every seed. Coverage complete in every seed.
+**1. Registered four-seed verdict: NOT READABLE** — unchanged and not revised: `PXZS2` fails the registered gate G2
+(plain s kept 33 against 36). `PXZS3` and `PXZS4` pass EVERY registered gate, plain s included (41 and 40).
+**2. Verdict under the amended, parent-referenced gate (labelled: post hoc for seeds 1-2, fixed in advance for
+seeds 3-4): OUTCOME A — plain supervision composes the held-out pair.** Gate: plain s kept 37 / 33 / 41 / 40
+(each ≥ 30; mean 37.75 ≥ 32.5), plain z kept 23 / 24 / 24 / 22 (each ≥ 15; mean ≥ 16.5), leakage 1 / 1 / 2 / 2 of
+45 and 0 of 24; the one-sided test of a degradation against the parent cannot reject for any seed (the only seed
+under the parent is `PXZS2`, by two tokens of 45: the smallest attainable p is 0.25) — the paired token table
+against the parent is still to be written out. Outcome thresholds: zˤ joint mean 77.0 (≥ 60), no seed under 45
+(minimum 70), L ≥ 60 in all four, sˤ joint mean 21.25 (≥ 20).
+**3. The prospective pair alone** (`PXZS3`, `PXZS4`: specified, gated and amended before their tables were opened):
+every REGISTERED gate passes and outcome A's thresholds hold on the pair by the registered rules themselves —
+zˤ joint 71 and 86 (mean 78.5), L 88 and 113, sˤ joint 24 and 20 (mean 22). This is the cleanest statement the
+block gives: two seeds read under untouched rules compose the held-out pair.
+**What the four seeds add**: the result does not turn on a seed (zˤ joint 70-86; the twin-term arms ranged 25-80);
+no seed loses the base (decoded z 110-117 of 150; parent 116); switching the modifier vector off removes the mark
+in every seed (5-8 of 150); above strength 1 the base is lost in every seed — the working point is narrow; at
+1,000 steps the joint count is already 61-92. Predictions of the amendment: the four seeds agree within 25 tokens
+(16: right); none loses the base (right).
+**What it does not show** (unchanged limits): an exploratory decode (calibrated re-scoring is the next step and no
+follow-up is decided before it); one parent; one language and one pair; a probe that marks a quarter of the
+held-out tokens on the untrained parent; the sweep's entries are unverifiable by design. Whether the hybrid
+encoder is needed (block C1-F) and whether a second parent does it (block C1-P2) are running.
+
 ## Block C1-F — the plain joint holdout with the FLAT encoder (PRE-REGISTERED 13 December, before any outcome of block C1 is read; nothing of it exists)
 **Why now.** Block C1's written follow-ups name "the same holdout with the flat encoder under plain supervision"
 for outcome A, for outcome C1 (swept) and for a four-seed C2 of cause (a): it is the comparator that says whether
