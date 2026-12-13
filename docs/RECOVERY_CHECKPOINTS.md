@@ -1,5 +1,9 @@
 # Rolling recovery checkpoints for the acquisition trainer — ANALYSIS AND PROPOSAL (13 December 2026; NOT implemented)
 
+**Reviewed on 13 December by two independent reviewers with different verdicts — scientific: DEFER; implementation:
+GO WITH CHANGES — see `reviews/20261213_recovery/RECONCILIATION.md` (what both require, the merged changes, the
+recommendation). The decision is the owner's; this text is the reviewed version 1 and is NOT amended yet.**
+
 Status: analysis written after the unexplained restart of worker 1 on 13 December (a training lost at step 500 of
 4,000 with no checkpoint; `STATE.md`, incident). **Nothing here is implemented. The active trainer (revision 6, stage
 gate `R6P`) is not touched; the change goes through an independent review, then one reviewed trainer revision

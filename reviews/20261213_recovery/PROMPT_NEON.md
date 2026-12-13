@@ -1,0 +1,10 @@
+SCIENTIFIC AND DESIGN REVIEW (read-only; no tools; concrete). After an unexplained reboot lost a training, the proposal below adds rolling recovery checkpoints to a flow-matching TTS trainer used for pre-registered experiments (2,000-4,000 step runs, 20-80 minutes, compared across seeds and arms with paired tests; a same-seed rerun on the GPU is already not bitwise reproducible). Questions:
+1. Scientific status of a resumed run: should an arm that was interrupted and resumed from a recovery point be admissible to a pre-registered readout as "a run of the recipe"? Under which recorded conditions? Is there any analysis (curves over steps, raw-versus-EMA comparisons, exposure counts, replay passes) for which a resumed run is NOT equivalent, and how should pre-registrations state it?
+2. Is option C (every five minutes of wall time) scientifically preferable to a fixed step interval (wall-time cadence makes the set of recovery steps differ between runs)? Does the cadence itself perturb training (I/O pauses, EMA, GPU cache) in a way that could differ between arms?
+3. Rejected variants: dropping optimizer moments or using 16-bit tensors for recovery points — is rejecting them right, or is one acceptable for recovery with a stated deviation?
+4. The acceptance test: is "bit-equal on CPU, same gates as a same-seed rerun on GPU" the right criterion? What quantitative test would you require on GPU (which distance, which threshold, how many seeds)?
+5. Anything missing that could silently bias results once resumes become routine (for example more reruns of unlucky seeds, selective survival of runs, the temptation to resume FAILED gates).
+6. Priority: given a 20-80 minute run, an incident rate of one unexplained reboot in several weeks, and the cost of a new trainer revision with its stage review, is this worth doing now, or is "restart from step 0" plus saving more scientific checkpoints enough? One paragraph, a recommendation.
+Verdict: ADOPT / ADOPT WITH CHANGES (list) / DEFER (why).
+
+(followed by docs/RECOVERY_CHECKPOINTS.md as first committed)
