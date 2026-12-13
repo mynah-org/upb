@@ -1178,3 +1178,46 @@ readings, both needed:
   along one feature is graded, specific and the same whichever pair the direction was taken from — control, not
   composition. Composition of a consonant cell needs either a hold-out with retraining (ɡ, b or d, with balanced
   hosts and masked frames; the owner's GO) or a language set chosen so that such cells exist (12.1, 13.8-13.9).
+
+### 13.13 First reading of the finished blocks by the scientific reviewer (13 December, night; from the readout tables and encoder weights; the main agent reads the same blocks independently — `reviews/20261213_handover/WORK_ORDER_READOUTS.md`; rules of each block still to be applied formally by it)
+**C1-F — the FLAT parent does NOT compose the held-out emphatic; the hybrid does, on two parents.** Marked /
+marked-and-z of 150 (exploratory decode, raw weights, 2,000 steps): flat `PFZS1-4`: 17 / 15, 27 / 21, 36 / 27,
+50 / 45 (the untrained hybrid parent: 38 / 31); hybrid parent 1 `PXZS1-4`: 96-119 / 70-86; hybrid parent 2
+`PYZS1-2`: 94 / 62, 105 / 85; real speech 139 / 121. Ten seeds, two architectures, two hybrid parents: the
+difference is not seed noise. **My prediction of 13.1 ("the encoders are near-identical additive maps, so the flat
+will compose too") is REFUTED.**
+**Why — measured on the encoders of these arms (`flatmod.py`).** After the same training the FLAT encoder moves a
+phone very little when the emphatic feature is added (cosine emphatic-to-plain 0.92-0.96 on every host, trained or
+not; effect norm 0.2-0.3) and less consistently across hosts (cosine between the effect on ð and on t 0.81); the
+HYBRID moves it a lot (cosine 0.70-0.76) and identically on every host (0.97-0.99). The flat DOES put the feature
+on the unseen z (0.947, like its trained hosts) — the backbone ignores it there and honours it only where it was
+trained. So: (1) a small input difference is enough for the backbone to produce a TRAINED emphatic (it knows that
+cell) and not enough to move an UNSEEN host out of its plain neighbour's region — the template / nearest-cell
+behaviour of D1, now observed; (2) what makes the hybrid transfer is that its modifier is a LARGE, host-invariant
+displacement — and its size is that of a random initialisation (13.7), not something learned.
+**Consequence: the modifier's size is not only an amplifier of the failure (13.7) — it is what ENABLES the
+transfer.** One quantity, the salience of a feature in the input, buys generalisation to an unseen host and, in a
+single fixed-norm vector, pays for it with the base's share (the cliff). 13.7's conclusion is refined, not
+reversed: the backbone decides, and it follows a feature onto a new host only when the input makes that feature
+impossible to ignore.
+**R1 — the whole replay pool (EXPLORATORY, 24 Swahili generations per arm).** Swahili phone error: anchor 0.211; the
+capped-replay chain 0.220 and 0.252 (two seeds, 4,000 steps); whole pool `RM1` 0.213, `RM2` 0.214 — at the
+anchor's level in both seeds, with acquisition unchanged (zˤ marked-and-z 119 and 112 of 150; q 120 and 119 of
+434). The Swahili loss shrinks to nothing when the replay pool is not capped. To verify before it is stated as a
+result: the paired reading by the block's rule, and why the loss quoted earlier (+0.08) is larger than the
+difference between these unpaired means (which seed and which measure it used). q does not move at all (120 in
+every arm of every recipe): with 13.10-13.11 this points at the INSTRUMENT, not the model.
+**What this does to the priorities.**
+1. FIRST, generation only (with the geodesic test): a DOSE test in the flat arms — give the unseen z the flat
+   encoder's own emphatic effect multiplied by 1, 2, 3, 4 (same norm bookkeeping as the geodesic test). If marking
+   rises with the dose, the flat architecture "fails" only by under-dosing and the mechanism is salience; if it
+   does not, host-invariance of the direction (0.81 against 0.98) matters as well.
+2. The first TRAINING proposal changes: **a separately normalised channel or token for each feature group (I2′)
+   moves ahead of or beside `I9`** — it is the one idea that gives a feature full salience WITHOUT taking the
+   base's share, which is exactly the trade-off the data now show. `I9` / `I9-bal` remain proposals for the
+   backbone side (balance of hosts; invariance of the effect); the comparable control for all of them is the
+   present hybrid at the same recipe. Which goes first is to be settled after the dose and geodesic tests and
+   with the co-investigator's view — the owner's GO is required for any of them.
+3. The mission-level lesson: composition onto an unseen host appeared where the architecture FORCED a feature to
+   be a large, host-independent displacement, and did not appear where the network was free to learn its size.
+   "Shared, controllable, compositional" may need to be built into the interface, not hoped for from training.
