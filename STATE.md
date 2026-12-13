@@ -16,7 +16,7 @@ budget (worker 1): `cd ~/upb && . standalone/env.sh && python3 standalone/budget
 | queue worker | started 06:53 UTC, ends after the entry running at 14:53 UTC | same |
 | keeper | cron every 10 min, **DRY RUN at 13:40 UTC** — see checklist E for the live switch and its observation | same |
 | running / pending at 13:40 UTC | French curve seed 1 (`SA-f2r1-FX3-*`: training done, panels running), then `K0Xb2k` panels, `K0Xc` (third curve seed) | `SA-f2w2-FX3b-TRAIN` (French seed 2), then its panels, `A0B0` (chain stage 2), `PFZS1/2` (flat-encoder holdout) |
-| budget | 95.5 of 140 GPU-hours used at 12:36 UTC (live read); queued work about 12 measured hours on the two workers | — |
+| budget (owner, 13 December afternoon) | **HARD cap 180 GPU-hours, SOFT cap 140** (authorisation file updated on both workers at 14:27 UTC, previous file kept beside it). At 14:27 UTC: **consumed 99.2 h** (the guard's figure, its 0.5 h peer margin included); **committed 24.9 h** by the queued entries' own estimates (worker 1: 44 entries, 11.3 h; worker 2: 74 entries, 13.6 h) — about 19 h by today's measured durations; **consumed + committed 124.1 h** (about 118 measured): under the soft cap. See "Budget rule" below | — |
 | free disk | 833 GB | 968 GB |
 | scoring chains (tmux on worker 1) | `upb-c1b-readout`, `upb-n2b-readout`, `upb-n2k-readout`, `upb-n2c-readout`, `upb-a0b0-readout`, `upb-c1f-readout`, `upb-f2-readout`; markers under `~/upb-runtime/exp/nc1/logs/<tag>.DONE|FAILED`; finished: `ema`, `n2`, `c1` | — |
 | release candidate | `v0.2.0-preview.1` staged at `~/upb-runtime/releases/v0.2.0-preview.1-staging.20261213T092442Z/` (39 files, `SHA256SUMS` `4d844c2b…569e`); licence decided (weights CC BY 4.0, code MIT); clean-environment and matched-environment checks done; listening pack delivered to the owner; **only the owner's listening and approval remain; nothing is uploaded** | — |
@@ -63,6 +63,28 @@ unchanged; `RECONCILIATION.md`: every finding with class, evidence, affected run
 - Release candidate: unchanged since 09:27 UTC (39 files staged, `SHA256SUMS` `4d844c2b…569e`, nothing uploaded).
   Owner deliverables in the owner's download folder: the listening pack (ZIP, 83 files, verified) and the
   scientific report of 13 December (PDF; pages 1-6 checked visually, the rest not yet).
+
+## Budget rule (owner's decision of 13 December; supersedes the 140-hour ceiling wherever it is written below)
+- **Hard cap 180 GPU-hours, cumulative, everything already consumed included**: enforced by the budget guard through
+  `~/fable-upb-staging/regression/upb_native_r9/audit/budget_ceiling.json` on each worker (`ceiling_h: 180`).
+- **Soft cap 140**: the guard does NOT enforce it (it knows one ceiling). Rule for the coordinator: before queueing,
+  compute consumed + committed (below); a block that would take the total above 140 is admitted only as a use of the
+  **scientific reserve** — a follow-up motivated by a result, an independent confirmation, a discriminating
+  ablation or a promising new hypothesis — and its pre-registration says so in one sentence ("reserve: …"), with
+  the review and the gates unchanged. The reserve is a maximum, not a target: no experiment is added to use it.
+- **Report both numbers every time**: CONSUMED = `standalone/budget.py 0 OUT.json` on a worker (`used_h`);
+  COMMITTED = the sum of `UPB_STAGE_ESTIMATE_H` over the PENDING and RUNNING entries of both standalone queues
+  (an upper bound: generations have taken a third to a half of their estimates, trainings about their estimate):
+  ```
+  python3 - <<'PY'
+  import json, os, re
+  q = json.load(open(os.path.expanduser("~/upb-runtime/queues/standalone.json")))
+  print(round(sum(float(m.group(1)) for e in q if e.get("status") in ("PENDING", "RUNNING")
+                  for m in [re.search(r"UPB_STAGE_ESTIMATE_H=([0-9.]+)", e["command"])] if m), 2))
+  PY
+  ```
+- Under 5 hours of headroom to the HARD cap: admit on one worker at a time after a live read (the guard's peer
+  margin does not cover two simultaneous admissions).
 
 ## CUMULATIVE CHECKLIST (owner's rule, 13 December: nothing assigned is dropped; update the mark and the date in place; `[x]` done and verified, `[~]` partly, `[ ]` open)
 Last edited 13:00 UTC, 13 December (times in this list are commit times). Each line names where its evidence is or what the next executable action is.
