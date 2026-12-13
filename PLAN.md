@@ -27,12 +27,23 @@ with as little data, compute and language-specific fine-tuning as possible.
    coverage) says nothing by itself about whether the model REALISES them acoustically in a new language, in new
    contexts, for a new speaker. Coverage statistics are an instrument for CHOOSING training languages and for
    stratifying tests; they are never evidence of capability and never a substitute for composition.
-4. **A local metric never outranks the objective.** A change that improves a panel number by adding languages,
-   language-specific parameters or memorised per-language behaviour is a REGRESSION against this section unless it
-   also improves a held-out measure below. Every block states which held-out measure it serves.
+4. **A local metric never outranks the objective — and two things are kept apart.** A change that improves a
+   panel number without improving any held-out measure below is NOT AN ADVANCE towards the objective; it is not
+   thereby a scientific regression. It is reported as "local gain, no held-out benefit" and may still be useful
+   (a release, a baseline, a diagnostic). A REGRESSION is a loss on a held-out measure, on retention or on one of
+   the four verdicts of 9.4. Every block states which held-out measure it serves.
 5. **A negative result narrows the mechanism, not the goal.** If one implementation of composition fails (a lane,
    a loss, an encoder), the conclusion is "this mechanism does not do it" and the next step is another mechanism
    for the same goal — not the retirement of the goal. Only the owner can change the goal.
+6. **Preserving the objective does not protect any hypothesis from falsification.** The lanes, the hybrid
+   encoder, feature composition as currently implemented, the selection idea and every claim in this plan stand
+   or fall by their tests; a refuted hypothesis is recorded as refuted.
+**First scientific priority (owner, 13 December): is the per-symbol embedding a shortcut around the articulatory
+features?** If the model can identify a phone by its own row it need not use the features at all, and nothing
+compositional or controllable follows. The test is CAUSAL CONTROL OF SINGLE FEATURES (G-ctl; 11.4): flip one
+feature value of one segment at the input, with the symbol row held fixed and with it removed, and measure
+acoustically whether that property — and only that — changes. This is a central verification of UPB, applied to
+G1 and the flat parent first (generation only) and to every later representation variant.
 **The measures that count (held-out by construction; each reported separately, never aggregated — see 9.4):**
 (G-lang) unseen language from seen phones, another speaker's prompt; (G-phone) phones held out of training whose
 feature values are all seen; (G-feat) a held-out feature value, where a claim is made at all; (G-ctx) seen phones
@@ -667,4 +678,6 @@ PROPOSAL to the owner with the two tables above attached; it is not started by a
 | 17 | 12.1 study | a stable selection exists (same core under family leave-out and weight changes) | the held-out design of 11.4 is fixed on it; the two-anchor test is written as a proposal to the owner |
 | 18 | 12.1 study | the selection is unstable | report which term drives it; no anchor proposal; more data about realisations (d) first |
 | 19 | R23 | any | a line in the four-verdict table as a reference ceiling; no architectural consequence; no hybrid |
-| 20 | a result that improves a panel number by more languages, language-specific parameters or memorised per-language behaviour | — | report it as a regression against section 0 unless a G-measure improves too |
+| 20 | a result that improves a panel number with no held-out measure improving | — | report it as "local gain, no held-out benefit": not an advance towards section 0, not a regression either unless a held-out measure, retention or one of the four verdicts gets worse |
+| 21 | G-ctl on G1 and the flat parent (generation only; pre-registration owed; FIRST among the new generation-only blocks) | single-feature interventions change the targeted property only with the symbol row present, or not at all | the per-symbol row is a shortcut: the representation variants of 11.2 without a free symbol row move first (training: ASK) |
+| 22 | G-ctl | interventions work with the symbol row removed | features are used causally: record as MEASURED, extend to held-out cells |

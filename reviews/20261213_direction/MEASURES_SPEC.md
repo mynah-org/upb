@@ -1,6 +1,6 @@
 # Measures without training — specification for the implementing agent (13 December; from `PLAN.md` 6.9 step 1, 6.10, 8)
 
-Rules for all: CPU only on the workers (`nice -n 15`, one model in memory at a time, at least 30 GB free before a
+Rules for all: CPU only on the workers (`nice -n 15` AND `ionice -c3` on every command from the next launch on — owner, 13 December; the run already in progress continues without it unless real contention is seen), one model in memory at a time, at least 30 GB free before a
 load); never touch a queue, the GPU, a tmux session or another block's directory; read-only on every experiment
 directory; outputs under `~/upb-runtime/audit/measures_20261213/M<n>/`; STIT first (`stit capabilities`): a new
 measure is written as a STIT capability or flagged as a candidate, with a pure-Python test; every number is
