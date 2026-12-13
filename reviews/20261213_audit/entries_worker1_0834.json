@@ -1,0 +1,2929 @@
+{
+ "schema": "upb-execution-audit/1",
+ "host": "worker1",
+ "since_utc": "2026-12-13T06:50:00+00:00",
+ "made_utc": "2026-12-13T08:32:45+00:00",
+ "entries": [
+  {
+   "id": "SA-dep13-SMOKE",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "smoke",
+   "started_utc": "2026-12-13T06:53:22.226792+00:00",
+   "finished_utc": "2026-12-13T06:54:12.315956+00:00",
+   "estimate_h": 0.05,
+   "depends": null,
+   "run_id": "SA-dep13-SMOKE-20261213T075322Z",
+   "wall_s": 50.1,
+   "runner_commit": "beecfd57cb",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "smoke DEP13 ~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt --scope joint --seed 20261209 --twin-weight 0 --parent-weights ema",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "DEP13",
+    "directory": "~/upb-runtime/exp/nc1/_smoke/DEP13.20261213T065322Z",
+    "result_status": "COMPLETE",
+    "steps_completed": 6,
+    "steps_expected": 6,
+    "trainer_elapsed_s": 25.94454598426819,
+    "queue_window_s": 50.1,
+    "seed": 20261209,
+    "exclude_donor_segments": "",
+    "donor_rows": 156,
+    "donor_rows_removed_excluded": 0,
+    "twin_weight": 0.0,
+    "lr_min_ratio": 1.0,
+    "parent": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "parent_weights": "ema",
+    "result_written_inside_window": true,
+    "options_asked_and_recorded_equal": true,
+    "parent_given": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "parent_sha256_now": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "progress.jsonl": {
+     "lines": 3,
+     "first_step": 0,
+     "last_step": 6,
+     "non_finite_values": 0
+    },
+    "train_telemetry.jsonl": {
+     "lines": 6,
+     "first_step": 1,
+     "last_step": 6,
+     "non_finite_values": 0
+    },
+    "loss_first_last": [
+     0.29363560676574707,
+     0.3238021731376648
+    ],
+    "telemetry_steps_logged": 6,
+    "checkpoints": {},
+    "smoke_weights_removed": true
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-G1-RAW-ZX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "read",
+   "started_utc": "2026-12-13T06:54:13.372098+00:00",
+   "finished_utc": "2026-12-13T07:02:03.639348+00:00",
+   "estimate_h": 0.2,
+   "depends": null,
+   "run_id": "SA-ema-G1-RAW-ZX-20261213T075413Z",
+   "wall_s": 470.3,
+   "runner_commit": "83fa491594",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "read G1-RAW ~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt zx ~/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl 16ceef2",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "G1-RAW",
+    "panel_name": "zx",
+    "directory": "~/upb-runtime/exp/nc1/G1-RAW/gen_zx",
+    "checkpoint_given": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "revision_given": "16ceef2",
+    "results_written_utc": "2026-12-13T06:56:47+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 146.30548524856567,
+    "weights_asked": "raw",
+    "weights_recorded": "raw",
+    "checkpoint_recorded": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "checkpoint_sha256_recorded": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "checkpoint_step": 8000,
+    "checkpoint_sha256_now": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "bundle_revision_recorded": "16ceef2",
+    "encoder_files_sha256": {
+     "encoder.py": "6e078808fb85e95c",
+     "__init__.py": "e3b0c44298fc1c14",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "af8bad116b66e137b0e8f76336f1b5a5e221e0760b1b7135eba8065b36936456",
+    "panel_sha256_recorded": "af8bad116b66e137b0e8f76336f1b5a5e221e0760b1b7135eba8065b36936456",
+    "panel_sentences": 146,
+    "records": 146,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 146,
+     "chosen": 146,
+     "admissible": 146,
+     "by_language": {
+      "kab": 146
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "6e078808fb85e95c",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "146 of 146 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 15,
+    "set_aside_attempts": [],
+    "scored_inside_the_entry_window": true
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-G1-RAW-SX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "read",
+   "started_utc": "2026-12-13T07:02:04.700863+00:00",
+   "finished_utc": "2026-12-13T07:05:20.862554+00:00",
+   "estimate_h": 0.1,
+   "depends": null,
+   "run_id": "SA-ema-G1-RAW-SX-20261213T080204Z",
+   "wall_s": 196.2,
+   "runner_commit": "83fa491594",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "read G1-RAW ~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt sx ~/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_sx2.jsonl 16ceef2",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "G1-RAW",
+    "panel_name": "sx",
+    "directory": "~/upb-runtime/exp/nc1/G1-RAW/gen_sx",
+    "checkpoint_given": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "revision_given": "16ceef2",
+    "results_written_utc": "2026-12-13T07:03:15+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 63.0054497718811,
+    "weights_asked": "raw",
+    "weights_recorded": "raw",
+    "checkpoint_recorded": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "checkpoint_sha256_recorded": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "checkpoint_step": 8000,
+    "checkpoint_sha256_now": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "bundle_revision_recorded": "16ceef2",
+    "encoder_files_sha256": {
+     "encoder.py": "6e078808fb85e95c",
+     "__init__.py": "e3b0c44298fc1c14",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "ef825d98b4f2d954d23499e57a2feeac6398e14cad4bf30cbcb9438344642741",
+    "panel_sha256_recorded": "ef825d98b4f2d954d23499e57a2feeac6398e14cad4bf30cbcb9438344642741",
+    "panel_sentences": 58,
+    "records": 58,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 58,
+     "chosen": 58,
+     "admissible": 58,
+     "by_language": {
+      "kab": 58
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "6e078808fb85e95c",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "58 of 58 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 7,
+    "set_aside_attempts": [],
+    "scored_inside_the_entry_window": true
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-G1-RAW-HX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "read",
+   "started_utc": "2026-12-13T07:05:21.919028+00:00",
+   "finished_utc": "2026-12-13T07:10:48.148754+00:00",
+   "estimate_h": 0.12,
+   "depends": null,
+   "run_id": "SA-ema-G1-RAW-HX-20261213T080521Z",
+   "wall_s": 326.2,
+   "runner_commit": "12875a8c2a",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "read G1-RAW ~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt hx ~/upb-runtime/exp/nc1/panels/kab_hx.jsonl 16ceef2",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "G1-RAW",
+    "panel_name": "hx",
+    "directory": "~/upb-runtime/exp/nc1/G1-RAW/gen_hx",
+    "checkpoint_given": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "revision_given": "16ceef2",
+    "results_written_utc": "2026-12-13T07:07:09+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 99.77948951721191,
+    "weights_asked": "raw",
+    "weights_recorded": "raw",
+    "checkpoint_recorded": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "checkpoint_sha256_recorded": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "checkpoint_step": 8000,
+    "checkpoint_sha256_now": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "bundle_revision_recorded": "16ceef2",
+    "encoder_files_sha256": {
+     "encoder.py": "6e078808fb85e95c",
+     "__init__.py": "e3b0c44298fc1c14",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "a96ed7f069b08a5d271239bdbda989c3004a13ba41271d8704843beb85100977",
+    "panel_sha256_recorded": "a96ed7f069b08a5d271239bdbda989c3004a13ba41271d8704843beb85100977",
+    "panel_sentences": 100,
+    "records": 100,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 100,
+     "chosen": 100,
+     "admissible": 100,
+     "by_language": {
+      "kab": 100
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "6e078808fb85e95c",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "100 of 100 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 7,
+    "set_aside_attempts": [],
+    "scored_inside_the_entry_window": true
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-G1-RAW-QX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "read",
+   "started_utc": "2026-12-13T07:10:49.211882+00:00",
+   "finished_utc": "2026-12-13T07:31:45.935491+00:00",
+   "estimate_h": 0.25,
+   "depends": null,
+   "run_id": "SA-ema-G1-RAW-QX-20261213T081049Z",
+   "wall_s": 1256.7,
+   "runner_commit": "c6aee34795",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "read G1-RAW ~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt qx ~/upb-runtime/exp/nc1/panels/kab_qx2.jsonl 16ceef2",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "G1-RAW",
+    "panel_name": "qx",
+    "directory": "~/upb-runtime/exp/nc1/G1-RAW/gen_qx",
+    "checkpoint_given": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "revision_given": "16ceef2",
+    "results_written_utc": "2026-12-13T07:17:35+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 398.16940927505493,
+    "weights_asked": "raw",
+    "weights_recorded": "raw",
+    "checkpoint_recorded": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "checkpoint_sha256_recorded": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "checkpoint_step": 8000,
+    "checkpoint_sha256_now": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "bundle_revision_recorded": "16ceef2",
+    "encoder_files_sha256": {
+     "encoder.py": "6e078808fb85e95c",
+     "__init__.py": "e3b0c44298fc1c14",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "3434da13f3d1803d8faa7118ef24ba9d14853412b3c165d279fa3fc6163bc81c",
+    "panel_sha256_recorded": "3434da13f3d1803d8faa7118ef24ba9d14853412b3c165d279fa3fc6163bc81c",
+    "panel_sentences": 407,
+    "records": 407,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 407,
+     "chosen": 407,
+     "admissible": 407,
+     "by_language": {
+      "kab": 407
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "6e078808fb85e95c",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "407 of 407 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 37,
+    "set_aside_attempts": [],
+    "scored_inside_the_entry_window": true
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-G1-RAW-PV",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "preserve",
+   "started_utc": "2026-12-13T07:31:46.986267+00:00",
+   "finished_utc": "2026-12-13T07:36:19.227281+00:00",
+   "estimate_h": 0.15,
+   "depends": null,
+   "run_id": "SA-ema-G1-RAW-PV-20261213T083147Z",
+   "wall_s": 272.2,
+   "runner_commit": "c6aee34795",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "preserve G1-RAW ~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt 16ceef2",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "G1-RAW",
+    "panel_name": "pv",
+    "directory": "~/upb-runtime/exp/nc1/G1-RAW/gen_pv",
+    "checkpoint_given": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "revision_given": "16ceef2",
+    "results_written_utc": "2026-12-13T07:36:14+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 259.723432302475,
+    "weights_asked": "raw",
+    "weights_recorded": "raw",
+    "checkpoint_recorded": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "checkpoint_sha256_recorded": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "checkpoint_step": 8000,
+    "checkpoint_sha256_now": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "bundle_revision_recorded": "16ceef2",
+    "encoder_files_sha256": {
+     "encoder.py": "6e078808fb85e95c",
+     "__init__.py": "e3b0c44298fc1c14",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711",
+    "panel_sha256_recorded": "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711",
+    "records": 188,
+    "languages": [
+     "cs",
+     "en",
+     "hi",
+     "it",
+     "rw",
+     "sw",
+     "xh",
+     "yo"
+    ],
+    "seeds": [
+     11,
+     29
+    ],
+    "evaluator_rows": {
+     "in_manifest": 202,
+     "chosen": 94,
+     "admissible": 94,
+     "by_language": {
+      "cs": 12,
+      "en": 12,
+      "hi": 12,
+      "it": 12,
+      "rw": 10,
+      "sw": 12,
+      "xh": 12,
+      "yo": 12
+     }
+    },
+    "records_not_in_panel": 0,
+    "sentences": 94,
+    "records_per_language_seed": {
+     "cs/11": 12,
+     "cs/29": 12,
+     "en/11": 12,
+     "en/29": 12,
+     "hi/11": 12,
+     "hi/29": 12,
+     "it/11": 12,
+     "it/29": 12,
+     "rw/11": 10,
+     "rw/29": 10,
+     "sw/11": 12,
+     "sw/29": 12,
+     "xh/11": 12,
+     "xh/29": 12,
+     "yo/11": 12,
+     "yo/29": 12
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "6e078808fb85e95c",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "188 of 188 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11,
+      29
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 34,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-G1-EMA-ZX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T07:36:20.290599+00:00",
+   "finished_utc": "2026-12-13T07:38:16.443707+00:00",
+   "estimate_h": 0.2,
+   "depends": null,
+   "run_id": "SA-ema-G1-EMA-ZX-20261213T083620Z",
+   "wall_s": 116.2,
+   "runner_commit": "b3683a3f79",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen G1-EMA ~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt zx ~/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl 16ceef2",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "G1-EMA",
+    "panel_name": "zx",
+    "directory": "~/upb-runtime/exp/nc1/G1-EMA/gen_zx",
+    "checkpoint_given": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "revision_given": "16ceef2",
+    "results_written_utc": "2026-12-13T07:38:12+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 104.69978857040405,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "checkpoint_sha256_recorded": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "checkpoint_step": 8000,
+    "checkpoint_sha256_now": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "bundle_revision_recorded": "16ceef2",
+    "encoder_files_sha256": {
+     "encoder.py": "6e078808fb85e95c",
+     "__init__.py": "e3b0c44298fc1c14",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "af8bad116b66e137b0e8f76336f1b5a5e221e0760b1b7135eba8065b36936456",
+    "panel_sha256_recorded": "af8bad116b66e137b0e8f76336f1b5a5e221e0760b1b7135eba8065b36936456",
+    "panel_sentences": 146,
+    "records": 146,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 146,
+     "chosen": 146,
+     "admissible": 146,
+     "by_language": {
+      "kab": 146
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "6e078808fb85e95c",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "146 of 146 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 0,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-G1-EMA-SX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T07:38:17.508685+00:00",
+   "finished_utc": "2026-12-13T07:39:13.601489+00:00",
+   "estimate_h": 0.1,
+   "depends": null,
+   "run_id": "SA-ema-G1-EMA-SX-20261213T083817Z",
+   "wall_s": 56.1,
+   "runner_commit": "b3683a3f79",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen G1-EMA ~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt sx ~/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_sx2.jsonl 16ceef2",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "G1-EMA",
+    "panel_name": "sx",
+    "directory": "~/upb-runtime/exp/nc1/G1-EMA/gen_sx",
+    "checkpoint_given": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "revision_given": "16ceef2",
+    "results_written_utc": "2026-12-13T07:39:09+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 44.59732389450073,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "checkpoint_sha256_recorded": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "checkpoint_step": 8000,
+    "checkpoint_sha256_now": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "bundle_revision_recorded": "16ceef2",
+    "encoder_files_sha256": {
+     "encoder.py": "6e078808fb85e95c",
+     "__init__.py": "e3b0c44298fc1c14",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "ef825d98b4f2d954d23499e57a2feeac6398e14cad4bf30cbcb9438344642741",
+    "panel_sha256_recorded": "ef825d98b4f2d954d23499e57a2feeac6398e14cad4bf30cbcb9438344642741",
+    "panel_sentences": 58,
+    "records": 58,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 58,
+     "chosen": 58,
+     "admissible": 58,
+     "by_language": {
+      "kab": 58
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "6e078808fb85e95c",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "58 of 58 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 0,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-G1-EMA-HX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T07:39:14.669323+00:00",
+   "finished_utc": "2026-12-13T07:40:42.779829+00:00",
+   "estimate_h": 0.12,
+   "depends": null,
+   "run_id": "SA-ema-G1-EMA-HX-20261213T083914Z",
+   "wall_s": 88.1,
+   "runner_commit": "b3683a3f79",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen G1-EMA ~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt hx ~/upb-runtime/exp/nc1/panels/kab_hx.jsonl 16ceef2",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "G1-EMA",
+    "panel_name": "hx",
+    "directory": "~/upb-runtime/exp/nc1/G1-EMA/gen_hx",
+    "checkpoint_given": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "revision_given": "16ceef2",
+    "results_written_utc": "2026-12-13T07:40:37+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 75.49958276748657,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "checkpoint_sha256_recorded": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "checkpoint_step": 8000,
+    "checkpoint_sha256_now": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "bundle_revision_recorded": "16ceef2",
+    "encoder_files_sha256": {
+     "encoder.py": "6e078808fb85e95c",
+     "__init__.py": "e3b0c44298fc1c14",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "a96ed7f069b08a5d271239bdbda989c3004a13ba41271d8704843beb85100977",
+    "panel_sha256_recorded": "a96ed7f069b08a5d271239bdbda989c3004a13ba41271d8704843beb85100977",
+    "panel_sentences": 100,
+    "records": 100,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 100,
+     "chosen": 100,
+     "admissible": 100,
+     "by_language": {
+      "kab": 100
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "6e078808fb85e95c",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "100 of 100 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 0,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-G1-EMA-QX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T07:40:43.831431+00:00",
+   "finished_utc": "2026-12-13T07:45:38.032469+00:00",
+   "estimate_h": 0.25,
+   "depends": null,
+   "run_id": "SA-ema-G1-EMA-QX-20261213T084043Z",
+   "wall_s": 294.2,
+   "runner_commit": "b3683a3f79",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen G1-EMA ~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt qx ~/upb-runtime/exp/nc1/panels/kab_qx2.jsonl 16ceef2",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "G1-EMA",
+    "panel_name": "qx",
+    "directory": "~/upb-runtime/exp/nc1/G1-EMA/gen_qx",
+    "checkpoint_given": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "revision_given": "16ceef2",
+    "results_written_utc": "2026-12-13T07:45:33+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 282.0577325820923,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "checkpoint_sha256_recorded": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "checkpoint_step": 8000,
+    "checkpoint_sha256_now": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "bundle_revision_recorded": "16ceef2",
+    "encoder_files_sha256": {
+     "encoder.py": "6e078808fb85e95c",
+     "__init__.py": "e3b0c44298fc1c14",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "3434da13f3d1803d8faa7118ef24ba9d14853412b3c165d279fa3fc6163bc81c",
+    "panel_sha256_recorded": "3434da13f3d1803d8faa7118ef24ba9d14853412b3c165d279fa3fc6163bc81c",
+    "panel_sentences": 407,
+    "records": 407,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 407,
+     "chosen": 407,
+     "admissible": 407,
+     "by_language": {
+      "kab": 407
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "6e078808fb85e95c",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "407 of 407 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 0,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-G1-EMA-PV",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "preserve",
+   "started_utc": "2026-12-13T07:45:39.079716+00:00",
+   "finished_utc": "2026-12-13T07:49:15.313171+00:00",
+   "estimate_h": 0.15,
+   "depends": null,
+   "run_id": "SA-ema-G1-EMA-PV-20261213T084539Z",
+   "wall_s": 216.2,
+   "runner_commit": "831f89aed0",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "preserve G1-EMA ~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt 16ceef2",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "G1-EMA",
+    "panel_name": "pv",
+    "directory": "~/upb-runtime/exp/nc1/G1-EMA/gen_pv",
+    "checkpoint_given": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "revision_given": "16ceef2",
+    "results_written_utc": "2026-12-13T07:49:10+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 203.5724582672119,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
+    "checkpoint_sha256_recorded": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "checkpoint_step": 8000,
+    "checkpoint_sha256_now": "0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5",
+    "bundle_revision_recorded": "16ceef2",
+    "encoder_files_sha256": {
+     "encoder.py": "6e078808fb85e95c",
+     "__init__.py": "e3b0c44298fc1c14",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711",
+    "panel_sha256_recorded": "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711",
+    "records": 188,
+    "languages": [
+     "cs",
+     "en",
+     "hi",
+     "it",
+     "rw",
+     "sw",
+     "xh",
+     "yo"
+    ],
+    "seeds": [
+     11,
+     29
+    ],
+    "evaluator_rows": {
+     "in_manifest": 202,
+     "chosen": 94,
+     "admissible": 94,
+     "by_language": {
+      "cs": 12,
+      "en": 12,
+      "hi": 12,
+      "it": 12,
+      "rw": 10,
+      "sw": 12,
+      "xh": 12,
+      "yo": 12
+     }
+    },
+    "records_not_in_panel": 0,
+    "sentences": 94,
+    "records_per_language_seed": {
+     "cs/11": 12,
+     "cs/29": 12,
+     "en/11": 12,
+     "en/29": 12,
+     "hi/11": 12,
+     "hi/29": 12,
+     "it/11": 12,
+     "it/29": 12,
+     "rw/11": 10,
+     "rw/29": 10,
+     "sw/11": 12,
+     "sw/29": 12,
+     "xh/11": 12,
+     "xh/29": 12,
+     "yo/11": 12,
+     "yo/29": 12
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "6e078808fb85e95c",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "188 of 188 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11,
+      29
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 10,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-K0Lb-EMA-ZX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T07:49:16.372022+00:00",
+   "finished_utc": "2026-12-13T07:51:32.524477+00:00",
+   "estimate_h": 0.2,
+   "depends": null,
+   "run_id": "SA-ema-K0Lb-EMA-ZX-20261213T084916Z",
+   "wall_s": 136.2,
+   "runner_commit": "831f89aed0",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen K0Lb-EMA ~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt zx ~/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl c89b99e",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "K0Lb-EMA",
+    "panel_name": "zx",
+    "directory": "~/upb-runtime/exp/nc1/K0Lb-EMA/gen_zx",
+    "checkpoint_given": "~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
+    "revision_given": "c89b99e",
+    "results_written_utc": "2026-12-13T07:51:28+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 124.39553737640381,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
+    "checkpoint_sha256_recorded": "5173bacab74d57057205a3b426b62a08a43be53442516e118961cb762a85b825",
+    "checkpoint_step": 2000,
+    "checkpoint_sha256_now": "5173bacab74d57057205a3b426b62a08a43be53442516e118961cb762a85b825",
+    "bundle_revision_recorded": "c89b99e",
+    "encoder_files_sha256": {
+     "acquire3.py": "8a3fb9749635d7de",
+     "acquire.py": "0cbfd304ad913763",
+     "analogy.py": "9543854b6b45224f",
+     "encoder.py": "e01aa3485a91c457",
+     "grad_conflict.py": "f67d05d44d767c7e",
+     "__init__.py": "e3b0c44298fc1c14",
+     "objective3.py": "01cd89680cb5eaca",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68",
+     "train3.py": "3f942ecc0fd20a4c",
+     "train_access.py": "4e10562a7941aab7",
+     "train.py": "2378d34cd2c397ba",
+     "train_repa.py": "c743e7f9a9064156"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "af8bad116b66e137b0e8f76336f1b5a5e221e0760b1b7135eba8065b36936456",
+    "panel_sha256_recorded": "af8bad116b66e137b0e8f76336f1b5a5e221e0760b1b7135eba8065b36936456",
+    "panel_sentences": 146,
+    "records": 146,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 146,
+     "chosen": 146,
+     "admissible": 146,
+     "by_language": {
+      "kab": 146
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "e01aa3485a91c457",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "146 of 146 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 1,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-K0Lb-EMA-SX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T07:51:33.589485+00:00",
+   "finished_utc": "2026-12-13T07:52:31.673496+00:00",
+   "estimate_h": 0.1,
+   "depends": null,
+   "run_id": "SA-ema-K0Lb-EMA-SX-20261213T085133Z",
+   "wall_s": 58.1,
+   "runner_commit": "831f89aed0",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen K0Lb-EMA ~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt sx ~/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_sx2.jsonl c89b99e",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "K0Lb-EMA",
+    "panel_name": "sx",
+    "directory": "~/upb-runtime/exp/nc1/K0Lb-EMA/gen_sx",
+    "checkpoint_given": "~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
+    "revision_given": "c89b99e",
+    "results_written_utc": "2026-12-13T07:52:27+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 46.81778931617737,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
+    "checkpoint_sha256_recorded": "5173bacab74d57057205a3b426b62a08a43be53442516e118961cb762a85b825",
+    "checkpoint_step": 2000,
+    "checkpoint_sha256_now": "5173bacab74d57057205a3b426b62a08a43be53442516e118961cb762a85b825",
+    "bundle_revision_recorded": "c89b99e",
+    "encoder_files_sha256": {
+     "acquire3.py": "8a3fb9749635d7de",
+     "acquire.py": "0cbfd304ad913763",
+     "analogy.py": "9543854b6b45224f",
+     "encoder.py": "e01aa3485a91c457",
+     "grad_conflict.py": "f67d05d44d767c7e",
+     "__init__.py": "e3b0c44298fc1c14",
+     "objective3.py": "01cd89680cb5eaca",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68",
+     "train3.py": "3f942ecc0fd20a4c",
+     "train_access.py": "4e10562a7941aab7",
+     "train.py": "2378d34cd2c397ba",
+     "train_repa.py": "c743e7f9a9064156"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "ef825d98b4f2d954d23499e57a2feeac6398e14cad4bf30cbcb9438344642741",
+    "panel_sha256_recorded": "ef825d98b4f2d954d23499e57a2feeac6398e14cad4bf30cbcb9438344642741",
+    "panel_sentences": 58,
+    "records": 58,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 58,
+     "chosen": 58,
+     "admissible": 58,
+     "by_language": {
+      "kab": 58
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "e01aa3485a91c457",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "58 of 58 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 0,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-K0Lb-EMA-HX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T07:52:32.733531+00:00",
+   "finished_utc": "2026-12-13T07:54:04.849902+00:00",
+   "estimate_h": 0.12,
+   "depends": null,
+   "run_id": "SA-ema-K0Lb-EMA-HX-20261213T085232Z",
+   "wall_s": 92.1,
+   "runner_commit": "51fb76240d",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen K0Lb-EMA ~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt hx ~/upb-runtime/exp/nc1/panels/kab_hx.jsonl c89b99e",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "K0Lb-EMA",
+    "panel_name": "hx",
+    "directory": "~/upb-runtime/exp/nc1/K0Lb-EMA/gen_hx",
+    "checkpoint_given": "~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
+    "revision_given": "c89b99e",
+    "results_written_utc": "2026-12-13T07:54:00+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 80.81948041915894,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
+    "checkpoint_sha256_recorded": "5173bacab74d57057205a3b426b62a08a43be53442516e118961cb762a85b825",
+    "checkpoint_step": 2000,
+    "checkpoint_sha256_now": "5173bacab74d57057205a3b426b62a08a43be53442516e118961cb762a85b825",
+    "bundle_revision_recorded": "c89b99e",
+    "encoder_files_sha256": {
+     "acquire3.py": "8a3fb9749635d7de",
+     "acquire.py": "0cbfd304ad913763",
+     "analogy.py": "9543854b6b45224f",
+     "encoder.py": "e01aa3485a91c457",
+     "grad_conflict.py": "f67d05d44d767c7e",
+     "__init__.py": "e3b0c44298fc1c14",
+     "objective3.py": "01cd89680cb5eaca",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68",
+     "train3.py": "3f942ecc0fd20a4c",
+     "train_access.py": "4e10562a7941aab7",
+     "train.py": "2378d34cd2c397ba",
+     "train_repa.py": "c743e7f9a9064156"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "a96ed7f069b08a5d271239bdbda989c3004a13ba41271d8704843beb85100977",
+    "panel_sha256_recorded": "a96ed7f069b08a5d271239bdbda989c3004a13ba41271d8704843beb85100977",
+    "panel_sentences": 100,
+    "records": 100,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 100,
+     "chosen": 100,
+     "admissible": 100,
+     "by_language": {
+      "kab": 100
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "e01aa3485a91c457",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "100 of 100 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 0,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-K0Lb-EMA-QX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T07:54:05.904388+00:00",
+   "finished_utc": "2026-12-13T07:59:22.128588+00:00",
+   "estimate_h": 0.25,
+   "depends": null,
+   "run_id": "SA-ema-K0Lb-EMA-QX-20261213T085405Z",
+   "wall_s": 316.2,
+   "runner_commit": "51fb76240d",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen K0Lb-EMA ~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt qx ~/upb-runtime/exp/nc1/panels/kab_qx2.jsonl c89b99e",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "K0Lb-EMA",
+    "panel_name": "qx",
+    "directory": "~/upb-runtime/exp/nc1/K0Lb-EMA/gen_qx",
+    "checkpoint_given": "~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
+    "revision_given": "c89b99e",
+    "results_written_utc": "2026-12-13T07:59:18+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 305.15580105781555,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
+    "checkpoint_sha256_recorded": "5173bacab74d57057205a3b426b62a08a43be53442516e118961cb762a85b825",
+    "checkpoint_step": 2000,
+    "checkpoint_sha256_now": "5173bacab74d57057205a3b426b62a08a43be53442516e118961cb762a85b825",
+    "bundle_revision_recorded": "c89b99e",
+    "encoder_files_sha256": {
+     "acquire3.py": "8a3fb9749635d7de",
+     "acquire.py": "0cbfd304ad913763",
+     "analogy.py": "9543854b6b45224f",
+     "encoder.py": "e01aa3485a91c457",
+     "grad_conflict.py": "f67d05d44d767c7e",
+     "__init__.py": "e3b0c44298fc1c14",
+     "objective3.py": "01cd89680cb5eaca",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68",
+     "train3.py": "3f942ecc0fd20a4c",
+     "train_access.py": "4e10562a7941aab7",
+     "train.py": "2378d34cd2c397ba",
+     "train_repa.py": "c743e7f9a9064156"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "3434da13f3d1803d8faa7118ef24ba9d14853412b3c165d279fa3fc6163bc81c",
+    "panel_sha256_recorded": "3434da13f3d1803d8faa7118ef24ba9d14853412b3c165d279fa3fc6163bc81c",
+    "panel_sentences": 407,
+    "records": 407,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 407,
+     "chosen": 407,
+     "admissible": 407,
+     "by_language": {
+      "kab": 407
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "e01aa3485a91c457",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "407 of 407 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 4,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-K0Lb-EMA-PV",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "preserve",
+   "started_utc": "2026-12-13T07:59:23.192282+00:00",
+   "finished_utc": "2026-12-13T08:02:53.365358+00:00",
+   "estimate_h": 0.15,
+   "depends": null,
+   "run_id": "SA-ema-K0Lb-EMA-PV-20261213T085923Z",
+   "wall_s": 210.2,
+   "runner_commit": "51fb76240d",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "preserve K0Lb-EMA ~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt c89b99e",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "K0Lb-EMA",
+    "panel_name": "pv",
+    "directory": "~/upb-runtime/exp/nc1/K0Lb-EMA/gen_pv",
+    "checkpoint_given": "~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
+    "revision_given": "c89b99e",
+    "results_written_utc": "2026-12-13T08:02:49+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 198.4041452407837,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
+    "checkpoint_sha256_recorded": "5173bacab74d57057205a3b426b62a08a43be53442516e118961cb762a85b825",
+    "checkpoint_step": 2000,
+    "checkpoint_sha256_now": "5173bacab74d57057205a3b426b62a08a43be53442516e118961cb762a85b825",
+    "bundle_revision_recorded": "c89b99e",
+    "encoder_files_sha256": {
+     "acquire3.py": "8a3fb9749635d7de",
+     "acquire.py": "0cbfd304ad913763",
+     "analogy.py": "9543854b6b45224f",
+     "encoder.py": "e01aa3485a91c457",
+     "grad_conflict.py": "f67d05d44d767c7e",
+     "__init__.py": "e3b0c44298fc1c14",
+     "objective3.py": "01cd89680cb5eaca",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68",
+     "train3.py": "3f942ecc0fd20a4c",
+     "train_access.py": "4e10562a7941aab7",
+     "train.py": "2378d34cd2c397ba",
+     "train_repa.py": "c743e7f9a9064156"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711",
+    "panel_sha256_recorded": "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711",
+    "records": 188,
+    "languages": [
+     "cs",
+     "en",
+     "hi",
+     "it",
+     "rw",
+     "sw",
+     "xh",
+     "yo"
+    ],
+    "seeds": [
+     11,
+     29
+    ],
+    "evaluator_rows": {
+     "in_manifest": 202,
+     "chosen": 94,
+     "admissible": 94,
+     "by_language": {
+      "cs": 12,
+      "en": 12,
+      "hi": 12,
+      "it": 12,
+      "rw": 10,
+      "sw": 12,
+      "xh": 12,
+      "yo": 12
+     }
+    },
+    "records_not_in_panel": 0,
+    "sentences": 94,
+    "records_per_language_seed": {
+     "cs/11": 12,
+     "cs/29": 12,
+     "en/11": 12,
+     "en/29": 12,
+     "hi/11": 12,
+     "hi/29": 12,
+     "it/11": 12,
+     "it/29": 12,
+     "rw/11": 10,
+     "rw/29": 10,
+     "sw/11": 12,
+     "sw/29": 12,
+     "xh/11": 12,
+     "xh/29": 12,
+     "yo/11": 12,
+     "yo/29": 12
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "e01aa3485a91c457",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "188 of 188 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11,
+      29
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 9,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-K0-EMA-ZX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T08:02:54.431330+00:00",
+   "finished_utc": "2026-12-13T08:05:34.598597+00:00",
+   "estimate_h": 0.2,
+   "depends": null,
+   "run_id": "SA-ema-K0-EMA-ZX-20261213T090254Z",
+   "wall_s": 160.2,
+   "runner_commit": "51fb76240d",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen K0-EMA ~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt zx ~/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_zx2.jsonl c89b99e",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "K0-EMA",
+    "panel_name": "zx",
+    "directory": "~/upb-runtime/exp/nc1/K0-EMA/gen_zx",
+    "checkpoint_given": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "revision_given": "c89b99e",
+    "results_written_utc": "2026-12-13T08:05:30+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 146.71656012535095,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "checkpoint_sha256_recorded": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "checkpoint_step": 1000,
+    "checkpoint_sha256_now": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "bundle_revision_recorded": "c89b99e",
+    "encoder_files_sha256": {
+     "acquire3.py": "8a3fb9749635d7de",
+     "acquire.py": "0cbfd304ad913763",
+     "analogy.py": "9543854b6b45224f",
+     "encoder.py": "e01aa3485a91c457",
+     "grad_conflict.py": "f67d05d44d767c7e",
+     "__init__.py": "e3b0c44298fc1c14",
+     "objective3.py": "01cd89680cb5eaca",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68",
+     "train3.py": "3f942ecc0fd20a4c",
+     "train_access.py": "4e10562a7941aab7",
+     "train.py": "2378d34cd2c397ba",
+     "train_repa.py": "c743e7f9a9064156"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "af8bad116b66e137b0e8f76336f1b5a5e221e0760b1b7135eba8065b36936456",
+    "panel_sha256_recorded": "af8bad116b66e137b0e8f76336f1b5a5e221e0760b1b7135eba8065b36936456",
+    "panel_sentences": 146,
+    "records": 146,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 146,
+     "chosen": 146,
+     "admissible": 146,
+     "by_language": {
+      "kab": 146
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "e01aa3485a91c457",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "146 of 146 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 11,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-K0-EMA-SX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T08:05:35.663368+00:00",
+   "finished_utc": "2026-12-13T08:06:43.774676+00:00",
+   "estimate_h": 0.1,
+   "depends": null,
+   "run_id": "SA-ema-K0-EMA-SX-20261213T090535Z",
+   "wall_s": 68.1,
+   "runner_commit": "51fb76240d",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen K0-EMA ~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt sx ~/fable-upb-staging/regression/upb_native_r9/panels/acq_xz/kab_sx2.jsonl c89b99e",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "K0-EMA",
+    "panel_name": "sx",
+    "directory": "~/upb-runtime/exp/nc1/K0-EMA/gen_sx",
+    "checkpoint_given": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "revision_given": "c89b99e",
+    "results_written_utc": "2026-12-13T08:06:40+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 57.19330549240112,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "checkpoint_sha256_recorded": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "checkpoint_step": 1000,
+    "checkpoint_sha256_now": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "bundle_revision_recorded": "c89b99e",
+    "encoder_files_sha256": {
+     "acquire3.py": "8a3fb9749635d7de",
+     "acquire.py": "0cbfd304ad913763",
+     "analogy.py": "9543854b6b45224f",
+     "encoder.py": "e01aa3485a91c457",
+     "grad_conflict.py": "f67d05d44d767c7e",
+     "__init__.py": "e3b0c44298fc1c14",
+     "objective3.py": "01cd89680cb5eaca",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68",
+     "train3.py": "3f942ecc0fd20a4c",
+     "train_access.py": "4e10562a7941aab7",
+     "train.py": "2378d34cd2c397ba",
+     "train_repa.py": "c743e7f9a9064156"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "ef825d98b4f2d954d23499e57a2feeac6398e14cad4bf30cbcb9438344642741",
+    "panel_sha256_recorded": "ef825d98b4f2d954d23499e57a2feeac6398e14cad4bf30cbcb9438344642741",
+    "panel_sentences": 58,
+    "records": 58,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 58,
+     "chosen": 58,
+     "admissible": 58,
+     "by_language": {
+      "kab": 58
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "e01aa3485a91c457",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "58 of 58 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 3,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-K0-EMA-HX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T08:06:44.837769+00:00",
+   "finished_utc": "2026-12-13T08:08:28.966658+00:00",
+   "estimate_h": 0.12,
+   "depends": null,
+   "run_id": "SA-ema-K0-EMA-HX-20261213T090644Z",
+   "wall_s": 104.1,
+   "runner_commit": "51fb76240d",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen K0-EMA ~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt hx ~/upb-runtime/exp/nc1/panels/kab_hx.jsonl c89b99e",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "K0-EMA",
+    "panel_name": "hx",
+    "directory": "~/upb-runtime/exp/nc1/K0-EMA/gen_hx",
+    "checkpoint_given": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "revision_given": "c89b99e",
+    "results_written_utc": "2026-12-13T08:08:25+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 92.82916688919067,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "checkpoint_sha256_recorded": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "checkpoint_step": 1000,
+    "checkpoint_sha256_now": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "bundle_revision_recorded": "c89b99e",
+    "encoder_files_sha256": {
+     "acquire3.py": "8a3fb9749635d7de",
+     "acquire.py": "0cbfd304ad913763",
+     "analogy.py": "9543854b6b45224f",
+     "encoder.py": "e01aa3485a91c457",
+     "grad_conflict.py": "f67d05d44d767c7e",
+     "__init__.py": "e3b0c44298fc1c14",
+     "objective3.py": "01cd89680cb5eaca",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68",
+     "train3.py": "3f942ecc0fd20a4c",
+     "train_access.py": "4e10562a7941aab7",
+     "train.py": "2378d34cd2c397ba",
+     "train_repa.py": "c743e7f9a9064156"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "a96ed7f069b08a5d271239bdbda989c3004a13ba41271d8704843beb85100977",
+    "panel_sha256_recorded": "a96ed7f069b08a5d271239bdbda989c3004a13ba41271d8704843beb85100977",
+    "panel_sentences": 100,
+    "records": 100,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 100,
+     "chosen": 100,
+     "admissible": 100,
+     "by_language": {
+      "kab": 100
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "e01aa3485a91c457",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "100 of 100 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 3,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-K0-EMA-QX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T08:08:30.025045+00:00",
+   "finished_utc": "2026-12-13T08:14:40.266767+00:00",
+   "estimate_h": 0.25,
+   "depends": null,
+   "run_id": "SA-ema-K0-EMA-QX-20261213T090830Z",
+   "wall_s": 370.2,
+   "runner_commit": "51fb76240d",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen K0-EMA ~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt qx ~/upb-runtime/exp/nc1/panels/kab_qx2.jsonl c89b99e",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "K0-EMA",
+    "panel_name": "qx",
+    "directory": "~/upb-runtime/exp/nc1/K0-EMA/gen_qx",
+    "checkpoint_given": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "revision_given": "c89b99e",
+    "results_written_utc": "2026-12-13T08:14:36+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 358.98874068260193,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "checkpoint_sha256_recorded": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "checkpoint_step": 1000,
+    "checkpoint_sha256_now": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "bundle_revision_recorded": "c89b99e",
+    "encoder_files_sha256": {
+     "acquire3.py": "8a3fb9749635d7de",
+     "acquire.py": "0cbfd304ad913763",
+     "analogy.py": "9543854b6b45224f",
+     "encoder.py": "e01aa3485a91c457",
+     "grad_conflict.py": "f67d05d44d767c7e",
+     "__init__.py": "e3b0c44298fc1c14",
+     "objective3.py": "01cd89680cb5eaca",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68",
+     "train3.py": "3f942ecc0fd20a4c",
+     "train_access.py": "4e10562a7941aab7",
+     "train.py": "2378d34cd2c397ba",
+     "train_repa.py": "c743e7f9a9064156"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "3434da13f3d1803d8faa7118ef24ba9d14853412b3c165d279fa3fc6163bc81c",
+    "panel_sha256_recorded": "3434da13f3d1803d8faa7118ef24ba9d14853412b3c165d279fa3fc6163bc81c",
+    "panel_sentences": 407,
+    "records": 407,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 407,
+     "chosen": 407,
+     "admissible": 407,
+     "by_language": {
+      "kab": 407
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "e01aa3485a91c457",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "407 of 407 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 20,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-K0-RAW-QX",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "gen",
+   "started_utc": "2026-12-13T08:14:41.325731+00:00",
+   "finished_utc": "2026-12-13T08:23:03.742444+00:00",
+   "estimate_h": 0.25,
+   "depends": null,
+   "run_id": "SA-ema-K0-RAW-QX-20261213T091441Z",
+   "wall_s": 502.4,
+   "runner_commit": "51fb76240d",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "gen K0 ~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt qx ~/upb-runtime/exp/nc1/panels/kab_qx2.jsonl c89b99e",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "K0",
+    "panel_name": "qx",
+    "directory": "~/upb-runtime/exp/nc1/K0/gen_qx",
+    "checkpoint_given": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "revision_given": "c89b99e",
+    "results_written_utc": "2026-12-13T08:22:59+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 490.55623388290405,
+    "weights_asked": "raw",
+    "weights_recorded": "raw",
+    "checkpoint_recorded": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "checkpoint_sha256_recorded": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "checkpoint_step": 1000,
+    "checkpoint_sha256_now": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "bundle_revision_recorded": "c89b99e",
+    "encoder_files_sha256": {
+     "acquire3.py": "8a3fb9749635d7de",
+     "acquire.py": "0cbfd304ad913763",
+     "analogy.py": "9543854b6b45224f",
+     "encoder.py": "e01aa3485a91c457",
+     "grad_conflict.py": "f67d05d44d767c7e",
+     "__init__.py": "e3b0c44298fc1c14",
+     "objective3.py": "01cd89680cb5eaca",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68",
+     "train3.py": "3f942ecc0fd20a4c",
+     "train_access.py": "4e10562a7941aab7",
+     "train.py": "2378d34cd2c397ba",
+     "train_repa.py": "c743e7f9a9064156"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "3434da13f3d1803d8faa7118ef24ba9d14853412b3c165d279fa3fc6163bc81c",
+    "panel_sha256_recorded": "3434da13f3d1803d8faa7118ef24ba9d14853412b3c165d279fa3fc6163bc81c",
+    "panel_sentences": 407,
+    "records": 407,
+    "records_missing_from_panel": 0,
+    "records_not_in_panel": 0,
+    "evaluator_rows": {
+     "in_manifest": 407,
+     "chosen": 407,
+     "admissible": 407,
+     "by_language": {
+      "kab": 407
+     }
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "e01aa3485a91c457",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "407 of 407 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 65,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-K0-EMA-PV",
+   "queue_status": "PASS",
+   "raw_status": "COMPLETE",
+   "returncode": 0,
+   "step": "preserve",
+   "started_utc": "2026-12-13T08:23:04.808536+00:00",
+   "finished_utc": "2026-12-13T08:27:17.031354+00:00",
+   "estimate_h": 0.15,
+   "depends": null,
+   "run_id": "SA-ema-K0-EMA-PV-20261213T092304Z",
+   "wall_s": 252.2,
+   "runner_commit": "51fb76240d",
+   "runner_rc": 0,
+   "dispatched_command_equals_queue_command": true,
+   "dispatched": "preserve K0-EMA ~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt c89b99e",
+   "class": "VERIFIED",
+   "checks": {
+    "arm": "K0-EMA",
+    "panel_name": "pv",
+    "directory": "~/upb-runtime/exp/nc1/K0-EMA/gen_pv",
+    "checkpoint_given": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "revision_given": "c89b99e",
+    "results_written_utc": "2026-12-13T08:27:13+00:00",
+    "written_inside_the_entry_window": true,
+    "evaluator_status": "COMPLETE",
+    "contract_checks": {
+     "parent_identity": "PASS",
+     "training_source_identity": "PASS",
+     "encoder_identity": "PASS",
+     "prompt_contract": "PASS",
+     "backbone_identity": "PASS",
+     "generation_parity": "PASS"
+    },
+    "evaluator_elapsed_s": 240.4738576412201,
+    "weights_asked": "ema",
+    "weights_recorded": "ema",
+    "checkpoint_recorded": "~/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
+    "checkpoint_sha256_recorded": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "checkpoint_step": 1000,
+    "checkpoint_sha256_now": "c4e7e494c8f6669b3c5a304720e73cce53e733f3764a7a547058d738935c8976",
+    "bundle_revision_recorded": "c89b99e",
+    "encoder_files_sha256": {
+     "acquire3.py": "8a3fb9749635d7de",
+     "acquire.py": "0cbfd304ad913763",
+     "analogy.py": "9543854b6b45224f",
+     "encoder.py": "e01aa3485a91c457",
+     "grad_conflict.py": "f67d05d44d767c7e",
+     "__init__.py": "e3b0c44298fc1c14",
+     "objective3.py": "01cd89680cb5eaca",
+     "phonetics_v2.py": "de73c8d735cd0e07",
+     "schema_v3.py": "b671de1bbfb57d68",
+     "train3.py": "3f942ecc0fd20a4c",
+     "train_access.py": "4e10562a7941aab7",
+     "train.py": "2378d34cd2c397ba",
+     "train_repa.py": "c743e7f9a9064156"
+    },
+    "evaluator_sha256": "e110835478202977f46a3df0de145ed0c021c6de0fe2dcd6cd17cccdbb4ed52f",
+    "panel_sha256_now": "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711",
+    "panel_sha256_recorded": "c1d64f18d8aa467136f327792eed9003918a483620f54eb8af8b0e417e0f3711",
+    "records": 188,
+    "languages": [
+     "cs",
+     "en",
+     "hi",
+     "it",
+     "rw",
+     "sw",
+     "xh",
+     "yo"
+    ],
+    "seeds": [
+     11,
+     29
+    ],
+    "evaluator_rows": {
+     "in_manifest": 202,
+     "chosen": 94,
+     "admissible": 94,
+     "by_language": {
+      "cs": 12,
+      "en": 12,
+      "hi": 12,
+      "it": 12,
+      "rw": 10,
+      "sw": 12,
+      "xh": 12,
+      "yo": 12
+     }
+    },
+    "records_not_in_panel": 0,
+    "sentences": 94,
+    "records_per_language_seed": {
+     "cs/11": 12,
+     "cs/29": 12,
+     "en/11": 12,
+     "en/29": 12,
+     "hi/11": 12,
+     "hi/29": 12,
+     "it/11": 12,
+     "it/29": 12,
+     "rw/11": 10,
+     "rw/29": 10,
+     "sw/11": 12,
+     "sw/29": 12,
+     "xh/11": 12,
+     "xh/29": 12,
+     "yo/11": 12,
+     "yo/29": 12
+    },
+    "evaluator_declared_sources": {
+     "encoder.py": "925ce3e1ea8fa3f1",
+     "phonetics.py": "de73c8d735cd0e07",
+     "serving_bridge.py": "2dd0c5880d22df4f",
+     "hybrid/tts/phonemes/batch.py": "139e74d6f147577d",
+     "eval_upb_native.py": "e110835478202977",
+     "upbn/encoder.py": "e01aa3485a91c457",
+     "upbn/schema_v3.py": "b671de1bbfb57d68",
+     "upbn/phonetics_v2.py": "de73c8d735cd0e07"
+    },
+    "audio_files_written_inside_window": "188 of 188 present as WAV",
+    "effective_config": {
+     "cfg": [
+      2.0
+     ],
+     "seeds": [
+      11,
+      29
+     ],
+     "lang_modes": [
+      "true"
+     ],
+     "temp": 0.3,
+     "eos_threshold": -1.0,
+     "eos_countdown": 1,
+     "max_frames": 240,
+     "voice_sec": 5.0,
+     "n_steps": 1
+    },
+    "audio_missing_or_empty": 0,
+    "at_cap": 21,
+    "set_aside_attempts": []
+   },
+   "problems": [],
+   "unverified": []
+  },
+  {
+   "id": "SA-ema-FR3-EMA-FR1000",
+   "queue_status": "RUNNING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen-lang",
+   "started_utc": "2026-12-13T08:27:18.095463+00:00",
+   "finished_utc": null,
+   "estimate_h": 0.15,
+   "depends": null,
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-ema-FR3-EMA-FR0500",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen-lang",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.15,
+   "depends": null,
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-ema-FS0-EMA-FR1000",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen-lang",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.15,
+   "depends": null,
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-ema-FR3-EMA-PV",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "preserve",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.15,
+   "depends": null,
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-n2-K0Xb-TRAIN",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "train",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.8,
+   "depends": null,
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-n2-K0Xb4k-EMA-ZX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.2,
+   "depends": [
+    "SA-n2-K0Xb-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-n2-K0Xb4k-EMA-QX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.25,
+   "depends": [
+    "SA-n2-K0Xb-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-n2-K0Xb4k-EMA-SX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.1,
+   "depends": [
+    "SA-n2-K0Xb-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-n2-K0Xb4k-EMA-HX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.12,
+   "depends": [
+    "SA-n2-K0Xb-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-n2-K0Xb4k-EMA-PV",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "preserve",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.15,
+   "depends": [
+    "SA-n2-K0Xb-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-n2-K0Xb3k-EMA-ZX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.2,
+   "depends": [
+    "SA-n2-K0Xb-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-n2-K0Xb3k-EMA-QX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.25,
+   "depends": [
+    "SA-n2-K0Xb-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-n2-K0Xb3k-EMA-PV",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "preserve",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.15,
+   "depends": [
+    "SA-n2-K0Xb-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-TRAIN",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "train",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.45,
+   "depends": null,
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-ZX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.2,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-SX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.1,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-HX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.12,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M000-DERIVE",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "modscale",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.0,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M000-ZX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.2,
+   "depends": [
+    "SA-c1-PXZS1-M000-DERIVE"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M000-CLEANUP",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "cleanup",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.0,
+   "depends": [
+    "SA-c1-PXZS1-M000-ZX"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M150-DERIVE",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "modscale",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.0,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M150-ZX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.2,
+   "depends": [
+    "SA-c1-PXZS1-M150-DERIVE"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M150-SX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.1,
+   "depends": [
+    "SA-c1-PXZS1-M150-DERIVE"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M150-CLEANUP",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "cleanup",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.0,
+   "depends": [
+    "SA-c1-PXZS1-M150-ZX",
+    "SA-c1-PXZS1-M150-SX"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M050-DERIVE",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "modscale",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.0,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M050-ZX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.2,
+   "depends": [
+    "SA-c1-PXZS1-M050-DERIVE"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M050-CLEANUP",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "cleanup",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.0,
+   "depends": [
+    "SA-c1-PXZS1-M050-ZX"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M125-DERIVE",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "modscale",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.0,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M125-ZX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.2,
+   "depends": [
+    "SA-c1-PXZS1-M125-DERIVE"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M125-CLEANUP",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "cleanup",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.0,
+   "depends": [
+    "SA-c1-PXZS1-M125-ZX"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M075-DERIVE",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "modscale",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.0,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M075-ZX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.2,
+   "depends": [
+    "SA-c1-PXZS1-M075-DERIVE"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-M075-CLEANUP",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "cleanup",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.0,
+   "depends": [
+    "SA-c1-PXZS1-M075-ZX"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-1k-ZX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.2,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-1k-SX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.1,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-PV",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "preserve",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.15,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  },
+  {
+   "id": "SA-c1-PXZS1-EMA-ZX",
+   "queue_status": "PENDING",
+   "raw_status": null,
+   "returncode": null,
+   "step": "gen",
+   "started_utc": null,
+   "finished_utc": null,
+   "estimate_h": 0.2,
+   "depends": [
+    "SA-c1-PXZS1-TRAIN"
+   ],
+   "run_id": null,
+   "class": "INCOMPLETE"
+  }
+ ]
+}

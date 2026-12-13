@@ -22,17 +22,29 @@ for ema_dir in sorted(glob.glob(X + "/*-EMA/gen_*")):
     (re_, pe, reve), (rr, pr, revr) = load(ema_dir), load(raw_dir)
     ce, cr = re_["contract"]["checkpoint"], rr["contract"]["checkpoint"]
     problems = []
-    if ce.get("sha256") != cr.get("sha256"): problems.append(f"different checkpoints: raw {str(cr.get('sha256'))[:10]} step {cr.get('step')}, EMA {str(ce.get('sha256'))[:10]} step {ce.get('step')}")
+    def need(x, what):
+        if x in (None, "", {}, set()):
+            problems.append(f"missing on one side: {what}")
+        return x
+    if need(ce.get("sha256"), "checkpoint hash (EMA side)") != need(cr.get("sha256"), "checkpoint hash (raw side)"): problems.append(f"different checkpoints: raw {str(cr.get('sha256'))[:10]} step {cr.get('step')}, EMA {str(ce.get('sha256'))[:10]} step {ce.get('step')}")
     if (cr.get("weights"), ce.get("weights")) != ("raw", "ema"): problems.append(f"weights recorded: raw side {cr.get('weights')}, EMA side {ce.get('weights')}")
-    if re_.get("effective_config") != rr.get("effective_config"): problems.append(f"inference configuration differs: {rr.get('effective_config')} vs {re_.get('effective_config')}")
-    ke = {(x["filename"], x.get("seed"), x.get("ipa"), x.get("language")) for x in re_["records"]}; kr = {(x["filename"], x.get("seed"), x.get("ipa"), x.get("language")) for x in rr["records"]}
+    if need(re_.get("effective_config"), "inference configuration") != need(rr.get("effective_config"), "inference configuration"): problems.append(f"inference configuration differs: {rr.get('effective_config')} vs {re_.get('effective_config')}")
+    le = [(x["filename"], x.get("seed"), x.get("ipa"), x.get("language"), x.get("condition")) for x in re_["records"]]; lr = [(x["filename"], x.get("seed"), x.get("ipa"), x.get("language"), x.get("condition")) for x in rr["records"]]
+    ke, kr = set(le), set(lr)
+    if len(ke) != len(le) or len(kr) != len(lr) or not ke: problems.append("a record twice on one side, or no record")
     if ke != kr: problems.append(f"record sets differ: only raw {len(kr - ke)}, only EMA {len(ke - kr)}")
-    pan_e = {v for k, v in pe.items() if k.endswith(".jsonl")}; pan_r = {v for k, v in pr.items() if k.endswith(".jsonl")}
-    if pan_e != pan_r: problems.append(f"panel hashes differ: {sorted(x[:10] for x in pan_r)} vs {sorted(x[:10] for x in pan_e)}")
-    enc_e = {os.path.basename(k): v for k, v in pe.items() if "/upbn/" in k or k.endswith("eval_upb_native.py")}; enc_r = {os.path.basename(k): v for k, v in pr.items() if "/upbn/" in k or k.endswith("eval_upb_native.py")}
-    if enc_e != enc_r: problems.append(f"evaluator or encoder source bytes differ between the two sides (revisions {revr} / {reve}): {sorted(k for k in set(enc_e) | set(enc_r) if enc_e.get(k) != enc_r.get(k))}")
-    row.update({"class": "FAILED" if problems else "VERIFIED", "problems": problems, "checkpoint": str(ce.get("sha256"))[:12], "step": ce.get("step"), "records": len(ke), "revisions": [revr, reve],
-                "raw_written": __import__("datetime").datetime.utcfromtimestamp(os.stat(raw_dir + "/results.json").st_mtime).isoformat(timespec="seconds"), "raw_is_fetched_copy": os.path.exists(f"{X}/{raw_arm}/{g}.fetch_manifest.sha256") or bool(glob.glob(f"{X}/{raw_arm}/*{g}*fetch*"))})
+    me, mr = re_["contract"].get("rows", {}).get("manifest_sha256"), rr["contract"].get("rows", {}).get("manifest_sha256")
+    if need(me, "panel hash recorded by the evaluator") != need(mr, "panel hash recorded by the evaluator"): problems.append(f"the evaluator read different panels: {str(mr)[:10]} vs {str(me)[:10]}")
+    # the bytes the EVALUATOR declares it loaded (its own contract): evaluator, encoder package, serving bridge, runtime batch code
+    se, sr = re_["contract"].get("sources") or {}, rr["contract"].get("sources") or {}
+    if need(se, "sources declared by the evaluator") != need(sr, "sources declared by the evaluator"): problems.append(f"the sources the evaluator declares differ: {sorted(k for k in set(se) | set(sr) if se.get(k) != sr.get(k))}")
+    if re_["contract"].get("parent_model") != rr["contract"].get("parent_model"): problems.append("the foundation model's hashes differ")
+    bundle_e = {os.path.basename(k): v for k, v in pe.items() if "/upbn/" in k}; bundle_r = {os.path.basename(k): v for k, v in pr.items() if "/upbn/" in k}
+    notes = []
+    if bundle_e != bundle_r: notes.append(f"files of the bundle directory that differ but are not among the evaluator's declared sources (not loaded): {sorted(k for k in set(bundle_e) | set(bundle_r) if bundle_e.get(k) != bundle_r.get(k))} (bundle revisions {revr} / {reve})")
+    fetched = bool(glob.glob(f"{X}/{raw_arm}/*{g}*fetch*")) or bool(glob.glob(f"{X}/{arm}-EMA/*{g}*fetch*"))
+    row.update({"class": "FAILED" if problems else "VERIFIED", "problems": problems, "notes": notes, "checkpoint": str(ce.get("sha256"))[:12], "step": ce.get("step"), "records": len(ke), "bundle_revisions": [revr, reve],
+                "declared_sources": sorted(se), "a_side_is_a_fetched_copy": fetched})
     out.append(row)
 json.dump(out, open(sys.argv[1], "w"), indent=1, ensure_ascii=False)
 cnt = {}

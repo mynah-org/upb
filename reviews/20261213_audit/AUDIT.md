@@ -1,89 +1,136 @@
-# Operational integrity audit of the experiments of 13 December (first pass, 08:19-08:25 UTC; nothing was interrupted)
+# Operational integrity audit of the experiments of 13 December (two passes, 08:19 and 08:34 UTC; nothing was interrupted)
 
 Evidence is read from the ARTEFACTS on the workers, not from queue statuses or DONE markers. Tools (read-only, CPU):
-`experiments/nc1/audit_entries.py` (every queue entry since 06:50 UTC against what it left on disk),
-`experiments/nc1/audit_pairs.py` (every raw / EMA pair being collected), `experiments/nc1/audit_pending_outputs.py`
-(the reuse path: does a pending entry's output already exist). Raw outputs: `entries_worker*_0819.json`,
-`pairs_worker*_0822.json` (home paths replaced). Classes: VERIFIED / FAILED / REUSED / INCOMPLETE / UNVERIFIED.
+`experiments/nc1/audit_entries.py`, `audit_pairs.py`, `audit_pending_outputs.py`. Raw outputs here: first pass
+`entries_worker*_0819.json`, `pairs_worker*_0822.json`; second pass, with the stronger checks,
+`entries_worker*_0834.json`, `pairs_worker*_0832.json`, `pending_worker*_0832.txt` (home paths replaced).
+**The first pass was reviewed adversarially** (`PROMPT_MUSE.md`, `MUSE_ADVERSARIAL.md`: an independent reviewer in
+an enforced read-only workspace recomputed it from the JSON). It found the tool weaker than the text claimed, one
+wrong number and several conclusions wider than their evidence. Section 7 lists what changed. Every class below
+is the SECOND pass, and each says what it covers — "VERIFIED" never means more than the checks named beside it.
 
-## 1. Every entry that completed since 06:53 UTC (43 of 124 queued; the rest was pending or running)
+## 1. Every entry that completed since 06:53 UTC (45 at 08:34; 83 pending or running)
 | class | worker 1 | worker 2 | what |
 |---|---|---|---|
-| VERIFIED | 20 | 23 | 2 smokes, 41 generations (4 of them with scoring inside the entry) |
-| FAILED | 0 | 0 | — |
-| REUSED | 0 | 0 | — |
-| UNVERIFIED | 0 | 0 | — |
-| INCOMPLETE | 39 | 42 | pending or running at the time of the pass (one generation and one training running) |
+| VERIFIED (scope below) | 22 | 23 | 2 smokes, 43 generations (4 of them scored inside the entry) |
+| FAILED / REUSED / UNVERIFIED | 0 | 0 | — |
+| INCOMPLETE | 37 | 46 | pending or running |
 
-What VERIFIED means for a generation (all 41): the directory's `results.json` was written INSIDE the entry's own
-start-finish window (so nothing was reused); the evaluator's status is COMPLETE and every contract check PASS; the
-checkpoint path it recorded is the one given and the file's SHA-256 NOW equals the recorded one (ten distinct
-checkpoints hashed); the weights it recorded are the weights asked (raw for the five anchor-raw entries, EMA for
-36); the launcher's panel hash equals the panel file's hash now; the records are exactly the panel's sentences
-(0 missing, 0 foreign; 146 / 58 / 100 / 407, 188 for the parent-language panel); every record has a non-empty
-audio file; the inference configuration is the standard one (guidance 2, temperature 0.3, stop threshold −1,
-frame cap 240, seeds 11 or 11 + 29); the evaluator bundle's revision is the one given. No attempt was set aside
-(`*.failed_*`: none). The queue itself marks every entry `artifact_state: UNVERIFIED` ("no expect spec"): it never
-checked artefacts — this audit is the only check of them.
-**Smokes** (one per worker, 06:53 UTC): 6 of 6 steps, status COMPLETE, 25.9 s and 26.2 s of trainer time (earlier
-smokes of the same kind: 20-29 s), losses finite, weights removed after it (4.7 GiB each). Not unusually fast.
-**Trainings**: NONE had completed at the time of the pass (`K0X` at step ~2,000 of 4,000). Every training of the
-day is INCOMPLETE here and is audited by the same tool when it ends (steps, finite logs, checkpoint hashes against
-their index files, gate file, elapsed against the queue window).
+**A generation is VERIFIED here when all of these hold** (43 of 43): the command the worker DISPATCHED (its own
+run record) equals the queue's command; `results.json` AND every audio file were written inside the entry's own
+start-finish window; the evaluator's status is COMPLETE with every contract check PASS; the evaluator's bytes are
+the pinned ones; the checkpoint it recorded is the path given, the file's SHA-256 now equals the recorded one,
+and its recorded step is the step in the file name; the recorded weights are the weights asked; the panel hash
+recorded by the EVALUATOR and by the launcher both equal the panel file's hash now, and the panel path is the one
+given; no sentence-and-seed occurs twice; for the Kabyle panels the records are exactly the panel's sentences
+(146 / 58 / 100 / 407; 0 missing, 0 foreign, texts equal); for the parent-language panel every record is a row of
+the panel with its text, every chosen sentence has both seeds and the count is the evaluator's own (94 sentences,
+188 records); every record has a non-empty audio file; the inference configuration is the standard one; the
+bundle revision is the one given. Eight distinct checkpoints were hashed (3 on worker 1, 5 on worker 2).
+**What that does NOT prove:** that the audio says what was asked (no recogniser, no listening in the audit); that
+the checkpoint at the path was the intended one before the evaluator read it (the hash is compared with the hash
+at load, and for the arms with the training's own index — not with an independent record of intent); the
+evaluator's self-reported contract checks are trusted, not recomputed.
+**Smokes** (06:53 UTC, one per worker): 6 of 6 steps, COMPLETE, trainer time 25.9 s and 26.2 s (earlier smokes:
+20-29 s), recorded options equal the command's with the smoke's own row bounds, parent hash equal to the anchor's,
+losses finite and — first and last — identical on the two machines, weights removed. They have no specification
+file in the repository (written on the workers): recorded as such.
+**Trainings: none had completed.** INCOMPLETE. The tool now ASSERTS for a training: status and steps, recorded
+options against the command (seed, exclusion, row caps, twin weight, rates, parent weights), parent hash against
+the parent file, every log value finite, last logged step, every checkpoint present, written inside the window
+and equal to its index, the gate file written inside the window with the stage asked. It is run when each ends.
 
-## 2. The reuse defect of the runner (a complete generation directory is reused if the recorded WEIGHTS match; the checkpoint is not compared)
-- Completed entries: no reuse occurred (41 of 41 written inside their window, and each recorded checkpoint equals
-  the one given, by path and by hash). VERIFIED.
-- Pending entries: for none of the 69 pending entries with an output path does that path exist (33 + 36 checked
-  at 08:24 UTC): the reuse branch cannot be taken by what is queued. VERIFIED at that time; the defect itself is
-  still in the runner and is to be closed at an idle boundary.
-- Nothing is quarantined: no result is ambiguous on checkpoint, weights, panel or configuration.
+## 2. The reuse defect of the runner (a complete generation directory is reused when the recorded WEIGHTS match; the checkpoint is not compared)
+- Completed entries: every result and every audio file was written inside its own window, with the checkpoint
+  given. No reuse occurred. VERIFIED for the 43.
+- Pending entries: none of the 71 pending entries with an output path had that path at 08:32 UTC, and an
+  independent search of the specifications found no two entries with the same (arm, panel) target on a worker.
+  This is a SNAPSHOT: it does not cover a retry after a failure (a `read` that fails in scoring leaves a complete
+  directory that a retry would reuse without comparing the checkpoint), nor a directory made by hand. So: no
+  reuse can come from the queue as it stands; the defect is OPEN and each completed entry is re-audited, which
+  is what detects a reuse (class REUSED) if one happens.
+- Nothing is quarantined: no completed result is ambiguous on checkpoint, weights, panel or configuration.
 
-## 3. The raw / EMA pairs being collected (36 pairs present on a worker)
-Both sides of a pair must name the SAME checkpoint hash, raw on one side and EMA on the other, the same inference
-configuration, the same record set (sentence, seed, text, language), the same panel hash, and the same bytes of
-the evaluator and of the encoder package.
-| class | pairs | note |
-|---|---|---|
-| VERIFIED | 32 | worker 2: 22 of 22; worker 1: 10 |
-| VERIFIED for the bytes the evaluator loads, with a CORRECTION | 3 | `K0` on the zˤ, sˤ, ħ panels: the raw side's bundle was built at a revision whose `upbn/acquire3.py` and `upbn/objective3.py` differ from the EMA side's. The pinned evaluator imports only `upbn.encoder`, `upbn.phonetics_v2`, `upbn.schema_v3` (read in its source), and those three are byte-identical at both revisions. **The statement in `reviews/20261213_ema/RECONCILIATION.md` that the package is "byte-identical at the seven revisions the raw partners recorded" was WRONG**: eight revisions were recorded, and the eighth (`9a2c9a4`, K0's three panels) differs in the two trainer files. The diff that showed it was on the screen and was not read. Corrected there. |
-| INCOMPLETE | 1 | `K0` full q panel: its raw side was running |
-The raw sides of the arms were generated on 12 December; the anchor's raw and EMA sides both today.
+## 3. The raw / EMA pairs being collected (37 pairs present on a worker at 08:32)
+Both sides must name the same checkpoint hash (raw on one side, EMA on the other), the same inference
+configuration, the same records (sentence, seed, text, language, condition; none twice), the same panel hash AS
+RECORDED BY THE EVALUATOR, the same foundation-model hashes, and the same **sources the evaluator itself declares
+it loaded** (its contract lists and hashes them: the evaluator, the encoder package's three files, the serving
+bridge, the runtime batch code). A field missing on a side fails the pair (the first version let two missing
+fields compare equal).
+| class | pairs |
+|---|---|
+| VERIFIED (recorded equality of all of the above) | 37: worker 1 15, worker 2 22 |
+| of which with a NOTE | 3: `K0` on the zˤ, sˤ, ħ panels — two files of the bundle DIRECTORY differ between the sides (`acquire3.py`, `objective3.py`, trainer files); they are not among the evaluator's declared sources, which are equal |
+Not covered: audio content; that the raw sides of 12 December were generated locally rather than copied (no
+side is a fetched copy by the transfer records; the raw sides' own windows were not re-audited).
+**Correction of an earlier statement** (`reviews/20261213_ema/RECONCILIATION.md`, corrected there): "the package
+is byte-identical at the seven revisions the raw partners recorded" was wrong — the raw partners recorded seven
+revisions and ONE of them (`9a2c9a4`, K0's three panels) differs in the two trainer files. The diff that showed it
+was on the screen and was not read.
 
 ## 4. Time: estimates against measurements, and GPU activity
-| | worker 1 | worker 2 |
-|---|---|---|
-| wall time of the completed entries | 1.35 h | 1.07 h |
-| evaluator / trainer time inside them | 0.87 h | 0.99 h |
-| estimates the budget guard was given | 3.18 h | 3.65 h |
-- **The estimates are about three times the measured time** (a generation takes 1-6 minutes against estimates of
-  6-15). The earlier statement "measured times run at about 60 % of the estimates" and the forecast "work in the
-  queues until about 13:00 UTC" were WRONG: at the measured rates both queues empty at about 11:00 UTC. The next
-  reviewed chain must be queued before that, not in the afternoon.
-- **GPU idle inside entries, worker 1, 06:54-07:31 UTC**: the four entries that scored on the CPU inside the
-  queue entry (`read`) took 2,249 s of which 707 s were generation: about 26 minutes with the GPU idle while the
-  queue was "running". Found at 07:27 and removed for the pending entries (step `gen`); these four had run.
-- Entries follow each other with 1 s gaps on both workers since 06:53 UTC; inside a generation entry about 90 %
-  of the wall time is the evaluator's own measured time (the rest is loading).
-- **Utilisation over time was NOT recorded before 08:21 UTC** (no sampler existed; the only running `nvidia-smi`
-  wrote to a terminal). For 06:53-08:21 the statements above are from timestamps of artefacts, not from the GPU:
-  UNVERIFIED as utilisation. Since 08:21 a sampler writes one line every 30 s on each worker
-  (`~/upb-runtime/audit/gpu_util.csv`, tmux `upb-gpu-sampler`): first lines 72-73 % (generation) and 94-96 % (training).
-- The run identifiers' time stamps carry a `Z` but are LOCAL time (one hour ahead of the entries' own
-  `started_at`, which is UTC): a labelling defect of the worker, harmless and misleading; the audit uses `started_at`.
+| step kind (second pass) | entries | wall | evaluator / trainer time | estimate | estimate / wall |
+|---|---|---|---|---|---|
+| generation (`gen`) | 31 | 5,243 s | 4,873 s | 18,936 s | 3.4-3.75 |
+| parent-language panel | 8 | 1,886 s | 1,793 s | 4,320 s | 2.3 |
+| generation with scoring inside (`read`) | 4 | 2,249 s | 707 s | 2,412 s | 1.07 |
+| smoke | 2 | 100 s | 52 s | 360 s | 3.6 |
+| training | 0 completed | — | — | — | the one running (`K0X`, 4,000 steps) was at about half after 21 minutes: at its estimate, not faster |
+- The estimate is the reservation the budget guard adds for the NEXT stage only; it is not summed over the queue.
+  Its excess per decision is a few minutes: near the ceiling it could refuse a stage that fits.
+- **Wrong earlier statements**: "measured times run at about 60 % of the estimates" and "work in the queues
+  until about 13:00 UTC". Generations take a third to a half of their estimate; trainings take about their
+  estimate. A rough per-kind sum puts the end of both queues between 10:30 and 11:15 UTC — a FORECAST, not a
+  measurement. The next reviewed chain must be queued before that.
+- **GPU idle inside entries, worker 1, 06:54-07:31 UTC**: the four `read` entries took 2,249 s of which 707 s
+  were generation — about 26 minutes with the GPU idle while the queue showed "running" (the guard also counted
+  them as GPU time). Removed for the pending entries at 07:30; these four had run.
+- No two entries overlap on a worker; consecutive entries are about 1 s apart since 06:53 UTC; 0.69-1.09 s of
+  evaluator time per generated record on the Kabyle panels, 1.05-1.38 s on the parent-language panel: no entry is
+  implausibly fast.
+- **Utilisation over time was not recorded before 08:21 UTC** (no sampler existed). For 06:53-08:21 everything
+  above comes from artefact time stamps: UNVERIFIED as GPU utilisation. Since 08:21 a sampler writes a line every
+  30 s on each worker (`~/upb-runtime/audit/gpu_util.csv`; tmux `upb-gpu-sampler`).
+- The run identifiers' time stamps carry a `Z` but are local time (one hour ahead of the entries' `started_at`,
+  which is UTC). The audit uses `started_at` and file times.
+- Dependencies: a dependent entry starts when its dependency's ENTRY passed; the queue does not check artefacts
+  (`artifact_state: UNVERIFIED` on every entry). The three weight-mix generations do not depend on an entry at
+  all (their files were derived by hand): the audit checks each derived file's own record against the source's hash.
 
 ## 5. The feature-vector equality of the trainer branch (`trainer-rev7`, `475543f`; NOT used by any run)
-- Effective holdout contract on the data in use: for the four exclusions the campaign has used, the new rule and
-  revision 6 remove the SAME rows, row for row (0 of 9,793 differ in each). VERIFIED.
-- Collisions: over the real inventories — Kabyle training rows (67 distinct segments, 217,806 tokens), the replay
-  pool (158; 707,650), the French dose (56; 83,279) — NO two segments that differ by more than length share an
-  identity under the flat or the structured featuriser, and no token is unreadable. VERIFIED on these corpora:
-  nothing is silently merged there.
-- In general (spellings these corpora do not hold): UNVERIFIED and not ready. The review of the rewrite
-  (`reviews/20261213_rev7/`, last pass) found leaks for tokens with two different length marks at once, a tied
-  geminate that carries its modifier once, and items it should refuse. The branch stays pinned to no stage.
-  Every run of today uses the revision-6 exclusion, audited by parsed segments for block C1.
+What was run (on worker 1, from an export of the branch; the outputs are in the session, not in files — so this
+section is ASSERTED WITH THE METHOD STATED, not evidenced by an artefact here; `reviews/20261213_rev7/` holds the
+reviews):
+- Holdout contract on the Kabyle training rows: for the four exclusions the campaign has used ({zˤ, sˤ};
+  {q, ħ, ʕ}; the five pharyngealised consonants; {ħ, ʕ}) the new rule and revision 6 gave the same decision for
+  every one of the 9,793 rows.
+- Collisions among the DISTINCT SEGMENTS that occur (each read in isolation, as the rule reads a token): Kabyle
+  rows 67 segments, replay pool 158, French dose 56 — no two segments that differ by more than their length
+  share an identity under either featuriser (segments differing only in length share a core BY DESIGN: the item
+  says which lengths it excludes), and no token is unreadable.
+- Not shown, and known not to hold in general: spellings these corpora do not contain. The last review of the
+  rewrite found leaks for a token with two different length marks, for a tied geminate that carries its modifier
+  once, and items that should be refused. **The branch is not ready and is pinned to no stage.** The runs of
+  today use the revision-6 exclusion; for block C1 it was audited by parsed segments BEFORE queueing (its
+  trainings had not run at the time of this audit).
 
-## 6. What this pass did NOT verify
-Audio content (no listening, no recogniser in the audit); the scoring outputs (they are made by the readout
-chains after the generations and are audited when they exist); GPU utilisation before 08:21 UTC; any training.
+## 6. What these passes did not verify
+Audio content; the scoring outputs (made later by the readout chains: audited when they exist); GPU utilisation
+before 08:21 UTC; any training; the raw sides' own generation windows of 12 December; the evaluator's
+self-reported checks.
+
+## 7. What the adversarial review changed
+| its finding | class | done |
+|---|---|---|
+| "ten distinct checkpoints" — the evidence has eight | EVIDENCE CONTRADICTED THE AUDIT | corrected |
+| the parent-language entries were not checked against their panel at all | CONFIRMED DEFECT OF THE AUDIT | checked now (rows of the panel, both seeds, the evaluator's own count) |
+| checks that could pass on missing fields (pairs: two missing values equal; no provenance; panel line absent) | CONFIRMED | a missing field fails; the evaluator's own panel hash and declared sources are compared |
+| freshness by one file's time only; dispatch command not compared; evaluator bytes not asserted; checkpoint step, duplicates, the `read` scoring recorded but not asserted | CONFIRMED | every audio file's time, the dispatched command, the pinned evaluator hash, step, duplicates and scoring are asserted |
+| the smoke directory and the gate file were picked by name order | CONFIRMED | picked by the entry's window |
+| "the reuse branch cannot be taken" inferred from a snapshot | CONFIRMED | restated as a snapshot with what it does not cover |
+| three pairs called verified on "the bytes the evaluator loads" without the evaluator's import list in evidence | CONFIRMED | replaced by the evaluator's own declared and hashed sources |
+| "about three times" mixed step kinds and denominators; the forecast applied generation ratios to trainings | CONFIRMED | per-kind table; forecast labelled as such |
+| section 5 wider than its evidence | CONFIRMED | restated with scope; no artefact |
+| trainings "audited by the same tool" although the tool asserted little | CONFIRMED | assertions added before any training ended |
+| not done: audio hash against a generation journal (the evaluator records none), foundation-model re-hash, an independent recomputation of the evaluator's contract | GAP, open | listed in section 6 |
