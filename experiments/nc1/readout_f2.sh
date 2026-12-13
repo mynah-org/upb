@@ -26,12 +26,14 @@ done = {"PASS", "FAIL", "FAILED", "SKIPPED", "INCONCLUSIVE"}
 sys.exit(2 if len(st) != n else 0 if all(s in done for s in st) else 1)' "$1" "$2"; }
 t0=$SECONDS
 while :; do
-  Q | final SA-f2r1-FX3- 7; a=$?; Q | final SA-f2r1-FX3 20; a2=$?; P | final SA-f2w2-FX3b 10; b=$?
+  Q | final SA-f2r1-FX3 20; a2=$?; P | final SA-f2w2-FX3b 10; b=$?; a=$a2
   (( a2 == 0 && b == 0 )) && break
   (( SECONDS - t0 > LIMIT )) && fail "gave up after $LIMIT s: entries not final (this worker: $a2, peer: $b; 1 = open, 2 = listing empty or not the expected number of entries)"
   sleep 300
 done
-{ Q | awk '$2 ~ /^SA-f2r1-FX3/ && $1 != "PASS" && $1 != "SKIPPED"'; P | awk '$2 ~ /^SA-f2w2-FX3b/ && $1 != "PASS"'; } > "$L/f2_not_passed_$T.txt" 2>&1
+# not passed = anything but PASS, except the second seed's entries on this worker, which were moved to the peer (SKIPPED)
+QL=$(Q) || note "the local queue listing failed"; PL=$(P) || note "the peer's queue listing failed"
+{ printf '%s\n' "$QL" | awk '$2 ~ /^SA-f2r1-FX3/ && $1 != "PASS" && !($1 == "SKIPPED" && $2 ~ /^SA-f2r1-FX3b/)'; printf '%s\n' "$PL" | awk '$2 ~ /^SA-f2w2-FX3b/ && $1 != "PASS"'; } > "$L/f2_not_passed_$T.txt" 2>&1
 [[ -s "$L/f2_not_passed_$T.txt" ]] && note "entries that did not pass: $(cut -c1-60 "$L/f2_not_passed_$T.txt" | tr '\n' ';')"
 # the second seed's generations are on the peer
 for st in 0500 1000 2000 4000; do upb_fetch FX3b "gen_fr$st" || note "fetch of FX3b gen_fr$st returned $?"; done

@@ -30,3 +30,13 @@ Verdict: both GO WITH FIXES; every fix applied before queueing.
 | C1-F: "tied to the encoder" walked back by its parenthesis; hybrid-tuned recipe confound unnamed; the flat sweep of C1's follow-up is impossible | CONFIRMED | reworded; confound named; impossibility stated |
 | specification: the second flat training depended on the first | CONFIRMED | depends on the smoke |
 | checks asked: step-3,000 panels omit sˤ as in the cloned seed; panel hashes equal across workers | CHECKED | the third seed is a string clone of the second seed's two specifications (same panels per step); panels were hash-compared across workers for block C1 this morning |
+
+## Third part (commit time): implementation review of the French readout chain and the new specifications — `PROMPT_MUSE_F2_READOUT.md`, `MUSE_F2_READOUT.md` (read-only enforced; nothing was run by the reviewer)
+| finding | disposition |
+|---|---|
+| recognitions are not bound to the current generation (a stale file would be paired), including the pre-existing baselines of `FR3` and the anchor's EMA panel | ACCEPTED as a limit of the chain: the arms of the block did not exist before today (no stale file can exist for them); the two baselines come from entries the execution audit verified; **when the block is read, the source hashes recorded beside each recognition are compared with the generation's `results.json` by hand** |
+| SKIPPED was exempted for every entry of the block | FIXED for later runs (only the second seed's moved entries are exempt); the running chain (started from commit `d198c02`) has the earlier text: a skipped first-seed entry would still fail it, through the missing recognition |
+| a failed queue listing inside the "not passed" step was silent | FIXED for later runs (noted) |
+| the second seed's parent-language generations are fetched by the scoring step, returns unchecked | ACCEPTED: a missing one leaves no recognition and the chain fails on it |
+| the rendered second-seed queue with absolute donor paths should be verified and recorded | DONE at queueing time (every donor path and the anchor checked to exist, no literal variable; `docs/SUPERVISED_TRACK.md` section 17, execution record) |
+No finding on the three other specifications required a change.
