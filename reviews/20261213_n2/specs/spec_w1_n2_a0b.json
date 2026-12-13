@@ -1,6 +1,6 @@
 {
  "tag": "n2",
- "hypothesis": "Block N2 (section 16, rule 6, entry of 13 December 08:45 UTC): second seed of stage 1 of the plain chain; EMA and raw readouts.",
+ "hypothesis": "Block N2 (section 16, rule 6, entry of 13 December, commit time 08:36 UTC): second seed of stage 1 of the plain chain; EMA and raw readouts.",
  "entries": [
   {
    "id": "A0b-TRAIN",

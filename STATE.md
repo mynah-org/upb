@@ -1,6 +1,6 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-13 08:45 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-ema-*`, `SA-n2-*`, `SA-mix-*`, `SA-c1-*`).
+Last update: 2026-12-13 08:37 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-ema-*`, `SA-n2-*`, `SA-mix-*`, `SA-c1-*`).
 
 ## START HERE (any agent: Codex, Neon, another model — the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks), this file, `FINDINGS.md` (what is established, corrected, rejected).
@@ -23,7 +23,7 @@ Last update: 2026-12-13 08:45 UTC (clock of the workers). **Both workers are run
    agent runs on the workers.
 
 ## Running (verify before acting: `python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json` on each worker)
-**13 December, 08:45 UTC: both workers run queued work.** Queue workers were started by hand at 06:53 UTC (they
+**13 December, 08:37 UTC: both workers run queued work.** Queue workers were started by hand at 06:53 UTC (they
 end at their 8-hour limit about 14:53 UTC). Budget at 07:21 UTC: 85.1 of 140 GPU-hours used. **Forecast,
 corrected by the execution audit: generations take a third to a half of their estimate and trainings about
 their estimate, so what is queued ends between about 11:00 and 12:00 UTC, not in the afternoon.** The next

@@ -481,7 +481,7 @@ encoder" could be a lag, the average of a noisy constant-rate path, or both; the
 weights (section 14, item 2) needs the formal readout of 14.1 and a matched test of the candidate fix (a lower or
 decaying encoder rate, a longer or continued average), not this diagnostic.
 
-### 14.2b Two more readings of existing weights before any new training (PRE-REGISTERED 2026-12-13 08:40 UTC; evaluation only)
+### 14.2b Two more readings of existing weights before any new training (PRE-REGISTERED 2026-12-13, commit time 08:35 UTC; evaluation only)
 Asked for by the independent review of block E1 (`reviews/20261213_e1/`), which refused that block as premature:
 existing files first. Diagnostic files by `experiments/r9/next/derive_weights_mix.py`, evaluated on RAW weights on
 the zˤ panel with the pinned revision, read by the STIT stop table (trailing time, at the cap) against `K0L` raw
@@ -662,7 +662,7 @@ the bands "≤ 23" below are 5 + 18 by the tool's own rule. For `A0B0` only the 
    loss has p < 0.05; in between NOT SHOWN. The absolute bar (≥ 100) is reported beside it, not used. ħ has no
    supported evaluator: plain h is a twin reading only.
 6. One seed for the chain: every statement about it is "one seed"; a second seed is queued only by a new entry here.
-   **Entry of 13 December, 08:45 UTC (before `A0` has finished training; nothing of the chain is read):** the
+   **Entry of 13 December (commit time 08:36 UTC; before `A0` has finished training; nothing of the chain is read):** the
    second seed of stage 1, `A0b` — `A0`'s recipe with seed 20261210, worker 1 — is queued with the same panels on
    EMA AND on raw weights (the raw side because the first look at 14.1 shows the two weight sets stopping
    differently; the rules above are read on EMA, raw beside it). Rule 4 is applied to each seed by itself; a
