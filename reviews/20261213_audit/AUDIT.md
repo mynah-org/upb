@@ -64,6 +64,11 @@ fields compare equal).
 | of which with a NOTE | 3: `K0` on the zˤ, sˤ, ħ panels — two files of the bundle DIRECTORY differ between the sides (`acquire3.py`, `objective3.py`, trainer files); they are not among the evaluator's declared sources, which are equal |
 Not covered: audio content; that the raw sides of 12 December were generated locally rather than copied (no
 side is a fetched copy by the transfer records; the raw sides' own windows were not re-audited).
+**Scoring path, checked (08:40 UTC):** the raw sides of the arms were scored on 12 December inside their generation
+entry, the EMA sides are scored today by the collection chain. One raw panel of 12 December (`K0`, sˤ panel, 58
+generations) was copied aside and scored again with today's checkout: 856 of 856 token records identical (every
+field but the file path), probe summary identical. The two scoring times give the same output on the same audio:
+VERIFIED for that panel; the other raw panels use the same scorer bytes (hash-checked on every call).
 **Correction of an earlier statement** (`reviews/20261213_ema/RECONCILIATION.md`, corrected there): "the package
 is byte-identical at the seven revisions the raw partners recorded" was wrong — the raw partners recorded seven
 revisions and ONE of them (`9a2c9a4`, K0's three panels) differs in the two trainer files. The diff that showed it
