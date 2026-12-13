@@ -41,7 +41,7 @@ Last edited 12:25 UTC, 13 December. Each line names where its evidence is or wha
 **A. G1 release (`v0.2.0-preview.1`) — no upload before the owner's approval**
 - [x] candidate selected by measurement, staged (39 files, `SHA256SUMS` `4d844c2b…569e`), licence CC BY 4.0 / MIT, EOS default unchanged — `releases/v0.2.0-preview.1/DECISION.md`
 - [x] two release reviews reconciled — `reviews/20261213_release/RECONCILIATION.md`
-- [~] reproducibility: staging self-test byte-identical in the worker's environment; a clean environment from `requirements.txt` installs and runs but its audio is NOT byte-identical (PyPI CPU build of torch). **Open: a MATCHED PyTorch environment** — record the exact torch build of the samples (`pip freeze` of the worker's environment beside the staging), regenerate one sample in a clean environment with that build, and state in the card which build reproduces the bytes; measure whether the PyPI-build audio differs audibly (STIT observe + recogniser on both)
+- [x] reproducibility: staging self-test byte-identical in the worker's environment; clean environment from `requirements.txt` (PyPI CPU torch) installs and runs with different bytes; **matched environment (`torch 2.10.0+cu130`, numpy 2.5.4, clean venv, CPU): 3 of 3 samples byte-identical** (12:36 UTC; `DECISION.md` section 6). Open detail: whether the PyPI-build audio differs audibly (not measured); the staged card says "same package versions" without naming the build — name it at the next staging if any file changes
 - [x] listening pack delivered to the owner (ZIP, 83 files, lossless, verified) — built by `/tmp/make_pack.py` on worker 1, pack kept at `~/upb-runtime/releases/UPB_G1_v0.2.0-preview.1_LISTENING_PACK/`
 - [ ] the owner listens (22 samples + 5 suspected incomplete + failures) — a condition of the upload
 - [~] scientific PDF of 13 December delivered; all 8 pages checked visually once; rebuilt afterwards with the third review's row (that last build not re-viewed); known cosmetic defect: axis labels of figure 5 — source `reviews/20261213_report/build_report.py`
@@ -70,12 +70,15 @@ Last edited 12:25 UTC, 13 December. Each line names where its evidence is or wha
 - [ ] 03 / 04 trainer invariants (resume, empty pool, non-finite gradients) as one reviewed revision; resumes of experimental arms forbidden meanwhile
 - [ ] 05 receipt built from the parsed buffer (STIT + `build_dose.py`)
 - [ ] 12 access gate bounds · [ ] 13 ledger rebuilt and installed (419 findings) · [ ] multi-language donor admission (before G2)
-- [ ] Muse review of today's fixes — launched 12:22 UTC, `.work` review directory `20261213_fixes`; reconcile once into `reviews/20261213_astra_63_upb_review/`
+- [x] Muse review of today's fixes reconciled (`RECONCILIATION.md`, last section): six findings accepted, each tied to the event it must precede (deploy, STIT push, calibration, French readout)
 
 **E. Operations**
 - [ ] keeper: switch to live at the 14:53 UTC boundary on both workers and OBSERVE the first restart and a job actually continuing (timer set for 14:38 UTC)
 - [ ] runner's reuse path closed (idle boundary) · [ ] GPU sampler and readout chains checked alive after the restart
-- [ ] overnight work: both workers must hold reviewed, rendered, budget-checked work and their scoring chains — worker 1 has none after about 14:15 UTC, worker 2 none after about 15:15 UTC (see "UPDATE 12:20")
+- [~] overnight work, queued 12:55 UTC after a Neon pre-queue review (`reviews/20261213_night/RECONCILIATION.md`, second part), budget read live (95.5 of 140 h), commands rendered with absolute paths and checked for literal variables and missing panels:
+  - **worker 1 (Track S)**: `f2r1` (`FX3` training at step 1,500 of 4,000 at 12:38 UTC — about 80 min per training, slower than the 64 forecast — then 9 generations), `n2` (4 `K0Xb2k` panels), **`n2c` (`K0Xc`: third seed of the Kabyle curve, section 16.2; 13 entries)** → work to about 17:00 UTC. NOT yet watched starting: `K0Xc-TRAIN` (same recipe and worker as `K0Xb` today)
+  - **worker 2**: `c1b` (`PXZS4` panels), `f2w2` (`FX3b`, Track S, moved here to end sooner), `n2` (`A0B0`, admitted by rule 4), **`c1f` (Track C: flat-encoder plain holdout `PFZS1`, `PFZS2`, block C1-F; its smoke PASSED at 12:38 UTC: 6 steps from the flat anchor, exclusion recorded)** → work to about 19:30 UTC
+  - **neither queue lasts the night**: next reviewed blocks come from the readouts (F2's five-row table → G2 step count; C1's four-seed verdict → its follow-up; `A0b` → its second stage on worker 1). Scoring chains alive on worker 1: `upb-c1-readout`, `upb-c1b-readout`, `upb-n2-readout`, `upb-n2b-readout`; **no chain yet for `f2r1` / `f2w2` (French), `n2c`, `c1f`, `A0B0`, `K0Xb2k`**
 
 **F. Trainer revision 7 — NOT deployed**
 - [ ] reproducible CPU command for the feature-equivalence evidence (rows removed by revision 6 and 7 on the manifests in use; expected 1,218 for the joint holdout), committed with its output

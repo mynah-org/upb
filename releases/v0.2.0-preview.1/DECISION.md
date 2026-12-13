@@ -89,6 +89,11 @@ records; the shipped command line regenerated `cs_1_voice1.wav` byte-identically
 byte-identical to the shipped sample** (the samples were made with the worker's CUDA build of torch 2.10.0 and
 numpy 2.5.4, on CPU): identical bytes hold only in the same environment, as the card says. Whether the two
 files differ audibly was not measured.
+**Matched environment (13 December 12:36 UTC; log `upb-runtime/releases/matched_env.log`, package list
+`cleanenv_matched.freeze.txt`): a second clean virtual environment with the SAME torch build as the samples
+(`torch 2.10.0+cu130` from the PyTorch index, numpy 2.5.4, pocket-tts 4.0.1; CPU run) regenerates three shipped
+samples (cs, it, en) BYTE-IDENTICALLY through the shipped command line. So the bytes are reproducible outside the
+research environment with that build; the PyPI CPU build gives the same frame count and different bytes.**
 **Listening pack** (worker 1, `upb-runtime/releases/v0.2.0-preview.1-listening/`, `INDEX.tsv`): the 22 release
 samples and the five suspected incomplete generations (research evaluator, corpus-speaker prompts: for listening
 only, never published). Not yet served through the listening lab.
