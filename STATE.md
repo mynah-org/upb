@@ -22,9 +22,9 @@ Last update: 2026-12-13 12:20 UTC (clock of the workers). **Both workers run que
   and keeps the page-cache guard and the peer sync alive; with a lane argument it also restarted a legacy lane
   worker. Verified at the 15:20 round on both workers: `ok lanes=`, snapshot 102 s old, cache guard and peer sync
   alive, budget guard `COMPLETE` with no stale charge. NOT done: the legacy lane workers started by the reboot on
-  worker 1 are idle tmux sessions (`upb-dgx1r9*`) and end by themselves; worker 2's legacy queues still hold 28
-  PENDING legacy entries (lanes `dgx2r9t`, `dgx2r9y`) — nothing starts them now (no lane worker is launched any
-  more), but they should be HELD by whoever cleans the old campaign; worker 2's legacy `auto_retry.sh` is still
+  worker 1 are idle tmux sessions (`upb-dgx1r9*`) and end by themselves; worker 2's 28 PENDING legacy entries (lanes `dgx2r9t`, `dgx2r9y`) were put on HOLD at 15:59 UTC on the
+  owner's instruction — only the status changed, the previous status and the reason are recorded in each entry,
+  the queue files were backed up first (`~/upb-runtime/audit/legacy_queues_backup.20261213T155942Z/`); worker 2's legacy `auto_retry.sh` is still
   running and has nothing it may retry.
 - **Compute lost**: the training `K0Xc` from 14:24 to 14:34 UTC (10 min, redone from step 0); worker 1's GPU idle
   for the campaign 14:34-15:00 UTC (26 min, of which the legacy evaluation used 19 min outside the budget's
@@ -193,7 +193,7 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
 - [x] Muse review of today's fixes reconciled (`RECONCILIATION.md`, last section): six findings accepted, each tied to the event it must precede (deploy, STIT push, calibration, French readout)
 
 **E. Operations**
-- [~] rolling recovery checkpoints (owner, 13 December): analysis with measurements (`docs/RECOVERY_CHECKPOINTS.md`) and two independent reviews reconciled (`reviews/20261213_recovery/RECONCILIATION.md`): scientific DEFER, implementation GO WITH CHANGES. **OWNER'S DECISION PENDING**: implement now, or (recommended) land the resume invariants and save-timing instrumentation first, add a mid-run scientific save to trainings over about 40 minutes, and implement rolling recovery with the merged changes before the first run longer than about two hours. The active trainer is unchanged either way
+- [~] rolling recovery checkpoints — **owner's decision of 13 December: a compromise** (`docs/RECOVERY_CHECKPOINTS.md` section 8): first the resume invariants, save-timing instrumentation and regression tests; then an adaptive policy by expected duration (none up to 30 min; every 15 / 10 / 5 min for 30-60 / 60-120 / over 120 min, converted once into a fixed step interval), scientific checkpoints reused as recovery points, two recovery points at most, atomic writes, disk guard, cleanup after validation, no resume from an incomplete state, no selection by a person or a metric. **Open, in order** (section 8.5): trainer revision A (invariants + timers + tests; branch to create from `main`, items 1-5 of `TRAINER_PATCH_SPEC.md`) → review → end-to-end overhead measurement → revision B (writer and policy) → resume-parity tests (CPU tensor-equal after three kill points; GPU six seeds) → queue-side recovery → deployment at an idle boundary. Nothing is deployed and no running training is touched until then
 - [x] keeper: LIVE on both workers (worker 1 since 13:52 UTC, worker 2 since 14:38 UTC); **both first restarts observed** through the round-5 review's success sequence — worker 2 at its normal time limit (15:10 UTC), worker 1 after an unexplained reboot (15:00 UTC) — see the incident section. Next workers end about 23:00 UTC (worker 1) and 23:10 UTC (worker 2): the keeper restarts them unattended. Open: worker 2's `healthy` round after its restart to be read once; installed revisions unchanged (`3068d54`, `ef1cb71`)
 - [ ] runner's reuse path closed (idle boundary) · [ ] GPU sampler and readout chains checked alive after the restart
 - [~] overnight work — every block pre-registered, reviewed before queueing (`reviews/20261213_night/RECONCILIATION.md`, four parts), rendered on its worker, checked for literal variables / missing inputs / existing output directories, budget read live (97.8 of 140 h at 13:46 UTC):

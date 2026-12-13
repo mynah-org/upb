@@ -2,7 +2,8 @@
 
 **Reviewed on 13 December by two independent reviewers with different verdicts — scientific: DEFER; implementation:
 GO WITH CHANGES — see `reviews/20261213_recovery/RECONCILIATION.md` (what both require, the merged changes, the
-recommendation). The decision is the owner's; this text is the reviewed version 1 and is NOT amended yet.**
+recommendation). The owner decided on 13 December: section 8 (policy, version 2) is the design to implement; sections 4-6 are the
+reviewed version 1 and are superseded where they differ (cadence, reuse of scientific checkpoints, order of work).**
 
 Status: analysis written after the unexplained restart of worker 1 on 13 December (a training lost at step 500 of
 4,000 with no checkpoint; `STATE.md`, incident). **Nothing here is implemented. The active trainer (revision 6, stage
@@ -107,3 +108,76 @@ Trainings stay uninterrupted-or-restarted (a lost training restarts from step 0,
 incident of 13 December: 10 minutes of training lost, 26 minutes of GPU idle. A memory sampler now writes one
 synced line per minute on each worker (`~/upb-runtime/audit/mem_util.csv`), so that the minute before a crash is
 on disk.
+
+## 8. Owner's decision (13 December, after the two reviews) and policy, version 2 — DESIGN; still not implemented
+**Decision.** A compromise between the two reviews: FIRST the resume invariants, the save-timing instrumentation and
+their regression tests (no change to running trainings); rolling recovery is NOT postponed to the next generation
+but follows an ADAPTIVE, configurable policy by the expected duration of the training. Reason beyond GPU time: both
+workers have rebooted without warning before, no UPS can be installed for now, and an unattended interruption
+costs operator time and idle hours, not only the minutes of training (13 December: 10 minutes of training lost,
+but the worker waited for a person).
+
+### 8.1 Cadence by expected duration (configurable; these are the defaults)
+| expected duration of the training | extra recovery points | at today's step times |
+|---|---|---|
+| up to 30 minutes | none | Kabyle, 2,000 steps (20 min): none |
+| 30 to 60 minutes | every 15 minutes | Kabyle, 4,000 steps (40 min): about every 1,500 steps — in practice covered by the scientific saves at 2,000 and 3,000 (8.2) |
+| 60 to 120 minutes | every 10 minutes | French, 4,000 steps (80 min): about every 500 steps; cost about 1.1 % |
+| over 120 minutes | every 5 minutes | a consolidated run: about 2.2 % with the hash in-process (to be measured) |
+- **The cadence in minutes is converted ONCE, before the run, into a fixed interval in STEPS** (the scientific
+  review's requirement: every arm of a block then has the same recovery steps, and nothing depends on wall time
+  during the run): `interval_steps = floor(cadence_seconds / seconds_per_step / 50) × 50`, with `seconds_per_step`
+  declared in the block's specification from a measured run of the same recipe (or its smoke), never estimated
+  inside the run. The specification and `config.json` record the expected minutes, the tier, the interval and
+  where the step time came from.
+- Options: `--recovery-policy adaptive|off|steps:N` (default `off` until the revision is deployed and a block's
+  pre-registration turns it on), `--expected-minutes M`, `--recovery-keep 2`.
+### 8.2 Scientific checkpoints as recovery points (no duplicate writes)
+A scientific checkpoint holds the complete state (section 2-3): it IS a valid recovery point. Therefore: no
+recovery point is written at a step that has a scientific save, nor at a recovery step that falls within half an
+interval BEFORE the next scientific save; the picker considers both kinds; retention ("at most two") counts and
+deletes ONLY `recovery/rec_*` files — a scientific file is never deleted, moved or rewritten by this code, and its
+bytes and index are identical with the feature on or off (a test).
+### 8.3 Invariants that hold in every case
+- **No resume from an incomplete state**: a point is usable only if its index exists, the file's hash equals it,
+  its state is finite, it carries every item of section 3 (EMA and all four random generators PRESENT — their
+  absence refuses, it does not fall back to fresh values), and the run's inputs equal the recorded ones (manifests
+  by role, tokenizer, ordered effective pools, options, parent, trainer sources).
+- **No opportunistic selection**: the point is chosen by code — the newest valid one by step, of either kind —
+  never by a person and never by a metric; at most two automatic resumes per run, the third stop needs a person;
+  a run that ended FAILED or STOPPED by a gate is never resumed (its `recovery/` is quarantined, not used); every
+  resume is recorded (`interruptions`) and the arm is flagged in its results and in the execution audit; a block
+  may require uninterrupted runs in its pre-registration.
+- Two valid recovery points at most; atomic write (temporary file, fsync, rename, directory fsync, then the
+  index, then retention); disk guard before and DURING the write (a failed write removes its temporary file, is
+  logged and counted in the results, and training continues; a failed scientific save still fails the run);
+  cleanup of `recovery/` only after the run is COMPLETE and its final scientific checkpoint was re-verified.
+- The environment's fingerprint (machine, driver, CUDA, PyTorch) is recorded in each point and compared at resume:
+  a difference refuses the automatic resume.
+### 8.4 Unattended interruptions (the operational half)
+Today, after a reboot, the keeper reports `attention` and waits for a person to run `qrecover.py`, move the
+heartbeat aside and (for a training) move the partial output aside. To make an interruption cost only the minutes
+since the last point, the design adds — as SEPARATE, separately reviewed changes, after the trainer revision:
+(a) a `qrecover.py` branch for this trainer (it has none: the implementation review's point 2): dead-worker
+evidence → the entry goes back to PENDING with ONE `--resume` on the newest valid point, the output is not moved
+aside; a result file present → left for a person; (b) the keeper may do that recovery itself ONLY when the
+machine's boot time is later than the last heartbeat (a process cannot have survived a reboot — the one case in
+which "the job is dead" needs no person); every other attention case stays manual.
+### 8.5 Order of work and acceptance (nothing is deployed before the last step)
+1. Trainer revision A (no behaviour change for fresh runs): resume invariants, checkpoint-chain checks, empty-pool
+   and non-finite refusals (patch specification items 1-5), in-process timers around the existing saves (copy to
+   host, write, fsync, hash, peak host memory); regression tests; independent review; stage gate.
+2. **Measure end to end** on a worker with revision A: the real cost of a save inside training, and an A / B of
+   one recipe (same seed) with extra saves at the planned interval against without — overhead accepted only under
+   2 % for the tier concerned.
+3. Trainer revision B: the recovery writer, the policy of 8.1-8.3, cleanup; tests (the implementation review's
+   fourteen, plus: scientific files byte-identical on / off; the conversion of 8.1; no point within half an
+   interval before a scientific save).
+4. **Parity of the resume**: CPU — final weights, EMA, optimizer, sampler and generators tensor-equal to an
+   uninterrupted run after a kill at three points (before the first point, between points, during a write);
+   GPU — a deterministic single-step check after restore, and at least six seeds of a short recipe, resumed
+   against uninterrupted, compared on the block's own outcome measures with a pre-stated equivalence margin.
+5. The queue-side changes of 8.4, reviewed on their own.
+6. Deployment at an idle boundary with the stage gate; turned on per block in its pre-registration.
+The scientific plan and the budget are unchanged by any of this: no queued entry is modified, and the validation
+runs of steps 2 and 4 are small, pre-registered as engineering validation and counted in the budget like any job.
