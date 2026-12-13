@@ -55,8 +55,8 @@ Last edited 12:25 UTC, 13 December. Each line names where its evidence is or wha
 - [ ] calibrated completion check per language in STIT (intact / clipped / silent-tail / repeated controls); the five suspected incomplete generations inspected against it
 
 **C. Scientific readouts (a table is quoted only after `audit_entries.py` + `audit_pairs.py` say VERIFIED)**
-- [ ] N2: Kabyle curve `K0X` / `K0Xb` (2k, 3k, 4k) — chain `upb-n2-readout`; `K0Xb2k` panels queued 12:17 UTC (not in that chain's arm list)
-- [ ] plain chain `A0` / `A0b` → admission of `A0B0` by rule 4 (the plan now holds `A0b-EMA`; needs the corrected plan on the worker or a run from an export)
+- [~] N2: first reading done (12:40 UTC, `docs/SUPERVISED_TRACK.md` 16.1): on EMA both seeds are ACQUIRED with intact twins at 3,000 and 4,000 steps (116 / 110 and 121 / 117 of 150; real 121). **Open**: rule 1 (paired curve from 2,000: `K0Xb2k` panels queued 12:17 UTC, not in a readout chain), q, stopping, sˤ, parent languages
+- [~] plain chain: `A0` gated ACQUIRED (113, twin OK) → **`A0B0` admitted and queued on worker 2 at 12:40 UTC** (`SA-n2-A0B0-*`; watch its first entry when it starts, after `FX3b`). `A0b` being scored (`upb-n2b-readout`); **open**: its verdict (run `verdicts.py` from an export of `main` — the worker's plan lacks `A0b-EMA` — with the control row merged as in 16.1), then its second stage on worker 1 by the same rule; `A0B0`'s readout (arms `A0B0-EMA`, `A0B01k-EMA`) and rule 5
 - [ ] C1 two-seed outcome (`upb-c1-readout`), then the four-seed verdict (`upb-c1b-readout`, waits for `PXZS4`) by the amended rules; follow-up block by outcome
 - [ ] F2 French curve: `FX3` (worker 1, running) and `FX3b` (worker 2, queued); **the French readout is not covered by any chain** — pattern of `experiments/nc1/readout_ema.sh` lines 59-69 + `paired_recognition.py`; five-row table of section 17
 - [ ] probes of 14.2b (`K0L-A025/050/075`, `K0X2k/3k/4k`, `K0X-AVG`) with `stit_stop_summary.py`

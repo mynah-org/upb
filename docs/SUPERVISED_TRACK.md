@@ -736,6 +736,31 @@ weights mixes exposure with the length of the average — a raw readout at 4,000
 **Stopping rule of the block:** a failed gate, launcher refusal or budget refusal stops that arm only; nothing is
 re-queued with changed options without a new entry in this section.
 
+### 16.1 Block N2 — first reading (13 December, 12:40 UTC; EMA weights; zˤ panel only; the rest of the block is still being scored)
+Generations and trainings behind these numbers are VERIFIED entries of the execution audit on both workers (run at
+12:35 UTC). Table `n2_zx_20261213T120141Z.json` on worker 1; gated verdicts by `verdicts.py` with the plan, the
+control row `B` taken from its existing raw readout of cycle NC1 as the block prescribes (joint 5 of 150, twin
+22 of 24 kept: evaluator SUPPORTED). All arms: 150 of 150 targets and 24 of 24 twins scored.
+| arm (EMA) | steps | zˤ joint of 150 | plain z judged marked / kept (of 24) | gated verdict |
+|---|---|---|---|---|
+| `K0X` (seed 1) | 3,000 / 4,000 | 116 / 110 | 0 / 24 · 0 / 24 | ACQUIRED, twin OK (both) |
+| `K0Xb` (seed 2) | 3,000 / 4,000 | 121 / 117 | 0 / 24 · 1 / 24 | ACQUIRED, twin OK (both) |
+| `A0` (stage 1 of the chain; q, ħ, ʕ never seen) | 2,000 | 113 | 2 / 24 | ACQUIRED, twin OK |
+| for reference: `K0L` / `K0Lb` (EMA, 14.1) | 2,000 | 86 / 101 | — | — |
+| real recordings | — | 121 | 1 / 24 | — |
+**What this shows (PRELIMINARY until the block's own rules are applied to the full tables):** at 3,000 and 4,000
+steps both seeds pass the bar of 100 on the EMA weights with intact twins — the first two-seed pass of plain
+supervision on this contrast, at the level of real speech (121). Rule 1 (the curve 2,000 → 4,000, paired) is NOT
+applied yet: the 2,000-step EMA panels of `K0X` exist on worker 2 and those of `K0Xb` were queued at 12:17 UTC;
+"plateau" is not stated (3,000 is above 4,000 in both seeds by 4-6 tokens: reported, no rule reads it).
+OWED: q (rule 2), stopping against steps (rule 3), sˤ, parent languages, the paired tests.
+**Rule 4 applied: `A0B0` is ADMITTED** (`A0`: gated ACQUIRED, joint 113 ≥ 86, twin OK, coverage met). Queued on
+worker 2 at 12:40 UTC as `SA-n2-A0B0-*` (specification `reviews/20261213_n2/specs/spec_w2_n2_a0b0.json`, written
+from the block's table: `A0`'s EMA at step 2,000 — checkpoint hash equal to its training's index — 2,000 steps,
+`--exclude-donor-segments ðˤ,tˤ,rˤ,zˤ,sˤ --allow-existing-language`, saved at 1,000 and 2,000; EMA panels as the
+block lists them). The second seed `A0b` is being scored (chain `upb-n2b-readout`, worker 1); its second stage
+is admitted by the same rule and is not queued yet.
+
 ## 17. Block F2: the French learning curve at three hours, 4,000 steps, two seeds (PRE-REGISTERED 2026-12-13, before any of its entries is queued; no French readout at more than 1,000 steps exists)
 **Why this, now.** A consolidated generation (G2) trains Kabyle and French in ONE run. Kabyle needs steps: plain
 supervision marks the emphatics far better at 2,000 than at 1,000 (`K0L` against `K0`). French, with ONE hour, was
