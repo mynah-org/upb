@@ -3,7 +3,7 @@ X = os.path.expanduser("~/upb-runtime/exp/nc1")
 q = json.load(open(os.path.expanduser("~/upb-runtime/queues/standalone.json")))
 n = bad = 0
 for e in q:
-    if e.get("status") not in ("PENDING", "BLOCKED") or not e["id"].startswith(("SA-ema-", "SA-n2-", "SA-mix-", "SA-c1-")): continue
+    if e.get("status") not in ("PENDING", "BLOCKED") or not e["id"].startswith(("SA-ema-", "SA-n2-", "SA-mix-", "SA-c1-", "SA-probe-", "SA-e1-")): continue
     t = shlex.split(e["command"]); i = next(k for k, x in enumerate(t) if x.endswith("/run.sh")); step, a = t[i + 1], t[i + 3:]
     if step in ("gen", "read", "gen-lang"): d = f"{X}/{a[0]}/gen_{a[2]}"
     elif step == "preserve": d = f"{X}/{a[0]}/gen_pv"

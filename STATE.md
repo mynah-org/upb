@@ -1,6 +1,6 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-13 08:00 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-ema-*`, `SA-n2-*`, `SA-mix-*`, `SA-c1-*`).
+Last update: 2026-12-13 08:45 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-ema-*`, `SA-n2-*`, `SA-mix-*`, `SA-c1-*`).
 
 ## START HERE (any agent: Codex, Neon, another model — the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks), this file, `FINDINGS.md` (what is established, corrected, rejected).
@@ -23,9 +23,19 @@ Last update: 2026-12-13 08:00 UTC (clock of the workers). **Both workers are run
    agent runs on the workers.
 
 ## Running (verify before acting: `python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json` on each worker)
-**13 December, 08:00 UTC: both workers run queued work** (about 45 entries pending on each). Queue workers were
-started by hand at 06:53 UTC (they end at their 8-hour limit about 14:53 UTC). Budget at 07:21 UTC: 85.1 of 140
-GPU-hours used; the queued chains are estimated at about 19 more (measured times run at about 60 % of the estimates).
+**13 December, 08:45 UTC: both workers run queued work.** Queue workers were started by hand at 06:53 UTC (they
+end at their 8-hour limit about 14:53 UTC). Budget at 07:21 UTC: 85.1 of 140 GPU-hours used. **Forecast,
+corrected by the execution audit: generations take a third to a half of their estimate and trainings about
+their estimate, so what is queued ends between about 11:00 and 12:00 UTC, not in the afternoon.** The next
+reviewed chain must be in the queues before that (see "Next").
+**Execution audit of the day** (`reviews/20261213_audit/AUDIT.md`; tools `experiments/nc1/audit_entries.py`,
+`audit_pairs.py`, `audit_pending_outputs.py`; reviewed adversarially): at 08:34 UTC 45 completed entries and 37
+raw / EMA pairs VERIFIED within a stated scope, nothing reused or failed, no training completed yet. It is re-run
+when each training ends and before any table is quoted: a result is used only if its entry is VERIFIED there.
+A GPU sampler writes `~/upb-runtime/audit/gpu_util.csv` on each worker since 08:21 UTC.
+Added since 08:00: the step-2,000 panels of `K0X` (its weights are not bitwise those of `K0L`), the eval-only
+probes of section 14.2b (worker 2), the second seed of the plain chain's first stage `A0b` (worker 1). **Block E1
+(cool-down) was refused by its review and is NOT queued** (section 14.3).
 | worker | chains, in queue order | specification, rules |
 |---|---|---|
 | 1 | `SA-ema-*` (anchor raw and EMA, `K0Lb`, `K0`, French on EMA) → `SA-n2-*`: `K0Xb` (plain, 4,000 steps, seed 2) + EMA panels → `SA-c1-*`: `PXZS1` (plain joint holdout {zˤ, sˤ}, seed 1) + panels + strength sweep | `reviews/20261213_ema/specs/`, `docs/SUPERVISED_TRACK.md` 14.1 · `reviews/20261213_n2/specs/`, section 16 · `reviews/20261213_trackc/specs/`, `docs/NEXT_CYCLE.md` "Block C1" |
@@ -83,12 +93,16 @@ token is unreadable and the exclusions in use remove exactly the rows of revisio
 pass (running), a 6-step smoke at an idle boundary, the definition of a stage.
 **Open on the runner** (not changed while both queues run on it): the reuse of a complete generation directory
 checks the recorded weights but not the checkpoint (`reviews/20261213_readout_tools/RECONCILIATION.md`).
-**Next, in order**: (1) read the EMA diagnostic by its rules when `ema.DONE` / `ema.FAILED` appears; add raw
-panels to block N2 where it flags a partner; write the EMA semantics (fork, continuation, evaluation, export:
-section 14 item 2) with the result and the localisation of 14.2, and have them reviewed; (2) the two manual steps
-of block N2 above; (3) the keeper's watched handoff at the workers' expiry (about 14:53 UTC) — the queues must
-hold work past it; (4) read block C1 by its ordered outcomes and queue what its section says follows; (5) queue
-the next reviewed chain BEFORE the session ends (`AGENTS.md`, session end, item 6).
+**Next, in order**: (1) read the EMA diagnostic by its rules when `ema.DONE` / `ema.FAILED` appears, after
+re-running the audit; before the paired table is quoted, re-score one raw panel of 12 December through the
+collection path and compare item by item (`reviews/20261213_e1/RECONCILIATION.md`, part B); (2) read the three
+mixes (14.2) and the probes (14.2b) with the STIT stop table, and the stop-logit traces (`eos_traces.jsonl`,
+CPU, not written yet); (3) from those, redesign the cool-down block (integral preserved, groups separated,
+complete decision table), have it reviewed, queue it — this is what the GPUs run next and it must be ready by
+about 11:30 UTC; if it is not, the idle GPU's blocker is exactly that review; (4) `K0Xb` at step 2,000: weight
+comparison with `K0Lb`, then `spec_w1_n2_2k.json`; the mean of `K0X`'s three raw checkpoints (`K0X-AVG`) when its
+training has ended; `A0B0` by rule 4; (5) the keeper's watched handoff at about 14:53 UTC — the queues must hold
+work past it; (6) block C1 by its ordered outcomes.
 **Still owed (CPU)**: stage-1 telemetry of revision 6 (30.4 item 8); alignment coverage and common-sample
 comparisons (31.4 item 5); the 419-finding ledger installation; the EOS and architecture reviews reconciled point
 by point (`reviews/20261213_eos/`, `reviews/20261213_architecture/`).

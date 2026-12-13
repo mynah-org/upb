@@ -347,7 +347,7 @@ def audit_derive(step, args, t0, t1):
 
 def main(argv):
     out, since = argv[0], ts(argv[1])
-    prefixes = tuple(argv[2:]) or ("SA-dep13-", "SA-ema-", "SA-n2-", "SA-mix-", "SA-c1-", "SA-e1-")
+    prefixes = tuple(argv[2:]) or ("SA-dep13-", "SA-ema-", "SA-n2-", "SA-mix-", "SA-c1-", "SA-e1-", "SA-probe-")
     q = json.load(open(os.path.join(RT, "queues", "standalone.json"), encoding="utf-8"))
     res = {"schema": "upb-execution-audit/1", "host": os.uname().nodename, "since_utc": argv[1], "made_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "entries": []}
     for e in q:
