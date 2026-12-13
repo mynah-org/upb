@@ -779,8 +779,11 @@ OWED: q (rule 2), stopping against steps (rule 3), sˤ, parent languages, the pa
 worker 2 at 12:29 UTC as `SA-n2-A0B0-*` (specification `reviews/20261213_n2/specs/spec_w2_n2_a0b0.json`, written
 from the block's table: `A0`'s EMA at step 2,000 — checkpoint hash equal to its training's index — 2,000 steps,
 `--exclude-donor-segments ðˤ,tˤ,rˤ,zˤ,sˤ --allow-existing-language`, saved at 1,000 and 2,000; EMA panels as the
-block lists them). The second seed `A0b` is being scored (chain `upb-n2b-readout`, worker 1); its second stage
-is admitted by the same rule and is not queued yet.
+block lists them). **Second seed (13:48 UTC):** `A0b` — chain `n2b.DONE`, entries VERIFIED, gated verdict ACQUIRED
+(joint 110 of 150, plain z 1 of 24 marked and 23 kept, coverage full; verdict computed from an export of `main`,
+whose plan holds the arm, with the control row merged as above). Rule 4 admits its second stage: `A0bB0`, the
+specification of `A0B0` with `A0b`'s step-2,000 EMA as parent and `A0b`'s seed (20261210; the block's table gave
+the seed of the first chain only: stated), queued on worker 1 (`spec_w1_n2_a0bb0.json`).
 
 **Second reading (12:43 UTC; the chain ended `n2.DONE`: every entry passed, every table exists; EMA weights; counts
 from the tables, the block's PAIRED rules 1-3 still need the 2,000-step panels — chain `upb-n2k-readout`).**
