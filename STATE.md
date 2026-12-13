@@ -2,6 +2,35 @@
 
 Last update: 2026-12-13 12:20 UTC (clock of the workers). **Both workers run queued work; read "UPDATE 12:20" then "RESUME HERE".**
 
+## LIVE STATE — the one table to trust (written 13 December 13:40 UTC from commands run on the workers; everything below it in this file is HISTORY unless the checklist points to it)
+Verify before acting — on each worker: `date -u`; `python3 ~/upb/experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json`;
+`tail -3 ~/upb-runtime/worker/standalone/keeper_cron.log`; `nvidia-smi`; `crontab -l | grep upb-keeper`;
+budget (worker 1): `cd ~/upb && . standalone/env.sh && python3 standalone/budget.py 0 /tmp/b.json; cat /tmp/b.json`.
+| item | worker 1 (`dgx`, Track S) | worker 2 (`dgx2`, Track C; tonight also two Track S arms) |
+|---|---|---|
+| checkout (`~/upb`) | `3068d54` | `ef1cb71` (six commits later; no difference in executed code) |
+| `main` of the repository | ahead of both: nothing committed after those revisions is installed (budget fixes, `$HOME` expansion, plan with `A0b-EMA`, paired tool for partial readouts, stop-trace accounting). Tools from `main` are run from an EXPORT (`git archive HEAD | ssh WORKER tar -x -C DIR` + the worker's `config/local.env`), never by pulling into `~/upb` while jobs run | same |
+| STIT | `fac6630` at `~/upb-runtime/stit/current` (two newer local commits on the development machine are NOT installed) | `fac6630` |
+| trainer | revision 6, stage gate `R6P`, ledger installed on 12 December (the 419-finding rebuild is not installed); revision 7 held on branch `trainer-rev7`, undeployed | same |
+| evaluator / generation pin | pinned evaluator of commit `0e369e6` (sha `e1108354…`), encoder package pin `c89b99e` in every generation entry | same |
+| queue worker | started 06:53 UTC, ends after the entry running at 14:53 UTC | same |
+| keeper | cron every 10 min, **DRY RUN at 13:40 UTC** — see checklist E for the live switch and its observation | same |
+| running / pending at 13:40 UTC | French curve seed 1 (`SA-f2r1-FX3-*`: training done, panels running), then `K0Xb2k` panels, `K0Xc` (third curve seed) | `SA-f2w2-FX3b-TRAIN` (French seed 2), then its panels, `A0B0` (chain stage 2), `PFZS1/2` (flat-encoder holdout) |
+| budget | 95.5 of 140 GPU-hours used at 12:36 UTC (live read); queued work about 12 measured hours on the two workers | — |
+| free disk | 833 GB | 968 GB |
+| scoring chains (tmux on worker 1) | `upb-c1b-readout`, `upb-n2b-readout`, `upb-n2k-readout`, `upb-n2c-readout`, `upb-a0b0-readout`, `upb-c1f-readout`, `upb-f2-readout`; markers under `~/upb-runtime/exp/nc1/logs/<tag>.DONE|FAILED`; finished: `ema`, `n2`, `c1` | — |
+| release candidate | `v0.2.0-preview.1` staged at `~/upb-runtime/releases/v0.2.0-preview.1-staging.20261213T092442Z/` (39 files, `SHA256SUMS` `4d844c2b…569e`); licence decided (weights CC BY 4.0, code MIT); clean-environment and matched-environment checks done; listening pack delivered to the owner; **only the owner's listening and approval remain; nothing is uploaded** | — |
+Checkpoint identities: anchor G1 = W2-HYBRID step 8,000 `0eedf70c…29e5` (worker 1 `runs/W2-HYBRID/train/`, worker 2
+`runs/FROM-PEER/W2-HYBRID/`); flat control W2-FLAT `43d28723…` (`docs/MODEL_REGISTRY.md`); release export
+`0cb301cc…be06`; every arm's checkpoints under `~/upb-runtime/exp/nc1/<ARM>/train/` on the worker that trained it,
+each with an index file holding its hash.
+Reviewer channels (procedure: `docs/agent-workflow.md`): scientific — `agy -p "$(cat PROMPT.md)" --effort high`
+(inline prompt under 150 KB, no tools); implementation, read-only enforced —
+`REVIEW_MODEL='opencode/muse-ember-1.1-free#max' tools/review/opencode_review.sh WORKSPACE PROMPT.md OUT_PREFIX` on a
+`git archive` export. Every review of today is stored with its prompt and a reconciliation under `reviews/20261213_*/`.
+Cold-start test, phase 2 (a fresh read-only agent on an export of this repository): `reviews/20261213_cold_start/PHASE2_REPORT.md`
+— its first fix is this table; its other four are in checklist H.
+
 ## UPDATE 12:20 UTC, 13 December (supersedes the queue table and the release status below where they differ)
 **Independent review received and reconciled, first pass**: `reviews/20261213_astra_63_upb_review/` (`REPORT.md`
 unchanged; `RECONCILIATION.md`: every finding with class, evidence, affected runs, fix, tests, deployment).
@@ -91,7 +120,7 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
 
 **H. Handover to Codex**
 - [~] this file (resume sections), `docs/RELEASE_PROCESS.md`, the reconciliations — kept current at every milestone
-- [ ] cold-start phase 2: a fresh agent resumes from the repositories only and reports gaps (phase 1: `reviews/20261213_cold_start/`)
+- [~] cold-start phase 2 RUN (`reviews/20261213_cold_start/PHASE2_REPORT.md`): fix 1 done (the LIVE STATE table). **Open** (its fixes 2-5): one canonical pin record from which `docs/ECOSYSTEM.md`, `docs/STANDALONE.md`, `docs/REVIEW_STATUS.md` are corrected (they still name older pins); the release's upload and verification COMMANDS in `docs/RELEASE_PROCESS.md` step 9 (prose today); owner-blocked items split from agent items in this checklist; the reviewer runbook's install / authentication steps
 - [ ] cross-repository agent documentation (UPB, STIT, the runtime project): one consistent statement of deployed revisions, pins and the reviewer channels
 
 ## RESUME HERE — state persisted at 09:25 UTC on 13 December, before a session limit (verified on the workers, not from memory)
