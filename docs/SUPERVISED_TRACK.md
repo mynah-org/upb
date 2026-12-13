@@ -576,6 +576,44 @@ paths).
 Prediction: at 3,000 and 4,000 steps raw and EMA agree on the gated verdict (both ACQUIRED) and Swahili's loss is
 the same on raw weights within 0.02.
 
+### 14.2e Block ST1: can a stop setting at inference shorten G1's trailing non-speech without cutting speech? (PRE-REGISTERED 13 December; CPU on existing files first; nothing of it is run)
+**What is known** (`reviews/20261213_release/STOP_FRAMES.md`, replay re-run with per-item accounting): on the
+parent-language panel of the anchor's EMA weights every one of 178 normal stops is reproduced by the saved traces;
+after a normal stop 1.59 s of non-speech remain on average (real recordings about 0.65 s); a lower threshold trades
+caps for early stops (−2: 4 at the cap, 3 predicted early; −4: 0 and 13). The level-based end-of-speech estimate
+that defines "early" is NOT calibrated: STIT's completion checks rejected about half of complete Kabyle examples in
+an earlier test (`FINDINGS.md`).
+**Step A — calibrate the end-of-speech estimate (CPU, real recordings).** On the real recordings of the panel's
+sentences (the 94 references, speaker-disjoint from nothing: they are references, not model output) build controls
+by editing audio only: INTACT; CUT (the last 0.2 / 0.4 / 0.8 s of speech removed); SILENT TAIL (0.5 / 1 / 2 s of
+digital silence appended); NOISE TAIL (the recording's own background appended). Run `stit observe-audio` and the
+project's trailing estimate on all. Calibration half / confirmation half by sentence, per language. The estimate is
+USABLE for a language if on the confirmation half: the appended tail is recovered within 0.16 s (two frames) in at
+least 90 % of the silent-tail items, and a cut of 0.4 s or more is flagged (premature end or active speech shorter
+than the intact twin by ≥ 0.3 s) in at least 80 % of the items with at most 10 % of the intact items flagged.
+A language that fails is UNSUPPORTED for step B (no early-stop count is quoted for it).
+**Step B — offline threshold screen (CPU, existing traces; only for languages USABLE in A).** Thresholds −1.5,
+−2, −2.5, −3 (only lowering is observable offline), per language and seed, with `eos_trace_summary.py` (complete
+joins required; ambiguous items excluded and counted). A threshold is a CANDIDATE if, over the evaluated
+languages (cs, en, it, sw) together and in each seed: generations at the cap do not increase; predicted early
+stops are at most 1 of the language's 24 generations and at most 2 % overall; mean trailing non-speech after a
+normal stop falls by at least 0.2 s. The five suspected incomplete generations are listed with what each threshold
+does to them.
+**Step C — confirmation by generation (GPU, about 10 minutes per setting; queued only if B yields a candidate, and
+after a review).** The panel regenerated at the candidate threshold with the same seeds; pass = recognition error
+per evaluated language not worse than the default by more than 0.02 (paired, sentences), no new STIT premature-end
+flag on a language USABLE in A, caps not higher, trailing non-speech lower by at least 0.2 s. A patience rule
+(stop after N consecutive frames above a lower threshold) is a second candidate of step C only: it cannot be
+replayed offline in full (the default run ends at the first crossing).
+**Decisions written now.** No candidate in B, or C fails → the default (−1) stays in every release and the
+weakness is a training-side question (the stop head; section 14 item 3) — block E1 stays refused as written.
+C passes → the setting is DOCUMENTED as an option in the next card with these numbers; the default of the
+published `v0.2.0-preview.1` does not change (its files are staged and approved as they are).
+**Limits**: energy-based estimates; four languages; 12 sentences per language; edited real audio is not model
+audio (a model's truncation may not look like a clean cut). **Prediction**: step A passes for it, cs, en and is
+borderline for sw; step B yields −1.5 or −2 as a candidate with a gain near the 0.2 s bar; no setting brings
+the trailing non-speech under 1 s.
+
 ### 14.3 Block E1: does a learning-rate cool-down make the averaged weights stop like the raw ones? (PRE-REGISTERED 2026-12-13, before the formal readout of 14.1 and before any arm exists; NOT queued until reviewed)
 **REFUSED AS WRITTEN by the independent review (`reviews/20261213_e1/NEON.md`, 13 December; nothing of it was
 queued):** the cosine to a tenth lowers the learning-rate integral by about 45 % and cools both parameter groups,
