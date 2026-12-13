@@ -17,6 +17,30 @@ Do not repeat a broad review when neither code nor science changed.
   file is inlined. **Inputs above about 190 KB are silently truncated**: keep a bundle under 150 KB, put the most
   important files first, end with a marker the reviewer must confirm, split otherwise
   (`reviews/20261211_afternoon/build_inline.py` enforces this).
+- OpenCode (any model it serves; used since 2026-12-13 with a free hosted model, `opencode/muse-ember-1.1-free#max`
+  — availability and price of a model are NOT guaranteed, nothing may depend on it):
+  `REVIEW_MODEL='provider/model#variant' tools/review/opencode_review.sh WORKSPACE PROMPT.md OUT_PREFIX`.
+  Provider setup is the user's (`opencode auth`); no credential is written in this repository.
+  **Read-only contract, enforced and checked, not asked for**: (1) the WORKSPACE is an exported copy
+  (`git archive COMMIT | tar -x -C WORKSPACE`, plus the files of an uncommitted change), never a live checkout —
+  the script refuses a directory with `.git`; (2) the script writes an `opencode.json` there that denies every
+  tool except read / glob / grep / list (edit, write, shell, web, sub-agents, other directories), and runs
+  `opencode run --standalone` WITHOUT `--auto`; (3) the workspace is hashed before and after, and the tool calls of
+  the session are listed: a changed tree or a tool outside the four makes the run fail. Why this is needed,
+  measured on 2026-12-13 with a canary directory: a deny list passed through the `OPENCODE_CONFIG` variable to the
+  background service was NOT applied (the model created a file and ran a shell command); the project-level file
+  with a private server was (both refused, files absent). Repeat the canary after an OpenCode upgrade.
+  A reviewer of this kind reads; it does not modify repositories, start jobs, touch worker state or decide a
+  promotion. Structured output (`OUT_PREFIX.jsonl`) and the extracted report (`.md`) stay OUTSIDE the source tree
+  until sanitised and reconciled.
+- Reviewers are interchangeable: a review is defined by its prompt, the exact commit and the scope, not by the
+  tool. Use whichever of Codex, Neon or an OpenCode model is available; for a high-risk change use two that do not
+  share a session, and give each a fresh session.
+- **Reconciliation** (one file per review, `RECONCILIATION.md` beside it): every substantive finding is classified
+  as ALREADY KNOWN / ALREADY FIXED / CONFIRMED NEW / PARTIALLY CORRECT / REJECTED WITH EVIDENCE / UNVERIFIED
+  HYPOTHESIS. A critical finding is reproduced where practical and gets a test that fails before the fix and
+  passes after. A scientific hypothesis needs its experiment: two reviewers agreeing is not evidence. No second
+  review round for a low-impact change.
 - Sanitise every bundle: no home paths, addresses, user names, client or person names, credentials, provenance
   archives or unrelated files. Save prompt and answer side by side under `reviews/<date>_<topic>/`.
 
