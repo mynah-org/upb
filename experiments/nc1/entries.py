@@ -17,6 +17,10 @@ for s in spec["entries"]:
     bad = [k for k in envd if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", k)]
     if bad or ("UPB_STAGE_ESTIMATE_H" in envd and s.get("gpu_h") is not None):
         raise SystemExit(f"entry {s['id']}: invalid environment names {bad} or the stage estimate given twice")
+    home = lambda v: os.path.expanduser("~") + v[5:] if isinstance(v, str) and v.startswith("$HOME/") else str(v)      # noqa: E731  (the specifications kept in the repository write $HOME)
+    envd = {k: home(v) for k, v in envd.items()}
+    if any("$" in v for v in envd.values()):                  # quoted below: a variable left here would reach the runner as a literal
+        raise SystemExit(f"entry {s['id']}: an environment value still holds an unexpanded variable: {[k for k, v in envd.items() if '$' in v]}")
     env = "".join(f"{k}={shlex.quote(str(v))} " for k, v in envd.items())
     est = f"UPB_STAGE_ESTIMATE_H={shlex.quote(str(s['gpu_h']))} " if s.get("gpu_h") is not None else ""      # 0 is an estimate too
     args = [os.path.expanduser("~") + a[5:] if isinstance(a, str) and a.startswith("$HOME/") else str(a) for a in s["args"]]     # the specifications kept in the repository write $HOME

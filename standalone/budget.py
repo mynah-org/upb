@@ -7,12 +7,14 @@ Environment (config/local.env): UPB_RUNTIME, UPB_CAMPAIGN_QUEUE (this machine's 
 (the peer lane's synchronised copy, with snapshot_at.txt beside it), UPB_PEER_SSH (ssh name of the peer; its standalone
 queue is fetched now), UPB_BUDGET_CEILING (the owner's authorisation file; never written by this tool).
 Fail closed: the ceiling on the command line is 0, so without a valid authorisation file nothing fits; a peer whose
-standalone queue cannot be fetched, an unreadable queue or a missing snapshot time refuses. Counted: every entry whose
+standalone queue cannot be fetched or read, a MISSING or unreadable local queue (campaign or standalone), a queue
+that is not a JSON list, a missing snapshot time, and an estimate that is negative or not finite all refuse. Counted: every entry whose
 id starts with R10 (campaign) or SA (standalone), wall time as GPU time (an upper bound: CPU steps count too). A
 standalone queue (local or the peer's) holding an entry whose id does not start with SA- is refused: it would run
 uncounted."""
 import importlib.util
 import json
+import math
 import os
 import subprocess
 import sys
@@ -26,8 +28,29 @@ def uncounted(entries, where):
         raise SystemExit(f"refused: {where} holds entries whose id does not start with SA- (their GPU time would not be counted): {bad[:5]}")
 
 
+def parse_queue(text, where):
+    """A queue is a JSON list of entries; anything else (an error page, an empty answer, an object) is refused."""
+    try:
+        entries = json.loads(text)
+    except Exception as exc:
+        raise SystemExit(f"refused: {where} is not readable JSON ({type(exc).__name__})")
+    if not isinstance(entries, list):
+        raise SystemExit(f"refused: {where} is not a list of entries")
+    return entries
+
+
+def read_queue(path):
+    try:
+        text = open(path, encoding="utf-8").read()
+    except OSError as exc:
+        raise SystemExit(f"refused: the queue {path} is not readable ({type(exc).__name__}): its hours would be counted as zero")
+    return parse_queue(text, f"the queue {path}")
+
+
 def main(a):
     est, out = float(a[0]), a[1]
+    if not (math.isfinite(est) and est >= 0):                 # a negative or non-finite estimate would lower or disable the test
+        raise SystemExit(f"refused: the stage estimate {a[0]!r} is not a finite number >= 0")
     env = os.environ
     rt = env["UPB_RUNTIME"]
     here = os.path.dirname(os.path.abspath(__file__))
@@ -36,21 +59,18 @@ def main(a):
     work = os.path.join(rt, "guard"); os.makedirs(os.path.join(work, "peer"), exist_ok=True)
     local = []
     for q in (env["UPB_CAMPAIGN_QUEUE"], os.path.join(rt, "queues", "standalone.json")):
-        if os.path.exists(q):
-            entries = json.load(open(q))
-            if q != env["UPB_CAMPAIGN_QUEUE"]:
-                uncounted(entries, q)
-            local += entries
-        elif q == env["UPB_CAMPAIGN_QUEUE"]:
-            raise SystemExit(f"refused: the campaign queue {q} is not readable")
+        entries = read_queue(q)                               # BOTH local histories must be readable lists: a missing one is not "no hours"
+        if q != env["UPB_CAMPAIGN_QUEUE"]:
+            uncounted(entries, q)
+        local += entries
     merged = os.path.join(work, "local_merged.json")
     json.dump(local, open(merged + ".tmp", "w")); os.replace(merged + ".tmp", merged)
     peer_sa = os.path.join(work, "peer", "standalone.json")
-    r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", env["UPB_PEER_SSH"], "cat ~/upb-runtime/queues/standalone.json 2>/dev/null || echo '[]'"],
+    r = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10", env["UPB_PEER_SSH"], "cat ~/upb-runtime/queues/standalone.json"],            # no fallback: an unreadable peer history is not an empty one
                        capture_output=True, text=True, timeout=60)
     if r.returncode != 0:
         raise SystemExit(f"refused: the peer's standalone queue cannot be fetched ({r.stderr.strip()[:200]})")
-    uncounted(json.loads(r.stdout), "the peer's standalone queue")      # must be a queue, not an error page
+    uncounted(parse_queue(r.stdout, "the peer's standalone queue"), "the peer's standalone queue")      # must be a queue, not an error page
     open(peer_sa + ".tmp", "w").write(r.stdout); os.replace(peer_sa + ".tmp", peer_sa)
     open(os.path.join(work, "peer", "snapshot_at.txt"), "w").write(f"{time.time():.0f}\n")
     return g.main([out, "0", str(est), "R10,SA", merged, env["UPB_PEER_CAMPAIGN_SNAPSHOT"], peer_sa], ceiling_file=env["UPB_BUDGET_CEILING"])
