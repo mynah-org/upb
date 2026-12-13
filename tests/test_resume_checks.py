@@ -71,6 +71,10 @@ def test_an_unindexed_torn_or_misnamed_checkpoint_is_not_a_verified_state(tmp_pa
     (tmp_path / "checkpoint_000450.json").write_text("{not json")
     (tmp_path / "checkpoint_000450.pt").write_bytes(b"x")
     assert any("cannot be read" in x for x in rc.checkpoint_index_problems(tmp_path, tmp_path / "checkpoint_000450.pt", 450))
+    for step, value in ((451, "null"), (452, "[]")):
+        p = ckpt(tmp_path, step)
+        p.with_suffix(".json").write_text(value)
+        assert any("not a JSON object" in x for x in rc.checkpoint_index_problems(tmp_path, p, step))
     assert any("does not exist" in x for x in rc.checkpoint_index_problems(tmp_path, tmp_path / "checkpoint_000999.pt", 999))
 
 

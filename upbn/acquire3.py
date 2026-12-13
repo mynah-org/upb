@@ -635,9 +635,9 @@ def main(argv=None) -> int:
         opt.load_state_dict(ck["optimizer"])
         step, sampler = int(ck["step"]), ck["acq_sampler"]
         random.setstate(ck["rng_python"]); torch.set_rng_state(ck["rng_cpu"])
-        if device.type == "cuda" and ck.get("rng_cuda") is not None:
+        if device.type == "cuda":
             torch.cuda.set_rng_state_all(ck["rng_cuda"])
-        T.set_flow_rng_state(model, ck.get("rng_flow"))
+        T.set_flow_rng_state(model, ck["rng_flow"])
         if ema is not None:
             ema.shadow = {k: t.to(device).float() for k, t in ck["ema"].items()}
     if a.resume:                                              # the run keeps the provenance of its fork
@@ -703,7 +703,7 @@ def main(argv=None) -> int:
         return out
 
     checkpoint_save_timings = []
-    last_checkpoint_sha256 = None
+    last_checkpoint_sha256 = resumed_from["sha256"] if resumed_from is not None else None
 
     def host_copy(value):
         if torch.is_tensor(value):

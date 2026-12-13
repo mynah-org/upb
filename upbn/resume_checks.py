@@ -89,7 +89,11 @@ def checkpoint_index_problems(out_dir, resume_path, resume_step: int) -> list:
         rec = None; out.append(f"--resume: {resume_path.name} has no index file beside it: an unindexed checkpoint is not a verified state")
     except (OSError, ValueError) as exc:
         rec = None; out.append(f"--resume: the index of {resume_path.name} cannot be read ({type(exc).__name__})")
-    if rec is not None:
+    else:
+        if not isinstance(rec, dict):
+            out.append(f"--resume: the index of {resume_path.name} is not a JSON object")
+            rec = None
+    if isinstance(rec, dict):
         if rec.get("step") != resume_step:
             out.append(f"--resume: the index of {resume_path.name} names step {rec.get('step')}, not {resume_step}")
         if rec.get("full_sha256") != sha256_file(resume_path):
