@@ -1195,6 +1195,13 @@ trained. So: (1) a small input difference is enough for the backbone to produce 
 cell) and not enough to move an UNSEEN host out of its plain neighbour's region — the template / nearest-cell
 behaviour of D1, now observed; (2) what makes the hybrid transfer is that its modifier is a LARGE, host-invariant
 displacement — and its size is that of a random initialisation (13.7), not something learned.
+**The same on AUDIO, without recogniser or probe (`flat_audio.py`; following-vowel spectral centre, real zˤ 874 Hz,
+real z 1,117 Hz; consonant energy share above 4 kHz; EXPLORATORY, between-sentence).** FLAT arms: on TRAINED hosts
+the emphatic is fully realised — ðˤ 856-892 Hz against ð 1,151-1,179; tˤ 797-866 against t 1,316-1,492 — but the
+held-out zˤ stays at 932-979 Hz (the same models' plain z: 962-1,133) with its sibilance untouched (0.36-0.42).
+HYBRID arms: held-out zˤ at 870-897 Hz, the real value, with sibilance at 0.22-0.34. The two architectures sit at
+the two ends of ONE trade-off on the unseen host: feature not realised and base intact, or feature realised and
+base partly eroded; on trained hosts both realise it.
 **Consequence: the modifier's size is not only an amplifier of the failure (13.7) — it is what ENABLES the
 transfer.** One quantity, the salience of a feature in the input, buys generalisation to an unseen host and, in a
 single fixed-norm vector, pays for it with the base's share (the cliff). 13.7's conclusion is refined, not
