@@ -1,6 +1,6 @@
 # UPB state — the single operational source (state, budget, checklist; nothing else)
 
-Last rewritten: 2026-12-13 16:20 UTC. **What this file holds**: the live state table, the budget rule, the day's
+Last rewritten: 2026-12-13 21:42 UTC. **What this file holds**: the live state table, the budget rule, the day's
 incident, the cumulative checklist of open work, the owner's pending decisions. **What it does not**: the science
 (`PLAN.md`: hypotheses, evidence, decision trees), the established results (`FINDINGS.md`), the rules of each
 experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/PINS.md`). Earlier snapshots of this
@@ -34,7 +34,28 @@ local) and the release samples (work order in `reviews/20261213_handover/`). Bot
 5. Release: `docs/RELEASE_PROCESS.md`; the candidate's one status is the last row of the live table and
    `releases/v0.2.0-preview.1/DECISION.md` sections 6-7.
 
-## LIVE STATE — the one table to trust (read from the workers on 13 December, 16:17 UTC)
+## READOUT HANDOVER — 2026-12-13 21:42 UTC
+
+- **C1-F**: 17 `SA-c1f-*` entries VERIFIED. The registered flat cell is NOT READABLE (PFZS1 plain-s kept
+  35/45). Self-check corrected the apparent amended result: `analyze.sh`'s `parent` row is the primary hybrid,
+  while the flat-parent baseline failed the separate `par` source-contract readout. No flat-versus-hybrid outcome
+  is accepted.
+- **R1**: 14 `SA-r1-*` entries VERIFIED. FAIL on the Swahili improvement clause; acquisition, twins and other-
+  language retention clauses met. The fixed-small-pool explanation is weakened but pool size versus shares is not
+  identified.
+- **C1 extensions**: 33 `SA-c1x-*` entries VERIFIED. PFZS3/4 fixed bars pass individually, but the four-seed
+  registered block is NOT READABLE because PFZS1 failed; the amended flat comparison lacks a verified flat parent.
+  PYZS2 fails the cap bar (10/146 > 8/146), and the parent-2 baseline also failed the source contract, so C1-P2 is
+  NOT READABLE. See `reviews/20261214_readouts/C1-extensions.md`.
+- **ZS1**: all three `SA-zs1-*` generation entries FAILED before audio because the evaluator source hash differed
+  from the training-time source. ZS1 is INCONCLUSIVE; no exact / nearest / other / deleted rates exist.
+- **Operational close**: at 21:41 UTC both standalone queues had no PENDING or RUNNING entries, both keepers were
+  healthy, both GPUs were idle, budget used was 110.247 GPU-hours with no committed entries, and free disk was
+  745 GB / 865 GB. Queue workers started at 16:00 / 16:10 UTC and expire at 00:00 / 00:10 UTC. No new GPU work
+  is ready: the exact blockers are the failed source contracts and the required calibrated re-score / repaired
+  parent baselines. No training, generation, deployment, upload or push was done in this readout session.
+
+## LIVE STATE — the one table to trust (read from the workers on 13 December, 21:41 UTC)
 Verify before acting — on each worker: `date -u`; `python3 ~/upb/experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json`;
 `tail -3 ~/upb-runtime/worker/standalone/keeper_cron.log`; `nvidia-smi`; `crontab -l | grep upb-keeper`;
 budget (worker 1): `cd ~/upb && . standalone/env.sh && python3 standalone/budget.py 0 /tmp/b.json; cat /tmp/b.json`.
@@ -45,12 +66,12 @@ budget (worker 1): `cd ~/upb && . standalone/env.sh && python3 standalone/budget
 | STIT | `fac6630` at `~/upb-runtime/stit/current` (two newer local commits on the development machine are NOT installed) | `fac6630` |
 | trainer | revision 6, stage gate `R6P`, ledger installed on 12 December (the 419-finding rebuild is not installed); revision 7 held on branch `trainer-rev7`, undeployed | same |
 | evaluator / generation pin | pinned evaluator of commit `0e369e6` (sha `e1108354…`), encoder package pin `c89b99e` in every generation entry | same |
-| queue worker | started by the keeper at 15:00 UTC (leaves after the entry running at 23:00 UTC; the keeper restarts it) | started by the keeper at 15:10 UTC (leaves after the entry running at 23:10 UTC) |
-| keeper (cron, every 10 min; `standalone/keeper_cron.sh`) | LIVE since 13:52 UTC; restart observed 15:00 UTC; `healthy` at 16:10 | LIVE since 14:38 UTC; restart observed 15:10 UTC; `healthy` at 16:10 |
-| running / pending at 16:17 UTC (queue order) | third curve seed's panels (`n2c`, 3 left), French step 3,000 (`f2c`, 2), **block R1** (`r1`, 14: `RM1`, `RM2`), raw curve panels (`n2r`, 6), second chain's stage 2 (`n2`: `A0bB0`, 9) → about 21:30 UTC | flat holdout `PFZS2` training then panels (`c1f`, 7), French step 3,000 (`f2c`, 2), raw curve panels (`n2r`, 4), **extensions** (`c1x`, 33: flat seeds 3-4, second hybrid parent), parents' panels (`par`, 6) → about 01:30 UTC |
-| budget | hard cap 180 GPU-hours, soft cap 140 ("Budget rule" below). At 16:17 UTC: **consumed 102.6 h; committed 18.7 h** by the queued entries' estimates (9.1 + 9.7; about 12 h by measured durations); consumed + committed 121.3 h | — |
-| free disk | 790 GB | 915 GB |
-| scoring chains (tmux `upb-<tag>-readout` on worker 1; markers `~/upb-runtime/exp/nc1/logs/<tag>.DONE` or `.FAILED`) | waiting or scoring: `n2c`, `n2r`, `r1`, `a0b0`, `a0bb0`, `c1f`, `c1x`, `par`, `f2` (French). Finished DONE: `n2`, `n2b`, `c1`, `c1b`. **FAILED: `n2k`** (three token files missing after the reboot: checklist C). `ema`: its Kabyle tables are complete and read; its marker says FAILED because the French EMA pairs were never scored (checklist B) | none (all scoring runs on worker 1) |
+| queue worker | started by the keeper at 16:00 UTC (expires at 00:00 UTC; the keeper restarts it) | started by the keeper at 16:10 UTC (expires at 00:10 UTC; the keeper restarts it) |
+| keeper (cron, every 10 min; `standalone/keeper_cron.sh`) | LIVE; `healthy` at 21:40 UTC | LIVE; `healthy` at 21:40 UTC |
+| running / pending at 21:41 UTC | none; all standalone entries are terminal, including the three failed ZS1 generations | none; all standalone entries are terminal, including the six failed parent-baseline entries |
+| budget | hard cap 180 GPU-hours, soft cap 140 ("Budget rule" below). At 21:41 UTC: **consumed 110.247 h; committed 0 h** | **consumed 110.247 h; committed 0 h** |
+| free disk | 745 GB | 865 GB |
+| scoring chains (tmux `upb-<tag>-readout` on worker 1; markers `~/upb-runtime/exp/nc1/logs/<tag>.DONE` or `.FAILED`) | current readout chains terminal: `c1f`, `c1x`, `r1`, and `zs1` attempted; `zs1` failed its source contract | none (all scoring runs on worker 1) |
 | release candidate | `v0.2.0-preview.1` staged at `~/upb-runtime/releases/v0.2.0-preview.1-staging.20261213T092442Z/` (39 files, `SHA256SUMS` `4d844c2b…569e`); licence decided (weights CC BY 4.0, code MIT); clean-environment and matched-environment checks done; listening pack delivered to the owner; **only the owner's listening and approval remain; nothing is uploaded** | — |
 Checkpoint identities: anchor G1 = W2-HYBRID step 8,000 `0eedf70c…29e5` (worker 1 `runs/W2-HYBRID/train/`, worker 2
 `runs/FROM-PEER/W2-HYBRID/`); flat control W2-FLAT `43d28723…` (`docs/MODEL_REGISTRY.md`); release export
@@ -127,7 +148,7 @@ Cold-start test, phase 2 (a fresh read-only agent on an export of this repositor
 
 
 ## CUMULATIVE CHECKLIST (owner's rule, 13 December: nothing assigned is dropped; update the mark and the date in place; `[x]` done and verified, `[~]` partly, `[ ]` open)
-Last edited 13:00 UTC, 13 December (times in this list are commit times). Each line names where its evidence is or what the next executable action is.
+Last edited 21:42 UTC, 13 December (times in this list are commit times). Each line names where its evidence is or what the next executable action is.
 
 **A. G1 release (`v0.2.0-preview.1`) — no upload before the owner's approval**
 - [x] candidate selected by measurement, staged (39 files, `SHA256SUMS` `4d844c2b…569e`), licence CC BY 4.0 / MIT, EOS default unchanged — `releases/v0.2.0-preview.1/DECISION.md`
@@ -150,6 +171,7 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
 - [~] plain chain: both first stages gated ACQUIRED (`A0` 113, `A0b` 110, twins OK) → **`A0B0` queued on worker 2 (12:29 UTC) and `A0bB0` on worker 1 (13:48 UTC; readout chain `upb-a0bb0-readout`)**; earlier note for the first chain: `A0B0` admitted and queued on worker 2 at 12:29 UTC (`SA-n2-A0B0-*`; watch its first entry when it starts, after `FX3b`). `A0b` being scored (`upb-n2b-readout`); **open**: its verdict (run `verdicts.py` from an export of `main` — the worker's plan lacks `A0b-EMA` — with the control row merged as in 16.1), then its second stage on worker 1 by the same rule; `A0B0`'s readout (arms `A0B0-EMA`, `A0B01k-EMA`) and rule 5
 - [~] C1: two-seed and FOUR-seed readings recorded (`docs/NEXT_CYCLE.md`): registered verdict NOT READABLE (one twin gate in `PXZS2`); under the amended parent-referenced gate OUTCOME A (zˤ joint 70 / 81 / 71 / 86 of 150; sˤ 19-24 of 57); the prospective pair `PXZS3` / `PXZS4` passes every registered gate and outcome A's thresholds. The scientific review is reconciled (`reviews/20261213_c1_four_seed/`): the amended verdict is PROVISIONAL and the pair of seeds 3-4 is a replication check, not a confirmatory verdict. **Open** (mechanical, for the implementing agent): the parent's plain-k-judged-q count on the sub-panel; parent-language recognition of `PXZS1-4`; the sˤ marked / decoded split and its strength-0 value; an auditable strength-0 generation (hash the derived weights before deleting them); **then, to pre-register** (scientific): the plain-z injection on the existing checkpoints; write out the paired token table of each seed's plain twins against the parent (`paired_weights.py`, parent = `G1-EMA`); the calibrated identity re-scoring of `PXZS1-4` (CPU; identity fixtures first) BEFORE any follow-up is chosen; then `PLAN.md` 3.5 with blocks C1-F and C1-P2. NOTE for every audit: pass the block's id prefix (`audit_entries.py OUT SINCE SA-c1b-`): the default prefixes do not cover the queues added on 13 December
 - [~] F2 French curve: `FX3` (worker 1, running) and `FX3b` (worker 2, queued); readout chain written and started (`upb-f2-readout`; a read-only review of the script is running). **Open**: when `logs/f2.DONE` exists — audit, then the five-row table of section 17 from `tables/f2_paired_fr_*`, `f2_paired_pv_*` and the levels in `logs/f2_fr_*.log`; the degradation rule's minimum must be recomputed inside each bootstrap draw (independent review: owed, not in the tool)
+- [x] 14 Dec handover readouts: `reviews/20261214_readouts/SUMMARY.md`, `C1-F.md`, `C1-extensions.md`, `R1.md` and `ZS1.md`. C1-F and C1 extensions are not readable under their required baselines; R1 fails its Swahili improvement clause; ZS1 is inconclusive after a source-contract failure. No architecture claim or follow-up training is promoted.
 - [ ] probes of 14.2b (`K0L-A025/050/075`, `K0X2k/3k/4k`, `K0X-AVG`) with `stit_stop_summary.py`
 
 **D. Independent review of 13 December (Astra) — `reviews/20261213_astra_63_upb_review/RECONCILIATION.md`**
@@ -192,7 +214,7 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
 ## Direction review of 13 December — work it opens (specification: `PLAN.md` 6.9; none of it is queued)
 - [ ] CPU / generation only, mechanical (implementing agent), each through STIT: codec round trip on real q / zˤ / sˤ / Yoruba; forensics of every cap and of the seed-shared stop frames (absolute index or offset after speech end; did the text finish); dry run of `UPB_TRIM_SILENCE` on 50 donor + 50 replay clips with the final phone checked; Swahili per-phone confusions by "shared with Kabyle"; corpus audit (speakers, signal-to-noise, hard-sound token counts); trainer: record the trim variable in the configuration and log trimmed seconds per role and edge.
 - [ ] Scientific, to pre-register and review before queueing: panel version 2; the from-scratch stop test (three arms, two seeds); union retrain against continuation against adapters; a true core-lane held-out cell; zero-shot languages with a human spot check.
-- [ ] **Probe ZS1** (`docs/SUPERVISED_TRACK.md` 20): QUEUED on worker 1 on the evening of 13 December, right after its pre-registration commit `9736fd5` (`SA-zs1-*`, three generation-only entries, last in the queue, 0.9 h). Owed (implementing agent): audit with prefix `SA-zs1-`; score generated and REAL audio; per-token outcomes by class S / C / F as a STIT capability; the readings in the order written; then generation-only follow-ups of `PLAN.md` A3 (null language on trained languages; nearest language on unseen ones) and A6 (`upb-23` as supervised ceiling) after their own pre-registration.
+- [~] **Probe ZS1** (`docs/SUPERVISED_TRACK.md` 20): the three `SA-zs1-*` generation entries failed before audio because the evaluator source contract differed from training. Readout and blocker are recorded in `reviews/20261214_readouts/ZS1.md`; repair and re-run remain open.
 - [ ] **Block JT1** (section 21): DESIGN only. Owed: the launcher proof, manifests, review, then pre-registration and queueing (about 6 h).
 - [ ] **EMA**: weight-space result recorded (`PLAN.md` 6.10); owed: the function-space check on the `n2r` raw panels by the rule written there.
 - [ ] **Coverage study** (`PLAN.md` A1; CPU, text only): coverage of a public inventory database by the 7 and the 23 languages and by a greedy selection.
