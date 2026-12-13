@@ -776,6 +776,15 @@ CLIMBING / FALLING for three seeds needs all three with the same sign and each p
 the same sign in all three; otherwise NOT SHOWN. (c) A VERIFIED run that fails a twin or coverage gate is stated
 with its gate; it is never dropped. (d) It was added after seeing 16.1: it is a replication of a favourable
 first reading, and is labelled so wherever it is quoted.
+(e) Amended after the pre-queue review (`reviews/20261213_night/RECONCILIATION.md`, second part), before queueing:
+`K0Xc` is ALSO stated on its own, as the out-of-sample check of the prediction below (it passes or fails it) —
+the two earlier seeds were seen before it was specified. Three-seed rule 1: the block's step pair 2,000 → 4,000
+only, each seed's paired test as registered, pooled = one McNemar on the tokens of the three seeds together, and
+a strictly non-zero change of the same sign in all three; a seed that fails coverage makes the three-seed rule 1
+NOT READABLE (the two-seed reading stands). Rules 2 (q) and 3 (stopping) for three seeds: the block's conditions
+required in all three seeds, else UNDECIDED / not "worse with steps". **3,000 against 4,000 stays descriptive: no
+rule reads it, and "peaks at 3,000" is not concluded from this block.** Everything here is three seeds of ONE
+parent (W2-HYBRID), EMA weights.
 **Prediction**: `K0Xc` is ACQUIRED with intact twins at 3,000 and 4,000 steps (joint 105-125) and is under 100 or
 split at 2,000.
 

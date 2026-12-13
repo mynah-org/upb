@@ -326,21 +326,30 @@ smoke of the same recipe runs first and the trainings depend on it (the standalo
 parent before: if it refuses, the block stops there and nothing is concluded). No strength sweep: the flat
 encoder has no modifier vector. Panels, RAW primary as in C1: zˤ, sˤ, ħ / q at 2,000; zˤ, sˤ at 1,000; parent
 languages; zˤ on EMA. `reviews/20261213_night/specs/spec_w2_c1f.json`, 17 entries, about 2 h measured.
-**Gates** (block C1's G0-G3 at strength 1, same thresholds, each seed): coverage ≥ 0.9; at most 8 of 146 zˤ-panel
+**Gates** (block C1's G0-G3 at strength 1, same thresholds, each seed): coverage ≥ 0.9 AND the training record
+shows 1,218 donor rows removed; at most 8 of 146 zˤ-panel
 generations at the cap; plain z judged marked ≤ 5 of 24 and decoded z ≥ 20 of 24, plain s ≤ 4 of 45 and ≥ 36 of
 45; the seen q ≥ 40 of 109 with plain k judged q ≤ 2 of 16. A failed gate in a VERIFIED run makes the block NOT
 READABLE, stated with the gate (a flat parent that does not acquire the seen q is itself a result about the
 recipe, not about composition).
 **Reading (fixed now).** Held-out zˤ joint (marked AND decoded z, of 150) and sˤ joint (of 57), two-seed means,
-beside block C1's hybrid four-seed means on the same panels:
+beside block C1's hybrid means on the same panels (four seeds by C1's amendment; its two-seed outcome beside them):
+precedence: NOT READABLE is checked first, then the three readings. The 1,000-step panels, the EMA panel and the
+parent languages are diagnostic: they trigger no gate and do not alter the 2,000-step RAW reading. sˤ joint is
+reported beside every reading and is DESCRIPTIVE here (C1's sˤ thresholds are not mirrored: the readings below
+rest on zˤ; a zˤ / sˤ disagreement is named, not classified).
 - **FLAT COMPOSES TOO**: zˤ joint ≥ 60 with neither seed under 45 — then block C1's outcome A or C1, if it
   holds, is not a property of the hybrid encoder.
-- **FLAT DOES NOT**: zˤ joint < 30 in both seeds — then a hybrid result of 60 or more is tied to the encoder (on
-  one parent of each kind: a difference between two parents, not yet between two architectures).
+- **FLAT DOES NOT**: zˤ joint < 30 in both seeds — then a hybrid result of 60 or more is tied to the W2-HYBRID
+  PARENT (one parent per architecture: not yet an architecture-level claim). Against C1's outcome C1 (hybrid
+  composing only at strength 1.25 or 1.5) the comparison is unequal: the flat encoder has no such knob, and C1's
+  line "the flat arm swept the same way" cannot be carried out.
 - **IN BETWEEN**: anything else; reported, no architectural statement.
 The hybrid − flat difference is read only when both blocks pass their gates; each architecture has ONE parent, so
 parent-to-parent variance is not estimated (stated with every use). Earlier evidence of the same contrast with the
 twin term: flat 7 / 26 / 17 joint against hybrid 80 / 25 / 65 (three seeds, 1,000 steps).
+The contrast is flat against hybrid UNDER THE HYBRID-TUNED 2,000-step plain recipe (EMA fork, RAW readout), not
+best flat against best hybrid: a flat parent may need other steps to generalise even when it acquires the seen q.
 **Prediction**: flat passes the gates and the seen q; held-out zˤ joint 10-35 (FLAT DOES NOT or IN BETWEEN); the
 flat arm marks the held-out pair in under 40 of 150.
 

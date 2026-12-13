@@ -17,3 +17,16 @@ Reviewer: Neon, high effort, read-only, from the pre-registrations and the speci
 | the PXZS4 half of the specification was not shown to the reviewer | checked here | 24 entries, no stray name of the third seed except the training dependency, seed 20261212, EMA variable on the EMA entry, the same exclusion |
 | optional: EMA parent panels at 2,000 steps for a paired 2,000 / 4,000 EMA line | NOT TAKEN | the EMA line decides nothing in this block; it can be generated later from the saved checkpoints |
 | worker imbalance (1 seed on worker 1, 3 on worker 2) | NOTE | stated as a limit in the amendment |
+
+## Second part (12:55 UTC): the third seed of the Kabyle curve and the flat-encoder holdout — `PROMPT_SECOND.md`, `NEON_SECOND.md`
+Verdict: both GO WITH FIXES; every fix applied before queueing.
+| finding | class | done |
+|---|---|---|
+| the third seed should also be stated alone, as the out-of-sample check; "three seeds of one parent" | CONFIRMED | added (16.2 e) |
+| no three-seed rule for q and stopping; rule 1's step pair, pooling and coverage fallback unstated; 3,000 against 4,000 could become an unregistered claim | CONFIRMED | stated; 3,000 against 4,000 is descriptive only |
+| C1-F: "four-seed means" called a typo | REJECTED with evidence | block C1 has four seeds by its amendment of 13 December (the reviewer's bundle held the block without it); wording clarified |
+| C1-F: the gate summary dropped "1,218 rows removed"; precedence unstated; diagnostics' role unstated | CONFIRMED | restored and stated |
+| C1-F: sˤ joint in the stem and in no reading | CONFIRMED | declared descriptive |
+| C1-F: "tied to the encoder" walked back by its parenthesis; hybrid-tuned recipe confound unnamed; the flat sweep of C1's follow-up is impossible | CONFIRMED | reworded; confound named; impossibility stated |
+| specification: the second flat training depended on the first | CONFIRMED | depends on the smoke |
+| checks asked: step-3,000 panels omit sˤ as in the cloned seed; panel hashes equal across workers | CHECKED | the third seed is a string clone of the second seed's two specifications (same panels per step); panels were hash-compared across workers for block C1 this morning |

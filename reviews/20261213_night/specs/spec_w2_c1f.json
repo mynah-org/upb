@@ -204,7 +204,7 @@
    },
    "timeout_s": 7200,
    "depends": [
-    "PFZS1-TRAIN"
+    "SMOKE-PFZS"
    ]
   },
   {
