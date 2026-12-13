@@ -134,8 +134,10 @@ but the worker waited for a person).
   pre-registration turns it on), `--expected-minutes M`, `--recovery-keep 2`.
 ### 8.2 Scientific checkpoints as recovery points (no duplicate writes)
 A scientific checkpoint holds the complete state (section 2-3): it IS a valid recovery point. Therefore: no
-recovery point is written at a step that has a scientific save, nor at a recovery step that falls within half an
-interval BEFORE the next scientific save; the picker considers both kinds; retention ("at most two") counts and
+recovery point is written at a step that has a scientific save, nor at a recovery step that falls within a FIFTH of an
+interval before the next scientific save (so that the longest stretch without a valid point is at most 1.2 times
+the cadence: with half an interval, a 40-minute run saving at 2,000 steps would have had 20 minutes uncovered
+under a 15-minute tier); the picker considers both kinds; retention ("at most two") counts and
 deletes ONLY `recovery/rec_*` files — a scientific file is never deleted, moved or rewritten by this code, and its
 bytes and index are identical with the feature on or off (a test).
 ### 8.3 Invariants that hold in every case
@@ -171,7 +173,7 @@ which "the job is dead" needs no person); every other attention case stays manua
    one recipe (same seed) with extra saves at the planned interval against without — overhead accepted only under
    2 % for the tier concerned.
 3. Trainer revision B: the recovery writer, the policy of 8.1-8.3, cleanup; tests (the implementation review's
-   fourteen, plus: scientific files byte-identical on / off; the conversion of 8.1; no point within half an
+   fourteen, plus: scientific files byte-identical on / off; the conversion of 8.1; no point within a fifth of an
    interval before a scientific save).
 4. **Parity of the resume**: CPU — final weights, EMA, optimizer, sampler and generators tensor-equal to an
    uninterrupted run after a kill at three points (before the first point, between points, during a write);
