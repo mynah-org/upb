@@ -1,4 +1,8 @@
-# Operational integrity audit of the experiments of 13 December (two passes, 08:19 and 08:34 UTC; nothing was interrupted)
+# Operational integrity audit of the experiments of 13 December (passes at 08:19, 08:34, 08:41 and 08:52 UTC; nothing was interrupted)
+
+**Read section 9 first**: it is the last pass, after a second adversarial review, and it separates four things
+that the earlier sections sometimes ran together — artefact integrity, generation provenance, evaluation
+completeness, scientific validity. Sections 1-8 are kept as written at their times (each is a snapshot).
 
 Evidence is read from the ARTEFACTS on the workers, not from queue statuses or DONE markers. Tools (read-only, CPU):
 `experiments/nc1/audit_entries.py`, `audit_pairs.py`, `audit_pending_outputs.py`. Raw outputs here: first pass
@@ -70,8 +74,10 @@ generations) was copied aside and scored again with today's checkout: 856 of 856
 field but the file path), probe summary identical. The two scoring times give the same output on the same audio:
 VERIFIED for that panel; the other raw panels use the same scorer bytes (hash-checked on every call).
 **Correction of an earlier statement** (`reviews/20261213_ema/RECONCILIATION.md`, corrected there): "the package
-is byte-identical at the seven revisions the raw partners recorded" was wrong — the raw partners recorded seven
-revisions and ONE of them (`9a2c9a4`, K0's three panels) differs in the two trainer files. The diff that showed it
+is byte-identical at the seven revisions the raw partners recorded" was wrong. The pairs' evidence holds NINE
+revision strings on the raw side; at one of them (`9a2c9a4`, K0's three panels) two trainer files of the bundle
+directory differ from the EMA side's bundle ("seven" was the number checked by hand that morning, not the number
+of revisions in use).
 was on the screen and was not read.
 
 ## 4. Time: estimates against measurements, and GPU activity
@@ -149,3 +155,37 @@ at the last logged step; the three checkpoints asked (2,000 / 3,000 / 4,000) pre
 window and equal to its index file's hash; gate file of stage `R6P`, COMPLETE, written inside the window. At
 the same pass: 48 completed entries VERIFIED on the two workers, 39 raw / EMA pairs VERIFIED, nothing failed or
 reused. GPU samples since 08:21: worker 1 mean 70 % (1 of 43 samples under 10 %), worker 2 mean 90.5 % (0 of 44).
+
+## 9. Last pass (08:52 UTC) after the second adversarial review, and what each level does and does not establish
+Review: `PROMPT_MUSE_SECOND.md`, `MUSE_SECOND.md` (it recomputed sections 1-8 from the JSON: counts, the eight
+checkpoints, the time table and the training of section 8 recompute; it found one check named but not enforced,
+three statements without an artefact in this directory, a wrong count of revisions, and a class that could not
+occur). Evidence of this pass: `entries_worker*_third.json`, `pairs_worker*_third.json`, `gpu_util_worker*.csv`
+(every sample since 08:21 UTC), `rescore_K0_sx.txt`. Negative controls: `tests/test_nc1_audit_entries.py` (9 tests).
+**Result of the pass: 50 completed entries VERIFIED (worker 1: 26, worker 2: 24 — two smokes, one training, 47
+generations), 49 raw / EMA pairs VERIFIED by recorded equality (27 + 22), 0 FAILED, 0 REUSED, 0 UNVERIFIED; 96
+entries pending or running.**
+| finding of the review | class | done |
+|---|---|---|
+| the dispatched command was stored, not enforced: an entry could be VERIFIED without it | CONFIRMED DEFECT | part of the class now: another command fails the entry, no dispatch record leaves it UNVERIFIED |
+| REUSED could never be returned (stale audio made the entry FAILED first) | CONFIRMED DEFECT | results and every audio file older than the entry = REUSED; a mixture = FAILED; control added |
+| a Kabyle panel with a sentence missing was only noted | CONFIRMED DEFECT | a missing sentence fails the entry; control changed |
+| a generation's checkpoint was never compared with the index its training wrote | CONFIRMED GAP | compared whenever the index sits beside the checkpoint; control added |
+| no control for trainings and smokes; the smoke correction untested | CONFIRMED GAP | controls added: wrong seed, twin weight, exclusion, row caps, rate, batch multiplier, a stopped run, a non-finite log value, a short log, a missing checkpoint, a wrong index, another parent, a missing parent, a wrong gate; a smoke with other row bounds than the runner's, or another seed, fails. **The "missing parent" control found a real defect: such a training was returned VERIFIED** (its "not re-checked" note was ignored); fixed — it is UNVERIFIED |
+| the smoke correction | CONFIRMED RIGHT by the review | the recorded caps must equal the runner's own (200 / 70); it is not a waiver |
+| statements without an artefact here: the pairs and GPU numbers of section 8, the re-scoring check | CONFIRMED | the files are in this directory now |
+| "seven revisions" | CONFIRMED wrong | corrected in section 3 |
+| sections 1, 4, 6 describe 08:34 and section 8 supersedes parts of them | CONFIRMED | stated at the top |
+| still without a control: the pair tool, the derived-file checks, the main loop | GAP, open | not added today |
+
+**The four levels, for the evidence of this pass.** Passing one does not establish the next.
+| level | established | NOT established |
+|---|---|---|
+| **Artefact integrity** — files exist, hashes agree, written when they should have been | for all 47 generations and the training of the day: results and every audio file inside the entry's window, non-empty; checkpoint and panel hashes now equal those recorded at generation; the evaluator is the pinned one; the training's checkpoints equal their index and were written in its window; logs finite | that a file time proves generation rather than a copy made inside the same window; the audio's content (the evaluator keeps no hash of what it wrote); the raw sides of 12 December as FILES now (only their records were compared) |
+| **Generation provenance** — this checkpoint, these weights, this panel, this configuration | the evaluator's own record names the checkpoint given (path, hash, step, and the training's index), the weights asked, the panel given (path and hash), the standard configuration, the bundle revision; the worker dispatched the queue's command | that the file at the path was the INTENDED one before the evaluator read it, beyond its training's index; the truth of the evaluator's self-reported fields (trusted, not recomputed); the raw sides' own windows |
+| **Evaluation completeness** — every intended item generated and scored, nothing dropped | generation: every sentence of every Kabyle panel has its record and audio, every chosen sentence of the parent-language panel has both seeds, no duplicates. Scoring: only the four entries that scored inside themselves, plus the one re-scored panel | the scoring of the other generations (made by the readout chains afterwards and audited when their tables exist); that the panels are the right panels for the question |
+| **Scientific validity** — the numbers mean what a readout says | nothing, by this audit | everything: the audit does not listen, does not recognise, does not judge a rule or a prediction. A VERIFIED entry is an eligible INPUT to a readout, not a result |
+
+**Still open after this pass**: the runner's reuse path (closed at an idle boundary); controls for the pair tool and
+the derived-file checks; GPU utilisation before 08:21 UTC is not recoverable. No further review round is planned:
+the tool is re-run before any table is quoted, and a result is used only if its entry is VERIFIED in that run.
