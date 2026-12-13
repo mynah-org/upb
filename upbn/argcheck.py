@@ -8,40 +8,93 @@ import math
 import unicodedata
 
 from upbn import phonetics_v2 as v2          # pure Python (no torch): the trainer's own segmenter and segment parser
+from upbn.schema_v3 import TONE_MARKS         # pure Python: how the structured encoder reads combining tone marks
 
 LENGTH_MARKS = "ːˑ\u0306"          # long, half-long, extra-short: a segment's quantity
 _QUANTITY_FLAGS = {"long", "half_long", "extra_short"}
 _STRESS_FLAGS = set(v2.STRESS.values())
 MANIFEST_ROLES = ("donor_manifest", "donor_dev_manifest", "replay_manifest", "replay_dev_manifest")
+VERSION = 2                         # the feature version of every UPB encoder's segmenter (upbn/encoder.py: `segmenter`)
 
 
-def canonical(segment: str, version: int = 1) -> tuple:
+def _tones(p) -> tuple:
+    """Tone levels of a parsed segment as the structured encoder reads them: tone letters, else the combining tone
+    marks mapped to levels; consecutive repeats collapsed (the encoders read start, middle and end)."""
+    levels = list(p.tones) or [lvl for f in sorted(p.flags & set(TONE_MARKS)) for lvl in TONE_MARKS[f]]
+    out = []
+    for x in levels:
+        if not out or out[-1] != x:
+            out.append(x)
+    return tuple(out)
+
+
+def canonical(segment: str) -> tuple:
     """(core, quantity) of ONE segment as the segmenter emits it. `quantity` = its length marks, sorted, read after
     Unicode DEcomposition (a precomposed short vowel, 'ă', hides its breve in composed form); `core` = what is left,
-    as the encoder's own parser reads it — base symbols in order, the SET of modifiers, tones — so that a length
-    mark before or after a tie bar or a secondary articulation ('tː͡s' / 't͡sː', 'zːˤ' / 'zˤː'), the order of two
-    modifiers, and the two spellings of one modifier are the same segment. Stress is not part of a segment."""
+    as the encoders' own parser reads it — base symbols in order (ASCII g as ɡ, also inside a precomposed letter),
+    the SET of modifiers, tone levels — so that a length mark before or after a tie bar or a secondary articulation
+    ('tː͡s' / 't͡sː', 'zːˤ' / 'zˤː'), the order or repetition of modifiers, the two spellings of one modifier and
+    the two notations of a tone are the same segment. Stress is not part of a segment. This is the identity the
+    featural encoders see; two spellings that share it are one segment here by intent (an atomic vocabulary may
+    hold them as two rows: both are then excluded)."""
     q = tuple(sorted(ch for ch in unicodedata.normalize("NFD", segment) if ch in LENGTH_MARKS))
-    p = v2._parse_segment(segment, version)
-    core = (tuple(p.bases), tuple(sorted(p.flags - _QUANTITY_FLAGS - _STRESS_FLAGS)), tuple(p.tones), tuple(p.unknown))
-    return core, q
+    p = v2._parse_segment(segment, VERSION)
+    bases = tuple("ɡ" if b == "g" else b for b in p.bases)
+    flags = p.flags - _QUANTITY_FLAGS - _STRESS_FLAGS - set(TONE_MARKS)
+    return (bases, tuple(sorted(flags)), _tones(p), tuple(sorted(set(p.unknown)))), q
 
 
-def _item_problem(body: str, tokens: list, version: int):
+def _is_filler(segment: str) -> bool:
+    """A token that is no segment: a stress mark standing alone (stress='separate') or punctuation."""
+    p = v2._parse_segment(segment, VERSION)
+    return not p.bases and not p.unknown and (bool(p.flags & _STRESS_FLAGS) or "_punct" in p.flags) and not (p.flags - _STRESS_FLAGS - {"_punct"})
+
+
+def _dangling_tie(segment: str) -> bool:
+    """The segmenter closes a tied segment early when a mark follows the tie bar ('t͡ːs' -> 't͡ː', 's'): the first
+    piece then ends in a tie that joins nothing."""
+    chars = [ch for ch in unicodedata.normalize("NFD", segment)]
+    ties = sum(ch in v2.TIES for ch in chars)
+    return ties > 0 and ties >= len(v2._parse_segment(segment, VERSION).bases)
+
+
+def units(segments) -> list:
+    """The row's segments as the exclusion reads them: fillers dropped, a piece left with a dangling tie joined to
+    the piece after it. -> [(core, quantity)]."""
+    out, pending = [], ""
+    for seg in segments:
+        if _is_filler(seg) and not pending:
+            continue
+        text = pending + seg
+        if _dangling_tie(text) and not _is_filler(seg):
+            pending = text
+            continue
+        pending = ""
+        out.append(canonical(text))
+    if pending:
+        out.append(canonical(pending))
+    return out
+
+
+def _item_problem(body: str, tokens: list):
     """Why `body` is not exactly one real segment, or None."""
+    if any(ch.isspace() for ch in body):
+        return "it holds white space"
+    nfd = unicodedata.normalize("NFD", body)
+    if any(ch in v2.STRESS for ch in nfd):
+        return "a stress mark is not part of a segment"
+    if any(ch in v2.PUNCTUATION for ch in nfd):
+        return "it holds punctuation"
     if len(tokens) != 1:
         return f"the segmenter reads {len(tokens)} segments {[t for t in tokens]}"
-    p = v2._parse_segment(tokens[0], version)
-    if any(ch in v2.STRESS for ch in unicodedata.normalize("NFD", body)):
-        return "a stress mark is not part of a segment"
+    p = v2._parse_segment(tokens[0], VERSION)
     if not p.bases:
-        return "it has no base symbol the encoder knows (a lone mark, a modifier, punctuation or an unknown symbol)"
-    if "_punct" in p.flags:
-        return "it holds punctuation"
-    if "_tied" in p.flags and len(p.bases) < 2:
+        return "it has no base symbol the encoder knows (a lone mark, a modifier or an unknown symbol)"
+    if p.unknown:
+        return f"unknown symbol {sorted(set(p.unknown))}"
+    ties = sum(ch in v2.TIES for ch in nfd)
+    if ties and ties != len(p.bases) - 1:
         return "a tie bar joins nothing"
-    if any(unicodedata.combining(ch) == 0 for ch in p.unknown):
-        return f"unknown symbol {[ch for ch in p.unknown if unicodedata.combining(ch) == 0]}"
     return None
 
 
@@ -55,27 +108,36 @@ def exclusion_sets(spec: str, seg_cfg) -> dict:
     """--exclude-donor-segments, parsed with the trainer's own segmenter (`seg_cfg`: its SegmenterConfig). Every item
     says WHICH quantities it excludes — nothing is implied:
       X*    the segment X at every length (X, Xː, Xˑ, X̆, a doubled XX): what a holdout of a segment together with
-            its geminates needs, and what every holdout before revision 7 did with a bare X;
+            its geminates needs. It removes every row a bare X removed up to revision 6 AND the rows that revision
+            let through: the half-long and extra-short forms, the second spelling of a modifier, another order of
+            the modifiers (revision 6 compared strings and stripped only the long mark);
       Xː    exactly the long segment (likewise Xˑ, X̆): the others stay — a quantity holdout. A LONG item also
-            excludes the segment written DOUBLED (two adjacent short X, inside a word or across a word boundary):
-            gemination is written both ways in corpora, and leaving the doubled form in would leak the holdout;
+            excludes the segment written DOUBLED (two adjacent short X, inside a word, across a word boundary, or
+            with only a stress mark or punctuation between them): gemination is written both ways in corpora, and
+            leaving the doubled form in would leak the holdout;
       X!    exactly the short segment: Xː stays (a doubled XX is two short tokens and goes too).
     A BARE item (X) is refused: up to revision 6 it meant "every length", and reading it as "exactly X" now would
     silently let the geminates of an old holdout back into the training rows. An item must be exactly one real
-    segment: "tt" (two segments), "a:" (an ASCII colon is not a length mark), a stress mark, a lone mark or
-    modifier, a dangling tie, punctuation and unknown symbols are refused.
+    segment: "tt" (two segments), "a:" (an ASCII colon is not a length mark), white space, a stress mark, a lone
+    mark or modifier, a dangling tie, punctuation and unknown symbols are refused.
+    The exclusion is defined for the segmenter as every UPB encoder configures it (feature version 2, modifiers
+    attached to their base, punctuation kept, ASCII g canonical): another configuration is refused, not guessed.
     -> {"any": {core}, "exact": {(core, quantity)}, "as_written": [items, normalised]}."""
-    version = getattr(seg_cfg, "feature_version", 1)
+    if not spec.strip():
+        return {"any": set(), "exact": set(), "as_written": []}
+    if getattr(seg_cfg, "feature_version", 1) != VERSION or seg_cfg.sequential_modifiers or not seg_cfg.keep_punctuation or not seg_cfg.canonicalize_ascii_g:
+        raise ValueError("--exclude-donor-segments: the exclusion is defined for the encoders' segmenter (feature version 2, attached modifiers, "
+                         "punctuation kept, canonical g); this segmenter configuration is not supported")
     any_length, exact, written = set(), set(), []
     for item in (s.strip() for s in spec.split(",")):
         if not item:
             continue
         mode, body = ("any", item[:-1]) if item.endswith("*") else ("short", item[:-1]) if item.endswith("!") else ("as_written", item)
-        tokens = [t.text for t in v2.segment_utterance(body, seg_cfg)] if body else []
-        problem = _item_problem(body, tokens, version) if body else "it is empty"
+        tokens = [t.text for t in v2.segment_utterance(body, seg_cfg)] if body.strip() else []
+        problem = _item_problem(body, tokens) if body else "it is empty"
         if problem:
             raise ValueError(f"--exclude-donor-segments: {item!r} is not exactly one segment: {problem}")
-        core, q = canonical(tokens[0], version)
+        core, q = canonical(tokens[0])
         if mode == "any":
             if q:
                 raise ValueError(f"--exclude-donor-segments: {item!r}: every length of a segment is written without a length mark (X*)")
@@ -93,31 +155,45 @@ def exclusion_sets(spec: str, seg_cfg) -> dict:
     return {"any": any_length, "exact": exact, "as_written": sorted(set(written))}
 
 
-def token_excluded(segment: str, sets: dict, version: int = 1) -> bool:
+def token_excluded(segment: str, sets: dict) -> bool:
     """Is this ONE segment excluded by itself (used for vocabulary rows; a doubled form needs its neighbour)?"""
-    core, q = canonical(segment, version)
+    core, q = canonical(segment)
     return core in sets["any"] or (core, q) in sets["exact"]
 
 
-def row_exclusion(segments, sets: dict, version: int = 1):
+def row_exclusion(segments, sets: dict):
     """Why a row with these segments, in order, is excluded: "segment" (an excluded segment occurs), "doubled" (two
     adjacent short tokens of a segment whose LONG form is excluded), or None. `segments`: the texts the segmenter
-    emitted for the row (stress may be attached: it is ignored)."""
+    emitted for the row. Stress (attached or as its own token) and punctuation between two segments are ignored."""
     if not sets["any"] and not sets["exact"]:
         return None
-    prev = None
-    for seg in segments:
-        core, q = canonical(seg, version)
-        if core in sets["any"] or (core, q) in sets["exact"]:
-            return "segment"
-        if prev is not None and prev == (core, ()) and q == () and (core, ("ː",)) in sets["exact"]:
+    us = units(segments)
+    if any(core in sets["any"] or (core, q) in sets["exact"] for core, q in us):
+        return "segment"
+    for (c1, q1), (c2, q2) in zip(us, us[1:]):
+        if c1 == c2 and q1 == () and q2 == () and (c1, ("ː",)) in sets["exact"]:
             return "doubled"
-        prev = (core, q)
     return None
 
 
-def is_excluded(segments, sets: dict, version: int = 1) -> bool:
-    return row_exclusion(segments, sets, version) is not None
+def is_excluded(segments, sets: dict) -> bool:
+    return row_exclusion(segments, sets) is not None
+
+
+def parse_pairs(spec: str, what: str) -> dict:
+    """FROM:TO pairs of one option (--twin-pairs, --retain-pairs); malformed, repeated or self-mapping entries are
+    refused (ValueError)."""
+    out: dict = {}
+    for x in (y.strip() for y in spec.split(",")):
+        if not x:
+            continue
+        parts = [q.strip() for q in x.split(":")]              # " : " is not a pair
+        if len(parts) != 2 or not parts[0] or not parts[1] or parts[0] == parts[1] or parts[0] in out:
+            raise ValueError(f"{what}: malformed, repeated or self-mapping pair {x!r}")
+        out[parts[0]] = parts[1]
+    if not out:
+        raise ValueError(f"{what}: no pair given")
+    return out
 
 
 def manifest_problem(stored, current: dict) -> str | None:

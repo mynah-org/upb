@@ -1,6 +1,7 @@
 """Pure argument checks of the acquisition trainer (upbn/argcheck.py; trainer revision 7). The exclusion tests use
-the trainer's REAL segmenter (upbn/phonetics_v2.py, pure Python): an earlier version of this file used a stand-in
-that did not normalise as the segmenter does, and so passed while a precomposed short vowel leaked."""
+the trainer's REAL segmenter (upbn/phonetics_v2.py, pure Python) in the configuration every UPB encoder gives it:
+an earlier version of this file used a stand-in that did not normalise as the segmenter does, and so passed while
+a precomposed short vowel leaked."""
 import argparse
 import os
 import sys
@@ -12,8 +13,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from upbn import argcheck as AC  # noqa: E402
 from upbn import phonetics_v2 as v2  # noqa: E402
 
-CFG = v2.SegmenterConfig()
-CFG2 = v2.SegmenterConfig(feature_version=2)
+CFG = v2.SegmenterConfig(feature_version=2)                       # stress attached (the default of the encoders)
+SEP = v2.SegmenterConfig(stress="separate", feature_version=2)    # stress as its own token
 BREVE, TIE = "\u0306", "\u0361"
 
 
@@ -26,7 +27,7 @@ def sets(spec, cfg=CFG):
 
 
 def out(spec, text, cfg=CFG):
-    return AC.row_exclusion(seg(text, cfg), sets(spec, cfg), cfg.feature_version)
+    return AC.row_exclusion(seg(text, cfg), sets(spec, cfg))
 
 
 def test_a_long_segment_is_excluded_exactly_and_the_short_one_stays():
@@ -35,7 +36,7 @@ def test_a_long_segment_is_excluded_exactly_and_the_short_one_stays():
 
 
 def test_every_length_is_asked_for_explicitly_and_covers_long_half_long_short_and_doubled():
-    for row in ("ata", "atːa", "atˑa", "atta", "at ta", "ˈta"):
+    for row in ("ata", "atːa", "atˑa", "atta", "at ta", "ˈta", "at" + BREVE + "a"):
         assert out("t*", row) == "segment", row
     assert out("t*", "ada") is None and out("t*", "atˤa") is None            # another segment: a modifier makes a different core
 
@@ -61,21 +62,57 @@ def test_a_precomposed_short_vowel_is_read_after_decomposition():
             sets(contradictory)
 
 
+def test_ascii_g_is_the_segmenters_g_also_inside_a_precomposed_letter():
+    """The segmenter replaces ASCII g AFTER composing: g + breve becomes U+011F first and keeps its ASCII base."""
+    composed = unicodedata.normalize("NFC", "g" + BREVE)
+    assert len(composed) == 1 and seg("a" + composed + "a")[1] == composed
+    for item in ("g*", "ɡ*"):
+        for row in ("aga", "aɡa", "a" + composed + "a", "aɡ" + BREVE + "a", "ag\u032aa"):       # the last: g with a dental mark, precomposable or not
+            assert out(item, row) == ("segment" if "\u032a" not in row else None), (item, row)     # a modifier makes another segment; a length mark does not
+        assert AC.token_excluded("g", sets(item)) and AC.token_excluded("ɡ", sets(item)) and AC.token_excluded(composed, sets(item))
+    assert out(composed, "aɡ" + BREVE + "a") == "segment" and out("ɡ" + BREVE, "a" + composed + "a") == "segment" and out(composed, "aga") is None
+
+
 def test_a_length_mark_is_the_same_before_or_after_a_tie_or_a_secondary_articulation():
     assert seg("t" + "ː" + TIE + "s") == ["t" + "ː" + TIE + "s"] and seg("t" + TIE + "sː") == ["t" + TIE + "sː"]
     for item, row in (("t" + TIE + "sː", "at" + "ː" + TIE + "sa"), ("t" + "ː" + TIE + "s", "at" + TIE + "sːa"), ("zˤː", "azːˤa"), ("zːˤ", "azˤːa"), ("tʰː", "atːʰa")):
         assert out(item, row) == "segment", (item, row)
     assert out("zˤː", "azˤa") is None and out("zˤː", "azːa") is None        # the short one, and the long PLAIN one, stay
-    assert AC.canonical("tʷˤ")[0] == AC.canonical("tˤʷ")[0] and AC.canonical("zˤ")[0] == AC.canonical("zˁ")[0]     # modifier order, two spellings of one modifier
+    assert AC.canonical("tʷˤ")[0] == AC.canonical("tˤʷ")[0] == AC.canonical("tˤʷˤ")[0] and AC.canonical("zˤ")[0] == AC.canonical("zˁ")[0]   # order, repetition, two spellings
     assert AC.canonical("zˤ")[0] != AC.canonical("z")[0] and AC.canonical("t" + TIE + "s")[0] != AC.canonical("t")[0]
+    assert AC.canonical("t" + TIE + "s")[0] != AC.canonical("s" + TIE + "t")[0]                # the ORDER of the bases is kept
     assert AC.canonical("tːː")[1] == ("ː", "ː") and out("tː", "atːːa") is None and out("t*", "atːːa") == "segment"   # overlong is its own quantity
 
 
-def test_a_long_item_also_excludes_the_segment_written_doubled_inside_a_word_or_across_a_boundary():
+def test_a_tied_segment_the_segmenter_splits_after_the_tie_is_read_whole():
+    """A mark right after the tie bar ends the segment early ('t͡ːs' -> 't͡ː', 's'): the two pieces are one segment."""
+    row = "at" + TIE + "ːsa"
+    assert seg(row) == ["a", "t" + TIE + "ː", "s", "a"]
+    assert out("t" + TIE + "sː", row) == "segment" and out("t" + TIE + "s*", row) == "segment"
+    assert out("s*", row) is None and out("t*", row) is None and out("t" + TIE + "s!", row) is None    # it is the affricate, long
+    assert out("t" + TIE + "sʰ*", "at" + TIE + "ʰsa") == "segment"
+
+
+def test_a_long_item_also_excludes_the_segment_written_doubled():
     assert out("zˤː", "azˤzˤa") == "doubled" and out("zˤː", "azˤ zˤa") == "doubled" and out("tː", "ˈatˈta") == "doubled"
     assert out("zˤː", "azˤazˤa") is None and out("zˤː", "azˤzˁa") == "doubled"   # not adjacent: two short ones; adjacency is on the canonical core
-    assert out("zˤː", "azzˤa") is None and out("tˑ", "atta") is None            # different segments; a half-long item is not a doubled one
-    assert out("zˤː", "azˤːzˤa") == "segment"
+    assert out("zˤː", "azzˤa") is None                                           # different segments
+    assert out("tˑ", "atta") is None and out("tː", "atˑta") is None and out("tː", "attˑa") is None   # doubled means two SHORT ones, of a LONG item
+    assert out("tː", "attta") == "doubled" and out("zˤː", "azˤːzˤa") == "segment"
+
+
+def test_stress_as_its_own_token_and_punctuation_do_not_hide_a_doubled_segment():
+    assert seg("atˈta", SEP) == ["a", "t", "ˈ", "t", "a"]
+    assert out("tː", "atˈta", SEP) == "doubled" and out("tː", "at ˈta", SEP) == "doubled" and out("t*", "ˈta", SEP) == "segment"
+    assert seg("at.ta") == ["a", "t", ".", "t", "a"] and out("tː", "at.ta") == "doubled" and out("tː", "at,ta") == "doubled"
+    assert out("tː", "at.da") is None and out("tː", "ata.ta") is None
+
+
+def test_tone_notations_of_one_tone_are_one_segment_and_another_tone_is_another():
+    high_mark, high_letter = "a\u0301", "a˥"
+    assert AC.canonical(high_mark)[0] == AC.canonical(high_letter)[0] == AC.canonical("a˥˥")[0]
+    assert AC.canonical("a˥")[0] != AC.canonical("a˩")[0] != AC.canonical("a")[0] and AC.canonical("a˥˩")[0] != AC.canonical("a˩˥")[0]
+    assert out(high_mark + "*", "ma˥") == "segment" and out("a˥*", "ma˥˥") == "segment" and out("a˥*", "ma") is None and out("a˥*", "ma˩") is None
 
 
 @pytest.mark.parametrize("item", ["t", "zˤ", "a"])
@@ -86,39 +123,63 @@ def test_a_bare_item_is_refused_because_its_meaning_changed(item):
         sets("q*," + item)
 
 
-@pytest.mark.parametrize("item", ["tt*", "tt", "t t*", "a:", ".*", ",*", "Q*", "7*", "t" + TIE + "*", "\u0303*", "ː*", "ˈa*", "ˌtː", "ᵑ*", "*", "!", "aː*", "aː!", "tˑ!"])
+@pytest.mark.parametrize("item", ["tt*", "tt", "t t*", "t *", "t !", "a:", "a:*", "a:ː", "(t)ː", "t!!", "t!*", ".*", ",*", "Q*", "7*", "t" + TIE + "*", "t" + TIE + "s" + TIE + "*",
+                                  "\u0303*", "ː*", "ˈa*", "ˌtː", "ᵑ*", "*", "!", "aː*", "aː!", "tˑ!", "t\u0327*", "t\u0307*", "a\u0336*"])
 def test_items_that_are_not_exactly_one_real_segment_or_contradict_their_suffix_are_refused(item):
-    for cfg in (CFG, CFG2):
+    for cfg in (CFG, SEP):
         with pytest.raises(ValueError):
             sets(item, cfg)
 
 
-def test_real_segments_with_ties_modifiers_and_a_cedilla_are_accepted_and_recorded_as_written():
-    s = sets("q*, ħ* ,zˤː,t!,t" + TIE + "s*,ç*,g*")
-    assert s["as_written"] == sorted(["q*", "ħ*", "zˤː", "t!", "t" + TIE + "s*", "ç*", "ɡ*"])        # short-only stays 't!'; ASCII g is the segmenter's ɡ
-    assert out("ç*", "iç") == "segment" and out("ç*", "ic") is None and out("ç*", "iç", CFG2) == "segment"
-    assert out("g*", "aɡa") == "segment" and out("g*", "aga") == "segment"
-    assert sets("") == {"any": set(), "exact": set(), "as_written": []} and out("", "atta") is None
-    assert out("q*,ħ*", "aqːa") == "segment" and out("q*,ħ*", "aka") is None
+@pytest.mark.parametrize("cfg", [v2.SegmenterConfig(), v2.SegmenterConfig(sequential_modifiers=("ː",), feature_version=2), v2.SegmenterConfig(keep_punctuation=False, feature_version=2),
+                                 v2.SegmenterConfig(canonicalize_ascii_g=False, feature_version=2)])
+def test_a_segmenter_configuration_the_exclusion_is_not_defined_for_is_refused(cfg):
+    with pytest.raises(ValueError, match="not supported"):
+        sets("t*", cfg)
+    assert sets("", cfg) == {"any": set(), "exact": set(), "as_written": []}       # no exclusion asked: nothing to refuse
+
+
+def test_real_segments_are_accepted_recorded_as_written_and_the_record_reads_back_the_same():
+    spec = "q*, ħ* ,zˤː,t!,t" + TIE + "s*,ç*,g*,ᵻ*,ᵑǁ*"
+    s = sets(spec)
+    assert s["as_written"] == sorted(["q*", "ħ*", "zˤː", "t!", "t" + TIE + "s*", "ç*", "ɡ*", "ᵻ*", "ᵑǁ*"])        # short-only stays 't!'; ASCII g is the segmenter's ɡ
+    again = sets(",".join(s["as_written"]))
+    assert again["any"] == s["any"] and again["exact"] == s["exact"] and again["as_written"] == s["as_written"]
+    assert out("ç*", "iç") == "segment" and out("ç*", "ic") is None and out("ᵻ*", "tᵻ") == "segment" and out("ᵑǁ*", "aᵑǁa") == "segment" and out("ᵑǁ*", "aǁa") is None
+    assert out("", "atta") is None and out("q*,ħ*", "aqːa") == "segment" and out("q*,ħ*", "aka") is None
 
 
 def test_one_segment_alone_for_the_vocabulary_rows():
-    s = sets("t*,dː,z!")
-    assert AC.token_excluded("tː", s) and AC.token_excluded("ˈt", s) and AC.token_excluded("dː", s) and AC.token_excluded("z", s)
-    assert not AC.token_excluded("d", s) and not AC.token_excluded("zː", s) and not AC.token_excluded("s", s)
+    s = sets("t*,dː,z!,ç*")
+    assert AC.token_excluded("tː", s) and AC.token_excluded("ˈt", s) and AC.token_excluded("dː", s) and AC.token_excluded("z", s) and AC.token_excluded("ç", s)
+    assert not AC.token_excluded("d", s) and not AC.token_excluded("zː", s) and not AC.token_excluded("s", s) and not AC.token_excluded("c", s)
 
 
-def test_the_rows_of_the_revision_6_holdouts_are_the_same_under_the_star_form():
-    """Up to revision 6 a bare item removed every row holding the segment at any length (the long mark was stripped
-    before the comparison). 'X*' must remove exactly those rows."""
-    rows = ["aħa", "aħːa", "aʕa", "aqa", "aqːa", "azˤa", "azˤːa", "ata", "ˈħa", "ah a", "aχa"]
+def test_the_star_form_removes_every_row_revision_6_removed_and_the_rows_it_let_through():
+    """Up to revision 6 a bare item removed a row when a token's key, with stress and the LONG mark stripped, equalled
+    the item as a string. 'X*' removes those rows (never fewer) and also the half-long and extra-short forms, the
+    second spelling of a modifier and another order of the modifiers, which that comparison let through."""
     def rev6(items, row):
         excl = {v2.base_segment_key(v2.normalize_ipa(x, CFG)) for x in items}
         return any(v2.base_segment_key(t.text).replace("ː", "") in excl for t in v2.segment_utterance(row, CFG))
-    for items in (["ħ", "ʕ"], ["q", "ħ", "ʕ"], ["ðˤ", "tˤ", "rˤ", "zˤ", "sˤ"]):
+    same = ["aħa", "aħːa", "aʕa", "aqa", "aqːa", "azˤa", "azˤːa", "ata", "ˈħa", "ah a", "aχa", "asˤːa", "azˤzˤa"]
+    more = {"aħˑa": ["ħ", "ʕ"], "aħ" + BREVE + "a": ["ħ", "ʕ"], "azˁa": ["ðˤ", "tˤ", "rˤ", "zˤ", "sˤ"], "atʷˤa": ["tˤʷ"]}
+    for items in (["ħ", "ʕ"], ["q", "ħ", "ʕ"], ["ðˤ", "tˤ", "rˤ", "zˤ", "sˤ"], ["zˤ", "sˤ"]):
         star = sets(",".join(i + "*" for i in items))
-        for row in rows:
+        for row in same:
             assert AC.is_excluded(seg(row), star) == rev6(items, row), (items, row)
+        for row in list(same) + list(more):
+            assert AC.is_excluded(seg(row), star) or not rev6(items, row), (items, row)      # never fewer than revision 6
+    for row, items in more.items():
+        assert not rev6(items, row) and AC.is_excluded(seg(row), sets(",".join(i + "*" for i in items))), row
+
+
+def test_pairs_of_an_option_are_parsed_and_malformed_ones_refused():
+    assert AC.parse_pairs("q:k, ħ : h ,zˤ:z", "--twin-pairs") == {"q": "k", "ħ": "h", "zˤ": "z"}
+    assert AC.parse_pairs("q:k,,", "--twin-pairs") == {"q": "k"}
+    for bad in ("", " , ", "q", "q:", ":k", "q:k:x", "q:q", "q:k,q:g", " : "):
+        with pytest.raises(ValueError):
+            AC.parse_pairs(bad, "--twin-pairs")
 
 
 def test_case_nan_and_infinite_arguments_are_named():

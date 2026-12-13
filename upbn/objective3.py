@@ -105,7 +105,8 @@ def eos_parts(logits: torch.Tensor, mask: torch.Tensor) -> dict:
     mean over the frames it counts, and in them the stop frames are one per row against every speech frame (about 1
     to 50 for 4-second rows, 1 to 186 for 15-second rows): the single number hides whether the stop class is being
     learned. Returns the mean loss of the stop frames and of the non-stop frames with their counts; by construction
-    eos == (eos_pos * eos_pos_frames + eos_neg * eos_neg_frames) / (eos_pos_frames + eos_neg_frames). Nothing here
+    eos == (eos_pos * eos_pos_frames + eos_neg * eos_neg_frames) / (eos_pos_frames + eos_neg_frames) for ONE batch (the
+    dev terms weight `eos` by rows and the two classes by frames, so the identity is per batch, not for their totals). Nothing here
     enters the training loss, a gradient or a random stream."""
     shifted = torch.cat([mask[:, :1], mask[:, :-1]], dim=1)
     is_eos = ~mask
@@ -113,8 +114,9 @@ def eos_parts(logits: torch.Tensor, mask: torch.Tensor) -> dict:
     lg = logits.detach().float()
     pos, neg = is_eos & shifted, (~is_eos) & shifted
     n_pos, n_neg = int(pos.sum()), int(neg.sum())
-    return {"eos_pos": float((F.softplus(-lg) * pos).sum() / max(n_pos, 1)) if n_pos else None,
-            "eos_neg": float((F.softplus(lg) * neg).sum() / max(n_neg, 1)) if n_neg else None,
+    # indexed, not multiplied by the mask: a frame outside the two classes may hold any value (inf times 0 is nan)
+    return {"eos_pos": float(F.softplus(-lg[pos]).mean()) if n_pos else None,
+            "eos_neg": float(F.softplus(lg[neg]).mean()) if n_neg else None,
             "eos_pos_frames": n_pos, "eos_neg_frames": n_neg}
 
 

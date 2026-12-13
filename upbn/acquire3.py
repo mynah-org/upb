@@ -287,7 +287,7 @@ def eval_terms(model, enc, items, batch_size, device, seed, eos_weight=0.1) -> d
     return {k: v / n for k, v in sums.items()} | {"rows": n} | by_class
 
 
-def atomic_extension_problems(flag: bool, resume: bool, stored_config: dict | None, vocab_keys: set, donor_keys: list[str], excluded: dict, feature_version: int = 1) -> list[str]:
+def atomic_extension_problems(flag: bool, resume: bool, stored_config: dict | None, vocab_keys: set, donor_keys: list[str], excluded: dict) -> list[str]:
     """Consistency of the atomic vocabulary extension (revision 5) for a run about to train. `vocab_keys`: the student's
     vocabulary after loading (and, on a fresh run, after extending). On a resume the checkpoint decides the vocabulary:
     the option must be given exactly when the run being continued extended it, every donor segment used now must have
@@ -301,7 +301,7 @@ def atomic_extension_problems(flag: bool, resume: bool, stored_config: dict | No
     missing = [k for k in donor_keys if k not in vocab_keys]
     if missing:
         problems.append(f"donor segments without a vocabulary row: {missing[:5]}")
-    held = sorted(k for k in vocab_keys if AC.token_excluded(k, excluded, feature_version))    # `excluded` = the result of argcheck.exclusion_sets
+    held = sorted(k for k in vocab_keys if AC.token_excluded(k, excluded))    # `excluded` = the result of argcheck.exclusion_sets
     if held:
         problems.append(f"an excluded segment has a vocabulary row: {held[:5]}")
     if resume and stored and not set(stored) <= set(donor_keys):
@@ -343,19 +343,11 @@ def revision6_resume_problem(stored_config: dict | None, a) -> str | None:
 
 
 def parse_pairs(spec: str, what: str) -> dict:
-    """FROM:TO pairs of one option; malformed, repeated or self-mapping entries are refused."""
-    out: dict = {}
-    for x in (y.strip() for y in spec.split(",")):
-        if not x:
-            continue
-        parts = x.split(":")
-        parts = [q.strip() for q in parts]                     # " : " is not a pair
-        if len(parts) != 2 or not parts[0] or not parts[1] or parts[0] == parts[1] or parts[0] in out:
-            raise SystemExit(f"{what}: malformed, repeated or self-mapping pair {x!r}")
-        out[parts[0]] = parts[1]
-    if not out:
-        raise SystemExit(f"{what}: no pair given")
-    return out
+    """FROM:TO pairs of one option (argcheck.parse_pairs, pure and tested there); a malformed option ends the run."""
+    try:
+        return AC.parse_pairs(spec, what)
+    except ValueError as exc:
+        raise SystemExit(str(exc))
 
 
 def locked_options(a) -> dict:
@@ -432,6 +424,7 @@ def main(argv=None) -> int:
 
     sys.path.insert(0, str(T.CPE_ROOT / "bin")); sys.path.insert(0, str(T.CPE_ROOT))
     from train_cpe_distill import assign_independent_prompts, cache_audio_rows, read_manifest
+    import train_cpe_distill as legacy
 
     def weights_of(ck: dict, which: str) -> tuple[dict, dict]:
         model_state, cpe_state = dict(ck["model"]), dict(ck["cpe"])
@@ -484,13 +477,20 @@ def main(argv=None) -> int:
         excl_sets = AC.exclusion_sets(a.exclude_donor_segments, seg_cfg)
     except ValueError as exc:
         raise SystemExit(str(exc))
-    excl = excl_sets["as_written"]              # recorded as written: X* every length, Xː exactly the long one, X! exactly the short one
+    excl = excl_sets["as_written"]
+    if a.resume and "excluded_segments" in ck["config"] and sorted(ck["config"]["excluded_segments"]) != sorted(excl_sets["as_written"]):
+        raise SystemExit(f"--resume: the run being continued recorded the excluded segments {ck['config']['excluded_segments']}, this command gives "
+                         f"{excl_sets['as_written']} (a run of revision 6 or earlier wrote bare items, which meant every length: such a run is "
+                         f"continued with the trainer that started it, not with this one)")              # recorded as written: X* every length, Xː exactly the long one, X! exactly the short one
     removed = removed_doubled = 0
     if excl:
-        ver = seg_cfg.feature_version
         toks = [[t.text for t in v2.segment_utterance(r["ipa"], seg_cfg)] for r in donor_raw]
-        why = [AC.row_exclusion(t, excl_sets, ver) for t in toks]
-        idle = [it for it in excl if not any(AC.is_excluded(t, AC.exclusion_sets(it, seg_cfg), ver) for t in toks)]
+        why = [AC.row_exclusion(t, excl_sets) for t in toks]
+        idle = []
+        for it in excl:                            # each item alone: one that removes no row is a typing error or the wrong manifest
+            one = AC.exclusion_sets(it, seg_cfg)
+            if not any(AC.is_excluded(t, one) for t in toks):
+                idle.append(it)
         if idle:                                   # a holdout item that removes no row is a typing error or the wrong manifest
             raise SystemExit(f"--exclude-donor-segments: no donor row holds {idle}")
         keep_rows = [r for r, w in zip(donor_raw, why) if w is None]
@@ -548,7 +548,7 @@ def main(argv=None) -> int:
             if not atomic_added:
                 raise SystemExit("--atomic-add-donor-segments: the parent's vocabulary already holds every donor segment; nothing to add")
     if enc.arm == "atomic_fixed":
-        bad = atomic_extension_problems(a.atomic_add_donor_segments, bool(a.resume), ck["config"] if a.resume else None, set(enc.seg_to_id), donor_keys, excl_sets, seg_cfg.feature_version)
+        bad = atomic_extension_problems(a.atomic_add_donor_segments, bool(a.resume), ck["config"] if a.resume else None, set(enc.seg_to_id), donor_keys, excl_sets)
         if bad:
             raise SystemExit("atomic vocabulary: " + "; ".join(bad))
 
@@ -666,7 +666,8 @@ def main(argv=None) -> int:
         "recipe_revision": O.RECIPE_REVISION, "contrast_history": CONTRAST_HISTORY, "flow_weight": flow_weight, "donor_voice_dropout_effective": contrast_vd,
         "feature_version": parent_cfg.get("feature_version"), "kind": "donor_admission",
         "sources": {f"upbn/{n}": T.sha256(HERE / n) for n in ("acquire3.py", "argcheck.py", "objective3.py", "acquire.py", "train.py",
-                                                             "encoder.py", "schema_v3.py", "phonetics_v2.py")},
+                                                             "encoder.py", "schema_v3.py", "phonetics_v2.py")}
+                   | {"train_cpe_distill.py": T.sha256(Path(legacy.__file__))},     # the data-preparation code this trainer imports (manifests, prompts, audio cache): its bytes are part of what ran
         **({"atomic_segments_added": atomic_added, "atomic_vocab_size": len(enc.cfg.atomic_vocab)} if atomic_added else {}),
         "donor_rows": len(donor), "donor_seconds": float(sum(float(r.get("duration") or 0) for r in donor)),
         "donor_speakers": len({str(r["speaker"]) for r in donor}), "donor_rows_removed_excluded": removed, "donor_rows_removed_as_doubled_long": removed_doubled,

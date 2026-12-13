@@ -661,7 +661,7 @@ def test_atomic_extension_is_checked_before_training_and_on_resume():
     """Neon review of revision 5, findings 1 and 2: a resume without the option left the teacher with the parent's
     vocabulary; a resume with it compared the checkpoint with itself."""
     from upbn import argcheck as AC, phonetics_v2 as PV2
-    SEG = PV2.SegmenterConfig()
+    SEG = PV2.SegmenterConfig(feature_version=2)
     P = lambda **k: A3.atomic_extension_problems(k.get("flag", True), k.get("resume", False), k.get("stored"), k.get("vocab", {"a", "q", "sˤ"}), k.get("donor", ["a", "q", "sˤ"]), k.get("excl", AC.exclusion_sets("zˤ*", SEG)))  # noqa: E731   (zˤ at every length)
     assert P() == []
     assert P(vocab={"a", "q"}) != []                              # a donor segment without a row
@@ -674,3 +674,31 @@ def test_atomic_extension_is_checked_before_training_and_on_resume():
     assert P(flag=False, vocab={"a"}, donor=["a", "q"]) == []     # without the option nothing is required (revision 4 behaviour)
     long_only = AC.exclusion_sets("zˤː", SEG)                     # revision 7: exactly the long segment is held out
     assert P(vocab={"a", "q", "sˤ", "zˤː"}, excl=long_only) != [] and P(vocab={"a", "q", "sˤ", "zˤ"}, excl=long_only) == []
+
+
+def test_an_excluded_segment_of_feature_version_2_may_not_keep_a_vocabulary_row():
+    from upbn import argcheck as AC, phonetics_v2 as PV2
+    excl = AC.exclusion_sets("ç*,ᵑǁ*", PV2.SegmenterConfig(feature_version=2))
+    P = lambda vocab: A3.atomic_extension_problems(True, False, None, vocab, ["a"], excl)  # noqa: E731
+    assert P({"a", "ç"}) != [] and P({"a", "ᵑǁ"}) != [] and P({"a", "c", "ǁ"}) == []
+
+
+def test_stop_loss_by_class_is_telemetry_only_and_equals_an_independent_recomputation():
+    """Revision 7: asymmetric logits (a swapped sign would show), a value outside both classes that must not leak
+    (inf times zero), a batch without a stop frame, and nothing changed in the inputs or the random stream."""
+    mask = torch.tensor([[True, True, True, False, False], [True, True, True, True, True]])
+    logits = torch.tensor([[-4.0, -3.0, -5.0, 6.0, float("inf")], [-2.0, -2.0, -2.0, -2.0, 3.0]])
+    m0, l0 = mask.clone(), logits.clone()
+    torch.manual_seed(5); before = torch.rand(1)
+    torch.manual_seed(5)
+    r = O.eos_parts(logits, mask)
+    assert torch.equal(torch.rand(1), before) and torch.equal(mask, m0) and torch.equal(logits, l0)
+    sp = torch.nn.functional.softplus
+    # counted frames: every speech frame and the first frame after the end (row 0: frames 0-3; row 1: frames 0-4)
+    pos_expected = float(sp(-torch.tensor(6.0)))                                    # the one stop frame, logit +6
+    neg_expected = float(sp(torch.tensor([-4.0, -3.0, -5.0, -2.0, -2.0, -2.0, -2.0, 3.0])).mean())
+    assert (r["eos_pos_frames"], r["eos_neg_frames"]) == (1, 8)
+    assert r["eos_pos"] == pytest.approx(pos_expected, abs=1e-6) and r["eos_neg"] == pytest.approx(neg_expected, abs=1e-6)
+    assert r["eos_pos"] < 0.01 < r["eos_neg"]                                       # a swapped sign would reverse this
+    none = O.eos_parts(torch.zeros(1, 3), torch.ones(1, 3, dtype=torch.bool))       # no row ends inside the batch
+    assert none["eos_pos"] is None and none["eos_pos_frames"] == 0 and none["eos_neg_frames"] == 3
