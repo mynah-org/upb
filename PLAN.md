@@ -251,3 +251,53 @@ no generation reaches the cap, and a blinded listener check of its contrastive s
 initialised from features; no language input; joint training on a coverage-selected set with trimmed targets and a
 decaying learning rate; explicit duration; adapters for a fast preview of a new language. Every component is
 decided by one row above; none requires the others.
+
+## 8. Owner's decisions of 13 December (evening) and what they change
+1. **GO to the new direction** (`6.9` order, section 7). 2. **The replay line is FROZEN, not deleted**: block R1 and
+everything already queued finish and are read by their own rules; no new block extends replay pools, sequential
+chains or twin terms unless a result below reopens it (reopening conditions: JT1 says INTERFERENCE or MIXED with a
+joint arm no better than the chain; or the owner asks). Nothing is removed from disk or from the documents.
+3. **Up to about 40 GPU-hours are an ALLOCATION inside the 180-hour hard cap, not a consumption target**: each
+block is queued only when the evidence that precedes it in section 8.3 exists and says so. 4. **Priority now**:
+measures without training and cheap probes. 5. **Adapters**: two different things, never to be confused (8.1).
+6. **Explicit duration** must be weighed against streaming and low latency (8.2). 7. An idle GPU is acceptable;
+unreviewed work is not.
+
+### 8.1 Adapters: a per-language baseline against a shared, feature-indexed component (HYPOTHESES)
+- **L-adapter (baseline, NOT the project's goal)**: a low-rank adapter per language on a frozen backbone. Zero
+  forgetting by construction; needs data and a training run for every language; gives nothing to a language
+  without data; grows linearly with languages. Its role here is a REFERENCE: the cost and quality of the obvious
+  engineering answer, against which any universal mechanism must justify itself.
+- **F-adapter (candidate universal mechanism, in the spirit of UPB)**: shared low-rank components INDEXED BY
+  PHONETIC FEATURE VALUES (one small component per value of place, manner, voicing, secondary articulation,
+  vowel height / backness / rounding, tone when measured), applied per phone position as the sum of the components
+  of the features that phone carries, the backbone frozen or nearly so. A new language adds NO parameters; a new
+  sound is a new sum of existing components; a truly new feature value adds one component, trainable from that
+  feature's tokens in any language. This moves composition from the INPUT embedding (where the hybrid encoder puts
+  it, and where the backbone is free to ignore it) to the place where acoustic realisation is computed.
+- **What separates them (one block, to pre-register after ZS1 and JT1; about 4-6 GPU-hours)**: on frozen G1, train
+  with the same Kabyle rows (a) an L-adapter, (b) F-adapters, (c) full fine-tuning (exists: `K0Xb`). Read: Kabyle
+  acquisition; parent retention (both adapters: zero loss expected with the adapter off — verify); and the
+  discriminating reading: the held-out pair (zˤ, sˤ excluded from training, as in block C1) and ZS1's class C
+  phones of OTHER languages, with (a) necessarily switched off or mis-applied there and (b) composing. If (b) does
+  not beat (c) and the flat control on held-out combinations, feature-indexed composition has failed twice (input
+  and backbone) and the universal claim rests on coverage alone (A1).
+- Order: only after ZS1's class C reading and C1-F exist — if flat equals hybrid on new combinations AND coverage
+  is high, the F-adapter is the last architectural test of composition worth its cost, and it is run once.
+
+### 8.2 Explicit duration against streaming and low latency (ANALYSIS; nothing measured)
+What must be preserved: audio starts after the first frames (no whole-utterance pass before sound), generation is
+frame by frame, and text may arrive incrementally from a language model.
+| mechanism | first-audio latency | incremental text | removes caps | training change |
+|---|---|---|---|---|
+| implicit stop head (today) | none | yes | no (the weakness) | — |
+| utterance-level duration predicted from the whole text, then a countdown input | one small forward pass: negligible | NO — needs the full text | yes | new head + countdown conditioning; retrain |
+| per-phone durations with hard alignment (the classic non-autoregressive design) | whole text needed | NO | yes | replaces the autoregressive conditioning: a different model |
+| **progress conditioning**: the number of phones of the text given so far, and at each frame the stop head sees "phones still unspoken" from a monotonic tracker | none | yes (the count grows as text arrives; an end-of-text flag closes it) | largely (stop only when the tracker is at the end; runaway impossible beyond a margin) | small: tracker + conditioning of the stop head |
+| **rate bound at inference**: cap = phones × a per-speaker rate measured on the prompt (or a fixed generous rate) + margin; stop-head firing ignored before a minimum | none | yes | bounds the damage, does not fix the tail | NONE — inference only |
+Reading: full explicit duration is compatible with low latency but NOT with incremental text; the two last rows
+keep both properties. Order of tests: (1) cap forensics (CPU; do caps happen after the text has finished?);
+(2) the inference-only rate bound on existing checkpoints (generation minutes; measures how much of the weakness
+it removes and whether it truncates speech: a candidate default for the NEXT preview, never for the immutable
+G1); (3) only if the from-scratch stop test (6.9 step 2) leaves caps: progress conditioning. An utterance-level
+predictor is a fallback for non-streaming use only.
