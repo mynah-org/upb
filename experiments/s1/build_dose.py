@@ -43,9 +43,18 @@ def sha(path):
 
 def source_sha_problem(recorded_sha, parsed_sha):
     """Return a refusal message when the receipt did not describe the bytes that were parsed."""
-    if recorded_sha == parsed_sha:
+    if (isinstance(recorded_sha, str) and isinstance(parsed_sha, str) and recorded_sha
+            and parsed_sha and recorded_sha == parsed_sha):
         return None
     return f"parsed sha256 {parsed_sha} != receipted sha256 {recorded_sha}"
+
+
+def recorded_source_sha(receipt):
+    """Return the first receipted source hash, or None for a malformed/missing source record."""
+    sources = receipt.get("sources") if isinstance(receipt, dict) else None
+    if isinstance(sources, list) and sources and isinstance(sources[0], dict):
+        return sources[0].get("sha256")
+    return None
 
 
 def main() -> int:
@@ -201,8 +210,8 @@ def main() -> int:
         invocation=[os.path.relpath(x, sroot) if x == a.source else ("<OUT>" if x == a.out else x) for x in sys.argv[1:]],
         selector=S, notes="" if a.source_name and a.licence else "no licence given on the command line: the donor receipt of each training run carries it",
     )
-    recorded_source_sha = receipt.get("sources", [{}])[0].get("sha256")
-    problem = source_sha_problem(recorded_source_sha, source_sha)
+    recorded_sha = recorded_source_sha(receipt)
+    problem = source_sha_problem(recorded_sha, source_sha)
     if problem:
         print(f"source changed during build: {problem} for {a.source}; RECEIPT.json not written — discard {a.out}", file=sys.stderr)
         return 5

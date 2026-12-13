@@ -246,17 +246,22 @@ def truncate_log(path: Path, step: int) -> int:
     if not path.exists():
         return 0
     recs, torn = read_jsonl(path)                              # a torn last line (power cut during the append) goes aside too
-    lines = path.read_text().splitlines()[:len(recs)]          # the original text of the complete records
+    text = path.read_text()
+    lines = text.splitlines()[:len(recs)]                      # the original text of the complete records
+    needs_newline = bool(lines) and not text.endswith("\n")
     keep = [x for x, r in zip(lines, recs) if int(r.get("step", 0)) <= step]
     drop = [x for x, r in zip(lines, recs) if int(r.get("step", 0)) > step] + torn
-    if drop:
-        with path.with_name(f"{path.name}.after_step_{step:06d}").open("a") as f:
-            f.write("\n".join(drop) + "\n")
+    if drop or needs_newline:
+        if drop:
+            with path.with_name(f"{path.name}.after_step_{step:06d}").open("a") as f:
+                f.write("\n".join(drop) + "\n")
+                f.flush(); os.fsync(f.fileno())
         tmp = path.with_name(path.name + ".tmp")
         with tmp.open("w") as f:
             f.write("".join(x + "\n" for x in keep))
             f.flush(); os.fsync(f.fileno())
         os.replace(tmp, path)
+        sync_dir(path.parent)
     return len(drop)
 
 
@@ -384,6 +389,8 @@ def main(argv=None) -> int:
         # a finished run, or the partial output of a run that died: a fresh start there would append to its logs and
         # keep its checkpoints next to the new ones. Continue it with --resume or use a new directory.
         raise SystemExit(f"refusing to start a fresh run in a non-empty directory: {a.out}")
+    if a.resume and a.out.exists() and any(a.out.iterdir()) and a.out.resolve() != a.resume.resolve().parent.resolve():
+        raise SystemExit("--resume: a non-empty output directory must be the checkpoint's own run directory")
     a.out.mkdir(parents=True, exist_ok=True)
     if Path(os.path.realpath(a.out)).is_relative_to(Path(os.path.realpath(a.parent.parent))):
         raise SystemExit("the output directory must not be inside the parent's run directory")
@@ -434,9 +441,22 @@ def main(argv=None) -> int:
         return model_state, cpe_state
 
     src = a.resume or a.parent
-    ck = torch.load(src, map_location="cpu", weights_only=False)
-    if ck.get("schema") != T.CHECKPOINT_SCHEMA:
+    resume_step = None
+    resume_file = None
+    resume_sha256 = None
+    if a.resume:
+        resume_step, resume_file, resume_sha256, index_problems = RC.open_verified_checkpoint(a.out, src)
+        if index_problems:
+            raise SystemExit("\n".join(index_problems))
+    try:
+        ck = torch.load(resume_file if a.resume else src, map_location="cpu", weights_only=False)
+    finally:
+        if resume_file is not None:
+            resume_file.close()
+    if not isinstance(ck, dict) or ck.get("schema") != T.CHECKPOINT_SCHEMA:
         raise SystemExit(f"{src} is not a {T.CHECKPOINT_SCHEMA} checkpoint")
+    if a.resume and (type(ck.get("step")) is not int or ck["step"] != resume_step):
+        raise SystemExit(f"--resume: checkpoint payload step {ck.get('step')!r} differs from its verified index step {resume_step}")
     manifest_paths = {"donor": a.donor_manifest, "donor_dev": a.donor_dev_manifest,
                       "replay": a.replay_manifest, "replay_dev": a.replay_dev_manifest}
     manifests_sha256_by_role = {role: T.sha256(path) for role, path in manifest_paths.items()}
@@ -458,11 +478,14 @@ def main(argv=None) -> int:
         if int(ck["step"]) > last_step:
             raise SystemExit(f"--resume: the checkpoint is at step {ck['step']}, beyond the last step {last_step}")
         resume_problems = RC.resume_input_problems(ck["config"], manifests_sha256_by_role, tok_sha, None, digest_known=False)
-        resume_problems += RC.checkpoint_index_problems(a.out, src, int(ck["step"]))
-        resume_problems += RC.checkpoint_state_problems(ck, device.type, a.ema_decay > 0)
         if resume_problems:
             raise SystemExit("\n".join(resume_problems))
     model, mimi = T.make_model(a.model_dir, a.pocket_root, a.batch_size, device)
+    if a.resume:
+        resume_problems = RC.checkpoint_state_problems(ck, device.type, a.ema_decay > 0,
+                                                       require_flow_rng=T.flow_rng_state(model) is not None)
+        if resume_problems:
+            raise SystemExit("\n".join(resume_problems))
     model_sha = T.sha256(a.model_dir / "model.safetensors")
     if model_sha != ck["config"]["model_sha256"]:
         raise SystemExit("the base model is not the parent checkpoint's base model")
@@ -642,7 +665,7 @@ def main(argv=None) -> int:
             ema.shadow = {k: t.to(device).float() for k, t in ck["ema"].items()}
     if a.resume:                                              # the run keeps the provenance of its fork
         parent = dict(ck["parent"])
-        resumed_from = {"path": str(a.resume), "sha256": T.sha256(a.resume), "step": int(ck["step"])}
+        resumed_from = {"path": str(a.resume), "sha256": resume_sha256, "step": int(ck["step"])}
     else:
         parent = {"path": str(a.parent), "sha256": parent_sha, "step": int(ck["step"]), "weights": a.parent_weights,
                   "mode": "donor_admission_fork" if not language_known else "continuation_known_language",
@@ -657,7 +680,8 @@ def main(argv=None) -> int:
     if a.resume:
         prev = json.loads((a.out / "config.json").read_text()) if (a.out / "config.json").exists() else {}
         config["resumes"] = list(prev.get("resumes", [])) + [resumed_from]
-        removed_lines = {n: truncate_log(a.out / n, step) for n in ("train_telemetry.jsonl", "progress.jsonl")}
+        removed_lines = {n: truncate_log(a.out / n, step) for n in ("train_telemetry.jsonl", "progress.jsonl",
+                                                                      "checkpoint_save_telemetry.jsonl")}
         config["resumes"][-1]["log_lines_beyond_checkpoint_set_aside"] = removed_lines
     config.update({
         "options": locked_options(a), "parent": parent, "model_sha256": model_sha, "tokenizer_sha256": tok_sha, "contract_revision": 2,
@@ -704,25 +728,15 @@ def main(argv=None) -> int:
 
     checkpoint_save_timings = []
     last_checkpoint_sha256 = resumed_from["sha256"] if resumed_from is not None else None
-
-    def host_copy(value):
-        if torch.is_tensor(value):
-            return value.detach().cpu().clone()
-        if isinstance(value, dict):
-            return {k: host_copy(v) for k, v in value.items()}
-        if isinstance(value, list):
-            return [host_copy(v) for v in value]
-        if isinstance(value, tuple):
-            return tuple(host_copy(v) for v in value)
-        return value
+    last_checkpoint_path = resumed_from["path"] if resumed_from is not None else None
 
     def finite_state_or_raise(step_now: int) -> None:
         problem = RC.finite_state_problem(named.items(), ema.shadow if ema is not None else None, step_now)
         if problem:
             raise RuntimeError(problem)
 
-    def save(step_now: int) -> None:
-        nonlocal last_checkpoint_sha256
+    def save(step_now: int) -> dict:
+        nonlocal last_checkpoint_sha256, last_checkpoint_path
         path = a.out / f"checkpoint_{step_now:06d}.pt"
         problem = RC.existing_checkpoint_problem(path, step_now)
         if problem:
@@ -735,9 +749,6 @@ def main(argv=None) -> int:
                    "rng_cuda": torch.cuda.get_rng_state_all() if device.type == "cuda" else None,
                    "rng_flow": T.flow_rng_state(model), "config": config, "clip_stats": clip_stats.state(),
                    "parent": parent, "exposure_rows": step_now * a.batch_size}
-        t_copy = time.perf_counter()
-        payload = host_copy(payload)
-        copy_to_host_s = time.perf_counter() - t_copy
         tmp = path.with_name(path.name + ".tmp")
         t_serialize_write = time.perf_counter()
         torch.save(payload, tmp)
@@ -745,16 +756,18 @@ def main(argv=None) -> int:
         t_fsync = time.perf_counter()
         with tmp.open("rb") as f:
             os.fsync(f.fileno())
+        fsync_s = time.perf_counter() - t_fsync
+        bytes_written = tmp.stat().st_size
+        t_hash = time.perf_counter()
+        checkpoint_sha256 = T.sha256(tmp)
+        hash_s = time.perf_counter() - t_hash
         os.replace(tmp, path)
         sync_dir(path.parent)
-        fsync_s = time.perf_counter() - t_fsync
-        t_hash = time.perf_counter()
-        checkpoint_sha256 = T.sha256(path)
-        hash_s = time.perf_counter() - t_hash
-        timing = {"step": step_now, "copy_to_host_s": copy_to_host_s, "serialize_write_s": serialize_write_s,
-                  "fsync_s": fsync_s, "hash_s": hash_s, "bytes_written": path.stat().st_size}
+        timing = {"step": step_now, "serialize_write_s": serialize_write_s,
+                  "fsync_s": fsync_s, "hash_s": hash_s, "bytes_written": bytes_written}
         checkpoint_save_timings.append(timing)
         last_checkpoint_sha256 = checkpoint_sha256
+        last_checkpoint_path = str(path)
         write_json(a.out / f"checkpoint_{step_now:06d}.json",
                    {"step": step_now, "full": str(path), "full_sha256": checkpoint_sha256, "parent": parent})
         with (a.out / "checkpoint_save_telemetry.jsonl").open("a") as f:
@@ -857,18 +870,17 @@ def main(argv=None) -> int:
         opt.step()
         if ema is not None:
             ema.update(step)
-        save_timing = None
         if logging:
             rec.update({"step": step, "loss": float(loss.detach()), "grad_norm_backbone": gn_b, "grad_norm_encoder": gn_e,
                         "grad_norm_by_group": by_group, "clipping": clip_stats.report(),
                         "elapsed_s": time.time() - t0, "donor_passes": sampler["donor"][2],
                         **({"retain_passes": sampler["retain"][2]} if "retain" in sampler else {}),
                         "replay_passes": {k: v[2] for k, v in sampler.items() if k.startswith("replay")}})
-            if step in save_steps:
-                save_timing = save(step)
-                rec["checkpoint_save"] = save_timing
             with (a.out / "train_telemetry.jsonl").open("a") as f:
                 f.write(json.dumps(rec) + "\n")
+                f.flush(); os.fsync(f.fileno())
+            if step in save_steps:
+                save(step)
         elif step in save_steps:
             save(step)
         if step % a.eval_every == 0 or step == last_step:
@@ -877,7 +889,7 @@ def main(argv=None) -> int:
     finite_state_or_raise(step)
     result = {"schema": "upb-native-acquisition-result/3", "status": "COMPLETE" if step == a.steps else "STOPPED",
               "steps": step, "scope": a.scope, "elapsed_s": time.time() - t0, "parent": parent, "history": history,
-              "config": config, "last_checkpoint": str(a.out / f"checkpoint_{step:06d}.pt"),
+              "config": config, "last_checkpoint": last_checkpoint_path,
               "last_checkpoint_sha256": last_checkpoint_sha256, "checkpoint_save_timings": checkpoint_save_timings}
     write_json(a.out / "results.json", result)
     print(json.dumps({"status": result["status"], "scope": a.scope, "steps": step, "last": history[-1] if history else None}, indent=2))

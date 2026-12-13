@@ -62,6 +62,39 @@ def test_resume_behind_a_later_checkpoint_in_the_tree_is_refused(tmp_path):
     assert any("beyond resume step 250" in x and "checkpoint_000500.pt" in x for x in rc.checkpoint_index_problems(tmp_path, p, 250))
 
 
+def test_checkpoint_index_step_is_read_before_a_checkpoint_is_deserialized(tmp_path):
+    p = ckpt(tmp_path, 250, body=b"not a torch archive")
+    step, problems = rc.checkpoint_index_step(p)
+    assert step == 250 and problems == []
+
+
+def test_checkpoint_index_payload_returns_the_hashed_bytes(tmp_path):
+    p = ckpt(tmp_path, 250, body=b"exact bytes")
+    step, payload, problems = rc.checkpoint_index_payload(tmp_path, p)
+    assert (step, payload, problems) == (250, b"exact bytes", [])
+    p.write_bytes(b"replaced")
+    step, payload, problems = rc.checkpoint_index_payload(tmp_path, p)
+    assert step is None and payload is None and any("sha256 differs" in problem for problem in problems)
+
+
+def test_open_verified_checkpoint_reuses_the_hashed_file_handle(tmp_path):
+    p = ckpt(tmp_path, 250, body=b"exact bytes")
+    step, handle, digest, problems = rc.open_verified_checkpoint(tmp_path, p)
+    try:
+        assert step == 250 and handle.read() == b"exact bytes" and digest == rc.sha256_file(p) and problems == []
+    finally:
+        handle.close()
+
+
+def test_cross_directory_resume_refuses_a_foreign_checkpoint_at_the_same_step(tmp_path):
+    source = tmp_path / "source"; source.mkdir()
+    out = tmp_path / "out"; out.mkdir()
+    resume = ckpt(source, 500, body=b"source")
+    ckpt(out, 500, body=b"foreign")
+    problems = rc.checkpoint_index_problems(out, resume, 500)
+    assert any("same resume step" in problem and "checkpoint_000500.pt" in problem for problem in problems)
+
+
 def test_an_unindexed_torn_or_misnamed_checkpoint_is_not_a_verified_state(tmp_path):
     assert any("no index file" in x for x in rc.checkpoint_index_problems(tmp_path, ckpt(tmp_path, 100, index=False), 100))
     assert any("sha256 differs" in x for x in rc.checkpoint_index_problems(tmp_path, ckpt(tmp_path, 200, sha="0" * 64), 200))
@@ -92,6 +125,10 @@ def test_existing_checkpoint_problem_refuses_reuse(tmp_path):
     p.write_bytes(b"foreign checkpoint")
     msg = rc.existing_checkpoint_problem(p, 500)
     assert msg and "refusing to reuse existing checkpoint" in msg and "stale or foreign" in msg
+    p.unlink()
+    p.with_suffix(".json").write_text("{}")
+    msg = rc.existing_checkpoint_problem(p, 500)
+    assert msg and "refusing to reuse existing checkpoint" in msg
 
 
 def test_resume_state_problems_refuse_fresh_ema_or_generator_fallbacks():
@@ -105,6 +142,9 @@ def test_resume_state_problems_refuse_fresh_ema_or_generator_fallbacks():
     assert rc.checkpoint_state_problems({**good, "rng_cuda": None}, "cuda", True)
     assert rc.checkpoint_state_problems({**good, "ema": None}, "cpu", True)
     assert rc.checkpoint_state_problems(good, "cpu", False) == []
+    assert rc.checkpoint_state_problems({**good, "rng_flow": None}, "cpu", True, require_flow_rng=False) == []
+    assert rc.checkpoint_state_problems({**good, "rng_flow": None}, "cpu", True, require_flow_rng=True)
+    assert rc.checkpoint_state_problems(good, "cpu", True, require_flow_rng=False)
 
 
 def test_cuda_rng_state_must_be_a_nonempty_list():
@@ -120,6 +160,24 @@ def test_resume_clip_stats_must_have_n_hit_and_peak():
     for bad in (None, {}, {"n": {}, "hit": {}}):
         problems = rc.checkpoint_state_problems({**good, "clip_stats": bad}, "cpu", True)
         assert any("clip_stats" in problem for problem in problems), bad
+
+
+def test_resume_input_manifest_hashes_must_be_nonempty():
+    for bad in (None, ""):
+        s = stored(); s["manifests_sha256_by_role"]["donor"] = bad
+        current = now(); current["donor"] = bad
+        assert any("donor manifest" in problem for problem in rc.resume_input_problems(s, current, "tok", rc.effective_pools_digest(ROWS)))
+
+
+def test_checkpoint_index_step_must_be_an_exact_integer(tmp_path):
+    p = ckpt(tmp_path, 0, index_step=False)
+    assert any("names step False" in problem for problem in rc.checkpoint_index_problems(tmp_path, p, 0))
+
+
+def test_ema_state_must_be_a_nonempty_mapping():
+    good = {"ema": {"p": "state"}, "rng_python": (3, (), None), "rng_cpu": b"cpu", "rng_flow": b"flow", "rng_cuda": None,
+            "clip_stats": {"n": {}, "hit": {}, "peak": {}}}
+    assert rc.checkpoint_state_problems({**good, "ema": True}, "cpu", True)
 
 
 def test_empty_pool_problems_refuse_positive_requests_and_allow_zero_share():
@@ -140,6 +198,7 @@ def test_nonfinite_gradient_norm_refused_before_optimizer_step():
     for b, e in ((float("nan"), 0.2), (1.5, float("inf")), (float("-inf"), float("nan")), (None, 0.2)):
         msg = rc.nonfinite_grad_problem(7, b, e)
         assert msg and "step 7" in msg and "refusing optimizer step" in msg
+    assert rc.nonfinite_grad_problem(7, True, 0.2)
 
 
 def test_recovery_cadence_follows_the_expected_duration():
@@ -147,7 +206,7 @@ def test_recovery_cadence_follows_the_expected_duration():
     assert rc.recovery_cadence_minutes(30.1) == 15 and rc.recovery_cadence_minutes(60) == 15
     assert rc.recovery_cadence_minutes(61) == 10 and rc.recovery_cadence_minutes(120) == 10
     assert rc.recovery_cadence_minutes(121) == 5 and rc.recovery_cadence_minutes(600) == 5
-    for bad in (0, -5, float("nan"), float("inf"), "40", None):
+    for bad in (0, -5, float("nan"), float("inf"), "40", None, True):
         with pytest.raises(ValueError):
             rc.recovery_cadence_minutes(bad)
 
@@ -158,9 +217,11 @@ def test_the_cadence_becomes_one_fixed_step_interval_from_a_measured_step_time()
     assert rc.recovery_interval_steps(80, 1.2) == 500                        # 10 min / 1.2 s = 500
     assert rc.recovery_interval_steps(240, 1.2) == 250                       # 5 min / 1.2 s = 250
     assert rc.recovery_interval_steps(240, 30.0) == 50                       # never below one multiple
-    for bad in (0, -1, float("nan"), None):
+    for bad in (0, -1, float("nan"), None, True):
         with pytest.raises(ValueError):
             rc.recovery_interval_steps(80, bad)
+    with pytest.raises(ValueError):
+        rc.recovery_interval_steps(80, 1.2, multiple=0)
 
 
 def test_scientific_saves_are_reused_and_no_point_is_written_just_before_one():
@@ -171,6 +232,9 @@ def test_scientific_saves_are_reused_and_no_point_is_written_just_before_one():
     assert rc.recovery_steps(4000, 500, [1600, 4000]) == [500, 1000, 2000, 2500, 3000, 3500]      # 1,500 is 100 steps (a fifth) before 1,600: skipped
     assert rc.recovery_steps(4000, 500, [1700, 4000]) == [500, 1000, 1500, 2000, 2500, 3000, 3500]   # 200 steps before: written
     assert 4000 not in rc.recovery_steps(4000, 500, [])
+    assert rc.recovery_steps(1020, 500, [1050]) == [500, 1000]
+    with pytest.raises(ValueError):
+        rc.recovery_steps(1020, -50, [])
 
 
 def test_no_stretch_without_a_valid_point_exceeds_the_cadence_by_more_than_a_fifth():
@@ -178,3 +242,4 @@ def test_no_stretch_without_a_valid_point_exceeds_the_cadence_by_more_than_a_fif
         rec = rc.recovery_steps(total, interval, sci)
         assert rc.longest_unprotected_stretch(total, rec, sci) <= 1.2 * interval, (total, interval, sci)
     assert rc.longest_unprotected_stretch(4000, [], [2000, 4000]) == 2000                         # what a 40-minute run has today
+    assert rc.longest_unprotected_stretch(0, [], []) == 0
