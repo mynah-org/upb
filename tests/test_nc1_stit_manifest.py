@@ -51,3 +51,25 @@ def test_a_system_given_twice_is_refused(tmp_path):
     g = gen(tmp_path, "g")
     with pytest.raises(SystemExit, match="twice"):
         sm.main([str(tmp_path / "m.jsonl"), f"X={g}", f"X={g}"])
+
+
+def test_two_systems_that_are_not_the_same_panel_are_refused(tmp_path):
+    a = gen(tmp_path, "a")
+    with pytest.raises(SystemExit, match="not the same panel"):
+        sm.main([str(tmp_path / "m1.jsonl"), f"A={a}", f"B={gen(tmp_path, 'b', n=2)}"])            # a sentence missing in one system
+    c = gen(tmp_path, "c")
+    d = json.loads((Path(c) / "results.json").read_text()); d["records"][1]["ipa"] = "other text"; (Path(c) / "results.json").write_text(json.dumps(d))
+    with pytest.raises(SystemExit, match="different text or language"):
+        sm.main([str(tmp_path / "m2.jsonl"), f"A={a}", f"C={c}"])
+
+
+def test_a_record_without_an_integer_seed_or_recorded_weights_and_an_empty_audio_file_are_refused(tmp_path):
+    g = gen(tmp_path, "g")
+    d = json.loads((Path(g) / "results.json").read_text()); d["records"][0]["seed"] = None; (Path(g) / "results.json").write_text(json.dumps(d))
+    with pytest.raises(SystemExit, match="integer seed"):
+        sm.main([str(tmp_path / "m1.jsonl"), f"X={g}"])
+    with pytest.raises(SystemExit, match="which weights"):
+        sm.main([str(tmp_path / "m2.jsonl"), f"X={gen(tmp_path, 'h', weights=None)}"])
+    e = gen(tmp_path, "e"); (Path(e) / "wav" / "c__s0__s11.wav").write_bytes(b"")
+    with pytest.raises(SystemExit, match="no audio"):
+        sm.main([str(tmp_path / "m3.jsonl"), f"X={e}"])

@@ -3,8 +3,8 @@
 between the two? Writes a checkpoint whose raw tensors are replaced by their EMA counterparts for the tensors whose
 EMA name starts with one of the given prefixes (`cpe.` = the phonetic encoder, `model.` = the trainable backbone,
 `model.flow_lm.out_eos` = the stop head, ...); everything else stays raw. It is NEVER a model to continue or
-release: the file says so (`chimera`), holds no optimizer state, keeps the source's EMA untouched and is written
-under a new name. With --report nothing is written: the relative distance between raw and EMA is printed per group
+release: the file says so (`chimera`), holds no optimizer state and NO EMA (the mix is its raw weights; asking
+the evaluator for EMA weights then fails instead of silently giving the pure EMA) and is written under a new name. With --report nothing is written: the relative distance between raw and EMA is printed per group
 of tensors (CPU, a few seconds).
 
 usage: derive_weights_mix.py CKPT OUT.pt PREFIX[,PREFIX...]        (CPU; refuses to overwrite)
@@ -41,9 +41,11 @@ def mix(ck: dict, prefixes: list) -> dict:
     """Replace in place the raw tensors selected by `prefixes` with their EMA values. -> {prefix: tensors replaced}."""
     if not ck.get("ema"):
         raise SystemExit("the checkpoint has no EMA")
+    if not prefixes:
+        raise SystemExit("no prefix given: the file would be the raw weights under a diagnostic name")
     counts = {}
     for p in prefixes:
-        keys = [k for k in ck["ema"] if k.startswith(p)]
+        keys = [k for k in ck["ema"] if k == p or k.startswith(p if p.endswith(".") else p + ".")]      # whole name parts: `cpe.mod` is not `cpe.modifier`
         if not keys:
             raise SystemExit(f"prefix {p!r} selects no EMA tensor")
         for k in keys:
@@ -70,7 +72,8 @@ def main(a):
         ck = torch.load(a[0], map_location="cpu", weights_only=False)
         rep = report(ck, int(a[2]) if len(a) > 2 else 3)
         for g, v in rep.items():
-            print(f"{g:44} {v['relative_distance']:.5f}  ({v['tensors']} tensors, {v['values']} values)")
+            rd = "all zero" if v["relative_distance"] is None else f"{v['relative_distance']:.5f}"
+            print(f"{g:44} {rd}  ({v['tensors']} tensors, {v['values']} values)")
         return 0
     if len(a) != 3:
         print(__doc__, file=sys.stderr); return 2
@@ -80,6 +83,7 @@ def main(a):
     ck = torch.load(src, map_location="cpu", weights_only=False)
     counts = mix(ck, prefixes)
     ck["optimizer"] = None
+    ck["ema"] = None            # the mix is the file's RAW weights: with the source's EMA left in, an evaluation on EMA weights would silently be the pure EMA
     ck["chimera"] = {"purpose": "diagnostic only: never continue or release", "kind": "raw weights with EMA values for the selected tensors",
                      "source": {"path": src, "sha256": sha256(src)}, "ema_for_prefixes": counts}
     tmp = out + ".tmp"

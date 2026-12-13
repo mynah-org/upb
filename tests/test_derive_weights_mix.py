@@ -25,6 +25,10 @@ def test_only_the_selected_tensors_take_their_ema_value_and_the_ema_is_untouched
     assert float(ck["ema"]["model.flow_lm.out_eos.weight"][0, 0]) == 10.0
     ck["model"]["flow_lm.out_eos.weight"].zero_()                      # a copy, not the EMA's own tensor
     assert float(ck["ema"]["model.flow_lm.out_eos.weight"][0, 0]) == 10.0
+    ck = ckpt(); ck["ema"]["model.flow_lm.out_eos_extra.weight"] = torch.zeros(1); ck["model"]["flow_lm.out_eos_extra.weight"] = torch.ones(1)
+    assert wm.mix(ck, ["model.flow_lm.out_eos"]) == {"model.flow_lm.out_eos": 1} and float(ck["model"]["flow_lm.out_eos_extra.weight"][0]) == 1.0   # whole name parts only
+    with pytest.raises(SystemExit, match="no prefix"):
+        wm.mix(ckpt(), [])
     ck = ckpt()
     assert wm.mix(ck, ["cpe.", "model."]) == {"cpe.": 1, "model.": 2}
     assert float(ck["cpe"]["core.weight"][0]) == 40.0 and float(ck["model"]["flow_lm.layer.weight"][0, 0]) == 20.0 and float(ck["model"]["frozen.weight"][0]) == 7.0
@@ -55,5 +59,5 @@ def test_command_line_writes_a_marked_diagnostic_file_and_refuses_to_overwrite(t
     out = tmp_path / "mix.pt"
     assert wm.main([str(src), str(out), "cpe."]) == 0
     d = torch.load(out, map_location="cpu", weights_only=False)
-    assert d["optimizer"] is None and d["chimera"]["ema_for_prefixes"] == {"cpe.": 1} and float(d["cpe"]["core.weight"][0]) == 40.0
+    assert d["optimizer"] is None and d["ema"] is None and d["chimera"]["ema_for_prefixes"] == {"cpe.": 1} and float(d["cpe"]["core.weight"][0]) == 40.0
     assert (tmp_path / "mix.json").exists() and wm.main([str(src), str(out), "cpe."]) == 6

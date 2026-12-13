@@ -10,6 +10,7 @@
 set -uo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); S=$(cd "$HERE/../../standalone" && pwd); . "$S/env.sh" || exit 2
 X=$UPB_RUNTIME/exp/nc1; R=$HOME/fable-upb-staging/regression/upb_native_r9/runs; L=$X/logs; O=$X/tables; T=$(date -u +%Y%m%dT%H%M%SZ); LIMIT=${1:-36000}
+[[ "$LIMIT" =~ ^[0-9]+$ ]] || { echo "LIMIT_S must be a number of seconds" >&2; exit 2; }
 SPEC=$UPB_REPO/reviews/20261213_ema/specs; NOTES=$L/ema_notes_$T.txt
 mkdir -p "$L" "$O"; export PYTHONPATH="$UPB_RUNTIME/stit/current/src${PYTHONPATH:+:$PYTHONPATH}"
 for m in ema.DONE ema.FAILED; do [[ -e "$L/$m" ]] && mv "$L/$m" "$L/$m.before_$T"; done
