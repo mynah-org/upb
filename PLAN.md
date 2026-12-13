@@ -685,6 +685,39 @@ PROPOSAL to the owner with the two tables above attached; it is not started by a
 | 22 | G-ctl | interventions work with the symbol row removed | features are used causally: record as MEASURED, extend to held-out cells |
 
 ## 13. Research synthesis of 13 December (night): diagnosis, ideas, the experiments that discriminate (two investigators, independently: the coordinator and the scientific reviewer — `reviews/20261213_research/NEON_PROPOSALS.md` holds the reviewer's full proposals with formulas; this section is the agenda the next agent works from; it supersedes the ORDER lists of 6.9 and 11.6, not their content)
+### 13.0 READ THIS FIRST — where the science stands on the night of 13 December, and what to do next (an index of 13.1-13.9; where subsections differ, the LATER one holds: 13.5 over 13.1-13.4, 13.9 over 13.7-13.8)
+**What is known (each with its class).**
+1. Both encoders are near-additive maps of the features and separate single features well (MEASURED on weights):
+   composition is decided by what the BACKBONE does with that input.
+2. Block C1: a spreading modifier (emphasis) composes with an unseen host — the base stays z (not the trained
+   neighbour ðˤ), the effect on the following vowel is causal, graded, voicing-specific and reaches the value of
+   real emphatics (EXPLORATORY, two independent instruments, four seeds; no codec round trip, no listener yet).
+3. Above the trained strength the held-out host collapses while a trained host does not; the encoder input is
+   identical across seeds and the acoustics are not: the weak point is in the backbone's learned response
+   (ESTABLISHED), through a confounded and unbalanced set of hosts — whether the mechanism is the specific
+   confound or a collapse towards the dominant trained host is OPEN.
+4. Nothing is known yet about features realised INSIDE a fast segment (stop voicing, place) — the case the
+   mission most needs.
+5. Withdrawn tonight: "the averaged weights lag by 1,000 steps" (the decay is ramped); "q tested composition"
+   (it was supervised); "block C1's sˤ counts" (its probe fails on real speech); symbol coverage as a criterion.
+**What to do, in order (stages 0-1 need no owner's GO; every TRAINING does).**
+1. Resume the two interrupted work orders (`STATE.md`), with the self-check rules.
+2. CPU: the instruments with their validity gates (signal measures and machine ABX; real speech raw and through
+   the codec) — tonight's scripts in `reviews/20261213_research/` are the prototypes; codec discriminability and
+   additivity (13.5); ZS1's scoring against the registered per-type predictions (13.8 as corrected in 13.9).
+3. Generation only, after pre-registration and review: the amended geodesic test (13.9) with its trained-host
+   calibration; the pure-emphatic and carrier-swap checks; then the graded-or-snapping test on a FAST-segment
+   feature (13.4 step 5; specification in `NEON_ROUND2.md` section 2) and the prompt test (step 6).
+4. Put to the owner: `I9` + `I9-bal` (13.9; about 4 GPU-hours) — or whatever the rules of 13.5 select if stage 1
+   says otherwise. Not before step 3's geodesic result.
+5. In parallel, CPU: language selection as covering of feature-value pairs AND triples with an effective number of
+   hosts of at least two, validated on held-out families (12.1, 13.8-13.9).
+**The idea that organises all of it**: a feature is learned as a host-independent, causal effect only if the
+training DESIGN shows it varying independently of the other features (balanced, on several hosts and languages)
+and the OBJECTIVE or the interface makes the confounded solution worse than the factorised one. Selection of
+languages, choice of held-out phones, the encoder's format and the training loss are four handles on that one
+condition.
+
 ### 13.1 What was measured tonight (weights and text only; scripts in `reviews/20261213_research/`; MEASURED, one checkpoint each)
 1. **The encoders are additive feature maps.** Hybrid parent: interaction residual 4 % of the additive core (norms
    0.15 against 3.67); each trained phone's vector is predicted from the others' features with cosine 1.000
