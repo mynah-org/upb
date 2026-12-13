@@ -142,6 +142,18 @@ updates (engineering; `reviews/20261213_astra_63_upb_review/`). 6. The trainer r
 7. Promotion gates written before the run (`SUPERVISED_TRACK` section 14 item 4). G2 is NOT started by any single
 readout: it needs 1-7.
 
+### 4.1 Punctuation and pauses (owner's listening, 13 December; VERIFIED cause)
+The owner hears weaker pauses at commas and full stops than in the real recordings. None of the 11,412 training
+transcriptions carries punctuation, so the model was never told where they are. Three levels, in order of cost:
+(1) inference only, now: split at punctuation and join with silence (in the remade listening pack, beside the
+default, for comparison); (2) **data contract of the NEXT anchor**: punctuation kept as tokens in the phone
+sequence (the segmenter has the option), with the pause it corresponds to left in the target audio — to be
+decided together with the trimming of edges, since both are about silence; (3) OPTIONAL, a proposal for the owner
+and NOT planned: a short continuation of G1 on its own seven languages with punctuation tokens, published as a
+later preview (G1 itself stays immutable) — worth doing only if (1) is judged insufficient by ear; about 1 GPU-hour
+plus panels, with the usual retention and stopping checks, and it would be confounded with whatever else the
+continuation changes (constant rate, averaging window: section 12.2).
+
 ## 5. Division of work after 13 December
 - **Implementing agent** (mechanical and implementation work; every item has its specification): the checklist of
   `STATE.md` — readouts by the blocks' rules, the trainer revision (`TRAINER_PATCH_SPEC.md`, branch
