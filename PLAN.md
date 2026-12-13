@@ -860,3 +860,15 @@ languages".
   that is really ðˤ would be marked as emphatic and may well be decoded as "z". The worst-case scoring of 13.5
   for block C1 must therefore include zˤ against ðˤ (sibilant against non-sibilant frication: spectral centre and
   high-frequency energy of the consonant itself), beside zˤ against z.
+- **The decisive neighbour, checked on the block's EXISTING per-token exports (same recogniser as the block's own
+  reading, so EXPLORATORY; four seeds, 150 held-out tokens and 27 trained ðˤ tokens each; worker 1,
+  `~/upb-runtime/exp/nc1/PXZS*/id_zx.jsonl`).** Generated zˤ tokens are decoded as z in 110-117 of 150 with a mean
+  posterior of 0.80-0.91 on z and 0.01-0.07 on ð; the same models' generated ðˤ tokens (a TRAINED emphatic) are
+  decoded as ð in 14-20 of 27 with 0.00-0.04 on z. The instrument separates the two sounds on this model's audio,
+  and the held-out phone is not the trained neighbour: **"snapping to the trained emphatic ðˤ" is NOT SUPPORTED**.
+  With the strength-0 control of the block (the mark falls to 5-8 of 150 without the modifier, below the parent's
+  38), what block C1 shows is now: the base consonant's identity is kept AND the mark depends causally on the
+  modifier, on a host never trained with it. What remains open is WHERE the mark is realised (on the consonant or
+  only on the neighbouring vowels — the signal measures of stage 0) and whether a listener hears zˤ. C1's status:
+  composition of a SPREADING modifier with an unseen host, supported under one recogniser and one probe; not yet
+  shown for a feature realised inside the segment.
