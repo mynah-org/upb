@@ -781,6 +781,27 @@ the steps double: a longer run re-reads the same replay. For a consolidated gene
 rather than 4,000 steps OR a larger replay share — to be decided on the paired tables and on the French curve, not
 on this reading. The paired parent-language table against the anchor (`paired_recognition.py`) is OWED.
 
+**Third reading (paired parent languages and the replay pool; table `n2_paired_pv_*` on worker 1, sentences as
+units, EMA against the anchor's EMA; scientific review `reviews/20261213_tracks/`).**
+| Swahili, change of the per-sentence error against the anchor [95 % interval] | 2,000 steps | 3,000 | 4,000 |
+|---|---|---|---|
+| seed 1 (`K0L` / `K0X`) | +0.030 [−0.025, 0.085] | +0.031 [−0.000, 0.062] | **+0.086 [0.034, 0.137]** |
+| seed 2 (`K0Lb` / `K0Xb`) | +0.018 [−0.015, 0.050] | +0.046 [0.015, 0.077] | **+0.083 [0.022, 0.145]** |
+| stage 1 of the chain (`A0`, no q / ħ / ʕ rows) | +0.048 [−0.024, 0.121] | — | — |
+Other calibrated languages at 4,000: Czech +0.033 [0.006, 0.061] in seed 1 and +0.006 in seed 2; Italian +0.014 and
++0.020 [0.009, 0.031]; English −0.002 and −0.000. All calibrated languages together: +0.028 [0.012, 0.045] and
++0.028 [0.011, 0.047] at 4,000; +0.009 and +0.019 at 3,000. **MEASURED: at 4,000 steps Swahili is worse than the
+anchor in both seeds, by more than the 0.05 margin, with intervals that exclude zero; at 3,000 the point estimates
+are under the margin and one interval excludes zero.** 3,000 steps is the only read point that passes zˤ in both
+seeds and keeps every calibrated language under the margin — a PROVISIONAL ceiling for this recipe, not a step
+count for a joint run (the reviewer's wording, adopted).
+**The replay pool** (recorded in every training configuration): 2,997 rows, NOT stratified — sw 623, cs 602, en 523,
+it 425, hi 376, yo 303, xh 145. Swahili has the LARGEST share of the pool and degrades most: "too little Swahili
+replay" is REJECTED as the cause. What remains (ranked by the review): the same replay re-read as the steps double
+(16,000 draws over 2,997 rows at 4,000 steps); interference from Kabyle (both languages have Common Voice rows);
+the recogniser. The French curve is the free discriminating check: if Swahili also loses 0.06-0.08 at 4,000 steps
+under a FRENCH donor, the cause is donor-independent (steps over a fixed pool); if not, it is Kabyle-specific.
+
 ### 16.2 Block N2, amendment: a third seed of the curve (PRE-REGISTERED 13 December, after the first reading 16.1 of the zˤ panel on EMA and before q, stopping, sˤ and the paired rules are read; nothing of it exists)
 **Why.** 16.1 is the first two-seed pass of plain supervision on the emphatic (both seeds ACQUIRED at 3,000 and
 4,000 steps on EMA), and the 2,000-step reading changed with the weights and split by seed (86 / 101, section
@@ -873,3 +894,45 @@ at 1,000 is NOT worse than at 500 by 0.03 (the one-hour arms were), and French i
 4,000 French degrades slightly (0.01-0.04) and stays within 0.05 of the floor; (iv) parents are retained on
 error at both steps, and stopping on raw weights is worse at 4,000 than at 2,000; (v) the share of generations at
 a seed-shared frame does not fall below the anchor's 0.32.
+
+### 17.1 Reading additions to block F2 (13 December, from the scientific review `reviews/20261213_tracks/`; written before any F2 table exists; the runs are unchanged)
+- **Step 3,000 is generated** (French panel and parent languages, raw, both seeds: `spec_w1_f2c.json`,
+  `spec_w2_f2c.json`): the Kabyle curve's only admissible point is 3,000 steps and the five-row table reads 2,000
+  and 4,000. It is reported between them with the same definitions (SUSTAINED, RETAINED, the French guard); the
+  table's rows are not changed — a statement about 3,000 is an ADDITION labelled as such.
+- **Swahili under a French donor** is read at 2,000, 3,000 and 4,000 steps against the anchor, paired by sentence,
+  beside the Kabyle curve's values (+0.03 / +0.03-0.05 / +0.08): the donor-independence check of section 16.1.
+- The degradation rule's minimum over earlier steps is recomputed inside each bootstrap draw (owed in the tool;
+  until then DEGRADES is reported with each pairwise comparison and labelled approximate).
+- What the table can NOT give for a joint Kabyle + French run: the share of each donor per step, and whether the
+  admissible step counts of two single-donor curves combine. A joint run needs its own smoke that both languages
+  enter the updates (multi-language donor admission is not implemented: section 14 and the independent review).
+
+## 18. Block R1: does a larger replay pool remove the retention cost of a longer run? (PRE-REGISTERED 13 December from the scientific review `reviews/20261213_tracks/NEON.md`, question 3; before any of its entries exists)
+**Why.** Section 16.1: 4,000 steps buy q (about +30 to +40 tokens over 3,000) and cost Swahili (+0.08). The pool
+of 2,997 replay rows is read about 5.3 times in 4,000 steps. The parsimonious test comes first: MORE rows, drawn by
+the same untargeted sampler. A targeted pool (better-chosen rows at the same size) is a second block that is
+written only if this one fails — it needs a selection rule frozen from an audit that does not exist yet.
+**Arms** (worker 1, Track S): `RM1` (seed 20261209) and `RM2` (seed 20261210) — `K0X` / `K0Xb`'s specification
+exactly, with `--max-replay-rows 100000` (the whole pool: 11,412 rows, read about 1.4 times in 4,000 steps; shares
+cs 17.4 %, en 15.9 %, hi 13.3 %, it 17.5 %, sw 17.5 %, xh 3.0 %, yo 15.2 % against the capped pool's 20.1, 17.5,
+12.5, 14.2, 20.8, 4.8, 10.1) and nothing else changed; saved at 3,000 and 4,000. Baseline, no new training:
+`K0X` / `K0Xb` at 3,000 and 4,000 (same seeds, same worker for seed 2).
+**Generations (EMA, pinned evaluator)**: at 4,000 — parent languages, zˤ, full q, sˤ; at 3,000 — parent languages
+and zˤ. `reviews/20261213_night/specs/spec_w1_r1.json`.
+**PASS of an arm at 4,000 steps, required in BOTH seeds** (the review's rule): (a) Swahili: change against the
+anchor ≤ +0.05 AND a paired improvement over the same seed's `K0X` / `K0Xb` at 4,000 of at least 0.025 with a 95 %
+interval excluding zero (sentences as units); (b) Czech, English, Italian each ≤ +0.05 against the anchor and at
+most 2 more generations at the cap per calibrated language than the anchor's EMA; (c) zˤ ACQUIRED with intact
+twins by the gated tool, and q (marked and decoded) not below the same seed's 4,000-step baseline by a paired test
+at p < 0.05, plain k judged q ≤ 4 of 73.
+**Decision** (written now): PASS → a consolidated run may use the whole replay pool and 4,000 steps on these
+counts, and the targeted-replay block is NOT written. FAIL on (a) with (b) and (c) met → pool size is not the
+cause: the targeted block is designed next (per-language floor, speaker coverage, the phones that carry the
+Swahili errors — from a confusion audit first). FAIL on (c) → more replay costs acquisition at equal steps:
+stay at 3,000 steps with the capped pool. Seeds split → the smaller claim, stated.
+**Limits**: one donor language, one parent, two seeds, EMA, one recogniser, 12 Swahili sentences × 2 evaluation
+seeds; the two arms change the pool's SIZE and its language SHARES together (shares listed above): a pass does not
+say which of the two did it.
+**Prediction**: Swahili's loss at 4,000 falls to +0.02-0.05 (PASS on (a) in at least one seed, borderline in the
+other); zˤ stays ACQUIRED; q is not lower.
