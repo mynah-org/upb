@@ -36,3 +36,21 @@ torch tests on a worker's CPU 115 passed.
 | surviving mutations (unknown symbols on rows, falling against rising, the filler rule, quantity order) | CONFIRMED | tests added; thirteen mutations of the new code fail at least one test, one (punctuation inside a segment) is covered by the tie rule |
 Torch tests on a worker's CPU after `bc35d41`: 115 passed. Still owed: a 6-step smoke at an idle boundary and
 the definition of a stage; until then the branch runs nothing.
+
+## Final pass on `bc35d41` (Muse, enforced read-only workspace; `MUSE_FINAL.md`): GO WITH FIXES — and a decision to stop patching
+No malformed token escapes the "unreadable" rule (none found by the reviewer). What remains is of one kind:
+READABLE tokens that the featural encoders see as the same segment and the hand-written canonical form keeps
+apart — a repeated or reordered base inside a tied segment, a pre-composed velarised l against l with the
+modifier, a repeated length mark, a tone contour whose middle the encoders do not read, the two prenasalisation
+notations — plus the geminate written as one tied token.
+| class | disposition |
+|---|---|
+| each listed pair | CONFIRMED by reading the two featurisers (not reproduced one by one) |
+| **the canonical form itself** | **The approach is retired.** Enumerating spellings cannot be finished. The exclusion of revision 7 will be defined by ENCODER EQUALITY: a token matches an item when its feature vector — position, stress and annotation-state bits removed, quantity bits removed for `X*` and compared for an exact item — equals the item's under the flat or the structured featuriser (either: a superset, so only over-removal is possible); the doubled rule and the vocabulary check on the same predicate. This is a rewrite of `argcheck.py`'s exclusion with its tests, then ONE review; it is NOT done today |
+| the idle check counted a doubled pair across an unreadable token; the removal counts are a priority partition | CONFIRMED NEW, small | to be closed in the same rewrite |
+**Why stopping here is safe for what runs.** Nothing runs the branch. Every holdout of today and of the campaign
+used the revision-6 exclusion, and for the manifest in use it was audited by the encoder's own parser, not by
+strings: 1,218 rows hold a pharyngealised z or s, in four spellings, and all are removed; none of the classes above
+occurs in it (no tied segment, no tone, no velarised l, no repeated length mark: the audit of `bc35d41` found no
+unreadable token and the same row counts as revision 6 for the three exclusions in use). The defects are about
+spellings a future corpus could bring, which is exactly why the branch is not pinned.
