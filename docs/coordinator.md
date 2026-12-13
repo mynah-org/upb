@@ -1,5 +1,7 @@
 # Research without the development machine (plan and what is verified)
 
+> **Operational facts in this file are historical where they differ from `STATE.md` (live state, keeper, budget, queues) and `docs/PINS.md` (installed revisions, ledger, pins) — both rewritten on 13 December 2026.**
+
 ## What already runs without it
 The two queues, their workers, the budget guard, the ledger gate, recovery after a power cut (`dgx.md`). Entries
 that exist keep running; nothing new is decided.

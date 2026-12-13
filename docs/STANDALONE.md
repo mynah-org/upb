@@ -160,6 +160,7 @@ The stage and the estimate are fixed where they are reviewed — in the queue sp
   Read the result files; a PASS in the queue is not the evidence.
 
 ## Keeper (restart of the queue worker without the development machine)
+**Status since 13 December 2026: LIVE on both workers** (cron line `*/10 * * * * /bin/bash $HOME/upb/standalone/keeper_cron.sh # upb-keeper-standalone`, the path written out in each crontab). Switching between dry run and live = adding or removing `--dry-run` after the script name in that line (keep a copy of the crontab first). What to check after a restart, and the sign of each failure: `reviews/20261213_keeper/ROUND5_LIVE_SWITCH.md` section 3; what was observed at the first restarts and after a reboot: `reviews/20261213_keeper/RECONCILIATION.md`, last section; recovery after a reboot, step by step, as done on 13 December: `STATE.md`, incident section (run `experiments/r9/qrecover.py QUEUE REASON`, move a partial training directory aside, move the stale `heartbeat.json` aside; the keeper's next round starts the worker).
 `standalone/keeper.py` (rules in its header; reviews `reviews/20261213_keeper/`) starts the queue worker again when
 it ended and admissible work is pending, and does nothing on any doubt. It never edits the queue, never kills and
 never runs an entry. Installed per worker as ONE cron line through `standalone/keeper_cron.sh` (which sets its own

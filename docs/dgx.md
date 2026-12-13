@@ -1,5 +1,7 @@
 # Lab machines: queues, budget, recovery, storage
 
+> **Operational facts in this file are historical where they differ from `STATE.md` (live state, keeper, budget, queues) and `docs/PINS.md` (installed revisions, ledger, pins) — both rewritten on 13 December 2026.**
+
 Two DGX machines of equal standing (ssh aliases `dgx` = worker 1, `dgx2` = worker 2; ARM64, unified memory, one GPU
 each). Addresses and the home path are machine-local configuration, not repository content. Paths below are
 relative to the worker's home.

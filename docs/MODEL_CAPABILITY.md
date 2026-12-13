@@ -48,7 +48,7 @@ on worker 1.
 | Intelligible synthesis of cs, en, it, sw from IPA | **MEASURED: at the evaluator's real-speech floor** | table above; no listening score |
 | hi, xh, yo intelligibility | MEASURED-WEAK | at the floor, but the floor is 0.37-0.55: the recogniser cannot certify these languages |
 | Stopping (EOS) on cs, en, hi, it, sw, xh | MEASURED: 0-2 generations of 42-60 at the cap (EMA) | free-running, items ≤ 19 s |
-| Trailing non-speech after a normal stop; stop frame against the seed | **MEASURED 2026-12-13: weakness** | 1.3 s on the panel against about 0.65 s in real recordings; 32 % of generations stop at a frame shared by five or more sentences of the same seed (G0 13 %, Mixed23 5 %); no threshold fixes it without cutting speech (`reviews/20261213_release/STOP_FRAMES.md`) |
+| Trailing non-speech after a normal stop; stop frame against the seed | **MEASURED 2026-12-13: weakness** | 1.59 s on average over all 178 normal stops (median 1.08 s; an earlier figure of 1.3 s came from a conditioned subset and is superseded) against about 0.65 s in real recordings; 32 % of generations stop at a frame shared by five or more sentences of the same seed (G0 13 %, Mixed23 5 %); no threshold fixes it without cutting speech (`reviews/20261213_release/STOP_FRAMES.md`) |
 | Stopping on yo | **FAILED**: 19 of 60 at the cap | a stop-head refit was studied, none passed its controls (`docs/EOS_PLAYBOOK.md`) |
 | Language-specific contrasts of the seven languages | NOT MEASURED in G1 | pair probes exist for Kabyle only; earlier probes (voicing, Czech ř, Xhosa clicks, tone) were built for the legacy line and are not run on G1 |
 | Naturalness, listening quality | NOT MEASURED | no listening test of G1 on its languages; the packs made so far are about the Kabyle experiments |
@@ -108,7 +108,7 @@ with a weak evaluator, three more; reliable stopping on six of seven with EMA we
    cs, en, sw G1 is not worse than G0 / Mixed23 by the recogniser; G0 covers 23 languages and stops better.
 3. yo stopping fails; hi / xh / yo intelligibility rests on a weak evaluator.
 4. No speed / memory figure, no long-utterance check.
-Assessment: **G1 is a credible experimental-preview CANDIDATE, not yet a release candidate.** The honest product
+Assessment (12 December; SUPERSEDED on 13 December: the candidate `v0.2.0-preview.1` is complete, staged and waits only for the owner's listening and approval — `releases/v0.2.0-preview.1/DECISION.md`): **G1 is a credible experimental-preview CANDIDATE, not yet a release candidate.** The honest product
 today is G0 (public, 23 languages); G1 is the research anchor of the line that can learn new sounds.
 
 ## 6. Evaluations that close the gaps (planned; GPU within the remaining authorisation, after cycle NC1)
