@@ -285,6 +285,27 @@ and keeps the base BETTER (decoded z ≥ 110 in both seeds — no seed loses the
 rises by at least 15 tokens in both seeds and decoded z stays ≥ 95 (the twin arms lost the base there);
 (vi) L ≥ 40 in both seeds: the marking comes through the modifier lane, not from the context.
 
+## Probe P2 — is the base linearly recoverable inside the encoder, and does the seed that lost it differ? (CPU; expectations written 2026-12-13 before the first run)
+Tool `experiments/r9/next/encoder_context_probe.py` (readout section 33.1 says why the first probe measured the
+wrong quantity). On the zˤ and sˤ panels' real sentences, with the Kabyle language set, per layer of the encoder:
+a ridge classifier of the base trained on PLAIN tokens, read on the pharyngealised ones — as they are and with the
+shared modifier direction removed (direction taken from the OTHER pharyngealised segments) — the parallelogram
+error of each pharyngealised segment, and the same reading at the encoder's output with the modifier scaled.
+Checkpoints: the joint-holdout arms of the twin term (three seeds; seed 2 lost the base on audio: decoded z 41 of
+150 against 117 and 76), the seen arm, the plain arms `K0L` / `K0Lb`, and the plain holdout arms of block C1
+when they exist. Raw weights.
+**What each result would say** (the review's ranking put the backbone first): (a) the held-out zˤ's base is
+recovered at the output in all three seeds at about the level of the SEEN pharyngealised segments, seed 2
+included → the encoder delivers the base and the loss on audio is downstream (backbone): no encoder variant is
+motivated by the base loss; (b) seed 2 alone is lower by 0.2 or more at the language modulation or in the context
+blocks → the encoder's later layers are implicated in that seed and the modulation re-learned per run is the
+first suspect; (c) the held-out segment is lower than the seen ones in EVERY seed, also with the direction
+removed → the modifier does not act on the held-out base as on the seen ones inside the encoder (a failure of
+composition in the encoder itself); (d) the output reading falls steeply between two strengths → the threshold
+seen on audio has an encoder component. **Expectation**: (a), with the projected reading above 0.9 for held-out zˤ
+in all three seeds and no cliff in the sweep below strength 1.5. One linear readout on about 200 sentences: an
+upper bound on what a linear reader can use, not what the backbone uses; nothing here is acoustic.
+
 ## Variant V1 — pre-normalised core with a residual modifier (pre-registration SKETCH, 2026-12-12; not implemented, not funded yet)
 **13 December: NOT pursued as written** — readout section 33.1 (independent review: the layers after the front
 restore a fixed radius, the interaction term reads the modifier bits, two changes at once; the probe behind the
