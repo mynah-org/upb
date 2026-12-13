@@ -1131,3 +1131,25 @@ speech by this measure, which sits badly with "q is acquired at under half the r
 recogniser and the probe (120 of 434): that verdict may partly be the recogniser's fragility on generated
 audio (13.10) — q's acquisition is to be re-read with burst-level signal measures before anything is concluded
 from it.
+
+### 13.12 Which phones of the present seven languages could be VALID held-out cells? (`reviews/20261213_research/holdout.py`; text only; a count, VERIFIED as such)
+Criterion run: every pair and every triple of the phone's feature values carried by OTHER trained phones with an
+effective number of hosts of at least two (token-weighted) in at least two languages. Result: 20 of 113 types
+qualify and ALL are vowels, each present in 41-100 % of some language's rows; NO consonant qualifies. Two
+readings, both needed:
+- **The triple condition is ill-posed for a phone with exactly three core values** (voiced + stop + velar IS ɡ): its
+  full combination can only be hosted by a modified variant. For such phones the condition is "every PAIR", and
+  the held-out test is precisely whether the triple composes. With pairs only and a raw count of hosts: ɡ (worst
+  pair on 6 hosts), b (7), d (5), z (3), s (3) qualify — but their EFFECTIVE host numbers are 1.0-1.8: each
+  pair is carried overwhelmingly by one frequent phone (velar + stop by k; voiced + fricative by v or z …).
+- **So the present design is unbalanced for every consonant feature pair**: the anchor has seen each consonant
+  combination mostly through one dominant host — the situation that produced the emphatic result (13.7), now
+  shown to be the rule, not the exception. This is the concrete content of "few languages chosen for phonetic
+  representativeness": the selection must deliver, for each pair of consonant feature values, at least two
+  hosts of comparable weight in two languages (12.1 / 13.8-13.9), and until then any consonant composition test
+  needs HOST-BALANCED SAMPLING in training (the `I9-bal` arm generalised) or it measures the dominant host.
+- Practical consequences for stage 2: a consonant hold-out among ɡ, b, d (stops: the fast-segment case of 13.0
+  point 4) with balanced sampling of the remaining hosts of each of its pairs; the phone is too frequent to drop
+  rows (it occurs in most utterances) — its frames are MASKED from the loss instead, which needs the alignment
+  that M7 and the instruments also need; the vowel candidates (nasal ã; the Yoruba tone-marked vowels, which
+  hold out a vowel × tone cell) are the cheap first cases because their pairs are genuinely balanced.
