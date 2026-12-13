@@ -504,6 +504,14 @@ checkpoints stop within 0.4 s of each other, at most 3 of 146 at the cap each; t
 **What does not follow.** One run, one panel, one seed; a mean of three points 1,000 steps apart is far coarser
 than the EMA's window; nothing here separates the encoder from the backbone (that is 14.2's three mixes).
 
+### 14.2c Observation: G1's stop frame partly follows the seed (13 December; `reviews/20261213_release/STOP_FRAMES.md`)
+MEASURED on VERIFIED generations: 32 % of G1-EMA's normally stopped generations of the parent-language panel end at
+a frame shared by five or more sentences of the same seed (G0 13 %, Mixed23 5 %, same sentences); those carry a
+median 1.7 s of trailing non-speech against 0.9 s; the shared frames differ between seeds. The count at the cap
+alone did not see this. **Consequence for item 3 (stopping) and item 4 (gates): a stop gate reports three numbers
+per seed — generations at the cap, trailing non-speech after a normal stop against real recordings, and the share
+of generations at a seed-shared frame.** The threshold calibration (pre-registration owed) is read on all three.
+
 ### 14.3 Block E1: does a learning-rate cool-down make the averaged weights stop like the raw ones? (PRE-REGISTERED 2026-12-13, before the formal readout of 14.1 and before any arm exists; NOT queued until reviewed)
 **REFUSED AS WRITTEN by the independent review (`reviews/20261213_e1/NEON.md`, 13 December; nothing of it was
 queued):** the cosine to a tenth lowers the learning-rate integral by about 45 % and cools both parameter groups,
