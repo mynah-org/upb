@@ -159,6 +159,41 @@ The stage and the estimate are fixed where they are reviewed — in the queue sp
 - Queue records of cycle-runner entries say `artifact_state: UNVERIFIED`: they carry no `expect` specification.
   Read the result files; a PASS in the queue is not the evidence.
 
+## Reading a block: the runbook (from "the marker exists" to "the verdict is recorded"; added 13 December after the cold-start tests)
+For a block queued with tag `T` (the queue ids are `SA-T-…`; the tag is the `tag` field of its specification):
+1. **Marker**: worker 1, `~/upb-runtime/exp/nc1/logs/T.DONE` or `T.FAILED` (written by the block's readout chain,
+   tmux session `upb-T-readout`; its log: `logs/readout_T_<time>.log`; its notes: `logs/T_notes_<time>.txt`).
+   `DONE` = every entry passed and every expected file exists — a statement about files, not a result. `FAILED`:
+   read the reasons in the file, repair (score the missing panel with `standalone/run_score.sh GEN_DIR ARM 2`, or
+   fetch it), start the chain again with the same command line (`ps` shows it while it runs; the commands used on
+   13 December are in `STATE.md`'s checklist and the chains' logs).
+2. **Audit first** (on the worker that ran the entries; from an export of `main` if the worker's checkout is older):
+   `python3 experiments/nc1/audit_entries.py ~/upb-runtime/audit/audit_T_<time>.json <SINCE_UTC> SA-T-` — pass the
+   block's prefix: the default prefixes cover only the queues of the morning of 13 December. `<SINCE_UTC>`: the day
+   the block was queued, e.g. `2026-12-13T06:50:00+00:00`. Use a generation or a training only if its entry is
+   VERIFIED. Entries of derived weights that were removed after generation (the strength sweeps) are UNVERIFIED by
+   design: say so wherever their numbers are used. For raw / EMA pairs also `experiments/nc1/audit_pairs.py`.
+3. **Tables**: worker 1, `~/upb-runtime/exp/nc1/tables/T_<panel>_<time>.json` (`zx`, `sx`, `hx`, `qx`: per system the
+   counts `target_read`, `target_scored`, `marked`, `decoded_identity`, `marked_and_identity`, the twin counts);
+   the newest `<time>` is the run to read (an earlier one may predate a restart); parent-language recognition:
+   `~/upb-runtime/exp/nc1/<ARM>/preserve/recognition.json`; French: `<ARM>/<ARM>_frNNNN_preserve/recognition.json`.
+   A tag may have been used by an EARLIER cycle (tables of `c1_*` dated 12 December belong to another block): go by
+   the date in the file name.
+4. **Gated verdicts** (joint capabilities): `python3 experiments/nc1/verdicts.py PLAN.json OUT.json zx=TABLE.json`,
+   with the control row the block names merged into the table when the block says so (`docs/SUPERVISED_TRACK.md`
+   16.1 shows the merge). Paired tests: `paired_weights.py` (Kabyle tokens), `paired_recognition.py` (recognition,
+   sentences as units; it needs STIT on the path: `PYTHONPATH=~/upb-runtime/stit/current/src`).
+5. **Rules**: ONLY the block's own section in `docs/SUPERVISED_TRACK.md` or `docs/NEXT_CYCLE.md` (gates first, then
+   outcomes in their written order). A gate that fails is reported as failing; a re-based gate is a second verdict
+   with its label, never a replacement.
+6. **Record**, in this order: the reading under the block's section (a dated subsection with the table, the verdict
+   by the rules, what it does not show); the hypothesis row it touches in `PLAN.md` section 2 and the branch of
+   section 3 that follows; `FINDINGS.md` when something becomes established or is corrected; the checklist line in
+   `STATE.md`. Copy the tables the reading quotes into the block's review directory. Then have the reading
+   reviewed (`docs/agent-workflow.md`) before the next block is pre-registered from it.
+A worked example of all six steps: block C1, `docs/NEXT_CYCLE.md` ("two-seed reading", "FOUR-SEED READING") with
+`reviews/20261213_c1_gate/` and `reviews/20261213_c1_four_seed/`.
+
 ## Keeper (restart of the queue worker without the development machine)
 **Status since 13 December 2026: LIVE on both workers** (cron line `*/10 * * * * /bin/bash $HOME/upb/standalone/keeper_cron.sh # upb-keeper-standalone`, the path written out in each crontab). Switching between dry run and live = adding or removing `--dry-run` after the script name in that line (keep a copy of the crontab first). What to check after a restart, and the sign of each failure: `reviews/20261213_keeper/ROUND5_LIVE_SWITCH.md` section 3; what was observed at the first restarts and after a reboot: `reviews/20261213_keeper/RECONCILIATION.md`, last section; recovery after a reboot, step by step, as done on 13 December: `STATE.md`, incident section (run `experiments/r9/qrecover.py QUEUE REASON`, move a partial training directory aside, move the stale `heartbeat.json` aside; the keeper's next round starts the worker).
 `standalone/keeper.py` (rules in its header; reviews `reviews/20261213_keeper/`) starts the queue worker again when
