@@ -1522,3 +1522,25 @@ conditioning — the tests the review lists (the encoder of one seed on the back
 already exist, `CHIM-bb*-enc*`, readout 26; the modifier swept at the encoder output). No encoder variant is
 motivated by these phenomena as things stand. Limits: one linear reader, about 200 sentences, mean shifts; an
 upper bound on linear recoverability, not what the backbone uses; raw weights.
+
+### 36.1 CORRECTION of section 36's "Consequence", written an hour later (the table and the four observations stand)
+Section 36 concluded that the loss of the base "is to be looked for in the backbone" and cited swap arms as tests
+still to be read. That is WRONG on both counts: those swaps were read in **section 28.4**, and they say the
+opposite. The encoder of seed 2 on the backbone of seed 1 or 3 reproduces seed 2's loss (decoded z 37 and 32 of
+150, against 41 as trained), and seed 2's backbone with the encoder of seed 1 gives 117; and at strength 0.8 seed
+2's base comes back (108; section 28.5). **The loss is carried by seed 2's ENCODER — a causal result that stands.**
+What section 36 adds is narrower than it claimed: the linear measures of probe P2 — recoverability of the base
+with the shared modifier direction removed, and the mean shift of the held-out segment — do NOT see what makes
+seed 2's encoder different. They are equal across seeds; the difference that matters on audio is in something
+they do not capture. Candidates, none tested: how far the marked token sits along the modifier direction in the
+units the backbone responds to (the strength result of 28.5 points there; the reader's own crossing point is NOT
+that quantity — seed 2 crosses it later, not earlier), token-to-token variation hidden by means, or a non-linear
+use of the conditioning. The independent review of Track C (`reviews/20261213_trackc/NEON.md`) ranked the backbone
+first as the place of the base loss; it was not given section 28.4, and on that point it is REJECTED WITH
+EVIDENCE (its other points — the wrong quantity of the first probe, the weakness of variant V1, the plain holdout
+as the next experiment — do not depend on it). Expectation (a) of the probe is therefore re-read: "the encoder
+delivers the base to a linear reader" HELD; "so the loss is downstream of the encoder" does NOT follow and is
+withdrawn. **What stands for the track:** seed 2's encoder causes the loss; a linear probe cannot tell why; the
+next informative measurement on existing files is on the OUTPUT vectors themselves across seeds (norms and the
+component along the modifier direction per token, against the strength at which each seed's base returns), not
+another encoder architecture.
