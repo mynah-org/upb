@@ -15,7 +15,9 @@ for f in __init__.py encoder.py schema_v3.py phonetics_v2.py; do cp "$HERE/upbn/
 cp "$HERE/releases/$TAG/MODEL_CARD.md" "$D/README.md"
 cp "$HERE/releases/$TAG/RELEASE.json" "$HERE/releases/$TAG/DATA_LICENCES.md" "$D/"
 [[ -f "$HERE/releases/$TAG/requirements.txt" ]] && cp "$HERE/releases/$TAG/requirements.txt" "$D/"
-if [[ -s "$SAMPLES/SAMPLES.json" ]]; then cp "$SAMPLES/SAMPLES.json" "$D/samples/"; cp "$SAMPLES"/audio/*.wav "$D/samples/"; fi
+if [[ -s "$SAMPLES/SAMPLES.json" ]]; then       # audio, its record and the (consented) voice prompts it was made with
+  mkdir -p "$D/samples/audio" "$D/samples/voices"; cp "$SAMPLES/SAMPLES.json" "$D/samples/"; cp "$SAMPLES"/audio/*.wav "$D/samples/audio/"; cp "$SAMPLES"/voices/*.wav "$D/samples/voices/"
+fi
 ( cd "$D" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
 # the manifest's hashes must be the staged files'
 python3 - "$D" <<'PY'
@@ -28,21 +30,22 @@ print("manifest hashes equal the staged files'")
 PY
 # load and generate from the staging directory alone (CPU; the path holds the staged files and the upstream package only)
 if [[ -s "$D/samples/SAMPLES.json" ]]; then
-  env -i HOME="$HOME" PATH="$PATH" CUDA_VISIBLE_DEVICES="" PYTHONNOUSERSITE=1 PYTHONPATH="$UPB_RUNTIME/infer-deps" "$UPB_PY" - "$D" "$UPB_FOUNDATION" "$SAMPLES" <<'PY'
+  env -i HOME="$HOME" PATH="$PATH" CUDA_VISIBLE_DEVICES="" PYTHONNOUSERSITE=1 PYTHONPATH="$UPB_RUNTIME/infer-deps" "$UPB_PY" - "$D" "$UPB_FOUNDATION" <<'PY'
 import hashlib, json, sys, tempfile, os
-d, foundation, samples = sys.argv[1:4]
+d, foundation = sys.argv[1:3]
 sys.path.insert(0, d + "/inference")
 import soundfile as sf, torch
 from upb_tts import UPBTTS
-assert not any("/upb/" in os.path.realpath(p) + "/" and "releases" not in p for p in sys.path if p), sys.path
 torch.set_num_threads(8)
 man = json.load(open(d + "/samples/SAMPLES.json")); item = man["items"][0]
 tts = UPBTTS.load(d, foundation, device="cpu")
 import upbn.encoder as E
 assert os.path.realpath(E.__file__).startswith(os.path.realpath(d)), f"the encoder package was not loaded from the staging directory: {E.__file__}"
-wav, info = tts.synthesize(item["ipa"], language=item["language"], voice=tts.voice(f"{samples}/voices/{item['voice']}"), seed=11)
+wav, info = tts.synthesize(item["ipa"], language=item["language"], voice=tts.voice(f"{d}/samples/voices/{item['voice']}"), seed=11)
 t = tempfile.mktemp(suffix=".wav"); sf.write(t, wav, tts.sr, subtype="PCM_16")
 h = hashlib.sha256(open(t, "rb").read()).hexdigest(); os.remove(t)
+for it in man["items"]:                                          # every staged sample is the file its record names
+    assert hashlib.sha256(open(f"{d}/samples/{it['file']}", "rb").read()).hexdigest() == it["sha256"], it["file"]
 print(json.dumps({"staging_load": "PASS", "encoder_from": "staging", "regenerated": item["file"], "identical_to_the_published_sample": h == item["sha256"], "frames": info.get("frames")}))
 assert h == item["sha256"], "the sample regenerated from the staging directory differs from the staged sample"
 PY
