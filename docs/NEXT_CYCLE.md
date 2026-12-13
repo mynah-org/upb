@@ -312,6 +312,36 @@ Prediction: the four seeds agree within 25 tokens on held-out zˤ joint, and non
 of 150 in all four). Workers: `PXZS1` ran on worker 1, the other three on worker 2 (same machine model and
 software stack; anchor, manifests and panels hash-equal) — stated as a limit, not corrected for.
 
+### Block C1 — two-seed reading as registered (13 December, tables `c1_*_20261213T123131Z.json` on worker 1; chain `c1.DONE`: every entry passed; RAW weights, exploratory decode; entries VERIFIED by the execution audit of 12:28 UTC)
+| at strength 1, 2,000 steps | `PXZS1` | `PXZS2` | parent | real |
+|---|---|---|---|---|
+| held-out zˤ: marked / decoded z / JOINT (of 150, all scored) | 96 / 115 / **70** | 109 / 112 / **81** | 38 / 116 / 31 | 139 / 130 / 121 |
+| plain z: judged marked / kept (of 24) | 0 / 23 | 0 / 24 | 5 / 18 | 1 / 24 |
+| held-out sˤ: marked / JOINT (of 57) | 21 / **19** | 23 / **22** | 8 / 8 | 44 / 39 |
+| plain s: judged marked / kept (of 45) | 1 / 37 | 1 / **33** | 6 / 35 | 1 / 40 |
+| seen q judged marked (of 109) · plain k judged q (of 16) | 64 · 0 | 78 · 0 | — | — |
+| zˤ-panel generations at the cap (of 146) | 0 | 5 | — | — |
+| lane effect L (zˤ marked at strength 1 − at 0) | 96 − 5 = 91 | 109 − 5 = 104 | — | — |
+| zˤ joint at strengths 0 / 0.5 / 0.75 / 1.25 / 1.5 | 5 / 15 / 39 / 77 / 30 | 5 / 22 / 50 / 36 / 10 | — | — |
+| zˤ joint at 1,000 steps · on EMA at 2,000 | 63 · 78 | 71 · 83 | — | — |
+Rows removed by the exclusion: 1,218 (training record). Coverage: every target and twin scored.
+**Outcome by the registered rules: NOT READABLE.** Gate G2 fails in `PXZS2`: plain s decoded s 33 of 45 against the
+registered minimum of 36. Every other gate passes in both seeds (G0, G1: 0 and 5 at the cap against 8; plain z; the
+seen q, G3). The gate is not weakened and the outcome is not changed. For the record of what the failing gate is:
+the untrained PARENT itself keeps 35 of 45 on this panel (real recordings 40), so the bar of 36 sits above the
+level the arms start from — it was written from the plan's values, not from the parent's measurement.
+**Stated beside it, deciding nothing**: the counts meet every threshold of outcome A — held-out zˤ joint mean 75.5
+(≥ 60), neither seed under 45, L 91 and 104 (≥ 60), held-out sˤ joint mean 20.5 (≥ 20); both seeds keep the base
+(decoded z 115 and 112; no seed loses it, unlike twin seed 2), with intact plain-z twins. Above strength 1 the base
+is lost (joint 30 and 10 at 1.5). Predictions: (i) wrong on G2; (ii) marking in the predicted band in seed 1 and
+above it in seed 2, base kept ≥ 110 in both: right; (iii) sˤ joint predicted 8-18: exceeded; (iv) outcome C2
+predicted: not the outcome; (v) strength 1.5 predicted to add marking with the base kept: WRONG (the base is lost);
+(vi) L ≥ 40: right.
+**The four-seed verdict** (the block's standing verdict by the amendment) is not read yet: `PXZS3` / `PXZS4` are
+being scored (chain `upb-c1b-readout`). Whether and how gate G2's plain-s bar may be re-based on the parent's
+measured level is put to the scientific reviewer BEFORE those tables are opened; until its answer is reconciled the
+registered gate stands.
+
 ## Block C1-F — the plain joint holdout with the FLAT encoder (PRE-REGISTERED 13 December, before any outcome of block C1 is read; nothing of it exists)
 **Why now.** Block C1's written follow-ups name "the same holdout with the flat encoder under plain supervision"
 for outcome A, for outcome C1 (swept) and for a four-seed C2 of cause (a): it is the comparator that says whether
