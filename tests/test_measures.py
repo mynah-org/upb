@@ -81,3 +81,41 @@ def test_m4_flags_largest_speaker_overlap_and_hard_sound_count():
     assert "panel speakers present in training" in rec["flags"]
     assert rec["hard_sound_tokens"]["q"] == 2
 
+
+def test_m2b_energy_primary_and_class_margins():
+    m = load("m2b_forensics")
+    manifest = [
+        {"system": "G1-EMA", "item": "a", "language": "cs", "ipa": "a b", "hit_cap": True, "stratum": "parent"},
+        {"system": "G1-EMA", "item": "b", "language": "cs", "ipa": "a b", "hit_cap": True, "stratum": "parent"},
+        {"system": "G1-EMA", "item": "c", "language": "cs", "ipa": "a b", "hit_cap": True, "stratum": "parent"},
+    ]
+    observations = [
+        {"system": "G1-EMA", "item": "a", "measure": "duration_s", "value": 10.0},
+        {"system": "G1-EMA", "item": "a", "measure": "trail_s_est", "value": 3.0},
+        {"system": "G1-EMA", "item": "b", "measure": "duration_s", "value": 10.0},
+        {"system": "G1-EMA", "item": "b", "measure": "trail_s_est", "value": 0.4},
+        {"system": "G1-EMA", "item": "c", "measure": "duration_s", "value": 10.0},
+        {"system": "G1-EMA", "item": "c", "measure": "trail_s_est", "value": 0.5},
+    ]
+    recognition = [
+        {"system": "G1-EMA", "item": "b", "status": "MEASURED", "phones": ["a", "b", "x"],
+         "times": [[0.0, 0.1], [0.2, 0.3], [8.8, 9.0]]},
+        {"system": "G1-EMA", "item": "c", "status": "MEASURED", "phones": ["a"],
+         "times": [[0.0, 0.1]]},
+    ]
+    validity = {"G1-EMA": {"valid_languages": {"cs": True}}}
+    out = m.analyse(manifest, observations, recognition, validity,
+                    segmenter=lambda _: ["a", "b"])
+    row = out["strata"]["parent"]["G1-EMA"]
+    assert row["tail_primary"]["at_least_2s"] == 1
+    assert row["class_counts"]["SILENT TAIL"] == 1
+    assert row["class_counts"]["BABBLE"] == 1
+    assert row["class_counts"]["STALL"] == 1
+
+
+def test_m2b_self_check_refuses_a_non_discriminating_class_table():
+    m = load("m2b_forensics")
+    check = m._self_check([{"class": "SILENT TAIL"}] * 10, "STOP HEAD / INFERENCE RATE BOUND")
+    assert not check["accepted"]
+    assert "cannot discriminate" in check["reasons"][0]
+
