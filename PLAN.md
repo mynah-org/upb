@@ -1105,3 +1105,15 @@ amended geodesic test gives a fraction of 0.30 or less; or `I9` does not beat `I
 (870-900 Hz); or it keeps sibilance only by under-marking; or it harms the trained emphatics. If `I9-bal` alone
 repairs the held-out phone, the lesson is BALANCE OF HOSTS IN THE DESIGN — a data principle for the selection of
 12.1 / 13.8, cheaper than any objective.
+
+### 13.10 A first signal-measure look at the codec and fast contrasts (`reviews/20261213_research/codec_fast.py`; REAL Kabyle tokens, raw against the round-tripped audio left by measure M1; EXPLORATORY: crude 80 ms measures, weak for stops even on raw speech)
+How well one signal measure separates two sounds (area under the curve; raw → after the codec): k against q,
+spectral centre 0.69 → 0.72; t against k, 0.60 → 0.58; s against z, low-frequency share 0.84 → 0.86; s against ð,
+high-frequency share 0.95 → 0.96; z against ð 0.90 → 0.90; χ against ʁ 0.90 → 0.90; ħ against ʕ 0.88 → 0.87; zˤ
+against z 0.62 → 0.65; t against tˤ 0.62 → 0.61. **No contrast loses separability through the codec by these
+measures.** The collapse of the ordinary recogniser on round-tripped q (0.86 → 0.30, measure M1) is therefore a
+fragility of that recogniser on codec audio, not evidence that the codec destroys the contrast; M1's
+provisional "ceiling for q" (probe, −13 %) is not supported by the signal. What this does NOT show: that stops
+are well preserved — the measures barely separate stops on RAW speech (0.60-0.69), so they cannot see a loss;
+burst-level measures (release spectrum in 10-20 ms windows, voice-onset lag) are owed before the codec question
+of 13.5's rule 1 is closed either way.
