@@ -66,7 +66,7 @@ All quality figures are from automatic measures (one phone recogniser, calibrate
 <li>{V} <b>Composition of an unseen sound is NOT established.</b> A held-out emphatic is <i>marked</i> reliably by the hybrid encoder (three seeds), but with the base consonant required the result splits by seed (80 / 25 / 65 of 150); a held-out new place (q) is not composed at all. The earlier headline "the hybrid encoder composes a held-out segment" is superseded.</li>
 <li>{V} <b>Raw and averaged (EMA) weights behave oppositely in the anchor and in its continuations</b>: G1's EMA stops better than its raw weights; in every plain acquisition arm the EMA stops later. The weights to fork from and to ship in the next generation are therefore undecided.</li>
 <li>{P} The loss of the base consonant in one seed sits in that seed's <b>encoder</b> (swap diagnostic), while the base stays linearly recoverable in every encoder: the failure is in how the backbone reads the encoder, not in missing information.</li>
-<li>Independent reviews changed the course five times in two days (section 10): two experiment designs refused before running, one mechanism reading reversed, the release held for licences and overclaims, real defects found in the loader and in the audit tool.</li>
+<li>Independent reviews changed the course repeatedly in two days (section 10): two experiment designs refused before running, one mechanism reading reversed, the release held for licences and overclaims, real defects found in the loader and in the audit tool.</li>
 <li>{N} Four seeds of a plain holdout (does plain supervision compose?), the Kabyle and French learning curves to 4,000 steps, a fully plain sequential chain, and the formal raw / EMA reading are queued or running on the two workers.</li>
 </ol></div>
 
@@ -127,14 +127,14 @@ All quality figures are from automatic measures (one phone recogniser, calibrate
 <h2>5. Track S: supervised incremental acquisition</h2>
 {fig_z}{fig_q}
 {table(["finding", "evidence", "status"], [
- ["Plain supervision (no twin term) acquires the Kabyle emphatics when they are in the data; 2,000 steps beat 1,000", "zˤ marked 121 / 111 of 150, marked with base z 108 / 92 (real 121); sˤ marked 26 / 27 of 57, with base 23 / 22; two seeds", V],
+ ["Plain supervision (no twin term) acquires the Kabyle emphatics when they are in the data; 2,000 steps beat 1,000", "zˤ marked 121 / 111 of 150, marked with base z 108 / 92 (real 121; the registered bar of 100 is met in ONE seed, and the second seed fails the plain-k twin minimum, 44 of 73 against 45); sˤ marked 26 / 27 of 57, with base 23 / 22; two seeds", V],
  ["A new place of articulation (q) is acquired only partly", "judged q: 27 / 29 of 109 at 1,000 steps, 58 / 58 at 2,000 (parent 10, real speech 108)", V],
  ["Parent languages keep their error; stopping regresses after every continuation", "no evaluated language worse by more than 0.05 in any arm read; more generations at the cap", V],
  ["French, one hour: acquired at 500 steps, WORSE at 1,000", "error 0.135–0.146 at 500 steps (floor 0.178; 0.37 without French speech); all four one-hour arms worse at 1,000", V],
  ["Coverage-based selection of the training hour", "25 % more phone contexts at equal hours on CPU; the model-side advantage did not replicate on the second seed", R + " (as a shown advantage; not as 'no effect')"],
  ["A weight merge of two single-capability arms", "not a consolidation (diagnostic)", R],
  ["Kabyle learning curve to 4,000 steps, two seeds; fully plain sequential chain", "running", N],
- ["French at three hours to 4,000 steps, two seeds (decides the step count of G2 by a five-row rule fixed in advance)", "queued", N]])}
+ ["French at three hours to 4,000 steps, two seeds (decides the step count of G2 by a five-row rule fixed in advance)", "running (one seed per worker) after a failed first dispatch", N]])}
 <p><b>Direction of G2</b> (not started): one consolidated run from the immutable G1 anchor on verified Kabyle and French data with replay of the seven languages and the plain objective. It needs first: the fork and export weights decided (raw / EMA), a stop gate with three numbers per seed (at the cap, trailing non-speech, share at a seed-shared frame), the French curve's verdict on the admissible number of steps, and promotion gates written before the run.</p>
 
 <h2>6. Track C: compositional phonetic transfer</h2>
@@ -169,7 +169,8 @@ The same observations run on real recordings (they gave the 0.65 s reference) an
  ["release packaging (implementation reviewer)", "loader generated unknown IPA symbols silently, accepted empty text and too-short voice prompts, defaulted to a device that fails on CPU", "fixed and tested; staging fails closed and runs the shipped command line"],
  ["execution audit, two rounds (implementation reviewer)", "a check named but not enforced, a class that could never occur, no controls for trainings", "closed with negative controls"],
  ["night blocks, pre-queue (scientific reviewer)", "a decision table that approved a failing branch; an asymmetric rule that would keep a passing subset of seeds", "rules amended before anything was queued"],
- ["trainer revision 7 (several rounds)", "remaining leaks in the feature-equality exclusion", "NOT deployed; pinned to no stage"]])}
+ ["trainer revision 7 (several rounds)", "remaining leaks in the feature-equality exclusion", "NOT deployed; pinned to no stage"],
+ ["whole-project research and engineering review (third independent reviewer, 13 December)", "the budget guard counted an unreadable peer history as empty; the French curve's queue specification passed literal paths; the threshold replay did not account for every trace; a paired margin could pass on duplicated observations; one claim of the findings ledger was stronger than its numbers; resume, empty-pool and receipt-boundary gaps in the trainer and the data builder; no expected roster behind coverage figures", "confirmed against the live workers: the French curve HAD failed at dispatch (failed closed, re-run started); budget read live (94.5 of 140 GPU-hours) and the guard fixed; replay re-run with per-item accounting (numbers unchanged); paired bound fixed in STIT; the claim corrected; rosters, identity fixtures and trainer invariants owed and listed"]])}
 <p class="small">Two reviewer channels are used, interchangeably provided: one for scientific decisions and release gates, one (read-only, enforced by configuration) for implementation reviews. Each review is stored with its prompt and a reconciliation that classifies every finding.</p>
 
 <h2>11. Verified, preliminary, rejected, pending — at a glance</h2>
