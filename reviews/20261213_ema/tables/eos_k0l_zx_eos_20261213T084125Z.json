@@ -1,0 +1,99 @@
+{
+ "schema": "upb-eos-trace-summary/1",
+ "frame_s": 0.08,
+ "stop_threshold_of_the_generation": -1.0,
+ "systems": {
+  "K0L": {
+   "generations": 146,
+   "at_cap": 0,
+   "speech_logit": -11.8118,
+   "after_mean_logit": -7.1079,
+   "after_max_logit": -4.5164,
+   "trailing_s_by_frames": 1.103,
+   "sweep": {
+    "-1.0": {
+     "would_stop_early": 0,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 1.103
+    },
+    "-2.0": {
+     "would_stop_early": 0,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.9918
+    },
+    "-3.0": {
+     "would_stop_early": 0,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.8882
+    },
+    "-4.0": {
+     "would_stop_early": 0,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.7737
+    },
+    "-5.0": {
+     "would_stop_early": 1,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.6334
+    },
+    "-6.0": {
+     "would_stop_early": 3,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.4968
+    },
+    "-8.0": {
+     "would_stop_early": 22,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.2587
+    }
+   },
+   "traces_without_an_observation": 0
+  },
+  "K0L-EMA": {
+   "generations": 146,
+   "at_cap": 11,
+   "speech_logit": -11.7923,
+   "after_mean_logit": -7.9061,
+   "after_max_logit": -6.0632,
+   "trailing_s_by_frames": 1.6575,
+   "sweep": {
+    "-1.0": {
+     "would_stop_early": 0,
+     "still_at_cap": 11,
+     "trailing_s_of_the_others": 1.6575
+    },
+    "-2.0": {
+     "would_stop_early": 0,
+     "still_at_cap": 11,
+     "trailing_s_of_the_others": 1.5479
+    },
+    "-3.0": {
+     "would_stop_early": 0,
+     "still_at_cap": 4,
+     "trailing_s_of_the_others": 1.5482
+    },
+    "-4.0": {
+     "would_stop_early": 0,
+     "still_at_cap": 2,
+     "trailing_s_of_the_others": 1.4072
+    },
+    "-5.0": {
+     "would_stop_early": 3,
+     "still_at_cap": 1,
+     "trailing_s_of_the_others": 1.2028
+    },
+    "-6.0": {
+     "would_stop_early": 4,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.9025
+    },
+    "-8.0": {
+     "would_stop_early": 21,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.4378
+    }
+   },
+   "traces_without_an_observation": 0
+  }
+ }
+}
