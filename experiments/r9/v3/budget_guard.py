@@ -38,6 +38,8 @@ def hours(queue_path, prefixes, now, open_end=None):
     open_end = open_end or now
     try:
         q = json.load(open(queue_path))
+        if not isinstance(q, list):
+            return None, {}, []                              # an object or a string is not a queue, and NOT zero hours
         for e in q:
             if not isinstance(e, dict) or not str(e.get("id", "")).startswith(prefixes):
                 continue
@@ -110,7 +112,10 @@ def main(argv, ceiling_file=None):
             odd_all[qp] = odd
         used += h
     bad_authorisation = bool(authorisation) and "ceiling_h" not in authorisation      # the file exists and is not a valid authorisation
-    ok = bool(queues) and not unreadable and not bad_authorisation and used + estimate <= ceiling
+    import math
+    sane_estimate = math.isfinite(estimate) and estimate >= 0   # a negative or non-finite estimate would lower or disable the test
+    # an entry that started, did not finish and is not RUNNING ran for an unknown time: refuse until a person resolves it
+    ok = bool(queues) and not unreadable and not bad_authorisation and not odd_all and sane_estimate and used + estimate <= ceiling
     res = {"schema": "upb-budget-guard/1", "status": "COMPLETE" if ok else "FAILED", "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
            "ceiling_h": ceiling, "ceiling_h_on_command": command_ceiling, "authorisation": authorisation, "peer_margin_h": margin, "used_h": round(used, 3), "stage_estimate_h": estimate, "remaining_after_stage_h": round(ceiling - used - estimate, 3),
            "queues": per, "unreadable": unreadable, "stale_peer_snapshots_charged_h": stale, "started_without_finish": odd_all, "prefixes": list(prefixes)}
