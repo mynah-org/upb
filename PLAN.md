@@ -1207,7 +1207,7 @@ transfer.** One quantity, the salience of a feature in the input, buys generalis
 single fixed-norm vector, pays for it with the base's share (the cliff). 13.7's conclusion is refined, not
 reversed: the backbone decides, and it follows a feature onto a new host only when the input makes that feature
 impossible to ignore.
-**R1 — the whole replay pool (EXPLORATORY, 24 Swahili generations per arm).** Swahili phone error: anchor 0.211; the
+**R1 — CORRECTED by the main agent's independent, PAIRED reading (13.16): the paragraph below compared unpaired pooled means and overstated the effect; read it as superseded.** **R1 — the whole replay pool (EXPLORATORY, 24 Swahili generations per arm).** Swahili phone error: anchor 0.211; the
 capped-replay chain 0.220 and 0.252 (two seeds, 4,000 steps); whole pool `RM1` 0.213, `RM2` 0.214 — at the
 anchor's level in both seeds, with acquisition unchanged (zˤ marked-and-z 119 and 112 of 150; q 120 and 119 of
 434). The Swahili loss shrinks to nothing when the replay pool is not capped. To verify before it is stated as a
@@ -1325,3 +1325,22 @@ and two seeds.
   (70-86 against 62-85), so a pass on one anchor supports "this interface, on this anchor" and nothing more
   general. The cost is kept low for now and the LIMIT is recorded: no claim about the interface as such before a
   second anchor (stage 2), and the control it is compared with must then also have two anchors.
+
+### 13.16 Two independent readings compared (the main agent's: branch `readouts-20261214`, `reviews/20261214_readouts/`; the reviewer's: 13.13-13.15) — and the recommendation as it stands at the handover
+| block | main agent (registered rule, paired) | reviewer (tables, weights, signal measures) | where they stand |
+|---|---|---|---|
+| C1-F | registered verdict NOT READABLE (one seed's plain-s gate: 35 of 45 against 36); literal exploratory reading FLAT DOES NOT (15 and 21 of 150); "weakens 'the flat composes', not an architecture-level result"; extensions and re-scoring still to read | flat does not transfer in four seeds, hybrid does in six on two parents; flat realises the feature on trained hosts only (audio); three geometric properties separate the encoders | AGREE on the direction. The main agent is right that the registered verdict is NOT READABLE and that two seeds on one parent is not an architecture result; the reviewer's four-plus-six seeds, weights and audio are EXPLORATORY evidence beyond the registered rule. Status: flat does not compose here — exploratory, consistent across ten seeds, registered gate unread |
+| R1 | literal verdict FAIL on the Swahili clause: whole against capped pool −0.039 [−0.101, +0.023] and −0.048 [−0.105, +0.009] (paired; the required improvement of 0.025 is not shown); against the anchor the cost REMAINS +0.047 and +0.035; acquisition and the other languages unchanged | "the loss shrinks to nothing" from unpaired pooled means (0.213 / 0.214 against 0.211) | THE MAIN AGENT IS RIGHT AND THE REVIEWER WAS WRONG: the paired reading is the registered one, and by it the whole pool does not demonstrably repair Swahili and a cost against the anchor remains. R1: INCONCLUSIVE on the pool, the Swahili cost stands |
+| ZS1 | not yet scored | predictions registered (13.8-13.9, 13.12) | pending; the main agent reads it first, alone |
+What the comparison says about the handover: on R1 the main agent applied the registered paired rule and
+contradicted the reviewer's quicker reading — correctly. That is the behaviour the project needs from it.
+**Recommendation at the handover (nothing is queued; no training without the owner's GO).** (1) The main agent
+finishes its readings (C1 extensions, ZS1 with the registered predictions, the calibrated re-score) and writes
+its own summary. (2) Generation only, after pre-registration and the scientific reviewer's review: the dose
+sweep in the flat arms (13.15, joint read-out of 13.14), the amended geodesic test (13.9), the voicing
+transplant (final cold start). (3) Then the training proposal to the owner: the interface with separately
+normalised, geometrically separated feature-group channels — stage 1 on one anchor, limit recorded — with
+`I9-bal` / `I9` after it on the same parent. If (2) contradicts this order (a large aligned displacement
+ignored by the backbone; the cliff at constant base norm), the backbone-side arms go first. (4) R1 leaves the
+Swahili cost unexplained: the confusion split by measured realisation, and `C-0`, remain the way to decide —
+with the owner's GO for `C-0`.

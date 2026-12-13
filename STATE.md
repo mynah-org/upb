@@ -7,6 +7,20 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## HANDOVER of 13 December 2026, night — the MAIN AGENT of this project is now Codex (`docs/agent-workflow.md`, "Permanent arrangement")
+Scientific AND operational responsibility passed to it tonight, after a cold start on a clean clone and a first
+independent reading in which it applied a registered paired rule and corrected the outgoing reviewer (`PLAN.md`
+13.16). Its scientific reviewer and co-investigator is Neon (effort high); an outside audit is optional for the
+hardest questions. What it inherits, in one paragraph: the mission of `PLAN.md` section 0; the position of 13.0 and
+13.13-13.16 (the backbone decides; a feature reached an unseen host only where the interface made it large,
+host-invariant and orthogonal to the base; identifiability and balance of hosts are open; nothing is known about
+features inside fast segments); three generation-only tests to pre-register and have reviewed (dose sweep, geodesic,
+voicing transplant); one training proposal to bring to the owner afterwards (the separated-channel interface, then
+`I9-bal` / `I9`); the interrupted work orders in `reviews/20261213_handover/`; the release samples being remade.
+What it may not do alone: any training, deployment, upload or budget change; changing section 0; re-basing a rule
+after seeing its table. Running tonight under its name: the independent readings (branch `readouts-20261214`,
+local) and the release samples (work order in `reviews/20261213_handover/`). Both queues are empty.
+
 ## START HERE (any agent; the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks) → this file → `PLAN.md` → `docs/PINS.md`.
    **If you are the agent taking over the research (from 14 December): read `PLAN.md` section 0 (the mission), then section 13 (the agenda: what was measured, the diagnosis, the ideas, the staged tests and their falsification rules), then 10.2 + 12.3 (branch tables) and `reviews/20261214_measures/EVALUATION.md` (what went wrong in the first measures run and the two standing self-check rules). The interrupted work orders to resume are in `reviews/20261213_handover/`.**
