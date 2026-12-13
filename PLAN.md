@@ -516,6 +516,7 @@ MEASURED except the Kabyle probes of derived arms.
 | 11 | 9.1 L0 → L1 → L2 | N supported at L1 or L2 | decaying rate and a recorded averaging window in every later recipe; the from-scratch stop test's prior moves to its third arm |
 | 12 | R23 (9.3) — a REFERENCE measurement, optional | the many-language line is ahead on a dimension | record it as the ceiling for that dimension in the four-verdict table; it sets how far the universal backbone has to go and never becomes the architecture (section 0, point 1) |
 | 13 | anything not in this table, any gate that fails, any result that contradicts a row's premise | — | stop that branch, write what was found, ask for a scientific review; never re-base a rule after seeing its table |
+**13 December, late — first results against this table** (`reviews/20261214_measures/EVALUATION.md`): rows 3-4 NOT triggered (measure M2 invalid as run; M2b owed); row 1 applies to q provisionally; rows 5-6 not triggered (M3 uninformative). The sˤ probe is invalid on real speech: wherever sˤ appears in a gate or a claim, read UNSUPPORTED.
 Order of work for the implementing agent: finish and read the queued blocks by their own rules (R1, C1-F, C1-P2,
 A0bB0, raw panels, French) → M2, M1, M3, M4 → ZS1 scoring → rows 1-13.
 
