@@ -1041,3 +1041,49 @@ energy-based (quiet final consonants may be cut by 0.15 s of margin: the phone e
 and the zˤ joint count are the guards); 12 sentences per language.
 **Prediction**: STOP REPAIRED in both seeds (trailing lower by 0.4-0.9 s); Yoruba at the cap falls from 7 to at
 most 3; acquisition unchanged.
+
+## 20. Probe ZS1: what does the anchor do with languages it never saw? (PRE-REGISTERED 13 December, before any of its entries exists; owner's request; generation only, no training)
+**Genealogy, as verified.** VERIFIED: the three parents (`W2-HYBRID` = G1, `W2-HYBRID-P2`, `W2-FLAT`) start from the
+English foundation (`docs/MODEL_REGISTRY.md`, "Foundation") and were trained for 8,000 steps on one manifest of seven
+languages (cs en hi it sw xh yo; configuration `train_manifest`, `parent: None`); none of the 464 rows of the probe
+is in that manifest (file names). NOT VERIFIED: what the foundation's own training data contained beyond English
+(its publisher describes it as English) — a language that the foundation heard would look like transfer here.
+VERIFIED: generation passes the language to the model, and an unknown language becomes the NULL language
+(`--unknown-language null`): the sixteen unseen languages are all generated under the same null condition.
+**Panel** (worker 1: `~/upb-runtime/exp/zs1/panel.jsonl`, built by a text-only inventory, `inventory.json` beside
+it): the 464 development rows of the 23-language clean pool, each reference phone labelled against the anchor's
+training inventory (151 segment types, 4,003 within-word bigrams, 48 of 87 feature values active): **S** = segment
+type seen in training; **C** = unseen type, every feature value it carries seen on other segments (a NEW
+COMBINATION: ɨ, y, ø, β, ɯ, kʼ, nasal vowels); **F** = carries a feature value never active in training (a NEW
+FEATURE VALUE: palatalised consonants, ɫ, ç, implosives, labialised sibilants). Three natural groups: seven
+TRAINED languages (control: all S); UNSEEN languages made of seen phones (zu, lg 100 % S; ha, es, rw ≥ 97 %):
+pure cross-language transfer; unseen languages with C phones (am 16 %, pt, fr, ko, pl, nl, de, et, tr) and with F
+phones (ru 16 %, sn, pl).
+**Entries** (`reviews/20261213_night/specs/spec_w1_zs1.json`; EMA weights, one seed, each row's own prompt, pinned
+evaluator; about 0.9 GPU-hours): `ZS1H-EMA` (G1), `ZS1H2-EMA` (second hybrid parent), `ZS1F-EMA` (flat parent).
+**Measures** (the implementing agent builds them as a STIT capability: alignment of recognised to reference
+phones, one outcome per reference token): phone error per language for the GENERATED audio and for the row's REAL
+audio (the floor, same recogniser); per token class (S / C / F) and per segment type, generated and real; within
+class S, tokens in a bigram unseen in training against the others.
+**Readability.** A language is read only if the recogniser passes its real-speech floor there (the existing
+rule); a segment type of class C or F is read only with at least 20 tokens and at least 50 % correct on REAL speech,
+otherwise UNSUPPORTED for that type — never a model failure.
+**Readings (written before any audio exists).**
+- *T, cross-language transfer*: gap = error(generated) − error(real), per language. Over the readable unseen
+  languages of the all-S group against the readable trained languages: GOOD if the median gap is within 0.05 of the
+  trained median, PARTIAL within 0.15, POOR beyond. A generated error BELOW the real one is reported as a sign that
+  the floor is not a floor (clean synthetic speech against noisy recordings), not as success.
+- *Sequence novelty*: within class S, error on tokens of unseen bigrams minus error on seen ones, per language
+  (reported; no threshold).
+- *C, new combinations — the architecture's claim on real languages*: per readable type and pooled, error of the
+  hybrid parents against the flat parent on the SAME tokens (paired, sentences as clusters). SUPPORTED if both
+  hybrid parents are lower than the flat by at least 0.10 with a 95 % interval excluding zero; NO ADVANTAGE if both
+  intervals lie within ±0.05; otherwise UNDECIDED. Negative control: the same difference on class S must lie within
+  ±0.05, or the parents are not comparable and the C reading is void.
+- *F, new feature values*: descriptive (what the recogniser hears instead); no claim.
+**Status of any result**: EXPLORATORY (one seed, at most 24 sentences per language, automatic transcriptions, one
+recogniser, own-voice prompts, null language). It decides which confirmatory experiment is worth its cost: a
+SUPPORTED C reading motivates the true core-lane held-out cell (`PLAN.md` 6.9, step 4); NO ADVANTAGE on C removes
+the product argument for the hybrid encoder on unseen sounds and leaves only the modifier-transfer result.
+**Predictions**: T PARTIAL overall, GOOD for the Bantu pair (zu, lg); sequence novelty costs little; C: hybrid
+better than flat on vowels (ɨ, y, ø), no difference on β; F: both fail towards the plain base.
