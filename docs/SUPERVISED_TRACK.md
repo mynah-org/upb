@@ -761,6 +761,24 @@ from the block's table: `A0`'s EMA at step 2,000 — checkpoint hash equal to it
 block lists them). The second seed `A0b` is being scored (chain `upb-n2b-readout`, worker 1); its second stage
 is admitted by the same rule and is not queued yet.
 
+### 16.2 Block N2, amendment: a third seed of the curve (PRE-REGISTERED 13 December, after the first reading 16.1 of the zˤ panel on EMA and before q, stopping, sˤ and the paired rules are read; nothing of it exists)
+**Why.** 16.1 is the first two-seed pass of plain supervision on the emphatic (both seeds ACQUIRED at 3,000 and
+4,000 steps on EMA), and the 2,000-step reading changed with the weights and split by seed (86 / 101, section
+14.1). The step count of a consolidated generation will rest on this curve; two seeds of one parent are thin for
+that, and a third seed costs one training.
+**Arm**: `K0Xc` — `K0Xb`'s specification with seed 20261211 and nothing else changed (worker 1; 4,000 steps, saved
+at 2,000 / 3,000 / 4,000; EMA panels as the block lists them, the 2,000-step panels included);
+`reviews/20261213_night/specs/spec_w1_n2c.json`, 13 entries, about 1.6 h by today's measured times.
+**Reading (fixed now; the block's rules 1-3 are unchanged and are first stated on the two registered seeds).**
+(a) The two-seed reading of the block stands as registered. (b) Three-seed statement, same gates and thresholds by
+the gated tool: "ACQUIRED at step t in all three seeds" or the count of seeds that are, per step; rule 1's
+CLIMBING / FALLING for three seeds needs all three with the same sign and each p < 0.05, or pooled p < 0.01 with
+the same sign in all three; otherwise NOT SHOWN. (c) A VERIFIED run that fails a twin or coverage gate is stated
+with its gate; it is never dropped. (d) It was added after seeing 16.1: it is a replication of a favourable
+first reading, and is labelled so wherever it is quoted.
+**Prediction**: `K0Xc` is ACQUIRED with intact twins at 3,000 and 4,000 steps (joint 105-125) and is under 100 or
+split at 2,000.
+
 ## 17. Block F2: the French learning curve at three hours, 4,000 steps, two seeds (PRE-REGISTERED 2026-12-13, before any of its entries is queued; no French readout at more than 1,000 steps exists)
 **Why this, now.** A consolidated generation (G2) trains Kabyle and French in ONE run. Kabyle needs steps: plain
 supervision marks the emphatics far better at 2,000 than at 1,000 (`K0L` against `K0`). French, with ONE hour, was

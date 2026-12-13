@@ -1,0 +1,317 @@
+{
+ "tag": "c1f",
+ "hypothesis": "Block C1-F (docs/NEXT_CYCLE.md): the plain joint holdout of the two pharyngealised sibilants with the FLAT encoder's parent, two seeds; the comparator of block C1.",
+ "entries": [
+  {
+   "id": "SMOKE-PFZS",
+   "step": "smoke",
+   "args": [
+    "PFZS",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+    "--scope",
+    "joint",
+    "--flow-batch-multiplier",
+    "4",
+    "--twin-weight",
+    "0",
+    "--parent-weights",
+    "ema",
+    "--seed",
+    "20261210",
+    "--exclude-donor-segments",
+    "zˤ,sˤ"
+   ],
+   "gpu_h": 0.05,
+   "env": {
+    "UPB_GATE_STAGE": "R6P"
+   },
+   "timeout_s": 1800
+  },
+  {
+   "id": "PFZS1-TRAIN",
+   "step": "train",
+   "args": [
+    "PFZS1",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+    "--scope",
+    "joint",
+    "--max-donor-rows",
+    "3000",
+    "--max-replay-rows",
+    "3000",
+    "--flow-batch-multiplier",
+    "4",
+    "--twin-weight",
+    "0",
+    "--parent-weights",
+    "ema",
+    "--seed",
+    "20261209",
+    "--steps",
+    "2000",
+    "--save-every",
+    "1000,2000",
+    "--no-initial-save",
+    "--exclude-donor-segments",
+    "zˤ,sˤ"
+   ],
+   "gpu_h": 0.45,
+   "env": {
+    "UPB_GATE_STAGE": "R6P"
+   },
+   "timeout_s": 7200,
+   "depends": [
+    "SMOKE-PFZS"
+   ]
+  },
+  {
+   "id": "PFZS1-ZX",
+   "step": "gen",
+   "args": [
+    "PFZS1",
+    "$HOME/upb-runtime/exp/nc1/PFZS1/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PFZS1-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS1-SX",
+   "step": "gen",
+   "args": [
+    "PFZS1",
+    "$HOME/upb-runtime/exp/nc1/PFZS1/train/checkpoint_002000.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "depends": [
+    "PFZS1-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS1-HX",
+   "step": "gen",
+   "args": [
+    "PFZS1",
+    "$HOME/upb-runtime/exp/nc1/PFZS1/train/checkpoint_002000.pt",
+    "hx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_hx.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.12,
+   "depends": [
+    "PFZS1-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS1-1k-ZX",
+   "step": "gen",
+   "args": [
+    "PFZS1-1k",
+    "$HOME/upb-runtime/exp/nc1/PFZS1/train/checkpoint_001000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PFZS1-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS1-1k-SX",
+   "step": "gen",
+   "args": [
+    "PFZS1-1k",
+    "$HOME/upb-runtime/exp/nc1/PFZS1/train/checkpoint_001000.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "depends": [
+    "PFZS1-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS1-PV",
+   "step": "preserve",
+   "args": [
+    "PFZS1",
+    "$HOME/upb-runtime/exp/nc1/PFZS1/train/checkpoint_002000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "PFZS1-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS1-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "PFZS1-EMA",
+    "$HOME/upb-runtime/exp/nc1/PFZS1/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "PFZS1-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS2-TRAIN",
+   "step": "train",
+   "args": [
+    "PFZS2",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-FLAT/train/checkpoint_008000.pt",
+    "--scope",
+    "joint",
+    "--max-donor-rows",
+    "3000",
+    "--max-replay-rows",
+    "3000",
+    "--flow-batch-multiplier",
+    "4",
+    "--twin-weight",
+    "0",
+    "--parent-weights",
+    "ema",
+    "--seed",
+    "20261210",
+    "--steps",
+    "2000",
+    "--save-every",
+    "1000,2000",
+    "--no-initial-save",
+    "--exclude-donor-segments",
+    "zˤ,sˤ"
+   ],
+   "gpu_h": 0.45,
+   "env": {
+    "UPB_GATE_STAGE": "R6P"
+   },
+   "timeout_s": 7200,
+   "depends": [
+    "PFZS1-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS2-ZX",
+   "step": "gen",
+   "args": [
+    "PFZS2",
+    "$HOME/upb-runtime/exp/nc1/PFZS2/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PFZS2-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS2-SX",
+   "step": "gen",
+   "args": [
+    "PFZS2",
+    "$HOME/upb-runtime/exp/nc1/PFZS2/train/checkpoint_002000.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "depends": [
+    "PFZS2-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS2-HX",
+   "step": "gen",
+   "args": [
+    "PFZS2",
+    "$HOME/upb-runtime/exp/nc1/PFZS2/train/checkpoint_002000.pt",
+    "hx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_hx.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.12,
+   "depends": [
+    "PFZS2-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS2-1k-ZX",
+   "step": "gen",
+   "args": [
+    "PFZS2-1k",
+    "$HOME/upb-runtime/exp/nc1/PFZS2/train/checkpoint_001000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "PFZS2-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS2-1k-SX",
+   "step": "gen",
+   "args": [
+    "PFZS2-1k",
+    "$HOME/upb-runtime/exp/nc1/PFZS2/train/checkpoint_001000.pt",
+    "sx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_sx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.1,
+   "depends": [
+    "PFZS2-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS2-PV",
+   "step": "preserve",
+   "args": [
+    "PFZS2",
+    "$HOME/upb-runtime/exp/nc1/PFZS2/train/checkpoint_002000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "PFZS2-TRAIN"
+   ]
+  },
+  {
+   "id": "PFZS2-EMA-ZX",
+   "step": "gen",
+   "args": [
+    "PFZS2-EMA",
+    "$HOME/upb-runtime/exp/nc1/PFZS2/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "PFZS2-TRAIN"
+   ]
+  }
+ ]
+}

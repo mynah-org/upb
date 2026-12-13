@@ -312,6 +312,38 @@ Prediction: the four seeds agree within 25 tokens on held-out zˤ joint, and non
 of 150 in all four). Workers: `PXZS1` ran on worker 1, the other three on worker 2 (same machine model and
 software stack; anchor, manifests and panels hash-equal) — stated as a limit, not corrected for.
 
+## Block C1-F — the plain joint holdout with the FLAT encoder (PRE-REGISTERED 13 December, before any outcome of block C1 is read; nothing of it exists)
+**Why now.** Block C1's written follow-ups name "the same holdout with the flat encoder under plain supervision"
+for outcome A, for outcome C1 (swept) and for a four-seed C2 of cause (a): it is the comparator that says whether
+whatever plain supervision does for a held-out pair needs the hybrid encoder. It needs no C1 result to be
+specified, and worker 2 has no other reviewed Track C work for the night. Under outcome B (no composition) it is
+reported as the flat reference of a negative result and decides nothing.
+**Arms**: `PFZS1` (seed 20261209), `PFZS2` (seed 20261210), worker 2 — block C1's recipe exactly (`--scope joint
+--max-donor-rows 3000 --max-replay-rows 3000 --flow-batch-multiplier 4 --twin-weight 0 --parent-weights ema
+--exclude-donor-segments zˤ,sˤ`, 2,000 steps, saved at 1,000 and 2,000, stage `R6P`) from the flat control
+anchor **W2-FLAT** step 8,000 (sha256 `43d28723…`, `docs/MODEL_REGISTRY.md`) instead of W2-HYBRID. A 6-step
+smoke of the same recipe runs first and the trainings depend on it (the standalone runner has not trained a flat
+parent before: if it refuses, the block stops there and nothing is concluded). No strength sweep: the flat
+encoder has no modifier vector. Panels, RAW primary as in C1: zˤ, sˤ, ħ / q at 2,000; zˤ, sˤ at 1,000; parent
+languages; zˤ on EMA. `reviews/20261213_night/specs/spec_w2_c1f.json`, 17 entries, about 2 h measured.
+**Gates** (block C1's G0-G3 at strength 1, same thresholds, each seed): coverage ≥ 0.9; at most 8 of 146 zˤ-panel
+generations at the cap; plain z judged marked ≤ 5 of 24 and decoded z ≥ 20 of 24, plain s ≤ 4 of 45 and ≥ 36 of
+45; the seen q ≥ 40 of 109 with plain k judged q ≤ 2 of 16. A failed gate in a VERIFIED run makes the block NOT
+READABLE, stated with the gate (a flat parent that does not acquire the seen q is itself a result about the
+recipe, not about composition).
+**Reading (fixed now).** Held-out zˤ joint (marked AND decoded z, of 150) and sˤ joint (of 57), two-seed means,
+beside block C1's hybrid four-seed means on the same panels:
+- **FLAT COMPOSES TOO**: zˤ joint ≥ 60 with neither seed under 45 — then block C1's outcome A or C1, if it
+  holds, is not a property of the hybrid encoder.
+- **FLAT DOES NOT**: zˤ joint < 30 in both seeds — then a hybrid result of 60 or more is tied to the encoder (on
+  one parent of each kind: a difference between two parents, not yet between two architectures).
+- **IN BETWEEN**: anything else; reported, no architectural statement.
+The hybrid − flat difference is read only when both blocks pass their gates; each architecture has ONE parent, so
+parent-to-parent variance is not estimated (stated with every use). Earlier evidence of the same contrast with the
+twin term: flat 7 / 26 / 17 joint against hybrid 80 / 25 / 65 (three seeds, 1,000 steps).
+**Prediction**: flat passes the gates and the seen q; held-out zˤ joint 10-35 (FLAT DOES NOT or IN BETWEEN); the
+flat arm marks the held-out pair in under 40 of 150.
+
 ## Probe P2 — is the base linearly recoverable inside the encoder, and does the seed that lost it differ? (CPU; expectations written 2026-12-13 before the first run)
 Tool `experiments/r9/next/encoder_context_probe.py` (readout section 33.1 says why the first probe measured the
 wrong quantity). On the zˤ and sˤ panels' real sentences, with the Kabyle language set, per layer of the encoder:
