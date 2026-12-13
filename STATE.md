@@ -1,6 +1,6 @@
 # UPB state — the single operational source (state, budget, checklist; nothing else)
 
-Last rewritten: 2026-12-13 16:20 UTC. **What this file holds**: the live state table, the budget rule, the day's
+Last rewritten: 2026-12-13 18:05 UTC. **What this file holds**: the live state table, the budget rule, the day's
 incident, the cumulative checklist of open work, the owner's pending decisions. **What it does not**: the science
 (`PLAN.md`: hypotheses, evidence, decision trees), the established results (`FINDINGS.md`), the rules of each
 experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/PINS.md`). Earlier snapshots of this
@@ -182,7 +182,7 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
 - [ ] **Coverage study** (`PLAN.md` A1; CPU, text only): coverage of a public inventory database by the 7 and the 23 languages and by a greedy selection.
 - [ ] **BRANCH TABLE**: `PLAN.md` 10.2 is the one place that says what follows from each pending result (13 rows). Corrections of the evening (averaging schedule misread; JT1 to redesign; ZS1 rules amended before any audio) are in `PLAN.md` 10.1.
 - [ ] **Trainer revision A** (branch `trainer-rev8a`, local head `19cd59f`, NOT pushed, NOT deployed): implementing agent's report `reviews/20261213_rev8a/CODEX_REVISION_A_REPORT.md`; owed: torch tests on a worker (CPU), the read-only implementation review of the wiring, the stage-gate review, then the recovery writer's specification items it lists.
-- [ ] **Measures without training** (`reviews/20261213_direction/MEASURES_SPEC.md`, M1-M9, frozen rules): NOT STARTED — the implementing agent's run needs worker access that the owner has not yet granted to it from the development machine (work order written, worktree `measures-20261213` created).
+- [~] **Measures without training** (`reviews/20261213_direction/MEASURES_SPEC.md`): M1-M4 tables and pure tests delivered in `reviews/20261214_measures/`; M2 selects alignment failure, M1 probe-only reading is q CEILING / zˤ,sˤ NO CEILING but overall UNSUPPORTED on recognizer validity, M3 is UNSUPPORTED because one arm truncates, and M4 is UNSUPPORTED for missing corpus metadata while flagging clean zˤ/sˤ<300. M7/M6 remain unrun.
 - [ ] **Learning rate as a common cause** (`PLAN.md` 9.1): L0 on existing tables (CPU) → L1 averaged-checkpoint generations (0.6 h, derive step + pre-registration owed) → L2 decaying-rate continuation (1.3 h, review owed). Each only if the previous does not refute.
 - [ ] **Set cover** (9.2): exploratory table recorded; world-level study (CPU) owed; the anchor comparison only after ZS1's transfer reading.
 - [ ] **Earlier line as baseline** (9.3): test R23 (generation only, about 1 h) to pre-register; hybrids only after it.
