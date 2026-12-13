@@ -662,6 +662,13 @@ the bands "≤ 23" below are 5 + 18 by the tool's own rule. For `A0B0` only the 
    loss has p < 0.05; in between NOT SHOWN. The absolute bar (≥ 100) is reported beside it, not used. ħ has no
    supported evaluator: plain h is a twin reading only.
 6. One seed for the chain: every statement about it is "one seed"; a second seed is queued only by a new entry here.
+   **Entry of 13 December, 08:45 UTC (before `A0` has finished training; nothing of the chain is read):** the
+   second seed of stage 1, `A0b` — `A0`'s recipe with seed 20261210, worker 1 — is queued with the same panels on
+   EMA AND on raw weights (the raw side because the first look at 14.1 shows the two weight sets stopping
+   differently; the rules above are read on EMA, raw beside it). Rule 4 is applied to each seed by itself; a
+   second stage for `A0b` is admitted by the same rule. Reason for adding it now: the independent review of the
+   withdrawn block E1 ranked it the best training use of the time that block would have taken, and stage 1 does
+   not depend on the open question of the fork weights (it forks from the anchor, like every arm so far).
 **Predictions** (bands disjoint from their alternatives): (i) q recall CLIMBING, by at least 0.05 in each seed;
 (ii) sˤ joint up by at least 3 in each seed but not CLIMBING by rule 1 (57 tokens); (iii) zˤ joint NOT SHOWN,
 within 13 of the 2,000-step value in each seed; (iv) plain k judged q ≤ 4 of 73 at 4,000 in both seeds;
