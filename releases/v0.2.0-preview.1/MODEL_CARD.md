@@ -1,7 +1,7 @@
-# UPB G1 — experimental preview `v0.2.0-preview.1` (DRAFT CARD — NOT PUBLISHED)
+# UPB G1 — experimental preview `v0.2.0-preview.1` (CANDIDATE CARD — NOT PUBLISHED until the owner approves the exact files)
 
-> Draft prepared on 2026-12-12 for the owner's review. No file of this candidate is public. Sentences marked
-> **[TO MEASURE]** must be replaced by a measurement or kept as a stated gap before publication.
+> Prepared on 2026-12-12, completed on 2026-12-13. Everything this card says was measured on the exact file
+> listed under "Files and identity". What was not measured is listed as not measured.
 
 ## Limitations first
 - **Experimental research preview.** Not production-ready. It does NOT demonstrate universal or compositional
@@ -14,11 +14,20 @@
   that recogniser's real-speech floor for cs, en, it, sw. For hi, xh and yo the recogniser itself is too weak on
   real speech (error 0.37-0.55) to certify anything. Lexical tone (yo) is not evaluated at all.
 - **Yoruba stopping is unreliable**: about one generation in three does not stop before the length cap.
-- Use the EMA weights (these files). The non-EMA weights of the same step stop much less reliably.
-- Utterances longer than about 19 s were never generated. **[TO MEASURE]** speed and memory.
-- **[TO MEASURE]** naturalness (no listening test), speaker similarity of cloned voices, comparison with the earlier
-  models of the family (`v0.1.0` encoders over Mixed23; Mixed23 itself). We do not know whether this model is better
-  or worse than those on any language.
+- These files are the EMA weights. The non-EMA weights of the same step stop much less reliably (34 against 10
+  of 188 generations at the length cap on the same panel, same day, same code).
+- **Trailing silence, and a stop that partly follows the random seed.** A generation that stops normally still
+  ends with about 1.3 s of non-speech on average (real recordings of comparable sentences: about 0.65 s), and
+  some end with several seconds of it. With one seed, different sentences often stop at the same frame: 32 % of
+  the panel's generations stop at a frame shared by five or more other sentences of the same seed (5-13 % for
+  the two earlier models on the same sentences), and those wait in silence for it (median 1.7 s against 0.9 s).
+  The speech itself is complete; trim the end of the audio. This is this generation's main measured weakness.
+- Utterances longer than about 19 s were never generated (240-frame cap).
+- **Not measured**: naturalness (no listening test — judge the samples), speaker similarity of cloned voices,
+  language-specific contrasts (tone, clicks, Czech ř, voicing), CPU speed beyond the samples' run (about 3.7 ×
+  real time on 8 CPU threads), batching, streaming.
+- Against the earlier models of the family on the same 94 sentences (below): not worse on the four languages the
+  recogniser can judge; it stops worse than them on Yoruba; it covers 7 languages where `v0.1.0` covers 23.
 - A language conditioning vector is part of the model: pass one of the seven language codes. Behaviour with another
   code is undefined (an untrained language was tried once with the null language; not a supported use).
 - Voice cloning needs the consent of the speaker. Do not use it to impersonate anyone.
@@ -61,11 +70,39 @@ model is better than a human.
 `0eedf70c…29e5`) by `tools/release/export_inference.py`; every tensor verified equal to the anchor's EMA.
 Full manifest: `RELEASE.json`.
 
-## Inference example
-**[NOT READY]** The only loader today is the research evaluator of the UPB repository
-(`standalone/run_generate.sh OUT inference.pt PANEL.jsonl 2`), which needs the lab's Pocket-TTS source tree. A
-self-contained script (as `upb_tts.py` of `v0.1.0`) is required before publication.
+## Inference
+Self-contained: `inference/upb_tts.py` and the three files of `upbn/` in this directory, the upstream package
+`pocket-tts==4.0.1`, and the Kyutai English 24-layer foundation files (codec and tokenizer; gated download: accept
+its terms). No research code is needed.
+```
+pip install -r requirements.txt
+python inference/upb_tts.py --release . --foundation /path/to/english_2026-09_24l \
+    --ipa "bwɔnˈdʒorno a tˈutti" --language it --voice reference.wav --out out.wav
+```
+In Python: `tts = UPBTTS.load(".", foundation); wav, info = tts.synthesize(ipa, language="it", voice=tts.voice("reference.wav"))`.
+The loader reproduces the research evaluator exactly (12 of 12 test generations sample-identical); a sample of
+this directory regenerated from the directory alone is byte-identical to the one shipped (`SHA256SUMS`,
+`samples/SAMPLES.json`). Measured on one GB10 GPU, float32, one utterance at a time: 0.17 × real time, 24 ms to
+the first frame, 1.56 GiB peak GPU memory, 1.1 s to load.
+
+## Stopping
+Generations at the 240-frame cap, EMA weights, 24 generations per language (12 sentences × 2 seeds), measured
+2026-12-13 through the same code as every other number here: cs 0, it 0, sw 0, en 1, hi 1, xh 1, **yo 7**.
+The stop rule is a threshold on the model's stop logit (`--eos-threshold`, default −1, the value every number of
+this card was measured with). A lower threshold stops earlier; it is NOT evaluated for this release and is not
+the default.
+
+## Samples
+`samples/`: 22 files — 2 sentences each for cs, en, it, sw and 1 each for hi, xh, yo (the three languages this
+card does NOT certify: listen and judge), each in two voices. The voices are two recordings donated for speech
+synthesis (`kyutai/tts-voices`, voice donations, CC0), not speakers of the training corpora. Generated by the
+loader above on CPU, seed 11, default settings; texts and hashes in `samples/SAMPLES.json`. Unselected: the
+first sentences of the test panel nearest to five seconds, not the best takes.
 
 ## Licences and attribution
-**[TO CONFIRM]** weights licence and the redistribution terms of the seven training sets; foundation
-`kyutai/pocket-tts` (CC-BY-4.0); code MIT.
+Training data (`DATA_LICENCES.md`, verified by row): Multilingual LibriSpeech (CC BY 4.0), FLEURS (CC BY 4.0;
+cs, en, hi, it, sw, xh, yo), Common Voice 17 (CC0; cs, sw). Foundation: `kyutai/pocket-tts` (CC BY 4.0), changed
+by training its backbone with a new phonetic encoder on the data above. Sample voices: `kyutai/tts-voices` voice
+donations (CC0). Code: MIT. **Weights licence: [OWNER'S DECISION — the earlier releases of this line and the
+foundation are CC BY 4.0].** Voice cloning needs the consent of the speaker; the corpora license recordings, not
+the cloning of their speakers.
