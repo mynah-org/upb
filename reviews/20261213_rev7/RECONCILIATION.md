@@ -54,3 +54,14 @@ strings: 1,218 rows hold a pharyngealised z or s, in four spellings, and all are
 occurs in it (no tied segment, no tone, no velarised l, no repeated length mark: the audit of `bc35d41` found no
 unreadable token and the same row counts as revision 6 for the three exclusions in use). The defects are about
 spellings a future corpus could bring, which is exactly why the branch is not pinned.
+
+## The rewrite announced above was done the same morning (branch commit `475543f`)
+The exclusion is now defined by encoder equality (`upbn/argcheck.py`: `identity`, `same_segment`): a token is "the
+segment X" when its feature vector — without position, stress and annotation-state bits, quantity apart — equals
+the item's under the flat OR the structured featuriser. The doubled rule and the vocabulary check use the same
+identity; a geminate written as one tied token is covered; nothing is doubled across an unreadable token. Pure
+tests 56 (ten mutations of the new code each fail at least one; each featuriser is also checked by itself, since
+the OR would hide a bit wrongly kept in one), torch tests on a worker's CPU 117 passed. **On the real Kabyle
+manifest the new exclusion and revision 6's remove the same rows, row for row, for the four exclusions the
+campaign has used** ({zˤ, sˤ}: 1,218; {q, ħ, ʕ}: 6,350; the five pharyngealised consonants: 5,081; {ħ, ʕ}: 4,591;
+0 rows differ). The one review of this rewrite is running; a 6-step smoke and a stage definition are still owed.
