@@ -1,0 +1,105 @@
+# Rolling recovery checkpoints for the acquisition trainer — ANALYSIS AND PROPOSAL (13 December 2026; NOT implemented)
+
+Status: analysis written after the unexplained restart of worker 1 on 13 December (a training lost at step 500 of
+4,000 with no checkpoint; `STATE.md`, incident). **Nothing here is implemented. The active trainer (revision 6, stage
+gate `R6P`) is not touched; the change goes through an independent review, then one reviewed trainer revision
+together with the resume invariants of `reviews/20261213_astra_63_upb_review/TRAINER_PATCH_SPEC.md`.**
+
+## 1. Goal and constraints (owner, 13 December)
+- Lose at most about 5 minutes of training to an abrupt stop (power cut, reboot, kill).
+- Overhead under 2 % of training time if feasible; disk use small and predictable (both workers have run out of
+  disk before).
+- At most TWO valid recovery checkpoints per active training, plus the temporary space of an atomic write.
+- Only the state a deterministic resume needs; no duplication of anything frozen.
+- Scientific checkpoints (the `--save-every` steps, their index files and hashes) stay separate and unchanged.
+- The resume is verified by a simulated abrupt interruption. A disk-space guard; cleanup after the job has completed
+  and been validated.
+
+## 2. Measurements (MEASURED on worker 2, CPU only, on a real checkpoint of 13 December: `A0B0`, step 2,000)
+| what | value |
+|---|---|
+| full checkpoint file | 5.02 GB (5,021,277,989 bytes) |
+| inside it | trained weights (`model`: backbone and flow head) 1.26 GB; averaged weights (`ema`: backbone 1.25 GB + encoder 3.4 MB); optimizer state 2.50 GB (two moments per parameter); encoder 3.4 MB; random-generator states (Python, CPU, GPU, flow) about 10 kB; sampler order and position, completed passes, clipping statistics, configuration, parent record: negligible |
+| write of the whole file with `fsync`, then atomic rename | 2.6 s |
+| SHA-256 of the written file | 2.6 s |
+| the same with every tensor as 16-bit floats (NOT a valid resume state: shown for size only) | 3.76 GB, 1.8 s |
+| training speed | Kabyle arms 0.59 s per step (2,000 steps in 1,185 s); French arms about 1.2 s per step (4,000 steps in about 80 min) |
+| free disk | 833 GB (worker 1), 925 GB (worker 2) |
+Not measured: the cost INSIDE the training process (copying the state from the GPU to host memory first; expected
+1-2 s for 5 GB on unified memory) and its effect on step time around the write — step 1 of the implementation plan.
+**Nothing in the checkpoint is frozen**: in the scope used by every arm (`joint`) the whole backbone is trained, so
+weights, averaged weights and optimizer moments all change at every step. The codec and the tokenizer are frozen
+and are ALREADY not in the checkpoint. There is no duplicated frozen part to remove.
+
+## 3. What a deterministic resume needs (all of it is in today's checkpoint schema)
+Weights; averaged weights and the EMA step count (its decay depends on the step); optimizer moments and step;
+the learning-rate schedule (a function of the step and of the recorded options: no separate state; the warm-up is
+part of it); the four random generators (Python, host, GPU, the flow-noise generator); the sampler's order and
+position for EVERY pool (donor, replay, any contrast draw) and the completed-pass counters; gradient-clipping
+statistics; the step. The existing resume path restores these and was shown bit-exact on the CPU (ledger entry
+NA-D07); on the GPU a resumed run is NOT bitwise equal to an uninterrupted one — neither is a same-seed rerun
+(encoders 2 % apart at step 2,000, section 14 of `docs/SUPERVISED_TRACK.md`). A recovery resume therefore gives "a
+run of the same recipe that was interrupted", and must be RECORDED as such.
+Missing today (the independent review's findings 03-04, the patch specification): the resume does not verify the
+manifests', tokenizer's and effective pools' identity, a pre-existing step file is not validated, the newest
+checkpoint is not checked against its index. **Rolling recovery makes resumes routine, so those invariants are a
+PREREQUISITE of this feature, not an optional extra.**
+
+## 4. Options
+| option | loss at a crash | overhead (write 2.6 s + hash 2.6 s + an assumed 1.5 s copy = 6.7 s per recovery point) | disk per active training |
+|---|---|---|---|
+| A. every 250 steps | 2.5 min (Kabyle), 5 min (French) | 4.5 % (Kabyle: 6.7 s per 148 s); 2.2 % (French) | 2 × 5.02 + 5.02 temporary = 15.1 GB |
+| B. every 500 steps | 4.9 min (Kabyle), 10 min (French) | 2.3 % (Kabyle); 1.1 % (French) | 15.1 GB |
+| **C. every 5 minutes of wall time, at the next step boundary (PROPOSED)** | 5 min + one step, whatever the step time | 2.2 % with the hash in the training process; **1.4 % if the hash is computed by a detached helper after the rename** (the file is "pending" until its index exists) | 15.1 GB |
+| D. C with recovery points WITHOUT the optimizer moments (2.5 GB instead of 5.0) | 5 min | about 0.8 % | 7.5 GB — **REJECTED**: the resumed optimizer would restart its moments; not the same recipe |
+| E. C with 16-bit tensors | 5 min | about 1.1 % | 11.3 GB — **REJECTED**: not bit-exact, changes the run |
+Target check for C: loss ≤ 5 min ✔; overhead < 2 % ✔ only with the detached hash (else 2.2 %); disk 15.1 GB per
+training, one training per worker at a time: 15.1 GB per worker ✔.
+
+## 5. Proposed design (C)
+- **Separate files, separate directory**: `<run>/recovery/rec_<step>.pt` + `rec_<step>.json` (index: step, SHA-256,
+  byte size, wall time, the schema, the manifest / tokenizer / effective-pool digests of the patch specification,
+  the trainer's source hashes). Scientific checkpoints `checkpoint_<step>.pt` are written exactly as today, at the
+  same steps, and are never created, replaced or deleted by the recovery code.
+- **Atomic write**: write `rec_<step>.pt.tmp` → flush → `fsync` → rename → `fsync` of the directory; then the index
+  the same way. A recovery point is VALID only if its index exists and the file's hash equals it. A `.tmp` or an
+  unindexed file found at start is a leftover: ignored and removed by the cleanup, never resumed from.
+- **Retention**: after a new point is VALID, delete older ones so that at most two valid points remain (the newest
+  and its predecessor: if the newest turns out unreadable the resume falls back once, and says so).
+- **Cadence**: `--recovery-every-s 300` (0 = off, the default until the revision is deployed); checked at each step
+  boundary; never during a scientific save's step (the scientific checkpoint of that step is itself a valid
+  resume point and is used as one).
+- **Disk guard** before each recovery write: free space on the run's filesystem ≥ 3 × the last checkpoint size +
+  the configured reserve (`UPB_MIN_FREE_GB`); if not, skip the recovery point, log it, continue training (a
+  recovery point is a convenience; a scientific save that cannot be written still fails the run, as today).
+- **Resume**: only through the launcher, only when the queue entry is re-dispatched after `qrecover.py` marked the
+  interruption; it picks the newest VALID point (recovery or scientific), verifies the invariants of the patch
+  specification BEFORE any write, restores every item of section 3, truncates logs to that step keeping the
+  removed tail beside them, and records in `results.json`: `interruptions` (wall time, last logged step, resumed
+  from which file and hash, steps redone). A training that cannot verify refuses and stays for a person.
+- **Cleanup**: when the run ends COMPLETE and its final scientific checkpoint equals its index, the launcher removes
+  `recovery/` and records the bytes freed. A FAILED or interrupted run keeps its recovery points (bounded: two).
+- **What resumed runs mean scientifically** (to be confirmed by the scientific review): a resumed arm is flagged
+  in its results and in the execution audit (`interruptions` non-empty); it is admissible to readouts as a run of
+  the recipe; any block that requires an uninterrupted run says so in its pre-registration.
+
+## 6. Implementation plan (after the reviews; one trainer revision with the resume invariants; stage review)
+1. Instrument (no behaviour change): time the existing scientific saves inside the trainer (copy, write, hash) and
+   log them — the missing in-process measurement — on the next deployed revision.
+2. Resume invariants and checkpoint-chain checks (patch specification items 1-2), with their tests.
+3. Recovery writer, retention, disk guard, cleanup; `--recovery-every-s`, default off.
+4. Tests without a GPU: atomicity (a kill between write and rename leaves no valid point; between rename and index
+   leaves an unindexed file that is ignored), retention never drops below one valid point, the guard skips and
+   logs, cleanup removes only `recovery/`, scientific files are byte-identical with the feature on and off.
+5. **Abrupt-interruption test on a worker (small real run)**: start a short training with recovery every 60 s,
+   `kill -9` the trainer at a random moment (three times: before the first point, between points, during a
+   write), re-dispatch, and require: completion; `interruptions` recorded; on CPU, final weights bit-equal to an
+   uninterrupted run of the same seed; on GPU, the same gates as a same-seed rerun.
+6. Measure the real overhead on one arm (same recipe with and without recovery points); accept only under 2 %.
+7. Deploy with the stage gate; enable per block in the pre-registration.
+
+## 7. Until it exists
+Trainings stay uninterrupted-or-restarted (a lost training restarts from step 0, as `K0Xc` did). Cost of the
+incident of 13 December: 10 minutes of training lost, 26 minutes of GPU idle. A memory sampler now writes one
+synced line per minute on each worker (`~/upb-runtime/audit/mem_util.csv`), so that the minute before a crash is
+on disk.
