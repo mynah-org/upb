@@ -924,3 +924,53 @@ languages".
   (about 0.75-1); (iii) the block shows composition of a SPREADING feature with an unseen host by two independent
   instruments (recogniser + probe; signal measures) — and still nothing about features realised inside a fast
   segment.
+
+### 13.7 Is the base / modifier imbalance the cause, or a symptom? (13 December, late; measurements on existing weights and exports — EXPLORATORY; the co-investigator's independent account: `reviews/20261213_research/NEON_ROUND3.md`; scripts `entangle.py`, `host.py`)
+**Measured.**
+1. The ENCODER is the same in the four seeds of block C1 to two decimals (modifier norm 5.28-5.31, base core 3.35-3.43,
+   scale 0.776-0.779, gate 0.89 on every host), and the modifier's norm is that of its RANDOM INITIALISATION: the
+   encoder hardly learned; "emphatic" is a random direction of large norm, nearly orthogonal to every base
+   feature direction tested (|cosine| ≤ 0.15) and identical in effect on every host (cosine 0.97-1.00).
+2. With that identical input the ACOUSTICS differ by seed by a factor of two to four (13.6).
+3. The cliff above the trained strength is HOST-SPECIFIC: at strengths 1 → 1.25 → 1.5 the held-out zˤ is decoded as
+   its base in 110-117 → 24-96 → 4-36 of 150, while the TRAINED emphatic ðˤ, scaled in the same sentences with the
+   same norm share, keeps its base in 14-20 → 15-21 → 12-19 of 27, flat, in all four seeds (plain z, s and ð are
+   unaffected, as they should be).
+**Conclusion (both investigators, independently).** The imbalance is an AMPLIFIER, not the cause. A pure effect of
+input geometry would erode the trained host as well, and could not differ between seeds that receive the same
+vector. The cause is an IDENTIFIABILITY failure in the backbone under a confounded training design with an
+objective that does not ask for invariance: "emphatic" was only ever seen on NON-sibilant hosts (ðˤ 960 tokens,
+tˤ 220, rˤ 286), so "emphatic lowers the vowel and leaves the base alone" and "emphatic pulls towards the trained
+emphatic templates and removes sibilance" fit the training data equally well; each seed lands somewhere between
+them. Voicing survives because every trained emphatic host and every vowel is voiced; the vowel cue is smooth
+because it is unconfounded across the three hosts. The fixed-norm format then adds a zero-sum budget that
+dilutes the base and moves the held-out phone towards the boundary. This is the general problem of UPB in one
+example: a feature is learned as a causal, host-independent effect only if the design and the objective make
+the confounded solution worse than the factorised one.
+**The zero-training test that separates the two factors (generation only; pre-registration and review; minutes
+of GPU; rule FROZEN here).** On the four checkpoints, same sentences and noise seeds, replace the held-out
+segment's encoder OUTPUT by vectors of the SAME norm at the SAME angle from the plain base as the emphatic at
+each strength, but turned (a) towards the emphatic direction, (b) towards its negation, (c) towards five random
+directions orthogonal to the base, to the emphatic direction and to the base-feature subspace. Sibilance lost
+along (c) is pure dilution; the extra loss along (a) is the backbone's reading of the emphatic direction.
+Entanglement fraction at strength 1.25 = extra loss / total loss: ≥ 0.70 with ð decodes almost only on (a) and a
+seed variance at least three times larger on (a) than on (c) → BACKBONE ENTANGLEMENT is primary: objective and
+design first; ≤ 0.30 → INPUT GEOMETRY is primary: the encoder's format first; between → both.
+**Alternatives beyond rebalancing norms (each with its trap, from the co-investigator; ids continue 13.3).**
+| id | what changes | the way it could fool us |
+|---|---|---|
+| I2′ separate, separately normalised channels or tokens per feature group | the interface: no zero-sum norm budget | the base survives only because the feature is under-realised: read sibilance AT MATCHED vowel marking, never at raw strength |
+| I1b decomposed velocity guidance | sampling: the emphatic's effect is taken as a velocity difference on TRAINED hosts and added to the plain base's velocity | the differences vanish off their own trajectories: a plain z with a marked vowel passes the two measures with no consonant-side emphasis |
+| **I9 effect-consistency objective + balanced hosts** | the objective: the change a feature causes in the backbone's velocity must agree across its hosts and stay out of the subspace that distinguishes hosts; hosts sampled in balance | enforced too early in the network and re-entangled later; or it flattens real host-specific cues |
+| I10 multiplicative, zero-initialised modifiers | the encoder: a feature acts as a gated rotation / scaling of the base, not as an added vector | an under-trained modifier looks safe; again compare at matched marking |
+| I6′ leave-one-HOST-out episodes with balancing | training: the feature must work on a host absent from the update | all three trained hosts share "non-sibilant": the shared confound survives — needs plain sibilants in the consistency term |
+**The first training experiment the evidence points to (a PROPOSAL to the owner; nothing is queued; about 1.5-2
+GPU-hours: three seeds of the 2,000-step block-C1 recipe)**: encoder and initialisation unchanged; emphatic hosts
+sampled in balance; the effect-consistency term (I9) at the late layers, including plain sibilants as unlabeled
+hosts; control = the four existing seeds. SUCCESS, read at the strength where the vowel cue reaches the real
+emphatic's value (870-900 Hz): sibilance share at least 0.33 (real: 0.354), at least 85 % decoded as z up to
+strength 1.25, the spread between seeds reduced, the trained hosts unchanged. REFUTED if the base still erodes at
+matched marking, or if the entanglement fraction of the geodesic test had been below 0.30. It is run only after
+the geodesic test, and its instruments first pass the real-speech and codec validity gate. What it would mean
+for the mission if it works: host-invariant feature effects can be TRAINED FOR with a small term and a balanced
+design — the mechanism every later anchor would carry, for every feature, from the first step.
