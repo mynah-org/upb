@@ -197,3 +197,57 @@ cannot be made for a tonal language whatever the phone error says.
 4. **Track C's deciding test**: hybrid against flat on the held-out pair (queued: C1-F) AND on a true core-lane cell (new); where the probe fires (CPU) first.
 5. Data curation for hard sounds and a blinded listening gate before G2.
 Steps 2-5 together are about 40 GPU-hours: they fit inside the hard cap only if the replay line (R1 follow-ups, further sequential chains, twin-term follow-ups) stops being extended — which is this review's recommendation to the owner.
+
+### 6.10 Checks run on 13 December after the challenge (CPU, existing artefacts; scripts in `reviews/20261213_direction/tools/`, candidates for STIT; all EXPLORATORY unless marked)
+**Averaged against raw weights — the lag explanation is REFUTED in weight space (MEASURED; one parameter in 16
+sampled; anchor at 7 saved steps, continuations `K0Xb`, `K0Xc`, `FX3`; `~/upb-runtime/audit/ema_lag*_20261213.json`
+on worker 1).** (a) The averaged model has covered 0.91-0.93 of the raw model's displacement at every saved step
+of every run; its nearest point on the saved raw path is about 180 steps behind at step 2,000 and 400 behind at
+4,000 — not "the model of 1,000 steps earlier" (section 6.5 was wrong). (b) 50-87 % of the distance between the
+averaged and the raw weights is OFF the raw path: the average is mostly a different, smoother point, not an
+earlier one. (c) The raw model's displacement grows like the square root of the steps (anchor: 1.4, 2.2, 3.3,
+4.9, 7.2, 10.4 at 250 … 8,000) — the signature of a noise-driven walk; VERIFIED in the configurations: the
+learning rate is CONSTANT (`lr_min_ratio` 1.0) in the anchor and in every continuation. (d) Two seeds of one
+recipe give the same geometry to three digits, so the seed-to-seed sign flip of "raw against EMA" on the panels
+is not a difference in how far the average lags. HYPOTHESIS that replaces 6.5: raw weights sit on a noise shell
+around the average; which of the two scores better on 150 tokens is largely which random point was drawn; the
+fix is in the recipe (decay of the learning rate), and raw weights should not be read as "further along".
+Function-space check owed, no training (implementing agent, when the queued raw curve panels `n2r` are scored):
+if the acquisition counts of EMA at 3,000 / 4,000 lie between raw at 2,000 and raw at 4,000 in both seeds, lag
+still matters in function space; if EMA and raw at the same step differ by less than the seed-to-seed spread, it
+does not.
+**The trim (block ST2's manipulated variable; `docs/SUPERVISED_TRACK.md` 19, addendum).** VERIFIED by reading the
+trainer: no latent cache on disk — targets are read and encoded at every start, so the variable takes effect
+without invalidating anything, on donor, replay AND both development sets, never on prompts. MEASURED on 540
+sampled targets: with the playbook's margins the cut falls more than 0.05 s BEFORE STIT's own estimate of the end
+of speech in 97 clips (18 %), and 10 % of removed tails hold frames clearly above the noise floor against 3 % of
+removed leads. The margins are therefore NOT cleared for use.
+**Phone inventories (VERIFIED, text only; ZS1's `inventory.json`).** Of the tokens of 16 languages the anchor
+never saw, 78-100 % are segment types it was trained on; "new combinations" are at most 16 % (Amharic) and "new
+feature values" at most 16 % (Russian); two unseen languages (Zulu, Luganda) contain nothing unseen.
+
+## 7. Is the architecture the right one? (13 December; the coordinator's critique — HYPOTHESES with their tests, nothing here is a result unless marked)
+What UPB is today: an English flow-matching foundation, fully fine-tuned; text replaced by an encoder with a
+per-symbol lane, a feature lane and modifier vectors (`hybrid_v3`); a language embedding (dropped 40 % of the time
+in training, null for unknown languages); an implicit stop head; languages added by sequential continuation with
+replay; evaluation by one phone recogniser. Seven assumptions carry it. For each: the simpler alternative and the
+test that separates them.
+| # | assumption carried | why it may be wrong | simpler alternative | discriminating test (cost) | if the alternative wins |
+|---|---|---|---|---|---|
+| A1 | universality needs COMPOSITION of features | with only seven training languages, 78-100 % of an unseen language's tokens are already seen types (6.10); each language added shrinks the rest. Composition may matter for a few per cent of tokens | universality by COVERAGE: choose training languages as a set cover of segment types and feature values | text only: coverage of a large inventory database by 7 / 23 / greedy-N languages (CPU); ZS1's class C reading (queued) | the research claim narrows to "modifier transfer"; effort moves to choosing and cleaning languages |
+| A2 | the hybrid encoder (lanes, modifier vectors, twin terms) is needed | the flat control was never beaten on trained phones; twin terms gave no gated gain; above strength 1 the modifier destroys its base | flat symbol table INITIALISED from the feature vectors (a linear map), then free: composition at initialisation, no lanes | C1-F (queued) and ZS1 class C; then one anchor-recipe run of the initialised-flat encoder (about 1.5 h) | drop lanes and modifier machinery; one encoder, fewer hyper-parameters |
+| A3 | a language embedding helps | it lets the model store allophony per language, which is what transfer to an unseen language lacks; unseen languages get a condition that is only seen through dropout | no language input: phones and the voice prompt carry everything | generation only on ZS1's panel: trained languages with the null language; unseen languages with the nearest trained language (minutes) | remove it at the next retrain; "language" stops being an interface concept |
+| A4 | an implicit stop head | exposure bias on self-generated states (6.9) | explicit duration (per utterance first) | cap forensics (CPU), then the from-scratch stop test | duration predictor; caps disappear by construction |
+| A5 | full fine-tuning + sequential acquisition | forgetting, replay engineering, raw / EMA instability at a constant learning rate | periodic JOINT retrain (block JT1, `docs/SUPERVISED_TRACK.md` 21); per-language adapters between retrains | JT1 (about 6 h); one adapter arm (1-2 h) | Track S becomes data selection; continuation survives only as a fast preview |
+| A6 | an English foundation is the right start | the project's own earlier line (`upb-23`, release v0.1.0) reached 23 languages by training ONLY an encoder over a frozen multilingual backbone — less compute and no forgetting by construction; the present line gave that up for an independent backbone | encoder-only over a frozen multilingual backbone, where one may be used | reference arm: `upb-23` on ZS1's panel (those 23 languages are its TRAINING languages: a supervised ceiling, generation only, if the matched-panel tool can run it) | if the gap to that ceiling is large and the licence allows: the backbone, not the encoder, is where data should go |
+| A7 | fifteen hours of speech are enough to study these questions | seed spreads of 70-86 on one count, sign flips, a 12-sentence panel: much of what is being engineered around may be small-data noise | more data per language before more method | one dose-doubling arm inside JT1 (same steps, twice the rows of two languages) | results below a data threshold are not architectural facts; state the threshold |
+**Also unexamined**: the INPUT side of the product — the model speaks phones, users have text; for a low-resource
+language the transcription step is probably the true ceiling, and no experiment measures it (audit owed: 30 rows
+per language, text → phones → audio). And a definition of done: "universal" has no operational threshold yet.
+PROPOSED (owner to accept or change): a language counts as supported when, from automatic transcriptions and with
+ANOTHER speaker's prompt, the phone-error gap to real speech is within 0.05 on a recogniser that is valid there,
+no generation reaches the cap, and a blinded listener check of its contrastive sounds passes.
+**The smallest design that might do the job ("UPB-lite", a hypothesis to test, not a plan)**: flat symbol table
+initialised from features; no language input; joint training on a coverage-selected set with trimmed targets and a
+decaying learning rate; explicit duration; adapters for a fast preview of a new language. Every component is
+decided by one row above; none requires the others.

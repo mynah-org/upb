@@ -1042,6 +1042,23 @@ and the zˤ joint count are the guards); 12 sentences per language.
 **Prediction**: STOP REPAIRED in both seeds (trailing lower by 0.4-0.9 s); Yoruba at the cap falls from 7 to at
 most 3; acquisition unchanged.
 
+### 19.1 Verification of the block's premises (13 December, after the refusal; for whoever writes its successor)
+- **Latent cache**: VERIFIED none. `upbn/acquire3.py` builds `cache = partial(cache_audio_rows, …)` and calls it on
+  donor, donor development, replay and replay development rows at every start; `trim_edges` runs inside it on the
+  TARGET only. Consequences: nothing to invalidate; BUT development losses of a trimmed and an untrimmed arm are
+  computed on different targets and must not be compared; and the variable is recorded nowhere — the successor
+  must write it into the configuration and log trimmed seconds per role and per edge before any arm is trusted.
+- **Final phones**: MEASURED (540 sampled targets, `PLAN.md` 6.10): the cut precedes STIT's speech end by more
+  than 0.05 s in 18 % of clips. NOT MEASURED: which final phones are lost (the sample script's phone-class split
+  is invalid — its manner names did not match the table). Owed before any trimmed training: a forced-alignment
+  check of the last phone on 50 donor + 50 replay clips, voiceless stops and fricatives first, and margins chosen
+  so that fewer than 2 % of clips are cut before the aligned end.
+- **Comparability of the controls**: the partners named (`K0L` on worker 2, `K0Lb` on worker 1) differ from the
+  trimmed arms in worker as well as in trimming for one seed, and each pair shares a seed but the seeds' stop
+  counts differ by 20 against 9 — a same-seed, same-worker untrimmed partner is required (retrain it; 25 minutes).
+- **Constant learning rate** (VERIFIED in every configuration, `lr_min_ratio` 1.0) is a second untested recipe
+  variable that acts on stopping; the successor crosses it with the trim (`PLAN.md` 6.9, step 2).
+
 ## 20. Probe ZS1: what does the anchor do with languages it never saw? (PRE-REGISTERED 13 December, before any of its entries exists; owner's request; generation only, no training)
 **Genealogy, as verified.** VERIFIED: the three parents (`W2-HYBRID` = G1, `W2-HYBRID-P2`, `W2-FLAT`) start from the
 English foundation (`docs/MODEL_REGISTRY.md`, "Foundation") and were trained for 8,000 steps on one manifest of seven
@@ -1087,3 +1104,35 @@ SUPPORTED C reading motivates the true core-lane held-out cell (`PLAN.md` 6.9, s
 the product argument for the hybrid encoder on unseen sounds and leaves only the modifier-transfer result.
 **Predictions**: T PARTIAL overall, GOOD for the Bantu pair (zu, lg); sequence novelty costs little; C: hybrid
 better than flat on vowels (ɨ, y, ø), no difference on β; F: both fail towards the plain base.
+
+## 21. Block JT1: is the Swahili loss an artefact of SEQUENTIAL acquisition? (DESIGN of 13 December — not pre-registered until its launcher exists and the design is reviewed; nothing queued)
+**Question.** `K0X` / `K0Xb` (G1 + 4,000 steps on 3,000 Kabyle and 3,000 replay rows) acquire Kabyle and lose 0.08
+of Swahili phone accuracy. Three explanations predict different things when Kabyle is learned JOINTLY: (i)
+forgetting from sequential training — no loss in a joint run; (ii) interference (shared symbols with other
+realisations, or two Common Voice corpora) — the same loss in a joint run; (iii) drift from 4,000 further steps at
+a constant learning rate — the loss also WITHOUT Kabyle.
+**Arms** (all: the anchor's own trainer, recipe `old_drop`, encoder `hybrid_v3`, batch 8, the same seed as G1, from
+the foundation, untrimmed — the anchor's contract, so that only the question varies):
+| arm | data | steps (saves) | answers |
+|---|---|---|---|
+| `JT-U` | the anchor's 11,412 rows + the 2,999 Kabyle donor rows of `K0Xb` (its recorded selection), uniform over rows | 12,000 (8,000; 10,000; 12,000) | joint at the sequential chain's total of 8,000 + 4,000 steps |
+| `JT-M` | the same, Kabyle rows repeated so that Kabyle's share of exposures equals the chain's (chain: half of each batch of 4,000 steps × 8 × 4 flow draws; compute the share from both configurations and record it) | 12,000 | joint at matched Kabyle exposure |
+| `JT-0` | the anchor's rows only: G1 RESUMED from step 8,000 to 12,000 (valid because the learning rate is constant) | +4,000 | drift without Kabyle |
+Sequential side, existing: `K0Xb`, `K0Xc` at 4,000 (EMA). Compute: steps are matched; per-step cost differs (the
+continuation draws four flow samples per step): report wall-clock GPU time and exposures for every arm beside the
+steps, and read at the joint arm's 8,000 / 10,000 / 12,000 so that a compute-matched point exists whichever
+measure is taken. About 6 GPU-hours with panels (two 12,000-step runs at about 100 steps per minute, one of 4,000).
+**Readout** (EMA and raw; panel version 2 if it exists, else the current panels, stated): Swahili and the other
+calibrated parent languages, paired by sentence against G1-EMA; the Kabyle panels (zˤ joint, q, sˤ); caps.
+**Decision rules (to be frozen at pre-registration).** Swahili loss = paired difference to G1-EMA.
+- SEQUENTIAL ARTEFACT: both joint arms lose less than 0.03 with intervals excluding the chain's 0.08, `JT-0` loses
+  less than 0.03, and zˤ joint is at least 100 of 150 → generations are retrains (`PLAN.md` A5).
+- INTERFERENCE: the joint arms lose 0.05 or more and `JT-0` does not → the cause is in the data or the symbols:
+  Swahili confusions by "phone shared with Kabyle", corpus audit; replay engineering cannot fix it.
+- DRIFT: `JT-0` alone loses 0.05 or more → the loss is not about Kabyle at all: learning-rate decay first.
+- Anything else: MIXED, with the three numbers. One seed: every outcome is EXPLORATORY and the winner is repeated
+  on a second seed before a method is changed.
+**Implementing agent, before pre-registration**: find the anchor's launcher (the run directory's recorded sources
+and `experiments/r9/v3/`), prove it by reproducing G1's first 250 steps bit for bit against the saved
+`checkpoint_000250.pt`; build the two manifests with receipts; confirm that resume of the anchor run is supported
+by its trainer revision; isolate every arm's directory; then a scientific review of this section.
