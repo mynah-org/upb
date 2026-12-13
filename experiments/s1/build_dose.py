@@ -41,6 +41,13 @@ def sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
+def source_sha_problem(recorded_sha, parsed_sha):
+    """Return a refusal message when the receipt did not describe the bytes that were parsed."""
+    if recorded_sha == parsed_sha:
+        return None
+    return f"parsed sha256 {parsed_sha} != receipted sha256 {recorded_sha}"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("source"); ap.add_argument("substring"); ap.add_argument("lang"); ap.add_argument("out")
@@ -194,6 +201,11 @@ def main() -> int:
         invocation=[os.path.relpath(x, sroot) if x == a.source else ("<OUT>" if x == a.out else x) for x in sys.argv[1:]],
         selector=S, notes="" if a.source_name and a.licence else "no licence given on the command line: the donor receipt of each training run carries it",
     )
+    recorded_source_sha = receipt.get("sources", [{}])[0].get("sha256")
+    problem = source_sha_problem(recorded_source_sha, source_sha)
+    if problem:
+        print(f"source changed during build: {problem} for {a.source}; RECEIPT.json not written — discard {a.out}", file=sys.stderr)
+        return 5
     receipt["status"] = report["status"]
     RCP.write(os.path.join(a.out, "RECEIPT.json"), receipt)
     print(json.dumps({"status": report["status"], "files": report["files"], "leakage_check": report["leakage_check"], "overlap": nested,
