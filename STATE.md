@@ -15,10 +15,30 @@ Last update: 2026-12-13 12:20 UTC (clock of the workers). **Both workers run que
   alive, GPU busy at 15:11. Its following `healthy` round (15:20) is still to be read.
 - GPU idle time caused: worker 1 about 14:34-15:00 UTC (the legacy job ran 14:36-14:55 on it); worker 2 about five
   minutes around 15:05-15:10.
-- STILL OPEN (owner's decision): the old campaign's `@reboot … power_recover.sh` and `night_keeper.sh` cron lines on
-  both workers restart legacy lanes at every reboot; with `auto_retry.sh` stopped and the entry held, nothing of
-  them can take the GPU today, but a reboot starts `auto_retry.sh` again (it retries only entries FAILED by time
-  limit: none is left in that state). The cause of the reboot is unknown.
+- **Legacy entry points disabled on BOTH workers (owner's instruction, 15:12 UTC)**; crontab backups:
+  `~/upb-runtime/audit/crontab.backup.20261213T15125*Z` on each worker. Commented out: `@reboot … power_recover.sh`
+  (both), `@reboot … serial_gate.py` (worker 2). **`night_keeper.sh` is KEPT, without its lane argument**: it is
+  shared with the current campaign — it writes the queue snapshot and its time that the PEER's budget guard reads,
+  and keeps the page-cache guard and the peer sync alive; with a lane argument it also restarted a legacy lane
+  worker. Verified at the 15:20 round on both workers: `ok lanes=`, snapshot 102 s old, cache guard and peer sync
+  alive, budget guard `COMPLETE` with no stale charge. NOT done: the legacy lane workers started by the reboot on
+  worker 1 are idle tmux sessions (`upb-dgx1r9*`) and end by themselves; worker 2's legacy queues still hold 28
+  PENDING legacy entries (lanes `dgx2r9t`, `dgx2r9y`) — nothing starts them now (no lane worker is launched any
+  more), but they should be HELD by whoever cleans the old campaign; worker 2's legacy `auto_retry.sh` is still
+  running and has nothing it may retry.
+- **Compute lost**: the training `K0Xc` from 14:24 to 14:34 UTC (10 min, redone from step 0); worker 1's GPU idle
+  for the campaign 14:34-15:00 UTC (26 min, of which the legacy evaluation used 19 min outside the budget's
+  count). The scientific plan is unchanged: every queued entry is still queued; worker 1's queue ends about 45
+  minutes later than planned.
+- **Cause of the reboot: unknown** (no memory, temperature or panic line before it; a power dip is the likeliest).
+  Since 15:13 UTC a sampler writes one synced line per minute on each worker — `~/upb-runtime/audit/mem_util.csv`:
+  time, total / used / available memory (MB), swap used, load, GPU temperature and power — so that the minute
+  before a future crash is on disk. At 15:21 UTC worker 1 used 31 GB of 125 with 93 GB available while training.
+- **Recovery checkpoints**: analysis and proposal in `docs/RECOVERY_CHECKPOINTS.md` (measured: a checkpoint is
+  5.02 GB, 2.6 s to write with fsync; proposed: a recovery point every 5 minutes, two kept, about 1.4-2.2 %
+  overhead, 15 GB per training). **Not implemented; the active trainer is unchanged.** Two independent reviews of
+  the proposal are running (implementation and scientific); implementation only after them, as one trainer
+  revision with the resume invariants (checklist D, items 03 / 04).
 
 ### The incident as first recorded (14:52 UTC)
 - **What happened.** Worker 1 rebooted at 14:34 UTC (`who -b`; the previous boot's kernel log ends at 14:33:04 with
@@ -65,7 +85,7 @@ budget (worker 1): `cd ~/upb && . standalone/env.sh && python3 standalone/budget
 | queue worker | started by the keeper at 15:00 UTC (ends after the entry running at 23:00 UTC; the keeper restarts it) | started by the keeper at 15:10 UTC |
 | keeper | LIVE since 13:52 UTC; restart observed 15:00 UTC | LIVE since 14:38 UTC; restart observed 15:10 UTC |
 | running / pending at 13:40 UTC | French curve seed 1 (`SA-f2r1-FX3-*`: training done, panels running), then `K0Xb2k` panels, `K0Xc` (third curve seed) | `SA-f2w2-FX3b-TRAIN` (French seed 2), then its panels, `A0B0` (chain stage 2), `PFZS1/2` (flat-encoder holdout) |
-| budget (owner, 13 December afternoon) | **HARD cap 180 GPU-hours, SOFT cap 140** (authorisation file updated on both workers at 14:27 UTC, previous file kept beside it). At 14:27 UTC: **consumed 99.2 h** (the guard's figure, its 0.5 h peer margin included); **committed 24.9 h** by the queued entries' own estimates (worker 1: 44 entries, 11.3 h; worker 2: 74 entries, 13.6 h) — about 19 h by today's measured durations; **consumed + committed 124.1 h** (about 118 measured): under the soft cap. See "Budget rule" below | — |
+| budget (owner, 13 December afternoon; at 15:21 UTC the guard read 100.7 h consumed) | **HARD cap 180 GPU-hours, SOFT cap 140** (authorisation file updated on both workers at 14:27 UTC, previous file kept beside it). At 14:27 UTC: **consumed 99.2 h** (the guard's figure, its 0.5 h peer margin included); **committed 24.9 h** by the queued entries' own estimates (worker 1: 44 entries, 11.3 h; worker 2: 74 entries, 13.6 h) — about 19 h by today's measured durations; **consumed + committed 124.1 h** (about 118 measured): under the soft cap. See "Budget rule" below | — |
 | free disk | 833 GB | 968 GB |
 | scoring chains (tmux on worker 1) | `upb-c1b-readout`, `upb-n2b-readout`, `upb-n2k-readout`, `upb-n2c-readout`, `upb-a0b0-readout`, `upb-c1f-readout`, `upb-f2-readout`; markers under `~/upb-runtime/exp/nc1/logs/<tag>.DONE|FAILED`; finished: `ema`, `n2`, `c1` | — |
 | release candidate | `v0.2.0-preview.1` staged at `~/upb-runtime/releases/v0.2.0-preview.1-staging.20261213T092442Z/` (39 files, `SHA256SUMS` `4d844c2b…569e`); licence decided (weights CC BY 4.0, code MIT); clean-environment and matched-environment checks done; listening pack delivered to the owner; **only the owner's listening and approval remain; nothing is uploaded** | — |
@@ -173,6 +193,7 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
 - [x] Muse review of today's fixes reconciled (`RECONCILIATION.md`, last section): six findings accepted, each tied to the event it must precede (deploy, STIT push, calibration, French readout)
 
 **E. Operations**
+- [~] rolling recovery checkpoints (owner, 13 December): analysis and proposal written (`docs/RECOVERY_CHECKPOINTS.md`); reviews running (`.work` review directory `20261213_recovery`). **Open**: reconcile both reviews into `reviews/20261213_recovery/`; then implement with the patch specification's items as ONE trainer revision (plan in the document, section 6), measure the in-process overhead, run the abrupt-interruption test, stage review. Not before
 - [x] keeper: LIVE on both workers (worker 1 since 13:52 UTC, worker 2 since 14:38 UTC); **both first restarts observed** through the round-5 review's success sequence — worker 2 at its normal time limit (15:10 UTC), worker 1 after an unexplained reboot (15:00 UTC) — see the incident section. Next workers end about 23:00 UTC (worker 1) and 23:10 UTC (worker 2): the keeper restarts them unattended. Open: worker 2's `healthy` round after its restart to be read once; installed revisions unchanged (`3068d54`, `ef1cb71`)
 - [ ] runner's reuse path closed (idle boundary) · [ ] GPU sampler and readout chains checked alive after the restart
 - [~] overnight work — every block pre-registered, reviewed before queueing (`reviews/20261213_night/RECONCILIATION.md`, four parts), rendered on its worker, checked for literal variables / missing inputs / existing output directories, budget read live (97.8 of 140 h at 13:46 UTC):
