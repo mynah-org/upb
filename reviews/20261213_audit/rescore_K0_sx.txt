@@ -1,0 +1,7 @@
+Re-scoring check of 13 December, 08:40 UTC (worker 1): the generation directory K0/gen_sx (raw weights, made and scored
+on 12 December inside its queue entry) was copied under the audit directory and scored again with the day's checkout
+(standalone/run_score.sh COPY K0 2; 2 min 11 s). Comparison of the per-token export with the original:
+token records 856 / 856; records that differ (every field except the file path): 0;
+probe summary equal in every field except the path of its input (schema, probe directory, alignment, layer,
+definition of novel words, statistics, probe hashes, cells).
+The copy and its outputs are kept on the worker under upb-runtime/audit/rescore_<time>/.

@@ -1,0 +1,656 @@
+[
+ {
+  "pair": "FR3/gen_fr0500 vs FR3-EMA/gen_fr0500",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "c6ee058b39d8",
+  "step": 500,
+  "records": 200,
+  "bundle_revisions": [
+   "b3bf580220228a3912433dd6f96cb6155e5b8567",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "FR3/gen_fr1000 vs FR3-EMA/gen_fr1000",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "19f3906c41df",
+  "step": 1000,
+  "records": 200,
+  "bundle_revisions": [
+   "b3bf580220228a3912433dd6f96cb6155e5b8567",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "FR3/gen_pv vs FR3-EMA/gen_pv",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "19f3906c41df",
+  "step": 1000,
+  "records": 188,
+  "bundle_revisions": [
+   "b3bf580220228a3912433dd6f96cb6155e5b8567",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "FS0/gen_fr1000 vs FS0-EMA/gen_fr1000",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "76b01fa2cd8f",
+  "step": 1000,
+  "records": 200,
+  "bundle_revisions": [
+   "a9e74f8e5d4f87b7296ea2d42f1be358e5dcf58e",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "G1-RAW/gen_hx vs G1-EMA/gen_hx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "0eedf70c4b1b",
+  "step": 8000,
+  "records": 100,
+  "bundle_revisions": [
+   "16ceef2",
+   "16ceef2"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "G1-RAW/gen_pv vs G1-EMA/gen_pv",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "0eedf70c4b1b",
+  "step": 8000,
+  "records": 188,
+  "bundle_revisions": [
+   "16ceef2",
+   "16ceef2"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "G1-RAW/gen_qx vs G1-EMA/gen_qx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "0eedf70c4b1b",
+  "step": 8000,
+  "records": 407,
+  "bundle_revisions": [
+   "16ceef2",
+   "16ceef2"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "G1-RAW/gen_sx vs G1-EMA/gen_sx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "0eedf70c4b1b",
+  "step": 8000,
+  "records": 58,
+  "bundle_revisions": [
+   "16ceef2",
+   "16ceef2"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "G1-RAW/gen_zx vs G1-EMA/gen_zx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "0eedf70c4b1b",
+  "step": 8000,
+  "records": 146,
+  "bundle_revisions": [
+   "16ceef2",
+   "16ceef2"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "K0/gen_hx vs K0-EMA/gen_hx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [
+   "files of the bundle directory that differ but are not among the evaluator's declared sources (not loaded): ['acquire3.py', 'objective3.py'] (bundle revisions 9a2c9a48e413661d5f9378cc08f1b841ae0ccee3 / c89b99e)"
+  ],
+  "checkpoint": "c4e7e494c8f6",
+  "step": 1000,
+  "records": 100,
+  "bundle_revisions": [
+   "9a2c9a48e413661d5f9378cc08f1b841ae0ccee3",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "K0/gen_pv vs K0-EMA/gen_pv",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "c4e7e494c8f6",
+  "step": 1000,
+  "records": 188,
+  "bundle_revisions": [
+   "f04e60f47f75355503e7fc92e081766fbf0a936f",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "K0/gen_qx vs K0-EMA/gen_qx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "c4e7e494c8f6",
+  "step": 1000,
+  "records": 407,
+  "bundle_revisions": [
+   "c89b99e",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "K0/gen_sx vs K0-EMA/gen_sx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [
+   "files of the bundle directory that differ but are not among the evaluator's declared sources (not loaded): ['acquire3.py', 'objective3.py'] (bundle revisions 9a2c9a48e413661d5f9378cc08f1b841ae0ccee3 / c89b99e)"
+  ],
+  "checkpoint": "c4e7e494c8f6",
+  "step": 1000,
+  "records": 58,
+  "bundle_revisions": [
+   "9a2c9a48e413661d5f9378cc08f1b841ae0ccee3",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "K0/gen_zx vs K0-EMA/gen_zx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [
+   "files of the bundle directory that differ but are not among the evaluator's declared sources (not loaded): ['acquire3.py', 'objective3.py'] (bundle revisions 9a2c9a48e413661d5f9378cc08f1b841ae0ccee3 / c89b99e)"
+  ],
+  "checkpoint": "c4e7e494c8f6",
+  "step": 1000,
+  "records": 146,
+  "bundle_revisions": [
+   "9a2c9a48e413661d5f9378cc08f1b841ae0ccee3",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "K0L/gen_hx vs K0L-EMA/gen_hx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "e0c7a8b11bb1",
+  "step": 2000,
+  "records": 100,
+  "bundle_revisions": [
+   "9943e80a4355839ae192cef002a1c1f674ba6610",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": true
+ },
+ {
+  "pair": "K0L/gen_qx vs K0L-EMA/gen_qx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "e0c7a8b11bb1",
+  "step": 2000,
+  "records": 407,
+  "bundle_revisions": [
+   "9943e80a4355839ae192cef002a1c1f674ba6610",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": true
+ },
+ {
+  "pair": "K0L/gen_sx vs K0L-EMA/gen_sx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "e0c7a8b11bb1",
+  "step": 2000,
+  "records": 58,
+  "bundle_revisions": [
+   "9943e80a4355839ae192cef002a1c1f674ba6610",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": true
+ },
+ {
+  "pair": "K0L/gen_zx vs K0L-EMA/gen_zx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "e0c7a8b11bb1",
+  "step": 2000,
+  "records": 146,
+  "bundle_revisions": [
+   "9943e80a4355839ae192cef002a1c1f674ba6610",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": true
+ },
+ {
+  "pair": "K0Lb/gen_hx vs K0Lb-EMA/gen_hx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "5173bacab74d",
+  "step": 2000,
+  "records": 100,
+  "bundle_revisions": [
+   "b3bf580220228a3912433dd6f96cb6155e5b8567",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "K0Lb/gen_pv vs K0Lb-EMA/gen_pv",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "5173bacab74d",
+  "step": 2000,
+  "records": 188,
+  "bundle_revisions": [
+   "b3bf580220228a3912433dd6f96cb6155e5b8567",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "K0Lb/gen_qx vs K0Lb-EMA/gen_qx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "5173bacab74d",
+  "step": 2000,
+  "records": 407,
+  "bundle_revisions": [
+   "b3bf580220228a3912433dd6f96cb6155e5b8567",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "K0Lb/gen_sx vs K0Lb-EMA/gen_sx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "5173bacab74d",
+  "step": 2000,
+  "records": 58,
+  "bundle_revisions": [
+   "b3bf580220228a3912433dd6f96cb6155e5b8567",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "K0Lb/gen_zx vs K0Lb-EMA/gen_zx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "5173bacab74d",
+  "step": 2000,
+  "records": 146,
+  "bundle_revisions": [
+   "b3bf580220228a3912433dd6f96cb6155e5b8567",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": false
+ },
+ {
+  "pair": "K0b/gen_hx vs K0b-EMA/gen_hx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "37e20b8e0e34",
+  "step": 1000,
+  "records": 100,
+  "bundle_revisions": [
+   "fe85e378c699b6e651a70f6d938a13560641ee7e",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": true
+ },
+ {
+  "pair": "K0b/gen_qx vs K0b-EMA/gen_qx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "37e20b8e0e34",
+  "step": 1000,
+  "records": 407,
+  "bundle_revisions": [
+   "fe85e378c699b6e651a70f6d938a13560641ee7e",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": true
+ },
+ {
+  "pair": "K0b/gen_sx vs K0b-EMA/gen_sx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "37e20b8e0e34",
+  "step": 1000,
+  "records": 58,
+  "bundle_revisions": [
+   "fe85e378c699b6e651a70f6d938a13560641ee7e",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": true
+ },
+ {
+  "pair": "K0b/gen_zx vs K0b-EMA/gen_zx",
+  "class": "VERIFIED",
+  "problems": [],
+  "notes": [],
+  "checkpoint": "37e20b8e0e34",
+  "step": 1000,
+  "records": 146,
+  "bundle_revisions": [
+   "fe85e378c699b6e651a70f6d938a13560641ee7e",
+   "c89b99e"
+  ],
+  "declared_sources": [
+   "encoder.py",
+   "eval_upb_native.py",
+   "hybrid/tts/phonemes/batch.py",
+   "phonetics.py",
+   "serving_bridge.py",
+   "upbn/encoder.py",
+   "upbn/phonetics_v2.py",
+   "upbn/schema_v3.py"
+  ],
+  "a_side_is_a_fetched_copy": true
+ }
+]

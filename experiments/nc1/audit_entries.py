@@ -148,7 +148,7 @@ def audit_generation(e, env, step, args, t0, t1):
             if got - exp:
                 problems.append("records that are not sentences of the panel")
             if exp - got:
-                c["note_missing"] = "sentences of the panel without a record (the evaluator's duration or language filter); the same set as the raw partner is checked below"
+                problems.append(f"{len(exp - got)} sentences of the panel have no record")
             ipa = {str(x["filename"]): x["ipa"] for x in rows}
             if any(ipa.get(str(x["filename"])) != x.get("ipa") for x in rec):
                 problems.append("a record's text differs from the panel's")
@@ -159,7 +159,13 @@ def audit_generation(e, env, step, args, t0, t1):
     if len({(str(x.get("filename")), x.get("seed"), str(x.get("condition"))) for x in rec}) != len(rec):
         problems.append("the same sentence and seed twice in the records")
     rows_c = con.get("rows") or {}
-    c["evaluator_rows"] = {k: rows_c.get(k) for k in ("in_manifest", "chosen", "admissible", "by_language")}
+    c["evaluator_rows"] = {k: rows_c.get(k) for k in ("in_manifest", "chosen", "admissible", "by_language", "manifest_sha256")}
+    idx = ck[:-3] + ".json"                                    # the producing training's own index, when the checkpoint still sits beside it
+    if os.path.isfile(idx) and not ck.endswith("chimera.pt"):
+        ih = json.load(open(idx)).get("full_sha256")
+        c["training_index_sha256_equal"] = ih == cp.get("sha256")
+        if ih != cp.get("sha256"):
+            problems.append("the checkpoint's hash is not the one in the index its training wrote")
     if os.path.isfile(panel) and rows_c.get("manifest_sha256") != sha256(panel):
         problems.append("the panel hash the EVALUATOR recorded is not the panel file's hash now")
     if os.path.realpath(str(rows_c.get("manifest"))) != os.path.realpath(panel):
@@ -187,7 +193,8 @@ def audit_generation(e, env, step, args, t0, t1):
     present = [w for w in wavs if os.path.isfile(w)]
     outside = [w for w in present if not (t0 - 2 <= os.stat(w).st_mtime <= t1 + 2)]
     c["audio_files_written_inside_window"] = f"{len(present) - len(outside)} of {len(present)} present as WAV"
-    if outside:
+    stale_audio = bool(outside) and len(outside) == len(present) and all(os.stat(w).st_mtime < t0 - 2 for w in outside)
+    if outside and not (stale_audio and m < t0 - 2):           # everything older than the entry = a reuse (classified below), anything else = a failure
         problems.append(f"{len(outside)} audio files were not written inside the entry's window")
     eff = r.get("effective_config") or {}
     c["effective_config"] = eff
@@ -248,7 +255,7 @@ def audit_training(e, env, step, args, t0, t1):
     if r.get("status") != "COMPLETE" or r.get("steps") != want:
         problems.append(f"status {r.get('status')!r}, steps {r.get('steps')} of {want}")
     opt = lambda name, default=None: args[args.index(name) + 1] if name in args else default  # noqa: E731
-    asked = {"seed": int(opt("--seed", 20261209)), "twin_weight": float(opt("--twin-weight", 0.0)), "exclude_donor_segments": opt("--exclude-donor-segments", ""),
+    asked = {"seed": int(opt("--seed", 20261209)), "twin_weight": float(opt("--twin-weight", 0.0)), "exclude_donor_segments": opt("--exclude-donor-segments", ""), "flow_batch_multiplier": int(opt("--flow-batch-multiplier", 1)),
              "max_donor_rows": int(opt("--max-donor-rows", 0)), "max_replay_rows": int(opt("--max-replay-rows", 0)), "parent_weights": opt("--parent-weights", "ema"),
              "lr_min_ratio": float(opt("--lr-min-ratio", 1.0)), "lr_encoder": float(opt("--lr-encoder", 2e-4)), "scope": opt("--scope")}
     if step == "smoke":                                        # the runner's smoke step itself bounds the rows (experiments/nc1/run.sh: 200 donor rows, 70 replay rows, 6 steps)
@@ -312,7 +319,17 @@ def audit_training(e, env, step, args, t0, t1):
         c["smoke_weights_removed"] = os.path.isfile(os.path.join(d, "cleanup.json")) and not cks
         if cks:
             problems.append("smoke weights still present")
-    return ("FAILED" if problems else "VERIFIED"), c, problems, unverified
+    return ("FAILED" if problems else "UNVERIFIED" if unverified else "VERIFIED"), c, problems, unverified
+
+
+def gate_dispatch(cls, problems, unverified, dispatch_problem, dispatch_unknown):
+    """The dispatched command is part of the class: another command than the queue's fails the entry, no dispatch
+    record leaves it unverified (never VERIFIED)."""
+    if dispatch_problem:
+        return "FAILED", list(problems) + [dispatch_problem], unverified
+    if dispatch_unknown and cls == "VERIFIED":
+        return "UNVERIFIED", problems, list(unverified) + [dispatch_unknown]
+    return cls, problems, unverified
 
 
 def audit_derive(step, args, t0, t1):
@@ -374,6 +391,8 @@ def main(argv):
             disp = json.load(open(pv_)).get("command") if os.path.isfile(pv_) else None
             row["dispatched_command_equals_queue_command"] = (disp == e["command"].replace("{run_dir}", rd)) if disp else None
             row["dispatched"] = (disp or "").split("/run.sh ")[-1].replace(rd + "/results.json ", "").replace(HOME, "~")
+            dispatch_problem = "the command the worker dispatched is not the queue's command" if row["dispatched_command_equals_queue_command"] is False else None
+            dispatch_unknown = "no dispatch record of the worker for this entry" if row["dispatched_command_equals_queue_command"] is None else None
             try:
                 if step in ("gen", "read", "preserve", "gen-lang"):
                     cls, c, problems, unv = audit_generation(e, env, step, args, t0, t1)
@@ -385,6 +404,7 @@ def main(argv):
                     cls, c, problems, unv = "UNVERIFIED", {}, [], [f"step {step}: no artefact check written for it"]
             except Exception as exc:                              # an audit that cannot read an artefact says so
                 cls, c, problems, unv = "UNVERIFIED", {}, [], [f"audit error: {type(exc).__name__}: {exc}"]
+            cls, problems, unv = gate_dispatch(cls, problems, unv, dispatch_problem, dispatch_unknown)
             row.update({"class": cls, "checks": c, "problems": problems, "unverified": unv})
         res["entries"].append(row)
     os.makedirs(os.path.dirname(out), exist_ok=True)
