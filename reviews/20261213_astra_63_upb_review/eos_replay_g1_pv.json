@@ -1,0 +1,131 @@
+{
+ "schema": "upb-eos-trace-summary/1",
+ "frame_s": 0.08,
+ "stop_threshold_of_the_generation": -1.0,
+ "systems": {
+  "G1-RAW": {
+   "generations": 188,
+   "at_cap": 34,
+   "speech_logit": -10.7794,
+   "after_mean_logit": -6.3854,
+   "after_max_logit": -4.1058,
+   "trailing_s_by_frames": 1.7652,
+   "sweep": {
+    "-1.0": {
+     "would_stop_early": 0,
+     "still_at_cap": 34,
+     "trailing_s_of_the_others": 1.7652,
+     "ambiguous_by_rounding": 0
+    },
+    "-2.0": {
+     "would_stop_early": 7,
+     "still_at_cap": 13,
+     "trailing_s_of_the_others": 1.4695,
+     "ambiguous_by_rounding": 0
+    },
+    "-3.0": {
+     "would_stop_early": 18,
+     "still_at_cap": 3,
+     "trailing_s_of_the_others": 1.3059,
+     "ambiguous_by_rounding": 1
+    },
+    "-4.0": {
+     "would_stop_early": 25,
+     "still_at_cap": 1,
+     "trailing_s_of_the_others": 0.9432,
+     "ambiguous_by_rounding": 0
+    },
+    "-5.0": {
+     "would_stop_early": 27,
+     "still_at_cap": 1,
+     "trailing_s_of_the_others": 0.723,
+     "ambiguous_by_rounding": 1
+    },
+    "-6.0": {
+     "would_stop_early": 32,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.5821,
+     "ambiguous_by_rounding": 0
+    },
+    "-8.0": {
+     "would_stop_early": 99,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.2948,
+     "ambiguous_by_rounding": 0
+    }
+   },
+   "replay_of_the_default": {
+    "stopped_normally": 154,
+    "crossing_at_the_last_saved_frame": 154,
+    "crossing_earlier_than_the_last_saved_frame": 0,
+    "no_crossing_in_the_saved_trace": 0,
+    "at_cap_but_a_crossing_in_the_trace": 0
+   },
+   "traces_without_an_observation": 0,
+   "manifest_generations_without_a_trace": 0,
+   "complete": true
+  },
+  "G1-EMA": {
+   "generations": 188,
+   "at_cap": 10,
+   "speech_logit": -11.2187,
+   "after_mean_logit": -6.6462,
+   "after_max_logit": -4.3256,
+   "trailing_s_by_frames": 1.5942,
+   "sweep": {
+    "-1.0": {
+     "would_stop_early": 0,
+     "still_at_cap": 10,
+     "trailing_s_of_the_others": 1.5942,
+     "ambiguous_by_rounding": 0
+    },
+    "-2.0": {
+     "would_stop_early": 3,
+     "still_at_cap": 4,
+     "trailing_s_of_the_others": 1.4449,
+     "ambiguous_by_rounding": 0
+    },
+    "-3.0": {
+     "would_stop_early": 8,
+     "still_at_cap": 1,
+     "trailing_s_of_the_others": 1.2063,
+     "ambiguous_by_rounding": 0
+    },
+    "-4.0": {
+     "would_stop_early": 13,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.9307,
+     "ambiguous_by_rounding": 0
+    },
+    "-5.0": {
+     "would_stop_early": 18,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.7242,
+     "ambiguous_by_rounding": 0
+    },
+    "-6.0": {
+     "would_stop_early": 19,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.5666,
+     "ambiguous_by_rounding": 1
+    },
+    "-8.0": {
+     "would_stop_early": 80,
+     "still_at_cap": 0,
+     "trailing_s_of_the_others": 0.3052,
+     "ambiguous_by_rounding": 1
+    }
+   },
+   "replay_of_the_default": {
+    "stopped_normally": 178,
+    "crossing_at_the_last_saved_frame": 178,
+    "crossing_earlier_than_the_last_saved_frame": 0,
+    "no_crossing_in_the_saved_trace": 0,
+    "at_cap_but_a_crossing_in_the_trace": 0
+   },
+   "traces_without_an_observation": 0,
+   "manifest_generations_without_a_trace": 0,
+   "complete": true
+  }
+ }
+}

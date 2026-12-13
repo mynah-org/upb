@@ -139,9 +139,13 @@ the anchor has not been read through the same generation path. No promotion rest
 - **Plain supervised Kabyle at 2,000 steps, two seeds** (`K0L`, `K0Lb`; section 34): joint zˤ 108 and 92 of 150
   (bar 100: met in one seed) — each seed about twenty tokens above its 1,000-step run (85, 72), the base at the
   level of real speech, the marking still short; plain twins kept (h 21 / 21 of 31, z 23 / 22 of 24, plain k judged
-  q 2 and 3 of about 73, real speech 4); q judged q 0.49 and 0.48 of 434 — a better separation of q from plain k
-  (d' 1.89, 1.69) than every contrast arm trained from the anchor (1.53, 1.71, 0.85, 0.83), without their twin
-  damage; no calibrated parent language degraded. NOT established: that exposure explains the gap to the twin term
+  q 2 and 3 of about 73, real speech 4); q judged q 0.49 and 0.48 of 434; separation of q from plain k d' 1.89 and
+  1.69 against 1.53, 1.71, 0.85, 0.83 for the contrast arms trained from the anchor — **CORRECTED 2026-12-13
+  (independent review, finding 10): the earlier wording "better than every contrast arm" was wrong as written:
+  the second seed's 1.69 is below one contrast arm's 1.71, and in that seed plain k decoded as k is 44 of 73
+  against the registered minimum of 45 (a failed twin prediction, section 34 of the readout). What holds: one seed
+  above all four, the other above three of four, with no matched exposure and no paired uncertainty — not a
+  recipe claim**; no calibrated parent language degraded. NOT established: that exposure explains the gap to the twin term
   (HYPOTHESIS; the matched comparisons are not run); full acquisition (q recall is half of real speech's).
 - **French, one hour, two seeds** (sections 32, 32.3): acquired by the round's rule at 500 steps (error 0.135-0.146
   against a floor of 0.178 and 0.37 without French speech); WORSE at 1,000 steps in all four one-hour arms
