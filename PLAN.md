@@ -1117,3 +1117,17 @@ provisional "ceiling for q" (probe, −13 %) is not supported by the signal. Wha
 are well preserved — the measures barely separate stops on RAW speech (0.60-0.69), so they cannot see a loss;
 burst-level measures (release spectrum in 10-20 ms windows, voice-onset lag) are owed before the codec question
 of 13.5's rule 1 is closed either way.
+
+### 13.11 Are fast contrasts REALISED at all in generated speech? (`reviews/20261213_research/gen_fast.py`; trained phones in the Kabyle panel, four block-C1 seeds against the panel's real recordings; same crude measures: EXPLORATORY)
+Separation of two sounds by one signal measure (area under the curve; 0.5 = none; real speech | generated, four
+seeds): voicing, s against z: 0.88 | 0.93-0.95; sibilance, s against ð: 0.94 | 0.97-0.98, z against ð: 0.87 |
+0.83-0.91; manner, t against s: 0.83 | 0.89-0.96; voicing, χ against ʁ: 0.83 | 0.87-0.94; place, k against q:
+0.67 | 0.72-0.79; place, t against k: 0.67 | 0.51-0.62 (the one weaker case). For TRAINED phones the model
+realises voicing, manner, sibilance and the velar / uvular place at least as distinctly as the real recordings
+do, with the same sign. Two consequences: (1) the ability to PRODUCE fast contrasts in this latent space is
+there — what is untested is their COMPOSITION on unseen phones and their control by single-feature
+interventions (stage 1 step 5), not their realisability; (2) k and q are acoustically distinct in generated
+speech by this measure, which sits badly with "q is acquired at under half the real rate" as judged by the
+recogniser and the probe (120 of 434): that verdict may partly be the recogniser's fragility on generated
+audio (13.10) — q's acquisition is to be re-read with burst-level signal measures before anything is concluded
+from it.
