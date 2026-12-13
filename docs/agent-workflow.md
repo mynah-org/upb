@@ -8,6 +8,24 @@
   points with reasons, and never marks a finding VERIFIED because a reviewer agreed with a patch.
 Do not repeat a broad review when neither code nor science changed.
 
+## Permanent arrangement from 14 December 2026 (owner's decision)
+- **Main agent: Codex, model `gpt-5.6-luna`, reasoning effort `xhigh`** — research lead and implementer: it reads
+  results, chooses branches by the written rules (`PLAN.md` 10.2, 12.3, 13.5), writes pre-registrations, runs
+  measures, implementation and scheduling.
+- **Independent scientific reviewer: Neon, effort high** — for every pre-registration, every reading of a result
+  before a branch is taken, and as a CO-INVESTIGATOR: it is asked for its own diagnosis and alternatives, not
+  only for approval (the three rounds of 13 December in `reviews/20261213_research/` are the model: an open
+  question with the evidence inline, then a confrontation of the two accounts, then one focused question).
+- **Implementation reviewer (read-only): an OpenCode model** as below, for code before it is validated at run time.
+- **Optional, for the hardest problems only: Astra Ultra** — an independent audit of the whole campaign or of one
+  contested conclusion (its review of 13 December is in `reviews/20261213_astra_63_upb_review/`); never routine.
+- What the main agent may NOT decide alone: any training, deployment, upload or budget change (owner's GO); a
+  change of `PLAN.md` section 0; re-basing a frozen rule after its table is seen. Before applying a frozen rule it
+  writes what the raw table shows in plain terms and stops if the rule's outcome contradicts it
+  (`reviews/20261214_measures/EVALUATION.md`).
+- When the main agent's quota runs out in the middle of a run (it happened on 13 December), the work order and
+  the evidence paths in `STATE.md` are what the next session resumes from: write them BEFORE starting a long run.
+
 ## Calling a reviewer from the command line
 - Codex: `codex exec -m <model> -c model_reasoning_effort="max" -s read-only --skip-git-repo-check -o OUT.md
   "Read REVIEW_PROMPT.md in the current directory and carry out the review it describes in full. Read-only." < /dev/null`
