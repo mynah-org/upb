@@ -13,6 +13,21 @@ A number is cited with where it comes from; nothing here was verified by listeni
 | Prompt level and target trailing silence cause most frame caps of the parents | causal, paired; same file |
 | The corrected trainer resumes bit-exactly on CPU | a GPU-only restoration defect is not excluded (ledger OWN-14) |
 
+## MEASURED — M2b stop forensics (2026-12-14)
+
+On the registered panel, the repaired evaluator joined 840 parent rows and
+500 separate Kabyle rows with complete energy observations. Among 66 capped
+parent observations, 63 were SILENT TAIL, 3 STALL and 0 BABBLE; per-system cap
+rates were 3.57–19.05%. The 36 distinct capped parent items were only partly
+shared across systems (20 unique to one system; 2 shared by all five). The
+frozen conditional candidate is therefore STOP HEAD / INFERENCE RATE BOUND,
+not alignment failure. This is measured for the STIT energy estimate and the
+registered panel; it is not yet a broad model-level stopping claim because
+the rate is conditional on a cap and the estimate is not VAD. The old M2
+alignment-failure result is INVALID/SUPERSEDED; its wrong panel and defective
+class contract are instrument failures, not model failures. Evidence:
+`reviews/20261214_measures/M2b.md`.
+
 ## MEASURED and replicated over acquisition seeds; the interpretation is a HYPOTHESIS
 - **Held-out zˤ marked rate (candidate composition)**: with zˤ absent from acquisition, over three acquisition seeds
   of ONE parent, hybrid recall 0.73 / 0.71 / 0.81 with twin false alarm 0.04 / 0.00 / 0.08 (150 marked and 24 plain
