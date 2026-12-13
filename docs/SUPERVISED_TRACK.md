@@ -1001,3 +1001,40 @@ seeds; the two arms change the pool's SIZE and its language SHARES together (sha
 say which of the two did it.
 **Prediction**: Swahili's loss at 4,000 falls to +0.02-0.05 (PASS on (a) in at least one seed, borderline in the
 other); zˤ stays ACQUIRED; q is not lower.
+
+## 19. Block ST2: do trimmed training targets repair the stop? (PRE-REGISTERED 13 December, before any of its entries exists; from `PLAN.md` 6.1)
+**Why.** The anchor and every arm were trained on targets whose trailing non-speech was not trimmed (measured on a
+sample: mean 0.3-1.2 s per language, up to 8 s; `PLAN.md` 6.1), although the earlier model line's playbook names
+exactly this as the cause of long tails and gives the remedy. The trim exists in the trainer's caching
+(`UPB_TRIM_SILENCE="lead_s,trail_s"`: energy-based, applied in memory to every TARGET — donor and replay — never to
+a prompt) and was simply not set.
+**Arms** (worker 1; no new code): `KT1` (seed 20261209) and `KT2` (seed 20261210) = the recipe of `K0L` / `K0Lb`
+exactly (2,000 steps, joint scope, 3,000 donor and 3,000 replay rows, plain objective, parent G1's EMA, stage
+`R6P`) with the environment `UPB_TRIM_SILENCE=0.10,0.15` (the playbook's values). Partners, no new training: `K0L`
+(seed 20261209, worker 2) and `K0Lb` (seed 20261210, worker 1), untrimmed. **Proof that the trim was active**
+(the configuration does not record the variable): the recorded `donor_seconds` of `KT1` / `KT2` must be lower than
+the partners' 10,985 s by at least 1,500 s (Kabyle rows carry about 1.2 s of edges each); if not, the arm is NOT
+a trimmed arm and the block is void.
+**Generations** (pinned evaluator): parent languages and the zˤ panel, on EMA and on RAW weights (the partners have
+both). `reviews/20261213_night/specs/spec_w1_st2.json`; about 1 GPU-hour.
+**Measures**: on the parent-language panel, per seed and weights — generations at the cap; trailing non-speech
+after a normal stop (STIT), paired by item with the partner; the share of generations at a seed-shared frame; the
+same per language for Yoruba; phone error per calibrated language against the partner; on the zˤ panel — joint
+count against the partner (paired) and generations at the cap.
+**Rules.** STOP REPAIRED (both seeds, EMA weights; raw reported beside): mean trailing non-speech after a normal
+stop lower than the partner's by at least 0.3 s with a 95 % interval over sentences excluding zero, AND
+generations at the cap not higher than the partner's by more than 2, AND the seed-shared-frame share not higher.
+NO EFFECT: the trailing difference's interval contains zero in both seeds. Otherwise MIXED, stated. COST: zˤ
+joint lower than the partner with a paired p < 0.05, or a calibrated parent language worse by more than 0.05 —
+reported with the verdict, it does not change it.
+**What each outcome means (written now).** STOP REPAIRED → the data contract is restored for every later training
+(the variable is set in the environment of the launcher and RECORDED in the configuration: an engineering item);
+a replay-only trimmed continuation of G1 is designed as a stop repair for the next preview; the threshold
+calibration (ST1) is dropped unless the repair is partial. NO EFFECT → 2,000 trimmed steps do not undo what 8,000
+untrimmed steps taught: this does NOT refute the hypothesis for a model trained trimmed from the start; the test
+then moves into the union retrain of `PLAN.md` 6.4 (trimmed against untrimmed), and ST1 version 2 stays.
+**Limits**: two seeds, one donor language, a short continuation of a model trained untrimmed; the trim is
+energy-based (quiet final consonants may be cut by 0.15 s of margin: the phone error of the calibrated languages
+and the zˤ joint count are the guards); 12 sentences per language.
+**Prediction**: STOP REPAIRED in both seeds (trailing lower by 0.4-0.9 s); Yoruba at the cap falls from 7 to at
+most 3; acquisition unchanged.

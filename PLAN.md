@@ -114,3 +114,64 @@ readout: it needs 1-7.
   the soft cap is stated to the owner in the pre-registration.
 After each readout: update the row of section 2 it touches (for / against), follow the tree of section 3, record
 the result in `FINDINGS.md`, and only then write the next pre-registration.
+
+## 6. Critical review of the direction (13 December; the coordinator's own assessment, put to an independent reviewer — its dispositions will be added here)
+The question is not how to improve the current experiments but whether they explore the right space. Each point:
+the assumption, why it may be wrong, the cheapest test, what would change.
+
+**6.1 The stopping weakness is probably a DATA regression, not a property of the model (new evidence, 13 December).**
+`docs/EOS_PLAYBOOK.md` already records, from the earlier model line: "training targets carry untrimmed silence (data
+contract) … fix the data: `UPB_TRIM_SILENCE=0.10,0.15`". Neither the anchor's configuration nor any arm's records a
+trim, and the standalone environment does not set it. MEASURED today on a random sample of the anchor's training
+targets (STIT, 60 rows per language): trailing non-speech mean 0.32 s (hi) to 1.16 s (yo), 90th percentile up to
+2.8 s, maximum 8.1 s; Kabyle donor 0.63 s trailing and 0.56 s leading; French 0.47 / 0.47. The language with the
+longest training tails (Yoruba) is the one that does not stop (7 of 24 at the cap); the one with the shortest
+(Hindi) has the shortest generated tail. A tail whose length cannot be predicted from the text makes the stop time
+a random variable — which is what "the stop frame follows the seed" describes. HYPOTHESIS S5b: G1 reproduces the
+tails it was trained on; the remedy is the data contract, not a threshold and not a new loss. Test: block ST2
+(`docs/SUPERVISED_TRACK.md` section 19): the 2,000-step Kabyle recipe with trimmed targets against its existing
+untrimmed partners. If it holds: every later training is trimmed; a replay-only trimmed continuation of G1 becomes
+a candidate "stop repair" for the next preview; block ST1 (threshold calibration) loses most of its interest.
+**6.2 "Composition" as tested may be the easy case.** The modifier that is composed (pharyngealisation) is present
+in training on OTHER consonants and is realised largely on the neighbouring vowels; the probe judges a mark "at
+the expected position" and the base consonant barely has to change. The one test in the core lane (a held-out
+place, q) failed. The result of block C1 may therefore be "a spreading, prosody-like feature transfers to a new
+host" — real, but not evidence that the encoder composes arbitrary feature combinations. Cheapest tests: (a) on the
+existing C1 audio, where the probe's evidence sits (consonant frames or adjacent vowels: the probe's per-frame
+output); (b) a held-out CORE-lane combination with plain supervision (a voicing or manner cell that the other
+languages cover), which is the experiment that would actually bear the claim. If (b) fails like q did: the claim
+becomes "modifiers transfer", and the product story must not promise unseen phones.
+**6.3 Zero-shot LANGUAGES are the composition test that matters for the product, and it is nearly free.** A
+language never trained, written in phones the model has seen, is recombination at the scale of whole utterances.
+The panel already holds one such row (Kinyarwanda: error 0.35 against a recogniser floor of 0.48 — uncalibrated,
+so undecided). Languages with IPA on the workers and a recogniser that is calibrated for them (German, Spanish;
+Korean, Turkish, Amharic in the clean pool) can be synthesised with G1 in minutes, with no training: error
+against the real-speech floor per language, and per-phone errors split into "phone seen in training" and "phone
+not seen". This measures what "universal" means today and tells Track C which combinations fail in practice.
+**6.4 Incremental acquisition may be a false economy at this scale.** The anchor itself cost 8,000 steps (about 80
+minutes) on 11,412 rows. A continuation of 4,000 steps costs half of that and brings forgetting (Swahili), a
+raw / EMA puzzle and a stop regression. Retraining the anchor's recipe from the foundation on the union (seven
+languages + Kabyle + French) costs about as much as two continuation experiments and has no forgetting question.
+Continuation is needed only when the old data are unavailable or the pool is too large to retrain — neither is
+true now. Test (about 2 GPU-hours, one seed first): the union retrain against the best continuation, on the same
+panels. If the retrain is at least as good: generations are RETRAINS, and Track S's subject becomes data dose and
+selection, not replay.
+**6.5 The averaged weights' lag is probably the "raw against EMA" puzzle.** With a decay of 0.999 the average spans
+about a thousand steps: at step 2,000 of a continuation the EMA is roughly the model of step 1,000-1,500 (and
+`K0L`'s EMA joint count, 86, equals `K0`'s raw count at 1,000 steps, 85), while in the 8,000-step anchor the lag is
+harmless. If so, there is no deep question: short continuations need a faster average or the raw weights, and the
+3,000 / 4,000-step raw panels (14.2d) should show the gap closing.
+**6.6 One recogniser, twelve sentences, no listener.** Every retention number rests on 12 sentences per language
+(the Swahili finding on 24 generations), every identity number on one probe and a greedy decode, and nothing has
+been heard by a person. Cheap repairs: a larger parent panel (generation minutes; a new panel version, the old one
+kept), a second phone recogniser of another family as a cross-check, and a short ABX by the owner or a native
+speaker on the contrasts that carry the claims (emphatic against plain; Swahili before and after).
+**6.7 Evaluation uses the speaker's own voice as the prompt.** Real use is another voice; cross-voice access to
+acquired sounds looked partial and was left INCONCLUSIVE. A default cross-speaker prompt condition on every panel
+costs nothing but generation time and removes a flattering assumption.
+**6.8 Tone and length.** Yoruba's tone is "not evaluated at all" and there is no measure of quantity contrasts; for
+African and many other target languages these are not details. Without a measure, the claim "supports language X"
+cannot be made for a tonal language whatever the phone error says.
+**Order suggested** (information per GPU-hour): 6.1 (block ST2, about 1 h) → 6.3 (zero-shot languages, minutes) →
+6.5 (read with 14.2d, already queued) → 6.6 panel enlargement (minutes) → 6.4 (union retrain, 2 h, one seed) →
+6.2 (b) after the C1 matrix. None replaces the queued work; all are pre-registered and reviewed before they run.
