@@ -584,3 +584,87 @@ as an instance of (2), with those measures.
    (about 1 GPU-hour). 3. One anchor per representation variant of 11.2 with the held-out design (about 1.5 h
    each, three variants + flat). 4. The selection test of 11.1 (two anchors). 5. Consolidation, 11.5. Steps 3-5
    fit in the 40-hour allocation only if nothing else is added; none is queued by this section.
+
+## 12. Owner's decisions of 13 December, late evening (binding; they refine sections 0, 8, 9, 10, 11)
+1. **Measures M1-M9**: GO for the implementing agent, CPU only, within its work order; active trainings, queues,
+   keepers and scoring are never interrupted; pressure on memory, disk and I/O is kept low (low CPU and I/O
+   priority, one model at a time, small batches, no large copies); no change to the deployed trainer, no
+   destructive cleanup.
+2. **No new TRAINING is started without the owner's authorisation**, whatever a branch table says: a table row
+   that ends in a training block ends in "pre-register, review, ASK". Generation-only and CPU blocks follow the
+   usual rule (pre-registration and review). The hard cap stays 180 GPU-hours.
+3. **R23 is a performance comparison only.** The hybrids that return to the many-language backbone (9.3, H1-H3)
+   are NOT authorised.
+4. **Language selection is a main line** (12.1), validated on languages AND families excluded from the selection.
+   Symbol coverage is not the result: the results are acoustic transfer, composition of features, causal phonetic
+   control and generalisation to unseen languages (section 0).
+5. **"Supported language" = four independent verdicts** (9.4): APPROVED as a structure; the thresholds are to be
+   revised with the owner before they are used in any release note.
+6. **A further competing hypothesis for 9.1** is added (12.2); existing artefacts first, no automatic training.
+
+### 12.1 Language selection: the full problem, and how a selection is validated
+**Objective to maximise, for a set of k languages under a data budget** (each term computed separately and
+reported separately; the weights are an explicit, varied input — the selection must be stable under them):
+(a) *articulatory spanning*: every feature value on at least three hosts in at least two selected languages;
+every feature-value pair that a held-out cell needs present on other hosts (11.1); (b) *phonotactics*: syllable
+shapes and cluster types over broad classes, positions (initial, medial, final) per class; (c) *prosody*: tone
+type, contrastive length, stress type — as typological facts until they are measurable in audio; (d) *acoustic
+realisation*: for symbols shared by several languages, the spread of measured realisations (voice-onset classes,
+rhotic types, vowel qualities) from real speech — a selection should contain DIFFERENT realisations of one symbol
+and the data to tell them apart; (e) *cost*: usable hours under a free licence, number of speakers, corpus
+quality (M4), a second corpus where one exists.
+**Validation that the selection itself cannot contaminate** (the owner's requirement): the selection is computed
+on a DEVELOPMENT pool of languages; a TEST pool is set aside BEFORE the computation and never enters it —
+languages from families with no member in the development pool, plus some languages of represented families.
+Reported separately: unseen language of a seen family; unseen language of an UNSEEN family. Stability: leave one
+family out of the development pool, recompute, and report how much the selection changes. Only then the
+experimental test of 11.1 (designed small set against a same-size set of maximal symbol coverage, equal hours
+and steps), read on the test pool with the G-measures — which needs the owner's GO (point 2).
+**What today's greedy table is**: an encouraging first look (five languages beat the present seven on symbols seen
+by the rest of a 24-language pool), computed on symbols only, in one transcription convention, with the test
+languages inside the pool. It motivates the study; it selects nothing.
+**For the implementing agent (CPU, text and existing audio only)**: build the element tables (a)-(e) with their
+sources and licences; fix the development / test split by family in a committed file before any optimisation;
+produce the selection curves for k = 4 … 12 with bootstrap stability; list for the best k the held-out cells of
+11.4 that are interior; report the data cost of each candidate set. Output: `reviews/<date>_selection/`.
+
+### 12.2 Hypothesis E: averaging reset, decay counter, learning rate and length of training interact
+**Facts (VERIFIED in code and configurations).** The averaging decay is min(0.999, (1 + step) / (10 + step)); the
+step counter restarts at 0 in every continuation, so the parent's average is discarded within a few steps and the
+window is about a tenth of the continuation's length (100 steps at 1,000; 200 at 2,000; 400 at 4,000; 800 at the
+anchor's 8,000); the learning rate is constant after 200 warm-up steps; continuations start from the parent's
+AVERAGED weights with a fresh optimiser.
+**Hypothesis E.** What has been read as properties of acquisition (raw against EMA of either sign, seed-dependent
+stops, the French optimum at 500 steps, part of the Swahili loss) is partly the product of these four settings
+together: a short continuation is evaluated on an average over very few, un-annealed steps; its "EMA" is
+therefore nearly as noisy as its raw weights, while the anchor's is not; and comparisons across arms of different
+lengths compare different amounts of averaging as well as different amounts of training.
+**What E predicts that its rivals (9.1: N, D, X, I) do not**: the advantage of EMA over raw (caps, tails, parent
+error) GROWS with the averaging window across arms, and is near zero for the shortest continuations whatever the
+language; two arms of one recipe that differ only in length differ in stability in the direction of the window.
+**Analyses of existing artefacts (CPU; implementing agent; no training, no new generation):**
+1. One table over every arm that has raw and EMA panels: steps, averaging window, raw-minus-EMA differences
+   (caps, trailing non-speech, calibrated parent error, acquisition) with paired sentence-clustered intervals.
+   Rule: E SUPPORTED AT THIS LEVEL if the paired EMA advantage on caps or tails increases with the window (rank
+   correlation over at least eight arms positive with a 95 % interval excluding zero) and is not distinguishable
+   from zero for windows of 200 steps or less; NOT SUPPORTED if no trend.
+2. From saved checkpoints (weights only, CPU): per MODULE (stop head, encoder rows, backbone) the distance between
+   raw and averaged weights relative to that module's displacement, anchor against continuations — does the stop
+   head differ most?
+3. The telemetry of the runs: development stop loss and flow loss along training, raw (and EMA where recorded),
+   around the points where panels exist.
+**Then, only by pre-registration and review (generation only, about 0.6 GPU-hours — 9.1's L1)**: checkpoints
+averaged after the fact over a longer window, against raw and the recorded EMA. **Any training** (a continuation
+with a fixed averaging window carried over from the parent, with or without a decaying rate — 9.1's L2) is a
+PROPOSAL to the owner with the two tables above attached; it is not started by any agent on its own.
+
+### 12.3 Additions to the branch table of 10.2 (same rules; these rows take precedence where they overlap)
+| # | input | outcome | what the next agent does |
+|---|---|---|---|
+| 14 | any row of 10.2 or 11.6 that ends in a training run | — | pre-register, obtain the scientific review, then ASK the owner; prepare data and specification meanwhile; never queue it |
+| 15 | 12.2 analyses 1-3 | E supported | pre-register 9.1's L1 (generation only); write the training proposal (fixed window carried from the parent; decaying rate) for the owner; mark every earlier raw-against-EMA and cross-length comparison in `FINDINGS.md` as confounded by the averaging window |
+| 16 | 12.2 analyses 1-3 | no trend | E closed at this level; 9.1's paired L0 decides between N and evaluation noise |
+| 17 | 12.1 study | a stable selection exists (same core under family leave-out and weight changes) | the held-out design of 11.4 is fixed on it; the two-anchor test is written as a proposal to the owner |
+| 18 | 12.1 study | the selection is unstable | report which term drives it; no anchor proposal; more data about realisations (d) first |
+| 19 | R23 | any | a line in the four-verdict table as a reference ceiling; no architectural consequence; no hybrid |
+| 20 | a result that improves a panel number by more languages, language-specific parameters or memorised per-language behaviour | — | report it as a regression against section 0 unless a G-measure improves too |
