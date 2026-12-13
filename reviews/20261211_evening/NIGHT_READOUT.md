@@ -1544,3 +1544,13 @@ withdrawn. **What stands for the track:** seed 2's encoder causes the loss; a li
 next informative measurement on existing files is on the OUTPUT vectors themselves across seeds (norms and the
 component along the modifier direction per token, against the strength at which each seed's base returns), not
 another encoder architecture.
+**Exploratory, the same afternoon (three joint-holdout encoders on the same 5,156 tokens, output vectors; a
+scratch computation, no table kept):** the three encoders agree on plain tokens (token-wise cosine 0.97-0.98) and
+less on the pharyngealised ones (0.93-0.95, held-out and seen alike); the output gain (0.575-0.580) and the
+modifier scale (0.779-0.782) are equal; the held-out zˤ's shift has the same size (0.51-0.53), the same share
+along the seen segments' direction (0.47-0.49) and a residual pointing towards the same plain bases (ð first) in
+all three. Between any two seeds the pharyngealised tokens differ by a CONSISTENT vector of about 0.15-0.19
+(consistency 0.9; a third of the radius 0.58) — each run learns its own modifier vector — and seed 2 is not
+further from the others than they are from each other. So the swap result (28.4) is not explained by any mean or
+linear property measured here: the backbone's response to these three nearby vectors differs sharply. That is a
+statement about sensitivity, not yet about cause.
