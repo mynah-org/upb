@@ -10,8 +10,9 @@ the context blocks see what they see in a generation) and checkpoints. Tokens ar
 base = the segment without stress, length and the probed modifier; marked = it carries the modifier (default
 pharyngealised, the character ˤ, modifier row 22).
 Per checkpoint and layer (front, front_norm, lang_film, ctx0, ctx1, out):
-  plain_cv        accuracy of a ridge classifier of the base on PLAIN tokens, cross-validated over sentences (the
-                  ceiling: can the base be read at all at this layer)
+  plain_cv        accuracy of a linear reader of the base (discriminant analysis, EQUAL class priors) on PLAIN tokens,
+                  cross-validated over sentences; `plain_cv_of_base` gives it for the base of each marked segment —
+                  the reader's ceiling for THAT base: a marked segment cannot be read better than its plain base
   base_recovered  per marked segment: share of its tokens that the classifier trained on PLAIN tokens reads as its
                   base — as it is ("raw") and after removing the modifier direction ("projected": the mean
                   difference marked - plain over the OTHER marked segments, so a held-out pair is not used for its
@@ -63,20 +64,24 @@ def layers(enc, pack) -> dict:
 
 
 def ridge_fit(X: torch.Tensor, y: torch.Tensor, n_classes: int, lam: float = 1e-2):
-    """One-vs-rest ridge on standardised features -> (mean, scale, W, b). Pure tensor code (tested apart)."""
+    """A linear reader with EQUAL class priors: linear discriminant analysis with one shrunk covariance for every
+    class (-> class means, inverse covariance). A least-squares reader carries the class frequencies: the first
+    version of this probe never read a rare base (plain z, 24 tokens of about 4,000) — also for a token identical
+    to it — and reported that as a loss of the base. Pure tensor code (tested apart)."""
     X = X.double()
-    mu, sd = X.mean(0), X.std(0).clamp_min(1e-6)
-    Z = (X - mu) / sd
-    Y = torch.zeros(len(y), n_classes, dtype=torch.float64); Y[torch.arange(len(y)), y] = 1.0
-    b = Y.mean(0)
-    A = Z.T @ Z + lam * len(y) * torch.eye(Z.shape[1], dtype=torch.float64)
-    W = torch.linalg.solve(A, Z.T @ (Y - b))
-    return mu, sd, W, b
+    mus = torch.stack([X[y == k].mean(0) for k in range(n_classes)])
+    R = X - mus[y]
+    S = R.T @ R / max(len(y) - n_classes, 1)
+    S = S + lam * (S.diagonal().mean() + 1e-12) * torch.eye(S.shape[0], dtype=torch.float64)
+    P = torch.linalg.inv(S)
+    return mus, P
 
 
 def ridge_predict(model, X: torch.Tensor) -> torch.Tensor:
-    mu, sd, W, b = model
-    return (((X.double() - mu) / sd) @ W + b).argmax(1)
+    mus, P = model
+    A = X.double() @ P @ mus.T                                 # x' S^-1 mu_k
+    c = 0.5 * ((mus @ P) * mus).sum(1)                         # mu_k' S^-1 mu_k / 2
+    return (A - c[None, :]).argmax(1)
 
 
 def project_out(X: torch.Tensor, u: torch.Tensor) -> torch.Tensor:
@@ -101,13 +106,16 @@ def analyse(X: torch.Tensor, base: list, marked_flag: list, sent: list) -> dict:
     tr = [i for i in plain if base[i] in cid]
     y = torch.tensor([cid[base[i]] for i in tr])
     folds = 5
-    hit = 0
+    hit, by_class = 0, {}
     for f in range(folds):                                   # cross-validation over SENTENCES: tokens of one sentence share context
         a = [k for k, i in enumerate(tr) if sent[i] % folds != f]; b = [k for k, i in enumerate(tr) if sent[i] % folds == f]
-        if not a or not b:
+        if not a or not b or len(set(y[a].tolist())) < len(classes):
             continue
         mod = ridge_fit(X[tr][a], y[a], len(classes))
-        hit += int((ridge_predict(mod, X[tr][b]) == y[b]).sum())
+        ok = ridge_predict(mod, X[tr][b]) == y[b]
+        hit += int(ok.sum())
+        for k, o in zip(y[b].tolist(), ok.tolist()):
+            c = by_class.setdefault(classes[k], [0, 0]); c[0] += int(o); c[1] += 1
     model = ridge_fit(X[tr], y, len(classes))
     reps = {}
     for i in range(len(base)):
@@ -117,7 +125,8 @@ def analyse(X: torch.Tensor, base: list, marked_flag: list, sent: list) -> dict:
     res = {"classes": len(classes), "plain_tokens": len(tr), "plain_cv": round(hit / max(len(tr), 1), 4), "base_recovered": {}, "parallelogram": {}}
     for b in marked:
         Xm = reps[(b, True)]
-        entry = {"tokens": len(Xm), "base_is_a_class": b in cid}
+        entry = {"tokens": len(Xm), "base_is_a_class": b in cid, "plain_tokens_of_base": counts.get(b, 0),
+                 "plain_cv_of_base": round(by_class[b][0] / by_class[b][1], 4) if b in by_class and by_class[b][1] else None}    # the reader's own ceiling for THIS base
         if b in cid:
             pred = ridge_predict(model, Xm)
             entry["raw"] = round(float((pred == cid[b]).double().mean()), 4)
@@ -197,7 +206,7 @@ def main(argv):
     texts = []
     for p in argv[1].split(","):
         texts += [json.loads(x)["ipa"] for x in open(p, encoding="utf-8") if x.strip()]
-    res = {"schema": "upb-encoder-context-probe/1", "panels": [os.path.basename(p) for p in argv[1].split(",")], "sentences": len(texts), "language": language, "weights": weights,
+    res = {"schema": "upb-encoder-context-probe/2", "panels": [os.path.basename(p) for p in argv[1].split(",")], "sentences": len(texts), "language": language, "weights": weights,
            "scope": "encoder only, real sentences, target language; a linear readout of the base; nothing acoustic", "checkpoints": {}}
     for item in argv[2:]:
         name, path = item.split("=", 1)
@@ -219,8 +228,8 @@ def main(argv):
         del ck, enc
         for layer in LAYERS:
             L = r["layers"][layer]
-            cells = "  ".join(f"{k} {v.get('raw', float('nan')):.2f}/{v.get('projected', float('nan')):.2f}" for k, v in L["base_recovered"].items())
-            print(f"{name:14} {layer:10} plain {L['plain_cv']:.3f} | base recovered raw/projected: {cells}")
+            cells = "  ".join(f"{k} {v.get('raw', float('nan')):.2f}/{v.get('projected', float('nan')):.2f} (plain {v.get('plain_cv_of_base') if v.get('plain_cv_of_base') is not None else float('nan'):.2f})" for k, v in L["base_recovered"].items())
+            print(f"{name:14} {layer:10} plain {L['plain_cv']:.3f} | base recovered raw/projected (its plain base, cross-validated): {cells}")
         print(f"{name:14} sweep(out)  " + "  ".join(f"s={s}: " + ",".join(f"{k} {v:.2f}" for k, v in rec.items()) for s, rec in r["sweep_out"].items()))
     tmp = argv[0] + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:

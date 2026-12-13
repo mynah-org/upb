@@ -63,3 +63,21 @@ def test_the_direction_never_uses_the_segment_it_is_applied_to():
     d_wo = cp.direction(reps, ["b0", "b1", "b2", "b3"], "b0")
     own0 = reps[("b0", True)].double().mean(0) - reps[("b0", False)].double().mean(0)
     assert torch.allclose(d_all * 4 - own0, d_wo * 3, atol=1e-9) and cp.direction(reps, ["b0"], "b0") is None
+
+
+def test_a_rare_base_is_read_as_well_as_a_frequent_one():
+    """The defect of the first version: with class frequencies in the reader, a base with few plain tokens was never
+    read, also for a marked token that sits on it. Equal priors: the rare base is read."""
+    g = torch.Generator().manual_seed(1)
+    centres = torch.randn(3, 10, generator=g) * 4
+    X, base, mk, sent = [], [], [], []
+    for b, n in ((0, 600), (1, 600), (2, 20)):                          # b2 is rare
+        for i in range(n):
+            X.append(centres[b] + 0.3 * torch.randn(10, generator=g)); base.append(f"b{b}"); mk.append(False); sent.append(i)
+    for b in range(3):
+        for i in range(30):
+            X.append(centres[b] + 0.3 * torch.randn(10, generator=g)); base.append(f"b{b}"); mk.append(True); sent.append(i)   # marked = on its base (strength 0)
+    r, _, _ = cp.analyse(torch.stack(X), base, mk, sent)
+    for seg in ("b0ˤ", "b2ˤ"):
+        assert r["base_recovered"][seg]["raw"] > 0.95 and r["base_recovered"][seg]["plain_cv_of_base"] > 0.9, (seg, r["base_recovered"][seg])
+    assert r["base_recovered"]["b2ˤ"]["plain_tokens_of_base"] == 20
