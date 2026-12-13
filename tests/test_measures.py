@@ -90,12 +90,12 @@ def test_m2b_energy_primary_and_class_margins():
         {"system": "G1-EMA", "item": "c", "language": "cs", "ipa": "a b", "hit_cap": True, "stratum": "parent"},
     ]
     observations = [
-        {"system": "G1-EMA", "item": "a", "measure": "duration_s", "value": 10.0},
-        {"system": "G1-EMA", "item": "a", "measure": "trail_s_est", "value": 3.0},
-        {"system": "G1-EMA", "item": "b", "measure": "duration_s", "value": 10.0},
-        {"system": "G1-EMA", "item": "b", "measure": "trail_s_est", "value": 0.4},
-        {"system": "G1-EMA", "item": "c", "measure": "duration_s", "value": 10.0},
-        {"system": "G1-EMA", "item": "c", "measure": "trail_s_est", "value": 0.5},
+        {"system": "G1-EMA", "item": "a", "measure": "duration_s", "status": "MEASURED", "value": 10.0},
+        {"system": "G1-EMA", "item": "a", "measure": "trail_s_est", "status": "MEASURED", "value": 3.0},
+        {"system": "G1-EMA", "item": "b", "measure": "duration_s", "status": "MEASURED", "value": 10.0},
+        {"system": "G1-EMA", "item": "b", "measure": "trail_s_est", "status": "MEASURED", "value": 0.4},
+        {"system": "G1-EMA", "item": "c", "measure": "duration_s", "status": "MEASURED", "value": 10.0},
+        {"system": "G1-EMA", "item": "c", "measure": "trail_s_est", "status": "MEASURED", "value": 0.5},
     ]
     recognition = [
         {"system": "G1-EMA", "item": "b", "status": "MEASURED", "phones": ["a", "b", "x"],
@@ -103,19 +103,172 @@ def test_m2b_energy_primary_and_class_margins():
         {"system": "G1-EMA", "item": "c", "status": "MEASURED", "phones": ["a"],
          "times": [[0.0, 0.1]]},
     ]
-    validity = {"G1-EMA": {"valid_languages": {"cs": True}}}
+    validity = {"G1-EMA": {"status": "MEASURED", "valid_languages": {"cs": True}}}
     out = m.analyse(manifest, observations, recognition, validity,
-                    segmenter=lambda _: ["a", "b"])
+                    segmenter=lambda _: ["a", "b"], validate_contract=False)
     row = out["strata"]["parent"]["G1-EMA"]
-    assert row["tail_primary"]["at_least_2s"] == 1
+    assert row["tail_capped"]["at_least_2s"] == 1
     assert row["class_counts"]["SILENT TAIL"] == 1
     assert row["class_counts"]["BABBLE"] == 1
     assert row["class_counts"]["STALL"] == 1
 
 
-def test_m2b_self_check_refuses_a_non_discriminating_class_table():
+def test_m2b_prefix_alignment_prefers_earliest_complete_prefix():
     m = load("m2b_forensics")
-    check = m._self_check([{"class": "SILENT TAIL"}] * 10, "STOP HEAD / INFERENCE RATE BOUND")
-    assert not check["accepted"]
-    assert "cannot discriminate" in check["reasons"][0]
+    assert m._default_aligner(["a", "b"], ["a", "b", "x", "y", "b"])[-1]["observed_index"] == 1
+    ops = m._default_aligner(["a", "b", "c"], ["x", "a", "c"])
+    assert sum(op["op"] == "equal" for op in ops) == 2
+
+
+def test_m2b_energy_primary_accepts_invalid_recogniser_cells():
+    m = load("m2b_forensics")
+    rows = [{"system": "G1-EMA", "item": "a", "language": "kab", "ipa": "a", "hit_cap": True, "stratum": "kabyle"}]
+    observations = [{"system": "G1-EMA", "item": "a", "measure": "duration_s", "status": "MEASURED", "value": 10.0},
+                    {"system": "G1-EMA", "item": "a", "measure": "trail_s_est", "status": "MEASURED", "value": 3.0}]
+    out = m.analyse(rows, observations, [], {"G1-EMA": {"status": "MEASURED", "valid_languages": {"kab": False}}},
+                    validate_contract=False)
+    assert out["strata"]["kabyle"]["G1-EMA"]["class_counts"] == {"SILENT TAIL": 1}
+    assert out["strata"]["kabyle"]["G1-EMA"]["silent_tail_bounds"] == [1.0, 1.0]
+
+
+def test_m2b_duplicate_observation_is_refused():
+    m = load("m2b_forensics")
+    rows = [{"system": "G1-EMA", "item": "a#s11", "language": "cs", "ipa": "a", "hit_cap": True, "stratum": "parent"}]
+    observations = [{"system": "G1-EMA", "item": "a#s11", "measure": "duration_s", "status": "MEASURED", "value": 1.0},
+                    {"system": "G1-EMA", "item": "a#s11#s11", "measure": "duration_s", "status": "MEASURED", "value": 1.0}]
+    try:
+        m.analyse(rows, observations, [], {}, validate_contract=False)
+    except ValueError as exc:
+        assert "duplicate observation" in str(exc)
+    else:
+        raise AssertionError("duplicate canonical observation was accepted")
+
+
+def test_m2b_substituted_final_phone_is_not_babble():
+    m = load("m2b_forensics")
+    rows = [{"system": "G1-EMA", "item": "a", "language": "cs", "ipa": "a b c d e", "hit_cap": True, "stratum": "parent"}]
+    observations = [{"system": "G1-EMA", "item": "a", "measure": "duration_s", "status": "MEASURED", "value": 10.0},
+                    {"system": "G1-EMA", "item": "a", "measure": "trail_s_est", "status": "MEASURED", "value": 0.5}]
+    recognition = [{"system": "G1-EMA", "item": "a", "status": "MEASURED", "phones": ["a", "b", "c", "d", "x", "y"],
+                   "times": [[0.0, 0.1], [0.2, 0.3], [0.4, 0.5], [0.6, 0.7], [0.8, 0.9], [8.8, 9.0]]}]
+    out = m.analyse(rows, observations, recognition, {"G1-EMA": {"status": "MEASURED", "valid_languages": {"cs": True}}},
+                    segmenter=lambda _: ["a", "b", "c", "d", "e"], validate_contract=False)
+    summary = out["strata"]["parent"]["G1-EMA"]
+    assert summary["class_counts"] == {"UNSUPPORTED": 1}
+    assert summary["stall_babble_bounds"] == [0.0, 1.0]
+
+
+def test_m2b_contract_refuses_extra_parent_language_and_missing_validity():
+    m = load("m2b_forensics")
+    rows = [{"system": system, "item": language, "language": language,
+             "ipa": "a", "hit_cap": False, "frames": 1, "stratum": "parent"}
+            for system in m.PARENT_SYSTEMS for language in m.SPECIFIED_PARENT_LANGUAGES]
+    rows += [{"system": system, "item": "kab", "language": "kab", "ipa": "a",
+              "hit_cap": False, "frames": 1, "stratum": "kabyle"} for system in m.PARENT_SYSTEMS]
+    with_extra = rows + [{"system": system, "item": "rw", "language": "rw",
+                          "ipa": "a", "hit_cap": False, "frames": 1, "stratum": "parent"}
+                         for system in m.PARENT_SYSTEMS]
+    try:
+        m._validate_manifest(with_extra)
+    except ValueError as exc:
+        assert "parent language panel mismatch" in str(exc)
+    else:
+        raise AssertionError("extra parent language was accepted")
+    try:
+        m.analyse(rows, [], [], {}, validate_contract=True)
+    except ValueError as exc:
+        assert "validity systems mismatch" in str(exc)
+    else:
+        raise AssertionError("missing validity map was accepted")
+
+
+def test_m2b_unsupported_cell_has_conservative_bounds_and_silence_is_separate():
+    m = load("m2b_forensics")
+    rows = [{"system": "G1-EMA", "item": "a", "language": "yo", "ipa": "a", "hit_cap": True, "stratum": "parent"},
+            {"system": "G1-EMA", "item": "b", "language": "yo", "ipa": "a", "hit_cap": True, "stratum": "parent"}]
+    observations = [{"system": "G1-EMA", "item": "a", "measure": "duration_s", "status": "MEASURED", "value": 10.0},
+                    {"system": "G1-EMA", "item": "a", "measure": "trail_s_est", "status": "MEASURED", "value": 0.5},
+                    {"system": "G1-EMA", "item": "b", "measure": "duration_s", "status": "MEASURED", "value": 10.0},
+                    {"system": "G1-EMA", "item": "b", "measure": "trail_s_est", "status": "MEASURED", "value": 10.0}]
+    out = m.analyse(rows, observations, [], {"G1-EMA": {"status": "MEASURED", "valid_languages": {"yo": False}}},
+                    validate_contract=False)
+    summary = out["strata"]["parent"]["G1-EMA"]
+    assert summary["class_counts"] == {"UNSUPPORTED": 2}
+    # One cell is recogniser-unsupported and the other is zero-speech: neither
+    # can be treated as a measured alignment success.
+    assert summary["stall_babble_bounds"] == [0.0, 1.0]
+    assert summary["zero_speech_items"] == 1
+    assert summary["tail_capped"]["at_least_2s"] == 0
+    assert summary["silent_tail_bounds"] == [0.0, 0.5]
+
+
+def test_m2b_pre_final_insertion_and_loop_remain_babble():
+    m = load("m2b_forensics")
+    observed = ["a", "b", "c", "d", "x", "e", "a", "b", "c", "d", "e"]
+    ops = m._default_aligner(["a", "b", "c", "d", "e"], observed)
+    assert ops[-1]["observed_index"] == 5
+
+
+def test_m2b_empty_recognition_is_not_a_measured_stall():
+    m = load("m2b_forensics")
+    rows = [{"system": "G1-EMA", "item": "a", "language": "cs", "ipa": "a", "hit_cap": True,
+             "stratum": "parent"}]
+    observations = [{"system": "G1-EMA", "item": "a", "measure": "duration_s", "status": "MEASURED", "value": 2.0},
+                    {"system": "G1-EMA", "item": "a", "measure": "trail_s_est", "status": "MEASURED", "value": 0.5}]
+    recognition = [{"system": "G1-EMA", "item": "a", "status": "MEASURED", "phones": [], "times": []}]
+    out = m.analyse(rows, observations, recognition,
+                    {"G1-EMA": {"status": "MEASURED", "valid_languages": {"cs": True}}},
+                    segmenter=lambda _: ["a"], validate_contract=False)
+    summary = out["strata"]["parent"]["G1-EMA"]
+    assert summary["class_counts"] == {"UNSUPPORTED": 1}
+    assert summary["unknown_recogniser_items"] == 1
+
+
+def test_m2b_non_capped_silence_is_reported_without_failing_the_self_check():
+    m = load("m2b_forensics")
+    rows = [{"system": "G1-EMA", "item": "a", "language": "cs", "ipa": "a", "hit_cap": False,
+             "stratum": "parent"}]
+    observations = [{"system": "G1-EMA", "item": "a", "measure": "duration_s", "status": "MEASURED", "value": 2.0},
+                    {"system": "G1-EMA", "item": "a", "measure": "trail_s_est", "status": "MEASURED", "value": 2.0}]
+    out = m.analyse(rows, observations, [],
+                    {"G1-EMA": {"status": "MEASURED", "valid_languages": {"cs": False}}},
+                    validate_contract=False)
+    summary = out["strata"]["parent"]["G1-EMA"]
+    assert summary["zero_speech_non_capped"] == 1
+    assert summary["self_check"]["accepted"]
+
+
+def test_m2b_malformed_recognition_tokens_fail_closed():
+    m = load("m2b_forensics")
+    rows = [{"system": "G1-EMA", "item": "a", "language": "cs", "ipa": "a", "hit_cap": True,
+             "stratum": "parent"}]
+    observations = [{"system": "G1-EMA", "item": "a", "measure": "duration_s", "status": "MEASURED", "value": 2.0},
+                    {"system": "G1-EMA", "item": "a", "measure": "trail_s_est", "status": "MEASURED", "value": 0.5}]
+    recognition = [{"system": "G1-EMA", "item": "a", "status": "MEASURED", "phones": [None],
+                    "times": [[0.0, 0.1]]}]
+    out = m.analyse(rows, observations, recognition,
+                    {"G1-EMA": {"status": "MEASURED", "valid_languages": {"cs": True}}},
+                    segmenter=lambda _: ["a"], validate_contract=False)
+    summary = out["strata"]["parent"]["G1-EMA"]
+    assert summary["class_counts"] == {"UNSUPPORTED": 1}
+    assert summary["unknown_recogniser_items"] == 1
+
+
+def test_m2b_strict_contract_rejects_non_boolean_validity():
+    m = load("m2b_forensics")
+    rows = [{"system": system, "item": language, "language": language, "ipa": "a",
+             "hit_cap": False, "frames": 1, "stratum": "parent"}
+            for system in m.PARENT_SYSTEMS for language in m.SPECIFIED_PARENT_LANGUAGES]
+    rows += [{"system": system, "item": "kab", "language": "kab", "ipa": "a", "hit_cap": False,
+              "frames": 1, "stratum": "kabyle"} for system in m.PARENT_SYSTEMS]
+    languages = set(m.SPECIFIED_PARENT_LANGUAGES) | {"kab"}
+    validity = {system: {"status": "MEASURED", "valid_languages":
+                         {language: ("false" if language == "cs" else False) for language in languages}}
+                for system in m.PARENT_SYSTEMS}
+    try:
+        m.analyse(rows, [], [], validity, validate_contract=True)
+    except ValueError as exc:
+        assert "must be bool" in str(exc)
+    else:
+        raise AssertionError("non-boolean validity was accepted")
 
