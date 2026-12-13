@@ -53,7 +53,7 @@ def test_a_precomposed_short_vowel_is_read_after_decomposition():
     saw no length mark — 'a*' let it through and the item 'ă' was refused."""
     composed = unicodedata.normalize("NFC", "a" + BREVE)
     assert len(composed) == 1 and seg("m" + composed) == ["m", composed]
-    assert AC.canonical(composed) == AC.canonical("a" + BREVE) == ((("a",), (), (), ()), (BREVE,))
+    assert AC.canonical(composed) == AC.canonical("a" + BREVE) == ((("a",), (), ()), (BREVE,))
     assert out("a*", "m" + composed) == "segment" and out("a*", "ma" + BREVE) == "segment"
     assert out(composed, "m" + composed) == "segment" and out("a" + BREVE, "m" + composed) == "segment"
     assert out(composed, "ma") is None and out("a!", "m" + composed) is None and out("a!", "ma") == "segment"
@@ -84,13 +84,26 @@ def test_a_length_mark_is_the_same_before_or_after_a_tie_or_a_secondary_articula
     assert AC.canonical("tːː")[1] == ("ː", "ː") and out("tː", "atːːa") is None and out("t*", "atːːa") == "segment"   # overlong is its own quantity
 
 
-def test_a_tied_segment_the_segmenter_splits_after_the_tie_is_read_whole():
-    """A mark right after the tie bar ends the segment early ('t͡ːs' -> 't͡ː', 's'): the two pieces are one segment."""
-    row = "at" + TIE + "ːsa"
-    assert seg(row) == ["a", "t" + TIE + "ː", "s", "a"]
-    assert out("t" + TIE + "sː", row) == "segment" and out("t" + TIE + "s*", row) == "segment"
-    assert out("s*", row) is None and out("t*", row) is None and out("t" + TIE + "s!", row) is None    # it is the affricate, long
-    assert out("t" + TIE + "sʰ*", "at" + TIE + "ʰsa") == "segment"
+def test_a_row_with_a_token_that_is_not_one_well_formed_segment_is_removed_not_repaired():
+    """A mark right after the tie bar makes the segmenter cut a tied segment ('t͡ːs' -> 't͡ː', 's'); a tie at the end
+    of a word, a doubled tie, a lone tie, an unknown mark on a base cannot be read either. An earlier version joined
+    the pieces and, in doing so, glued words together and lost excluded segments. With an exclusion active such a
+    row is removed whatever the item: it cannot be shown clean."""
+    assert seg("at" + TIE + "ːsa") == ["a", "t" + TIE + "ː", "s", "a"]
+    rows = ["at" + TIE + "ːsa", "at" + TIE + " sa", "t" + TIE + TIE + "sa", TIE + "sa", "at" + TIE + "ː t" + TIE + "sa", "at" + TIE + "ː k" + TIE + "ː sa",
+            "at" + TIE + ".sa", "at" + TIE + "ː.sa", "at" + TIE, "at\u0307a", "t" + TIE + "7a", "ma\u0301˩", "ma\u0300\u0301"]
+    for row in rows:
+        for item in ("q*", "s*", "a*", "t*", "t" + TIE + "s*", "t" + TIE + "sː", "kː"):
+            assert out(item, row) in ("segment", "doubled", "unreadable"), (item, row)      # never kept
+        assert out("q*", row) == "unreadable", row                                          # nothing of q in it: removed as unreadable, and said so
+        assert out("", row) is None                                                         # no exclusion: no row is touched
+    for row in ("at" + TIE + "ːˈsa", "at" + TIE + "ˈsa"):
+        assert out("q*", row, SEP) == "unreadable" and out("s*", row, SEP) == "segment"
+    assert out("q*", "at" + TIE + "sa") is None and out("q*", "ata.ta ˈma") is None        # well-formed rows stay
+    assert AC.unreadable("t" + TIE + "s") is None and AC.unreadable("ç") is None and AC.unreadable("a˥˩") is None and AC.unreadable("a\u0301") is None
+    s_ = sets("q*")
+    assert AC.token_excluded("t" + TIE, s_) and AC.token_excluded("t\u0307", s_) and not AC.token_excluded("t", s_) and not AC.token_excluded(".", s_)
+    assert not AC.token_excluded("t" + TIE, sets(""))
 
 
 def test_a_long_item_also_excludes_the_segment_written_doubled():
@@ -106,13 +119,23 @@ def test_stress_as_its_own_token_and_punctuation_do_not_hide_a_doubled_segment()
     assert out("tː", "atˈta", SEP) == "doubled" and out("tː", "at ˈta", SEP) == "doubled" and out("t*", "ˈta", SEP) == "segment"
     assert seg("at.ta") == ["a", "t", ".", "t", "a"] and out("tː", "at.ta") == "doubled" and out("tː", "at,ta") == "doubled"
     assert out("tː", "at.da") is None and out("tː", "ata.ta") is None
+    for row in ("at. ta", "at? ta", "at; ta", "a(t) (t)a"):                    # also across a sentence end: deliberate over-removal, stated in the rule
+        assert out("tː", row) == "doubled", row
+    assert not AC._is_filler(".˥") and out("q*", "at.˥ta") == "unreadable" and out("tː", "at.˥ta") is not None     # a tone letter on punctuation is not a filler: the row goes
 
 
 def test_tone_notations_of_one_tone_are_one_segment_and_another_tone_is_another():
     high_mark, high_letter = "a\u0301", "a˥"
     assert AC.canonical(high_mark)[0] == AC.canonical(high_letter)[0] == AC.canonical("a˥˥")[0]
     assert AC.canonical("a˥")[0] != AC.canonical("a˩")[0] != AC.canonical("a")[0] and AC.canonical("a˥˩")[0] != AC.canonical("a˩˥")[0]
+    assert AC.canonical("a\u0302")[0] == AC.canonical("a˥˩")[0] and AC.canonical("a\u030c")[0] == AC.canonical("a˩˥")[0]     # falling, rising
+    assert AC.canonical("a\u0302")[0] != AC.canonical("a\u030c")[0]
     assert out(high_mark + "*", "ma˥") == "segment" and out("a˥*", "ma˥˥") == "segment" and out("a˥*", "ma") is None and out("a˥*", "ma˩") is None
+    assert out("a\u0302*", "ma˥˩") == "segment" and out("a\u0302*", "ma˩˥") is None
+    for ambiguous in ("a\u0301˩*", "a\u0300\u0301*"):                        # a mark AND a letter, or two marks: which tone is meant is not decidable
+        with pytest.raises(ValueError, match="tone"):
+            sets(ambiguous)
+    assert AC.canonical("tːˑ")[1] == AC.canonical("tˑː")[1] == ("ː", "ˑ")
 
 
 @pytest.mark.parametrize("item", ["t", "zˤ", "a"])
@@ -144,7 +167,14 @@ def test_real_segments_are_accepted_recorded_as_written_and_the_record_reads_bac
     s = sets(spec)
     assert s["as_written"] == sorted(["q*", "ħ*", "zˤː", "t!", "t" + TIE + "s*", "ç*", "ɡ*", "ᵻ*", "ᵑǁ*"])        # short-only stays 't!'; ASCII g is the segmenter's ɡ
     again = sets(",".join(s["as_written"]))
-    assert again["any"] == s["any"] and again["exact"] == s["exact"] and again["as_written"] == s["as_written"]
+    assert AC.same_exclusion(again, s) and again["as_written"] == s["as_written"]
+    assert sets("g" + BREVE)["as_written"] == sets("ɡ" + BREVE)["as_written"] and sets("t*,t*, t* ,")["as_written"] == ["t*"]     # g out of a precomposed letter; repeats and empty items
+    for spelling_a, spelling_b in (("zˤ*", "zˁ*"), ("tʷˤ*", "tˤʷ*"), ("tː" + TIE + "s", "t" + TIE + "sː"), ("a\u0301*", "a˥*"), ("g*", "ɡ*")):
+        assert AC.same_exclusion(sets(spelling_a), sets(spelling_b)), (spelling_a, spelling_b)
+    assert not AC.same_exclusion(sets("t*"), sets("t!")) and not AC.same_exclusion(sets("t*"), sets("t*,d*"))
+    for nothing in (",", " , ,"):
+        with pytest.raises(ValueError, match="names no segment"):
+            sets(nothing)
     assert out("ç*", "iç") == "segment" and out("ç*", "ic") is None and out("ᵻ*", "tᵻ") == "segment" and out("ᵑǁ*", "aᵑǁa") == "segment" and out("ᵑǁ*", "aǁa") is None
     assert out("", "atta") is None and out("q*,ħ*", "aqːa") == "segment" and out("q*,ħ*", "aka") is None
 
@@ -157,8 +187,10 @@ def test_one_segment_alone_for_the_vocabulary_rows():
 
 def test_the_star_form_removes_every_row_revision_6_removed_and_the_rows_it_let_through():
     """Up to revision 6 a bare item removed a row when a token's key, with stress and the LONG mark stripped, equalled
-    the item as a string. 'X*' removes those rows (never fewer) and also the half-long and extra-short forms, the
-    second spelling of a modifier and another order of the modifiers, which that comparison let through."""
+    the item as a string. On rows whose tokens are all well-formed segments 'X*' removes those rows (never fewer)
+    and also the half-long and extra-short forms, the second spelling of a modifier and another order of the
+    modifiers, which that comparison let through. A row with a malformed token is removed by revision 7 whatever
+    the item (another test), which revision 6 did not do: the two are not comparable there."""
     def rev6(items, row):
         excl = {v2.base_segment_key(v2.normalize_ipa(x, CFG)) for x in items}
         return any(v2.base_segment_key(t.text).replace("ː", "") in excl for t in v2.segment_utterance(row, CFG))

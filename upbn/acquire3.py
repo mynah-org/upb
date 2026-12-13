@@ -478,23 +478,31 @@ def main(argv=None) -> int:
     except ValueError as exc:
         raise SystemExit(str(exc))
     excl = excl_sets["as_written"]
-    if a.resume and "excluded_segments" in ck["config"] and sorted(ck["config"]["excluded_segments"]) != sorted(excl_sets["as_written"]):
-        raise SystemExit(f"--resume: the run being continued recorded the excluded segments {ck['config']['excluded_segments']}, this command gives "
-                         f"{excl_sets['as_written']} (a run of revision 6 or earlier wrote bare items, which meant every length: such a run is "
-                         f"continued with the trainer that started it, not with this one)")              # recorded as written: X* every length, Xː exactly the long one, X! exactly the short one
-    removed = removed_doubled = 0
+    if a.resume:                               # the run being continued must have removed the same segments (whatever their spelling)
+        stored = ck["config"].get("excluded_segments", [])
+        try:
+            if not isinstance(stored, list) or not all(isinstance(x, str) for x in stored):
+                raise ValueError("the record is not a list of items")
+            same = AC.same_exclusion(AC.exclusion_sets(",".join(stored), seg_cfg), excl_sets)
+        except ValueError as exc:
+            raise SystemExit(f"--resume: the excluded segments recorded by the run being continued ({stored!r}) cannot be read by this trainer ({exc}); "
+                             f"a run of revision 6 or earlier wrote bare items, which meant every length: it is continued with the trainer that started it")
+        if not same:
+            raise SystemExit(f"--resume: the run being continued excluded {stored}, this command excludes {excl_sets['as_written']}")
+    removed = removed_doubled = removed_unreadable = 0
     if excl:
         toks = [[t.text for t in v2.segment_utterance(r["ipa"], seg_cfg)] for r in donor_raw]
         why = [AC.row_exclusion(t, excl_sets) for t in toks]
         idle = []
         for it in excl:                            # each item alone: one that removes no row is a typing error or the wrong manifest
             one = AC.exclusion_sets(it, seg_cfg)
-            if not any(AC.is_excluded(t, one) for t in toks):
+            if not any(AC.row_exclusion(t, one) in ("segment", "doubled") for t in toks):      # an unreadable row is no evidence that the item occurs
                 idle.append(it)
         if idle:                                   # a holdout item that removes no row is a typing error or the wrong manifest
             raise SystemExit(f"--exclude-donor-segments: no donor row holds {idle}")
         keep_rows = [r for r, w in zip(donor_raw, why) if w is None]
-        removed, removed_doubled, donor_raw = len(donor_raw) - len(keep_rows), sum(w == "doubled" for w in why), keep_rows
+        removed, removed_doubled, removed_unreadable = len(donor_raw) - len(keep_rows), sum(w == "doubled" for w in why), sum(w == "unreadable" for w in why)
+        donor_raw = keep_rows
     order_key = lambda r: hashlib.sha256(str(r["filename"]).encode()).hexdigest()  # noqa: E731
     if a.max_donor_rows:
         donor_raw = sorted(donor_raw, key=order_key)[:a.max_donor_rows]
@@ -670,7 +678,7 @@ def main(argv=None) -> int:
                    | {"train_cpe_distill.py": T.sha256(Path(legacy.__file__))},     # the data-preparation code this trainer imports (manifests, prompts, audio cache): its bytes are part of what ran
         **({"atomic_segments_added": atomic_added, "atomic_vocab_size": len(enc.cfg.atomic_vocab)} if atomic_added else {}),
         "donor_rows": len(donor), "donor_seconds": float(sum(float(r.get("duration") or 0) for r in donor)),
-        "donor_speakers": len({str(r["speaker"]) for r in donor}), "donor_rows_removed_excluded": removed, "donor_rows_removed_as_doubled_long": removed_doubled,
+        "donor_speakers": len({str(r["speaker"]) for r in donor}), "donor_rows_removed_excluded": removed, "donor_rows_removed_as_doubled_long": removed_doubled, "donor_rows_removed_as_unreadable": removed_unreadable,
         "excluded_segments": sorted(excl), "contrast_rows": len(contrast_rows), "replay_rows": len(replay),
         "donor_dev_rows": len(donor_dev), "replay_dev_rows": len(replay_dev),
         "donor_dev_words_seen_in_train": sum(w in {x for r in donor_raw for x in r["ipa"].split()} for w in dev_words) / max(len(dev_words), 1),

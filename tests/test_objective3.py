@@ -681,6 +681,7 @@ def test_an_excluded_segment_of_feature_version_2_may_not_keep_a_vocabulary_row(
     excl = AC.exclusion_sets("ç*,ᵑǁ*", PV2.SegmenterConfig(feature_version=2))
     P = lambda vocab: A3.atomic_extension_problems(True, False, None, vocab, ["a"], excl)  # noqa: E731
     assert P({"a", "ç"}) != [] and P({"a", "ᵑǁ"}) != [] and P({"a", "c", "ǁ"}) == []
+    assert P({"a", "t\u0361"}) != []                                 # a vocabulary row that is not a well-formed segment cannot be shown clean
 
 
 def test_stop_loss_by_class_is_telemetry_only_and_equals_an_independent_recomputation():
