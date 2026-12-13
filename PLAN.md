@@ -783,3 +783,63 @@ retire section 0.
 **Default recommendation if the owner asks for one first training block** (about 5 GPU-hours): control + I1 + I3 on
 the shared design — the two ideas both investigators reached independently, with no architectural surgery, no
 external model, and a direct reading on composition AND control.
+
+### 13.5 After the co-investigator's second round (`reviews/20261213_research/NEON_ROUND2.md`) — ACCEPTED corrections; where this subsection and 13.1-13.4 differ, THIS one holds
+**Readings corrected.**
+- 13.1.1: "decided in the backbone" → decided by the BACKBONE TOGETHER WITH THE ENCODER'S METRIC. Additivity says the
+  map lies in the span of the features; it says nothing about whether one feature's difference is large enough,
+  relative to others, to be separable. The cosines 0.976 / 0.992 must be read against the cosine between minimal
+  pairs (owed: that scale, CPU). "No difference on trained phones" says nothing about unseen ones.
+- 13.1.2: what proves that the modifier outweighs the base is the norm jump (3.4 → 6.0), not the cosine ordering.
+  **Consequence for block C1: it has NOT yet demonstrated composition.** A held-out zˤ whose input lies inside the
+  cluster of TRAINED emphatic coronals may simply trigger a trained emphatic template, whose lowering of the
+  neighbouring vowels satisfies the probe. C1's status becomes: UNRESOLVED between composition and snapping to a
+  trained emphatic; the reading that resolves it needs no training (the conjunction scoring below, on C1's
+  existing audio).
+- 13.1.3: P-design and P-snap are confounded as registered (the well-supported types are steady vowels of several
+  languages, the badly supported one is a fast obstruent of one or two). They are to be compared CONTROLLING for
+  the cosine to the nearest trained neighbour and stratified by vowel / obstruent; leverage values are only
+  comparable with the design matrix stated (here: type rows weighted by token counts, ridge 1e-4).
+- D1 is stronger than written: real speech has allophony and interactions, so a template per phone reaches a LOWER
+  training loss than a compositional map. Ideas that merely PERMIT composition (I2 alone, weak linear probes like
+  I3) work against the optimum of the loss; ideas that change what is optimised (I1's partial specifications, I6's
+  held-out episodes) do not.
+- D2 holds two separate things: fixed-norm projection with unbalanced norms (harmful), and local context blocks
+  (they carry coarticulation, needed for unseen contexts). They are removed SEPARATELY, the projection first.
+- D3, corrected: a feature that is not additive in the codec's latents is NOT thereby out of reach — a nonlinear
+  backbone can map composed inputs to non-additive latent trajectories. Only a contrast the codec does not
+  PRESERVE (low discriminability of real round-tripped speech) is a ceiling. Non-additivity only rules out linear
+  steering in latent space and linear frame probes. Stage 0 step 2 therefore measures two things, kept apart:
+  discriminability (ceiling) and additivity (which mechanisms can work).
+- D4, added: the language is also readable from the phone sequence itself (phonotactics); and where languages
+  share a broad symbol with different realisations, removing the language input without narrower phones or a
+  prompt anchor makes the model average them.
+**Ideas corrected.** I1 has two forms that must be named: (a) training with dropped feature groups and ordinary
+sampling (tests D1 as a regulariser); (b) decomposed guidance, velocity(nothing) + Σ weight × (velocity(group) −
+velocity(nothing)), which alone avoids evaluating the backbone at the unseen joint input, assumes additivity of
+velocities and multiplies the passes. Dropping a group before a fixed-norm projection rescales the rest: I1 is
+run only on a norm-balanced encoder (D2 fixed first). One GLOBAL guidance weight, fixed before reading held-out
+phones — a weight tuned per phone replaces zero-shot by knob-turning. I3 is deferred until an aligner fitted on
+the training data is shown to err by at most 25 ms; linear decodability is not causal use. I5 needs no new data
+(every utterance has its phones); its unseen-language score counts as zero-shot ONLY with a prompt of a SEEN
+language — a transcribed prompt of the unseen language is in-context adaptation, reported apart.
+**Default first training block, revised (if stages 0-1 do not say otherwise; owner's GO; about 5.5 GPU-hours)**:
+control + norm-balanced I1 (fixed global weight) + I6; I4 in place of I6 if the prompt test shows hijacking.
+**Branch rules from stage 0-1 to the first arm**: the eight rules of the review, section 3, in their priority order
+(codec ceiling → stop and report; prompt hijacking → I4 first and folded into the baseline; graded response and
+base recovered when the modifier's share is reduced → norm-balanced encoder / I2; snapping with additive latents
+→ I1 then I6; snapping with non-additive latents → I6 with I7; graded on slow features and snapping on stops →
+I7; ZS1 says snap → I6 before I3; score T passes → it selects held-out phones and languages). Their numeric
+thresholds are in that file and are FROZEN as written there; the precise specifications of the two heaviest
+tests (codec additivity and discriminability; graded-or-snapping response) are in its section 2.
+**The control that every claim of composition or control must pass (mandatory from now on, C1 included)**:
+score a held-out phone or an edited feature against EVERY trained neighbour one feature away (for zˤ: against z
+AND against the trained emphatics), success = the WORST margin over all of them, never an average; plus one
+stress case where the feature is put on a host far from its training hosts, where blending towards a trained
+neighbour cannot land near the target.
+**Stage 2 under section 0 (corrections)**: each arm names the G-measure it targets and is SUPPORTED / REFUTED on
+THAT measure (an arm aimed at unseen languages is not refuted by two in-language phones); unseen CONTEXTS
+(G-ctx) are read for every arm; the hold-out removes at most 10 % of a language's rows — beyond that, mask the
+loss on the held-out phone's frames instead — and tokens and hours lost per language are reported; a negative
+conclusion names the mechanism falsified (codec frame rate, alignment, objective) and never "needs more
+languages".
