@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import time
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping
@@ -75,13 +76,24 @@ class _HookedBinaryWriter:
         self._written = 0
 
     def write(self, data):
-        _call_hook(self._hooks, self._before_chunk, **self._context,
-                   bytes_before=self._written, chunk_bytes=len(data))
-        count = self._raw.write(data)
-        self._written += int(count)
-        _call_hook(self._hooks, self._during, **self._context,
-                   bytes_written=self._written, chunk_bytes=int(count))
-        return count
+        view = memoryview(data)
+        if not view.c_contiguous:
+            view = memoryview(view.tobytes())
+        else:
+            view = view.cast("B")
+        total = 0
+        while total < len(view):
+            _call_hook(self._hooks, self._before_chunk, **self._context,
+                       bytes_before=self._written, chunk_bytes=len(view) - total)
+            count = self._raw.write(view[total:])
+            if count is None or int(count) <= 0:
+                raise OSError("checkpoint publication writer made no progress")
+            count = int(count)
+            total += count
+            self._written += count
+            _call_hook(self._hooks, self._during, **self._context,
+                       bytes_written=self._written, chunk_bytes=count)
+        return total
 
     def __getattr__(self, name):
         return getattr(self._raw, name)
@@ -130,6 +142,7 @@ def _quarantine_stale_temporary(path: Path) -> None:
         target = path.with_name(path.name + f".interrupted.{serial}")
         serial += 1
     os.replace(path, target)
+    _fsync_directory(path.parent)
 
 
 def publish_checkpoint(
@@ -155,8 +168,9 @@ def publish_checkpoint(
     """
     final = Path(checkpoint)
     index = final.with_suffix(".json")
-    checkpoint_tmp = final.with_name(final.name + ".tmp")
-    index_tmp = index.with_name(index.name + ".tmp")
+    attempt = f"{os.getpid()}.{uuid.uuid4().hex}"
+    checkpoint_tmp = final.with_name(final.name + f".tmp.{attempt}")
+    index_tmp = index.with_name(index.name + f".tmp.{attempt}")
     context = {"checkpoint": final, "index": index, "checkpoint_tmp": checkpoint_tmp,
                "index_tmp": index_tmp, "step": index_record.get("step")}
 
@@ -164,16 +178,8 @@ def publish_checkpoint(
     _call_hook(hooks, "before_checkpoint_write", **context)
     final.parent.mkdir(parents=True, exist_ok=True)
 
-    # A retry may reuse the fixed temporary names.  Do not remove published
-    # artifacts here: an existing final checkpoint is the caller's policy
-    # decision, whereas an old temporary is never a valid source.  Preserve a
-    # stale temporary under an ignored name rather than deleting interruption
-    # evidence.
-    for stale in (checkpoint_tmp, index_tmp):
-        _quarantine_stale_temporary(stale)
-
     t_write = time.perf_counter()
-    with checkpoint_tmp.open("wb") as raw:
+    with checkpoint_tmp.open("wb", buffering=0) as raw:
         stream = _HookedBinaryWriter(raw, hooks, "checkpoint", context)
         if callable(payload):
             payload(stream)
@@ -204,7 +210,7 @@ def publish_checkpoint(
 
     _call_hook(hooks, "before_index_write", **context, sha256=digest, bytes_written=size)
     t_index = time.perf_counter()
-    with index_tmp.open("wb") as raw:
+    with index_tmp.open("wb", buffering=0) as raw:
         stream = _HookedBinaryWriter(raw, hooks, "index", context)
         _write_bytes(stream, index_bytes, index_chunk_size)
         stream.flush()

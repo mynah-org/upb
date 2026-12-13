@@ -15,7 +15,7 @@ def _is_array_like(value) -> bool:
 
 
 def _sequence(value) -> bool:
-    return isinstance(value, Sequence) and not isinstance(value, (str, bytes, bytearray))
+    return isinstance(value, Sequence) and not isinstance(value, (str, bytes, bytearray, memoryview, range))
 
 
 def _exact_array_equal(left, right) -> bool:
@@ -56,6 +56,7 @@ def numerical_identity_problems(expected, actual, *, path: str = "checkpoint") -
                 problems.append(f"{where}: dtype differs ({left.dtype!r} != {right.dtype!r})")
             if tuple(left.shape) != tuple(right.shape):
                 problems.append(f"{where}: shape differs ({tuple(left.shape)!r} != {tuple(right.shape)!r})")
+                return
             if not _exact_array_equal(left, right):
                 problems.append(f"{where}: tensor values differ")
             return
@@ -63,24 +64,31 @@ def numerical_identity_problems(expected, actual, *, path: str = "checkpoint") -
             if not (isinstance(left, Mapping) and isinstance(right, Mapping)):
                 problems.append(f"{where}: one value is a mapping and the other is not")
                 return
-            left_keys, right_keys = set(left), set(right)
-            for key in sorted(left_keys - right_keys, key=repr):
-                problems.append(f"{where}: missing key in actual value: {key!r}")
-            for key in sorted(right_keys - left_keys, key=repr):
-                problems.append(f"{where}: unexpected key in actual value: {key!r}")
-            for key in sorted(left_keys & right_keys, key=repr):
-                visit(left[key], right[key], f"{where}[{key!r}]")
+            left_keys = {(type(key), key): key for key in left}
+            right_keys = {(type(key), key): key for key in right}
+            for token in sorted(left_keys.keys() - right_keys.keys(), key=repr):
+                problems.append(f"{where}: missing key in actual value: {left_keys[token]!r}")
+            for token in sorted(right_keys.keys() - left_keys.keys(), key=repr):
+                problems.append(f"{where}: unexpected key in actual value: {right_keys[token]!r}")
+            for token in sorted(left_keys.keys() & right_keys.keys(), key=repr):
+                key = left_keys[token]
+                visit(left[key], right[right_keys[token]], f"{where}[{key!r}]")
             return
         if _sequence(left) or _sequence(right):
             if not (_sequence(left) and _sequence(right)):
                 problems.append(f"{where}: one value is a sequence and the other is not")
+                return
+            if type(left) is not type(right):
+                problems.append(f"{where}: container type differs ({type(left).__name__} != {type(right).__name__})")
                 return
             if len(left) != len(right):
                 problems.append(f"{where}: length differs ({len(left)} != {len(right)})")
             for i, (l_item, r_item) in enumerate(zip(left, right)):
                 visit(l_item, r_item, f"{where}[{i}]")
             return
-        if left != right:
+        if type(left) is not type(right):
+            problems.append(f"{where}: type differs ({type(left).__name__} != {type(right).__name__})")
+        elif left != right:
             problems.append(f"{where}: value differs ({left!r} != {right!r})")
 
     visit(expected, actual, path)

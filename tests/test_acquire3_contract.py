@@ -4,6 +4,7 @@ from pathlib import Path
 
 SOURCE = (Path(__file__).resolve().parents[1] / "upbn" / "acquire3.py").read_text(encoding="utf-8")
 PUBLICATION_SOURCE = (Path(__file__).resolve().parents[1] / "upbn" / "checkpoint_publication.py").read_text(encoding="utf-8")
+SAVE_SOURCE = (Path(__file__).resolve().parents[1] / "upbn" / "checkpoint_save.py").read_text(encoding="utf-8")
 
 
 def test_resume_index_and_state_checks_are_ordered_around_model_load():
@@ -29,9 +30,8 @@ def test_resume_truncates_checkpoint_save_telemetry_and_logs_training_before_sav
     save_step = SOURCE.index("if step in save_steps:", train_log)
     assert train_log < save_step
     assert SOURCE.index('f.flush(); os.fsync(f.fileno())', train_log) < save_step
-    truncate = SOURCE.index("def truncate_log")
-    save_def = SOURCE.index("def save(step_now")
-    assert "sync_dir(path.parent)" in SOURCE[truncate:save_def]
+    truncate = SAVE_SOURCE.index("def truncate_log")
+    assert "os.fsync(fd)" in SAVE_SOURCE[truncate:]
 
 
 def test_results_keep_the_actual_last_checkpoint_path():
@@ -50,7 +50,12 @@ def test_checkpoint_serialization_uses_one_host_snapshot_and_records_nonbinary_i
 
 
 def test_fresh_runs_refuse_nonempty_output_before_configuration_write():
-    guard = SOURCE.index("if not a.resume and a.out.exists() and any(a.out.iterdir())")
+    guard = SOURCE.index("if not a.resume and output_directory_has_artifacts(a.out)")
+    assert SOURCE.index("RunDirectoryLock.acquire(a.out)") < guard
     config_write = SOURCE.index('write_json(a.out / "config.json", config)')
     assert guard < config_write
-    assert "a.resume and a.out.exists() and any(a.out.iterdir()) and a.out.resolve() != a.resume.resolve().parent.resolve()" in SOURCE
+    assert "resume_directory_problem(a.out, a.resume)" in SOURCE
+
+
+def test_recovery_helpers_are_included_in_checkpoint_provenance():
+    assert '"checkpoint_save.py", "run_lock.py"' in SOURCE

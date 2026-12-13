@@ -522,7 +522,7 @@ def test_fresh_run_refuses_a_non_empty_directory_before_touching_anything(tmp_pa
             "--out", str(out), "--scope", "joint", "--device", "cpu"]
     with pytest.raises(SystemExit, match="non-empty"):
         A3.main(argv)
-    assert sorted(p.name for p in out.iterdir()) == ["train_telemetry.jsonl"]
+    assert sorted(p.name for p in out.iterdir()) == [".acquire3.lock", "train_telemetry.jsonl"]
 
 
 def test_anchor_without_replay_rows_is_refused(tmp_path):

@@ -46,8 +46,10 @@ from upbn import schema_v3 as v3  # noqa: E402
 from upbn import train as T  # noqa: E402
 from upbn import resume_checks as RC  # noqa: E402
 from upbn.acquire import parse_layers, twin_text  # noqa: E402
-from upbn.checkpoint_publication import publish_checkpoint  # noqa: E402
+from upbn.checkpoint_save import (output_directory_has_artifacts, read_jsonl as _read_jsonl,
+                                  resume_directory_problem, save_checkpoint, truncate_log as _truncate_log)  # noqa: E402
 from upbn.encoder import build_encoder  # noqa: E402
+from upbn.run_lock import RunDirectoryLock  # noqa: E402
 
 MODULES = {"flow_net": ("flow_net",), "input_linear": ("input_linear",), "out_norm": ("out_norm",), "out_eos": ("out_eos",),
            "speaker_proj": ("speaker_proj_weight",), "bos": ("bos_emb", "bos_before_voice")}
@@ -235,43 +237,13 @@ def sync_dir(path: Path) -> None:
 
 
 def read_jsonl(path: Path) -> tuple[list[dict], list[str]]:
-    """Records of a JSONL log and the lines that are not complete JSON. Only the LAST line may be torn (a power cut
-    during an append); a malformed line anywhere else is corruption and stops the run."""
-    lines = path.read_text().splitlines() if path.exists() else []
-    recs, torn = [], []
-    for i, line in enumerate(lines):
-        try:
-            recs.append(json.loads(line))
-        except json.JSONDecodeError:
-            if i != len(lines) - 1:
-                raise SystemExit(f"{path}: line {i + 1} is not JSON and is not the last line")
-            torn.append(line)
-    return recs, torn
+    """Compatibility export for the torch-free log reader used by the trainer."""
+    return _read_jsonl(path)
 
 
 def truncate_log(path: Path, step: int) -> int:
-    """Drop the records of a JSONL log beyond `step` (a run that died after its last checkpoint left them); the
-    removed lines are kept next to the log. Returns the number of lines removed."""
-    if not path.exists():
-        return 0
-    recs, torn = read_jsonl(path)                              # a torn last line (power cut during the append) goes aside too
-    text = path.read_text()
-    lines = text.splitlines()[:len(recs)]                      # the original text of the complete records
-    needs_newline = bool(lines) and not text.endswith("\n")
-    keep = [x for x, r in zip(lines, recs) if int(r.get("step", 0)) <= step]
-    drop = [x for x, r in zip(lines, recs) if int(r.get("step", 0)) > step] + torn
-    if drop or needs_newline:
-        if drop:
-            with path.with_name(f"{path.name}.after_step_{step:06d}").open("a") as f:
-                f.write("\n".join(drop) + "\n")
-                f.flush(); os.fsync(f.fileno())
-        tmp = path.with_name(path.name + ".tmp")
-        with tmp.open("w") as f:
-            f.write("".join(x + "\n" for x in keep))
-            f.flush(); os.fsync(f.fileno())
-        os.replace(tmp, path)
-        sync_dir(path.parent)
-    return len(drop)
+    """Compatibility export; the helper fsyncs ``sync_dir(path.parent)`` after replacement."""
+    return _truncate_log(path, step)
 
 
 @torch.no_grad()
@@ -404,16 +376,26 @@ def host_snapshot(value):
 
 def main(argv=None) -> int:
     a = parse(argv)
+    a.out.mkdir(parents=True, exist_ok=True)
+    run_lock = RunDirectoryLock.acquire(a.out)
+    try:
+        if not a.resume and output_directory_has_artifacts(a.out):
+            # a finished run, or the partial output of a run that died: a fresh start there would append to its logs and
+            # keep its checkpoints next to the new ones. Continue it with --resume or use a new directory.
+            raise SystemExit(f"refusing to start a fresh run in a non-empty directory: {a.out}")
+        if a.resume:
+            problem = resume_directory_problem(a.out, a.resume)
+            if problem:
+                raise SystemExit(problem)
+        return _main(a)
+    finally:
+        run_lock.release()
+
+
+def _main(a) -> int:
     device = torch.device(a.device)
     if a.history_noise < 0:
         raise SystemExit("--history-noise must be >= 0")
-    if not a.resume and a.out.exists() and any(a.out.iterdir()):
-        # a finished run, or the partial output of a run that died: a fresh start there would append to its logs and
-        # keep its checkpoints next to the new ones. Continue it with --resume or use a new directory.
-        raise SystemExit(f"refusing to start a fresh run in a non-empty directory: {a.out}")
-    if a.resume and a.out.exists() and any(a.out.iterdir()) and a.out.resolve() != a.resume.resolve().parent.resolve():
-        raise SystemExit("--resume: a non-empty output directory must be the checkpoint's own run directory")
-    a.out.mkdir(parents=True, exist_ok=True)
     if Path(os.path.realpath(a.out)).is_relative_to(Path(os.path.realpath(a.parent.parent))):
         raise SystemExit("the output directory must not be inside the parent's run directory")
     selective, frozen = module_list(a.selective_modules), module_list(a.freeze_modules)
@@ -712,7 +694,7 @@ def main(argv=None) -> int:
         "feature_version": parent_cfg.get("feature_version"), "kind": "donor_admission",
         "sources": {f"upbn/{n}": T.sha256(HERE / n) for n in ("acquire3.py", "objective3.py", "acquire.py", "train.py",
                                                              "encoder.py", "schema_v3.py", "phonetics_v2.py", "resume_checks.py",
-                                                             "checkpoint_publication.py")},
+                                                             "checkpoint_publication.py", "checkpoint_save.py", "run_lock.py")},
         **({"atomic_segments_added": atomic_added, "atomic_vocab_size": len(enc.cfg.atomic_vocab)} if atomic_added else {}),
         "donor_rows": len(donor), "donor_seconds": float(sum(float(r.get("duration") or 0) for r in donor)),
         "donor_speakers": len({str(r["speaker"]) for r in donor}), "donor_rows_removed_excluded": removed,
@@ -762,14 +744,6 @@ def main(argv=None) -> int:
     def save(step_now: int) -> dict:
         nonlocal last_checkpoint_sha256, last_checkpoint_path
         path = a.out / f"checkpoint_{step_now:06d}.pt"
-        # A previous process may have published only one half of this save.
-        # Preserve those bytes under an ignored name so a retry can republish
-        # the same step; a complete checkpoint/index pair remains refused.
-        RC.quarantine_incomplete_checkpoint_artifacts(path)
-        problem = RC.existing_checkpoint_problem(path, step_now)
-        if problem:
-            raise RuntimeError(problem)
-        finite_state_or_raise(step_now)
         payload = {"schema": T.CHECKPOINT_SCHEMA, "step": step_now, "model": model.state_dict(), "cpe": enc.state_dict(),
                    "cpe_config": enc.cfg.to_json(), "ema": ema.shadow if ema is not None else None,
                    "optimizer": opt.state_dict(), "acq_sampler": sampler, "sampler_order": [], "sampler_pos": 0,
@@ -781,25 +755,33 @@ def main(argv=None) -> int:
         t_copy = time.perf_counter()
         serialized_payload = host_snapshot(payload)
         copy_to_host_s = time.perf_counter() - t_copy
-        publication = publish_checkpoint(
+        def record_publication(publication):
+            timing = {"step": step_now, "copy_to_host_s": copy_to_host_s,
+                      "serialize_write_s": publication.timings["serialize_write_s"],
+                      "fsync_s": publication.timings["fsync_s"], "hash_s": publication.timings["hash_s"],
+                      "index_write_s": publication.timings["index_write_s"],
+                      "index_fsync_s": publication.timings["index_fsync_s"],
+                      "directory_fsync_s": publication.timings["directory_fsync_s"],
+                      "bytes_written": publication.bytes_written}
+            checkpoint_save_timings.append(timing)
+            nonlocal last_checkpoint_sha256, last_checkpoint_path
+            last_checkpoint_sha256 = publication.sha256
+            last_checkpoint_path = str(path)
+            with (a.out / "checkpoint_save_telemetry.jsonl").open("a") as f:
+                f.write(json.dumps({"step": step_now, "checkpoint_save": timing}) + "\n")
+                f.flush(); os.fsync(f.fileno())
+            return timing
+
+        publication, timing = save_checkpoint(
             path,
-            lambda stream: torch.save(serialized_payload, stream),
+            step_now,
+            serialized_payload,
             {"schema": "upb-native-checkpoint-index/2", "step": step_now, "full": str(path),
              "parent": parent, "exposure_rows": step_now * a.batch_size},
+            serializer=lambda payload_to_save, stream: torch.save(payload_to_save, stream),
+            validate=lambda: finite_state_or_raise(step_now),
+            after_publish=record_publication,
         )
-        timing = {"step": step_now, "copy_to_host_s": copy_to_host_s,
-                  "serialize_write_s": publication.timings["serialize_write_s"],
-                  "fsync_s": publication.timings["fsync_s"], "hash_s": publication.timings["hash_s"],
-                  "index_write_s": publication.timings["index_write_s"],
-                  "index_fsync_s": publication.timings["index_fsync_s"],
-                  "directory_fsync_s": publication.timings["directory_fsync_s"],
-                  "bytes_written": publication.bytes_written}
-        checkpoint_save_timings.append(timing)
-        last_checkpoint_sha256 = publication.sha256
-        last_checkpoint_path = str(path)
-        with (a.out / "checkpoint_save_telemetry.jsonl").open("a") as f:
-            f.write(json.dumps({"step": step_now, "checkpoint_save": timing}) + "\n")
-            f.flush(); os.fsync(f.fileno())
         return timing
 
     def evaluate(step_now: int) -> dict:

@@ -148,12 +148,75 @@ def test_retry_quarantines_incomplete_save_bytes_but_still_refuses_a_complete_ta
     assert rc.existing_checkpoint_problem(complete, 600)
 
 
+def test_retry_quarantines_dangling_symlink_counterparts(tmp_path):
+    checkpoint = ckpt(tmp_path, 500)
+    dangling_index = checkpoint.with_suffix(".json")
+    dangling_index.unlink()
+    dangling_index.symlink_to(tmp_path / "missing-index.json")
+    assert checkpoint in rc.checkpoint_leftovers(tmp_path)["checkpoint_without_index"]
+    assert set(rc.incomplete_checkpoint_artifacts(checkpoint)) == {checkpoint, dangling_index}
+    moved = rc.quarantine_incomplete_checkpoint_artifacts(checkpoint)
+    assert len(moved) == 2
+    assert not checkpoint.exists() and not dangling_index.exists() and not dangling_index.is_symlink()
+    assert {path.read_bytes() for path in moved if path.is_file()} == {b"weights"}
+
+    orphan_index = tmp_path / "checkpoint_000600.json"
+    orphan_index.write_text("{}")
+    dangling_checkpoint = orphan_index.with_suffix(".pt")
+    dangling_checkpoint.symlink_to(tmp_path / "missing-checkpoint.pt")
+    assert orphan_index in rc.checkpoint_leftovers(tmp_path)["index_without_checkpoint"]
+    assert set(rc.incomplete_checkpoint_artifacts(dangling_checkpoint)) == {orphan_index, dangling_checkpoint}
+
+
+def test_quarantine_fsyncs_the_parent_directory(tmp_path, monkeypatch):
+    checkpoint = tmp_path / "checkpoint_000500.pt"
+    checkpoint.write_bytes(b"orphan")
+    fsynced = []
+    monkeypatch.setattr(rc.os, "fsync", lambda fd: fsynced.append(fd))
+    rc.quarantine_incomplete_checkpoint_artifacts(checkpoint)
+    assert fsynced
+
+
 def test_resume_filename_step_must_match_index_and_internal_step(tmp_path):
     p = ckpt(tmp_path, 250, index_step=500)
     problems = rc.checkpoint_index_problems(tmp_path, p, 500)
     assert any("filename" in problem and "250" in problem and "500" in problem for problem in problems)
     ckpt(tmp_path, 1_000_000, index=False)
     assert not any("checkpoint_1000000.pt" in problem for problem in rc.checkpoint_index_problems(tmp_path, p, 500))
+
+
+def test_checkpoint_filename_patterns_are_ascii_and_strictly_anchored(tmp_path):
+    assert rc._CK.match("checkpoint_000020.pt\n") is None
+    assert rc._CK.match("checkpoint_٠٠٠٠٢٠.pt") is None
+    assert rc._CK_TMP.match("checkpoint_000020.pt.tmp.123.abcdef")
+    assert rc._IDX_TMP.match("checkpoint_000020.json.tmp.123.abcdef")
+
+    resume = ckpt(tmp_path, 10)
+    later = tmp_path / "checkpoint_0000020.pt"
+    later.write_bytes(b"later")
+    later.with_suffix(".json").write_text(json.dumps({"step": 20, "full_sha256": rc.sha256_file(later)}))
+    problems = rc.checkpoint_index_problems(tmp_path, resume, 10)
+    assert any("checkpoint_0000020.pt" in problem for problem in problems)
+    assert not any("checkpoint_000020.pt" in problem for problem in problems)
+
+
+def test_resume_directory_guard_uses_symlink_parent_not_target(tmp_path):
+    from upbn.checkpoint_save import output_directory_has_artifacts, resume_directory_problem
+
+    (tmp_path / "only-lock").mkdir()
+    (tmp_path / "only-lock" / ".acquire3.lock").write_text("stale")
+    assert not output_directory_has_artifacts(tmp_path / "only-lock")
+
+    archive = tmp_path / "archive"; archive.mkdir()
+    out = tmp_path / "out"; out.mkdir()
+    target = archive / "checkpoint_000010.pt"; target.write_bytes(b"weights")
+    link = out / target.name; link.symlink_to(target)
+    (out / "checkpoint_000010.json").write_text("{}")
+    assert resume_directory_problem(out, link) is None
+
+    foreign = tmp_path / "foreign"; foreign.mkdir()
+    foreign_link = foreign / target.name; foreign_link.symlink_to(target)
+    assert resume_directory_problem(out, foreign_link)
 
 
 def test_existing_checkpoint_problem_refuses_reuse(tmp_path):

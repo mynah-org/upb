@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
 import re
 from pathlib import Path
 
@@ -71,10 +72,10 @@ def resume_input_problems(stored_config: dict, manifests_by_role_now: dict, toke
     return out
 
 
-_CK = re.compile(r"^checkpoint_(\d+)\.pt$")
-_CK_TMP = re.compile(r"^checkpoint_(\d+)\.pt\.tmp$")
-_IDX = re.compile(r"^checkpoint_(\d+)\.json$")
-_IDX_TMP = re.compile(r"^checkpoint_(\d+)\.json\.tmp$")
+_CK = re.compile(r"\Acheckpoint_([0-9]+)\.pt\Z")
+_CK_TMP = re.compile(r"\Acheckpoint_([0-9]+)\.pt\.tmp(?:\.[0-9]+\.[0-9A-Fa-f]+)?\Z")
+_IDX = re.compile(r"\Acheckpoint_([0-9]+)\.json\Z")
+_IDX_TMP = re.compile(r"\Acheckpoint_([0-9]+)\.json\.tmp(?:\.[0-9]+\.[0-9A-Fa-f]+)?\Z")
 
 
 def checkpoint_leftovers(out_dir) -> dict[str, list[Path]]:
@@ -92,9 +93,9 @@ def checkpoint_leftovers(out_dir) -> dict[str, list[Path]]:
     for p in out_dir.iterdir():
         if _CK_TMP.match(p.name) or _IDX_TMP.match(p.name):
             found["temporary"].append(p)
-        elif _CK.match(p.name) and not (p.with_suffix(".json").exists() or p.with_suffix(".json").is_symlink()):
+        elif _CK.match(p.name) and not p.with_suffix(".json").is_file():
             found["checkpoint_without_index"].append(p)
-        elif _IDX.match(p.name) and not (p.with_suffix(".pt").exists() or p.with_suffix(".pt").is_symlink()):
+        elif _IDX.match(p.name) and not p.with_suffix(".pt").is_file():
             found["index_without_checkpoint"].append(p)
     for value in found.values():
         value.sort(key=lambda p: p.name)
@@ -110,14 +111,33 @@ def incomplete_checkpoint_artifacts(path) -> list[Path]:
     """
     path = Path(path)
     index = path.with_suffix(".json")
-    candidates = [path.with_name(path.name + ".tmp"), index.with_name(index.name + ".tmp")]
-    if path.exists() or path.is_symlink():
-        if not index.exists() and not index.is_symlink():
-            candidates.append(path)
-    if index.exists() or index.is_symlink():
-        if not path.exists() and not path.is_symlink():
+    candidates = []
+    if path.parent.is_dir():
+        for candidate in path.parent.iterdir():
+            if _CK_TMP.match(candidate.name) and candidate.name.startswith(path.name + ".tmp."):
+                candidates.append(candidate)
+            elif _IDX_TMP.match(candidate.name) and candidate.name.startswith(index.name + ".tmp."):
+                candidates.append(candidate)
+    # Keep accepting the fixed names from an interrupted pre-8a writer.
+    candidates.extend([path.with_name(path.name + ".tmp"), index.with_name(index.name + ".tmp")])
+    path_present = path.exists() or path.is_symlink()
+    index_present = index.exists() or index.is_symlink()
+    if path_present and not index.is_file():
+        candidates.append(path)
+        if index_present:
             candidates.append(index)
-    return [p for p in candidates if p.exists() or p.is_symlink()]
+    elif index_present and not path.is_file():
+        candidates.append(index)
+        if path_present:
+            candidates.append(path)
+    unique = []
+    seen = set()
+    for candidate in candidates:
+        if (candidate.exists() or candidate.is_symlink()) and candidate not in seen:
+            unique.append(candidate)
+            seen.add(candidate)
+    unique.sort(key=lambda p: p.name)
+    return unique
 
 
 def quarantine_incomplete_checkpoint_artifacts(path) -> list[Path]:
@@ -131,6 +151,12 @@ def quarantine_incomplete_checkpoint_artifacts(path) -> list[Path]:
             serial += 1
         source.replace(target)
         moved.append(target)
+    if moved:
+        fd = os.open(Path(path).parent, os.O_RDONLY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
     return moved
 
 
@@ -164,7 +190,7 @@ def _checkpoint_file_hash_problem(resume_path) -> tuple[object | None, str | Non
 def _is_valid_checkpoint_file(path: Path) -> bool:
     """Whether an exact scientific checkpoint is complete and hash-valid."""
     path = Path(path)
-    match = _CK.match(path.name)
+    match = _CK.fullmatch(path.name)
     if not match or not path.is_file():
         return False
     index = path.with_suffix(".json")
@@ -184,7 +210,7 @@ def _checkpoint_directory_problems(out_dir, resume_path, resume_step: int) -> li
     later = []
     foreign_same_step = []
     for p in (out_dir.iterdir() if out_dir.is_dir() else []):
-        m = _CK.match(p.name)
+        m = _CK.fullmatch(p.name)
         if not m:
             continue
         # A file reached before its index publication is an interrupted-save
@@ -194,12 +220,13 @@ def _checkpoint_directory_problems(out_dir, resume_path, resume_step: int) -> li
             continue
         step = int(m.group(1))
         if step > resume_step:
-            later.append(step)
+            later.append((step, p.name))
         elif step == resume_step and p.resolve() != resume_path.resolve():
             foreign_same_step.append(p.name)
     out = []
     if later:
-        out.append(f"--resume: {out_dir} already holds checkpoint_{max(later):06d}.pt beyond resume step {resume_step}; "
+        _, later_name = max(later, key=lambda item: (item[0], item[1]))
+        out.append(f"--resume: {out_dir} already holds {later_name} beyond resume step {resume_step}; "
                    "resume from the latest verified checkpoint or use a fresh directory")
     if foreign_same_step:
         out.append(f"--resume: {out_dir} already holds {sorted(foreign_same_step)[-1]} at the same resume step {resume_step}; "
