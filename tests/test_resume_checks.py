@@ -78,6 +78,14 @@ def test_an_unindexed_torn_or_misnamed_checkpoint_is_not_a_verified_state(tmp_pa
     assert any("does not exist" in x for x in rc.checkpoint_index_problems(tmp_path, tmp_path / "checkpoint_000999.pt", 999))
 
 
+def test_resume_filename_step_must_match_index_and_internal_step(tmp_path):
+    p = ckpt(tmp_path, 250, index_step=500)
+    problems = rc.checkpoint_index_problems(tmp_path, p, 500)
+    assert any("filename" in problem and "250" in problem and "500" in problem for problem in problems)
+    ckpt(tmp_path, 1_000_000, index=False)
+    assert any("checkpoint_1000000.pt" in problem for problem in rc.checkpoint_index_problems(tmp_path, p, 500))
+
+
 def test_existing_checkpoint_problem_refuses_reuse(tmp_path):
     p = tmp_path / "checkpoint_000500.pt"
     assert rc.existing_checkpoint_problem(p, 500) is None
@@ -87,7 +95,8 @@ def test_existing_checkpoint_problem_refuses_reuse(tmp_path):
 
 
 def test_resume_state_problems_refuse_fresh_ema_or_generator_fallbacks():
-    good = {"ema": {"p": "state"}, "rng_python": (3, (), None), "rng_cpu": b"cpu", "rng_flow": b"flow", "rng_cuda": None}
+    good = {"ema": {"p": "state"}, "rng_python": (3, (), None), "rng_cpu": b"cpu", "rng_flow": b"flow", "rng_cuda": None,
+            "clip_stats": {"n": {}, "hit": {}, "peak": {}}}
     assert rc.checkpoint_state_problems(good, "cpu", True) == []
     assert rc.checkpoint_state_problems({**good, "rng_cuda": [b"cuda"]}, "cuda", True) == []
     for field in ("ema", "rng_python", "rng_cpu", "rng_flow", "rng_cuda"):
@@ -96,6 +105,21 @@ def test_resume_state_problems_refuse_fresh_ema_or_generator_fallbacks():
     assert rc.checkpoint_state_problems({**good, "rng_cuda": None}, "cuda", True)
     assert rc.checkpoint_state_problems({**good, "ema": None}, "cpu", True)
     assert rc.checkpoint_state_problems(good, "cpu", False) == []
+
+
+def test_cuda_rng_state_must_be_a_nonempty_list():
+    good = {"ema": {"p": "state"}, "rng_python": (3, (), None), "rng_cpu": b"cpu", "rng_flow": b"flow",
+            "rng_cuda": [b"cuda"], "clip_stats": {"n": {}, "hit": {}, "peak": {}}}
+    assert rc.checkpoint_state_problems({**good, "rng_cuda": []}, "cuda", True)
+
+
+def test_resume_clip_stats_must_have_n_hit_and_peak():
+    good = {"ema": {"p": "state"}, "rng_python": (3, (), None), "rng_cpu": b"cpu", "rng_flow": b"flow", "rng_cuda": None,
+            "clip_stats": {"n": {}, "hit": {}, "peak": {}}}
+    assert rc.checkpoint_state_problems(good, "cpu", True) == []
+    for bad in (None, {}, {"n": {}, "hit": {}}):
+        problems = rc.checkpoint_state_problems({**good, "clip_stats": bad}, "cpu", True)
+        assert any("clip_stats" in problem for problem in problems), bad
 
 
 def test_empty_pool_problems_refuse_positive_requests_and_allow_zero_share():

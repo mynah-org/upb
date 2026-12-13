@@ -664,7 +664,7 @@ def main(argv=None) -> int:
         "recipe_revision": O.RECIPE_REVISION, "contrast_history": CONTRAST_HISTORY, "flow_weight": flow_weight, "donor_voice_dropout_effective": contrast_vd,
         "feature_version": parent_cfg.get("feature_version"), "kind": "donor_admission",
         "sources": {f"upbn/{n}": T.sha256(HERE / n) for n in ("acquire3.py", "objective3.py", "acquire.py", "train.py",
-                                                             "encoder.py", "schema_v3.py", "phonetics_v2.py")},
+                                                             "encoder.py", "schema_v3.py", "phonetics_v2.py", "resume_checks.py")},
         **({"atomic_segments_added": atomic_added, "atomic_vocab_size": len(enc.cfg.atomic_vocab)} if atomic_added else {}),
         "donor_rows": len(donor), "donor_seconds": float(sum(float(r.get("duration") or 0) for r in donor)),
         "donor_speakers": len({str(r["speaker"]) for r in donor}), "donor_rows_removed_excluded": removed,

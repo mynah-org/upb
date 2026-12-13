@@ -1,5 +1,5 @@
-"""Checks that make a resume and a save refuse what they cannot vouch for (trainer revision 8a, NOT wired into the
-trainer yet: `upbn/acquire3.py` is unchanged on this branch until the wiring is reviewed).
+"""Checks that make a resume and a save refuse what they cannot vouch for (trainer revision 8a, wired into
+`upbn/acquire3.py`).
 
 Source of the rules: the independent review of 13 December 2026 (findings 03 and 04) and the patch specification
 `reviews/20261213_astra_63_upb_review/TRAINER_PATCH_SPEC.md`; the recovery cadence is section 8.1 of
@@ -71,7 +71,7 @@ def resume_input_problems(stored_config: dict, manifests_by_role_now: dict, toke
     return out
 
 
-_CK = re.compile(r"^checkpoint_(\d{6})\.pt$")
+_CK = re.compile(r"^checkpoint_(\d+)\.pt$")
 
 
 def checkpoint_index_problems(out_dir, resume_path, resume_step: int) -> list:
@@ -94,6 +94,9 @@ def checkpoint_index_problems(out_dir, resume_path, resume_step: int) -> list:
             out.append(f"--resume: the index of {resume_path.name} is not a JSON object")
             rec = None
     if isinstance(rec, dict):
+        filename_match = _CK.match(resume_path.name)
+        if filename_match and int(filename_match.group(1)) != resume_step:
+            out.append(f"--resume: the filename {resume_path.name} names step {filename_match.group(1)}, not {resume_step}")
         if rec.get("step") != resume_step:
             out.append(f"--resume: the index of {resume_path.name} names step {rec.get('step')}, not {resume_step}")
         if rec.get("full_sha256") != sha256_file(resume_path):
@@ -118,8 +121,9 @@ def checkpoint_state_problems(checkpoint: dict, device_type: str, require_ema: b
     """Refuse resume payloads that would make the trainer fall back to fresh EMA or generator state.
 
     The CPU trainer deliberately stores ``rng_cuda=None`` because no CUDA generator exists there.  The field must
-    still be present, and a CUDA resume must carry an actual state.  The other generator states are required for every
-    resume because the trainer restores them unconditionally.
+    still be present, and a CUDA resume must carry a non-empty list of states.  The flow setter is a no-op when the
+    model has no private generator or the saved state is ``None``; the current acquisition checkpoint contract still
+    requires the flow field so that generator-bearing resumes cannot silently continue without their state.
     """
     out = []
     if require_ema and not checkpoint.get("ema"):
@@ -129,8 +133,12 @@ def checkpoint_state_problems(checkpoint: dict, device_type: str, require_ema: b
             out.append(f"--resume: the checkpoint has no {field} random-generator state; refusing to continue with fresh state")
     if "rng_cuda" not in checkpoint:
         out.append("--resume: the checkpoint has no rng_cuda random-generator state field; cannot validate the resume")
-    elif device_type == "cuda" and checkpoint["rng_cuda"] is None:
-        out.append("--resume: the checkpoint has no CUDA random-generator state; refusing to continue with fresh state")
+    elif device_type == "cuda" and (not isinstance(checkpoint["rng_cuda"], list) or not checkpoint["rng_cuda"]):
+        out.append("--resume: the checkpoint has no non-empty CUDA random-generator state list; refusing to continue with fresh state")
+    clip_stats = checkpoint.get("clip_stats")
+    if (not isinstance(clip_stats, dict)
+            or any(not isinstance(clip_stats.get(field), dict) for field in ("n", "hit", "peak"))):
+        out.append("--resume: the checkpoint has no valid clip_stats state (n/hit/peak); refusing to continue with fresh clipping statistics")
     return out
 
 
