@@ -30,6 +30,15 @@ results are PROVISIONAL (`docs/REVIEW_STATUS.md` lists each component). Tests pa
 regression tests failing on the defective code, state the retrospective impact of every defect found, and mark
 affected results VALID / SUPERSEDED / INVALID / REQUIRES RE-EVALUATION.
 
+## Neon High scientific review
+
+The coordinator has the local `agy` Antigravity CLI with Neon at `--effort high`. Use Neon as the default independent
+ML/scientific co-reviewer for every pre-registration, result reading before a branch is chosen, and substantive change
+to the trainer, objective, model architecture, data-selection logic or evaluation contract. Invoke it with a sanitized
+inline bundle (`agy -p "$(cat PROMPT_INLINE.md)" --effort high`), keeping the bundle below the documented size limit;
+store the prompt, answer and reconciliation under `reviews/<date>_<topic>/`. Neon gives an independent diagnosis and
+alternatives, not an approval, and its opinion never replaces evidence, gates or the owner's GO for training/deployment.
+
 ## Dataset reproducibility (binding since 2026-12-12)
 A training or evaluation subset exists only with its reproducibility receipt (STIT `stit.receipt`: builder and
 toolkit code by hash, sources by hash, complete configuration, seeds, ordering rules, splits and exclusions,

@@ -1,6 +1,6 @@
 # Controlled STIT update — candidate `8b9631f`
 
-Status: REVIEWED and PUSHED; NOT INSTALLED. GO is still required before either worker is changed.
+Status: INSTALLED and VERIFIED on both workers after the owner's GO; no training or scoring was launched.
 
 ## Candidate and evidence
 
@@ -16,16 +16,46 @@ Status: REVIEWED and PUSHED; NOT INSTALLED. GO is still required before either w
   passes on all modified source and test files. Full ruff still reports six unrelated existing E501 findings in
   `src/stit/receipt.py`, `src/stit/select.py`, `tests/test_receipt.py`, and `tests/test_select.py`.
 
-## Worker preflight, read-only, 2026-12-13 22:06 UTC
+## Worker preflight, read-only, 2026-12-13 22:13 UTC
 
-| worker | host / architecture | free space | GPU | queue / live job | installed STIT |
+| worker | architecture | free space | GPU | queue / live job | installed STIT |
 |---|---|---:|---|---|---|
-| `dgx` | `spark-950f` / `aarch64` | `745 GB` | NVIDIA GB10, 0% | no pending/running entry; `qlive`: no living job; keeper healthy | `fac6630` |
-| `dgx2` | `edgexpert-944a` / `aarch64` | `865 GB` | NVIDIA GB10, 0% | no pending/running entry; `qlive`: no living job; keeper healthy | `fac6630` |
+| `dgx` | `aarch64` | `745 GB` | NVIDIA GB10, 0% | no pending/running entry; `qlive`: no living job; keeper healthy | `fac6630` before install |
+| `dgx2` | `aarch64` | `865 GB` | NVIDIA GB10, 0% | no pending/running entry; `qlive`: no living job; keeper healthy | `fac6630` before install |
 
 Historical tmux sessions exist on both workers. The preflight found no training, generation or scoring process and did
-not attach to, stop, or modify any session. Re-check immediately before installation; any new queue entry or live job
-blocks the update.
+not attach to, stop, or modify any session. The same checks were repeated immediately before the install.
+
+## Installation result, 2026-12-13 22:13 UTC
+
+Both workers now point `current` to the full commit
+`8b9631f3df872982909d914f60b2b949442844ff`; both retain the full rollback tree
+`fac66304d09aa1e5bebd3f1a56e0dece893b0f7c`. The deterministic smoke output was identical on both:
+
+```text
+paired_version=3
+repeated_units=20, repeated_interval95=[0.0, 0.15]
+historical_default_verdict=PASS
+attempted_verdict=INCONCLUSIVE, attempted_units=220, attempted_population_upper=0.073195
+numeric_missing_with_range_verdict=INCONCLUSIVE
+```
+
+The workers do not provide pytest, so `tests/test_paired.py` was not run remotely; the complete candidate test suite
+already passed locally (`555 passed, 1 skipped`) and the remote direct smoke passed on both machines.
+
+## Divergent local STIT `main`
+
+The local STIT checkout's `main` remains at `7f6e7d1` (`Document reproducible evaluator provenance rules`), one
+docs-only commit outside the feature line (`main...feature/dataset-receipt = 1...19`, merge-base `986d853`). It adds
+the evaluator-provenance, calibration, missing-coverage, raw-observation and frozen-report contract to STIT's
+`AGENTS.md`. It was preserved and analyzed separately; no reset, merge, force-push or deletion was performed. The
+remote `main` remains the requested feature line at `8b9631f`; reconciling the local divergent documentation is a
+future normal merge or cherry-pick decision, not part of this deployment.
+
+The independent scientific follow-up requested after installation is recorded in
+`reviews/20261213_neon_next_priorities/NEON.md`. Neon High recommends CPU-only instrument/codec and M2b validation
+first, then repaired C1 generation-only controls, then repaired ZS1/fast-segment generation; all training proposals
+remain held.
 
 ## Installation procedure after GO
 
@@ -45,8 +75,8 @@ blocks the update.
    symlink operation; do not delete either versioned tree. If it passes, update `docs/PINS.md` from `NOT INSTALLED` to
    the two verified worker pins and record `8b9631f` in every subsequent job provenance.
 
-No training, generation, scoring, upload, permission change, or queue mutation is part of this plan. The installation
-step is the explicit GO gate.
+No training, generation, scoring, upload or permission change was part of this update. The only worker mutation was the
+versioned STIT clone and `current` symlink switch authorized by GO; the queues and running processes were untouched.
 
 ## UPB recalculation decision
 

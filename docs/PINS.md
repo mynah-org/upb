@@ -1,6 +1,6 @@
 # Pins and installed revisions — the canonical record (one place; other documents point here)
 
-Written 13 December 2026, 22:06 UTC, from commands run on the workers. When any line changes, change it HERE in the
+Written 13 December 2026, 22:23 UTC, from commands run on the workers and the post-install review. When any line changes, change it HERE in the
 commit that changes the thing, and re-run the verification command. Documents that state a pin (`docs/ECOSYSTEM.md`,
 `docs/STANDALONE.md`, `docs/REVIEW_STATUS.md`, `docs/MODEL_CAPABILITY.md`, `FINDINGS.md`) are historical where they
 differ from this file.
@@ -11,8 +11,8 @@ differ from this file.
 | UPB checkout on worker 2 | `ef1cb71` (six commits after `3068d54`; no difference under `standalone/`, `experiments/r9`, `experiments/nc1/run.sh`, `experiments/nc1/entries.py`, `upbn/`, `runtime/`) | `~/upb` | the same; `git diff --stat 3068d54 ef1cb71 -- standalone experiments/r9 upbn runtime` |
 | UPB `main` | ahead of both workers; NOT installed: the budget wrapper and guard refusals, `$HOME` in environment values, the N2 plan with the second chain, the paired tool for partial readouts, the stop-trace accounting, `readout_f2.sh` | repository | `git log --oneline <worker revision>..main` |
 | how `main`'s tools run on a worker without installing | an export: `git archive HEAD | ssh WORKER "mkdir -p DIR && tar -x -C DIR"`, then copy the worker's `~/upb/config/local.env` into `DIR/config/` | `~/upb-runtime/readout-src.<commit>/`, `~/upb-runtime/releases/stage-src.<commit>/` | — |
-| STIT on both workers | `fac6630` (unchanged; historical pin) | `~/upb-runtime/stit/current` | `git -C ~/upb-runtime/stit/current rev-parse --short HEAD` |
-| STIT pending installation | `8b9631f` (`origin/main`, fast-forwarded from `feature/dataset-receipt`; paired version 3, suite opt-in for attempted-population bounds); NOT installed | development machine / STIT remote | `git ls-remote origin refs/heads/main` and `git show 8b9631f` |
+| STIT on both workers | `8b9631f3df872982909d914f60b2b949442844ff` (paired version 3; installed and smoke-verified 13 December; `fac6630` retained for rollback) | `~/upb-runtime/stit/current` | `git -C ~/upb-runtime/stit/current rev-parse HEAD` |
+| STIT rollback tree on both workers | `fac66304d09aa1e5bebd3f1a56e0dece893b0f7c` (intact, not current) | `~/upb-runtime/stit/fac6630` | `git -C ~/upb-runtime/stit/fac6630 rev-parse HEAD` |
 | STIT used by historical scoring | `ff68d3d` (readouts before 12 December) | recorded in each readout's provenance | — |
 | trainer | revision 6; stage gate `R6P`; audit ledger installed on 12 December (the rebuild with 419 findings is NOT installed) | `~/upb/upbn/`, `~/upb-runtime/ledger_install/` | the gate file written in each arm: `~/upb-runtime/exp/nc1/<ARM>/gate_R6P.*.json` |
 | trainer revision 7 | branch `trainer-rev7` at `475543f`, local, unpushed, pinned to no stage | development machine | — |
