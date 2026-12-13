@@ -1306,3 +1306,22 @@ host up to 1.25 × the trained strength, trained emphatics and the anchor's lang
 0.02). REFUTED: the held-out host still trades the base for the feature along the hybrid's curve — then the
 limit is in the backbone and `I9-bal` / `I9` go next on that parent. Stage 2 only after a pass: a second parent
 and two seeds.
+**Two conditions the owner attached to the interface proposal (13 December, night) — binding on its specification.**
+- *Geometric separation must be guaranteed, not assumed.* Normalising each group separately and then ADDING the
+  results in one shared subspace gives no separation at all. The groups must occupy DISJOINT coordinate blocks of
+  the vector (a direct sum; embedding dimension and sequence length unchanged), and the separation must still
+  hold AT THE BACKBONE'S INPUT: in the present encoder a layer normalisation over the whole vector, the language
+  modulation, the two context blocks and a dense output projection all follow the feature map, and each of them
+  mixes coordinates. So the specification must (a) make everything after the group maps block-wise (per-group
+  normalisation last; block-diagonal projection; context mixing along the SEQUENCE only, never across groups) or
+  move it before them, and (b) be VERIFIED on weights before any training, by a test that is part of the
+  implementation: changing the value of one group leaves every other block of the encoder's output bit-identical,
+  for random feature assignments including unattested ones; the displacement subspaces of different groups have
+  zero overlap; the norm of every block is the same whether a modifier is present or "unmarked". (c) One layer
+  later the backbone's own input projection can still silence a group: its per-group gain is logged during
+  training and is part of the read-out.
+- *Replication of the fine-tune is not replication of the anchor.* Stage 1 is ONE anchor with four fine-tune
+  seeds: it measures the spread of the fine-tune on that anchor only. The two hybrid parents already differ
+  (70-86 against 62-85), so a pass on one anchor supports "this interface, on this anchor" and nothing more
+  general. The cost is kept low for now and the LIMIT is recorded: no claim about the interface as such before a
+  second anchor (stage 2), and the control it is compared with must then also have two anchors.
