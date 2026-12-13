@@ -1,0 +1,186 @@
+{
+ "tag": "f2w2",
+ "hypothesis": "Block F2 (docs/SUPERVISED_TRACK.md section 17): the French learning curve at three hours, plain supervision, 4,000 steps, two seeds; checkpoints at 500, 1,000, 2,000, 3,000, 4,000. Second training seed, run on worker 2 (execution amendment of 13 December: same recipe, anchor hash-equal).",
+ "entries": [
+  {
+   "id": "FX3b-TRAIN",
+   "step": "train",
+   "args": [
+    "FX3b",
+    "$HOME/fable-upb-staging/regression/upb_native_r9/runs/FROM-PEER/W2-HYBRID/checkpoint_008000.pt",
+    "--scope",
+    "joint",
+    "--max-donor-rows",
+    "100000",
+    "--max-replay-rows",
+    "3000",
+    "--flow-batch-multiplier",
+    "4",
+    "--seed",
+    "20261210",
+    "--twin-weight",
+    "0",
+    "--parent-weights",
+    "ema",
+    "--steps",
+    "4000",
+    "--save-every",
+    "500,1000,2000,3000,4000",
+    "--no-initial-save"
+   ],
+   "gpu_h": 1.3,
+   "env": {
+    "UPB_GATE_STAGE": "R6P",
+    "UPB_DONOR_MANIFEST": "$HOME/upb-runtime/exp/s1/fr_dose/R3.jsonl",
+    "UPB_DONOR_DEV_MANIFEST": "$HOME/upb-runtime/exp/s1/fr_dose/dev.jsonl",
+    "UPB_DONOR_LANGUAGE": "fr",
+    "UPB_DONOR_RECEIPT": "$HOME/upb-runtime/exp/s1/fr_dose/R3.receipt.json"
+   },
+   "timeout_s": 10800
+  },
+  {
+   "id": "FX3b-FR4000",
+   "step": "gen-lang",
+   "args": [
+    "FX3b",
+    "$HOME/upb-runtime/exp/nc1/FX3b/train/checkpoint_004000.pt",
+    "fr4000",
+    "$HOME/upb-runtime/exp/s1/fr_dose/eval.jsonl",
+    "fr",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "FX3b-TRAIN"
+   ]
+  },
+  {
+   "id": "FX3b-FR2000",
+   "step": "gen-lang",
+   "args": [
+    "FX3b",
+    "$HOME/upb-runtime/exp/nc1/FX3b/train/checkpoint_002000.pt",
+    "fr2000",
+    "$HOME/upb-runtime/exp/s1/fr_dose/eval.jsonl",
+    "fr",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "FX3b-TRAIN"
+   ]
+  },
+  {
+   "id": "FX3b-FR1000",
+   "step": "gen-lang",
+   "args": [
+    "FX3b",
+    "$HOME/upb-runtime/exp/nc1/FX3b/train/checkpoint_001000.pt",
+    "fr1000",
+    "$HOME/upb-runtime/exp/s1/fr_dose/eval.jsonl",
+    "fr",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "FX3b-TRAIN"
+   ]
+  },
+  {
+   "id": "FX3b-FR0500",
+   "step": "gen-lang",
+   "args": [
+    "FX3b",
+    "$HOME/upb-runtime/exp/nc1/FX3b/train/checkpoint_000500.pt",
+    "fr0500",
+    "$HOME/upb-runtime/exp/s1/fr_dose/eval.jsonl",
+    "fr",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "FX3b-TRAIN"
+   ]
+  },
+  {
+   "id": "FX3b-EMA-FR4000",
+   "step": "gen-lang",
+   "args": [
+    "FX3b-EMA",
+    "$HOME/upb-runtime/exp/nc1/FX3b/train/checkpoint_004000.pt",
+    "fr4000",
+    "$HOME/upb-runtime/exp/s1/fr_dose/eval.jsonl",
+    "fr",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "FX3b-TRAIN"
+   ]
+  },
+  {
+   "id": "FX3b-EMA-FR2000",
+   "step": "gen-lang",
+   "args": [
+    "FX3b-EMA",
+    "$HOME/upb-runtime/exp/nc1/FX3b/train/checkpoint_002000.pt",
+    "fr2000",
+    "$HOME/upb-runtime/exp/s1/fr_dose/eval.jsonl",
+    "fr",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "FX3b-TRAIN"
+   ]
+  },
+  {
+   "id": "FX3b4k-PV",
+   "step": "preserve",
+   "args": [
+    "FX3b4k",
+    "$HOME/upb-runtime/exp/nc1/FX3b/train/checkpoint_004000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "FX3b-TRAIN"
+   ]
+  },
+  {
+   "id": "FX3b2k-PV",
+   "step": "preserve",
+   "args": [
+    "FX3b2k",
+    "$HOME/upb-runtime/exp/nc1/FX3b/train/checkpoint_002000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "depends": [
+    "FX3b-TRAIN"
+   ]
+  },
+  {
+   "id": "FX3b4k-EMA-PV",
+   "step": "preserve",
+   "args": [
+    "FX3b4k-EMA",
+    "$HOME/upb-runtime/exp/nc1/FX3b/train/checkpoint_004000.pt",
+    "c89b99e"
+   ],
+   "gpu_h": 0.15,
+   "env": {
+    "UPB_GEN_WEIGHTS": "ema"
+   },
+   "depends": [
+    "FX3b-TRAIN"
+   ]
+  }
+ ]
+}

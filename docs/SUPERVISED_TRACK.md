@@ -742,6 +742,14 @@ training seeds must agree for a verdict, otherwise rule 4's row 5 applies):
    | 3 | ADMISSIBLE(2,000), and at 4,000 not ADMISSIBLE or DEGRADES | a consolidated run is admissible at 2,000 steps, not beyond |
    | 4 | ADMISSIBLE at 2,000 and at 4,000, no DEGRADES | admissible up to 4,000 steps on these counts |
    | 5 | the two training seeds fall in different rows | the row with the SMALLER admissible step count is taken, and the split is stated; no third seed is queued automatically |
+**Execution record, 13 December** (design unchanged). (1) The first dispatch (`SA-f2-*`, 11:58 UTC) failed at once:
+the specification wrote `$HOME` in the donor variables and the queue tool expanded it in arguments only; the
+donor guard refused the literal path, nothing was produced (independent review, finding 02; fixed with tests).
+(2) Re-rendered on the worker with absolute paths as `SA-f2r1-*`; `FX3` trains on worker 1 since 12:08 UTC.
+(3) The second seed `FX3b` was moved to worker 2 (`SA-f2w2-*`, specification `spec_w2_f2b.json`; its worker-1
+entries are SKIPPED with the reason recorded in the queue): same recipe and data — manifests, receipt and anchor
+hash-equal on both workers, every audio path present — so the two seeds end about two hours sooner. The two
+seeds therefore ran on different workers (same machine model and software): stated as a limit of the block.
 **What it is not**: one language, one data draw, two seeds, one recogniser; no listening; French trained ALONE
 with replay — the joint run with Kabyle can differ: here every step draws French rows and the schedule is 4,000 steps long, so the block measures French under MORE exposure than a consolidated run would give it (an upper bound of the stress, not a simulation of G2). It promotes nothing and no French checkpoint becomes a
 release candidate (`docs/RELEASE_PROCESS.md`).
