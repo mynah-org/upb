@@ -1105,7 +1105,36 @@ the product argument for the hybrid encoder on unseen sounds and leaves only the
 **Predictions**: T PARTIAL overall, GOOD for the Bantu pair (zu, lg); sequence novelty costs little; C: hybrid
 better than flat on vowels (ɨ, y, ø), no difference on β; F: both fail towards the plain base.
 
+### 20.1 Amendment to ZS1's rules (13 December, after the scientific review and BEFORE any of its audio exists; `reviews/20261213_architecture/`, Part B)
+1. Class C is split from the encoder's code, not by judgement: **C-mod** (the hybrid encoder writes the type through
+   a modifier on a seen base: nasal vowels, ejectives) and **C-core** (only core feature values: y, ø, ɨ, ɯ, β).
+   The composition reading SUPPORTED is taken on C-core only, macro-averaged over readable types, with at least two
+   types supporting individually; C-mod is reported apart as modifier transfer.
+2. Before any table: record from the code what each parent's encoder does with a symbol it never trained (the flat
+   parent's fallback to a base, an unknown row, or a split into characters) — it decides what "flat" means here.
+   Outcomes per token are four-way: exact type / nearest seen type / other substitution / deletion, with no
+   diacritic stripping or symbol merging in the alignment. SUPPORTED also needs an absolute floor: the hybrid's
+   exact-type rate at least 0.25 (or 0.30 × the real-speech rate), and above its rate of emitting that type where
+   the nearest seen type was asked.
+3. The negative control is taken on class S tokens of the UNSEEN languages only (same null language), and the
+   headline number is the difference of differences (C minus same-language S, hybrid minus flat). Any SUPPORTED is
+   PROVISIONAL: one flat parent.
+4. A type is readable with at least 20 tokens in at least 5 different words and 5 sentences, and real-speech
+   precision AND recall of at least 0.50. Types that occur in English are flagged and left out of the headline
+   C-core count (the foundation heard them). Caps per parent are reported, with a second reading without capped
+   items.
+5. Reading T is unchanged; note beside it that an own-voice prompt carries the language.
+
 ## 21. Block JT1: is the Swahili loss an artefact of SEQUENTIAL acquisition? (DESIGN of 13 December — not pre-registered until its launcher exists and the design is reviewed; nothing queued)
+> **STATUS: REDESIGN required by the scientific review (13 December) — do NOT pre-register as written.** Reasons: the
+> chain's trainer draws four flow samples per step, the anchor's one, so the joint arms below have half the chain's
+> compute and `JT-0` a quarter of the continuation's; the DRIFT rule is inverted (drift would show in ALL arms);
+> capped replay and the trainer itself differ between the two sides; the 12-sentence panel cannot resolve 0.03
+> from 0.05. **First arm instead: `C-0`** — a continuation of G1 in the CHAIN's trainer with the chain's 2,997-row
+> replay pool, four flow draws, 4,000 steps and NO Kabyle rows (about 1.5 GPU-hours with panels), after measure M3
+> and block R1's reading (`PLAN.md` 10.2, rows 5-6). Corrected rules for any later joint arm: matched flow draws,
+> panel version 2, DRIFT = `JT-0` loses ≥ 0.05 AND the joint arms differ from `JT-0` by less than 0.03,
+> INTERFERENCE needs Kabyle acquired (zˤ joint ≥ 100) and is read as joint minus `JT-0`. The text below is kept.
 **Question.** `K0X` / `K0Xb` (G1 + 4,000 steps on 3,000 Kabyle and 3,000 replay rows) acquire Kabyle and lose 0.08
 of Swahili phone accuracy. Three explanations predict different things when Kabyle is learned JOINTLY: (i)
 forgetting from sequential training — no loss in a joint run; (ii) interference (shared symbols with other

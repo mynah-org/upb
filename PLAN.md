@@ -423,3 +423,58 @@ improves one and regresses another is a REGRESSION on that dimension and is repo
 exists. G1 today, by this table (from existing measurements): I — PASS on cs en it sw (own-voice prompt only: so
 NOT MEASURED as defined), UNSUPPORTED on hi xh yo; Q — NOT MEASURED; S — FAIL (yo at the cap; tails); P — NOT
 MEASURED except the Kabyle probes of derived arms.
+
+## 10. Second independent review (`reviews/20261213_architecture/`) — corrections, and THE BRANCH TABLE for the next agent
+### 10.1 Corrections to sections 6.10, 7, 9.1 (accepted)
+- **The averaging schedule was misread (VERIFIED in code after the review: `upbn/train.py`, `ema_decay_at` =
+  min(decay, (1 + step) / (10 + step))).** Below about 9,000 steps the average is NOT a 1,000-step window: its
+  window is about a TENTH of the steps done (200 steps at 2,000; 800 at 8,000), and a continuation restarts the
+  ramp at step 0, discarding the parent's average at once. The constant "0.91 of the displacement" and the lag of
+  180 / 400 steps measured in 6.10 are this schedule's signature, not evidence about noise. What stands from 6.10:
+  the learning rate is constant (VERIFIED); the raw displacement grows roughly like the square root of the steps
+  (MEASURED, global norm). What is WITHDRAWN: "REFUTED in weight space", "noise shell" as a reading of those
+  numbers, and the function-space rule of 6.10's last paragraph (a paired within-seed difference may be smaller
+  than the spread between seeds and still be real).
+- **Consequences for 9.1.** Hypothesis N stays a HYPOTHESIS with three rivals the measurements cannot separate:
+  weight noise acting on a cliff-like stop decision; lag in small modules (encoder rows, stop head) invisible to a
+  global norm; and plain evaluation noise on 150 tokens / 12 sentences. L0's rule is replaced: per arm, PAIRED
+  raw-minus-EMA differences with sentence-clustered 95 % intervals; first on `K0L` / `K0Lb` — if both intervals
+  contain zero, the "sign flip" is evaluation noise and is closed as such. Then the bracketing test on the scored
+  curve panels: LAG if EMA(t) lies between raw(t − Δ) and raw(t) in OPPOSITE directions on acquisition and on
+  Swahili retention; NOISE if raw(t) is worse than EMA(t) on both and more volatile from step to step. L1 and L2
+  keep their rules. A new, free variable for L2 and for every later recipe: the averaging window itself (a short
+  continuation has almost no averaging) — record it, and consider a fixed short decay for continuations.
+- **Section 7**: A2's alternative is corrected — a flat table merely INITIALISED from features leaves unseen rows
+  at their initial values while trained rows move away; the candidate is a SHARED projection of the feature vector
+  plus a regularised per-symbol residual, or character-level decomposed IPA (base and diacritics as separate
+  tokens). A3: an own-voice prompt leaks the language; the language-input ablation is only meaningful with another
+  speaker's prompt. A6: the frozen line on its own 23 languages is a supervised ceiling, not transfer. The
+  reviewer's single most doubtful assumption: A1 / A2 — universality through engineered feature lanes trained on
+  few languages; its "least complex system" (decomposed IPA + shared feature projection, in-context voice prompt,
+  no closed language table, explicit per-token duration, joint training on a coverage-selected set with a decaying
+  rate, a small adapter + language vector for a one-hour language, cross-speaker evaluation with two recognisers
+  and listeners) and the published families that already work this way are in the review, Part D — to be read
+  before any new encoder work. Tension with 8.2, stated: per-token duration with hard alignment gives up
+  incremental text; the owner's streaming requirement decides between it and progress conditioning.
+- **Block JT1: REDESIGN** (`docs/SUPERVISED_TRACK.md` 21, status line): the chain's trainer draws four flow samples
+  per step and the anchor's one — the arms as designed had half the chain's compute; the DRIFT rule was inverted;
+  capped replay and the trainer differ between the sides. First the cheapest causal arm, `C-0`.
+
+### 10.2 The branch table (the ONE place that says what follows from each pending result; apply top to bottom; a row whose input is missing is skipped, not guessed; every GPU block still needs its pre-registration, a scientific review and room under the caps)
+| # | input (where its rule is frozen) | outcome | what the next agent does |
+|---|---|---|---|
+| 1 | M1 codec round trip (`MEASURES_SPEC`) | CEILING for a sound | that sound's target becomes the round-trip rate; no further recipe work aimed at it; codec question to the owner |
+| 2 | M1 | NO CEILING | the remaining gap is data or model: M4's clean-token counts before any new Kabyle training |
+| 3 | M2 cap forensics | ≥ 70 % SILENT TAIL, shared frame is an OFFSET after speech end | M7 (alignment-checked margins) → pre-register the from-scratch stop test (three arms, 6.9 step 2); inference rate bound (8.2) as generation-only block |
+| 4 | M2 | ≥ 30 % STALL / BABBLE, or the shared frame is an ABSOLUTE index | stop work on trims; pre-register progress conditioning or duration (8.2) — report to the owner first (it touches streaming) |
+| 5 | M3 Swahili confusions + block R1's reading | SYMBOL INTERFERENCE | M9 transcription sheet and the symbol-realisation audit before ANY retention training; `C-0` not needed to exonerate Kabyle |
+| 6 | M3 + R1 | diffuse loss | pre-register `C-0` (replay-only continuation, the chain's trainer and pool, 4,000 steps, about 1.5 h): loses ≥ 0.05 → the loss is drift / capped replay / the recipe, go to 9.1 L2 with decaying rate; loses < 0.02 → Kabyle is necessary: redesigned joint arms with matched flow draws on panel version 2 |
+| 7 | ZS1, reading T (section 20 + 20.1) | POOR even on seen types | coverage is not the bottleneck: no set-cover anchor (9.2); R23 (9.3) moves first — is a multilingual backbone the missing piece? |
+| 8 | ZS1, reading T | GOOD or PARTIAL | world-level set-cover study (CPU), then the greedy-seven anchor against the present seven only if rows 3-6 leave budget |
+| 9 | ZS1 class C-core + block C1-F | hybrid SUPPORTED on C-core (provisional) or flat fails the held-out pair | keep the hybrid encoder; pre-register the true core-lane held-out cell (hybrid against flat, two seeds) |
+| 10 | ZS1 class C-core + C1-F | NO ADVANTAGE, or flat also composes the held-out pair | retire the general composition claim for the hybrid encoder; no more twin-term or modifier-lane work; the encoder question becomes "shared feature projection or decomposed IPA", tested inside the next anchor retrain; the F-adapter block (8.1) is the last composition test and needs the owner's GO |
+| 11 | 9.1 L0 → L1 → L2 | N supported at L1 or L2 | decaying rate and a recorded averaging window in every later recipe; the from-scratch stop test's prior moves to its third arm |
+| 12 | R23 (9.3) | FROZEN LINE AHEAD | the anchor question reopens: report to the owner with the four-verdict table (9.4) for both lines before any further native training |
+| 13 | anything not in this table, any gate that fails, any result that contradicts a row's premise | — | stop that branch, write what was found, ask for a scientific review; never re-base a rule after seeing its table |
+Order of work for the implementing agent: finish and read the queued blocks by their own rules (R1, C1-F, C1-P2,
+A0bB0, raw panels, French) → M2, M1, M3, M4 → ZS1 scoring → rows 1-13.
