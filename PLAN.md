@@ -1259,3 +1259,50 @@ hosts (13.12), and reads the joint curve above plus a two-feature edit. Proposal
 against A against B on the 2,000-step block-C1 recipe (three seeds each, about 25 minutes per run: under 4
 GPU-hours), with `I9-bal`'s balanced sampling as a second factor if the budget allows — to be fixed after the
 readings are compared and reviewed, and put to the owner.
+
+### 13.15 The co-investigator on C1-F, and where the two of us end (`reviews/20261213_research/NEON_ROUND5.md`; its separators run on existing weights: `manifold.py`)
+**"Salience" alone was too simple.** Flat and hybrid differ in three things at once: the SIZE of the emphatic
+displacement, its consistency across hosts, and WHERE it lies relative to the plain phones. Measured on the
+block's encoders (four flat seeds, two hybrid):
+| | flat | hybrid |
+|---|---|---|
+| size of the effect on z, relative to the distance from z to its nearest plain phone (s) | 0.45-0.53 | 1.34-1.39 |
+| share of the effect lying INSIDE the subspace spanned by the plain phones | 0.66-0.87 | 0.34-0.37 |
+| alignment of the effect on the unseen z with the effects on trained hosts (cosine with ð's; share inside their span) | 0.92-0.94; 0.90-0.93 | 0.99; 0.99 |
+So the flat's effect on the unseen host points the right way (the "rotated away from the trained hosts" account is
+NOT supported), but it is SMALL — half the distance to the neighbouring phone — and lies mostly INSIDE the plain
+phones' own subspace, where a detector of it interferes with plain phones and the cheapest solution for the
+backbone is a host-gated one. The hybrid's is larger than the distance to the neighbouring phone and mostly
+ORTHOGONAL to the plain phones. Three properties, then, not one: **salience, host-invariant direction,
+orthogonality to the base's subspace** — in the hybrid all three come from an untrained random vector. (Four
+flat seeds do not order by any single one of them: 15, 21, 27, 45 marked-and-z against displacements 0.947,
+0.917, 0.916, 0.925 — too few to separate.)
+**The dose sweep, final specification** (the review's section 2, binding with 13.14's joint read-out): on the sphere,
+by geodesic steps at multiples of the flat's own angle up to the hybrid's angle and beyond (never to the point
+where the base vanishes); three arms — the flat's OWN direction on z, the mean direction of the trained hosts, a
+random direction outside all of them; the same sweep on the trained hosts ð and t; read-outs per seed, paired
+against dose 0; the six-row outcome table of that section decides what was shown.
+**Ranking of the first training experiment — both investigators now agree: the INTERFACE first.**
+1. **Separately normalised feature-group channels inside the one vector** (not extra tokens: same dimension and
+   sequence length; each group — manner, place, laryngeal, secondary articulation, prosody — its own fixed share of
+   the norm, with an explicit "unmarked" value so the norm never depends on whether a modifier is present). By
+   construction: the same displacement for a feature on every host, salience that training cannot shrink, no
+   feature taking norm from another, and every unattested combination well-formed. Still to be LEARNED, and to be
+   measured: that the backbone applies a feature as a factor on any host (host-gated lookup remains possible) and
+   the lawful, non-additive acoustics of each combination.
+2. `I9` + `I9-bal` AFTER it and ON it (balanced hosts; effect-consistency) — the backbone-side pressure, cheap once
+   the new parent exists; first only if the dose sweep shows that even a large, aligned displacement is ignored
+   AND the geodesic test shows the cliff at constant base norm.
+3. Held-out-host episodes; 4. decomposed guidance (an inference-time probe); 5. multiplicative modifiers — rejected
+   for the interface (host-dependent by construction).
+**The proposal as it would be put to the owner (NOT queued; the dose sweep and the geodesic test come first, and
+the main agent's independent reading):** stage 1 — one anchor with the new interface under the anchor's recipe
+(8,000 steps, 1.5 h) and four seeds of the block-C1 fine-tune with the emphatic sibilants held out and the
+uncapped replay pool (25 minutes each); CONTROL — the existing hybrid seeds, re-read with the same signal
+measures, plus a matched hybrid parent if the recipe changes in any other way; about 3.5 GPU-hours. PASS, per
+seed, recogniser-independent: following-vowel centre at the real emphatic's 870-900 Hz AND consonant energy share
+above 4 kHz of at least 0.33 AND voicing unchanged, in at least three of four seeds, with no cliff on the held-out
+host up to 1.25 × the trained strength, trained emphatics and the anchor's languages not degraded (Swahili within
+0.02). REFUTED: the held-out host still trades the base for the feature along the hybrid's curve — then the
+limit is in the backbone and `I9-bal` / `I9` go next on that parent. Stage 2 only after a pass: a second parent
+and two seeds.
