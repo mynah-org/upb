@@ -342,6 +342,37 @@ being scored (chain `upb-c1b-readout`). Whether and how gate G2's plain-s bar ma
 measured level is put to the scientific reviewer BEFORE those tables are opened; until its answer is reconciled the
 registered gate stands.
 
+### Block C1 — amendment of gate G2, written BEFORE the tables of `PXZS3` / `PXZS4` and of block C1-F are opened (13 December; scientific review `reviews/20261213_c1_gate/`)
+**The defect.** G2's bars were taken from the plan's values without checking the parent on these panels. On the
+untrained parent: plain s kept 35 of 45 (bar ≥ 36: the parent FAILS it), plain z kept 18 of 24 (bar ≥ 20: fails),
+plain s judged marked 6 of 45 (bar ≤ 4: fails), plain z judged marked 5 of 24 (bar ≤ 5: no margin). A preservation
+gate above the starting level asks for an improvement; with 45 tokens an arm with no degradation at all fails
+"≥ 36" in more than half of the seeds. Only the plain-s bar failed in the open seeds because training happened to
+improve the other three.
+**What does NOT change.** The registered gates and the registered verdict: the two-seed outcome is NOT READABLE,
+and the registered four-seed verdict is NOT READABLE as well (a VERIFIED seed failed a registered gate); the
+pass / fail of `PXZS3` / `PXZS4` on the registered bars is reported with it.
+**Amended G2 (parent-referenced; a SECOND verdict reported beside the registered one, labelled "post hoc for
+seeds 1-2, fixed in advance for seeds 3-4"; the pair `PXZS3` / `PXZS4` is also stated alone, as the prospective
+check):**
+- preservation of a plain twin, per seed: kept ≥ parent − 5 of 45 for plain s (≥ 30) and ≥ parent − 3 of 24 for
+  plain z (≥ 15), AND the exact one-sided McNemar test of a degradation against the parent on the same tokens does
+  not reject at 0.05;
+- four-seed mean kept ≥ parent − 2.5 for plain s (≥ 32.5) and ≥ parent − 1.5 for plain z (≥ 16.5);
+- marking leakage, unchanged in form: plain s judged marked ≤ 4 of 45 and plain z judged marked ≤ 5 of 24 per seed
+  (the arms must be at or under the registered bars even though the parent is not: a lost twin must not be a
+  spilled modifier);
+- G0, G1, G3 unchanged (G3 is an acquisition gate: being far above the parent is its point). The parent's own
+  plain-k-judged-q count on the sub-panel is read and stated before G3's twin bar is applied.
+- Block C1-F uses the same rule with the FLAT parent's measured levels on these panels, which are read and written
+  here BEFORE its tables are opened.
+The outcome thresholds (A, B, C1, C2) are untouched. A reading under the amended gate never replaces the
+registered one in any summary: both are given.
+**Next for this track, by the same review**: before any new training, calibrated identity re-scoring of the
+generations that exist (`PXZS1-4`, then `PFZS1-2`, both parents, real speech) — every count above rests on the
+exploratory greedy decode, including the 33 of 45 that failed the gate. A second hybrid parent or a 2,000-step
+twin partner comes after that, by what the flat comparator shows.
+
 ## Block C1-F — the plain joint holdout with the FLAT encoder (PRE-REGISTERED 13 December, before any outcome of block C1 is read; nothing of it exists)
 **Why now.** Block C1's written follow-ups name "the same holdout with the flat encoder under plain supervision"
 for outcome A, for outcome C1 (swept) and for a four-seed C2 of cause (a): it is the comparator that says whether
