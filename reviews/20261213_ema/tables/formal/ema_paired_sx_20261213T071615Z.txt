@@ -1,0 +1,40 @@
+G1           sˤ|s   joint        paired   57  first    9  second    8  discordant   3 /   2  p 1.0000
+G1           sˤ|s   marked       paired   57  first   10  second    8  discordant   4 /   2  p 0.6875
+G1           sˤ|s   identity     paired   57  first   48  second   45  discordant   8 /   5  p 0.5811
+G1           sˤ|s   twin_marked  paired   45  first    6  second    6  discordant   0 /   0  p 1.0000
+G1           sˤ|s   twin_kept    paired   45  first   41  second   35  discordant   6 /   0  p 0.0312
+K0Lb         sˤ|s   joint        paired   57  first   22  second   24  discordant   4 /   6  p 0.7539
+K0Lb         sˤ|s   marked       paired   57  first   27  second   25  discordant   5 /   3  p 0.7266
+K0Lb         sˤ|s   identity     paired   57  first   49  second   53  discordant   1 /   5  p 0.2188
+K0Lb         sˤ|s   twin_marked  paired   45  first    0  second    1  discordant   0 /   1  p 1.0000
+K0Lb         sˤ|s   twin_kept    paired   45  first   39  second   37  discordant   2 /   0  p 0.5000
+K0           sˤ|s   joint        paired   57  first   14  second   18  discordant   1 /   5  p 0.2188
+K0           sˤ|s   marked       paired   57  first   17  second   19  discordant   1 /   3  p 0.6250
+K0           sˤ|s   identity     paired   57  first   50  second   53  discordant   3 /   6  p 0.5078
+K0           sˤ|s   twin_marked  paired   45  first    0  second    1  discordant   0 /   1  p 1.0000
+K0           sˤ|s   twin_kept    paired   45  first   39  second   40  discordant   0 /   1  p 1.0000
+K0L          sˤ|s   joint        paired   57  first   23  second   19  discordant   7 /   3  p 0.3438
+K0L          sˤ|s   marked       paired   57  first   26  second   22  discordant   7 /   3  p 0.3438
+K0L          sˤ|s   identity     paired   57  first   51  second   52  discordant   2 /   3  p 1.0000
+K0L          sˤ|s   twin_marked  paired   45  first    0  second    0  discordant   0 /   0  p 1.0000
+K0L          sˤ|s   twin_kept    paired   45  first   39  second   39  discordant   2 /   2  p 1.0000
+K0b          sˤ|s   joint        paired   57  first   16  second   16  discordant   3 /   3  p 1.0000
+K0b          sˤ|s   marked       paired   57  first   18  second   17  discordant   4 /   3  p 1.0000
+K0b          sˤ|s   identity     paired   57  first   50  second   53  discordant   1 /   4  p 0.3750
+K0b          sˤ|s   twin_marked  paired   45  first    0  second    2  discordant   0 /   2  p 0.5000
+K0b          sˤ|s   twin_kept    paired   45  first   39  second   36  discordant   4 /   1  p 0.3750
+AB6n         sˤ|s   joint        paired   57  first   29  second   28  discordant   9 /   8  p 1.0000
+AB6n         sˤ|s   marked       paired   57  first   34  second   32  discordant   9 /   7  p 0.8036
+AB6n         sˤ|s   identity     paired   57  first   46  second   49  discordant   6 /   9  p 0.6072
+AB6n         sˤ|s   twin_marked  paired   45  first    1  second    2  discordant   0 /   1  p 1.0000
+AB6n         sˤ|s   twin_kept    paired   45  first   39  second   36  discordant   5 /   2  p 0.4531
+K0s          sˤ|s   joint        paired   57  first   12  second   11  discordant   4 /   3  p 1.0000
+K0s          sˤ|s   marked       paired   57  first   12  second   13  discordant   2 /   3  p 1.0000
+K0s          sˤ|s   identity     paired   57  first   55  second   52  discordant   3 /   0  p 0.2500
+K0s          sˤ|s   twin_marked  paired   45  first    3  second    4  discordant   1 /   2  p 1.0000
+K0s          sˤ|s   twin_kept    paired   45  first   40  second   40  discordant   0 /   0  p 1.0000
+ACROSS 7 arms sˤ|s     joint        pooled discordant 31 / 30  p 1.0000  second higher in 2, lower in 4  sign p 0.6875
+ACROSS 7 arms sˤ|s     marked       pooled discordant 32 / 24  p 0.3497  second higher in 2, lower in 5  sign p 0.4531
+ACROSS 7 arms sˤ|s     identity     pooled discordant 24 / 32  p 0.3497  second higher in 5, lower in 2  sign p 0.4531
+ACROSS 7 arms sˤ|s     twin_marked  pooled discordant 1 / 7  p 0.0703  second higher in 5, lower in 0  sign p 0.0625
+ACROSS 7 arms sˤ|s     twin_kept    pooled discordant 19 / 6  p 0.0146  second higher in 1, lower in 4  sign p 0.3750

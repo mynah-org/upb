@@ -1,0 +1,40 @@
+G1           q|k   joint        paired  432  first    0  second    0  discordant   0 /   0  p 1.0000  unpaired 0 / 1
+G1           q|k   marked       paired  432  first   78  second   39  discordant  55 /  16  p 0.0000  unpaired 0 / 1
+G1           q|k   identity     paired  434  first    0  second    0  discordant   0 /   0  p 1.0000
+G1           q|k   twin_marked  paired   73  first    2  second    3  discordant   1 /   2  p 1.0000
+G1           q|k   twin_kept    paired   73  first   62  second   60  discordant   7 /   5  p 0.7744
+K0Lb         q|k   joint        paired  433  first   67  second   55  discordant  39 /  27  p 0.1753
+K0Lb         q|k   marked       paired  433  first  252  second  237  discordant  56 /  41  p 0.1548
+K0Lb         q|k   identity     paired  434  first   67  second   56  discordant  39 /  28  p 0.2215
+K0Lb         q|k   twin_marked  paired   73  first    1  second    1  discordant   0 /   0  p 1.0000
+K0Lb         q|k   twin_kept    paired   73  first   44  second   48  discordant   7 /  11  p 0.4807
+K0           q|k   joint        paired  433  first    8  second   10  discordant   4 /   6  p 0.7539
+K0           q|k   marked       paired  433  first  129  second  116  discordant  47 /  34  p 0.1821
+K0           q|k   identity     paired  434  first    9  second   10  discordant   5 /   6  p 1.0000
+K0           q|k   twin_marked  paired   73  first    5  second    2  discordant   4 /   1  p 0.3750
+K0           q|k   twin_kept    paired   73  first   42  second   51  discordant   4 /  13  p 0.0490
+K0L          q|k   joint        paired  432  first   57  second   61  discordant  32 /  36  p 0.7163  unpaired 0 / 1
+K0L          q|k   marked       paired  432  first  241  second  232  discordant  52 /  43  p 0.4119  unpaired 0 / 1
+K0L          q|k   identity     paired  433  first   57  second   61  discordant  32 /  36  p 0.7163  unpaired 0 / 1
+K0L          q|k   twin_marked  paired   72  first    1  second    0  discordant   1 /   0  p 1.0000  unpaired 0 / 1
+K0L          q|k   twin_kept    paired   72  first   51  second   40  discordant  12 /   1  p 0.0034  unpaired 0 / 1
+K0b          q|k   joint        paired  430  first   22  second    9  discordant  18 /   5  p 0.0106  unpaired 0 / 3
+K0b          q|k   marked       paired  430  first  144  second  119  discordant  51 /  26  p 0.0059  unpaired 0 / 3
+K0b          q|k   identity     paired  431  first   22  second   10  discordant  17 /   5  p 0.0169  unpaired 0 / 3
+K0b          q|k   twin_marked  paired   72  first    3  second    3  discordant   2 /   2  p 1.0000  unpaired 0 / 1
+K0b          q|k   twin_kept    paired   72  first   43  second   46  discordant   8 /  11  p 0.6476  unpaired 0 / 1
+AB6n         q|k   joint        paired  433  first  137  second  133  discordant  59 /  55  p 0.7789
+AB6n         q|k   marked       paired  433  first  353  second  378  discordant  24 /  49  p 0.0046
+AB6n         q|k   identity     paired  434  first  139  second  135  discordant  60 /  56  p 0.7807
+AB6n         q|k   twin_marked  paired   73  first    0  second    1  discordant   0 /   1  p 1.0000
+AB6n         q|k   twin_kept    paired   73  first   51  second   50  discordant   8 /   7  p 1.0000
+B6d          q|k   joint        paired  433  first  153  second  126  discordant  68 /  41  p 0.0124
+B6d          q|k   marked       paired  433  first  341  second  334  discordant  37 /  30  p 0.4638
+B6d          q|k   identity     paired  434  first  154  second  127  discordant  68 /  41  p 0.0124
+B6d          q|k   twin_marked  paired   73  first   24  second   24  discordant   9 /   9  p 1.0000
+B6d          q|k   twin_kept    paired   73  first   39  second   31  discordant  16 /   8  p 0.1516
+ACROSS 7 arms q|k|q    joint        pooled discordant 220 / 170  p 0.0130  second higher in 2, lower in 4  sign p 0.6875
+ACROSS 7 arms q|k|q    marked       pooled discordant 322 / 239  p 0.0005  second higher in 1, lower in 6  sign p 0.1250
+ACROSS 7 arms q|k|q    identity     pooled discordant 221 / 172  p 0.0154  second higher in 2, lower in 4  sign p 0.6875
+ACROSS 7 arms q|k|q    twin_marked  pooled discordant 17 / 15  p 0.8601  second higher in 2, lower in 2  sign p 1.0000
+ACROSS 7 arms q|k|q    twin_kept    pooled discordant 62 / 56  p 0.6455  second higher in 3, lower in 4  sign p 1.0000

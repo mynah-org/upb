@@ -1,0 +1,445 @@
+{
+ "schema": "upb-paired-weights/2",
+ "mcnemar": "stit.recurrence.mcnemar_exact",
+ "only_files": null,
+ "arms": {
+  "G1": {
+   "q|k|q": {
+    "joint": {
+     "paired": 432,
+     "first": 0,
+     "second": 0,
+     "first_only": 0,
+     "second_only": 0,
+     "p": 1.0,
+     "unpaired_first": 0,
+     "unpaired_second": 1
+    },
+    "marked": {
+     "paired": 432,
+     "first": 78,
+     "second": 39,
+     "first_only": 55,
+     "second_only": 16,
+     "p": 3.7532376885930504e-06,
+     "unpaired_first": 0,
+     "unpaired_second": 1
+    },
+    "identity": {
+     "paired": 434,
+     "first": 0,
+     "second": 0,
+     "first_only": 0,
+     "second_only": 0,
+     "p": 1.0,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "twin_marked": {
+     "paired": 73,
+     "first": 2,
+     "second": 3,
+     "first_only": 1,
+     "second_only": 2,
+     "p": 1.0,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "twin_kept": {
+     "paired": 73,
+     "first": 62,
+     "second": 60,
+     "first_only": 7,
+     "second_only": 5,
+     "p": 0.7744140625,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    }
+   }
+  },
+  "K0Lb": {
+   "q|k|q": {
+    "joint": {
+     "paired": 433,
+     "first": 67,
+     "second": 55,
+     "first_only": 39,
+     "second_only": 27,
+     "p": 0.1752857944430353,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "marked": {
+     "paired": 433,
+     "first": 252,
+     "second": 237,
+     "first_only": 56,
+     "second_only": 41,
+     "p": 0.1548157850344286,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "identity": {
+     "paired": 434,
+     "first": 67,
+     "second": 56,
+     "first_only": 39,
+     "second_only": 28,
+     "p": 0.22154872964481115,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "twin_marked": {
+     "paired": 73,
+     "first": 1,
+     "second": 1,
+     "first_only": 0,
+     "second_only": 0,
+     "p": 1.0,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "twin_kept": {
+     "paired": 73,
+     "first": 44,
+     "second": 48,
+     "first_only": 7,
+     "second_only": 11,
+     "p": 0.480682373046875,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    }
+   }
+  },
+  "K0": {
+   "q|k|q": {
+    "joint": {
+     "paired": 433,
+     "first": 8,
+     "second": 10,
+     "first_only": 4,
+     "second_only": 6,
+     "p": 0.75390625,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "marked": {
+     "paired": 433,
+     "first": 129,
+     "second": 116,
+     "first_only": 47,
+     "second_only": 34,
+     "p": 0.1820767469408432,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "identity": {
+     "paired": 434,
+     "first": 9,
+     "second": 10,
+     "first_only": 5,
+     "second_only": 6,
+     "p": 1.0,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "twin_marked": {
+     "paired": 73,
+     "first": 5,
+     "second": 2,
+     "first_only": 4,
+     "second_only": 1,
+     "p": 0.375,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "twin_kept": {
+     "paired": 73,
+     "first": 42,
+     "second": 51,
+     "first_only": 4,
+     "second_only": 13,
+     "p": 0.049041748046875,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    }
+   }
+  },
+  "K0L": {
+   "q|k|q": {
+    "joint": {
+     "paired": 432,
+     "first": 57,
+     "second": 61,
+     "first_only": 32,
+     "second_only": 36,
+     "p": 0.7163007601543369,
+     "unpaired_first": 0,
+     "unpaired_second": 1
+    },
+    "marked": {
+     "paired": 432,
+     "first": 241,
+     "second": 232,
+     "first_only": 52,
+     "second_only": 43,
+     "p": 0.41191007368097654,
+     "unpaired_first": 0,
+     "unpaired_second": 1
+    },
+    "identity": {
+     "paired": 433,
+     "first": 57,
+     "second": 61,
+     "first_only": 32,
+     "second_only": 36,
+     "p": 0.7163007601543369,
+     "unpaired_first": 0,
+     "unpaired_second": 1
+    },
+    "twin_marked": {
+     "paired": 72,
+     "first": 1,
+     "second": 0,
+     "first_only": 1,
+     "second_only": 0,
+     "p": 1.0,
+     "unpaired_first": 0,
+     "unpaired_second": 1
+    },
+    "twin_kept": {
+     "paired": 72,
+     "first": 51,
+     "second": 40,
+     "first_only": 12,
+     "second_only": 1,
+     "p": 0.00341796875,
+     "unpaired_first": 0,
+     "unpaired_second": 1
+    }
+   }
+  },
+  "K0b": {
+   "q|k|q": {
+    "joint": {
+     "paired": 430,
+     "first": 22,
+     "second": 9,
+     "first_only": 18,
+     "second_only": 5,
+     "p": 0.010622024536132812,
+     "unpaired_first": 0,
+     "unpaired_second": 3
+    },
+    "marked": {
+     "paired": 430,
+     "first": 144,
+     "second": 119,
+     "first_only": 51,
+     "second_only": 26,
+     "p": 0.005870707889737202,
+     "unpaired_first": 0,
+     "unpaired_second": 3
+    },
+    "identity": {
+     "paired": 431,
+     "first": 22,
+     "second": 10,
+     "first_only": 17,
+     "second_only": 5,
+     "p": 0.01690053939819336,
+     "unpaired_first": 0,
+     "unpaired_second": 3
+    },
+    "twin_marked": {
+     "paired": 72,
+     "first": 3,
+     "second": 3,
+     "first_only": 2,
+     "second_only": 2,
+     "p": 1.0,
+     "unpaired_first": 0,
+     "unpaired_second": 1
+    },
+    "twin_kept": {
+     "paired": 72,
+     "first": 43,
+     "second": 46,
+     "first_only": 8,
+     "second_only": 11,
+     "p": 0.6476058959960938,
+     "unpaired_first": 0,
+     "unpaired_second": 1
+    }
+   }
+  },
+  "AB6n": {
+   "q|k|q": {
+    "joint": {
+     "paired": 433,
+     "first": 137,
+     "second": 133,
+     "first_only": 59,
+     "second_only": 55,
+     "p": 0.7788760920027012,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "marked": {
+     "paired": 433,
+     "first": 353,
+     "second": 378,
+     "first_only": 24,
+     "second_only": 49,
+     "p": 0.004626293921895511,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "identity": {
+     "paired": 434,
+     "first": 139,
+     "second": 135,
+     "first_only": 60,
+     "second_only": 56,
+     "p": 0.7807391284762694,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "twin_marked": {
+     "paired": 73,
+     "first": 0,
+     "second": 1,
+     "first_only": 0,
+     "second_only": 1,
+     "p": 1.0,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "twin_kept": {
+     "paired": 73,
+     "first": 51,
+     "second": 50,
+     "first_only": 8,
+     "second_only": 7,
+     "p": 1.0,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    }
+   }
+  },
+  "B6d": {
+   "q|k|q": {
+    "joint": {
+     "paired": 433,
+     "first": 153,
+     "second": 126,
+     "first_only": 68,
+     "second_only": 41,
+     "p": 0.01240363724333,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "marked": {
+     "paired": 433,
+     "first": 341,
+     "second": 334,
+     "first_only": 37,
+     "second_only": 30,
+     "p": 0.4638176178968696,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "identity": {
+     "paired": 434,
+     "first": 154,
+     "second": 127,
+     "first_only": 68,
+     "second_only": 41,
+     "p": 0.01240363724333,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "twin_marked": {
+     "paired": 73,
+     "first": 24,
+     "second": 24,
+     "first_only": 9,
+     "second_only": 9,
+     "p": 1.0,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    },
+    "twin_kept": {
+     "paired": 73,
+     "first": 39,
+     "second": 31,
+     "first_only": 16,
+     "second_only": 8,
+     "p": 0.15158963203430176,
+     "unpaired_first": 0,
+     "unpaired_second": 0
+    }
+   }
+  }
+ },
+ "across_arms": {
+  "q|k|q": {
+   "joint": {
+    "arms": 7,
+    "all_arms_second_higher": false,
+    "all_arms_second_lower": false,
+    "pooled_first_only": 220,
+    "pooled_second_only": 170,
+    "pooled_p": 0.012993043174999743,
+    "arms_second_higher": 2,
+    "arms_second_lower": 4,
+    "sign_p": 0.6875
+   },
+   "marked": {
+    "arms": 7,
+    "all_arms_second_higher": false,
+    "all_arms_second_lower": false,
+    "pooled_first_only": 322,
+    "pooled_second_only": 239,
+    "pooled_p": 0.0005248624484936381,
+    "arms_second_higher": 1,
+    "arms_second_lower": 6,
+    "sign_p": 0.125
+   },
+   "identity": {
+    "arms": 7,
+    "all_arms_second_higher": false,
+    "all_arms_second_lower": false,
+    "pooled_first_only": 221,
+    "pooled_second_only": 172,
+    "pooled_p": 0.01535953623776141,
+    "arms_second_higher": 2,
+    "arms_second_lower": 4,
+    "sign_p": 0.6875
+   },
+   "twin_marked": {
+    "arms": 7,
+    "all_arms_second_higher": false,
+    "all_arms_second_lower": false,
+    "pooled_first_only": 17,
+    "pooled_second_only": 15,
+    "pooled_p": 0.860050065908581,
+    "arms_second_higher": 2,
+    "arms_second_lower": 2,
+    "sign_p": 1.0
+   },
+   "twin_kept": {
+    "arms": 7,
+    "all_arms_second_higher": false,
+    "all_arms_second_lower": false,
+    "pooled_first_only": 62,
+    "pooled_second_only": 56,
+    "pooled_p": 0.6454967635578217,
+    "arms_second_higher": 3,
+    "arms_second_lower": 4,
+    "sign_p": 1.0
+   }
+  }
+ },
+ "unusable_pairs": []
+}

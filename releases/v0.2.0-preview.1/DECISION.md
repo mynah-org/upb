@@ -20,7 +20,7 @@ not judged by the recogniser: Hindi, Xhosa, Yoruba (Yoruba's stopping is unrelia
 ## 3. Evidence, by requirement of the directive (labels revised after the reviews)
 | requirement | state | evidence |
 |---|---|---|
-| raw-against-EMA comparison of the candidate | **MEASURED for stopping** 13 Dec; phone error NOT tabulated | section 2; `RELEASE.json` → `weights_choice` |
+| raw-against-EMA comparison of the candidate | **MEASURED** 13 Dec: stopping (10 against 34 of 188 at the cap; p 0.00002 over sentences) AND phone error (EMA − raw +0.006, 95 % interval −0.007 to +0.020 on the calibrated languages; +0.009 [−0.003, 0.021] on all) | section 2; `docs/SUPERVISED_TRACK.md` "14.1 FORMAL READING"; `reviews/20261213_ema/tables/formal/ema_paired_pv_*`. (The staged `RELEASE.json` still says "not tabulated": true when it was staged; not edited, so the approved hashes stay valid) |
 | checkpoint identity | **VERIFIED** | export: every tensor equal to the anchor's EMA (`EXPORT.json`); 12 of 12 generations byte-identical export vs anchor; the staged `model.safetensors` is `0cb301cc…be06`, the manifest's; the loader checks it at load |
 | generation provenance, including the directory-reuse defect | **VERIFIED for the generations of 13 Dec only** (stop counts, raw / EMA) | execution audit `reviews/20261213_audit/`. The matched panel of 12 Dec and the table of 10 Dec were NOT audited by that tool: their provenance is their own records (queue entry, parity run). The runner's reuse path still exists; the audit guards it |
 | phonetic quality, ordinary multilingual synthesis | **MEASURED** 12 Dec on the exact files through the loader; automatic only | card, table A: at the recogniser's real-speech floor on it, cs, en, sw; hi, xh, yo not judged |

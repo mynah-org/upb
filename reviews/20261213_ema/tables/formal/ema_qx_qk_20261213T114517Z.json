@@ -1,0 +1,348 @@
+{
+ "schema": "upb-identity-apply/1",
+ "calibration": "q_vs_rest",
+ "calibration_status": "validated",
+ "systems": {
+  "real": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 419,
+    "share": 0.9654,
+    "probe_scored": 433,
+    "probe_marked": 426,
+    "marked_and_judged_positive": 417
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 4,
+    "share": 0.0548,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "parent": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 13,
+    "share": 0.03,
+    "probe_scored": 433,
+    "probe_marked": 39,
+    "marked_and_judged_positive": 7
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 3,
+    "share": 0.0411,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "seen-s1": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 151,
+    "share": 0.3479,
+    "probe_scored": 433,
+    "probe_marked": 338,
+    "marked_and_judged_positive": 144
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 2,
+    "share": 0.0274,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "G1-RAW": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 15,
+    "share": 0.0346,
+    "probe_scored": 432,
+    "probe_marked": 78,
+    "marked_and_judged_positive": 10
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 2,
+    "share": 0.0274,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "G1-EMA": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 13,
+    "share": 0.03,
+    "probe_scored": 433,
+    "probe_marked": 39,
+    "marked_and_judged_positive": 7
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 3,
+    "share": 0.0411,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "K0Lb": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 208,
+    "share": 0.4793,
+    "probe_scored": 433,
+    "probe_marked": 252,
+    "marked_and_judged_positive": 190
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 3,
+    "share": 0.0411,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "K0Lb-EMA": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 214,
+    "share": 0.4931,
+    "probe_scored": 433,
+    "probe_marked": 237,
+    "marked_and_judged_positive": 189
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 4,
+    "share": 0.0548,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "K0": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 109,
+    "share": 0.2512,
+    "probe_scored": 433,
+    "probe_marked": 129,
+    "marked_and_judged_positive": 82
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 3,
+    "share": 0.0411,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "K0-EMA": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 110,
+    "share": 0.2535,
+    "probe_scored": 433,
+    "probe_marked": 116,
+    "marked_and_judged_positive": 83
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 3,
+    "share": 0.0411,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "K0L": {
+   "q": {
+    "tokens": 433,
+    "read": 433,
+    "judged_positive": 213,
+    "share": 0.4919,
+    "probe_scored": 432,
+    "probe_marked": 241,
+    "marked_and_judged_positive": 200
+   },
+   "k": {
+    "tokens": 72,
+    "read": 72,
+    "judged_positive": 2,
+    "share": 0.0278,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "K0L-EMA": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 198,
+    "share": 0.4562,
+    "probe_scored": 433,
+    "probe_marked": 233,
+    "marked_and_judged_positive": 182
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 4,
+    "share": 0.0548,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "K0b": {
+   "q": {
+    "tokens": 431,
+    "read": 431,
+    "judged_positive": 128,
+    "share": 0.297,
+    "probe_scored": 430,
+    "probe_marked": 144,
+    "marked_and_judged_positive": 109
+   },
+   "k": {
+    "tokens": 72,
+    "read": 72,
+    "judged_positive": 4,
+    "share": 0.0556,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "K0b-EMA": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 111,
+    "share": 0.2558,
+    "probe_scored": 433,
+    "probe_marked": 119,
+    "marked_and_judged_positive": 82
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 4,
+    "share": 0.0548,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "AB6n": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 313,
+    "share": 0.7212,
+    "probe_scored": 433,
+    "probe_marked": 353,
+    "marked_and_judged_positive": 294
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 1,
+    "share": 0.0137,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "AB6n-EMA": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 315,
+    "share": 0.7258,
+    "probe_scored": 433,
+    "probe_marked": 378,
+    "marked_and_judged_positive": 305
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 3,
+    "share": 0.0411,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "B6d": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 314,
+    "share": 0.7235,
+    "probe_scored": 433,
+    "probe_marked": 341,
+    "marked_and_judged_positive": 301
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 29,
+    "share": 0.3973,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  },
+  "B6d-EMA": {
+   "q": {
+    "tokens": 434,
+    "read": 434,
+    "judged_positive": 318,
+    "share": 0.7327,
+    "probe_scored": 433,
+    "probe_marked": 334,
+    "marked_and_judged_positive": 294
+   },
+   "k": {
+    "tokens": 73,
+    "read": 73,
+    "judged_positive": 22,
+    "share": 0.3014,
+    "probe_scored": 0,
+    "probe_marked": 0,
+    "marked_and_judged_positive": 0
+   }
+  }
+ },
+ "status": "COMPLETE"
+}

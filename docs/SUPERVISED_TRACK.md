@@ -453,6 +453,49 @@ from this diagnostic. (h) A failed or refused generation is reported as missing,
 partner; rows missing from one side are dropped from the paired test and counted in the table.
 Review before queueing: two independent reviewers (reports and reconciliation: `reviews/20261213_ema/`).
 
+### 14.1 FORMAL READING (13 December, 12:30 UTC; tables `reviews/20261213_ema/tables/formal/`)
+Scope: the Kabyle panels (pair probe and greedy base decode — the registered measures; calibrated identity is not
+tested here, independent review finding 07) and the parent-language panels. The generations are VERIFIED entries
+of the execution audit; the chain's scoring ended complete for the Kabyle panels. The parent-language table was
+missing because the paired tool refused "partial" recognition readouts (fixed, re-run: `ema_paired_pv_*`).
+**OWED: the gated verdict per arm on each side (rule f: `verdicts.py`), and the French pairs (rule c: the EMA
+French recognitions are not scored yet).** "First" = raw, "second" = EMA below.
+**(b) EMA CHANGES THE READING (paired p < 0.01)** for:
+| arm, contrast, outcome | raw | EMA | discordant raw-only / EMA-only | p |
+|---|---|---|---|---|
+| `K0L` zˤ joint (of 150) | 108 | **86** | 29 / 7 | 0.0003 |
+| `K0L` zˤ marked | 121 | 107 | 18 / 4 | 0.0043 |
+| `K0L` plain k kept (of 72) | 51 | 40 | 12 / 1 | 0.0034 |
+| `K0b` q marked (of 430) | 144 | 119 | 51 / 26 | 0.0059 |
+| `AB6n` q marked (of 433) | 353 | 378 | 24 / 49 | 0.0046 (EMA higher) |
+| `B6d` zˤ identity (of 150) | 119 | 131 | 3 / 15 | 0.0075 (EMA higher) |
+| anchor G1, q marked (of 432; q is not a sound of the anchor) | 78 | 39 | 55 / 16 | < 0.0001 (fewer spurious marks) |
+Pooled over the arms: zˤ marked p 0.0019 and q marked p 0.0005 (EMA marks LESS); zˤ joint p 0.023, q joint p
+0.013 (under 0.05, not under the rule's 0.01); no outcome moves in the same direction in six arms with a sign test
+under 0.05. Not flagged: `K0Lb` zˤ joint 92 → 101 (p 0.15), `K0` 85 → 69 (p 0.023), `K0b` 72 → 71.
+**Consequences (rule b: the statements of readouts 29-35 are restated on EMA before they are used):**
+- zˤ joint on EMA: 1,000 steps 69 / 71 (`K0` / `K0b`), 2,000 steps **86 / 101** (`K0L` / `K0Lb`). "More steps
+  help" holds on EMA in both seeds (+17, +30). The LEVEL does not: the raw headline "108 and 92, bar of 100 met in
+  one seed" becomes "86 and 101, bar met in one seed — the OTHER seed". Neither weight set gives a two-seed pass.
+- `K0L`'s EMA weights damage the plain k twin (40 of 72 kept against 51): a twin cost that the raw reading did
+  not show.
+- The direction of the raw / EMA difference is not constant across arms (`K0L` loses 22 joint tokens, `K0Lb`
+  gains 9): the weights to fork from and to export cannot be chosen by a rule of thumb — section 14 item 2 stays
+  open, and every later readout names its weights.
+**(d) Parent languages** (94 sentences × 2 seeds; error = mean per sentence; EMA against raw):
+| arm | error, all languages | error, calibrated languages | at the cap EMA / raw |
+|---|---|---|---|
+| anchor G1 | +0.009 [−0.003, 0.021] | 0.250 against 0.244: +0.006 [−0.007, 0.020] | **10 / 34** (sentences better 23, worse 2; p 0.00002); calibrated 2 / 22 |
+| `K0` | −0.005 [−0.019, 0.008] | +0.003 [−0.013, 0.018] | 21 / 22 |
+| `K0L` | −0.003 [−0.013, 0.006] | −0.003 [−0.013, 0.007] | **20 / 9** (worse 10, better 1; p 0.012) |
+| `K0Lb` | −0.007 [−0.017, 0.002] | −0.013 [−0.025, −0.0002] | 9 / 6 |
+Phone error does not differ between raw and EMA in any arm beyond one interval that barely excludes zero
+(`K0Lb`, calibrated, EMA better by 0.013). Stopping does: the anchor's EMA stops far better than its raw weights,
+`K0L`'s EMA stops worse — the reversal of section 14.2c, now with its paired test.
+**For the release** (G1): raw and EMA have the same automatic phone error (difference +0.006, interval −0.007 to
++0.020 on the calibrated languages) and EMA stops better: the selection of the EMA weights stands, now with the
+error table that the release review asked for.
+
 ### 14.2 Where the raw-against-EMA difference sits (PRE-REGISTERED 2026-12-13, after the first PARTIAL look at 14.1's generations and before its formal readout; diagnostic only)
 **What was seen, and how** (descriptive, two arms, not the reading of 14.1): the EMA generations of `K0L` and
 `K0b` are longer on every panel and stop at the frame cap more often. STIT's audio observations on the zˤ panel

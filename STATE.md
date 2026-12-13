@@ -49,7 +49,7 @@ Last edited 12:25 UTC, 13 December. Each line names where its evidence is or wha
 
 **B. Stopping (EOS) and completion — CPU first, no training**
 - [x] offline threshold replay on G1 with per-item trace accounting (numbers unchanged) — `reviews/20261213_astra_63_upb_review/eos_replay_g1_pv.json`
-- [ ] formal reading of block 14.1 (raw against EMA; needs `logs/ema.DONE` on worker 1 — chain still scoring at 12:20 UTC), then 14.2 (mixes) and 14.2b (interpolation / averaged checkpoints); raw-against-EMA phone error table for the release report
+- [~] formal reading of block 14.1 DONE for the Kabyle panels and the parent languages (12:30 UTC, `docs/SUPERVISED_TRACK.md` "14.1 FORMAL READING": EMA changes the reading of `K0L` — zˤ joint 108 → 86 — and the raw / EMA direction differs between seeds); raw-against-EMA phone error table for the release: done (no difference). **Open**: gated verdicts per side (`verdicts.py`), the French pairs (EMA French recognition not scored), then 14.2 (mixes) and 14.2b
 - [ ] re-run the five-arm Kabyle replay (`reviews/20261213_ema/tables`) with the accounting tool
 - [ ] pre-registration of the inference-time stop calibration (thresholds; patience rule needs a generation run) with STIT completion and truncation checks, then a Neon review
 - [ ] calibrated completion check per language in STIT (intact / clipped / silent-tail / repeated controls); the five suspected incomplete generations inspected against it

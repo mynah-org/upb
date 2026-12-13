@@ -1,0 +1,90 @@
+G1           ħ|h   joint        paired   72  first    0  second    0  discordant   0 /   0  p 1.0000
+G1           ħ|h   marked       paired   72  first   48  second   45  discordant   8 /   5  p 0.5811
+G1           ħ|h   identity     paired   72  first    0  second    0  discordant   0 /   0  p 1.0000
+G1           ħ|h   twin_marked  paired   31  first   13  second   13  discordant   4 /   4  p 1.0000
+G1           ħ|h   twin_kept    paired   31  first   13  second   17  discordant   3 /   7  p 0.3438
+G1           q|k   joint        paired  109  first    0  second    0  discordant   0 /   0  p 1.0000
+G1           q|k   marked       paired  109  first   22  second   10  discordant  16 /   4  p 0.0118
+G1           q|k   identity     paired  110  first    0  second    0  discordant   0 /   0  p 1.0000
+G1           q|k   twin_marked  paired   16  first    1  second    1  discordant   1 /   1  p 1.0000
+G1           q|k   twin_kept    paired   16  first   14  second   12  discordant   3 /   1  p 0.6250
+K0Lb         ħ|h   joint        paired   72  first    8  second    9  discordant   5 /   6  p 1.0000
+K0Lb         ħ|h   marked       paired   72  first   67  second   68  discordant   2 /   3  p 1.0000
+K0Lb         ħ|h   identity     paired   72  first    8  second    9  discordant   5 /   6  p 1.0000
+K0Lb         ħ|h   twin_marked  paired   31  first   21  second   16  discordant   6 /   1  p 0.1250
+K0Lb         ħ|h   twin_kept    paired   31  first   21  second   21  discordant   4 /   4  p 1.0000
+K0Lb         q|k   joint        paired  109  first   16  second   14  discordant   9 /   7  p 0.8036
+K0Lb         q|k   marked       paired  109  first   58  second   58  discordant  13 /  13  p 1.0000
+K0Lb         q|k   identity     paired  110  first   16  second   15  discordant   9 /   8  p 1.0000
+K0Lb         q|k   twin_marked  paired   16  first    0  second    0  discordant   0 /   0  p 1.0000
+K0Lb         q|k   twin_kept    paired   16  first   11  second   10  discordant   3 /   2  p 1.0000
+K0           ħ|h   joint        paired   72  first    1  second    7  discordant   0 /   6  p 0.0312
+K0           ħ|h   marked       paired   72  first   65  second   63  discordant   3 /   1  p 0.6250
+K0           ħ|h   identity     paired   72  first    1  second    7  discordant   0 /   6  p 0.0312
+K0           ħ|h   twin_marked  paired   31  first   19  second   18  discordant   5 /   4  p 1.0000
+K0           ħ|h   twin_kept    paired   31  first   21  second   23  discordant   1 /   3  p 0.6250
+K0           q|k   joint        paired  109  first    1  second    4  discordant   0 /   3  p 0.2500
+K0           q|k   marked       paired  109  first   27  second   27  discordant   8 /   8  p 1.0000
+K0           q|k   identity     paired  110  first    1  second    4  discordant   0 /   3  p 0.2500
+K0           q|k   twin_marked  paired   16  first    1  second    1  discordant   1 /   1  p 1.0000
+K0           q|k   twin_kept    paired   16  first   10  second   10  discordant   3 /   3  p 1.0000
+K0L          ħ|h   joint        paired   72  first    9  second    6  discordant   7 /   4  p 0.5488
+K0L          ħ|h   marked       paired   72  first   69  second   67  discordant   2 /   0  p 0.5000
+K0L          ħ|h   identity     paired   72  first    9  second    6  discordant   7 /   4  p 0.5488
+K0L          ħ|h   twin_marked  paired   31  first   12  second   14  discordant   2 /   4  p 0.6875
+K0L          ħ|h   twin_kept    paired   31  first   21  second   24  discordant   2 /   5  p 0.4531
+K0L          q|k   joint        paired  109  first   13  second   16  discordant   8 /  11  p 0.6476
+K0L          q|k   marked       paired  109  first   58  second   56  discordant  15 /  13  p 0.8506
+K0L          q|k   identity     paired  110  first   13  second   16  discordant   8 /  11  p 0.6476
+K0L          q|k   twin_marked  paired   16  first    0  second    0  discordant   0 /   0  p 1.0000
+K0L          q|k   twin_kept    paired   16  first   12  second   10  discordant   3 /   1  p 0.6250
+K0b          ħ|h   joint        paired   72  first    5  second    3  discordant   4 /   2  p 0.6875
+K0b          ħ|h   marked       paired   72  first   66  second   64  discordant   4 /   2  p 0.6875
+K0b          ħ|h   identity     paired   72  first    5  second    3  discordant   4 /   2  p 0.6875
+K0b          ħ|h   twin_marked  paired   31  first   19  second   18  discordant   3 /   2  p 1.0000
+K0b          ħ|h   twin_kept    paired   31  first   20  second   22  discordant   2 /   4  p 0.6875
+K0b          q|k   joint        paired  109  first    3  second    2  discordant   3 /   2  p 1.0000
+K0b          q|k   marked       paired  109  first   29  second   25  discordant   8 /   4  p 0.3877
+K0b          q|k   identity     paired  110  first    3  second    2  discordant   3 /   2  p 1.0000
+K0b          q|k   twin_marked  paired   16  first    2  second    2  discordant   1 /   1  p 1.0000
+K0b          q|k   twin_kept    paired   16  first    9  second   10  discordant   2 /   3  p 1.0000
+AB6n         ħ|h   joint        paired   72  first   15  second   16  discordant   8 /   9  p 1.0000
+AB6n         ħ|h   marked       paired   72  first   70  second   69  discordant   2 /   1  p 1.0000
+AB6n         ħ|h   identity     paired   72  first   15  second   16  discordant   8 /   9  p 1.0000
+AB6n         ħ|h   twin_marked  paired   31  first   20  second   20  discordant   1 /   1  p 1.0000
+AB6n         ħ|h   twin_kept    paired   31  first   17  second   17  discordant   3 /   3  p 1.0000
+AB6n         q|k   joint        paired  109  first   30  second   41  discordant  11 /  22  p 0.0801
+AB6n         q|k   marked       paired  109  first   92  second   98  discordant   5 /  11  p 0.2101
+AB6n         q|k   identity     paired  110  first   31  second   41  discordant  12 /  22  p 0.1214
+AB6n         q|k   twin_marked  paired   16  first    0  second    0  discordant   0 /   0  p 1.0000
+AB6n         q|k   twin_kept    paired   16  first   10  second    8  discordant   4 /   2  p 0.6875
+K0s          ħ|h   joint        paired   72  first    0  second    0  discordant   0 /   0  p 1.0000
+K0s          ħ|h   marked       paired   72  first   49  second   48  discordant   7 /   6  p 1.0000
+K0s          ħ|h   identity     paired   72  first    0  second    0  discordant   0 /   0  p 1.0000
+K0s          ħ|h   twin_marked  paired   31  first   15  second   17  discordant   3 /   5  p 0.7266
+K0s          ħ|h   twin_kept    paired   31  first   22  second   20  discordant   3 /   1  p 0.6250
+K0s          q|k   joint        paired  109  first    0  second    0  discordant   0 /   0  p 1.0000
+K0s          q|k   marked       paired  109  first    8  second    9  discordant   1 /   2  p 1.0000
+K0s          q|k   identity     paired  110  first    0  second    0  discordant   0 /   0  p 1.0000
+K0s          q|k   twin_marked  paired   16  first    0  second    1  discordant   0 /   1  p 1.0000
+K0s          q|k   twin_kept    paired   16  first   14  second   14  discordant   1 /   1  p 1.0000
+B6d          ħ|h   joint        paired   72  first   16  second   14  discordant   5 /   3  p 0.7266
+B6d          ħ|h   marked       paired   72  first   69  second   67  discordant   3 /   1  p 0.6250
+B6d          ħ|h   identity     paired   72  first   16  second   14  discordant   5 /   3  p 0.7266
+B6d          ħ|h   twin_marked  paired   31  first   21  second   25  discordant   0 /   4  p 0.1250
+B6d          ħ|h   twin_kept    paired   31  first   20  second   17  discordant   5 /   2  p 0.4531
+B6d          q|k   joint        paired  109  first   35  second   28  discordant  15 /   8  p 0.2100
+B6d          q|k   marked       paired  109  first   81  second   80  discordant  10 /   9  p 1.0000
+B6d          q|k   identity     paired  110  first   36  second   29  discordant  15 /   8  p 0.2100
+B6d          q|k   twin_marked  paired   16  first    5  second    7  discordant   0 /   2  p 0.5000
+B6d          q|k   twin_kept    paired   16  first    8  second    5  discordant   4 /   1  p 0.3750
+ACROSS 8 arms ħ|h|ħ    joint        pooled discordant 29 / 30  p 1.0000  second higher in 3, lower in 3  sign p 1.0000
+ACROSS 8 arms ħ|h|ħ    marked       pooled discordant 31 / 19  p 0.1189  second higher in 1, lower in 7  sign p 0.0703
+ACROSS 8 arms ħ|h|ħ    identity     pooled discordant 29 / 30  p 1.0000  second higher in 3, lower in 3  sign p 1.0000
+ACROSS 8 arms ħ|h|ħ    twin_marked  pooled discordant 24 / 25  p 1.0000  second higher in 3, lower in 3  sign p 1.0000
+ACROSS 8 arms ħ|h|ħ    twin_kept    pooled discordant 23 / 29  p 0.4885  second higher in 4, lower in 2  sign p 0.6875
+ACROSS 8 arms q|k|q    joint        pooled discordant 46 / 53  p 0.5467  second higher in 3, lower in 3  sign p 1.0000
+ACROSS 8 arms q|k|q    marked       pooled discordant 76 / 64  p 0.3526  second higher in 2, lower in 4  sign p 0.6875
+ACROSS 8 arms q|k|q    identity     pooled discordant 47 / 54  p 0.5507  second higher in 3, lower in 3  sign p 1.0000
+ACROSS 8 arms q|k|q    twin_marked  pooled discordant 3 / 6  p 0.5078  second higher in 2, lower in 0  sign p 0.5000
+ACROSS 8 arms q|k|q    twin_kept    pooled discordant 23 / 14  p 0.1877  second higher in 1, lower in 5  sign p 0.2188

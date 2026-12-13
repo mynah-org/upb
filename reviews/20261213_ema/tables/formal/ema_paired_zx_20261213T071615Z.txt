@@ -1,0 +1,45 @@
+G1           zˤ|z   joint        paired  150  first   28  second   31  discordant  12 /  15  p 0.7011
+G1           zˤ|z   marked       paired  150  first   33  second   38  discordant  11 /  16  p 0.4421
+G1           zˤ|z   identity     paired  150  first  109  second  116  discordant  16 /  23  p 0.3368
+G1           zˤ|z   twin_marked  paired   24  first    7  second    5  discordant   2 /   0  p 0.5000
+G1           zˤ|z   twin_kept    paired   24  first   22  second   18  discordant   4 /   0  p 0.1250
+K0Lb         zˤ|z   joint        paired  150  first   92  second  101  discordant  11 /  20  p 0.1496
+K0Lb         zˤ|z   marked       paired  150  first  111  second  115  discordant   8 /  12  p 0.5034
+K0Lb         zˤ|z   identity     paired  150  first  128  second  134  discordant   5 /  11  p 0.2101
+K0Lb         zˤ|z   twin_marked  paired   24  first    1  second    0  discordant   1 /   0  p 1.0000
+K0Lb         zˤ|z   twin_kept    paired   24  first   22  second   24  discordant   0 /   2  p 0.5000
+K0           zˤ|z   joint        paired  150  first   85  second   69  discordant  30 /  14  p 0.0226
+K0           zˤ|z   marked       paired  150  first  105  second   93  discordant  21 /   9  p 0.0428
+K0           zˤ|z   identity     paired  150  first  120  second  121  discordant  15 /  16  p 1.0000
+K0           zˤ|z   twin_marked  paired   24  first    2  second    2  discordant   2 /   2  p 1.0000
+K0           zˤ|z   twin_kept    paired   24  first   21  second   23  discordant   0 /   2  p 0.5000
+K0L          zˤ|z   joint        paired  150  first  108  second   86  discordant  29 /   7  p 0.0003
+K0L          zˤ|z   marked       paired  150  first  121  second  107  discordant  18 /   4  p 0.0043
+K0L          zˤ|z   identity     paired  150  first  134  second  126  discordant  13 /   5  p 0.0963
+K0L          zˤ|z   twin_marked  paired   24  first    1  second    0  discordant   1 /   0  p 1.0000
+K0L          zˤ|z   twin_kept    paired   24  first   23  second   23  discordant   1 /   1  p 1.0000
+K0b          zˤ|z   joint        paired  150  first   72  second   71  discordant  18 /  17  p 1.0000
+K0b          zˤ|z   marked       paired  150  first   89  second   85  discordant  15 /  11  p 0.5572
+K0b          zˤ|z   identity     paired  150  first  129  second  130  discordant   9 /  10  p 1.0000
+K0b          zˤ|z   twin_marked  paired   24  first    1  second    1  discordant   0 /   0  p 1.0000
+K0b          zˤ|z   twin_kept    paired   24  first   24  second   23  discordant   1 /   0  p 1.0000
+AB6n         zˤ|z   joint        paired  150  first  104  second  100  discordant  15 /  11  p 0.5572
+AB6n         zˤ|z   marked       paired  150  first  135  second  125  discordant  12 /   2  p 0.0129
+AB6n         zˤ|z   identity     paired  150  first  118  second  118  discordant  12 /  12  p 1.0000
+AB6n         zˤ|z   twin_marked  paired   24  first    0  second    1  discordant   0 /   1  p 1.0000
+AB6n         zˤ|z   twin_kept    paired   24  first   23  second   24  discordant   0 /   1  p 1.0000
+K0s          zˤ|z   joint        paired  150  first   40  second   40  discordant   7 /   7  p 1.0000
+K0s          zˤ|z   marked       paired  150  first   47  second   41  discordant  10 /   4  p 0.1796
+K0s          zˤ|z   identity     paired  150  first  130  second  136  discordant   2 /   8  p 0.1094
+K0s          zˤ|z   twin_marked  paired   24  first    5  second    5  discordant   0 /   0  p 1.0000
+K0s          zˤ|z   twin_kept    paired   24  first   24  second   23  discordant   1 /   0  p 1.0000
+B6d          zˤ|z   joint        paired  150  first    9  second    5  discordant   7 /   3  p 0.3438
+B6d          zˤ|z   marked       paired  150  first   11  second    7  discordant   9 /   5  p 0.4240
+B6d          zˤ|z   identity     paired  150  first  119  second  131  discordant   3 /  15  p 0.0075
+B6d          zˤ|z   twin_marked  paired   24  first    0  second    0  discordant   0 /   0  p 1.0000
+B6d          zˤ|z   twin_kept    paired   24  first   22  second   24  discordant   0 /   2  p 0.5000
+ACROSS 8 arms zˤ|z     joint        pooled discordant 129 / 94  p 0.0226  second higher in 2, lower in 5  sign p 0.4531
+ACROSS 8 arms zˤ|z     marked       pooled discordant 104 / 63  p 0.0019  second higher in 2, lower in 6  sign p 0.2891
+ACROSS 8 arms zˤ|z     identity     pooled discordant 75 / 100  p 0.0693  second higher in 6, lower in 1  sign p 0.1250
+ACROSS 8 arms zˤ|z     twin_marked  pooled discordant 6 / 3  p 0.5078  second higher in 1, lower in 3  sign p 0.6250
+ACROSS 8 arms zˤ|z     twin_kept    pooled discordant 7 / 8  p 1.0000  second higher in 4, lower in 3  sign p 1.0000
