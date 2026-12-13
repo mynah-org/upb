@@ -77,7 +77,7 @@ capability was measured on the EXACT released file.
    PY
    ```
    (large files report their SHA-256; small text files a git blob id — compare those by downloading them.) The
-   default branch's existing files and the tag `v0.2.0` of the earlier release are not touched by these commands.
+   default branch's existing files and the tag `v0.1.0` of the earlier release are not touched by these commands.
 10. **After publication**: the anchor is never reduced; the generation's manifest (`RELEASE.json`) keeps lineage,
     revisions, data hashes, configurations, raw and EMA identities, capabilities, limitations, panels.
 
