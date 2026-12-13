@@ -39,26 +39,24 @@ and probe arms of N2 / 14.2b, `A0b`, block F2 (`FX3*`), and `PXZS3` / `PXZS4`** 
 the French round). Before quoting ANY table: re-run `experiments/nc1/audit_entries.py` and `audit_pairs.py` on
 the worker; a result is used only if its entry is VERIFIED (`reviews/20261213_audit/AUDIT.md` section 9).
 
-### Release candidate `v0.2.0-preview.1` — final candidate being built on worker 1; NOT UPLOADED (updated 09:25 UTC)
+### Release candidate `v0.2.0-preview.1` — FINAL CANDIDATE STAGED, waits for the owner's listening and approval; NOT UPLOADED (09:27 UTC)
 G1 = W2-HYBRID step 8,000, EMA weights (`model.safetensors` sha256 `0cb301cc…be06`). **G1 is an immutable release
 and evolution anchor** (never reduced or overwritten). It is released without waiting for G2 or for composition.
 **Owner's decisions of 13 December: weights CC BY 4.0, code MIT, original stop configuration stays the default
 (threshold −1), no upload before the approval of the exact files.** Licence compatibility checked: foundation
 CC BY 4.0 with a prohibited-use statement (carried in card and `LICENSE`), corpora CC BY 4.0 or CC0.
-**Running detached on worker 1 since 09:24 UTC** (commit `eb5df98`; script `~/upb-runtime/releases/final_rc_eb5df98.sh`,
-log `~/upb-runtime/releases/final_rc_eb5df98.log`; CPU only, about 10-20 min): (a) the final staging with the
-`LICENSE` (expect "READY FOR THE OWNER'S APPROVAL" and a new `SHA256SUMS` hash); (b) a CLEAN environment
-(`cleanenv.eb5df98`, built from the staged `requirements.txt`; freeze in `cleanenv_eb5df98.freeze.txt`) running
-the shipped command line on one sample; (c) the listening pack `~/upb-runtime/releases/v0.2.0-preview.1-listening/`
-(22 release samples + the five suspected incomplete generations in `suspected_incomplete/` + `INDEX.tsv`; the
-five use corpus-speaker prompts: for listening only, never published).
-**After the reset, to finish the release:** 1. read that log — NOT YET READ, nothing of it is verified; if the
-clean-environment install failed (for example no `torch==2.10.0` wheel for the machine), record it as it is and
-fix `requirements.txt`, do not hide it; 2. copy the final file list and hashes into section 6 of
-`releases/v0.2.0-preview.1/DECISION.md` and record the smoke result in section 3; 3. make the listening pack
-reachable for the owner (the listening lab, `research/upb/tools/listening_lab` of the runtime project, served on
-the LAN — reuse it, write nothing new); 4. ask the owner's approval of exactly that list; 5. only then upload to
-the tag's own directory of `pocket-tts-upb`, verify the hub hashes, update `docs/RELEASE_REGISTRY.md`.
+**Final candidate built and READ (09:26 UTC, commit `eb5df98`; log `~/upb-runtime/releases/final_rc_eb5df98.log`
+on worker 1):** staging READY — 39 files, `SHA256SUMS` sha256 `4d844c2b…569e`, directory
+`~/upb-runtime/releases/v0.2.0-preview.1-staging.20261213T092442Z/v0.2.0-preview.1/`; staging self-test PASS
+(byte-identical sample from the staged directory). Clean-environment smoke: install from the staged
+`requirements.txt` succeeded and the command line ran (63 frames, own stop) — the audio is NOT byte-identical to
+the shipped sample (PyPI CPU build of torch against the worker's build): stated in the report, audible difference
+not measured. Listening pack built: `~/upb-runtime/releases/v0.2.0-preview.1-listening/` (22 samples + 5
+suspected incomplete + `INDEX.tsv`). Full list and hashes: section 6 of `releases/v0.2.0-preview.1/DECISION.md`.
+**To finish the release:** 1. make the listening pack reachable for the owner (the existing listening lab of the
+runtime project, served on the LAN — reuse it, write nothing new); 2. the owner listens and approves exactly the
+39 files; 3. only then upload to the tag's own directory of `pocket-tts-upb`, verify the hub hashes against
+`SHA256SUMS`, update `docs/RELEASE_REGISTRY.md` and the pointers of `docs/RELEASE_PROCESS.md`.
 Claimed: automatic phone error at the recogniser's real-speech floor on cs, en, it, sw. Not claimed: hi, xh, yo
 (not judged), French, Kabyle, reliable stopping, naturalness. The card states what automatic evaluation cannot
 tell and which data rows were checked by metadata (7,621 FLEURS) or by file name only (3,791).

@@ -58,35 +58,44 @@ trailing statistics, a fail-closed staging that runs the shipped command line. *
 listening, the weights' licence, the approval.** Not done and stated: a fresh-environment install test, a lookup
 of the Common Voice / MLS rows in those corpora's metadata, a GPU reproduction of the CPU samples.
 
-## 6. Exact files of the last staging run (commit `3c79df1`, 13 December; worker 1, `upb-runtime/releases/v0.2.0-preview.1-staging.20261213T091807Z/`)
-38 files, 1,275,464,922 bytes. `SHA256SUMS` sha256 `1f9f770cb8cc8e62fdc2d291a9b804bb97b17c7d1be95fcfed7bf287554e5b09`.
-**STAGED, NOT READY FOR UPLOAD: it has no `LICENSE` (the owner's choice). Adding it and the licence line of the
-card changes `README.md`, `RELEASE.json`, `SHA256SUMS` and nothing else; the staging is re-run and this section
-updated before the approval is asked for the final list.**
+## 6. Exact files proposed for upload — final staging run (commit `eb5df98`, 13 December 09:24 UTC; worker 1, `upb-runtime/releases/v0.2.0-preview.1-staging.20261213T092442Z/v0.2.0-preview.1/`)
+39 files. **`SHA256SUMS` sha256 `4d844c2b2a5dd23760ff44436f6bc4bf84812837d82a84ad094abb8339cf569e`.** The staging
+reported "READY FOR THE OWNER'S APPROVAL". Destination: the directory and tag `v0.2.0-preview.1` of the hub
+repository `pocket-tts-upb`; `v0.1.0`, the existing files and the default branch are not touched.
 | file | sha256 |
 |---|---|
 | `model.safetensors` (1,267,527,004 bytes) | `0cb301cc3dc027a613ceac1c5b4d4f9f7d80f4fff9f1e9a398a8c7fbea4ebe06` |
 | `cpe_config.json` | `b6a2b03dc8627f2ef826f9240989eb6eeecfa8f50ab08a16e8b7a090e48f04b9` |
 | `model.yaml` | `991f5fd72e55ae6b0be1f8413ea932b558e6ea3dcf91f278f17da0f47d08efee` |
+| `LICENSE` (weights CC BY 4.0; code MIT) | `4d051c90d8eb65d792db7c7c83f2d413d2f15eeb93e076cafd312106adb0dba2` |
+| `README.md` (the card) | `cccc689aaa3987d4fb15d14a531932700e4a907befd5feb5edb3ace9cc2ec629` |
+| `RELEASE.json` | `0d7fed83178f311a7dcba12be74b1fdf4c82e79b2793ce5fd4e822378d48f6f6` |
+| `DATA_LICENCES.md` | `2ccc94fdd77b59d31e0baa7d380063bd19a0b0b80cc4cb618e701e3447b08dac` |
+| `requirements.txt` | `7c1198ff830e020c6f99051abf64ab4af662313d3aa6f641ece5c117d8ae3b1a` |
 | `inference/upb_tts.py` | `6fc66fed9bdb5578c1b365a64fb5d93f82d3deb9593e91fecc93111245aa9210` |
 | `upbn/encoder.py` | `e01aa3485a91c457f1dbce4fffade6b959c37a22c7b098a23123228896ce3e6d` |
 | `upbn/schema_v3.py` | `b671de1bbfb57d68346d8980d1dddad079916b2e2bb7e9efaea68e5f8b98d24e` |
 | `upbn/phonetics_v2.py` | `de73c8d735cd0e071d5bbae8a4172901b9bfd846ad5e29844db3b3f8ba0acb9f` |
 | `upbn/__init__.py` (empty) | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
-| `README.md` (the card) | `c95d2e1b48ae5711b54fc68d3aed3ac9af684bc4c8101feccb70391d97ef58e5` |
-| `RELEASE.json` | `679d068034168499abb0e050e7d480e7d7f73cdc5dca4ad3b67bbdb788b43842` |
-| `DATA_LICENCES.md` | `2ccc94fdd77b59d31e0baa7d380063bd19a0b0b80cc4cb618e701e3447b08dac` |
-| `requirements.txt` | `7c1198ff830e020c6f99051abf64ab4af662313d3aa6f641ece5c117d8ae3b1a` |
 | `samples/SAMPLES.json` | `d0230c9d3be67c03e85c8196a995fbb0b0a98324a207af9bb5f4d9db44df803b` |
 | `samples/voices/` (2 CC0 prompts) | `32f74a64…07f5`, `5b1bae8b…6a26` |
 | `samples/audio/` (22 files) | in `SAMPLES.json` and `SHA256SUMS` |
-Staging self-test: manifest hashes equal; the shipped command line regenerated `cs_1_voice1.wav` byte-identically
-from the staged directory alone (CPU); on the staged files the command line refuses an empty text, counts an
-unknown symbol and refuses it with `--strict-ipa`.
+**Staging self-test (worker's environment): PASS** — manifest hashes equal; 22 samples and 2 voices equal their
+records; the shipped command line regenerated `cs_1_voice1.wav` byte-identically from the staged directory alone.
+**Clean-environment smoke (a new virtual environment built only from the staged `requirements.txt`; log
+`upb-runtime/releases/final_rc_eb5df98.log`, package list `cleanenv_eb5df98.freeze.txt`): the install succeeded
+(Python 3.12.3, `torch 2.10.0+cpu` from PyPI, numpy 2.5.5, pocket-tts 4.0.1) and the shipped command line ran:
+63 frames, stopped by its own stop, no warning — the same frame count as the shipped sample. The audio is NOT
+byte-identical to the shipped sample** (the samples were made with the worker's CUDA build of torch 2.10.0 and
+numpy 2.5.4, on CPU): identical bytes hold only in the same environment, as the card says. Whether the two
+files differ audibly was not measured.
+**Listening pack** (worker 1, `upb-runtime/releases/v0.2.0-preview.1-listening/`, `INDEX.tsv`): the 22 release
+samples and the five suspected incomplete generations (research evaluator, corpus-speaker prompts: for listening
+only, never published). Not yet served through the listening lab.
 
 ## 7. What the owner decides
-1. **Listen** to the 22 samples (untrimmed on purpose; worker 1, the staging directory's `samples/audio/`). No
-   human has listened yet: this is a condition, not a courtesy.
-2. **The weights' licence** (proposed CC BY 4.0, as the foundation and the earlier releases).
-3. After 1 and 2: approve — or not — the upload of exactly the files of the final staging run under the tag
-   `v0.2.0-preview.1`. Nothing is uploaded before.
+Decided 13 December: weights CC BY 4.0, code MIT, the original stop configuration stays the default.
+1. **Listen** to the listening pack (22 untrimmed samples + the five suspected incomplete generations). No human
+   has listened yet: this is a condition, not a courtesy.
+2. **Approve — or not — the upload of exactly the 39 files of section 6** (`SHA256SUMS` `4d844c2b…569e`) under the
+   tag `v0.2.0-preview.1`. Nothing is uploaded before.
