@@ -1,6 +1,6 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-12 23:55 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-nc1-*`).
+Last update: 2026-12-13 07:25 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-ema-*`, then `SA-n2-*`).
 
 ## START HERE (any agent: Codex, Neon, another model — the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks), this file, `FINDINGS.md` (what is established, corrected, rejected).
@@ -19,56 +19,61 @@ Last update: 2026-12-12 23:55 UTC (clock of the workers). **Both workers are run
    | independent reviews and dispositions | policy `docs/REVIEW_POLICY.md`, status `docs/REVIEW_STATUS.md`; `reviews/20261212_nc1/review/`, `reviews/20261212_r6_objective/`, `reviews/20261212_track_s/`, `reviews/20261213_code_review/` |
    | cold-start handover test (a fresh agent's report and the gaps it found) | `reviews/20261213_cold_start/` |
 4. Workflow: an agent on the development machine, SSH to both workers (`dgx` = worker 1, `dgx2` = worker 2), the
-   independent reviewer through `agy -p "$(cat PROMPT.md)" --effort high` locally. No agent runs on the workers.
+   independent reviewers locally (`docs/agent-workflow.md`: Codex, Neon, an OpenCode model — interchangeable). No
+   agent runs on the workers.
 
 ## Running (verify before acting: `python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json` on each worker)
-The development machine rebooted at about 18:39 UTC on 12 December; both queues were intact (record:
-`reviews/20261213_coordinator_outage/RESILIENCE.md`; independent review of the recovery and what it found:
-`NEON_RECOVERY_REVIEW.md` there, ledger D13-11 / D13-12). Queue workers restarted 21:07 / 21:10 UTC: they end at
-their 8-hour limit about 05:07 / 05:10 UTC on 13 December. **The keeper is installed in cron on both workers in
-DRY-RUN only** (it records what it would do and starts nothing): if work is still pending at that hour, a person
-restarts the worker (`bash standalone/start_worker.sh standalone`). Status and the conditions for the switch to
-live: `reviews/20261213_keeper/RECONCILIATION.md`.
-| worker | chain (in order) | rules |
+**13 December, 07:25 UTC: both workers run queued work.** Queue workers were started by hand at 06:53 UTC (they
+end at their 8-hour limit about 14:53 UTC). Budget at 07:21 UTC: 85.1 of 140 GPU-hours used.
+| worker | chain, in queue order | specification, rules |
 |---|---|---|
-| 1 | IDLE: the queue is complete (`K0Lb` with its panels and preservation) | — |
-| 2 | IDLE: stage 2 of revision 6, the full q panel of `K0L` and the cold-start chain `SA-CS2-*` are complete | — |
-Specifications of the last chains: `reviews/20261212_nc1/specs/`. Every worker-side readout finished
-(`c7a` / `c7b` / `c7c` / `c8`: DONE markers, logs read for errors); their tables are in
-`reviews/20261212_nc1/tables/`. Budget at 22:36 UTC: 83.8 of 140 GPU-hours used.
-**READ and written — everything that has run**: readout sections 30-35 (`FINDINGS.md`, block "night, RAW
-weights"). In short: plain supervision at 2,000 steps, two seeds — joint zˤ 108 and 92 (bar 100 met in one), q
-separated from plain k better than every contrast arm, twins kept; French one hour acquired at 500 steps and worse
-at 1,000, three hours best and stopping worst, no advantage of coverage selection at one hour; stage 2 of revision
-6 (one seed) retains A in both arms without the stage-1 leak — a diagnostic; the modifier is about 1.75 times the
-core in every trained checkpoint. ALL on raw weights.
-**Still owed on these readouts (CPU)**: the paired bootstrap of the French selection rule; the stage-1 telemetry
-of revision 6 (30.4 item 8); alignment coverage and common-sample comparisons (31.4 item 5).
-**Direction (owner, 2026-12-12 night)**: plain supervised training with replay is the PROVISIONAL default of Track
-S; contrastive-loss work is suspended there; CPU and existing-artifact diagnostics come before any new training
-(`docs/SUPERVISED_TRACK.md` section 14: raw against EMA, EMA semantics, stopping measured before it is treated,
-promotion gates rewritten); the three-arm encoder comparison (section 15) and the residual-modifier variant
-(`docs/NEXT_CYCLE.md`, "Variant V1") are designed, not launched. `PLAN.md` holds the allocation proposal and the
-backlog. **No new GPU chain is queued.**
-**Next, in order (nothing is queued; every GPU step needs its specification pushed first)**: (1) DEPLOY at this
-idle boundary the code judged GO — verdict tool, transfer helper, launcher guards, the 419-finding ledger, STIT
-`fac6630` — on both workers, with the test suite and one 6-step smoke on each; NOT done yet. (2) Raw against EMA on
-existing checkpoints through one generation path (anchor, `K0`, `K0b`, `K0L`, `K0Lb`, one French arm): needs a
-small reviewed step in the cycle runner (the pinned evaluator already takes `--weights ema`); checkpoints are NOT
-retained before it. (3) Plain sequential retention (A then B, no twin term) before any further revision-6 work
-(readout 35). (4) The matched comparisons of the exposure hypothesis (31.4). Cold-start phase 2 is DONE:
-`reviews/20261213_cold_start/DISPOSITION_PHASE2.md` (verified for execution of one bounded chain).
-**Adversarial reviews of 12 December** (Muse, audited by Neon): `reviews/20261213_adversarial/RECONCILIATION.md`
-(finding by finding), ledger D13-13 to D13-22. FIXED on `main`: gated joint verdicts, transfer of a directory
-already present, the default donor receipt, abbreviated launcher options, the STIT dependency. On the branch
-`trainer-rev7` (pinned to NO stage, nothing runs it): finite arguments, exact segment exclusion with length,
-resume manifest integrity. OPEN: the source pin of the data-preparation code, the promotion gates, the stop-loss
-imbalance, the identity threshold's left-end bias. Two verification rounds by the reviewer: the verdict tool, the transfer helper, the launcher and the runtime-repository changes (published, mynah-s2s `f50d10b`) are GO with their changes applied; the trainer branch is NO-GO (its exclusion must be proven against the real segmenter: `reviews/20261213_adversarial/RECONCILIATION.md`).
-**Code NOT deployed in the workers' live checkouts** (status per component: `docs/REVIEW_STATUS.md`): everything
-written since the outage — keeper (dry-run only, from an isolated copy), `fetch.sh`, launcher guards, verdict
-tool, dose builder with receipt. Reviews and dispositions: `reviews/20261213_*`; received and not reconciled point
-by point: `reviews/20261213_eos/`, `reviews/20261213_architecture/` (summarised in `PLAN.md`),
-`reviews/20261213_prepublish/` (the checker stays uncommitted and advisory).
+| 1 | `SA-ema-*` (25 generations: anchor raw and EMA, `K0Lb`, `K0`, French `FR3` / `FS0` on EMA), then `SA-n2-*`: `K0Xb` (plain, 4,000 steps, seed 2) with its EMA panels | `reviews/20261213_ema/specs/`, `docs/SUPERVISED_TRACK.md` 14.1; `reviews/20261213_n2/specs/`, section 16 (version 2) |
+| 2 | `SA-ema-*` (22 generations: `K0L`, `K0b`, `AB6n`, `K0s`, `B6d` on EMA), then `SA-n2-*`: `K0X` (plain, 4,000 steps, seed 1), `A0` (stage 1 of a fully plain chain) with their EMA panels | the same |
+
+Worker-side readout, no development machine needed: tmux session `upb-ema-readout` on worker 1
+(`experiments/nc1/readout_ema.sh`) waits for both `SA-ema` chains, scores, and writes the paired tables under
+`~/upb-runtime/exp/nc1/tables/ema_*`; it ends with `logs/ema.DONE` or `logs/ema.FAILED` (reasons inside).
+**What happened in the night of 12-13 December, stated plainly:** after the readouts were committed (23:46 UTC)
+NOTHING was queued; both workers reached their 8-hour limit about 05:07 UTC with empty queues and both GPUs were
+idle until 06:53 UTC. No blocker existed: the deployment and the raw-against-EMA step were authorised and were
+deferred by the coordinator's own choice. Rule since then (`AGENTS.md`, session procedure): before a session
+ends, the next reviewed and pre-registered chain is in the queues, and the readout that follows it runs on a worker.
+**Deployed on both workers, 13 December 06:40-07:20 UTC** (checkout `c6aee34`): everything reviewed since the
+outage — verdict tool, transfer helper, launcher guards with the default receipt, EMA generation step, the paired
+readout tools — with the full test suite (809 passed on each) and a 6-step smoke on each (`SA-dep13-SMOKE`: PASS);
+STIT `fac6630` is the canonical pin on both (`~/upb-runtime/stit/current`). NOT installed: the 419-finding ledger
+(the installed one, 397 findings, still gates stage `R6P`: COMPLETE on both, checked by a gate dry run today).
+**Keeper**: cron on both workers, from the LIVE checkout, still `--dry-run`. Fourth review: GO LIVE WITH
+CONDITIONS (`reviews/20261213_keeper/RECONCILIATION.md`, round 4): fixes applied and tested on both workers (37
+tests each); the switch to live is made before the natural expiry of the workers (about 14:53 UTC) and the first
+start is WATCHED. Until that handoff has been seen on a worker, the keeper is not left unattended there.
+**First signal of the raw-against-EMA diagnostic (PARTIAL, descriptive, not the pre-registered reading):** on the
+two arms generated so far (`K0L`, `K0b`) the EMA weights give longer audio (duration ratio 1.2-1.4 against
+0.9-1.06 on raw) and more generations at the frame cap on every panel (e.g. `K0L`: zˤ 11 against 0 of 146, full q
+18 against 0 of 407, parent languages 20 against 9 of 188). Prediction (iii) of section 14.1 is failing. Every
+stopping statement of readouts 29-35 is on raw weights; the weights a fork starts from and an export ships are EMA.
+**French, paired (CPU; table `c9_french_paired_*` on worker 1, to be re-made with the corrected tool and copied
+to the repository with the EMA readout):** the four one-hour arms are worse at 1,000 than at 500 steps with
+intervals excluding zero (+0.020 to +0.059 per sentence); three hours are flat (−0.003) but stop worse (8 against
+0 of 200 at the cap); selection against random: no advantage at 500 steps in either seed, an advantage at 1,000
+in the first seed (−0.019) that the second does not repeat (+0.003).
+**Reviews of 13 December** (each with its reconciliation): EMA step and rules `reviews/20261213_ema/`; block N2
+`reviews/20261213_n2/` (version 1 refused by both reviewers and never run; version 2 verified); readout tools
+`reviews/20261213_readout_tools/`; keeper round 4. In progress: the trainer branch (third pass), Track C and the
+front-normalisation hypothesis. A third reviewer channel (an OpenCode model in an enforced read-only workspace) is
+documented in `docs/agent-workflow.md`.
+**Branch `trainer-rev7`** (commit `5aa780c`, pinned to NO stage, nothing runs it): exclusion rewritten on the
+segmenter's canonical form (decomposition, quantity in any position, doubled segments), stop loss logged by class;
+torch tests on a worker and a third review are running. Still owed there: the pin of the data-preparation code,
+the pair-parser tests, a worker smoke.
+**Next, in order**: (1) read the EMA diagnostic by its rules (worker-side tables), add raw panels to block N2 where
+it flags a partner, and get the EMA semantics (fork, continuation, evaluation, export: section 14 item 2) reviewed
+with the result; (2) CPU weight comparison of `K0X` / `K0Xb` at step 2,000 with `K0L` / `K0Lb`, then the
+step-2,000 panels if they differ; (3) `A0` by rule 4 of section 16, then `A0B0` if admitted; (4) the keeper's
+watched handoff; (5) the Track C experiment chosen with the review now running, pre-registered before it is queued.
+**Still owed (CPU)**: stage-1 telemetry of revision 6 (30.4 item 8); alignment coverage and common-sample
+comparisons (31.4 item 5); the 419-finding ledger installation; the EOS and architecture reviews reconciled point
+by point (`reviews/20261213_eos/`, `reviews/20261213_architecture/`).
 
 ## What is established today (details and numbers: `FINDINGS.md`, readout sections 28-29, the documents above)
 - **G1 as a TTS** (matched panel, same items, prompts, seeds and recogniser): at the real-speech floor on it, cs,

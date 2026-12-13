@@ -105,6 +105,15 @@ by a reconstruction (`docs/DATA_OUTCOMES.md`, "Reproducibility of the subsets").
    `reviews/<date>_.../`, not to `STATE.md`. 2. Update `FINDINGS.md` only for evidence-backed changes, with pointers.
 3. Rebuild the ledger if findings changed. 4. Commit (English, imperative, body says what and why; the configured
    git identity; no agent or vendor attribution, no co-author lines). 5. Always: say plainly what was NOT verified.
+6. **Never leave the workers without work that is ready** (rule of 13 December 2026: after a night's readouts both
+   GPUs sat idle for the rest of the night with authorised work pending — nothing blocked it, it was deferred).
+   Before ANY turn ends: check on both workers the queue (pending entries and how long they last), the queue
+   worker's expiry (8 hours from its start), the budget, and that the readout which follows the chain runs ON A
+   WORKER (a tmux chain or queue entries), not on the development machine. If a reviewed and pre-registered chain
+   exists, it is queued; if the next chain still needs its review, that review is started while the current chain
+   runs, not after it. "It is night" and "the owner may want to look first" are not reasons. A scientific,
+   licence, integrity or budget gate is never bypassed to keep a GPU busy: an idle GPU with its exact blocker
+   written in `STATE.md` is correct; an idle GPU without one is a defect of the session.
 
 ## Model family and neighbouring projects
 Product readiness and composition research are judged apart: `docs/RELEASE_POLICY.md`, `docs/MODEL_CAPABILITY.md`,
