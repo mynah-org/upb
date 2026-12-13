@@ -479,45 +479,82 @@ parents (hours, steps, passes per language; `docs/GENEALOGY_AND_RELEASE_ROADMAP.
 write NOT RECOVERABLE where they cannot be. **Not launched** until the trainer and evaluation contracts above are
 stable (trainer revision 7 pinned, EMA semantics written, the stopping metrics calibrated): three parents trained on
 a moving trainer would have to be trained again.
-## 16. Block N2: exposure and plain sequential retention (PRE-REGISTERED 2026-12-13, before any of it is queued; NOT queued until reviewed)
-Why: readout 31.4 withdrew "the gap to the twin term was exposure" until matched comparisons exist; the review of
-the track allocation asks for plain sequential retention before more work on the revision-6 objective. All four
-arms use the trainer of revision 6 as pinned (stage `R6P`), the admitted replay pool, the default Kabyle receipt,
-`--scope joint --max-replay-rows 3000 --flow-batch-multiplier 4 --seed 20261209`. Readouts on EMA AND raw weights
-only if section 14.1 reports "EMA CHANGES THE READING" for an arm of the same length; otherwise on raw weights
-(the weights of every partner below), with the weights named in each table.
-| arm | worker | recipe (difference from its partner) | partner (existing) | question |
+## 16. Block N2: the plain learning curve in two seeds and a fully plain sequential chain (PRE-REGISTERED 2026-12-13; version 2, after two independent reviews; nothing of it had run)
+Version 1 of this section (commit `0ec0c07`: arms `AB0`, `K0X`, `K0W`, `T6L`) was reviewed before anything was
+queued and NOT run: both reviewers refused it (`reviews/20261213_n2/`: a plain second stage from a twin-trained
+parent does not test plain retention; `T6L` was neither equal exposure nor outside the revision-6 moratorium;
+three rules needed more joint zˤ tokens than real speech reads; the readouts were on raw weights against section
+14.1). This version replaces it.
+**Arms** — all plain (`--twin-weight 0`), trainer of revision 6 as pinned (stage `R6P`), from the anchor's EMA
+unless stated, every option that the partners recorded pinned in the specification
+(`reviews/20261213_n2/specs/`): `--scope joint --max-donor-rows 3000 --max-replay-rows 3000
+--flow-batch-multiplier 4 --parent-weights ema`, no `--replay-stratified`, learning rates, warm-up and EMA decay
+at their defaults (constant rate: `--lr-min-ratio 1.0`), as `K0` / `K0L` recorded in their `config.json`.
+| arm | worker | recipe | partner | question |
 |---|---|---|---|---|
-| `AB0` | 1 | second stage from A-only (`A`, step 1,000, raw), B's rows (`--exclude-donor-segments ðˤ,tˤ,rˤ,zˤ,sˤ`), 1,000 steps, **`--twin-weight 0`** | `AB` (revision 5, 89), `AB6n` (104), `AB6` (122); start 110 | does a PLAIN second stage forget A, and how much against the contrast arms? |
-| `K0X` | 1 | `K0L`'s recipe (3,000 Kabyle rows, plain) to **4,000 steps**, saved at 1,000 / 2,000 / 3,000 / 4,000 | `K0` (1,000), `K0L` (2,000), same seed | learning curve on the same rows: still rising, flat, or falling; stopping against steps |
-| `K0W` | 2 | `K0L`'s recipe with **every admitted Kabyle row** (`--max-donor-rows 100000`), 2,000 steps | `K0L`, `K0Lb` | unique hours against passes over the same rows |
-| `T6L` | 2 | `K0L`'s rows and 2,000 steps **with the detached twin term** (`--twin-weight 1 --twin-detach --twin-frame-frac 0.25`, default pairs) | `K0L`, `K0Lb` | at equal exposure and rows, does the twin term add acquisition, and at what cost to the plain twins? |
+| `K0X` | 2 | `K0L`'s recipe and seed (20261209) to **4,000 steps**, saved at 2,000 / 3,000 / 4,000 | `K0` (1,000), `K0L` (2,000): same seed, same worker as `K0L` | does plain supervision keep improving on the same 3,000 rows — on q, sˤ and zˤ marking, which are far under real speech — or has it reached a plateau? |
+| `K0Xb` | 1 | the same with seed 20261210 | `K0b` (1,000), `K0Lb` (2,000): same seed, same worker as `K0Lb` | the second seed of the curve: no statement about a plateau or a climb from one seed |
+| `A0` | 2 | stage 1 of a plain chain: 2,000 steps on the rows WITHOUT q, ħ, ʕ (`--exclude-donor-segments q,ħ,ʕ`: 3,443 of 9,793 rows remain, 2,649 of them hold a pharyngealised consonant, 583 hold zˤ — string counts on the manifest; the cap keeps 3,000) | `K0L` (all segments, same steps); the anchor | does a plain stage acquire the pharyngealised consonants with q and ħ never seen? |
+| `A0B0` | — | stage 2, **queued only if rule 4 admits it**: 2,000 steps from `A0`'s EMA on the rows without the pharyngealised consonants (`--exclude-donor-segments ðˤ,tˤ,rˤ,zˤ,sˤ --allow-existing-language`), saved at 1,000 / 2,000 | `A0` (its own start) | plain sequential retention: is what `A0` acquired kept through a plain second stage that teaches q? |
 
-Panels: zˤ, sˤ, ħ, full q, parent languages for the final checkpoint of each arm; zˤ and full q at each saved step
-of `K0X`. Estimate 9 GPU-hours (training 3.2, generation 5.8) under the ceiling of 140.
-**Rules** (thresholds of sections 13 and 13.1 and of `docs/OBJECTIVE_R6.md` section 5, unchanged; joint verdicts by
-the gated tool; one seed each, so every statement is "one seed"):
-1. `AB0`, retention: joint zˤ ≥ 100 RETAINED, 24-99 PARTIAL, ≤ 23 FORGOTTEN — counted only if the second stage
-   happened (q judged q ≥ 0.32 on the full panel, plain h ≥ 12 of 31). A difference under 18 joint tokens to a
-   partner decides nothing at one seed.
-2. `K0X`, curve: the 2,000-step save is the same recipe and seed as `K0L` — joint zˤ within 18 of 108, or the
-   run-to-run noise of ONE recipe is larger than assumed and every 18-token rule of this cycle is restated.
-   "Still rising" = step 4,000 above step 2,000 by more than 18; "falling" = below by more than 18; else FLAT.
-3. `K0W`: above `K0L` and `K0Lb` BOTH by more than 18 → unique rows matter at this step count; within 18 of
-   either → not shown.
-4. `T6L` against `K0L` / `K0Lb` (the exposure question): the twin term ADDS acquisition only if joint zˤ exceeds
-   both by more than 18 OR d' on the full q panel exceeds both (1.89, 1.69) by more than 0.5, WITH plain k judged
-   q ≤ 4 of 73 and plain k decoded k ≥ 45; if the twin rules fail, the arm is reported as acquiring at the twins'
-   cost, as `B6d`. Inside those margins: "at equal exposure the twin term adds nothing measurable (one seed)" —
-   which supports, and does not prove, the exposure reading.
-5. Stopping and parent languages as section 13.1 rule 4, reported for every arm; a regression is reported, it does
-   not stop the block.
-**Predictions.** (i) `AB0` PARTIAL: 70-99 joint zˤ, below `AB6n`; second stage happens with q under 0.5.
-(ii) `K0X`: step 2,000 within 18 of `K0L`; step 4,000 FLAT or rising by less than 25; generations at the cap do
-not fall with steps. (iii) `K0W` within 18 of `K0L`. (iv) `T6L`: joint zˤ within 18 of `K0L`; q judged q higher
-(above 0.6) with plain k judged q above 4 — acquisition at the twins' cost, d' not above 2.4.
-**What does not follow.** No recipe decision, no promotion; `AB0` says nothing about a chained generation; the
-targeted-draw arm of readout 31.4 (the twin arm's draws without its loss) needs a trainer option and is not here.
+Not in this block, with the reason: `K0W` (every admitted Kabyle row: the manifest has 9,793 rows and the cap
+takes the first 3,000 in SHA-256 order of the file name — a pseudo-random subset, not a head; so the contrast is
+real, 0.8 passes against 2.7) waits for the curve: it is run at the step count where repetition binds, if one
+does. The twin-term arm at 2,000 steps and the plain arm with the twin arm's targeted draws (readout 31.4: M1,
+M2) stay owed together — M1 alone cannot separate the loss from its extra draws, and M2 needs a trainer option
+(revision 7). `AB0` (a plain second stage from the twin-trained `A`) is dropped.
+**Weights and panels.** Readouts on **EMA** weights (section 14.1 (e); the partners' EMA readouts are made by the
+diagnostic of 14.1: `K0-EMA`, `K0b-EMA`, `K0L-EMA`, `K0Lb-EMA`, `G1-EMA`), through the step of 14.1, evaluator
+revision pinned. Final checkpoints (`K0X` / `K0Xb` at 4,000, `A0`, `A0B0` at 2,000): zˤ, sˤ, ħ, full q,
+parent languages. Intermediate saves (3,000; `A0B0` at 1,000): zˤ, full q, parent languages. Step 2,000 of the
+curve arms: a CPU comparison of the weights with `K0L` / `K0Lb` first (same recipe, seed and worker; the step
+count enters neither the learning rate, which is constant, nor the EMA decay, nor the draws); bitwise equal → the
+partner's panels ARE step 2,000 and nothing is generated; not equal → the largest absolute and relative
+differences are reported and step 2,000 is generated like step 3,000. Raw generations are added only where 14.1
+reports "EMA CHANGES THE READING" for the partner. Estimate: training 1.7 GPU-hours (`K0X`, `K0Xb` 0.66 each
+by `K0L`'s measured time, `A0` 0.33), generation 4.5, `A0B0` with its panels 1.8: 8 of the 48 that remain.
+**Metrics** (every one with real speech beside it; never joint zˤ alone, which `K0L` already reads at 108 of the
+121 real speech reads): **q recall** on the full panel (434 tokens; real speech 0.965) and **J = q recall − plain k
+judged q** (73 tokens; bounded, defined at zero false alarms — d' is reported, not used in a rule: one plain-k
+token moves it by 0.3); **sˤ joint** (57; real 39); **zˤ marked** and **joint** (150; real 139, 121); plain twins
+(k judged q ≤ 4 of 73; plain k decoded k and plain z, h beside real speech with intervals, as the amendment of
+13.1); generations at the frame cap, summed over the parent languages (188) and per Kabyle panel; alignment
+coverage and the tokens missing from one side of every paired test.
+**Rules.** Every comparison between two readouts of the same panel is PAIRED on the same tokens
+(`experiments/nc1/paired_weights.py`: discordant counts, exact McNemar); joint verdicts by the gated tool with
+the plan `experiments/nc1/plan_n2.json` (coverage ≥ 0.9; plain z judged marked ≤ 5 of 24, the anchor's own
+level; plain z decoded z ≥ 20 of 24, the bar of section 13.1) — a gated `TWIN_DAMAGED` or `INCONCLUSIVE`
+overrides any count below.
+1. **Curve, per metric, steps 2,000 → 4,000**: CLIMBING if BOTH seeds move up, each with p < 0.05, or pooled
+   p < 0.01 with the same sign in both; FALLING the same downwards; otherwise NOT SHOWN (a plateau is NOT
+   concluded from "not shown": it is stated only for a metric whose pooled 95 % interval of the change, by the
+   paired bootstrap over items, lies inside ± 0.05 of recall or ± 8 tokens). Step 3,000 is reported between them.
+2. **Consequence for section 14 (when a contrast term may re-enter Track S)**: its first condition — "plain
+   supervision fails or plateaus" — is MET for q only if q recall is not CLIMBING and stays under 0.80 at 4,000
+   steps in both seeds; it is NOT met if q is CLIMBING. Either way nothing re-enters on this block alone (the
+   other two conditions are untested).
+3. **Stopping against steps**: parent-language generations at the cap at 2,000 / 3,000 / 4,000 per seed; "worse
+   with steps" only if 4,000 exceeds 2,000 by more than 5 in both seeds; the paired sign test per sentence beside it.
+4. **`A0`, and the admission of `A0B0`**: by the gated tool, joint zˤ ≥ 100 ACQUIRED, 24-99 PARTIAL, ≤ 23 NOT
+   ACQUIRED. `A0B0` is queued only if `A0` reads joint zˤ ≥ 86 with the twin gates OK and coverage met (below
+   that there is too little to retain: reported, the chain stops). Reported for `A0`: q recall and plain k (q
+   was never seen: the level of an arm without q), plain h.
+5. **`A0B0`, retention**: counted only if stage 2 happened — q recall ≥ 0.32 AND above `A0`'s on the paired
+   tokens with p < 0.01 AND plain k judged q ≤ 4 of 73. Then, on the zˤ tokens paired with `A0`: **RETAINED** if
+   the joint outcome shows no loss (p ≥ 0.05) and the count is within 13 of `A0`'s; **PARTLY FORGOTTEN** if the
+   loss has p < 0.05; in between NOT SHOWN. The absolute bar (≥ 100) is reported beside it, not used. ħ has no
+   supported evaluator: plain h is a twin reading only.
+6. One seed for the chain: every statement about it is "one seed"; a second seed is queued only by a new entry here.
+**Predictions** (bands disjoint from their alternatives): (i) q recall CLIMBING, by at least 0.05 in each seed;
+(ii) sˤ joint up by at least 3 in each seed but not CLIMBING by rule 1 (57 tokens); (iii) zˤ joint NOT SHOWN,
+within 13 of the 2,000-step value in each seed; (iv) plain k judged q ≤ 4 of 73 at 4,000 in both seeds;
+(v) stopping NOT worse with steps by rule 3; (vi) the 2,000-step weights are NOT bitwise equal to `K0L` /
+`K0Lb` (GPU kernels are not deterministic) but the panels of step 2,000 are within the paired noise of the
+partner's (no McNemar p < 0.05); (vii) `A0`: joint zˤ 86-118, admitted; q recall under 0.15; (viii) `A0B0`:
+stage 2 happens (q recall ≥ 0.40) and zˤ is PARTLY FORGOTTEN (a loss of at least 12 joint tokens).
+**What does not follow.** No recipe decision and no promotion; no "exposure explains the gap" (M1 and M2 are not
+run); nothing about more rows (`K0W`), about a consolidated run, or about revision 6; a plateau on 3,000 rows is
+not a plateau of plain supervision; "RETAINED" in one seed with 150 tokens is not rehearsal-free continual
+learning; no stopping claim beyond the frame cap on these panels.
 **Stopping rule of the block:** a failed gate, launcher refusal or budget refusal stops that arm only; nothing is
 re-queued with changed options without a new entry in this section.
-

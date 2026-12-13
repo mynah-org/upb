@@ -1,0 +1,87 @@
+{
+ "note": "Block N2 (docs/SUPERVISED_TRACK.md section 16, version 2). One joint capability: the pharyngealised z. Gates: coverage 0.9; plain z judged marked at most 5 of 24 (the anchor's own level on this panel); plain z decoded z at least 20 of 24 (the bar of section 13.1). Control arm: B (trained Kabyle rows without the pharyngealised consonants).",
+ "capabilities": {
+  "A": {
+   "table": "zx",
+   "contrast": "zˤ|z",
+   "kind": "joint",
+   "acquired_min": 100,
+   "spread": 18,
+   "coverage_min": 0.9,
+   "twin_false_alarm_max": 0.2084,
+   "twin_preserved_min": 0.8333,
+   "absent_arm": "B"
+  }
+ },
+ "arms": {
+  "G1-RAW": {},
+  "G1-EMA": {},
+  "K0-EMA": {
+   "has": [
+    "A"
+   ]
+  },
+  "K0b-EMA": {
+   "has": [
+    "A"
+   ]
+  },
+  "K0L-EMA": {
+   "has": [
+    "A"
+   ]
+  },
+  "K0Lb-EMA": {
+   "has": [
+    "A"
+   ]
+  },
+  "K0X2k-EMA": {
+   "has": [
+    "A"
+   ]
+  },
+  "K0X3k-EMA": {
+   "has": [
+    "A"
+   ]
+  },
+  "K0X4k-EMA": {
+   "has": [
+    "A"
+   ]
+  },
+  "K0Xb2k-EMA": {
+   "has": [
+    "A"
+   ]
+  },
+  "K0Xb3k-EMA": {
+   "has": [
+    "A"
+   ]
+  },
+  "K0Xb4k-EMA": {
+   "has": [
+    "A"
+   ]
+  },
+  "A0-EMA": {
+   "has": [
+    "A"
+   ]
+  },
+  "A0B01k-EMA": {
+   "has": [
+    "A"
+   ],
+   "retains": "A"
+  },
+  "A0B0-EMA": {
+   "has": [
+    "A"
+   ],
+   "retains": "A"
+  }
+ }
+}
