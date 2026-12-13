@@ -1,6 +1,39 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-13 09:25 UTC (clock of the workers). **Both workers run queued work; read "RESUME HERE" first.**
+Last update: 2026-12-13 12:20 UTC (clock of the workers). **Both workers run queued work; read "UPDATE 12:20" then "RESUME HERE".**
+
+## UPDATE 12:20 UTC, 13 December (supersedes the queue table and the release status below where they differ)
+**Independent review received and reconciled, first pass**: `reviews/20261213_astra_63_upb_review/` (`REPORT.md`
+unchanged; `RECONCILIATION.md`: every finding with class, evidence, affected runs, fix, tests, deployment).
+- **The French curve had FAILED at dispatch** (11:58 UTC; literal `$HOME` in the donor variables of the
+  specification — my error, found by the review; it failed closed in 2 s, nothing was produced; worker 1 idle for
+  10 minutes). Re-rendered with absolute paths and re-queued as `SA-f2r1-*` (same design, section 17):
+  `SA-f2r1-FX3-TRAIN` RUNNING since 12:08 UTC. The old `SA-f2-*` entries stay FAILED / BLOCKED as history.
+- **Budget, verified live at 12:06 UTC: 94.5 of 140 GPU-hours used** (all three histories read). The budget
+  wrapper's fail-open paths are fixed on `main` (`47bf5ba`) and **NOT yet on the workers** (deployed: `3068d54`).
+  Rule until deployed, and always with less than 5 h of headroom: admit on one worker at a time after a live read.
+- **Every new specification is rendered on its worker and its first entry watched** before the session moves on.
+- Fixed on `main` today from the review: `$HOME` in environment values (tests), budget fail-closed (tests),
+  stop-trace accounting (G1's replay numbers re-run: unchanged), `A0b-EMA` in the N2 plan (test), a wrong sentence
+  in `FINDINGS.md`. In STIT (local commit `33b7816` on the pinned branch, not pushed, not installed): the paired
+  bound on units and the attempted-population bound.
+- **Owed, in order** (details in the reconciliation): expected rosters and missingness bounds for the scorer and
+  the verdict tool; identity fixtures for third sounds and deletions; the French readout (the generic readout chain
+  does not read French panels: use the pattern of `readout_ema.sh` lines 59-69 when `FX3` / `FX3b` generations
+  exist); trainer invariants (resume, empty pool, non-finite gradients) as one reviewed revision with rev7's
+  remaining items; the receipt boundary; multi-language donor admission before any G2. **Experimental arms are
+  never resumed until the resume invariants exist** (no historical arm was: queue scan on both workers).
+- Queues at 12:15 UTC: worker 1 — `f2r1` (20 entries; two 4,000-step French trainings of about 64 min each plus 18
+  generations: about 3.5 h); worker 2 — `c1b` (`PXZS3` finishing, `PXZS4` after it: about 1.5 h). **Worker 2 has
+  NO reviewed work after about 14:00 UTC**: the next Track C block depends on C1's four-seed reading.
+- Readout chains on worker 1 (tmux, CPU): `upb-ema-readout`, `upb-n2-readout`, `upb-c1-readout` (scoring),
+  `upb-c1b-readout` (started 12:15, waits for `PXZS3` / `PXZS4`). A0b's panels need a readout with the corrected
+  plan (after deployment).
+- Keeper: still dry run on both; queue workers end about 14:53 UTC — **watched activation at that boundary, and
+  deployment of `main` with the test suite at the same idle moment.**
+- Release candidate: unchanged since 09:27 UTC (39 files staged, `SHA256SUMS` `4d844c2b…569e`, nothing uploaded).
+  Owner deliverables in the owner's download folder: the listening pack (ZIP, 83 files, verified) and the
+  scientific report of 13 December (PDF; pages 1-6 checked visually, the rest not yet).
 
 ## RESUME HERE — state persisted at 09:25 UTC on 13 December, before a session limit (verified on the workers, not from memory)
 **Owner's priorities for the rest of Sunday and the night (restated 13 December):** (1) finish the raw / EMA
