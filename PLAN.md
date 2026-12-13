@@ -11,6 +11,46 @@ from entries the execution audit says are VERIFIED; a failed gate is never weake
 second, labelled verdict); budget — hard cap 180 GPU-hours, soft cap 140 (`STATE.md`, "Budget rule"); G1 is an
 immutable anchor; nothing is uploaded without the owner's approval.
 
+## 0. The problem that may not be replaced (owner, 13 December 2026 — this section governs every other section, every branch table and every agent)
+**The scientific objective of UPB**: ONE universal backbone that learns SHARED, CONTROLLABLE and COMPOSITIONAL
+phonetic representations from a SMALL number of languages chosen for phonetic representativeness, and that
+generalises to unseen languages, unseen phones, unseen combinations of features and unseen phonotactic contexts —
+with as little data, compute and language-specific fine-tuning as possible.
+**What may be questioned freely**: the implementation, the training recipe, the representations, the architecture
+(encoder, lanes, conditioning, stopping, averaging, the foundation).
+**What may not be done**: replace the problem by an easier one. Concretely:
+1. **Not a destination**: a many-language model with a phonetic encoder on top (the Mixed23 / `upb-23` line), or
+   any system whose answer to a new language is "train on that language". Those lines are COMPARATIVE REFERENCES
+   only — they give ceilings and baselines, never the next architecture.
+2. **Per-language adapters and per-language fine-tuning are baselines or fallbacks**, never the research result.
+3. **Coverage is not generalisation.** That an unseen language's symbols were seen in training (inventory
+   coverage) says nothing by itself about whether the model REALISES them acoustically in a new language, in new
+   contexts, for a new speaker. Coverage statistics are an instrument for CHOOSING training languages and for
+   stratifying tests; they are never evidence of capability and never a substitute for composition.
+4. **A local metric never outranks the objective — and two things are kept apart.** A change that improves a
+   panel number without improving any held-out measure below is NOT AN ADVANCE towards the objective; it is not
+   thereby a scientific regression. It is reported as "local gain, no held-out benefit" and may still be useful
+   (a release, a baseline, a diagnostic). A REGRESSION is a loss on a held-out measure, on retention or on one of
+   the four verdicts of 9.4. Every block states which held-out measure it serves.
+5. **A negative result narrows the mechanism, not the goal.** If one implementation of composition fails (a lane,
+   a loss, an encoder), the conclusion is "this mechanism does not do it" and the next step is another mechanism
+   for the same goal — not the retirement of the goal. Only the owner can change the goal.
+6. **Preserving the objective does not protect any hypothesis from falsification.** The lanes, the hybrid
+   encoder, feature composition as currently implemented, the selection idea and every claim in this plan stand
+   or fall by their tests; a refuted hypothesis is recorded as refuted.
+**First scientific priority (owner, 13 December): is the per-symbol embedding a shortcut around the articulatory
+features?** If the model can identify a phone by its own row it need not use the features at all, and nothing
+compositional or controllable follows. The test is CAUSAL CONTROL OF SINGLE FEATURES (G-ctl; 11.4): flip one
+feature value of one segment at the input, with the symbol row held fixed and with it removed, and measure
+acoustically whether that property — and only that — changes. This is a central verification of UPB, applied to
+G1 and the flat parent first (generation only) and to every later representation variant.
+**The measures that count (held-out by construction; each reported separately, never aggregated — see 9.4):**
+(G-lang) unseen language from seen phones, another speaker's prompt; (G-phone) phones held out of training whose
+feature values are all seen; (G-feat) a held-out feature value, where a claim is made at all; (G-ctx) seen phones
+in phonotactic contexts absent from training; (G-ctl) causal control — changing one feature of the input changes
+that property of the output and nothing else; (G-cost) hours, steps and languages needed. Retention of what was
+learned is a constraint on every one of them.
+
 ## 1. Where the two tracks stand (13 December, evening)
 **Track S — supervised evolution.** From the anchor G1 (seven languages), plain supervised continuation with a fixed
 replay pool acquires Kabyle sounds that are in the data: the emphatic zˤ reaches the level of real recordings at
@@ -37,7 +77,7 @@ composed. Whether this needs the hybrid encoder, and whether it is a property of
 | S4 | The averaged weights are the right ones to fork from and to ship | in the anchor: same error, far better stopping (10 against 34 of 188) | in 2,000-step continuations the direction reverses and differs between seeds (`K0L` loses 22 joint tokens and plain-k twins, `K0Lb` gains 9; stopping 20 against 9) | raw panels of the curve at 3,000 / 4,000 (14.2d); module mixes and interpolation (14.2, 14.2b); if still mixed: a fork ablation (not designed) |
 | S5 | The late stop is a property of the stop head's training, not of the decoding threshold | the stop logit stays far under the threshold after speech ends; the stop frame follows the noise seed (32 % shared frames; earlier models 5-13 %); every lower threshold trades caps for cuts | the end-of-speech estimate is uncalibrated; the offline screen saw only two seeds | block ST1 version 2 (calibration with an independent end-of-speech reference, new seeds); then a training-side block if it fails |
 | S6 | A capability acquired in one plain stage survives a second plain stage that teaches another | with the twin term: partial (110 → 89 / 85); corrected objective, one seed: better | nothing with the fully plain objective yet | `A0B0`, `A0bB0` (rule 5 of section 16) |
-| C1 | Plain supervision composes a held-out modifier + base pair on the hybrid parent | FOUR seeds (read 13 December): zˤ joint 70 / 81 / 71 / 86 of 150 with the base kept and unmarked twins, lane effect 88-113, sˤ joint 19-24; outcome A under the amended gate; the two seeds specified before being opened pass every REGISTERED gate and outcome A's thresholds | the registered four-seed verdict stays NOT READABLE (one seed, one twin gate set above the parent); exploratory decode; the probe marks a quarter of the tokens on the parent; above strength 1 the base is lost in every seed; the sweep's entries cannot be audited | calibrated identity re-scoring of the existing audio (next, CPU); then the matrix of 3.5 |
+| C1 | Plain supervision composes a held-out modifier + base pair on the hybrid parent | FOUR seeds (read 13 December): zˤ joint 70 / 81 / 71 / 86 of 150 with the base kept and unmarked twins, lane effect 88-113, sˤ joint 19-24; outcome A's thresholds met under the amended gate, PROVISIONAL (three audit items owed); the pair queued before the first readout passes every registered gate — a replication check, not a confirmatory verdict | the registered four-seed verdict stays NOT READABLE (one seed, one twin gate set above the parent); exploratory decode; the probe marks a quarter of the tokens on the parent; above strength 1 the base is lost in every seed; the sweep's entries cannot be audited | the owed audit items (paired twin tables against the parent, the parent's plain-k count, an auditable strength-0 run); calibrated identity re-scoring (CPU); the plain-z injection on existing checkpoints (generation only: is the vector sufficient outside the emphatic's contexts?); then the matrix of 3.5 |
 | C2 | That composition needs the hybrid encoder | twin-term evidence: flat 7 / 26 / 17 joint against hybrid 80 / 25 / 65 | never tested with plain supervision; one parent per architecture; recipe tuned on the hybrid parent | block C1-F, four flat seeds |
 | C3 | It is a property of the architecture, not of one parent | parent 2 marked and kept the base once with the twin term (90 of 150) | one parent in every plain result | block C1-P2 (two seeds from the second hybrid parent) |
 | C4 | Composition is limited to the modifier lane: a new PLACE is not composed | held-out q: 0.05 against 0.78 when seen, realised as k (one parent, one seed, twin term) | no plain-supervision test; no flat control | not scheduled; design after C1 is settled |
@@ -114,3 +154,530 @@ readout: it needs 1-7.
   the soft cap is stated to the owner in the pre-registration.
 After each readout: update the row of section 2 it touches (for / against), follow the tree of section 3, record
 the result in `FINDINGS.md`, and only then write the next pre-registration.
+
+## 6. Critical review of the direction (13 December; the coordinator's own assessment, put to an independent reviewer — its dispositions will be added here)
+The question is not how to improve the current experiments but whether they explore the right space. Each point:
+the assumption, why it may be wrong, the cheapest test, what would change.
+
+**6.1 The stopping weakness is probably a DATA regression, not a property of the model (new evidence, 13 December).**
+`docs/EOS_PLAYBOOK.md` already records, from the earlier model line: "training targets carry untrimmed silence (data
+contract) … fix the data: `UPB_TRIM_SILENCE=0.10,0.15`". Neither the anchor's configuration nor any arm's records a
+trim, and the standalone environment does not set it. MEASURED today on a random sample of the anchor's training
+targets (STIT, 60 rows per language): trailing non-speech mean 0.32 s (hi) to 1.16 s (yo), 90th percentile up to
+2.8 s, maximum 8.1 s; Kabyle donor 0.63 s trailing and 0.56 s leading; French 0.47 / 0.47. The language with the
+longest training tails (Yoruba) is the one that does not stop (7 of 24 at the cap); the one with the shortest
+(Hindi) has the shortest generated tail. A tail whose length cannot be predicted from the text makes the stop time
+a random variable — which is what "the stop frame follows the seed" describes. HYPOTHESIS S5b: G1 reproduces the
+tails it was trained on; the remedy is the data contract, not a threshold and not a new loss. Test: block ST2
+(`docs/SUPERVISED_TRACK.md` section 19): the 2,000-step Kabyle recipe with trimmed targets against its existing
+untrimmed partners. If it holds: every later training is trimmed; a replay-only trimmed continuation of G1 becomes
+a candidate "stop repair" for the next preview; block ST1 (threshold calibration) loses most of its interest.
+**6.2 "Composition" as tested may be the easy case.** The modifier that is composed (pharyngealisation) is present
+in training on OTHER consonants and is realised largely on the neighbouring vowels; the probe judges a mark "at
+the expected position" and the base consonant barely has to change. The one test in the core lane (a held-out
+place, q) failed. The result of block C1 may therefore be "a spreading, prosody-like feature transfers to a new
+host" — real, but not evidence that the encoder composes arbitrary feature combinations. Cheapest tests: (a) on the
+existing C1 audio, where the probe's evidence sits (consonant frames or adjacent vowels: the probe's per-frame
+output); (b) a held-out CORE-lane combination with plain supervision (a voicing or manner cell that the other
+languages cover), which is the experiment that would actually bear the claim. If (b) fails like q did: the claim
+becomes "modifiers transfer", and the product story must not promise unseen phones.
+**6.3 Zero-shot LANGUAGES are the composition test that matters for the product, and it is nearly free.** A
+language never trained, written in phones the model has seen, is recombination at the scale of whole utterances.
+The panel already holds one such row (Kinyarwanda: error 0.35 against a recogniser floor of 0.48 — uncalibrated,
+so undecided). Languages with IPA on the workers and a recogniser that is calibrated for them (German, Spanish;
+Korean, Turkish, Amharic in the clean pool) can be synthesised with G1 in minutes, with no training: error
+against the real-speech floor per language, and per-phone errors split into "phone seen in training" and "phone
+not seen". This measures what "universal" means today and tells Track C which combinations fail in practice.
+**6.4 Incremental acquisition may be a false economy at this scale.** The anchor itself cost 8,000 steps (about 80
+minutes) on 11,412 rows. A continuation of 4,000 steps costs half of that and brings forgetting (Swahili), a
+raw / EMA puzzle and a stop regression. Retraining the anchor's recipe from the foundation on the union (seven
+languages + Kabyle + French) costs about as much as two continuation experiments and has no forgetting question.
+Continuation is needed only when the old data are unavailable or the pool is too large to retrain — neither is
+true now. Test (about 2 GPU-hours, one seed first): the union retrain against the best continuation, on the same
+panels. If the retrain is at least as good: generations are RETRAINS, and Track S's subject becomes data dose and
+selection, not replay.
+**6.5 The averaged weights' lag is probably the "raw against EMA" puzzle.** With a decay of 0.999 the average spans
+about a thousand steps: at step 2,000 of a continuation the EMA is roughly the model of step 1,000-1,500 (and
+`K0L`'s EMA joint count, 86, equals `K0`'s raw count at 1,000 steps, 85), while in the 8,000-step anchor the lag is
+harmless. If so, there is no deep question: short continuations need a faster average or the raw weights, and the
+3,000 / 4,000-step raw panels (14.2d) should show the gap closing.
+**6.6 One recogniser, twelve sentences, no listener.** Every retention number rests on 12 sentences per language
+(the Swahili finding on 24 generations), every identity number on one probe and a greedy decode, and nothing has
+been heard by a person. Cheap repairs: a larger parent panel (generation minutes; a new panel version, the old one
+kept), a second phone recogniser of another family as a cross-check, and a short ABX by the owner or a native
+speaker on the contrasts that carry the claims (emphatic against plain; Swahili before and after).
+**6.7 Evaluation uses the speaker's own voice as the prompt.** Real use is another voice; cross-voice access to
+acquired sounds looked partial and was left INCONCLUSIVE. A default cross-speaker prompt condition on every panel
+costs nothing but generation time and removes a flattering assumption.
+**6.8 Tone and length.** Yoruba's tone is "not evaluated at all" and there is no measure of quantity contrasts; for
+African and many other target languages these are not details. Without a measure, the claim "supports language X"
+cannot be made for a tonal language whatever the phone error says.
+**Order suggested** (information per GPU-hour): 6.1 (block ST2, about 1 h) → 6.3 (zero-shot languages, minutes) →
+6.5 (read with 14.2d, already queued) → 6.6 panel enlargement (minutes) → 6.4 (union retrain, 2 h, one seed) →
+6.2 (b) after the C1 matrix. None replaces the queued work; all are pre-registered and reviewed before they run.
+
+### 6.9 The independent challenge of this section (13 December; `reviews/20261213_direction/`) — dispositions
+| point | reviewer | disposition |
+|---|---|---|
+| 6.1 stop = data regression | PARTLY | ACCEPTED. The untrimmed tails are a real data-contract defect, but they cannot be the whole cause: on the SAME data the anchor's raw weights reach the cap 34 times against 10 for the EMA; continuations on donors with SHORTER tails made parent stopping worse; and a stop frame shared across DIFFERENT texts is not what faithful reproduction of per-utterance tails predicts. S5b is downgraded to "a contributing cause"; the competing cause is the stop head's instability on self-generated states (exposure bias), which trimming would shorten on average without removing the runaway cases. |
+| block ST2 | DO NOT QUEUE as written | ACCEPTED; not queued (`docs/SUPERVISED_TRACK.md` 19, status line). Its positive rule could pass with more caps, it measured tails only after a normal stop (censoring), the proof of the trim could be met by the LEADING trim alone and said nothing about the replay pool, the guards were blind to a cut final voiceless stop, and its null refuted nothing. |
+| 6.2 the easy case | AGREE, with a correction | ACCEPTED: q is not a composition test either — no other uvular is in training, so it tests EXTRAPOLATION to an unseen feature value. A valid core-lane test holds out a cell whose place, manner and voicing are each seen elsewhere (e.g. ʒ or g), with no leakage through allophones. Hypothesis rows S1 / C4 are to be read with this. |
+| 6.3 zero-shot languages | PARTLY | ACCEPTED: seen phones in a new language test phonotactic generalisation, not feature composition — still the product's reality check. The Kinyarwanda row (synthetic error BELOW the real-speech floor) shows the comparison to a floor is not trustworthy there; zero-shot results need a human spot check. |
+| 6.4 false economy | AGREE | The fair comparison is written down: same data contract, matched total compute (anchor 8k + continuation 3-4k against a union retrain at 8k and at 11-12k), matched language sampling, two seeds, cross-speaker panel. |
+| 6.5 EMA lag | DISAGREE | ACCEPTED: lag alone explains neither the sign flip between two seeds of one recipe nor the EMA's ADVANTAGE in the converged anchor. The average does two things — it lags (bad for a short acquisition) and it removes the variance of un-annealed updates (good for stopping). Consequence: "use raw weights for short continuations" is withdrawn; the candidate fix is in the recipe (learning-rate decay to near zero, EMA warm-up), tested with the from-scratch arms below. |
+| 6.6-6.8 | AGREE | owner ABX is only a check for gross artefacts; contrasts need native or trained listeners; 50 sentences per language and a second recogniser family. |
+
+**What neither the plan nor the critique had considered (reviewer's part C; all five accepted as open assumptions):**
+(1) **the codec's ceiling** — if the audio codec blurs a weak uvular release, no recipe brings q to the real-speech rate: pass REAL q / zˤ / sˤ / Yoruba audio through the codec round trip and score it with the same probe (minutes); (2) **the feature schema and the transcriptions** — one IPA symbol with different realisations in two languages (Kabyle and Swahili share symbols) may explain the Swahili loss better than replay size: Swahili per-phone confusions split by "phone shared with Kabyle", and a manual audit of 30 text → IPA → features rows; (3) **corpus entanglement** — language is confounded with speaker, microphone and corpus (Kabyle and Swahili are both Common Voice): speakers per language, signal-to-noise, counts of clean q / zˤ / sˤ tokens; (4) **the implicit stop head itself** — strong flow-matching systems predict durations explicitly, which makes caps impossible by construction: forensics of every cap (did the text finish? is the shared frame an absolute index or an offset after speech end?); (5) **per-language adapters** on a frozen backbone: zero forgetting by construction, absent from the plan; one or two GPU-hours for Kabyle and French against full fine-tuning.
+
+**Revised order (replaces the order at the end of 6.8; the queued blocks finish and are read, nothing new is queued from Track S's replay line until step 2 is decided):**
+1. **No training (CPU and generation minutes): measurement, ceilings, forensics.** Codec round trip on real hard sounds; cap forensics on existing audio; dry run of the trim on 50 donor and 50 replay clips with the final phone checked (voiceless stops first); Swahili confusions; corpus audit; panel version 2 (50 sentences per language, cross-speaker prompt, unconditional stop measures, edge-phone deletion); zero-shot languages with a human spot check. Each is a STIT capability or a use of one, not a new script.
+2. **The refuting test of the stop (about 10 GPU-hours, pre-registration owed):** the seven-language anchor from the foundation, two seeds × three arms — untrimmed; trimmed (margins from step 1, the variable RECORDED in the configuration, trimmed seconds logged per role and per edge); trimmed + learning-rate decay + EMA warm-up — raw and EMA on panel 2. If caps and seed-shared frames persist in the third arm, the data hypothesis is refuted and the work moves to the stop head (explicit duration).
+3. **Union retrain against continuation against adapters** (about 12 GPU-hours) on step 2's contract: decides Track S's method.
+4. **Track C's deciding test**: hybrid against flat on the held-out pair (queued: C1-F) AND on a true core-lane cell (new); where the probe fires (CPU) first.
+5. Data curation for hard sounds and a blinded listening gate before G2.
+Steps 2-5 together are about 40 GPU-hours: they fit inside the hard cap only if the replay line (R1 follow-ups, further sequential chains, twin-term follow-ups) stops being extended — which is this review's recommendation to the owner.
+
+### 6.10 Checks run on 13 December after the challenge (CPU, existing artefacts; scripts in `reviews/20261213_direction/tools/`, candidates for STIT; all EXPLORATORY unless marked)
+**Averaged against raw weights — the lag explanation is REFUTED in weight space (MEASURED; one parameter in 16
+sampled; anchor at 7 saved steps, continuations `K0Xb`, `K0Xc`, `FX3`; `~/upb-runtime/audit/ema_lag*_20261213.json`
+on worker 1).** (a) The averaged model has covered 0.91-0.93 of the raw model's displacement at every saved step
+of every run; its nearest point on the saved raw path is about 180 steps behind at step 2,000 and 400 behind at
+4,000 — not "the model of 1,000 steps earlier" (section 6.5 was wrong). (b) 50-87 % of the distance between the
+averaged and the raw weights is OFF the raw path: the average is mostly a different, smoother point, not an
+earlier one. (c) The raw model's displacement grows like the square root of the steps (anchor: 1.4, 2.2, 3.3,
+4.9, 7.2, 10.4 at 250 … 8,000) — the signature of a noise-driven walk; VERIFIED in the configurations: the
+learning rate is CONSTANT (`lr_min_ratio` 1.0) in the anchor and in every continuation. (d) Two seeds of one
+recipe give the same geometry to three digits, so the seed-to-seed sign flip of "raw against EMA" on the panels
+is not a difference in how far the average lags. HYPOTHESIS that replaces 6.5: raw weights sit on a noise shell
+around the average; which of the two scores better on 150 tokens is largely which random point was drawn; the
+fix is in the recipe (decay of the learning rate), and raw weights should not be read as "further along".
+Function-space check owed, no training (implementing agent, when the queued raw curve panels `n2r` are scored):
+if the acquisition counts of EMA at 3,000 / 4,000 lie between raw at 2,000 and raw at 4,000 in both seeds, lag
+still matters in function space; if EMA and raw at the same step differ by less than the seed-to-seed spread, it
+does not.
+**The trim (block ST2's manipulated variable; `docs/SUPERVISED_TRACK.md` 19, addendum).** VERIFIED by reading the
+trainer: no latent cache on disk — targets are read and encoded at every start, so the variable takes effect
+without invalidating anything, on donor, replay AND both development sets, never on prompts. MEASURED on 540
+sampled targets: with the playbook's margins the cut falls more than 0.05 s BEFORE STIT's own estimate of the end
+of speech in 97 clips (18 %), and 10 % of removed tails hold frames clearly above the noise floor against 3 % of
+removed leads. The margins are therefore NOT cleared for use.
+**Phone inventories (VERIFIED, text only; ZS1's `inventory.json`).** Of the tokens of 16 languages the anchor
+never saw, 78-100 % are segment types it was trained on; "new combinations" are at most 16 % (Amharic) and "new
+feature values" at most 16 % (Russian); two unseen languages (Zulu, Luganda) contain nothing unseen.
+
+## 7. Is the architecture the right one? (13 December; the coordinator's critique — HYPOTHESES with their tests, nothing here is a result unless marked)
+What UPB is today: an English flow-matching foundation, fully fine-tuned; text replaced by an encoder with a
+per-symbol lane, a feature lane and modifier vectors (`hybrid_v3`); a language embedding (dropped 40 % of the time
+in training, null for unknown languages); an implicit stop head; languages added by sequential continuation with
+replay; evaluation by one phone recogniser. Seven assumptions carry it. For each: the simpler alternative and the
+test that separates them.
+| # | assumption carried | why it may be wrong | simpler alternative | discriminating test (cost) | if the alternative wins |
+|---|---|---|---|---|---|
+| A1 | universality needs COMPOSITION of features | with only seven training languages, 78-100 % of an unseen language's tokens are already seen types (6.10); each language added shrinks the rest. Composition may matter for a few per cent of tokens | universality by COVERAGE: choose training languages as a set cover of segment types and feature values | text only: coverage of a large inventory database by 7 / 23 / greedy-N languages (CPU); ZS1's class C reading (queued) | the research claim narrows to "modifier transfer"; effort moves to choosing and cleaning languages |
+| A2 | the hybrid encoder (lanes, modifier vectors, twin terms) is needed | the flat control was never beaten on trained phones; twin terms gave no gated gain; above strength 1 the modifier destroys its base | flat symbol table INITIALISED from the feature vectors (a linear map), then free: composition at initialisation, no lanes | C1-F (queued) and ZS1 class C; then one anchor-recipe run of the initialised-flat encoder (about 1.5 h) | drop lanes and modifier machinery; one encoder, fewer hyper-parameters |
+| A3 | a language embedding helps | it lets the model store allophony per language, which is what transfer to an unseen language lacks; unseen languages get a condition that is only seen through dropout | no language input: phones and the voice prompt carry everything | generation only on ZS1's panel: trained languages with the null language; unseen languages with the nearest trained language (minutes) | remove it at the next retrain; "language" stops being an interface concept |
+| A4 | an implicit stop head | exposure bias on self-generated states (6.9) | explicit duration (per utterance first) | cap forensics (CPU), then the from-scratch stop test | duration predictor; caps disappear by construction |
+| A5 | full fine-tuning + sequential acquisition | forgetting, replay engineering, raw / EMA instability at a constant learning rate | periodic JOINT retrain (block JT1, `docs/SUPERVISED_TRACK.md` 21); per-language adapters between retrains | JT1 (about 6 h); one adapter arm (1-2 h) | Track S becomes data selection; continuation survives only as a fast preview |
+| A6 | an English foundation is the right start | the project's own earlier line (`upb-23`, release v0.1.0) reached 23 languages by training ONLY an encoder over a frozen multilingual backbone — less compute and no forgetting by construction; the present line gave that up for an independent backbone | encoder-only over a frozen multilingual backbone, where one may be used | reference arm: `upb-23` on ZS1's panel (those 23 languages are its TRAINING languages: a supervised ceiling, generation only, if the matched-panel tool can run it) | if the gap to that ceiling is large and the licence allows: the backbone, not the encoder, is where data should go |
+| A7 | fifteen hours of speech are enough to study these questions | seed spreads of 70-86 on one count, sign flips, a 12-sentence panel: much of what is being engineered around may be small-data noise | more data per language before more method | one dose-doubling arm inside JT1 (same steps, twice the rows of two languages) | results below a data threshold are not architectural facts; state the threshold |
+**Also unexamined**: the INPUT side of the product — the model speaks phones, users have text; for a low-resource
+language the transcription step is probably the true ceiling, and no experiment measures it (audit owed: 30 rows
+per language, text → phones → audio). And a definition of done: "universal" has no operational threshold yet.
+PROPOSED (owner to accept or change): a language counts as supported when, from automatic transcriptions and with
+ANOTHER speaker's prompt, the phone-error gap to real speech is within 0.05 on a recogniser that is valid there,
+no generation reaches the cap, and a blinded listener check of its contrastive sounds passes.
+**The smallest design that might do the job ("UPB-lite", a hypothesis to test, not a plan)**: flat symbol table
+initialised from features; no language input; joint training on a coverage-selected set with trimmed targets and a
+decaying learning rate; explicit duration; adapters for a fast preview of a new language. Every component is
+decided by one row above; none requires the others.
+
+## 8. Owner's decisions of 13 December (evening) and what they change
+1. **GO to the new direction** (`6.9` order, section 7). 2. **The replay line is FROZEN, not deleted**: block R1 and
+everything already queued finish and are read by their own rules; no new block extends replay pools, sequential
+chains or twin terms unless a result below reopens it (reopening conditions: JT1 says INTERFERENCE or MIXED with a
+joint arm no better than the chain; or the owner asks). Nothing is removed from disk or from the documents.
+3. **Up to about 40 GPU-hours are an ALLOCATION inside the 180-hour hard cap, not a consumption target**: each
+block is queued only when the evidence that precedes it in section 8.3 exists and says so. 4. **Priority now**:
+measures without training and cheap probes. 5. **Adapters**: two different things, never to be confused (8.1).
+6. **Explicit duration** must be weighed against streaming and low latency (8.2). 7. An idle GPU is acceptable;
+unreviewed work is not.
+
+### 8.1 Adapters: a per-language baseline against a shared, feature-indexed component (HYPOTHESES)
+- **L-adapter (baseline, NOT the project's goal)**: a low-rank adapter per language on a frozen backbone. Zero
+  forgetting by construction; needs data and a training run for every language; gives nothing to a language
+  without data; grows linearly with languages. Its role here is a REFERENCE: the cost and quality of the obvious
+  engineering answer, against which any universal mechanism must justify itself.
+- **F-adapter (candidate universal mechanism, in the spirit of UPB)**: shared low-rank components INDEXED BY
+  PHONETIC FEATURE VALUES (one small component per value of place, manner, voicing, secondary articulation,
+  vowel height / backness / rounding, tone when measured), applied per phone position as the sum of the components
+  of the features that phone carries, the backbone frozen or nearly so. A new language adds NO parameters; a new
+  sound is a new sum of existing components; a truly new feature value adds one component, trainable from that
+  feature's tokens in any language. This moves composition from the INPUT embedding (where the hybrid encoder puts
+  it, and where the backbone is free to ignore it) to the place where acoustic realisation is computed.
+- **What separates them (one block, to pre-register after ZS1 and JT1; about 4-6 GPU-hours)**: on frozen G1, train
+  with the same Kabyle rows (a) an L-adapter, (b) F-adapters, (c) full fine-tuning (exists: `K0Xb`). Read: Kabyle
+  acquisition; parent retention (both adapters: zero loss expected with the adapter off — verify); and the
+  discriminating reading: the held-out pair (zˤ, sˤ excluded from training, as in block C1) and ZS1's class C
+  phones of OTHER languages, with (a) necessarily switched off or mis-applied there and (b) composing. If (b) does
+  not beat (c) and the flat control on held-out combinations, feature-indexed composition has failed twice (input
+  and backbone) and the universal claim rests on coverage alone (A1).
+- Order: only after ZS1's class C reading and C1-F exist — if flat equals hybrid on new combinations AND coverage
+  is high, the F-adapter is the last architectural test of composition worth its cost, and it is run once.
+
+### 8.2 Explicit duration against streaming and low latency (ANALYSIS; nothing measured)
+What must be preserved: audio starts after the first frames (no whole-utterance pass before sound), generation is
+frame by frame, and text may arrive incrementally from a language model.
+| mechanism | first-audio latency | incremental text | removes caps | training change |
+|---|---|---|---|---|
+| implicit stop head (today) | none | yes | no (the weakness) | — |
+| utterance-level duration predicted from the whole text, then a countdown input | one small forward pass: negligible | NO — needs the full text | yes | new head + countdown conditioning; retrain |
+| per-phone durations with hard alignment (the classic non-autoregressive design) | whole text needed | NO | yes | replaces the autoregressive conditioning: a different model |
+| **progress conditioning**: the number of phones of the text given so far, and at each frame the stop head sees "phones still unspoken" from a monotonic tracker | none | yes (the count grows as text arrives; an end-of-text flag closes it) | largely (stop only when the tracker is at the end; runaway impossible beyond a margin) | small: tracker + conditioning of the stop head |
+| **rate bound at inference**: cap = phones × a per-speaker rate measured on the prompt (or a fixed generous rate) + margin; stop-head firing ignored before a minimum | none | yes | bounds the damage, does not fix the tail | NONE — inference only |
+Reading: full explicit duration is compatible with low latency but NOT with incremental text; the two last rows
+keep both properties. Order of tests: (1) cap forensics (CPU; do caps happen after the text has finished?);
+(2) the inference-only rate bound on existing checkpoints (generation minutes; measures how much of the weakness
+it removes and whether it truncates speech: a candidate default for the NEXT preview, never for the immutable
+G1); (3) only if the from-scratch stop test (6.9 step 2) leaves caps: progress conditioning. An utterance-level
+predictor is a fallback for non-streaming use only.
+
+## 9. Three further directions (owner's request, 13 December evening) — evidence, competing hypotheses, cheapest tests, decision rules, costs. No budget is added by this section.
+
+### 9.1 One common cause? Constant learning rate, raw / EMA, forgetting and the unstable stop
+**Evidence.** VERIFIED: every run, anchor included, has a constant learning rate after warm-up (`lr_min_ratio` 1.0;
+the trainer has the decay option `--lr-min-ratio`, never used). MEASURED (6.10): raw weights move like a
+noise-driven walk; the average stays at 0.91-0.93 of the displacement and mostly OFF the path; the same geometry
+in anchor and continuations and in two seeds. MEASURED earlier: the anchor's raw weights reach the cap 34 times
+against 10 for its average; two seeds of one recipe differ by 20 against 9 caps and flip the sign of raw against
+EMA on acquisition; Swahili loses 0.08 although it has the largest replay share.
+**Hypothesis N (noise shell).** At a constant rate the raw weights never settle: they sit at a noise radius around
+a smoother centre. Consequences that would then share ONE cause: (a) raw against EMA differences of random sign;
+(b) the stop decision, a low-margin, once-per-utterance event trained with weight 0.1, is the output most
+sensitive to weight noise → seed-dependent stop frames and caps; (c) part of "forgetting" is diffusion along
+directions that replay constrains weakly, not displacement by the new language.
+**Competing accounts and what each predicts differently.**
+| observation to make | N: noise shell | D: untrimmed tails | X: exposure bias of the stop head | I: interference |
+|---|---|---|---|---|
+| caps of a POST-HOC average of raw checkpoints (no training) | fall to the EMA's level | unchanged | unchanged | — |
+| caps along the line raw → EMA (weights interpolated at 0, 0.5, 1) | monotone decrease | flat | flat | — |
+| Swahili loss on RAW against EMA weights of the same checkpoint | larger on raw | equal | equal | equal |
+| Swahili loss when the anchor is merely continued without Kabyle (`JT-0`) | present | absent | absent | absent |
+| a continuation with a DECAYING rate, same seed and worker | raw ≈ EMA; fewer caps; smaller Swahili loss | no change in caps | no change in caps | Swahili loss unchanged |
+| trimmed targets, from scratch | little | caps fall | little | — |
+**Tests, cheapest first.**
+- *L0, existing tables only (CPU, implementing agent)*: for every arm that has BOTH raw and EMA panels (anchor,
+  `K0`, `K0L`, `K0Lb`, `K0s`, `FR3`, `FX3`, `PXZS1-4`, the curve arms once `n2r` is scored): caps, trailing
+  non-speech, Swahili and other calibrated languages' error, acquisition counts — raw minus EMA, per arm. Rule:
+  N is SUPPORTED AT THIS LEVEL if raw has more caps than EMA in at least 80 % of arms AND the Swahili loss is
+  larger on raw in at least 80 %; REFUTED AT THIS LEVEL if neither holds in 60 %; else open.
+- *L1, generation only (about 0.6 GPU-hours; needs a small "derive" step that writes an averaged or interpolated
+  checkpoint — the modifier-scale step is the model for it; pre-registration owed)*: anchor raw at 6,000 and
+  8,000 averaged; anchor raw → EMA at 0.5; `K0Xb` raw at 2,000 / 3,000 / 4,000 averaged; parent panel, caps and
+  tails. Rule: N SUPPORTED if the averaged-raw checkpoints' caps are within 3 of the EMA's and at least 10 below
+  raw's (anchor: 34 raw, 10 EMA); REFUTED if within 3 of raw's.
+- *L2, the only new training (about 1.3 GPU-hours; DESIGN, review owed before pre-registration)*: the 2,000-step
+  plain Kabyle recipe with `--lr-min-ratio 0.05` (cosine decay), seed 20261210 on worker 1 (partner `K0Lb`, same
+  seed, same worker, constant rate) and seed 20261209 on worker 2 (partner `K0L`). Raw and EMA parent and zˤ
+  panels. Rule: N SUPPORTED if in both seeds |raw − EMA| in caps is at most 3, caps on raw fall by at least half
+  against the partner's raw, and zˤ joint is not lower than the partner's by a paired p < 0.05; then the decaying
+  rate enters every later recipe (JT1, the from-scratch stop test — where it is already arm C). REFUTED if caps on
+  raw do not fall in either seed.
+- Run L0 first; L1 only if L0 does not refute; L2 only if L1 supports or is ambiguous. If N is supported at L1
+  the from-scratch stop test keeps its three arms but its PRIOR moves to arm C, and ST-type trim work waits.
+
+### 9.2 Training languages as a weighted set cover (EXPLORATORY computation done; world-level study owed)
+**Computed today** (text only; 23-language pool + Kabyle, up to 1,200 rows per language; a segment type counts as
+trainable in a language with at least 30 tokens; `reviews/20261213_direction/tools/set_cover.py`): for the
+languages NOT selected, the share of tokens whose type is seen.
+| selection | seen (mean) | seen (worst language) | new feature values | within-word bigrams seen |
+|---|---|---|---|---|
+| current seven (cs en hi it sw xh yo) | 0.909 | 0.763 (ru) | 0.033 | 0.756 |
+| greedy 5: pt hi yo kab ru | 0.964 | 0.911 (tr) | 0.009 | 0.778 |
+| greedy 7: + tr sn | 0.980 | 0.945 (am) | 0.007 | 0.840 |
+| greedy 10: + am de fr | 0.987 | 0.968 (xh) | 0.005 | 0.880 |
+| greedy 12: + xh nl | 0.994 | 0.975 (en) | 0.003 | 0.904 |
+Reading (EXPLORATORY): five well-chosen languages cover the others' phones better than the present seven; the
+present seven are redundant (cs, it, sw, en add little to each other); after about ten languages the returns are
+small. LIMITS, each a reason not to act on the table alone: the universe is 24 languages transcribed by one
+convention (a symbol shared by two languages is counted as the same sound — exactly the assumption M3 tests);
+clicks, tones, length, phonation beyond these languages are absent; bigrams are a weak proxy for phonotactics;
+nothing acoustic is in it; hours and corpus quality per language are ignored.
+**The fuller formulation for the implementing agent (CPU; about a day of work, no GPU).** Universe elements, each
+with a weight: (1) segment types, weighted by the number of world languages that have them (a public inventory
+database) and by token frequency where texts exist; (2) feature VALUES and (3) feature-value PAIRS within a
+segment (the combinations composition would need); (4) phonotactic classes — syllable shapes and cluster types
+over broad classes rather than raw bigrams; (5) prosodic types: tone (none / register / contour), contrastive
+length, stress type, from a typological database; (6) acoustic realisation classes where one symbol hides
+several (aspiration and voice-onset classes of stops, rhotic types) — from measurements on real speech of the
+pool (STIT), not from symbols. A language covers an element only with enough CLEAN tokens (M4's counts). Cost of a
+language: hours available under a usable licence, corpus quality, speakers. Objective: maximise weighted coverage
+of the world inventory under a budget of total hours; report the curve and the marginal language at each step,
+and the stability of the selection under bootstrap of the weights.
+**Decision use.** The set-cover result is a HYPOTHESIS about which anchor would transfer best, to be tested once:
+an anchor of the greedy seven against the present seven, same recipe, hours and steps (about 1.5 GPU-hours per
+anchor), read on the languages held out from BOTH (ZS1's method). Rule: the coverage hypothesis is SUPPORTED if
+the greedy anchor's median gap on doubly held-out languages is lower by at least 0.05 and its class-C error is not
+higher; it is run only after ZS1 shows that seen types transfer at all (T reading GOOD or PARTIAL) — if transfer
+is POOR even for seen types, coverage of types is not the bottleneck and this block is not run.
+
+### 9.3 The earlier line as an architectural baseline: `upb-23` over frozen Mixed23 (not assumed inferior)
+**What exists (VERIFIED in the registry and the genealogy record).** A phoneme backbone trained on 23 languages
+(Mixed23, published inference weights) and, over it FROZEN, feature encoders trained alone (`upb-23`, `upb-7`,
+strict-holdout variants; release v0.1.0). The present parents do not depend on it: they restart from the English
+foundation with seven languages and full fine-tuning. NOT RECOVERED in today's reading: a head-to-head of the two
+lines under one evaluator — the claim "G1 is better" has no measurement behind it in the current documents.
+**Competing hypotheses.** (B1) a frozen multilingual backbone already contains the acoustic realisations, and a
+feature encoder only has to ADDRESS them: cheaper, no forgetting, more languages — but it cannot produce a sound
+the backbone never made. (B2) full training from features lets the backbone learn feature-conditioned realisation,
+which is what composition needs — at the price of everything measured today. They differ on NEW sounds and on
+languages outside the 23, and agree elsewhere.
+**Test R23 (generation and scoring only; about 1 GPU-hour; pre-registration owed).** `upb-23` and Mixed23 itself
+(symbol input) against G1 and the flat parent, with today's evaluators, on: (1) ZS1's 23-language panel — trained
+languages of that line, so its numbers are a SUPERVISED CEILING for G1's zero-shot ones, and on G1's seven a direct
+comparison at 23 against 7 languages; (2) the Kabyle panels (q, zˤ, sˤ): zero-shot for both lines; (3) the stop
+measures of M2 (does a line trained on trimmed, contract-checked data stop cleanly?); (4) a cross-speaker prompt.
+The strict-holdout encoders of that release give a ready-made composition test on the frozen backbone.
+**Decision rules.** FROZEN LINE AHEAD if `upb-23` is at least as good as G1 on G1's own seven languages (gap within
+0.03), better on the sixteen others, and stops cleanly → the default anchor question reopens: the next anchor is
+either that backbone with a controllable encoder, or a native retrain on a set-cover selection — to be decided by
+9.2's test and the licence of the 23-language data. G1 AHEAD ON CONTROL if the frozen line cannot realise held-out
+or acquired sounds (Kabyle panels at the plain-twin level) while G1's line can → the two are complementary and
+the hybrids below are the candidates. Otherwise report the per-dimension table of 9.4 for both.
+**Hybrids worth one test each, in order of cost (HYPOTHESES).** (H1) F-adapters (8.1) on the FROZEN multilingual
+backbone: phonetic control added where realisation is computed, the backbone's coverage kept; new sound = new
+component (4-6 h). (H2) the multilingual backbone as the INITIALISATION of the present recipe in place of the
+English foundation (one anchor run, 1.5 h): tests assumption A6 directly. (H3) frozen lower layers, trainable
+upper layers plus encoder: a cheap midpoint if H2 forgets. Each is read on the same four dimensions; none is run
+before R23.
+
+### 9.4 "Supported language": four separate verdicts, never one score (PROPOSAL replacing the single definition of section 7)
+| dimension | question | measure | PASS | evidence class required |
+|---|---|---|---|---|
+| I — intelligible | is what was asked said? | phone-error gap to real speech on a recogniser VALID for the language (second recogniser family agrees), 50 sentences, another speaker's prompt | gap ≤ 0.05 and no sentence above 0.5 | automatic; UNSUPPORTED if no valid recogniser |
+| Q — natural quality | does it sound like a speaker of the language? | blinded listeners (native where possible): naturalness and accent against real recordings; an automatic quality predictor only as a regression alarm | set with the owner at the first listening round | human; never automatic alone |
+| S — stop reliability | does it end when the text ends? | over 200 generations, two seeds: at the cap; cut before the last phone; trailing non-speech (median, 95th percentile) | 0 at the cap, 0 truncated, 95th percentile of the tail ≤ 1.0 s | automatic (STIT) |
+| P — phonetic control | are the language's contrasts realised on request? | per contrast of the language (minimal pairs, tone and length included): calibrated probe valid on real speech with negative controls, plus listener ABX on a sample | each contrast ≥ 0.8 of the real-speech rate; a contrast without a valid probe is UNSUPPORTED, not passed | automatic + human sample |
+A release note states the four verdicts per language (PASS / FAIL / UNSUPPORTED / NOT MEASURED). A change that
+improves one and regresses another is a REGRESSION on that dimension and is reported as such; no weighted sum
+exists. G1 today, by this table (from existing measurements): I — PASS on cs en it sw (own-voice prompt only: so
+NOT MEASURED as defined), UNSUPPORTED on hi xh yo; Q — NOT MEASURED; S — FAIL (yo at the cap; tails); P — NOT
+MEASURED except the Kabyle probes of derived arms.
+
+## 10. Second independent review (`reviews/20261213_architecture/`) — corrections, and THE BRANCH TABLE for the next agent
+### 10.1 Corrections to sections 6.10, 7, 9.1 (accepted)
+- **The averaging schedule was misread (VERIFIED in code after the review: `upbn/train.py`, `ema_decay_at` =
+  min(decay, (1 + step) / (10 + step))).** Below about 9,000 steps the average is NOT a 1,000-step window: its
+  window is about a TENTH of the steps done (200 steps at 2,000; 800 at 8,000), and a continuation restarts the
+  ramp at step 0, discarding the parent's average at once. The constant "0.91 of the displacement" and the lag of
+  180 / 400 steps measured in 6.10 are this schedule's signature, not evidence about noise. What stands from 6.10:
+  the learning rate is constant (VERIFIED); the raw displacement grows roughly like the square root of the steps
+  (MEASURED, global norm). What is WITHDRAWN: "REFUTED in weight space", "noise shell" as a reading of those
+  numbers, and the function-space rule of 6.10's last paragraph (a paired within-seed difference may be smaller
+  than the spread between seeds and still be real).
+- **Consequences for 9.1.** Hypothesis N stays a HYPOTHESIS with three rivals the measurements cannot separate:
+  weight noise acting on a cliff-like stop decision; lag in small modules (encoder rows, stop head) invisible to a
+  global norm; and plain evaluation noise on 150 tokens / 12 sentences. L0's rule is replaced: per arm, PAIRED
+  raw-minus-EMA differences with sentence-clustered 95 % intervals; first on `K0L` / `K0Lb` — if both intervals
+  contain zero, the "sign flip" is evaluation noise and is closed as such. Then the bracketing test on the scored
+  curve panels: LAG if EMA(t) lies between raw(t − Δ) and raw(t) in OPPOSITE directions on acquisition and on
+  Swahili retention; NOISE if raw(t) is worse than EMA(t) on both and more volatile from step to step. L1 and L2
+  keep their rules. A new, free variable for L2 and for every later recipe: the averaging window itself (a short
+  continuation has almost no averaging) — record it, and consider a fixed short decay for continuations.
+- **Section 7**: A2's alternative is corrected — a flat table merely INITIALISED from features leaves unseen rows
+  at their initial values while trained rows move away; the candidate is a SHARED projection of the feature vector
+  plus a regularised per-symbol residual, or character-level decomposed IPA (base and diacritics as separate
+  tokens). A3: an own-voice prompt leaks the language; the language-input ablation is only meaningful with another
+  speaker's prompt. A6: the frozen line on its own 23 languages is a supervised ceiling, not transfer. The
+  reviewer's single most doubtful assumption: A1 / A2 — universality through engineered feature lanes trained on
+  few languages; its "least complex system" (decomposed IPA + shared feature projection, in-context voice prompt,
+  no closed language table, explicit per-token duration, joint training on a coverage-selected set with a decaying
+  rate, a small adapter + language vector for a one-hour language, cross-speaker evaluation with two recognisers
+  and listeners) and the published families that already work this way are in the review, Part D — to be read
+  before any new encoder work. Tension with 8.2, stated: per-token duration with hard alignment gives up
+  incremental text; the owner's streaming requirement decides between it and progress conditioning.
+- **Block JT1: REDESIGN** (`docs/SUPERVISED_TRACK.md` 21, status line): the chain's trainer draws four flow samples
+  per step and the anchor's one — the arms as designed had half the chain's compute; the DRIFT rule was inverted;
+  capped replay and the trainer differ between the sides. First the cheapest causal arm, `C-0`.
+
+### 10.2 The branch table (the ONE place that says what follows from each pending result; apply top to bottom; a row whose input is missing is skipped, not guessed; every GPU block still needs its pre-registration, a scientific review and room under the caps)
+| # | input (where its rule is frozen) | outcome | what the next agent does |
+|---|---|---|---|
+| 1 | M1 codec round trip (`MEASURES_SPEC`) | CEILING for a sound | that sound's target becomes the round-trip rate; no further recipe work aimed at it; codec question to the owner |
+| 2 | M1 | NO CEILING | the remaining gap is data or model: M4's clean-token counts before any new Kabyle training |
+| 3 | M2 cap forensics | ≥ 70 % SILENT TAIL, shared frame is an OFFSET after speech end | M7 (alignment-checked margins) → pre-register the from-scratch stop test (three arms, 6.9 step 2); inference rate bound (8.2) as generation-only block |
+| 4 | M2 | ≥ 30 % STALL / BABBLE, or the shared frame is an ABSOLUTE index | stop work on trims; pre-register progress conditioning or duration (8.2) — report to the owner first (it touches streaming) |
+| 5 | M3 Swahili confusions + block R1's reading | SYMBOL INTERFERENCE | M9 transcription sheet and the symbol-realisation audit before ANY retention training; `C-0` not needed to exonerate Kabyle |
+| 6 | M3 + R1 | diffuse loss | pre-register `C-0` (replay-only continuation, the chain's trainer and pool, 4,000 steps, about 1.5 h): loses ≥ 0.05 → the loss is drift / capped replay / the recipe, go to 9.1 L2 with decaying rate; loses < 0.02 → Kabyle is necessary: redesigned joint arms with matched flow draws on panel version 2 |
+| 7 | ZS1, reading T (section 20 + 20.1) | POOR even on seen types | the failure is in REALISATION across languages, not in the inventory: section 11.3 (what the model ties to language and to speaker) is the next question — cross-speaker and null-language generations first; the selection study waits |
+| 8 | ZS1, reading T | GOOD or PARTIAL | world-level set-cover study (CPU), then the greedy-seven anchor against the present seven only if rows 3-6 leave budget |
+| 9 | ZS1 class C-core + block C1-F | hybrid SUPPORTED on C-core (provisional) or flat fails the held-out pair | keep the hybrid encoder; pre-register the true core-lane held-out cell (hybrid against flat, two seeds) |
+| 10 | ZS1 class C-core + C1-F | NO ADVANTAGE, or flat also composes the held-out pair | the conclusion is about THIS MECHANISM (input lanes, twin terms), not about the goal (section 0, point 5): stop extending the lane machinery; move the composition question to the next mechanism of section 11.2 (shared feature projection with decomposed symbols; feature-indexed components inside the backbone), each tested on G-phone and G-ctl with the flat control |
+| 11 | 9.1 L0 → L1 → L2 | N supported at L1 or L2 | decaying rate and a recorded averaging window in every later recipe; the from-scratch stop test's prior moves to its third arm |
+| 12 | R23 (9.3) — a REFERENCE measurement, optional | the many-language line is ahead on a dimension | record it as the ceiling for that dimension in the four-verdict table; it sets how far the universal backbone has to go and never becomes the architecture (section 0, point 1) |
+| 13 | anything not in this table, any gate that fails, any result that contradicts a row's premise | — | stop that branch, write what was found, ask for a scientific review; never re-base a rule after seeing its table |
+Order of work for the implementing agent: finish and read the queued blocks by their own rules (R1, C1-F, C1-P2,
+A0bB0, raw panels, French) → M2, M1, M3, M4 → ZS1 scoring → rows 1-13.
+
+## 11. The research programme under section 0 (13 December, late; HYPOTHESES and designs — nothing here is a result; sections 7, 9.2 and 9.3 are to be read through this one)
+Re-reading of earlier sections: 7-A1 ("coverage instead of composition") is WITHDRAWN as an alternative goal — coverage
+is a selection instrument (11.1); 9.3's hybrids on a frozen many-language backbone are NOT candidates; 8.1's
+per-language adapter stays a baseline; the "least complex system" of the second review is a source of components
+(decomposed symbols, shared projection, decaying rate), not a target, because its answer to scale is more languages.
+
+### 11.1 Choosing few, phonetically complementary languages
+The selection problem is not "cover the symbols" but "span the SPACE so that what is held out lies INSIDE it".
+- **Units**: feature values, and — the quantity composition needs — feature-value PAIRS within a segment (voicing
+  × place, rounding × height, secondary articulation × manner…), each realised on SEVERAL different hosts and in
+  several languages. A feature seen on one segment of one language is confounded with that segment and that
+  language and cannot be learned as a feature.
+- **Design criterion (to compute, CPU)**: for each feature value, the number of distinct hosts and of distinct
+  languages that carry it with enough clean tokens; a selection is good when every value has at least three
+  hosts in at least two languages, and when the held-out cells (11.4) are INTERIOR: each of their values is
+  supported that way. The 9.2 table measures none of this and must not be used as the selection.
+- **Also in the objective**: phonotactic diversity (syllable shapes, clusters, by broad class), prosodic types
+  (tone, length, stress) once they can be measured, and ACOUSTIC distinctness — two languages that write one
+  symbol and realise it differently count as two realisations (measured on real speech with STIT), which is what
+  teaches the model that a symbol is not a sound.
+- **Test of a selection** (the only evidence that counts): two anchors of equal hours and steps — the designed
+  small set against a set of the same size with maximal symbol coverage but poor feature spanning — read on
+  G-lang, G-phone and G-ctx of languages held out from both. If spanning does not beat coverage, selection by
+  phonetic structure is not the lever and the effort goes to 11.2-11.3.
+### 11.2 Shared articulatory representations: where composition can live
+Three places, tested as rivals on the same held-out cells, each against the flat control:
+(a) **input**: every symbol decomposed into feature values through ONE shared projection (no free per-symbol row,
+or a small residual with a penalty) — an unseen phone gets a well-defined input by construction; (b) **inside the
+backbone**: feature-indexed components applied at phone positions (8.1's F-components, trained jointly from the
+start, not as an afterthought on a frozen model); (c) **an auxiliary objective**: the backbone's states at phone
+positions must predict the articulatory features of that phone (and, separately, must NOT predict language or
+speaker — 11.3), so that features are represented where realisation is computed. Today's hybrid encoder is a
+mixture of (a) and a per-symbol lane that lets the model ignore the features; the per-symbol lane is the first
+suspect. One anchor-recipe run per variant (about 1.5 GPU-hours each), read on G-phone and G-ctl.
+### 11.3 Separating phoneme, allophony, language and speaker
+What is entangled today (HYPOTHESES from today's findings): the language embedding stores each language's
+realisation of a symbol; the own-voice prompt carries language and channel; corpora coincide with languages.
+- **Phone against allophone**: train on phones as narrow as the data allow, let context produce allophony (the
+  backbone sees neighbours), and measure allophony as a context effect that TRANSFERS (G-ctx), not as a property
+  of a language id.
+- **Language**: either removed as an input or reduced to a low-dimensional vector that can be predicted from
+  typological features (so an unseen language has a meaningful value instead of "null"); tested by generating
+  trained languages without it and unseen ones with a predicted one, with another speaker's prompt.
+- **Speaker**: every evaluation and part of training use a prompt from ANOTHER speaker and, where possible,
+  another language (cross-prompt training pairs); a probe measures how much language can be read from the prompt
+  pathway and how much speaker from the phone pathway — both should fall.
+- **Corpus**: at least two corpora per language where they exist, or the confound is declared on every claim (M4).
+### 11.4 Compositional generalisation and causal control: the tests that define success
+- **Held-out design fixed BEFORE an anchor is trained**: a set of interior cells (phones whose every feature value
+  is seen on other hosts: e.g. a voiced member of a place whose voiceless member stays, a rounded vowel of a
+  height that stays) removed from ALL training languages, plus held-out contexts (clusters, positions) and whole
+  held-out languages. The cell tested so far (pharyngealised sibilants) is a spreading modifier; q was an
+  extrapolation; neither is the general case.
+- **Causal control (G-ctl)**: minimal interventions at the input — flip one feature value of one segment — with
+  three readings: the targeted acoustic property changes (measured acoustically, e.g. voicing, formants, spectral
+  centre, not only by a recogniser); the others do not; the size of the change tracks the size of the
+  intervention. This is the operational meaning of "controllable" and it needs no new language.
+- **Evidence classes**: a probe or recogniser alone is EXPLORATORY; acoustic measurement on calibrated contrasts
+  is MEASURED; a listener check is required before "established".
+### 11.5 Training that consolidates without forgetting
+The question is how a universal backbone GROWS, not how to bolt languages on. Candidates, in order of evidence
+needed: (1) joint retraining on the designed set as the default way to add a language at this data scale, with a
+decaying learning rate and a recorded averaging window — forgetting is then not a phenomenon to manage; (2) when
+continuation is unavoidable, protect what must be shared: a consistency term to the parent on held-in languages
+(the parent as teacher on replay rows) and the feature-prediction objective of 11.2(c) kept on, so that the new
+language is absorbed through shared features instead of new per-symbol memory; (3) measure consolidation by the
+G-measures of the PARENT's held-out cells after the new language, not only by its panel error: a continuation
+that keeps Swahili's error and loses composition has failed. The frozen replay line (section 8) is reopened only
+as an instance of (2), with those measures.
+### 11.6 Order and cost (an allocation, not a commitment; each step needs the previous step's evidence)
+1. CPU: the spanning analysis of 11.1 on the available pools; the held-out design of 11.4; acoustic measures for
+   G-ctl in STIT (voicing, place cues, vowel formants) validated on real speech. 2. Generation only: G-ctl and
+   cross-speaker / null-language readings on G1 and the flat parent — the baseline of what today's model does
+   (about 1 GPU-hour). 3. One anchor per representation variant of 11.2 with the held-out design (about 1.5 h
+   each, three variants + flat). 4. The selection test of 11.1 (two anchors). 5. Consolidation, 11.5. Steps 3-5
+   fit in the 40-hour allocation only if nothing else is added; none is queued by this section.
+
+## 12. Owner's decisions of 13 December, late evening (binding; they refine sections 0, 8, 9, 10, 11)
+1. **Measures M1-M9**: GO for the implementing agent, CPU only, within its work order; active trainings, queues,
+   keepers and scoring are never interrupted; pressure on memory, disk and I/O is kept low (low CPU and I/O
+   priority, one model at a time, small batches, no large copies); no change to the deployed trainer, no
+   destructive cleanup.
+2. **No new TRAINING is started without the owner's authorisation**, whatever a branch table says: a table row
+   that ends in a training block ends in "pre-register, review, ASK". Generation-only and CPU blocks follow the
+   usual rule (pre-registration and review). The hard cap stays 180 GPU-hours.
+3. **R23 is a performance comparison only.** The hybrids that return to the many-language backbone (9.3, H1-H3)
+   are NOT authorised.
+4. **Language selection is a main line** (12.1), validated on languages AND families excluded from the selection.
+   Symbol coverage is not the result: the results are acoustic transfer, composition of features, causal phonetic
+   control and generalisation to unseen languages (section 0).
+5. **"Supported language" = four independent verdicts** (9.4): APPROVED as a structure; the thresholds are to be
+   revised with the owner before they are used in any release note.
+6. **A further competing hypothesis for 9.1** is added (12.2); existing artefacts first, no automatic training.
+
+### 12.1 Language selection: the full problem, and how a selection is validated
+**Objective to maximise, for a set of k languages under a data budget** (each term computed separately and
+reported separately; the weights are an explicit, varied input — the selection must be stable under them):
+(a) *articulatory spanning*: every feature value on at least three hosts in at least two selected languages;
+every feature-value pair that a held-out cell needs present on other hosts (11.1); (b) *phonotactics*: syllable
+shapes and cluster types over broad classes, positions (initial, medial, final) per class; (c) *prosody*: tone
+type, contrastive length, stress type — as typological facts until they are measurable in audio; (d) *acoustic
+realisation*: for symbols shared by several languages, the spread of measured realisations (voice-onset classes,
+rhotic types, vowel qualities) from real speech — a selection should contain DIFFERENT realisations of one symbol
+and the data to tell them apart; (e) *cost*: usable hours under a free licence, number of speakers, corpus
+quality (M4), a second corpus where one exists.
+**Validation that the selection itself cannot contaminate** (the owner's requirement): the selection is computed
+on a DEVELOPMENT pool of languages; a TEST pool is set aside BEFORE the computation and never enters it —
+languages from families with no member in the development pool, plus some languages of represented families.
+Reported separately: unseen language of a seen family; unseen language of an UNSEEN family. Stability: leave one
+family out of the development pool, recompute, and report how much the selection changes. Only then the
+experimental test of 11.1 (designed small set against a same-size set of maximal symbol coverage, equal hours
+and steps), read on the test pool with the G-measures — which needs the owner's GO (point 2).
+**What today's greedy table is**: an encouraging first look (five languages beat the present seven on symbols seen
+by the rest of a 24-language pool), computed on symbols only, in one transcription convention, with the test
+languages inside the pool. It motivates the study; it selects nothing.
+**For the implementing agent (CPU, text and existing audio only)**: build the element tables (a)-(e) with their
+sources and licences; fix the development / test split by family in a committed file before any optimisation;
+produce the selection curves for k = 4 … 12 with bootstrap stability; list for the best k the held-out cells of
+11.4 that are interior; report the data cost of each candidate set. Output: `reviews/<date>_selection/`.
+
+### 12.2 Hypothesis E: averaging reset, decay counter, learning rate and length of training interact
+**Facts (VERIFIED in code and configurations).** The averaging decay is min(0.999, (1 + step) / (10 + step)); the
+step counter restarts at 0 in every continuation, so the parent's average is discarded within a few steps and the
+window is about a tenth of the continuation's length (100 steps at 1,000; 200 at 2,000; 400 at 4,000; 800 at the
+anchor's 8,000); the learning rate is constant after 200 warm-up steps; continuations start from the parent's
+AVERAGED weights with a fresh optimiser.
+**Hypothesis E.** What has been read as properties of acquisition (raw against EMA of either sign, seed-dependent
+stops, the French optimum at 500 steps, part of the Swahili loss) is partly the product of these four settings
+together: a short continuation is evaluated on an average over very few, un-annealed steps; its "EMA" is
+therefore nearly as noisy as its raw weights, while the anchor's is not; and comparisons across arms of different
+lengths compare different amounts of averaging as well as different amounts of training.
+**What E predicts that its rivals (9.1: N, D, X, I) do not**: the advantage of EMA over raw (caps, tails, parent
+error) GROWS with the averaging window across arms, and is near zero for the shortest continuations whatever the
+language; two arms of one recipe that differ only in length differ in stability in the direction of the window.
+**Analyses of existing artefacts (CPU; implementing agent; no training, no new generation):**
+1. One table over every arm that has raw and EMA panels: steps, averaging window, raw-minus-EMA differences
+   (caps, trailing non-speech, calibrated parent error, acquisition) with paired sentence-clustered intervals.
+   Rule: E SUPPORTED AT THIS LEVEL if the paired EMA advantage on caps or tails increases with the window (rank
+   correlation over at least eight arms positive with a 95 % interval excluding zero) and is not distinguishable
+   from zero for windows of 200 steps or less; NOT SUPPORTED if no trend.
+2. From saved checkpoints (weights only, CPU): per MODULE (stop head, encoder rows, backbone) the distance between
+   raw and averaged weights relative to that module's displacement, anchor against continuations — does the stop
+   head differ most?
+3. The telemetry of the runs: development stop loss and flow loss along training, raw (and EMA where recorded),
+   around the points where panels exist.
+**Then, only by pre-registration and review (generation only, about 0.6 GPU-hours — 9.1's L1)**: checkpoints
+averaged after the fact over a longer window, against raw and the recorded EMA. **Any training** (a continuation
+with a fixed averaging window carried over from the parent, with or without a decaying rate — 9.1's L2) is a
+PROPOSAL to the owner with the two tables above attached; it is not started by any agent on its own.
+
+### 12.3 Additions to the branch table of 10.2 (same rules; these rows take precedence where they overlap)
+| # | input | outcome | what the next agent does |
+|---|---|---|---|
+| 14 | any row of 10.2 or 11.6 that ends in a training run | — | pre-register, obtain the scientific review, then ASK the owner; prepare data and specification meanwhile; never queue it |
+| 15 | 12.2 analyses 1-3 | E supported | pre-register 9.1's L1 (generation only); write the training proposal (fixed window carried from the parent; decaying rate) for the owner; mark every earlier raw-against-EMA and cross-length comparison in `FINDINGS.md` as confounded by the averaging window |
+| 16 | 12.2 analyses 1-3 | no trend | E closed at this level; 9.1's paired L0 decides between N and evaluation noise |
+| 17 | 12.1 study | a stable selection exists (same core under family leave-out and weight changes) | the held-out design of 11.4 is fixed on it; the two-anchor test is written as a proposal to the owner |
+| 18 | 12.1 study | the selection is unstable | report which term drives it; no anchor proposal; more data about realisations (d) first |
+| 19 | R23 | any | a line in the four-verdict table as a reference ceiling; no architectural consequence; no hybrid |
+| 20 | a result that improves a panel number with no held-out measure improving | — | report it as "local gain, no held-out benefit": not an advance towards section 0, not a regression either unless a held-out measure, retention or one of the four verdicts gets worse |
+| 21 | G-ctl on G1 and the flat parent (generation only; pre-registration owed; FIRST among the new generation-only blocks) | single-feature interventions change the targeted property only with the symbol row present, or not at all | the per-symbol row is a shortcut: the representation variants of 11.2 without a free symbol row move first (training: ASK) |
+| 22 | G-ctl | interventions work with the symbol row removed | features are used causally: record as MEASURED, extend to held-out cells |

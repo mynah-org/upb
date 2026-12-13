@@ -167,7 +167,7 @@ with a causal account of the mark. Marking is NOT a realised phoneme: with the b
 at the flat arm's level. NOT validated: complete phoneme realisation (the base consonant degrades above
 the trained modifier strength and is not z in the joint holdout), composition in the core lane, retention after a
 second acquisition, stopping after a continuation, access from other voices. No checkpoint holds two acquired
-capabilities; nothing is a release candidate (`docs/GENEALOGY_AND_RELEASE_ROADMAP.md`).
+capabilities; no ACQUISITION arm is a release candidate (`docs/GENEALOGY_AND_RELEASE_ROADMAP.md`). The anchor G1 itself is staged as the experimental preview `v0.2.0-preview.1` (13 December; `releases/v0.2.0-preview.1/DECISION.md`).
 
 ### EXPLORATORY the same night (uncalibrated recogniser decoding of the base consonant; large effects, no intervals)
 - Marking and base trade against each other above the threshold: held-out zˤ decoded as z 0.87 / 0.85 / 0.75 / 0.47 /

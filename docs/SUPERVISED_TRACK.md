@@ -1001,3 +1001,167 @@ seeds; the two arms change the pool's SIZE and its language SHARES together (sha
 say which of the two did it.
 **Prediction**: Swahili's loss at 4,000 falls to +0.02-0.05 (PASS on (a) in at least one seed, borderline in the
 other); zˤ stays ACQUIRED; q is not lower.
+
+## 19. Block ST2: do trimmed training targets repair the stop? (PRE-REGISTERED 13 December, before any of its entries exists; from `PLAN.md` 6.1)
+> **STATUS: REFUSED AS WRITTEN by the scientific review, 13 December — NOT QUEUED, no entry exists.** Reasons and the
+> successor design (forensics first, then a from-scratch test whose null refutes): `PLAN.md` 6.9 and
+> `reviews/20261213_direction/`. The text below is kept as written.
+**Why.** The anchor and every arm were trained on targets whose trailing non-speech was not trimmed (measured on a
+sample: mean 0.3-1.2 s per language, up to 8 s; `PLAN.md` 6.1), although the earlier model line's playbook names
+exactly this as the cause of long tails and gives the remedy. The trim exists in the trainer's caching
+(`UPB_TRIM_SILENCE="lead_s,trail_s"`: energy-based, applied in memory to every TARGET — donor and replay — never to
+a prompt) and was simply not set.
+**Arms** (worker 1; no new code): `KT1` (seed 20261209) and `KT2` (seed 20261210) = the recipe of `K0L` / `K0Lb`
+exactly (2,000 steps, joint scope, 3,000 donor and 3,000 replay rows, plain objective, parent G1's EMA, stage
+`R6P`) with the environment `UPB_TRIM_SILENCE=0.10,0.15` (the playbook's values). Partners, no new training: `K0L`
+(seed 20261209, worker 2) and `K0Lb` (seed 20261210, worker 1), untrimmed. **Proof that the trim was active**
+(the configuration does not record the variable): the recorded `donor_seconds` of `KT1` / `KT2` must be lower than
+the partners' 10,985 s by at least 1,500 s (Kabyle rows carry about 1.2 s of edges each); if not, the arm is NOT
+a trimmed arm and the block is void.
+**Generations** (pinned evaluator): parent languages and the zˤ panel, on EMA and on RAW weights (the partners have
+both). `reviews/20261213_night/specs/spec_w1_st2.json`; about 1 GPU-hour.
+**Measures**: on the parent-language panel, per seed and weights — generations at the cap; trailing non-speech
+after a normal stop (STIT), paired by item with the partner; the share of generations at a seed-shared frame; the
+same per language for Yoruba; phone error per calibrated language against the partner; on the zˤ panel — joint
+count against the partner (paired) and generations at the cap.
+**Rules.** STOP REPAIRED (both seeds, EMA weights; raw reported beside): mean trailing non-speech after a normal
+stop lower than the partner's by at least 0.3 s with a 95 % interval over sentences excluding zero, AND
+generations at the cap not higher than the partner's by more than 2, AND the seed-shared-frame share not higher.
+NO EFFECT: the trailing difference's interval contains zero in both seeds. Otherwise MIXED, stated. COST: zˤ
+joint lower than the partner with a paired p < 0.05, or a calibrated parent language worse by more than 0.05 —
+reported with the verdict, it does not change it.
+**What each outcome means (written now).** STOP REPAIRED → the data contract is restored for every later training
+(the variable is set in the environment of the launcher and RECORDED in the configuration: an engineering item);
+a replay-only trimmed continuation of G1 is designed as a stop repair for the next preview; the threshold
+calibration (ST1) is dropped unless the repair is partial. NO EFFECT → 2,000 trimmed steps do not undo what 8,000
+untrimmed steps taught: this does NOT refute the hypothesis for a model trained trimmed from the start; the test
+then moves into the union retrain of `PLAN.md` 6.4 (trimmed against untrimmed), and ST1 version 2 stays.
+**Limits**: two seeds, one donor language, a short continuation of a model trained untrimmed; the trim is
+energy-based (quiet final consonants may be cut by 0.15 s of margin: the phone error of the calibrated languages
+and the zˤ joint count are the guards); 12 sentences per language.
+**Prediction**: STOP REPAIRED in both seeds (trailing lower by 0.4-0.9 s); Yoruba at the cap falls from 7 to at
+most 3; acquisition unchanged.
+
+### 19.1 Verification of the block's premises (13 December, after the refusal; for whoever writes its successor)
+- **Latent cache**: VERIFIED none. `upbn/acquire3.py` builds `cache = partial(cache_audio_rows, …)` and calls it on
+  donor, donor development, replay and replay development rows at every start; `trim_edges` runs inside it on the
+  TARGET only. Consequences: nothing to invalidate; BUT development losses of a trimmed and an untrimmed arm are
+  computed on different targets and must not be compared; and the variable is recorded nowhere — the successor
+  must write it into the configuration and log trimmed seconds per role and per edge before any arm is trusted.
+- **Final phones**: MEASURED (540 sampled targets, `PLAN.md` 6.10): the cut precedes STIT's speech end by more
+  than 0.05 s in 18 % of clips. NOT MEASURED: which final phones are lost (the sample script's phone-class split
+  is invalid — its manner names did not match the table). Owed before any trimmed training: a forced-alignment
+  check of the last phone on 50 donor + 50 replay clips, voiceless stops and fricatives first, and margins chosen
+  so that fewer than 2 % of clips are cut before the aligned end.
+- **Comparability of the controls**: the partners named (`K0L` on worker 2, `K0Lb` on worker 1) differ from the
+  trimmed arms in worker as well as in trimming for one seed, and each pair shares a seed but the seeds' stop
+  counts differ by 20 against 9 — a same-seed, same-worker untrimmed partner is required (retrain it; 25 minutes).
+- **Constant learning rate** (VERIFIED in every configuration, `lr_min_ratio` 1.0) is a second untested recipe
+  variable that acts on stopping; the successor crosses it with the trim (`PLAN.md` 6.9, step 2).
+
+## 20. Probe ZS1: what does the anchor do with languages it never saw? (PRE-REGISTERED 13 December, before any of its entries exists; owner's request; generation only, no training)
+**Genealogy, as verified.** VERIFIED: the three parents (`W2-HYBRID` = G1, `W2-HYBRID-P2`, `W2-FLAT`) start from the
+English foundation (`docs/MODEL_REGISTRY.md`, "Foundation") and were trained for 8,000 steps on one manifest of seven
+languages (cs en hi it sw xh yo; configuration `train_manifest`, `parent: None`); none of the 464 rows of the probe
+is in that manifest (file names). NOT VERIFIED: what the foundation's own training data contained beyond English
+(its publisher describes it as English) — a language that the foundation heard would look like transfer here.
+VERIFIED: generation passes the language to the model, and an unknown language becomes the NULL language
+(`--unknown-language null`): the sixteen unseen languages are all generated under the same null condition.
+**Panel** (worker 1: `~/upb-runtime/exp/zs1/panel.jsonl`, built by a text-only inventory, `inventory.json` beside
+it): the 464 development rows of the 23-language clean pool, each reference phone labelled against the anchor's
+training inventory (151 segment types, 4,003 within-word bigrams, 48 of 87 feature values active): **S** = segment
+type seen in training; **C** = unseen type, every feature value it carries seen on other segments (a NEW
+COMBINATION: ɨ, y, ø, β, ɯ, kʼ, nasal vowels); **F** = carries a feature value never active in training (a NEW
+FEATURE VALUE: palatalised consonants, ɫ, ç, implosives, labialised sibilants). Three natural groups: seven
+TRAINED languages (control: all S); UNSEEN languages made of seen phones (zu, lg 100 % S; ha, es, rw ≥ 97 %):
+pure cross-language transfer; unseen languages with C phones (am 16 %, pt, fr, ko, pl, nl, de, et, tr) and with F
+phones (ru 16 %, sn, pl).
+**Entries** (`reviews/20261213_night/specs/spec_w1_zs1.json`; EMA weights, one seed, each row's own prompt, pinned
+evaluator; about 0.9 GPU-hours): `ZS1H-EMA` (G1), `ZS1H2-EMA` (second hybrid parent), `ZS1F-EMA` (flat parent).
+**Measures** (the implementing agent builds them as a STIT capability: alignment of recognised to reference
+phones, one outcome per reference token): phone error per language for the GENERATED audio and for the row's REAL
+audio (the floor, same recogniser); per token class (S / C / F) and per segment type, generated and real; within
+class S, tokens in a bigram unseen in training against the others.
+**Readability.** A language is read only if the recogniser passes its real-speech floor there (the existing
+rule); a segment type of class C or F is read only with at least 20 tokens and at least 50 % correct on REAL speech,
+otherwise UNSUPPORTED for that type — never a model failure.
+**Readings (written before any audio exists).**
+- *T, cross-language transfer*: gap = error(generated) − error(real), per language. Over the readable unseen
+  languages of the all-S group against the readable trained languages: GOOD if the median gap is within 0.05 of the
+  trained median, PARTIAL within 0.15, POOR beyond. A generated error BELOW the real one is reported as a sign that
+  the floor is not a floor (clean synthetic speech against noisy recordings), not as success.
+- *Sequence novelty*: within class S, error on tokens of unseen bigrams minus error on seen ones, per language
+  (reported; no threshold).
+- *C, new combinations — the architecture's claim on real languages*: per readable type and pooled, error of the
+  hybrid parents against the flat parent on the SAME tokens (paired, sentences as clusters). SUPPORTED if both
+  hybrid parents are lower than the flat by at least 0.10 with a 95 % interval excluding zero; NO ADVANTAGE if both
+  intervals lie within ±0.05; otherwise UNDECIDED. Negative control: the same difference on class S must lie within
+  ±0.05, or the parents are not comparable and the C reading is void.
+- *F, new feature values*: descriptive (what the recogniser hears instead); no claim.
+**Status of any result**: EXPLORATORY (one seed, at most 24 sentences per language, automatic transcriptions, one
+recogniser, own-voice prompts, null language). It decides which confirmatory experiment is worth its cost: a
+SUPPORTED C reading motivates the true core-lane held-out cell (`PLAN.md` 6.9, step 4); NO ADVANTAGE on C removes
+the product argument for the hybrid encoder on unseen sounds and leaves only the modifier-transfer result.
+**Predictions**: T PARTIAL overall, GOOD for the Bantu pair (zu, lg); sequence novelty costs little; C: hybrid
+better than flat on vowels (ɨ, y, ø), no difference on β; F: both fail towards the plain base.
+
+### 20.1 Amendment to ZS1's rules (13 December, after the scientific review and BEFORE any of its audio exists; `reviews/20261213_architecture/`, Part B)
+1. Class C is split from the encoder's code, not by judgement: **C-mod** (the hybrid encoder writes the type through
+   a modifier on a seen base: nasal vowels, ejectives) and **C-core** (only core feature values: y, ø, ɨ, ɯ, β).
+   The composition reading SUPPORTED is taken on C-core only, macro-averaged over readable types, with at least two
+   types supporting individually; C-mod is reported apart as modifier transfer.
+2. Before any table: record from the code what each parent's encoder does with a symbol it never trained (the flat
+   parent's fallback to a base, an unknown row, or a split into characters) — it decides what "flat" means here.
+   Outcomes per token are four-way: exact type / nearest seen type / other substitution / deletion, with no
+   diacritic stripping or symbol merging in the alignment. SUPPORTED also needs an absolute floor: the hybrid's
+   exact-type rate at least 0.25 (or 0.30 × the real-speech rate), and above its rate of emitting that type where
+   the nearest seen type was asked.
+3. The negative control is taken on class S tokens of the UNSEEN languages only (same null language), and the
+   headline number is the difference of differences (C minus same-language S, hybrid minus flat). Any SUPPORTED is
+   PROVISIONAL: one flat parent.
+4. A type is readable with at least 20 tokens in at least 5 different words and 5 sentences, and real-speech
+   precision AND recall of at least 0.50. Types that occur in English are flagged and left out of the headline
+   C-core count (the foundation heard them). Caps per parent are reported, with a second reading without capped
+   items.
+5. Reading T is unchanged; note beside it that an own-voice prompt carries the language.
+
+## 21. Block JT1: is the Swahili loss an artefact of SEQUENTIAL acquisition? (DESIGN of 13 December — not pre-registered until its launcher exists and the design is reviewed; nothing queued)
+> **STATUS: REDESIGN required by the scientific review (13 December) — do NOT pre-register as written.** Reasons: the
+> chain's trainer draws four flow samples per step, the anchor's one, so the joint arms below have half the chain's
+> compute and `JT-0` a quarter of the continuation's; the DRIFT rule is inverted (drift would show in ALL arms);
+> capped replay and the trainer itself differ between the two sides; the 12-sentence panel cannot resolve 0.03
+> from 0.05. **First arm instead: `C-0`** — a continuation of G1 in the CHAIN's trainer with the chain's 2,997-row
+> replay pool, four flow draws, 4,000 steps and NO Kabyle rows (about 1.5 GPU-hours with panels), after measure M3
+> and block R1's reading (`PLAN.md` 10.2, rows 5-6). Corrected rules for any later joint arm: matched flow draws,
+> panel version 2, DRIFT = `JT-0` loses ≥ 0.05 AND the joint arms differ from `JT-0` by less than 0.03,
+> INTERFERENCE needs Kabyle acquired (zˤ joint ≥ 100) and is read as joint minus `JT-0`. The text below is kept.
+**Question.** `K0X` / `K0Xb` (G1 + 4,000 steps on 3,000 Kabyle and 3,000 replay rows) acquire Kabyle and lose 0.08
+of Swahili phone accuracy. Three explanations predict different things when Kabyle is learned JOINTLY: (i)
+forgetting from sequential training — no loss in a joint run; (ii) interference (shared symbols with other
+realisations, or two Common Voice corpora) — the same loss in a joint run; (iii) drift from 4,000 further steps at
+a constant learning rate — the loss also WITHOUT Kabyle.
+**Arms** (all: the anchor's own trainer, recipe `old_drop`, encoder `hybrid_v3`, batch 8, the same seed as G1, from
+the foundation, untrimmed — the anchor's contract, so that only the question varies):
+| arm | data | steps (saves) | answers |
+|---|---|---|---|
+| `JT-U` | the anchor's 11,412 rows + the 2,999 Kabyle donor rows of `K0Xb` (its recorded selection), uniform over rows | 12,000 (8,000; 10,000; 12,000) | joint at the sequential chain's total of 8,000 + 4,000 steps |
+| `JT-M` | the same, Kabyle rows repeated so that Kabyle's share of exposures equals the chain's (chain: half of each batch of 4,000 steps × 8 × 4 flow draws; compute the share from both configurations and record it) | 12,000 | joint at matched Kabyle exposure |
+| `JT-0` | the anchor's rows only: G1 RESUMED from step 8,000 to 12,000 (valid because the learning rate is constant) | +4,000 | drift without Kabyle |
+Sequential side, existing: `K0Xb`, `K0Xc` at 4,000 (EMA). Compute: steps are matched; per-step cost differs (the
+continuation draws four flow samples per step): report wall-clock GPU time and exposures for every arm beside the
+steps, and read at the joint arm's 8,000 / 10,000 / 12,000 so that a compute-matched point exists whichever
+measure is taken. About 6 GPU-hours with panels (two 12,000-step runs at about 100 steps per minute, one of 4,000).
+**Readout** (EMA and raw; panel version 2 if it exists, else the current panels, stated): Swahili and the other
+calibrated parent languages, paired by sentence against G1-EMA; the Kabyle panels (zˤ joint, q, sˤ); caps.
+**Decision rules (to be frozen at pre-registration).** Swahili loss = paired difference to G1-EMA.
+- SEQUENTIAL ARTEFACT: both joint arms lose less than 0.03 with intervals excluding the chain's 0.08, `JT-0` loses
+  less than 0.03, and zˤ joint is at least 100 of 150 → generations are retrains (`PLAN.md` A5).
+- INTERFERENCE: the joint arms lose 0.05 or more and `JT-0` does not → the cause is in the data or the symbols:
+  Swahili confusions by "phone shared with Kabyle", corpus audit; replay engineering cannot fix it.
+- DRIFT: `JT-0` alone loses 0.05 or more → the loss is not about Kabyle at all: learning-rate decay first.
+- Anything else: MIXED, with the three numbers. One seed: every outcome is EXPLORATORY and the winner is repeated
+  on a second seed before a method is changed.
+**Implementing agent, before pre-registration**: find the anchor's launcher (the run directory's recorded sources
+and `experiments/r9/v3/`), prove it by reproducing G1's first 250 steps bit for bit against the saved
+`checkpoint_000250.pt`; build the two manifests with receipts; confirm that resume of the anchor run is supported
+by its trainer revision; isolate every arm's directory; then a scientific review of this section.

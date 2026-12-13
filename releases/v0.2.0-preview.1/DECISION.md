@@ -29,7 +29,7 @@ not judged by the recogniser: Hindi, Xhosa, Yoruba (Yoruba's stopping is unrelia
 | trailing silence | **MEASURED — weakness** | all 178 normal stops: mean 1.59 s, median 1.08 s, 26 % above 2 s (real recordings about 0.65 s); the 22 samples 0.9-3.4 s |
 | generation failures | **MEASURED** | 10 of 188 at the cap; 5 of 178 normal stops probably incomplete (3 sentences); 0 empty or unreadable |
 | standalone loading and inference parity | **VERIFIED, with its scope** | loader vs research evaluator 12 of 12 sample-identical (GPU, 12 Dec, the loader before its input checks); the staged command line regenerates a shipped sample byte-identically (CPU, 13 Dec, the loader as shipped) |
-| dataset and weight redistribution rights | **data: every row identified** (7,621 by row against FLEURS metadata, 3,791 by file name); foundation terms read; **weights licence: OPEN (owner)** | `DATA_LICENCES.md`, `reviews/20261213_release/data_rows_check.json` |
+| dataset and weight redistribution rights | **data: every row identified** (7,621 by row against FLEURS metadata, 3,791 by file name); foundation terms read; **weights licence: DECIDED by the owner on 13 December — CC BY 4.0, code MIT (`LICENSE` staged)** | `DATA_LICENCES.md`, `reviews/20261213_release/data_rows_check.json` |
 | listening samples with redistribution rights | **DONE; not yet listened to by anyone** | 22 files, two CC0 donated voices, texts identified by corpus |
 | languages and limitations recorded | **DONE** | card, `RELEASE.json` (`languages`, `known_weaknesses`) |
 | no French / Kabyle claim | **CHECKED** | neither is in the checkpoint; the card and the manifest name both as not in this file |
@@ -55,7 +55,7 @@ waiting for G2. Muse (packaging, loader, reproducibility): six must-fix items, a
 (unknown symbols generated silently, empty text, short voice prompt, a default device that fails on CPU). Done in
 one pass: the loader's checks, the card rewritten, the row-level data check, the foundation's terms, the complete
 trailing statistics, a fail-closed staging that runs the shipped command line. **Left open, all the owner's:
-listening, the weights' licence, the approval.** Not done and stated: a fresh-environment install test, a lookup
+listening and the approval (the licence was decided later the same day: section 7).** Done later the same day: the fresh-environment install test and a matched-environment reproduction (section 6). Not done and stated: a lookup
 of the Common Voice / MLS rows in those corpora's metadata, a GPU reproduction of the CPU samples.
 
 ## 6. Exact files proposed for upload — final staging run (commit `eb5df98`, 13 December 09:24 UTC; worker 1, `upb-runtime/releases/v0.2.0-preview.1-staging.20261213T092442Z/v0.2.0-preview.1/`)

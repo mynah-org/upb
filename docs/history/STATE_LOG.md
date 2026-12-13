@@ -1080,3 +1080,354 @@ the focused recovery sequence R0–R4 in `PLAN.md` and `NEXT.md`.
   listening pack is on the Mac Desktop. The next A/B/C capability-acquisition
   design is prepared but held until Tamil/Kabyle/Arabic data and evaluator
   readiness gates pass.
+
+
+# Snapshots removed from STATE.md on 13 December 2026, 16:20 UTC (after the cold-start test found the file layered and self-contradictory; everything below is HISTORY: revisions, budgets, queue contents and keeper modes in it are superseded)
+
+### The incident as first recorded (14:52 UTC)
+- **What happened.** Worker 1 rebooted at 14:34 UTC (`who -b`; the previous boot's kernel log ends at 14:33:04 with
+  nothing about memory, temperature or a panic: an abrupt stop — a power cut or a hard reset; **cause NOT
+  DETERMINED**). Lost: the training `SA-n2c-K0Xc-TRAIN` at step 500 of 4,000 (no checkpoint had been saved), the
+  standalone queue worker, every tmux session (eleven readout chains, the GPU sampler). Worker 2 was not affected.
+- **The standalone keeper behaved as designed**: at 14:40 UTC it logged `attention` (a heartbeat said RUNNING and
+  the worker was gone) and started nothing.
+- **A LEGACY job took the GPU.** The reboot script of the old campaign (`@reboot … power_recover.sh` in worker 1's
+  crontab) restarted the five legacy campaign lanes and the legacy retry daemon (`auto_retry.sh`), which released
+  the old entry `R9-RECOVER-C-ORIG-6K` of lane `dgx1r9` (an evaluation of a checkpoint of 5 December, time limit
+  4 hours, failed by time limit on 10 December). It has been running on worker 1's GPU since 14:36 UTC. It is not
+  part of the current plan and its id is not counted by the budget guard (prefixes `R10`, `SA`).
+  **Stopping it was attempted and REFUSED by the session's permission system (ending processes): it is the
+  owner's decision.** Until decided, worker 1's standalone keeper is PAUSED (`~/upb-runtime/worker/standalone/KEEPER_STOP`)
+  so that a second GPU job is not started beside it.
+- **Done (non-destructive)**: `qrecover.py` put `SA-n2c-K0Xc-TRAIN` back to PENDING with the interruption recorded;
+  the partial training directory was moved aside (`K0Xc.interrupted_20261213T145053Z`); the stale heartbeat was
+  moved aside; the GPU sampler and the eleven readout chains were started again; three token files that were
+  being written at the crash were moved aside (`*.partial_at_crash_20261213T1434Z`) so that they are scored again.
+- **To resume Track S on worker 1** (after the owner's decision on the legacy job, or when it ends by itself):
+  `rm ~/upb-runtime/worker/standalone/KEEPER_STOP` is NOT needed — remove the pause with
+  `mv ~/upb-runtime/worker/standalone/KEEPER_STOP{,.lifted_$(date -u +%Y%m%dT%H%M%SZ)}`; the keeper's next round
+  (every 10 minutes) starts the worker; observe it with the checklist of `reviews/20261213_keeper/ROUND5_LIVE_SWITCH.md`
+  section 3. If the legacy job is to be stopped: its processes are `run_eval.sh` and `eval_upb_native.py` of the run
+  directory `…/worker-runtime/dgx1r9/runs/R9-RECOVER-C-ORIG-6K-20261213T153609Z`; then set the entry to HELD in
+  `…/queues/campaign_20261209_dgx1r9.json` (under its `.lock`) and stop `auto_retry.sh`, or it is retried.
+- **To prevent a repeat**: the `@reboot` line of the old campaign and its `night_keeper.sh` cron line on worker 1
+  (and their twins on worker 2) restart legacy lanes on every reboot. Removing them is the owner's decision too.
+- **Anything scored on worker 1 between about 14:30 and 14:34 UTC is suspect** (partial files). Before reading
+  `n2k`: check that its token files are newer than 14:50 UTC.
+
+
+## UPDATE 12:20 UTC, 13 December (supersedes the queue table and the release status below where they differ)
+**Independent review received and reconciled, first pass**: `reviews/20261213_astra_63_upb_review/` (`REPORT.md`
+unchanged; `RECONCILIATION.md`: every finding with class, evidence, affected runs, fix, tests, deployment).
+- **The French curve had FAILED at dispatch** (11:58 UTC; literal `$HOME` in the donor variables of the
+  specification — my error, found by the review; it failed closed in 2 s, nothing was produced; worker 1 idle for
+  10 minutes). Re-rendered with absolute paths and re-queued as `SA-f2r1-*` (same design, section 17):
+  `SA-f2r1-FX3-TRAIN` RUNNING since 12:08 UTC. The old `SA-f2-*` entries stay FAILED / BLOCKED as history.
+- **Budget, verified live at 12:06 UTC: 94.5 of 140 GPU-hours used** (all three histories read). The budget
+  wrapper's fail-open paths are fixed on `main` (`47bf5ba`) and **NOT yet on the workers** (deployed: `3068d54`).
+  Rule until deployed, and always with less than 5 h of headroom: admit on one worker at a time after a live read.
+- **Every new specification is rendered on its worker and its first entry watched** before the session moves on.
+- Fixed on `main` today from the review: `$HOME` in environment values (tests), budget fail-closed (tests),
+  stop-trace accounting (G1's replay numbers re-run: unchanged), `A0b-EMA` in the N2 plan (test), a wrong sentence
+  in `FINDINGS.md`. In STIT (local commit `33b7816` on the pinned branch, not pushed, not installed): the paired
+  bound on units and the attempted-population bound.
+- **Owed, in order** (details in the reconciliation): expected rosters and missingness bounds for the scorer and
+  the verdict tool; identity fixtures for third sounds and deletions; the French readout (the generic readout chain
+  does not read French panels: use the pattern of `readout_ema.sh` lines 59-69 when `FX3` / `FX3b` generations
+  exist); trainer invariants (resume, empty pool, non-finite gradients) as one reviewed revision with rev7's
+  remaining items; the receipt boundary; multi-language donor admission before any G2. **Experimental arms are
+  never resumed until the resume invariants exist** (no historical arm was: queue scan on both workers).
+- Queues at 12:15 UTC: worker 1 — `f2r1` (20 entries; two 4,000-step French trainings of about 64 min each plus 18
+  generations: about 3.5 h); worker 2 — `c1b` (`PXZS3` finishing, `PXZS4` after it: about 1.5 h). **Worker 2 has
+  NO reviewed work after about 14:00 UTC**: the next Track C block depends on C1's four-seed reading.
+- Readout chains on worker 1 (tmux, CPU): `upb-ema-readout`, `upb-n2-readout`, `upb-c1-readout` (scoring),
+  `upb-c1b-readout` (started 12:15, waits for `PXZS3` / `PXZS4`). A0b's panels need a readout with the corrected
+  plan (after deployment).
+- Keeper: still dry run on both; queue workers end about 14:53 UTC — **watched activation at that boundary, and
+  deployment of `main` with the test suite at the same idle moment.**
+- Release candidate: unchanged since 09:27 UTC (39 files staged, `SHA256SUMS` `4d844c2b…569e`, nothing uploaded).
+  Owner deliverables in the owner's download folder: the listening pack (ZIP, 83 files, verified) and the
+  scientific report of 13 December (PDF; pages 1-6 checked visually, the rest not yet).
+
+
+## RESUME HERE — state persisted at 09:25 UTC on 13 December, before a session limit (verified on the workers, not from memory)
+**Owner's priorities for the rest of Sunday and the night (restated 13 December):** (1) finish the raw / EMA
+stopping investigation, inference-time stop calibration with STIT completion and truncation checks BEFORE any new
+training; (2) the best validated checkpoint as a versioned hub release candidate — proposal for approval, no
+upload; (3) worker 1 = supervised evolution (languages, dose, replay, retention, generations); (4) worker 2 =
+phonetic transfer and composition; (5) Muse for implementation reviews, Neon for scientific decisions and release
+gates; (6) persist the trainer-rev7 feature-equivalence evidence with a reproducible CPU command, do NOT deploy
+it; (7) reviewed work in the queues before they drain, scheduled on MEASURED durations; (8) complete this
+handover. **No new infrastructure, orchestration or audit tooling.**
+
+### Live queues (checked 09:22 UTC: no pending entry depends on a failed or blocked one)
+| worker | running at 09:22 | pending, in order | measured-duration forecast |
+|---|---|---|---|
+| 1 (`dgx`) | `SA-n2-K0Xb-TRAIN` (since 08:49, ends about 09:31) | `n2` 19 (K0Xb panels, then `A0b` training + panels), `c1` 24 (`PXZS1`), `f2` 20 (`FX3`, `FX3b`: block F2, section 17 of `docs/SUPERVISED_TRACK.md`) | about 6.5 h of work → to about 16:00 UTC |
+| 2 (`dgx2`) | `SA-n2-A0-EMA-QX` | `n2` 10, `mix` 3, `c1` 24 (`PXZS2`), `probe` 7, `c1b` 48 (`PXZS3`, `PXZS4`: amendment of Block C1, `docs/NEXT_CYCLE.md`) | about 7 h → to about 16:30 UTC |
+Measured today: a 4,000-step Kabyle training 42 min; a 2,000-step one about 21 min; 1,000 French steps 16 min
+(so 4,000 about 64 min); a panel generation 2-6 min (a third to a half of its estimate); a plain holdout chain
+(`PXZS*`, 24 entries) about 1.2 h. GPU samples every 30 s: `~/upb-runtime/audit/gpu_util.csv` on each worker.
+Budget: 85.1 of 140 GPU-hours at 07:21 UTC; what is queued adds about 13 measured hours over both workers.
+
+### THE ONE MANUAL DEPENDENCY (after 13:00 CET, not before)
+The queue workers were started at 06:53 UTC with an 8-hour limit: **they end about 14:53 UTC with work still
+pending on both workers.** The keeper runs from cron in DRY-RUN on both (it restarts nothing). Until then nothing
+needs a coordinator: entries run in order, readout chains wait in their own tmux sessions. At or before 14:53 UTC
+someone must EITHER restart each queue worker by hand (`bash ~/upb/standalone/start_worker.sh` on each worker,
+as done at 06:53) OR switch the keeper to live and WATCH its first restart (round-4 review: go live with
+conditions, `reviews/20261213_keeper/`; it must not be left unattended before that watched handoff). A started
+entry finishes; pending ones wait — nothing is lost, the GPUs idle.
+
+### Scoring and readouts (worker 1, tmux, independent of any session)
+`upb-ema-readout` (block 14.1: writes `logs/ema.DONE` or `ema.FAILED`; still scoring at 09:22), `upb-n2-readout`,
+`upb-c1-readout` (wait for their arms, then score and build tables). **NOT covered by a chain yet: the 2,000-step
+and probe arms of N2 / 14.2b, `A0b`, block F2 (`FX3*`), and `PXZS3` / `PXZS4`** — run
+`experiments/nc1/readout_arms.sh` for them once their generations exist (usage in its header; French arms as in
+the French round). Before quoting ANY table: re-run `experiments/nc1/audit_entries.py` and `audit_pairs.py` on
+the worker; a result is used only if its entry is VERIFIED (`reviews/20261213_audit/AUDIT.md` section 9).
+
+### Release candidate `v0.2.0-preview.1` — FINAL CANDIDATE STAGED, waits for the owner's listening and approval; NOT UPLOADED (09:27 UTC)
+G1 = W2-HYBRID step 8,000, EMA weights (`model.safetensors` sha256 `0cb301cc…be06`). **G1 is an immutable release
+and evolution anchor** (never reduced or overwritten). It is released without waiting for G2 or for composition.
+**Owner's decisions of 13 December: weights CC BY 4.0, code MIT, original stop configuration stays the default
+(threshold −1), no upload before the approval of the exact files.** Licence compatibility checked: foundation
+CC BY 4.0 with a prohibited-use statement (carried in card and `LICENSE`), corpora CC BY 4.0 or CC0.
+**Final candidate built and READ (09:26 UTC, commit `eb5df98`; log `~/upb-runtime/releases/final_rc_eb5df98.log`
+on worker 1):** staging READY — 39 files, `SHA256SUMS` sha256 `4d844c2b…569e`, directory
+`~/upb-runtime/releases/v0.2.0-preview.1-staging.20261213T092442Z/v0.2.0-preview.1/`; staging self-test PASS
+(byte-identical sample from the staged directory). Clean-environment smoke: install from the staged
+`requirements.txt` succeeded and the command line ran (63 frames, own stop) — the audio is NOT byte-identical to
+the shipped sample (PyPI CPU build of torch against the worker's build): stated in the report, audible difference
+not measured. Listening pack built: `~/upb-runtime/releases/v0.2.0-preview.1-listening/` (22 samples + 5
+suspected incomplete + `INDEX.tsv`). Full list and hashes: section 6 of `releases/v0.2.0-preview.1/DECISION.md`.
+**To finish the release:** 1. make the listening pack reachable for the owner (the existing listening lab of the
+runtime project, served on the LAN — reuse it, write nothing new); 2. the owner listens and approves exactly the
+39 files; 3. only then upload to the tag's own directory of `pocket-tts-upb`, verify the hub hashes against
+`SHA256SUMS`, update `docs/RELEASE_REGISTRY.md` and the pointers of `docs/RELEASE_PROCESS.md`.
+Claimed: automatic phone error at the recogniser's real-speech floor on cs, en, it, sw. Not claimed: hi, xh, yo
+(not judged), French, Kabyle, reliable stopping, naturalness. The card states what automatic evaluation cannot
+tell and which data rows were checked by metadata (7,621 FLEURS) or by file name only (3,791).
+
+### Stopping investigation — where it stands, and the next steps (CPU first, no training)
+Established today (`reviews/20261213_release/STOP_FRAMES.md`, `docs/SUPERVISED_TRACK.md` 14.1-14.2c): G1-EMA
+stops better than G1-raw; the plain acquisition arms show the OPPOSITE (their EMA stops later); after a normal
+stop G1 leaves 1.6 s of non-speech (real: 0.65 s); the stop frame partly follows the seed (32 % at a seed-shared
+frame; earlier models 5-13 %); offline threshold replay on the parent panel: −2 → 4 of 188 at the cap and 3
+predicted early stops, −4 → 0 at the cap and 13 early. Next, in order:
+1. Formal reading of 14.1 when `ema.DONE` appears (rules in section 14.1), then 14.2 (mixes) and 14.2b
+   (interpolation, averaged checkpoints) with `experiments/nc1/stit_stop_summary.py`.
+2. **Stop calibration at inference (pre-registration OWED, then a Neon review)**: per arm and per language set,
+   `experiments/nc1/eos_trace_summary.py` on existing traces (thresholds −1…−8), reporting the three stop
+   numbers of 14.2c PLUS STIT completion (premature end, active speech against real) — a threshold is acceptable
+   only if truncation does not rise. Thresholds can only be lowered offline; a countdown / patience rule (stop
+   after N frames above a lower threshold) is the untested candidate and needs a generation run, not training.
+3. Only if 2 fails: a training-side fix of the stop head (block E1 was REFUSED as written: section 14.3).
+
+### Trainer revision 7 — NOT deployed, pinned to no stage
+Branch `trainer-rev7` (local, unpushed; last reviewed commit `475543f`: exclusion by equality of the encoder's
+feature vector). The last review found remaining leaks (mixed quantity marks, a tied geminate with the modifier
+on one half, contradictory items): NOT fixed. **Evidence still to persist (owed, CPU only):** a committed command
+that, for the manifests in use, lists every segment string whose feature vector equals an excluded segment's and
+shows the rows removed by revision 6 and by revision 7 (expected for the joint holdout: the same 1,218 rows) —
+the functions are in `upbn/argcheck.py` on the branch (`identity`, `same_segment`, `exclusion_sets`,
+`row_exclusion`). Until it exists the feature-equality contract is asserted, not evidenced.
+
+### Next actions, in order (owner, 13 December: keeper activation VERIFIED first, then release completion, then productive overnight work; no infrastructure)
+1. Before 14:53 UTC: the manual dependency above — switch the keeper to live and watch its first restart on both workers, or restart the queue workers by hand.
+2. Owner's three release decisions → final staging → upload ONLY after the approval.
+3. `ema.DONE` → 14.1 formal reading; stop-calibration pre-registration + Neon review.
+4. Readouts as arms finish: C1 two-seed outcome then four seeds (amended rules), N2 curve, F2 (five-row table).
+5. Worker 1 next reviewed blocks (Track S): by F2's row — a consolidated G2 design at the admissible step count,
+   or a French schedule block; a second language at the best dose (plan step S5). Worker 2 (Track C): the
+   follow-up that C1's outcome names. Each: pre-registration pushed, Neon review, then queue.
+6. rev7 evidence command; runner reuse path closed at an idle boundary; nothing else of tooling.
+Reviews of the day and their reconciliations: `reviews/20261213_*/` (audit, release, night, ema, n2, trackc, e1,
+keeper, rev7, readout_tools).
+
+## START HERE (any agent: Codex, Neon, another model — the repository is the memory, not a conversation)
+1. `AGENTS.md` (rules, the two tracks), this file, `FINDINGS.md` (what is established, corrected, rejected).
+2. What to do next: `PLAN.md`, section "Execution plan" (ordered steps with GPU-hours, gates, branches).
+3. One canonical document per subject:
+   | subject | document |
+   |---|---|
+   | Track S — supervised model evolution (the line that produces usable models) | `docs/SUPERVISED_TRACK.md`, outcomes per dataset `docs/DATA_OUTCOMES.md` |
+   | Track C — compositionality, mechanisms, corrected objectives (called "Track R" in texts before 13 December) | `docs/NEXT_CYCLE.md` (cycle NC1), `docs/OBJECTIVE_R6.md`; readout `reviews/20261211_evening/NIGHT_READOUT.md` sections 22-28 |
+   | the model as a TTS, releases | **procedure and current pointers: `docs/RELEASE_PROCESS.md`** (latest public model, candidate, internal anchor, what is eligible, what the next release needs); `docs/MODEL_CAPABILITY.md`, `docs/RELEASE_REGISTRY.md`, `docs/RELEASE_POLICY.md`; candidate `releases/v0.2.0-preview.1/` with its decision report `DECISION.md` |
+   | anchors, genealogy | `docs/MODEL_REGISTRY.md`, `docs/GENEALOGY_AND_RELEASE_ROADMAP.md` |
+   | how to run anything | `docs/STANDALONE.md` (launchers, guards), cycle runner `experiments/nc1/run.sh` + `entries.py` |
+   | findings ledger and gates | `reviews/20261210_neon_r3_audit/` (`AUDIT_LEDGER.md`, builder `build_ledger.py`) |
+   | UPB / STIT / mynah-s2s | `docs/ECOSYSTEM.md` |
+   | storage, budget | `docs/storage.md`; "Budget" below; `standalone/budget.py` |
+   | independent reviews and dispositions | policy `docs/REVIEW_POLICY.md`, status `docs/REVIEW_STATUS.md`; `reviews/20261212_nc1/review/`, `reviews/20261212_r6_objective/`, `reviews/20261212_track_s/`, `reviews/20261213_code_review/` |
+   | cold-start handover test (a fresh agent's report and the gaps it found) | `reviews/20261213_cold_start/` |
+4. Workflow: an agent on the development machine, SSH to both workers (`dgx` = worker 1, `dgx2` = worker 2), the
+   independent reviewers locally (`docs/agent-workflow.md`: Codex, Neon, an OpenCode model — interchangeable). No
+   agent runs on the workers.
+
+## Release line (13 December)
+Latest public: `v0.1.0` (G0). **Candidate `v0.2.0-preview.1` (G1, EMA weights; evaluated preview languages cs,
+en, it, sw; no French, no Kabyle) is staged on worker 1, NOT uploaded. Two independent reviews were reconciled
+(`reviews/20261213_release/`). It waits for the owner: listening to the 22 samples (no human has listened),
+the weights' licence, then the approval of the exact files** (`releases/v0.2.0-preview.1/DECISION.md`; staging and self-test `tools/release/stage_release.sh`).
+Its main measured weakness: trailing non-speech and a stop frame that partly follows the seed
+(`reviews/20261213_release/STOP_FRAMES.md`) — also a new stop measurement for Track S's gates (section 14.2c).
+No Kabyle or French arm is eligible for release; the next generation (G2) is a consolidated run whose
+prerequisites are listed in `docs/RELEASE_PROCESS.md`.
+
+## Running (verify before acting: `python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json` on each worker)
+**13 December, 08:37 UTC: both workers run queued work.** Queue workers were started by hand at 06:53 UTC (they
+end at their 8-hour limit about 14:53 UTC). Budget at 07:21 UTC: 85.1 of 140 GPU-hours used. **Forecast,
+corrected by the execution audit: generations take a third to a half of their estimate and trainings about
+their estimate, so what is queued ends between about 11:00 and 12:00 UTC, not in the afternoon.** The next
+reviewed chain must be in the queues before that (see "Next").
+**Execution audit of the day** (`reviews/20261213_audit/AUDIT.md`; tools `experiments/nc1/audit_entries.py`,
+`audit_pairs.py`, `audit_pending_outputs.py`; reviewed adversarially): at 08:34 UTC 45 completed entries and 37
+raw / EMA pairs VERIFIED within a stated scope, nothing reused or failed, no training completed yet. It is re-run
+when each training ends and before any table is quoted: a result is used only if its entry is VERIFIED there.
+A GPU sampler writes `~/upb-runtime/audit/gpu_util.csv` on each worker since 08:21 UTC.
+Added since 08:00: the step-2,000 panels of `K0X` (its weights are not bitwise those of `K0L`), the eval-only
+probes of section 14.2b (worker 2), the second seed of the plain chain's first stage `A0b` (worker 1). **Block E1
+(cool-down) was refused by its review and is NOT queued** (section 14.3).
+| worker | chains, in queue order | specification, rules |
+|---|---|---|
+| 1 | `SA-ema-*` (anchor raw and EMA, `K0Lb`, `K0`, French on EMA) → `SA-n2-*`: `K0Xb` (plain, 4,000 steps, seed 2) + EMA panels → `SA-c1-*`: `PXZS1` (plain joint holdout {zˤ, sˤ}, seed 1) + panels + strength sweep | `reviews/20261213_ema/specs/`, `docs/SUPERVISED_TRACK.md` 14.1 · `reviews/20261213_n2/specs/`, section 16 · `reviews/20261213_trackc/specs/`, `docs/NEXT_CYCLE.md` "Block C1" |
+| 2 | `SA-ema-*` (`K0L`, `K0b`, `AB6n`, `K0s`, `B6d` on EMA) → `SA-n2-*`: `K0X` (4,000 steps, seed 1), `A0` (stage 1 of a plain chain) + EMA panels → `SA-mix-*` (three raw / EMA mixes of `K0L`: section 14.2) → `SA-c1-*`: `PXZS2` (seed 2) | the same |
+
+Worker-side readouts, no development machine needed (tmux sessions on worker 1; each ends with a marker under
+`~/upb-runtime/exp/nc1/logs/`, `<tag>.DONE` or `<tag>.FAILED` with the reasons inside; tables under
+`~/upb-runtime/exp/nc1/tables/`): `upb-ema-readout` (`experiments/nc1/readout_ema.sh`: scoring and the paired
+raw / EMA tables), `upb-n2-readout` and `upb-c1-readout` (`experiments/nc1/readout_arms.sh`: joint tables and
+parent-language recognition of the block's arms). They decide and queue nothing: the verdicts are read from their
+tables by the rules of each block. **Not automated, to be done by whoever reads them:** the CPU weight comparison
+of `K0X` / `K0Xb` at step 2,000 with `K0L` / `K0Lb` and the step-2,000 panels if they differ; the admission of
+`A0B0` (section 16, rule 4); raw panels for block N2 where 14.1 flags a partner; the STIT stop readout of the
+mixes (section 14.2: `experiments/nc1/stit_manifest.py`, then `stit regress`).
+**What happened in the night of 12-13 December, stated plainly:** after the readouts were committed (23:46 UTC)
+NOTHING was queued; both workers reached their 8-hour limit about 05:07 UTC with empty queues and both GPUs were
+idle until 06:53 UTC. No blocker existed: the deployment and the raw-against-EMA step were authorised and were
+deferred by the coordinator's own choice. Rule since then (`AGENTS.md`, session procedure): before a session
+ends, the next reviewed and pre-registered chain is in the queues, and the readout that follows it runs on a worker.
+**Deployed on both workers, 13 December 06:40-07:20 UTC** (checkout `c6aee34`): everything reviewed since the
+outage — verdict tool, transfer helper, launcher guards with the default receipt, EMA generation step, the paired
+readout tools — with the full test suite (809 passed on each) and a 6-step smoke on each (`SA-dep13-SMOKE`: PASS);
+STIT `fac6630` is the canonical pin on both (`~/upb-runtime/stit/current`). NOT installed: the 419-finding ledger
+(the installed one, 397 findings, still gates stage `R6P`: COMPLETE on both, checked by a gate dry run today).
+**Keeper**: cron on both workers, from the LIVE checkout, still `--dry-run`. Fourth review: GO LIVE WITH
+CONDITIONS (`reviews/20261213_keeper/RECONCILIATION.md`, round 4): fixes applied and tested on both workers (37
+tests each); the switch to live is made before the natural expiry of the workers (about 14:53 UTC) and the first
+start is WATCHED. Until that handoff has been seen on a worker, the keeper is not left unattended there.
+**First signal of the raw-against-EMA diagnostic (PARTIAL, descriptive, not the pre-registered reading):** on the
+two arms generated so far (`K0L`, `K0b`) the EMA weights give longer audio (duration ratio 1.2-1.4 against
+0.9-1.06 on raw) and more generations at the frame cap on every panel (e.g. `K0L`: zˤ 11 against 0 of 146, full q
+18 against 0 of 407, parent languages 20 against 9 of 188). Prediction (iii) of section 14.1 is failing. Every
+stopping statement of readouts 29-35 is on raw weights; the weights a fork starts from and an export ships are EMA.
+**French, paired (CPU; table `c9_french_paired_*` on worker 1, to be re-made with the corrected tool and copied
+to the repository with the EMA readout):** the four one-hour arms are worse at 1,000 than at 500 steps with
+intervals excluding zero (+0.020 to +0.059 per sentence); three hours are flat (−0.003) but stop worse (8 against
+0 of 200 at the cap); selection against random: no advantage at 500 steps in either seed, an advantage at 1,000
+in the first seed (−0.019) that the second does not repeat (+0.003).
+**Track C, 13 December (CPU):** the reading of the front-normalisation probe is corrected (readout 33.1) and
+variant V1 is not pursued as written. Probe P2 (readout 36, 36.1): on ten checkpoints the base of every
+pharyngealised segment is linearly recoverable at the encoder's output once the shared modifier direction is
+removed, held-out or seen, and the three joint-holdout encoders are equal on every mean and linear measure — yet
+the swaps of readout 28.4 show that seed 2's ENCODER carries the base loss: the operative difference is not
+captured by those measures. Block C1 (plain joint holdout, two seeds) is queued.
+**Reviews of 13 December** (each with its reconciliation in its directory): EMA step and rules
+`reviews/20261213_ema/`; block N2 `reviews/20261213_n2/` (version 1 refused by both reviewers and never run);
+readout tools `reviews/20261213_readout_tools/` (two rounds); keeper round 4 `reviews/20261213_keeper/`; Track C
+`reviews/20261213_trackc/` (extra high; its ranking of the backbone is rejected with the evidence of 28.4);
+trainer branch `reviews/20261213_rev7/` (third pass and a verification). Three reviewer channels are in use and
+interchangeable (`docs/agent-workflow.md`); the OpenCode one runs in an enforced read-only workspace.
+**Branch `trainer-rev7`** (commit `bc35d41`, pinned to NO stage, nothing runs it): exclusion on the segmenter's
+canonical form, unreadable rows removed instead of repaired, stop loss logged by class, pair parser and the
+data-preparation module pinned; 54 pure tests, 115 torch tests on a worker's CPU; on the real Kabyle manifest no
+token is unreadable and the exclusions in use remove exactly the rows of revision 6. Owed: a final independent
+pass (running), a 6-step smoke at an idle boundary, the definition of a stage.
+**Open on the runner** (not changed while both queues run on it): the reuse of a complete generation directory
+checks the recorded weights but not the checkpoint (`reviews/20261213_readout_tools/RECONCILIATION.md`).
+**Next, in order**: (1) read the EMA diagnostic by its rules when `ema.DONE` / `ema.FAILED` appears, after
+re-running the audit; before the paired table is quoted, re-score one raw panel of 12 December through the
+collection path and compare item by item (`reviews/20261213_e1/RECONCILIATION.md`, part B); (2) read the three
+mixes (14.2) and the probes (14.2b) with the STIT stop table, and the stop-logit traces (`eos_traces.jsonl`,
+CPU, not written yet); (3) from those, redesign the cool-down block (integral preserved, groups separated,
+complete decision table), have it reviewed, queue it — this is what the GPUs run next and it must be ready by
+about 11:30 UTC; if it is not, the idle GPU's blocker is exactly that review; (4) `K0Xb` at step 2,000: weight
+comparison with `K0Lb`, then `spec_w1_n2_2k.json`; the mean of `K0X`'s three raw checkpoints (`K0X-AVG`) when its
+training has ended; `A0B0` by rule 4; (5) the keeper's watched handoff at about 14:53 UTC — the queues must hold
+work past it; (6) block C1 by its ordered outcomes.
+**Still owed (CPU)**: stage-1 telemetry of revision 6 (30.4 item 8); alignment coverage and common-sample
+comparisons (31.4 item 5); the 419-finding ledger installation; the EOS and architecture reviews reconciled point
+by point (`reviews/20261213_eos/`, `reviews/20261213_architecture/`).
+
+## What is established today (details and numbers: `FINDINGS.md`, readout sections 28-29, the documents above)
+- **G1 as a TTS** (matched panel, same items, prompts, seeds and recogniser): at the real-speech floor on it, cs,
+  en, sw and not worse than Mixed23 or generation 0 on any of them; hi, xh, yo, rw are UNCALIBRATED on the
+  recogniser; G1 stops worst (yo 7 of 24 at the frame cap). Inference export and a standalone loader are verified
+  (12 of 12 items identical to the reference evaluator). Nothing is published from G1.
+- **Cycle NC1, first seed**: a first capability is acquired alone (110 of 150); after a second stage it is PARTIALLY
+  retained (89; the loss is in the marking, not the base), a replay-only continuation keeps it (107), the reverse
+  order keeps it (116). The second capability has NO valid evaluator (its control failed): everything about it is
+  UNSUPPORTED.
+- **Second seed**: the order effect is REPLICATED (reverse order ahead by 27 and 26 tokens); retention after a second
+  stage is PARTIAL in both seeds; rehearsal of the first capability's rows keeps it (121).
+- **The twin term damages the plain twin** (plain h: 0, 0, 1, 0 of 31 against 20-22) when its pair is trained from
+  a model where the margin is not yet met AND the encoder is trained; not otherwise (correction in section 29.2).
+  Trainer revision 6 (options off by default; bit-identical to revision 5 when off) holds the corrected objective;
+  its pilot stage 1 is read (readout 30.1, 30.4): plain h survives, plain k does not without the anchor, and
+  neither arm separates q from k better than revision 5.
+- **Plain supervised Kabyle**: at 1,000 steps (`K0`, `K0b`, two seeds) the emphatics are PARTIAL (joint 85, 72
+  against 100-118 with the twin term), the plain twins preserved, parent languages not degraded (`K0`); at 2,000
+  steps (`K0L`, one seed) the joint rule is met (108). Stopping differs strongly between seeds and is read on raw
+  weights only: not characterised (readout 31.4).
+- **Weight merge of two arms** (diagnostic): not a consolidation; the full sum destroys both plain twins and degrades
+  the parent languages.
+- **Stopping regresses in every continuation**, with or without the twin term (6-22 of 188 at the cap against 0).
+- q grows with exposure (30-46 of 110 at 1,000 steps, 44-64 at 2,000).
+- In the weak holdout seed the ENCODER carries the loss of the base; a lower modifier strength restores it.
+- **No plain supervised acquisition had ever been run on G1** (independent review of the strategy): `K0` and the
+  French round are the first.
+- Data selection (CPU): one selected hour of French covers the context TYPES of three random hours, but not their
+  exposure (contexts with five or more examples: 659 against 629 and 849).
+
+## Trainer, gates, budget
+- The checkout's acquisition trainer is **revision 6** (`upbn/acquire3.py`, `objective3.py`; pinned as `v6/` on
+  both workers, digest `922655d9…4055`). A gated training asks for stage **`R6P`** (`UPB_GATE_STAGE=R6P` in the
+  queue entry; default `NC1` is bound to revision 5 and is refused from this checkout — by design).
+- A donor set other than the Kabyle default needs a licence receipt (`UPB_DONOR_RECEIPT`), or the launcher refuses.
+- Ledger: the checkout's ledger has 419 findings (D13-01 to D13-22: code reviews of 13 December, the outage, the
+  STIT trees on the workers); the one INSTALLED on both workers is the earlier 397-finding file (sha256
+  `9b5a4a29…97b4`) and stays so while chains run: installing the new one changes the hash every gate checks. PATCHED is
+  not VERIFIED; review status per component: `docs/REVIEW_STATUS.md` (launchers: patched twice, re-review pending —
+  results launched through them are valid as runs, PROVISIONAL as far as the guards' guarantees go).
+- STIT: the code of this checkout needs STIT `main` @ `fac6630` (selector 5, identity 3, `stit.receipt` 1 —
+  `experiments/s1/build_dose.py` imports the receipt; checked from fresh clones of both repositories on
+  2026-12-12). INSTALLED on the workers and used by every result so far: worker 2 `~/upb-runtime/stit/current` =
+  `66eb14b` (selector 4; all selections ran there), worker 1 = `986d853` (no consumer); historical readouts
+  `ff68d3d`. The workers' pin is NOT moved while chains run; `fac6630` is installed with the next deployment.
+- **Budget: ceiling 140 GPU-hours** (owner, 2026-12-12 evening; indicative 30 Track S / 24 Track R / 6 reserve).
+  Guard at 21:06 UTC: 81.1 used, 58.9 remain. Read it on a worker with
+  `cd ~/upb && . standalone/env.sh && python3 standalone/budget.py 0 /tmp/b.json`.
+- No public model upload without the owner's approval of the exact files.
+
+## Research anchors (never overwritten; `docs/MODEL_REGISTRY.md`)
+**W2-HYBRID** (G1, primary), **W2-HYBRID-P2** (independent alternative), **W2-FLAT** (scientific control). Research
+continues from DERIVED checkpoints. Finished arms are reduced to snapshots; generated audio is kept as verified FLAC.
+
+## Open blockers (in order of weight)
+1. Evaluators: no valid measure for ħ; hi, xh, yo uncalibrated on the phone recogniser (the legacy word-error
+   recogniser is not wired into the standalone path); no calibrated rule for the new French sounds; no speaker
+   similarity or listening evidence for G1. Reusable replacements go to STIT (`stit.identity`, `stit.select` exist).
+2. Stopping: yo in G1; every continuation so far regressed stopping; the EMA restarts at a fork (ledger D12-20).
+3. One seed for most of today's arms: replications are queued or planned (`PLAN.md`).
+4. Release candidate `v0.2.0-preview.1`: open items in its `RELEASE.json` (listening, speaker similarity, yo
+   stopping, the xh data source, the weights' licence, the owner's approval).
+5. Storage: worker 1 has 920 GiB free, worker 2 1,042 GiB (owner's working target 1 TiB; the guard's thresholds are
+   lower: `docs/storage.md`); retain finished arms before starting new families.
+6. Old lanes on worker 2 (`dgx2r9t`, `dgx2r9y`) hold entries of abandoned plans: never start a worker on them.
+
+## Decisions that need the owner
+Any upload or release; a change of the budget ceiling; deleting anything that is not a listed scratch file; the
+weights' licence; promotion of a generation (the gates of `docs/SUPERVISED_TRACK.md` section 6 are necessary, the
+decision is the owner's).
+

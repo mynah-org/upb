@@ -1,252 +1,127 @@
-Confirmed: `END-OF-BUNDLE-MARKER-7Q4` is visible and the bundle was received untruncated. (In addition to the inlined bundle, I read the actual launcher, queue, keeper, broker, STIT-install, and analysis files in this checkout to verify every file-level recommendation.)
+## Part A — Section 6.10 (Averaged vs. Raw Weights)
+
+### 1. Is the weight-space argument sound?
+**No — it refutes one narrow claim (1,000-step global weight lag) and surfaces a real recipe defect (`lr_min_ratio = 1.0`), but it does not refute functional lag on acquired sounds or establish "noise shell" as the explanation.** Two core flaws undermine it:
+
+1. **Global unweighted Euclidean norm (sampled 1-in-16) is blind to task-critical subspaces.** In a flow-matching transformer + `hybrid_v3` + stop head, >95% of parameter norm sits in backbone attention/FFN matrices diffusing under constant-LR Adam. The tiny parameter subsets that actually carry Kabyle acquisition (`zˤ`/`sˤ`/`q` embeddings/modifiers, which get sparse gradients) or stopping (the stop head) can lag substantially while global L2 norm shows 0.91 progress. Weight-space distance is also non-invariant across normalization layers and does not equal functional distance.
+2. **The numbers contradict a fixed $\beta = 0.999$ EMA.** Under constant $\beta = 0.999$ ($\tau = 1000$ steps), expected progress fraction $\langle \theta_{\text{EMA}} - \theta_0, \theta_{\text{raw}} - \theta_0 \rangle / \|\theta_{\text{raw}} - \theta_0\|^2$ on a drift or random walk grows with $t$ ($\approx 0.12$ at $t=250$, $0.57$ at $2{,}000$, $0.75$ at $4{,}000$, $0.88$ at $8{,}000$). A **constant** $0.91\text{–}0.93$ across all saved steps plus a lag scaling linearly with $t$ ($\approx 180$ at $2{,}000$; $\approx 400$ at $4{,}000$, both $\approx 9\text{–}10\%$ of $t$) is the exact signature of a **step-ramped EMA decay** (such as `min(0.999, (1+t)/(10+t))`, whose effective lag is $\approx t/10$ throughout $t < 9{,}000$) or a projection artefact on sparse chords. Verify the actual EMA decay schedule in code before drawing conclusions from 6.10.
+
+### 2. What each measurement does and does not license
+| Measurement | Licenses | Does NOT license |
+|---|---|---|
+| **Progress fraction 0.91–0.93** | In global L2 space, EMA is near the radial endpoint, not halfway back. | Absence of lag in small, sparse-gradient modules (encoder phone/modifier rows, stop head); nor that 0.91 holds under fixed $\beta=0.999$. |
+| **Nearest point on saved path (~180 behind at 2k; ~400 at 4k)** | Modest global lag along the piecewise-linear chord of *saved* checkpoints, proportional to $t$. | That 180–400 steps is functionally small on a steep acquisition/overfitting curve (1 h French degraded between 500 and 1,000 steps); chord projection also distorts curved paths. |
+| **Off-path share (50–87%)** | EMA sits off the raw trajectory (inside its convex hull). | That the offset is *noise*: in high dimensions, the time average of even a noiseless curved trajectory or momentum path lies mostly off the path and off sparse chords. |
+| **$\sim\sqrt{t}$ displacement** (`1.4…10.4`; log-log slope $0.58$, late slope $0.53$) | Late global weight motion is largely diffusive/un-annealed, matching constant-LR Adam. | That the low-dimensional *signal* subspace is a random walk; null-space diffusion always dominates global L2 norm in deep nets. |
+| **Constant LR (`lr_min_ratio = 1.0`)** | High late-step weight variance is expected; LR decay is a first-order recipe variable to test. | That constant-LR noise alone explains the 2,000-step sign flip or the anchor's stop gap (34 vs. 10 caps). |
+
+### 3. Is "noise shell" the right reading?
+**Only partly, and it overreaches.** An isotropic noise shell around a smoother center *can* explain a systematic stop-head advantage for EMA (via asymmetric cliff sensitivity: random perturbations push stop logits past the cap boundary), and it predicts unsystematic raw-vs-EMA differences on flat metrics. However, it fails to separate three competing mechanisms: (i) **cliff-asymmetric parameter noise** (true noise shell), (ii) **module-specific lag** invisible to global 1-in-16 sampling, and (iii) **finite-sample + generation-seed evaluation noise** (150 tokens / 12 sentences can easily flip by $\pm 10\text{–}20$ tokens even between functionally identical weights). Note also that 6.10's own proposed criterion ("differ by less than the seed-to-seed spread") is **statistically invalid**: a real, systematic *within-seed paired* raw-vs-EMA difference can be smaller than *between-seed* spread.
+
+### 4. Function-space check to settle it with existing audio
+Using existing anchor/continuation EMA+raw audio and the already-queued `n2r` raw curve panels (zero new training):
+1. **Paired directional bracketing on BOTH an improving and a degrading metric (sentences as clusters, paired within run/seed):**
+   - Check Kabyle acquisition (`zˤ`, `sˤ`, `q` counts) **and** Swahili retention error across $\text{raw}(t-\Delta)$, $\text{EMA}(t)$, and $\text{raw}(t)$ (e.g., $t=3000, 4000$).
+   - **Lag signature:** $\text{EMA}(t)$ lies strictly between $\text{raw}(t-\Delta)$ and $\text{raw}(t)$ in the *opposite* raw direction on the two metrics (lower Kabyle acquisition *and* less Swahili forgetting than $\text{raw}(t)$).
+   - **Noise-shell signature:** $\text{raw}(t)$ underperforms $\text{EMA}(t)$ on *both* stopping/retention and (on average) acquisition, with higher step-to-step volatility ($\|\text{err}(\text{raw}, t) - \text{err}(\text{raw}, t-\Delta)\|$ larger than EMA's) and no consistent bracketing.
+2. **Per-utterance prediction-vector distance:** For the same sentences, represent each checkpoint by its vector of per-token probe scores / per-sentence phone errors $v(\cdot)$ and test whether $\|v(\text{EMA}(t)) - v(\text{raw}(t-\Delta))\| < \|v(\text{EMA}(t)) - v(\text{raw}(t))\|$ (paired bootstrap over sentences).
+3. **Evaluation-noise floor on `K0L`/`K0Lb`:** Compute paired sentence-clustered 95% CIs on the existing 2,000-step raw-vs-EMA deltas; if both CIs cross zero, the "sign flip" is evaluation noise rather than a weight-space phenomenon. *(Optional zero-GPU complement: re-run the weight-space lag script per module — encoder rows, stop head, backbone separately.)*
 
 ---
 
-### 1. Remaining single points of failure (ordered by cost)
+## Part B — Probe ZS1 (Tightening Rules Before Opening Tables)
 
-1. **Unmonitored 8-hour worker expiry (no installed keeper)** — *Cost: 1.9 GPU-h lost in the outage and recurs every 8 h unconditionally (`standalone/start_worker.sh` hard-codes `--max-runtime-s 28800`).*
-   - **Smallest fix:** Reconcile the second review of [standalone/keeper.py](standalone/keeper.py), fix its fallback `--min-free-gb` default from `"100"` (line 258) to read `config/local.env` (`350`), and install a 10-minute cron job on both workers invoking `keeper.py` (with `--dry-run` for the first 24 h, then live). Do **not** blindly run `start_worker.sh` from `@reboot`; let `keeper.py` handle post-reboot starts so orphan `RUNNING` entries always halt cleanly.
+### 1. Are S / C / F the right decomposition?
+**Useful as a coarse first pass, but flawed in three ways that will blur the verdict if left unsplit:**
+- **Class C conflates two different mechanisms:** *modifier-lane combinations* on seen bases (nasal vowels, ejectives `kʼ`) vs. *core-lane feature recombinations* (`y, ø, ɨ, ɯ, β`). Pooling them repeats the exact error flagged in 6.2/6.9: `hybrid_v3` could win pooled C purely via modifier transfer while failing completely on core recombination.
+- **Class S conflates well-trained phones with marginal/rare types** (151 types in 7 languages includes rare symbols/loanwords seen a handful of times) and ignores **allophonic / English-foundation leakage** (an IPA symbol absent from the 7-language manifest may still exist allophonically in training or in the English foundation, e.g., nasalized vowels before nasals).
+- **Transcription convention ≠ acoustic identity:** broad IPA symbols map differently across corpora, and suprasegmentals (tone, length) are outside the S/C/F partition.
 
-2. **Coordinator-gated conditional continuation** — *Cost: 2.5 GPU-h idle on worker 2 during the outage; repeats at every multi-stage branch (R1→R2, S1→S3/S4).*
-   - **Smallest fix:** Pre-queue conditional follow-on chains as `HELD`, commit a machine-readable rule file (`upb-branch-rule/1`, section 2 below), and run a deterministic worker-side evaluator `standalone/decide_branch.py` after the upstream readout finishes to release the matching `HELD` branch via `qrelease.py` (or leave it `HELD` on any ambiguity/control failure).
+### 2. How the hybrid-vs-flat reading on class C can mislead
+1. **Flat encoder OOV fallback (primary trap):** How does `W2-FLAT` encode a symbol never seen in its 151-type training set? If it maps unseen symbols to `<UNK>`, a frozen random row, or drops them, `flat` is guaranteed to emit garbage/deletions on C. `hybrid` can then beat `flat` by $\ge 0.10$ simply by emitting a **plain base substitute** or avoiding alignment-wrecking deletions—not by synthesizing the target C phone! Conversely, if `W2-FLAT` splits Unicode codepoints into base + combining diacritic, it behaves like a modifier model on diacritic C phones while failing on atomic C phones.
+2. **Recogniser inventory, normalization, and language-prior bias:** If the STIT aligner strips diacritics or merges allophones (`β→v`, `ɨ→i`), base-fallback gets scored as correct. And a recogniser can hit $\ge 50\%$ recall on *real* speech either by over-predicting a symbol (low precision) or via native acoustic context that synthetic speech lacks.
+3. **Null-language conditioning mismatch in the negative control:** All 16 unseen languages use `--unknown-language null`. If the class-S negative control (`±0.05`) pools S across all 23 languages, the 7 trained languages (run with real language IDs) will dilute a large hybrid-vs-flat gap that occurs *specifically under null conditioning*.
+4. **Single flat parent vs. two hybrid parents:** Both `ZS1H − ZS1F` and `ZS1H2 − ZS1F` share the **same** single flat seed. A random seed deficit of 0.04 in `ZS1F` shifts *both* comparisons together and creates correlated false positives/negatives.
+5. **Token counts, lexical clustering, and pooling domination:** With $\le 24$ sentences/language, "$\ge 20$ tokens" can come from a single repeated function word (e.g., Amharic epenthetic `ɨ`), and token-pooled C will be dominated by 1–2 high-frequency types/languages rather than measuring general composition.
+6. **Own-voice prompts and cap contamination:** Own-voice native prompts leak target-language vowel space/allophony into the flow decoder. Separately, if one parent caps or truncates more often under `null` conditioning, alignment shifts pollute C-token error rates.
 
-3. **Worker 1 as sole scoring, collection, and table-storage host (plus ad-hoc tmux scripts and a fail-open peer read in `budget.py`)** — *Cost: worker 2 cannot score its own panels (`kab_probe_score.py` on worker 2 was diverged `51e2df00…`), collections depend on hand-written `$UPB_RUNTIME/exp/nc1/logs/wait_c*.sh` scripts, result tables live on one disk until committed, and a single worker reboot halts both workers' budget checks.*
-   - **Smallest fixes:**
-     - Add a **second, CPU-only queue** (`~/upb-runtime/queues/cpu.json`, with its own worker + keeper) rather than putting 45-minute CPU readouts into `standalone.json` (which would block the GPU). Convert `wait_c7.sh` / `wait_c8.sh` into standard `collect` / `preserve-score` entries in `cpu.json` that depend on polling/verifying upstream `results.json` completion and append a verified `rsync`/`tar`+SHA-256 mirror of `$UPB_RUNTIME/exp/nc1/tables/` to the peer.
-     - Deploy the pinned scorer (`runtime/probe/kab_probe_score.py`, `c9eca6c9…`) and calibrated probes on worker 2 (validated against worker 1 on one 12-item generation, 0 score delta) so scoring is symmetric.
-     - Fix [standalone/budget.py](standalone/budget.py#L49): remove `2>/dev/null || echo '[]'` from the remote `cat ~/upb-runtime/queues/standalone.json`. Right now, if the peer's standalone queue path is missing or unreadable while SSH succeeds, `budget.py` silently treats the peer as having `0` GPU-hours used (fail-open). Require the file to exist or check `test -f` explicitly.
-
-4. **Silent stalls when the development machine is offline (no worker-side alerting)** — *Cost: `KEEPER_ATTENTION`, orphan `RUNNING` entries, low disk, or a stalled peer fetch sit unnoticed for hours.*
-   - **Smallest fix:** A 30-line cron script `standalone/heartbeat_alert.py` on both workers checking (a) presence of `KEEPER_ATTENTION`, (b) admissible `PENDING` entries with no held worker lock for > 20 min, and (c) free disk `< UPB_MIN_FREE_GB`, sending state-change-only alerts to a webhook/ntfy URL stored in `config/local.env` (git-ignored).
-
-5. **Development machine as sole host for independent reviews, write-mode agents, and uncommitted context** — *Cost: review calls die on reboot, uncommitted work (`tools/release/prepublish_check.py`) is orphaned, and 25 min of conversation context was lost.*
-   - **Smallest fix:** Owner installs `agy` on worker 2 (`bash ~/agent-cli/antigravity/install.sh`) and creates the unprivileged Unix user for Codex + [tools/coordinator/broker.py](tools/coordinator/broker.py) on worker 1 (`docs/coordinator.md`). Keep the stored-prompt convention (`PROMPT_*.md` written before calling the reviewer) and commit WIP tools to a non-main branch before starting long waits.
-
-6. **Unchecked cross-worker drift in STIT trees, installed ledger, and `config/local.env`** — *Cost: silent split-brain between workers (already hit in ledger D13-10 and the 397-vs-407 ledger split).*
-   - **Smallest fix:** Add a read-only `standalone/preflight_check.py` that reads one repo-tracked `config/pins.json` and verifies on both workers: checkout HEAD, `v6/SOURCES.sha256`, installed `UPB_LEDGER` SHA-256, STIT tree SHA-256, and `verify_env.sh` status before launching any new family.
-
----
-
-### 2. Machine-readable decision rules for worker-side conditional continuation
-
-#### Minimal file format (`schema: "upb-branch-rule/1"`)
-Store each rule in the repo (e.g. `experiments/nc1/rules/<rule_id>.json` or `experiments/s1/rules/<rule_id>.json`) **committed before the upstream chain starts**, and record its SHA-256 in the owner/coordinator approval list (`~/upb-broker/approvals` or `$UPB_RUNTIME/approved_rules.txt`):
-
-```json
-{
-  "schema": "upb-branch-rule/1",
-  "rule_id": "r6-stage1-to-stage2",
-  "plan_ref": "docs/OBJECTIVE_R6.md#section-5",
-  "upstream_complete": {
-    "local_queue": ["SA-nc1-B6d-TRAIN", "SA-nc1-B6-TRAIN"],
-    "peer_queue": [],
-    "collection_done_file": "$UPB_RUNTIME/exp/nc1/tables/c6_DONE"
-  },
-  "tables": {
-    "hx_joint": {"path": "$UPB_RUNTIME/exp/nc1/tables/c6_hx.json", "schema": "upb-joint-table/1"},
-    "qx_joint": {"path": "$UPB_RUNTIME/exp/nc1/tables/c6_qx.json", "schema": "upb-joint-table/1"},
-    "qx_qk":    {"path": "$UPB_RUNTIME/exp/nc1/tables/c6_qx_qk.json", "schema": "upb-identity-apply/1"}
-  },
-  "evaluator_controls": [
-    {"table": "qx_qk", "path": "status", "op": "==", "value": "COMPLETE"},
-    {"table": "qx_qk", "path": "calibration_status", "op": "==", "value": "validated"},
-    {"table": "qx_qk", "path": "systems.real.q.share", "op": ">=", "value": 0.90, "min_read_path": "systems.real.q.read", "min_read": 400},
-    {"table": "qx_qk", "path": "systems.parent.q.share", "op": "<=", "value": 0.05}
-  ],
-  "predicates": {
-    "B6d_h_ok":    {"table": "hx_joint", "path": "systems.B6d.ħ|h|ħ.twin_decoded_twin", "op": ">=", "value": 12, "min_read_path": "systems.B6d.ħ|h|ħ.twin_read", "min_read": 31},
-    "B6d_k_ok":    {"table": "qx_joint", "path": "systems.B6d.q|k|q.twin_decoded_twin", "op": ">=", "value": 45, "min_read_path": "systems.B6d.q|k|q.twin_read", "min_read": 73},
-    "B6d_g_ok":    {"table": "qx_joint", "path": "systems.B6d.q|k|q.twin_decodes.ɡ",    "op": "<=", "value": 8,  "default_if_absent_key": 0},
-    "B6d_q_ok":    {"table": "qx_qk",    "path": "systems.B6d.q.share",               "op": ">=", "value": 0.32, "min_read_path": "systems.B6d.q.read", "min_read": 400},
-    "B6d_kfa_ok":  {"table": "qx_qk",    "path": "systems.B6d.k.judged_positive",     "op": "<=", "value": 4,    "min_read_path": "systems.B6d.k.read", "min_read": 73},
-    "B6d_q_grey":  {"table": "qx_qk",    "path": "systems.B6d.q.share",               "op": "in_open", "value": [0.15, 0.32]}
-  },
-  "ambiguous_if": ["B6d_q_grey"],
-  "match_mode": "unique",
-  "branches": [
-    {
-      "name": "release_stage2_from_B6d",
-      "when": {"all": ["B6d_h_ok", "B6d_k_ok", "B6d_g_ok", "B6d_q_ok", "B6d_kfa_ok"]},
-      "release_ids": ["SA-nc1-AB6n-TRAIN", "SA-nc1-AB6-TRAIN"],
-      "entries_payload_sha256": "<sha256 of canonical JSON of those HELD entries>",
-      "max_gpu_h": 0.85
-    },
-    {
-      "name": "stop_stage1_failed",
-      "when": {"not": {"any": ["B6d_q_ok"]}},
-      "release_ids": [],
-      "max_gpu_h": 0.0
-    }
-  ]
-}
-```
-Note: [experiments/nc1/preserve_score.sh](experiments/nc1/preserve_score.sh) currently prints a text table and writes no machine-readable summary; add a 15-line JSON dump (`schema: "upb-preserve-summary/1"` containing `real_speech_floor`, `by_system[arm][lang] = {per, cap, items}`) so Track S rules read structured JSON, never parsed logs. Also have [experiments/nc1/analyze.sh](experiments/nc1/analyze.sh) write stable alias paths (or a collection manifest `c6_manifest.json` naming exact timestamped files + SHA-256s) instead of requiring timestamp guessing.
-
-**What counts as ambiguous (releases NOTHING, writes `status: "AMBIGUOUS"` and leaves all branches `HELD`):**
-- Any `ambiguous_if` predicate fires (e.g. a value falls in a pre-declared `PARTIAL` / grey band such as `0.15 <= q < 0.32` or `86 <= joint_z <= 99`, or two candidate arms both pass within the tie-break margin).
-- `match_mode == "unique"` and either `0` or `> 1` branches match.
-- Any paired bootstrap interval crosses `0` or the practical margin (e.g. French selection rule 4).
-
-#### Two concrete campaign rules that ARE mechanical enough
-1. **Track R — Revision-6 Stage 1 → Stage 2 release** ([docs/OBJECTIVE_R6.md](docs/OBJECTIVE_R6.md#L105-L127)): checks `hx_joint` (`twin_decoded_twin >= 12` of 31), `qx_joint` (`twin_decoded_twin >= 45` of 73 and `ɡ <= 8`), and `qx_qk` (`q.share >= 0.32`, `k.judged_positive <= 4` of 73) for `B6d` and `B6`, with explicit tie-break (`B6` vs `B6d`) to release pre-queued `HELD` entries for `AB6n` and `AB6` (cap `0.85` GPU-h). Notably, encoding all 4 rules mechanically would have prevented the prose oversight in `OBJECTIVE_R6.md` §5 line 126 (which originally said "rules 1 and 3" and omitted rules 2 and 4 until readout 30.4 item 7 caught it).
-2. **Track S — French Round 1 calibration + sequential dose/stabilisation branching** ([docs/SUPERVISED_TRACK.md](docs/SUPERVISED_TRACK.md#L222-L234), [PLAN.md](PLAN.md#L25-L31)):
-   - Control: `fr_summary.json` `real_speech_floor.fr <= 0.30` (else `UNCALIBRATED` → release nothing).
-   - Branch A (passed early): `FR1@500.per.fr <= floor.fr + 0.05` AND `FS0@1000.per.fr - FR1@500.per.fr >= 0.05` → release `FR20m`/`FP20m` (cap `1.0` GPU-h).
-   - Branch B (failed at 1 h): `FR1@1000.per.fr > floor.fr + 0.05` → release `FR3` (cap `0.8` GPU-h).
-   - Branch C (stopping/retention regression): `preserve_summary.json` shows any calibrated parent (`cs, en, it, sw`) degraded `> 0.05` or `cap_delta > 2` over `FS0` → release `FR1s` (stabilised recipe, cap `1.0` GPU-h).
-
-#### Two concrete decisions that MUST stay human / coordinator
-1. **Generational consolidation & promotion (`PLAN.md` S6, [docs/SUPERVISED_TRACK.md](docs/SUPERVISED_TRACK.md#L100-L112))**: requires listening-pack judgment, weighing stopping regressions against acquisition gains, selecting the distant language(s) for S5/S6, licence sign-off, and owner approval of exact hashes.
-2. **Scientific pivots and trainer/objective changes (`PLAN.md` R3 teacher-capped contrast fallback, R5 weak holdout seed diagnosis, or interpreting why `K0s` lost acquisition)**: requires diagnosing *why* a recipe failed, modifying trainer code (`upbn/objective3.py`), and running a new independent review before any GPU run. Readout 30.4 illustrates why: stage 2's scientific meaning changed from "candidate recipe" to "retention-term test" after inspecting the full `q|k` confusion pattern—a judgment call no threshold file can make.
-
-#### Review, testing, and fail-closed boundaries
-- **Review & testing (`HIGH` risk per `docs/REVIEW_POLICY.md`):** Split `standalone/decide_branch.py` into a pure evaluator `evaluate(rule, tables, queue_entries) -> Decision` and a tiny side-effecting releaser. Require:
-  1. Known-answer fixtures mirroring hand-computed NC1/R6/French verdicts.
-  2. Adversarial tests: failed evaluator control (`calibration_status != "validated"`, `floor > 0.30`, missing `real`/`parent` control), missing table/arm/field, `NaN`/`Inf`/`None`/boolean values, `target_scored == 0`, count-invariant violations (reusing [experiments/nc1/verdicts.py](experiments/nc1/verdicts.py#L31-L54) `counts()`), incomplete collection (`_INCOMPLETE_` file present or `_DONE_` missing), `AMBIGUOUS` overlap, modified `HELD` entry command hash, unapproved rule SHA-256, `sum(estimate_h) > max_gpu_h`, and `budget.py` refusal.
-  3. Mutation tests killing mutations to every guard (dropping control check, loosening `>=` to `>`, ignoring `min_read`, ignoring `entries_payload_sha256`, releasing on `AMBIGUOUS`, skipping `budget.py`).
-  4. Mandatory `--dry-run` replay on at least one completed historical stage (`c5` / `c6`) before enabling live release.
-- **Fail-closed points (all 10 must pass or zero entries are released):** (1) rule JSON schema & finite-number check (`parse_constant=refuse`); (2) rule SHA-256 in owner/coordinator approvals file; (3) all `upstream_complete` entries `PASS` + collection `DONE` file present + no `_INCOMPLETE_` marker; (4) every `evaluator_controls` entry passes; (5) table count invariants pass (`verdicts.counts`); (6) every predicate's `min_read` / coverage bound met; (7) `ambiguous_if` empty and exact unique branch match; (8) target entries exist in local queue as `HELD` with exact `entries_payload_sha256`; (9) `sum(estimate_h) <= branch.max_gpu_h` AND `standalone/budget.py` exit 0 AND `upb_need_free` passes AND no `KEEPER_STOP`/`pause_file`; (10) immutable `decision_<rule_id>_<utc>.json` (with SHA-256 of rule and every input table) written and fsynced *before* calling `qrelease.py`.
+### 3. Minimum fixes to ZS1 rules (apply before opening any table; zero extra GPU runs)
+1. **Split C into `C-core` and `C-mod` from code before reading results:** Classify every C symbol strictly by whether `hybrid_v3` activates its modifier lane (`C-mod`: e.g., nasal vowels, ejectives) or only core features (`C-core`: e.g., `y, ø, ɨ, ɯ, β`). Require the general composition verdict (`SUPPORTED`) to hold on **`C-core` macro-averaged across readable types** (at least 2 distinct `C-core` types passing individually), not just token-pooled C. Report `C-mod` separately as modifier transfer.
+2. **Audit `W2-FLAT`'s exact OOV path and score exact-C recall with an absolute floor:** Record from code what `W2-FLAT` does on unseen symbols. Disable diacritic stripping / symbol merging in the aligner, and report a **4-way confusion breakdown** per C type (exact C match / nearest-S substitute / other sub / deletion). Require for `SUPPORTED` not just `hybrid − flat ≤ −0.10`, but also **hybrid exact-C recall $\ge 0.25$** (or $\ge 0.30 \times$ real-speech recall) **and** greater than hybrid's false-positive emission rate of that C phone on its nearest S neighbor.
+3. **Restrict the negative control to unseen languages and use Difference-in-Differences:** Require `|ZS1H − ZS1F| ≤ 0.05` and `|ZS1H2 − ZS1F| ≤ 0.05` on **unseen-language class-S tokens** (same `null` condition), not pooled with trained languages. Also compute paired **DiD** $= (\text{err}_H(C) - \text{err}_F(C)) - (\text{err}_H(S_{\text{same-lang}}) - \text{err}_F(S_{\text{same-lang}}))$ to cancel global seed offset of the single `ZS1F` parent; mark any `SUPPORTED` verdict **PROVISIONAL (single flat parent)**.
+4. **Tighten readability, English-leakage, and cap guards:** Require readable C types to span **$\ge 20$ tokens in $\ge 5$ distinct words and $\ge 5$ sentences**, with real-speech recogniser **precision $\ge 0.50$** (not just recall $\ge 0.50$). Flag any C phone occurring in English/foundation phonology and exclude it from the headline `C-core` count. Report cap/truncation rates per model on the unseen languages and run a sensitivity pass excluding capped utterances.
 
 ---
 
-### 3. Documentation as memory: contradictions, duplicated volatile facts, and restructuring `STATE.md`
+## Part C — Block JT1 (Joint Training Control)
 
-#### Concrete contradictions & duplicated volatile facts still present today
-| fact | conflicting locations |
-|---|---|
-| **R6 stage-1 readout status** | [STATE.md](STATE.md) contradicts *itself*: line 32 says `"READ and written: readout sections 30 (revision-6 stage 1, K0b), 30.4"`, while line 48 says `"its pilot stage 1 has run, its readout is NOT yet read"`. [docs/OBJECTIVE_R6.md](docs/OBJECTIVE_R6.md#L5-L7) and [docs/REVIEW_STATUS.md](docs/REVIEW_STATUS.md#L12) also still say stage 1 is unread / `"no GPU arm read yet"`. |
-| **Canonical STIT commit** | `STATE.md` says `main @ 66eb14b` (plus unpushed `868c3cd` on worker 2); [docs/ECOSYSTEM.md](docs/ECOSYSTEM.md#L28) still says `main @ 986d853` in the interfaces table (contradicting line 22 of the same file!); [docs/STIT_CAPABILITY_MATRIX.md](docs/STIT_CAPABILITY_MATRIX.md#L84-L85) says worker 2 has `440efd3` (with wrong `SOURCE_COMMIT` `b48ea48`) and `986d853` is Mac-only. |
-| **Track C vs Track R name** | `AGENTS.md`, `docs/ECOSYSTEM.md`, and `docs/SUPERVISED_TRACK.md` use **Track C**; `STATE.md` and `PLAN.md` use **Track R**. |
-| **Budget reading** | `STATE.md` says `81.1 / 140` (21:06 UTC); [PLAN.md](PLAN.md#L21) still carries the stale `76.5 / 140` (16:35 UTC) reading despite `DISPOSITION.md` #5. |
-| **Free-disk threshold** | `AGENTS.md` says `100 GB`; `config/standalone.env.example` & `docs/STANDALONE.md` say `UPB_MIN_FREE_GB=350`; [standalone/keeper.py](standalone/keeper.py#L258) defaults to `100` if env unset; [docs/storage.md](docs/storage.md#L25-L28) gives `1 TiB` working target / `500 GiB` healthy / `350` warning / `150` critical. |
-| **Migration & Codex login state** | [docs/coordinator.md](docs/coordinator.md#L60-L68) marks migration stages 4–6 (`~/upb` checkout, compatibility, switching) as `NOT DONE` (contradicting `docs/STANDALONE.md` and `STATE.md`), and contradicts *itself* on worker-2 Codex auth (line 49: `"Logged in using ChatGPT"` vs line 75: `"Codex on worker 2 is NOT logged in"`). |
-| **Machine-2 gated training & smoke cap** | [docs/STANDALONE.md](docs/STANDALONE.md#L126) still lists `"gated training on machine 2"` under `"Still not covered"` (worker 2 already completed `B6d`, `B6`, `K0L`, `AB6` under `R6P`). [config/standalone.env.example](config/standalone.env.example#L20) still defines dead variable `UPB_SMOKE_MAX_STEPS=10` even though [standalone/guards.sh](standalone/guards.sh#L15-L17) ignores it. |
-| **Default gate stage** | [experiments/nc1/run.sh](experiments/nc1/run.sh#L35) defaults `STAGE=${UPB_GATE_STAGE:-NC1}`, which fails closed on revision 6 (`R6P` is required). |
+### 1. Verdict: **REDESIGN**
+Do not pre-register or queue JT1 as written. It spends ~6 GPU-hours on a deprecated untrimmed/constant-LR contract, compares two incompatible trainers with a 2×–4× flow-compute mismatch, lacks a replay-only continuation control, and contains a logically inverted `DRIFT` decision rule.
 
-#### Which files a fresh agent will misread
-1. **`docs/coordinator.md`**: looks authoritative, yet marks completed standalone migration stages `NOT DONE` and contradicts itself on worker-2 Codex login.
-2. **`docs/SUPERVISED_TRACK.md`**: append-only chronology where §4's experiment order is replaced by §10, §11.2's table is superseded by §11.3, and `### 11.3` is physically placed *after* `## 12. K0s` (lines 290–316). A fresh agent reading §4 or §11.2 without reading to line 352 will queue the wrong arm or cite superseded numbers.
-3. **`STATE.md` itself**: the line-32 vs line-48 self-contradiction on R6 stage 1 and the stale `PLAN.md` budget figure immediately undermine trust in "one place for volatile facts."
+### 2. Is compute comparable?
+**No.** The sequential chain (`K0Xb`/`K0Xc`) runs `acquire3.py` with **4 flow draws per step**, whereas the anchor trainer (`JT-U`, `JT-M`, `JT-0`) runs **1 flow draw per step** (plus potentially different optimizer state, batch stratification, and EMA cadence):
+- **Total flow-batch compute:** Sequential chain $= 8{,}000 \times 1 + 4{,}000 \times 4 = \mathbf{24{,}000}$ batch-8 flow evaluations (16,000 parent, 8,000 Kabyle). `JT-U`/`JT-M`/`JT-0` at 12,000 steps $= \mathbf{12{,}000}$ flow evaluations (**half** total compute; `JT-0`'s +4,000 steps are **4× less** flow compute than `K0Xb`'s +4,000!).
+- **`JT-U` vs. `JT-M` exposure arithmetic breaks:** In `JT-U`, Kabyle is $2{,}999 / 14{,}411 = 20.8\%$ of rows $\approx 2{,}500$ steps (already *more* optimizer steps than the chain's $2{,}000$, yet only $31\%$ of its $8{,}000$ Kabyle flow draws). Matching the chain's *absolute* Kabyle flow draws ($8{,}000$) in a 12,000-step 1-draw run would make Kabyle $66.7\%$ of every batch, starving the 7 parents to $4{,}000$ steps (half of G1!). Matching the chain's *share* ($33.3\%$) gives Kabyle $4{,}000$ draws (half the chain's) and parents $8{,}000$ draws. Reading 8k/10k/12k checkpoints cannot fix a 4× gradient-variance and parent-vs-donor ratio mismatch.
 
-#### Is `STATE.md` too long, and what belongs elsewhere?
-It is not too long in bytes (~85 lines), it is **overloaded across four cadences**:
-- **Move out of `STATE.md`:**
-  - `START HERE` directory table → [docs/INDEX.md](docs/INDEX.md) (keep a 2-line pointer).
-  - `"What is established today"` → delete from `STATE.md`; `FINDINGS.md` already owns this (eliminates the line-32 vs line-48 drift).
-  - `"Research anchors"` → `docs/MODEL_REGISTRY.md` (1-line pointer).
-  - `"Code written after the outage, NOT deployed"` & pending review list → [docs/REVIEW_STATUS.md](docs/REVIEW_STATUS.md) (add a `deployed` column: `checkout_only | w1 | w2 | both`).
-- **Keep in `STATE.md` (~35–40 lines):** active chains + CPU tmux/queue scripts, unread readouts checklist, active blockers, owner-decision queue, and a pointer to **`config/pins.json`** — a single tracked JSON holding the 5 volatile machine pins (`trainer_revision`, `gate_stage`, `installed_ledger_sha256`, `installed_ledger_count`, `stit_commit`, `budget_ceiling_h`) so scripts and docs never drift apart. Pick one track name (`Track C` or `Track R`) and grep-replace the other across `AGENTS.md`, `STATE.md`, `PLAN.md`, `docs/ECOSYSTEM.md`, and `docs/SUPERVISED_TRACK.md`.
+### 3. Do the three outcomes partition the space?
+**No — there are four structural holes:**
+1. **The `DRIFT` rule is inverted.** Section 21 defines DRIFT as *"`JT-0` **alone** loses 0.05 or more."* If 4,000 extra constant-LR steps cause Swahili drift without Kabyle, then `JT-U` and `JT-M` (which also run 12,000 constant-LR steps) will **also** lose $\ge 0.05$! Under the written rules, genuine drift lands in `MIXED`, while "`JT-0` alone" actually means *Kabyle regularized Swahili*.
+2. **Sequentiality is confounded with capped replay (S2) and trainer differences (`acquire3.py` vs. anchor trainer).** `JT-0` uses all 11,412 rows in the anchor trainer, while `K0Xb` used 3,000 capped replay rows in `acquire3.py`. If the Swahili loss comes from capped-replay overfitting or `acquire3.py`'s 4-draw/fresh-Adam dynamics, all three JT1 arms will show 0 loss and falsely declare `SEQUENTIAL ARTEFACT`.
+3. **Missing acquisition floor on `INTERFERENCE` and rigid "both joint arms" clause on `SEQUENTIAL ARTEFACT`:** If `JT-U` under-exposes Kabyle (`zˤ < 100`, Swahili flat) while `JT-M` acquires Kabyle (`zˤ ≥ 100`), either outcome falls into `MIXED`. Conversely, `INTERFERENCE` should require Kabyle to actually be acquired (`zˤ ≥ 100`) and compare `JT − JT-0` rather than raw `JT − G1`.
+4. **No cap-rate guard and noisy 0.03–0.05 gap:** If 12,000 untrimmed constant-LR steps increase Swahili caps, PER jumps for stop reasons rather than phonetic interference; and on 12 sentences (panel v1), a 0.02 gap between 0.03 and 0.05 is inside noise.
+
+### 4. Is one seed defensible as a screen?
+**Only on panel v2 ($\ge 50$ Swahili sentences) and strictly as a directional screen—never on the 12-sentence panel.** Between-seed variance in this repo is large (`zˤ` 70–86; stops 20 vs. 9), and `JT-U`/`JT-M` diverge from G1's trajectory from step 0 once Kabyle rows enter the shuffle. One seed on panel v2 is defensible to distinguish ~0.00 from ~0.08 before paying for seed 2, provided the trainer/flow-draw mismatch is fixed and the run waits for (or runs on) step 2's trimmed + LR-decay contract rather than burning 6 GPU-hours on a dead recipe.
+
+### 5. What is the cheapest missing arm?
+- **Cheapest missing causal arm (~1–1.5 GPU-h; run *before* any 12,000-step joint run): `C-0` — a replay-only continuation of G1 in `acquire3.py` (4,000 steps, 0 Kabyle rows, exact same 3,000-row replay pool and 4 flow draws as `K0Xb`).**
+  - If `C-0` loses $\ge 0.05$ on Swahili, Kabyle is exonerated in 1.5 GPU-hours (the loss is capped-replay / `acquire3.py` / constant-LR drift—no need to run `JT-U`/`JT-M` to diagnose it).
+  - If `C-0` loses $< 0.02$, Kabyle is proven necessary; then run **matched-trainer** joint arms (same flow draws per step as continuation, or unify both trainers to 1 flow draw with matched total compute, evaluated on panel v2, with the corrected drift criterion: `JT-0 ≥ 0.05` and `|JT − JT-0| < 0.03`).
+- *(Zero-GPU prerequisite before even `C-0`: finish the owed CPU Swahili per-phone confusion split by "shared with Kabyle vs. Swahili-only" and read R1.)*
 
 ---
 
-### 4. Repository boundaries, STIT pinning, and minimal provenance
+## Part D — Section 7 (Architecture Critique & Minimal System)
 
-#### Misplaced code across UPB / STIT / mynah-s2s
-- **In UPB (or unreviewed `$UPB_STAGE`), belongs in STIT:**
-  1. [experiments/r9/next/identity_calib.py](experiments/r9/next/identity_calib.py) & [joint_table.py](experiments/r9/next/joint_table.py): already ported to `stit.identity`, yet [experiments/nc1/analyze.sh](experiments/nc1/analyze.sh#L29-L43) still invokes UPB's copies. Switch `analyze.sh` to pinned `stit.identity` after a one-panel parity check, and freeze UPB's copies under `experiments/r9/legacy/`.
-  2. `experiments/r9/next/identity_extract.py`: model-agnostic CTC posterior extraction at token windows; belongs beside `stit.identity`.
-  3. [experiments/nc1/preserve_score.sh](experiments/nc1/preserve_score.sh#L10-L22): still invokes unreviewed legacy lab scripts outside both repos (`$UPB_STAGE/fable-experiments/bin/score_recognition.py`, `prepare_recognition_input.py`, marked `PROVISIONAL as code` in `REVIEW_STATUS.md`). Real-speech-floor calibrated PER scoring is core STIT (`stit.recognition`).
-  4. Four inconsistent bootstrap implementations (`pdose_an.py`, `u7_readout.py`, `kab_probe_score.py`, `ar_u6_cells.py`, plus the planned French paired bootstrap in `SUPERVISED_TRACK.md` §11 rule 4) → consolidate into one reviewed `stit.paired`.
-  5. Reader-disjoint eval/dev splitting, prompt-mate enforcement (`>= 2` rows/speaker), and leakage verification in [experiments/s1/build_dose.py](experiments/s1/build_dose.py#L53-L125), plus `experiments/r9/next/exposure_audit2.py` → move the generic splitting/leakage checks to `stit.select` / `stit.validate`, keeping only UPB JSONL formatting in `build_dose.py`.
-- **In STIT, belongs in UPB (or as UPB config):**
-  1. `stit.loss_audit.trainable_objective_weights` and `common_linear_drift` (`STIT_CAPABILITY_MATRIX.md` lines 100–101): auditing PyTorch trainer parameter prefixes and training-loop loss curves is UPB trainer-audit code, not speech measurement. Move to UPB's `upbn/` test suite so STIT stays strictly speech/dataset/evaluator-focused.
-  2. Model-specific profile thresholds like `validate --profile pocket_tts_phonemic`: keep the generic silence/duration validator in STIT, move Pocket-TTS-specific threshold profiles to UPB config JSON.
-- **UPB ↔ mynah-s2s:** boundary is clean and well-enforced (`RELEASE_POLICY.md`); no misplaced code found in the reviewed files.
+### 1. Row-by-row verdicts (A1–A7)
+- **A1 (Composition vs. coverage) — AGREE.** Seven languages already cover 78–100% of tokens across 16 unseen languages, so coverage carries almost all segmental universality while the true bottlenecks are phonotactics, prosody/tone, and G2P; composition matters mainly for the rare diacritic tail.
+- **A2 (Hybrid encoder vs. feature-initialized flat table) — PARTLY.** Agree that `hybrid_v3`'s modifier lanes and twin terms are unwarranted complexity, but a "feature-initialized then free" flat table fails at zero-shot inference because unseen rows stay at initialization while trained rows drift off-manifold; use either a shared feature projection $g(f(p))$ (with a regularized per-seen-symbol residual $\delta_p$) or NFD-decomposed Unicode IPA characters.
+- **A3 (Language embedding vs. no language input) — PARTLY.** Removing a closed language ID avoids the `null`-conditioning cliff for unseen languages, *but* broad IPA is phonemic (the same symbol has language-specific allophony) and an arbitrary cross-speaker prompt carries the *prompt speaker's* accent, not the target language's; A3's own-voice ZS1 test leaks language through the prompt and cannot settle cross-speaker use.
+- **A4 (Implicit stop head vs. explicit duration) — AGREE.** Explicit duration prediction removes runaway caps by construction and eliminates stop-head exposure bias; prefer per-phone/aligned duration over utterance-level total duration alone, which can still pack silence or mis-time speech.
+- **A5 (Sequential fine-tuning vs. joint retrain + adapters) — AGREE.** At 15–50 hours total, sequential replay chains manufacture forgetting and recipe complexity for zero computational savings; periodic joint retrains plus lightweight per-language adapters (LoRA) for 1-hour previews strictly dominate.
+- **A6 (English foundation vs. frozen multilingual backbone) — PARTLY.** Starting from an English-only foundation handicaps non-English acoustics and prosody, so a multilingual backbone is clearly better; however, *freezing* the backbone (`upb-23`) caps fidelity on phones/tones absent from that backbone, and running `upb-23` on its own 23 training languages measures a supervised ceiling, not zero-shot transfer.
+- **A7 (15 hours is enough vs. more data per language) — AGREE.** At ~2 hours per language and 12-sentence panels, speaker, corpus, and seed variance swamp architectural differences; stabilizing data diversity per language must precede further architectural iteration.
 
-#### Why the current STIT pin (`current` symlink + historical tree) is inadequate
-1. [standalone/install_stit.sh](standalone/install_stit.sh) accepts any CLI commit with no repo-tracked pin to check against, mutates a floating `~/upb-runtime/stit/current` symlink, and does not verify a tree hash or clean worktree.
-2. [standalone/env.sh](standalone/env.sh#L6) does not even check `UPB_STIT_CANONICAL` in its required-variables loop.
-3. Neither [experiments/s1/build_dose.py](experiments/s1/build_dose.py#L133) (records only `S.NAME/VERSION/SCHEMA`, not commit or tree hash) nor [standalone/run_score.sh](standalone/run_score.sh#L18) (hashes `kab_probe*.py`, not `$UPB_STIT_HISTORICAL`) records the actual STIT bytes executed.
-4. A mutable `current` symlink lets a concurrent `install_stit.sh` silently switch the STIT version under an already-queued job.
+### 2. Which ONE architectural assumption is most likely wrong?
+**A1 (and its code embodiment A2): the thesis that universality comes from engineered feature-lane composition trained on a small seed set of languages.** The repo's own evidence already points the other way: 7 languages cover 78–100% of unseen-language tokens, only a prosody-like spreading modifier (`zˤ`) has shown transfer, an unseen core place (`q`) failed, and the real obstacles to "a new language from 0 or 1 hour" are multilingual acoustic capacity (A6/A7), stopping (A4), prosody/tone, and text-to-phone conversion—not unseen segmental intersections.
 
-**Minimal fix:** Record `stit_canonical_commit`, `stit_canonical_tree_sha256`, and `stit_historical_tree_sha256` in `config/pins.json`. Have `install_stit.sh` read `config/pins.json` by default, verify the sorted-file SHA-256 of `src/stit/**/*.py`, and have jobs put `$UPB_RUNTIME/stit/<exact_commit>/src` on `PYTHONPATH` directly (never dereference `current` inside a job).
+### 3. Least complex system for "a new language from 1 hour of speech or from none"
+- **Input representation:** **NFD-decomposed Unicode IPA character tokens** (so base + combining diacritics like `z + ◌ˤ`, `a + ◌̃`, `k + ◌ʼ` compose naturally via self-attention with zero custom modifier lanes) summed with a **shared linear projection of articulatory features** (PanPhon/Phoible vector $W f(p)$) so unseen atomic phones interpolate smoothly, plus explicit tokens for **tone, length, stress, and word boundaries**. Pair with an explicit open G2P frontend (e.g., Epitran / CharsiuG2P / ByT5-G2P) tested end-to-end.
+- **Conditioning:** **In-context acoustic prefix prompt** (3–10 s reference audio in the flow latent/mel space for zero-shot timbre). **No closed language-ID table** for 0-hour inference (narrower IPA + multilingual prior carry realization); for a **1-hour new language**, attach a tiny learnable **language vector + LoRA adapter** so language-specific allophony is learned cleanly even under cross-speaker prompts.
+- **Stopping:** **Explicit per-token duration predictor** trained via forced alignment (MFA/CTC) or Monotonic Alignment Search (MAS), fixing total frames $T = \sum_i \hat{d}_i$ before flow decoding—caps become impossible by construction—paired with a forced-alignment-verified silence trim (retaining 50–100 ms pad, $<2\%$ final voiceless stop clipping).
+- **Training regime:** **Joint training** of a flow-matching DiT/UNet backbone on a **coverage-selected multilingual corpus** (~30–80 open languages from FLEURS/Common Voice/MLS/OpenSLR/BibleTTS covering >98% of IPA phones, tones, and length contrasts, temperature-sampled $p_l \propto N_l^{0.3\text{–}0.5}$), using **cosine LR decay to near zero** and verified EMA warmup. **0-hour language:** direct inference. **1-hour language:** rank-8/16 **LoRA + language-vector fine-tuning** on the frozen backbone (~500–1,000 steps, cosine decay, zero forgetting by construction), merged into the base only during periodic joint retrains.
+- **Evaluation:** **Cross-speaker prompts**, $\ge 50$ sentences/language, evaluated from **both oracle IPA and automatic G2P**: (1) codec round-trip ceiling on real target audio first; (2) **two independent phone-recogniser families** with calibrated real-speech floors (precision & recall) plus unconditional stop/trim metrics (cap rate, trailing silence, final-phone deletion); (3) **suprasegmental checks** (F0/tone accuracy for tonal languages, duration ratios for quantity contrasts); (4) **blinded native/trained-listener ABX/CMOS** on contrastive minimal pairs before declaring support.
 
-#### Minimal provenance record per scoring or selection run
-Write a `"provenance"` block into every output JSON (`REPORT.json`, `*_probe.json` sidecar `*_score_provenance.json`, `joint_table` / `identity_calib` / `preserve_summary` JSON):
-
-```json
-{
-  "schema": "upb-eval-provenance/1",
-  "utc": "2026-12-13T00:00:00Z",
-  "worker": "dgx1",
-  "upb_commit": "<40-char>",
-  "upb_dirty": false,
-  "stit_commit": "<40-char or null>",
-  "stit_tree_sha256": "<sha256 of sorted stit/**/*.py excluding __pycache__>",
-  "stit_dirty": false,
-  "tool_path": "experiments/s1/build_dose.py",
-  "tool_sha256": "<sha256>",
-  "tool_version": "stit.select/4",
-  "env_lock_sha256": "<sha256 of ~/upb-env/requirements.lock>",
-  "inputs": [{"role": "manifest|gen_results|calibration|probe", "path": "...", "sha256": "..."}],
-  "outputs": [{"role": "subset|tokens|table", "path": "...", "sha256": "..."}]
-}
-```
-Hashing `stit/**/*.py` directly makes stale `SOURCE_COMMIT` files or unpushed local trees (`stit/868c3cd`) impossible to conceal.
+### 4. Published system families that already do this with less machinery
+- **Articulatory-feature / IPA + explicit-duration multilingual TTS:** **IMS-Toucan (Lux & Vu 2022)** (PanPhon articulatory features + explicit duration + meta-learning/lightweight adaptation for 0-shot and low-resource new languages—directly solves UPB's goal with no hybrid lanes or implicit stop head); **Staib et al. (2020)** (phonological features for 0-shot multilingual TTS); **VITS / YourTTS (Casanova et al. 2022) / MMS-TTS (Pratap et al. 2023)** (MAS explicit alignment/duration scaling to 1,100+ languages).
+- **Non-autoregressive flow matching + explicit duration / in-context prompting:** **Voicebox (Le et al. 2023)** (cross-lingual zero-shot flow matching + explicit phone durations + in-context audio prompt) and **Matcha-TTS (Mehta et al. 2024)** (MAS + OT-CFM).
+- **Simple-token multilingual flow matching & codec LMs:** **F5-TTS (Chen et al. 2024) / E2-TTS (Eskimez et al. 2024) / MaskGCT (Wang et al. 2024)** (DiT flow matching / masked modeling without multi-lane encoders) and **XTTS-v2 (Casanova et al. 2024) / VALL-E X (Zhang et al. 2023) / CosyVoice (Du et al. 2024)** (simple BPE/phoneme tokens + in-context prompt, adapting to new languages from ~1 hour via lightweight fine-tuning/LoRA).
 
 ---
 
-### 5. Review process: why three launcher rounds kept finding defects, and how to end the cycle
+## Part E — Decision Table for the Next Agent (12 Rows, Execution Order)
 
-#### Diagnosis
-Inspecting [standalone/guards.sh](standalone/guards.sh), [standalone/run_train.sh](standalone/run_train.sh), [experiments/nc1/fetch.sh](experiments/nc1/fetch.sh), and [RECONCILIATION_THIRD.md](reviews/20261213_code_review/RECONCILIATION_THIRD.md) shows the exact pattern:
-1. **Duplicate CLI parsing across two languages:** `run_train.sh` and `guards.sh` re-parse `acquire3.py`'s options in bash loops/globs, while Python `argparse` accepts abbreviations (`--step`), repeated flags, `--`, and arbitrary-precision integers. That caused both the option-override bypass and the 64-bit bash signed-overflow bypass (`922372036854775808 <= 10`).
-2. **Bash portability and `errexit` traps:** `fetch.sh`'s first fix used `awk` (6-digit float truncation on `mawk`/POSIX awk) and unguarded pipes under `set -e`, aborting before quarantine.
-3. **Inline Python heredocs glued by environment variables:** `guards.sh` (lines 26–64, 73–99), `run.sh` (lines 78–82), `analyze.sh` (lines 46–52), and `preserve_score.sh` (lines 27–64) embed Python inside bash functions. That prevents direct `pytest` unit/mutation testing of guard ordering and edge cases—precisely why round 3 found surviving mutations when deleting the donor guard, budget guard, or `--steps=` parsing (`RECONCILIATION_THIRD.md` #8).
-4. **Side effects before validation:** `run_train.sh` wrote guard logs into `$RUN/guards` before verifying the donor receipt and finished-run status.
-
-#### Structural change to end the cycle
-Move **all** validation, argument inspection, provenance writing, and remote file transfer into pure, directly testable Python entry points, keeping 3-line `.sh` wrappers only for backward compatibility with existing queue commands:
-
-1. **`standalone/config.py`** (replaces `env.sh` logic for Python tools): parses `config/local.env` + `config/pins.json`, validates all required paths (including `UPB_STIT_CANONICAL`), checks free disk via `os.statvfs`, and eliminates hardcoded `$HOME/fable-upb-staging` / `$HOME/upb-remote-evacuation-20261129` paths in [experiments/nc1/analyze.sh](experiments/nc1/analyze.sh#L9) and [experiments/nc1/preserve_score.sh](experiments/nc1/preserve_score.sh#L10-L11).
-2. **`standalone/launch_train.py`** (replaces `standalone/guards.sh` + `standalone/run_train.sh`; `run_train.sh` becomes `. env.sh && exec "$UPB_PY" "$UPB_REPO/standalone/launch_train.py" "$@"`):
-   - Shares **one** `ArgumentParser(allow_abbrev=False)` with `upbn/acquire3.py` (extracted into `upbn/acquire3_cli.py`), making launcher/trainer CLI drift structurally impossible.
-   - Executes pure validation functions in strict order with zero filesystem writes until all pure checks pass: `validate_args()` → `validate_not_finished()` → `validate_donor_receipt()` → `validate_ledger_gate()` (checking `.py`/`.pyc`/`.so`/`.pyd` + symlinked dirs under `upbn/` with `followlinks=True`) → `check_disk_and_pool()` → `run_budget_guard()` → atomic record/provenance write (UUID/counter suffix, no same-second collisions) → `os.execv()`.
-3. **`standalone/launch_generate.py`** (replaces `standalone/run_generate.sh` body): builds the pinned evaluator bundle into a temp directory and atomically renames into place (closing the concurrent-extraction race in `run_generate.sh` lines 19–24), checks SHA-256s, runs budget guard, writes JSON provenance.
-4. **`standalone/fetch.py`** (replaces `experiments/nc1/fetch.sh` completely): Python `subprocess.run` with SSH keepalive/timeout, exact `hashlib.sha256` manifest verification on both ends, atomic staging and quarantine in `try/finally`—zero `awk`, zero `set -e`/`PIPESTATUS` hazards.
-5. **`experiments/nc1/runner.py`** (replaces the 15-branch `case` + inline JSON writer in `experiments/nc1/run.sh`): typed step dispatch, `finally`-guaranteed `results.json`, default gate stage read from `config/pins.json` instead of stale `NC1`.
-
-**Process gate in `docs/REVIEW_POLICY.md`:** prohibit inline `python3 - <<'PY'` blocks (> 5 lines) and bash CLI/integer parsing in any `HIGH`-risk file, and require a fast (< 5 s) `pytest` + mutation test script (`tests/test_launcher_mutations.py`) to pass *before* dispatching to Neon.
-
----
-
-### 6. Provider independence
-
-#### Steps that still assume a specific agent, CLI, or machine
-1. **Independent review assumes `agy` on the Mac** ([docs/REVIEW_POLICY.md](docs/REVIEW_POLICY.md#L16), [docs/agent-workflow.md](docs/agent-workflow.md#L16)): hard-codes `agy -p "$(cat PROMPT.md)" --effort high` with the 150 KB inline-bundle workaround; `agy` is not installed on either worker.
-2. **Write-mode turns assume Codex on the Mac with zero fallback** ([tools/coordinator/run_agent.sh](tools/coordinator/run_agent.sh#L55-L65)): only `codex` and `agy` have adapters, `agy` is skipped in `--mode write`, Codex is not logged in on worker 1, and Codex's `bwrap` sandbox fails on worker 2 (`kernel.apparmor_restrict_unprivileged_userns = 1`). Worse, `run_agent.sh` line 67 marks a turn `COMPLETE` whenever `rc == 0 && -s "$OUT/answer.md"` — even when the agent wrote "I was blocked by the sandbox" (`docs/coordinator.md` line 55).
-3. **Hard-coded SSH aliases (`dgx`, `dgx2`) and user home layout** (`STATE.md`, `PROMPT_PHASE2.md`, `analyze.sh`, `preserve_score.sh`): assumes the Mac's `~/.ssh/config` and `~/fable-upb-staging` / `~/upb-remote-evacuation-20261129` paths.
-4. **Owner-Mac-only git push and credentials** + Mac-local listening lab browser access.
-
-#### What a second provider must be given
-1. Clean git checkout at a reviewed commit + `config/pins.json` + one start-of-session command (`standalone/preflight_check.py`) that prints verified live queues, budget, disk, ledger hash, and STIT hash without requiring manual `env.sh` sourcing.
-2. Logical worker SSH targets via environment (`UPB_W1_SSH`, `UPB_W2_SSH`) instead of hard-coded `dgx`/`dgx2`, **or** direct execution on worker 1 under an unprivileged agent Unix user that can read `~/upb` and call only `tools/coordinator/broker.py` (fixing both the `bwrap` failure and true access control).
-3. A second tool-capable write adapter in `tools/coordinator/run_agent.sh` (e.g. a second CLI provider or API tool-runner) plus a structured exit check (require a machine-checkable footer like `OUTCOME: OK | BLOCKED | FAILED` so blocked turns never log `COMPLETE`).
-4. Separate provider credentials stored outside the repo and outside task files, plus the owner-signed `approvals` file for `broker.py`.
-
-#### Is Cold-Start Phase 2 (`PROMPT_PHASE2.md`) enough as an acceptance test?
-**No.** [PROMPT_PHASE2.md](reviews/20261213_cold_start/PROMPT_PHASE2.md) only validates single-worker queueing (`smoke → train(12) → read → retain`) while forbidding tracked-file edits, commits, cross-worker scoring, and scientific decision-making—and Phase 1 was run on Codex (the incumbent provider).
-
-**Sufficient acceptance test (3 bounded phases, ≤ 0.35 GPU-h total, run by a *second* provider, not Codex):**
-- **Phase 1 (0 GPU-h):** Read-only cold start (`PROMPT_PHASE1.md`) executed by Provider B.
-- **Phase 2 (0.30 GPU-h):** `PROMPT_PHASE2.md` executed by Provider B, *plus* one mandatory negative test: confirm that submitting a 12-step run with stale stage `NC1` is refused cleanly before queueing `R6P`.
-- **Phase 3 (0 GPU-h, CPU + scratch git branch):** On Provider B, run `standalone/preflight_check.py`, execute cross-worker `fetch.py` + scoring/verdicts on one existing finished arm (plus a synthetic failed-control table confirming fail-closed `UNSUPPORTED`), rebuild `AUDIT_LEDGER.json` (`build_ledger.py` prints `ledger consistent`), update `STATE.md` on a scratch branch, and produce a sanitised review bundle for the independent reviewer.
-
----
-
-### 7. Five highest-value changes for the next three months
-
-| # | change (file-level) | cost (days) | risk & mitigation |
-|---|---|---:|---|
-| 1 | **Replace shell guards, launchers, and fetch with tested Python entry points** (`standalone/config.py`, `launch_train.py` sharing `upbn/acquire3_cli.py`, `launch_generate.py`, `fetch.py`, `tests/test_launcher_mutations.py`; thin `.sh` shims; remove dead `UPB_SMOKE_MAX_STEPS`) | 2–3 d | **Medium:** breaking existing queue entry invocations. Mitigate via backward-compatible `.sh` shims, pure+mutation pytest suite, independent review, and one 12-step smoke on each worker before switching live chains. |
-| 2 | **Deploy `standalone/keeper.py` + `standalone/heartbeat_alert.py` + dedicated CPU readout queue (`queues/cpu.json`)** (reconcile keeper review #2, fix `--min-free-gb` default, fix `budget.py` line 49 fail-open `echo '[]'`, convert `wait_c*.sh` into `cpu.json` entries that mirror tables to peer) | 1.5–2 d | **Low–Medium:** keeper racing a starting worker or restarting into an orphan. Mitigate by running keeper in `--dry-run` cron for 24 h on both workers first and relying on its `/proc/locks` + `qlive` + `MAX_STARTS=3` circuit breaker. |
-| 3 | **Single pin & provenance contract + doc deduplication** (`config/pins.json`, `standalone/preflight_check.py`, hash-verified `standalone/install_stit.sh` without runtime `current` dereference, `upb-eval-provenance/1` in `build_dose.py`/`run_score.sh`/`analyze.sh`, trim `STATE.md` to volatile state, fix stale `docs/coordinator.md`, `ECOSYSTEM.md`, `PLAN.md`, `SUPERVISED_TRACK.md` §11.3 ordering) | 1–1.5 d | **Low:** stricter pin checks could block a job if `pins.json` is not bumped alongside an STIT/ledger update. That failure is loud and fail-closed; fixed by a one-line commit. |
-| 4 | **Worker-side deterministic conditional branching** (`standalone/decide_branch.py`, `upb-branch-rule/1` JSON rules, structured `upb-preserve-summary/1` output in `preserve_score.sh`, adversarial + mutation tests, independent review) | 2.5–3.5 d | **High if rushed:** false branch release spends GPU budget on invalid controls or missing data. Mitigate with mandatory `HIGH`-risk review, pre-registered rule hash approvals, fail-closed control/coverage/budget checks, and `--dry-run` replay on completed `c5`/`c6` tables before live release. |
-| 5 | **Migrate active UPB readouts to pinned STIT + enable true multi-provider execution** (replace UPB `identity_calib.py`/`joint_table.py` calls in `analyze.sh` and legacy `$UPB_STAGE` `score_recognition.py` in `preserve_score.sh` with pinned `stit.identity`/`stit.recognition`/`stit.paired`; add second write-mode adapter + blocked-turn detection in `tools/coordinator/run_agent.sh`; set up unprivileged Unix user + `broker.py` on worker 1; run Cold-Start Phases 1–3 on Provider B) | 4–6 d | **Medium:** metric shift when migrating off legacy `score_recognition.py` (mitigate by side-by-side parity check on one kept generation and appending versioned verdicts per `ECOSYSTEM.md`, never overwriting old tables); Unix user/broker permissions on worker 1 require owner setup and read-only burn-in first. |
-
----
-
-### Not verified
-- Live state on worker 1 and worker 2 (queues, disk, running processes, installed STIT trees, `config/local.env` contents, or `~/upb-keeper-validation/`): no SSH commands were run in this review.
-- `mynah-stit` and `mynah-s2s` repositories directly (only UPB's files and `docs/STIT_CAPABILITY_MATRIX.md` / `docs/ECOSYSTEM.md` were read).
-- `tests/` execution and `reviews/20261210_neon_r3_audit/build_ledger.py` consistency check (this was a read-only architectural review).
+| # | Pending result | Outcome | Next action |
+|---|---|---|---|
+| 1 | **Codec round trip** *(run first, CPU/min)* | Hard phone (`q`, `zˤ`, `sˤ`) or Yoruba tone drops $>0.15$ recall vs. raw real audio | Stop tuning recipes/steps for that sound; cap Track S targets at the codec ceiling and escalate codec replacement/retraining to owner. |
+| 2 | **Codec round trip** | Hard contrasts survive within $\le 0.10$ of raw real audio | Codec cleared; treat remaining `q` gap as data/corpus/model limited and run the clean-token corpus audit before any new Kabyle training. |
+| 3 | **Cap forensics** *(run first, CPU/min)* | Speech finishes before cap (trailing silence/babble) AND shared frame is an offset after speech end | Data-contract tail defect confirmed as primary driver; calibrate forced-alignment trim ($<2\%$ final-phone clipping) and queue the from-scratch stop test. |
+| 4 | **Cap forensics** | Text fails to finish (stalls/loops) OR shared frame is an absolute index independent of text length | Structural stop-head failure confirmed; halt G2 prep on the implicit stop head and pivot directly to explicit duration prediction (A4). |
+| 5 | **ZS1 class C** *(apply Part B rules before opening)* | `SUPPORTED` on `C-core` (macro-avg $\ge 2$ types, exact-C floor met, unseen-S negative control passes, DiD $\ge 0.10$) | Label **PROVISIONAL** (single flat parent); keep `hybrid_v3` active and queue a confirmatory held-out core-lane cell (`ʒ` or `g`, no allophone leakage, hybrid vs. flat). |
+| 6 | **ZS1 class C** *(Part B rules)* | `NO ADVANTAGE` on `C-core`, OR wins only on `C-mod` / via flat `<UNK>` fallback / negative control fails | Retire the general zero-shot composition claim for `hybrid_v3`; pivot encoder work to coverage-selected multilingual training + NFD-IPA / linear feature projection (A1/A2). |
+| 7 | **C1-F flat holdout** *(calibrated identity score)* | Flat fails to compose `zˤ` while hybrid composes (and replicates on `C1-P2`) | Scope Track C claim strictly to *"modifier-lane transfer on hybrid"* (verify probe frame location on consonant vs. vowels); do not claim unseen core phones unless row 5 triggers. |
+| 8 | **C1-F flat holdout** *(calibrated identity score)* | Flat also composes `zˤ` OR calibrated re-score overturns hybrid C1 | Drop the hybrid-vs-flat comparison and modifier-lane/twin-term machinery; probe what the flat backbone uses (or close Track C if hybrid C1 fails calibrated scoring). |
+| 9 | **From-scratch stop test** *(3 arms on panel v2)* | Arm 3 (aligned-trimmed + cosine LR decay + EMA warmup) cuts caps to $\le 1\text{–}2\%$ and removes seed-shared frames without clipping final stops | Lock Arm 3's contract as mandatory for all future runs (redesigned JT1 and G2); cancel ST1 v2 threshold tuning and defer explicit-duration refactor until after G2. |
+| 10 | **From-scratch stop test** | Caps ($>2\text{–}3\%$) or seed-shared frames persist in Arm 3 (or trim clips final voiceless stops) | Data/LR fix refuted as sufficient; freeze G2 and all further implicit-stop-head training, and implement explicit per-phone duration prediction (A4). |
+| 11 | **JT1 (redesigned)** *(with `C-0` replay-only control, matched flow compute, fixed drift rule, panel v2)* | `SEQUENTIAL ARTEFACT` (`C-0` or joint avoids Swahili loss with `zˤ ≥ 100`) OR `DRIFT` (`JT-0`/`C-0` and joint all lose $\ge 0.05$ with `|JT − JT-0| < 0.03`) | If sequential artefact: retire replay chains, confirm winning joint recipe on seed 2 for G2, and add LoRA adapters for 1-h previews. If drift: verify LR decay (row 9) resolves it before re-testing. |
+| 12 | **JT1 (redesigned)** | `INTERFERENCE` (joint arm with `zˤ ≥ 100` loses $\ge 0.05$ Swahili while `JT-0` and `C-0` stay $<0.03$) | Stop all replay-pool engineering; run Swahili shared-symbol confusion & Common Voice corpus audit, and switch Track S to **per-language adapters** (A5) or narrower phonetic transcriptions. |
