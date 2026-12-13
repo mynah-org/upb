@@ -85,7 +85,7 @@ Last edited 12:43 UTC, 13 December (times in this list are commit times). Each l
 - [ ] remaining review findings (mixed quantity marks, tied geminates, contradictory items)
 
 **G. STIT**
-- [~] paired bound: local commit `33b7816` on the pinned branch — **open**: Muse review, push after the owner's review, install on both workers, record the new pin
+- [~] paired bound: two local commits on the pinned branch `feature/dataset-receipt` of the STIT checkout (`33b7816`, then the redefinition asked by the implementation review: one population — units — and a worst-case value per missing side, a value range required for numeric values; 553 STIT tests pass). **Open**: `regress` does not yet pass `missing="attempted"`; push after the owner's review; install on both workers and record the new pin; UPB callers use it when a margin is first declared
 - [ ] rosters / attempted-population accounting; receipts; completion calibration (items B, D)
 - [ ] capability matrix updated for the day's additions
 
