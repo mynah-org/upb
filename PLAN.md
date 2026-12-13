@@ -11,6 +11,35 @@ from entries the execution audit says are VERIFIED; a failed gate is never weake
 second, labelled verdict); budget — hard cap 180 GPU-hours, soft cap 140 (`STATE.md`, "Budget rule"); G1 is an
 immutable anchor; nothing is uploaded without the owner's approval.
 
+## 0. The problem that may not be replaced (owner, 13 December 2026 — this section governs every other section, every branch table and every agent)
+**The scientific objective of UPB**: ONE universal backbone that learns SHARED, CONTROLLABLE and COMPOSITIONAL
+phonetic representations from a SMALL number of languages chosen for phonetic representativeness, and that
+generalises to unseen languages, unseen phones, unseen combinations of features and unseen phonotactic contexts —
+with as little data, compute and language-specific fine-tuning as possible.
+**What may be questioned freely**: the implementation, the training recipe, the representations, the architecture
+(encoder, lanes, conditioning, stopping, averaging, the foundation).
+**What may not be done**: replace the problem by an easier one. Concretely:
+1. **Not a destination**: a many-language model with a phonetic encoder on top (the Mixed23 / `upb-23` line), or
+   any system whose answer to a new language is "train on that language". Those lines are COMPARATIVE REFERENCES
+   only — they give ceilings and baselines, never the next architecture.
+2. **Per-language adapters and per-language fine-tuning are baselines or fallbacks**, never the research result.
+3. **Coverage is not generalisation.** That an unseen language's symbols were seen in training (inventory
+   coverage) says nothing by itself about whether the model REALISES them acoustically in a new language, in new
+   contexts, for a new speaker. Coverage statistics are an instrument for CHOOSING training languages and for
+   stratifying tests; they are never evidence of capability and never a substitute for composition.
+4. **A local metric never outranks the objective.** A change that improves a panel number by adding languages,
+   language-specific parameters or memorised per-language behaviour is a REGRESSION against this section unless it
+   also improves a held-out measure below. Every block states which held-out measure it serves.
+5. **A negative result narrows the mechanism, not the goal.** If one implementation of composition fails (a lane,
+   a loss, an encoder), the conclusion is "this mechanism does not do it" and the next step is another mechanism
+   for the same goal — not the retirement of the goal. Only the owner can change the goal.
+**The measures that count (held-out by construction; each reported separately, never aggregated — see 9.4):**
+(G-lang) unseen language from seen phones, another speaker's prompt; (G-phone) phones held out of training whose
+feature values are all seen; (G-feat) a held-out feature value, where a claim is made at all; (G-ctx) seen phones
+in phonotactic contexts absent from training; (G-ctl) causal control — changing one feature of the input changes
+that property of the output and nothing else; (G-cost) hours, steps and languages needed. Retention of what was
+learned is a constraint on every one of them.
+
 ## 1. Where the two tracks stand (13 December, evening)
 **Track S — supervised evolution.** From the anchor G1 (seven languages), plain supervised continuation with a fixed
 replay pool acquires Kabyle sounds that are in the data: the emphatic zˤ reaches the level of real recordings at
@@ -469,12 +498,89 @@ MEASURED except the Kabyle probes of derived arms.
 | 4 | M2 | ≥ 30 % STALL / BABBLE, or the shared frame is an ABSOLUTE index | stop work on trims; pre-register progress conditioning or duration (8.2) — report to the owner first (it touches streaming) |
 | 5 | M3 Swahili confusions + block R1's reading | SYMBOL INTERFERENCE | M9 transcription sheet and the symbol-realisation audit before ANY retention training; `C-0` not needed to exonerate Kabyle |
 | 6 | M3 + R1 | diffuse loss | pre-register `C-0` (replay-only continuation, the chain's trainer and pool, 4,000 steps, about 1.5 h): loses ≥ 0.05 → the loss is drift / capped replay / the recipe, go to 9.1 L2 with decaying rate; loses < 0.02 → Kabyle is necessary: redesigned joint arms with matched flow draws on panel version 2 |
-| 7 | ZS1, reading T (section 20 + 20.1) | POOR even on seen types | coverage is not the bottleneck: no set-cover anchor (9.2); R23 (9.3) moves first — is a multilingual backbone the missing piece? |
+| 7 | ZS1, reading T (section 20 + 20.1) | POOR even on seen types | the failure is in REALISATION across languages, not in the inventory: section 11.3 (what the model ties to language and to speaker) is the next question — cross-speaker and null-language generations first; the selection study waits |
 | 8 | ZS1, reading T | GOOD or PARTIAL | world-level set-cover study (CPU), then the greedy-seven anchor against the present seven only if rows 3-6 leave budget |
 | 9 | ZS1 class C-core + block C1-F | hybrid SUPPORTED on C-core (provisional) or flat fails the held-out pair | keep the hybrid encoder; pre-register the true core-lane held-out cell (hybrid against flat, two seeds) |
-| 10 | ZS1 class C-core + C1-F | NO ADVANTAGE, or flat also composes the held-out pair | retire the general composition claim for the hybrid encoder; no more twin-term or modifier-lane work; the encoder question becomes "shared feature projection or decomposed IPA", tested inside the next anchor retrain; the F-adapter block (8.1) is the last composition test and needs the owner's GO |
+| 10 | ZS1 class C-core + C1-F | NO ADVANTAGE, or flat also composes the held-out pair | the conclusion is about THIS MECHANISM (input lanes, twin terms), not about the goal (section 0, point 5): stop extending the lane machinery; move the composition question to the next mechanism of section 11.2 (shared feature projection with decomposed symbols; feature-indexed components inside the backbone), each tested on G-phone and G-ctl with the flat control |
 | 11 | 9.1 L0 → L1 → L2 | N supported at L1 or L2 | decaying rate and a recorded averaging window in every later recipe; the from-scratch stop test's prior moves to its third arm |
-| 12 | R23 (9.3) | FROZEN LINE AHEAD | the anchor question reopens: report to the owner with the four-verdict table (9.4) for both lines before any further native training |
+| 12 | R23 (9.3) — a REFERENCE measurement, optional | the many-language line is ahead on a dimension | record it as the ceiling for that dimension in the four-verdict table; it sets how far the universal backbone has to go and never becomes the architecture (section 0, point 1) |
 | 13 | anything not in this table, any gate that fails, any result that contradicts a row's premise | — | stop that branch, write what was found, ask for a scientific review; never re-base a rule after seeing its table |
 Order of work for the implementing agent: finish and read the queued blocks by their own rules (R1, C1-F, C1-P2,
 A0bB0, raw panels, French) → M2, M1, M3, M4 → ZS1 scoring → rows 1-13.
+
+## 11. The research programme under section 0 (13 December, late; HYPOTHESES and designs — nothing here is a result; sections 7, 9.2 and 9.3 are to be read through this one)
+Re-reading of earlier sections: 7-A1 ("coverage instead of composition") is WITHDRAWN as an alternative goal — coverage
+is a selection instrument (11.1); 9.3's hybrids on a frozen many-language backbone are NOT candidates; 8.1's
+per-language adapter stays a baseline; the "least complex system" of the second review is a source of components
+(decomposed symbols, shared projection, decaying rate), not a target, because its answer to scale is more languages.
+
+### 11.1 Choosing few, phonetically complementary languages
+The selection problem is not "cover the symbols" but "span the SPACE so that what is held out lies INSIDE it".
+- **Units**: feature values, and — the quantity composition needs — feature-value PAIRS within a segment (voicing
+  × place, rounding × height, secondary articulation × manner…), each realised on SEVERAL different hosts and in
+  several languages. A feature seen on one segment of one language is confounded with that segment and that
+  language and cannot be learned as a feature.
+- **Design criterion (to compute, CPU)**: for each feature value, the number of distinct hosts and of distinct
+  languages that carry it with enough clean tokens; a selection is good when every value has at least three
+  hosts in at least two languages, and when the held-out cells (11.4) are INTERIOR: each of their values is
+  supported that way. The 9.2 table measures none of this and must not be used as the selection.
+- **Also in the objective**: phonotactic diversity (syllable shapes, clusters, by broad class), prosodic types
+  (tone, length, stress) once they can be measured, and ACOUSTIC distinctness — two languages that write one
+  symbol and realise it differently count as two realisations (measured on real speech with STIT), which is what
+  teaches the model that a symbol is not a sound.
+- **Test of a selection** (the only evidence that counts): two anchors of equal hours and steps — the designed
+  small set against a set of the same size with maximal symbol coverage but poor feature spanning — read on
+  G-lang, G-phone and G-ctx of languages held out from both. If spanning does not beat coverage, selection by
+  phonetic structure is not the lever and the effort goes to 11.2-11.3.
+### 11.2 Shared articulatory representations: where composition can live
+Three places, tested as rivals on the same held-out cells, each against the flat control:
+(a) **input**: every symbol decomposed into feature values through ONE shared projection (no free per-symbol row,
+or a small residual with a penalty) — an unseen phone gets a well-defined input by construction; (b) **inside the
+backbone**: feature-indexed components applied at phone positions (8.1's F-components, trained jointly from the
+start, not as an afterthought on a frozen model); (c) **an auxiliary objective**: the backbone's states at phone
+positions must predict the articulatory features of that phone (and, separately, must NOT predict language or
+speaker — 11.3), so that features are represented where realisation is computed. Today's hybrid encoder is a
+mixture of (a) and a per-symbol lane that lets the model ignore the features; the per-symbol lane is the first
+suspect. One anchor-recipe run per variant (about 1.5 GPU-hours each), read on G-phone and G-ctl.
+### 11.3 Separating phoneme, allophony, language and speaker
+What is entangled today (HYPOTHESES from today's findings): the language embedding stores each language's
+realisation of a symbol; the own-voice prompt carries language and channel; corpora coincide with languages.
+- **Phone against allophone**: train on phones as narrow as the data allow, let context produce allophony (the
+  backbone sees neighbours), and measure allophony as a context effect that TRANSFERS (G-ctx), not as a property
+  of a language id.
+- **Language**: either removed as an input or reduced to a low-dimensional vector that can be predicted from
+  typological features (so an unseen language has a meaningful value instead of "null"); tested by generating
+  trained languages without it and unseen ones with a predicted one, with another speaker's prompt.
+- **Speaker**: every evaluation and part of training use a prompt from ANOTHER speaker and, where possible,
+  another language (cross-prompt training pairs); a probe measures how much language can be read from the prompt
+  pathway and how much speaker from the phone pathway — both should fall.
+- **Corpus**: at least two corpora per language where they exist, or the confound is declared on every claim (M4).
+### 11.4 Compositional generalisation and causal control: the tests that define success
+- **Held-out design fixed BEFORE an anchor is trained**: a set of interior cells (phones whose every feature value
+  is seen on other hosts: e.g. a voiced member of a place whose voiceless member stays, a rounded vowel of a
+  height that stays) removed from ALL training languages, plus held-out contexts (clusters, positions) and whole
+  held-out languages. The cell tested so far (pharyngealised sibilants) is a spreading modifier; q was an
+  extrapolation; neither is the general case.
+- **Causal control (G-ctl)**: minimal interventions at the input — flip one feature value of one segment — with
+  three readings: the targeted acoustic property changes (measured acoustically, e.g. voicing, formants, spectral
+  centre, not only by a recogniser); the others do not; the size of the change tracks the size of the
+  intervention. This is the operational meaning of "controllable" and it needs no new language.
+- **Evidence classes**: a probe or recogniser alone is EXPLORATORY; acoustic measurement on calibrated contrasts
+  is MEASURED; a listener check is required before "established".
+### 11.5 Training that consolidates without forgetting
+The question is how a universal backbone GROWS, not how to bolt languages on. Candidates, in order of evidence
+needed: (1) joint retraining on the designed set as the default way to add a language at this data scale, with a
+decaying learning rate and a recorded averaging window — forgetting is then not a phenomenon to manage; (2) when
+continuation is unavoidable, protect what must be shared: a consistency term to the parent on held-in languages
+(the parent as teacher on replay rows) and the feature-prediction objective of 11.2(c) kept on, so that the new
+language is absorbed through shared features instead of new per-symbol memory; (3) measure consolidation by the
+G-measures of the PARENT's held-out cells after the new language, not only by its panel error: a continuation
+that keeps Swahili's error and loses composition has failed. The frozen replay line (section 8) is reopened only
+as an instance of (2), with those measures.
+### 11.6 Order and cost (an allocation, not a commitment; each step needs the previous step's evidence)
+1. CPU: the spanning analysis of 11.1 on the available pools; the held-out design of 11.4; acoustic measures for
+   G-ctl in STIT (voicing, place cues, vowel formants) validated on real speech. 2. Generation only: G-ctl and
+   cross-speaker / null-language readings on G1 and the flat parent — the baseline of what today's model does
+   (about 1 GPU-hour). 3. One anchor per representation variant of 11.2 with the held-out design (about 1.5 h
+   each, three variants + flat). 4. The selection test of 11.1 (two anchors). 5. Consolidation, 11.5. Steps 3-5
+   fit in the 40-hour allocation only if nothing else is added; none is queued by this section.

@@ -9,6 +9,7 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 ## START HERE (any agent; the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks) → this file → `PLAN.md` → `docs/PINS.md`.
+   **`PLAN.md` section 0 governs everything**: the objective is a universal, compositional, controllable backbone from few languages; many-language models, per-language adapters and inventory coverage are references, baselines and instruments — never the goal. No agent may trade that objective for a better local metric.
 2. Verify the live table below with its commands before acting; workers: `dgx` (worker 1, Track S), `dgx2`
    (worker 2, Track C). No agent runs on the workers; tools newer than a worker's checkout run from an export
    (`docs/PINS.md`).
