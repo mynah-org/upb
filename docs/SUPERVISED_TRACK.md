@@ -577,6 +577,9 @@ Prediction: at 3,000 and 4,000 steps raw and EMA agree on the gated verdict (bot
 the same on raw weights within 0.02.
 
 ### 14.2e Block ST1: can a stop setting at inference shorten G1's trailing non-speech without cutting speech? (PRE-REGISTERED 13 December; CPU on existing files first; nothing of it is run)
+**NOT TO BE RUN AS WRITTEN — the scientific review (`reviews/20261213_st1/`) found the calibration step circular and
+the confirmation step unable to generalise (same seeds). Version 2 is owed with the changes listed in that
+reconciliation; the text below is kept as the reviewed version 1.**
 **What is known** (`reviews/20261213_release/STOP_FRAMES.md`, replay re-run with per-item accounting): on the
 parent-language panel of the anchor's EMA weights every one of 178 normal stops is reproduced by the saved traces;
 after a normal stop 1.59 s of non-speech remain on average (real recordings about 0.65 s); a lower threshold trades
