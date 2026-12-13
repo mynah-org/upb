@@ -31,3 +31,10 @@ by hand, each with its JSON record beside it:
 ~/upb-runtime/exp/nc1/K0L-MIXenc/chimera.pt cpe.` — and `K0L-MIXbb` with `model.`, `K0L-MIXeos` with
 `model.flow_lm.out_eos`. Reading: `experiments/nc1/stit_manifest.py` with the five systems (`K0L`, `K0L-EMA`, the
 three mixes) on `gen_zx`, then `stit regress --exploratory` per mix against `K0L`.
+
+## Change of 13 December 07:30 UTC, worker 1 (queue edited in place, under its lock)
+The `read` step generates and then scores on the CPU inside the same queue entry: the GPU waited about ten
+minutes per panel while the probe scorer ran (seen on `G1-RAW-QX`). The 19 entries of this chain and of block N2
+that were still PENDING on worker 1 had their step changed from `read` to `gen` (same ids, arms, checkpoints,
+panels; the generation is identical): scoring is done by the readout chain (`collect.sh` scores what is not
+scored). The four `G1-RAW` Kabyle panels had already run as `read`. The specification files show the steps as run.

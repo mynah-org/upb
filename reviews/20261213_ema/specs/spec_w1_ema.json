@@ -62,7 +62,7 @@
   },
   {
    "id": "G1-EMA-ZX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "G1-EMA",
     "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
@@ -77,7 +77,7 @@
   },
   {
    "id": "G1-EMA-SX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "G1-EMA",
     "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
@@ -92,7 +92,7 @@
   },
   {
    "id": "G1-EMA-HX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "G1-EMA",
     "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
@@ -107,7 +107,7 @@
   },
   {
    "id": "G1-EMA-QX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "G1-EMA",
     "$HOME/fable-upb-staging/regression/upb_native_r9/runs/W2-HYBRID/train/checkpoint_008000.pt",
@@ -135,7 +135,7 @@
   },
   {
    "id": "K0Lb-EMA-ZX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "K0Lb-EMA",
     "$HOME/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
@@ -150,7 +150,7 @@
   },
   {
    "id": "K0Lb-EMA-SX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "K0Lb-EMA",
     "$HOME/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
@@ -165,7 +165,7 @@
   },
   {
    "id": "K0Lb-EMA-HX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "K0Lb-EMA",
     "$HOME/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
@@ -180,7 +180,7 @@
   },
   {
    "id": "K0Lb-EMA-QX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "K0Lb-EMA",
     "$HOME/upb-runtime/exp/nc1/K0Lb/train/checkpoint_002000.pt",
@@ -208,7 +208,7 @@
   },
   {
    "id": "K0-EMA-ZX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "K0-EMA",
     "$HOME/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
@@ -223,7 +223,7 @@
   },
   {
    "id": "K0-EMA-SX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "K0-EMA",
     "$HOME/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
@@ -238,7 +238,7 @@
   },
   {
    "id": "K0-EMA-HX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "K0-EMA",
     "$HOME/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
@@ -253,7 +253,7 @@
   },
   {
    "id": "K0-EMA-QX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "K0-EMA",
     "$HOME/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",
@@ -268,7 +268,7 @@
   },
   {
    "id": "K0-RAW-QX",
-   "step": "read",
+   "step": "gen",
    "args": [
     "K0",
     "$HOME/upb-runtime/exp/nc1/K0/train/checkpoint_001000.pt",

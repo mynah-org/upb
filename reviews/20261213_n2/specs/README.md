@@ -12,3 +12,6 @@ Not in these files, added by hand after a CPU step (section 16): the step-2,000 
 the weights differ from `K0L` / `K0Lb`), the parent-language panel at step 3,000 is in (`-PV`), `A0B0` (only if
 rule 4 admits it). The entries sit behind the raw-against-EMA diagnostic in the same queues: its generations are
 finished before these start, and its first EMA results are checked by hand before the first generation here.
+
+Worker 1's generation entries run as `gen` (not `read`) since 13 December 07:30 UTC: see the note in
+`reviews/20261213_ema/specs/README.md`.

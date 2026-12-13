@@ -207,6 +207,62 @@ One isolated experiment, NOT a consolidation method; the sources are only read a
   shared part and stops worse than either arm (more generations at the cap than A→B and B→A), and (iii)
   `MERGE050` halves A's own part and holds A only PARTIALLY. A failed prediction is recorded as such.
 
+## Block C1 — does PLAIN supervision compose a held-out pair? Joint holdout {zˤ, sˤ}, two seeds (PRE-REGISTERED 2026-12-13, before anything is queued)
+**Why this, now** (independent review of Track C, effort extra high: `reviews/20261213_trackc/`): every holdout arm
+read so far was trained WITH the twin term. Track S now acquires SEEN segments with plain supervision at 2,000
+steps (`K0L` / `K0Lb`: zˤ marked 121 / 111 of 150, sˤ 26 / 27 of 57 when they are in the rows). Whether plain
+supervision also COMPOSES a combination it never heard is not known, and it decides what Track C is for: if it
+does, the twin term is not what produces composition and the track's question becomes the encoder (hybrid against
+flat) and the backbone; if it does not, the twin term (or its targeted draws) is doing something plain training
+does not. No new trainer code.
+**Arms** (trainer of revision 6 as pinned, stage `R6P`; `K0L`'s recipe — `--scope joint --max-donor-rows 3000
+--max-replay-rows 3000 --flow-batch-multiplier 4 --twin-weight 0 --parent-weights ema`, 2,000 steps, saved at
+1,000 and 2,000 — with **`--exclude-donor-segments zˤ,sˤ`**: 1,218 of 9,793 rows removed, the count the twin-term
+joint holdout recorded; in revision 6 an unmarked item removes the segment at every length; the manifest holds no
+second spelling of the modifier): `PXZS1` (seed 20261209, worker 1), `PXZS2` (seed 20261210, worker 2).
+Partners that exist (twin term, 1,000 steps, three seeds, RAW weights, the same two panels; readout sections 16
+and 22): held-out zˤ marked 104 / 108 / 121 of 150, decoded z 117 / 41 / 76, joint 80 / 25 / 65; held-out sˤ
+marked 0.33 / 0.53 / 0.60, joint 18 of 57 in seed 1; the parent marks 38 and 8. Seen with plain supervision:
+`K0L` / `K0Lb` above.
+**Readouts — RAW weights are primary** (the partners are raw, and the EMA weights of the plain arms stop later:
+`docs/SUPERVISED_TRACK.md` 14.2); the zˤ panel is also generated on EMA as a secondary line. At 2,000 steps: zˤ
+panel (150 held-out tokens, 24 plain z; the same table reads the SEEN ðˤ — 27 tokens — and tˤ), sˤ panel (57
+held-out, 45 plain s), the ħ / q sub-panel (seen), parent languages. At 1,000 steps (the partners' step count):
+zˤ and sˤ panels. **Strength sweep** on the 2,000-step checkpoint (`derive_modscale.py`, row 22 =
+pharyngealised; diagnostic files, removed after their generation): the pharyngealisation vector scaled by 0, 0.5,
+0.75, 1.25, 1.5 on the zˤ panel, and by 1.5 on the sˤ panel. Evaluator revision pinned. About 2.6 GPU-hours per
+seed as estimated (training 0.45).
+**Gates, both seeds, at strength 1** (a failed gate makes the outcome below "not readable", it is not ignored):
+G1 stopping — at most 8 of 146 zˤ-panel generations at the frame cap (`K0L` raw: 0); G2 plain twins — plain z
+judged marked ≤ 5 of 24 and decoded z ≥ 20 of 24 (the gated tool's plan, `experiments/nc1/plan_n2.json` values),
+plain s judged marked ≤ 4 of 45 and decoded s ≥ 36 of 45; G3 the SEEN emphatic was acquired — ðˤ judged marked
+≥ 16 of 27 (parent 4, `K0L` 22, `K0Lb` 24).
+**Outcomes** (L = lane effect = zˤ marked at strength 1 minus at strength 0; joint = marked AND decoded as the base;
+counts are the two-seed MEAN unless said):
+- **A — plain supervision composes**: gates pass in both seeds; held-out zˤ joint ≥ 60 of 150 with L ≥ 60, and
+  neither seed under 45; held-out sˤ joint ≥ 20 of 57.
+- **B — it does not, although it learned the seen emphatic**: G3 passes in both seeds; zˤ joint < 30 (or L < 30)
+  AND sˤ joint < 12, at strength 1 AND at strength 1.5.
+- **C1 — it composes at a higher strength**: not A at strength 1, but at 1.25 or 1.5 zˤ joint ≥ 60 with decoded z
+  ≥ 100 in both seeds.
+- **C2 — in between or seed-split**: anything else with the gates passed (zˤ joint 30-59, or one seed under 45
+  and one over 60, or zˤ and sˤ disagreeing).
+- NOT READABLE: a gate failed in a seed (stated with the gate).
+**What follows, written now.** A → the next Track C block is the same holdout with the FLAT encoder under plain
+supervision (hybrid against flat at equal plain data), and the twin term leaves the track's baselines. B → one
+plain zˤ-only holdout (is the joint holdout the difficulty?) and the twin-term joint holdout re-read on these
+exact panels and step count; the track keeps the twin term as its object. C1 → a longer plain holdout (4,000
+steps) and the flat arm swept the same way. C2 → a third seed before anything else. In every case the result is
+two seeds of one parent, one language, an exploratory decode and a probe calibrated on these contrasts: it is
+not a statement about composition in general, and "plain cannot compose" is not concluded if G3 fails or if
+strength 1.5 recovers the pair.
+**Predictions, before any file exists** (the coordinator's; the reviewer's own, in its report, are close):
+(i) both seeds pass G1-G3; (ii) at strength 1 plain marks the held-out zˤ LESS than the twin arms (55-95 of 150)
+and keeps the base BETTER (decoded z ≥ 110 in both seeds — no seed loses the base as twin seed 2 did); joint
+45-80; (iii) held-out sˤ joint 8-18; (iv) outcome C2 or A at its lower edge; (v) from strength 1 to 1.5 marking
+rises by at least 15 tokens in both seeds and decoded z stays ≥ 95 (the twin arms lost the base there);
+(vi) L ≥ 40 in both seeds: the marking comes through the modifier lane, not from the context.
+
 ## Variant V1 — pre-normalised core with a residual modifier (pre-registration SKETCH, 2026-12-12; not implemented, not funded yet)
 **Why**: in every trained hybrid checkpoint read (anchor, second parent, seen arm, three holdout seeds, the joint
 holdout, A-only, two plain arms) the modifier term is about 1.75 times the core's norm and a pharyngealised segment
