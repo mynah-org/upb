@@ -18,9 +18,16 @@ import os
 import sys
 
 
+UNCALIBRATED = set()             # languages a readout declared invalid for its recogniser (filled by items_of)
+
+
 def items_of(path, condition=None):
     d = json.load(open(path, encoding="utf-8"))
-    if d.get("status") != "COMPLETE":
+    # PARTIAL = the recogniser fails its own real-speech floor on SOME languages (the parent-language panel always
+    # holds such languages): the readout is usable, those languages are marked and kept out of "ALL_CALIBRATED".
+    if d.get("status") == "PARTIAL" and isinstance(d.get("valid_languages"), dict) and d["valid_languages"]:
+        UNCALIBRATED.update(lang for lang, ok in d["valid_languages"].items() if not ok)
+    elif d.get("status") != "COMPLETE":
         raise SystemExit(f"{path}: status {d.get('status')!r}")
     conds = sorted({str(i.get("condition")) for i in d["items"]})
     if condition is None and len(conds) > 1:
@@ -61,10 +68,16 @@ def pair(cand, base, compare, boot):
         both = [k for k in keys if k in cand and k in base]
         res[lang] = {**_one(cand, base, both, lambda k: k[1], compare, boot),
                      "only_candidate": sum(k not in base for k in keys), "only_baseline": sum(k not in cand for k in keys)}
+    for lang in langs:
+        res[lang]["recogniser_calibrated"] = lang not in UNCALIBRATED
     if len(langs) > 1:
         both = sorted(set(cand) & set(base))
         res["ALL"] = {**_one(cand, base, both, lambda k: (k[0], k[1]), compare, boot),
                       "only_candidate": len(set(cand) - set(base)), "only_baseline": len(set(base) - set(cand))}
+        ok = [k for k in both if k[0] not in UNCALIBRATED]
+        if UNCALIBRATED & set(langs) and ok:               # the same over the languages the recogniser can judge
+            res["ALL_CALIBRATED"] = {**_one(cand, base, ok, lambda k: (k[0], k[1]), compare, boot), "only_candidate": 0, "only_baseline": 0,
+                                     "languages": sorted({k[0] for k in ok})}
     return res
 
 
@@ -106,6 +119,7 @@ def main(argv):
                 unusable.append(f"{name} {lang}")
                 print(f"{name:26} {lang:3} NO PAIRED ITEM (candidate only {v['only_candidate']}, baseline only {v['only_baseline']})")
                 continue
+            lang = lang if v.get("recogniser_calibrated", True) else lang + "*"      # * = the recogniser fails its floor on this language
             print(f"{name:26} {lang:3} items {v['items_paired']:4} units {p['units']:4}  error {_f(v['per_candidate'], '.4f')} vs {_f(v['per_baseline'], '.4f')}  change {_f(p.get('mean_change'), '+.4f')} {p.get('interval95')} ({v['interval']}) sign p {p['p_sign']}"
                   f"  | at cap {v['at_cap_candidate']} vs {v['at_cap_baseline']} (sentences worse {k['units_worse']}, better {k['units_better']}, p {k['p_sign']})"
                   + (f"  unpaired {v['only_candidate']} / {v['only_baseline']}" if v["only_candidate"] or v["only_baseline"] else ""))

@@ -101,3 +101,25 @@ def test_a_sentence_at_the_cap_in_one_seed_on_each_side_is_no_change(tmp_path):
     assert pr.main([str(out), f"X={a}:{b}", "--boot", "200"]) == 0
     k = json.loads(out.read_text())["pairs"]["X"]["fr"]["at_cap"]
     assert (k["units_worse"], k["units_better"]) == (0, 0)
+
+
+def test_a_partial_readout_is_read_and_its_uncalibrated_languages_are_marked(tmp_path):
+    """The parent-language panel is always PARTIAL (the recogniser fails its floor on some languages): refusing it
+    left block 14.1 without its parent-language table (13 December)."""
+    pr.UNCALIBRATED.clear()
+    paths = []
+    for name, shift in (("c.json", 1), ("b.json", 0)):
+        items = [{"condition": "c", "filename": f"s{i}", "language": L, "seed": s, "edits": 2 + shift, "ref_len": 20, "hit_max_frames": False}
+                 for L in ("it", "yo") for i in range(12) for s in (11, 29)]
+        p = tmp_path / name; p.write_text(json.dumps({"status": "PARTIAL", "valid_languages": {"it": True, "yo": False}, "items": items})); paths.append(str(p))
+    out = tmp_path / "o.json"
+    assert pr.main([str(out), f"A={paths[0]}:{paths[1]}", "--boot", "200"]) == 0
+    r = json.loads(out.read_text())["pairs"]["A"]
+    assert r["it"]["recogniser_calibrated"] is True and r["yo"]["recogniser_calibrated"] is False
+    assert r["ALL"]["items_paired"] == 48 and r["ALL_CALIBRATED"]["items_paired"] == 24 and r["ALL_CALIBRATED"]["languages"] == ["it"]
+    bad = tmp_path / "bad.json"; bad.write_text(json.dumps({"status": "PARTIAL", "items": []}))          # PARTIAL without its validity record
+    with pytest.raises(SystemExit, match="PARTIAL"):
+        pr.items_of(str(bad))
+    inv = tmp_path / "inv.json"; inv.write_text(json.dumps({"status": "INVALID_EVALUATOR", "valid_languages": {"it": False}, "items": []}))
+    with pytest.raises(SystemExit, match="INVALID_EVALUATOR"):
+        pr.items_of(str(inv))
