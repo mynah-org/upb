@@ -5,12 +5,44 @@ from __future__ import annotations
 
 import math
 
+import unicodedata
+
+from upbn import phonetics_v2 as v2          # pure Python (no torch): the trainer's own segmenter and segment parser
+
 LENGTH_MARKS = "ːˑ\u0306"          # long, half-long, extra-short: a segment's quantity
+_QUANTITY_FLAGS = {"long", "half_long", "extra_short"}
+_STRESS_FLAGS = set(v2.STRESS.values())
 MANIFEST_ROLES = ("donor_manifest", "donor_dev_manifest", "replay_manifest", "replay_dev_manifest")
 
 
-def strip_length(key: str) -> str:
-    return "".join(c for c in key if c not in LENGTH_MARKS)
+def canonical(segment: str, version: int = 1) -> tuple:
+    """(core, quantity) of ONE segment as the segmenter emits it. `quantity` = its length marks, sorted, read after
+    Unicode DEcomposition (a precomposed short vowel, 'ă', hides its breve in composed form); `core` = what is left,
+    as the encoder's own parser reads it — base symbols in order, the SET of modifiers, tones — so that a length
+    mark before or after a tie bar or a secondary articulation ('tː͡s' / 't͡sː', 'zːˤ' / 'zˤː'), the order of two
+    modifiers, and the two spellings of one modifier are the same segment. Stress is not part of a segment."""
+    q = tuple(sorted(ch for ch in unicodedata.normalize("NFD", segment) if ch in LENGTH_MARKS))
+    p = v2._parse_segment(segment, version)
+    core = (tuple(p.bases), tuple(sorted(p.flags - _QUANTITY_FLAGS - _STRESS_FLAGS)), tuple(p.tones), tuple(p.unknown))
+    return core, q
+
+
+def _item_problem(body: str, tokens: list, version: int):
+    """Why `body` is not exactly one real segment, or None."""
+    if len(tokens) != 1:
+        return f"the segmenter reads {len(tokens)} segments {[t for t in tokens]}"
+    p = v2._parse_segment(tokens[0], version)
+    if any(ch in v2.STRESS for ch in unicodedata.normalize("NFD", body)):
+        return "a stress mark is not part of a segment"
+    if not p.bases:
+        return "it has no base symbol the encoder knows (a lone mark, a modifier, punctuation or an unknown symbol)"
+    if "_punct" in p.flags:
+        return "it holds punctuation"
+    if "_tied" in p.flags and len(p.bases) < 2:
+        return "a tie bar joins nothing"
+    if any(unicodedata.combining(ch) == 0 for ch in p.unknown):
+        return f"unknown symbol {[ch for ch in p.unknown if unicodedata.combining(ch) == 0]}"
+    return None
 
 
 def non_finite(namespace) -> list:
@@ -19,47 +51,73 @@ def non_finite(namespace) -> list:
     return sorted(k for k, v in vars(namespace).items() if isinstance(v, float) and not math.isfinite(v))
 
 
-def exclusion_sets(spec: str, keys_of) -> tuple:
-    """--exclude-donor-segments as two sets. Every item says WHICH quantities it excludes — nothing is implied:
-      X*    the segment X at every length (X, Xː, Xˑ, ...): what a holdout of a segment together with its geminates
-            needs, and what every holdout before revision 7 did with a bare X;
-      Xː    exactly the long segment (likewise Xˑ, X̆): the others stay — a quantity holdout;
-      X!    exactly the short segment: Xː stays.
+def exclusion_sets(spec: str, seg_cfg) -> dict:
+    """--exclude-donor-segments, parsed with the trainer's own segmenter (`seg_cfg`: its SegmenterConfig). Every item
+    says WHICH quantities it excludes — nothing is implied:
+      X*    the segment X at every length (X, Xː, Xˑ, X̆, a doubled XX): what a holdout of a segment together with
+            its geminates needs, and what every holdout before revision 7 did with a bare X;
+      Xː    exactly the long segment (likewise Xˑ, X̆): the others stay — a quantity holdout. A LONG item also
+            excludes the segment written DOUBLED (two adjacent short X, inside a word or across a word boundary):
+            gemination is written both ways in corpora, and leaving the doubled form in would leak the holdout;
+      X!    exactly the short segment: Xː stays (a doubled XX is two short tokens and goes too).
     A BARE item (X) is refused: up to revision 6 it meant "every length", and reading it as "exactly X" now would
-    silently let the geminates of an old holdout back into the training rows. `keys_of(text)` = the trainer's own
-    segmentation of an item into base keys (length kept): an item must be exactly one segment, so "tt" (two
-    segments), "a:" (an ASCII colon is not a length mark) and anything the segmenter does not read as one segment
-    are refused. -> (any_length, exact): keys with length stripped / full keys."""
-    any_length, exact = set(), set()
+    silently let the geminates of an old holdout back into the training rows. An item must be exactly one real
+    segment: "tt" (two segments), "a:" (an ASCII colon is not a length mark), a stress mark, a lone mark or
+    modifier, a dangling tie, punctuation and unknown symbols are refused.
+    -> {"any": {core}, "exact": {(core, quantity)}, "as_written": [items, normalised]}."""
+    version = getattr(seg_cfg, "feature_version", 1)
+    any_length, exact, written = set(), set(), []
     for item in (s.strip() for s in spec.split(",")):
         if not item:
             continue
         mode, body = ("any", item[:-1]) if item.endswith("*") else ("short", item[:-1]) if item.endswith("!") else ("as_written", item)
-        keys = list(keys_of(body)) if body else []
-        if len(keys) != 1 or not strip_length(keys[0]):
-            raise ValueError(f"--exclude-donor-segments: {item!r} is not exactly one segment (the segmenter reads {keys})")
-        k = keys[0]
-        has_length = k != strip_length(k)
+        tokens = [t.text for t in v2.segment_utterance(body, seg_cfg)] if body else []
+        problem = _item_problem(body, tokens, version) if body else "it is empty"
+        if problem:
+            raise ValueError(f"--exclude-donor-segments: {item!r} is not exactly one segment: {problem}")
+        core, q = canonical(tokens[0], version)
         if mode == "any":
-            if has_length:
+            if q:
                 raise ValueError(f"--exclude-donor-segments: {item!r}: every length of a segment is written without a length mark (X*)")
-            any_length.add(k)
+            any_length.add(core)
         elif mode == "short":
-            if has_length:
+            if q:
                 raise ValueError(f"--exclude-donor-segments: {item!r}: the short segment is written without a length mark (X!)")
-            exact.add(k)
-        elif has_length:
-            exact.add(k)
+            exact.add((core, ()))
+        elif q:
+            exact.add((core, q))
         else:
             raise ValueError(f"--exclude-donor-segments: {item!r} does not say which lengths it excludes: write {item}* (every length, "
                              f"as a bare item meant up to revision 6) or {item}! (the short segment only)")
-    return any_length, exact
+        written.append(unicodedata.normalize("NFC", v2.normalize_ipa(item, seg_cfg)))
+    return {"any": any_length, "exact": exact, "as_written": sorted(set(written))}
 
 
-def is_excluded(token_keys, sets) -> bool:
-    """Does a row with these segment keys (length marks kept) contain an excluded segment?"""
-    any_length, exact = sets
-    return any(k in exact or strip_length(k) in any_length for k in token_keys)
+def token_excluded(segment: str, sets: dict, version: int = 1) -> bool:
+    """Is this ONE segment excluded by itself (used for vocabulary rows; a doubled form needs its neighbour)?"""
+    core, q = canonical(segment, version)
+    return core in sets["any"] or (core, q) in sets["exact"]
+
+
+def row_exclusion(segments, sets: dict, version: int = 1):
+    """Why a row with these segments, in order, is excluded: "segment" (an excluded segment occurs), "doubled" (two
+    adjacent short tokens of a segment whose LONG form is excluded), or None. `segments`: the texts the segmenter
+    emitted for the row (stress may be attached: it is ignored)."""
+    if not sets["any"] and not sets["exact"]:
+        return None
+    prev = None
+    for seg in segments:
+        core, q = canonical(seg, version)
+        if core in sets["any"] or (core, q) in sets["exact"]:
+            return "segment"
+        if prev is not None and prev == (core, ()) and q == () and (core, ("ː",)) in sets["exact"]:
+            return "doubled"
+        prev = (core, q)
+    return None
+
+
+def is_excluded(segments, sets: dict, version: int = 1) -> bool:
+    return row_exclusion(segments, sets, version) is not None
 
 
 def manifest_problem(stored, current: dict) -> str | None:
@@ -69,7 +127,9 @@ def manifest_problem(stored, current: dict) -> str | None:
     from that order. An old record with fewer than four paths (two roles shared one file) names no roles: refused."""
     if not isinstance(stored, dict) or not stored:
         return "--resume: the run being continued recorded no manifest hashes; it cannot be shown to use the same data"
-    if isinstance(stored.get("by_role"), dict):
+    if "by_role" in stored:
+        if not isinstance(stored["by_role"], dict):
+            return "--resume: the manifest record of the run being continued is damaged (by_role is not a mapping)"
         by_role = stored["by_role"]
     else:
         old = [(k, v) for k, v in stored.items() if k != "by_role"]

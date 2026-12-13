@@ -99,6 +99,25 @@ def _eos_loss(fl, z: torch.Tensor, mask: torch.Tensor) -> tuple[torch.Tensor, to
     return loss, logits
 
 
+@torch.no_grad()
+def eos_parts(logits: torch.Tensor, mask: torch.Tensor) -> dict:
+    """TELEMETRY ONLY (revision 7; ledger D13-20): the stop loss above, split into its two classes. The loss is ONE
+    mean over the frames it counts, and in them the stop frames are one per row against every speech frame (about 1
+    to 50 for 4-second rows, 1 to 186 for 15-second rows): the single number hides whether the stop class is being
+    learned. Returns the mean loss of the stop frames and of the non-stop frames with their counts; by construction
+    eos == (eos_pos * eos_pos_frames + eos_neg * eos_neg_frames) / (eos_pos_frames + eos_neg_frames). Nothing here
+    enters the training loss, a gradient or a random stream."""
+    shifted = torch.cat([mask[:, :1], mask[:, :-1]], dim=1)
+    is_eos = ~mask
+    is_eos[:, 0] = False
+    lg = logits.detach().float()
+    pos, neg = is_eos & shifted, (~is_eos) & shifted
+    n_pos, n_neg = int(pos.sum()), int(neg.sum())
+    return {"eos_pos": float((F.softplus(-lg) * pos).sum() / max(n_pos, 1)) if n_pos else None,
+            "eos_neg": float((F.softplus(lg) * neg).sum() / max(n_neg, 1)) if n_neg else None,
+            "eos_pos_frames": n_pos, "eos_neg_frames": n_neg}
+
+
 def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout=0.0, fbm=1, eos_weight=0.1,
                  force_null=False, history_noise=0.0, anchor=None, voice_dropout_rows=None):
     """The revision-2 objective with a fixed loss weight expected on the model, its terms reported separately,
@@ -142,6 +161,7 @@ def native_loss3(model, enc, batch, *, assemble, text_dropout=0.0, voice_dropout
            "flow_diag": float(metrics["flow_diag"].detach()) / dim,
            "flow_distill": float(metrics["flow_distill"].detach()) / dim if "flow_distill" in metrics else None,
            "dropped_text": int((~keep_text).sum()), "dropped_voice": int((~keep_voice).sum())}
+    out.update(eos_parts(eos_logits, mask))
     if anchor is not None and bool(anchor["rows"].any()):
         after = rng_snapshot(normalized.device)
         with torch.no_grad():

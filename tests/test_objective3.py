@@ -142,6 +142,10 @@ def test_flow_loss_gets_no_gradient_from_the_weight_and_logs_unweighted_terms():
     assert float(model.flow.state_dict()["w_s_t.2.bias"]) == pytest.approx(0.0752)   # stored value kept, inert
     assert {"flow", "eos", "flow_diag", "flow_distill", "total"} <= set(m) and m["flow_distill"] is not None
     assert abs(m["total"] - (m["flow"] + 0.1 * m["eos"])) < 1e-6
+    # revision 7 telemetry: the stop loss by class recombines to the stop loss, and the classes are as unequal as the data
+    n_pos, n_neg = m["eos_pos_frames"], m["eos_neg_frames"]
+    assert n_neg > n_pos >= 0 and (m["eos_pos"] is None) == (n_pos == 0)
+    assert abs(m["eos"] - ((m["eos_pos"] or 0.0) * n_pos + m["eos_neg"] * n_neg) / (n_pos + n_neg)) < 1e-5
     assert abs(m["flow"] - (0.75 * m["flow_diag"] + 0.25 * m["flow_distill"])) < 1e-5   # weight exactly 1, offset 0
 
 
@@ -656,8 +660,9 @@ def test_atomic_extension_edges_found_by_the_independent_review():
 def test_atomic_extension_is_checked_before_training_and_on_resume():
     """Neon review of revision 5, findings 1 and 2: a resume without the option left the teacher with the parent's
     vocabulary; a resume with it compared the checkpoint with itself."""
-    key = lambda k: k                                             # noqa: E731
-    P = lambda **k: A3.atomic_extension_problems(k.get("flag", True), k.get("resume", False), k.get("stored"), k.get("vocab", {"a", "q", "sˤ"}), k.get("donor", ["a", "q", "sˤ"]), k.get("excl", ({"zˤ"}, set())), key)  # noqa: E731   (the two sets of argcheck.exclusion_sets: zˤ at every length)
+    from upbn import argcheck as AC, phonetics_v2 as PV2
+    SEG = PV2.SegmenterConfig()
+    P = lambda **k: A3.atomic_extension_problems(k.get("flag", True), k.get("resume", False), k.get("stored"), k.get("vocab", {"a", "q", "sˤ"}), k.get("donor", ["a", "q", "sˤ"]), k.get("excl", AC.exclusion_sets("zˤ*", SEG)))  # noqa: E731   (zˤ at every length)
     assert P() == []
     assert P(vocab={"a", "q"}) != []                              # a donor segment without a row
     assert P(vocab={"a", "q", "sˤ", "zˤ"}) != [] and P(vocab={"a", "q", "sˤ", "zˤː"}) != []     # the held-out segment (or its geminate) has a row
@@ -667,5 +672,5 @@ def test_atomic_extension_is_checked_before_training_and_on_resume():
     assert P(resume=True, stored={}, flag=True) != []             # the option on a run that never extended
     assert P(resume=True, stored=stored, donor=["a", "q"]) != []  # finding 2: the recorded rows are not this command's donor segments
     assert P(flag=False, vocab={"a"}, donor=["a", "q"]) == []     # without the option nothing is required (revision 4 behaviour)
-    long_only = (set(), {"zˤː"})                                  # revision 7: exactly the long segment is held out
+    long_only = AC.exclusion_sets("zˤː", SEG)                     # revision 7: exactly the long segment is held out
     assert P(vocab={"a", "q", "sˤ", "zˤː"}, excl=long_only) != [] and P(vocab={"a", "q", "sˤ", "zˤ"}, excl=long_only) == []

@@ -270,19 +270,24 @@ def eval_terms(model, enc, items, batch_size, device, seed, eos_weight=0.1) -> d
     model.eval(); enc.eval()
     keys = ("total", "flow", "eos", "flow_diag", "flow_distill")
     sums, n = dict.fromkeys(keys, 0.0), 0
+    eos_cls = {"pos": [0.0, 0], "neg": [0.0, 0]}
     for i in range(0, len(items), batch_size):
         chunk = items[i:i + batch_size]
         _, m = O.native_loss3(model, enc, T.collate(chunk, device), assemble=T.assemble, fbm=4, eos_weight=eos_weight)
         for k in keys:
             sums[k] += m[k] * len(chunk)                       # eval mode: every term is computed; None would be a bug
+        for c in ("pos", "neg"):                               # revision 7, telemetry: the stop loss by class, weighted by its frames
+            if m.get(f"eos_{c}") is not None:
+                eos_cls[c][0] += m[f"eos_{c}"] * m[f"eos_{c}_frames"]; eos_cls[c][1] += m[f"eos_{c}_frames"]
         n += len(chunk)
     model.train(); enc.train()
     O.rng_restore(state)
     T.set_flow_rng_state(model, flow_rng)
-    return {k: v / n for k, v in sums.items()} | {"rows": n}
+    by_class = {f"eos_{c}": (v[0] / v[1] if v[1] else None) for c, v in eos_cls.items()} | {f"eos_{c}_frames": v[1] for c, v in eos_cls.items()}
+    return {k: v / n for k, v in sums.items()} | {"rows": n} | by_class
 
 
-def atomic_extension_problems(flag: bool, resume: bool, stored_config: dict | None, vocab_keys: set, donor_keys: list[str], excluded: set, base_key) -> list[str]:
+def atomic_extension_problems(flag: bool, resume: bool, stored_config: dict | None, vocab_keys: set, donor_keys: list[str], excluded: dict, feature_version: int = 1) -> list[str]:
     """Consistency of the atomic vocabulary extension (revision 5) for a run about to train. `vocab_keys`: the student's
     vocabulary after loading (and, on a fresh run, after extending). On a resume the checkpoint decides the vocabulary:
     the option must be given exactly when the run being continued extended it, every donor segment used now must have
@@ -296,7 +301,7 @@ def atomic_extension_problems(flag: bool, resume: bool, stored_config: dict | No
     missing = [k for k in donor_keys if k not in vocab_keys]
     if missing:
         problems.append(f"donor segments without a vocabulary row: {missing[:5]}")
-    held = sorted(k for k in vocab_keys if AC.is_excluded([base_key(k)], excluded))    # `excluded` = the two sets of argcheck.exclusion_sets
+    held = sorted(k for k in vocab_keys if AC.token_excluded(k, excluded, feature_version))    # `excluded` = the result of argcheck.exclusion_sets
     if held:
         problems.append(f"an excluded segment has a vocabulary row: {held[:5]}")
     if resume and stored and not set(stored) <= set(donor_keys):
@@ -476,14 +481,20 @@ def main(argv=None) -> int:
     donor_raw = [r for r in read_manifest(a.donor_manifest, 0, []) if str(r.get("language")) == a.donor_language]
     donor_dev_raw = [r for r in read_manifest(a.donor_dev_manifest, 0, []) if str(r.get("language")) == a.donor_language]
     try:
-        excl_sets = AC.exclusion_sets(a.exclude_donor_segments, lambda body: [v2.base_segment_key(t.text) for t in v2.segment_utterance(body, seg_cfg)])
+        excl_sets = AC.exclusion_sets(a.exclude_donor_segments, seg_cfg)
     except ValueError as exc:
         raise SystemExit(str(exc))
-    excl = sorted({k + "*" for k in excl_sets[0]} | excl_sets[1])     # as recorded: X* = every length, a full key = exactly it
-    removed = 0
+    excl = excl_sets["as_written"]              # recorded as written: X* every length, Xː exactly the long one, X! exactly the short one
+    removed = removed_doubled = 0
     if excl:
-        keep_rows = [r for r in donor_raw if not AC.is_excluded([v2.base_segment_key(t.text) for t in v2.segment_utterance(r["ipa"], seg_cfg)], excl_sets)]
-        removed, donor_raw = len(donor_raw) - len(keep_rows), keep_rows
+        ver = seg_cfg.feature_version
+        toks = [[t.text for t in v2.segment_utterance(r["ipa"], seg_cfg)] for r in donor_raw]
+        why = [AC.row_exclusion(t, excl_sets, ver) for t in toks]
+        idle = [it for it in excl if not any(AC.is_excluded(t, AC.exclusion_sets(it, seg_cfg), ver) for t in toks)]
+        if idle:                                   # a holdout item that removes no row is a typing error or the wrong manifest
+            raise SystemExit(f"--exclude-donor-segments: no donor row holds {idle}")
+        keep_rows = [r for r, w in zip(donor_raw, why) if w is None]
+        removed, removed_doubled, donor_raw = len(donor_raw) - len(keep_rows), sum(w == "doubled" for w in why), keep_rows
     order_key = lambda r: hashlib.sha256(str(r["filename"]).encode()).hexdigest()  # noqa: E731
     if a.max_donor_rows:
         donor_raw = sorted(donor_raw, key=order_key)[:a.max_donor_rows]
@@ -537,7 +548,7 @@ def main(argv=None) -> int:
             if not atomic_added:
                 raise SystemExit("--atomic-add-donor-segments: the parent's vocabulary already holds every donor segment; nothing to add")
     if enc.arm == "atomic_fixed":
-        bad = atomic_extension_problems(a.atomic_add_donor_segments, bool(a.resume), ck["config"] if a.resume else None, set(enc.seg_to_id), donor_keys, excl_sets, v2.base_segment_key)
+        bad = atomic_extension_problems(a.atomic_add_donor_segments, bool(a.resume), ck["config"] if a.resume else None, set(enc.seg_to_id), donor_keys, excl_sets, seg_cfg.feature_version)
         if bad:
             raise SystemExit("atomic vocabulary: " + "; ".join(bad))
 
@@ -658,7 +669,7 @@ def main(argv=None) -> int:
                                                              "encoder.py", "schema_v3.py", "phonetics_v2.py")},
         **({"atomic_segments_added": atomic_added, "atomic_vocab_size": len(enc.cfg.atomic_vocab)} if atomic_added else {}),
         "donor_rows": len(donor), "donor_seconds": float(sum(float(r.get("duration") or 0) for r in donor)),
-        "donor_speakers": len({str(r["speaker"]) for r in donor}), "donor_rows_removed_excluded": removed,
+        "donor_speakers": len({str(r["speaker"]) for r in donor}), "donor_rows_removed_excluded": removed, "donor_rows_removed_as_doubled_long": removed_doubled,
         "excluded_segments": sorted(excl), "contrast_rows": len(contrast_rows), "replay_rows": len(replay),
         "donor_dev_rows": len(donor_dev), "replay_dev_rows": len(replay_dev),
         "donor_dev_words_seen_in_train": sum(w in {x for r in donor_raw for x in r["ipa"].split()} for w in dev_words) / max(len(dev_words), 1),
