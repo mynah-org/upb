@@ -843,3 +843,20 @@ THAT measure (an arm aimed at unseen languages is not refuted by two in-language
 loss on the held-out phone's frames instead — and tokens and hours lost per language are reported; a negative
 conclusion names the mechanism falsified (codec frame rate, alignment, objective) and never "needs more
 languages".
+
+### 13.6 Two measurements made after 13.5 (weights only; `reviews/20261213_research/minpair.py`; MEASURED)
+- **The scale that 13.5 asked for.** Trained phones that differ in ONE feature value have a cosine of 0.79 (median;
+  10th-90th percentile 0.66-0.92) at the hybrid encoder's output and 0.73 (0.57-0.85) at the flat one's (s~z 0.82
+  / 0.71, t~d 0.80 / 0.74, i~u 0.77 / 0.65). The additive prediction of a left-out phone (0.992 and 0.976) is
+  therefore far closer to the truth than a one-feature neighbour is: the encoders' departure from additivity is
+  small ON THE SCALE THAT MATTERS, and single features are well separated at the input. The input side is not
+  where a feature gets lost; D2's problem is the IMBALANCE between a modifier and its base, not a lack of
+  separation.
+- **Where the held-out emphatics sit in block C1's encoder.** zˤ: nearest trained phones rˤ 0.78, ðˤ 0.74 (960
+  training tokens), its base z 0.74, tˤ 0.73. sˤ: tˤ 0.82, its base s 0.78, rˤ 0.71. So the held-out phone is about
+  as far from its plain base as from trained emphatics — one feature away from each, as designed, not inside
+  one template's cell. This does NOT settle composition against snapping (that is decided in the backbone), but it
+  names the decisive neighbour: **ðˤ, a trained voiced emphatic fricative one place away from zˤ**. An output
+  that is really ðˤ would be marked as emphatic and may well be decoded as "z". The worst-case scoring of 13.5
+  for block C1 must therefore include zˤ against ðˤ (sibilant against non-sibilant frication: spectral centre and
+  high-frequency energy of the consonant itself), beside zˤ against z.
