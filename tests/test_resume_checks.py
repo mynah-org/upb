@@ -74,12 +74,37 @@ def test_an_unindexed_torn_or_misnamed_checkpoint_is_not_a_verified_state(tmp_pa
     assert any("does not exist" in x for x in rc.checkpoint_index_problems(tmp_path, tmp_path / "checkpoint_000999.pt", 999))
 
 
+def test_existing_checkpoint_problem_refuses_reuse(tmp_path):
+    p = tmp_path / "checkpoint_000500.pt"
+    assert rc.existing_checkpoint_problem(p, 500) is None
+    p.write_bytes(b"foreign checkpoint")
+    msg = rc.existing_checkpoint_problem(p, 500)
+    assert msg and "refusing to reuse existing checkpoint" in msg and "stale or foreign" in msg
+
+
+def test_resume_state_problems_refuse_fresh_ema_or_generator_fallbacks():
+    good = {"ema": {"p": "state"}, "rng_python": (3, (), None), "rng_cpu": b"cpu", "rng_flow": b"flow", "rng_cuda": None}
+    assert rc.checkpoint_state_problems(good, "cpu", True) == []
+    assert rc.checkpoint_state_problems({**good, "rng_cuda": [b"cuda"]}, "cuda", True) == []
+    for field in ("ema", "rng_python", "rng_cpu", "rng_flow", "rng_cuda"):
+        bad = dict(good); bad.pop(field)
+        assert rc.checkpoint_state_problems(bad, "cpu", True), field
+    assert rc.checkpoint_state_problems({**good, "rng_cuda": None}, "cuda", True)
+    assert rc.checkpoint_state_problems({**good, "ema": None}, "cpu", True)
+    assert rc.checkpoint_state_problems(good, "cpu", False) == []
+
+
 def test_empty_pool_problems_refuse_positive_requests_and_allow_zero_share():
     assert any("empty replay pool" in p for p in rc.empty_pool_problems({"donor": 10, "replay": 0}, {"donor": 4, "replay": 4}))
     assert rc.empty_pool_problems({"donor": 10, "replay": 0}, {"donor": 4, "replay": 0}) == []          # an intentional zero share
     assert rc.empty_pool_problems({"donor": 10, "replay": 3}, {"donor": 4, "replay": 4}) == []
     assert any("empty contrast pool" in p for p in rc.empty_pool_problems({"donor": 10}, {"donor": 4, "contrast": 2}))   # requested, not listed
     assert rc.empty_pool_problems({}, {"donor": -1}) and rc.empty_pool_problems({}, {"donor": 1.5}) and rc.empty_pool_problems({}, {"donor": True})
+
+
+def test_stratified_quota_zero_is_caught_as_empty_replay():
+    # max_replay_rows // n_languages == 0 leaves no replay rows, while the batch still requests replay rows.
+    assert any("empty replay pool" in p for p in rc.empty_pool_problems({"donor": 10, "replay": 0}, {"donor": 2, "replay": 6}))
 
 
 def test_nonfinite_gradient_norm_refused_before_optimizer_step():

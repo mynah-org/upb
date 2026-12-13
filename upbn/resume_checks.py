@@ -101,6 +101,35 @@ def checkpoint_index_problems(out_dir, resume_path, resume_step: int) -> list:
     return out
 
 
+def existing_checkpoint_problem(path, step: int) -> str | None:
+    """A refusal message when a save would silently adopt bytes already at its checkpoint path."""
+    path = Path(path)
+    if path.exists():
+        return (f"refusing to reuse existing checkpoint {path} at step {step}: stale or foreign bytes must never "
+                "stand as this run's checkpoint")
+    return None
+
+
+def checkpoint_state_problems(checkpoint: dict, device_type: str, require_ema: bool) -> list[str]:
+    """Refuse resume payloads that would make the trainer fall back to fresh EMA or generator state.
+
+    The CPU trainer deliberately stores ``rng_cuda=None`` because no CUDA generator exists there.  The field must
+    still be present, and a CUDA resume must carry an actual state.  The other generator states are required for every
+    resume because the trainer restores them unconditionally.
+    """
+    out = []
+    if require_ema and not checkpoint.get("ema"):
+        out.append("--resume: the checkpoint has no EMA state; refusing to continue with a fresh EMA")
+    for field in ("rng_python", "rng_cpu", "rng_flow"):
+        if field not in checkpoint or checkpoint[field] is None:
+            out.append(f"--resume: the checkpoint has no {field} random-generator state; refusing to continue with fresh state")
+    if "rng_cuda" not in checkpoint:
+        out.append("--resume: the checkpoint has no rng_cuda random-generator state field; cannot validate the resume")
+    elif device_type == "cuda" and checkpoint["rng_cuda"] is None:
+        out.append("--resume: the checkpoint has no CUDA random-generator state; refusing to continue with fresh state")
+    return out
+
+
 def empty_pool_problems(pool_sizes: dict, requests: dict) -> list:
     """Pools that a step asks rows from and that are empty; [] = none. A request of zero is an intentional zero share.
     A pool that is requested and not listed is treated as empty (it cannot be drawn from)."""
