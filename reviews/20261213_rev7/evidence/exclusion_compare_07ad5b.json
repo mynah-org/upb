@@ -1,0 +1,43 @@
+{
+ "schema": "upb-exclusion-comparison/1",
+ "manifest_sha256": "856925b3c9565dce729891c2b7e574988caa65c7fc8e4d2b67261c6b1252bc0f",
+ "language": "kab",
+ "rows_of_the_language": 9793,
+ "items_rev6": [
+  "q",
+  "ħ",
+  "ʕ"
+ ],
+ "items_rev7": [
+  "q*",
+  "ħ*",
+  "ʕ*"
+ ],
+ "removed_rev6": 6350,
+ "removed_rev7": 6350,
+ "same_rows": true,
+ "only_rev6": {},
+ "only_rev7": {},
+ "only_rev6_count": 0,
+ "only_rev7_count": 0,
+ "rev7_reasons": {
+  "segment": 6350
+ },
+ "token_spellings_matched_rev7": {
+  "ħ": 2599,
+  "ʕ": 2347,
+  "q": 2070,
+  "qː": 694,
+  "ħː": 38,
+  "ʕː": 24
+ },
+ "token_spellings_matched_rev6": {
+  "ħ": 2599,
+  "ʕ": 2347,
+  "q": 2070,
+  "qː": 694,
+  "ħː": 38,
+  "ʕː": 24
+ },
+ "spellings_rev7_matches_and_rev6_does_not": []
+}

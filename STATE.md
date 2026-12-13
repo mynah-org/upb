@@ -81,7 +81,7 @@ Last edited 12:43 UTC, 13 December (times in this list are commit times). Each l
   - **neither queue lasts the night**: next reviewed blocks come from the readouts (F2's five-row table → G2 step count; C1's four-seed verdict → its follow-up; `A0b` → its second stage on worker 1). Scoring chains on worker 1 (tmux, CPU, each waits for its entries on both workers, then scores and writes `<tag>.DONE` or `<tag>.FAILED` under `~/upb-runtime/exp/nc1/logs/`; started 12:15-12:45 UTC): `upb-c1-readout` (`PXZS1/2`), `upb-c1b-readout` (`PXZS3/4`), `upb-n2b-readout` (`A0b`), `upb-n2k-readout` (2,000-step panels of both curve seeds), `upb-n2c-readout` (`K0Xc`), `upb-a0b0-readout` (`A0B0`), `upb-c1f-readout` (`PFZS1/2`), **`upb-f2-readout` (French curve: `experiments/nc1/readout_f2.sh`, run from the export `~/upb-runtime/readout-src.<commit>/`)**. Every chain's DONE marker is a completeness statement of files, not a result: re-run the execution audit, then apply the block's rules by hand
 
 **F. Trainer revision 7 — NOT deployed**
-- [ ] reproducible CPU command for the feature-equivalence evidence (rows removed by revision 6 and 7 on the manifests in use; expected 1,218 for the joint holdout), committed with its output
+- [x] reproducible CPU command and its output: `experiments/r9/next/rev7_exclusion_evidence.py`, `reviews/20261213_rev7/evidence/` — on the Kabyle manifest in use revision 6 and revision 7 remove the SAME rows for the three exclusions used (1,218; 6,350; 5,081), no spelling is matched only by feature equality. Limits in its README (one manifest; the rule's own open cases)
 - [ ] remaining review findings (mixed quantity marks, tied geminates, contradictory items)
 
 **G. STIT**

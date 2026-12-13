@@ -36,6 +36,17 @@ historical results that depend on the defect, found by evidence — a static def
 | — | multi-language donor admission for a joint G2 | CONFIRMED | the launcher admits one donor language | G2 not started | a prerequisite of G2, added to `docs/RELEASE_PROCESS.md` "what the next release needs" |
 | 14 | stop timing: donor row length, EMA window, shared noise | HYPOTHESIS, agreed | — | — | separated before any objective change (stop block) |
 
+## Added after the first pass
+- **"Holdout exclusions are narrower than feature equivalence"** (report, data and exposure risks): CHECKED on the
+  manifest in use with a reproducible CPU command (`reviews/20261213_rev7/evidence/`): revision 6's string rule
+  and revision 7's feature-equality rule remove exactly the same rows for the three exclusions used by the
+  holdout and chain arms (1,218; 6,350; 5,081 of 9,793); nothing is matched only by feature equality. No holdout
+  arm on this manifest is affected. Other manifests, the foundation's exposure and the prompts are not covered.
+- **Budget guard's own refusals** (implementation review, finding 1): done on `main` (`f6c77dc`: non-list queue,
+  unfinished attempt, bad estimate; tests fail before / pass after). Not deployed.
+- **Raw / EMA complete comparison** (P1): block 14.1 read formally (`docs/SUPERVISED_TRACK.md`); the paired tool
+  refused partial recognition readouts — fixed with a test (`5781bc4`).
+
 ## Not accepted as written
 - "Hold autonomous admission": accepted for NEW specifications (each is rendered and its first entry watched, as
   done for `f2r1`); the queued, already-rendered work continues — its commands were inspected (no literal variable
