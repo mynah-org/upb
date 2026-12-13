@@ -9,8 +9,8 @@ Last update: 2026-12-13 08:37 UTC (clock of the workers). **Both workers are run
    | subject | document |
    |---|---|
    | Track S — supervised model evolution (the line that produces usable models) | `docs/SUPERVISED_TRACK.md`, outcomes per dataset `docs/DATA_OUTCOMES.md` |
-   | Track R — compositionality, mechanisms, corrected objectives | `docs/NEXT_CYCLE.md` (cycle NC1), `docs/OBJECTIVE_R6.md`; readout `reviews/20261211_evening/NIGHT_READOUT.md` sections 22-28 |
-   | the model as a TTS, releases | `docs/MODEL_CAPABILITY.md`, `docs/RELEASE_REGISTRY.md`, `docs/RELEASE_POLICY.md`, candidate `releases/v0.2.0-preview.1/` |
+   | Track C — compositionality, mechanisms, corrected objectives (called "Track R" in texts before 13 December) | `docs/NEXT_CYCLE.md` (cycle NC1), `docs/OBJECTIVE_R6.md`; readout `reviews/20261211_evening/NIGHT_READOUT.md` sections 22-28 |
+   | the model as a TTS, releases | **procedure and current pointers: `docs/RELEASE_PROCESS.md`** (latest public model, candidate, internal anchor, what is eligible, what the next release needs); `docs/MODEL_CAPABILITY.md`, `docs/RELEASE_REGISTRY.md`, `docs/RELEASE_POLICY.md`; candidate `releases/v0.2.0-preview.1/` with its decision report `DECISION.md` |
    | anchors, genealogy | `docs/MODEL_REGISTRY.md`, `docs/GENEALOGY_AND_RELEASE_ROADMAP.md` |
    | how to run anything | `docs/STANDALONE.md` (launchers, guards), cycle runner `experiments/nc1/run.sh` + `entries.py` |
    | findings ledger and gates | `reviews/20261210_neon_r3_audit/` (`AUDIT_LEDGER.md`, builder `build_ledger.py`) |
@@ -21,6 +21,15 @@ Last update: 2026-12-13 08:37 UTC (clock of the workers). **Both workers are run
 4. Workflow: an agent on the development machine, SSH to both workers (`dgx` = worker 1, `dgx2` = worker 2), the
    independent reviewers locally (`docs/agent-workflow.md`: Codex, Neon, an OpenCode model — interchangeable). No
    agent runs on the workers.
+
+## Release line (13 December)
+Latest public: `v0.1.0` (G0). **Candidate `v0.2.0-preview.1` (G1, EMA weights; supported cs, en, it, sw; no
+French, no Kabyle) is COMPLETE and staged on worker 1, NOT uploaded: it waits for the owner's approval of the
+exact files** (`releases/v0.2.0-preview.1/DECISION.md`; staging and self-test `tools/release/stage_release.sh`).
+Its main measured weakness: trailing non-speech and a stop frame that partly follows the seed
+(`reviews/20261213_release/STOP_FRAMES.md`) — also a new stop measurement for Track S's gates (section 14.2c).
+No Kabyle or French arm is eligible for release; the next generation (G2) is a consolidated run whose
+prerequisites are listed in `docs/RELEASE_PROCESS.md`.
 
 ## Running (verify before acting: `python3 experiments/r9/qstat.py ~/upb-runtime/queues/standalone.json` on each worker)
 **13 December, 08:37 UTC: both workers run queued work.** Queue workers were started by hand at 06:53 UTC (they
