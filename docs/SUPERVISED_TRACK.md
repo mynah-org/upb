@@ -408,9 +408,11 @@ the raw readouts.
 
 The anchor is read on BOTH weights through this path because every arm forked from its EMA and the parent row of
 readout 32 came from another path. `K0` had no raw q panel: it is generated here as the raw partner (`K0-RAW-QX`,
-into `K0/gen_qx`). Every non-anchor entry pins the evaluator bundle's encoder revision (`c89b99e`; the `upbn`
-package is byte-identical at every revision the raw partners recorded — checked with `git diff` — and the
-evaluator's own source-identity check decides). The four Kabyle panels have the same SHA-256 on both workers
+into `K0/gen_qx`). Every non-anchor entry pins the evaluator bundle's encoder revision (`c89b99e`; the three files of the `upbn`
+package that the evaluator loads are byte-identical at every revision the raw partners recorded, and the
+evaluator's own source-identity check decides. CORRECTED 13 December by the execution audit: the first wording
+said the whole package was identical at every such revision; at one of them, used for `K0`'s zˤ, sˤ and ħ panels,
+two TRAINER files differ — not loaded by the evaluator, whose declared and hashed sources are equal on both sides). The four Kabyle panels have the same SHA-256 on both workers
 (checked before queueing); each step fails unless the evaluator's record names the weights the step asked for.
 **What the EMA of an arm is here** (ledger D12-20; decay `min(0.999, (1 + step) / (10 + step))`; at a fork the
 shadow STARTS from the weights loaded from the parent — its EMA for every arm here — and is then averaged from
@@ -479,7 +481,39 @@ encoder" could be a lag, the average of a noisy constant-rate path, or both; the
 weights (section 14, item 2) needs the formal readout of 14.1 and a matched test of the candidate fix (a lower or
 decaying encoder rate, a longer or continued average), not this diagnostic.
 
+### 14.2b Two more readings of existing weights before any new training (PRE-REGISTERED 2026-12-13 08:40 UTC; evaluation only)
+Asked for by the independent review of block E1 (`reviews/20261213_e1/`), which refused that block as premature:
+existing files first. Diagnostic files by `experiments/r9/next/derive_weights_mix.py`, evaluated on RAW weights on
+the zˤ panel with the pinned revision, read by the STIT stop table (trailing time, at the cap) against `K0L` raw
+and `K0L-EMA`. Worker 2; specification `reviews/20261213_ema/specs/spec_w2_probe.json`; about 0.3 GPU-hours measured.
+1. **The line from raw to EMA** (`K0L`, step 2,000; every averaged tensor at raw + α (EMA − raw)): α = 0.25, 0.5,
+   0.75 (`K0L-A025`, `-A050`, `-A075`; α = 0 and 1 exist). Is the later stop proportional to α (a drift along the
+   line) or does it appear at a threshold?
+2. **A plain mean of raw weights** of one run: `K0X` at 2,000, 3,000 and 4,000 steps averaged (`K0X-AVG`), beside
+   the three raw checkpoints themselves on the same panel (`K0X2k`, `K0X3k`, `K0X4k`). If each raw checkpoint
+   stops early and their mean stops late, averaging itself — any averaging of this constant-rate path, not the
+   EMA's schedule — moves the weights off what the model computes at any single step.
+**Rules.** (1) LINEAR if the mean trailing time at α = 0.5 lies within 0.25 s of the midpoint of raw and EMA and
+the three points are monotone; THRESHOLD if two neighbouring points differ by more than 60 % of the whole raw-to-EMA
+difference; else CURVED (reported with the points). (2) AVERAGING DAMAGES if the mean's trailing time exceeds the
+LARGEST of the three raw checkpoints' by 0.5 s or more with a paired sign test p < 0.01 against each; DOES NOT if
+it lies within 0.25 s of their range; else UNCLEAR. Cap counts beside every number; means also over the sentences
+where no system stopped at the cap.
+**Predictions.** (i) monotone and CURVED or LINEAR, not a threshold; (ii) AVERAGING DAMAGES (the three raw
+checkpoints stop within 0.4 s of each other, at most 3 of 146 at the cap each; their mean stops at least 0.5 s later).
+**What does not follow.** One run, one panel, one seed; a mean of three points 1,000 steps apart is far coarser
+than the EMA's window; nothing here separates the encoder from the backbone (that is 14.2's three mixes).
+
 ### 14.3 Block E1: does a learning-rate cool-down make the averaged weights stop like the raw ones? (PRE-REGISTERED 2026-12-13, before the formal readout of 14.1 and before any arm exists; NOT queued until reviewed)
+**REFUSED AS WRITTEN by the independent review (`reviews/20261213_e1/NEON.md`, 13 December; nothing of it was
+queued):** the cosine to a tenth lowers the learning-rate integral by about 45 % and cools both parameter groups,
+so a late stop could not be told from under-training nor the encoder from the backbone; its predicted outcomes
+(PARTLY, BETWEEN) had no branch in the decision; the thresholds are on a mean that a few generations at the cap
+move by 0.2-0.3 s; and existing files had not been read first (the three mixes of 14.2, the stop-logit traces the
+evaluator writes, interpolation and averaging of existing weights: 14.2b). The text below is kept as the record
+of what was proposed. A redesign follows the readings of 14.2 / 14.2b: a cool-down that preserves the integral
+(late, or a short continuation from `K0L` / `K0Lb`), an encoder-only decay if the mixes point at the encoder,
+rules on the cap count and on untrimmed AND cap-free trailing time, a complete decision table.
 **What is known when this is written** (STIT stop tables on the zˤ panel, 146 sentences, raw against EMA of one
 checkpoint each; `reviews/20261213_ema/tables/stop_*`; descriptive, five arms of worker 2):
 | arm | learning rate | trailing non-speech, raw → EMA (s) | at the cap, raw → EMA | active speech raw → EMA (s) |

@@ -1,0 +1,87 @@
+{
+ "tag": "probe",
+ "hypothesis": "Section 14.2b of docs/SUPERVISED_TRACK.md: the line from raw to EMA on K0L; the three raw checkpoints of K0X on the zˤ panel (their plain mean, K0X-AVG, is derived when the training has ended and queued then).",
+ "entries": [
+  {
+   "id": "K0L-A025-ZX",
+   "step": "gen",
+   "args": [
+    "K0L-A025",
+    "$HOME/upb-runtime/exp/nc1/K0L-A025/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2
+  },
+  {
+   "id": "K0L-A050-ZX",
+   "step": "gen",
+   "args": [
+    "K0L-A050",
+    "$HOME/upb-runtime/exp/nc1/K0L-A050/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2
+  },
+  {
+   "id": "K0L-A075-ZX",
+   "step": "gen",
+   "args": [
+    "K0L-A075",
+    "$HOME/upb-runtime/exp/nc1/K0L-A075/chimera.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2
+  },
+  {
+   "id": "K0X2k-ZX",
+   "step": "gen",
+   "args": [
+    "K0X2k",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_002000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "SA-n2-K0X-TRAIN"
+   ]
+  },
+  {
+   "id": "K0X3k-ZX",
+   "step": "gen",
+   "args": [
+    "K0X3k",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_003000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "SA-n2-K0X-TRAIN"
+   ]
+  },
+  {
+   "id": "K0X4k-ZX",
+   "step": "gen",
+   "args": [
+    "K0X4k",
+    "$HOME/upb-runtime/exp/nc1/K0X/train/checkpoint_004000.pt",
+    "zx",
+    "$HOME/upb-runtime/exp/nc1/panels/kab_zx2.jsonl",
+    "c89b99e"
+   ],
+   "gpu_h": 0.2,
+   "depends": [
+    "SA-n2-K0X-TRAIN"
+   ]
+  }
+ ]
+}
