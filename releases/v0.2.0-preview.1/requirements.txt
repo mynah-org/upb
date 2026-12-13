@@ -1,0 +1,7 @@
+# Inference only. The versions the release was tested with (13 December 2026).
+torch==2.10.0
+numpy
+soundfile
+pyyaml
+safetensors
+pocket-tts==4.0.1
