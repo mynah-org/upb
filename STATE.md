@@ -122,8 +122,8 @@ Last edited 13:00 UTC, 13 December (times in this list are commit times). Each l
 
 **H. Handover to Codex**
 - [~] this file (resume sections), `docs/RELEASE_PROCESS.md`, the reconciliations — kept current at every milestone
-- [~] cold-start phase 2 RUN (`reviews/20261213_cold_start/PHASE2_REPORT.md`): fix 1 done (the LIVE STATE table). **Open** (its fixes 2-5): one canonical pin record from which `docs/ECOSYSTEM.md`, `docs/STANDALONE.md`, `docs/REVIEW_STATUS.md` are corrected (they still name older pins); the release's upload and verification COMMANDS in `docs/RELEASE_PROCESS.md` step 9 (prose today); owner-blocked items split from agent items in this checklist; the reviewer runbook's install / authentication steps
-- [ ] cross-repository agent documentation (UPB, STIT, the runtime project): one consistent statement of deployed revisions, pins and the reviewer channels
+- [~] cold-start phase 2 RUN (`reviews/20261213_cold_start/PHASE2_REPORT.md`). Done from it: the LIVE STATE table; one canonical pin record `docs/PINS.md` with pointers from the documents that carried older pins; the upload / tag / verify COMMANDS in `docs/RELEASE_PROCESS.md` step 9 (written, not run). **Open**: owner-blocked items split from agent items in this checklist (owner's: A listening, A approval; everything else is the coordinator's); the reviewer runbook's install and authentication steps are the user's own setup and are not in the repository by rule
+- [x] cross-repository agent documentation: UPB `docs/PINS.md` + `docs/agent-workflow.md` (both reviewer channels with their exact commands); STIT `AGENTS.md` section "Coordination with UPB" (local commit on `feature/dataset-receipt`: what is pinned, what is local, what is owed); the runtime project's private notes point here
 
 ## RESUME HERE — state persisted at 09:25 UTC on 13 December, before a session limit (verified on the workers, not from memory)
 **Owner's priorities for the rest of Sunday and the night (restated 13 December):** (1) finish the raw / EMA
