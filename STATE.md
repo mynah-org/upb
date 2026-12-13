@@ -1,6 +1,93 @@
 # UPB state (compact; history in `docs/history/STATE_LOG.md`)
 
-Last update: 2026-12-13 08:37 UTC (clock of the workers). **Both workers are running queued work** (standalone queues, entries `SA-ema-*`, `SA-n2-*`, `SA-mix-*`, `SA-c1-*`).
+Last update: 2026-12-13 09:25 UTC (clock of the workers). **Both workers run queued work; read "RESUME HERE" first.**
+
+## RESUME HERE — state persisted at 09:25 UTC on 13 December, before a session limit (verified on the workers, not from memory)
+**Owner's priorities for the rest of Sunday and the night (restated 13 December):** (1) finish the raw / EMA
+stopping investigation, inference-time stop calibration with STIT completion and truncation checks BEFORE any new
+training; (2) the best validated checkpoint as a versioned hub release candidate — proposal for approval, no
+upload; (3) worker 1 = supervised evolution (languages, dose, replay, retention, generations); (4) worker 2 =
+phonetic transfer and composition; (5) Muse for implementation reviews, Neon for scientific decisions and release
+gates; (6) persist the trainer-rev7 feature-equivalence evidence with a reproducible CPU command, do NOT deploy
+it; (7) reviewed work in the queues before they drain, scheduled on MEASURED durations; (8) complete this
+handover. **No new infrastructure, orchestration or audit tooling.**
+
+### Live queues (checked 09:22 UTC: no pending entry depends on a failed or blocked one)
+| worker | running at 09:22 | pending, in order | measured-duration forecast |
+|---|---|---|---|
+| 1 (`dgx`) | `SA-n2-K0Xb-TRAIN` (since 08:49, ends about 09:31) | `n2` 19 (K0Xb panels, then `A0b` training + panels), `c1` 24 (`PXZS1`), `f2` 20 (`FX3`, `FX3b`: block F2, section 17 of `docs/SUPERVISED_TRACK.md`) | about 6.5 h of work → to about 16:00 UTC |
+| 2 (`dgx2`) | `SA-n2-A0-EMA-QX` | `n2` 10, `mix` 3, `c1` 24 (`PXZS2`), `probe` 7, `c1b` 48 (`PXZS3`, `PXZS4`: amendment of Block C1, `docs/NEXT_CYCLE.md`) | about 7 h → to about 16:30 UTC |
+Measured today: a 4,000-step Kabyle training 42 min; a 2,000-step one about 21 min; 1,000 French steps 16 min
+(so 4,000 about 64 min); a panel generation 2-6 min (a third to a half of its estimate); a plain holdout chain
+(`PXZS*`, 24 entries) about 1.2 h. GPU samples every 30 s: `~/upb-runtime/audit/gpu_util.csv` on each worker.
+Budget: 85.1 of 140 GPU-hours at 07:21 UTC; what is queued adds about 13 measured hours over both workers.
+
+### THE ONE MANUAL DEPENDENCY (after 13:00 CET, not before)
+The queue workers were started at 06:53 UTC with an 8-hour limit: **they end about 14:53 UTC with work still
+pending on both workers.** The keeper runs from cron in DRY-RUN on both (it restarts nothing). Until then nothing
+needs a coordinator: entries run in order, readout chains wait in their own tmux sessions. At or before 14:53 UTC
+someone must EITHER restart each queue worker by hand (`bash ~/upb/standalone/start_worker.sh` on each worker,
+as done at 06:53) OR switch the keeper to live and WATCH its first restart (round-4 review: go live with
+conditions, `reviews/20261213_keeper/`; it must not be left unattended before that watched handoff). A started
+entry finishes; pending ones wait — nothing is lost, the GPUs idle.
+
+### Scoring and readouts (worker 1, tmux, independent of any session)
+`upb-ema-readout` (block 14.1: writes `logs/ema.DONE` or `ema.FAILED`; still scoring at 09:22), `upb-n2-readout`,
+`upb-c1-readout` (wait for their arms, then score and build tables). **NOT covered by a chain yet: the 2,000-step
+and probe arms of N2 / 14.2b, `A0b`, block F2 (`FX3*`), and `PXZS3` / `PXZS4`** — run
+`experiments/nc1/readout_arms.sh` for them once their generations exist (usage in its header; French arms as in
+the French round). Before quoting ANY table: re-run `experiments/nc1/audit_entries.py` and `audit_pairs.py` on
+the worker; a result is used only if its entry is VERIFIED (`reviews/20261213_audit/AUDIT.md` section 9).
+
+### Release candidate `v0.2.0-preview.1` — STAGED, NOT UPLOADED, NOT READY (three owner decisions)
+G1 = W2-HYBRID step 8,000, EMA weights (`model.safetensors` sha256 `0cb301cc…be06`). Staged on worker 1:
+`~/upb-runtime/releases/v0.2.0-preview.1-staging.20261213T091807Z/v0.2.0-preview.1/` (38 files, `SHA256SUMS`
+sha256 `1f9f770c…5b09`, from commit `3c79df1`). The proposal for approval is
+`releases/v0.2.0-preview.1/DECISION.md` (alternatives, evidence per requirement, the four evidence levels, both
+reviews, every file hash). Pending, all the owner's: **(1) listen to the 22 samples** (`samples/audio/` of the
+staging directory; no human has listened); **(2) the weights' licence** (proposed CC BY 4.0) — then add
+`releases/v0.2.0-preview.1/LICENSE`, fill the card's licence line and `RELEASE.json` → `license.weights`,
+re-export the committed tree and re-run `tools/release/stage_release.sh v0.2.0-preview.1` (procedure:
+`docs/RELEASE_PROCESS.md` step 7), update section 6 of the report; **(3) approval of exactly those files.**
+Claimed: automatic phone error at the recogniser's real-speech floor on cs, en, it, sw. Not claimed: hi, xh, yo
+(not judged), French, Kabyle, reliable stopping, naturalness. Not done, stated: fresh-environment install test,
+GPU reproduction of the CPU samples, raw-against-EMA phone error table (needs `ema.DONE`).
+
+### Stopping investigation — where it stands, and the next steps (CPU first, no training)
+Established today (`reviews/20261213_release/STOP_FRAMES.md`, `docs/SUPERVISED_TRACK.md` 14.1-14.2c): G1-EMA
+stops better than G1-raw; the plain acquisition arms show the OPPOSITE (their EMA stops later); after a normal
+stop G1 leaves 1.6 s of non-speech (real: 0.65 s); the stop frame partly follows the seed (32 % at a seed-shared
+frame; earlier models 5-13 %); offline threshold replay on the parent panel: −2 → 4 of 188 at the cap and 3
+predicted early stops, −4 → 0 at the cap and 13 early. Next, in order:
+1. Formal reading of 14.1 when `ema.DONE` appears (rules in section 14.1), then 14.2 (mixes) and 14.2b
+   (interpolation, averaged checkpoints) with `experiments/nc1/stit_stop_summary.py`.
+2. **Stop calibration at inference (pre-registration OWED, then a Neon review)**: per arm and per language set,
+   `experiments/nc1/eos_trace_summary.py` on existing traces (thresholds −1…−8), reporting the three stop
+   numbers of 14.2c PLUS STIT completion (premature end, active speech against real) — a threshold is acceptable
+   only if truncation does not rise. Thresholds can only be lowered offline; a countdown / patience rule (stop
+   after N frames above a lower threshold) is the untested candidate and needs a generation run, not training.
+3. Only if 2 fails: a training-side fix of the stop head (block E1 was REFUSED as written: section 14.3).
+
+### Trainer revision 7 — NOT deployed, pinned to no stage
+Branch `trainer-rev7` (local, unpushed; last reviewed commit `475543f`: exclusion by equality of the encoder's
+feature vector). The last review found remaining leaks (mixed quantity marks, a tied geminate with the modifier
+on one half, contradictory items): NOT fixed. **Evidence still to persist (owed, CPU only):** a committed command
+that, for the manifests in use, lists every segment string whose feature vector equals an excluded segment's and
+shows the rows removed by revision 6 and by revision 7 (expected for the joint holdout: the same 1,218 rows) —
+the functions are in `upbn/argcheck.py` on the branch (`identity`, `same_segment`, `exclusion_sets`,
+`row_exclusion`). Until it exists the feature-equality contract is asserted, not evidenced.
+
+### Next actions, in order
+1. Before 14:53 UTC: the manual dependency above.
+2. Owner's three release decisions → final staging → upload ONLY after the approval.
+3. `ema.DONE` → 14.1 formal reading; stop-calibration pre-registration + Neon review.
+4. Readouts as arms finish: C1 two-seed outcome then four seeds (amended rules), N2 curve, F2 (five-row table).
+5. Worker 1 next reviewed blocks (Track S): by F2's row — a consolidated G2 design at the admissible step count,
+   or a French schedule block; a second language at the best dose (plan step S5). Worker 2 (Track C): the
+   follow-up that C1's outcome names. Each: pre-registration pushed, Neon review, then queue.
+6. rev7 evidence command; runner reuse path closed at an idle boundary; nothing else of tooling.
+Reviews of the day and their reconciliations: `reviews/20261213_*/` (audit, release, night, ema, n2, trackc, e1,
+keeper, rev7, readout_tools).
 
 ## START HERE (any agent: Codex, Neon, another model — the repository is the memory, not a conversation)
 1. `AGENTS.md` (rules, the two tracks), this file, `FINDINGS.md` (what is established, corrected, rejected).
