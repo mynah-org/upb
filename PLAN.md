@@ -974,3 +974,35 @@ matched marking, or if the entanglement fraction of the geodesic test had been b
 the geodesic test, and its instruments first pass the real-speech and codec validity gate. What it would mean
 for the mission if it works: host-invariant feature effects can be TRAINED FOR with a small term and a balanced
 design — the mechanism every later anchor would carry, for every feature, from the first step.
+
+### 13.8 From the emphatic case to a general criterion: PAIR COVERAGE of the training design (text only; `reviews/20261213_research/pairs.py`; the audit is VERIFIED as a count, its use as a predictor is a HYPOTHESIS)
+The emphatic eroded sibilance because the design never showed "emphatic" and "sibilant" TOGETHER. Generalised: an
+unseen phone can be expected to compose only if every PAIR of its feature values has been seen together on other
+hosts (preferably on two or more); a pair never seen together is a confound the backbone is free to resolve
+either way, and the prediction is specific — one member of that pair is lost or eroded, seed-dependently. This
+is the "strength-two covering" criterion of experimental design applied to phone inventories, and it replaces
+both symbol coverage and the single leverage number as the first criterion for choosing languages (12.1 a) and
+for choosing held-out phones.
+**The anchor's design** (seven languages, 125 types): 216 pairs of feature values seen together, 48 of them on a
+single host only.
+**Predictions for ZS1, registered before it is scored** (they refine P-design / P-snap of 13.1):
+| unseen type | pairs never seen together | prediction |
+|---|---|---|
+| ɯ, ɑ, ɜ, ʊ̃, ɑ̃ | none | COMPOSE — if these fail, the failure is not a pair confound (then: snapping, D1) |
+| y, ø | front + rounded | rounding or frontness lost (towards i / e or u / o) |
+| ɨ, ɵ, ɐ̃ | central + close; central + rounded; central + nasalised | the central quality or the other member lost |
+| β | fricative + bilabial | towards v or b |
+| ç, ɕ | fricative + palatal (ɕ also palatal + sibilant) | towards ʃ or c |
+| kʼ, tʼ | ejective + stop | ejection lost or the stop distorted |
+| ɫ, palatalised, labialised, implosive | a feature VALUE never trained | no claim (extrapolation, not composition) |
+Reading rule: per type, exact / nearest-neighbour / other, with the signal measure of the feature predicted to be
+lost where one exists; the criterion is SUPPORTED if the types without uncovered pairs are realised exactly at
+least 0.25 more often than those with one (obstruents and vowels compared separately, at matched distance to the
+nearest trained neighbour), REFUTED if there is no difference.
+**As a selection criterion** (24-language pool, share of the other languages' pair occurrences that the selection
+never shows together): the present seven 1.35 % (worst language 6.0 %); a greedy seven (en, pl, kab, ru, yo, xh,
+sn) 0.20 % (worst 0.7 %); ten languages 0.06 %. Small shares — uncovered pairs are rare by token — but they are
+exactly the cases on which composition is claimed or lost. The selection problem of 12.1 is therefore posed as:
+the smallest set of languages whose inventories show every attested pair of feature values together on at least
+two hosts and in at least two languages, at the lowest data cost — and a held-out phone for a composition test
+is VALID only if all its pairs are covered by the rest (zˤ in block C1 was not: emphatic + sibilant).
