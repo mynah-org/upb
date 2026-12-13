@@ -23,9 +23,10 @@ Last update: 2026-12-13 08:37 UTC (clock of the workers). **Both workers are run
    agent runs on the workers.
 
 ## Release line (13 December)
-Latest public: `v0.1.0` (G0). **Candidate `v0.2.0-preview.1` (G1, EMA weights; supported cs, en, it, sw; no
-French, no Kabyle) is COMPLETE and staged on worker 1, NOT uploaded: it waits for the owner's approval of the
-exact files** (`releases/v0.2.0-preview.1/DECISION.md`; staging and self-test `tools/release/stage_release.sh`).
+Latest public: `v0.1.0` (G0). **Candidate `v0.2.0-preview.1` (G1, EMA weights; evaluated preview languages cs,
+en, it, sw; no French, no Kabyle) is staged on worker 1, NOT uploaded. Two independent reviews were reconciled
+(`reviews/20261213_release/`). It waits for the owner: listening to the 22 samples (no human has listened),
+the weights' licence, then the approval of the exact files** (`releases/v0.2.0-preview.1/DECISION.md`; staging and self-test `tools/release/stage_release.sh`).
 Its main measured weakness: trailing non-speech and a stop frame that partly follows the seed
 (`reviews/20261213_release/STOP_FRAMES.md`) — also a new stop measurement for Track S's gates (section 14.2c).
 No Kabyle or French arm is eligible for release; the next generation (G2) is a consolidated run whose

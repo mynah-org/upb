@@ -15,7 +15,7 @@ capability was measured on the EXACT released file.
 | what | which | where | state |
 |---|---|---|---|
 | latest PUBLIC UPB model | `v0.1.0` (G0: encoders over the frozen Mixed23 backbone) | hub repository `pocket-tts-upb`, tag `v0.1.0` | published 2026-12-02; reproducible from its tag; never overwritten |
-| release CANDIDATE | `v0.2.0-preview.1` (G1: W2-HYBRID step 8,000, EMA weights) | `releases/v0.2.0-preview.1/` (card, manifest, licences); export and samples on worker 1 under `~/upb-runtime/releases/` | NOT published: waits for the owner's approval of the exact files (decision report: `releases/v0.2.0-preview.1/DECISION.md`) |
+| release CANDIDATE | `v0.2.0-preview.1` (G1: W2-HYBRID step 8,000, EMA weights; evaluated preview languages cs, en, it, sw) | `releases/v0.2.0-preview.1/` (card, manifest, licences); export, samples and the staging directory on worker 1 under `~/upb-runtime/releases/` | NOT published. Reviewed twice and reconciled (`reviews/20261213_release/`). Waits for three things, all the owner's: listening to the samples, the weights' licence, the approval of the exact files (`releases/v0.2.0-preview.1/DECISION.md`) |
 | latest INTERNAL validated training anchor | G1 = `W2-HYBRID` step 8,000 (sha256 `0eedf70c…29e5`), full resumable checkpoint | worker 1 campaign tree; verified copy on worker 2 (`docs/MODEL_REGISTRY.md`) | every arm of December forks from its EMA |
 | active EXPERIMENTAL checkpoints | plain Kabyle arms (`K0`, `K0b`, `K0L`, `K0Lb`, `K0X`, `K0Xb`), plain chain (`A0`, `A0b`), French dose arms (`FS0`, `FR1`, `FP1`, `FR3`, …), contrast and retention arms (`A`, `AB`, `AB6n`, `B6d`, …), plain holdouts (`PXZS1`, `PXZS2`) | `~/upb-runtime/exp/nc1/<ARM>/train/` on the worker that trained them | NONE is a release candidate (see "eligible" below) |
 | capabilities per checkpoint | G0, G1: `docs/MODEL_CAPABILITY.md`; arms: the readout sections named in `FINDINGS.md` | — | Kabyle and French exist ONLY in experimental arms: no public file has them |
@@ -35,21 +35,29 @@ capability was measured on the EXACT released file.
    better-stopping set and say which in the card.
 2. **Export.** `tools/release/export_inference.py ANCHOR OUT` → `model.safetensors`, `cpe_config.json`,
    `model.yaml`, `EXPORT.json` (every tensor equal to the anchor's chosen weights).
-3. **Identity and provenance.** Run the execution audit (`experiments/nc1/audit_entries.py`, `audit_pairs.py`) on
-   every generation the release's numbers come from; a number is used only if its entry is VERIFIED there. Parity:
-   the export against the anchor through the pinned evaluator (`run.sh export-parity`), and the standalone loader
-   against the evaluator (`run.sh infer-parity`: identical audio).
-4. **Evaluation on the exact file**: per supported language the phone error against the recogniser's real-speech
-   floor, generations at the frame cap, STIT stop table (trailing non-speech against real recordings), failures;
-   retention against the previous generation on the matched panel (`run.sh matched`). A language whose recogniser
-   fails its own floor is listed as NOT CERTIFIED, never as supported.
-5. **Rights.** `releases/<tag>/DATA_LICENCES.md`: every training corpus by row, verified against downloaded
-   metadata, with its licence; the foundation's licence; the weights' licence (owner's choice). Samples use
-   consented voices only (donated CC0 voices), never a corpus speaker.
+3. **Identity and parity.** The export against the anchor through the pinned evaluator (`run.sh export-parity`),
+   and the standalone loader against the evaluator (`run.sh infer-parity`: identical audio).
+4. **Evaluation, and what it was run on.** (a) The EXACT export through the shipped loader on the matched panel
+   (`run.sh matched`: the release, the previous generation and the legacy model on the same sentences): per
+   language the phone error against the recogniser's real-speech floor, generations at the cap. (b) Stopping on
+   the larger panel (anchor weights through the evaluator): at the cap, trailing non-speech over ALL normal stops
+   against real recordings, the share at a seed-shared frame, STIT's premature-end flags. (c) The execution audit
+   (`experiments/nc1/audit_entries.py`, `audit_pairs.py`) covers the queue generations it is run on: say which
+   runs it covered and which rest on their own records. The card states, per number, the file and the code.
+   A language whose recogniser fails its own floor is "trained, not judged", never "supported".
+5. **Rights.** `releases/<tag>/DATA_LICENCES.md`: EVERY training row identified — looked up in the corpus's
+   downloaded metadata where the id allows it, by file-name convention otherwise, and the two said apart; the
+   foundation's published terms read on the day (licence and any gate statement, carried into the card); the
+   weights' licence (owner's choice) and its `LICENSE` file; attribution with links and the changes made. Samples
+   use consented voices only (donated CC0 voices), never a corpus speaker; their texts identified by corpus.
 6. **Samples.** Generated by the STANDALONE loader from the export, with a `SAMPLES.json` (text, language, voice
    id, hash, settings).
-7. **Staging and self-test.** `tools/release/stage_release.sh TAG`: assembles the exact upload directory, writes
-   `SHA256SUMS`, checks the manifest's hashes, loads and regenerates a sample from the staging directory alone.
+7. **Staging and self-test.** From an export of the committed tree on the worker (`git archive HEAD | ssh WORKER
+   tar -x -C DIR`, plus the worker's `config/local.env`): `bash tools/release/stage_release.sh TAG`. It fails if a
+   promised file is missing, checks the manifest's hashes, runs the SHIPPED command line from the staging
+   directory alone and requires a byte-identical sample, writes `SHA256SUMS` last, and says "not ready" while the
+   `LICENSE` is missing.
+7b. **A human listens** to the samples before any approval is asked (the owner at least). No listening, no upload.
 8. **Independent review** of the candidate (decision and claims) and of the package (loader, reproducibility), by
    two reviewers (`docs/agent-workflow.md`); reconciliation in `reviews/<date>_release/`.
 9. **Owner's approval of the exact files** (tag, directory listing with hashes, card text). Then upload into the
