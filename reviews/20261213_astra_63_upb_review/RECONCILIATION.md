@@ -1,4 +1,4 @@
-# Independent review of 13 December (`REPORT.md`, kept unchanged) — reconciliation, first pass (12:30 UTC)
+# Independent review of 13 December (`REPORT.md`, kept unchanged) — reconciliation, first pass (12:14 UTC)
 
 The review ran no code and inspected no worker. Each finding below was checked against source, stored artefacts or
 the live workers. Classes: CONFIRMED / PARTLY CONFIRMED / REJECTED / PENDING VERIFICATION. "Affected runs" names
@@ -50,7 +50,7 @@ historical results that depend on the defect, found by evidence — a static def
 4. Trainer invariants (03, 04) as one reviewed revision, with rev7's remaining items; receipt fix (05).
 Implementation reviews of 1-4: Muse; any disagreement on a scientific reading: Neon.
 
-## Implementation review of the fixes (Muse, read-only enforced; `PROMPT_MUSE_FIXES.md`, `MUSE_FIXES_REVIEW.md`; 12:35 UTC) — one reconciliation, no second round
+## Implementation review of the fixes (Muse, read-only enforced; `PROMPT_MUSE_FIXES.md`, `MUSE_FIXES_REVIEW.md`; 12:26 UTC) — one reconciliation, no second round
 The reviewer ran nothing; its fail-before statements are static. Dispositions:
 | # | finding | disposition | what must happen, and before what |
 |---|---|---|---|

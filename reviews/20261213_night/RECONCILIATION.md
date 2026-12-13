@@ -18,7 +18,7 @@ Reviewer: Neon, high effort, read-only, from the pre-registrations and the speci
 | optional: EMA parent panels at 2,000 steps for a paired 2,000 / 4,000 EMA line | NOT TAKEN | the EMA line decides nothing in this block; it can be generated later from the saved checkpoints |
 | worker imbalance (1 seed on worker 1, 3 on worker 2) | NOTE | stated as a limit in the amendment |
 
-## Second part (12:55 UTC): the third seed of the Kabyle curve and the flat-encoder holdout — `PROMPT_SECOND.md`, `NEON_SECOND.md`
+## Second part (12:36 UTC): the third seed of the Kabyle curve and the flat-encoder holdout — `PROMPT_SECOND.md`, `NEON_SECOND.md`
 Verdict: both GO WITH FIXES; every fix applied before queueing.
 | finding | class | done |
 |---|---|---|

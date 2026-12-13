@@ -453,7 +453,7 @@ from this diagnostic. (h) A failed or refused generation is reported as missing,
 partner; rows missing from one side are dropped from the paired test and counted in the table.
 Review before queueing: two independent reviewers (reports and reconciliation: `reviews/20261213_ema/`).
 
-### 14.1 FORMAL READING (13 December, 12:30 UTC; tables `reviews/20261213_ema/tables/formal/`)
+### 14.1 FORMAL READING (13 December, 12:25 UTC; tables `reviews/20261213_ema/tables/formal/`)
 Scope: the Kabyle panels (pair probe and greedy base decode — the registered measures; calibrated identity is not
 tested here, independent review finding 07) and the parent-language panels. The generations are VERIFIED entries
 of the execution audit; the chain's scoring ended complete for the Kabyle panels. The parent-language table was
@@ -736,9 +736,9 @@ weights mixes exposure with the length of the average — a raw readout at 4,000
 **Stopping rule of the block:** a failed gate, launcher refusal or budget refusal stops that arm only; nothing is
 re-queued with changed options without a new entry in this section.
 
-### 16.1 Block N2 — first reading (13 December, 12:40 UTC; EMA weights; zˤ panel only; the rest of the block is still being scored)
+### 16.1 Block N2 — first reading (13 December, 12:30 UTC; EMA weights; zˤ panel only; the rest of the block is still being scored)
 Generations and trainings behind these numbers are VERIFIED entries of the execution audit on both workers (run at
-12:35 UTC). Table `n2_zx_20261213T120141Z.json` on worker 1; gated verdicts by `verdicts.py` with the plan, the
+12:28 UTC). Table `n2_zx_20261213T120141Z.json` on worker 1; gated verdicts by `verdicts.py` with the plan, the
 control row `B` taken from its existing raw readout of cycle NC1 as the block prescribes (joint 5 of 150, twin
 22 of 24 kept: evaluator SUPPORTED). All arms: 150 of 150 targets and 24 of 24 twins scored.
 | arm (EMA) | steps | zˤ joint of 150 | plain z judged marked / kept (of 24) | gated verdict |
@@ -755,13 +755,13 @@ applied yet: the 2,000-step EMA panels of `K0X` exist on worker 2 and those of `
 "plateau" is not stated (3,000 is above 4,000 in both seeds by 4-6 tokens: reported, no rule reads it).
 OWED: q (rule 2), stopping against steps (rule 3), sˤ, parent languages, the paired tests.
 **Rule 4 applied: `A0B0` is ADMITTED** (`A0`: gated ACQUIRED, joint 113 ≥ 86, twin OK, coverage met). Queued on
-worker 2 at 12:40 UTC as `SA-n2-A0B0-*` (specification `reviews/20261213_n2/specs/spec_w2_n2_a0b0.json`, written
+worker 2 at 12:29 UTC as `SA-n2-A0B0-*` (specification `reviews/20261213_n2/specs/spec_w2_n2_a0b0.json`, written
 from the block's table: `A0`'s EMA at step 2,000 — checkpoint hash equal to its training's index — 2,000 steps,
 `--exclude-donor-segments ðˤ,tˤ,rˤ,zˤ,sˤ --allow-existing-language`, saved at 1,000 and 2,000; EMA panels as the
 block lists them). The second seed `A0b` is being scored (chain `upb-n2b-readout`, worker 1); its second stage
 is admitted by the same rule and is not queued yet.
 
-**Second reading (13:00 UTC; the chain ended `n2.DONE`: every entry passed, every table exists; EMA weights; counts
+**Second reading (12:43 UTC; the chain ended `n2.DONE`: every entry passed, every table exists; EMA weights; counts
 from the tables, the block's PAIRED rules 1-3 still need the 2,000-step panels — chain `upb-n2k-readout`).**
 | measure (EMA) | `K0X` 3,000 / 4,000 | `K0Xb` 3,000 / 4,000 | reference |
 |---|---|---|---|
