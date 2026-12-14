@@ -7,6 +7,26 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## ACTIVE SCIENTIFIC READOUT — 2026-12-14
+
+- **M2b** is MEASURED and consolidated as described below. The old M2 verdict is INVALID/SUPERSEDED; no model-level
+  stopping claim is promoted.
+- **Repaired ZS1 generation**: all three `SA-zs1r-*` entries on `dgx` are generation-audited `VERIFIED`. The three
+  arms have the same 464-row panel and 928 `(filename, seed)` records, with matched prompt rosters and generation
+  contracts. The old source-contract failure is therefore repaired, not a model result.
+- **ZS1 scoring**: the pinned free recogniser is a valid exploratory T instrument only on languages whose real-speech
+  floor passes. All three arm reports are now `PARTIAL` (928 records, 15/23 language floors pass); no C-core
+  composition verdict is accepted. Neon High rejected two attempted class evaluators before execution; the findings are in
+  `reviews/20261214_generation/NEON_ZS1_READOUT_REVIEW.md`. C-mod remains base-token-only, not modifier evidence.
+- **Dose**: the corrected CPU readout is `PROVISIONAL_ACOUSTIC_ONLY`. PXZS2–4 are complete after recovering their
+  M100 probe exports; PXZS1 is absent. zˤ changes monotonically with dose, but z and ðˤ also move at high dose, so
+  this is a dose/entanglement diagnostic, not a clean compositionality or training decision.
+- **Geodesic and G-ctl** remain HELD: the current checkout has no reviewed standalone harness satisfying the amended
+  pre-context equal-angle/geodesic contract or a current single-feature causal-control contract. No invalid legacy
+  readout is being relabelled as evidence.
+- **Training**: none launched or promoted. The next training proposal remains held pending a valid C-core/causal
+  readout; no additional budget was requested.
+
 ## HANDOVER of 13 December 2026, night — the MAIN AGENT of this project is now Codex (`docs/agent-workflow.md`, "Permanent arrangement")
 Scientific AND operational responsibility passed to it tonight, after a cold start on a clean clone and a first
 independent reading in which it applied a registered paired rule and corrected the outgoing reviewer (`PLAN.md`

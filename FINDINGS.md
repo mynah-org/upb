@@ -28,6 +28,30 @@ alignment-failure result is INVALID/SUPERSEDED; its wrong panel and defective
 class contract are instrument failures, not model failures. Evidence:
 `reviews/20261214_measures/M2b.md`.
 
+## MEASURED — repaired ZS1 generation contract; INCONCLUSIVE phonetic reading (2026-12-14)
+
+All three repaired generation entries were independently audited `VERIFIED` on
+the same 464-row, 23-language panel with 928 records per arm. The earlier
+source-hash failure was an evaluator defect and is superseded. The existing
+free-CTC readout is `PARTIAL` (15/23 language floors pass). Its descriptive T
+rule is exploratory GOOD for the two unseen all-S languages in all three arms,
+with unseen-minus-trained median gaps of -0.037 (H), -0.047 (H2) and -0.032
+(flat); these small values have no paired intervals or twin false-alarm control.
+No C-core composition or C-mod acquisition claim is valid. Evidence:
+`reviews/20261214_generation/RESULTS.md` and
+`reviews/20261214_generation/NEON_ZS1_READOUT_REVIEW.md`.
+
+## PROVISIONAL ACOUSTIC-ONLY — modifier dose response (2026-12-14)
+
+On the existing C1 audio, with M000-anchored windows, PXZS2–4 show a
+directional zˤ consonant-centroid shift at strength 1.5 of -3276, -3210 and
+-3450 Hz; z shifts -683, -1238 and -766 Hz, and ðˤ shifts -1056, -959 and
+-1200 Hz. PXZS1 is absent. This supports a dose-sensitive direction with
+high-dose host entanglement, but not identity, codec validity or
+compositionality; the export lacks calibrated decode symbols. Evidence:
+`~/upb-runtime/audit/research_cpu_20261214/dose_cpu_fixed_m000_v3.json` on
+worker 2 and `reviews/20261214_generation/RESULTS.md`.
+
 ## MEASURED and replicated over acquisition seeds; the interpretation is a HYPOTHESIS
 - **Held-out zˤ marked rate (candidate composition)**: with zˤ absent from acquisition, over three acquisition seeds
   of ONE parent, hybrid recall 0.73 / 0.71 / 0.81 with twin false alarm 0.04 / 0.00 / 0.08 (150 marked and 24 plain
