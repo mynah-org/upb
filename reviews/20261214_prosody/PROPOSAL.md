@@ -90,3 +90,18 @@ GO is requested only for the staged block above, capped at 4.4 GPU-h aggregate,
 with no checkpoint release, deployment, upload or architecture change. Before
 queueing, the coordinator must show the Stage-0 receipt, reviewed builder/schema
 changes, matched manifests and current queue/budget/disk checks.
+
+## Recovery gate update — 2026-12-14
+
+The data-recovery prerequisite is now closed for the historical population: the
+exact `data_N` sidecar builder reconstructed 11,412/11,412 train rows and
+464/464 dev rows, including the 400 no-split Italian train rows, with two
+byte-identical builds of each split. Train sidecar SHA-256 is
+`ffc45c66e1297ca7cd04fba08a8b37121433cd8a9bf038f18f03f83b7eb92153`; its
+receipt is `003a4a43038f5da72f0756da730574eccd5d36f8dc56eac00dd2bb4649cf0d03`.
+The immutable pool remains the only membership definition.
+
+This does **not** open the GPU gate. The current schema, encoder and trainer do
+not yet consume the external sidecar or distinguish `boundary_known=false` from
+a verified no-boundary position. A0/A1 therefore remain **NO-GO** until that
+append-only contract is implemented, independently reviewed and worker-tested.
