@@ -46,6 +46,23 @@ binary is v2.5.1 and the optional hosted reviewer is `opencode/muse-ember-1.1-fr
 not a credential or a release dependency. Use the read-only wrapper in `docs/agent-workflow.md` for implementation
 reviews and never copy provider credentials into this repository.
 
+## IPA frontend provenance (binding)
+
+G1-original is immutable and retains its historical frontend; its exact genealogy is recorded in
+`reviews/20261214_prosody/G1_IPA_PROVENANCE.md`. Future authoritative data must use the candidate MIT frontend
+only where the table lineage, attribution and implementation have been reviewed. An execution-clean candidate row
+is not authoritative while those checks are open; use `CANDIDATE_RULE_EXECUTION_CLEAN` (not a MIT-verified status)
+or fail closed with an explicit `NO_MIT_TABLE` route. Never silently substitute eSpeak,
+phonemizer, AfricaG2P or another implementation.
+
+Every row must record the effective frontend identity, version/revision, implementation and table/rewrite hashes,
+the actual route selected for that language/recording, raw and normalized orthography hashes, source and output IPA
+hashes, and a fallback/cleanup status. An unavailable route, missing or mismatching source IPA, unexpected spelling
+normalization, unmapped character or changed word alignment is a visible non-authoritative result, not a successful
+fallback. Software, table, output-IPA, dataset, foundation, codec and model-weight licences are audited
+as separate components; a GPL phonemizer does not automatically determine the licence of ordinary generated labels or
+the trained model, and no such conclusion is inferred without component-level review.
+
 ## Dataset Reproducibility Contract (binding for every data or model evolution)
 
 The binding specification is `docs/reproducibility.md`; the release procedure is `docs/RELEASE_PROCESS.md` and the

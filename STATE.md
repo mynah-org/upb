@@ -20,11 +20,11 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   `docs/reproducibility.md` as the single detailed specification and short binding pointers in the agent, plan,
   outcome and release documents. It defines two receipt layers, incremental deltas, rights separation, clean-room
   versus historical-DGX exceptions, and the immutable `G1-original` / `G1-recovered` / `G1-enhanced` identities.
-  Neon High's final methodological verdict is **PASS**. The G1 companion pack is prepared but not uploaded; its
-  separate companion tag/path has owner GO and is preflighted, but upload is blocked before branch creation because
-  both Mac and DGX credentials resolve to `gabrione` with role `read`. No login flow was started, no credential was
-  copied, and no training or model upload was performed. The sanitized bundle passes on both DGX workers; its
-  `SHA256SUMS` hash is `8b6abb6932408a6539f09ad8ee9d96e58a061d896602457ffaca69d8c2e04344`.
+  Neon High's final methodological verdict is **PASS**. The G1 companion pack is published at its separate
+  companion tag/path and reverified at `gabrione/pocket-tts-upb` commit/tag
+  `9f5c9669ef7128ae61d4e07bd7ded082bedb8f7c`; G1 remains unchanged at `846c73a40092692f89363f4965b639d8d3119a52`.
+  The sanitized bundle passes on both DGX workers and after Hub download; its `SHA256SUMS` hash is
+  `8b6abb6932408a6539f09ad8ee9d96e58a061d896602457ffaca69d8c2e04344`.
 
 - **G1 release workstream**: the refreshed public listening candidate is worker-local at
   `v0.2.0-preview.1-public-listening-20261214` (12 selected sentences, 24 default renders, 2 CC0 donor prompts,
@@ -54,8 +54,16 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   were preserved. A direct read-only worker check confirms arm-N frontend 2 (`6e074bb`, `espeak-ng 1.51`, Yoruba
   rules, Swahili/Xhosa espeak branch; `FRONTEND.json` SHA `004c64d2…19205`) consumes `data_N`. The safe release
   wording remains “labels of the original Mixed23 `data_N` manifest”; the later MIT relabel is not G1. Details:
-  `reviews/20261214_prosody/G1_IPA_PROVENANCE.md`. The companion Reproducibility Pack remains staged and needs its
-  separate owner-approved HF tag/path; the model tag is immutable.
+  `reviews/20261214_prosody/G1_IPA_PROVENANCE.md`. The model tag is immutable and the later candidate relabel remains
+  a separate diagnostic derivation.
+
+- **IPA frontend audit — 2026-12-14**: Fable/Claude read-only review succeeded through the local CLI; no files were
+  changed by that sub-agent. The CPU-only historical-vs-candidate derivation was rebuilt twice on `dgx2` through
+  `cpu.sh`: 11,412/11,412 source IPA values match, routes are 3,464 candidate-clean, 9 cleanup-only, 612 unsafe,
+  2 alignment failures and 7,325 without a candidate table. v45/v46 sidecars, reports and receipts are byte-identical;
+  local tests pass 12/12. Neon final3 reviewed the preceding corrected implementation; its findings and the failed
+  exact-final headless rerun are reconciled in `reviews/20261214_prosody/NEON_MIT_IPA_RECONCILIATION.md`. Status remains
+  **CPU_ONLY_PROVISIONAL / training NO-GO** pending table lineage, licensing and acoustic adjudication.
 
 - **G1 metadata recovery**: `G1-original` is immutable and hash-identical on both DGX workers
   (`44005561dfa26b2499104ba1debf17d3dd7bcfa3acb89827cdb945002e86bd09`), with 11,412 rows / 22.2547203 h.

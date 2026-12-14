@@ -10,6 +10,12 @@ The exact-join report establishes that all `11,412/11,412` G1 pool rows match
 duration and split. Therefore the effective G1 labels are the immutable labels
 stored in `data_N`; they are not the later MIT-relabeled copy.
 
+The source manifest stores those historical IPA labels in `transcript` (the
+pool's `split.ipa_full`), while `transcript_orig` stores the original
+orthography. The corrected CPU comparison verifies `source.transcript ==
+split.ipa_full` for all 11,412 rows and hashes both transcript fields; it does
+not infer equality from a missing `ipa` key.
+
 The frozen frontend receipt for arm N, which directly consumes the same
 `data_N/train_ipa.jsonl` in its `run/args.yaml`, records:
 
@@ -47,8 +53,25 @@ Yoruba rule table `g2p/yo.csv` (SHA-256
 - The 4 December MIT relabel is a different manifest and must remain excluded
   from G1 genealogy.
 
-This closes the immediate confusion between G1 labels and the later relabel,
+The added-row genealogy also passes through
+`v3_060/data_a70/train_ipa.jsonl`; the exact source join and pool receipt keep
+that derivation separate from the historical `data_N` label source. This closes
+the immediate confusion between G1 labels and the later relabel,
 while retaining the historical-DGX/clean-room limitation in the
 Reproducibility Pack. A future rebuild must pin the actual rule files and
 command receipt, then compare its output to `data_N` rather than silently
 regenerating IPA.
+
+## Explicit genealogy conclusion
+
+`G1-original` **did not use the candidate MIT table frontend as its canonical source**. Its effective labels are
+the historical `data_N` labels joined exactly to G1. The arm-N receipt records Yoruba `rules` and eSpeak routes for
+Swahili/Xhosa, but does not prove the executable route for every pre-existing row; routes for other languages are not
+inferred from that receipt. The separate MIT relabel under the v7 tool (`c3c7bd7+review-fixes`) is a new derivation
+and must not be retroactively attributed to G1. The primary intervention is frontend/G2P relabeling, but changes to
+stress, tone, segment identity and duration can couple to prosody; this comparison must not be used to claim that any
+observed acoustic difference is purely non-prosodic.
+
+The MIT comparison and its fail-closed route audit are recorded in
+`reviews/20261214_prosody/G1_MIT_IPA_COMPARISON.md`; the worker-only deterministic sidecar is not part of
+`G1-original` or `G1-recovered`.

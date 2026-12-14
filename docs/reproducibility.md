@@ -38,6 +38,14 @@ Every receipt or a resolvable, hashed sidecar must contain:
 - deterministic download, selection, preprocessing, annotation and reconstruction scripts by commit/hash, Python
   and non-Python dependencies (for example `espeak-ng`, `ffmpeg`/`sox`), complete configuration, exact command
   template, output hashes and the builder/toolkit versions;
+- exact IPA frontend contract: frontend name, version/revision, implementation hash, table and rewrite hashes,
+  tokenizer/normalization settings, and the effective route for every row or an explicit `NO_ROUTE` status. The
+  receipt must distinguish table cleanup, diacritic normalization, unmapped-character passthrough and genuine
+  backend fallback. No eSpeak, phonemizer, AfricaG2P or other route may be selected implicitly; an unavailable or
+  unsafe route fails closed and remains non-authoritative until reviewed;
+- component-level licence records for frontend software, rule tables, generated IPA labels, source dataset/audio,
+  foundation, codec and model weights. A GPL tool's licence is not silently propagated to ordinary generated labels
+  or a trained model, and permissive table/code terms do not grant rights to the source dataset or speaker audio;
 - `parent_dataset_receipt_sha256` and `delta_type` (`metadata_recovery`, `population_change`, or
   `transform_change`), with exact added/removed/modified row or sidecar counts/IDs and the invariants tested;
 - the linkage fields needed by the run/release receipt, while keeping checkpoint identity in Layer 2.
