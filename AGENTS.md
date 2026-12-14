@@ -46,6 +46,13 @@ binary is v2.5.1 and the optional hosted reviewer is `opencode/muse-ember-1.1-fr
 not a credential or a release dependency. Use the read-only wrapper in `docs/agent-workflow.md` for implementation
 reviews and never copy provider credentials into this repository.
 
+The Mac currently also exposes the optional Fable/Claude reviewer at
+`/Users/gabrielemastrapasqua/.local/bin/claude` (verified version `2.1.346`). Use it only as a read-only external
+reviewer while available, preferably with `--permission-mode plan --permission-prompts none --restricted` and an
+allowlist limited to `Read`, `Glob` and `Grep`; save a sanitized prompt, answer and reconciliation under
+`reviews/<date>_<topic>/`. Fable's availability is not a release or experiment dependency, and it must not edit the
+live checkout, access credentials, launch work or replace Neon High's independent review.
+
 ## IPA frontend provenance (binding)
 
 G1-original is immutable and retains its historical frontend; its exact genealogy is recorded in
