@@ -11,9 +11,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
+# Keep the documented ``python3 path/to/build_manifest.py`` invocation
+# self-contained when called from a worker directory rather than the checkout
+# root.  This changes import resolution only; it does not touch the parent pool.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from upbn import phonetics_v2 as v2
 from upbn import schema_v3 as v3
 
