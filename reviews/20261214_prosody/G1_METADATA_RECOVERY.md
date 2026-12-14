@@ -208,28 +208,26 @@ not invent a new dev corpus. Its size makes it a training sanity monitor, not a
 prosody decision panel; authoritative decisions need a preregistered held-out
 generation panel.
 
-## Required work before a definitive receipt or GPU launch
+## Remaining work before a GPU launch
 
-1. Add and independently review an explicit `boundary_known`/unannotated state
-   in the schema, encoder, trainer, evaluator and inference contract; preserve
-   the four existing boundary types append-only.
-2. Stage all source manifests into one hashed input set and reject conflicting
-   duplicate paths. Include dataset revisions, licences and retrieval
-   procedures.
-3. Audit the punctuation rate by `(language, source_corpus)`, especially all
-   Italian MLS and the low-boundary Swahili CV stratum. Inspect the 995
-   exclusions by token pattern before deciding whether any can be safely
-   recovered.
-4. Verify source duration, split timestamps (`pause_s`, `prompt_s`,
-   `target_start_s`) and word-level base-phone correspondence for all
-   source-IPA mismatches. Do not regenerate the pool IPA.
-5. Extend the builder to cover the real EU/Africa/Xhosa layouts and the 400
-   Italian audio-fallback rows, then run two clean deterministic builds and
-   require byte-identical train/dev manifests, A0/A1 manifests, receipts and
-   checksums.
-6. Run the worker torch tests and update the prosody source pin and ledger only
-   after the final reviewed revision. Neon must review the actual changed code
-   before any A0/A1 queue entry is admitted.
+1. The recovery receipt is closed, but `boundary_known`/unannotated semantics
+   still need an append-only implementation and independent review in the
+   schema, encoder, trainer, evaluator and inference contract. The four
+   existing boundary types must remain compatible.
+2. The worker-side exact join is verified. Upstream download revisions,
+   retrieval procedures and the legal licence record for every source remain
+   to be completed before a public reproducibility pack is uploaded.
+3. The punctuation audit is now recorded by source stratum: Italian MLS is
+   unannotated throughout; Swahili CV is mostly unannotated; 78 token-count
+   rows and ambiguous punctuation rows remain in the population as unannotated.
+   Whether upstream punctuated text exists is still open and is not needed for
+   G1 recovery.
+4. The builder's exact IPA, word-sequence, split-duration and no-split-duration
+   checks passed for train and dev. The historical pool IPA was never
+   regenerated or rewritten.
+5. Run the worker torch tests, update the prosody source pin/ledger only after
+   the final trainer revision is reviewed, and keep the A0/A1 queue gate closed
+   until then.
 
 No GPU job, training, checkpoint modification, release upload, or new HF upload
 was performed by this audit.
