@@ -13,13 +13,13 @@ test -s "$TRAIN"; test -s "$DEV"; test -s "$RECEIPT"
 [[ -z "${UPB_TRIM_SILENCE:-}" ]] || { echo "UPB_TRIM_SILENCE must be unset for the matched prosody recipe" >&2; exit 4; }
 export UPB_LEDGER="${UPB_LEDGER:-$UPB_REPO/reviews/20261214_prosody/AUDIT_LEDGER.json}"
 . "$UPB_REPO/standalone/guards.sh"
-STEPS=${UPB_PROSODY_STEPS:-8000}
+STEPS=${UPB_PROSODY_STEPS-8000}
 [[ "$STEPS" =~ ^[1-9][0-9]{0,8}$ ]] && (( STEPS <= 8000 )) || {
   echo "invalid UPB_PROSODY_STEPS=$STEPS (expected 1..8000)" >&2; exit 4;
 }
 GATE_STAGE=${UPB_GATE_STAGE:-PROSODY_A01}
 RECIPE_STAGE=$GATE_STAGE
-(( STEPS < 8000 )) && RECIPE_STAGE="${GATE_STAGE}_SMOKE"
+if (( STEPS < 8000 )); then RECIPE_STAGE="${GATE_STAGE}_SMOKE"; fi
 upb_guard_gate "$RUN/guards" "$STEPS" "$GATE_STAGE" || exit 4
 upb_need_free 100
 upb_guard_budget "$RUN/guards" || exit 4

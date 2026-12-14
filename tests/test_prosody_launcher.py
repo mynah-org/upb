@@ -90,6 +90,6 @@ def test_launcher_default_is_full_recipe(tmp_path):
 
 
 def test_launcher_rejects_zero_non_numeric_and_over_ceiling(tmp_path):
-    for bad in ("0", "x", "8001"):
+    for bad in ("", "0", "x", "8001"):
         result, _, _, _ = _run(tmp_path / bad.replace("/", "_"), bad)
         assert result.returncode == 4, (bad, result.stdout, result.stderr)

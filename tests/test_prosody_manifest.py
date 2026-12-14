@@ -119,6 +119,33 @@ def test_attach_rejects_non_boolean_known_and_invalid_event(tmp_path):
         builder.attach(pool, sidecar_path)
 
 
+def test_attach_rejects_known_punctuation_only_word_but_keeps_unannotated(tmp_path):
+    pool, _, sidecar_path, _ = _build_sidecar(tmp_path)
+    pool_rows = [json.loads(x) for x in pool.read_text().splitlines()]
+    metadata = [json.loads(x) for x in sidecar_path.read_text().splitlines()]
+    pool_rows[1]["ipa"] = "d ,"
+    metadata[1].update({"boundary_state": "annotated", "unannotated_reason": None,
+                        "boundary_known": [True, True], "boundary_events": [None, None]})
+    pool.write_text("\n".join(json.dumps(x) for x in pool_rows) + "\n")
+    sidecar_path.write_text("\n".join(json.dumps(x) for x in metadata) + "\n")
+    with pytest.raises(ValueError, match="known boundary"):
+        builder.attach(pool, sidecar_path)
+    metadata[1].update({"boundary_state": "unannotated", "unannotated_reason": "no_punctuation_in_orthography",
+                        "boundary_known": [False, False], "boundary_events": [None, None]})
+    sidecar_path.write_text("\n".join(json.dumps(x) for x in metadata) + "\n")
+    rows, _ = builder.attach(pool, sidecar_path)
+    assert rows[1]["boundary_state"] == "unannotated"
+
+
+def test_attach_rejects_normalized_word_count_drift(tmp_path):
+    pool, _, sidecar_path, _ = _build_sidecar(tmp_path)
+    pool_rows = [json.loads(x) for x in pool.read_text().splitlines()]
+    pool_rows[0]["ipa"] = "b c d"
+    pool.write_text("\n".join(json.dumps(x) for x in pool_rows) + "\n")
+    with pytest.raises(ValueError, match="word count"):
+        builder.attach(pool, sidecar_path)
+
+
 def test_main_emits_byte_identical_a0_a1_and_path_independent_content(tmp_path):
     pool, _, sidecar_path, receipt_path = _build_sidecar(tmp_path)
     out = tmp_path / "out"
