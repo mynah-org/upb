@@ -9,6 +9,13 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 ## ACTIVE SCIENTIFIC READOUT — 2026-12-14
 
+- **Recovery execution check — 12:03 UTC**: both standalone queues have no PENDING/RUNNING entries; keepers report
+  `idle: no admissible entry`; both GB10 GPUs are at 0% utilization. `dgx` has 741 GB free and `dgx2` 865 GB
+  free. The exact sidecar CPU rebuilds completed on `dgx2` through `fable-upb-staging/cpu.sh`; no GPU-hours were
+  consumed. Pre-existing legacy queue-worker/night-keeper processes remain untouched and are not an active
+  standalone UPB training job. The last recorded budget total remains 111.24 GPU-h consumed, with hard ceiling
+  180 and soft ceiling 140; this session added 0 GPU-h.
+
 - **G1 release workstream**: the refreshed public listening candidate is worker-local at
   `v0.2.0-preview.1-public-listening-20261214` (12 selected sentences, 24 default renders, 2 CC0 donor prompts,
   ZIP sha256 `399c65532de4567690e32728b2bbe3d4be61ed4f90e5c9544cce666ba5c75e1b`). It has no `private/` files and no
