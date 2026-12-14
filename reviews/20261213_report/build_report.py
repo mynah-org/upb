@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""UPB scientific report, edition of 13 December 2026: editable source. It supersedes the summary of the 9-12 December
+"""UPB scientific report, edition of 14 December 2026: editable source. It supersedes the summary of the 9-12 December
 edition (reviews/20261211_morning/report, kept unchanged) and reuses its chart helpers. Every number typed here is
-copied from a file named in section 13. usage: build_report.py -> UPB_SCIENTIFIC_REPORT_20261213.html (print to PDF
+copied from a file named in section 13. usage: build_report.py -> UPB_SCIENTIFIC_REPORT_20261214.html (print to PDF
 with a browser: see README.md)."""
 import sys
 from pathlib import Path
@@ -50,17 +50,17 @@ table{border-collapse:collapse;font-size:8.6pt;margin:6px 0 10px;width:100%}td,t
 .box{border:1px solid #888;background:#f6f6f6;padding:7px 10px;margin:8px 0}.m{color:#1b7f3b;font-weight:bold}.h{color:#b26a00;font-weight:bold}.p{color:#2456a6;font-weight:bold}.r{color:#b3261e;font-weight:bold}
 svg{max-width:100%;height:auto;margin:6px 0;page-break-inside:avoid}code{font-size:8.6pt}.small{font-size:8.8pt;color:#333}tr{page-break-inside:avoid}pre{font-size:8.2pt;line-height:1.25;background:#f6f6f6;border:1px solid #bbb;padding:6px;page-break-inside:avoid}li{margin-bottom:2px}"""
 
-doc = f"""<!doctype html><html><head><meta charset="utf-8"><title>UPB scientific report, 13 December 2026</title><style>{CSS}</style></head><body>
-<h1>Universal Phonetic Backbone: scientific report, edition of 13 December 2026</h1>
+doc = f"""<!doctype html><html><head><meta charset="utf-8"><title>UPB scientific report, 14 December 2026</title><style>{CSS}</style></head><body>
+<h1>Universal Phonetic Backbone: scientific report, edition of 14 December 2026</h1>
 <div class="small">Private and local. This edition replaces the executive summary of the 9–12 December edition (kept unchanged in the repository); earlier detailed sections are referenced, not repeated.
 Status labels: {V} read from a completed readout whose provenance was checked (scope stated); {P} measured once, on few seeds, or on an exploratory measure — a lead, not a result;
 {R} a hypothesis, design or claim that evidence or an independent review refuted; {N} queued or running, no result yet. A confidence interval that contains zero is not evidence of equivalence.
-All quality figures are from automatic measures (one phone recogniser, calibrated probes, level-based audio observations): <b>no human listening score exists</b>.</div>
+All quality figures are from automatic measures (one phone recogniser, calibrated probes, level-based audio observations): <b>no formal human listening score exists</b>. The owner has supplied an informal n=1 listening observation for the G1 pack; it is recorded separately and is not a score.</div>
 
 <div class="box"><b>Executive summary (current evidence).</b>
 <ol>
 <li>{V} <b>UPB G1 is a usable multilingual IPA-to-speech model for four languages.</b> The jointly trained backbone and feature encoder (317 M parameters) reach the automatic recogniser's real-speech error on Italian, Czech, English and Swahili, not worse than the two earlier models of the family on the same sentences. Hindi, Xhosa and Yoruba were trained but cannot be judged by the recogniser.</li>
-<li>{V} <b>A release candidate exists and is staged, not published</b>: <code>v0.2.0-preview.1</code>, 39 files, weights CC BY 4.0, standalone loader, every training row identified, two independent reviews reconciled. It waits for the owner's listening and approval.</li>
+<li>{V} <b>A release candidate exists and is staged, not published</b>: <code>v0.2.0-preview.1</code>, 41 files, weights CC BY 4.0, standalone loader, every training row identified, two independent reviews reconciled. The refreshed owner-review pack has 12 rows and 24 default renders; it waits for the owner's listening and approval.</li>
 <li>{V} <b>Stopping is G1's measured weakness</b>: 1.6 s of non-speech after a normal stop (real speech about 0.65 s), a stop time that partly follows the random seed, Yoruba not stopping in 7 of 24 generations, and five probably incomplete generations of 178. No lower stop threshold fixes it without cutting speech.</li>
 <li>{V} <b>Plain supervised training acquires new sounds from real speech, and more steps help</b>: Kabyle emphatic zˤ marked with its base kept in 108 and 92 of 150 tokens at 2,000 steps (real speech 121); the new place of articulation q reaches 58 of 109 in both seeds (parent 10, real 108) — a partial acquisition. One hour of French is acquired in 500 steps.</li>
 <li>{V} <b>Composition of an unseen sound is NOT established.</b> A held-out emphatic is <i>marked</i> reliably by the hybrid encoder (three seeds), but with the base consonant required the result splits by seed (80 / 25 / 65 of 150); a held-out new place (q) is not composed at all. The earlier headline "the hybrid encoder composes a held-out segment" is superseded.</li>
@@ -69,6 +69,11 @@ All quality figures are from automatic measures (one phone recogniser, calibrate
 <li>Independent reviews changed the course repeatedly in two days (section 10): two experiment designs refused before running, one mechanism reading reversed, the release held for licences and overclaims, real defects found in the loader and in the audit tool.</li>
 <li>{N} Four seeds of a plain holdout (does plain supervision compose?), the Kabyle and French learning curves to 4,000 steps, a fully plain sequential chain, and the formal raw / EMA reading are queued or running on the two workers.</li>
 </ol></div>
+
+<div class="box"><b>Addendum, 14 December (release and research handover).</b>
+<br>(a) {V} <b>G1 release pack refreshed without changing the checkpoint.</b> The main demo contains default renders only: punctuation-split, private references and corpus-speaker prompts are excluded. The candidate listening pack has 12 reference rows and 24 renders, with 36 HTML audio elements, no missing paths, ZIP integrity PASS and all renders stopping by EOS. STIT prompt/level/speech-bound outputs are labelled energy estimates, not calibrated VAD or truth. ASR, recognised IPA, WER, CER and phonetic error are not measured for this pack. One Xhosa reference is retained with an automated weak-level warning; two Swahili source texts are labelled NOT AVAILABLE. The two prompts are CC0 donors from `kyutai/tts-voices`, shown as cross-lingual prompts; native language and consent are not inferred from corpus speaker recordings.<br>
+<br>(b) {V} <b>Prepublish staging is complete but publication is still blocked on owner review.</b> The 41-file staging self-test checked all 24 sample hashes and regenerated the first staged sample byte-identically. The exact <code>SHA256SUMS</code> hash is recorded in <code>releases/v0.2.0-preview.1/DECISION.md</code>; no Hugging Face upload occurred.<br>
+<br>(c) {P} <b>Prosody/duration is a separate research line.</b> Informal listening reports faster speech, insufficient pauses and reduced emphasis relative to references. Competing hypotheses cover boundary representation, prompt-rate continuation, target trimming, decoder/EMA variance compression and text-to-EOS coupling. This does not alter G1 or promote an exploratory explanation to evidence.</div>
 
 <div class="box"><b>Addendum, 13 December afternoon (readouts completed after the summary above was written; where they differ they supersede points 4, 5, 6 and 9).</b>
 <br>(a) {V} <b>Raw against EMA, formal reading</b> (block 14.1): the averaged weights CHANGE the reading of the 2,000-step plain Kabyle arm — zˤ joint 108 → 86 of 150 (p 0.0003), with plain-k twins lost — while its second seed moves 92 → 101; on either weight set the bar of 100 is met in ONE seed. Phone error on the parent languages does not differ between raw and EMA; stopping does, in opposite directions (anchor: EMA 10 against raw 34 of 188 at the cap; 2,000-step arm: EMA 20 against raw 9). For the release candidate: EMA − raw phone error +0.006 [−0.007, 0.020] on the evaluated languages.
@@ -111,10 +116,10 @@ All quality figures are from automatic measures (one phone recogniser, calibrate
  ["identity", f"{V} export equals the anchor's EMA tensor by tensor; byte-identical audio on a 12-item check; loader checks file hashes against the manifest"],
  ["standalone inference", f"{V} shipped command line regenerates a shipped sample byte-identically from the staged directory alone; a clean environment built from the requirements installs and runs (same frame count; audio not byte-identical across torch builds)"],
  ["data and licences", f"{V} 11,412 rows identified: 7,621 FLEURS rows checked one by one against the corpus metadata, 2,583 Common Voice and 1,208 Multilingual LibriSpeech rows by file name only; corpora CC BY 4.0 or CC0; foundation CC BY 4.0 with prohibited-use terms carried in the card; weights CC BY 4.0, code MIT"],
- ["samples", f"{V} 22 files, two CC0 donated voices, untrimmed; a private listening pack adds real / raw / EMA triplets and the failures"],
- ["human listening", f"{N} none yet — a condition of the upload"],
+ ["samples", f"{V} 24 default files, two CC0 donated voices, untrimmed; the separate owner-review pack has 12 real-reference rows and explicit unsupported metrics"],
+ ["human listening", f"{N} no formal score; owner informal n=1 observation recorded; exact refreshed pack listening remains a condition of the upload"],
  ["independent review", f"{V} two reviewers, one reconciliation (section 10)"],
- ["readiness", "staged (39 files); <b>not uploaded</b>; waits for the owner's listening and approval of the exact files"]])}
+ ["readiness", "staged (41 files); <b>not uploaded</b>; waits for the owner's listening and approval of the exact files"]])}
 <p><b>Limits of the automatic evaluation.</b> A phone recogniser does not measure naturalness, prosody, voice similarity or artefacts; it reads synthetic speech more easily than real speech (an error below the floor is not "better than human"); 12 sentences per language come from the same corpora as the training data; for three languages its own error on real speech is too high to judge anything.</p>
 
 <h2>4. Stopping, raw against EMA, completion risks</h2>
@@ -196,9 +201,9 @@ The same observations run on real recordings (they gave the 0.65 s reference) an
 <p><b>Handover (provider-independent).</b> The repository is the memory: the state file opens with a resume section (live queues, measured durations, the single manual dependency, pending owner decisions, ordered next actions); the release procedure is a ten-step document with current pointers (latest public model, candidate, internal anchor, what is eligible); every block has its pre-registration, queue specification, review and reconciliation in the repository. Any agent with shell access to the two workers can continue from those files; none runs on the workers.</p>
 
 <h2>13. Sources</h2>
-<p class="small"><code>releases/v0.2.0-preview.1/</code> (DECISION.md, MODEL_CARD.md, RELEASE.json, DATA_LICENCES.md) · <code>reviews/20261213_release/</code> (STOP_FRAMES.md, reviews, data_rows_check.json) · <code>reviews/20261213_audit/AUDIT.md</code> · <code>reviews/20261213_ema/</code>, <code>_n2/</code>, <code>_trackc/</code>, <code>_e1/</code>, <code>_night/</code> · <code>docs/SUPERVISED_TRACK.md</code> (sections 9–17) · <code>docs/NEXT_CYCLE.md</code> (Block C1, Probe P2) · <code>docs/MODEL_CAPABILITY.md</code> · <code>docs/RELEASE_PROCESS.md</code> · <code>docs/GENEALOGY_AND_RELEASE_ROADMAP.md</code> · <code>FINDINGS.md</code> · <code>reviews/20261211_evening/NIGHT_READOUT.md</code> (sections 15–36.1) · previous edition: <code>reviews/20261211_morning/report/</code>.
+<p class="small"><code>releases/v0.2.0-preview.1/</code> (DECISION.md, MODEL_CARD.md, RELEASE.json, DATA_LICENCES.md) · <code>reviews/20261213_release/</code> (STOP_FRAMES.md, reviews, data_rows_check.json) · <code>reviews/20261214_release/</code> (Neon prosody/release review) · <code>docs/PROSODY_AND_DURATION.md</code> · <code>reviews/20261213_audit/AUDIT.md</code> · <code>reviews/20261213_ema/</code>, <code>_n2/</code>, <code>_trackc/</code>, <code>_e1/</code>, <code>_night/</code> · <code>docs/SUPERVISED_TRACK.md</code> (sections 9–17) · <code>docs/NEXT_CYCLE.md</code> (Block C1, Probe P2) · <code>docs/MODEL_CAPABILITY.md</code> · <code>docs/RELEASE_PROCESS.md</code> · <code>docs/GENEALOGY_AND_RELEASE_ROADMAP.md</code> · <code>FINDINGS.md</code> · <code>reviews/20261211_evening/NIGHT_READOUT.md</code> (sections 15–36.1) · previous edition: <code>reviews/20261211_morning/report/</code>.
 Limits that qualify everything: one parent model, one new language family per experiment, two to three seeds, one recogniser, probes calibrated on specific contrasts, exploratory decoding for identity, no listening test.</p>
 </body></html>"""
-out = HERE / "UPB_SCIENTIFIC_REPORT_20261213.html"
+out = HERE / "UPB_SCIENTIFIC_REPORT_20261214.html"
 out.write_text(doc, encoding="utf-8")
 print(out, len(doc))
