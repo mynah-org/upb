@@ -26,6 +26,20 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   proposal is `reviews/20261214_prosody/PROPOSAL.md`, estimated at 4.4 GPU-hours including readout and a small
   Stage-0 allowance. No G1 checkpoint was modified and no training is authorised; owner GO remains required.
 
+- **G1 metadata recovery**: the original seven-language train pool is present and hash-identical on both DGX
+  workers (`44005561…`), with 11,412 rows / 22.2547203 h. A read-only cross-worker audit found 10,417 rows /
+  19.839789 h provisionally joinable without changing pool IPA; all seven languages remain represented. The
+  historical configured dev is the unchanged 464-row / 23-language MLS23 file (`5c1523ee…`), whose seven-language
+  projection is 142 rows and is not a dedicated prosody dev set. Full details are in
+  `reviews/20261214_prosody/G1_METADATA_RECOVERY.md`. Neon High independently returned **NO_GO** for authoritative
+  A0/A1 on this recovery: the current typed lane has no explicit `boundary_known` state, and duration/split/base-
+  phone join checks are not yet receipt-backed. No GPU work or new upload started; the next action is the reviewed
+  CPU/provenance/schema work, not a reduced anchor by assumption.
+
+- **Release reproducibility**: a permanent Reproducibility Pack requirement is now recorded in `PLAN.md`,
+  `docs/RELEASE_POLICY.md` and `docs/RELEASE_PROCESS.md`. It is a future release gate; it caused no upload in this
+  session and does not retroactively rewrite the G1 evidence.
+
 - **M2b** is MEASURED and consolidated as described below. The old M2 verdict is INVALID/SUPERSEDED; no model-level
   stopping claim is promoted.
 - **Repaired ZS1 generation**: all three `SA-zs1r-*` entries on `dgx` are generation-audited `VERIFIED`. The three

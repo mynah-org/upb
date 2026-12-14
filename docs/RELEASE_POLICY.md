@@ -49,6 +49,11 @@ UPB-native models (backbone trained with the UPB encoder from the open English f
 6. Regression results against the previous generation and the real-speech floor.
 7. Known limitations, written first.
 8. Model card and a reproducible inference example (command, expected output hash where generation is deterministic).
+9. **Reproducibility Pack:** compressed effective train/dev manifests, dataset/source revisions and licence records,
+   IPA/stress/tone and phonetic-mapping inputs, download/preprocessing scripts, prompt policy, configuration and
+   seeds, foundation and trainer/encoder/evaluator/dependency revisions, and a complete checksum index. Audio and
+   datasets are referenced by resolvable identifiers and hashes rather than copied; any non-rebuildable source is
+   explicitly labelled with the exact retrieval and verification procedure.
 
 ## Gates
 | step | needs |

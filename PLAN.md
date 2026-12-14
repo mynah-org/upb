@@ -11,6 +11,18 @@ from entries the execution audit says are VERIFIED; a failed gate is never weake
 second, labelled verdict); budget — hard cap 180 GPU-hours, soft cap 140 (`STATE.md`, "Budget rule"); G1 is an
 immutable anchor; nothing is uploaded without the owner's approval.
 
+**Permanent release reproducibility requirement (owner, 2026-12-14).** Every future UPB release, including a
+research preview, ships a lightweight **Reproducibility Pack** beside the model files. It contains the effective
+train/dev manifests (compressed where useful), their receipt and provenance audit, the exact IPA/stress/tone and
+phonetic-mapping records used, source dataset identifiers with revisions and licences, download/preprocessing
+scripts, trainer/encoder/evaluator commits, dependency versions, foundation revision and hashes, prompt policy,
+configuration, seeds, and checksums. Audio and datasets are referenced by resolvable identifiers and hashes rather
+than duplicated, unless redistribution is explicitly licensed. The pack must be sufficient for an external
+researcher to rebuild the pool and reproduce the training contract without access to historical DGX directories;
+when a source is not redistributable, the release records the precise retrieval and verification procedure and
+labels the rebuild limitation. The pack is a release gate, not a reason to alter historical evidence or to upload
+anything without the owner's approval.
+
 ## 0. The problem that may not be replaced (owner, 13 December 2026 — this section governs every other section, every branch table and every agent)
 **The scientific objective of UPB**: ONE universal backbone that learns SHARED, CONTROLLABLE and COMPOSITIONAL
 phonetic representations from a SMALL number of languages chosen for phonetic representativeness, and that
