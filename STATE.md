@@ -16,6 +16,13 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   standalone UPB training job. The last recorded budget total remains 111.24 GPU-h consumed, with hard ceiling
   180 and soft ceiling 140; this session added 0 GPU-h.
 
+- **Permanent Dataset Reproducibility Contract**: formalized in commit `1910c8b`, with
+  `docs/reproducibility.md` as the single detailed specification and short binding pointers in the agent, plan,
+  outcome and release documents. It defines two receipt layers, incremental deltas, rights separation, clean-room
+  versus historical-DGX exceptions, and the immutable `G1-original` / `G1-recovered` / `G1-enhanced` identities.
+  Neon High's final methodological verdict is **PASS**. The G1 companion pack is prepared but not uploaded; its
+  separate companion tag/path still needs the owner's explicit GO. No training or model upload was performed.
+
 - **G1 release workstream**: the refreshed public listening candidate is worker-local at
   `v0.2.0-preview.1-public-listening-20261214` (12 selected sentences, 24 default renders, 2 CC0 donor prompts,
   ZIP sha256 `399c65532de4567690e32728b2bbe3d4be61ed4f90e5c9544cce666ba5c75e1b`). It has no `private/` files and no
