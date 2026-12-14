@@ -39,6 +39,13 @@ inline bundle (`agy -p "$(cat PROMPT_INLINE.md)" --effort high`), keeping the bu
 store the prompt, answer and reconciliation under `reviews/<date>_<topic>/`. Neon gives an independent diagnosis and
 alternatives, not an approval, and its opinion never replaces evidence, gates or the owner's GO for training/deployment.
 
+The development Mac also has the OpenCode implementation-review CLI at
+`/Users/gabrielemastrapasqua/.opencode/bin/opencode` (fallback: invoke that absolute path when
+`~/.opencode/bin` is absent from `PATH`; `opencode2` is a wrapper). The currently verified
+binary is v2.5.1 and the optional hosted reviewer is `opencode/muse-ember-1.1-free#max`; this is a local tool hint,
+not a credential or a release dependency. Use the read-only wrapper in `docs/agent-workflow.md` for implementation
+reviews and never copy provider credentials into this repository.
+
 ## Dataset reproducibility (binding since 2026-12-12)
 A training or evaluation subset exists only with its reproducibility receipt (STIT `stit.receipt`: builder and
 toolkit code by hash, sources by hash, complete configuration, seeds, ordering rules, splits and exclusions,

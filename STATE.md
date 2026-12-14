@@ -43,7 +43,7 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   reviewed script on PXZS2–4: the fixed-centre after-zˤ centroid shift (about −1,186 Hz) reduces to about −98 Hz at
   the target centre and −59 Hz at symmetric local peaks, supporting a timing/window hypothesis without proving cause.
   The paired free-PER screen finds no hybrid advantage over FLAT. ZS1 and dose listening packs are worker-local.
-- **Validation workstream**: 98 pure tests pass. On 20 real French rows, completion calibration separates complete from
+- **Validation workstream**: the targeted pure regression set now has 101 passes. On 20 real French rows, completion calibration separates complete from
   cut-30 but tolerant completion accepts wrong-final and exact completion accepts babble-tail; this is not VAD evidence.
   The ZS1 four-way/twin evaluator remains HELD because the legacy free-CTC JSON strips modifiers; Neon rejected a new
   preflight before execution. Geodesic/G-ctl remain HELD. Details are in `reviews/20261214_generation/`.
@@ -58,12 +58,15 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Geodesic and G-ctl** remain HELD: the current checkout has no reviewed standalone harness satisfying the amended
   pre-context equal-angle/geodesic contract or a current single-feature causal-control contract. No invalid legacy
   readout is being relabelled as evidence.
+- **ZT implementation review**: OpenCode/Muse-Ember read the intervention launcher, tests and historical table in a
+  read-only export. It found expected-count, parity/locality, provenance cross-check and strict-spec-validation gaps;
+  the old ZT result remains narrow exploratory marking evidence. Reconciliation: `reviews/20261214_generation/OPENCODE_ZT_REVIEW.md`.
 - **Training**: none launched or promoted. The next training proposal remains held pending a valid C-core/causal
   readout; no additional budget was requested.
 
-## LIVE NIGHT CHECK — 2026-12-14 06:28 UTC
+## LIVE NIGHT CHECK — 2026-12-14 08:18 UTC
 
-- `dgx`: `spark-950f`, aarch64, 744 GB free, GB10 0%; queue has no PENDING/RUNNING entries; keeper healthy.
+- `dgx`: `spark-950f`, aarch64, 741 GB free, GB10 0%; queue has no PENDING/RUNNING entries; keeper healthy.
 - `dgx2`: `edgexpert-944a`, aarch64, 865 GB free, GB10 0%; queue has no PENDING/RUNNING entries; keeper idle with no
   admissible entry. No E1/calibration/listening-pack/paired-readout process remains; pre-existing tmux sessions were
   left untouched.
