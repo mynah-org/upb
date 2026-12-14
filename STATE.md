@@ -40,6 +40,20 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   proposal is `reviews/20261214_prosody/PROPOSAL.md`, estimated at 4.4 GPU-hours including readout and a small
   Stage-0 allowance. No G1 checkpoint was modified and no training is authorised; owner GO remains required.
 
+- **Guidance probe decision — 2026-12-14**: Fable's independent prosody review and Neon High's co-investigator
+  review agree that stored `cfg=2` renders show exploratory speech-span compression and fewer pauses, but the
+  original instrument is uncalibrated and complete-sentence/prompt-rate controls are missing. Keep the published
+  G1 default unchanged; do not promote `cfg=1`. The preregistered next step is CPU codec/EOS control followed by
+  matched CFG/temperature, foundation and prompt-rate inference probes. Text-only/dynamic guidance requires a
+  reviewed code patch and fingerprint update before generation. No GPU probe, training or upload was started here.
+
+- **G1 IPA provenance**: the Fable commits `8686363`, `a4773a5` and `2ddd74c` are verified ancestors of `HEAD` and
+  were preserved. A direct read-only worker check confirms arm-N frontend 2 (`6e074bb`, `espeak-ng 1.51`, Yoruba
+  rules, Swahili/Xhosa espeak branch; `FRONTEND.json` SHA `004c64d2…19205`) consumes `data_N`. The safe release
+  wording remains “labels of the original Mixed23 `data_N` manifest”; the later MIT relabel is not G1. Details:
+  `reviews/20261214_prosody/G1_IPA_PROVENANCE.md`. The companion Reproducibility Pack remains staged and needs its
+  separate owner-approved HF tag/path; the model tag is immutable.
+
 - **G1 metadata recovery**: `G1-original` is immutable and hash-identical on both DGX workers
   (`44005561dfa26b2499104ba1debf17d3dd7bcfa3acb89827cdb945002e86bd09`), with 11,412 rows / 22.2547203 h.
   The committed exact-join builder (`b295beb`) independently reconstructs all 11,412 rows from

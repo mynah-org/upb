@@ -85,6 +85,22 @@ These are hypotheses, not findings:
 4. Build a length-stratified completion fixture (short, medium, long, near-cap) with human labels and deliberate cut,
    wrong-final and babble-tail negatives. Use it to calibrate a reusable STIT completion contract before any G2 gate.
 
+## Guidance readout before training
+
+The independent review records a strong exploratory CFG effect on the stored
+post-split panel: `cfg=2` shortens the paired speech span and removes internal
+pauses relative to `cfg=1`, while also reducing cap hits. This is not yet a
+complete-sentence or calibrated result, so no alternate G1 default is promoted.
+Neon High's read-only co-investigator review is in
+`reviews/20261214_prosody/NEON_GUIDANCE_REVIEW.md` and recommends, in order,
+codec/EOS CPU controls, a matched CFG/temperature surface, the English
+foundation control and a measured prompt-rate cross. Text-only and dynamic
+guidance are not currently implemented and require an independent code review
+plus cache-fingerprint changes before any generation. All probe readouts must
+use the same rows, prompts and seeds, paired common samples, `missing=attempted`,
+cap/missing bounds and validated recogniser cells; `cfg=1` is not a release
+recommendation.
+
 ## Training direction held for owner GO
 
 The current candidate is a plain Track S data-contract intervention, not a new inference workaround:

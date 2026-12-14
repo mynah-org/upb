@@ -49,6 +49,12 @@ OPEN before publication: **the owner's choice of the weights' licence** (the ear
 foundation are CC BY 4.0) and the `LICENSE` file that goes with it in the upload directory.
 NOT DONE, stated: a lookup of the Common Voice and Multilingual LibriSpeech rows in those corpora's own metadata.
 
+IPA provenance was checked separately on 2026-12-14. The G1 pool is byte/join-identical to the original Mixed23
+`data_N` labels; the later MIT-relabeled manifest is not in G1 genealogy. Arm N's frozen frontend receipt identifies
+frontend 2 with Yoruba rules and the espeak branch for Swahili and Xhosa. This resolves the historical-label versus
+MIT-relabel ambiguity, but does not replace the still-open upstream metadata/licence lookup or prove a clean-room
+rebuild from source archives. See `reviews/20261214_prosody/G1_IPA_PROVENANCE.md`.
+
 ## Refreshed owner-review listening pack (2026-12-14)
 
 The owner-review artifact `UPB_G1_public_listening_pack_20261214.zip` is not an HF upload and is kept separate

@@ -36,6 +36,11 @@ SHA-256 `0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5`, from
   `cf7192b17b8df2b5a76222a70c2759fa9a1d4c23217c406ed528f958de50abf2`.
 - Source manifest contains 469,352 lines; the train receipt records 11,412 matched unique paths. Repeated source
   records are accepted only when byte-equivalent after canonical JSON comparison; conflicts fail closed.
+- Effective IPA provenance: the 11,412 pool labels are the original `data_N` labels, not the later MIT-relabeled
+  manifest. The frozen arm-N frontend receipt is recorded in
+  `reviews/20261214_prosody/G1_IPA_PROVENANCE.md` (frontend 2, `espeak-ng` 1.51, Yoruba rules, Swahili/Xhosa
+  espeak branch, `FRONTEND.json` SHA-256 `004c64d2…19205`). The public-safe claim remains “labels of the original
+  Mixed23 `data_N` manifest”; a future clean-room rebuild must pin the actual rule files and command receipt.
 - Historical dev source: `data/mls23clean/dev.jsonl`, SHA-256
   `5c1523ee478c9721af1ee6ad229bb93415efece39d25484de32db7715efab38d`, 464 rows; its sidecar and receipt are
   named above. The dev pack is not a new seven-language split, and its corpus/licence rows require the same rights
