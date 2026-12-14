@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SA-PROSODY-EMA-CAUSAL-SHIFT-20261214",
+    "status": "PENDING",
+    "depends": [],
+    "allow_dependency_status": ["PASS"],
+    "command": "UPB_STAGE_ESTIMATE_H=0.30 UPB_EVAL_NATIVE_REV=HEAD UPB_EVAL_NATIVE_SHA256=d84d9ea3e6efbc49f59de7418b8dbdf6dace74f6fa923fecf14defa8e931e133 UPB_EVAL_UPBN_REV=HEAD bash /home/gabriele/fable-upb-staging/gap_cycle_20261214_prosody_506c7da/standalone/run_generate.sh /home/gabriele/upb-runtime/exp/prosody/A1-causal-shift-feb7464a /home/gabriele/upb-runtime/exp/prosody/A1-full-3870183/train/checkpoint_008000.pt /home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/shifted_position.jsonl 2.0 --weights ema --per-language 20 --languages en,it,hi,xh,yo,sw,cs --min-seconds 0 --max-seconds 30 --expect-arm hybrid_v3 --expect-step 8000",
+    "result_file": "/home/gabriele/upb-runtime/exp/prosody/A1-causal-shift-feb7464a/results.json",
+    "pass_statuses": ["COMPLETE"],
+    "fail_statuses": ["FAILED", "FAIL", "CONTRACT_VIOLATION"],
+    "timeout_s": 7200
+  },
+  {
+    "id": "SA-PROSODY-EMA-CAUSAL-TYPE-20261214",
+    "status": "PENDING",
+    "depends": [],
+    "allow_dependency_status": ["PASS"],
+    "command": "UPB_STAGE_ESTIMATE_H=0.30 UPB_EVAL_NATIVE_REV=HEAD UPB_EVAL_NATIVE_SHA256=d84d9ea3e6efbc49f59de7418b8dbdf6dace74f6fa923fecf14defa8e931e133 UPB_EVAL_UPBN_REV=HEAD bash /home/gabriele/fable-upb-staging/gap_cycle_20261214_prosody_506c7da/standalone/run_generate.sh /home/gabriele/upb-runtime/exp/prosody/A1-causal-type-feb7464a /home/gabriele/upb-runtime/exp/prosody/A1-full-3870183/train/checkpoint_008000.pt /home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/type_swap.jsonl 2.0 --weights ema --per-language 20 --languages en,it,hi,xh,yo,sw,cs --min-seconds 0 --max-seconds 30 --expect-arm hybrid_v3 --expect-step 8000",
+    "result_file": "/home/gabriele/upb-runtime/exp/prosody/A1-causal-type-feb7464a/results.json",
+    "pass_statuses": ["COMPLETE"],
+    "fail_statuses": ["FAILED", "FAIL", "CONTRACT_VIOLATION"],
+    "timeout_s": 7200
+  },
+  {
+    "id": "SA-PROSODY-EMA-CAUSAL-UNKNOWN-20261214",
+    "status": "PENDING",
+    "depends": [],
+    "allow_dependency_status": ["PASS"],
+    "command": "UPB_STAGE_ESTIMATE_H=0.30 UPB_EVAL_NATIVE_REV=HEAD UPB_EVAL_NATIVE_SHA256=d84d9ea3e6efbc49f59de7418b8dbdf6dace74f6fa923fecf14defa8e931e133 UPB_EVAL_UPBN_REV=HEAD bash /home/gabriele/fable-upb-staging/gap_cycle_20261214_prosody_506c7da/standalone/run_generate.sh /home/gabriele/upb-runtime/exp/prosody/A1-causal-unknown-feb7464a /home/gabriele/upb-runtime/exp/prosody/A1-full-3870183/train/checkpoint_008000.pt /home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/unknown_boundary.jsonl 2.0 --weights ema --per-language 20 --languages en,it,hi,xh,yo,sw,cs --min-seconds 0 --max-seconds 30 --expect-arm hybrid_v3 --expect-step 8000",
+    "result_file": "/home/gabriele/upb-runtime/exp/prosody/A1-causal-unknown-feb7464a/results.json",
+    "pass_statuses": ["COMPLETE"],
+    "fail_statuses": ["FAILED", "FAIL", "CONTRACT_VIOLATION"],
+    "timeout_s": 7200
+  },
+  {
+    "id": "SA-PROSODY-EMA-CAUSAL-NULL-20261214",
+    "status": "PENDING",
+    "depends": [],
+    "allow_dependency_status": ["PASS"],
+    "command": "UPB_STAGE_ESTIMATE_H=0.30 UPB_EVAL_NATIVE_REV=HEAD UPB_EVAL_NATIVE_SHA256=d84d9ea3e6efbc49f59de7418b8dbdf6dace74f6fa923fecf14defa8e931e133 UPB_EVAL_UPBN_REV=HEAD bash /home/gabriele/fable-upb-staging/gap_cycle_20261214_prosody_506c7da/standalone/run_generate.sh /home/gabriele/upb-runtime/exp/prosody/A1-causal-null-feb7464a /home/gabriele/upb-runtime/exp/prosody/A1-full-3870183/train/checkpoint_008000.pt /home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/null_known_true.jsonl 2.0 --weights ema --per-language 20 --languages en,it,hi,xh,yo,sw,cs --min-seconds 0 --max-seconds 30 --expect-arm hybrid_v3 --expect-step 8000",
+    "result_file": "/home/gabriele/upb-runtime/exp/prosody/A1-causal-null-feb7464a/results.json",
+    "pass_statuses": ["COMPLETE"],
+    "fail_statuses": ["FAILED", "FAIL", "CONTRACT_VIOLATION"],
+    "timeout_s": 7200
+  },
+  {
+    "id": "SA-PROSODY-EMA-CAUSAL-SEEDS-W2-20261214",
+    "status": "PENDING",
+    "depends": [],
+    "allow_dependency_status": ["PASS"],
+    "command": "UPB_STAGE_ESTIMATE_H=0.30 UPB_EVAL_NATIVE_REV=HEAD UPB_EVAL_NATIVE_SHA256=d84d9ea3e6efbc49f59de7418b8dbdf6dace74f6fa923fecf14defa8e931e133 UPB_EVAL_UPBN_REV=HEAD bash /home/gabriele/fable-upb-staging/gap_cycle_20261214_prosody_506c7da/standalone/run_generate.sh /home/gabriele/upb-runtime/exp/prosody/A1-ema-seeds-20261214-w2 /home/gabriele/upb-runtime/exp/prosody/A1-full-3870183/train/checkpoint_008000.pt /home/gabriele/upb-runtime/exp/prosody/A1-full-readout-506c7da/eval_manifest.jsonl 2.0 --weights ema --per-language 20 --languages en,it,hi,xh,yo,sw,cs --min-seconds 0 --max-seconds 30 --seed 29 --seed 47 --expect-arm hybrid_v3 --expect-step 8000",
+    "result_file": "/home/gabriele/upb-runtime/exp/prosody/A1-ema-seeds-20261214-w2/results.json",
+    "pass_statuses": ["COMPLETE"],
+    "fail_statuses": ["FAILED", "FAIL", "CONTRACT_VIOLATION"],
+    "timeout_s": 7200
+  },
+  {
+    "id": "SA-PROSODY-EMA-CAUSAL-READOUT-W2-20261214",
+    "status": "PENDING",
+    "depends": [
+      "SA-PROSODY-EMA-CAUSAL-SHIFT-20261214",
+      "SA-PROSODY-EMA-CAUSAL-TYPE-20261214",
+      "SA-PROSODY-EMA-CAUSAL-UNKNOWN-20261214",
+      "SA-PROSODY-EMA-CAUSAL-NULL-20261214",
+      "SA-PROSODY-EMA-CAUSAL-SEEDS-W2-20261214"
+    ],
+    "allow_dependency_status": ["PASS"],
+    "command": "UPB_STIT_PACKAGE=/home/gabriele/upb-runtime/tools/stit-canonical-dbc3e51 /home/gabriele/fable-upb-staging/cpu.sh /home/gabriele/upb-runtime/exp/prosody/causal-suite-src-feb7464/run_causal_readout.py --baseline /home/gabriele/upb-runtime/exp/prosody/A1-ema-matched-20261214 --arm shifted_position=/home/gabriele/upb-runtime/exp/prosody/A1-causal-shift-feb7464a --arm type_swap=/home/gabriele/upb-runtime/exp/prosody/A1-causal-type-feb7464a --arm unknown_boundary=/home/gabriele/upb-runtime/exp/prosody/A1-causal-unknown-feb7464a --arm null_known_true=/home/gabriele/upb-runtime/exp/prosody/A1-causal-null-feb7464a --arm baseline_seeds=/home/gabriele/upb-runtime/exp/prosody/A1-ema-seeds-20261214-w2 --metadata shifted_position=/home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/shifted_position.metadata.jsonl --metadata type_swap=/home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/type_swap.metadata.jsonl --metadata unknown_boundary=/home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/unknown_boundary.metadata.jsonl --metadata null_known_true=/home/gabriele/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/null_known_true.metadata.jsonl --out /home/gabriele/upb-runtime/exp/prosody/A1-causal-readout-feb7464a/readout.json --stit-root /home/gabriele/upb-runtime/exp/prosody/A1-causal-readout-feb7464a/stit",
+    "result_file": "/home/gabriele/upb-runtime/exp/prosody/A1-causal-readout-feb7464a/readout.json",
+    "pass_statuses": ["EXPLORATORY_COMPLETE"],
+    "fail_statuses": ["CONTROL_IDENTITY_FAILED", "FAILED", "FAIL"],
+    "timeout_s": 7200
+  }
+]
