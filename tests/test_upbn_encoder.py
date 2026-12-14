@@ -207,10 +207,26 @@ def test_typed_initialisation_preserves_the_matched_a0_parameters_and_outputs():
     for name, value in a0.named_parameters():
         target = a1_names[name]
         assert torch.equal(value, target[:, :value.shape[1]] if value.ndim == 2 and target.shape != value.shape else target), name
+    assert torch.count_nonzero(a1.additive.weight[:, -v3.BOUNDARY_DIM:]) == 0
+    assert torch.count_nonzero(a1.inter_in.weight[:, -v3.BOUNDARY_DIM:]) == 0
     text = ["a, b"]
     plain = a0.featurize_texts(text, ["en"])
     typed = a1.featurize_texts(text, ["en"], boundary_events=[[None, None]], boundary_known=[[False, False]])
     assert torch.equal(a0.front(plain), a1.front(typed))
+    typed_event = a1.featurize_texts(text, ["en"], boundary_events=[[None, "minor"]], boundary_known=[[True, True]])
+    assert torch.equal(a0.front(plain), a1.front(typed_event))
+
+
+def test_typed_batch_keeps_each_row_boundary_metadata_separate():
+    typed = UPBEncoder.build_for_corpus("hybrid_v3", ROWS, seed=7, d_model=64, d_enc=32, lang_rank=4,
+                                        boundary_mode="typed", phonetic_word_boundaries=True).eval()
+    pack = typed.featurize_texts(["a b", "a b"], ["en", "it"],
+                                 boundary_events=[[None, "minor"], [None, "major"]],
+                                 boundary_known=[[True, True], [True, True]])
+    i_minor = v3.FEATURE_DIM + v3.BOUNDARY_INDEX["boundary_minor"]
+    i_major = v3.FEATURE_DIM + v3.BOUNDARY_INDEX["boundary_major"]
+    assert pack["features"][0, -1, i_minor] == 1 and pack["features"][1, -1, i_minor] == 0
+    assert pack["features"][0, -1, i_major] == 0 and pack["features"][1, -1, i_major] == 1
 
 
 def test_trailing_punctuation_keeps_word_final_on_the_phone():

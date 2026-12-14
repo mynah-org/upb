@@ -117,6 +117,20 @@ def test_typed_panel_validation_fails_before_a_late_row_can_generate():
         ev.validate_typed_panel(Native(), rows)
 
 
+def test_typed_panel_runs_the_encoder_probe_on_punctuation_only_boundary():
+    class Native:
+        def featurize_texts(self, texts, languages=None, boundary_events=None, boundary_known=None):
+            if texts[0] == "a ,":
+                raise ValueError("no phonetic word-final token")
+            return {"stats": {}}
+
+    import pytest
+    rows = [{"filename": "punct", "ipa": "a ,", "boundary_events": [None, "minor"],
+             "boundary_known": [True, True]}]
+    with pytest.raises(ev.ContractViolation, match="punct"):
+        ev.validate_typed_panel(Native(), rows)
+
+
 def test_typed_panel_rejects_empty_and_all_null_panels():
     class Native:
         def featurize_texts(self, texts, languages=None, boundary_events=None, boundary_known=None):

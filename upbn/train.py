@@ -339,6 +339,8 @@ def main() -> int:
         raise SystemExit("use at most one of --resume and --init-from")
     if a.boundary_mode == "typed" and a.boundary_receipt is None:
         raise SystemExit("typed boundary mode requires --boundary-receipt")
+    if a.phonetic_word_boundaries and a.boundary_receipt is None:
+        raise SystemExit("phonetic word-boundary policy requires --boundary-receipt")
     trim_env = os.environ.get("UPB_TRIM_SILENCE") or None
     if a.boundary_receipt is not None and trim_env is not None:
         raise SystemExit("UPB_TRIM_SILENCE must be unset for the prosody receipt-backed recipe")
@@ -433,7 +435,8 @@ def main() -> int:
                 "phonetic_word_boundaries": a.phonetic_word_boundaries,
             }
             for key, value in checks.items():
-                if prior.get(key) != value:
+                fallback = {"boundary_mode": "none", "phonetic_word_boundaries": False}.get(key)
+                if prior.get(key, fallback) != value:
                     raise SystemExit(f"{key} mismatch between checkpoint and requested run")
         else:
             for key, value in (("model_sha256", model_sha), ("tokenizer_sha256", tok_sha),
