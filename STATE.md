@@ -9,6 +9,16 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 ## ACTIVE SCIENTIFIC READOUT — 2026-12-14
 
+- **Prosody A0/A1 execution update — 17:50 UTC**: Neon final implementation review returned `GO` for the bounded
+  smoke. Both 10-step worker smokes passed on the final launcher (`506c7da`): A0 on DGX and A1 on DGX2, with
+  11,412 matched train rows, identical effective row distributions, step-0 dev-loss parity to about 1e-10, and
+  A1 boundary events/known counts 11,807/97,588. The dependent A1 generation-only readout also passed the typed
+  contract and generation parity (`max_abs_latent_diff=0.0`) on the seven-language panel; this remains execution
+  evidence, not a scientific claim. Full A0/A1 training is now RUNNING in the owner-authorised block on the two
+  workers (`SA-PROSODY-A0-FULL-R1-3870183`, `SA-PROSODY-A1-FULL-R1-3870183`), 8,000 steps each, estimated
+  1.90 GPU-h per arm. The gate is bound to source revision `3870183`; expected checkpoint ETA is approximately
+  two hours, followed by matched readout. Details and hashes: `reviews/20261214_prosody/SMOKE_RESULT_20261214.md`.
+
 - **Recovery execution check — 12:03 UTC**: both standalone queues have no PENDING/RUNNING entries; keepers report
   `idle: no admissible entry`; both GB10 GPUs are at 0% utilization. `dgx` has 741 GB free and `dgx2` 865 GB
   free. The exact sidecar CPU rebuilds completed on `dgx2` through `fable-upb-staging/cpu.sh`; no GPU-hours were
@@ -41,7 +51,8 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   22.2547203 target-audio hours, 8,000 steps, 1.9014766 trainer GPU-hours, no punctuation rows and 96.5% self-prompt
   rows. The independent Neon/Muse reconciliation is in `reviews/20261214_prosody/`; the concrete fresh-anchor A0/A1
   proposal is `reviews/20261214_prosody/PROPOSAL.md`, estimated at 4.4 GPU-hours including readout and a small
-  Stage-0 allowance. No G1 checkpoint was modified and no training is authorised; owner GO remains required.
+  Stage-0 allowance. No G1 checkpoint was modified; the owner subsequently authorised the bounded A0/A1 block,
+  whose live execution status is recorded in the update at the top of this section.
 
 - **Guidance probe decision — 2026-12-14**: Fable's independent prosody review and Neon High's co-investigator
   review agree that stored `cfg=2` renders show exploratory speech-span compression and fewer pauses, but the
