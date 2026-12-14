@@ -136,3 +136,18 @@ its `SHA256SUMS` file has SHA-256
 `fda2a9494feeda8df7a0fe692b597b356d351a2d1381caf14d432bc64166f04b`. The worker reported manifest equality,
 24/24 sample hash checks, and a byte-identical staged-CLI regeneration of the first sample. This is a staging
 record, not an upload or owner approval.
+
+## 9. Publication (14 December 2026)
+
+The owner gave explicit GO for the staging SHA
+`fda2a9494feeda8df7a0fe692b597b356d351a2d1381caf14d432bc64166f04b` and the separate listening-pack SHA
+`399c65532de4567690e32728b2bbe3d4be61ed4f90e5c9544cce666ba5c75e1b`.
+
+The approved 41-file staging directory was uploaded to `gabrione/pocket-tts-upb` under
+`v0.2.0-preview.1/` on the `main` revision and tagged `v0.2.0-preview.1`. Hub commit:
+`846c73a40092692f89363f4965b639d8d3119a52`.
+
+Post-upload verification through the Hub API found exactly 41 files under the release prefix, no missing or extra
+files, and 41/41 content hashes equal to the staging tree (SHA-256 for LFS files and Git-blob hashes for small
+files). The pre-existing `v0.1.0` tag remains present at its original commit. No checkpoint, training tree or
+worker queue was modified by publication.

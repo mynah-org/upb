@@ -16,9 +16,10 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   losslessly with attribution metadata. The quality screen rejects clipped/very weak prompts; one Xhosa reference is
   kept only with an INVESTIGATE warning. Corpus recordings are never used as public voice prompts because dataset
   redistribution is not a voice-cloning consent record. The two CC0 donors are therefore shown in a separate
-  cross-lingual section. Owner listening of this exact refreshed pack and approval of its exact staging hashes remain
-  open; nothing was uploaded. Committed tree `f0153ee` staged successfully on `dgx` as a 41-file candidate;
-  `SHA256SUMS` sha256 is `fda2a9494feeda8df7a0fe692b597b356d351a2d1381caf14d432bc64166f04b`.
+  cross-lingual section. The owner accepted the documented limits and authorised publication. It is published at
+  `gabrione/pocket-tts-upb`, tag `v0.2.0-preview.1`, Hub commit `846c73a40092692f89363f4965b639d8d3119a52`; 41/41
+  published file hashes match the approved staging tree. `v0.1.0` remains present and unchanged. The listening ZIP
+  remains a separate owner-review artifact with sha256 `399c65532de4567690e32728b2bbe3d4be61ed4f90e5c9544cce666ba5c75e1b`.
 - **Prosody/duration line**: `docs/PROSODY_AND_DURATION.md` records the new three-level evidence ladder, the observed
   faster/under-paused G1 behaviour, competing preprocessing/representation/prompt/decoder/EOS hypotheses, and the
   cheap discriminating probes. No G1 checkpoint was modified and no training is authorised. Neon High's independent
