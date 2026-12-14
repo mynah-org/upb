@@ -65,6 +65,38 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   exact-final headless rerun are reconciled in `reviews/20261214_prosody/NEON_MIT_IPA_RECONCILIATION.md`. Status remains
   **CPU_ONLY_PROVISIONAL / training NO-GO** pending table lineage, licensing and acoustic adjudication.
 
+- **Neon G1.1/prosody decision — 2026-12-14**: the independent Neon High
+  co-investigator memo is `reviews/20261214_prosody/NEON_G11_DECISION_MEMO.md`.
+  It confirms a hard NO-GO for a seven-language MIT G1.1 (four languages have
+  no verified tables) and defers the three-language candidate route because
+  lineage, licensing, unsafe rows and acoustic adjudication are unresolved.
+  It selects the matched historical-pool A0/A1 boundary pair as the only
+  cumulative training proposal worth a future owner GO, after the CPU
+  completion/calibration, typed-boundary contract, receipt and worker-smoke
+  gates. No training or new inference generation was launched in this review.
+
+- **Owner frontend clarification — 2026-12-14**: the owner confirms that MIT
+  tables were created for languages lacking adequate permissive/commercial
+  alternatives; `cs/en/hi/it` historically used declared eSpeak-ng routes and
+  no missing MIT tables should be invented. The intended G1.1 intervention is
+  therefore a separate three-route comparison: preserve those four historical
+  routes and replace only `sw/xh/yo` with reviewed MIT tables. This removes the
+  all-MIT completeness question as a blocker for Track B, but does not close
+  the candidate tables' lineage, licensing, unsafe-row or acoustic gates. The
+  clarification is recorded in `docs/IPA_FRONTEND.md` and the permanent
+  history; no training was launched.
+
+- **Corrected three-route review — 2026-12-14**: Neon High's updated
+  co-investigator review is `reviews/20261214_prosody/NEON_THREE_ROUTE_REVIEW.md`
+  with reconciliation beside it. It accepts the narrow matched estimand
+  (`H0` historical vs `M1` replacing only `sw/xh/yo`) but requires repair of
+  all 612 unsafe and 2 alignment rows, an explicit hashed historical-control
+  route for `cs/en/hi/it`, and a Swahili stress control unless stress is
+  restored. Track B is independent. Conditional full Track-A cost is about
+  4.35 GPU-h if a function-identical A0 is reused as H0, or 6.35 GPU-h
+  standalone; these are future ceilings after CPU gates and owner GO, not
+  queued work.
+
 - **G1 metadata recovery**: `G1-original` is immutable and hash-identical on both DGX workers
   (`44005561dfa26b2499104ba1debf17d3dd7bcfa3acb89827cdb945002e86bd09`), with 11,412 rows / 22.2547203 h.
   The committed exact-join builder (`b295beb`) independently reconstructs all 11,412 rows from

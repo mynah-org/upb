@@ -57,9 +57,11 @@ live checkout, access credentials, launch work or replace Neon High's independen
 
 G1-original is immutable and retains its historical frontend; its exact genealogy is recorded in
 `reviews/20261214_prosody/G1_IPA_PROVENANCE.md`. Future authoritative data must use the candidate MIT frontend
-only where the table lineage, attribution and implementation have been reviewed. An execution-clean candidate row
+where the table lineage, attribution and implementation have been reviewed. The declared historical eSpeak routes
+for `cs/en/hi/it` may be retained only as explicit compatibility controls in the matched G1.1 three-route
+intervention; they are not silent fallbacks and do not claim an all-MIT model. An execution-clean candidate row
 is not authoritative while those checks are open; use `CANDIDATE_RULE_EXECUTION_CLEAN` (not a MIT-verified status)
-or fail closed with an explicit `NO_MIT_TABLE` route. Never silently substitute eSpeak,
+or fail closed with an explicit route status. Never silently substitute eSpeak,
 phonemizer, AfricaG2P or another implementation.
 
 Every row must record the effective frontend identity, version/revision, implementation and table/rewrite hashes,

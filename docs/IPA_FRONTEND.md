@@ -17,10 +17,24 @@ particular, the GPL licence of a phonemizer is not assumed to propagate automati
 labels or to a trained model; distribution still requires a component-level rights review, including dictionaries,
 tables, source audio and speaker permissions.
 
+## Historical route clarification for the next matched intervention
+
+The owner's historical intent was not an all-MIT frontend for every G1 language. The owner-authored MIT tables were
+developed for languages where an adequate permissive/commercial alternative was missing or unsuitable. For `cs`,
+`en`, `hi` and `it`, the historical and Mixed routes normally used eSpeak-ng under their declared frontend receipts.
+This is a historical fact about the route, not permission for an undeclared fallback.
+
+Therefore the planned `G1.1` frontend intervention is a **three-route matched derivation**: preserve the four
+historical `cs/en/hi/it` routes exactly, and replace only the declared `sw/xh/yo` routes with independently reviewed
+owner-authored MIT tables. It must preserve the original 11,412-row membership, audio, prompts, split, order and
+evaluation protocol. It is not labelled "all-MIT", and it must not be conflated with the separate prosody derivation.
+The four-language MIT frontend workstream remains optional future work and is not a prerequisite for Track B.
+
 ## Canonical future route
 
-The candidate MIT rule frontend is the preferred source for any language with a reviewed table and verified
-lineage/attribution. A row is authoritative only if its receipt records:
+The candidate MIT rule frontend is the preferred source for a language with a reviewed table and verified
+lineage/attribution. A declared historical eSpeak route may be retained only as an explicit matched control or
+historical compatibility route; it is never selected silently. A row is authoritative only if its receipt records:
 
 | field | requirement |
 |---|---|
@@ -32,15 +46,19 @@ lineage/attribution. A row is authoritative only if its receipt records:
 | status | `CANDIDATE_RULE_EXECUTION_CLEAN`, declared cleanup, `NO_MIT_TABLE`, alignment failure or unsafe fallback |
 | rights | software, tables, output labels, source dataset/audio, foundation, codec and weights separately |
 
-`NO_MIT_TABLE` is a valid diagnostic state, not permission to use eSpeak. Any missing or mismatching source IPA,
-unmapped character, silent passthrough, unexpected spelling normalization, word-count change or hidden backend
-fallback fails closed and keeps the derived row non-authoritative. The candidate-clean status proves execution and
-row-contract checks only; it never proves table lineage, licensing or training authority.
+`NO_MIT_TABLE` is a valid diagnostic state, not permission to use eSpeak. For the planned three-route intervention,
+`cs/en/hi/it` must instead carry an explicit, hashed historical route copied from the G1 receipt; a missing or
+ambiguous historical route still fails closed. Any missing or mismatching source IPA, unmapped character, silent
+passthrough, unexpected spelling normalization, word-count change or hidden backend fallback fails closed and keeps
+the derived row non-authoritative. The candidate-clean status proves execution and row-contract checks only; it
+never proves table lineage, licensing or training authority.
 
 ## Current G1 CPU comparison
 
-The v7 MIT tool (`MAIN_COMMIT` `c3c7bd7+review-fixes`) was recovered on `dgx2`. Among G1 languages it has tables for
-`sw`, `xh` and `yo`; `cs`, `en`, `hi` and `it` have no recovered MIT table and were not assigned another backend.
+The v7 MIT tool (`MAIN_COMMIT` `c3c7bd7+review-fixes`) was recovered on `dgx2`. Among G1 languages it has candidate
+tables for `sw`, `xh` and `yo`; `cs`, `en`, `hi` and `it` have no recovered MIT table because the owner never created
+one for them. The missing four languages therefore remain explicit historical eSpeak controls in the planned
+three-route comparison, not silent `NO_MIT_TABLE` substitutions.
 The corrected comparison uses the deployed UPB `schema_v3` parser, a traced rule-engine route, explicit stress
 controls, word-boundary checks and fail-closed handling of unknown/diacritic output. Its current worker derivation
 was rebuilt in two fresh directories with byte-identical sidecar, report, checksum and STIT-receipt inputs; no pool,

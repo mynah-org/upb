@@ -59,6 +59,7 @@ A decision here does not authorise anything today: authorisations are in `STATE.
 | 13 Dec | Coordination passes to another agent, with an independent high-effort reviewer as permanent co-investigator | — |
 | 14 Dec | Publication of G1 as `v0.2.0-preview.1` (the owner's explicit approval of the exact artefact) | `releases/v0.2.0-preview.1/DECISION.md` |
 | 14 Dec | Punctuation splitting at inference is not a satisfactory answer to fast speech and weak pauses; design the next UPB evolution to learn both phonetic composition and temporal / prosodic realisation | the owner's listening of G1 |
+| 14 Dec | Clarify the frontend strategy: the owner-authored MIT tables were made for languages lacking adequate permissive/commercial alternatives; `cs/en/hi/it` historically remain on declared eSpeak-ng routes. The first matched G1.1 frontend intervention should replace only `sw/xh/yo` with the reviewed MIT routes, preserving the other four routes; an all-MIT frontend for those four is a separate optional workstream and must not block prosody research | preserve a clean causal comparison and move the experiment forward without inventing tables |
 | 14 Dec | Build this historical memory | the G1 metadata recovery showed that the new coordinator had inherited the state but not the history |
 
 ## Standing constraints (unchanged through every handover)
