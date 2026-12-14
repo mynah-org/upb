@@ -129,3 +129,10 @@ The available source material did not establish a language-tagged, consented nat
 voice prompts are not claimed or silently substituted with corpus speakers: the two shipped prompts remain a
 separate cross-lingual CC0-donor section. The pack, exact refreshed staging hashes and any HF upload still require
 the owner's listening and explicit approval. No upload was performed.
+
+The committed tree `f0153ee` was staged fail-closed on the worker after this refresh. The resulting candidate is
+the worker's `UPB_RUNTIME/releases/v0.2.0-preview.1-staging.20261214T070253Z/v0.2.0-preview.1/`, with 41 files;
+its `SHA256SUMS` file has SHA-256
+`fda2a9494feeda8df7a0fe692b597b356d351a2d1381caf14d432bc64166f04b`. The worker reported manifest equality,
+24/24 sample hash checks, and a byte-identical staged-CLI regeneration of the first sample. This is a staging
+record, not an upload or owner approval.

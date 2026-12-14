@@ -17,7 +17,8 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   kept only with an INVESTIGATE warning. Corpus recordings are never used as public voice prompts because dataset
   redistribution is not a voice-cloning consent record. The two CC0 donors are therefore shown in a separate
   cross-lingual section. Owner listening of this exact refreshed pack and approval of its exact staging hashes remain
-  open; nothing was uploaded.
+  open; nothing was uploaded. Committed tree `f0153ee` staged successfully on `dgx` as a 41-file candidate;
+  `SHA256SUMS` sha256 is `fda2a9494feeda8df7a0fe692b597b356d351a2d1381caf14d432bc64166f04b`.
 - **Prosody/duration line**: `docs/PROSODY_AND_DURATION.md` records the new three-level evidence ladder, the observed
   faster/under-paused G1 behaviour, competing preprocessing/representation/prompt/decoder/EOS hypotheses, and the
   cheap discriminating probes. No G1 checkpoint was modified and no training is authorised. Neon High's independent
