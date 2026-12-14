@@ -17,6 +17,18 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   ASR or human-listening confirmation; A1 is not promoted over G1-original. Neon High's independent disposition is
   in `reviews/20261214_prosody/NEON_MILESTONE_REVIEW.md`. The three-level readout is
   `reviews/20261214_prosody/MILESTONE_READOUT_20261214.md`.
+- **EMA causal generation suite — 22:15 UTC**: the owner-authorised generation-only block is preregistered and
+  Neon High returned **NO MATERIAL BLOCKER / READY TO QUEUE** after five source-and-test review rounds. The
+  deterministic 127-row variant receipt is on `dgx2` at
+  `~/upb-runtime/exp/prosody/A1-causal-variants-feb7464a/receipt.json`, source SHA-256
+  `0fff869052cf463b05e090838ec3ca10729ed6400abc1067964595f44d353707`, receipt SHA-256
+  `7730c7ab649a8bc2c04330696dd6c2446cddab883469688ce9c6d135ea9056fb`, with 18/18 shifts applied and all 48
+  no-event rows already `boundary_known=false` (identity controls). `dgx2` completed `shifted_position` and is
+  running `type_swap`; `unknown_boundary`, `null_known_true`, the local multi-seed control and the dependent
+  readout are pending. The first worker-one seed attempt is preserved as `NO_RESULT` because its A1 checkpoint and
+  panel were absent; after a verified copy (checkpoint SHA `0d516746…5adeb5`, panel SHA `0fff8690…d353707`) its
+  identical retry is running. No training or release upload is involved. Code/prereg/review commits are
+  `f6e2af2`, `01b1a67` and `39911e3`; no readout result exists yet.
 - **Prosody artifacts — 21:50 UTC**: the offline worker-local listening pack has 17 deterministic samples and 119
   verified audio players, with named G1/A0/A1 EMA variants, blind A/B reveal and an explicit held G1.1 section.
   ZIP: `dgx:~/upb-runtime/exp/prosody/UPB_PROSODY_MILESTONE_PACK_20261214_v2.zip`, SHA-256
@@ -168,17 +180,18 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Training**: none launched or promoted. The next training proposal remains held pending a valid C-core/causal
   readout; no additional budget was requested.
 
-## LIVE NIGHT CHECK — 2026-12-14 20:51 UTC
+## LIVE NIGHT CHECK — 2026-12-14 22:15 UTC
 
-- `dgx`: `spark-950f`, aarch64, 686 GB free, GB10 0%; standalone and pinned `campaign_*.json` queues have no
-  PENDING/RUNNING entries; keeper healthy.
-- `dgx2`: `edgexpert-944a`, aarch64, 793 GB free, GB10 0%; standalone and pinned campaign queues have no
-  PENDING/RUNNING entries; keeper idle with no admissible entry. No research process remains; pre-existing tmux
-  sessions and legacy persistent queue files were left untouched. Legacy queue files contain historical PENDING
-  records but are not attached to the active pinned queues.
-- Budget guard on both workers: `used_h=115.004`, `stage_estimate_h=0`, `remaining_after_stage_h=64.996` against the
-  cumulative hard cap 180 h (soft cap 140 h). The repaired ZS1 generation block consumed approximately 0.99
-  GPU-hours before the CPU-only work; all subsequent night work used 0 GPU-hours through `cpu.sh`.
+- `dgx`: `spark-950f`, aarch64, 681 GB free; the first causal seed entry is preserved as `NO_RESULT` (missing A1
+  inputs), and the verified-input retry is `RUNNING`. The checkpoint and panel were copied from `dgx2` with exact
+  SHA matches; keeper remains healthy and no legacy process was interrupted.
+- `dgx2`: `edgexpert-944a`, aarch64, 793 GB free; `shifted_position` is PASS, `type_swap` is RUNNING, and the
+  remaining three generation/readout entries are PENDING behind explicit dependencies. The canonical STIT package
+  exists and the worker has at least 100 GB free. Pre-existing tmux sessions and legacy persistent queue files were
+  left untouched.
+- Budget guard on both workers: latest `used_h=115.006`, `stage_estimate_h=0`, `remaining_after_stage_h=64.994`
+  against the cumulative hard cap 180 h (soft cap 140 h). The new bounded generation entries each carry a 0.30 h
+  estimate; no training was submitted. Readout and Neon result interpretation are still pending.
 - `qstat.py` is readable only through `python3` on the workers (direct execution returned Permission denied); this is
   an operational permission quirk, not a queue failure.
 
