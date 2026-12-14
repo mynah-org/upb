@@ -33,10 +33,20 @@ boundary_mode $BOUNDARY_MODE
 boundary_receipt $RECEIPT
 phonetic_word_boundaries true
 EOF
-exec "$UPB_PY" "$UPB_REPO/upbn/train.py" --arm "$ARM" --model-dir "$UPB_FOUNDATION" --pocket-root "$UPB_POCKET_ROOT" \
+set +e
+"$UPB_PY" "$UPB_REPO/upbn/train.py" --arm "$ARM" --model-dir "$UPB_FOUNDATION" --pocket-root "$UPB_POCKET_ROOT" \
   --train-manifest "$TRAIN" --dev-manifest "$DEV" --languages en,it,hi,xh,yo,sw,cs --out "$RUN/train" \
   --steps 8000 --batch-size 8 --accum 1 --flow-batch-multiplier 1 --text-dropout 0.2 --voice-dropout 0.2 \
   --lr-backbone 1e-5 --lr-encoder 5e-4 --lr-min-ratio 1.0 --warmup 200 --weight-decay 0 --ema-decay 0.999 \
   --eos-weight 0.1 --eval-every 500 --save-every 250,500,1000,2000,4000,6000,8000 --rolling-every 250 \
   --seed 20261214 --eval-seed 424242 --max-seconds 20 --prompt-seconds 5 --device cuda \
   --boundary-mode "$BOUNDARY_MODE" --boundary-receipt "$RECEIPT" --phonetic-word-boundaries --recipe prosody-a01-v1
+RC=$?
+"$UPB_PY" - "$RUN/results.json" "$RC" "$STEPS" "$ARM" "$BOUNDARY_MODE" <<'PY'
+import json, sys
+path, rc, steps, arm, mode = sys.argv[1:]
+json.dump({"status": "COMPLETE" if int(rc) == 0 else "FAILED", "returncode": int(rc),
+           "steps": int(steps), "arm": arm, "boundary_mode": mode}, open(path, "w"), indent=2)
+open(path, "a").write("\n")
+PY
+exit "$RC"
