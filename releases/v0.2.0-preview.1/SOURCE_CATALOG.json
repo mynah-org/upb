@@ -1,0 +1,77 @@
+{
+  "schema": "upb-g1-source-catalog/1",
+  "release_identity": "G1-original",
+  "pool_manifest": {
+    "historical_path": "pilot_xhsn/data_N/train_ipa.jsonl",
+    "sha256": "cf7192b17b8df2b5a76222a70c2759fa9a1d4c23217c406ed528f958de50abf2",
+    "lines": 469352,
+    "selected_rows": 11412,
+    "selected_pool_sha256": "44005561dfa26b2499104ba1debf17d3dd7bcfa3acb89827cdb945002e86bd09"
+  },
+  "lineage": [
+    {"path": "data/r9pool7/pool_audit.json", "sha256": "0218650a6f71c8a08e403c6da0525a523b3dbc97f9b4f617bcfbcaf915d10edd"},
+    {"path": "v3_060/data_a70/train_ipa.jsonl", "sha256": "75cce25c894db6ee8e134b94479387a3375f6f98464cbaa876d4fd2bbe8b86ae"}
+  ],
+  "corpora": [
+    {
+      "name": "google/fleurs",
+      "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+      "url": "https://huggingface.co/datasets/google/fleurs",
+      "license": "CC BY 4.0",
+      "selection": "train split, matched on the split metadata filename column",
+      "rows_by_language": {"en": 1816, "hi": 1518, "yo": 1739, "cs": 1046, "sw": 362, "it": 792, "xh": 348},
+      "split_metadata_sha256": {
+        "en_us/train.tsv": "3ccfc83672cc03a835143e325abb38b4163e3a21725bc1a7d1165bc309b95852",
+        "hi_in/train.tsv": "fa15b11ca73fd4e8ccb6403f58cde3ac5bbdf27d9654799b3c85c26375489c78",
+        "yo_ng/train.tsv": "804ca1be29fd855f8e17121f5f0e2389a207569ba464d3bd659941a5740ac9cc",
+        "cs_cz/train.tsv": "18e1acb0e72a3bc3af85c9cef3a466d0a50039b630cd904af0cb01d36cfd6b31",
+        "sw_ke/train.tsv": "4652daed5376e233b274fca6bdd3f28416bb2d619b01a58da2045583663f5e80",
+        "it_it/train.tsv": "8e5a952f1e1f8ced90a38424bfb8c71125fb3d08bbcf1e1ef32c4b242440dfc7",
+        "xh_za/train.tsv": "b23a6b376dc2281218b2ad02155c447e22c7c8b7224ab0cecf4c6b0f220de01d"
+      }
+    },
+    {
+      "name": "Common Voice 17",
+      "revision": "17 (historical filename-convention join)",
+      "url": "https://commonvoice.mozilla.org/en/datasets",
+      "license": "CC0",
+      "rows_by_language": {"cs": 945, "sw": 1638},
+      "historical_archive_sha256": null,
+      "limitation": "The exact historical archive revision and archive hash used for the DGX pool were not recovered."
+    },
+    {
+      "name": "Multilingual LibriSpeech (MLS)",
+      "revision": "OpenSLR 94 (historical filename-convention join)",
+      "url": "https://www.openslr.org/94",
+      "license": "CC BY 4.0",
+      "rows_by_language": {"it": 1208},
+      "historical_archive_sha256": null,
+      "limitation": "The exact historical archive revision and archive hash used for the DGX pool were not recovered."
+    }
+  ],
+  "language_totals": {"cs": 1991, "en": 1816, "hi": 1518, "it": 2000, "sw": 2000, "xh": 348, "yo": 1739},
+  "ipa_and_preprocessing": {
+    "claim": "G1 uses IPA labels already present in the original Mixed23 data_N manifest; recovery did not regenerate IPA.",
+    "frontend": 2,
+    "snapshot": "6e074bb (phon-v2)",
+    "espeak_ng": "1.51",
+    "keep_stress": true,
+    "backend_by_language": {"yo": "rules", "sw": "espeak", "xh": "espeak"},
+    "frontend_sha256": "004c64d2a6571a4506faa5f5b7989c2a560eef6dbd43201c81f138ac93719205",
+    "ipa_tokenizer": "ipa_sp4000_v3.json",
+    "ipa_tokenizer_sha256": "d2acc81a40a124ed3030ddfc20baf96a9c817378d71e713e1f53398261f7d66f",
+    "rule_g2p_sha256": "30ae231bf7ba04fe91a62827dd66b5c61edae803f039298f5534ac29dd6b3a3d",
+    "ipa_words_sha256": "9bfbdca968c53a7ebbeaf86b4a7785cff7599c26f158b9621ca1883f68f74245",
+    "yoruba_table_sha256": "86ba132bcd417f7fd5cdba378d09173b091e2e9347124a3ae63341126f23c725",
+    "provenance_note": "The historical arm-N receipt identifies the recipe family, but does not prove a per-row generator invocation for every pre-existing data_N line."
+  },
+  "builder": {
+    "path": "experiments/prosody/build_g1_sidecar.py",
+    "upb_commit": "b295beb",
+    "sha256": "dc77a49081adfa1dd8bf80f5b021fcd8f54e32a1d971d5085d5bd74a76aaf7bf",
+    "pipeline": ["prepare_mls.py", "prepare_fleurs.py", "prepare_cv.py", "omni_align.py", "ipa_words.py", "rule_g2p.py", "precompute_latents"]
+  },
+  "reconstruction_status": "HISTORICAL_DGX_SOURCE_DEPENDENT",
+  "missing_for_clean_room": ["historical Common Voice 17 archive revision and hash", "historical MLS archive revision and hash", "per-row historical IPA generation receipt for pre-existing data_N lines"],
+  "source_attribution": "See RIGHTS_MATRIX.json; source audio and raw transcripts are intentionally not redistributed."
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "upb-g1-rights-matrix/1",
+  "notice": "Training permission, metadata redistribution and speaker voice/prompt consent are separate decisions. This companion contains no source audio, raw transcript or voice prompt.",
+  "entries": [
+    {
+      "source": "google/fleurs",
+      "license": "CC BY 4.0",
+      "training": "per source terms",
+      "metadata_redistribution_in_pack": "IDs, revisions, hashes and attribution only",
+      "audio_redistribution_in_pack": false,
+      "raw_text_redistribution_in_pack": false,
+      "speaker_prompt_consent_asserted": false,
+      "url": "https://huggingface.co/datasets/google/fleurs"
+    },
+    {
+      "source": "Common Voice 17",
+      "license": "CC0",
+      "training": "per source terms",
+      "metadata_redistribution_in_pack": "filename-derived IDs, version label, hashes where recovered and attribution only",
+      "audio_redistribution_in_pack": false,
+      "raw_text_redistribution_in_pack": false,
+      "speaker_prompt_consent_asserted": false,
+      "url": "https://commonvoice.mozilla.org/en/datasets",
+      "limitation": "Exact historical archive revision/hash was not recovered."
+    },
+    {
+      "source": "Multilingual LibriSpeech (MLS), OpenSLR 94",
+      "license": "CC BY 4.0",
+      "training": "per source terms",
+      "metadata_redistribution_in_pack": "filename-derived IDs, source URL and attribution only",
+      "audio_redistribution_in_pack": false,
+      "raw_text_redistribution_in_pack": false,
+      "speaker_prompt_consent_asserted": false,
+      "url": "https://www.openslr.org/94",
+      "limitation": "Exact historical archive revision/hash was not recovered."
+    },
+    {
+      "source": "UPB builder and derived metadata",
+      "license": "MIT (repository LICENSE)",
+      "training": "not applicable",
+      "metadata_redistribution_in_pack": "allowed under the repository licence, with source attribution",
+      "audio_redistribution_in_pack": false,
+      "raw_text_redistribution_in_pack": false,
+      "speaker_prompt_consent_asserted": false,
+      "url": "https://github.com/mynah-org/upb"
+    }
+  ],
+  "explicit_exclusions": ["checkpoint weights", "source audio", "raw source transcripts", "private DGX paths", "voice prompts", "credentials"],
+  "release_boundary": "Publishing this metadata-only companion does not grant permission to retrieve, redistribute or clone any upstream speaker."
+}

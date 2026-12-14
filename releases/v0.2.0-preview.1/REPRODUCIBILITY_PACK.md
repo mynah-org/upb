@@ -1,11 +1,13 @@
-# UPB G1 reproducibility pack — manifest-only staging
+# UPB G1 reproducibility pack — manifest-only public companion
 
-Status: **prepared locally; not uploaded or added to the published HF release**. The immutable model preview is
-already published separately; this companion pack requires its own owner-approved tag/path.
+Status: **owner-approved and preflighted for publication as `v0.2.0-preview.1-repro.1`**. The available HF
+credential is read-only, so the upload is currently blocked before branch creation. This companion is separate from
+the immutable model tag and does not modify the published checkpoint, pool or G1 tag.
 
 This pack identifies the exact G1 data contract without redistributing audio, model weights or raw source text.
-The worker-local sidecar and receipts are the effective metadata artefacts; this file is the public-safe index for
-the future HF companion pack.
+The worker-local sidecar and receipts are the effective metadata artefacts. The HF companion contains their
+sanitized, public-safe forms together with `SOURCE_CATALOG.json`, `RIGHTS_MATRIX.json` and a verification command.
+It contains no audio, weights, raw transcript, voice prompt or private worker path.
 
 ## Identities
 
@@ -54,7 +56,7 @@ SHA-256 `0eedf70c4b1b3787da149231d6212bb2565af620a93c38d9b402fb108da429e5`, from
 - Deterministic rebuild: two clean CPU builds of train and dev on `dgx2` produced byte-identical sidecars and
   receipts. The historical pool files were not rewritten.
 
-The sidecar schema is `upb-g1-recovered-sidecar/1`; the public companion receipt must wrap or map it to the STIT
+The sidecar schema is `upb-g1-recovered-sidecar/1`; the public companion receipt maps it to the STIT
 `stit.dataset-receipt/1` dataset layer. It records row-level `boundary_state` and `unannotated_reason` separately
 from token-level `boundary_known` and `boundary_events`. Rows whose stored orthography has no punctuation, has a
 token-count mismatch or has an ambiguous token remain in the population as `unannotated`; they are not encoded as
@@ -67,22 +69,48 @@ rebuild.
 
 ## Licence and publication boundary
 
-This index does not establish upstream dataset download revisions or commercial/redistribution rights for source
-audio and raw orthography. The existing release check verified all FLEURS row IDs, but Common Voice and MLS rows
-were identified by filename convention rather than a complete corpus-metadata lookup. Those records must be
-completed from the original dataset licence receipts before this pack is uploaded. Training permission,
-redistribution permission and speaker voice/prompt consent are three separate gates. The pack may publish hashes,
-retrieval identifiers, deterministic builder code and licence references where permitted; it must not silently
-bundle private paths, audio or restricted source text.
+`SOURCE_CATALOG.json` and `RIGHTS_MATRIX.json` are the machine-readable source and rights index. FLEURS is pinned
+to the public Hub revision and split-metadata hashes recorded there. Common Voice 17 and MLS/OpenSLR 94 are
+identified by corpus/version and the historical filename convention, but the exact historical archive revision
+and archive hash used for the old DGX pool were not recovered. That limitation is explicit: the companion is a
+metadata and provenance release, not a claim of a clean-room rebuild of every upstream byte.
 
-The pack is therefore a release-preparation artefact, not a new HF upload and not evidence for an A0/A1 training
-claim. Training still requires the reviewed `boundary_known` schema/trainer contract and an explicit owner GO.
+Training permission, redistribution permission and speaker voice/prompt consent are three separate gates. The pack
+publishes hashes, retrieval identifiers, deterministic builder code and licence references where permitted; it does
+not bundle private paths, audio, raw source text or speaker prompts. The source licences below do not grant any
+additional right to redistribute source recordings or clone a speaker.
+
+The pack is therefore a historical, metadata-only companion to G1, not a new model and not evidence for an A0/A1
+training claim. It is labelled `HISTORICAL_DGX_SOURCE_DEPENDENT` until the missing upstream archive receipts are
+recovered. Training still requires the reviewed `boundary_known` schema/trainer contract and an explicit owner GO.
 
 ## Proposed companion-pack contents
 
-The separate companion tag/path may contain only the public-safe index (this file), the sanitized train/dev
-sidecar JSONL and STIT-compatible receipts, the deterministic builder and dependency/provenance records, and a
-checksum index. It must contain no private DGX path, raw audio, raw transcript, voice prompt or restricted dataset
-file. The index and builder follow the UPB repository's code/document licence; every derived metadata file must
-carry its own metadata licence and source-attribution notice. A companion-pack publication is not permission to
-retrieve, redistribute or clone any upstream speaker.
+The separate companion tag contains only the public-safe index (this file), the sanitized train/dev sidecar JSONL,
+STIT-compatible receipts, the deterministic builder and dependency/provenance records, `SOURCE_CATALOG.json`,
+`RIGHTS_MATRIX.json`, `LICENSE` and a checksum index. It must contain no private DGX path, raw audio, raw transcript,
+voice prompt or restricted dataset file. The index, builder and derived metadata follow the UPB repository's MIT
+licence, with upstream attribution in the rights matrix. A companion-pack publication is not permission to retrieve,
+redistribute or clone any upstream speaker.
+
+## Reconstruction command and declared limitation
+
+From a clean checkout of this companion, verify the package with:
+
+```bash
+python3 verify_pack.py
+```
+
+The command checks every published checksum, scans for absolute/private paths and raw-audio extensions, and validates
+both STIT receipts in fresh output-independent form. Rebuilding the historical 11,412-row join itself still requires
+the declared upstream sources and their exact historical revisions. The preserved `data_N` manifest and the exact
+join evidence are therefore referenced by hash, not redistributed. The two original DGX sidecar receipts are retained
+as `RECEIPT_REBUILD2.json` comparisons; the public STIT receipts validate the sanitized companion outputs.
+
+## Publication preflight status
+
+The public-safe bundle passed on both DGX workers with SHA-256
+`8b6abb6932408a6539f09ad8ee9d96e58a061d896602457ffaca69d8c2e04344` for `SHA256SUMS`. The G1 base resolved before
+the attempted upload to commit `846c73a40092692f89363f4965b639d8d3119a52`; neither the staging branch nor
+`v0.2.0-preview.1-repro.1` exists. Publication requires replacing the available `gabrione` read token with an
+already-authenticated write-capable credential. No login flow was started and no credential was copied or exposed.

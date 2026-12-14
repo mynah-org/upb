@@ -21,7 +21,10 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   outcome and release documents. It defines two receipt layers, incremental deltas, rights separation, clean-room
   versus historical-DGX exceptions, and the immutable `G1-original` / `G1-recovered` / `G1-enhanced` identities.
   Neon High's final methodological verdict is **PASS**. The G1 companion pack is prepared but not uploaded; its
-  separate companion tag/path still needs the owner's explicit GO. No training or model upload was performed.
+  separate companion tag/path has owner GO and is preflighted, but upload is blocked before branch creation because
+  both Mac and DGX credentials resolve to `gabrione` with role `read`. No login flow was started, no credential was
+  copied, and no training or model upload was performed. The sanitized bundle passes on both DGX workers; its
+  `SHA256SUMS` hash is `8b6abb6932408a6539f09ad8ee9d96e58a061d896602457ffaca69d8c2e04344`.
 
 - **G1 release workstream**: the refreshed public listening candidate is worker-local at
   `v0.2.0-preview.1-public-listening-20261214` (12 selected sentences, 24 default renders, 2 CC0 donor prompts,
