@@ -77,6 +77,20 @@ CONTRASTIVE_QUANTITY = {"it", "cs", "hi", "ha", "am", "lg", "et", "ta", "kab", "
 # v2 distinctions v3 gives up on purpose (none at present; kept as the explicit place to record one).
 V2_ONLY_DISTINCTIONS: tuple[str, ...] = ()
 
+# Prosody boundary metadata is deliberately a separate, append-only lane.  The
+# base v3 schema remains byte-compatible for boundary_mode="none"; a typed arm
+# opts into these one-hot features through EncoderConfig.
+BOUNDARY_TYPES = ("minor", "major", "question", "exclamation")
+BOUNDARY_NAMES = tuple(f"boundary_{x}" for x in BOUNDARY_TYPES) + ("boundary_known",)
+BOUNDARY_INDEX = {n: i for i, n in enumerate(BOUNDARY_NAMES)}
+BOUNDARY_DIM = len(BOUNDARY_NAMES)
+
+
+def feature_dim(boundary_mode: str = "none") -> int:
+    if boundary_mode not in ("none", "typed"):
+        raise ValueError(f"unknown boundary mode {boundary_mode!r}")
+    return FEATURE_DIM if boundary_mode == "none" else FEATURE_DIM + BOUNDARY_DIM
+
 
 @dataclass
 class Parsed:
@@ -169,8 +183,27 @@ def profile_from_rows(language: str, ipa_texts: list[str], min_share: float = 0.
 
 
 def segment_feature_vector(segment: str, word_initial: bool = False, word_final: bool = False,
-                           profile: dict | None = None) -> list[float]:
-    """The v3 vector of one segment. `profile` = annotation states of the row's language (None = null language)."""
+                           profile: dict | None = None, boundary_type: str | None = None,
+                           boundary_mode: str = "none", boundary_known: bool = False) -> list[float]:
+    """The v3 vector of one segment.
+
+    ``typed`` always appends the fixed-width boundary lane, including all-zero
+    rows.  This is important: a batch tensor cannot mix base-width and typed
+    vectors, and an absent boundary must remain distinguishable from a missing
+    feature contract.  ``none`` is the historical byte-compatible schema.
+    """
+    if boundary_mode not in ("none", "typed"):
+        raise ValueError(f"unknown boundary mode {boundary_mode!r}")
+    if not isinstance(boundary_known, bool):
+        raise ValueError("boundary_known must be boolean")
+    if boundary_mode == "none" and boundary_type is not None:
+        raise ValueError("boundary_type requires boundary_mode='typed'")
+    if boundary_type is not None and boundary_type not in BOUNDARY_TYPES:
+        raise ValueError(f"unknown typed boundary {boundary_type!r}")
+    if boundary_type is not None and not boundary_known:
+        raise ValueError("typed boundary event requires boundary_known=True")
+    if boundary_mode == "none" and boundary_known:
+        raise ValueError("boundary_known requires boundary_mode='typed'")
     profile = NULL_PROFILE if profile is None else profile
     p = parse(segment)
     vec = [0.0] * FEATURE_DIM
@@ -262,6 +295,11 @@ def segment_feature_vector(segment: str, word_initial: bool = False, word_final:
         on(f"tone_end_{tones[-1]}")
         if len(tones) >= 3:
             on(f"tone_mid_{tones[len(tones) // 2]}")
+    if boundary_mode == "typed":
+        vec.extend(0.0 for _ in BOUNDARY_NAMES)
+        if boundary_type is not None:
+            vec[FEATURE_DIM + BOUNDARY_INDEX[f"boundary_{boundary_type}"]] = 1.0
+        vec[FEATURE_DIM + BOUNDARY_INDEX["boundary_known"]] = float(boundary_known)
     return vec
 
 

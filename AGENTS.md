@@ -39,12 +39,42 @@ inline bundle (`agy -p "$(cat PROMPT_INLINE.md)" --effort high`), keeping the bu
 store the prompt, answer and reconciliation under `reviews/<date>_<topic>/`. Neon gives an independent diagnosis and
 alternatives, not an approval, and its opinion never replaces evidence, gates or the owner's GO for training/deployment.
 
+### Neon invocation runbook (binding operational memory)
+
+- The verified model selector is `gemini-4-neon-high`; the verified read-only review command is
+  `/Users/gabrielemastrapasqua/.local/bin/agy --model gemini-4-neon-high --effort high --mode plan --print-timeout 900s -p "$(cat /tmp/NEON_BUNDLE.md)"`.
+- Headless Neon cannot browse the checkout reliably: inline every relevant source file and test with
+  `reviews/20261211_afternoon/build_inline.py`. Keep the UTF-8 bundle below 150,000 bytes, sanitize home paths,
+  addresses, credentials and unrelated material, put the most important files first, and end with the generated
+  `END OF INPUT` marker. Ask Neon to confirm the marker and file count in its first line.
+- The first invocation must be plain `--mode plan` and must not ask Neon to edit, execute commands, launch jobs,
+  access credentials or grant GO. If the headless runner returns `command permission` with no answer, retry at most
+  once with the same sanitized, explicitly read-only inline prompt and `--dangerously-skip-permissions`; this flag is
+  only a runner workaround, never a permission to mutate the repository or workers. Do not repeat alternate CLI
+  syntaxes or treat an empty output as a review.
+- Accept a review only when the output is non-empty, contains the marker confirmation, identifies the actual files,
+  classifies measured facts versus hypotheses, and ends with a clear verdict. Save the exact prompt, sanitized answer
+  and a reconciliation classifying each material finding as confirmed, already known/fixed, rejected with evidence or
+  unverified. A Neon verdict is scientific input, not an implementation test, release gate or owner authorization.
+- For changed trainer/encoder/evaluator code, Neon must read the actual source and tests; passing tests alone is not
+  a review. Re-run the affected pure and worker tests after every accepted blocking fix and record what remains
+  unverified.
+
 The development Mac also has the OpenCode implementation-review CLI at
 `/Users/gabrielemastrapasqua/.opencode/bin/opencode` (fallback: invoke that absolute path when
 `~/.opencode/bin` is absent from `PATH`; `opencode2` is a wrapper). The currently verified
-binary is v2.5.1 and the optional hosted reviewer is `opencode/muse-ember-1.1-free#max`; this is a local tool hint,
-not a credential or a release dependency. Use the read-only wrapper in `docs/agent-workflow.md` for implementation
-reviews and never copy provider credentials into this repository.
+binary is v2.5.1. Muse Ember 1.1 is the preferred implementation reviewer while the free model is actually
+available, but no particular hosted model is a mandatory dependency. Use the read-only wrapper in
+`docs/agent-workflow.md` with its configurable `REVIEW_MODEL` value and never copy provider credentials into this
+repository. The verified free invocation is:
+`PATH=/Users/gabrielemastrapasqua/.opencode/bin:$PATH REVIEW_MODEL='opencode/muse-ember-1.1-free#max' tools/review/opencode_review.sh WORKSPACE PROMPT.md OUT_PREFIX`.
+On 2026-12-14 a direct `opencode run --standalone --model opencode/muse-ember-1.1-free#max --format json` smoke
+returned `MUSE_OK` with reported cost `0`; availability is still not a scientific or release dependency. Every review
+report records the actual `REVIEW_MODEL`. If this model disappears or becomes paid, list the currently available free
+models, test one suitable implementation reviewer with the same read-only wrapper, record its availability/quality and
+continue with that model or with Neon/Codex review; never activate a paid service and never block the workflow solely
+because Muse is unavailable. The wrapper must be used on an exported copy, without `--auto`, and its hash/tool-use
+check must pass before accepting the review.
 
 The Mac currently also exposes the optional Fable/Claude reviewer at
 `/Users/gabrielemastrapasqua/.local/bin/claude` (verified version `2.1.346`). Use it only as a read-only external

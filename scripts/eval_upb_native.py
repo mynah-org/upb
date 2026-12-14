@@ -272,8 +272,59 @@ def lane_busy(heartbeats, pattern: str) -> bool:
     return False
 
 
+def featurize_for_generation(cpe, ipa: str, language: str | None, boundary_events=None, boundary_known=None):
+    """Call both legacy and native encoders without widening the legacy API."""
+    if (boundary_events is None) != (boundary_known is None):
+        raise ValueError("boundary_events and boundary_known must be supplied together")
+    if boundary_events is None:
+        return cpe.featurize_texts([ipa], languages=[language])
+    return cpe.featurize_texts([ipa], languages=[language], boundary_events=[boundary_events],
+                               boundary_known=[boundary_known])
+
+
+def encode_for_generation(cpe, ipa: str, language: str | None, boundary_events=None, boundary_known=None):
+    """Use the legacy encoder API unless typed metadata is actually present."""
+    if (boundary_events is None) != (boundary_known is None):
+        raise ValueError("boundary_events and boundary_known must be supplied together")
+    if boundary_events is None:
+        return cpe.encode_texts([ipa], languages=[language])
+    return cpe.encode_texts([ipa], languages=[language], boundary_events=[boundary_events],
+                            boundary_known=[boundary_known])
+
+
+def validate_typed_panel(cpe, rows: list[dict]) -> None:
+    """Validate all typed rows before the first prompt encoding or generation."""
+    boundary_types = {"minor", "major", "question", "exclamation"}
+    any_event = False
+    for row in rows:
+        name = row.get("filename")
+        ipa_value = row.get("ipa")
+        ipa = "" if ipa_value is None else str(ipa_value)
+        events = row.get("boundary_events")
+        known = row.get("boundary_known")
+        if not ipa.strip():
+            raise ContractViolation(f"typed row {name} has empty IPA")
+        if not isinstance(events, list):
+            raise ContractViolation(f"typed row {name} has no boundary_events list")
+        if len(events) != len(ipa.split()):
+            raise ContractViolation(f"typed row {name} boundary_events length does not match IPA words")
+        if not isinstance(known, list) or len(known) != len(events) or any(not isinstance(x, bool) for x in known):
+            raise ContractViolation(f"typed row {name} boundary_known length/type mismatch")
+        if any(event is not None and not is_known for event, is_known in zip(events, known)):
+            raise ContractViolation(f"typed row {name} has an event marked unknown")
+        if any(event is not None and event not in boundary_types for event in events):
+            raise ContractViolation(f"typed row {name} has an unknown boundary event")
+        any_event = any_event or any(event is not None for event in events)
+        try:
+            featurize_for_generation(cpe, ipa, None, events, known)
+        except (TypeError, ValueError, IndexError) as exc:
+            raise ContractViolation(f"typed row {name} boundary contract invalid: {exc}") from exc
+    if not any_event:
+        raise ContractViolation("typed panel has no non-null boundary event")
+
+
 def generate(flow_lm, cpe, ipa, voice_latents, *, language, mimi, cfg, temp, eos_threshold, eos_countdown,
-             max_frames, seed, n_steps=1):
+             max_frames, seed, n_steps=1, boundary_events=None, boundary_known=None):
     """Same prefix layout, guidance, noise draw and EOS rule as the serving bridge, plus the EOS logit trace."""
     import numpy as np
     import torch
@@ -288,7 +339,7 @@ def generate(flow_lm, cpe, ipa, voice_latents, *, language, mimi, cfg, temp, eos
     if dev.type == "cuda":
         torch.cuda.manual_seed_all(int(seed))
     with torch.no_grad():
-        emb, lens = cpe.encode_texts([ipa], languages=[language])
+        emb, lens = encode_for_generation(cpe, ipa, language, boundary_events, boundary_known)
         n_seg = int(lens[0])
         t_emb = emb[0, :n_seg].to(dev, dtype)
         v_emb = Fn.linear(voice_latents[None].to(dev, flow_lm.speaker_proj_weight.dtype), flow_lm.speaker_proj_weight)[0]
@@ -451,7 +502,7 @@ def main() -> int:
         cpe = upbn_enc.build_encoder(ck["cpe_config"], cpe_state).to(args.device).eval()
         cpe_cfg = cpe.cfg
         feature_version = int(tcfg.get("feature_version", 0))
-        feature_dim = int(upbn_v3.FEATURE_DIM if cpe_cfg.arm.startswith("hybrid_v3") else upbn_v2.FEATURE_DIM)
+        feature_dim = int(upbn_v3.feature_dim(cpe_cfg.boundary_mode) if cpe_cfg.arm.startswith("hybrid_v3") else upbn_v2.FEATURE_DIM)
     else:
         cpe_cfg = CPEConfig.from_json(ck["cpe_config"])
         if int(cpe_cfg.segmenter.feature_version) != int(tcfg.get("feature_version", cpe_cfg.segmenter.feature_version)):
@@ -467,6 +518,9 @@ def main() -> int:
                            "languages": list(cpe_cfg.languages), "feature_version": feature_version,
                            "feature_dim": feature_dim, "atomic_vocab": len(cpe_cfg.atomic_vocab),
                            "parameters": cpe.count_parameters(), "state_digest": state_digest(cpe_state)}
+    contract["boundary"] = {"mode": getattr(cpe_cfg, "boundary_mode", "none"),
+                             "receipt_sha256": tcfg.get("boundary_receipt_sha256"),
+                             "events_in_panel": 0}
     contract["checks"]["encoder_identity"] = "PASS"
 
     flow_state = {k.removeprefix("flow_lm."): v for k, v in model_state.items() if k.startswith("flow_lm.")}
@@ -510,6 +564,16 @@ def main() -> int:
     if unknown and "true" in lang_modes and args.unknown_language == "error":
         fail(f"languages {unknown} are not in the checkpoint mapping {sorted(known)}; pass --unknown-language null "
              f"to generate them with the null language")
+
+    # Validate every typed row before loading prompts or generating any audio.
+    # This keeps a malformed late row from consuming partial GPU time and then
+    # failing inside the generation loop.
+    boundary_mode = getattr(cpe_cfg, "boundary_mode", "none")
+    if boundary_mode == "typed":
+        try:
+            validate_typed_panel(cpe, rows)
+        except ContractViolation as exc:
+            fail(str(exc))
 
     records, traces = [], []
     started = time.time()
@@ -598,12 +662,24 @@ def main() -> int:
     del base_state
 
     # generation parity against the reference bridge
-    probe = rows[0]
+    if boundary_mode == "typed":
+        probe = next((r for r in rows if any(x is not None for x in (r.get("boundary_events") or []))), None)
+        if probe is None:
+            fail("typed checkpoint has no panel row exercising a boundary event")
+    else:
+        probe = rows[0]
     v_probe = tts.voice_latents(probe["prompt_audio"])
     kw = dict(mimi=tts.mimi, temp=args.temp, eos_threshold=args.eos_threshold, eos_countdown=args.eos_countdown,
               max_frames=min(args.max_frames, 60), seed=seeds[0])
-    mine = generate(tts.flow, cpe, probe["ipa"], v_probe, language=None, cfg=2.0, **kw)
-    ref = bridge_mod.generate_with_cpe(tts.flow, cpe, probe["ipa"], v_probe, language=None, cfg=2.0, **kw)
+    mine = generate(tts.flow, cpe, probe["ipa"], v_probe, language=None, cfg=2.0,
+                    boundary_events=probe.get("boundary_events") if native and boundary_mode == "typed" else None,
+                    boundary_known=probe.get("boundary_known") if native and boundary_mode == "typed" else None,
+                    **kw)
+    bridge_kw = dict(kw)
+    if native and boundary_mode == "typed":
+        bridge_kw["boundary_events"] = probe.get("boundary_events")
+        bridge_kw["boundary_known"] = probe.get("boundary_known")
+    ref = bridge_mod.generate_with_cpe(tts.flow, cpe, probe["ipa"], v_probe, language=None, cfg=2.0, **bridge_kw)
     same_len = mine["frames"] == ref["frames"]
     diff = float((mine["latents_raw"] - ref["latents_raw"]).abs().max()) if same_len and mine["frames"] else 0.0
     contract["generation_parity"] = {"frames": [mine["frames"], ref["frames"]], "max_abs_latent_diff": diff}
@@ -615,7 +691,15 @@ def main() -> int:
     for row in rows:
         give_way()
         v_lat = tts.voice_latents(row["prompt_audio"])
-        pack = cpe.featurize_texts([row["ipa"]], languages=[None])
+        if native and boundary_mode == "typed":
+            pack = cpe.featurize_texts([row["ipa"]], languages=[None],
+                                       boundary_events=[row.get("boundary_events")],
+                                       boundary_known=[row.get("boundary_known")])
+        elif native:
+            pack = cpe.featurize_texts([row["ipa"]], languages=[None])
+        else:
+            pack = cpe.featurize_texts([row["ipa"]], languages=[None])
+        contract["boundary"]["events_in_panel"] += int((pack.get("stats") or {}).get("boundary_events", 0)) if native else 0
         n_seg = int(pack["lengths"][0])
         unk_atomic = (int(pack["stats"]["atomic_unknown"]) if native
                       else int((pack["seg_ids"][0, :n_seg] == 0).sum()))
@@ -633,7 +717,9 @@ def main() -> int:
                         continue
                     out = generate(tts.flow, cpe, row["ipa"], v_lat, language=lang, mimi=tts.mimi, cfg=c,
                                    temp=args.temp, eos_threshold=args.eos_threshold,
-                                   eos_countdown=args.eos_countdown, max_frames=args.max_frames, seed=seed)
+                                   eos_countdown=args.eos_countdown, max_frames=args.max_frames, seed=seed,
+                                   boundary_events=row.get("boundary_events") if native and boundary_mode == "typed" else None,
+                                   boundary_known=row.get("boundary_known") if native and boundary_mode == "typed" else None)
                     emit(f"upb_{mode}_cfg{c:g}", row, seed, out,
                          {"requested_lang": lang, "segments": n_seg, "unknown_atomic_segments": unk_atomic,
                           "atomic_fallback_base": int(pack["stats"]["atomic_fallback_base"]) if native else None,

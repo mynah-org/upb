@@ -1,5 +1,7 @@
 """Encoder contract tests (CPU torch; run on a lab host, skipped where torch is absent)."""
 import copy
+import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -9,6 +11,7 @@ torch = pytest.importorskip("torch")
 sys.path.insert(0, str(Path(__file__).parents[1]))
 from upbn import schema_v3 as v3  # noqa: E402
 from upbn.encoder import ARMS, UPBEncoder, UnknownLanguage, build_encoder  # noqa: E402
+from upbn import train as train_mod  # noqa: E402
 from upbn.train import assemble, ema_decay_at, lr_factor  # noqa: E402
 
 ROWS = [{"ipa": "hɛlˈoʊ wˈɜːld ɡˈʊd", "language": "en"}, {"ipa": "t͡ʃˈaːo bˈɛlla ɲˈɔkki", "language": "it"},
@@ -146,6 +149,118 @@ def test_boundaries_reach_every_arm():
         a, _ = enc.encode_texts(["ab"], [None])
         b, _ = enc.encode_texts(["a b"], [None])
         assert not torch.allclose(a, b), arm
+
+
+def test_typed_boundaries_are_distinct_and_reach_the_backbone():
+    typed = UPBEncoder.build_for_corpus("hybrid_v3", ROWS, seed=7, d_model=64, d_enc=32, lang_rank=4,
+                                        boundary_mode="typed", phonetic_word_boundaries=True).eval()
+    # Matched A1 starts with the newly added columns at zero so A0/A1 share
+    # their initial function.  Give the boundary lane a non-zero probe weight
+    # here to test that the path is wired into the backbone.
+    with torch.no_grad():
+        typed.additive.weight[:, -v3.BOUNDARY_DIM:] = 0.1
+    minor = typed.featurize_texts(["a b"], ["en"], boundary_events=[[None, "minor"]], boundary_known=[[True, True]])
+    major = typed.featurize_texts(["a b"], ["en"], boundary_events=[[None, "major"]], boundary_known=[[True, True]])
+    i_minor = v3.FEATURE_DIM + v3.BOUNDARY_INDEX["boundary_minor"]
+    i_major = v3.FEATURE_DIM + v3.BOUNDARY_INDEX["boundary_major"]
+    assert minor["features"].shape[-1] == v3.feature_dim("typed")
+    assert minor["features"][0, -1, i_minor] == 1 and minor["features"][0, -1, i_major] == 0
+    assert major["features"][0, -1, i_minor] == 0 and major["features"][0, -1, i_major] == 1
+    assert minor["stats"]["boundary_minor"] == 1 and major["stats"]["boundary_major"] == 1
+    assert not torch.equal(typed.front(minor), typed.front(major))
+    variants = [typed.featurize_texts(["a b"], ["en"], boundary_events=[[None, event]], boundary_known=[[True, True]])
+                for event in (None, "minor", "major", "question", "exclamation")]
+    assert all(not torch.equal(variants[i]["features"], variants[j]["features"])
+               for i in range(len(variants)) for j in range(i))
+    out, lens = typed.forward(minor), minor["lengths"]
+    assert out.shape[-1] == 64 and int(lens[0]) == 2 and torch.isfinite(out).all()
+    clone = build_encoder(typed.cfg.to_json(), typed.state_dict()).eval()
+    assert torch.equal(out, clone.forward(minor))
+    for bad in (None, [], [None], [None, "bogus"]):
+        with pytest.raises(ValueError):
+            typed.featurize_texts(["a b"], ["en"], boundary_events=None if bad is None else [bad],
+                                  boundary_known=None if bad is None else [[True, True]])
+    with pytest.raises(ValueError):
+        typed.featurize_texts(["a ,"], ["en"], boundary_events=[[None, "minor"]], boundary_known=[[True, True]])
+    with pytest.raises(ValueError):
+        typed.featurize_texts(["a b"], ["en"], boundary_events=[{"minor": 1}], boundary_known=[[True, True]])
+    for arm in ("atomic_fixed", "flat_v2"):
+        with pytest.raises(ValueError):
+            UPBEncoder.build_for_corpus(arm, ROWS, seed=7, d_model=64, d_enc=32, boundary_mode="typed")
+    plain = UPBEncoder.build_for_corpus("hybrid_v3", ROWS, seed=7, d_model=64, d_enc=32, lang_rank=4)
+    assert plain.featurize_texts(["a b"], ["en"])["features"].shape[-1] == v3.FEATURE_DIM
+    with pytest.raises(ValueError):
+        v3.segment_feature_vector("a", boundary_type="minor")
+    with pytest.raises(ValueError):
+        v3.segment_feature_vector("a", boundary_type="minor", boundary_mode="typed", boundary_known=False)
+    with pytest.raises(ValueError):
+        v3.segment_feature_vector("a", boundary_mode="typed", boundary_known=1)
+
+
+def test_typed_initialisation_preserves_the_matched_a0_parameters_and_outputs():
+    kwargs = dict(d_model=64, d_enc=32, lang_rank=4, phonetic_word_boundaries=True)
+    torch.manual_seed(123)
+    a0 = UPBEncoder.build_for_corpus("hybrid_v3", ROWS, seed=7, boundary_mode="none", **kwargs).eval()
+    torch.manual_seed(123)
+    a1 = UPBEncoder.build_for_corpus("hybrid_v3", ROWS, seed=7, boundary_mode="typed", **kwargs).eval()
+    a1_names = dict(a1.named_parameters())
+    for name, value in a0.named_parameters():
+        target = a1_names[name]
+        assert torch.equal(value, target[:, :value.shape[1]] if value.ndim == 2 and target.shape != value.shape else target), name
+    text = ["a, b"]
+    plain = a0.featurize_texts(text, ["en"])
+    typed = a1.featurize_texts(text, ["en"], boundary_events=[[None, None]], boundary_known=[[False, False]])
+    assert torch.equal(a0.front(plain), a1.front(typed))
+
+
+def test_trailing_punctuation_keeps_word_final_on_the_phone():
+    # Historical v2 is immutable: its punctuation token remains word-final.
+    toks = v3.v2.segment_utterance("a,", v3.v2.SegmenterConfig(feature_version=2))
+    assert [t.text for t in toks] == ["a", ","]
+    assert not toks[0].word_final and toks[1].word_final
+    only = v3.v2.segment_utterance(",", v3.v2.SegmenterConfig(feature_version=2))
+    assert only and only[0].word_initial and only[0].word_final
+
+    # Fresh prosody arms opt into the phonetic-only policy identically.
+    fresh = UPBEncoder.build_for_corpus("hybrid_v3", [{"ipa": "a,", "language": "en"}], seed=7,
+                                        d_model=32, d_enc=16, lang_rank=2, phonetic_word_boundaries=True)
+    wi, wf = v3.FEATURE_INDEX["word_initial"], v3.FEATURE_INDEX["word_final"]
+    pack = fresh.featurize_texts(["a,"], ["en"])
+    assert pack["features"][0, 0, wi] == 1 and pack["features"][0, 0, wf] == 1
+    assert pack["features"][0, 1, wi] == 0 and pack["features"][0, 1, wf] == 0
+    assert fresh.cfg.to_json()["phonetic_word_boundaries"] is True
+
+
+def test_boundary_receipt_and_cache_metadata_are_fail_closed(tmp_path):
+    train_m, dev_m = tmp_path / "train.jsonl", tmp_path / "dev.jsonl"
+    train_m.write_text('{"filename":"t"}\n'); dev_m.write_text('{"filename":"d"}\n')
+    th = hashlib.sha256(train_m.read_bytes()).hexdigest(); dh = hashlib.sha256(dev_m.read_bytes()).hexdigest()
+    receipt = tmp_path / "receipt.json"
+    receipt.write_text(json.dumps({"schema": "upb-prosody-manifest-receipt/3", "matched": True,
+                                   "rows": {"excluded": 0},
+                                   "train_a0_sha256": th, "train_a1_sha256": th,
+                                   "dev_a0_sha256": dh, "dev_a1_sha256": dh}))
+    assert train_mod.validate_boundary_receipt(receipt, train_m, dev_m)["matched"] is True
+    bad_schema = json.loads(receipt.read_text()); bad_schema["schema"] = "upb-prosody-manifest-receipt/2"
+    receipt.write_text(json.dumps(bad_schema))
+    with pytest.raises(SystemExit):
+        train_mod.validate_boundary_receipt(receipt, train_m, dev_m)
+    receipt.write_text(json.dumps({"schema": "upb-prosody-manifest-receipt/3", "matched": True,
+                                   "rows": {"excluded": 0}, "train_a0_sha256": th, "train_a1_sha256": th,
+                                   "dev_a0_sha256": dh, "dev_a1_sha256": dh}))
+    bad = json.loads(receipt.read_text()); bad["train_a1_sha256"] = "0" * 64
+    receipt.write_text(json.dumps(bad))
+    with pytest.raises(SystemExit):
+        train_mod.validate_boundary_receipt(receipt, train_m, dev_m)
+    raw = [{"filename": "t", "language": "en", "boundary_events": [None, "minor"],
+            "boundary_known": [True, True]}]
+    items = [{"filename": "t", "language": "en"}]
+    train_mod.attach_boundary_events(items, raw, "train", required=True)
+    assert items[0]["boundary_events"] == [None, "minor"]
+    assert items[0]["boundary_known"] == [True, True]
+    with pytest.raises(RuntimeError):
+        train_mod.attach_boundary_events([{"filename": "t", "language": "en"}],
+                                         [{"filename": "t", "language": "en"}], "train", required=True)
 
 
 def test_hybrid_starts_strictly_additive_and_shuffle_matches_capacity():

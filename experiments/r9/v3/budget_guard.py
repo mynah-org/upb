@@ -20,6 +20,7 @@ interval do not see each other's new stage (the margin covers a running job, not
 usage: budget_guard.py OUT.json CEILING_H STAGE_ESTIMATE_H ID_PREFIXES(comma) QUEUE.json [PEER_QUEUE.json ...]   exit 0 / 4"""
 import datetime as dt
 import json
+import math
 import os
 import sys
 
@@ -41,7 +42,9 @@ def hours(queue_path, prefixes, now, open_end=None):
         if not isinstance(q, list):
             return None, {}, []                              # an object or a string is not a queue, and NOT zero hours
         for e in q:
-            if not isinstance(e, dict) or not str(e.get("id", "")).startswith(prefixes):
+            if not isinstance(e, dict):
+                return None, {}, []                           # corrupt queue elements must never become zero hours
+            if not str(e.get("id", "")).startswith(prefixes):
                 continue
             h = 0.0
             if e.get("started_at"):
@@ -57,9 +60,15 @@ def hours(queue_path, prefixes, now, open_end=None):
             for cut in e.get("interruptions", []):          # attempts cut by a power loss / dead worker (qrecover.py): started_at .. at
                 t1 = dt.datetime.strptime(cut["at"], "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
                 total += max((t1 - stamp(cut["started_at"])).total_seconds(), 0.0) / 3600
-            for old in e.get("history", []):                # earlier attempts of a retried entry count too
+            for idx, old in enumerate(e.get("history", [])):  # earlier attempts of a retried entry count too
                 if old.get("started_at") and old.get("finished_at"):
                     total += max((stamp(old["finished_at"]) - stamp(old["started_at"])).total_seconds(), 0.0) / 3600
+                elif old.get("started_at") or old.get("finished_at"):
+                    odd.append(f"{e['id']}/history/{idx}")
+            if e.get("finished_at") and not e.get("started_at"):
+                odd.append(e["id"])
+            if e.get("status") == "RUNNING" and not e.get("started_at"):
+                odd.append(e["id"])
     except Exception:
         return None, {}, []
     return total, rows, odd
@@ -69,7 +78,11 @@ def authorised_ceiling(path, command_ceiling):
     """(ceiling, margin, record): the file's ceiling when it is a valid authorisation, else the command's."""
     try:
         a = json.load(open(path))
-        ceiling, who = float(a["ceiling_h"]), str(a["authorised"])
+        if not isinstance(a.get("authorised"), str):
+            raise ValueError("authorised must be a non-empty string")
+        if isinstance(a.get("ceiling_h"), bool) or isinstance(a.get("peer_margin_h", 0.5), bool):
+            raise ValueError("ceiling and margin must not be booleans")
+        ceiling, who = float(a["ceiling_h"]), a["authorised"]
         margin = float(a.get("peer_margin_h", 0.5))
         import math
         if not who.strip() or not math.isfinite(ceiling) or not 0 < ceiling <= 500 or not math.isfinite(margin) or margin < 0:
@@ -81,11 +94,42 @@ def authorised_ceiling(path, command_ceiling):
         return command_ceiling, 0.0, {"file": path, "ignored": f"{type(exc).__name__}: {exc}"}
 
 
+def write_result(out, result):
+    """Write a verdict atomically, or emit it without a sidecar when stdout is requested.
+
+    The normal launcher always supplies a real record path.  ``-`` and
+    ``/dev/stdout`` are deliberately supported for read-only diagnostics: the
+    old ``out + '.tmp'`` path turned ``/dev/stdout`` into the unwritable
+    ``/dev/stdout.tmp`` and failed before printing a verdict.
+    """
+    rendered = json.dumps(result, indent=1)
+    if out in ("-", "/dev/stdout"):
+        print(rendered)
+        return
+    tmp = out + ".tmp"
+    with open(tmp, "w") as f:
+        f.write(rendered)
+        f.flush(); os.fsync(f.fileno())
+    os.replace(tmp, out)
+
+
 def main(argv, ceiling_file=None):
     out, ceiling, estimate, prefixes, queues = argv[0], float(argv[1]), float(argv[2]), tuple(argv[3].split(",")), argv[4:]
+    ceiling_file = ceiling_file or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "audit", "budget_ceiling.json")
+    # ``0`` is the queue launcher's explicit sentinel meaning "use the
+    # checked-in owner authorisation".  It is acceptable only when that file
+    # exists; without it every command ceiling must be finite and positive.
+    command_is_sentinel = ceiling == 0 and os.path.isfile(ceiling_file)
+    if (not command_is_sentinel and (not math.isfinite(ceiling) or not 0 < ceiling <= 500)):
+        # This validation must happen before an optional authorisation file is
+        # consulted; a malformed command-line ceiling must never be replaced by
+        # an accidental infinite allowance.
+        result = {"schema": "upb-budget-guard/1", "status": "FAILED", "reason": "invalid_command_ceiling",
+                  "ceiling_h_on_command": ceiling, "stage_estimate_h": estimate}
+        write_result(out, result)
+        return 4
     now = dt.datetime.now(dt.timezone.utc)
     command_ceiling = ceiling
-    ceiling_file = ceiling_file or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "audit", "budget_ceiling.json")
     ceiling, margin, authorisation = authorised_ceiling(ceiling_file, ceiling)
     used, per, unreadable = margin, {}, []
     stale, odd_all = {}, {}
@@ -112,19 +156,13 @@ def main(argv, ceiling_file=None):
             odd_all[qp] = odd
         used += h
     bad_authorisation = bool(authorisation) and "ceiling_h" not in authorisation      # the file exists and is not a valid authorisation
-    import math
     sane_estimate = math.isfinite(estimate) and estimate >= 0   # a negative or non-finite estimate would lower or disable the test
     # an entry that started, did not finish and is not RUNNING ran for an unknown time: refuse until a person resolves it
     ok = bool(queues) and not unreadable and not bad_authorisation and not odd_all and sane_estimate and used + estimate <= ceiling
     res = {"schema": "upb-budget-guard/1", "status": "COMPLETE" if ok else "FAILED", "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
            "ceiling_h": ceiling, "ceiling_h_on_command": command_ceiling, "authorisation": authorisation, "peer_margin_h": margin, "used_h": round(used, 3), "stage_estimate_h": estimate, "remaining_after_stage_h": round(ceiling - used - estimate, 3),
            "queues": per, "unreadable": unreadable, "stale_peer_snapshots_charged_h": stale, "started_without_finish": odd_all, "prefixes": list(prefixes)}
-    tmp = out + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump(res, f, indent=1)
-        f.flush(); os.fsync(f.fileno())
-    os.replace(tmp, out)
-    print(json.dumps(res, indent=1))
+    write_result(out, res)
     return 0 if ok else 4
 
 

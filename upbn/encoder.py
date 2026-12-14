@@ -38,6 +38,50 @@ class UnknownLanguage(ValueError):
     pass
 
 
+@dataclass(frozen=True)
+class _EncodedToken:
+    text: str
+    word_initial: bool
+    word_final: bool
+    word_index: int
+
+
+def _is_punctuation_segment(segment: str) -> bool:
+    if not segment:
+        return False
+    # A standalone boundary marker is not a phonetic segment.  Use the same
+    # parser as the feature schema rather than Unicode categories alone:
+    # stress/tone marks and punctuation+combining-mark tokens are valid
+    # non-phone tokens, while a real base or an unknown alphabetic symbol is
+    # never silently reclassified.
+    parsed = v3.parse(unicodedata.normalize("NFD", segment))
+    return not parsed.bases and not parsed.unknown and (parsed.punct or parsed.flags or parsed.tones or parsed.tone_marks)
+
+
+def _segment_tokens(text: str, cfg: v2.SegmenterConfig, phonetic_boundaries: bool) -> list[_EncodedToken]:
+    """Segment with an explicit, config-gated word-boundary policy.
+
+    The historical v2 module is immutable and remains the source for old
+    checkpoints.  New prosody arms use this wrapper so punctuation-only
+    segments cannot steal the phonetic word-final flag.
+    """
+    norm = v2.normalize_ipa(text, cfg)
+    out: list[_EncodedToken] = []
+    for word_index, raw_word in enumerate(norm.split()):
+        segs = v2.segment_word(raw_word, cfg)
+        if phonetic_boundaries:
+            phonetic = [i for i, seg in enumerate(segs) if not _is_punctuation_segment(seg)]
+            first = phonetic[0] if phonetic else None
+            last = phonetic[-1] if phonetic else None
+        else:
+            first = 0 if segs else None
+            last = len(segs) - 1 if segs else None
+        out.extend(_EncodedToken(seg, first is not None and i == first,
+                                 last is not None and i == last, word_index)
+                   for i, seg in enumerate(segs))
+    return out
+
+
 @dataclass
 class EncoderConfig:
     arm: str
@@ -54,6 +98,21 @@ class EncoderConfig:
     interaction_dropout: float = 0.3
     unk_dropout: float = 0.01
     stress: str = "attach"
+    keep_punctuation: bool = True
+    boundary_mode: str = "none"
+    # False preserves the historical phonetics_v2 token boundary policy.  Fresh
+    # prosody arms opt in explicitly so old releases remain byte-compatible.
+    phonetic_word_boundaries: bool = False
+
+    def __post_init__(self):
+        if self.arm not in ARMS:
+            raise ValueError(f"unknown arm {self.arm!r}; expected one of {ARMS}")
+        if self.boundary_mode not in ("none", "typed"):
+            raise ValueError(f"unknown boundary mode {self.boundary_mode!r}")
+        if self.boundary_mode == "typed" and not self.arm.startswith("hybrid_v3"):
+            raise ValueError("typed boundary mode is supported only by hybrid_v3 arms")
+        if self.boundary_mode == "typed" and not self.phonetic_word_boundaries:
+            raise ValueError("typed boundary mode requires phonetic_word_boundaries=True")
 
     def to_json(self) -> dict:
         return {"encoder_schema": ENCODER_SCHEMA, **self.__dict__}
@@ -66,7 +125,7 @@ class EncoderConfig:
 
     @property
     def segmenter(self) -> v2.SegmenterConfig:
-        return v2.SegmenterConfig(stress=self.stress, feature_version=2)
+        return v2.SegmenterConfig(stress=self.stress, feature_version=2, keep_punctuation=self.keep_punctuation)
 
 
 class ContextBlock(nn.Module):
@@ -110,8 +169,6 @@ def _strip_stress(seg: str) -> tuple[str, str]:
 class UPBEncoder(nn.Module):
     def __init__(self, cfg: EncoderConfig):
         super().__init__()
-        if cfg.arm not in ARMS:
-            raise ValueError(f"unknown arm {cfg.arm!r}; expected one of {ARMS}")
         self.cfg, self.arm = cfg, cfg.arm
         d = cfg.d_enc
         self.seg_to_id = {s: i + 2 for i, s in enumerate(cfg.atomic_vocab)}
@@ -127,13 +184,14 @@ class UPBEncoder(nn.Module):
         else:
             a, b = v3.LANES["modifier"]
             self.n_mod = b - a
-            self.additive = nn.Linear(v3.FEATURE_DIM - self.n_mod, d, bias=False)   # core + tone + state + unknown
+            self.feature_dim = v3.feature_dim(cfg.boundary_mode)
+            self.additive = nn.Linear(self.feature_dim - self.n_mod, d, bias=False)   # core + tone + state + unknown + boundaries
             self.modifier = nn.Parameter(torch.randn(self.n_mod, d) * 0.5)
             self.mod_gate = nn.Linear(d, self.n_mod)
             nn.init.zeros_(self.mod_gate.weight)
             nn.init.constant_(self.mod_gate.bias, 2.0)
             self.mod_scale = nn.Parameter(torch.tensor(1.0))
-            self.inter_in = nn.Linear(v3.FEATURE_DIM, cfg.interaction_rank)
+            self.inter_in = nn.Linear(self.feature_dim, cfg.interaction_rank)
             self.inter_out = nn.Linear(cfg.interaction_rank, d, bias=False)
             nn.init.zeros_(self.inter_out.weight)                                  # starts strictly additive
         self.front_norm = nn.LayerNorm(d, eps=1e-5)
@@ -147,20 +205,51 @@ class UPBEncoder(nn.Module):
 
     @classmethod
     def build_for_corpus(cls, arm: str, train_rows: list[dict], *, seed: int, **kw) -> "UPBEncoder":
-        seg_cfg = v2.SegmenterConfig(stress=kw.get("stress", "attach"), feature_version=2)
+        seg_cfg = v2.SegmenterConfig(stress=kw.get("stress", "attach"), feature_version=2,
+                                     keep_punctuation=kw.get("keep_punctuation", True))
         languages = sorted({str(r["language"]) for r in train_rows if r.get("language")})
         by_lang: dict[str, list[str]] = {lg: [] for lg in languages}
         vocab: set[str] = set()
         for r in train_rows:
             by_lang[str(r["language"])].append(r["ipa"])
-            for tok in v2.segment_utterance(r["ipa"], seg_cfg):
+            for tok in _segment_tokens(r["ipa"], seg_cfg, bool(kw.get("phonetic_word_boundaries", False))):
                 vocab.update((tok.text, v2.base_segment_key(tok.text)))
         shuffle = {}
         if arm == "hybrid_v3_shuffled":
             shuffle = v2.build_feature_derangement(sorted({v2.base_segment_key(s) for s in vocab}), seed=seed)
         cfg = EncoderConfig(arm=arm, languages=languages, atomic_vocab=sorted(vocab), shuffle_map=shuffle,
                             profiles={lg: v3.profile_from_rows(lg, by_lang[lg]) for lg in languages}, **kw)
-        return cls(cfg)
+        if cfg.boundary_mode != "typed":
+            return cls(cfg)
+
+        # A1 adds a fixed-width boundary lane, but must not change the random
+        # initialisation of the matched A0 portion.  Construct the typed arm,
+        # replay the same CPU RNG state for a base-width arm, then copy the
+        # shared parameters and zero only the newly introduced input columns.
+        # Restore the post-typed RNG state so the expansion is not an extra
+        # hidden source of run-to-run randomness.
+        before = torch.random.get_rng_state()
+        typed = cls(cfg)
+        after = torch.random.get_rng_state()
+        base_kwargs = dict(kw)
+        base_kwargs["boundary_mode"] = "none"
+        base_cfg = EncoderConfig(arm=arm, languages=languages, atomic_vocab=sorted(vocab), shuffle_map=shuffle,
+                                 profiles={lg: v3.profile_from_rows(lg, by_lang[lg]) for lg in languages}, **base_kwargs)
+        torch.random.set_rng_state(before)
+        base = cls(base_cfg)
+        torch.random.set_rng_state(after)
+        with torch.no_grad():
+            for name, source in base.named_parameters():
+                target = dict(typed.named_parameters())[name]
+                if target.shape == source.shape:
+                    target.copy_(source)
+                elif name in {"additive.weight", "inter_in.weight"} and target.shape[0] == source.shape[0] \
+                        and target.shape[1] > source.shape[1]:
+                    target.zero_()
+                    target[:, :source.shape[1]].copy_(source)
+                else:
+                    raise RuntimeError(f"typed/base initialisation shape mismatch for {name}: {source.shape} vs {target.shape}")
+        return typed
 
     def lang_id(self, language: str | None) -> int:
         return 0 if language is None else self.cfg.languages.index(language) + 1 if language in self.cfg.languages else -1
@@ -236,18 +325,46 @@ class UPBEncoder(nn.Module):
     # ------------------------------------------------------------------ featurisation
 
     def featurize_texts(self, texts: list[str], languages: list[str | None] | None = None,
-                        device: torch.device | None = None, unknown_language: str = "error") -> dict:
+                        device: torch.device | None = None, unknown_language: str = "error",
+                        boundary_events: list[list[str | None]] | None = None,
+                        boundary_known: list[list[bool]] | None = None) -> dict:
         dev = device if device is not None else self.out_gain.device
         languages = languages if languages is not None else [None] * len(texts)
-        toks = [v2.segment_utterance(t, self.cfg.segmenter) for t in texts]
+        norm_texts = [v2.normalize_ipa(t, self.cfg.segmenter) for t in texts]
+        toks = [_segment_tokens(t, self.cfg.segmenter, self.cfg.phonetic_word_boundaries) for t in norm_texts]
         B, L = len(texts), max(1, max(len(t) for t in toks))
-        dim = {"flat_v2": v2.FEATURE_DIM, "atomic_fixed": PROSODY_BITS}.get(self.arm, v3.FEATURE_DIM)
+        if boundary_events is not None and len(boundary_events) != B:
+            raise ValueError("boundary_events must have one word-event list per text")
+        if boundary_events is not None and self.cfg.boundary_mode == "none":
+            raise ValueError("boundary_events require boundary_mode='typed'")
+        if boundary_known is not None and self.cfg.boundary_mode == "none":
+            raise ValueError("boundary_known requires boundary_mode='typed'")
+        if self.cfg.boundary_mode == "typed":
+            if boundary_events is None:
+                raise ValueError("typed boundary mode requires boundary_events for every row")
+            if boundary_known is None or len(boundary_known) != B:
+                raise ValueError("typed boundary mode requires boundary_known for every row")
+            for text, events, known in zip(norm_texts, boundary_events, boundary_known):
+                if not isinstance(events, (list, tuple)) or len(events) != len(text.split()):
+                    raise ValueError("typed boundary_events must match the whitespace word count exactly")
+                if not isinstance(known, (list, tuple)) or len(known) != len(events):
+                    raise ValueError("typed boundary_known must match boundary_events exactly")
+                for event, is_known in zip(events, known):
+                    if event is not None and event not in v3.BOUNDARY_TYPES:
+                        raise ValueError(f"unknown typed boundary {event!r}")
+                    if not isinstance(is_known, bool):
+                        raise ValueError("typed boundary_known values must be bool")
+                    if event is not None and not is_known:
+                        raise ValueError("a typed boundary event must be marked known")
+        dim = {"flat_v2": v2.FEATURE_DIM, "atomic_fixed": PROSODY_BITS}.get(self.arm,
+                                                                            v3.feature_dim(self.cfg.boundary_mode))
         feats = torch.zeros(B, L, dim)
         seg_ids = torch.zeros(B, L, dtype=torch.long)
         mask = torch.zeros(B, L, dtype=torch.bool)
         lang_ids = torch.zeros(B, dtype=torch.long)
         stats = {"segments": 0, "atomic_fallback_base": 0, "atomic_unknown": 0, "unknown_symbol": 0,
-                 "unknown_language_rows": 0}
+                 "unknown_language_rows": 0, "boundary_events": 0, "boundary_known": 0,
+                 **{f"boundary_{x}": 0 for x in v3.BOUNDARY_TYPES}}
         for b, (tl, lg) in enumerate(zip(toks, languages)):
             lid = self.lang_id(lg)
             if lid < 0:
@@ -257,9 +374,23 @@ class UPBEncoder(nn.Module):
                 lid, lg = 0, None
             lang_ids[b] = lid
             profile = self.cfg.profiles.get(lg) if lg is not None else None
+            bound_words: set[int] = set()
             for i, tok in enumerate(tl):
                 mask[b, i] = True
                 stats["segments"] += 1
+                boundary_type = None
+                if self.arm.startswith("hybrid_v3") and self.cfg.boundary_mode == "typed":
+                    events = boundary_events[b]
+                    known = boundary_known[b]
+                    if tok.word_final:
+                        boundary_type = events[tok.word_index]
+                        boundary_is_known = known[tok.word_index]
+                        if boundary_type is not None:
+                            bound_words.add(tok.word_index)
+                            stats["boundary_events"] += 1
+                            stats[f"boundary_{boundary_type}"] += 1
+                        if boundary_is_known:
+                            stats["boundary_known"] += 1
                 marks, base = _strip_stress(tok.text)
                 if self.arm == "atomic_fixed":
                     sid = self.seg_to_id.get(tok.text)
@@ -277,9 +408,16 @@ class UPBEncoder(nn.Module):
                     text = tok.text
                     if self.arm == "hybrid_v3_shuffled":
                         text = marks + self.cfg.shuffle_map.get(base, base)
-                    vec = v3.segment_feature_vector(text, tok.word_initial, tok.word_final, profile=profile)
+                    vec = v3.segment_feature_vector(text, tok.word_initial, tok.word_final, profile=profile,
+                                                     boundary_type=boundary_type, boundary_mode=self.cfg.boundary_mode,
+                                                     boundary_known=boundary_is_known if self.cfg.boundary_mode == "typed" and tok.word_final else False)
                     stats["unknown_symbol"] += int(vec[v3.FEATURE_INDEX["unknown_symbol"]])
                     feats[b, i] = torch.tensor(vec)
+            if self.cfg.boundary_mode == "typed":
+                expected = {i for i, event in enumerate(boundary_events[b]) if event is not None}
+                if bound_words != expected:
+                    missing = sorted(expected - bound_words)
+                    raise ValueError(f"typed boundary event has no phonetic word-final token: {missing}")
         return {"features": feats.to(dev), "seg_ids": seg_ids.to(dev), "seg_mask": mask.to(dev),
                 "lengths": torch.tensor([len(t) for t in toks], dtype=torch.long, device=dev),
                 "lang_ids": lang_ids.to(dev), "stats": stats}
@@ -316,8 +454,11 @@ class UPBEncoder(nn.Module):
         return out / out.norm(dim=-1, keepdim=True).clamp_min(1e-6) * self.out_gain * m
 
     def encode_texts(self, texts: list[str], languages: list[str | None] | None = None,
-                     unknown_language: str = "error") -> tuple[torch.Tensor, torch.Tensor]:
-        pack = self.featurize_texts(texts, languages, unknown_language=unknown_language)
+                     unknown_language: str = "error",
+                     boundary_events: list[list[str | None]] | None = None,
+                     boundary_known: list[list[bool]] | None = None) -> tuple[torch.Tensor, torch.Tensor]:
+        pack = self.featurize_texts(texts, languages, unknown_language=unknown_language,
+                                    boundary_events=boundary_events, boundary_known=boundary_known)
         return self.forward(pack), pack["lengths"]
 
     def count_parameters(self) -> int:

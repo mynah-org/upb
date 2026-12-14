@@ -64,6 +64,75 @@ def test_mates_come_from_the_whole_pool():
     assert kept[0]["prompt_audio"] == "/d/b.wav" and skipped == {}
 
 
+def test_legacy_featurizer_is_not_passed_boundary_keyword_when_absent():
+    class Legacy:
+        def featurize_texts(self, texts, languages=None):
+            return (texts, languages)
+        def encode_texts(self, texts, languages=None):
+            return (texts, languages)
+
+    assert ev.featurize_for_generation(Legacy(), "a", "en") == (["a"], ["en"])
+    assert ev.encode_for_generation(Legacy(), "a", "en") == (["a"], ["en"])
+
+
+def test_typed_featurizer_forwards_events_and_known_state():
+    class Native:
+        def featurize_texts(self, texts, languages=None, boundary_events=None, boundary_known=None):
+            return {"texts": texts, "events": boundary_events, "known": boundary_known}
+        def encode_texts(self, texts, languages=None, boundary_events=None, boundary_known=None):
+            return (texts, boundary_events, boundary_known)
+
+    native = Native()
+    events, known = [None, "minor"], [True, True]
+    assert ev.featurize_for_generation(native, "a b", "en", events, known)["known"] == [known]
+    assert ev.encode_for_generation(native, "a b", "en", events, known)[2] == [known]
+
+
+def test_partial_boundary_arguments_fail_closed():
+    class Native:
+        def featurize_texts(self, *args, **kwargs):
+            raise AssertionError("must reject before calling the encoder")
+        def encode_texts(self, *args, **kwargs):
+            raise AssertionError("must reject before calling the encoder")
+
+    import pytest
+    with pytest.raises(ValueError, match="supplied together"):
+        ev.featurize_for_generation(Native(), "a", "en", [None], None)
+    with pytest.raises(ValueError, match="supplied together"):
+        ev.encode_for_generation(Native(), "a", "en", None, [False])
+
+
+def test_typed_panel_validation_fails_before_a_late_row_can_generate():
+    class Native:
+        def featurize_texts(self, texts, languages=None, boundary_events=None, boundary_known=None):
+            if boundary_events[0][1] == "bad":
+                raise ValueError("bad event")
+            return {"stats": {}}
+
+    rows = [{"filename": "ok", "ipa": "a b", "boundary_events": [None, "minor"],
+             "boundary_known": [True, True]},
+            {"filename": "late", "ipa": "a b", "boundary_events": None, "boundary_known": None}]
+    import pytest
+    with pytest.raises(ev.ContractViolation, match="late"):
+        ev.validate_typed_panel(Native(), rows)
+
+
+def test_typed_panel_rejects_empty_and_all_null_panels():
+    class Native:
+        def featurize_texts(self, texts, languages=None, boundary_events=None, boundary_known=None):
+            return {"stats": {}}
+
+    import pytest
+    with pytest.raises(ev.ContractViolation, match="no non-null"):
+        ev.validate_typed_panel(Native(), [])
+    with pytest.raises(ev.ContractViolation, match="no non-null"):
+        ev.validate_typed_panel(Native(), [{"filename": "a", "ipa": "a", "boundary_events": [None],
+                                           "boundary_known": [False]}])
+    with pytest.raises(ev.ContractViolation, match="empty IPA"):
+        ev.validate_typed_panel(Native(), [{"filename": "a", "ipa": None, "boundary_events": ["minor"],
+                                           "boundary_known": [True]}])
+
+
 # --- journalled resume and lane yield (2026-12-09: a readout was killed by its time limit while generating) ---
 
 def _journal(tmp_path, fp, entries):

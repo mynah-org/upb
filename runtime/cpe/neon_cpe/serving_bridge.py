@@ -48,6 +48,8 @@ def generate_with_cpe(
     n_steps: int = 1,
     max_frames: int = 375,
     seed: int = 11,
+    boundary_events: list[str | None] | None = None,
+    boundary_known: list[bool] | None = None,
 ) -> dict:
     """Free-running guided generation using `ContextualPhoneticEncoder` for the text prefix.
 
@@ -66,7 +68,15 @@ def generate_with_cpe(
         torch.cuda.manual_seed_all(int(seed))
 
     t0 = time.perf_counter()
-    t_emb_batch, t_lens = cpe.encode_texts([ipa], languages=[language])
+    if (boundary_events is None) != (boundary_known is None):
+        raise ValueError("boundary_events and boundary_known must be supplied together")
+    if boundary_events is None:
+        t_emb_batch, t_lens = cpe.encode_texts([ipa], languages=[language])
+    else:
+        # Native UPB encoders accept typed orthographic boundary metadata;
+        # legacy CPEs intentionally keep the old call contract.
+        t_emb_batch, t_lens = cpe.encode_texts([ipa], languages=[language], boundary_events=[boundary_events],
+                                               boundary_known=[boundary_known])
     cpe_ms = (time.perf_counter() - t0) * 1000.0
     n_seg = int(t_lens[0].item())
     t_emb = t_emb_batch[0, :n_seg].to(dev, dtype)

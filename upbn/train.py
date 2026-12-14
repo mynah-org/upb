@@ -92,6 +92,10 @@ def parse() -> argparse.Namespace:
     p.add_argument("--eval-seed", type=int, default=424242)
     p.add_argument("--max-seconds", type=float, default=20.0)
     p.add_argument("--prompt-seconds", type=float, default=5.0)
+    p.add_argument("--boundary-mode", choices=("none", "typed"), default="none")
+    p.add_argument("--phonetic-word-boundaries", action="store_true",
+                   help="put word-initial/final flags on phonetic segments, excluding punctuation-only tokens")
+    p.add_argument("--boundary-receipt", type=Path, default=None)
     p.add_argument("--max-train-rows", type=int, default=0)
     p.add_argument("--device", default="cuda")
     p.add_argument("--resume", type=Path, default=None)
@@ -106,6 +110,56 @@ def parse() -> argparse.Namespace:
 
 def filtered(rows: list[dict], languages: set[str]) -> list[dict]:
     return [r for r in rows if not languages or str(r.get("language")) in languages]
+
+
+def validate_boundary_receipt(path: Path, train_manifest: Path, dev_manifest: Path) -> dict:
+    """Validate the exact matched-manifest receipt before any audio or model work."""
+    try:
+        receipt = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        raise SystemExit(f"invalid boundary receipt {path}: {exc}") from exc
+    if not isinstance(receipt, dict) or receipt.get("schema") != "upb-prosody-manifest-receipt/3":
+        raise SystemExit(f"invalid boundary receipt schema in {path}")
+    if receipt.get("matched") is not True:
+        raise SystemExit("boundary receipt does not declare matched A0/A1 manifests")
+    rows = receipt.get("rows")
+    if not isinstance(rows, dict) or rows.get("excluded") != 0:
+        raise SystemExit("boundary receipt must declare zero excluded rows")
+    pairs = (("train", train_manifest, "train_a0_sha256", "train_a1_sha256"),
+             ("dev", dev_manifest, "dev_a0_sha256", "dev_a1_sha256"))
+    for label, manifest, a0_key, a1_key in pairs:
+        a0, a1 = receipt.get(a0_key), receipt.get(a1_key)
+        if not isinstance(a0, str) or a0 != a1:
+            raise SystemExit(f"boundary receipt has non-identical {label} A0/A1 hashes")
+        got = sha256(manifest)
+        if got != a0:
+            raise SystemExit(f"{label} manifest hash {got} does not match boundary receipt {a0}")
+    return receipt
+
+
+def attach_boundary_events(items: list[dict], raw: list[dict], label: str, *, required: bool) -> None:
+    """Re-attach metadata after legacy audio caching; do not trust helper key whitelists."""
+    by_key = {}
+    for r in raw:
+        key = (str(r.get("language")), str(r.get("filename")))
+        if key in by_key:
+            raise RuntimeError(f"{label} manifest has duplicate row key: {key}")
+        by_key[key] = r
+    for item in items:
+        key = (str(item.get("language")), str(item.get("filename")))
+        source = by_key.get(key)
+        if source is None:
+            raise RuntimeError(f"{label} cached row is absent from its manifest: {key}")
+        events = source.get("boundary_events")
+        known = source.get("boundary_known")
+        if required and not isinstance(events, list):
+            raise RuntimeError(f"{label} row {key} has no boundary_events after manifest read")
+        if required and (not isinstance(known, list) or len(known) != len(events)):
+            raise RuntimeError(f"{label} row {key} has no boundary_known after manifest read")
+        if events is not None:
+            item["boundary_events"] = list(events)
+        if known is not None:
+            item["boundary_known"] = list(known)
 
 
 def lr_factor(step: int, total: int, warmup: int, min_ratio: float, start: int = 0) -> float:
@@ -283,10 +337,23 @@ def main() -> int:
     a = parse()
     if a.resume and a.init_from:
         raise SystemExit("use at most one of --resume and --init-from")
+    if a.boundary_mode == "typed" and a.boundary_receipt is None:
+        raise SystemExit("typed boundary mode requires --boundary-receipt")
+    trim_env = os.environ.get("UPB_TRIM_SILENCE") or None
+    if a.boundary_receipt is not None and trim_env is not None:
+        raise SystemExit("UPB_TRIM_SILENCE must be unset for the prosody receipt-backed recipe")
+    if a.boundary_receipt is not None and not a.phonetic_word_boundaries:
+        raise SystemExit("receipt-backed prosody mode requires --phonetic-word-boundaries for both A0 and A1")
+    if a.boundary_receipt is not None and not a.boundary_receipt.is_file():
+        raise SystemExit(f"boundary receipt is not readable: {a.boundary_receipt}")
+    receipt = validate_boundary_receipt(a.boundary_receipt, a.train_manifest, a.dev_manifest) if a.boundary_receipt else None
+    receipt_sha = sha256(a.boundary_receipt) if a.boundary_receipt else None
+    if a.boundary_mode == "typed" and a.arm not in ("hybrid_v3", "hybrid_v3_shuffled"):
+        raise SystemExit("typed boundary mode requires a hybrid_v3 arm")
     device = torch.device(a.device)
+    if a.out.exists() and (not a.out.is_dir() or any(a.out.iterdir())) and not a.resume:
+        raise SystemExit(f"refusing to write into a non-empty run directory: {a.out}")
     a.out.mkdir(parents=True, exist_ok=True)
-    if (a.out / "results.json").exists() and not a.resume:
-        raise SystemExit(f"refusing to write into a finished run directory: {a.out}")
     langs = {x.strip() for x in a.languages.split(",") if x.strip()}
     host_langs = {x.strip() for x in a.host_languages.split(",") if x.strip()}
     last_step = min(a.steps, a.stop_at) if a.stop_at else a.steps
@@ -303,11 +370,12 @@ def main() -> int:
 
     model, mimi = make_model(a.model_dir, a.pocket_root, a.batch_size, device)
     model_sha, tok_sha = sha256(a.model_dir / "model.safetensors"), sha256(a.model_dir / "tokenizer.json")
+    train_sha, dev_sha = sha256(a.train_manifest), sha256(a.dev_manifest)
 
     train_raw = filtered(read_manifest(a.train_manifest, 0, []), langs)
     dev_raw = filtered(read_manifest(a.dev_manifest, 0, []), langs)
     host_raw = filtered(read_manifest(a.host_manifest, 0, []), host_langs) if a.host_manifest else []
-    seg_cfg = v2.SegmenterConfig(stress="attach", feature_version=2)
+    seg_cfg = v2.SegmenterConfig(stress="attach", feature_version=2, keep_punctuation=True)
     holdout = {v2.base_segment_key(v2.normalize_ipa(s.strip(), seg_cfg)) for s in a.holdout_segments.split(",") if s.strip()}
     removed_holdout = 0
     if holdout:
@@ -339,6 +407,46 @@ def main() -> int:
             raise SystemExit(f"{src} is not a {CHECKPOINT_SCHEMA} checkpoint")
         if ck["cpe_config"]["arm"] != a.arm:
             raise SystemExit(f"arm mismatch: checkpoint {ck['cpe_config']['arm']} vs --arm {a.arm}")
+        if ck["cpe_config"].get("boundary_mode", "none") != a.boundary_mode:
+            raise SystemExit("boundary mode mismatch between checkpoint and requested run")
+        if bool(ck["cpe_config"].get("phonetic_word_boundaries", False)) != a.phonetic_word_boundaries:
+            raise SystemExit("phonetic word-boundary policy mismatch between checkpoint and requested run")
+        prior = ck.get("config", {})
+        # A resume is an exact continuation.  An init-from is a deliberate
+        # fork: it must load the same tensor contract and foundation, but may
+        # choose a new receipt, manifest, seed or recipe.
+        if a.resume:
+            checks = {
+                "boundary_receipt_sha256": receipt_sha, "train_manifest_sha256": train_sha,
+                "dev_manifest_sha256": dev_sha, "model_sha256": model_sha,
+                "tokenizer_sha256": tok_sha, "sources": sources, "trim_silence_env": trim_env,
+                "seed": a.seed, "batch_size": a.batch_size, "accum": a.accum, "steps": a.steps,
+                "languages": sorted(langs), "max_seconds": a.max_seconds, "prompt_seconds": a.prompt_seconds,
+                "lr_backbone": a.lr_backbone, "lr_encoder": a.lr_encoder,
+                "flow_batch_multiplier": a.flow_batch_multiplier, "text_dropout": a.text_dropout,
+                "voice_dropout": a.voice_dropout, "lr_min_ratio": a.lr_min_ratio, "warmup": a.warmup,
+                "encoder_warmstart": a.encoder_warmstart, "weight_decay": a.weight_decay,
+                "clip": a.clip, "ema_decay": a.ema_decay, "eos_weight": a.eos_weight,
+                "eval_seed": a.eval_seed, "holdout": sorted(holdout), "max_train_rows": a.max_train_rows,
+                "recipe": a.recipe, "eval_every": a.eval_every, "save_every": a.save_every,
+                "rolling_every": a.rolling_every, "boundary_mode": a.boundary_mode,
+                "phonetic_word_boundaries": a.phonetic_word_boundaries,
+            }
+            for key, value in checks.items():
+                if prior.get(key) != value:
+                    raise SystemExit(f"{key} mismatch between checkpoint and requested run")
+        else:
+            for key, value in (("model_sha256", model_sha), ("tokenizer_sha256", tok_sha),
+                               ("boundary_mode", a.boundary_mode),
+                               ("phonetic_word_boundaries", a.phonetic_word_boundaries)):
+                # Historical checkpoints predate the optional prosody keys.
+                # Their absent values mean the immutable legacy contract, not
+                # a mismatch with a requested baseline fork.
+                fallback = {"boundary_mode": "none", "phonetic_word_boundaries": False}.get(key)
+                if prior.get(key, fallback) != value:
+                    raise SystemExit(f"{key} mismatch between checkpoint and requested fork")
+        if bool(ck["cpe_config"].get("keep_punctuation", True)) is not True:
+            raise SystemExit("checkpoint keep_punctuation policy is incompatible with the prosody contract")
         parent = {"path": str(src), "sha256": sha256(src), "step": int(ck["step"]), "mode": "resume" if a.resume else "fork"}
         enc = build_encoder(ck["cpe_config"], ck["cpe"]).to(device)
         model.load_state_dict(ck["model"], strict=True)
@@ -346,7 +454,9 @@ def main() -> int:
         target_norm = float(model.flow_lm.conditioner.embed.weight.detach().float().norm(dim=-1).median())
         enc = UPBEncoder.build_for_corpus(a.arm, train_raw, seed=a.seed, d_model=model.flow_lm.dim, d_enc=a.d_enc,
                                           target_norm=target_norm, lang_dropout=a.lang_dropout, lang_rank=a.lang_rank,
-                                          interaction_dropout=a.interaction_dropout).to(device)
+                                          interaction_dropout=a.interaction_dropout, boundary_mode=a.boundary_mode,
+                                          phonetic_word_boundaries=a.phonetic_word_boundaries,
+                                          keep_punctuation=True).to(device)
 
     from pocket_tts.data.audio_utils import convert_audio
     tokenizer = model.flow_lm.conditioner.tokenizer
@@ -355,16 +465,27 @@ def main() -> int:
     train_items, long_t = cache(train_raw)
     dev_items, long_d = cache(dev_raw)
     host_items, long_h = cache(host_raw)
-    feat_stats = {"segments": 0, "atomic_fallback_base": 0, "atomic_unknown": 0, "unknown_symbol": 0, "unknown_language_rows": 0}
+    attach_boundary_events(train_items, train_raw, "train", required=a.boundary_mode == "typed")
+    attach_boundary_events(dev_items, dev_raw, "dev", required=a.boundary_mode == "typed")
+    attach_boundary_events(host_items, host_raw, "host", required=a.boundary_mode == "typed")
+    split_feat_stats: dict[str, dict[str, int]] = {}
     for name, items in (("train", train_items), ("dev", dev_items), ("host", host_items)):
+        totals: dict[str, int] = {}
         for it in items:
+            kwargs = {}
+            if a.boundary_mode == "typed":
+                kwargs["boundary_events"] = [it.get("boundary_events")]
+                kwargs["boundary_known"] = [it.get("boundary_known")]
             pk = enc.featurize_texts([it["ipa"]], [it.get("language")], device=torch.device("cpu"),
-                                     unknown_language="error" if name == "train" else "null")
+                                     unknown_language="error" if name == "train" else "null", **kwargs)
             n = int(pk["lengths"][0])
             it["pack"] = {"features": pk["features"][0, :n], "seg_ids": pk["seg_ids"][0, :n], "lang_id": int(pk["lang_ids"][0])}
-            if name == "train":
-                for k in feat_stats:
-                    feat_stats[k] += pk["stats"][k]
+            for k, value in pk["stats"].items():
+                if isinstance(value, (int, float)):
+                    totals[k] = totals.get(k, 0) + int(value)
+        split_feat_stats[name] = totals
+    if a.boundary_mode == "typed" and split_feat_stats.get("train", {}).get("boundary_events", 0) <= 0:
+        raise RuntimeError("typed boundary training manifest contains no attached boundary events")
     if len(train_items) < a.batch_size:
         raise RuntimeError(f"insufficient train rows: {len(train_items)}")
 
@@ -404,11 +525,15 @@ def main() -> int:
         "feature_version": 3 if a.arm.startswith("hybrid_v3") else 2, "contract_revision": 2,
         "train_rows": len(train_items), "dev_rows": len(dev_items), "host_rows": len(host_items),
         "train_seconds": float(sum(float(r.get("duration") or 0) for r in train_items)),
-        "train_manifest_sha256": sha256(a.train_manifest), "dev_manifest_sha256": sha256(a.dev_manifest),
+        "train_manifest_sha256": train_sha, "dev_manifest_sha256": dev_sha,
+        "boundary_mode": a.boundary_mode, "boundary_receipt_sha256": sha256(a.boundary_receipt) if a.boundary_receipt else None,
+        "segmenter": enc.cfg.segmenter.to_json(),
         "removed_holdout_rows": removed_holdout, "holdout": sorted(holdout),
         "dropped": {"prompt_train": drop_pt, "prompt_dev": drop_pd, "prompt_host": drop_ph,
                     "long_train": long_t, "long_dev": long_d, "long_host": long_h},
-        "languages": sorted(langs), "featurization_train": feat_stats,
+        "languages": sorted(langs), "featurization_train": split_feat_stats.get("train", {}),
+        "featurization": split_feat_stats,
+        "trim_silence_env": trim_env,
         "rows_by_language": {lg: sum(str(r["language"]) == lg for r in train_items) for lg in sorted({str(r["language"]) for r in train_items})},
         "trainable_backbone_parameters": sum(p.numel() for p in backbone),
         "trainable_encoder_parameters": sum(p.numel() for p in encoder_params),

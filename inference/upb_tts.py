@@ -94,7 +94,9 @@ class UPBTTS:
 
     def synthesize(self, ipa: str, voice, language: str | None = None, *, cfg: float = DEFAULTS["cfg"], temp: float = DEFAULTS["temp"],
                    seed: int | None = DEFAULTS["seed"], max_frames: int = DEFAULTS["max_frames"], eos_threshold: float = DEFAULTS["eos_threshold"],
-                   eos_countdown: int = DEFAULTS["eos_countdown"], n_steps: int = 1, strict_ipa: bool = False):
+                   eos_countdown: int = DEFAULTS["eos_countdown"], n_steps: int = 1, strict_ipa: bool = False,
+                   boundary_events: list[str | None] | None = None,
+                   boundary_known: list[bool] | None = None):
         """-> (float32 waveform at self.sr, info). `language` must be one of self.languages or None (null language)."""
         import numpy as np
         import torch
@@ -105,6 +107,15 @@ class UPBTTS:
             raise ValueError("eos_countdown must be >= 0 (0 and 1 both stop at the first frame over the threshold, as the reference evaluator does) and max_frames >= 1")
         if language is not None and language not in self.languages:
             raise ValueError(f"language {language!r} is not one of {self.languages}; pass None for the null language")
+        boundary_mode = getattr(self.encoder.cfg, "boundary_mode", "none")
+        if boundary_mode == "typed" and boundary_events is None:
+            raise ValueError("typed release inference requires boundary_events")
+        if boundary_mode == "typed" and boundary_known is None:
+            raise ValueError("typed release inference requires boundary_known")
+        if boundary_mode == "none" and boundary_events is not None:
+            raise ValueError("boundary_events require a typed release")
+        if boundary_mode == "none" and boundary_known is not None:
+            raise ValueError("boundary_known requires a typed release")
         fl, mimi = self.flow, self.mimi
         decode = {"lsd": F.lsd_decode, "flow_matching": F.ot_decode, "drifting": F.drifting_decode, "pointwise": F.pointwise_decode}[fl.flow_type]
         dev, dtype = fl.bos_emb.device, fl.bos_emb.dtype
@@ -114,7 +125,11 @@ class UPBTTS:
                 torch.cuda.manual_seed_all(int(seed))
         t0 = time.perf_counter(); first_at = None
         with torch.no_grad():
-            pack = self.encoder.featurize_texts([ipa], [language])        # the two calls encode_texts makes, kept apart for the parser's counts
+            if boundary_events is None:
+                pack = self.encoder.featurize_texts([ipa], [language])
+            else:
+                pack = self.encoder.featurize_texts([ipa], [language], boundary_events=[boundary_events],
+                                                    boundary_known=[boundary_known])
             emb, lens = self.encoder.forward(pack), pack["lengths"]
             n_seg = int(lens[0]); unknown = int(pack["stats"].get("unknown_symbol", 0))
             if n_seg == 0:
@@ -254,6 +269,10 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--release", required=True); ap.add_argument("--foundation", required=True)
     ap.add_argument("--ipa", required=True); ap.add_argument("--language", default=None)
+    ap.add_argument("--boundary-events", default=None,
+                    help="JSON list with one null/minor/major/question/exclamation value per IPA word (typed releases)")
+    ap.add_argument("--boundary-known", default=None,
+                    help="JSON bool list aligned to --boundary-events; false means prosody is unannotated")
     ap.add_argument("--voice", required=True, help="reference recording (first 5 s are used)")
     ap.add_argument("--out", required=True)
     ap.add_argument("--device", default="auto", help="auto = cuda when available, else cpu"); ap.add_argument("--strict-ipa", action="store_true", help="refuse an IPA string with a symbol the parser does not know (default: generate and report the count)"); ap.add_argument("--dtype", default="float32", choices=("float32", "bfloat16"))
@@ -265,7 +284,17 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     import soundfile as sf
     tts = UPBTTS.load(a.release, a.foundation, device=a.device, dtype=a.dtype, verify=not a.no_verify)
-    wav, info = tts.synthesize(a.ipa, tts.voice(a.voice), a.language, cfg=a.cfg, temp=a.temp, seed=a.seed, max_frames=a.max_frames, eos_threshold=a.eos_threshold, strict_ipa=a.strict_ipa)
+    boundary_events = None if a.boundary_events is None else json.loads(a.boundary_events)
+    boundary_known = None if a.boundary_known is None else json.loads(a.boundary_known)
+    if getattr(tts.encoder.cfg, "boundary_mode", "none") == "typed" and boundary_events is None:
+        raise SystemExit("typed release requires --boundary-events JSON list")
+    if getattr(tts.encoder.cfg, "boundary_mode", "none") == "typed" and boundary_known is None:
+        raise SystemExit("typed release requires --boundary-known JSON list")
+    if boundary_events is not None and not isinstance(boundary_events, list):
+        raise SystemExit("--boundary-events must decode to a JSON list")
+    if boundary_known is not None and not isinstance(boundary_known, list):
+        raise SystemExit("--boundary-known must decode to a JSON list")
+    wav, info = tts.synthesize(a.ipa, tts.voice(a.voice), a.language, cfg=a.cfg, temp=a.temp, seed=a.seed, max_frames=a.max_frames, eos_threshold=a.eos_threshold, strict_ipa=a.strict_ipa, boundary_events=boundary_events, boundary_known=boundary_known)
     info["warnings"] = warnings_of(info, a.language)
     for w in info["warnings"]:
         print("warning: " + w, file=sys.stderr)
