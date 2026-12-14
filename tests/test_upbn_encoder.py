@@ -158,7 +158,7 @@ def test_typed_boundaries_are_distinct_and_reach_the_backbone():
     # their initial function.  Give the boundary lane a non-zero probe weight
     # here to test that the path is wired into the backbone.
     with torch.no_grad():
-        typed.additive.weight[:, -v3.BOUNDARY_DIM:] = 0.1
+        typed.additive.weight[:, -v3.BOUNDARY_DIM:] = torch.arange(1, v3.BOUNDARY_DIM + 1, dtype=torch.float32)
     minor = typed.featurize_texts(["a b"], ["en"], boundary_events=[[None, "minor"]], boundary_known=[[True, True]])
     major = typed.featurize_texts(["a b"], ["en"], boundary_events=[[None, "major"]], boundary_known=[[True, True]])
     i_minor = v3.FEATURE_DIM + v3.BOUNDARY_INDEX["boundary_minor"]
