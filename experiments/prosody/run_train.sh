@@ -14,18 +14,23 @@ test -s "$TRAIN"; test -s "$DEV"; test -s "$RECEIPT"
 export UPB_LEDGER="${UPB_LEDGER:-$UPB_REPO/reviews/20261214_prosody/AUDIT_LEDGER.json}"
 . "$UPB_REPO/standalone/guards.sh"
 STEPS=${UPB_PROSODY_STEPS:-8000}
-[[ "$STEPS" =~ ^[1-9][0-9]{0,8}$ ]] || { echo "invalid UPB_PROSODY_STEPS=$STEPS" >&2; exit 4; }
-upb_guard_gate "$RUN/guards" "$STEPS" "${UPB_GATE_STAGE:-PROSODY_A01}" || exit 4
-upb_need_free 60
+[[ "$STEPS" =~ ^[1-9][0-9]{0,8}$ ]] && (( STEPS <= 8000 )) || {
+  echo "invalid UPB_PROSODY_STEPS=$STEPS (expected 1..8000)" >&2; exit 4;
+}
+GATE_STAGE=${UPB_GATE_STAGE:-PROSODY_A01}
+RECIPE_STAGE=$GATE_STAGE
+(( STEPS < 8000 )) && RECIPE_STAGE="${GATE_STAGE}_SMOKE"
+upb_guard_gate "$RUN/guards" "$STEPS" "$GATE_STAGE" || exit 4
+upb_need_free 100
 upb_guard_budget "$RUN/guards" || exit 4
 mkdir -p "$RUN"
 H="$RUN/source_hashes.sha256"
 sha256sum "$UPB_REPO"/upbn/*.py "$UPB_REPO"/runtime/cpe/neon_cpe/*.py "$UPB_REPO"/runtime/cpe/bin/train_cpe_distill.py \
   "$TRAIN" "$DEV" "$RECEIPT" "$UPB_FOUNDATION/model.safetensors" "$UPB_FOUNDATION/tokenizer.json" > "$H"
 cat > "$RUN/recipe.txt" <<EOF
-stage PROSODY_A01
+stage $RECIPE_STAGE
 arm $ARM
-steps 8000
+steps $STEPS
 batch_size 8
 flow_batch_multiplier 1
 seed 20261214
@@ -36,7 +41,7 @@ EOF
 set +e
 "$UPB_PY" "$UPB_REPO/upbn/train.py" --arm "$ARM" --model-dir "$UPB_FOUNDATION" --pocket-root "$UPB_POCKET_ROOT" \
   --train-manifest "$TRAIN" --dev-manifest "$DEV" --languages en,it,hi,xh,yo,sw,cs --out "$RUN/train" \
-  --steps 8000 --batch-size 8 --accum 1 --flow-batch-multiplier 1 --text-dropout 0.2 --voice-dropout 0.2 \
+  --steps "$STEPS" --batch-size 8 --accum 1 --flow-batch-multiplier 1 --text-dropout 0.2 --voice-dropout 0.2 \
   --lr-backbone 1e-5 --lr-encoder 5e-4 --lr-min-ratio 1.0 --warmup 200 --weight-decay 0 --ema-decay 0.999 \
   --eos-weight 0.1 --eval-every 500 --save-every 250,500,1000,2000,4000,6000,8000 --rolling-every 250 \
   --seed 20261214 --eval-seed 424242 --max-seconds 20 --prompt-seconds 5 --device cuda \
