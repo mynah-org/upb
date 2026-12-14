@@ -1,0 +1,26 @@
+{
+ "schema": "upb-audit-ledger/1",
+ "subject": "UPB prosody Stage 0 and matched A0/A1 implementation gate",
+ "sources": {
+  "Neon High implementation review": "NEON_CODE_FINAL.md"
+ },
+ "final_revision": {
+  "sources_digest": "c34c5e5549b9127a29d3961394ab6013baf5ffde8db7e694dc8265c5acc06acf",
+  "sources_file": "prosody_sources_20261214.sha256",
+  "repo_commit": "506c7dacc07de6c142d0cbe188b370d49f4b283a"
+ },
+ "revisions": {
+  "prosody-506c7da": {
+   "sources_digest": "c34c5e5549b9127a29d3961394ab6013baf5ffde8db7e694dc8265c5acc06acf",
+   "sources_file": "prosody_sources_20261214.sha256",
+   "repo_commit": "506c7dacc07de6c142d0cbe188b370d49f4b283a"
+  }
+ },
+ "stage_revision": {"PROSODY_A01": "prosody-506c7da"},
+ "stages": ["PROSODY_A01"],
+ "stage_includes": {},
+ "stage_evidence": {},
+ "evidence_by_worker": {},
+ "evidence": {},
+ "findings": []
+}
