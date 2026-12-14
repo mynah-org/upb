@@ -58,7 +58,7 @@ Averaged weights, all languages (n = 273 at guidance 1, 309 at guidance 2):
 | capped renders (of 404) | — | 51 | 23 |
 
 Per language at guidance 2 the span ratio is 0.76 (sw, yo), 0.89 (cs, hi), 0.94 (en), 0.97 (xh); at guidance 1 it
-is 0.97 to 1.22. Raw weights: 1.012 at guidance 1, 0.886 at guidance 2. The same picture holds on the separate
+is 0.97 to 1.22 for the same six languages. Raw weights: 1.012 at guidance 1, 0.886 at guidance 2. The same picture holds on the separate
 stop-forensics panel at guidance 2 (n = 130: span 0.883, rate 13.24 against 11.27, pauses per item 0.12 against
 0.36, total duration ratio 1.003).
 
@@ -219,8 +219,8 @@ Costs are indicative. "Panel" = the 202-row held-out panel, 2 seeds. Generation 
 needs a queue entry and the owner's consent to the allowance.
 
 **P0. Make the instrument trustworthy (no GPU).** Re-run 2.1 with a calibrated estimator from the measurement
-toolkit, add an F0 and energy range, include the reader rows by decoding their recordings. Control: real against
-real of another seed-independent decode must give ratio 1. Falsifies this review if the guidance-2 span ratio is
+toolkit, add an F0 and energy range, include the reader rows by decoding their recordings. Control: the real
+recordings passed through the codec and back must give a ratio of 1 against themselves. Falsifies this review if the guidance-2 span ratio is
 0.97 or more under a calibrated instrument.
 
 **P1. Stop traces (no GPU).** The stored `eos_traces.jsonl` of the same renders: lag between the energy end of
