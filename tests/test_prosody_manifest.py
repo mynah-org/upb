@@ -282,3 +282,35 @@ def test_g1_sidecar_rejects_ipa_or_duration_mismatch(tmp_path):
     pool_path.write_text(json.dumps(row) + "\n" + pool_path.read_text().splitlines()[1] + "\n")
     with pytest.raises(sidecar.ContractError, match="duration mismatch"):
         sidecar.build_sidecar(pool_path, source_path)
+
+
+def test_g1_sidecar_rejects_no_split_duration_mismatch(tmp_path):
+    pool_path, source_path = _sidecar_fixture(tmp_path)
+    rows = [json.loads(line) for line in pool_path.read_text().splitlines()]
+    rows[1]["duration"] = 99.0
+    pool_path.write_text("\n".join(json.dumps(row) for row in rows) + "\n")
+    with pytest.raises(sidecar.ContractError, match="no-split duration mismatch"):
+        sidecar.build_sidecar(pool_path, source_path)
+
+
+def test_g1_sidecar_preserves_annotation_state_reasons():
+    source = {"words": [{"word": "a"}, {"word": "b"}]}
+    state, reason, events, known, count, has_punct = sidecar._boundary_metadata(
+        {**source, "transcript_orig": "uno due"}, 0, ["a", "b"]
+    )
+    assert (state, reason, events, known, count, has_punct) == (
+        "unannotated", "no_punctuation_in_orthography", [None, None], [False, False], 2, False
+    )
+    state, reason, *_ = sidecar._boundary_metadata(
+        {**source, "transcript_orig": "uno, due extra."}, 0, ["a", "b"]
+    )
+    assert (state, reason) == ("unannotated", "token_count_mismatch")
+    state, reason, *_ = sidecar._boundary_metadata(
+        {**source, "transcript_orig": "well-known due."}, 0, ["a", "b"]
+    )
+    assert (state, reason) == ("unannotated", "ambiguous_orthographic_token")
+    state, reason, events, known, *_ = sidecar._boundary_metadata(
+        {**source, "transcript_orig": "uno, due."}, 0, ["a", "b"]
+    )
+    assert state == "annotated" and reason == "positionally_aligned_transcript_orig"
+    assert events == ["minor", "major"] and known == [True, True]

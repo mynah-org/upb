@@ -1,12 +1,48 @@
 # G1 metadata recovery audit
 
-Status: **PROVISIONAL; not a training receipt and not a GO for A0/A1**.
+Status: **historical audit retained; its conservative 10,417-row annotation figure is SUPERSEDED for exact
+source-lineage recovery, while its boundary-label cautions remain active**. The receipt-backed result below is
+not a GO for A0/A1 training.
 
 Read-only audit performed on 2026-12-14 from the standalone G1 pool, both DGX
 workers, the historical UPB pool builder, and the current prosody builder. No
 audio, checkpoint, source manifest, or worker checkout was modified.
 
 ## Decision summary
+
+### Reconciliation after the exact source join (2026-12-14)
+
+Fable's exact-source report is retained as the detailed lineage audit in
+`reviews/20261214_prosody/G1_EXACT_SOURCE_JOIN.md`. I independently re-ran its decisive checks and then ran the
+committed builder `experiments/prosody/build_g1_sidecar.py` (commit `b295beb`) on `dgx2`, under the worker CPU
+runner, with the pinned pool/source hashes and audio checks enabled:
+
+- `G1-original` remains the unchanged 11,412-row `r9pool7s/train.jsonl`, SHA-256
+  `44005561dfa26b2499104ba1debf17d3dd7bcfa3acb89827cdb945002e86bd09`.
+- The exact `pilot_xhsn/data_N/train_ipa.jsonl` join succeeds for 11,412/11,412 rows: IPA, source word timing
+  sequence, target suffix, source duration, source/target audio and transcript provenance all pass. The 400
+  no-split Italian rows pass their own duration and word-sequence checks; they are not a fallback or exclusion.
+- The historical 464-row dev file also joins 464/464 with zero IPA/word/duration/path failures. It remains the
+  historical 23-language dev input; no new split was invented.
+- Two clean train builds are byte-identical: sidecar SHA-256 `ffc45c66e1297ca7cd04fba08a8b37121433cd8a9bf038f18f03f83b7eb92153`,
+  receipt SHA-256 `003a4a43038f5da72f0756da730574eccd5d36f8dc56eac00dd2bb4649cf0d03`. Two clean dev builds are
+  byte-identical as well: sidecar `352147906c3f9a1feae38c048811c9041b3b0090fb8282a70bd189fa324c92d4`, receipt
+  `acc44f3b3ce9722d31ca402acd02eed5746b33403411fcccf22b53fdf25e9bff`.
+- `G1-recovered` is therefore **VERIFIED for exact row/source recovery and deterministic metadata sidecar
+  reconstruction**: 11,412/11,412 rows, with the original pool untouched. The sidecar has 7,536 `annotated`
+  and 3,876 `unannotated` train rows. `unannotated` means unknown or unsafe orthographic boundary state, never
+  verified absence of a boundary and never a reason to remove the row.
+- The previous 995 exclusions are not data loss. They were the result of the wrong source labelling revision
+  plus a conservative annotation parser that rejected ambiguous/token-mismatch rows. The old detailed counts
+  remain historical evidence of that parser's policy; they are not the membership of `G1-recovered`.
+- The secondary copy of `data_N/train_ipa.jsonl` was staged on `dgx` without overwriting an existing file and
+  verified against the source hash. The original source remains on `dgx2`; the copy is a recovery safeguard,
+  not a new dataset identity.
+
+The result does **not** verify upstream download revisions/licences, the identity of the originally executed
+pre-pool conversion script, or the existence of punctuation that was already absent from stored orthography.
+Those remain provenance/research questions. `G1-enhanced` is reserved for a future derived pool and is not part
+of this recovery.
 
 The original seven-language G1 train pool is present, identical on both DGX
 workers, and can be preserved byte-for-byte. The conservative cross-worker

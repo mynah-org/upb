@@ -26,15 +26,18 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   proposal is `reviews/20261214_prosody/PROPOSAL.md`, estimated at 4.4 GPU-hours including readout and a small
   Stage-0 allowance. No G1 checkpoint was modified and no training is authorised; owner GO remains required.
 
-- **G1 metadata recovery**: the original seven-language train pool is present and hash-identical on both DGX
-  workers (`44005561…`), with 11,412 rows / 22.2547203 h. A read-only cross-worker audit found 10,417 rows /
-  19.839789 h provisionally joinable without changing pool IPA; all seven languages remain represented. The
-  historical configured dev is the unchanged 464-row / 23-language MLS23 file (`5c1523ee…`), whose seven-language
-  projection is 142 rows and is not a dedicated prosody dev set. Full details are in
-  `reviews/20261214_prosody/G1_METADATA_RECOVERY.md`. Neon High independently returned **NO_GO** for authoritative
-  A0/A1 on this recovery: the current typed lane has no explicit `boundary_known` state, and duration/split/base-
-  phone join checks are not yet receipt-backed. No GPU work or new upload started; the next action is the reviewed
-  CPU/provenance/schema work, not a reduced anchor by assumption.
+- **G1 metadata recovery**: `G1-original` is immutable and hash-identical on both DGX workers
+  (`44005561dfa26b2499104ba1debf17d3dd7bcfa3acb89827cdb945002e86bd09`), with 11,412 rows / 22.2547203 h.
+  The committed exact-join builder (`b295beb`) independently reconstructs all 11,412 rows from
+  `pilot_xhsn/data_N/train_ipa.jsonl`, including the 400 no-split Italian rows, and passes two byte-identical
+  CPU rebuilds. The sidecar is `ffc45c66…` with 7,536 `annotated` and 3,876 `unannotated` rows; unannotated is
+  unknown boundary state, never a no-boundary label. The unchanged historical 464-row / 23-language dev file
+  (`5c1523ee…`) also passes two identical sidecar rebuilds (`35214790…`). `G1-recovered` is VERIFIED for exact
+  row/source recovery and deterministic metadata reconstruction; `G1-enhanced` remains future work. Details and
+  the superseded conservative audit are in `reviews/20261214_prosody/G1_METADATA_RECOVERY.md` and the exact join
+  report. Neon High's implementation review is satisfied for this CPU-only sidecar, but A0/A1 training remains
+  **NO_GO**: schema/encoder/trainer/evaluator still need a reviewed `boundary_known`/sidecar contract and worker
+  torch validation. No training or new upload started.
 
 - **Release reproducibility**: a permanent Reproducibility Pack requirement is now recorded in `PLAN.md`,
   `docs/RELEASE_POLICY.md` and `docs/RELEASE_PROCESS.md`. It is a future release gate; it caused no upload in this
