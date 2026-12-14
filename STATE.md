@@ -1,6 +1,6 @@
 # UPB state — the single operational source (state, budget, checklist; nothing else)
 
-Last rewritten: 2026-12-14 (M2b, context-geometry and corrected dose readouts consolidated). **What this file holds**: the live state table, the budget rule, the day's
+Last rewritten: 2026-12-14 (three-level evidence split, E1 timing exploration, completion calibration and listening packs). **What this file holds**: the live state table, the budget rule, the day's
 incident, the cumulative checklist of open work, the owner's pending decisions. **What it does not**: the science
 (`PLAN.md`: hypotheses, evidence, decision trees), the established results (`FINDINGS.md`), the rules of each
 experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/PINS.md`). Earlier snapshots of this
@@ -19,6 +19,18 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   composition verdict is accepted. The descriptive T table is INCONCLUSIVE because `lg` breaks the floor rule and
   the prompts are not a controlled cross-speaker test. Neon High rejected two attempted class evaluators before execution;
   the findings are in `reviews/20261214_generation/NEON_ZS1_READOUT_REVIEW.md`. C-mod remains base-token-only, not modifier evidence.
+- **Evidence levels are explicit** in `docs/EVIDENCE_LEVELS.md`: exploration, confirmation, and publishable/release
+  quality are cumulative claim levels. Exploration may use small existing-audio panels with hashes and an explicit
+  `EXPLORATORY` label; it is not forced through the tier-3 release contract.
+- **Exploration workstream**: Neon-proposed M1–M5 mechanisms and P1/P2 training candidates are recorded in
+  `reviews/20261214_generation/NEON_RESEARCH_PROPOSALS.md`; no training is authorised. E1 was re-run from a Neon-
+  reviewed script on PXZS2–4: the fixed-centre after-zˤ centroid shift (about −1,186 Hz) reduces to about −98 Hz at
+  the target centre and −59 Hz at symmetric local peaks, supporting a timing/window hypothesis without proving cause.
+  The paired free-PER screen finds no hybrid advantage over FLAT. ZS1 and dose listening packs are worker-local.
+- **Validation workstream**: 98 pure tests pass. On 20 real French rows, completion calibration separates complete from
+  cut-30 but tolerant completion accepts wrong-final and exact completion accepts babble-tail; this is not VAD evidence.
+  The ZS1 four-way/twin evaluator remains HELD because the legacy free-CTC JSON strips modifiers; Neon rejected a new
+  preflight before execution. Geodesic/G-ctl remain HELD. Details are in `reviews/20261214_generation/`.
 - **Dose**: the corrected CPU readout is `PROVISIONAL_ACOUSTIC_ONLY`. PXZS2–4 are complete after recovering their
   M100 probe exports; the PXZS1 dose token export is absent, but its 2k checkpoint and base generation are present.
   zˤ changes monotonically with dose, but the plain-z negative control also moves at every strength; the full audit
@@ -33,11 +45,12 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Training**: none launched or promoted. The next training proposal remains held pending a valid C-core/causal
   readout; no additional budget was requested.
 
-## LIVE NIGHT CHECK — 2026-12-14 02:09 UTC
+## LIVE NIGHT CHECK — 2026-12-14 06:28 UTC
 
 - `dgx`: `spark-950f`, aarch64, 744 GB free, GB10 0%; queue has no PENDING/RUNNING entries; keeper healthy.
 - `dgx2`: `edgexpert-944a`, aarch64, 865 GB free, GB10 0%; queue has no PENDING/RUNNING entries; keeper idle with no
-  admissible entry. No analysis processes remain.
+  admissible entry. No E1/calibration/listening-pack/paired-readout process remains; pre-existing tmux sessions were
+  left untouched.
 - Budget guard on both workers: `used_h=111.24`, `stage_estimate_h=0`, `remaining_after_stage_h=68.76` against the
   cumulative hard cap 180 h (soft cap 140 h). The repaired ZS1 generation block consumed approximately 0.99
   GPU-hours before the CPU-only work; all subsequent night work used 0 GPU-hours through `cpu.sh`.

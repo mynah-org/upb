@@ -6,6 +6,7 @@
 | `architecture.md` | you touch the encoder, the feature schema or the checkpoint format |
 | `training.md` | you prepare or read a training / acquisition run |
 | `evaluation.md` | you read or build a measurement (probes, gates, STIT, calibration) |
+| `EVIDENCE_LEVELS.md` | you decide whether work is exploratory, confirmatory, or publishable/release-quality |
 | `testing.md` | you run tests, validate code on real checkpoints or reproduce a readout |
 | `dgx.md` | you touch the lab machines: queues, budget, recovery, storage |
 | `reproducibility.md` | you need checkpoint genealogy, provenance, pinned revisions, what is not in git |
