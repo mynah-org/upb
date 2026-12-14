@@ -1,0 +1,81 @@
+# Prosody, duration and stopping
+
+Status: new UPB research line, opened 2026-12-14. This line is separate from Track C segmental compositionality and
+does not alter the G1 checkpoint. It can share the M2b stopping and completion evidence, but it has its own questions,
+controls and promotion criteria.
+
+## The three evidence levels
+
+1. **Exploration**: existing G1 audio, STIT energy estimates, a small listening pack and hypotheses. Useful for finding
+   mechanisms; not a model-quality claim and not a release gate by itself.
+2. **Confirmation**: preregistered matched inference panels, calibrated completion and pause measures, negative
+   controls, and blinded human or validated recogniser judgments. This is required before changing a training recipe.
+3. **Publishable**: an independent review, reproducible receipts, held-out speakers/languages and a release-quality
+   stopping/prosody contract. This is required for a public claim about prosody or reliable completeness.
+
+An energy boundary is never called VAD ground truth. An uncalibrated ASR or phone recogniser is not a transcript oracle.
+
+## Current observations
+
+- The owner's informal listening of the 2026-12-13 G1 pack (n=1) found generally good intelligibility and phonetic
+  realisation, but faster speech than the references, insufficient internal pauses and reduced emphasis. This is a
+  human observation, not a scored naturalness or prosody result.
+- Punctuation-split creates artificial multi-second pauses and is excluded from the public demo. It remains only in the
+  worker-local diagnostic pack; it is not a model capability.
+- G1's training contract has no IPA punctuation in the 11,412-row pool. The default input is IPA, so punctuation,
+  clause boundaries and phrase-final timing are not currently represented as a learned target.
+- The stopping panel reports 10/188 cap hits for EMA on the parent-language panel, seed-tied stop frames, and five
+  likely short normal stops. These are generation observations; the energy-based tail and premature-end labels are not
+  calibrated completeness ground truth. The 20-row completion calibration accepts some wrong-final and babble-tail
+  controls, so it cannot yet gate G1.
+- The release pack's STIT scan separates total duration, estimated effective speech duration, internal pauses and
+  estimated final silence. The fields are explicitly `_est`; ASR, recognised IPA, WER, CER and phonetic error are not
+  promoted from this pack.
+
+## Competing hypotheses
+
+These are hypotheses, not findings:
+
+- **H1 — missing boundary representation:** removing punctuation and prosodic boundaries from the text contract removes
+  the information needed for phrase-final lengthening, resets and pauses.
+- **H2 — continuation/prompt bias:** `self_prompt` continuation training and a prompt with a different speaking rate
+  bias the backbone toward a fast, flat continuation rather than an utterance-initial prosodic plan.
+- **H3 — target preprocessing:** trimming or mid-sentence target cuts remove natural internal pauses or weaken final
+  duration supervision.
+- **H4 — decoder/EMA variance compression:** guidance and EMA may improve segment clarity while shrinking duration,
+  pitch and energy variation toward a faster mode.
+- **H5 — weak text-to-EOS coupling:** seed-tied stop frames indicate that stopping is partly a generation prior rather
+  than a stable function of the input length, increasing both rushed speech and cap/early-stop risk.
+
+## Cheap discriminating work before training
+
+1. Audit the existing training receipts for punctuation, internal silence and target cuts; compare the 21 complete
+   reference rows against G1 default renders using the same definitions of total duration, estimated active span,
+   internal pauses and final silence. Use a human audit for the small set of possible early cuts.
+2. At fixed IPA and seed, swap slower/faster **consented** prompts and compare native-language references with the two
+   CC0 cross-lingual prompts. A duration shift that follows the prompt supports H2; a stable fast mode supports H1/H3/H4/H5.
+3. On a small balanced panel, render the same G1 export at guidance 1.0, 1.5 and 2.0 and compare EMA with the already
+   available raw weights. This is exploratory listening only; no threshold is re-tuned after seeing the table.
+4. Build a length-stratified completion fixture (short, medium, long, near-cap) with human labels and deliberate cut,
+   wrong-final and babble-tail negatives. Use it to calibrate a reusable STIT completion contract before any G2 gate.
+
+## Training direction held for owner GO
+
+The current candidate is a plain Track S data-contract intervention, not a new inference workaround:
+
+- preserve punctuation/boundary information and stress/tone marks in a versioned, receipt-backed input contract;
+- preserve natural internal pauses and audit/disable unintended target trimming;
+- add complete multi-clause targets and, where available, same-speaker cross-utterance prompts rather than only the
+  deterministic first-half continuation;
+- compare against the plain G1-style objective with the same parent, recipe, seeds and budget before adding a loss,
+  module or adapter;
+- require calibrated long-sentence completeness, pause/duration measures, human tempo/prosody judgments, the ordinary
+  calibrated phonetic panel and Track C re-tests.
+
+No training, fine-tuning, checkpoint modification or budget increase is authorised by this document.
+
+## Independent review
+
+Neon High's read-only review and the prompt are recorded in `reviews/20261214_release/NEON_PROSODY_REVIEW.md`. It agrees
+that the immediate discriminating tests are prompt-rate swaps, guidance/raw-vs-EMA probes and a human-labelled
+length-stratified completion fixture; it does not promote any of H1–H5 to a finding.

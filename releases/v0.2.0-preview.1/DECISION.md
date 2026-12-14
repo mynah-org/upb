@@ -104,3 +104,28 @@ Decided 13 December: weights CC BY 4.0, code MIT, the original stop configuratio
    has listened yet: this is a condition, not a courtesy.
 2. **Approve — or not — the upload of exactly the 39 files of section 6** (`SHA256SUMS` `4d844c2b…569e`) under the
    tag `v0.2.0-preview.1`. Nothing is uploaded before.
+
+## 8. Refreshed listening pack and release state (14 December 2026)
+
+The owner's feedback on the 13 December pack was incorporated without changing the G1 checkpoint: punctuation-split
+is excluded from the main demo; the default path remains the release path; and the faster, under-paused delivery is
+recorded as a limitation and as the separate prosody/duration research line. The refreshed pack is a
+**PREPUBLISH CANDIDATE**, not a publication.
+
+The worker builder `tools/release/build_g1_public_listening_pack.py` selected 12 rows and 24 default renders from
+the available OSS references and wrote the following immutable artifact before owner review:
+
+`UPB_G1_public_listening_pack_20261214.zip` — SHA-256
+`399c65532de4567690e32728b2bbe3d4be61ed4f90e5c9544cce666ba5c75e1b`.
+
+Automated checks passed: ZIP integrity; no `private/real` or punctuation-split files; all 72 HTML audio references
+resolve; all renders stop by EOS; manifest hashes match; and the 24 HF-style sample WAVs plus two CC0 prompts were
+prepared separately. STIT fields are explicitly estimates. ASR, recognised IPA, WER, CER and phonetic error are not
+reported because no validated cell was established for this pack. Two Swahili source texts remain `NOT AVAILABLE`;
+one retained Xhosa reference carries an automated weak-level warning because no stronger local alternative was
+available.
+
+The available source material did not establish a language-tagged, consented native prompt set. Therefore native
+voice prompts are not claimed or silently substituted with corpus speakers: the two shipped prompts remain a
+separate cross-lingual CC0-donor section. The pack, exact refreshed staging hashes and any HF upload still require
+the owner's listening and explicit approval. No upload was performed.

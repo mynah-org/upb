@@ -48,3 +48,17 @@ the held-out panel: 6 FLEURS, 2 Multilingual LibriSpeech, 3 Common Voice — `re
 OPEN before publication: **the owner's choice of the weights' licence** (the earlier releases of the line and the
 foundation are CC BY 4.0) and the `LICENSE` file that goes with it in the upload directory.
 NOT DONE, stated: a lookup of the Common Voice and Multilingual LibriSpeech rows in those corpora's own metadata.
+
+## Refreshed owner-review listening pack (2026-12-14)
+
+The owner-review artifact `UPB_G1_public_listening_pack_20261214.zip` is not an HF upload and is kept separate
+from the model's `samples/` directory. It contains 12 selected real-reference rows (8 FLEURS, 2 Multilingual
+LibriSpeech, 2 Common Voice 17) and 24 default renders, with source IDs and hashes in its manifest. The source
+recordings are copied losslessly for the listening comparison under the corpus terms above; the pack does not
+claim that a corpus licence is consent to clone a speaker.
+
+The two prompts in the pack and in `samples/voices/` are the two `voice-donations` recordings from
+`kyutai/tts-voices`, recorded as CC0 donations. They are used as cross-lingual demonstration prompts; their
+language nativeness is not established by the available metadata. No FLEURS, Common Voice or Multilingual
+LibriSpeech speaker recording is used as a public cloning prompt. A native, language-tagged, consented prompt set
+was not verified, so it is an explicit limitation rather than an implied property of this release.

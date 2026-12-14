@@ -9,6 +9,20 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 ## ACTIVE SCIENTIFIC READOUT — 2026-12-14
 
+- **G1 release workstream**: the refreshed public listening candidate is worker-local at
+  `v0.2.0-preview.1-public-listening-20261214` (12 selected sentences, 24 default renders, 2 CC0 donor prompts,
+  ZIP sha256 `399c65532de4567690e32728b2bbe3d4be61ed4f90e5c9544cce666ba5c75e1b`). It has no `private/` files and no
+  punctuation-split audio; HTML paths and ZIP integrity pass. FLEURS/MLS/Common Voice references are copied
+  losslessly with attribution metadata. The quality screen rejects clipped/very weak prompts; one Xhosa reference is
+  kept only with an INVESTIGATE warning. Corpus recordings are never used as public voice prompts because dataset
+  redistribution is not a voice-cloning consent record. The two CC0 donors are therefore shown in a separate
+  cross-lingual section. Owner listening of this exact refreshed pack and approval of its exact staging hashes remain
+  open; nothing was uploaded.
+- **Prosody/duration line**: `docs/PROSODY_AND_DURATION.md` records the new three-level evidence ladder, the observed
+  faster/under-paused G1 behaviour, competing preprocessing/representation/prompt/decoder/EOS hypotheses, and the
+  cheap discriminating probes. No G1 checkpoint was modified and no training is authorised. Neon High's independent
+  proposal is in `reviews/20261214_release/NEON_PROSODY_REVIEW.md`.
+
 - **M2b** is MEASURED and consolidated as described below. The old M2 verdict is INVALID/SUPERSEDED; no model-level
   stopping claim is promoted.
 - **Repaired ZS1 generation**: all three `SA-zs1r-*` entries on `dgx` are generation-audited `VERIFIED`. The three

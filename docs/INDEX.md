@@ -24,6 +24,7 @@
 | `ACQUISITION_PLAYBOOK.md`, `EOS_PLAYBOOK.md`, `DONOR_ATLAS.md` | procedure for an acquisition, a stopping problem, donor choice |
 | `IDEA_INVENTORY.md` | which ideas were tested, rejected, invalidated or never run (with the reason) |
 | `STIT_CAPABILITY_MATRIX.md` | which measurement exists for which contrast and how well it is calibrated |
+| `PROSODY_AND_DURATION.md` | pauses, boundaries, duration, tempo, stress, completeness and EOS research line |
 | `provenance/` | manifests of what stays outside git |
 | `history/` | earlier long-form state, plans, findings log and handoffs (records; do not rewrite) |
 

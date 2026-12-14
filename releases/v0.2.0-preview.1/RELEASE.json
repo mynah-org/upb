@@ -4,7 +4,7 @@
  "generation": "G1",
  "class": "experimental preview",
  "status": "CANDIDATE — NOT PUBLISHED: reviewed twice on 2026-12-13 (reviews/20261213_release/); waits for the owner's listening, licence choice and approval of the exact files (DECISION.md)",
- "prepared": "2026-12-12, completed 2026-12-13",
+ "prepared": "2026-12-12, refreshed 2026-12-14",
  "hub_repository": "pocket-tts-upb (proposed: own directory; default branch not moved)",
  "research_anchor": {
   "name": "W2-HYBRID",
@@ -92,7 +92,7 @@
  "capability_matrix": "docs/MODEL_CAPABILITY.md",
  "regression_results": "docs/MODEL_CAPABILITY.md section 2 (against the real-speech floor) and section 4.1 (matched panel against Mixed23 and generation 0, 2026-12-12: not worse on it, cs, en, sw; hi, xh, yo, rw uncalibrated; stopping worse on yo)",
  "blocking_before_publication": [
-  "the owner's listening of the samples and of the five suspected incomplete generations (listening pack)",
+  "the owner's listening of the exact refreshed public listening pack; the five suspected incomplete generations remain a separate worker-local diagnostic",
   "clean-environment install and inference smoke recorded",
   "the owner's explicit approval of the exact files (SHA256SUMS of the last staging run)"
  ],
@@ -129,12 +129,27 @@
   "yo: 7 of 24 generations at the cap",
   "hi, xh, yo not judged by the recogniser (real-speech floor above 0.30)",
   "no listening score, no speaker-similarity score, nothing longer than 19 s",
-  "the optional end trim of the loader is a level rule that was not validated"
+  "the optional end trim of the loader is a level rule that was not validated",
+  "owner listening reports faster speech, insufficient pauses and reduced emphasis relative to the references; prosody is not a release capability",
+  "long-sentence completeness has not received a human-labelled length-stratified audit",
+  "the refreshed listening pack retains one Xhosa reference with an automated weak-level warning because no stronger local candidate was available"
  ],
  "samples": {
-  "where": "samples/ (22 files, SAMPLES.json)",
+  "where": "samples/ (24 audio renders, SAMPLES.json)",
   "voices": "kyutai/tts-voices voice donations (CC0)",
   "generated_by": "inference/upb_tts.py from the export, CPU float32, seed 11, default settings"
+ },
+ "public_listening_pack": {
+  "status": "PREPUBLISH CANDIDATE — owner review required; not uploaded",
+  "artifact": "UPB_G1_public_listening_pack_20261214.zip",
+  "sha256": "399c65532de4567690e32728b2bbe3d4be61ed4f90e5c9544cce666ba5c75e1b",
+  "rows": 12,
+  "rendered_audio": 24,
+  "voice_prompts": 2,
+  "main_demo": "default renders only; punctuation-split, private references and corpus-speaker prompts excluded",
+  "measurement_policy": "STIT level and speech-bound outputs are labelled estimates; ASR, recognised IPA, WER, CER and phonetic error are NOT MEASURED",
+  "builder": "tools/release/build_g1_public_listening_pack.py",
+  "review_record": "reviews/20261214_release/NEON_PROSODY_REVIEW.md"
  },
  "closed_2026_12_13": [
   "row check of every FLEURS language (7,621 rows, train split) and identification of all 11,412 rows",

@@ -7,15 +7,17 @@ tags: [ipa, phonetic, experimental]
 ---
 # UPB G1 — experimental preview `v0.2.0-preview.1` (release candidate; not published until the owner approves the exact files)
 
-> Prepared 2026-12-12, revised 2026-12-13 after two independent reviews. Each number below says which file and
+> Prepared 2026-12-12, revised 2026-12-14 after two independent reviews and the owner's informal listening. Each number below says which file and
 > which code it was measured with; they are not all the same run. What was not measured is listed.
 
 ## Limitations first
 - **Experimental research preview.** Not production-ready. It does NOT demonstrate universal or compositional
   phonetics: in our experiments a sound held out of training is marked but its base consonant is not reliably kept,
   and a new place of articulation is not composed. Those experiments use separate checkpoints, not this one.
-- **No human listening score exists.** Every quality statement here is an automatic phone recogniser's. Listen to
-  `samples/` before relying on anything.
+- **No formal human listening score exists.** The owner informally listened to the 2026-12-13 candidate pack (n=1):
+  default speech was generally intelligible, while the model was faster than the references with too little pausing
+  and emphasis. This is a limitation observation, not a naturalness score. Listen to the refreshed pack before relying
+  on the samples.
 - **What the automatic evaluation cannot tell.** A phone recogniser's error rate does not measure naturalness,
   prosody, voice similarity or artefacts; it was trained on real speech and can read synthetic speech more easily
   than real speech (an error below the floor is not "better than human"); it is one model, on 12 sentences per
@@ -43,7 +45,7 @@ tags: [ipa, phonetic, experimental]
   - In 5 of the 178 (three sentences) the audible speech is much shorter than the text implies: probably
     incomplete speech. Not listened to.
   - `--trim-end` (or `trim_end(wav, sr)`) cuts the non-speech after the last audible sound: a plain level rule,
-    off by default, **not validated** on soft endings or noisy tails. The 22 samples are NOT trimmed (0.9-3.4 s
+    off by default, **not validated** on soft endings or noisy tails. The 24 public sample renders are NOT trimmed (0.9-3.4 s
     of trailing non-speech, mean 2.1 s).
   - A lower stop threshold is not a fix: replayed offline on the same generations, −2 leaves 4 at the cap with 3
     of 188 predicted early stops; −4 none at the cap but about 7 % cut short.
@@ -55,6 +57,9 @@ tags: [ipa, phonetic, experimental]
 - Utterances longer than about 19 s were never generated (240-frame cap).
 - **Not measured**: naturalness, speaker similarity of the cloned voice, language-specific contrasts (tone,
   clicks, Czech ř, voicing), batching, streaming, any device but the two named under "Inference".
+- **Prosody and completeness line**: punctuation, phrase boundaries, pause timing, stress, duration and tempo are not
+  validated capabilities of G1. The public candidate documents the faster/under-paused behaviour; punctuation-split is
+  not part of the main demo. Long-sentence completeness still needs a human-labelled length-stratified audit.
 - A language code is part of the input: pass one of the seven. Without one the null language row is used (not
   evaluated; the command line warns).
 - Voice cloning needs the explicit, lawful consent of the speaker. See "Prohibited use".
@@ -135,16 +140,21 @@ sample: `--device cpu`, float32, seed 11, the defaults, the voice prompt beside 
 only with the same package versions and CPU type.
 Speed, incidental: one GB10 GPU, float32, one utterance at a time (voice encoding and loading excluded): 0.17 ×
 real time, 24 ms to the first generated frame (not a streaming latency), 1.56 GiB peak GPU memory, 1.1 s to
-load. The 22 samples on 8 threads of the same machine's Arm CPU: 19-44 s for 4-11 s of audio.
+load. The 24 sample renders on 8 threads of the same machine's Arm CPU: 19-44 s for 4-11 s of audio.
 
 ## Samples
-`samples/audio/`: 22 files — 2 sentences each for cs, en, it, sw and 1 each for hi, xh, yo (not judged by the
-recogniser: listen), each in two voices; `samples/voices/`: the two voice prompts; `samples/SAMPLES.json`: texts,
-settings, hashes. The voices are two recordings donated for speech synthesis (`kyutai/tts-voices`, voice
-donations, CC0), not speakers of the training corpora. The sentences are 11 rows of the held-out test panel:
-6 from FLEURS (CC BY 4.0), 2 from Multilingual LibriSpeech (CC BY 4.0), 3 from Common Voice 17 (CC0). Generated
-by the loader on CPU, seed 11, default settings. Unselected: the sentences nearest to five seconds, not the best
-takes; untrimmed.
+`samples/audio/`: 24 files — 1 sentence for cs and xh, and 2 each for en, hi, it, sw and yo, each rendered with
+both consented CC0 donor prompts; `samples/voices/`: the two cross-lingual prompts; `samples/SAMPLES.json`:
+texts, settings and hashes. The voices are donated for speech synthesis (`kyutai/tts-voices`, voice donations,
+CC0), not speakers of the training corpora, and their language nativeness is **NOT VERIFIED**. The refreshed
+owner-review listening pack is separate from this HF sample directory: it includes 12 selected real-reference rows
+and their metadata, but is not uploaded as model content. The rows are 8 FLEURS (CC BY 4.0), 2 Multilingual
+LibriSpeech (CC BY 4.0) and 2 Common Voice 17 (CC0). Two Swahili source transcriptions are unavailable in the
+local metadata and are labelled `NOT AVAILABLE`; they are not silently reconstructed. Punctuation-split renders,
+private references and corpus-speaker voice prompts are not in the main demo. All renders are generated by the
+loader on CPU, float32, seed 11, default settings, and are untrimmed. STIT prompt/level/speech-bound fields in the
+listening pack are **estimates**, not calibrated VAD or ground truth. ASR, recognised IPA, WER, CER and phonetic
+error are **NOT MEASURED** for this release pack; no recogniser metric is presented as truth.
 
 ## Prohibited use
 The foundation's terms apply to this derivative: use must comply with applicable law and must not involve voice
