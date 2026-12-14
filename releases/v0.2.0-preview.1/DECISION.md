@@ -118,7 +118,7 @@ the available OSS references and wrote the following immutable artifact before o
 `UPB_G1_public_listening_pack_20261214.zip` — SHA-256
 `399c65532de4567690e32728b2bbe3d4be61ed4f90e5c9544cce666ba5c75e1b`.
 
-Automated checks passed: ZIP integrity; no `private/real` or punctuation-split files; all 72 HTML audio references
+Automated checks passed: ZIP integrity; no `private/real` or punctuation-split files; all 36 HTML audio references
 resolve; all renders stop by EOS; manifest hashes match; and the 24 HF-style sample WAVs plus two CC0 prompts were
 prepared separately. STIT fields are explicitly estimates. ASR, recognised IPA, WER, CER and phonetic error are not
 reported because no validated cell was established for this pack. Two Swahili source texts remain `NOT AVAILABLE`;
