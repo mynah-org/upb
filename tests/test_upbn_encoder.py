@@ -229,6 +229,13 @@ def test_typed_batch_keeps_each_row_boundary_metadata_separate():
     assert pack["features"][0, -1, i_major] == 0 and pack["features"][1, -1, i_major] == 1
 
 
+def test_typed_known_boundary_on_punctuation_only_word_fails_closed():
+    typed = UPBEncoder.build_for_corpus("hybrid_v3", ROWS, seed=7, d_model=64, d_enc=32, lang_rank=4,
+                                        boundary_mode="typed", phonetic_word_boundaries=True).eval()
+    with pytest.raises(ValueError, match="known boundary"):
+        typed.featurize_texts(["a ,"], ["en"], boundary_events=[[None, None]], boundary_known=[[True, True]])
+
+
 def test_trailing_punctuation_keeps_word_final_on_the_phone():
     # Historical v2 is immutable: its punctuation token remains word-final.
     toks = v3.v2.segment_utterance("a,", v3.v2.SegmenterConfig(feature_version=2))

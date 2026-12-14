@@ -94,9 +94,9 @@ def _validate_metadata(row: dict[str, Any], meta: dict[str, Any], index: int) ->
             raise ValueError(f"row {index}: annotated sidecar has no known boundary positions")
         if any(event is not None and not value for event, value in zip(events, known)):
             raise ValueError(f"row {index}: boundary event is not marked known")
-        for event, word in zip(events, normalized_words):
-            if event is not None and not _has_phonetic_token(word):
-                raise ValueError(f"row {index}: boundary event has no phonetic word-final token")
+        for event, is_known, word in zip(events, known, normalized_words):
+            if is_known and not _has_phonetic_token(word):
+                raise ValueError(f"row {index}: known boundary has no phonetic word-final token")
 
 
 def verify_sidecar_receipt(pool_path: Path, sidecar_path: Path, receipt_path: Path) -> dict[str, Any]:

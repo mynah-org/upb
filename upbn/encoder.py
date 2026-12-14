@@ -375,6 +375,7 @@ class UPBEncoder(nn.Module):
             lang_ids[b] = lid
             profile = self.cfg.profiles.get(lg) if lg is not None else None
             bound_words: set[int] = set()
+            known_words: set[int] = set()
             for i, tok in enumerate(tl):
                 mask[b, i] = True
                 stats["segments"] += 1
@@ -385,6 +386,8 @@ class UPBEncoder(nn.Module):
                     if tok.word_final:
                         boundary_type = events[tok.word_index]
                         boundary_is_known = known[tok.word_index]
+                        if boundary_is_known:
+                            known_words.add(tok.word_index)
                         if boundary_type is not None:
                             bound_words.add(tok.word_index)
                             stats["boundary_events"] += 1
@@ -418,6 +421,10 @@ class UPBEncoder(nn.Module):
                 if bound_words != expected:
                     missing = sorted(expected - bound_words)
                     raise ValueError(f"typed boundary event has no phonetic word-final token: {missing}")
+                expected_known = {i for i, is_known in enumerate(boundary_known[b]) if is_known}
+                if known_words != expected_known:
+                    missing = sorted(expected_known - known_words)
+                    raise ValueError(f"typed known boundary has no phonetic word-final token: {missing}")
         return {"features": feats.to(dev), "seg_ids": seg_ids.to(dev), "seg_mask": mask.to(dev),
                 "lengths": torch.tensor([len(t) for t in toks], dtype=torch.long, device=dev),
                 "lang_ids": lang_ids.to(dev), "stats": stats}
