@@ -9,22 +9,25 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 ## ACTIVE SCIENTIFIC READOUT — 2026-12-14
 
-- **Prosody A0/A1 execution update — 17:50 UTC**: Neon final implementation review returned `GO` for the bounded
-  smoke. Both 10-step worker smokes passed on the final launcher (`506c7da`): A0 on DGX and A1 on DGX2, with
-  11,412 matched train rows, identical effective row distributions, step-0 dev-loss parity to about 1e-10, and
-  A1 boundary events/known counts 11,807/97,588. The dependent A1 generation-only readout also passed the typed
-  contract and generation parity (`max_abs_latent_diff=0.0`) on the seven-language panel; this remains execution
-  evidence, not a scientific claim. Full A0/A1 training is now RUNNING in the owner-authorised block on the two
-  workers (`SA-PROSODY-A0-FULL-R1-3870183`, `SA-PROSODY-A1-FULL-R1-3870183`), 8,000 steps each, estimated
-  1.90 GPU-h per arm. The gate is bound to source revision `3870183`; expected checkpoint ETA is approximately
-  two hours, followed by matched readout. Details and hashes: `reviews/20261214_prosody/SMOKE_RESULT_20261214.md`.
+- **Prosody A0/A1 milestone — 21:50 UTC**: the owner-authorised 8,000-step A0/A1 runs and raw/EMA matched
+  readouts completed PASS on the two workers. Both arms use the same 11,412-row train population, 142-row dev
+  population and 127-row matched panel. The preregistered raw counterfactual shows a typed-boundary waveform/timing
+  response on 78 event-bearing rows and 48/48 bit-identical no-event controls; the CPU follow-up finds 11 longer,
+  11 shorter and 56 unchanged event-row durations. This is **exploration only**: no calibrated pause, phonetic,
+  ASR or human-listening confirmation; A1 is not promoted over G1-original. Neon High's independent disposition is
+  in `reviews/20261214_prosody/NEON_MILESTONE_REVIEW.md`. The three-level readout is
+  `reviews/20261214_prosody/MILESTONE_READOUT_20261214.md`.
+- **Prosody artifacts — 21:50 UTC**: the offline worker-local listening pack has 17 deterministic samples and 119
+  verified audio players, with named G1/A0/A1 EMA variants, blind A/B reveal and an explicit held G1.1 section.
+  ZIP: `dgx:~/upb-runtime/exp/prosody/UPB_PROSODY_MILESTONE_PACK_20261214.zip`, SHA-256
+  `acb259f67773b8ccfe0440982f993bc733213820bf733b70e14e67bc9c2042ec`. Technical and short orientation PDFs are
+  local under `output/pdf/`; no upload or release change was made.
 
-- **Recovery execution check — 12:03 UTC**: both standalone queues have no PENDING/RUNNING entries; keepers report
-  `idle: no admissible entry`; both GB10 GPUs are at 0% utilization. `dgx` has 741 GB free and `dgx2` 865 GB
-  free. The exact sidecar CPU rebuilds completed on `dgx2` through `fable-upb-staging/cpu.sh`; no GPU-hours were
-  consumed. Pre-existing legacy queue-worker/night-keeper processes remain untouched and are not an active
-  standalone UPB training job. The last recorded budget total remains 111.24 GPU-h consumed, with hard ceiling
-  180 and soft ceiling 140; this session added 0 GPU-h.
+- **Worker state after milestone — 20:51 UTC**: both standalone queues have no PENDING/RUNNING entries and both
+  GB10 GPUs are at 0% utilization. Current free disk is `dgx` 686 GB and `dgx2` 793 GB. The active standalone
+  keepers remain healthy; pre-existing legacy queue-worker/night-keeper processes remain untouched and are not
+  active standalone UPB jobs. The budget guard reports `used_h=115.004`, `stage_estimate_h=0`, `remaining=64.996`
+  against the hard ceiling 180 GPU-h and soft ceiling 140 GPU-h. No new training was launched after A0/A1.
 
 - **Permanent Dataset Reproducibility Contract**: formalized in commit `1910c8b`, with
   `docs/reproducibility.md` as the single detailed specification and short binding pointers in the agent, plan,
@@ -164,15 +167,15 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Training**: none launched or promoted. The next training proposal remains held pending a valid C-core/causal
   readout; no additional budget was requested.
 
-## LIVE NIGHT CHECK — 2026-12-14 16:06 UTC
+## LIVE NIGHT CHECK — 2026-12-14 20:51 UTC
 
-- `dgx`: `spark-950f`, aarch64, 741 GB free, GB10 0%; standalone and pinned `campaign_*.json` queues have no
+- `dgx`: `spark-950f`, aarch64, 686 GB free, GB10 0%; standalone and pinned `campaign_*.json` queues have no
   PENDING/RUNNING entries; keeper healthy.
-- `dgx2`: `edgexpert-944a`, aarch64, 851 GB free, GB10 0%; standalone and pinned campaign queues have no
+- `dgx2`: `edgexpert-944a`, aarch64, 793 GB free, GB10 0%; standalone and pinned campaign queues have no
   PENDING/RUNNING entries; keeper idle with no admissible entry. No research process remains; pre-existing tmux
   sessions and legacy persistent queue files were left untouched. Legacy queue files contain historical PENDING
   records but are not attached to the active pinned queues.
-- Budget guard on both workers: `used_h=111.24`, `stage_estimate_h=0`, `remaining_after_stage_h=68.76` against the
+- Budget guard on both workers: `used_h=115.004`, `stage_estimate_h=0`, `remaining_after_stage_h=64.996` against the
   cumulative hard cap 180 h (soft cap 140 h). The repaired ZS1 generation block consumed approximately 0.99
   GPU-hours before the CPU-only work; all subsequent night work used 0 GPU-hours through `cpu.sh`.
 - `qstat.py` is readable only through `python3` on the workers (direct execution returned Permission denied); this is

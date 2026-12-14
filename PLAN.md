@@ -19,6 +19,17 @@ receipt, integrity checks and deterministic rebuild. `G1-original`, `G1-recovere
 separate identities. This is a data-authority gate, not permission to alter historical evidence or upload without
 the owner's approval.
 
+**Prosody milestone update (2026-12-14; exploratory, Neon reviewed).** The authorised A0/A1 pair completed on
+the matched 11,412-row population and a 127-row panel. A1's typed-boundary tensor is functionally active in the
+preregistered raw counterfactual (78 event-bearing rows change; 48/48 no-event controls are bit-identical), but
+the duration response is heterogeneous and removing events makes event-bearing outputs longer on average. EMA
+readouts reduce caps but do not establish pause semantics: STIT is an energy heuristic with non-common abstention
+denominators, not calibrated VAD, ASR or human evidence. Therefore this is **exploration only**; A0/A1 remain
+immutable research checkpoints and G1-original remains the anchor. Before any new training, the plan prioritises
+calibrated/paired evaluation and blinded listening of saved EMA audio, an EMA shifted-position/type-swap/unknown-
+boundary counterfactual suite, and CPU/provenance closure of the 612 unsafe plus 2 alignment-failure MIT rows.
+Details: `reviews/20261214_prosody/MILESTONE_READOUT_20261214.md` and the Neon review beside it.
+
 ## 0. The problem that may not be replaced (owner, 13 December 2026 — this section governs every other section, every branch table and every agent)
 **The scientific objective of UPB**: ONE universal backbone that learns SHARED, CONTROLLABLE and COMPOSITIONAL
 phonetic representations from a SMALL number of languages chosen for phonetic representativeness, and that
