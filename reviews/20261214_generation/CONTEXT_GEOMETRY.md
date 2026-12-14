@@ -48,11 +48,12 @@ post-encoder Euclidean changes from the plain pair, not phonetic measures.
 | PYZS2 | 0.821 | 0.928 | 1.081 | 0.108 | 0.090 | 0.099 |
 
 The target post displacement at scale 1.0 is approximately 0.47–0.52 in
-PX/PY, while the largest adjacent-token displacement is approximately
-0.055–0.075 (about 9–15% of the target displacement); two-token leakage is
-about 0.03–0.05 and three-token leakage about 0.002–0.005. Scale 1.25 raises
-the target angle by about 0.108–0.127 rad and raises neighbour leakage in the
-same local pattern. No locality or parity failure occurred.
+PX/PY. The tabulated maximum adjacent-token displacement is 0.080–0.110 at
+scale 1.0 and 0.089–0.122 at scale 1.25, about 15–23% and 17–26% of that
+target range. Two-token leakage is about 0.03–0.05 and three-token leakage
+about 0.002–0.005. Scale 1.25 raises the target angle by about 0.108–0.127
+rad and raises neighbour leakage in the same local pattern. No locality or
+parity failure occurred.
 
 ## Scientific reading
 

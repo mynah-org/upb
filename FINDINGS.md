@@ -34,10 +34,11 @@ All three repaired generation entries were independently audited `VERIFIED` on
 the same 464-row, 23-language panel with 928 records per arm. The earlier
 source-hash failure was an evaluator defect and is superseded. The existing
 free-CTC readout is `PARTIAL` (15/23 language floors pass). Its descriptive T
-rule is exploratory GOOD for the two unseen all-S languages in all three arms,
-with unseen-minus-trained median gaps of -0.037 (H), -0.047 (H2) and -0.032
-(flat); these small values have no paired intervals or twin false-alarm control.
-No C-core composition or C-mod acquisition claim is valid. Evidence:
+gaps are -0.037 (H), -0.047 (H2) and -0.032 (flat), but the `lg` floor is
+broken, generated error below the real error is not success, and the prompts
+are not a controlled cross-speaker test. The T result is therefore
+INCONCLUSIVE, with no paired intervals or twin false-alarm control. No C-core
+composition or C-mod acquisition claim is valid. Evidence:
 `reviews/20261214_generation/RESULTS.md` and
 `reviews/20261214_generation/NEON_ZS1_READOUT_REVIEW.md`.
 
@@ -47,11 +48,15 @@ On the existing C1 audio, with M000-anchored windows, PXZS2–4 show a
 directional zˤ consonant-centroid shift at strength 1.5 of -3276, -3210 and
 -3450 Hz; z shifts -683, -1238 and -766 Hz, and ðˤ shifts -1056, -959 and
 -1200 Hz. The PXZS1 dose-specific token export is absent, but its checkpoint
-and base generation exist. This supports a dose-sensitive direction with
-high-dose host entanglement, but not identity, codec validity or
-compositionality; the export lacks calibrated decode symbols. Evidence:
+and base generation exist. This establishes a dose-sensitive acoustic
+direction under the current M000-anchored instrument, but the plain-z negative
+control also moves at every strength. Host entanglement is therefore
+INCONCLUSIVE; identity, codec validity and compositionality are not
+established, and the export lacks calibrated decode symbols. Evidence:
 `~/upb-runtime/audit/research_cpu_20261214/dose_cpu_fixed_m000_v3.json` on
-worker 2 and `reviews/20261214_generation/RESULTS.md`.
+worker 2, its SHA-256 and the full negative-control audit are recorded in
+`reviews/20261214_generation/DOSE_AUDIT.md` and
+`reviews/20261214_generation/RESULTS.md`.
 
 ## MEASURED / PROVISIONAL — context-aware encoder geometry (2026-12-14)
 
@@ -59,8 +64,9 @@ On 12 exact singleton-zˤ full-utterance rows per checkpoint, the Neon-reviewed
 CPU probe passed strict EMA, target-only feature, and scale-1 forward parity
 checks for PXZS1–4 and PYZS1–2. Post-encoder target angles were 0.777–0.927
 rad at modifier scale 1.0 and 0.884–1.053 rad at 1.25. The 1.0→1.25 angle
-increase was 0.108–0.127 rad. Context leakage was bounded and local: adjacent
-token displacement was roughly 9–15% of target displacement, with smaller
+increase was 0.108–0.127 rad. Context leakage was bounded and local: the
+tabulated maximum adjacent-token displacement was roughly 15–23% of target
+displacement at scale 1.0 (17–26% at 1.25), with smaller
 two- and three-token effects. This is a representation-geometry finding only;
 it does not establish acoustic identity, backbone entanglement, twin false
 alarms or compositionality. The exact scope and worker artifact hashes are in
@@ -239,8 +245,9 @@ Everything here comes from existing weights, texts and audio; no training was ru
 **CORRECTED OR WITHDRAWN the same night**: "the averaged weights lag by 1,000 steps" (the decay is ramped: `upbn/train.py`); "q tested composition" — to be read precisely: where q was HELD OUT (the earlier core-lane test recorded as NEGATIVE below) the uvular place had no trained host at all, so that test was extrapolation to an untrained feature VALUE, not composition of trained values; where q was TRAINED (the Kabyle arms) it was supervised, and its low count there comes from a recogniser that is fragile on generated audio. Neither is evidence about composition; "block C1's sˤ counts" (invalid probe); "the cliff proves the non-sibilant confound" (the dominant-host alternative is open); symbol coverage and a single leverage number as selection criteria; the first stop-forensics verdict (`reviews/20261214_measures/EVALUATION.md`).
 
 ## What "validated" means today (do not overstate)
-VALIDATED: modifier MARKING of held-out emphatic sibilants by the hybrid design (three seeds, two parents for zˤ),
-with a causal account of the mark. Marking is NOT a realised phoneme: with the base required, one seed of three is
+VALIDATED (scope-limited): modifier MARKING of held-out zˤ by the hybrid design (three seeds, two parents),
+as an observed marking signal. The sˤ counts are not validated because the probe fails its real-speech calibration.
+Marking is NOT a realised phoneme: with the base required, one seed of three is
 at the flat arm's level. NOT validated: complete phoneme realisation (the base consonant degrades above
 the trained modifier strength and is not z in the joint holdout), composition in the core lane, retention after a
 second acquisition, stopping after a continuation, access from other voices. No checkpoint holds two acquired
