@@ -121,12 +121,14 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 - **Training**: none launched or promoted. The next training proposal remains held pending a valid C-core/causal
   readout; no additional budget was requested.
 
-## LIVE NIGHT CHECK — 2026-12-14 08:18 UTC
+## LIVE NIGHT CHECK — 2026-12-14 16:06 UTC
 
-- `dgx`: `spark-950f`, aarch64, 741 GB free, GB10 0%; queue has no PENDING/RUNNING entries; keeper healthy.
-- `dgx2`: `edgexpert-944a`, aarch64, 865 GB free, GB10 0%; queue has no PENDING/RUNNING entries; keeper idle with no
-  admissible entry. No E1/calibration/listening-pack/paired-readout process remains; pre-existing tmux sessions were
-  left untouched.
+- `dgx`: `spark-950f`, aarch64, 741 GB free, GB10 0%; standalone and pinned `campaign_*.json` queues have no
+  PENDING/RUNNING entries; keeper healthy.
+- `dgx2`: `edgexpert-944a`, aarch64, 851 GB free, GB10 0%; standalone and pinned campaign queues have no
+  PENDING/RUNNING entries; keeper idle with no admissible entry. No research process remains; pre-existing tmux
+  sessions and legacy persistent queue files were left untouched. Legacy queue files contain historical PENDING
+  records but are not attached to the active pinned queues.
 - Budget guard on both workers: `used_h=111.24`, `stage_estimate_h=0`, `remaining_after_stage_h=68.76` against the
   cumulative hard cap 180 h (soft cap 140 h). The repaired ZS1 generation block consumed approximately 0.99
   GPU-hours before the CPU-only work; all subsequent night work used 0 GPU-hours through `cpu.sh`.
