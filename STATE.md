@@ -19,8 +19,9 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   `reviews/20261214_prosody/MILESTONE_READOUT_20261214.md`.
 - **Prosody artifacts — 21:50 UTC**: the offline worker-local listening pack has 17 deterministic samples and 119
   verified audio players, with named G1/A0/A1 EMA variants, blind A/B reveal and an explicit held G1.1 section.
-  ZIP: `dgx:~/upb-runtime/exp/prosody/UPB_PROSODY_MILESTONE_PACK_20261214.zip`, SHA-256
-  `acb259f67773b8ccfe0440982f993bc733213820bf733b70e14e67bc9c2042ec`. Technical and short orientation PDFs are
+  ZIP: `dgx:~/upb-runtime/exp/prosody/UPB_PROSODY_MILESTONE_PACK_20261214_v2.zip`, SHA-256
+  `435e5d6e458aa7b147ce8fd8c07b6e36e4dfe6e745ffe1dcf50f44d6ca388f15`. The v2 manifest contains no absolute
+  worker paths. Technical and short orientation PDFs are
   local under `output/pdf/`; no upload or release change was made.
 
 - **Worker state after milestone — 20:51 UTC**: both standalone queues have no PENDING/RUNNING entries and both

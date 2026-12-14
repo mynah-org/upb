@@ -139,7 +139,18 @@ def main() -> None:
             copied[sid]["variants"][variant["id"]] = copy_audio(
                 Path(variant["source"]), args.pack, sid + "__" + variant["id"]
             )
-    manifest = {"schema": "upb.prosody.listening-pack/1", "spec": spec, "copied": copied}
+    # Do not publish worker-local source paths in the offline pack.  Preserve
+    # the provenance labels and hashes, but make every artifact reference
+    # resolve within the pack itself.
+    safe_spec = json.loads(json.dumps(spec))
+    for sample in safe_spec["samples"]:
+        sid = sample["id"]
+        sample["reference"] = copied[sid]["reference"]
+        sample["prompt"] = copied[sid]["prompt"]
+        for variant in sample.get("variants", []):
+            variant["pack_audio"] = copied[sid]["variants"][variant["id"]]
+            variant.pop("source", None)
+    manifest = {"schema": "upb.prosody.listening-pack/1", "spec": safe_spec, "copied": copied}
     (args.pack / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (args.pack / "index.html").write_text(render(spec, copied, args.pack.name), encoding="utf-8")
     refs = [p for p in (args.pack / "index.html").read_text(encoding="utf-8").split('src="')[1:]]
