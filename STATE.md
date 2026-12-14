@@ -1,6 +1,6 @@
 # UPB state — the single operational source (state, budget, checklist; nothing else)
 
-Last rewritten: 2026-12-14 (M2b consolidated). **What this file holds**: the live state table, the budget rule, the day's
+Last rewritten: 2026-12-14 (M2b and context-geometry readouts consolidated). **What this file holds**: the live state table, the budget rule, the day's
 incident, the cumulative checklist of open work, the owner's pending decisions. **What it does not**: the science
 (`PLAN.md`: hypotheses, evidence, decision trees), the established results (`FINDINGS.md`), the rules of each
 experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/PINS.md`). Earlier snapshots of this
@@ -19,13 +19,27 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   composition verdict is accepted. Neon High rejected two attempted class evaluators before execution; the findings are in
   `reviews/20261214_generation/NEON_ZS1_READOUT_REVIEW.md`. C-mod remains base-token-only, not modifier evidence.
 - **Dose**: the corrected CPU readout is `PROVISIONAL_ACOUSTIC_ONLY`. PXZS2–4 are complete after recovering their
-  M100 probe exports; PXZS1 is absent. zˤ changes monotonically with dose, but z and ðˤ also move at high dose, so
+  M100 probe exports; the PXZS1 dose token export is absent, but its 2k checkpoint and base generation are present.
+  zˤ changes monotonically with dose, but z and ðˤ also move at high dose, so
   this is a dose/entanglement diagnostic, not a clean compositionality or training decision.
+- **Context geometry**: Neon-reviewed CPU probe passed on PXZS1–4/PYZS1–2 (12 exact singleton zˤ rows per arm).
+  Target post angles are 0.777–0.927 rad at scale 1.0 and 0.884–1.053 at 1.25; neighbour leakage is local and
+  9–15% of target displacement at ±1. The pre-flight is measured but provisional encoder geometry only.
 - **Geodesic and G-ctl** remain HELD: the current checkout has no reviewed standalone harness satisfying the amended
   pre-context equal-angle/geodesic contract or a current single-feature causal-control contract. No invalid legacy
   readout is being relabelled as evidence.
 - **Training**: none launched or promoted. The next training proposal remains held pending a valid C-core/causal
   readout; no additional budget was requested.
+
+## LIVE NIGHT CHECK — 2026-12-14 02:09 UTC
+
+- `dgx`: `spark-950f`, aarch64, 744 GB free, GB10 0%; queue has no PENDING/RUNNING entries; keeper healthy.
+- `dgx2`: `edgexpert-944a`, aarch64, 865 GB free, GB10 0%; queue has no PENDING/RUNNING entries; keeper idle with no
+  admissible entry. No analysis processes remain.
+- Budget guard on both workers: `used_h=111.24`, `stage_estimate_h=0`, `remaining_after_stage_h=68.76` against the
+  cumulative hard cap 180 h (soft cap 140 h). This night used 0 GPU-hours; CPU probes ran through `cpu.sh`.
+- `qstat.py` is readable only through `python3` on the workers (direct execution returned Permission denied); this is
+  an operational permission quirk, not a queue failure.
 
 ## HANDOVER of 13 December 2026, night — the MAIN AGENT of this project is now Codex (`docs/agent-workflow.md`, "Permanent arrangement")
 Scientific AND operational responsibility passed to it tonight, after a cold start on a clean clone and a first

@@ -46,11 +46,25 @@ No C-core composition or C-mod acquisition claim is valid. Evidence:
 On the existing C1 audio, with M000-anchored windows, PXZS2–4 show a
 directional zˤ consonant-centroid shift at strength 1.5 of -3276, -3210 and
 -3450 Hz; z shifts -683, -1238 and -766 Hz, and ðˤ shifts -1056, -959 and
--1200 Hz. PXZS1 is absent. This supports a dose-sensitive direction with
+-1200 Hz. The PXZS1 dose-specific token export is absent, but its checkpoint
+and base generation exist. This supports a dose-sensitive direction with
 high-dose host entanglement, but not identity, codec validity or
 compositionality; the export lacks calibrated decode symbols. Evidence:
 `~/upb-runtime/audit/research_cpu_20261214/dose_cpu_fixed_m000_v3.json` on
 worker 2 and `reviews/20261214_generation/RESULTS.md`.
+
+## MEASURED / PROVISIONAL — context-aware encoder geometry (2026-12-14)
+
+On 12 exact singleton-zˤ full-utterance rows per checkpoint, the Neon-reviewed
+CPU probe passed strict EMA, target-only feature, and scale-1 forward parity
+checks for PXZS1–4 and PYZS1–2. Post-encoder target angles were 0.777–0.927
+rad at modifier scale 1.0 and 0.884–1.053 rad at 1.25. The 1.0→1.25 angle
+increase was 0.108–0.127 rad. Context leakage was bounded and local: adjacent
+token displacement was roughly 9–15% of target displacement, with smaller
+two- and three-token effects. This is a representation-geometry finding only;
+it does not establish acoustic identity, backbone entanglement, twin false
+alarms or compositionality. The exact scope and worker artifact hashes are in
+`reviews/20261214_generation/CONTEXT_GEOMETRY.md`.
 
 ## MEASURED and replicated over acquisition seeds; the interpretation is a HYPOTHESIS
 - **Held-out zˤ marked rate (candidate composition)**: with zˤ absent from acquisition, over three acquisition seeds

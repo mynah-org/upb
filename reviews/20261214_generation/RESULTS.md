@@ -40,8 +40,10 @@ reasons and the required contract are recorded in
 ## Dose readout
 
 The repaired CPU readout uses current `gen_zx_tokens.jsonl` exports and M000
-alignment windows. `PXZS2`, `PXZS3` and `PXZS4` are complete; `PXZS1` is absent
-from the runtime and remains `INCOMPLETE`. The result is
+alignment windows. `PXZS2`, `PXZS3` and `PXZS4` are complete; the PXZS1
+dose-specific token export is absent and remains `INCOMPLETE`. The PXZS1
+checkpoint and its base `gen_zx` generation are present, so the absence is an
+export-recovery issue, not missing model weights. The result is
 `PROVISIONAL_ACOUSTIC_ONLY`.
 
 At strength 1.5 versus M000, consonant spectral-centroid changes are:
@@ -58,6 +60,23 @@ codec validity or compositionality; the current export has no calibrated
 `decode_symbol`. Evidence: worker-2 report
 `~/upb-runtime/audit/research_cpu_20261214/dose_cpu_fixed_m000_v3.json`.
 
+## Context-aware encoder geometry
+
+Neon High reviewed the revised CPU probe and gave **PASS** for the intended
+sequential run. On 12 exact singleton `zˤ` rows per checkpoint, PXZS1–4 and
+PYZS1–2 show post-encoder target angles of 0.777–0.927 rad at scale 1.0 and
+0.884–1.053 rad at scale 1.25. The increase from 1.0 to 1.25 is 0.108–0.127
+rad. Context leakage is local: adjacent-token changes are roughly 9–15% of
+the target displacement, two-token changes about 0.03–0.05, and three-token
+changes about 0.002–0.005. The same scale-1 path is checked against the
+encoder's ordinary forward path, and the target-only feature contract passed.
+
+This is **MEASURED / PROVISIONAL encoder geometry**, not an audio or identity
+result. It clears the context/geometric pre-flight and confirms that a future
+primary intervention must be pre-context; it does not separate backbone
+entanglement from base dilution. Full method, remote paths and hashes:
+`CONTEXT_GEOMETRY.md`.
+
 ## Scientific interpretation and next priority
 
 The strongest supported mechanism is “modifier scaling drives a spectral
@@ -67,13 +86,13 @@ codec distortion, nonlinear out-of-distribution norm bleed and seed
 survivorship. Existing C1 hybrid counts remain exploratory because the
 registered flat comparison is unreadable.
 
-The next justified action is one new implementation-only measurement: a
-pre-registered, Neon-reviewed paired minimal-pair/twin-contrast readout on the
-already verified ZS1 audio and the real-speech floor, with target recall, twin
-false alarm, alignment coverage, paired common-sample intervals and
-missing-sample bounds. Then complete PXZS1 / the full dose curve and localise
-M2b caps with calibrated VAD. Geodesic and G-ctl stay held until that contract
-is stable.
+The next justified action remains the contract-valid paired minimal-pair/twin-
+contrast readout on the already verified ZS1 audio and real-speech floor, with
+target recall, twin false alarm, alignment coverage, paired common-sample
+intervals and missing-sample bounds. Then recover the PXZS1 dose export / full
+dose curve and localise M2b caps with calibrated VAD. The geometry pre-flight
+passes, but geodesic and G-ctl stay held until the identity/readout contract
+and reviewed pre-context launcher are stable.
 
 No new training, deployment, upload or budget increase occurred. `I9` and
 `I9-bal` remain scientifically unjustified until this measurement separates
