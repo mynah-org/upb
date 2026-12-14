@@ -1,4 +1,4 @@
-# Release policy and checkpoint lifecycle (2026-12-12; PROPOSED to the owner — nothing is published by this file)
+# Release policy and checkpoint lifecycle (2026-12-12; publication status is authoritative in `docs/RELEASE_REGISTRY.md`)
 
 UPB has two objectives that are judged separately:
 - **A. A usable multilingual phonetic TTS model** (supported languages, quality, reliability, runtime).
@@ -24,7 +24,7 @@ Public today (`docs/RELEASE_REGISTRY.md`, `docs/MODEL_REGISTRY.md`):
   UPB phonetic encoders (`upb-23`, `upb-23-seed2`, `upb-7`, two research holdout encoders) that drive the FROZEN
   Mixed23 backbone. That is generation 0 of UPB.
 UPB-native models (backbone trained with the UPB encoder from the open English foundation, R9 / R10) are generation
-1 and none is published. Numbering continues the UPB repository's line:
+1. `v0.2.0-preview.1` is the immutable published G1 research preview; numbering continues the UPB repository's line:
 - Generation: `G<n>` = one research anchor and what is derived from it. **G0** = encoders on frozen Mixed23
   (`v0.1.x`). **G1 = W2-HYBRID** (seven languages, `hybrid_v3`, trained backbone) = `v0.2.x`. A later consolidated
   anchor is G2 = `v0.3.x`. `v1.0.0` is reserved for the first STABLE release.
@@ -39,6 +39,10 @@ UPB-native models (backbone trained with the UPB encoder from the open English f
   changes behaviour.
 
 ## What every selected generation keeps (release manifest: `releases/<tag>/RELEASE.json`)
+
+The permanent Dataset Reproducibility Contract is specified once in `docs/reproducibility.md` and is binding for
+every authoritative data/model evolution. This policy adds only the release-specific retention and approval gates.
+
 1. Inference-ready export (file names, sizes, sha256) and the procedure that derives it from the anchor.
 2. The full resumable research anchor (path on the workers, sha256 from its index, configuration sha256).
 3. Exact revisions: trainer source list, encoder file, feature schema, evaluator, probe scorer, STIT commit,
@@ -49,11 +53,11 @@ UPB-native models (backbone trained with the UPB encoder from the open English f
 6. Regression results against the previous generation and the real-speech floor.
 7. Known limitations, written first.
 8. Model card and a reproducible inference example (command, expected output hash where generation is deterministic).
-9. **Reproducibility Pack:** compressed effective train/dev manifests, dataset/source revisions and licence records,
-   IPA/stress/tone and phonetic-mapping inputs, download/preprocessing scripts, prompt policy, configuration and
-   seeds, foundation and trainer/encoder/evaluator/dependency revisions, and a complete checksum index. Audio and
-   datasets are referenced by resolvable identifiers and hashes rather than copied; any non-rebuildable source is
-   explicitly labelled with the exact retrieval and verification procedure.
+9. **Reproducibility Pack:** ship the contract-compliant dataset/sidecar receipt and the run/release receipt defined
+   in `docs/reproducibility.md`, with compressed manifests or public-safe hashed references, source/licence records,
+   transformations, prompt policy, configuration, genealogy and checksums. The pack must pass its appropriate
+   clean-room or historical-exception check; no audio, transcript, prompt or dataset is copied unless redistribution
+   is explicitly verified.
 
 ## Gates
 | step | needs |

@@ -46,12 +46,16 @@ binary is v2.5.1 and the optional hosted reviewer is `opencode/muse-ember-1.1-fr
 not a credential or a release dependency. Use the read-only wrapper in `docs/agent-workflow.md` for implementation
 reviews and never copy provider credentials into this repository.
 
-## Dataset reproducibility (binding since 2026-12-12)
-A training or evaluation subset exists only with its reproducibility receipt (STIT `stit.receipt`: builder and
-toolkit code by hash, sources by hash, complete configuration, seeds, ordering rules, splits and exclusions,
-objective, exact command line, output hashes, licence record). A builder is accepted with a deterministic-rebuild
-test (two builds compare equal). A subset that cannot be rebuilt is kept and named as such, never silently replaced
-by a reconstruction (`docs/DATA_OUTCOMES.md`, "Reproducibility of the subsets").
+## Dataset Reproducibility Contract (binding for every data or model evolution)
+
+The binding specification is `docs/reproducibility.md`; the release procedure is `docs/RELEASE_PROCESS.md` and the
+outcome/receipt implementation notes are `docs/DATA_OUTCOMES.md`. This contract applies before any substantive
+pool, language, preprocessing/G2P, phonetic representation, prosodic annotation or evaluation population becomes
+authoritative. It requires a versioned STIT-compatible dataset/sidecar receipt, deterministic two-build equality,
+integrity checks and the appropriate clean-environment reconstruction. Unknown prosody is explicit, never a
+negative; training rights are not assumed to include redistribution or speaker voice/prompt consent. Historical
+unrebuildable subsets are preserved and labelled, never silently reconstructed. Keep `G1-original`, `G1-recovered`
+and `G1-enhanced` separate; provenance recovery never edits the original pool.
 
 ## Where things are
 - **New work is launched from this checkout on a worker**: `docs/STANDALONE.md` (configuration, environment,
