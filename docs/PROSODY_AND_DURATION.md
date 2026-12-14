@@ -32,6 +32,32 @@ An energy boundary is never called VAD ground truth. An uncalibrated ASR or phon
   estimated final silence. The fields are explicitly `_est`; ASR, recognised IPA, WER, CER and phonetic error are not
   promoted from this pack.
 
+## G1 recipe reconstruction
+
+The worker-side G1 receipt/audit identifies the anchor as W2-HYBRID `hybrid_v3`,
+initialised from the original Pocket TTS English 24-layer foundation. It reports
+11,412 rows, 22.2547203 target-audio hours, 8,000 steps, batch 8, 64,000 row
+exposures and 1.9014766 hours of trainer wall-clock GPU time. The last number is
+trainer time only; setup, evaluation and readout are not included. The receipt
+reports 707,650 segments, no punctuation rows, 9,325 stress rows and 1,441 tone
+rows. It also reports 11,012/11,412 rows with `self_prompt=true` (96.5%).
+
+The representation is therefore asymmetric: IPA segment identity, word-initial /
+word-final flags, stress, tone and quantity reach the encoder, but orthographic
+punctuation and clause boundaries do not occur in the G1 pool. Internal silence
+can be present only implicitly in the audio latent target. The trainer has no
+explicit pause, duration, F0, stress-realisation or speech-rate objective; its
+EOS term labels terminal frames rather than the remaining duration. The
+segmenter can retain punctuation in principle, but the current schema reduces
+all punctuation types to one `is_punctuation` bit, and trailing punctuation can
+take the `word_final` flag from the final phone. These are implementation facts,
+not evidence that any new recipe will improve audio.
+
+The current G1 continuation split is disjoint by file, but its high self-prompt
+share remains a prompt-rate and preceding-context confound. `UPB_TRIM_SILENCE`
+is target-edge-only and defaults off, yet is an environment setting rather than
+a persisted receipt field; future experiments must record it explicitly.
+
 ## Competing hypotheses
 
 These are hypotheses, not findings:
@@ -72,10 +98,21 @@ The current candidate is a plain Track S data-contract intervention, not a new i
 - require calibrated long-sentence completeness, pause/duration measures, human tempo/prosody judgments, the ordinary
   calibrated phonetic panel and Track C re-tests.
 
+The concrete first proposal is in `reviews/20261214_prosody/PROPOSAL.md`: a
+no-training Stage 0 followed, after receipt and implementation review, by two
+fresh matched anchors from the original foundation (plain A0 versus typed
+boundary A1). The estimated cost is 3.80 trainer GPU-hours plus 0.40 readout,
+with a requested ceiling of 4.4 GPU-hours including the small Stage-0 inference
+allowance. A G1 continuation is deferred until this comparison is interpretable
+and would require its own matched no-boundary control.
+
 No training, fine-tuning, checkpoint modification or budget increase is authorised by this document.
 
 ## Independent review
 
-Neon High's read-only review and the prompt are recorded in `reviews/20261214_release/NEON_PROSODY_REVIEW.md`. It agrees
-that the immediate discriminating tests are prompt-rate swaps, guidance/raw-vs-EMA probes and a human-labelled
-length-stratified completion fixture; it does not promote any of H1–H5 to a finding.
+Neon High and Muse/Ember reviewed the source reconstruction independently. Their
+sanitised reports and reconciliation are in
+`reviews/20261214_prosody/NEON.md`, `MUSE.md` and `RECONCILIATION.md`. They agree
+that the immediate discriminating tests are prompt-rate swaps, raw-vs-EMA and
+guidance probes, and a human-labelled length-stratified completion fixture; they
+do not promote H1–H5 to model findings.
