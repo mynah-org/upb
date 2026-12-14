@@ -27,6 +27,7 @@
 | `PROSODY_AND_DURATION.md` | pauses, boundaries, duration, tempo, stress, completeness and EOS research line |
 | `provenance/` | manifests of what stays outside git |
 | `history/` | earlier long-form state, plans, findings log and handoffs (records; do not rewrite) |
+| `history/memory/` | **historical memory**: what happened before this repository existed and what was only in private notes or session archives — timeline, the November phoneme line, data lineage, model and trainer generations, unregistered experiments and ideas, worker incidents, STIT and repository map, the owner's decisions (start at its `README.md`) |
 
 Dated work lives under `reviews/<date>_<topic>/`: reviews with their prompts, readouts, plans. Latest:
 `reviews/20261211_afternoon/` (`TONIGHT_PLAN.md`, `LEDGER_TRIAGE.md`, three review rounds),
