@@ -1,0 +1,17 @@
+{
+  "panel_sha256": "c4576e4a045e619a128b95520e65b5d8a48313520c527b9d32e8df855b268ad7",
+  "routes": {
+    "cs": 1,
+    "en": 1,
+    "hi": 1,
+    "it": 1,
+    "sw": 2,
+    "xh": 2,
+    "yo": 2
+  },
+  "rows": 10,
+  "schema": "upb-g11-mit-inference-panel/1",
+  "selection": "one historical row for cs/en/hi/it; two candidate-clean MIT rows for sw/xh/yo; prompt_audio required",
+  "sidecar": "~/upb-runtime/audit/g11-mit-compat-20261215-r1/sidecar-v2/g1_mit_sidecar.jsonl",
+  "source_pool": "~/fable-upb-staging/data/r9pool7s/train.jsonl"
+}

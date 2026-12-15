@@ -7,6 +7,59 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## COORDINATOR TAKEOVER — 2026-12-15 (owner GO; P0–P3 in `reviews/20261215_research/` receipts)
+
+- **Roles/process:** coordinator now executes directly; Neon High only for major scientific decisions; Luna is a
+  specialist reserve. Symmetric deployment rule committed in `AGENTS.md` §11 (`ee3e1918`): identical code/deps/
+  config/STIT on both DGX, verified by hashes + env fingerprint, never updated under an active process;
+  environments identical, tasks partitioned (no duplicated experiments). Known asymmetry: dgx2 lacks
+  `cleanenv.matched` and the rev3 release staging tree (dgx only) — deploy there before assigning any task that
+  needs them. `preserve_score.sh`, `paired_recognition.py` (HEAD `d34bebee…`), A1-check and queue-add scripts
+  are mirrored with equal SHA on both workers.
+- **Budget live at takeover:** 116.79 GPU-h used, 63.21 remaining (hard cap 180). R0 accounting has two records:
+  entry-realised 4.2 GPU-h across both queues vs the declared charge 4.8 + R0R5 1.8 = 6.6/7.0; the parent
+  baseline below (+0.6) was ordered by the owner's P3 completion instruction. No further R0 GPU spend without
+  re-reading the guard. Global ceiling unchanged; no new training authorised.
+- **French curve now complete (500 scored at zero GPU-h):** smoke4-500 audio was already valid (provenance =
+  prelock hashes); scoring only. Corpus PER vs real floor 0.178: FX3 500/2k/4k = 0.104/0.109/0.144,
+  FX3b = 0.105/0.109/0.143. Paired per-sentence (STIT v3, 100 units): 2k−500 = +0.0075 [+0.0073 seed b], CI
+  includes 0 both seeds; 4k−500 = +0.0561/+0.0717, CI entirely positive both seeds. Receipts on workers:
+  `readout-input-r0r5/paired_fr500_dgx{,2}.json`. Economical operating point is 500–2k steps; 4k plain
+  exposure degrades. Parent retention still pending (below).
+- **Parent baseline running (R0P7, dgx):** first attempt R0P6 failed closed on encoder contract — W2-HYBRID was
+  trained under `16ceef2` (source `6e078808…`), FX/K0 continuations under `e58f996` (`e01aa348…`): encoder pin
+  is per-checkpoint. R0P7 re-queued with `16ceef2`: `SA-R0P7-DGX-FR-W2-8000` RUNNING at takeover + dependent
+  SCORE, then KAB pair. RAW state verified present in checkpoints (`model` + `ema` keys, mmap check on
+  FX3-500): RAW cells are feasible later, not queued yet. K0X@4000 blocker resolved on paper: use the frozen
+  Kabyle panel manifest (K0L = K0Lb, SHA `2b27382d…`) instead of historical K0X manifests; queue only after
+  parent readout + budget decision.
+- **MIT discrepancy closed:** 612 unsafe was the v45a derivation (old Yoruba table, R3 audit 05:51); 381 unsafe
+  is sidecar-v2 (09:31, Yoruba v2 `54611ac8…`). Delta is entirely Yoruba (461→230); sw 32 / xh 119 unchanged.
+  Streaming recount + audit rerun on sidecar-v2 (`062219a0…`) agree: 3,681 clean / 23 transform / 381 unsafe /
+  2 alignment / 7,325 no-table. `table_lineage_verified: false` in the v2 REPORT — rows stay
+  `CANDIDATE_RULE_EXECUTION_CLEAN`, not MIT-verified. Receipt:
+  `reviews/20261215_research/MIT_COUNT_RECONCILIATION_20261215.md`.
+- **A1 MIT serving PASS:** 12/12 strict-IPA renders (6 MIT rows × HIST/MIT), 0 unknown, 0 cap, 4/6 frame-equal;
+  G1/A0 earlier 32/32, 12/12. Owner listening suggests equivalence — hypothesis, not measurement; clicks are
+  invisible to the CTC recogniser, so Xhosa needs acoustic checks. Bundle prepared and checksum-verified at
+  `releases/mit-inference-compat-20261215/` (SHA256SUMS generated last, `shasum -c` OK), **upload blocked**:
+  local `hf` token role is `read` (403 on preupload). Owner action: provide a write token / `hf auth login`
+  with write role, then upload the bundle folder to `mit-inference-compat-20261215/` and the prepared main
+  README draft (`reviews/20261215_research/HF_MAIN_README_DRAFT_20261215.md`), then verify remote hashes.
+  Published releases untouched; nothing re-uploaded.
+- **STIT inventory done at the pin (`8b9631f…`):** loudness/level, silence bounds, EOS, ASR/IPA, identity
+  calibration, paired stats, QC and scan already exist (`audio.level_stats`, `acoustic`, `prompt_quality`,
+  `speech_bounds`, `eos_margin`, `recognition`, `identity.calibrate`). Gaps: no speaker-embedding evaluator;
+  no HTML/ZIP pack writer (UPB builders own packs). Receipt:
+  `reviews/20261215_research/STIT_INVENTORY_20261215.md`. No new loudness code commissioned.
+- **Owner hypotheses recorded (unverified):** Swahili possible initial-segment error; Xhosa possibly missing
+  clicks; Italian prosody improvement; EOS mechanisms. None is a diagnosis; each needs its discriminating check
+  (acoustic inspection / calibrated cells) before any claim.
+- **Next actions in order:** (1) R0P7 parent FR/KAB readouts + paired retention vs FX/K0L (worker CPU);
+  (2) HF upload when write token exists; (3) Probe P2 + identity-calib rescoring on dgx2 CPU (pin panel/
+  checkpoints first); (4) Tamil B11 stratification; (5) R49 E1 fix (teacher forcing + cond/uncond EOS) as a
+  bounded code ticket; (6) Neon once, on the assembled parent+Gate-2 bundle. No training without separate GO.
+
 ## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 
 - **HF release verified remotely**: A0/A1 is already public at
@@ -48,8 +101,9 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   CPU/inference-only and must not silently become training.
 
 - **G1.1 MIT**: inference-only compatibility remains separate and held: 32/32 strict renders passed on the
-  admitted panel; the corrected 11,412-row sidecar counts are 3,464 candidate-clean, 9 cleanup-only, 612 unsafe,
-  2 alignment failures and 7,325 explicit no-table historical routes. No training or release claim follows.
+  admitted panel; current-table (sidecar-v2) counts are 3,681 candidate-clean, 23 transform-non-identity,
+  381 unsafe, 2 alignment failures, 7,325 explicit no-table historical routes (the 612-unsafe table was the
+  older v45a/Yoruba-table derivation — see takeover reconciliation above). No training or release claim follows.
 
 - **EOS/prosody**: R49/E0–E2/M/U remains held by the failed preregistration review; the next valid work is
   generation-only/CPU diagnosis after the continuity chain, not a stop-head training. Human A0/A1 listening remains
@@ -61,7 +115,11 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 - **Targeted historical continuity recovery — 2026-12-15**: French, Kabyle, Tamil and suspended-line artefacts were recovered without retraining. Complete checkpoints are classified separately from scientific verdicts in `reviews/20261215_research/HISTORICAL_CONTINUITY_RECOVERY_20261215.md`. French `FX3/FX3b`, Kabyle `K0X/K0Xb`, B11 and TAE2 remain reusable diagnostics, not promoted parents; cumulative Tamil↔Kabyle work was never validated. Neon’s independent ranking is continuation first, host/tail-balanced continuation only after a zero-training R0, and a new representative anchor only if continuation hits a measured ceiling. R0 is proposed but **not queued**: the exact blocker is owner GO plus its three pre-lock items (parent/weight hashes, codec gate thresholds, and frozen strata). Review and reconciliation: `reviews/20261215_research/NEON_CONTINUITY_STRATEGY_20261215.md` and `NEON_CONTINUITY_RECONCILIATION_20261215.md`.
 
-- **G1.1 inference-only compatibility — 2026-12-15**: the corrected R3 CPU sidecar covers all 11,412 rows with no source join or IPA mismatch. Current route counts are `3,464` candidate-clean, `9` cleanup-only, `612` unsafe, `2` word-alignment failures and `7,325` explicit no-MIT-table historical routes; the earlier `3,681/23/381` table is superseded. On the admitted panel, existing G1 and staged A0 both passed verified-release loading and `strict_ipa` inference: `32/32` renders PASS, zero unknown-symbol rows and zero inference failures. This is measured serving compatibility only; unsafe rows, table rights/lineage and acoustic adjudication remain open, so no MIT training or release claim follows. Full corrected evidence is `reviews/20261215_research/G11_MIT_INFERENCE_COMPATIBILITY_20261215_R3.md`.
+- **G1.1 inference-only compatibility — 2026-12-15**: superseded in part by the takeover reconciliation
+  (`MIT_COUNT_RECONCILIATION_20261215.md`): the `3,681/23/381` sidecar-v2 table is the current-table count and
+  the 3,464/9/612 table was the older v45a derivation (delta entirely Yoruba table v2). Serving PASS stands
+  (G1/A0 32/32; A1 12/12 added at takeover), zero unknown-symbol rows. Measured serving compatibility only;
+  unsafe rows, table rights/lineage and acoustic adjudication remain open, so no MIT training claim follows.
 
 - **Neon cumulative research disposition — 2026-12-15**: Neon ranks E0 calibrated VAD, E1 EOS/attention tomography and E2 within-speaker prompt factorial ahead of E3 stop-head training, scaled MIT adjudication and the broader U block. Its single proposal is `7.5 GPU-h + 0.3 reserve`, with a `4.9 GPU-h` zero-training entry; E3 is a separate `2.6 GPU-h` training branch requiring its own explicit owner GO after E1/P2a gates. Nothing was queued. Details and the proposed `CFG-DeltaEOS` falsifiable mechanism are in `reviews/20261215_research/NEON_CUMULATIVE_GO_20261215.md`.
 

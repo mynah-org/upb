@@ -1,0 +1,30 @@
+{
+ "a1_file_hashes": {
+  "cpe_config.json": "317bc5c09bf845d476003fa90d2658f3c452084d8f97df49c4cb50b036061d5d",
+  "model.safetensors": "91ac6428b2d01493af9be9f0c5b84527149c9fe706d17f7d995868504d766fb7",
+  "model.yaml": "991f5fd72e55ae6b0be1f8413ea932b558e6ea3dcf91f278f17da0f47d08efee"
+ },
+ "cap_rows": 0,
+ "cfg": 2.0,
+ "device": "cpu",
+ "eos_threshold": -1.0,
+ "fail": 0,
+ "frontends": [
+  "HIST",
+  "MIT"
+ ],
+ "max_frames": 240,
+ "mit_hist_frame_equal": 4,
+ "mit_hist_pairs": 6,
+ "models": [
+  "A1"
+ ],
+ "panel_sha256": "c4576e4a045e619a128b95520e65b5d8a48313520c527b9d32e8df855b268ad7",
+ "pass": 12,
+ "records": 12,
+ "schema": "upb-g11-mit-inference-compat-a1/1",
+ "seed": 11,
+ "strict_ipa": true,
+ "temp": 0.3,
+ "unknown_symbol_rows": 0
+}

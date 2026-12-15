@@ -1,0 +1,674 @@
+{
+  "alignment_records": [
+    {
+      "filename": "yo__r9__14056915563496964322",
+      "language": "yo",
+      "word_alignment": {
+        "historical_full_words": 30,
+        "mit_words": 31,
+        "orthography_audit": {
+          "orthography_edge_punctuation_stripped": 3,
+          "orthography_edge_punctuation_stripped:U+002C": 1,
+          "orthography_edge_punctuation_stripped:U+002E": 2
+        },
+        "source_word_records": 30,
+        "source_words": 31,
+        "target_content_matches_historical_full": true,
+        "verified": false,
+        "words_prompt": 7,
+        "words_target": 23
+      }
+    },
+    {
+      "filename": "yo__r9__17601648559372021236",
+      "language": "yo",
+      "word_alignment": {
+        "historical_full_words": 30,
+        "mit_words": 31,
+        "orthography_audit": {
+          "orthography_edge_punctuation_stripped": 3,
+          "orthography_edge_punctuation_stripped:U+002C": 1,
+          "orthography_edge_punctuation_stripped:U+002E": 2
+        },
+        "source_word_records": 30,
+        "source_words": 31,
+        "target_content_matches_historical_full": true,
+        "verified": false,
+        "words_prompt": 7,
+        "words_target": 23
+      }
+    }
+  ],
+  "alignment_rows": 2,
+  "authoritative": false,
+  "by_language": {
+    "cs": {
+      "NO_MIT_TABLE": 1991
+    },
+    "en": {
+      "NO_MIT_TABLE": 1816
+    },
+    "hi": {
+      "NO_MIT_TABLE": 1518
+    },
+    "it": {
+      "NO_MIT_TABLE": 2000
+    },
+    "sw": {
+      "CANDIDATE_RULE_EXECUTION_CLEAN": 1959,
+      "TRANSFORM_NON_IDENTITY": 9,
+      "UNSAFE_TRANSFORM": 32
+    },
+    "xh": {
+      "CANDIDATE_RULE_EXECUTION_CLEAN": 229,
+      "UNSAFE_TRANSFORM": 119
+    },
+    "yo": {
+      "CANDIDATE_RULE_EXECUTION_CLEAN": 1493,
+      "TRANSFORM_NON_IDENTITY": 14,
+      "UNSAFE_TRANSFORM": 230,
+      "WORD_ALIGNMENT_MISMATCH": 2
+    }
+  },
+  "diagnostic_only": true,
+  "event_counts_by_status": {
+    "CANDIDATE_RULE_EXECUTION_CLEAN": {
+      "input_mutation_counts": {
+        "input_apostrophe_normalized": 1,
+        "input_pre_rewrite": 57239,
+        "norm_word_changed": 18697,
+        "orthography_edge_punctuation_stripped": 4824,
+        "orthography_edge_punctuation_stripped:U+0021": 6,
+        "orthography_edge_punctuation_stripped:U+0022": 64,
+        "orthography_edge_punctuation_stripped:U+0028": 92,
+        "orthography_edge_punctuation_stripped:U+0029": 82,
+        "orthography_edge_punctuation_stripped:U+002C": 1880,
+        "orthography_edge_punctuation_stripped:U+002E": 2581,
+        "orthography_edge_punctuation_stripped:U+003A": 34,
+        "orthography_edge_punctuation_stripped:U+003B": 27,
+        "orthography_edge_punctuation_stripped:U+003F": 17,
+        "orthography_edge_punctuation_stripped:U+201C": 119,
+        "orthography_edge_punctuation_stripped:U+201D": 107
+      }
+    },
+    "TRANSFORM_NON_IDENTITY": {
+      "cleanup_counts": {
+        "affricate_tie_normalized": 28
+      },
+      "control_cleanup_counts": {
+        "affricate_tie_normalized": 28
+      },
+      "input_mutation_counts": {
+        "input_pre_rewrite": 454,
+        "norm_word_changed": 209,
+        "orthography_edge_punctuation_stripped": 29,
+        "orthography_edge_punctuation_stripped:U+0028": 2,
+        "orthography_edge_punctuation_stripped:U+002C": 8,
+        "orthography_edge_punctuation_stripped:U+002E": 19
+      }
+    },
+    "UNSAFE_TRANSFORM": {
+      "cleanup_counts": {
+        "affricate_tie_normalized": 4,
+        "input_hyphen_removed": 362,
+        "non_ascii_whitespace": 4,
+        "orthography_edge_unexpected_stripped": 56,
+        "orthography_word_count_changed": 72,
+        "punctuation_token_removed": 7,
+        "punctuation_token_removed:U+0022": 1,
+        "punctuation_token_removed:U+002C": 4,
+        "punctuation_token_removed:U+002E": 2,
+        "schema_unknown": 6,
+        "schema_unknown:U+002F": 5,
+        "schema_unknown:U+201C": 1
+      },
+      "control_cleanup_counts": {
+        "affricate_tie_normalized": 4,
+        "punctuation_token_removed": 7,
+        "punctuation_token_removed:U+0022": 1,
+        "punctuation_token_removed:U+002C": 4,
+        "punctuation_token_removed:U+002E": 2,
+        "schema_unknown": 6,
+        "schema_unknown:U+002F": 5,
+        "schema_unknown:U+201C": 1
+      },
+      "fallback_counts": {
+        "apostrophe_stripped": 26,
+        "diacritic_base_fallback": 27,
+        "diacritic_base_fallback:U+00E2": 1,
+        "diacritic_base_fallback:U+00EB": 9,
+        "diacritic_base_fallback:U+00F5": 4,
+        "diacritic_base_fallback:U+00F6": 1,
+        "diacritic_base_fallback:U+00FC": 9,
+        "diacritic_base_fallback:U+0169": 1,
+        "diacritic_base_fallback:U+1E5B": 1,
+        "diacritic_base_fallback:U+1EA1": 1,
+        "punctuation_passthrough_cleaned": 39,
+        "punctuation_passthrough_cleaned:U+0022": 1,
+        "punctuation_passthrough_cleaned:U+0027": 26,
+        "punctuation_passthrough_cleaned:U+002C": 4,
+        "punctuation_passthrough_cleaned:U+002E": 2,
+        "punctuation_passthrough_cleaned:U+002F": 5,
+        "punctuation_passthrough_cleaned:U+201C": 1,
+        "unmapped_passthrough": 1,
+        "unmapped_passthrough:U+00F8": 1
+      },
+      "input_mutation_counts": {
+        "input_apostrophe_normalized": 12,
+        "input_hyphen_removed": 362,
+        "input_pre_rewrite": 10154,
+        "non_ascii_whitespace": 4,
+        "norm_word_changed": 3361,
+        "orthography_edge_punctuation_stripped": 819,
+        "orthography_edge_punctuation_stripped:U+0022": 19,
+        "orthography_edge_punctuation_stripped:U+0028": 28,
+        "orthography_edge_punctuation_stripped:U+0029": 25,
+        "orthography_edge_punctuation_stripped:U+002C": 328,
+        "orthography_edge_punctuation_stripped:U+002E": 408,
+        "orthography_edge_punctuation_stripped:U+003A": 10,
+        "orthography_edge_punctuation_stripped:U+003B": 4,
+        "orthography_edge_punctuation_stripped:U+201C": 18,
+        "orthography_edge_punctuation_stripped:U+201D": 15,
+        "orthography_edge_unexpected_stripped": 56,
+        "orthography_edge_unexpected_stripped:U+0027": 5,
+        "orthography_edge_unexpected_stripped:U+002A": 1,
+        "orthography_edge_unexpected_stripped:U+002C": 4,
+        "orthography_edge_unexpected_stripped:U+002D": 21,
+        "orthography_edge_unexpected_stripped:U+002E": 4,
+        "orthography_edge_unexpected_stripped:U+005C": 2,
+        "orthography_edge_unexpected_stripped:U+00B4": 19,
+        "orthography_edge_unexpected_stripped:U+2013": 1,
+        "orthography_edge_unexpected_stripped:U+2018": 4,
+        "orthography_edge_unexpected_stripped:U+2019": 7,
+        "orthography_word_count_changed": 72
+      }
+    },
+    "WORD_ALIGNMENT_MISMATCH": {
+      "input_mutation_counts": {
+        "input_pre_rewrite": 128,
+        "norm_word_changed": 20,
+        "orthography_edge_punctuation_stripped": 6,
+        "orthography_edge_punctuation_stripped:U+002C": 2,
+        "orthography_edge_punctuation_stripped:U+002E": 4
+      }
+    }
+  },
+  "nonzero_event_rows_by_status": {
+    "CANDIDATE_RULE_EXECUTION_CLEAN": 3350,
+    "TRANSFORM_NON_IDENTITY": 23,
+    "UNSAFE_TRANSFORM": 381,
+    "WORD_ALIGNMENT_MISMATCH": 2
+  },
+  "provisional": true,
+  "route_status_counts": {
+    "CANDIDATE_RULE_EXECUTION_CLEAN": 3681,
+    "NO_MIT_TABLE": 7325,
+    "TRANSFORM_NON_IDENTITY": 23,
+    "UNSAFE_TRANSFORM": 381,
+    "WORD_ALIGNMENT_MISMATCH": 2
+  },
+  "row_reason_counts_are_non_disjoint": true,
+  "rows": 11412,
+  "schema": "upb-g1-mit-unsafe-audit/1",
+  "sidecar_sha256": "cd14ecaeed3e51fabe926ff781a1d25612f18303645c931a60c2d0166e7e2af2",
+  "sparse_counter_field_policy": {
+    "absent_only_allowed_for_route_status": "NO_MIT_TABLE",
+    "absent_rows_by_status": {
+      "CANDIDATE_RULE_EXECUTION_CLEAN": 0,
+      "NO_MIT_TABLE": 7325,
+      "TRANSFORM_NON_IDENTITY": 0,
+      "UNSAFE_TRANSFORM": 0,
+      "WORD_ALIGNMENT_MISMATCH": 0
+    },
+    "field": "input_mutation_counts"
+  },
+  "unsafe_cleanup_event_counts": {
+    "affricate_tie_normalized": 4,
+    "input_hyphen_removed": 362,
+    "non_ascii_whitespace": 4,
+    "orthography_edge_unexpected_stripped": 56,
+    "orthography_word_count_changed": 72,
+    "punctuation_token_removed": 7,
+    "punctuation_token_removed:U+0022": 1,
+    "punctuation_token_removed:U+002C": 4,
+    "punctuation_token_removed:U+002E": 2,
+    "schema_unknown": 6,
+    "schema_unknown:U+002F": 5,
+    "schema_unknown:U+201C": 1
+  },
+  "unsafe_fallback_event_counts": {
+    "apostrophe_stripped": 26,
+    "diacritic_base_fallback": 27,
+    "diacritic_base_fallback:U+00E2": 1,
+    "diacritic_base_fallback:U+00EB": 9,
+    "diacritic_base_fallback:U+00F5": 4,
+    "diacritic_base_fallback:U+00F6": 1,
+    "diacritic_base_fallback:U+00FC": 9,
+    "diacritic_base_fallback:U+0169": 1,
+    "diacritic_base_fallback:U+1E5B": 1,
+    "diacritic_base_fallback:U+1EA1": 1,
+    "punctuation_passthrough_cleaned": 39,
+    "punctuation_passthrough_cleaned:U+0022": 1,
+    "punctuation_passthrough_cleaned:U+0027": 26,
+    "punctuation_passthrough_cleaned:U+002C": 4,
+    "punctuation_passthrough_cleaned:U+002E": 2,
+    "punctuation_passthrough_cleaned:U+002F": 5,
+    "punctuation_passthrough_cleaned:U+201C": 1,
+    "unmapped_passthrough": 1,
+    "unmapped_passthrough:U+00F8": 1
+  },
+  "unsafe_input_mutation_event_counts": {
+    "input_apostrophe_normalized": 12,
+    "input_hyphen_removed": 362,
+    "input_pre_rewrite": 10154,
+    "non_ascii_whitespace": 4,
+    "norm_word_changed": 3361,
+    "orthography_edge_punctuation_stripped": 819,
+    "orthography_edge_punctuation_stripped:U+0022": 19,
+    "orthography_edge_punctuation_stripped:U+0028": 28,
+    "orthography_edge_punctuation_stripped:U+0029": 25,
+    "orthography_edge_punctuation_stripped:U+002C": 328,
+    "orthography_edge_punctuation_stripped:U+002E": 408,
+    "orthography_edge_punctuation_stripped:U+003A": 10,
+    "orthography_edge_punctuation_stripped:U+003B": 4,
+    "orthography_edge_punctuation_stripped:U+201C": 18,
+    "orthography_edge_punctuation_stripped:U+201D": 15,
+    "orthography_edge_unexpected_stripped": 56,
+    "orthography_edge_unexpected_stripped:U+0027": 5,
+    "orthography_edge_unexpected_stripped:U+002A": 1,
+    "orthography_edge_unexpected_stripped:U+002C": 4,
+    "orthography_edge_unexpected_stripped:U+002D": 21,
+    "orthography_edge_unexpected_stripped:U+002E": 4,
+    "orthography_edge_unexpected_stripped:U+005C": 2,
+    "orthography_edge_unexpected_stripped:U+00B4": 19,
+    "orthography_edge_unexpected_stripped:U+2013": 1,
+    "orthography_edge_unexpected_stripped:U+2018": 4,
+    "orthography_edge_unexpected_stripped:U+2019": 7,
+    "orthography_word_count_changed": 72
+  },
+  "unsafe_row_reason_buckets": [
+    {
+      "reasons": [
+        "apostrophe_normalized",
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "unknown:fallback_counts:apostrophe_stripped"
+      ],
+      "rows": 2
+    },
+    {
+      "reasons": [
+        "apostrophe_normalized",
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "unexpected_edge_punctuation",
+        "unknown:fallback_counts:apostrophe_stripped"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "apostrophe_normalized",
+        "edge_punctuation_stripped",
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "unknown:fallback_counts:apostrophe_stripped"
+      ],
+      "rows": 8
+    },
+    {
+      "reasons": [
+        "apostrophe_normalized",
+        "edge_punctuation_stripped",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "unknown:fallback_counts:apostrophe_stripped"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "diacritic_base_fallback",
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "norm_word_changed"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "diacritic_base_fallback",
+        "edge_punctuation_stripped",
+        "input_pre_rewrite",
+        "norm_word_changed"
+      ],
+      "rows": 15
+    },
+    {
+      "reasons": [
+        "diacritic_base_fallback",
+        "edge_punctuation_stripped",
+        "norm_word_changed"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "diacritic_base_fallback",
+        "norm_word_changed"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "input_pre_rewrite",
+        "norm_word_changed"
+      ],
+      "rows": 93
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "unknown:fallback_counts:apostrophe_stripped"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "unexpected_edge_punctuation",
+        "word_count_changed"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "unknown:cleanup_counts:affricate_tie_normalized",
+        "unknown:control_cleanup_counts:affricate_tie_normalized"
+      ],
+      "rows": 2
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "unknown:cleanup_counts:affricate_tie_normalized",
+        "unknown:control_cleanup_counts:affricate_tie_normalized",
+        "word_count_changed"
+      ],
+      "rows": 2
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "word_count_changed"
+      ],
+      "rows": 5
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "norm_word_changed"
+      ],
+      "rows": 113
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "schema_unknown"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "unknown:cleanup_counts:punctuation_token_removed",
+        "unknown:cleanup_counts:punctuation_token_removed:U+0022",
+        "unknown:control_cleanup_counts:punctuation_token_removed",
+        "unknown:control_cleanup_counts:punctuation_token_removed:U+0022"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "unknown:fallback_counts:apostrophe_stripped"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "norm_word_changed",
+        "unexpected_edge_punctuation"
+      ],
+      "rows": 3
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_hyphen_removed",
+        "norm_word_changed",
+        "word_count_changed"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "unknown:fallback_counts:apostrophe_stripped"
+      ],
+      "rows": 10
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "unexpected_edge_punctuation"
+      ],
+      "rows": 36
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "unexpected_edge_punctuation",
+        "word_count_changed"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "word_count_changed"
+      ],
+      "rows": 53
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "non_ascii_whitespace",
+        "norm_word_changed"
+      ],
+      "rows": 4
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "schema_unknown"
+      ],
+      "rows": 5
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "unknown:cleanup_counts:punctuation_token_removed",
+        "unknown:cleanup_counts:punctuation_token_removed:U+002C",
+        "unknown:control_cleanup_counts:punctuation_token_removed",
+        "unknown:control_cleanup_counts:punctuation_token_removed:U+002C"
+      ],
+      "rows": 4
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "norm_word_changed",
+        "punctuation_passthrough_cleaned",
+        "unknown:cleanup_counts:punctuation_token_removed",
+        "unknown:cleanup_counts:punctuation_token_removed:U+002E",
+        "unknown:control_cleanup_counts:punctuation_token_removed",
+        "unknown:control_cleanup_counts:punctuation_token_removed:U+002E"
+      ],
+      "rows": 2
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "norm_word_changed",
+        "unexpected_edge_punctuation"
+      ],
+      "rows": 5
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "norm_word_changed",
+        "unexpected_edge_punctuation",
+        "word_count_changed"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "norm_word_changed",
+        "unmapped_passthrough"
+      ],
+      "rows": 1
+    },
+    {
+      "reasons": [
+        "edge_punctuation_stripped",
+        "norm_word_changed",
+        "word_count_changed"
+      ],
+      "rows": 2
+    },
+    {
+      "reasons": [
+        "input_hyphen_removed",
+        "norm_word_changed"
+      ],
+      "rows": 2
+    },
+    {
+      "reasons": [
+        "input_pre_rewrite",
+        "norm_word_changed",
+        "unexpected_edge_punctuation"
+      ],
+      "rows": 1
+    }
+  ],
+  "unsafe_row_reason_counts_by_language": {
+    "sw": {
+      "apostrophe_normalized": 1,
+      "diacritic_base_fallback": 3,
+      "edge_punctuation_stripped": 31,
+      "input_hyphen_removed": 14,
+      "non_ascii_whitespace": 4,
+      "norm_word_changed": 32,
+      "punctuation_passthrough_cleaned": 7,
+      "schema_unknown": 4,
+      "unexpected_edge_punctuation": 4,
+      "unknown:cleanup_counts:punctuation_token_removed": 2,
+      "unknown:cleanup_counts:punctuation_token_removed:U+002C": 1,
+      "unknown:cleanup_counts:punctuation_token_removed:U+002E": 1,
+      "unknown:control_cleanup_counts:punctuation_token_removed": 2,
+      "unknown:control_cleanup_counts:punctuation_token_removed:U+002C": 1,
+      "unknown:control_cleanup_counts:punctuation_token_removed:U+002E": 1,
+      "unknown:fallback_counts:apostrophe_stripped": 1,
+      "unmapped_passthrough": 1
+    },
+    "xh": {
+      "apostrophe_normalized": 1,
+      "edge_punctuation_stripped": 117,
+      "input_hyphen_removed": 110,
+      "norm_word_changed": 119,
+      "punctuation_passthrough_cleaned": 9,
+      "schema_unknown": 2,
+      "unexpected_edge_punctuation": 6,
+      "unknown:cleanup_counts:punctuation_token_removed": 5,
+      "unknown:cleanup_counts:punctuation_token_removed:U+0022": 1,
+      "unknown:cleanup_counts:punctuation_token_removed:U+002C": 3,
+      "unknown:cleanup_counts:punctuation_token_removed:U+002E": 1,
+      "unknown:control_cleanup_counts:punctuation_token_removed": 5,
+      "unknown:control_cleanup_counts:punctuation_token_removed:U+0022": 1,
+      "unknown:control_cleanup_counts:punctuation_token_removed:U+002C": 3,
+      "unknown:control_cleanup_counts:punctuation_token_removed:U+002E": 1,
+      "unknown:fallback_counts:apostrophe_stripped": 2,
+      "word_count_changed": 4
+    },
+    "yo": {
+      "apostrophe_normalized": 10,
+      "diacritic_base_fallback": 15,
+      "edge_punctuation_stripped": 229,
+      "input_hyphen_removed": 106,
+      "input_pre_rewrite": 230,
+      "norm_word_changed": 230,
+      "punctuation_passthrough_cleaned": 21,
+      "unexpected_edge_punctuation": 39,
+      "unknown:cleanup_counts:affricate_tie_normalized": 4,
+      "unknown:control_cleanup_counts:affricate_tie_normalized": 4,
+      "unknown:fallback_counts:apostrophe_stripped": 21,
+      "word_count_changed": 62
+    }
+  },
+  "unsafe_rows": 381
+}
