@@ -968,6 +968,12 @@ def select_prompt_pairs(rows: Sequence[PoolRow],
     for condition, r, donor in triples:
         emitted_per[condition] += 1
         row_out = dict(r.raw)
+        # Unique filename per (row, condition): generation manifests key wav
+        # paths by filename, so three conditions sharing one filename would
+        # overwrite each other's audio. Original recorded in challenge.
+        row_out["filename"] = (f"{r.filename}__pp_"
+                               + {"donor": "donor", "parent": "parent",
+                                  "unseen_speaker": "unseen"}[condition])
         original_prompt = r.raw.get("prompt_audio")
         row_out["prompt_audio"] = donor.raw["prompt_audio"]
         for key in ("prompt_ipa", "prompt_text"):
@@ -988,6 +994,7 @@ def select_prompt_pairs(rows: Sequence[PoolRow],
         out_rows.append(_annotate(
             r, stratum="prompt_pair", reliability=REAL_ROW, edges=edges, out=row_out,
             challenge={"mode": "prompt_pairs", "prompt_condition": condition,
+                       "original_filename": r.filename,
                        "original_prompt_audio": original_prompt,
                        "donor": {"filename": donor.filename, "speaker": donor.speaker,
                                  "manifest": donor.source, "line": donor.line_no,

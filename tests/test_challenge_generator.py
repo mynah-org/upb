@@ -367,7 +367,7 @@ def test_prompt_pairs_emits_three_conditions_per_contrast_row(tmp_path):
         assert r["challenge"]["donor"]["prompt_audio"] == r["prompt_audio"]
         # donor/unseen prompts are language-matched; parent prompts are
         # cross-language by design (parent voice on a foreign target).
-        expected_lang = {"c3.wav": "it"}.get(r["filename"], "fr")
+        expected_lang = {"c3.wav": "it"}.get(r["challenge"]["original_filename"], "fr")
         assert r["prompt_audio"].startswith("/prompts/")
         if cond == "parent":
             assert ("_it" in r["prompt_audio"]) == (expected_lang == "fr")
@@ -379,11 +379,13 @@ def test_prompt_pairs_emits_three_conditions_per_contrast_row(tmp_path):
     # target audio/IPA invariant across conditions (voice-prompt invariance design)
     by_file = {}
     for r in real:
-        by_file.setdefault(r["filename"], set()).add((r["audio"], r["ipa"]))
+        by_file.setdefault(r["challenge"]["original_filename"], set()).add((r["audio"], r["ipa"]))
     assert all(len(v) == 1 for v in by_file.values())
-    # original prompt recorded for provenance
-    c1 = next(r for r in real if r["filename"] == "c1.wav")
+    # original prompt recorded for provenance; filenames unique per condition
+    assert len({r["filename"] for r in real}) == len(real)
+    c1 = next(r for r in real if r["filename"].startswith("c1.wav__pp_"))
     assert c1["prompt_original_audio"] == "/data/p_c1.wav"
+    assert c1["challenge"]["original_filename"] == "c1.wav"
 
 
 def test_prompt_pairs_unseen_speaker_overlap_fails_closed(tmp_path):
