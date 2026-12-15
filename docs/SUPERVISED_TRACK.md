@@ -1295,3 +1295,47 @@ checkpoints, matching the FX family); `--save-every` comma lists are proven by t
 checkpoints at exactly 500/1000/2000/3000/4000, and RAW+EMA keys verified in FX3-500. Both 6-step smokes
 PASS with outputs read (checkpoint-000006 produced, parent hash `0eedf70c…`, cleanup COMPLETE). Stage-1
 training (CTRL-11 on dgx, BAL-11 on dgx2) launches only after this amendment is committed.
+
+## 23. Block CFG-EOS: why guidance holds the stop gate (PRE-REGISTERED 2026-12-15; inference-only, parallel to B1; design by Neon High, `reviews/20261215_research/NEON_CFG_INVESTIGATION_20261215.md`)
+
+**Phenomenon.** FX3-500 EMA, French n=100, seed 11: cfg=2.0 → PER 0.104, caps 1/100; cfg=1.0 → PER 0.168,
+caps 54/100. Decomposition (`CFG1_VS_CFG2_DECOMP_20261215.md`): penalty is intrinsic (completed-both
+del 198 vs 102, sub 424 vs 282), truncation tail-del 82 vs 1 is a minority component, capped audio is long
+but phone-poor, guided EOS crosses (+0.91) where cond-only capped traces sit at −6.14. Stage-0 STIT bounds:
+cfg=1 generations are slower and quieter than real (7.37 phones/active-s, −32.7 dBFS, trail bimodal),
+speaker-clustered caps. Implementation facts: at cfg=1 the evaluator drops the unconditional row entirely;
+`out_eos` is affine in z, so `eos_guided = eos_uncond + cfg·(eos_cond − eos_uncond)` at fixed history;
+`out_norm` precedes CFG (guided-z norm inflation candidate); text/voice dropout are independent in
+`objective3.py` (voice-only unconditional row is in-distribution).
+
+**Hypotheses (ranked, falsifiable).** H-Direct: contrastive EOS boost at cfg=2 masks weak cond-only EOS
+calibration (Δeos<0 mid-utterance protects pauses, >0 at end triggers stop) plus M-A narrow-peak/absorbing
+post-end attractor. H-Indirect: unguided flow conditioning drifts the autoregressive trajectory (duration
+stretch, deletions) so clean end states are never reached. H-SharedAxis: French 4k degradation is the
+opposite pole — exposure grows ‖z_cond−z_uncond‖, fixed cfg=2 over-extrapolates (insertions +47–62%, RMS
++3.7 dB). B1 continues unaffected; this block authorises no training and no serving-threshold change.
+
+**Stage 1 — tomography + 2×2 factorial (≤0.25 GPU-h, after the diagnostic script passes its pure tests).**
+New diagnostic script (separate from the pinned evaluator, which is never edited) logging per frame:
+`eos_cond`, `eos_uncond`, `eos_guided`, Δeos, ‖z_cond‖/‖z_uncond‖/‖z_guided‖/‖z_cond−z_uncond‖, cos,
+‖x_lat‖ and step velocity; +8 shadow frames past any crossing; R=2 forced for logging with a 2-item
+R=1-vs-R=2 parity check at cfg=1 (bf16 tolerance, identical caps/PER) before any mechanism claim.
+Items: 28 stratified from the frozen panel by the Stage-0 rules (8 clean post-end caps, 8 high-deletion
+caps, 6 stretched completions, 5 controls, 1 high-insertion cap; named examples in the Neon review).
+Passes per item: TF (teacher-forced real Mimi latents), C22, C11 (R=2 logged), C21 (`cfg_flow=2,cfg_eos=1`),
+C12 (`cfg_flow=1,cfg_eos=2`), all seed 11; plus TF+C22 on 10 items at FX3-2k/4k for ‖Δz‖ drift.
+Decision matrix as in the Neon review §3 (direct vs indirect vs hybrid M-A/M-B patterns).
+
+**Stage 2 — targeted margin arms (≤0.45 GPU-h, gated on Stage 1).** Full panel (n=100, seed 11), at most
+five arms: coupled cfg 1.35 and 1.60; the best Stage-1 decoupled arm (`cfg_flow≈1.5, cfg_eos=2`), z-rescale
+(φ=0.5, EOS input unchanged), or text-only unconditional row (feasibility verified above); `FX3-4k @ cfg=1.5`
+as the shared-axis falsifier; cfg=1/temp=0.05 only if Stage 1 implicates flow noise. Candidate acceptance
+(exploratory, non-promoting): caps ≤2/100, zero added premature truncations (tail_del +≤1 item), paired
+ΔPER CI upper ≤+0.015 vs cfg=2 with duration/RMS closer to real. Stop rule: no arm passing → stop; escalate
+to training-side calibration/distillation design, do not tune further by sweep.
+
+**Stage 3 (only on a Stage-2 pass, ≤0.25 GPU-h):** multi-seed {11,29,47} robustness of the winning arm +
+one cross-language panel + honest efficiency benchmark (`RTF_ref` = wall / real-reference duration,
+quality-gated comparisons, B=1 and batched regimes; any cfg≠1 keeps R=2 — no per-step saving claimed).
+Total block ceiling 0.95 GPU-h. Every cell that fails recogniser/codec calibration is INCONCLUSIVE
+(Xhosa clicks are acoustically inspected, never PER-judged).

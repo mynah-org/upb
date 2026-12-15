@@ -123,10 +123,11 @@ blocks between PXZS and W2), not encoder retraining. Worker receipts:
 Same checkpoint/panel/seed at cfg=1.0 (direct `run_generate.sh`, EMA):
 corpus PER 0.168 but **54/100 items hit the 240-frame cap**, vs cfg=2.0
 PER 0.104 with 1/100 caps. Guidance is therefore load-bearing for stopping
-in this system, not only for intelligibility: removing it collapses EOS
-behaviour while PER moves toward the real-speech floor (0.178). The
-sub-floor cfg=2 PER is partly guidance sharpening, and the cap explosion
-at cfg=1 supports testing decoupled flow/EOS guidance in E1
+in this system, not only for intelligibility. Correction (Neon review):
+0.168 must not be read as "near the real floor" — total edits rise 61%
+(986 → 1585) with deletions ×2.58; the decomposition receipt
+(`CFG1_VS_CFG2_DECOMP_20261215.md`) carries the corrected reading. The
+cap explosion at cfg=1 supports testing decoupled flow/EOS guidance in E1
 (`CFG-DeltaEOS`) before any serving-threshold change. Scored with
 `UPB_PRESERVE_CONDITION=upb_true_cfg1`; the queued score entry failed on
 the cfg2 condition default and was completed manually, no regeneration.

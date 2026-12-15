@@ -21,8 +21,10 @@ EOS trace = guided-logit journal from the pinned evaluator.
 | cfg1 capped (54) | cfg1 | 118 | 290 | 461 | 0.1668 | 0.968 | 19.20 | −6.14 | −3.48 |
 | cfg1 capped (54) | cfg2 (same items) | 84 | 87 | 338 | 0.0977 | 1.000 | 10.21 | +0.86 | +0.91 |
 
-Caps: cfg1 54/100, cfg2 1/100 (the same 46 items complete under both;
-1 cfg2 cap is inside the cfg1-completed set by the completed-both filter).
+Caps: cfg1 54/100, cfg2 1/100. Correction (Neon review, 2026-12-15): the
+single cfg2 cap (`fr__7239_2432_000061`, capped under both, EOS peak ≈ −2.78
+then falling to −5.48) sits inside `cfg1_capped`, not in completed-both;
+the completed-both n=46 is identical by construction in both summaries.
 
 ## Readings (hypotheses, pending Neon investigation)
 
@@ -33,9 +35,18 @@ Caps: cfg1 54/100, cfg2 1/100 (the same 46 items complete under both;
 - Capped cfg1 items are not post-end babble by these measures: tail
   insertions are tiny in both conditions (cfg1 capped tail_ins total 3),
   hypothesis/phone ratio is 0.968 (recogniser hears *fewer* phones), and
-  the crude tail-repetition proxy is identical (0.045). The extra ~9 s of
-  audio on capped items is largely non-phone content for the recogniser
-  (silence/drift/repetition below phone level — to be checked acoustically).
+  the crude tail-repetition proxy is identical (0.045). Stage-0 v2 split
+  (Neon-requested): of the cfg1 deletion excess, tail deletions after the
+  last matched reference token are 82 total (63 on capped items) vs 1 at
+  cfg2 — a real truncation component — but internal deletions still
+  dominate (404 vs 186). The extra ~9 s of audio on capped items is largely
+  non-phone content for the recogniser (silence/drift/repetition below
+  phone level — to be checked acoustically). STIT bounds on cfg1 WAVs:
+  effective speech 13.15 s mean, trail mean 2.74 s (median 0.94, p90 7.36 —
+  bimodal), acoustic active 8.95 s, phones/active 7.37 (slower than real
+  8.27), RMS −32.7 dBFS (much quieter than cfg2 −27.1 and real −26.2).
+  Capping is strongly speaker-clustered (fr-8582 6/6, fr-12541 7/8,
+  fr-8778 7/8, fr-13634 6/8 vs fr-12981 0 caps).
 - EOS behaviour splits cleanly: cfg2 guided logits end at +0.91 mean
   (crossing −1.0 triggers the countdown stop); cfg1 capped items end at
   −6.14 with max −3.48 (never approach the threshold), while cfg1 items
