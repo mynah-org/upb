@@ -14,8 +14,8 @@ capability was measured on the EXACT released file.
 ## Current pointers (update with every promotion)
 | what | which | where | state |
 |---|---|---|---|
-| latest PUBLIC UPB model | `v0.2.0-preview.1` (G1: W2-HYBRID step 8,000, EMA weights; evaluated preview languages cs, en, it, sw) | hub repository `gabrione/pocket-tts-upb`, tag `v0.2.0-preview.1` | published 2026-12-14; 41/41 files verified against approved staging; `v0.1.0` never overwritten |
-| previous PUBLIC UPB model | `v0.1.0` (G0: encoders over the frozen Mixed23 backbone) | hub repository `pocket-tts-upb`, tag `v0.1.0` | published 2026-12-02; reproducible from its tag; never overwritten |
+| latest PUBLIC UPB model | `v0.2.0-preview.2-rev3` (A0 recommended root, A1 experimental variant; G1-original retained) | hub repository `gabrione/pocket-tts-upb`, tag `v0.2.0-preview.2-rev3` | published 2026-12-15; 17/17 files and hashes verified before immutable tag creation; `v0.2.0-preview.1` never overwritten |
+| previous PUBLIC UPB model | `v0.2.0-preview.1` (G1: W2-HYBRID step 8,000, EMA weights; evaluated preview languages cs, en, it, sw) | hub repository `gabrione/pocket-tts-upb`, tag `v0.2.0-preview.1` | published 2026-12-14; 41/41 files verified; never overwritten |
 | latest INTERNAL validated training anchor | G1 = `W2-HYBRID` step 8,000 (sha256 `0eedf70c…29e5`), full resumable checkpoint | worker 1 campaign tree; verified copy on worker 2 (`docs/MODEL_REGISTRY.md`) | every arm of December forks from its EMA |
 | active EXPERIMENTAL checkpoints | plain Kabyle arms (`K0`, `K0b`, `K0L`, `K0Lb`, `K0X`, `K0Xb`), plain chain (`A0`, `A0b`), French dose arms (`FS0`, `FR1`, `FP1`, `FR3`, …), contrast and retention arms (`A`, `AB`, `AB6n`, `B6d`, …), plain holdouts (`PXZS1`, `PXZS2`) | `~/upb-runtime/exp/nc1/<ARM>/train/` on the worker that trained them | NONE is a release candidate (see "eligible" below) |
 | capabilities per checkpoint | G0, G1: `docs/MODEL_CAPABILITY.md`; arms: the readout sections named in `FINDINGS.md` | — | Kabyle and French exist ONLY in experimental arms: no public file has them |
@@ -65,9 +65,22 @@ capability was measured on the EXACT released file.
 7c. **A human listens** to the samples before any approval is asked (the owner at least). No listening, no upload.
 8. **Independent review** of the candidate (decision and claims) and of the package (loader, reproducibility), by
    two reviewers (`docs/agent-workflow.md`); reconciliation in `reviews/<date>_release/`.
-9. **Owner's approval of the exact files** (tag, directory listing with hashes, card text). Then upload into the
-   tag's own directory of the hub repository, tag it, verify the hub's file hashes against `SHA256SUMS`, record it
-   in `docs/RELEASE_REGISTRY.md`. The default branch and every earlier tag stay untouched.
+8b. **Dataset & Sources card section.** Before approval, the HF README/model card has a readable `Dataset & Sources`
+   section. It distinguishes sources actually used from sources merely evaluated and records, where known, the
+   dataset names, languages, direct public URLs, revisions, splits, licences, foundation, tokenizer, codec, G2P,
+   frontend route, and links to the UPB tables and preprocessing/training code. It states the exact genealogy of
+   G1, A0, A1 and future derivatives, and names every unrecovered revision or licence instead of guessing. It does
+   not redistribute restricted audio, transcripts, prompts or tables. Detailed receipts remain linked from the card;
+   the main README stays concise.
+9. **Release integrity, then owner's approval.** Finalise the README/card, configurations, licence files, receipts,
+   examples and every other release artefact first. Only the frozen complete bundle may then generate `RELEASE.json`
+   and `SHA256SUMS` (checksums are generated last). Verify the complete bundle before upload: internal manifest
+   hashes, checksum pass, clean-environment loader smoke, expected file list, no caches/secrets/private paths and
+   the approved script hashes. Record the exact pre-upload directory and its digest. After the upload, verify the
+   remote revision's complete file set and hashes against that frozen bundle. Create the immutable Hub tag only
+   after this remote verification passes, then verify that the tag resolves to the checked revision and record it in
+   `docs/RELEASE_REGISTRY.md`. The default branch and every earlier tag stay untouched; a correction receives a new
+   revision/tag rather than mutating an existing one.
    For G1 `v0.2.0-preview.1` this step is already complete and must not be repeated on the immutable tag; the
    registry records Hub commit `846c73a40092692f89363f4965b639d8d3119a52` and 41/41 verified files. A future
    companion Reproducibility Pack uses a separate owner-approved tag/path (for example

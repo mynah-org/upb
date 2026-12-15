@@ -1,8 +1,8 @@
 # UPB G1 reproducibility pack — manifest-only public companion
 
-Status: **owner-approved and preflighted for publication as `v0.2.0-preview.1-repro.1`**. The available HF
-credential is read-only, so the upload is currently blocked before branch creation. This companion is separate from
-the immutable model tag and does not modify the published checkpoint, pool or G1 tag.
+Status: **PUBLISHED as `v0.2.0-preview.1-repro.1`** in the separate companion path
+`reproducibility/v0.2.0-preview.1-repro.1/`. Hub commit/tag: `9f5c9669ef7128ae61d4e07bd7ded082bedb8f7c`.
+This companion is separate from the immutable model tag and does not modify the published checkpoint, pool or G1 tag.
 
 This pack identifies the exact G1 data contract without redistributing audio, model weights or raw source text.
 The worker-local sidecar and receipts are the effective metadata artefacts. The HF companion contains their
@@ -107,10 +107,11 @@ the declared upstream sources and their exact historical revisions. The preserve
 join evidence are therefore referenced by hash, not redistributed. The two original DGX sidecar receipts are retained
 as `RECEIPT_REBUILD2.json` comparisons; the public STIT receipts validate the sanitized companion outputs.
 
-## Publication preflight status
+## Publication verification
 
 The public-safe bundle passed on both DGX workers with SHA-256
-`8b6abb6932408a6539f09ad8ee9d96e58a061d896602457ffaca69d8c2e04344` for `SHA256SUMS`. The G1 base resolved before
-the attempted upload to commit `846c73a40092692f89363f4965b639d8d3119a52`; neither the staging branch nor
-`v0.2.0-preview.1-repro.1` exists. Publication requires replacing the available `gabrione` read token with an
-already-authenticated write-capable credential. No login flow was started and no credential was copied or exposed.
+`8b6abb6932408a6539f09ad8ee9d96e58a061d896602457ffaca69d8c2e04344` for `SHA256SUMS`. The published pack was
+downloaded from the companion tag and passed the same checksum, public-boundary, row-count and STIT receipt checks.
+The companion commit is `9f5c9669ef7128ae61d4e07bd7ded082bedb8f7c`; the G1 model tag still resolves to
+`846c73a40092692f89363f4965b639d8d3119a52`. Public index:
+`https://huggingface.co/gabrione/pocket-tts-upb/tree/v0.2.0-preview.1-repro.1/reproducibility/v0.2.0-preview.1-repro.1`.
