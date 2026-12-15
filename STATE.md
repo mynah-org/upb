@@ -9,6 +9,12 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 ## ACTIVE SCIENTIFIC READOUT — 2026-12-14
 
+- **Three independent milestones — 2026-12-15**: RELEASE, G1.1-MIT and RESEARCH are now explicitly decoupled. The A0/A1 release candidate may be judged as a documented acoustic/voice-cloning research preview without claiming causal boundary control; G1.1 first proceeds through inference-only compatibility and fail-closed row repair; EOS/prosody/composition continue independently. The release decision and exact prepublish checks are in `reviews/20261215_research/RELEASE_A0_A1_CANDIDATE_20261215.md`; the cumulative Neon-reviewed forward proposal is in `reviews/20261215_research/NEON_FORWARD_PROPOSAL_20261215.md`. No Hub upload or new training was started.
+
+- **A0/A1 release evidence — 2026-12-15**: on the matched 127-row EMA panel at seed 11, G1/A0/A1 cap rates are respectively `2.36% / 0.79% / 0%`, while long-tail rates are `8.66% / 11.02% / 11.81%`. This supports a preview discussion but not a regression-free promotion: A0 is the conservative default staging candidate, A1 is an explicitly labelled research variant, and G1 remains the reference/public default until the owner approves exact staged files. Human listening is positive but exploratory and ASR/forced-alignment completeness is still unverified.
+
+- **A0/A1 HF candidate staging — 2026-12-15**: an owner-review-only bundle is prepared on `dgx` at `~/upb-runtime/releases/v0.2.0-preview.2-rc1-staging-20261215/candidate/`. A0 is the root default and A1 is under `variants/a1/`; candidate manifest SHA is `bcd31298…35276` and `SHA256SUMS` SHA is `150aed98…e912`. A0 clean-load/two-frame CPU smoke passed; A1 clean-load, missing-typed-input refusal and valid typed-input smoke passed. The first staging attempt exposed and corrected a real packaging mismatch (old release `upbn` modules versus the current `keep_punctuation` contract); current module hashes are receipt-pinned. No Hub upload was performed.
+
 - **Prompt-tail / prompt-identity diagnostics — 2026-12-15**: the owner-authorised A0/A1 generation-only chain
   completed on both DGX workers. Build, FLAC loader smoke, trim, swap and STAGE0 readout passed in the final lanes;
   the paired summary covers 127/127 rows per arm with zero invalid rows (`reviews/20261215_research/
