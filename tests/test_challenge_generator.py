@@ -365,10 +365,14 @@ def test_prompt_pairs_emits_three_conditions_per_contrast_row(tmp_path):
         assert "split" not in r and "prompt_policy" not in r and "prompt_duration" not in r
         assert r["prompt_donor_filename"] and r["prompt_donor_speaker"]
         assert r["challenge"]["donor"]["prompt_audio"] == r["prompt_audio"]
-        # language-matched: it contrast rows never receive fr prompts and vice versa
+        # donor/unseen prompts are language-matched; parent prompts are
+        # cross-language by design (parent voice on a foreign target).
         expected_lang = {"c3.wav": "it"}.get(r["filename"], "fr")
         assert r["prompt_audio"].startswith("/prompts/")
-        assert ("_it" in r["prompt_audio"]) == (expected_lang == "it")
+        if cond == "parent":
+            assert ("_it" in r["prompt_audio"]) == (expected_lang == "fr")
+        else:
+            assert ("_it" in r["prompt_audio"]) == (expected_lang == "it")
         # donor prompt_ipa (when copied) never equals the target ipa (select_prompt guard)
         if "prompt_ipa" in r:
             assert r["prompt_ipa"].strip() != r["ipa"].strip()

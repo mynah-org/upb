@@ -42,8 +42,10 @@ Modes (select with repeated ``--mode``):
   (requires ``filename``/``language``/``audio``/``ipa``/``speaker``, the generation
   manifest convention below) is emitted once per prompt condition
   (``donor`` / ``parent`` / ``unseen_speaker``), with the prompt fields replaced by a
-  deterministic, language-matched donor drawn from the matching ``--prompt-pool``
-  manifest; the target ``audio``/``ipa`` never change. Stratum ``prompt_pair``,
+  deterministic donor drawn from the matching ``--prompt-pool`` manifest:
+  language-matched for ``donor``/``unseen_speaker``, cross-language for
+  ``parent`` (a parent-trained voice used only as a voice prompt); the target
+  ``audio``/``ipa`` never change. Stratum ``prompt_pair``,
   reliability ``REAL_ROW``. See "Prompt-pair conventions" below.
 
 Reliability partitioning (documented choice): REAL_ROW rows go to ``--out``;
@@ -880,9 +882,20 @@ def _load_prompt_pool(path: str | Path) -> tuple[list[PoolRow], dict[str, Any]]:
                       "dropped_no_prompt_fields": len(rows) - len(eligible)}
 
 
-def _prompt_candidate_admissible(donor: PoolRow, contrast: PoolRow) -> bool:
-    """Swap guards from build_prompt_variants / eval_upb_native.select_prompt."""
-    if donor.language != contrast.language:
+def _prompt_candidate_admissible(donor: PoolRow, contrast: PoolRow,
+                                 condition: str = "donor") -> bool:
+    """Swap guards from build_prompt_variants / eval_upb_native.select_prompt.
+
+    Language rule per condition: ``donor``/``unseen_speaker`` prompts are
+    language-matched to the target; the ``parent`` condition is a
+    cross-language parent voice (a prompt recording in a language the parent
+    checkpoint was trained on, used only for its voice) and therefore
+    requires a DIFFERENT language from the target.
+    """
+    if condition == "parent":
+        if donor.language == contrast.language:
+            return False
+    elif donor.language != contrast.language:
         return False
     if os.path.realpath(str(donor.raw["prompt_audio"])) == os.path.realpath(str(contrast.raw["audio"])):
         return False  # prompt_is_target_recording
@@ -932,7 +945,8 @@ def select_prompt_pairs(rows: Sequence[PoolRow],
     for r in eligible:
         for condition in PROMPT_CONDITIONS:
             candidates = sorted(
-                (p for p in pools[condition][0] if _prompt_candidate_admissible(p, r)),
+                (p for p in pools[condition][0]
+                 if _prompt_candidate_admissible(p, r, condition)),
                 key=lambda p: (p.filename, p.source, p.line_no))
             if not candidates:
                 skipped_no_candidate[condition] += 1
