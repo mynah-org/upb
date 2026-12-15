@@ -22,7 +22,16 @@ ap.add_argument("--streams", default="11,29"); ap.add_argument("--rate", type=fl
 ap.add_argument("--agree", type=float, default=0.4); ap.add_argument("--margin", type=int, default=2)
 a = ap.parse_args()
 sys.path.insert(0, a.stit_src)
-from stit import continuation, phonetics, speech_bounds  # noqa: E402
+try:
+    from stit import continuation, phonetics, speech_bounds  # noqa: E402
+except ImportError as exc:
+    # BLOCKED_ON_PIN: stit.continuation exists only on the unmerged research lineage
+    # (dbc3e51); the pinned STIT (8b9631f, docs/PINS.md) does not contain it. Fail
+    # closed with the reason instead of an import traceback. See STIT deep analysis §4 P0.
+    raise SystemExit(
+        "BLOCKED_ON_PIN: stit.continuation is absent from the pinned STIT "
+        f"({a.stit_src}); it requires the merged STIT (pin-bump procedure, STIT analysis P2)"
+    ) from exc
 
 items = json.loads(Path(a.items).read_text())
 ipa = {}

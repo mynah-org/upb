@@ -128,7 +128,9 @@ def run_stit(run_name: str, run_dir: Path, stit_root: Path) -> dict[str, Any]:
     report = artifact_dir / "report.json"
     if obs.exists() or report.exists():
         raise FileExistsError(f"refusing to overwrite STIT artifacts for {run_name}")
-    package = Path(os.environ.get("UPB_STIT_PACKAGE", str(Path.home() / "upb-runtime/tools/stit-canonical-dbc3e51")))
+    # Pinned STIT only (docs/PINS.md commit 8b9631f, deployed ~/upb-runtime/stit/current/src):
+    # the dbc3e51 research lineage is NOT the pin and must not be the silent default.
+    package = Path(os.environ.get("UPB_STIT_PACKAGE", str(Path.home() / "upb-runtime/stit/current/src")))
     if not (package / "stit").is_dir():
         raise RuntimeError(f"STIT package is missing: {package}")
     env = dict(os.environ)
@@ -141,7 +143,8 @@ def run_stit(run_name: str, run_dir: Path, stit_root: Path) -> dict[str, Any]:
     data = load_json(report)
     if proc.returncode not in (0, 1, 2) or data.get("verdict") not in {"PASS", "WARNING", "FAIL", "HOLD", "NOT_MEASURED"}:
         raise RuntimeError(f"unexpected STIT result for {run_name}: rc={proc.returncode} verdict={data.get('verdict')!r}")
-    return {"run": run_name, "manifest": str(manifest.relative_to(stit_root)), "manifest_sha256": sha256(manifest),
+    return {"run": run_name, "stit_package": str(package),
+            "manifest": str(manifest.relative_to(stit_root)), "manifest_sha256": sha256(manifest),
             "report": str(report.relative_to(stit_root)), "report_sha256": sha256(report),
             "exit_code": proc.returncode, "verdict": data.get("verdict"),
             "observations": data.get("observations"), "counts": data.get("counts", {})}
