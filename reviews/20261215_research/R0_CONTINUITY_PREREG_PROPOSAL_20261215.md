@@ -1,8 +1,9 @@
 # R0 — continuity and mechanism readout proposal
 
-Status: **PROPOSED, NOT QUEUED**. This document requests no new training, upload or deployment.
+Status: **OWNER-GO / PRELOCK PASS / CPU PHASE READY**. This document requests no new training, upload or deployment.
 It is the concrete follow-up to the historical recovery and Neon High review. GPU stages require a
-separate owner GO after the three pre-lock items below are filled in.
+the instrument gate below; the owner GO for the cumulative R0 is recorded in the session request. The
+technical receipt is `R0_PRELOCK_RECEIPT_20261215.md`.
 
 ## Question
 
