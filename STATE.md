@@ -82,6 +82,13 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   active standalone UPB jobs. The budget guard reports `used_h=115.004`, `stage_estimate_h=0`, `remaining=64.996`
   against the hard ceiling 180 GPU-h and soft ceiling 140 GPU-h. No new training was launched after A0/A1.
 
+- **Worker state after next-checkpoint proposal — 05:05 UTC**: a fresh read-only check found both workers reachable,
+  both GPUs at 0%, no campaign or standalone `PENDING/RUNNING` entry, no living standalone job, and healthy keeper
+  state (`dgx` idle with no admissible entry; `dgx2` worker lock healthy). Free disk is `dgx` 681 GB and `dgx2`
+  793 GB. The budget guard reports `used_h=115.427`, `stage_estimate_h=0`, `remaining=64.573` under the hard
+  180 GPU-h ceiling. The exact blocker for new work is the owner GO in
+  `reviews/20261215_research/GO_PROPOSAL_NEXT_CHECKPOINT_20261215.md`; no worker is unintentionally stalled.
+
 - **Permanent Dataset Reproducibility Contract**: formalized in commit `1910c8b`, with
   `docs/reproducibility.md` as the single detailed specification and short binding pointers in the agent, plan,
   outcome and release documents. It defines two receipt layers, incremental deltas, rights separation, clean-room
