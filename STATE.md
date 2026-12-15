@@ -36,6 +36,11 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   inference-only parent/retention/RAW-vs-EMA closure**. The cheapest future training discriminator is a
   pre-registered 50/50 replay screen to 4k total steps, only after that closure.
 
+- **Kabyle denominator correction**: the q/k cells in the R0R5 report have exactly 33 scored q tokens and 41
+  scored k tokens per model/reference on both worker outputs; flagged and unmapped tokens are outside those cells.
+  K0L was rescored with the exact dgx probe source and produced identical q/k cells and aggregates. Broader
+  cross-worker tail/token trace parity remains unverified; this correction does not promote the scientific result.
+
 - **Live infrastructure**: `dgx` (`spark-950f`) and `dgx2` (`edgexpert-944a`) are reachable, standalone keepers
   are alive, both GB10 GPUs are idle, and disk free is approximately 668 GB / 792 GB. The live budget guard
   reports `116.79` GPU-h used and `63.21` remaining under the 180 GPU-h ceiling; no new training is running.
