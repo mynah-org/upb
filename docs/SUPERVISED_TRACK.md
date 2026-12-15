@@ -1339,3 +1339,39 @@ one cross-language panel + honest efficiency benchmark (`RTF_ref` = wall / real-
 quality-gated comparisons, B=1 and batched regimes; any cfg≠1 keeps R=2 — no per-step saving claimed).
 Total block ceiling 0.95 GPU-h. Every cell that fails recogniser/codec calibration is INCONCLUSIVE
 (Xhosa clicks are acoustically inspected, never PER-judged).
+
+## 24. Block B2 (CONDITIONAL — designed 2026-12-15, NOT launched; executes only on the §22.3 D1 reading)
+
+Trigger recap (Neon T1 design, §22.3): **B2-A SEQ-FR-KAB** iff B1 finds a stable operating point (recipe\*,
+t\*) passing French acquisition + parent retention + EOS gates; **B2-B SCHEDULE-EOS-FIX** iff both B1 arms
+degrade by 4k at equal exposure while preserving parents. Split outcome (both French-degrade, BAL protects
+retention) goes to B2-A with BAL replay and t\* as the operating point, without claiming 4k solved. If D1 is
+inconclusive on retention power grounds, B2 does not launch until the retention panel is enlarged (CPU/GPU
+generation-only, panel_test8 at more rows/language — a Stage-2.5 eval prep, not new training).
+
+**B2-A design (cumulative acquisition, the UPB100-shaped test).** Parent: the winning B1 checkpoint at t\*
+(both seeds if Stage-2 ran, else seed 11), EMA basis for the fork as in all continuations so far, recorded
+exact SHA. Donor: Kabyle `kab_train.jsonl` (Common Voice 17 Kabyle, CC0 recorded in the K0L worker receipt;
+tarball hash gap carried as labelled limitation, pool NON-PROMOTABLE until closed), `--max-donor-rows 3000`
+as K0L. Replay: G1 pool **plus French** — implementation ticket before launch: (i) build a merged replay
+manifest (r9pool7s 11,412 rows + FR donor R3 722 rows tagged `fr`) with its own receipt/hash on both workers,
+(ii) add a `UPB_REPLAY_MANIFEST` override to `standalone/run_train.sh` (default unchanged), deployed
+symmetrically and smoke-verified; replay languages then `en,it,hi,xh,yo,sw,cs,fr`, `--replay-stratified`
+with quota by the §22 BAL rule over 8 languages. Steps 2,000, checkpoints 250/500/1000/2000, RAW+EMA evals;
+extend to 4k only if 2k still improves q with zero French/parent/EOS regression. Gates: Kabyle q recall
+≥0.55 with k-FA ≤0.05 (CI ≤0.10), coverage ≥0.95 (zˤ only if its cell calibrates); French retention paired
+ΔPER CI upper ≤+0.015 vs FR(t\*) and contrast recall drop ≤0.05; G1 retention and EOS as §22.4. Budget
+≤30 GPU-h hard sub-ceiling including evals; expected ~10–14.
+
+**B2-B design (only on its trigger).** BAL recipe with cosine LR decay to 0.1× (warmup unchanged), 2 seeds,
+checkpoints 100/250/500/1k/2k, identical gates; donor-share titration (0.25 vs 0.5) is the pre-registered
+alternative arm if D1 shows exposure-count rather than schedule as the binding variable — pick exactly one
+at B2 preregistration time from the D1 numbers, recorded there before any run.
+
+**Tamil (separate conditional track, not B2).** B11/TAE2 stay diagnostics (LoRA/head-refit artefacts, no
+full-backbone parent). A Tamil cumulative cell enters only after: (a) B11 short-item failure stratification
+by speaker × length is reproduced from generation artifacts (locate-first task, STATE next-actions), and
+(b) a full-backbone Tamil donor pool receipt exists. Until then Tamil informs EOS/short-utterance science
+only. No section of §24 authorises a run by itself: each branch needs its trigger reading, a committed
+entry (this section completed with the D1 numbers), smokes read, and — for training — the standing
+Neon-validation requirement.
