@@ -91,6 +91,13 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   Rule-2 French contrasts, per-language retention + EOS gates; NON-PROMOTABLE until FR/KAB upstream receipts
   close) is the adopted next training design — preregister it only on Gate-0 readout; B2 (SEQ-FR-KAB or
   SCHEDULE-EOS-FIX) strictly on B1 trigger. K0X/K0Xb@4000 gens PASS, probe scoring running at patch time.
+- **CFG/EOS mechanism track (parallel to B1, no training):** FX3-500 at cfg=1.0 gives PER 0.168 but 54/100
+  frame caps (cfg=2: 0.104, 1 cap); decomposition (`CFG1_VS_CFG2_DECOMP_20261215.md`) shows the penalty is
+  intrinsic (completed-both subset: del 198 vs 102, sub 424 vs 282, tail insertions ~0 in both) and guided
+  EOS logits cross (+0.91) where cond-only capped traces sit at −6.14. Neon High investigation launched
+  (bundle `PROMPT_NEON_CFG1_20261215.md`: pinned evaluator generate loop, upstream flow_lm EOS/guidance,
+  FX3 config, per-item decomp, R0/R49/A0A1 evidence) — mechanism, decoupled-guidance feasibility and a cheap
+  inference-only battery are its questions; preregistration of that battery follows its answer. B1 untouched.
 - **B1 Stage-1 TRAINING QUEUED (Neon PASS-WITH-FIXES, fixes applied pre-launch):** Gate-0 readouts + Probe P2
   done (retention receipt); B1 preregistered (`docs/SUPERVISED_TRACK.md` §22 as amended 2026-12-15: mandatory
   FR EMA 4k eval, W2-anchored duration gate, decidable panel_test8 gates, direct BAL−CTRL + split-outcome D1,
