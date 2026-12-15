@@ -1165,3 +1165,94 @@ calibrated parent languages, paired by sentence against G1-EMA; the Kabyle panel
 and `experiments/r9/v3/`), prove it by reproducing G1's first 250 steps bit for bit against the saved
 `checkpoint_000250.pt`; build the two manifests with receipts; confirm that resume of the anchor run is supported
 by its trainer revision; isolate every arm's directory; then a scientific review of this section.
+
+## 22. Block B1-REPLAY-TITRATION: the cheapest acquisition point, and what replay composition does to stability (PRE-REGISTERED 2026-12-15, coordinator takeover; design by Neon High co-investigator, `reviews/20261215_research/NEON_T1_DESIGN_20261215.md` + reconciliation)
+
+**Question.** French acquisition is already complete at 500 steps (PER 0.104 vs parent 0.351, real floor 0.178),
+unchanged at 2k, and significantly degraded at 4k in both seeds, in RAW and EMA (Gate-0, §22.1). What is the
+minimum-cost acquisition point (100/250/500 steps), and does replay *composition* (not donor share: both arms
+run the trainer default `--donor-share 0.5`, so French exposure per step is identical by construction) change
+the stability/retention outcome at equal exposure? B1 is a mechanism block, not a search for a per-language
+recipe: its checkpoints are the substrate for cumulative acquisition (B2) and for the universal-backbone
+programme (language profiles for in-hull capabilities; backbone training only for missing ones).
+
+### 22.1 Gate-0 evidence this block is conditioned on (2026-12-15, exploratory/provisional)
+
+- RAW French: FX3 0.100/0.106/0.188 and FX3b 0.107/0.122/0.162 at 500/2k/4k (caps 0–1); RAW ≈ EMA at 500,
+  RAW worse by 4k (FX3 paired Δ +0.039, sign p≈1.7e-5) → overexposure lives in the weights; EMA averaging is
+  not the root cause. Receipts: `R0_PARENT_RETENTION_20261215.md` + worker paired files.
+- Parent-panel retention (panel_test8, seed 29, 12 units/language): FX3-500 calibrated Δ −0.0094
+  CI [−0.0226, +0.0030] (intact); FX3-4k calibrated Δ +0.0207 CI [+0.0066, +0.0340] (outside the +0.015 gate
+  bound below). K0L-2k retention PER intact but caps 20 vs parent 10. Small panel: intervals are wide and
+  EOS counts noisy; nothing here promotes a checkpoint.
+- STIT CPU forensics: generations run *faster* than real speech (10.2–10.9 vs 8.27 phones/active-s), RMS level
+  drifts up with exposure (−27.1 → −23.4 dBFS, 500→4k, both seeds), parent trail 1.09 s improves to
+  0.58–0.82 s in continuations. Hypothesis only.
+- Adaptation rule from the Neon design, evaluated on Gate-0: switch Arm B to a cosine-LR variant **only if**
+  FX3-4k preserved all parents within +0.015 AND both RAW+EMA collapsed on French. Gate-0 fails the first
+  clause (calibrated Δ +0.0207), so Arm B stays identical-LR replay composition. Recorded; not re-decided later.
+
+### 22.2 Arms (one variable: replay pool composition)
+
+Parent for every arm: W2-HYBRID EMA step 8,000 (`0eedf70c…`), trainer revision 6 via `run.sh train`
+(`UPB_GATE_STAGE=R6P`), `--scope joint --twin-weight 0 --parent-weights ema --flow-batch-multiplier 4`.
+Donor (both arms, identical): MLS-French manifest `fr_dose/R3.jsonl` (722 rows, SHA-256 `c9a10496…`,
+licence CC BY 4.0 recorded in its worker receipt; dev `89beaaf0…`). No new donor data enters B1.
+
+- **CTRL-PLAIN:** exact historical FX3 recipe — `--max-donor-rows 100000 --max-replay-rows 3000`
+  (replay subset by filename-hash order, natural language proportions), donor-share default 0.5.
+- **BAL-UNIFORM:** identical except `--max-replay-rows 2436 --replay-stratified` (quota 348/language:
+  uniform 1/7 replay pool over cs/en/hi/it/sw/xh/yo from the same replay manifest), donor-share default 0.5.
+
+Seeds 11 and 23 (stage-gated, §22.3). Runs to 4,000 steps with `--save-every 100,250,500,1000,2000,4000
+--no-initial-save`. A 6-step `run.sh smoke` per arm (seed 11) precedes any training entry; smoke output files
+are read before launch (exit 0 is not a pass).
+
+### 22.3 Adaptive stages and decision points (budget discipline)
+
+Charged estimates use entry `UPB_STAGE_ESTIMATE_H` (train 1.3 h per 4k run at the historical rate; generation
+0.3 h FR panel, 0.15 h parent panel). The block stops spending as soon as its hypothesis is decided; unused
+budget is not carried into bigger runs.
+
+- **Stage 1 (seed 11 pair):** train CTRL-11 (dgx) and BAL-11 (dgx2) to 4k in parallel. While training, no
+  further training is queued. After each run completes, evaluate in this order: FR EMA at 100/250/500/1k,
+  FR RAW at 500/4k, parent-panel EMA at 500/4k. **Decision D1** (both arms' Stage-1 readouts + Gate-0):
+  - Acquisition-cost finding stands if 100 or 250 steps already reach the §22.4 acquisition gate zone
+    (paired Δ vs W2 ≤ −0.18 with CI excluding −0.15, duration ratio in [0.80, 1.25]) — then the *minimum-cost*
+    question is answered at that step and Stage 2 trains only to confirm stability/retention at that point,
+    not to chase 4k.
+  - Replay effect exists if BAL and CTRL separate at equal steps (= equal French exposure, donor-share 0.5):
+    BAL non-degrading 500→4k (CI upper Δ ≤ +0.010, EOS within gates) while CTRL degrades → Stage 2 proceeds
+    with BAL as the recipe carried into B2; CTRL seed 23 is **skipped** (hypothesis decided, budget saved).
+  - If both arms degrade identically by 1k–2k, replay composition is falsified as the stabiliser: skip seed 23,
+    go to B2-B (schedule/EOS) design instead of spending Stage 2.
+- **Stage 2 (conditional):** seed 23 pair, launched only if D1 leaves the replay question open (arms not
+  separated and not both collapsed). Hard sub-ceiling for B1: 30 GPU-h charged; expected spend if D1 decides
+  early: ~2 trains (2.6) + Stage-1 eval (~12 gens ≈ 3.0) ≈ ≤6 GPU-h.
+
+### 22.4 Evaluation contract and gates (fail closed; every contrast recall + twin false alarm)
+
+Panels: frozen French n=100 (seed 11, cfg 2) for the titration curve; panel_test8 parent panel (seed 29) for
+retention; codec round-trip + `stit.identity.calibrate` cells required per language/contrast — a cell that
+fails calibration is INCONCLUSIVE and excluded from pass arithmetic (never a model pass/fail). French Rule-2
+cells: at least two speaker-disjoint calibrated contrasts (front-rounded/unrounded and nasal/oral), target
+recall and twin FA with coverage and missing=attempted bounds.
+
+- **Acquisition at operating point t\*:** paired ΔPER (candidate − W2) point ≤ −0.18 and CI upper < −0.15;
+  effective-speech duration ratio vs real in [0.80, 1.25]; French contrast recall ≥ 0.70 (or ≥ +0.40 over W2)
+  AND twin FA ≤ 0.05 (CI upper ≤ 0.10); alignment coverage ≥ 0.95.
+- **Retention:** per calibrated parent language paired ΔPER CI upper ≤ +0.015 vs W2; macro mean ≤ +0.008.
+- **EOS/tail:** cap rate ≤ 3% per panel and paired increase vs W2 ≤ +1 item/100; SILENT TAIL / premature-end
+  increase ≤ +2 pp; no significant `ctc_tail` insertion increase vs W2 or vs t=500.
+- **Stability:** ΔPER(4k − 500) CI upper ≤ +0.010 on RAW and EMA without EOS regression, at equal steps
+  (equal exposure by construction, donor-share 0.5 in both arms — logged from the arm configs).
+
+### 22.5 Status and prohibitions
+
+B1 checkpoints are **NON-PROMOTABLE** diagnostics until the French/Kabyle upstream dataset receipts are closed
+to the `AGENTS.md` dataset contract (worker receipts exist for the FR donor; repo-level receipt + KB donor
+receipt are pending CPU closure tasks). No checkpoint from B1 becomes a release or a B2 parent by virtue of
+passing a gate alone: B2 (SEQ-FR-KAB or SCHEDULE-EOS-FIX, ≤30 GPU-h) triggers only on the §22.3/D1 reading,
+was designed by Neon High, and needs its own gate check at that point. Replay-by-contrast/trait/context
+variants are *successors* to B1's composition control, not B1 arms. Nothing of this section authorises
+publication; HF releases remain owner-GO.
