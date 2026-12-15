@@ -91,14 +91,20 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   Rule-2 French contrasts, per-language retention + EOS gates; NON-PROMOTABLE until FR/KAB upstream receipts
   close) is the adopted next training design — preregister it only on Gate-0 readout; B2 (SEQ-FR-KAB or
   SCHEDULE-EOS-FIX) strictly on B1 trigger. K0X/K0Xb@4000 gens PASS, probe scoring running at patch time.
-- **Next actions in order:** (1) Gate-0 READOUTS DONE (RAW curve + retention tables + K0X@4000 q/k in the
-  retention receipt; Probe P2 done — encoder retains base at `out` after projection in W2+PXZS1–4, collapse is
-  downstream); B1 preregistered (`docs/SUPERVISED_TRACK.md` §22, committed `2250f5c3`) and both 6-step smokes
-  PASS (outputs read, weights cleaned); Neon preregistration review launched — **training launches only on its
-  PASS/PASS-WITH-FIXES**. (2) Identity-calib rescoring of existing PXZS/K0 audio (CPU). (3) Tamil B11
-  stratification (generation artifacts located only as LoRA model dir so far; gen results under `cum_tk3` to
-  pin before any claim). (4) R49 E1 fix implementation from the subagent design (teacher forcing seed-0
-  sentinel, cond/uncond EOS, seed 47, per-head attention) with its pure tests. (5) Activation-patching
+- **B1 Stage-1 TRAINING QUEUED (Neon PASS-WITH-FIXES, fixes applied pre-launch):** Gate-0 readouts + Probe P2
+  done (retention receipt); B1 preregistered (`docs/SUPERVISED_TRACK.md` §22 as amended 2026-12-15: mandatory
+  FR EMA 4k eval, W2-anchored duration gate, decidable panel_test8 gates, direct BAL−CTRL + split-outcome D1,
+  realistic 7.5–8.5 GPU-h Stage-1 budget); 0-GPU-h preflights pass (replay manifest `44005561…` both workers,
+  CTRL-3000 xh=145 vs BAL-348/lang, FR overlap 0/0/0, smoke-vs-FX3 config parity, encoder pin `e01aa348…`
+  both workers); both 6-step smokes PASS with outputs read. `SA-B1-CTRL11-TRAIN` (dgx) and
+  `SA-B1-BAL11-TRAIN` (dgx2) queued, checkpoints 100/250/500/1k/2k/4k; CFG=1 discriminator queued ahead on dgx.
+  Reviews: `NEON_B1_PREREG_REVIEW_20261215.md` + `NEON_B1_RECONCILIATION_20261215.md`.
+- **Next actions in order:** (1) Stage-1 evals in Neon order (FR EMA 100/250/500/1k/4k, RAW 500/4k, PV 500/4k,
+  direct BAL−CTRL contrasts) + teacher-forced split-loss discriminator (~0.03 GPU-h) → D1 decision (seed-23
+  only if the replay question stays open); (2) identity-calib rescoring of existing PXZS/K0 audio (CPU);
+  (3) Tamil B11 stratification (generation artifacts located only as LoRA model dir so far; gen results under
+  `cum_tk3` to pin before any claim); (4) R49 E1 fix implementation from the subagent design (teacher forcing
+  seed-0 sentinel, cond/uncond EOS, seed 47, per-head attention) with its pure tests; (5) activation-patching
   discriminator (encoder adequate → backbone localisation) as a small CPU/GPU diagnostic after P2.
   Dataset inventory at takeover: G1 pool fully receipted per language (FLEURS train rev pinned; CV/MLS archive
   revisions unrecovered — labelled gaps); FR donor receipt exists on workers (MLS-French CC BY recorded,
