@@ -7,6 +7,37 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
+## CURRENT EXECUTION — 2026-12-15 12:30 UTC
+
+- **HF release verified remotely**: A0/A1 is already public at
+  `https://huggingface.co/gabrione/pocket-tts-upb/tree/v0.2.0-preview.2-rev3/v0.2.0-preview.2-rev3`.
+  Hub revision is `fa1fa08a204b25dcb9e4ce67295d7293c9711d5c`; the remote `SHA256SUMS` hash is
+  `90849714d6d89f17e1fdaac08768214cc7d74ada96a68ec751ab226b82b0afc0`. The 17-file release subtree was
+  enumerated and its remote checksums match the published manifest. A0 remains recommended, A1 experimental,
+  and G1-original is unchanged. Receipt: `reviews/20261215_research/RELEASE_A0_A1_PUBLICATION_20261215.md`.
+
+- **R0 continuity recovery**: the original failed retry chain is preserved as technical failure, not model evidence.
+  Current live R0 accounting is 4.8/7.0 GPU-h, leaving 2.2 GPU-h. The full retry was rejected by Neon and not
+  queued; the lean R0R5 chain is six matched 0.3 GPU-h generations (1.8 GPU-h) with dependent CPU scoring. The
+  generation runner/encoder pin is `e58f996` and the corrected scorer wrapper is deployed on both workers with
+  SHA-256 `d23ad76b42d34103a0726f25768272e6e76aca769c6816283f253ef243bc7606`. French generation-only smoke4
+  passed 100/100 on both workers. The first score smoke exposed an incomplete CTC cache snapshot and was
+  recovered by selecting the unique complete snapshot; the retry is operational validation, not scientific evidence.
+
+- **Live infrastructure**: `dgx` (`spark-950f`) and `dgx2` (`edgexpert-944a`) are reachable, keepers are alive,
+  and disk free is approximately 668 GB / 793 GB. The global standalone budget reports 116.048 GPU-h used and
+  63.952 remaining under the 180 GPU-h ceiling. No training is running. The R0 monitor follows generation,
+  scoring and artifact verification; the milestone is unfinished until both score smokes and the downstream readout
+  are recorded.
+
+- **G1.1 MIT**: inference-only compatibility remains separate and held: 32/32 strict renders passed on the
+  admitted panel; the corrected 11,412-row sidecar counts are 3,464 candidate-clean, 9 cleanup-only, 612 unsafe,
+  2 alignment failures and 7,325 explicit no-table historical routes. No training or release claim follows.
+
+- **EOS/prosody**: R49/E0–E2/M/U remains held by the failed preregistration review; the next valid work is
+  generation-only/CPU diagnosis after the continuity chain, not a stop-head training. Human A0/A1 listening remains
+  exploratory and is not promoted to causal boundary control.
+
 ## ACTIVE SCIENTIFIC READOUT — 2026-12-14
 
 - **Three independent milestones — 2026-12-15**: RELEASE, G1.1-MIT and RESEARCH remain explicitly decoupled. A0/A1 are documented as acoustic/voice-cloning research previews without a causal boundary-control claim; G1.1 proceeds through inference-only compatibility and fail-closed row repair; EOS/prosody/composition continue independently. The verified public A0/A1 release is `v0.2.0-preview.2-rev3` at `https://huggingface.co/gabrione/pocket-tts-upb/tree/v0.2.0-preview.2-rev3/v0.2.0-preview.2-rev3`; G1-original remains immutable. No further upload or new training was started in this continuity recovery.
