@@ -36,6 +36,20 @@ the large-file LFS hashes and downloaded hashes for small files:
 Only after that remote PASS was the immutable tag created. A second check of
 the tag resolved to the same Hub commit and repeated the 17/17 hash PASS.
 
+## Independent public-Hub recheck
+
+After the publication receipt was written, the public Hub API was queried
+directly (not via the local staging directory). The tag resolves to the same
+Hub commit `fa1fa08a204b25dcb9e4ce67295d7293c9711d5c`, is public, and exposes
+exactly 17 files in the release subtree. The downloaded remote
+`SHA256SUMS` has SHA-256
+`90849714d6d89f17e1fdaac08768214cc7d74ada96a68ec751ab226b82b0afc0`; its
+README, A0 and A1 hashes match the recorded values above. This recheck is
+recorded as an additional remote-integrity PASS, not as a new release.
+
+Public URL:
+`https://huggingface.co/gabrione/pocket-tts-upb/tree/v0.2.0-preview.2-rev3/v0.2.0-preview.2-rev3`
+
 ## Dataset & Sources
 
 The HF card now distinguishes sources actually used from sources used only for
