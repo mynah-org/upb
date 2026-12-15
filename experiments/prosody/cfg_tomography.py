@@ -15,7 +15,7 @@ and cfg=2 generation-parity probe all run first; the parity probe (cfg=2.0, max_
 eos_factorial_gen also uses) is served as a plain coupled cfg=2 generation with no shadow and no .npz.
 
 Pass selection in schedule mode is stateless: main() passes one sentinel --cfg value per requested pass
-(PASS_SENTINEL_CFG, 9001..9005) through the evaluator's own --cfg list, so each pass gets a distinct
+(PASS_SENTINEL_CFG, 9001..9006) through the evaluator's own --cfg list, so each pass gets a distinct
 journal condition and wav name, and `generate` maps the sentinel back to its pass spec. Outside schedule
 mode cfg_flow/cfg_eos default to the evaluator cfg argument (coupled), which keeps this loop a drop-in
 replacement for the pinned one.
@@ -58,8 +58,13 @@ PASS_SPECS = {
     "C11": {"cfg_flow": 1.0, "cfg_eos": 1.0, "teacher": False, "force_r2": True, "shadow_frames": 8},
     "C21": {"cfg_flow": 2.0, "cfg_eos": 1.0, "teacher": False, "force_r2": False, "shadow_frames": 8},
     "C12": {"cfg_flow": 1.0, "cfg_eos": 2.0, "teacher": False, "force_r2": False, "shadow_frames": 8},
+    # Stage-2 decoupled arm (SUPERVISED_TRACK section 23): moderate flow guidance
+    # with full EOS guidance. Opt-in via --passes; not in PASS_ORDER (the Stage-1
+    # five-pass schedule is unchanged).
+    "C15E2": {"cfg_flow": 1.5, "cfg_eos": 2.0, "teacher": False, "force_r2": False, "shadow_frames": 8},
 }
-PASS_SENTINEL_CFG = {"TF": 9001.0, "C22": 9002.0, "C11": 9003.0, "C21": 9004.0, "C12": 9005.0}
+PASS_SENTINEL_CFG = {"TF": 9001.0, "C22": 9002.0, "C11": 9003.0, "C21": 9004.0, "C12": 9005.0,
+                     "C15E2": 9006.0}
 SENTINEL_TO_PASS = {v: k for k, v in PASS_SENTINEL_CFG.items()}
 
 FIELD_DESCRIPTIONS = {

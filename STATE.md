@@ -123,8 +123,10 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   **Next actions in order:** (1) CFG Stage-2 coupled arms READ OUT — all FAIL §23 acceptance
   (`CFG_STAGE2_READOUT_20261215.md`): 1.35 caps 10 + ΔPER CI-upper +0.025; 1.60 caps 3 (PER passes);
   FX3-4k@1.5 falsifier negative (ΔPER ns, caps 5). Stop coupled sweeps per §23. Remaining Stage-2 arm =
-  decoupled (1.5,2), BLOCKED exactly on: `cfg_tomography` pass set has no (1.5,2) pass — extension +
-  pure tests + symmetric deploy, then ONE queue entry (full panel) first; (2) donor-share titration
+  decoupled (1.5,2): `cfg_tomography` C15E2 pass extension shipped + tested + deployed symmetric,
+  ONE entry queued on dgx 20:02 UTC (`SA-CFG2-DGX-FX3500-C15E2-TOMO`, full panel) → manual preserve
+  scoring with `UPB_PRESERVE_CONDITION=upb_true_cfg9006` after reading its outputs, then §23 acceptance;
+  (2) donor-share titration
   DESIGNED as §25 B3 (HELD): Neon validation of §25 required before any launch, then config-parity
   preflight + guard; (3) scientific
   infrastructure shipped 2026-12-15 evening (`reviews/20261215_infra/`: capability atlas, transfer matrix,

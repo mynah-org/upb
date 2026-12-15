@@ -50,7 +50,7 @@ def test_eos_decompose_affine_identity():
     head = _head(w, b)
     z_cond = [rng.uniform(-3, 3) for _ in range(8)]
     z_uncond = [rng.uniform(-3, 3) for _ in range(8)]
-    for cfg_flow, cfg_eos in ((2.0, 2.0), (1.0, 2.0), (2.0, 1.0), (1.5, 0.5)):
+    for cfg_flow, cfg_eos in ((2.0, 2.0), (1.0, 2.0), (2.0, 1.0), (1.5, 0.5), (1.5, 2.0)):
         e_cond, e_uncond, z_flow, e_flow, e_eos = ct.eos_decompose(z_cond, z_uncond, cfg_flow, cfg_eos, head)
         manual_flow = [u + cfg_flow * (c - u) for c, u in zip(z_cond, z_uncond)]
         manual_eos_z = [u + cfg_eos * (c - u) for c, u in zip(z_cond, z_uncond)]
@@ -183,7 +183,13 @@ def test_pass_specs_are_the_five_matched_passes():
     assert specs["C11"]["force_r2"] is True
     assert (specs["C21"]["cfg_flow"], specs["C21"]["cfg_eos"]) == (2.0, 1.0)
     assert (specs["C12"]["cfg_flow"], specs["C12"]["cfg_eos"]) == (1.0, 2.0)
-    assert len(set(ct.PASS_SENTINEL_CFG.values())) == 5
+    # Stage-2 decoupled arm: opt-in spec, sentinel disjoint from the Stage-1 five.
+    assert (specs["C15E2"]["cfg_flow"], specs["C15E2"]["cfg_eos"]) == (1.5, 2.0)
+    assert specs["C15E2"]["teacher"] is False and specs["C15E2"]["force_r2"] is False
+    assert ct.parse_passes("C15E2") == ("C15E2",)
+    assert ct.SENTINEL_TO_PASS[9006.0] == "C15E2"
+    assert "C15E2" not in ct.PASS_ORDER
+    assert len(set(ct.PASS_SENTINEL_CFG.values())) == 6
     assert all(v not in (1.0, 2.0) for v in ct.PASS_SENTINEL_CFG.values())
     for name, spec in specs.items():
         assert ct.rows_for(spec["cfg_flow"], spec["cfg_eos"], spec["force_r2"]) == 2
