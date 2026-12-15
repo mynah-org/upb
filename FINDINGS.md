@@ -284,6 +284,14 @@ capabilities; no ACQUISITION arm is a release candidate (`docs/GENEALOGY_AND_REL
 - **GPU-dependent code of 2026-12-11 is unverified**: read by three review rounds, never executed on a worker.
 
 ## Negative, for the tested form only
+- Cosine LR decay to `lr_min_ratio=0.1` over 4,000 steps (B2-B seed 11 vs CTRL-11):
+  falsified as rescue at this dose — FR 4k−500 still degrades (EMA +0.0292
+  [+0.018,+0.041], RAW +0.0329 [+0.021,+0.046]), direct B2B−CTRL EMA @4k CI crosses
+  0, PV4000 retention macro FAILs (+0.0239 [+0.002,+0.047]). A direct RAW FR gain
+  (−0.0395, CI<0) does not rescue the preregistered cell. Replay composition was
+  already falsified the same way (B1 D1). Split-loss (arm-independent): 500 steps
+  reads retention-preserved acquisition, 4,000 reads donor memorisation
+  (`reviews/20261215_research/B2B_D2_READOUT_20261215.md`, B1 addendum).
 - Symmetric twin margin (q recall −0.33 [−0.47, −0.22] against the one-way margin): the tested utterance-level hinge; not frame-local contrast.
 - Head-only and body-only scopes: worse than joint FOR q; not measured for the emphatics on the corrected trainer.
 - Cross-voice invariance term A3 / A4: for that implementation (gradient into the encoder, donor audio after a host

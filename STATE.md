@@ -116,17 +116,27 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   (7→1 of 8) not high-deletion caps (6/8 remain), TF cond EOS crosses at true end in 64% — hybrid
   direct+indirect mechanism, no serving change. B2-B completion preregistered (§24.1: cosine LR arm vs
   CTRL-11, seed-11 first), smoke queued, Neon validation bundle launched.
-- **Next actions in order:** (1) B2B-11 TRAIN RUNNING on dgx (started 17:37 UTC; Neon PASS-WITH-FIXES
-  applied to §24.1 pre-launch, decay verified at step 6, baseline CTRL RAW@4k 0.182 recorded) + evals queued
-  → D2 reading vs CTRL-11 (schedule implicated / falsified / partial→CTRL@2k conditional); (2) CFG Stage-2 arms (coupled 1.35/1.6, FX3-4k@1.5 falsifier,
-  decoupled best) gated on §23 criteria; (3) split-loss full runs across B1 checkpoints (100→4k slices);
+- **D2 DECIDED — B2-B falsified at this dose** (`B2B_D2_READOUT_20261215.md`): cosine→0.1 does not
+  rescue 4k (FR 4k−500 EMA +0.0292/RAW +0.0329 both CI>0; B2B−CTRL EMA @4k CI crosses 0; PV4000 macro
+  FAIL +0.0239). Seed-23 not run; CTRL@2k conditional not triggered (both falsified clauses fire).
+  Split-loss CTRL chain mirrors BAL (500 preserved, 4k memorisation — arm-independent, exposure-driven).
+  **Next actions in order:** (1) CFG Stage-2 coupled arms QUEUED on dgx 19:24 UTC (FX3-500 @1.35/1.6,
+  FX3-4k @1.5 falsifier; GEN+SCORE each, §23 acceptance) → readout vs cfg=2 (caps ≤2/100, ΔPER CI-upper
+  ≤+0.015); decoupled arm BLOCKED exactly on: `cfg_tomography` pass set has no (1.5,2) pass — extension
+  + tests needed before queueing; (2) donor-share (0.25) titration PREREGISTRATION design (the §24.1 named
+  next variable; new section in SUPERVISED_TRACK + Neon validation before any launch); (3) scientific
+  infrastructure shipped 2026-12-15 evening (`reviews/20261215_infra/`: capability atlas, transfer matrix,
+  acquisition cost, exposure replay, challenge generator incl. prompt_pairs, EOS temporal stress, artifact
+  index, activation Δ-analysis; deployed symmetric both workers, hashes verified; real smokes on dgx2:
+  artifact index 274 runs, EOS stress on BAL PV500, exposure on B1BAL donor) — remaining GPU diagnostic
+  designs there (voice-invariance generation, codec ceiling, backbone patching) need their own
+  preregistrations; dgx2 idle blocker = those preregistrations, nothing authorised to run there yet;
   (4) identity-calib rescoring of existing PXZS/K0 audio (CPU); (5) R49 E1 fix implementation from the
   subagent design (teacher forcing seed-0 sentinel, cond/uncond EOS, seed 47, per-head attention) with its
-  pure tests; (6) activation-patching + norm-clamp discriminator (P2 follow-up); (7) dataset profiling
-  rollout (coverage/profile tools on candidate pools from `PUBLIC_DATASET_CANDIDATES_20261215.md` + DGX
-  inventory) and MPI objective validation on CPU (retrospective ZS1/G1 correlations). Tamil stratification
-  DONE (`TAMIL_B11_STRATIFICATION_20261215.md`): empties short+speaker confounded, deconfounding panel is
-  the only next Tamil step.
+  pure tests; (6) dataset profiling rollout (coverage/profile tools on candidate pools from
+  `PUBLIC_DATASET_CANDIDATES_20261215.md` + DGX inventory) and MPI objective validation on CPU
+  (retrospective ZS1/G1 correlations). Tamil stratification DONE (`TAMIL_B11_STRATIFICATION_20261215.md`):
+  empties short+speaker confounded, deconfounding panel is the only next Tamil step.
   Dataset inventory at takeover: G1 pool fully receipted per language (FLEURS train rev pinned; CV/MLS archive
   revisions unrecovered — labelled gaps); FR donor receipt exists on workers (MLS-French CC BY recorded,
   SHA `c9a10496…`); KAB/TA upstream receipts still missing — required before any new training pool becomes
