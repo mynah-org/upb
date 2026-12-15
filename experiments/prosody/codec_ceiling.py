@@ -317,7 +317,53 @@ def _drop_verdict(real_v, codec_v, tol: float):
     return _round6(codec_v - real_v), _round6(drop), ("PASS" if drop <= tol else "FAIL")
 
 
-def build_compare_report(real_cal: dict, codec_cal: dict, *, auc_tolerance: float = DEFAULT_AUC_TOLERANCE) -> dict:
+def _cross_metrics(apply_cross, real_cal):
+    """Operating-point metrics from an identity_calib apply output (schema
+    ``upb-identity-apply/1``: systems{name}{segment:{tokens,read,judged_positive,share}})
+    of the REAL calibration applied to roundtripped audio (Real->Codec regime).
+    Returns (metrics_or_None, reasons). Exactly one system is accepted."""
+    reasons = []
+    if not isinstance(apply_cross, dict) or apply_cross.get("schema") != "upb-identity-apply/1":
+        return None, ["apply_cross is not an upb-identity-apply/1 object"]
+    systems = apply_cross.get("systems") if isinstance(apply_cross.get("systems"), dict) else {}
+    if len(systems) != 1:
+        return None, [f"apply_cross must contain exactly one system, found {len(systems)}"]
+    seg = next(iter(systems.values()))
+    if not isinstance(seg, dict):
+        return None, ["apply_cross system is not an object"]
+    def agg(symbols):
+        j = n = 0
+        for s in symbols or []:
+            e = seg.get(s)
+            if not isinstance(e, dict):
+                return None, None
+            if not all(isinstance(e.get(k), (int, float)) and not isinstance(e.get(k), bool)
+                       for k in ("judged_positive", "read", "tokens")):
+                return None, None
+            j += e["judged_positive"]; n += e["read"]
+        return (j / n if n else None), n
+    recall, n_pos = agg(real_cal.get("positive_tokens"))
+    fa, n_neg = agg(real_cal.get("negative_tokens"))
+    cov_j = cov_n = 0
+    for s in list(real_cal.get("positive_tokens") or []) + list(real_cal.get("negative_tokens") or []):
+        e = seg.get(s)
+        if isinstance(e, dict) and isinstance(e.get("read"), (int, float)) and isinstance(e.get("tokens"), (int, float)):
+            cov_j += e["read"]; cov_n += e["tokens"]
+    coverage = cov_j / cov_n if cov_n else None
+    spec = _finite(real_cal.get("negative_judged_negative"))
+    fa_real = (1.0 - spec) if spec is not None else None
+    if recall is None or fa is None:
+        reasons.append("apply_cross lacks complete positive/negative segment rows")
+    return {"recall": _round6(recall) if recall is not None else None,
+            "false_alarm": _round6(fa) if fa is not None else None,
+            "false_alarm_real": _round6(fa_real) if fa_real is not None else None,
+            "delta_false_alarm": _round6(fa - fa_real) if (fa is not None and fa_real is not None) else None,
+            "coverage": _round6(coverage) if coverage is not None else None,
+            "n_positive_read": n_pos, "n_negative_read": n_neg}, reasons
+
+
+def build_compare_report(real_cal: dict, codec_cal: dict, *, auc_tolerance: float = DEFAULT_AUC_TOLERANCE,
+                         apply_cross: dict | None = None) -> dict:
     """Compare two identity_calib calibrate outputs (schema ``upb-identity-calibration/2``,
     identity_calib.py:127-150: headline ``threshold``/``auc``/``balanced_accuracy``,
     ``per_token_report_half`` {symbol: {n, judged_positive}}, ``pairs`` {pair: {auc,
@@ -420,6 +466,33 @@ def build_compare_report(real_cal: dict, codec_cal: dict, *, auc_tolerance: floa
     else:
         verdict = "PASS"
 
+    # Three-regime tiers (Neon F5): Codec->Codec gates from codec_cal itself;
+    # the cross regime (real rule on roundtripped audio) from apply_cross.
+    codec_gates_ok = (codec_cal.get("status") == "validated"
+                      and _finite(codec_cal.get("auc")) is not None and codec_cal.get("auc") >= 0.90
+                      and _finite(codec_cal.get("balanced_accuracy")) is not None
+                      and codec_cal.get("balanced_accuracy") >= 0.85
+                      and all(p["verdict"] != "FAIL" for p in pairs.values()))
+    cross, cross_reasons = (None, [])
+    if apply_cross is not None:
+        cross, cross_reasons = _cross_metrics(apply_cross, real_cal)
+    ba_delta = headline.get("balanced_accuracy_delta")
+    if inconclusive:
+        tier = "INCONCLUSIVE"
+    elif not codec_gates_ok:
+        tier = "CODEC_FRAGILE"
+    elif cross is None:
+        tier = "CODEC_CALIBRATED_CROSS_UNMEASURED"
+    elif (cross.get("recall") is not None and cross["recall"] >= 0.80
+          and cross.get("false_alarm") is not None and cross["false_alarm"] <= 0.15
+          and cross.get("delta_false_alarm") is not None and cross["delta_false_alarm"] <= 0.05
+          and cross.get("coverage") is not None and cross["coverage"] >= 0.95
+          and (auc_drop is None or auc_drop <= 0.05)
+          and (ba_delta is None or ba_delta >= -0.05)):
+        tier = "QUOTABLE"
+    else:
+        tier = "CODEC_CALIBRATED"
+
     return {
         "schema": SCHEMA_COMPARE,
         "auc_tolerance": tol,
@@ -432,6 +505,16 @@ def build_compare_report(real_cal: dict, codec_cal: dict, *, auc_tolerance: floa
         "codec_ceilings": {
             "headline": headline_verdict,
             "pairs": {k: v["verdict"] for k, v in pairs.items()},
+        },
+        "tiers": {
+            "tier": tier,
+            "codec_to_codec_gates_ok": bool(codec_gates_ok),
+            "cross_real_to_codec": cross,
+            "cross_reasons": cross_reasons,
+            "rule": "QUOTABLE iff Codec->Codec gates (AUC>=0.90, BA>=0.85) and cross "
+                    "operating gates (recall>=0.80, twin FA<=0.15, dFA<=+0.05, coverage>=0.95, "
+                    "AUC drop<=0.05, BA drop>=-0.05); CODEC_CALIBRATED iff only Codec->Codec "
+                    "passes; CODEC_FRAGILE iff Codec->Codec fails",
         },
         "verdict": verdict,
         "reasons": reasons,
@@ -646,6 +729,9 @@ def build_parser() -> argparse.ArgumentParser:
                    help="also compare this codec calibration after a roundtrip (needs --calib-real and --report)")
     p.add_argument("--report", type=Path, default=None,
                    help="report path for --calib-real/--calib-codec (refuses overwrite)")
+    p.add_argument("--apply-cross", type=Path, default=None,
+                   help="identity_calib apply output of the REAL calibration on roundtripped audio "
+                        "(Real->Codec regime; enables QUOTABLE/CODEC_CALIBRATED tiers)")
     p.add_argument("--auc-tolerance", type=float, default=DEFAULT_AUC_TOLERANCE,
                    help="maximum allowed AUC drop (real - codec) for a PASS; stated, not calibrated")
     return p
@@ -667,13 +753,21 @@ def _load_calib(parser, path: Path, label: str) -> dict:
     return obj
 
 
-def _write_compare(parser, real_path: Path, codec_path: Path, out: Path, tol: float) -> dict:
+def _write_compare(parser, real_path: Path, codec_path: Path, out: Path, tol: float,
+                   apply_cross_path: Path | None = None) -> dict:
     if out.exists():
         parser.error(f"refusing to overwrite existing report: {out}")
     real_cal = _load_calib(parser, real_path, "real")
     codec_cal = _load_calib(parser, codec_path, "codec")
+    apply_cross = None
+    if apply_cross_path is not None:
+        try:
+            apply_cross = json.loads(Path(apply_cross_path).read_text(encoding="utf-8"))
+        except Exception as exc:
+            parser.error(f"cannot read apply-cross output {apply_cross_path}: {exc}")
     try:
-        report = build_compare_report(real_cal, codec_cal, auc_tolerance=tol)
+        report = build_compare_report(real_cal, codec_cal, auc_tolerance=tol,
+                                      apply_cross=apply_cross)
     except ValueError as exc:
         parser.error(str(exc))
     report["calib_real"] = str(real_path)
@@ -693,7 +787,8 @@ def main(argv=None) -> int:
             parser.error("--compare requires --out REPORT.json")
         if a.calib_real is not None or a.calib_codec is not None or a.report is not None:
             parser.error("--calib-real/--calib-codec/--report belong to roundtrip mode, not --compare mode")
-        report = _write_compare(parser, a.compare[0], a.compare[1], a.out, a.auc_tolerance)
+        report = _write_compare(parser, a.compare[0], a.compare[1], a.out, a.auc_tolerance,
+                                a.apply_cross)
         print(json.dumps({"out": str(a.out), "verdict": report["verdict"],
                           "headline": report["headline"]}, ensure_ascii=False))
         return _exit_code(report["verdict"])
@@ -721,7 +816,8 @@ def main(argv=None) -> int:
     summary = {"out_dir": str(a.out_dir), "rows_kept": receipt["rows_kept"],
                "roundtripped_manifest": receipt["roundtripped_manifest"], "receipt": str(a.out_dir / "receipt.json")}
     if all(compare_bits):
-        report = _write_compare(parser, a.calib_real, a.calib_codec, a.report, tol)
+        report = _write_compare(parser, a.calib_real, a.calib_codec, a.report, tol,
+                                a.apply_cross)
         summary["report"] = str(a.report)
         summary["verdict"] = report["verdict"]
         print(json.dumps(summary, ensure_ascii=False))

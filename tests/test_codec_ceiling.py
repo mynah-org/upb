@@ -381,6 +381,36 @@ def test_cli_validation_fails_closed(tmp_path):
     assert not (tmp_path / "o" / "receipt.json").exists()
 
 
+def _apply_cross(recall_j=36, recall_n=40, fa_j=4, fa_n=40, cov_read=78, cov_tokens=80):
+    return {"schema": "upb-identity-apply/1", "calibration": "q|k",
+            "calibration_status": "validated",
+            "systems": {"roundtripped": {
+                "q": {"tokens": cov_tokens // 2, "read": cov_read // 2,
+                      "judged_positive": recall_j, "share": recall_j / recall_n},
+                "k": {"tokens": cov_tokens - cov_tokens // 2,
+                      "read": cov_read - cov_read // 2,
+                      "judged_positive": fa_j, "share": fa_j / fa_n}}}}
+
+
+def test_tiers_quotable_calibrated_fragile():
+    real = calib()                       # auc .96 ba .93 spec .95 -> FA_real .05
+    codec_ok = calib(auc=0.93, ba=0.90, threshold=0.2)
+    # QUOTABLE: cross recall ~.92, FA ~.077 (dFA +.027), coverage .975
+    rep = cc.build_compare_report(real, codec_ok, apply_cross=_apply_cross(fa_j=3))
+    assert rep["tiers"]["tier"] == "QUOTABLE"
+    assert rep["tiers"]["cross_real_to_codec"]["coverage"] == pytest.approx(0.975)
+    # CODEC_CALIBRATED: cross recall collapses (threshold shift), codec gates pass
+    rep = cc.build_compare_report(real, codec_ok, apply_cross=_apply_cross(recall_j=20))
+    assert rep["tiers"]["tier"] == "CODEC_CALIBRATED"
+    # CODEC_FRAGILE: codec-to-codec below the 0.90 AUC gate
+    rep = cc.build_compare_report(real, calib(auc=0.85, ba=0.80),
+                                  apply_cross=_apply_cross())
+    assert rep["tiers"]["tier"] == "CODEC_FRAGILE"
+    # no cross measurement: never QUOTABLE
+    rep = cc.build_compare_report(real, codec_ok)
+    assert rep["tiers"]["tier"] == "CODEC_CALIBRATED_CROSS_UNMEASURED"
+
+
 def test_cli_help_smoke():
     proc = subprocess.run([sys.executable, str(REPO / "experiments/prosody/codec_ceiling.py"), "--help"],
                           cwd=REPO, capture_output=True, text=True, timeout=60)
