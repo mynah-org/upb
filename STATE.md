@@ -106,9 +106,15 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   both workers); both 6-step smokes PASS with outputs read. `SA-B1-CTRL11-TRAIN` (dgx) and
   `SA-B1-BAL11-TRAIN` (dgx2) queued, checkpoints 100/250/500/1k/2k/4k; CFG=1 discriminator queued ahead on dgx.
   Reviews: `NEON_B1_PREREG_REVIEW_20261215.md` + `NEON_B1_RECONCILIATION_20261215.md`.
-- **Next actions in order:** (1) Stage-1 evals in Neon order (FR EMA 100/250/500/1k/4k, RAW 500/4k, PV 500/4k,
-  direct BAL−CTRL contrasts) + teacher-forced split-loss discriminator (~0.03 GPU-h) → D1 decision (seed-23
-  only if the replay question stays open); (2) identity-calib rescoring of existing PXZS/K0 audio (CPU);
+- **D1 DECIDED (2026-12-15, `B1_D1_READOUT_20261215.md`):** replay composition falsified as stabiliser —
+  BAL−CTRL ns at 500 (+0.0050) and 4k (+0.0205, BAL point worse); retention @4k FAIL both arms (CTRL +0.020,
+  BAL +0.034), caps fail at 500 in both (Δ+9/+6 calibrated vs W2). **Seed-23 skipped** per prereg adaptive
+  rule; operating point t\*=500 (100 already passes PER acquisition component). Next branch = **B2-B**
+  (cosine LR decay vs CTRL seed-11, §24 completion next; donor-share titration named alternative).
+  Split-loss smokes queued on dgx2; CFG tomography (TOMO2) queued on dgx after B1 evals.
+- **Next actions in order:** (1) B2-B preregistration completion + smoke + Neon validation, then launch;
+  (2) CFG tomography readout → §23 Stage-2 gate; (3) split-loss discriminator full run on B1 checkpoints;
+  (4) identity-calib rescoring of existing PXZS/K0 audio (CPU);
   (3) Tamil B11 stratification (generation artifacts located only as LoRA model dir so far; gen results under
   `cum_tk3` to pin before any claim); (4) R49 E1 fix implementation from the subagent design (teacher forcing
   seed-0 sentinel, cond/uncond EOS, seed 47, per-head attention) with its pure tests; (5) activation-patching
