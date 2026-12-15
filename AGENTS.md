@@ -149,6 +149,16 @@ and `G1-enhanced` separate; provenance recovery never edits the original pool.
     only the first GPU stage. If a recoverable operational failure occurs, preserve valid artifacts, repair the
     deployment or dependency, and retry only the failed stage within the authorised budget; do not silently leave a
     downstream stage idle. Reuse the existing keeper/queue monitors and record the failed attempt and recovery.
+11. **Symmetric deployment across both workers (binding):** whatever is deployed on one DGX is deployed on the
+    other with the same code, dependencies, configuration and STIT version, so either worker can execute any
+    authorised task.
+    Verification is effective, not nominal: SHA-256 of the deployed files plus a recorded environment fingerprint
+    (interpreter and library versions, STIT revision, wrapper hashes) on each worker — a shared git commit alone
+    proves nothing. Symmetric deployment means identical environments, **not** duplicated experiments: the two
+    GPUs run different partitions of the work in parallel. Never update a deployed tree while a process from it
+    is active on that worker; update only an idle worker, or deploy to a new staging path and switch only when
+    no entry is RUNNING. Known asymmetries (a missing environment or staging tree on one worker) are recorded in
+    `STATE.md` with the task that needs them, and closed before that task is assigned there.
 
 ## Safety and authorisation (hard)
 - This repository is PUBLIC. Reviewed routine commits and pushes to it are authorised; model or checkpoint
