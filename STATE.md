@@ -111,14 +111,21 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   BAL +0.034), caps fail at 500 in both (Δ+9/+6 calibrated vs W2). **Seed-23 skipped** per prereg adaptive
   rule; operating point t\*=500 (100 already passes PER acquisition component). Next branch = **B2-B**
   (cosine LR decay vs CTRL seed-11, §24 completion next; donor-share titration named alternative).
-  Split-loss smokes queued on dgx2; CFG tomography (TOMO2) queued on dgx after B1 evals.
-- **Next actions in order:** (1) B2-B preregistration completion + smoke + Neon validation, then launch;
-  (2) CFG tomography readout → §23 Stage-2 gate; (3) split-loss discriminator full run on B1 checkpoints;
-  (4) identity-calib rescoring of existing PXZS/K0 audio (CPU);
-  (3) Tamil B11 stratification (generation artifacts located only as LoRA model dir so far; gen results under
-  `cum_tk3` to pin before any claim); (4) R49 E1 fix implementation from the subagent design (teacher forcing
-  seed-0 sentinel, cond/uncond EOS, seed 47, per-head attention) with its pure tests; (5) activation-patching
-  discriminator (encoder adequate → backbone localisation) as a small CPU/GPU diagnostic after P2.
+  Split-loss smokes PASS on dgx2 (GPU path validated; parent macro flow W2 0.2540 vs BAL-500 0.2533);
+  CFG tomography Stage-1 DONE (`CFG_TOMOGRAPHY_READOUT_20261215.md`): C21 caps 1/28, C12 rescues clean caps
+  (7→1 of 8) not high-deletion caps (6/8 remain), TF cond EOS crosses at true end in 64% — hybrid
+  direct+indirect mechanism, no serving change. B2-B completion preregistered (§24.1: cosine LR arm vs
+  CTRL-11, seed-11 first), smoke queued, Neon validation bundle launched.
+- **Next actions in order:** (1) B2-B smoke read → Neon validation → launch B2B-11 train + evals → D2 reading
+  vs CTRL-11 (schedule falsified/confirmed); (2) CFG Stage-2 arms (coupled 1.35/1.6, FX3-4k@1.5 falsifier,
+  decoupled best) gated on §23 criteria; (3) split-loss full runs across B1 checkpoints (100→4k slices);
+  (4) identity-calib rescoring of existing PXZS/K0 audio (CPU); (5) R49 E1 fix implementation from the
+  subagent design (teacher forcing seed-0 sentinel, cond/uncond EOS, seed 47, per-head attention) with its
+  pure tests; (6) activation-patching + norm-clamp discriminator (P2 follow-up); (7) dataset profiling
+  rollout (coverage/profile tools on candidate pools from `PUBLIC_DATASET_CANDIDATES_20261215.md` + DGX
+  inventory) and MPI objective validation on CPU (retrospective ZS1/G1 correlations). Tamil stratification
+  DONE (`TAMIL_B11_STRATIFICATION_20261215.md`): empties short+speaker confounded, deconfounding panel is
+  the only next Tamil step.
   Dataset inventory at takeover: G1 pool fully receipted per language (FLEURS train rev pinned; CV/MLS archive
   revisions unrecovered — labelled gaps); FR donor receipt exists on workers (MLS-French CC BY recorded,
   SHA `c9a10496…`); KAB/TA upstream receipts still missing — required before any new training pool becomes

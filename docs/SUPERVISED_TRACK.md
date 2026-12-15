@@ -1375,3 +1375,41 @@ by speaker × length is reproduced from generation artifacts (locate-first task,
 only. No section of §24 authorises a run by itself: each branch needs its trigger reading, a committed
 entry (this section completed with the D1 numbers), smokes read, and — for training — the standing
 Neon-validation requirement.
+
+### 24.1 B2-B completion (2026-12-15, after B1 D1; the schedule arm)
+
+**D1 trigger reading (recorded numbers).** B1 Stage-1 (seed 11, both arms):
+French degradation 500→4k in both arms (corpus +0.034 CTRL / +0.044 BAL;
+BAL−CTRL paired +0.0050 ns @500, +0.0205 ns @4k); parent-panel retention
+@4k FAIL in both arms (macro CTRL +0.0204 [+0.003,+0.037], BAL +0.0339
+[+0.015,+0.053]); calibrated caps @500 FAIL in both (Δ+9 CTRL, Δ+6 BAL vs
+W2). Replay composition is therefore falsified as the stabiliser and the
+split-outcome cell is not met (BAL retention is worse, not better, at 4k).
+Seed-23 is skipped per §22.3. The surviving common-cause candidate for
+*both* French degradation and retention/cap erosion is the constant-LR
+schedule itself (lr_min_ratio=1.0, zero weight decay, 22 epochs over the
+722-row donor pool at 4k) — hence B2-B, not B2-A, executes next. Donor-share
+titration (0.25) is the named fallback if the schedule arm also degrades
+identically; it is not run in parallel.
+
+**Arm (single variable vs CTRL-11).** `B2B-SCHED-11`: byte-identical to
+CTRL-11 (same parent, donor R3 722 rows, replay subset 3000, donor-share
+0.5 explicit, seed 11, batch/flow-multiplier, 4,000 steps, saves
+100/250/500/1k/2k/4k) except `--lr-min-ratio 0.1` (trainer cosine decay
+after warmup 100, `upbn/train.py:165`). Paired control = existing CTRL-11
+checkpoints, so the comparison is rescue-vs-identical-baseline at equal
+seed and exposure. One seed first (adaptive): if B2B-11 holds French
+4k−500 ΔPER CI-upper ≤+0.015 (both bases) with retention macro within gate
+and caps within gate, the schedule is implicated and a second seed confirms
+before any method change; if B2B-11 degrades like CTRL-11, schedule is
+falsified at this dose and the next variable is donor-share/EOS (new
+preregistration, not a silent extension). Budget: smoke 0.05 + train 1.3 +
+evals (FR EMA 500/4k/1k + RAW 4k + PV 500/4k ≈ 1.8) ≈ 3.2 GPU-h charged;
+hard ceiling for B2-B as constituted here: 6 GPU-h including a possible
+seed-23 confirmation. Gates: §22.4 as amended, evaluated with
+`retention_curves.py` against W2 (FR) and W2-PV parents, plus the direct
+paired B2B−CTRL contrast at 4k (the decision statistic). Status:
+NON-PROMOTABLE diagnostics (FR donor receipt closed on workers, KB/TA
+receipts still open; B2-B trains on FR donor only). Launch requires:
+this section committed (done), 6-step smoke read, Neon validation of this
+completion. No other B2 branch runs in parallel.
