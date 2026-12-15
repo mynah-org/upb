@@ -7,7 +7,7 @@ experiment (`docs/SUPERVISED_TRACK.md`, `docs/NEXT_CYCLE.md`), the pins (`docs/P
 file are in `docs/history/STATE_LOG.md` and are HISTORY: where a revision, a budget, a queue or a keeper mode there
 differs from this file or from `docs/PINS.md`, the history is superseded.
 
-## CURRENT EXECUTION — 2026-12-15 12:30 UTC
+## CURRENT EXECUTION — 2026-12-15 13:10 UTC
 
 - **HF release verified remotely**: A0/A1 is already public at
   `https://huggingface.co/gabrione/pocket-tts-upb/tree/v0.2.0-preview.2-rev3/v0.2.0-preview.2-rev3`.
@@ -17,18 +17,30 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
   and G1-original is unchanged. Receipt: `reviews/20261215_research/RELEASE_A0_A1_PUBLICATION_20261215.md`.
 
 - **R0 continuity recovery**: the original failed retry chain is preserved as technical failure, not model evidence.
-  Current live R0 accounting is 4.8/7.0 GPU-h, leaving 2.2 GPU-h. The full retry was rejected by Neon and not
-  queued; the lean R0R5 chain is six matched 0.3 GPU-h generations (1.8 GPU-h) with dependent CPU scoring. The
-  generation runner/encoder pin is `e58f996` and the corrected scorer wrapper is deployed on both workers with
-  SHA-256 `d23ad76b42d34103a0726f25768272e6e76aca769c6816283f253ef243bc7606`. French generation-only smoke4
-  passed 100/100 on both workers. The first score smoke exposed an incomplete CTC cache snapshot and was
-  recovered by selecting the unique complete snapshot; the retry is operational validation, not scientific evidence.
+  The pre-existing 4.8 GPU-h charge plus the lean R0R5 grid's six matched 0.3 GPU-h generations (1.8 GPU-h)
+  puts the authorised R0 accounting at at most 6.6/7.0 GPU-h; no further generation is queued. The full retry
+  was rejected by Neon and not queued. The generation runner/encoder pin is `e58f996` and the corrected scorer
+  wrapper is deployed on both workers with SHA-256
+  `d23ad76b42d34103a0726f25768272e6e76aca769c6816283f253ef243bc7606`. All six live R0R5 generation/score
+  entries passed with expected records, audio and provenance. The first score smoke exposed an incomplete CTC
+  cache snapshot and was recovered by selecting the unique complete snapshot; those failed attempts remain
+  excluded from evidence.
 
-- **Live infrastructure**: `dgx` (`spark-950f`) and `dgx2` (`edgexpert-944a`) are reachable, keepers are alive,
-  and disk free is approximately 668 GB / 793 GB. The global standalone budget reports 116.048 GPU-h used and
-  63.952 remaining under the 180 GPU-h ceiling. No training is running. The R0 monitor follows generation,
-  scoring and artifact verification; the milestone is unfinished until both score smokes and the downstream readout
-  are recorded.
+- **R0R5 scientific readout**: the exact report is `reviews/20261215_research/R0_R5_READOUT_20261215.md`, with
+  Neon High's independent review and reconciliation beside it. French 4k is worse than 2k on both matched seeds
+  (paired mean PER changes `+0.048553` and `+0.064422`; 95% intervals entirely positive), while cross-seed 2k
+  is effectively unchanged. Kabyle K0L/K0Lb EMA 2k both show q-marked `0.576`, with plain-k false alarm `0.000`
+  and `0.024`; this remains provisional because parent baseline, retention, exact missing-sample bounds and
+  codec closure are not complete. CPU tail forensics find the same worst French text across seeds but stochastic
+  cap/EOS outcomes. Neon verdict: **NO PROMOTION; no new training until zero-GPU error/bounds diagnostics and
+  inference-only parent/retention/RAW-vs-EMA closure**. The cheapest future training discriminator is a
+  pre-registered 50/50 replay screen to 4k total steps, only after that closure.
+
+- **Live infrastructure**: `dgx` (`spark-950f`) and `dgx2` (`edgexpert-944a`) are reachable, standalone keepers
+  are alive, both GB10 GPUs are idle, and disk free is approximately 668 GB / 792 GB. The live budget guard
+  reports `116.79` GPU-h used and `63.21` remaining under the 180 GPU-h ceiling; no new training is running.
+  R0 generation → scoring → paired readout → Neon interpretation is now recorded; the remaining R0 follow-up is
+  CPU/inference-only and must not silently become training.
 
 - **G1.1 MIT**: inference-only compatibility remains separate and held: 32/32 strict renders passed on the
   admitted panel; the corrected 11,412-row sidecar counts are 3,464 candidate-clean, 9 cleanup-only, 612 unsafe,
@@ -44,7 +56,7 @@ differs from this file or from `docs/PINS.md`, the history is superseded.
 
 - **Targeted historical continuity recovery — 2026-12-15**: French, Kabyle, Tamil and suspended-line artefacts were recovered without retraining. Complete checkpoints are classified separately from scientific verdicts in `reviews/20261215_research/HISTORICAL_CONTINUITY_RECOVERY_20261215.md`. French `FX3/FX3b`, Kabyle `K0X/K0Xb`, B11 and TAE2 remain reusable diagnostics, not promoted parents; cumulative Tamil↔Kabyle work was never validated. Neon’s independent ranking is continuation first, host/tail-balanced continuation only after a zero-training R0, and a new representative anchor only if continuation hits a measured ceiling. R0 is proposed but **not queued**: the exact blocker is owner GO plus its three pre-lock items (parent/weight hashes, codec gate thresholds, and frozen strata). Review and reconciliation: `reviews/20261215_research/NEON_CONTINUITY_STRATEGY_20261215.md` and `NEON_CONTINUITY_RECONCILIATION_20261215.md`.
 
-- **G1.1 inference-only compatibility — 2026-12-15**: the v2 CPU sidecar was rebuilt over all 11,412 rows with no source join or IPA mismatch. Routes are `3,681` candidate-clean, `23` transform-non-identity, `381` unsafe, `2` word-alignment failures and `7,325` explicit no-MIT-table historical routes. On a 10-row admitted panel, existing G1 and staged A0 both passed verified-release loading and `strict_ipa` inference: `32/32` renders PASS, zero unknown-symbol rows and zero inference failures. This is measured serving compatibility only; the quarantined rows, table rights/lineage and acoustic adjudication remain open, so no MIT training or release claim follows. Full evidence is `reviews/20261215_research/G11_MIT_INFERENCE_COMPATIBILITY_20261215.md`; offline pack SHA `2a6717d7…152b80` is in `~/Downloads/UPB_G11_MIT_INFERENCE_PACK_20261215_r1.zip`.
+- **G1.1 inference-only compatibility — 2026-12-15**: the corrected R3 CPU sidecar covers all 11,412 rows with no source join or IPA mismatch. Current route counts are `3,464` candidate-clean, `9` cleanup-only, `612` unsafe, `2` word-alignment failures and `7,325` explicit no-MIT-table historical routes; the earlier `3,681/23/381` table is superseded. On the admitted panel, existing G1 and staged A0 both passed verified-release loading and `strict_ipa` inference: `32/32` renders PASS, zero unknown-symbol rows and zero inference failures. This is measured serving compatibility only; unsafe rows, table rights/lineage and acoustic adjudication remain open, so no MIT training or release claim follows. Full corrected evidence is `reviews/20261215_research/G11_MIT_INFERENCE_COMPATIBILITY_20261215_R3.md`.
 
 - **Neon cumulative research disposition — 2026-12-15**: Neon ranks E0 calibrated VAD, E1 EOS/attention tomography and E2 within-speaker prompt factorial ahead of E3 stop-head training, scaled MIT adjudication and the broader U block. Its single proposal is `7.5 GPU-h + 0.3 reserve`, with a `4.9 GPU-h` zero-training entry; E3 is a separate `2.6 GPU-h` training branch requiring its own explicit owner GO after E1/P2a gates. Nothing was queued. Details and the proposed `CFG-DeltaEOS` falsifiable mechanism are in `reviews/20261215_research/NEON_CUMULATIVE_GO_20261215.md`.
 
