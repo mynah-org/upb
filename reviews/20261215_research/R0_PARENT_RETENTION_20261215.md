@@ -118,6 +118,19 @@ activation patching (encoder outputs are already adequate; patch backbone
 blocks between PXZS and W2), not encoder retraining. Worker receipts:
 `p2_probe_dgx.json`, `p2_probe_dgx2.json` under `readout-input-r0r5/`.
 
+## CFG discriminator (FX3-500 at cfg=1.0, 2026-12-15)
+
+Same checkpoint/panel/seed at cfg=1.0 (direct `run_generate.sh`, EMA):
+corpus PER 0.168 but **54/100 items hit the 240-frame cap**, vs cfg=2.0
+PER 0.104 with 1/100 caps. Guidance is therefore load-bearing for stopping
+in this system, not only for intelligibility: removing it collapses EOS
+behaviour while PER moves toward the real-speech floor (0.178). The
+sub-floor cfg=2 PER is partly guidance sharpening, and the cap explosion
+at cfg=1 supports testing decoupled flow/EOS guidance in E1
+(`CFG-DeltaEOS`) before any serving-threshold change. Scored with
+`UPB_PRESERVE_CONDITION=upb_true_cfg1`; the queued score entry failed on
+the cfg2 condition default and was completed manually, no regeneration.
+
 ## Not verified here
 
 Parent-language retention under the current contract, codec round-trip
